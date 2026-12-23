@@ -623,7 +623,7 @@
   const written = () => {
     const at = OLD?.at || D.updates?.at, // a 5 am check is saved too, but it leaves the words as they were
       from = D.written || D.brief.day;
-    return at && mtDay(at) === from ? `written ${mt(at)}` : `written ${wd(from)} ${md(from)}`;
+    return at && (OLD || mtDay(at) === from) ? `written ${mt(at)}` : `written ${wd(from)} ${md(from)}`;
   };
   /* ---- the written updates kept in live/updates/ (pipeline/save_update.py) ---- */
   /* An earlier one is the same page with that update's words, snow numbers and calls put in; everything a machine makes stays current. */
@@ -654,14 +654,14 @@
       ? `<div class="chips updates scroll" role="group" aria-label="Written updates">${[D.updates, ...D.updates.earlier]
           .map(
             (u, i) =>
-              `<button type="button" class="chip" data-update="${i - 1}" aria-pressed="${(OLD?.at || D.updates.at) === u.at}">${mt(u.at)}${i ? "" : " (newest)"}</button>`,
+              `<button type="button" class="chip" data-update="${i - 1}" aria-pressed="${OLD ? OLD.at === u.at : !i}">${i ? mt(u.at) : u.at ? `${mt(u.at)} (newest)` : "Newest"}</button>`,
           )
           .join("")}</div>`
       : "";
   const thatBrief = () => `<p><a href="${esc(D.brief.url)}">Read the ${md(D.brief.day)} brief</a></p>`;
   const oldNote = () =>
     OLD
-      ? `<div class="band old"><p class="late" role="status"><b>You're reading the update from ${mt(OLD.at, { weekday: "long", hour: "numeric", minute: "2-digit" })}.</b> Its words, snow numbers and calls are old. Maps, model tables and weather are current. <button type="button" class="btn" data-update="-1">Back to the newest</button></p></div>`
+      ? `<div class="band old"><p class="late" role="status"><b>You're reading the update from ${mt(OLD.at, { weekday: "long", hour: "numeric", minute: "2-digit" })}.</b> Its words, snow numbers and calls are old. Everything else here is current: maps, model tables, weather, snow reports and forecasters' notes. <button type="button" class="btn" data-update="-1">Back to the newest</button></p></div>`
       : "";
   /* What is different from the update before: our calls, then our snow numbers, worked out by save_update.py, under the written sentence on why. */
   function changed() {
@@ -670,36 +670,42 @@
       why = D.overview.changed;
     if (!c && !why) return "";
     const mornings = (k) => k.dates.replace(/ morning reports?$/, ""),
-      likely = (k) => (k.band ? ` <small>likely ${g(k.band[0])}–${g(k.band[1])}"</small>` : ""),
+      likely = (k) => (k.band ? `${g(k.band[0])}–${g(k.band[1])}"` : "without a range"),
       arrow = (by) =>
         `<svg viewBox="0 0 16 16" width="16" height="16" role="img" aria-label="${by > 0 ? "up" : "down"}" style="transform:rotate(${by > 0 ? 0 : 180}deg)"><path d="M8 14V3M3 8l5-5 5 5"/></svg>`,
       place = (x) => (x.site ? code(x.site) : "every resort"),
-      days = (x) => range(x.best || x.from, x.best || x.to),
+      best = (x) => (x.best ? `best day ${wd(x.best)}` : "no best day"),
       said = (c?.calls || []).map(({ region, now, was }) => {
         const x = now || was,
-          moved = now && was && (was.site !== now.site || days(was) !== days(now));
-        return `${now ? sign(now) : `<span class="sign none">Off</span>`}<span><b>${esc(D.regions[region].name)}: ${esc(place(x))}, ${esc(days(x))}</b><small>${
-          !was
-            ? "New"
-            : !now
-              ? `Was a ${was.call}`
-              : `Was ${was.call === now.call ? "" : `a ${was.call}`}${moved ? `${was.call === now.call ? "" : " for "}${esc(place(was))}, ${esc(days(was))}` : ""}`
-        }</small></span>`;
+          diff =
+            now && was
+              ? [
+                  was.call !== now.call && was.call,
+                  was.site !== now.site && place(was),
+                  was.best !== now.best && was.best && best(was),
+                  was.conf !== now.conf && `${was.conf || "no"} confidence`,
+                ].filter(Boolean)
+              : [],
+          note = [
+            now && was?.best !== now.best && now.best && best(now),
+            now && was && was.conf !== now.conf && `${now.conf || "no"} confidence`,
+          ].filter(Boolean);
+        return `${now ? sign(now) : `<span class="sign none">Off</span>`}<span><b>${esc(D.regions[region].name)}: ${esc(place(x))}, ${esc(range(x.from, x.to))}</b><small>${esc(cap(`${note.length ? note.join(", ") + "; " : ""}${!was ? "new" : !now ? `was ${was.call}` : `was ${diff.join(", ")}`}`))}</small></span>`;
       });
     const first = {}, // a storm's first numbers go on one line
-      nums = [];
+      nums = [],
+      list = (v) => v.map((k) => `<b>${g(k.ml)}"</b> for ${mornings(k)}`).join(" and ");
     for (const { site, now, was } of c?.numbers || []) {
-      if (!was) (first[mornings(now)] ||= []).push(`${esc(code(site))} <b>${g(now.ml)}"</b>`);
-      else if (!now) nums.push(`${esc(code(site))}, ${mornings(was)}: no number now <small>was ${g(was.ml)}"</small>`);
+      const name = esc(code(site)),
+        [n, w] = [now[0], was[0]];
+      if (!w) for (const k of now) (first[mornings(k)] ||= []).push(`${name} <b>${g(k.ml)}"</b>`);
+      else if (!n) nums.push(`${name}: no number now <small>was ${list(was).replace(/<\/?b>/g, "")}</small>`);
+      else if (now.length > 1 || was.length > 1) nums.push(`${name}: ${list(now)} <small>was ${list(was).replace(/<\/?b>/g, "")}</small>`);
+      else if (mornings(n) === mornings(w) && n.ml === w.ml)
+        nums.push(`${name}, ${mornings(n)}: still <b>${g(n.ml)}"</b> <small>likely ${likely(n)}, was ${likely(w)}</small>`);
       else
         nums.push(
-          `${esc(code(site))}, ${mornings(now)}: ${now.ml === was.ml ? `still <b>${g(now.ml)}"</b>` : `${arrow(now.ml - was.ml)}<b>${g(now.ml)}"</b>`} <small>${
-            now.ml === was.ml && mornings(now) === mornings(was)
-              ? `${likely(now)
-                  .replace(/<\/?small>/g, "")
-                  .trim()}, was ${was.band ? `${g(was.band[0])}–${g(was.band[1])}"` : "without a range"}`
-              : `was ${g(was.ml)}"${mornings(now) === mornings(was) ? "" : ` for ${mornings(was)}`}`
-          }</small>`,
+          `${name}, ${mornings(n)}: ${n.ml === w.ml ? "" : arrow(n.ml - w.ml)}<b>${g(n.ml)}"</b> <small>was ${g(w.ml)}"${mornings(n) === mornings(w) ? "" : ` for ${mornings(w)}`}</small>`,
         );
     }
     nums.push(...Object.entries(first).map(([k, v]) => `First numbers for ${k}: ${v.join(", ")}`));

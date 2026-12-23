@@ -20,7 +20,7 @@ def card(first, last, ml, band=(1, 2)):
 
 
 def call(word, site, a, b):
-    return {"call": word, "site": site, "from": a, "to": b, "best": ""}
+    return {"call": word, "site": site, "from": a, "to": b, "best": "", "conf": "low"}
 
 
 def old(calls=None, decided=None, models=None):
@@ -37,20 +37,38 @@ def test_numbers_that_moved_began_and_went():
     was = {"JHRV": [card("2026-12-25", "2026-12-27", 12.0)], "STORM": [card("2026-12-26", "2026-12-26", 5.0)], "CABTP": [card("2026-12-26", "2026-12-27", 2.0)],
            "CLN": [card("2026-12-22", "2026-12-23", 16.0)]}                       # over this morning: never news
     now = {"JHRV": [card("2026-12-25", "2026-12-27", 10.0)], "STORM": [card("2026-12-26", "2026-12-27", 5.0)], "CLN": [card("2026-12-31", "2027-01-01", 13.0)]}
-    got = {x["site"]: (x["was"] and (x["was"]["last"], x["was"]["ml"]), x["now"] and (x["now"]["last"], x["now"]["ml"])) for x in su.changes(old(was), now, {}, DAY)["numbers"]}
-    assert got == {"JHRV": (("2026-12-27", 12.0), ("2026-12-27", 10.0)), "STORM": (("2026-12-26", 5.0), ("2026-12-27", 5.0)),
-                   "CABTP": (("2026-12-27", 2.0), None), "CLN": (None, ("2027-01-01", 13.0))}, got
+    assert numbers(was, now) == {"JHRV": ([("25", "27", 12)], [("25", "27", 10)]), "STORM": ([("26", "26", 5)], [("26", "27", 5)]), "CABTP": ([("26", "27", 2)], []),
+                                 "CLN": ([], [("31", "01", 13)])}
     band = su.changes(old({"JHRV": [card("2026-12-25", "2026-12-27", 10.0, (7, 14))]}), {"JHRV": [card("2026-12-25", "2026-12-27", 10.0, (8, 12))]}, {}, DAY)["numbers"]
-    assert [x["now"]["band"] for x in band] == [[8, 12]]
+    assert [x["now"][0]["band"] for x in band] == [[8, 12]]
 
 
-def test_calls_that_changed_and_days_already_gone():
-    was = {"wyoming": [call("WATCH", "JHRV", "2026-12-25", "2026-12-27")], "colorado": [call("GO", "CO070", "2026-12-22", "2026-12-22"), call("SKIP", "SMASS", "2026-12-22", "2026-12-24")]}
-    now = {"wyoming": [call("SKIP", "JHRV", "2026-12-25", "2026-12-27")], "colorado": [call("SKIP", "SMASS", "2026-12-23", "2026-12-24")], "utah": [call("WATCH", "CLN", "2026-12-31", "2027-01-02")]}
-    got = [(x["region"], x["was"] and x["was"]["call"], x["now"] and x["now"]["call"]) for x in su.changes(old(None, was), {}, now, DAY)["calls"]]
-    assert got == [("utah", None, "WATCH"), ("wyoming", "WATCH", "SKIP")], got
-    gone = su.changes(old(None, was), {}, {"colorado": was["colorado"]}, DAY)["calls"]
-    assert [(x["region"], x["now"]) for x in gone] == [("wyoming", None)], gone
+def numbers(was, now):
+    short = lambda v: [(k["first"][-2:], k["last"][-2:], k["ml"]) for k in v]
+    return {x["site"]: (short(x["was"]), short(x["now"])) for x in su.changes(old(was), now, {}, DAY)["numbers"]}
+
+
+def test_a_window_that_splits_merges_or_is_cut_short_is_one_storm():
+    w = lambda *v: {"JHRV": [card(f"2026-12-{a}", f"2026-12-{b}", ml) for a, b, ml in v]}
+    assert numbers(w((25, 25, 4), (26, 27, 6)), w((25, 27, 10))) == {"JHRV": ([("25", "25", 4), ("26", "27", 6)], [("25", "27", 10)])}
+    assert numbers(w((25, 27, 12)), w((25, 26, 9), (27, 27, 3))) == {"JHRV": ([("25", "27", 12)], [("25", "26", 9), ("27", "27", 3)])}
+    assert numbers(w((22, 24, 9)), w((22, 23, 9))) == {"JHRV": ([("22", "24", 9)], [("22", "23", 9)])}, "still a number, cut short"
+    assert numbers(w((22, 23, 9)), w((22, 23, 8))) == {}, "over"
+
+
+def test_calls_are_told_apart_day_by_day():
+    d = lambda n: f"2026-12-{n}"
+    said = lambda was, now: [(x["region"], x["was"] and x["was"]["call"], x["now"] and x["now"]["call"], (x["now"] or x["was"])["from"][-2:], (x["now"] or x["was"])["to"][-2:])
+                             for x in su.changes(old(None, was), {}, now, DAY)["calls"]]
+    was = {"wyoming": [call("WATCH", "JHRV", d(25), d(27))], "colorado": [call("GO", "CO070", d(22), d(22)), call("SKIP", "SMASS", d(22), d(24))]}
+    now = {"wyoming": [call("SKIP", "JHRV", d(25), d(27))], "colorado": [call("SKIP", "SMASS", d(23), d(24))], "utah": [call("WATCH", "CLN", d(31), "2027-01-02")]}
+    assert said(was, now) == [("utah", None, "WATCH", "31", "02"), ("wyoming", "WATCH", "SKIP", "25", "27")]
+    assert said(was, {"colorado": was["colorado"]}) == [("wyoming", "WATCH", None, "25", "27")]
+    split = {**was, "wyoming": [call("WATCH", "JHRV", d(25), d(25)), call("GO", "JHRV", d(26), d(26)), call("WATCH", "JHRV", d(27), d(27))]}
+    assert said(was, split) == [("wyoming", "WATCH", "GO", "26", "26")]
+    for k, v in (("best", d(27)), ("conf", "high")):
+        got = su.changes(old(None, was), {}, {**was, "wyoming": [{**was["wyoming"][0], k: v}]}, DAY)["calls"]
+        assert len(got) == 1 and got[0]["now"][k] == v and got[0]["was"][k] != v, k
 
 
 def days(**models):
@@ -66,6 +84,9 @@ def test_how_big_a_model_move_counts():
     assert move(days(nbm=[1, 1, 1], ecmwf=[1, 1, 1], gefs=[1, 1, 1]), days(nbm=[1, 1, 6], ecmwf=[1, 1, 1], gefs=[1, 1, 1])) == [], "one model alone moves the average too little"
     assert move(days(nbm=[1, 1, 1], ecmwf=[1, 1, None], gefs=[1, 1, None]), days(nbm=[9, 9, 9], ecmwf=[1, 1, 1], gefs=[1, 1, 1])) == [], "one model is not enough"
     assert move(days(nbm=[1, 1, 1], ecmwf=[1, 1, 1], gefs=[1, 1, None]), days(nbm=[4, 4, 4], ecmwf=[4, 4, 4], gefs=[1, 1, 1])) == [(3, 12)], "the same models both times"
+    assert move(days(nbm=[2.3, 2.3, 2.3], gefs=[2.3, 2.3, 2.3]), days(nbm=[2.3, 2.3, 4.6], gefs=[2.3, 2.3, 4.6])) == [(6.9, 9.2)], "exactly a third counts"
+    line = [{**x, "one": True} for x in days(nbm=[2, 2, 2], ecmwf=[2, 2, 2], gefs=[2, 2, 2])]
+    assert move(line, days(nbm=[2, 2, 2], ecmwf=[2, 5, 2], gefs=[2, 5, 2])) == [], "one line read for both ensembles counts once"
     assert move(six, eight, dt.date(2026, 12, 26)) == [], "only the mornings still ahead"
     assert su.moved(old(k), {"JHRV": {"mornings": six}}, DAY) == [], "saved without model numbers"
 
@@ -116,13 +137,50 @@ def test_state_sections_and_the_radar_made_from_them():
     assert o["headline"] == "New." and o["overall"] is None and o["changed"] == "Why."
     assert set(s) == {"colorado", "utah", "notes"} and s["colorado"] == {"check": "Go.", "ahead": s["colorado"]["ahead"], "why": "Because."}
     assert s["utah"]["next"] == "Alta." and s["utah"]["nextDay"] == "Thu 12/24" and s["utah"]["pm"]
-    assert sorted(odd) == ["Idaho (2026-12-23)", "Utah, Surprise"], odd
+    assert sorted(odd) == ["Idaho (2026-12-23)", "Utah, Surprise", "Wyoming (2026-12-22, afternoon)"], odd
     assert [(x.get("where"), x.get("call"), x.get("plain")) for x in b["rows"]] == [("Alta", "WATCH", None), ("Steamboat", "", None), (None, None, "odd bullet")], b["rows"]
     assert b["rows"][0]["ask"] == "Sarah?"
+    (d / "live" / "briefs" / "2026-12-23.md").write_text("# x\n\n**Lead.**\n\n## On the radar\n- **Fri · Copper: GO.** go.\n", encoding="utf-8")
+    b = ad.brief(d)
+    ad.words(d, DAY, b)
+    assert b["rows"][0]["where"] == "Copper", "a state is missing, so today's brief keeps its own list"
     d = folder()
     b = ad.brief(d)
     o, s, odd = ad.words(d, DAY, b)
     assert s == {} and b["rows"][0]["call"] == "GO" and not odd
+
+
+def test_nothing_in_the_state_file_goes_missing_unnamed():
+    text = STATES.replace("2026-12-22, afternoon", "2026-12-23").replace("## Idaho (2026-12-23)\nx\n", "").replace("### Surprise\nx\n", "")
+    look = lambda t: ad.states(folder(states=t), DAY, "2026-12-23")
+    assert "odd" not in look(text) and set(look(text)) == {"colorado", "utah", "wyoming", "notes"}
+    assert look(text.replace("### 5 am check\n", ""))["odd"] == ["Colorado, the text above its first part"]
+    assert look(text.replace("### Why\nOld", "###Why\nOld"))["wyoming"] == {"why": "Old."}
+    assert look(text.replace("### Why\nOld", "### \nOld"))["odd"] == ["Wyoming, a part with no name"]
+    assert look(text.replace("## Wyoming", "# Wyoming"))["odd"] == ["Utah, # Wyoming (2026-12-23)"]
+    assert look(text.replace("### Our numbers", "### Why"))["colorado"]["why"] == "- **x**\n\nBecause."
+    assert set(look(text.replace("## Utah (2026-12-23, afternoon)", "## Utah (2026-12-24)"))) == {"colorado", "wyoming", "notes", "odd"}, "one wrong date hides one state"
+
+
+def test_words_nobody_saved_are_not_given_an_older_time():
+    d = folder(states=STATES, overview="## Overall (2026-12-23)\nMorning.\n")
+    logs(d)
+    subprocess.run(["git", "-C", str(d), "init", "-q"], check=True)
+    su.save(d, NOW - dt.timedelta(hours=17), None)
+    su.save(d, NOW, None)                                          # replaces the first, which was never committed
+    subprocess.run(["cp", str(next((d / "live" / "updates").iterdir())), str(d / "live" / "updates" / "2026-12-22-1700.json")], check=True)
+    (d / "live" / "updates" / "2026-12-22-1500.json").write_text("{", encoding="utf-8")
+
+    def page():
+        data = {"brief": ad.brief(d), "problems": []}
+        data["overview"], data["states"], _ = ad.words(d, DAY, data["brief"])
+        data["decisions"] = ad.decisions(d, DAY)
+        return ad.updates(d, NOW + dt.timedelta(hours=8), DAY, data, ad.our_calls(d, DAY)[1], {c: {"mornings": []} for c in ad.SITES}), data["problems"]
+    got, problems = page()
+    assert got["at"] == "2026-12-23T17:34Z" and len(got["earlier"]) == 1 and [p["what"] for p in problems] == ["the kept update 2026-12-22-1500.json"]
+    (d / "live" / "overview.md").write_text("## Overall (2026-12-23, afternoon)\nAfternoon.\n", encoding="utf-8")
+    got, _ = page()
+    assert got["at"] is None and len(got["earlier"]) == 2 and got["changed"]["since"] == "2026-12-23T17:34Z" and got["moved"] == []
 
 
 HEAD = "issued,site,start,end,water_ml,water_lo,water_hi,snow_ml,conf,source,note,snow_lo,snow_hi,snow_from,snow_to\n"
@@ -178,7 +236,7 @@ def test_the_last_calls_and_what_fell():
 
 def test_every_kept_update_can_be_opened():
     kept = su.load(ROOT, 999)
-    assert kept and all(set(u) >= {"at", "overview", "brief", "issued", "calls", "timing", "decisions", "models"} for u in kept)
+    assert kept and all(u.keys() >= su.PARTS for u in kept)
 
 
 if __name__ == "__main__":

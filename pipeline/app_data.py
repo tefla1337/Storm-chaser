@@ -159,11 +159,9 @@ WORDS = {"Headline": "headline", "What changed": "changed", "Overall": "overall"
 
 
 def written_day(main, today):
-    """The day of the newest words: the newest brief's, or the newest section date in live/overview.md or live/states.md where that is later. None if nothing is."""
-    days = [p.stem for p in main.glob("live/briefs/????-??-??.md")]
-    for name in ("overview", "states"):
-        p = main / "live" / f"{name}.md"
-        days += re.findall(r"^## [^(\n]+\((\d{4}-\d\d-\d\d)[,)]", p.read_text(encoding="utf-8"), re.M) if p.exists() else []
+    """The day of the newest words: the newest brief's, or the newest section date in live/overview.md where that is later. None if nothing is."""
+    days, p = [p.stem for p in main.glob("live/briefs/????-??-??.md")], main / "live" / "overview.md"
+    days += re.findall(r"^## [^(\n]+\((\d{4}-\d\d-\d\d)[,)]", p.read_text(encoding="utf-8"), re.M) if p.exists() else []
     return max((d for d in days if d <= today.isoformat()), default=None)
 
 
@@ -173,39 +171,47 @@ PARTS = {"5 am check": "check", "Next ski day": "next", "Ahead": "ahead", "Avala
 
 def states(main, today, day):
     """live/states.md, what our updates say about each state: {region: {part: text, "nextDay": "Wed 12/23", "pm": True}}, "notes" (the technical footer) and
-    "odd", headings it doesn't know. Only sections of the day of the newest words (written_day)."""
+    "odd", what it can't place. A section older than the newest words (day: written_day) isn't shown, and that is named too."""
     p, out, odd = main / "live" / "states.md", {}, []
     names = {r["name"]: k for k, r in REGIONS.items()} | {"Notes": "notes"}
     for h, text in sections(p.read_text(encoding="utf-8")).items() if p.exists() else ():
         m = re.fullmatch(rf"({'|'.join(names)}) \((\d{{4}}-\d\d-\d\d)(, afternoon|, evening)?\)", h)
         if h and not m:
             odd.append(h)
-        if not m or m[2] != day or not text.strip():
+        if not m or not text.strip():
+            continue
+        odd += [f"{m[1]}, {x.strip()}" for x in re.findall(r"^#(?!#).*", text, re.M)]          # a heading with a "#" missing
+        if not (day or "") <= m[2] <= today.isoformat():
+            odd.append(h)
             continue
         if m[1] == "Notes":
             out["notes"] = text
             continue
-        got = {"pm": True} if m[3] else {}
-        for part in re.split(r"^### ", text, flags=re.M)[1:]:
+        got = out.setdefault(names[m[1]], {})
+        if m[3]:
+            got["pm"] = True
+        before, *parts = re.split(r"^###[ \t]*", text, flags=re.M)
+        if before.strip():
+            odd.append(f"{m[1]}, the text above its first part")
+        for part in parts:
             title, _, body = part.partition("\n")
             t = re.fullmatch(r"(.+?)(?: \(([^)]*)\))?", title.strip())
-            if t[1] not in PARTS:
-                odd.append(f"{m[1]}, {title.strip()}")
+            if not t or t[1] not in PARTS:
+                odd.append(f"{m[1]}, {title.strip() or 'a part with no name'}")
             elif PARTS[t[1]] and body.strip():
-                got[PARTS[t[1]]] = body.strip()
+                got[PARTS[t[1]]] = "\n\n".join(filter(None, (got.get(PARTS[t[1]]), body.strip())))
                 if t[1] == "Next ski day" and t[2]:
                     got["nextDay"] = t[2]
-        out[names[m[1]]] = got
     return out | ({"odd": odd} if odd else {})
 
 
 def words(main, today, b):
-    """Everything written, as the page shows it and save_update.py keeps it: (overview, states, headings not understood). b: brief(main), changed in place. Where live/states.md has the
-    states' "Ahead" lists, they are the page's "On the radar" rows, GO and WATCH first; else the brief's own list is."""
+    """Everything written, as the page shows it and save_update.py keeps it: (overview, states, headings not understood). b: brief(main), changed in place. The states'
+    "Ahead" lists are the page's "On the radar" rows, GO and WATCH first, once live/states.md has every state; until then a brief of the same day keeps its own list."""
     day = written_day(main, today)
     o, s = overview(main, today, day), states(main, today, day)
     odd = [*o.pop("odd", ()), *s.pop("odd", ())]
-    if b and any("ahead" in s.get(k, {}) for k in REGIONS):
+    if b and any("ahead" in s.get(k, {}) for k in REGIONS) and (all(k in s for k in REGIONS) or b["day"] < day):
         b["rows"] = sorted((x for k in REGIONS for x in ahead(s.get(k, {}).get("ahead"))), key=lambda x: ("GO", "WATCH").index(x["call"]) if x.get("call") in ("GO", "WATCH") else 2)
     return o, s, odd
 
@@ -561,14 +567,19 @@ def read_light(maps, now):
     return app_light.light(maps, now)
 
 
-def updates(main, now, today, calls, decided, m):
-    """The written updates kept in live/updates/ (save_update.py): when the newest was saved, what changed since the one before, storms the models have
-    moved a lot on since, and the earlier ones for the page's picker. None before the first is saved."""
-    got = [u for u in su.load(main, EARLIER + 1) if when(u["at"]) <= now]
-    if not got:
+def updates(main, now, today, data, calls, m):
+    """The written updates kept in live/updates/ (save_update.py): when the words on the page were saved, what changed since the update before, storms the models
+    have moved a lot on since, and the earlier ones for the page's picker. None before the first is saved. Words that were never saved have no time ("at" None),
+    and every kept update is then an earlier one."""
+    bad = []
+    got = [u for u in su.load(main, EARLIER + 1, bad) if when(u["at"]) <= now]
+    data["problems"] += [{"what": f"the kept update {x}", "why": "can't be read"} for x in bad]
+    if not got or not data["brief"]:
         return None
-    return {"at": got[0]["at"], "changed": got[1:] and {"since": got[1]["at"], **su.changes(got[1], calls, decided, today)} or None,
-            "moved": su.moved(got[0], m, today), "earlier": [{k: v for k, v in u.items() if k not in ("models", "runs")} for u in got[1:]]}
+    here = su.same_words(got[0], data["overview"], data["states"], data["brief"])
+    past = got[1:] if here else got[:EARLIER]
+    return {"at": got[0]["at"] if here else None, "changed": past and {"since": past[0]["at"], **su.changes(past[0], calls, data["decisions"], today)} or None,
+            "moved": su.moved(got[0], m, today) if here else [], "earlier": [{k: v for k, v in u.items() if k not in ("models", "runs")} for u in past]}
 
 
 def build(main, git, now, maps, online=True):
@@ -618,7 +629,7 @@ def build(main, git, now, maps, online=True):
             problems.append({"what": what, "why": str(e)[:200]})
     m, data["runs"] = models(git, runs, now, problems, maps)
     issued, calls, data["timing"] = data.pop("calls")
-    part("updates", lambda: updates(main, now, today, calls, data["decisions"], m), None)
+    part("updates", lambda: updates(main, now, today, data | {"problems": problems}, calls, m), None)
     nxt = days.next_day(now)
     data["next"] = {"day": nxt.isoformat(), "snow": {}, "runs": {}}
     point = lambda c: tuple((SITES[c].get("fcst_point") or SITES[c])[k] for k in ("lat", "lon"))
