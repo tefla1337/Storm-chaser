@@ -2,7 +2,7 @@
 """The web app's forecast data: one JSON file made from what the repo already holds. It makes no forecast of its own.
 
 Usage: python3 pipeline/app_data.py --out DIR [--now 2026-12-22T15:00Z]
-Run by .github/workflows/app.yml, standard library only. Reads this checkout's live/ and, through `git show`, the newest files
+Run by .github/workflows/app.yml, standard library only but for app_light.py's read of HRRR. Reads this checkout's live/ and, through `git show`, the newest files
 on origin/flow, runs-<season> and research-data (fetch those first). Writes DIR/app.json; run app_maps.py into the same DIR first.
 
 Where each number comes from, so the page can never disagree with the brief:
@@ -18,7 +18,7 @@ Where each number comes from, so the page can never disagree with the brief:
 - Wind, temperature: the NWS grid's 6 h steps. 700 hPa flow: IFS ensemble (flow runs/), hidden where it is under the model's ground.
 - Days with snow in the models: share of members with 1 mm+ of water per day (flow runs/), five ensembles, raw grid: timing, not amounts.
 - What fell: live/reported.csv, the newest row per morning at each site's scored stake; base and open terrain from the resort headline.
-- Single ski days (weather tags, the next day's snow by part of the day, avalanche danger, NWS alerts on the drives): app_days.py.
+- Single ski days (weather tags, the next day's snow by part of the day, avalanche danger, NWS alerts on the drives): app_days.py; flat light: app_light.py.
 - "Did you ski": score_forecasts.score_decisions()'s own list of asked-about days with no answer, 7 days back, and 6"+ Colorado
   mornings with no call and no answer. A day leaves the list once live/decisions.csv holds its `did` row (log_answer.py files them).
 - How unusual: the published marks on research-data rarity/resort_windows.json.
@@ -467,6 +467,11 @@ def rarity(git):
     return {c: {w: v["all"]["cuts"] for w, v in j["resorts"][n].items() if (v.get("all") or {}).get("cuts")} for c, n in RARITY.items() if n in j["resorts"]}
 
 
+def read_light(maps, now):
+    import app_light                        # needs numpy and pygrib, which the rest of this script does without
+    return app_light.light(maps, now)
+
+
 def build(main, git, now, maps, online=True):
     today, problems = now.astimezone(MT).date(), []
     runs = season_branch(today).replace("storms-", "runs-", 1)
@@ -507,20 +512,21 @@ def build(main, git, now, maps, online=True):
     issued, calls, data["timing"] = data.pop("calls")
     nxt = days.next_day(now)
     data["next"] = {"day": nxt.isoformat(), "snow": {}, "runs": {}}
-    for c, x in m.items():
-        x["days"] = days.weather(x.get("steps") or [], nxt)
-
     point = lambda c: tuple((SITES[c].get("fcst_point") or SITES[c])[k] for k in ("lat", "lon"))
     asked = {"snow by the hour (HRRR, NBM)": lambda: days.snow_by_part(git, now, nxt), "avalanche danger": lambda: days.avalanche(now),
-             "NWS weather alerts": lambda: days.alerts({k: {c: point(c) for c in v["sites"] if c != "GTFM"} for k, v in REGIONS.items()}, now)}
+             "NWS weather alerts": lambda: days.alerts({k: {c: point(c) for c in v["sites"] if c != "GTFM"} for k, v in REGIONS.items()}, now),
+             "direct sun (HRRR)": lambda: read_light(maps, now)}
     got = dict.fromkeys(asked)
-    with cf.ThreadPoolExecutor(3) as pool:
+    with cf.ThreadPoolExecutor(4) as pool:
         for what, job in {w: pool.submit(f) for w, f in asked.items() if online}.items():
             try:
                 got[what] = job.result()
             except Exception as e:  # noqa: BLE001
                 problems.append({"what": what, "why": f"{type(e).__name__}: {e}"[:200]})
-    snow, data["avalanche"], data["alerts"] = got.values()          # None: not read, which the page says; never "no danger" or "no alerts"
+    snow, data["avalanche"], data["alerts"], light = got.values()          # None: not read, which the page says; never "no danger" or "no alerts"
+    for c, x in m.items():
+        x["days"] = days.weather(x.get("steps") or [], nxt, light and light["days"].get(c))
+    data["runs"]["light"] = light and min((x[nxt.isoformat()].get("run", light["run"]) for x in light["days"].values() if nxt.isoformat() in x), default=None)
     if snow:
         data["next"]["snow"], data["next"]["runs"] = snow
     data["routes"] = {k: {"name": v["name"], "status": v["status"], "places": list(v["points"])} for k, v in days.ROUTES.items()}
