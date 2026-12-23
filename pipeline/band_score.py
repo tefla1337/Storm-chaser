@@ -3,6 +3,8 @@
 Usage: python pipeline/band_score.py --main MAIN --rd RD --resort private/resort_daily_snow.csv
            --resort private/resort_daily_snow_wy_ut.csv --out SUMMARY.md
        python pipeline/band_score.py --brief LO ML HI         (the brief's band and odds text for one amount)
+       python pipeline/band_score.py --range ML FIRST        (where to start the range of a most likely ML inches whose
+                                                               first report morning is FIRST days after today)
        python pipeline/band_score.py --issued YYYY-MM-DD      (one line per `system` or `system-day` row issued that
                                                                day with a snow range, the second marked "single
                                                                morning"; the daily scan pastes these, SCAN.md Write)
@@ -46,6 +48,29 @@ THIN, LABEL_ROWS, LABEL_UNITS = 20, 30, 10
 BINS = (("5-20%", 0.05, 0.20), ("25-45%", 0.25, 0.45), ("50%", 0.50, 0.50), ("55-75%", 0.55, 0.75),
         ("80-95%", 0.80, 0.95))
 PHI = NormalDist().cdf
+
+
+# Starting shares of the most likely, (low, high) at 9" and at 18" (the medians of the test's two sizes, 0.7" and 1.4" of water at
+# about 13:1), by days to the first report morning. playbook/method.md section 4, "Width by distance".
+START = {(4, 6): ((0.33, 2.2), (0.43, 1.7)), (7, 9): ((0.15, 2.6), (0.34, 2.0))}
+START_MIN = 6
+
+
+def start_shares(ml, first):
+    """(low, high) as shares of the most likely, or None where the rule says nothing. Between 9" and 18" on a log scale; held outside."""
+    pair = next((v for (a, b), v in START.items() if a <= first <= b), None)
+    if pair is None or ml < START_MIN:
+        return None
+    t = min(max(math.log(ml / 9) / math.log(2), 0), 1)
+    return tuple(p + t * (q - p) for p, q in zip(*pair))
+
+
+def range_text(ml, first):
+    s = start_shares(ml, first)
+    if s is None:
+        why = "the most likely is under 6\"" if ml < START_MIN else "only first report mornings 4 to 9 days out are covered"
+        return f"no starting range ({why}): set it by judgment"
+    return f"start at {half_up(ml * s[0])}\u2013{half_up(ml * s[1])}\", most likely {ml:g}\""
 
 
 def half_up(x):
@@ -376,10 +401,14 @@ def main(argv=None):
     ap.add_argument("--resort", action="append")
     ap.add_argument("--out")
     ap.add_argument("--brief", nargs=3, type=float, metavar=("LO", "ML", "HI"))
+    ap.add_argument("--range", nargs=2, type=float, metavar=("ML", "FIRST"))
     ap.add_argument("--issued", metavar="YYYY-MM-DD")
     a = ap.parse_args(argv)
     if a.brief:
         print(brief_text(*a.brief))
+        return
+    if a.range:
+        print(range_text(a.range[0], int(a.range[1])))
         return
     if a.issued:
         import score_forecasts as sf

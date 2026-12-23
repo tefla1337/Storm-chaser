@@ -45,7 +45,15 @@ name the triggers; the rule cards set the middle unless several close lookalikes
 **Snow amounts in the brief: range, likely band, odds (Aybars, Dec 20 2026).** Every site amount the brief
 gives has three parts, all from the same call:
 - **Range** (low–high, about the 10th–90th percentile: 1 in 10 below, 1 in 10 above) and **most likely**, the
-  middle guess (the report should land above it about half the time). Set these as now.
+  middle guess (the report should land above it about half the time). Set by judgment, except far out:
+- **Width by distance** (trial, `[prior]`). **When:** a total of 6"+ most likely whose first report morning is 4 to 9
+  days after today. **Do:** set the most likely first, then `python3 pipeline/band_score.py --range <most likely> <days
+  to the first report morning>` and start the range there. Move an end only for a reason the brief names; when
+  ECMWF and GEFS are split, wider only. Never quote that range alone, in the opening either: its likely band and odds go with it.
+  Everything else (nearer, further, smaller, single mornings): by judgment, as before.
+  **Evidence:** `[backtest: 3 winters, tried on 3 older ones, research/backtest.md "How wide should a range be"]`: past
+  storms needed more room further out, and big ones less than middling ones.
+  **Against:** water at gauges, not inches; the size step was found after the result.
 - **Likely band**: an even chance the report lands inside it (about the 25th–75th). Derive it, don't judge it:
   low = most likely × (low ÷ most likely)^0.53, high = most likely × (high ÷ most likely)^0.53, rounded to
   whole inches (a lognormal shape through the three numbers; 11–30", most likely 18" → likely 14–24").
