@@ -47,7 +47,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - run: pip install -q numpy pygrib
+      - run: pip install -q numpy pygrib pillow
 
       # File lists only; `git show` then fetches the few files it reads.
       - name: Fetch the data branches
