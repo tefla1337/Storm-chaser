@@ -156,6 +156,14 @@ baseline is the NBM you actually saw and the station set can't drift.
 #### Days line
 Aybars, Dec 17 and 21.
 
+#### The web app's overview
+Rewritten Dec 23 2026 on his notes about the app; no method bump (it logs no amount).
+- **What he said:** he didn't want a headline about our calls, but "just a quick sentence or two on how things are looking across the west broadly". The afternoon paragraph was "word salad". The long range should open with "your overall thoughts" and "identify the real synoptic trends", and each state should get "a simple takeaway section like that".
+- **His to change, all Claude's choice:** the word limits, the standings and their tests. 6" and 3" are there to stop loose use; they were not fitted to anything.
+- **Long range's sources reach different distances:** `trend.md` stops at day 10; CPC's text and `compare.json` cover the second week.
+- **The headings are read by code** (`pipeline/app_data.py`): a heading it doesn't know fails the whole overview, so change it there first.
+- **For later, `brief_check.py`:** the seven headings with their dates, words per section, GO/WATCH/SKIP outside the 5 am sentence, "today" or "tomorrow", a standing from the list, the same sentence in two sections. The afternoon update: one bold sentence, one bullet per region.
+
 ### Write step 3: open calls and the decision log
 - Verify line in `TODO.md`: Aybars, Dec 21. It waits for that morning's reports because §1 logs station lines "while a storm … is falling, and the morning after".
 - Decision log: from Dec 21 2026; `TODO.md` item D.
@@ -194,6 +202,7 @@ The GitHub link: Aybars, Dec 14.
 ## Afternoon second look (17:17 MT)
 - Moved from 3:15 pm with Aybars, Dec 13: the 12z IFS ENS reaches Open-Meteo ~4 pm MT and the 12z Utah plumes post ~4–4:15 pm MT (`plumes`
   `publish-times.csv`; one came at ~9 pm). At 3:15 the look saw neither.
+- The update's opening and one-bullet list: Aybars, Dec 23 ("Either format it for readability or move/remove it").
 - Practice mode (Aybars, Dec 13): to get reps on the data pulls, the analysis and the format. Aybars is leaning toward keeping the look daily; decide Jan 3.
 - The GitHub link at the top: Aybars, Dec 14.
 - One `nws` row a day: the first row of the day is the one graded (PR 107).
