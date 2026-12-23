@@ -87,6 +87,8 @@ def test_any_later_day_reads_the_same():
 
 def test_radar():
     at = "- **Sat 12/26 · Steamboat (Tier 3): possible soft refresh**"
+    whole = (DAY / BRIEF).read_text(encoding="utf-8").replace(ODD + "\n", "").split("## On the radar\n")[1].split("\n## ")[0].split("\n---")[0]
+    assert run((BRIEF, whole, "- Nothing ahead.\n")) == [], "a quiet day, as the assembled brief writes it"
     one("Dec 24: dry", (BRIEF, at, "- **Dec 24: dry.** Ridge.\n" + at))
     one("words before the first bullet", (BRIEF, at, "A note.\n" + at), (BRIEF, "## On the radar\n", "## On the radar\nTwo things.\n"))
     one("a paragraph after the bullet", (BRIEF, at, "- **Fri 12/25 · Utah:** dry.\n\nAnd a thought.\n\n" + at))
@@ -282,20 +284,59 @@ def test_a_crash_is_one_line_and_never_holds_an_update_back():
         assert p.stdout.startswith("FIX: preflight itself stopped") and "push all the same" in p.stdout, p.stdout
 
 
+def against_main(ours, theirs):
+    """(exit code, what is printed) for a change against main: each a function that edits its copy of the sample."""
+    with tempfile.TemporaryDirectory() as a, tempfile.TemporaryDirectory() as b:
+        mains = sample(a), sample(b)
+        for main, edit in zip(mains, (ours, theirs)):
+            edit(main)
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(io.StringIO()):
+            code = pf.main(["--main", str(mains[0]), "--base", str(mains[1]), "--now", "2026-12-23T18:00Z"])
+    return code, out.getvalue()
+
+
+def test_a_file_main_cannot_read_is_not_the_pull_requests():
+    more = lambda main: (main / "live/radar.md").open("a", encoding="utf-8").write("More.\n")  # noqa: E731
+
+    def both(broken):
+        return against_main(lambda main: (broken(main), more(main)), broken)
+    for f in (F, D, T, R, X, "live/reported_check.csv"):
+        code, said = both(lambda main: (main / f).unlink())
+        assert code == 0 and " 0 on main" not in said, (f, said)
+    for f in (F, D, T, R, X, O, BRIEF):                         # a bad byte, further down in the change than on main
+        ours, theirs = (lambda main, top=top: (main / f).write_bytes(top + (main / f).read_bytes().replace(b"20", b"\xff0", 1)) for top in (b"# a line above\n", b""))
+        code, said = against_main(ours, theirs)
+        assert code == 0 and " 0 on main" not in said, (f, said)
+
+
+def test_a_known_problem_does_not_hide_a_new_one_in_the_same_file():
+    n, row = last(F)
+
+    def edit(head=lambda b: b, tail=b""):
+        return lambda main: (main / F).write_bytes(head((main / F).read_bytes()) + tail)
+    header = lambda b: b.replace(b",method,writer", b",method,wrote", 1)  # noqa: E731
+    open_quote, byte, junk = b'"' + row.encode() + b"\n", b"# \xff\n", row.replace("2026-12-23", "12/23/26", 1).encode() + b"\n"
+    for name, head, tail in (("a wrong header", header, b""), ("a bad byte", bytes, byte), ("an open quote", bytes, open_quote)):
+        code, said = against_main(edit(head, tail), edit(head, tail))
+        assert code == 0 and " 0 on main" not in said, (name, said)
+        code, said = against_main(edit(head, tail + junk), edit(head, tail))
+        at = n + 1 + tail.count(b"\n")
+        assert code == 1 and said.count("FIX: ") == 1 and f"{F} line {at}: issued '12/23/26'" in said, (name, said)
+    one("not closed on its line", (F, None, open_quote.decode()), n=n + 1)
+
+
 def test_a_pull_request_answers_only_for_its_own_lines():
     n, row = last(F)
     bad = row.replace("2026-12-23", "12/23/26", 1) + "\n"
 
     def compare(ours, theirs):
-        with tempfile.TemporaryDirectory() as a, tempfile.TemporaryDirectory() as b:
-            mains = sample(a), sample(b)
-            for main, text in zip(mains, (ours, theirs)):
+        def add(text):
+            def f(main):
                 with (main / F).open("a", encoding="utf-8") as fh:
                     fh.write(text)
-            out = io.StringIO()
-            with contextlib.redirect_stdout(out):
-                code = pf.main(["--main", str(mains[0]), "--base", str(mains[1]), "--now", "2026-12-23T18:00Z"])
-        return code, out.getvalue()
+            return f
+        return against_main(add(ours), add(theirs))
     assert compare(bad, bad)[0] == 0, "main's own bad line"
     assert compare(row + "\n" + bad, bad)[0] == 0, "the same line, moved down"
     code, said = compare(bad + bad, bad)
@@ -327,14 +368,19 @@ def test_the_pull_request_check():
             assert p.returncode == code and ("FIX: live/experts.csv" in p.stdout) == bool(code), (p.stdout, p.stderr)
 
 
-def test_both_updates_run_it_last():
-    scan = (HERE / "SCAN.md").read_text(encoding="utf-8")
-    morning = scan.split("### Write step 7")[1].split("\n### ")[0]
-    afternoon = scan.split("**Either look**")[1].split("\n### ")[0]
-    for name, part, push in (("morning", morning, "Commit and push"), ("afternoon", afternoon, "Push.")):
-        at = [part.find(x) for x in ("brief_check.py", "`python3 pipeline/preflight.py`", push)]
-        assert -1 not in at and at == sorted(at), (name, at)
-    assert "push all the same" in morning and "the script stopping" in morning
+def test_every_run_has_it_last_before_the_push():
+    scan, five = ((HERE / f).read_text(encoding="utf-8") for f in ("SCAN.md", "SCAN-5AM.md"))
+    finish = scan.split("### Write step 7")[1].split("\n### ")[0]
+    at = [finish.find(x) for x in ("brief_check.py", "`python3 pipeline/save_update.py`", "`python3 pipeline/preflight.py`", "One commit", "Push to `main`")]
+    assert -1 not in at and at == sorted(at), at
+    assert "push all the same" in finish and "the script stopping" in finish and "doesn't exist" not in finish
+    morning = re.search(r"^14\. .*", scan.split("## Run order")[1], re.M)[0]
+    assert re.search("save, pre-push check, commit", morning), morning
+    link = "(#write-step-7-check-save-then-commit)"
+    afternoon = scan.split("## The 5:15 pm update")[1].split("\n## ")[0]
+    assert link in morning and link in afternoon and "pre-push check](#write-step-7" in scan.split("| Push refused |")[1].split("\n")[0]
+    last = re.search(r"^9\. .*", five, re.M)[0]
+    assert 0 < last.find("[pre-push check](SCAN.md#write-step-7") < last.find("push; ["), last
 
 
 def test_no_daily_file_can_turn_a_pull_request_red():

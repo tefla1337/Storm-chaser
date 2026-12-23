@@ -72,16 +72,21 @@ STAKES = {x["slug"]: x.get("since_close", "") for xs in ad.REPORTS.values() for 
 def table(main, name):
     """(rows as [(line number, {column: stripped text})], problems) of live/<name>.csv: its columns, every row's field count, and values with
     a space around them, which the app reads as another word. Columns added later left older rows short, so a row may be short only above
-    the first full one."""
+    the first full one. A wrong header, a bad byte or an open quote is named and the other lines are still read, so it hides nothing below it."""
     path, want = main / "live" / f"{name}.csv", COLUMNS[name]
     at = f"live/{name}.csv"
-    lines = [(n, x) for n, x in enumerate(path.read_text(encoding="utf-8").splitlines(keepends=True), 1) if x.strip() and not x.startswith("#")]
-    reader = csv.reader([x for _, x in lines])
-    if next(reader, None) != want:
-        return [], [f"{at} line {lines[0][0] if lines else 1}: the header must be exactly {','.join(want)}"]
-    rows, bad, full = [], [], name == "experts"
-    for r in reader:
-        n = lines[reader.line_num - 1][0]
+    every = list(enumerate(path.read_text(encoding="utf-8", errors="replace").splitlines(), 1))
+    lines = [(n, x) for n, x in every if x.strip() and not x.startswith("#")]
+    rows, full = [], name == "experts"
+    bad = [f"{at} line {n}: a character that is not UTF-8 text, shown here as \\ufffd: {x[:60]!a}; type it again" for n, x in every if "\ufffd" in x]
+    if not lines or lines[0][1].split(",") != want:
+        bad.append(f"{at} line {lines[0][0] if lines else 1}: the header must be exactly {','.join(want)}")
+    for n, x in lines[1:]:
+        try:
+            r = next(csv.reader([x], strict=True))
+        except csv.Error as e:
+            bad.append(f"{at} line {n}: a quote that is not closed on its line, or closed too early ({e}); write the row on one line with Python's csv module")
+            continue
         if len(r) > len(want) or (full and len(r) < len(want)):
             bad.append(f"{at} line {n}: {len(r)} fields, want {len(want)}: a comma inside a field, or an empty one left out (write rows with Python's csv module)")
             continue
@@ -128,6 +133,8 @@ def radar(main):
     text = ad.sections(path.read_text(encoding="utf-8")).get("On the radar", "")
     if path.stem == "2026-12-23":          # one bullet from before this check; that brief is not edited
         text = re.sub(r"^- \*\*Chrome check:\*\*.*\n?", "", text, flags=re.M)
+    if text.strip() == "- Nothing ahead.":          # as the brief's assembly writes it on a quiet day (SCAN-NOTES.md, "Side-by-side week")
+        return []
     return bullets(at, text) if text else [f"{at}: the section is missing or empty; {RADAR}"]
 
 
@@ -402,14 +409,14 @@ def rules(main):
         with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(err):
             code = rules_check.cli(["--main", str(main), "--out", t, "--offline"])
         if code:
-            return [f"the monthly rules check stops on DECISIONS.md, TODO.md, cases/, playbook/ or live/: {err.getvalue().strip()[-200:]}"]
+            return [f"the monthly rules check stops on DECISIONS.md, TODO.md, cases/, playbook/ or live/: {err.getvalue().strip()}"]
         r = json.loads((pathlib.Path(t) / "candidates.json").read_text(encoding="utf-8"))
     return [] if r["moved_the_call"]["months"] else ["live/briefs: no brief has a readable \"Moved the call:\" line in its footer"]
 
 
 def problems(main, now=None):
-    """Every problem, in the order of the files. A check that stops is a problem of its own, never a pass."""
-    main, now, out = pathlib.Path(main), now or dt.datetime.now(dt.timezone.utc), []
+    """Every problem, in the order of the files, named by its path in the repo. A check that stops is a problem of its own, never a pass."""
+    main, now, out = pathlib.Path(main).resolve(), now or dt.datetime.now(dt.timezone.utc), []
     for name, f in (("the radar bullets", radar), ("live/states.md", lambda m: states(m, now)), ("live/forecasts.csv", forecasts), ("live/decisions.csv", decisions), ("live/timing.csv", timing),
                     ("live/reported.csv", reported), ("live/experts.csv", experts), ("live/updates/", kept), ("the picture", picture), ("the app's data", lambda m: app(m, now)),
                     ("playbook/chase-rules.md", live_trip), ("the scorer", scorer), ("the monthly rules check", rules)):
@@ -417,7 +424,7 @@ def problems(main, now=None):
             out += f(main)
         except (Exception, SystemExit) as e:  # noqa: BLE001
             out.append(f"{name}: can't be read or made ({type(e).__name__}: {e}); look at the lines written today")
-    return out
+    return [x.replace(f"{main}/", "") for x in out]
 
 
 def main(argv=None):
@@ -429,9 +436,9 @@ def main(argv=None):
     now = ad.when(a.now) if a.now else dt.datetime.now(dt.timezone.utc)
     out = problems(a.main, now)
     if a.base:
-        same = lambda x: re.sub(r" line \d+", "", x)  # noqa: E731
+        same = lambda x: re.sub(r"(?s) (line|position) \d+(-\d+)?|(?<=UnicodeDecodeError)\(.*", "", x)  # noqa: E731
         old, new = collections.Counter(same(x) for x in problems(a.base, now)), []
-        for x in out:                       # a line that only moved down is still the old one
+        for x in out:                       # a line, or a bad byte, that only moved down is still the old one
             old[same(x)] -= 1
             new += [x] if old[same(x)] < 0 else []
         for x in new:
