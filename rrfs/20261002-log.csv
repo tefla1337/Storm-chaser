@@ -2,6 +2,7 @@ run_utc,site,part,status,detail
 2026100200,*,A,members,n=5 listed besides the control: m001 m002 m003 m004 m005
 2026100200,*,A,fetch,requests=308 MB=75.2
 2026100200,*,A,done,"requests=308 MB=75.2 fetches=1 leads=6,7,8,11,12,13,30,31,32,35,36,37,54,55,56,59,60"
+2026100200,*,A,fill,612 rows added at CABTP-resort CO070-resort SCEC2-resort; requests=306 MB=75.2; 0 stored values differ from the file now
 2026100200,CABTP,B,absent,"no picture on the plumes branch when first checked; the run is older than the pictures' 4 days, so one may have come and gone"
 2026100200,CLN,B,absent,"no picture on the plumes branch when first checked; the run is older than the pictures' 4 days, so one may have come and gone"
 2026100200,CO070,B,absent,"no picture on the plumes branch when first checked; the run is older than the pictures' 4 days, so one may have come and gone"
