@@ -1,48 +1,87 @@
 /* Map drawing for the web app: the European flow map and the NBM snow maps. Number grids come from pipeline/app_maps.py. */
 "use strict";
-const SNOW = [
-  [1, "#b9d7ea"],
-  [2, "#8bb8de"],
-  [3, "#5e93cb"],
-  [4, "#3a6bb0"],
-  [6, "#3b2a8c"],
-  [8, "#5b2496"],
-  [10, "#8a2a9e"],
-  [12, "#c23a9a"],
-  [14, "#e8589a"],
-  [16, "#f28b8b"],
-  [18, "#f3b27a"],
-  [21, "#e9d08a"],
-  [24, "#b98f5a"],
-];
-/* Water in 6 hours, inches: snow in blue to purple, rain in green. */
-const SNOWY = [
-    [0.01, "#c3d5ec"],
-    [0.1, "#8fa9d9"],
-    [0.25, "#6b7cc6"],
-    [0.5, "#5a4fb0"],
-    [0.75, "#5b2496"],
-    [1, "#8a2a9e"],
-    [1.5, "#c23a9a"],
+/* How the ground, the lines and the colours of rain and snow look. Colours run smoothly from one stop to the next. */
+const SNOW_DAY = [
+    [0.2, "#dbe9f1"],
+    [1, "#b9d7ea"],
+    [2, "#8bb8de"],
+    [3, "#5e93cb"],
+    [4, "#3a6bb0"],
+    [6, "#3b2a8c"],
+    [8, "#5b2496"],
+    [10, "#8a2a9e"],
+    [12, "#c23a9a"],
+    [14, "#e8589a"],
+    [16, "#f28b8b"],
+    [18, "#f3b27a"],
+    [21, "#e9d08a"],
+    [24, "#b98f5a"],
   ],
-  RAINY = [
-    [0.01, "#cdeab9"],
-    [0.1, "#97d287"],
-    [0.25, "#5db562"],
-    [0.5, "#2f934a"],
-    [0.75, "#177038"],
-    [1, "#0c5230"],
-    [1.5, "#083a2c"],
+  SNOW_NIGHT = [
+    [0.2, "#2a4270"],
+    [1, "#30609f"],
+    [2, "#3f7fd0"],
+    [3, "#5aa6f0"],
+    [4, "#86c8ff"],
+    [6, "#b9e2ff"],
+    [8, "#f2f7ff"],
+    [10, "#f7c9ef"],
+    [12, "#ee8fdb"],
+    [14, "#d957c4"],
+    [16, "#b03ab8"],
+    [18, "#ef8f4c"],
+    [21, "#f3bd5a"],
+    [24, "#fff0a8"],
   ];
+/* Water in 6 hours, inches. Most mountain storms bring 0.05 to 0.3, so half the colours are spent there. */
+const WATER = [0.01, 0.05, 0.1, 0.2, 0.35, 0.5, 0.75, 1, 1.5],
+  water = (list) => list.split(" ").map((c, i) => [WATER[i], c]);
+const DAY = {
+    tone: "day",
+    ink: "#17132b",
+    halo: "#fffffff0",
+    snow: SNOW_DAY,
+    snowy: water("#a4cbf4 #6fa7ec #3f7fdd #2a59c2 #3a34a6 #5b2496 #8a2a9e #c23a9a #f06aa8"),
+    rainy: water("#a9de8d #74c96b #3dac53 #1c8a44 #0f6b3a #e6cf3a #f0a030 #e2662c #c22f2f"),
+    state: ["#5a5270", 1.3],
+    coast: ["#4a4563", 1.2],
+    county: ["#6d6480", 1.5],
+    road: ["#fffdf8", "#c8553d"],
+    lake: "#8ba6b8",
+    cold: "#1f55c9",
+    warm: "#c2342b",
+  },
+  LOOKS = {
+    relief: { ...DAY, name: "Soft relief", ground: 1 },
+    clean: { ...DAY, name: "Clean", ground: 0.3 },
+    night: {
+      ...DAY,
+      name: "Night",
+      tone: "night",
+      ground: 1,
+      ink: "#f1f0fa",
+      halo: "#12141fe0",
+      snow: SNOW_NIGHT,
+      snowy: water("#30609f #3f7fd0 #5aa6f0 #86c8ff #b9e2ff #f2f7ff #f3b8ec #e36fd0 #b03ab8"),
+      rainy: water("#1f6a45 #2b8a4e #3fb560 #74d66f #b5ec83 #f3f08a #f5b84a #ef7d3b #dc3c3c"),
+      state: ["#aab2cc", 1.3],
+      coast: ["#8f98b5", 1.2],
+      county: ["#8f98b5", 1.4],
+      road: ["#12141f", "#f0a08c"],
+      lake: "#0c1019",
+      cold: "#7fb2ff",
+      warm: "#ff8d7d",
+    },
+  };
 const VIEWS = {
-  near: { name: "Our resorts", lon: -109, lat: 41.2, w: 0.205, h: 0.165 },
+  near: { name: "Our resorts", lon: -108.8, lat: 41.45, w: 0.205, h: 0.158 },
   west: { name: "The West", lon: -112.5, lat: 40.5, w: 0.42, h: 0.34 },
   wide: { name: "Pacific to Plains", lon: -122, lat: 41, w: 0.62, h: 0.5 },
 };
 const LAYERS = {
   track: {
     name: "Storm track",
-    says: "One run of the European model, the high-resolution one. Color is the water that falls in the 6 hours ending at the time shown: blue to purple as snow, green as rain (freezing rain and sleet show as rain). Black lines are sea-level pressure, lightly smoothed; L and H mark the centers. Dashed lines are thickness, a stand-in for how cold the air is: blue is 540 and colder, red is warmer. Past about day 5, read it as one possible track, not the forecast.",
+    says: "One run of the European model, the high-resolution one. Color is the water that falls in the 6 hours ending at the time shown: blue to purple as snow, green to red as rain (freezing rain and sleet show as rain). Solid lines are sea-level pressure, lightly smoothed; L and H mark the centers. Dashed lines are thickness, a stand-in for how cold the air is: blue is 540 and colder, red is warmer. Past about day 5, read it as one possible track, not the forecast.",
   },
   shape: {
     name: "Troughs and ridges",
@@ -250,33 +289,59 @@ function sizeCanvas(cv, h) {
   c.setTransform(d, 0, 0, d, 0, 0);
   return c;
 }
-/* Paint value(x, y) in steps of colour; null colours stay clear. */
-function paint(ctx, w, h, stops, value) {
-  const W = Math.ceil(w),
-    H = Math.ceil(h),
-    im = new ImageData(W, H),
+/* Paint value(p), p counting the pixels of a W by H picture, stretched over the canvas. Colours blend from the middle of one step to the
+   middle of the next; a null colour is clear, and its neighbours fade into it. */
+function paint(ctx, w, h, W, H, stops, value, alpha = 1) {
+  const im = new ImageData(W, H),
     d = im.data,
+    n = stops.length,
     lim = stops.map((s) => s[0]),
-    col = stops.map((s) => s[1] && rgb(s[1]));
-  for (let y = 0, p = 0; y < H; y++)
-    for (let x = 0; x < W; x++, p += 4) {
-      const v = value(x, y);
-      if (v !== v || v < lim[0]) continue;
-      let k = lim.length - 1;
-      while (v < lim[k]) k--;
-      const c = col[k];
-      if (c) {
-        d[p] = c[0];
-        d[p + 1] = c[1];
-        d[p + 2] = c[2];
-        d[p + 3] = 255;
-      }
-    }
+    mid = lim.map((v, i) => (i === 0 ? (v < -1e6 ? lim[1] : v) : i === n - 1 ? v : (v + lim[i + 1]) / 2)),
+    /* Between two steps: from A to B. A clear step borrows its neighbour's colour at no strength. */
+    ink = (c, o) => [...rgb(c), o],
+    A = stops.map((s, i) => (s[1] ? ink(s[1], 255 * alpha) : ink(stops[Math.min(i + 1, n - 1)][1], 0))),
+    B = stops.map((s, i) => (s[1] ? A[i] : ink(stops[Math.max(i - 1, 0)][1] || stops[i + 1][1], 0)));
+  for (let p = 0, q = 0; p < W * H; p++, q += 4) {
+    const v = value(p);
+    if (v !== v || v < lim[0]) continue;
+    let k = n - 1;
+    while (k && v < mid[k]) k--;
+    const a = A[k],
+      b = k + 1 < n ? B[k + 1] : a,
+      f = k + 1 < n ? Math.max(0, Math.min(1, (v - mid[k]) / (mid[k + 1] - mid[k]))) : 0;
+    d[q] = a[0] + (b[0] - a[0]) * f;
+    d[q + 1] = a[1] + (b[1] - a[1]) * f;
+    d[q + 2] = a[2] + (b[2] - a[2]) * f;
+    d[q + 3] = a[3] + (b[3] - a[3]) * f;
+  }
   const t = document.createElement("canvas");
   t.width = W;
   t.height = H;
   t.getContext("2d").putImageData(im, 0, 0);
-  ctx.drawImage(t, 0, 0, W, H);
+  ctx.imageSmoothingQuality = "high";
+  ctx.drawImage(t, 0, 0, w, h);
+}
+/* Size of the picture painted for a canvas: its own pixels, up to 1500 across, where more would only be slower. */
+const fine = (w, h) => {
+  const s = Math.min(Math.min(2, devicePixelRatio || 1), 1500 / w);
+  return [Math.round(w * s), Math.round(h * s), s];
+};
+/* A light blur, twice [1 2 1] each way: takes the stair steps off a coarse grid without moving anything. */
+function soften(v, nx, ny) {
+  let a = v;
+  for (let pass = 0; pass < 2; pass++)
+    for (const [st, len] of [
+      [1, nx],
+      [nx, ny],
+    ]) {
+      const o = new Float32Array(a.length);
+      for (let p = 0; p < a.length; p++) {
+        const i = st === 1 ? p % nx : (p / nx) | 0;
+        o[p] = (a[i ? p - st : p] + 2 * a[p] + a[i < len - 1 ? p + st : p]) / 4;
+      }
+      a = o;
+    }
+  return a;
 }
 function label(ctx, s, x, y, { size = 13, weight = 700, fill = css("--ink"), halo = css("--bg"), align = "center", w = 4 } = {}) {
   ctx.font = `${weight} ${size}px Overpass, Arial, sans-serif`;
@@ -362,22 +427,22 @@ const PLACES = [
   ];
 
 /* each: name every Colorado resort, or only mark them and write "Colorado resorts" once. Returns the space the names take. */
-function places(ctx, to, w, each) {
+function places(ctx, to, w, each, L = DAY) {
   const dot = (x, y, r) => {
       ctx.beginPath();
       ctx.arc(x, y, r, 0, 7);
       ctx.fillStyle = "#c81673";
       ctx.fill();
-      ctx.lineWidth = r > 4 ? 2 : 1.2;
+      ctx.lineWidth = 1.4;
       ctx.strokeStyle = "#fff";
       ctx.stroke();
     },
-    look = { fill: "#17132b", halo: "#fff" },
+    look = { fill: L.ink, halo: L.halo },
     size = w > 520 ? 14 : 12,
     P = COLORADO.map(([n, lo, la]) => [n, ...to(lo, la)]);
   for (const [n, lo, la] of PLACES) {
     const [x, y] = to(lo, la);
-    dot(x, y, 5);
+    dot(x, y, 4.5);
     label(ctx, n, x - 11, y, { size, align: "right", ...look });
   }
   const edge = Math.max(...P.map((p) => p[1])),
@@ -390,8 +455,8 @@ function places(ctx, to, w, each) {
     P.forEach(([n, x, y], i) => {
       const ty = mid + (i - 2) * (size + 3);
       for (const [c, lw] of [
-        ["#fff", 3],
-        ["#c81673", 1.3],
+        [L.halo, 3],
+        [L.tone === "night" ? "#ff8cc4" : "#c81673", 1.3],
       ]) {
         ctx.beginPath();
         ctx.moveTo(x, y);
@@ -404,7 +469,7 @@ function places(ctx, to, w, each) {
     });
   } else if (edge > w - 130) label(ctx, "Colorado resorts", w - 6, mid + 20, { size, align: "right", ...look });
   else label(ctx, "Colorado resorts", edge + 10, mid, { size, align: "left", ...look });
-  for (const [, x, y] of P) dot(x, y, each ? 4 : 3);
+  for (const [, x, y] of P) dot(x, y, each ? 4.5 : 3.5);
 }
 /* Where the names above go, so that map numbers keep off them. */
 const placeRoom = (to) => [
@@ -426,7 +491,7 @@ const placeRoom = (to) => [
     ];
   }),
 ];
-/* Shaded relief under a Lambert map: every canvas pixel reads the Web Mercator picture at its own place. */
+/* The ground: a Web Mercator picture, ready made (pipeline/app_assets.py). */
 const terrain = (name) =>
   (cache["t" + name] ||= new Promise((ok) => {
     const i = new Image();
@@ -434,54 +499,70 @@ const terrain = (name) =>
     i.onerror = () => ok(null);
     i.src = `assets/terrain-${name}.webp`;
   }));
-async function relief(w, h, lonlat, box) {
-  const pic = await terrain("track");
+/* What each big picture covers (PICTURES in app_assets.py). */
+const COVER = { wide: { w: -152, e: -92, s: 25, n: 57 }, near: { w: -121, e: -98, s: 33.5, n: 49 } };
+/* The same ground on a Lambert map: every pixel blends the four picture pixels around its own place. */
+async function relief(W, H, lonlat, name, tone) {
+  const pic = await terrain(`${name}-${tone}`);
   if (!pic) return null;
-  const px = (cache.reliefPx ||= (() => {
-    const c = document.createElement("canvas");
-    c.width = pic.width;
-    c.height = pic.height;
-    const x = c.getContext("2d", { willReadFrequently: true });
-    x.drawImage(pic, 0, 0);
-    const d = x.getImageData(0, 0, c.width, c.height).data,
-      g = new Uint8Array(d.length / 4);
-    for (let i = 0; i < g.length; i++) g[i] = d[4 * i];
-    return g;
-  })());
-  const mer = (la) => Math.asinh(Math.tan((la * Math.PI) / 180)),
-    d = Math.min(2, devicePixelRatio || 1),
-    c = document.createElement("canvas");
-  c.width = Math.round(w * d);
-  c.height = Math.round(h * d);
-  const im = new ImageData(c.width, c.height),
+  const c = document.createElement("canvas"),
+    box = COVER[name];
+  c.width = pic.width;
+  c.height = pic.height;
+  const x = c.getContext("2d", { willReadFrequently: true });
+  x.drawImage(pic, 0, 0);
+  const src = x.getImageData(0, 0, c.width, c.height).data,
+    im = new ImageData(W, H),
+    mer = (la) => Math.asinh(Math.tan((la * Math.PI) / 180)),
     top = mer(box.n),
     kx = pic.width / (box.e - box.w),
     ky = pic.height / (top - mer(box.s));
-  for (let y = 0, p = 0; y < c.height; y++)
-    for (let x = 0; x < c.width; x++, p += 4) {
-      const [lo, la] = lonlat(x / d, y / d),
-        i = Math.round((lo - box.w) * kx),
-        j = Math.round((top - mer(la)) * ky),
-        v = i >= 0 && j >= 0 && i < pic.width && j < pic.height ? px[j * pic.width + i] : 128;
-      im.data[p] = im.data[p + 1] = im.data[p + 2] = v;
-      im.data[p + 3] = 255;
-    }
+  for (let p = 0, o = 0; p < W * H; p++, o += 4) {
+    const [lo, la] = lonlat(p % W, (p / W) | 0),
+      X = Math.max(0, Math.min(pic.width - 1.001, (lo - box.w) * kx - 0.5)),
+      Y = Math.max(0, Math.min(pic.height - 1.001, (top - mer(la)) * ky - 0.5)),
+      i = X | 0,
+      j = Y | 0,
+      a = X - i,
+      b = Y - j,
+      q = 4 * (j * pic.width + i),
+      r = q + 4 * pic.width;
+    for (let k = 0; k < 3; k++)
+      im.data[o + k] = (src[q + k] * (1 - a) + src[q + 4 + k] * a) * (1 - b) + (src[r + k] * (1 - a) + src[r + 4 + k] * a) * b;
+    im.data[o + 3] = 255;
+  }
+  c.width = W;
+  c.height = H;
   c.getContext("2d").putImageData(im, 0, 0);
   return c;
 }
 /* The storm track map: water by type, sea-level pressure and thickness from one ECMWF run. Returns what drawFlow returns. */
-async function drawTrack(cv, view, k, t) {
+async function drawTrack(cv, view, k, t, look = "relief") {
   const [g, lines] = await Promise.all([getJSON("data/track.json"), getJSON("assets/outline.json")]);
   k = pickFrame(g, k, t);
   const F = g.frames[k],
     V = VIEWS[view],
+    L = LOOKS[look],
     P = lambert(V.lon, V.lat);
   if (!F.wet) {
     const b = bytes(F.b);
-    F.wet = Float32Array.from(b, (q) => ((q & 127) / 80) ** 2);
-    F.snow = Float32Array.from(b, (q) => (q > 127 ? 1 : 0));
-    /* A dry point has no type of its own: it takes a wet neighbour's, so a snow area keeps no green rim. */
-    for (let p = 0; p < b.length; p++) if (!b[p]) F.snow[p] = Math.max(...[p - 1, p + 1, p - g.nx, p + g.nx].map((i) => (b[i] > 127 ? 1 : 0)));
+    /* The square root of the water, made finer: smooth edges, and never below zero once squared again. */
+    F.wet = finer(
+      Float32Array.from(b, (q) => (q & 127) / 80),
+      g.nx,
+      g.ny,
+    );
+    /* A dry point has no type of its own: it takes its wet neighbours', so a snow area keeps no green rim. */
+    let type = Float32Array.from(b, (q) => (q ? (q > 127 ? 1 : 0) : NaN));
+    for (let pass = 0; pass < 2; pass++) {
+      const was = type;
+      type = was.map((v, p) => {
+        if (v === v) return v;
+        const near = [p - 1, p + 1, p - g.nx, p + g.nx].map((i) => was[i]).filter((x) => x === x && x != null);
+        return near.length ? near.reduce((s, x) => s + x, 0) / near.length : NaN;
+      });
+    }
+    F.snow = type.map((v) => (v === v ? v : 0));
     const nx = (g.nx + 1) / 2,
       ny = (g.ny + 1) / 2,
       line = (s, scale) => {
@@ -492,8 +573,9 @@ async function drawTrack(cv, view, k, t) {
     F.thick = line(F.t, 1);
   }
   const w = cv.clientWidth,
-    h = Math.round(Math.min(w * (w < 560 ? 0.92 : 0.62), 640)),
+    h = Math.round(Math.min(w * (w < 560 ? 1 : 0.68), 720)),
     ctx = sizeCanvas(cv, h),
+    [W, H, fold] = fine(w, h),
     S = Math.max(w / V.w, h / V.h);
   const to = (lon, lat) => {
     const [x, y] = P.to(lon, lat);
@@ -505,48 +587,56 @@ async function drawTrack(cv, view, k, t) {
       return [(lo - g.w) / g.step, (g.n - la) / g.step];
     };
   /* Pixel -> grid position, kept until the canvas changes size or view. */
-  const W = Math.ceil(w);
-  if (cv.track?.id !== view + w) {
-    const n = W * Math.ceil(h),
-      gx = new Float32Array(n),
-      gy = new Float32Array(n);
-    for (let p = 0; p < n; p++) [gx[p], gy[p]] = grid(p % W, (p / W) | 0);
-    const box = { w: g.w, n: g.n, e: g.w + (g.nx - 1) * g.step, s: g.n - (g.ny - 1) * g.step };
-    cv.track = { id: view + w, gx, gy, hills: await relief(w, h, lonlat, box) };
+  const id = [view, look, w].join();
+  if (cv.track?.id !== id) {
+    const gx = new Float32Array(W * H),
+      gy = new Float32Array(W * H),
+      place = (x, y) => lonlat((x + 0.5) / fold, (y + 0.5) / fold);
+    for (let p = 0; p < W * H; p++) {
+      const [lo, la] = place(p % W, (p / W) | 0);
+      gx[p] = (lo - g.w) / g.step;
+      gy[p] = (g.n - la) / g.step;
+    }
+    cv.track = { id, gx, gy, ground: await relief(W, H, place, view === "near" ? "near" : "wide", L.tone) };
   }
-  const { gx, gy, hills } = cv.track;
-  ctx.fillStyle = isDark() ? "#c9c6d4" : "#eae8ef";
+  const { gx, gy, ground } = cv.track;
+  ctx.fillStyle = L.tone === "night" ? "#232838" : "#ffffff";
   ctx.fillRect(0, 0, w, h);
-  const wetAt = (a, b) => at(F.wet, g.nx, g.ny, a, b),
+  if (ground) {
+    ctx.globalAlpha = L.ground;
+    ctx.drawImage(ground, 0, 0, w, h);
+    ctx.globalAlpha = 1;
+  }
+  const wetAt = (a, b) => at(F.wet.v, F.wet.nx, F.wet.ny, 2 * a, 2 * b) ** 2,
     snowy = (a, b) => at(F.snow, g.nx, g.ny, a, b) >= 0.5;
   for (const [stops, type] of [
-    [SNOWY, true],
-    [RAINY, false],
+    [L.snowy, true],
+    [L.rainy, false],
   ])
-    paint(ctx, w, h, stops, (x, y) => {
-      const p = y * W + x,
-        q = wetAt(gx[p], gy[p]);
-      return q >= 0.01 && snowy(gx[p], gy[p]) === type ? q : NaN;
-    });
-  if (hills) {
-    ctx.globalCompositeOperation = "hard-light";
-    ctx.globalAlpha = 0.55;
-    ctx.drawImage(hills, 0, 0, w, h);
-    ctx.globalAlpha = 1;
-    ctx.globalCompositeOperation = "source-over";
-  }
-  polylines(ctx, lines.flowStates, to, "#fffc", 3);
-  polylines(ctx, lines.flowStates, to, "#4a4563", 1.2);
-  polylines(ctx, lines.flow, to, "#2a2540", 1.4);
+    paint(
+      ctx,
+      w,
+      h,
+      W,
+      H,
+      stops,
+      (p) => {
+        const q = wetAt(gx[p], gy[p]);
+        return q >= 0.01 && snowy(gx[p], gy[p]) === type ? q : NaN;
+      },
+      0.88,
+    );
+  polylines(ctx, lines.westStates, to, ...L.state);
+  polylines(ctx, lines.west, to, ...L.coast);
   const px = (x, y) => to(g.w + x * g.step, g.n - y * g.step),
     seen = [];
   const draw = (z, lo, hi, step, look) => {
     for (let lev = lo; lev <= hi; lev += step) {
-      const L = look(lev);
+      const l0 = look(lev);
       ctx.beginPath();
       for (const l of contourLines(z.v, z.nx, z.ny, lev)) l.forEach((p, i) => ctx[i ? "lineTo" : "moveTo"](...px(...p)));
-      ctx.strokeStyle = L.color;
-      ctx.lineWidth = L.width;
+      ctx.strokeStyle = l0.color;
+      ctx.lineWidth = l0.width;
       ctx.stroke();
     }
   };
@@ -558,30 +648,29 @@ async function drawTrack(cv, view, k, t) {
             b = z.v[(j + 1) * z.nx + i];
           if (a < lev === b < lev) continue;
           const [x, y] = px(i, j + (lev - a) / (b - a));
-          if (x < 20 || x > w - 20 || y < 72 || y > h - 12 || seen.some((s) => Math.hypot(s[0] - x, s[1] - y) < 40)) continue;
+          if (x < 20 || x > w - 20 || y < 14 || y > h - 12 || seen.some((s) => Math.hypot(s[0] - x, s[1] - y) < 40)) continue;
           seen.push([x, y]);
-          label(ctx, look(lev).text, x, y, { size: 12, weight: 600, fill: look(lev).color, halo: "#fffffff0" });
+          label(ctx, look(lev).text, x, y, { size: 12, weight: 600, fill: look(lev).color, halo: L.halo });
         }
   };
-  const cold = (l) => ({ color: l <= 5400 ? "#2457c5" : "#c2342b", width: l === 5400 ? 2 : 1.1, text: String(l / 10) }),
-    iso = (l) => ({ color: "#17132b", width: 1.3, text: String(l) });
+  const cold = (l) => ({ color: l <= 5400 ? L.cold : L.warm, width: l === 5400 ? 2.2 : 1, text: String(l / 10) }),
+    iso = (l) => ({ color: L.ink, width: 1.2, text: String(l) });
   ctx.setLineDash([5, 4]);
   draw(F.thick, 4800, 5940, 60, cold);
   ctx.setLineDash([]);
   draw(F.msl, 940, 1060, 4, iso);
   for (const [kind, lo, la, hpa] of F.c) {
     const [x, y] = to(lo, la);
-    /* Keep clear of the time box, which on a phone sits above the map instead of on it. */
-    if (x < 24 || x > w - 24 || y < 18 || y > h - 30 || (innerWidth > 560 && x < 320 && y < 76)) continue;
-    const color = kind === "L" ? "#c2342b" : "#2457c5";
+    if (x < 24 || x > w - 24 || y < 18 || y > h - 30) continue;
+    const color = kind === "L" ? L.warm : L.cold;
     seen.push([x, y], [x, y + 20]);
-    label(ctx, kind, x, y, { size: 28, weight: 800, fill: color, halo: "#fff", w: 6 });
-    label(ctx, String(hpa), x, y + 21, { size: 13, fill: color, halo: "#fff" });
+    label(ctx, kind, x, y, { size: 28, weight: 800, fill: color, halo: L.halo, w: 6 });
+    label(ctx, String(hpa), x, y + 21, { size: 13, fill: color, halo: L.halo });
   }
   seen.push(...placeRoom(to));
   tag(F.msl, 940, 1060, 4, { near: [-114, -108.5, -103], west: [-120, -108, -100], wide: [-146, -128, -112, -100] }[view], iso);
   tag(F.thick, 4800, 5940, 60, { near: [-112.5, -104.5], west: [-116, -103], wide: [-138, -120, -104] }[view], cold);
-  places(ctx, to, w, true);
+  places(ctx, to, w, true, L);
   return {
     time: new Date(Date.parse(g.run) + F.h * 36e5),
     hour: F.h,
@@ -594,7 +683,7 @@ async function drawTrack(cv, view, k, t) {
         p = at(F.msl.v, F.msl.nx, F.msl.ny, a, b);
       return p !== p
         ? null
-        : `<b>${q < 0.01 ? "Dry" : `${q < 0.1 ? q.toFixed(2) : q.toFixed(1)}" of water as ${snowy(a, b) ? "snow" : "rain"}`}</b>In 6 hours. Pressure ${Math.round(p)} mb, thickness ${Math.round(at(F.thick.v, F.thick.nx, F.thick.ny, a, b) / 10)}`;
+        : `<b>${q < 0.01 ? "Dry" : `${q < 0.1 ? q.toFixed(2) : q.toFixed(1)}" of water as ${snowy(a, b) ? "snow" : "rain"}`}</b>In the 6 hours before. Pressure ${Math.round(p)} mb, thickness ${Math.round(at(F.thick.v, F.thick.nx, F.thick.ny, a, b) / 10)}`;
     },
   };
 }
@@ -612,8 +701,9 @@ async function drawFlow(cv, layer, k, at0, model = "phys") {
     ]);
   k = pickFrame(g, k, at0);
   const w = cv.clientWidth,
-    h = Math.round(Math.min(w * (w < 560 ? 0.92 : 0.62), 640)),
-    ctx = sizeCanvas(cv, h);
+    h = Math.round(Math.min(w * (w < 560 ? 0.92 : 0.62), 660)),
+    ctx = sizeCanvas(cv, h),
+    [W, H, fold] = fine(w, h);
   const S = Math.max(w / 1.32, h / 0.72),
     X = (x) => (x - w / 2) / S,
     Y = (y) => (h / 2 - y) / S;
@@ -625,16 +715,14 @@ async function drawFlow(cv, layer, k, at0, model = "phys") {
     hour = g.frames[k].h;
   /* Pixel -> grid position, kept until the canvas changes size. */
   if (cv.geo?.w !== w) {
-    const n = Math.ceil(w) * Math.ceil(h),
-      gx = new Float32Array(n),
-      gy = new Float32Array(n);
-    for (let y = 0, p = 0; y < Math.ceil(h); y++)
-      for (let x = 0; x < Math.ceil(w); x++, p++) {
-        const [lo, la] = LCC.from(X(x), Y(y));
-        gx[p] = lo - g.w;
-        gy[p] = g.n - la;
-      }
-    cv.geo = { w, gx, gy, W: Math.ceil(w) };
+    const gx = new Float32Array(W * H),
+      gy = new Float32Array(W * H);
+    for (let p = 0; p < W * H; p++) {
+      const [lo, la] = LCC.from(X(((p % W) + 0.5) / fold), Y((((p / W) | 0) + 0.5) / fold));
+      gx[p] = lo - g.w;
+      gy[p] = g.n - la;
+    }
+    cv.geo = { w, gx, gy };
   }
   const G = cv.geo,
     t = new Date(Date.parse(g.run) + hour * 36e5),
@@ -664,10 +752,7 @@ async function drawFlow(cv, layer, k, at0, model = "phys") {
       : (x, y) => heightAt(x, y) - usualAt(x, y);
   ctx.fillStyle = isDark() ? "#c9c6d4" : "#f3f2f7";
   ctx.fillRect(0, 0, w, h);
-  paint(ctx, w, h, L.stops, (x, y) => {
-    const p = y * G.W + x;
-    return val(G.gx[p], G.gy[p]);
-  });
+  paint(ctx, w, h, W, H, L.stops, (p) => val(G.gx[p], G.gy[p]));
   polylines(ctx, lines.flowStates, to, "#5d587580", 0.7);
   polylines(ctx, lines.flow, to, "#2a2540", 1);
   const px = (gx, gy) => to(g.w + gx / 2, g.n - gy / 2);
@@ -697,7 +782,7 @@ async function drawFlow(cv, layer, k, at0, model = "phys") {
       for (let lev = 4800; lev <= 6000; lev += 120)
         if (a < lev !== b < lev) {
           const [x, y] = px(i, j + (lev - a) / (b - a));
-          if (x > 24 && x < w - 24 && y > 74 && y < h - 14 && seen.every((s) => Math.hypot(s[0] - x, s[1] - y) > 34)) {
+          if (x > 24 && x < w - 24 && y > 14 && y < h - 14 && seen.every((s) => Math.hypot(s[0] - x, s[1] - y) > 34)) {
             seen.push([x, y]);
             label(ctx, String(lev / 10), x, y, { size: 12, weight: 600, fill: "#17132b", halo: "#fffffff0" });
           }
@@ -752,8 +837,9 @@ const WASATCH = [
   ["Snowbasin", -111.857, 41.21, 1, 0],
 ];
 
-async function drawSnow(cv, region, first, last, ours, sites, close) {
-  const [g, lines, pic] = await Promise.all([getJSON(`data/snow-${region}.json`), getJSON("assets/outline.json"), terrain(region)]);
+async function drawSnow(cv, region, first, last, ours, sites, close, look = "relief") {
+  const K = LOOKS[look],
+    [g, lines, pic] = await Promise.all([getJSON(`data/snow-${region}.json`), getJSON("assets/outline.json"), terrain(`${region}-${K.tone}`)]);
   const mer = (la) => (Math.asinh(Math.tan((la * Math.PI) / 180)) * 180) / Math.PI,
     v = (close && CLOSE[region]) || g;
   const w = cv.clientWidth,
@@ -773,26 +859,37 @@ async function drawSnow(cv, region, first, last, ours, sites, close) {
   const own = (s) => use.reduce((t, i) => t + g.sites[s.code][i], 0);
   const cell = (g.e - g.w) / g.nx,
     top = mer(g.n),
-    val = (lo, my) => at(sum, g.nx, g.ny, Math.max(0, (lo - g.w) / cell - 0.5), Math.max(0, (top - my) / cell - 0.5));
-  ctx.fillStyle = "#8e8c99";
+    spot = (lo, my) => [Math.max(0, (lo - g.w) / cell - 0.5), Math.max(0, (top - my) / cell - 0.5)],
+    val = (lo, my) => at(sum, g.nx, g.ny, ...spot(lo, my)); // the pointer reads NBM itself; the picture is softened
+  const big = w > 520,
+    [PW, PH, fold] = fine(w, h),
+    z = finer(soften(sum, g.nx, g.ny), g.nx, g.ny);
+  ctx.fillStyle = K.tone === "night" ? "#232838" : "#ffffff";
   ctx.fillRect(0, 0, w, h);
-  paint(ctx, w, h, SNOW, (x, y) => val(v.w + x / k, mer(v.n) - y / k));
   if (pic) {
-    ctx.globalCompositeOperation = "hard-light";
-    ctx.globalAlpha = 0.8;
+    ctx.imageSmoothingQuality = "high";
+    ctx.globalAlpha = K.ground;
     ctx.drawImage(pic, (g.w - v.w) * k, (mer(v.n) - top) * k, (g.e - g.w) * k, (top - mer(g.s)) * k);
     ctx.globalAlpha = 1;
-    ctx.globalCompositeOperation = "source-over";
   }
+  paint(
+    ctx,
+    w,
+    h,
+    PW,
+    PH,
+    K.snow,
+    (p) => {
+      const [a, b] = spot(v.w + ((p % PW) + 0.5) / fold / k, mer(v.n) - (((p / PW) | 0) + 0.5) / fold / k);
+      return at(z.v, z.nx, z.ny, 2 * a, 2 * b);
+    },
+    0.72,
+  );
   const L = lines.regions[region];
-  const big = w > 520;
-  polylines(ctx, L.lakes, to, "#22304a", 1);
-  polylines(ctx, L.counties, to, "#17132ba0", big ? 3.4 : 2.6);
-  polylines(ctx, L.counties, to, "#fffffff0", big ? 1.6 : 1.2);
-  polylines(ctx, L.states, to, "#17132b", 5);
-  polylines(ctx, L.states, to, "#fff", 3);
-  polylines(ctx, L.roads, to, "#17132b", big ? 4.6 : 3.6);
-  polylines(ctx, L.roads, to, "#ef4b3b", big ? 3 : 2.2);
+  polylines(ctx, L.counties, to, ...K.county);
+  polylines(ctx, L.states, to, K.state[0], 2.6);
+  polylines(ctx, L.roads, to, K.road[0], big ? 4.4 : 3.6);
+  polylines(ctx, L.roads, to, K.road[1], big ? 2.2 : 1.8);
   polylines(ctx, L.resorts, to, "#17132b", big ? 5 : 4);
   polylines(ctx, L.resorts, to, "#ffe14d", big ? 2.4 : 2);
   for (const [n, lo, la, side] of TOWNS[region]) {
@@ -802,7 +899,7 @@ async function drawSnow(cv, region, first, last, ours, sites, close) {
     ctx.fillRect(x - 5, y - 5, 10, 10);
     ctx.fillStyle = "#17132b";
     ctx.fillRect(x - 3.5, y - 3.5, 7, 7);
-    label(ctx, n, x + side * 10, y + 1, { size: 14, weight: 600, align: side > 0 ? "left" : "right", fill: "#17132b", halo: "#ffffffe6" });
+    label(ctx, n, x + side * 10, y + 1, { size: 14, weight: 600, align: side > 0 ? "left" : "right", fill: K.ink, halo: K.halo });
   }
   /* One line per resort, beside its outline: the name, and our most likely amount if we made a call for exactly these mornings. */
   const size = big ? 18 : 15,
@@ -822,7 +919,7 @@ async function drawSnow(cv, region, first, last, ours, sites, close) {
       ctx.beginPath();
       ctx.moveTo(x, at0);
       ctx.lineTo(left ? bx + wide : bx, y);
-      ctx.strokeStyle = "#17132b";
+      ctx.strokeStyle = K.ink;
       ctx.lineWidth = 2;
       ctx.stroke();
     }

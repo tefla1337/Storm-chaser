@@ -134,6 +134,11 @@
   };
 
   /* ---- shared pieces ---- */
+  /* A legend step, running into the next one as the map's colours do. */
+  const blend = (stops, i) => {
+    const [a, b] = [stops[i][1], stops[i + 1]?.[1]];
+    return a ? (b ? `linear-gradient(to right,${a},${b})` : a) : "var(--line)";
+  };
   /* Every call still standing for a region, GO first and SKIP last, so an early SKIP can't hide a later GO. */
   const calls = (r) => [...(D.decisions[r] || [])].sort((a, b) => "GWS".indexOf(a.call[0]) - "GWS".indexOf(b.call[0]) || (a.from < b.from ? -1 : 1));
   const sign = (c) => `<span class="sign ${c ? esc(c.call) : "none"}">${c ? esc(c.call) : "No call"}</span>`;
@@ -186,6 +191,7 @@
     const ai = names.includes("diff");
     let layer = names[0],
       model = "phys",
+      look = store.get("look") in LOOKS ? store.get("look") : "relief",
       view = store.get("view") in VIEWS ? store.get("view") : "west";
     const chips = (kind, all, on) =>
       all.map(([k, l]) => `<button class="chip" data-${kind}="${k}" aria-pressed="${k === on}">${l.name}</button>`).join("");
@@ -209,7 +215,7 @@
         busy = true;
         try {
           const track = layer === "track";
-          now = await (track ? drawTrack(cv, view, +sl.value, want) : drawFlow(cv, layer, +sl.value, want, model));
+          now = await (track ? drawTrack(cv, view, +sl.value, want, look) : drawFlow(cv, layer, +sl.value, want, model));
           sl.max = now.count - 1;
           sl.disabled = false;
           /* Unless something was tapped while this was drawing: then its own time or slider number goes next. */
@@ -219,22 +225,22 @@
           }
           const t = now.time,
             h = now.hour;
-          wh.innerHTML = `${track ? "6 hours to " : ""}${mt(t, { weekday: track ? "short" : "long", month: "short", day: "numeric" })}, ${mt(t, { hour: "numeric" })}<small>${h ? `${h < 24 ? `${h} hours` : h === 24 ? "1 day" : `${g(h / 24)} days`} after the ${mt(now.run, { weekday: "short", hour: "numeric" })} run` : "Start of the run"}. Mountain Time</small>`;
+          wh.innerHTML = `${mt(t, { weekday: "long", month: "short", day: "numeric" })}, ${mt(t, { hour: "numeric" })} MT<small>Hour ${h} of the run from ${mt(now.run, { weekday: "short", month: "short", day: "numeric" })}, ${mt(now.run, { hour: "numeric" })}</small>`;
           const L = LAYERS[layer],
-            key = (stops, names) => stops.map((s, i) => `<span><i style="background:${s[1] || "var(--line)"}"></i>${names[i]}</span>`).join("");
+            key = (stops, names) => stops.map((s, i) => `<span><i style="background:${blend(stops, i)}"></i>${names[i]}</span>`).join("");
           el.querySelector(".key").innerHTML = track
             ? key(
-                SNOWY,
-                SNOWY.map((s, i) => (i ? s[0] : "Snow") + (i ? '"' : "")),
+                LOOKS[look].snowy,
+                WATER.map((v, i) => (i ? v + '"' : "Snow")),
               )
             : key(L.stops, L.key);
           el.querySelector(".key.rain").innerHTML = track
             ? key(
-                RAINY,
-                RAINY.map((s, i) => (i ? s[0] + '"' : "Rain")),
+                LOOKS[look].rainy,
+                WATER.map((v, i) => (i ? v + '"' : "Rain")),
               )
             : "";
-          el.querySelector(".views").hidden = !track;
+          el.querySelector(".views").hidden = el.querySelector(".looks").hidden = el.querySelector(".cap").hidden = !track;
           el.querySelector(".models").hidden = !ai || track || layer === "diff";
           el.querySelector(".says").textContent = L.says;
           sl.setAttribute("aria-valuetext", wh.textContent);
@@ -294,6 +300,14 @@
             draw();
           }),
       );
+      el.querySelectorAll("[data-look]").forEach(
+        (b) =>
+          (b.onclick = () => {
+            store.set("look", (look = b.dataset.look));
+            el.querySelectorAll("[data-look]").forEach((x) => x.setAttribute("aria-pressed", x === b));
+            draw();
+          }),
+      );
       cv.onpointermove = (e) => {
         const r = cv.getBoundingClientRect(),
           q = now?.read(e.clientX - r.left, e.clientY - r.top);
@@ -308,21 +322,20 @@
       "layer",
       names.map((k) => [k, LAYERS[k]]),
       layer,
-    )}</div><div class="map"><canvas role="img" aria-label="Weather map from the European model; the words below it say what it shows"></canvas><div class="when"></div></div>
-    <div class="play"><button class="btn go">Play</button><input type="range" min="0" max="30" value="0" disabled aria-label="Forecast time"></div><div class="chips scroll models" hidden>${chips("model", Object.entries(MODELS), model)}</div><div class="chips scroll views" hidden>${chips("view", Object.entries(VIEWS), view)}</div><div class="key"></div><div class="key rain"></div><p class="small says" style="border:0;padding:8px 0 0"></p></div>`;
+    )}</div><div class="map"><div class="when"></div><canvas role="img" aria-label="Weather map from the European model; the words below it say what it shows"></canvas></div>
+    <div class="play"><button class="btn go">Play</button><input type="range" min="0" max="30" value="0" disabled aria-label="Forecast time"></div><div class="chips scroll models" hidden>${chips("model", Object.entries(MODELS), model)}</div><div class="chips scroll views" hidden>${chips("view", Object.entries(VIEWS), view)}</div><div class="chips scroll looks" hidden><span>Map look</span>${chips("look", Object.entries(LOOKS), look)}</div><p class="small cap" hidden>Water that fell in the 6 hours before the time shown</p><div class="key"></div><div class="key rain"></div><p class="small says" style="border:0;padding:8px 0 0"></p></div>`;
   }
 
   /* ---- pages ---- */
   function today() {
     const b = D.brief,
-      [head, rest] = sentence((b.pmLead || b.lead).replace(/\*\*/g, "").trim()),
-      /* An afternoon update's own words come before the morning's overview, never under its headline unmarked. */
-      own = rest ? `<p>${esc(rest)}</p>` : "",
-      more = !D.overview.overall
-        ? own
-        : b.pmLead && !D.overview.pm
-          ? `${own}<h3>This morning's overview</h3>${markdown(D.overview.overall)}`
-          : markdown(D.overview.overall);
+      /* The headline is the lead's own bold opening. Under it the overview, then what the afternoon look added. */
+      lead = b.pmLead || b.lead,
+      bold = lead.match(/^\*\*(.+?)\*\*([\s\S]*)/),
+      [head, rest] = bold ? [bold[1].trim().replace(/[:,]$/, ""), bold[2].trim()] : sentence(lead),
+      own = rest ? `<p>${inline(rest.charAt(0).toUpperCase() + rest.slice(1))}</p>` : "",
+      O = D.overview,
+      more = !O.overall ? own : markdown(O.overall) + (b.pmLead && !O.pm ? `<h3>This afternoon</h3>${own}` : "");
     const R = Object.keys(D.regions)
       .flatMap((r) =>
         (calls(r).length ? calls(r) : [undefined]).map((c) => {
@@ -331,12 +344,57 @@
         }),
       )
       .join("");
-    return `<section class="band hero"><div><h1>${esc(head)}</h1><p class="sub">From the brief of ${wd(b.day)} ${md(b.day)}${b.pmLead ? ", afternoon update" : ""}. <a href="${esc(b.url)}">Read all of it</a></p><div class="lead">${more}</div><div class="calls">${R}</div></div>
+    return `<section class="band hero"><div><h1${head.length > 48 ? ' class="long"' : ""}>${esc(head)}</h1><p class="sub">From the brief of ${wd(b.day)} ${md(b.day)}${b.pmLead ? ", afternoon update" : ""}. <a href="${esc(b.url)}">Read all of it</a></p><div class="lead">${more}</div><div class="calls">${R}</div></div>
     <div>${flowMap("flow-s", ["track", "shape"])}</div></section>
   <section class="band panel md"><h2>On the radar</h2>${radar(b)}</section>
   <section class="band"><h2>Which days have snow in the models</h2><p class="sub">Average share of members, across five ensembles, with 0.04" or more of water that day (1 mm). It is about timing. It does not say how much.</p>${wetGrid(["CLN", "JHRV", "CABTP", "SMASS", "STORM"].map((c) => [D.sites[c].name, siteWet(c)]))}</section>
-  <section class="band panel md"><h2>The big picture</h2><br>${markdown(b.picture)}</section>`;
+  <section class="band panel md"><h2>The big picture</h2><br>${markdown(b.picture)}</section>${questions()}`;
   }
+  /* The brief's questions wait at the end of the page, and a count of them stays in the header until each is dealt with. The page can't
+     take an answer itself (it is only files), so it hands over the question ready to answer in the forecast chat. */
+  const askKey = (x) => `asked-${D.brief.day}-${x.when}`,
+    asks = () => (D.brief.rows || []).filter((x) => x.ask && !store.get(askKey(x)));
+  function questions() {
+    const Q = asks();
+    if (!Q.length) return "";
+    return `<section class="band" id="questions"><h2>Before you go: ${Q.length === 1 ? "one question" : `${Q.length} questions`}</h2>${Q.map(
+      (x) =>
+        `<div class="ask"><p class="small">${esc(x.where)}, ${esc(x.when)}</p><p>${inline(x.ask.charAt(0).toUpperCase() + x.ask.slice(1))}</p><div class="row"><button class="btn" data-copy="${esc(x.when)}">Copy it to answer in chat</button><button class="btn" data-done="${esc(x.when)}">Done, hide it</button><span class="small" role="status"></span></div></div>`,
+    ).join("")}</section>`;
+  }
+  function askCount() {
+    const n = asks().length,
+      el = $("#asks");
+    el.hidden = !n;
+    el.textContent = n === 1 ? "1 question" : `${n} questions`;
+  }
+  addEventListener("click", async (e) => {
+    const b = e.target.closest?.("[data-copy],[data-done],[data-questions]");
+    if (!b) return;
+    if (b.dataset.questions != null) {
+      e.preventDefault();
+      if (!$("#questions")) {
+        location.hash = "today";
+        await new Promise((ok) => setTimeout(ok, 60));
+      }
+      $("#questions")?.scrollIntoView({ behavior: "smooth" });
+      return;
+    }
+    const x = D.brief.rows.find((q) => q.ask && q.when === (b.dataset.copy || b.dataset.done));
+    if (b.dataset.done) {
+      store.set(askKey(x), "1");
+      const box = $("#questions");
+      box.outerHTML = questions();
+      return askCount();
+    }
+    const said = b.parentElement.querySelector("[role=status]");
+    try {
+      await navigator.clipboard.writeText(`About the ${md(D.brief.day)} brief, ${x.where}, ${x.when}: ${x.ask.replace(/\*\*/g, "")}\n\nMy answer: `);
+      said.textContent = "Copied. Paste it in your forecast chat and finish the last line.";
+    } catch {
+      said.textContent = "Your browser blocked copying. Select the question above instead.";
+    }
+  });
   /* What is coming, one row each: the call, the days and place in larger type, the point first, the rest smaller, a question to answer set apart. */
   function radar(b) {
     if (!b.rows) return "<br>" + markdown(b.radar);
@@ -345,7 +403,7 @@
       .map((x) => {
         const [first, rest] = sentence(x.text);
         return `<div>${x.call ? `<span class="sign ${x.call}">${x.call}</span>` : `<span class="sign none">Ahead</span>`}<div class="what"><h3>${esc(x.where)}</h3><b>${esc(x.when)}</b>${x.tier ? `<small>${esc(x.tier)}</small>` : ""}</div>
-    <div class="says"><p>${x.status ? `<strong>${esc(cap(x.status))}.</strong> ` : ""}${inline(cap(first))}</p>${rest ? `<p class="rest">${inline(rest)}</p>` : ""}${x.ask ? `<p class="ask"><b>Question for you</b>${inline(cap(x.ask))}</p>` : ""}</div></div>`;
+    <div class="says"><p>${x.status ? `<strong>${esc(cap(x.status))}.</strong> ` : ""}${inline(cap(first))}</p>${rest ? `<p class="rest">${inline(rest)}</p>` : ""}${x.ask ? `<p class="rest"><a href="#questions" data-questions>Has a question for you, at the end of this page</a></p>` : ""}</div></div>`;
       })
       .join("")}</div>`;
   }
@@ -580,7 +638,11 @@
       close = true,
       map = null;
     el.innerHTML = `<div class="chips scroll days">${f.map((d) => `<button class="chip" data-d="${d}">${wd(d)}<small>${md(d)}</small></button>`).join("")}</div><div class="row" style="margin-bottom:12px">${wins.map((k) => `<button class="btn" data-a="${k.first}" data-b="${k.last}">Our call: ${md(k.first)}–${num(k.last)}</button>`).join("")}${f.length > 2 ? `<button class="btn" data-a="${f[0]}" data-b="${f[2]}">Next 3 mornings</button>` : ""}${f.length > 6 ? `<button class="btn" data-a="${f[0]}" data-b="${f[6]}">Next 7</button>` : ""}${CLOSE[r] ? `<button class="btn" id="zoom">Whole area</button>` : ""}</div>
-    <div class="snow"><div><div class="map"><canvas role="img" aria-label="Snowfall map from the National Blend of Models"></canvas><div class="when"></div></div><div class="key">${SNOW.map(([v, c]) => `<span><i style="background:${c}"></i>${v}"</span>`).join("")}</div></div><div id="same"></div></div>`;
+    <div class="snow"><div><div class="map"><div class="when"></div><canvas role="img" aria-label="Snowfall map from the National Blend of Models"></canvas></div><div class="chips scroll looks"><span>Map look</span>${Object.entries(
+      LOOKS,
+    )
+      .map(([k, l]) => `<button class="chip" data-look="${k}">${l.name}</button>`)
+      .join("")}</div><div class="key"></div></div><div id="same"></div></div>`;
     const cv = el.querySelector("canvas"),
       draw = async () => {
         el.querySelectorAll("[data-d]").forEach((x) => x.setAttribute("aria-pressed", x.dataset.d >= a && x.dataset.d <= b));
@@ -589,7 +651,13 @@
           `${n > 1 ? `${wd(a)} to ${wd(b)} morning reports` : `${wd(a)} morning report`}<small>5 am ${md(plus(a, -1))} to 5 am ${md(b)}. NBM run ${mt(D.snow[r].run, { weekday: "short", hour: "numeric" })}</small>`;
         const ours = Object.fromEntries(sites.flatMap((s) => s.calls.filter((k) => k.first === a && k.last === b).map((k) => [s.code, k])));
         try {
-          map = await drawSnow(cv, r, a, b, ours, sites, close);
+          const look = store.get("look") in LOOKS ? store.get("look") : "relief",
+            stops = LOOKS[look].snow;
+          el.querySelectorAll("[data-look]").forEach((x) => x.setAttribute("aria-pressed", x.dataset.look === look));
+          el.querySelector(".key").innerHTML = stops
+            .map(([v], i) => `<span><i style="background:${blend(stops, i)}"></i>${v < 1 ? "TR" : v + '"'}</span>`)
+            .join("");
+          map = await drawSnow(cv, r, a, b, ours, sites, close, look);
           el.querySelector("#same").innerHTML = sameMornings(sites, ours, a, b, map);
         } catch (e) {
           el.querySelector(".when").textContent = "The snow map didn't load";
@@ -616,6 +684,13 @@
           a = x.dataset.a;
           b = x.dataset.b;
           half = false;
+          draw();
+        }),
+    );
+    el.querySelectorAll("[data-look]").forEach(
+      (x) =>
+        (x.onclick = () => {
+          store.set("look", x.dataset.look);
           draw();
         }),
     );
@@ -724,7 +799,7 @@
       ? `<div class="scroll"><div class="grid" style="grid-template-columns:72px repeat(${steps.length},minmax(70px,1fr));min-width:${72 + 73 * steps.length}px"><span class="r"></span>${steps.map((x) => `<span class="d ${mtHour(x.t) === 5 ? "we" : ""}">${mt(x.t, { weekday: "short" })}<br>${mt(x.t, { hour: "numeric" })}</span>`).join("")}
       <span class="r">Snow</span>${steps
         .map((x) => {
-          const k = SNOW.filter((q) => q[0] <= x.snow).at(-1);
+          const k = SNOW_DAY.filter((q) => q[0] <= x.snow).at(-1);
           return `<span style="${k ? `background:${k[1]};color:${k[0] >= 4 && k[0] <= 12 ? "#fff" : "#17132b"};font-weight:700` : ""}">${x.snow == null ? "–" : x.snow ? x.snow.toFixed(1) + '"' : "0"}</span>`;
         })
         .join("")}
@@ -850,6 +925,7 @@
     draws = [];
     hide();
     $("#main").innerHTML = PAGES[p]();
+    askCount();
     document.title = p === "today" ? "Storm Chaser" : `${p === "outlook" ? "Long range" : D.regions[p].name} | Storm Chaser`;
     document.querySelectorAll("#nav a").forEach((a) => {
       if (a.hash === "#" + p) {

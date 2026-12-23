@@ -4,7 +4,7 @@
 Usage: python3 pipeline/app_assets.py --out app/assets [--only flow|states|terrain]
 Needs numpy, Pillow, shapely, scipy (for netCDF 3/4 reading: netCDF4) and network. Nothing here changes from day to day:
 - outline.json   coast, country and state lines (Natural Earth, public domain), thinned, as [lon, lat, ...] lists;
-                 `flow` for the big map, `regions` (states, counties, interstates, lakes) for the state maps.
+                 `flow` for the big maps and `west` finer for the storm track, `regions` (states, counties, interstates, lakes) for the state maps.
 - normal500.json the 1991-2020 average 500 hPa height for each month on the reanalysis's own 2.5 degree grid
                  (NOAA PSL, NCEP/NCAR Reanalysis 1), so the flow map can show ridges and troughs as a difference
                  from normal. The forecast is ECMWF's; the two systems differ by a few metres, far below what is drawn.
@@ -128,6 +128,10 @@ def outline(out):
     res = {"flow": lines("ne_50m_coastline", f, 0.06) + lines("ne_50m_admin_0_boundary_lines_land", f, 0.06),
            "flowStates": lines("ne_50m_admin_1_states_provinces_lines", f, 0.05,
                                lambda p: (p.get("adm0_a3") or p.get("ADM0_A3")) in ("USA", "CAN")), "regions": {}}
+    # the same, finer, for the storm track map, which comes in closer
+    t = (TRACK["w"], TRACK["e"], TRACK["s"], TRACK["n"])
+    res["west"] = lines("ne_10m_coastline", t, .01) + lines("ne_10m_admin_0_boundary_lines_land", t, .01)
+    res["westStates"] = lines("ne_10m_admin_1_states_provinces_lines", t, .01, lambda p: (p.get("adm0_a3") or p.get("ADM0_A3")) in ("USA", "CAN"))
     for k, r in REGIONS.items():
         box = (r["w"] - .1, r["e"] + .1, r["s"] - .1, r["n"] + .1)
         res["regions"][k] = {

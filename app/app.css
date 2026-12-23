@@ -245,16 +245,12 @@ main {
   touch-action: pan-y;
 }
 .map .when {
-  position: absolute;
-  left: 10px;
-  top: 10px;
-  background: var(--bg);
   color: var(--ink);
-  padding: 7px 11px 4px;
-  border-radius: 5px;
+  padding: 9px 14px 6px;
   font-weight: 700;
+  font-size: 18px;
   line-height: 1.25;
-  pointer-events: none;
+  min-height: 56px;
 }
 .map .when small {
   display: block;
@@ -745,23 +741,6 @@ footer p {
   .key {
     font-size: 11px;
   }
-  .map .when {
-    position: static;
-    border-radius: 0;
-    padding: 0 0 8px;
-    min-height: 50px;
-  }
-  .map {
-    display: flex;
-    flex-direction: column-reverse;
-    background: none;
-  }
-  .map canvas {
-    border-radius: 8px;
-  }
-  .panel .map .when {
-    background: none;
-  }
   .bar {
     flex-wrap: wrap;
     padding-top: 10px;
@@ -787,6 +766,9 @@ footer p {
 }
 .odds.falls div {
   background: light-dark(#e8e6f1, #2a263b);
+}
+h1.long {
+  font-size: clamp(26px, 2.9vw, 36px);
 }
 .lead p {
   margin-bottom: 0.7em;
@@ -828,15 +810,41 @@ footer p {
   font-size: 14px;
   color: var(--dim);
 }
-.radar .ask {
-  margin-top: 10px;
-  padding: 8px 12px;
-  border-radius: 6px;
-  background: var(--soft);
+.ask {
+  max-width: 760px;
+  margin-top: 14px;
+  padding: 14px 18px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
 }
-.radar .ask b {
-  display: block;
-  font-size: 13px;
+.ask p {
+  margin-bottom: 10px;
+}
+#asks {
+  flex: none;
+  padding: 7px 12px 5px;
+  border-radius: 99px;
+  background: #ffd23f;
+  color: #231a00;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+#asks[hidden] {
+  display: none;
+}
+.looks {
+  align-items: center;
+  margin-top: 10px;
+}
+.looks span,
+.cap {
+  color: var(--dim);
+  font-size: 14px;
+}
+.cap {
+  margin: 12px 0 4px;
 }
 @media (max-width: 760px) {
   .radar > div {
