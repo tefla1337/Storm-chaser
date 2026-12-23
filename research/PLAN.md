@@ -2041,6 +2041,59 @@ still works. It is not new evidence that the ensembles warn.
 **Built in** `pipeline/bigday_ens.py carry`; tests in `pipeline/test_bigday_ens.py`. One run.
 **Done Dec 23:** run at 3c127df. HOLDS (`research/backtest.md`, same section, item 7). **Live** (`pipeline/bigday_flag.py`): both sides are read 6 am to 6 am MT, two hours later than here, because NBM's stored days run that way.
 
+## 18. RRFS and HRRR at the resorts this fall, against the snow gauges (rules fixed Dec 23 2026, before any fall value at the resorts was set beside a gauge)
+**Why.** Aybars asked for the fall's runs at Copper, A-Basin and Winter Park themselves (`DECISIONS.md`, Dec 22), and nobody was to grade them before
+these rules. **Gate:** the Jan 3 review of whether to keep, narrow or drop short-range models (`TODO.md`). What this can add there is one thing: whether
+either model's amounts ran clearly wet or dry at his hills, so that a number read off it is not taken at face value.
+
+**It cannot name the closer model, whatever it shows.** One fall holds too few storms: on the 70 station days Oct 2 to Dec 10 some gauge had 0.1"+ on
+39, in 17 runs of wet days, against the 20 non-tied storm blocks over three seasons that `ROADMAP.md` §3 asks for. NBM is not here (our
+stored NBM starts Dec 13), so nothing below says short range beats or trails it; §10 has HRRR against NBM. A pull of fall NBM is not proposed: it would meet the same few storms.
+
+**Seen before these rules.** Gauge totals and wet-day counts for the fall; that every run is saved. The scorecard has printed RRFS and HRRR water errors at the
+*plume* sites since Nov 26, so the plume-site pairs below (Loveland Basin, Berthoud Summit) are not blind for those days. No fall error at a resort point was computed or read.
+
+**Pairs: one gauge, one saved point, within 2.5 km (`CO_LOCATED_KM`).** Never the mean of two gauges, never pooled into one place.
+| Gauge | Read at | Apart |
+|---|---|---|
+| Copper Mountain | Copper, resort point | 2.1 km |
+| Grizzly Peak | A-Basin, resort point | 2.2 km |
+| Loveland Basin | A-Basin, plume site | 1.5 km |
+| Berthoud Summit | Winter Park, plume site | 0.9 km |
+
+**Winter Park's resort point is not graded:** its only gauge is 9.0 km away, at Berthoud Pass. Its forecasts enter only the last table below.
+
+- **Forecast:** water. RRFS = the mean of the control and every listed member; HRRR = its one run. **Main read: the night-before run** (the 18z of D-1); the
+  morning-of run (06z of D) is printed beside it and decides nothing. Run choice, windows and no-row rules are the scorecard's (`score_forecasts.py` header, "RRFS rows"),
+  for runs of Oct 1 to Dec 10: night-before days Oct 2 to Dec 11, morning-of Oct 1 to Dec 10.
+- **Truth:** SNOTEL daily water (NRCS), D's value = the reading at the start of D+1 minus the one at the start of D (midnight PST, the 08Z the save holds). Fetched once
+  and stored with its date beside the results. A day with a missing reading, or a fall in the gauge, is left out for both models at that pair and counted.
+- **A day counts for both models or neither** at a pair. **Early** = days to Nov 2; **late** = from Nov 3, the day RRFS became operational (§6).
+
+**The reading: did a model run wet or dry?** Per model and pair, ratio = total forecast water ÷ total gauge water over all counted days, dry ones included.
+- **Ran wet:** the ratio is 1.33 or more at three or more of the four pairs; the four pairs' totals summed give 1.33 or more in the early part *and* the late part; and
+  still do over the whole fall with the one storm that adds most to forecast minus gauge taken out. **Ran dry:** the mirror, 0.75 or less, taking out the storm that adds most to gauge minus forecast.
+- **Neither shown:** anything else. Never worded as "about right" or "unbiased".
+- Why a third: the gauges read in 0.1" steps and miss some windblown snow, which alone makes a model look wet. A smaller lean could be the gauge, so it gets no label.
+- *Storm* here: a run of consecutive dates on which any of the four gauges, or either model at any pair's point, had 0.1"+ (§6's block; the same storms for both models).
+
+**What a label can do.** One line at the Jan 3 review: "this fall <model>'s water ran about X times the gauge near <places>". A change to how a brief reads that model's amounts
+is proposed only if the winter days (Dec 12 on, the same four pairs and ratio, from the stored ledgers) lean the same way (above 1 for wet, below 1 for dry); Aybars decides. No rule
+card, no model weight, no correction factor, and nothing about snow inches: this is water. Neither shown changes nothing.
+
+**Printed beside, no label, no verdict.**
+1. Per model and pair: days, wet days (gauge 0.1"+), both totals, average miss on all days and on days the gauge or either model had 0.1"+.
+2. Every day a gauge had 0.3"+, one line each: gauge, RRFS, HRRR. Picked by what fell, so it shows misses and not false alarms; the page says so. Beside it, the days
+   either model said 0.3"+ and the gauge had under 0.1".
+3. How many storms each model was nearer on (average miss over the pairs), as a count with its total. No test and no "closer" in the text.
+4. For all three resorts, forecast water at the resort ÷ at the plume site, per model: how much the old point misstated the hill, by the model's own account. No gauge is involved.
+
+**The live scorecard stays as it is.** Its resort rows keep starting with runs of Dec 11 (`RESORT_FIRST_RUN`); the fall is read once, on its own page, and never added to those rows.
+
+**Order of work.** (1) A short script that reads the save and the gauges, tested on invented data: a planted wet model is labelled, one wet at two pairs or in one part or through one storm is not,
+swapping the models swaps the labels, a missing day drops for both. (2) It first prints counts only (days, storms, days left out). (3) One run, one reading in `research/backtest.md`, before Jan 3.
+One PR, one builder and one reviewer on different models.
+
 ## Order
 1. Done Dec 15: the archive probe; the Rendezvous Bowl record; the first extraction sample (result and next
    step on `research-data`, `extraction-sample/RESULT.md`); the Hours fill, which mostly failed
@@ -2057,3 +2110,4 @@ still works. It is not new evidence that the ensembles warn.
 9. Done Dec 22: §14's ECMWF against GEFS test (`research/backtest.md`, "ECMWF against GEFS"); its proposal waits for Aybars.
 10. Done Dec 22: §15's two more Alta flow claims (`research/backtest.md`, "Two more Alta flow claims").
 11. Done Dec 22: §17's test of whether the ensembles warn of big days (`research/backtest.md`, "Do the ensembles warn of big days?"); its proposal waits for Aybars.
+12. Added Dec 23: §18's fall reading of RRFS and HRRR water at the three resorts (rules reviewed first, then the script and one run, before Jan 3).
