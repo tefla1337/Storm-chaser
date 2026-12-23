@@ -314,9 +314,9 @@ process, advocate.
   on the bar; n = 2 at one stake, so how often the grade would differ is unknown.
   `snow_since_close` now keeps the number where the source prints it: of the scored stakes only
   Steamboat summit and (Dec 22) Copper so far; Alta and Grand Targhee need their hours settled first (`pipeline/obs.json`
-  `since_close`). Proposal: once enough mornings carry both, decide whether the grade moves to the overnight number, by a
-  rule (count needed, what would move it, what a stake with no such number does) written before those mornings are
-  read. (Claude, Dec 21)
+  `since_close`). **Dec 22, Copper:** 7" in 24 h, 5" since close; Aybars found 4-5" in most spots, about 7" on runs that had not been open the day before, and gave it 4/5. By since close at 6" that day would be a miss.
+  **Decided (Aybars, Dec 22):** the grade stays on the 24 h; both numbers are shown (`DECISIONS.md`). *Left:* the brief's day-trip lines should give both, forecast and reported. A weighting is Aybars's to set: his 1-5 ratings
+  on days when the two differ are the evidence to bring, and they will be few (about six such storms are needed for even a one-sided record, likely years), so don't fit one. (Claude, Dec 22)
 - [build] **The Utah RRFS test (PR 123) has two loose ends.** The first save and page ran clean on GitHub (Dec 22).
   (1) NBM's hourly snow is read by two fetchers,
   `shortrange_save.nbm_hours` and `blend_archive_fetch.py` `asnow1h` (PR 122): merge them into one later. (2) "Inside 12 hours"
