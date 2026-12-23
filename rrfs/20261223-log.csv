@@ -33,3 +33,8 @@ run_utc,site,part,status,detail
 2026122312,STORM,B,verified,"14 hours, worst 0.0064 in, tolerance 0.0151 in (2.5 px)"
 2026122312,*,H,fetch,requests=12 MB=5.8
 2026122312,*,H,done,"requests=12 MB=5.8 fetches=1 leads=1,23,24,25"
+2026122318,*,A,members,n=5 listed besides the control: m001 m002 m003 m004 m005
+2026122318,*,A,fetch,requests=236 MB=95.3
+2026122318,*,A,done,"requests=236 MB=95.3 fetches=1 leads=12,13,14,17,18,19,36,37,38,41,42,43,60"
+2026122318,*,H,fetch,requests=6 MB=3.3
+2026122318,*,H,done,"requests=6 MB=3.3 fetches=1 leads=14,38"
