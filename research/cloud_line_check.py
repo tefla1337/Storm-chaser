@@ -98,15 +98,14 @@ def show(rows, line, place="both"):
     print(f"  {line:5}{place:17} skill {s:.2f}   flat days caught {a} of {n}, others called flat {c} of {m}")
 
 
-def main(cache):
-    pathlib.Path(cache).mkdir(parents=True, exist_ok=True)
-    start = lambda d: dt.datetime(d.year, d.month, d.day, tzinfo=UTC) - dt.timedelta(BACK)
-    h = 24 * BACK
-    jobs = [(k, start(d), f, cache) for s in SPANS for d in days(s) for k, f in (("cloud", h + 15), ("cloud", h + 18), ("cloud", h + 21), ("snow", h + 18), ("snow", h + 24))]
+def gather(cache, truth, spans=SPANS, back=BACK):
+    """{span: [(station, day, cloud, snow, was it flat)]}"""
+    start = lambda d: dt.datetime(d.year, d.month, d.day, tzinfo=UTC) - dt.timedelta(back)
+    h, rows = 24 * back, {}
+    jobs = [(k, start(d), f, cache) for s in spans for d in days(s) for k, f in (("cloud", h + 15), ("cloud", h + 18), ("cloud", h + 21), ("snow", h + 18), ("snow", h + 24))]
     with cf.ProcessPoolExecutor(4) as pool:
         got = dict(pool.map(pull, jobs, chunksize=5))
-    truth, rows = measured(), {}
-    for s in SPANS:
+    for s in spans:
         rows[s] = []
         for d in days(s):
             r = start(d).date()
@@ -114,7 +113,26 @@ def main(cache):
             for name in lc.STATIONS:
                 if all(c) and all(w) and (name, d) in truth:
                     rows[s].append((name, d, sum(x[name] for x in c) / 3, sum(x[name] for x in w), truth[name, d]))
-        print(f"{s}: {len(rows[s])} station-days on {len({r[1] for r in rows[s]})} days, {sum(r[4] for r in rows[s])} flat")
+        print(f"{s}, {back} days back: {len(rows[s])} station-days on {len({r[1] for r in rows[s]})} days, {sum(r[4] for r in rows[s])} flat")
+    return rows
+
+
+def evening_before(cache, light, truth):
+    """Added after the result: the cloud lines and HRRR's direct sun on the same days from the same evening. light: light_check.py's cache."""
+    rows = gather(cache, truth, ["pick"], 0)["pick"]
+    for line in LINES:
+        show(rows, line)
+    sun = lambda name, d: [json.loads((pathlib.Path(light) / f"hrrr-{d:%Y%m%d}00-{f}.json").read_text())["beam"][name] for f in lc.LEADS]
+    s, a, n, c, m = lc.skill([(sum(b < lc.al.SHINES for b in sun(r[0], r[1])) >= 4, r[4]) for r in rows])
+    print(f"  direct sun, the app's day rule: skill {s:.2f}   flat days caught {a} of {n}, others called flat {c} of {m}")
+
+
+def main(cache, light=None):
+    pathlib.Path(cache).mkdir(parents=True, exist_ok=True)
+    truth = measured()
+    if light:
+        return evening_before(cache, light, truth)
+    rows = gather(cache, truth)
     print("\nPICK")
     for line in LINES:
         show(rows["pick"], line)
@@ -143,4 +161,12 @@ def main(cache):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    main(*sys.argv[1:3])
+
+# RESULT (Dec 23 2026): the app keeps its line. 50 was picked, and on Jan to Mar 2026 it was ahead by 0.15 (90% range 0.03 to 0.27) but failed (b): only 37 of
+#   the 84 days it called flat were flat. The old line caught 21 of 42 flat days there and called 15 of 138 others flat; three days ahead on Nov 15 to
+#   Dec 21, 20 of 33 and 2 of 41. So the snow clause does the work that the 87.5% line alone does not (light_check.py scored that line alone, by the hour).
+# DESCRIPTION, seen after the test and so not a choice: in the test months 75 caught 28 of 42 with 18 of 138 others, and 62.5 caught 30 with 24. Either
+#   could be tested once on days from Dec 24 2026 on.
+#   With light_check.py's cache as a second argument: from the evening before, Nov 15 to Dec 21, the old line caught 15 of 33 flat days and called 1 of 41
+#   others flat; HRRR's direct sun, by the app's day rule, 26 of 33 and 3 of 41.
