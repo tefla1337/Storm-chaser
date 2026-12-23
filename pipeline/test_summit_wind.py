@@ -174,9 +174,14 @@ assert len(rows(L / "lifts/status-2027-01.csv")) == 2
 # a feed that answers with something else fails; it is never saved as empty
 for resort, text in (("Winter Park", URLS[S.SOURCES["Steamboat"][0]]), ("Copper", "[]"), ("Alta", "<html></html>"),
                      ("Alta", alta.replace("false", '"no"')), ("Jackson", URLS[S.SOURCES["Jackson"][0]].replace("MPH", "KPH")),
-                     ("Steamboat", URLS[S.SOURCES["Steamboat"][0]].replace('"WindStrengthMph": 28', '"WindStrengthMph": "calm"')),
                      ("Snowbird", '{"error": "x"}')):
     assert "feed changed" in (S.look(resort, lambda url: text)["error"] or ""), (resort, text[:60])
+# an odd or missing sensor is stored empty; the lift status beside it, which nobody else keeps, is still saved
+for a, b in (('"WindStrengthMph": 28', '"WindStrengthMph": "calm"'), ('"Name": "Storm Peak"', '"Name": "--"')):
+    text = URLS[S.SOURCES["Steamboat"][0]]
+    assert a in text
+    odd, good = S.look("Steamboat", lambda url: text.replace(a, b)), S.look("Steamboat", lambda url: text)
+    assert odd["error"] is None and odd["lifts"] == good["lifts"] and odd["sensors"] != good["sensors"]
 
 
 def down(url):
@@ -190,7 +195,7 @@ assert set(S.look("Copper", lambda url: twins)["lifts"]) == {"Gem [a]", "Gem [b]
 assert S.lifts_due(tmp / "none", t1, 50)
 assert not S.lifts_due(L, jan + H + 49 * dt.timedelta(minutes=1), 50) and S.lifts_due(L, jan + H + 50 * dt.timedelta(minutes=1), 50)
 
-# the command: red when a feed fails, after saving the others
+# the command: a failed feed is logged and warned about, and the others are saved
 S.fetch, S.time.sleep = (lambda url, timeout=40: "gone" if "alta.com" in url else URLS[url]), lambda s: None
 assert S.main(["lifts", "--out", str(tmp / "cmd")]) == 0          # a warning, not a red run every hour
 assert [r["resort"] for r in rows(tmp / "cmd/lifts/log.csv") if r["status"] == "failed"] == ["Alta"] and rows(next((tmp / "cmd/lifts").glob("sens*")))

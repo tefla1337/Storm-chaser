@@ -338,10 +338,12 @@ def check_summit(saved, now):
             lines.append(f"STOP  {name}: could not read it on the summit-wind branch")
             bad.append(name)
             continue
-        if part == "lifts":   # the resort read longest ago speaks for all
-            good = {r["resort"]: summit_wind.when(r["fetched_utc"]) for r in rows if r["status"] == "ok"}
-            worst = min(summit_wind.SOURCES, key=lambda k: good.get(k, datetime.min.replace(tzinfo=timezone.utc)))
-            last, name = good.get(worst), f"{name} ({worst})"
+        if part == "lifts":   # every resort past the limit is named; the one read longest ago gives the age
+            never = datetime.min.replace(tzinfo=timezone.utc)
+            good = {k: never for k in summit_wind.SOURCES} | {r["resort"]: summit_wind.when(r["fetched_utc"]) for r in rows if r["status"] == "ok"}
+            late = [k for k in summit_wind.SOURCES if (now - good[k]).total_seconds() / 3600 > limit]
+            last = min(good[k] for k in summit_wind.SOURCES)
+            last, name = None if last == never else last, name + (f" ({', '.join(late)})" if late else "")
         else:
             last = summit_wind.last_recent(rows)
         age = (now - last).total_seconds() / 3600 if last else None

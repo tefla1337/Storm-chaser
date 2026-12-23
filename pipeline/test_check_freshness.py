@@ -251,6 +251,9 @@ wbad = lambda saved, when=now: cf.check_summit(saved, when)[1]
 assert wbad(summit(14, 60)) == [] and wbad(summit(15, 60)) == ["summit lifts (Alta)"] and wbad(summit(14, 61)) == ["summit wind"]
 assert wbad(summit(lift="failed")) == ["summit lifts (Alta)"] and wbad(summit(wind="missing")) == ["summit wind"]
 assert wbad(summit(lag=24 * 30)) == ["summit wind"]                               # a fill of old hours does not hide a stopped save
+two = summit()
+two["lifts"] = [r for r in two["lifts"] if r["resort"] not in ("Alta", "Copper")]
+assert wbad(two) == ["summit lifts (Copper, Alta)"]                              # every dead feed is named
 both, day = ["summit lifts", "summit wind"], timedelta(days=1)
 none = dict.fromkeys(("lifts", "wind"), NOT_STARTED)
 assert wbad(none, cf.SUMMIT_STARTS - day) == [] and wbad(none, cf.SUMMIT_STARTS) == both

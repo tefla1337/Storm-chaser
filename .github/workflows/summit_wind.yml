@@ -61,7 +61,7 @@ jobs:
 
       - name: Is a wind save due?
         id: due
-        run: python3 main/pipeline/summit_wind.py due --out out | tee -a "$GITHUB_OUTPUT"
+        run: python3 main/pipeline/summit_wind.py due --out out >> "$GITHUB_OUTPUT"
 
       - name: Save lift status and sensors
         run: |

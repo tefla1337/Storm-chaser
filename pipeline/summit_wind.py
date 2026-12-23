@@ -259,12 +259,13 @@ def clean(v):
 
 
 def number(v):
-    """As printed; anything that is not a number is a changed feed."""
+    """As printed. Something that is not a number is stored empty with a warning: an odd sensor must not cost the lift status beside it."""
     s = clean(v)
     try:
         float(s or 0)
     except ValueError:
-        raise LayoutError(f"not a number: {s!r}")
+        print(f"::warning::sensor value is not a number: {s!r}")
+        return ""
     return s
 
 
@@ -276,8 +277,6 @@ def mtnpowder(name):
         sensors = [(clean(c["FeedSavedTime"]), clean(c["Name"]), number(c["WindStrengthMph"]), number(c["WindGustsMph"]),
                     clean(c["WindDirection"]), number(c["TemperatureF"]))
                    for c in d["CurrentConditions"].values() if clean(c["Name"])]
-        if not sensors:
-            raise LayoutError("no sensors")
         return sensors, [(x["Name"], x["Status"], x["UpdateDate"], x["Id"]) for a in d["MountainAreas"] for x in a["Lifts"]]
     return parse
 
@@ -290,8 +289,6 @@ def jackson(text):
         if wind.get("unit", "MPH") != "MPH" or temp.get("unit", "FAHRENHEIT") != "FAHRENHEIT":
             raise LayoutError(f"units changed: {wind.get('unit')} {temp.get('unit')}")
         sensors.append((d["respTimestamp"], clean(c["name"]), number(wind.get("value")), "", "", number(temp.get("value"))))
-    if not sensors:
-        raise LayoutError("no sensors")
     return sensors, [(x["name"], x["openingStatus"], "", x["id"]) for x in d["lifts"].values()]
 
 
@@ -463,11 +460,11 @@ def cmd_wind(a):
                     print(f"::warning::{stamp(t)} is not in NOAA's archive ({detail})")
                 bad += status == "failed"
             if len(results) < len(part):
-                print("::error::stopped early: NOAA's archive is not answering")
+                print("::warning::stopped early: NOAA's archive is not answering")
                 break
     if bad:
-        print(f"::error::{bad} hours failed; the next run asks again")
-    return 1 if bad else 0
+        print(f"::warning::{bad} hours failed; the next run asks again")
+    return 0          # NOAA keeps the files; check_freshness.py goes red when no new hour has come for 60 h
 
 
 def hour_arg(s):
