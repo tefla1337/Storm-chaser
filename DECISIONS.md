@@ -15,7 +15,8 @@ Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memor
 
 ## 2026-12-23
 - When ECMWF and GEFS are far apart 3 to 8 days out, the brief shows both and starts the most likely at the middle, never at GEFS alone; in Colorado the middle is rounded to ECMWF's side (drafted on the card for PR 149, option "Merge and draft the rule"; merged on his yes, PR 150). → `playbook/model-trust.md` "ECMWF and GEFS far apart"
-- The big-day test is merged (PR 155) and its warning gets built: shown at Alta only, 1 to 2 days out, logged silently elsewhere, moving no number; asked again before it goes live (card, "Merge and build the warning"). → `research/backtest.md` "Do the ensembles warn of big days?"
+- The Alta big-day warning is logged daily and not shown in briefs for now; scored by Apr 30 2027, or sooner at 20 warned rows, before it can earn a place (card for PR 157, "Merge and log it quietly"). Replaces the "shown at Alta" part of the line below. → `TODO.md`, `research/backtest.md` "Do the ensembles warn of big days?" item 7
+- The big-day test is merged (PR 155) and its warning gets built: ~~shown at Alta only, 1 to 2 days out, logged silently elsewhere~~, moving no number; asked again before it goes live (card, "Merge and build the warning"). → `research/backtest.md` "Do the ensembles warn of big days?"
 
 ## 2026-12-22
 - 6"+ totals first due 4 to 9 report mornings out start at the wider range past storms needed, with the likely band and odds beside it (decision card for PR 154, option "Merge and start using it"). → `playbook/model-trust.md` "Ranges widen with distance"
