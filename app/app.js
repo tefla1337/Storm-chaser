@@ -1316,9 +1316,11 @@
       D.snow = d.snow || {};
       const old = (Date.now() - Date.parse(D.made)) / 36e5;
       $("#asof").textContent = `Updated ${mt(D.made, { weekday: "short", hour: "numeric", minute: "2-digit" })}`;
-      if (old > 8) {
+      const when = mt(D.made, { weekday: "long", hour: "numeric", minute: "2-digit" });
+      if (old > 8 || getJSON.saved) {
         $("#stale").hidden = false;
-        $("#stale").textContent = `This page was last updated ${ago(D.made)}. Check the brief before you drive.`;
+        $("#stale").textContent =
+          `${getJSON.saved ? `Little or no signal, so this is the saved forecast from ${when}.` : `This page was last updated ${ago(D.made)}.`}${old > 8 ? " Check the brief before you drive." : ""}`;
       }
       const run = (n, t) => (t ? `${n} ${mt(t, { weekday: "short", hour: "numeric" })}` : null),
         R = D.runs;
@@ -1334,6 +1336,7 @@
         if (now.made !== D.made) location.reload();
       });
       document.fonts?.ready.then(redraw);
+      navigator.serviceWorker?.register("sw.js").catch(() => {}); // the copy for no signal; the page works without it
       route();
     } catch (e) {
       console.error(e);

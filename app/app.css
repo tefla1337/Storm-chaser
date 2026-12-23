@@ -1,3 +1,9 @@
+@font-face {
+  font-family: "Overpass";
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("assets/overpass.woff2") format("woff2");
+}
 /* Colours come from the snow scale itself (maps.js SNOW): indigo leads, ice blue supports, magenta marks the most likely. */
 :root {
   color-scheme: light dark;

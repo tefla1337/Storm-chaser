@@ -193,6 +193,7 @@ const getJSON = (u) =>
   (cache[u] ||= fetch(u, { cache: "no-cache" })
     .then((r) => {
       if (!r.ok) throw Error(u + " " + r.status);
+      if (r.headers.get("x-saved")) getJSON.saved = true; // sw.js: no signal, so this is the copy the phone kept
       return r.json();
     })
     .catch((e) => {

@@ -1,5 +1,6 @@
 """Tests for app_open.py: python3 pipeline/test_app_open.py   (opens Chrome when there is one; no network)"""
 import pathlib
+import re
 import sys
 import tempfile
 
@@ -34,6 +35,15 @@ def test_broken_pages_in_chrome():
         (d / "index.html").write_text(f"<nav></nav>{LOADING}<script>{script}</script>")
         got = ao.check(d)
         assert sum(map(bool, got.values())) == bad, (name, got)
+
+
+def test_what_the_phone_saves_first_exists():
+    """One missing file and Chrome saves nothing at all, without a word."""
+    app = pathlib.Path(__file__).resolve().parents[1] / "app"
+    names = re.findall(r'"([^"]+)"', re.search(r"SHELL = \[(.*?)\]", (app / "sw.js").read_text(), re.S)[1])
+    assert "data/app.json" in names and all((app / n).exists() for n in names if not n.startswith("data/"))
+    page = (app / "index.html").read_text()
+    assert {*re.findall(r'<script src="([^"]+)"', page), "app.css"} <= set(names) and "https://" not in re.sub(r"<meta.*?>", "", page)
 
 
 if __name__ == "__main__":
