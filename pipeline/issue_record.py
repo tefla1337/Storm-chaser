@@ -2,8 +2,9 @@
 """Issue-time record for a brief: what the forecast was made from, written when it is issued.
 
 Run by the scan right before it commits the brief (pipeline/SCAN.md, Write). Usage, from the repo root:
-  python3 pipeline/issue_record.py [YYYY-MM-DD]        (default: today in MT)
-Writes live/briefs/<date>.inputs.json and prints the brief's "Inputs as issued" footer line.
+  python3 pipeline/issue_record.py [--evening] [YYYY-MM-DD]        (default: today in MT)
+Writes live/briefs/<date>.inputs.json (--evening, for the evening edition and its trial: <date>-evening.inputs.json, so a
+day's two records, each with the NBM of its own hour, never overwrite each other) and prints the brief's "Inputs as issued" footer line.
 
 Why (audit F-08, F-14, Dec 13 2026): the generated branches are rolling, so after a few days nobody can
 tell which model runs a call rested on, and the scorer had to guess which National Blend the forecaster
@@ -62,7 +63,9 @@ def short_run(rc):
 
 def main():
     now = dt.datetime.now(dt.timezone.utc)
-    date = sys.argv[1] if len(sys.argv) > 1 else now.astimezone(MT).date().isoformat()
+    args = [a for a in sys.argv[1:] if a != "--evening"]
+    evening = "-evening" if "--evening" in sys.argv[1:] else ""
+    date = args[0] if args else now.astimezone(MT).date().isoformat()
     for b in BRANCHES:
         git("fetch", "-q", "--depth", "1", "origin", f"+{b}:refs/remotes/origin/{b}")
     rec = {"date": date, "issued_utc": now.isoformat(timespec="seconds").replace("+00:00", "Z"),
@@ -98,7 +101,7 @@ def main():
         rows = [r for r in csv.DictReader(line for line in f if not line.startswith("#")) if r.get("issued") == date]
     rec["rows"] = ["|".join(r[k] for k in ("issued", "site", "start", "end", "source")) for r in rows]
 
-    out = ROOT / "live" / "briefs" / f"{date}.inputs.json"
+    out = ROOT / "live" / "briefs" / f"{date}{evening}.inputs.json"
     out.write_text(json.dumps(rec, indent=1) + "\n")
 
     runs = rec["flow"]["runs"]

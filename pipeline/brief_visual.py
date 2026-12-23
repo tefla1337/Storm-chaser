@@ -59,7 +59,7 @@ TREND_N = 7
 
 
 def is_pm(r):
-    return (r.get("writer") or "").strip().endswith("/afternoon")
+    return (r.get("writer") or "").strip().endswith(("/afternoon", "/evening", "/evening-late"))
 
 
 def calls(rows, issued, afternoon=False):

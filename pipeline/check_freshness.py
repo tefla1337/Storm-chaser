@@ -2,7 +2,7 @@
 """Fail loudly when the outside timer or a data job stops (Dec 17 2026).
 
 GitHub fires few scheduled runs on this repo, so flow, plumes and obs are dispatched by cron-job.org
-(pipeline/README.md, "External trigger"). Seven checks, any of which makes the run exit 1 (red X and
+(pipeline/README.md, "External trigger"). Eight checks, any of which makes the run exit 1 (red X and
 GitHub's failed-run email):
 1. Timer: flow and plumes are each dispatched hourly by cron-job.org; the scan adds only 2-3 a day. Fewer
    than MIN_DISPATCHES in the last 12 h means the timer has stopped (one token and account serve all three
@@ -43,12 +43,19 @@ GitHub's failed-run email):
    2 cannot see it. Also fails on hours/page-failed, which that script leaves when it could not build the page. A folder that
    does not exist yet is "not started" until HOURS_STARTS.
 
+8. Evening edition (off while score_forecasts.EVENING_START is None): from EVENING_LATEST (9 pm MT) that day's done marker,
+   `## Overall (YYYY-MM-DD, evening)` in live/overview.md on main, must be there; before it, the evening before's. The 04:40
+   UTC dispatch is 9:40 pm MST and 10:40 pm MDT, so it sees a missed evening the same night; the 16:40 one repeats it.
+
 Usage: python3 pipeline/check_freshness.py            (reads GitHub through `gh api`)
+       python3 pipeline/check_freshness.py --evening  (run in a clone by an evening write-up before it starts and before it
+                                                       pushes: may it write, and as which writer? Exits 1 on STOP)
 """
 import base64, csv, io, json, pathlib, re, subprocess, sys, time
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
+import score_forecasts as sf
 import shortrange_save as srs
 import snow_hours
 from archive_storms import season_branch
@@ -103,6 +110,10 @@ SHORTRANGE_FILES = 3   # newest day files read: today's and yesterday's hold eve
 # a lost 00z stretches it to about 14 h (06z).
 HOURS_LIMIT_H = 16
 HOURS_STARTS = datetime(2026, 12, 25, tzinfo=timezone.utc)
+
+# MT hours at which an evening write-up may start: on time, late (writer .../evening-late), then words only until midnight.
+# Reasons: score_forecasts.py header, "Evening edition".
+EVENING_OPENS, EVENING_ON_TIME, EVENING_LATEST = 17, 18, 21
 
 
 def parse(ts):
@@ -303,6 +314,35 @@ def check_hours(names, now, limit=HOURS_LIMIT_H):
     return lines, bad
 
 
+def check_evening(text, now):
+    """text: live/overview.md on main, or None if unreadable. Returns (lines, failing)."""
+    t = now.astimezone(ZoneInfo("America/Denver"))
+    due = t.date() - timedelta(days=t.hour < EVENING_LATEST)
+    if sf.EVENING_START is None or due < sf.EVENING_START:
+        return [], []
+    done = sf.evening_written(text)
+    if done and done >= due.isoformat():
+        return [f"ok    evening edition: written {done}"], []
+    return [f"STOP  evening edition: none for {due}; " + ("could not read live/overview.md" if text is None else
+                                                          f"the newest is {done or 'none yet'}")], ["evening edition"]
+
+
+def evening_gate(text, now):
+    """(may it go on, what it may write) for an evening write-up at `now`; text as check_evening."""
+    t = now.astimezone(ZoneInfo("America/Denver"))
+    if sf.EVENING_START is None or t.date() < sf.EVENING_START:
+        return False, "STOP: the evening edition is not switched on."
+    if text is None:
+        return False, "STOP: could not read live/overview.md on origin/main, so another run's write-up can't be ruled out."
+    if (sf.evening_written(text) or "") >= t.date().isoformat():
+        return False, f"STOP: the evening of {t.date()} is already written. Push nothing."
+    if t.hour < EVENING_OPENS:
+        return False, "STOP: too early for tonight's, and a missed evening is never written up the next day."
+    if t.hour < EVENING_LATEST:
+        return True, f"WRITE, all of it, writer <model>/{'evening' if t.hour < EVENING_ON_TIME else 'evening-late'}."
+    return True, "WORDS ONLY: the write-up, and a `call` row if a call changes; no live/forecasts.csv row and no issue record."
+
+
 def gh(path, jq, tries=3):
     for i in range(tries):
         try:
@@ -447,6 +487,24 @@ def charts_wanted(cfg, now):
     return bool(cfg.get("rrfs_sites")) and not (until and today > until)
 
 
+def overview_text():
+    out = gh(f"repos/{REPO}/contents/live/overview.md?ref=main", ".content")
+    return base64.b64decode(out).decode() if out else None
+
+
+def evening_cmd(now=None):
+    """--evening: origin/main as it is now, read with git, since the runs that ask have a clone but maybe no gh."""
+    git = ["git", "-C", str(pathlib.Path(__file__).resolve().parent.parent)]
+    try:
+        subprocess.run([*git, "fetch", "-q", "origin", "main"], check=True, timeout=120)
+        text = subprocess.run([*git, "show", "FETCH_HEAD:live/overview.md"], check=True, capture_output=True, timeout=60).stdout.decode()
+    except (OSError, subprocess.SubprocessError):
+        text = None
+    ok, line = evening_gate(text, now or datetime.now(timezone.utc))
+    print(line)
+    return 0 if ok else 1
+
+
 def main(now=None):
     now = now or datetime.now(timezone.utc)
     t_lines, t_bad = check_timer({wf: dispatches(wf, now) for wf in TIMER_WORKFLOWS})
@@ -461,7 +519,8 @@ def main(now=None):
     r_lines, r_bad = (check_shortrange(shortrange_rows(now), now) if shortrange_wanted(now)
                       else ([f"ok    short-range save: over for the season (last run date {srs.LAST})"], []))
     h_lines, h_bad = check_hours(hours_names(), now)
-    print("\n".join(t_lines + d_lines + s_lines + p_lines + c_lines + u_lines + r_lines + h_lines))
+    e_lines, e_bad = check_evening(overview_text() if sf.EVENING_START else None, now)
+    print("\n".join(t_lines + d_lines + s_lines + p_lines + c_lines + u_lines + r_lines + h_lines + e_lines))
     if t_bad:
         print("\nThe outside timer seems to have stopped: check the cron-job.org jobs (enabled? History page "
               "answers 204?) and the token's expiry (pipeline/README.md, 'External trigger').")
@@ -488,8 +547,12 @@ def main(now=None):
     if h_bad:
         print(f"\nThe snow-by-the-hour page is not being refreshed ({', '.join(h_bad)}): look for a \"snow_hours\" warning in the "
               "flow workflow's recent logs. NOAA keeps the files; the next good check catches up.")
-    return 1 if (t_bad or stale or s_bad or p_bad or short or u_bad or r_bad or h_bad) else 0
+    if e_bad:
+        print("\nNo evening write-up. Is the PC on, the Claude app open, and the task's run finished (History; a run can stop on a "
+              "permission prompt)? Until 9 pm MT a late run still counts; after that it writes words only (pipeline/README.md, "
+              "\"Evening edition: a missed run\").")
+    return 1 if (t_bad or stale or s_bad or p_bad or short or u_bad or r_bad or h_bad or e_bad) else 0
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(evening_cmd() if "--evening" in sys.argv[1:] else main())

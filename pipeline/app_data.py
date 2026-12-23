@@ -153,12 +153,12 @@ def brief(main):
 
 
 def overview(main, today, day):
-    """live/overview.md: {"overall", "pm" (rewritten in the afternoon), "ai", "aiDay", "aiRun"}. The overall text only on the day of the brief it restates, the notes on the
+    """live/overview.md: {"overall", "pm" (written or rewritten after the morning), "ai", "aiDay", "aiRun"}. The overall text only on the day of the brief it restates, the notes on the
     two European ensembles for two days (the page dates them). None where there is nothing current."""
     p = main / "live" / "overview.md"
     out = {"overall": None, "ai": None}
     for h, text in sections(p.read_text(encoding="utf-8")).items() if p.exists() else ():
-        m = re.fullmatch(r"(Overall|AI and regular European) \((\d{4}-\d\d-\d\d)(?:, run (\S+)|(, afternoon))?\)", h)
+        m = re.fullmatch(r"(Overall|AI and regular European) \((\d{4}-\d\d-\d\d)(?:, run (\S+)|(, afternoon|, evening))?\)", h)
         if h and not m:
             raise ValueError(f"heading not understood: {h}")
         if m and m[1] == "Overall" and m[2] == day:
@@ -224,7 +224,7 @@ def decisions(main, today):
     held = {}
     for r in rows(main / "live" / "decisions.csv"):
         key = next((k for k, v in REGIONS.items() if v["log"] == r["region"]), None)
-        if r["kind"] == "call" and key and r["ski_from"]:
+        if r["kind"] == "call" and key and r["ski_from"] and not sf.is_trial(r):
             a, b = (dt.date.fromisoformat(r[c] or r["ski_from"]) for c in ("ski_from", "ski_to"))
             for n in range((b - a).days + 1):
                 held.setdefault(key, {})[a + dt.timedelta(days=n)] = r
@@ -480,6 +480,10 @@ def build(main, git, now, maps, online=True):
             problems.append({"what": key, "why": f"{type(e).__name__}: {e}"[:200]})
     part("brief", lambda: brief(main), None)
     part("overview", lambda: overview(main, today, (data["brief"] or {}).get("day")), {"overall": None, "ai": None})
+    # The first evening edition's day and the newest one written, for the page's own "no update" note (app.js oldWords); None while off
+    marker = main / "live" / "overview.md"
+    data["evening"] = sf.EVENING_START and {"start": sf.EVENING_START.isoformat(),
+                                            "words": sf.evening_written(marker.read_text(encoding="utf-8")) if marker.exists() else None}
     part("calls", lambda: our_calls(main, today), (None, {}, []))
     part("decisions", lambda: decisions(main, today), {})
     part("experts", lambda: experts(main, now), {})

@@ -13,7 +13,7 @@ no row's reported amount is written anywhere (the resort record is private, CLAU
 
 Definitions and reading rules: research/backtest.md, "Likely band and odds, graded on rows already logged",
 committed (acb2778) before this script or any result. In short:
-- Pools never pooled: live (`live/forecasts.csv`, source system, ranged rows, verified reports at the primary
+- Pools never pooled: live (one pool per edition: score_forecasts.py header, "Evening edition"; `live/forecasts.csv`, source system, ranged rows, verified reports at the primary
   resort), batch 1 (main set only; surprise counted beside) and batch 2 (all 60).
 - A same-day revision (score_forecasts.py header, "Same-day revisions") is not a second live row: the first is graded.
 - The shape applies only when 0 < lo < ml < hi; other rows are "n/a" by reason and never graded.
@@ -238,8 +238,10 @@ def system_ranged(rows, sources=("system",)):
 
 
 def read_forecasts(main):
+    """The log's rows, trial-week evening rows left out (score_forecasts.py header, "Evening edition"): no page or grade uses them."""
+    import score_forecasts as sf
     with (pathlib.Path(main) / "live" / "forecasts.csv").open(encoding="utf-8") as fh:
-        return list(csv.DictReader(line for line in fh if line.strip() and not line.startswith("#")))
+        return [r for r in csv.DictReader(line for line in fh if line.strip() and not line.startswith("#")) if not sf.is_trial(r)]
 
 
 def issued_lines(rows, issued, primary):
@@ -265,13 +267,14 @@ def issued_lines(rows, issued, primary):
 
 
 # ------------------------------------------------------------------ loaders
-def load_live(main):
+def load_live(main, evening=False):
+    """One edition's live rows, never both (score_forecasts.py header, "Evening edition")."""
     import score_forecasts as sf
     main = pathlib.Path(main)
     primary, _, _ = sf.load_resorts(main)
     reported = sf.load_reported(main)
     out = []
-    rows = read_forecasts(main)
+    rows = [r for r in sf.split_editions(read_forecasts(main), main)[0] if sf.evening_era(r.get("issued")) == evening]
     revs = sf.same_day_revisions(rows)
     for r in system_ranged(r for i, r in enumerate(rows) if i not in revs):
         first, last, _ = sf.snow_window(r)
@@ -382,11 +385,13 @@ def pool_md(title, gr, extra=()):
     return L
 
 
-def summary(live, b1, b1_surprise, b2):
+def summary(live, b1, b1_surprise, b2, evening=None):
     L = ["# Likely band and odds, graded (aggregates only)", "",
          "Definitions: research/backtest.md, \"Likely band and odds, graded on rows already logged\" (acb2778). "
          "Every line is a description. Units: replays (batches), site + report window (live).", ""]
     L += pool_md("Live (source system)", grade_rows(live))
+    if evening is not None:
+        L += pool_md("Live, evening edition (source system)", grade_rows(evening))
     L += pool_md("Batch 1, main set", grade_rows(b1),
                  extra=[f"Surprise set, beside (outcome-selected, never in a rate): "
                         f"{len(grade_rows(b1_surprise)['graded'])} shape rows graded.", ""])
@@ -419,6 +424,7 @@ def main(argv=None):
     if not (a.main and a.rd and a.resort and a.out):
         ap.error("grading needs --main, --rd, --resort and --out (or use --brief / --issued)")
     import replay as rp
+    import score_forecasts as sf
     rd = pathlib.Path(a.rd)
     resort = rp.read_resort(a.resort)
     un1 = batch1_unrecognised(rd / "replay" / "leak")
@@ -426,7 +432,8 @@ def main(argv=None):
                      keep=lambda rid: rid in un1)
     b2 = load_replay(str(rd / "batch2" / "forecasts.csv"), str(rd / "batch2" / "picks.csv"), resort,
                      keep=batch2_keep(rd))
-    md = summary(load_live(a.main), [r for r in b1 if r["set"] == "main"], [r for r in b1 if r["set"] == "surprise"], b2)
+    md = summary(load_live(a.main), [r for r in b1 if r["set"] == "main"], [r for r in b1 if r["set"] == "surprise"], b2,
+                 load_live(a.main, True) if sf.EVENING_START else None)
     pathlib.Path(a.out).write_text(md, encoding="utf-8", newline="\n")
     print(f"wrote {a.out}")
 
