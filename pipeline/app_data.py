@@ -42,11 +42,14 @@ import app_days as days  # noqa: E402
 import band_score as bs  # noqa: E402
 import brief_visual as bv  # noqa: E402
 import nws_rows as nr  # noqa: E402
+import save_update as su  # noqa: E402
 import score_forecasts as sf  # noqa: E402
 from archive_storms import season_branch  # noqa: E402
 from utah_fam_read import plausible  # noqa: E402
 
 MT, UTC = ZoneInfo("America/Denver"), dt.timezone.utc
+EARLIER = 4                             # how many earlier updates the page offers: about two days
+DONE_DAYS = 4                           # a finished storm's call stays beside what fell this long
 ROOT = HERE.parent
 FLOW_CFG = json.loads((HERE / "flow.json").read_text(encoding="utf-8"))
 SITES = {s["code"]: s for s in FLOW_CFG["sites"]}
@@ -152,13 +155,69 @@ def brief(main):
             "fell": pick("What fell"), "regions": {k: {"am": pick(r["heading"]), "pm": region_part(pm, r["heading"])} for k, r in REGIONS.items()}}
 
 
-WORDS = {"Headline": "headline", "Overall": "overall", "Long range": "long", "Colorado": "colorado", "Utah": "utah", "Wyoming": "wyoming", "AI and regular European": "ai"}
+WORDS = {"Headline": "headline", "What changed": "changed", "Overall": "overall", "Long range": "long", "Colorado": "colorado", "Utah": "utah", "Wyoming": "wyoming", "AI and regular European": "ai"}
+
+
+def written_day(main, today):
+    """The day of the newest words: the newest brief's, or the newest section date in live/overview.md or live/states.md where that is later. None if nothing is."""
+    days = [p.stem for p in main.glob("live/briefs/????-??-??.md")]
+    for name in ("overview", "states"):
+        p = main / "live" / f"{name}.md"
+        days += re.findall(r"^## [^(\n]+\((\d{4}-\d\d-\d\d)[,)]", p.read_text(encoding="utf-8"), re.M) if p.exists() else []
+    return max((d for d in days if d <= today.isoformat()), default=None)
+
+
+PARTS = {"5 am check": "check", "Next ski day": "next", "Ahead": "ahead", "Avalanche and roads": "roads", "Why": "why", "Skiing": "skiing", "Days": "days",
+         "Sources": "sources", "Our numbers": None, "How we did": None}      # None: the page makes these itself
+
+
+def states(main, today, day):
+    """live/states.md, what our updates say about each state: {region: {part: text, "nextDay": "Wed 12/23", "pm": True}}, "notes" (the technical footer) and
+    "odd", headings it doesn't know. Only sections of the day of the newest words (written_day)."""
+    p, out, odd = main / "live" / "states.md", {}, []
+    names = {r["name"]: k for k, r in REGIONS.items()} | {"Notes": "notes"}
+    for h, text in sections(p.read_text(encoding="utf-8")).items() if p.exists() else ():
+        m = re.fullmatch(rf"({'|'.join(names)}) \((\d{{4}}-\d\d-\d\d)(, afternoon|, evening)?\)", h)
+        if h and not m:
+            odd.append(h)
+        if not m or m[2] != day or not text.strip():
+            continue
+        if m[1] == "Notes":
+            out["notes"] = text
+            continue
+        got = {"pm": True} if m[3] else {}
+        for part in re.split(r"^### ", text, flags=re.M)[1:]:
+            title, _, body = part.partition("\n")
+            t = re.fullmatch(r"(.+?)(?: \(([^)]*)\))?", title.strip())
+            if t[1] not in PARTS:
+                odd.append(f"{m[1]}, {title.strip()}")
+            elif PARTS[t[1]] and body.strip():
+                got[PARTS[t[1]]] = body.strip()
+                if t[1] == "Next ski day" and t[2]:
+                    got["nextDay"] = t[2]
+        out[names[m[1]]] = got
+    return out | ({"odd": odd} if odd else {})
+
+
+def words(main, today, b):
+    """Everything written, as the page shows it and save_update.py keeps it: (overview, states, headings not understood). b: brief(main), changed in place. Where live/states.md has the
+    states' "Ahead" lists, they are the page's "On the radar" rows, GO and WATCH first; else the brief's own list is."""
+    day = written_day(main, today)
+    o, s = overview(main, today, day), states(main, today, day)
+    odd = [*o.pop("odd", ()), *s.pop("odd", ())]
+    if b and any("ahead" in s.get(k, {}) for k in REGIONS):
+        b["rows"] = sorted((x for k in REGIONS for x in ahead(s.get(k, {}).get("ahead"))), key=lambda x: ("GO", "WATCH").index(x["call"]) if x.get("call") in ("GO", "WATCH") else 2)
+    return o, s, odd
+
+
+def ahead(text):
+    return [] if not text else radar(text) or [{"plain": re.sub(r"\s+", " ", re.sub(r"^- ", "", x)).strip()} for x in re.split(r"\n(?=- )", text)]
 
 
 def overview(main, today, day):
     """live/overview.md, by section: {"overall", "ai"} always (None where there is nothing current); "headline", "long", "colorado", "utah", "wyoming", "pm"
     (Overall rewritten after the morning), "aiDay", "aiRun" where there is one; "odd", headings it doesn't know. Every section shows only on the day of
-    the brief it restates, but the notes on the two European ensembles for two days (the page dates them)."""
+    the brief it restates (day: written_day()), but the notes on the two European ensembles for two days (the page dates them)."""
     p = main / "live" / "overview.md"
     out = {"overall": None, "ai": None}
     for h, text in sections(p.read_text(encoding="utf-8")).items() if p.exists() else ():
@@ -474,6 +533,24 @@ def fell(main, today):
     return out
 
 
+def graded(main, today):
+    """{site: [{first, last, dates, lo, ml, hi, got}]}: storms that ended in the last DONE_DAYS days with every report in. The call is the one the scorer
+    grades (score_forecasts.final_calls: the last for the whole storm issued before its first morning), the snow the resort's own reports (snow_obs)."""
+    slugs, _, _ = sf.load_resorts(ROOT)
+    reported, xs, out = sf.load_reported(main), [], {}
+    for i, r in enumerate(bs.system_ranged(bs.read_forecasts(main))):
+        first, last, _ = sf.snow_window(r)
+        xs.append({"site": r["site"].strip(), "issued": r["issued"].strip(), "first": first, "last": last, "_i": i, **{k: sf.num(r[f"snow_{k}"]) for k in ("lo", "ml", "hi")}})
+    for x in sf.final_calls(xs, "first", "last")[1]:
+        if not 0 <= (today - x["last"]).days <= DONE_DAYS or x["site"] not in slugs:
+            continue
+        got = sf.snow_obs(slugs[x["site"]], reported, x["first"], x["last"])[0]
+        if got is not None:
+            out.setdefault(x["site"], []).append({"first": x["first"].isoformat(), "last": x["last"].isoformat(), "dates": bv.window_text(x["first"], x["last"])[1],
+                                                  **{k: x[k] for k in ("lo", "ml", "hi")}, "got": got})
+    return out
+
+
 def rarity(git):
     j = json.loads(git.read("research-data", "rarity/resort_windows.json"))
     return {c: {w: v["all"]["cuts"] for w, v in j["resorts"][n].items() if (v.get("all") or {}).get("cuts")} for c, n in RARITY.items() if n in j["resorts"]}
@@ -482,6 +559,16 @@ def rarity(git):
 def read_light(maps, now):
     import app_light                        # needs numpy and pygrib, which the rest of this script does without
     return app_light.light(maps, now)
+
+
+def updates(main, now, today, calls, decided, m):
+    """The written updates kept in live/updates/ (save_update.py): when the newest was saved, what changed since the one before, storms the models have
+    moved a lot on since, and the earlier ones for the page's picker. None before the first is saved."""
+    got = [u for u in su.load(main, EARLIER + 1) if when(u["at"]) <= now]
+    if not got:
+        return None
+    return {"at": got[0]["at"], "changed": got[1:] and {"since": got[1]["at"], **su.changes(got[1], calls, decided, today)} or None,
+            "moved": su.moved(got[0], m, today), "earlier": [{k: v for k, v in u.items() if k not in ("models", "runs")} for u in got[1:]]}
 
 
 def build(main, git, now, maps, online=True):
@@ -496,8 +583,10 @@ def build(main, git, now, maps, online=True):
             data[key] = empty
             problems.append({"what": key, "why": f"{type(e).__name__}: {e}"[:200]})
     part("brief", lambda: brief(main), None)
-    part("overview", lambda: overview(main, today, (data["brief"] or {}).get("day")), {"overall": None, "ai": None})
-    for h in data["overview"].pop("odd", ()):
+    part("words", lambda: words(main, today, data["brief"]), ({"overall": None, "ai": None}, {}, []))
+    data["overview"], data["states"], odd = data.pop("words")
+    data["written"] = written_day(main, today)
+    for h in odd:
         problems.append({"what": f"the section \u201c{h[:60]}\u201d of the write-up", "why": "heading not understood"})
     # The first evening edition's day and the newest one written, for the page's own "no update" note (app.js oldWords); None while off
     marker = main / "live" / "overview.md"
@@ -507,6 +596,7 @@ def build(main, git, now, maps, online=True):
     part("decisions", lambda: decisions(main, today), {})
     part("experts", lambda: experts(main, now), {})
     part("fell", lambda: fell(main, today), {})
+    part("graded", lambda: graded(main, today), {})
     part("rarity", lambda: rarity(git), {})
     part("asks", lambda: asks(main, now), [])
     data["snow"] = {}
@@ -528,6 +618,7 @@ def build(main, git, now, maps, online=True):
             problems.append({"what": what, "why": str(e)[:200]})
     m, data["runs"] = models(git, runs, now, problems, maps)
     issued, calls, data["timing"] = data.pop("calls")
+    part("updates", lambda: updates(main, now, today, calls, data["decisions"], m), None)
     nxt = days.next_day(now)
     data["next"] = {"day": nxt.isoformat(), "snow": {}, "runs": {}}
     point = lambda c: tuple((SITES[c].get("fcst_point") or SITES[c])[k] for k in ("lat", "lon"))
@@ -550,9 +641,9 @@ def build(main, git, now, maps, online=True):
     data["routes"] = {k: {"name": v["name"], "status": v["status"], "places": list(v["points"])} for k, v in days.ROUTES.items()}
     data["issued"] = issued
     data["sites"] = {c: {"name": bv.NAMES[c], "full": FULL[c], "lat": (SITES[c].get("fcst_point") or SITES[c])["lat"],
-                         "lon": (SITES[c].get("fcst_point") or SITES[c])["lon"], "calls": calls.get(c, []), "fell": data["fell"].get(c),
+                         "lon": (SITES[c].get("fcst_point") or SITES[c])["lon"], "calls": calls.get(c, []), "fell": data["fell"].get(c), "graded": data["graded"].get(c, []),
                          "rarity": data["rarity"].get(c, {}), "proxy": SITES[c]["name"] if "fcst_point" in SITES[c] else None, **m[c]} for c in SITES}
-    del data["fell"], data["rarity"]
+    del data["fell"], data["rarity"], data["graded"]
     data["problems"] = problems
     return data
 
