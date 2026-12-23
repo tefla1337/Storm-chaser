@@ -1188,3 +1188,26 @@ h1.long {
     align-self: end;
   }
 }
+.suns {
+  display: inline-flex;
+  gap: 3px;
+}
+.suns i {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  border: 1.5px solid light-dark(#a87400, #ffd23f);
+}
+.suns .good {
+  background: light-dark(#f5b700, #ffd23f);
+}
+.suns .soft {
+  background: linear-gradient(to right, light-dark(#f5b700, #ffd23f) 50%, transparent 50%);
+}
+.suns .flat {
+  border-color: var(--dim);
+}
+.suns-key .suns {
+  vertical-align: -2px;
+  margin-left: 6px;
+}
