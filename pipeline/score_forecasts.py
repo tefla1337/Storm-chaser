@@ -427,6 +427,10 @@ Copper, A-Basin and Winter Park at the resort, site <CODE>-resort (rrfs_save.py 
   The nearer point differs by gauge, so distances are printed. Which point a later review leans on is settled by geography,
   not by these scores: snow at the resort, where the report is made (as NBM snow since Dec 21); water in the pairing stays
   at the plume site. A stake with no report_mt (Winter Park) gets water rows only.
+  "With snow or rain" (Dec 23 2026; fixed before any grade here was read): how many of a line's days it actually fell, from
+  the observation alone, never a forecast, so a pair's two lines show one count (read from the plume-site row). Snow: mornings
+  the resort reported RESORT_SNOW_DAY or more (reports are whole inches). Water: station days with observed water >= WET_DAY.
+  Printed under RRFS_THIN too; no score, ledger, pooling or threshold reads it.
 
 Utah Snow Ensemble rows (Dec 17 2026; Aybars: score the University of Utah Snow Ensemble plumes, Alta first). Written
 before any of these rows was built or scored on real data. Same optional 4th argument (runs-<season>); without
@@ -2160,6 +2164,7 @@ RRFS_POST_H = 5
 RRFS_EVENING = dt.time(20, 0)                # MT, the day before
 RRFS_MORNING = dt.time(6, 0)                 # MT, the day itself
 RRFS_THIN = 20                               # ROADMAP §3: under 20 site-days a cell is too thin to test
+RESORT_SNOW_DAY = 1.0                        # inches reported: a snowy morning in the two-point block's count
 RRFS_NEG_IN = 0.005                          # rrfs_save.NEG_WINDOW_IN: run totals cannot fall
 RRFS_CO_LOCATED_KM = 2.5                     # = blend_score.CO_LOCATED_KM (its comment has the rule's history);
 RRFS_WIDER_KM = 5.0                          # = blend_score.WIDER_KM. Mirrored, not imported: test_rrfs_score.py checks
@@ -2930,9 +2935,12 @@ def resort_point_lines(rrfs, hrrr, main_dir):
                     km = [f"{g['name']} {rrfs_km(float(p[0]), float(p[1]), g['lat'], g['lon']):.1f} km"
                           for g in (obs.get(site) or {}).get("stations", []) if p and g.get("lat")]
                     far = "stake distance not measured" if kind == "snow" else ", ".join(km) or "not measured"
-                    xs = [b[i] for b in both if (b[0]["site"], b[0]["label"]) == (site, label)]
-                    body.append("| {} {}, {}, {} | {} | {} | {} | {} | {} |".format(model, kind, site, label, where, far,
-                                                                                  *rrfs_cell(xs, digits)))
+                    pairs = [b for b in both if (b[0]["site"], b[0]["label"]) == (site, label)]
+                    floor = RESORT_SNOW_DAY if kind == "snow" else WET_DAY
+                    fell = sum(1 for p, _ in pairs if p["obs"] >= floor)   # observed only; one count for both lines
+                    n, mae, bias = rrfs_cell([b[i] for b in pairs], digits)
+                    body.append("| {} {}, {}, {} | {} | {} | {} | {} | {} | {} |".format(model, kind, site, label, where, far,
+                                                                                       n, fell, mae, bias))
     if not body:
         return []
     clocks = report_clocks(main_dir)
@@ -2941,9 +2949,11 @@ def resort_point_lines(rrfs, hrrr, main_dir):
             "used in every table above) and at the resort, on the days both have a row. Water is against the mean of the site's "
             "gauges, snow against counted reports. The nearer point differs by gauge. Which point a later review leans on is "
             "settled by geography, not by these scores: snow at the resort, where the report is made; water in the pairing "
-            "stays at the plume site." + (f" No snow rows at {', '.join(no_clock)}: no report time in `obs.json`." if no_clock else ""),
-            "", "| Model, site, run | Read at | Distance to its gauge(s) or stake | Rows (days) | Mean abs err | Bias |",
-            "|---|---|---|---|---|---|"] + body
+            "stays at the plume site. With snow or rain counts the days it fell (a reported "
+            f"{RESORT_SNOW_DAY:g}\" or more for snow, {WET_DAY:g}\" of observed water or more for water); an average over mostly "
+            "dry days says little about snow days." + (f" No snow rows at {', '.join(no_clock)}: no report time in `obs.json`." if no_clock else ""),
+            "", "| Model, site, run | Read at | Distance to its gauge(s) or stake | Rows (days) | With snow or rain | "
+            "Mean abs err | Bias |", "|---|---|---|---|---|---|---|"] + body
 
 
 def system_day_calls(rows):
