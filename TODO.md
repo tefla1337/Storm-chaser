@@ -141,6 +141,7 @@ item when it's done (CLAUDE.md, "One home per fact").
 
 - [ ] **When Aybars picks up the flow claims again:** the Jackson and Winter Park ones left on the list, W1 when more
       winters are in, and "Four flow claims", proposal 4 (`research/backtest.md`). A1 to A4 are tested.
+- [ ] **Fri Apr 30 2027:** the one read of this winter's Utah ranges at Alta (`range_width.py utah`, `research/PLAN.md` §16 Part 2), with the raw-ensemble counts beside it. Counts only before then.
 - [ ] **Fri Apr 16 2027:** read Alta's forecast-wind log for the season (`flow_claims.py log` on `runs-2026-27`) by the rule in
       `research/PLAN.md` §12, "Forecast-wind log"; a description only. The reading's code and this winter's archived 700 mb wind come first.
 

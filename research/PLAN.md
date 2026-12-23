@@ -1869,6 +1869,55 @@ So "not shown" is the likely answer for A2 unless long days run at least half ag
 **Order of work:** (1) this design and the code reviewed; (2) `score --reviewed`; (3) the reading, `research/backtest.md`, "Two more Alta flow claims".
 **Done Dec 22:** scored at 4238d17; A2 not shown; A4 NBM too high on the day. All of A2's size bands were joined (too few short days), so size of call was not matched.
 
+## 16. How wide should a range be? (rules fixed Dec 22 2026, before any range was set beside a gauge)
+**Why (Aybars, Dec 22).** Every snow number in a brief comes with a range meant to hold 8 times in 10 (`playbook/method.md` §4). Its width has been judgement. The saved past ensembles (§14) can show how wide it had to be. He asked for the
+Utah Snow Ensemble too ("Should we also include the Utah Snow Ensemble in that?"), and agreed to two parts: past winters on raw ECMWF and GEFS, this winter on Utah's own ranges. **Gate:** the low and high in every brief, 1 to 8 days out.
+
+**Seen before the rules were fixed.** §14's results on these same winters, among them that both families' odds of 0.50"+ ran too sure at days 3 to 5. The replay's shares (reports 0.4 to 2.4 times our most likely; ranges held 65 to 71% on snow days).
+Our logged ranges' widths, never beside a report: median 0.52 to 1.71 times the most likely at days 1 to 2 (22 ranges), 0.50 to 1.73 at 3 to 5 (25), 0.54 to 1.71 at 6 to 8 (10). **So a brief is no wider at day 7 than at day 2.** How many windows there are. No coverage, no miss.
+
+### Part 1: past winters
+- **Pool:** all 82 members (51 ECMWF, 31 GEFS), as on the Utah charts, times **one shared factor** a place and window: gauge total over pool total in the other winters. That stands in for the charts' one terrain step. Members, gauges, clocks,
+  windows (days 1 to 2, 3 to 5, 6 to 8, never pooled), gaps, places, a third each for Utah, Jackson and Colorado, and eras are §14's. The three newer winters are read; the three older are printed as a check.
+- **Middle:** the pool's median, the nearest thing to a most likely. **Counted:** windows whose middle is 0.50"+ (about 6" of snow). Picked by the forecast, never by what fell; dry windows would hold by default.
+- **Held:** the gauge is inside, give or take 0.05" (it reads to 0.1").
+- **Three ranges,** the last two fitted on the other winters only (factor, choice of windows and fit), then tried on the one left out:
+  1. **As is:** the pool's 10th to 90th percentile, by rank/(n+1), so an honest ensemble holds exactly 80% whatever its size.
+  2. **Stretched:** the same, with the distance below and above the middle each multiplied by what leaves a tenth out on that side.
+  3. **Fixed share:** a set share of the middle to a set multiple of it, the same every day in a window. This is how a brief could use it by hand.
+- **Score:** the interval score (width, plus ten times any miss beyond an end) over the middle; lower is better. It punishes both a range that misses and one too wide to use.
+- **Uncertainty:** 95%, whole 10-day blocks redrawn within each winter, all places together, everything refitted, 2,000 times, seed 20261223.
+
+**Readings; days 3 to 5 is the main one, the others "supporting".**
+| Question | Words, first that fits |
+|---|---|
+| Is the ensemble's own range honest? | **Too narrow:** holds 75% or less and the 95% range is under 80. **Too wide:** 85%+ and over 80. **About right:** the 95% range lies in 72 to 88. **Not settled:** the rest |
+| Does a refitted range work on a winter it has not seen? (each of the two) | **Works:** holds 74 to 87%, no winter under 60%, and its score beats as-is, range clear of 0. **Holds, not shown better:** all but the last. **Does not hold** |
+| Does a wide day mean a less certain day? | Stretched against fixed share on score, range clear of 0: **Follow the day's spread** / **Use a fixed share**. Else **Not decided** |
+| Are our briefs' widths in line? | Each end of our median range against the 95% range of the fixed share's same end, fitted on all three winters: **narrower**, **wider** or **in line** on that side |
+
+**Beside, no reading:** each region; each family alone; the shares in the tightest, middle and widest third of days; how often the gauge fell outside all 82 members (2.4% if honest); split days as §14 defines a split.
+
+**What a result can do:** one proposal to Aybars on how wide a brief's range should be by days ahead. Nothing in `playbook/` or `pipeline/SCAN.md` changes here.
+**Limits.** (1) Water, not inches: the snow ratio adds doubt of its own, so these widths are nearer a floor than a target for snow. (2) They are widths around the *ensemble's* middle. A brief whose most likely is better than that could be narrower; nothing here shows
+it is. (3) The gauge's own error is inside the widths. (4) Not a grade of the Utah charts, whose terrain step is fixed, not fitted. (5) Three winters; ECMWF changed again in May 2026. (6) 00z runs only.
+
+**What it can see** (invented winters, 24 tries a line, 200 redraws). An honest ensemble was called too narrow 0 times (about right 9, not settled 14, too wide 1); one with 80% of the true scatter 9 times; with 60% or 40%, 24. So "not settled" leaves room for a real shortfall of a fifth.
+The "works" line was loosened once on these tries, before any real result: at 75 to 85% with every winter 65 to 92%, an honest ensemble's own refit failed 16 of 24.
+
+### Part 2: this winter's Utah ranges (read once, on or after Apr 30 2027)
+- **What there is:** Alta's text page only, 10th/50th/90th of all 82 members, water and snow, saved from the Dec 11 12z run on (18 runs by Dec 22; two of those days have none). The other sites are pictures without those percentiles. **The university keeps about five weeks of old pictures**
+  (back to Nov 17 when checked on Dec 22) and no old text pages, so past winters cannot be had from it.
+- **Which totals:** percentiles of a running total are true ranges only from the run's own start; differences between two times are not (`pipeline/score_forecasts.py` header, "Most likely, and no range"). So: totals **through mornings 2, 5 and 8** after the start. A 12z run starts at 5 am MST, an hour after
+  Alta's 4 am day; not corrected. A 00z run starts in the evening, so it counts only if its wettest member had under 0.05" by 5 am.
+- **Against:** Alta's own daily record (snow, and water). Counted: water median 0.50"+. **One vote** for windows that share a morning, the earliest kept, so nothing is picked by its size. Give or take half an inch of snow.
+- **Reading, each length and measure apart:** under 10 votes, **too few**. **Too narrow / too wide:** as few (or as many) held as an honest 80% range would give less than 1 time in 20. Else **not settled**. With 20 votes that takes 12 or fewer, or all 20, so only a gross fault will show.
+- **Against the raw ensembles:** the same runs' members from §14's archive, where it has them (00z only), summed over the same hours at Collins, times the shared factor for days 1 to 2, 1 to 5 and 1 to 8 from the last three winters, held to the same water. Counts side by side, no verdict. That pull (one winter, under 2 GB) and its code come with the April read.
+- **Until then: counts only,** and the live grades stay unopened.
+
+**Built in** `pipeline/range_width.py`: `counts` and `briefs` read no result; `past` refuses without `--reviewed`; `utah` prints counts, and refuses to read before Apr 30. Tests: `pipeline/test_range_width.py`, invented data.
+**Order of work:** (1) these rules and the code reviewed; (2) one run; (3) the reading, `research/backtest.md`, "How wide should a range be". One PR, one builder and one reviewer on different models.
+
 ## Order
 1. Done Dec 15: the archive probe; the Rendezvous Bowl record; the first extraction sample (result and next
    step on `research-data`, `extraction-sample/RESULT.md`); the Hours fill, which mostly failed
