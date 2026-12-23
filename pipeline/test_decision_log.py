@@ -286,7 +286,21 @@ for reports, now, word in ((rep("12-24", "CO070", 7), "12-24", "waiting"), (rep(
 got, t = pick(EVE("12-24", "CABTP") + AM5("12-24", "05:12", "CABTP"), rep("12-24", "CABTP", 6))
 check(got[0][:2] == ("kept", None) and "Mornings the pick was kept: 1 (1)." in t and "| 2026-12-24 |" not in t, "a kept pick is counted, not compared")
 got, t = pick(EVE("12-24", "CABTP") + AM5("12-24", "05:12", "", "SKIP"), rep("12-24", "CABTP", 3))
-check(got[0][:2] == ("GO/SKIP", None) and "| CABTP 3\" → no resort |" in t and "not compared, one resort" in t and "GO turned SKIP or back: 1 (1)." in t, "GO to SKIP: shown, no inches")
+check(got[0][:2] == ("skip or put off", None) and "| CABTP 3\" → none that day |" in t and "not compared, not two resorts that day" in t, "GO to SKIP: shown, no inches")
+OFF = "GO or WATCH turned SKIP, SKIP turned GO or WATCH, or put off to another day: 1 (1)."
+for a, b in (("GO", "SKIP"), ("WATCH", "SKIP"), ("SKIP", "GO"), ("SKIP", "WATCH")):
+    got, t = pick(EVE("12-24", "CABTP" if a != "SKIP" else "", a) + AM5("12-24", "05:12", "CABTP" if b != "SKIP" else "", b), rep("12-24", "CABTP", 3))
+    check(got[0][:2] == ("skip or put off", None) and OFF in t, f"{a} to {b}: counted under words that name it")
+# a morning row for another day is no pick for today, whichever resort it names
+for site, word, was in (("CO070", "GO", "GO"), ("CABTP", "GO", "GO"), ("CO070", "WATCH", "GO"), ("CO070", "GO", "SKIP")):
+    late = call("12-24 06:00", "Colorado", site, "12-24", "12-25", "12-25", word).replace("/scan", "/chat")
+    got, t = pick(EVE("12-24", "CABTP" if was != "SKIP" else "", was) + late, rep("12-24", "CABTP", 4) + rep("12-24", "CO070", 9))
+    check(got[0][:2] == ("skip or put off", None) and OFF in t and f"→ {word} {site}, put off to 2026-12-25 (" in t and "→ none that day |" in t
+          and "- Switches from 2026-12-24 on, rows (units): 0. No share" in t and "Mornings the pick was kept: 0" in t, f"{was} put off to tomorrow ({word} {site}): listed, not compared")
+two = lambda best: call("12-23 17:20", "Colorado", "CABTP", "12-24", "12-25", best, "WATCH") + AM5("12-24", "05:12", "CO070")  # noqa: E731
+check(not pick(two("12-25"), rep("12-24", "CABTP", 4) + rep("12-24", "CO070", 9))[0], "a standing WATCH for another day is no pick for today either")
+check(pick(two(""), rep("12-24", "CABTP", 4) + rep("12-24", "CO070", 9))[0] == [("switched", 5.0, "gained")], "a standing WATCH with no best day is one for each day of its window")
+check("it includes snow from the day before's lift hours" in t, "the table says what its 24 h holds")
 check(pick(EVE("12-24", "", "SKIP") + AM5("12-24", "05:12", "", "SKIP"))[0][0][0] == "kept", "SKIP both times is kept")
 # which morning rows: a /5am or /chat one from the cutoff to 9 am; never a scan's, another day's, or the graded one
 both = rep("12-24", "CABTP", 6) + rep("12-24", "CO070", 9)
@@ -298,6 +312,10 @@ check(pick(EVE("12-24", "CABTP") + AM5("12-24", "04:50", "CO070", run="chat") + 
       "a chat's call before the cutoff is the standing pick itself")
 check(pick(EVE("12-24", "CABTP") + AM5("12-24", "05:12", "CABTP") + AM5("12-24", "05:45", "CO070", run="chat"), both)[0] == [("switched", 3.0, "gained")], "the last one before 9 am is the pick")
 check(not pick(call("12-23 17:20", "Jackson", "JHRV", "12-24", "12-24", "12-24", "GO", 2) + call("12-24 05:12", "Jackson", "GTFM", "12-24", "12-24", "12-24", "GO", 2).replace("/scan", "/5am"))[0], "Tier 3 only")
+check("put off" not in pick(EVE("12-24", "", "SKIP").replace("2026-12-24,2026-12-24,,", "2026-12-24,2026-12-25,2026-12-25,") + AM5("12-24", "05:12", "CO070"), both)[1].split("### The 5 am pick")[1].split("- Switches")[0],
+      "a SKIP that names a better day is a SKIP, not a pick put off")
+trip = call("12-24 06:00", "Colorado", "CO070", "12-24", "12-24", "", "WATCH", 2).replace("/scan", "/chat")
+check(pick(EVE("12-24", "CABTP") + AM5("12-24", "05:12", "CABTP") + trip, both)[0][0][0] == "kept", "a trip's morning row (Tier 1-2) does not replace the day-trip pick")
 check(not pick(call("12-23 17:20", "Colorado", "CABTP", "12-24", "12-25", "12-25", "GO") + AM5("12-24", "05:12", "CO070"), both)[0], "a GO counts on its best day only")
 # Dec 22 was known when this was written: printed, in no count
 old = EVE("12-22", "CABTP", before="12-21") + AM5("12-22", "05:45", "CO070", run="chat")
