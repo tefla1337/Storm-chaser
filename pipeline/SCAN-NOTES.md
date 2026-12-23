@@ -210,9 +210,9 @@ For `pipeline/SCAN-EVENING.md`, a draft written Dec 23 2026. Nothing in it is in
   Copper 8 of 8, Snowbird 5, Steamboat 4, Winter Park 3, A-Basin 2. By 5:45: Winter Park 5, A-Basin 6. Alta always showed 9 am or later, Snowmass never before 7:05. "5:00" on
   the Jackson and Steamboat stakes is the end of their 24 h, not when the page came up.
 - **Run times** (scheduled-task records, Dec 22): morning scan 10:11 to 10:23, afternoon look 17:20 to 17:27. Tasks start about 3 to 4 minutes after the set minute.
-- **Trial rows in the real log** (Dec 23): the grading rule (PR 164) leaves every `/evening-trial` forecast row out of the scorer, the band lines, the picture, the app and `brief_check.py`, so the scratch copy
-  of the first draft went. Two made-up trial evenings (Dec 21 and 22) and a 5 am row on real data: band lines, pictures, checks and score files were byte for byte the same; the scorecard gained only its trial count,
-  then "5 am check: kept" beside the day's call, and the app showed the 5 am row for that day. `live/timing.csv`, `live/decisions.csv` and the expert sources have no such filter, so the trial writes none of those. `issue_record.py` writes its first argument as the file name: hence `trial`, then delete.
+- **Trial in a scratch copy** (Dec 23): PR 164 (`23b2e42`) reads every row in `live/forecasts.csv`, so a trial row there would change the morning's picture, band lines, `brief_check.py` and the app. The trial's rows, brief, pictures and record go to
+  `live/evening/`, which no script reads; its three `.csv` files hold rows only, no header, so they can be added to the scratch logs the next evening. Setting `live/` and `TODO.md` back to last midnight also hides this morning's call, rows, `live/` files, radar line and verify lines.
+  What today changed that the evening needs comes back: reports, expert log, season note, and the decision rows no scan or afternoon look wrote (chat, 5 am, `did`). `--replace`: the morning's record is committed. The scratch copy can't push.
 - **5 am rows cover one day** (Dec 23): the scorer never grades a `/5am` row, even one covering a whole window. The app and `brief_check.py` take the newest row that covers a day, so a longer one would stand for the days after.
 - **NWS rows in the evening:** `nws_rows.py` needs every 6 h step of the window. For the next morning's report it fell back to Boulder's 4:45 am grid on Dec 22 and refused Alta. Windows from the day
   after on used that day's newer grids. Left out rather than logged (coordinator, Dec 23): a 12 h old grid beside a 5 pm number is no fair pair.
@@ -228,8 +228,8 @@ For `pipeline/SCAN-EVENING.md`, a draft written Dec 23 2026. Nothing in it is in
 
 | Measure | Read from | Ready to switch |
 |---|---|---|
-| Runs that came | the `-evening.md` files | at least 6 of 7, none written after 18:30 |
-| Skipped steps | each file against section 6's list, read on Jan 3 | no evening without a Tomorrow section; at most 2 misses in the week that the file didn't name itself |
+| Runs that came | the last line of each `live/evening/` brief | at least 6 of 7, none written after 18:30 |
+| Skipped steps | the same line, and each file against section 6's `brief_check.py` bullet, read on Jan 3 | no evening without a Tomorrow section; at most 2 misses in the week that the file didn't name itself |
 | Cost | the scheduled task's run times and his usage page | shown beside the morning run's; no pass mark, he judges |
 | 5 am check | commits, on days with a GO or WATCH | on his phone by 5:25. No such day in the week: the check stays "on trial" after the switch |
 | His verdict | his answer on Jan 3 | yes. Without it nothing switches |
@@ -237,7 +237,7 @@ For `pipeline/SCAN-EVENING.md`, a draft written Dec 23 2026. Nothing in it is in
 Accuracy is not a measure: seven evenings can't show it.
 
 ### Trial start
-1. The grading rule is merged (PR 164: it is what keeps trial rows out of everything), and `SCAN-EVENING.md`'s first line says "ON TRIAL, Dec 27 to Jan 2".
+1. The grading rule is merged (PR 164: `issue_record.py --replace`, the `/evening-trial` and `/5am` labels), and `SCAN-EVENING.md`'s first line says "ON TRIAL, Dec 27 to Jan 2".
 2. Aybars, scheduled tasks on claude.ai. Both new ones copy "Storm Chaser afternoon look": same project, model, computer, permission mode, push on. Change only:
    - **Storm Chaser evening trial:** daily 17:47 Mountain. Prompt: "Attach tefla1337/Storm-chaser with push access and clone it. Read CLAUDE.md. Follow pipeline/SCAN-EVENING.md section 6 (trial) and section 1 exactly. Finish with the message it asks for."
    - **Storm Chaser 5 am check:** daily 5:07 Mountain. Prompt: "Attach tefla1337/Storm-chaser with push access and clone it. Follow pipeline/SCAN-EVENING.md section 3 exactly, its gate first; until the switch also section 6's 5 am paragraph. If the gate says stop, finish with the one line it gives."
@@ -248,16 +248,18 @@ Accuracy is not a measure: seven evenings can't show it.
 **Trial end, whatever he decides:** pause "evening trial" after its Sat Jan 2 run. No switch within a few days: pause "5 am check" too, or ask him to keep it.
 
 ### The switch, in one PR, after his yes
-The first evening is the date in `EVENING_START`. **That day has no morning brief, only the morning log**, so merge the PR the evening before, after the 17:17 look.
+The first evening is the date in `EVENING_START`. **That day has no morning brief, only the morning log.** So the evening before, after the 17:17 look: merge the PR, then Aybars changes both prompts (step 8). Not both done by 9 pm: move `EVENING_START` a day later, or revert.
 1. **`pipeline/score_forecasts.py`:** `EVENING_START` = that date. It turns on the grading, the missed-evening alert (fails the freshness check when the evening heading is missing at 9 pm MT) and the app's "No update yet tonight".
-2. **`pipeline/SCAN.md`:** Run order "Morning" and "Afternoon" point here; "Afternoon second look" goes, and Write step 1's format gains the Tomorrow section; bump **Method version** (what a forecast reads changes) with its line in `SCAN-NOTES.md`; add `evening`, `evening-late` and `5am` to the `writer` list. `SCAN-EVENING.md` loses its draft line and section 6.
-3. **`pipeline/brief_check.py`, an evening edition (to build).** By code: section 6's list; days ahead start tomorrow, so a GO already skied asks for nothing (`IMPROVE.md`); the Tomorrow section's call against `live/decisions.csv`; a window starting tomorrow needs its Data gaps line, not an `nws` row; the overview heading; `writer` labels; the issue record, or no rows on a words-only evening. It drops "yesterday's afternoon update" and the "Afternoon look:" label.
+2. **`pipeline/SCAN.md`:** Run order "Morning" becomes one line, "do `SCAN-EVENING.md` section 4", so even an old prompt writes no brief on the switch day; "Afternoon" points to section 1; "Afternoon second look" goes, and Write step 1's format gains the Tomorrow section; bump **Method version** (what a forecast reads changes) with its line in `SCAN-NOTES.md`; add `evening`, `evening-late` and `5am` to the `writer` list. `SCAN-EVENING.md` loses its draft line and section 6.
+3. **`pipeline/brief_check.py`, an evening edition (to build).** By code: Tomorrow with all its parts, Days lines that start tomorrow; days ahead start tomorrow, so a GO already skied asks for nothing (`IMPROVE.md`); the Tomorrow section's call against `live/decisions.csv`; a window starting tomorrow needs its Data gaps line, not an `nws` row; the overview heading; `writer` labels; the issue record, or no rows on a words-only evening. It drops "yesterday's afternoon update" and the "Afternoon look:" label.
 4. **`pipeline/app_data.py`, `app/app.js`:** show the Tomorrow and 5 am check sections, which `brief()` drops today.
 5. **`pipeline/brief_visual.py`:** "morning brief" and the am/pm trend note become the evening's.
 6. **`pipeline/README.md`, the cloud catch-up's prompt:** it says "the evening steps in `pipeline/SCAN.md`"; point it to `SCAN-EVENING.md` section 1 before that task is created.
 7. **Words elsewhere:** `CLAUDE.md` (tiered read, scheduled tasks), `PROJECT_INSTRUCTIONS.md` (the newest brief is last evening's, with a 5 am check on ski days; the next *run* copies rows), `ROADMAP.md` §4 and its daily-scan lines, `playbook/decide.md`, `playbook/method.md` "Answer format", `pipeline/README.md`, `pipeline/REVIEW.md`, `live/briefs/README.md`, root `README.md`. One `DECISIONS.md` line.
-8. **Aybars, that same evening, before the next 10:07:** "Storm Chaser daily brief": rename to "morning log", 10:07 stays, prompt "Follow pipeline/SCAN-EVENING.md section 4 exactly", push as settled (`TODO.md`). "Storm Chaser afternoon look": prompt "Follow pipeline/SCAN-EVENING.md section 1 exactly", 17:17 stays, push on.
-9. **Going back:** put the two old prompts back and revert the PR. The logs need no repair.
+8. **Aybars, that same evening, by 9 pm:** "Storm Chaser daily brief": rename to "morning log", 10:07 stays, prompt "Follow pipeline/SCAN-EVENING.md section 4 exactly", push as settled (`TODO.md`). "Storm Chaser afternoon look": prompt "Follow pipeline/SCAN-EVENING.md section 1 exactly", 17:17 stays, push on.
+9. **A morning brief ran on the switch day anyway:** its rows are listed, not counted. That evening writes the brief file anew and runs `issue_record.py --replace` (section 1, step 13). The first morning log can't report a missed evening: section 4 skips days before `EVENING_START`.
+10. **Wording left from PR 164:** the scorer header's `nws` paragraph (the evening logs no row for tomorrow's report), and the gate's WORDS ONLY line naming `/evening-late`.
+11. **Going back:** put the two old prompts back and revert the PR. The logs need no repair.
 
 ## Expert log
 - So experts can be scored (Aybars, Dec 17 2026).
