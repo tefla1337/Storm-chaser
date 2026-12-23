@@ -4,19 +4,17 @@
 Used by app_data.py. Needs numpy and pygrib (through app_maps). Writes DIR/storm.json, which the experimental storm maps read (branch storm-maps) and from
 which the page takes the wind on top of Copper and Winter Park. A run already held is not read again. About 270 MB a run, four runs a day.
 
-WHICH WIND. HRRR's wind 80 m above its ground, read at the cell of each mountain's summit weather station and
-multiplied by one factor a station: HRRR's ground is smoother than the real one, so each leans its own way. Factors were learned on November 2026 and tested on
-Dec 1 to 15 by two studies: research/top_wind_check.py (Copper, Winter Park) and research/summit_test.py (the others). Speed and direction are judged apart:
-  "speed"  "good": missed by at least 10% less than the station's usual wind did. "fair": the same, but thinly (Copper, Steamboat, Snowmass). "rough": it didn't.
-  "side"   "good": the direction was within 45 degrees in at least 80% of the hours of 10 mph or more. "fair": 70 to 80% (Steamboat, 76%). "rough": less
-           (Highlands, 61%).
-  "tested" is whether the speed is better than rough.
-Where the speed failed, the factor is a guess. Highlands has none, because its own made December worse (seen afterwards). A-Basin's summit station stopped about
-Dec 12: its speed failed and its direction had 72%, so its direction rests on Loveland Pass, 3 miles away (75 of 76 hours). Loveland Pass also passed on speed, but
-with a factor of 0.63 against the summit's 1.16, so it says nothing about the speed on A-Basin's ridge.
-Strong hours are under-called at most places, and called too often at Jackson. Averaging in NBM's wind cut the average miss by 12% more, under 1 mph, and half of
-Jackson's false strong hours; that is not worth a second download yet. The wind at the summit's pressure level ran 12 to 17 mph too strong in Colorado. No gusts:
-HRRR's failed. The page shows the wind of Copper and Winter Park only; the maps, marked experimental, use all eight.
+WHICH WIND. HRRR's wind 80 m above its ground, times one factor a mountain: HRRR's ground is smoother than the real one, so each leans its own way. Factors were
+learned from the summit weather stations in November 2026 and tested on Dec 1 to 15: research/top_wind_check.py (Copper, Winter Park), summit_test.py and high_cell.py
+(the others). Read at the station's own cell at Copper, Winter Park, Alta, Jackson and A-Basin, and on the highest model ground within 6 miles at Steamboat, Snowbird,
+Snowmass and Highlands. That rule passed for all of them together; leaving Jackson and A-Basin out was decided after seeing that it did worse there.
+Alta's speed is the University of Utah's (Steenburgh group, experimental: an hourly text for Mt Baldy made from the same HRRR run), which missed by 6.4 mph against
+9.1 (research/utah_wind_product.py). Its direction stays HRRR's. Without a file for the run HRRR's speed stands in, "source" says so, and it is asked for again hourly.
+  "speed", "side"  how far to trust the strength and the direction: good, fair or rough. Judgments made after seeing the results: roughly, passed clearly, passed thinly or
+                   just missed, failed. "tested" is whether the speed is better than rough.
+A-Basin's summit station stopped about Dec 12 and its speed failed; its direction rests on Loveland Pass, 3 miles away. HRRR's strong hours are under-called at most places
+and called too often at Jackson. The wind at the summit's pressure level ran 12 to 17 mph too strong in Colorado. No gusts: HRRR's failed and Utah's have not been tested.
+The page shows the wind of Copper and Winter Park only; the maps, marked experimental, use all of them.
 THE REST. Snow is HRRR's own snowfall in the hour, the difference of two run totals. Sun is the direct beam on a surface facing it, clouds included (app_light.py).
 Temperature is the 2 m one, brought from HRRR's ground up to the summit at 3.6 F a thousand feet. None of the three was tested here.
 """
@@ -25,14 +23,16 @@ import datetime as dt
 import json
 import math
 import pathlib
+import re
 import sys
+import urllib.request
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import app_light as al  # noqa: E402
 import app_maps as am  # noqa: E402
 
-# the storm maps' keys: where snow, sun and temperature are read; the height it is for; HRRR's own ground there (read Dec 23 2026); "at": the station's place,
-# where that is another one; its speed factor; how far the test bears out its speed and its direction
+# the storm maps' keys: where snow, sun and temperature are read; the height it is for; HRRR's own ground there (read Dec 23 2026); "at": where the wind is read, if
+# that is another place; its speed factor; how far to trust its speed and its direction
 TOPS = {"copper": {"lat": 39.47523, "lon": -106.15228, "ft": 12030, "ground": 10931,
                    "by": 0.81, "speed": "fair", "side": "good"},
         "winterpark": {"lat": 39.79453, "lon": -105.76393, "ft": 12480, "ground": 11523,
@@ -40,13 +40,15 @@ TOPS = {"copper": {"lat": 39.47523, "lon": -106.15228, "ft": 12030, "ground": 10
         "abasin": {"lat": 39.6297, "lon": -105.8549, "ft": 13199, "ground": 12198,
                    "at": (39.6245, -105.8763), "by": 1.16, "speed": "rough", "side": "good"},
         "steamboat": {"lat": 40.4560, "lon": -106.7402, "ft": 10572, "ground": 9758,
-                      "at": (40.4551, -106.7443), "by": 1.08, "speed": "fair", "side": "fair"},
+                      "at": (40.4968, -106.6689), "by": 0.70, "speed": "good", "side": "fair"},
         "snowmass": {"lat": 39.1574, "lon": -106.9662, "ft": 12685, "ground": 11410,
-                     "at": (39.1682, -106.9522), "by": 0.63, "speed": "fair", "side": "good"},
+                     "at": (39.1169, -106.9804), "by": 0.45, "speed": "good", "side": "good"},
         "highlands": {"lat": 39.1291, "lon": -106.8769, "ft": 12383, "ground": 10942,
-                      "at": (39.1292, -106.8769), "by": 1, "speed": "rough", "side": "rough"},
-        "altabird": {"lat": 40.5520, "lon": -111.6567, "ft": 11481, "ground": 9986,
-                     "at": (40.5611, -111.6452), "by": 0.96, "speed": "rough", "side": "good"},
+                      "at": (39.1169, -106.9804), "by": 0.78, "speed": "fair", "side": "fair"},
+        "alta": {"lat": 40.5520, "lon": -111.6567, "ft": 11481, "ground": 9986,
+                 "at": (40.5677, -111.6374), "by": 0.92, "speed": "rough", "side": "good"},
+        "snowbird": {"lat": 40.5520, "lon": -111.6567, "ft": 11481, "ground": 9986,
+                     "at": (40.5274, -111.6798), "by": 1.06, "speed": "good", "side": "good"},
         "jackson": {"lat": 43.5973, "lon": -110.8713, "ft": 10444, "ground": 8921,
                     "at": (43.5965, -110.8691), "by": 0.91, "speed": "rough", "side": "good"}}
 # the two whose wind the page shows: the average miss in the test, mph
@@ -57,6 +59,7 @@ POINTS = TOPS | {k + WIND: dict(zip(("lat", "lon"), p.get("at") or (p["lat"], p[
 FIELDS = {"u": ("UGRD", "80 m above ground"), "v": ("VGRD", "80 m above ground"), "snow": ("ASNOW", "surface", "total"),
           "sun": ("VBDSF", "surface"), "temp": ("TMP", "2 m above ground")}
 MPH = 2.23694
+UTAH = "https://home.chpc.utah.edu/~steenburgh/ml/hrrrlccforecast_{:%Y%m%d%H}.txt"
 
 
 def wind(u, v, lon):
@@ -64,6 +67,33 @@ def wind(u, v, lon):
     a = math.radians(math.sin(math.radians(38.5)) * (lon + 97.5))
     e, n = u * math.cos(a) + v * math.sin(a), v * math.cos(a) - u * math.sin(a)
     return math.hypot(u, v) * MPH, math.degrees(math.atan2(-e, -n)) % 360
+
+
+def utah(run):
+    """{time: mph on Mt Baldy} from the University of Utah's text for this HRRR run, or None: not there, for another run, or not in the form read here."""
+    try:
+        with urllib.request.urlopen(urllib.request.Request(UTAH.format(run), headers={"User-Agent": "summit-wind-script/1.0"}), timeout=20) as r:
+            text = r.read().decode("utf-8", "replace")
+        if f"BASED ON {run:%HZ %d-%b-%Y}".upper() not in text or not re.search(r"^FHR +VALID MOUNTAIN TIME +AMB ", text, re.M):
+            raise ValueError("not the text expected")
+        got = {am.iso(run + dt.timedelta(hours=int(f))): int(mph) for f, mph in re.findall(r"^ *(\d+) +\d\d [AP]M \w{3} \w{3} \d\d \d{4} +[NESW]*(\d+)G\d+ ", text, re.M)}
+        if len(got) < al.REACH:
+            raise ValueError(f"{len(got)} hours")
+        return got
+    except (OSError, ValueError) as e:
+        print(f"Utah's wind for Mt Baldy {am.iso(run)}: {type(e).__name__}: {e}", file=sys.stderr)
+        return None
+
+
+def with_utah(new, run, path):
+    """Alta's speed from Utah's text, where that isn't in yet; then saved."""
+    m = new["maps"].get("alta")
+    if m and m["source"] == "HRRR" and (mph := utah(run)):
+        for h in m["hours"]:
+            h["mph"] = mph.get(h["t"], h["mph"])
+        m |= {"source": "University of Utah", "speed": "fair", "tested": True}
+    path.write_text(json.dumps(new, separators=(",", ":")), encoding="utf-8")
+    return new
 
 
 def tried(run, f, failed):
@@ -117,7 +147,7 @@ def top(out, now):
             return had
         raise
     if had.get("run") == am.iso(run) and not had.get("gaps"):
-        return had
+        return with_utah(had, run, path)
     failed = []
     with cf.ThreadPoolExecutor(6) as pool:
         got = dict(pool.map(lambda f: (f, tried(run, f, failed)), range(1, al.REACH + 1)))
@@ -128,6 +158,6 @@ def top(out, now):
         raise RuntimeError(f"no hour of HRRR's {am.iso(run)} run could be read")
     got[0] = {}
     new = {"run": am.iso(run), "gaps": gaps, "maps": {
-        k: {"tested": p["speed"] != "rough", "speed": p["speed"], "side": p["side"], "source": "HRRR", "hours": past(had, k, run, now) + [hour(k, run + dt.timedelta(hours=f), got[f], got[f - 1]) for f in range(1, al.REACH + 1) if got[f]]} for k, p in TOPS.items()}}
-    path.write_text(json.dumps(new, separators=(",", ":")), encoding="utf-8")
-    return new
+        k: {"tested": p["speed"] != "rough", "speed": p["speed"], "side": p["side"], "source": "HRRR",
+            "hours": past(had, k, run, now) + [hour(k, run + dt.timedelta(hours=f), got[f], got[f - 1]) for f in range(1, al.REACH + 1) if got[f]]} for k, p in TOPS.items()}}
+    return with_utah(new, run, path)

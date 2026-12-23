@@ -23,9 +23,9 @@ def test_direction_is_where_the_wind_comes_from():
     assert round(mph, 1) == 22.4 and abs(way - (270 - turn)) < 0.01 and abs(aw.wind(0, 10, -106.15)[1] - (180 - turn)) < 0.01
 
 
-def read(gone=(), had=None, down=False):
+def read(gone=(), had=None, down=False, utah=None):
     """top() with HRRR made up: 10 m/s from the west on its grid, a tenth of an inch of snow an hour. (the result, hours read, folder)"""
-    asked, was = [], (al.newest, al.read)
+    asked, was = [], (al.newest, al.read, aw.utah)
 
     def fake(run, f, points, fields):
         asked.append(f)
@@ -42,11 +42,11 @@ def read(gone=(), had=None, down=False):
         if down:
             raise OSError("no answer")
         return RUN
-    al.newest, al.read = newest, fake
+    al.newest, al.read, aw.utah = newest, fake, lambda run: utah
     try:
         return aw.top(out, RUN), asked, out
     finally:
-        al.newest, al.read = was
+        al.newest, al.read, aw.utah = was
 
 
 WHOLE = {"run": "2026-12-23T06:00Z", "gaps": 0, "maps": {}}
@@ -56,8 +56,8 @@ def test_every_hour_at_every_mountain():
     got, asked, out = read()
     assert sorted(asked) == list(range(1, 49)) and got["gaps"] == 0 and got["run"] == "2026-12-23T12:00Z" and set(got["maps"]) == set(aw.TOPS)
     cu, ab = got["maps"]["copper"], got["maps"]["abasin"]
-    assert [k for k, m in got["maps"].items() if not m["tested"]] == ["abasin", "highlands", "altabird", "jackson"]
-    assert [(k, m["side"]) for k, m in got["maps"].items() if m["side"] != "good"] == [("steamboat", "fair"), ("highlands", "rough")] and len(cu["hours"]) == 48
+    assert [k for k, m in got["maps"].items() if not m["tested"]] == ["abasin", "alta", "jackson"]
+    assert [(k, m["side"]) for k, m in got["maps"].items() if m["side"] != "good"] == [("steamboat", "fair"), ("highlands", "fair")] and len(cu["hours"]) == 48
     assert cu["hours"][0]["t"] == "2026-12-23T13:00Z" and cu["hours"][-1]["t"] == "2026-12-25T12:00Z"
     assert cu["hours"][0]["mph"] == round(22.3694 * 0.81) and ab["hours"][0]["mph"] == round(22.3694 * 1.16)
     assert {h["snow"] for h in cu["hours"]} == {0.1} and cu["hours"][5]["sun"] == 500                          # an hour's snow, not the run's total
@@ -70,6 +70,36 @@ def test_the_wind_is_read_at_the_station_and_the_rest_at_the_top():
     x["u"]["abasin wind"], x["snow"]["abasin"], x["snow"]["abasin wind"] = 10.0, 0.0254, 9.9
     h = aw.hour("abasin", RUN, x, {})
     assert (h["mph"], h["snow"]) == (26, 1.0) and aw.POINTS["abasin wind"]["lat"] == 39.6245 and aw.POINTS["copper wind"]["lat"] == aw.TOPS["copper"]["lat"]
+
+
+def test_altas_speed_is_utahs_where_it_has_one():
+    want = {am.iso(RUN + dt.timedelta(hours=f)): 60 + f for f in range(1, 48)}                                   # its last hour is missing
+    plain, whole = read()[0], read(utah=want)[0]
+    a, was = whole["maps"]["alta"], plain["maps"]["alta"]
+    assert (a["source"], a["speed"], a["side"], a["tested"]) == ("University of Utah", "fair", "good", True) and (was["source"], was["speed"]) == ("HRRR", "rough")
+    assert [h["mph"] for h in a["hours"]] == [*range(61, 108), was["hours"][-1]["mph"]]
+    assert [h | {"mph": 0} for h in a["hours"]] == [h | {"mph": 0} for h in was["hours"]]                        # its side, snow, sun and temperature stay HRRR's
+    assert {k: m for k, m in whole["maps"].items() if k != "alta"} == {k: m for k, m in plain["maps"].items() if k != "alta"}
+    late, asked, out = read(had=plain, utah=want)                                                                # posted after HRRR was read: put in, HRRR not read again
+    assert late == whole and not asked and json.loads((out / "storm.json").read_text()) == whole
+    assert read(had=whole, utah={})[:2] == (whole, [])
+
+
+def text(run="12Z 23-DEC-2026", hours=48, first="AMB"):
+    rows = [f"{f:3}  {(RUN - dt.timedelta(hours=7 - f)):%I %p %a %b %d %Y}   {'WNW' if f % 2 else ' NW'}{f + 5:02}G{f + 90}   NW10G17  NNW05G14   -8F" for f in range(1, hours + 1)]
+    return "\n".join([f"BASED ON {run} INITIALIZED HRRR", "WINDS (MPH)", f"FHR  VALID MOUNTAIN TIME     {first}       ALT       IFF", *rows])
+
+
+def test_utahs_text_is_read_only_when_it_is_this_runs_and_in_its_known_form():
+    import io
+    was = aw.urllib.request.urlopen
+    try:
+        for body, good in ((text(), True), (text(run="06Z 23-DEC-2026"), False), (text(hours=30), False), (text(first="ALT"), False), ("<html>gone", False)):
+            aw.urllib.request.urlopen = lambda req, timeout, body=body: io.BytesIO(body.encode())
+            got = aw.utah(RUN)
+            assert got == ({am.iso(RUN + dt.timedelta(hours=f)): f + 5 for f in range(1, 49)} if good else None)
+    finally:
+        aw.urllib.request.urlopen = was
 
 
 def test_a_missing_hour_is_left_out_and_the_next_ones_snow_unknown():
