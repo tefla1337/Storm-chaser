@@ -5,6 +5,7 @@ proposals in `IMPROVE.md`, what's built in `pipeline/README.md`, history in the 
 item when it's done (CLAUDE.md, "One home per fact").
 
 ## Next working session (raise first)
+- [ ] **Decide the big-day warning flag** (`research/backtest.md`, "Do the ensembles warn of big days?"; proposal waits for Aybars). On a yes: a builder computes it daily as §17 tested it, the brief shows it, the scorer logs it.
 - [ ] **Correct the big-day under-call** (Aybars, Dec 21: a priority, "let's not bury that one too far"; placed first
       here by Claude on that basis; `IMPROVE.md`, "[accuracy] The three biggest days so far were all called at about half
       of what fell"). Design written: `research/PLAN.md` §9 (condition on the forecast, not on what fell; a counts-only

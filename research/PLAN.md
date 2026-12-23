@@ -2015,6 +2015,7 @@ So a warning worth about half the gap is likely to be found at days 1 to 2, and 
 
 **Built in** `pipeline/bigday_ens.py`: `counts`, `power` and `score`, which refuses without `--reviewed`. Tests: `pipeline/test_bigday_ens.py`, invented data.
 **Order of work:** (1) these rules and the code reviewed; (2) one run; (3) the reading, `research/backtest.md`, "Do the ensembles warn of big days?". One PR, one builder and one reviewer on different models.
+**Done Dec 22:** scored at 9cbcd8a. They warn, both windows; halfway number not shown closer at days 1 to 2, so only the odds or the high end may be touched.
 
 ## Order
 1. Done Dec 15: the archive probe; the Rendezvous Bowl record; the first extraction sample (result and next
@@ -2031,3 +2032,4 @@ So a warning worth about half the gap is likely to be found at days 1 to 2, and 
 8. Done Dec 22: §12's four flow claims (`research/backtest.md`, "Four flow claims"); its proposals wait for Aybars.
 9. Done Dec 22: §14's ECMWF against GEFS test (`research/backtest.md`, "ECMWF against GEFS"); its proposal waits for Aybars.
 10. Done Dec 22: §15's two more Alta flow claims (`research/backtest.md`, "Two more Alta flow claims").
+11. Done Dec 22: §17's test of whether the ensembles warn of big days (`research/backtest.md`, "Do the ensembles warn of big days?"); its proposal waits for Aybars.
