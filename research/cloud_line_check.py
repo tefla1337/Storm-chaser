@@ -166,7 +166,8 @@ if __name__ == "__main__":
 # RESULT (Dec 23 2026): the app keeps its line. 50 was picked, and on Jan to Mar 2026 it was ahead by 0.15 (90% range 0.03 to 0.27) but failed (b): only 37 of
 #   the 84 days it called flat were flat. The old line caught 21 of 42 flat days there and called 15 of 138 others flat; three days ahead on Nov 15 to
 #   Dec 21, 20 of 33 and 2 of 41. So the snow clause does the work that the 87.5% line alone does not (light_check.py scored that line alone, by the hour).
-# DESCRIPTION, seen after the test and so not a choice: in the test months 75 caught 28 of 42 with 18 of 138 others, and 62.5 caught 30 with 24. Either
-#   could be tested once on days from Dec 24 2026 on.
+# DESCRIPTION, seen after the test: no line would have passed (b) there. Of the days each called flat, these were: old 21 of 36, 75 28 of 46, 62.5 30 of 54,
+#   50 37 of 84. 75, 62.5 and 50 all score 0.54. On Nov 15 to Dec 21, 75 and the old line differ on one station-day, so another five weeks of this winter
+#   can't choose between them (PR 167 review). Two test days sit near the 120 W/m2 line and flip with another sun-height formula (40 flat, not 42); same result.
 #   With light_check.py's cache as a second argument: from the evening before, Nov 15 to Dec 21, the old line caught 15 of 33 flat days and called 1 of 41
 #   others flat; HRRR's direct sun, by the app's day rule, 26 of 33 and 3 of 41.
