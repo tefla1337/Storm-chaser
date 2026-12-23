@@ -24,17 +24,20 @@ def test_direction_is_where_the_wind_comes_from():
 
 
 def read(gone=(), had=None, down=False):
+    """top() with HRRR made up: 10 m/s from the west on its grid, a tenth of an inch of snow an hour. (the result, hours read, folder)"""
     asked, was = [], (al.newest, al.read)
 
     def fake(run, f, points, fields):
         asked.append(f)
         if f in gone:
             raise OSError("cut off")
-        assert set(points) == {"KCCU", "K0CO"} and not set(points) & set(am.SITES)       # al.cell() would hand back the resort's cell
-        return {"u": {"KCCU": 10.0, "K0CO": 20.0}, "v": {"KCCU": 0.0, "K0CO": 0.0}}
+        assert not set(points) & set(am.SITES)          # al.cell() remembers a cell by name, and holds the resorts' own
+        return {"u": dict.fromkeys(points, 10.0), "v": dict.fromkeys(points, 0.0), "snow": dict.fromkeys(points, f * 0.00254), "sun": dict.fromkeys(points, 500.4),
+                "temp": dict.fromkeys(points, 263.15)}
     out = pathlib.Path(tempfile.mkdtemp())
     if had:
-        (out / "wind.json").write_text(json.dumps(had))
+        (out / "storm.json").write_text(json.dumps(had))
+
     def newest(now):
         if down:
             raise OSError("no answer")
@@ -46,36 +49,38 @@ def read(gone=(), had=None, down=False):
         al.newest, al.read = was
 
 
-def test_every_hour_is_kept_with_the_hills_factor():
+WHOLE = {"run": "2026-12-23T06:00Z", "gaps": 0, "maps": {}}
+
+
+def test_every_hour_at_every_mountain():
     got, asked, out = read()
-    assert sorted(asked) == list(range(1, 49)) and got["gaps"] == 0 and got["run"] == "2026-12-23T12:00Z"
-    cu, wp = got["hours"]["CO070"], got["hours"]["CABTP"]
-    assert len(cu) == len(wp) == 48 and cu[0]["t"] == "2026-12-23T13:00Z" and cu[-1]["t"] == "2026-12-25T12:00Z"
-    assert cu[0]["mph"] == round(22.3694 * 0.81) and wp[0]["mph"] == round(44.7388 * 0.92)
-    assert json.loads((out / "wind.json").read_text()) == got
+    assert sorted(asked) == list(range(1, 49)) and got["gaps"] == 0 and got["run"] == "2026-12-23T12:00Z" and set(got["maps"]) == set(aw.TOPS)
+    cu, ab = got["maps"]["copper"], got["maps"]["abasin"]
+    assert (cu["tested"], ab["tested"]) == (True, False) and len(cu["hours"]) == 48
+    assert cu["hours"][0]["t"] == "2026-12-23T13:00Z" and cu["hours"][-1]["t"] == "2026-12-25T12:00Z"
+    assert cu["hours"][0]["mph"] == round(22.3694 * 0.81) and ab["hours"][0]["mph"] == 22                    # a factor only where one was tested
+    assert {h["snow"] for h in cu["hours"]} == {0.1} and cu["hours"][5]["sun"] == 500                          # an hour's snow, not the run's total
+    assert ab["hours"][0]["temp"] == round(14 - 3.6 * 1.001)                                                     # 14 F at HRRR's ground, 1,001 ft below the top
+    assert json.loads((out / "storm.json").read_text()) == got
+
+
+def test_a_missing_hour_is_left_out_and_the_next_ones_snow_unknown():
+    got = read(gone={5})[0]
+    hours = {h["t"]: h["snow"] for h in got["maps"]["copper"]["hours"]}
+    assert got["gaps"] == 1 and len(hours) == 47 and "2026-12-23T17:00Z" not in hours
+    assert hours["2026-12-23T18:00Z"] is None and hours["2026-12-23T19:00Z"] == 0.1
 
 
 def test_a_held_run_is_not_read_again_unless_it_has_a_gap():
-    whole = {"run": "2026-12-23T12:00Z", "gaps": 0, "hours": {}}
-    assert read(had=whole)[:2] == (whole, [])
-    assert len(read(had=whole | {"gaps": 1})[1]) == 48 and len(read(had=whole | {"run": "2026-12-23T06:00Z"})[1]) == 48
-
-
-def test_a_missing_hour_is_left_out_and_counted():
-    got = read(gone={5})[0]
-    assert got["gaps"] == 1 and len(got["hours"]["CO070"]) == 47 and "2026-12-23T17:00Z" not in [h["t"] for h in got["hours"]["CO070"]]
-    try:
-        read(gone=set(range(1, 49)))
-        raise AssertionError("no hours should be an error")
-    except RuntimeError:
-        pass
+    now = WHOLE | {"run": "2026-12-23T12:00Z"}
+    assert read(had=now)[:2] == (now, [])
+    assert len(read(had=now | {"gaps": 1})[1]) == 48 and len(read(had=WHOLE)[1]) == 48
 
 
 def test_a_bad_read_never_replaces_a_whole_run_from_today():
-    whole = {"run": "2026-12-23T06:00Z", "gaps": 0, "hours": {}}
-    assert read(had=whole, gone={5})[0] == whole and read(had=whole, down=True)[0] == whole
-    assert read(had=whole | {"run": "2026-12-22T18:00Z"}, gone={5})[0]["gaps"] == 1          # 18 h old: the new one, with its gap
-    for had in (None, whole | {"run": "2026-12-22T18:00Z"}, whole | {"gaps": 3}):
+    old = WHOLE | {"run": "2026-12-22T18:00Z"}                           # 18 h: too old to keep
+    assert read(had=WHOLE, gone={5})[0] == WHOLE and read(had=WHOLE, down=True)[0] == WHOLE and read(had=old, gone={5})[0]["gaps"] == 1
+    for had in (None, old, WHOLE | {"gaps": 3}):
         try:
             read(had=had, down=True)
             raise AssertionError("nothing to show should be an error")
@@ -86,10 +91,28 @@ def test_a_bad_read_never_replaces_a_whole_run_from_today():
 def test_an_outage_is_given_up_on_early():
     try:
         read(gone=set(range(1, 49)))
+        raise AssertionError("no hours should be an error")
     except RuntimeError:
         pass
     out, asked, _ = read(gone=set(range(5, 49)))
-    assert len(asked) <= 4 + aw.ENOUGH + 4 and out["gaps"] == 44
+    assert len(asked) <= 4 + aw.ENOUGH + 6 and out["gaps"] == 44
+
+
+def test_a_days_total_is_found_by_noaas_own_name_for_it():
+    """The run total is listed as "0-23 hour acc" and then "0-1 day acc"."""
+    was = al.am.get, al.am.grib
+    asked = []
+    lines = lambda f: "\n".join(f"{i}:{i * 10}:d=2026122312:ASNOW:surface:{w} acc fcst:" for i, w in enumerate((f"{f - 1}-{f} hour", "0-23 hour", "0-1 day", "0-25 hour", "0-2 day"), 1)) + "\n6:60:d:X:Y:Z:"
+    import numpy as np
+    al.am.get = lambda url, span=None: asked.append(span) or b"x" if span else lines(int(url[-12:-10])).encode()
+    al.am.grib = lambda b: (np.zeros((1, 1)), np.zeros((1, 1)), np.zeros((1, 1)), None)
+    try:
+        for f in (23, 24, 25, 48):
+            al.read(RUN, f, {"copper": {"lat": 0, "lon": 0}}, {"snow": aw.FIELDS["snow"]})
+    finally:
+        al.am.get, al.am.grib = was
+        al.CELLS.clear()
+    assert [s[0] for s in asked] == [20, 30, 40, 50]
 
 
 if __name__ == "__main__":

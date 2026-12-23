@@ -571,7 +571,7 @@ def read_light(maps, now):
 
 def read_wind(maps, now):
     import app_wind                         # as read_light
-    return app_wind.top(maps, now), app_wind.HILLS
+    return app_wind.top(maps, now), app_wind.HILLS, app_wind.TOPS
 
 
 def updates(main, now, today, data, calls, m):
@@ -642,7 +642,7 @@ def build(main, git, now, maps, online=True):
     point = lambda c: tuple((SITES[c].get("fcst_point") or SITES[c])[k] for k in ("lat", "lon"))
     asked = {"snow by the hour (HRRR, NBM)": lambda: days.snow_by_part(git, now, nxt), "avalanche danger": lambda: days.avalanche(now),
              "NWS weather alerts": lambda: days.alerts({k: {c: point(c) for c in v["sites"] if c != "GTFM"} for k, v in REGIONS.items()}, now),
-             "direct sun (HRRR)": lambda: read_light(maps, now), "wind on top (HRRR)": lambda: read_wind(maps, now)}
+             "direct sun (HRRR)": lambda: read_light(maps, now), "the hours on top of the mountains (HRRR)": lambda: read_wind(maps, now)}
     got = dict.fromkeys(asked)
     with cf.ThreadPoolExecutor(4) as pool:
         for what, job in {w: pool.submit(f) for w, f in asked.items() if online}.items():
@@ -657,9 +657,10 @@ def build(main, git, now, maps, online=True):
     if wind and now - when(wind[0]["run"]) <= dt.timedelta(hours=14):
         data["runs"]["wind"] = wind[0]["run"]
         if wind[0]["gaps"]:
-            problems.append({"what": "all of the wind on top (HRRR)", "why": f"{wind[0]['gaps']} of 48 hours missing"})
+            problems.append({"what": "all of the hours on top of the mountains (HRRR)", "why": f"{wind[0]['gaps']} of 48 hours missing"})
         for c, hill in wind[1].items():
-            m[c]["top"] = {k: hill[k] for k in ("ft", "at", "miss")} | {"hours": wind[0]["hours"][c]}
+            m[c]["top"] = {k: hill[k] for k in ("at", "miss")} | {"ft": wind[2][hill["top"]]["ft"], "hours": [
+                {k: h[k] for k in ("t", "mph", "dir")} for h in wind[0]["maps"][hill["top"]]["hours"]]}
     if snow:
         data["next"]["snow"], data["next"]["runs"] = snow
     data["routes"] = {k: {"name": v["name"], "status": v["status"], "places": list(v["points"])} for k, v in days.ROUTES.items()}

@@ -1,12 +1,17 @@
 #!/usr/bin/env python3
-"""Wind on top of Copper and Winter Park for the web app, hour by hour for two days, from HRRR.
+"""The next two days on top of each mountain, hour by hour, from HRRR: wind, new snow, sun and temperature, for the web app.
 
-Used by app_data.py. Needs numpy and pygrib (through app_maps). Writes DIR/wind.json; a run already held is not read again.
+Used by app_data.py. Needs numpy and pygrib (through app_maps). Writes DIR/storm.json, which the experimental storm maps read (branch storm-maps) and from
+which the page takes the wind on top of Copper and Winter Park. A run already held is not read again. About 270 MB a run, four runs a day.
 
-WHICH WIND. HRRR's wind 80 m above its ground at the cell of the summit weather station, times one factor a hill: HRRR's ground is smoother than the real
-one, so each hill leans its own way. The factors were learned on November 2026 and tested on Dec 1 to 15, where they missed by less than the hill's usual
-wind did (research/top_wind_check.py, rules and result). The wind at the summit's pressure level ran 12 to 17 mph too strong in Colorado and is not used.
-Only these two hills passed a test; the others have no open archive of summit wind, so the page shows none for them. No gusts: HRRR's failed.
+WHICH WIND. HRRR's wind 80 m above its ground. At Copper and Winter Park it is read at the cell of the summit weather station and multiplied by one factor a
+hill: HRRR's ground is smoother than the real one, so each hill leans its own way. The factors were learned on November 2026 and tested on Dec 1 to 15,
+where they missed by less than the hill's usual wind did (research/top_wind_check.py, rules and result). The wind at the summit's pressure level ran 12 to 17
+mph too strong in Colorado and is not used. The other mountains have no open archive of summit wind, so their speed is HRRR's own ("tested": false): the page
+doesn't show it, and the maps, which are marked experimental, lean on its direction (within 45 degrees in 119 of 131 hours at four summits). No gusts:
+HRRR's failed.
+THE REST. Snow is HRRR's own snowfall in the hour, the difference of two run totals. Sun is the direct beam on a surface facing it, clouds included (app_light.py).
+Temperature is the 2 m one, brought from HRRR's ground up to the summit at 3.6 F a thousand feet. None of the three was tested here.
 """
 import concurrent.futures as cf
 import datetime as dt
@@ -19,11 +24,20 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import app_light as al  # noqa: E402
 import app_maps as am  # noqa: E402
 
-# the station; how high it stands; the factor; its average miss in the test, mph
-HILLS = {"CO070": {"id": "KCCU", "lat": 39.47523, "lon": -106.15228, "ft": 12030, "by": 0.81, "miss": 4, "at": "the weather station on top of Copper"},
-         "CABTP": {"id": "K0CO", "lat": 39.79453, "lon": -105.76393, "ft": 12480, "by": 0.92, "miss": 7, "at": "the weather station above Berthoud Pass, a few miles from the lifts"}}
-FIELDS = {"u": ("UGRD", "80 m above ground"), "v": ("VGRD", "80 m above ground")}
-POINTS = {h["id"]: h for h in HILLS.values()}        # under the stations' names: al.cell() remembers a grid cell by name, and holds the resorts' own
+# the storm maps' keys: where it is read; the height it is for; HRRR's own ground there (read Dec 23 2026); the speed factor where one was tested
+TOPS = {"copper": {"lat": 39.47523, "lon": -106.15228, "ft": 12030, "ground": 10931, "by": 0.81},
+        "winterpark": {"lat": 39.79453, "lon": -105.76393, "ft": 12480, "ground": 11523, "by": 0.92},
+        "abasin": {"lat": 39.6297, "lon": -105.8549, "ft": 13199, "ground": 12198},
+        "steamboat": {"lat": 40.4560, "lon": -106.7402, "ft": 10572, "ground": 9758},
+        "snowmass": {"lat": 39.1574, "lon": -106.9662, "ft": 12685, "ground": 11410},
+        "highlands": {"lat": 39.1291, "lon": -106.8769, "ft": 12383, "ground": 10942},
+        "altabird": {"lat": 40.5520, "lon": -111.6567, "ft": 11481, "ground": 9986},
+        "jackson": {"lat": 43.5973, "lon": -110.8713, "ft": 10444, "ground": 8921}}
+# the two whose wind the page shows: the average miss in the test, mph
+HILLS = {"CO070": {"top": "copper", "miss": 4, "at": "the weather station on top of Copper"},
+         "CABTP": {"top": "winterpark", "miss": 7, "at": "the weather station above Berthoud Pass, a few miles from the lifts"}}
+FIELDS = {"u": ("UGRD", "80 m above ground"), "v": ("VGRD", "80 m above ground"), "snow": ("ASNOW", "surface", "total"),
+          "sun": ("VBDSF", "surface"), "temp": ("TMP", "2 m above ground")}
 MPH = 2.23694
 ENOUGH = 4                  # hours that fail before the rest are left alone: each retries for up to half a minute, and the build has five
 
@@ -39,18 +53,30 @@ def tried(run, f, failed):
     if len(failed) >= ENOUGH:
         return None
     try:
-        return al.read(run, f, POINTS, FIELDS)
+        got = al.read(run, f, TOPS, FIELDS)
+        if got is None:
+            raise OSError("not posted")
+        return got
     except Exception as e:  # noqa: BLE001
         failed.append(f)
-        print(f"HRRR wind {am.iso(run)} f{f:02d}: {type(e).__name__}: {e}", file=sys.stderr)
+        print(f"HRRR on top {am.iso(run)} f{f:02d}: {type(e).__name__}: {e}", file=sys.stderr)
         return None
 
 
+def hour(k, t, x, before):
+    """One hour at one mountain. before: the hour before it, None when that could not be read (then the snow isn't known), {} for the run's first."""
+    p = TOPS[k]
+    mph, way = wind(x["u"][k], x["v"][k], p["lon"])
+    snow = None if before is None else max(0.0, x["snow"][k] - (before["snow"][k] if before else 0)) * 39.3701
+    return {"t": am.iso(t), "dir": round(way) % 360, "mph": round(mph * p.get("by", 1)), "snow": None if snow is None else round(snow, 2),
+            "sun": round(x["sun"][k]), "temp": round((x["temp"][k] - 273.15) * 1.8 + 32 - 3.6 * (p["ft"] - p["ground"]) / 1000)}
+
+
 def top(out, now):
-    """{"run", "gaps", "hours": {hill: [{"t", "mph", "dir"}]}}: every hour of the newest whole run, from DIR/wind.json when that holds it. When NOAA
+    """{"run", "gaps", "maps": {mountain: {"tested", "hours": [hour()]}}}: every hour of the newest whole run, from DIR/storm.json when that holds it. When NOAA
     doesn't answer, or gives only part of the run, a whole run held from the last MAX_AGE hours stays. With none held, an hour that could not be read is left out
     and counted in "gaps", and the run is read again next time."""
-    path = pathlib.Path(out) / "wind.json"
+    path = pathlib.Path(out) / "storm.json"
     try:
         had = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, ValueError):
@@ -65,17 +91,15 @@ def top(out, now):
     if had.get("run") == am.iso(run) and not had.get("gaps"):
         return had
     failed = []
-    with cf.ThreadPoolExecutor(4) as pool:
-        got = list(pool.map(lambda f: (f, tried(run, f, failed)), range(1, al.REACH + 1)))
-    if whole and any(x is None for _, x in got):
+    with cf.ThreadPoolExecutor(6) as pool:
+        got = dict(pool.map(lambda f: (f, tried(run, f, failed)), range(1, al.REACH + 1)))
+    gaps = sum(x is None for x in got.values())
+    if whole and gaps:
         return had
-    hours = {c: [] for c in HILLS}
-    for f, x in got:
-        for c, h in HILLS.items() if x else ():
-            mph, way = wind(x["u"][h["id"]], x["v"][h["id"]], h["lon"])
-            hours[c].append({"t": am.iso(run + dt.timedelta(hours=f)), "mph": round(mph * h["by"]), "dir": round(way) % 360})
-    new = {"run": am.iso(run), "gaps": sum(x is None for _, x in got), "hours": hours}
-    if new["gaps"] == al.REACH:
-        raise RuntimeError(f"no hour of HRRR's {new['run']} wind could be read")
+    if gaps == al.REACH:
+        raise RuntimeError(f"no hour of HRRR's {am.iso(run)} run could be read")
+    got[0] = {}
+    new = {"run": am.iso(run), "gaps": gaps, "maps": {
+        k: {"tested": "by" in p, "hours": [hour(k, run + dt.timedelta(hours=f), got[f], got[f - 1]) for f in range(1, al.REACH + 1) if got[f]]} for k, p in TOPS.items()}}
     path.write_text(json.dumps(new, separators=(",", ":")), encoding="utf-8")
     return new

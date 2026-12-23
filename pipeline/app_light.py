@@ -66,14 +66,16 @@ def day(hours):
 
 
 def read(run, f, points, fields=FIELDS, url=HRRR):
-    """{field: {point: value}} of one forecast hour, or None if NOAA hasn't posted it."""
+    """{field: {point: value}} of one forecast hour, or None if NOAA hasn't posted it. fields: {name: (variable, level)}, or (variable, level, "total") for the sum
+    since the run began."""
     link = url.format(d=run, f=f)
     index = am.get(link + ".idx")
     if index is None:
         return None
     lines, out = [x.split(":") for x in index.decode().splitlines()], {}
-    for name, (var, level) in fields.items():
-        hit = [i for i, p in enumerate(lines) if p[3] == var and p[4] == level and p[5] == f"{f} hour fcst" and not "".join(p[6:]).strip()]
+    for name, (var, level, *total) in fields.items():
+        span = (f"0-{f} hour acc fcst", f"0-{f / 24:g} day acc fcst") if total else (f"{f} hour fcst",)
+        hit = [i for i, p in enumerate(lines) if p[3] == var and p[4] == level and p[5] in span and not "".join(p[6:]).strip()]
         if len(hit) != 1 or hit[0] + 1 >= len(lines):
             raise ValueError(f"{link}: {len(hit)} records of {var}")
         v, lat, lon, _ = am.grib(am.get(link, (int(lines[hit[0]][1]), int(lines[hit[0] + 1][1]) - 1)))

@@ -651,7 +651,10 @@ def snow(out, now, force, run=None):
     for k in range(1 if run else 36):
         run = want - dt.timedelta(hours=k)
         days = snow_hours(run)
-        if posted(run, days[-1][1][-1][1]):
+        if not posted(run, days[-1][1][-1][1]):
+            continue
+        # NOAA doesn't always post the hours in order: until they are all there, the run before is the newest
+        if all(old_run(out / f"snow-{k}.json") == iso(run) for k in REGIONS) or all(posted(r, f) for _, ps in days for r, f in ps if r == run):
             break
     else:
         raise RuntimeError("no complete NBM run " + (iso(want) if k == 0 else "in the last 36 h"))
