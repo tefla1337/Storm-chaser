@@ -131,65 +131,45 @@ Same-day revisions (Dec 22 2026). Fixed before any such row could be graded; no 
   Limit: a revision that also changes the window or the report mornings has a different key and stays a separate,
     counted row, so that storm day still counts twice in our tallies.
 
-Standing forecast (Dec 23 2026; DECISIONS.md Dec 23, the app replaces the brief: words, numbers and calls written about 10 am and 5:15 pm MT, plus a
-short 5 am check on days a GO or WATCH covers). Written before any such row existed and before it was run on any real row. It replaces the evening
-edition's rules (PR 164), which were never turned on. Off: STANDING_START is None and nothing below changes a number until it is set.
-  Graded: the forecast STANDING at 7:00 pm MT the evening before its own first report morning, for one site. Not each row, and not each update.
-    - A row stands from the time it was logged until a later row for the site has a report morning in common with it. An older row stands until
-      then, however old. The later row replaces the whole of the older one: mornings it leaves out hold no forecast unless logged again.
-    - A row is graded if it was logged by its own cutoff and still stands at it. Sites are read in order of first morning, and a row that shares a
-      morning with one already graded is never graded: that storm has been counted. So no report morning, and no storm at a site, counts twice.
-      Two windows that only touch are two forecasts for different mornings; the independent-storm count (Slices) still joins them.
-    - Nothing logged after a cutoff can change which row is graded at it. Later rows are shown, never graded.
-    - Why 7:00 pm: the 5:15 pm update logs its rows after 5:30, and may run late. One finished at 7:20 pm is after the cutoff: the 10 am row (or an older
-      one) is graded, and the 7:20 row stands for storms that start later. About 14 of the 24 h behind a 5 am report are over at 7 pm.
+Standing forecast (Dec 23 2026; DECISIONS.md Dec 23: the app's words, numbers and calls are written about 10 am and 5:15 pm MT). Which of our snow
+numbers is graded once there are two updates a day. Off: STANDING_START is None, and nothing here changes a number until it is set. Written, and
+later shortened, before any real row was scored under it. It replaces the evening edition (PR 164), which was never turned on.
+  The rule: for each storm at a site, grade the one forecast that was standing at 7:00 pm MT the evening before the storm's first report morning.
+    - Standing: a row stands from the time it was logged until a later row for the site has a report morning in common with it. The later row replaces
+      all of it: a morning it leaves out has no forecast. No new row means the number was kept, so a missed update needs no rule: the older
+      forecast is graded and its age printed.
+    - Once: a site's rows are read in order of first morning, and one that shares a morning with a row already graded is not graded. So no morning
+      counts twice. Two windows that only touch are two forecasts.
+    - Later: a row logged after the cutoff is listed, never graded for that storm. It can stand for storms that start later.
     - What stands is what he was last given, not the best row: one with half a range replaces the row before it, and is then listed, not counted.
-      A snow row is read on its snow_from..snow_to. Water is read the same way on the rows whose three water numbers are usable, at the same cutoff.
-    - Single-morning rows (system-day) are read by the same rule among themselves. Blind rows count as before.
-  Log: every update stamps its rows with one time and one name, in `writer`: <model>/<run>@HH:MM, run = am, pm or 5am (chat rows the same way:
-    chat@19:50). HH:MM is MT, from `date`, taken once, right before the update's commit, so it is when he could read it, never when the run
-    started. `issued` stays the date. A row with no time is read as logged at the end of its issue day (23:59): never earlier than it was. File order
-    breaks ties. The scorer cannot check a typed time.
-  Kept numbers. No "kept" mark is needed at 10 am or 5:15 pm: silence leaves the older row standing, which is the right grade, and the saved update shows that it
-    ran. Logging a kept number again is also right: same grade, younger age. The 5 am check runs on some days only, so there silence is
-    ambiguous: when it gives snow numbers it logs one row for each, kept ones included, with the standing row's mornings.
-    A storm dropped or moved is not silence: its old mornings need a row (0" is a forecast), or the old number is graded.
-  A missed update needs no rule: the older forecast stands and is graded. Its age at the cutoff is printed beside it.
-  Three series, one per clock, never pooled: standing at 11:30 am the day before the first morning, at 7:00 pm the day before (the graded one),
-    and at 7:00 am on the morning itself, the last only where a /5am row is what stands. Each is chosen by the rule above with its own clock.
-    Compared only as pairs, 11:30 am with 7 pm and 5 am with 7 pm, on storms where both exist with the same report mornings. Under STANDING_PAIRS (20)
-    pairs: counts only. From it a description, never a finding. Most 11:30 and 7 pm pairs may be one unchanged row: those are counted apart, and
-    "closer" is counted on the changed ones. The 5 am number is made after the report's 24 h have ended and maybe with the report in view: it is no forecast
-    of that morning, has no NBM beside it and is never evidence of skill. It says only how far the last look was from the report.
-  Leads. One forecast a storm, the evening before, is always lead 1. So the slices' longer leads are the same rule at 7:00 pm three evenings
-    before a row's first morning ("lead 2-3") and five ("lead 4-7"), chosen now: 3 is in the COMMIT stage (2-3 days), 5 in WATCH (4-6). Each is its own
-    series on its own mornings, with its own storm count, never added to another. A storm called five days out and later dropped stays in that series.
-  NBM beside it: the newest run the system had fetched AT THE CUTOFF, never the one it had when the row was written. Fairer: at 7 pm both numbers were
-    his to read, and leaving ours alone was a choice made with newer runs up. Holding a two-day-old number of ours against a two-day-old NBM would hide
-    what not updating costs. It gives NBM up to about 1.5 h more than a 5:30 pm row and more after a missed update, so if it leans, it leans against us. The run
-    is named by its fetch time (runs/nbm on flow), must be at most NBM_MAX_AGE_H (12) old at the cutoff, and is frozen from an hour after it.
-  issue_record.py is not read for that. It is still used once a day, by the first update: for the stations a water row is held
-    to, the NBM beside expert and model rows, and the record of which runs a forecast used. It never replaces a committed record without --replace.
-  Start: STANDING_START = the MT day of the first graded cutoffs (7 pm that day, for the next morning's report), set on Aybars's yes on Jan 3 2027.
-    - Rows issued before it (through Jan 2) have a date and no clock. They stay in the tables they are in, by the rules they were logged under, with that
-      table's name and end date; they are not graded again by this rule. Why: their hours can't be recovered row by row (three of Dec 15's
-      notes say 7:50 pm, most briefs ran about 10 am), and most of their outcomes were known when this was written.
-    - One can still be what stands at a cutoff on or after the start, if no update replaced it. It is then graded here too, read as 23:59 of its day. A storm whose
-      first morning is after the start day has no final call in the old tables. The two sets are never added.
-    - Trial week, Dec 27 to Jan 2: the brief's rows (scan, afternoon, chat) count, in the old tables. Any am, pm or 5am row in
-      live/forecasts.csv from before the start is a trial row: listed, in no score, never what stands, whatever date is set later. So the first update on the start
-      day logs every number it shows, kept or not. In live/decisions.csv a trial am or pm row holds no day; a /5am row is shown, as always.
-  First reading: restarts. It is taken on this rule's slices, counted from STANDING_START; its questions, their order, 30 rows and 30 storms, and the
-    Apr 30 2027 fallback stay. Question 4's leads are the series above. The older rows are described beside it. Cost, accepted: one row a storm and site
-    is far fewer rows than one a day, so it is likely to be read on Apr 30, as a description.
-  Likely band and 6"+ odds (band_score.py): graded on the same rows, as their own pool.
-  Expert and model rows pair with our FIRST row of the same issue day, site and mornings, as before: normally the 10 am update's, made after reading them. Not with
-    the graded row, which saw up to 9 h more. Their tables are split at the start too.
-  Decision log: unchanged. The graded call is still the last one before the region's cutoff (5:00 am in Colorado), whatever update or chat made it; a
-    /5am row is never graded, decided by its writer and not its clock. The call's line shows what the check did (kept, switched, cancelled, or a
-    changed word). The check writes a `call` row every time it runs, "kept" included, for that one day: otherwise a kept pick and a check that never
-    ran look the same. Whether that cutoff should become 7:00 pm too is open for Aybars; nothing here assumes it.
-  Missed-run alert (check_freshness.py) and the page's note use one pair of hours: the 10 am update is due by 1 pm MT, the 5:15 pm one by 8 pm.
+    - A snow row's mornings are snow_from..snow_to. Water: the same rule and cutoff, on rows with all three water numbers. Single-morning rows
+      (system-day): the same rule among themselves. Blind rows count as before.
+    - Why 7:00 pm (Claude's choice, for Aybars to accept before the start is set): the 5:15 pm update logs after 5:30 and may run late. About 14 of the
+      24 h behind a 5 am report are over by then.
+  Logging: `writer` is <model>/<run>@HH:MM, run = am, pm or chat, HH:MM the MT clock from `date`, taken once just before the update's commit. No time is
+    read as 23:59 of the issue day, never earlier than it was; file order breaks ties. The scorer can't check a typed time.
+    - The day's first update logs every number it shows, changed or not: the app shows only the newest issue day's numbers for storms ahead.
+      Later that day only what moved. A storm dropped or moved needs a row for its old mornings (0" is a forecast), or the old number is graded.
+    - In live/forecasts.csv an am or pm row dated before the start, or any 5am row (that check gives no snow numbers), is a slip: listed, not scored.
+  Did the second update help? The number standing at 11:30 am that same day, against the graded one, on storms where both exist for the same mornings.
+    Under STANDING_PAIRS (20) pairs: counts only; from it a description, never a finding. Pairs with one unchanged number are counted apart.
+  Longer leads: the rule above is always lead 1. The slices' "lead 2-3" and "lead 4-7" are what stood at 7:00 pm three and five evenings before a row's
+    first morning (the COMMIT and WATCH stages). Each has its own storms, is never added to another line, and keeps a storm that was later dropped.
+  NBM beside it: the newest run the system had fetched by the cutoff, at most NBM_MAX_AGE_H (12) old, frozen from an hour after it. Not the run our row was
+    made from: leaving a number alone was a choice made with newer runs up. If this leans, it leans against us. issue_record.py still runs once a
+    day, with the first update, for a water row's stations, expert and model rows, and the record of the runs used.
+  Start: STANDING_START = the MT day of the first graded 7 pm cutoff, set on Aybars's yes on Jan 3 2027. Rows issued before it keep the scan and afternoon labels,
+    the old rules and their own tables, never added to these. They have no clock, and most of their outcomes were known when this was written.
+    One still standing at a graded cutoff is graded here too. A storm whose first morning is after the start day has no final call in the old tables.
+  First reading: taken on these slices, counted from the start; its questions, their order, 30 rows and 30 storms, and the Apr 30 2027 fallback stay. One row
+    a storm and site is few, so it will likely be read on Apr 30, as a description.
+  Elsewhere: band_score.py grades the likely band and 6"+ odds on the same rows, as their own pool. Expert and model rows still pair with our FIRST row
+    of the same issue day, site and mornings; their tables are split at the start too.
+  Decision log: not changed by this. The graded call is the last one before the region's cutoff (5:00 am in Colorado), whoever made it. A /5am row is
+    never graded, whatever its clock says; the call's line shows what that check did (kept, switched, cancelled, or a changed word), so it logs a `call`
+    row every time it runs. Whether that cutoff should be 7:00 pm too is open for Aybars.
+  Missed update: check_freshness.py and the page's note read the date in live/overview.md's "## Overall" heading. The 10 am one is due by 1 pm MT, the
+    5:15 pm one ("(date, afternoon)") by 8 pm.
 
 Moved away from NBM (Aybars, Dec 22 2026: DECISIONS.md; fixed before any real row was split by it). Does moving our most
 likely off the NBM's land closer to the report? Snow only.
@@ -929,7 +909,7 @@ STANDING_START = None                    # MT day of the first graded 7 pm cutof
 UPDATE_RUNS = ("am", "pm", "5am")        # writer runs of the two updates and the 5 am check
 FIVE_RUN = "5am"
 GRADED = "7 pm"
-SERIES = {GRADED: (1, dt.time(19)), "11:30 am": (1, dt.time(11, 30)), "5 am": (0, dt.time(7)),   # days before a row's first morning, MT clock
+SERIES = {GRADED: (1, dt.time(19)), "11:30 am": (1, dt.time(11, 30)),                          # days before a row's first morning, MT clock
           "lead 2-3": (3, dt.time(19)), "lead 4-7": (5, dt.time(19))}                            # two more, named as their lead slices
 STANDING_PAIRS = 20                      # no error is printed under it
 NBM_MAX_AGE_H = 12                       # an NBM fetched longer before the cutoff is no baseline: the lane was down
@@ -985,11 +965,6 @@ def started(now):
     return STANDING_START is not None and now.astimezone(MT).date() >= STANDING_START
 
 
-def is_trial(r, runs=("am", "pm")):
-    """A row one of the two updates logged before the start. In live/decisions.csv a /5am row is none; in forecasts.csv it is."""
-    return run_of(r).endswith("-trial") or (run_of(r) in runs and not in_updates(r.get("issued")))
-
-
 def update_written(text):
     """(day ISO, "am" | "pm") of the newest update live/overview.md names: `## Overall (YYYY-MM-DD)`, or `(YYYY-MM-DD, afternoon)` once
     the 5:15 pm one has rewritten it. None if there is none."""
@@ -1004,9 +979,10 @@ def update_due(now):
     return (t.date().isoformat(), late[-1]) if late else ((t.date() - dt.timedelta(1)).isoformat(), "pm")
 
 
-def split_trial(rows):
-    """(rows to score, trial rows)."""
-    return [r for r in rows if not is_trial(r, UPDATE_RUNS)], [r for r in rows if is_trial(r, UPDATE_RUNS)]
+def split_slips(rows):
+    """(rows to score, slips) of live/forecasts.csv: an am or pm row dated before the start, or any 5am row (header, "Logging")."""
+    slip = lambda r: run_of(r) == FIVE_RUN or run_of(r) in UPDATE_RUNS and not in_updates(r.get("issued"))   # noqa: E731
+    return [r for r in rows if not slip(r)], [r for r in rows if slip(r)]
 
 
 # ---------------------------------------------------------------- the standing forecast (header)
@@ -1052,7 +1028,7 @@ def standing(rows, series=GRADED, usable=has_snow, source="system"):
                 continue
             done.append(w)
             out[at[1]] = cut
-    return {i: cut for i, cut in out.items() if in_updates(cut.astimezone(MT).date().isoformat()) and (series != "5 am" or run_of(rows[i]) == FIVE_RUN)}
+    return {i: cut for i, cut in out.items() if in_updates(cut.astimezone(MT).date().isoformat())}
 
 
 def cutoff_snapshot(flow_dir, cut, now):
@@ -1075,7 +1051,7 @@ def standing_view(rows, scored, series, main_dir, flow_dir, now, frozen, water=F
         r, (first, last, _) = rows[i], snow_window(rows[i])
         window = (r["start"], r["end"]) if water else (first.isoformat(), last.isoformat())
         key = "|".join(("water" if water else "snow", r["site"], *window, f"{cut:%Y%m%d%H%M}"))
-        if key not in frozen and series != "5 am":
+        if key not in frozen:
             rec = cutoff_snapshot(flow_dir, cut, now)
             v = rec and (nbm_for(r, flow_dir, rec) if water else nbm_snow_for(r, flow_dir, rec, first, last))
             if v and not (water and v[1] != "matched"):
@@ -2294,7 +2270,7 @@ def day_section(rows, main_dir, obs_dir, flow_dir, now, frozen):
 
 
 def pair_line(name, xs, graded):
-    """One series against the graded one, storm by storm, on the same report mornings (header, "Three series")."""
+    """One series against the graded one, storm by storm, on the same report mornings (header, "Did the second update help?")."""
     mine = {(x["site"], x["snow_from"], x["snow_to"]): x for x in xs if x["counted"]}
     pairs = [(mine[k], g) for g in graded for k in [(g["site"], g["snow_from"], g["snow_to"])] if k in mine]
     moved = [(x, g) for x, g in pairs if num(x["snow_ml"]) != num(g["snow_ml"])]
@@ -2307,17 +2283,15 @@ def pair_line(name, xs, graded):
             + " | ".join(cells) + f" | {len(graded) - len(pairs)} |")
 
 
-def standing_section(trial, views, rows, now):
-    """The series against each other, the rows that came too late, and trial rows. [] while there is nothing."""
+def standing_section(slips, views, rows, now):
+    """The 11:30 am numbers against the graded ones, the rows that came too late, and slips. [] while there is nothing."""
     out = []
     if started(now):
         graded = [x for x in views[GRADED] if x["counted"]]
-        out += ["Whether updating helps: each clock's standing number against the graded 7 pm one, on storms where both exist with the same report "
-                f"mornings. Under {STANDING_PAIRS} pairs: counts only. A description, never a finding. The 5 am number is made after the report's 24 h have "
-                "ended, so it is no forecast of that morning.", "",
+        out += ["Did the second update help? The number standing at 11:30 am that day against the graded 7 pm one, on storms where both exist with the same "
+                f"report mornings. Under {STANDING_PAIRS} pairs: counts only. A description, never a finding.", "",
                 "| Standing at | Pairs | Same number | Changed | Status | Its mean abs err | 7 pm's | Closer (changed) | 7 pm closer | Tie | 7 pm storms with no pair |",
-                "|---|---|---|---|---|---|---|---|---|---|---|", pair_line("11:30 am the day before", views["11:30 am"], graded),
-                pair_line("5 am that morning", views["5 am"], graded), ""]
+                "|---|---|---|---|---|---|---|---|---|---|---|", pair_line("11:30 am the day before", views["11:30 am"], graded), ""]
         at = standing(rows)
         for i, r in enumerate(rows):
             if source_of(r) != "system" or not has_snow(r) or i in at or not in_updates(r["issued"]):
@@ -2328,7 +2302,7 @@ def standing_section(trial, views, rows, now):
                            f"{snow_window(r)[1]}: {r['snow_ml']} ({r['snow_lo']}-{r['snow_hi']}); {rows[j]['snow_ml']} stood.")
         out += [f"- no time in `writer`, read as 23:59: {r['issued']} {r['site']} {r['start']}..{r['end']} ({r.get('writer') or 'no writer'})."
                 for r in rows if source_of(r) == "system" and in_updates(r["issued"]) and not logged_time(r)]
-    out += [f"- trial row, not counted: {r['issued']} {r['site']} {r['start']}..{r['end']} ({r['writer']})." for r in trial]
+    out += [f"- not scored, {'the 5 am check gives no snow number' if run_of(r) == FIVE_RUN else 'an update row dated before the start'}: {r['issued']} {r['site']} {r['start']}..{r['end']} ({r['writer']})." for r in slips]
     return ["", "### Standing forecast (rule: `pipeline/score_forecasts.py` header, \"Standing forecast\")"] + out + [""] if out else []
 
 
@@ -4120,8 +4094,6 @@ def load_decisions(main_dir):
             if dlog_date(r, "issued") < DLOG_START:
                 old.append(r)
                 continue
-            if is_trial(r):
-                raise ValueError("a trial update's row is not a call")
             if r.get("kind") not in ("call", "did"):
                 raise ValueError(f"unknown kind {r.get('kind', '')!r}")
             (calls if r["kind"] == "call" else answers).append(dlog_row(r, i))
@@ -4532,7 +4504,7 @@ def main():
                 r = {k: "" if v is None else v for k, v in r.items()}   # a short row's missing fields read as blank
                 if any(str(v).strip() for v in r.values()):
                     rows.append(r)
-    rows, trial = split_trial(rows)   # header, "Standing forecast"
+    rows, slips = split_slips(rows)   # header, "Standing forecast"
     # Shadow rows leave here, before anything else reads the log (header, "Jackson Hole headline shadow").
     shadow_rows, rows = [r for r in rows if is_shadow(r)], [r for r in rows if not is_shadow(r)]
     # So do the single-morning calls (header, "Single-morning calls"): the same storm is in a system row.
@@ -4565,8 +4537,6 @@ def main():
             continue
         no_water = not_numbers(r, ("water_ml", "water_lo", "water_hi"))
         if no_water:   # no water score; its snow is scored below as usual (header, "Rows that can't be read")
-            if run_of(r) == FIVE_RUN and not any(r[k].strip() for k in ("water_ml", "water_lo", "water_hi")):   # the 5 am check gives snow only
-                continue
             (bad_revs if i in revs else unscorable).append((r, f"{revision_note(i, revs)}no water score: {no_water}"))
             continue
         key = key_of(r)
@@ -4710,9 +4680,9 @@ def main():
             snow = snow[:-1] + day_section(day_rows, main_dir, obs_dir, flow_dir, now, at_cutoff) + snow[-1:]
         except Exception as e:
             print(f"single-morning scoring failed: {e!r}")
-    if trial or started(now):
+    if slips or started(now):
         try:
-            snow = snow[:-1] + standing_section(trial, views, rows, now) + snow[-1:]
+            snow = snow[:-1] + standing_section(slips, views, rows, now) + snow[-1:]
         except Exception as e:
             print(f"standing forecast section failed: {e!r}")
     out += snow[:1] + shifted_lines(rows) + range_lines(rows) + snow[1:]   # under the snow heading

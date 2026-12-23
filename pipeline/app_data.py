@@ -236,7 +236,7 @@ def decisions(main, today):
     held = {}
     for r in rows(main / "live" / "decisions.csv"):
         key = next((k for k, v in REGIONS.items() if v["log"] == r["region"]), None)
-        if r["kind"] == "call" and key and r["ski_from"] and not sf.is_trial(r):
+        if r["kind"] == "call" and key and r["ski_from"]:
             a, b = (dt.date.fromisoformat(r[c] or r["ski_from"]) for c in ("ski_from", "ski_to"))
             for n in range((b - a).days + 1):
                 held.setdefault(key, {})[a + dt.timedelta(days=n)] = r

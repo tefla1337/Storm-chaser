@@ -3,7 +3,7 @@
 pytest: python3 pipeline/test_standing.py (exits 1 on the first failure).
 
 Walks through, with the start set: a normal two-update day, a missed 10 am, a missed 5:15 pm, one finished at 7:20 pm, a 5 am change. Also: nothing moves
-while the start is unset; trial rows; replaced, moved and overlapping windows; the cutoff's NBM; longer leads; pairs; old rows apart."""
+while the start is unset; slips; replaced, moved and overlapping windows; the cutoff's NBM; longer leads; pairs; old rows apart."""
 import contextlib
 import csv
 import datetime as dt
@@ -101,18 +101,18 @@ def view(files, series="7 pm"):
 
 
 OLD = [line(-4, "scan", -2, 8, b=-1), line(-4, "afternoon", -2, 7, b=-1), line(2, "scan", 3, 5), line(2, "scan", 6, 9), line(2, "scan", 5, 3, site="CLN")]
-TRIAL = [line(2, "am@10:12", 3, 6), line(2, "pm@17:31", 5, 6), line(2, "5am@05:12", 2, 6, water=",,")]
+SLIPS = [line(2, "am@10:12", 3, 6), line(2, "pm@17:31", 5, 6), line(2, "5am@05:12", 2, 6, water=",,")]
 sf.STANDING_START = None
 
 with tempfile.TemporaryDirectory() as tmp:
     t = pathlib.Path(tmp)
     # ---- off
-    base, mixed = score(t, "base", OLD, None), score(t, "trial", TRIAL[:1] + OLD + TRIAL[1:], None)
+    base, mixed = score(t, "base", OLD, None), score(t, "slips", SLIPS[:1] + OLD + SLIPS[1:], None)
     card = mixed["latest/scorecard.md"]
     a, b = card.index("### Standing forecast"), card.index("\n## Water at SNOTEL")
     check((card[:a] + card[b:]).split() == base["latest/scorecard.md"].split() and all(mixed[f] == v for f, v in base.items() if f != "latest/scorecard.md"),
-          "off: trial rows change no other line and no file")
-    check(card[a:b].count("- trial row, not counted") == 3 and "Standing forecast" not in base["latest/scorecard.md"], "off: they are listed; with none, no new word")
+          "off: a stray am, pm or 5am row changes no other line and no file")
+    check(card[a:b].count("- not scored, an update row dated before the start") == 2 and card[a:b].count("- not scored, the 5 am check gives no snow number") == 1 and "Standing forecast" not in base["latest/scorecard.md"], "off: they are listed; with none, no new word")
     check(score(t, "early", OLD, D(2027, 2, 1)) == base, "a start still ahead changes nothing")
 
     # ---- the walk-through: Steamboat's Jan 5 storm, start Jan 3; reported 6"
@@ -121,8 +121,8 @@ with tempfile.TemporaryDirectory() as tmp:
     day = {k: score(t, k, OLD + v) for k, v in {
         "normal": [first, am, pm], "no_am": [first, pm], "no_pm": [first, am], "neither": [first],
         "late_pm": [first, am, line(4, "pm@19:20", 5, 7), line(4, "pm@19:20", 7, 3)],
-        "five": [first, am, pm, line(5, "5am@05:14", 5, 9, water=",,")], "kept": [first, am, pm, line(5, "5am@05:14", 5, 7, water=",,")]}.items()}
-    want = {"normal": ("pm@17:34", 7), "no_am": ("pm@17:34", 7), "no_pm": ("am@10:15", 5), "neither": ("am@10:12", 4), "late_pm": ("am@10:15", 5), "five": ("pm@17:34", 7), "kept": ("pm@17:34", 7)}
+        "five": [first, am, pm, line(5, "5am@05:14", 5, 9, water=",,"), line(5, "5am@05:14", 7, 9, water=",,")]}.items()}
+    want = {"normal": ("pm@17:34", 7), "no_am": ("pm@17:34", 7), "no_pm": ("am@10:15", 5), "neither": ("am@10:12", 4), "late_pm": ("am@10:15", 5), "five": ("pm@17:34", 7)}
     for k, (who, ml) in want.items():
         check([x for x in view(day[k]) if x[1] == 5 and x[2] != 3] == [(who, 5, ml, 501)], f"{k}: {who} is graded, beside the NBM fetched last before 7 pm (Jan 5 01:50Z)")
     check([x[:3] for x in view(day["normal"], "11:30 am") if x[1] == 5 and x[2] != 3] == [("am@10:15", 5, 5)]
@@ -132,10 +132,10 @@ with tempfile.TemporaryDirectory() as tmp:
     check("| 2027-01-04 10:15 am, 9 h old | STORM (steamboat)" in card and "2027-01-03 10:12 am, 33 h old" in day["neither"]["latest/scorecard.md"], "the standing row's age is printed")
     check("shown, not graded (after the cutoff): 2027-01-04 19:20:00 STORM reports 2027-01-05..2027-01-05: 7 (3.5-14); 5 stood." in day["late_pm"]["latest/scorecard.md"]
           and ("pm@19:20", 7, 3, 701) in view(day["late_pm"]), "7:20 pm: too late for tomorrow, shown; it stands for a later storm")
-    check([x[:3] for x in view(day["five"], "5 am")] == [("5am@05:14", 5, 9)] and view(day["five"], "5 am")[0][3] == "" and not view(day["normal"], "5 am"),
-          "5 am: its own series, no NBM; none without a check")
-    check("| 5 am that morning | 1 | 0 | 1 | thin: counts only | — |" in day["five"]["latest/scorecard.md"] and "| 5 am that morning | 1 | 1 | 0 |" in day["kept"]["latest/scorecard.md"]
-          and "no water score" not in day["five"]["latest/scorecard.md"], "a change and a kept number are told apart; its blank water is no fault")
+    five = day["five"]["latest/scorecard.md"]
+    check(day["five"]["scores/scored_standing.csv"] == day["normal"]["scores/scored_standing.csv"] and five.count("- not scored, the 5 am check gives no snow number") == 2
+          and "no water score" not in five, "a 5am row in the forecast log is listed, never scored, never what stands, not even for a later storm")
+    check("| 11:30 am the day before | " in five and "| 5 am that morning" not in five, "one comparison: 11:30 am with 7 pm")
     card = day["normal"]["latest/scorecard.md"]
     new, old = card.split("## Snow at the resort (primary score): every row issued before 2027-01-03")
     check("| Snow: every storm | 3 |" in new and "final call each" not in new and "| Snow: every row | 4 |" in old and "| Slice | Rows | Ind" not in old, "one table each, never one over both")
@@ -152,6 +152,7 @@ with tempfile.TemporaryDirectory() as tmp:
     check(not json.loads((obs / "scores/nbm_standing.json").read_text() or "{}").get("snow|STORM|2027-01-05|2027-01-05|202701050200"), "7:30 pm: not frozen yet")
     score(t, "f2", one, now="2027-01-05T13:05:00+00:00", obs=obs)
     check(view(score(t, "f3", one, obs=obs, fetches=()))[0][3] == 501, "frozen before the report is in, it outlives the flow branch's files")
+    check(view(score(t, "f4", one, obs=obs, fetches=[x for x in FETCHES if x < REAL(2027, 1, 5, 1)]))[0][3] == 501, "and no other file on the branch replaces it")
     check(view(score(t, "stale", one, fetches=[x for x in FETCHES if x < REAL(2027, 1, 4, 13)]))[0][3] == "", "an NBM over 12 h old at the cutoff is no baseline")
 
     # ---- the rule itself
@@ -223,7 +224,8 @@ with tempfile.TemporaryDirectory() as tmp:
     check("- a 5 am check, never graded: 2027-01-05: Colorado GO STORM" in dlog(call("2027-01-05", "04:55", "STORM", "GO", "5am", "2027-01-05")), "a 5 am row with no call before it is named as one")
     out = dlog(call("2027-01-02", "10:00", "STORM", "GO", "scan", "2027-01-03"), call("2027-01-02", "17:30", "STORM", "SKIP", "pm", "2027-01-03"),
                call("2027-01-03", "05:10", "CO070", "GO", "5am", "2027-01-03"))
-    check("GO, tier 3 (issued 2027-01-02 10:00)" in out and "a trial update's row is not a call" in out and "5 am check: switched to CO070" in out, "a trial update's call holds no day; a trial week's 5 am check is shown")
+    check("SKIP, tier 3 (issued 2027-01-02 17:30): headline STORM 6\": wrong (with in-day snow: 12\": wrong). 5 am check: switched to CO070, SKIP to GO." in out,
+          "before the start too, the last call before the cutoff is the graded one, whatever its label")
 
 # ---- the alert
 utc = lambda s: REAL.fromisoformat(s + "+00:00")   # noqa: E731

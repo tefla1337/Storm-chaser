@@ -11,7 +11,7 @@ saw (newest fetch before 18:30 UTC, which can be after the brief). This pins bot
 the scorer uses `nbm_snapshot` as the baseline and `snotel` as the fixed station set for each row.
 So a committed record is never replaced (exit 1, nothing written) without --replace: that day's rows are held against it, and a
 later snapshot would change what they are compared with. A run may still redo its own before it commits. --replace is for a
-trial run in its own copy of the repo. From two written updates a day on, the day's first one runs this, once (score_forecasts.py header, "Standing forecast").
+test run in its own copy of the repo. From two written updates a day on, the day's first one runs this, once (score_forecasts.py header, "Standing forecast").
 Read-only on the generated branches: it only fetches them.
 """
 import csv
@@ -70,7 +70,7 @@ def main():
     name = f"live/briefs/{date}.inputs.json"
     if "--replace" not in sys.argv and (ROOT / name).exists() and git("cat-file", "-e", f"HEAD:./{name}") is not None:
         sys.exit(f"STOP: {name} is already committed by an earlier run, and that day's rows are held against it. Nothing written. "
-                 "A second update that day does not run this; only a trial run in its own copy may add --replace.")
+                 "A second update that day does not run this; only a test run in its own copy may add --replace.")
     for b in BRANCHES:
         git("fetch", "-q", "--depth", "1", "origin", f"+{b}:refs/remotes/origin/{b}")
     rec = {"date": date, "issued_utc": now.isoformat(timespec="seconds").replace("+00:00", "Z"),

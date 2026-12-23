@@ -273,7 +273,7 @@ def load_live(main, standing=False):
     primary, _, _ = sf.load_resorts(main)
     reported = sf.load_reported(main)
     out = []
-    rows = sf.split_trial(read_forecasts(main))[0]
+    rows = sf.split_slips(read_forecasts(main))[0]
     rows = [rows[i] for i in sf.standing(rows)] if standing else [r for r in rows if not sf.in_updates(r.get("issued"))]
     revs = {} if standing else sf.same_day_revisions(rows)
     for r in system_ranged(r for i, r in enumerate(rows) if i not in revs):
