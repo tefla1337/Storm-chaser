@@ -281,6 +281,7 @@
           el.querySelector(".models").hidden = !ai || single() || layer === "diff";
           el.querySelector(".says").textContent = L.says;
           sl.setAttribute("aria-valuetext", wh.textContent);
+          cv.dataset.drawn = layer; // pipeline/app_open.py --maps waits for it
         } catch (e) {
           wh.textContent = SET ? "Not saved on this phone" : "This map didn't load";
           console.error(e);
@@ -1228,6 +1229,7 @@
           if (m.until < a) right.innerHTML = `Nothing on the map<small>This run stops at the ${wd(m.until)} ${md(m.until)} report</small>`;
           else if (m.until < b)
             right.innerHTML = `${a === m.until ? `Only the ${wd(a)}` : `Only ${wd(a)} to ${wd(m.until)}`} report${a === m.until ? "" : "s"}<small>This run stops there. Nothing later is counted</small>`;
+          cv.dataset.drawn = "snow"; // pipeline/app_open.py --maps waits for it
         } catch (e) {
           el.querySelector(".when").textContent = SET ? "Not saved on this phone" : "The snow map didn't load";
           console.error(e);
