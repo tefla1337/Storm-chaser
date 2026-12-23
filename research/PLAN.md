@@ -1949,8 +1949,8 @@ read as a warning. A cell with warned rows and under 5 not-warned rows is droppe
 - **Ranges:** 95%, whole 10-day blocks of issue days redrawn within each winter, all regions together, factors refitted and rows re-sorted each time, 10,000 times, seed 20261224.
 
 **Reading (first that fits; the supporting window gets the same words marked "supporting").**
-1. **Too thin:** warned rows in under 20 blocks. Counts only.
-2. **They warn:** lift's range wholly above 1; lift 1.10 or more; lift above 1 in at least four of the winters that count (a winter counts with 5+ warned rows from 3+ blocks; at least four must count) and in the three newest winters
+1. **Too thin:** warned rows (dropped cells out) in under 20 blocks. Counts only.
+2. **They warn:** lift's range wholly above 1; lift 1.10 or more; lift above 1 in at least four of the winters that count (a winter counts with 5+ warned rows from 3+ blocks; at least four must count; its lift uses its own rows and cells alone) and in the three newest winters
    pooled; and more big misses among warned rows (point value above 0).
 3. **No useful warning:** lift's range tops out under 1.15.
 4. **Not decided:** anything else. Never worded as "they don't warn".
@@ -1973,6 +1973,34 @@ big misses were warned is picked by what fell, so it is a description); and the 
 - **Regression to the mean:** N is low by chance on some warned days. That is part of what a warning is, and is why the lift is measured against unwarned days, not against 1.
 
 **Power.** `power` redoes the step-one trial under these rules on invented reports before the run, and its table goes on the page. It never reads a miss.
+
+**Counted (Dec 23, forecasts and seasonal factors only).** Rows in the test / warned rows / 10-day blocks holding a warned row / warned storms (one per 5 days either side, widest E minus N first).
+| | 2020-21 | 2021-22 | 2022-23 | 2023-24 | 2024-25 | 2025-26 | All |
+|---|---|---|---|---|---|---|---|
+| **Days 1 to 2:** Utah | 32 / 11 / 7 / 8 | 26 / 15 / 10 / 9 | 40 / 9 / 8 / 8 | 44 / 24 / 10 / 11 | 38 / 11 / 8 / 7 | 29 / 4 / 3 / 3 | 209 / 74 / 46 / 46 |
+| Jackson | 42 / 4 / 4 / 4 | 40 / 9 / 6 / 6 | 46 / 11 / 8 / 8 | 41 / 8 / 7 / 7 | 47 / 11 / 8 / 9 | 39 / 5 / 4 / 4 | 255 / 48 / 37 / 38 |
+| Colorado | 53 / 7 / 4 / 4 | 34 / 5 / 5 / 4 | 67 / 4 / 4 / 2 | 51 / 8 / 5 / 3 | 56 / 2 / 2 / 2 | 45 / 7 / 7 / 7 | 306 / 33 / 27 / 22 |
+| All | 127 / 22 / 10 / 16 | 100 / 29 / 11 / 19 | 153 / 24 / 14 / 18 | 136 / 40 / 14 / 21 | 141 / 24 / 12 / 18 | 113 / 16 / 10 / 14 | 770 / 155 / 71 / 106 |
+| **Days 3 to 5:** Utah | 30 / 19 / 10 / 10 | 28 / 26 / 11 / 10 | 25 / 7 / 5 / 5 | 34 / 23 / 12 / 12 | 31 / 4 / 3 / 3 | 30 / 17 / 7 / 8 | 178 / 96 / 48 / 48 |
+| Jackson | 40 / 3 / 3 / 3 | 35 / 12 / 7 / 8 | 53 / 15 / 10 / 10 | 58 / 18 / 9 / 11 | 59 / 15 / 10 / 7 | 45 / 12 / 5 / 6 | 290 / 75 / 44 / 45 |
+| Colorado | 48 / 10 / 9 / 9 | 45 / 15 / 7 / 8 | 72 / 5 / 3 / 3 | 59 / 12 / 7 / 6 | 61 / 3 / 3 / 3 | 64 / 24 / 8 / 8 | 349 / 69 / 37 / 37 |
+| All | 118 / 32 / 14 / 22 | 108 / 53 / 13 / 26 | 150 / 27 / 12 / 18 | 151 / 53 / 14 / 29 | 151 / 22 / 10 / 13 | 139 / 53 / 9 / 22 | 817 / 240 / 72 / 130 |
+
+No cell is dropped, and all six winters count in both windows. Six place windows a window were lost to NBM (one run-day). N 1.00"+: 283 rows, 8 warned (days 1 to 2); 512, 34 warned (days 3 to 5).
+
+**What it can see (invented reports on the real forecasts; 400 tries a line, 400 redraws a try).** True effect: what fell is N times (E/N) to that power, so 0 is no warning and 0.5 is halfway to the ensembles. "Too thin" never came up.
+| Days | Scatter (log sd) | True effect | They warn | No useful warning | Not decided | Lift, typical (middle 80%) |
+|---|---|---|---|---|---|---|
+| 1 to 2 | 0.50 / 0.65 | 0 | 0 / 0% | 67 / 52% | 33 / 48% | 0.99 (0.91 to 1.08) / 0.98 (0.87 to 1.11) |
+| | | 0.25 | 28 / 12% | 7 / 9% | 65 / 78% | 1.12 (1.03 to 1.22) / 1.11 (0.98 to 1.25) |
+| | | 0.5 | 89 / 58% | 0 / 1% | 11 / 41% | 1.26 (1.16 to 1.39) / 1.25 (1.11 to 1.41) |
+| 3 to 5 | 0.65 / 0.85 | 0 | 0 / 0% | 46 / 37% | 53 / 63% | 0.96 (0.85 to 1.10) / 0.93 (0.78 to 1.12) |
+| | | 0.25 | 8 / 3% | 8 / 10% | 84 / 87% | 1.09 (0.96 to 1.25) / 1.06 (0.90 to 1.28) |
+| | | 0.5 | 46 / 15% | 1 / 2% | 54 / 84% | 1.24 (1.09 to 1.41) / 1.20 (1.02 to 1.44) |
+
+So only a warning worth about half the gap is likely to be found, and only at days 1 to 2. **The rules lean slightly against finding one:** with no effect, the typical lift is 1 to 7% under 1, not 1. A factor fitted
+without a winter runs high when that winter ran dry, and that lifts more small-call (mostly warned) rows into the test. With one fixed factor the lean goes. It also makes "no useful warning" a little too easy.
+**One slip:** the first draft of `power` built its invented reports on the real one-winter-out factors, so its no-effect lines carried a faint trace of real results by winter. It now uses one factor a place and era. No rule changed after it.
 
 **Built in** `pipeline/bigday_ens.py`: `counts`, `power` and `score`, which refuses without `--reviewed`. Tests: `pipeline/test_bigday_ens.py`, invented data.
 **Order of work:** (1) these rules and the code reviewed; (2) one run; (3) the reading, `research/backtest.md`, "Do the ensembles warn of big days?". One PR, one builder and one reviewer on different models.
