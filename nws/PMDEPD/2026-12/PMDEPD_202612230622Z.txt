@@ -1,0 +1,126 @@
+FXUS02 KWBC 230622
+PMDEPD
+
+Extended Forecast Discussion
+NWS Weather Prediction Center College Park MD
+122 AM EST Wed Dec 23 2026
+
+Valid 12Z Sat Dec 26 2026 - 12Z Wed Dec 30 2026
+
+
+...Pacific holiday storms to batter the West Coast/Northwest...
+
+...East Coast coastal low could bring heavy rain, wind, and 
+interior snow early next week...
+
+
+...Overview...
+
+A series of Pacific storms will keep conditions unsettled and wet 
+for the Northwest and into California through the period, and 
+possibly beyond, with heavy rains/terrain snows and winds/waves. An
+active southern stream through the Southeast will allow for 
+potential East Coast coastal storm development next Tuesday. Exact 
+impacts remain very uncertain, but offer increasing potential for 
+heavy coastal rain/wind/waves and interior Northeast snow.
+
+
+...Guidance/Predictability Assessment...
+
+Guidance overall agrees that the West Coast/Northwest will remain 
+active through the period and possibly beyond per latest forecasts 
+from the Climate Prediction Center. This features a train of potent
+and wet/windy systems, one over the weekend, and another next 
+Monday or Tuesday. Especially with the latter system, there is 
+uncertainty with the timing of the trough and precipitation onset. 
+Shortwave progression of the first system downstream shows 
+uncertainty in evolution across the Central U.S. early to mid next 
+week.
+
+Across the East, models are showing growing agreement for East 
+Coast low development early next week. There has been a trend for a
+more active southern stream energy digging into the Southeast, 
+resulting in low development occurring farther south along the 
+coast, and a deeper storm that tracks north along or off the coast.
+Still considerable uncertainty on the timing of the storm, as well
+as its exact placement and consequently the precipitation type and
+impacts along the coast and inland. Much of the guidance shows 
+heavy rain for the coast, some moderate to heavy snow inland across
+the Northeast, and gusty winds, but there is still some solutions 
+that keep this low far enough out to minimize impacts along the 
+coast. This will continue to be monitored.
+
+WPC forecast for tonight used a general model consensus which 
+handled the first half of the period well, and generally maintained
+some continuity with the Northeast coastal low. Blended more 
+heavily towards the ensemble means later in the period due to 
+growing uncertainty in the guidance.
+
+
+...Weather/Hazards Highlights...
+
+The impactful Christmas storm in the short range will be well off 
+the coast by the start of the period, but some light lake effect 
+snows may continue into Saturday across parts of the Great Lakes 
+with favorable westerly flow.
+
+Out West, things remain active with a series of systems. The first
+for the period arrives Saturday with coastal rain and heavy 
+mountain snows, with another system next Monday into Tuesday of 
+which the timing is more uncertain. 
+
+Downstream, a shortwave digging into the Southeast early next week
+will bring some light precipitation to parts of the south-central 
+U.S./Gulf Coast this weekend. The bigger impact will be coastal low
+genesis off the East Coast next Sunday, with a possibly rapidly 
+deepening low pressure center that tracks up the Mid-Atlantic and 
+Northeast coasts Monday into Tuesday. There remains a lot of 
+uncertainty in the track, which has implications on impacts across 
+these regions early next week. But still, the trend has been for a 
+stronger storm which could bring heavy coastal rain, inland snow, 
+and gusty winds and maritime hazards.
+
+Temperatures across the CONUS during the period should remain 
+fairly close to normal. The exception will be across the Central 
+U.S. with periodic upper ridging keeping daytimes highs on the 
+order of 5 to 15 degrees above normal. 
+
+
+Santorelli
+
+
+Additional 3-7 Day Hazard information can be found on the WPC 
+medium range hazards outlook chart at: 
+https://www.wpc.ncep.noaa.gov/threats/threats.php
+
+WPC medium range 500mb heights, surface systems, weather grids, 
+quantitative precipitation forecast, excessive rainfall outlook, 
+winter weather outlook probabilities, heat indices and Key Messages
+are at:
+
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst500_wbg.gif 
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst_wbg_conus.gif 
+https://www.wpc.ncep.noaa.gov/5km_grids/5km_gridsbody.html 
+https://www.wpc.ncep.noaa.gov/qpf/day4-7.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ero 
+https://www.wpc.ncep.noaa.gov/wwd/pwpf_d47/pwpf_medr.php?day=4 
+https://www.wpc.ncep.noaa.gov/heat_index.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ovw
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+$$
