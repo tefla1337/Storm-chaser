@@ -237,12 +237,49 @@ with tempfile.TemporaryDirectory() as tmp:
     build(root, "2026-12-22T12:30Z", NOAA())
     check(not flag.exists(), "a page written leaves no failure mark")
     real, sh.heaviest = sh.heaviest, None
+    seen = []
+
+    class Killed(NOAA):
+        def listing(self, m, path):
+            seen.append(flag.exists())
+            raise KeyboardInterrupt
+    try:
+        build(root, "2026-12-22T14:10Z", Killed())
+    except KeyboardInterrupt:
+        pass
+    check(seen == [True] and flag.exists(), "stopped while asking NOAA: the mark is already there, and stays")
     code, text = build(root, "2026-12-22T14:10Z", NOAA())
     sh.heaviest = real
     check(code == 1 and "**MISSING: the check at Tue 12/22 7:10 am MT could not build this page" in text and "| Copper |" not in text and flag.exists(),
           "a page that cannot be built says so in place of the old one, and leaves the mark the alarm reads")
     build(root, "2026-12-22T14:11Z", NOAA())
     check(not flag.exists(), "the next good page clears it")
+
+# ------------------------------------------------------------------ the page's first line: HRRR and NBM far apart
+def gap(hrrr, nbm, now="2026-12-23T00:17Z", run="2026-12-22T18Z", drop=()):
+    """The line with each model's snow falling in the hour from 6 pm; hrrr, nbm: inches, one for all resorts or {site: inches}."""
+    r = T(run)
+    of = lambda v, s: v.get(s, 0.0) if isinstance(v, dict) else v   # noqa: E731
+    hours = {"hrrr": lambda s, h: of(hrrr, s) if r + h * H >= T("2026-12-23T02Z") else 0.0,
+             "nbm": lambda s, h: of(nbm, s) if r + h * H == T("2026-12-23T02Z") else 0.0}
+    return sh.gap_line({m: {r: {"snow": {str(h): {s: f(s, h) for s in SITES if (m, s, h) not in drop} for h in range(1, 49)}}} for m, f in hours.items()}, T(now))
+
+
+check(gap({"SCEC2": 3.8, "CLN": 20}, {"SCEC2": 0.2}) == "**HRRR against NBM, Wed 12/23 ski day (4 pm Tue to 4 pm Wed; HRRR 18z, NBM 18z): big gap (3\"+) at A-Basin "
+      "(HRRR 3.8\", NBM 0.2\").** Information only: it doesn't say which is right.", "a big gap: the resort, both numbers and the hours; Alta is not a Colorado resort")
+check("big gap (3\"+) at Copper (HRRR 0.0\", NBM 3.0\")" in gap(0, {"CO070": 3.0}), "either model can be the wetter; exactly 3 counts")
+check("no big gap (3\"+) at Winter Park, Copper, A-Basin, Steamboat summit, Snowmass." in gap(2.94, 0.0), "under 3 as printed is no big gap")
+check("big gap" in gap(9.0, 6.0) and "no big gap" not in gap(9.0, 6.0), "both at the bar can still be far apart")
+one_off = gap({"SCEC2": 3.8, "CO070": 9}, 0.0, drop={("nbm", "CO070", 20)})
+check("at A-Basin (" in one_off and "can't compare Copper (NBM has 23 of 24 h)" in one_off and "at Copper" not in one_off, "one missing hour: can't compare, whatever the rest says")
+none = gap(9, 0, run="2026-12-22T10Z", drop={(m, s, h) for m in sh.MODELS for s in SITES for h in range(19, 49)})
+check("no big gap" not in none and none.count("HRRR has 5 of 24 h, NBM has 5 of 24 h") == 5, "a run that stops part-way through the day is never \"no big gap\"")
+check("HRRR missing, NBM missing): can't compare" in sh.gap_line({m: {} for m in sh.MODELS}, T("2026-12-23T00:17Z")), "nor is no run at all")
+check("Tue 12/22 ski day (4 pm Mon" in gap(0, 0, "2026-12-22T15:59Z", "2026-12-21T18Z") and "Wed 12/23 ski day" in gap(0, 0, "2026-12-22T16Z", "2026-12-22T06Z"), "today's ski day until 9 am, then tomorrow's")
+check("HRRR 18z STALE, NBM 18z STALE" in gap(0, 0, "2026-12-23T04:01Z") and "STALE" not in gap(0, 0, "2026-12-23T04Z"), "a run over 10 h old is marked in the line too")
+with tempfile.TemporaryDirectory() as tmp:
+    text = build(pathlib.Path(tmp), "2026-12-23T00:17Z", NOAA())[1].splitlines()
+    check(text[0] == sh.BANNER and text[2].startswith("**HRRR against NBM, Wed 12/23") and "no big gap" in text[2], "it is the page's first line")
 
 # ------------------------------------------------------------------ the shared readers
 check({p["code"]: (p["lat"], p["lon"]) for p in sh.points()}

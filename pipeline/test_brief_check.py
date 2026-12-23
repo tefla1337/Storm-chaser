@@ -258,6 +258,39 @@ def test_go_lines():
     quiet = [(D, "2026-12-29,GO", "2026-12-29,WATCH"), (B, "3): GO.", "3): WATCH."),
              (B, "- Avalanche (CAIC, Vail and Summit): considerable, wind slab.\n", "")]
     assert run(FILES, *quiet) == []
+    # the evening of the day itself: skied, so nothing to ask; the same GO running on to tomorrow still counts
+    over = [(D, "CABTP,,2026-12-29,2026-12-29,2026-12-29", "CABTP,,2026-12-28,2026-12-28,2026-12-28"), (B, "**Still a GO; ", "**"),
+            (B, "Tuesday stays a GO.", "nothing new."), (B, "- Avalanche (CAIC, Vail and Summit): considerable, wind slab.\n", ""),
+            (B, "  - Roads (CDOT, 5:20 pm): open, snow-packed.\n", "")]
+    asked = lambda out: [x for x in out if "avalanche" in x or "road" in x]
+    assert asked(run(PM, *over, pm=True)) == []
+    assert len(asked(run(PM, *over, (D, "2026-12-28,2026-12-28,2026-12-28", "2026-12-28,2026-12-29,2026-12-28"), pm=True))) == 2
+    assert asked(run(FILES, *over[:1], over[3]))                                 # the morning still asks for today's
+
+
+def test_avalanche_line_at_a_close_watch():
+    """A Tier 2 WATCH 0 to 3 days out is at COMMIT however that is read; a SKIP is the open question, so nothing is asked."""
+    near = (D, "JHRV,,2027-01-02,2027-01-03,,WATCH", "JHRV,,2026-12-31,2027-01-03,,WATCH")
+    one("BY HAND: WATCH 3 days out or less in Jackson: is its avalanche line from Bridger-Teton", near)
+    line = (B, "Quiet.\n", "Avalanche (BTAC, Tetons at Jackson Hole): moderate (2 of 5), top problem wind slab.\n")
+    assert run(FILES, near, line) == [] and run(PM, near, pm=True) == []         # no road line asked, and only the morning's step
+    one("MISS: WATCH 3 days out or less in Jackson: no avalanche line", near, (D, "2026-12-29,GO", "2026-12-29,WATCH"), (B, "3): GO.", "3): WATCH."),
+        (B, "- Avalanche (CAIC, Vail and Summit): considerable, wind slab.\n", ""))
+    assert run(FILES, (D, "JHRV,,2027-01-02,", "JHRV,,2027-01-01,")) == []       # 4 days out: WATCH, not COMMIT
+    for was, now in ((",,WATCH,low,2,", ",,SKIP,medium,2,"), (",,WATCH,low,2,", ",,WATCH,low,3,")):
+        assert not any("avalanche" in x for x in run(FILES, near, (D, was, now))), now
+
+
+def test_colorado_line_per_resort():
+    pages = lambda inches: {**FILES, F: FILES[F] + "".join(
+        f"2026-12-28,{s},2026-12-29,2027-01-02,{inches},opensnow-model,,,,2026-12-29,2027-01-02,{M},m/scan\n" for s in ("STORM", "SMASS"))}
+    assert [x.split(":")[1] for x in run(pages(4))] == [" Steamboat", " A-Basin", " Copper", " Snowmass"]
+    assert run(pages(0.5)) == [] and not any("line of its own" in x for x in run({**pages(4), B: PM[B]}, pm=True))
+    said = lambda *lines: [x.split(":")[1][1:] for x in run(pages(4), (B, "- Avalanche (CAIC", "\n".join(lines) + "\n- Avalanche (CAIC"))]
+    assert said('- **Steamboat summit:** 2–4"', "- A-Basin, Copper: –", "- Snowmass — nothing") == []
+    assert said('| Steamboat | 3" |', '- Arapahoe Basin: about 1"', "Copper and Snowmass: a dusting.") == []
+    # the Dec 22 way: named only in a line about reports or bases, or with no amount
+    assert said('**Today:** Snowmass and Copper reported 7".', '**Season:** A-Basin 22" base.', "- Steamboat: see Friday.") == ["Steamboat", "A-Basin", "Copper", "Snowmass"]
 
 
 def test_did_you_ski_is_not_a_call():
@@ -427,6 +460,19 @@ def test_times():
     did = f"did,2026-12-28,{{}},Colorado,,,2026-12-27,2026-12-27,,,,,{M},m/scan,not,,,\n"
     one("Colorado did: time 19:00 is later", files={**FILES, D: FILES[D] + did.format("19:00")})
     assert run({**FILES, D: FILES[D] + did.format("17:59")}) == []
+
+
+def test_real_dec_19_to_22_colorado_lines_and_evening_go():
+    for day in ("2026-12-19", "2026-12-20", "2026-12-21", "2026-12-22"):
+        for pm in ([], ["--afternoon"]):
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                bc.main(["--issued", day] + pm, now=mt("2026-12-23", "08:00"))
+            out = buf.getvalue()
+            missing = [n for n in ("Steamboat", "Winter Park", "A-Basin", "Copper", "Snowmass") if f"MISS: {n}: no line of its own" in out]
+            assert missing == (["A-Basin", "Copper", "Snowmass"] if day == "2026-12-22" and not pm else []), out
+            if day == "2026-12-22":
+                assert ("GO in Colorado" in out) != bool(pm), out                # skied that day: the evening asks for neither line
 
 
 def test_real_dec_22():

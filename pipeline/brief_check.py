@@ -11,7 +11,8 @@ clearly our call for a named resort); each amount's band and odds as
 band_score.py makes them ("report alone" beside a single morning's), and no ranged amount without a row; the current method label; a decisions.csv
 call behind each GO, WATCH or SKIP in "On the radar"; no decisions.csv row of today timed later than now (MT); a system-day row where Write step 4 asks for one,
 and inside 60 h a line naming the resort with "after the lifts close" (that it is there, not its number); no refused live/timing.csv row; `nws` rows; TODO's
-verify line and a live/ file for open calls; the radar.md line; inputs.json; at a GO, an avalanche and a road line;
+verify line and a live/ file for open calls; the radar.md line; inputs.json; at a GO, an avalanche and a road line (--afternoon: only for a
+GO with a day after today); an avalanche line for a Tier 1-2 WATCH 0 to 3 days out; a Colorado line per resort on a day its pages showed snow;
 "Blend" where NBM is meant; yesterday's afternoon update (daily through PRACTICE_END). --afternoon checks the update.
 """
 import argparse
@@ -155,10 +156,10 @@ class Check:
         return next((c for c in reversed(self.log) if c["region"] == region
                      and c["ski_from"] <= day.isoformat() <= c["ski_to"]), None)
 
-    def ahead(self, region):
-        """The region's standing calls from today on, one per row."""
+    def ahead(self, region, first=0):
+        """The region's standing calls from today (or `first` days later) on, one per row."""
         out = []
-        for n in range(15):
+        for n in range(first, 15):
             c = self.standing(region, self.issued + dt.timedelta(n))
             if c and c not in out:
                 out.append(c)
@@ -409,22 +410,44 @@ class Check:
                     self.miss(f"{c['call']} for {region} has no open live/ file")
 
     def go_lines(self):
-        gos = {r for r in REGIONS if any(c["call"] == "GO" for c in self.ahead(r))}
+        gos = {r for r in REGIONS if any(c["call"] == "GO" for c in self.ahead(r, int(self.pm)))}   # an evening's today is over
+        near = set()   # COMMIT or EXECUTE by lead time and not a SKIP. A SKIP 0-3 days out: open question, IMPROVE.md (6)
         if not self.pm:
+            near = {r for r in REGIONS for c in self.ahead(r) if c["call"] == "WATCH" and c["tier"] in ("1", "2")
+                    and (dt.date.fromisoformat(c["ski_from"]) - self.issued).days <= 3} - gos
             for b in blocks(body(self.secs, "On the radar") or ""):
                 gos |= set(regions_in(b.split("\n")[0])) if re.search(r"\bGO\b", b) else set()
         text = self.morning.split("\n---")[0] + (self.update if self.pm else "")
-        for region in sorted(gos):
+        for region in sorted(gos | near):
+            what = f"{'GO' if region in gos else 'WATCH 3 days out or less'} in {region}"
             lines = [x for x in norm(text.replace("\n", "¶")).split("¶") if re.search(rf"avalanche\b(?![ -]cent)[^.]*{RATING}", x, re.I)]
             if not lines:
-                self.miss(f"GO in {region}: no avalanche line (danger and top problem, {CENTER[region].split('|')[0]})")
+                self.miss(f"{what}: no avalanche line (danger and top problem, {CENTER[region].split('|')[0]})")
             elif all(re.search(r"\bunavailable\b", x, re.I) for x in lines):
-                self.hand(f"GO in {region}: its avalanche line says unavailable; read it now, or tell him where to look")
+                self.hand(f"{what}: its avalanche line says unavailable; read it now, or tell him where to look")
             elif not any(re.search(CENTER[region], x) for x in lines):
-                self.hand(f"GO in {region}: is its avalanche line from {CENTER[region].split('|')[0]}?")
+                self.hand(f"{what}: is its avalanche line from {CENTER[region].split('|')[0]}?")
+            if region not in gos:
+                continue
             here = self.update if self.pm else text
             if not re.search(r"\broad (?:check|status)|\broute status|\broads?\b[^:.\n]{0,40}:|CDOT|COtrip|UDOT|WYDOT", here, re.I):
-                (self.hand if re.search(r"\broads?\b", here, re.I) else self.miss)(f"GO in {region}: no road line")
+                (self.hand if re.search(r"\broads?\b", here, re.I) else self.miss)(f"{what}: no road line")
+
+    def colorado_lines(self):
+        """One line per Colorado resort when its pages, read today, showed snow (SCAN.md, "Colorado by resort"): a line that starts with the
+        resort, alone or in a list, then an amount, a dash or a word for none. 1"+ at any of them counts as snow. Whose number it is isn't checked."""
+        if self.pm or not any(sf.source_of(r) == "opensnow-model" and sf.SLICE_REGION.get(r["site"].strip()) == "Colorado"
+                              and (sf.num(r["snow_ml"]) or 0) >= 1 for r in self.all_rows):
+            return
+        said = set()
+        for x in (body(self.secs, "Colorado") or "").split("\n"):
+            x = re.sub(r"^[\s\-+|]+", "", x.replace("*", "").replace("Arapahoe Basin", "A-Basin"))
+            lead, rest = re.match(r'([^:|"\d–—]*)(.*)', x).groups()
+            if re.search(rf"{NUM}\"|^[:|\s]*[–—-]", rest) or re.search(r"\b(?:none|nothing|no (?:new )?snow|trace|dusting|dry(?=[.;]|$))\b", x, re.I):
+                said |= {s for s, n in NAMES.items() if re.search(rf"\b{re.escape(n)}\b", lead)}
+        for site, name in NAMES.items():
+            if sf.SLICE_REGION[site] == "Colorado" and site not in said:
+                self.miss(f"{name}: no line of its own in the Colorado section (its amount, or a dash)")
 
     def files(self):
         n = len(re.findall(r"\bBlend\b", self.text))
@@ -441,7 +464,7 @@ class Check:
             self.miss(f"yesterday's brief ({y}) has no afternoon update")
 
     def run(self):
-        for f in (self.layout, self.opening, self.method, self.amounts, self.decisions, self.times, self.single_morning, self.timing, self.nws, self.open_calls, self.go_lines,
+        for f in (self.layout, self.opening, self.method, self.amounts, self.decisions, self.times, self.single_morning, self.timing, self.nws, self.open_calls, self.go_lines, self.colorado_lines,
                   self.files):
             try:
                 f()

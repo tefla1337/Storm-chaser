@@ -23,7 +23,7 @@ A checklist of links. It adds no rule; the linked section is the step.
 
 **Afternoon** ([section](#afternoon-second-look-1717-mt))
 1. [Trial check](#short-range-guidance-trial), then choose the light or full look.
-2. Dispatch and read the 12z runs; light look: `DECISIONS.md` and the availability lines too.
+2. Dispatch and read the 12z runs and the **first line of `latest/hours.md`**; light look: `DECISIONS.md` and the availability lines too.
 3. **Avalanche line** for a Tier 3 GO for tomorrow.
 4. [Expert-log rows](#expert-log).
 5. New or changed call: **decision-log row**, single-morning rows, new forecast row, **band and odds by code**.
@@ -91,7 +91,7 @@ If another generated branch is missing or stale (newest commit older than ~18 h,
 Whenever Colorado has snow in the next 5 days:
 - Built-in browser, `opensnow.com/location/<slug>/snow-summary`: `steamboat`, `winterpark`, `arapahoebasin`, `copper`, `snowmass` (Aspen). Take the next-5-day total, the per-day lines and the "Daily Forecast" table (for the `opensnow-model` row, Write step 4). Trust the numbers, not the per-day prose (machine-written, can oversell).
 - Also read the Colorado plumes in one image (`python3 pipeline/plume_montage.py <run> <scratch>/co.jpg`, no need to wait for `trend.md`; run `git fetch --depth 1 origin plumes` right before it, since it reads `FETCH_HEAD`) and note where ECMWF and GEFS differ per resort; the amounts come from `fam_total.py` ([Always](#always), "Plume images, last").
-- The brief gives one line per resort, not Joel's regional range (it hides splits).
+- The brief gives one line per resort, not Joel's regional range (it hides splits): its amount, or a dash.
 
 ### Resort snow reports
 **Every scan**, built-in browser, `opensnow.com/location/<slug>/snow-report`: Alta, Snowbird, Jackson Hole (`jacksonhole`), Grand Targhee (`grandtarghee`), Steamboat, Winter Park, A-Basin (`arapahoebasin`), Copper, Snowmass, Aspen Highlands (`aspenhighlands`).
@@ -426,6 +426,7 @@ Timed for the 12z runs. **Practice mode until Sun Jan 3 2027: run every day, fla
 - **Other flags (full look):** first dispatch `flow`, `plumes` and `obs` (as in Read), then re-read only what bears on the flagged window: `flow` `trend.md` and the site's `<CODE>.md`, `plumes` `latest/alta.md` (Utah), `obs`, the afternoon NWS discussion for that office, and any new expert post. Name which 12z runs were in; if one isn't, say so rather than waiting.
 
 **Either look**
+- After the dispatch has published, read the first line under the title of `flow` `latest/hours.md`, HRRR against NBM for the next ski day in Colorado. "Big gap": repeat it in the update, both numbers. "Can't compare" is not "no gap". It says neither model is right and moves no number of ours.
 - A Tier 3 GO for tomorrow standing: run `avalanche.py` again and paste its line in the update.
 - The afternoon NWS discussions and any new expert post read get their expert-log rows (`scan` = afternoon; [Expert log](#expert-log)).
 - Append trial results for qualifying windows even if unchanged. Update today's `## Afternoon update` and any changed storm log.
