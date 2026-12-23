@@ -85,9 +85,74 @@ def test_window_text():
     assert bv.window_text(d(2026, 12, 31), d(2027, 1, 3)) == ("Wed to Sun morning", "Dec 31–Jan 3 morning reports")
 
 
-def timing(site="CABTP", before="4", lifts="2", after="1.5", day="2026-12-22", basis="RRFS 18z", writer="m/scan"):
-    return {"issued": "2026-12-21", "site": site, "ski_day": day, "before_chair": before, "lift_hours": lifts,
+def timing(site="CABTP", before="4", lifts="2", after="1.5", day="2026-12-22", basis="RRFS 18z", writer="m/scan", report="3.5"):
+    return {"issued": "2026-12-21", "site": site, "ski_day": day, "to_report": report, "before_chair": before, "lift_hours": lifts,
             "after_close": after, "basis": basis, "method": "m1", "writer": writer}
+
+
+def test_part_never_larger_than_the_report():
+    def our(site, call, last="2026-12-23", source="system"):
+        return row(site, last=last, source=source, **dict(zip(("ml", "lo", "hi"), call.split(","))))
+
+    def shown(part, rows):
+        ds = bv.days([timing(before="6", report=part)], "2026-12-21")
+        return bv.draw(bv.calls(rows, "2026-12-21"), DAY, "dark", ds=ds)
+    total, alone = our("CABTP", "9,5,15"), our("CABTP", "4,2,7", "2026-12-22", "system-day")
+    assert ">Tue report: most likely 4\", ~3.5\" of it since 4 pm Mon<" in shown("3.5", [total, alone])
+    nearly = "Tue report: most likely 4{}, nearly all since 4 pm Mon"
+    for part in ("4", "4.5"):                                            # as much as that report's most likely, or more
+        svg = shown(part, [total, alone])
+        assert f">{nearly.format(chr(34))}<" in svg and f"after close. {nearly.format(' in')}." in svg
+        assert f"~{part}" not in svg and f"about {part}" not in svg
+    lines = re.findall(r'y="([\d.]+)"[^>]*>(Winter Park|~6"|Tue report: most[^<]+)<', shown("4", [total, alone]))
+    assert len({y for y, _ in lines[:3]}) == 3, lines                    # its own line: the words are too wide beside the name
+    assert ">4 pm Mon to the Tue report: ~4.5\"<" in shown("4.5", [total])   # no number for that morning: the total caps it
+    assert ">4 pm Mon to the Tue report: nearly all of the total<" in shown("4.5", [our("CABTP", "4,2,7")])
+    assert f">{nearly.format(chr(34))}<" in shown("4.5", [our("CABTP", "4,2,7", "2026-12-22")])     # a one-morning call
+    assert ">4 pm Mon to the Tue report: ~4.5\"<" in shown("4.5", [total, {**alone, "site": "SMASS"}, our("SMASS", "9,5,15")])   # another resort's
+
+
+def test_part_is_read_against_its_own_morning():
+    """The best day moved to Wed in the afternoon: Tue's part still goes beside Tue's own number."""
+    tue = row("CABTP", last="2026-12-22", ml="4", lo="2", hi="7", source="system-day")
+    wed = row("CABTP", first="2026-12-23", ml="8", lo="4", hi="12", source="system-day", writer="m/afternoon")
+    cs = bv.calls([row("CABTP", ml="12", lo="6", hi="20"), tue, wed], "2026-12-21", True)
+    assert cs[0]["alone"]["day"] == dt.date(2026, 12, 23)
+    ds = bv.days([timing(before="6", report="4.5"), timing(before="6", report="4.5", day="2026-12-23")], "2026-12-21")
+    assert [bv.since_close(d, cs) for d in ds] == ['Tue report: most likely 4", nearly all since 4 pm Mon',
+                                                   'Wed report: most likely 8", ~4.5" of it since 4 pm Tue']
+
+
+def test_report_hour_only_where_known():
+    ds = bv.days([timing(s, before="6", report="4.5") for s in ("CABTP", "SMASS", "SCEC2", "CO070", "STORM")], "2026-12-21")
+    assert {d["site"]: "Tue 5 am report" in bv.since_close(d, []) for d in ds} == {
+        "CABTP": False, "SMASS": False, "SCEC2": True, "CO070": True, "STORM": True}
+
+
+def test_mistyped_site_or_day_can_be_put_right():
+    day, good = "2026-12-21", timing()
+    with contextlib.redirect_stderr(io.StringIO()):
+        for typo in (timing("WPARK"), timing(day="2026-12-32"), timing(day="2026-12-21")):
+            lost = []
+            assert len(bv.days([typo, timing(writer="m/afternoon")], day, True, lost)) == 1 and lost == [], typo
+            for other in (timing("SMASS", "6.5"), timing(basis="RRFS 12z")):           # another resort's or another read's row
+                lost = []
+                bv.days([typo, other], day, False, lost)
+                assert len(lost) == 1, (typo, other)
+        lost = []
+        bv.days([good, timing("WPARK")], day, False, lost)                             # only a later row puts it right
+        assert lost == [("WPARK", "2026-12-22")]
+
+
+def test_refused_row_has_no_stand_in():
+    day, good, bad = "2026-12-21", timing(), timing(before="4", report="5", writer="m/afternoon")
+    with contextlib.redirect_stderr(io.StringIO()) as err:
+        lost = []
+        assert bv.days([good, bad], day, True, lost) == [] and lost == [("CABTP", "2026-12-22")]
+        assert "to_report" in err.getvalue()
+        lost = []
+        assert bv.days([good, bad], day, False, lost)[0]["report"] == 3.5 and lost == []          # the morning's picture
+        assert len(bv.days([good, bad, timing(before="6", report="5", writer="m/afternoon")], day, True, lost)) == 1 and lost == []
 
 
 def test_when_it_falls():
@@ -100,12 +165,22 @@ def test_when_it_falls():
                timing(day="Tue"), timing("WPARK"), {**timing(writer="m1"), None: ["m/afternoon"]}, timing(before="inf"), {"issued": "2026-12-21", "site": "CABTP"}]
         assert bv.days(bad, "2026-12-21") == []
     assert err.getvalue().count("not drawn") == len(bad)
-    assert bv.days([timing(before="2.66667")], "2026-12-21")[0]["inches"][0] == 2.5
+    assert bv.days([timing(before="2.66667", report="")], "2026-12-21")[0]["inches"][0] == 2.5
     cs = bv.calls([row()], "2026-12-21")
     svg = bv.draw(cs, DAY, "dark", ds=bv.days(rows, "2026-12-21"))
     xml.dom.minidom.parseString(svg)
     assert "When it falls: Tue Dec 22" in svg and "~6.5" in svg and "about 6.5 in before first chair" in svg
     assert "When it falls" not in bv.draw(cs, DAY, "dark")
+    assert svg.count(">4 pm Mon to the Tue report: ~3.5\"<") == 2 and "after close. 4 pm Mon to the Tue report: about 3.5 in." in svg
+    blank = bv.draw(cs, DAY, "dark", ds=bv.days([timing(report="")], "2026-12-21"))         # not read: said nowhere, never a 0
+    assert "about 4 in before first chair" in blank and "4 pm Mon" not in blank and "None" not in blank
+    none = bv.draw(cs, DAY, "dark", ds=bv.days([timing(report="0")], "2026-12-21"))         # read, and none by then: that is said
+    assert ">4 pm Mon to the Tue report: ~0\"<" in none and "Tue report: about 0 in." in none
+    old = {k: v for k, v in timing().items() if k != "to_report"}
+    assert bv.days([old], "2026-12-21")[0]["report"] is None
+    with contextlib.redirect_stderr(io.StringIO()) as err:                                   # a part can't pass its whole
+        assert bv.days([timing(report="4.5"), timing(report="-1"), timing(report="x")], "2026-12-21") == []
+    assert err.getvalue().count("not drawn") == 3
     with (pathlib.Path(bv.HERE).parent / "live" / "timing.csv").open(encoding="utf-8") as fh:
         head = next(line for line in fh if not line.startswith("#")).strip().split(",")
     assert head == list(timing())                                       # the real file has the columns read here

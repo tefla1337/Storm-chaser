@@ -14,7 +14,7 @@ A checklist of links. It adds no rule; the linked section is the step.
 6. [Short-range trial](#short-range-guidance-trial): provisional call first, then the products.
 7. [Blind second forecast](#blind-second-forecast-tier-12-at-commit-only), before our own call.
 8. [Think](#2-think): [NWS totals](#nws-totals), [rarity](#rarity), [lookalikes](#lookalikes).
-9. [Forecast rows](#write-step-4-forecast-log), [single-morning rows](#single-morning-number), [expert-log rows](#expert-log), [expert rows](#expert-rows); then [timing rows](#when-it-falls) (scaled from the logged total) and the [trial entry](#after-reading).
+9. [Forecast rows](#write-step-4-forecast-log), [single-morning rows](#single-morning-number), [expert-log rows](#expert-log), [expert rows](#expert-rows); then [timing rows](#when-it-falls) (scaled from the logged total), the words [after the lifts close](#snow-after-the-lifts-close-in-the-brief) and the [trial entry](#after-reading).
 10. Lines made by code: `nws_rows.py` ([expert rows](#expert-rows)), [Jackson shadow](#jackson-headline-shadow), [band and odds](#band-and-odds-by-code), [picture](#picture-by-code).
 11. [Write step 3](#write-step-3-open-calls-and-the-decision-log): `live/` call, `TODO.md` verify line, **decision-log row**, "Did you ski" line, **[spot-check](#spot-check)**.
 12. [The brief](#write-step-1-the-brief), with its [writing rules](#rules-for-the-writing) and a [Days line](#days-line) per region; the [web app's overview](#the-web-apps-overview); [radar line](#write-step-2-radar-line).
@@ -27,7 +27,7 @@ A checklist of links. It adds no rule; the linked section is the step.
 3. **Avalanche line** for a Tier 3 GO for tomorrow.
 4. [Expert-log rows](#expert-log).
 5. New or changed call: **decision-log row**, single-morning rows, new forecast row, **band and odds by code**.
-6. [Timing rows](#when-it-falls); the [trial entry](#after-reading), even if unchanged.
+6. [Timing rows](#when-it-falls) and the words [after the lifts close](#snow-after-the-lifts-close-in-the-brief); the [trial entry](#after-reading), even if unchanged.
 7. `## Afternoon update`, with the picture.
 8. **`brief_check.py --afternoon` last**, then commit and the final message.
 
@@ -190,13 +190,22 @@ Record one compact `Short-range trial` entry per look in the storm log (or the b
 
 #### When it falls
 At either look, for each Tier 3 candidate day inside 60 h and each resort in play there whose timing this run read hour by hour (the RRFS plume or HRRR), append one row to `live/timing.csv` (hours and columns: its header). NWS or NBM 6 h steps can check a split but can't make one.
-1. Read the source's snow in each block, and its total over the report mornings of our logged total that holds the day (5 am the day before the first report to 5 am of the last). For the RRFS, take them from the saved chart rows once the run is there (`runs-2026-27` `rrfs/<YYYYMMDD>.csv`, member `mean`, var `snow_utah`, a `verified` status, running total by `valid_utc`; 4 pm = 23Z, 9 am = 16Z, 5 am = 12Z in standard time), else off the plume. HRRR (the hour table in `flow` `latest/hours.md`) only if that page holds every hour of the total and of all three blocks: it starts at 4 pm the day before its first ski day, and has after close for that day only. Else take the RRFS as above; a block that is missing or part is never entered as 0. Hours before the run started come from the previous run. If the run ends before a block does, use a longer one.
-2. Factor = our most likely ÷ that total. Multiply all three blocks by it, the parts outside those mornings too, and round to the half inch.
+1. Read the source's snow in each block, the part of the first one that falls by 5 am (4 pm to 5 am, column `to_report`), and its total over the report mornings of our logged total that holds the day (5 am the day before the first report to 5 am of the last). For the RRFS, take them from the saved chart rows once the run is there (`runs-2026-27` `rrfs/<YYYYMMDD>.csv`, member `mean`, var `snow_utah`, a `verified` status, running total by `valid_utc`; 4 pm = 23Z, 9 am = 16Z, 5 am = 12Z in standard time), else off the plume. HRRR (the hour table in `flow` `latest/hours.md`) only if that page holds every hour of the total and of all three blocks: it starts at 4 pm the day before its first ski day, and has after close for that day only. Else take the RRFS as above; a block that is missing or part is never entered as 0. Hours before the run started come from the previous run. If the run ends before a block does, use a longer one.
+2. Factor = our most likely ÷ that total. Multiply all three blocks and `to_report` by it, the parts outside those mornings too, and round to the half inch. If only the 5 am value can't be read, leave `to_report` blank.
 3. If the factor is below 0.5 or above 2: use the next hourly source, or write no row. With no logged total for the day, write no row.
-4. Move a block off that result only for a named reason (e.g. HRRR brings the burst in three hours later).
-5. `basis`: source, run, its three blocks and total, the factor, any reason from step 4.
+4. Move a block (`to_report` with it) off that result only for a named reason (e.g. HRRR brings the burst in three hours later).
+5. `basis`: source, run, its three blocks, 4 pm to 5 am part and total, the factor, any reason from step 4.
 
-Two ski days in a row: the first day's after close is the second day's before first chair, same number. When the afternoon look changes the total or the timing, it writes a new row. No hourly read: no row, and no guess from the storm total. The brief's words on first chair and lift hours use the same numbers. On a storm day, also split lift hours at noon in words, from the same hourly source and factor; no new column. `brief_visual.py` draws the row and names any it refuses: fix that row's typing with a new one.
+Two ski days in a row: the first day's after close is the second day's before first chair, same number. When the afternoon look changes the total or the timing, it writes a new row. No hourly read: no row, and no guess from the storm total. The brief's words on first chair and lift hours use the same numbers. On a storm day, also split lift hours at noon in words, from the same hourly source and factor; no new column. `brief_visual.py` draws the row and names any it refuses (nothing is drawn in its place): add a corrected one.
+
+#### Snow after the lifts close, in the brief
+At both looks, for each Colorado day-trip resort in play (a Tier 3 GO or WATCH, or a named candidate day) inside 60 h; else nothing. No new amount is judged; the 6" grade stays on the 24 h.
+- **Forecast:** beside our number for that morning's report, how much falls after the lifts close (4 pm to 5 am): `Winter Park: 6" on Tuesday's report, about 4.5" of it after the lifts close`. First the [single-morning number](#single-morning-number), then the newest timing row's `to_report`; if that is as much or more, "all or nearly all of it after the lifts close", no number.
+- **No single-morning number** (a candidate only): give the total and its mornings, then `about 3.5" of it after the lifts close, by Tuesday's report` (same cap). No row for this.
+- **No timing row, or `to_report` blank:** "after the lifts close: timing not read". Never a guess, a 0 or a share.
+- **Winter Park, Snowmass:** say once, "stake cleared at 4 pm, so its morning number may already be mostly or only snow since the close" (`obs.json`).
+- **Reported,** in the morning brief: `Copper: 7" on the report, about 5" of it after the lifts closed`, from `snow_since_close` (Steamboat: the summit's). The others, once: "since the close: not published".
+- **Two resorts close on 24 h** (each one's most likely is inside the other's range): name which has more after the lifts close. Information, not a rule for the pick; if either wasn't read, say they can't be compared.
 
 #### RRFS rows in the scorecard
 The scorer builds the RRFS and HRRR rows itself. Nobody logs RRFS rows in `live/forecasts.csv`.
@@ -369,7 +378,7 @@ After appending today's `live/reported.csv` rows, run `python3 pipeline/score_fo
 When a Tier 3 GO or WATCH (either look) names one best ski day D, 1 to 3 days after today, each resort the call names (`site` and `alt_sites` in `live/decisions.csv`) also gets a row for the report of morning D alone, the number the 6" grade reads.
 - `source` = `system-day`, `start` = `end` = `snow_from` = `snow_to` = D; `snow_ml`, `snow_lo`, `snow_hi` set by judgment like any amount; water and `pw` blank; `method` and `writer` as above.
 - Its most likely can't exceed that of a total holding the same morning. If our window is that one morning already, the `system` row is this number: no second row.
-- In the brief it stands beside the storm total ("Saturday morning's report alone: 8–20", most likely 13", …", from its `band_score.py` line).
+- In the brief it stands beside the storm total ("Saturday morning's report alone: 8–20", most likely 13", …", from its `band_score.py` line), followed by its snow [after the lifts close](#snow-after-the-lifts-close-in-the-brief).
 - That report also counts lift hours of D−1 ("may count" where `obs.json` calls its hours unconfirmed): if a real share falls then, say so.
 - Snow while the lifts run on D goes in words, with its source, when a short-range read exists; no logged number.
 
@@ -423,6 +432,7 @@ Timed for the 12z runs. **Practice mode until Sun Jan 3 2027: run every day, fla
 - If the look states a call not yet logged or changes one, the same commit gets its `call` row under Write step 3's decision-log rule, and a Tier 3 best day its single-morning rows (Write step 4): one for each resort the call newly names, and none for a number that didn't change.
 - If it changes a call, a range or the headline, rewrite the "Overall" section of `live/overview.md` to match and head it `## Overall (YYYY-MM-DD, afternoon)`.
 - If it changes a logged most likely or range, it appends that site and window's new `live/forecasts.csv` row (`writer` ending `/afternoon`).
+- Each Colorado day-trip resort in play for a day ahead inside 60 h gets its 24 h number and its snow [after the lifts close](#snow-after-the-lifts-close-in-the-brief), changed or not.
 - After appending any row, run Write's [Band and odds by code](#band-and-odds-by-code) step and paste that row's line (the last one for its site and window). Don't rerun `issue_record.py`. A window with an `nws` row from the morning gets no second one, on purpose.
 - Then, every day, run `python3 pipeline/brief_visual.py --issued <today> --afternoon`, paste the line it prints under the update's opening sentences, and commit its two `live/briefs/<date>-pm.*.svg` files (if it fails, leave it out and say so).
 - Last before the commit, run `python3 pipeline/brief_check.py --issued <today> --afternoon` as in Write step 7 (a miss you can't fix is named in the update). Push.
