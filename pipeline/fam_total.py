@@ -21,6 +21,9 @@ clone of only those files into a temporary folder (as obs.yml does), or a checko
   families' totals are ranges that overlap, the brief line says they can't be told apart.
   (Dec 22 2026, 112 saved readings: the clear readings ruled the shared value out at 117 steps, each time for ECMWF, never
   GEFS, by at most 11.5 px where T is 15.)
+- Split check: the two totals 1.5+ times and 4"+ apart, first report morning 3 to 8 days out. Prints the middle of the two, the
+  ensembles' one number (playbook/model-trust.md, "ECMWF and GEFS far apart"; 4" stands for the test's 0.30" of water at about
+  13:1). Where a total is a range, a split needs both ends to pass; if only some do, it says so and gives no middle.
 - A refusal prints its reason on stderr and exits 1: then there is no figure.
 """
 import argparse
@@ -40,6 +43,8 @@ NAMES = {"ecmwf": "European", "gefs": "American"}
 STALE_H = 30      # a daily 00z run is 17 h old at the morning scan and 24 h at the afternoon look
 MAX_AGE_H = 48
 POST_H = 11       # a run's pictures normally post 11-12 h after its start, sometimes 16 (plumes publish-times.csv, Dec 2026)
+SPLIT_TIMES, SPLIT_IN, SPLIT_DAYS = 1.5, 4.0, (3, 8)   # model-trust.md, "ECMWF and GEFS far apart"
+COLORADO = ("STORM", "CABTP", "SCEC2", "CO070", "SMASS")
 MST = dt.timezone(dt.timedelta(hours=-7))
 CONTRADICTED = ("overlap value above a later own", "falls below an earlier")   # plausible()'s reasons for "not this family's line"
 
@@ -163,6 +168,24 @@ def brief(r):
     return text
 
 
+def split_check(r, site, lead):
+    """The line that says whether the families split, and the middle when they do. lead: days from today to the first morning."""
+    e, g = (r[f].get("total") for f in NAMES)
+    if not e or not g:
+        return "Split check: can't be made, a family has no figure."
+    hits = [abs(a - b) >= SPLIT_IN and max(a, b) >= SPLIT_TIMES * min(a, b) for a in e for b in g]
+    if not any(hits):
+        return "Split check: no split."
+    if not SPLIT_DAYS[0] <= lead <= SPLIT_DAYS[1]:
+        return f"Split check: the families are far apart, but the rule covers first mornings {SPLIT_DAYS[0]} to {SPLIT_DAYS[1]} days out and this is {lead}."
+    if not all(hits):
+        return "Split check: may be a split, but a range leaves it open. Give both families; no middle."
+    lo, hi = ((a + b) / 2 for a, b in zip(e, g))
+    mid = f'{lo:.0f} to {hi:.0f}"' if f"{lo:.0f}" != f"{hi:.0f}" else f'{lo:.0f}"'
+    return (f"SPLIT: the middle of the two is {mid}. Give both families; start the most likely at the middle, never at the American alone"
+            + (", and on the European side of it (Colorado lean)." if site in COLORADO else "."))
+
+
 def versus(old, new):
     """An earlier run's total beside the used run's, with the change only when neither is a range."""
     if "why" in old:
@@ -216,6 +239,7 @@ def report(runs, site, first, last, now):
                     lines.append(f"  {n}: {span(r[f]['total'])}. By report morning: {days}"
                                  + (f"\n    NOTE {r[f]['note']}" if r[f]["note"] else ""))
                 lines.append(f"  For the brief: {brief(r)} ({label} run{', STALE' if age > STALE_H else ''}).")
+                lines.append("  " + split_check(r, site, (first - now.astimezone(MST).date()).days))
                 lines.append("  Same mornings, earlier runs:")
                 continue
             lines.append(f"    {label}: " + ", ".join(f"{n} {versus(r[f], used[f])}" for f, n in NAMES.items())

@@ -191,6 +191,22 @@ def test_alta_needs_its_text_run():
     assert code == 0 and 'European: 7.0"' in out and "American: NO FIGURE, no reading at Fri 12/25 5 am (outside the pooled" in out, out
 
 
+def test_split_check():
+    def fam(e, g):
+        return {"ecmwf": {"total": e}, "gefs": {"total": g}}
+    def say(e, g, site="JHRV", lead=3):
+        return ft.split_check(fam(e, g), site, lead)
+    assert "SPLIT: the middle of the two is 13 to 14\"" in say((8.6, 10.3), (17.6, 17.6)), "Jackson, Dec 25 to 27 2026"
+    assert say((6.0, 6.0), (10.0, 10.0)).startswith("SPLIT: the middle of the two is 8\"") and "Colorado" not in say((6.0, 6.0), (10.0, 10.0))
+    assert "European side of it (Colorado lean)" in say((10.0, 10.0), (6.0, 6.0), "STORM")
+    assert say((6.0, 6.0), (9.9, 9.9)) == say((9.0, 9.0), (13.1, 13.1)) == "Split check: no split.", "under 4 in, or under 1.5 times"
+    assert "may be a split" in say((5.0, 8.0), (10.0, 10.0)) and "middle of" not in say((5.0, 8.0), (10.0, 10.0))
+    assert say((0.0, 0.0), (4.0, 4.0)).startswith("SPLIT")
+    for lead, want in ((2, "covers first mornings"), (3, "SPLIT:"), (8, "SPLIT:"), (9, "covers first mornings")):
+        assert want in say((6.0, 6.0), (12.0, 12.0), lead=lead), lead
+    assert "can't be made" in ft.split_check({"ecmwf": {"why": "x"}, "gefs": {"total": (1, 1)}}, "JHRV", 3)
+
+
 def test_plain_refusals():
     for want, kw in (("only CLN, JHRV", {"site": "GTFM"}), ("last morning is before", {"last": "2026-12-23"})):
         code, out, err = run(saved("2026122200"), **kw)

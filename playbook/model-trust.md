@@ -143,6 +143,11 @@ Tetons stay cold and lighter. At D-1 to D-3 compare destinations on the track, n
 **Evidence:** `[backtest: median report ÷ NBM 0.87 (90% interval 0.83–0.96), n=335 rows in 155 storm blocks, eight sites pooled, research/backtest.md "Big-day under-call"]`; older NBM (patched v4.0 to v4.3; briefs read v5.x), its 06z run, the resort headline (not our stake at Jackson or Steamboat).
 **Against:** not every site. Only Steamboat's interval is wholly under 1.00, and that is its mid-mountain headline (about a fifth of the rows), not the summit stake we score. The medians at Winter Park, Snowmass and Jackson are above 1.00, with intervals that include it. Two mornings added at lead 2 ran the other way pooled, NBM low, clearest at Jackson, not at every site. Per site: same page, Tables D1 and D3.  **Reviewed:** 2026-12-21
 
+### ECMWF and GEFS far apart, 3 to 8 days out
+**Rule:** when the Utah Snow Ensemble's two families split, the ensembles' one number is the middle of the two, never GEFS alone.  **Status:** prior (trial; the test's own split rule read "not decided")
+**When:** first report morning 3 to 8 days out, and the families' totals for the same mornings 1.5+ times and 4"+ apart (`fam_total.py` prints SPLIT).  **Do:** start the most likely at the middle, then weigh NBM, NWS and the experts as usual; show both families. In Colorado start on ECMWF's side of the middle (a lean). The NW-flow cards ("Long cold NW flow at Alta", "Fast NW-flow front") go first. GEFS about a fifth above ECMWF at Alta or Jackson is its usual habit, not a split.
+**Evidence:** `[backtest: 88 and 102 split storms, three winters, research/backtest.md "ECMWF against GEFS"]`: GEFS alone missed by more than the middle; ECMWF alone about equal to it.  **Against:** water at gauges after a correction the charts don't have; the 4" floor stands for 0.30" of water at about 13:1.  **Reviewed:** 2026-12-22
+
 ### Trends
 **Rule:** a steady upward trend over the last three days before a storm has verified; a run of waves
 that keep getting cut and still miss warns the next one will too.
