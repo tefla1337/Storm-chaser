@@ -67,3 +67,9 @@ def main(folder, cache):
 
 if __name__ == "__main__":
     main(*map(pathlib.Path, sys.argv[1:3]))
+
+
+# RESULT (run once, Dec 23 2026; rule 1632d8e; one run of 45 missing on his server, Nov 17). At Mt Baldy, 123 December hours, average miss in mph: HRRR 9.1, HRRR and NBM averaged 9.2,
+#   his 6.4 (-30%), lower in 100% of redraws of whole days. PASSES. Printed only: hours of 25+ mph called 25+ 22 of 40 (HRRR 10, the average 8), about 9 mph low in them (13 and 14);
+#   false calls 8 (17 and 14); direction 99 of 108 against HRRR's 102. In November, where our factors had the advantage of being learned on the same hours: 4.8 against 5.8 and 5.6.
+# Limits: one station and one half-December; whether his method was retrained on readings from this fall is not known.
