@@ -194,6 +194,8 @@ const SET = document.documentElement.dataset.set,
   FRAMES = "storm-chaser frames";
 const inSet = (u) => (SET ? `${u}?set=${encodeURIComponent(SET)}` : u);
 const saved = (u, name) => (globalThis.caches && name ? caches.match(u, { cacheName: name }).catch(() => null) : null);
+/* A hotel's or airport's sign-in page answers for every file, and must never be kept as one. */
+const ours = (u, r) => r.ok && !r.redirected && (u === "./" || !/html/.test(r.headers.get("content-type")));
 async function file(u) {
   const picture = u.endsWith(".webp"),
     r = (!SET && (await saved(u, picture ? FRAMES : file.set))) || (await fetch(inSet(u), { cache: picture ? "default" : "no-cache" }));
@@ -204,8 +206,10 @@ async function file(u) {
 async function keepPicture(u, r) {
   const c = await caches.open(FRAMES);
   if (await c.match(u)) return;
+  r ||= await fetch(u);
+  if (!ours(u, r)) return;
   await c.put(u, r);
-  for (const old of (await c.keys()).slice(0, -80)) await c.delete(old);
+  for (const old of (await c.keys()).slice(0, -100)) await c.delete(old);
 }
 const cache = {};
 const getJSON = (u) =>

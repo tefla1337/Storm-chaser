@@ -4,7 +4,7 @@
      a file asked for with "?set=<cache>": from that set, never the network. The saved page asks for everything that way.
    Every other request goes to the network as if this file weren't here.
    To switch it off everywhere, publish a sw.js that only runs:
-     caches.keys().then((k) => k.filter((n) => n.startsWith("storm-chaser ")).forEach((n) => caches.delete(n))); registration.unregister(); */
+     skipWaiting(); caches.keys().then((k) => k.filter((n) => n.startsWith("storm-chaser ")).forEach((n) => caches.delete(n))); registration.unregister(); */
 const OURS = "storm-chaser ",
   FRAMES = OURS + "frames",
   WAIT = 5000;

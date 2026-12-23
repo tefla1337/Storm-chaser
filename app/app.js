@@ -1342,31 +1342,49 @@
   matchMedia("(prefers-color-scheme: dark)").addEventListener("change", redraw);
   const themed = new MutationObserver(redraw);
   themed.observe(document.documentElement, { attributeFilter: ["data-theme"] });
-  /* Saves this build whole for sw.js to open with no signal: about 4 MB, once a build. "done" goes in last, and only if the site was still on this build at
-     the end, so a set is never half one build and half the next. */
-  async function save() {
+  /* Saves a build whole for sw.js to open with no signal: about 4 MB, once a build. "done" goes in last, and only if the site was still on that build at the
+     end, so a set is never half one build and half the next. One tab saves at a time. made: the build the site is on. */
+  async function save(made) {
     if (!navigator.serviceWorker || navigator.connection?.saveData) return;
     await navigator.serviceWorker.register("sw.js");
-    const name = "storm-chaser " + D.made,
-      c = await caches.open(name);
-    if (!(await c.match("done"))) {
+    const name = "storm-chaser " + made,
+      finished = async () => Boolean(await caches.match("done", { cacheName: name })),
+      get = async (u, how) => {
+        const r = await fetch(u, { cache: how });
+        if (!ours(u, r)) throw Error(u);
+        return r;
+      };
+    const run = async () => {
+      if (await finished()) return;
+      const c = await caches.open(name);
       try {
-        const get = async (u, how) => {
-          const r = await fetch(u, { cache: how });
-          if (!r.ok) throw Error(u);
-          return r;
-        };
         for (const u of SAVED) await c.put(u, await get(u, u.startsWith("assets/") ? "force-cache" : "no-cache"));
-        const made = await Promise.all([c.match("data/app.json"), get("data/app.json", "no-store")].map(async (r) => (await (await r).json()).made));
-        if (made.some((m) => m !== D.made)) throw Error("a newer build came out");
-        await c.put("done", new Response(D.made));
+        for (const r of [await c.match("data/app.json"), await get("data/app.json", "no-store")])
+          if ((await r.json()).made !== made) throw Error("a newer build came out");
+        await c.put("done", new Response(made));
       } catch (e) {
-        await caches.delete(name);
+        if (!(await finished())) await caches.delete(name);
         throw e;
       }
-      for (const n of await caches.keys()) if (n.startsWith("storm-chaser ") && ![name, FRAMES].includes(n)) await caches.delete(n);
+      for (const n of await caches.keys()) if (n.startsWith("storm-chaser ") && ![name, FRAMES, SET].includes(n)) await caches.delete(n);
+    };
+    await (navigator.locks ? navigator.locks.request("storm-chaser save", run) : run());
+    if (made === D.made) file.set = name;
+    /* The storm track's next two days, so the map it opens on isn't blank. */
+    const g = await (await caches.match("data/track.json", { cacheName: name })).json(),
+      from = Date.now() - 6 * 36e5;
+    for (const x of g.frames) {
+      const t = Date.parse(g.run) + x.h * 36e5;
+      if (t >= from && t <= from + 54 * 36e5) await keepPicture("data/" + x.img);
     }
-    file.set = name;
+  }
+  /* A page opened from the saved copy: when the signal turns out to be only slow, fetch the newer build whole, then offer it. */
+  async function catchUp() {
+    const now = await (await fetch("data/app.json", { cache: "no-cache" })).json();
+    if (!(now.made > D.made)) return;
+    await save(now.made);
+    $("#stale").innerHTML =
+      `A newer forecast has come in, from ${mt(now.made, { weekday: "long", hour: "numeric", minute: "2-digit" })}. <a href="./?saved${location.hash}">Open it</a>`;
   }
   (async () => {
     try {
@@ -1400,9 +1418,8 @@
       if (SET) addEventListener("online", newer);
       document.fonts?.ready.then(redraw);
       route();
-      if (SET)
-        history.replaceState(null, "", "./" + location.hash); // so opening it again asks the network
-      else setTimeout(() => save().catch(() => {}), 3000); // the page works without it
+      if (location.search) history.replaceState(null, "", "./" + location.hash); // so opening it again asks the network
+      setTimeout(() => (SET ? catchUp() : save(D.made)).catch(() => {}), 3000); // the page works without it
     } catch (e) {
       console.error(e);
       if (!SET && !location.search && navigator.serviceWorker?.controller) return location.replace("?saved" + location.hash);

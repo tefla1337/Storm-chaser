@@ -86,18 +86,24 @@ def check(site):
 DRIVER = """<!DOCTYPE html><iframe id=f style="width:400px;height:900px"></iframe><script>
 const f = document.getElementById("f"), rest = (ms) => new Promise((ok) => setTimeout(ok, ms)), out = {};
 const until = async (test, s) => { for (let i = 0; i < s * 5; i++) { if (await test().catch(() => 0)) return true; await rest(200); } };
+const text = () => [...f.contentDocument.querySelectorAll("#main *")].filter((e) => !e.children.length && /didn't load|Not saved/.test(e.textContent)).map((e) => e.textContent.trim());
 const done = async () => { for (const n of await caches.keys()) if (await caches.match("done", { cacheName: n })) return true; };
 (async () => {
+  const live = {}, open = async (tab) => {
+    f.src = "about:blank"; await rest(200); f.src = "./#" + tab;
+    const d = () => f.contentDocument, on = await until(async () => d().querySelector("#main h1") && d().querySelector(`a[href="#${tab}"][aria-current]`), 15);
+    await rest(1500);
+    return on;
+  };
+  for (const tab of TABS) { await open(tab); live[tab] = text(); } // a feed that is down today says so with a signal too
   f.src = "./";
   if (!(await until(done, 30))) out.today = "the copy was never finished";
   else {
     await fetch("driver-down");
     for (const tab of TABS) {
-      f.src = "about:blank"; await rest(200); f.src = "./#" + tab;
-      const d = () => f.contentDocument, on = await until(async () => d().querySelector("#main h1") && d().querySelector(`a[href="#${tab}"][aria-current]`), 15);
-      await rest(1500);
+      const on = await open(tab), d = () => f.contentDocument, lost = text().filter((x) => !live[tab].includes(x));
       out[tab] = !on ? "didn't open" : !d().documentElement.dataset.set ? "not the saved copy" : d().querySelector("#stale").hidden ? "doesn't say it is saved"
-        : /didn't load|Not saved/.test(d().querySelector("#main").textContent) ? "something in it wasn't saved" : null;
+        : lost.length ? lost.join("; ") : null;
     }
   }
   await fetch("driver-report", { method: "POST", body: JSON.stringify(out) });
