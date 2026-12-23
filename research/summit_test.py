@@ -297,13 +297,17 @@ if __name__ == "__main__":
 #   Snowmass 4.5 / 5.4 passes, thin (69%); 49 of 51 passes.                         Highlands 8.7 / 7.9 fails; 38 of 62 fails.
 #   A-Basin by Loveland Pass 3.7 / 6.1 passes; 75 of 76 passes. (A-Basin's own summit station, printed only: 6.1 / 5.7 and 62 of 86.)
 # Test 2, spread across a mountain: sim 7.4 against plain 9.0 (-18%), live 6.7 against others 9.2 (-27%); each more than 10% worse only at Raymer; better in every
-#   redraw. Both pass. Much of the gain is at sheltered spots (Bridger, Collins), where HRRR alone blows far too hard. The six-day look had said the same.
+#   redraw. Both pass. Much of sim's gain is at sheltered spots (Bridger, Collins), where HRRR alone blows far too hard: without those two it is about 8%. Two areas only, with
+#   HRRR alone, not the HRRR and NBM mean. The review found a ratio that ignores wind direction does as well (7.41): the simulation shows which spots are windy, not that it knows how
+#   that changes with direction.
 # Test 3: average miss over the seven stations, mph: HRRR 7.03, RRFS 6.73, NBM 6.57, Euro 8.08; mean of HRRR and RRFS 6.56 (-7%, passes), of HRRR and NBM 6.18
-#   (-12%, passes), of HRRR and Euro 6.72 (fails). Nothing replaces HRRR alone. The six-day look had NBM making things worse; there one factor was shared by a mountain's
-#   stations, here each station has its own, and NBM needs very different ones (0.92 at Snowmass, 3.45 at Hidden Peak): use it only where there is a station to correct it by.
+#   (-12%, passes), of HRRR and Euro 6.72 (fails). Nothing replaces HRRR alone. An earlier unreviewed six-day look, not in the repo, had NBM making things worse with one factor shared by a
+#   mountain's stations. Here each station has its own, and NBM needs very different ones (0.92 at Snowmass, 3.45 at Hidden Peak): use it only where there is a station to correct it by.
 #   Euro's direction: 12 of 103 at Jackson, 60 of 108 at Alta, 57 of 76 at Loveland Pass: under 80% everywhere but Steamboat (68 of 84), so it can't carry the maps past 48 hours.
 #   Canada's model at Jackson: miss 4.8 against HRRR's 5.9, direction 130 and 132 of 144.
 # Looked at afterwards, so descriptions, not tests: HRRR and NBM together missed by less than the November mean at every station but Alta (9.2, level). Called as under 10, 10 to 25,
-#   or 25 and up, they were right in 498 of 779 hours and two steps off in 10. They under-call the strong hours in Utah: 8 of Alta's 40 hours at 25+ and
-#   14 of Snowbird's 55 were called 25+, against 12 of 14 at Jackson. Adding RRFS as a third gave 6.12, no real gain.
+#   or 25 and up, they were right in 498 of 779 hours and two steps off in 10. They under-call the strong hours at most places: 8 of Alta's 40 hours at 25+ were called
+#   25+, 14 of Snowbird's 55, 2 of Loveland Pass's 10, none of Snowmass's 5, 11 of Highlands' 18, against 12 of Jackson's 14 and 4 of Steamboat's 5. The review found these three words do
+#   no better than the November mean's at Alta and Jackson. Adding RRFS as a third gave 6.12, no real gain.
+# Zeros: an hour is dropped when its mean is 0, as in research/top_wind_check.py; a 0 among other readings of the hour is averaged in. The review found no verdict changes either way.
 # Limits: one fall and one half-December; every third hour; forecasts 12 to 33 hours old; the station's own spot, not the whole ridge.
