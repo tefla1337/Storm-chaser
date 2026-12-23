@@ -34,6 +34,7 @@ import datetime as dt
 import json
 import pathlib
 import tempfile
+import time
 import urllib.request
 from zoneinfo import ZoneInfo
 
@@ -48,9 +49,9 @@ ROUTES = {
     "colorado": {"name": "I-70 and US-40 from Denver", "status": ["COtrip", "https://www.cotrip.org"],
                  "points": {"Floyd Hill": (39.72, -105.43), "Eisenhower Tunnel": (39.68, -105.92), "Vail Pass": (39.53, -106.22),
                             "Berthoud Pass": (39.80, -105.78), "Rabbit Ears Pass": (40.38, -106.61)}},
-    "utah": {"name": "Little Cottonwood Canyon (SR-210)", "status": ["UDOT Cottonwood Canyons", "https://cottonwoodcanyons.udot.utah.gov"],
+    "utah": {"name": "Little Cottonwood Canyon (SR-210)", "status": ["UDOT Cottonwood Canyons", "https://cottonwoodcanyons.udot.utah.gov/road-information/#traffic-info"],
              "points": {"the canyon": (40.57, -111.71)}},
-    "wyoming": {"name": "Teton Village and Teton Pass (WY-22)", "status": ["WYDOT", "https://www.wyoroad.info"],
+    "wyoming": {"name": "Teton Village and Teton Pass (WY-22)", "status": ["WYDOT", "https://www.wyoroad.info/pls/Browse/WRR.RoutesResults?SelectedRoute=WY22"],
                 "points": {"Teton Village": (43.587, -110.827), "Teton Pass": (43.497, -110.955)}}}
 
 
@@ -164,24 +165,31 @@ def avalanche(now):
 
 def get_alerts(lat, lon):
     url = f"https://api.weather.gov/alerts/active?point={lat:.4f},{lon:.4f}"
-    for go in (1, 0):
+    for wait in (2, 5, None):               # a server error passes in seconds (Dec 23 2026: one 502 in 14 questions hid every route's alerts)
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": av.UA, "Accept": "application/geo+json"}), timeout=20) as r:
+            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": av.UA, "Accept": "application/geo+json"}), timeout=10) as r:
                 return [f["properties"] for f in json.load(r)["features"]]
         except OSError:
-            if not go:
+            if not wait:
                 raise
+            time.sleep(wait)
 
 
 def alerts(sites, now, get=get_alerts):
-    """[{region, event, from, to, on: [places on the drive], at: [resort codes]}], by region, soonest first. sites: {region: {code: (lat, lon)}}"""
+    """([{region, event, from, to, on: [places on the drive], at: [resort codes]}], by region, soonest first; {region: [places and codes with no answer]}).
+    An error only when nothing answered. sites: {region: {code: (lat, lon)}}"""
     asks = [(r, "on", n, p) for r, x in ROUTES.items() for n, p in x["points"].items()]
     asks += [(r, "at", c, p) for r, x in sites.items() for c, p in x.items()]
     with cf.ThreadPoolExecutor(6) as pool:
-        got = list(pool.map(lambda a: get(*a[3]), asks))
-    out = {}
+        got = [pool.submit(get, *a[3]) for a in asks]
+    out, missed = {}, {}
+    if all(j.exception() for j in got):
+        raise got[0].exception()
     for (region, kind, name, _), found in zip(asks, got):
-        for p in found:
+        if found.exception():
+            missed.setdefault(region, []).append(name)
+            continue
+        for p in found.result():
             end = p.get("ends") or p.get("expires")
             if p.get("status") != "Actual" or p.get("messageType") == "Cancel" or not end or dt.datetime.fromisoformat(end) <= now:
                 continue
@@ -190,4 +198,4 @@ def alerts(sites, now, get=get_alerts):
             x = out.setdefault((region, p["event"], a, b), {"region": region, "event": p["event"], "from": a, "to": b, "on": [], "at": []})
             if name not in x[kind]:
                 x[kind].append(name)
-    return sorted(out.values(), key=lambda x: (list(ROUTES).index(x["region"]), x["from"], x["event"]))
+    return sorted(out.values(), key=lambda x: (list(ROUTES).index(x["region"]), x["from"], x["event"])), missed

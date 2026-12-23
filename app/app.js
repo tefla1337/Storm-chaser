@@ -581,7 +581,8 @@
     };
     return `<ul class="danger">${Object.entries(D.routes || {})
       .map(([r, v]) => {
-        const got = (D.alerts || []).filter((x) => x.region === r);
+        const got = (D.alerts || []).filter((x) => x.region === r),
+          missed = (D.alertsMissed?.[r] || []).map((x) => D.sites[x]?.name || x);
         return `<li><div><b>${esc(v.name)}</b>: ${
           !D.alerts
             ? "weather alerts didn't load"
@@ -592,8 +593,8 @@
                       `<strong class="alert">${esc(x.event)}</strong> ${span(x)} (${esc([...x.on, ...x.at.map((c) => D.sites[c].name)].join(", "))})`,
                   )
                   .join("; ")
-              : "no weather alerts"
-        }. <a href="${esc(v.status[1])}">Road status on ${esc(v.status[0])}</a></div></li>`;
+              : `no weather alerts${missed.length ? " at the places that answered" : ""}`
+        }${missed.length ? ` (${esc(missed.join(", "))} didn't load)` : ""}. <a href="${esc(v.status[1])}">Road status on ${esc(v.status[0])}</a></div></li>`;
       })
       .join("")}</ul><p class="small">Alerts are the National Weather Service's, for ${Object.values(D.routes || {})
       .flatMap((v) => v.places)
@@ -1166,12 +1167,12 @@
         ["OpenSnow: Utah Daily Snow", "https://opensnow.com/dailysnow/utah"],
         ["Wasatch Weather Weenies (Jim Steenburgh)", "https://wasatchweatherweenies.blogspot.com"],
         ["Avalanche forecast (UAC)", "https://utahavalanchecenter.org/forecast/salt-lake"],
-        ["Cottonwood Canyons roads (UDOT)", "https://cottonwoodcanyons.udot.utah.gov"],
+        ["Cottonwood Canyons roads (UDOT)", "https://cottonwoodcanyons.udot.utah.gov/road-information/#traffic-info"],
       ],
       wyoming: [
         ["OpenSnow: Jackson Hole Daily Snow", "https://opensnow.com/dailysnow/jacksonhole"],
         ["Avalanche forecast (BTAC)", "https://bridgertetonavalanchecenter.org"],
-        ["Road conditions (WYDOT)", "https://www.wyoroad.info"],
+        ["Teton Pass road conditions (WYDOT)", "https://www.wyoroad.info/pls/Browse/WRR.RoutesResults?SelectedRoute=WY22"],
         ["Jackson Hole mountain report", "https://www.jacksonhole.com/mountain-report"],
       ],
     }[r],

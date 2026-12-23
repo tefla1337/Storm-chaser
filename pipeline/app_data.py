@@ -650,7 +650,10 @@ def build(main, git, now, maps, online=True):
                 got[what] = job.result()
             except Exception as e:  # noqa: BLE001
                 problems.append({"what": what, "why": f"{type(e).__name__}: {e}"[:200]})
-    snow, data["avalanche"], data["alerts"], light, wind = got.values()          # None: not read, which the page says; never "no danger" or "no alerts"
+    snow, data["avalanche"], alerts, light, wind = got.values()          # None: not read, which the page says; never "no danger" or "no alerts"
+    data["alerts"], data["alertsMissed"] = alerts or (None, {})
+    if data["alertsMissed"]:
+        problems.append({"what": "some NWS weather alerts", "why": "no answer for " + ", ".join(n for v in data["alertsMissed"].values() for n in v)})
     for c, x in m.items():
         x["days"] = days.weather(x.get("steps") or [], nxt, light and light["days"].get(c))
     data["runs"]["light"] = light and min((x[nxt.isoformat()].get("run", light["run"]) for x in light["days"].values() if nxt.isoformat() in x), default=None)
