@@ -179,3 +179,5 @@ if __name__ == "__main__":
 # RESULT, second test (read once, Dec 23 2026). Factored miss against the November mean's, December hours: Copper 4.0 against 4.8 (factor 0.81, 120 hours),
 #   Berthoud Pass 6.6 against 9.2 (factor 0.92, 119 hours). Passes at both. Hours of 25+ mph: 4 of 5 and 34 of 43 caught; of hours called 20 or
 #   more, 8 of 10 and 45 of 63 were. Direction within 45 degrees: 62 of 75 and 85 of 95. One station each, and fifteen December days.
+#   Copper's pass is thin: 17% better, and the review found it under the 10% bar in about a quarter of redrawn sets of days. The test read hours 12 to 33
+#   of a run; the app also shows the rest of its 48.

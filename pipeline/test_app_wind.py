@@ -23,7 +23,7 @@ def test_direction_is_where_the_wind_comes_from():
     assert round(mph, 1) == 22.4 and abs(way - (270 - turn)) < 0.01 and abs(aw.wind(0, 10, -106.15)[1] - (180 - turn)) < 0.01
 
 
-def read(gone=(), had=None):
+def read(gone=(), had=None, down=False):
     asked, was = [], (al.newest, al.read)
 
     def fake(run, f, points, fields):
@@ -35,7 +35,11 @@ def read(gone=(), had=None):
     out = pathlib.Path(tempfile.mkdtemp())
     if had:
         (out / "wind.json").write_text(json.dumps(had))
-    al.newest, al.read = lambda now: RUN, fake
+    def newest(now):
+        if down:
+            raise OSError("no answer")
+        return RUN
+    al.newest, al.read = newest, fake
     try:
         return aw.top(out, RUN), asked, out
     finally:
@@ -65,6 +69,27 @@ def test_a_missing_hour_is_left_out_and_counted():
         raise AssertionError("no hours should be an error")
     except RuntimeError:
         pass
+
+
+def test_a_bad_read_never_replaces_a_whole_run_from_today():
+    whole = {"run": "2026-12-23T06:00Z", "gaps": 0, "hours": {}}
+    assert read(had=whole, gone={5})[0] == whole and read(had=whole, down=True)[0] == whole
+    assert read(had=whole | {"run": "2026-12-22T18:00Z"}, gone={5})[0]["gaps"] == 1          # 18 h old: the new one, with its gap
+    for had in (None, whole | {"run": "2026-12-22T18:00Z"}, whole | {"gaps": 3}):
+        try:
+            read(had=had, down=True)
+            raise AssertionError("nothing to show should be an error")
+        except OSError:
+            pass
+
+
+def test_an_outage_is_given_up_on_early():
+    try:
+        read(gone=set(range(1, 49)))
+    except RuntimeError:
+        pass
+    out, asked, _ = read(gone=set(range(5, 49)))
+    assert len(asked) <= 4 + aw.ENOUGH + 4 and out["gaps"] == 44
 
 
 if __name__ == "__main__":

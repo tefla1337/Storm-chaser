@@ -1462,13 +1462,16 @@
     const h = w.hours.filter((x) => Date.parse(x.t) > Date.now() - 36e5),
       days = {};
     if (!h.length) return "";
-    for (const x of w.hours) if (mtHour(x.t) >= 9 && mtHour(x.t) <= 16) (days[mtDay(x.t)] ||= []).push(x);
+    for (const x of h) if (mtHour(x.t) >= 9 && mtHour(x.t) <= 16) (days[mtDay(x.t)] ||= []).push(x);
     const says = Object.entries(days)
-      .filter(([, v]) => v.length === 8 && Date.parse(v[7].t) > Date.now())
+      /* a whole day, or what is left of today */
+      .filter(([d, v]) => v.length === 8 || (d === mtDay(Date.now()) && v.length > 1 && mtHour(v.at(-1).t) === 16))
       .map(([d, v]) => {
         const s = v.map((x) => x.mph),
-          most = v[s.indexOf(Math.max(...s))];
-        return `${wd(d)} with lifts running: ${Math.min(...s) === most.mph ? "" : `${Math.min(...s)} to `}${most.mph} mph, strongest around ${mt(most.t, { hour: "numeric" }).toLowerCase()}`;
+          most = v[s.indexOf(Math.max(...s))],
+          when = `${v.length < 8 ? "Rest of " : ""}${wd(d)} with lifts running`;
+        if (Math.min(...s) === most.mph) return `${when}: about ${most.mph} mph throughout`;
+        return `${when}: ${Math.min(...s)} to ${most.mph} mph, strongest around ${mt(most.t, { hour: "numeric" }).toLowerCase()}`;
       });
     return `<div class="block"><h3>Wind on top, hour by hour</h3><p class="small">HRRR, run of ${mt(D.runs.wind, { weekday: "short", hour: "numeric" })}, at ${esc(w.at)} (${w.ft.toLocaleString("en-US")} ft). Steady wind, not gusts. In a December test it was off by about ${w.miss} mph on average. Shaded: lifts running.</p>${says.length ? `<p><b>${says.join(". ")}.</b></p>` : ""}
     <div class="scroll"><div class="grid" style="grid-template-columns:84px repeat(${h.length},minmax(44px,1fr));min-width:${84 + 47 * h.length}px"><span class="r"></span>${h.map((x, i) => `<span class="d">${i && mtHour(x.t) ? "" : mt(x.t, { weekday: "short" })}<br>${mt(x.t, { hour: "numeric" })}</span>`).join("")}

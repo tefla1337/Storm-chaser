@@ -25,6 +25,7 @@ HILLS = {"CO070": {"id": "KCCU", "lat": 39.47523, "lon": -106.15228, "ft": 12030
 FIELDS = {"u": ("UGRD", "80 m above ground"), "v": ("VGRD", "80 m above ground")}
 POINTS = {h["id"]: h for h in HILLS.values()}        # under the stations' names: al.cell() remembers a grid cell by name, and holds the resorts' own
 MPH = 2.23694
+ENOUGH = 4                  # hours that fail before the rest are left alone: each retries for up to half a minute, and the build has five
 
 
 def wind(u, v, lon):
@@ -34,27 +35,40 @@ def wind(u, v, lon):
     return math.hypot(u, v) * MPH, math.degrees(math.atan2(-e, -n)) % 360
 
 
-def tried(run, f):
+def tried(run, f, failed):
+    if len(failed) >= ENOUGH:
+        return None
     try:
         return al.read(run, f, POINTS, FIELDS)
     except Exception as e:  # noqa: BLE001
+        failed.append(f)
         print(f"HRRR wind {am.iso(run)} f{f:02d}: {type(e).__name__}: {e}", file=sys.stderr)
         return None
 
 
 def top(out, now):
-    """{"run", "gaps", "hours": {hill: [{"t", "mph", "dir"}]}}: every hour of the newest whole run, from DIR/wind.json when that holds it. An hour that could
-    not be read is left out and counted in "gaps", and the run is read again next time."""
+    """{"run", "gaps", "hours": {hill: [{"t", "mph", "dir"}]}}: every hour of the newest whole run, from DIR/wind.json when that holds it. When NOAA
+    doesn't answer, or gives only part of the run, a whole run held from the last MAX_AGE hours stays. With none held, an hour that could not be read is left out
+    and counted in "gaps", and the run is read again next time."""
     path = pathlib.Path(out) / "wind.json"
     try:
         had = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         had = {}
-    run = al.newest(now)
+    whole = had.get("gaps") == 0 and now - dt.datetime.fromisoformat(had["run"].replace("Z", "+00:00")) <= dt.timedelta(hours=al.MAX_AGE)
+    try:
+        run = al.newest(now)
+    except Exception:  # noqa: BLE001
+        if whole:
+            return had
+        raise
     if had.get("run") == am.iso(run) and not had.get("gaps"):
         return had
+    failed = []
     with cf.ThreadPoolExecutor(4) as pool:
-        got = list(pool.map(lambda f: (f, tried(run, f)), range(1, al.REACH + 1)))
+        got = list(pool.map(lambda f: (f, tried(run, f, failed)), range(1, al.REACH + 1)))
+    if whole and any(x is None for _, x in got):
+        return had
     hours = {c: [] for c in HILLS}
     for f, x in got:
         for c, h in HILLS.items() if x else ():

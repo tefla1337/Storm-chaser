@@ -656,6 +656,8 @@ def build(main, git, now, maps, online=True):
     data["runs"]["light"] = light and min((x[nxt.isoformat()].get("run", light["run"]) for x in light["days"].values() if nxt.isoformat() in x), default=None)
     if wind and now - when(wind[0]["run"]) <= dt.timedelta(hours=14):
         data["runs"]["wind"] = wind[0]["run"]
+        if wind[0]["gaps"]:
+            problems.append({"what": "all of the wind on top (HRRR)", "why": f"{wind[0]['gaps']} of 48 hours missing"})
         for c, hill in wind[1].items():
             m[c]["top"] = {k: hill[k] for k in ("ft", "at", "miss")} | {"hours": wind[0]["hours"][c]}
     if snow:
