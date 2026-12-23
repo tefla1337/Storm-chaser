@@ -496,10 +496,10 @@ def build(main, git, now, maps, online=True):
     part("overview", lambda: overview(main, today, (data["brief"] or {}).get("day")), {"overall": None, "ai": None})
     for h in data["overview"].pop("odd", ()):
         problems.append({"what": f"the section \u201c{h[:60]}\u201d of the write-up", "why": "heading not understood"})
-    # The first evening edition's day and the newest one written, for the page's own "no update" note (app.js oldWords); None while off
+    # The first graded day of the two updates and the newest one written, for the page's own "no update" note (app.js oldWords); None while off
     marker = main / "live" / "overview.md"
-    data["evening"] = sf.EVENING_START and {"start": sf.EVENING_START.isoformat(),
-                                            "words": sf.evening_written(marker.read_text(encoding="utf-8")) if marker.exists() else None}
+    data["updates"] = sf.STANDING_START and {"start": sf.STANDING_START.isoformat(),
+                                             "last": sf.update_written(marker.read_text(encoding="utf-8")) if marker.exists() else None}
     part("calls", lambda: our_calls(main, today), (None, {}, []))
     part("decisions", lambda: decisions(main, today), {})
     part("experts", lambda: experts(main, now), {})

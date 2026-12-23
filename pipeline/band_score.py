@@ -13,7 +13,7 @@ no row's reported amount is written anywhere (the resort record is private, CLAU
 
 Definitions and reading rules: research/backtest.md, "Likely band and odds, graded on rows already logged",
 committed (acb2778) before this script or any result. In short:
-- Pools never pooled: live (one pool per edition: score_forecasts.py header, "Evening edition"; `live/forecasts.csv`, source system, ranged rows, verified reports at the primary
+- Pools never pooled: live (from the two updates on, two pools: score_forecasts.py header, "Standing forecast"; `live/forecasts.csv`, source system, ranged rows, verified reports at the primary
   resort), batch 1 (main set only; surprise counted beside) and batch 2 (all 60).
 - A same-day revision (score_forecasts.py header, "Same-day revisions") is not a second live row: the first is graded.
 - The shape applies only when 0 < lo < ml < hi; other rows are "n/a" by reason and never graded.
@@ -265,15 +265,17 @@ def issued_lines(rows, issued, primary):
 
 
 # ------------------------------------------------------------------ loaders
-def load_live(main, evening=False):
-    """One edition's live rows, never both (score_forecasts.py header, "Evening edition")."""
+def load_live(main, standing=False):
+    """The live rows issued before the two updates, or the standing forecasts from then on, never both (score_forecasts.py header, "Standing
+    forecast")."""
     import score_forecasts as sf
     main = pathlib.Path(main)
     primary, _, _ = sf.load_resorts(main)
     reported = sf.load_reported(main)
     out = []
-    rows = [r for r in sf.split_editions(read_forecasts(main), main)[0] if sf.evening_era(r.get("issued")) == evening]
-    revs = sf.same_day_revisions(rows)
+    rows = sf.split_trial(read_forecasts(main))[0]
+    rows = [rows[i] for i in sf.standing(rows)] if standing else [r for r in rows if not sf.in_updates(r.get("issued"))]
+    revs = {} if standing else sf.same_day_revisions(rows)
     for r in system_ranged(r for i, r in enumerate(rows) if i not in revs):
         first, last, _ = sf.snow_window(r)
         resort = primary.get(r["site"].strip())
@@ -383,13 +385,13 @@ def pool_md(title, gr, extra=()):
     return L
 
 
-def summary(live, b1, b1_surprise, b2, evening=None):
+def summary(live, b1, b1_surprise, b2, standing=None):
     L = ["# Likely band and odds, graded (aggregates only)", "",
          "Definitions: research/backtest.md, \"Likely band and odds, graded on rows already logged\" (acb2778). "
          "Every line is a description. Units: replays (batches), site + report window (live).", ""]
     L += pool_md("Live (source system)", grade_rows(live))
-    if evening is not None:
-        L += pool_md("Live, evening edition (source system)", grade_rows(evening))
+    if standing is not None:
+        L += pool_md("Live, standing at 7 pm the evening before (source system)", grade_rows(standing))
     L += pool_md("Batch 1, main set", grade_rows(b1),
                  extra=[f"Surprise set, beside (outcome-selected, never in a rate): "
                         f"{len(grade_rows(b1_surprise)['graded'])} shape rows graded.", ""])
@@ -431,7 +433,7 @@ def main(argv=None):
     b2 = load_replay(str(rd / "batch2" / "forecasts.csv"), str(rd / "batch2" / "picks.csv"), resort,
                      keep=batch2_keep(rd))
     md = summary(load_live(a.main), [r for r in b1 if r["set"] == "main"], [r for r in b1 if r["set"] == "surprise"], b2,
-                 load_live(a.main, True) if sf.EVENING_START else None)
+                 load_live(a.main, True) if sf.STANDING_START else None)
     pathlib.Path(a.out).write_text(md, encoding="utf-8", newline="\n")
     print(f"wrote {a.out}")
 
