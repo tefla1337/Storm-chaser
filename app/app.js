@@ -664,10 +664,21 @@
     );
     say.innerHTML = `Press Create on the GitHub page that opened. The question goes away here once it's filed, within the hour. ${f.dataset.day ? `<button type="button" class="btn" data-skied="${d}">Hide it now</button>` : ""}`;
   });
-  /* The written part is one a day. Say so plainly when it is behind: before 1 pm Mountain yesterday's is normal, after that today's should be in. */
+  /* The written part is one a day. Say so plainly when it is behind: before 1 pm Mountain yesterday's is normal, after that today's should be in.
+     From the first evening edition on (D.evening, set by the scorer's EVENING_START), tonight's should be in by 8 pm. */
   function oldWords() {
     const now = new Date().toISOString(),
-      due = mtHour(now) >= 13 ? mtDay(now) : plus(mtDay(now), -1),
+      E = D.evening;
+    if (E && mtDay(now) >= E.start) {
+      const tonight = mtHour(now) >= 20,
+        from = E.words || D.brief.day,
+        last = E.words || [from, plus(E.start, -1)].sort()[0], // a morning brief on the first evening's day is not that evening
+        behind = Math.round((day(tonight ? mtDay(now) : plus(mtDay(now), -1)) - day(last)) / 864e5);
+      return behind > 0
+        ? `<p class="late"><b>${tonight ? "No update yet tonight." : "No update last night."}</b> The words below are from ${dayName(from)}${Date.parse(now) - Date.parse(D.made) < 8 * 36e5 ? "; the maps and tables are still updating" : ""}.</p>`
+        : "";
+    }
+    const due = mtHour(now) >= 13 ? mtDay(now) : plus(mtDay(now), -1),
       late = Math.round((day(due) - day(D.brief.day)) / 864e5);
     return late > 0
       ? `<p class="late"><b>These words are old.</b> The last brief is from ${wd(D.brief.day)} ${md(D.brief.day)}${late > 1 ? `, ${late} days behind` : `, and ${due === mtDay(now) ? "today" : "yesterday"}'s hasn't come in`}. The maps, tables and ski-day weather are still updating.</p>`
