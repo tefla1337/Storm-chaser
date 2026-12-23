@@ -152,7 +152,7 @@ def test_same_day_revision():
 
 
 def test_start_range():
-    """playbook/method.md section 4, "Width by distance"."""
+    """playbook/model-trust.md, "Ranges widen with distance"."""
     assert b.start_shares(9, 4) == (0.33, 2.2) and b.start_shares(6, 6) == (0.33, 2.2), "9 inches and under"
     assert b.start_shares(30, 7) == (0.34, 2.0) and b.start_shares(18, 9) == (0.34, 2.0), "18 inches and over"
     assert [b.start_shares(12, d) is None for d in (1, 3, 4, 9, 10)] == [True, True, False, False, True]

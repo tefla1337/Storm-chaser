@@ -3106,7 +3106,7 @@ and 74% of 214 at 6 to 8, a bit less than usual (description; at days 6 to 8 the
 
 The flat range was tried around the ensemble's middle, not around ours, so 54 and 57% are not our record. For 1.00"+ middles at days 3 to 5 the two score level.
 
-**Tried on our own logged calls (widths only; no report looked at).** The rule covers totals first due 4 to 9 mornings out, so Christmas at Jackson, 3 mornings out on Dec 22, would not have changed.
+**Tried on our own logged calls (widths only; no report looked at): 4 of the 26 since Dec 15 it would have covered, none of which it would have narrowed.** The rule covers totals first due 4 to 9 mornings out, so Christmas at Jackson, 3 mornings out on Dec 22, would not have changed.
 | Call | Mornings out | Most likely | Logged | By the rule |
 |---|---|---|---|---|
 | Alta, Dec 22 to 23 (logged Dec 15) | 7 | 15" | 9 to 24 | 4 to 32 |
@@ -3119,5 +3119,5 @@ two to three days out (3"+), with a most likely that ran low. The windows are 2,
 
 **This winter's Utah ranges** are counted, not read, until Apr 30 2027 (§16 Part 2): 4, 11 and 14 wet runs so far through mornings 2, 5 and 8, which make 2, 3 and 2 separate windows. By spring that may still be too few to say more than "grossly off".
 
-**Proposal to Aybars (one; drafted Dec 22 on his "Merge and draft the rule", home now `playbook/method.md` §4 "Width by distance").** Change the range only where it was out of line: 6"+ totals first due 4 to 9 mornings out start from item 6's rule; everything else stays by judgment. Item 5 favours following the day's own spread a week out,
+**Proposal to Aybars (one; drafted Dec 22 on his "Merge and draft the rule", home now `playbook/model-trust.md` "Ranges widen with distance").** Change the range only where it was out of line: 6"+ totals first due 4 to 9 mornings out start from item 6's rule; everything else stays by judgment. Item 5 favours following the day's own spread a week out,
 but no saved product gives the spread of a total between two mornings, so the draft uses set shares; they scored worse than the day's spread there and still much better than a flat 0.50 to 1.70. **It cuts against his Dec 18 complaint that the ranges are too wide,** so the brief never quotes those ranges without the likely band and the odds.

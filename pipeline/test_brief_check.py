@@ -269,6 +269,14 @@ def opening(text, rows=AM, afternoon=()):
     return c.out
 
 
+def test_opening_takes_the_likely_band():
+    rows = [("CLN", "15,4,32")]
+    say = '**Alta: 4–32", most likely 15", likely {}". Odds (est.): 12"+ 60%.**'
+    assert opening(say.format("7–22"), rows) == []
+    assert opening(say.format("7–25"), rows) == ['MISS: the opening says 7–25" for Alta, no row logged today has it']
+    assert len(opening('**Alta: 7–22" by Tuesday.**', rows)) == 1      # the band alone, not called likely
+
+
 def test_opening():
     assert opening(DRY) == [] and opening(DRY_PM, afternoon=[("CABTP", "4,2,7")]) == []
     assert opening(DRY.replace('about 7"', 'about 9"')) == ['MISS: the opening says 9" for Snowmass, no row logged today has it']

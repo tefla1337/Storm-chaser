@@ -51,7 +51,7 @@ PHI = NormalDist().cdf
 
 
 # Starting shares of the most likely, (low, high) at 9" and at 18" (the medians of the test's two sizes, 0.7" and 1.4" of water at
-# about 13:1), by days to the first report morning. playbook/method.md section 4, "Width by distance".
+# about 13:1), by days to the first report morning. playbook/model-trust.md, "Ranges widen with distance".
 START = {(4, 6): ((0.33, 2.2), (0.43, 1.7)), (7, 9): ((0.15, 2.6), (0.34, 2.0))}
 START_MIN = 6
 
