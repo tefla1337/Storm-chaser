@@ -10,6 +10,8 @@ process, advocate.
 
 ## Open
 
+- **[reliability] Nothing opens the web app before it is published (critic note, Claude, Dec 23 2026).** *Evidence:* a wording fix on PR 162 (338efec) left the page stuck on "Loading the forecast"; every test passed, and only a screenshot caught it before the merge. The hourly job would have published it.
+  *Proposal:* `app.yml` opens each tab in the runner's own Chrome after the build, and publishes only if the page draws with no script error. The last good page stays up otherwise. (Claude, Dec 23)
 - **[accuracy] The app's cloud line for flat light, days 3 to 7, is set too high (PR 162 review, Claude, Dec 23 2026).** *Evidence:* at 87.5% NBM cloud caught 14 of 245 flat hours at two stations, Nov 15 to Dec 21; a 50% line caught far more and scored 0.46 against 0.06, but it was picked on the same days (`research/light_check.py`).
   *Proposal:* fix the candidate lines (50, 62.5, 75%) and the score first, pick on Nov 15 to Dec 21, then test the pick once on Jan to Mar 2026, which nobody has looked at. Include the old snow clause. Then change `app_days.py`. (Claude, Dec 23)
 - **[accuracy] Flat light: tree and aspect tips, and a check on his own days (Aybars asked, Claude, Dec 23 2026).** *Evidence:* the app now reads flat light from HRRR's direct sun (`pipeline/app_light.py`), which passed its check (`research/light_check.py`). An hour it calls flat was flat 5 times in 6; an hour it gives sun was still flat about 1 time in 3, so "good light" is the weaker word.
