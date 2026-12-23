@@ -132,50 +132,60 @@ Same-day revisions (Dec 22 2026). Fixed before any such row could be graded; no 
     counted row, so that storm day still counts twice in our tallies.
 
 Standing forecast (Dec 23 2026; DECISIONS.md Dec 23: the app's words, numbers and calls are written about 10 am and 5:15 pm MT). Which of our snow
-numbers is graded once there are two updates a day. Off: STANDING_START is None, and nothing here changes a number until it is set. Written, and
-later shortened, before any real row was scored under it. It replaces the evening edition (PR 164), which was never turned on.
-  The rule: for each storm at a site, grade the one forecast that was standing at 7:00 pm MT the evening before the storm's first report morning.
-    - Standing: a row stands from the time it was logged until a later row for the site has a report morning in common with it. The later row replaces
-      all of it: a morning it leaves out has no forecast. No new row means the number was kept, so a missed update needs no rule: the older
-      forecast is graded and its age printed.
-    - Once: a site's rows are read in order of first morning, and one that shares a morning with a row already graded is not graded. So no morning
-      counts twice. Two windows that only touch are two forecasts.
-    - Later: a row logged after the cutoff is listed, never graded for that storm. It can stand for storms that start later.
-    - What stands is what he was last given, not the best row: one with half a range replaces the row before it, and is then listed, not counted.
+numbers is graded once there are two updates a day. Off: STANDING_START is None, and nothing here changes a number until it is set. Written, shortened and
+revised after review, all before any real row was scored under it. It replaces the evening edition (PR 164), which was never turned on.
+  The rule: take a site's report mornings in order. For each one no graded row covers yet, grade the newest row that starts on it and was logged by
+    7:00 pm MT the evening before. A graded row covers all its mornings.
+    - Kept: no new row means the number was kept, so a missed update needs no rule: the older forecast is graded and its age printed.
+    - Late: a row logged after 7:00 pm the evening before its own first morning is not graded and replaces nothing.
+    - Moved or resized: only a row that starts on the same morning replaces a number. A storm that moves needs a row for each morning it leaves (0" is
+      a forecast), or the old number is graded and a new row that shares a morning with it is not. A storm that grows after its first
+      cutoff needs its own row for the added mornings, or they get no grade: a total can't be split.
+    - Nothing drops silently: scores/standing_rows.csv has every row from the start on, graded or with the reason it isn't, and the scorecard lists
+      each report morning we gave a number for that got no grade.
+    - It is the newest number, not the best row: one with half a range replaces the row before it, and is then listed, not counted.
     - A snow row's mornings are snow_from..snow_to. Water: the same rule and cutoff, on rows with all three water numbers. Single-morning rows
       (system-day): the same rule among themselves. Blind rows count as before.
     - Why 7:00 pm (Claude's choice, for Aybars to accept before the start is set): the 5:15 pm update logs after 5:30 and may run late. About 14 of the
       24 h behind a 5 am report are over by then.
   Logging: `writer` is <model>/<run>@HH:MM, run = am, pm or chat, HH:MM the MT clock from `date`, taken once just before the update's commit. No time is
-    read as 23:59 of the issue day, never earlier than it was; file order breaks ties. The scorer can't check a typed time.
+    read as 23:59 of the issue day, never earlier than it was; file order breaks ties.
     - The day's first update logs every number it shows, changed or not: the app shows only the newest issue day's numbers for storms ahead.
-      Later that day only what moved. A storm dropped or moved needs a row for its old mornings (0" is a forecast), or the old number is graded.
+      Later that day only what moved.
+    - A typed time is checked, not trusted: the first update saved in live/updates/ within the hour after it (named by code) must show that number. If
+      it doesn't, the graded row is flagged on the scorecard, and stays graded.
     - In live/forecasts.csv an am or pm row dated before the start, or any 5am row (that check gives no snow numbers), is a slip: listed, not scored.
-  Did the second update help? The number standing at 11:30 am that same day, against the graded one, on storms where both exist for the same mornings.
-    Under STANDING_PAIRS (20) pairs: counts only; from it a description, never a finding. Pairs with one unchanged number are counted apart.
-  Longer leads: the rule above is always lead 1. The slices' "lead 2-3" and "lead 4-7" are what stood at 7:00 pm three and five evenings before a row's
+  Did the second update help? The first update's number against the graded one, only where the two updates ran on time the day before: am by 11:30 am, pm by
+    7:00 pm. An update ran when it logged a row or, having moved nothing, saved words of that day (am 7 am to 5 pm, pm from 5 pm). Storms where one
+    was late or missing are counted apart, and so are those with no fair pair: new, given other mornings, or changed by a chat.
+    Under STANDING_PAIRS (20) pairs: counts only; from it a description, never a finding.
+  Longer leads: the rule above is always lead 1. The slices' "lead 2-3" and "lead 4-7" are the same rule at 7:00 pm three and five evenings before a row's
     first morning (the COMMIT and WATCH stages). Each has its own storms, is never added to another line, and keeps a storm that was later dropped.
   NBM beside it: the newest run the system had fetched by the cutoff, at most NBM_MAX_AGE_H (12) old, frozen from an hour after it. Not the run our row was
     made from: leaving a number alone was a choice made with newer runs up. If this leans, it leans against us. issue_record.py still runs once a
-    day, with the first update, for a water row's stations, expert and model rows, and the record of the runs used.
-  Start: STANDING_START = the MT day of the first graded 7 pm cutoff, set on Aybars's yes on Jan 3 2027. Rows issued before it keep the scan and afternoon labels,
-    the old rules and their own tables, never added to these. They have no clock, and most of their outcomes were known when this was written.
+    day, with the first update, for a water row's stations, expert and model rows, "Moved away from NBM", and the record of the runs used.
+  Start: STANDING_START = the MT day of the first graded 7 pm cutoff, to be Jan 4 2027, set on Aybars's yes on Jan 3. Not Jan 3: that day's rows still end
+    /scan and /afternoon with no time, so they read as after its cutoff. Rows issued before the start keep the old rules and their own tables, never added to
+    these. They have no clock, and most of their outcomes were known when this was written.
     One still standing at a graded cutoff is graded here too. A storm whose first morning is after the start day has no final call in the old tables.
   First reading: taken on these slices, counted from the start; its questions, their order, 30 rows and 30 storms, and the Apr 30 2027 fallback stay. One row
     a storm and site is few, so it will likely be read on Apr 30, as a description.
   Elsewhere: band_score.py grades the likely band and 6"+ odds on the same rows, as their own pool. Expert and model rows still pair with our FIRST row
-    of the same issue day, site and mornings; their tables are split at the start too.
+    of the same issue day, site and mornings; their tables are split at the start too. The same-day pairing (RRFS, HRRR, Blend, ours) counts our
+    rows from the start on only.
   Decision log: not changed by this. The graded call is the last one before the region's cutoff (5:00 am in Colorado), whoever made it. A /5am row is
     never graded, whatever its clock says; the call's line shows what that check did (kept, switched, cancelled, or a changed word), so it logs a `call`
     row every time it runs. Whether that cutoff should be 7:00 pm too is open for Aybars.
   Missed update: check_freshness.py and the page's note read the date in live/overview.md's "## Overall" heading. The 10 am one is due by 1 pm MT, the
-    5:15 pm one ("(date, afternoon)") by 8 pm.
+    5:15 pm one ("(date, afternoon)") by 8 pm. The scorecard lists each one missed, or later than 11:30 am or 7:00 pm.
 
 Moved away from NBM (Aybars, Dec 22 2026: DECISIONS.md; fixed before any real row was split by it). Does moving our most
 likely off the NBM's land closer to the report? Snow only.
   Rows: the snow table's "Us vs NBM" pairs on "every row", nothing else: counted system rows (own range and mornings, every
     morning a verified report, a call's first same-day row; never blind, expert, model or shadow rows) with a frozen NBM
     snow value. Every issue date, so not the Slices' population.
+    After the standing forecast starts, still these rows by issue date, not the graded ones, and the NBM of that day's issue record, not the 7 pm one.
+    From then on only rows of the day's first am or pm update count: the record was made for that one.
   Moved: |snow_ml - NBM| is 1" or more AND 20% or more of the NBM's value; else stayed. The two numbers are compared
     as stored (ours as logged, the NBM's to 0.1") and the difference is not rounded: 0.95" is not 1". With an NBM of 0
     the 20% part always holds, so 1" alone decides. Up = ours above the NBM's.
