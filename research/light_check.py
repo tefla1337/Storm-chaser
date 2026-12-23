@@ -2,7 +2,7 @@
 """Does HRRR's direct sun find flat light better than cloud cover does?   python3 research/light_check.py CACHE_DIR
 
 RULES (fixed Dec 23 2026, before any result was read)
-Truth: the hourly mean sunshine measured by NOAA's Climate Reference Network at Boulder 14 W (Niwot Ridge, 9,900 ft, 25 km from Winter Park)
+Truth: the hourly mean sunshine measured by NOAA's Climate Reference Network at Boulder 14 W (Niwot Ridge, 9,828 ft, 25 km from Winter Park)
   and Moose 1 NNE (beside Jackson Hole, 6,470 ft). It measures all light on flat ground, not the beam, so the beam is worked out with Erbs
   and others (1982), the usual split by how much of the light above the air gets through. An hour is flat when that beam is under
   120 W/m2 (app_light.py). Hours ending 10 am to 3 pm MST, with the station's quality flag good.
@@ -107,7 +107,7 @@ def report(got, truth, lines, shaded):
             for place in ("both", *STATIONS):
                 s, a, n, c, m = skill([(x[3][r], x[2]) for x in rows if place in ("both", x[0])])
                 print(f"  {r:7}{place:17} skill {s:.2f}   flat hours caught {a} of {n}, clear hours called flat {c} of {m}")
-        days = {}
+        days = {}                               # added after the first reading, like the shade hour
         for name, d, was, v in rows:
             days.setdefault((name, d), []).append((v["beam"], was))
         days = [(sum(a for a, _ in x) > len(x) / 2, sum(b for _, b in x) > len(x) / 2) for x in days.values()]
@@ -117,10 +117,13 @@ def report(got, truth, lines, shaded):
 if __name__ == "__main__":
     main(sys.argv[1])
 
-# RESULT (Dec 23 2026). HRRR's direct sun passed on both days and is what the app uses.
+# RESULT (Dec 23 2026). By the rule above, HRRR's direct sun passed on both days and is what the app uses.
 #   Day one, both stations: beam 0.44, NBM cloud 0.06, HRRR cloud 0.37. Day two: beam 0.38, HRRR cloud 0.28. The beam was ahead at each station too.
-#   Whole days (more than half the hours flat): caught 25 of 33 the evening before, and called 3 of 41 clear days flat; a day further out 22 of 33 and 4 of 41.
-#   Found after the first reading: Boulder never sees the sun in the hour ending 3 pm, on any day, so that hour's "flat" is shade. Left out, the beam is at 0.52
-#   and the order is the same. Weakest at Boulder: 22 of 55 flat hours caught, so a good reading there is no promise.
-#   NBM cloud seldom reaches 87.5%, so most of its misses are the page's old line being set too high, not a bad cloud forecast.
-#   Not tested: the seven-hour day words themselves, the resorts, snowy hours apart, any other winter.
+# READ AFTER THE FIRST RESULT, so description and not part of the test:
+#   This does not show that the beam beats cloud cover. NBM cloud seldom reaches 87.5%, and with a 50% line (picked after seeing the data, by the PR 162 reviewer)
+#   it scores 0.46 by the hour, no different from the beam. The page's old rule also called flat at 62.5% with snow, which was not scored.
+#   Whole days (more than half the hours flat; 74 station-days): beam caught 25 of 33 and called 3 of 41 others flat; NBM at 50%, 27 of 33 and 8 of 41.
+#   By station the beam caught 20 of 23 at Moose, 5 of 10 at Boulder. A day further out, 22 of 33 and 4 of 41.
+#   An hour the beam calls flat was flat 141 times in 167. An hour it gives sun was still flat 104 times in 277 (73 in 246 without the shade hour below).
+#   Boulder never sees the sun in the hour ending 3 pm, on any day, so that hour's "flat" is shade. Left out, the beam is at 0.52 and the order is the same.
+#   Not tested: good against soft, the page's day words, the resorts, snowy hours apart, any other winter, Erbs over snow-covered ground.

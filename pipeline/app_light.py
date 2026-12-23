@@ -81,6 +81,14 @@ def read(run, f, points, fields=FIELDS, url=HRRR):
     return out
 
 
+def tried(run, f, points):
+    try:
+        return read(run, f, points)
+    except Exception as e:  # noqa: BLE001
+        print(f"HRRR {am.iso(run)} f{f:02d}: {type(e).__name__}: {e}", file=sys.stderr)
+        return None
+
+
 CELLS = {}
 
 
@@ -109,28 +117,32 @@ def newest(now):
 
 
 def light(out, now, points=am.SITES):
-    """{"run", "days": {site: {day: {"kind", "says", "hours": [word per hour]}}}}, from DIR/light.json when it already holds the newest run.
-    Today keeps the reading of the run that last covered it whole."""
+    """{"run", "days": {site: {day: {"kind", "says", "hours": [word per hour], "run"}}}}, from DIR/light.json when it already holds all of the newest run.
+    A day the newest run doesn't cover, or came back with a gap in, keeps the reading it had; a run with a gap ("gaps") is read again next time."""
     path = pathlib.Path(out) / "light.json"
     try:
         had = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         had = {}
-    run = newest(now)
-    if had.get("run") == am.iso(run):
+    first = now.astimezone(MT).date().isoformat()
+    kept = {c: {d: x for d, x in ((had.get("days") or {}).get(c) or {}).items() if d >= first} for c in points}
+    try:
+        run = newest(now)
+    except Exception:  # noqa: BLE001
+        if not any(kept.values()):
+            raise
+        return had | {"days": kept}          # NOAA didn't answer: the page names the run it shows
+    if had.get("run") == am.iso(run) and not had.get("gaps"):
         return had
     days = [(d, ts) for d, ts in wanted(now) if ts[0] > run and ts[-1] <= run + dt.timedelta(hours=REACH)]
     steps = sorted({t for _, ts in days for t in ts})
     with cf.ThreadPoolExecutor(4) as pool:
-        got = dict(zip(steps, pool.map(lambda t: read(run, int((t - run).total_seconds() // 3600), points), steps)))
-    new = {"run": am.iso(run), "days": {}}
-    today = now.astimezone(MT).date().isoformat()
+        got = dict(zip(steps, pool.map(lambda t: tried(run, int((t - run).total_seconds() // 3600), points), steps)))
+    new = {"run": am.iso(run), "gaps": sum(x is None for x in got.values()), "days": kept}
     for c, p in points.items():
-        mine = {d: x for d, x in ((had.get("days") or {}).get(c) or {}).items() if d == today}
         for d, ts in days:
             words = [got[t] and hour(got[t]["beam"][c], got[t]["sky"][c], sun(t, p["lat"], p["lon"])) for t in ts]
             if kind := day(words):
-                mine[d.isoformat()] = {"kind": kind[0], "says": kind[1], "hours": words}
-        new["days"][c] = mine
+                kept[c][d.isoformat()] = {"kind": kind[0], "says": kind[1], "hours": words, "run": new["run"]}
     path.write_text(json.dumps(new, separators=(",", ":")), encoding="utf-8")
     return new

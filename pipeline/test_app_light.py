@@ -36,13 +36,15 @@ def test_the_hours_are_mountain_clock_hours_in_both_seasons():
     assert utc(2026, 12, 23, 13) == [16, 17, 18, 19, 20, 21, 22] and utc(2027, 4, 1, 13) == [15, 16, 17, 18, 19, 20, 21]
 
 
-def reading(run, had=None, gone=()):
+def reading(run, had=None, gone=(), broken=()):
     """light() with HRRR made up: no beam on Dec 24 at Copper, sun everywhere else. (the result, hours read)"""
     asked, was = [], (al.newest, al.read)
 
     def read(r, f, points):
         t = r + dt.timedelta(hours=f)
         asked.append(t)
+        if t in broken:
+            raise OSError("cut off")
         return None if t in gone else {"beam": {c: 0 if c == "CO070" and t.day == 24 else 900 for c in points}, "sky": {c: 50 for c in points}}
     out = pathlib.Path(tempfile.mkdtemp())
     if had:
@@ -59,7 +61,7 @@ def reading(run, had=None, gone=()):
 def test_only_whole_days_the_run_covers_and_no_second_read():
     got, asked = reading(dt.datetime(2026, 12, 23, 6, tzinfo=UTC))
     assert len(asked) == 14 and set(got["days"]["CO070"]) == {"2026-12-23", "2026-12-24"}
-    assert got["days"]["CO070"]["2026-12-24"] == {"kind": "flat", "says": "flat light all day", "hours": [F] * 7} and got["days"]["CLN"]["2026-12-24"]["kind"] == "good"
+    assert got["days"]["CO070"]["2026-12-24"] == {"kind": "flat", "says": "flat light all day", "hours": [F] * 7, "run": "2026-12-23T06:00Z"} and got["days"]["CLN"]["2026-12-24"]["kind"] == "good"
     assert reading(dt.datetime(2026, 12, 23, 6, tzinfo=UTC), got)[1] == []
 
 
@@ -70,6 +72,36 @@ def test_a_later_run_keeps_todays_reading_and_drops_old_days():
     assert got["days"]["CO070"]["2026-12-23"] == today and got["days"]["CO070"]["2026-12-24"]["kind"] == "flat" and "2026-12-22" not in got["days"]["CO070"]
     got, _ = reading(dt.datetime(2026, 12, 23, 6, tzinfo=UTC), gone=[dt.datetime(2026, 12, 24, 18, tzinfo=UTC)])
     assert set(got["days"]["CLN"]) == {"2026-12-23"}         # one hour missing: no reading, never a guess
+
+
+def test_a_gap_keeps_the_older_reading_and_is_read_again():
+    old, _ = reading(dt.datetime(2026, 12, 23, 6, tzinfo=UTC))
+    noon, hole = dt.datetime(2026, 12, 23, 12, tzinfo=UTC), [dt.datetime(2026, 12, 24, 18, tzinfo=UTC)]
+    for how in ({"gone": hole}, {"broken": hole}):
+        got, _ = reading(noon, old, **how)
+        x = got["days"]["CLN"]
+        assert got["gaps"] == 1 and x["2026-12-24"]["run"] == "2026-12-23T06:00Z" and x["2026-12-23"]["run"] == "2026-12-23T12:00Z"
+        again, asked = reading(noon, got)
+        assert asked and again["gaps"] == 0 and again["days"]["CLN"]["2026-12-24"]["run"] == "2026-12-23T12:00Z"
+
+
+def test_noaa_not_answering_keeps_what_is_held():
+    out, was = pathlib.Path(tempfile.mkdtemp()), al.newest
+    x = {"kind": "good", "says": "x", "hours": [G] * 7, "run": "2026-12-23T00:00Z"}
+    (out / "light.json").write_text(json.dumps({"run": "2026-12-23T00:00Z", "days": {"CLN": {"2026-12-22": x, "2026-12-23": x}}}))
+
+    def down(now):
+        raise OSError("no answer")
+    al.newest = down
+    try:
+        assert al.light(out, NOW)["days"]["CLN"] == {"2026-12-23": x}
+        try:
+            al.light(out, NOW + dt.timedelta(1))
+            raise AssertionError("an old reading was passed off as a new one")
+        except OSError:
+            pass
+    finally:
+        al.newest = was
 
 
 def test_the_reading_decides_over_the_cloud():

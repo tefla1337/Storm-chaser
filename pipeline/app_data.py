@@ -526,7 +526,7 @@ def build(main, git, now, maps, online=True):
     snow, data["avalanche"], data["alerts"], light = got.values()          # None: not read, which the page says; never "no danger" or "no alerts"
     for c, x in m.items():
         x["days"] = days.weather(x.get("steps") or [], nxt, light and light["days"].get(c))
-    data["runs"]["light"] = light and light["run"]
+    data["runs"]["light"] = light and min((x[nxt.isoformat()].get("run", light["run"]) for x in light["days"].values() if nxt.isoformat() in x), default=None)
     if snow:
         data["next"]["snow"], data["next"]["runs"] = snow
     data["routes"] = {k: {"name": v["name"], "status": v["status"], "places": list(v["points"])} for k, v in days.ROUTES.items()}

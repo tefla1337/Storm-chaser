@@ -494,13 +494,13 @@
         ? `Snow ranges run from the lower to the higher of two short-range models (${runs}). New since lifts closed runs from 4 pm ${wd(plus(d, -1))} to first chair, about 9 am ${wd(d)}; the 24-hour number stops at the morning report, about 5 am. Lifts run 9 am to 4 pm. TR is a trace, under a quarter inch. Only NBM gives the 24-hour number, from another part of that model, so the two can differ a little.`
         : "The short-range models aren't in right now, so there is no split of the snow by time of day."
     }</p>
-    ${list.some((c) => (D.sites[c].days || []).find((x) => x.d === d)?.light) ? `<p class="small suns-key"><span class="suns"><i class="good"></i></span> good light <span class="suns"><i class="soft"></i></span> some shadow <span class="suns"><i class="flat"></i></span> flat: one dot an hour, 9 am to 3 pm. This is direct sun in the HRRR model (${mt(D.runs.light)} run), so it can tell thin cloud from thick. At two mountain weather stations, Nov 15 to Dec 21, it caught 25 of 33 mostly flat days the evening before and called 3 of 41 others flat.</p>` : ""}
+    ${list.some((c) => (D.sites[c].days || []).find((x) => x.d === d)?.light) ? `<p class="small suns-key"><span class="suns"><i class="good"></i></span> good light <span class="suns"><i class="soft"></i></span> some shadow <span class="suns"><i class="flat"></i></span> flat: one dot an hour, 9 am to 3 pm. This is direct sun in the HRRR model (${mt(D.runs.light)} run). Trust an empty dot more than a sunny one: at two mountain weather stations, Nov 15 to Dec 21, hours it called flat were flat about 5 times in 6, but hours it gave sun were still flat about 1 time in 3.</p>` : ""}
     <div class="two ways"><div><h3>Avalanche danger, backcountry</h3>${danger(d, list)}</div><div><h3>Getting there</h3>${roads()}</div></div></section>`;
   }
   /* Seven small suns, 9 am to 3 pm: full for good light, half for some shadow, empty for flat (app_light.py). */
   const lightHours = (h) =>
     h
-      ? `<span class="suns" role="img" aria-label="${h.map((x, i) => `${((i + 8) % 12) + 1} ${i < 3 ? "am" : "pm"} ${x}`).join(", ")}">${h.map((x, i) => `<i class="${x}" data-tip="${esc(`<b>${((i + 8) % 12) + 1} ${i < 3 ? "am" : "pm"}</b>${{ good: "Good light: clear shadows", soft: "Some shadow", flat: "Flat: no direct sun" }[x]}`)}"></i>`).join("")}</span>`
+      ? `<span class="suns" role="img" aria-label="${h.map((x, i) => `${((i + 8) % 12) + 1} ${i < 3 ? "am" : "pm"} ${x}`).join(", ")}">${h.map((x, i) => `<i class="${x}" data-tip="${esc(`<b>${((i + 8) % 12) + 1} ${i < 3 ? "am" : "pm"}</b>${{ good: "Good light expected", soft: "Some shadow expected", flat: "Flat: little or no direct sun expected" }[x]}`)}"></i>`).join("")}</span>`
       : "";
   /* One line per danger level, the resorts it covers together. The rating for the day shown when it is out, else today's, and the line says so. */
   function danger(d, list) {
@@ -577,7 +577,7 @@
       )
       .join("")}</div></div>`;
   }
-  const weekNote = `<p class="small">From the National Weather Service forecast for each mountain. Nice: some sun, gusts under 30 mph, feels 5° or warmer. Rough: gusts of 45 or more, feels −18° or colder, rain, or flat light with wind or cold. Light comes from the direct sun in the HRRR model for the first day or two; after that, "flat light likely" is our reading of the cloud and snow forecast. New snow doesn't count toward the word; 1" or more on the morning report (NBM) is written under it. Past the third day, treat it as a first look.</p>`;
+  const weekNote = `<p class="small">From the National Weather Service forecast for each mountain. Nice: some sun, gusts under 30 mph, feels 5° or warmer. Rough: gusts of 45 or more, feels −18° or colder, rain, or flat light with wind or cold. ${D.runs.light ? "Light comes from the direct sun in the HRRR model for the first day or two; after that, " : ""}"${D.runs.light ? "f" : "F"}lat light likely" is our reading of the cloud and snow forecast. New snow doesn't count toward the word; 1" or more on the morning report (NBM) is written under it. Past the third day, treat it as a first look.</p>`;
   function today() {
     const b = D.brief,
       /* The headline is the lead's own bold opening. Under it the overview, then what the afternoon look added. */
