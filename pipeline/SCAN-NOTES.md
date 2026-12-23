@@ -199,6 +199,30 @@ The GitHub link: Aybars, Dec 14.
 - One `nws` row a day: the first row of the day is the one graded (PR 107).
 - The afternoon picture shows the day's newest calls and what moved since the morning.
 
+## Evening edition
+For `pipeline/SCAN-EVENING.md`, a draft written Dec 23 2026. Nothing in it is in force, so no method bump.
+- **Why:** the web app, written up once each evening, is to replace the brief as "my primary touch point", with a short 5 am check on days a GO or WATCH covers
+  (Aybars, Dec 22). The morning brief stays until a trial week is done and he switches, about Jan 3. Quiet days are not shorter (Dec 17).
+- **12z Utah charts** (`plumes` `publish-times.csv`, `ens` rows, Dec 9 to 22): ten runs logged. Seven posted 4:02 to 4:38 pm MT, three at 9:02 to 9:12 pm. Dec 10, 13, 19 and
+  21 have no 12z row at all (never posted, or missed by our job: not checked). So they were there at 5:17 on 7 of 14 evenings. On three of the last five on-time evenings our job
+  fetched them at 5:11, and the family reading follows at about 5:22 to 5:24: hence `fam_total.py` after the fetch, not before.
+- **When morning reports are out** (`live/reported.csv` report times, eight mornings, Dec 15 to 22, as read about 10 am, so a re-issued report shows a later time than its first). By 5:15:
+  Copper 8 of 8, Snowbird 5, Steamboat 4, Winter Park 3, A-Basin 2. By 5:45: Winter Park 5, A-Basin 6. Alta always showed 9 am or later, Snowmass never before 7:05. "5:00" on
+  the Jackson and Steamboat stakes is the end of their 24 h, not when the page came up.
+- **Run times** (scheduled-task records, Dec 22): morning scan 10:11 to 10:23, afternoon look 17:20 to 17:27. Tasks start about 3 to 4 minutes after the set minute.
+- **What an evening row would do to today's scores** (made-up rows through the code, Dec 23): `final_calls()` takes the later line, so it would replace the morning's final call for a storm;
+  `system_day_calls()` (single-day water) and `dlog_finals()` (`decisions.csv`, the last call before 5:00) do the same. Rows with the same key count once, the first; `pair_rows()` pairs
+  experts with the first. `system-day` rows also keep the first. `timing.csv` is not scored, but its newest row is the one drawn. `experts.csv` is not scored, only shown in the app. A row at
+  5:07 is past Colorado's 5:00 cutoff: shown, ungraded. Hence the separate `live/evening/` files.
+- **Why `live/evening/` and not `live/briefs/<date>-evening.md`:** neither is picked up by the app (`????-??-??.md`), `brief_check.py` or `rules_check.py` (exact names), but the
+  picture's file names come from the date alone, so in `live/briefs/` they would overwrite the morning's; and `archive_storms.py` reads any `*.inputs.json` there by its first ten characters.
+- **NWS rows in the evening:** `nws_rows.py` needs every 6 h step of the window. For the next morning's report it fell back to Boulder's 4:45 am grid on Dec 22 and refused Alta. Windows from the day
+  after on used the 5 pm grids.
+- **Dry run, Dec 22 evening and 5 am:** what it changed. (1) Monday's GO named Winter Park and Snowmass, and the Tuesday switch went to Copper, which a check of only the named resorts would never
+  have read: the check now reads three I-70 resorts. (2) Riverton's 3:30 pm product carried a section from Monday 1:20 am: quote each part's own time. (3) HRRR had 2.7" and NBM 0.6" at
+  Winter Park after the lifts close, and most of NBM's 24 h was already down. (4) `brief_check.py` looks for amounts and the after-close line in the region sections, so they stay there. (5) The scripts all ran unchanged from a
+  scratch copy.
+
 ## Expert log
 - So experts can be scored (Aybars, Dec 17 2026).
 - Why `url` comes from IEM: its time follows the local issue line and can differ from the path's.
