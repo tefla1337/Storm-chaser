@@ -123,6 +123,12 @@ check([rw.read_side(*v) for v in ((.5, (.2, .4), True), (.3, (.2, .4), True), (.
 check([rw.read_utah(9, 0), rw.read_utah(20, 12), rw.read_utah(20, 13), rw.read_utah(20, 20), rw.read_utah(20, 19)]
       == ["Too few", "Too narrow", "Not settled", "Too wide", "Not settled"], "this winter's words, exact chances")
 
+# --- our logged rows, by the test's own clock ---
+f = pathlib.Path(tempfile.mkdtemp()) / "f.csv"
+f.write_text("# note\nissued,source,snow_ml,snow_lo,snow_hi,snow_from\n" + "".join(f"2027-01-01,system,10,5,{h},2027-01-{d:02d}\n" for h, d in ((11, 2), (12, 3), (13, 4), (14, 5), (17, 7), (18, 8))))
+got = rw.briefs(f)
+check({k: [round(x[1], 1) for x in v] for k, v in got.items()} == {"1-2": [1.2, 1.3], "3-5": [1.4, 1.7], "6-8": [1.8]}, "a gauge window's first report morning is a day after its first day; tomorrow's is untested")
+
 # --- this winter's rows ---
 tmp = pathlib.Path(tempfile.mkdtemp())
 (tmp / "utah/alta").mkdir(parents=True)

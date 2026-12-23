@@ -45,7 +45,9 @@ name the triggers; the rule cards set the middle unless several close lookalikes
 **Snow amounts in the brief: range, likely band, odds (Aybars, Dec 20 2026).** Every site amount the brief
 gives has three parts, all from the same call:
 - **Range** (low–high, about the 10th–90th percentile: 1 in 10 below, 1 in 10 above) and **most likely**, the
-  middle guess (the report should land above it about half the time). Set these as now.
+  middle guess (the report should land above it about half the time). Set by judgment, except that a 6"+
+  total first due 4 to 9 report mornings out starts its range by the card "Ranges widen with distance"
+  (`model-trust.md`).
 - **Likely band**: an even chance the report lands inside it (about the 25th–75th). Derive it, don't judge it:
   low = most likely × (low ÷ most likely)^0.53, high = most likely × (high ÷ most likely)^0.53, rounded to
   whole inches (a lognormal shape through the three numbers; 11–30", most likely 18" → likely 14–24").

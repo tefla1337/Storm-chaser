@@ -5,6 +5,7 @@ proposals in `IMPROVE.md`, what's built in `pipeline/README.md`, history in the 
 item when it's done (CLAUDE.md, "One home per fact").
 
 ## Next working session (raise first)
+- [ ] **Build the Alta big-day warning** (Aybars, card, Dec 22): `research/backtest.md`, "Do the ensembles warn of big days?", proposal. Computed daily as §17 tested it, one line in the brief at Alta 1 to 2 days out, logged everywhere, scored; ask him before it goes live.
 - [ ] **Correct the big-day under-call** (Aybars, Dec 21: a priority, "let's not bury that one too far"; placed first
       here by Claude on that basis; `IMPROVE.md`, "[accuracy] The three biggest days so far were all called at about half
       of what fell"). Design written: `research/PLAN.md` §9 (condition on the forecast, not on what fell; a counts-only
@@ -106,6 +107,7 @@ item when it's done (CLAUDE.md, "One home per fact").
       claims", "This season so far" (`climo` branch, rows dated Dec 21 and 22). An illustration: no result changes.
 - [ ] **Wed Dec 23, or the first brief after it with a Jackson or other split:** check that the brief ran `fam_total.py` on the total it logged,
       showed both families and started at the printed middle (method m7, PR 150). Look at the wording and rows only, no grades.
+- [ ] **First brief with a 6"+ total first due 4 to 9 mornings out:** check that its range started at `band_score.py --range` and stands with its likely band and odds (method m9, PR 154). Wording and rows only, no grades.
 - [ ] **Mon Dec 28:** verify `live/jackson-2026-12-25` (Fri–Sun mornings; fallback Tue Dec 29).
 - [ ] **Mon Mar 15 2027 (first weekday of daylight time):** check the Aspen pages' clock in `obs` `aspen/log.csv`: "Last
       refreshed" was `last_modified` (UTC) minus 7 h in every fetch through Dec 21; minus 6 h means the page moved to MDT. Record it in
