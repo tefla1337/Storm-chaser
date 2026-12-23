@@ -510,9 +510,11 @@ def evening_cmd(push=False, now=None, root=pathlib.Path(__file__).resolve().pare
         sf.EVENING_START = None   # off, if main's line can't be found
         for src, names in ((scorer, vars(sf)), (me, globals())):
             exec("\n".join(re.findall(r"^EVENING_[A-Z_]+(?:, EVENING_[A-Z_]+)* = .*", src, re.M)), names)
+        ok, line = evening_gate(text, now, sf.evening_problem(root, now.astimezone(ZoneInfo("America/Denver")).date().isoformat()) if push else False)
     except (OSError, subprocess.SubprocessError):
-        text = None
-    ok, line = evening_gate(text, now, sf.evening_problem(root, now.astimezone(ZoneInfo("America/Denver")).date().isoformat()) if push else False)
+        ok, line = evening_gate(None, now)
+    except Exception as e:   # a run acts on STOP, not on a traceback
+        ok, line = False, f"STOP: main's EVENING_ lines can't be used ({type(e).__name__}: {e})."
     print(line)
     return 0 if ok else 1
 

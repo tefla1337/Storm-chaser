@@ -146,7 +146,8 @@ row existed. Off: EVENING_START is None and nothing below changes a number until
       evening's. So is a row whose first report morning is the issue day or earlier: that report is already out. A blind row
       counts as before.
     - Two rows of one evening with the same key: the first counts, the later is a same-day revision. Unlike the morning
-      edition's, it is never a storm's final call either: of one evening's rows for the whole storm only the first can be.
+      edition's, it is never a storm's final call either: of one evening's rows for the whole storm only the first can be, even
+      if that one has no snow range (or, for water, no usable number); then the storm keeps the call from before that evening.
       Limit: the scorer can't tell two write-ups on one evening apart. check_freshness.py's gate is what stops the second;
       if one lands anyway, a window or site only it called is counted as if the first had called it.
     - A window an evening repeats the next day is a new row at a shorter lead and counts again, as every morning's did. The
@@ -182,9 +183,11 @@ row existed. Off: EVENING_START is None and nothing below changes a number until
     are listed, not counted. From 21:00 to midnight a run may write the words and a `call` row at its real time, no forecast
     row. After midnight nothing: a missed evening is never backfilled, under any date.
   Missed evenings are counted and listed with the reason. They are not a random sample (an outage can come with the storm).
-  Trial week: /evening-trial rows are in no count, table, file, page or picture, before or after the switch, and a trial
-    decisions.csv row is refused. The scorecard prints only how many were logged and how many can be read. A week is one or two
-    storms: it can show that the runs come out whole, nothing about skill, so no score of it is made.
+  Trial week: a trial run keeps its rows, brief and record out of the live files (live/evening/) and writes no
+    live/briefs/<date>.inputs.json: the morning's rows are held against that record, so issue_record.py won't replace a committed
+    one. An /evening-trial row that lands in live/forecasts.csv anyway is a slip, before or after the switch: listed, not counted. A
+    trial row in live/decisions.csv is refused. A week is one or two storms: it can show that the runs come out whole, nothing
+    about skill, so no score of it is made.
   Decision log: not split; each call prints its edition, by issue day. The graded call is still the last one before the region's
     cutoff, now normally the evening's; before the switch the 17:17 look could already change it, and either way it is the call
     standing overnight. /5am rows are never graded, decided by writer and not by clock: one stamped 04:55 slips under a 05:00
@@ -1005,14 +1008,13 @@ def evening_problem(main_dir, issued):
 
 
 def split_editions(rows, main_dir):
-    """(rows to score, trial rows, [(row, why it does not count)]): header, "Evening edition"."""
-    kept, trial, out = [], [], []
+    """(rows to score, [(row, why it does not count)]): header, "Evening edition"."""
+    kept, out = [], []
     for r in rows:
         run, why = run_of(r), None
         if run == TRIAL_RUN:
-            trial.append(r)
-            continue
-        if source_of(r) in ("system", DAY_SOURCE):
+            why = "a trial-week row"
+        elif source_of(r) in ("system", DAY_SOURCE):
             if run == FIVE_RUN:
                 why = "the 5 am check logs no forecast"
             elif not evening_era(r.get("issued")):
@@ -1027,7 +1029,7 @@ def split_editions(rows, main_dir):
             out.append((r, why))
         else:
             kept.append(r)
-    return kept, trial, out
+    return kept, out
 
 
 def unknown_source(r):
@@ -1534,6 +1536,11 @@ def score_snow(rows, main_dir, obs_dir, flow_dir, now, water_by_i, tag=""):
     new_entries, scored, waiting, unscorable, windows = [], [], [], [], []
     revs = same_day_revisions(rows)
     points = fcst_points(main_dir)
+    said, again = set(), set()   # an evening's later rows for mornings it had already named: never a final call (header)
+    for i, r in enumerate(rows):
+        if evening_era(r["issued"]) and not is_compare(r) and snow_window(r)[2] == "explicit":
+            k = (r["issued"], r["site"], source_of(r), *snow_window(r)[:2])
+            (again if k in said else said).add(i if k in said else k)
     seen_compare = set()   # expert and model keys already taken (the first row with a key is scored)
     for i, r in enumerate(rows):
         if is_shadow(r):   # its own block, against the headline (header, "Jackson Hole headline shadow")
@@ -1579,7 +1586,7 @@ def score_snow(rows, main_dir, obs_dir, flow_dir, now, water_by_i, tag=""):
             seen_compare.add(key)
         if how == "explicit" and lo_ is not None and hi_ is not None and lo_ <= hi_:   # the same test as "ranged"
             windows.append({"_i": i, "key": key, "site": r["site"], "source": r.get("source") or "system", "issued": r["issued"],
-                            "snow_from": first, "snow_to": last})
+                            "snow_from": first, "snow_to": last, "usable": i not in again})
         rec = issue_record(main_dir, r["issued"])
         mornings = (first.isoformat(), last.isoformat())
         nb = next((f for f in (frozen.get(key), frozen.get(key_of(r)))   # the second: frozen under the older key
@@ -2228,8 +2235,8 @@ def evening_nights(main_dir, now):
     return [(x, why) for x in days for why in [evening_problem(main_dir, x.isoformat())] if why], len(days)
 
 
-def evening_section(trial, left_out, main_dir, now):
-    """The evening edition's own block: nights without one, rows that don't count, the trial rows' two counts. [] while there is nothing."""
+def evening_section(left_out, main_dir, now):
+    """The evening edition's own block: nights without one, rows that don't count. [] while there is nothing."""
     out = []
     if switched(now):
         gone, n = evening_nights(main_dir, now)
@@ -2238,8 +2245,6 @@ def evening_section(trial, left_out, main_dir, now):
                 "the storm), so the counts above say nothing about them."]
         out += [f"- no graded write-up: {x} ({why})." for x, why in gone]
     out += [f"- not counted: {r['issued']} {r['site']} {r['start']}..{r['end']} ({r.get('writer') or 'no writer'}): {why}." for r, why in left_out]
-    if trial:
-        out.append(f"Trial week: {len(trial)} `evening-trial` rows logged, {sum(not unreadable(r) for r in trial)} can be read. They are in no other number here.")
     return ["", "### Evening edition (rule: `pipeline/score_forecasts.py` header, \"Evening edition\")"] + out + [""] if out else []
 
 
@@ -4445,7 +4450,7 @@ def main():
                 r = {k: "" if v is None else v for k, v in r.items()}   # a short row's missing fields read as blank
                 if any(str(v).strip() for v in r.values()):
                     rows.append(r)
-    rows, trial_rows, left_out = split_editions(rows, main_dir)   # header, "Evening edition"; nothing leaves while it is off
+    rows, left_out = split_editions(rows, main_dir)   # header, "Evening edition"; nothing leaves while it is off
     # Shadow rows leave here, before anything else reads the log (header, "Jackson Hole headline shadow").
     shadow_rows, rows = [r for r in rows if is_shadow(r)], [r for r in rows if not is_shadow(r)]
     # So do the single-morning calls (header, "Single-morning calls"): the same storm is in a system row.
@@ -4618,9 +4623,9 @@ def main():
             snow = snow[:-1] + day_section(day_rows, main_dir, obs_dir, flow_dir, now) + snow[-1:]
         except Exception as e:
             print(f"single-morning scoring failed: {e!r}")
-    if trial_rows or left_out or switched(now):
+    if left_out or switched(now):
         try:
-            snow = snow[:-1] + evening_section(trial_rows, left_out, main_dir, now) + snow[-1:]
+            snow = snow[:-1] + evening_section(left_out, main_dir, now) + snow[-1:]
         except Exception as e:
             print(f"evening edition section failed: {e!r}")
     out += snow[:1] + shifted_lines(rows) + range_lines(rows) + snow[1:]   # under the snow heading

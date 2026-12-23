@@ -238,10 +238,8 @@ def system_ranged(rows, sources=("system",)):
 
 
 def read_forecasts(main):
-    """The log's rows, trial-week evening rows left out (score_forecasts.py header, "Evening edition"): no page or grade uses them."""
-    import score_forecasts as sf
     with (pathlib.Path(main) / "live" / "forecasts.csv").open(encoding="utf-8") as fh:
-        return [r for r in csv.DictReader(line for line in fh if line.strip() and not line.startswith("#")) if not sf.is_trial(r)]
+        return list(csv.DictReader(line for line in fh if line.strip() and not line.startswith("#")))
 
 
 def issued_lines(rows, issued, primary):

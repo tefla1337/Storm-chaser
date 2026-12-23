@@ -21,6 +21,8 @@ sys.path.insert(0, str(HERE))
 import band_score as bs  # noqa: E402
 import brief_visual as bv  # noqa: E402
 import check_freshness as cf  # noqa: E402
+import formula_fit as ff  # noqa: E402
+import issue_record as ir  # noqa: E402
 import rules_check  # noqa: E402
 import score_forecasts as sf  # noqa: E402
 
@@ -124,8 +126,8 @@ with tempfile.TemporaryDirectory() as tmp:
           "trial rows and an evening row from before the switch change no other line and no other file")
     block = card[a:b]
     check("(opus-5.6/evening): an evening row from before the switch." in block, "the slip is named")
-    check("Trial week: 3 `evening-trial` rows logged, 2 can be read." in block and "|" not in block and not [f for f in mixed if "trial" in f],
-          "the trial's two counts, and no table, score or file of its own")
+    check(block.count("/evening-trial): a trial-week row.") == 3 and "Trial week:" not in block and "|" not in block and not [f for f in mixed if "trial" in f],
+          "a trial row that slips into the live log is listed, with no table, score or file of its own")
 
     # ---- on, from Dec 24
     on = score(t, "on", AM + TRIAL + PM, D(2026, 12, 24))
@@ -181,6 +183,17 @@ with tempfile.TemporaryDirectory() as tmp:
     check((n, w, err[0]) == ([1, 1], [1, 1], "4.0"), "an evening's later row for the same window is not the storm's final call: 10 against 6, not 7")
     n, w, err = finals("rev2", morning, one(10), one(7).replace("2026-12-24,STORM,2026-12-25,", "2026-12-24,STORM,2026-12-24,", 1))
     check((n, err[0]) == ([1, 1], "4.0"), "nor when only its water days differ")
+    # 3" with no snow range, or no readable amount, then 10" the same evening: the 10" is a revision of a call that has no score
+    bare = one(3).replace(",1.5,6,", ",,,", 1)
+    check(bare != one(3), "the first row has no range")
+    for name, first in (("norange", bare), ("badml", one(3).replace(",3,medium", ",3in,medium", 1)),
+                        ("days", bare.replace("2026-12-24,STORM,2026-12-25,", "2026-12-24,STORM,2026-12-24,", 1))):
+        n, w, err = finals(name, morning, first, one(10), line("2026-12-24", "2026-12-26", 4, "evening", site="CLN"))   # Alta's is the only one
+        check(n == [1, 1], f"{name}: an evening's second row is no final call when its first can't be one")
+    eve = [line("2026-12-24", "2026-12-26", 7, "evening"), line("2026-12-25", "2026-12-26", 3, "evening-late").replace(",1.5,6,", ",,,", 1),
+           line("2026-12-25", "2026-12-26", 10, "evening-late")]
+    n, w, err = finals("before", morning, *eve)
+    check((n, err[0]) == ([1, 1], "1.0"), "the storm keeps the call from the evening before: 7 against 6")
     span = [line("2026-12-22", "2026-12-24", 8, "scan", b="2026-12-26"), line("2026-12-25", "2026-12-26", 4, "evening")]
     n, w, err = finals("span", *span, line("2026-12-25", "2026-12-28", 4, "evening"))
     check((n, w, err) == ([1, 1], [1, 1], ["2.0", "10.0"]), "a storm across the switch: one final call, the morning's, and no mid-storm one for the evening")
@@ -188,12 +201,20 @@ with tempfile.TemporaryDirectory() as tmp:
     check((n, w) == ([1, 0], [1, 0]), "called whole on both sides: the evening's last call only")
 
     # ---- the other readers of the log
+    write(t / "copy/live/forecasts.csv", "\n".join([HEAD] + TRIAL[:1]) + "\n")
+    check([(c["site"], c["ml"]) for c in bv.calls(bs.read_forecasts(t / "copy"), "2026-12-22")] == [("STORM", 6)],
+          "the trial's own copy of the log draws its picture and prints its --issued lines from its rows")
     main = t / "on/main"
-    check(not [r for r in bs.read_forecasts(main) if sf.is_trial(r)], "no page, picture or --issued line sees a trial row")
     check([(c["site"], c["ml"]) for c in bv.calls(bs.read_forecasts(main), "2026-12-24")] == [("STORM", 11), ("CLN", 4)],
           "the brief's picture and check read the evening's rows as the day's own (no --afternoon)")
     sf.EVENING_START = D(2026, 12, 24)
     check((len(bs.load_live(main)), len(bs.load_live(main, True))) == (3, 4), "the band's live grade: one pool per edition")
+    write(t / "bare/live/forecasts.csv", "\n".join([HEAD, AM[0].replace(",4,16,", ",,,", 1), bare]) + "\n")
+    check(ff.live_label() == "live, morning edition only (source system)" and [x[0] for x in ff.live_unranged(t / "bare")] == [1],
+          "formula_fit's live pool says it is the morning edition's, and lists no evening row under it")
+    sf.EVENING_START = None
+    check(ff.live_label() == "live (source system)" and len(ff.live_unranged(t / "bare")) == 2, "and is named as before while the switch is unset")
+    sf.EVENING_START = D(2026, 12, 24)
     calls = sf.system_day_calls([{**r, "source": "system"} for r in bs.read_forecasts(main) if sf.evening_era(r["issued"])])
     check(("STORM", "2026-12-24", "night-before") not in calls, "the same-day pairing can be handed one edition")
 
@@ -293,8 +314,41 @@ with tempfile.TemporaryDirectory() as tmp:
     write(t / "hub/pipeline/score_forecasts.py", "# no switch line\n")
     git("-C", str(t / "hub"), "commit", "-qam", "gone")
     check(gate()[0] == 1 and "not switched on" in gate()[1], "no switch line on main: off, not the clone's own")
+    for bad in ('EVENING_START = date(2026, 12, 29)', 'EVENING_START = "2026-12-29"', "EVENING_START = dt.date(2026, 12,"):
+        write(t / "hub/pipeline/score_forecasts.py", bad + "\n")
+        git("-C", str(t / "hub"), "commit", "-qam", "bad")
+        code, said = gate()
+        check(code == 1 and said.startswith("STOP: main's EVENING_ lines can't be used (") and said.count("\n") == 1, f"a bad line on main is a STOP line, not a traceback: {bad}")
     (t / "hub").rename(t / "gone")
     check(gate()[0] == 1 and gate()[1].startswith("STOP: can't reach GitHub"), "no GitHub: STOP, though an older copy was fetched before")
     vars(cf).update(keep)
     sf.EVENING_START = None
+
+# ---- the issue record: one a day, never replaced once committed
+with tempfile.TemporaryDirectory() as tmp:
+    t = pathlib.Path(tmp)
+    git = lambda *a: subprocess.run(["git", "-C", tmp, "-c", "user.name=t", "-c", "user.email=t@t", *a], check=True, capture_output=True)   # noqa: E731
+    git("init", "-q", "-b", "main")
+    write(t / "pipeline/obs.json", OBS_JSON)
+    write(t / "live/forecasts.csv", HEAD + "\n")
+    rec, root = t / "live/briefs/2026-12-29.inputs.json", ir.ROOT
+
+    def record(*flags):
+        sys.argv = ["issue_record.py", "2026-12-29", *flags]
+        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+            try:
+                ir.main()
+            except SystemExit as e:
+                return str(e.code)
+    ir.ROOT = t
+    write(rec, "{}")
+    git("add", "pipeline", "live/forecasts.csv"), git("commit", "-qm", "a")
+    check(record() is None and "issued_utc" in rec.read_text(), "a run may redo its own record before it commits")
+    write(rec, "{}")
+    git("add", "."), git("commit", "-qm", "Brief")
+    write(rec, "{ }")   # changed on disk since: still the committed run's
+    check((record() or "").startswith("STOP: live/briefs/2026-12-29.inputs.json is already committed") and rec.read_text() == "{ }",
+          "a committed record is not replaced, by a trial run or any other")
+    check(record("--replace") is None and "issued_utc" in rec.read_text(), "--replace is the way to do it on purpose")
+    ir.ROOT = root
 print("all evening edition checks passed")
