@@ -590,11 +590,13 @@
         }),
       )
       .join("");
-    return `<section class="band panel hero"><div>${O.headline ? `<h1 class="long">${inline(O.headline)}</h1>` : "<h1>Across the West</h1>"}${oldWords()}<p class="sub">${cap(written())}; the maps and tables are newer. <a href="${esc(b.url)}">Read the full brief</a>.</p><div class="lead">${markdown(O.overall || b.picture)}</div><div class="calls">${R}</div></div>
+    return `<section class="band panel hero"><div><h1 class="long">${inline(O.headline || opening(O.overall || b.picture))}</h1>${oldWords()}<p class="sub">${cap(written())}; the maps and tables are newer. <a href="${esc(b.url)}">Read the full brief</a>.</p><div class="lead">${markdown(O.overall || b.picture)}</div><div class="calls">${R}</div></div>
     <div>${flowMap("flow-s", ["track", "total", "shape"])}</div></section>
   <section class="band"><h2>On the radar</h2>${radar(b)}</section>
   <section class="band panel"><h2>Which days have snow in the models</h2><p class="sub">Average share of members, across five ensembles, with 0.04" or more of water that day (1 mm). It is about timing. It does not say how much. Days here run midnight to midnight, so snow under Friday can land in Friday's or Saturday's morning report.</p>${wetGrid(["CLN", "JHRV", "CABTP", "SMASS", "STORM"].map((c) => [D.sites[c].name, siteWet(c)]))}</section>${questions()}`;
   }
+  /* On a day with no written title, the overview's own opening words: its first clause, so the title always says something about the weather. */
+  const opening = (text) => /^[^.:;!?]{20,140}(?=[.:;!?](\s|$))/.exec((text || "").replace(/\*\*/g, "").trim())?.[0] || "Across the West";
   /* What it is like out there: the next ski day resort by resort, then the week, then danger and roads. */
   function days() {
     const all = ["CABTP", "SCEC2", "CO070", "SMASS", "STORM", "CLN", "JHRV"],
