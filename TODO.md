@@ -26,8 +26,8 @@ item when it's done (CLAUDE.md, "One home per fact").
 - [ ] First scorecard read (`obs` branch `latest/scorecard.md`): are rows written every storm day, range hit rate.
 
 ## Dated
-- [ ] **Before `RESORT_FIRST_RUN` is moved (`pipeline/score_forecasts.py`):** write the reading rules for the fall resort runs
-      (Oct 1 to Dec 10, at Copper, A-Basin and Winter Park) against snow gauges in `research/PLAN.md`. No grades before then.
+- [ ] **Before Sun Jan 3 2027:** build and run the fall reading of RRFS and HRRR water at Copper, A-Basin and Winter Park (`research/PLAN.md` §18;
+      one PR, one run). No fall error is read before the script is reviewed. `RESORT_FIRST_RUN` stays where it is.
 - [ ] **Research month (to ~Jan 15), run from Claude Code** (`CLAUDE.md` "Where the work happens"): workstreams
       and gates in `research/PLAN.md`; the next jobs, in the order Aybars approved (each code or findings
       change is a PR, review level per `pipeline/REVIEW.md` "Which review a PR gets").
@@ -110,6 +110,9 @@ item when it's done (CLAUDE.md, "One home per fact").
 - [ ] **Wed Dec 23, or the first brief after it with a Jackson or other split:** check that the brief ran `fam_total.py` on the total it logged,
       showed both families and started at the printed middle (method m7, PR 150). Look at the wording and rows only, no grades.
 - [ ] **First brief with a 6"+ total first due 4 to 9 mornings out:** check that its range started at `band_score.py --range` and stands with its likely band and odds (method m9, PR 154). Wording and rows only, no grades.
+- [ ] **Sat Dec 26 2026, before the evening trial starts** (steps: `pipeline/SCAN-EVENING.md`, a draft; checklists: `pipeline/SCAN-NOTES.md` "Evening edition"). Ask Aybars, with the default if he doesn't say:
+      (1) does "No PR replies needed." buzz his phone? Default: morning log push off, 5 am check push on, one short line on days with no call; (2) 5:07 or 5:45 for the 5 am check? Winter Park and A-Basin are out by 5:10 on 3 and 1 of 8 mornings.
+      Default 5:07; (3) the trial's words don't show in the app: fine for a week? Default yes; (4) take "a quiet day is short" out of the "Storm Chaser daily brief" prompt now. For Jan 3: tomorrow's timing rests on the short-range trial; `hours.md` stays every evening either way.
 - [ ] **Mon Dec 28:** verify `live/jackson-2026-12-25` (Fri–Sun mornings; fallback Tue Dec 29).
 - [ ] **Mon Mar 15 2027 (first weekday of daylight time):** check the Aspen pages' clock in `obs` `aspen/log.csv`: "Last
       refreshed" was `last_modified` (UTC) minus 7 h in every fetch through Dec 21; minus 6 h means the page moved to MDT. Record it in

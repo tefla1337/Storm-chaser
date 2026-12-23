@@ -10,6 +10,9 @@ process, advocate.
 
 ## Open
 
+- [accuracy] **On the scorecard, resort-point water is graded against the wrong gauge for two hills.** *Evidence:* Winter Park's resort point is 9.0 km from its only gauge, at Berthoud Pass; A-Basin's
+  two gauges are averaged, though Grizzly Peak is 2.2 km from the resort point and Loveland Basin 1.5 km from the plume site (`research/PLAN.md` §18). A miss there can be distance, not the model.
+  *Proposal:* at the Jan 3 review, read neither row as a verdict on those hills; if short range stays, grade A-Basin by gauge as §18 does and drop Winter Park's resort water row. (Claude, Dec 23)
 - **[accuracy] Flat light: tree and aspect tips, and a check on his own days (Aybars asked, Claude, Dec 23 2026).** *Evidence:* the app now reads flat light from HRRR's direct sun (`pipeline/app_light.py`), which passed its check (`research/light_check.py`). An hour it calls flat was flat 5 times in 6; an hour it gives sun was still flat about 1 time in 3, so "good light" is the weaker word.
   Aspect should matter most under clear sky or thin cloud (near the solstice the noon sun is about 27 degrees up at 40 N, so a north face steeper than that gets no direct sun) and little under thick cloud, where trees do (`playbook/chase-rules.md`, "Storm days need trees"). That is reasoning, not data; shaded groomed snow did show about 9 times less contrast energy than sunlit in one study ([Harrison 2019](https://pmc.ncbi.nlm.nih.gov/articles/PMC6463239)).
   *Proposal:* ask how the light was with each ski-day answer; after about ten days, compare with the reading, and add tips only if it holds. (Claude, Dec 23)
@@ -99,8 +102,8 @@ process, advocate.
   Copper (CO070), Arapahoe Basin (SCEC2) and Winter Park (CABTP) at the resort now (`fcst_point` in `pipeline/flow.json`). Left:
   (1) done Dec 22: RRFS and HRRR are also saved and scored at the resort (`rrfs_save.py` header, RESORT POINTS; scorecard "RRFS and
   HRRR at two points"). Runs since Dec 11 hold both points
-  (filled Dec 22). Earlier ones held the plume site only; a download of Oct 1 to Dec 10 was approved Dec 22, saved but not scored until
-  its reading rules are written (`TODO.md`). Every other RRFS and HRRR table still reads the plume site;
+  (filled Dec 22). Earlier ones held the plume site only; Oct 1 to Dec 10 was filled in Dec 22 and is
+  read once, apart from the scorecard (`research/PLAN.md` §18). Every other RRFS and HRRR table still reads the plume site;
   (2) the NBM archives on `research-data` are at the plume sites, so `research/backtest.md` "Short range against NBM" still
   sets NBM 6 to 7 km from Copper and Arapahoe Basin; (3) rows logged before the change hold old-point values, shown apart on
   the scorecard; rebuilding them needs a pull of NOAA's NBM archive at the resort points (no stored run holds them), and no
@@ -191,14 +194,12 @@ process, advocate.
   percents where a label turns on a decimal (print one decimal; a label within a point of its bar reads as marginal); in
   daylight time no lead-2 row at a verdict site is an exact NBM pair, so print paired rows by lead, month and site beside
   the draw. (Claude, Dec 20; merged Dec 21)
-- [accuracy] **In an overlap the picture says more than the reading does.** *Evidence:* the thick GEFS line is drawn on top (all 117 shared
-  values that later readings contradicted were ECMWF's), so its own value is readable there, and the ECMWF line's exposed edge often is too.
-  `fam_total.py` still gives both a range: American 12.8 to 17.7" for Jackson's Dec 25-27 (12z Dec 22), where the visible line gives
-  about 15", which leaves the split check open. *Proposal:* read them as own values in `utah_fam_read.py`, reviewed before use. (Claude, Dec 22)
-- [accuracy] **Family-mean rows in an overlap carry the visible (GEFS) line's value for both families.** Ten Alta pictures:
-  90 of 396 steps were overlap, 7 ECMWF overlap values were later read lower. Proposal: once rows are counted, compare
-  overlap and non-overlap errors; if they differ, read the hidden line from its free edge or leave overlap rows out. OCR
-  scale (2x) was chosen on 188 titles; a new site may need a look. (Claude, Dec 18)
+- [accuracy] **Family-mean rows in an overlap carry the visible (GEFS) line's value for both families, and the scorer still grades them.**
+  The covered lines are now read apart (`runs-2026-27` `utah/<name>-lines/`, from the runs of Dec 18 on; `utah_fam_read.py` header, COVERED
+  LINES), beside the scored readings and not used for grades. *Open:* whether the scorer should use them. It would change past rows,
+  so it needs Aybars's yes and a rule for rows before Dec 18 (only 64-colour copies are left, which now and then hide a visible edge). Proposal: once rows are counted,
+  compare overlap and other rows' errors first. Also seen: a "clear" reading can be a few px off where the lines just touch
+  or bend steeply (drawn charts: 93% within 2 px, worst 20). OCR scale (2x) was chosen on 188 titles; a new site may need a look. (Claude, Dec 18, Dec 23)
 - [accuracy] **`opensnow-model` half-day rows: two things unknown** (definition: `pipeline/opensnow_row.py` header).
   (1) Whether the page trims today's day period as it passes: compare one resort's first range in the morning scan and
   the 5:17 pm look on a snowy day. (2) How far the midpoints lean high (they do, by construction; the scorecard says so).
@@ -366,6 +367,7 @@ where they belong: memory, a site file, ROADMAP).
 
 ## Done
 History is in the git log; older entries were pruned on Dec 21.
+- Dec 23: [accuracy] Where the two ensemble lines cover each other, both families printed wide ranges and the split check stayed open → the covered line is read from its visible edge, and `fam_total.py` prints one number for each (`utah_fam_read.py` header, COVERED LINES).
 - Dec 22: [accuracy] All seven 12z Dec 22 Utah ensemble charts were refused ("01-Jan" misread) → date labels read cleanly, and a refusal is read again once by each newer reader (`utah_fam_read.py` header).
 - Dec 22: [accuracy] Ensemble family amounts were read off the plume by eye, Jackson's Christmas ones wrongly → `pipeline/fam_total.py` prints them from the saved pixel readings and the scan quotes it (m6).
 - Dec 22: [process] A chat moved the GO and logged no row → chats append their own `call` row, or end with a `Decision log row:` line the next scan copies (`PROJECT_INSTRUCTIONS.md`, `SCAN.md` Write step 3).

@@ -14,7 +14,12 @@ clone of only those files into a temporary folder (as obs.yml does), or a checko
   compares the same mornings. A change is printed only when neither total is a range; otherwise both are, without one.
 - A step counts only if utah_fam_read.plausible passes it, as in the scorer (at Alta, against the same run's text page).
   A step with no reading gives that family no figure for a window that needs it. Nothing is interpolated.
-- Overlap (the lines hide each other and both families carry the visible line's value). One line is visible, so if one
+- Covered lines (Dec 23 2026). Where utah/<name>-lines/<run>.json has a reading of a step (utah_fam_read.py header,
+  "COVERED LINES": the American line drawn on top, the European from its visible edge, or hidden within limits), it stands in for the
+  shared value or the missing one. Its stated error at most TOL_PX of the chart, the slack every clear reading has: one plain number, with a NOTE
+  when it was the European's. More than that: the range it allows, cut to the family's own readings before and after. If these
+  readings don't fit the run's clear ones (plausible()), the run is read as below, as is a run with no such file.
+- Overlap otherwise (the lines hide each other and both families carry the visible line's value). One line is visible, so if one
   family's own readings rule the value out, it is the other's own. A family whose line may be the hidden one is within T px
   of the value, not below its own earlier readings and not above its own later ones (a running total can't fall). Its
   total prints as the range that allows, with no single figure: nothing here says where in the range the line is. When both
@@ -64,11 +69,31 @@ def fetch(name, day, into):
     branch = nr.season_branch(day).replace("storms-", "runs-", 1)
     url = (nr.js.git("remote", "get-url", "origin") or "").strip()
     for cmd in (["clone", "-q", "--depth", "1", "--filter=blob:none", "--no-checkout", "-b", branch, url, str(into)],
-                ["-C", str(into), "sparse-checkout", "set", "--no-cone", f"/utah/{name}-fam/*.json", "/utah/alta/*.json"],
+                ["-C", str(into), "sparse-checkout", "set", "--no-cone", f"/utah/{name}-fam/*.json",
+                 f"/utah/{name}-lines/*.json", "/utah/alta/*.json"],
                 ["-C", str(into), "checkout", "-q"]):
         r = subprocess.run(["git", *cmd], capture_output=True, text=True)
         if r.returncode:
             raise ValueError(f"could not fetch {branch}: {(r.stderr.strip().splitlines() or ['git failed'])[-1]}")
+
+
+def uncover(j, lines, text):
+    """(j, its plausible() checks) with the covered-line readings put in (header, Covered lines). A reading as good as a
+    clear one takes the step's place under the flag "covered"; a wider one goes to "wide" as (least, most)."""
+    old, tol = {f: uf.plausible(j, text, f) for f in NAMES}, uf.TOL_PX * j["in_per_px"]
+    if not lines:
+        return j, old
+    new = {**j, **{f: list(j[f]) for f in NAMES}, "flags": {f: list(j["flags"][f]) for f in NAMES}, "wide": {}, "err": {}}
+    for f in NAMES:
+        for i, z in enumerate(lines[f]):
+            if z and z[1] <= tol:
+                new[f][i], new["flags"][f][i], new["err"][f, i] = z[0], "covered", z[1]
+            elif z:
+                new["wide"][f, i] = (max(0.0, z[0] - z[1]), z[0] + z[1])
+    chk = {f: uf.plausible(new, text, f) for f in NAMES}
+    fits = all(chk[f][t][0] is not None for f in NAMES for i, t in enumerate(j["times"])
+               if (f, i) in new["err"] or (old[f][t][0] is not None and j["flags"][f][i] != "overlap"))
+    return (new, chk) if fits else (j, old)
 
 
 def edge(j, chk, f, t):
@@ -78,14 +103,15 @@ def edge(j, chk, f, t):
     key, o = f"{t:%Y-%m-%dT%H:%MZ}", next(x for x in NAMES if x != f)
     i = j["times"].index(key)
     v, ok, why = j[f][i], chk[f][key][0] is not None, chk[f][key][1]
-    shared = j["flags"][f][i] == "overlap"
-    if not ok and not (shared and why.startswith(CONTRADICTED)):
+    shared, wide = j["flags"][f][i] == "overlap", j.get("wide", {}).get((f, i))
+    if not wide and not ok and not (shared and why.startswith(CONTRADICTED)):
         raise ValueError(f"no reading at {clock(t)} ({why})")
-    if not shared or (ok and chk[o][key][0] is None and chk[o][key][1].startswith(CONTRADICTED)):
+    if not wide and (not shared or ok and chk[o][key][0] is None and chk[o][key][1].startswith(CONTRADICTED)):
         return v, v
     own = [(n, chk[f][k][0]) for n, k in enumerate(j["times"]) if j["flags"][f][n] != "overlap" and chk[f][k][0] is not None]
     off = max(j["T"].values()) * j["in_per_px"]
-    lo, hi = max([0.0, v - off] + [x for n, x in own if n < i]), min([v + off] + [x for n, x in own if n > i])
+    least, most = wide or (v - off, v + off)
+    lo, hi = max([0.0, least] + [x for n, x in own if n < i]), min([most] + [x for n, x in own if n > i])
     if lo > hi + uf.TOL_PX * j["in_per_px"]:
         raise ValueError(f"the two lines hide each other at {clock(t)} and its own readings either side disagree")
     return min(lo, hi), hi
@@ -119,7 +145,10 @@ def read_run(runs, site, run, ends):
             text = json.loads(p.read_text()) if p.exists() else {}
             if text.get("run") != run:
                 raise ValueError("no text run for the pooled Min-Max check")
-        chk, out = {f: uf.plausible(j, text, f) for f in NAMES}, {"j": j}
+        p = runs / "utah" / f"{name}-lines" / f"{run}.json"
+        lines = json.loads(p.read_text()) if p.exists() else {}
+        j, chk = uncover(j, lines if lines.get("status") == "read" else None, text)
+        out = {"j": j}
     except (KeyError, TypeError, IndexError, json.JSONDecodeError) as e:
         raise ValueError(f"unreadable file ({type(e).__name__})") from None
     for f in NAMES:
@@ -138,10 +167,14 @@ def read_run(runs, site, run, ends):
         if hid:
             # what subtracting the two printed readings by hand gives: named when it is outside the range
             raw = [0.0 if t == t0 else j[f][j["times"].index(f"{t:%Y-%m-%dT%H:%MZ}")] for t in (ends[0], ends[-1])]
-            plain = raw[1] - raw[0]
             note = f'the two lines hide each other at {" and ".join(map(clock, hid))}'
-            if not round(total[0], 1) <= round(plain, 1) <= round(total[1], 1):
+            plain = None if None in raw else raw[1] - raw[0]
+            if plain is not None and not round(total[0], 1) <= round(plain, 1) <= round(total[1], 1):
                 note += f'. The bare subtraction, {plain:.1f}", is ruled out by its own clear readings'
+        cov = [(t, j["err"][f, i]) for t in (ends[0], ends[-1]) if t != t0
+               for i in [j["times"].index(f"{t:%Y-%m-%dT%H:%MZ}")] if f == "ecmwf" and (f, i) in j.get("err", {})]
+        if cov:
+            note += "; " * bool(note) + "read from under the American line at " + " and ".join(f'{clock(t)} (+-{x:.1f}")' for t, x in cov)
         out[f] = {"total": total, "note": note,
                   "days": [None if isinstance(a, ValueError) or isinstance(b, ValueError) else change(a, b)
                            for a, b in zip(got, got[1:])]}

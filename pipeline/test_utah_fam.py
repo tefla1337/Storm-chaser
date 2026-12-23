@@ -8,6 +8,7 @@ The picture fixture is the real Alta plume of the 00z Dec 18 2026 run with every
 lines with known values in the chart's own style (3 px dark edge, 9 px fill, 3 px dark edge; ENS Mean drawn first,
 GEFS Mean over it), placed with a scale taken by eye from the fixture's ticks (0" at row 617, 100" at row 132; 0 h
 at column 1092, 240 h at column 1939), not from the reader.
+The lines fixture is the snow panel's first 85 h (rows 480 to 621, columns 1092 to 1391) of Jackson's 12z Dec 22 2026 plume.
 The dates fixture is a real label strip (12z Dec 22 2026, Jackson). The title fixture is the real title strip (the top 82 px, in grey) of A-Basin's (SCEC2) plume of the same run.
 """
 import csv
@@ -106,6 +107,22 @@ with tempfile.TemporaryDirectory() as td:
     check(rd["W"] == {"gefs": 9.0, "ecmwf": 9.0} and rd["T"] == {"gefs": 15.0, "ecmwf": 15.0},
           "line width and outer thickness from the legend samples")
 
+    # COVERED LINES on the same picture: beside the reading, never instead of it
+    ln = u.read_lines(td / "syn.png", rd)
+    check(all(z is None for f in ("gefs", "ecmwf") for z, h in zip(ln[f], range(6, 241, 6)) if at[f][h][1] in ("", "clipped")),
+          "covered lines: a step with its own reading gets no second one")
+    lat = {f: dict(zip(range(6, 241, 6), ln[f])) for f in ln}
+    check(all(lat["ecmwf"][h][2] == "edge" and abs(lat["ecmwf"][h][0] - 29.5) <= 1.5 * px for h in (192, 210, 234))
+          and all(abs(lat["gefs"][h][0] - 30.0) <= px and lat["gefs"][h][2] == "top" for h in (192, 210, 234)),
+          "ENS line 2.4 px under the GEFS line: each family its own value")
+    check(all(z[2] == "hidden" and z[0] - z[1] <= 0 <= z[0] + z[1] for z in (lat["ecmwf"][h] for h in (6, 24, 42))),
+          "both on the zero line: a range that holds 0")
+    try:
+        u.read_lines(td / "syn.png", {**rd, "gefs": [v + 5 * px for v in rd["gefs"]]})
+        check(False, "a picture that is not the stored reading's must refuse")
+    except rs.Refused as e:
+        check("does not match" in str(e), "covered lines: a picture that does not match the stored reading is refused")
+
     # a line that vanishes away from the other is never filled in
     draw(gefs, ecmwf, td / "gap.png", skip_ecmwf=((117, 135),))
     rd = u.read_family_means(td / "gap.png", RUN, LL)
@@ -113,6 +130,8 @@ with tempfile.TemporaryDirectory() as td:
     check(all(at[h] == (None, "missing: line not found") for h in (120, 126, 132)),
           "ENS line absent where GEFS is far away: no value, never the GEFS value")
     check(at[114][1] == "" and at[138][1] == "", "the steps around the gap keep their own values")
+    ln = dict(zip(range(6, 241, 6), u.read_lines(td / "gap.png", rd)["ecmwf"]))
+    check(all(ln[h] is None for h in (120, 126, 132)), "covered lines: nor claimed as hidden there")
 
     # OCR failure on the snow axis: refused, never a guess; read_all writes the refusal and keeps it
     a = np.asarray(Image.open(td / "syn.png").convert("RGB")).copy()
@@ -168,6 +187,18 @@ with tempfile.TemporaryDirectory() as td:
           and (arch / "utah/alta-fam/2026121800.json").read_bytes() == first,
           "append-only: a reading is never replaced")
 
+    # the covered lines: a file of their own, once per picture; the stored reading and the scorer's input stay as they are
+    (pl / "ens" / "2026121800" / "CLN.png").write_bytes((td / "syn.png").read_bytes())
+    was = sf.load_fam(arch)
+    check(u.read_all_lines(arch, pl) == {"read": 1, "refused": 0, "kept": 0}
+          and not (arch / "utah/alta-lines/2026121812.json").exists(), "--lines: the one stored reading, not the refused ones")
+    lp = arch / "utah/alta-lines/2026121800.json"
+    check(json.loads(lp.read_text())["ecmwf"][34][2] == "edge" and u.read_all_lines(arch, pl)["kept"] == 1, "written once")
+    check((arch / "utah/alta-fam/2026121800.json").read_bytes() == first and str(sf.load_fam(arch)) == str(was),
+          "the -fam file is byte for byte the same and the scorer reads the same")
+    lp.write_text(json.dumps({"run": "2026121800", "lines": "older", "status": "refused", "reason": "x"}))
+    check(u.read_all_lines(arch, pl)["read"] == 1, "an older version's refusal is read again")
+
     # a refusal is read again while its picture is on plumes, once per reader version; a reading never is
     ref_p, read_p = arch / "utah/alta-fam/2026121812.json", arch / "utah/alta-fam/2026121800.json"
     check(u.pending(arch, pl) == [], "a refusal by this reader version does not wait again")
@@ -202,6 +233,58 @@ with tempfile.TemporaryDirectory() as td:
     (pl / "ens" / "2026121800" / "CLN.png").write_bytes((td / "syn.png").read_bytes())
     check(keep_runs.keep_png(pl, arch)["kept"] == 3 and (arch / "utah/alta-png/2026121800.png").read_bytes() == before,
           "keep_png is append-only")
+
+# ------------------------------------------------------------------ covered lines, on a real stretch and on known steep ones
+panel = np.asarray(Image.open(HERE / "fixtures" / "utah_fam" / "2026122212_JHRV_lines.png").convert("RGB")).astype(int)
+WIDTH, FR = {"gefs": 9.0, "ecmwf": 9.0}, (0, 0, 299, 137)
+o = u.outline(panel, FR, WIDTH)
+g48, e48 = u.covered(o, 169, FR, 137)
+check(abs(g48[0] + 480 - 596) <= 0.5 and e48[2] == "edge" and abs(e48[0] + 480 - 589) <= 0.5,
+      "Jackson, 48 h: GEFS centre row 596 (3.4\"), ECMWF 589 (4.5\") from the edge that shows above it")
+R4 = [round(i * 847 / 40) for i in range(1, 13)]
+check(all(u.covered(o, x, FR, 137)[1] for x in R4), "every one of its first twelve steps gives ECMWF a reading or a range")
+
+
+def lines(g, e, member=None, b=287):
+    """A white panel with both lines drawn by distance (16 px black, 10 px colour, as the charts'), nodes every 21 px;
+    g, e: heights above the bottom line in px. member: height of a thin magenta line under them, 3 px thick."""
+    yy, xx = np.mgrid[0:b + 5, 0:21 * (len(g) - 1) + 1].astype(float)
+    a = np.full(yy.shape + (3,), 255.0)
+    if member:
+        a[abs(b - yy - member) <= 1.5] = (191, 0, 191)
+    for h, colour in ((e, (191, 0, 191)), (g, (0, 0, 255))):
+        d = np.full(yy.shape, 1e9)
+        for i in range(len(h) - 1):
+            x0, y0, dy = 21 * i, b - h[i], h[i] - h[i + 1]
+            w = np.clip(((xx - x0) * 21 + (yy - y0) * dy) / (441 + dy * dy), 0, 1)
+            d = np.minimum(d, np.hypot(xx - x0 - w * 21, yy - y0 - w * dy))
+        for half, c in ((8, (0, 0, 0)), (5, colour)):       # edge pixels blended by how much of them the line covers
+            part = np.clip(half + 0.5 - d, 0, 1)[..., None]
+            a = a * (1 - part) + np.array(c) * part
+    a = a.round().astype(int)
+    a[b:], a[b] = 255, 0
+    f = (0, 0, yy.shape[1] - 1, b)
+    out = u.outline(a, f, WIDTH)
+    return [u.covered(out, 21 * i, f, b) for i in range(1, len(g) - 1)]
+
+
+base = np.array([30, 30, 32, 62, 92, 124, 126, 126, 140, 160, 160])     # slopes to 1.5
+errs, kinds = [], []
+for off in range(-14, 15):
+    for i, z in enumerate(lines(base, base + off), 1):
+        if z is None or abs(287 - base[i] - z[0][0]) > u.TOP_PX:
+            check(False, f"the line on top: its own value (offset {off}, step {i}, {z})")
+        if z[1]:
+            kinds.append(z[1][2])
+            errs.append((abs(287 - base[i] - off - z[1][0]), z[1][1], z[1][2]))
+edges = [e for e, _, k in errs if k == "edge"]
+check(len(errs) >= 0.95 * 29 * 9 and len(edges) > 0.75 * len(errs) and max(edges) <= u.EDGE_PX and all(e <= s for e, s, _ in errs),
+      f"covered by 0 to 14 px either way, slopes to 1.5: {len(edges)} edges within {max(edges):.1f} px, every range holds the truth")
+flat = [40.0] * 9
+z = lines(flat, flat, member=49.5)[4][1]
+check(z[2] == "hidden" and abs(287 - 40 - z[0]) <= z[1] <= 2.5, "a magenta member line along the GEFS edge is not taken for the ECMWF line's edge")
+z = lines([12.0] * 9, [0.0] * 9)[4][1]
+check(z is None or 287 - z[0] - z[1] <= 0, "ECMWF on the zero line, cut by the frame, never reads as the GEFS value above it")
 
 # ------------------------------------------------------------------ the title (rrfs_save.read_title, shared with RRFS)
 # A-Basin's real title: at the old 4x OCR scale "39.679N" read "39.6/79N" and all 10 SCEC2 pictures were refused
@@ -283,6 +366,7 @@ check(list(u.SITES) == ["CLN", "JHRV", "STORM", "CABTP", "SCEC2", "CO070", "SMAS
       "the seven sites (Aybars, Dec 18: rrfs_sites that day); only Alta has the text page")
 wf = (HERE.parent / ".github/workflows/keep_runs.yml").read_text()
 check(all(f"'/ens/*/{c}.png'" in wf for c in u.SITES), "the workflow checks out every site's pictures")
+check("utah_fam_read.py keep plumes --lines" in wf, "the workflow reads the covered lines")
 check("'/utah/*-fam/*.json'" in (HERE.parent / ".github/workflows/obs.yml").read_text(),
       "the scorer's workflow checks out every site's readings")
 
