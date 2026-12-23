@@ -22,8 +22,6 @@ item when it's done (CLAUDE.md, "One home per fact").
       30+ storms (likely Mar 10 or Apr 10), and Apr 30. Counts only before then.
       **After look 2 is settled (from Apr 30, by May 14 2027):** switch `.github/workflows/shortrange_save.yml` off. The
       scripts stop by themselves after Jun 30, but its job then fails at the clone until next season's branch exists.
-- [ ] **Test ECMWF against GEFS on past storms** (`research/PLAN.md` §14): rules in review; then Aybars's yes to the pull, the
-      pull, the scorer and one reading.
 - [ ] First scorecard read (`obs` branch `latest/scorecard.md`): are rows written every storm day, range hit rate.
 
 ## Dated
