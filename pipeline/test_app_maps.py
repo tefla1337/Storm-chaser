@@ -3,6 +3,7 @@ import base64
 import contextlib
 import datetime as dt
 import io
+import json
 import pathlib
 import sys
 import tempfile
@@ -123,6 +124,39 @@ def test_a_failed_part_leaves_its_last_files_and_fails_the_job():
     finally:
         am.flow, am.flow_ai, am.track, am.snow = real
     assert done == [0, 1, 2] and "flow map not updated" in err.getvalue() and am.old_run(out / "flow.json") == "last good"
+
+
+def test_a_replaced_run_is_kept_a_missing_one_read_again_and_an_old_one_dropped():
+    out = pathlib.Path(tempfile.mkdtemp())
+    run = lambda h: dt.datetime(2026, 12, 22, 12, tzinfo=am.UTC) - dt.timedelta(hours=h)
+    read = []
+
+    def track(d, now, force, r=None):
+        if am.old_run(d / "track.json") == am.iso(r or run(0)):
+            return
+        read.append(r)
+        if r == run(24):
+            raise RuntimeError("gone")
+        (d / "track.json").write_text(json.dumps({"run": am.iso(r or run(0))}))
+
+    def step(was):
+        with contextlib.redirect_stdout(io.StringIO()):
+            bad = am.earlier(out, run(0), "track", {"track": track}, was)
+            am.list_runs(out)
+        return bad, json.loads((out / "runs.json").read_text())["track"]
+    (out / "track").mkdir()
+    for h in (0, 12, 24, 36):
+        (out / "track" / f"{run(h):%Y%m%d%H}-006.webp").write_bytes(b"x")
+    stale = am.folder(out, run(36))
+    stale.mkdir(parents=True)
+    (stale / "track.json").write_text(json.dumps({"run": am.iso(run(36))}))
+    (out / "track.json").write_text(json.dumps({"run": am.iso(run(0))}))
+    bad, got = step({"track.json": json.dumps({"run": am.iso(run(12))}).encode()})
+    assert read == [run(24)] and len(bad) == 1 and "gone" in bad[0]          # the replaced run was kept, not read
+    assert got == [am.iso(run(0)), am.iso(run(12))] and not stale.exists()
+    assert sorted(p.name[:10] for p in (out / "track").glob("*")) == ["2026122200", "2026122212"]
+    (am.folder(out, run(12)) / "track.json").unlink()
+    assert step({"track.json": (out / "track.json").read_bytes()})[1] == got and read[1] == run(12)       # nothing new: read again
 
 
 def test_two_ensembles_compared():

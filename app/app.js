@@ -187,11 +187,22 @@
     return v.length < 2 ? [null] : [v.reduce((a, b) => a + b) / v.length, e.map(([n, x]) => `${esc(n)}: ${x[d]}%`).join("<br>")];
   };
 
+  /* The runs a map can show, newest first (data/runs.json); the newest sits in data/ and the ones before it in data/runs/. */
+  const runFolder = (kind, i) => (i && D.runList[kind][i] ? `data/runs/${D.runList[kind][i].replace(/\D/g, "").slice(0, 10)}/` : "data/"),
+    runName = (t) => mt(t, { weekday: "short", hour: "numeric" });
+  function runChips(el, list, on, pick) {
+    const box = el.querySelector(".runs");
+    box.hidden = !(list?.length > 1);
+    if (box.hidden) return;
+    box.innerHTML = `<span>Model run</span>${list.map((t, i) => `<button class="chip" data-run="${i}" aria-pressed="${i === on}">${runName(t)}${i ? "" : "<em> (newest)</em>"}</button>`).join("")}`;
+    box.querySelectorAll("button").forEach((b) => (b.onclick = () => pick(+b.dataset.run)));
+  }
+
   function flowMap(id, names) {
     const ai = names.includes("diff");
     let layer = names[0],
       model = "phys",
-      look = store.get("look") in LOOKS ? store.get("look") : "relief",
+      run = 0, // which of the runs we keep: 0 is the newest
       view = store.get("view") in VIEWS ? store.get("view") : "west";
     const chips = (kind, all, on) =>
       all.map(([k, l]) => `<button class="chip" data-${kind}="${k}" aria-pressed="${k === on}">${l.name}</button>`).join("");
@@ -206,10 +217,13 @@
         busy = false,
         again = false,
         timer = 0,
-        want = Date.now(); // the time to show on the first draw and after a change of layer; then the slider's number counts
+        hold = Date.now(), // the time last asked for: it stays put while runs and maps change under it
+        want = hold; // the time to show on the first draw and after a change of layer; then the slider's number counts
+      const kind = () => (layer === "track" ? "track" : "flow"),
+        from = () => runFolder(kind(), run);
       const tell = () => {
         const t = now.time;
-        wh.innerHTML = `<b>${LAYERS[layer].title}<small>${LAYERS[layer].what}</small></b><b>${mt(t, { weekday: "long", month: "short", day: "numeric" })}, ${mt(t, { hour: "numeric" })} MT<small>Hour ${now.hour} of the ${mt(now.run, { weekday: "short", hour: "numeric" })} run</small></b>`;
+        wh.innerHTML = `<b>${LAYERS[layer].title}<small>${LAYERS[layer].from || MODELS[model].from}</small><small>${LAYERS[layer].what}</small></b><b>${mt(t, { weekday: "long", month: "short", day: "numeric" })}, ${mt(t, { hour: "numeric" })} MT<small>Hour ${now.hour} of the ${mt(now.run, { weekday: "short", hour: "numeric" })} run</small></b>`;
       };
       const draw = async () => {
         if (busy) {
@@ -219,15 +233,22 @@
         busy = true;
         try {
           const track = layer === "track";
-          now = await (track ? drawTrack(cv, view, +sl.value, want, look) : drawFlow(cv, layer, +sl.value, want, model));
+          now = await (track ? drawTrack(cv, view, +sl.value, want, from()) : drawFlow(cv, layer, +sl.value, want, model, from()));
           sl.max = now.count - 1;
           sl.disabled = false;
           /* Unless something was tapped while this was drawing: then its own time or slider number goes next. */
           if (!again) {
+            if (want == null) hold = +now.time;
             want = null;
             sl.value = now.k;
           }
           tell();
+          runChips(el, D.runList[kind()], run, (i) => {
+            if (timer) stop();
+            run = i;
+            want = hold;
+            draw();
+          });
           const L = LAYERS[layer];
           el.querySelector(".key").innerHTML = track
             ? ""
@@ -235,7 +256,7 @@
           el.querySelector(".kinds").innerHTML = track
             ? `${["Rain", "Snow", "Sleet, freezing rain"].map((n, k) => `<b>${n}</b>${WATER.map((x) => `<i style="background:${x[k + 1]}"></i>`).join("")}`).join("")}<b></b>${WATER.map(([v]) => `<span>${String(v < 0.02 ? 0.02 : v).replace(/^0/, "")}</span>`).join("")}`
             : "";
-          el.querySelector(".views").hidden = el.querySelector(".looks").hidden = !track;
+          el.querySelector(".views").hidden = !track;
           el.querySelector(".models").hidden = !ai || track || layer === "diff";
           el.querySelector(".says").textContent = L.says;
           sl.setAttribute("aria-valuetext", wh.textContent);
@@ -270,8 +291,9 @@
           );
           busy = true;
           try {
-            now = await drawTrack(cv, view, k, null, look, k + 1 < hs.length ? (clock - hs[k]) / (hs[k + 1] - hs[k]) : 0);
+            now = await drawTrack(cv, view, k, null, from(), k + 1 < hs.length ? (clock - hs[k]) / (hs[k + 1] - hs[k]) : 0);
             sl.value = now.k;
+            hold = +now.time;
             tell();
             ahead(k);
           } catch (e) {
@@ -287,7 +309,7 @@
         }
       };
       const ahead = async (k) => {
-        const g = await getJSON("data/track.json");
+        const g = await getJSON(from() + "track.json");
         for (let i = k + 1; i < Math.min(k + 9, g.frames.length); i++) rainPicture(g, i).catch(() => {});
       };
       const stop = () => {
@@ -316,7 +338,7 @@
           (b.onclick = () => {
             if (timer) stop();
             layer = b.dataset.layer;
-            want = now ? +now.time : Date.now();
+            want = hold;
             el.querySelectorAll("[data-layer]").forEach((x) => x.setAttribute("aria-pressed", x === b));
             draw();
           }),
@@ -325,7 +347,7 @@
         (b) =>
           (b.onclick = () => {
             model = b.dataset.model;
-            want = now ? +now.time : Date.now();
+            want = hold;
             el.querySelectorAll("[data-model]").forEach((x) => x.setAttribute("aria-pressed", x === b));
             draw();
           }),
@@ -335,14 +357,6 @@
           (b.onclick = () => {
             store.set("view", (view = b.dataset.view));
             el.querySelectorAll("[data-view]").forEach((x) => x.setAttribute("aria-pressed", x === b));
-            draw();
-          }),
-      );
-      el.querySelectorAll("[data-look]").forEach(
-        (b) =>
-          (b.onclick = () => {
-            store.set("look", (look = b.dataset.look));
-            el.querySelectorAll("[data-look]").forEach((x) => x.setAttribute("aria-pressed", x === b));
             draw();
           }),
       );
@@ -361,7 +375,7 @@
       names.map((k) => [k, LAYERS[k]]),
       layer,
     )}</div><div class="map"><div class="when"></div><canvas role="img" aria-label="Weather map from the European model; the words below it say what it shows"></canvas></div>
-    <div class="play"><button class="btn go">Play</button><input type="range" min="0" max="30" value="0" disabled aria-label="Forecast time"></div><div class="chips scroll models" hidden>${chips("model", Object.entries(MODELS), model)}</div><div class="chips scroll views" hidden>${chips("view", Object.entries(VIEWS), view)}</div><div class="chips scroll looks" hidden><span>Map look</span>${chips("look", Object.entries(LOOKS), look)}</div><div class="kinds"></div><div class="key"></div><p class="small says" style="border:0;padding:8px 0 0"></p></div>`;
+    <div class="play"><button class="btn go">Play</button><input type="range" min="0" max="30" value="0" disabled aria-label="Forecast time"></div><div class="chips scroll runs"></div><div class="chips scroll models" hidden>${chips("model", Object.entries(MODELS), model)}</div><div class="chips scroll views" hidden>${chips("view", Object.entries(VIEWS), view)}</div><div class="kinds"></div><div class="key"></div><p class="small says" style="border:0;padding:8px 0 0"></p></div>`;
   }
 
   /* ---- pages ---- */
@@ -672,31 +686,32 @@
       ).values(),
     ];
     let [a, b] = wins.length ? [wins[0].first, wins[0].last] : [f[0], f[Math.min(2, f.length - 1)]],
+      run = 0,
       half = true,
       close = true,
       map = null;
     el.innerHTML = `<div class="chips scroll days">${f.map((d) => `<button class="chip" data-d="${d}">${wd(d)}<small>${md(d)}</small></button>`).join("")}</div><div class="row" style="margin-bottom:12px">${wins.map((k) => `<button class="btn" data-a="${k.first}" data-b="${k.last}">Our call: ${md(k.first)}–${num(k.last)}</button>`).join("")}${f.length > 2 ? `<button class="btn" data-a="${f[0]}" data-b="${f[2]}">Next 3 mornings</button>` : ""}${f.length > 6 ? `<button class="btn" data-a="${f[0]}" data-b="${f[6]}">Next 7</button>` : ""}${CLOSE[r] ? `<button class="btn" id="zoom">Whole area</button>` : ""}</div>
-    <div class="snow"><div><div class="map"><div class="when"></div><canvas role="img" aria-label="Snowfall map from the National Blend of Models"></canvas></div><div class="chips scroll looks"><span>Map look</span>${Object.entries(
-      LOOKS,
-    )
-      .map(([k, l]) => `<button class="chip" data-look="${k}">${l.name}</button>`)
-      .join("")}</div><div class="key"></div></div><div id="same"></div></div>`;
+    <div class="snow"><div><div class="map"><div class="when"></div><canvas role="img" aria-label="Snowfall map from the National Blend of Models"></canvas></div><div class="chips scroll runs"></div><div class="key"></div></div><div><div id="same"></div><div id="byrun"></div></div></div>`;
     const cv = el.querySelector("canvas"),
       draw = async () => {
         el.querySelectorAll("[data-d]").forEach((x) => x.setAttribute("aria-pressed", x.dataset.d >= a && x.dataset.d <= b));
         const n = (day(b) - day(a)) / 864e5 + 1;
+        const list = D.runList.snow || [D.snow[r].run];
         el.querySelector(".when").innerHTML =
-          `<b>New snow, in inches<small>NBM, a blend of many models. Run of ${mt(D.snow[r].run, { weekday: "short", hour: "numeric" })}</small></b><b>${n > 1 ? `${wd(a)} to ${wd(b)} morning reports` : `${wd(a)} morning report`}<small>5 am ${md(plus(a, -1))} to 5 am ${md(b)}</small></b>`;
+          `<b>New snow, in inches<small>NBM (National Blend of Models)</small><small>${runName(list[run])} run</small></b><b>${n > 1 ? `${wd(a)} to ${wd(b)} morning reports` : `${wd(a)} morning report`}<small>5 am ${md(plus(a, -1))} to 5 am ${md(b)}</small></b>`;
         const ours = Object.fromEntries(sites.flatMap((s) => s.calls.filter((k) => k.first === a && k.last === b).map((k) => [s.code, k])));
         try {
-          const look = store.get("snowLook") in LOOKS ? store.get("snowLook") : "night",
-            stops = LOOKS[look].snow;
-          el.querySelectorAll("[data-look]").forEach((x) => x.setAttribute("aria-pressed", x.dataset.look === look));
-          el.querySelector(".key").innerHTML = stops
+          runChips(el, D.runList.snow, run, (i) => {
+            run = i;
+            draw();
+          });
+          el.querySelector(".key").innerHTML = LOOK.snow
             .map(([v, c]) => `<span><i style="background:${c}"></i>${v % 1 && v > 1 ? "" : v < 1 ? "TR" : v + '"'}</span>`)
             .join("");
-          map = await drawSnow(cv, r, a, b, ours, sites, close, look);
-          el.querySelector("#same").innerHTML = sameMornings(sites, ours, a, b, map);
+          map = await drawSnow(cv, r, a, b, ours, sites, close, runFolder("snow", run));
+          el.querySelector("#same").innerHTML = sameMornings(sites, ours, a, b);
+          el.querySelector("#byrun").innerHTML = byRun(sites, a, b);
+          if (map.until < b) el.querySelector(".when small:last-child").textContent = `This run stops at ${wd(map.until)} ${md(map.until)}`;
         } catch (e) {
           el.querySelector(".when").textContent = "The snow map didn't load";
           console.error(e);
@@ -722,13 +737,6 @@
           a = x.dataset.a;
           b = x.dataset.b;
           half = false;
-          draw();
-        }),
-    );
-    el.querySelectorAll("[data-look]").forEach(
-      (x) =>
-        (x.onclick = () => {
-          store.set("snowLook", x.dataset.look);
           draw();
         }),
     );
@@ -761,7 +769,7 @@
     };
   /* The forecast made at Alta's Collins stake is for Snowbird too. */
   const both = (s) => (s.fell.also ? `${s.name} and ${s.fell.also.name}` : s.name);
-  function sameMornings(sites, ours, a, b, map) {
+  function sameMornings(sites, ours, a, b) {
     const n = (day(b) - day(a)) / 864e5 + 1,
       sum = (s, k) => {
         const v = s.mornings.filter((m) => m.d >= a && m.d <= b && m[k] != null);
@@ -794,7 +802,7 @@
     };
     const cell = (v, about) => (v == null ? "n/a" : (about ? "≈" : "") + amount(v)),
       rows = sites
-        .map((s) => ({ s, nbm: map.at(s), us: mine(s), nws: sum(s, "nws"), ec: fam(s, "ecmwf"), am: fam(s, "gefs") }))
+        .map((s) => ({ s, nbm: sum(s, "nbm"), us: mine(s), nws: sum(s, "nws"), ec: fam(s, "ecmwf"), am: fam(s, "gefs") }))
         .sort((p, q) => q.nbm - p.nbm),
       split = sites.flatMap((s) =>
         s.calls
@@ -804,6 +812,27 @@
       gone = rows.some((x) => x.nws == null || !x.ec || !x.am);
     return `<h3>Same mornings, every model</h3><div class="scroll"><table class="tbl us"><thead><tr><th></th><th class="n">Our call</th><th class="n">NBM</th><th class="n">NWS</th><th class="n">European</th><th class="n">American</th></tr></thead><tbody>${rows.map((x) => `<tr><td>${esc(both(x.s))}</td><td class="n">${x.us}</td><td class="n">${cell(x.nbm)}</td><td class="n">${cell(x.nws)}</td><td class="n">${x.ec ? cell(...x.ec) : "n/a"}</td><td class="n">${x.am ? cell(...x.am) : "n/a"}</td></tr>`).join("")}</tbody></table></div>
     <p class="small">Bold is our own call. "Models" under a number means we have no call for exactly those mornings, so it is the middle of the four models, or NBM where fewer than three have the day.${split.length ? ` ${split.join(". ")}. A call isn't split into single mornings.` : ""} TR–1" is a trace to an inch. European and American are member averages from the Utah Snow Ensemble charts; ≈ is good to about an inch.${gone ? " n/a: that source doesn't reach these mornings, or its chart couldn't be read." : ""}</p>`;
+  }
+
+  /* The NBM's own number at each resort for the same mornings, from every run we keep: is it climbing, falling or steady? */
+  function byRun(sites, a, b) {
+    const { snow: runs = [], sites: at = [] } = D.runList;
+    if (runs.length < 2) return "";
+    const days = [];
+    for (let d = a; d <= b; d = plus(d, 1)) days.push(d);
+    const sum = (i, c) => days.reduce((t, d) => t + (at[i][c]?.[d] ?? NaN), 0);
+    return `<h3>NBM, run by run</h3><div class="scroll"><table class="tbl"><thead><tr><th></th>${runs.map((t, i) => `<th class="n">${runName(t)}${i ? "" : "<br>newest"}</th>`).join("")}</tr></thead><tbody>${[
+      ...sites,
+    ]
+      .sort((p, q) => sum(0, q.code) - sum(0, p.code))
+      .map(
+        (s) =>
+          `<tr><td>${esc(both(s))}</td>${runs
+            .map((_, i) => sum(i, s.code))
+            .map((v) => `<td class="n">${v === v ? amount(v) : "n/a"}</td>`)
+            .join("")}</tr>`,
+      )
+      .join("")}</tbody></table></div>`;
   }
 
   /* ---- one resort ---- */
@@ -846,7 +875,7 @@
       ? `<div class="scroll"><div class="grid" style="grid-template-columns:72px repeat(${steps.length},minmax(70px,1fr));min-width:${72 + 73 * steps.length}px"><span class="r"></span>${steps.map((x) => `<span class="d ${mtHour(x.t) === 5 ? "we" : ""}">${mt(x.t, { weekday: "short" })}<br>${mt(x.t, { hour: "numeric" })}</span>`).join("")}
       <span class="r">Snow</span>${steps
         .map((x) => {
-          const k = LOOKS.relief.snow.filter((q) => q[0] <= x.snow).at(-1);
+          const k = LOOK.snow.filter((q) => q[0] <= x.snow).at(-1);
           return `<span style="${k ? `background:${k[1]};color:${k[0] >= 4 && k[0] <= 12 ? "#fff" : "#17132b"};font-weight:700` : ""}">${x.snow == null ? "–" : x.snow ? x.snow.toFixed(1) + '"' : "0"}</span>`;
         })
         .join("")}
@@ -1005,8 +1034,9 @@
   themed.observe(document.documentElement, { attributeFilter: ["data-theme"] });
   (async () => {
     try {
-      const [d, f] = await Promise.all([getJSON("data/app.json"), getJSON("data/flow.json").catch(() => null)]);
+      const [d, f, runs] = await Promise.all([getJSON("data/app.json"), ...["flow", "runs"].map((x) => getJSON(`data/${x}.json`).catch(() => null))]);
       D = d;
+      D.runList = runs || {}; // without it the maps show the newest run and offer no other
       D.flow = f || { run: d.made };
       D.snow = d.snow || {};
       const old = (Date.now() - Date.parse(D.made)) / 36e5;

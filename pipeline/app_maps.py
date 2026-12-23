@@ -34,6 +34,9 @@ DIR/snow-<region>.json: NBM snowfall (ASNOW, the blend's own snow ratio), inches
 from 12Z to 12Z (5 am to 5 am MST), read from the newest run that is posted through the last hour with whole 6 h periods (00/06/12/18z, and 05/11/17/23z) (hours of the
 current day that are already past come from the run that started them), resampled from its 2.5 km grid. "sites" holds each resort's own number per morning: the NBM cell nearest its point (flow.json,
 `fcst_point` where it has one; NBM_CELL for two), not the resampled map. It is the NBM, not our forecast: the page says so on the map.
+DIR/runs/<YYYYMMDDHH>/: the same files for the two runs before the newest (12 and 24 h older for ECMWF, 6 and 12 h for the NBM), kept
+when a new run replaces them, read again when one is missing. Their storm track pictures stay in DIR/track/.
+DIR/runs.json: {"flow", "track", "snow": [run, ...] newest first, "sites": [{site: {morning: inches}}, ...] for the "snow" runs}.
 
 Grid format: {"w","n","dx","dy","nx","ny", "frames":[{...,"b":base64}]}; row by row from the north-west. Bytes are
 value / scale; "delta" layers store each row's first value, then differences (int16, little-endian). 255 = no value.
@@ -65,6 +68,7 @@ REGIONS = {
     "wyoming": {"w": -111.75, "e": -109.65, "s": 42.95, "n": 44.55, "nx": 120, "tile_zoom": 10},
 }
 MORNINGS = 10
+EARLIER = 2                 # runs kept before the newest
 EC = "https://storage.googleapis.com/ecmwf-open-data/{d:%Y%m%d}/{d:%H}z/ifs/0p25/enfo/{d:%Y%m%d%H}0000-{f}h-enfo-ep"
 ECAI = "https://storage.googleapis.com/ecmwf-open-data/{d:%Y%m%d}/{d:%H}z/aifs-ens/0p25/enfo/{d:%Y%m%d%H}0000-{f}h-enfo-{t}"
 AI_HOURS = list(range(0, 361, 24))
@@ -138,6 +142,10 @@ def iso(t):
     return t.strftime("%Y-%m-%dT%H:%MZ")
 
 
+def when(s):
+    return dt.datetime.strptime(s, "%Y-%m-%dT%H:%MZ").replace(tzinfo=UTC)
+
+
 # ------------------------------------------------------------------ flow
 def flow_index(run):
     """{(param, level, type, step): (url, first byte, last byte)} of a run's two ensemble-product files, or None."""
@@ -165,15 +173,15 @@ def crop(v, lat, lon, box=FLOW):
     return v[np.ix_(j, i)]
 
 
-def flow(out, now, force):
-    run = now.replace(minute=0, second=0, microsecond=0, hour=now.hour // 12 * 12)
-    for _ in range(5):
+def flow(out, now, force, run=None):
+    want = run or now.replace(minute=0, second=0, microsecond=0, hour=now.hour // 12 * 12)
+    for k in range(1 if run else 5):
+        run = want - dt.timedelta(hours=12 * k)
         idx = flow_index(run)
         if idx:
             break
-        run -= dt.timedelta(hours=12)
     else:
-        raise RuntimeError("no complete ECMWF ensemble run in the last 60 h")
+        raise RuntimeError("no complete ECMWF ensemble run " + (iso(want) if k == 0 else "in the last 60 h"))
     if old_run(out / "flow.json") == iso(run) and not force:
         print("flow: already has", iso(run))
         return
@@ -302,7 +310,7 @@ def compare(phys, ai, sp, sa, norm):
     return {"match": max(0, round(100 * r)), "west": [round(x) for x in west], "clear": abs(west[1] - west[0]) > max(15, 2 * err), "low": low}
 
 
-def flow_ai(out, now, force):
+def flow_ai(out, now, force, run=None):
     phys = {k: json.loads((out / f"flow-{k}.json").read_text()) for k in ("height", "spread", "wet")}
     run = dt.datetime.strptime(phys["height"]["run"], "%Y-%m-%dT%H:%MZ").replace(tzinfo=UTC)
     if old_run(out / "compare.json") == iso(run) and not force:
@@ -398,20 +406,20 @@ def track_hour(job):
     return v
 
 
-def track(out, now, force):
+def track(out, now, force, run=None):
     import numpy as np
     from PIL import Image
-    run = now.replace(minute=0, second=0, microsecond=0, hour=now.hour // 12 * 12)
-    for _ in range(5):
+    want = run or now.replace(minute=0, second=0, microsecond=0, hour=now.hour // 12 * 12)
+    for k in range(1 if run else 5):
+        run = want - dt.timedelta(hours=12 * k)
         if get(EC01.format(d=run, f=TRACK_HOURS[-1]) + ".index") and get(EC1.format(d=run, f=TRACK_HOURS[-1]) + ".index"):
             break
-        run -= dt.timedelta(hours=12)
     else:
-        raise RuntimeError("no complete ECMWF high-resolution run in the last 60 h")
+        raise RuntimeError("no complete ECMWF high-resolution run " + (iso(want) if k == 0 else "in the last 60 h"))
     if old_run(out / "track.json") == iso(run) and not force:
         print("track: already has", iso(run))
         return
-    pics, frames, seen = out / "track", [], {}
+    pics, frames, seen = (out.parent.parent if out.parent.name == "runs" else out) / "track", [], {}
     pics.mkdir(exist_ok=True)
     hours = sorted({3, *TRACK_HOURS})
     with cf.ProcessPoolExecutor(os.cpu_count()) as ex:
@@ -427,17 +435,13 @@ def track(out, now, force):
             if not 900 < p.min() < p.max() < 1080 or not 4600 < thick.min() < thick.max() < 6100 or six["tp"].max() > 15:
                 raise ValueError(f"values out of range at {h} h")
             name = f"track/{run:%Y%m%d%H}-{h:03d}.webp"
-            Image.fromarray(water_picture(six["tp"], six["sf"], kinds)).save(out / name, lossless=True, quality=80, method=4)
+            Image.fromarray(water_picture(six["tp"], six["sf"], kinds)).save(pics.parent / name, lossless=True, quality=80, method=4)
             frames.append({"h": h, "img": name, "p": pack_delta(p[::2, ::2] * 10), "t": pack_delta(thick[::2, ::2]), "c": centers(p, TRACK)})
     ny, nx = six["tp"].shape
     (out / "track.json").write_text(json.dumps(
         {"run": iso(run), "made": iso(now), "w": TRACK["w"], "n": TRACK["n"], "step": FINE["step"], "nx": nx, "ny": ny,
          "lines": {"step": 2 * TRACK["step"], "nx": p[::2, ::2].shape[1], "ny": p[::2, ::2].shape[0]},
          "source": "ECMWF IFS high-resolution run, open data, CC BY 4.0", "frames": frames}, separators=(",", ":")))
-    keep = sorted({p.name[:10] for p in pics.glob("*.webp")})[-2:]      # the run before stays, for pages opened before this one
-    for old in pics.glob("*.webp"):
-        if old.name[:10] not in keep:
-            old.unlink()
     print("track: wrote", iso(run))
 
 
@@ -513,16 +517,16 @@ def posted(run, f):
         return False
 
 
-def snow(out, now, force):
+def snow(out, now, force, run=None):
     import numpy as np
-    run = now.replace(minute=0, second=0, microsecond=0)
-    for _ in range(36):
+    want = run or now.replace(minute=0, second=0, microsecond=0)
+    for k in range(1 if run else 36):
+        run = want - dt.timedelta(hours=k)
         days = snow_hours(run)
         if posted(run, days[-1][1][-1][1]):
             break
-        run -= dt.timedelta(hours=1)
     else:
-        raise RuntimeError("no complete NBM run in the last 36 h")
+        raise RuntimeError("no complete NBM run " + (iso(want) if k == 0 else "in the last 36 h"))
     names = [out / f"snow-{k}.json" for k in REGIONS]
     if all(old_run(p) == iso(run) for p in names) and not force:
         print("snow: already has", iso(run))
@@ -557,6 +561,77 @@ def snow(out, now, force):
     print("snow: wrote", iso(run), "mornings", days[0][0], "to", days[-1][0])
 
 
+# ------------------------------------------------------------------ the runs before the newest
+# kind: (its parts in order, hours between the runs kept, its files, the file written last)
+KINDS = {"flow": (("flow", "ai"), 12, ("flow*.json", "compare.json"), "compare.json"),
+         "track": (("track",), 12, ("track.json",), "track.json"),
+         "snow": (("snow",), 6, ("snow-*.json",), f"snow-{list(REGIONS)[-1]}.json")}
+
+
+def files(d, kind):
+    return [p for g in KINDS[kind][2] for p in d.glob(g)]
+
+
+def folder(out, run):
+    return out / "runs" / f"{run:%Y%m%d%H}"
+
+
+def earlier(out, now, kind, part, was):
+    """Bring runs/ to the EARLIER runs before the newest one. was: {name: bytes} of the files the newest one has just replaced, so
+    a run is normally kept, not read again. Returns what went wrong; a run that can't be had is left out of the list."""
+    parts, gap, _, last = KINDS[kind]
+    newest = old_run(out / last)
+    if newest is None:
+        return []
+    newest, bad = when(newest), []
+    want = [newest - dt.timedelta(hours=gap * k) for k in range(1, EARLIER + 1)]
+    for d in (out / "runs").glob("*"):
+        if d.name not in {f"{r:%Y%m%d%H}" for r in want}:
+            for p in files(d, kind):
+                p.unlink()
+            if not any(d.iterdir()):
+                d.rmdir()
+    before = json.loads(was[last])["run"] if last in was else None
+    for r in want:
+        d = folder(out, r)
+        d.mkdir(parents=True, exist_ok=True)
+        if before == iso(r) and old_run(d / last) != before:
+            for name, b in was.items():
+                (d / name).write_bytes(b)
+        try:
+            for name in parts:
+                part[name](d, now, False, r)
+        except Exception as e:  # noqa: BLE001  the newest maps don't wait for an old one
+            bad.append(f"{kind} {iso(r)}: {type(e).__name__}: {e}")
+            for p in files(d, kind):
+                p.unlink()
+    return bad
+
+
+def list_runs(out, tidy=True):
+    """runs.json: what the page can offer, newest first, whole runs only. tidy: pictures of runs no longer listed go."""
+    got = {"sites": []}
+    for kind, (_, gap, _, last) in KINDS.items():
+        newest = old_run(out / last)
+        got[kind] = [newest] if newest else []
+        for k in range(1, EARLIER + 1) if newest else ():
+            r = when(newest) - dt.timedelta(hours=gap * k)
+            if old_run(folder(out, r) / last) == iso(r):
+                got[kind].append(iso(r))
+    for r in got["snow"]:
+        d, sites = out if r == got["snow"][0] else folder(out, when(r)), {}
+        for k in REGIONS:
+            j = json.loads((d / f"snow-{k}.json").read_text())
+            sites |= {c: dict(zip([f["morning"] for f in j["frames"]], v)) for c, v in j["sites"].items()}
+        got["sites"].append(sites)
+    (out / "runs.json").write_text(json.dumps(got, separators=(",", ":")))
+    keep = {f"{when(r):%Y%m%d%H}" for r in got["track"]}
+    for p in (out / "track").glob("*.webp"):
+        if tidy and keep and p.name[:10] not in keep:
+            p.unlink()
+    print("runs:", {k: len(got[k]) for k in KINDS})
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--out", required=True)
@@ -565,14 +640,21 @@ def main(argv=None):
     a = ap.parse_args(argv)
     out = pathlib.Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
-    bad, now = [], dt.datetime.now(UTC)
-    for name, f in (("flow", flow), ("ai", flow_ai), ("track", track), ("snow", snow)):
+    bad, now, part = [], dt.datetime.now(UTC), {"flow": flow, "ai": flow_ai, "track": track, "snow": snow}
+    was = {k: {p.name: p.read_bytes() for p in files(out, k)} for k in KINDS}
+    for name, f in part.items():
         if a.only in (None, name):
             try:
                 f(out, now, a.force)
             except Exception as e:  # noqa: BLE001  one part failing must not stop the others
                 bad.append(name)
                 print(f"::error::{name} map not updated: {type(e).__name__}: {e}", file=sys.stderr)
+    list_runs(out, tidy=False)                      # so the list is right even if the job is stopped while it reads an old run
+    for kind, (parts, *_) in KINDS.items():         # after all the newest ones
+        if a.only in (None, *parts) and not set(parts) & set(bad):
+            for e in earlier(out, now, kind, part, was[kind]):
+                print(f"::warning::an earlier run is left out: {e}", file=sys.stderr)
+    list_runs(out)
     return 1 if bad else 0
 
 

@@ -244,6 +244,9 @@ main {
   width: 100%;
   touch-action: pan-y;
 }
+#byrun h3 {
+  margin-top: 26px;
+}
 .map .when {
   display: grid;
   grid-template-columns: 1fr auto;
@@ -877,16 +880,22 @@ h1.long {
 #asks[hidden] {
   display: none;
 }
-.looks {
+.runs {
   align-items: center;
   margin-top: 10px;
 }
-.looks span {
+.runs em {
+  font-style: normal;
+}
+.runs span {
   color: var(--dim);
   font-size: 14px;
 }
-/* on a phone the snow scale has room for every other number past 12" */
+/* on a phone the three runs fit one line without the word, and the snow scale has room for every other number past 12" */
 @media (max-width: 620px) {
+  .runs em {
+    display: none;
+  }
   .snow .key {
     font-size: 11px;
   }

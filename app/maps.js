@@ -30,9 +30,9 @@ const mixed = (a, b) =>
 /* Water in 6 hours, inches: as rain, as snow, as sleet or freezing rain. Most mountain storms bring 0.05 to 0.3, so most steps are there. */
 const WATER = [
   /* the files step by 0.01", so 0.015 takes in all of 0.02 */
-  [0.015, "#c9ecb4", "#d4e8f5", "#ffd9c2"],
-  [0.05, "#a3dc8e", "#b9d6ea", "#ffbd99"],
-  [0.1, "#7cc96c", "#97bad4", "#fb9d75"],
+  [0.015, "#4f6452", "#606b78", "#75605a"],
+  [0.05, "#86ad7a", "#97adbd", "#c49a86"],
+  [0.1, "#b4e09e", "#c6e0f0", "#ffc9aa"],
   [0.15, "#57b351", "#759ebd", "#f27b55"],
   [0.2, "#379b41", "#557ca1", "#e45a3d"],
   [0.3, "#1f8236", "#355985", "#d03f2e"],
@@ -43,39 +43,21 @@ const WATER = [
   [1.5, "#f0a834", "#b3259b", "#4e0717"],
   [2, "#e0662b", "#e833a3", "#3a0513"],
 ];
-const DAY = {
-    tone: "day",
-    ink: "#17132b",
-    halo: "#fffffff0",
-    snow: SNOWFALL("#eaf1f5", "#d3e2ec"),
-    state: ["#5a5270", 1.3],
-    coast: ["#4a4563", 1.2],
-    county: ["#6d6480", 1.5],
-    road: ["#fffdf8", "#c8553d"],
-    lake: "#8ba6b8",
-    cold: "#1f55c9",
-    warm: "#c2342b",
-  },
-  LOOKS = {
-    relief: { ...DAY, name: "Soft relief", ground: 1 },
-    clean: { ...DAY, name: "Clean", ground: 0.3 },
-    night: {
-      ...DAY,
-      name: "Charcoal",
-      tone: "night",
-      ground: 1,
-      ink: "#f1f0fa",
-      halo: "#17181be0",
-      snow: SNOWFALL("#63666a", "#8b9299"),
-      state: ["#d2d4d8", 1.3],
-      coast: ["#b4b7bd", 1.2],
-      county: ["#a9acb2", 1.3],
-      road: ["#17181b", "#e07a72"],
-      lake: "#191a1d",
-      cold: "#7fb2ff",
-      warm: "#ff8d7d",
-    },
-  };
+/* The storm track and the snow maps: light lines and names on a charcoal ground. */
+const LOOK = {
+  ink: "#f1f0fa",
+  halo: "#17181be0",
+  ground: "#303132",
+  snow: SNOWFALL("#63666a", "#8b9299"),
+  state: ["#d2d4d8", 1.3],
+  border: ["#8b8f97", 1.1],
+  coast: ["#a2a6ad", 1.1],
+  county: ["#a9acb2", 1.3],
+  road: ["#17181b", "#e07a72"],
+  cold: "#7fb2ff",
+  warm: "#ff8d7d",
+  lead: "#ff8cc4",
+};
 const VIEWS = {
   near: { name: "Our resorts", lon: -108.8, lat: 41.45, w: 0.205, h: 0.158 },
   west: { name: "The West", lon: -112.5, lat: 40.5, w: 0.42, h: 0.34 },
@@ -85,6 +67,7 @@ const LAYERS = {
   track: {
     name: "Storm track",
     title: "Rain, snow and ice",
+    from: "European model (ECMWF), high-resolution run",
     what: "Inches of water, 6 hours up to this time",
     says: "One run of the European model, the high-resolution one. Color is the water that falls in the 6 hours ending at the time shown: blue to purple as snow, green as rain (yellow when heavy), orange to red as sleet or freezing rain. Each place gets the kind most of it falls as. Solid lines are sea-level pressure, lightly smoothed; L and H mark the centers, which can read a few millibars milder than the raw model. Dashed lines are thickness, a stand-in for how cold the air is: blue is 540 and colder, red is warmer. Past about day 5, read it as one possible track, not the forecast.",
   },
@@ -171,6 +154,7 @@ const LAYERS = {
 LAYERS.diff = {
   name: "AI against physics",
   title: "AI forecast minus regular forecast",
+  from: "European AI ensemble (AIFS) minus the regular European ensemble",
   what: "Difference in 500 mb height, in meters",
   unit: "m",
   file: null,
@@ -188,7 +172,10 @@ LAYERS.diff = {
   ],
   key: ["-120", "-80", "-50", "-25", "same", "+25", "+50", "+80", "+120"],
 };
-const MODELS = { phys: { name: "European ensemble", file: "flow-" }, ai: { name: "European AI ensemble (AIFS)", file: "flow-ai-" } };
+const MODELS = {
+  phys: { name: "European ensemble", from: "European ensemble (ECMWF), 51 forecasts", file: "flow-" },
+  ai: { name: "European AI ensemble (AIFS)", from: "European AI ensemble (AIFS), 51 forecasts", file: "flow-ai-" },
+};
 
 const cache = {};
 const getJSON = (u) =>
@@ -426,7 +413,7 @@ const PLACES = [
   ];
 
 /* each: name every Colorado resort, or only mark them and write "Colorado resorts" once. Returns the space the names take. */
-function places(ctx, to, w, each, L = DAY) {
+function places(ctx, to, w, each, L = { ink: "#17132b", halo: "#fffffff0", lead: "#c81673" }) {
   const dot = (x, y, r) => {
       ctx.beginPath();
       ctx.arc(x, y, r, 0, 7);
@@ -455,7 +442,7 @@ function places(ctx, to, w, each, L = DAY) {
       const ty = mid + (i - 2) * (size + 3);
       for (const [c, lw] of [
         [L.halo, 3],
-        [L.tone === "night" ? "#ff8cc4" : "#c81673", 1.3],
+        [L.lead, 1.3],
       ]) {
         ctx.beginPath();
         ctx.moveTo(x, y);
@@ -561,8 +548,8 @@ const rainPicture = (g, k) =>
     }));
 /* ECMWF's single run: rain, snow and ice, pressure and thickness. k: the hour's number in the list, or t: the time to show.
    between: 0 to 1, how far on the way to the next hour, for play. */
-async function drawTrack(cv, view, k, t, look = "relief", between = 0) {
-  const [g, lines] = await Promise.all([getJSON("data/track.json"), getJSON("assets/outline.json")]);
+async function drawTrack(cv, view, k, t, dir = "data/", between = 0) {
+  const [g, lines] = await Promise.all([getJSON(dir + "track.json"), getJSON("assets/outline.json")]);
   k = pickFrame(g, k, t);
   const next = between && k + 1 < g.frames.length ? k + 1 : k,
     on = next === k ? 0 : between,
@@ -570,7 +557,7 @@ async function drawTrack(cv, view, k, t, look = "relief", between = 0) {
     N = g.frames[next],
     [rain, rain2] = await Promise.all([rainPicture(g, k), rainPicture(g, next)]);
   const V = VIEWS[view],
-    L = LOOKS[look],
+    L = LOOK,
     P = lambert(V.lon, V.lat),
     { nx, ny } = g.lines,
     fold2 = g.lines.step / 2;
@@ -596,7 +583,7 @@ async function drawTrack(cv, view, k, t, look = "relief", between = 0) {
   };
   const lonlat = (x, y) => P.from((x - w / 2) / S, (h / 2 - y) / S);
   /* Pixel -> grid position, the ground and its light, kept until the canvas changes size or view. */
-  const id = [view, look, w].join();
+  const id = [view, w].join();
   if (cv.track?.id !== id) {
     const pos = { gx: new Float32Array(W * H), gy: new Float32Array(W * H) },
       place = (x, y) => lonlat((x + 0.5) / fold, (y + 0.5) / fold),
@@ -606,13 +593,12 @@ async function drawTrack(cv, view, k, t, look = "relief", between = 0) {
       pos.gx[p] = (lo - g.w) / g.step;
       pos.gy[p] = (g.n - la) / g.step;
     }
-    const [ground, shade] = await Promise.all([relief(W, H, place, box, L.tone), relief(W, H, place, box, "shade")]);
+    const [ground, shade] = await Promise.all([relief(W, H, place, box, "night"), relief(W, H, place, box, "shade")]);
     cv.track = { id, pos, ground, shade };
   }
   const { pos, ground, shade } = cv.track;
-  ctx.fillStyle = L.tone === "night" ? "#303132" : "#ffffff";
+  ctx.fillStyle = L.ground;
   ctx.fillRect(0, 0, w, h);
-  ctx.globalAlpha = L.ground;
   ctx.drawImage(ground, 0, 0, w, h);
   ctx.globalAlpha = RAIN;
   ctx.drawImage(
@@ -623,7 +609,7 @@ async function drawTrack(cv, view, k, t, look = "relief", between = 0) {
     h,
   );
   ctx.globalAlpha = 1;
-  polylines(ctx, lines.westStates, to, ...L.state);
+  polylines(ctx, lines.westStates, to, ...L.border);
   polylines(ctx, lines.west, to, ...L.coast);
   const px = (x, y) => to(g.w + x * fold2, g.n - y * fold2),
     seen = [];
@@ -709,13 +695,13 @@ async function drawTrack(cv, view, k, t, look = "relief", between = 0) {
 }
 
 /* The flow map: canvas, layer name, frame number (or the time to show) -> draws it. Returns read(x, y), the pointer's text. */
-async function drawFlow(cv, layer, k, at0, model = "phys") {
+async function drawFlow(cv, layer, k, at0, model = "phys", dir = "data/") {
   const L = LAYERS[layer],
-    base = `data/${MODELS[model].file}`,
+    base = dir + MODELS[model].file,
     [g, extra, other, normal, lines] = await Promise.all([
-      getJSON(layer === "diff" ? "data/flow-ai-height.json" : base + "height.json"),
+      getJSON(layer === "diff" ? dir + "flow-ai-height.json" : base + "height.json"),
       L.file ? getJSON(`${base}${L.file}.json`) : null,
-      layer === "diff" ? getJSON("data/flow-height.json") : null,
+      layer === "diff" ? getJSON(dir + "flow-height.json") : null,
       getJSON("assets/normal500.json"),
       getJSON("assets/outline.json"),
     ]);
@@ -857,12 +843,12 @@ const WASATCH = [
   ["Snowbasin", -111.857, 41.21, 1, 0],
 ];
 
-async function drawSnow(cv, region, first, last, ours, sites, close, look = "relief") {
-  const K = LOOKS[look],
+async function drawSnow(cv, region, first, last, ours, sites, close, dir = "data/") {
+  const K = LOOK,
     [g, lines, pic, light] = await Promise.all([
-      getJSON(`data/snow-${region}.json`),
+      getJSON(`${dir}snow-${region}.json`),
       getJSON("assets/outline.json"),
-      terrain(`${region}-${K.tone}`),
+      terrain(`${region}-night`),
       terrain(`${region}-shade`),
     ]);
   const mer = (la) => (Math.asinh(Math.tan((la * Math.PI) / 180)) * 180) / Math.PI,
@@ -891,11 +877,10 @@ async function drawSnow(cv, region, first, last, ours, sites, close, look = "rel
   const big = w > 520,
     [PW, PH, fold] = fine(w, h),
     lay = (c, p, k1) => c.drawImage(p, (g.w - v.w) * k1, (mer(v.n) - top) * k1, (g.e - g.w) * k1, (top - mer(g.s)) * k1);
-  ctx.fillStyle = K.tone === "night" ? "#303132" : "#ffffff";
+  ctx.fillStyle = K.ground;
   ctx.fillRect(0, 0, w, h);
   if (pic) {
     ctx.imageSmoothingQuality = "high";
-    ctx.globalAlpha = K.ground;
     lay(ctx, pic, k);
     ctx.globalAlpha = 1;
   }
@@ -976,6 +961,6 @@ async function drawSnow(cv, region, first, last, ours, sites, close, look = "rel
       const s = sites.find((q) => Math.hypot(to(q.lon, q.lat)[0] - x, to(q.lon, q.lat)[1] - y) < 14);
       return s ? { v: own(s), name: s.name } : { v: val(v.w + x / k, mer(v.n) - y / k) };
     },
-    at: own,
+    until: g.frames.at(-1).morning,
   };
 }

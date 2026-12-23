@@ -8,7 +8,7 @@ Needs numpy, Pillow, shapely, scipy (for netCDF 3/4 reading: netCDF4) and networ
 - normal500.json the 1991-2020 average 500 hPa height for each month on the reanalysis's own 2.5 degree grid
                  (NOAA PSL, NCEP/NCAR Reanalysis 1), so the flow map can show ridges and troughs as a difference
                  from normal. The forecast is ECMWF's; the two systems differ by a few metres, far below what is drawn.
-- terrain-<picture>-<day|night|shade>.webp  the ground under the maps in PICTURES (AWS terrain tiles, Natural Earth lakes), in Web
+- terrain-<picture>-<night|shade>.webp  the ground under the maps in PICTURES (AWS terrain tiles, Natural Earth lakes), in Web
                  Mercator, so maps.js can lay the snow grid straight over a state and turn the big ones to its own projection.
 """
 import argparse
@@ -163,9 +163,8 @@ def normal(out):
 
 
 # Ground colour by height in metres, for a light page and a dark one. No green or blue on land: those are rain and snow on these maps.
-GROUND = {"day": ((0, "#efebe2"), (700, "#ebe4d6"), (1500, "#e3d9c8"), (2200, "#d8ccb9"), (2900, "#cbbeab"), (3400, "#d6cec2"), (4000, "#f3f1ed")),
-          "night": ((0, "#303132"), (700, "#353637"), (1500, "#3c3d3f"), (2200, "#444547"), (2900, "#4d4f51"), (3400, "#5b5d60"), (4000, "#75777a"))}
-WATER = {"day": "#d3dfe8", "night": "#191a1d"}
+GROUND = ((0, "#303132"), (700, "#353637"), (1500, "#3c3d3f"), (2200, "#444547"), (2900, "#4d4f51"), (3400, "#5b5d60"), (4000, "#75777a"))
+WATER = "#191a1d"
 # picture: (box, tile zoom). "wide" and "near" lie under the storm and flow maps.
 PICTURES = {**{k: (r, r["tile_zoom"]) for k, r in REGIONS.items()}, "wide": (TRACK, 6), "near": ({"w": -121, "e": -98, "s": 33.5, "n": 49}, 7)}
 
@@ -208,11 +207,11 @@ def water(r, shape):
 
 
 def terrain(out):
-    """terrain-<picture>-<day|night|shade>.webp: ground coloured by height under soft light from four sides, and that light alone."""
+    """terrain-<picture>-<night|shade>.webp: ground coloured by height under soft light from four sides, and that light alone."""
     from PIL import Image
     from scipy.ndimage import gaussian_filter
     for k, (r, z) in PICTURES.items():
-        if all((out / f"terrain-{k}-{t}.webp").exists() for t in (*GROUND, "shade")):
+        if all((out / f"terrain-{k}-{t}.webp").exists() for t in ("night", "shade")):
             continue                            # delete a picture to make it again
         el = heights(r, z)
         sea = gaussian_filter((el <= 0).astype("f4"), .6) if k == "wide" else np.zeros_like(el)
@@ -228,16 +227,14 @@ def terrain(out):
         shade = (shade + .05 * np.clip(dip / np.percentile(abs(dip), 95), -1, 1)) * (1 - wet)
         # the light alone, middle gray = flat ground: the page lays it over the snow colours, so the mountains show through them
         Image.fromarray(np.clip(128 * (1 + shade), 0, 255).astype("u1")).save(out / f"terrain-{k}-shade.webp", quality=75, method=6)
-        for tone, stops in GROUND.items():
-            hexes = np.array([[int(c[i:i + 2], 16) for i in (1, 3, 5)] for _, c in stops], "f4")
-            rgb = np.stack([np.interp(el, [m for m, _ in stops], hexes[:, i]) for i in range(3)], -1)
-            lake = np.array([int(WATER[tone][i:i + 2], 16) for i in (1, 3, 5)], "f4")
-            rgb = rgb * (1 - wet[..., None]) + lake * wet[..., None]
-            rgb = rgb * (1 + (.75 if tone == "day" else 1.1) * shade[..., None])
-            im = Image.fromarray(np.clip(rgb, 0, 255).astype("u1"))
-            p = out / f"terrain-{k}-{tone}.webp"
-            im.save(p, quality=80, method=6)
-            print("terrain", k, tone, im.size, p.stat().st_size)
+        hexes = np.array([[int(c[i:i + 2], 16) for i in (1, 3, 5)] for _, c in GROUND], "f4")
+        rgb = np.stack([np.interp(el, [m for m, _ in GROUND], hexes[:, i]) for i in range(3)], -1)
+        lake = np.array([int(WATER[i:i + 2], 16) for i in (1, 3, 5)], "f4")
+        rgb = (rgb * (1 - wet[..., None]) + lake * wet[..., None]) * (1 + 1.1 * shade[..., None])
+        im = Image.fromarray(np.clip(rgb, 0, 255).astype("u1"))
+        p = out / f"terrain-{k}-night.webp"
+        im.save(p, quality=80, method=6)
+        print("terrain", k, im.size, p.stat().st_size)
 
 
 def main():
