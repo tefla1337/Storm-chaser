@@ -93,7 +93,7 @@ def table(seed, sharp, bias=(1.0, 1.0), seasons=es.NEW, wins=es.WINDOWS):
 
 def swap(t):
     a, b = es.FAMILIES
-    return {k: r._replace(x={a: r.x[b], b: r.x[a]}, m={a: r.m[b], b: r.m[a]}) for k, r in t.items()}
+    return {k: r._replace(x={a: r.x[b], b: r.x[a]}, m={a: r.m[b], b: r.m[a]}, base={a: r.base[b], b: r.base[a]}) for k, r in t.items()}
 
 
 def read(t, old, w="3-5", n=1000):
@@ -125,6 +125,9 @@ draws = {k: np.ones(3) for k in {(int(s), int(b)) for s, b in zip(r.season, r.bl
 check(close(es.redraw_gain(good, "3-5", draws), es.pooled(good, "3-5")), "redrawing every block once gives the point value")
 d = es.block_draws(good, ("3-5",), 50)
 check(all(close(sum(v for (s, _), v in d.items() if s == q), len([1 for s, _ in d if s == q])) for q in es.NEW), "blocks are redrawn within each winter")
+
+sh = es.refit(good, "shared")["CLN", "3-5"]
+check(close(es.factors(sh, "ecmwf"), es.factors(sh, "gefs")) and close(es.factors(es.refit(good, "none")["CLN", "3-5"], "gefs"), 1), "stress checks: one factor for both, or none")
 
 # --- fair CRPS ---
 rng = np.random.default_rng(5)

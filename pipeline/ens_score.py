@@ -36,8 +36,9 @@ SPLIT_RATIO, SPLIT_GAP, STORM_DAYS, MIN_STORMS = 1.5, 0.30, 5, 20
 WET = 0.50
 D1 = dt.timedelta(days=1)
 
-# One place and window: arrays by row. x[family] is (row, member) raw inches; m[family] its mean.
-Rows = collections.namedtuple("Rows", "day season block y x m")
+# One place and window: arrays by row. x[family] is (row, member) raw inches; m[family] its mean; base[family] what its
+# factor is fitted on (its own mean, by the rules), or None for no factor.
+Rows = collections.namedtuple("Rows", "day season block y x m base")
 
 
 # ---------- reading ----------
@@ -92,25 +93,36 @@ def load(data_dir, seasons):
 
 def make_rows(rows, first):
     x = {f: np.array([r[3][f] for r in rows], float) for f in FAMILIES}
+    m = {f: v.mean(axis=1) for f, v in x.items()}
     return Rows([r[0] for r in rows], np.array([r[1] for r in rows]),
                 np.array([(r[0] - first[r[1]]).days // BLOCK_DAYS for r in rows]),
-                np.array([r[2] for r in rows], float), x, {f: v.mean(axis=1) for f, v in x.items()})
+                np.array([r[2] for r in rows], float), x, m, dict(m))
 
 
 def era(rows, seasons):
     k = np.isin(rows.season, seasons)
     return Rows([d for d, i in zip(rows.day, k) if i], rows.season[k], rows.block[k], rows.y[k],
-                {f: v[k] for f, v in rows.x.items()}, {f: v[k] for f, v in rows.m.items()})
+                {f: v[k] for f, v in rows.x.items()}, {f: v[k] for f, v in rows.m.items()}, {f: v[k] for f, v in rows.base.items()})
+
+
+def refit(table, how):
+    """Written after the result was seen: 'none' = no factor; 'shared' = one factor for both families, fitted on their average,
+    the nearest thing here to the charts' one terrain step for both."""
+    def base(r):
+        return dict.fromkeys(FAMILIES, None if how == "none" else (r.m["ecmwf"] + r.m["gefs"]) / 2)
+    return {k: r._replace(base=base(r)) for k, r in table.items()}
 
 
 # ---------- the score ----------
 def factors(rows, fam, weight=None):
     """Factor for each row, from the era's other winters only. weight: (draw, row) counts, or None for the data as it is."""
     w = np.ones((1, len(rows.y))) if weight is None else weight
+    if rows.base[fam] is None:
+        return np.ones(w.shape)
     out = np.empty(w.shape)
     for s in np.unique(rows.season):
         other = rows.season != s
-        out[:, ~other] = ((w[:, other] @ rows.y[other]) / (w[:, other] @ rows.m[fam][other]))[:, None]
+        out[:, ~other] = ((w[:, other] @ rows.y[other]) / (w[:, other] @ rows.base[fam][other]))[:, None]
     return out
 
 
@@ -355,6 +367,20 @@ def report(table, gaps):
     for w in WINDOWS:
         for f, (b, bins) in odds_table(new, w).items():
             L.append(f"| Days {w} | {f} | {b:.4f} | " + " | ".join("none" if not n else f"{100 * q:.0f}% / {100 * h:.0f}% ({n})" for _, _, n, q, h in bins) + " |")
+    L += ["", "## After the result was seen: the same gain with other corrections (stress check, no verdict)", "",
+          "| Correction | Region | " + " | ".join(f"Days {w}, 95%" for w in WINDOWS) + " |", "|---|---|" + "---|" * len(WINDOWS)]
+    for how, name in (("shared", "One factor for both families"), ("none", "None, raw grid output")):
+        t = refit(new, how)
+        for reg, one in [("All", REGIONS)] + [(k, {k: v}) for k, v in REGIONS.items()]:
+            L.append(f"| {name} | {reg} | " + " | ".join(f"{pc(pooled(t, w, one))}, {rg(pct(redraw_gain(t, w, block_draws(t, (w,)), one), 2.5, 97.5))}" for w in WINDOWS) + " |")
+    L += ["", "Split storms with one shared factor: average miss in inches, ECMWF / GEFS / middle."]
+    for w in SPLIT_WINDOWS:
+        t = refit(new, "shared")
+        st = split_storms(t, w)
+        _, fac, _, r = split_reading(st, block_draws(t, (w,)))
+        L.append(f"- Days {w}: {len(st)} storms, " + (" / ".join(f"{fac[k]:.2f}" for k in ("ecmwf", "gefs", "middle"))
+                 + f"; ECMWF minus GEFS {r['ecmwf', 'gefs'][0]:+.2f} to {r['ecmwf', 'gefs'][1]:+.2f}, GEFS minus middle {r['gefs', 'middle'][0]:+.2f} to {r['gefs', 'middle'][1]:+.2f}, "
+                 f"ECMWF minus middle {r['ecmwf', 'middle'][0]:+.2f} to {r['ecmwf', 'middle'][1]:+.2f}" if st else "none"))
     L += ["", "## Windows left out (all six winters)", ""]
     L += [f"- {NAMES[p]}, days {w}: " + ", ".join(f"{k} {n}" for k, n in sorted(c.items())) for (p, w), c in sorted(gaps.items()) if c] or ["None."]
     return "\n".join(L) + "\n"
