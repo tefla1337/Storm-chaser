@@ -88,3 +88,12 @@ def main(folder, cache):
 
 if __name__ == "__main__":
     main(*map(pathlib.Path, sys.argv[1:3]))
+
+
+# RESULT (run once, Dec 23 2026; rule 0c6be9c, code 8a92041). December, own cell then high cell: average miss over the six stations 6.75, 6.20 mph (-8%); over 10% worse only at Loveland Pass; lower in
+#   100% of redraws: speed PASSES. Direction 469, 472 of 516 hours, at no station over 5 points down: PASSES.
+#   Miss, mph: Steamboat 4.1, 3.6; Alta 9.1, 8.1; Snowbird 12.7, 10.1; Jackson 6.4, 6.8; Snowmass 4.5, 3.8; Loveland Pass 3.7, 4.7. Printed only: hours of 25+ mph called 25+ at Alta 9, 21 of 40, at
+#   Snowbird 14, 36 of 55; false calls 16, 20 and 14, 12.
+# Highlands (descriptions; the reviewer had already seen a cell like it): miss 8.7, 4.9; direction 38, 48 of 62. The first look, at Snowmass's cell: 7.3; 50 of 62, and 113 against 71 of 120 in November.
+# Not all of it is height: Snowmass's own cell is lower than Highlands' and still did better, and in Utah the high cell is only 42 ft higher but stands elsewhere. Where a cell stands matters too.
+# Limits: one fall and one half-December; Alta and Snowbird share one high cell, so they are not two separate checks. Picking the better cell mountain by mountain would be choosing after the result.
