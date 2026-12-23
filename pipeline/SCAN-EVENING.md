@@ -1,9 +1,7 @@
 # Evening write-up, 5 am check and quiet morning log
 
-**DRAFT, not in force: no scheduled run follows this file.** `pipeline/SCAN.md` is what runs. This file says only what
-differs from it: where a step here links there, do that section as written, plus the differences beside the link.
-Reasons, how the trial is judged, and the start and switch checklists: `pipeline/SCAN-NOTES.md`, "Evening edition" (not part
-of a run's read). Sections 1 to 5 describe the system after the switch; in the trial week [section 6](#6-trial-week) comes first.
+**SUPERSEDED Dec 23 2026, never in force: no run follows this file.** The two updates (`pipeline/SCAN.md`) and the 5 am check
+(`pipeline/SCAN-5AM.md`) replaced this evening-only plan (`DECISIONS.md`, Dec 23). Kept only because `pipeline/test_forecast_labels.py` still reads it: delete both together.
 
 | Run | Clock (MT) | Message to his phone |
 |---|---|---|
@@ -30,10 +28,10 @@ Run `python3 pipeline/check_freshness.py --evening` before anything else, and do
 7. [Think](SCAN.md#2-think): **tomorrow first**, then the week, then the long range, ending with the [draft call](SCAN.md#draft-call-and-live-trips).
 8. On the draft call, before it is written up: a [live trip](SCAN.md#draft-call-and-live-trips)'s blind second forecast if due, and the avalanche and road lines, for every Tier 3 GO too.
 9. Rows ([section 5](#5-what-each-run-logs)): [forecast](SCAN.md#write-step-4-forecast-log), [single morning](SCAN.md#single-morning-number), [expert log](SCAN.md#expert-log), [expert rows](SCAN.md#expert-rows), [timing](SCAN.md#when-it-falls).
-10. Lines made by code, in this order: `nws` rows ([section 5](#5-what-each-run-logs)), [Jackson shadow](SCAN.md#jackson-headline-shadow), [band and odds](SCAN.md#band-and-odds-by-code), [picture](SCAN.md#picture-by-code), each in its morning form (no `--afternoon`).
+10. Lines made by code, in this order: `nws` rows ([section 5](#5-what-each-run-logs)), [Jackson shadow](SCAN.md#jackson-headline-shadow), [band and odds](SCAN-NOTES.md#band-and-odds-by-code), [picture](SCAN-NOTES.md#picture-by-code), each in its morning form (no `--afternoon`).
 11. [Open calls, `TODO.md` verify line, decision row, "Did you ski" line](SCAN.md#write-step-3-open-calls-and-the-decision-log). The "Did you ski" line may be asked the same evening.
-12. [What to write](#what-to-write); [radar line](SCAN.md#write-step-2-radar-line); [web app's overview](SCAN.md#the-web-apps-overview), every section written anew, **the AI one included**, from the newest `compare.json`. Headings end `(YYYY-MM-DD, evening)`; only the AI one's differs: `(YYYY-MM-DD, run <run>)`; on Thursdays the season note's words ([step 5](SCAN.md#write-step-5-thursdays-the-weekly-season-note): "The bar right now", chases, storm list, log line).
-13. [System problem](SCAN.md#write-step-6-system-problems), if any. [Inputs as issued](SCAN.md#inputs-as-issued) **every evening except on WORDS ONLY, even with no row to log**: without that record no row of the evening counts. If it says today's record is already committed (a morning brief ran by mistake): run it again with `--replace`, and write that day's brief file anew. Then [`brief_check.py`](SCAN.md#write-step-7-check-for-skipped-steps-then-commit) (no `--afternoon`).
+12. [What to write](#what-to-write); [radar line](SCAN.md#write-step-2-radar-line); [web app's overview](SCAN.md#the-web-apps-overview), headed `## Overall (YYYY-MM-DD, evening)`; on Thursdays the season note's words ([step 5](SCAN.md#write-step-5-thursdays-the-weekly-season-note): "The bar right now", chases, storm list, log line).
+13. [System problem](SCAN.md#write-step-6-system-problems), if any. [Inputs as issued](SCAN.md#inputs-as-issued) **every evening except on WORDS ONLY, even with no row to log**: without that record no row of the evening counts. If it says today's record is already committed (a morning brief ran by mistake): run it again with `--replace`, and write that day's brief file anew. Then [`brief_check.py`](SCAN.md#write-step-7-check-save-then-commit) (no `--afternoon`).
 14. **One commit** (`Evening brief YYYY-MM-DD`) with the rows, the issue record and the overview heading. Then `python3 pipeline/check_freshness.py --evening --push`:
     - STOP, already written, too early or not switched on: drop the commit (`git reset --hard origin/main`), push nothing; the message is that line.
     - Any other STOP ("can't reach GitHub", "can't be used"), or a push that fails for the network: **keep the commit, never reset.** Ask again every 5 minutes, up to 6 times. Still no: send the write-up as the message, first line `Not saved to GitHub: <the STOP line>`.
@@ -63,12 +61,12 @@ The [Always](SCAN.md#always) list, with these differences. **Every source is quo
 | Roads | Tonight's status, not tomorrow's | One line with the time checked, for a Tier 3 GO or a [live trip](SCAN.md#draft-call-and-live-trips) |
 
 ### What to write
-**`live/briefs/YYYY-MM-DD.md`, dated the evening it is written**, in the format and [writing rules](SCAN.md#rules-for-the-writing) of [Write step 1](SCAN.md#write-step-1-the-brief), with these differences:
-- **Days by name everywhere** ("Wednesday", not "tomorrow"): the app still shows these words the next morning.
+**`live/briefs/YYYY-MM-DD.md`, dated the evening it is written**, in the format and [writing rules](SCAN.md#rules-for-the-writing) of [Write step 1](SCAN.md#write-step-1-the-state-detail), with these differences:
+- **Days by name everywhere** ("Wednesday", not "tomorrow"), the overview included: the app still shows these words the next morning.
 - **Bold opening:** is tomorrow worth it, where, and when the snow falls. Then the week's or season's headline, if there is one. A new trip GO or WATCH may go first.
 - **`## Tomorrow (Wed 12/23)`** is a new section, first after the picture. In this order:
   1. The call: GO, WATCH or SKIP with the pick and the alternative. No call: "nothing to chase", and whether it is a nice, OK or rough day to be out, and why: the app's own tag (`git show origin/site:data/app.json` after fetching `site`: `sites.<CODE>.days`).
-  2. For each resort in play (none in play: only the best one or two), one bullet: the **24 h number** for that morning's report; **how much of it is already down**; [after the lifts close](SCAN.md#snow-after-the-lifts-close-in-the-brief); 5 am to first chair; to noon; after noon; the heaviest hours. Name the source, run and age.
+  2. For each resort in play (none in play: only the best one or two), one bullet: the **24 h number** for that morning's report; **how much of it is already down**; [after the lifts close](SCAN.md#snow-after-the-lifts-close-in-words); 5 am to first chair; to noon; after noon; the heaviest hours. Name the source, run and age.
      - The number is ours if we logged one, else NBM's, called NBM's. No new amount of ours without a row.
      - "Already down" is in words only (most, about half, little): NBM's 24 h in `latest/nbm.md` against NBM's 4 pm to 5 am in `latest/hours.md`. They cover slightly different hours, so never print the difference.
      - Snow that falls after 5 am is on the next day's report.
@@ -77,7 +75,7 @@ The [Always](SCAN.md#always) list, with these differences. **Every source is quo
   5. At a GO: the avalanche line and the road line.
   6. One line: what would change this by 5 am, and whether a 5 am check will run.
 - **One home per number:** the code-made lines (range, band, odds, "after the lifts close" bullet) and the reasoning stay in the region's section, where `brief_check.py` looks. Tomorrow gives the most likely, the timing and one sentence of why, and links the region.
-- **`## What fell`:** today's reports from `live/reported.csv` in the usual table, the [reported since-close line](SCAN.md#snow-after-the-lifts-close-in-the-brief), then one line per call that covered this morning: called, reported, over or under. If a window is still open, say so and don't grade it.
+- **`## What fell`:** today's reports from `live/reported.csv` in the usual table, the [reported since-close line](SCAN.md#snow-after-the-lifts-close-in-words), then one line per call that covered this morning: called, reported, over or under. If a window is still open, say so and don't grade it.
 - **Region sections:** every region gets one. Nothing in play there tomorrow: write it as the morning brief does. Something in play: keep the code-made lines and the reasoning, link Tomorrow for the day itself, and give the prose to the day after tomorrow on.
 - **Days lines** start tomorrow: three days from the NWS page, then days 4 to 7 in words.
 - **Data gaps** also names: which 12z runs were in, the family run used, the age of the oldest expert post used.
@@ -117,7 +115,7 @@ Otherwise, done by about 5:20, for the resorts that row names (`site`, `alt_site
 7. **Log it, every time the check runs, before the message:** one [`call` row](SCAN.md#write-step-3-open-calls-and-the-decision-log) for each region checked, `writer` ending `/5am`, "kept" included (first word of the note: `kept`, `switched` or `cancelled`; a cancelled day is a SKIP). **`ski_from` = `ski_to` = today**, even when the call covers more days: a longer row would stand in the app and the next brief as the call for the days after. `best_day` is today if it was already, else blank. The evening's call is the one graded. Never a forecast, timing or expert row.
 8. **Write it, in this one place each:**
    - Brief: append `## 5 am check (Wed 12/23)` at the end of the newest evening file, 4 to 8 lines: the pick and whether it changed and why; new snow; hours to come; avalanche; roads. Change nothing above it.
-   - Overview: put one sentence first under `## Overall (…)`, starting `**Wednesday 5:15 am:**`. It goes there, not in the Headline, and is the one place in the overview that may name the call. Leave every heading and date alone, or the app drops the section.
+   - Overview: put one sentence first under `## Overall (…)`, starting `**Wednesday 5:15 am:**`. Leave the heading and its date alone, or the app drops the section.
 9. Commit (`5 am check YYYY-MM-DD`), push. The message is those same lines, pick first, with the file's link.
 
 ## 4. Quiet morning log (10:07 MT)
@@ -151,7 +149,7 @@ How each row is graded: `pipeline/score_forecasts.py` header, "Evening edition" 
 - The expert log's `scan` column has only `morning` and `afternoon`: the evening writes `afternoon`.
 
 ## 6. Trial week
-Sun Dec 27 to Sat Jan 2 (default). The morning scan and the afternoon look run exactly as now. **The morning brief is the one he acts on and the one that counts.** The quiet morning log is not trialled: the full scan does its work.
+Planned for Sun Dec 27 to Sat Jan 2; never run (superseded Dec 23). The morning scan and the afternoon look run exactly as now. **The morning brief is the one he acts on and the one that counts.** The quiet morning log is not trialled: the full scan does its work.
 
 **Evening write-up, 17:47** (after the 17:17 look has finished). All of section 1 is done in a scratch copy, `/tmp/eve`, where `live/` and `TODO.md` are set back to last midnight: the scripts work there unchanged and this morning's call isn't in it. Only `live/evening/` goes back to the repo.
 **Start**, in the clone's folder. **No `--evening` gate:** it answers STOP until the switch. This is the gate instead: no `READY` (started before 17:00 or from 21:00 on, today's already there, or an error) means stop, `No trial evening today: <why>.`
@@ -177,4 +175,4 @@ git add live/evening && git commit -qm "Evening trial $D" && git push origin HEA
 ```
 Push refused, or GitHub out of reach: `git pull --rebase`, push again, every 5 minutes, up to 6 times. Never reset. **Message:** as in step 15, the TRIAL line first. If its call for any day differs from the logged one (now open `live/decisions.csv`), the next line says how.
 
-**5 am check, 5:07.** Section 3 on the real `live/decisions.csv`: it checks the logged call and its row goes there, since he may act on it. It reads last evening's Tomorrow section in `live/evening/<yesterday>.md` and adds its lines at the end of that file (no such file: message only). It leaves the overview (both copies) and `live/briefs/` alone.
+**5 am check, 5:07.** Section 3 on the real `live/decisions.csv`: it checks the logged call and its row goes there, since he may act on it. It reads last evening's Tomorrow section in `live/evening/<yesterday>.md` and adds its lines at the end of that file (no such file: message only). It leaves the overview and `live/briefs/` alone.

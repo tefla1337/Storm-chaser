@@ -117,6 +117,14 @@ def test_a_storm_under_way_keeps_its_call():
     assert got["CLN"][0]["change"]["by"] == 2
 
 
+def test_a_storm_the_afternoon_moved_shows_its_new_mornings():
+    cols = "issued,site,start,end,snow_from,snow_to,snow_lo,snow_ml,snow_hi,source,writer\n"
+    line = lambda a, b, ml, who: f"2026-12-22,JHRV,{a},{b},{a},{b},{ml / 2},{ml},{ml * 2},system,m/{who}\n"
+    d = temp_main(forecasts=cols + line("2026-12-25", "2026-12-27", 10, "scan") + line("2026-12-26", "2026-12-27", 7, "afternoon"))
+    got = ad.our_calls(d, NOW.date())[1]["JHRV"]
+    assert [(c["first"], c["last"], c["ml"]) for c in got] == [("2026-12-26", "2026-12-27", 7)]
+
+
 def test_experts_keep_the_newest_post_of_48_hours():
     head = "read_utc,issued_utc,author,region,url,summary\n"
     d = temp_main(experts=head

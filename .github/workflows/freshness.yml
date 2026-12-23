@@ -5,6 +5,7 @@ name: Data freshness check
 # missing after the 12th, or an ensemble model saved fewer runs than its cadence two days running
 # or the Utah RRFS charts have stopped being read or the short-range NBM and HRRR save has stopped,
 # or the snow-by-the-hour page on flow has stopped being refreshed
+# or the summit wind or lift status save has stopped
 # or (once the app is written twice a day) the 10 am or 5:15 pm update is missing
 # (pipeline/check_freshness.py).
 # Dispatched by cron-job.org twice a day; the cron is a fallback, since GitHub skips most crons here.

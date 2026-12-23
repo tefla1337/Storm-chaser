@@ -1,0 +1,83 @@
+{
+ "Name": "Arapahoe Basin",
+ "LastUpdate": "2026-12-23T14:02:20-0700",
+ "MountainAreas": [
+  {
+   "Name": "Front Side Terrain",
+   "Lifts": [
+    {
+     "Id": 1011,
+     "Name": "Black Mountain Express Lift",
+     "Status": "Open",
+     "UpdateDate": "2026-11-20T10:55:31-0700"
+    },
+    {
+     "Id": 1010,
+     "Name": "Lenawee Express Lift",
+     "Status": "Open",
+     "UpdateDate": "2026-11-20T10:55:31-0700"
+    }
+   ]
+  },
+  {
+   "Name": "Pallavicini",
+   "Lifts": [
+    {
+     "Id": 1014,
+     "Name": "Pallavicini Lift",
+     "Status": "Open",
+     "UpdateDate": "2026-12-23T09:06:26-0700"
+    }
+   ]
+  },
+  {
+   "Name": "Molly Hogan",
+   "Lifts": [
+    {
+     "Id": 1012,
+     "Name": "Molly Hogan Lift",
+     "Status": "Open",
+     "UpdateDate": "2026-11-25T09:33:34-0700"
+    },
+    {
+     "Id": 1017,
+     "Name": "Molly's Magic Carpet ",
+     "Status": "Open",
+     "UpdateDate": "2026-12-19T10:06:48-0700"
+    },
+    {
+     "Id": 1018,
+     "Name": "Pika Place Carpet ",
+     "Status": "Open",
+     "UpdateDate": "2026-11-25T09:33:37-0700"
+    }
+   ]
+  }
+ ],
+ "CurrentConditions": {
+  "Base": {
+   "Name": "--",
+   "FeedSavedTime": "--",
+   "TemperatureF": "--",
+   "WindDirection": "--",
+   "WindStrengthMph": "--",
+   "WindGustsMph": "--"
+  },
+  "MidMountain": {
+   "Name": "Mid-Mountain",
+   "FeedSavedTime": "2026-12-23T14:02:20-0700",
+   "TemperatureF": "-14",
+   "WindDirection": "West",
+   "WindStrengthMph": 14,
+   "WindGustsMph": "--"
+  },
+  "Summit": {
+   "Name": "--",
+   "FeedSavedTime": "--",
+   "TemperatureF": "--",
+   "WindDirection": "--",
+   "WindStrengthMph": "--",
+   "WindGustsMph": "--"
+  }
+ }
+}

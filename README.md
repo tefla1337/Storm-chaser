@@ -33,7 +33,7 @@ HRRR and deterministic RRFS charts are direct reads. A successful `plumes` job d
 that any short-range product was checked.
 
 **Forecast.** A scheduled Claude run follows [`pipeline/SCAN.md`](pipeline/SCAN.md) around 10:00 MT,
-after the morning expert posts. It reads the latest runs alongside the [playbook](playbook/method.md),
+after the morning expert posts, and writes the web app's words, numbers and calls. It reads the latest runs alongside the [playbook](playbook/method.md),
 open storm logs, season note and recent decisions. The brief states where the forecast departs from
 the National Weather Service (NWS), OpenSnow or the model guidance, and why. Subscriber sources
 use a signed-in desktop browser. The data workflows run independently of that machine.
@@ -240,8 +240,8 @@ Junction, WPC and CPC outlooks, OpenSnow and Jim Steenburgh’s posts. [Addition
 depend on the storm, including WeatherBell multi-run charts and Seth Linden’s Colorado reports.
 The brief’s **Moved the call** line identifies inputs that changed an amount, date or decision.
 
-**Afternoon update.** The 17:17 MT second look runs daily through the January 3, 2027 review.
-It lists which 12 UTC products arrived. The December 13 update still had the 00 UTC Utah plume.
+**Afternoon update.** A second run at 17:17 MT, daily, writes the next ski day first, then whatever the
+12 UTC runs changed. It lists which 12 UTC products arrived. The December 13 update still had the 00 UTC Utah plume.
 The [weekly season note](live/season-2026-27.md) tracks base, open terrain, availability and
 the remaining trips against which the next storm is judged.
 

@@ -2,7 +2,7 @@
 """Fail loudly when the outside timer or a data job stops (Dec 17 2026).
 
 GitHub fires few scheduled runs on this repo, so flow, plumes and obs are dispatched by cron-job.org
-(pipeline/README.md, "External trigger"). Eight checks, any of which makes the run exit 1 (red X and
+(pipeline/README.md, "External trigger"). Nine checks, any of which makes the run exit 1 (red X and
 GitHub's failed-run email):
 1. Timer: flow and plumes are each dispatched hourly by cron-job.org; the scan adds only 2-3 a day. Fewer
    than MIN_DISPATCHES in the last 12 h means the timer has stopped (one token and account serve all three
@@ -47,6 +47,9 @@ GitHub's failed-run email):
    (YYYY-MM-DD)` = 10 am, `(YYYY-MM-DD, afternoon)` = 5:15 pm) must be the newest one due: the 10 am one from 1 pm MT, the 5:15 pm one from 8 pm
    (score_forecasts.UPDATE_DUE; the web app's own note uses the same hours). The 04:40 UTC dispatch (9:40 pm MST) sees a missed 5:15 pm. A missed 10 am
    is seen only by a run between 1 pm and the 5:15 pm update: the 20:10 UTC one (1:10 pm MST).
+9. Summit wind and lift status (Dec 23 2026; summit_wind.py, branch summit-wind): a resort's feed not read for LIFTS_LIMIT_H, or no
+   new hour of station wind read for WIND_LIMIT_H (a fill of old hours does not count). A failing feed does not
+   turn its own hourly job red; it is named here. A branch or file that does not exist yet is "not started" until SUMMIT_STARTS.
 
 Usage: python3 pipeline/check_freshness.py            (reads GitHub through `gh api`)
 """
@@ -57,6 +60,7 @@ from zoneinfo import ZoneInfo
 import score_forecasts as sf
 import shortrange_save as srs
 import snow_hours
+import summit_wind
 from archive_storms import season_branch
 
 REPO = "tefla1337/Storm-chaser"
@@ -109,6 +113,11 @@ SHORTRANGE_FILES = 3   # newest day files read: today's and yesterday's hold eve
 # a lost 00z stretches it to about 14 h (06z).
 HOURS_LIMIT_H = 16
 HOURS_STARTS = datetime(2026, 12, 25, tzinfo=timezone.utc)
+
+# Lift feeds are read about hourly after flow runs, so the same 14 h as flow. Wind is read about once a day (summit_wind.MIN_AGE_H);
+# 60 h lets two daily saves be missed. NOAA keeps its files, so a late wind save loses nothing; the lift feeds keep no past.
+LIFTS_LIMIT_H, WIND_LIMIT_H = 14, 60
+SUMMIT_STARTS = datetime(2026, 12, 30, tzinfo=timezone.utc)
 
 
 def parse(ts):
@@ -309,6 +318,36 @@ def check_hours(names, now, limit=HOURS_LIMIT_H):
     return lines, bad
 
 
+def check_summit(saved, now):
+    """saved: {"lifts": rows of lifts/log.csv, "wind": rows of wind/hours.csv} on summit-wind, each NOT_STARTED if it does not exist
+    and None if unreadable. Returns (lines, failing)."""
+    lines, bad = [], []
+    for part, limit in (("lifts", LIFTS_LIMIT_H), ("wind", WIND_LIMIT_H)):
+        rows, name = saved[part], f"summit {part}"
+        if rows == NOT_STARTED and now < SUMMIT_STARTS:
+            lines.append(f"ok    {name}: not started (checked from {SUMMIT_STARTS:%Y-%m-%d})")
+            continue
+        if rows is None or rows == NOT_STARTED:
+            lines.append(f"STOP  {name}: could not read it on the summit-wind branch")
+            bad.append(name)
+            continue
+        if part == "lifts":   # every resort past the limit is named; the one read longest ago gives the age
+            never = datetime.min.replace(tzinfo=timezone.utc)
+            good = {k: never for k in summit_wind.SOURCES} | {r["resort"]: summit_wind.when(r["fetched_utc"]) for r in rows if r["status"] == "ok"}
+            late = [k for k in summit_wind.SOURCES if (now - good[k]).total_seconds() / 3600 > limit]
+            last = min(good[k] for k in summit_wind.SOURCES)
+            last, name = None if last == never else last, name + (f" ({', '.join(late)})" if late else "")
+        else:
+            last = summit_wind.last_recent(rows)
+        age = (now - last).total_seconds() / 3600 if last else None
+        ok = last is not None and age <= limit
+        lines.append(f"{'ok   ' if ok else 'STALE'} {name}: "
+                     + (f"last good save {age:.1f} h ago (limit {limit} h)" if last else "no good save yet"))
+        if not ok:
+            bad.append(name)
+    return lines, bad
+
+
 def check_updates(text, now):
     """text: live/overview.md on main, or None if unreadable. Returns (lines, failing)."""
     due = sf.update_due(now)
@@ -459,6 +498,21 @@ def hours_names():
     return None if names is None else names.splitlines()
 
 
+def summit_saved():
+    """What check_summit reads. Files are read as git blobs: the contents API returns nothing over 1 MB, which log.csv passes in a season."""
+    paths = {"lifts": "lifts/log.csv", "wind": "wind/hours.csv"}
+    tree = gh(f"repos/{REPO}/git/trees/{summit_wind.BRANCH}?recursive=1", '.tree[] | .path + " " + .sha')
+    if not tree:
+        return dict.fromkeys(paths, NOT_STARTED if branch_missing(summit_wind.BRANCH) else None)
+    shas = dict(line.rsplit(" ", 1) for line in tree.splitlines())
+    out = {}
+    for part, path in paths.items():
+        blob = gh(f"repos/{REPO}/git/blobs/{shas[path]}", ".content") if path in shas else None
+        out[part] = (NOT_STARTED if path not in shas else
+                     list(csv.DictReader(io.StringIO(base64.b64decode(blob).decode()))) if blob else None)
+    return out
+
+
 def charts_wanted(cfg, now):
     """False when plumes.json fetches no RRFS pictures (no sites, or past rrfs_until)."""
     until = cfg.get("rrfs_until")
@@ -485,8 +539,9 @@ def main(now=None):
     r_lines, r_bad = (check_shortrange(shortrange_rows(now), now) if shortrange_wanted(now)
                       else ([f"ok    short-range save: over for the season (last run date {srs.LAST})"], []))
     h_lines, h_bad = check_hours(hours_names(), now)
+    w_lines, w_bad = check_summit(summit_saved(), now)
     e_lines, e_bad = check_updates(overview_text() if sf.STANDING_START else None, now)
-    print("\n".join(t_lines + d_lines + s_lines + p_lines + c_lines + u_lines + r_lines + h_lines + e_lines))
+    print("\n".join(t_lines + d_lines + s_lines + p_lines + c_lines + u_lines + r_lines + h_lines + w_lines + e_lines))
     if t_bad:
         print("\nThe outside timer seems to have stopped: check the cron-job.org jobs (enabled? History page "
               "answers 204?) and the token's expiry (pipeline/README.md, 'External trigger').")
@@ -513,10 +568,14 @@ def main(now=None):
     if h_bad:
         print(f"\nThe snow-by-the-hour page is not being refreshed ({', '.join(h_bad)}): look for a \"snow_hours\" warning in the "
               "flow workflow's recent logs. NOAA keeps the files; the next good check catches up.")
+    if w_bad:
+        print(f"\nThe save for the storm maps has stopped ({', '.join(w_bad)}): open the summit_wind workflow's recent runs; a resort named here may have changed its feed (its reason is in"
+              " lifts/log.csv). NOAA keeps the "
+              "wind files and the next good run catches up; lift status and resort sensors missed now are lost.")
     if e_bad:
         print("\nA written update is missing. Is the PC on, the Claude app open, and the task's run finished (History; a run can stop on a permission "
               "prompt)? Run it late if it still helps: until it comes, the older forecast stands and the app says how old it is.")
-    return 1 if (t_bad or stale or s_bad or p_bad or short or u_bad or r_bad or h_bad or e_bad) else 0
+    return 1 if (t_bad or stale or s_bad or p_bad or short or u_bad or r_bad or h_bad or w_bad or e_bad) else 0
 
 
 if __name__ == "__main__":
