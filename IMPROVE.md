@@ -14,13 +14,13 @@ process, advocate.
   for details, and nothing measures that. It also puts five models side by side with our call, which can pull a decision toward the wettest one: on its first
   day the American members had 19" for Alta's Dec 23 report, and the NBM 5". *Proposal:* at the Jan 10 review, ask which sections he used and what he still opened
   elsewhere; cut what went unused, and add only what sent him away. Once the scorecard has a first reading, show each model's record at that resort beside its number. *Dec 22:* first answer: he still opened WeatherBELL's European run for the storm track; now in the app. *Dec 22, second look:* the paragraphs he asked for (`live/overview.md`) add a daily writing step to a scan that already skips some; if they are missing or just repeat the brief by Jan 10, drop them.
-- [accuracy] **The brief's ensemble family amounts between two mornings are read by eye, and Jackson's Christmas ones were wrong.**
-  *Evidence:* the American family for reports Dec 25-27 was logged as 10", 11.5" and 12" on Dec 20, 21 and 22; the saved pixel readings give
-  13.4", 14.4" and 17.6". On Dec 22 the snow was put in the wrong day (Sunday to Monday logged ~9", was 4.8"). Dec 22's SKIP cited "both
-  families at 8-12""; they were at 8" and 18". Totals by one morning were read well at Alta (27 vs 27.1). The saved readings were on
-  `runs-2026-27` five hours before the brief, unread by the scan. *Proposal:* a command that prints both families for given report mornings, and a
-  scan step that quotes it (branch `build/family-totals`). (Claude, Dec 22)
+- [accuracy] **The past winters hold too few storms for most wind claims.** *Evidence:* of six claims tried at three mountains on 2021-26, one passed (A1), one was too thin. A real 25% miss
+  would have passed 7 to 9 times in 100 for A2 (`research/PLAN.md` §15) and 7 to 21 for A1 (§12); a 50% miss 24 to 52 and 24 to 70. Each round costs a design, a scorer and two reviews. *Proposal:*
+  before the next claim is designed, work out its counts and its chance of passing on invented reports, and put that to Aybars first, so a round likely to end in "not shown" is his choice. (Claude, Dec 22)
 
+- [accuracy] **We held a belief about ECMWF and GEFS that no test backed, and said past ensembles did not exist when a free archive had them.** *Evidence:* `research/PLAN.md` §1 (Dec 15) ruled out ensemble history after checking
+  one provider and sizing NOAA's raw files; dynamical.org's copy took 6 minutes to read, and the test (`research/backtest.md`, "ECMWF against GEFS") found ECMWF's average miss about a tenth smaller on corrected gauge water (raw, GEFS runs about a fifth wetter than ECMWF at Alta and Jackson, and drier at Steamboat), with neither shown closer at Alta; it does not grade the charts. *Proposal:* the same archive can answer
+  question 2's open half, how wide a brief's range should be from the real ensembles, on six winters now instead of at season's end. (Claude, Dec 22)
 - [accuracy] **The Dec 20 review summary combines NBM pairs the scorecard now declares incomparable.** *Evidence:* the review line reports “1.6 vs NBM 1.5” across five scored snow calls. The current scorecard correctly separates two resort-point pairs (our mean absolute error 2.0" vs NBM 2.5") from three old plume-point pairs 6–8 km away (ours 1.3" vs NBM 0.7"). Combining them can reverse the baseline comparison and violates the matched-pair rule. *Proposal:* replace that review sentence with both labelled figures and keep future review summaries split until the old rows are validly backfilled. (ChatGPT, 2026-12-22)
 
 - [process] **The scan's instructions leave some points open or say them two ways; the split (PR 142) kept the words.** *Evidence:* the
@@ -31,7 +31,7 @@ process, advocate.
   forecast, Jackson's avalanche line) by lead time (`ROADMAP.md` §2, `method.md` "Decision stages by lead time") or only if it isn't a SKIP
   (`method.md` "COMMIT or SKIP"; Jackson's SKIP on Dec 22, 3 days out, ran no blind call); (7) a forecast row's `end` when its first report
   is tomorrow's: the last report morning (Dec 21 rows) or the day before it (Jackson, Dec 19 and 20); (8) how a run opens the project-memory
-  file: the dry run found no such file or memory folder; (9) which page to read for roads: only UDOT, WYDOT and CDOT are named; (10) whether
+  file: the dry run found no such file or memory folder, and copying a chat's decisions and `Decision log row:` lines rests on it; (9) which page to read for roads: only UDOT, WYDOT and CDOT are named; (10) whether
   a short NWS update with a long-term section counts as "latest full". *Proposal:* Aybars settles (6), since it decides when the blind call
   runs; Claude proposes one wording for each of the others in one PR, with a method bump if a read changes. (Claude, Dec 22)
 - [process] **The Dec 22 morning scan skipped steps that `brief_check.py` doesn't catch.** *Evidence:* its brief against the dry run's, from the
@@ -39,14 +39,8 @@ process, advocate.
   line for Jackson (3 days out, see (6) above), and no weekend amount for A-Basin, Copper or Snowmass, where the file asks for one line per
   Colorado resort. That scan read the old, unsplit file. *Proposal:* watch the first week under the Run order; for what is still skipped, add a
   check, or move the sections needed only on some days (about 20 KB) to files opened on a trigger. (Claude, Dec 22)
-- [process] **A forecast chat moved the GO and the decision log never heard.** *Evidence:* on Dec 22, before the lifts opened, a chat changed the day's pick from
-  Winter Park to Copper and he skied Copper. It wrote "for the record" in its answer and no row; the row came in that afternoon because he pasted the chat. `PROJECT_INSTRUCTIONS.md` never
-  mentions `live/decisions.csv`, and `pipeline/SCAN.md` Write step 3's fallback for a chat that can't push covers his answers, not calls. *Proposal:* the chat instructions say to
-  append the `call` row at once, or, when it can't push, to say the call back in one fixed line (region, day, resort, call, confidence, time); the next scan copies that line, marked as added
-  late. (Claude, Dec 22)
-- [accuracy] **"Go elsewhere if the lift goes on hold" is too quick a switch on a storm morning.** *Evidence:* that chat said to leave Copper for Winter Park if Sierra went on hold. Sierra was held for avalanche
-  work at 8:55 am and posted open at 9:56, on a day he rated 4/5. One day. *Proposal:* tell a routine morning hold, which `playbook/sites/colorado-local.md` already expects, from a wind hold or a closure for the
-  day, and name a time to wait until. The same chat could not get HRRR and did not read the avalanche forecast; `pipeline/avalanche.py` now prints the second. (Claude, Dec 22)
+- [process] **A forecast chat could not get HRRR on a storm morning.** *Evidence:* the Dec 22 chat that moved the pick to Copper said so, and used RRFS, NBM and
+  the NWS grid instead. *Proposal:* find out why (which page or feed it tried), then give chats one readable source or a line saying to skip it. (Claude, Dec 22)
 - [accuracy] **The Alta forecast-wind log grades an older wind than the brief will use (Claude, Dec 22 2026).** *Evidence:* ECMWF's 00Z run has been saved 17 to 31 minutes after the log's 4 am MST cutoff
   every day so far, so the log reads a run 17 or 23 h old, while a 10 am brief reads a newer one after the stake's day has begun. *Proposal:* keep the cutoff (it is what makes the log honest); at the April review, say
   that the log's hit rate is for what was known when the stake's day began, not for a later brief.
@@ -345,6 +339,9 @@ where they belong: memory, a site file, ROADMAP).
 
 ## Done
 History is in the git log; older entries were pruned on Dec 21.
+- Dec 22: [accuracy] Ensemble family amounts were read off the plume by eye, Jackson's Christmas ones wrongly → `pipeline/fam_total.py` prints them from the saved pixel readings and the scan quotes it (m6).
+- Dec 22: [process] A chat moved the GO and logged no row → chats append their own `call` row, or end with a `Decision log row:` line the next scan copies (`PROJECT_INSTRUCTIONS.md`, `SCAN.md` Write step 3).
+- Dec 22: [accuracy] "Go elsewhere if the lift goes on hold" switched too fast → a routine avalanche hold gets a time to wait until (`playbook/chase-rules.md`).
 - Dec 22: [weight] `SCAN.md` mixed steps with dates, reasons and history → steps and a run-order list stay in `SCAN.md`; the rest is in `SCAN-NOTES.md`, not read by the scan (no step changed).
 - Dec 22: [process] A day-trip GO could rest on snow its main grade doesn't count → allowed as a "storm day" with the timing spelled out (Aybars; `playbook/chase-rules.md`).
 - Dec 22: [accuracy] Snow-only revision took the storm's water final call away → the last row with all three water numbers keeps it (`score_forecasts.py` header, "Water final call").

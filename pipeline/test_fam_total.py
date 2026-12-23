@@ -1,0 +1,243 @@
+#!/usr/bin/env python3
+"""Offline checks for pipeline/fam_total.py. No network, no pytest: python3 pipeline/test_fam_total.py (exits 1 on a failure)."""
+import contextlib
+import datetime as dt
+import io
+import json
+import pathlib
+import sys
+import tempfile
+
+HERE = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import fam_total as ft  # noqa: E402
+
+NOW = dt.datetime(2026, 12, 22, 17, tzinfo=dt.timezone.utc)   # 10 am MST
+EC = [1, 1, 2, 2, 3, 3, 3, 4, 5, 6, 7, 8, 9, 10, 10, 10]      # every 6 h from the run's start + 6 h, 4 days
+GE = [3, 5, 6, 7, 8, 9, 9, 9, 10, 12, 14, 16, 18, 20, 20, 21]
+
+
+def saved(run, ecmwf=EC, gefs=GE, shared=(), missing=(), lat=43.587, **kw):
+    """One saved reading; `shared` steps carry the overlap flag for both, `missing` ones have no European line."""
+    t0 = ft.run_time(run)
+    flags = ["overlap" if i in shared else "" for i in range(len(gefs))]
+    return {"run": run, "status": "read", "reason": "", "title": {"lat": lat, "lon": -110.871, "members": 82},
+            "in_per_px": 0.1, "y_range": [0.0, 60.0], "T": {"gefs": 15.0, "ecmwf": 15.0},
+            "times": [f"{t0 + dt.timedelta(hours=6 * i + 6):%Y-%m-%dT%H:%MZ}" for i in range(len(gefs))],
+            "ecmwf": [None if i in missing else x for i, x in enumerate(ecmwf)], "gefs": list(gefs),
+            "flags": {"gefs": flags, "ecmwf": ["missing: line not found" if i in missing else x for i, x in enumerate(flags)]},
+            **kw}
+
+
+def run(*files, first="2026-12-24", last="2026-12-25", site="JHRV", now=NOW, text=None):
+    """(exit code, stdout, stderr) with these files saved; nothing else may appear in the folder."""
+    with tempfile.TemporaryDirectory() as t:
+        d = pathlib.Path(t) / "utah" / f"{ft.uf.SITES.get(site, 'x')}-fam"
+        d.mkdir(parents=True)
+        for j in files:
+            (d / f"{j['run']}.json").write_text(json.dumps(j))
+        if text:
+            (d.parent / "alta").mkdir()
+            (d.parent / "alta" / f"{text['run']}.json").write_text(json.dumps(text))
+        before, out, err = sorted(pathlib.Path(t).rglob("*")), io.StringIO(), io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            code = ft.main([site, first, last, "--runs", t], now)
+        assert sorted(pathlib.Path(t).rglob("*")) == before, "it writes nothing"
+    return code, out.getvalue(), err.getvalue()
+
+
+def test_subtracts_5am_to_5am_and_splits_by_morning():
+    # 00z Dec 22: step 5 = 12z Dec 23, step 9 = 12z Dec 24, step 13 = 12z Dec 25
+    code, out, err = run(saved("2026122200"))
+    assert (code, err) == (0, "")
+    assert "snow Wed 12/23 5 am to Fri 12/25 5 am MST" in out and "started 17 h ago" in out and "43.587 -110.871" in out
+    assert 'European: 7.0". By report morning: Thu 12/24 3.0", Fri 12/25 4.0"\n' in out, out
+    assert 'American: 11.0". By report morning: Thu 12/24 3.0", Fri 12/25 8.0"\n' in out, out
+    assert 'For the brief: European ensemble 7", American 11" (00z Tue 12/22 run).' in out
+    assert "NOTE" not in out and "none saved" in out
+
+
+def test_small_amounts_keep_a_decimal_in_the_brief_line():
+    code, out, _ = run(saved("2026122200", ecmwf=[x / 4 for x in EC]))
+    assert code == 0 and 'European ensemble 1.8"' in out, out
+
+
+def test_overlap_at_the_start_prints_the_possible_error():
+    # both carry 9.0 at 12z Dec 23 (T = 1.5"); clear European readings: 8.2 before, 11 after; American 8 and 12
+    ec, ge = [8.2] * 5 + [9] + [11] * 7 + [14] * 3, [8] * 5 + [9] + [12] * 7 + [20] * 3
+    code, out, _ = run(saved("2026122200", ec, ge, shared=[5]))
+    assert code == 0
+    assert 'European: 3.5 to 5.8". By report morning: Thu 12/24 0.5 to 2.8", Fri 12/25 3.0"\n' in out, out
+    assert 'American: 9.5 to 12.0"' in out and "the two lines hide each other at Wed 12/23 5 am\n" in out, out
+    assert 'European ensemble 4 to 6", American 10 to 12" (00z' in out, "ranges apart: the families can be told apart\n" + out
+
+
+def test_overlap_ruled_out_by_its_own_later_reading():
+    # Jackson Dec 22 2026's shape: the shared 9.0 is the American line's, since the European reads 8.2 six hours later
+    ec, ge = [9] * 6 + [8.2] + [11] * 6 + [14] * 3, [9] * 6 + [10] + [12] * 6 + [20] * 3
+    code, out, _ = run(saved("2026122200", ec, ge, shared=range(6)))
+    assert code == 0
+    assert 'European: 5.8 to 6.5"' in out and 'European ensemble 5.8 to 6.5", American' in out, out
+    assert 'The bare subtraction, 5.0", is ruled out' in out, out
+    assert 'American: 11.0". By' in out, "the visible line is its own, so no range\n" + out
+
+
+def test_the_bare_subtraction_is_only_ruled_out_outside_the_range():
+    # Jackson Dec 13 2026's shape: both ends moved by clear readings, and 14.0 - 9.0 = 5.0 still lies inside the range
+    ec, ge = [9] * 6 + [8.2] + [11] * 6 + [14, 13.4, 13.4], [9] * 6 + [10] + [12] * 6 + [14, 20, 20]
+    j = saved("2026122200", ec, ge, shared=[*range(6), 13])
+    out = run(j)[1]
+    assert 'European: 4.3 to 5.9"' in out and "hide each other at Wed 12/23 5 am and Fri 12/25 5 am" in out, out
+    assert "ruled out" not in out, out
+
+
+def test_both_families_on_the_shared_value_is_not_agreement():
+    ec, ge = [9] * 14 + [14] * 2, [9] * 14 + [20] * 2      # neither has a clear reading before the window's end
+    out = run(saved("2026122200", ec, ge, shared=range(14)))[1]
+    assert 'European ensemble 0.0 to 3.0", American 0.0 to 3.0"; the two lines overlap, so the families can\'t be told apart (00z' in out, out
+
+
+def test_no_change_is_printed_when_either_side_is_a_range():
+    old = saved("2026122100", ecmwf=[*EC, 11, 11], gefs=[*GE, 22, 22])
+    hid = saved("2026122200", [9] * 6 + [8.2] + [11] * 6 + [14] * 3, [9] * 6 + [10] + [12] * 6 + [20] * 3, shared=range(6))
+    out = run(hid, old)[1]
+    assert '00z Mon 12/21: European 5.0", now 5.8 to 6.5" (a range: no change in inches can be read), American 10.0", now +1.0' in out, out
+    old = saved("2026122100", ecmwf=[*EC, 11, 11], gefs=[*EC, 22, 22], shared=[9])      # hidden in the older run instead
+    out = run(saved("2026122200"), old)[1]
+    assert '00z Mon 12/21: European 4.0 to 6.0", now 7.0" (a range' in out, out
+
+
+def test_a_newer_run_that_should_be_up_is_named():
+    j = saved("2026122200")
+    assert "NEWER RUN MAY" not in run(j)[1], "17 h, the morning scan"
+    out = run(j, now=dt.datetime(2026, 12, 23, 0, 17, tzinfo=dt.timezone.utc))[1]      # 17:17 MT, the afternoon look
+    assert "A NEWER RUN MAY BE UP: 12z Tue 12/22 should have posted" in out, out
+
+
+def test_overlap_that_contradicts_both_sides_is_refused():
+    ec = [9.4] * 5 + [9] + [8.2] * 10
+    j = saved("2026122200", ec, shared=[5])
+    j["flags"]["ecmwf"][6:] = ["overlap"] * 10
+    j["ecmwf"][6:] = [20] * 10
+    j["flags"]["ecmwf"][15], j["ecmwf"][15] = "", 10
+    r = run(j)[1]                       # clear readings 9.4 before and 10 after: the end can't be 20
+    assert "European: NO FIGURE, the two lines hide each other at Fri 12/25 5 am and its own readings either side disagree" in r, r
+
+
+def test_missing_point_gives_that_family_no_figure():
+    code, out, _ = run(saved("2026122200", missing=[5]))
+    assert code == 0 and "European: NO FIGURE, no reading at Wed 12/23 5 am (missing: line not found)" in out, out
+    assert "European ensemble no figure, American 11\"" in out
+    code, out, _ = run(saved("2026122200", missing=[9]))   # only inside the window: the total stands, the split doesn't
+    assert 'European: 7.0". By report morning: Thu 12/24 no reading, Fri 12/25 no reading' in out, out
+
+
+def test_a_misread_step_is_not_used():
+    code, out, _ = run(saved("2026122200", gefs=[*GE[:5], 2, *GE[6:]]))   # a total that falls: plausible() fails it
+    assert code == 0 and "American: NO FIGURE, no reading at Wed 12/23 5 am (falls below an earlier step (8))" in out, out
+
+
+def test_refused_file_falls_back_to_the_run_before_and_says_so():
+    bad = {"run": "2026122200", "status": "refused", "reason": "time axis"}
+    code, out, err = run(bad)
+    assert (code, out) == (1, "") and "no family total, JHRV" in err and "picture refused: time axis" in err, err
+    code, out, _ = run(bad, saved("2026122112"))
+    assert code == 0 and "NOT THE NEWEST RUN: run 00z Tue 12/22 not used: picture refused: time axis" in out
+    assert "run 12z Mon 12/21 (started 29 h ago)" in out
+
+
+def test_window_outside_the_run():
+    code, out, err = run(saved("2026122200"), last="2026-12-27")
+    assert (code, out) == (1, "") and "its chart ends Fri 12/25 5 pm, before Sun 12/27 5 am" in err, err
+    code, out, err = run(saved("2026122200"), first="2026-12-22", last="2026-12-22")
+    assert code == 1 and "it began after the window starts (Mon 12/21 5 am)" in err, err
+    code, out, _ = run(saved("2026122112"), first="2026-12-22", last="2026-12-22")   # starts with the window: 0" at hour 0
+    assert code == 0 and 'European: 2.0"' in out, out
+
+
+def test_earlier_runs_go_back_a_day_over_the_same_mornings():
+    half = saved("2026122112", ecmwf=[x / 2 for x in EC])   # 12z Dec 23 = step 7, 12z Dec 25 = step 15: 5 - 2 = 3.0
+    day = saved("2026122100", ecmwf=[*EC, 11, 11], gefs=[*GE, 22, 22], lat=43.6)   # steps 9 and 17: 11 - 6 and 22 - 12
+    code, out, _ = run(saved("2026122200"), half, day, saved("2026122000"))
+    assert code == 0
+    tail = out.split("earlier runs:\n")[1].splitlines()
+    assert tail[0] == '    12z Mon 12/21: European 3.0", now +4.0, American 12.0", now -1.0', tail
+    assert tail[1] == '    00z Mon 12/21: European 5.0", now +2.0, American 10.0", now +1.0; read at another point (43.6 -110.871)', tail
+    assert len(tail) == 2, "stops at the first run a day older"
+
+
+def test_a_missing_day_compares_with_the_run_before_it():
+    long = saved("2026122000", ecmwf=[*EC, *[12] * 8], gefs=[*GE, *[30] * 8])
+    code, out, _ = run(saved("2026122200"), long)
+    assert code == 0 and '00z Sun 12/20: European 2.0", now +5.0, American 10.0", now +1.0' in out, out
+
+
+def test_stale_marked_then_refused():
+    j = saved("2026122200")
+    assert "STALE" not in run(j, now=NOW + dt.timedelta(hours=8))[1]
+    out = run(j, now=NOW + dt.timedelta(hours=20))[1]
+    assert "(STALE, 37 h old)" in out and "(00z Tue 12/22 run, STALE)" in out, out
+    code, out, err = run(j, now=NOW + dt.timedelta(hours=32))
+    assert (code, out) == (1, "") and "is 49 h old: too old" in err, err
+    assert run(j, now=NOW - dt.timedelta(hours=18))[0] == 1, "a run from after `now` is not read"
+
+
+def test_alta_needs_its_text_run():
+    ts = saved("2026122200")["times"]
+    text = {"run": "2026122200", "tables": {"snow_total": {"times": ts, "rows": {"Min": [0] * 16, "Max": [19] * 16}}}}
+    code, _, err = run(saved("2026122200"), site="CLN")
+    assert code == 1 and "no text run for the pooled Min-Max check" in err, err
+    code, out, _ = run(saved("2026122200"), site="CLN", text=text)
+    assert code == 0 and 'European: 7.0"' in out and "American: NO FIGURE, no reading at Fri 12/25 5 am (outside the pooled" in out, out
+
+
+def test_split_check():
+    def fam(e, g):
+        return {"ecmwf": {"total": e}, "gefs": {"total": g}}
+    def say(e, g, site="JHRV", lead=3, mornings=3):
+        return ft.split_check(fam(e, g), site, lead, mornings)
+    assert "SPLIT: the middle of the two is 13 to 14\"" in say((8.6, 10.3), (17.6, 17.6)), "Jackson, Dec 25 to 27 2026"
+    assert say((6.0, 6.0), (10.0, 10.0)).startswith("SPLIT: the middle of the two is 8\"") and "Colorado" not in say((6.0, 6.0), (10.0, 10.0))
+    assert 'is 9" (rounded to the European' in say((10.4, 10.4), (6.0, 6.0), "STORM") and 'is 8" (rounded' in say((6.1, 6.1), (11.0, 11.0), "STORM")
+    assert "2 or 3 mornings and this is 4" in say((6.0, 6.0), (12.0, 12.0), mornings=4) and "this is 1" in say((6.0, 6.0), (12.0, 12.0), mornings=1)
+    assert 'is 6" (rounded' in say((3.0, 3.0), (8.999999999999998, 8.999999999999998), "STORM"), "a whole-inch middle stays"
+    assert "stops at the morning 9" in say((6.0, 6.0), (12.0, 12.0), lead=8) and "SPLIT:" in say((6.0, 6.0), (12.0, 12.0), lead=7)
+    assert "hide each other" in say((3.0, 12.0), (4.0, 13.0))
+    assert say((6.0, 6.0), (9.9, 9.9)) == say((9.0, 9.0), (13.1, 13.1)) == "Split check: no split.", "under 4 in, or under 1.5 times"
+    assert "may be a split" in say((5.0, 8.0), (10.0, 10.0)) and "middle of" not in say((5.0, 8.0), (10.0, 10.0))
+    assert say((0.0, 0.0), (4.0, 4.0)).startswith("SPLIT")
+    for lead, want in ((2, "covers first mornings"), (3, "SPLIT:"), (8, "SPLIT:"), (9, "covers first mornings")):
+        assert want in say((6.0, 6.0), (12.0, 12.0), lead=lead, mornings=2), lead
+    assert "can't be made" in ft.split_check({"ecmwf": {"why": "x"}, "gefs": {"total": (1, 1)}}, "JHRV", 3, 3)
+
+
+def test_split_line_is_printed_and_counts_from_the_run():
+    ec, far = EC + [11, 11, 12, 12], GE + [30, 32, 34, 36]
+    for now in (NOW, NOW + dt.timedelta(hours=20)):      # the same run read a day later gives the same line
+        out = run(saved("2026122200", ecmwf=ec, gefs=far), now=now, first="2026-12-25", last="2026-12-26")[1]
+        assert "SPLIT: the middle of the two is" in out, out
+    out = run(saved("2026122200", ecmwf=ec, gefs=far), first="2026-12-24", last="2026-12-26")[1]
+    assert "days after the run's date and this is 2" in out, out
+
+
+def test_plain_refusals():
+    for want, kw in (("only CLN, JHRV", {"site": "GTFM"}), ("last morning is before", {"last": "2026-12-23"})):
+        code, out, err = run(saved("2026122200"), **kw)
+        assert (code, out) == (1, "") and want in err, err
+    assert "no saved run" in run()[2]
+    j = saved("2026122200")
+    del j["flags"]
+    assert "unreadable file" in run(j)[2]
+
+
+if __name__ == "__main__":
+    fails = 0
+    for name, f in sorted(globals().items()):
+        if name.startswith("test_") and callable(f):
+            try:
+                f()
+                print("ok  ", name)
+            except Exception as e:  # noqa: BLE001
+                fails += 1
+                print("FAIL", name, repr(e))
+    sys.exit(1 if fails else 0)

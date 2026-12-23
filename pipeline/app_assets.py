@@ -8,8 +8,8 @@ Needs numpy, Pillow, shapely, scipy (for netCDF 3/4 reading: netCDF4) and networ
 - normal500.json the 1991-2020 average 500 hPa height for each month on the reanalysis's own 2.5 degree grid
                  (NOAA PSL, NCEP/NCAR Reanalysis 1), so the flow map can show ridges and troughs as a difference
                  from normal. The forecast is ECMWF's; the two systems differ by a few metres, far below what is drawn.
-- terrain-<region>.webp  shaded relief for each map in app_maps.REGIONS (AWS terrain tiles), in Web Mercator, so
-                 app.js can lay the snow grid straight over it. terrain-track.webp: the same under the storm track map (sea flat).
+- terrain-<picture>-<day|night>.webp  the ground under the maps in PICTURES (AWS terrain tiles, Natural Earth lakes), in Web
+                 Mercator, so maps.js can lay the snow grid straight over a state and turn the big ones to its own projection.
 """
 import argparse
 import concurrent.futures as cf
@@ -158,40 +158,80 @@ def normal(out):
     print("normal", v.shape)
 
 
-def terrain(out):
-    from PIL import Image
-    for k, r in {**REGIONS, "track": {**TRACK, "tile_zoom": 6}}.items():
-        if (out / f"terrain-{k}.webp").exists():
-            continue                            # delete a picture to make it again
-        z = r["tile_zoom"]
-        n = 256 * 2 ** z
-        px = lambda lon, lat: ((lon + 180) / 360 * n, (1 - math.asinh(math.tan(math.radians(lat))) / math.pi) / 2 * n)
-        (x0, y0), (x1, y1) = px(r["w"], r["n"]), px(r["e"], r["s"])
-        tx, ty = range(int(x0 // 256), int(x1 // 256) + 1), range(int(y0 // 256), int(y1 // 256) + 1)
-        big = np.zeros((256 * len(ty), 256 * len(tx)), "f4")
+# Ground colour by height in metres, for a light page and a dark one. No green or blue on land: those are rain and snow on these maps.
+GROUND = {"day": ((0, "#efebe2"), (700, "#ebe4d6"), (1500, "#e3d9c8"), (2200, "#d8ccb9"), (2900, "#cbbeab"), (3400, "#d6cec2"), (4000, "#f3f1ed")),
+          "night": ((0, "#232838"), (700, "#262c3d"), (1500, "#2c3346"), (2200, "#353d53"), (2900, "#424b65"), (3400, "#535d7a"), (4000, "#707b98"))}
+WATER = {"day": "#d3dfe8", "night": "#141926"}
+# picture: (box, tile zoom). "wide" and "near" lie under the storm and flow maps.
+PICTURES = {**{k: (r, r["tile_zoom"]) for k, r in REGIONS.items()}, "wide": (TRACK, 6), "near": ({"w": -121, "e": -98, "s": 33.5, "n": 49}, 7)}
 
-        def tile(a):
-            im = Image.open(io.BytesIO(get(TILE.format(z=z, x=a[0], y=a[1])))).convert("RGB")
-            t = np.asarray(im, "f4")
-            return a, t[..., 0] * 256 + t[..., 1] + t[..., 2] / 256 - 32768
-        with cf.ThreadPoolExecutor(8) as ex:
-            for (a, b), t in ex.map(tile, [(a, b) for a in tx for b in ty]):
-                big[(b - ty[0]) * 256:(b - ty[0] + 1) * 256, (a - tx[0]) * 256:(a - tx[0] + 1) * 256] = t
-        oy, ox = ty[0] * 256, tx[0] * 256
-        el = big[round(y0 - oy):round(y1 - oy), round(x0 - ox):round(x1 - ox)]
-        if k == "track":
-            el = np.maximum(el, 0)
-        res = 156543 * math.cos(math.radians((r["n"] + r["s"]) / 2)) / 2 ** z
-        gy, gx = np.gradient(el, res)
-        ex_ = 7 if k == "track" else 2.2       # a slope looks flatter the bigger the pixel
-        sl, az, alt = np.arctan(ex_ * np.hypot(gx, gy)), math.radians(315), math.radians(45)
-        asp = np.arctan2(gy, -gx)
-        hs = np.clip(math.sin(alt) * np.cos(sl) + math.cos(alt) * np.sin(sl) * np.cos((math.pi / 2 - az) - asp), 0, 1)
-        flat = math.sin(alt)                    # flat ground = 128, so app.js can lay it on with "hard-light"
-        hs = np.where(hs < flat, hs / flat * 128, 128 + (hs - flat) / (1 - flat) * 127)
-        im = Image.fromarray(hs.astype("u1"))
-        im.save(out / f"terrain-{k}.webp", quality=62, method=6)
-        print("terrain", k, im.size, (out / f"terrain-{k}.webp").stat().st_size)
+
+def heights(r, z):
+    """Ground height in metres on the Web Mercator pixels of a box at a tile zoom (AWS terrain tiles)."""
+    from PIL import Image
+    n = 256 * 2 ** z
+    px = lambda lon, lat: ((lon + 180) / 360 * n, (1 - math.asinh(math.tan(math.radians(lat))) / math.pi) / 2 * n)
+    (x0, y0), (x1, y1) = px(r["w"], r["n"]), px(r["e"], r["s"])
+    tx, ty = range(int(x0 // 256), int(x1 // 256) + 1), range(int(y0 // 256), int(y1 // 256) + 1)
+    big = np.zeros((256 * len(ty), 256 * len(tx)), "f4")
+
+    def tile(a):
+        t = np.asarray(Image.open(io.BytesIO(get(TILE.format(z=z, x=a[0], y=a[1])))).convert("RGB"), "f4")
+        return a, t[..., 0] * 256 + t[..., 1] + t[..., 2] / 256 - 32768
+    with cf.ThreadPoolExecutor(8) as ex:
+        for (a, b), t in ex.map(tile, [(a, b) for a in tx for b in ty]):
+            big[(b - ty[0]) * 256:(b - ty[0] + 1) * 256, (a - tx[0]) * 256:(a - tx[0] + 1) * 256] = t
+    oy, ox = ty[0] * 256, tx[0] * 256
+    return big[round(y0 - oy):round(y1 - oy), round(x0 - ox):round(x1 - ox)]
+
+
+def water(r, shape):
+    """Lakes as a 0..1 mask on the same pixels, drawn at three times the size so their shores are smooth."""
+    from PIL import Image, ImageDraw
+    h, w = shape
+    im = Image.new("L", (3 * w, 3 * h))
+    m = lambda lat: math.asinh(math.tan(math.radians(lat)))
+    to = lambda x, y: ((x - r["w"]) / (r["e"] - r["w"]) * 3 * w, (m(r["n"]) - m(max(-80, min(80, y)))) / (m(r["n"]) - m(r["s"])) * 3 * h)
+    for name in ("ne_10m_lakes", "ne_10m_lakes_north_america"):
+        for f in json.loads(get(NE + name + ".geojson"))["features"]:
+            g = f["geometry"]
+            for p in ([] if not g else [g["coordinates"]] if g["type"] == "Polygon" else g["coordinates"]):
+                x, y = zip(*(c[:2] for c in p[0]))
+                if max(x) > r["w"] and min(x) < r["e"] and max(y) > r["s"] and min(y) < r["n"]:
+                    for k, ring in enumerate(p):
+                        ImageDraw.Draw(im).polygon([to(*c[:2]) for c in ring], fill=0 if k else 255)
+    return np.asarray(im.resize((w, h), Image.BOX), "f4") / 255
+
+
+def terrain(out):
+    """terrain-<picture>-<day|night>.webp: ground coloured by height under soft light from four sides."""
+    from PIL import Image
+    from scipy.ndimage import gaussian_filter
+    for k, (r, z) in PICTURES.items():
+        if all((out / f"terrain-{k}-{t}.webp").exists() for t in GROUND):
+            continue                            # delete a picture to make it again
+        el = heights(r, z)
+        sea = gaussian_filter((el <= 0).astype("f4"), .6) if k == "wide" else np.zeros_like(el)
+        wet = np.maximum(sea, water(r, el.shape))
+        el = np.maximum(el, 0)
+        gy, gx = np.gradient(gaussian_filter(el, .7))
+        steep = np.hypot(gx, gy)
+        up = .75 / np.percentile(steep[wet < .5], 95)       # the steep twentieth of each picture gets the same contrast at any zoom
+        sl, asp = np.arctan(up * steep), np.arctan2(gy, -gx)
+        lit = lambda az: math.sin(math.radians(50)) * np.cos(sl) + math.cos(math.radians(50)) * np.sin(sl) * np.cos(math.pi / 2 - math.radians(az) - asp)
+        shade = .5 * lit(315) + .2 * lit(270) + .2 * lit(360) + .1 * lit(225) - math.sin(math.radians(50))
+        dip = el - gaussian_filter(el, 14)                  # valleys a little darker, ridges lighter
+        shade = (shade + .05 * np.clip(dip / np.percentile(abs(dip), 95), -1, 1)) * (1 - wet)
+        for tone, stops in GROUND.items():
+            hexes = np.array([[int(c[i:i + 2], 16) for i in (1, 3, 5)] for _, c in stops], "f4")
+            rgb = np.stack([np.interp(el, [m for m, _ in stops], hexes[:, i]) for i in range(3)], -1)
+            lake = np.array([int(WATER[tone][i:i + 2], 16) for i in (1, 3, 5)], "f4")
+            rgb = rgb * (1 - wet[..., None]) + lake * wet[..., None]
+            rgb = rgb * (1 + (.75 if tone == "day" else 1.1) * shade[..., None])
+            im = Image.fromarray(np.clip(rgb, 0, 255).astype("u1"))
+            p = out / f"terrain-{k}-{tone}.webp"
+            im.save(p, quality=80, method=6)
+            print("terrain", k, tone, im.size, p.stat().st_size)
 
 
 def main():

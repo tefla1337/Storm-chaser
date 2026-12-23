@@ -57,4 +57,4 @@ and say which rule you're overriding and why. Surfacing a maybe-great storm beat
 In a chat (`method.md`, "Answer format"; the daily brief's format is `pipeline/SCAN.md` Write): REGION — dates — GO / WATCH / SKIP (confidence), why, phases, best
 window, what would change it, sources leaned on. Compare against the Colorado baseline and the
 season so far (`live/season-*.md`). At WATCH and up, add the two-part rarity read (`pipeline/SCAN.md`,
-"Rarity"): how rare from the resort-window table, what kind from `climo` ("rare ski storm" vs "rare wet storm"). Log it in `live/` if it could change a decision.
+"Rarity"): how rare from the resort-window table, what kind from `climo` ("rare ski storm" vs "rare wet storm"). Log it in `live/` if it could change a decision, and its row in `live/decisions.csv` (`method.md` §7).

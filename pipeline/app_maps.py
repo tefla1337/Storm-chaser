@@ -56,9 +56,9 @@ TRACK = {"w": -152, "e": -92, "s": 25, "n": 57, "step": 0.25}
 TRACK_HOURS = list(range(6, 361, 6))
 WET = "tpg5"
 REGIONS = {
-    "colorado": {"w": -109.2, "e": -104.4, "s": 36.9, "n": 41.1, "nx": 240, "tile_zoom": 8},
-    "utah": {"w": -112.75, "e": -110.55, "s": 39.95, "n": 41.65, "nx": 120, "tile_zoom": 9},
-    "wyoming": {"w": -111.75, "e": -109.65, "s": 42.95, "n": 44.55, "nx": 120, "tile_zoom": 9},
+    "colorado": {"w": -109.2, "e": -104.4, "s": 36.9, "n": 41.1, "nx": 240, "tile_zoom": 9},
+    "utah": {"w": -112.75, "e": -110.55, "s": 39.95, "n": 41.65, "nx": 120, "tile_zoom": 10},
+    "wyoming": {"w": -111.75, "e": -109.65, "s": 42.95, "n": 44.55, "nx": 120, "tile_zoom": 10},
 }
 MORNINGS = 10
 EC = "https://storage.googleapis.com/ecmwf-open-data/{d:%Y%m%d}/{d:%H}z/ifs/0p25/enfo/{d:%Y%m%d%H}0000-{f}h-enfo-ep"

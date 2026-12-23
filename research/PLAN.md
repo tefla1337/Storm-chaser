@@ -214,6 +214,7 @@ observation. Verified from returned data unless marked.
 - **No archived ensembles anywhere on Open-Meteo:** the ensemble host starts 2026-09-13 and returned
   empty members for October; the other hosts return empty member series. The only ensemble product kept is
   one ensemble mean from 2026.
+  *(Dec 22 2026: dynamical.org has both ensembles from October 2020; §14.)*
 - **Historical Forecast API** (lead about 0): precipitation and 700 hPa back to at least November 2020 for
   HRES and GFS. Useful for flow and temperature bins, not for forecast skill.
 - **Grid cells sit below the sites, most of all at Jackson:** JHRV (3,123 m) is at 2,067 to 2,484 m in
@@ -1722,6 +1723,152 @@ A "shown" result allows one proposal to Aybars. Nothing in `playbook/` changes h
 what happened, not a forecast. One 700 mb point serves both resorts: lake bands and shallow flow below it are invisible.
 **Built in** `pipeline/alta_snowbird.py`; tests `pipeline/test_alta_snowbird.py`, invented data.
 
+## 14. ECMWF or GEFS: which ensemble has been closer? (rules fixed Dec 22 2026, before any forecast was set beside a gauge)
+**Why (Aybars, Dec 22).** "We've kinda figured out ECMWF seems to be much better than GEFS (unless that's something we dont actually know)." We
+don't: no test here has compared them. **Gate:** how a brief weighs the two families when they split, as on the Dec 22 charts for Jackson's Christmas
+storm (18" GEFS, 9 to 10" ECMWF). Next use is any split 3 to 8 days out.
+
+**What §1 got wrong.** It says no ensemble history exists, and that past GEFS members need 1.9 million requests. dynamical.org now keeps both as point-readable
+archives: every 00z run since October 2020, every member (51 ECMWF, 31 GEFS), 0.25 degrees, free (CC BY 4.0). Checked Dec 22: no run date missing on either side,
+Nov 5 to Apr 15, six winters; ten sampled runs of each complete to 240 h. **The pull: about 11 GB read, about 10 minutes, a few MB kept**
+(measured on those ten: 8.4 MB an ECMWF run, 2.7 MB a GEFS run). This reopens the Dec 15 decision not to pull GEFS members; it runs only on Aybars's yes.
+
+**Seen before the rules were fixed.** `research/backtest.md`: single-run GFS wetter than IFS 0.25 at Collins, both too dry. `playbook/model-trust.md`: case notes both
+ways. The Dec 22 Jackson totals. From the archives: array shapes, missing counts, read times; no amount. The live chart grades were not opened.
+
+**What is compared.** Water, not snow: the gauges measure water, and turning it into inches would add a second guess.
+- **Forecast:** each family's mean (the thick lines on the Utah charts) at the gauge, bilinear from the four surrounding points. Both from the same 00z run, both out before 6 am MT.
+- **Windows,** counted from the morning the run is read (day 0): **days 1 to 2, 3 to 5, 6 to 8.** Never pooled. Issue days are those whose window lies in Nov 15 to Apr 15.
+- **Truth, one gauge a place:** Alta, the Collins stake (day = 11z to 11z); the rest SNOTEL (day = 08z to 08z): Jackson, Phillips Bench on Teton Pass; Steamboat, Tower;
+  Winter Park, Berthoud Summit; A-Basin, Grizzly Peak; Copper, Copper Mountain. A 3 h or 6 h step that straddles a day's edge is split by hours; past 144 h both families are first
+  summed to 6 h, because ECMWF has nothing finer. Snowbird's gauge is a second read for Utah and Independence Pass one for Aspen; neither is in the verdict. No Targhee.
+  The alta.com row dated D covers 11z on D to 11z on D+1.
+- **A gap** (a missing gauge day, a gauge total that falls, or any member blank in either family) drops the window for both families, and is counted.
+
+**Two readings, never mixed.**
+1. **Which sees storms better (the verdict).** Each family is first multiplied by its own factor per place and window: gauge total over forecast total in the *other* winters of the same
+   era. This takes out "always too dry here", which mostly reflects the coarse grid.
+2. **Which runs wetter (a description).** Forecast over gauge, raw, by place and window, and ECMWF over GEFS. This part bears most directly on the charts: they put both families through the same
+   terrain step, with no correction for either model's habits (Steenburgh, NOAA abstract, Nov 2024).
+
+**Eras.** ECMWF's ensemble went from 18 to 9 km on Jun 27 2023; GEFS stayed version 12 throughout. **The verdict uses the three winters since (2023-24 to 2025-26).** The three before are a
+separate check, never pooled in.
+
+**Score.** Average miss (absolute error) over every issue day, dry ones included, so nothing is picked by what fell. Each place's miss is divided by its average gauge water per window;
+Utah, Jackson and Colorado (its four places averaged) then count a third each. **Gain** = 1 minus ECMWF's miss over GEFS's: positive means ECMWF is closer. Where GEFS is ahead, its gain is
+1 minus GEFS's miss over ECMWF's, so both sides meet the same bar (applied redraw by redraw). Range: 95%, whole 10-day blocks
+of issue days redrawn within each winter, all places together, factors refitted each time, 10,000 times, seed 20261222.
+
+**Reading, days 3 to 5 is the main question.** The other two windows get the same words, marked "supporting". The first label that fits, top down, is the one.
+- **ECMWF closer:** the range clears 0; gain 5%+; positive in at least two of the three winters; the older winters do not clear 0 the other way; and the whole-spread score agrees (the
+  pooled gain on CRPS is also above 0). **Much closer:** all that, and gain 15%+.
+  CRPS here: the "fair" form, which does not reward ECMWF for having more members; every member multiplied by its family's factor; places and regions weighted as above, the division by gauge water included.
+- **GEFS closer / much closer:** the mirror image.
+- **About the same:** none of the above, and the whole range inside 10% either way.
+- **Leans ECMWF / leans GEFS:** none of the above, but the 80% range clears 0, all three winters point that way and CRPS agrees. Always said as "leans, not shown"; it changes no brief.
+- **Not decided:** anything else. Never worded as "no difference".
+
+**Expect only a big gap to be settled.** The reviewer's rough trial on invented data put the 95% range at about 10 points either side: a true gain of 20% was called every time, 8% about one
+time in five. So "leans" or "not decided" is a likely answer unless one family is about 15% closer.
+
+**When they split (the decision itself; own words; days 3 to 5 and 6 to 8 read separately; the three newer winters).** A split: after the factors, one family is 1.5+ times the other and they
+are 0.30"+ apart at a place. A region's issue day scores the average miss, in inches of water, over its split places, for ECMWF, GEFS and a plain half-and-half average. **One vote a storm:** in each
+region, take the issue day with the widest split (the gap in inches between the two factored means, averaged over its split places; ties to the earlier day), drop every other within 5 days
+either side, and repeat. The three regions' storms are then pooled into one reading a window. Forecasts alone pick the storms, and one storm cannot chain into the next.
+Each range below is 95%, on the storm-by-storm difference between two misses, redrawn 10,000 times in whole 10-day blocks within each winter, all regions together, so one weather system hitting two regions is not two independent votes.
+- **Follow ECMWF on a split:** 20+ storms; ECMWF's miss smaller than GEFS's *and* smaller than the average's, both ranges clear of 0; **and ECMWF's miss without any factor no larger than GEFS's**
+  on the same storms, because the charts carry no such factor. Mirror for GEFS.
+- **Use the middle:** the average's miss smaller than both, both ranges clear of 0, and no larger than either without factors. **Otherwise: not decided.** Under 20 storms: counts only.
+- Printed beside: how many storms each of the three was nearest on, with and without factors.
+
+**Printed beside, no verdict:** each region alone; windows where the two families average 0.50"+ (picked by forecasts, not by what fell); odds of 0.50"+ against how often it happened; each winter.
+
+**What a result can do.** One proposal to Aybars on how briefs weigh the families. Nothing in `playbook/` changes here. **How far it carries to the charts:**
+- **The verdict is on factored numbers, and the charts have no such factor.** They use a fixed terrain step that leaves each model's own wet or dry habit in. So the family that sees storms better
+  here can still be further off on a chart. Every statement of the verdict carries reading 2's wetness beside it, and nothing here is a grade of the charts.
+- Water only: a family can win on water and lose on inches through its snow ratio.
+- ECMWF changed again on May 12 2026 (cycle 50r1, same grid). No past winter has it. The live chart grades are the check on today's version, read on their own schedule.
+- 00z runs only; the afternoon briefs' 12z runs are untested.
+
+**Weak spots.** Three winters is few, and two of them set each factor. Gauges read to 0.1" and miss some windblown snow, the same for both families. Phillips Bench is about 6 miles from the Bowl.
+Averages of members favour whichever family is smoother; the CRPS condition is the guard. The archive is a third party's copy.
+
+**Order of work.** (1) `ens_archive.py`: the pull, plus a check of one run a family against the original files (NOAA's, ECMWF's), and a coverage page with counts only. (2) The scorer, tested on invented data: a planted
+better family is found, a planted tie is not called, swapping the families flips every sign, a factor never uses its own winter, 51 against 31 draws from one distribution score level on fair CRPS. (3) One run, one reading
+in `research/backtest.md`. Steps 1 to 3 are one PR, one builder and one reviewer on different models.
+## 15. Two more Alta flow claims: how long the northwest flow lasts, and south-southwest flow (design fixed Dec 22 2026, before any score)
+**Changed Dec 22 after the independent review (PR 147) and before any score.** A2's short days must now have a northwest 24 h mean too: without that, 65 of the 95 short days were in other flows, and
+invented reports holding nothing but §12's A1 result passed A2 in 34 of 100 tries. Now 2. The winter rule for A2 was loosened with it (marked below).
+
+**Why (Aybars, Dec 22).** The two Alta claims left from §12's list; "approved to start work". **Gate:** a pass on A2 could be put forward as a named reason to go above NBM at Alta
+(`playbook/model-trust.md`, "NBM calling 6" to under 12" the day before"), beside A1's. Next use: any northwest storm at Alta this winter. **A4 can change less:** its claim is
+that NBM is about right, so a yes only says there is no reason to leave it.
+
+**Not blind to.** §12's results on these same winters. What that gives away: cold northwest days (A1) ran at 2.07 times other flows and warmer northwest days at 1.03, so *any* northwest group beats other flows, and testing A2
+that way would only find A1 again. A4's days sit inside §12's other-flow days, which got 0.85" per inch called, so NBM may run a little high there too. **Not opened:** any figure by duration, or for 190 to 225 deg alone.
+
+| Claim | Days | Held to | The claim |
+|---|---|---|---|
+| **A2** | 24 h mean wind from 280 to 340 deg, and long: 18 or more of the 24 hours in that range, not necessarily in a row | short: the same mean wind but 6 to 17 such hours, same temperature class (24 h mean -10 C or colder, or warmer), similar call where there are enough short days | NBM falls short by more on long days |
+| **A4** | 24 h mean wind from 190 to 225 deg | NBM's own number | NBM is about right, unlike A3 |
+
+**The question for A2 is duration, not direction or cold.** Both groups are northwest on the 24 h mean and are matched on temperature, so A1's effect is on both sides.
+Rows, clocks, NBM's call, the 1"+ cutoff, storms, size bands (thin ones joined), the redraw of whole storms (10,000, seed 20261222) and the winters (test 2022-23 to 2025-26; less-used 2021-22 and 2022-23) are §12's.
+
+**A2's number.** On short days, inches that fell per inch NBM called, in each temperature class and size band. **The index is what fell on long days, divided by what those rates say should have.**
+Results, first match wins:
+1. **Too thin:** under 20 long or 20 short storms, under three winters that count (5+ long and 5+ short storms; §12 asked 10+ comparison days, which no winter has here, so (c) is a
+   coarse check: it can block a pass, never make one), or under 5 long storms in the less-used winters.
+2. **Fail:** the far end of the range (one-sided 95%) is under 1.10.
+3. **Pass:** (a) the near end, at one-sided 98.75% as in §12, is over 1.00; (b) more than half the storm votes are above the median short day of the same class and band; (c) no winter that counts, and (d) not the two
+   less-used winters together, point the other way; (e) 1.10" or more fell per inch called on long days; (f) at NBM 3"+ the index is over 1.00, when it rests on 10+ storms on each side.
+   For (c) and (d) a winter's long-day index is divided by its own short-day index, so a winter when NBM ran low on everything proves nothing.
+   The two less-used winters are pooled for this, unlike §12, because neither has enough short days alone.
+4. **Different, but no use:** all but (e). 5. **Not shown:** anything else; never worded as "no effect".
+
+**A4's number:** inches that fell per inch NBM called, with a range that leaves 5% off each end. First match wins:
+1. **Too thin:** under 20 storms, or under three winters with 5+. 2. **NBM is off:** the whole range is at or under 0.90, or at or over 1.10. The claim is then wrong. That is a lead, not a reason to leave NBM: it was not the claim.
+3. **About right, to within about a quarter:** the whole range is inside 0.80 to 1.25; so is the figure at NBM 3"+ (10+ storms); and no winter that counts is outside 0.67 to 1.50.
+4. **Not settled:** anything else.
+**Why a quarter and not §12's 10%:** with 40 storms the range is about 15% wide on each side, so "right to within 10%" could never be shown. **"Unlike A3" is its own line:** shown only if the 95% range on A4's figure over A3's clears 1.00.
+A3 itself was not shown to differ from other flows, so this half of the claim starts without its premise.
+
+**How many tries.** Six of the twelve claims have now been tried. A2 keeps §12's 1.25% bar, which was 5% shared by four; six claims at that bar add up to 7.5%, and the page says so. A pass here is worth a little less than one there.
+
+**The counts (Dec 22, before any score; mornings / storms).** Both have enough.
+| | 2021-22 (check only) | 2022-23 | 2023-24 | 2024-25 | 2025-26 | Test | Test, NBM 3"+ |
+|---|---|---|---|---|---|---|---|
+| A2 long | 10 / 10 | 10 / 8 | 12 / 8 | 14 / 11 | 5 / 3 | 41 / 30 | 25 / 22 |
+| of them -10 C or colder | 7 / 7 | 6 / 4 | 5 / 5 | 7 / 6 | 2 / 2 | 20 / 17 | 13 / 12 |
+| A2 short | 9 / 9 | 5 / 5 | 9 / 7 | 7 / 6 | 9 / 9 | 30 / 27 | 23 / 20 |
+| of them -10 C or colder | 2 / 2 | 1 / 1 | 6 / 4 | 3 / 3 | 1 / 1 | 11 / 9 | 8 / 6 |
+| A4 | 5 / 4 | 23 / 14 | 14 / 10 | 12 / 9 | 14 / 7 | 63 / 40 | 54 / 36 |
+
+**How big an effect could be seen.** NBM's real calls and the real winds with *invented* reports, 400 tries a case, all rules in force. Less scatter is set so that A1's and A3's ranges come out as wide as §12's
+published ones; more scatter is a third wider.
+| In 100 tries, less / more scatter | No effect | Only A1's doubling, duration nothing | Long days 25% more | 50% more | Double |
+|---|---|---|---|---|---|
+| A2 passes | 0.5 / 0.5 | 2 / 2 | 9 / 7 | 52 / 24 | 90 / 74 |
+
+| In 100 tries, less / more scatter | NBM exactly right | True figure 1.10 | 0.90 | 0.85 | 0.75 | 0.65 | 1.35 |
+|---|---|---|---|---|---|---|---|
+| A4 "about right" | 59 / 19 | 47 / 17 | 30 / 9 | 10 / 3 | 0 / 0 | 0 / 0 | 3 / 3 |
+| A4 "NBM is off" | 1 / 3 | 3 / 2 | 9 / 11 | 26 / 23 | 75 / 57 | 97 / 87 | 69 / 45 |
+
+So "not shown" is the likely answer for A2 unless long days run at least half again as low, and "about right" for A4 does not rule out a 10% miss. (The script behind these tables was run by hand and is not in the repo.)
+
+**Known weak spots.** §12's all apply (the wind that happened, not the forecast; NBM v4, not v5; one stake; 2023-24 on helped write the cards). Also:
+- **A2 shares days with A1:** 20 of A1's 31 days are long and the other 11 are short. A pass would sharpen A1, not add a second independent reason. One storm must not be raised twice for it.
+- **Few short days, and more than half of them are nearly long:** 16 of the 30 have 14 to 17 hours. That blurs any difference.
+- **A short day's other hours** are a front or another flow. "Lasts longer" and "northwest all day" cannot be told apart here.
+- **Temperature is matched in two classes only.** Cold long and short days are alike (means -12.3 and -12.2 C); warmer long days are colder than warmer short ones (-7.7 against -6.8 C), which leans slightly toward the claim.
+- **Snow only.** Whether any miss is water or fluff is not asked.
+
+**What a pass allows:** a proposal to Aybars, as in §12. No multiplier; nothing in `playbook/` changes here.
+**Built in** `pipeline/flow_claims_alta2.py`: `counts` (never handed an amount) and `score`, which refuses without `--reviewed`. Tests: `pipeline/test_flow_claims_alta2.py`, invented data.
+**Order of work:** (1) this design and the code reviewed; (2) `score --reviewed`; (3) the reading, `research/backtest.md`, "Two more Alta flow claims".
+**Done Dec 22:** scored at 4238d17; A2 not shown; A4 NBM too high on the day. All of A2's size bands were joined (too few short days), so size of call was not matched.
+
 ## Order
 1. Done Dec 15: the archive probe; the Rendezvous Bowl record; the first extraction sample (result and next
    step on `research-data`, `extraction-sample/RESULT.md`); the Hours fill, which mostly failed
@@ -1735,3 +1882,5 @@ what happened, not a forecast. One 700 mb point serves both resorts: lake bands 
 6. Added Dec 22: §10's HRRR, NBM and mix comparison (design reviewed first, then the run where `private/` is staged).
 7. Added Dec 22: §11's live test of the Utah RRFS beside NBM and HRRR (rules reviewed first, then the build).
 8. Done Dec 22: §12's four flow claims (`research/backtest.md`, "Four flow claims"); its proposals wait for Aybars.
+9. Done Dec 22: §14's ECMWF against GEFS test (`research/backtest.md`, "ECMWF against GEFS"); its proposal waits for Aybars.
+10. Done Dec 22: §15's two more Alta flow claims (`research/backtest.md`, "Two more Alta flow claims").
