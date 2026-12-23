@@ -833,6 +833,9 @@ h1.long {
   padding: 0;
   border: 0;
 }
+.radar .wide {
+  grid-column: 2 / -1;
+}
 .radar p {
   margin: 0;
 }

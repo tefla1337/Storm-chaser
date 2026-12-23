@@ -460,7 +460,29 @@
           .filter(Boolean)
           .map((y) => `<small>${y}</small>`)
           .join(""),
-      share = (some, all, by) => (some === NONE ? `all after ${by}` : some === all ? `all by ${by}` : `${some} by ${by}`);
+      /* Two windows as one amount, and how it splits at the hour between them. Zero only when every model has both windows and none has snow in them. */
+      stretch = (c, i, j, by) => {
+        const v = Object.values(S[c] || {}),
+          none = (k) => v.every((x) => x[k] != null && x[k] < 0.05),
+          most = (k, other) => v.every((x) => x[k] >= 4 * x[other]),
+          all = sum(c, i, j),
+          [early, late] = [part(c, i), part(c, j)];
+        if (!v.length || v.some((x) => x[i] == null || x[j] == null))
+          return {
+            is: all === NONE ? null : all,
+            note: early && early !== NONE ? `${early} by ${by}` : late && late !== NONE ? `${late} after ${by}` : "",
+          };
+        const split = none(j)
+          ? `all by ${by}`
+          : none(i)
+            ? `all after ${by}`
+            : most(i, j)
+              ? `mostly by ${by}`
+              : most(j, i)
+                ? `mostly after ${by}`
+                : `${early} by ${by}`;
+        return { is: all, note: [NONE, "Trace"].includes(all) ? "" : split };
+      };
     let wet = false;
     const rows = list
       .map((c) => {
@@ -471,27 +493,22 @@
           m = s.mornings.find((x) => x.d === d),
           got = s.fell.days.find((x) => x.d === d && x.in != null),
           total = got
-            ? `${g(got.in)}" reported (24 h)`
+            ? got.in > 0 && `${g(got.in)}" reported (24 h)`
             : own
-              ? `${g(own.ml)}" on the report, our call`
-              : m?.nbm >= 0.2
-                ? `${amount(m.nbm)} on the report (NBM, 24 h)`
-                : "",
+              ? own.ml > 0 && `${g(own.ml)}" on the report, our call`
+              : m?.nbm >= 0.2 && `${amount(m.nbm)} on the report (NBM, 24 h)`,
           /* To first chair, so nothing between the 5 am report and the lifts drops out; then the part the report itself can hold. */
-          since = t ? `${g(t.inches[0])}"` : sum(c, 0, 1),
-          lifts = t ? `${g(t.inches[1])}"` : sum(c, 2, 3),
-          by5 =
-            got?.since != null
-              ? `${g(got.since)}" of it reported by 5 am`
-              : t
-                ? `our split${t.report != null ? `, ${g(t.report)}" of it by 5 am` : ""}`
-                : part(c, 0) && since && ![NONE, "Trace"].includes(since)
-                  ? share(part(c, 0), since, "5 am")
-                  : "",
-          noon = t ? "our split of the day" : part(c, 2) && lifts && ![NONE, "Trace"].includes(lifts) ? share(part(c, 2), lifts, "noon") : "",
-          dry = since === NONE && lifts === NONE;
-        wet ||= !dry || total;
-        return `<div class="nx"><h3>${esc(s.name)}</h3>${dry ? `<p class="both">${snow(NONE, "Dry")}${small(total)}</p>` : `<p>${snow(since, "None")}${small(since === NONE ? "" : by5, total)}</p><p>${snow(lifts, "None")}${small(lifts === NONE ? "" : noon)}</p>`}<div class="wx">${
+          since = t
+            ? { is: `${g(t.inches[0])}"`, note: `our split${t.report != null ? `, ${g(t.report)}" of it by 5 am` : ""}` }
+            : stretch(c, 0, 1, "5 am"),
+          lifts = t ? { is: `${g(t.inches[1])}"`, note: "our split of the day" } : stretch(c, 2, 3, "noon");
+        /* The resort's own amount so far, in place of the models' when they have less for the whole stretch. */
+        const models = Math.max(0, ...Object.values(S[c] || {}).map((x) => (x[0] || 0) + (x[1] || 0)));
+        if (got?.since > (t ? t.inches[0] : models)) Object.assign(since, { is: `${g(got.since)}"`, note: "reported by 5 am" });
+        else if (got?.since > 0) since.note = `${g(got.since)}" of it reported by 5 am`;
+        const dry = since.is === NONE && lifts.is === NONE && !total;
+        wet ||= !dry;
+        return `<div class="nx"><h3>${esc(s.name)}</h3>${dry ? `<p class="both">${snow(NONE, "Dry")}</p>` : `<p>${snow(since.is, "None")}${small(since.is !== NONE && since.note, total)}</p><p>${snow(lifts.is, "None")}${small(lifts.is !== NONE && lifts.note)}</p>`}<div class="wx">${
           w
             ? `<span class="tag ${w.tag}">${TAG[w.tag]}</span><span>${esc(cap(w.why.join(", ")))}</span><small>${minus(w.lo)} to ${minus(w.hi)}°, feels ${minus(w.feel)}° midday, gusts ${w.gust} mph</small>`
             : `<small>No full NWS forecast for this day.</small>`
@@ -609,8 +626,17 @@
   <section class="band"><h2>On the radar</h2>${radar(b)}</section>
   <section class="band panel"><h2>Which days have snow in the models</h2><p class="sub">Average share of members, across five ensembles, with 0.04" or more of water that day (1 mm). It is about timing. It does not say how much. Days here run midnight to midnight, so snow under Friday can land in Friday's or Saturday's morning report.</p>${wetGrid(["CLN", "JHRV", "CABTP", "SMASS", "STORM"].map((c) => [D.sites[c].name, siteWet(c)]))}</section>${questions()}`;
   }
-  /* On a day with no written title, the overview's own opening words: its first clause, so the title always says something about the weather. */
-  const opening = (text) => /^[^.:;!?]{20,140}(?=[.:;!?](\s|$))/.exec((text || "").replace(/\*\*/g, "").trim())?.[0] || "Across the West";
+  /* On a day with no written title, the overview's own first sentence, or its first clause when that is long. */
+  const opening = (text) => {
+    const plain = (text || "")
+        .replace(/\*\*/g, "")
+        .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
+        .trim()
+        .split("\n")[0]
+        .replace(/\b(Mt|St|Ft)\. /g, (_, x) => ({ Mt: "Mount ", St: "Saint ", Ft: "Fort " })[x]),
+      first = sentence(plain)[0];
+    return (first.length > 90 ? first.split(/[:;] /)[0] : first).replace(/[.:;]$/, "") || "Across the West";
+  };
   /* What it is like out there: the next ski day resort by resort, then the week, then danger and roads. */
   function days() {
     const all = ["CABTP", "SCEC2", "CO070", "SMASS", "STORM", "CLN", "JHRV"],
@@ -743,6 +769,7 @@
     if (!b.rows) return "<br>" + markdown(b.radar);
     return `<div class="radar">${b.rows
       .map((x) => {
+        if (x.plain) return `<div><span></span><div class="says wide"><p class="rest">${inline(x.plain)}</p></div></div>`;
         const [first, rest] = sentence(x.text);
         return `<div>${x.call ? `<span class="sign ${x.call}">${x.call}</span>` : `<span class="sign none">Ahead</span>`}<div class="what"><h3>${esc(x.where)}</h3><b>${esc(x.when)}</b>${x.tier ? `<small>${esc(x.tier)}</small>` : ""}</div>
     <div class="says"><p>${x.status ? `<strong>${esc(cap(x.status))}.</strong> ` : ""}${inline(cap(first))}</p>${rest ? `<p class="rest">${inline(rest)}</p>` : ""}${x.ask ? `<p class="rest"><a href="#questions" data-questions>Has a question for you, at the end of this page</a></p>` : ""}</div></div>`;
