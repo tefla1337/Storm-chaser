@@ -77,6 +77,12 @@ jobs:
         timeout-minutes: 5
         run: python3 main/pipeline/app_open.py site
 
+      # On pull requests only: a phone copy that stopped working must not hold back a forecast.
+      - name: Open every tab with no signal
+        if: github.event_name == 'pull_request'
+        timeout-minutes: 5
+        run: python3 main/pipeline/app_open.py site --no-signal
+
       - name: Publish the site branch (single commit)
         if: github.event_name != 'pull_request'
         run: |

@@ -38,13 +38,13 @@ def test_broken_pages_in_chrome():
         assert sum(map(bool, got.values())) == bad, (name, got)
 
 
-def test_what_the_phone_saves_first_exists():
-    """One missing file and Chrome saves nothing at all, without a word."""
+def test_what_the_phone_saves():
+    """The page's own files are on the list, and it asks no other company for anything. app_open.py --no-signal checks the whole copy (app.yml, on pull requests)."""
     app = pathlib.Path(__file__).resolve().parents[1] / "app"
-    names = re.findall(r'"([^"]+)"', re.search(r"SHELL = \[(.*?)\]", (app / "sw.js").read_text(), re.S)[1])
-    assert "data/app.json" in names and all((app / n).exists() for n in names if not n.startswith("data/"))
+    names = set(re.findall(r'"([^"]+)"', re.search(r"SAVED = \[\n(.*?)\n", (app / "app.js").read_text())[1]))
     page = (app / "index.html").read_text()
-    assert {*re.findall(r'<script src="([^"]+)"', page), "app.css"} <= set(names) and "https://" not in re.sub(r"<meta.*?>", "", page)
+    assert {*re.findall(r'<script src="([^"]+)"', page), "app.css", "./", "assets/overpass.woff2"} <= names and all((app / n).exists() for n in names)
+    assert "https://" not in re.sub(r"<meta.*?>", "", page)
 
 
 if __name__ == "__main__":

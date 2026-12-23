@@ -188,14 +188,29 @@ const RATIOS = {
   utah: { name: "Utah ratio", from: 0 },
   kuchera: { name: "Kuchera ratio", from: 1 },
 };
+/* One file of the site. SET: the page itself came from the phone's saved copy (sw.js), so everything else does too. Otherwise the copy app.js saved of this
+   very build comes first (file.set, once the build is known), then the network. A storm-track or total-snow picture is kept once seen: its name holds its run. */
+const SET = document.documentElement.dataset.set,
+  FRAMES = "storm-chaser frames";
+const inSet = (u) => (SET ? `${u}?set=${encodeURIComponent(SET)}` : u);
+const saved = (u, name) => (globalThis.caches && name ? caches.match(u, { cacheName: name }).catch(() => null) : null);
+async function file(u) {
+  const picture = u.endsWith(".webp"),
+    r = (!SET && (await saved(u, picture ? FRAMES : file.set))) || (await fetch(inSet(u), { cache: picture ? "default" : "no-cache" }));
+  if (!r.ok) throw Error(u + " " + r.status);
+  if (picture && !SET && navigator.serviceWorker) keepPicture(u, r.clone()).catch(() => {});
+  return r;
+}
+async function keepPicture(u, r) {
+  const c = await caches.open(FRAMES);
+  if (await c.match(u)) return;
+  await c.put(u, r);
+  for (const old of (await c.keys()).slice(0, -80)) await c.delete(old);
+}
 const cache = {};
 const getJSON = (u) =>
-  (cache[u] ||= fetch(u, { cache: "no-cache" })
-    .then((r) => {
-      if (!r.ok) throw Error(u + " " + r.status);
-      if (r.headers.get("x-saved")) getJSON.saved = true; // sw.js: no signal, so this is the copy the phone kept
-      return r.json();
-    })
+  (cache[u] ||= file(u)
+    .then((r) => r.json())
     .catch((e) => {
       delete cache[u];
       throw e;
@@ -495,7 +510,7 @@ const terrain = (name) =>
     const i = new Image();
     i.onload = () => ok(i);
     i.onerror = () => ok(null);
-    i.src = `assets/terrain-${name}.webp`;
+    i.src = inSet(`assets/terrain-${name}.webp`);
   }));
 /* What each big picture covers (PICTURES in app_assets.py). */
 const COVER = { wide: { w: -152, e: -92, s: 25, n: 57 }, near: { w: -121, e: -98, s: 33.5, n: 49 } };
@@ -551,8 +566,8 @@ function pixel(pic, x, y) {
 }
 /* One hour of the storm track or the total snow: the picture app_maps.py made, as it is (no colour management). */
 const rainPicture = (g, k) =>
-  (cache["r" + g.frames[k].img] ||= fetch("data/" + g.frames[k].img)
-    .then((r) => (r.ok ? r.blob() : Promise.reject(Error(g.frames[k].img))))
+  (cache["r" + g.frames[k].img] ||= file("data/" + g.frames[k].img)
+    .then((r) => r.blob())
     .then((b) => createImageBitmap(b, { premultiplyAlpha: "none", colorSpaceConversion: "none" }))
     .catch((e) => {
       delete cache["r" + g.frames[k].img];

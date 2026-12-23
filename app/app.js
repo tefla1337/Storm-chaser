@@ -277,7 +277,7 @@
           el.querySelector(".says").textContent = L.says;
           sl.setAttribute("aria-valuetext", wh.textContent);
         } catch (e) {
-          wh.textContent = "This map didn't load";
+          wh.textContent = SET ? "Not saved on this phone" : "This map didn't load";
           console.error(e);
         }
         busy = false;
@@ -995,7 +995,7 @@
           else if (m.until < b)
             right.innerHTML = `${a === m.until ? `Only the ${wd(a)}` : `Only ${wd(a)} to ${wd(m.until)}`} report${a === m.until ? "" : "s"}<small>This run stops there. Nothing later is counted</small>`;
         } catch (e) {
-          el.querySelector(".when").textContent = "The snow map didn't load";
+          el.querySelector(".when").textContent = SET ? "Not saved on this phone" : "The snow map didn't load";
           console.error(e);
         }
       };
@@ -1302,6 +1302,22 @@
   addEventListener("scroll", hide, { passive: true });
   let wide = innerWidth,
     later = 0;
+  const FLOW = ["height", "jet", "spread", "wet"],
+    REGIONS = ["colorado", "utah", "wyoming"],
+    SAVED = [
+      ...["./", "app.css", "bands.js", "maps.js", "app.js", "assets/overpass.woff2", "assets/outline.json", "assets/normal500.json"],
+      ...["wide", "near", ...REGIONS].flatMap((x) => ["night", "shade"].map((t) => `assets/terrain-${x}-${t}.webp`)),
+      ...[
+        "app",
+        "flow",
+        "runs",
+        "compare",
+        "track",
+        "total",
+        ...FLOW.flatMap((x) => ["flow-" + x, "flow-ai-" + x]),
+        ...REGIONS.map((x) => "snow-" + x),
+      ].map((x) => `data/${x}.json`),
+    ];
   const redraw = () => {
     draws.forEach((f) => f());
     $("#resort")?.draw?.();
@@ -1315,6 +1331,32 @@
   matchMedia("(prefers-color-scheme: dark)").addEventListener("change", redraw);
   const themed = new MutationObserver(redraw);
   themed.observe(document.documentElement, { attributeFilter: ["data-theme"] });
+  /* Saves this build whole for sw.js to open with no signal: about 4 MB, once a build. "done" goes in last, and only if the site was still on this build at
+     the end, so a set is never half one build and half the next. */
+  async function save() {
+    if (!navigator.serviceWorker || navigator.connection?.saveData) return;
+    await navigator.serviceWorker.register("sw.js");
+    const name = "storm-chaser " + D.made,
+      c = await caches.open(name);
+    if (!(await c.match("done"))) {
+      try {
+        const get = async (u, how) => {
+          const r = await fetch(u, { cache: how });
+          if (!r.ok) throw Error(u);
+          return r;
+        };
+        for (const u of SAVED) await c.put(u, await get(u, u.startsWith("assets/") ? "force-cache" : "no-cache"));
+        const made = await Promise.all([c.match("data/app.json"), get("data/app.json", "no-store")].map(async (r) => (await (await r).json()).made));
+        if (made.some((m) => m !== D.made)) throw Error("a newer build came out");
+        await c.put("done", new Response(D.made));
+      } catch (e) {
+        await caches.delete(name);
+        throw e;
+      }
+      for (const n of await caches.keys()) if (n.startsWith("storm-chaser ") && ![name, FRAMES].includes(n)) await caches.delete(n);
+    }
+    file.set = name;
+  }
   (async () => {
     try {
       const [d, f, runs] = await Promise.all([getJSON("data/app.json"), ...["flow", "runs"].map((x) => getJSON(`data/${x}.json`).catch(() => null))]);
@@ -1324,11 +1366,11 @@
       D.snow = d.snow || {};
       const old = (Date.now() - Date.parse(D.made)) / 36e5;
       $("#asof").textContent = `Updated ${mt(D.made, { weekday: "short", hour: "numeric", minute: "2-digit" })}`;
-      const when = mt(D.made, { weekday: "long", hour: "numeric", minute: "2-digit" });
-      if (old > 8 || getJSON.saved) {
+      if (old > 8 || SET) {
+        const from = mt(D.made, { weekday: "long", hour: "numeric", minute: "2-digit" });
         $("#stale").hidden = false;
-        $("#stale").textContent =
-          `${getJSON.saved ? `Little or no signal, so this is the saved forecast from ${when}.` : `This page was last updated ${ago(D.made)}.`}${old > 8 ? " Check the brief before you drive." : ""}`;
+        $("#stale").innerHTML =
+          `${SET ? `Little or no signal, so this is the saved forecast from ${from}.` : `This page was last updated ${ago(D.made)}.`}${old > 8 ? " Check the brief before you drive." : ""}${SET ? ` <a href="./">Try again</a>` : ""}`;
       }
       const run = (n, t) => (t ? `${n} ${mt(t, { weekday: "short", hour: "numeric" })}` : null),
         R = D.runs;
@@ -1336,18 +1378,23 @@
         `<p>Runs shown (start time, Mountain): ${[run("European ensemble", R.ens?.European), run("flow maps", f?.run), run("storm track", D.track), run("NBM", R.nbm?.run), run("Utah Snow Ensemble", R.utah?.JHRV || R.utah?.CLN), run("short-range ensemble", R.rrfs?.JHRV || R.rrfs?.CLN)].filter(Boolean).join(", ")}.${D.problems.length ? ` Missing right now: ${D.problems.map((p) => esc(p.what)).join(", ")}.` : ""}</p>
       <p>Storm track, total snow and flow maps: ECMWF open data (CC BY 4.0), changed by us: averaged, smoothed or turned into snow, cropped and drawn. Utah snow ratio: <a href="https://doi.org/10.1175/WAF-D-24-0233.1">Veals and others, 2025</a>. The AI ensemble is ECMWF's AIFS. Normals: NOAA PSL. Snow map: NOAA National Blend of Models. Ensembles: Open-Meteo (CC BY 4.0). Utah Snow Ensemble and the hourly chart: University of Utah. Ski-day weather and alerts: National Weather Service. Avalanche danger: avalanche.org. Terrain: AWS Terrain Tiles. Lines: Natural Earth. Resort boundaries: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, via OpenSkiMap.</p><p>A personal forecast, not an avalanche or road-safety product.</p>`;
       addEventListener("hashchange", route);
-      document.addEventListener("visibilitychange", async () => {
-        if (document.hidden || Date.now() - Date.parse(D.made) < 36e5) return;
+      const newer = async () => {
+        if (document.hidden || (!SET && Date.now() - Date.parse(D.made) < 36e5)) return;
         const now = await fetch("data/app.json", { cache: "no-cache" })
           .then((r) => r.json())
-          .catch(() => D);
-        if (now.made !== D.made) location.reload();
-      });
+          .catch(() => null);
+        if (now && (SET || now.made !== D.made)) location.reload();
+      };
+      document.addEventListener("visibilitychange", newer);
+      if (SET) addEventListener("online", newer);
       document.fonts?.ready.then(redraw);
-      navigator.serviceWorker?.register("sw.js").catch(() => {}); // the copy for no signal; the page works without it
       route();
+      if (SET)
+        history.replaceState(null, "", "./" + location.hash); // so opening it again asks the network
+      else setTimeout(() => save().catch(() => {}), 3000); // the page works without it
     } catch (e) {
       console.error(e);
+      if (!SET && !location.search && navigator.serviceWorker?.controller) return location.replace("?saved" + location.hash);
       $("#main").innerHTML =
         `<p class="loading">The forecast didn't load. <a href="https://github.com/tefla1337/Storm-chaser/tree/main/live/briefs">Read the brief on GitHub</a>.</p>`;
     }
