@@ -19,5 +19,6 @@ r(u[0],'<style>'+F+'</style>');r('https://cdnjs.cloudflare.com/ajax/libs/three.j
 r('<header class="band"><div class="in">','<header class="band"><div class="in"><p id="exp"><a href="../">Back to the forecast</a><b>Experimental, not tested yet.</b> A guide to compare with what you find, not a forecast to rely on.</p>')
 r('footer{border-top','#exp{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;max-width:none;margin:-8px 0 14px;padding:8px 12px;border-radius:6px;background:#ffd400;color:#13211d}#exp a{color:#13211d;font-weight:600;min-height:28px;display:inline-flex;align-items:center}\nfooter{border-top')
 s=re.sub(r'<meta name="claude:search"[^>]*>\n?','',s);r('</title>','</title><meta name="robots" content="noindex">')
+r('<script src="three.min.js"></script>','<script>window.LIVE=1</script><script src="three.min.js"></script>')
 open(O+'/index.html','w').write(s)
 bad=[x for x in re.findall(r'(?:src|href)="(https?://[^"]*)"',s)];print('outside links (all <a>):',bad);print(len(os.listdir(O)),'files',sum(os.path.getsize(O+'/'+f) for f in os.listdir(O))//10**6,'MB')
