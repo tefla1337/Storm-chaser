@@ -341,11 +341,11 @@ Every region, every day.
 - Colorado's is for the resorts its section names that day; with none, Winter Park (Berthoud point) for I-70, plus any place that clearly differs.
 
 #### The web app's overview
-Rewrite `live/overview.md` in the brief's commit, after the brief. The app shows it to a casual reader. It makes no call or snow number of its own: every claim is in the brief or a source the table names for its section. Long range may also reason, worded as ours ("my read is …"), with no amount. These headings, in this order, with today's date:
+Rewrite `live/overview.md` in the brief's commit, after the brief, for a casual reader of the app. It makes no call or snow number of its own: every claim is in the brief or a source the table names for its section. Long range may also reason, worded as ours ("my read is …"), with no amount. Headings, in this order, with today's date:
 
 | Section | Words, at most | From | What it says |
 |---|---|---|---|
-| `## Headline (YYYY-MM-DD)` | 30 (aim for 20), 1–2 sentences | The brief's big picture; for the rest of the West, WPC (`PMDEPD`, days 3–7) and CPC (`PMDMRD`) | How the whole West looks, coast to Rockies: stormy, dry, cold, mild, and the part that is the exception. No model names, no amounts |
+| `## Headline (YYYY-MM-DD)` | 30 (aim for 20), 1–2 sentences | The brief's big picture; for the rest of the West, WPC (`PMDEPD`; it starts at day 3, so nothing on the coast now) and CPC (`PMDMRD`) | How the whole West looks, coast to Rockies: stormy, dry, cold, mild, and the part that is the exception. No model names, no amounts |
 | `## Overall (YYYY-MM-DD)` | 120, in two paragraphs | The brief: big picture, regions, What fell | Now, then the next several days: who gets snow, who doesn't, the days between. At most one clause on anything later |
 | `## Long range (YYYY-MM-DD)` | 240 (aim for 200) | The brief's big picture, WPC, CPC (6–10 and 8–14 day), the experts read; `compare.json` (below; `west` is the whole West, to day 15); `flow` `trend.md` (our places only, to day 10) | About 1 to 2+ weeks out, in the shape below |
 | `## Colorado (…)`, `## Utah (…)`, `## Wyoming (…)` | 60 each | The brief's section for the state, its long-range lines, that state's experts | A [standing](#standings-for-the-states) in bold, then two or three sentences: the next snow, what comes after, the catch |
@@ -353,7 +353,7 @@ Rewrite `live/overview.md` in the brief's commit, after the brief. The app shows
 
 **Long range, its shape.** One bold sentence: is this a good pattern for the West or not? Then four short paragraphs, opening with these bold words:
 - **Where it favors.** The West first (coast, Sierra, Northwest, interior), then our three states in order; who is left out.
-- **Why.** Where the trough and the ridge sit, where the jet points, where the moisture comes from, how cold the air is.
+- **Why.** Where the trough, the ridge and the jet are, where the moisture comes from, how cold the air is.
 - **How sure.** Do the models agree with each other, with yesterday (`trend.md`'s Δ columns), and with the forecasters? What is settled, what is open, and what changed since yesterday's section.
 - **What would change it.** One or two things, for better or worse, and about when we will know.
 
@@ -368,12 +368,12 @@ Rewrite `live/overview.md` in the brief's commit, after the brief. The app shows
 - Say a thing once; a state gets only what is different there.
 - A quiet pattern gets the same care: what blocks the storms, how long, what would break it, how it skis meanwhile.
 - The words are ours: no expert's phrase, quoted or lightly changed ([copyright](#expert-log)).
-- In this order: the claim, in a skier's words; why, in one plain sentence; the catch (warm, windy, too far north, too far out); what to watch, and when. Short sentences, no hype, no hedge without a reason.
+- In this order: the claim; why, in one plain sentence; the catch (warm, windy, too far north, too far out); what to watch, and when. Short sentences, no hype, no hedge without a reason.
 
 A good Headline (for Dec 22 2026 only: copy its shape, never its words): "Stormy on the West Coast. In the Rockies, a frigid start to a quiet week, except for one good storm aimed at the Tetons."
 
 ##### Standings for the states
-Take the first line whose whole test the brief meets, from the top; the last takes what is left. It is about snow at our resorts in the state (Wyoming: Jackson and Targhee) over the 7 days from the ski day the words are for (morning: that day; afternoon and evening: the next), not about a call. The words may bend a little, the test may not. A second line that fits goes in the sentences.
+Take the first line whose whole test the brief meets, from the top; the last takes what is left. It is about snow at our resorts in the state (Wyoming: Jackson and Targhee) over the 7 days from the ski day the words are for (morning: that day; afternoon and evening: the next), not about a call. A second line that fits goes in the sentences.
 
 **A storm** is one weather system as the brief tells it; report mornings the brief adds into one total are one storm. Its size: the most likely total at the state's best-placed resort, ours, else NBM's.
 
@@ -382,7 +382,7 @@ Take the first line whose whole test the brief meets, from the top; the last tak
 | **In the middle of it** | It snows there on that ski day, in a storm of 6"+ |
 | **Wet, but on the warm side** | The next storm of 3"+ is mild by the brief's temperatures or snow level: rain, or snow heavy with warmth, at resort height. A heavy rate, or dense snow on a cold front, doesn't count |
 | **In the crosshairs** | A storm of 6"+ is aimed at it, and the brief doesn't doubt that it snows (doubt about the amount, or only for the days still to go, doesn't count) |
-| **In an active track** | Two or more storms of 3"+ each |
+| **In an active track** | Two or more storms of 3"+ each are aimed at it; one the brief calls a brush isn't |
 | **Between storms** | 6"+ fell at one of our resorts in the last 3 days, nothing of 6"+ is due, and the brief names a storm window within about 10 days that favors this state |
 | **On the edge of the track** | A storm of 1"+, but its main part passes to one side, or the brief or the forecasters doubt that it gets here |
 | **A small refresh** | Any other storm of 1"+ |
