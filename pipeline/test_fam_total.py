@@ -29,13 +29,16 @@ def saved(run, ecmwf=EC, gefs=GE, shared=(), missing=(), lat=43.587, **kw):
             **kw}
 
 
-def run(*files, first="2026-12-24", last="2026-12-25", site="JHRV", now=NOW, text=None):
+def run(*files, first="2026-12-24", last="2026-12-25", site="JHRV", now=NOW, text=None, lines=None):
     """(exit code, stdout, stderr) with these files saved; nothing else may appear in the folder."""
     with tempfile.TemporaryDirectory() as t:
         d = pathlib.Path(t) / "utah" / f"{ft.uf.SITES.get(site, 'x')}-fam"
         d.mkdir(parents=True)
         for j in files:
             (d / f"{j['run']}.json").write_text(json.dumps(j))
+        if lines:
+            (d.parent / d.name.replace("-fam", "-lines")).mkdir()
+            (d.parent / d.name.replace("-fam", "-lines") / f"{lines['run']}.json").write_text(json.dumps(lines))
         if text:
             (d.parent / "alta").mkdir()
             (d.parent / "alta" / f"{text['run']}.json").write_text(json.dumps(text))
@@ -80,6 +83,46 @@ def test_overlap_ruled_out_by_its_own_later_reading():
     assert 'European: 5.8 to 6.5"' in out and 'European ensemble 5.8 to 6.5", American' in out, out
     assert 'The bare subtraction, 5.0", is ruled out' in out, out
     assert 'American: 11.0". By' in out, "the visible line is its own, so no range\n" + out
+
+
+def seen(gefs=(), ecmwf=(), status="read"):
+    """A covered-line file: {step: [inches, +- inches, how]} for each family."""
+    return {"run": "2026122200", "status": status, "gefs": [dict(gefs).get(i) for i in range(16)],
+            "ecmwf": [dict(ecmwf).get(i) for i in range(16)]}
+
+
+def test_covered_lines_give_plain_numbers():
+    # Jackson Dec 22 2026's shape: both carry 9.0 at 12z Dec 23; the picture shows the American at 9.0 and the European's edge at 8.1
+    ec, ge = [8] * 5 + [9] + [11] * 7 + [14] * 3, [8] * 5 + [9] + [12] * 7 + [20] * 3
+    j = saved("2026122200", ec, ge, shared=[5])
+    out = run(j, lines=seen({5: [9.0, 0.15, "top"]}, {5: [8.1, 0.2, "edge"]}))[1]
+    assert 'European: 5.9". By' in out and 'American: 11.0". By' in out, out
+    assert 'NOTE read from under the American line at Wed 12/23 5 am (+-0.2")' in out and "hide each other" not in out, out
+    assert run(j)[1] == run(j, lines=seen(status="refused"))[1] and 'American: 9.5 to 12.0"' in run(j)[1], "no reading: as before"
+
+
+def test_a_wide_covered_reading_stays_a_range():
+    ec, ge = [6] * 5 + [9] + [11] * 7 + [14] * 3, [6] * 5 + [9] + [12] * 7 + [20] * 3
+    lines = seen({5: [9.0, 0.15, "top"]}, {5: [7.5, 0.6, "hidden"]})       # over TOL_PX (2.5 px of 0.1"): 6.9 to 8.1
+    out = run(saved("2026122200", ec, ge, shared=[5]), lines=lines)[1]
+    assert 'European: 5.9 to 7.1"' in out and 'American: 11.0"' in out and "hide each other at Wed 12/23 5 am" in out, out
+    ec[4] = 7.2                                                            # its own reading before cuts the range
+    assert 'European: 5.9 to 6.8"' in run(saved("2026122200", ec, ge, shared=[5]), lines=lines)[1]
+
+
+def test_a_covered_line_fills_a_step_without_a_reading():
+    j = saved("2026122200", missing=[5])
+    out = run(j, lines=seen({}, {5: [3.1, 0.2, "edge"]}))[1]
+    assert 'European: 6.9"' in out and "NO FIGURE" in run(j)[1], out
+    out = run(j, lines=seen({}, {5: [2.9, 0.6, "hidden"]}))[1]
+    assert 'European: 7.0"' in out, "its own 3.0 before and after leave only 3.0\n" + out
+
+
+def test_covered_lines_that_do_not_fit_the_clear_ones_are_left_out():
+    ec, ge = [8] * 5 + [9] + [11] * 7 + [14] * 3, [8] * 5 + [9] + [12] * 7 + [20] * 3
+    j = saved("2026122200", ec, ge, shared=[5])
+    for bad in (7.0, 12.0):       # under its own 8.0 before it, over its own 11.0 after it
+        assert run(j, lines=seen({5: [9.0, 0.15, "top"]}, {5: [bad, 0.2, "edge"]}))[1] == run(j)[1], bad
 
 
 def test_the_bare_subtraction_is_only_ruled_out_outside_the_range():

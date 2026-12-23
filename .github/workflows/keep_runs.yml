@@ -76,6 +76,11 @@ jobs:
               || echo "::warning::utah_fam_read failed; the next run retries"
           fi
 
+      # The lines that cover each other, read from the same pictures into utah/<name>-lines/ (utah_fam_read.py header,
+      # COVERED LINES). No tesseract; about a second a picture. A failure never stops the publish.
+      - name: Read the covered lines (append-only)
+        run: python3 main/pipeline/utah_fam_read.py keep plumes --lines || echo "::warning::covered lines failed; the next run retries"
+
       # Adds a commit on top; no force push, so a bad run cannot remove what is already kept.
       - name: Publish
         run: |
@@ -96,6 +101,7 @@ jobs:
           and Colorado sites (lowercase plume code), shrunk to 64 colours, first copy kept (`pipeline/keep_runs.py`).
           `utah/<name>-fam/<run>.json`: its GEFS and ECMWF family means read by pixel from the original picture,
           first reading kept, a refused one tried again by a newer reader, unverified (`pipeline/utah_fam_read.py`).
+          `utah/<name>-lines/<run>.json`: the steps where those two lines cover each other, read a second time; not scored.
           Kept so stated ranges can be checked against what fell; nothing else archives these.
           TXT
           git config user.name "keep-runs"
