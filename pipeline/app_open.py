@@ -8,7 +8,7 @@ loaded, so another company's slow server can't hold up a forecast. A Chrome that
 --no-signal instead opens the site once, lets it save its copy (app/sw.js), stops answering, and opens every tab again from that copy. app.yml runs it on
 pull requests only: a phone copy that stopped working must not hold back a forecast.
 --maps taps through every map: each layer, area and snow ratio, and each model with its newest and oldest run kept. A map passes when the page says it
-finished drawing, it isn't one flat color, and the graphics card reported no error. The first check can't see maps, because Chrome there has no WebGL. On a pull request a map that
+finished drawing, it isn't one flat color, and the graphics card reported no error. Then it opens each storm map the state tabs link to (maps/). The first check can't see maps, because Chrome there has no WebGL. On a pull request a map that
 doesn't draw fails the check; when publishing, the page still goes out and the job ends red.
 """
 import concurrent.futures as cf
@@ -16,6 +16,7 @@ import functools
 import http.server
 import json
 import os
+import pathlib
 import queue
 import re
 import shutil
@@ -118,7 +119,7 @@ const done = async () => { for (const n of await caches.keys()) if (await caches
 })();"""
 
 MAPS = """(async () => {
-  const d = () => f.contentDocument, shown = (e) => e.offsetParent;
+  const d = () => f.contentDocument, shown = (e) => e.offsetParent, links = new Set();
   const colors = (cv) => {
     const c = Object.assign(document.createElement("canvas"), { width: 64, height: 64 }).getContext("2d");
     c.drawImage(cv, 0, 0, 64, 64);
@@ -156,7 +157,17 @@ MAPS = """(async () => {
       if (zoom) { await tap(zoom, "snow, "); await tap(zoom, "snow, "); }
     }
     out[tab] = bad.length ? bad.join("; ") : maps.length || tab === "days" ? null : "no map on it";
+    for (const b of d().querySelectorAll("[data-site]")) { b.click(); d().querySelectorAll('a[href^="maps/"]').forEach((a) => links.add(a.getAttribute("href"))); }
   }
+  const bad = [];
+  for (const link of links) {
+    const key = new URL(link, location).searchParams.get("m").split(":")[0];
+    f.src = "about:blank"; await rest(200); f.src = link;
+    if (!(await until(async () => d().querySelector(`canvas[data-drawn="${key}"]`), 15))) bad.push(`${link} never finished`);
+    out.count++;
+    if (bad.length > 1) break;
+  }
+  out["storm maps"] = bad.length ? bad.join("; ") : links.size ? null : "no link to them";
   await report();
 })();"""
 
@@ -211,9 +222,9 @@ def no_signal(site):
 
 def maps(site):
     """{tab: which of its maps don't draw, or None}"""
-    out = drive(site, MAPS, 120) or drive(site, MAPS, 120)      # a Chrome that doesn't start gets one more try
+    out = drive(site, MAPS, 130) or drive(site, MAPS, 130)      # a Chrome that doesn't start gets one more try
     print(f"{out.get('count', 0)} maps tried")
-    return {t: out.get(t, "no answer") for t in TABS}
+    return {t: out.get(t, "no answer") for t in [*TABS, *(["storm maps"] if (pathlib.Path(site) / "maps").exists() else [])]}
 
 
 if __name__ == "__main__":
@@ -223,4 +234,4 @@ if __name__ == "__main__":
     for tab, why in (no_signal if "--no-signal" in sys.argv else maps if "--maps" in sys.argv else check)(sys.argv[1]).items():
         print(f"{tab}: {why or 'draws'}")
         bad += bool(why)
-    sys.exit(f"{bad} of {len(TABS)} tabs didn't draw" if bad else 0)
+    sys.exit(f"{bad} of these didn't draw" if bad else 0)
