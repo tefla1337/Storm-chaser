@@ -45,11 +45,12 @@ GitHub's failed-run email):
 
 8. Evening edition (off while score_forecasts.EVENING_START is None): from EVENING_LATEST (9 pm MT) that day's done marker,
    `## Overall (YYYY-MM-DD, evening)` in live/overview.md on main, must be there; before it, the evening before's. The 04:40
-   UTC dispatch is 9:40 pm MST and 10:40 pm MDT, so it sees a missed evening the same night; the 16:40 one repeats it.
+   UTC dispatch is 9:40 pm MST and 10:40 pm MDT, so it sees a missed evening the same night; the 16:40 one repeats it unless a
+   late forecast (`## Overall (YYYY-MM-DD, missed)`, dated the day after) has come by then.
 
 Usage: python3 pipeline/check_freshness.py            (reads GitHub through `gh api`)
        python3 pipeline/check_freshness.py --evening         (an evening write-up asks before it starts: may it write, and as
-                                                              which writer? Exits 1 on STOP)
+                                                              which writer? The next morning: a late forecast? Exits 1 on STOP)
        python3 pipeline/check_freshness.py --evening --push  (and again right before it pushes: is the evening still
                                                               unwritten, and does its issue record let its rows count?)
 """
@@ -325,13 +326,17 @@ def check_evening(text, now):
     done = sf.evening_written(text)
     if done and done >= due.isoformat():
         return [f"ok    evening edition: written {done}"], []
+    late = sf.evening_written(text, "missed")
+    if late and late > due.isoformat():
+        return [f"ok    evening edition: none for {due}, made up by a late forecast {late}"], []
     return [f"STOP  evening edition: none for {due}; " + ("could not read live/overview.md" if text is None else
                                                           f"the newest is {done or 'none yet'}")], ["evening edition"]
 
 
 def evening_gate(text, now, problem=False):
     """(may it go on, what it may write) for an evening write-up at `now`; text as check_evening. problem: before a push,
-    score_forecasts.evening_problem() of today's issue record (None = its rows count); False = the check before a start."""
+    score_forecasts.evening_problem() of today's issue record (None = its rows count); False = the check before a start.
+    Before EVENING_OPENS the question is a late forecast for last evening (score_forecasts.py header, "Late forecast")."""
     t = now.astimezone(ZoneInfo("America/Denver"))
     words = "no live/forecasts.csv row and no issue record."
     if text is None:
@@ -341,12 +346,20 @@ def evening_gate(text, now, problem=False):
     if (sf.evening_written(text) or "") >= t.date().isoformat():
         return False, f"STOP: the evening of {t.date()} is already written. Push nothing."
     if t.hour < EVENING_OPENS:
-        return False, "STOP: too early for tonight's, and a missed evening is never written up the next day."
+        last = t.date() - timedelta(days=1)
+        if last < sf.EVENING_START or (sf.evening_written(text) or "") >= last.isoformat():
+            return False, "STOP: too early for tonight's, and no evening before it was missed."
+        if (sf.evening_written(text, "missed") or "") >= t.date().isoformat():
+            return False, f"STOP: today's late forecast for the evening of {last} is already written. Push nothing."
+        if problem is False:
+            return (False, f"STOP: the evening of {last} was missed, but tonight's is due at {EVENING_OPENS}:00.") if t.hour >= sf.EVENING_FROM else (
+                True, f"WRITE LATE: the evening of {last} was missed. A full late forecast dated {t.date()}, writer <model>/{sf.MISSED_RUN}, first "
+                      f"report morning {t.date() + timedelta(days=1)} or later (pipeline/SCAN-EVENING.md, \"Late forecast\").")
     if problem is not False:
         return True, f"PUSH THE WORDS ONLY ({problem}): {words}" if problem else "PUSH, all of it."
     if t.hour < EVENING_LATEST:
         return True, f"WRITE, all of it, writer <model>/{'evening' if t.hour < EVENING_ON_TIME else 'evening-late'}."
-    return True, f"WORDS ONLY: the write-up, and a `call` row if a call changes; {words}"
+    return True, f"WORDS ONLY: the write-up, and a `call` row (writer <model>/evening-late) if a call changes; {words}"
 
 
 def gh(path, jq, tries=3):
@@ -510,7 +523,8 @@ def evening_cmd(push=False, now=None, root=pathlib.Path(__file__).resolve().pare
         sf.EVENING_START = None   # off, if main's line can't be found
         for src, names in ((scorer, vars(sf)), (me, globals())):
             exec("\n".join(re.findall(r"^EVENING_[A-Z_]+(?:, EVENING_[A-Z_]+)* = .*", src, re.M)), names)
-        ok, line = evening_gate(text, now, sf.evening_problem(root, now.astimezone(ZoneInfo("America/Denver")).date().isoformat()) if push else False)
+        t = now.astimezone(ZoneInfo("America/Denver"))
+        ok, line = evening_gate(text, now, sf.evening_problem(root, t.date().isoformat(), t.hour < EVENING_OPENS) if push else False)
     except (OSError, subprocess.SubprocessError):
         ok, line = evening_gate(None, now)
     except Exception as e:   # a run acts on STOP, not on a traceback
@@ -563,8 +577,8 @@ def main(now=None):
               "flow workflow's recent logs. NOAA keeps the files; the next good check catches up.")
     if e_bad:
         print("\nNo evening write-up. Is the PC on, the Claude app open, and the task's run finished (History; a run can stop on a "
-              "permission prompt)? Until 9 pm MT a late run still counts; after that it writes words only (pipeline/README.md, "
-              "\"Evening edition: a missed run\").")
+              "permission prompt)? Until 9 pm MT a late run still counts, then it writes words only; from midnight to 4 pm the "
+              "next run writes a late forecast, scored apart (pipeline/README.md, \"Evening edition: a missed run\").")
     return 1 if (t_bad or stale or s_bad or p_bad or short or u_bad or r_bad or h_bad or e_bad) else 0
 
 

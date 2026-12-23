@@ -190,11 +190,25 @@ def test_evening_marker_reaches_the_page():
     assert ad.overview(d, dt.date(2027, 1, 3), "2027-01-03") == {"overall": "Fine.", "pm": True, "ai": None}
     keep = ad.sf.EVENING_START
     try:
-        for start, want in ((None, None), (dt.date(2027, 1, 3), {"start": "2027-01-03", "words": "2027-01-03"})):
+        for start, want in ((None, None), (dt.date(2027, 1, 3), {"start": "2027-01-03", "words": "2027-01-03", "late": None})):
             ad.sf.EVENING_START = start
             assert ad.build(d, NoGit(), dt.datetime(2027, 1, 4, 3, tzinfo=dt.timezone.utc), d, online=False)["evening"] == want
+        (d / "live" / "overview.md").write_text("intro\n\n## Overall (2027-01-04, missed)\nFine.\n")     # a late forecast
+        assert ad.overview(d, dt.date(2027, 1, 4), "2027-01-04")["overall"] == "Fine."
+        assert ad.build(d, NoGit(), dt.datetime(2027, 1, 4, 15, tzinfo=dt.timezone.utc), d, online=False)["evening"] == {"start": "2027-01-03", "words": None, "late": "2027-01-04"}
     finally:
         ad.sf.EVENING_START = keep
+
+
+def test_a_late_forecast_shows_when_it_was_written():
+    d = temp_main()
+    b = d / "live" / "briefs"
+    (b / "2027-01-04.md").write_text("# Late forecast\n\nLATE: written.\n\n**Go.**\n")
+    (b / "2027-01-04-missed.inputs.json").write_text('{"issued_utc": "2027-01-04T14:40:00Z"}')
+    assert (ad.brief(d)["day"], ad.brief(d)["issued"], ad.brief(d)["lead"]) == ("2027-01-04", "2027-01-04T14:40:00Z", "**Go.**")
+    (b / "2027-01-04.md").rename(b / "2027-01-04-missed.md")                 # that evening, words only: no record of its own
+    (b / "2027-01-04.md").write_text("# Evening\n\n**Tonight.**\n")
+    assert (ad.brief(d)["day"], ad.brief(d)["issued"], ad.brief(d)["lead"]) == ("2027-01-04", None, "**Tonight.**")
 
 
 def test_the_old_words_note():
@@ -222,7 +236,9 @@ def test_the_old_words_note():
         at("2027-07-02T01:59Z", "2027-06-30", E("2027-06-30")), at("2027-07-02T02:00Z", "2027-06-30", E("2027-06-30")),   // 8 pm MDT
         at("2027-01-03T03:00Z", "2027-01-01", E(null)),
         at("2027-01-04T03:00Z", "2027-01-03", E(null)), at("2027-01-03T21:00Z", "2027-01-03", E(null)),   // a morning brief ran on the switch day all the same
-        at("2027-01-03T21:00Z", "2027-01-01", E(null))]));   // 8 pm the evening before the switch: still the morning rule
+        at("2027-01-03T21:00Z", "2027-01-01", E(null)),
+        ...["2027-01-05T15:00Z", "2027-01-06T02:59Z", "2027-01-06T03:00Z", "2027-01-06T15:00Z"].map((t) =>          // a late forecast of Jan 5
+          at(t, "2027-01-05", { ...E(null), late: "2027-01-05" }))]));   // 8 pm the evening before the switch: still the morning rule
     """)
     got = json.loads(subprocess.run(["node", "-e", code], capture_output=True, text=True, check=True).stdout)
     tonight, last = "No update yet tonight. The words below are from {}", "No update last night. The words below are from {}"
@@ -230,7 +246,9 @@ def test_the_old_words_note():
     assert got[0] == "" and got[1].startswith("These words are old."), got
     assert got[2:6] == ["", "", tonight.format("2027-01-02") + live, ""], got
     assert got[10].startswith("These words are old."), got
-    assert got[11:] == [tonight.format("2027-01-03") + live, "", last.format("2027-01-01") + live], got
+    note = "Late forecast. Last night's update didn't run; this one was written today instead."
+    assert got[14:] == [note, note, tonight.format("2027-01-05") + live, last.format("2027-01-05") + live], got
+    assert got[11:14] == [tonight.format("2027-01-03") + live, "", last.format("2027-01-01") + live], got
     assert got[6:10] == [last.format("2027-01-03") + live, last.format("2027-01-03") + ".", "", tonight.format("2027-06-30") + live], got
 
 

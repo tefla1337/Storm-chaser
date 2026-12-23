@@ -260,6 +260,58 @@ check(not r["missed"], "a day a GO or WATCH holds is not missed, the GO's other 
 r, _ = score(call("12-23 09:00", "Colorado", "SMASS", "12-23", "12-23", "12-23", "GO"), big)
 check([m["key"][1].day for m in r["missed"]] == [23, 24, 25], "a GO issued after that morning's report does not save the day")
 
+# ---------------------------------------------------------------- the 5 am pick against the evening pick
+AM5 = lambda day, clock, site, word="GO", run="5am": call(f"{day} {clock}", "Colorado", site, day, day, day if word == "GO" else "", word).replace("x-1/scan", f"x-1/{run}")  # noqa: E731
+EVE = lambda day, site, word="GO", before="12-23": call(f"{before} 17:20", "Colorado", site, day, day, day if word == "GO" else "", word)  # noqa: E731
+
+
+def pick(log, reports="", now="12-30"):
+    r, t = score(log, reports, now)
+    return [(p["kind"], p["diff"], sf.pick_word(p)) for p in r["picks"]], t
+
+
+CLOSE = lambda day, site, snow, close: rep(day, site, snow).rstrip("\n") + f",{close}\n"  # noqa: E731
+t = pick(EVE("12-24", "CABTP"))[1]
+check("The 5 am pick" not in t, "no morning row: no table")
+for a, b, diff, word in ((4, 6, 2.0, "gained"), (6, 4, -2.0, "lost"), (6, 7, 1.0, "neither"), (6, 4.5, -1.5, "neither")):
+    got, t = pick(EVE("12-24", "CABTP") + AM5("12-24", "05:12", "CO070") + did("12-24", "Colorado", "12-24", "skied", "CO070", 4), rep("12-24", "CABTP", a) + CLOSE("12-24", "CO070", b, 3))
+    check(got == [("switched", diff, word)] and f'| CABTP {a}" → CO070 {b}" | not given → 3" | {diff:+g}": {word} | Skied CO070, worth 4 (worth it). |' in t
+          and "1 (1) [thin: counts only]" in line(t, "- Switches from 2026-12-24 on"), f"evening pick {a}\", morning pick {b}\": {word}")
+check("| Tier 3 GO | headline | 1 (1) [thin: counts only] right 1 (1), wrong 0 (0) |" in pick(EVE("12-24", "CABTP") + AM5("12-24", "05:12", "CO070"), rep("12-24", "CABTP", 6) + rep("12-24", "CO070", 2))[1],
+      "the evening's grade stays its own resort's")
+for reports, now, word in ((rep("12-24", "CO070", 7), "12-24", "waiting"), (rep("12-24", "CO070", 7), "12-30", "no report"),
+                           (rep("12-24", "CO070", 7) + rep("12-24", "CABTP", 6, kind="estimated"), "12-30", "no report")):
+    got, t = pick(EVE("12-24", "CABTP") + AM5("12-24", "05:12", "CO070"), reports, now)
+    check(got == [("switched", None, word)] and f"not compared, {word}" in t and "- Switches from 2026-12-24 on, rows (units): 0; " in t, f"a report not in, or an estimate: not compared ({word})")
+got, t = pick(EVE("12-24", "CABTP") + AM5("12-24", "05:12", "CABTP"), rep("12-24", "CABTP", 6))
+check(got[0][:2] == ("kept", None) and "Mornings the pick was kept: 1 (1)." in t and "| 2026-12-24 |" not in t, "a kept pick is counted, not compared")
+got, t = pick(EVE("12-24", "CABTP") + AM5("12-24", "05:12", "", "SKIP"), rep("12-24", "CABTP", 3))
+check(got[0][:2] == ("GO/SKIP", None) and "| CABTP 3\" → no resort |" in t and "not compared, one resort" in t and "GO turned SKIP or back: 1 (1)." in t, "GO to SKIP: shown, no inches")
+check(pick(EVE("12-24", "", "SKIP") + AM5("12-24", "05:12", "", "SKIP"))[0][0][0] == "kept", "SKIP both times is kept")
+# which morning rows: a chat's from the cutoff to 9 am while there is no evening edition; never a scan's, another day's, or the graded one
+both = rep("12-24", "CABTP", 6) + rep("12-24", "CO070", 9)
+for row, n in ((AM5("12-24", "05:45", "CO070", run="chat"), 1), (AM5("12-24", "08:59", "CO070", run="chat"), 1), (AM5("12-24", "09:00", "CO070", run="chat"), 0),
+               (AM5("12-24", "10:15", "CO070", run="scan"), 0), (AM5("12-24", "04:50", "CO070", run="chat"), 0), (AM5("12-24", "04:55", "CO070"), 1),
+               (AM5("12-24", "07:30", "CO070", run="evening-missed"), 0),
+               (call("12-23 20:00", "Colorado", "CO070", "12-25", "12-25", "12-25", "GO").replace("/scan", "/chat"), 0)):
+    check(len(pick(EVE("12-24", "CABTP") + row, both)[0]) == n, f"{'a pick' if n else 'no pick'}: {row.split(',')[2]} {row.split(',')[13]} for {row.split(',')[6]}")
+check(pick(EVE("12-24", "CABTP") + AM5("12-24", "05:12", "CABTP") + AM5("12-24", "05:45", "CO070", run="chat"), both)[0] == [("switched", 3.0, "gained")], "the last one before 9 am is the pick")
+check(not pick(call("12-23 17:20", "Jackson", "JHRV", "12-24", "12-24", "12-24", "GO", 2) + call("12-24 05:12", "Jackson", "GTFM", "12-24", "12-24", "12-24", "GO", 2).replace("/scan", "/5am"))[0], "Tier 3 only")
+check(not pick(call("12-23 17:20", "Colorado", "CABTP", "12-24", "12-25", "12-25", "GO") + AM5("12-24", "05:12", "CO070"), both)[0], "a GO counts on its best day only")
+# Dec 22 was known when this was written: printed, in no count
+old = EVE("12-22", "CABTP", before="12-21") + AM5("12-22", "05:45", "CO070", run="chat")
+got, t = pick(old, rep("12-22", "CABTP", 4) + rep("12-22", "CO070", 9))
+check(got == [("switched", 5.0, "gained")] and "| 2026-12-22 (known before the rule: in no count) |" in t and "- Switches from 2026-12-24 on, rows (units): 0. No share" in t, "a morning from before the rule is shown and not counted")
+write(MAIN / "live/timing.csv", "# c\nissued,site,ski_day,to_report\n2026-12-23,CABTP,2026-12-24,2\n2026-12-23,CABTP,2026-12-24,2.5\n2026-12-24,CABTP,2026-12-24,9\n2026-12-23,CO070,2026-12-24,9\n")
+t = pick(EVE("12-24", "CABTP") + AM5("12-24", "05:12", "CO070"), rep("12-24", "CABTP", 4) + CLOSE("12-24", "CO070", 6, 5))[1]
+check('| 2.5" (our forecast) → 5" |' in t, "since the close: the resort's own number first, else the newest split of ours from before the day, named as a forecast")
+(MAIN / "live/timing.csv").unlink()
+many = [(f"2027-01-{n:02d}", n) for n in range(2, 23)]
+log = "".join(EVE("01-02", "CABTP", before="01-01").replace("2027-01-02", d_).replace("2027-01-01", (dt.date.fromisoformat(d_) - dt.timedelta(1)).isoformat())
+              + AM5("01-02", "05:12", "CO070").replace("2027-01-02", d_) for d_, _ in many)
+reps21 = "".join(rep("01-02", "CABTP", 4).replace("2027-01-02", d_) + rep("01-02", "CO070", 6 if n > 7 else 2).replace("2027-01-02", d_) for d_, n in many)
+check("%" not in line(pick(log, reps21, "01-20")[1], "- Switches") and 'gained 2"+ 15 (1) = 71%' in line(pick(log, reps21, "01-23")[1], "- Switches"), "no share under 20 compared switches")
+
 # ---------------------------------------------------------------- units and the reading rule
 day = lambda n: dt.date(2026, 12, 22) + dt.timedelta(n)  # noqa: E731
 u = sf.dlog_units({("Colorado", day(0)), ("Colorado", day(1)), ("Colorado", day(3)), ("Utah", day(2))}, [("Colorado", day(5)), ("Colorado", day(6)), ("Colorado", day(2))])

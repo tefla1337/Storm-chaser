@@ -4,7 +4,7 @@ gate: check_freshness.py). No network, no pytest: python3 pipeline/test_evening.
 
 Covers: nothing moves while the switch is unset; trial, slipped, midday, 5 am, late and already-reported rows kept out; each
 edition its own tables, counts and NBM; one final call per storm, never an evening's revision, in one edition; missed evenings
-listed; the 04:55 row; the alert and the gate on both sides of daylight time; the gate reading main, not the clone."""
+listed; the late forecast apart; the 04:55 row; the alert and the gate on both sides of daylight time; the gate reading main, not the clone."""
 import contextlib
 import csv
 import datetime as dt
@@ -168,6 +168,41 @@ with tempfile.TemporaryDirectory() as tmp:
     again = score(t, "lm2", AM + PM, D(2026, 12, 24), obs=obs)
     check([x["nbm_snow"] for x in table(again) if x["issued"] == "2026-12-24" and x["site"] == "STORM"] == ["5", "5"], "a value frozen that morning never stands in for the evening's")
 
+    # ---- a late forecast: Dec 26 missed, made up on Dec 27 at 7:40 am; that evening's own (Dec 27, on time here) follows
+    MISSED = [line("2026-12-27", "2026-12-28", 9, "evening-missed"), line("2026-12-27", "2026-12-28", 2, "evening-missed"),
+              line("2026-12-27", "2026-12-28", 9, "evening-missed", source="system-day", water=",,"),
+              line("2026-12-27", "2026-12-27", 9, "evening-missed", site="CLN"), line("2026-12-22", "2026-12-24", 9, "evening-missed", site="CLN"),
+              line("2026-12-28", "2026-12-29", 9, "evening-missed"), line("2026-12-27", "", 9, "evening-missed")]
+    RECS = {**RECORDS, "2026-12-27": ("2026-12-28T00:40:00Z", "202612230000")}
+    LATE = {**RECS, "2026-12-27-missed": ("2026-12-27T14:40:00Z", "202612221700"), "2026-12-28-missed": ("2026-12-29T00:00:00Z", "202612221700")}
+    plain = score(t, "plain", AM + PM, D(2026, 12, 24), records=RECS)
+    late = score(t, "late", AM + PM[:6] + MISSED + PM[6:], D(2026, 12, 24), records=LATE)
+    card = late["latest/scorecard.md"]
+    a, b = card.index("### Late forecasts"), card.index("\n### Evening edition")
+    was = plain["latest/scorecard.md"]
+    drop = lambda s: [x for x in s.splitlines() if x.strip() and not x.startswith(("- not counted:", "- no graded write-up: 2026-12-26"))]   # noqa: E731
+    check(drop(card[:a] + card[b:]) == drop(was) and all(late[f] == v for f, v in plain.items() if f != "latest/scorecard.md"),
+          "late rows change no evening or morning line, final call, ledger or frozen value")
+    check("| Late: every row | 1 | 1 | thin" in card[a:b] and "| Late: single morning | 1 | 1 | thin" in card[a:b] and "same-day revisions, not counted: 1; not scored: 1." in card[a:b],
+          "they get their own lines, the first row of a window only")
+    mine = table(late, "scores/scored_snow_missed.csv")
+    check([(x["snow_ml"], x["nbm_snow"], x["lead"]) for x in mine if x["counted"] == "True"] == [("9", "1", "1"), ("9", "1", "1")],
+          "held against the NBM in the late record, not that evening's")
+    for who, why in (("2026-12-27 CLN 2026-12-27..2026-12-27", "its first report morning was that day's, already out or nearly all fallen"),
+                     ("2026-12-22 CLN 2026-12-24..2026-12-24", "an evening row from before the switch"),
+                     ("2026-12-28 STORM 2026-12-29..2026-12-29", "issue record written 2026-12-28 17:00 MT, not that day between 0:00 and 17:00")):
+        check(f"- not counted: {who} (opus-5.6/evening-missed): {why}" in card, f"a late row listed, not counted: {why}")
+    check("no graded write-up: 2026-12-26 (no readable issue record (live/briefs/2026-12-26.inputs.json)). A late forecast was written 2026-12-27, scored apart." in card,
+          "the missed evening stays missed, with a note")
+    check("no graded write-up: 2026-12-25" not in card and "written 2026-12-29" not in card, "and only that one")
+    # a storm only the late forecast called: not "no forecast logged"
+    wet = {**WATER, "2026-12-27": 0.0, "2026-12-29": 0.0}
+    snap, SNAP = SNAP, json.dumps({"fetched": "x", "stations": {"STORM1": {"site": "STORM", "daily_water": {**wet, "2026-12-28": 0.6}, "daily_depth": {}}}})
+    for rows, listed in (([], True), ([line("2026-12-27", "2026-12-28", 9, "evening-missed")], False)):
+        got = score(t, f"cover{len(rows)}", [line("2026-12-22", "2026-12-23", 8, "scan")] + rows, D(2026, 12, 24), records=LATE)["latest/scorecard.md"]
+        check(("- STORM: 2026-12-28..2026-12-28, 0.6" in got) is listed, "a storm only a late forecast called is not listed as never called")
+    SNAP = snap
+
     # ---- final calls: one per storm, in one edition, and never an evening's second row
     def finals(name, *rows):
         """Final calls per edition, evening first: how many in snow, in water, and the snow one's error where there is one."""
@@ -204,11 +239,17 @@ with tempfile.TemporaryDirectory() as tmp:
     write(t / "copy/live/forecasts.csv", "\n".join([HEAD] + TRIAL[:1]) + "\n")
     check([(c["site"], c["ml"]) for c in bv.calls(bs.read_forecasts(t / "copy"), "2026-12-22")] == [("STORM", 6)],
           "the trial's own copy of the log draws its picture and prints its --issued lines from its rows")
+    day = [line("2026-12-27", "2026-12-28", 9, "evening-missed"), line("2026-12-27", "2026-12-29", 5, "evening-missed", site="CLN")]
+    for rows, want in ((day, [("STORM", 9), ("CLN", 5)]), (day + [line("2026-12-27", "2026-12-28", 3, "evening")], [("STORM", 3)])):
+        write(t / "same/live/forecasts.csv", "\n".join([HEAD] + rows) + "\n")
+        check([(c["site"], c["ml"]) for c in bv.calls(bs.read_forecasts(t / "same"), "2026-12-27")] == want,
+              "a late forecast draws its own picture; once that evening has written, only the evening's calls show")
     main = t / "on/main"
     check([(c["site"], c["ml"]) for c in bv.calls(bs.read_forecasts(main), "2026-12-24")] == [("STORM", 11), ("CLN", 4)],
           "the brief's picture and check read the evening's rows as the day's own (no --afternoon)")
     sf.EVENING_START = D(2026, 12, 24)
     check((len(bs.load_live(main)), len(bs.load_live(main, True))) == (3, 4), "the band's live grade: one pool per edition")
+    check(len(bs.load_live(t / "late/main", True)) == len(bs.load_live(t / "plain/main", True)) == 5, "and never a late forecast's row")
     write(t / "bare/live/forecasts.csv", "\n".join([HEAD, AM[0].replace(",4,16,", ",,,", 1), bare]) + "\n")
     check(ff.live_label() == "live, morning edition only (source system)" and [x[0] for x in ff.live_unranged(t / "bare")] == [1],
           "formula_fit's live pool says it is the morning edition's, and lists no evening row under it")
@@ -244,6 +285,15 @@ with tempfile.TemporaryDirectory() as tmp:
     out = dlog(call("2026-12-25", "04:55", "STORM", "GO", "5am", "2026-12-25"), call("2026-12-22", "17:30", "STORM", "WATCH", "scan", "2026-12-23"))
     check("- a 5 am check, never graded: 2026-12-25: Colorado GO STORM" in out and "after the cutoff" not in out, "a 5 am row with no evening call is named as one")
     check("WATCH, tier 3 (issued 2026-12-22 17:30, morning edition)" in out, "each call prints its edition")
+    out = dlog(go, call("2026-12-25", "07:40", "CO070", "GO", "evening-missed", "2026-12-25"), did)
+    check("GO, tier 3 (issued 2026-12-24 17:30, evening edition): headline STORM" in out and "### The 5 am pick" not in out
+          and "- after the cutoff, not graded for 2026-12-25: Colorado GO CO070, 2026-12-25..2026-12-25, best day 2026-12-25, tier 3, issued 2026-12-25 07:40, late forecast." in out,
+          "a late forecast's call after the cutoff is shown, not graded, and is no 5 am pick")
+    out = dlog(go, call("2026-12-25", "00:40", "STORM", "SKIP", "evening-missed", "2026-12-25"))
+    check("SKIP, tier 3 (issued 2026-12-25 00:40, late forecast)" in out, "one before the cutoff is the call that stood")
+    out = dlog(go, call("2026-12-25", "05:10", "CO070", "GO", "5am", "2026-12-25"), call("2026-12-25", "05:40", "CLN", "GO", "chat", "2026-12-25").replace("Colorado", "Utah"),
+               call("2026-12-25", "05:40", "SMASS", "GO", "chat", "2026-12-25"))
+    check("GO STORM (Dec 24 17:30, evening) → GO CO070 (Dec 25 05:10, 5am)" in out and "→ GO SMASS" not in out, "after the switch only the 5 am check's row is the morning's pick")
     out = dlog(go, call("2026-12-24", "18:00", "STORM", "SKIP", "evening-trial", "2026-12-25"), start=None)
     check("GO, tier 3 (issued 2026-12-24 17:30)" in out and "an evening-trial row is not a call" in out and "5 am check" not in out and " edition)" not in out,
           "a trial call holds no day; off, no line names an edition")
@@ -251,6 +301,7 @@ with tempfile.TemporaryDirectory() as tmp:
 # ---- the alert and the gate
 utc = lambda s: REAL.fromisoformat(s + "+00:00")   # noqa: E731
 mark = lambda day: f"# Overview\n\n## Overall ({day}, evening)\nSnow.\n\n## AI and regular European (2026-12-29, run x)\n"   # noqa: E731
+late_mark = lambda day: mark(day).replace("evening", "missed")   # noqa: E731
 sf.EVENING_START = None
 check(cf.check_evening(None, utc("2026-12-30T04:40:00")) == ([], []), "alert: silent while the switch is unset")
 sf.EVENING_START = D(2026, 12, 29)
@@ -260,6 +311,8 @@ for when, day, bad in (("2026-12-30T04:40:00", "2026-12-29", False), ("2026-12-3
                        ("2027-07-02T04:40:00", "2027-07-01", False), ("2027-07-02T04:40:00", "2027-06-30", True),   # 10:40 pm MDT
                        ("2027-03-14T04:40:00", "2027-03-12", True), ("2027-03-15T04:40:00", "2027-03-14", False)):  # the clock change
     check(cf.check_evening(mark(day), utc(when))[1] == (["evening edition"] if bad else []), f"alert at {when}Z, newest {day}: {'fails' if bad else 'ok'}")
+for when, day, bad in (("2026-12-30T16:40:00", "2026-12-30", False), ("2026-12-31T04:40:00", "2026-12-30", True), ("2026-12-31T16:40:00", "2026-12-30", True)):
+    check(cf.check_evening(late_mark(day), utc(when))[1] == (["evening edition"] if bad else []), f"alert at {when}Z, late forecast {day}: {'fails' if bad else 'ok'}")
 for text in (None, "# Overview\n\n## Overall (2026-12-29)\n", "## Overall (2026-12-29, afternoon)\n"):
     check(cf.check_evening(text, utc("2026-12-30T04:40:00"))[1] == ["evening edition"], "alert: an unreadable page or a morning heading is no evening")
 for when, text, ok, word in (("2026-12-30T00:15:00", mark("2026-12-28"), True, "writer <model>/evening."),
@@ -267,8 +320,15 @@ for when, text, ok, word in (("2026-12-30T00:15:00", mark("2026-12-28"), True, "
                              ("2026-12-30T01:37:00", mark("2026-12-29"), False, "already written"),
                              ("2026-12-30T03:59:00", mark("2026-12-28"), True, "evening-late"),
                              ("2026-12-30T04:00:00", mark("2026-12-28"), True, "WORDS ONLY"),
-                             ("2026-12-30T07:00:00", mark("2026-12-28"), False, "never written up the next day"),     # midnight
-                             ("2026-12-30T15:00:00", mark("2026-12-28"), False, "never written up the next day"),     # the PC woke at 8 am
+                             ("2026-12-30T07:00:00", mark("2026-12-28"), True, "WRITE LATE: the evening of 2026-12-29 was missed. A full late forecast dated 2026-12-30, writer <model>/evening-missed, first report morning 2026-12-31"),   # midnight
+                             ("2026-12-30T15:00:00", mark("2026-12-28"), True, "WRITE LATE"),                         # the PC woke at 8 am
+                             ("2026-12-30T22:59:00", mark("2026-12-28"), True, "WRITE LATE"),                         # 3:59 pm
+                             ("2026-12-30T23:00:00", mark("2026-12-28"), False, "tonight's is due at 17:00"),         # 4 pm
+                             ("2026-12-30T15:00:00", mark("2026-12-29"), False, "no evening before it was missed"),
+                             ("2026-12-29T15:00:00", mark("2026-12-27"), False, "no evening before it was missed"),   # the switch day's own morning
+                             ("2026-12-30T17:07:00", late_mark("2026-12-30"), False, "late forecast for the evening of 2026-12-29 is already written"),
+                             ("2026-12-31T00:15:00", late_mark("2026-12-30"), True, "writer <model>/evening."),       # that evening's own run
+                             ("2026-12-31T15:00:00", late_mark("2026-12-30"), True, "WRITE LATE"),                    # missed again
                              ("2027-07-01T23:15:00", mark("2027-06-30"), True, "writer <model>/evening."),            # 17:15 MDT
                              ("2027-07-02T03:00:00", mark("2027-06-30"), True, "WORDS ONLY"),                         # 21:00 MDT
                              ("2026-12-30T00:15:00", None, False, "STOP: can't reach GitHub"),
@@ -277,7 +337,8 @@ for when, text, ok, word in (("2026-12-30T00:15:00", mark("2026-12-28"), True, "
     check(got[0] is ok and word in got[1], f"gate at {when}Z: {got[1][:60]}")
 for when, problem, word in (("2026-12-30T04:20:00", None, "PUSH, all of it."), ("2026-12-30T05:30:00", None, "PUSH, all of it."),   # 9:20 and 10:30 pm
                             ("2026-12-30T04:20:00", "no readable issue record", "PUSH THE WORDS ONLY (no readable issue record)"),
-                            ("2026-12-30T07:00:00", None, "never written up the next day")):
+                            ("2026-12-30T15:20:00", None, "PUSH, all of it."), ("2026-12-30T23:20:00", None, "PUSH, all of it."),   # a late forecast, 8:20 am and 4:20 pm
+                            ("2026-12-30T15:20:00", "no readable issue record", "PUSH THE WORDS ONLY")):
     check(word in cf.evening_gate(mark("2026-12-28"), utc(when), problem)[1], f"push gate at {when}Z: {word}")
 check("already written" in cf.evening_gate(mark("2026-12-29"), utc("2026-12-30T04:20:00"), None)[1], "push gate: another run's marker still stops it")
 
@@ -311,6 +372,9 @@ with tempfile.TemporaryDirectory() as tmp:
     check("PUSH THE WORDS ONLY (no readable issue record" in gate(True, "2026-12-30T04:20:00")[1], "a push with no issue record: words only")
     write(t / "pc/live/briefs/2026-12-29.inputs.json", json.dumps({"issued_utc": "2026-12-30T04:15:00Z"}))
     check(gate(True, "2026-12-30T04:20:00") == (0, "PUSH, all of it.\n"), "started in time, finished after 9 pm: all of it, by the record")
+    check("PUSH THE WORDS ONLY (no readable issue record (live/briefs/2026-12-30-missed.inputs.json))" in gate(True, "2026-12-30T15:20:00")[1], "a late push asks for the late record")
+    write(t / "pc/live/briefs/2026-12-30-missed.inputs.json", json.dumps({"issued_utc": "2026-12-30T15:15:00Z"}))
+    check(gate(True, "2026-12-30T15:20:00") == (0, "PUSH, all of it.\n"), "and finds it")
     write(t / "hub/pipeline/score_forecasts.py", "# no switch line\n")
     git("-C", str(t / "hub"), "commit", "-qam", "gone")
     check(gate()[0] == 1 and "not switched on" in gate()[1], "no switch line on main: off, not the clone's own")
@@ -349,6 +413,8 @@ with tempfile.TemporaryDirectory() as tmp:
     write(rec, "{ }")   # changed on disk since: still the committed run's
     check((record() or "").startswith("STOP: live/briefs/2026-12-29.inputs.json is already committed") and rec.read_text() == "{ }",
           "a committed record is not replaced, by a trial run or any other")
+    late = t / "live/briefs/2026-12-29-missed.inputs.json"
+    check(record("--missed") is None and "issued_utc" in late.read_text() and rec.read_text() == "{ }", "a late forecast's record is its own file and leaves the day's alone")
     check(record("--replace") is None and "issued_utc" in rec.read_text(), "--replace is the way to do it on purpose")
     ir.ROOT = root
 print("all evening edition checks passed")

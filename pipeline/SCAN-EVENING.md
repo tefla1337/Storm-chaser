@@ -16,9 +16,18 @@ Daily, whatever the weather: a quiet evening gets the same sections at the same 
 
 ### May it write?
 Run `python3 pipeline/check_freshness.py --evening` before anything else, and do what its line says (hours and reasons: `pipeline/score_forecasts.py` header, "Evening edition"):
-- **STOP:** end here. The final message is that line. ("can't reach GitHub": ask twice more, 2 minutes apart, first.) A missed evening is never written up after midnight or the next day.
+- **STOP:** end here. The final message is that line. ("can't reach GitHub": ask twice more, 2 minutes apart, first.)
 - **WRITE:** all of it. Every row's `writer` ends as the line says (`/evening`, or `/evening-late` for a start from 6 to 9 pm).
 - **WORDS ONLY** (a start after 9 pm): the write-up, the overview, and a `call` row (`/evening-late`) if a call changes. No `live/forecasts.csv` or `live/timing.csv` row, no `issue_record.py` (footer: "Inputs as issued: none, words only"), no picture, so no range or odds of ours: name last evening's numbers as last evening's, and NBM's as NBM's.
+- **WRITE LATE** (midnight to 4 pm, last evening never came): a full [late forecast](#late-forecast-the-evening-was-missed).
+
+### Late forecast (the evening was missed)
+Section 1 as written, on this morning's sources (read them as [`SCAN.md`](SCAN.md#1-read) does), with these differences:
+- **Dated today, the day it is really written, never last evening.** File `live/briefs/YYYY-MM-DD.md`. Title `# Late forecast, Wed Dec 30`. First line under it, plain, not bold: `LATE: written Wed 7:31 am, because Tuesday evening's write-up didn't run.` The final message starts with that line too.
+- **Before `## Tomorrow`, a `## Today (Wed 12/30)`:** what the resorts reported, the hours still to come, the call that stands, and what the 5 am check did if it ran. After noon, one line.
+- **Rows:** `writer` ends `/evening-missed`, `issued` today, **first report morning tomorrow or later**, whatever the hour. No expert or `nws` row: tonight's run logs those. A `call` row for today goes in at its real time; after the region's cutoff (5 am in Colorado) it is shown, not graded.
+- **Step 13:** `issue_record.py --missed` (its own file; tonight's stays free). **Step 12:** the overview heading is `## Overall (YYYY-MM-DD, missed)`, today's date. **Step 14:** the commit is `Late forecast YYYY-MM-DD`.
+- Not pushed by 5 pm: drop it (`git reset --hard origin/main`), send it as the message. Tonight's run takes over.
 
 ### Run order
 1. Note the start time (`TZ=America/Denver date '+%F %H:%M'`). [Dispatch](SCAN.md#dispatch-first) `flow`, `plumes` and `obs`.
@@ -64,6 +73,8 @@ The [Always](SCAN.md#always) list, with these differences. **Every source is quo
 
 ### What to write
 **`live/briefs/YYYY-MM-DD.md`, dated the evening it is written**, in the format and [writing rules](SCAN.md#rules-for-the-writing) of [Write step 1](SCAN.md#write-step-1-the-brief), with these differences:
+- **A late forecast already has today's name** (its first line says LATE): move it aside first, then write this evening's as always.
+  `D=$(TZ=America/Denver date +%F); cd live/briefs && for x in md light.svg dark.svg; do [ ! -e $D.$x ] || git mv $D.$x $D-missed.$x; done; sed -i "s#/live/briefs/$D\.#/live/briefs/$D-missed.#g" $D-missed.md; cd ../..`
 - **Days by name everywhere** ("Wednesday", not "tomorrow"), the overview included: the app still shows these words the next morning.
 - **Bold opening:** is tomorrow worth it, where, and when the snow falls. Then the week's or season's headline, if there is one. A new trip GO or WATCH may go first.
 - **`## Tomorrow (Wed 12/23)`** is a new section, first after the picture. In this order:
@@ -92,7 +103,7 @@ The 12z charts are late or missing about half the time, so an evening without th
 **Later that night, rerun nothing.** The app's tables, maps and family numbers refresh by themselves every hour. No second write-up, no edited amount, no call changed because a chart came in. If a chat with him changes a call, the chat logs its own row; otherwise the 5 am check or the next evening does.
 
 ## 3. 5 am check (5:07 MT)
-**Gate, before anything else.** Started after 6:30 am (a late catch-up by the app): stop, `5 am check started too late.` Otherwise, for each region, find the newest `call` row in `live/decisions.csv` (by `issued`, then `time`) whose `ski_from`..`ski_to` holds today; a newer `Decision log row:` line in the [project memory](SCAN.md#always) counts as one (the morning log copies it). None of them GO or WATCH: stop. No other reads, no commit; the final message is `No check today.` and nothing more.
+**Gate, before anything else.** Started after 6:30 am (a late catch-up by the app): stop, `5 am check started too late.` Otherwise, for each region, find the newest `call` row in `live/decisions.csv` (by `issued`, then `time`) whose `ski_from`..`ski_to` holds today; a newer `Decision log row:` line in the [project memory](SCAN.md#always) counts as one (the morning log copies it). After the switch, with last evening missed (the overview has no `## Overall (<yesterday>, evening)`): the call that stands is checked all the same, and the first line says which day it is from. Never write the late forecast here: the catch-up or the morning log does, and reads this check's row. None of them GO or WATCH: stop. No other reads, no commit; the final message is `No check today.` and nothing more.
 
 Otherwise, done by about 5:20, for the resorts that row names (`site`, `alt_sites`). **For Colorado also Copper, Winter Park and A-Basin, named or not:** they share the drive, and the better one may be one the evening didn't name.
 1. Dispatch `flow` once. Read last evening's Tomorrow section (none: the newest brief).
@@ -122,7 +133,7 @@ Otherwise, done by about 5:20, for the resorts that row names (`site`, `alt_site
 
 ## 4. Quiet morning log (10:07 MT)
 Data work only: no forecast, no brief, no overview, no radar line.
-1. `live/overview.md` has no `## Overall (<yesterday>, evening)`: last evening was missed. Say so in the message. Don't write it up. Skip this step when yesterday is before the `EVENING_START` date in `pipeline/score_forecasts.py`: no evening was due.
+1. `python3 pipeline/check_freshness.py --evening`. WRITE LATE: last evening was missed and nobody has made it up. Do steps 2 to 10, then the [late forecast](#late-forecast-the-evening-was-missed), and say so in the message. Any other line: go on.
 2. The [project-memory sync](SCAN.md#always), with any `Decision log row:` lines found there.
 3. [Resort reports](SCAN.md#resort-snow-reports), [snow since close](SCAN.md#snow-since-the-lifts-closed) and [the named stakes](SCAN.md#the-named-stakes) to `live/reported.csv`.
 4. [Spot-check](SCAN.md#spot-check).
@@ -131,7 +142,7 @@ Data work only: no forecast, no brief, no overview, no radar line.
 7. Any [verification](SCAN.md#at-verification) `TODO.md` lists for today: fill the `live/` file and tick the line. The evening tells him how it went.
 8. His "did you ski" answers found in the memory file: `did` rows. The app files its own.
 9. Thursdays: the season note's [Standing table](SCAN.md#write-step-5-thursdays-the-weekly-season-note) only.
-10. Commit (`Morning log YYYY-MM-DD`), push. Never touch `live/overview.md` (its evening heading is what the missed-run alert reads) or run `issue_record.py`.
+10. Commit (`Morning log YYYY-MM-DD`), push. Never touch `live/overview.md` (its evening heading is what the missed-run alert reads) or run `issue_record.py`, except in a late forecast.
 
 **Message:** nothing broken: `Morning log done.` and nothing more. Broken means last evening was missed (step 1), no resort page could be read, or the push failed: one line on what, and what he should do.
 
@@ -142,6 +153,7 @@ How each row is graded: `pipeline/score_forecasts.py` header, "Evening edition" 
 |---|---|---|
 | Evening, started before 6 pm | `/evening` | Everything `SCAN.md` Write steps 3 and 4 ask for, except the `nws` rule below. `issued` = that evening's date; first report morning = tomorrow or later |
 | Evening, started 6 to 9 pm | `/evening-late` | The same |
+| Late forecast, midnight to 4 pm | `/evening-missed` | `forecasts.csv`, `timing.csv` and `call` rows, `issued` = that day; first report morning = the next day or later |
 | 5 am check | `/5am` | One `call` row a region, today only, every time it runs |
 | Morning log | none | `reported.csv`, `reported_check.csv`, `opensnow-model` and `did` rows, copied chat rows |
 

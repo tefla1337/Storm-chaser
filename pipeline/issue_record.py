@@ -2,8 +2,9 @@
 """Issue-time record for a brief: what the forecast was made from, written when it is issued.
 
 Run by the scan right before it commits the brief (pipeline/SCAN.md, Write). Usage, from the repo root:
-  python3 pipeline/issue_record.py [YYYY-MM-DD] [--replace]        (default: today in MT)
-Writes live/briefs/<date>.inputs.json and prints the brief's "Inputs as issued" footer line.
+  python3 pipeline/issue_record.py [YYYY-MM-DD] [--replace] [--missed]        (default: today in MT)
+Writes live/briefs/<date>.inputs.json and prints the brief's "Inputs as issued" footer line. --missed: <date>-missed.inputs.json, the
+record of a late forecast after a missed evening, so that evening's own can stand beside it (score_forecasts.py header, "Late forecast").
 
 Why (audit F-08, F-14, Dec 13 2026): the generated branches are rolling, so after a few days nobody can
 tell which model runs a call rested on, and the scorer had to guess which National Blend the forecaster
@@ -65,9 +66,9 @@ def short_run(rc):
 
 def main():
     now = dt.datetime.now(dt.timezone.utc)
-    args = [a for a in sys.argv[1:] if a != "--replace"]
+    args = [a for a in sys.argv[1:] if a not in ("--replace", "--missed")]
     date = args[0] if args else now.astimezone(MT).date().isoformat()
-    name = f"live/briefs/{date}.inputs.json"
+    name = f"live/briefs/{date}{'-missed' if '--missed' in sys.argv else ''}.inputs.json"
     if "--replace" not in sys.argv and (ROOT / name).exists() and git("cat-file", "-e", f"HEAD:./{name}") is not None:
         sys.exit(f"STOP: {name} is already committed by an earlier run, and that day's rows are held against it. Nothing written. "
                  "Only the evening write-up replacing a stray morning brief's record, or a trial run in its own copy, may add --replace.")

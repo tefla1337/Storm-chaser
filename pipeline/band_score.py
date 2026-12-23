@@ -238,8 +238,13 @@ def system_ranged(rows, sources=("system",)):
 
 
 def read_forecasts(main):
+    """The log's rows. A late forecast's go once that same day's evening has logged its own: the picture, the --issued lines and the app
+    then show one write-up a day (score_forecasts.py header, "Late forecast"; its own scoring reads the file itself)."""
+    import score_forecasts as sf
     with (pathlib.Path(main) / "live" / "forecasts.csv").open(encoding="utf-8") as fh:
-        return list(csv.DictReader(line for line in fh if line.strip() and not line.startswith("#")))
+        rows = list(csv.DictReader(line for line in fh if line.strip() and not line.startswith("#")))
+    done = {(r.get("issued") or "").strip() for r in rows if sf.run_of(r) in sf.EVENING_RUNS}
+    return [r for r in rows if not (sf.is_missed(r) and (r.get("issued") or "").strip() in done)]
 
 
 def issued_lines(rows, issued, primary):

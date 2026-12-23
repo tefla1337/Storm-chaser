@@ -146,6 +146,8 @@ def brief(main):
     pm = s.get("Afternoon update", "")
     pick = lambda h: next((v for k, v in s.items() if k.startswith(h)), "")
     rec = path.with_name(path.stem + ".inputs.json")
+    if not rec.exists() and not path.with_name(path.stem + "-missed.md").exists():   # a late forecast, until that evening moves it aside (SCAN-EVENING.md)
+        rec = path.with_name(path.stem + "-missed.inputs.json")
     issued = json.loads(rec.read_text(encoding="utf-8")).get("issued_utc") if rec.exists() else None
     return {"day": path.stem, "issued": issued, "url": f"https://github.com/tefla1337/Storm-chaser/blob/main/live/briefs/{path.name}",
             "lead": lead(s[""]), "pmLead": lead(pm), "picture": pick("The big picture"), "radar": pick("On the radar"), "rows": radar(pick("On the radar")),
@@ -158,7 +160,7 @@ def overview(main, today, day):
     p = main / "live" / "overview.md"
     out = {"overall": None, "ai": None}
     for h, text in sections(p.read_text(encoding="utf-8")).items() if p.exists() else ():
-        m = re.fullmatch(r"(Overall|AI and regular European) \((\d{4}-\d\d-\d\d)(?:, run (\S+)|(, afternoon|, evening))?\)", h)
+        m = re.fullmatch(r"(Overall|AI and regular European) \((\d{4}-\d\d-\d\d)(?:, run (\S+)|(, afternoon|, evening|, missed))?\)", h)
         if h and not m:
             raise ValueError(f"heading not understood: {h}")
         if m and m[1] == "Overall" and m[2] == day:
@@ -485,10 +487,11 @@ def build(main, git, now, maps, online=True):
             problems.append({"what": key, "why": f"{type(e).__name__}: {e}"[:200]})
     part("brief", lambda: brief(main), None)
     part("overview", lambda: overview(main, today, (data["brief"] or {}).get("day")), {"overall": None, "ai": None})
-    # The first evening edition's day and the newest one written, for the page's own "no update" note (app.js oldWords); None while off
+    # The first evening edition's day, the newest one written and the day of a late forecast, for the page's own note (app.js oldWords); None while off
     marker = main / "live" / "overview.md"
-    data["evening"] = sf.EVENING_START and {"start": sf.EVENING_START.isoformat(),
-                                            "words": sf.evening_written(marker.read_text(encoding="utf-8")) if marker.exists() else None}
+    marks = marker.read_text(encoding="utf-8") if marker.exists() else None
+    data["evening"] = sf.EVENING_START and {"start": sf.EVENING_START.isoformat(), "words": sf.evening_written(marks),
+                                            "late": sf.evening_written(marks, "missed")}
     part("calls", lambda: our_calls(main, today), (None, {}, []))
     part("decisions", lambda: decisions(main, today), {})
     part("experts", lambda: experts(main, now), {})

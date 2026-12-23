@@ -434,7 +434,7 @@ class Check:
             return
         if not re.search(rf"(?m)^{self.day} \| ", (self.main / "live" / "radar.md").read_text(encoding="utf-8")):
             self.miss("no line for today in live/radar.md")
-        if not (self.main / "live" / "briefs" / f"{self.day}.inputs.json").exists():
+        if not any((self.main / "live" / "briefs" / f"{self.day}{late}.inputs.json").exists() for late in ("", "-missed")):
             self.miss("no .inputs.json (issue_record.py)")
         y = self.issued - dt.timedelta(1)
         if y <= PRACTICE_END and "\n## Afternoon update" not in (self.brief(y) or ""):
