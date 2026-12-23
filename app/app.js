@@ -467,9 +467,7 @@
               ? `${g(own.ml)}" on the report, our call`
               : m?.nbm != null
                 ? `${amount(m.nbm)} on the report (NBM, 24 h)`
-                : d === D.today
-                  ? "24-hour report not in yet"
-                  : "",
+                : "",
           /* To first chair, so nothing between the 5 am report and the lifts drops out; then the part the report itself can hold. */
           since = t ? `${g(t.inches[0])}"` : sum(c, 0, 1),
           by5 =
