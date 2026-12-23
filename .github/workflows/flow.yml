@@ -19,7 +19,7 @@ concurrency:
 jobs:
   flow:
     runs-on: ubuntu-latest
-    timeout-minutes: 26
+    timeout-minutes: 34
     steps:
       - name: Check out main (script and site list)
         uses: actions/checkout@v5
@@ -49,6 +49,24 @@ jobs:
         timeout-minutes: 6
         run: python3 main/pipeline/fetch_nws.py main/pipeline/flow.json archive
 
+      # latest/hours.md: HRRR and NBM snow by the hour (Dec 22 2026). setup-python because pygrib can't be installed into the
+      # runner's own Python; it comes last so the steps above keep theirs. A failure leaves out only what it failed to read.
+      - name: Set up Python for the snow-by-the-hour page
+        if: always() && steps.archive.outcome == 'success'
+        continue-on-error: true
+        timeout-minutes: 3
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Snow by the hour, HRRR and NBM (every check; a failure here doesn't block the others)
+        if: always() && steps.archive.outcome == 'success'
+        continue-on-error: true
+        timeout-minutes: 5
+        run: |
+          pip install -q pygrib numpy || echo "::warning::snow_hours: pygrib not installed"
+          python3 main/pipeline/snow_hours.py archive
+
       # Runs even if the fetch failed, so runs already stored this check aren't lost
       # (the job still shows as failed).
       - name: Publish (single commit, rolling window)
@@ -60,10 +78,11 @@ jobs:
           Lane B of the storm-chaser pipeline, written by `.github/workflows/flow.yml` on main.
           One force-pushed commit; no history. Read `latest/summary.md` first, then
           `latest/<CODE>.md` for a site, `latest/nbm.md` for the National Blend by site,
-          `latest/nws.md` for the NWS point forecast by site (grid issue time, STALE flag, text periods).
+          `latest/nws.md` for the NWS point forecast by site (grid issue time, STALE flag, text periods),
+          `latest/hours.md` for HRRR and NBM snow by the hour at the day-trip resorts (`hours/`: the values behind it).
           `runs/` keeps 7 days of reduced runs for trend checks.
           Source: Open-Meteo (CC BY 4.0): ECMWF IFS ENS and AIFS ENS 0.25° open data, GEFS, AI GEFS,
-          WeatherNext 2, and NOAA NBM; NWS forecast grids from api.weather.gov (public domain).
+          WeatherNext 2, and NOAA NBM; NOAA HRRR and NBM files from its public archive; NWS forecast grids from api.weather.gov (public domain).
           EOF
           rm -rf .git
           git init -q -b flow

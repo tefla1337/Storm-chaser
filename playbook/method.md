@@ -125,6 +125,8 @@ Answer from the repo's NWS point forecast, not from weather sites (Aybars, Dec 1
    `python3 pipeline/nws_rows.py --total CLN 2026-12-22 2026-12-23` (site, first and last report morning; it fetches the
    `flow` data itself and writes nothing) and quote that. For the Utah Snow Ensemble's two families over the same
    mornings: `python3 pipeline/fam_total.py CLN 2026-12-22 2026-12-23`, not a reading off the plume picture.
+6. For **when** it snows on a Colorado day trip, today or tomorrow, read `sc-flow/latest/hours.md`: HRRR and NBM by the hour, before first
+   chair, to noon and after. Written over 2 h ago, or a run past its "stale after" time: step 2's dispatch refreshes it too.
 
 ## Answer format
 The daily brief and the afternoon update follow `pipeline/SCAN.md` (Write; "Afternoon second look"), not this block. A chat

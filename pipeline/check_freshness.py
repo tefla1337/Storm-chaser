@@ -2,7 +2,7 @@
 """Fail loudly when the outside timer or a data job stops (Dec 17 2026).
 
 GitHub fires few scheduled runs on this repo, so flow, plumes and obs are dispatched by cron-job.org
-(pipeline/README.md, "External trigger"). Six checks, any of which makes the run exit 1 (red X and
+(pipeline/README.md, "External trigger"). Seven checks, any of which makes the run exit 1 (red X and
 GitHub's failed-run email):
 1. Timer: flow and plumes are each dispatched hourly by cron-job.org; the scan adds only 2-3 a day. Fewer
    than MIN_DISPATCHES in the last 12 h means the timer has stopped (one token and account serve all three
@@ -38,6 +38,9 @@ GitHub's failed-run email):
    it; the save's first run writes it, within about an hour of the merge. Once the save's last run (18z on its last date)
    is SHORTRANGE_LIMIT_H old, ages stop growing: a run that close to the end stays ok, an older one stays STALE. Off after
    the 14th day past that date.
+7. Snow by the hour (Dec 22 2026): the newest HRRR run and the newest NBM run held in hours/ on flow (snow_hours.py) must each
+   have started at most HOURS_LIMIT_H ago, in that page's months. The flow job publishes even when that step fails, so check
+   2 cannot see it. A folder that does not exist yet is "not started" until HOURS_STARTS.
 
 Usage: python3 pipeline/check_freshness.py            (reads GitHub through `gh api`)
 """
@@ -46,6 +49,7 @@ from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
 import shortrange_save as srs
+import snow_hours
 from archive_storms import season_branch
 
 REPO = "tefla1337/Storm-chaser"
@@ -93,6 +97,11 @@ CHART_LOG_DAYS = 5   # further back than CHART_QUIET_H, so a run held up by NOAA
 SHORTRANGE_LIMIT_H = 24
 SHORTRANGE_STARTS = datetime(2026, 12, 25, tzinfo=timezone.utc)   # until then a missing folder is "not started"
 SHORTRANGE_FILES = 3   # newest day files read: today's and yesterday's hold every run within the limit
+
+# Hours since the start of the newest run held. The longest healthy wait is 18z -> 00z, about 8.3 h (snow_hours.py header);
+# a lost 00z stretches it to about 14 h (06z).
+HOURS_LIMIT_H = 16
+HOURS_STARTS = datetime(2026, 12, 25, tzinfo=timezone.utc)
 
 
 def parse(ts):
@@ -269,6 +278,27 @@ def shortrange_wanted(now):
     return now.date() <= srs.LAST + timedelta(days=14)
 
 
+def check_hours(names, now, limit=HOURS_LIMIT_H):
+    """names: file names in hours/ on flow, NOT_STARTED if the folder does not exist, None if unreadable. Returns (lines,
+    failing models)."""
+    if (now - timedelta(hours=limit)).astimezone(ZoneInfo("America/Denver")).month not in snow_hours.SEASON:
+        return ["ok    snow by the hour: off season"], []
+    if names == NOT_STARTED and now < HOURS_STARTS:
+        return [f"ok    snow by the hour: not started (no hours/ folder yet; checked from {HOURS_STARTS:%Y-%m-%d})"], []
+    if names is None or names == NOT_STARTED:
+        return ["STOP  snow by the hour: could not read hours/ on flow"], ["snow by the hour"]
+    lines, bad = [], []
+    for model in snow_hours.MODELS:
+        runs = [m[1] for m in (re.fullmatch(rf"{model}-(\d{{10}})\.json", n) for n in names) if m]
+        age = (now - datetime.strptime(max(runs), "%Y%m%d%H").replace(tzinfo=timezone.utc)).total_seconds() / 3600 if runs else None
+        ok = runs and age <= limit
+        lines.append(f"{'ok   ' if ok else 'STALE'} snow by the hour {model}: "
+                     + (f"newest run {max(runs)}, started {age:.1f} h ago (limit {limit} h)" if runs else "no run held"))
+        if not ok:
+            bad.append(model)
+    return lines, bad
+
+
 def gh(path, jq, tries=3):
     for i in range(tries):
         try:
@@ -395,6 +425,17 @@ def shortrange_rows(now):
     return rows
 
 
+def hours_names():
+    """File names in hours/ on flow; NOT_STARTED if flow is readable but has no such folder; None if unreadable."""
+    top = gh(f"repos/{REPO}/git/trees/flow", ".tree[].path")
+    if not top:
+        return None
+    if "hours" not in top.splitlines():
+        return NOT_STARTED
+    names = gh(f"repos/{REPO}/git/trees/flow:hours", ".tree[].path")
+    return None if names is None else names.splitlines()
+
+
 def charts_wanted(cfg, now):
     """False when plumes.json fetches no RRFS pictures (no sites, or past rrfs_until)."""
     until = cfg.get("rrfs_until")
@@ -415,7 +456,8 @@ def main(now=None):
                       else (["ok    Utah charts: RRFS pictures are not fetched (plumes.json)"], []))
     r_lines, r_bad = (check_shortrange(shortrange_rows(now), now) if shortrange_wanted(now)
                       else ([f"ok    short-range save: over for the season (last run date {srs.LAST})"], []))
-    print("\n".join(t_lines + d_lines + s_lines + p_lines + c_lines + u_lines + r_lines))
+    h_lines, h_bad = check_hours(hours_names(), now)
+    print("\n".join(t_lines + d_lines + s_lines + p_lines + c_lines + u_lines + r_lines + h_lines))
     if t_bad:
         print("\nThe outside timer seems to have stopped: check the cron-job.org jobs (enabled? History page "
               "answers 204?) and the token's expiry (pipeline/README.md, 'External trigger').")
@@ -439,7 +481,10 @@ def main(now=None):
         print(f"\nThe NBM and HRRR save for the Utah RRFS test has stopped or is incomplete ({', '.join(r_bad)}). Open the "
               "shortrange_save workflow's recent runs: a warning names the run and what was missing. NOAA keeps the files and "
               "each check fetches everything missing, so once it is fixed, one run (or a dispatch) catches up.")
-    return 1 if (t_bad or stale or s_bad or p_bad or short or u_bad or r_bad) else 0
+    if h_bad:
+        print(f"\nThe snow-by-the-hour page is not being refreshed ({', '.join(h_bad)}): look for a \"snow_hours\" warning in the "
+              "flow workflow's recent logs. NOAA keeps the files; the next good check catches up.")
+    return 1 if (t_bad or stale or s_bad or p_bad or short or u_bad or r_bad or h_bad) else 0
 
 
 if __name__ == "__main__":
