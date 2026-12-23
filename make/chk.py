@@ -6,7 +6,7 @@ def f(k,q):
 for q in R:
     s=q['say'];L=q['list']
     if re.search('undefined|NaN|null',s+str(L)) or not s:f('bad',q)
-    if 'stands out' in s and 'closed today' not in s and any(re.search('likely deepest|likely collects|may collect',l[2]) for l in L):f('standsout-but-extra',q)
+    if 'stands out' in s and 'today, and no open one' not in s and any(re.search('likely deepest|likely collects|may collect',l[2]) for l in L):f('standsout-but-extra',q)
     if 'likely collects extra' in s and 'likely collects' not in L[0][2]:f('overconfident',q)
     if q['y']<2 and q['x']==3 and any(re.search('collects? extra|collect a little|left extra|left a little|likely deepest',l[2]) and re.search('black|extreme',l[1]) for l in L) and not q['care']:f('nocare',q)
     if q['y']==3 and not q['care']:f('nospring',q)

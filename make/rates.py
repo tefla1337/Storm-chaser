@@ -12,7 +12,7 @@ WAY={'The Cirque':5,'Hanging Valley headwall':5}
 NEW={'The Crags':'Crags Run','Alta: Ballroom, Baldy face':'Alta: Ballroom'};RUN={'Grand Pr':'Grand Prix'}
 S='site/data.json';D=json.load(open(S));diff=[]
 for n,m in D.items():
-    runs=pickle.load(open(f'{n}-osm.pkl','rb'))[0];f=finder(n,lists(n));lv={}
+    runs=pickle.load(open(f'{n}-osm.pkl','rb'))[0];f=finder(n,lists(n),[r[0] for r in m['runs']]);lv={}
     for r in m['runs']:
         old=r[2:4];r[0]=RUN.get(r[0],r[0]);q=next((k for k,x in RUN.items() if x==r[0]),r[0]);r[2:4]=[None,0]
         if r[0] in('','-'):continue

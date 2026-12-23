@@ -9,8 +9,9 @@ mountain. It never touches GO / WATCH / SKIP and is not for the backcountry.
   `highlands`, `altabird:Alta`, `altabird:Snowbird`, `jackson`.
 - **Finished drawing:** the map canvas gets `data-drawn="<key>"` (without the part after the colon).
 - **Open and groomed runs:** `python make/resort.py maps/status.json` reads the resorts' own public lists (no keys) and writes
-  `{mountain: {"d": date, "r": {run: g|p|o|c}}}`: groomed, partly groomed, open and not groomed, closed. The page reads it beside
-  itself and falls back to the copy in `data.json`. A list that can't be read is left out and named on stderr.
+  `{mountain: {"d": date, "r": {run: g|p|o|h|c}}}`: groomed, partly groomed, open and not groomed, partly open, closed. The page reads it beside
+  itself and falls back to the copy in `data.json`. A list that fails, uses a word it doesn't know or shows nothing open is named on stderr, and that mountain keeps
+  the entry already in the output file, so run it over the last good copy.
 - **How it is made** (`make/`, in order): terrain and runs `get`, `run`, `extend`, `hi`, `hi2`; wind `wind2` (the average
   of a terrain rule and a WindNinja run); areas `areas`; pictures `photo`, `tex`, `draw3`; sun `sun`; `fine`; blue-run areas and per-run scores `blues`; run ratings
   `rates`; then `appbuild.py <folder>` bundles the font and three.js and adds the "Experimental" line. The page's own
