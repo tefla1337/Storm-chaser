@@ -3856,7 +3856,7 @@ def shadow_line(issued, pick):
     if s is None:
         return None
     days = " + ".join(f"{dt.date.fromisoformat(m):%a %m/%d} {v:.1f}\"" for m, v in pick["mornings"])
-    return (f"**Headline shadow (a scored test, not our call):** the Blend's {pick['run'][8:]}z run gives Jackson Hole "
+    return (f"**Headline shadow (a scored test, not our call):** NBM's {pick['run'][8:]}z run gives Jackson Hole "
             f"{days} = {pick['n']:.1f}\" (24 h to 6 am each). Scaled by the backtest's {SHADOW_SCALE:g}: {s:.1f}\" for the "
             f"resort's headline report, not Rendezvous Bowl. Our Jackson call above is unchanged.")
 

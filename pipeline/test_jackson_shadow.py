@@ -83,6 +83,7 @@ pk = {"n": 8.7, "mornings": [("2026-12-25", 3.1), ("2026-12-26", 5.6)], "stem": 
 line = sf.shadow_line(D, pk)
 check(line and "8.7\"" in line and "13.5\"" in line and "headline" in line and "not Rendezvous Bowl" in line
       and "not our call" in line and "Fri 12/25 3.1\"" in line, "the brief line: NBM by morning, N, S, the headline, not the Bowl, not the call")
+check("NBM's 06z run" in line and "Blend" not in line, "the brief pastes it as printed, and a brief says NBM (brief_check.py)")
 for n in (5.9, 12.0, 0.0):
     check(sf.shadow_line(D, {**pk, "n": n}) is None and sf.shadow_row(D, {**pk, "n": n}) is None,
           f"no line and no row at N = {n}")

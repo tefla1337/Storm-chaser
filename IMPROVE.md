@@ -35,11 +35,6 @@ process, advocate.
   A quarter above NBM on a Utah chart is not the same thing: it was met on 6 of 13 windows this December, against 18% in the test. *Since:* rechecked on NBM's snow at Alta, where the last two winters alone don't show it; logged daily and not shown (Aybars, PR 157). *Proposal:* score it by Apr 30 2027 or at 20 warned rows (`TODO.md`), and only then ask whether it belongs in a brief. (Claude, Dec 22)
 - [accuracy] **The new week-out ranges are tested on water, not on our own snow calls.** *Evidence:* `playbook/model-trust.md`, "Ranges widen with distance": past gauges, 3-morning totals only; snow adds the ratio's doubt, and our most likely may be better or worse than the
   ensemble's middle. *Proposal:* at the scorecard's first reading, set the range hits of its 4 to 7 day slice beside 80%, before and after method m9; until then nobody tunes the shares. (Claude, Dec 22)
-- [build] **Snow by the hour (PR 148), left for a small follow-up.** (1) `hours/page-failed` is written after the fetch, so a run killed before that leaves the old page with no mark: the
-  page's "Written" time and check 7's 16 h limit still show it, more slowly. Write it before the fetch. (2) The afternoon Run order doesn't name `latest/hours.md`; on Dec 22 HRRR had 3.8" and NBM
-  0.2" at A-Basin for the next ski day, and that evening's look had no reason to open the page. Proposal: when the two differ that much, the evening look says so in one line. (Claude, Dec 22)
-- [process] **`brief_check.py --afternoon` asks for avalanche and road lines for a GO whose day is over.** *Evidence:* the Dec 22 evening look, on that morning's Colorado GO. *Proposal:* in the afternoon, count only
-  days after today as ahead. (Claude, Dec 22)
 - [accuracy] **The past winters hold too few storms for most wind claims.** *Evidence:* of six claims tried at three mountains on 2021-26, one passed (A1), one was too thin. A real 25% miss
   would have passed 7 to 9 times in 100 for A2 (`research/PLAN.md` §15) and 7 to 21 for A1 (§12); a 50% miss 24 to 52 and 24 to 70. Each round costs a design, a scorer and two reviews. *Proposal:*
   before the next claim is designed, work out its counts and its chance of passing on invented reports, and put that to Aybars first, so a round likely to end in "not shown" is his choice. (Claude, Dec 22)
@@ -60,11 +55,12 @@ process, advocate.
   file: the dry run found no such file or memory folder, and copying a chat's decisions and `Decision log row:` lines rests on it; (9) which page to read for roads: only UDOT, WYDOT and CDOT are named; (10) whether
   a short NWS update with a long-term section counts as "latest full". *Proposal:* Aybars settles (6), since it decides when the blind call
   runs; Claude proposes one wording for each of the others in one PR, with a method bump if a read changes. (Claude, Dec 22)
-- [process] **The Dec 22 morning scan skipped steps that `brief_check.py` doesn't catch.** *Evidence:* its brief against the dry run's, from the
-  same saved data: no Alta plume image though `alta.md` said SKEW (the dry run saw two clusters there), no Colorado plume montage, no avalanche
-  line for Jackson (3 days out, see (6) above), and no weekend amount for A-Basin, Copper or Snowmass, where the file asks for one line per
-  Colorado resort. That scan read the old, unsplit file. *Proposal:* watch the first week under the Run order; for what is still skipped, add a
-  check, or move the sections needed only on some days (about 20 KB) to files opened on a trigger. (Claude, Dec 22)
+- [process] **The Dec 22 morning scan skipped steps; `brief_check.py` now catches one of the four.** *Evidence:* its brief against the dry run's, from the
+  same saved data. Caught since Dec 23: no line for A-Basin, Copper or Snowmass. Not caught: (a) no Alta plume image though `alta.md` said SKEW (the dry run saw two
+  clusters): the step says to open the image, never to write that it was opened, and `alta.md` isn't among the files the check reads; (b) no avalanche line for
+  Jackson at 3 days: a SKIP, so it waits on (6) above (a Tier 1-2 WATCH that close is checked); (c) no Colorado plume montage: same as (a). *Proposal:* have the footer say
+  "Alta plume: two clusters / one / not opened, why" and `issue_record.py` keep the SKEW flag, then check it; settle (6); and watch the first week
+  under the Run order. (Claude, Dec 22; updated Dec 23)
 - [accuracy] **The Alta forecast-wind log grades an older wind than the brief will use (Claude, Dec 22 2026).** *Evidence:* ECMWF's 00Z run has been saved 17 to 31 minutes after the log's 4 am MST cutoff
   every day so far, so the log reads a run 17 or 23 h old, while a 10 am brief reads a newer one after the stake's day has begun. *Proposal:* keep the cutoff (it is what makes the log honest); at the April review, say
   that the log's hit rate is for what was known when the stake's day began, not for a later brief.
@@ -398,6 +394,9 @@ History is in the git log; older entries were pruned on Dec 21.
 - Dec 21: [accuracy] The brief worked out the band and odds by hand (Dec 20 A-Basin left out 18" 5%) → the scan pastes `python3 pipeline/band_score.py --issued <today>` (`pipeline/SCAN.md` Write; branch `build/brief-odds-by-code`).
 - Dec 21: [process] Verifications depended on someone remembering to schedule them → the scan's write step adds the
   `TODO.md` verify line (`pipeline/SCAN.md` §3 step 3; PR 89, Aybars's yes Dec 21).
+- Dec 23: [build] Snow by the hour's two leftovers → the failure mark is made before the fetch, and the page's first line names where HRRR and NBM are 3"+ apart, read at every
+  evening look (`pipeline/snow_hours.py`, "BIG GAP").
+- Dec 23: [process] The evening check asked for avalanche and road lines for a GO already skied → it counts days after today only.
 - Dec 22: [process] A forecast chat could not get HRRR on a storm morning → `flow` `latest/hours.md`, HRRR and NBM snow by the hour
   (`pipeline/snow_hours.py`; `playbook/method.md`, "Live questions"). Which page that chat had tried was not found out.
 - Dec 21: [weight] File ~68 KB, 53 open items, read every session → pruned in one pass (branch `build/improve-trim`):
