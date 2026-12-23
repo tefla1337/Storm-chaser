@@ -19,7 +19,8 @@ start at 12Z and 18Z (5 am to 5 pm MST, 6 to 6 in summer time):
           a feel of 0 F or colder.
   NICE    sunny or partly sunny up to half cloud (50%), or a "good light" reading; gusts under 30, feels 5 F or warmer.
   OK      everything else. Reasons are listed for every tag.
-A day missing any of these numbers has no tag. The cut-offs are sensible defaults, not tested against anyone's ski days.
+A day missing any of these numbers has no tag. The cut-offs are sensible defaults, not tested against anyone's ski days. The flat-light line
+was checked against measured sunshine and kept: research/cloud_line_check.py.
 
 THE NEXT SKI DAY is today until 11 am Mountain, then tomorrow.
 SNOW BY PART OF THE DAY: snow_hours.py's own windows and reader, HRRR and NBM as {model: [since the lifts closed (4 pm to 5 am), 5 to 9 am,

@@ -26,8 +26,15 @@ item when it's done (CLAUDE.md, "One home per fact").
 - [ ] First scorecard read (`obs` branch `latest/scorecard.md`): are rows written every storm day, range hit rate.
 
 ## Dated
-- [ ] **Before `RESORT_FIRST_RUN` is moved (`pipeline/score_forecasts.py`):** write the reading rules for the fall resort runs
-      (Oct 1 to Dec 10, at Copper, A-Basin and Winter Park) against snow gauges in `research/PLAN.md`. No grades before then.
+- [ ] **Sat Jan 2 2027 (afternoon), before the Jan 3 review:** the winter check of the fall "ran wet" labels, RRFS and HRRR both (`research/PLAN.md` §18; `research/backtest.md`, "RRFS and HRRR water this fall").
+      No winter value is set beside a gauge before then. Dec 12 to Jan 1, one run, from the repo root:
+      ```
+      git clone --depth 1 --branch runs-2026-27 https://github.com/tefla1337/Storm-chaser ../winter-save
+      python3 research/fall_reading.py fetch  research/winter-gauges-2027.csv --first 2026-12-12 --last 2027-01-01
+      python3 research/fall_reading.py counts ../winter-save research/winter-gauges-2027.csv --first 2026-12-12 --last 2027-01-01
+      python3 research/fall_reading.py read   ../winter-save research/winter-gauges-2027.csv --first 2026-12-12 --last 2027-01-01 --reviewed
+      ```
+      Commit the new gauge file and add the result to that section. Take each model's fall line to the Jan 3 review. Only a model that is "ran wet" again gets a proposal on how a brief reads its amounts (Aybars decides); otherwise nothing changes.
 - [ ] **Research month (to ~Jan 15), run from Claude Code** (`CLAUDE.md` "Where the work happens"): workstreams
       and gates in `research/PLAN.md`; the next jobs, in the order Aybars approved (each code or findings
       change is a PR, review level per `pipeline/REVIEW.md` "Which review a PR gets").
@@ -110,13 +117,16 @@ item when it's done (CLAUDE.md, "One home per fact").
 - [ ] **Wed Dec 23, or the first brief after it with a Jackson or other split:** check that the brief ran `fam_total.py` on the total it logged,
       showed both families and started at the printed middle (method m7, PR 150). Look at the wording and rows only, no grades.
 - [ ] **First brief with a 6"+ total first due 4 to 9 mornings out:** check that its range started at `band_score.py --range` and stands with its likely band and odds (method m9, PR 154). Wording and rows only, no grades.
+- [ ] **Sat Dec 26 2026, before the evening trial starts** (steps: `pipeline/SCAN-EVENING.md`, a draft; checklists: `pipeline/SCAN-NOTES.md` "Evening edition"). Ask Aybars, with the default if he doesn't say:
+      (1) does "No PR replies needed." buzz his phone? Default: morning log push off, 5 am check push on, one short line on days with no call; (2) 5:07 or 5:45 for the 5 am check? Winter Park and A-Basin are out by 5:10 on 3 and 1 of 8 mornings.
+      Default 5:07; (3) the trial's words don't show in the app: fine for a week? Default yes; (4) take "a quiet day is short" out of the "Storm Chaser daily brief" prompt now. For Jan 3: tomorrow's timing rests on the short-range trial; `hours.md` stays every evening either way.
 - [ ] **Mon Dec 28:** verify `live/jackson-2026-12-25` (Fri–Sun mornings; fallback Tue Dec 29).
 - [ ] **Mon Mar 15 2027 (first weekday of daylight time):** check the Aspen pages' clock in `obs` `aspen/log.csv`: "Last
       refreshed" was `last_modified` (UTC) minus 7 h in every fetch through Dec 21; minus 6 h means the page moved to MDT. Record it in
       `pipeline/aspen_stations.py`'s header ("Station facts") before any row after Mar 14 is scored (`IMPROVE.md`, Aspen item).
-- [ ] **Evening edition, before Sun Jan 3 2027** (`DECISIONS.md`, Dec 22): (1) the web app is online; (2) what the app lacked is in (PR 160; check the first real ski-day answer files itself; its old-words warning is for one brief a morning: reset `oldWords` in `app/app.js` to the evening
-      at the switch); an alert when an evening run is missed is still to build; (3) `SCAN.md` steps for a full evening write-up,
-      a quiet morning log and the 5 am check; (4) a reviewed rule for grading evening calls apart from morning ones, before any is read; (5) a trial week beside the morning brief, then he decides on the switch.
+- [ ] **Evening edition, before Sun Jan 3 2027** (`DECISIONS.md`, Dec 22): (1) the web app is online; (2) what the app lacked is in (PR 160; check the first real ski-day answer files itself; its old-words warning and the missed-evening alert follow the switch by themselves: `pipeline/README.md`
+      "Evening edition: a missed run", where the cloud catch-up's prompt waits to be turned on); (3) `SCAN.md` steps for a full evening write-up,
+      a quiet morning log and the 5 am check; (4) the grading rule is written (review its PR before any evening row is read; `pipeline/score_forecasts.py` header "Evening edition"); the switch is its `EVENING_START`; (5) a trial week beside the morning brief, then he decides on the switch.
 - [ ] **Sun Jan 3 2027:** afternoon-look practice mode ends: ask Aybars whether to keep it daily (he's leaning
       yes). Short-range trial ends: review it (`pipeline/REVIEW.md`), reweigh `model-trust.md` "Inside 60
       hours" (at Copper and A-Basin, snow from the resort rows of the scorecard's "RRFS and HRRR at two points"; the runs since Dec 11 are filled in, but counted reports start Dec 15, so a cell reaches its 20 rows on Jan 3 only if no morning is missed), ask Aybars to renew, narrow or drop; empty `rrfs_sites` if dropped; cut the trial section of

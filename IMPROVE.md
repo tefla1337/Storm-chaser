@@ -10,10 +10,16 @@ process, advocate.
 
 ## Open
 
-- **[reliability] Nothing opens the web app before it is published (critic note, Claude, Dec 23 2026).** *Evidence:* a wording fix on PR 162 (338efec) left the page stuck on "Loading the forecast"; every test passed, and only a screenshot caught it before the merge. The hourly job would have published it.
-  *Proposal:* `app.yml` opens each tab in the runner's own Chrome after the build, and publishes only if the page draws with no script error. The last good page stays up otherwise. (Claude, Dec 23)
-- **[accuracy] The app's cloud line for flat light, days 3 to 7, is set too high (PR 162 review, Claude, Dec 23 2026).** *Evidence:* at 87.5% NBM cloud caught 14 of 245 flat hours at two stations, Nov 15 to Dec 21; a 50% line caught far more and scored 0.46 against 0.06, but it was picked on the same days (`research/light_check.py`).
-  *Proposal:* fix the candidate lines (50, 62.5, 75%) and the score first, pick on Nov 15 to Dec 21, then test the pick once on Jan to Mar 2026, which nobody has looked at. Include the old snow clause. Then change `app_days.py`. (Claude, Dec 23)
+- [build] **The check before publishing the app never sees a map.** *Evidence:* GitHub's Chrome has no WebGL the way `app_open.py` starts it, so every map there said "This map didn't load" while all six tabs passed (found Dec 23 on PR 170). A change that broke only the maps would be published.
+  *Proposal:* once PR 170 is merged, start Chrome with software WebGL in both checks, and fail a pull request, not a publish, when a map doesn't draw: one bad map should not hold back a forecast. (Claude, Dec 23)
+- [accuracy] **Snowbird's OpenSnow number and its own page disagreed by 4" on a storm morning (spot-check mismatch, Dec 23).** *Evidence:* OpenSnow's snow-report showed Snowbird 14" in 24 h, "Reported at 5:38am"; snowbird.com showed 24 Hour 10" and Overnight (4 pm - 9 am) 4" at its 06:00 update, base 62" vs 59" (`live/reported_check.csv`). OpenSnow's 5-day total (21") equals 7" + 14", so its 14" is not a 48 h figure. Alta, next door, reported 12". *Proposal:* keep the logged 14" (the scored source is OpenSnow's page); at the Christmas storm check both again, and if Snowbird's own page keeps differing on snow mornings, note in `pipeline/obs.json` which number Snowbird's "report" means. Snowbird is not a scored stake, so no score moves. (Claude, Dec 23)
+- [accuracy] **Wind-loading maps look more certain than their evidence.** *Evidence:* a 3D page now colors eight mountains by which slopes a storm's wind likely loads or strips. Against a NASA snow-depth flight (Apr 19 2019) the method barely passed at Copper and failed at Breckenridge and A-Basin, and that whole-winter depth can't separate wind from sun or say anything about one storm.
+  Local claims written down first mostly fit (Spaulding, Highland Bowl), but they are few and vague. Nobody but its author has reviewed it. *Proposal:* keep it out of briefs and the app until it has a review and some ski days behind it: before a day after a windy storm, name two open areas, one likely deeper and one thinner, ask Aybars which was, and log it. Read it after ten such days; if it is right no more than about half the time, drop it. (Claude, Dec 23)
+- [accuracy] **`fam_total.py` can print NO FIGURE where a range is right.** *Evidence:* when a wide hidden-line reading contradicts the clear readings beside it, the total is dropped (PR 165 review, made-up files only; none in 2,072 real totals).
+  *Proposal:* no work until a brief hits it; then fall back to the range the clear readings allow, and add the case as a test. (Claude, Dec 23)
+- [accuracy] **On the scorecard, resort-point water is graded against the wrong gauge for two hills.** *Evidence:* Winter Park's resort point is 9.0 km from its only gauge, at Berthoud Pass; A-Basin's
+  two gauges are averaged, though Grizzly Peak is 2.2 km from the resort point and Loveland Basin 1.5 km from the plume site (`research/PLAN.md` §18). A miss there can be distance, not the model.
+  *Proposal:* at the Jan 3 review, read neither row as a verdict on those hills; if short range stays, grade A-Basin by gauge as §18 does and drop Winter Park's resort water row. (Claude, Dec 23)
 - **[accuracy] Flat light: tree and aspect tips, and a check on his own days (Aybars asked, Claude, Dec 23 2026).** *Evidence:* the app now reads flat light from HRRR's direct sun (`pipeline/app_light.py`), which passed its check (`research/light_check.py`). An hour it calls flat was flat 5 times in 6; an hour it gives sun was still flat about 1 time in 3, so "good light" is the weaker word.
   Aspect should matter most under clear sky or thin cloud (near the solstice the noon sun is about 27 degrees up at 40 N, so a north face steeper than that gets no direct sun) and little under thick cloud, where trees do (`playbook/chase-rules.md`, "Storm days need trees"). That is reasoning, not data; shaded groomed snow did show about 9 times less contrast energy than sunlit in one study ([Harrison 2019](https://pmc.ncbi.nlm.nih.gov/articles/PMC6463239)).
   *Proposal:* ask how the light was with each ski-day answer; after about ten days, compare with the reading, and add tips only if it holds. (Claude, Dec 23)
@@ -60,6 +66,7 @@ process, advocate.
   that the log's hit rate is for what was known when the stake's day began, not for a later brief.
 - [process] **Seth's Facebook went unread on Dec 22: Claude in Chrome did not answer.** *Evidence:* the Dec 22 brief's data gaps; his site's
   newest post is Dec 18. *Proposal:* retry at the next scan; if it fails again, ask Aybars to check the extension. (Claude, Dec 22)
+  Dec 23: failed again (the extension's tab lookup did not answer in 8 s); asked Aybars in the brief to check that Chrome is open with the extension. (Claude, Dec 23)
 - [accuracy] **Our NBM water changes meaning at 36 hours, so a storm can seem to grow just by getting closer.** *Evidence:* NBM stores water
   by the hour and in six-hour totals. In v4.3 the two agreed on the days checked; since v5.0 (May 5 2026) the six-hour totals run lower. Wet days Nov 1 to
   Dec 20 2026 (HRRR and GFS average 0.10"+ at the gauges), same 12z runs, share of gauge water, six-hour / hourly: Colorado 0.79 / 1.04
@@ -99,8 +106,8 @@ process, advocate.
   Copper (CO070), Arapahoe Basin (SCEC2) and Winter Park (CABTP) at the resort now (`fcst_point` in `pipeline/flow.json`). Left:
   (1) done Dec 22: RRFS and HRRR are also saved and scored at the resort (`rrfs_save.py` header, RESORT POINTS; scorecard "RRFS and
   HRRR at two points"). Runs since Dec 11 hold both points
-  (filled Dec 22). Earlier ones held the plume site only; a download of Oct 1 to Dec 10 was approved Dec 22, saved but not scored until
-  its reading rules are written (`TODO.md`). Every other RRFS and HRRR table still reads the plume site;
+  (filled Dec 22). Earlier ones held the plume site only; Oct 1 to Dec 10 was filled in Dec 22 and was
+  read once, Dec 23, apart from the scorecard (`research/backtest.md`, "RRFS and HRRR water this fall"). Every other RRFS and HRRR table still reads the plume site;
   (2) the NBM archives on `research-data` are at the plume sites, so `research/backtest.md` "Short range against NBM" still
   sets NBM 6 to 7 km from Copper and Arapahoe Basin; (3) rows logged before the change hold old-point values, shown apart on
   the scorecard; rebuilding them needs a pull of NOAA's NBM archive at the resort points (no stored run holds them), and no
@@ -191,14 +198,12 @@ process, advocate.
   percents where a label turns on a decimal (print one decimal; a label within a point of its bar reads as marginal); in
   daylight time no lead-2 row at a verdict site is an exact NBM pair, so print paired rows by lead, month and site beside
   the draw. (Claude, Dec 20; merged Dec 21)
-- [accuracy] **In an overlap the picture says more than the reading does.** *Evidence:* the thick GEFS line is drawn on top (all 117 shared
-  values that later readings contradicted were ECMWF's), so its own value is readable there, and the ECMWF line's exposed edge often is too.
-  `fam_total.py` still gives both a range: American 12.8 to 17.7" for Jackson's Dec 25-27 (12z Dec 22), where the visible line gives
-  about 15", which leaves the split check open. *Proposal:* read them as own values in `utah_fam_read.py`, reviewed before use. (Claude, Dec 22)
-- [accuracy] **Family-mean rows in an overlap carry the visible (GEFS) line's value for both families.** Ten Alta pictures:
-  90 of 396 steps were overlap, 7 ECMWF overlap values were later read lower. Proposal: once rows are counted, compare
-  overlap and non-overlap errors; if they differ, read the hidden line from its free edge or leave overlap rows out. OCR
-  scale (2x) was chosen on 188 titles; a new site may need a look. (Claude, Dec 18)
+- [accuracy] **Family-mean rows in an overlap carry the visible (GEFS) line's value for both families, and the scorer still grades them.**
+  The covered lines are now read apart (`runs-2026-27` `utah/<name>-lines/`, from the runs of Dec 18 on; `utah_fam_read.py` header, COVERED
+  LINES), beside the scored readings and not used for grades. *Open:* whether the scorer should use them. It would change past rows,
+  so it needs Aybars's yes and a rule for rows before Dec 18 (only 64-colour copies are left, which now and then hide a visible edge). Proposal: once rows are counted,
+  compare overlap and other rows' errors first. Also seen: a "clear" reading can be a few px off where the lines just touch
+  or bend steeply (drawn charts: 93% within 2 px, worst 20). OCR scale (2x) was chosen on 188 titles; a new site may need a look. (Claude, Dec 18, Dec 23)
 - [accuracy] **`opensnow-model` half-day rows: two things unknown** (definition: `pipeline/opensnow_row.py` header).
   (1) Whether the page trims today's day period as it passes: compare one resort's first range in the morning scan and
   the 5:17 pm look on a snowy day. (2) How far the midpoints lean high (they do, by construction; the scorecard says so).
@@ -366,6 +371,7 @@ where they belong: memory, a site file, ROADMAP).
 
 ## Done
 History is in the git log; older entries were pruned on Dec 21.
+- Dec 23: [accuracy] Where the two ensemble lines cover each other, both families printed wide ranges and the split check stayed open → the covered line is read from its visible edge, and `fam_total.py` prints one number for each (`utah_fam_read.py` header, COVERED LINES).
 - Dec 22: [accuracy] All seven 12z Dec 22 Utah ensemble charts were refused ("01-Jan" misread) → date labels read cleanly, and a refusal is read again once by each newer reader (`utah_fam_read.py` header).
 - Dec 22: [accuracy] Ensemble family amounts were read off the plume by eye, Jackson's Christmas ones wrongly → `pipeline/fam_total.py` prints them from the saved pixel readings and the scan quotes it (m6).
 - Dec 22: [process] A chat moved the GO and logged no row → chats append their own `call` row, or end with a `Decision log row:` line the next scan copies (`PROJECT_INSTRUCTIONS.md`, `SCAN.md` Write step 3).
