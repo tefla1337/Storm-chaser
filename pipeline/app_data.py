@@ -274,8 +274,13 @@ def our_calls(main, today):
     falling, so an earlier day's call also stays until its last report, if its first report is in and no newer call covers those mornings.
     Two windows of one day that share a morning: the one logged later is the call, as it is the one graded (score_forecasts.py header, "Standing
     forecast"). A row for the mornings a storm gained after its number was fixed is no second call: it is on the storm's card, as `added`."""
-    clock = lambda r: (sf.logged_time(r) or dt.time(23, 59), sf.logged_time(r) is None and bv.is_pm(r))   # noqa: E731   no time: morning, then afternoon
-    log = sorted(bs.read_forecasts(main), key=clock)
+    log, pm, late = bs.read_forecasts(main), set(), set()
+    for r in log:   # late: an afternoon row, and any row (a chat's) below one of its site and day
+        k = r["issued"].strip(), r["site"].strip()
+        pm |= {k} if bv.is_pm(r) else set()
+        late |= {id(r)} if k in pm else set()
+    clock = lambda r: (sf.logged_time(r) or dt.time(23, 59), sf.logged_time(r) is None and id(r) in late)   # noqa: E731   no time: morning, then late
+    log = sorted(log, key=clock)
     ours = [((r["issued"].strip(), r["site"].strip(), *sf.snow_window(r)[:2]), r) for r in bs.system_ranged(log)]
     newest = sorted({k: (k[0], clock(r), -k[2].toordinal(), n) for n, (k, r) in enumerate(ours)}.items(), key=lambda x: x[1], reverse=True)   # one update: the earlier window
     held = []

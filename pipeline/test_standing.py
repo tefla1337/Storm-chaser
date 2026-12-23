@@ -289,6 +289,13 @@ with tempfile.TemporaryDirectory() as tmp:
     check([(c["ml"], "added" in c) for c in cards] == [(14, False)], "nor before the start, when rows have no time")
     _, _, cards = day_after_day("tie", (4, "17:34", [line(4, "pm@17:34", 6, 9), line(4, "chat@17:34", 6, 5, b=7)]))
     check([c["ml"] for c in cards] == [5], "the same minute: file order, as in the grading")
+    old = lambda name, *rows: day_after_day(name, (3, "18:10", list(rows)))[2]   # noqa: E731   rows with no time
+    cards = old("evening-chat", line(3, "scan", 6, 9), line(3, "afternoon", 6, 12), line(3, "chat", 6, 5))
+    check([c["ml"] for c in cards] == [5], "a chat's number with no time, logged below the 5:15 pm row: the app shows it, the graded one")
+    cards = old("evening-chat-wider", line(3, "scan", 6, 9), line(3, "afternoon", 6, 12), line(3, "chat", 6, 5, b=7))
+    check([(c["last"][-2:], c["ml"]) for c in cards] == [("07", 5)], "the same when the chat added a morning")
+    cards = old("evening-chat-other", line(3, "afternoon", 6, 12, site="CLN"), line(3, "scan", 6, 9, b=7), line(3, "chat", 7, 5))
+    check([c["ml"] for c in cards] == [9], "a 5:15 pm row of another resort says nothing about this one's chat")
     _, _, cards = day_after_day("backdated", (4, "17:34", [line(4, "pm@17:34", 6, 9), line(4, "am@10:15", 6, 5)]))
     check([c["ml"] for c in cards] == [9], "two rows for the same mornings: the later time, whatever the file order, as in the grading")
     _, flags, _ = day_after_day("chat-last", (5, "17:34", [line(5, "pm@17:34", 6, 9)]), after=[line(5, "chat@18:40", 6, 5)])
