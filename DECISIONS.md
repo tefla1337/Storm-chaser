@@ -13,6 +13,9 @@ without new evidence, and name the line you're challenging when you do.
 
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
+## 2026-12-23
+- When ECMWF and GEFS are far apart 3 to 8 days out, the brief shows both and starts the most likely at the middle, never at GEFS alone; in Colorado the middle is rounded to ECMWF's side (drafted on the card for PR 149, option "Merge and draft the rule"; in force once he merges it). → `playbook/model-trust.md` "ECMWF and GEFS far apart"
+
 ## 2026-12-22
 - Test the last two Alta wind claims, A2 and A4 ("approved to start work"). → `research/PLAN.md` §15; read in `research/backtest.md`, "Two more Alta flow claims"
 - Merge the ECMWF against GEFS rules and run the 11 GB download (decision card on PR 146, option "Merge and download"). Supersedes, for this test, "GEFS members are not pulled" (Dec 15): a point-readable archive now exists. → `research/PLAN.md` §14

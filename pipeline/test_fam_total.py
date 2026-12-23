@@ -191,6 +191,35 @@ def test_alta_needs_its_text_run():
     assert code == 0 and 'European: 7.0"' in out and "American: NO FIGURE, no reading at Fri 12/25 5 am (outside the pooled" in out, out
 
 
+def test_split_check():
+    def fam(e, g):
+        return {"ecmwf": {"total": e}, "gefs": {"total": g}}
+    def say(e, g, site="JHRV", lead=3, mornings=3):
+        return ft.split_check(fam(e, g), site, lead, mornings)
+    assert "SPLIT: the middle of the two is 13 to 14\"" in say((8.6, 10.3), (17.6, 17.6)), "Jackson, Dec 25 to 27 2026"
+    assert say((6.0, 6.0), (10.0, 10.0)).startswith("SPLIT: the middle of the two is 8\"") and "Colorado" not in say((6.0, 6.0), (10.0, 10.0))
+    assert 'is 9" (rounded to the European' in say((10.4, 10.4), (6.0, 6.0), "STORM") and 'is 8" (rounded' in say((6.1, 6.1), (11.0, 11.0), "STORM")
+    assert "2 or 3 mornings and this is 4" in say((6.0, 6.0), (12.0, 12.0), mornings=4) and "this is 1" in say((6.0, 6.0), (12.0, 12.0), mornings=1)
+    assert 'is 6" (rounded' in say((3.0, 3.0), (8.999999999999998, 8.999999999999998), "STORM"), "a whole-inch middle stays"
+    assert "stops at the morning 9" in say((6.0, 6.0), (12.0, 12.0), lead=8) and "SPLIT:" in say((6.0, 6.0), (12.0, 12.0), lead=7)
+    assert "hide each other" in say((3.0, 12.0), (4.0, 13.0))
+    assert say((6.0, 6.0), (9.9, 9.9)) == say((9.0, 9.0), (13.1, 13.1)) == "Split check: no split.", "under 4 in, or under 1.5 times"
+    assert "may be a split" in say((5.0, 8.0), (10.0, 10.0)) and "middle of" not in say((5.0, 8.0), (10.0, 10.0))
+    assert say((0.0, 0.0), (4.0, 4.0)).startswith("SPLIT")
+    for lead, want in ((2, "covers first mornings"), (3, "SPLIT:"), (8, "SPLIT:"), (9, "covers first mornings")):
+        assert want in say((6.0, 6.0), (12.0, 12.0), lead=lead, mornings=2), lead
+    assert "can't be made" in ft.split_check({"ecmwf": {"why": "x"}, "gefs": {"total": (1, 1)}}, "JHRV", 3, 3)
+
+
+def test_split_line_is_printed_and_counts_from_the_run():
+    ec, far = EC + [11, 11, 12, 12], GE + [30, 32, 34, 36]
+    for now in (NOW, NOW + dt.timedelta(hours=20)):      # the same run read a day later gives the same line
+        out = run(saved("2026122200", ecmwf=ec, gefs=far), now=now, first="2026-12-25", last="2026-12-26")[1]
+        assert "SPLIT: the middle of the two is" in out, out
+    out = run(saved("2026122200", ecmwf=ec, gefs=far), first="2026-12-24", last="2026-12-26")[1]
+    assert "days after the run's date and this is 2" in out, out
+
+
 def test_plain_refusals():
     for want, kw in (("only CLN, JHRV", {"site": "GTFM"}), ("last morning is before", {"last": "2026-12-23"})):
         code, out, err = run(saved("2026122200"), **kw)

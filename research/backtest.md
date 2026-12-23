@@ -3023,6 +3023,7 @@ two windows read the same way: Colorado 20% and 13%, both clear of 0; Utah -10% 
 - ECMWF alone was not shown to beat a plain half-and-half average. GEFS alone was worse than that average in both windows.
 - GEFS was the nearest of the three on 30 of 88 and 31 of 102 split storms.
 - When GEFS was the wetter one it was nearest less often: 9 of 40 (3 to 5) and 7 of 51 (6 to 8). (Counted after the result, by the reviewer and again here.)
+- Days 1 to 2, added after the result: 59 split storms, 0.39 / 0.48 / 0.36; GEFS minus middle +0.06 to +0.17, ECMWF minus middle -0.04 to +0.10. The same picture closer in.
 - Without the correction the three are closer together: 0.68, 0.72, 0.68 (3 to 5) and 0.50, 0.56, 0.51 (6 to 8).
 
 **4. Which runs wetter (description, raw forecasts, up to 451 windows a gauge).** GEFS puts out more water than ECMWF at Alta and Jackson, and less at Steamboat. ECMWF's total over GEFS's, days 3 to 5: Alta 0.81, Jackson 0.83, Steamboat 1.16,
@@ -3048,6 +3049,6 @@ With no correction both families hold under half of Alta's water, so the wetter 
 output, not the Utah charts, whose own grades are being collected live and were not opened. A family could win on water and lose on inches. 00z runs only. All 1,874 runs were there; 16 of
 21,672 windows (one place, one window, one issue day) are out, all for gauge gaps.
 
-**Proposal to Aybars (one; needs his yes).** Today `pipeline/SCAN.md` ("Plume images", last lines) has a brief give two separate clusters when a chart splits, with no word on where the most likely number goes. Proposed
+**Proposal to Aybars (one; drafted Dec 22 on his yes as the card "ECMWF and GEFS far apart", `playbook/model-trust.md`, which is now its home).** Today `pipeline/SCAN.md` ("Plume images", last lines) has a brief give two separate clusters when a chart splits, with no word on where the most likely number goes. Proposed
 addition: when ECMWF's and GEFS's water totals differ by 1.5 times or more and by at least 0.30", 3 to 8 days out, still show both, and start the most likely number at the middle of the two, never at GEFS alone. In Colorado, set it on ECMWF's side of the middle, marked as a lean; on a fast northwest-flow front the `playbook/model-trust.md` card for that front goes first.
 It rests on GEFS alone missing by more than the middle did in both windows, and on item 2 for Colorado (there ECMWF's average miss on splits was 0.40 against the middle's 0.48 at days 3 to 5, 39 storms, and 0.49 against 0.55 at days 6 to 8, 42 storms, a cut with no verdict; the reviewer found only the first clear of 0). The splits tested were measured after the correction, the charts' are not.
