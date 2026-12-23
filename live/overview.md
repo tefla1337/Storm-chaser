@@ -2,16 +2,16 @@
 Shown by the app (`app/`, read by `pipeline/app_data.py`). Rewritten in place each morning after the brief; it restates the brief in
 plain words and makes no call of its own. A section is dated, so an old one drops off the page by itself.
 
-## Overall (2026-12-22)
-Colorado is having its powder day right now: Snowmass and Copper reported 7" this morning, Winter Park 6", and it was still snowing at last look. Then it turns bitterly cold and mostly dry through Thursday. A quick storm crosses the north from Christmas Day into the weekend, with about a foot for Jackson, a soft few inches for Steamboat, and not much for Alta or Winter Park. It's a nice refresh, but not one to travel for.
+## Overall (2026-12-23)
+Utah is having the day: Alta reported 12" this morning and Snowbird 14", on top of Tuesday's 7", in bitter cold. Colorado's storm finished at 4–9", and everyone thaws out Thursday and Christmas. A quick storm crosses the north on Christmas Day, about 10" for Jackson and a soft few inches for Steamboat on Saturday morning. Nice, but not one to travel for.
 
-Zoom out and the West looks to be heading into a better pattern. After a couple of mild, quiet days early next week, a big Pacific trough edges ashore around December 30, and every forecaster we follow points to the days around New Year's. The catch is temperature: the first round could come in warm and heavy, with the better skiing on its cold side.
+The West does look to be heading into a good pattern. A big Pacific trough comes ashore around New Year's, and the first numbers are about a foot at Alta and Jackson over the Dec 31 and Jan 1 reports, with more after. The catch is the start: it comes in mild, so the first snow is dense and heavy, and the better skiing is on its colder end.
 
-We're very sure it snows at Jackson for Christmas, and less sure how much. For this far out we're also fairly confident in storms around New Year's. Which mountains get the best of them is wide open.
+We're very sure it snows at Jackson for Christmas, a bit less sure how much since the models eased overnight. For a week out, we're fairly confident New Year's brings real snow to Utah and Jackson. The amounts could be half or double these.
 
-## AI and regular European (2026-12-22, run 2026-12-22T12:00Z)
-**The two agree on the pattern and differ on the timing of New Year's.** They are nearly identical through December 26. After that the AI ensemble brings the Pacific trough inland sooner: from December 29 to January 1 it sits three or four degrees of longitude farther east, with upper-level heights over the West 30 to 60 meters lower. By January 2 the regular ensemble has caught up and is the deeper of the two.
+## AI and regular European (2026-12-23, run 2026-12-23T00:00Z)
+**Yesterday's difference held: the AI ensemble brings New Year's in sooner and deeper.** The two match closely through Christmas weekend. From December 29 on, the AI ensemble has upper-level heights over the West 30 to 50 meters lower than the regular one, and its trough sits a couple of degrees farther east, a little closer to the regular run than yesterday's three or four.
 
-**What it could mean.** If the AI is right, Jackson's storm arrives in a hurry on December 30 instead of building into January 2. In the 24 hours to 5 am on December 31, 81% of AI members have at least 0.2" of water there, against 27% in the regular ensemble. Alta is closer, at 38% and 24%. My guess is the colder air would come sooner too. If the regular ensemble is right, the mild southwest flow lasts longer first. Colorado is on the edge either way, with under 15% at Winter Park in both.
+**What it could mean.** The AI version gets the snow going on December 30. In the 24 hours before 5 pm on the 30th, 59% of AI members have at least 0.2" of water at Jackson, against 8% in the regular ensemble; Alta is 21% against 5%. By New Year's Eve both have most of Jackson wet, and they agree again by January 2. My guess: the AI path means an extra day of snow at the front and possibly colder air sooner. The regular path keeps the mild southwest start longer. Winter Park stays under 10% in both until January 2.
 
-**How much weight to give it.** ECMWF's own testing has the AI ensemble better at large-scale patterns this far out, and weaker on heavy precipitation. So it's a reason to watch the early end of the December 30 to January 4 window, not to raise any snow number. It's one run. If tomorrow's agrees, it starts to mean something.
+**How much weight to give it.** ECMWF's testing has the AI ensemble better at the large-scale pattern this far out and weaker on heavy precipitation. Two runs in a row is worth watching the early end of the window for, but it moves no snow number.
