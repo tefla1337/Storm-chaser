@@ -1,6 +1,6 @@
 # Alta flow claims A2 and A4: result
 
-Definitions: `research/PLAN.md` section 14. Alta (Collins), 2022-23 to 2025-26.
+Definitions: `research/PLAN.md` section 15. Alta (Collins), 2022-23 to 2025-26.
 
 ## A2: not shown
 
