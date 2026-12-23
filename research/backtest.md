@@ -3252,7 +3252,7 @@ cannot show what RRFS going operational did.
 | Nov 4, one day (the last of a Nov 1 to 4 storm) | 0.20" | 2.24" | 3.17" |
 | Everything else | 14.30" | 3.88" | 4.29" |
 
-The rule takes out one storm, and both labels stand on that. Nov 4 was picked after seeing the result, so the last row changes no label; it shows how much of the size of these ratios rests on those four days. The excess was not in every storm either: over Nov 25 to Dec 3, the storm with the most gauge water, the gauges had 6.10", RRFS 6.24" and HRRR 6.10",
+The rule takes out one storm, and both labels stand on that. Nov 4 was picked after seeing the result, so the last row changes no label; it shows how much of the size of these ratios rests on those four days. Without them the ratios are 1.27 (RRFS) and 1.30 (HRRR), both under the 1.33 line. The excess was not in every storm either: over Nov 25 to Dec 3, the storm with the most gauge water, the gauges had 6.10", RRFS 6.24" and HRRR 6.10",
 and in 5 of the 16 storms each model totaled less than the gauges (not the same five).
 
 **5. Days a gauge had 0.3"+ (night-before run).** Picked by what fell, so it shows misses and not false alarms. 15 lines, but only 8 dates.
