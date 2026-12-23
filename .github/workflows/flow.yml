@@ -19,7 +19,7 @@ concurrency:
 jobs:
   flow:
     runs-on: ubuntu-latest
-    timeout-minutes: 34
+    timeout-minutes: 38
     steps:
       - name: Check out main (script and site list)
         uses: actions/checkout@v5
@@ -67,6 +67,18 @@ jobs:
           pip install -q pygrib numpy || echo "::warning::snow_hours: pygrib not installed"
           python3 main/pipeline/snow_hours.py archive
 
+      # latest/bigday.md and runs/bigday/ (Dec 23 2026): the readers are installed only until the day's numbers are stored; after that the
+      # page is written back from them, because fetch_flow.py clears latest/. A failure leaves the page out.
+      - name: Big day watch, Alta (once a day; a failure here doesn't block the others)
+        if: always() && steps.archive.outcome == 'success'
+        continue-on-error: true
+        timeout-minutes: 4
+        run: |
+          if python3 main/pipeline/bigday_flag.py due archive; then
+            pip install -q numpy==2.5.3 xarray==2026.12.0 zarr==3.4.2 icechunk==2.6.0 || echo "::warning::bigday_flag: readers not installed"
+          fi
+          python3 main/pipeline/bigday_flag.py run archive
+
       # Runs even if the fetch failed, so runs already stored this check aren't lost
       # (the job still shows as failed).
       - name: Publish (single commit, rolling window)
@@ -79,10 +91,12 @@ jobs:
           One force-pushed commit; no history. Read `latest/summary.md` first, then
           `latest/<CODE>.md` for a site, `latest/nbm.md` for the National Blend by site,
           `latest/nws.md` for the NWS point forecast by site (grid issue time, STALE flag, text periods),
-          `latest/hours.md` for HRRR and NBM snow by the hour at the day-trip resorts (`hours/`: the values behind it).
+          `latest/hours.md` for HRRR and NBM snow by the hour at the day-trip resorts (`hours/`: the values behind it),
+          `latest/bigday.md` for the big day watch at Alta (`runs/bigday/`: the values behind it).
           `runs/` keeps 7 days of reduced runs for trend checks.
           Source: Open-Meteo (CC BY 4.0): ECMWF IFS ENS and AIFS ENS 0.25° open data, GEFS, AI GEFS,
-          WeatherNext 2, and NOAA NBM; NOAA HRRR and NBM files from its public archive; NWS forecast grids from api.weather.gov (public domain).
+          WeatherNext 2, and NOAA NBM; NOAA HRRR and NBM files from its public archive; NWS forecast grids from api.weather.gov (public domain);
+          dynamical.org's ECMWF and GEFS ensemble archives (CC BY 4.0) for the big day watch.
           EOF
           rm -rf .git
           git init -q -b flow

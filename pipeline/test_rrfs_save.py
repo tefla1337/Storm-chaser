@@ -767,4 +767,154 @@ with tempfile.TemporaryDirectory() as t:
     r.merge_rrfs(T / "o2" / "rrfs", T / "p2" / "rrfs", old2.touched)
     check([x["status"] for x in r.Store(T / "p2").log("2026121506")] == ["verified"], "absent never beats a reading")
 
+# ======================================================================= resort points (header, RESORT POINTS)
+import contextlib  # noqa: E402
+import io  # noqa: E402
+import json  # noqa: E402
+
+flow = {x["code"]: x for x in json.loads((HERE / "flow.json").read_text())["sites"]}
+cfg = json.loads((HERE / "plumes.json").read_text())
+pts = {x["code"]: (x["lat"], x["lon"]) for x in r.save_sites(cfg["rrfs_sites"], flow, cfg["rrfs_plume_points"])}
+check({c for c in pts if c.endswith("-resort")} == {"CO070-resort", "SCEC2-resort", "CABTP-resort"}
+      and all(pts[f"{c}-resort"] == (flow[c]["fcst_point"]["lat"], flow[c]["fcst_point"]["lon"])
+              and pts[c] == (flow[c]["lat"], flow[c]["lon"]) for c in ("CO070", "SCEC2", "CABTP"))
+      and "SMASS-plume" in pts and len(pts) == len(cfg["rrfs_sites"]) + 4, f"saved points from flow.json: {sorted(pts)}")
+check(not any(c.endswith("-resort") for c in (x["code"] for x in r.save_sites(["AAA"], {"AAA": SITES[0]}, {}))),
+      "a site without a fcst_point has no resort point")
+
+WITH = SITES + [{"code": "AAA-resort", "lat": 40.1, "lon": -111.0}]
+RU, FULL = "2026121518", 2 * NL * 2   # rows a site: 2 members x leads x 2 variables
+
+
+def client(fb):
+    return r.Client(threads=2, base=r.BUCKET, opener=fb, retries=1)
+
+
+def old_run(where, fb=None, hours=60):
+    """The 18z run as stored before the resort point existed."""
+    st = r.Store(where)
+    r.do_part_a(st, client(fb or FakeBucket(["control", "m001"])), r.Grid(SITES), RUN, RUN + dt.timedelta(hours=hours), ["m001"],
+                stub_decoder)
+    return st
+
+
+def texts(where):
+    return [(pathlib.Path(where) / "rrfs" / n).read_text().splitlines() for n in ("20261215.csv", "20261215-log.csv")]
+
+
+def kept(before, after):
+    """Every stored line still there, unchanged and in order."""
+    return [[x for x in b if x in set(a)] for a, b in zip(before, after)] == before
+
+
+with tempfile.TemporaryDirectory() as t:
+    st = old_run(t)
+    before = texts(t)
+    fb = FakeBucket(["control", "m001"])
+    check(r.do_part_a(st, client(fb), r.Grid(WITH), RUN, RUN + dt.timedelta(hours=70), ["m001"], stub_decoder) == "skipped"
+          and r.do_part_a(st, client(fb), r.Grid(WITH), RUN, RUN + dt.timedelta(hours=70), ["m001"], stub_decoder, reopen=True)
+          == "skipped" and not fb.calls and texts(t) == before, "a done run without the resort point is not fetched again by itself")
+    # a file missing during the fill, and stored values that no longer match the file
+    fb = FakeBucket(["control", "m001"], missing={r.file_path(RUN, "m001", 42) + ".idx"})
+    changed = lambda *x: {c: v + (c == "AAA") for c, v in stub_decoder(*x).items()}  # noqa: E731
+    check(r.do_fill(st, "A", client(fb), r.Grid(WITH), RUN, changed) == "partial", "a fill with a file missing is partial")
+    part = texts(t)
+    fill = [x for x in part[1] if ",fill," in x]
+    check(kept(before, part) and len(part[0]) == len(before[0]) + FULL - 2 and len(part[1]) == len(before[1]) + 1,
+          "a partial fill adds rows and one line; every stored row and log line stays")
+    check(f"{FULL - 2} rows added at AAA-resort" in fill[0] and "still missing: 2 rows at AAA-resort (m001 f042: file missing)" in fill[0]
+          and f"{FULL - 2} stored values differ" in fill[0], f"the fill line says what happened: {fill}")
+    check(not any("list-type" in u for u in fb.calls) and r.Store(t).a_done(RU), "a fill lists no members; the run stays done")
+    fb = FakeBucket(["control", "m001"])
+    check(r.do_fill(r.Store(t), "A", client(fb), r.Grid(WITH), RUN, stub_decoder) == "filled"
+          and len(fb.calls) == 3 and all(r.file_path(RUN, "m001", 42) in u for u in fb.calls), "a rerun fetches only what is missing")
+    full = texts(t)
+    check(kept(part, full) and len(full[0]) == len(before[0]) + FULL and r.rrfs_consistent(pathlib.Path(t) / "rrfs"),
+          "then the run is complete and consistent")
+    n = len(fb.calls)
+    check(r.do_fill(r.Store(t), "A", client(fb), r.Grid(WITH), RUN, stub_decoder) == "skipped" and len(fb.calls) == n
+          and texts(t) == full, "a run that lacks nothing costs no request")
+
+with tempfile.TemporaryDirectory() as t:   # a network error part-way stores nothing
+    st = old_run(t)
+    before = texts(t)
+
+    class Down(FakeBucket):
+        def __call__(self, req):
+            if ".f042." in req.full_url and not req.full_url.endswith(".idx"):
+                self.calls.append(req.full_url)
+                raise RuntimeError("down")
+            return super().__call__(req)
+    try:
+        r.do_fill(st, "A", client(Down(["control", "m001"])), r.Grid(WITH), RUN, stub_decoder)
+        check(False, "a network error must stop the fill")
+    except RuntimeError:
+        pass
+    check(texts(t) == before and not r.Store(t).root.joinpath("README.md").exists(), "a fill cut off by the network changes no file")
+
+with tempfile.TemporaryDirectory() as t:   # a done run with a gap: reopen retries the gap only; the fill leaves gaps alone
+    gone = {r.file_path(RUN, "m001", 42) + ".idx"}
+    st = old_run(t, FakeBucket(["control", "m001"], missing=gone))
+    fb = FakeBucket(["control", "m001"], missing=gone)
+    check(r.do_fill(st, "A", client(fb), r.Grid(WITH), RUN, stub_decoder) == "filled" and not any(".f042." in u and "m001" in u for u in fb.calls),
+          "a record no site holds is a gap: the fill does not ask for it")
+    check([x["status"] for x in st.log(RU)].count("gap") == 1 and [x["status"] for x in st.log(RU)].count("members") == 1,
+          "the gap and members lines stay after a fill")
+    fb = FakeBucket(["control", "m001"])
+    r.do_part_a(st, client(fb), r.Grid(WITH), RUN, RUN + dt.timedelta(hours=90), ["m001"], stub_decoder, reopen=True)
+    check(len(st.rows(RU)) == 3 * FULL and any(x["status"] == "fill" for x in st.log(RU)), "reopen after a fill: complete, fill line kept")
+with tempfile.TemporaryDirectory() as t:
+    st = old_run(t, FakeBucket(["control", "m001"], missing=gone))
+    fb = FakeBucket(["control", "m001"])
+    check(r.do_part_a(st, client(fb), r.Grid(WITH), RUN, RUN + dt.timedelta(hours=90), ["m001"], stub_decoder, reopen=True) == "done"
+          and sum(not u.endswith(".idx") and "list-type" not in u for u in fb.calls) == 2,
+          "reopen_gaps on a run without the resort point fetches the gap's two records, not the whole run")
+
+with tempfile.TemporaryDirectory() as t:   # pending when the resort point is added
+    st = old_run(t, FakeBucket(["control", "m001"], missing=gone), hours=6)
+    before = texts(t)[0]
+    check(not st.a_done(RU) and r.do_fill(st, "A", client(FakeBucket([])), r.Grid(WITH), RUN, stub_decoder) == "skipped",
+          "a pending run is not the fill's: the next check does it")
+    check(r.do_part_a(st, client(FakeBucket(["control", "m001"])), r.Grid(WITH), RUN, RUN + dt.timedelta(hours=9), ["m001"], stub_decoder)
+          == "done" and len(st.rows(RU)) == 3 * FULL and [x for x in texts(t)[0] if x in set(before)] == before,
+          "a run pending at the change ends done with the resort's rows, its stored rows unchanged")
+
+with tempfile.TemporaryDirectory() as t:   # a filled unit in a merge, either way round
+    T = pathlib.Path(t)
+    for name in ("plain", "filled"):
+        old_run(T / name)
+    st = r.Store(T / "filled")
+    r.do_fill(st, "A", client(FakeBucket(["control", "m001"], missing=gone)), r.Grid(WITH), RUN, stub_decoder)
+    want = texts(T / "filled")
+    r.merge_rrfs(T / "plain" / "rrfs", T / "filled" / "rrfs", {(RU, "A", "*")})
+    check(texts(T / "filled") == want, "an unfilled copy never replaces a published fill")
+    r.merge_rrfs(T / "filled" / "rrfs", T / "plain" / "rrfs", st.touched)
+    check(texts(T / "plain") == want and r.rrfs_consistent(T / "plain" / "rrfs"), "a partial fill survives a merge, rows and lines")
+
+# --- the flag: refused without --from; only it runs the fill, for parts A and H; the workflow passes it
+with tempfile.TemporaryDirectory() as t:
+    base = ["run", "--out", t, "--sites", str(HERE / "flow.json"), "--plumes-cfg", str(HERE / "plumes.json"), "--now", "2026122218"]
+    seen, real = [], (r.do_part_a, r.do_part_h, r.do_fill)
+    r.do_part_a = r.do_part_h = lambda *a, **k: "skipped"
+    r.do_fill = lambda st, part, cl, grid, run: seen.append((f"{run:%d%H}", part, "CO070-resort" in {
+        x["code"] for x in (grid.sites if part == "A" else grid.points)})) or "skipped"
+    dated = base + ["--from", "2026-12-20", "--to", "2026-12-20"]
+    with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()) as err:
+        try:
+            r.main(base + ["--from", "", "--fill-points"])
+            code = 0
+        except SystemExit as e:
+            code = e.code
+        r.main(base)
+        r.main(dated)
+        unasked = list(seen)
+        r.main(dated + ["--fill-points"])
+    check(code == 2 and "needs --from" in err.getvalue() and not unasked,
+          "--fill-points without --from is refused, and nothing is filled without the flag")
+    r.do_part_a, r.do_part_h, r.do_fill = real
+    check(sorted(seen) == [("2000", "A", True), ("2006", "A", True), ("2006", "H", True), ("2012", "A", True), ("2012", "H", True),
+                           ("2018", "A", True), ("2018", "H", True)], f"the flag fills parts A and H of the range: {seen}")
+yml = (HERE.parent / ".github" / "workflows" / "rrfs_save.yml").read_text()
+check("      fill_points:\n" in yml and "${{ inputs.fill_points && '--fill-points' || '' }}" in yml, "the workflow has the input")
+
 print("rrfs_save: all checks passed")

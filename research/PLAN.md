@@ -2017,6 +2017,30 @@ So a warning worth about half the gap is likely to be found at days 1 to 2, and 
 **Order of work:** (1) these rules and the code reviewed; (2) one run; (3) the reading, `research/backtest.md`, "Do the ensembles warn of big days?". One PR, one builder and one reviewer on different models.
 **Done Dec 22:** scored at 9cbcd8a. They warn, both windows; halfway number not shown closer at days 1 to 2, so only the odds or the high end may be touched.
 
+### Carry-over to NBM snow at Alta (rules fixed Dec 23 2026, before any number below was computed)
+**Why.** The test above used NBM's 6 h water. In NBM v5 (live now) that water runs about a third dry at Alta (0.65 of the gauge, against about level in v4), so its flag can't be computed live. NBM's snowfall is its own field, not worked out from that water, and it is what
+the brief shows. **Gate:** whether Alta's brief gets the warning line Aybars approved on Dec 23. **What this is:** the same storms as the test above, whose water result was known when these rules were written. So it checks that the live form
+still works. It is not new evidence that the ensembles warn.
+
+**Rows.** Alta only, six winters. **Days 1 to 2:** the two Collins rows dated D+1 and D+2 for the 00z run of D, 11z D+1 to 11z D+3, which the resort reports on the mornings of D+2 and D+3. Days 3 to 5 (rows D+3 to D+5) is a description for the log only.
+- **N:** NBM's own snowfall (`research-data` `blend/asnow/`, 06z run of D, site CLN), inches, **uncorrected**: 1 h periods to f036 and 6 h periods after, split by hours onto 11z to 11z. A missing period drops the row and is counted.
+- **Y:** Collins `new_snow`, inches, both mornings. A missing one drops the row.
+- **E:** the plain mean of the two family means' water, times one factor per era: total Collins snow over total raw ensemble water, all that era's rows, whatever their size.
+
+**In the test:** N 3" to under 12". **Warned:** E at least 1.25 N. **Not warned:** the rest, compared within the same half (N under or over 6") and weighted to the warned rows' mix as above; a half with under 5 unwarned rows is dropped and counted.
+- **Lift:** as above. **Big misses:** the share with Y at least 1.5 N and at least 4" above it, warned minus not warned.
+- **Ranges:** 95%, whole 10-day blocks of issue days (counted from the winter's first row) redrawn within each winter, 10,000 times, seed 20261225, E's factor refitted and rows re-sorted each time.
+
+**Reading.** **HOLDS:** lift 1.10 or more with its range wholly above 1, the big-miss gap above 0 as a point value, and warned rows in 20 or more blocks. Anything else: **DOES NOT CARRY OVER**, and the brief shows nothing.
+
+**Printed beside, no verdict:** N also corrected by its own era factor; the three newest winters; how often it is warned; days 3 to 5.
+
+**If it holds.** The line's two shares are the test's big-miss shares, warned and not warned (weighted), each to the nearest 1 in 10. The live factor is the newest era's.
+**Changed after the result (Dec 23, after review):** it held, but the two shares are not quoted, and the line stays out of the brief until Aybars decides. They rest on winters when NBM's snow ran far too low; the last two winters alone do not show the gap (item 7).
+
+**Built in** `pipeline/bigday_ens.py carry`; tests in `pipeline/test_bigday_ens.py`. One run.
+**Done Dec 23:** run at 3c127df. HOLDS (`research/backtest.md`, same section, item 7). **Live** (`pipeline/bigday_flag.py`): both sides are read 6 am to 6 am MT, two hours later than here, because NBM's stored days run that way.
+
 ## Order
 1. Done Dec 15: the archive probe; the Rendezvous Bowl record; the first extraction sample (result and next
    step on `research-data`, `extraction-sample/RESULT.md`); the Hours fill, which mostly failed

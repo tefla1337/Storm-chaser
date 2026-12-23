@@ -194,4 +194,45 @@ lv = np.log(flat)
 check(.4 < lv.std() < .6 and .5 < np.corrcoef(lv[1:], lv[:-1])[0, 1] < .85, "invented scatter has the asked size, and overlapping days share it")
 run = subprocess.run([sys.executable, str(HERE / "bigday_ens.py"), "score", str(tmp), str(tmp / "out.md")], capture_output=True, text=True)
 check(run.returncode != 0 and "--reviewed" in run.stderr and not (tmp / "out.md").exists(), "score refuses without --reviewed")
+
+# --- the carry-over to NBM's snow at Alta ---
+flat = {(h, h + 1): 1. for h in range(36)} | {(h, h + 6): 6. for h in range(36, 168, 6)} | {(h, h + 6): 99. for h in range(0, 36, 6)}
+check(close([b.snow_window(flat, w) for w in ("1-2", "3-5")], [48, 72]), "an inch an hour gives the window's hours, and the 6 h periods inside f036 are not added again")
+only = dict.fromkeys(flat, 0.)
+check(close([b.snow_window(only | {k: 6.}, "1-2") for k in ((28, 29), (29, 30), (72, 78), (78, 84))], [0, 6, 5, 0])
+      and close(b.snow_window(only | {(72, 78): 6.}, "3-5"), 1), "11z to 11z: the 06z to 12z period is 5/6 inside the first window and 1/6 inside the next")
+check(b.snow_window({k: v for k, v in flat.items() if k != (72, 78)}, "1-2") is None and b.snow_window({k: v for k, v in flat.items() if k != (78, 84)}, "1-2") == 48,
+      "a missing period drops the row, a period outside the window doesn't")
+
+
+def snow_world(pull, seed=5):
+    root = pathlib.Path(tempfile.mkdtemp())
+    for x in ("blend/asnow", "ensembles", "backtest/obs"):
+        (root / x).mkdir(parents=True)
+    rng, fell = np.random.default_rng(seed), {}
+    for s in b.SEASONS:
+        a, e = ["run_date,cycle_utc,site,lead_start_h,lead_end_h,asnow"], ["issue,place,window,m0,m1"]
+        for k in range(0, 150, 3):                       # one storm every third run, and its two mornings
+            day, n = dt.date(s, 11, 14) + k * es.D1, rng.uniform(2, 13)
+            ratio = np.exp(rng.normal(0, .35))
+            a += [f"{day},06,CLN,{h},{h2},{n * .0254 * (h2 - h) / 48}" for h, h2 in flat if h >= 36 or h2 == h + 1]
+            e.append(f"{day},CLN,1-2,{n * ratio / 10},{n * ratio / 10}")
+            for i in (1, 2):
+                fell[day + i * es.D1] = n / 2 * ratio ** pull * np.exp(rng.normal(0, .2))
+        (root / f"blend/asnow/{s}-{(s + 1) % 100}.csv").write_text("\n".join(a))
+        for f in es.FAMILIES:
+            with b.gzip.open(root / f"ensembles/{s}-{f}.csv.gz", "wt") as g:
+                g.write("\n".join(e))
+    (root / "backtest/obs/alta_collins_daily.csv").write_text("date,new_snow\n" + "\n".join(f"{d},{v}" for d, v in fell.items()))
+    return root
+
+
+with_it, without = (b.carry_build(snow_world(p), "1-2") for p in (1, 0))
+check(len(with_it.day) == 300 and with_it.n.shape == (1, 300) and with_it.blk.max() + 1 == len(with_it.bs), "every invented run becomes a row")
+r1, r0 = b.carry_read(with_it, 300), b.carry_read(without, 300)
+check(r1["lift"] > 1.3 and r1["lift95"][0] > 1 and r1["big"] > 0 and r0["lift95"][0] < 1 < r0["lift95"][1], "a planted warning is found on snow, a planted nothing is not")
+q = b.rows(with_it, lo=b.S_LO, hi=b.S_HI, reg=[[0]], raw=True)
+check(close(q.n, with_it.n[0][q.j]) and q.n.min() >= 3 and q.n.max() < 12, "NBM's snow enters as issued, 3 to under 12 inches")
+check([b.carry_word(*v) for v in ((1.1, 1.01, .01, 20), (1.09, 1.01, .01, 20), (1.1, 1, .01, 20), (1.1, 1.01, 0, 20), (1.1, 1.01, .01, 19))] == ["HOLDS"] + ["DOES NOT CARRY OVER"] * 4,
+      "HOLDS needs each of its conditions")
 print("all big-day warning checks passed")

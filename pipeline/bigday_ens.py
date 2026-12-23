@@ -5,6 +5,7 @@ Usage:
     bigday_ens.py counts <research-data checkout>                       how many rows; gauges enter only through the seasonal factors
     bigday_ens.py power  <research-data checkout>                       real forecasts, invented reports: how big an effect would show
     bigday_ens.py score  <research-data checkout> <out.md> --reviewed   the one run
+    bigday_ens.py carry  <research-data checkout>                       the same warning on NBM's own snow at Alta ("Carry-over", section 17)
 
 Needs numpy. Reads ensembles/ and backtest/obs/ through ens_score.py, and blend/core/. Writes aggregates only.
 
@@ -15,6 +16,7 @@ by N under or over 0.50". Lift: warned Y over N, divided by the same for unwarne
 import collections
 import csv
 import datetime as dt
+import gzip
 import os
 import pathlib
 import sys
@@ -106,10 +108,12 @@ def factors(d, x, w):
     return top / np.maximum(low, 1e-9)
 
 
-def rows(d, w=None, fams=(0, 1), lo=LO, hi=HI, reg=REG):
+def rows(d, w=None, fams=(0, 1), lo=LO, hi=HI, reg=REG, raw=False):
+    """raw: NBM as issued, with no factor (the carry-over)."""
     w = np.ones((1, len(d.bs))) if w is None else w
     x = d.e[list(fams)].mean(axis=0)
-    fn, fe = factors(d, d.n, w), factors(d, x, w)
+    fe = factors(d, x, w)
+    fn = np.ones(fe.shape) if raw else factors(d, d.n, w)
     s = np.searchsorted(SEASONS, d.season)
     out = []
     for r, ps in enumerate(reg):                         # a region row needs every one of its gauges
@@ -132,15 +136,15 @@ def warned(q, cut=WARN):
     return q.e >= cut * q.n - EPS if cut > 1 else q.e <= cut * q.n + EPS
 
 
-def big(q):
-    return (q.y >= BIG * q.n - EPS) & (q.y >= q.n + BIG_BY - EPS)
+def big(q, by=BIG_BY):
+    return (q.y >= BIG * q.n - EPS) & (q.y >= q.n + by - EPS)
 
 
-def measure(q, n=1, cut=WARN):
-    """{lift, big, mid}: one value a redraw, and kept: the rows whose cell stays. mid: halfway number's average miss minus N's, warned rows."""
-    g, cell = warned(q, cut), q.r * 2 + (q.n >= HALF - EPS)
+def measure(q, n=1, cut=WARN, half=HALF, by=BIG_BY):
+    """{lift, big, share (of warned rows, big misses), mid}: one value a redraw, and kept: the rows whose cell stays. mid: halfway number's average miss minus N's, warned rows."""
+    g, cell = warned(q, cut), q.r * 2 + (q.n >= half - EPS)
     mid = np.abs((q.n + q.e) / 2 - q.y) - np.abs(q.n - q.y)
-    c, y, nb, b, m = (np.bincount(q.i * 12 + cell * 2 + g, q.w * v, n * 12).reshape(n, 6, 2) for v in (np.ones(len(q.n)), q.y, q.n, big(q), mid))
+    c, y, nb, b, m = (np.bincount(q.i * 12 + cell * 2 + g, q.w * v, n * 12).reshape(n, 6, 2) for v in (np.ones(len(q.n)), q.y, q.n, big(q, by), mid))
     keep = (c[:, :, 1] > 0) & (c[:, :, 0] >= MIN_REST)
     nw = c[:, :, 1] * keep
     with np.errstate(divide="ignore", invalid="ignore"):
@@ -150,7 +154,7 @@ def measure(q, n=1, cut=WARN):
         def hit(v):
             return (v[:, :, 1] * keep).sum(axis=1)
         return {"lift": hit(y) / hit(nb) / (rest(y) / rest(nb)), "big": (hit(b) - rest(b)) / nw.sum(axis=1), "mid": hit(m) / nw.sum(axis=1),
-                "kept": keep[q.i, cell], "g": g}
+                "share": hit(b) / nw.sum(axis=1), "kept": keep[q.i, cell], "g": g}
 
 
 def redraw(d, w, parts, fams=(0, 1), reg=REG):
@@ -309,8 +313,94 @@ def report(table, nbm, n=DRAWS):
     return "\n".join(L) + "\n"
 
 
+# ---------- carry-over: the same warning on NBM's own snow at Alta (section 17, "Carry-over to NBM snow at Alta"), inches of snow ----------
+S_LO, S_HI, S_HALF, S_BY, S_SEED = 3.0, 12.0, 6.0, 4.0, 20261225
+
+
+def snow_window(per, win):
+    """Inches of snow 11z D+a to 11z D+b+1 from one 06z run's {(start h, end h): inches}: 1 h periods to f036, 6 h after, an edge by its share
+    of hours. None if a period is missing."""
+    a, b = map(int, win.split("-"))
+    lo, hi = 24 * a + 5, 24 * (b + 1) + 5                # hours after 06z
+    total = 0.0
+    for s, e in [(h, h + 1) for h in range(36)] + [(h, h + 6) for h in range(36, 168, 6)]:
+        share = (min(hi, e) - max(lo, s)) / (e - s)
+        if share > 0:
+            if per.get((s, e)) is None:
+                return None
+            total += per[s, e] * share
+    return total
+
+
+def carry_build(data, win, seasons=SEASONS):
+    """(Win of one place, Alta, in inches of snow; e stays raw water; rows lost by reason)"""
+    a, b = map(int, win.split("-"))
+    with open(data / "backtest/obs/alta_collins_daily.csv") as f:
+        fell = {r["date"]: float(r["new_snow"]) for r in csv.DictReader(f) if r["new_snow"] not in ("", None)}
+    got, lost = [], collections.Counter()
+    for s in seasons:
+        per, ens, first = collections.defaultdict(dict), collections.defaultdict(dict), None
+        with open(data / f"blend/asnow/{s}-{(s + 1) % 100}.csv") as f:
+            for r in csv.DictReader(f):
+                if r["site"] == "CLN" and r["cycle_utc"] == "06" and r["asnow"]:
+                    per[r["run_date"]][int(r["lead_start_h"]), int(r["lead_end_h"])] = float(r["asnow"]) / .0254
+        for fam in es.FAMILIES:
+            with gzip.open(data / f"ensembles/{s}-{fam}.csv.gz", "rt") as f:
+                for issue, place, w, *v in csv.reader(f):
+                    if (place, w) == ("CLN", win) and "" not in v:
+                        ens[issue][fam] = np.mean([float(x) for x in v])
+        for issue in sorted(ens):
+            day = dt.date.fromisoformat(issue)
+            n, y = snow_window(per[issue], win), [fell.get(str(day + k * es.D1)) for k in range(a, b + 1)]
+            why = "an ensemble blank or missing" if len(ens[issue]) < 2 else "NBM snow missing" if n is None else "stake report missing" if None in y else None
+            if why:
+                lost[why] += 1
+                continue
+            first = first or day
+            got.append((day, s, (day - first).days // es.BLOCK_DAYS, n, sum(y), [ens[issue][f] for f in es.FAMILIES]))
+    day, season, block, n, y, e = zip(*got)
+    ids = sorted(set(zip(season, block)))
+    return Win(list(day), np.array(season), np.array(block), np.array([ids.index(k) for k in zip(season, block)]), np.array([s for s, _ in ids]),
+               np.array([n]), np.array(e).T[:, None, :], np.array([y]), np.ones((1, len(day)), bool), lost)
+
+
+def carry_word(lift, low, more_big, blocks):
+    return "HOLDS" if lift >= USEFUL and low > 1 and more_big > 0 and blocks >= MIN_BLOCKS else "DOES NOT CARRY OVER"
+
+
+def carry_read(d, n=DRAWS, raw=True, new=False):
+    """{rows, warned, blocks, lift, lift95, big, big95, share, rest, out}"""
+    def one(w):
+        q = rows(d, w, lo=S_LO, hi=S_HI, reg=[[0]], raw=raw)
+        return q if not new else take(q, np.isin(d.season[q.j], es.NEW))
+    q = one(None)
+    m = measure(q, half=S_HALF, by=S_BY)
+    w = draws(d, n, S_SEED)
+    got = [measure(one(w[lo:lo + CHUNK]), len(w[lo:lo + CHUNK]), half=S_HALF, by=S_BY) for lo in range(0, n, CHUNK)]
+    lift, more, share = (float(m[k][0]) for k in ("lift", "big", "share"))
+    return {"rows": len(q.n), "warned": int(m["g"].sum()), "blocks": size(d, q, m)[1], "lift": lift, "lift95": r95(np.concatenate([g["lift"] for g in got])),
+            "big": more, "big95": r95(np.concatenate([g["big"] for g in got])), "share": share, "rest": share - more, "out": int((m["g"] & ~m["kept"]).sum())}
+
+
+def carry(data, n=DRAWS):
+    L = []
+    for win in WINDOWS:
+        d = carry_build(data, win)
+        got = {"The test": carry_read(d, n), "NBM corrected too": carry_read(d, n, raw=False), "Three newest winters": carry_read(d, n, new=True)}
+        t = got["The test"]
+        word = carry_word(t["lift"], t["lift95"][0], t["big"], t["blocks"]) if win == WINDOWS[0] else "a description"
+        fac = factors(d, d.e.mean(axis=0), np.ones((1, len(d.bs))))[0, 0]
+        L += [f"\n## Alta, days {win}: {word}\n", f"Issue days {len(d.day)}; lost: {dict(d.gaps)}. Inches of snow per inch of raw ensemble water: {fac[0]:.2f} (old era), {fac[-1]:.2f} (new).\n",
+              "| | Rows / warned / blocks | Lift (95%) | Big misses, warned / not | Points more (95%) |", "|---|---|---|---|---|"]
+        L += [f"| {k} | {v['rows']} / {v['warned']} / {v['blocks']} | {v['lift']:.2f} ({v['lift95'][0]:.2f} to {v['lift95'][1]:.2f}) | {100 * v['share']:.0f}% / {100 * v['rest']:.0f}% | "
+              f"{100 * v['big']:+.0f} ({100 * v['big95'][0]:+.0f} to {100 * v['big95'][1]:+.0f}) |" + (f" {v['out']} warned rows out" if v["out"] else "") for k, v in got.items()]
+    return "\n".join(L)
+
+
 def main(a):
-    if len(a) == 2 and a[0] in ("counts", "power"):
+    if len(a) == 2 and a[0] == "carry":
+        print(carry(pathlib.Path(a[1])))
+    elif len(a) == 2 and a[0] in ("counts", "power"):
         {"counts": counts, "power": power}[a[0]](pathlib.Path(a[1]))
     elif len(a) >= 3 and a[0] == "score":
         if a[3:] != ["--reviewed"]:

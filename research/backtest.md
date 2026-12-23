@@ -3166,6 +3166,22 @@ gain, but §17 lets only the main window lead to a proposal, so it is reported a
 **6. Tried on this December (dry run; forecasts only, no result looked at).** The middle of the Utah charts' two families against NBM's snow, 00z runs Dec 12 to 22, six sites, windows where NBM had 3"+. With no correction, the 1.25 line was met on 6 of 13 windows at days 1 to 2 and 10 of 22 at days 3 to 5,
 against 18% and 29% of rows in the test. (NBM: the first run saved after 07z that morning; other fair choices give 5 of 11 to 5 of 15 at days 1 to 2. A hand script, not in the repo.) The charts run higher against NBM than the corrected ensembles do, so **the 1.25 line cannot be read straight off a chart.** The sample is a few storms. No run around Dec 15 to 17 could be compared, so this does not say whether the three big days were warned.
 
+**7. Does it carry over to NBM's own snow at Alta? (Dec 23; rules fixed at f9556ff, run at 3c127df, `bigday_ens.py carry DATA`.) HOLDS, but the size of it leans on winters when NBM's snow ran far too low.** Same storms as above, so this checks the live form and is no new evidence. NBM's snowfall as issued, 3" to under 12" over the two mornings; big miss: half again as much or more, and at least 4" more.
+
+| | Rows / warned / blocks | Lift (95%) | Big misses, warned / not | Points more (95%) |
+|---|---|---|---|---|
+| **Days 1 to 2, the test** | 258 / 139 / 62 | 1.71 (1.47 to 2.10) | 54% / 17% | +37 (+27 to +49) |
+| NBM corrected too (beside) | 250 / 94 / 50 | 1.61 (1.33 to 1.86) | 45% / 13% | +32 (+17 to +42) |
+| Three newest winters (beside) | 130 / 55 / 25 | 1.52 (1.23 to 2.06) | 44% / 19% | +25 (+10 to +46) |
+| Days 3 to 5 (a description) | 295 / 204 / 61 | 1.90 (1.42 to 2.63) | 56% / 23% | +33 (+18 to +47) |
+
+- It was on for 54% of these storm calls (42% in the three newest winters), so it is not a rare alarm. 18 issue days were lost to missing NBM snow and 2 to missing stake reports. Factor: 30.75" of snow per inch of raw ensemble water in the old era, 26.55" in the new.
+- **Looked at after the result, no rule changed:** Collins got 1.76, 1.35, 1.61, 1.29, 0.99 and 0.84 times NBM's snow by winter, oldest first. The lift was above 1 inside every winter (1.87, 1.73, 1.76, 1.42, 1.13, 1.87), so it is not only that drift. But the shares are: in the two newest winters 5 of 25 warned rows were big misses
+  against 9 of 58 others (20% and 16%, not weighted). **Those two winters alone do not show it:** lift 1.28 (0.90 to 2.18), 4 points more big misses (-14 to +36), 13 of the 25 warned rows under NBM, and 9 of the 14 big misses unwarned (the reviewer's count).
+  So "about 5 in 10 against 2 in 10" is the six-winter record and probably too strong for NBM as it runs now. The line quotes no rate and says so. How v5's snow compares with v4's at Alta is not known.
+- **On trial, not in the brief:** the reviewer advised logging it until it can be scored (Apr 30 2027, or 20 warned rows), and that is how it is built. Showing it is Aybars's choice.
+- **Dry run, forecasts only, six days (00z and 06z runs of Dec 17 to 22):** NBM was at the tested size on 2 of 6 days at days 1 to 2, and it was on for both (Dec 19 and 21); at days 3 to 5, on for 1 of 3. On Dec 19 and 21 GEFS alone did it: ECMWF was under NBM on both. Item 5 found GEFS alone the weaker warner, so the line says when one family does it all.
+
 **What could still be wrong.**
 - **The clock.** NBM comes in 6 h steps, and the split assumes water spread evenly inside each. Moving NBM's window 6 h off raised the lift to 1.84 and 1.58 (days 1 to 2), so timing error does make a lift by itself. What the hourly split leaves is up to two thirds of one edge period's water on the wrong side at a SNOTEL gauge, five sixths at Alta. The reviewer weighted the edges by the neighbouring periods instead (lift 1.27), and built a deliberate worst case from the forecasts (1.14, 0.94 to 1.36). So
   timing is unlikely to explain the days 1 to 2 result, but it is not ruled out.

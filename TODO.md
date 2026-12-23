@@ -5,7 +5,7 @@ proposals in `IMPROVE.md`, what's built in `pipeline/README.md`, history in the 
 item when it's done (CLAUDE.md, "One home per fact").
 
 ## Next working session (raise first)
-- [ ] **Build the Alta big-day warning** (Aybars, card, Dec 22): `research/backtest.md`, "Do the ensembles warn of big days?", proposal. Computed daily as §17 tested it, one line in the brief at Alta 1 to 2 days out, logged everywhere, scored; ask him before it goes live.
+- [ ] **Apr 30 2027, or at 20 warned rows: score the Alta big day watch** (`bigday_flag.py score` on a `runs-2026-27` checkout).
 - [ ] **Correct the big-day under-call** (Aybars, Dec 21: a priority, "let's not bury that one too far"; placed first
       here by Claude on that basis; `IMPROVE.md`, "[accuracy] The three biggest days so far were all called at about half
       of what fell"). Design written: `research/PLAN.md` §9 (condition on the forecast, not on what fell; a counts-only
@@ -117,7 +117,7 @@ item when it's done (CLAUDE.md, "One home per fact").
       a quiet morning log and the 5 am check; (4) a reviewed rule for grading evening calls apart from morning ones, before any is read; (5) a trial week beside the morning brief, then he decides on the switch.
 - [ ] **Sun Jan 3 2027:** afternoon-look practice mode ends: ask Aybars whether to keep it daily (he's leaning
       yes). Short-range trial ends: review it (`pipeline/REVIEW.md`), reweigh `model-trust.md` "Inside 60
-      hours", ask Aybars to renew, narrow or drop; empty `rrfs_sites` if dropped; cut the trial section of
+      hours" (at Copper and A-Basin, snow from the resort rows of the scorecard's "RRFS and HRRR at two points"; a cell needs 20 rows, so it shows counts only by then unless the runs from Dec 11 on were filled: `rrfs_save.yml` with `fill_points`, from 2026-12-11, about 5 to 6 GB, on Aybars's yes), ask Aybars to renew, narrow or drop; empty `rrfs_sites` if dropped; cut the trial section of
       `SCAN.md` down to what survives.
 - [ ] **Sun Jan 10 2027 (monthly review):** read the scorecard's "Moved away from NBM" counts (rule:
       `pipeline/score_forecasts.py` header, same name).
