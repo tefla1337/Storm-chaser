@@ -1874,7 +1874,7 @@ So "not shown" is the likely answer for A2 unless long days run at least half ag
 Utah Snow Ensemble too ("Should we also include the Utah Snow Ensemble in that?"), and agreed to two parts: past winters on raw ECMWF and GEFS, this winter on Utah's own ranges. **Gate:** the low and high in every brief, 1 to 8 days out.
 
 **Seen before the rules were fixed.** §14's results on these same winters, among them that both families' odds of 0.50"+ ran too sure at days 3 to 5. The replay's shares (reports 0.4 to 2.4 times our most likely; ranges held 65 to 71% on snow days).
-Our logged ranges' widths (most likely 3"+; the same storm is often logged on several days, so 14, 9 and 7 separate site windows), never beside a report: median 0.52 to 1.71 times the most likely at days 1 to 2 (22 ranges), 0.50 to 1.73 at 3 to 5 (25), 0.54 to 1.71 at 6 to 8 (10). **So a brief is no wider at day 7 than at day 2.** How many windows there are. No coverage, no miss.
+Our logged ranges' widths (most likely 3"+; the same storm is often logged on several days, so 14, 9 and 7 separate site windows; matched a morning too early, see `research/backtest.md`), never beside a report: median 0.52 to 1.71 times the most likely at days 1 to 2 (22 ranges), 0.50 to 1.73 at 3 to 5 (25), 0.54 to 1.71 at 6 to 8 (10). **So a brief is no wider at day 7 than at day 2.** How many windows there are. No coverage, no miss.
 
 ### Part 1: past winters
 - **Pool:** all 82 members (51 ECMWF, 31 GEFS), as on the Utah charts, times **one shared factor** a place and window: gauge total over pool total in the other winters. That stands in for the charts' one terrain step. Members, gauges, clocks,

@@ -40,7 +40,7 @@ Log every call, and my answer to "did you ski", in live/decisions.csv. Answer me
   `TZ=America/Denver date '+%F %H:%M'`, never an estimate. Commit, push to main, and tell me in one line that it's logged.
 - Can't push (if it's a 403, first try attaching the repo with push access: CLAUDE.md, "Talk on the PR"): end the answer with
   every row that is due, each on its own line, all 18 columns, after the words `Decision log row:`. The next scan copies them. Made-up examples:
-  `Decision log row: call,2026-12-28,18:40,Colorado,CO070,CABTP,2026-12-29,2026-12-29,2026-12-29,GO,medium,3,m8,opus-5.5/chat,,,,why in a few words; no commas`
+  `Decision log row: call,2026-12-28,18:40,Colorado,CO070,CABTP,2026-12-29,2026-12-29,2026-12-29,GO,medium,3,m9,opus-5.5/chat,,,,why in a few words; no commas`
   `Decision log row: did,2026-12-29,16:10,Colorado,,,2026-12-29,2026-12-29,,,,,,,skied,CO070,4,his words; no commas`
 
 How to work:

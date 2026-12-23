@@ -151,6 +151,23 @@ def test_same_day_revision():
         assert [(r["site"], r["ml"]) for r in b.load_live(t)] == [("SMASS", 11.0), ("STORM", 6.0)]
 
 
+def test_start_range():
+    """playbook/model-trust.md, "Ranges widen with distance"."""
+    assert b.start_shares(9, 4) == (0.33, 2.2) and b.start_shares(6, 6) == (0.33, 2.2), "9 inches and under"
+    assert b.start_shares(30, 7) == (0.34, 2.0) and b.start_shares(18, 9) == (0.34, 2.0), "18 inches and over"
+    assert [b.start_shares(12, d) is None for d in (1, 3, 4, 9, 10)] == [True, True, False, False, True]
+    assert b.start_shares(5.9, 5) is None
+    for d in (4, 7):       # a bigger call never gets a smaller end
+        for i in (0, 1):
+            ends = [m * b.start_shares(m, d)[i] for m in range(6, 41)]
+            assert ends == sorted(ends)
+        for m in range(6, 41):
+            lo, hi = b.start_shares(m, d)
+            assert 0.5 <= m * lo < m < m * hi
+    assert b.range_text(14, 7) == "start at 4\u201331\", most likely 14\"", b.range_text(14, 7)
+    assert "by judgment" in b.range_text(4, 5) and "by judgment" in b.range_text(12, 3)
+
+
 if __name__ == "__main__":
     fails = 0
     for name, f in sorted(globals().items()):
