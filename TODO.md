@@ -113,7 +113,7 @@ item when it's done (CLAUDE.md, "One home per fact").
       `pipeline/aspen_stations.py`'s header ("Station facts") before any row after Mar 14 is scored (`IMPROVE.md`, Aspen item).
 - [ ] **Sun Jan 3 2027:** afternoon-look practice mode ends: ask Aybars whether to keep it daily (he's leaning
       yes). Short-range trial ends: review it (`pipeline/REVIEW.md`), reweigh `model-trust.md` "Inside 60
-      hours", ask Aybars to renew, narrow or drop; empty `rrfs_sites` if dropped; cut the trial section of
+      hours" (at Copper and A-Basin, snow from the resort rows of the scorecard's "RRFS and HRRR at two points"), ask Aybars to renew, narrow or drop; empty `rrfs_sites` if dropped; cut the trial section of
       `SCAN.md` down to what survives.
 - [ ] **Sun Jan 10 2027 (monthly review):** read the scorecard's "Moved away from NBM" counts (rule:
       `pipeline/score_forecasts.py` header, same name).

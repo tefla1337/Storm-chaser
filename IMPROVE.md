@@ -79,8 +79,9 @@ process, advocate.
   as named only when all its missing periods are), asked by the PR 127 code review. (Claude, Dec 22)
 - [accuracy] **Three Colorado resorts are still read 6 to 8 km off outside the NBM and NWS lanes.** Those two lanes read
   Copper (CO070), Arapahoe Basin (SCEC2) and Winter Park (CABTP) at the resort now (`fcst_point` in `pipeline/flow.json`). Left:
-  (1) the live RRFS and HRRR (`rrfs_save.py` parts A and H; the scorecard's `rrfs-model` and `hrrr-model` rows) read the
-  plume site; the Utah RRFS plume is drawn there and can't move, so add the resort as a second saved point, as `SMASS-plume` is;
+  (1) done Dec 22: RRFS and HRRR are also saved and scored at the resort (`rrfs_save.py` header, RESORT POINTS; scorecard "RRFS and
+  HRRR at two points"). Runs before that hold the plume site only; adding the resort to them is a dispatch with `fill_points`, about
+  0.5 GB a day of runs, on Aybars's yes. Every other RRFS and HRRR table still reads the plume site;
   (2) the NBM archives on `research-data` are at the plume sites, so `research/backtest.md` "Short range against NBM" still
   sets NBM 6 to 7 km from Copper and Arapahoe Basin; (3) rows logged before the change hold old-point values, shown apart on
   the scorecard; rebuilding them needs a pull of NOAA's NBM archive at the resort points (no stored run holds them), and no
@@ -88,7 +89,8 @@ process, advocate.
   the three is scored on a second read at the plume site (`gauge_check`), but only Winter Park's gauge is by that point
   (Berthoud Summit 0.6 km, resort 7.7). Copper's gauge is nearer the resort (1.3 km, plume site 6.0), and Arapahoe Basin's two
   split (Grizzly Peak 5.1 and 2.0 km, Loveland Basin 0.9 and 5.6), so neither is in the co-located RRFS pairing and Copper's
-  water cell uses the farther read. Proposal: (1) first; then decide from the scorecard's "NBM water at two points" whether
+  water cell uses the farther read. RRFS and HRRR's own cells: Copper's gauge is 2.1 km from the resort cell and 6.4 from the plume
+  site's, so read at the resort Copper would meet the pairing's 2.5 km cut. Proposal: decide from the scorecard's "NBM water at two points" whether
   Copper's water should be scored on the resort read. (Claude, Dec 22)
 - [accuracy] **Winter Park's stake may be cleared at noon, not 4 pm.** OpenSnow's cams page (read Dec 21) labels it
   "cleared 12pm", and a web search quoted the resort's cams page as noon; `pipeline/obs.json` has 4 pm from Dec 15, read
