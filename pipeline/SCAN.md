@@ -351,8 +351,8 @@ Rewrite `live/overview.md` in the brief's commit, after the brief, for a casual 
 | `## Colorado (…)`, `## Utah (…)`, `## Wyoming (…)` | 60 each | The brief's section for the state, its long-range lines, that state's experts | A [standing](#standings-for-the-states) in bold, then two or three sentences: the next snow, what comes after, the catch |
 | `## AI and regular European (YYYY-MM-DD, run <run>)` | 240 | `compare.json` | Below |
 
-**Long range, its shape.** One bold sentence: is this a good pattern for the West or not? Then four short paragraphs, opening with these bold words:
-- **Where it favors.** The West first (coast, Sierra, Northwest, interior), then our three states in order; who is left out.
+**Long range, its shape.** A bold statement of how good the pattern is for the West, never an answer ("Yes, …"): nobody asked. Then four short paragraphs, opening with these bold words:
+- **Where the snow goes.** The whole West first, and how strong the storms are (California, the Northwest, British Columbia, the interior, as far as the sources say), then our three states in order; who is left out.
 - **Why.** Where the trough, the ridge and the jet are, where the moisture comes from, how cold the air is.
 - **How sure.** Do the models agree with each other, with yesterday (`trend.md`'s Δ columns), and with the forecasters? What is settled, what is open, and what changed since yesterday's section.
 - **What would change it.** One or two things, for better or worse, and about when we will know.
