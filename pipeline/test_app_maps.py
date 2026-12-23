@@ -75,14 +75,28 @@ def test_resampling_keeps_place_and_amount():
     assert abs(f(lo)[:, 0].mean() + 112) < .03 and abs(f(lo)[:, -1].mean() + 111) < .03
 
 
-def test_storm_track_byte_holds_amount_and_type():
-    tp = np.array([[0, 0.004, 0.01, 0.1, 0.5, 2.5, 9, -0.01, 0.2]])
-    sf = np.array([[0, 0, 0.01, 0.04, 0.25, 2.5, 0, 0, 0.21]])
-    b = np.frombuffer(base64.b64decode(am.pack_water(tp, sf)), "u1")
-    assert list(b > 127) == [False, False, True, False, True, True, False, False, True]          # half or more as snow
-    got = ((b & 127) / 80.) ** 2
-    assert (abs(got[:6] - tp[0, :6]) <= .013 * np.sqrt(np.maximum(tp[0, :6], .01)) + 1e-9).all() and got[7] == 0
-    assert (got[1] < .01) and got[2] >= .01 and abs(got[6] - 2.52) < .01                         # capped, never wrapped round
+def test_storm_track_picture_holds_amount_and_kind():
+    n = 24
+    tp, sf = np.zeros((n, n)), np.zeros((n, n))
+    tp[:, 6:] = .25                                      # dry | snow | rain | ice, each six cells wide
+    sf[:, 6:12] = .25
+    kind = np.zeros((n, n))
+    kind[:, 6:12], kind[:, 12:18], kind[:, 18:] = 5, 1, 3
+    tp[0, 20], tp[1, 20], tp[2, 20], tp[3, 20] = 9, -.01, .01, 2
+    a = am.water_picture(tp, sf, [kind, kind]).astype(int)
+    inches = (a[..., 0] / 100) ** 2
+    assert abs(inches[12, 6:] - .25).max() < 1e-9 and inches[12, :6].max() == 0
+    assert abs(inches[0, 20] - 6.5) < .01 and inches[1, 20] == 0 and abs(inches[2, 20] - .01) < 1e-9 and abs(inches[3, 20] - 2) < .02
+    snow, ice = a[12, :, 1] > 127, a[12, :, 2] > 127
+    assert list(snow) == [False] * 3 + [True] * 9 + [False] * 12          # dry cells next to snow lean snow, so its edge isn't drawn as rain
+    assert list(ice) == [False] * 18 + [True] * 6
+    half = am.water_picture(tp, sf, [kind, np.where(kind == 3, 1, kind), np.where(kind == 3, 1, kind)])
+    assert (half[12, 20:, 2] < 128).all()                                 # icy one time in three: not shown as ice
+
+
+def test_every_storm_track_hour_has_the_hour_six_before():
+    h = am.TRACK_HOURS
+    assert h == sorted(set(h)) and h[0] == 6 and h[-1] == 360 and all(x - 6 in h for x in h if x > 9)
 
 
 def test_pressure_centers_are_found_once_and_not_at_the_edge():

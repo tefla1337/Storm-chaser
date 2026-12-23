@@ -245,12 +245,27 @@ main {
   touch-action: pan-y;
 }
 .map .when {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 20px;
   color: var(--ink);
-  padding: 9px 14px 6px;
-  font-weight: 700;
-  font-size: 18px;
+  padding: 10px 14px 8px;
+  font-size: 17px;
   line-height: 1.25;
-  min-height: 56px;
+  min-height: 60px;
+  font-variant-numeric: tabular-nums;
+}
+.map .when b + b {
+  text-align: right;
+}
+@media (max-width: 620px) {
+  .map .when {
+    grid-template-columns: 1fr;
+    padding: 10px 12px 8px;
+  }
+  .map .when b + b {
+    text-align: left;
+  }
 }
 .map .when small {
   display: block;
@@ -824,6 +839,30 @@ h1.long {
 .ask p {
   margin-bottom: 10px;
 }
+.kinds {
+  display: grid;
+  grid-template-columns: max-content repeat(12, minmax(0, 1fr));
+  gap: 2px 0;
+  align-items: center;
+  max-width: 640px;
+  font-size: 12px;
+  color: var(--dim);
+}
+.kinds:empty {
+  display: none;
+}
+.kinds b {
+  font-weight: 600;
+  padding-right: 10px;
+}
+.kinds i {
+  height: 13px;
+}
+.unit {
+  margin: 10px 0 2px;
+  font-size: 13px;
+  font-weight: 600;
+}
 #asks {
   flex: none;
   padding: 7px 12px 5px;
@@ -842,13 +881,18 @@ h1.long {
   align-items: center;
   margin-top: 10px;
 }
-.looks span,
-.cap {
+.looks span {
   color: var(--dim);
   font-size: 14px;
 }
-.cap {
-  margin: 12px 0 4px;
+/* on a phone the snow scale has room for every other number past 12" */
+@media (max-width: 620px) {
+  .snow .key {
+    font-size: 11px;
+  }
+  .snow .key span:nth-child(n + 13):nth-child(even) {
+    font-size: 0;
+  }
 }
 @media (max-width: 760px) {
   .radar > div {

@@ -218,7 +218,7 @@ def test_no_page_without_our_own_files():
 
 def test_page_scripts_parse_and_generated_data_stays_out_of_main():
     if shutil.which("node"):
-        for f in ("app.js", "maps.js"):
+        for f in ("app.js", "bands.js", "maps.js"):
             subprocess.run(["node", "--check", str(ROOT / "app" / f)], check=True)
     if (ROOT / ".git").exists():
         assert not subprocess.run(["git", "-C", str(ROOT), "ls-files", "app/data"], capture_output=True, text=True).stdout

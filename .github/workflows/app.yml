@@ -30,7 +30,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     outputs:
       pages: ${{ steps.pages.outputs.on }}
     steps:
@@ -65,7 +65,7 @@ jobs:
       - name: Flow and snowfall maps
         id: maps
         continue-on-error: true
-        timeout-minutes: 8
+        timeout-minutes: 15
         run: python3 main/pipeline/app_maps.py --out site/data
 
       - name: Forecast data
