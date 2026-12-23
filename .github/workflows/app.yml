@@ -77,6 +77,19 @@ jobs:
         timeout-minutes: 5
         run: python3 main/pipeline/app_open.py site
 
+      # On pull requests only: a phone copy that stopped working must not hold back a forecast.
+      - name: Open every tab with no signal
+        if: github.event_name == 'pull_request'
+        timeout-minutes: 5
+        run: python3 main/pipeline/app_open.py site --no-signal
+
+      # A pull request that breaks a map fails here. When publishing, one bad map must not hold back a forecast: the page goes out and the job ends red.
+      - name: Draw every map
+        id: drawn
+        continue-on-error: ${{ github.event_name != 'pull_request' }}
+        timeout-minutes: 5
+        run: python3 main/pipeline/app_open.py site --maps
+
       - name: Publish the site branch (single commit)
         if: github.event_name != 'pull_request'
         run: |
@@ -106,14 +119,15 @@ jobs:
           path: site
 
       - name: Say so if the maps failed
-        if: steps.maps.outcome == 'failure'
+        if: steps.maps.outcome == 'failure' || steps.drawn.outcome == 'failure'
         run: |
-          echo "::error::a map could not be updated; the page still shows the last good one with its run time"
+          if [ "${{ steps.maps.outcome }}" = failure ]; then echo "::error::a map could not be updated; the page still shows the last good one with its run time"; fi
+          if [ "${{ steps.drawn.outcome }}" = failure ]; then echo "::error::a map on the published page doesn't draw: see \"Draw every map\""; fi
           exit 1
 
   deploy:
     needs: build
-    # Also after a build whose only failure was a map: the site it packed is good.
+    # Also after a build whose only failure was a map: the rest of the site it packed is good.
     if: ${{ !cancelled() && needs.build.outputs.pages == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10

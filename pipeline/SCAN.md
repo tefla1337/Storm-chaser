@@ -28,7 +28,7 @@ A checklist of links. It adds no rule; the linked section is the step.
 4. [Expert-log rows](#expert-log).
 5. New or changed call: **decision-log row**, single-morning rows, new forecast row, **band and odds by code**.
 6. [Timing rows](#when-it-falls) and the words [after the lifts close](#snow-after-the-lifts-close-in-the-brief); the [trial entry](#after-reading), even if unchanged.
-7. `## Afternoon update`, with the picture.
+7. `## Afternoon update`, with the picture; the [overview's](#the-web-apps-overview) sections that changed.
 8. **`brief_check.py --afternoon` last**, then commit and the final message.
 
 ## 1. Read (text first, images last; read each thing once)
@@ -341,9 +341,53 @@ Every region, every day.
 - Colorado's is for the resorts its section names that day; with none, Winter Park (Berthoud point) for I-70, plus any place that clearly differs.
 
 #### The web app's overview
-Rewrite `live/overview.md` in the brief's commit. The app shows it; it restates the brief and makes no call or snow number of its own. Keep the two headings exactly as they are, with today's date.
-- **`## Overall (YYYY-MM-DD)`:** three short, casual paragraphs, 180 words at most: what is happening now and the next few days; whether the West is heading into a good pattern, and the catch; how sure we are of each. Not a list of resorts.
-- **`## AI and regular European (YYYY-MM-DD, run <run>)`:** what the AI ensemble does differently, what each would mean for our places (say it is a guess), and how much weight it deserves, under 240 words. Say if yesterday's difference held. Source: `git fetch --depth 1 origin site`, then `git show FETCH_HEAD:data/compare.json` (its `run`; per day at 12 UTC: `match` of the two patterns, `west` heights vs normal in meters and `low` longitude of the trough as [regular, AI], `clear` when the gap is real, `wet` % of members with 0.2"+ of water in the 24 hours before at Alta, Jackson and Winter Park). No branch or a run over 36 h old: leave the section out.
+Rewrite `live/overview.md` in the brief's commit, after the brief, for a casual reader of the app. It makes no call or snow number of its own: every claim is in the brief or a source the table names for its section. Long range may also reason, worded as ours ("my read is …"), with no amount. Headings, in this order, with today's date:
+
+| Section | Words, at most | From | What it says |
+|---|---|---|---|
+| `## Headline (YYYY-MM-DD)` | 30 (aim for 20), 1–2 sentences | The brief's big picture; for the rest of the West, WPC (`PMDEPD`; it starts at day 3, so nothing on the coast now) and CPC (`PMDMRD`) | How the whole West looks, coast to Rockies: stormy, dry, cold, mild, and the part that is the exception. No model names, no amounts |
+| `## Overall (YYYY-MM-DD)` | 120, in two paragraphs | The brief: big picture, regions, What fell | Now, then the next several days: who gets snow, who doesn't, the days between. At most one clause on anything later |
+| `## Long range (YYYY-MM-DD)` | 240 (aim for 200) | The brief's big picture, WPC, CPC (6–10 and 8–14 day), the experts read; `compare.json` (below; `west` is the whole West, to day 15); `flow` `trend.md` (our places only, to day 10) | About 1 to 2+ weeks out, in the shape below |
+| `## Colorado (…)`, `## Utah (…)`, `## Wyoming (…)` | 60 each | The brief's section for the state, its long-range lines, that state's experts | A [standing](#standings-for-the-states) in bold, then two or three sentences: the next snow, what comes after, the catch |
+| `## AI and regular European (YYYY-MM-DD, run <run>)` | 240 | `compare.json` | Below |
+
+**Long range, its shape.** A bold statement of how good the pattern is for the West, never an answer ("Yes, …"): nobody asked. Then four short paragraphs, opening with these bold words:
+- **Where the snow goes.** The whole West first, and how strong the storms are (California, the Northwest, British Columbia, the interior, as far as the sources say), then our three states in order; who is left out.
+- **Why.** Where the trough, the ridge and the jet are, where the moisture comes from, how cold the air is.
+- **How sure.** Do the models agree with each other, with yesterday (`trend.md`'s Δ columns), and with the forecasters? What is settled, what is open, and what changed since yesterday's section.
+- **What would change it.** One or two things, for better or worse, and about when we will know.
+
+**AI and regular European:** what the AI ensemble does differently, what each would mean for our places (a guess; say so), and its weight. Say if yesterday's difference held. Source: `git fetch --depth 1 origin site`, then `git show FETCH_HEAD:data/compare.json` (its `run`; per day, at the hour in `t`: `match` of the two patterns, `west` heights vs normal in meters and `low` longitude of the trough as [regular, AI], `clear` when the gap is real, `wet` % of members with 0.2"+ of water in the 24 hours before at Alta, Jackson and Winter Park). No branch or a run over 36 h old: leave the section out.
+
+**Rules** (every section but the AI one)
+- At most about one number a paragraph (days and dates don't count). No ranges, odds or per-resort lists: the page has those.
+- No GO, WATCH or SKIP and no news about our calls ("No call changed").
+- Days by name ("Friday"), never "today" or "tomorrow" alone: the words stay up the next morning. Past a week, add the date once ("Wednesday, December 30").
+- No run times, member counts, station codes or model names (Long range may say "the European and American models"). Gloss a term once ("a trough, the dip in the jet stream that carries storms") or leave it out.
+- Confidence in plain words with its reason: "fairly sure, because every model has it", not "medium confidence". Doubt about how much is not doubt that it snows: a storm every model has is "coming, amount open".
+- Say a thing once; a state gets only what is different there.
+- A quiet pattern gets the same care: what blocks the storms, how long, what would break it, how it skis meanwhile.
+- The words are ours: no expert's phrase, quoted or lightly changed ([copyright](#expert-log)).
+- In this order: the claim; why, in one plain sentence; the catch (warm, windy, too far north, too far out); what to watch, and when. Short sentences, no hype, no hedge without a reason.
+
+A good Headline (for Dec 22 2026 only: copy its shape, never its words): "Stormy on the West Coast. In the Rockies, a frigid start to a quiet week, except for one good storm aimed at the Tetons."
+
+##### Standings for the states
+Take the first line whose whole test the brief meets, from the top; the last takes what is left. It is about snow at our resorts in the state (Wyoming: Jackson and Targhee) over the 7 days from the ski day the words are for (morning: that day; afternoon and evening: the next), not about a call. A second line that fits goes in the sentences.
+
+**A storm** is one weather system as the brief tells it; report mornings the brief adds into one total are one storm. Its size: the most likely total at the state's best-placed resort, ours, else NBM's.
+
+| Standing | Only when |
+|---|---|
+| **In the middle of it** | It snows there on that ski day, in a storm of 6"+ |
+| **Wet, but on the warm side** | The next storm of 3"+ is mild by the brief's temperatures or snow level: rain, or snow heavy with warmth, at resort height. A heavy rate, or dense snow on a cold front, doesn't count |
+| **In the crosshairs** | A storm of 6"+ is aimed at it, and the brief doesn't doubt that it snows (doubt about the amount, or only for the days still to go, doesn't count) |
+| **In an active track** | Two or more storms of 3"+ each are aimed at it; one the brief calls a brush isn't |
+| **Between storms** | 6"+ fell at one of our resorts in the last 3 days, nothing of 6"+ is due, and the brief names a storm window within about 10 days that favors this state |
+| **On the edge of the track** | A storm of 1"+, but its main part passes to one side, or the brief or the forecasters doubt that it gets here |
+| **A small refresh** | Any other storm of 1"+ |
+| **On the dry side** | No storm of 1"+ here, one in another of our states |
+| **Quiet** | Everything else |
 
 ### Write step 2: radar line
 **`live/radar.md`**: append one line, `YYYY-MM-DD | UT … | WY … | CO … | action`.
@@ -421,23 +465,36 @@ Finish with the brief as the final message (he gets it as a phone notification e
 Timed for the 12z runs. **Practice mode until Sun Jan 3 2027: run every day, flagged or not.** On Jan 3 ask Aybars whether to switch back to running only when the morning brief says yes (TODO.md).
 
 **Which look**
-- **Trial check:** apply the [short-range triggers](#short-range-guidance-trial) before choosing the branch below, including new candidates since morning. If only the trial is flagged, do the light look plus the targeted comparison. Skip unrelated subscriber reads. On Jan 3, if Aybars renews the trial but the afternoon look goes back to running only when flagged, a short-range check counts as a flag.
-- **Nothing else flagged (light look):** dispatch `flow`, `plumes` and `obs`, read the 12z runs (`trend.md`, `alta.md`, the NBM), the afternoon NWS discussions, and `DECISIONS.md` plus the season note's availability lines (Aybars may have ruled on a window since the morning; don't re-propose it), and append a short `## Afternoon update`: one line per region on what the 12z runs changed versus the morning, whether any call or radar date moved, which runs were in, and any pipeline problem seen. Target ~25–40k tokens; no OpenSnow or WeatherBell reads.
-- **Other flags (full look):** first dispatch `flow`, `plumes` and `obs` (as in Read), then re-read only what bears on the flagged window: `flow` `trend.md` and the site's `<CODE>.md`, `plumes` `latest/alta.md` (Utah), `obs`, the afternoon NWS discussion for that office, and any new expert post. Name which 12z runs were in; if one isn't, say so rather than waiting.
+- **Trial check:** apply the [short-range triggers](#short-range-guidance-trial) before choosing the branch below, including new candidates since morning. Only the trial flagged: the light look plus the targeted comparison, no unrelated subscriber reads. If on Jan 3 the trial is renewed but the look runs only when flagged, a short-range check counts as a flag.
+- **Nothing else flagged (light look):** dispatch `flow`, `plumes` and `obs`, read the 12z runs (`trend.md`, `alta.md`, the NBM), the afternoon NWS discussions, and `DECISIONS.md` plus the season note's availability lines (he may have ruled on a window since; don't re-propose it), and write [the update](#the-update). Target ~25–40k tokens; no OpenSnow or WeatherBell reads.
+- **Other flags (full look):** the same dispatch, then re-read only what bears on the flagged window: `flow` `trend.md` and the site's `<CODE>.md`, `plumes` `latest/alta.md` (Utah), `obs`, the afternoon NWS discussion for that office, and any new expert post. Don't wait for a late 12z run.
 
 **Either look**
-- After the dispatch has published, read the first line under the title of `flow` `latest/hours.md`, HRRR against NBM for the next ski day in Colorado. "Big gap": repeat it in the update, both numbers. "Can't compare", or a line not naming tomorrow, is not "no gap". It says neither model is right and moves no number of ours.
-- A Tier 3 GO for tomorrow standing: run `avalanche.py` again and paste its line in the update.
+- After the dispatch has published, read the first line under the title of `flow` `latest/hours.md`, HRRR against NBM for the next ski day in Colorado. "Big gap": one bullet under Colorado in the update, the resort and both numbers. "Can't compare", or a line not naming tomorrow, is not "no gap". It says neither model is right and moves no number of ours.
+- A Tier 3 GO for tomorrow: run `avalanche.py` again and read the roads.
 - The afternoon NWS discussions and any new expert post read get their expert-log rows (`scan` = afternoon; [Expert log](#expert-log)).
-- Append trial results for qualifying windows even if unchanged. Update today's `## Afternoon update` and any changed storm log.
+- Append trial results for qualifying windows even if unchanged. Update any changed storm log.
 - If the look states a call not yet logged or changes one, the same commit gets its `call` row under Write step 3's decision-log rule, and a Tier 3 best day its single-morning rows (Write step 4): one for each resort the call newly names, and none for a number that didn't change.
-- If it changes a call, a range or the headline, rewrite the "Overall" section of `live/overview.md` to match and head it `## Overall (YYYY-MM-DD, afternoon)`.
+- If it changes a call, a range or the story (a storm added, dropped, moved a day, or clearly stronger, weaker, warmer or colder), rewrite each section of `live/overview.md` that is no longer right, by the [same steps](#the-web-apps-overview), headed `## Utah (YYYY-MM-DD, afternoon)`. Leave the rest.
 - If it changes a logged most likely or range, it appends that site and window's new `live/forecasts.csv` row (`writer` ending `/afternoon`).
 - Each Colorado day-trip resort in play for a day ahead inside 60 h gets its 24 h number and its snow [after the lifts close](#snow-after-the-lifts-close-in-the-brief), changed or not.
-- After appending any row, run Write's [Band and odds by code](#band-and-odds-by-code) step and paste that row's line (the last one for its site and window). Don't rerun `issue_record.py`. A window with an `nws` row from the morning gets no second one, on purpose.
-- Then, every day, run `python3 pipeline/brief_visual.py --issued <today> --afternoon`, paste the line it prints under the update's opening sentences, and commit its two `live/briefs/<date>-pm.*.svg` files (if it fails, leave it out and say so).
+- After appending any row, run Write's [Band and odds by code](#band-and-odds-by-code) step. Don't rerun `issue_record.py`. A window with an `nws` row from the morning gets no second one, on purpose.
+- Every day, run `python3 pipeline/brief_visual.py --issued <today> --afternoon` and commit its two `live/briefs/<date>-pm.*.svg` files (if it fails, leave the picture out and say so).
 - Last before the commit, run `python3 pipeline/brief_check.py --issued <today> --afternoon` as in Write step 7 (a miss you can't fix is named in the update). Push.
-- Finish with the update as the message, opening with the same GitHub link to today's brief file, and one more line at the end, `[Our snow forecast, in one picture](<that link>#afternoon-update)`; never paste the `<picture>` line in the message.
+- The message is the update without its `<picture>` line, and one more line at the end: `[Our snow forecast, in one picture](<that link>#afternoon-update)`.
+
+### The update
+`## Afternoon update` in today's brief, light look or full, in this order:
+1. The brief's GitHub link; then one bold sentence, in words, on what changed for him, or what still stands.
+2. The `<picture>` line.
+3. One bullet per region, headed `Colorado`, `Utah` or `Jackson`: `- **Jackson, Fri + Sat + Sun:** 12" → 12", held. NBM 11.8" → 9.4".` What it covers, our morning number → the new one, and the input that matters most the same way. Several resorts: a number for each, no input. No snow due: words. A changed call goes in its own region's bullet.
+4. Indented under it, only the bullets due, one thing and the resort's name in each, never a paragraph of numbers:
+   - a new row's range, likely band and odds, unchanged from `band_score.py` (the last line for its site and window), on one line: `Jackson: 5–22", most likely 12", likely …` (a single morning says "alone");
+   - its snow [after the lifts close](#snow-after-the-lifts-close-in-the-brief);
+   - the reasons, one input each;
+   - for the GO: the `avalanche.py` line as printed, and a `Roads:` line.
+5. `**On the radar:**` one line, only if a date or window moved.
+6. One line each: runs in and not in · `Short-range check:` · data gaps, pipeline problems, misses.
 
 ## Blind second forecast (Tier 1–2 at COMMIT only)
 When a Utah or Jackson storm reaches COMMIT (2–3 days out) for a Tier 1 or Tier 2 trip, before writing our call:

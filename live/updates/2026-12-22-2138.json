@@ -1,0 +1,670 @@
+{
+ "at": "2026-12-23T04:38Z",
+ "written": "2026-12-22",
+ "overview": {
+  "overall": "Colorado is having its powder day right now: Snowmass and Copper reported 7\" this morning, Winter Park 6\", and it was still snowing at last look. Then it turns bitterly cold and mostly dry through Thursday. A quick storm crosses the north from Christmas Day into the weekend, with about a foot for Jackson, a soft few inches for Steamboat, and not much for Alta or Winter Park. It's a nice refresh, but not one to travel for.\n\nZoom out and the West looks to be heading into a better pattern. After a couple of mild, quiet days early next week, a big Pacific trough edges ashore around December 30, and every forecaster we follow points to the days around New Year's. The catch is temperature: the first round could come in warm and heavy, with the better skiing on its cold side.\n\nWe're very sure it snows at Jackson for Christmas, and less sure how much. For this far out we're also fairly confident in storms around New Year's. Which mountains get the best of them is wide open.",
+  "ai": "**The two agree on the pattern and differ on the timing of New Year's.** They are nearly identical through December 26. After that the AI ensemble brings the Pacific trough inland sooner: from December 29 to January 1 it sits three or four degrees of longitude farther east, with upper-level heights over the West 30 to 60 meters lower. By January 2 the regular ensemble has caught up and is the deeper of the two.\n\n**What it could mean.** If the AI is right, Jackson's storm arrives in a hurry on December 30 instead of building into January 2. In the 24 hours to 5 am on December 31, 81% of AI members have at least 0.2\" of water there, against 27% in the regular ensemble. Alta is closer, at 38% and 24%. My guess is the colder air would come sooner too. If the regular ensemble is right, the mild southwest flow lasts longer first. Colorado is on the edge either way, with under 15% at Winter Park in both.\n\n**How much weight to give it.** ECMWF's own testing has the AI ensemble better at large-scale patterns this far out, and weaker on heavy precipitation. So it's a reason to watch the early end of the December 30 to January 4 window, not to raise any snow number. It's one run. If tomorrow's agrees, it starts to mean something.",
+  "pm": false,
+  "aiDay": "2026-12-22",
+  "aiRun": "2026-12-22T12:00Z"
+ },
+ "brief": {
+  "day": "2026-12-22",
+  "issued": "2026-12-22T17:21:09Z",
+  "url": "https://github.com/tefla1337/Storm-chaser/blob/main/live/briefs/2026-12-22.md",
+  "lead": "**Christmas at Jackson: SKIP, save the trip.** It still looks like a sure, light-wind storm of about a foot at Rendezvous Bowl (5–22\"), but Dec 25–28 adds up to ~15\", short of the ~18–20\" bar for the third look in a row, and Monday turns mild. Today is Colorado's powder day as called: 7\" at Snowmass and Copper, 6\" at Winter Park, more falling. The next real target for a trip is Dec 30 – Jan 4, all three regions.",
+  "pmLead": "**No call changed. Christmas at Jackson is still SKIP, and a little weaker:** the NBM (23z) cut the three mornings to 9.4\" (from 11.8\"), while the ensemble plume's two families held at about 10\" and 18\". I hold 12\" at Rendezvous Bowl. Dec 25–28 is now ~13\" on the NBM, further under the go bar. **Dec 30 – Jan 1 firmed:** the NBM has 15.6\" at Alta and 13.1\" at Jackson over the Dec 31 + Jan 1 mornings (this morning ~13\" and ~10\"), but it's still mild, dense snow.",
+  "rows": [
+   {
+    "when": "Tue 12/22",
+    "where": "Colorado",
+    "tier": "Tier 3",
+    "call": "GO",
+    "status": "under way",
+    "text": "Winter Park or Snowmass, delivering ~6–7\" plus more today. Verify Thursday.",
+    "ask": ""
+   },
+   {
+    "when": "Dec 25–27",
+    "where": "Jackson",
+    "tier": "Tier 2",
+    "call": "SKIP",
+    "status": "save the trip",
+    "text": "~12\" at the bowl (5–22\"). Logged for verification Mon 12/28. I'm assuming Christmas weekend wasn't free for a solo trip either way; no need to answer.",
+    "ask": ""
+   },
+   {
+    "when": "Sat 12/26",
+    "where": "Steamboat",
+    "tier": "Tier 3",
+    "call": "",
+    "status": "possible soft refresh",
+    "text": "~5\" summit over Sat + Sun. Decide Friday.",
+    "ask": ""
+   },
+   {
+    "when": "Dec 30 – Jan 4",
+    "where": "Utah, Jackson, Colorado edge",
+    "tier": "Tier 1 or 2 radar",
+    "call": "",
+    "status": "",
+    "text": "the next real chase window, 8–13 days out. Pattern signal only, and probably milder southwest flow first. For a Tier 1 trip, a soft plan would start around Thu 12/24 – Sat 12/26.",
+    "ask": "if this firms up, is it a trip Sarah could join (Tier 1, she needs 4–5 days' notice), or solo only?"
+   }
+  ]
+ },
+ "states": {},
+ "issued": "2026-12-22",
+ "calls": {
+  "JHRV": [
+   {
+    "issued": "2026-12-21",
+    "first": "2026-12-22",
+    "last": "2026-12-23",
+    "head": "Mon to Wed morning",
+    "dates": "Dec 22–23 morning reports",
+    "lo": 2.0,
+    "ml": 4.0,
+    "hi": 8.0,
+    "band": [
+     3,
+     6
+    ],
+    "odds": [
+     [
+      6.0,
+      0.25
+     ],
+     [
+      12.0,
+      0.05
+     ]
+    ],
+    "change": null,
+    "trend": [
+     {
+      "day": "2026-12-21",
+      "pm": false,
+      "ml": 4.0
+     }
+    ],
+    "alone": null
+   },
+   {
+    "issued": "2026-12-22",
+    "first": "2026-12-25",
+    "last": "2026-12-27",
+    "head": "Thu to Sun morning",
+    "dates": "Dec 25–27 morning reports",
+    "lo": 5.0,
+    "ml": 12.0,
+    "hi": 22.0,
+    "band": [
+     8,
+     17
+    ],
+    "odds": [
+     [
+      6.0,
+      0.85
+     ],
+     [
+      12.0,
+      0.5
+     ],
+     [
+      18.0,
+      0.2
+     ]
+    ],
+    "change": {
+     "by": 0.0,
+     "since": ""
+    },
+    "trend": [
+     {
+      "day": "2026-12-19",
+      "pm": false,
+      "ml": 9.0
+     },
+     {
+      "day": "2026-12-20",
+      "pm": false,
+      "ml": 12.0
+     },
+     {
+      "day": "2026-12-21",
+      "pm": false,
+      "ml": 11.0
+     },
+     {
+      "day": "2026-12-21",
+      "pm": true,
+      "ml": 12.0
+     },
+     {
+      "day": "2026-12-22",
+      "pm": false,
+      "ml": 12.0
+     }
+    ],
+    "alone": null
+   }
+  ],
+  "STORM": [
+   {
+    "issued": "2026-12-21",
+    "first": "2026-12-22",
+    "last": "2026-12-23",
+    "head": "Mon to Wed morning",
+    "dates": "Dec 22–23 morning reports",
+    "lo": 3.0,
+    "ml": 6.0,
+    "hi": 11.0,
+    "band": [
+     4,
+     8
+    ],
+    "odds": [
+     [
+      6.0,
+      0.5
+     ],
+     [
+      12.0,
+      0.05
+     ]
+    ],
+    "change": {
+     "by": -2.0,
+     "since": ""
+    },
+    "trend": [
+     {
+      "day": "2026-12-15",
+      "pm": false,
+      "ml": 8.0
+     },
+     {
+      "day": "2026-12-16",
+      "pm": false,
+      "ml": 8.0
+     },
+     {
+      "day": "2026-12-17",
+      "pm": false,
+      "ml": 9.0
+     },
+     {
+      "day": "2026-12-18",
+      "pm": false,
+      "ml": 8.0
+     },
+     {
+      "day": "2026-12-19",
+      "pm": false,
+      "ml": 9.0
+     },
+     {
+      "day": "2026-12-20",
+      "pm": false,
+      "ml": 8.0
+     },
+     {
+      "day": "2026-12-21",
+      "pm": false,
+      "ml": 6.0
+     }
+    ],
+    "alone": null
+   },
+   {
+    "issued": "2026-12-22",
+    "first": "2026-12-26",
+    "last": "2026-12-27",
+    "head": "Fri to Sun morning",
+    "dates": "Dec 26–27 morning reports",
+    "lo": 2.0,
+    "ml": 5.0,
+    "hi": 10.0,
+    "band": [
+     3,
+     7
+    ],
+    "odds": [
+     [
+      6.0,
+      0.35
+     ],
+     [
+      12.0,
+      0.05
+     ]
+    ],
+    "change": null,
+    "trend": [
+     {
+      "day": "2026-12-22",
+      "pm": false,
+      "ml": 5.0
+     }
+    ],
+    "alone": null
+   }
+  ],
+  "CABTP": [
+   {
+    "issued": "2026-12-21",
+    "first": "2026-12-22",
+    "last": "2026-12-23",
+    "head": "Mon to Wed morning",
+    "dates": "Dec 22–23 morning reports",
+    "lo": 5.0,
+    "ml": 9.0,
+    "hi": 15.0,
+    "band": [
+     7,
+     12
+    ],
+    "odds": [
+     [
+      6.0,
+      0.8
+     ],
+     [
+      12.0,
+      0.25
+     ],
+     [
+      18.0,
+      0.05
+     ]
+    ],
+    "change": {
+     "by": 1.0,
+     "since": ""
+    },
+    "trend": [
+     {
+      "day": "2026-12-16",
+      "pm": false,
+      "ml": 7.0
+     },
+     {
+      "day": "2026-12-17",
+      "pm": false,
+      "ml": 7.0
+     },
+     {
+      "day": "2026-12-18",
+      "pm": false,
+      "ml": 7.0
+     },
+     {
+      "day": "2026-12-19",
+      "pm": false,
+      "ml": 8.0
+     },
+     {
+      "day": "2026-12-20",
+      "pm": false,
+      "ml": 8.0
+     },
+     {
+      "day": "2026-12-21",
+      "pm": false,
+      "ml": 9.0
+     }
+    ],
+    "alone": null
+   },
+   {
+    "issued": "2026-12-22",
+    "first": "2026-12-26",
+    "last": "2026-12-27",
+    "head": "Fri to Sun morning",
+    "dates": "Dec 26–27 morning reports",
+    "lo": 1.0,
+    "ml": 2.0,
+    "hi": 6.0,
+    "band": [
+     1,
+     4
+    ],
+    "odds": [
+     [
+      6.0,
+      0.1
+     ]
+    ],
+    "change": null,
+    "trend": [
+     {
+      "day": "2026-12-22",
+      "pm": false,
+      "ml": 2.0
+     }
+    ],
+    "alone": null
+   }
+  ],
+  "CLN": [
+   {
+    "issued": "2026-12-21",
+    "first": "2026-12-22",
+    "last": "2026-12-23",
+    "head": "Mon to Wed morning",
+    "dates": "Dec 22–23 morning reports",
+    "lo": 10.0,
+    "ml": 16.0,
+    "hi": 30.0,
+    "band": [
+     12,
+     22
+    ],
+    "odds": [
+     [
+      6.0,
+      0.95
+     ],
+     [
+      12.0,
+      0.8
+     ],
+     [
+      18.0,
+      0.4
+     ],
+     [
+      24.0,
+      0.2
+     ]
+    ],
+    "change": {
+     "by": 0.0,
+     "since": ""
+    },
+    "trend": [
+     {
+      "day": "2026-12-15",
+      "pm": false,
+      "ml": 15.0
+     },
+     {
+      "day": "2026-12-16",
+      "pm": false,
+      "ml": 15.0
+     },
+     {
+      "day": "2026-12-17",
+      "pm": false,
+      "ml": 16.0
+     },
+     {
+      "day": "2026-12-18",
+      "pm": false,
+      "ml": 18.0
+     },
+     {
+      "day": "2026-12-19",
+      "pm": false,
+      "ml": 16.0
+     },
+     {
+      "day": "2026-12-20",
+      "pm": false,
+      "ml": 16.0
+     },
+     {
+      "day": "2026-12-21",
+      "pm": false,
+      "ml": 16.0
+     }
+    ],
+    "alone": null
+   }
+  ],
+  "SMASS": [
+   {
+    "issued": "2026-12-21",
+    "first": "2026-12-22",
+    "last": "2026-12-23",
+    "head": "Mon to Wed morning",
+    "dates": "Dec 22–23 morning reports",
+    "lo": 6.0,
+    "ml": 10.0,
+    "hi": 16.0,
+    "band": [
+     8,
+     13
+    ],
+    "odds": [
+     [
+      6.0,
+      0.9
+     ],
+     [
+      12.0,
+      0.3
+     ],
+     [
+      18.0,
+      0.05
+     ]
+    ],
+    "change": {
+     "by": 0.0,
+     "since": ""
+    },
+    "trend": [
+     {
+      "day": "2026-12-15",
+      "pm": false,
+      "ml": 9.0
+     },
+     {
+      "day": "2026-12-16",
+      "pm": false,
+      "ml": 9.0
+     },
+     {
+      "day": "2026-12-17",
+      "pm": false,
+      "ml": 9.0
+     },
+     {
+      "day": "2026-12-18",
+      "pm": false,
+      "ml": 9.0
+     },
+     {
+      "day": "2026-12-19",
+      "pm": false,
+      "ml": 9.0
+     },
+     {
+      "day": "2026-12-20",
+      "pm": false,
+      "ml": 10.0
+     },
+     {
+      "day": "2026-12-21",
+      "pm": false,
+      "ml": 11.0
+     },
+     {
+      "day": "2026-12-21",
+      "pm": true,
+      "ml": 10.0
+     }
+    ],
+    "alone": null
+   }
+  ],
+  "SCEC2": [
+   {
+    "issued": "2026-12-21",
+    "first": "2026-12-22",
+    "last": "2026-12-23",
+    "head": "Mon to Wed morning",
+    "dates": "Dec 22–23 morning reports",
+    "lo": 4.0,
+    "ml": 7.0,
+    "hi": 12.0,
+    "band": [
+     5,
+     9
+    ],
+    "odds": [
+     [
+      6.0,
+      0.65
+     ],
+     [
+      12.0,
+      0.1
+     ],
+     [
+      18.0,
+      0.05
+     ]
+    ],
+    "change": {
+     "by": 0.0,
+     "since": ""
+    },
+    "trend": [
+     {
+      "day": "2026-12-16",
+      "pm": false,
+      "ml": 7.0
+     },
+     {
+      "day": "2026-12-17",
+      "pm": false,
+      "ml": 7.0
+     },
+     {
+      "day": "2026-12-18",
+      "pm": false,
+      "ml": 6.0
+     },
+     {
+      "day": "2026-12-19",
+      "pm": false,
+      "ml": 7.0
+     },
+     {
+      "day": "2026-12-20",
+      "pm": false,
+      "ml": 7.0
+     },
+     {
+      "day": "2026-12-21",
+      "pm": false,
+      "ml": 7.0
+     }
+    ],
+    "alone": null
+   }
+  ],
+  "CO070": [
+   {
+    "issued": "2026-12-21",
+    "first": "2026-12-22",
+    "last": "2026-12-23",
+    "head": "Mon to Wed morning",
+    "dates": "Dec 22–23 morning reports",
+    "lo": 3.0,
+    "ml": 6.0,
+    "hi": 11.0,
+    "band": [
+     4,
+     8
+    ],
+    "odds": [
+     [
+      6.0,
+      0.5
+     ],
+     [
+      12.0,
+      0.05
+     ]
+    ],
+    "change": {
+     "by": 0.0,
+     "since": ""
+    },
+    "trend": [
+     {
+      "day": "2026-12-16",
+      "pm": false,
+      "ml": 7.0
+     },
+     {
+      "day": "2026-12-17",
+      "pm": false,
+      "ml": 6.0
+     },
+     {
+      "day": "2026-12-18",
+      "pm": false,
+      "ml": 6.0
+     },
+     {
+      "day": "2026-12-19",
+      "pm": false,
+      "ml": 6.0
+     },
+     {
+      "day": "2026-12-20",
+      "pm": false,
+      "ml": 6.0
+     },
+     {
+      "day": "2026-12-21",
+      "pm": false,
+      "ml": 6.0
+     }
+    ],
+    "alone": null
+   }
+  ]
+ },
+ "timing": [],
+ "decisions": {
+  "colorado": [
+   {
+    "call": "GO",
+    "site": "CO070",
+    "alt": [
+     "CABTP"
+    ],
+    "from": "2026-12-22",
+    "to": "2026-12-22",
+    "best": "2026-12-22",
+    "conf": "medium",
+    "tier": "3",
+    "issued": "2026-12-22",
+    "time": "05:45"
+   }
+  ],
+  "wyoming": [
+   {
+    "call": "SKIP",
+    "site": "JHRV",
+    "alt": [],
+    "from": "2026-12-25",
+    "to": "2026-12-27",
+    "best": "",
+    "conf": "medium",
+    "tier": "2",
+    "issued": "2026-12-22",
+    "time": "10:55"
+   }
+  ]
+ },
+ "models": {},
+ "runs": {}
+}

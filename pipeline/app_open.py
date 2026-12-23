@@ -1,15 +1,22 @@
 #!/usr/bin/env python3
-"""Opens every tab of the built web app in Chrome, and fails if one doesn't draw.   python3 pipeline/app_open.py SITE_DIR
+"""Opens every tab of the built web app in Chrome, and fails if one doesn't draw.   python3 pipeline/app_open.py SITE_DIR [--no-signal | --maps]
 
 app.yml runs it after the data is made and before anything is published, so a page that can't draw never replaces one that can.
 A tab passes when it is the one marked as open, its heading is there, the "Loading the forecast" line is gone, and no script stopped on an error,
 which also covers the charts and maps drawn after the page. It judges drawing, not the numbers or the maps' looks. Nothing outside the site is
-loaded (web fonts, for one), so another company's slow server can't hold up a forecast. A Chrome that doesn't start gets one more try.
+loaded, so another company's slow server can't hold up a forecast. A Chrome that doesn't start gets one more try.
+--no-signal instead opens the site once, lets it save its copy (app/sw.js), stops answering, and opens every tab again from that copy. app.yml runs it on
+pull requests only: a phone copy that stopped working must not hold back a forecast.
+--maps taps through every map: each layer, area and snow ratio, and each model with its newest and oldest run kept. A map passes when the page says it
+finished drawing, it isn't one flat color, and the graphics card reported no error. The first check can't see maps, because Chrome there has no WebGL. On a pull request a map that
+doesn't draw fails the check; when publishing, the page still goes out and the job ends red.
 """
 import concurrent.futures as cf
 import functools
 import http.server
+import json
 import os
+import queue
 import re
 import shutil
 import subprocess
@@ -79,11 +86,141 @@ def check(site):
         srv.shutdown()
 
 
+# A page that holds the site in a frame and taps through it: PAGE, then NO_SIGNAL or MAPS.
+PAGE = """<!DOCTYPE html><iframe id=f style="width:400px;height:900px"></iframe><script>
+const TABS = %s, f = document.getElementById("f"), rest = (ms) => new Promise((ok) => setTimeout(ok, ms)), out = {};
+const until = async (test, s) => { for (let i = 0; i < s * 5; i++) { if (await test().catch(() => 0)) return true; await rest(200); } };
+const report = () => fetch("driver-report", { method: "POST", body: JSON.stringify(out) });
+%s
+</script>"""
+
+NO_SIGNAL = """const text = () => [...f.contentDocument.querySelectorAll("#main *")].filter((e) => !e.children.length && /didn't load|Not saved/.test(e.textContent)).map((e) => e.textContent.trim());
+const done = async () => { for (const n of await caches.keys()) if (await caches.match("done", { cacheName: n })) return true; };
+(async () => {
+  const live = {}, open = async (tab) => {
+    f.src = "about:blank"; await rest(200); f.src = "./#" + tab;
+    const d = () => f.contentDocument, on = await until(async () => d().querySelector("#main h1") && d().querySelector(`a[href="#${tab}"][aria-current]`), 15);
+    await rest(1500);
+    return on;
+  };
+  for (const tab of TABS) { await open(tab); live[tab] = text(); } // a feed that is down today says so with a signal too
+  f.src = "./";
+  if (!(await until(done, 30))) out.today = "the copy was never finished";
+  else {
+    await fetch("driver-down");
+    for (const tab of TABS) {
+      const on = await open(tab), d = () => f.contentDocument, lost = text().filter((x) => !live[tab].includes(x));
+      out[tab] = !on ? "didn't open" : !d().documentElement.dataset.set ? "not the saved copy" : d().querySelector("#stale").hidden ? "doesn't say it is saved"
+        : live[tab].some((x) => /map didn't load/.test(x)) ? "a map doesn't draw with a signal either" : lost.length ? lost.join("; ") : null;
+    }
+  }
+  await report();
+})();"""
+
+MAPS = """(async () => {
+  const d = () => f.contentDocument, shown = (e) => e.offsetParent;
+  const colors = (cv) => {
+    const c = Object.assign(document.createElement("canvas"), { width: 64, height: 64 }).getContext("2d");
+    c.drawImage(cv, 0, 0, 64, 64);
+    return new Set(new Uint32Array(c.getImageData(0, 0, 64, 64).data.buffer)).size;
+  };
+  for (const tab of TABS) {
+    f.src = "about:blank"; await rest(200); f.src = "./#" + tab;
+    if (!(await until(async () => d().querySelector("#main h1") && d().querySelector(`a[href="#${tab}"][aria-current]`), 15))) { out[tab] = "didn't open"; continue; }
+    await rest(300);
+    const bad = [], maps = [...d().querySelectorAll("#main .map canvas")];
+    for (const cv of maps) {
+      const box = cv.closest(".map"), all = box.closest("#snow") || box.parentElement, on = (q) => [...all.querySelectorAll(q)].filter(shown);
+      const judge = async (name) => {
+        const says = () => box.querySelector(".when").textContent, gone = () => /didn't load/.test(says());
+        stuck = !(await until(async () => cv.dataset.drawn || gone(), 15));
+        const err = f.contentWindow.eval("typeof gpu === 'undefined' || !gpu ? 0 : gpu.gl.getError()");
+        const why = gone() ? "didn't load" : !cv.dataset.drawn ? "never finished" : err ? `graphics error ${err}` : colors(cv) < 12 ? "is blank" : "";
+        if (why) bad.push(`${name} ${why}`);
+        out.count = (out.count || 0) + 1;
+      };
+      const tap = async (b, name) => { if (stuck) return; delete cv.dataset.drawn; box.querySelector(".when").textContent = ""; const what = name + b.textContent.trim(); b.click(); await judge(what); };
+      let stuck = false; // after a map that never finishes, the rest of its set is skipped, so the report still arrives
+      await judge("first map");
+      for (const l of on("[data-layer]").length ? on("[data-layer]") : [null]) {
+        const name = l ? `${l.textContent.trim()}, ` : "snow, ";
+        if (l) await tap(l, "");
+        for (const kind of ["ratio", "view", "a"]) for (const b of on(`[data-${kind}]`)) await tap(b, name);
+        for (const m of on("[data-model]").length ? on("[data-model]") : [null]) {
+          if (m) await tap(m, name);
+          const runs = on("[data-run]"), by = m ? `${name}${m.textContent.trim()}, run ` : `${name}run `;
+          if (runs.length > 1) { await tap(runs.at(-1), by); await tap(on("[data-run]")[0], by); }
+        }
+      }
+      const zoom = all.querySelector("#zoom");
+      if (zoom) { await tap(zoom, "snow, "); await tap(zoom, "snow, "); }
+    }
+    out[tab] = bad.length ? bad.join("; ") : maps.length || tab === "days" ? null : "no map on it";
+  }
+  await report();
+})();"""
+
+
+def drive(site, script, wait):
+    """What the page made of PAGE and script reports, or {}. A GET of /driver-down makes the server stop answering."""
+    got, down = queue.Queue(), threading.Event()
+
+    class Phone(Quiet):
+        def do_GET(self):
+            if self.path == "/driver.html":
+                body = (PAGE % (json.dumps(TABS), script)).encode()
+                self.send_response(200)
+                self.send_header("Content-Type", "text/html")
+                self.send_header("Content-Length", str(len(body)))
+                self.end_headers()
+                return self.wfile.write(body)
+            if self.path == "/driver-down":
+                down.set()
+                return self.send_error(404)
+            if down.is_set():
+                self.close_connection = True        # no answer at all
+                return None
+            return super().do_GET()
+
+        def do_POST(self):
+            got.put(json.loads(self.rfile.read(int(self.headers["Content-Length"]))))
+            self.send_error(404)
+
+    srv = Server(("127.0.0.1", 0), functools.partial(Phone, directory=str(site)))
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
+        chrome = subprocess.Popen([CHROME, "--headless", "--no-sandbox", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--no-proxy-server",  # the maps need WebGL
+                                   "--remote-debugging-port=0", f"--user-data-dir={d}",
+                                   "--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE 127.0.0.1", f"http://127.0.0.1:{srv.server_port}/driver.html"],
+                                  stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        try:
+            return got.get(timeout=wait)
+        except queue.Empty:
+            return {}
+        finally:
+            chrome.kill()
+            chrome.wait()
+            srv.shutdown()
+
+
+def no_signal(site):
+    """{tab: what is wrong with it when opened from the phone's saved copy, or None}"""
+    out = drive(site, NO_SIGNAL, 100)
+    return {t: out.get(t, "no answer") for t in TABS}
+
+
+def maps(site):
+    """{tab: which of its maps don't draw, or None}"""
+    out = drive(site, MAPS, 120) or drive(site, MAPS, 120)      # a Chrome that doesn't start gets one more try
+    print(f"{out.get('count', 0)} maps tried")
+    return {t: out.get(t, "no answer") for t in TABS}
+
+
 if __name__ == "__main__":
     if not CHROME:
         sys.exit("no Chrome found")
     bad = 0
-    for tab, why in check(sys.argv[1]).items():
+    for tab, why in (no_signal if "--no-signal" in sys.argv else maps if "--maps" in sys.argv else check)(sys.argv[1]).items():
         print(f"{tab}: {why or 'draws'}")
         bad += bool(why)
     sys.exit(f"{bad} of {len(TABS)} tabs didn't draw" if bad else 0)
