@@ -2047,7 +2047,7 @@ these rules. **Gate:** the Jan 3 review of whether to keep, narrow or drop short
 either model's amounts ran clearly wet or dry at his hills, so that a number read off it is not taken at face value.
 
 **It cannot name the closer model, whatever it shows.** One fall is one season, and `ROADMAP.md` §3 asks for three before a model comparison counts; §6 asks for 20
-non-tied storm blocks. On the 71 station days Oct 2 to Dec 11 some gauge had 0.1"+ on 39, in 17 runs of wet days. NBM is not here (our stored NBM starts Dec 13), so
+non-tied storm blocks. On the 71 dates Oct 2 to Dec 11 some gauge had 0.1"+ on 39, in 17 runs of wet days. NBM is not here (our stored NBM starts Dec 13), so
 nothing below says short range beats or trails it; §10 has HRRR against NBM. A pull of fall NBM is not proposed: it would meet the same few storms.
 
 **Seen before these rules.** Gauge totals and wet-day counts for the fall; that every run is saved. The scorecard has printed RRFS and HRRR water errors at the
@@ -2067,22 +2067,25 @@ nothing below says short range beats or trails it; §10 has HRRR against NBM. A 
   morning-of run (06z of D) is printed beside it and decides nothing. Run choice, windows and no-row rules are the scorecard's (`score_forecasts.py` header, "RRFS rows"),
   for runs of Oct 1 to Dec 10: night-before days Oct 2 to Dec 11, morning-of Oct 2 to Dec 10 (Oct 1 is left out: the gauges reset to zero for the new water year).
 - **Truth:** SNOTEL daily water (NRCS `PREC`), D's value = `PREC[D] − PREC[D−1]`: NRCS labels a daily reading by the day it ends, so this is
-  `backtest_score.snotel_water`, midnight to midnight PST, the 08Z the save holds. Fetched once and stored with its date beside the results. A day with either reading
+  `backtest_score.snotel_water`'s day, midnight to midnight PST, the 08Z the save holds. Fetched once and stored with its date beside the results. A day with either reading
   missing, or a raw drop of more than 0.10" (§6), is left out for both models at that pair and counted; a smaller drop is 0.
+  The drop is checked on the raw readings (`snotel_water` hides it), and every water value is rounded to 0.01" before it meets a threshold.
 - **A day counts for both models or neither** at a pair. No fill, no weighting.
 
 **The reading: did a model run wet or dry?** Night-before run only. Per model, **the ratio** = its water ÷ gauge water, each summed over all counted days (dry ones included) and all four pairs.
 - **Ran wet:** the ratio is 1.33 or more, and still is with one storm taken out: the one with the largest forecast minus gauge, summed over the four pairs, for that model.
 - **Ran dry:** the ratio is 0.75 or less, and still is without the storm with the largest gauge minus forecast. In a tie the earlier storm goes.
 - **Neither shown:** anything else. Never worded as "about right" or "unbiased".
-- *Storm* here: a run of consecutive dates on which any of the four gauges, or either model's night-before run at any pair's point, had 0.1"+. The same storms for both models.
+- *Storm* here: a run of consecutive dates on which any of the four gauges, or either model's night-before run at any pair's point, had 0.1"+. The same storms for both models. A pair's
+  day that was left out of the sums doesn't mark its date.
 - Why a third: the gauges read in 0.1" steps and miss some windblown snow, which alone makes a model look wet. A smaller lean could be the gauge, so it gets no label.
-- **How sharp it is** (invented falls the size of this one, 4,000 per case, at low, middle and high day-to-day noise; the noise is assumed): a model with no lean is called wet
+- **How sharp it is** (invented falls the size of this one, 4,000 per case, at low, middle and high day-to-day noise: 0.5, 0.9 and 1.3 in the log of a day's amount, assumed, about two thirds of it shared by the gauges): a model with no lean is called wet
   0, 1 and 2% of the time and dry 0, 4 and 14%. One that runs 1.5 times wet is called wet 70, 41 and 26%, one at twice the gauge 100, 93 and 68%. So "neither shown" does not clear a
   model, and a dry label is weaker than a wet one.
 
 **What a label can do.** One line at the Jan 3 review: "this fall <model>'s water ran about X times the gauges, over the four pairs". A change to how a brief reads that model's amounts
-is proposed only if the winter days, Dec 12 to Jan 1, earn the same label by the same rule from the stored ledgers (same pairs, same night-before run); Aybars decides. No rule
+is proposed only if the winter days, Dec 12 to Jan 1, earn the same label by the same rule (same pairs, same night-before run; checked Jan 2, only if
+there is a label; the gauges fetched one by one as here, since the ledger averages A-Basin's two); Aybars decides. No rule
 card, no model weight, no correction factor, and nothing about snow inches: this is water. Neither shown changes nothing.
 
 **Printed beside, no label, no verdict.**

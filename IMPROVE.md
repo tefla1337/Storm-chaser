@@ -10,6 +10,9 @@ process, advocate.
 
 ## Open
 
+- [accuracy] **On the scorecard, resort-point water is graded against the wrong gauge for two hills.** *Evidence:* Winter Park's resort point is 9.0 km from its only gauge, at Berthoud Pass; A-Basin's
+  two gauges are averaged, though Grizzly Peak is 2.2 km from the resort point and Loveland Basin 1.5 km from the plume site (`research/PLAN.md` §18). A miss there can be distance, not the model.
+  *Proposal:* at the Jan 3 review, read neither row as a verdict on those hills; if short range stays, grade A-Basin by gauge as §18 does and drop Winter Park's resort water row. (Claude, Dec 23)
 - **[accuracy] Read flat light from HRRR's direct sun, not from cloud cover (Aybars asked, Claude looked, Dec 22 2026).** *Evidence:* flat light is the loss of the direct beam: under thick cloud light comes from the whole sky and casts no shadows ([Steenburgh, Mar 30 2025](https://wasatchweatherweenies.blogspot.com/2025/03/what-causes-flat-light.html)).
   HRRR forecasts the beam and the scattered light apart (`VBDSF`, `VDDSF`), hourly to 48 h. Two runs read at our resorts: on Dec 22 no beam at Copper from 9 am to 3 pm (light snow all morning, in his notes); for Dec 23 the app calls Snowmass "mostly cloudy" where HRRR has almost no beam until 3 pm, and at 11 am Alta is 100% cloud with 470 W/m2 of beam, so cloud cover errs both ways.
   Shade does the same thing under a clear sky: shaded groomed snow had about 9 times less contrast energy than sunlit ([Harrison 2019](https://pmc.ncbi.nlm.nih.gov/articles/PMC6463239), one observer), and near the solstice the noon sun is only about 27 degrees up at 40 N, so a north face steeper than that gets no direct sun. Aspect should matter most under clear sky or thin cloud, and little under thick cloud, where trees do (`playbook/chase-rules.md`, "Storm days need trees").
