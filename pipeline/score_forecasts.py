@@ -925,7 +925,7 @@ GRADED = "7 pm"
 SERIES = {GRADED: (1, dt.time(19)), "11:30 am": (1, dt.time(11, 30)),                          # days before a row's first morning, MT clock
           "lead 2-3": (3, dt.time(19)), "lead 4-7": (5, dt.time(19))}                            # two more, named as their lead slices
 STANDING_PAIRS = 20                      # no error is printed under it
-STANDING_LIST = 20                       # lines of one kind on the scorecard; the file has them all
+STANDING_LIST = 20                       # lines of one kind on the scorecard; standing_rows.csv has them all
 NBM_MAX_AGE_H = 12                       # an NBM fetched longer before the cutoff is no baseline: the lane was down
 UPDATE_HOURS = {"am": (dt.time(7), dt.time(17)), "pm": (dt.time(17), dt.time.max)}   # MT; before 7 am is the 5 am check
 UPDATE_BY = {"am": dt.time(11, 30), "pm": dt.time(19)}                                     # later than this is late
@@ -2366,23 +2366,26 @@ def pair_line(pairs, apart):
             + " | ".join(cells + [str(apart[k]) for k in PAIR_GROUPS]) + " |")
 
 
-def standing_rows(rows, now):
-    """Every row of ours issued from the start on: graded, or why not. scores/standing_rows.csv."""
+def standing_rows(rows, saved, now):
+    """scores/standing_rows.csv: every row of ours issued from the start on (and any older one graded): graded, or why not, and its flags; then every
+    report morning with a number and no grade (kind "morning")."""
     what = {}
     for source, usable in (("system", has_snow), (DAY_SOURCE, has_snow)):
         why = {}
         what |= dict.fromkeys(standing(rows, usable=usable, source=source, why=why), "graded") | why
-    out = []
+    out, cuts = [], standing(rows)
     for i, r in enumerate(rows):
-        if source_of(r) not in ("system", DAY_SOURCE) or not in_updates(r.get("issued")):
+        if source_of(r) not in ("system", DAY_SOURCE) or not in_updates(r.get("issued")) and what.get(i) != "graded":
             continue
         text = what.get(i) or ("can't be read" if unreadable(r) else "no snow number")
         if i in what and text != "logged after the cutoff" and cutoff(snow_window(r)[0], GRADED) > now:
             text = "waiting: its cutoff has not passed"
         elif text == "graded" and not ranged(r):
             text = "graded, not counted: no range"
-        out.append({**r, "what": text})
-    return out
+        flags = [f for f in (not_shown(r, saved), dropped(r, cuts[i], saved)) if f] if i in cuts and cuts[i] <= now and ranged(r) else []
+        out.append({**r, "kind": "row", "what": text, "flag": "; ".join(flags)})
+    return out + [{"kind": "morning", "issued": r["issued"], "writer": r.get("writer"), "source": "system", "site": s, "snow_from": m, "snow_to": m,
+                   "what": f"no grade, though we gave a number; the newest was {r['issued']} {logged_time(r) or 'no time'}, {span(r)}"} for s, m, r in no_grade(rows, now)]
 
 
 def no_grade(rows, now):
@@ -2396,15 +2399,42 @@ def no_grade(rows, now):
             and in_updates(cutoff(m, GRADED).astimezone(MT).date().isoformat()) and not any(s == t and a <= m <= b for t, a, b in got)]
 
 
+def shown(u, r):
+    """(the numbers a saved update shows for exactly a row's mornings, the cards that share one), added mornings (app_data.our_calls) included."""
+    w = tuple(x.isoformat() for x in snow_window(r)[:2])
+    cards = [c for k in (u.get("calls") or {}).get(r["site"], []) for c in (k, *k.get("added", []))]
+    return [c["ml"] for c in cards if (c["first"], c["last"]) == w], [c for c in cards if share_morning((c["first"], c["last"]), w)]
+
+
+def saved_after(r, saved):
+    """The first update saved within the hour after a row's typed time, or None."""
+    at = logged_at(r)
+    return next((x for x in saved if at <= x[0] <= at + dt.timedelta(hours=1)), None)
+
+
 def not_shown(r, saved):
     """Why a graded row's typed time isn't borne out by the update saved right after it, or None (header, "Logging")."""
-    at = logged_at(r)
-    u = next((u for t, u in saved if at <= t <= at + dt.timedelta(hours=1)), None)
-    if u is None:
-        return "no update was saved within an hour of it"
-    first, last, _ = snow_window(r)
-    cards = [c for c in (u.get("calls") or {}).get(r["site"], []) if (c["first"], c["last"]) == (first.isoformat(), last.isoformat())]
-    return None if any(c["ml"] == num(r["snow_ml"]) for c in cards) else "the update saved then shows " + (f"{cards[0]['ml']:g}" if cards else "no such number")
+    if not logged_time(r):
+        return None
+    x = saved_after(r, saved)
+    if x is None:
+        return "check the typed time: no update was saved within an hour of it"
+    mls = shown(x[1], r)[0]
+    return None if num(r["snow_ml"]) in mls else "check the typed time: the update saved then shows " + (f"{mls[0]:g}" if mls else "no such number")
+
+
+def dropped(r, cut, saved):
+    """The flag of a graded row that the update saved nearest before its cutoff no longer shows, or None (header, "Dropped")."""
+    x = next((x for x in reversed(saved) if x[0] <= cut), None)
+    if x is None or x[0] < logged_at(r) or logged_time(r) and x is saved_after(r, saved):   # that one is not_shown()'s
+        return None
+    mls, near = shown(x[1], r)
+    if num(r["snow_ml"]) in mls:
+        return None
+    first = snow_window(r)[0]
+    return (f"graded on {num(r['snow_ml']) or 0:g}\", no longer shown at {GRADED}: the update saved {x[0].astimezone(MT):%Y-%m-%d %H:%M} has "
+            + (", ".join(f"{c['first']}..{c['last']}: {c['ml'] or 0:g}\"" for c in near) or "nothing for these mornings")
+            + f". A newer row starting {first}, logged by {GRADED} on {first - dt.timedelta(1)}, would have been graded instead, a 0\" one too")
 
 
 def missed_updates(rows, saved, now):
@@ -2421,9 +2451,11 @@ def missed_updates(rows, saved, now):
 
 def standing_section(slips, views, rows, day_rows, saved, now):
     """The first update against the graded number, missed updates, what got no grade, times that don't check, and slips. [] while there is nothing."""
-    out, few = [], lambda xs: xs[:STANDING_LIST] + ([f"- and {len(xs) - STANDING_LIST} more."] if len(xs) > STANDING_LIST else [])
+    out, few = [], lambda xs: xs[:STANDING_LIST] + ([f"- and {len(xs) - STANDING_LIST} more like these, {len(xs)} in all: `scores/standing_rows.csv`."] if len(xs) > STANDING_LIST else [])
     if started(now):
-        log = standing_rows(rows + day_rows, now)
+        table = standing_rows(rows + day_rows, saved, now)
+        log, mornings = ([x for x in table if x["kind"] == k] for k in ("row", "morning"))
+        flagged = sorted((x for x in log if x["flag"]), key=lambda x: snow_window(x)[0], reverse=True)
         counts = {}
         for x in log:
             k = x["what"].partition(", ")[0]
@@ -2433,15 +2465,12 @@ def standing_section(slips, views, rows, day_rows, saved, now):
                 "| Pairs | Same number | Changed | Status | 10 am's mean abs err | Graded one's | 10 am closer (changed) | Graded one closer | Tie | "
                 + " | ".join(f"Apart: {k}" for k in PAIR_GROUPS) + " |", "|" + "---|" * 12, pair_line(*second_update(views, rows, saved)), ""]
         late = missed_updates(rows, saved, now)
-        out += [f"Updates missed or late: {len(late) or 'none'}" + (f". Newest: {'; '.join(late[:STANDING_LIST])}" if late else "") + ".",
+        out += [f"Updates missed or late: {len(late) or 'none'}" + (f". Newest first: {'; '.join(late)}" if late else "") + ".",
                 "Our rows, each with its reason in `scores/standing_rows.csv`: " + (", ".join(f"{k} {n}" for k, n in sorted(counts.items())) or "none") + "."]
-        out += few([f"- no grade, though we gave a number: {s} report {m}; the newest was {r['issued']} {logged_time(r) or 'no time'}, {span(r)}."
-                    for s, m, r in reversed(no_grade(rows, now))])
+        out += few([f"- {x['site']} report {x['snow_from']}: {x['what']}." for x in sorted(mornings, key=lambda x: x["snow_from"], reverse=True)])
         out += few([f"- not graded: {x['issued']} {logged_time(x) or 'no time'} {x['site']} {span(x)}: {x['what']}." for x in reversed(log)
                     if x["what"].startswith(("logged after", "shares a"))])
-        out += few([f"- check the typed time: {r['writer']} {r['issued']} {r['site']} {span(r)}: {why}." for i, cut in reversed(standing(rows).items())
-                    for r in [rows[i]] if cut <= now and logged_time(r) and ranged(r)
-                    for why in [not_shown(r, saved)] if why])
+        out += few([f"- flagged, still graded: {x['issued']} {x['writer']} {x['site']} {span(x)}: {x['flag']}." for x in flagged])
         out += [f"- no time in `writer`, read as 23:59: {r['issued']} {r['site']} {r['start']}..{r['end']} ({r.get('writer') or 'no writer'})."
                 for r in rows if source_of(r) == "system" and in_updates(r["issued"]) and not logged_time(r)]
     out += [f"- not scored, {'the 5 am check gives no snow number' if run_of(r) == FIVE_RUN else 'an update row dated before the start'}: {r['issued']} {r['site']} {r['start']}..{r['end']} ({r['writer']})." for r in slips]
@@ -4855,9 +4884,9 @@ def main():
             w.writeheader()
             w.writerows(x for s in SERIES for x in views[s])
         with (obs_dir / "scores" / "standing_rows.csv").open("w", newline="") as f:
-            w = csv.DictWriter(f, fieldnames=["issued", "writer", "source", "site", "snow_from", "snow_to", "snow_ml", "snow_lo", "snow_hi", "what"], extrasaction="ignore")
+            w = csv.DictWriter(f, fieldnames=["kind", "issued", "writer", "source", "site", "snow_from", "snow_to", "snow_ml", "snow_lo", "snow_hi", "what", "flag"], extrasaction="ignore")
             w.writeheader()
-            w.writerows(standing_rows(rows + day_rows + [r for r, _ in broken], now))
+            w.writerows(standing_rows(rows + day_rows + [r for r, _ in broken], saved_updates(main_dir), now))
     if unscorable or bad_revs:
         out += ["", "### Unscorable (window over and observations incomplete, or the row can't be read)"]
         out += [f"- {r['issued']} {r['site']} {r['start']}..{r['end']}: {why}" for r, why in unscorable + bad_revs]

@@ -1020,6 +1020,7 @@
       sum = got.reduce((t, x) => t + x.in, 0),
       ticks = Array.from({ length: Math.floor(max / stepOf(max)) + 1 }, (_, i) => i * stepOf(max)),
       notes = [];
+    for (const x of k.added || []) notes.push(`${x.first === x.last ? md(x.first) : `${md(x.first)}–${num(x.last)}`}, the added part: most likely ${g(x.ml)}", ${g(x.lo)}–${g(x.hi)}"`);
     if (k.alone) notes.push(`${wd(k.alone.day)}'s report alone: most likely ${g(k.alone.ml)}", ${g(k.alone.lo)}–${g(k.alone.hi)}"`);
     if (s.fell.also) {
       const own = s.fell.also.days.filter((x) => x.in != null && x.d >= k.first && x.d <= k.last);

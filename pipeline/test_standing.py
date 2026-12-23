@@ -15,6 +15,7 @@ import tempfile
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+import app_data as ad  # noqa: E402
 import band_score as bs  # noqa: E402
 import brief_visual as bv  # noqa: E402
 import check_freshness as cf  # noqa: E402
@@ -184,29 +185,29 @@ with tempfile.TemporaryDirectory() as tmp:
 
     # ---- moved, resized, late: nothing drops without a line
     TABLE = lambda f: {(x["issued"][-2:] + " " + x["writer"].split("@")[1], int(x["snow_from"][-2:]), int(x["snow_to"][-2:])): x["what"]   # noqa: E731
-                       for x in csv.DictReader(io.StringIO(f["scores/standing_rows.csv"]))}
+                       for x in csv.DictReader(io.StringIO(f["scores/standing_rows.csv"])) if x["kind"] == "row"}
     late = [line(4, "pm@17:34", 6, 5, b=7), line(4, "pm@19:20", 5, 12, b=7)]
     check(pick(late) == [(6, 7, "5")], "a row late for its own first morning never takes an on-time row out")
     f = score(t, "latewide", late)
     check(TABLE(f) == {("04 17:34", 6, 7): "graded", ("04 19:20", 5, 7): "logged after the cutoff"}
-          and "- no grade, though we gave a number: STORM report 2027-01-05; the newest was 2027-01-04 19:20:00" in f["latest/scorecard.md"], "and both are accounted for, with the morning that has no grade")
+          and "- STORM report 2027-01-05: no grade, though we gave a number; the newest was 2027-01-04 19:20:00" in f["latest/scorecard.md"], "and both are accounted for, with the morning that has no grade")
     moved = [line(4, "pm@17:34", 6, 9, b=7), line(5, "pm@17:34", 7, 9, b=8)]
     check(pick(moved) == [(6, 7, "9")], "a storm that moves with no row for the morning it left: the old number is graded")
     f = score(t, "moved", moved)
-    check(TABLE(f)["05 17:34", 7, 8] == "shares a morning with a graded row, 2027-01-06..2027-01-07: 9 (4.5-18)" and "STORM report 2027-01-08; the newest was 2027-01-05" in f["latest/scorecard.md"],
+    check(TABLE(f)["05 17:34", 7, 8] == "shares a morning with a graded row, 2027-01-06..2027-01-07: 9 (4.5-18)" and "STORM report 2027-01-08: no grade, though we gave a number; the newest was 2027-01-05" in f["latest/scorecard.md"],
           "the new row is listed, and the morning only it covers")
     check(pick(moved + [line(5, "pm@17:34", 6, 0)]) == [(6, 6, "0"), (7, 8, "9")], 'with a 0" row for it, both are graded')
     check(pick([line(4, "pm@17:34", 6, 9, b=8), line(5, "pm@17:34", 7, 9, b=8)]) == [(6, 8, "9")], "shrunk from the front: the same")
     f = score(t, "shrunk", [line(4, "pm@17:34", 6, 9, b=8), line(5, "pm@17:34", 6, 4, b=7)])
-    check(TABLE(f)["04 17:34", 6, 8] == "replaced by a newer row" and "STORM report 2027-01-08; the newest was 2027-01-04" in f["latest/scorecard.md"], "shrunk from the end: the dropped morning is listed")
+    check(TABLE(f)["04 17:34", 6, 8] == "replaced by a newer row" and "STORM report 2027-01-08: no grade, though we gave a number; the newest was 2027-01-04" in f["latest/scorecard.md"], "shrunk from the end: the dropped morning is listed")
     grown = [line(5, "am@10:00", 6, 4, b=7), line(5, "pm@19:30", 6, 15, b=10)]
     check(pick(grown) == [(6, 7, "4")] and pick(grown + [line(5, "pm@19:30", 8, 9, b=10)]) == [(6, 7, "4"), (8, 10, "9")], "a storm that grows after its first cutoff: the added mornings are graded on their own row")
-    check("STORM report 2027-01-10; the newest was 2027-01-05" in score(t, "grown", grown)["latest/scorecard.md"], "and listed without one")
+    check("STORM report 2027-01-10: no grade, though we gave a number; the newest was 2027-01-05" in score(t, "grown", grown)["latest/scorecard.md"], "and listed without one")
     f = score(t, "early6", [line(5, "am@10:00", 6, 4), line(5, "am@10:00", 9, 4)], now="2027-01-06T18:00:00+00:00")
     check(TABLE(f) == {("05 10:00", 6, 6): "graded", ("05 10:00", 9, 9): "waiting: its cutoff has not passed"} and "though we gave" not in f["latest/scorecard.md"], "a row ahead of its cutoff is waiting")
 
     f = score(t, "ahead", [line(4, "pm@19:20", 5, 4, b=9)], now="2027-01-05T18:00:00+00:00")["latest/scorecard.md"]
-    check(f.count("though we gave a number") == 1 and "STORM report 2027-01-05;" in f, "a morning still ahead of its cutoff is not listed yet")
+    check(f.count("though we gave a number") == 1 and "STORM report 2027-01-05:" in f, "a morning still ahead of its cutoff is not listed yet")
 
     # ---- the second update, missed updates, typed times
     A, P = "2027-01-04-1015", "2027-01-04-1734"
@@ -230,12 +231,83 @@ with tempfile.TemporaryDirectory() as tmp:
     check(helped("h10", [line(4, "am@10:15", 9, 1, site="CLN"), pm]) == (0, 0, 1, 0, 1), "new in the second: no fair pair (and Alta's Jan 9 storm, whose own day had no update)")
     check(helped("h11", [am], up(A, 5), up(P, 5, words="2027-01-03")) == (0, 0, 0, 1, 0), "an update saved with older words is not the second one")
     card = score(t, "missed", [first, line(3, "pm@19:20", 5, 4), am], start=D(2027, 1, 4), now="2027-01-06T01:00:00+00:00", saved=[up("2027-01-05-1240", 5, "2027-01-05")])["latest/scorecard.md"]
-    check("Updates missed or late: 2. Newest: 2027-01-05 10 am (late, 12:40); 2027-01-04 5:15 pm (missed)." in card, "missed and late updates are listed, none from before the start or not yet due")
-    G, bad = "- check the typed time: opus-5.6/pm@17:34 2027-01-04 STORM", [am, pm]
+    check("Updates missed or late: 2. Newest first: 2027-01-05 10 am (late, 12:40); 2027-01-04 5:15 pm (missed)." in card, "missed and late updates are listed, none from before the start or not yet due")
+    G, bad = "- flagged, still graded: 2027-01-04 opus-5.6/pm@17:34 STORM", [am, pm]
     check(G not in score(t, "w1", bad, saved=[up(A, 5), up(P, 7)])["latest/scorecard.md"], "a graded number the update saved after it shows: no flag")
-    check("7 (3.5-14): the update saved then shows 5." in score(t, "w2", bad, saved=[up(A, 5), up(P, 5)])["latest/scorecard.md"], "a row typed in later with an earlier time is flagged")
+    check("7 (3.5-14): check the typed time: the update saved then shows 5." in score(t, "w2", bad, saved=[up(A, 5), up(P, 5)])["latest/scorecard.md"], "a row typed in later with an earlier time is flagged")
     check("the update saved then shows no such number." in score(t, "w3", bad, saved=[up(P, 0)])["latest/scorecard.md"]
           and "no update was saved within an hour of it." in score(t, "w4", bad, saved=[up("2027-01-04-1840", 7)])["latest/scorecard.md"], "so is one no update shows")
+
+    # ---- a storm the app no longer shows; the list of everything
+    def day_after_day(name, *updates, after=(), now="2027-01-20T18:00:00+00:00"):
+        """The scorer's files after some updates, each (day, HH:MM, rows), saved a minute after its rows as save_update.py does: with what the app shows of
+        the log then."""
+        log, saved = [], []
+        for n, clock, new in updates:
+            log += new
+            write(t / name / "app/live/forecasts.csv", "\n".join([HEAD] + log) + "\n")
+            day = D(2026, 12, 31) + dt.timedelta(n)
+            saved.append((f"{day}-{clock[:2]}{int(clock[3:]) + 1:02d}", day.isoformat(), ad.our_calls(t / name / "app", day)[1]))
+        for stem, words, calls in saved:
+            write(t / name / f"main/live/updates/{stem}.json", json.dumps({"written": words, "issued": words, "calls": calls}))
+        f = score(t, name, log + list(after), start=D(2027, 1, 4), now=now)
+        return f, {(int(x["snow_from"][-2:]), int(x["snow_to"][-2:]), x["snow_ml"]): x["flag"] for x in csv.DictReader(io.StringIO(f["scores/standing_rows.csv"]))
+                   if x["what"] == "graded" and x["site"] == "STORM"}, saved[-1][2].get("STORM", [])
+    other = lambda n, run: line(n, run, 12, 1, site="CLN")   # noqa: E731   the update ran and logged something else
+    gone = 'graded on 9", no longer shown at 7 pm: the update saved 2027-01-05 17:35 has '
+    zero = "A newer row starting 2027-01-06, logged by 7 pm on 2027-01-05, would have been graded instead, a 0\" one too"
+    jan4 = (4, "17:34", [line(4, "pm@17:34", 6, 9, b=7)])
+    f, flags, _ = day_after_day("gone", jan4, (5, "10:15", [other(5, "am@10:15")]), (5, "17:34", [other(5, "pm@17:34")]))
+    check(flags == {(6, 7, "9"): gone + "nothing for these mornings. " + zero} and "- flagged, still graded: 2027-01-04 opus-5.6/pm@17:34 STORM 2027-01-06..2027-01-07: 9 (4.5-18): " + gone in f["latest/scorecard.md"],
+          "a storm left out of the next day's updates: graded on its old number, flagged in the file and on the scorecard")
+    _, flags, _ = day_after_day("kept", jan4, (5, "10:15", [line(5, "am@10:15", 6, 9, b=7)]), (5, "17:34", [other(5, "pm@17:34")]))
+    check(flags == {(6, 7, "9"): ""}, "logged by the day's first update and left alone by the second: still shown, no flag")
+    _, flags, _ = day_after_day("late_drop", jan4, (5, "10:15", [line(5, "am@10:15", 6, 9, b=7)]), (5, "19:20", [line(5, "pm@19:20", 7, 9, b=8)]))
+    check(flags == {(6, 7, "9"): ""}, "dropped by an update after 7 pm: it was shown at 7, no flag")
+    _, flags, _ = day_after_day("later", jan4, (5, "10:15", [line(5, "am@10:15", 6, 9, b=7)]), (5, "17:34", [line(5, "pm@17:34", 7, 9, b=8)]))
+    check(flags == {(6, 7, "9"): gone + '2027-01-07..2027-01-08: 9". ' + zero}, "moved a day later with no row for the morning it left: flagged, with what is shown instead")
+    _, flags, _ = day_after_day("later0", jan4, (5, "10:15", [line(5, "am@10:15", 6, 9, b=7)]), (5, "17:34", [line(5, "pm@17:34", 7, 9, b=8), line(5, "pm@17:34", 6, 0)]))
+    check(flags == {(6, 6, "0"): "", (7, 8, "9"): ""}, 'the same with a 0" row: both graded, neither flagged')
+    _, flags, _ = day_after_day("earlier", jan4, (4, "19:20", [line(4, "pm@19:20", 5, 12, b=6)]), (5, "17:34", [line(5, "pm@17:34", 5, 12, b=6)]))
+    check(flags == {(6, 7, "9"): gone + '2027-01-05..2027-01-06: 12". ' + zero}, "moved earlier, too late for its new first morning: the old number, flagged")
+    _, flags, _ = day_after_day("merged", (5, "17:34", [line(5, "pm@17:34", 6, 4, b=7), line(5, "pm@17:34", 9, 5, b=10)]), (6, "10:15", [line(6, "am@10:15", 6, 12, b=10)]),
+                                (8, "17:34", [line(8, "pm@17:34", 6, 12, b=10)]))
+    check(flags == {(6, 7, "4"): "", (9, 10, "5"): 'graded on 5", no longer shown at 7 pm: the update saved 2027-01-08 17:35 has 2027-01-06..2027-01-10: 12". '
+                    'A newer row starting 2027-01-09, logged by 7 pm on 2027-01-08, would have been graded instead, a 0" one too'}, "merged into the storm before it: flagged")
+    # the number shown is the number graded
+    for who in ("pm@17:34", "chat@17:34"):
+        _, flags, cards = day_after_day("grew-" + who[:2], (5, "10:15", [line(5, "am@10:15", 6, 9, b=7)]), (5, "17:34", [line(5, who, 6, 14, b=8)]))
+        check([(c["last"], c["ml"]) for c in cards] == [("2027-01-08", 14)] and flags == {(6, 8, "14"): ""}, f"a storm that grew the same day ({who[:4]}): the app shows the new number, the graded one")
+    f, flags, cards = day_after_day("added", (5, "17:34", [line(5, "pm@17:34", 6, 4, b=7)]), (6, "10:15", [line(6, "am@10:15", 6, 15, b=10), line(6, "am@10:15", 8, 9, b=10)]))
+    check([(c["first"][-2:], c["last"][-2:], c["ml"], [(x["first"][-2:], x["last"][-2:], x["lo"], x["ml"], x["hi"]) for x in c.get("added", [])]) for c in cards] == [("06", "10", 15, [("08", "10", 4.5, 9, 18)])]
+          and flags == {(6, 7, "4"): "", (8, 10, "9"): ""}, "added mornings: beside their storm in the app, graded on their own row, no flag")
+    _, flags, cards = day_after_day("added-late", (5, "10:15", [line(5, "am@10:15", 6, 4, b=7)]), (5, "19:20", [line(5, "pm@19:20", 6, 15, b=10), line(5, "pm@19:20", 8, 9, b=10)]))
+    check([len(c.get("added", [])) for c in cards] == [1] and flags == {(6, 7, "4"): "", (8, 10, "9"): ""}, "the same from an update after 7 pm the evening before")
+    _, _, cards = day_after_day("widened", (4, "10:15", [line(4, "am@10:15", 7, 9, b=8)]), (4, "17:34", [line(4, "pm@17:34", 6, 14, b=8)]))
+    check([(c["ml"], "added" in c) for c in cards] == [(14, False)], "a number replaced before it was fixed is no added part")
+    _, _, cards = day_after_day("widened-old", (3, "17:34", [line(3, "scan", 6, 9, b=7), line(3, "afternoon", 4, 14, b=7)]))
+    check([(c["ml"], "added" in c) for c in cards] == [(14, False)], "nor before the start, when rows have no time")
+    _, _, cards = day_after_day("tie", (4, "17:34", [line(4, "pm@17:34", 6, 9), line(4, "chat@17:34", 6, 5, b=7)]))
+    check([c["ml"] for c in cards] == [5], "the same minute: file order, as in the grading")
+    _, _, cards = day_after_day("backdated", (4, "17:34", [line(4, "pm@17:34", 6, 9), line(4, "am@10:15", 6, 5)]))
+    check([c["ml"] for c in cards] == [9], "two rows for the same mornings: the later time, whatever the file order, as in the grading")
+    _, flags, _ = day_after_day("chat-last", (5, "17:34", [line(5, "pm@17:34", 6, 9)]), after=[line(5, "chat@18:40", 6, 5)])
+    check(flags == {(6, 6, "5"): "check the typed time: no update was saved within an hour of it"}, "a number logged after the last update before 7 pm was not dropped by it")
+    _, flags, _ = day_after_day("before", (3, "17:34", [line(3, "afternoon", 5, 9)]), (4, "17:34", [other(4, "pm@17:34")]))
+    check(list(flags) == [(5, 5, "9")] and 'graded on 9", no longer shown' in flags[5, 5, "9"], "a graded row from before the start is in the file too, with its flag")
+    _, _, cards = day_after_day("trend", (4, "10:15", [line(4, "am@10:15", 6, 9)]), (4, "17:34", [line(4, "pm@17:34", 6, 14, b=7)]), (5, "10:15", [line(5, "am@10:15", 6, 4)]))
+    check(cards[0]["change"] == {"by": -5, "since": ""} and len(cards[0]["trend"]) == 2, "a number given in the morning stays in the storm's trend, whatever replaced it that evening")
+    # no list hides one
+    many = [line(4 + n // 4, "am@19:30", 5 + n // 4, 5, site=("STORM", "CLN")[n % 2], b=5 + n // 4) for n in range(0, 44)]
+    f = score(t, "many", many, start=D(2027, 1, 4))
+    table = list(csv.DictReader(io.StringIO(f["scores/standing_rows.csv"])))
+    left = [(x["site"], x["snow_from"]) for x in table if x["kind"] == "morning"]
+    card = f["latest/scorecard.md"]
+    check(len(set(left)) == len(left) == 22 and all(x["what"].startswith("no grade, though we gave a number; the newest was 2027-01-") for x in table if x["kind"] == "morning")
+          and card.count("though we gave a number") == 20 and "- and 2 more like these, 22 in all: `scores/standing_rows.csv`." in card, "22 mornings with no grade: all in the file, 20 and the count on the scorecard")
+    check(card.index("report 2027-01-15: no grade") < card.index("report 2027-01-07: no grade") and "report 2027-01-05: no grade" not in card, "the newest first, whatever the site")
+    f = score(t, "manyflags", [line(4, "am@10:15", 5 + n, 5) for n in range(13)] + [line(4, "am@10:15", 5 + n, 5, site="CLN") for n in range(13)], start=D(2027, 1, 4))
+    check(sum(1 for x in csv.DictReader(io.StringIO(f["scores/standing_rows.csv"])) if x["flag"]) == 26 and "- and 6 more like these, 26 in all" in f["latest/scorecard.md"], "26 flags: the same")
 
     # ---- moved away from NBM: the number the first update was written beside, whatever is graded
     MOVED = lambda f: [int(c) for c in f["latest/scorecard.md"].split("### Moved away from NBM")[1].split("| All, current NBM point |")[1].split("\n")[0].split("|")[:-1]]   # noqa: E731
