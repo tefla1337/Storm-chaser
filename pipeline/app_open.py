@@ -103,7 +103,7 @@ const done = async () => { for (const n of await caches.keys()) if (await caches
     for (const tab of TABS) {
       const on = await open(tab), d = () => f.contentDocument, lost = text().filter((x) => !live[tab].includes(x));
       out[tab] = !on ? "didn't open" : !d().documentElement.dataset.set ? "not the saved copy" : d().querySelector("#stale").hidden ? "doesn't say it is saved"
-        : lost.length ? lost.join("; ") : null;
+        : live[tab].some((x) => /map didn't load/.test(x)) ? "a map doesn't draw with a signal either" : lost.length ? lost.join("; ") : null;
     }
   }
   await fetch("driver-report", { method: "POST", body: JSON.stringify(out) });
@@ -139,7 +139,8 @@ def no_signal(site, wait=100):
     srv = Server(("127.0.0.1", 0), functools.partial(Phone, directory=str(site)))
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
-        chrome = subprocess.Popen([CHROME, "--headless", "--no-sandbox", "--disable-gpu", "--no-proxy-server", "--remote-debugging-port=0", f"--user-data-dir={d}",
+        chrome = subprocess.Popen([CHROME, "--headless", "--no-sandbox", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--no-proxy-server",  # the maps need WebGL
+                                   "--remote-debugging-port=0", f"--user-data-dir={d}",
                                    "--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE 127.0.0.1", f"http://127.0.0.1:{srv.server_port}/driver.html"],
                                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         try:
