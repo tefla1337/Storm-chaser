@@ -117,6 +117,10 @@ check("\nno line\n" in text(root) and "Big day watch, Alta:" not in text(root), 
 b.run(root := world(snow=6.0), D, reader(.9)[0])
 check("\nno line\n" in text(root) and "only size tested" in text(root), "NBM already at 12 inches: no line, and why")
 
+w = world(snow=2.0)                                       # 07:17 whole; an earlier 06z fetch in which Alta failed
+(w / "runs/nbm/202612220710.json").write_text(json.dumps({"run": "2026-12-22T06:00:00+00:00", "fetched": "early", "sites": {"CLN": {"days": []}}}))
+check(b.run(w, D, reader(.2)[0])[0]["nbm_fetched"] == "2026-12-22T07:17" and not list((w / "runs/bigday").glob("*.tmp")), "a fetch in which Alta failed is passed over for the next one")
+
 # --- a missing or older run ---
 for what, w, r, name in (("no NBM 06z", world("2026-12-22T05:00:00+00:00"), reader(.2)[0], "NBM 06z"), ("yesterday's NBM 06z", world("2026-12-21T06:00:00+00:00"), reader(.2)[0], "NBM 06z"),
                          ("no GEFS", world(), reader(.2, ("gefs",))[0], "GEFS 00z"), ("the archive down", world(), reader(None)[0], "ECMWF 00z, GEFS 00z"),

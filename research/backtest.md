@@ -3177,7 +3177,9 @@ against 18% and 29% of rows in the test. (NBM: the first run saved after 07z tha
 
 - It was on for 54% of these storm calls (42% in the three newest winters), so it is not a rare alarm. 18 issue days were lost to missing NBM snow and 2 to missing stake reports. Factor: 30.75" of snow per inch of raw ensemble water in the old era, 26.55" in the new.
 - **Looked at after the result, no rule changed:** Collins got 1.76, 1.35, 1.61, 1.29, 0.99 and 0.84 times NBM's snow by winter, oldest first. The lift was above 1 inside every winter (1.87, 1.73, 1.76, 1.42, 1.13, 1.87), so it is not only that drift. But the shares are: in the two newest winters 5 of 25 warned rows were big misses
-  against 9 of 58 others (20% and 16%, not weighted). **So "about 5 in 10 against 2 in 10" is the six-winter record and probably too strong for NBM as it runs now.** The brief's line therefore quotes no rate and says the last two winters showed only a small difference. NBM v5's snow runs about 10% under v4's, which would turn the warning on a little more often.
+  against 9 of 58 others (20% and 16%, not weighted). **Those two winters alone do not show it:** lift 1.28 (0.90 to 2.18), 4 points more big misses (-14 to +36), 13 of the 25 warned rows under NBM, and 9 of the 14 big misses unwarned (the reviewer's count).
+  So "about 5 in 10 against 2 in 10" is the six-winter record and probably too strong for NBM as it runs now. The line quotes no rate and says so. How v5's snow compares with v4's at Alta is not known.
+- **On trial, not in the brief:** the reviewer advised logging it until it can be scored (Apr 30 2027, or 20 warned rows), and that is how it is built. Showing it is Aybars's choice.
 - **Dry run, forecasts only, six days (00z and 06z runs of Dec 17 to 22):** NBM was at the tested size on 2 of 6 days at days 1 to 2, and it was on for both (Dec 19 and 21); at days 3 to 5, on for 1 of 3. On Dec 19 and 21 GEFS alone did it: ECMWF was under NBM on both. Item 5 found GEFS alone the weaker warner, so the line says when one family does it all.
 
 **What could still be wrong.**

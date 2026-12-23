@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The big-day warning: do ECMWF and GEFS together run well above NBM? Shown at Alta 1 to 2 days out, logged elsewhere, moves no number.
+"""The big-day warning: do ECMWF and GEFS together run well above NBM? On trial: logged daily, moves no number.
 Rules and the past record: research/PLAN.md section 17, "Carry-over to NBM snow at Alta". Run last by .github/workflows/flow.yml.
 
 Usage:
@@ -10,7 +10,7 @@ Usage:
 run needs numpy, xarray, zarr and icechunk (ens_archive.py). Day D is the date in Denver. Forecasts: the 00z ECMWF and GEFS runs of D from
 dynamical.org (CC BY 4.0) and the flow lane's stored NBM fetch of the 06z run of D, never another run: a missing one is named.
   runs/bigday/<D>00.json   raw values, all six places, both windows; keep_runs.yml copies it to runs-<season>, kept for good
-  latest/bigday.md         the brief's one line, or "no line" and why
+  latest/bigday.md         Alta's one line for days 1 to 2, or "no line" and why; in no brief unless pipeline/SCAN.md says to paste it
 
 Hours: from 6 am MT on D+1 to 6 am on D+3 (days 1 to 2: the report mornings D+2 and D+3), and on to D+6 (days 3 to 5). NBM's stored days run
 6 am to 6 am, so both sides are read there; the past record used 4 am to 4 am MST on both. The other five places are read at section 17's
@@ -51,14 +51,14 @@ def stored(flow, day):
 
 # ---------- reading ----------
 def nbm_fetch(flow, day):
-    """The first stored fetch of day's 06z NBM run, or None."""
+    """The first stored fetch of day's 06z NBM run that has Alta whole, or None."""
     for f in sorted((flow / "runs/nbm").glob("*.json")):
         if f.stem[:8] in (f"{day:%Y%m%d}", f"{day + D1:%Y%m%d}"):
             try:
                 j = json.loads(f.read_text())
             except ValueError:
                 continue
-            if (j.get("run") or "").startswith(f"{day}T06"):
+            if (j.get("run") or "").startswith(f"{day}T06") and all(v is not None for w in WINDOWS for v in nbm_snow(j, "CLN", day, w)):
                 return j
     return None
 
@@ -122,11 +122,11 @@ def line(rec, day):
     who = {"ecmwf": " All of that comes from the American; the European is under NBM.",
            "gefs": " All of that comes from the European; the American is under NBM."}[under[0]] if under else ""
     return (f"**Big day watch, Alta:** for the {a} and {b} morning reports together, the average of the European and American ensembles runs well above NBM.{who} "
-            "In past winters that made a storm far bigger than NBM said more likely, though only slightly so in the last two. It does not change our number.")
+            "In older winters that made a storm far bigger than NBM said more likely; the last two winters have not shown it. It misses many big days too, and it does not change our number.")
 
 
 def page(day, rec, missing):
-    head = ["# Big day watch, Alta (generated)", "", f"For {day}: ECMWF and GEFS 00z, NBM 06z. Any other date here means today's is missing.", ""]
+    head = ["# Big day watch, Alta (generated)", "", f"For {day}: ECMWF and GEFS 00z, NBM 06z. Any other date here means today's is missing. On trial: not for a brief unless `pipeline/SCAN.md` says to paste it.", ""]
     if rec is None:
         return "\n".join(head + ["no line", "", f"MISSING: {', '.join(missing)} of {day}. Not worked out from another run.", ""])
     a = rec["alta"]["1-2"]
@@ -140,7 +140,7 @@ def run(flow, day, read=ensemble):
         rec = json.loads(path.read_text())
     else:
         fetch, ens = nbm_fetch(flow, day), {}
-        if fetch is None or any(v is None for w in WINDOWS for v in nbm_snow(fetch, "CLN", day, w)):
+        if fetch is None:
             missing.append(NAMES["nbm"])
         else:                                           # no use reading the ensembles without it
             for f in MEMBERS:
@@ -153,7 +153,9 @@ def run(flow, day, read=ensemble):
         if not missing:
             rec = record(day, fetch, ens)
             path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_text(json.dumps(rec, separators=(",", ":")))
+            tmp = path.with_suffix(".tmp")              # renamed when whole: a cut-off write must not pass for a stored day
+            tmp.write_text(json.dumps(rec, separators=(",", ":")))
+            tmp.replace(path)
     for f in path.parent.glob("*.json"):
         if f.stem < f"{day - KEEP_DAYS * D1:%Y%m%d}00":
             f.unlink()

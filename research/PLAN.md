@@ -2018,7 +2018,7 @@ So a warning worth about half the gap is likely to be found at days 1 to 2, and 
 **Done Dec 22:** scored at 9cbcd8a. They warn, both windows; halfway number not shown closer at days 1 to 2, so only the odds or the high end may be touched.
 
 ### Carry-over to NBM snow at Alta (rules fixed Dec 23 2026, before any number below was computed)
-**Why.** The test above used NBM's 6 h water. In NBM v5 (live now) that water runs about a third dry at Alta (0.65 of the gauge, against about level in v4), so its flag can't be computed live. NBM's snowfall changed much less (about 10%), and it is what
+**Why.** The test above used NBM's 6 h water. In NBM v5 (live now) that water runs about a third dry at Alta (0.65 of the gauge, against about level in v4), so its flag can't be computed live. NBM's snowfall is its own field, not worked out from that water, and it is what
 the brief shows. **Gate:** whether Alta's brief gets the warning line Aybars approved on Dec 23. **What this is:** the same storms as the test above, whose water result was known when these rules were written. So it checks that the live form
 still works. It is not new evidence that the ensembles warn.
 
@@ -2036,6 +2036,7 @@ still works. It is not new evidence that the ensembles warn.
 **Printed beside, no verdict:** N also corrected by its own era factor; the three newest winters; how often it is warned; days 3 to 5.
 
 **If it holds.** The line's two shares are the test's big-miss shares, warned and not warned (weighted), each to the nearest 1 in 10. The live factor is the newest era's.
+**Changed after the result (Dec 23, after review):** it held, but the two shares are not quoted, and the line stays out of the brief until Aybars decides. They rest on winters when NBM's snow ran far too low; the last two winters alone do not show the gap (item 7).
 
 **Built in** `pipeline/bigday_ens.py carry`; tests in `pipeline/test_bigday_ens.py`. One run.
 **Done Dec 23:** run at 3c127df. HOLDS (`research/backtest.md`, same section, item 7). **Live** (`pipeline/bigday_flag.py`): both sides are read 6 am to 6 am MT, two hours later than here, because NBM's stored days run that way.
