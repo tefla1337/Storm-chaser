@@ -32,7 +32,7 @@ Run `python3 pipeline/check_freshness.py --evening` before anything else, and do
 9. Rows ([section 5](#5-what-each-run-logs)): [forecast](SCAN.md#write-step-4-forecast-log), [single morning](SCAN.md#single-morning-number), [expert log](SCAN.md#expert-log), [expert rows](SCAN.md#expert-rows), [timing](SCAN.md#when-it-falls).
 10. Lines made by code, in this order: `nws` rows ([section 5](#5-what-each-run-logs)), [Jackson shadow](SCAN.md#jackson-headline-shadow), [band and odds](SCAN.md#band-and-odds-by-code), [picture](SCAN.md#picture-by-code), each in its morning form (no `--afternoon`).
 11. [Open calls, `TODO.md` verify line, decision row, "Did you ski" line](SCAN.md#write-step-3-open-calls-and-the-decision-log). The "Did you ski" line may be asked the same evening.
-12. [What to write](#what-to-write); [radar line](SCAN.md#write-step-2-radar-line); [web app's overview](SCAN.md#the-web-apps-overview), headed `## Overall (YYYY-MM-DD, evening)`; on Thursdays the season note's words ([step 5](SCAN.md#write-step-5-thursdays-the-weekly-season-note): "The bar right now", chases, storm list, log line).
+12. [What to write](#what-to-write); [radar line](SCAN.md#write-step-2-radar-line); [web app's overview](SCAN.md#the-web-apps-overview), every section written anew, **the AI one included**, from the newest `compare.json`. Headings end `(YYYY-MM-DD, evening)`; only the AI one's differs: `(YYYY-MM-DD, run <run>)`; on Thursdays the season note's words ([step 5](SCAN.md#write-step-5-thursdays-the-weekly-season-note): "The bar right now", chases, storm list, log line).
 13. [System problem](SCAN.md#write-step-6-system-problems), if any. [Inputs as issued](SCAN.md#inputs-as-issued) **every evening except on WORDS ONLY, even with no row to log**: without that record no row of the evening counts. If it says today's record is already committed (a morning brief ran by mistake): run it again with `--replace`, and write that day's brief file anew. Then [`brief_check.py`](SCAN.md#write-step-7-check-for-skipped-steps-then-commit) (no `--afternoon`).
 14. **One commit** (`Evening brief YYYY-MM-DD`) with the rows, the issue record and the overview heading. Then `python3 pipeline/check_freshness.py --evening --push`:
     - STOP, already written, too early or not switched on: drop the commit (`git reset --hard origin/main`), push nothing; the message is that line.
@@ -64,7 +64,7 @@ The [Always](SCAN.md#always) list, with these differences. **Every source is quo
 
 ### What to write
 **`live/briefs/YYYY-MM-DD.md`, dated the evening it is written**, in the format and [writing rules](SCAN.md#rules-for-the-writing) of [Write step 1](SCAN.md#write-step-1-the-brief), with these differences:
-- **Days by name everywhere** ("Wednesday", not "tomorrow"), the overview included: the app still shows these words the next morning.
+- **Days by name everywhere** ("Wednesday", not "tomorrow"): the app still shows these words the next morning.
 - **Bold opening:** is tomorrow worth it, where, and when the snow falls. Then the week's or season's headline, if there is one. A new trip GO or WATCH may go first.
 - **`## Tomorrow (Wed 12/23)`** is a new section, first after the picture. In this order:
   1. The call: GO, WATCH or SKIP with the pick and the alternative. No call: "nothing to chase", and whether it is a nice, OK or rough day to be out, and why: the app's own tag (`git show origin/site:data/app.json` after fetching `site`: `sites.<CODE>.days`).
@@ -117,7 +117,7 @@ Otherwise, done by about 5:20, for the resorts that row names (`site`, `alt_site
 7. **Log it, every time the check runs, before the message:** one [`call` row](SCAN.md#write-step-3-open-calls-and-the-decision-log) for each region checked, `writer` ending `/5am`, "kept" included (first word of the note: `kept`, `switched` or `cancelled`; a cancelled day is a SKIP). **`ski_from` = `ski_to` = today**, even when the call covers more days: a longer row would stand in the app and the next brief as the call for the days after. `best_day` is today if it was already, else blank. The evening's call is the one graded. Never a forecast, timing or expert row.
 8. **Write it, in this one place each:**
    - Brief: append `## 5 am check (Wed 12/23)` at the end of the newest evening file, 4 to 8 lines: the pick and whether it changed and why; new snow; hours to come; avalanche; roads. Change nothing above it.
-   - Overview: put one sentence first under `## Overall (…)`, starting `**Wednesday 5:15 am:**`. Leave the heading and its date alone, or the app drops the section.
+   - Overview: put one sentence first under `## Overall (…)`, starting `**Wednesday 5:15 am:**`. It goes there, not in the Headline, and is the one place in the overview that may name the call. Leave every heading and date alone, or the app drops the section.
 9. Commit (`5 am check YYYY-MM-DD`), push. The message is those same lines, pick first, with the file's link.
 
 ## 4. Quiet morning log (10:07 MT)
@@ -165,6 +165,7 @@ for f in forecasts timing decisions; do [ ! -e live/evening/$f.csv ] || cat live
 **Then section 1 from step 1, every command run in `/tmp/eve`**, with these differences:
 - **Until the finish, don't open:** anything under the real clone's `live/`; today's commits (`git log`, `git diff`) or the repo's GitHub pages; the app, or `app.json` beyond `sites.<CODE>.days`; the season note beyond availability; the scorecard beyond its top lines. "Yesterday's call" is `live/evening/<yesterday>.md` (the first evening: yesterday's brief).
 - **Every `writer` ends `/evening-trial`**, decision rows too. **Step 2:** no rows for today: say so in Data gaps and go on; don't do the morning log's steps. **Step 7:** no blind forecast. **Step 10:** no `jackson_shadow.py`. **Step 11:** no "Did you ski" line. **Step 13:** `issue_record.py --replace`; a system problem goes in the message, not in `IMPROVE.md`.
+- **Step 12, the overview:** all of its sections, in the scratch copy; Finish puts the file in `live/evening/overview.md`, and the app keeps showing the morning's. "Yesterday's section" is that file as it stands (the first evening: the scratch copy's own).
 - **First line under the title:** `TRIAL evening write-up. The morning brief still counts; a scan or chat looking for the newest brief skips this file.` **Last line of the file:** `Trial run: started HH:MM, written HH:MM MT · brief_check: <misses, or none> · steps not done: <names, or none>`.
 - **`brief_check.py`:** expected, not misses: no "Afternoon look:"; the avalanche or road line of a GO whose day is over. It can't see these, so look: Tomorrow has all its parts, each Days line starts tomorrow, every number names its source and window, no "tomorrow" without the day's name.
 
@@ -176,4 +177,4 @@ git add live/evening && git commit -qm "Evening trial $D" && git push origin HEA
 ```
 Push refused, or GitHub out of reach: `git pull --rebase`, push again, every 5 minutes, up to 6 times. Never reset. **Message:** as in step 15, the TRIAL line first. If its call for any day differs from the logged one (now open `live/decisions.csv`), the next line says how.
 
-**5 am check, 5:07.** Section 3 on the real `live/decisions.csv`: it checks the logged call and its row goes there, since he may act on it. It reads last evening's Tomorrow section in `live/evening/<yesterday>.md` and adds its lines at the end of that file (no such file: message only). It leaves the overview and `live/briefs/` alone.
+**5 am check, 5:07.** Section 3 on the real `live/decisions.csv`: it checks the logged call and its row goes there, since he may act on it. It reads last evening's Tomorrow section in `live/evening/<yesterday>.md` and adds its lines at the end of that file (no such file: message only). It leaves the overview (both copies) and `live/briefs/` alone.
