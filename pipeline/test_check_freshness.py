@@ -239,23 +239,26 @@ for top, sub, want in ((None, None, None), ("latest\nruns", None, NOT_STARTED), 
 cf.gh = real_gh
 
 # summit wind and lifts: limits, a fill of old hours, a failed look, and nothing red before the first run
-def summit(lifts_ago=1, wind_ago=20, lift="ok", wind="ok", lag=50):
+def summit(lifts_ago=1, wind_ago=20, lift="ok", wind="ok", lag=50, cast_ago=33, cast="ok"):
     read = now - timedelta(hours=wind_ago)
     return {"lifts": [{"fetched_utc": f"{now - timedelta(hours=lifts_ago if k == 'Alta' else 1):%Y-%m-%dT%H:%MZ}", "resort": k,
                        "status": lift if k == "Alta" else "ok"} for k in cf.summit_wind.SOURCES],
             "wind": [{"hour": f"{read - timedelta(hours=lag):%Y-%m-%dT%H:%MZ}", "status": wind, "rows": "60",
-                      "read_utc": f"{read:%Y-%m-%dT%H:%MZ}"}]}
+                      "read_utc": f"{read:%Y-%m-%dT%H:%MZ}"}],
+            "cast": [{"run": f"{now - timedelta(hours=cast_ago):%Y-%m-%dT%H:%MZ}", "status": cast, "rows": "616", "read_utc": f"{now:%Y-%m-%dT%H:%MZ}"}]}
 
 
 wbad = lambda saved, when=now: cf.check_summit(saved, when)[1]
 assert wbad(summit(14, 60)) == [] and wbad(summit(15, 60)) == ["summit lifts (Alta)"] and wbad(summit(14, 61)) == ["summit wind"]
 assert wbad(summit(lift="failed")) == ["summit lifts (Alta)"] and wbad(summit(wind="missing")) == ["summit wind"]
 assert wbad(summit(lag=24 * 30)) == ["summit wind"]                               # a fill of old hours does not hide a stopped save
+assert wbad(summit(cast_ago=60)) == [] and wbad(summit(cast_ago=61)) == ["summit cast"]    # by the run's start, not when it was read
+assert wbad(summit(cast="partial")) == ["summit cast"]
 two = summit()
 two["lifts"] = [r for r in two["lifts"] if r["resort"] not in ("Alta", "Copper")]
 assert wbad(two) == ["summit lifts (Copper, Alta)"]                              # every dead feed is named
-both, day = ["summit lifts", "summit wind"], timedelta(days=1)
-none = dict.fromkeys(("lifts", "wind"), NOT_STARTED)
+both, day = ["summit lifts", "summit wind", "summit cast"], timedelta(days=1)
+none = dict.fromkeys(("lifts", "wind", "cast"), NOT_STARTED)
 assert wbad(none, cf.SUMMIT_STARTS - day) == [] and wbad(none, cf.SUMMIT_STARTS) == both
 assert wbad(dict.fromkeys(none), cf.SUMMIT_STARTS - day) == both                  # unreadable is never "not started"
 real_missing = cf.branch_missing
@@ -265,7 +268,7 @@ for tree, gone, want in ((None, True, none), (None, False, dict.fromkeys(none)),
     assert cf.summit_saved() == want
 cf.gh = lambda path, jq, tries=3: "lifts/log.csv s1\nwind/hours.csv s2" if "trees" in path else log if path.endswith("s1") else None
 got = cf.summit_saved()
-assert got["lifts"][0]["resort"] == "Alta" and got["wind"] is None
+assert got["lifts"][0]["resort"] == "Alta" and got["wind"] is None and got["cast"] == NOT_STARTED
 cf.gh, cf.branch_missing = real_gh, real_missing
 
 # SNOTEL: the obs job commits even when the fetch got no data, so main() also reads the newest snapshot's `fetched`.

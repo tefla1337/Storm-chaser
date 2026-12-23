@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tests for summit_wind.py (run: python3 pipeline/test_summit_wind.py; needs netCDF4). Feeds as printed Dec 23 2026, trimmed, in
+"""Tests for summit_wind.py (run: python3 pipeline/test_summit_wind.py; needs netCDF4 and numpy). Feeds as printed Dec 23 2026, trimmed, in
 pipeline/fixtures/summit/. No network."""
 import csv
 import datetime as dt
@@ -199,6 +199,92 @@ assert not S.lifts_due(L, jan + H + 49 * dt.timedelta(minutes=1), 50) and S.lift
 S.fetch, S.time.sleep = (lambda url, timeout=40: "gone" if "alta.com" in url else URLS[url]), lambda s: None
 assert S.main(["lifts", "--out", str(tmp / "cmd")]) == 0          # a warning, not a red run every hour
 assert [r["resort"] for r in rows(tmp / "cmd/lifts/log.csv") if r["status"] == "failed"] == ["Alta"] and rows(next((tmp / "cmd/lifts").glob("sens*")))
+
+# ---- cast: HRRRCast. The index lines are the real ones of Dec 23 2026 (12 and 24 h), trimmed; the fields are made up
+import app_maps as am                                               # noqa: E402
+import app_wind                                                     # noqa: E402
+
+assert {k: (v["lat"], v["lon"]) for k, v in S.CAST_POINTS.items() if k not in S.STATIONS} == {k: (v["lat"], v["lon"]) for k, v in app_wind.POINTS.items()}
+RUN = dt.datetime(2026, 12, 23, tzinfo=UTC)
+LAT, LON = (np.array([[p[k] for p in S.CAST_POINTS.values()]]) for k in ("lat", "lon"))
+
+
+def bucket(f, acc, member="avg", gone=(), **grid):
+    """Stands in for the bucket: byte n of the file is record n's value."""
+    asked = []
+
+    def get(url, span=None):
+        asked.append(url)
+        if any(g in url for g in gone):
+            return None
+        assert f"/20261223/00/hrrrcast.{member}.t00z.pgrb2.f{f:02d}" in url, url
+        if span is None:
+            recs = [("APCP:surface", f"{f - 1}-{f} hour acc fcst"), ("APCP:surface", acc), ("UGRD:10 m above ground", f"{f} hour fcst"),
+                    ("UGRD:80 m above ground", f"{f} hour fcst"), ("VGRD:80 m above ground", f"{f} hour fcst"), ("VGRD:0C isotherm", f"{f} hour fcst")]
+            return "".join(f"{i + 1}:{i * 100}:d=2026122300:{a}:{b}:\n" for i, (a, b) in enumerate(recs)).encode()
+        assert span[1] - span[0] == 99
+        return span[0] // 100
+
+    def grib(rec):
+        g = {"gridType": "lambert", "LoVInDegrees": 262.5, "Latin1InDegrees": 38.5, "uvRelativeToGrid": 1, "year": 2026, "month": 12, "day": 23,
+             "hour": 0, "endStep": f, **grid}
+        return np.full(LAT.shape, {1: 12.7, 3: 10.0, 4: 0.0}[rec]), LAT, LON, type("G", (), g)      # any other record is a KeyError
+    am.get, am.grib = get, grib
+    return asked
+
+
+real_get, real_grib = am.get, am.grib
+for f, acc in ((12, "0-12 hour acc fcst"), (24, "0-1 day acc fcst"), (48, "0-2 day acc fcst")):
+    bucket(f, acc)
+    lead = S.read_lead(RUN, f, "avg")
+    assert len(lead) == len(S.STATIONS) + 2 and {r["water_in"] for r in lead} == {"0.500"} and {r["mph"] for r in lead} == {"22.4"}
+# a wind along the grid's x axis at Jackson comes from 262 degrees, not 270: turned to true north
+assert next(r for r in lead if r["station"] == "JHS")["dir"] == "262" and lead[0]["run_utc"] == "2026-12-23T00:00Z"
+bucket(12, "0-12 hour acc fcst", gone=[".idx"])
+assert S.read_lead(RUN, 12, "avg") is None
+for wrong in ({"uvRelativeToGrid": 0}, {"LoVInDegrees": 265.0}, {"day": 22}, {"endStep": 11}):
+    bucket(12, "0-12 hour acc fcst", **wrong)
+    try:
+        S.read_lead(RUN, 12, "avg")
+        raise SystemExit(f"read a field it should refuse: {wrong}")
+    except ValueError:
+        pass
+bucket(12, "0-13 hour acc fcst")                                    # the run's total is not there: never the last hour's instead
+_, bad = S.read_cast(RUN, {(f, m) for f in S.CAST_LEADS for m in S.CAST_MEMBERS} - {(12, "avg")})
+assert bad == ["avg f12 ValueError: 0 records of APCP surface"], bad
+am.get, am.grib = real_get, real_grib
+
+assert S.cast_wanted([], RUN + 7 * H) == [RUN - 48 * H, RUN - 24 * H]           # oldest first; today's is not posted yet
+assert S.cast_wanted([], RUN + 13 * H) == [RUN - 24 * H, RUN]
+C, read_lead = tmp / "c", S.read_lead
+one = [{"run_utc": S.stamp(RUN), "station": "AMB", "mph": "9.0", "dir": "270", "water_in": "0.000"}]
+asked = []
+
+
+def served_lead(run, f, member):
+    asked.append((f, member))
+    return None if (f, member) in out_of else [dict(one[0], lead_h=str(f), member=member)]
+
+
+S.read_lead, out_of = served_lead, {(48, "avg"), (15, "m00")}
+everything = len(S.CAST_LEADS) * len(S.CAST_MEMBERS)
+runs = C / "cast" / "runs.csv"
+rows_, bad = S.read_cast(RUN, set())
+S.apply_cast(C, RUN, rows_, RUN + 8 * H)
+assert len(bad) == 2 and [(r["status"], r["rows"]) for r in rows(runs)] == [("partial", str(everything - 2))]
+assert S.cast_wanted(rows(runs), RUN + 9 * H)[-1] == RUN            # a run with a lead missing is asked for again
+before = runs.read_bytes()
+S.apply_cast(C, RUN, [], RUN + 9 * H)
+assert runs.read_bytes() == before                                  # an hourly retry with nothing new makes no commit
+asked, out_of = [], set()
+rows_, _ = S.read_cast(RUN, S.cast_held(C, RUN))
+assert sorted(asked) == [(15, "m00"), (48, "avg")]                  # and only for what is missing
+S.apply_cast(C, RUN, rows_ + [dict(one[0], lead_h="12", member="avg", mph="99.0")], RUN + 10 * H)
+assert [(r["status"], r["rows"]) for r in rows(runs)] == [("ok", str(everything))] and RUN not in S.cast_wanted(rows(runs), RUN + 11 * H)
+assert "99.0" not in {r["mph"] for r in rows(C / "cast/2026-12.csv")}            # a row held is never changed
+S.apply_cast(C, RUN + 24 * H, [], RUN + 40 * H)
+assert rows(runs)[-1]["status"] == "missing" and S.last_cast(rows(runs)) == RUN
+S.read_lead = read_lead
 
 # ---- publish: the branch starts from nothing, then two checkouts of it push over each other and both keep their rows
 def git(*a):
