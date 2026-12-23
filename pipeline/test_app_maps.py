@@ -1,0 +1,249 @@
+"""Tests for app_maps.py: python3 pipeline/test_app_maps.py   (needs numpy; no network)"""
+import base64
+import contextlib
+import datetime as dt
+import io
+import json
+import pathlib
+import sys
+import tempfile
+
+import numpy as np
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import app_maps as am  # noqa: E402
+
+
+def utc(d, h):
+    return dt.datetime(2026, 12, d, h, tzinfo=am.UTC)
+
+
+def raises(f, *a):
+    try:
+        f(*a)
+    except ValueError:
+        return True
+    return False
+
+
+def test_every_run_hour_gives_whole_days_with_no_gap_or_overlap():
+    for h in (0, 5, 6, 11, 12, 17, 18, 23):
+        run = utc(22, h)
+        days = am.snow_hours(run)
+        ends = [r + dt.timedelta(hours=f) for _, ps in days for r, f in ps]
+        assert all(b - a == dt.timedelta(hours=6) for a, b in zip(ends, ends[1:]))
+        assert all(ps[-1][0] + dt.timedelta(hours=ps[-1][1]) == dt.datetime.combine(d, dt.time(12), am.UTC) for d, ps in days)
+        assert all(r <= run and f >= 6 and (r == run or f == 6) for _, ps in days for r, f in ps)
+        assert days[0][0] == dt.date(2026, 12, 23 if h >= 12 else 22) and days[-1][1][-1][1] <= 264
+
+
+def test_asnow_record_is_the_plain_six_hour_one():
+    rec = ["1:0:d:ASNOW:surface:18-24 hour acc fcst:", "2:100:d:ASNOW:surface:18-24 hour acc fcst:ens std dev", "3:180:d:ASNOW:surface:0-24 hour acc fcst:", "4:300:d:TMP:x:y:"]
+    real = am.get
+    try:
+        am.get = lambda url: "\n".join(rec).encode()
+        assert am.asnow_span(utc(22, 12), 24) == (0, 99)
+        assert raises(am.asnow_span, utc(22, 12), 30)            # not there
+        assert am.posted(utc(22, 12), 24) and not am.posted(utc(22, 12), 30)
+        rec.insert(1, rec[0])
+        assert raises(am.asnow_span, utc(22, 12), 24)            # two of them
+        am.get = lambda url: None
+        assert am.asnow_span(utc(22, 12), 24) is None
+    finally:
+        am.get = real
+
+
+def test_grids_survive_packing():
+    a = np.array([[5400.4, 5399, 5700], [4900, 5000.2, 5001]])
+    d = np.frombuffer(base64.b64decode(am.pack_delta(a)), "<i2").reshape(a.shape)
+    assert (np.cumsum(d, axis=1) == np.round(a)).all()
+    assert raises(am.pack_delta, np.array([[1.0, np.nan]]))
+    b = np.frombuffer(base64.b64decode(am.pack8(np.array([[0, 1.1, 80, np.nan, -1]]), .2)), "u1")
+    assert list(b) == [0, 6, 254, 255, 0]
+
+
+def test_resampling_keeps_place_and_amount():
+    r = {"w": -112, "e": -111, "s": 40, "n": 41, "nx": 40}
+    la, lo = np.meshgrid(np.arange(39.8, 41.2, .023), np.arange(-112.2, -110.8, .028), indexing="ij")
+    ids, ws = am.weights(la, lo, r)
+    nx, ny, _ = am.shape(r)
+    f = lambda v: (v.ravel()[ids] * ws).sum(1).reshape(ny, nx)
+    assert np.allclose(f(np.full(la.shape, 3.0)), 3)
+    assert f(la)[0, 0] > f(la)[-1, 0] and abs(f(la)[0].mean() - 41) < .03       # north first
+    p = {"lat": 40.5, "lon": -111.5}
+    k = am.nearest(la, lo, p)
+    assert abs(la.ravel()[k] - 40.5) < .012 and abs(lo.ravel()[k] + 111.5) < .015
+    assert abs(f(lo)[:, 0].mean() + 112) < .03 and abs(f(lo)[:, -1].mean() + 111) < .03
+
+
+def test_storm_track_picture_holds_amount_and_kind():
+    n = 24
+    tp, sf = np.zeros((n, n)), np.zeros((n, n))
+    tp[:, 6:] = .25                                      # dry | snow | rain | ice, each six cells wide
+    sf[:, 6:12] = .25
+    kind = np.zeros((n, n))
+    kind[:, 6:12], kind[:, 12:18], kind[:, 18:] = 5, 1, 3
+    tp[0, 20], tp[1, 20], tp[2, 20], tp[3, 20] = 9, -.01, .01, 2
+    a = am.water_picture(tp, sf, [kind, kind]).astype(int)
+    inches = (a[..., 0] / 100) ** 2
+    assert abs(inches[12, 6:] - .25).max() < 1e-9 and inches[12, :6].max() == 0
+    assert abs(inches[0, 20] - 6.5) < .01 and inches[1, 20] == 0 and abs(inches[2, 20] - .01) < 1e-9 and abs(inches[3, 20] - 2) < .02
+    snow, ice = a[12, :, 1] > 127, a[12, :, 2] > 127
+    assert list(snow) == [False] * 3 + [True] * 9 + [False] * 12          # dry cells next to snow lean snow, so its edge isn't drawn as rain
+    assert list(ice) == [False] * 18 + [True] * 6
+    half = am.water_picture(tp, sf, [kind, np.where(kind == 3, 1, kind), np.where(kind == 3, 1, kind)])
+    assert (half[12, 20:, 2] < 128).all()                                 # icy one time in three: not shown as ice
+    kind[:], kind[12, 9], kind[4:20, 15] = 1, 3, 3                        # one icy cell, and a band one cell wide: both kept
+    thin = am.water_picture(tp, sf, [kind, kind])[..., 2] > 127
+    assert thin.sum() == 17 and thin[12, 9] and thin[4:20, 15].all()
+
+
+def test_every_storm_track_hour_has_the_hour_six_before():
+    h = am.TRACK_HOURS
+    assert h == sorted(set(h)) and h[0] == 6 and h[-1] == 360 and all(x - 6 in h for x in h if x > 9)
+
+
+def test_pressure_centers_are_found_once_and_not_at_the_edge():
+    box = {"w": -130, "e": -100, "s": 30, "n": 50, "step": 0.25}
+    la, lo = np.meshgrid(np.arange(50, 29.9, -.25), np.arange(-130, -99.9, .25), indexing="ij")
+    bump = lambda lat, lon, d: d * np.exp(-((la - lat) ** 2 + (lo - lon) ** 2) / 8)
+    p = am.smooth(1012 + bump(42, -120, -20) + bump(38, -108, 15) + bump(49.5, -110, -20) + bump(33, -118, -1), 4)
+    got = am.centers(p, box)
+    assert sorted((k, lon, lat) for k, lon, lat, _ in got) == [("H", -108, 38), ("L", -120, 42)]
+    assert abs(next(h for k, _, _, h in got if k == "L") - 992) <= 1
+    flat = np.full((9, 9), 1000.)
+    assert np.allclose(am.smooth(flat, 3), flat)
+
+
+def test_a_failed_part_leaves_its_last_files_and_fails_the_job():
+    out = pathlib.Path(tempfile.mkdtemp())
+    (out / "flow.json").write_text('{"run": "2026-12-22T00:00Z"}')
+    real = am.flow, am.flow_ai, am.track, am.total, am.snow
+    try:
+        done = []
+        am.flow, am.flow_ai, am.track, am.total, am.snow = (lambda *a: 1 / 0,) + tuple(lambda *a, n=n: done.append(n) for n in range(4))
+        with contextlib.redirect_stderr(io.StringIO()) as err:
+            assert am.main(["--out", str(out)]) == 1
+    finally:
+        am.flow, am.flow_ai, am.track, am.total, am.snow = real
+    assert done == [0, 1, 2, 3] and "flow map not updated" in err.getvalue() and am.old_run(out / "flow.json") == "2026-12-22T00:00Z"
+
+
+def test_a_replaced_run_is_kept_a_missing_one_read_again_and_an_old_one_dropped():
+    out = pathlib.Path(tempfile.mkdtemp())
+    run = lambda h: dt.datetime(2026, 12, 22, 12, tzinfo=am.UTC) - dt.timedelta(hours=h)
+    read = []
+
+    def track(d, now, force, r=None):
+        if am.old_run(d / "track.json") == am.iso(r or run(0)):
+            return
+        read.append(r)
+        if r == run(24):
+            raise RuntimeError("gone")
+        (d / "track.json").write_text(json.dumps({"run": am.iso(r or run(0))}))
+
+    def step(was):
+        with contextlib.redirect_stdout(io.StringIO()):
+            bad = am.earlier(out, run(0), "track", track, was)
+            am.list_runs(out)
+        return bad, json.loads((out / "runs.json").read_text())["track"]
+    (out / "track").mkdir()
+    for h in (0, 12, 24, 36):
+        (out / "track" / f"{run(h):%Y%m%d%H}-006.webp").write_bytes(b"x")
+    stale = am.folder(out, run(36))
+    stale.mkdir(parents=True)
+    (stale / "track.json").write_text(json.dumps({"run": am.iso(run(36))}))
+    (out / "track.json").write_text(json.dumps({"run": am.iso(run(0))}))
+    bad, got = step({"track.json": json.dumps({"run": am.iso(run(12))}).encode()})
+    assert read == [run(24)] and len(bad) == 1 and "gone" in bad[0]          # the replaced run was kept, not read
+    assert got == [am.iso(run(0)), am.iso(run(12))] and not stale.exists()
+    assert sorted(p.name[:10] for p in (out / "track").glob("*")) == ["2026122200", "2026122212"]
+    real, am.get = am.get, lambda *a: 1 / 0
+    old = am.track
+    try:
+        with contextlib.redirect_stdout(io.StringIO()):
+            assert am.earlier(out, run(0), "track", old, {}) == [f"track {am.iso(run(24))}: ZeroDivisionError: division by zero"]
+    finally:
+        am.get = real
+    assert (am.folder(out, run(12)) / "track.json").exists()                 # the network failing doesn't cost a run already here
+    (am.folder(out, run(12)) / "track.json").unlink()
+    assert step({"track.json": (out / "track.json").read_bytes()})[1] == got and read[1] == run(12)       # nothing new: read again
+
+
+def test_an_ai_run_is_offered_only_with_the_regular_one_beside_it():
+    out = pathlib.Path(tempfile.mkdtemp())
+    run = lambda h: am.iso(dt.datetime(2026, 12, 22, 12, tzinfo=am.UTC) - dt.timedelta(hours=h))
+
+    def put(h, *names):
+        d = am.folder(out, am.when(run(h))) if h else out
+        d.mkdir(parents=True, exist_ok=True)
+        for n in names:
+            (d / n).write_text(json.dumps({"run": run(h)}))
+    put(0, "flow.json", "flow-height.json")
+    put(12, "flow.json", "flow-height.json", "compare.json", "flow-ai-height.json")
+    (out / "compare.json").write_text(json.dumps({"run": run(12)}))             # the newest AI run failed: the last one stays in its place
+    (out / "flow-ai-height.json").write_text(json.dumps({"run": run(12)}))
+    with contextlib.redirect_stdout(io.StringIO()):
+        am.list_runs(out)
+        got = json.loads((out / "runs.json").read_text())
+        assert got["flow"] == [run(0), run(12)] and got["ai"] == [run(12)]
+        put(0, "compare.json")
+        am.list_runs(out)
+        assert json.loads((out / "runs.json").read_text())["ai"] == [run(0), run(12)]
+    assert {p.name for p in am.files(out, "flow")} == {"flow.json", "flow-height.json"}
+    assert {p.name for p in am.files(out, "ai")} == {"flow-ai-height.json", "compare.json"}
+
+
+def test_snow_ratios_follow_their_formulas():
+    z = np.array([100, 800, 1500, 3000, 4200, 5600, 7200.])[:, None, None] * np.ones((1, 1, 2))
+    t = 280 - .0065 * z                                                          # 280 K at sea level, 6.5 K colder a km
+    wind = z / 500
+    ground = np.array([[2500., 1000.]])
+    utah, kuchera = am.ratios(t, wind, z, ground)
+    for i, g in enumerate(ground[0]):
+        lo, hi = g + 400, g + 2400
+        want = 179.94046516 - .6324308 * (280 - .0065 * lo) + .00990011 * (280 - .0065 * hi) - .22083777 * lo / 500 - .03482679 * hi / 500
+        assert abs(utah[0, i] - want) < 1e-6 and 5 < want < 25
+    assert abs(kuchera[0, 0] - (12 + 271.16 - 263.75)) < 1e-6                    # colder than 271.16: 1 a degree
+    assert abs(kuchera[0, 1] - (12 - 2 * (273.5 - 271.16))) < 1e-6               # warmer: 2 a degree
+    nose = t.copy()
+    nose[3] = 275                                                                # warm air aloft counts, below 500 hPa only
+    assert abs(am.ratios(nose, wind, z, ground)[1][0, 0] - (12 - 2 * (275 - 271.16))) < 1e-6
+    nose = t.copy()
+    nose[6] = 290
+    assert abs(am.ratios(nose, wind, z, ground)[1][0, 0] - kuchera[0, 0]) < 1e-6
+    hot = am.ratios(t + 60, wind, z, ground)
+    assert (hot[0] == 2).all() and (hot[1] == 0).all()
+
+
+def test_snow_adds_up_step_by_step():
+    step = lambda water, utah, kuchera: np.array([water, utah, kuchera], "f8")[:, None]
+    a, b, c = step(0, 10, 20), step(.5, 20, 30), step(.4, 8, 8)
+    one = am.add_up(a, b, np.zeros((3, 1)))
+    assert np.allclose(one[:, 0], [7.5, 12.5, .5])
+    assert np.allclose(am.add_up(b, c, one), one)                                # a total that dips by rounding takes nothing back
+    g = np.arange(12.).reshape(3, 4)
+    assert am.between(g, 1.5, .5) == 3.5 and am.between(g, 3, 2) == 11 and am.between(np.stack([g, g + 1]), 0, 1).tolist() == [4, 5]
+    assert am.TOTAL_HOURS[0] == 0 and set(np.diff(am.TOTAL_HOURS)) == {6} and set(am.STAKE) == set(am.SITES)
+
+
+def test_two_ensembles_compared():
+    f = am.FLOW
+    lat = np.arange(f["n"], f["s"] - 1e-6, -1.)[:, None]
+    lon = np.arange(f["w"], f["e"] + 1e-6, 1.)[None]
+    dip = lambda at: 5600 - 150 * np.exp(-((lon - at) / 8) ** 2 - ((lat - 43) / 10) ** 2)
+    norm, one = np.full((lat.size, lon.size), 5600.), np.full((lat.size, lon.size), 20.)
+    same = am.compare(dip(-130), dip(-130), one, one, norm)
+    assert same["match"] == 100 and same["low"] == [130, 130] and not same["clear"]
+    east = am.compare(dip(-130), dip(-122), one, one, norm)
+    assert east["low"] == [130, 122] and east["west"][1] < east["west"][0] < 0 and east["clear"] and east["match"] < 90
+    # a few meters is not called a difference, however little the members spread; no trough, no longitude
+    near = am.compare(norm + lat / 9, norm + lat / 9 - 10 * np.exp(-((lon + 115) / 8) ** 2), one * 0, one * 0, norm)
+    assert not near["clear"] and near["low"] == [None, None]
+
+
+if __name__ == "__main__":
+    for name, f in list(globals().items()):
+        if name.startswith("test_"):
+            f()
+            print("ok", name)

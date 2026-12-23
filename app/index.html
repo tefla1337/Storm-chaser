@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Storm Chaser</title>
+<meta name="claude:search" content="An interactive ski forecast for Colorado, Alta and Jackson Hole. It opens on the day's call and the European ensemble's flow map, with a page for the long range and one for each state: snow ranges and odds, a snowfall map, models by morning, wind, and what fell. Like a personal weather dashboard or powder tracker.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header>
+  <div class="bar">
+    <a class="name" href="#today">Storm Chaser</a>
+    <nav id="nav" class="scroll" aria-label="Pages">
+      <a href="#today">Today</a><a href="#outlook">Long range</a><a href="#colorado">Colorado</a><a href="#utah">Utah</a><a href="#wyoming">Wyoming</a>
+    </nav>
+        <a id="asks" href="#questions" data-questions hidden></a>
+    <span id="asof"></span>
+  </div>
+</header>
+<p id="stale" role="status" hidden></p>
+<main id="main"><p class="loading" id="loading">Loading the forecast</p></main>
+<footer id="foot"></footer>
+<div id="tip" role="tooltip" hidden></div>
+<script src="bands.js"></script>
+<script src="maps.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

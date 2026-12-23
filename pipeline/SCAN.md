@@ -17,7 +17,7 @@ A checklist of links. It adds no rule; the linked section is the step.
 9. [Forecast rows](#write-step-4-forecast-log), [single-morning rows](#single-morning-number), [expert-log rows](#expert-log), [expert rows](#expert-rows); then [timing rows](#when-it-falls) (scaled from the logged total), the words [after the lifts close](#snow-after-the-lifts-close-in-the-brief) and the [trial entry](#after-reading).
 10. Lines made by code: `nws_rows.py` ([expert rows](#expert-rows)), [Jackson shadow](#jackson-headline-shadow), [band and odds](#band-and-odds-by-code), [picture](#picture-by-code).
 11. [Write step 3](#write-step-3-open-calls-and-the-decision-log): `live/` call, `TODO.md` verify line, **decision-log row**, "Did you ski" line, **[spot-check](#spot-check)**.
-12. [The brief](#write-step-1-the-brief), with its [writing rules](#rules-for-the-writing) and a [Days line](#days-line) per region; [radar line](#write-step-2-radar-line).
+12. [The brief](#write-step-1-the-brief), with its [writing rules](#rules-for-the-writing) and a [Days line](#days-line) per region; the [web app's overview](#the-web-apps-overview); [radar line](#write-step-2-radar-line).
 13. [Thursday season note](#write-step-5-thursdays-the-weekly-season-note); [system problem](#write-step-6-system-problems).
 14. [Inputs as issued](#inputs-as-issued), then **[`brief_check.py` last](#write-step-7-check-for-skipped-steps-then-commit)**, then commit; [final message](#write-step-8-final-message).
 
@@ -340,6 +340,11 @@ Every region, every day.
 - Name the best days and the ones to avoid, and why (sun, flat light, wind, cold). Flat light is our inference from sky % and snow: say "likely". It is a ski-day read, not a chase call.
 - Colorado's is for the resorts its section names that day; with none, Winter Park (Berthoud point) for I-70, plus any place that clearly differs.
 
+#### The web app's overview
+Rewrite `live/overview.md` in the brief's commit. The app shows it; it restates the brief and makes no call or snow number of its own. Keep the two headings exactly as they are, with today's date.
+- **`## Overall (YYYY-MM-DD)`:** three short, casual paragraphs, 180 words at most: what is happening now and the next few days; whether the West is heading into a good pattern, and the catch; how sure we are of each. Not a list of resorts.
+- **`## AI and regular European (YYYY-MM-DD, run <run>)`:** what the AI ensemble does differently, what each would mean for our places (say it is a guess), and how much weight it deserves, under 240 words. Say if yesterday's difference held. Source: `git fetch --depth 1 origin site`, then `git show FETCH_HEAD:data/compare.json` (its `run`; per day at 12 UTC: `match` of the two patterns, `west` heights vs normal in meters and `low` longitude of the trough as [regular, AI], `clear` when the gap is real, `wet` % of members with 0.2"+ of water in the 24 hours before at Alta, Jackson and Winter Park). No branch or a run over 36 h old: leave the section out.
+
 ### Write step 2: radar line
 **`live/radar.md`**: append one line, `YYYY-MM-DD | UT … | WY … | CO … | action`.
 
@@ -425,6 +430,7 @@ Timed for the 12z runs. **Practice mode until Sun Jan 3 2027: run every day, fla
 - The afternoon NWS discussions and any new expert post read get their expert-log rows (`scan` = afternoon; [Expert log](#expert-log)).
 - Append trial results for qualifying windows even if unchanged. Update today's `## Afternoon update` and any changed storm log.
 - If the look states a call not yet logged or changes one, the same commit gets its `call` row under Write step 3's decision-log rule, and a Tier 3 best day its single-morning rows (Write step 4): one for each resort the call newly names, and none for a number that didn't change.
+- If it changes a call, a range or the headline, rewrite the "Overall" section of `live/overview.md` to match and head it `## Overall (YYYY-MM-DD, afternoon)`.
 - If it changes a logged most likely or range, it appends that site and window's new `live/forecasts.csv` row (`writer` ending `/afternoon`).
 - Each Colorado day-trip resort in play for a day ahead inside 60 h gets its 24 h number and its snow [after the lifts close](#snow-after-the-lifts-close-in-the-brief), changed or not.
 - After appending any row, run Write's [Band and odds by code](#band-and-odds-by-code) step and paste that row's line (the last one for its site and window). Don't rerun `issue_record.py`. A window with an `nws` row from the morning gets no second one, on purpose.

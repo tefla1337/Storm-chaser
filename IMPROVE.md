@@ -10,6 +10,12 @@ process, advocate.
 
 ## Open
 
+- **[advocate] The web app should earn its place or shrink (Claude, Dec 22 2026).** *Evidence:* it was built so Aybars stops opening WeatherModels and OpenSnow
+  for details, and nothing measures that. It also puts five models side by side with our call, which can pull a decision toward the wettest one: on its first
+  day the American members had 19" for Alta's Dec 23 report, and the NBM 5". *Proposal:* at the Jan 10 review, ask which sections he used and what he still opened
+  elsewhere; cut what went unused, and add only what sent him away. Once the scorecard has a first reading, show each model's record at that resort beside its number. *Dec 22:* first answer: he still opened WeatherBELL's European run for the storm track; now in the app. *Dec 22, second look:* the paragraphs he asked for (`live/overview.md`) add a daily writing step to a scan that already skips some; if they are missing or just repeat the brief by Jan 10, drop them. *Dec 22, later:*
+  he wants the app to replace the brief, written up once each evening. That puts his one touch point on a run that needs his PC on and has already left a day empty (the Dec 20 item below). Before any switch: the page
+  says plainly when its words are old, and a missed evening run raises an alert.
 - [accuracy] **The ensembles warn of big days NBM misses, and the brief never says when they do.** *Evidence:* six winters (`research/backtest.md`, "Do the ensembles warn of big days?"): with ECMWF and GEFS a quarter or more above NBM (both corrected), big misses at Alta came 31% of the time against 13%, 1 to 2 days out; Jackson and Colorado 8% against 7%.
   A quarter above NBM on a Utah chart is not the same thing: it was met on 6 of 13 windows this December, against 18% in the test. *Since:* rechecked on NBM's snow at Alta, where the last two winters alone don't show it; logged daily and not shown (Aybars, PR 157). *Proposal:* score it by Apr 30 2027 or at 20 warned rows (`TODO.md`), and only then ask whether it belongs in a brief. (Claude, Dec 22)
 - [accuracy] **The new week-out ranges are tested on water, not on our own snow calls.** *Evidence:* `playbook/model-trust.md`, "Ranges widen with distance": past gauges, 3-morning totals only; snow adds the ratio's doubt, and our most likely may be better or worse than the

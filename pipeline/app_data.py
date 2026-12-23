@@ -1,0 +1,505 @@
+#!/usr/bin/env python3
+"""The web app's forecast data: one JSON file made from what the repo already holds. It makes no forecast of its own.
+
+Usage: python3 pipeline/app_data.py --out DIR [--now 2026-12-22T15:00Z]
+Run by .github/workflows/app.yml, standard library only. Reads this checkout's live/ and, through `git show`, the newest files
+on origin/flow, runs-<season> and research-data (fetch those first). Writes DIR/app.json; run app_maps.py into the same DIR first.
+
+Where each number comes from, so the page can never disagree with the brief:
+- Our forecast: live/forecasts.csv through brief_visual.calls(); band and odds by band_score.py. The newest issue day's
+  calls with a report morning still to come (Mountain Time), the afternoon update included.
+- GO / WATCH: live/decisions.csv, each day's newest call for its region, until the last ski day is over.
+- Words: the newest live/briefs/<day>.md, split at its own headings. Nothing is rewritten.
+- Forecasters: live/experts.csv, our short summary and the link of each forecaster's newest post, 48 h back.
+- Models by report morning, all 5 am to 5 am MST: NBM (app_maps.py's "sites", the same numbers as the snowfall map's labels), the
+  NWS grid (nws_rows.pick) and the Utah Snow Ensemble's two family means (runs-<season> utah/<site>-fam, only steps that pass
+  utah_fam_read.plausible(), as the scorer reads them; where the two lines overlap only the visible one is read: `about`, `one`). A morning with a missing end is left out. NBM's low, high and gust: flow runs/nbm, 6 am to 6 am MT.
+- Next 60 h by the hour: the RRFS ensemble's mean snow, from the Utah chart as saved (rrfs/<day>.csv, part B, `verified` only).
+- Wind, temperature: the NWS grid's 6 h steps. 700 hPa flow: IFS ensemble (flow runs/), hidden where it is under the model's ground.
+- Days with snow in the models: share of members with 1 mm+ of water per day (flow runs/), five ensembles, raw grid: timing, not amounts.
+- What fell: live/reported.csv, the newest row per morning at each site's scored stake; base and open terrain from the resort headline.
+- How unusual: the published marks on research-data rarity/resort_windows.json.
+A model source that is missing or unreadable leaves its part out and is named in `problems`, which the page shows. If one of
+our own files can't be read (OURS), the exit code is 1 and nothing is written: the last good page stays up rather than one without our call.
+"""
+import argparse
+import csv
+import datetime as dt
+import json
+import pathlib
+import re
+import subprocess
+import sys
+from zoneinfo import ZoneInfo
+
+HERE = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import band_score as bs  # noqa: E402
+import brief_visual as bv  # noqa: E402
+import nws_rows as nr  # noqa: E402
+from archive_storms import season_branch  # noqa: E402
+from utah_fam_read import plausible  # noqa: E402
+
+MT, UTC = ZoneInfo("America/Denver"), dt.timezone.utc
+ROOT = HERE.parent
+FLOW_CFG = json.loads((HERE / "flow.json").read_text(encoding="utf-8"))
+SITES = {s["code"]: s for s in FLOW_CFG["sites"]}
+REPORTS = json.loads((HERE / "obs.json").read_text(encoding="utf-8"))["reports"]
+REGIONS = {
+    "colorado": {"name": "Colorado", "heading": "Colorado", "log": "Colorado", "sites": ["CABTP", "SCEC2", "CO070", "SMASS", "STORM"]},
+    "utah": {"name": "Utah", "heading": "Utah", "log": "Utah", "sites": ["CLN"]},
+    "wyoming": {"name": "Wyoming", "heading": "Jackson", "log": "Jackson", "sites": ["JHRV", "GTFM"]}}
+EXPERT_REGION = {"colorado": "colorado", "utah": "utah", "jackson": "wyoming"}
+RARITY = {"CLN": "Alta", "JHRV": "Jackson Hole", "GTFM": "Grand Targhee", "STORM": "Steamboat", "CABTP": "Winter Park",
+          "SCEC2": "Arapahoe Basin", "CO070": "Copper Mountain", "SMASS": "Aspen Snowmass"}
+HEADLINE = {"CLN": "alta", "JHRV": "jacksonhole", "GTFM": "grandtarghee", "STORM": "steamboat", "CABTP": "winterpark",
+            "SCEC2": "arapahoebasin", "CO070": "copper", "SMASS": "snowmass"}
+FULL = {"CLN": "Alta / Snowbird", "JHRV": "Jackson Hole", "GTFM": "Grand Targhee", "STORM": "Steamboat", "CABTP": "Winter Park",
+        "SCEC2": "Arapahoe Basin", "CO070": "Copper", "SMASS": "Snowmass"}
+ENSEMBLES = [("ecmwf_ifs025_ensemble", "European"), ("ecmwf_aifs025_ensemble", "European AI"), ("ncep_gefs05", "American"),
+             ("ncep_aigefs025", "American AI"), ("google_weathernext2_ensemble", "Google AI")]
+OURS = ("brief", "calls", "decisions", "fell")
+
+
+class Git:
+    """Newest files of a data branch, from origin."""
+
+    def ls(self, branch, folder):
+        r = subprocess.run(["git", "-C", str(ROOT), "ls-tree", "--name-only", f"origin/{branch}", folder.rstrip("/") + "/"],
+                           capture_output=True, text=True, check=True)
+        return sorted(r.stdout.split())
+
+    def read(self, branch, path):
+        return subprocess.run(["git", "-C", str(ROOT), "show", f"origin/{branch}:{path}"], capture_output=True, check=True).stdout.decode("utf-8")
+
+    def newest(self, branch, folder, n=1, pat=r"\d+\.json$"):
+        return [p for p in self.ls(branch, folder) if re.search(pat, p)][-n:]
+
+
+def rows(path):
+    with path.open(encoding="utf-8") as fh:
+        return list(csv.DictReader(x for x in fh if x.strip() and not x.startswith("#")))
+
+
+def when(s):
+    return dt.datetime.fromisoformat(s.replace("Z", "+00:00")) if s else None
+
+
+def iso(t):
+    return t.astimezone(UTC).strftime("%Y-%m-%dT%H:%MZ")
+
+
+def r1(x):
+    return None if x is None else round(x, 1)
+
+
+# ------------------------------------------------------------------ the brief
+def sections(md):
+    """{heading or '': text} for a brief's morning part; the afternoon part's text under 'Afternoon update'."""
+    out, name = {"": []}, ""
+    for line in md.splitlines():
+        m = re.match(r"## (.+)", line)
+        if m:
+            name = "Afternoon update" if m[1].startswith("Afternoon update") else m[1].strip()
+            out.setdefault(name, [])
+        elif line.strip() == "---" and name != "Afternoon update":
+            name = "foot"
+            out.setdefault(name, [])
+        else:
+            out[name].append(line)
+    return {k: "\n".join(v).strip() for k, v in out.items()}
+
+
+def lead(text):
+    """The opening paragraph: the one that starts in bold."""
+    m = re.search(r"^\*\*.+?(?=\n\s*\n|\n[-#|]|\Z)", text, re.S | re.M)
+    return re.sub(r"\s+", " ", m[0]) if m else ""
+
+
+def region_part(text, heading):
+    """An afternoon update's top-level bullet for one region, its sub-bullets moved up a level."""
+    got, on = [], False
+    for line in text.splitlines():
+        if re.match(r"- ", line):
+            on = bool(re.match(rf"- \*\*{heading}\b", line))
+            if on:
+                got.append(line[2:])
+            continue
+        if on and line.startswith("  "):
+            got.append(line[2:])
+        elif line.strip():
+            on = False
+    return "\n".join(got).strip()
+
+
+def brief(main):
+    path = max(main.glob("live/briefs/????-??-??.md"), default=None)
+    if not path:
+        raise ValueError("no brief")
+    s = sections(path.read_text(encoding="utf-8"))
+    pm = s.get("Afternoon update", "")
+    pick = lambda h: next((v for k, v in s.items() if k.startswith(h)), "")
+    rec = path.with_name(path.stem + ".inputs.json")
+    issued = json.loads(rec.read_text(encoding="utf-8")).get("issued_utc") if rec.exists() else None
+    return {"day": path.stem, "issued": issued, "url": f"https://github.com/tefla1337/Storm-chaser/blob/main/live/briefs/{path.name}",
+            "lead": lead(s[""]), "pmLead": lead(pm), "picture": pick("The big picture"), "radar": pick("On the radar"), "rows": radar(pick("On the radar")),
+            "fell": pick("What fell"), "regions": {k: {"am": pick(r["heading"]), "pm": region_part(pm, r["heading"])} for k, r in REGIONS.items()}}
+
+
+def overview(main, today, day):
+    """live/overview.md: {"overall", "pm" (rewritten in the afternoon), "ai", "aiDay", "aiRun"}. The overall text only on the day of the brief it restates, the notes on the
+    two European ensembles for two days (the page dates them). None where there is nothing current."""
+    p = main / "live" / "overview.md"
+    out = {"overall": None, "ai": None}
+    for h, text in sections(p.read_text(encoding="utf-8")).items() if p.exists() else ():
+        m = re.fullmatch(r"(Overall|AI and regular European) \((\d{4}-\d\d-\d\d)(?:, run (\S+)|(, afternoon))?\)", h)
+        if h and not m:
+            raise ValueError(f"heading not understood: {h}")
+        if m and m[1] == "Overall" and m[2] == day:
+            out |= {"overall": text, "pm": bool(m[4])}
+        elif m and m[1] != "Overall" and 0 <= (today - dt.date.fromisoformat(m[2])).days <= 2:
+            out |= {"ai": text, "aiDay": m[2], "aiRun": m[3]}
+    return out
+
+
+def radar(text):
+    """The brief's "On the radar" bullets, `**when · where (Tier n): status** the rest`, taken apart so the page can set them as rows.
+    None if any bullet is written another way: the page then shows the section as it stands."""
+    out = []
+    first, *bullets = re.split(r"^- ", text, flags=re.M)
+    if first.strip():
+        return None
+    for b in bullets:
+        if re.search(r"\n\s*\n\s*\S", b):           # a paragraph after the list
+            return None
+        m = re.match(r"\*\*(.+?) · (.+?)\*\*(.*)", re.sub(r"\s+", " ", b).strip())
+        if not m:
+            return None
+        where, _, status = m[2].partition(":")
+        t = re.fullmatch(r"(.+?)(?:, (Tier \d.*)| \((Tier \d[^)]*)\))", where)
+        call = re.match(r"(?:still )?(GO|WATCH|SKIP)\b[ ,.]*(.*)", status.strip())
+        rest, _, ask = re.sub(r"\*\*((?:Question|Still open)[^*]*?):?\*\*:?", "\0", m[3], count=1).partition("\0")
+        out.append({"when": m[1], "where": t[1] if t else where, "tier": (t[2] or t[3]) if t else "", "call": call[1] if call else "",
+                    "status": (call[2] if call else status.strip()).rstrip("."), "text": rest.strip(" ,"), "ask": ask.strip()})
+    return out or None
+
+
+def our_calls(main, today):
+    """{site: [card, ...]} of the newest issue day, windows not yet fully reported. A brief logs no new row for a storm already
+    falling, so an earlier day's call also stays until its last report, if its first report is in and no newer call covers those mornings."""
+    log = bs.read_forecasts(main)
+    looks = sorted({r["issued"].strip() for r in bs.system_ranged(log)}, reverse=True)
+    issued = looks[0] if looks else None
+    out = {}
+    for look, c in [(d, c) for d in looks[:7] for c in bv.calls(log, d, afternoon=True)]:
+        if c["last"] < today or any(k["first"] <= c["last"].isoformat() and c["first"].isoformat() <= k["last"] for k in out.get(c["site"], [])):
+            continue
+        if look != issued and c["first"] > today:
+            continue
+        b = bs.band(c["lo"], c["ml"], c["hi"]) if c["ok"] else None
+        head, dates = bv.window_text(c["first"], c["last"])
+        ch = bv.change(c, dt.date.fromisoformat(look))
+        al = c["alone"]
+        out.setdefault(c["site"], []).append({
+            "issued": look, "first": c["first"].isoformat(), "last": c["last"].isoformat(), "head": head, "dates": dates,
+            "lo": c["lo"], "ml": c["ml"], "hi": c["hi"], "band": b, "odds": bv.odds(c),
+            "change": ch and {"by": ch[0], "since": ch[1]}, "trend": [{"day": d, "pm": pm, "ml": v} for d, pm, v in c["trend"]],
+            "alone": al and {"day": al["day"].isoformat(), "lo": al["lo"], "ml": al["ml"], "hi": al["hi"]}})
+    for v in out.values():
+        v.sort(key=lambda k: k["first"])
+    timing = bv.days(bv.read_timing(main), issued, afternoon=True) if issued else []
+    return issued, out, [{"site": d["site"], "day": d["day"].isoformat(), "inches": d["inches"]} for d in timing]
+
+
+def decisions(main, today):
+    """Each region's calls still ahead. The log's own rule (score_forecasts.py, "Decision log"): a row holds its days until a newer
+    row for the region covers them, whatever the tier. So every day belongs to its newest row, and a row shows once per unbroken
+    run of days it still holds."""
+    held = {}
+    for r in rows(main / "live" / "decisions.csv"):
+        key = next((k for k, v in REGIONS.items() if v["log"] == r["region"]), None)
+        if r["kind"] == "call" and key and r["ski_from"]:
+            a, b = (dt.date.fromisoformat(r[c] or r["ski_from"]) for c in ("ski_from", "ski_to"))
+            for n in range((b - a).days + 1):
+                held.setdefault(key, {})[a + dt.timedelta(days=n)] = r
+    out = {}
+    for key, days in held.items():
+        runs = []
+        for d in sorted(days):
+            if runs and runs[-1][0] is days[d] and runs[-1][2] == d - dt.timedelta(days=1):
+                runs[-1][2] = d
+            else:
+                runs.append([days[d], d, d])
+        got = [{"call": r["call"], "site": r["site"], "alt": r["alt_sites"].split(), "from": a.isoformat(), "to": b.isoformat(),
+                "best": r["best_day"] if a.isoformat() <= r["best_day"] <= b.isoformat() else "", "conf": r["conf"], "tier": r["tier"],
+                "issued": r["issued"], "time": r["time"]} for r, a, b in runs if b >= today]
+        if got:
+            out[key] = got
+    return out
+
+
+def experts(main, now):
+    got = {k: {} for k in [*REGIONS, "big"]}
+    for r in rows(main / "live" / "experts.csv"):
+        read = when(r["read_utc"])
+        key = EXPERT_REGION.get(r["region"], "big")
+        if not read or now - read > dt.timedelta(hours=48) or read > now or not r["summary"]:
+            continue
+        t = when(r["issued_utc"]) or read
+        old = got[key].get(r["author"])
+        item = {"who": r["author"], "posted": iso(t), "exact": bool(r["issued_utc"]), "url": r["url"], "says": [r["summary"]]}
+        if old and old["url"] == item["url"]:
+            if r["summary"] not in old["says"]:
+                old["says"].append(r["summary"])
+        elif not old or old["posted"] <= item["posted"]:
+            got[key][r["author"]] = item
+    return {k: sorted(v.values(), key=lambda x: x["posted"], reverse=True) for k, v in got.items()}
+
+
+# ------------------------------------------------------------------ models
+def fam_cum(j, text):
+    """{family: {day: [inches since the run began, lines overlap?]}} at 12Z, plausible steps only (or pinned to within an inch by the steps around). text: the same run's
+    pooled Min-Max tables where the site has them (Alta), else None."""
+    out = {}
+    for fam in ("gefs", "ecmwf"):
+        ok = plausible(j, text, fam)
+        good = [(-1, 0.0)] + [(i, ok[x][0]) for i, x in enumerate(j["times"]) if ok[x][0] is not None]      # nothing has fallen when the run begins
+        out[fam] = {}
+        for i, (x, flag) in enumerate(zip(j["times"], j["flags"][fam])):
+            if when(x).hour != 12:
+                continue
+            v, about = ok[x][0], flag == "overlap"
+            if v is None:
+                # A running total never falls, so a refused step lies between its accepted neighbours: the middle, where that is good to an inch
+                lo, hi = [q for k, q in good if k < i][-1:], [q for k, q in good if k > i][:1]
+                if lo and hi and abs(hi[0] - lo[0]) <= 2:
+                    v, about = round((lo[0] + hi[0]) / 2, 2), True
+            if v is not None:
+                out[fam][x[:10]] = [v, about]
+    return out
+
+
+def fam_mornings(cum):
+    """Report morning -> {gefs, ecmwf, about, one}: the 24 h inches (12Z to 12Z) per family; a missing end leaves it out.
+    about: a line was overlapped at an end, so that number is good to about a line's width. one: at both ends, so only one line was read."""
+    out = {}
+    for fam, v in cum.items():
+        for day, (x, over) in v.items():
+            was = v.get((dt.date.fromisoformat(day) - dt.timedelta(1)).isoformat())
+            if was:
+                d = out.setdefault(day, {})
+                d[fam] = r1(max(0, x - was[0]))
+                if over or was[1]:
+                    d["about"] = True
+                if fam == "ecmwf" and "gefs" in d and over and was[1]:
+                    d["one"] = True
+    return out
+
+
+def models(git, runs, now, problems, maps):
+    out, head = {c: {"mornings": {}} for c in SITES}, {}
+    today = now.astimezone(MT).date()
+
+    def part(name, f):
+        try:
+            f()
+        except Exception as e:  # noqa: BLE001  one missing source must not take the page down
+            problems.append({"what": name, "why": f"{type(e).__name__}: {e}"[:200]})
+
+    def put(code, day, **kv):
+        out[code]["mornings"].setdefault(day, {}).update(kv)
+
+    def fresh(run, hours):
+        if now - run > dt.timedelta(hours=hours):
+            raise ValueError(f"newest run is {iso(run)}")
+        return iso(run)
+
+    def nbm():
+        for k in REGIONS:
+            j = json.loads((maps / f"snow-{k}.json").read_text())
+            head["nbm"] = {"run": fresh(when(j["run"]), 36)}
+            for c, v in j["sites"].items():
+                for f, x in zip(j["frames"], v):
+                    if f["morning"] > today.isoformat():
+                        put(c, f["morning"], nbm=x)
+
+    def nbm_temps():
+        j = json.loads(git.read("flow", git.newest("flow", "runs/nbm")[-1]))
+        head["nbm_temps"] = fresh(when(j["run"]), 36)
+        for c, s in j["sites"].items():
+            for d in s["days"]:
+                if d["morning"] > today.isoformat():
+                    put(c, d["morning"], lo=d["t_lo_f"], hi=d["t_hi_f"], gust=d["gust_max_mph"])
+
+    def nws():
+        paths = git.newest("flow", "runs/nws", 12)
+        snaps = [(pathlib.PurePosixPath(p).stem, json.loads(git.read("flow", p))) for p in paths]
+        head["nws"] = {}
+        for c in SITES:
+            g = next((d["sites"][c] for _, d in reversed(snaps) if (d.get("sites") or {}).get(c)), None)
+            if not g:
+                continue
+            head["nws"][c] = {"office": g["wfo"], "issued": iso(when(g["update"])), "ft": g.get("elev_ft")}
+            out[c]["steps"] = [{"t": r["t"], "lo": r["t_lo_f"], "hi": r["t_hi_f"], "wind": r["wind_mph"], "dir": r["wind_dir"], "gust": r["gust_mph"],
+                                "snow": r["snow_in"], "sky": r["sky"], "wx": r["wx"], "pop": r["pop"]} for r in g["rows"]]
+            for k in range(1, 8):
+                d = today + dt.timedelta(k)
+                try:
+                    _, _, xs = nr.pick(snaps, c, d, d, now)
+                except ValueError:
+                    continue
+                put(c, d.isoformat(), nws=r1(sum(xs)))
+
+    def utah():
+        head["utah"] = {}
+        for c in SITES:
+            name = "alta" if c == "CLN" else c.lower()
+            got = git.newest(runs, f"utah/{name}-fam", 4)
+            for p in reversed(got):
+                j = json.loads(git.read(runs, p))
+                if j["status"] != "read":
+                    continue
+                run = dt.datetime.strptime(j["run"], "%Y%m%d%H").replace(tzinfo=UTC)
+                if now - run > dt.timedelta(hours=48):
+                    break
+                try:
+                    text = json.loads(git.read(runs, f"utah/alta/{j['run']}.json")) if c == "CLN" else None
+                except subprocess.CalledProcessError:
+                    break                   # no table to check this reading against
+                head["utah"][c] = iso(run)
+                out[c]["cum"] = fam_cum(j, text)
+                for day, v in fam_mornings(out[c]["cum"]).items():
+                    if day > today.isoformat():
+                        put(c, day, **v)
+                break
+
+    def rrfs():
+        head["rrfs"] = {}
+        best = {}
+        for p in git.newest(runs, "rrfs", 2, r"/\d{8}\.csv$"):
+            for r in csv.DictReader(git.read(runs, p).splitlines()):
+                if r["part"] == "B" and r["member"] == "mean" and r["var"] == "snow_utah" and r["status"] == "verified" and r["value_in"]:
+                    best.setdefault((r["site"], r["run_utc"]), {})[int(r["lead_h"])] = float(r["value_in"])
+        for c in SITES:
+            run = max((k[1] for k, v in best.items() if k[0] == c and len(v) >= 55), default=None)
+            if not run:
+                continue
+            t0, v = dt.datetime.strptime(run, "%Y%m%d%H").replace(tzinfo=UTC), best[c, run]
+            if now - t0 > dt.timedelta(hours=36):
+                continue
+            head["rrfs"][c] = iso(t0)
+            hs = [h for h in range(1, 61) if h in v and (h - 1 in v or h == 1)]
+            out[c]["hourly"] = [{"t": iso(t0 + dt.timedelta(hours=h)), "in": round(max(0, v[h] - v.get(h - 1, 0)), 4)} for h in hs]
+
+    def ensembles():
+        head["ens"] = {}
+        for mid, label in ENSEMBLES:
+            j = json.loads(git.read("flow", git.newest("flow", f"runs/{mid}")[-1]))
+            run = dt.datetime.strptime(j["run"], "%Y%m%d%H").replace(tzinfo=UTC)
+            head["ens"][label] = fresh(run, 48)
+            for c, s in j["sites"].items():
+                days = {d: round(100 * v["p_wet"]) for d, v in s["days"].items() if d >= today.isoformat() and v["hours"] >= 23 and v["p_wet"] is not None}
+                out[c].setdefault("wet", {})[label] = days
+                if mid == "ecmwf_ifs025_ensemble":
+                    ground = SITES[c]["grid_m"][mid]
+                    out[c]["flow"] = [{"t": x["valid"], "dir": x["dir"], "agree": x["agree"], "kt": x["wind"], "c": x["temp"]}
+                                      for x in s["steps"] if when(x["valid"]) >= now - dt.timedelta(hours=6) and x["dir"] is not None and (x.get("z700") or 0) >= ground]
+
+    for name, f in (("NBM by resort", nbm), ("NBM temperature and gusts", nbm_temps), ("NWS grid", nws), ("Utah Snow Ensemble", utah), ("Short-range ensemble", rrfs), ("Ensembles", ensembles)):
+        part(name, f)
+    for c in out:
+        out[c]["mornings"] = [{"d": d, **v} for d, v in sorted(out[c]["mornings"].items())]
+    return out, head
+
+
+# ------------------------------------------------------------------ what fell
+def fell(main, today):
+    last, out, also = {}, {}, {"CLN": ("Snowbird", "snowbird")}       # the forecast made at Alta is for both; each reports its own snow
+    for r in rows(main / "live" / "reported.csv"):
+        last[r["resort"], r["morning"]] = r
+    num = lambda x: float(x) if x not in (None, "") else None
+    for c in SITES:
+        stake = next(x for x in REPORTS[c] if x["primary"])
+        days = [(today - dt.timedelta(k)).isoformat() for k in range(9, -1, -1)]
+        got = [{"d": d, "in": num(last[stake["slug"], d]["snow_24h"])} for d in days if (stake["slug"], d) in last]
+        # base at the stake itself where the report gives one, else the resort's headline; terrain open is on the headline row
+        base, pct = (next((last[k, d] for k in slugs for d in reversed(days) if (k, d) in last and last[k, d][col]), None)
+                     for slugs, col in (((stake["slug"], HEADLINE[c]), "base"), ((HEADLINE[c], stake["slug"]), "pct_open")))
+        out[c] = {"stake": stake["stake"], "ft": stake["stake_ft"], "about": "not stated by the resort" in stake["stake_src"], "days": got,
+                  "also": also.get(c) and {"name": also[c][0], "days": [{"d": d, "in": num(last[also[c][1], d]["snow_24h"])} for d in days if (also[c][1], d) in last]},
+                  "base": base and num(base["base"]), "open": pct and base and pct["morning"] == base["morning"] and num(pct["pct_open"]) or None, "asOf": base and base["morning"]}
+    return out
+
+
+def rarity(git):
+    j = json.loads(git.read("research-data", "rarity/resort_windows.json"))
+    return {c: {w: v["all"]["cuts"] for w, v in j["resorts"][n].items() if (v.get("all") or {}).get("cuts")} for c, n in RARITY.items() if n in j["resorts"]}
+
+
+def build(main, git, now, maps):
+    today, problems = now.astimezone(MT).date(), []
+    runs = season_branch(today).replace("storms-", "runs-", 1)
+    data = {"made": iso(now), "today": today.isoformat(), "regions": {k: {"name": v["name"], "sites": v["sites"]} for k, v in REGIONS.items()}}
+
+    def part(key, f, empty):
+        try:
+            data[key] = f()
+        except Exception as e:  # noqa: BLE001
+            data[key] = empty
+            problems.append({"what": key, "why": f"{type(e).__name__}: {e}"[:200]})
+    part("brief", lambda: brief(main), None)
+    part("overview", lambda: overview(main, today, (data["brief"] or {}).get("day")), {"overall": None, "ai": None})
+    part("calls", lambda: our_calls(main, today), (None, {}, []))
+    part("decisions", lambda: decisions(main, today), {})
+    part("experts", lambda: experts(main, now), {})
+    part("fell", lambda: fell(main, today), {})
+    part("rarity", lambda: rarity(git), {})
+    data["snow"] = {}
+    for k in REGIONS:                       # the snow grids app_maps.py left in the same folder: their days and run
+        try:
+            j = json.loads((maps / f"snow-{k}.json").read_text())
+            data["snow"][k] = {"run": j["run"], "mornings": [f["morning"] for f in j["frames"] if f["morning"] > today.isoformat()]}
+        except (OSError, ValueError, KeyError) as e:
+            problems.append({"what": f"snow map, {REGIONS[k]['name']}", "why": str(e)[:200]})
+    for name in ("flow", "track", "total", "compare"):
+        what = {"flow": "flow map", "track": "storm track map", "total": "total snow map", "compare": "European AI ensemble"}[name]
+        try:
+            run = when(json.loads((maps / f"{name}.json").read_text())["run"])
+            if name == "track":
+                data["track"] = iso(run)
+            if now - run > dt.timedelta(hours=36):
+                problems.append({"what": f"a {what} from the last 36 hours", "why": f"newest run is {iso(run)}"})
+        except (OSError, ValueError, KeyError) as e:
+            problems.append({"what": what, "why": str(e)[:200]})
+    m, data["runs"] = models(git, runs, now, problems, maps)
+    issued, calls, data["timing"] = data.pop("calls")
+    data["issued"] = issued
+    data["sites"] = {c: {"name": bv.NAMES[c], "full": FULL[c], "lat": (SITES[c].get("fcst_point") or SITES[c])["lat"],
+                         "lon": (SITES[c].get("fcst_point") or SITES[c])["lon"], "calls": calls.get(c, []), "fell": data["fell"].get(c),
+                         "rarity": data["rarity"].get(c, {}), "proxy": SITES[c]["name"] if "fcst_point" in SITES[c] else None, **m[c]} for c in SITES}
+    del data["fell"], data["rarity"]
+    data["problems"] = problems
+    return data
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--main", default=str(ROOT))
+    ap.add_argument("--now", help="UTC, for a rerun of a past hour")
+    a = ap.parse_args(argv)
+    now = when(a.now) if a.now else dt.datetime.now(UTC)
+    data = build(pathlib.Path(a.main), Git(), now, pathlib.Path(a.out))
+    for p in data["problems"]:
+        print(f"::{'error' if p['what'] in OURS else 'warning'}::{p['what']}: {p['why']}", file=sys.stderr)
+    if any(p["what"] in OURS for p in data["problems"]):
+        return 1
+    out = pathlib.Path(a.out)
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "app.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    print("app.json", (out / "app.json").stat().st_size, "bytes; brief", data["brief"]["day"], "; problems", len(data["problems"]))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

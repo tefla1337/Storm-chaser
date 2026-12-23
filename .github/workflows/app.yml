@@ -1,0 +1,123 @@
+name: Forecast web app
+
+# Builds the interactive forecast (app/ plus the data app_maps.py and app_data.py make) into the `site` branch, and puts it
+# online when GitHub Pages is on with "GitHub Actions" as its source. That setting is the only switch: with it off, the
+# branch is still kept current and the deploy job is skipped.
+# Triggers: after every flow table (dispatched hourly by cron-job.org), so the models are at most about an hour behind;
+# a push that changes live/ (a brief, the evening look) or the app, so our own call shows within minutes; and dispatch.
+# On a pull request it builds everything from live data and publishes nothing.
+# A model source that fails leaves its last good maps up, or is named at the foot of the page. If our own files can't be
+# read, nothing is published. After 8 h without an update the page says so at the top.
+on:
+  workflow_run:
+    workflows: ["700 hPa flow table (lane B)"]
+    types: [completed]
+  push:
+    branches: [main]
+    paths: ["live/**", "app/**", "pipeline/app_*.py", ".github/workflows/app.yml"]
+  pull_request:
+    paths: ["app/**", "pipeline/app_*.py", ".github/workflows/app.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: read
+
+concurrency:
+  group: app-${{ github.event_name == 'pull_request' && github.ref || 'site' }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    outputs:
+      pages: ${{ steps.pages.outputs.on }}
+    steps:
+      - name: Check out main (the pages, the scripts and live/)
+        uses: actions/checkout@v5
+        with:
+          path: main
+
+      - name: Check out the site branch (or start it)
+        id: site
+        run: bash main/pipeline/checkout_branch.sh "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" site site
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install -q numpy pygrib pillow
+
+      # File lists only; `git show` then fetches the few files it reads.
+      - name: Fetch the data branches
+        run: |
+          cd main
+          season=$(python3 -c "import sys, datetime as d; sys.path.insert(0, 'pipeline'); from archive_storms import season_branch; print(season_branch(d.date.today()).replace('storms-', 'runs-', 1))")
+          for b in flow research-data "$season"; do
+            git fetch -q --depth 1 --filter=blob:none origin "+refs/heads/$b:refs/remotes/origin/$b" || echo "::warning::could not fetch $b"
+          done
+
+      - name: Copy the pages
+        run: rsync -a --delete --exclude data --exclude .git --exclude README.md main/app/ site/
+
+      # A failure here keeps the last good maps and still lets the rest update; the job ends red.
+      - name: Flow and snowfall maps
+        id: maps
+        continue-on-error: true
+        timeout-minutes: 25
+        run: python3 main/pipeline/app_maps.py --out site/data
+
+      - name: Forecast data
+        timeout-minutes: 5
+        run: python3 main/pipeline/app_data.py --out site/data
+
+      - name: Publish the site branch (single commit)
+        if: github.event_name != 'pull_request'
+        run: |
+          cd site
+          echo "The forecast web app as published (generated). Written by \`.github/workflows/app.yml\` on main; one force-pushed commit, no history. Edit \`app/\` on main instead." > README.md
+          rm -rf .git
+          git init -q -b site
+          git config user.name "forecast-app"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Forecast app $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push -q --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" site
+
+      - name: Is GitHub Pages on?
+        id: pages
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$(gh api "repos/$GITHUB_REPOSITORY/pages" -q .build_type 2>/dev/null)" = workflow ]; then echo "on=true" >> "$GITHUB_OUTPUT"
+          else echo "GitHub Pages is off (or not set to GitHub Actions): nothing deployed"; fi
+
+      - name: Pack the site
+        if: steps.pages.outputs.on == 'true'
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+
+      - name: Say so if the maps failed
+        if: steps.maps.outcome == 'failure'
+        run: |
+          echo "::error::a map could not be updated; the page still shows the last good one with its run time"
+          exit 1
+
+  deploy:
+    needs: build
+    # Also after a build whose only failure was a map: the site it packed is good.
+    if: ${{ !cancelled() && needs.build.outputs.pages == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.go.outputs.page_url }}
+    steps:
+      - id: go
+        uses: actions/deploy-pages@v4
