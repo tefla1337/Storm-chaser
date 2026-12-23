@@ -10,6 +10,8 @@ process, advocate.
 
 ## Open
 
+- [accuracy] **Our snow ranges do not widen with distance, and nothing in the instructions says they should.** *Evidence:* logged ranges run 0.5 to 1.7 times the most likely at days 1 to 2, 3 to 5 and 6 to 8 alike; on three past winters 80% took 0.47 to 1.63, 0.34 to 1.91 and
+  0.18 to 2.26, less for the big ones (water; `research/backtest.md`, "How wide should a range be"). *Proposal:* that section's, waiting on Aybars. The scorecard's lead slices (2 to 3, 4 to 7) can check it on our own calls at the first reading. (Claude, Dec 22)
 - [build] **Snow by the hour (PR 148), left for a small follow-up.** (1) `hours/page-failed` is written after the fetch, so a run killed before that leaves the old page with no mark: the
   page's "Written" time and check 7's 16 h limit still show it, more slowly. Write it before the fetch. (2) The afternoon Run order doesn't name `latest/hours.md`; on Dec 22 HRRR had 3.8" and NBM
   0.2" at A-Basin for the next ski day, and that evening's look had no reason to open the page. Proposal: when the two differ that much, the evening look says so in one line. (Claude, Dec 22)
@@ -21,7 +23,7 @@ process, advocate.
 
 - [accuracy] **We held a belief about ECMWF and GEFS that no test backed, and said past ensembles did not exist when a free archive had them.** *Evidence:* `research/PLAN.md` §1 (Dec 15) ruled out ensemble history after checking
   one provider and sizing NOAA's raw files; dynamical.org's copy took 6 minutes to read, and the test (`research/backtest.md`, "ECMWF against GEFS") found ECMWF's average miss about a tenth smaller on corrected gauge water (raw, GEFS runs about a fifth wetter than ECMWF at Alta and Jackson, and drier at Steamboat), with neither shown closer at Alta; it does not grade the charts. *Proposal:* the same archive can answer
-  question 2's open half, how wide a brief's range should be from the real ensembles, on six winters now instead of at season's end. (Claude, Dec 22)
+  question 2's open half, how wide a brief's range should be from the real ensembles: done Dec 22 (`research/PLAN.md` §16). (Claude, Dec 22)
 - [accuracy] **The Dec 20 review summary combines NBM pairs the scorecard now declares incomparable.** *Evidence:* the review line reports “1.6 vs NBM 1.5” across five scored snow calls. The current scorecard correctly separates two resort-point pairs (our mean absolute error 2.0" vs NBM 2.5") from three old plume-point pairs 6–8 km away (ours 1.3" vs NBM 0.7"). Combining them can reverse the baseline comparison and violates the matched-pair rule. *Proposal:* replace that review sentence with both labelled figures and keep future review summaries split until the old rows are validly backfilled. (ChatGPT, 2026-12-22)
 
 - [process] **The scan's instructions leave some points open or say them two ways; the split (PR 142) kept the words.** *Evidence:* the

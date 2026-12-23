@@ -3052,3 +3052,66 @@ output, not the Utah charts, whose own grades are being collected live and were 
 **Proposal to Aybars (one; drafted Dec 22 on his yes as the card "ECMWF and GEFS far apart", `playbook/model-trust.md`, which is now its home).** Today `pipeline/SCAN.md` ("Plume images", last lines) has a brief give two separate clusters when a chart splits, with no word on where the most likely number goes. Proposed
 addition: when ECMWF's and GEFS's water totals differ by 1.5 times or more and by at least 0.30", 3 to 8 days out, still show both, and start the most likely number at the middle of the two, never at GEFS alone. In Colorado, set it on ECMWF's side of the middle, marked as a lean; on a fast northwest-flow front the `playbook/model-trust.md` card for that front goes first.
 It rests on GEFS alone missing by more than the middle did in both windows, and on item 2 for Colorado (there ECMWF's average miss on splits was 0.40 against the middle's 0.48 at days 3 to 5, 39 storms, and 0.49 against 0.55 at days 6 to 8, 42 storms, a cut with no verdict; the reviewer found only the first clear of 0). The splits tested were measured after the correction, the charts' are not.
+
+## How wide should a range be? (PLAN §16; Dec 22 2026)
+**What it changes for Aybars: on past storms, a range that held 8 times in 10 was wider the further out it was made. Ours are the same width at every distance. Days 1 to 2 are in line. At days 6 to 8 our low end is too high at any size of storm. At days 3 to 5 ours are too narrow for middling storms and about right for the big ones (item 2).**
+Our stand-in for the charts, all 82 ECMWF and GEFS members with one correction a place, had 10th to 90th ranges that were too narrow as well. Water at gauges, not inches of snow; the Utah charts themselves were not graded. Nothing in a brief changes until he says so (proposal below). Rules and scorer
+reviewed at 7a0e0ad, two errors fixed at 4cd9f25, both before any range was set beside a gauge; one run. Tables: `research-data` `ensembles/range-width.md`. Run: `pipeline/range_width.py past DATA live/forecasts.csv OUT --reviewed`.
+
+**1. How wide it had to be (finding, under §16's reading rules).** Three winters, 2023-24 to 2025-26, six gauges; windows whose middle forecast was 0.50" of water or more. Shares of the middle forecast.
+
+| Days ahead | What 80% of windows did | 95% range of the low end; of the high end | Our briefs' usual range (how many) | Low side / high side | As an example, 10" most likely | Wet windows / region storms |
+|---|---|---|---|---|---|---|
+| **3 to 5 (main)** | **0.34 to 1.91** | 0.27 to 0.40; 1.81 to 2.12 | 0.50 to 1.73 (25) | narrower / narrower | 3 to 19 (ours 5 to 17) | 823 / 125 |
+| 1 to 2 (supporting) | 0.47 to 1.63 | 0.38 to 0.53; 1.55 to 1.76 | 0.52 to 1.71 (22) | in line / in line | 5 to 16 (ours 5 to 17) | 565 / 119 |
+| 6 to 8 (supporting) | 0.18 to 2.26 | 0.11 to 0.28; 2.05 to 2.46 | 0.54 to 1.71 (10) | narrower / narrower | 2 to 23 (ours 5 to 17) | 735 / 121 |
+
+The inches are only the shares applied to 10; no snow was tested. Our 25, 22 and 10 ranges are 14, 9 and 7 separate site windows, a small sample of our habit.
+The three older winters gave nearly the same shares: 0.30 to 1.91, 0.33 to 1.70, 0.19 to 2.19 (a check, no reading). The days 1 to 2 low end is the one that moved.
+
+**2. Big storms needed less width than middling ones (description; the cut was the reviewer's, made after the result).** What 80% of windows did, shares of the middle, with the 95% range of each end. An inch of water is about 12" of snow.
+
+| Days ahead | Middle 0.50 to 1.00" of water (windows) | Middle 1.00"+ (windows) | The same, older winters: 0.50 to 1.00"; 1.00"+ |
+|---|---|---|---|
+| 1 to 2 | 0.40 to 1.75 (351) | 0.61 to 1.49 (214); 0.49 to 0.71, 1.39 to 1.67 | 0.26 to 1.74; 0.56 to 1.58 |
+| 3 to 5 | 0.33 to 2.19 (476); 0.22 to 0.39, 1.93 to 2.44 | 0.43 to 1.70 (347); 0.29 to 0.51, 1.59 to 1.85 | 0.25 to 2.02; 0.49 to 1.58 |
+| 6 to 8 | 0.15 to 2.62 (469); 0.01 to 0.24, 2.23 to 2.88 | 0.34 to 1.98 (266); 0.19 to 0.48, 1.62 to 2.36 | 0.17 to 2.32; 0.36 to 2.01 |
+
+Item 1's shares are a blend of the two, so they are too wide for a 12"+ call. For those, our usual 0.50 to 1.73 is in line at days 3 to 5, and only the low end is out of line at days 6 to 8. Widening with distance shows in both sizes and both sets of winters.
+
+**3. Do item 1's shares hold on a winter they were not fitted on? (finding)** Held, against an aim of 80%:
+
+| Days ahead | Fixed share | By winter | Utah / Jackson / Colorado | Reading |
+|---|---|---|---|---|
+| 3 to 5 | 80% (76 to 81) | 79 / 78 / 83% | 80 / 82 / 78% | Holds, not shown better |
+| 1 to 2 | 78% (76 to 82) | 81 / 75 / 77% | 77 / 85 / 73% | Holds, not shown better |
+| 6 to 8 | 78% (74 to 81) | 83 / 74 / 76% | 73 / 81 / 80% | Holds, not shown better |
+
+"Not shown better" is about the score, which also charges for width. At days 1 to 5 the fixed share scored level with the ensemble's own range. **At days 6 to 8 it scored worse than the day's own spread** (3.10, against 2.84 stretched and 2.87 as is; lower is better): one set width for every day wastes width there. See item 5.
+
+**4. The ensembles' own ranges (finding).** The 10th to 90th of all 82 members held 71% at days 3 to 5 (95% range 64 to 75), 67% at 1 to 2 (63 to 72) and 75% at 6 to 8 (68 to 79): **too narrow** in all three, days 6 to 8 only just (74.5% against a line of 75). Misses fell on both sides, 13% above and 16% below at days 3 to 5. The older winters: 70, 63 and 72%.
+By region at days 3 to 5 it was 79% at Alta, 70% at Jackson and 63% in Colorado (description). The gauge fell outside all 82 members 7 to 8% of the time, against 2.4% for an honest ensemble. The correction multiplies the pool by 1.2 to 2.6 depending on the place (Alta the most). One family alone held less: ECMWF 66%, GEFS 69% at days 3 to 5 (description; own factor).
+
+**5. Does a wide day mean a less certain storm?** Days 6 to 8: **follow the day's spread** (a finding by §16's rule, but the range only just clears 0, and differences between places can also win it). Days 3 to 5 and 1 to 2: **not decided**. When the two families were split, the fixed share held 73% of 223 windows at days 3 to 5
+and 74% of 214 at 6 to 8, a bit less than usual (description; at days 6 to 8 the older winters did not show it).
+
+**6. Tried on this week's calls (dry run; no result looked at).**
+| Call | Most likely | Logged | By item 2's shares |
+|---|---|---|---|
+| Jackson, Dec 25 to 27 (logged Dec 22), 3 days out | 12" | 5 to 22 | 5 to 20 (big) |
+| Alta, Dec 22 to 23 (logged Dec 21), 1 day out | 16" | 10 to 30 | 10 to 24 (big) |
+
+Steamboat's 5" is under the sizes tested. Of the calls logged Dec 21 and 22, only the first Jackson one (11", 4 days out, 5 to 22) would have widened, to 4 to 24; none was 6 to 8 days out. The change would show in a week-ahead call: 14" most likely, usually 7 to 24, would read about 5 to 28.
+
+**What could still be wrong.** Water only: the snow ratio adds doubt of its own, so for snow these are nearer a floor. The widths are around the ensemble's middle after a correction; if our most likely number is better than that, ours could be narrower, and nothing here shows either way. The replay is no support: its ranges held 63% a day out and 79%
+two to three days out (3"+), with a most likely that ran low. The windows are 2, 3 and 3 days long, so part of the step from days 1 to 2 to days 3 to 5 may be length; single mornings are untested. Three winters; ECMWF changed again in May 2026; 00z runs only; gauges have errors of their own.
+
+**This winter's Utah ranges** are counted, not read, until Apr 30 2027 (§16 Part 2): 4, 11 and 14 wet runs so far through mornings 2, 5 and 8, which make 2, 3 and 2 separate windows. By spring that may still be too few to say more than "grossly off".
+
+**Proposal to Aybars (one).** Change the range only where it was out of line, as a starting point the forecaster may still move:
+- **1 to 2 days out, and 12"+ calls 3 to 5 days out:** no change.
+- **Calls of 6 to 12", 3 to 5 days out:** about a third to 2.2 times the most likely.
+- **6 to 8 days out:** wider, and by the day: take the width from the chart's own spread, not one set share. As a guide to the usual size, a third to twice the most likely for 12"+, and nearly nothing to 2.5 times for less.
+
+The likely band and the odds (`playbook/method.md` §4) are worked out from the range, so they move with it. **It cuts against his Dec 18 complaint that the ranges are too wide:** a week out, the honest range is wider still. Leading with the likely band and the odds that far out would answer that better than a narrower range.
+It rests on item 1 for the distance and on item 2, a cut made after the result, for the size.
