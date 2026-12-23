@@ -48,8 +48,10 @@ GitHub's failed-run email):
    UTC dispatch is 9:40 pm MST and 10:40 pm MDT, so it sees a missed evening the same night; the 16:40 one repeats it.
 
 Usage: python3 pipeline/check_freshness.py            (reads GitHub through `gh api`)
-       python3 pipeline/check_freshness.py --evening  (run in a clone by an evening write-up before it starts and before it
-                                                       pushes: may it write, and as which writer? Exits 1 on STOP)
+       python3 pipeline/check_freshness.py --evening         (an evening write-up asks before it starts: may it write, and as
+                                                              which writer? Exits 1 on STOP)
+       python3 pipeline/check_freshness.py --evening --push  (and again right before it pushes: is the evening still
+                                                              unwritten, and does its issue record let its rows count?)
 """
 import base64, csv, io, json, pathlib, re, subprocess, sys, time
 from datetime import datetime, timedelta, timezone
@@ -327,20 +329,24 @@ def check_evening(text, now):
                                                           f"the newest is {done or 'none yet'}")], ["evening edition"]
 
 
-def evening_gate(text, now):
-    """(may it go on, what it may write) for an evening write-up at `now`; text as check_evening."""
+def evening_gate(text, now, problem=False):
+    """(may it go on, what it may write) for an evening write-up at `now`; text as check_evening. problem: before a push,
+    score_forecasts.evening_problem() of today's issue record (None = its rows count); False = the check before a start."""
     t = now.astimezone(ZoneInfo("America/Denver"))
+    words = "no live/forecasts.csv row and no issue record."
+    if text is None:
+        return False, "STOP: can't reach GitHub, so another run's write-up can't be ruled out."
     if sf.EVENING_START is None or t.date() < sf.EVENING_START:
         return False, "STOP: the evening edition is not switched on."
-    if text is None:
-        return False, "STOP: could not read live/overview.md on origin/main, so another run's write-up can't be ruled out."
     if (sf.evening_written(text) or "") >= t.date().isoformat():
         return False, f"STOP: the evening of {t.date()} is already written. Push nothing."
     if t.hour < EVENING_OPENS:
         return False, "STOP: too early for tonight's, and a missed evening is never written up the next day."
+    if problem is not False:
+        return True, f"PUSH THE WORDS ONLY ({problem}): {words}" if problem else "PUSH, all of it."
     if t.hour < EVENING_LATEST:
         return True, f"WRITE, all of it, writer <model>/{'evening' if t.hour < EVENING_ON_TIME else 'evening-late'}."
-    return True, "WORDS ONLY: the write-up, and a `call` row if a call changes; no live/forecasts.csv row and no issue record."
+    return True, f"WORDS ONLY: the write-up, and a `call` row if a call changes; {words}"
 
 
 def gh(path, jq, tries=3):
@@ -492,15 +498,21 @@ def overview_text():
     return base64.b64decode(out).decode() if out else None
 
 
-def evening_cmd(now=None):
-    """--evening: origin/main as it is now, read with git, since the runs that ask have a clone but maybe no gh."""
-    git = ["git", "-C", str(pathlib.Path(__file__).resolve().parent.parent)]
+def evening_cmd(push=False, now=None, root=pathlib.Path(__file__).resolve().parent.parent):
+    """--evening: origin/main as it is now, read with git, since the runs that ask have a clone but maybe no gh. The switch and
+    the hours come from there too: a clone that is behind must not answer from its own."""
+    git = ["git", "-C", str(root)]
+    now = now or datetime.now(timezone.utc)
     try:
         subprocess.run([*git, "fetch", "-q", "origin", "main"], check=True, timeout=120)
-        text = subprocess.run([*git, "show", "FETCH_HEAD:live/overview.md"], check=True, capture_output=True, timeout=60).stdout.decode()
+        text, scorer, me = (subprocess.run([*git, "show", f"FETCH_HEAD:{f}"], check=True, capture_output=True, timeout=60).stdout.decode()
+                            for f in ("live/overview.md", "pipeline/score_forecasts.py", "pipeline/check_freshness.py"))
+        sf.EVENING_START = None   # off, if main's line can't be found
+        for src, names in ((scorer, vars(sf)), (me, globals())):
+            exec("\n".join(re.findall(r"^EVENING_[A-Z_]+(?:, EVENING_[A-Z_]+)* = .*", src, re.M)), names)
     except (OSError, subprocess.SubprocessError):
         text = None
-    ok, line = evening_gate(text, now or datetime.now(timezone.utc))
+    ok, line = evening_gate(text, now, sf.evening_problem(root, now.astimezone(ZoneInfo("America/Denver")).date().isoformat()) if push else False)
     print(line)
     return 0 if ok else 1
 
@@ -555,4 +567,4 @@ def main(now=None):
 
 
 if __name__ == "__main__":
-    sys.exit(evening_cmd() if "--evening" in sys.argv[1:] else main())
+    sys.exit(evening_cmd("--push" in sys.argv) if "--evening" in sys.argv else main())

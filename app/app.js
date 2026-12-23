@@ -665,7 +665,8 @@
     if (E && mtDay(now) >= E.start) {
       const tonight = mtHour(now) >= 20,
         from = E.words || D.brief.day,
-        behind = Math.round((day(tonight ? mtDay(now) : plus(mtDay(now), -1)) - day(from)) / 864e5);
+        last = E.words || [from, plus(E.start, -1)].sort()[0], // a morning brief on the first evening's day is not that evening
+        behind = Math.round((day(tonight ? mtDay(now) : plus(mtDay(now), -1)) - day(last)) / 864e5);
       return behind > 0
         ? `<p class="late"><b>${tonight ? "No update yet tonight." : "No update last night."}</b> The words below are from ${dayName(from)}${Date.parse(now) - Date.parse(D.made) < 8 * 36e5 ? "; the maps and tables are still updating" : ""}.</p>`
         : "";

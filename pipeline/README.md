@@ -117,30 +117,33 @@ or HRRR run in `shortrange/` on `runs-<season>` started more than 24 h ago, or t
 job's History page shows every dispatch and GitHub's answer (204 = accepted).
 
 **Evening edition: a missed run (Dec 23; not turned on).** Nothing here runs until `EVENING_START` in `score_forecasts.py` is set to the
-date of the first evening write-up (rule, writers and reasons: that script's header, "Evening edition"). Merging that one line, on a day
-before the date, turns on the grading, the web app's own "No update yet tonight" note (from 8 pm MT; worked out in the browser, so it shows with
+date of the first evening write-up (rule, writers and reasons: that script's header, "Evening edition"). Merging that one line, before that day's
+morning (no morning brief runs on it, only the quiet morning log), turns on the grading, the web app's own "No update yet tonight" note (from 8 pm MT; worked out in the browser, so it shows with
 every job down) and one more reason for the freshness check to fail: no `## Overall (YYYY-MM-DD, evening)` in `live/overview.md` by 9 pm MT. The
 existing 04:40 UTC dispatch sees it at 9:40 pm MST (10:40 pm MDT); no new cron-job.org job is needed.
 - *Late run on the PC (free, always there).* Claude's desktop app starts one catch-up run of a missed task when the app opens or the PC
   wakes, up to seven days late, for the most recent missed time only ([docs, "Missed runs"](https://code.claude.com/docs/en/desktop-scheduled-tasks#missed-runs)).
-  It can't tell whether 11 pm or 8 am is too late, so the evening task starts with the gate below. It does nothing while the PC is off or the app
+  It can't tell whether 11 pm or 8 am is too late, so the evening task starts with the gate (`check_freshness.py --evening`, which reads the switch, the hours and the marker from `origin/main`,
+  not from the PC's copy). It does nothing while the PC is off or the app
   closed, and a run that started and stalled is not a missed one.
 - *Cloud catch-up (one short check a night; for the PC being off, or a stalled run).* A [cloud scheduled task](https://code.claude.com/docs/en/routines) on
   this repo with push access, `CRON_TZ=America/Denver 37 18 * * *`. Prompt:
 
-  > Catch-up for the evening write-up. In the Storm-chaser clone run `python3 pipeline/check_freshness.py --evening` first. If it prints STOP, end
+  > Catch-up for the evening write-up. In the Storm-chaser clone, on `main`, run `python3 pipeline/check_freshness.py --evening` first. If it prints STOP, end
   > here in one line: most nights the PC's run has done it. If it prints WRITE or WORDS ONLY, do what that line allows and no more, with the
   > writer it names. Follow the evening steps in `pipeline/SCAN.md`, shorter: use only this repo (`flow`, `plumes`, `obs`,
   > `runs-<season>`, `live/`), `avalanche.py` and the NWS discussions on `experts`. You have no signed-in browser, so no OpenSnow or
   > WeatherBell page. Never fill in for one: say in the first paragraph, "Short update: the usual run didn't happen, and OpenSnow
   > and WeatherBell weren't read", plus anything else that failed. Lead with tomorrow, then any open GO or WATCH, then what
   > changed since the last write-up. A call may change only on something you read tonight, and say what it was. Put everything in one
-  > commit. Before pushing run the check again: if it now says the evening is already written, drop your commit and end. Push without force; if
-  > the push is refused, fetch, run the check again, and only then rebase and push.
-- *Why two runs never both land.* Rows, issue record and done marker go in one commit, and each run asks the gate (which reads `origin/main`) before it
-  starts and again before it pushes. If both are working at once, GitHub refuses the second push because `main` has moved; that
-  run asks again, finds the marker, and drops its commit. The cost of a tie is one wasted run. The scorer keeps only the first write-up's rows if this is
-  ever broken.
+  > commit on `main` and push to `main`, not to a `claude/` branch: nothing reads the write-up anywhere else. Right before pushing run
+  > `python3 pipeline/check_freshness.py --evening --push`: on STOP drop your commit and end; on PUSH THE WORDS ONLY take the forecast rows and
+  > the issue record out first. Push without force; if the push is refused, fetch, run that check again, and only then rebase and push.
+- *Why two runs never both land.* Rows, issue record and done marker go in one commit, and each run asks the gate before it
+  starts (by 9 pm for a full write-up) and again, with `--push`, before it pushes. The second time the clock no longer decides, the issue record does: a run that
+  started at 8:50 pm has until 10 pm to write it. If both are working at once, GitHub refuses the second push because `main` has moved; that
+  run asks again, finds the marker, and drops its commit. The cost of a tie is one wasted run. If this is ever broken the scorer
+  can't tell the two apart: the first row for a window counts, but so does a window only the second called.
 
 **Data-branch guard (Dec 14):** `flow`, `obs`, `plumes` and `climo` are each one force-pushed commit, rebuilt from
 a checkout of the branch. `checkout_branch.sh` does that checkout: it starts an empty branch only when the remote

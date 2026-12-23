@@ -2,22 +2,25 @@
 """Checks for the evening edition (Dec 23 2026; rule: score_forecasts.py header, "Evening edition"; missed-run check and start
 gate: check_freshness.py). No network, no pytest: python3 pipeline/test_evening.py (exits 1 on the first failure).
 
-Covers: nothing moves while the switch is unset; trial, slipped, midday, 5 am, late and second write-ups kept out; each edition
-its own tables, counts, NBM and record; missed evenings listed; the 04:55 row; the alert and the gate on both sides of daylight time."""
+Covers: nothing moves while the switch is unset; trial, slipped, midday, 5 am, late and already-reported rows kept out; each
+edition its own tables, counts and NBM; one final call per storm, never an evening's revision, in one edition; missed evenings
+listed; the 04:55 row; the alert and the gate on both sides of daylight time; the gate reading main, not the clone."""
 import contextlib
 import csv
 import datetime as dt
 import io
 import json
 import pathlib
+import re
+import subprocess
 import sys
 import tempfile
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import band_score as bs  # noqa: E402
+import brief_visual as bv  # noqa: E402
 import check_freshness as cf  # noqa: E402
-import issue_record as ir  # noqa: E402
 import rules_check  # noqa: E402
 import score_forecasts as sf  # noqa: E402
 
@@ -47,14 +50,14 @@ def line(issued, a, ml, run, b=None, site="STORM", source="system", water="0.30,
 
 AM = [line("2026-12-22", "2026-12-23", 8, "scan"), line("2026-12-22", "2026-12-23", 7, "afternoon"),
       line("2026-12-22", "2026-12-24", 6, "scan", site="CLN"), line("2026-12-23", "2026-12-24", 5, "scan")]
-TRIAL = [line("2026-12-22", "2026-12-23", 6, "evening-trial"), line("2026-12-22", "2026-12-24", 6, "evening-trial", site="CLN"),
+TRIAL = [line("2026-12-22", "2026-12-23", 6, "evening-trial"), line("2026-12-22", "2026-12-24", 6, "evening-trial", site=""),
          line("2026-12-22", "2026-12-23", 6, "evening-trial", source="system-day", water=",,")]
 # the switch in most tests: Dec 24
 PM = [line("2026-12-24", "2026-12-25", 9, "scan"), line("2026-12-24", "2026-12-25", 10, "evening"),
       line("2026-12-24", "2026-12-25", 11, "evening"), line("2026-12-24", "2026-12-26", 4, "evening", site="CLN"),
       line("2026-12-25", "2026-12-26", 4, "evening-late", site="CLN"), line("2026-12-25", "2026-12-27", 4, "evening"),
       line("2026-12-26", "2026-12-27", 2, "chat"), line("2026-12-27", "2026-12-28", 3, "evening"),
-      line("2026-12-28", "2026-12-29", 3, "5am")]
+      line("2026-12-28", "2026-12-29", 3, "5am"), line("2026-12-25", "2026-12-25", 6, "evening", site="CLN")]
 REP = "morning,resort,snow_24h,kind,base,pct_open,report_time,captured,note,window,swe_24h\n" + "".join(
     f"2026-12-{m},{r},6,reported,,,,2026-12-{m},,report,\n" for m in range(20, 31) for r in ("steamboat", "alta"))
 OBS_JSON = json.dumps({"sites": [], "reports": {"STORM": [{"slug": "steamboat", "primary": True}], "CLN": [{"slug": "alta", "primary": True}]}})
@@ -66,11 +69,10 @@ def nbm(v):
     return json.dumps({"sites": {s: {"days": [{"morning": f"2026-12-{m}", "snow_in": v, "water_in": .1} for m in range(20, 31)]} for s in ("STORM", "CLN")}})
 
 
-# record name -> (written, NBM snapshot): Dec 24 on time, Dec 25 late in daylight's sense (21:59 MT), Dec 27 at 22:00 MT, Dec 26 none
-RECORDS = {"2026-12-22": ("2026-12-22T17:30:00Z", "202612221700"), "2026-12-22-evening": ("2026-12-23T01:00:00Z", "202612230000"),
-           "2026-12-23": ("2026-12-23T17:30:00Z", "202612221700"), "2026-12-24": ("2026-12-24T17:30:00Z", "202612221700"),
-           "2026-12-24-evening": ("2026-12-25T00:50:00Z", "202612230000"), "2026-12-25-evening": ("2026-12-26T04:59:00Z", "202612230000"),
-           "2026-12-27-evening": ("2026-12-28T05:00:00Z", "202612230000")}
+# issue day -> (record written, NBM snapshot): Dec 24 on time, Dec 25 at 21:59 MT, Dec 27 at 22:00 MT, Dec 26 none
+RECORDS = {"2026-12-22": ("2026-12-22T17:30:00Z", "202612221700"), "2026-12-23": ("2026-12-23T17:30:00Z", "202612221700"),
+           "2026-12-24": ("2026-12-25T00:50:00Z", "202612230000"), "2026-12-25": ("2026-12-26T04:59:00Z", "202612230000"),
+           "2026-12-27": ("2026-12-28T05:00:00Z", "202612230000")}
 
 
 def at(iso):
@@ -81,14 +83,14 @@ def at(iso):
     return Fake
 
 
-def score(t, name, rows, start=None, now="2026-12-30T18:00:00+00:00", obs=None):
+def score(t, name, rows, start=None, now="2026-12-30T18:00:00+00:00", obs=None, records=RECORDS):
     """{file: text} of everything the scorer wrote."""
     m, o, f = t / name / "main", obs or t / name / "obs", t / name / "flow"
     write(m / "live/forecasts.csv", "# c\n" + "\n".join([HEAD] + rows) + "\n")
     write(m / "live/reported.csv", REP)
     write(m / "pipeline/obs.json", OBS_JSON)
     write(o / "daily/2026-12-30.json", SNAP)
-    for k, (when, stem) in RECORDS.items():
+    for k, (when, stem) in records.items():
         write(m / f"live/briefs/{k}.inputs.json", json.dumps({"issued_utc": when, "nbm": {"snapshot": stem}}))
     write(f / "runs/nbm/202612221700.json", nbm(1))
     write(f / "runs/nbm/202612230000.json", nbm(5))
@@ -121,44 +123,34 @@ with tempfile.TemporaryDirectory() as tmp:
     check((card[:a] + card[b:]).split() == base["latest/scorecard.md"].split() and all(mixed[f] == v for f, v in base.items() if f != "latest/scorecard.md"),
           "trial rows and an evening row from before the switch change no other line and no other file")
     block = card[a:b]
-    check("(opus-5.6/evening): an evening row from before the switch." in block and "Rows logged: 3, usable 2; with a morning row for the same "
-          "mornings 2, most likely changed in 1." in block, "the slip is named, and the trial's own counts are shown")
-    check("| 2 | 2 | thin: counts only | — | — | — | — |" in block, "trial pairs: the first morning row, counts only under 20")
-    got = {(x["site"], x["writer"]): x for x in table(mixed, "scores/scored_snow_trial.csv")}
-    check(got["STORM", "opus-5.6/evening-trial"]["nbm_snow"] == "5" and {x["nbm_snow"] for x in table(mixed)} == {"1"},
-          "same day, same window: the trial row has the evening's NBM and the morning row keeps its own")
-    keep, sf.SLICE_THIN = sf.SLICE_THIN, 2
-    many = score(t, "trialthick", AM + TRIAL)["latest/scorecard.md"]
-    sf.SLICE_THIN = keep
-    check("| 2 | 2 | description | 1 | 0 | 1 | -1.0 |" in many, "at the thin line: 8 against 6 for a 6\" report, the evening closer by 2; the other pair tied")
-    late = dict(RECORDS)
-    RECORDS["2026-12-22-evening"] = ("2026-12-23T05:30:00Z", "202612230000")
-    check("usable 0" in score(t, "triallate", AM + TRIAL)["latest/scorecard.md"], "a trial written after 10 pm isn't compared")
-    RECORDS.update(late)
+    check("(opus-5.6/evening): an evening row from before the switch." in block, "the slip is named")
+    check("Trial week: 3 `evening-trial` rows logged, 2 can be read." in block and "|" not in block and not [f for f in mixed if "trial" in f],
+          "the trial's two counts, and no table, score or file of its own")
 
     # ---- on, from Dec 24
     on = score(t, "on", AM + TRIAL + PM, D(2026, 12, 24))
     card = on["latest/scorecard.md"]
     counted = {(x["issued"], x["site"], x["writer"].split("/")[1], x["snow_ml"]) for x in table(on) if x["counted"] == "True"}
     check(counted == {("2026-12-22", "STORM", "scan", "8"), ("2026-12-22", "CLN", "scan", "6"), ("2026-12-23", "STORM", "scan", "5"),
-                      ("2026-12-24", "STORM", "evening", "10"), ("2026-12-24", "CLN", "evening", "4"), ("2026-12-25", "CLN", "evening-late", "4")},
-          "from the switch only the evening's first rows count; a window repeated the next evening counts again")
+                      ("2026-12-24", "STORM", "evening", "10"), ("2026-12-24", "CLN", "evening", "4"), ("2026-12-25", "CLN", "evening-late", "4"),
+                      ("2026-12-25", "STORM", "evening", "4")},
+          "from the switch only the evening's own first rows count; a window repeated the next evening counts again")
     for who, why in (("2026-12-24 STORM 2026-12-25..2026-12-25 (opus-5.6/scan)", "not written by the evening run"),
                      ("2026-12-26 STORM 2026-12-27..2026-12-27 (opus-5.6/chat)", "not written by the evening run"),
-                     ("2026-12-25 STORM 2026-12-27..2026-12-27 (opus-5.6/evening)", "a second write-up that evening"),
+                     ("2026-12-25 CLN 2026-12-25..2026-12-25 (opus-5.6/evening)", "its first report morning was already out that evening"),
                      ("2026-12-27 STORM 2026-12-28..2026-12-28 (opus-5.6/evening)", "issue record written 2026-12-27 22:00 MT"),
                      ("2026-12-28 STORM 2026-12-29..2026-12-29 (opus-5.6/5am)", "the 5 am check logs no forecast")):
         check(f"- not counted: {who}: {why}" in card, f"listed, not counted: {why}")
-    check("Evenings so far: 6, with a graded write-up 2." in card and "no graded write-up: 2026-12-26 (no readable evening issue record" in card
+    check("Evenings so far: 6, with a graded write-up 2." in card and "no graded write-up: 2026-12-26 (no readable issue record" in card
           and "no graded write-up: 2026-12-27 (issue record written" in card and "write-up: 2026-12-30" not in card, "missed evenings are counted and listed, tonight's not yet")
     first, second = card.split("## Snow at the resort (primary score): morning edition")
-    check("| Snow: every row | 3 |" in first and "| Snow: every row | 3 |" in second and "| Snow: every row | 6 |" not in card,
+    check("| Snow: every row | 4 |" in first and "| Snow: every row | 3 |" in second and "| Snow: every row | 7 |" not in card,
           "one snow table per edition, never one over both")
-    check(first.count("| Snow: forecast or reported 6\"+ | 3 |") == 1 and "| Slice, morning edition | Rows |" in second and "| Slice | Rows | Ind" not in second,
+    check(first.count("| Snow: forecast or reported 6\"+ | 4 |") == 1 and "| Slice, morning edition | Rows |" in second and "| Slice | Rows | Ind" not in second,
           "slices restart at the switch")
-    check([x["rows"] for x in rules_check.parse_slices(card)][0] == 3, "the monthly check reads the evening's slices")
+    check([x["rows"] for x in rules_check.parse_slices(card)][0] == 4, "the monthly check reads the evening's slices")
     water = card[card.index("## Water at SNOTEL"):]
-    check(water.index("### Water, evening edition") < water.index("### Water, morning edition") and water.count("| All | 3 (") == 2 and "| All | 6 (" not in water, "water: one table per edition")
+    check(water.index("### Water, evening edition") < water.index("### Water, morning edition") and water.count("| All | 4 (") == 1 and water.count("| All | 3 (") == 1 and "| All | 7 (" not in water, "water: one table per edition")
     check("First closer" in second and "2 revised row" not in card and card.count("1 revised row(s) logged on 1 call(s)") == 2, "revisions: each edition's own")
     ev = [x for x in table(on) if x["issued"] >= "2026-12-24"]
     check({x["nbm_snow"] for x in ev} == {"5"} and all("|evening|" in k for k in json.loads(on["scores/nbm_snow_frozen.json"]) if k >= "2026-12-24"),
@@ -170,15 +162,38 @@ with tempfile.TemporaryDirectory() as tmp:
 
     # the switch day's morning row was scored and frozen before the constant was merged: the evening's still gets its own NBM
     obs = t / "late-merge-obs"
-    score(t, "lm1", AM + [line("2026-12-24", "2026-12-25", 10, "scan")], obs=obs)
+    score(t, "lm1", AM + [line("2026-12-24", "2026-12-25", 10, "scan")], obs=obs, records={**RECORDS, "2026-12-24": ("2026-12-24T17:30:00Z", "202612221700")})
     again = score(t, "lm2", AM + PM, D(2026, 12, 24), obs=obs)
     check([x["nbm_snow"] for x in table(again) if x["issued"] == "2026-12-24" and x["site"] == "STORM"] == ["5", "5"], "a value frozen that morning never stands in for the evening's")
+
+    # ---- final calls: one per storm, in one edition, and never an evening's second row
+    def finals(name, *rows):
+        """Final calls per edition, evening first: how many in snow, in water, and the snow one's error where there is one."""
+        files = score(t, name, list(rows), D(2026, 12, 24))
+        card = files["latest/scorecard.md"]
+        n = [int(x) for x in re.findall(r"Snow: storms \(final call each\) \| (\d+)", card)]
+        w = [int(x) for x in re.findall(r"(\d+) have a final call \(the last row", card)]
+        err = re.findall(r"Snow: storms \(final call each\) \| 1 \|(?:[^|]*\|){3} ([\d.]+) \|", card)
+        return n, w, err
+    one = lambda ml, run="evening": line("2026-12-24", "2026-12-25", ml, run)   # noqa: E731
+    morning = line("2026-12-22", "2026-12-23", 8, "scan")
+    n, w, err = finals("rev", morning, one(10), one(7))
+    check((n, w, err[0]) == ([1, 1], [1, 1], "4.0"), "an evening's later row for the same window is not the storm's final call: 10 against 6, not 7")
+    n, w, err = finals("rev2", morning, one(10), one(7).replace("2026-12-24,STORM,2026-12-25,", "2026-12-24,STORM,2026-12-24,", 1))
+    check((n, err[0]) == ([1, 1], "4.0"), "nor when only its water days differ")
+    span = [line("2026-12-22", "2026-12-24", 8, "scan", b="2026-12-26"), line("2026-12-25", "2026-12-26", 4, "evening")]
+    n, w, err = finals("span", *span, line("2026-12-25", "2026-12-28", 4, "evening"))
+    check((n, w, err) == ([1, 1], [1, 1], ["2.0", "10.0"]), "a storm across the switch: one final call, the morning's, and no mid-storm one for the evening")
+    n, w, err = finals("span2", line("2026-12-22", "2026-12-26", 8, "scan"), line("2026-12-24", "2026-12-26", 9, "evening"))
+    check((n, w) == ([1, 0], [1, 0]), "called whole on both sides: the evening's last call only")
 
     # ---- the other readers of the log
     main = t / "on/main"
     check(not [r for r in bs.read_forecasts(main) if sf.is_trial(r)], "no page, picture or --issued line sees a trial row")
+    check([(c["site"], c["ml"]) for c in bv.calls(bs.read_forecasts(main), "2026-12-24")] == [("STORM", 11), ("CLN", 4)],
+          "the brief's picture and check read the evening's rows as the day's own (no --afternoon)")
     sf.EVENING_START = D(2026, 12, 24)
-    check((len(bs.load_live(main)), len(bs.load_live(main, True))) == (3, 3), "the band's live grade: one pool per edition")
+    check((len(bs.load_live(main)), len(bs.load_live(main, True))) == (3, 4), "the band's live grade: one pool per edition")
     calls = sf.system_day_calls([{**r, "source": "system"} for r in bs.read_forecasts(main) if sf.evening_era(r["issued"])])
     check(("STORM", "2026-12-24", "night-before") not in calls, "the same-day pairing can be handed one edition")
 
@@ -201,12 +216,16 @@ with tempfile.TemporaryDirectory() as tmp:
                       (call("2026-12-25", "04:55", "CO070", "GO", "5am", "2026-12-25"), "switched to CO070"),
                       (call("2026-12-25", "04:55", "STORM", "WATCH", "5am", "2026-12-25"), "GO to WATCH"), ("", "none logged")):
         out = dlog(go, row, did)
-        check(f"GO, tier 3 (issued 2026-12-24 17:30): headline STORM 6\": right (with in-day snow: 12\": right). 5 am check: {word}. Skied STORM, worth 4" in out
+        check(f"GO, tier 3 (issued 2026-12-24 17:30, evening edition): headline STORM 6\": right (with in-day snow: 12\": right). 5 am check: {word}. Skied STORM, worth 4" in out
               and "after the cutoff" not in out and "superseded" not in out, f"the evening's call is graded, the 5 am check shown beside it: {word}")
     out = dlog(go, call("2026-12-25", "04:55", "STORM", "SKIP", "chat", "2026-12-25"))
-    check("SKIP, tier 3 (issued 2026-12-25 04:55)" in out, "a chat's 04:55 row is still judged by its time")
+    check("SKIP, tier 3 (issued 2026-12-25 04:55, evening edition)" in out, "a chat's 04:55 row is still judged by its time")
+    out = dlog(call("2026-12-25", "04:55", "STORM", "GO", "5am", "2026-12-25"), call("2026-12-22", "17:30", "STORM", "WATCH", "scan", "2026-12-23"))
+    check("- a 5 am check, never graded: 2026-12-25: Colorado GO STORM" in out and "after the cutoff" not in out, "a 5 am row with no evening call is named as one")
+    check("WATCH, tier 3 (issued 2026-12-22 17:30, morning edition)" in out, "each call prints its edition")
     out = dlog(go, call("2026-12-24", "18:00", "STORM", "SKIP", "evening-trial", "2026-12-25"), start=None)
-    check("GO, tier 3 (issued 2026-12-24 17:30)" in out and "an evening-trial row is not a call" in out and "5 am check" not in out, "a trial call holds no day")
+    check("GO, tier 3 (issued 2026-12-24 17:30)" in out and "an evening-trial row is not a call" in out and "5 am check" not in out and " edition)" not in out,
+          "a trial call holds no day; off, no line names an edition")
 
 # ---- the alert and the gate
 utc = lambda s: REAL.fromisoformat(s + "+00:00")   # noqa: E731
@@ -231,22 +250,51 @@ for when, text, ok, word in (("2026-12-30T00:15:00", mark("2026-12-28"), True, "
                              ("2026-12-30T15:00:00", mark("2026-12-28"), False, "never written up the next day"),     # the PC woke at 8 am
                              ("2027-07-01T23:15:00", mark("2027-06-30"), True, "writer <model>/evening."),            # 17:15 MDT
                              ("2027-07-02T03:00:00", mark("2027-06-30"), True, "WORDS ONLY"),                         # 21:00 MDT
-                             ("2026-12-30T00:15:00", None, False, "could not read"),
+                             ("2026-12-30T00:15:00", None, False, "STOP: can't reach GitHub"),
                              ("2026-12-29T00:15:00", mark("2026-12-27"), False, "not switched on")):
     got = cf.evening_gate(text, utc(when))
     check(got[0] is ok and word in got[1], f"gate at {when}Z: {got[1][:60]}")
-sf.EVENING_START = None
+for when, problem, word in (("2026-12-30T04:20:00", None, "PUSH, all of it."), ("2026-12-30T05:30:00", None, "PUSH, all of it."),   # 9:20 and 10:30 pm
+                            ("2026-12-30T04:20:00", "no readable issue record", "PUSH THE WORDS ONLY (no readable issue record)"),
+                            ("2026-12-30T07:00:00", None, "never written up the next day")):
+    check(word in cf.evening_gate(mark("2026-12-28"), utc(when), problem)[1], f"push gate at {when}Z: {word}")
+check("already written" in cf.evening_gate(mark("2026-12-29"), utc("2026-12-30T04:20:00"), None)[1], "push gate: another run's marker still stops it")
 
-# ---- the evening's issue record is a file of its own, and the morning's is untouched
+# ---- the gate as run: a clone that is behind answers from main, and one that can't reach it says STOP
 with tempfile.TemporaryDirectory() as tmp:
     t = pathlib.Path(tmp)
-    write(t / "pipeline/obs.json", json.dumps({"sites": []}))
-    write(t / "live/forecasts.csv", HEAD + "\n" + AM[0] + "\n")
-    write(t / "live/briefs/2026-12-22.inputs.json", "the morning's")
-    ir.ROOT, ir.git, sys.argv = t, lambda *a: "", ["issue_record.py", "--evening", "2026-12-22"]
-    with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
-        ir.main()
-    new = json.loads((t / "live/briefs/2026-12-22-evening.inputs.json").read_text())
-    check(new["date"] == "2026-12-22" and len(new["rows"]) == 1 and (t / "live/briefs/2026-12-22.inputs.json").read_text() == "the morning's",
-          "issue_record.py --evening writes its own file and leaves the morning's alone")
+    git = lambda *a: subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", *a], check=True, capture_output=True)   # noqa: E731
+    git("init", "-q", "-b", "main", str(t / "hub"))
+    for f in ("score_forecasts.py", "check_freshness.py"):
+        write(t / "hub/pipeline" / f, re.sub(r"(?m)^EVENING_START = .*", "EVENING_START = None", (HERE / f).read_text(encoding="utf-8")))
+    write(t / "hub/live/overview.md", mark("2026-12-28"))
+    git("-C", str(t / "hub"), "add", "."), git("-C", str(t / "hub"), "commit", "-qm", "a")
+    git("clone", "-q", str(t / "hub"), str(t / "pc"))
+    keep = {k: getattr(cf, k) for k in ("EVENING_OPENS", "EVENING_ON_TIME", "EVENING_LATEST")}
+
+    def gate(push=False, now="2026-12-30T00:15:00"):
+        said = io.StringIO()
+        with contextlib.redirect_stdout(said):
+            code = cf.evening_cmd(push, utc(now), t / "pc")
+        return code, said.getvalue()
+    sf.EVENING_START = D(2026, 12, 1)
+    check(gate()[0] == 1 and "not switched on" in gate()[1], "the clone's own switch is not believed")
+    for f, a, b in (("score_forecasts.py", "\nEVENING_START = None", "\nEVENING_START = dt.date(2026, 12, 29)"), ("check_freshness.py", "= 17, 18, 21", "= 17, 18, 20")):
+        src = (t / "hub/pipeline" / f).read_text(encoding="utf-8")
+        check(src.count(a) == 1, f"{f} has its evening line")
+        write(t / "hub/pipeline" / f, src.replace(a, b))
+    git("-C", str(t / "hub"), "commit", "-qam", "switch")
+    sf.EVENING_START = None
+    check(gate() == (0, "WRITE, all of it, writer <model>/evening.\n"), "a clone that hasn't pulled the switch still writes")
+    check("WORDS ONLY" in gate(now="2026-12-30T03:30:00")[1], "and takes the hours from main")
+    check("PUSH THE WORDS ONLY (no readable issue record" in gate(True, "2026-12-30T04:20:00")[1], "a push with no issue record: words only")
+    write(t / "pc/live/briefs/2026-12-29.inputs.json", json.dumps({"issued_utc": "2026-12-30T04:15:00Z"}))
+    check(gate(True, "2026-12-30T04:20:00") == (0, "PUSH, all of it.\n"), "started in time, finished after 9 pm: all of it, by the record")
+    write(t / "hub/pipeline/score_forecasts.py", "# no switch line\n")
+    git("-C", str(t / "hub"), "commit", "-qam", "gone")
+    check(gate()[0] == 1 and "not switched on" in gate()[1], "no switch line on main: off, not the clone's own")
+    (t / "hub").rename(t / "gone")
+    check(gate()[0] == 1 and gate()[1].startswith("STOP: can't reach GitHub"), "no GitHub: STOP, though an older copy was fetched before")
+    vars(cf).update(keep)
+    sf.EVENING_START = None
 print("all evening edition checks passed")

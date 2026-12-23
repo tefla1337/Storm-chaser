@@ -220,7 +220,9 @@ def test_the_old_words_note():
         at("2027-01-05T15:00Z", "2027-01-03", E("2027-01-03")),            // the next day but one, 8 am
         at("2027-01-05T15:00Z", "2027-01-03", E("2027-01-03"), "2027-01-05T06:00Z"),   // the page's own data 9 h old
         at("2027-07-02T01:59Z", "2027-06-30", E("2027-06-30")), at("2027-07-02T02:00Z", "2027-06-30", E("2027-06-30")),   // 8 pm MDT
-        at("2027-01-03T03:00Z", "2027-01-01", E(null))]));   // 8 pm the evening before the switch: still the morning rule
+        at("2027-01-03T03:00Z", "2027-01-01", E(null)),
+        at("2027-01-04T03:00Z", "2027-01-03", E(null)), at("2027-01-03T21:00Z", "2027-01-03", E(null)),   // a morning brief ran on the switch day all the same
+        at("2027-01-03T21:00Z", "2027-01-01", E(null))]));   // 8 pm the evening before the switch: still the morning rule
     """)
     got = json.loads(subprocess.run(["node", "-e", code], capture_output=True, text=True, check=True).stdout)
     tonight, last = "No update yet tonight. The words below are from {}", "No update last night. The words below are from {}"
@@ -228,6 +230,7 @@ def test_the_old_words_note():
     assert got[0] == "" and got[1].startswith("These words are old."), got
     assert got[2:6] == ["", "", tonight.format("2027-01-02") + live, ""], got
     assert got[10].startswith("These words are old."), got
+    assert got[11:] == [tonight.format("2027-01-03") + live, "", last.format("2027-01-01") + live], got
     assert got[6:10] == [last.format("2027-01-03") + live, last.format("2027-01-03") + ".", "", tonight.format("2027-06-30") + live], got
 
 
