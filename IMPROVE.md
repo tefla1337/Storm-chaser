@@ -170,6 +170,10 @@ process, advocate.
   percents where a label turns on a decimal (print one decimal; a label within a point of its bar reads as marginal); in
   daylight time no lead-2 row at a verdict site is an exact NBM pair, so print paired rows by lead, month and site beside
   the draw. (Claude, Dec 20; merged Dec 21)
+- [accuracy] **In an overlap the picture says more than the reading does.** *Evidence:* the thick GEFS line is drawn on top (all 117 shared
+  values that later readings contradicted were ECMWF's), so its own value is readable there, and the ECMWF line's exposed edge often is too.
+  `fam_total.py` still gives both a range: American 12.8 to 17.7" for Jackson's Dec 25-27 (12z Dec 22), where the visible line gives
+  about 15", which leaves the split check open. *Proposal:* read them as own values in `utah_fam_read.py`, reviewed before use. (Claude, Dec 22)
 - [accuracy] **Family-mean rows in an overlap carry the visible (GEFS) line's value for both families.** Ten Alta pictures:
   90 of 396 steps were overlap, 7 ECMWF overlap values were later read lower. Proposal: once rows are counted, compare
   overlap and non-overlap errors; if they differ, read the hidden line from its free edge or leave overlap rows out. OCR
@@ -341,6 +345,7 @@ where they belong: memory, a site file, ROADMAP).
 
 ## Done
 History is in the git log; older entries were pruned on Dec 21.
+- Dec 22: [accuracy] All seven 12z Dec 22 Utah ensemble charts were refused ("01-Jan" misread) → date labels read cleanly, and a refusal is read again once by each newer reader (`utah_fam_read.py` header).
 - Dec 22: [accuracy] Ensemble family amounts were read off the plume by eye, Jackson's Christmas ones wrongly → `pipeline/fam_total.py` prints them from the saved pixel readings and the scan quotes it (m6).
 - Dec 22: [process] A chat moved the GO and logged no row → chats append their own `call` row, or end with a `Decision log row:` line the next scan copies (`PROJECT_INSTRUCTIONS.md`, `SCAN.md` Write step 3).
 - Dec 22: [accuracy] "Go elsewhere if the lift goes on hold" switched too fast → a routine avalanche hold gets a time to wait until (`playbook/chase-rules.md`).

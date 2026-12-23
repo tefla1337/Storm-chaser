@@ -94,7 +94,7 @@ jobs:
           `utah/<name>-png/<run>.png`: the same ensemble's plume picture for Alta-Collins (`alta`) and six Jackson
           and Colorado sites (lowercase plume code), shrunk to 64 colours, first copy kept (`pipeline/keep_runs.py`).
           `utah/<name>-fam/<run>.json`: its GEFS and ECMWF family means read by pixel from the original picture,
-          first reading kept, unverified (`pipeline/utah_fam_read.py`).
+          first reading kept, a refused one tried again by a newer reader, unverified (`pipeline/utah_fam_read.py`).
           Kept so stated ranges can be checked against what fell; nothing else archives these.
           TXT
           git config user.name "keep-runs"
