@@ -200,8 +200,8 @@ Two ski days in a row: the first day's after close is the second day's before fi
 
 #### Snow after the lifts close, in the brief
 At both looks, for each Colorado day-trip resort in play (a Tier 3 GO or WATCH, or a named candidate day) inside 60 h; else nothing. No new amount is judged; the 6" grade stays on the 24 h.
-- **Forecast:** beside our number for that morning's report, how much falls after the lifts close (4 pm to 5 am): `Winter Park: 6" on Tuesday's report, about 4.5" of it after the lifts close`. First the [single-morning number](#single-morning-number), then the newest timing row's `to_report`. If `to_report` is as much or more, write "all or nearly all of it after the lifts close", no number.
-- **No single-morning number** (a candidate only): give the total and its mornings, then `about 3.5" of it after the lifts close, by Tuesday's 5 am report`. No row for this.
+- **Forecast:** beside our number for that morning's report, how much falls after the lifts close (4 pm to 5 am): `Winter Park: 6" on Tuesday's report, about 4.5" of it after the lifts close`. First the [single-morning number](#single-morning-number), then the newest timing row's `to_report`; if that is as much or more, "all or nearly all of it after the lifts close", no number.
+- **No single-morning number** (a candidate only): give the total and its mornings, then `about 3.5" of it after the lifts close, by Tuesday's report` (same cap). No row for this.
 - **No timing row, or `to_report` blank:** "after the lifts close: timing not read". Never a guess, a 0 or a share.
 - **Winter Park, Snowmass:** say once, "stake cleared at 4 pm, so its morning number may already be mostly or only snow since the close" (`obs.json`).
 - **Reported,** in the morning brief: `Copper: 7" on the report, about 5" of it after the lifts closed`, from `snow_since_close` (Steamboat: the summit's). The others, once: "since the close: not published".

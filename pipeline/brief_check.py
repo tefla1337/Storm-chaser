@@ -338,7 +338,7 @@ class Check:
         refused = []
         days(read_timing(self.main), self.day, self.pm, refused)
         for site, day in refused:
-            self.miss(f"live/timing.csv: the {site or '?'} row for {day or '?'} is refused, so nothing is drawn for it (brief_visual.py says why): add a corrected one")
+            self.miss(f"live/timing.csv: the {site or '?'} row for {day or '?'} is refused, so nothing is drawn for it (brief_visual.py says why): add a corrected one (site or day mistyped: same amounts and basis)")
 
     def single_morning(self):
         for c in self.ahead("Colorado"):
