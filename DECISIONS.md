@@ -17,6 +17,7 @@ Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memor
 - When ECMWF and GEFS are far apart 3 to 8 days out, the brief shows both and starts the most likely at the middle, never at GEFS alone; in Colorado the middle is rounded to ECMWF's side (drafted on the card for PR 149, option "Merge and draft the rule"; merged on his yes, PR 150). → `playbook/model-trust.md` "ECMWF and GEFS far apart"
 
 ## 2026-12-22
+- 6"+ totals first due 4 to 9 report mornings out start at the wider range past storms needed, with the likely band and odds beside it (decision card for PR 154, option "Merge and start using it"). → `playbook/model-trust.md` "Ranges widen with distance"
 - Merge the range test and draft wider snow ranges for storms a week out (decision card for PR 151, option "Merge and draft the rule"). The draft comes to him before any brief changes. → `playbook/model-trust.md` "Ranges widen with distance", `research/backtest.md` "How wide should a range be"
 - Test how wide a brief's snow ranges should be, on past winters (ECMWF and GEFS) and, for this winter, on the Utah Snow Ensemble ("Should we also include the Utah Snow Ensemble in that?"; "Okay, yeah, I want to do that"). → `research/PLAN.md` §16; read in `research/backtest.md`, "How wide should a range be"
 - Save the Utah snow charts from before Dec 12 that the university still holds, about 215 MB (decision card, option "Save them"). → `runs-2026-27` `utah/`
