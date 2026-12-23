@@ -422,6 +422,8 @@ Copper, A-Basin and Winter Park at the resort, site <CODE>-resort (rrfs_save.py 
   built by the same code (windows, run choice, member rule, clocks, no-row rules) from <CODE>-resort instead of <CODE>. Own
   keys in the same two ledgers. Nothing switches over: no other row, table, pairing set or count reads them, and the Utah
   plume's rows (rrfs-utah) stay at the picture's point. A run saved before the point was added gives no row.
+  Runs before 2026-12-11 00z (RESORT_FIRST_RUN; the run's start, not the day it is scored on) are saved but not scored
+  until their reading rules are fixed in research/PLAN.md.
   "RRFS and HRRR at two points" on the scorecard: only site-days where both points have a scored row from the same run and
   label; water by label, snow on counted reports; never pooled over sites; RRFS_THIN applies. A parallel check, not a test.
   The nearer point differs by gauge, so distances are printed. Which point a later review leans on is settled by geography,
@@ -2392,6 +2394,7 @@ def build_rrfs_rows(store, sites_water, sites_snow, clocks, first_day, water_las
 
 
 RESORT = "-resort"                           # rrfs_save.RESORT: a site saved at its resort; also the sources built from it
+RESORT_FIRST_RUN = "2026121100"              # no resort row from an earlier run (header, "RRFS and HRRR at the resort")
 RRFS_WATER_SOURCES = ("rrfs", "rrfs" + RESORT)   # scored against SNOTEL water; the other RRFS sources against reports
 
 
@@ -2402,13 +2405,13 @@ def own_sites(store):
 
 def resort_rows(store, site_of, resorts, clocks, first_day, water_last, snow_last):
     """build_rrfs_rows on the save's <CODE>-resort values alone (header, "RRFS and HRRR at the resort"): rrfs-resort and
-    rrfs-model-resort rows."""
+    rrfs-model-resort rows. None from a run before RESORT_FIRST_RUN."""
     view = {**store, "b": {}, "bstat": {}, "a": {(run, site[:-len(RESORT)], m, var): t for (run, site, m, var), t
                                                 in store["a"].items() if site.endswith(RESORT)}}
     sites = sorted(own_sites(view))
     built, _, _ = build_rrfs_rows(view, [s for s in sites if s in site_of.values()], [s for s in sites if s in resorts],
                                   clocks, first_day, water_last, snow_last)
-    return [{**r, "source": r["source"] + RESORT, "point": r["site"] + RESORT} for r in built]
+    return [{**r, "source": r["source"] + RESORT, "point": r["site"] + RESORT} for r in built if r["run"] >= RESORT_FIRST_RUN]
 
 
 def score_rrfs(runs_dir, main_dir, obs_dir, water, site_of, src, last_day, now):
