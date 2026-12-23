@@ -168,6 +168,7 @@ Runs through the January 3, 2027 review. Skip dry periods, dates already ruled o
 | HRRR / HRRR-Snow (48 h on 00/06/12/18z, 18 h otherwise) | weather.utah.edu `t=hrrrext`, `t=hrrrqsf` | Arrival, peak hours and wind for the decisive phase at the resort | 2 frames |
 | Deterministic RRFS (84 h) | weather.utah.edu `t=rrfsext` | Tiebreaker only, when HRRR and the RRFS ensemble disagree on timing | 1 frame |
 
+- **HRRR and NBM snow by the hour, as text:** `flow` branch `latest/hours.md`, the Colorado day-trip resorts, Alta and Jackson, this ski day and the next (no image slot used). Read it for when the snow falls; a frame is then only for wind, arrival or another site. "missing" or "part" is a gap, not a dry spell.
 - **Which RRFS run:** each site's newest from `manifest.json` `products.rrfs.latest_by_site`, not `latest_complete_run`. Runs post ~5 h after their start: the morning scan usually has 06z (12z lands near 10 MT), the 17:17 look 18z. Check that run's actual age even if the archive job just ran: if it is more than ~12 h old or missing, open the live page once and say so in data gaps.
 - **More sites than plume slots:** give the slots to the site with the nearest decision deadline, then to the one where a check could change the call. Log each deferred site as `deferred` (not `unchanged`), with the reason. At 17:17 the starting point is the morning's already-informed call: grade only what the afternoon read changed.
 - **Elevation:** read the grid-point elevation in the plot header; it can sit hundreds of feet off the site.
@@ -189,7 +190,7 @@ Record one compact `Short-range trial` entry per look in the storm log (or the b
 
 #### When it falls
 At either look, for each Tier 3 candidate day inside 60 h and each resort in play there whose timing this run read hour by hour (the RRFS plume or HRRR), append one row to `live/timing.csv` (hours and columns: its header). NWS or NBM 6 h steps can check a split but can't make one.
-1. Read the source's snow in each block, and its total over the report mornings of our logged total that holds the day (5 am the day before the first report to 5 am of the last). For the RRFS, take them from the saved chart rows once the run is there (`runs-2026-27` `rrfs/<YYYYMMDD>.csv`, member `mean`, var `snow_utah`, a `verified` status, running total by `valid_utc`; 4 pm = 23Z, 9 am = 16Z, 5 am = 12Z in standard time), else off the plume. Hours before the run started come from the previous run. If the run ends before a block does, use a longer one.
+1. Read the source's snow in each block, and its total over the report mornings of our logged total that holds the day (5 am the day before the first report to 5 am of the last). For the RRFS, take them from the saved chart rows once the run is there (`runs-2026-27` `rrfs/<YYYYMMDD>.csv`, member `mean`, var `snow_utah`, a `verified` status, running total by `valid_utc`; 4 pm = 23Z, 9 am = 16Z, 5 am = 12Z in standard time), else off the plume. HRRR (the hour table in `flow` `latest/hours.md`) only if that page holds every hour of the total and of all three blocks: it starts at 4 pm the day before its first ski day, and has after close for that day only. Else take the RRFS as above; a block that is missing or part is never entered as 0. Hours before the run started come from the previous run. If the run ends before a block does, use a longer one.
 2. Factor = our most likely ÷ that total. Multiply all three blocks by it, the parts outside those mornings too, and round to the half inch.
 3. If the factor is below 0.5 or above 2: use the next hourly source, or write no row. With no logged total for the day, write no row.
 4. Move a block off that result only for a named reason (e.g. HRRR brings the burst in three hours later).
@@ -362,7 +363,7 @@ After appending today's `live/reported.csv` rows, run `python3 pipeline/score_fo
 - **Water** in inches at the site's SNOTEL (low–high ≈ 10th–90th percentile), the second measure; `conf` = the confidence you stated.
 - **Snow (the primary score):** `snow_ml` and `snow_lo`–`snow_hi` (≈10th–90th) are inches in the resort's own report at the site's primary resort (`pipeline/obs.json` "reports"), summed over the report mornings `snow_from`..`snow_to`: the same number and mornings the brief gives him ("Wednesday morning, Steamboat 3–8, most likely 5" → 5, 3, 8, Wed, Wed). Forecast that stake (Jackson: Rendezvous Bowl; Steamboat: the summit stake), not a summit grid point.
 - **Water at the stake:** where the scored stake has `"water": true` in `obs.json` "reports" (Jackson's Rendezvous Bowl), also give `pw_ml` and `pw_lo`–`pw_hi`: the water at that stake for the same report mornings, i.e. the water the snow number was built from. The scorecard shows the water error and the called and observed snow ratios; on those alone the brief must not say whether the water or the ratio caused a miss.
-- **Labels:** end every row with `method` = the current version in [Method version](#method-version) and `writer` = `<model>/<run>` (same section), e.g. `…,2026-12-22,2026-12-23,,,,m7,fable-5.2/scan`: a row with no plot water keeps its three empty `pw` fields so the labels land in the last two columns.
+- **Labels:** end every row with `method` = the current version in [Method version](#method-version) and `writer` = `<model>/<run>` (same section), e.g. `…,2026-12-22,2026-12-23,,,,m8,fable-5.2/scan`: a row with no plot water keeps its three empty `pw` fields so the labels land in the last two columns.
 
 #### Single-morning number
 When a Tier 3 GO or WATCH (either look) names one best ski day D, 1 to 3 days after today, each resort the call names (`site` and `alt_sites` in `live/decisions.csv`) also gets a row for the report of morning D alone, the number the 6" grade reads.
@@ -449,7 +450,7 @@ What the scan keeps from each expert post it read, in `live/experts.csv` (column
 
 ## Method version
 Every row in `live/forecasts.csv` says which method made it and who wrote it.
-- **`method`: current `m7`.** Versions are `m1`, `m2`, … in order, never reused. Bump to the next number in the commit that reaches `main` with a change to how a logged amount is made:
+- **`method`: current `m8`.** Versions are `m1`, `m2`, … in order, never reused. Bump to the next number in the commit that reaches `main` with a change to how a logged amount is made:
   - a rule card's Rule, When or Do line, or its Status, in `playbook/method.md`, `patterns.md`, `model-trust.md`, `sites/` or `forecasters/`; or
   - this file's §1 Read (what a forecast reads), §2 Think, or Write step 4 (what a row means).
   - Not a bump: evidence tags, Reviewed dates, cases, research, wording that changes nothing done, the brief's format, `chase-rules.md` and `decide.md` (they move the call, not the amount), pipeline code. When unsure, bump.

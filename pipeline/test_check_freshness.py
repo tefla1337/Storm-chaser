@@ -216,9 +216,30 @@ assert got == [{"run_utc": "2026122118", "model": "nbm"}] * 3
 assert [p.split("/")[-1] for p in asked[2:]] == [f"202612{d}.csv?ref=runs-2026-27" for d in (19, 20, 21)]
 cf.gh = real_gh
 
+# snow by the hour: the newest run held of each model, at most 16 h old, whatever the flow job's own commits say
+def hrs(run, models=("hrrr", "nbm")):
+    return ["cells.json"] + [f"{m}-{run}.json" for m in models]
+
+
+def hbad(names, when):
+    return cf.check_hours(names, parse(when))[1]
+
+
+assert hbad(hrs("2026122118"), "2026-12-22T10:00:00Z") == [] and hbad(hrs("2026122118"), "2026-12-22T10:01:00Z") == ["hrrr", "nbm"]
+assert hbad(hrs("2026122118") + hrs("2026122200", ["nbm"]), "2026-12-22T16:00:00Z") == ["hrrr"]
+assert hbad(["cells.json"], "2026-12-22T10:00:00Z") == ["hrrr", "nbm"] and hbad(None, "2026-12-22T10:00:00Z") == ["snow by the hour"]
+assert hbad(NOT_STARTED, "2026-12-24T23:00:00Z") == [] and hbad(NOT_STARTED, "2026-12-25T00:00:00Z") == ["snow by the hour"]
+assert hbad(NOT_STARTED, "2027-07-01T12:00:00Z") == [] and hbad(["cells.json"], "2027-11-01T10:00:00Z") == []   # off season; first hours of Nov 1
+assert hbad(hrs("2027053118"), "2027-06-01T21:00:00Z") == [] and hbad(hrs("2027053100"), "2027-06-01T05:59:00Z") == ["hrrr", "nbm"]   # off from Jun 1 MT
+assert hbad(hrs("2026122118") + ["page-failed"], "2026-12-22T10:00:00Z") == ["page"]   # runs held, but the page could not be built
+for top, sub, want in ((None, None, None), ("latest\nruns", None, NOT_STARTED), ("hours\nruns", None, None), ("hours", "a\nb", ["a", "b"])):
+    cf.gh = lambda path, jq, tries=3: sub if path.endswith("flow:hours") else top
+    assert cf.hours_names() == want
+cf.gh = real_gh
+
 # SNOTEL: the obs job commits even when the fetch got no data, so main() also reads the newest snapshot's `fetched`.
 # Run whole, with every other check green and `gh` faked for the two reads of the obs branch.
-for name in ("own_commit_date", "dispatches", "saved_runs", "pr_titles", "rules_candidates", "chart_log", "shortrange_rows"):
+for name in ("own_commit_date", "dispatches", "saved_runs", "pr_titles", "rules_candidates", "chart_log", "shortrange_rows", "hours_names"):
     assert hasattr(cf, name)
 cf.own_commit_date = lambda branch: now - timedelta(hours=1)
 cf.dispatches = lambda wf, when: 12
@@ -227,6 +248,7 @@ cf.pr_titles = lambda: []
 cf.chart_log = lambda when: charts(r2026121700=(7, 0, 0), r2026121706=(7, 0, 0))
 cf.rules_candidates = lambda when: None
 cf.shortrange_rows = lambda when: sr(["2026121706"])
+cf.hours_names = lambda: hrs("2026121712")
 
 
 def snap(fetched):
@@ -270,4 +292,7 @@ cf.chart_log = lambda when: charts(r2026121700=(7, 0, 0), r2026121706=(7, 0, 0))
 assert run(snap(ago(hours=1)))[0] == 0
 cf.shortrange_rows = lambda when: sr(["2026121606"])
 assert run(snap(ago(hours=1)))[0] == 1                                           # so does a stopped short-range save
+cf.shortrange_rows = lambda when: sr(["2026121706"])
+cf.hours_names = lambda: hrs("2026121618")
+assert run(snap(ago(hours=1)))[0] == 1                                           # and a stopped snow-by-the-hour page
 print("check_freshness: all tests passed")
