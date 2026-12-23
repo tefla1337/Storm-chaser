@@ -7,8 +7,10 @@ which the page takes the wind on top of Copper and Winter Park. A run already he
 WHICH WIND. HRRR's wind 80 m above its ground, read at the cell of each mountain's summit weather station and
 multiplied by one factor a station: HRRR's ground is smoother than the real one, so each leans its own way. Factors were learned on November 2026 and tested on
 Dec 1 to 15 by two studies: research/top_wind_check.py (Copper, Winter Park) and research/summit_test.py (the others). Speed and direction are judged apart:
-  "tested"     the speed missed by at least 10% less than the station's usual wind did. Thin at Copper, Steamboat and Snowmass.
-  "dirTested"  the direction was within 45 degrees in at least 80% of the hours of 10 mph or more. Steamboat had 76%, Highlands 61%.
+  "speed"  "good": missed by at least 10% less than the station's usual wind did. "fair": the same, but thinly (Copper, Steamboat, Snowmass). "rough": it didn't.
+  "side"   "good": the direction was within 45 degrees in at least 80% of the hours of 10 mph or more. "fair": 70 to 80% (Steamboat, 76%). "rough": less
+           (Highlands, 61%).
+  "tested" is whether the speed is better than rough.
 Where the speed failed, the factor is a guess. Highlands has none, because its own made December worse (seen afterwards). A-Basin's summit station stopped about
 Dec 12: its speed failed and its direction had 72%, so its direction rests on Loveland Pass, 3 miles away (75 of 76 hours). Loveland Pass also passed on speed, but
 with a factor of 0.63 against the summit's 1.16, so it says nothing about the speed on A-Basin's ridge.
@@ -30,23 +32,23 @@ import app_light as al  # noqa: E402
 import app_maps as am  # noqa: E402
 
 # the storm maps' keys: where snow, sun and temperature are read; the height it is for; HRRR's own ground there (read Dec 23 2026); "at": the station's place,
-# where that is another one; its speed factor; did the speed and the direction hold up in the test
+# where that is another one; its speed factor; how far the test bears out its speed and its direction
 TOPS = {"copper": {"lat": 39.47523, "lon": -106.15228, "ft": 12030, "ground": 10931,
-                   "by": 0.81, "speed": True, "way": True},
+                   "by": 0.81, "speed": "fair", "side": "good"},
         "winterpark": {"lat": 39.79453, "lon": -105.76393, "ft": 12480, "ground": 11523,
-                       "by": 0.92, "speed": True, "way": True},
+                       "by": 0.92, "speed": "good", "side": "good"},
         "abasin": {"lat": 39.6297, "lon": -105.8549, "ft": 13199, "ground": 12198,
-                   "at": (39.6245, -105.8763), "by": 1.16, "speed": False, "way": True},
+                   "at": (39.6245, -105.8763), "by": 1.16, "speed": "rough", "side": "good"},
         "steamboat": {"lat": 40.4560, "lon": -106.7402, "ft": 10572, "ground": 9758,
-                      "at": (40.4551, -106.7443), "by": 1.08, "speed": True, "way": False},
+                      "at": (40.4551, -106.7443), "by": 1.08, "speed": "fair", "side": "fair"},
         "snowmass": {"lat": 39.1574, "lon": -106.9662, "ft": 12685, "ground": 11410,
-                     "at": (39.1682, -106.9522), "by": 0.63, "speed": True, "way": True},
+                     "at": (39.1682, -106.9522), "by": 0.63, "speed": "fair", "side": "good"},
         "highlands": {"lat": 39.1291, "lon": -106.8769, "ft": 12383, "ground": 10942,
-                      "at": (39.1292, -106.8769), "by": 1, "speed": False, "way": False},
+                      "at": (39.1292, -106.8769), "by": 1, "speed": "rough", "side": "rough"},
         "altabird": {"lat": 40.5520, "lon": -111.6567, "ft": 11481, "ground": 9986,
-                     "at": (40.5611, -111.6452), "by": 0.96, "speed": False, "way": True},
+                     "at": (40.5611, -111.6452), "by": 0.96, "speed": "rough", "side": "good"},
         "jackson": {"lat": 43.5973, "lon": -110.8713, "ft": 10444, "ground": 8921,
-                    "at": (43.5965, -110.8691), "by": 0.91, "speed": False, "way": True}}
+                    "at": (43.5965, -110.8691), "by": 0.91, "speed": "rough", "side": "good"}}
 # the two whose wind the page shows: the average miss in the test, mph
 HILLS = {"CO070": {"top": "copper", "miss": 4, "at": "the weather station on top of Copper"},
          "CABTP": {"top": "winterpark", "miss": 7, "at": "the weather station above Berthoud Pass, a few miles from the lifts"}}
@@ -94,7 +96,7 @@ def past(had, k, run, now):
 
 
 def top(out, now):
-    """{"run", "gaps", "maps": {mountain: {"tested", "dirTested", "hours": [hour()]}}}: every hour of the newest whole run, from DIR/storm.json when that holds it, after the
+    """{"run", "gaps", "maps": {mountain: {"tested", "speed", "side", "source", "hours": [hour()]}}}: every hour of the newest whole run, from DIR/storm.json when that holds it, after the
     hours before it that an earlier run gave, back to 4 pm Mountain the day before (the snow since the lifts closed). When NOAA
     doesn't answer, or gives only part of the run, a whole run held from the last MAX_AGE hours stays. With none held, an hour that could not be read is left out
     and counted in "gaps", and the run is read again next time."""
@@ -126,6 +128,6 @@ def top(out, now):
         raise RuntimeError(f"no hour of HRRR's {am.iso(run)} run could be read")
     got[0] = {}
     new = {"run": am.iso(run), "gaps": gaps, "maps": {
-        k: {"tested": p["speed"], "dirTested": p["way"], "hours": past(had, k, run, now) + [hour(k, run + dt.timedelta(hours=f), got[f], got[f - 1]) for f in range(1, al.REACH + 1) if got[f]]} for k, p in TOPS.items()}}
+        k: {"tested": p["speed"] != "rough", "speed": p["speed"], "side": p["side"], "source": "HRRR", "hours": past(had, k, run, now) + [hour(k, run + dt.timedelta(hours=f), got[f], got[f - 1]) for f in range(1, al.REACH + 1) if got[f]]} for k, p in TOPS.items()}}
     path.write_text(json.dumps(new, separators=(",", ":")), encoding="utf-8")
     return new

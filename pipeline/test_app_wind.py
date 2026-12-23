@@ -57,7 +57,7 @@ def test_every_hour_at_every_mountain():
     assert sorted(asked) == list(range(1, 49)) and got["gaps"] == 0 and got["run"] == "2026-12-23T12:00Z" and set(got["maps"]) == set(aw.TOPS)
     cu, ab = got["maps"]["copper"], got["maps"]["abasin"]
     assert [k for k, m in got["maps"].items() if not m["tested"]] == ["abasin", "highlands", "altabird", "jackson"]
-    assert [k for k, m in got["maps"].items() if not m["dirTested"]] == ["steamboat", "highlands"] and len(cu["hours"]) == 48
+    assert [(k, m["side"]) for k, m in got["maps"].items() if m["side"] != "good"] == [("steamboat", "fair"), ("highlands", "rough")] and len(cu["hours"]) == 48
     assert cu["hours"][0]["t"] == "2026-12-23T13:00Z" and cu["hours"][-1]["t"] == "2026-12-25T12:00Z"
     assert cu["hours"][0]["mph"] == round(22.3694 * 0.81) and ab["hours"][0]["mph"] == round(22.3694 * 1.16)
     assert {h["snow"] for h in cu["hours"]} == {0.1} and cu["hours"][5]["sun"] == 500                          # an hour's snow, not the run's total
