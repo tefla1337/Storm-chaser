@@ -2046,14 +2046,14 @@ still works. It is not new evidence that the ensembles warn.
 these rules. **Gate:** the Jan 3 review of whether to keep, narrow or drop short-range models (`TODO.md`). What this can add there is one thing: whether
 either model's amounts ran clearly wet or dry at his hills, so that a number read off it is not taken at face value.
 
-**It cannot name the closer model, whatever it shows.** One fall holds too few storms: on the 70 station days Oct 2 to Dec 10 some gauge had 0.1"+ on
-39, in 17 runs of wet days, against the 20 non-tied storm blocks over three seasons that `ROADMAP.md` §3 asks for. NBM is not here (our
-stored NBM starts Dec 13), so nothing below says short range beats or trails it; §10 has HRRR against NBM. A pull of fall NBM is not proposed: it would meet the same few storms.
+**It cannot name the closer model, whatever it shows.** One fall is one season, and `ROADMAP.md` §3 asks for three before a model comparison counts; §6 asks for 20
+non-tied storm blocks. On the 71 station days Oct 2 to Dec 11 some gauge had 0.1"+ on 39, in 17 runs of wet days. NBM is not here (our stored NBM starts Dec 13), so
+nothing below says short range beats or trails it; §10 has HRRR against NBM. A pull of fall NBM is not proposed: it would meet the same few storms.
 
 **Seen before these rules.** Gauge totals and wet-day counts for the fall; that every run is saved. The scorecard has printed RRFS and HRRR water errors at the
 *plume* sites since Nov 26, so the plume-site pairs below (Loveland Basin, Berthoud Summit) are not blind for those days. No fall error at a resort point was computed or read.
 
-**Pairs: one gauge, one saved point, within 2.5 km (`CO_LOCATED_KM`).** Never the mean of two gauges, never pooled into one place.
+**Pairs: one gauge, one saved point, within 2.5 km (`CO_LOCATED_KM`).** A forecast is set beside its own gauge only, never beside the mean of two gauges.
 | Gauge | Read at | Apart |
 |---|---|---|
 | Copper Mountain | Copper, resort point | 2.1 km |
@@ -2061,36 +2061,39 @@ stored NBM starts Dec 13), so nothing below says short range beats or trails it;
 | Loveland Basin | A-Basin, plume site | 1.5 km |
 | Berthoud Summit | Winter Park, plume site | 0.9 km |
 
-**Winter Park's resort point is not graded:** its only gauge is 9.0 km away, at Berthoud Pass. Its forecasts enter only the last table below.
+**Winter Park's resort point is not graded:** its only gauge is 9.0 km away, at Berthoud Pass. Its fall runs are saved and stay unread here.
 
 - **Forecast:** water. RRFS = the mean of the control and every listed member; HRRR = its one run. **Main read: the night-before run** (the 18z of D-1); the
   morning-of run (06z of D) is printed beside it and decides nothing. Run choice, windows and no-row rules are the scorecard's (`score_forecasts.py` header, "RRFS rows"),
-  for runs of Oct 1 to Dec 10: night-before days Oct 2 to Dec 11, morning-of Oct 1 to Dec 10.
-- **Truth:** SNOTEL daily water (NRCS), D's value = the reading at the start of D+1 minus the one at the start of D (midnight PST, the 08Z the save holds). Fetched once
-  and stored with its date beside the results. A day with a missing reading, or a fall in the gauge, is left out for both models at that pair and counted.
-- **A day counts for both models or neither** at a pair. **Early** = days to Nov 2; **late** = from Nov 3, the day RRFS became operational (§6).
+  for runs of Oct 1 to Dec 10: night-before days Oct 2 to Dec 11, morning-of Oct 2 to Dec 10 (Oct 1 is left out: the gauges reset to zero for the new water year).
+- **Truth:** SNOTEL daily water (NRCS `PREC`), D's value = `PREC[D] − PREC[D−1]`: NRCS labels a daily reading by the day it ends, so this is
+  `backtest_score.snotel_water`, midnight to midnight PST, the 08Z the save holds. Fetched once and stored with its date beside the results. A day with either reading
+  missing, or a raw drop of more than 0.10" (§6), is left out for both models at that pair and counted; a smaller drop is 0.
+- **A day counts for both models or neither** at a pair. No fill, no weighting.
 
-**The reading: did a model run wet or dry?** Per model and pair, ratio = total forecast water ÷ total gauge water over all counted days, dry ones included.
-- **Ran wet:** the ratio is 1.33 or more at three or more of the four pairs; the four pairs' totals summed give 1.33 or more in the early part *and* the late part; and
-  still do over the whole fall with the one storm that adds most to forecast minus gauge taken out. **Ran dry:** the mirror, 0.75 or less, taking out the storm that adds most to gauge minus forecast.
+**The reading: did a model run wet or dry?** Night-before run only. Per model, **the ratio** = its water ÷ gauge water, each summed over all counted days (dry ones included) and all four pairs.
+- **Ran wet:** the ratio is 1.33 or more, and still is with one storm taken out: the one with the largest forecast minus gauge, summed over the four pairs, for that model.
+- **Ran dry:** the ratio is 0.75 or less, and still is without the storm with the largest gauge minus forecast. In a tie the earlier storm goes.
 - **Neither shown:** anything else. Never worded as "about right" or "unbiased".
+- *Storm* here: a run of consecutive dates on which any of the four gauges, or either model's night-before run at any pair's point, had 0.1"+. The same storms for both models.
 - Why a third: the gauges read in 0.1" steps and miss some windblown snow, which alone makes a model look wet. A smaller lean could be the gauge, so it gets no label.
-- *Storm* here: a run of consecutive dates on which any of the four gauges, or either model at any pair's point, had 0.1"+ (§6's block; the same storms for both models).
+- **How sharp it is** (invented falls the size of this one, 4,000 per case, at low, middle and high day-to-day noise; the noise is assumed): a model with no lean is called wet
+  0, 1 and 2% of the time and dry 0, 4 and 14%. One that runs 1.5 times wet is called wet 70, 41 and 26%, one at twice the gauge 100, 93 and 68%. So "neither shown" does not clear a
+  model, and a dry label is weaker than a wet one.
 
-**What a label can do.** One line at the Jan 3 review: "this fall <model>'s water ran about X times the gauge near <places>". A change to how a brief reads that model's amounts
-is proposed only if the winter days (Dec 12 on, the same four pairs and ratio, from the stored ledgers) lean the same way (above 1 for wet, below 1 for dry); Aybars decides. No rule
+**What a label can do.** One line at the Jan 3 review: "this fall <model>'s water ran about X times the gauges, over the four pairs". A change to how a brief reads that model's amounts
+is proposed only if the winter days, Dec 12 to Jan 1, earn the same label by the same rule from the stored ledgers (same pairs, same night-before run); Aybars decides. No rule
 card, no model weight, no correction factor, and nothing about snow inches: this is water. Neither shown changes nothing.
 
 **Printed beside, no label, no verdict.**
-1. Per model and pair: days, wet days (gauge 0.1"+), both totals, average miss on all days and on days the gauge or either model had 0.1"+.
+1. Per model, pair and run (night-before, morning-of): days, wet days (gauge 0.1"+), both totals. The night-before totals also split at RRFS going operational: days to Nov 3, and from
+   Nov 4 (the first whose night-before run, 18z Nov 3, is operational).
 2. Every day a gauge had 0.3"+, one line each: gauge, RRFS, HRRR. Picked by what fell, so it shows misses and not false alarms; the page says so. Beside it, the days
    either model said 0.3"+ and the gauge had under 0.1".
-3. How many storms each model was nearer on (average miss over the pairs), as a count with its total. No test and no "closer" in the text.
-4. For all three resorts, forecast water at the resort ÷ at the plume site, per model: how much the old point misstated the hill, by the model's own account. No gauge is involved.
 
 **The live scorecard stays as it is.** Its resort rows keep starting with runs of Dec 11 (`RESORT_FIRST_RUN`); the fall is read once, on its own page, and never added to those rows.
 
-**Order of work.** (1) A short script that reads the save and the gauges, tested on invented data: a planted wet model is labelled, one wet at two pairs or in one part or through one storm is not,
+**Order of work.** (1) A short script that reads the save and the gauges, tested on invented data: a planted wet model is labelled, one wet through a single storm is not,
 swapping the models swaps the labels, a missing day drops for both. (2) It first prints counts only (days, storms, days left out). (3) One run, one reading in `research/backtest.md`, before Jan 3.
 One PR, one builder and one reviewer on different models.
 
