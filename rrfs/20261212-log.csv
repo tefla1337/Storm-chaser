@@ -13,6 +13,7 @@ run_utc,site,part,status,detail
 2026121206,*,A,members,n=5 listed besides the control: m001 m002 m003 m004 m005
 2026121206,*,A,fetch,requests=326 MB=97.7
 2026121206,*,A,done,"requests=326 MB=97.7 fetches=1 leads=1,2,5,6,7,24,25,26,29,30,31,48,49,50,53,54,55,60"
+2026121206,*,A,fill,648 rows added at CABTP-resort CO070-resort SCEC2-resort; requests=324 MB=97.7; 0 stored values differ from the file now
 2026121206,CABTP,B,absent,no picture on the plumes branch by 96 h after the run (none can arrive later)
 2026121206,CLN,B,absent,no picture on the plumes branch by 96 h after the run (none can arrive later)
 2026121206,CO070,B,absent,no picture on the plumes branch by 96 h after the run (none can arrive later)
@@ -22,9 +23,11 @@ run_utc,site,part,status,detail
 2026121206,STORM,B,absent,no picture on the plumes branch by 96 h after the run (none can arrive later)
 2026121206,*,H,fetch,requests=24 MB=8.7
 2026121206,*,H,done,"requests=24 MB=8.7 fetches=1 leads=1,2,5,24,25,26,29,30"
+2026121206,*,H,fill,48 rows added at CABTP-resort CO070-resort SCEC2-resort; requests=24 MB=8.7; 0 stored values differ from the file now
 2026121212,*,A,members,n=5 listed besides the control: m001 m002 m003 m004 m005
 2026121212,*,A,fetch,requests=254 MB=87.6
 2026121212,*,A,done,"requests=254 MB=87.6 fetches=1 leads=1,18,19,20,23,24,25,42,43,44,47,48,49,60"
+2026121212,*,A,fill,504 rows added at CABTP-resort CO070-resort SCEC2-resort; requests=252 MB=87.6; 0 stored values differ from the file now
 2026121212,CABTP,B,absent,no picture on the plumes branch by 96 h after the run (none can arrive later)
 2026121212,CLN,B,absent,no picture on the plumes branch by 96 h after the run (none can arrive later)
 2026121212,CO070,B,absent,no picture on the plumes branch by 96 h after the run (none can arrive later)
@@ -34,9 +37,11 @@ run_utc,site,part,status,detail
 2026121212,STORM,B,absent,no picture on the plumes branch by 96 h after the run (none can arrive later)
 2026121212,*,H,fetch,requests=12 MB=4.9
 2026121212,*,H,done,"requests=12 MB=4.9 fetches=1 leads=1,23,24,25"
+2026121212,*,H,fill,24 rows added at CABTP-resort CO070-resort SCEC2-resort; requests=12 MB=4.9; 0 stored values differ from the file now
 2026121218,*,A,members,n=5 listed besides the control: m001 m002 m003 m004 m005
 2026121218,*,A,fetch,requests=236 MB=79.9
 2026121218,*,A,done,"requests=236 MB=79.9 fetches=1 leads=12,13,14,17,18,19,36,37,38,41,42,43,60"
+2026121218,*,A,fill,468 rows added at CABTP-resort CO070-resort SCEC2-resort; requests=234 MB=79.9; 0 stored values differ from the file now
 2026121218,CABTP,B,absent,no picture on the plumes branch by 96 h after the run (none can arrive later)
 2026121218,CLN,B,absent,no picture on the plumes branch by 96 h after the run (none can arrive later)
 2026121218,CO070,B,absent,no picture on the plumes branch by 96 h after the run (none can arrive later)
@@ -46,3 +51,4 @@ run_utc,site,part,status,detail
 2026121218,STORM,B,absent,no picture on the plumes branch by 96 h after the run (none can arrive later)
 2026121218,*,H,fetch,requests=6 MB=2.9
 2026121218,*,H,done,"requests=6 MB=2.9 fetches=1 leads=14,38"
+2026121218,*,H,fill,12 rows added at CABTP-resort CO070-resort SCEC2-resort; requests=6 MB=2.9; 0 stored values differ from the file now
