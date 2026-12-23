@@ -62,6 +62,11 @@ CENTERS = re.compile("|".join(CENTER.values()))
 # The Colorado lines check: a date in front of the resort; words and places that make a clause one about snow already on the ground
 LEAD_DATE = re.compile(r"^(?:(?:(?:Mon|Tues?|Wed(?:nes)?|Thu(?:rs)?|Fri|Sat(?:ur)?|Sun)(?:day)?\b|\d+/\d+\b|(?:" + "|".join(MONTHS) + r")[a-z]*\.? \d+\b)[\s,:+–—()|-]*)+")
 FELL = re.compile(r"\b(?:reported|fell|fallen|got|picked up|measured|came in|since (?:the )?(?:lifts )?clos)|\"\s+(?:this morning|so far|already)\b", re.I)
+# ... where a line that has such a clause is cut, what is a base depth, and an amount in words
+PIECE = re.compile(r"(?<=[.;,])\s+|\s*[()|]\s*|\s+(?:and|plus|but|then|after|with)\s+|(?<=on top of)\s+", re.I)
+BASE = re.compile(rf'(?:{NUM}\s*[–-]\s*)?{NUM}"\s+(?!(?:at|near|by|on|around)\s+the\s+base\b)(?:[\w-]+\s+){{0,2}}(?:base|snowpack|depth|deep|on the ground)(?![\w-])'
+                  rf'|\b(?:base|snowpack|depth)(?:\s+(?:depth|of|is|at|now|near|about))*[:\s~]*{NUM}"', re.I)
+INCHES = r"\b(?:an?|half|one|two|three|four|five|six|few|couple(?: of)?|several)(?: (?:an|more))? inch(?:es)?\b"
 
 
 def norm(s):
@@ -440,7 +445,8 @@ class Check:
 
     def avalanche_lines(self, text):
         """[(whose, words)] of the avalanche lines. whose: the region whose center the line names (a line naming two is cut at each name), or,
-        with no center named, the set of regions it could be for: those it names and the one whose section it sits in, else any."""
+        with no center named, the set of regions it could be for: those it names and the one whose section it sits in, else any. A line naming two
+        is cut only when each center comes before a rating of its own; else ("moderate (CAIC), low (UAC)") it is by hand for all it names."""
         out, section = [], None
         for x in text.split("\n"):
             if x.startswith("## "):
@@ -452,29 +458,47 @@ class Check:
             if len({r for _, r in named}) < 2:
                 out.append((named[0][1] if named else set(regions_in(x)) | ({section} if section else set()) or set(REGIONS), x))
                 continue
-            for (i, r), (j, _) in zip(named, named[1:] + [(len(x), None)]):
-                out.append((r if re.search(RATING, x[i:j], re.I) else {r}, x[i:j]))   # "CAIC and BTAC: moderate" can't be cut: by hand
+            named = [n for k, n in enumerate(named) if not k or n[1] != named[k - 1][1]]      # "CAIC (Colorado Avalanche ...)" is one name
+            cuts = [(r, x[i:j]) for (i, r), (j, _) in zip(named, named[1:] + [(len(x), None)])]
+            if re.search(RATING, x[:named[0][0]], re.I) or not all(re.search(RATING, c, re.I) for _, c in cuts):
+                cuts = [({r for r, _ in cuts}, x)]
+            out += cuts
         return out
 
     def colorado_lines(self):
         """One line per Colorado resort when its pages, read today, showed snow (SCAN.md, "Colorado by resort"): a line that starts with the
-        resort (a date may come first), alone or in a list, then an amount, a dash or a word for none. A clause on snow already down (FELL) doesn't
-        count. 1"+ at any of them counts as snow. Whose number it is isn't checked."""
+        resort (a date may come first), alone or in a list, then an amount, a dash or a word for none. What fell (FELL) and a base depth don't
+        count; in a line that has either, a lone amount with no range and no day ahead is by hand. 1"+ at any of them counts as snow. Whose number
+        it is isn't checked."""
         if self.pm or not any(sf.source_of(r) == "opensnow-model" and sf.SLICE_REGION.get(r["site"].strip()) == "Colorado"
                               and (sf.num(r["snow_ml"]) or 0) >= 1 for r in self.all_rows):
             return
-        said = set()
+        ahead = [self.issued + dt.timedelta(n) for n in range(1, 6)]
+        ahead = "|".join([f"{d:%a}(?:[a-z]*day)?" for d in ahead] + [f"{d.month}/{d.day}" for d in ahead] + [f"{MONTHS[d.month - 1]}[a-z]* {d.day}" for d in ahead])
+        clear = re.compile(rf'{NUM}\s*[–-]\s*{NUM}|\b(?:{ahead}|tonight|tomorrow|weekend|more|another|on top of)\b', re.I)
+        amount = re.compile(rf"{NUM}(?:\"|\s*(?:inch(?:es)?\b|in(?=[.,;)|]|\s*$)))|{INCHES}", re.I)
+        none = re.compile(r"\b(?:none|nothing|no (?:new )?snow|trace|dusting|quiet|dry(?=[.;,]|$|\s+(?:until|till|through|to|for|all|from|on|by|then|and|again|this)\b))(?!\w)", re.I)
+        said, unsure = set(), set()
         for x in (body(self.secs, "Colorado") or "").split("\n"):
             x = re.sub(r"^[\s\-+|]+", "", x.replace("*", "").replace("Arapahoe Basin", "A-Basin"))
             lead, rest = re.match(r'([^:|"\d–—]*)(.*)', LEAD_DATE.sub("", x)).groups()
-            if FELL.search(lead):
-                continue
-            rest = " ".join(c for c in re.split(r"(?<=[.;,])\s+", rest) if not FELL.search(c))
-            if (re.search(rf"{NUM}(?:\"|\s*(?:inch(?:es)?\b|in(?=[.,;)|]|\s*$)))", rest) or re.search(r"^[:|\s]*(?:[–—-]+\s*(?=[|.,;(]|$)|0(?![\d.–-]|\s*(?:°|%|mph)))", rest)
-                    or re.search(r"\b(?:none|nothing|no (?:new )?snow|trace|dusting|quiet|dry(?=[.;]|$))\b", f"{lead} {rest}", re.I)):
-                said |= {s for s, n in NAMES.items() if re.search(rf"\b{re.escape(n)}\b", lead)}
+            verb = FELL.search(lead)                                            # 'Copper reported 7", and 2–4" Saturday'
+            past = verb or FELL.search(rest) or BASE.search(rest)
+            pieces = PIECE.split((verb.group(0) if verb else "") + BASE.sub("", rest)) if past else [rest]
+            pieces = [c for c in pieces if not FELL.search(c)]
+            got = [c for c in pieces if amount.search(c)]
+            here = {s for s, n in NAMES.items() if re.search(rf"\b{re.escape(n)}\b", lead)}
+            if (any(not past or clear.search(c) for c in got) or any(map(none.search, pieces if verb else [lead + " " + rest] if not past else [lead] + pieces))
+                    or not verb and re.search(r"^[:|\s]*(?:[–—-]+\s*(?=[|.,;(]|$)|0(?!\d|\.\d|\s*(?:[–\"-]|to\b|°|%|mph|deg)))", rest)):
+                said |= here
+            elif got:
+                unsure |= here
         for site, name in NAMES.items():
-            if sf.SLICE_REGION[site] == "Colorado" and site not in said:
+            if sf.SLICE_REGION[site] != "Colorado" or site in said:
+                continue
+            if site in unsure:
+                self.hand(f"{name}: its line in the Colorado section has an amount beside what fell or a base depth; is it the forecast?")
+            else:
                 self.miss(f"{name}: no line of its own in the Colorado section (its amount, or a dash)")
 
     def files(self):

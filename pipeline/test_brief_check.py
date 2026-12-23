@@ -296,9 +296,14 @@ def test_avalanche_line_is_the_regions_own():
     assert "MISS" in asked((B, "(CAIC, Vail and Summit): cons", "danger: cons"), (B, "GO.** See Colorado.", "GO.**"))[1]   # that, in Colorado's: no help to Jackson
     for both, left in (("Avalanche: CAIC unavailable; BTAC moderate.", "Colorado: its avalanche line says unavailable"),
                        ("Avalanche: CAIC moderate; BTAC unavailable.", "Jackson: its avalanche line says unavailable"),
-                       ("Avalanche: CAIC and BTAC moderate.", "Colorado: is its avalanche line from CAIC")):
+                       ("Avalanche: CAIC (Colorado Avalanche Information Center) unavailable; BTAC moderate.", "Colorado: its avalanche line says unavailable")):
         out = asked((B, co, f"- {both}\n"))
         assert len(out) == 1 and "BY HAND" in out[0] and left in out[0], out
+    # a rating before its center, or shared by two: whose is whose is for a person, at both
+    for both in ("Avalanche: unavailable (CAIC), moderate (BTAC).", "Avalanche: moderate (BTAC), unavailable (CAIC).", "Avalanche: CAIC, unavailable (UAC), moderate (BTAC).",
+                 "Avalanche: CAIC and BTAC moderate."):
+        out = asked((B, co, f"- {both}\n"))
+        assert len(out) == 2 and all("BY HAND" in x and "is its avalanche line from" in x for x in out), (both, out)
 
 
 def test_colorado_line_per_resort():
@@ -313,11 +318,18 @@ def test_colorado_line_per_resort():
     assert said('**Today:** Snowmass and Copper reported 7".', '**Season:** A-Basin 22" base.', "- Steamboat: see Friday.") == ["Steamboat", "A-Basin", "Copper", "Snowmass"]
     every = ["Steamboat", "A-Basin", "Copper", "Snowmass"]
     for ok in ("{}: 0", "{}: 1-2 inches", "{}: 1–2 in.", "{}: quiet", "{} stay quiet until Friday.", "Tue 12/22 {}: 3\"", "**Sat 12/26 – Sun 12/27:** {}, 2–4\"", "Dec 22: {}: –",
-               "{}: 7\" fell overnight; 2–4\" more today."):
+               "{}: 7\" fell overnight; 2–4\" more today.", "{}: – (7\" fell today)", "{}: 2–4\" Saturday on top of the 7\" that fell today.",
+               "{}: 3\" on top of the 7\" that fell today.", "{}: 7\" fell today and 3\" Friday night.", "{} reported 7\", and 2–4\" is due.", "{}: 2–4\" on a 22\" base",
+               "{}: 0.", "{}: 0", "| {} | 7\" reported | 2–4\" |", "{}: about an inch Friday night.", "{}: a couple of inches", "{}: dry until Friday night.", "{}: 1–3\" at the base"):
         assert said(ok.format("Steamboat, A-Basin, Copper and Snowmass")) == [], ok
     for no in ("{} reported 7\" this morning.", "{}: 7\" this morning.", "{}: 5\" since the lifts closed", "Tue 12/22 {}: 7\" fell.", "{}: nothing fell.", "{} — 7\" reported",
-               "{}: 0 °F", "{}: 0–10 °F", "{}: 0.5 miles", "{}: 3 in the morning"):
+               "{}: 0 °F", "{}: 0–10 °F", "{}: 0.5 miles", "{}: 3 in the morning",
+               "{}: 22\" base", "{}: 22\" on the ground", "{}: base 22\", 57% open", "{}: a settled base of 22\"", "{}: 7\" fell on a 22\" base", "{}: an inch fell", "{}: dry snow", "{}: 0 to 10 °F"):
         assert said(no.format("Steamboat, A-Basin, Copper and Snowmass")) == every, no
+    # an amount beside a report, with nothing to say it is still to come: neither a pass nor a miss
+    for maybe in ("{}: 2\" (0\" since close)", "{} reported 4\" up top and 4\" lower down", "{}: 7\" (reported)", "{}: 26\" base, 2\" new"):
+        out = [x for x in run(pages(4), (B, "- Avalanche (CAIC", "- " + maybe.format("Steamboat, A-Basin, Copper and Snowmass") + "\n- Avalanche (CAIC"))]
+        assert len(out) == 4 and all("BY HAND" in x and "is it the forecast?" in x for x in out), (maybe, out)
 
 
 def test_did_you_ski_is_not_a_call():
@@ -489,15 +501,15 @@ def test_times():
     assert run({**FILES, D: FILES[D] + did.format("17:59")}) == []
 
 
-def test_real_dec_19_to_22_colorado_lines_and_evening_go():
-    for day in ("2026-12-19", "2026-12-20", "2026-12-21", "2026-12-22"):
-        for pm in ([], ["--afternoon"]):
+def test_real_dec_19_to_23_colorado_lines_and_evening_go():
+    for day in ("2026-12-19", "2026-12-20", "2026-12-21", "2026-12-22", "2026-12-23"):
+        for pm in ([], ["--afternoon"]) if day < "2026-12-23" else ([],):
             buf = io.StringIO()
             with contextlib.redirect_stdout(buf):
                 bc.main(["--issued", day] + pm, now=mt("2026-12-23", "08:00"))
             out = buf.getvalue()
             missing = [n for n in ("Steamboat", "Winter Park", "A-Basin", "Copper", "Snowmass") if f"MISS: {n}: no line of its own" in out]
-            assert missing == (["A-Basin", "Copper", "Snowmass"] if day == "2026-12-22" and not pm else []), out
+            assert missing == (["A-Basin", "Copper", "Snowmass"] if day >= "2026-12-22" and not pm else []), out
             if day == "2026-12-22":
                 assert ("GO in Colorado" in out) != bool(pm), out                # skied that day: the evening asks for neither line
 
