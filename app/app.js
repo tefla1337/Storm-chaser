@@ -710,7 +710,10 @@
      From the first evening edition on (D.evening, set by the scorer's EVENING_START), tonight's should be in by 8 pm. */
   function oldWords() {
     const now = new Date().toISOString(),
-      E = D.evening;
+      E = D.evening,
+      wrote = E?.words || D.brief.day;
+    /* A saved copy can't know what has come in since, and nothing on it is still updating. */
+    if (SET) return wrote < mtDay(now) ? `<p class="late"><b>These words are from ${dayName(wrote)}.</b></p>` : "";
     if (E && mtDay(now) >= E.start) {
       const tonight = mtHour(now) >= 20,
         from = E.words || D.brief.day,
