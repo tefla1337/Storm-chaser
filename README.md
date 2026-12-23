@@ -9,7 +9,9 @@ mountain. It never touches GO / WATCH / SKIP and is not for the backcountry.
   `highlands`, `altabird:Alta`, `altabird:Snowbird`, `jackson`.
 - **Finished drawing:** the map canvas gets `data-drawn="<key>"` (without the part after the colon).
 - **Our forecast:** the page reads `../data/storm.json` (hourly wind, snow, sun and temperature for the top of each mountain) and sets the
-  wind and kind of day from it; rules in `make/RULE-6.md`, made-up test storms from `make/mkstorm.py`. With no file, a broken one or a run
+  wind and kind of day from it; rules in `make/RULE-6.md` and, for the wind, `make/RULE-7.md` (each snowy hour is scored by its own wind).
+  Made-up test storms come from `make/mkstorm.py`. Alta and Snowbird read `alta` and `snowbird`, else `altabird`. A map's `side` and `speed`
+  (`good`, `fair`, `rough`) set the trust notes, and `source` names or credits a wind that is not HRRR's. With no file, a broken one or a run
   over 14 hours old, the viewer picks by hand.
 - **Open and groomed runs:** `python make/resort.py maps/status.json` reads the resorts' own public lists (no keys) and writes
   `{mountain: {"d": date, "r": {run: g|p|o|h|c}}}`: groomed, partly groomed, open and not groomed, partly open, closed. The page reads it beside
@@ -19,8 +21,9 @@ mountain. It never touches GO / WATCH / SKIP and is not for the backcountry.
   of a terrain rule and a WindNinja run); areas `areas`; pictures `photo`, `tex`, `draw3`; sun `sun`; `fine`; blue-run areas and per-run scores `blues`; run ratings
   `rates`; then `appbuild.py <folder>` bundles the font and three.js and adds the "Experimental" line. The page's own
   source is `maps/index.html`. The scripts read work files that are not here, so treat them as the record of the method.
-- **Rules fixed before results:** `make/CLAIMS.md`, `RULE-5.md`, `SUN-CLAIMS.md`, `RULE-4.md`.
-- **Checks:** `make/plans.js` (needs `site/` served on port 8130) writes every plan; `make/chk.py` looks for unsafe or contradictory ones.
+- **Rules fixed before results:** `make/CLAIMS.md`, `RULE-5.md`, `SUN-CLAIMS.md`, `RULE-4.md`, `RULE-6.md`, `RULE-7.md`.
+- **Checks:** `make/plans.js` (needs `site/` served on port 8130) writes every plan; `make/chk.py` looks for unsafe or contradictory ones; `make/st7.js` and
+  `make/warn.js` print and recompute plans for made-up storms.
 - **Sources:** USGS 3DEP terrain and aerial photos, USFS tree cover, OpenStreetMap runs and lifts (ODbL), run ratings
   from each resort's own list and OpenStreetMap where a list lacks the run. three.js r128 is MIT, Barlow is OFL.
 

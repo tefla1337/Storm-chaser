@@ -31,6 +31,16 @@ for k,v in C['corrected']['maps'].items():
     v['dirTested']=k not in('steamboat','highlands')
     for x in v['hours']:x['mph']=13
 C['uncorrected']=json.loads(json.dumps(C['corrected']));[v.pop('dirTested') for v in C['uncorrected']['maps'].values()]
+C['utah']=json.loads(json.dumps(C['west']));U=C['utah']['maps'];U['alta']=json.loads(json.dumps(mk(RUN,lambda i,l:(180,30,.5 if 8<i<20 else 0,800,15))['maps']['altabird']));U['alta'].update(side='good',speed='fair',source='University of Utah')
+for v in U['copper']['hours']:v['gust']=55
+C['oneturn']=mk(RUN,lambda i,l:(200 if i<14 else 330,20,.4 if 6<i<22 else 0,100,15))
+C['burst']=mk(RUN,lambda i,l:(270,45 if 9<i<13 else 10,.37 if 9<i<13 else .2 if i<20 else 0,0,15))
+C['opposed']=mk(RUN,lambda i,l:(90 if i<12 else 270,35,.4 if i<19 else 0,0,15))
+C['rotate']=mk(RUN,lambda i,l:(135*i,25,.4 if i<19 else 0,0,15))
+C['circle']=mk(RUN,lambda i,l:((180+360*(i-7)/12)%360,25,.4 if 7<=i<19 else 0,0,15))
+C['four']=mk(RUN,lambda i,l:((225+45*(i-9),35,.29) if 9<=i<13 else (270,6,.2 if 13<=i<18 else 0))+(0,15))
+C['small']=mk(RUN,lambda i,l:(292.5,45,.18 if 8<=i<13 else 0,0,15))
+C['odd']=json.loads(json.dumps(C['west']));O=C['odd']['maps'];O['highlands'].update(side='unknown',speed=3);O['alta']={'hours':[]};O['snowbird']={'tested':False}
 C['rain']=mk(RUN,lambda i,l:(180,35,.01,0,37))
 C['dst']=mk('2027-03-13T18:00Z',lambda i,l:(270,20,.2,100,25))
 C['nojack']=json.loads(json.dumps(C['west']));del C['nojack']['maps']['jackson'];C['nojack']['maps']['abasin']={'tested':False};C['nojack']['maps']['steamboat']['hours'][30]['temp']=None
