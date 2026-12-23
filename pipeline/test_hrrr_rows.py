@@ -10,7 +10,8 @@ and windows, no substitute run, RRFS rows unchanged by part H; Blend rows (newes
 older one, all 24 hours); the system's single-day call; the pairing (a day missing a member leaves the set, one
 observation, co-located only, counted snow only); and end to end: HRRR-only storms still listed as having no
 forecast logged, a rerun adds nothing to the ledgers, and the RRFS section, ledger and every other output are
-the same with and without HRRR and the Blend."""
+the same with and without HRRR and the Blend. The resort points (Dec 22 2026): part H's fill, and the *-resort rows,
+their two-point block, and everything else unchanged beside them."""
 import contextlib
 import csv
 import datetime as dt
@@ -144,6 +145,30 @@ b = Bucket()
 haf.fetch_run(Client(threads=2, retries=1, opener=b), "hrrr", dt.datetime(2024, 1, 15, 0), haf.Grid([dict(p) for p in PTS]),
               fake_decoder)
 check(leads_called(b) == sorted(haf.HOURS[0]), "the research pull's default leads are unchanged")
+
+
+# --- resort points (rrfs_save.py header, RESORT POINTS): part H's fill, and reopen without it
+with tempfile.TemporaryDirectory() as tmp:
+    run, now = dt.datetime(2026, 12, 12, 12), dt.datetime(2026, 12, 16, 0)
+    store, more = rs.Store(tmp), PTS + [{"code": "STORM-resort", "lat": 40.46, "lon": -106.75}]
+    rs.do_part_h(store, Client(threads=2, retries=1, opener=Bucket(gone={25})), haf.Grid([dict(p) for p in PTS]), run, now, fetch)
+    old_rows, old_log = store.rows("2026121212"), store.log("2026121212")
+    b = Bucket(gone={25})
+    check(rs.do_fill(store, "H", Client(threads=2, retries=1, opener=b), haf.Grid([dict(p) for p in more]), run, fetch=fetch) == "filled"
+          and leads_called(b) == [1, 23, 24], "a part H fill fetches the leads the run holds, not its gap")
+    rows = store.rows("2026121212")
+    check([x for x in rows if x in old_rows] == old_rows and [x for x in store.log("2026121212") if x["status"] != "fill"] == old_log
+          and [x["site"] for x in rows if x not in old_rows] == ["STORM-resort"] * 6, "it adds the new site's rows and changes nothing stored")
+    b = Bucket()
+    check(rs.do_fill(store, "H", Client(threads=2, retries=1, opener=b), haf.Grid([dict(p) for p in more]), run, fetch=fetch) == "skipped"
+          and not b.calls, "a second fill costs no request")
+with tempfile.TemporaryDirectory() as tmp:
+    store = rs.Store(tmp)
+    rs.do_part_h(store, Client(threads=2, retries=1, opener=Bucket(gone={25})), haf.Grid([dict(p) for p in PTS]), run, now, fetch)
+    b = Bucket()
+    rs.do_part_h(store, Client(threads=2, retries=1, opener=b), haf.Grid([dict(p) for p in more]), run, now, fetch, reopen=True)
+    check(leads_called(b) == [25] and not [x for x in store.log("2026121212") if x["status"] == "gap"],
+          "reopen_gaps on a run without the resort point fetches its gap only and logs no gap for the point")
 
 
 # ------------------------------------------------------------------ 3. part H in the publish merge and the consistency check
@@ -469,4 +494,97 @@ with tempfile.TemporaryDirectory() as tmp:
     check(len(blend_ledger(t)) == 3 and blend_ledger(t)[-1]["obs"] == "0.4",
           "snapshots no longer on hand: the score is kept, not invalidated")
 
+# ------------------------------------------------------------------ 9. RRFS and HRRR at the resort (scorer header)
+# CO070 has a report clock, CABTP none; each is saved at <CODE> and, with other numbers, at <CODE>-resort.
+def two_points(t, resort=True, kind="reported", skip=()):
+    write(t / "main/live/forecasts.csv", HEAD + EARLY)
+    write(t / "main/live/reported.csv", "# c\n" + REP_HEAD + f"2026-12-15,copper,8,{kind},,,,2026-12-15,,report,\n"
+          "2026-12-15,winterpark,5,reported,,,,2026-12-15,,report,\n")
+    write(t / "main/pipeline/obs.json", json.dumps({
+        "sites": [{"code": c, "stations": [{"name": f"Gauge {c}", "lat": 40.4646, "lon": -106.7359}]} for c in ("CO070", "CABTP")],
+        "reports": {"CO070": [{"slug": "copper", "primary": True, "report_mt": "05:00"}], "CABTP": [{"slug": "winterpark", "primary": True}]}}))
+    write(t / "main/pipeline/flow.json", json.dumps({"sites": [
+        {"code": c, "name": n, "lat": 40.0, "lon": -106.0, "fcst_point": {"lat": 40.1, "lon": -106.0, "name": f}}
+        for c, n, f in (("CO070", "Vail Pass", "Copper Mountain"), ("CABTP", "Berthoud Pass", "Winter Park"))]}))
+    write(t / "main/pipeline/plumes.json", json.dumps({"rrfs_sites": ["CO070", "CABTP"]}))
+    write(t / "obs/daily/2026-12-17.json", json.dumps({"stations": {
+        f"{i}:CO:SNTL": {"site": c, "daily_water": DAYS, "daily_depth": {}} for i, c in ((1, "CO070"), (2, "CABTP"))}}))
+    (t / "flow").mkdir(parents=True, exist_ok=True)
+    rows, logs = [], []
+    for part, base in (("A", rrfs_part()), ("H", hrrr_part())):
+        logs += base[1]
+        for c in ("CO070", "CABTP"):
+            rows += [{**r, "site": c} for r in base[0]]
+            if resort:
+                rows += [{**r, "site": f"{c}-resort", "value_in": f"{2 * float(r['value_in']):.4f}", "point_lat": "40.5"} for r in base[0]
+                         if (r["part"], r["member"], r["run_utc"]) not in skip]
+    write_runs(t / "runs", rows, logs)
+
+
+def led(t, name):
+    return list(csv.DictReader((t / f"obs/scores/{name}.csv").open()))
+
+
+BLOCK = "### RRFS and HRRR at two points"
+with tempfile.TemporaryDirectory() as tmp:
+    a, b = pathlib.Path(tmp) / "a", pathlib.Path(tmp) / "b"
+    two_points(a, resort=False)
+    two_points(b)
+    ca, cb = run(a), run(b)
+    check(BLOCK not in ca and cb.count(BLOCK) == 1, "the two-point block prints only once the save holds a resort point")
+    i, j = cb.index("\n" + BLOCK), cb.index("\n### Storms with no forecast logged")
+    check(cb[:i] + cb[j:] == ca, "every other line of the scorecard is the same with and without the resort points")
+    for f in ("rrfs_ledger", "scored_rrfs", "hrrr_ledger", "scored_hrrr"):
+        x, y = ((t / f"obs/scores/{f}.csv").read_text().splitlines() for t in (a, b))
+        check([z for z in y if "-resort" not in z] == x and len(y) > len(x), f"{f}.csv: existing rows byte-identical and in order")
+    others = [p.name for p in (a / "obs/scores").iterdir() if p.stem not in ("rrfs_ledger", "scored_rrfs", "hrrr_ledger", "scored_hrrr")]
+    check(others and all((a / "obs/scores" / n).read_bytes() == (b / "obs/scores" / n).read_bytes() for n in others), "every other score file too")
+    ok = True
+    for f, srcs in (("rrfs_ledger", ("rrfs", "rrfs-model")), ("hrrr_ledger", ("hrrr", "hrrr-model"))):
+        got = {x["key"]: x for x in led(b, f)}
+        old = {k: x for k, x in got.items() if x["source"] in srcs}
+        new = {k: x for k, x in got.items() if x["source"].endswith("-resort")}
+        ok = ok and {k.replace("-resort|", "|") for k in new} == set(old) and len(new) == 5   # 2 sites x 2 water labels + 1 snow
+        for k, x in new.items():
+            o = old[k.replace("-resort|", "|")]
+            ok = ok and x["point"] == f"{x['site']}-resort" and abs(float(x["forecast"]) - 2 * float(o["forecast"])) < 2e-4 \
+                and all(x[c] == o[c] for c in ("run", "window_utc", "members", "obs", "obs_detail", "counted"))
+    check(ok, "resort rows: own keys, same run, window, members and observation as the site's row, read at <CODE>-resort; no "
+          "snow row without a report clock (CABTP)")
+    lines = cb[i:j].splitlines()
+    check(len([x for x in lines if x.startswith(("| RRFS ", "| HRRR "))]) == 2 * 2 * 5
+          and any(x.startswith("| RRFS water, CO070, night-before | plume site (Vail Pass) | Gauge CO070 0.0 km | 1 (1 day; under 20") for x in lines)
+          and any(x.startswith("| HRRR water, CABTP, morning-of | resort (Winter Park) | Gauge CABTP 3.9 km | 1 (1 day; under 20") for x in lines)
+          and any(x.startswith("| HRRR snow, CO070, latest-covering | resort (Copper Mountain) | stake distance not measured | 1 (1 day;") for x in lines)
+          and any("No snow rows at CABTP" in x for x in lines) and not any("snow, CABTP" in x for x in lines),
+          "the block: each model, site and label at both points, distances to the gauge, thin cells n only")
+    n = len(led(b, "rrfs_ledger")), len(led(b, "hrrr_ledger"))
+    (b / "obs/daily/2026-12-17.json").unlink()
+    run(b)
+    check((len(led(b, "rrfs_ledger")), len(led(b, "hrrr_ledger"))) == n, "a rerun adds nothing, and a resort water score outlives its "
+          "SNOTEL snapshot, at a site with no report clock too")
+    two_points(b, kind="estimated")
+    run(b)
+    for f, k in (("rrfs_ledger", "rrfs-model-resort"), ("hrrr_ledger", "hrrr-model-resort")):
+        check([x["reason"][:11] for x in led(b, f) if x["source"] == k][1:] == ["invalidated"], f"a withdrawn report invalidates the {k} row")
+
+with tempfile.TemporaryDirectory() as tmp:   # one member not filled at the resort: no row there, so no pair
+    t = pathlib.Path(tmp)
+    two_points(t, skip={("A", "m001", "2026121418"), ("H", "hrrr", "2026121418")})
+    card = run(t)
+    check(BLOCK in card and not [x for x in card.split(BLOCK)[1].splitlines() if "night-before" in x and x.startswith(("| RRFS", "| HRRR"))]
+          and not [x for x in led(t, "rrfs_ledger") if x["source"] == "rrfs-resort" and x["label"] == "night-before"],
+          "a member missing at the resort gives no resort row (never fewer members), and the site-day leaves the block")
+
+x = {"source": "rrfs", "site": "CO070", "day": "2026-12-15", "label": "night-before", "run": "2026121418", "counted": True, "err": 0.1}
+y = {**x, "source": "rrfs-resort"}
+sno = {**x, "source": "rrfs-model", "label": sf.RRFS_SNOW_LABEL, "counted": False}
+check(sf.own_sites({"a": {("r", c, "control", "apcp"): {} for c in ("CO070", "CO070-resort", "SMASS", "SMASS-plume")}}) == {"CO070", "SMASS"},
+      "a save's sites leave out its second points")
+none = pathlib.Path("/nonexistent")
+pt_store = {"points": {}}
+check(sf.resort_point_lines(([x, y], [], [], {}, pt_store, {}), None, none)
+      and not sf.resort_point_lines(([x, {**y, "run": "2026121412"}], [], [], {}, pt_store, {}), None, none)
+      and not sf.resort_point_lines(([sno, {**sno, "source": "rrfs-model-resort"}], [], [], {}, pt_store, {}), None, none)
+      and not sf.resort_point_lines(None, None, none), "only the same run at both points, and counted reports, make a pair")
 print("all checks passed")

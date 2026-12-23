@@ -10,7 +10,7 @@ rows beside RRFS (section PART H below).
   Without --from/--to: the runs that started 4 h to 10 days ago (the automatic check; idempotent; a done run
   costs no request). --reopen-gaps: retry the part A gaps of done runs in the range once. --reread-unverified:
   read again every chart stored `unverified` or `refused` whose picture is still on `plumes` (the resume rule is otherwise
-  unchanged: a chart with a part B line is not read again).
+  unchanged: a chart with a part B line is not read again). --fill-points (needs --from): RESORT POINTS below.
   DIR is a checkout of runs-<season>. PLUMES_DIR a checkout of the `plumes` branch (part B reads its
   rrfs/<YYYYMMDDHH>/<CODE>.png). Sites: `rrfs_sites` in plumes.json, coordinates from flow.json.
 
@@ -84,7 +84,7 @@ the run: stored `unverified` with the reason in `note`. In a dry run the check p
 PART H, HRRR (written Dec 16 2026 before any real value was read). NOAA's HRRR (noaa-hrrr-bdp-pds,
 hrrr.YYYYMMDD/conus/hrrr.tHHz.wrfsfcfNN.grib2), read by .idx byte range with hrrr_archive_fetch.py's own
 fetch_run (record choice, duplicate rule, header checks, nearest cell; that script's header), at the same
-points as part A (<CODE> and <CODE>-plume; HRRR is on the same 3 km grid, so a point falls in the same cell).
+points as part A (<CODE>, <CODE>-plume, <CODE>-resort; HRRR is on the same 3 km grid, so a point falls in the same cell).
 The same two run totals, APCP and ASNOW "0-N hour acc". Only the runs and leads the scorecard's rows can use
 (score_forecasts.py header, "HRRR rows"): the same run rule as RRFS, so the same cycles at the same windows.
 Those windows end at the stored hours above, and every one of them falls on these leads (HRRR_LEADS):
@@ -105,11 +105,29 @@ x 1000, 1 decimal, as hrrr_archive_fetch stores them), file_units "mm"; point_* 
 run not yet posted while younger than that writes nothing. The 3x3 block and the terrain height are not
 stored. A missing file or record is a gap, never a zero.
 
+RESORT POINTS (Dec 22 2026, Aybars; fixed before any value was read). Every `rrfs_sites` code whose flow.json site has a
+`fcst_point` (Copper, A-Basin, Winter Park: the plume site is 6 to 8 km from the resort) is also saved there, as site
+<CODE>-resort: parts A and H, nearest cell, no second list. A record is a whole grid, so a new run costs no extra download.
+Part B, <CODE> and <CODE>-plume are unchanged, and the Utah chart is still checked at its own point.
+Runs saved before that lack the point:
+  A `done` run stays skipped by the automatic check; --reopen-gaps retries its gaps only.
+  A `pending` run is not done, and a record counts as stored only when every site has it: its next check reads the run's
+    records once more (part A 100 to 140 MB), keeps the stored rows as they are and adds the resort's.
+  --fill-points with --from (and --to) fetches again, for each done run in the range, the records that some site holds and
+    another configured site lacks, and adds the missing rows. A stored row is never changed or dropped and every log line
+    stays (one exception: the `fill` line of an attempt that added no row can be lost when two publishes conflict); a
+    run that lacks nothing costs no request. Each attempt adds a `fill` line: rows added, requests and MB (not in
+    the `done` totals), records still missing, and stored values that differ from NOAA's file now (kept as stored). A fill
+    that stops on a network error stores nothing; a rerun fetches only what is still missing. A record missing at every
+    site is a gap, not a fill. Don't run it beside a --reopen-gaps dispatch over the same dates (a merge keeps one of the
+    two units, the one with more rows): give both flags to one dispatch.
+
 ROW FORMAT (rrfs/<YYYYMMDD>.csv, one file per UTC day of the run start; all parts)
   run_utc     YYYYMMDDHH of the run start
   site        plume code (CLN, JHRV, ...) at the site's coordinates (flow.json). Part A also writes
               <CODE>-plume, the grid point the Utah plume is drawn for, where that differs (rrfs_plume_points
-              in plumes.json; the self-check uses it). Scorers use <CODE>.
+              in plumes.json; the self-check uses it). Scorers use <CODE>. Parts A and H also write
+              <CODE>-resort (RESORT POINTS); its point_km is the distance from the resort's point.
   part        A (NOAA numbers), B (Utah picture) or H (HRRR, member `hrrr`; read like A, see PART H)
   member      A: control, m001, m002, ...   B: mean, vis1..visK (visible members, top to bottom), hidden1..
               (one row per member not visible; numbered only to keep row keys unique)
@@ -126,7 +144,7 @@ ROW FORMAT (rrfs/<YYYYMMDD>.csv, one file per UTC day of the run start; all part
   note        B: why unverified; "clipped" where the line sat on the zero line; tolerance used
 Log: rrfs/<YYYYMMDD>-log.csv, columns run_utc, site, part, status, detail. Part A: `members` (count and
 names), `fetch` (requests and MB of each attempt), `pending` (missing so far, retried), `gap` (missing
-for good), `done` (totals over all attempts). Part B: verified / unverified / refused with the reason (a
+for good), `done` (totals over all attempts), `fill` (RESORT POINTS). Part B: verified / unverified / refused with the reason (a
 damaged or non-PNG file is refused too), `missing` (hours where the mean line could not be found, e.g. under
 the legend), `absent` (no picture by 96 h after the run, when none can arrive any more; not final: a picture
 that does turn up is still read and replaces the line).
@@ -183,9 +201,11 @@ EARLIEST_H = 4        # runs post ~5 h after their start
 TOL_PX = 2.5
 NEG_WINDOW_IN = 0.005
 PNG_KEEP_CYCLE = 18
+RESORT = "-resort"    # site suffix of a flow.json fcst_point (header, RESORT POINTS)
 COLUMNS = ["run_utc", "site", "part", "member", "var", "lead_h", "valid_utc", "value_in", "file_value",
            "file_units", "point_lat", "point_lon", "point_km", "status", "note"]
 LOG_COLUMNS = ["run_utc", "site", "part", "status", "detail"]
+KEPT_LOG = {"fetch", "fill"}   # log lines of a unit that stay when it is written again
 HRRR_BUCKET = haf.SOURCES["hrrr"]["base"]
 HRRR_LEADS = {6: (1, 2, 5, 24, 25, 26, 29, 30), 12: (1, 23, 24, 25), 18: (14, 38)}   # header, PART H
 PARAMS = {  # var: (idx name, (discipline, category, number), units, inches per unit)
@@ -282,16 +302,17 @@ def list_members(client, run):
     return sorted(set(re.findall(r"<Prefix>rrfsens\.\d{8}/\d{2}/(m\d{3})/</Prefix>", body)))
 
 
-def fetch_run(client, run, grid, expected, decoder=decode, have=frozenset()):
+def fetch_run(client, run, grid, expected, decoder=decode, have=frozenset(), only=None):
     """(rows, gaps, listed). Fetches the control and every member folder NOAA lists for the run; a member in
     `expected` (config) that is not listed is a gap. Records already stored, `have` = {(member, lead, var)},
-    are not fetched again. rows are part A rows; gaps are strings."""
-    listed = list_members(client, run)
-    gaps = [f"{m}: member folder not listed" for m in expected if m not in listed]
-    members = ["control"] + listed
-    leads = stored_leads(run.hour)
+    are not fetched again. only: fetch just these records and list nothing (--fill-points). rows are part A rows;
+    gaps are strings."""
+    listed = list_members(client, run) if only is None else []
+    gaps = [f"{m}: member folder not listed" for m in expected if m not in listed] if only is None else []
+    if only is None:
+        only = {(m, h, v) for m in ["control"] + listed for h in stored_leads(run.hour) for v in PARAMS} - set(have)
     jobs = []
-    pairs = [(m, h) for m in members for h in leads if not all((m, h, v) in have for v in PARAMS)]
+    pairs = sorted({(m, h) for m, h, _ in only})
     idx_futs = {client.pool.submit(client.get, file_path(run, m, h) + ".idx"): (m, h) for m, h in pairs}
     for f in cf.as_completed(idx_futs):
         m, h = idx_futs[f]
@@ -301,7 +322,7 @@ def fetch_run(client, run, grid, expected, decoder=decode, have=frozenset()):
             gaps.append(f"{m} f{h:03d}: file missing")
             continue
         for var in PARAMS:  # one variable's missing record does not cost the other
-            if (m, h, var) in have:
+            if (m, h, var) not in only:
                 continue
             try:
                 jobs += [(m, h, var, r) for r in select_records(recs, run, m, h, var).values()]
@@ -910,6 +931,8 @@ class Store:
             "Never pruned.\n`<YYYYMMDD>.csv`: NOAA RRFS control and member run totals (part A) and the Utah plume "
             "read by pixel\n(part B) for runs starting that UTC day, and HRRR run totals (part H, Dec 16 2026, "
             "for the scorecard's\nHRRR rows); `<YYYYMMDD>-log.csv`: members found, gaps, downloads, refusals.\n"
+            "Site `<CODE>-plume` is the point the Utah plume is drawn for, `<CODE>-resort` the resort itself, each only\n"
+            "where it differs from `<CODE>` (`-resort` in runs from Dec 22 2026, earlier ones only where filled in later).\n"
             "`png/<YYYYMMDD>18/<CODE>.png`: the 18z Utah plume, shrunk to 64 colours. Sources: NOAA RRFS\n"
             "(noaa-rrfs-ops-pds), NOAA HRRR (noaa-hrrr-bdp-pds) and the University of Utah Weather Center.\n")
 
@@ -931,6 +954,56 @@ def due_runs(now, start=None, end=None):
     return out
 
 
+def save_sites(codes, by, plume_points):
+    """The points parts A and H are read at: each site, <CODE>-plume where the Utah plume is drawn elsewhere, and
+    <CODE>-resort where flow.json gives the site a fcst_point (header, RESORT POINTS). by: {code: flow.json site}."""
+    sites = [{"code": c, "lat": by[c]["lat"], "lon": by[c]["lon"]} for c in codes]
+    sites += [{"code": f"{c}-plume", "lat": ll[0], "lon": ll[1]} for c, ll in plume_points.items() if c in codes]
+    return sites + [{"code": f"{c}{RESORT}", "lat": by[c]["fcst_point"]["lat"], "lon": by[c]["fcst_point"]["lon"]}
+                    for c in codes if by[c].get("fcst_point")]
+
+
+def required(codes, done):
+    """The sites a record must be stored at to count as stored: all of them, but a done run (seen again only by
+    --reopen-gaps) is not asked for its resort points, which would fetch the whole run (header, RESORT POINTS)."""
+    return [c for c in codes if not (done and c.endswith(RESORT))]
+
+
+def do_fill(store, part, client, grid, run, decoder=decode, fetch=None):
+    """--fill-points for one run's part A or H (header, RESORT POINTS). Returns 'filled' (every record now at every
+    site) | 'partial' | 'skipped' (not done, or nothing lacking: no request)."""
+    ru = f"{run:%Y%m%d%H}"
+    if not (store.a_done(ru) if part == "A" else store.h_done(ru)):
+        return "skipped"
+
+    def key(r):
+        return r["site"], r["member"], int(r["lead_h"]), r["var"]
+    codes = [x["code"] for x in (grid.sites if part == "A" else grid.points)]
+    old = {key(r): r for r in store.rows(ru) if r["part"] == part}
+    records = {k[1:] for k in old}
+    lack = {(c, *k) for k in records for c in codes if (c, *k) not in old}
+    if not lack:
+        return "skipped"
+    req0, b0 = client.requests, client.bytes
+    if part == "A":
+        rows, why, _ = fetch_run(client, run, grid, [], decoder, only={k[1:] for k in lack})
+    else:
+        _, detail, raw, _, _ = (fetch or haf.fetch_run)(client, "hrrr", run, grid, leads=sorted({k[2] for k in lack}))
+        rows, why = hrrr_rows(raw, run, grid), [detail] if detail else []
+    got = {key(r): r for r in rows}
+    new = [got[k] for k in sorted(lack & set(got))]
+    left = lack - set(got)
+    differ = sum(got[k]["value_in"] != old[k]["value_in"] for k in set(got) & set(old))
+    text = (f"{len(new)} rows added at {' '.join(sorted({r['site'] for r in new})) or 'no site'}; "
+            f"requests={client.requests - req0} MB={(client.bytes - b0) / 1e6:.1f}; {differ} stored values differ from the file now")
+    if left:
+        text += (f"; still missing: {len(left)} rows at {' '.join(sorted({k[0] for k in left}))}"
+                 + (f" ({'; '.join(why)[:300]})" if why else ""))
+    store.put(ru, part, None, list(old.values()) + new, [("*", "fill", text)],
+              keep_status={r["status"] for r in store.log(ru)})
+    return "partial" if left else "filled"
+
+
 def do_part_a(store, client, grid, run, now, expected, decoder=decode, reopen=False):
     """Fetch what is still missing for one run unless it is done. Returns 'done' | 'waiting' | 'skipped'.
     While the run is younger than FINAL_AGE_H, anything missing is logged `pending` and the next check fetches
@@ -938,13 +1011,14 @@ def do_part_a(store, client, grid, run, now, expected, decoder=decode, reopen=Fa
     a final `gap`. reopen=True (dispatch input) treats a done run with gaps as open again: its gaps are retried
     once and logged afresh; a done run without gaps is still skipped."""
     ru = f"{run:%Y%m%d%H}"
-    if store.a_done(ru):
+    was_done = store.a_done(ru)
+    if was_done:
         if not (reopen and any(r["part"] == "A" and r["status"] == "gap" for r in store.log(ru))):
             return "skipped"
     final = (now - run).total_seconds() / 3600 >= FINAL_AGE_H
     req0, b0 = client.requests, client.bytes
     old = {(r["site"], r["member"], int(r["lead_h"]), r["var"]): r for r in store.rows(ru) if r["part"] == "A"}
-    codes = [x["code"] for x in grid.sites]
+    codes = required([x["code"] for x in grid.sites], was_done)
     # a record counts as stored only if every site has it; otherwise it is fetched again (and replaces nothing
     # that is already stored: new rows are merged by key)
     have = {(m, h, v) for (_, m, h, v) in old if all((c, m, h, v) in old for c in codes)}
@@ -957,7 +1031,7 @@ def do_part_a(store, client, grid, run, now, expected, decoder=decode, reopen=Fa
         if not final:
             return "waiting"
         store.put(ru, "A", None, [], [("*", "gap", "cycle missing: no control .idx and no member folders"),
-                                      ("*", "done", "requests=0 MB=0.0 fetches=0")], keep_status={"fetch"})
+                                      ("*", "done", "requests=0 MB=0.0 fetches=0")], keep_status=KEPT_LOG)
         return "done"
     rows, gaps, listed = fetch_run(client, run, grid, expected, decoder, have)
     merged = dict(old)
@@ -974,9 +1048,9 @@ def do_part_a(store, client, grid, run, now, expected, decoder=decode, reopen=Fa
         logs += [("*", "gap", g) for g in gaps]
         logs.append(("*", "done", f"requests={req} MB={mb:.1f} fetches={len(fetches)} "
                                   f"leads={','.join(map(str, stored_leads(run.hour)))}"))
-        store.put(ru, "A", None, list(merged.values()), logs, keep_status={"fetch"})
+        store.put(ru, "A", None, list(merged.values()), logs, keep_status=KEPT_LOG)
         return "done"
-    store.put(ru, "A", None, list(merged.values()), logs + [("*", "pending", g) for g in gaps], keep_status={"fetch"})
+    store.put(ru, "A", None, list(merged.values()), logs + [("*", "pending", g) for g in gaps], keep_status=KEPT_LOG)
     return "waiting"
 
 
@@ -1002,13 +1076,14 @@ def do_part_h(store, client, grid, run, now, fetch=None, reopen=False):
     if run.hour not in HRRR_LEADS:
         return "skipped"
     ru = f"{run:%Y%m%d%H}"
-    if store.h_done(ru):
+    was_done = store.h_done(ru)
+    if was_done:
         if not (reopen and any(r["part"] == "H" and r["status"] == "gap" for r in store.log(ru))):
             return "skipped"
     fetch = fetch or haf.fetch_run
     final = (now - run).total_seconds() / 3600 >= FINAL_AGE_H
     leads = HRRR_LEADS[run.hour]
-    codes = [p["code"] for p in grid.points]
+    codes = required([p["code"] for p in grid.points], was_done)
     old = {(r["site"], int(r["lead_h"]), r["var"]): r for r in store.rows(ru) if r["part"] == "H"}
     need = [h for h in leads if not all((c, h, v) in old for c in codes for v in haf.VARS)]
     req0, b0 = client.requests, client.bytes
@@ -1032,9 +1107,9 @@ def do_part_h(store, client, grid, run, now, fetch=None, reopen=False):
         mb = sum(float(re.search(r"MB=([\d.]+)", f["detail"]).group(1)) for f in fetches)
         logs += [("*", "gap", g) for g in gaps]
         logs.append(("*", "done", f"requests={req} MB={mb:.1f} fetches={len(fetches)} leads={','.join(map(str, leads))}"))
-        store.put(ru, "H", None, list(merged.values()), logs, keep_status={"fetch"})
+        store.put(ru, "H", None, list(merged.values()), logs, keep_status=KEPT_LOG)
         return "done"
-    store.put(ru, "H", None, list(merged.values()), logs + [("*", "pending", g) for g in gaps], keep_status={"fetch"})
+    store.put(ru, "H", None, list(merged.values()), logs + [("*", "pending", g) for g in gaps], keep_status=KEPT_LOG)
     return "waiting"
 
 
@@ -1214,6 +1289,18 @@ def publish(out, branch, message, tries=8, touched=None):
     raise RuntimeError("publish failed after retries")
 
 
+def run_fill(store, part, client, grid, run):
+    """do_fill with its line of output; True if it wrote anything. A failure stores nothing and stops nothing else."""
+    b0 = client.bytes
+    try:
+        st = do_fill(store, part, client, grid, run)
+    except Exception as e:
+        print(f"::warning::{run:%Y%m%d%H} part {part} fill: {e}")
+        return False
+    print(f"{run:%Y%m%d%H} part {part} fill {st} MB={(client.bytes - b0) / 1e6:.1f}", flush=True)
+    return st != "skipped"
+
+
 def cmd_run(a):
     pc = json.loads(pathlib.Path(a.plumes_cfg).read_text())
     codes = pc["rrfs_sites"]
@@ -1221,12 +1308,7 @@ def cmd_run(a):
     missing = [c for c in codes if c not in by]
     if missing:
         sys.exit(f"no coordinates in {a.sites} for {missing}")
-    sites = [{"code": c, "lat": by[c]["lat"], "lon": by[c]["lon"]} for c in codes]
-    # where the Utah plume is drawn at a different grid point from the site's own, part A also reads that
-    # point (no extra download: each record is the whole grid), stored as site <CODE>-plume
-    for c, ll in pc.get("rrfs_plume_points", {}).items():
-        if c in codes:
-            sites.append({"code": f"{c}-plume", "lat": ll[0], "lon": ll[1]})
+    sites = save_sites(codes, by, pc.get("rrfs_plume_points", {}))   # no extra download: each record is the whole grid
     now = dt.datetime.now(dt.timezone.utc).replace(tzinfo=None) if not a.now else dt.datetime.strptime(a.now, "%Y%m%d%H")
     start = dt.date.fromisoformat(a.start) if a.start else None
     end = dt.date.fromisoformat(a.end) if a.end else None
@@ -1247,6 +1329,8 @@ def cmd_run(a):
             else:
                 print(f"{run:%Y%m%d%H} part H {sth} MB={(hclient.bytes - hb0) / 1e6:.1f}", flush=True)
                 since += sth == "done"
+            if a.fill_points:
+                since += run_fill(store, "H", hclient, hgrid, run)
         b0 = client.bytes
         try:
             st = do_part_a(store, client, grid, run, now, pc["rrfs_members"], reopen=a.reopen_gaps)
@@ -1255,6 +1339,8 @@ def cmd_run(a):
             continue
         print(f"{run:%Y%m%d%H} part A {st} MB={(client.bytes - b0) / 1e6:.1f}", flush=True)
         since += st == "done"
+        if a.fill_points:
+            since += run_fill(store, "A", client, grid, run)
         if a.publish and since >= a.batch:
             publish(a.out, a.branch, f"RRFS save to {run:%Y%m%d%H}", touched=store.touched)
             store.cache = {}  # the publish may have folded in another job's files
@@ -1305,7 +1391,11 @@ def main(argv=None):
     r.add_argument("--reopen-gaps", action="store_true", help="retry part A gaps of done runs in the range once")
     r.add_argument("--reread-unverified", action="store_true",
                    help="read again every chart stored unverified or refused whose picture is still on the plumes branch")
+    r.add_argument("--fill-points", action="store_true",
+                   help="with --from: add the rows of a site that done runs in the range lack (header, RESORT POINTS)")
     a = ap.parse_args(argv)
+    if a.fill_points and not a.start:
+        ap.error("--fill-points needs --from: it downloads every done run in the range that lacks a site")
     if a.publish and not a.branch:
         ap.error("--publish needs --branch")
     cmd_run(a)

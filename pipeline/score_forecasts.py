@@ -69,7 +69,7 @@ series, never one: a stored run names each site's `point` (none = the plume site
 site's fcst_point is at the "old point" (old_point()). No old value is rebuilt or dropped here.
   Gauge check (Aybars, Dec 21 2026: "keep the gauge at least for a parallel verification point"). NBM runs stored since then
     also hold those three sites read at the plume site (`gauge_check`, fetch_nbm.py). NBM WATER beside a row, and the
-    Blend rows of the same-day pairing, use that read (RRFS and HRRR are read there too); NBM SNOW beside a report always
+    Blend rows of the same-day pairing, use that read (the pairing's RRFS and HRRR are read there too); NBM SNOW beside a report always
     uses the resort read. A `gauge_check` that is null or has a gap gives no value: the resort read never stands in. A run
     with no `gauge_check` key is scored on its only read, as before. The point is frozen with the value, and a water cell
     prints these pairs in a third part, "at the plume site (gauge check)". Resort-read water is scored beside it on the
@@ -415,6 +415,18 @@ Written before any HRRR or Blend value was scored. Same optional 4th argument; n
   and it was issued at a brief or an evening revision, not at the 18z run's posting: night-before only. No system
   snow member: a call for one report morning issued the day before is issued ~5 h into that morning's window
   (05:00 to 05:00), which no run in the pairing is; issued two days ahead, there are almost no rows.
+
+RRFS and HRRR at the resort (Dec 22 2026, Aybars; written before any value at these points was read). The save also holds
+Copper, A-Basin and Winter Park at the resort, site <CODE>-resort (rrfs_save.py header, RESORT POINTS).
+  Sources rrfs-resort, rrfs-model-resort, hrrr-resort, hrrr-model-resort: the rows of rrfs, rrfs-model, hrrr and hrrr-model
+  built by the same code (windows, run choice, member rule, clocks, no-row rules) from <CODE>-resort instead of <CODE>. Own
+  keys in the same two ledgers. Nothing switches over: no other row, table, pairing set or count reads them, and the Utah
+  plume's rows (rrfs-utah) stay at the picture's point. A run saved before the point was added gives no row.
+  "RRFS and HRRR at two points" on the scorecard: only site-days where both points have a scored row from the same run and
+  label; water by label, snow on counted reports; never pooled over sites; RRFS_THIN applies. A parallel check, not a test.
+  The nearer point differs by gauge, so distances are printed. Which point a later review leans on is settled by geography,
+  not by these scores: snow at the resort, where the report is made (as NBM snow since Dec 21); water in the pairing stays
+  at the plume site. A stake with no report_mt (Winter Park) gets water rows only.
 
 Utah Snow Ensemble rows (Dec 17 2026; Aybars: score the University of Utah Snow Ensemble plumes, Alta first). Written
 before any of these rows was built or scored on real data. Same optional 4th argument (runs-<season>); without
@@ -2374,6 +2386,26 @@ def build_rrfs_rows(store, sites_water, sites_snow, clocks, first_day, water_las
     return rows, notes, charts
 
 
+RESORT = "-resort"                           # rrfs_save.RESORT: a site saved at its resort; also the sources built from it
+RRFS_WATER_SOURCES = ("rrfs", "rrfs" + RESORT)   # scored against SNOTEL water; the other RRFS sources against reports
+
+
+def own_sites(store):
+    """The site codes a save holds, without its second points (<CODE>-plume, <CODE>-resort)."""
+    return {k for (_, k, _, _) in store["a"] if not k.endswith(("-plume", RESORT))}
+
+
+def resort_rows(store, site_of, resorts, clocks, first_day, water_last, snow_last):
+    """build_rrfs_rows on the save's <CODE>-resort values alone (header, "RRFS and HRRR at the resort"): rrfs-resort and
+    rrfs-model-resort rows."""
+    view = {**store, "b": {}, "bstat": {}, "a": {(run, site[:-len(RESORT)], m, var): t for (run, site, m, var), t
+                                                in store["a"].items() if site.endswith(RESORT)}}
+    sites = sorted(own_sites(view))
+    built, _, _ = build_rrfs_rows(view, [s for s in sites if s in site_of.values()], [s for s in sites if s in resorts],
+                                  clocks, first_day, water_last, snow_last)
+    return [{**r, "source": r["source"] + RESORT, "point": r["site"] + RESORT} for r in built]
+
+
 def score_rrfs(runs_dir, main_dir, obs_dir, water, site_of, src, last_day, now):
     """Build, observe and ledger the RRFS rows. Returns (scored, built, notes, charts, store), or None with no save."""
     store = load_rrfs(runs_dir)
@@ -2381,20 +2413,21 @@ def score_rrfs(runs_dir, main_dir, obs_dir, water, site_of, src, last_day, now):
         return None   # no save to read (an empty or failed checkout): the scorecard shows no RRFS lines this run
     first_day = min(rrfs_run_time(r) for r in store["runs"]).astimezone(MT).date()
     today = now.astimezone(MT).date()
-    saved = {k for (_, k, _, _) in store["a"] if not k.endswith("-plume")}
+    saved = own_sites(store)
     sites_water = sorted(s for s in saved if any(v == s for v in site_of.values()))
     resorts = load_resorts(main_dir)[0]
     clocks = report_clocks(main_dir)
     sites_snow = sorted(s for s in saved if s in resorts)
     snow_last = today if dt.datetime.combine(today, dt.time(13), UTC) <= now else today - dt.timedelta(1)
     built, notes, charts = build_rrfs_rows(store, sites_water, sites_snow, clocks, first_day, last_day, snow_last)
+    built += resort_rows(store, site_of, resorts, clocks, first_day, last_day, snow_last)
     reported = load_reported(main_dir)
     ledger_p = obs_dir / "scores" / "rrfs_ledger.csv"
     latest = {e["key"]: e for e in read_ledger(ledger_p)}
     new = []
     for r in built:
         key = "|".join([r["source"], r["site"], r["day"].isoformat(), r["label"]])
-        if r["source"] == "rrfs":
+        if r["source"] in RRFS_WATER_SOURCES:
             stations = sorted(t for t, s in site_of.items() if s == r["site"])
             obs, daily, _, reason = window_obs(stations, water, src, r["day"], r["day"])
             detail, counted = json.dumps(daily, separators=(",", ":"), sort_keys=True), True
@@ -2417,7 +2450,7 @@ def score_rrfs(runs_dir, main_dir, obs_dir, water, site_of, src, last_day, now):
                              reason="first score" if prev is None else ("restored" if not live else "forecast or observation changed"))
                 new.append(entry)
                 latest[key] = entry
-        elif live and r["source"] != "rrfs" and r["day"] <= today:
+        elif live and r["source"] not in RRFS_WATER_SOURCES and r["day"] <= today:
             # A report this score rested on was corrected away (reported.csv is permanent). SNOTEL snapshots age
             # out after 30 days, so a water score is kept when its observation is no longer on hand.
             entry = {**base, "revision": int(prev["revision"]) + 1, "obs": "", "obs_detail": "", "counted": "",
@@ -2425,7 +2458,7 @@ def score_rrfs(runs_dir, main_dir, obs_dir, water, site_of, src, last_day, now):
             new.append(entry)
             latest[key] = entry
     for key, prev in list(latest.items()):   # a stake whose report time was withdrawn keeps no scored row
-        if prev["source"] != "rrfs" and prev["obs"] not in ("", None) and prev["site"] in clocks \
+        if prev["source"] not in RRFS_WATER_SOURCES and prev["obs"] not in ("", None) and prev["site"] in clocks \
                 and not clocks[prev["site"]]:
             entry = {**prev, "revision": int(prev["revision"]) + 1, "recorded_utc": now.isoformat(timespec="minutes"),
                      "scorer": RRFS_SCORER, "obs": "", "obs_detail": "", "counted": "",
@@ -2529,8 +2562,9 @@ def rrfs_table(scored, pairs):
 
 def rrfs_notes(scored, built, notes, charts, store, pairs=None):
     """The RRFS subsection: how rows are made, the table, per-site n with pairing, what could not be made, the
-    left-out charts, newest rows."""
+    left-out charts, newest rows. The resort rows have their own block (resort_point_lines)."""
     pairs = pairs or {}
+    scored = [x for x in scored if x["source"] in RRFS_SOURCES]
     out = ["", "### RRFS rows (built by the scorer from the RRFS save; rule in score_forecasts.py's header)",
            "RRFS rows: the ensemble mean only, so no range. The water rows are SNOTEL gauges, not the resort: the "
            "resort's reported snow is what a chase is judged on (DECISIONS.md Dec 16). Water against SNOTEL's own day "
@@ -2609,7 +2643,7 @@ def rrfs_notes(scored, built, notes, charts, store, pairs=None):
 # ---------------------------------------------------------------- HRRR rows and the same-day baseline (Dec 16 2026; header)
 HRRR_SCORER = "2026-12-16h1"
 HRRR_SOURCE = {"rrfs": "hrrr", "rrfs-model": "hrrr-model"}   # build_rrfs_rows' names -> HRRR's
-WATER_DAY_SOURCES = ("rrfs", "hrrr", "blend", "blend-resort") # scored against SNOTEL water; the rest against reports
+WATER_DAY_SOURCES = ("rrfs", "hrrr", "hrrr" + RESORT, "blend", "blend-resort")   # scored against SNOTEL water; the rest against reports
 PAIR_SETS = (("water", "night-before", ("rrfs", "hrrr")),
              ("water", "night-before", ("rrfs", "hrrr", "blend")),
              ("water", "night-before", ("rrfs", "hrrr", "blend", "system")),
@@ -2804,11 +2838,13 @@ def score_hrrr(runs_dir, main_dir, obs_dir, water, site_of, src, last_day, now):
     built, notes, hpairs, saved = [], [], {}, []
     if store["runs"]:
         first_day = min(rrfs_run_time(r) for r in store["runs"]).astimezone(MT).date()
-        saved = sorted({k for (_, k, _, _) in store["a"] if not k.endswith("-plume")})
+        saved = sorted(own_sites(store))
         sites_water = [s for s in saved if any(v == s for v in site_of.values())]
         sites_snow = [s for s in saved if s in resorts]
         b, n, _ = build_rrfs_rows(store, sites_water, sites_snow, clocks, first_day, last_day, snow_last)
         built = [{**r, "source": HRRR_SOURCE[r["source"]]} for r in b if r["source"] in HRRR_SOURCE]
+        built += [{**r, "source": HRRR_SOURCE[r["source"][:-len(RESORT)]] + RESORT}
+                  for r in resort_rows(store, site_of, resorts, clocks, first_day, last_day, snow_last)]
         notes = [(HRRR_SOURCE[x[0]],) + tuple(x[1:]) for x in n if x[0] in HRRR_SOURCE]
         hpairs = {(HRRR_SOURCE[k[0]], k[1]): v for k, v in rrfs_pairs(store, main_dir, saved).items() if k[0] in HRRR_SOURCE}
     else:
@@ -2868,6 +2904,46 @@ def two_point_lines(bs, reads):
         out += ["", "| Newest, night-before run | Site | NBM at the plume site | NBM at the resort | SNOTEL |", "|---|---|---|---|---|"]
         out += [f"| {p['day']} | {p['site']} | {p['forecast']:.2f} | {r['forecast']:.2f} | {p['obs']:.2f} |" for p, r in new]
     return out + [""]
+
+
+def resort_point_lines(rrfs, hrrr, main_dir):
+    """RRFS and HRRR at two points (header, "RRFS and HRRR at the resort"): site-days with a scored row at both points from
+    one run and label. rrfs, hrrr: score_rrfs's and score_hrrr's results, or None. Nothing until there is one."""
+    try:
+        flow, obs = ({s["code"]: s for s in json.loads((main_dir / "pipeline" / n).read_text())["sites"]}
+                     for n in ("flow.json", "obs.json"))
+    except Exception:
+        flow, obs = {}, {}
+    body, sites = [], set()
+    for model, scored, store, water, snow in ((("RRFS", rrfs[0], rrfs[4], "rrfs", "rrfs-model"),) if rrfs else ()) + (
+            (("HRRR", hrrr["scored"], hrrr["store"], "hrrr", "hrrr-model"),) if hrrr else ()):
+        by = {(x["source"], x["site"], x["label"], x["day"], x["run"]): x for x in scored if x["counted"]}
+        for kind, src, labels, digits in (("water", water, RRFS_LABELS, 2), ("snow", snow, (RRFS_SNOW_LABEL,), 1)):
+            both = [(x, by[(src + RESORT, *k[1:])]) for k, x in by.items() if k[0] == src and (src + RESORT, *k[1:]) in by]
+            for site, label in sorted({(p["site"], p["label"]) for p, _ in both},
+                                      key=lambda t: (t[0], labels.index(t[1]))):
+                sites.add(site)
+                name = flow.get(site) or {}
+                for i, (code, where) in enumerate(((site, f"plume site ({name.get('name', site)})"),
+                                                   (site + RESORT, f"resort ({(name.get('fcst_point') or {}).get('name', site)})"))):
+                    p = store["points"].get(code)
+                    km = [f"{g['name']} {rrfs_km(float(p[0]), float(p[1]), g['lat'], g['lon']):.1f} km"
+                          for g in (obs.get(site) or {}).get("stations", []) if p and g.get("lat")]
+                    far = "stake distance not measured" if kind == "snow" else ", ".join(km) or "not measured"
+                    xs = [b[i] for b in both if (b[0]["site"], b[0]["label"]) == (site, label)]
+                    body.append("| {} {}, {}, {} | {} | {} | {} | {} | {} |".format(model, kind, site, label, where, far,
+                                                                                  *rrfs_cell(xs, digits)))
+    if not body:
+        return []
+    clocks = report_clocks(main_dir)
+    no_clock = sorted(s for s in sites if not clocks.get(s))
+    return ["", "### RRFS and HRRR at two points", "A parallel check and not a test: the same run read at the plume site (the read "
+            "used in every table above) and at the resort, on the days both have a row. Water is against the mean of the site's "
+            "gauges, snow against counted reports. The nearer point differs by gauge. Which point a later review leans on is "
+            "settled by geography, not by these scores: snow at the resort, where the report is made; water in the pairing "
+            "stays at the plume site." + (f" No snow rows at {', '.join(no_clock)}: no report time in `obs.json`." if no_clock else ""),
+            "", "| Model, site, run | Read at | Distance to its gauge(s) or stake | Rows (days) | Mean abs err | Bias |",
+            "|---|---|---|---|---|---|"] + body
 
 
 def system_day_calls(rows):
@@ -4339,6 +4415,7 @@ def main():
         out += rrfs_notes(*rrfs)
     if hrrr:
         out += hrrr_notes(hrrr, rrfs, rows)
+    out += resort_point_lines(rrfs, hrrr, main_dir)
     out += ["", f"### Storms with no forecast logged (>= {MIN_STORM}\" water, last 30 days, since logging began)"]
     out += [f"- {s}: {a}..{b}, {t}\"" for s, a, b, t in missed] or ["- none"]
     try:

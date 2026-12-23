@@ -12,6 +12,8 @@ name: RRFS save (NOAA members + Utah plume read)
 # dispatch does it too, so one dispatch with from/to backfills it (done RRFS runs cost nothing).
 # Backfill: dispatch with from/to dates; a rerun resumes; --reopen-gaps (input) retries old gaps once;
 # reread_unverified reads again the charts stored unverified or refused while their pictures exist (4 days).
+# fill_points (with from/to) downloads done runs again to add a site saved since, e.g. the resort points of Dec 22 2026
+# (~0.5 GB a day of runs; Dec 22: 515 MB); without it done runs stay as they are (header, RESORT POINTS).
 # Concurrency: automatic runs share one group (a newer one may replace a pending one; each is idempotent); every
 # dispatch gets a group of its own, so nothing automatic can cancel a queued backfill. Runs that overlap are
 # safe (publish folds units together on a conflict), but two backfills over the same dates download twice.
@@ -38,6 +40,11 @@ on:
         default: false
       reopen_gaps:
         description: "Retry the part A gaps of done runs in the range once"
+        type: boolean
+        required: false
+        default: false
+      fill_points:
+        description: "Needs a from date: download done runs in the range again (~0.5 GB a day) to add saved points they lack"
         type: boolean
         required: false
         default: false
@@ -93,4 +100,5 @@ jobs:
             --plumes-cfg main/pipeline/plumes.json --plumes plumes \
             --from "${{ inputs.from }}" --to "${{ inputs.to }}" \
             --max-minutes 300 --batch 8 --branch "${{ steps.name.outputs.branch }}" --publish \
-            ${{ inputs.reopen_gaps && '--reopen-gaps' || '' }} ${{ inputs.reread_unverified && '--reread-unverified' || '' }}
+            ${{ inputs.reopen_gaps && '--reopen-gaps' || '' }} ${{ inputs.reread_unverified && '--reread-unverified' || '' }} \
+            ${{ inputs.fill_points && '--fill-points' || '' }}
