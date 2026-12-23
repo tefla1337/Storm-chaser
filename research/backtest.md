@@ -2861,6 +2861,48 @@ morning's 1 to 3" sooner. On Dec 16 it would have stayed silent and missed 7". *
 3. **No change for A3 or J1; W1 waits.** Neither "not shown" is evidence against a card, and neither is a reason to leave NBM.
 4. **For the next round of claims:** "NBM misses water at Alta in northwest wind at any temperature" goes on the list, judged on storms after today only.
 
+## Two more Alta flow claims (PLAN §15; Dec 22 2026)
+
+**For Aybars: nothing in a brief changes.** Neither claim held up as stated.
+- **Longer northwest flow (A2): not shown.** Days with 18 or more hours of northwest wind did better against NBM than shorter northwest days (1.57" fell per inch called against 1.04"), and it leaned that
+  way in every winter that counts. With this few storms, luck could still explain it. Cold northwest days (A1) stay the named reason to go above NBM at Alta; how long the flow lasts is not yet a further one.
+- **South-southwest flow (A4): the claim that NBM is about right was wrong on the day.** 0.78" fell per inch NBM called. That rests mostly on the last two winters, and it was not shown to differ
+  from Alta's other days, so it is no reason to go below NBM. Whole storms with such a day came out right (1.01"), but only because of their northwest days: storms without a northwest day ran 0.89".
+
+**What was asked (Aybars, Dec 22: "approved to start work").** The last two Alta claims on the list. Rules and code fixed at 4238d17, before any score (PR 147). An independent review found that A2's first comparison
+could pass on wind direction alone (34 tries in 100); it was fixed before scoring. Table: `research-data` `flow-claims/alta-2.md`, run twice, identical. Alta's Collins stake, NBM 1"+, 2022-23 to 2025-26, wind that happened, NBM v4.
+Of the twelve claims, six have now been tried: one passed (A1), one was too thin (W1).
+
+| Claim | Days / storms | Figure and range | Result by the rules |
+|---|---|---|---|
+| **A2** 18+ hours of 280 to 340 deg, held to northwest days with 6 to 17 in the same temperature class | 41 / 30 against 30 / 27 | Index **1.42**; the low end had to clear 1.00 and was 0.89 | Not shown |
+| **A4** 190 to 225 deg, held to NBM's own number | 63 / 40 | **0.78"** fell per inch called, 0.68 to 0.90; "about right" needed 0.80 to 1.25 | NBM too high |
+
+- **A2:** every check but the range said yes (winters 2.14, 1.29, 1.07; less-used winters 1.93; NBM 3"+ 1.31; 18.2 of 30 storm votes). It does not climb step by step: 0.98 at 6 to 11 hours (9 days), 1.01 at 12 to 17 (21), 1.42 at 18+.
+  Size of call was meant to be matched too, but there were too few short days: every size band was joined. The reviewer matched it anyway and got 1.30 to 1.89.
+  §15 said beforehand that a real 25% effect would pass under 10 times in 100, so this is no evidence against duration.
+- **A4 "unlike A3": not shown to differ.** A3's days got 0.88" per inch; A4's over A3's is 0.89, range 0.67 to 1.19.
+
+### Looking harder at A4
+Descriptions, written after the result; run by hand, not in the repo. They can weaken it, never strengthen it.
+
+| Question | What the days show | What it does to the reading |
+|---|---|---|
+| How clear is it? | The top of the range is 0.899 and the rule's line is 0.90. Without 2024-25 it is 0.98, without 2025-26 0.99 | **Weakens it.** Two winters carry it (0.58, 0.52); the other two were 0.94 and 1.17 |
+| Is it this flow, or Alta on most days? | Alta's other days outside northwest and west-southwest flow: 0.91" (76 days, 52 storms). This flow over those: 0.86, 95% range 0.69 to 1.04 | **Not shown to be special to this flow** |
+| Is it made up later in the storm? | Whole storms with such a day: 1.01" (40 storms), against 0.92" for storms without. Leave out their northwest days: 0.87". Storms with no northwest day at all: 0.89" (19 storms) | Only where northwest flow follows. No sign that NBM is merely early |
+| Water or fluff? | Both a little: water 0.85" per inch called; snow 10.3 to 1 against NBM's 11.2 | Neither explains it alone |
+| Big calls only? | No: 0.95 at 1 to 3", 0.82 at 3 to 6", 0.87 at 6 to 12", 0.72 at 12"+ | Largest at 12"+ (17 days, 14 storms) |
+
+### What could still be wrong
+§12's and §15's limits apply: the wind is what happened, not a forecast; NBM is v5 now; one stake. A2's short group is small and more than half of it is 14 to 17 hours, close to long.
+
+### Proposals
+1. **No card and no number changes for A2 or A4.**
+2. **Look at A4 again in April:** Alta's forecast-wind log already lists NBM's call and the forecast wind direction each morning, so south-southwest mornings can be added when that reading's code is written (not built yet).
+   Those are storms this test never saw. As a description. A2 can't be read there: the log does not count northwest hours.
+3. **Stop drawing Alta wind claims from these winters.** What is left in them is too small to show (`IMPROVE.md`).
+
 ## Measured nights at Alta: every night of two winters against the 4 am board (PLAN §10, "Measured nights at Alta"; Dec 22 2026)
 
 **Outcome 3: "No winner, but a lean". HRRR runs about 2" low on Alta's bigger nights; nobody is shown to be nearer than NBM.** Seen in two
@@ -2981,6 +3023,7 @@ two windows read the same way: Colorado 20% and 13%, both clear of 0; Utah -10% 
 - ECMWF alone was not shown to beat a plain half-and-half average. GEFS alone was worse than that average in both windows.
 - GEFS was the nearest of the three on 30 of 88 and 31 of 102 split storms.
 - When GEFS was the wetter one it was nearest less often: 9 of 40 (3 to 5) and 7 of 51 (6 to 8). (Counted after the result, by the reviewer and again here.)
+- Days 1 to 2, added after the result: 59 split storms, 0.39 / 0.48 / 0.36; GEFS minus middle +0.06 to +0.17, ECMWF minus middle -0.04 to +0.10. The same picture closer in.
 - Without the correction the three are closer together: 0.68, 0.72, 0.68 (3 to 5) and 0.50, 0.56, 0.51 (6 to 8).
 
 **4. Which runs wetter (description, raw forecasts, up to 451 windows a gauge).** GEFS puts out more water than ECMWF at Alta and Jackson, and less at Steamboat. ECMWF's total over GEFS's, days 3 to 5: Alta 0.81, Jackson 0.83, Steamboat 1.16,
@@ -3006,6 +3049,6 @@ With no correction both families hold under half of Alta's water, so the wetter 
 output, not the Utah charts, whose own grades are being collected live and were not opened. A family could win on water and lose on inches. 00z runs only. All 1,874 runs were there; 16 of
 21,672 windows (one place, one window, one issue day) are out, all for gauge gaps.
 
-**Proposal to Aybars (one; needs his yes).** Today `pipeline/SCAN.md` ("Plume images", last lines) has a brief give two separate clusters when a chart splits, with no word on where the most likely number goes. Proposed
+**Proposal to Aybars (one; drafted Dec 22 on his yes as the card "ECMWF and GEFS far apart", `playbook/model-trust.md`, which is now its home).** Today `pipeline/SCAN.md` ("Plume images", last lines) has a brief give two separate clusters when a chart splits, with no word on where the most likely number goes. Proposed
 addition: when ECMWF's and GEFS's water totals differ by 1.5 times or more and by at least 0.30", 3 to 8 days out, still show both, and start the most likely number at the middle of the two, never at GEFS alone. In Colorado, set it on ECMWF's side of the middle, marked as a lean; on a fast northwest-flow front the `playbook/model-trust.md` card for that front goes first.
 It rests on GEFS alone missing by more than the middle did in both windows, and on item 2 for Colorado (there ECMWF's average miss on splits was 0.40 against the middle's 0.48 at days 3 to 5, 39 storms, and 0.49 against 0.55 at days 6 to 8, 42 storms, a cut with no verdict; the reviewer found only the first clear of 0). The splits tested were measured after the correction, the charts' are not.
