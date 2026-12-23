@@ -14,6 +14,7 @@ without new evidence, and name the line you're challenging when you do.
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
 ## 2026-12-23
+- The app is only published if every tab opens without a script error; otherwise the last good page stays up (card for PR 167, "Merge it"). → `pipeline/app_open.py`
 - The draft steps for the evening write-up, the 5 am check and the quiet morning log are merged (card for PR 163, "Merge it"). Not in force: the trial week needs PR 164 merged and his yes, and the switch another. → `pipeline/SCAN-EVENING.md`
 - The rules for reading the fall's RRFS and HRRR runs at Copper, A-Basin and Winter Park against snow gauges are fixed, and the fall gets read once under them before Jan 3 (decision card for PR 161, option "Merge, then grade the fall"). → `research/PLAN.md` §18
 - The app reads flat light hour by hour from HRRR's direct sun, for the day or two it covers, instead of guessing from cloud and snow (card for PR 162, "Merge it"). → `pipeline/app_light.py`, `research/light_check.py`
