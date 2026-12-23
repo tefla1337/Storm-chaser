@@ -115,7 +115,8 @@ Runs saved before that lack the point:
     records once more (part A 100 to 140 MB), keeps the stored rows as they are and adds the resort's.
   --fill-points with --from (and --to) fetches again, for each done run in the range, the records that some site holds and
     another configured site lacks, and adds the missing rows. A stored row is never changed or dropped and every log line
-    stays; a run that lacks nothing costs no request. Each attempt adds a `fill` line: rows added, requests and MB (not in
+    stays (one exception: the `fill` line of an attempt that added no row can be lost when two publishes conflict); a
+    run that lacks nothing costs no request. Each attempt adds a `fill` line: rows added, requests and MB (not in
     the `done` totals), records still missing, and stored values that differ from NOAA's file now (kept as stored). A fill
     that stops on a network error stores nothing; a rerun fetches only what is still missing. A record missing at every
     site is a gap, not a fill. Don't run it beside a --reopen-gaps dispatch over the same dates (a merge keeps one of the
