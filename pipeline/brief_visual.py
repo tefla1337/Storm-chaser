@@ -20,7 +20,8 @@ It makes no number of its own. One card per call, by report window, most snow fi
   "Single-morning calls") gets one text line with that report alone, the newest row; its change since the morning is
   listed at the foot like the others.
 - When it falls: the day's `live/timing.csv` rows (hours and rules in its header), three amounts per day-trip resort,
-  to the half inch, darker for more snow, above the key because they need none. Nothing is drawn without a row.
+  to the half inch, darker for more snow, above the key because they need none, and at the card's top right the part by
+  the 5 am report (`to_report`; nothing when blank). Nothing is drawn without a row.
 - Stake: `obs.json` "reports", the primary entry's stake and stake_ft (approximate).
 """
 import argparse
@@ -191,7 +192,7 @@ def trend(s, c, y):
 
 def days(rows, issued, afternoon=False):
     """The day's "when it falls" rows: the newest per site and ski day still ahead, as {site, day, inches: [one per
-    FALLS]}, by day, most by last chair first. A row with no basis or an unreadable number is left out and named."""
+    FALLS], report: inches by 5 am or None}, by day, most by last chair first. A row with no basis or an unreadable number is left out and named."""
     seen = {}
     for r in rows:
         if (r.get("issued") or "").strip() != issued:
@@ -205,11 +206,15 @@ def days(rows, issued, afternoon=False):
             inches = [round(2 * float(r[k])) / 2 for k in ("before_chair", "lift_hours", "after_close")]
             if site not in NAMES or not (r["basis"] or "").strip() or not all(0 <= v < 100 for v in inches) or day.isoformat() <= issued:
                 raise ValueError("needs a known site, a basis, three amounts and a ski day after the issue day")
+            by5 = (r.get("to_report") or "").strip()
+            by5 = round(2 * float(by5)) / 2 if by5 else None
+            if by5 is not None and not 0 <= by5 <= inches[0]:
+                raise ValueError("to_report is part of before_chair: 0 up to that amount, or blank")
         except (KeyError, TypeError, ValueError, OverflowError, AttributeError) as e:
             print(f"live/timing.csv row not drawn ({e}): {r}", file=sys.stderr)
             continue
-        seen[site, day] = inches
-    out = [{"site": site, "day": day, "inches": v} for (site, day), v in seen.items()]
+        seen[site, day] = inches, by5
+    out = [{"site": site, "day": day, "inches": v, "report": by5} for (site, day), (v, by5) in seen.items()]
     return sorted(out, key=lambda d: (d["day"], -sum(d["inches"][:2]), d["site"]))
 
 
@@ -233,6 +238,8 @@ def falls(s, ds, y):
         for d in (d for d in ds if d["day"] == day):
             s.rect(PAD, y, W - 2 * PAD, 74, "card", 6)
             title(s, d["site"], y)
+            if d["report"] is not None:
+                s.text(W - 18, y + 20, f'~{bs.inch(d["report"])}" by the 5 am report', 10.5, "ink", "end")
             for i, (name, v) in enumerate(zip(FALLS, d["inches"])):
                 a, w = 22 + i * 117, 112
                 heavy = min(v / 8, 1)
@@ -389,7 +396,8 @@ def alt(cs, issued, afternoon=False, ds=()):
     text = f'Our snow forecast, {issued} {"afternoon" if afternoon else "morning"}. ' + "; ".join(map(one, cs)) + "."
     for d in ds:
         text += (f' When it falls, {NAMES.get(d["site"], d["site"])} {d["day"]:%a}: '
-                 + ", ".join(f'about {bs.inch(v)} in {name}' for name, v in zip(FALLS, d["inches"])) + ".")
+                 + ", ".join(f'about {bs.inch(v)} in {name}' for name, v in zip(FALLS, d["inches"]))
+                 + (f'; about {bs.inch(d["report"])} in of it by the 5 am report' if d["report"] is not None else "") + ".")
     moved = moves(cs) if afternoon else []
     if moved:
         text += " Since this morning's brief: " + "; ".join(

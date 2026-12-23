@@ -2,8 +2,9 @@
 # a changed split is a new row, and the newest row of a look is the one drawn (pipeline/brief_visual.py).
 # When and how to write a row: pipeline/SCAN.md "Short-range guidance", "When it falls".
 # issued: brief date (MT). site: obs code, at its scored stake (pipeline/obs.json "reports"). ski_day: the day skied (MT).
+# to_report: the part of before_chair from 4 pm to 5 am, where most morning reports end; blank if that hour couldn't be read.
 # before_chair: inches from 4 pm the day before to 9 am. lift_hours: 9 am to 4 pm. after_close: 4 pm to 9 am the next day.
 #   Clock hours are the same for every resort, a round stand-in for its own lift times. Most likely only: no range, no odds.
 # basis: the source, run and hourly numbers the split came from (no commas). A row without it is not drawn.
-# Not graded, and not a resort report: no 24 h morning number covers these hours. method, writer: as in live/forecasts.csv.
-issued,site,ski_day,before_chair,lift_hours,after_close,basis,method,writer
+# Not graded, and not a resort report: no 24 h morning number covers these hours (to_report is the share of one that fell after close). method, writer: as in live/forecasts.csv.
+issued,site,ski_day,to_report,before_chair,lift_hours,after_close,basis,method,writer

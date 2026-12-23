@@ -32,6 +32,7 @@ On the avalanche center's 5 am sheet the summit had extreme wind.
 - **Winter Park: 5–15", most likely 9", likely 7–12".** Odds (est., Tue + Wed combined): 6"+ 80%, 12"+ 25%, 18"+ 5%. Tuesday
   is the pick.
 - Winter Park, Tuesday morning's report alone: 4–12", most likely 7", likely 5–9". Odds (est.): 6"+ 65%, 12"+ 10%, 18"+ 5%.
+  Winter Park: about 4.5" of it after the lifts close.
 - Avalanche (CAIC, Vail and Summit): considerable, wind slab.
 - Road check (CDOT, I-70 and US-40): at this evening's look.
 
@@ -67,6 +68,7 @@ UPDATE = f"""
 
 - **Colorado:** Tuesday stays a GO.
   - Winter Park: 5–16", most likely 10", likely 7–13". Odds (est.): 6"+ 85%, 12"+ 30%, 18"+ 5%.
+  - Winter Park: 7" on Tuesday's report, about 4.5" of it after the lifts close.
   - Roads (CDOT, 5:20 pm): open, snow-packed.
 - **Jackson:** still a WATCH.
 - **Utah:** no change.
@@ -84,7 +86,9 @@ DHEAD = "kind,issued,time,region,site,alt_sites,ski_from,ski_to,best_day,call,co
 CALLS = f"""call,2026-12-28,10:30,Colorado,CABTP,,2026-12-29,2026-12-29,2026-12-29,GO,medium,3,{M},m/scan,,,,
 call,2026-12-27,10:30,Jackson,JHRV,,2027-01-02,2027-01-03,,WATCH,low,2,{M},m/scan,,,,
 """
+THEAD = "issued,site,ski_day,to_report,before_chair,lift_hours,after_close,basis,method,writer\n"
 FILES = {
+    "live/timing.csv": f"# c\n{THEAD}2026-12-28,CABTP,2026-12-29,4.5,5,2,1,RRFS 12z,{M},m/scan\n",
     "live/briefs/2026-12-28.md": BRIEF, "live/briefs/2026-12-27.md": "x\n\n## Afternoon update\nok\n",
     "live/forecasts.csv": "# c\n" + FHEAD + ROWS, "live/decisions.csv": "# c\n" + DHEAD + CALLS,
     "live/radar.md": "2026-12-28 | UT | WY | CO | GO\n", "live/briefs/2026-12-28.inputs.json": "{}",
@@ -195,6 +199,31 @@ def test_single_morning():
                                                      "2027-01-02,2027-01-02,7,system-day,,4,12,2027-01-02,2027-01-02")))
 
 
+def test_snow_after_the_lifts_close():
+    line, t = "  Winter Park: about 4.5\" of it after the lifts close.\n", "live/timing.csv"
+    says = "MISS: Winter Park: no line with its snow after the lifts close for the 2026-12-29 report"
+    one(f'{says} (4.5" of it)', (B, line, ""))
+    one(says, (B, "about 4.5", "about 14.5"))                              # another amount, or another resort's
+    one(says, (B, "  Winter Park: about", "  Copper: about"))
+    one(says, (B, "7\" on Tuesday's report, about 4.5\"", "7\" on Tuesday's report, about 4\""), files=PM, pm=True)
+    one(says, (B, "of it after the lifts close.\n- Aval", "of it by first chair.\n- Aval"))
+    # no row for that day, or no 5 am value: only "timing not read" will do, never the old number
+    for gone in ((t, "2026-12-28,CABTP", "2026-12-27,CABTP"), (t, ",4.5,5,", ",,5,"), (t, None, None)):
+        one(f"{says} (timing not read)", gone)
+        assert run(FILES, gone, (B, line, "  Winter Park, after the lifts close: timing not read.\n")) == []
+    # as much as the morning's own number or more: words, not a part larger than the whole
+    for v in ("7", "7.5"):
+        assert run(FILES, (t, "4.5,5,", f"{v},8,"), (B, 'about 4.5" of it', "all or nearly all of it")) == []
+        one(f"{says} (nearly all of it)", (t, "4.5,5,", f"{v},8,"), (B, 'about 4.5"', f'about {v}"'))
+    # the evening's newer row counts in the evening only
+    pm = {**PM, t: f"{THEAD}2026-12-28,CABTP,2026-12-29,4.5,5,2,1,a,{M},m/scan\n2026-12-28,CABTP,2026-12-29,6,6,2,1,b,{M},m/afternoon\n"}
+    one('(6" of it)', files=pm, pm=True)
+    assert run(pm) == []
+    # a WATCH needs it too; a Tier 2 call does not
+    assert says in " ".join(run(FILES, (D, "2026-12-29,GO", "2026-12-29,WATCH"), (B, line, "")))
+    assert says not in " ".join(run(FILES, (D, "medium,3", "medium,2"), (B, line, "")))
+
+
 def test_nws():
     row = ROWS.split("\n")[4] + "\n"
     one("MISS: Alta 2026-12-29..2026-12-30: no grid `nws` row", (F, row, ""))
@@ -282,6 +311,8 @@ def test_opening():
         assert len(out) == 1 and out[0].startswith("CHECK BY HAND: the opening's"), (text, out)
     assert opening('**Snowmass is the same: about 14".**')[0].startswith("MISS")                    # "same" is not Sam
     assert opening('**Snowmass is up 2", 6"+ is likely, and 7" at Snowmass is a 4" edge.**') == []  # changes and thresholds
+    for text in ('Snowmass 7", about 5.5" of it after the lifts close.', 'Snowmass 7", ~5.5" of it falls after the lifts close.'):
+        assert opening(f"**{text}**") == [], text                                                  # after_close() checks that part
     one('MISS: the opening says 20" for Winter Park', (B, "Tuesday at Winter Park.", 'Tuesday at Winter Park (~20").'))
 
 

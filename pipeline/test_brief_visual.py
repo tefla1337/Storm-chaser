@@ -85,8 +85,8 @@ def test_window_text():
     assert bv.window_text(d(2026, 12, 31), d(2027, 1, 3)) == ("Wed to Sun morning", "Dec 31–Jan 3 morning reports")
 
 
-def timing(site="CABTP", before="4", lifts="2", after="1.5", day="2026-12-22", basis="RRFS 18z", writer="m/scan"):
-    return {"issued": "2026-12-21", "site": site, "ski_day": day, "before_chair": before, "lift_hours": lifts,
+def timing(site="CABTP", before="4", lifts="2", after="1.5", day="2026-12-22", basis="RRFS 18z", writer="m/scan", report="3.5"):
+    return {"issued": "2026-12-21", "site": site, "ski_day": day, "to_report": report, "before_chair": before, "lift_hours": lifts,
             "after_close": after, "basis": basis, "method": "m1", "writer": writer}
 
 
@@ -100,12 +100,22 @@ def test_when_it_falls():
                timing(day="Tue"), timing("WPARK"), {**timing(writer="m1"), None: ["m/afternoon"]}, timing(before="inf"), {"issued": "2026-12-21", "site": "CABTP"}]
         assert bv.days(bad, "2026-12-21") == []
     assert err.getvalue().count("not drawn") == len(bad)
-    assert bv.days([timing(before="2.66667")], "2026-12-21")[0]["inches"][0] == 2.5
+    assert bv.days([timing(before="2.66667", report="")], "2026-12-21")[0]["inches"][0] == 2.5
     cs = bv.calls([row()], "2026-12-21")
     svg = bv.draw(cs, DAY, "dark", ds=bv.days(rows, "2026-12-21"))
     xml.dom.minidom.parseString(svg)
     assert "When it falls: Tue Dec 22" in svg and "~6.5" in svg and "about 6.5 in before first chair" in svg
     assert "When it falls" not in bv.draw(cs, DAY, "dark")
+    assert svg.count(">~3.5\" by the 5 am report<") == 2 and "after close; about 3.5 in of it by the 5 am report." in svg
+    blank = bv.draw(cs, DAY, "dark", ds=bv.days([timing(report="")], "2026-12-21"))         # not read: said nowhere, never a 0
+    assert "about 4 in before first chair" in blank and "5 am report" not in blank and "None" not in blank
+    none = bv.draw(cs, DAY, "dark", ds=bv.days([timing(report="0")], "2026-12-21"))         # read, and none by then: that is said
+    assert ">~0\" by the 5 am report<" in none and "about 0 in of it by the 5 am report" in none
+    old = {k: v for k, v in timing().items() if k != "to_report"}
+    assert bv.days([old], "2026-12-21")[0]["report"] is None
+    with contextlib.redirect_stderr(io.StringIO()) as err:                                   # a part can't pass its whole
+        assert bv.days([timing(report="4.5"), timing(report="-1"), timing(report="x")], "2026-12-21") == []
+    assert err.getvalue().count("not drawn") == 3
     with (pathlib.Path(bv.HERE).parent / "live" / "timing.csv").open(encoding="utf-8") as fh:
         head = next(line for line in fh if not line.startswith("#")).strip().split(",")
     assert head == list(timing())                                       # the real file has the columns read here

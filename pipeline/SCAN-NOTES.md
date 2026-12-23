@@ -91,6 +91,12 @@ Aybars signed off Dec 14.
 - Why 6 h steps can't make a split: they end at 5 and 11 am MST, so neither NWS nor NBM says what fell by 9 am.
 - The factor: the shape is the source's, the size is ours. Below 0.5 or above 2 means the source is telling another story.
 
+#### Snow after the lifts close, in the brief
+- Aybars, Dec 22 2026 (`DECISIONS.md`): shown beside the 24 h, no weighting and no combined score.
+- Why `to_report` is its own column: the blocks run to 9 am, and the snow from 5 to 9 am is on the next day's report. Taken with the row's own run and factor, it can't be more than its
+  before first chair. It can pass the single-morning number, which is judged apart (Dec 21: 4.5" against 4" at Winter Park), hence "all or nearly all".
+- No method bump: one more hour of a source the step already reads, and no logged amount is made differently.
+
 #### RRFS rows in the scorecard
 Dec 16. The scorer builds them from the daily RRFS save (`pipeline/rrfs_save.py`, `runs-<season>` `rrfs/`): `rrfs` (NOAA water mean
 against SNOTEL water for the station day, a night-before and a morning-of run), and `rrfs-model` (NOAA snowfall mean) and `rrfs-utah`

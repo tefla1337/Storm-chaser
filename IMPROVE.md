@@ -314,7 +314,8 @@ process, advocate.
   `snow_since_close` now keeps the number where the source prints it: of the scored stakes only
   Steamboat summit and (Dec 22) Copper so far; Alta and Grand Targhee need their hours settled first (`pipeline/obs.json`
   `since_close`). **Dec 22, Copper:** 7" in 24 h, 5" since close; Aybars found 4-5" in most spots, about 7" on runs that had not been open the day before, and gave it 4/5. By since close at 6" that day would be a miss.
-  **Decided (Aybars, Dec 22):** the grade stays on the 24 h; both numbers are shown (`DECISIONS.md`). *Left:* the brief's day-trip lines should give both, forecast and reported. A weighting is Aybars's to set: his 1-5 ratings
+  **Decided (Aybars, Dec 22):** the grade stays on the 24 h; both numbers are shown (`DECISIONS.md`). The brief gives both, forecast and reported (`pipeline/SCAN.md`, "Snow after the lifts close, in the brief").
+  *Left:* the web app; after about ten Copper and Steamboat mornings, set `to_report` beside `snow_since_close` (Dec 21's evening run, scaled, had 3.5" for Copper's 5"). A weighting is Aybars's to set: his 1-5 ratings
   on days when the two differ are the evidence to bring, and they will be few (about six such storms are needed for even a one-sided record, likely years), so don't fit one. (Claude, Dec 22)
 - [build] **The Utah RRFS test (PR 123) has two loose ends.** The first save and page ran clean on GitHub (Dec 22).
   (1) NBM's hourly snow is read by two fetchers,
