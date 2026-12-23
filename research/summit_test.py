@@ -289,3 +289,21 @@ def main(folder, cache):
 
 if __name__ == "__main__":
     main(*map(pathlib.Path, sys.argv[1:3]))
+
+# RESULT (run once, Dec 23 2026, on 407 hours of NOAA's archive; code 2e2a072, rules 3ed13b5 and e0f25d7). A December day set of 86 to 123 hours a station.
+# Test 1, HRRR times one factor. Average miss against the station's November mean's, mph; then direction within 45 degrees at 10 mph or more.
+#   Steamboat 4.1 / 4.8 passes, thin (62% of redraws); 64 of 84, fails (76%).      Alta 9.1 / 9.2 fails; 102 of 108 passes.
+#   Snowbird 12.7 / 13.4 fails; 87 of 94 passes.                                    Jackson 6.4 / 5.6 fails; 92 of 103 passes.
+#   Snowmass 4.5 / 5.4 passes, thin (69%); 49 of 51 passes.                         Highlands 8.7 / 7.9 fails; 38 of 62 fails.
+#   A-Basin by Loveland Pass 3.7 / 6.1 passes; 75 of 76 passes. (A-Basin's own summit station, printed only: 6.1 / 5.7 and 62 of 86.)
+# Test 2, spread across a mountain: sim 7.4 against plain 9.0 (-18%), live 6.7 against others 9.2 (-27%); each more than 10% worse only at Raymer; better in every
+#   redraw. Both pass. Much of the gain is at sheltered spots (Bridger, Collins), where HRRR alone blows far too hard. The six-day look had said the same.
+# Test 3: average miss over the seven stations, mph: HRRR 7.03, RRFS 6.73, NBM 6.57, Euro 8.08; mean of HRRR and RRFS 6.56 (-7%, passes), of HRRR and NBM 6.18
+#   (-12%, passes), of HRRR and Euro 6.72 (fails). Nothing replaces HRRR alone. The six-day look had NBM making things worse; there one factor was shared by a mountain's
+#   stations, here each station has its own, and NBM needs very different ones (0.92 at Snowmass, 3.45 at Hidden Peak): use it only where there is a station to correct it by.
+#   Euro's direction: 12 of 103 at Jackson, 60 of 108 at Alta, 57 of 76 at Loveland Pass: under 80% everywhere but Steamboat (68 of 84), so it can't carry the maps past 48 hours.
+#   Canada's model at Jackson: miss 4.8 against HRRR's 5.9, direction 130 and 132 of 144.
+# Looked at afterwards, so descriptions, not tests: HRRR and NBM together missed by less than the November mean at every station but Alta (9.2, level). Called as under 10, 10 to 25,
+#   or 25 and up, they were right in 498 of 779 hours and two steps off in 10. They under-call the strong hours in Utah: 8 of Alta's 40 hours at 25+ and
+#   14 of Snowbird's 55 were called 25+, against 12 of 14 at Jackson. Adding RRFS as a third gave 6.12, no real gain.
+# Limits: one fall and one half-December; every third hour; forecasts 12 to 33 hours old; the station's own spot, not the whole ridge.
