@@ -91,16 +91,25 @@ def text(root):
 root = world()
 read, calls = reader(.2)                                  # 0.2 x 26.55 = 5.3 against NBM's 4: on
 rec, missing = b.run(root, D, read)
-check(rec["alta"]["1-2"]["on"] and not missing and b.line(D) in text(root) and "no line" not in text(root), "on: the page holds the line")
+check(rec["alta"]["1-2"]["on"] and not missing and b.line(rec, D) in text(root) and "no line" not in text(root), "on: the page holds the line")
 check(rec["places"]["CLN"]["1-2"]["nbm_snow"] == [2, 2] and rec["places"]["CO070"]["3-5"]["nbm_snow"] == [7, 7, 7] and rec["places"]["SCEC2"]["1-2"]["nbm_snow"] == [None, None],
       "elsewhere NBM is the plume site's own read, blank when that failed")
 check(set(rec["places"]) == set(SITE.values()) and all("on" not in p and "on" not in p["1-2"] for p in rec["places"].values()) and set(rec["alta"]) == set(b.WINDOWS),
       "every place is logged raw; only Alta has an on or off")
 (root / "latest/bigday.md").unlink()
 b.run(root, D, read)
-check(len(calls) == 2 and b.line(D) in text(root), "a second check reads nothing again and writes the page back from the stored day")
-words = b.line(D)
-check("Thu Dec 24 and Fri Dec 25" in words and "5 in 10" in words and "2 in 10" in words and "does not change our number" in words, "the line names the right mornings and the past rates")
+check(len(calls) == 2 and b.line(rec, D) in text(root), "a second check reads nothing again and writes the page back from the stored day")
+words = b.line(rec, D)
+check("Thu Dec 24 and Fri Dec 25" in words and " in 10" not in words and "does not change our number" in words, "the line names the right mornings and quotes no rate")
+
+
+def one(ecmwf, gefs):
+    v = {"ecmwf": ecmwf / b.FACTOR["1-2"], "gefs": gefs / b.FACTOR["1-2"]}
+    return b.line({"places": {"CLN": {"1-2": v}}, "alta": {"1-2": {"nbm": 6.0}}}, D)
+
+
+check("All of that comes from the American; the European is under NBM" in one(5, 14) and "comes from the European; the American is under" in one(14, 5)
+      and "All of that" not in one(9, 9), "one family doing it all is named")
 check(not re.search("[-\u2013\u2014]|ECMWF|GEFS|CLN|00z", words), "and has no dashes or codes")
 root = world()
 b.run(root, D, reader(.15)[0])                            # 4.0 against 4
@@ -114,9 +123,9 @@ for what, w, r, name in (("no NBM 06z", world("2026-12-22T05:00:00+00:00"), read
                          ("an NBM fetch with a gap", world(snow=None), reader(.2)[0], "NBM 06z")):
     rec, _ = b.run(w, D, r)
     check(rec is None and f"MISSING: {name} of 2026-12-22" in text(w) and "\nno line\n" in text(w) and not b.stored(w, D).exists(), f"{what}: named, nothing stored, no line")
-b.run(root := world(), D, reader(.2)[0])
+rec, _ = b.run(root := world(), D, reader(.2)[0])
 b.run(root, D + b.D1, reader(.2)[0])
-check("MISSING: NBM 06z of 2026-12-23" in text(root) and b.line(D) not in text(root), "yesterday's line never stands in for today's")
+check("MISSING: NBM 06z of 2026-12-23" in text(root) and b.line(rec, D) not in text(root), "yesterday's line never stands in for today's")
 b.stored(root, D - 8 * b.D1).write_text("{}")
 b.run(root, D, reader(.2)[0])
 check(b.stored(root, D).exists() and not b.stored(root, D - 8 * b.D1).exists(), "the flow branch keeps 7 days")

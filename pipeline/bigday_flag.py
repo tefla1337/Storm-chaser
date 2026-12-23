@@ -29,7 +29,6 @@ MEMBERS = {"ecmwf": 51, "gefs": 31}
 NAMES = {"ecmwf": "ECMWF 00z", "gefs": "GEFS 00z", "nbm": "NBM 06z"}
 FACTOR = {"1-2": 26.55, "3-5": 27.59}                   # inches of snow at Collins per inch of raw ensemble water, winters 2023-24 to 2025-26
 WARN, LO, HI = 1.25, 3.0, 12.0
-SHARE = (5, 2)                                          # big misses in 10, warned and not (54% and 17%, six winters)
 BIG, BIG_BY = 1.5, 4.0
 OPENS, ENOUGH, KEEP_DAYS, EPS = dt.date(2027, 4, 30), 20, 7, 1e-9
 
@@ -115,11 +114,15 @@ def record(day, fetch, ens):
             "factor": FACTOR, "alta": alta, "places": places}
 
 
-def line(day):
+def line(rec, day):
+    """No past rate is quoted: the six-winter one leans on winters when NBM's snow ran far too low (research/backtest.md, item 7)."""
     a, b = (f"{m:%a %b} {m.day}" for m in mornings(day, "1-2"))
-    return (f"**Big day watch, Alta:** for the {a} and {b} morning reports together, the average of the European and American ensembles runs well above NBM. In past winters, when "
-            f"it did that on a storm this size, about {SHARE[0]} in 10 came in far bigger than NBM said (half again as much or more), against about {SHARE[1]} in 10 "
-            "when it didn't. It does not change our number.")
+    v, n = rec["places"]["CLN"]["1-2"], rec["alta"]["1-2"]["nbm"]
+    under = [k for k in MEMBERS if v[k] * FACTOR["1-2"] < n]    # at most one when the flag is on
+    who = {"ecmwf": " All of that comes from the American; the European is under NBM.",
+           "gefs": " All of that comes from the European; the American is under NBM."}[under[0]] if under else ""
+    return (f"**Big day watch, Alta:** for the {a} and {b} morning reports together, the average of the European and American ensembles runs well above NBM.{who} "
+            "In past winters that made a storm far bigger than NBM said more likely, though only slightly so in the last two. It does not change our number.")
 
 
 def page(day, rec, missing):
@@ -128,7 +131,7 @@ def page(day, rec, missing):
         return "\n".join(head + ["no line", "", f"MISSING: {', '.join(missing)} of {day}. Not worked out from another run.", ""])
     a = rec["alta"]["1-2"]
     why = "on" if a["on"] else "off" if a["size"] else "off: NBM is not at 3 to under 12 inches, the only size tested"
-    return "\n".join(head + [line(day) if a["on"] else "no line", "", f"Days 1 to 2 are {why}. Do not quote the values behind it (`runs/bigday/`).", ""])
+    return "\n".join(head + [line(rec, day) if a["on"] else "no line", "", f"Days 1 to 2 are {why}. Do not quote the values behind it (`runs/bigday/`).", ""])
 
 
 def run(flow, day, read=ensemble):
