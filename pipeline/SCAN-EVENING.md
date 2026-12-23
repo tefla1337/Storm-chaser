@@ -22,7 +22,7 @@ Run `python3 pipeline/check_freshness.py --evening` before anything else, and do
 - **WRITE LATE** (midnight to 4 pm, last evening never came): a full [late forecast](#late-forecast-the-evening-was-missed).
 
 ### Late forecast (the evening was missed)
-Section 1 as written, on this morning's sources (read them as [`SCAN.md`](SCAN.md#1-read) does), with these differences:
+Section 1 as written, on this morning's sources (read them as [`SCAN.md`](SCAN.md#always) does), with these differences:
 - **Dated today, the day it is really written, never last evening.** File `live/briefs/YYYY-MM-DD.md`. Title `# Late forecast, Wed Dec 30`. First line under it, plain, not bold: `LATE: written Wed 7:31 am, because Tuesday evening's write-up didn't run.` The final message starts with that line too.
 - **Before `## Tomorrow`, a `## Today (Wed 12/30)`:** what the resorts reported, the hours still to come, the call that stands, and what the 5 am check did if it ran. After noon, one line.
 - **Rows:** `writer` ends `/evening-missed`, `issued` today, **first report morning tomorrow or later**, whatever the hour. No expert or `nws` row: tonight's run logs those. A `call` row for today goes in at its real time; after the region's cutoff (5 am in Colorado) it is shown, not graded.
