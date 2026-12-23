@@ -1,0 +1,70 @@
+{
+ "respTimestamp": "2026-12-23T21:08:02Z",
+ "weather": {
+  "midMountain": {
+   "name": "Mid-Mountain (Current Temp)",
+   "temperature": {
+    "unit": "FAHRENHEIT",
+    "unitSymbol": "°",
+    "value": "9"
+   },
+   "wind": {
+    "unit": "MPH",
+    "unitSymbol": "mph",
+    "value": "6"
+   }
+  },
+  "topofBridger": {
+   "name": "Top of Bridger (Current)",
+   "temperature": {
+    "unit": "FAHRENHEIT",
+    "unitSymbol": "°",
+    "value": "2"
+   },
+   "wind": {
+    "unit": "MPH",
+    "unitSymbol": "mph",
+    "value": "6"
+   }
+  },
+  "tramSummit": {
+   "name": "Tram Summit (Current)",
+   "temperature": {
+    "unit": "FAHRENHEIT",
+    "unitSymbol": "°",
+    "value": "-8"
+   },
+   "wind": {
+    "unit": "MPH",
+    "unitSymbol": "mph",
+    "value": "0"
+   }
+  },
+  "base": {
+   "name": "Base (Current)",
+   "temperature": {
+    "unit": "FAHRENHEIT",
+    "unitSymbol": "°",
+    "value": "19"
+   },
+   "wind": {}
+  }
+ },
+ "lifts": {
+  "tetonQuad": {
+   "id": "6061",
+   "name": "Teton Quad",
+   "openingStatus": "OPEN"
+  },
+  "eaglesRestQuad": {
+   "id": "6050",
+   "name": "Eagle's Rest Quad",
+   "openingStatus": "OPEN"
+  },
+  "mooseCreekQuad": {
+   "id": "6053",
+   "name": "Moose Creek Quad",
+   "openingStatus": "OPEN"
+  }
+ }
+}
