@@ -1,0 +1,71 @@
+{
+ "Name": "Steamboat",
+ "LastUpdate": "2026-12-23T14:02:21-0700",
+ "MountainAreas": [
+  {
+   "Name": "Steamboat",
+   "Lifts": [
+    {
+     "Id": 43,
+     "Name": "Steamboat Gondola",
+     "Status": "Open",
+     "UpdateDate": "2026-12-23T07:32:02-0700"
+    },
+    {
+     "Id": 847,
+     "Name": "Wild Blue Gondola Lower",
+     "Status": "Open",
+     "UpdateDate": "2026-12-23T07:32:02-0700"
+    },
+    {
+     "Id": 920,
+     "Name": "Wild Blue Gondola Upper",
+     "Status": "Open",
+     "UpdateDate": "2026-12-23T07:32:02-0700"
+    }
+   ]
+  },
+  {
+   "Name": "Terrain Parks",
+   "Lifts": []
+  },
+  {
+   "Name": "Boundary Access Gates",
+   "Lifts": []
+  }
+ ],
+ "CurrentConditions": {
+  "Base": {
+   "Name": "Base",
+   "FeedSavedTime": "2026-12-23T14:02:18-0700",
+   "TemperatureF": "12",
+   "WindDirection": "WSW",
+   "WindStrengthMph": 15,
+   "WindGustsMph": 20
+  },
+  "MidMountain": {
+   "Name": "Mid-Mountain",
+   "FeedSavedTime": "2026-12-23T14:02:18-0700",
+   "TemperatureF": "3",
+   "WindDirection": "W",
+   "WindStrengthMph": 2,
+   "WindGustsMph": "--"
+  },
+  "Summit": {
+   "Name": "Storm Peak",
+   "FeedSavedTime": "2026-12-23T14:02:18-0700",
+   "TemperatureF": "-8",
+   "WindDirection": "W",
+   "WindStrengthMph": 28,
+   "WindGustsMph": 39
+  },
+  "Station4": {
+   "Name": "Sunshine Peak",
+   "FeedSavedTime": "2026-12-23T14:02:20-0700",
+   "TemperatureF": "-4",
+   "WindDirection": "W",
+   "WindStrengthMph": 3,
+   "WindGustsMph": "--"
+  }
+ }
+}
