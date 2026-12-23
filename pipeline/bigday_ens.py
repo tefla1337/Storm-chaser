@@ -29,6 +29,8 @@ WINDOWS = ("1-2", "3-5")                                # the main one, then the
 SITE = {"CLN": "CLN", "689:WY:SNTL": "JHRV", "825:CO:SNTL": "STORM", "335:CO:SNTL": "CABTP", "505:CO:SNTL": "SCEC2", "415:CO:SNTL": "CO070"}
 SEASONS = es.OLD + es.NEW
 REG = [[es.PLACES.index(p) for p in ps] for ps in es.REGIONS.values()]
+FAR = ("689:WY:SNTL", "825:CO:SNTL")                    # NBM read 8.9 km from Phillips Bench, 10.2 km from Tower
+NEAR = [[p for p in ps if es.PLACES[p] not in FAR] for ps in REG]
 LO, HI, HALF, WARN, MIN_REST, MIN_BLOCKS = .25, 1.0, .50, 1.25, 5, 20
 BIG, BIG_BY = 1.5, .30
 USEFUL, TOPS_OUT = 1.10, 1.15
@@ -55,14 +57,21 @@ def read_nbm(data, seasons=SEASONS):
     return out
 
 
-def nbm_ends(place, day, win, shift=0):
-    """The ends of the window's 6 h periods: from 12z at Alta (gauge 11z), 06z at a SNOTEL gauge (08z). shift: whole 6 h steps, + is later."""
+def nbm_periods(place, day, win, shift=None):
+    """[(period end, share)] of the window's 6 h periods. shift None, the test: split by hours onto the gauge day, 11z at Alta and 08z at a
+    SNOTEL gauge. A number, descriptions only: whole periods from the nearest edge (12z, 06z), moved that many 6 h steps, + is later."""
     a, b = map(int, win.split("-"))
-    t = dt.datetime.combine(day + a * es.D1, dt.time(12 if place == "CLN" else 6))
-    return [f"{t + dt.timedelta(hours=6 * (k + 1 + shift)):%Y-%m-%dT%HZ}" for k in range(4 * (b - a + 1))]
+    alta, n = place == "CLN", 4 * (b - a + 1)
+    if shift is None:                                    # both gauge hours fall in the 06z to 12z period: late is how many hours into it
+        first, late = 6, 5 if alta else 2
+        share = [(6 - late) / 6] + [1.0] * (n - 1) + [late / 6]
+    else:
+        first, share = (12 if alta else 6) + 6 * shift, [1.0] * n
+    t = dt.datetime.combine(day + a * es.D1, dt.time())
+    return [(f"{t + dt.timedelta(hours=first + 6 * (k + 1)):%Y-%m-%dT%HZ}", v) for k, v in enumerate(share)]
 
 
-def build(table, nbm, win, shift=0):
+def build(table, nbm, win, shift=None):
     key = sorted({(int(s), d, int(b)) for p in es.PLACES for s, d, b in zip(table[p, win].season, table[p, win].day, table[p, win].block)})
     at = {d: j for j, (_, d, _) in enumerate(key)}
     ids = sorted({(s, b) for s, _, b in key})
@@ -71,12 +80,12 @@ def build(table, nbm, win, shift=0):
     for i, p in enumerate(es.PLACES):
         r = table[p, win]
         for k, d in enumerate(r.day):
-            v = [nbm.get((SITE[p], str(d), t)) for t in nbm_ends(p, d, win, shift)]
-            if None in v:
+            v = [(nbm.get((SITE[p], str(d), t)), share) for t, share in nbm_periods(p, d, win, shift)]
+            if any(x is None for x, _ in v):
                 gaps[p] += 1
                 continue
             j = at[d]
-            ok[i, j], n[i, j], y[i, j], e[:, i, j] = True, sum(v), r.y[k], [r.m[f][k] for f in es.FAMILIES]
+            ok[i, j], n[i, j], y[i, j], e[:, i, j] = True, sum(x * share for x, share in v), r.y[k], [r.m[f][k] for f in es.FAMILIES]
     return Win([d for _, d, _ in key], np.array([s for s, _, _ in key]), np.array([b for _, _, b in key]),
                np.array([ids.index((s, b)) for s, _, b in key]), np.array([s for s, _ in ids]), n, e, y, ok, gaps)
 
@@ -89,21 +98,23 @@ def draws(d, n=DRAWS, seed=SEED):
 
 
 def factors(d, x, w):
-    """(draw, place, winter): gauge total over forecast total in the other winters of the same era. x: (place, day)"""
+    """(draw, place, winter): gauge total over forecast total in all winters of the same era, its own included. x: (place, day)"""
     win = np.array(SEASONS)
-    use = (win[:, None] != d.bs) & (np.isin(win, es.NEW)[:, None] == np.isin(d.bs, es.NEW))
+    use = np.isin(win, es.NEW)[:, None] == np.isin(d.bs, es.NEW)
     tot = [np.array([np.bincount(d.blk, v, len(d.bs)) for v in a]) for a in (d.y, x)]
     top, low = (np.einsum("bk,sk,pk->bps", w, use, t, optimize=True) for t in tot)
     return top / np.maximum(low, 1e-9)
 
 
-def rows(d, w=None, fams=(0, 1), lo=LO, hi=HI):
+def rows(d, w=None, fams=(0, 1), lo=LO, hi=HI, reg=REG):
     w = np.ones((1, len(d.bs))) if w is None else w
     x = d.e[list(fams)].mean(axis=0)
     fn, fe = factors(d, d.n, w), factors(d, x, w)
     s = np.searchsorted(SEASONS, d.season)
     out = []
-    for r, ps in enumerate(REG):                         # a region row needs every one of its gauges
+    for r, ps in enumerate(reg):                         # a region row needs every one of its gauges
+        if not ps:
+            continue
         j = np.flatnonzero(d.ok[ps].all(axis=0) & ((d.n[ps] * fn[:, ps].max(axis=0)[:, s]).mean(axis=0) >= lo - EPS))
         n = sum(d.n[p, j] * fn[:, p][:, s[j]] for p in ps) / len(ps)
         i, k = np.nonzero((n >= lo - EPS) & (n < hi - EPS) & (w[:, d.blk[j]] > 0))
@@ -142,12 +153,12 @@ def measure(q, n=1, cut=WARN):
                 "kept": keep[q.i, cell], "g": g}
 
 
-def redraw(d, w, parts, fams=(0, 1)):
+def redraw(d, w, parts, fams=(0, 1), reg=REG):
     """{name: {lift, big, mid: (n,)}} for parts {name: (pick(row), cut)}; factors refitted and rows re-sorted each time."""
     got = {k: collections.defaultdict(list) for k in parts}
     for lo in range(0, len(w), CHUNK):
         ww = w[lo:lo + CHUNK]
-        q = rows(d, ww, fams)
+        q = rows(d, ww, fams, reg=reg)
         for k, (pick, cut) in parts.items():
             for what, v in measure(q if pick is None else take(q, pick(q)), len(ww), cut).items():
                 if what in ("lift", "big", "mid"):
@@ -215,6 +226,9 @@ def counts(data):
         print(f"warned rows lost to the dropped-cell rule: {(g & ~kept).sum()}; by winter alone (left / blocks): " + ", ".join(f"{b[0]} / {b[1]}" for b in point(d)[2]))
         top = rows(d, lo=HI, hi=np.inf)
         print(f"N 1.00\"+: {len(top.n)} rows, {warned(top).sum()} warned. Mirror (E at 0.8 of N or less): {warned(q, .8).sum()}. Warned at 1.5: {warned(q, 1.5).sum()}")
+        near = rows(d, reg=NEAR)
+        far = warned(near) & measure(near)["kept"]
+        print(f"Without Phillips Bench and Tower: {len(near.n)} rows, {warned(near).sum()} warned, {far.sum()} in {len(set(d.blk[near.j[far]]))} blocks after the dropped-cell rule.")
         print("region rows with every gauge: " + ", ".join(f"{k} {d.ok[ps].all(axis=0).sum()}" for k, ps in zip(es.REGIONS, REG))
               + f". Place windows lost: NBM period missing {sum(d.gaps.values())}, " + ", ".join(f"{k} {sum(gaps[p, win][k] for p in es.PLACES)}" for k in ("gauge gap", "a member blank", "a family's run missing")))
 
@@ -231,7 +245,7 @@ def invent(d, win, pull, sd, rng):
     reg = [next(r for r, ps in enumerate(REG) if p in ps) for p in range(len(es.PLACES))]
     z = rng.normal(size=len(d.bs))[d.blk] * 3 ** -.5 + storm[reg] * .5 ** .5 + gauge * 6 ** -.5
     n, e = d.n.copy(), d.e.mean(axis=0)
-    for ss in (es.OLD, es.NEW):                          # one factor an era: one-winter-out factors would carry real misses into the invented ones
+    for ss in (es.OLD, es.NEW):                          # one factor a place and era, so no real winter-by-winter miss gets into the invented reports
         k = np.isin(d.season, ss)
         for x in (n, e):
             x[:, k] *= (d.y[:, k].sum(axis=1) / x[:, k].sum(axis=1))[:, None]
@@ -270,10 +284,8 @@ def report(table, nbm, n=DRAWS):
         d = build(table, nbm, win)
         w = draws(d, n)
         word, q, m, by, new, got = read(d, w)
-        clock = [float(point(build(table, nbm, win, k))[1]["lift"][0]) for k in (1, -1)]
+        clock = [float(point(build(table, nbm, win, k))[1]["lift"][0]) for k in (0, 1, -1)]
         tag = "" if win == WINDOWS[0] else " (supporting)"
-        if word == LABELS[0] and not all(c >= USEFUL for c in clock):
-            tag += ", but resting on the clock"
         nw, blocks = size(d, q, m)
         L += ["", f"## Days {win}: {word}{tag}", "", f"{len(q.n)} rows in the test, {m['g'].sum()} warned; {nw} in {blocks} blocks after the dropped-cell rule ({(m['g'] & ~m['kept']).sum()} out). "
               f"Place windows lost to a missing NBM period: {sum(d.gaps.values())}."]
@@ -283,12 +295,13 @@ def report(table, nbm, n=DRAWS):
         parts = {**{k: (lambda q, i=i: q.r == i, WARN) for i, k in enumerate(es.REGIONS)},
                  **{k: (lambda q, ss=ss: np.isin(d.season[q.j], ss), WARN) for k, ss in (("2020-21 to 2022-23", es.OLD), ("2023-24 to 2025-26", es.NEW))},
                  "Warned at 1.5 times": (None, 1.5), "Mirror: E at 0.8 of N or less": (None, .8)}
-        for fams, ps in (((0, 1), parts), ((0,), {"ECMWF alone as E": (None, WARN)}), ((1,), {"GEFS alone as E": (None, WARN)})):
-            qq, g = rows(d, fams=fams), redraw(d, w, ps, fams)
+        for fams, ps, reg in (((0, 1), parts, REG), ((0,), {"ECMWF alone as E": (None, WARN)}, REG), ((1,), {"GEFS alone as E": (None, WARN)}, REG),
+                              ((0, 1), {"Without Phillips Bench and Tower (NBM read 8.9 and 10.2 km away)": (None, WARN)}, NEAR)):
+            qq, g = rows(d, fams=fams, reg=reg), redraw(d, w, ps, fams, reg)
             L += [f"| {k} | " + f(measure(qq if pick is None else take(qq, pick(qq)), cut=cut), g[k]) for k, (pick, cut) in ps.items()]
         b, g = big(q), m["g"]
         L += ["", "- By winter, lift (warned rows / blocks): " + ", ".join(f"{s}-{(s + 1) % 100} {v[2]:.2f} ({v[0]} / {v[1]})" for s, v in zip(SEASONS, by)) + f". Three newest pooled: {new:.2f}.",
-              f"- NBM window 6 h later / earlier: lift {clock[0]:.2f} / {clock[1]:.2f}.",
+              f"- NBM in whole 6 h periods from the edge nearest the gauge day: lift {clock[0]:.2f}; that window 6 h later / earlier: {clock[1]:.2f} / {clock[2]:.2f}. Descriptions only.",
               f"- Big misses: {(b & g).sum()} of {g.sum()} warned rows, {(b & ~g).sum()} of {(~g).sum()} others (all cells, not weighted; a description).",
               f"- Warned rows, the halfway number's average miss minus NBM's: {m['mid'][0]:+.3f}\" ({r95(got['mid'])[0]:+.3f} to {r95(got['mid'])[1]:+.3f}). "
               + ("A description only." if word != LABELS[0] else "\"Start at the middle\" may be proposed." if r95(got["mid"])[1] < 0 else "Only the odds or the high end may be touched."),

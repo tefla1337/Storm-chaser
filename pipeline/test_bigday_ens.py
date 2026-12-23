@@ -23,13 +23,16 @@ def check(cond, what):
     print(f"ok    {what}")
 
 
+def ends_of(*a):
+    return [x for x, _ in b.nbm_periods(*a)]
+
+
 def close(x, y):
     return np.allclose(x, y, atol=1e-9)
 
 
-def world(seed, pull, sd=.3, days=150, clock=False, win="1-2"):
-    """({(place, window): Rows}, nbm, built). What fell is N (E/N)^pull times scatter; both raw forecasts run at half. clock: the water E sees and
-    N lacks falls in the 6 h just after NBM's window, so the later window has it."""
+def world(seed, pull, sd=.3, days=150, win="1-2"):
+    """({(place, window): Rows}, nbm, built). What fell is N (E/N)^pull times scatter; both raw forecasts run at half."""
     rng = np.random.default_rng(seed)
     table, nbm = {}, {}
     for ps in es.REGIONS.values():
@@ -42,10 +45,9 @@ def world(seed, pull, sd=.3, days=150, clock=False, win="1-2"):
                 for i in range(days):
                     day = dt.date(s, 11, 14) + i * es.D1
                     got[p].append((day, s, float(y[i]), {f: np.full(2, e[i] / 2) for f in es.FAMILIES}))
-                    ends = [b.nbm_ends(p, day, win, -1)[0], *b.nbm_ends(p, day, win), b.nbm_ends(p, day, win, 1)[-1]]
+                    ends = sorted({x for k in (-1, 0, 1) for x in ends_of(p, day, win, k)})
                     six = n[i] / 2 / (len(ends) - 2)
                     nbm.update({(b.SITE[p], str(day), x): six for x in ends})
-                    nbm[b.SITE[p], str(day), ends[-1]] += (e[i] - n[i]) / 2 * clock
         for p in ps:
             table[p, win] = es.make_rows(got[p], {s: dt.date(s, 11, 14) for s in b.SEASONS})
     return table, nbm, b.build(table, nbm, win)
@@ -53,15 +55,16 @@ def world(seed, pull, sd=.3, days=150, clock=False, win="1-2"):
 
 # --- NBM's window, by hand ---
 D = dt.date(2024, 1, 10)
-z = b.nbm_ends("CLN", D, "1-2")
-check((len(z), z[0], z[-1]) == (8, "2024-01-11T18Z", "2024-01-13T12Z"), "Alta, days 1 to 2: 12z on the 11th to 12z on the 13th")
-z = b.nbm_ends("CLN", D, "3-5")
-check((len(z), z[0], z[-1]) == (12, "2024-01-13T18Z", "2024-01-16T12Z"), "Alta, days 3 to 5: 12z on the 13th to 12z on the 16th")
-z = b.nbm_ends("689:WY:SNTL", D, "1-2")
-check((len(z), z[0], z[-1]) == (8, "2024-01-11T12Z", "2024-01-13T06Z"), "a SNOTEL gauge, days 1 to 2: 06z on the 11th to 06z on the 13th")
-z = b.nbm_ends("689:WY:SNTL", D, "3-5")
-check((len(z), z[0], z[-1]) == (12, "2024-01-13T12Z", "2024-01-16T06Z"), "a SNOTEL gauge, days 3 to 5: 06z on the 13th to 06z on the 16th")
-check([b.nbm_ends("CLN", D, "1-2", k)[0] for k in (1, -1)] == ["2024-01-12T00Z", "2024-01-11T12Z"], "the guard's windows: one 6 h step later, one earlier")
+for p, win, n, first, last, a, c, what in (
+        ("CLN", "1-2", 9, "2024-01-11T12Z", "2024-01-13T12Z", 1, 5, "Alta, days 1 to 2: 11z on the 11th to 11z on the 13th"),
+        ("CLN", "3-5", 13, "2024-01-13T12Z", "2024-01-16T12Z", 1, 5, "Alta, days 3 to 5: 11z on the 13th to 11z on the 16th"),
+        ("689:WY:SNTL", "1-2", 9, "2024-01-11T12Z", "2024-01-13T12Z", 4, 2, "a SNOTEL gauge, days 1 to 2: 08z on the 11th to 08z on the 13th"),
+        ("689:WY:SNTL", "3-5", 13, "2024-01-13T12Z", "2024-01-16T12Z", 4, 2, "a SNOTEL gauge, days 3 to 5: 08z on the 13th to 08z on the 16th")):
+    z = b.nbm_periods(p, D, win)
+    check((len(z), z[0][0], z[-1][0]) == (n, first, last) and close([v for _, v in z], [a / 6] + [1] * (n - 2) + [c / 6]), what + ", end periods by their share of hours")
+z = [ends_of(p, D, "1-2", k) for p, k in (("CLN", 0), ("CLN", 1), ("CLN", -1), ("689:WY:SNTL", 0))]
+check([(len(v), v[0], v[-1]) for v in z] == [(8, "2024-01-11T18Z", "2024-01-13T12Z"), (8, "2024-01-12T00Z", "2024-01-13T18Z"), (8, "2024-01-11T12Z", "2024-01-13T06Z"),
+                                            (8, "2024-01-11T12Z", "2024-01-13T06Z")], "the descriptions' windows: nearest edges, 6 h later, 6 h earlier")
 tmp = pathlib.Path(tempfile.mkdtemp())
 (tmp / "blend/core").mkdir(parents=True)
 (tmp / "blend/core/2023-24.csv").write_text("run_date,cycle_utc,site,lead_h,valid_start,valid_end,apcp_6h_mm,grid_km\n"
@@ -70,27 +73,37 @@ check(b.read_nbm(tmp, (2023,)) == {("CLN", "2024-01-10", "2024-01-11T18Z"): 1.0}
 
 # --- rows and factors ---
 t, nbm, d = world(1, .5)
+wet = dict(nbm)
+for p, k in (("CLN", 0), ("689:WY:SNTL", -1)):
+    wet[b.SITE[p], "2023-12-01", ends_of(p, dt.date(2023, 12, 1), "1-2")[k]] += .6
+i = d.day.index(dt.date(2023, 12, 1))
+check(close((b.build(t, wet, "1-2").n - d.n)[:2, i], [.1, .2]), "0.60\" in an end period adds its share of hours: 0.10\" at Alta's start, 0.20\" at a SNOTEL gauge's end")
 gap = dict(nbm)
-del gap["SCEC2", "2023-12-01", b.nbm_ends("505:CO:SNTL", dt.date(2023, 12, 1), "1-2")[3]]
+del gap["SCEC2", "2023-12-01", ends_of("505:CO:SNTL", dt.date(2023, 12, 1), "1-2")[-1]]
 g = b.build(t, gap, "1-2")
 q, qg = b.rows(d, lo=-1, hi=99), b.rows(g, lo=-1, hi=99)
 lost = {(r, d.day[j]) for r, j in zip(q.r, q.j)} - {(r, g.day[j]) for r, j in zip(qg.r, qg.j)}
-check(sum(g.gaps.values()) == 1 and lost == {(2, dt.date(2023, 12, 1))}, "one gauge's missing 6 h period drops that region row only, and is counted")
+check(sum(g.gaps.values()) == 1 and lost == {(2, dt.date(2023, 12, 1))}, "one gauge's missing part period drops that region row only, and is counted")
 f0 = b.factors(d, d.n, np.ones((1, len(d.bs))))[0]
 y2 = d.y.copy()
 y2[:, d.season == 2024] *= 5
 f1 = b.factors(d._replace(y=y2), d.n, np.ones((1, len(d.bs))))[0]
-check(close(f0[:, [0, 1, 2, 4]], f1[:, [0, 1, 2, 4]]) and not np.isclose(f0[:, [3, 5]], f1[:, [3, 5]]).any(), "a factor uses neither its own winter nor the other era")
-k = np.isin(d.season, (2023, 2025))
+check(close(f0[:, :3], f1[:, :3]) and not np.isclose(f0[:, 3:], f1[:, 3:]).any(), "a factor uses every winter of its era, its own included, and none of the other era")
+k = np.isin(d.season, es.NEW)
 check(close(f0[1, 4], d.y[1, k].sum() / d.n[1, k].sum()), "a factor is gauge total over forecast total, by hand")
 j = int(b.rows(d).j[np.flatnonzero(d.season[b.rows(d).j] == 2024)[0]])
 y3 = d.y.copy()
 y3[:, j] += 9
 q0, q3 = b.rows(d), b.rows(d._replace(y=y3))
-s0, s3 = (np.flatnonzero(~np.isin(d.season[q.j], (2023, 2025))) for q in (q0, q3))
+s0, s3 = (np.flatnonzero(np.isin(d.season[q.j], es.OLD)) for q in (q0, q3))
 same = all(close(getattr(q0, v)[s0], getattr(q3, v)[s3]) for v in "rjne") and close(b.warned(q0)[s0], b.warned(q3)[s3])
 check(same and q3.y[q3.j == j].min() > 9 and not close(q0.n[d.season[q0.j] == 2023][:5], q3.n[d.season[q3.j] == 2023][:5]),
-      "a gauge value moves N, E and the warned flag only in the era's other winters")
+      "a gauge value moves N, E and the warned flag only in its own era")
+far = [es.PLACES.index(p) for p in ("689:WY:SNTL", "825:CO:SNTL")]
+bad = d._replace(**{v: getattr(d, v).copy() for v in ("n", "y", "ok")})
+bad.n[far], bad.y[far], bad.ok[far] = 7, 9, False
+qn, qb = b.rows(d, reg=b.NEAR), b.rows(bad, reg=b.NEAR)
+check(set(qn.r) == {0, 2} and all(close(u, v) for u, v in zip(qn, qb)), "without the two far gauges: no Jackson, and Colorado is its other three")
 
 
 def by_hand(*rs):
@@ -161,12 +174,18 @@ check(word(lift=1.10) == "They warn" and {word(**k) for k in ({"lift": 1.09}, {"
 check([word(winters=[(9, 4, 1.3)] * a + [(9, 4, .9)] * c + [(4, 4, 1.3)] + [(9, 2, 1.3)]) for a, c in ((4, 0), (3, 1), (3, 0))] ==
       ["They warn", "Not decided", "Not decided"], "four winters above 1, and only those with 5 warned rows from 3 blocks count")
 
-# --- the page, the guard and the lock ---
+# --- the page and the lock ---
 b.WINDOWS = ("1-2",)
-t, nbm, _ = world(1, .6, sd=.2, clock=True)
+t, nbm, _ = world(1, .6, sd=.2)
 page = b.report(t, nbm, 200)
-check("Days 1-2: They warn, but resting on the clock" in page, "a warning that goes when NBM's window moves 6 h is said to rest on the clock")
-check("Days 1-2: They warn\n" in b.report(*world(1, .6, sd=.2)[:2], 200), "... and one that stays is not")
+check("Days 1-2: They warn\n" in page and "\"Start at the middle\" may be proposed" in page, "a planted warning reaches the page, and may start at the middle")
+check("| Without Phillips Bench and Tower" in page and "nearest the gauge day: lift" in page and "clock" not in page, "the far gauges and the older windows are printed, with no label")
+real = b.label
+for name in b.LABELS[1:]:
+    b.label = lambda *a, name=name: name
+    other = b.report(t, nbm, 50)
+    check(f"Days 1-2: {name}\n" in other and "Start at the middle" not in other, f"\"{name}\" never says start at the middle")
+b.label = real
 check(page == b.report(t, nbm, 200), "the same seed gives the same page")
 r1, r2 = (b.one_try((d, "1-2", .5, .5, 3, 100)) for _ in range(2))
 check(r1 == r2, "and the same power try")
