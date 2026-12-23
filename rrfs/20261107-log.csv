@@ -2,6 +2,7 @@ run_utc,site,part,status,detail
 2026110700,*,A,members,n=5 listed besides the control: m001 m002 m003 m004 m005
 2026110700,*,A,fetch,requests=308 MB=58.8
 2026110700,*,A,done,"requests=308 MB=58.8 fetches=1 leads=6,7,8,11,12,13,30,31,32,35,36,37,54,55,56,59,60"
+2026110700,*,A,fill,612 rows added at CABTP-resort CO070-resort SCEC2-resort; requests=306 MB=58.8; 0 stored values differ from the file now
 2026110700,CABTP,B,absent,"no picture on the plumes branch when first checked; the run is older than the pictures' 4 days, so one may have come and gone"
 2026110700,CLN,B,absent,"no picture on the plumes branch when first checked; the run is older than the pictures' 4 days, so one may have come and gone"
 2026110700,CO070,B,absent,"no picture on the plumes branch when first checked; the run is older than the pictures' 4 days, so one may have come and gone"
@@ -12,6 +13,7 @@ run_utc,site,part,status,detail
 2026110706,*,A,members,n=5 listed besides the control: m001 m002 m003 m004 m005
 2026110706,*,A,fetch,requests=326 MB=58.8
 2026110706,*,A,done,"requests=326 MB=58.8 fetches=1 leads=1,2,5,6,7,24,25,26,29,30,31,48,49,50,53,54,55,60"
+2026110706,*,A,fill,648 rows added at CABTP-resort CO070-resort SCEC2-resort; requests=324 MB=58.8; 0 stored values differ from the file now
 2026110706,CABTP,B,absent,"no picture on the plumes branch when first checked; the run is older than the pictures' 4 days, so one may have come and gone"
 2026110706,CLN,B,absent,"no picture on the plumes branch when first checked; the run is older than the pictures' 4 days, so one may have come and gone"
 2026110706,CO070,B,absent,"no picture on the plumes branch when first checked; the run is older than the pictures' 4 days, so one may have come and gone"
@@ -19,6 +21,8 @@ run_utc,site,part,status,detail
 2026110706,SCEC2,B,absent,"no picture on the plumes branch when first checked; the run is older than the pictures' 4 days, so one may have come and gone"
 2026110706,SMASS,B,absent,"no picture on the plumes branch when first checked; the run is older than the pictures' 4 days, so one may have come and gone"
 2026110706,STORM,B,absent,"no picture on the plumes branch when first checked; the run is older than the pictures' 4 days, so one may have come and gone"
+2026110706,*,H,fetch,requests=24 MB=6.0
+2026110706,*,H,done,"requests=24 MB=6.0 fetches=1 leads=1,2,5,24,25,26,29,30"
 2026110712,*,A,members,n=5 listed besides the control: m001 m002 m003 m004 m005
 2026110712,*,A,fetch,requests=254 MB=49.5
 2026110712,*,A,done,"requests=254 MB=49.5 fetches=1 leads=1,18,19,20,23,24,25,42,43,44,47,48,49,60"
