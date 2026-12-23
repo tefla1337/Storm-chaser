@@ -10,8 +10,6 @@ process, advocate.
 
 ## Open
 
-- [build] **The check before publishing the app never sees a map.** *Evidence:* GitHub's Chrome has no WebGL the way `app_open.py` starts it, so every map there said "This map didn't load" while all six tabs passed (found Dec 23 on PR 170). A change that broke only the maps would be published.
-  *Proposal:* once PR 170 is merged, start Chrome with software WebGL in both checks, and fail a pull request, not a publish, when a map doesn't draw: one bad map should not hold back a forecast. (Claude, Dec 23)
 - [accuracy] **Snowbird's OpenSnow number and its own page disagreed by 4" on a storm morning (spot-check mismatch, Dec 23).** *Evidence:* OpenSnow's snow-report showed Snowbird 14" in 24 h, "Reported at 5:38am"; snowbird.com showed 24 Hour 10" and Overnight (4 pm - 9 am) 4" at its 06:00 update, base 62" vs 59" (`live/reported_check.csv`). OpenSnow's 5-day total (21") equals 7" + 14", so its 14" is not a 48 h figure. Alta, next door, reported 12". *Proposal:* keep the logged 14" (the scored source is OpenSnow's page); at the Christmas storm check both again, and if Snowbird's own page keeps differing on snow mornings, note in `pipeline/obs.json` which number Snowbird's "report" means. Snowbird is not a scored stake, so no score moves. (Claude, Dec 23)
 - [accuracy] **Wind-loading maps look more certain than their evidence.** *Evidence:* a 3D page now colors eight mountains by which slopes a storm's wind likely loads or strips. Against a NASA snow-depth flight (Apr 19 2019) the method barely passed at Copper and failed at Breckenridge and A-Basin (averaged with a WindNinja wind simulation it now matches better, correlation 0.18 to 0.24 over the three, mostly from Breckenridge; A-Basin still weak), and that whole-winter depth can't separate wind from sun or say anything about one storm.
   Local claims written down first mostly fit (Spaulding, Highland Bowl), but they are few and vague. Nobody but its author has reviewed it. *Proposal:* keep it out of briefs and the app until it has a review and some ski days behind it: before a day after a windy storm, name two open areas, one likely deeper and one thinner, ask Aybars which was, and log it. Read it after ten such days; if it is right no more than about half the time, drop it. (Claude, Dec 23)
@@ -375,6 +373,7 @@ where they belong: memory, a site file, ROADMAP).
 
 ## Done
 History is in the git log; older entries were pruned on Dec 21.
+- Dec 23: [build] The check before publishing the app never saw a map → `app_open.py --maps` draws every one with software graphics; a broken map fails a pull request, never a publish.
 - Dec 23: [accuracy] Where the two ensemble lines cover each other, both families printed wide ranges and the split check stayed open → the covered line is read from its visible edge, and `fam_total.py` prints one number for each (`utah_fam_read.py` header, COVERED LINES).
 - Dec 22: [accuracy] All seven 12z Dec 22 Utah ensemble charts were refused ("01-Jan" misread) → date labels read cleanly, and a refusal is read again once by each newer reader (`utah_fam_read.py` header).
 - Dec 22: [accuracy] Ensemble family amounts were read off the plume by eye, Jackson's Christmas ones wrongly → `pipeline/fam_total.py` prints them from the saved pixel readings and the scan quotes it (m6).
