@@ -44,6 +44,7 @@
   "flow/ecmwf_ifs025_ensemble/2026122200.json",
   "flow/ecmwf_ifs025_ensemble/2026122206.json",
   "flow/ecmwf_ifs025_ensemble/2026122212.json",
+  "flow/ecmwf_ifs025_ensemble/2026122300.json",
   "flow/google_weathernext2_ensemble/2026122000.json",
   "flow/google_weathernext2_ensemble/2026122012.json",
   "flow/google_weathernext2_ensemble/2026122100.json",
@@ -74,6 +75,7 @@
   "flow/nws/202612220017.json",
   "flow/nws/202612221217.json",
   "flow/nws/202612230022.json",
+  "flow/nws/202612231221.json",
   "rrfs/2026122206/JHRV.png",
   "rrfs/2026122218/JHRV.png",
   "rrfs/2026122306/JHRV.png"
@@ -110,6 +112,7 @@
   "flow/ecmwf_ifs025_ensemble/2026122200.json": "cycle",
   "flow/ecmwf_ifs025_ensemble/2026122206.json": "issued",
   "flow/ecmwf_ifs025_ensemble/2026122212.json": "cycle",
+  "flow/ecmwf_ifs025_ensemble/2026122300.json": "cycle",
   "flow/google_weathernext2_ensemble/2026122000.json": "issued",
   "flow/google_weathernext2_ensemble/2026122012.json": "cycle",
   "flow/google_weathernext2_ensemble/2026122100.json": "cycle",
@@ -140,6 +143,7 @@
   "flow/nws/202612220017.json": "cycle",
   "flow/nws/202612221217.json": "cycle",
   "flow/nws/202612230022.json": "cycle",
+  "flow/nws/202612231221.json": "cycle",
   "rrfs/2026122206/JHRV.png": "cycle",
   "rrfs/2026122218/JHRV.png": "cycle",
   "rrfs/2026122306/JHRV.png": "cycle"
