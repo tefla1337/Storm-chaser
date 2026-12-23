@@ -137,18 +137,20 @@ revised after review, all before any real row was scored under it. It replaces t
   The rule: take a site's report mornings in order. For each one no graded row covers yet, grade the newest row that starts on it and was logged by
     7:00 pm MT the evening before. A graded row covers all its mornings.
     - Kept: no new row means the number was kept, so a missed update needs no rule: the older forecast is graded and its age printed.
+    - Dropped: a storm the app stopped showing (left out, merged or moved, with no row for its first morning) is still graded on its old number, and
+      flagged: the update saved nearest before that 7:00 pm (live/updates/), if saved after the row, no longer shows it.
     - Late: a row logged after 7:00 pm the evening before its own first morning is not graded and replaces nothing.
     - Moved or resized: only a row that starts on the same morning replaces a number. A storm that moves needs a row for each morning it leaves (0" is
       a forecast), or the old number is graded and a new row that shares a morning with it is not. A storm that grows after its first
       cutoff needs its own row for the added mornings, or they get no grade: a total can't be split.
-    - Nothing drops silently: scores/standing_rows.csv has every row of ours from the start on, graded or with the reason it isn't, and the scorecard lists
-      each report morning we gave a number for that got no grade.
+    - Nothing drops silently: scores/standing_rows.csv has every row of ours from the start on, graded or with the reason it isn't, each flag, and each
+      report morning we gave a number for that got no grade. The scorecard lists the newest of each kind and the full count.
     - It is the newest number, not the best row: one with half a range replaces the row before it, and is then listed, not counted.
     - A snow row's mornings are snow_from..snow_to. Water: the same rule and cutoff, on rows with all three water numbers. Single-morning rows
       (system-day): the same rule among themselves. Blind rows count as before.
     - Why 7:00 pm (Claude's choice, for Aybars to accept before the start is set): the 5:15 pm update logs after 5:30 and may run late. About 14 of the
       24 h behind a 5 am report are over by then.
-  Logging: `writer` is <model>/<run>@HH:MM, run = am, pm or chat, HH:MM the MT clock from `date`, taken once just before the update's commit. No time is
+  Logging: `writer` is <model>/<run>@HH:MM, run = am, pm or chat, HH:MM the MT clock from `date`, taken once, before save_update.py runs. No time is
     read as 23:59 of the issue day, never earlier than it was; file order breaks ties.
     - The day's first update logs every number it shows, changed or not: the app shows only the newest issue day's numbers for storms ahead.
       Later that day only what moved.
@@ -167,6 +169,7 @@ revised after review, all before any real row was scored under it. It replaces t
   Start: STANDING_START = the MT day of the first graded 7 pm cutoff, to be Jan 4 2027, set on Aybars's yes on Jan 3. Not Jan 3: that day's rows still end
     /scan and /afternoon with no time, so they read as after its cutoff. Rows issued before the start keep the old rules and their own tables, never added to
     these. They have no clock, and most of their outcomes were known when this was written.
+    A storm that begins by the start day covers its later mornings here too: a newer row for only those is graded in neither set of tables.
     One still standing at a graded cutoff is graded here too. A storm whose first morning is after the start day has no final call in the old tables.
   First reading: taken on these slices, counted from the start; its questions, their order, 30 rows and 30 storms, and the Apr 30 2027 fallback stay. One row
     a storm and site is few, so it will likely be read on Apr 30, as a description.
