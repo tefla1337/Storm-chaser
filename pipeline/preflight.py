@@ -8,7 +8,9 @@ it. Exits 1 if there is any, else 0. A problem means: fix that line. It is never
 brief_check.py asks whether a step was skipped; this asks whether what was written can be read. It holds every check on live content
 that used to sit in the tests (rule: pipeline/README.md, "Tests and live content"), so an odd line shows up here, for the run that
 wrote it, and not as a red X on somebody's code:
-- the newest brief: every "On the radar" bullet becomes a row in the app, with no word lost;
+- the newest brief, until live/states.md is the newer of the two: every "On the radar" bullet becomes a row in the app, with no word lost;
+- live/states.md, where there is one: its three states, then Notes; headings and parts as app_data.py's own reader takes them; "Ahead" bullets
+  as in the brief;
 - live/forecasts.csv, decisions.csv, timing.csv, reported.csv, reported_check.csv, experts.csv: columns, dates, numbers, labels, and
   each reader's own refusals;
 - the picture draws and the app's data builds from our files (a missing model source is not our line, so it is not named);
@@ -82,15 +84,59 @@ def not_number(r, keys):
     return [f"{k} {r[k]!r}" for k in keys if r[k] and sf.num(r[k]) is None]
 
 
-# ------------------------------------------------------------------ the brief
+# ------------------------------------------------------------------ the brief and the states
+def headings(main):
+    """The section headings of live/states.md, in order; [] without the file."""
+    p = main / "live" / "states.md"
+    return [h for h in ad.sections(p.read_text(encoding="utf-8")) if h] if p.exists() else []
+
+
+def brief_done(main):
+    """live/states.md has a section dated after the newest brief: the brief has stopped (Jan 3 2027), so its old lines are nobody's to fix."""
+    day = max((p.stem for p in main.glob("live/briefs/????-??-??.md")), default="")
+    return any(d > day for h in headings(main) for d in re.findall(r"\((\d{4}-\d\d-\d\d)", h))
+
+
 def radar(main):
+    if brief_done(main):
+        return []
     path = max(main.glob("live/briefs/????-??-??.md"), default=None)
     if not path:
         return ["live/briefs: no brief to read"]
     at = f"live/briefs/{path.name}, \"On the radar\""
     text = ad.sections(path.read_text(encoding="utf-8")).get("On the radar", "")
-    if not text:
-        return [f"{at}: the section is missing or empty; {RADAR}"]
+    return bullets(at, text) if text else [f"{at}: the section is missing or empty; {RADAR}"]
+
+
+STATES = ["Colorado", "Utah", "Wyoming", "Notes"]
+STATE = "write `## Colorado (YYYY-MM-DD)` at 10 am, `## Colorado (YYYY-MM-DD, afternoon)` at 5:15 pm"
+
+
+def read_states(main, now):
+    """({state: its "Ahead" bullets}, [what can't be placed]) by app_data.states(), the app's own reader. Until PR 175 brings it, by the lines under
+    the `if`: delete them then."""
+    if not hasattr(ad, "states"):
+        text = ad.sections((main / "live" / "states.md").read_text(encoding="utf-8"))
+        odd = [h for h in text if h and not re.fullmatch(rf"({'|'.join(STATES)}) \(\d{{4}}-\d\d-\d\d(, afternoon|, evening)?\)", h)]
+        return {h.split(" (")[0]: re.split(r"^### ", (re.split(r"^### Ahead[ \t]*\n", t, flags=re.M) + [""])[1], flags=re.M)[0] for h, t in text.items()}, odd
+    today = now.astimezone(ad.MT).date()
+    got = ad.states(main, today, ad.written_day(main, today))
+    return {r["name"]: got.get(k, {}).get("ahead", "") for k, r in ad.REGIONS.items()}, got.get("odd", [])
+
+
+def states(main, now):
+    at, heads = "live/states.md", [h.split(" (")[0] for h in headings(main)]
+    if not (main / "live" / "states.md").exists():
+        return []
+    ahead, odd = read_states(main, now)
+    out = [f"{at}: the app can't place {x!r}, or its date isn't the newest; {STATE}, and only the parts app_data.py knows" for x in odd]
+    if heads != STATES and not odd:
+        out.append(f"{at}: its sections are {', '.join(heads) or 'missing'}; want {', '.join(STATES)}, each once and in that order")
+    return out + [x for k in STATES[:3] if ahead.get(k, "").strip() for x in bullets(f"{at}, {k}, \"Ahead\"", ahead[k])]
+
+
+def bullets(at, text):
+    """What the app can't make rows of, or would lose, in a list of dates to watch."""
     out, words = [], lambda t: set(re.findall(r"[\w'’~–/°]+", t))
     first, *bullets = re.split(r"^- ", text, flags=re.M)
     if first.strip():
@@ -287,17 +333,20 @@ def picture(main):
 
 
 OWN = {"brief": "the newest live/briefs/ file", "overview": "live/overview.md", "calls": "live/forecasts.csv or live/timing.csv", "decisions": "live/decisions.csv",
-       "experts": "live/experts.csv", "fell": "live/reported.csv", "asks": "live/decisions.csv or live/reported.csv"}
+       "experts": "live/experts.csv", "fell": "live/reported.csv", "asks": "live/decisions.csv or live/reported.csv",
+       "words": "live/overview.md or live/states.md", "graded": "live/forecasts.csv or live/reported.csv", "updates": "live/updates/"}      # these three: PR 175
 
 
 def app(main, now):
     with tempfile.TemporaryDirectory() as t, contextlib.redirect_stderr(io.StringIO()):
         data = ad.build(main, NoBranches(), now, pathlib.Path(t), online=False)
     json.dumps(data)
+    in_states = {f"the section \u201c{h[:60]}\u201d of the write-up" for h in (read_states(main, now)[1] if headings(main) else ())}     # states() names these
     out = [f"{OWN[p['what']]}: the app can't read it ({p['why']})" for p in data["problems"] if p["what"] in OWN]
+    out += [f"live/updates/{p['what'].split()[-1]}: {p['why']}; save it again (save_update.py)" for p in data["problems"] if p["what"].startswith("the kept update ")]
     out += [f"live/overview.md: {p['what']} has a heading the app doesn't know; write `## Overall (YYYY-MM-DD)` (names: {', '.join(ad.WORDS)})"
-            for p in data["problems"] if p["why"] == "heading not understood"]
-    b = data["brief"]
+            for p in data["problems"] if p["why"] == "heading not understood" and p["what"] not in in_states]
+    b = None if brief_done(main) else data["brief"]
     if b and not b["lead"]:
         out.append(f"live/briefs/{b['day']}.md: no opening the app can show; start the brief's first paragraph in bold")
     if b and not b["picture"]:
@@ -326,7 +375,7 @@ def rules(main):
 def problems(main, now=None):
     """Every problem, in the order of the files. A check that stops is a problem of its own, never a pass."""
     main, now, out = pathlib.Path(main), now or dt.datetime.now(dt.timezone.utc), []
-    for name, f in (("the radar bullets", radar), ("live/forecasts.csv", forecasts), ("live/decisions.csv", decisions), ("live/timing.csv", timing),
+    for name, f in (("the radar bullets", radar), ("live/states.md", lambda m: states(m, now)), ("live/forecasts.csv", forecasts), ("live/decisions.csv", decisions), ("live/timing.csv", timing),
                     ("live/reported.csv", reported), ("live/experts.csv", experts), ("the picture", picture), ("the app's data", lambda m: app(m, now)),
                     ("the scorer", scorer), ("the monthly rules check", rules)):
         try:

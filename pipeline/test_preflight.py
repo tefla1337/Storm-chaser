@@ -9,9 +9,11 @@ broke something as a case here instead."""
 import contextlib
 import datetime as dt
 import io
+import os
 import pathlib
 import shutil
 import socket
+import subprocess
 import sys
 import tempfile
 from unittest import mock
@@ -76,6 +78,73 @@ def test_radar():
     real = pf.ad.radar
     with mock.patch.object(pf.ad, "radar", lambda t: [{**r, "text": ""} for r in real(t)]):       # a reader that drops words
         assert any("the app would lose" in x for x in run())
+
+
+STATES = """## Colorado (2026-12-23)
+### Next ski day (Thu 12/24)
+Copper.
+### Ahead
+- **Sat 12/26 · Steamboat (Tier 3): WATCH.** A refresh.
+### Why
+A ridge.
+## Utah (2026-12-23)
+### Why
+Dry.
+## Wyoming (2026-12-23)
+### Ahead
+- **Fri 12/25 to Sun 12/27 · Jackson (Tier 2): SKIP.** Small.
+## Notes (2026-12-23)
+Every feed read.
+"""
+
+
+def with_states(text, *edits, now=NOW):
+    """run(), with this text in live/states.md."""
+    real = pf.problems
+
+    def put(main, now):
+        (main / "live" / "states.md").write_text(text, encoding="utf-8")
+        return real(main, now)
+    with mock.patch.object(pf, "problems", put):
+        return run(*edits, now=now)
+
+
+def test_states():
+    """Same answers from app_data.states() and from the lines that stand in until it is there."""
+    assert with_states(STATES) == [], with_states(STATES)
+    assert with_states(STATES.replace("(2026-12-23)", "(2026-12-23, afternoon)")) == []
+    bad = lambda old, new: [x for x in with_states(STATES.replace(old, new, 1)) if x.startswith("live/states.md")]  # noqa: E731
+    for old, new, words in (("- **Sat 12/26 · Steamboat (Tier 3): WATCH.**", "- **Chrome check:**", "Colorado, \"Ahead\": the bullet"),
+                            ("- **Fri 12/25 to", "**Fri 12/25 to", "Wyoming, \"Ahead\": words before the first bullet"),
+                            ("## Utah (2026-12-23)", "## Utah (12/23)", "can't place 'Utah (12/23)'"),
+                            ("## Utah (2026-12-23)", "## Utah (2026-12-23, pm)", "can't place 'Utah (2026-12-23, pm)'"),
+                            ("## Utah (2026-12-23)\n### Why\nDry.\n", "", "its sections are Colorado, Wyoming, Notes"),
+                            ("## Notes (2026-12-23)\nEvery feed read.\n", "", "its sections are Colorado, Utah, Wyoming;")):
+        out = bad(old, new)
+        assert len(out) == 1 and words in out[0], (words, out)
+    notes = "## Notes (2026-12-23)\nEvery feed read.\n"
+    out = [x for x in with_states(notes + STATES.replace(notes, "")) if "in that order" in x]
+    assert len(out) == 1 and "Notes, Colorado" in out[0], out
+    assert not any("live/overview.md" in x for x in with_states(STATES.replace("## Utah (2026-12-23)", "## Utah (12/23)"))), "named once, in its own file"
+
+
+def test_what_the_app_will_name_once_updates_are_kept():
+    real = pf.ad.build
+    more = [{"what": "words", "why": "boom"}, {"what": "the kept update 2026-12-23-1034.json", "why": "can't be read"}, {"what": "NWS grid", "why": "old"}]
+
+    def build(*a, **k):
+        data = real(*a, **k)
+        return data | {"problems": data["problems"] + more}
+    with mock.patch.object(pf.ad, "build", build):
+        out = run()
+    assert len(out) == 2 and "live/states.md: the app can't read it (boom)" in out[0] and out[1].startswith("live/updates/2026-12-23-1034.json: can't be read"), out
+
+
+def test_the_brief_is_checked_until_it_stops():
+    lead, odd = (BRIEF, "**", ""), (BRIEF, "## On the radar\n", "## On the radar\nA note.\n")
+    same, later = with_states(STATES, lead, odd), with_states(STATES.replace("2026-12-23", "2026-12-24"), lead, odd, now=NOW + dt.timedelta(days=1))
+    assert len([x for x in same if x.startswith(BRIEF)]) == 2, same
+    assert later == [], later
 
 
 def test_forecasts():
@@ -156,6 +225,17 @@ def test_no_daily_file_can_turn_a_pull_request_red():
     tests, alarm = ((wf / f).read_text(encoding="utf-8") for f in ("tests.yml", "freshness.yml"))
     assert "live/" not in tests.split("jobs:")[0].split("\non:")[1], "a daily commit must not start the code tests"
     assert tests.index("rm -rf live cases playbook") < tests.index("for f in pipeline/test_*.py"), "the code tests run without the daily files"
+    step = alarm.split("(evening run only)")[1].split("run: |\n")[1]
+    ran = {}
+    with tempfile.TemporaryDirectory() as t:
+        for name, text in (("date", 'case "$1" in +%F) echo $DAY;; *) echo $HOUR;; esac'), ("python3", "echo CHECKED"), ("tee", "cat")):
+            (pathlib.Path(t) / name).write_text(f"#!/bin/sh\n{text}\n", encoding="utf-8")
+            (pathlib.Path(t) / name).chmod(0o755)
+        for day, hour in (("2026-12-23", 21), ("2026-12-24", 21), ("2026-12-24", 9), ("2027-01-05", 5), ("2027-01-05", 21)):
+            env = {**os.environ, "PATH": f"{t}:{os.environ['PATH']}", "DAY": day, "HOUR": str(hour), "GITHUB_STEP_SUMMARY": "x"}
+            ran[day[5:], hour] = "CHECKED" in subprocess.run(["bash", "-c", step], env=env, capture_output=True, text=True).stdout
+    assert ran == {("12-23", 21): False, ("12-24", 21): True, ("12-24", 9): False, ("01-05", 5): False, ("01-05", 21): True}, ran
+    assert step.count("TZ=America/Denver") == 2, "04:40 UTC is the evening here, 16:40 UTC the morning"
     assert "pipeline/preflight.py" in alarm and "pull_request:" not in alarm and "\n  push:" not in alarm
 
 
