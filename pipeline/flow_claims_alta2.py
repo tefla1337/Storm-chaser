@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """The two Alta flow claims left from the list: A2 (does NBM's shortfall in northwest flow grow the longer it lasts?) and A4 (is NBM about right
-in south-southwest flow?). Design, outcomes and limits: research/PLAN.md section 14 (fixed before any result). Standard library only.
+in south-southwest flow?). Design, outcomes and limits: research/PLAN.md section 15 (fixed before any result). Standard library only.
 
 Usage:
     flow_claims_alta2.py counts <data_dir>                          days and storms per cell; never a snow amount, ratio or error
@@ -299,7 +299,7 @@ def score_lines(rows, n=fc.BOOT_N):
     yn = lambda ch: ", ".join(f"{k} {'yes' if v else 'no'}" for k, v in ch.items())   # noqa: E731
     by = lambda w: ", ".join(f"{bs.season_label(y)[:7]} {v:.2f}" for y, v in w.items())   # noqa: E731
     big = lambda x: "too few storms, blocks nothing" if x is None else f"{x:.2f}"   # noqa: E731
-    out = ["# Alta flow claims A2 and A4: result", "", "Definitions: `research/PLAN.md` section 14. Alta (Collins), 2022-23 to 2025-26.", "",
+    out = ["# Alta flow claims A2 and A4: result", "", "Definitions: `research/PLAN.md` section 15. Alta (Collins), 2022-23 to 2025-26.", "",
            f"## A2: {a['outcome']}", "", f"- **Reading:** {A2_TEXT[a['outcome']]}",
            f"- Days / storms: long {ds(a['long'])}, short {ds(a['short'])}."]
     if a["thin"]:
@@ -334,7 +334,7 @@ def score_lines(rows, n=fc.BOOT_N):
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description="Alta flow claims A2 and A4 (research/PLAN.md section 14)")
+    ap = argparse.ArgumentParser(description="Alta flow claims A2 and A4 (research/PLAN.md section 15)")
     ap.add_argument("mode", choices=("counts", "score"))
     ap.add_argument("data_dir", type=pathlib.Path)
     ap.add_argument("out_dir", type=pathlib.Path, nargs="?")

@@ -2861,7 +2861,7 @@ morning's 1 to 3" sooner. On Dec 16 it would have stayed silent and missed 7". *
 3. **No change for A3 or J1; W1 waits.** Neither "not shown" is evidence against a card, and neither is a reason to leave NBM.
 4. **For the next round of claims:** "NBM misses water at Alta in northwest wind at any temperature" goes on the list, judged on storms after today only.
 
-## Two more Alta flow claims (PLAN §14; Dec 22 2026)
+## Two more Alta flow claims (PLAN §15; Dec 22 2026)
 
 **For Aybars: nothing in a brief changes.** Neither claim held up as stated.
 - **Longer northwest flow (A2): not shown.** Days with 18 or more hours of northwest wind did better against NBM than shorter northwest days (1.57" fell per inch called against 1.04"), and it leaned that
@@ -2880,7 +2880,7 @@ Of the twelve claims, six have now been tried: one passed (A1), one was too thin
 
 - **A2:** every check but the range said yes (winters 2.14, 1.29, 1.07; less-used winters 1.93; NBM 3"+ 1.31; 18.2 of 30 storm votes). It does not climb step by step: 0.98 at 6 to 11 hours (9 days), 1.01 at 12 to 17 (21), 1.42 at 18+.
   Size of call was meant to be matched too, but there were too few short days: every size band was joined. The reviewer matched it anyway and got 1.30 to 1.89.
-  §14 said beforehand that a real 25% effect would pass under 10 times in 100, so this is no evidence against duration.
+  §15 said beforehand that a real 25% effect would pass under 10 times in 100, so this is no evidence against duration.
 - **A4 "unlike A3": not shown to differ.** A3's days got 0.88" per inch; A4's over A3's is 0.89, range 0.67 to 1.19.
 
 ### Looking harder at A4
@@ -2895,7 +2895,7 @@ Descriptions, written after the result; run by hand, not in the repo. They can w
 | Big calls only? | No: 0.95 at 1 to 3", 0.82 at 3 to 6", 0.87 at 6 to 12", 0.72 at 12"+ | Largest at 12"+ (17 days, 14 storms) |
 
 ### What could still be wrong
-§12's and §14's limits apply: the wind is what happened, not a forecast; NBM is v5 now; one stake. A2's short group is small and more than half of it is 14 to 17 hours, close to long.
+§12's and §15's limits apply: the wind is what happened, not a forecast; NBM is v5 now; one stake. A2's short group is small and more than half of it is 14 to 17 hours, close to long.
 
 ### Proposals
 1. **No card and no number changes for A2 or A4.**

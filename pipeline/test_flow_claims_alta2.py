@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Checks for Alta claims A2 and A4 (research/PLAN.md section 14). Invented data only; no network, no pytest.
+"""Checks for Alta claims A2 and A4 (research/PLAN.md section 15). Invented data only; no network, no pytest.
 Run: python3 pipeline/test_flow_claims_alta2.py   (exits 1 on the first failure)"""
 import contextlib
 import datetime as dt
