@@ -186,3 +186,17 @@ morning,resort,snow_24h,kind,base,pct_open,report_time,captured,note,window,swe_
 2026-12-22,jacksonhole-raymer,2.0,reported,51,,5:00am,2026-12-22,BTAC 5AM-5AM sheet Raymer 9360 (density 10%),report,0.2,
 2026-12-22,steamboat-summit,4,reported,34,17,5:00am,2026-12-22,Steamboat Daily Message: summit 4 new in 24 h all since close; summit base 34,report,,4
 2026-12-22,steamboat-mid,4,reported,21,17,5:00am,2026-12-22,Steamboat Daily Message: mid 4 new in 24 h all since close; mid base 21,report,,4
+2026-12-23,alta,12,reported,66,64,9:00am,2026-12-23,OpenSnow snow-report,report,,
+2026-12-23,snowbird,14,reported,59,,5:38am,2026-12-23,OpenSnow snow-report (% open not shown),report,,
+2026-12-23,jacksonhole,3,reported,52,77,6:00am,2026-12-23,OpenSnow snow-report; snow_since_close from jacksonhole.com mountain report (updated 12/23/26 6:00 AM) OVERNIGHT Summit 1,report,,1
+2026-12-23,grandtarghee,9,reported,49,95,7:30am,2026-12-23,OpenSnow snow-report,report,,
+2026-12-23,steamboat,2,reported,22,26,5:35am,2026-12-23,OpenSnow snow-report (mid-mountain),report,,
+2026-12-23,winterpark,3,reported,24,33,6:17am,2026-12-23,OpenSnow snow-report,report,,
+2026-12-23,arapahoebasin,1,reported,22,9,5:21am,2026-12-23,OpenSnow snow-report,report,,
+2026-12-23,copper,2,reported,26,57,5:00am,2026-12-23,OpenSnow snow-report; snow_since_close from Copper's own report (Overnight 0 and 24 Hour 2 dated Dec 23 5:00 am),report,,0
+2026-12-23,snowmass,1,reported,33,59,7:41am,2026-12-23,OpenSnow snow-report,report,,
+2026-12-23,aspenhighlands,1,reported,39,63,9:07am,2026-12-23,OpenSnow snow-report,report,,
+2026-12-23,jacksonhole-rendezvous-bowl,3.0,reported,49,,5:00am,2026-12-23,BTAC 5AM-5AM sheet RBowl 9580 (density 8.3%),report,0.25,
+2026-12-23,jacksonhole-raymer,2.0,reported,52,,5:00am,2026-12-23,BTAC 5AM-5AM sheet Raymer 9360 (density 8.5%),report,0.17,
+2026-12-23,steamboat-summit,3,reported,36,18,5:00am,2026-12-23,"Steamboat Daily Message: summit 3 new in 24 h, 1 since close; summit base 36",report,,1
+2026-12-23,steamboat-mid,2,reported,22,18,5:00am,2026-12-23,"Steamboat Daily Message: mid 2 new in 24 h, 1 since close; mid base 22",report,,1
