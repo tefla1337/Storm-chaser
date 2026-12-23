@@ -168,10 +168,13 @@ def test_radar_bullets_become_rows_or_stay_as_they_are():
     assert (later["where"], later["tier"], later["call"], later["status"]) == ("Jackson", "Tier 2 heads-up (rising)", "WATCH", "low")
     assert ad.radar("Before.\n- **a · b:** c") is None and ad.radar("- **a · b:** c\n\nAfter.") is None
     assert ad.radar("- plain words\n") is None and ad.radar("") is None
+    mixed = ad.radar("- **Sat · Alta:** snow.\n- **Chrome check:** it\n  didn't answer · twice.\n")         # a note among them keeps the rows
+    assert mixed[0]["when"] == "Sat" and mixed[1] == {"plain": "**Chrome check:** it didn't answer · twice."}, mixed
     for p in sorted((ROOT / "live" / "briefs").glob("2026-12-??.md"))[-5:]:         # no word of a real bullet goes missing
         text = ad.sections(p.read_text(encoding="utf-8")).get("On the radar", "")
         rows = ad.radar(text)
-        words = lambda t: set(re.findall(r"[\w'’~–/°]+", t)) - {"Question", "Still", "open", "from", "Thursday"}
+        words = lambda t: set(re.findall(r"[\w'’~–/°]+", t))
+        text = re.sub(r"\*\*(Question|Still open)[^*]*\*\*", "", text)      # the label only; the question itself is kept
         assert rows and words(text) <= words(" ".join(v for r in rows for v in r.values())), p
 
 
@@ -206,6 +209,19 @@ def test_evening_marker_reaches_the_page():
             assert ad.build(d, NoGit(), dt.datetime(2027, 1, 4, 3, tzinfo=dt.timezone.utc), d, online=False)["evening"] == want
     finally:
         ad.sf.EVENING_START = keep
+
+
+def test_the_title_when_none_was_written():
+    if not shutil.which("node"):
+        return
+    js = (ROOT / "app" / "app.js").read_text(encoding="utf-8")
+    pick = lambda a, b: js[js.index(a):js.index(b, js.index(a))]
+    code = pick("  const sentence =", "  /* ---- shared") + pick("  const opening =", "  /* What it is like out there") + "process.stdout.write(JSON.stringify(JSON.parse(process.argv[1]).map(opening)))"
+    long = "Colorado is having its powder day right now: Snowmass and Copper reported 7\" this morning, and Winter Park, which got less, has 6\". More."
+    texts = [long, "Dry through Monday. Then snow.", "A storm aims at Mt. Baker with 1.5 inches of water. Next.", "**Cold** and [clear](https://x.y/z.html) on Friday.\n\nMore.", "", None]
+    out = json.loads(subprocess.run(["node", "-e", code, json.dumps(texts)], capture_output=True, text=True, check=True).stdout)
+    assert out == ["Colorado is having its powder day right now", "Dry through Monday", "A storm aims at Mount Baker with 1.5 inches of water", "Cold and clear on Friday",
+                   "Across the West", "Across the West"], out
 
 
 def test_the_old_words_note():
