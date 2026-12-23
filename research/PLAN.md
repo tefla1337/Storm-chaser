@@ -1735,7 +1735,7 @@ that way would only find A1 again. A4's days sit inside §12's other-flow days, 
 
 | Claim | Days | Held to | The claim |
 |---|---|---|---|
-| **A2** | 24 h mean wind from 280 to 340 deg, and long: 18 or more of the 24 hours in that range, not necessarily in a row | short: the same mean wind but 6 to 17 such hours, same temperature class (24 h mean -10 C or colder, or warmer), similar call | NBM falls short by more on long days |
+| **A2** | 24 h mean wind from 280 to 340 deg, and long: 18 or more of the 24 hours in that range, not necessarily in a row | short: the same mean wind but 6 to 17 such hours, same temperature class (24 h mean -10 C or colder, or warmer), similar call where there are enough short days | NBM falls short by more on long days |
 | **A4** | 24 h mean wind from 190 to 225 deg | NBM's own number | NBM is about right, unlike A3 |
 
 **The question for A2 is duration, not direction or cold.** Both groups are northwest on the 24 h mean and are matched on temperature, so A1's effect is on both sides.
@@ -1793,7 +1793,7 @@ So "not shown" is the likely answer for A2 unless long days run at least half ag
 **What a pass allows:** a proposal to Aybars, as in §12. No multiplier; nothing in `playbook/` changes here.
 **Built in** `pipeline/flow_claims_alta2.py`: `counts` (never handed an amount) and `score`, which refuses without `--reviewed`. Tests: `pipeline/test_flow_claims_alta2.py`, invented data.
 **Order of work:** (1) this design and the code reviewed; (2) `score --reviewed`; (3) the reading, `research/backtest.md`, "Two more Alta flow claims".
-**Done Dec 22:** scored at 4238d17; A2 not shown; A4 NBM too high on the day, not over whole storms.
+**Done Dec 22:** scored at 4238d17; A2 not shown; A4 NBM too high on the day. All of A2's size bands were joined (too few short days), so size of call was not matched.
 
 ## Order
 1. Done Dec 15: the archive probe; the Rendezvous Bowl record; the first extraction sample (result and next

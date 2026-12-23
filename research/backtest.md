@@ -2865,20 +2865,21 @@ morning's 1 to 3" sooner. On Dec 16 it would have stayed silent and missed 7". *
 
 **For Aybars: nothing in a brief changes.** Neither claim held up as stated.
 - **Longer northwest flow (A2): not shown.** Days with 18 or more hours of northwest wind did better against NBM than shorter northwest days (1.57" fell per inch called against 1.04"), and it leaned that
-  way in every winter that counts. With this few storms, luck could still explain it. Cold northwest days (A1) stay the named reason to go above NBM at Alta; how long the flow lasts does not raise the number.
-- **South-southwest flow (A4): the claim that NBM is about right was wrong on the day.** 0.78" fell per inch NBM called. But the storms those days belong to came out right as a whole (1.01"), so for a trip's
-  total there is no reason to go below NBM. It looks at least partly like snow arriving later than NBM had it.
+  way in every winter that counts. With this few storms, luck could still explain it. Cold northwest days (A1) stay the named reason to go above NBM at Alta; how long the flow lasts is not yet a further one.
+- **South-southwest flow (A4): the claim that NBM is about right was wrong on the day.** 0.78" fell per inch NBM called. That rests mostly on the last two winters, and it was not shown to differ
+  from Alta's other days, so it is no reason to go below NBM. Whole storms with such a day came out right (1.01"), but only because of their northwest days: storms without a northwest day ran 0.89".
 
 **What was asked (Aybars, Dec 22: "approved to start work").** The last two Alta claims on the list. Rules and code fixed at 4238d17, before any score (PR 147). An independent review found that A2's first comparison
-would have passed on wind direction alone; it was fixed before scoring. Table: `research-data` `flow-claims/alta-2.md`, run twice, identical. Alta's Collins stake, NBM 1"+, 2022-23 to 2025-26, wind that happened, NBM v4.
+could pass on wind direction alone (34 tries in 100); it was fixed before scoring. Table: `research-data` `flow-claims/alta-2.md`, run twice, identical. Alta's Collins stake, NBM 1"+, 2022-23 to 2025-26, wind that happened, NBM v4.
 Of the twelve claims, six have now been tried: one passed (A1), one was too thin (W1).
 
 | Claim | Days / storms | Figure and range | Result by the rules |
 |---|---|---|---|
-| **A2** 18+ hours of 280 to 340 deg, held to northwest days with 6 to 17, same cold and size of call | 41 / 30 against 30 / 27 | Index **1.42**; the low end had to clear 1.00 and was 0.89 | Not shown |
+| **A2** 18+ hours of 280 to 340 deg, held to northwest days with 6 to 17 in the same temperature class | 41 / 30 against 30 / 27 | Index **1.42**; the low end had to clear 1.00 and was 0.89 | Not shown |
 | **A4** 190 to 225 deg, held to NBM's own number | 63 / 40 | **0.78"** fell per inch called, 0.68 to 0.90; "about right" needed 0.80 to 1.25 | NBM too high |
 
 - **A2:** every check but the range said yes (winters 2.14, 1.29, 1.07; less-used winters 1.93; NBM 3"+ 1.31; 18.2 of 30 storm votes). It does not climb step by step: 0.98 at 6 to 11 hours (9 days), 1.01 at 12 to 17 (21), 1.42 at 18+.
+  Size of call was meant to be matched too, but there were too few short days: every size band was joined. The reviewer matched it anyway and got 1.30 to 1.89.
   §14 said beforehand that a real 25% effect would pass under 10 times in 100, so this is no evidence against duration.
 - **A4 "unlike A3": not shown to differ.** A3's days got 0.88" per inch; A4's over A3's is 0.89, range 0.67 to 1.19.
 
@@ -2889,7 +2890,7 @@ Descriptions, written after the result; run by hand, not in the repo. They can w
 |---|---|---|
 | How clear is it? | The top of the range is 0.899 and the rule's line is 0.90. Without 2024-25 it is 0.98, without 2025-26 0.99 | **Weakens it.** Two winters carry it (0.58, 0.52); the other two were 0.94 and 1.17 |
 | Is it this flow, or Alta on most days? | Alta's other days outside northwest and west-southwest flow: 0.91" (76 days, 52 storms). This flow over those: 0.86, 95% range 0.69 to 1.04 | **Not shown to be special to this flow** |
-| Is NBM only early? | The day after: 1.05" per inch. Day plus both neighbours: 0.90. Whole storms with such a day: 1.01" (40 storms), against 0.92" for storms without | **Mostly gone over the storm** |
+| Is it made up later in the storm? | Whole storms with such a day: 1.01" (40 storms), against 0.92" for storms without. Leave out their northwest days: 0.87". Storms with no northwest day at all: 0.89" (19 storms) | Only where northwest flow follows. No sign that NBM is merely early |
 | Water or fluff? | Both a little: water 0.85" per inch called; snow 10.3 to 1 against NBM's 11.2 | Neither explains it alone |
 | Big calls only? | No: 0.95 at 1 to 3", 0.82 at 3 to 6", 0.87 at 6 to 12", 0.72 at 12"+ | Largest at 12"+ (17 days, 14 storms) |
 
@@ -2898,8 +2899,8 @@ Descriptions, written after the result; run by hand, not in the repo. They can w
 
 ### Proposals
 1. **No card and no number changes for A2 or A4.**
-2. **Read both again in April at no extra cost:** Alta's forecast-wind log already saves NBM's call and the forecast wind each morning. A look at south-southwest mornings then, day and whole storm side by side, would be on
-   storms this test never saw. As a description.
+2. **Look at A4 again in April:** Alta's forecast-wind log already lists NBM's call and the forecast wind direction each morning, so south-southwest mornings can be added when that reading's code is written (not built yet).
+   Those are storms this test never saw. As a description. A2 can't be read there: the log does not count northwest hours.
 3. **Stop drawing Alta wind claims from these winters.** What is left in them is too small to show (`IMPROVE.md`).
 
 ## Measured nights at Alta: every night of two winters against the 4 am board (PLAN §10, "Measured nights at Alta"; Dec 22 2026)
