@@ -3,11 +3,11 @@
 
   python3 pipeline/app_runs.py SITE_DIR      after the storm maps are copied into SITE_DIR/maps
 
-The lists need no key or sign-in. The request says it is "storm-chaser", and all nine answered that on Dec 23 2026; none of their robots.txt files rules
-the address out. One that stops answering is left alone, not worked around. Each is read about every three hours from 6 am to 3 pm Mountain, never in
+The lists need no key or sign-in. The request says it is a script, and all nine answered that on Dec 23 2026; no robots.txt rules
+the addresses out (Copper and Snowbird have none). One that stops answering is left alone, not worked around. Each is read about every three hours from 6 am to 3 pm Mountain, never in
 the evening, when a resort may already show its runs as closed.
 Writes, and app.yml publishes:
-  data/runs.json       {mountain: {"d": the day it was read, "r": {run on our map: code}}}, copied to maps/status.json, where the maps read it.
+  data/run-status.json {mountain: {"d": the day it was read, "r": {run on our map: code}}}, copied to maps/status.json, where the maps read it.
                        Codes: g open and groomed, p partly groomed, o open and not groomed, c closed. A run the list lacks is left out. A mountain
                        whose list fails keeps its last one with that day on it.
   data/groomed.json    {mountain: {"runs": [names], "days": {day: one code a run, "-" for not listed}}}: one reading a morning, the first after 8 am,
@@ -65,7 +65,7 @@ READ = {"winterpark": powder, "steamboat": powder, "abasin": powder, "copper": p
 
 
 def get(k):
-    q = urllib.request.Request(URL[k], headers={"User-Agent": "storm-chaser/1.0"})
+    q = urllib.request.Request(URL[k], headers={"User-Agent": "ski-run-status-script/1.0"})
     return urllib.request.urlopen(q, timeout=30).read().decode("utf-8", "replace")
 
 
@@ -140,7 +140,7 @@ def keep(log, day, now_read):
 
 def main(site, now=None, get=get):
     now = now or dt.datetime.now(dt.timezone.utc)
-    maps, held_at, log_at = site / "maps", site / "data" / "runs.json", site / "data" / "groomed.json"
+    maps, held_at, log_at = site / "maps", site / "data" / "run-status.json", site / "data" / "groomed.json"
     if not (maps / "data.json").exists():
         return print("no storm maps this time: run lists not read")
     held = json.loads(held_at.read_text(encoding="utf-8")) if held_at.exists() else {}

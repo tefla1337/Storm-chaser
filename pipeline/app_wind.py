@@ -39,7 +39,6 @@ HILLS = {"CO070": {"top": "copper", "miss": 4, "at": "the weather station on top
 FIELDS = {"u": ("UGRD", "80 m above ground"), "v": ("VGRD", "80 m above ground"), "snow": ("ASNOW", "surface", "total"),
           "sun": ("VBDSF", "surface"), "temp": ("TMP", "2 m above ground")}
 MPH = 2.23694
-ENOUGH = 4                  # hours that fail before the rest are left alone: each retries for up to half a minute, and the build has five
 
 
 def wind(u, v, lon):
@@ -50,7 +49,7 @@ def wind(u, v, lon):
 
 
 def tried(run, f, failed):
-    if len(failed) >= ENOUGH:
+    if len(failed) >= al.ENOUGH:
         return None
     try:
         got = al.read(run, f, TOPS, FIELDS)
@@ -81,7 +80,10 @@ def top(out, now):
         had = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         had = {}
-    whole = had.get("gaps") == 0 and now - dt.datetime.fromisoformat(had["run"].replace("Z", "+00:00")) <= dt.timedelta(hours=al.MAX_AGE)
+    old = had and now - dt.datetime.fromisoformat(had["run"].replace("Z", "+00:00")) > dt.timedelta(hours=al.MAX_AGE)
+    if old:
+        path.unlink()                           # the maps would go on showing it
+    whole = had.get("gaps") == 0 and not old
     try:
         run = al.newest(now)
     except Exception:  # noqa: BLE001

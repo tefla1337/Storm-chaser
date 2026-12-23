@@ -104,6 +104,12 @@ def test_noaa_not_answering_keeps_what_is_held():
         al.newest = was
 
 
+def test_an_outage_is_given_up_on_early():
+    run = NOW.replace(hour=12)
+    hours = [run + dt.timedelta(hours=f) for f in range(49)]
+    assert len(reading(run)[1]) == 14 and len(reading(run, broken=hours)[1]) <= al.ENOUGH + 4
+
+
 def test_the_reading_decides_over_the_cloud():
     say = lambda kind: {"kind": kind, "says": al.SAY[kind], "hours": []}
     assert ad.tag(100, 10, 20, 0.5, False, say("good")) == ("nice", ["good light"])          # thin cloud

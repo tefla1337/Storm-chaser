@@ -78,7 +78,7 @@ def test_a_held_run_is_not_read_again_unless_it_has_a_gap():
 
 
 def test_a_bad_read_never_replaces_a_whole_run_from_today():
-    old = WHOLE | {"run": "2026-12-22T18:00Z"}                           # 18 h: too old to keep
+    old = WHOLE | {"run": "2026-12-22T18:00Z"}                           # 18 h: too old to keep, or to leave for the maps to read
     assert read(had=WHOLE, gone={5})[0] == WHOLE and read(had=WHOLE, down=True)[0] == WHOLE and read(had=old, gone={5})[0]["gaps"] == 1
     for had in (None, old, WHOLE | {"gaps": 3}):
         try:
@@ -86,6 +86,16 @@ def test_a_bad_read_never_replaces_a_whole_run_from_today():
             raise AssertionError("nothing to show should be an error")
         except OSError:
             pass
+    was = al.newest
+    out = pathlib.Path(tempfile.mkdtemp())
+    (out / "storm.json").write_text(json.dumps(old))
+    al.newest = lambda now: 1 / 0
+    try:
+        aw.top(out, RUN)
+    except ZeroDivisionError:
+        assert not (out / "storm.json").exists()
+    finally:
+        al.newest = was
 
 
 def test_an_outage_is_given_up_on_early():
@@ -95,7 +105,7 @@ def test_an_outage_is_given_up_on_early():
     except RuntimeError:
         pass
     out, asked, _ = read(gone=set(range(5, 49)))
-    assert len(asked) <= 4 + aw.ENOUGH + 6 and out["gaps"] == 44
+    assert len(asked) <= 4 + al.ENOUGH + 6 and out["gaps"] == 44
 
 
 def test_a_days_total_is_found_by_noaas_own_name_for_it():
@@ -104,15 +114,15 @@ def test_a_days_total_is_found_by_noaas_own_name_for_it():
     asked = []
     lines = lambda f: "\n".join(f"{i}:{i * 10}:d=2026122312:ASNOW:surface:{w} acc fcst:" for i, w in enumerate((f"{f - 1}-{f} hour", "0-23 hour", "0-1 day", "0-25 hour", "0-2 day"), 1)) + "\n6:60:d:X:Y:Z:"
     import numpy as np
-    al.am.get = lambda url, span=None: asked.append(span) or b"x" if span else lines(int(url[-12:-10])).encode()
-    al.am.grib = lambda b: (np.zeros((1, 1)), np.zeros((1, 1)), np.zeros((1, 1)), None)
+    al.am.get = lambda url, span=None, **_: asked.append(span) or b"x" if span else lines(int(url[-12:-10])).encode()
+    al.am.grib = lambda b: (np.full((1, 1), 0.01234), np.zeros((1, 1)), np.zeros((1, 1)), None)
     try:
-        for f in (23, 24, 25, 48):
-            al.read(RUN, f, {"copper": {"lat": 0, "lon": 0}}, {"snow": aw.FIELDS["snow"]})
+        got = [al.read(RUN, f, {"copper": {"lat": 0, "lon": 0}}, {"snow": aw.FIELDS["snow"]}) for f in (23, 24, 25, 48)]
     finally:
         al.am.get, al.am.grib = was
         al.CELLS.clear()
     assert [s[0] for s in asked] == [20, 30, 40, 50]
+    assert got[0]["snow"]["copper"] == 0.01234             # half an inch in meters; rounded to 0.0 on Dec 23, it read as none
 
 
 if __name__ == "__main__":
