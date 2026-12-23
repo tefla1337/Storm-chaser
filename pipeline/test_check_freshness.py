@@ -241,14 +241,15 @@ cf.gh = real_gh
 # summit wind and lifts: limits, a fill of old hours, a failed look, and nothing red before the first run
 def summit(lifts_ago=1, wind_ago=20, lift="ok", wind="ok", lag=50):
     read = now - timedelta(hours=wind_ago)
-    return {"lifts": [{"fetched_utc": f"{now - timedelta(hours=lifts_ago):%Y-%m-%dT%H:%MZ}", "resort": "Alta", "status": lift}],
+    return {"lifts": [{"fetched_utc": f"{now - timedelta(hours=lifts_ago if k == 'Alta' else 1):%Y-%m-%dT%H:%MZ}", "resort": k,
+                       "status": lift if k == "Alta" else "ok"} for k in cf.summit_wind.SOURCES],
             "wind": [{"hour": f"{read - timedelta(hours=lag):%Y-%m-%dT%H:%MZ}", "status": wind, "rows": "60",
                       "read_utc": f"{read:%Y-%m-%dT%H:%MZ}"}]}
 
 
 wbad = lambda saved, when=now: cf.check_summit(saved, when)[1]
-assert wbad(summit(14, 60)) == [] and wbad(summit(15, 60)) == ["summit lifts"] and wbad(summit(14, 61)) == ["summit wind"]
-assert wbad(summit(lift="failed")) == ["summit lifts"] and wbad(summit(wind="missing")) == ["summit wind"]
+assert wbad(summit(14, 60)) == [] and wbad(summit(15, 60)) == ["summit lifts (Alta)"] and wbad(summit(14, 61)) == ["summit wind"]
+assert wbad(summit(lift="failed")) == ["summit lifts (Alta)"] and wbad(summit(wind="missing")) == ["summit wind"]
 assert wbad(summit(lag=24 * 30)) == ["summit wind"]                               # a fill of old hours does not hide a stopped save
 both, day = ["summit lifts", "summit wind"], timedelta(days=1)
 none = dict.fromkeys(("lifts", "wind"), NOT_STARTED)

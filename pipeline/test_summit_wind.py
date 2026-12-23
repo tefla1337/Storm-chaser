@@ -192,7 +192,7 @@ assert not S.lifts_due(L, jan + H + 49 * dt.timedelta(minutes=1), 50) and S.lift
 
 # the command: red when a feed fails, after saving the others
 S.fetch, S.time.sleep = (lambda url, timeout=40: "gone" if "alta.com" in url else URLS[url]), lambda s: None
-assert S.main(["lifts", "--out", str(tmp / "cmd")]) == 1
+assert S.main(["lifts", "--out", str(tmp / "cmd")]) == 0          # a warning, not a red run every hour
 assert [r["resort"] for r in rows(tmp / "cmd/lifts/log.csv") if r["status"] == "failed"] == ["Alta"] and rows(next((tmp / "cmd/lifts").glob("sens*")))
 
 # ---- publish: the branch starts from nothing, then two checkouts of it push over each other and both keep their rows

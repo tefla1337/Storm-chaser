@@ -443,8 +443,8 @@ def cmd_lifts(a):
     bad = {k: r["error"] for k, r in results.items() if r["error"]}
     print(f"lifts: {len(results) - len(bad)} of {len(results)} feeds saved")
     for k, e in bad.items():
-        print(f"::error::{k}: {e}")
-    return 1 if bad else 0
+        print(f"::warning::{k}: {e}")
+    return 0          # hourly, so one changed feed would mail Aybars every hour: check_freshness.py names it twice a day instead
 
 
 def cmd_wind(a):

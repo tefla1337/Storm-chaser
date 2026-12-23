@@ -46,9 +46,9 @@ GitHub's failed-run email):
 8. Evening edition (off while score_forecasts.EVENING_START is None): from EVENING_LATEST (9 pm MT) that day's done marker,
    `## Overall (YYYY-MM-DD, evening)` in live/overview.md on main, must be there; before it, the evening before's. The 04:40
    UTC dispatch is 9:40 pm MST and 10:40 pm MDT, so it sees a missed evening the same night; the 16:40 one repeats it.
-9. Summit wind and lift status (Dec 23 2026; summit_wind.py, branch summit-wind): no resort feed read for LIFTS_LIMIT_H, or no
-   new hour of station wind read for WIND_LIMIT_H (a fill of old hours does not count). One resort's feed failing alone turns
-   that job red, not this one. A branch or file that does not exist yet is "not started" until SUMMIT_STARTS.
+9. Summit wind and lift status (Dec 23 2026; summit_wind.py, branch summit-wind): a resort's feed not read for LIFTS_LIMIT_H, or no
+   new hour of station wind read for WIND_LIMIT_H (a fill of old hours does not count). A failing feed does not
+   turn its own hourly job red; it is named here. A branch or file that does not exist yet is "not started" until SUMMIT_STARTS.
 
 Usage: python3 pipeline/check_freshness.py            (reads GitHub through `gh api`)
        python3 pipeline/check_freshness.py --evening         (an evening write-up asks before it starts: may it write, and as
@@ -338,8 +338,12 @@ def check_summit(saved, now):
             lines.append(f"STOP  {name}: could not read it on the summit-wind branch")
             bad.append(name)
             continue
-        last = (summit_wind.last_recent(rows) if part == "wind" else
-                max((summit_wind.when(r["fetched_utc"]) for r in rows if r["status"] == "ok"), default=None))
+        if part == "lifts":   # the resort read longest ago speaks for all
+            good = {r["resort"]: summit_wind.when(r["fetched_utc"]) for r in rows if r["status"] == "ok"}
+            worst = min(summit_wind.SOURCES, key=lambda k: good.get(k, datetime.min.replace(tzinfo=timezone.utc)))
+            last, name = good.get(worst), f"{name} ({worst})"
+        else:
+            last = summit_wind.last_recent(rows)
         age = (now - last).total_seconds() / 3600 if last else None
         ok = last is not None and age <= limit
         lines.append(f"{'ok   ' if ok else 'STALE'} {name}: "
@@ -611,7 +615,8 @@ def main(now=None):
         print(f"\nThe snow-by-the-hour page is not being refreshed ({', '.join(h_bad)}): look for a \"snow_hours\" warning in the "
               "flow workflow's recent logs. NOAA keeps the files; the next good check catches up.")
     if w_bad:
-        print(f"\nThe save for the storm maps has stopped ({', '.join(w_bad)}): open the summit_wind workflow's recent runs. NOAA keeps the "
+        print(f"\nThe save for the storm maps has stopped ({', '.join(w_bad)}): open the summit_wind workflow's recent runs; a resort named here may have changed its feed (its reason is in"
+              " lifts/log.csv). NOAA keeps the "
               "wind files and the next good run catches up; lift status and resort sensors missed now are lost.")
     if e_bad:
         print("\nNo evening write-up. Is the PC on, the Claude app open, and the task's run finished (History; a run can stop on a "
