@@ -1416,6 +1416,7 @@
       <span class="r">Gust</span>${steps.map((x) => `<span style="${x.gust >= 40 ? "font-weight:800;color:var(--hot)" : ""}">${x.gust ?? "–"}</span>`).join("")}</div></div>`
       : "<p>No current NWS grid.</p>"
   }</div>
+  ${s.top ? topWind(s.top) : ""}
   <div class="block"><h3>Wind aloft, day by day</h3><p class="small">European ensemble near 10,000 ft (700 mb) at 11 am: the letters say where it comes from, the arrow where it goes. It is the regional flow, not a summit reading.${stand ? ` The model's ground is higher than this level at ${esc(s.name)}, so this is read at ${esc(D.sites[stand].name)}.` : ""}</p>${flow.length ? `<div class="scroll"><div class="grid" style="grid-template-columns:72px repeat(${flow.length},minmax(48px,1fr))"><span class="r"></span>${flow.map((x) => `<span class="d ${[0, 6].includes(day(mtDay(x.t)).getDay()) ? "we" : ""}">${wd(mtDay(x.t))}<br>${num(mtDay(x.t))}</span>`).join("")}<span class="r">From</span>${flow.map((x) => `<span data-tip="${esc(`<b>${comp(x.dir)}</b>${Math.round(x.agree * 100)}% agreement between members`)}" style="${x.agree < 0.7 ? "opacity:.45" : ""}">${arrow(x.dir)}<br>${comp(x.dir)}</span>`).join("")}<span class="r">Speed</span>${flow.map((x) => `<span style="${ramp(Math.min(100, x.kt[1] * 2))}">${x.kt[1]} kt</span>`).join("")}<span class="r">Temp</span>${flow.map((x) => `<span>${Math.round(x.c[1])} °C</span>`).join("")}</div></div><p class="small">Faded arrows: the members don't agree on the direction.</p>` : "<p>No current run.</p>"}</div>
   <div class="block"><h3>What fell</h3><p class="small">Reported each morning at the ${esc(F.stake)} stake.${F.base ? ` Base ${g(F.base)}"${F.open ? `, ${g(F.open)}% open` : ""} on ${md(F.asOf)}.` : ""} ${g(total)}" over the last ${F.days.length} reports.${F.also ? ` ${esc(F.also.name)}: ${g(F.also.days.reduce((t, x) => t + (x.in || 0), 0))}" over its last ${F.also.days.length}.` : ""}</p><p class="unit">Inches of new snow, 24 hours to each morning</p>${F.days.some((x) => x.since != null) ? `<p class="small">Pink: the part the resort says fell after the lifts closed the day before. It is shown only on mornings the resort gave it.</p>` : ""}<svg id="fell" height="130"></svg></div>
   <ul class="links">${D.runs.utah?.[c] ? `<li><a href="${esc(utahChart(c))}">${esc(s.name)} on the Utah Snow Ensemble</a></li>` : ""}<li><a href="https://opensnow.com/location/${{ SCEC2: "arapahoebasin", CABTP: "winterpark", CO070: "copper", SMASS: "snowmass", STORM: "steamboat", CLN: "alta", JHRV: "jacksonhole", GTFM: "grandtarghee" }[c]}/snow-summary">${esc(s.name)} on OpenSnow</a></li><li><a href="https://forecast.weather.gov/MapClick.php?lat=${s.lat}&amp;lon=${s.lon}">${esc(s.name)} on weather.gov</a></li></ul>`;
@@ -1455,6 +1456,23 @@
         n = v.map(([k]) => m[k]);
       return `<g data-tip="${esc(`<b>${wd(m.d)} ${md(m.d)} report</b>${v.map(([k, l]) => `${k === "gefs" && m.one ? "European and American (lines overlap)" : l}: ${m.about && (k === "gefs" || k === "ecmwf") ? "≈" : ""}${m[k].toFixed(1)}"`).join("<br>")}`)}"><rect x="${x - w / 2}" y="0" width="${w}" height="${H + 34}" fill="transparent"/><line x1="${x}" x2="${x}" y1="${Y(Math.max(...n))}" y2="${Y(Math.min(...n))}" stroke="var(--soft)" stroke-width="6" stroke-linecap="round"/>${v.map(([k]) => mark(k, x, Y(m[k]))).join("")}<text x="${x}" y="${H + 18}" text-anchor="middle">${w < 34 ? wd(m.d)[0] : wd(m.d)}</text><text x="${x}" y="${H + 34}" text-anchor="middle">${num(m.d)}</text></g>`;
     }).join("")}</g>`;
+  }
+  /* Copper and Winter Park only: the two hills where HRRR's wind passed a test against the summit's own weather station (pipeline/app_wind.py). */
+  function topWind(w) {
+    const h = w.hours.filter((x) => Date.parse(x.t) > Date.now() - 36e5),
+      days = {};
+    if (!h.length) return "";
+    for (const x of w.hours) if (mtHour(x.t) >= 9 && mtHour(x.t) <= 16) (days[mtDay(x.t)] ||= []).push(x);
+    const says = Object.entries(days)
+      .filter(([, v]) => v.length === 8 && Date.parse(v[7].t) > Date.now())
+      .map(([d, v]) => {
+        const s = v.map((x) => x.mph),
+          most = v[s.indexOf(Math.max(...s))];
+        return `${wd(d)} with lifts running: ${Math.min(...s) === most.mph ? "" : `${Math.min(...s)} to `}${most.mph} mph, strongest around ${mt(most.t, { hour: "numeric" }).toLowerCase()}`;
+      });
+    return `<div class="block"><h3>Wind on top, hour by hour</h3><p class="small">HRRR, run of ${mt(D.runs.wind, { weekday: "short", hour: "numeric" })}, at ${esc(w.at)} (${w.ft.toLocaleString("en-US")} ft). Steady wind, not gusts. In a December test it was off by about ${w.miss} mph on average. Shaded: lifts running.</p>${says.length ? `<p><b>${says.join(". ")}.</b></p>` : ""}
+    <div class="scroll"><div class="grid" style="grid-template-columns:84px repeat(${h.length},minmax(44px,1fr));min-width:${84 + 47 * h.length}px"><span class="r"></span>${h.map((x, i) => `<span class="d">${i && mtHour(x.t) ? "" : mt(x.t, { weekday: "short" })}<br>${mt(x.t, { hour: "numeric" })}</span>`).join("")}
+    <span class="r">Wind, mph</span>${h.map((x) => `<span style="${mtHour(x.t) >= 9 && mtHour(x.t) <= 16 ? "background:var(--panel);" : ""}${x.mph >= 30 ? "font-weight:800;color:var(--hot)" : ""}">${arrow(x.dir)}<br>${x.mph}</span>`).join("")}</div></div></div>`;
   }
   function hours(h) {
     const el = $("#hours"),

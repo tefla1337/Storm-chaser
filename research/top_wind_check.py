@@ -31,11 +31,13 @@ import json
 import math
 import pathlib
 import sys
+import time
 import urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "pipeline"))
 import app_light as al  # noqa: E402
+from app_wind import MPH, wind  # noqa: E402
 
 UTC, H = dt.timezone.utc, dt.timedelta(hours=1)
 STATIONS = {"KCCU": (39.47523, -106.15228, 3666), "K0CO": (39.79453, -105.76393, 3803), "STORM": (40.455, -106.744, 3210),
@@ -45,20 +47,12 @@ RUNS = [dt.datetime(2026, 12, d, tzinfo=UTC) for d in range(17, 23)]
 LEADS = range(12, 34, 3)
 PRS = al.HRRR.replace("wrfsfcf", "wrfprsf")
 LEVELS = (625, 650, 675, 700)
-MPH = 2.23694
 
 
 def level(m):
     """The pressure level nearest a height, standard atmosphere."""
     p = 1013.25 * (1 - 2.25577e-5 * m) ** 5.25588
     return min(LEVELS, key=lambda x: abs(x - p))
-
-
-def wind(u, v, lon):
-    """(mph, direction it comes from): HRRR's u and v run along its own grid, turned here to true north."""
-    a = math.radians(math.sin(math.radians(38.5)) * (lon + 97.5))
-    e, n = u * math.cos(a) + v * math.sin(a), v * math.cos(a) - u * math.sin(a)
-    return math.hypot(u, v) * MPH, math.degrees(math.atan2(-e, -n)) % 360
 
 
 def measured(name):
@@ -122,6 +116,7 @@ def longer(cache):
     cut = dt.datetime(2026, 12, 1, tzinfo=UTC)
     for c in ("KCCU", "K0CO"):
         obs = iowa(c)
+        time.sleep(5)          # Iowa refuses quick repeats
         rows = [(t, *wind(fc[t]["u"][c], fc[t]["v"][c], STATIONS[c][1]), *obs[t]) for t in sorted(set(fc) & set(obs))]
         old, new = [r for r in rows if r[0] < cut], [r for r in rows if r[0] >= cut]
         k, mean = sum(r[3] for r in old) / sum(r[1] for r in old), sum(r[3] for r in old) / len(old)
@@ -177,3 +172,10 @@ def main(cache):
 
 if __name__ == "__main__":
     (longer if "--longer" in sys.argv else main)(pathlib.Path(sys.argv[1]))
+
+# RESULT, first test (read once, Dec 23 2026). Average miss over the four stations, mph: low 8.3, mast 7.7, free 13.0, the stations' own means 5.9. Nothing beat the
+#   own means, so by the rule the app shows none of them as they come. mast's direction was within 45 degrees in 119 of 131 hours; free ran 12 to 17 mph
+#   too strong in Colorado and 2 at Alta. HRRR's gust missed by 13.1 against 7.5. Raymer, below Jackson's summit, had the wrong direction every time.
+# RESULT, second test (read once, Dec 23 2026). Factored miss against the November mean's, December hours: Copper 4.0 against 4.8 (factor 0.81, 120 hours),
+#   Berthoud Pass 6.6 against 9.2 (factor 0.92, 119 hours). Passes at both. Hours of 25+ mph: 4 of 5 and 34 of 43 caught; of hours called 20 or
+#   more, 8 of 10 and 45 of 63 were. Direction within 45 degrees: 62 of 75 and 85 of 95. One station each, and fifteen December days.
