@@ -1,6 +1,6 @@
 # Summit wind and lift status, kept for the storm maps
 
-Saved so the 3D storm maps can one day use measured wind speed and direction (Aybars, Dec 23 2026). Written by
+Saved so the 3D storm maps can one day use measured wind speed and direction (Aybars, Dec 23 2026), and so HRRRCast can be tested. Written by
 `.github/workflows/summit_wind.yml` (`pipeline/summit_wind.py` on main). **Raw and unscored.** No forecast, brief or page uses it.
 Never pruned. All `_utc` times are UTC. An empty cell means no reading; a 0 is a zero the station sent.
 
@@ -14,6 +14,11 @@ Never pruned. All `_utc` times are UTC. An empty cell means no reading; a 0 is a
   (Alta: open or closed); `(not in feed)` = the resort stopped listing it. `feed_updated` as printed (Copper and Snowbird: unix
   seconds; Alta: mountain time; Jackson prints none per lift).
 - `lifts/log.csv`: each look at each resort, `ok` or `failed`. A lift with no new status row did not change on the `ok` looks.
+- `cast/YYYY-MM.csv`: **a forecast, not a measurement**: HRRRCast, NOAA's experimental AI version of HRRR, 00z runs, at the stations below
+  plus KCCU (Copper's top) and K0CO (Berthoud Pass): `run_utc, lead_h` (hours after the run)`, station, member, mph, dir` (80 m above the
+  model's ground; true degrees the wind comes from)`, water_in` (inches of water since the run began). `avg` is the mean of the members'
+  u and v, so it reads slow where they disagree on direction; `m00` is one member. The bucket keeps a run about two days.
+- `cast/runs.csv`: each run asked for: `ok` (every lead of both members held), `partial` or `missing`, its rows, and when that was last so.
 
 | Station | Mountain | Place | Height ft | Lat | Lon | Note |
 |---|---|---|---|---|---|---|
