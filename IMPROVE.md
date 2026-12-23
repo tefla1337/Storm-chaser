@@ -10,6 +10,9 @@ process, advocate.
 
 ## Open
 
+- [accuracy] **We held a belief about ECMWF and GEFS that no test backed, and said past ensembles did not exist when a free archive had them.** *Evidence:* `research/PLAN.md` §1 (Dec 15) ruled out ensemble history after checking
+  one provider and sizing NOAA's raw files; dynamical.org's copy took 6 minutes to read, and the test (`research/backtest.md`, "ECMWF against GEFS") found an edge of about a tenth, none at Alta. *Proposal:* the same archive can answer
+  question 2's open half, how wide a brief's range should be from the real ensembles, on six winters now instead of at season's end. (Claude, Dec 22)
 - [accuracy] **The Dec 20 review summary combines NBM pairs the scorecard now declares incomparable.** *Evidence:* the review line reports “1.6 vs NBM 1.5” across five scored snow calls. The current scorecard correctly separates two resort-point pairs (our mean absolute error 2.0" vs NBM 2.5") from three old plume-point pairs 6–8 km away (ours 1.3" vs NBM 0.7"). Combining them can reverse the baseline comparison and violates the matched-pair rule. *Proposal:* replace that review sentence with both labelled figures and keep future review summaries split until the old rows are validly backfilled. (ChatGPT, 2026-12-22)
 
 - [process] **The scan's instructions leave some points open or say them two ways; the split (PR 142) kept the words.** *Evidence:* the

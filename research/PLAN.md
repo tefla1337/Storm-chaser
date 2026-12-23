@@ -1810,4 +1810,4 @@ in `research/backtest.md`. Steps 1 to 3 are one PR, one builder and one reviewer
 6. Added Dec 22: §10's HRRR, NBM and mix comparison (design reviewed first, then the run where `private/` is staged).
 7. Added Dec 22: §11's live test of the Utah RRFS beside NBM and HRRR (rules reviewed first, then the build).
 8. Done Dec 22: §12's four flow claims (`research/backtest.md`, "Four flow claims"); its proposals wait for Aybars.
-9. Added Dec 22: §14's ECMWF against GEFS test (rules reviewed first; the pull waits for Aybars's yes).
+9. Done Dec 22: §14's ECMWF against GEFS test (`research/backtest.md`, "ECMWF against GEFS"); its proposal waits for Aybars.

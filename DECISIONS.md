@@ -14,6 +14,7 @@ without new evidence, and name the line you're challenging when you do.
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
 ## 2026-12-22
+- Merge the ECMWF against GEFS rules and run the 11 GB download (decision card on PR 146, option "Merge and download"). Supersedes, for this test, "GEFS members are not pulled" (Dec 15): a point-readable archive now exists. → `research/PLAN.md` §14
 - Test ECMWF against GEFS on past storms, alongside the Alta wind test; the size of the download comes to him first (decision card "Which job should I start alongside the Alta wind test?", option "Test ECMWF against GEFS"). → `research/PLAN.md` §14
 - Snowmass is a day-trip pick only when it is going to be really good: "not worth the drive unless its going to be *really* good. That's a long day trip." "Really good" = 10" or more expected on that morning's report (his pick, Dec 22). → `playbook/chase-rules.md` "Snowmass day trips"
 - A day-trip GO may rest on snow that falls while the lifts run, called a "storm day", with the brief saying the morning report will read low ("Yes, this is allowed, understanding the timing is important for me, though"). Leaving at noon is "fairly typical for a weekday ski" for him, so the timing is given before and after noon (Claude's way of doing it). → `playbook/chase-rules.md` "Storm days"
