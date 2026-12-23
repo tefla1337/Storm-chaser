@@ -20,6 +20,11 @@ Agreed Dec 11.
 - **700 hPa terrain:** audit F-01.
 - **`research-data`:** rerun by hand on Aybars's PC, not on a schedule.
 - **`obs` `aspen/`:** Aspen station pages, raw and unscored (`IMPROVE.md`, Aspen item).
+- **Newest discussion, updates included (Dec 23):** all 2,004 issuances from the four offices, Oct 1 to Dec 23 2026, hold a discussion section, so an
+  "update" is the whole product with one part new. Skipping it cost the newer key messages (Salt Lake, Dec 22, 5:19 am against 9:21 pm). The "Issued" line is the best
+  date a part has, not a sure one: Riverton's Dec 22 text still carried Monday's stamp.
+- **Project memory:** nothing in the repo shows how a scheduled run on Aybars's PC opens that path, or that one has. A chat that can push logs for itself, so what a
+  missed read loses is only what a chat could not push.
 - **api.weather.gov drops dashes:** `pipeline/fetch_experts.py` header.
 - **SKEW:** the flag comes from pooled percentiles and fires on any lopsided spread (it said "GEFS wetter" in 5 of 5 runs Dec 11–13; audit F-04).
 - **Family amounts by command (`fam_total.py`, Dec 22):** the scan read two points off the plume's curves and subtracted. For Jackson's reports
@@ -56,14 +61,16 @@ Decided Dec 21 and Dec 22 (PRs 102 and 130; `DECISIONS.md`).
 
 ### When a target has a signal
 - **WeatherBell:** Alta and Jackson are the Tier 1–2 destinations; signed in Dec 11. Its snow is a 10:1 ratio, hence QPF.
+- **Seth's trigger** is his section's (snow within 5 days, or a WATCH), not "any signal 3–10 days out", as the ladder said until Dec 23: `ROADMAP.md` §4 reads him when Colorado has a storm.
 - **Seth Linden** (Aybars, Dec 12): his live posts are on Facebook, not the website. The group only reshares some of the main page's posts.
 
 ### While a storm is falling
 The page text is ~2,500 characters. One line per morning puts the storm total on file by verification day.
 
 ### At WATCH or higher
+- **Road pages:** the ones the web app links (`pipeline/app_days.py`). COtrip could not be read from the cloud run on Dec 21; its travel alerts were on Dec 22.
 - **Avalanche line:** `avalanche.py` prints the danger with its valid period, tomorrow's danger and the top problem when the center's feed gives them (UAC's doesn't).
-- **Roads** (Aybars: road status once a chase is confirmed; audit F-18, Dec 13 2026). Not read at RADAR or WATCH: usage.
+- **Roads** (Aybars: road status once a chase is confirmed; audit F-18, Dec 13 2026). Read only for a live trip or a Tier 3 GO: usage.
 
 ### WeatherBell: how to read it
 - Codes checked Dec 11. The stations are the nearest WeatherBell has.
@@ -123,7 +130,17 @@ The sample through Jan 3 was expected to be almost all Colorado day trips (Dec 1
 - The resort-window table and the climo tiers rank different populations, so their labels may not mean the same (open, `TODO.md`).
 
 ### Lookalikes
-Agreed Dec 13. The 700 mb archive column as model output, not a measurement: audit F-10.
+Agreed Dec 13. The 7–10 day line was always in the steps; the opening said ~7 days until Dec 23, and no brief from Dec 11 to 22 used one that far out. The 700 mb archive column as model output, not a measurement: audit F-10.
+
+### Draft call and live trips
+Claude's proposal, Aybars's to accept by merging its PR (Dec 23).
+- **Inches:** the bars in `ROADMAP.md` §1 are relative ("a top-few cycle"), so they can't be compared with a range. The only inches written for a trip are the "Target conditions" in
+  `chase-rules.md`, which he gave as a rough figure for Tier 1; the test uses them for both tiers. They say nothing of a cycle's last storm, which he may chase for about 12": that trip is
+  still live when the call is GO or WATCH.
+- **Why a SKIP can count:** Jackson, Dec 22, 3 days out, 5–22" with a SKIP. By days out alone every quiet storm would get a second forecast; by the call alone, a wrong SKIP never would.
+- **Only snow to come:** it is what a second forecaster can call. On Dec 13 Jackson's 14–23" held 7" already down; 7–16" was to come, so not live.
+- **On the draft call, after Think:** the test needs the day's own call and range. Yesterday's can differ (Jackson: WATCH on Dec 21, SKIP on Dec 22).
+- **The word:** COMMIT is the 2–3 day stage (`ROADMAP.md` §2) and nothing else.
 
 ## 3. Write
 
@@ -170,6 +187,14 @@ Rewritten Dec 23 2026 on his notes about the app; no method bump (it logs no amo
 - Rows from chats: on Dec 22 a chat moved the pick from Winter Park to Copper before the lifts opened and wrote no row; the fallback then covered only his answers.
 
 ### Write step 4: forecast log
+- **`end` is the day before the last report (Dec 23):** the scorer sums SNOTEL water over the calendar days `start`..`end`, and 19 of a 5 am report's 24 hours
+  fall on the day before. Of our 59 `system` rows that name report mornings and were issued through Dec 22, 43 have both dates by this rule. The other 16 stay as logged: 8 from Dec 21 end
+  on the last report day, one more day of water, which also leaves 7 storms without a water final call (no earlier call covers that extra day); 5 from Dec 15 are for the next morning's
+  report alone and hold that report's day (2 of them the issue day too); 3 for Jackson, Dec 15 to 17, start a day late.
+- **`start` may be today (Dec 23), only when tomorrow's report is all that is left.** "Never today" put that row on the report's own day, next to but not touching the earlier rows'
+  day before, so the scorer made two storms of one report and graded the second on the wrong day's water. With `end` always the day before the last report, every row for the same last
+  report shares that day, so they stay one storm. Such a row is never a water final call (issued on the storm's first day). It still counts among the water rows, on a day partly over
+  when it was called. The snow score doesn't read these dates.
 - Every forecast is scored, whatever the call: Aybars, Dec 17. Before that a row was due only at ≥ 0.15" or WATCH.
 - Repeating the row on later days: lead-time scoring needs it. Storms that fall with no row show up as misses.
 - Snow as the primary score: Dec 14.
@@ -205,6 +230,7 @@ The GitHub link: Aybars, Dec 14.
 - The update's one format, for both looks: Aybars, Dec 23 ("Either format it for readability or move/remove it").
 - Practice mode (Aybars, Dec 13): to get reps on the data pulls, the analysis and the format. Aybars is leaning toward keeping the look daily; decide Jan 3.
 - The GitHub link at the top: Aybars, Dec 14.
+- Which posts: none but the discussions on a light look. The afternoon rows logged through Dec 22 are all NWS, WPC or CPC.
 - One `nws` row a day: the first row of the day is the one graded (PR 107).
 - The afternoon picture shows the day's newest calls and what moved since the morning.
 - The HRRR against NBM line: on Dec 22 they were 3.7" and 0.2" at A-Basin for the next day, and the look had no reason to open the page. What counts as big, and why:
@@ -303,5 +329,8 @@ The first evening is the date in `EVENING_START`. **That day has no morning brie
   - `m9`, from 2026-12-23 (the merge commit of the PR that added `band_score.py --range`; correct the date if it merges
     later): a 6"+ total first due 4 to 9 mornings out starts its range from past storms' widths by distance and size
     (a new card, "Ranges widen with distance", `model-trust.md`). No existing card changed.
+  - `m10`, from 2026-12-23 (the merge commit of the PR that settled ten open points in this file's steps; correct the date if it merges later): the newest NWS
+    discussion is read, updates included, and Seth on one trigger (§1); lookalikes may be named to 10 days out (§2); a row's `end` is the day before its
+    last report, and `start` is today when only tomorrow's is left (Write step 4), which moves the logged water, not the snow. No rule card changed.
 - Not `research/PLAN.md` §7's replay `method` (`pb-<main SHA>+<model ID>`): that labels replay rows by playbook
   copy; here `m…` maps to its `main` SHA in this log, and `writer`'s model is the same model ID shortened.

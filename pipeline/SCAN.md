@@ -10,10 +10,10 @@ A checklist of links. It adds no rule; the linked section is the step.
 2. [Always list](#always), with the project-memory sync; [stale or missing branches](#stale-or-missing-branches).
 3. [Resort snow reports](#resort-snow-reports) to `live/reported.csv`: ten resorts, [snow since close](#snow-since-the-lifts-closed), [the four named stakes](#the-named-stakes).
 4. [Colorado by resort](#colorado-by-resort).
-5. What the [effort ladder](#effort-ladder) adds: [signal](#when-a-target-has-a-signal), [storm falling](#while-a-storm-is-falling), [WATCH or higher](#at-watch-or-higher): the **avalanche line, every Tier 3 GO included**, and roads.
+5. What the [effort ladder](#effort-ladder) adds: [signal](#when-a-target-has-a-signal), [storm falling](#while-a-storm-is-falling), [WATCH or higher](#at-watch-or-higher). Its avalanche and road lines wait for item 8.
 6. [Short-range trial](#short-range-guidance-trial): provisional call first, then the products.
-7. [Blind second forecast](#blind-second-forecast-tier-12-at-commit-only), before our own call.
-8. [Think](#2-think): [NWS totals](#nws-totals), [rarity](#rarity), [lookalikes](#lookalikes).
+7. [Think](#2-think): [NWS totals](#nws-totals), [rarity](#rarity), [lookalikes](#lookalikes), then the [draft call](#draft-call-and-live-trips).
+8. On the draft call, before it is written up: is a Tier 1–2 trip a [live trip](#draft-call-and-live-trips)? Then its [blind second forecast](#blind-second-forecast-tier-12-at-commit-only) and [avalanche and road lines](#at-watch-or-higher); the **avalanche line for every Tier 3 GO** too, and its roads.
 9. [Forecast rows](#write-step-4-forecast-log), [single-morning rows](#single-morning-number), [expert-log rows](#expert-log), [expert rows](#expert-rows); then [timing rows](#when-it-falls) (scaled from the logged total), the words [after the lifts close](#snow-after-the-lifts-close-in-the-brief) and the [trial entry](#after-reading).
 10. Lines made by code: `nws_rows.py` ([expert rows](#expert-rows)), [Jackson shadow](#jackson-headline-shadow), [band and odds](#band-and-odds-by-code), [picture](#picture-by-code).
 11. [Write step 3](#write-step-3-open-calls-and-the-decision-log): `live/` call, `TODO.md` verify line, **decision-log row**, "Did you ski" line, **[spot-check](#spot-check)**.
@@ -26,7 +26,7 @@ A checklist of links. It adds no rule; the linked section is the step.
 2. Dispatch and read the 12z runs and the **first line of `latest/hours.md`**; light look: `DECISIONS.md` and the availability lines too.
 3. **Avalanche line** for a Tier 3 GO for tomorrow.
 4. [Expert-log rows](#expert-log).
-5. New or changed call: **decision-log row**, single-morning rows, new forecast row, **band and odds by code**.
+5. New or changed call: a trip now [live](#draft-call-and-live-trips) for the first time gets what it would in the morning; then **decision-log row**, single-morning rows, new forecast row, **band and odds by code**.
 6. [Timing rows](#when-it-falls) and the words [after the lifts close](#snow-after-the-lifts-close-in-the-brief); the [trial entry](#after-reading), even if unchanged.
 7. `## Afternoon update`, with the picture; the [overview's](#the-web-apps-overview) sections that changed.
 8. **`brief_check.py --afternoon` last**, then commit and the final message.
@@ -40,9 +40,9 @@ Read by how close and how compelling a storm is, and by its tier (ROADMAP §4). 
 |---|---|
 | Every day | The [Always](#always) list. |
 | Dry for the period | Nothing more. |
-| Storm signal 3–10 days out | + Colorado plumes for sites with a signal within 5 days, + WeatherBell multi-run QPF (AIFS + ECMWF ENS) at Alta/Jackson, + Seth's posts for Colorado |
+| Storm signal 3–10 days out | + Colorado plumes for sites with a signal within 5 days, + WeatherBell multi-run QPF (AIFS + ECMWF ENS) at Alta/Jackson, + [Seth](#when-a-target-has-a-signal) on his own trigger |
 | WATCH (4–6 days) or Tier 1 possibility | + WeatherBell member view, + lake effect (Utah), + rarity and lookalikes (Think) |
-| COMMIT (2–3 days) | + all expert posts, avalanche centers (one line per zone), roads for a Tier 1–2 trip, the short-range trial for covered phases, the blind second forecast (Tier 1–2) |
+| COMMIT (2–3 days) | + all expert posts, the short-range trial for covered phases; for a [live trip](#draft-call-and-live-trips) (Tier 1–2) also the avalanche and road lines and the blind second forecast |
 | EXECUTE (0–1 day) | + lift ops and terrain-opening notes, timing rechecked against observations, roads on departure morning; Colorado day-before trial at both scheduled looks |
 
 ### Dispatch first
@@ -52,7 +52,7 @@ Then read the playbook and experts, and fetch the branches ~5–8 min later.
 
 ### Always
 - **Playbook:** `playbook/decide.md`, `patterns.md`, `model-trust.md`, `chase-rules.md`; `playbook/sites/` for any region with a signal.
-- **`DECISIONS.md`** (last ~2 weeks). Sync: read the project memory file `/projects/01a26305-bd18-777f-98e1-c9274386a280/areas/storm-chaser.md`; any decision there that's missing from `DECISIONS.md` gets a line (dated as the memory says, "via chat"), committed with the brief. A `Decision log row:` line there goes to `live/decisions.csv` ([Write step 3](#write-step-3-open-calls-and-the-decision-log)).
+- **`DECISIONS.md`** (last ~2 weeks). Sync: read the project memory file `/projects/01a26305-bd18-777f-98e1-c9274386a280/areas/storm-chaser.md` (not in this repo; use the run's own memory or file tool; not found: say "project memory not read" in Data gaps and go on); any decision there that's missing from `DECISIONS.md` gets a line (dated as the memory says, "via chat"), committed with the brief. A `Decision log row:` line there goes to `live/decisions.csv` ([Write step 3](#write-step-3-open-calls-and-the-decision-log)).
 - **`live/`:** open (unverified) calls, the latest `live/season-*.md` if any, the last two briefs in `live/briefs/` (for "changed since yesterday").
 - **Generated branches** (`git fetch --depth 1 origin <branch>`, then `git show FETCH_HEAD:<path>`):
   - `flow`:
@@ -67,9 +67,9 @@ Then read the playbook and experts, and fetch the branches ~5–8 min later.
   - `research-data`: `rarity/resort_windows.md`, only when something is at WATCH or higher ([Rarity](#rarity)); its run date is at the top.
   - `plumes`: `latest/alta.md`, `manifest.json` (newest complete run).
   - Not read by the scan: `obs` `aspen/`.
-- **NWS discussions**, latest full issuance each (IEM: `retrieve.py?pil=AFDSLC&limit=3&fmt=text`; skip short updates without a long-term section): AFDSLC, AFDRIW, AFDBOU, AFDGJT.
+- **NWS discussions**, newest issuance each, updates included (IEM: `retrieve.py?pil=AFDSLC&limit=3&fmt=text`); give each part its own "Issued" time; an earlier one only if it has no discussion section: AFDSLC, AFDRIW, AFDBOU, AFDGJT.
 - **Pattern discussions** (IEM): `PMDEPD` (WPC, days 3–7), `PMDMRD` (CPC 6–10 / 8–14).
-- **IEM down:** read either kind from the NWS raw-text server (URLs: `fallback` in `pipeline/experts.json`; newest issuance only; an earlier full one is on the `experts` branch, `nws/index.csv` sorted by `issued_utc`; not there: use the newest saved and say so in data gaps). Never take discussion text from api.weather.gov: it drops long dashes, so "2–4 inches" can read "24 inches".
+- **IEM down:** read either kind from the NWS raw-text server (URLs: `fallback` in `pipeline/experts.json`; newest issuance only; earlier ones are on the `experts` branch, `nws/index.csv` sorted by `issued_utc`; not there: use the newest saved and say so in data gaps). Never take discussion text from api.weather.gov (it drops dashes: "2–4" can read "24").
 - **OpenSnow**, built-in browser (signed in), latest post text, ~6,000 characters each: `utah` (Evan), `jacksonhole` (Alan), `colorado` or `winterpark` (Joel), `aspensnowmass` (Sam). Paraphrase only.
 - **Jim Steenburgh's blog:** only if there's a post in the last 3 days.
 - **Plume images, last:** `ens/<run>/CLN.png` (Alta) and `ens/<run>/JHRV.png` (Jackson). Read the GEFS vs ECMWF split in the top panels; the Alta numbers cover the rest for Alta.
@@ -138,10 +138,10 @@ While a storm with an open `live/` call is falling, and the morning after (Utah 
 (`decide.md` stages)
 - **Lake effect** (`plumes` branch `latest/lake-effect.md`) for Utah.
 - **WeatherBell** Member View & Mean, Total QPF, ECMWF ENS (`indiv_qpf`), for the WATCH site: are the members one cluster or two (hit vs miss)?
-- **Avalanche centers** at COMMIT / EXECUTE only, and **every Tier 3 GO counts** (CAIC): one line per zone as a closure and late-opening signal. UAC Salt Lake, Bridger-Teton, CAIC. Paste the line `python3 pipeline/avalanche.py <site code>` prints, unchanged. The rating that counts is the one for the ski day.
-- **Roads at COMMIT**, Tier 1–2 trip: one line per planned route from the official source (UDOT for SR-210 and I-80, WYDOT for WY-22 Teton Pass, CDOT for I-70): status, time checked, next scheduled update. Refresh it on departure morning. Tier 3: the evening before and the morning of (earlier, the line says when it will be read).
+- **Avalanche centers**, once the draft call is made, for a [live trip](#draft-call-and-live-trips) and **every Tier 3 GO** (CAIC): one line per zone as a closure and late-opening signal. UAC Salt Lake, Bridger-Teton, CAIC. Paste the line `python3 pipeline/avalanche.py <site code>` prints, unchanged. The rating that counts is the one for the ski day.
+- **Roads**, for a [live trip](#draft-call-and-live-trips): one line per planned route from the official page (Colorado `www.cotrip.org`; Teton Pass and I-80 in Wyoming `www.wyoroad.info`; SR-210 `cottonwoodcanyons.udot.utah.gov`; Utah's I-80: UDOT, no page set): status, time checked, next scheduled update. Refresh it on departure morning. Tier 3: the evening before and the morning of (earlier, the line says when it will be read).
   - The line goes next to the call, not in the footer; if the status can't be read, write "route status unavailable" there.
-  - An open road now is no promise it stays open in the storm. Not at RADAR or WATCH.
+  - An open road now is no promise it stays open in the storm.
 
 Not automated: Chris Horner, terrain-opening notes. Use them if Aybars has pasted something into the repo or the Project.
 
@@ -249,14 +249,22 @@ For anything at WATCH or higher: a simple read of how rare the cycle is in an av
 - At a resort in the resort-window table, its tier is the "how rare" and the climo tiers say only what kind (ski quality vs water, cold vs wet), e.g. "rare at Alta by resort snow; a cold, light-snow storm (water notable)". Resort snow stays the size reference. When the marks differ, name the measure and window separately (Alta-Collins light snow at Alta, SNOTEL cold new snow elsewhere, or water as applicable).
 
 ### Lookalikes
-(`cases/INDEX.md`.) Only for a region with a storm within ~7 days. Read that region's rows (not the whole file). Match the storm's phases on the left-hand columns: type and flow first, then 700 mb temperature, track, ensemble families, season stage and base (the flow lane gives these for the coming storm).
+(`cases/INDEX.md`.) Only for a region with a storm within ~10 days. Read that region's rows (not the whole file). Match the storm's phases on the left-hand columns: type and flow first, then 700 mb temperature, track, ensemble families, season stage and base (the flow lane gives these for the coming storm).
 - 700 mb: use the **700 mb archive** column (archived short-lead model output, not a measurement). At the Colorado pass sites 700 mb lies under the model's ground on most days, so read those as regional; the case-text 700 T is coarser still.
 - Old cases often leave track and families blank; match on what's there and say how close the match is.
 - 7–10 days: one line at most ("lookalikes: …, they suggest …"), no case files opened.
 - WATCH (4–6 days): open the 1–3 closest case files.
-- COMMIT (1–3 days): match phase by phase on which tool or forecaster was closest.
+- COMMIT and the day before (1–3 days): match phase by phase on which tool or forecaster was closest.
 - What they do: widen the range and name the upside or downside, pick the tool to trust, say how it might ski. The rule cards set the most likely number. Exception: when three or more close lookalikes from different seasons agree on a direction, they can move it; say so and log it in `live/` like a rule override. Read the **Filed** column: busts and chases are over-sampled.
 - No close match is information too: say so and hold confidence a notch lower.
+
+### Draft call and live trips
+End Think with a draft: each site's most likely and range as they will be logged ([Write step 4](#write-step-4-forecast-log)), and GO, WATCH or SKIP for each window. Then, for every Tier 1–2 trip whose first ski day is 3 days away or less, until it ends, ask in each day's brief whether it is a **live trip**:
+- **Live:** the draft call is GO or WATCH; or it is SKIP, but the top of the range still reaches the low end of the inches in `chase-rules.md`, "Target conditions for a Tier 1 or 2 trip". **Not live:** any other SKIP, or a window he has ruled out.
+- **Which range:** `snow_lo`–`snow_hi` of today's `system` row at the trip's best site for the trip's report mornings (two such rows: the higher top). It holds only snow still to come, from tomorrow's report on; never add what has already fallen.
+- **2–3 days out, live:** the avalanche and road lines ([At WATCH or higher](#at-watch-or-higher)) and, the first time, the [blind second forecast](#blind-second-forecast-tier-12-at-commit-only).
+- **0–1 days out:** the same test on that day's draft. Live: the two lines, but no blind forecast is started this late. Not live: neither line, even if it was live before.
+- Everything else in the [effort ladder](#effort-ladder) goes by days out, live or not.
 
 ## 3. Write
 
@@ -412,11 +420,11 @@ After appending today's `live/reported.csv` rows, run `python3 pipeline/score_fo
 
 ### Write step 4: forecast log
 **`live/forecasts.csv`, append only.** One row per site per storm window you gave an amount for today, whatever the amount and whatever the call (GO, WATCH, SKIP or none), Tier 3 included. Dry days need no row. Repeat the row on later days as the call evolves. Commit the rows together with the brief and its `.inputs.json`.
-- **Window** (`start`..`end`) = the days the snow falls, calendar days MT, starting tomorrow or later. The report mornings go in `snow_from`..`snow_to`, usually one day later. Example, issued Tue 12/22, Steamboat: `start`..`end` 2026-12-25..2026-12-26 (snow Fri and Sat), `snow_from`..`snow_to` 2026-12-26..2026-12-27 (the Sat and Sun reports). When the first report is tomorrow morning's, `snow_from` is tomorrow and so is `start`, never today. The rows below with their own rule for `start`..`end` keep it.
-- **Water** in inches at the site's SNOTEL (low–high ≈ 10th–90th percentile), the second measure; `conf` = the confidence you stated.
+- **Window** (`start`..`end`) = the days the snow falls, calendar days MT: the day before the first report morning to the day before the last. `end` is always that day. `start` is never before tomorrow, except when only tomorrow's report is left: then both are today, and the water is all of today's, with what has already fallen. The report mornings go in `snow_from`..`snow_to`. Example, issued Tue 12/22, Steamboat: `start`..`end` 2026-12-25..2026-12-26, `snow_from`..`snow_to` 2026-12-26..2026-12-27 (the Sat and Sun reports); for the Wed and Thu reports, 23..23; for Wed's alone, 22..22. The rows below with their own rule for `start`..`end` keep it.
+- **Water** in inches at the site's SNOTEL over `start`..`end` (low–high ≈ 10th–90th percentile), the second measure; `conf` = the confidence you stated.
 - **Snow (the primary score):** `snow_ml` and `snow_lo`–`snow_hi` (≈10th–90th) are inches in the resort's own report at the site's primary resort (`pipeline/obs.json` "reports"), summed over the report mornings `snow_from`..`snow_to`: the same number and mornings the brief gives him ("Wednesday morning, Steamboat 3–8, most likely 5" → 5, 3, 8, Wed, Wed). Forecast that stake (Jackson: Rendezvous Bowl; Steamboat: the summit stake), not a summit grid point. A 6"+ total whose first report morning is 4 to 9 days after today starts its range at `python3 pipeline/band_score.py --range <most likely> <days to snow_from>` (`playbook/model-trust.md`, "Ranges widen with distance"); say so in `note` if you move an end.
 - **Water at the stake:** where the scored stake has `"water": true` in `obs.json` "reports" (Jackson's Rendezvous Bowl), also give `pw_ml` and `pw_lo`–`pw_hi`: the water at that stake for the same report mornings, i.e. the water the snow number was built from. The scorecard shows the water error and the called and observed snow ratios; on those alone the brief must not say whether the water or the ratio caused a miss.
-- **Labels:** end every row with `method` = the current version in [Method version](#method-version) and `writer` = `<model>/<run>` (same section), e.g. `…,2026-12-22,2026-12-23,,,,m9,fable-5.2/scan`: a row with no plot water keeps its three empty `pw` fields so the labels land in the last two columns.
+- **Labels:** end every row with `method` = the current version in [Method version](#method-version) and `writer` = `<model>/<run>` (same section), e.g. `…,2026-12-22,2026-12-23,,,,m10,fable-5.2/scan`: a row with no plot water keeps its three empty `pw` fields so the labels land in the last two columns.
 
 #### Single-morning number
 When a Tier 3 GO or WATCH (either look) names one best ski day D, 1 to 3 days after today, each resort the call names (`site` and `alt_sites` in `live/decisions.csv`) also gets a row for the report of morning D alone, the number the 6" grade reads.
@@ -466,13 +474,13 @@ Timed for the 12z runs. **Practice mode until Sun Jan 3 2027: run every day, fla
 
 **Which look**
 - **Trial check:** apply the [short-range triggers](#short-range-guidance-trial) before choosing the branch below, including new candidates since morning. Only the trial flagged: the light look plus the targeted comparison, no unrelated subscriber reads. If on Jan 3 the trial is renewed but the look runs only when flagged, a short-range check counts as a flag.
-- **Nothing else flagged (light look):** dispatch `flow`, `plumes` and `obs`, read the 12z runs (`trend.md`, `alta.md`, the NBM), the afternoon NWS discussions, and `DECISIONS.md` plus the season note's availability lines (he may have ruled on a window since; don't re-propose it), and write [the update](#the-update). Target ~25–40k tokens; no OpenSnow or WeatherBell reads.
+- **Nothing else flagged (light look):** dispatch `flow`, `plumes` and `obs`, read the 12z runs (`trend.md`, `alta.md`, the NBM), the afternoon NWS discussions, and `DECISIONS.md` plus the season note's availability lines (he may have ruled on a window since; don't re-propose it), and write [the update](#the-update). Target ~25–40k tokens; no forecaster posts (OpenSnow, Seth, Jim) and no WeatherBell reads.
 - **Other flags (full look):** the same dispatch, then re-read only what bears on the flagged window: `flow` `trend.md` and the site's `<CODE>.md`, `plumes` `latest/alta.md` (Utah), `obs`, the afternoon NWS discussion for that office, and any new expert post. Don't wait for a late 12z run.
 
 **Either look**
 - After the dispatch has published, read the first line under the title of `flow` `latest/hours.md`, HRRR against NBM for the next ski day in Colorado. "Big gap": one bullet under Colorado in the update, the resort and both numbers. "Can't compare", or a line not naming tomorrow, is not "no gap". It says neither model is right and moves no number of ours.
 - A Tier 3 GO for tomorrow: run `avalanche.py` again and read the roads.
-- The afternoon NWS discussions and any new expert post read get their expert-log rows (`scan` = afternoon; [Expert log](#expert-log)).
+- Every discussion read, and on a full look every new expert post read, gets its expert-log rows (`scan` = afternoon; [Expert log](#expert-log)).
 - Append trial results for qualifying windows even if unchanged. Update any changed storm log.
 - If the look states a call not yet logged or changes one, the same commit gets its `call` row under Write step 3's decision-log rule, and a Tier 3 best day its single-morning rows (Write step 4): one for each resort the call newly names, and none for a number that didn't change.
 - If it changes a call, a range or the story (a storm added, dropped, moved a day, or clearly stronger, weaker, warmer or colder), rewrite each section of `live/overview.md` that is no longer right, by the [same steps](#the-web-apps-overview), headed `## Utah (YYYY-MM-DD, afternoon)`. Leave the rest.
@@ -492,12 +500,12 @@ Timed for the 12z runs. **Practice mode until Sun Jan 3 2027: run every day, fla
    - a new row's range, likely band and odds, unchanged from `band_score.py` (the last line for its site and window), on one line: `Jackson: 5–22", most likely 12", likely …` (a single morning says "alone");
    - its snow [after the lifts close](#snow-after-the-lifts-close-in-the-brief);
    - the reasons, one input each;
-   - for the GO: the `avalanche.py` line as printed, and a `Roads:` line.
+   - for the GO, or a trip newly [live](#draft-call-and-live-trips): the `avalanche.py` line as printed, and a `Roads:` line.
 5. `**On the radar:**` one line, only if a date or window moved.
 6. One line each: runs in and not in · `Short-range check:` · data gaps, pipeline problems, misses.
 
 ## Blind second forecast (Tier 1–2 at COMMIT only)
-When a Utah or Jackson storm reaches COMMIT (2–3 days out) for a Tier 1 or Tier 2 trip, before writing our call:
+The first time a trip to Utah or Jackson is a [live trip](#draft-call-and-live-trips) 2–3 days out, before our draft call is written up:
 1. Spawn a separate agent with the Agent tool. Give it the region, dates, tier, `cases/INDEX.md`, the data branches, the playbook, the same covering short-range product links and cycles during the trial, and the expert posts' URLs, but **not** our `live/` call, the brief, or our reasoning.
 2. Ask for: most likely total and range, best day, ski quality, GO / WATCH / SKIP with confidence, and the one thing most likely to make it wrong.
 3. Log its call as a row in the `live/` file ("Blind second forecast") and in `live/forecasts.csv` with `source` = blind, then write ours.
@@ -518,7 +526,7 @@ What the scan keeps from each expert post it read, in `live/experts.csv` (column
 
 ## Method version
 Every row in `live/forecasts.csv` says which method made it and who wrote it.
-- **`method`: current `m9`.** Versions are `m1`, `m2`, … in order, never reused. Bump to the next number in the commit that reaches `main` with a change to how a logged amount is made:
+- **`method`: current `m10`.** Versions are `m1`, `m2`, … in order, never reused. Bump to the next number in the commit that reaches `main` with a change to how a logged amount is made:
   - a rule card's Rule, When or Do line, or its Status, in `playbook/method.md`, `patterns.md`, `model-trust.md`, `sites/` or `forecasters/`; or
   - this file's §1 Read (what a forecast reads), §2 Think, or Write step 4 (what a row means).
   - Not a bump: evidence tags, Reviewed dates, cases, research, wording that changes nothing done, the brief's format, `chase-rules.md` and `decide.md` (they move the call, not the amount), pipeline code. When unsure, bump.

@@ -42,16 +42,10 @@ process, advocate.
   question 2's open half, how wide a brief's range should be from the real ensembles: done Dec 22 (`research/PLAN.md` §16). (Claude, Dec 22)
 - [accuracy] **The Dec 20 review summary combines NBM pairs the scorecard now declares incomparable.** *Evidence:* the review line reports “1.6 vs NBM 1.5” across five scored snow calls. The current scorecard correctly separates two resort-point pairs (our mean absolute error 2.0" vs NBM 2.5") from three old plume-point pairs 6–8 km away (ours 1.3" vs NBM 0.7"). Combining them can reverse the baseline comparison and violates the matched-pair rule. *Proposal:* replace that review sentence with both labelled figures and keep future review summaries split until the old rows are validly backfilled. (ChatGPT, 2026-12-22)
 
-- [process] **The scan's instructions leave some points open or say them two ways; the split (PR 142) kept the words.** *Evidence:* the
-  old file and a cold dry run of the Dec 22 scan. Two ways: (1) COMMIT is 2–3 days, but 1–3 in Lookalikes; (2) Lookalikes is for a
-  storm within ~7 days, then has a 7–10 day rule; (3) Seth is read for Colorado at a signal 3–10 days out (effort ladder), or with snow in
-  5 days or a WATCH (his section); (4) avalanche centers are a COMMIT read (ladder), or COMMIT, EXECUTE and every Tier 3 GO (section);
-  (5) the light look lists no expert posts, but "either look" logs any it read. Open: (6) whether a trip "reaches COMMIT" (blind second
-  forecast, Jackson's avalanche line) by lead time (`ROADMAP.md` §2, `method.md` "Decision stages by lead time") or only if it isn't a SKIP
-  (`method.md` "COMMIT or SKIP"; Jackson's SKIP on Dec 22, 3 days out, ran no blind call); (7) a forecast row's `end` when its first report
-  is tomorrow's: the last report morning (Dec 21 rows) or the day before it (Jackson, Dec 19 and 20); (8) how a run opens the project-memory
-  file: the dry run found no such file or memory folder, and copying a chat's decisions and `Decision log row:` lines rests on it; (9) which page to read for roads: only UDOT, WYDOT and CDOT are named; (10) whether
-  a short NWS update with a long-term section counts as "latest full". *Proposal:* Aybars settles (6), since it decides when the blind call
+- [process] **What is left of the scan's ten open points.** The ten have one wording each since Dec 23 (`pipeline/SCAN.md`; why: `SCAN-NOTES.md`). *Evidence:* not
+  settled by wording: (a) whether a scheduled run can open the project-memory file, which nothing in the repo shows; (b) no page is set for Utah's I-80, and COtrip failed
+  from the cloud run on Dec 21; (c) (6) is settled, but `brief_check.py` doesn't look for the avalanche line of a live trip whose call is SKIP (Jackson,
+  Dec 22), or for its blind row; (d) a trip's inches are one rough figure he gave for Tier 1, used for Tier 2 as well. *Proposal:* (a) shows in Data gaps within a few
   runs; Claude proposes one wording for each of the others in one PR, with a method bump if a read changes. (Claude, Dec 22)
 - [process] **The Dec 22 morning scan skipped steps; `brief_check.py` now catches one of the four.** *Evidence:* its brief against the dry run's, from the
   same saved data. Caught since Dec 23: no line for A-Basin, Copper or Snowmass. Not caught: (a) no Alta plume image though `alta.md` said SKEW (the dry run saw two
@@ -375,6 +369,7 @@ History is in the git log; older entries were pruned on Dec 21.
 - Dec 22: [accuracy] Ensemble family amounts were read off the plume by eye, Jackson's Christmas ones wrongly → `pipeline/fam_total.py` prints them from the saved pixel readings and the scan quotes it (m6).
 - Dec 22: [process] A chat moved the GO and logged no row → chats append their own `call` row, or end with a `Decision log row:` line the next scan copies (`PROJECT_INSTRUCTIONS.md`, `SCAN.md` Write step 3).
 - Dec 22: [accuracy] "Go elsewhere if the lift goes on hold" switched too fast → a routine avalanche hold gets a time to wait until (`playbook/chase-rules.md`).
+- Dec 23: [process] The scan's steps said ten things two ways or not at all → one wording each, in `pipeline/SCAN.md` (method `m10`; what a live trip is, was Aybars's to accept).
 - Dec 22: [weight] `SCAN.md` mixed steps with dates, reasons and history → steps and a run-order list stay in `SCAN.md`; the rest is in `SCAN-NOTES.md`, not read by the scan (no step changed).
 - Dec 22: [process] A day-trip GO could rest on snow its main grade doesn't count → allowed as a "storm day" with the timing spelled out (Aybars; `playbook/chase-rules.md`).
 - Dec 22: [accuracy] Snow-only revision took the storm's water final call away → the last row with all three water numbers keeps it (`score_forecasts.py` header, "Water final call").
