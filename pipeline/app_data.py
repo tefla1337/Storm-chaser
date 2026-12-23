@@ -152,19 +152,28 @@ def brief(main):
             "fell": pick("What fell"), "regions": {k: {"am": pick(r["heading"]), "pm": region_part(pm, r["heading"])} for k, r in REGIONS.items()}}
 
 
+WORDS = {"Headline": "headline", "Overall": "overall", "Long range": "long", "Colorado": "colorado", "Utah": "utah", "Wyoming": "wyoming", "AI and regular European": "ai"}
+
+
 def overview(main, today, day):
-    """live/overview.md: {"overall", "pm" (rewritten in the afternoon), "ai", "aiDay", "aiRun"}. The overall text only on the day of the brief it restates, the notes on the
-    two European ensembles for two days (the page dates them). None where there is nothing current."""
+    """live/overview.md, by section: {"overall", "ai"} always (None where there is nothing current); "headline", "long", "colorado", "utah", "wyoming", "pm"
+    (Overall rewritten after the morning), "aiDay", "aiRun" where there is one; "odd", headings it doesn't know. Every section shows only on the day of
+    the brief it restates, but the notes on the two European ensembles for two days (the page dates them)."""
     p = main / "live" / "overview.md"
     out = {"overall": None, "ai": None}
     for h, text in sections(p.read_text(encoding="utf-8")).items() if p.exists() else ():
-        m = re.fullmatch(r"(Overall|AI and regular European) \((\d{4}-\d\d-\d\d)(?:, run (\S+)|(, afternoon))?\)", h)
+        m = re.fullmatch(rf"({'|'.join(WORDS)}) \((\d{{4}}-\d\d-\d\d)(?:, run (\S+)|(, afternoon|, evening))?\)", h)
+        try:
+            on = m and dt.date.fromisoformat(m[2])
+        except ValueError:          # Feb 30
+            m = on = None
         if h and not m:
-            raise ValueError(f"heading not understood: {h}")
-        if m and m[1] == "Overall" and m[2] == day:
-            out |= {"overall": text, "pm": bool(m[4])}
-        elif m and m[1] != "Overall" and 0 <= (today - dt.date.fromisoformat(m[2])).days <= 2:
-            out |= {"ai": text, "aiDay": m[2], "aiRun": m[3]}
+            out.setdefault("odd", []).append(h)
+        elif m and m[1] == "AI and regular European":
+            if 0 <= (today - on).days <= 2:
+                out |= {"ai": text, "aiDay": m[2], "aiRun": m[3]}
+        elif m and m[2] == day and text.strip():
+            out |= {WORDS[m[1]]: text} | ({"pm": bool(m[4])} if m[1] == "Overall" else {})
     return out
 
 
@@ -485,6 +494,8 @@ def build(main, git, now, maps, online=True):
             problems.append({"what": key, "why": f"{type(e).__name__}: {e}"[:200]})
     part("brief", lambda: brief(main), None)
     part("overview", lambda: overview(main, today, (data["brief"] or {}).get("day")), {"overall": None, "ai": None})
+    for h in data["overview"].pop("odd", ()):
+        problems.append({"what": f"the section \u201c{h[:60]}\u201d of the write-up", "why": "heading not understood"})
     part("calls", lambda: our_calls(main, today), (None, {}, []))
     part("decisions", lambda: decisions(main, today), {})
     part("experts", lambda: experts(main, now), {})

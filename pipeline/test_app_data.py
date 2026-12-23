@@ -184,6 +184,17 @@ def test_overview_drops_off_when_it_is_old():
     assert ad.overview(ROOT / "nowhere", day, "2026-12-22") == {"overall": None, "ai": None}
 
 
+def test_overview_sections_and_a_heading_it_does_not_know():
+    d = temp_main()
+    f = d / "live" / "overview.md"
+    f.write_text("intro\n\n## Headline (2026-12-23, evening)\nStormy.\n\n## Long range (2026-12-23)\nA trough.\n\n## Utah (2026-12-23, afternoon)\nEdge.\n\n"
+                 "## Colorado (2026-12-22)\nOld.\n\n## Wyoming (2026-12-23)\n\n## Outlok (2026-12-23)\nTypo.\n\n## AI and regular European (2026-12-32)\nNo such day.\n")
+    got = ad.overview(d, dt.date(2026, 12, 23), "2026-12-23")
+    assert got == {"overall": None, "ai": None, "headline": "Stormy.", "long": "A trough.", "utah": "Edge.", "odd": ["Outlok (2026-12-23)", "AI and regular European (2026-12-32)"]}
+    page = ad.build(d, NoGit(), dt.datetime(2026, 12, 23, 20, tzinfo=dt.timezone.utc), d, online=False)
+    assert "odd" not in page["overview"] and any("Outlok" in x["what"] for x in page["problems"])
+
+
 def test_old_model_runs_are_named_not_shown():
     d = pathlib.Path(tempfile.mkdtemp())
     for k in ad.REGIONS:
