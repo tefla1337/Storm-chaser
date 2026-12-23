@@ -2999,7 +2999,7 @@ Winter Park 1.06, A-Basin 1.05, Copper 0.96. So a GEFS total about a fifth above
 | None | All | 0% (-4 to 4) | 3% (-1 to 6) | 5% (3 to 8) |
 | | Utah | -11% (-16 to -7) | -7% (-9 to -4) | -2% (-4 to 0) |
 
-With no correction both families hold under half of Alta's water, so the wetter one scores better there just for being wetter. Under the shared correction the splits look the same as in item 3: 0.49, 0.69, 0.52 over 101 storms (3 to 5) and
+With no correction both families hold under half of Alta's water, so the wetter one scores better there just for being wetter. Under the shared correction GEFS alone again does worst on splits, and at days 3 to 5 ECMWF's lead over it clears 0 (it does not in item 3): 0.49, 0.69, 0.52 over 101 storms (3 to 5) and
 0.56, 0.68, 0.57 over 114 (6 to 8), ECMWF's range against the middle again across 0. The shared factor is fitted to the gauges and the charts' step is not, so the live grades still decide it.
 
 **Weak spots.** Three winters, two of them setting each correction. ECMWF changed again in May 2026, and no tested winter has that version. Jackson's gauge is on Teton Pass, about 6 miles from the Bowl. Raw 0.25 degree
@@ -3007,5 +3007,5 @@ output, not the Utah charts, whose own grades are being collected live and were 
 21,672 windows (one place, one window, one issue day) are out, all for gauge gaps.
 
 **Proposal to Aybars (one; needs his yes).** Today `pipeline/SCAN.md` ("Plume images", last lines) has a brief give two separate clusters when a chart splits, with no word on where the most likely number goes. Proposed
-addition: when ECMWF's and GEFS's totals differ by 1.5 times or more, 3 to 8 days out, still show both, and start the most likely number at the middle of the two, never at GEFS alone. In Colorado, set it on ECMWF's side of the middle, marked as a lean.
-It rests on GEFS alone missing by more than the middle did in both windows, and on item 2 for Colorado (there ECMWF's average miss on splits was 0.40 against the middle's 0.48 at days 3 to 5, 39 storms, and 0.49 against 0.55 at days 6 to 8, 42 storms; the reviewer found only the first clear of 0). The splits tested were measured after the correction, the charts' are not.
+addition: when ECMWF's and GEFS's water totals differ by 1.5 times or more and by at least 0.30", 3 to 8 days out, still show both, and start the most likely number at the middle of the two, never at GEFS alone. In Colorado, set it on ECMWF's side of the middle, marked as a lean; on a fast northwest-flow front the `playbook/model-trust.md` card for that front goes first.
+It rests on GEFS alone missing by more than the middle did in both windows, and on item 2 for Colorado (there ECMWF's average miss on splits was 0.40 against the middle's 0.48 at days 3 to 5, 39 storms, and 0.49 against 0.55 at days 6 to 8, 42 storms, a cut with no verdict; the reviewer found only the first clear of 0). The splits tested were measured after the correction, the charts' are not.
