@@ -230,6 +230,8 @@ assert hbad(hrs("2026122118") + hrs("2026122200", ["nbm"]), "2026-12-22T16:00:00
 assert hbad(["cells.json"], "2026-12-22T10:00:00Z") == ["hrrr", "nbm"] and hbad(None, "2026-12-22T10:00:00Z") == ["snow by the hour"]
 assert hbad(NOT_STARTED, "2026-12-24T23:00:00Z") == [] and hbad(NOT_STARTED, "2026-12-25T00:00:00Z") == ["snow by the hour"]
 assert hbad(NOT_STARTED, "2027-07-01T12:00:00Z") == [] and hbad(["cells.json"], "2027-11-01T10:00:00Z") == []   # off season; first hours of Nov 1
+assert hbad(hrs("2027053118"), "2027-06-01T21:00:00Z") == [] and hbad(hrs("2027053100"), "2027-06-01T05:59:00Z") == ["hrrr", "nbm"]   # off from Jun 1 MT
+assert hbad(hrs("2026122118") + ["page-failed"], "2026-12-22T10:00:00Z") == ["page"]   # runs held, but the page could not be built
 for top, sub, want in ((None, None, None), ("latest\nruns", None, NOT_STARTED), ("hours\nruns", None, None), ("hours", "a\nb", ["a", "b"])):
     cf.gh = lambda path, jq, tries=3: sub if path.endswith("flow:hours") else top
     assert cf.hours_names() == want

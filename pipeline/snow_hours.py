@@ -10,8 +10,9 @@ shortrange/, so the season archive and the Utah RRFS test (research/PLAN.md sect
 ones those jobs use: hrrr_archive_fetch.fetch_run (snowfall record only) and shortrange_save.nbm_hours, at the test's `resort`
 points (shortrange_save.SITES).
 
-SKI DAY D = 4 pm the day before to 4 pm on D, Mountain time (live/timing.csv's hours), cut at 9 am and noon. The current one
-is today's until 4 pm, then tomorrow's. The cuts are clock times turned into UTC, so the day of a clock change has 23 or 25 h.
+SKI DAY D = 4 pm the day before to 4 pm on D, Mountain time (live/timing.csv's hours), cut at 5 am (where most of these
+resorts' morning reports end, obs.json "reports"), 9 am and noon. The current one is today's until 4 pm, then tomorrow's. The cuts
+are clock times turned into UTC, so the day of a clock change has 23 or 25 h.
 WHICH RUN. A run counts once NOAA has posted the hours the page needs (the .idx file's Last-Modified). For each ski day and model:
 the run that reaches furthest into the day, the newest of those that reach equally far. Hours before that run started come from
 the newest 00/06/12/18z run that had started by then. Runs looked at: 00/06/12/18z (HRRR 48 h; NBM's hourly snow 48 h), and
@@ -19,14 +20,19 @@ the ones that start before a storm-morning decision (EARLY: 3 and 4 am MT for HR
 AMOUNTS. HRRR stores a run total, so an hour is the difference of two; NBM stores each hour. Over a missing HRRR hour the
 difference spans two hours: it counts in a window that holds both and in neither window when it straddles a cut. A window
 missing any hour is never printed as a total: it says how many hours it holds. A missing run is "missing", never 0.
+NEXT: the page says when the next run that reaches as far should be up (NEXT_MIN after its start).
+FAILURES. A listing, a read or an hour NOAA listed but did not give is named at the top of the page. If the page itself cannot be
+built, hours.md says so and hours/page-failed stays behind, which check_freshness.py alarms on. Files are replaced whole; one that
+cannot be parsed counts as not held and is read again.
 STALE: the day's run started more than STALE_H ago. The longest healthy wait is 18z to 00z: about 8.3 h with hourly checks
 (00z is posted through the next 4 pm about 80 min after it starts, read at the next hourly check). The page prints the time
 each run goes stale, so a reader can tell when the job itself has stopped.
-Only in SEASON months. Exit 1 if a download failed (the page is still written from what is held).
+Only in SEASON months. Exit 1 if a download failed (the page is still written from what is held) or the page could not be built.
 """
 import argparse
 import datetime as dt
 import json
+import os
 import pathlib
 import re
 import sys
@@ -46,12 +52,16 @@ MODELS = {"hrrr": "HRRR", "nbm": "NBM"}
 EARLY = {"hrrr": (3, 4), "nbm": (4,)}   # local start hours; why: pipeline/README.md, "Snow by the hour"
 STALE_H = 10
 SEASON = (11, 12, 1, 2, 3, 4, 5)
-CUTS = (("4 pm to 9 am", -1, 16, 9), ("9 am to noon", 0, 9, 12), ("noon to 4 pm", 0, 12, 16))
+# minutes from a run's start until NOAA had posted its hours through the current ski day's close, and through the next one's:
+# the longest of 10 runs of each start hour used, Dec 13 to 22 2026
+NEXT_MIN = {"hrrr": (88, 116), "nbm": (72, 74)}
+CUTS = ((-1, 16, 5), (0, 5, 9), (0, 9, 12), (0, 12, 16))   # (days back, from hour, to hour)
 BANNER = "# Snow by the hour at the day-trip resorts (generated)"
 RECORD = ("How they have done (descriptions, not tests; `research/backtest.md`, \"Short range against NBM, same time\" and \"Short range: "
           "HRRR at the gauges, the Collins stake and the resorts\"): at A-Basin and Copper HRRR's 24 h snow sat farther from the report than the "
           "same hour's NBM, the morning before, on days either said 3\"+; and on HRRR's bigger days its snow ran high at Steamboat, A-Basin "
-          "and Copper pooled. Winter Park and Snowmass are not in those counts. Neither section tests the hours within a day.")
+          "and Copper pooled; the same hour's NBM ran high on its bigger days too. That NBM was v4.x; today's is v5.x. "
+          "Winter Park and Snowmass are not in those counts. Neither section tests the hours within a day.")
 
 
 def utc(day, hour):
@@ -70,19 +80,23 @@ def ski_days(now):
 
 
 def windows(day):
-    """[(label, start, end)] of a ski day, naive UTC."""
-    return [(name, utc(day + dt.timedelta(back), a), utc(day, b)) for name, back, a, b in CUTS]
+    """[(start, end)] of a ski day's windows, naive UTC."""
+    return [(utc(day + dt.timedelta(back), a), utc(day, b)) for back, a, b in CUTS]
 
 
 def length(model, run):
     return 48 if model == "nbm" or run.hour % 6 == 0 else 18
 
 
+def looked_at(model, run):
+    return run.hour % 6 == 0 or local(run).hour in EARLY[model]
+
+
 def candidates(model, now):
     """Runs the page may use, newest first: from the last 00/06/12/18z run at or before the current ski day's start."""
-    r, floor, out = now.replace(minute=0, second=0, microsecond=0), windows(ski_days(now)[0])[0][1] - 6 * H, []
+    r, floor, out = now.replace(minute=0, second=0, microsecond=0), windows(ski_days(now)[0])[0][0] - 6 * H, []
     while r > floor:
-        if r.hour % 6 == 0 or local(r).hour in EARLY[model]:
+        if looked_at(model, r):
             out.append(r)
         r -= H
     return out
@@ -193,24 +207,45 @@ def name(model, run):
     return f"{model}-{run:%Y%m%d%H}.json"
 
 
+def read_json(path):
+    """A stored JSON file, or {} if it is absent or cannot be parsed (cut short)."""
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        return {}
+    except ValueError as e:
+        print(f"::warning::snow_hours: {path.name} cannot be read, taken as not held: {e}")
+        return {}
+
+
+def put(path, text):
+    """Replace a file whole: a stop part-way leaves the old one."""
+    tmp = path.with_name(path.name + ".tmp")
+    tmp.write_text(text, encoding="utf-8")
+    os.replace(tmp, path)
+
+
 def load(root):
     """{model: {run: stored file}}"""
     out = {m: {} for m in MODELS}
     for f in sorted((root / "hours").glob("*-*.json")):
         m, stamp = f.stem.split("-")
-        out[m][dt.datetime.strptime(stamp, "%Y%m%d%H")] = json.loads(f.read_text())
+        if x := read_json(f):
+            out[m][dt.datetime.strptime(stamp, "%Y%m%d%H")] = x
     return out
 
 
 def fetch(root, now, src):
-    """Read what the page needs and does not hold. Returns the number of failures."""
-    failed, d = 0, root / "hours"
+    """Read what the page needs and does not hold. Returns {model: the runs not read, or not in full}."""
+    failed, d = {}, root / "hours"
     d.mkdir(parents=True, exist_ok=True)
     for f in d.glob("*-*.json"):
         if dt.datetime.strptime(f.stem.split("-")[1], "%Y%m%d%H") < now - 48 * H:
             f.unlink()
+    for f in d.glob("*.tmp"):
+        f.unlink()
     store, cells_path = load(root), d / "cells.json"
-    cells = json.loads(cells_path.read_text()) if cells_path.exists() else {}
+    cells = read_json(cells_path)
     for model, (client, grid, read) in src.items():
         up = {}
         for run in candidates(model, now):
@@ -220,12 +255,12 @@ def fetch(root, now, src):
             except baf.NotFound:
                 pass
             except Exception as e:
-                failed += 1
+                failed.setdefault(model, set()).add(run)
                 print(f"::warning::snow_hours: listing {model} {run:%Y%m%d%H}: {type(e).__name__}: {e}")
         need = {}
         for day in ski_days(now):
             w = windows(day)
-            for run, s, e in choose(up, w[0][1], w[-1][2]):
+            for run, s, e in choose(up, w[0][0], w[-1][1]):
                 need.setdefault(run, set()).update(h for h in leads(model, run, s, e) if h in up[run])
         for run in sorted(need, reverse=True):
             have = store[model].get(run, {"snow": {}})
@@ -236,18 +271,20 @@ def fetch(root, now, src):
             try:
                 got, notes, ft = read(client, grid, run, todo, model not in cells)
             except Exception as e:   # nothing stored for these hours; the next check asks again
-                failed += 1
+                failed.setdefault(model, set()).add(run)
                 print(f"::warning::snow_hours: {model} {run:%Y%m%d%H}: {type(e).__name__}: {e}")
                 continue
             print(f"snow_hours: {model} {run:%Y%m%d%H} hours={len(got)} of {len(todo)} MB={(client.bytes - b0) / 1e6:.1f}"
                   + (f" ({notes[:300]})" if notes else ""), flush=True)
+            if set(todo) - set(got):   # hours NOAA lists but did not give
+                failed.setdefault(model, set()).add(run)
             if ft:
                 cells[model] = ft
-                cells_path.write_text(json.dumps(cells, sort_keys=True) + "\n")
+                put(cells_path, json.dumps(cells, sort_keys=True) + "\n")
             if got:
                 have["snow"].update({str(h): v for h, v in got.items()})
                 have["read"] = f"{now:%Y-%m-%dT%H:%MZ}"
-                (d / name(model, run)).write_text(json.dumps(have, sort_keys=True) + "\n")
+                put(d / name(model, run), json.dumps(have, sort_keys=True) + "\n")
                 store[model][run] = have
     return failed
 
@@ -271,56 +308,73 @@ def cell(st, a, b):
 def day_steps(model, runs, day):
     """(segments, {site: steps}) of one model for a ski day, from the stored runs."""
     w = windows(day)
-    seg = choose({r: {int(h) for h in x["snow"]} for r, x in runs.items()}, w[0][1], w[-1][2])
+    seg = choose({r: {int(h) for h in x["snow"]} for r, x in runs.items()}, w[0][0], w[-1][1])
     return seg, {s: [x for r, a, b in seg for x in steps(model, r, a, b, runs[r]["snow"], s)] for s in SITES}
 
 
 def nbm_heights(root):
     """{site: ft} of NBM's cells from the newest stored nbm.md read (fetch_nbm.py), where it read the same point."""
     files, want = sorted((root / "runs" / "nbm").glob("*.json")), {p["code"]: (p["lat"], p["lon"]) for p in points()}
-    sites = json.loads(files[-1].read_text())["sites"] if files else {}
+    sites = read_json(files[-1]).get("sites", {}) if files else {}
     return {c: x["grid_elev_ft"] for c, x in sites.items() if x.get("grid_elev_ft") and x.get("point")
             and (x["point"]["lat"], x["point"]["lon"]) == want.get(c)}
 
 
-def run_line(model, seg, runs, day, now):
+def next_run(model, run, end, k):
+    """(start, when it should be up) of the next run looked at that reaches as far as this one does. k: 0 the current ski day,
+    1 the next."""
+    r = run + H
+    while not (looked_at(model, r) and r + length(model, r) * H >= end):
+        r += H
+    return r, r + dt.timedelta(minutes=NEXT_MIN[model][k])
+
+
+def run_line(model, seg, runs, day, now, k):
     if not seg:
         return f"- {MODELS[model]}: **missing**, no run read for this day."
     run, _, end = seg[-1]
-    close, limit = windows(day)[-1][2], run + STALE_H * H
+    close, limit = windows(day)[-1][1], run + STALE_H * H
     line = (f"- {MODELS[model]}: {'**STALE** ' if now > limit else ''}{run:%H}z run (started {when(run)}), read "
             f"{when(dt.datetime.strptime(runs[run]['read'], '%Y-%m-%dT%H:%MZ'))}; stale after {when(limit)}")
     if end < close:
         line += f"; **ends {when(end)}, before the lifts close**"
     if len(seg) > 1:
         line += "; hours before it started from the " + ", ".join(dict.fromkeys(f"{r:%H}z" for r, _, _ in seg[:-1])) + " run" + "s" * (len(seg) > 2)
-    return line + "."
+    r, up = next_run(model, run, end, k)
+    return line + f". Newer run ({r:%H}z) due up by {when(up)}."
 
 
-def page(root, now, rebuilt=False):
+def page(root, now, rebuilt=False, failed=None):
     if local(now).month not in SEASON:
         return f"{BANNER}\n\nOff season: nothing is read from June to October. Written {when(now)} MT.\n"
     store = load(root)
     out = [BANNER, ""]
     if rebuilt:
         out += [f"**A rebuild of how the page could have stood at {when(now)} MT, from runs posted by then. Not a live page.**", ""]
-    out += [f"Written {when(now)} MT. The models' own snowfall in inches, a forecast only. If this was written over 2 hours ago, or a run "
-            "below is past its \"stale after\" time, dispatch the flow workflow and read it again (`playbook/method.md`, \"Live questions\").",
-            "\"missing\" and \"part\" mean hours we do not have: never read them as no snow.", "", RECORD, ""]
+    out += [f"Written {when(now)} MT. The models' own snowfall in inches, a forecast only. **If this was written over 2 hours ago, or it is "
+            "now past a \"newer run due up\" or \"stale after\" time below, dispatch the flow workflow once and read this again** "
+            "(`playbook/method.md`, \"Live questions\").",
+            "\"missing\" and \"part\" mean hours we do not have: never read them as no snow.", ""]
+    if failed:
+        out += ["**This check could not read everything it needed from NOAA: " + "; ".join(
+            f"{MODELS[m]} {', '.join(f'{r:%H}z' for r in sorted(rs))}" for m, rs in failed.items())
+            + ". What is below may rest on older runs.**", ""]
+    out += [RECORD, "", "The 5 am cut is where the Copper, A-Basin, Steamboat and Jackson morning reports end (Alta's: 4 am MST; Winter Park and Snowmass "
+            "state no hours; `pipeline/obs.json`): the first column is the one to set beside a resort's \"since the lifts closed\" number.", ""]
     for k, day in enumerate(ski_days(now)):
         w, seg, st = windows(day), {}, {}
         for m in MODELS:
             seg[m], st[m] = day_steps(m, store[m], day)
-        a, b = w[0][1], w[-1][2]
+        a, b = w[0][0], w[-1][1]
         out += [f"## {'Current' if k == 0 else 'Next'} ski day: {day:%a} {day.month}/{day.day} (from 4 pm {local(a):%a})", ""]
-        out += [run_line(m, seg[m], store[m], day, now) for m in MODELS]
-        out += ["", "| Resort | Model | Lifts' close to first chair, 4 pm to 9 am | First chair to noon | Noon to close, 4 pm | Heaviest three hours |",
-                "|---|---|---|---|---|---|"]
+        out += [run_line(m, seg[m], store[m], day, now, k) for m in MODELS]
+        out += ["", "| Resort | Model | Lifts' close to report, 4 pm to 5 am | Report to first chair, 5 to 9 am | 9 am to noon | Noon to close, 4 pm | Heaviest three hours |",
+                "|---|---|---|---|---|---|---|"]
         for s, label in SITES.items():
             for m in MODELS:
                 top, (_, held, want) = heaviest(st[m][s], a, b), window(st[m][s], a, b)
                 top = (f"{clock(top[0])} to {clock(top[1])}: {top[2]:.1f}" if top else "none reach 0.1") if held else "missing"
-                out.append(f"| {label} | {MODELS[m]} | " + " | ".join(cell(st[m][s], x, y) for _, x, y in w) + " | "
+                out.append(f"| {label} | {MODELS[m]} | " + " | ".join(cell(st[m][s], x, y) for x, y in w) + " | "
                            + top + (f" (of the {held} h held)" if 0 < held < want else "") + " |")
         out += ["", "Each hour, HRRR / NBM (the hour starting at the time shown; 0.0 = under 0.05; – = missing):", "",
                 "| MT | " + " | ".join(SITES[s] for s in HOURLY) + " |", "|---" * (len(HOURLY) + 1) + "|"]
@@ -331,8 +385,7 @@ def page(root, now, rebuilt=False):
                 " / ".join(f"{by[m][s][t]:.1f}" if t in by[m][s] else "–" for m in MODELS) for s in HOURLY) + " |")
             t += H
         out.append("")
-    cells_path = root / "hours" / "cells.json"
-    cells = (json.loads(cells_path.read_text()) if cells_path.exists() else {}).get("hrrr", {})
+    cells = read_json(root / "hours" / "cells.json").get("hrrr", {})
     nbm, reports = nbm_heights(root), json.loads((HERE / "obs.json").read_text())["reports"]
     ft = lambda x: f"{x:,} ft" if x else "height unknown"   # noqa: E731
     out += ["## Points", "Each model is read at its cell nearest the resort's point (`research/hrrr_points.json`), not at the stake.", "",
@@ -351,9 +404,19 @@ def main(argv=None, now=None, src=None):
     if a.now:
         now = dt.datetime.strptime(a.now, "%Y-%m-%dT%H:%MZ")
     now = now or dt.datetime.now(UTC).replace(tzinfo=None, second=0, microsecond=0)
-    failed = fetch(a.root, now, src or sources()) if local(now).month in SEASON else 0
-    (a.root / "latest").mkdir(parents=True, exist_ok=True)
-    (a.root / "latest" / "hours.md").write_text(page(a.root, now, bool(a.now)), encoding="utf-8")
+    failed = fetch(a.root, now, src or sources()) if local(now).month in SEASON else {}
+    latest, flag = a.root / "latest" / "hours.md", a.root / "hours" / "page-failed"
+    for f in (latest, flag):
+        f.parent.mkdir(parents=True, exist_ok=True)
+    flag.write_text("snow_hours.py did not finish hours.md\n")   # taken away once the page is written
+    try:
+        put(latest, page(a.root, now, bool(a.now), failed))
+        flag.unlink()
+    except Exception as e:
+        print(f"::warning::snow_hours: the page could not be written: {type(e).__name__}: {e}")
+        put(latest, f"{BANNER}\n\n**MISSING: the check at {when(now)} MT could not build this page. Use the RRFS plume, `latest/nbm.md` and "
+            "`latest/nws.md` instead.**\n")
+        return 1
     return 1 if failed else 0
 
 

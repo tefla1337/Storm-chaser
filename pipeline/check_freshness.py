@@ -40,7 +40,8 @@ GitHub's failed-run email):
    the 14th day past that date.
 7. Snow by the hour (Dec 22 2026): the newest HRRR run and the newest NBM run held in hours/ on flow (snow_hours.py) must each
    have started at most HOURS_LIMIT_H ago, in that page's months. The flow job publishes even when that step fails, so check
-   2 cannot see it. A folder that does not exist yet is "not started" until HOURS_STARTS.
+   2 cannot see it. Also fails on hours/page-failed, which that script leaves when it could not build the page. A folder that
+   does not exist yet is "not started" until HOURS_STARTS.
 
 Usage: python3 pipeline/check_freshness.py            (reads GitHub through `gh api`)
 """
@@ -281,7 +282,7 @@ def shortrange_wanted(now):
 def check_hours(names, now, limit=HOURS_LIMIT_H):
     """names: file names in hours/ on flow, NOT_STARTED if the folder does not exist, None if unreadable. Returns (lines,
     failing models)."""
-    if (now - timedelta(hours=limit)).astimezone(ZoneInfo("America/Denver")).month not in snow_hours.SEASON:
+    if any(t.astimezone(ZoneInfo("America/Denver")).month not in snow_hours.SEASON for t in (now, now - timedelta(hours=limit))):
         return ["ok    snow by the hour: off season"], []
     if names == NOT_STARTED and now < HOURS_STARTS:
         return [f"ok    snow by the hour: not started (no hours/ folder yet; checked from {HOURS_STARTS:%Y-%m-%d})"], []
@@ -296,6 +297,9 @@ def check_hours(names, now, limit=HOURS_LIMIT_H):
                      + (f"newest run {max(runs)}, started {age:.1f} h ago (limit {limit} h)" if runs else "no run held"))
         if not ok:
             bad.append(model)
+    if "page-failed" in names:
+        lines.append("STOP  snow by the hour: the last check could not build latest/hours.md")
+        bad.append("page")
     return lines, bad
 
 

@@ -32,13 +32,13 @@ def check(cond, what):
 
 # ------------------------------------------------------------------ the hour windows
 def span(day):
-    return [(f"{a:%dT%H}", f"{b:%dT%H}") for _, a, b in sh.windows(day)]
+    return [(f"{a:%dT%H}", f"{b:%dT%H}") for a, b in sh.windows(day)]
 
 
-check(span(D(2026, 12, 22)) == [("21T23", "22T16"), ("22T16", "22T19"), ("22T19", "22T23")], "standard time: cut at 23Z, 16Z, 19Z, 23Z")
-check(span(D(2027, 4, 6)) == [("05T22", "06T15"), ("06T15", "06T18"), ("06T18", "06T22")], "daylight time: an hour earlier in UTC")
-check(span(D(2027, 3, 14)) == [("13T23", "14T15"), ("14T15", "14T18"), ("14T18", "14T22")], "the night the clocks go forward is an hour short")
-check(span(D(2026, 11, 1))[0] == ("31T22", "01T16"), "the night they go back is an hour long")
+check(span(D(2026, 12, 22)) == [("21T23", "22T12"), ("22T12", "22T16"), ("22T16", "22T19"), ("22T19", "22T23")], "standard time: cut at 23Z, 12Z, 16Z, 19Z, 23Z")
+check(span(D(2027, 4, 6)) == [("05T22", "06T11"), ("06T11", "06T15"), ("06T15", "06T18"), ("06T18", "06T22")], "daylight time: an hour earlier in UTC")
+check(span(D(2027, 3, 14)) == [("13T23", "14T11"), ("14T11", "14T15"), ("14T15", "14T18"), ("14T18", "14T22")], "the night the clocks go forward is an hour short")
+check(span(D(2026, 11, 1))[0] == ("31T22", "01T12"), "the night they go back is an hour long")
 check(sh.ski_days(T("2026-12-22T22:59Z"))[0] == D(2026, 12, 22), "3:59 pm MST is still today's ski day")
 check(sh.ski_days(T("2026-12-22T23Z")) == [D(2026, 12, 23), D(2026, 12, 24)], "from 4 pm MST the current ski day is tomorrow")
 check(sh.ski_days(T("2027-04-06T22Z"))[0] == D(2027, 4, 7), "in daylight time that is 22Z")
@@ -138,8 +138,8 @@ with tempfile.TemporaryDirectory() as tmp:
     code, text = build(root, "2026-12-22T12:30Z", n)
     check(code == 0 and "HRRR: 11z run (started Tue 12/22 4:00 am), read Tue 12/22 5:30 am; stale after Tue 12/22 2:00 pm" in text
           and "**STALE**" not in text, "5:30 am: the 4 am HRRR, with its start, read and stale-after times")
-    check(row(text, "Copper", "HRRR").startswith("| Copper | HRRR | 1.7 | 0.3 | 0.4 |") and row(text, "Copper", "NBM").startswith("| Copper | NBM | 1.7 | 0.3 | 0.4 |"),
-          "17, 3 and 4 hours add up in both models, across four runs")
+    check(row(text, "Copper", "HRRR").startswith("| Copper | HRRR | 1.3 | 0.4 | 0.3 | 0.4 |") and row(text, "Copper", "NBM").startswith("| Copper | NBM | 1.3 | 0.4 | 0.3 | 0.4 |"),
+          "13, 4, 3 and 4 hours add up in both models, across four runs")
     check(not (root / "runs").exists() and not (root / "shortrange").exists() and sorted(p.name for p in root.iterdir()) == ["hours", "latest"],
           "it writes only latest/ and hours/: nothing the archive or the Utah RRFS test reads")
     check(any(ln == "| Copper | 11,250 ft | 9,000 ft | height unknown |" for ln in text.splitlines()), "stake height beside the cell's; an unread height is said so")
@@ -161,24 +161,88 @@ with tempfile.TemporaryDirectory() as tmp:
 
 with tempfile.TemporaryDirectory() as tmp:
     code, text = build(pathlib.Path(tmp), "2026-12-22T12:30Z", NOAA(down=("hrrr",)))
-    check(code == 1 and "HRRR: **missing**" in text and row(text, "Copper", "HRRR") == "| Copper | HRRR | missing | missing | missing | missing |"
-          and "| Tue 9 am | – / 0.1 |" in text and row(text, "Copper", "NBM").startswith("| Copper | NBM | 1.7"), "HRRR down: missing everywhere, never 0, and NBM still shown")
+    check(code == 1 and "HRRR: **missing**" in text and row(text, "Copper", "HRRR") == "| Copper | HRRR | missing | missing | missing | missing | missing |"
+          and "| Tue 9 am | – / 0.1 |" in text and row(text, "Copper", "NBM").startswith("| Copper | NBM | 1.3"), "HRRR down: missing everywhere, never 0, and NBM still shown")
 with tempfile.TemporaryDirectory() as tmp:
     root = pathlib.Path(tmp)
     text = build(root, "2026-12-22T12:30Z", NOAA(skip=[("nbm", 8)]))[1]      # f08 of the 11z run = 11 am to noon
-    check(row(text, "Copper", "NBM").startswith("| Copper | NBM | 1.7 | part: 0.2 in 2 of 3 h | 0.4 |") and "(of the 23 h held)" in row(text, "Copper", "NBM"),
+    check(row(text, "Copper", "NBM").startswith("| Copper | NBM | 1.3 | 0.4 | part: 0.2 in 2 of 3 h | 0.4 |") and "(of the 23 h held)" in row(text, "Copper", "NBM"),
           "one hour NOAA never gave: that window says part, the others stand")
 with tempfile.TemporaryDirectory() as tmp:
     text = build(pathlib.Path(tmp), "2026-12-23T00:17Z", NOAA())[1]
     check("## Current ski day: Wed 12/23" in text and "**ends Thu 12/24 11:00 am, before the lifts close**" in text
-          and row(text, "Copper", "HRRR", 1).startswith("| Copper | HRRR | 1.7 | part: 0.2 in 2 of 3 h | missing |"), "5:17 pm: the day after tomorrow stops where the run does")
+          and row(text, "Copper", "HRRR", 1).startswith("| Copper | HRRR | 1.3 | 0.4 | part: 0.2 in 2 of 3 h | missing |"), "5:17 pm: the day after tomorrow stops where the run does")
 with tempfile.TemporaryDirectory() as tmp:
     text = build(pathlib.Path(tmp), "2027-03-14T12:30Z", NOAA())[1]
-    check(row(text, "Copper", "HRRR").startswith("| Copper | HRRR | 1.6 | 0.3 | 0.4 |") and "| Sun 2 am |" not in text.split("## Next")[0], "clocks forward: 16 hours before first chair and no 2 am row")
+    check(row(text, "Copper", "HRRR").startswith("| Copper | HRRR | 1.2 | 0.4 | 0.3 | 0.4 |") and "| Sun 2 am |" not in text.split("## Next")[0], "clocks forward: 12 hours to the report, 16 before first chair and no 2 am row")
 with tempfile.TemporaryDirectory() as tmp:
     n = NOAA()
     code, text = build(pathlib.Path(tmp), "2026-07-10T12:00Z", n)
     check(code == 0 and n.asked == [] and "Off season" in text, "July: no request")
+
+# ------------------------------------------------------------------ what the page says when something is newer, unread or broken
+with tempfile.TemporaryDirectory() as tmp:
+    text = build(pathlib.Path(tmp), "2026-12-22T12:17Z", NOAA())[1].split("## Next")
+    check("HRRR: 10z run" in text[0] and "Newer run (11z) due up by Tue 12/22 5:28 am." in text[0], "5:17 am: the 3 am HRRR, and the 4 am one due up by 5:28")
+    check("HRRR: 06z run" in text[1] and "Newer run (12z) due up by Tue 12/22 6:56 am." in text[1], "tomorrow's needs a run that reaches it: the 5 am one, through more hours")
+check(sh.next_run("hrrr", T("2026-12-22T11Z"), T("2026-12-22T23Z"), 0)[0] == T("2026-12-22T12Z")
+      and sh.next_run("hrrr", T("2027-04-06T06Z"), T("2027-04-06T22Z"), 0)[0] == T("2027-04-06T09Z"), "the next run in standard and in daylight time")
+with tempfile.TemporaryDirectory() as tmp:
+    root = pathlib.Path(tmp)
+    fine = build(root, "2026-12-22T12:30Z", NOAA())[1]
+    code, text = build(root, "2026-12-22T14:10Z", NOAA(down=("hrrr",)))
+    line = next((ln for ln in text.splitlines() if "could not read everything" in ln), "")
+    check("could not read" not in fine and "from NOAA: HRRR" in line and "NBM" not in line and "12z" in line, "a NOAA listing that fails is named at the top, for its model only")
+with tempfile.TemporaryDirectory() as tmp:
+    code, text = build(pathlib.Path(tmp), "2026-12-22T12:30Z", NOAA(skip=[("nbm", 8)]))
+    check(code == 1 and "from NOAA: NBM 11z. What" in text, "so is a run NOAA lists but does not give in full")
+with tempfile.TemporaryDirectory() as tmp:
+    class Broken(NOAA):
+        def read(self, m, run, todo, cells):
+            if m == "nbm":
+                raise RuntimeError("cut off")
+            return super().read(m, run, todo, cells)
+    check("from NOAA: NBM 18z, 00z, 06z, 11z. What" in build(pathlib.Path(tmp), "2026-12-22T12:30Z", Broken())[1], "and one whose download fails")
+
+with tempfile.TemporaryDirectory() as tmp:
+    root = pathlib.Path(tmp)
+    whole = build(root, "2026-12-22T12:30Z", NOAA())[1]
+    for f in ("hrrr-2026122211.json", "cells.json"):
+        p = root / "hours" / f
+        p.write_text(p.read_text()[:40])
+    (root / "runs" / "nbm").mkdir(parents=True)
+    (root / "runs" / "nbm" / "2026122206.json").write_text('{"sites": {')
+    n = NOAA()
+    check(build(root, "2026-12-22T12:30Z", n) == (0, whole) and [a[:2] for a in n.asked] == [("hrrr", "2211")], "files cut short are read again, not a crash; the rest stand")
+    # a stop while a file is being written leaves the old one whole
+    real, keep = sh.os.replace, (root / "latest" / "hours.md").read_text()
+
+    def stop(*_):
+        raise KeyboardInterrupt
+    sh.os.replace = stop
+    try:
+        build(root, "2026-12-22T14:10Z", NOAA())
+        check(False, "the stop reaches the caller")
+    except KeyboardInterrupt:
+        pass
+    sh.os.replace = real
+    check(all(json.loads(p.read_text()) for p in (root / "hours").glob("*.json")) and (root / "latest" / "hours.md").read_text() == keep
+          and list((root / "hours").glob("*.tmp")), "stopped part-way: the old files are whole")
+    (root / "hours" / "nbm-2026122118.json.tmp").write_text("{")   # one nothing will write again
+    build(root, "2026-12-22T14:10Z", NOAA())
+    check(not list(root.rglob("*.tmp")), "and the next check clears what was left")
+
+with tempfile.TemporaryDirectory() as tmp:
+    root, flag = pathlib.Path(tmp), pathlib.Path(tmp) / "hours" / "page-failed"
+    build(root, "2026-12-22T12:30Z", NOAA())
+    check(not flag.exists(), "a page written leaves no failure mark")
+    real, sh.heaviest = sh.heaviest, None
+    code, text = build(root, "2026-12-22T14:10Z", NOAA())
+    sh.heaviest = real
+    check(code == 1 and "**MISSING: the check at Tue 12/22 7:10 am MT could not build this page" in text and "| Copper |" not in text and flag.exists(),
+          "a page that cannot be built says so in place of the old one, and leaves the mark the alarm reads")
+    build(root, "2026-12-22T14:11Z", NOAA())
+    check(not flag.exists(), "the next good page clears it")
 
 # ------------------------------------------------------------------ the shared readers
 check({p["code"]: (p["lat"], p["lon"]) for p in sh.points()}
@@ -189,5 +253,6 @@ check(set(haf.select_records(recs, T("2026-12-22T06Z"), 6)[0]) == {"apcp", "asno
       and set(haf.select_records(recs, T("2026-12-22T06Z"), 6, ("asnow",))[0]) == {"asnow"}
       and haf.select_records([], T("2026-12-22T06Z"), 6, ("asnow",))[1].keys() == {"asnow"}, "the HRRR reader takes both records by default, snowfall alone when asked")
 page = sh.page(pathlib.Path("/nonexistent"), T("2026-12-22T12:30Z"))
+check("the same hour's NBM ran high on its bigger days too" in page and "That NBM was v4.x; today's is v5.x." in page, "the record line covers both models and names the NBM versions")
 check(not any(w in page.lower() for w in ("verdict", " go ", "watch", "skip", "score")), "the page prints no score or verdict")
 print("snow_hours: all tests passed")
