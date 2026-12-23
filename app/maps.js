@@ -198,16 +198,16 @@ const saved = (u, name) => (globalThis.caches && name ? caches.match(u, { cacheN
 const ours = (u, r) => r.ok && !r.redirected && (u === "./" || !/html/.test(r.headers.get("content-type")));
 async function file(u) {
   const picture = u.endsWith(".webp"),
-    r = (!SET && (await saved(u, picture ? FRAMES : file.set))) || (await fetch(inSet(u), { cache: picture ? "default" : "no-cache" }));
+    r =
+      (!SET && ((await saved(u, file.set)) || (picture && (await saved(u, FRAMES))))) ||
+      (await fetch(inSet(u), { cache: picture ? "default" : "no-cache" }));
   if (!r.ok) throw Error(u + " " + r.status);
   if (picture && !SET && navigator.serviceWorker) keepPicture(u, r.clone()).catch(() => {});
   return r;
 }
 async function keepPicture(u, r) {
   const c = await caches.open(FRAMES);
-  if (await c.match(u)) return;
-  r ||= await fetch(u);
-  if (!ours(u, r)) return;
+  if ((await c.match(u)) || !ours(u, r)) return;
   await c.put(u, r);
   for (const old of (await c.keys()).slice(0, -100)) await c.delete(old);
 }
