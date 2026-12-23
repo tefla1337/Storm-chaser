@@ -233,7 +233,7 @@ def decisions(main, today):
     held = {}
     for r in rows(main / "live" / "decisions.csv"):
         key = next((k for k, v in REGIONS.items() if v["log"] == r["region"]), None)
-        if r["kind"] == "call" and key and r["ski_from"]:
+        if r["kind"] == "call" and key and r["ski_from"] and not sf.is_trial(r):
             a, b = (dt.date.fromisoformat(r[c] or r["ski_from"]) for c in ("ski_from", "ski_to"))
             for n in range((b - a).days + 1):
                 held.setdefault(key, {})[a + dt.timedelta(days=n)] = r
@@ -496,6 +496,10 @@ def build(main, git, now, maps, online=True):
     part("overview", lambda: overview(main, today, (data["brief"] or {}).get("day")), {"overall": None, "ai": None})
     for h in data["overview"].pop("odd", ()):
         problems.append({"what": f"the section \u201c{h[:60]}\u201d of the write-up", "why": "heading not understood"})
+    # The first evening edition's day and the newest one written, for the page's own "no update" note (app.js oldWords); None while off
+    marker = main / "live" / "overview.md"
+    data["evening"] = sf.EVENING_START and {"start": sf.EVENING_START.isoformat(),
+                                            "words": sf.evening_written(marker.read_text(encoding="utf-8")) if marker.exists() else None}
     part("calls", lambda: our_calls(main, today), (None, {}, []))
     part("decisions", lambda: decisions(main, today), {})
     part("experts", lambda: experts(main, now), {})
