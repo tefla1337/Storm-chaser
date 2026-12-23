@@ -81,3 +81,8 @@ def main(folder, cache):
 
 if __name__ == "__main__":
     main(*map(pathlib.Path, sys.argv[1:3]))
+
+
+# RESULT (run once, Dec 23 2026; rule 6598f19, code 915b7fa). 578 December hours at seven stations. A: HRRR right in 507, the Weather Service in 432, over 5 points down at five stations: FAILS.
+# B: where the two agreed HRRR was right in 424 of 474 (89%), where they parted in 83 of 104 (80%): FAILS, so a disagreement is not a warning either. At Alta they parted in 28 hours and HRRR was right in
+#   all 28. The Weather Service draws wind near the ground (10 m), which bends into the canyons; HRRR's is 80 m up. One half-December, one issue an evening.

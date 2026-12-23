@@ -14,6 +14,7 @@ without new evidence, and name the line you're challenging when you do.
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
 ## 2026-12-23
+- The tested wind goes into the live app's wind slope maps "for upcoming storms on an experimental basis while we continue testing and iterating". → `IMPROVE.md` "HRRR's mountain wind is better read on the highest ground nearby"
 - Where wind data is thin the storm maps use reasonable heuristics instead of going blank, aiming for the best starting point ("applying reasonable heuristics here since perfect all encompassing data doesn't exist, tho we're attempting to build the best and most precise starting point possible"). How that looks on the maps is Claude's proposal, told to him the same day. → `IMPROVE.md` "The storm maps can know the wind's side"
 - Wind measured on top of the mountains is saved and set aside for the storm maps, along with any other data that would make them better ("make it happen and ensure that data is earmarked for this purpose. Any other data we would need as well"): station wind on and near their tops, the resorts' live wind sensors and lift status. Saved only; nothing is scored or shown. → branch `summit-wind`, `pipeline/summit_wind.py`
 - On the wind and sun maps, run ratings are separate buttons that combine, blue/black shows only where a resort uses it, and blues are listed at every mountain with which are groomed ("it could be helpful for someone like sarah who still skis a lot of blues"). → branch `storm-maps`
