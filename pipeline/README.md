@@ -123,7 +123,8 @@ turns on for the grading: that script's header, "Standing forecast"). Then the f
 and the web app says which update is missing and how old its words are, worked out in the browser. The 04:40 UTC dispatch sees a missed 5:15 pm. A missed 10 am needs a run after
 1 pm MT: the workflow's own 20:10 UTC cron, which GitHub may skip, so give cron-job.org's freshness job that time too. A missed update is not filled in: the older
 forecast stands. Claude's desktop app starts one catch-up run when it opens or the PC wakes
-([docs, "Missed runs"](https://code.claude.com/docs/en/desktop-scheduled-tasks#missed-runs)); a late run is safe, since each row carries its own time.
+([docs, "Missed runs"](https://code.claude.com/docs/en/desktop-scheduled-tasks#missed-runs)); a late run is safe: each row carries its own
+time, and a late one never replaces an on-time number. The scorecard lists every update missed or late.
 
 **Data-branch guard (Dec 14):** `flow`, `obs`, `plumes` and `climo` are each one force-pushed commit, rebuilt from
 a checkout of the branch. `checkout_branch.sh` does that checkout: it starts an empty branch only when the remote

@@ -141,7 +141,7 @@ revised after review, all before any real row was scored under it. It replaces t
     - Moved or resized: only a row that starts on the same morning replaces a number. A storm that moves needs a row for each morning it leaves (0" is
       a forecast), or the old number is graded and a new row that shares a morning with it is not. A storm that grows after its first
       cutoff needs its own row for the added mornings, or they get no grade: a total can't be split.
-    - Nothing drops silently: scores/standing_rows.csv has every row from the start on, graded or with the reason it isn't, and the scorecard lists
+    - Nothing drops silently: scores/standing_rows.csv has every row of ours from the start on, graded or with the reason it isn't, and the scorecard lists
       each report morning we gave a number for that got no grade.
     - It is the newest number, not the best row: one with half a range replaces the row before it, and is then listed, not counted.
     - A snow row's mornings are snow_from..snow_to. Water: the same rule and cutoff, on rows with all three water numbers. Single-morning rows
@@ -922,7 +922,10 @@ GRADED = "7 pm"
 SERIES = {GRADED: (1, dt.time(19)), "11:30 am": (1, dt.time(11, 30)),                          # days before a row's first morning, MT clock
           "lead 2-3": (3, dt.time(19)), "lead 4-7": (5, dt.time(19))}                            # two more, named as their lead slices
 STANDING_PAIRS = 20                      # no error is printed under it
+STANDING_LIST = 20                       # lines of one kind on the scorecard; the file has them all
 NBM_MAX_AGE_H = 12                       # an NBM fetched longer before the cutoff is no baseline: the lane was down
+UPDATE_HOURS = {"am": (dt.time(7), dt.time(17)), "pm": (dt.time(17), dt.time.max)}   # MT; before 7 am is the 5 am check
+UPDATE_BY = {"am": dt.time(11, 30), "pm": dt.time(19)}                                     # later than this is late
 UPDATE_DUE = {"am": 13, "pm": 20}        # MT hour by which that day's update must be in (missed-run alert; app.js oldWords)
 DLOG_START = dt.date(2026, 12, 21)       # the day PR 97 merged; rows issued earlier are not counted
 DLOG_CALLS = ("GO", "WATCH", "SKIP")
@@ -1019,26 +1022,64 @@ def has_water(r):
     return not not_numbers(r, ("water_ml", "water_lo", "water_hi"))
 
 
+def ranged(r):
+    lo, hi = num(r.get("snow_lo")), num(r.get("snow_hi"))
+    return snow_window(r)[2] == "explicit" and lo is not None and hi is not None and lo <= hi
+
+
 def share_morning(x, y):
     return x[0] <= y[1] and y[0] <= x[1]
 
 
-def standing(rows, series=GRADED, usable=has_snow, source="system"):
-    """{row index: its cutoff} of the rows graded in one series: logged by their own cutoff, still standing at it, and no morning shared with a
-    row graded before. Nothing logged after a cutoff can change its pick."""
-    sites, out = {}, {}
+def saved_updates(main_dir):
+    """[(when saved, UTC, from the name the code gave it; its content)] of live/updates/ (save_update.py), oldest first."""
+    out = []
+    for p in sorted((main_dir / "live" / "updates").glob("????-??-??-????.json")):
+        try:
+            out.append((dt.datetime.strptime(p.stem, "%Y-%m-%d-%H%M").replace(tzinfo=MT).astimezone(dt.timezone.utc), json.loads(p.read_text(encoding="utf-8"))))
+        except ValueError:
+            continue
+    return out
+
+
+def update_ran(day, run, rows, saved):
+    """The MT clock time the day's first ("am") or second ("pm") update ran, or None (header, "Did the second update help?")."""
+    lo, hi = UPDATE_HOURS[run]
+    times = [logged_time(r) for r in rows if run_of(r) == run and r["issued"] == day.isoformat() and logged_time(r)]
+    times += [t.time() for t, u in ((t.astimezone(MT), u) for t, u in saved) if t.date() == day and u.get("written") == day.isoformat()]
+    return min((t for t in times if lo <= t < hi), default=None)
+
+
+def on_time(ran, run):
+    return ran is not None and ran <= UPDATE_BY[run]
+
+
+def standing(rows, series=GRADED, usable=has_snow, source="system", why=None):
+    """{row index: its cutoff} of the rows graded in one series: morning by morning, the newest row that starts on it and was logged by its cutoff,
+    unless a graded row covers it. why, a dict, gains the reason of every other row of that source: {row index: text}."""
+    sites, out, why = {}, {}, {} if why is None else why
     for i, r in enumerate(rows):
         if source_of(r) == source and not unreadable(r) and usable(r):
-            sites.setdefault(r["site"], []).append((snow_window(r)[:2], (logged_at(r), i)))
-    for xs in sites.values():
-        done = []
-        for w, at in sorted(xs, key=lambda x: (x[0][0], x[1])):
-            cut = cutoff(w[0], series)
-            if at[0] > cut or any(at < u and u[0] <= cut and share_morning(w, v) for v, u in xs) or any(share_morning(w, v) for v in done):
-                continue
-            done.append(w)
-            out[at[1]] = cut
+            first, last = snow_window(r)[:2]
+            sites.setdefault(r["site"], {}).setdefault(first, []).append((logged_at(r), i, last))
+    for by_first in sites.values():
+        end = by = None   # the last morning graded so far, and the row that covers it
+        for first, xs in sorted(by_first.items()):
+            cut = cutoff(first, series)
+            why |= {i: "logged after the cutoff" for t, i, _ in xs if t > cut}
+            xs = sorted(x for x in xs if x[0] <= cut)
+            if end and first <= end:
+                why |= {i: f"shares a morning with a graded row, {span(rows[by])}" for _, i, _ in xs}
+            elif xs:
+                why |= {i: "replaced by a newer row" for _, i, _ in xs[:-1]}
+                _, by, end = xs[-1]
+                out[by] = cut
     return {i: cut for i, cut in out.items() if in_updates(cut.astimezone(MT).date().isoformat())}
+
+
+def span(r):
+    first, last, _ = snow_window(r)
+    return f"{first}..{last}: {r['snow_ml']} ({r['snow_lo']}-{r['snow_hi']})"
 
 
 def cutoff_snapshot(flow_dir, cut, now):
@@ -1957,13 +1998,13 @@ def moved_off_nbm(x):
     return diff >= MOVED_IN and diff >= round(MOVED_SHARE * x["nbm_snow"], 6)
 
 
-def moved_lines(sysrows):
+def moved_lines(sysrows, rows_in='the rows behind "Us vs NBM snow" on "every row" above (our counted rows, a call\'s first same-day row, with '
+                "an NBM snow number)"):
     """Did moving off the NBM's snow land closer? Counted system rows in, counts out (header, "Moved away from NBM")."""
     paired = [x for x in sysrows if x["nbm_err"] is not None]
     new, old = [x for x in paired if not x["nbm_old_point"]], [x for x in paired if x["nbm_old_point"]]
     out = ["", "### Moved away from NBM (snow; definition: `pipeline/score_forecasts.py` header, \"Moved away from NBM\")",
-           "Rows in: the rows behind \"Us vs NBM snow\" on \"every row\" above (our counted rows, a call's first same-day row, with "
-           f"an NBM snow number). Moved = our most likely differs from the NBM's by {MOVED_IN:g}\" or more and by {MOVED_SHARE:.0%} or more "
+           f"Rows in: {rows_in}. Moved = our most likely differs from the NBM's by {MOVED_IN:g}\" or more and by {MOVED_SHARE:.0%} or more "
            f"of the NBM's value (NBM 0: by {MOVED_IN:g}\" or more); the difference is not rounded. Up = ours is higher. Closer, farther, "
            "tied: moved rows only, our miss against the NBM's, each to 0.1\". The lead lines are a description."]
     if not paired:
@@ -1997,16 +2038,24 @@ def snow_tables(scored, waiting, unscorable, windows, rows, now, views):
     for new in (True, False):
         mine = lambda r: in_updates(r["issued"]) == new   # noqa: E731, B023
         L = snow_section((views[GRADED] if new else []) + [x for x in scored if mine(x) and not (new and source_of(x) == "system")],
-                         [w for w in waiting if mine(w[0])], [u for u in unscorable if mine(u[0])], windows, rows, views if new else None)
+                         [w for w in waiting if mine(w[0])], [u for u in unscorable if mine(u[0])], windows, rows, views if new else None, True)
         if not new:   # rules_check.py reads the first table headed "Slice | Rows": the standing forecasts', or none yet
             L = [x.replace("| Slice | Rows | Independent storms", "| Slice, before the two updates | Rows | Independent storms", 1) for x in L]
         out += [L[0] + (f": standing at {GRADED} the evening before, from {STANDING_START}" if new else f": every row issued before {STANDING_START}")]
         out += (["", "One forecast a storm and site: the one standing at 7:00 pm MT the evening before its first report morning, beside the newest NBM fetched by "
                  "then. Rule: `pipeline/score_forecasts.py` header, \"Standing forecast\".", ""] if new else []) + L[1:]
-    return out
+    first = {}   # {issue day: when its first update logged}, the one the issue record was made for
+    for r in rows:
+        if in_updates(r["issued"]) and run_of(r) in UPDATE_BY:
+            first[r["issued"]] = min(logged_at(r), first.get(r["issued"], logged_at(r)))
+    moved = moved_lines([x for x in scored if x["counted"] and source_of(x) == "system"
+                         and (not in_updates(x["issued"]) or run_of(x) in UPDATE_BY and logged_at(x) == first[x["issued"]])],
+                        f"our counted rows by issue date, not the graded ones above, and from {STANDING_START} only the day's first update, against "
+                        "the NBM in that day's issue record, not the 7 pm one")
+    return out[:-1] + moved + [""]
 
 
-def snow_section(scored, waiting, unscorable, windows=(), rows=(), views=None):
+def snow_section(scored, waiting, unscorable, windows=(), rows=(), views=None, updates=False):
     out = ["## Snow at the resort (primary score)",
            "Observed = the reported 24 h at the stake each site is scored on (`pipeline/obs.json` \"reports\"), "
            "summed over the report mornings each call named. Range = our low-high, ~P10-P90, so ~80% should hit. "
@@ -2081,7 +2130,8 @@ def snow_section(scored, waiting, unscorable, windows=(), rows=(), views=None):
         out += revision_lines(scored, {i: f for i, f in same_day_revisions(rows).items() if not in_updates(rows[i]["issued"])}, rows)
     ours = [x for x in scored if not is_compare(x)]   # the tables below are our rows (system and blind) only
     out += old_point_lines([x for x in scored if x["nbm_err"] is not None])
-    out += moved_lines(sysrows)
+    if not updates:
+        out += moved_lines(sysrows)
     compare = ([x for x in scored if is_compare(x)], [w for w in waiting if is_compare(w[0])],
                [u for u in unscorable if is_compare(u[0])])
     waiting = [w for w in waiting if not is_compare(w[0])]
@@ -2279,37 +2329,116 @@ def day_section(rows, main_dir, obs_dir, flow_dir, now, frozen):
     return L + [""]
 
 
-def pair_line(name, xs, graded):
-    """One series against the graded one, storm by storm, on the same report mornings (header, "Did the second update help?")."""
-    mine = {(x["site"], x["snow_from"], x["snow_to"]): x for x in xs if x["counted"]}
-    pairs = [(mine[k], g) for g in graded for k in [(g["site"], g["snow_from"], g["snow_to"])] if k in mine]
+PAIR_GROUPS = ("first update late or missing", "second update late or missing", "no fair pair")
+
+
+def second_update(views, rows, saved):
+    """(pairs of (the first update's scored row, the graded one), {PAIR_GROUPS: storms}) (header, "Did the second update help?")."""
+    noon = {(x["site"], x["snow_from"]): x for x in views["11:30 am"] if x["counted"]}
+    ours = [(r["site"], logged_at(r), snow_window(r)[:2]) for r in rows if source_of(r) == "system" and not unreadable(r) and has_snow(r)]
+    pairs, out = [], dict.fromkeys(PAIR_GROUPS, 0)
+    for g in views[GRADED]:
+        if not g["counted"]:
+            continue
+        day, x = g["snow_from"] - dt.timedelta(1), noon.get((g["site"], g["snow_from"]))
+        late = [n for u, n in zip(UPDATE_BY, PAIR_GROUPS) if not on_time(update_ran(day, u, rows, saved), u)]
+        fair = (x and x["issued"] == day.isoformat() and run_of(x) == "am" and (g["_i"] == x["_i"] or run_of(g) == "pm")
+                and not any(site == g["site"] and logged_at(x) < t <= g["cutoff"] and w != (x["snow_from"], x["snow_to"])
+                            and share_morning(w, (x["snow_from"], x["snow_to"])) for site, t, w in ours))
+        if late or not fair:
+            out[late[0] if late else PAIR_GROUPS[2]] += 1
+        else:
+            pairs.append((x, g))
+    return pairs, out
+
+
+def pair_line(pairs, apart):
     moved = [(x, g) for x, g in pairs if num(x["snow_ml"]) != num(g["snow_ml"])]
     cells = ["—"] * 5
     if len(pairs) >= STANDING_PAIRS:
         e = [(abs(x["err"]), abs(g["err"])) for x, g in moved]
         cells = [f"{st.mean(abs(x['err']) for x, _ in pairs):.1f}", f"{st.mean(abs(g['err']) for _, g in pairs):.1f}",
                  *(str(sum(1 for a, b in e if f(a, b))) for f in (lambda a, b: a < b, lambda a, b: b < a, lambda a, b: a == b))]
-    return (f"| {name} | {len(pairs)} | {len(pairs) - len(moved)} | {len(moved)} | {'description' if len(pairs) >= STANDING_PAIRS else 'thin: counts only'} | "
-            + " | ".join(cells) + f" | {len(graded) - len(pairs)} |")
+    return (f"| {len(pairs)} | {len(pairs) - len(moved)} | {len(moved)} | {'description' if len(pairs) >= STANDING_PAIRS else 'thin: counts only'} | "
+            + " | ".join(cells + [str(apart[k]) for k in PAIR_GROUPS]) + " |")
 
 
-def standing_section(slips, views, rows, now):
-    """The 11:30 am numbers against the graded ones, the rows that came too late, and slips. [] while there is nothing."""
+def standing_rows(rows, now):
+    """Every row of ours issued from the start on: graded, or why not. scores/standing_rows.csv."""
+    what = {}
+    for source, usable in (("system", has_snow), (DAY_SOURCE, has_snow)):
+        why = {}
+        what |= dict.fromkeys(standing(rows, usable=usable, source=source, why=why), "graded") | why
     out = []
+    for i, r in enumerate(rows):
+        if source_of(r) not in ("system", DAY_SOURCE) or not in_updates(r.get("issued")):
+            continue
+        text = what.get(i) or ("can't be read" if unreadable(r) else "no snow number")
+        if i in what and text != "logged after the cutoff" and cutoff(snow_window(r)[0], GRADED) > now:
+            text = "waiting: its cutoff has not passed"
+        elif text == "graded" and not ranged(r):
+            text = "graded, not counted: no range"
+        out.append({**r, "what": text})
+    return out
+
+
+def no_grade(rows, now):
+    """[(site, morning, the newest row that covers it)] of report mornings past their cutoff that we gave a number for and no graded row covers."""
+    ours = [(r, *snow_window(r)[:2]) for r in rows if source_of(r) == "system" and not unreadable(r) and has_snow(r)]
+    got = [(rows[i]["site"], *snow_window(rows[i])[:2]) for i in standing(rows)]
+    newest = {}
+    for r, a, b in sorted(ours, key=lambda x: logged_at(x[0])):
+        newest |= {(r["site"], a + dt.timedelta(n)): r for n in range((b - a).days + 1)}
+    return [(s, m, r) for (s, m), r in sorted(newest.items(), key=lambda x: x[0]) if cutoff(m, GRADED) <= now
+            and in_updates(cutoff(m, GRADED).astimezone(MT).date().isoformat()) and not any(s == t and a <= m <= b for t, a, b in got)]
+
+
+def not_shown(r, saved):
+    """Why a graded row's typed time isn't borne out by the update saved right after it, or None (header, "Logging")."""
+    at = logged_at(r)
+    u = next((u for t, u in saved if at <= t <= at + dt.timedelta(hours=1)), None)
+    if u is None:
+        return "no update was saved within an hour of it"
+    first, last, _ = snow_window(r)
+    cards = [c for c in (u.get("calls") or {}).get(r["site"], []) if (c["first"], c["last"]) == (first.isoformat(), last.isoformat())]
+    return None if any(c["ml"] == num(r["snow_ml"]) for c in cards) else "the update saved then shows " + (f"{cards[0]['ml']:g}" if cards else "no such number")
+
+
+def missed_updates(rows, saved, now):
+    """[text] of each update since the start that was due and did not run, or ran late, newest first."""
+    out, (day, run) = [], update_due(now)
+    day = d(day)
+    while day >= STANDING_START:
+        ran = update_ran(day, run, rows, saved)
+        if not on_time(ran, run):
+            out.append(f"{day} {'10 am' if run == 'am' else '5:15 pm'} ({f'late, {ran:%H:%M}' if ran else 'missed'})")
+        day, run = (day, "am") if run == "pm" else (day - dt.timedelta(1), "pm")
+    return out
+
+
+def standing_section(slips, views, rows, day_rows, saved, now):
+    """The first update against the graded number, missed updates, what got no grade, times that don't check, and slips. [] while there is nothing."""
+    out, few = [], lambda xs: xs[:STANDING_LIST] + ([f"- and {len(xs) - STANDING_LIST} more."] if len(xs) > STANDING_LIST else [])
     if started(now):
-        graded = [x for x in views[GRADED] if x["counted"]]
-        out += ["Did the second update help? The number standing at 11:30 am that day against the graded 7 pm one, on storms where both exist with the same "
-                f"report mornings. Under {STANDING_PAIRS} pairs: counts only. A description, never a finding.", "",
-                "| Standing at | Pairs | Same number | Changed | Status | Its mean abs err | 7 pm's | Closer (changed) | 7 pm closer | Tie | 7 pm storms with no pair |",
-                "|---|---|---|---|---|---|---|---|---|---|---|", pair_line("11:30 am the day before", views["11:30 am"], graded), ""]
-        at = standing(rows)
-        for i, r in enumerate(rows):
-            if source_of(r) != "system" or not has_snow(r) or i in at or not in_updates(r["issued"]):
-                continue
-            j = next((j for j, cut in at.items() if rows[j]["site"] == r["site"] and logged_at(r) > cut and share_morning(snow_window(r), snow_window(rows[j]))), None)
-            if j is not None:
-                out.append(f"- shown, not graded (after the cutoff): {r['issued']} {logged_time(r) or 'no time'} {r['site']} reports {snow_window(r)[0]}.."
-                           f"{snow_window(r)[1]}: {r['snow_ml']} ({r['snow_lo']}-{r['snow_hi']}); {rows[j]['snow_ml']} stood.")
+        log = standing_rows(rows + day_rows, now)
+        counts = {}
+        for x in log:
+            k = x["what"].partition(", ")[0]
+            counts[k] = counts.get(k, 0) + 1
+        out += ["Did the second update help? The 10 am update's number against the graded one, only where both updates ran on time the day before. "
+                f"Under {STANDING_PAIRS} pairs: counts only. A description, never a finding.", "",
+                "| Pairs | Same number | Changed | Status | 10 am's mean abs err | Graded one's | 10 am closer (changed) | Graded one closer | Tie | "
+                + " | ".join(f"Apart: {k}" for k in PAIR_GROUPS) + " |", "|" + "---|" * 12, pair_line(*second_update(views, rows, saved)), ""]
+        late = missed_updates(rows, saved, now)
+        out += [f"Updates missed or late: {len(late) or 'none'}" + (f". Newest: {'; '.join(late[:STANDING_LIST])}" if late else "") + ".",
+                "Our rows, each with its reason in `scores/standing_rows.csv`: " + (", ".join(f"{k} {n}" for k, n in sorted(counts.items())) or "none") + "."]
+        out += few([f"- no grade, though we gave a number: {s} report {m}; the newest was {r['issued']} {logged_time(r) or 'no time'}, {span(r)}."
+                    for s, m, r in reversed(no_grade(rows, now))])
+        out += few([f"- not graded: {x['issued']} {logged_time(x) or 'no time'} {x['site']} {span(x)}: {x['what']}." for x in reversed(log)
+                    if x["what"].startswith(("logged after", "shares a"))])
+        out += few([f"- check the typed time: {r['writer']} {r['issued']} {r['site']} {span(r)}: {why}." for i, cut in reversed(standing(rows).items())
+                    for r in [rows[i]] if cut <= now and logged_time(r) and ranged(r)
+                    for why in [not_shown(r, saved)] if why])
         out += [f"- no time in `writer`, read as 23:59: {r['issued']} {r['site']} {r['start']}..{r['end']} ({r.get('writer') or 'no writer'})."
                 for r in rows if source_of(r) == "system" and in_updates(r["issued"]) and not logged_time(r)]
     out += [f"- not scored, {'the 5 am check gives no snow number' if run_of(r) == FIVE_RUN else 'an update row dated before the start'}: {r['issued']} {r['site']} {r['start']}..{r['end']} ({r['writer']})." for r in slips]
@@ -4692,7 +4821,7 @@ def main():
             print(f"single-morning scoring failed: {e!r}")
     if slips or started(now):
         try:
-            snow = snow[:-1] + standing_section(slips, views, rows, now) + snow[-1:]
+            snow = snow[:-1] + standing_section(slips, views, rows, day_rows, saved_updates(main_dir), now) + snow[-1:]
         except Exception as e:
             print(f"standing forecast section failed: {e!r}")
     out += snow[:1] + shifted_lines(rows) + range_lines(rows) + snow[1:]   # under the snow heading
@@ -4722,6 +4851,10 @@ def main():
                                               "counted", "hit", "err", "nbm_snow", "nbm_err"], extrasaction="ignore")
             w.writeheader()
             w.writerows(x for s in SERIES for x in views[s])
+        with (obs_dir / "scores" / "standing_rows.csv").open("w", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=["issued", "writer", "source", "site", "snow_from", "snow_to", "snow_ml", "snow_lo", "snow_hi", "what"], extrasaction="ignore")
+            w.writeheader()
+            w.writerows(standing_rows(rows + day_rows + [r for r, _ in broken], now))
     if unscorable or bad_revs:
         out += ["", "### Unscorable (window over and observations incomplete, or the row can't be read)"]
         out += [f"- {r['issued']} {r['site']} {r['start']}..{r['end']}: {why}" for r, why in unscorable + bad_revs]

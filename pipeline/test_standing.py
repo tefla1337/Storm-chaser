@@ -71,7 +71,7 @@ def at(iso):
     return Fake
 
 
-def score(t, name, rows, start=START, now="2027-01-20T18:00:00+00:00", obs=None, fetches=FETCHES, records=()):
+def score(t, name, rows, start=START, now="2027-01-20T18:00:00+00:00", obs=None, fetches=FETCHES, records=(), saved=()):
     m, o, f = t / name / "main", obs or t / name / "obs", t / name / "flow"
     write(m / "live/forecasts.csv", "# c\n" + "\n".join([HEAD] + rows) + "\n")
     write(m / "live/reported.csv", REP)
@@ -79,6 +79,9 @@ def score(t, name, rows, start=START, now="2027-01-20T18:00:00+00:00", obs=None,
     write(o / "daily/2027-01-20.json", SNAP)
     for day, stem in records:
         write(m / f"live/briefs/{day}.inputs.json", json.dumps({"issued_utc": day + "T17:30:00Z", "nbm": {"snapshot": stem}}))
+    for stem, words, calls in saved:   # save_update.py's file: its name, the day of its words, {site: [(first, last, ml)]}
+        write(m / f"live/updates/{stem}.json", json.dumps({"written": words, "issued": words, "calls": {
+            k: [{"first": f"2027-01-{a:02d}", "last": f"2027-01-{b:02d}", "ml": float(ml)} for a, b, ml in v] for k, v in calls.items()}}))
     (f / "runs/nbm").mkdir(parents=True, exist_ok=True)
     for x in fetches:
         write(f / f"runs/nbm/{x:%Y%m%d%H%M}.json", nbm(x))
@@ -130,12 +133,12 @@ with tempfile.TemporaryDirectory() as tmp:
     check([x[:3] for x in view(day["no_am"], "11:30 am") if x[1] == 5 and x[2] != 3] == [("am@10:12", 5, 4)], "a missed 10 am: the day before's stands at 11:30")
     card = day["no_pm"]["latest/scorecard.md"]
     check("| 2027-01-04 10:15 am, 9 h old | STORM (steamboat)" in card and "2027-01-03 10:12 am, 33 h old" in day["neither"]["latest/scorecard.md"], "the standing row's age is printed")
-    check("shown, not graded (after the cutoff): 2027-01-04 19:20:00 STORM reports 2027-01-05..2027-01-05: 7 (3.5-14); 5 stood." in day["late_pm"]["latest/scorecard.md"]
+    check("- not graded: 2027-01-04 19:20:00 STORM 2027-01-05..2027-01-05: 7 (3.5-14): logged after the cutoff." in day["late_pm"]["latest/scorecard.md"]
           and ("pm@19:20", 7, 3, 701) in view(day["late_pm"]), "7:20 pm: too late for tomorrow, shown; it stands for a later storm")
     five = day["five"]["latest/scorecard.md"]
     check(day["five"]["scores/scored_standing.csv"] == day["normal"]["scores/scored_standing.csv"] and five.count("- not scored, the 5 am check gives no snow number") == 2
           and "no water score" not in five, "a 5am row in the forecast log is listed, never scored, never what stands, not even for a later storm")
-    check("| 11:30 am the day before | " in five and "| 5 am that morning" not in five, "one comparison: 11:30 am with 7 pm")
+    check("| Pairs | Same number |" in five and "| 5 am that morning" not in five, "one comparison: 10 am with 7 pm")
     card = day["normal"]["latest/scorecard.md"]
     new, old = card.split("## Snow at the resort (primary score): every row issued before 2027-01-03")
     check("| Snow: every storm | 3 |" in new and "final call each" not in new and "| Snow: every row | 4 |" in old and "| Slice | Rows | Ind" not in old, "one table each, never one over both")
@@ -179,11 +182,74 @@ with tempfile.TemporaryDirectory() as tmp:
     far = score(t, "far", [line(3, "am@10:00", 9, 5), line(8, "am@10:00", 9, 1), line(8, "am@10:00", 9, 7, site="CLN")])["latest/scorecard.md"]
     check('| Snow 3"+: lead 1 | 2 | 2 |' in far and '| Snow 3"+: lead 2-3 | 1 | 1 |' in far and '| Snow 3"+: lead 4-7 | 1 | 1 |' in far, "each lead slice is its own series with its own storms")
 
+    # ---- moved, resized, late: nothing drops without a line
+    TABLE = lambda f: {(x["issued"][-2:] + " " + x["writer"].split("@")[1], int(x["snow_from"][-2:]), int(x["snow_to"][-2:])): x["what"]   # noqa: E731
+                       for x in csv.DictReader(io.StringIO(f["scores/standing_rows.csv"]))}
+    late = [line(4, "pm@17:34", 6, 5, b=7), line(4, "pm@19:20", 5, 12, b=7)]
+    check(pick(late) == [(6, 7, "5")], "a row late for its own first morning never takes an on-time row out")
+    f = score(t, "latewide", late)
+    check(TABLE(f) == {("04 17:34", 6, 7): "graded", ("04 19:20", 5, 7): "logged after the cutoff"}
+          and "- no grade, though we gave a number: STORM report 2027-01-05; the newest was 2027-01-04 19:20:00" in f["latest/scorecard.md"], "and both are accounted for, with the morning that has no grade")
+    moved = [line(4, "pm@17:34", 6, 9, b=7), line(5, "pm@17:34", 7, 9, b=8)]
+    check(pick(moved) == [(6, 7, "9")], "a storm that moves with no row for the morning it left: the old number is graded")
+    f = score(t, "moved", moved)
+    check(TABLE(f)["05 17:34", 7, 8] == "shares a morning with a graded row, 2027-01-06..2027-01-07: 9 (4.5-18)" and "STORM report 2027-01-08; the newest was 2027-01-05" in f["latest/scorecard.md"],
+          "the new row is listed, and the morning only it covers")
+    check(pick(moved + [line(5, "pm@17:34", 6, 0)]) == [(6, 6, "0"), (7, 8, "9")], 'with a 0" row for it, both are graded')
+    check(pick([line(4, "pm@17:34", 6, 9, b=8), line(5, "pm@17:34", 7, 9, b=8)]) == [(6, 8, "9")], "shrunk from the front: the same")
+    f = score(t, "shrunk", [line(4, "pm@17:34", 6, 9, b=8), line(5, "pm@17:34", 6, 4, b=7)])
+    check(TABLE(f)["04 17:34", 6, 8] == "replaced by a newer row" and "STORM report 2027-01-08; the newest was 2027-01-04" in f["latest/scorecard.md"], "shrunk from the end: the dropped morning is listed")
+    grown = [line(5, "am@10:00", 6, 4, b=7), line(5, "pm@19:30", 6, 15, b=10)]
+    check(pick(grown) == [(6, 7, "4")] and pick(grown + [line(5, "pm@19:30", 8, 9, b=10)]) == [(6, 7, "4"), (8, 10, "9")], "a storm that grows after its first cutoff: the added mornings are graded on their own row")
+    check("STORM report 2027-01-10; the newest was 2027-01-05" in score(t, "grown", grown)["latest/scorecard.md"], "and listed without one")
+    f = score(t, "early6", [line(5, "am@10:00", 6, 4), line(5, "am@10:00", 9, 4)], now="2027-01-06T18:00:00+00:00")
+    check(TABLE(f) == {("05 10:00", 6, 6): "graded", ("05 10:00", 9, 9): "waiting: its cutoff has not passed"} and "though we gave" not in f["latest/scorecard.md"], "a row ahead of its cutoff is waiting")
+
+    f = score(t, "ahead", [line(4, "pm@19:20", 5, 4, b=9)], now="2027-01-05T18:00:00+00:00")["latest/scorecard.md"]
+    check(f.count("though we gave a number") == 1 and "STORM report 2027-01-05;" in f, "a morning still ahead of its cutoff is not listed yet")
+
+    # ---- the second update, missed updates, typed times
+    A, P = "2027-01-04-1015", "2027-01-04-1734"
+    up = lambda stem, ml, words="2027-01-04", b=5: (stem, words, {"STORM": [(5, b, ml)]} if ml else {})   # noqa: E731
+
+    def helped(name, rows, *saved):
+        """(pairs, same number, first late, second late, no fair pair) of the scorecard's line for the Jan 5 storm."""
+        card = score(t, name, rows, saved=saved)["latest/scorecard.md"]
+        c = [x.strip() for x in card.split("| Pairs | Same number |")[1].split("\n")[2].split("|")[1:-1]]
+        return tuple(map(int, (c[0], c[1], *c[-3:])))
+    check(helped("h1", [am, pm]) == (1, 0, 0, 0, 0), "both on time, a new number: a pair")
+    check(helped("h2", [am], up(A, 5), up(P, 5)) == (1, 1, 0, 0, 0), "the second ran and moved nothing: a pair with one number")
+    check(helped("h3", [am], up(A, 5)) == (0, 0, 0, 1, 0), "the second did not run: apart")
+    check(helped("h4", [am, line(4, "pm@19:20", 5, 7)]) == (0, 0, 0, 1, 0), "the second ran late: apart")
+    check(helped("h5", [first, line(4, "am@12:10", 5, 9), line(4, "pm@17:34", 5, 9)]) == (0, 0, 1, 0, 0), "the first at 12:10: apart, not credited to the second")
+    check(helped("h6", [first, pm]) == (0, 0, 1, 0, 0), "the first missing: apart")
+    check(helped("h7", [am, line(4, "pm@17:34", 5, 7, b=6)]) == (0, 0, 0, 0, 1), "resized by the second: no fair pair")
+    check(helped("h8", [line(4, "am@10:15", 5, 5, b=6), line(4, "pm@17:34", 6, 7)]) == (0, 0, 0, 0, 1), "moved by the second, the old number graded: no fair pair")
+    check(helped("h9", [am, line(4, "pm@17:34", 5, 5), line(4, "chat@18:30", 5, 8)]) == (0, 0, 0, 0, 1), "changed by a chat: no fair pair")
+    check(helped("h12", [am, line(4, "chat@11:00", 5, 8), pm]) == (0, 0, 0, 0, 1), "a chat's number at 11:30 is not the first update's: no fair pair")
+    check(helped("h10", [line(4, "am@10:15", 9, 1, site="CLN"), pm]) == (0, 0, 1, 0, 1), "new in the second: no fair pair (and Alta's Jan 9 storm, whose own day had no update)")
+    check(helped("h11", [am], up(A, 5), up(P, 5, words="2027-01-03")) == (0, 0, 0, 1, 0), "an update saved with older words is not the second one")
+    card = score(t, "missed", [first, line(3, "pm@19:20", 5, 4), am], start=D(2027, 1, 4), now="2027-01-06T01:00:00+00:00", saved=[up("2027-01-05-1240", 5, "2027-01-05")])["latest/scorecard.md"]
+    check("Updates missed or late: 2. Newest: 2027-01-05 10 am (late, 12:40); 2027-01-04 5:15 pm (missed)." in card, "missed and late updates are listed, none from before the start or not yet due")
+    G, bad = "- check the typed time: opus-5.6/pm@17:34 2027-01-04 STORM", [am, pm]
+    check(G not in score(t, "w1", bad, saved=[up(A, 5), up(P, 7)])["latest/scorecard.md"], "a graded number the update saved after it shows: no flag")
+    check("7 (3.5-14): the update saved then shows 5." in score(t, "w2", bad, saved=[up(A, 5), up(P, 5)])["latest/scorecard.md"], "a row typed in later with an earlier time is flagged")
+    check("the update saved then shows no such number." in score(t, "w3", bad, saved=[up(P, 0)])["latest/scorecard.md"]
+          and "no update was saved within an hour of it." in score(t, "w4", bad, saved=[up("2027-01-04-1840", 7)])["latest/scorecard.md"], "so is one no update shows")
+
+    # ---- moved away from NBM: the number the first update was written beside, whatever is graded
+    MOVED = lambda f: [int(c) for c in f["latest/scorecard.md"].split("### Moved away from NBM")[1].split("| All, current NBM point |")[1].split("\n")[0].split("|")[:-1]]   # noqa: E731
+    rec = [("2027-01-04", "202701041650")]                      # says 416"
+    f = score(t, "nbm", [line(4, "am@10:15", 5, 416), line(4, "pm@17:34", 5, 7), line(4, "pm@17:34", 8, 7)], records=rec)
+    check(MOVED(f)[:3] == [1, 1, 0] and f["latest/scorecard.md"].count("### Moved away from NBM") == 1, "moved away from NBM: the first update's row, beside the issue record's NBM; one table")
+    check(MOVED(score(t, "nbm2", OLD + [am], records=rec + [("2027-01-02", "202701021650")]))[0] == 4, "it runs on over every issue date, before the start and after")
+
     # ---- pairs, blind, single-morning, expert rows
-    g = [{"site": "STORM", "snow_from": n, "snow_to": n, "snow_ml": "6", "err": 0.0, "counted": True} for n in range(21)]
-    x = [{**y, "snow_ml": "8", "err": 2.0} if y["snow_from"] < 3 else y for y in g]
-    check(sf.pair_line("x", x[:19], g) == "| x | 19 | 16 | 3 | thin: counts only | — | — | — | — | — | 2 |", "19 pairs: counts only")
-    check(sf.pair_line("x", x[:20], g) == "| x | 20 | 17 | 3 | description | 0.3 | 0.0 | 0 | 3 | 0 | 1 |", "20 pairs: a description, closer counted on changed ones")
+    g = [{"site": "STORM", "snow_ml": "6", "err": 0.0} for n in range(21)]
+    x = [({**y, "snow_ml": "8", "err": 2.0} if n < 3 else y, y) for n, y in enumerate(g)]
+    apart = dict(zip(sf.PAIR_GROUPS, (2, 1, 0)))
+    check(sf.pair_line(x[:19], apart) == "| 19 | 16 | 3 | thin: counts only | — | — | — | — | — | 2 | 1 | 0 |", "19 pairs: counts only")
+    check(sf.pair_line(x[:20], apart) == "| 20 | 17 | 3 | description | 0.3 | 0.0 | 0 | 3 | 0 | 2 | 1 | 0 |", "20 pairs: a description, closer counted on changed ones")
     extra = [line(4, "am@10:15", 5, 5, source="system-day", water=",,"), line(4, "pm@17:34", 5, 7, source="system-day", water=",,"),
              line(4, "am@10:15", 5, 4, source="opensnow", water=",,"), line(4, "blind@10:00", 5, 3, source="blind")]
     card = score(t, "extra", OLD + [first, am, pm] + extra, records=[("2027-01-04", "202701041650")])["latest/scorecard.md"]
