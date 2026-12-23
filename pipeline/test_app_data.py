@@ -184,6 +184,67 @@ def test_overview_drops_off_when_it_is_old():
     assert ad.overview(ROOT / "nowhere", day, "2026-12-22") == {"overall": None, "ai": None}
 
 
+def test_overview_sections_and_a_heading_it_does_not_know():
+    d = temp_main()
+    f = d / "live" / "overview.md"
+    f.write_text("intro\n\n## Headline (2026-12-23, evening)\nStormy.\n\n## Long range (2026-12-23)\nA trough.\n\n## Utah (2026-12-23, afternoon)\nEdge.\n\n"
+                 "## Colorado (2026-12-22)\nOld.\n\n## Wyoming (2026-12-23)\n\n## Outlok (2026-12-23)\nTypo.\n\n## AI and regular European (2026-12-32)\nNo such day.\n")
+    got = ad.overview(d, dt.date(2026, 12, 23), "2026-12-23")
+    assert got == {"overall": None, "ai": None, "headline": "Stormy.", "long": "A trough.", "utah": "Edge.", "odd": ["Outlok (2026-12-23)", "AI and regular European (2026-12-32)"]}
+    page = ad.build(d, NoGit(), dt.datetime(2026, 12, 23, 20, tzinfo=dt.timezone.utc), d, online=False)
+    assert "odd" not in page["overview"] and any("Outlok" in x["what"] for x in page["problems"])
+
+
+def test_evening_marker_reaches_the_page():
+    d = temp_main()
+    (d / "live" / "overview.md").write_text("intro\n\n## Overall (2027-01-03, evening)\nFine.\n")
+    assert ad.overview(d, dt.date(2027, 1, 3), "2027-01-03") == {"overall": "Fine.", "pm": True, "ai": None}
+    keep = ad.sf.EVENING_START
+    try:
+        for start, want in ((None, None), (dt.date(2027, 1, 3), {"start": "2027-01-03", "words": "2027-01-03"})):
+            ad.sf.EVENING_START = start
+            assert ad.build(d, NoGit(), dt.datetime(2027, 1, 4, 3, tzinfo=dt.timezone.utc), d, online=False)["evening"] == want
+    finally:
+        ad.sf.EVENING_START = keep
+
+
+def test_the_old_words_note():
+    """app.js oldWords(), run by node with a set clock: the morning rule while there is no evening edition, then the evening one."""
+    if not shutil.which("node"):
+        return
+    js = (ROOT / "app" / "app.js").read_text(encoding="utf-8")
+    pick = lambda a, b: js[js.index(a):js.index(b, js.index(a))]
+    code = (pick("  const mtDay =", "  const plus") + pick("  const plus =", "  const inch") + pick("  function oldWords()", "  function askCount") + """
+      const day = (s) => new Date(s + "T12:00:00"), wd = (s) => s, md = () => "", dayName = (s) => s, Real = Date;
+      let D;
+      const at = (now, brief, evening, made = now) => {
+        D = { brief: { day: brief }, evening, made };
+        globalThis.Date = class extends Real { constructor(...a) { super(...(a.length ? a : [now])); } static now() { return Real.parse(now); } };
+        return oldWords().replace(/<[^>]+>/g, "");
+      };
+      const E = (words) => ({ start: "2027-01-03", words });
+      console.log(JSON.stringify([
+        at("2026-12-23T19:30Z", "2026-12-22", null), at("2026-12-23T20:30Z", "2026-12-22", null),   // 12:30 and 1:30 pm
+        at("2027-01-03T21:00Z", "2027-01-02", E(null)),                    // the switch day, 2 pm: nothing is due yet
+        at("2027-01-04T02:59Z", "2027-01-02", E(null)), at("2027-01-04T03:00Z", "2027-01-02", E(null)),     // 7:59 and 8 pm MST
+        at("2027-01-04T03:00Z", "2027-01-03", E("2027-01-03")),
+        at("2027-01-05T15:00Z", "2027-01-03", E("2027-01-03")),            // the next day but one, 8 am
+        at("2027-01-05T15:00Z", "2027-01-03", E("2027-01-03"), "2027-01-05T06:00Z"),   // the page's own data 9 h old
+        at("2027-07-02T01:59Z", "2027-06-30", E("2027-06-30")), at("2027-07-02T02:00Z", "2027-06-30", E("2027-06-30")),   // 8 pm MDT
+        at("2027-01-03T03:00Z", "2027-01-01", E(null)),
+        at("2027-01-04T03:00Z", "2027-01-03", E(null)), at("2027-01-03T21:00Z", "2027-01-03", E(null)),   // a morning brief ran on the switch day all the same
+        at("2027-01-03T21:00Z", "2027-01-01", E(null))]));   // 8 pm the evening before the switch: still the morning rule
+    """)
+    got = json.loads(subprocess.run(["node", "-e", code], capture_output=True, text=True, check=True).stdout)
+    tonight, last = "No update yet tonight. The words below are from {}", "No update last night. The words below are from {}"
+    live = "; the maps and tables are still updating."
+    assert got[0] == "" and got[1].startswith("These words are old."), got
+    assert got[2:6] == ["", "", tonight.format("2027-01-02") + live, ""], got
+    assert got[10].startswith("These words are old."), got
+    assert got[11:] == [tonight.format("2027-01-03") + live, "", last.format("2027-01-01") + live], got
+    assert got[6:10] == [last.format("2027-01-03") + live, last.format("2027-01-03") + ".", "", tonight.format("2027-06-30") + live], got
+
+
 def test_old_model_runs_are_named_not_shown():
     d = pathlib.Path(tempfile.mkdtemp())
     for k in ad.REGIONS:
