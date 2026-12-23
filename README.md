@@ -13,4 +13,5 @@ Weather Center (weather.utah.edu).
 and Colorado sites (lowercase plume code), shrunk to 64 colours, first copy kept (`pipeline/keep_runs.py`).
 `utah/<name>-fam/<run>.json`: its GEFS and ECMWF family means read by pixel from the original picture,
 first reading kept, a refused one tried again by a newer reader, unverified (`pipeline/utah_fam_read.py`).
+`utah/<name>-lines/<run>.json`: the steps where those two lines cover each other, read a second time; not scored.
 Kept so stated ranges can be checked against what fell; nothing else archives these.
