@@ -190,13 +190,30 @@ def test_old_model_runs_are_named_not_shown():
         (d / f"snow-{k}.json").write_text(json.dumps({"run": "2026-12-20T00:00Z", "frames": [{"morning": "2026-12-23"}], "sites": {"CLN": [3.0]}}))
     for name in ("flow", "track", "total", "compare"):
         (d / f"{name}.json").write_text(json.dumps({"run": "2026-12-20T00:00Z"}))
-    data = ad.build(ROOT, NoGit(), NOW, d)
+    data = ad.build(ROOT, NoGit(), NOW, d, online=False)
     why = {p["what"]: p["why"] for p in data["problems"]}
     assert "2026-12-20" in why["NBM by resort"] and "a flow map from the last 36 hours" in why and "a storm track map from the last 36 hours" in why and data["sites"]["CLN"]["mornings"] == []
 
 
+def test_a_stalled_nws_read_gives_no_day_a_tag():
+    row = {"t_lo_f": 10, "t_hi_f": 20, "wind_mph": 5, "wind_dir": "W", "gust_mph": 9, "snow_in": 0.0, "sky": [10, 10], "wx": "", "pop": 0}
+    site = lambda read: {"wfo": "BOU", "update": "2026-12-22T00:00:00+00:00", "fetched": read, "rows": [row | {"t": f"2026-12-22T{h}:00Z"} for h in (12, 18)]}
+
+    class Nws(NoGit):
+        def newest(self, branch, folder, *a):
+            if folder != "runs/nws":
+                raise OSError("no branch")
+            return ["runs/nws/202612221400.json"]
+
+        def read(self, *a):
+            return json.dumps({"sites": {"CABTP": site("2026-12-22T14:00+00:00"), "STORM": site("2026-12-21T20:00+00:00")}})
+    data = ad.build(ROOT, Nws(), NOW, pathlib.Path(tempfile.mkdtemp()), online=False)
+    assert [x["tag"] for x in data["sites"]["CABTP"]["days"]] == ["nice"] and data["sites"]["STORM"]["days"] == []
+    assert "not read for over 18 h: Steamboat" in next(p["why"] for p in data["problems"] if p["what"] == "NWS grid")
+
+
 def test_missing_models_are_named_and_the_real_log_still_reads():
-    data = ad.build(ROOT, NoGit(), dt.datetime.now(ad.UTC), pathlib.Path(tempfile.mkdtemp()))
+    data = ad.build(ROOT, NoGit(), dt.datetime.now(ad.UTC), pathlib.Path(tempfile.mkdtemp()), online=False)
     named = [p["what"] for p in data["problems"]]
     assert not set(named) & set(ad.OURS), named
     assert {"rarity", "NBM by resort", "NWS grid", "Ensembles", "snow map, Utah", "flow map", "storm track map", "total snow map", "European AI ensemble"} <= set(named)

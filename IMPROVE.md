@@ -10,6 +10,8 @@ process, advocate.
 
 ## Open
 
+- **[build] The app can't see a closed road, and its nice / OK / rough cut-offs are untested (Claude, Dec 22 2026).** *Evidence:* road closures, not snow, spoiled the Jan 2024 Utah trip (`playbook/chase-rules.md`), and COtrip and UDOT give road status to programs only with a free key, so the page shows NWS alerts and links out.
+  The cut-offs (`pipeline/app_days.py`) are common-sense numbers set before any day was tagged; the one check so far is that they agree with the Dec 22 brief's words. *Proposal:* ask Aybars at the Jan 10 review if a COtrip key is worth ten minutes of his time; compare each `did` note that mentions wind, cold or light with that day's tag, and move a cut-off only after about ten.
 - **[advocate] The web app should earn its place or shrink (Claude, Dec 22 2026).** *Evidence:* it was built so Aybars stops opening WeatherModels and OpenSnow
   for details, and nothing measures that. It also puts five models side by side with our call, which can pull a decision toward the wettest one: on its first
   day the American members had 19" for Alta's Dec 23 report, and the NBM 5". *Proposal:* at the Jan 10 review, ask which sections he used and what he still opened
