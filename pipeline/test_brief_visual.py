@@ -106,11 +106,11 @@ def test_when_it_falls():
     xml.dom.minidom.parseString(svg)
     assert "When it falls: Tue Dec 22" in svg and "~6.5" in svg and "about 6.5 in before first chair" in svg
     assert "When it falls" not in bv.draw(cs, DAY, "dark")
-    assert svg.count(">~3.5\" by the 5 am report<") == 2 and "after close; about 3.5 in of it by the 5 am report." in svg
+    assert svg.count(">~3.5\" by the 5 am report<") == 2 and "Tue: about 3.5 in from 4 pm to the 5 am report; about 4 in before" in svg
     blank = bv.draw(cs, DAY, "dark", ds=bv.days([timing(report="")], "2026-12-21"))         # not read: said nowhere, never a 0
     assert "about 4 in before first chair" in blank and "5 am report" not in blank and "None" not in blank
     none = bv.draw(cs, DAY, "dark", ds=bv.days([timing(report="0")], "2026-12-21"))         # read, and none by then: that is said
-    assert ">~0\" by the 5 am report<" in none and "about 0 in of it by the 5 am report" in none
+    assert ">~0\" by the 5 am report<" in none and "about 0 in from 4 pm to the 5 am report" in none
     old = {k: v for k, v in timing().items() if k != "to_report"}
     assert bv.days([old], "2026-12-21")[0]["report"] is None
     with contextlib.redirect_stderr(io.StringIO()) as err:                                   # a part can't pass its whole

@@ -396,8 +396,8 @@ def alt(cs, issued, afternoon=False, ds=()):
     text = f'Our snow forecast, {issued} {"afternoon" if afternoon else "morning"}. ' + "; ".join(map(one, cs)) + "."
     for d in ds:
         text += (f' When it falls, {NAMES.get(d["site"], d["site"])} {d["day"]:%a}: '
-                 + ", ".join(f'about {bs.inch(v)} in {name}' for name, v in zip(FALLS, d["inches"]))
-                 + (f'; about {bs.inch(d["report"])} in of it by the 5 am report' if d["report"] is not None else "") + ".")
+                 + (f'about {bs.inch(d["report"])} in from 4 pm to the 5 am report; ' if d["report"] is not None else "")
+                 + ", ".join(f'about {bs.inch(v)} in {name}' for name, v in zip(FALLS, d["inches"])) + ".")
     moved = moves(cs) if afternoon else []
     if moved:
         text += " Since this morning's brief: " + "; ".join(
