@@ -2,13 +2,16 @@
 """Issue-time record for a brief: what the forecast was made from, written when it is issued.
 
 Run by the scan right before it commits the brief (pipeline/SCAN.md, Write). Usage, from the repo root:
-  python3 pipeline/issue_record.py [YYYY-MM-DD]        (default: today in MT)
+  python3 pipeline/issue_record.py [YYYY-MM-DD] [--replace]        (default: today in MT)
 Writes live/briefs/<date>.inputs.json and prints the brief's "Inputs as issued" footer line.
 
 Why (audit F-08, F-14, Dec 13 2026): the generated branches are rolling, so after a few days nobody can
 tell which model runs a call rested on, and the scorer had to guess which National Blend the forecaster
 saw (newest fetch before 18:30 UTC, which can be after the brief). This pins both down at issue time:
 the scorer uses `nbm_snapshot` as the baseline and `snotel` as the fixed station set for each row.
+So a committed record is never replaced (exit 1, nothing written) without --replace: that day's rows are held against it, and a
+later snapshot would change what they are compared with. A run may still redo its own before it commits. --replace is for the
+evening write-up on a day whose record a stray morning brief wrote, and for a trial run in its own copy of the repo (score_forecasts.py header, "Evening edition").
 Read-only on the generated branches: it only fetches them.
 """
 import csv
@@ -62,7 +65,12 @@ def short_run(rc):
 
 def main():
     now = dt.datetime.now(dt.timezone.utc)
-    date = sys.argv[1] if len(sys.argv) > 1 else now.astimezone(MT).date().isoformat()
+    args = [a for a in sys.argv[1:] if a != "--replace"]
+    date = args[0] if args else now.astimezone(MT).date().isoformat()
+    name = f"live/briefs/{date}.inputs.json"
+    if "--replace" not in sys.argv and (ROOT / name).exists() and git("cat-file", "-e", f"HEAD:./{name}") is not None:
+        sys.exit(f"STOP: {name} is already committed by an earlier run, and that day's rows are held against it. Nothing written. "
+                 "Only the evening write-up replacing a stray morning brief's record, or a trial run in its own copy, may add --replace.")
     for b in BRANCHES:
         git("fetch", "-q", "--depth", "1", "origin", f"+{b}:refs/remotes/origin/{b}")
     rec = {"date": date, "issued_utc": now.isoformat(timespec="seconds").replace("+00:00", "Z"),
@@ -98,7 +106,7 @@ def main():
         rows = [r for r in csv.DictReader(line for line in f if not line.startswith("#")) if r.get("issued") == date]
     rec["rows"] = ["|".join(r[k] for k in ("issued", "site", "start", "end", "source")) for r in rows]
 
-    out = ROOT / "live" / "briefs" / f"{date}.inputs.json"
+    out = ROOT / name
     out.write_text(json.dumps(rec, indent=1) + "\n")
 
     runs = rec["flow"]["runs"]

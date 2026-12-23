@@ -8,6 +8,7 @@ from check_freshness import (check, check_timer, check_rules_pr, check_cadence, 
                              shortrange_wanted, parse, LIMITS_H, AUTHORS, MIN_DISPATCHES,
                              NOT_STARTED, CADENCE)
 
+cf.sf.EVENING_START = None   # whatever the repo has: the evening check is set where it is tested
 now = parse("2026-12-17T16:00:00Z")
 fresh = {b: now - timedelta(hours=1) for b in LIMITS_H}
 lines, stale = check(fresh, now)
@@ -295,4 +296,9 @@ assert run(snap(ago(hours=1)))[0] == 1                                          
 cf.shortrange_rows = lambda when: sr(["2026121706"])
 cf.hours_names = lambda: hrs("2026121618")
 assert run(snap(ago(hours=1)))[0] == 1                                           # and a stopped snow-by-the-hour page
+cf.hours_names = lambda: hrs("2026121706")
+cf.overview_text, cf.sf.EVENING_START = lambda: "## Overall (2026-12-15, evening)\n", (now - timedelta(days=2)).date()
+assert run(snap(ago(hours=1)))[0] == 1                                           # and, once it is on, a missing evening write-up
+cf.overview_text = lambda: "## Overall (2026-12-16, evening)\n"
+assert run(snap(ago(hours=1)))[0] == 0
 print("check_freshness: all tests passed")
