@@ -207,6 +207,8 @@ The GitHub link: Aybars, Dec 14.
 - The GitHub link at the top: Aybars, Dec 14.
 - One `nws` row a day: the first row of the day is the one graded (PR 107).
 - The afternoon picture shows the day's newest calls and what moved since the morning.
+- The HRRR against NBM line: on Dec 22 they were 3.7" and 0.2" at A-Basin for the next day, and the look had no reason to open the page. What counts as big, and why:
+  `snow_hours.py` header, "BIG GAP". No method bump: information only, no logged amount is made differently.
 
 ## Evening edition
 For `pipeline/SCAN-EVENING.md`, a draft written Dec 23 2026. Nothing in it is in force, so no method bump.
