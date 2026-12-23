@@ -104,26 +104,35 @@ def same_words(update, words, states, b):
 
 
 def runs_of_days(was, now, today):
-    """Calls told apart day by day, so a call that split or changed on one of its days is one line: [(was, now)], each None or a call for those days."""
-    say = ("call", "site", "best", "conf")
+    """Calls told apart day by day, so a call that split or changed on one of its days is one line: [(was, now)], each None or a call for those days.
+    A best day counts as changed only where both name one: a row for one day inside a window blanks it on the rest. A call that only moved its days is one line too."""
     held = []
     for calls in (was, now):
         held.append(by := {})
         for c in calls:
             d, last = max(dt.date.fromisoformat(c["from"]), today), dt.date.fromisoformat(c["to"])
             while d <= last:
-                by[d] = {k: c.get(k) for k in say}
+                by[d] = {k: c.get(k) for k in ("call", "site", "best", "conf")}
                 d += dt.timedelta(1)
     out = []
     for d in sorted({*held[0], *held[1]}):
         a, b = held[0].get(d), held[1].get(d)
+        if a and b and not (a["best"] and b["best"] and a["best"] != b["best"]):
+            a, b = ({**x, "best": ""} for x in (a, b))
         if a == b:
             continue
         if out and out[-1][:2] == [a, b] and out[-1][3] == d - dt.timedelta(1):
             out[-1][3] = d
         else:
             out.append([a, b, d, d])
-    return [tuple(x and {**x, "from": first.isoformat(), "to": last.isoformat()} for x in (a, b)) for a, b, first, last in out]
+    days = lambda x, first, last: x and {**x, "from": first.isoformat(), "to": last.isoformat()}
+    out = [[days(a, first, last), days(b, first, last)] for a, b, first, last in out]
+    for new in [x for x in out if not x[0]]:
+        gone = next((x for x in out if not x[1] and x[0] and all(x[0][k] == new[1][k] for k in ("call", "site"))), None)
+        if gone:
+            new[0] = gone[0]
+            out.remove(gone)
+    return [tuple(x) for x in out]
 
 
 def changes(old, calls, decided, today):

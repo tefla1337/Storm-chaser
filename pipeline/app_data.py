@@ -178,9 +178,11 @@ def states(main, today, day):
         m = re.fullmatch(rf"({'|'.join(names)}) \((\d{{4}}-\d\d-\d\d)(, afternoon|, evening)?\)", h)
         if h and not m:
             odd.append(h)
+        if not h:                   # above the first section: a state's heading there was written wrong
+            odd += re.findall(rf"^#+ *(?:{'|'.join(names)})\b.*", text, re.M)
         if not m or not text.strip():
             continue
-        odd += [f"{m[1]}, {x.strip()}" for x in re.findall(r"^#(?!#).*", text, re.M)]          # a heading with a "#" missing
+        odd += [f"{m[1]}, {x.strip()}" for x in re.findall(r"^#{1,2}(?!#| ).*|^# .*", text, re.M)]          # a heading with a "#" or its space missing
         if not (day or "") <= m[2] <= today.isoformat():
             odd.append(h)
             continue

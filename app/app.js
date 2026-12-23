@@ -682,6 +682,7 @@
               ? [
                   was.call !== now.call && was.call,
                   was.site !== now.site && place(was),
+                  (was.from !== now.from || was.to !== now.to) && range(was.from, was.to),
                   was.best !== now.best && was.best && best(was),
                   was.conf !== now.conf && `${was.conf || "no"} confidence`,
                 ].filter(Boolean)

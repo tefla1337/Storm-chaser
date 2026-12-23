@@ -66,8 +66,13 @@ def test_calls_are_told_apart_day_by_day():
     assert said(was, {"colorado": was["colorado"]}) == [("wyoming", "WATCH", None, "25", "27")]
     split = {**was, "wyoming": [call("WATCH", "JHRV", d(25), d(25)), call("GO", "JHRV", d(26), d(26)), call("WATCH", "JHRV", d(27), d(27))]}
     assert said(was, split) == [("wyoming", "WATCH", "GO", "26", "26")]
+    one = lambda a, b, best: {**call("GO", "JHRV", d(a), d(b)), "best": best}
+    look = lambda a, b: [(x["was"] and x["was"]["from"][-2:], x["now"] and x["now"]["from"][-2:]) for x in su.changes(old(None, {"wyoming": a}), {}, {"wyoming": b}, DAY)["calls"]]
+    assert look([one(23, 25, d(25))], [one(23, 23, ""), one(24, 25, d(25))]) == [] == look([one(23, 25, d(23))], [one(23, 23, d(23)), one(24, 25, "")]), "a 5 am check that keeps the pick"
+    assert look([one(25, 25, d(25))], [one(26, 26, d(26))]) == [("25", "26")], "one line for a call that moved a day"
     for k, v in (("best", d(27)), ("conf", "high")):
-        got = su.changes(old(None, was), {}, {**was, "wyoming": [{**was["wyoming"][0], k: v}]}, DAY)["calls"]
+        before = {**was, "wyoming": [{**was["wyoming"][0], "best": d(26)}]}
+        got = su.changes(old(None, before), {}, {**was, "wyoming": [{**before["wyoming"][0], k: v}]}, DAY)["calls"]
         assert len(got) == 1 and got[0]["now"][k] == v and got[0]["was"][k] != v, k
 
 
@@ -157,6 +162,7 @@ def test_nothing_in_the_state_file_goes_missing_unnamed():
     assert look(text.replace("### 5 am check\n", ""))["odd"] == ["Colorado, the text above its first part"]
     assert look(text.replace("### Why\nOld", "###Why\nOld"))["wyoming"] == {"why": "Old."}
     assert look(text.replace("### Why\nOld", "### \nOld"))["odd"] == ["Wyoming, a part with no name"]
+    assert look(text.replace("## Colorado", "# Colorado"))["odd"] == ["# Colorado (2026-12-23)"] and look(text.replace("## Utah", "##Utah"))["odd"] == ["Colorado, ##Utah (2026-12-23, afternoon)"]
     assert look(text.replace("## Wyoming", "# Wyoming"))["odd"] == ["Utah, # Wyoming (2026-12-23)"]
     assert look(text.replace("### Our numbers", "### Why"))["colorado"]["why"] == "- **x**\n\nBecause."
     assert set(look(text.replace("## Utah (2026-12-23, afternoon)", "## Utah (2026-12-24)"))) == {"colorado", "wyoming", "notes", "odd"}, "one wrong date hides one state"
