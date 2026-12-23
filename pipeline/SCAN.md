@@ -2,6 +2,19 @@
 
 Two scheduled tasks on Aybars's PC write the web app's words, snow numbers and calls by this file: the **10 am update** (after the expert posts) and the **5:15 pm update** (17:17 MT, after the 12z runs). The short 5 am check: `pipeline/SCAN-5AM.md`. Change steps here, not in the task prompts. Tiers and rules: `ROADMAP.md` §1–3 (read it). Why a step exists: `pipeline/SCAN-NOTES.md`, same headings. **The notes aren't part of the run's read**, but for one section: **through Sat Jan 2 2027 each update also makes the brief**, by its [Side-by-side week](SCAN-NOTES.md#side-by-side-week).
 
+## What your prompt's words mean here
+The task prompts were written for the old brief and can't be changed. **Where a prompt and this file differ, this file wins.**
+
+| The prompt says | Do |
+|---|---|
+| "Read", "Think" and "Write" sections | The Morning list [below](#run-order), whole |
+| "Afternoon second look" | [The 5:15 pm update](#the-515-pm-update-1717-mt), whole. There is no light or full look and no practice mode: ignore an "Afternoon look" line |
+| Today's brief doesn't exist: one line, change nothing | Don't stop: "10 am missed" [below](#late-missed-twice-or-refused) |
+| Write the brief, append `## Afternoon update` | Write `live/states.md` and `live/overview.md`; [code makes the brief](SCAN-NOTES.md#side-by-side-week) from them |
+| Finish with the brief or update, "section 3.1", "a quiet day is short" | [Write step 8](#write-step-8-final-message) is the message; a quiet day keeps [every part](#rules-for-the-writing) |
+
+**No `live/states.md` yet (the first run by this file, 10 am or 5:15 pm):** write it whole, all three states with Why, Skiing, Days and Sources, and every section of `live/overview.md`; "what changed" is against the newest brief. A brief from this morning stays as it is: 10 am was not missed, and its `Inputs as issued:` line goes into `## Notes` unchanged.
+
 ## Run order
 The linked section is the step.
 
@@ -19,7 +32,7 @@ The linked section is the step.
 11. [Inputs as issued](#inputs-as-issued).
 12. Words: [state detail](#write-step-1-the-state-detail) first, then the [overview](#the-web-apps-overview), which restates it; [radar line](#write-step-2-radar-line).
 13. [Thursday season note](#write-step-5-thursdays-the-weekly-season-note); [system problem](#write-step-6-system-problems).
-14. [Finish](#write-step-7-check-save-then-commit): check, save, preflight, commit; [message](#write-step-8-final-message).
+14. [Finish](#write-step-7-check-save-then-commit): check, save, pre-push check, commit; [message](#write-step-8-final-message).
 
 **Afternoon** (the 5:15 pm update: tomorrow first, then what moved): [its section](#the-515-pm-update-1717-mt).
 
@@ -30,9 +43,9 @@ First `git pull`, the clock (MT) and the dates in `live/states.md`:
 |---|---|
 | Run twice: this update's sections are already on `main` | Stop: `Already written.` |
 | 10 am late | Started 9 am to 3 pm: the 10 am update, all of it. Any other hour: stop, `10 am update missed.` |
-| 10 am missed (at 5:15 pm no section has today's date) | The 10 am list in full, `issue_record.py` included, with the 5:15 pm sources and Next ski day. Headings `, afternoon`, rows `/afternoon` |
+| 10 am missed (at 5:15 pm no section has today's date, and there is no `live/briefs/<today>.md`) | The 10 am list in full, `issue_record.py` included, with the 5:15 pm sources and Next ski day. Headings `, afternoon`, rows `/afternoon` |
 | 5:15 pm late | Started before 9 pm: all of it. To midnight, 10 am missed or not: words and a `call` row, no other row, no `issue_record.py`; our numbers named by the day logged. After midnight: stop |
-| Push refused | Fetch, rebase (keep both runs' rows), `preflight.py` again, push; no second `save_update.py` unless words or rows changed. Never force. Another run has written this update: push nothing. No network: every 5 minutes, 6 times, then the message, `Not saved to GitHub` first |
+| Push refused | Fetch, rebase (keep both runs' rows), the [pre-push check](#write-step-7-check-save-then-commit) again, push; no second `save_update.py` unless words or rows changed. Never force. Another run has written this update: push nothing. No network: every 5 minutes, 6 times, then the message, `Not saved to GitHub` first |
 
 ## 1. Read (text first, images last; read each thing once)
 
@@ -412,7 +425,7 @@ With every row and word written, in this order:
 1. Through Jan 2: make the brief ([Side-by-side week](SCAN-NOTES.md#side-by-side-week)), then `python3 pipeline/brief_check.py --issued <today>` (5:15 pm: add `--afternoon`). Fix each MISS in `live/states.md`, `live/overview.md` or the rows, never in the brief, and make the brief again; one you can't fix is named in Data gaps. Look at each CHECK BY HAND. It never holds an update back.
 2. Look yourself: every section dated for this update; every state has Why, Skiing, Days and Sources.
 3. `python3 pipeline/save_update.py`; again after any later edit.
-4. `python3 pipeline/preflight.py`, last before every push. Fix each line it names and run it again (words or rows changed: from item 1); one you can't fix goes in Data gaps, and you push all the same.
+4. **Pre-push check**, last before every push: `python3 pipeline/preflight.py`; if that file doesn't exist, `python3 pipeline/test_experts_log.py`. Fix each line it names and run it again (words or rows changed: from item 1); one you can't fix goes in Data gaps, and you push all the same.
 5. One commit with the rows, both word files, the `live/updates/` file item 3 named and the `.inputs.json` (`Update YYYY-MM-DD 10 am` or `… 5:15 pm`). Push to `main`; [refused](#late-missed-twice-or-refused).
 
 ### Write step 8: final message
@@ -423,7 +436,7 @@ His phone shows the first line. In this order:
 4. The app: `https://tefla1337.github.io/Storm-chaser/`. Through Jan 2 also the brief's GitHub link.
 
 ## The 5:15 pm update (17:17 MT)
-Every day. Steps as above, but:
+The prompt's "Afternoon second look". Every day. Steps as above, but:
 
 1. [Dispatch](#dispatch-first), then the [trial check](#short-range-guidance-trial), new candidates since 10 am included. A trip now a [live trip](#draft-call-and-live-trips) for the first time gets what it would at 10 am.
 2. Read, text first, while the branches build. **Every source is quoted with its time.**
@@ -434,7 +447,7 @@ Every day. Steps as above, but:
 | NWS discussions | The afternoon issue (Salt Lake about noon to 1 pm, the others 2:30 to 5 pm), in place of the morning's; its parts can be a day apart, so each by its own "Issued" line |
 | `PMDEPD`, `PMDMRD` | The early-afternoon issue |
 | `flow`: `trend.md`, `nbm.md`, `nws.md`; `plumes`: `alta.md` | 12z IFS, AIFS, GEFS; NBM 22z or 23z; each NWS grid's own issue time. Name a 12z run that isn't in; don't wait |
-| `flow` `latest/hours.md` | **Every day**, after the dispatch has published: when the next ski day's snow falls. Its first line under the title sets HRRR against NBM. "Big gap": say so in one line, both numbers. "Can't compare", or a line not naming that day, is not "no gap". It says neither model is right and moves no number of ours |
+| `flow` `latest/hours.md` | **Every day**, after the dispatch has published: when the next ski day's snow falls. Its first line under the title sets HRRR against NBM. "Big gap": one bullet under Colorado's Next ski day (none there: its Why), the resort and both numbers. "Can't compare", or a line not naming that day, is not "no gap". It says neither model is right and moves no number of ours |
 | [`fam_total.py`](#always) | After the fetch, not before: its readings land about 8 minutes after a dispatch. The 12z charts are late about half the time: normal, never waited for |
 | Resort reports | From `live/reported.csv`; reopen a page only for a resort logged `estimated` |
 | Forecasters' posts, WeatherBell | Not reopened, unless a window is flagged (a call that could change, or a storm clearly stronger or weaker): then any new post and what bears on that window |
@@ -468,7 +481,7 @@ The first time a trip to Utah or Jackson is a [live trip](#draft-call-and-live-t
   - `ref` is that product's `path` copied whole from the branch's `nws/index.csv`, never built from a time: a corrected or amended product carries a suffix (`nws/AFDPIH/2026-12/AFDPIH_202612110049Z_CCA.txt`). `issued_utc` is the same row's. Not on the branch yet: dispatch `experts` and wait for the row.
   - `url` is IEM's own permalink for that product (`https://mesonet.agron.iastate.edu/wx/afos/p.php?pil=<PIL>&e=<YYYYMMDDHHMM>`), taken from IEM, not from the file name: the two times can differ by 1-3 minutes. IEM down: use the path's time in the link and say so in `note`.
 - **Public repo and copyright (the one home for this rule).** NWS, WPC and CPC text is public domain and is kept whole on the `experts` branch. OpenSnow (paid), Jim's blog and Seth's and Chris's Facebook posts: in the repo only our own summary, at most one verbatim quote of 25 words or fewer per post, the numbers and the link. Never their full text, anywhere in the repo.
-- **Write** with Python's `csv` module (`csv.writer(open('live/experts.csv', 'a', newline='')).writerow([...])`), never by hand. `preflight.py` checks the file ([Write step 7](#write-step-7-check-save-then-commit)).
+- **Write** with Python's `csv` module (`csv.writer(open('live/experts.csv', 'a', newline='')).writerow([...])`), never by hand. The pre-push check reads the file ([Write step 7](#write-step-7-check-save-then-commit)).
 
 ## Method version
 Every row in `live/forecasts.csv` says which method made it and who wrote it.

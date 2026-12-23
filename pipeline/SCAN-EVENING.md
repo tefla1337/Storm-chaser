@@ -149,7 +149,7 @@ How each row is graded: `pipeline/score_forecasts.py` header, "Evening edition" 
 - The expert log's `scan` column has only `morning` and `afternoon`: the evening writes `afternoon`.
 
 ## 6. Trial week
-Sun Dec 27 to Sat Jan 2 (default). The morning scan and the afternoon look run exactly as now. **The morning brief is the one he acts on and the one that counts.** The quiet morning log is not trialled: the full scan does its work.
+Planned for Sun Dec 27 to Sat Jan 2; never run (superseded Dec 23). The morning scan and the afternoon look run exactly as now. **The morning brief is the one he acts on and the one that counts.** The quiet morning log is not trialled: the full scan does its work.
 
 **Evening write-up, 17:47** (after the 17:17 look has finished). All of section 1 is done in a scratch copy, `/tmp/eve`, where `live/` and `TODO.md` are set back to last midnight: the scripts work there unchanged and this morning's call isn't in it. Only `live/evening/` goes back to the repo.
 **Start**, in the clone's folder. **No `--evening` gate:** it answers STOP until the switch. This is the gate instead: no `READY` (started before 17:00 or from 21:00 on, today's already there, or an error) means stop, `No trial evening today: <why>.`
@@ -163,6 +163,7 @@ for f in forecasts timing decisions; do [ ! -e live/evening/$f.csv ] || cat live
 **Then section 1 from step 1, every command run in `/tmp/eve`**, with these differences:
 - **Until the finish, don't open:** anything under the real clone's `live/`; today's commits (`git log`, `git diff`) or the repo's GitHub pages; the app, or `app.json` beyond `sites.<CODE>.days`; the season note beyond availability; the scorecard beyond its top lines. "Yesterday's call" is `live/evening/<yesterday>.md` (the first evening: yesterday's brief).
 - **Every `writer` ends `/evening-trial`**, decision rows too. **Step 2:** no rows for today: say so in Data gaps and go on; don't do the morning log's steps. **Step 8:** no blind forecast. **Step 10:** no `jackson_shadow.py`. **Step 11:** no "Did you ski" line. **Step 13:** `issue_record.py --replace`; a system problem goes in the message, not in `IMPROVE.md`.
+- **Step 12, the overview:** all of its sections, in the scratch copy; Finish puts the file in `live/evening/overview.md`, and the app keeps showing the morning's. "Yesterday's section" is that file as it stands (the first evening: the scratch copy's own).
 - **First line under the title:** `TRIAL evening write-up. The morning brief still counts; a scan or chat looking for the newest brief skips this file.` **Last line of the file:** `Trial run: started HH:MM, written HH:MM MT · brief_check: <misses, or none> · steps not done: <names, or none>`.
 - **`brief_check.py`:** expected, not misses: no "Afternoon look:"; the avalanche or road line of a GO whose day is over. It can't see these, so look: Tomorrow has all its parts, each Days line starts tomorrow, every number names its source and window, no "tomorrow" without the day's name.
 

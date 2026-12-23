@@ -114,13 +114,13 @@ item when it's done (CLAUDE.md, "One home per fact").
       Read Steamboat summit as the fourth big-day case (`IMPROVE.md`, "three biggest days").
 - [ ] **Thu Dec 24:** fill in what fell at Collins for the Dec 22 and Dec 23 report mornings in `research/backtest.md`, "Four flow
       claims", "This season so far" (`climo` branch, rows dated Dec 21 and 22). An illustration: no result changes.
-- [ ] **Sat Dec 26 2026, before the two-update week starts** (`DECISIONS.md`, Dec 23): the new `SCAN.md` steps, `pipeline/save_update.py` and the app's "What changed" and "Earlier" are merged and were tried on a real day. Ask Aybars: 5:07 or 5:45 for the 5 am check?
+- [ ] **Sat Dec 26 2026, two questions on the two updates** (running since PR 179's merge; `DECISIONS.md`, Dec 23). Ask Aybars: 5:07 or 5:45 for the 5 am check?
       (Winter Park and A-Basin are out by 5:10 on 3 and 1 of 8 mornings; default 5:07); and to take "a quiet day is short" out of the "Storm Chaser daily brief" prompt.
 - [ ] **Mon Dec 28:** verify `live/jackson-2026-12-25` (Fri–Sun mornings; fallback Tue Dec 29).
 - [ ] **Mon Mar 15 2027 (first weekday of daylight time):** check the Aspen pages' clock in `obs` `aspen/log.csv`: "Last
       refreshed" was `last_modified` (UTC) minus 7 h in every fetch through Dec 21; minus 6 h means the page moved to MDT. Record it in
       `pipeline/aspen_stations.py`'s header ("Station facts") before any row after Mar 14 is scored (`IMPROVE.md`, Aspen item).
-- [ ] **Sun Jan 3 2027, the app replaces the brief** (`DECISIONS.md`, Dec 23): after Dec 27 to Jan 2 with both, ask Aybars to stop the separate brief; then `pipeline/SCAN-NOTES.md`, "The Jan 3 switch". Needed first: the two-update steps, saved updates, the grading at 5:30 pm MT (its definitions reviewed before any result is read), and a missed-run alert for both updates.
+- [ ] **Sun Jan 3 2027, the app replaces the brief** (`DECISIONS.md`, Dec 23): after both have run through Jan 2, ask Aybars to stop the separate brief; then `pipeline/SCAN-NOTES.md`, "The Jan 3 switch". Needed first: the two-update steps, saved updates, the grading at 5:30 pm MT (its definitions reviewed before any result is read), and a missed-run alert for both updates.
 - [ ] **Sun Jan 3 2027:** Short-range trial ends: review it (`pipeline/REVIEW.md`), reweigh `model-trust.md` "Inside 60
       hours" (at Copper and A-Basin, snow from the resort rows of the scorecard's "RRFS and HRRR at two points"; the runs since Dec 11 are filled in, but counted reports start Dec 15, so a cell reaches its 20 rows on Jan 3 only if no morning is missed), ask Aybars to renew, narrow or drop; empty `rrfs_sites` if dropped; cut the trial section of
       `SCAN.md` down to what survives.
