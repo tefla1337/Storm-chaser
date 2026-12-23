@@ -467,7 +467,9 @@
               ? `${g(own.ml)}" on the report, our call`
               : m?.nbm != null
                 ? `${amount(m.nbm)} on the report (NBM, 24 h)`
-                : "",
+                : d === D.today
+                  ? "24-hour report not in yet"
+                  : "",
           /* To first chair, so nothing between the 5 am report and the lifts drops out; then the part the report itself can hold. */
           since = t ? `${g(t.inches[0])}"` : sum(c, 0, 1),
           by5 =
@@ -480,7 +482,7 @@
                   : "";
         return `<div class="nx"><h3>${esc(s.name)}</h3><p><b>${since || "–"}</b><small>${by5}</small><small>${total}</small></p><p><b>${t ? `${g(t.inches[1])}"` : sum(c, 2, 3) || "–"}</b><small>${t ? "our split of the day" : part(c, 2) && part(c, 3) ? `${part(c, 2)} by noon` : ""}</small></p><div class="wx">${
           w
-            ? `<span class="tag ${w.tag}">${TAG[w.tag]}</span><span>${esc(cap(w.why.join(", ")))}</span><small>${minus(w.lo)} to ${minus(w.hi)}°, feels ${minus(w.feel)}° midday, gusts ${w.gust} mph</small>`
+            ? `<span class="tag ${w.tag}">${TAG[w.tag]}</span><span>${esc(cap(w.why.join(", ")))}</span>${lightHours(w.light)}<small>${minus(w.lo)} to ${minus(w.hi)}°, feels ${minus(w.feel)}° midday, gusts ${w.gust} mph</small>`
             : `<small>No full NWS forecast for this day.</small>`
         }</div></div>`;
       })
@@ -494,8 +496,14 @@
         ? `Snow ranges run from the lower to the higher of two short-range models (${runs}). New since lifts closed runs from 4 pm ${wd(plus(d, -1))} to first chair, about 9 am ${wd(d)}; the 24-hour number stops at the morning report, about 5 am. Lifts run 9 am to 4 pm. TR is a trace, under a quarter inch. Only NBM gives the 24-hour number, from another part of that model, so the two can differ a little.`
         : "The short-range models aren't in right now, so there is no split of the snow by time of day."
     }</p>
+    ${list.some((c) => (D.sites[c].days || []).find((x) => x.d === d)?.light) ? `<p class="small suns-key"><span class="suns"><i class="good"></i></span> good light <span class="suns"><i class="soft"></i></span> some shadow <span class="suns"><i class="flat"></i></span> flat: one dot an hour, 9 am to 3 pm. This is direct sun in the HRRR model (${mt(D.runs.light)} run), so it can tell thin cloud from thick. At two mountain weather stations, Nov 15 to Dec 21, it caught 25 of 33 mostly flat days the evening before and called 3 of 41 others flat.</p>` : ""}
     <div class="two ways"><div><h3>Avalanche danger, backcountry</h3>${danger(d, list)}</div><div><h3>Getting there</h3>${roads()}</div></div></section>`;
   }
+  /* Seven small suns, 9 am to 3 pm: full for good light, half for some shadow, empty for flat (app_light.py). */
+  const lightHours = (h) =>
+    h
+      ? `<span class="suns" role="img" aria-label="${h.map((x, i) => `${((i + 8) % 12) + 1} ${i < 3 ? "am" : "pm"} ${x}`).join(", ")}">${h.map((x, i) => `<i class="${x}" data-tip="${esc(`<b>${((i + 8) % 12) + 1} ${i < 3 ? "am" : "pm"}</b>${{ good: "Good light: clear shadows", soft: "Some shadow", flat: "Flat: no direct sun" }[x]}`)}"></i>`).join("")}</span>`
+      : "";
   /* One line per danger level, the resorts it covers together. The rating for the day shown when it is out, else today's, and the line says so. */
   function danger(d, list) {
     if (!D.avalanche) return `<p>The avalanche feed didn't load. Read ${links3()} yourself.</p>`;
@@ -571,7 +579,7 @@
       )
       .join("")}</div></div>`;
   }
-  const weekNote = `<p class="small">From the National Weather Service forecast for each mountain. Nice: some sun, gusts under 30 mph, feels 5° or warmer. Rough: gusts of 45 or more, feels −18° or colder, rain, or flat light with wind or cold. "Flat light likely" is our reading of the cloud and snow forecast. New snow doesn't count toward the word; 1" or more on the morning report (NBM) is written under it. Past the third day, treat it as a first look.</p>`;
+  const weekNote = `<p class="small">From the National Weather Service forecast for each mountain. Nice: some sun, gusts under 30 mph, feels 5° or warmer. Rough: gusts of 45 or more, feels −18° or colder, rain, or flat light with wind or cold. Light comes from the direct sun in the HRRR model for the first day or two; after that, "flat light likely" is our reading of the cloud and snow forecast. New snow doesn't count toward the word; 1" or more on the morning report (NBM) is written under it. Past the third day, treat it as a first look.</p>`;
   function today() {
     const b = D.brief,
       /* The headline is the lead's own bold opening. Under it the overview, then what the afternoon look added. */
@@ -631,7 +639,7 @@
     ["JHRV", "Jackson"],
   ];
   const skiForm = (d) =>
-    `<form class="ski" data-day="${d}">${d ? "" : `<label>Day<input type="date" name="day" required max="${D.today}" value="${D.today}"></label>`}<label>Where<select name="where"><option value="">Pick a resort</option>${PLACES.map(([c]) => `<option value="${c}">${esc(D.sites[c].name)}</option>`).join("")}<option value="Snowbird|Utah">Snowbird</option><option value="Other|Colorado">Somewhere else in Colorado</option><option value="Other|Utah">Somewhere else in Utah</option><option value="Other|Jackson">Somewhere else in Wyoming</option><option value="no">${d ? "I didn't ski" : "I didn't ski that day"}</option></select></label><fieldset><legend>Worth it? 1 is no, 5 is yes</legend>${[1, 2, 3, 4, 5].map((n) => `<label class="chip"><input type="radio" name="worth" value="${n}">${n}</label>`).join("")}</fieldset><label class="wide">Anything to remember<textarea name="note" rows="2" maxlength="350" placeholder="Snow, crowds, wind"></textarea></label><div class="row wide"><button class="btn">Send it</button><span class="small" role="status">Opens GitHub with your answer filled in. Press Create there and it goes in the log, which is public.</span></div></form>`;
+    `<form class="ski" data-day="${d}">${d ? "" : `<label>Day<input type="date" name="day" required max="${D.today}" value="${D.today}"></label>`}<label>Where<select name="where"><option value="">Pick a resort</option>${PLACES.map(([c]) => `<option value="${c}">${esc(D.sites[c].name)}</option>`).join("")}<option value="Snowbird|Utah">Snowbird</option><option value="Other|Colorado">Somewhere else in Colorado</option><option value="Other|Utah">Somewhere else in Utah</option><option value="Other|Jackson">Somewhere else in Wyoming</option><option value="no">${d ? "I didn't ski" : "I didn't ski that day"}</option></select></label><fieldset><legend>Worth it? 1 is no, 5 is yes</legend>${[1, 2, 3, 4, 5].map((n) => `<label class="chip"><input type="radio" name="worth" value="${n}">${n}</label>`).join("")}</fieldset><label class="wide">Anything to remember<textarea name="note" rows="2" maxlength="350" placeholder="Snow, light, wind, crowds"></textarea></label><div class="row wide"><button class="btn">Send it</button><span class="small" role="status">Opens GitHub with your answer filled in. Press Create there and it goes in the log, which is public.</span></div></form>`;
   addEventListener("submit", (e) => {
     const f = e.target.closest?.("form.ski");
     if (!f) return;

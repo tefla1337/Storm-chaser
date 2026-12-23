@@ -79,9 +79,21 @@ def main(cache):
         got = dict(pool.map(pull, jobs, chunksize=7))
     truth = measured()
     lines = {"beam": lambda v: v < al.SHINES, "cloud": lambda v: v >= CLOUDY, "hcloud": lambda v: v >= CLOUDY}
+    best = {}
+    for (name, t), b in truth.items():
+        best[name, t.hour] = max(b, best.get((name, t.hour), 0))
+    shaded = {k for k, b in best.items() if b < al.SHINES}
+    report(got, truth, lines, set())
+    print(f"\nAdded after the first reading: without {sorted(shaded)}, UTC hours when the station never saw the sun on any day (shade, not cloud)")
+    report(got, truth, lines, shaded)
+
+
+def report(got, truth, lines, shaded):
     for when, back, rules in (("day one", 0, ("beam", "cloud", "hcloud")), ("day two", 1, ("beam", "hcloud"))):
         rows = []
         for (name, t), b in sorted(truth.items()):
+            if (name, t.hour) in shaded:
+                continue
             run = t.replace(hour=0) - dt.timedelta(back)
             f, v = int((t - run) / H), {}
             for r in rules:
@@ -95,7 +107,20 @@ def main(cache):
             for place in ("both", *STATIONS):
                 s, a, n, c, m = skill([(x[3][r], x[2]) for x in rows if place in ("both", x[0])])
                 print(f"  {r:7}{place:17} skill {s:.2f}   flat hours caught {a} of {n}, clear hours called flat {c} of {m}")
+        days = {}
+        for name, d, was, v in rows:
+            days.setdefault((name, d), []).append((v["beam"], was))
+        days = [(sum(a for a, _ in x) > len(x) / 2, sum(b for _, b in x) > len(x) / 2) for x in days.values()]
+        print("  days mostly flat, by beam: skill {:.2f}, caught {} of {}, clear days called flat {} of {}".format(*skill(days)))
 
 
 if __name__ == "__main__":
     main(sys.argv[1])
+
+# RESULT (Dec 23 2026). HRRR's direct sun passed on both days and is what the app uses.
+#   Day one, both stations: beam 0.44, NBM cloud 0.06, HRRR cloud 0.37. Day two: beam 0.38, HRRR cloud 0.28. The beam was ahead at each station too.
+#   Whole days (more than half the hours flat): caught 25 of 33 the evening before, and called 3 of 41 clear days flat; a day further out 22 of 33 and 4 of 41.
+#   Found after the first reading: Boulder never sees the sun in the hour ending 3 pm, on any day, so that hour's "flat" is shade. Left out, the beam is at 0.52
+#   and the order is the same. Weakest at Boulder: 22 of 55 flat hours caught, so a good reading there is no promise.
+#   NBM cloud seldom reaches 87.5%, so most of its misses are the page's old line being set too high, not a bad cloud forecast.
+#   Not tested: the seven-hour day words themselves, the resorts, snowy hours apart, any other winter.
