@@ -3,7 +3,7 @@
 
 Usage:
     range_width.py counts <research-data checkout>                          how many wet windows; no gauge is read
-    range_width.py past   <research-data checkout> <out.md> --reviewed      past winters, ECMWF and GEFS together
+    range_width.py past   <research-data checkout> <forecasts.csv> <out.md> --reviewed      past winters, ECMWF and GEFS together
     range_width.py briefs <forecasts.csv>                                   how wide our logged ranges are; no result is read
     range_width.py utah   <runs-<season> checkout> [<alta daily csv> --read]   this winter's Utah ranges: counts only, or the one reading
 
@@ -26,7 +26,6 @@ import numpy as np
 import ens_score as es
 
 WET = 0.50
-TOL = 0.05                                   # SNOTEL reads to 0.1"
 DRAWS, SEED = 2000, 20261223
 KINDS = ("as is", "stretched", "fixed share")
 REG = {p: i for i, ps in enumerate(es.REGIONS.values()) for p in ps}
@@ -114,7 +113,7 @@ def tally(d, kind, pick=None):
     lo, hi = (v[k] for v in d["r"][kind])
     y, w = d["y"][k], equal_regions(d["region"][k], d["w"][k])
     w = w / w.sum()
-    up, dn = y > hi + TOL, y < lo - TOL
+    up, dn = y > hi, y < lo
     score = (hi - lo + PENALTY * (np.maximum(y - hi, 0) + np.maximum(lo - y, 0))) / d["mid"][k]
     return float(w @ ~(up | dn)), float(w @ up), float(w @ dn), float(w @ score)
 
@@ -150,7 +149,7 @@ def read_width(share, r95):
 
 def read_fix(share, by_winter, gain95):
     """Does a widened range work on winters it was not fitted on? gain95: as-is score minus the widened range's."""
-    held = .74 <= share <= .87 and all(s >= .60 for s in by_winter)
+    held = .72 <= share <= .88 and all(s >= .55 for s in by_winter)
     if held and gain95[0] > 0:
         return "Works"
     return "Holds, not shown better" if held else "Does not hold"
@@ -184,7 +183,8 @@ def storms(c, d, days):
     return n
 
 
-def past(data, seasons=es.NEW, old=es.OLD, n=DRAWS):
+def past(data, ours=None, seasons=es.NEW, old=es.OLD, n=DRAWS):
+    ours = ours or {}
     table, _ = es.load(data, old + seasons)
     L = ["# How wide should a range be? Past winters", "",
          "Rules: `research/PLAN.md` section 16. Script: `pipeline/range_width.py`. Water at gauges, not snow. Windows whose middle was 0.50\"+; an honest 80% range holds 80%.", ""]
@@ -218,14 +218,17 @@ def past(data, seasons=es.NEW, old=es.OLD, n=DRAWS):
                 thirds.append(f"{-wquant(-r, w, .9):.2f} to {wquant(r, w, .9):.2f}")
             fa, i = d["fac"], d["row"]
             allw = equal_regions(d["region"], d["w"]) / len(np.unique(d["region"]))
-            out = allw @ ((d["y"] > c.hi[i] * fa + TOL) | (d["y"] < c.lo[i] * fa - TOL))
+            out = allw @ ((d["y"] > c.hi[i] * fa) | (d["y"] < c.lo[i] * fa))
             split = (np.abs(c.e - c.g)[i] * fa >= es.SPLIT_GAP) & (np.maximum(c.e, c.g)[i] >= es.SPLIT_RATIO * np.minimum(c.e, c.g)[i])
             tail.append((win, f, f95, np.median(lo / d["mid"]), np.median(hi / d["mid"]), diff, read_spread(diff), thirds, out,
                          split, tally(d, "as is", split)[0], tally(d, "fixed share", split)[0]))
         L += ["", "### The widths, as shares of the middle", "",
-              "| Days | As is, typical | What 80% of windows did | 95% range of each end | Stretch needed, below / above |", "|---|---|---|---|---|"]
+              "| Days | As is, typical | What 80% of windows did | 95% range of each end | Our briefs' typical range | Low side / high side | Stretch needed, below / above |", "|---|---|---|---|---|---|---|"]
         for win, f, f95, a, b, *_ in tail:
-            L.append(f"| {win} | {a:.2f} to {b:.2f} | **{f[2]:.2f} to {f[3]:.2f}** | {f95[2][0]:.2f} to {f95[2][1]:.2f}; {f95[3][0]:.2f} to {f95[3][1]:.2f} | {f[0]:.2f} / {f[1]:.2f} |")
+            v = np.median(ours[win], axis=0) if ours.get(win) and ss == seasons else None
+            mine = " | " if v is None else (f"{v[0]:.2f} to {v[1]:.2f} ({len(ours[win])}) | "
+                                            f"{read_side(v[0], f95[2], True)} / {read_side(v[1], f95[3], False)}")
+            L.append(f"| {win} | {a:.2f} to {b:.2f} | **{f[2]:.2f} to {f[3]:.2f}** | {f95[2][0]:.2f} to {f95[2][1]:.2f}; {f95[3][0]:.2f} to {f95[3][1]:.2f} | {mine} | {f[0]:.2f} / {f[1]:.2f} |")
         L += ["", "### Does a wide day mean a less certain day?", "",
               "| Days | Fixed share's score minus stretched's, 95% | Reading | What 80% did: tightest third / middle / widest | Outside all 82 members (2.4% if honest) | On split days: windows, as is, fixed share |", "|---|---|---|---|---|---|"]
         for win, _, _, _, _, diff, word, th, out, split, a, b in tail:
@@ -262,7 +265,7 @@ def counts(data):
 
 # ---------- our own logged ranges ----------
 def briefs(path):
-    """Median low and high over most likely, by days from issue to first report morning. Widths only: no report is read."""
+    """{window: [(low, high) over most likely]} by days from issue to first report morning; most likely 3"+. Widths only: no report is read."""
     rows = [r for r in csv.DictReader(x for x in open(path) if not x.startswith("#")) if r.get("source") in ("system", "")]
     got = {}
     for r in rows:
@@ -275,9 +278,14 @@ def briefs(path):
             w = next((w for w in es.WINDOWS if int(w[0]) <= lead <= int(w[2])), None)
             if w:
                 got.setdefault(w, []).append((lo / ml, hi / ml))
-    for w in es.WINDOWS:
-        v = np.array(got.get(w, []))
-        print(f"days {w}: " + (f"{len(v)} ranges, median {np.median(v[:, 0]):.2f} to {np.median(v[:, 1]):.2f} of the most likely" if len(v) else "none"))
+    return got
+
+
+def read_side(ours, r95, low):
+    """One end of our median range against the 95% range of the fixed share's same end."""
+    if r95[0] <= ours <= r95[1]:
+        return "in line"
+    return "narrower" if (ours > r95[1]) == low else "wider"
 
 
 # ---------- this winter's Utah ranges ----------
@@ -356,12 +364,14 @@ def utah(folder, daily=None, today=None):
 def main(a):
     if len(a) == 2 and a[0] == "counts":
         counts(pathlib.Path(a[1]))
-    elif len(a) >= 3 and a[0] == "past":
-        if a[3:] != ["--reviewed"]:
+    elif len(a) >= 4 and a[0] == "past":
+        if a[4:] != ["--reviewed"]:
             sys.exit("the rules and this code are reviewed before any result is read (section 16): add --reviewed once they are")
-        pathlib.Path(a[2]).write_text(past(pathlib.Path(a[1])))
+        pathlib.Path(a[3]).write_text(past(pathlib.Path(a[1]), briefs(a[2])))
     elif len(a) == 2 and a[0] == "briefs":
-        briefs(a[1])
+        for w, v in sorted(briefs(a[1]).items()):
+            m = np.median(v, axis=0)
+            print(f"days {w}: {len(v)} ranges, median {m[0]:.2f} to {m[1]:.2f} of the most likely")
     elif a and a[0] == "utah" and (len(a) == 2 or (len(a) == 4 and a[3] == "--read")):
         utah(a[1], a[2] if len(a) == 4 else None)
     else:

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Checks for the range-width test (research/PLAN.md section 16). Invented data only; no network, no pytest.
-Run: python3 pipeline/test_range_width.py   (exits 1 on the first failure)"""
+Run: python3 pipeline/test_range_width.py   (exits 1 on the first failure)
+     python3 pipeline/test_range_width.py tries   section 16's "What it can see": 100 invented sets of winters a line"""
 import datetime as dt
 import json
 import pathlib
@@ -23,7 +24,7 @@ def check(cond, what):
     print(f"ok    {what}")
 
 
-def table(seed, spread=1.0, told=True, bias=1.0, wins=("3-5",), n=150):
+def table(seed, spread=1.0, told=True, bias=1.0, wins=("3-5",), n=150, size=.6):
     """Truth and 82 members drawn alike around a centre that lasts 3 days. spread: the members' share of the true scatter. told: the members know which
     days are uncertain; if not, their scatter is unrelated to the day's."""
     rng = np.random.default_rng(seed)
@@ -32,7 +33,7 @@ def table(seed, spread=1.0, told=True, bias=1.0, wins=("3-5",), n=150):
         for w in wins:
             rows = {p: [] for p in ps}
             for s in es.NEW:
-                centre = np.repeat(rng.gamma(1.0, .6, n // 3), 3)
+                centre = np.repeat(rng.gamma(1.0, size, n // 3), 3)
                 sig = np.repeat(rng.choice([.2, .8], n // 3), 3)
                 err = np.repeat(rng.normal(size=n // 3), 3)
                 seen = sig if told else np.repeat(rng.choice([.2, .8], n // 3), 3)
@@ -50,6 +51,27 @@ def run(t, n=150):
     d = rw.ranges(c)
     return c, d, rw.redraw(c, t, "3-5", n)[0]
 
+
+def one_try(a):
+    spread, seed = a
+    _, d, r = run(table(1000 + seed, spread, size=.3), 200)
+    by = {k: [rw.tally(d, k, d["season"] == s)[0] for s in es.NEW] for k in rw.KINDS}
+    fix = [rw.read_fix(rw.tally(d, k)[0], by[k], rw.pct(r["as is"][:, 3] - r[k][:, 3])) for k in rw.KINDS[1:]]
+    return spread, len(d["y"]), rw.read_width(rw.tally(d, "as is")[0], rw.pct(r["as is"][:, 0])), *fix, \
+        rw.read_spread(rw.pct(r["fixed share"][:, 3] - r["stretched"][:, 3])), np.array([rw.tally(d, k)[0] for k in rw.KINDS])
+
+
+if sys.argv[1:] == ["tries"]:
+    import collections
+    from concurrent.futures import ProcessPoolExecutor
+    with ProcessPoolExecutor() as ex:
+        got = list(ex.map(one_try, [(s, i) for s in (1.25, 1, .8, .6, .4) for i in range(100)]))
+    for s in (1.25, 1, .8, .6, .4):
+        g = [x for x in got if x[0] == s]
+        print(f"members with {s} of the true scatter, {np.mean([x[1] for x in g]):.0f} wet windows; held as is / stretched / fixed", np.mean([x[5 + 1] for x in g], axis=0).round(2))
+        for i, what in ((2, "as is"), (3, "stretched"), (4, "fixed share"), (5, "spread")):
+            print("   ", what, dict(collections.Counter(x[i] for x in g).most_common()))
+    sys.exit()
 
 # --- the pieces ---
 x = np.arange(1, 83.0)[None]
@@ -94,8 +116,10 @@ check(rw.read_spread(rw.pct(r["fixed share"][:, 3] - r["stretched"][:, 3])) != "
 
 # --- the words ---
 check([rw.read_width(*v) for v in ((.7, (.6, .79)), (.7, (.6, .81)), (.9, (.82, .95)), (.8, (.73, .87)))] == ["Too narrow", "Not settled", "Too wide", "About right"], "width words")
-check([rw.read_fix(.8, (.7, .8, .9), (.1, .2)), rw.read_fix(.8, (.7, .8, .9), (-.1, .2)), rw.read_fix(.8, (.55, .9, .9), (.1, .2)), rw.read_fix(.7, (.7,), (.1, .2))]
+check([rw.read_fix(.8, (.7, .8, .9), (.1, .2)), rw.read_fix(.8, (.7, .8, .9), (-.1, .2)), rw.read_fix(.8, (.5, .9, .9), (.1, .2)), rw.read_fix(.7, (.7,), (.1, .2))]
       == ["Works", "Holds, not shown better", "Does not hold", "Does not hold"], "held-out words")
+check([rw.read_side(*v) for v in ((.5, (.2, .4), True), (.3, (.2, .4), True), (.1, (.2, .4), True), (1.7, (1.8, 2), False), (2.1, (1.8, 2), False))]
+      == ["narrower", "in line", "wider", "narrower", "wider"], "our ranges' words, side by side")
 check([rw.read_utah(9, 0), rw.read_utah(20, 12), rw.read_utah(20, 13), rw.read_utah(20, 20), rw.read_utah(20, 19)]
       == ["Too few", "Too narrow", "Not settled", "Too wide", "Not settled"], "this winter's words, exact chances")
 
@@ -126,7 +150,7 @@ two = [r for r in rw.votes(rw.utah_rows(tmp), 2)] + [r for r in rw.votes([r for 
 check(two[-1][3] == "2027011112", "two runs starting the same day: the later one")
 
 # --- the locks ---
-for args, what in ((["past", "x", "y"], "past winters are not scored before the review"), (["utah", str(tmp), "x"], "a daily file without --read is refused")):
+for args, what in ((["past", "x", "y", "z"], "past winters are not scored before the review"), (["utah", str(tmp), "x"], "a daily file without --read is refused")):
     check(subprocess.run([sys.executable, str(HERE / "range_width.py"), *args], capture_output=True).returncode != 0, what)
 try:
     rw.utah(tmp, "none.csv", today=dt.date(2027, 4, 29))
