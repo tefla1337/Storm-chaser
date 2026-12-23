@@ -79,11 +79,15 @@ process, advocate.
   the brief is written; (2) decide whether HRRR's amount should be shown at all for these two resorts, or timing only. Also
   owed in code: two tests in `pipeline/test_hrrr_nbm_same.py` (the eve/night outcome needs the Colorado pool; a run-day counts
   as named only when all its missing periods are), asked by the PR 127 code review. (Claude, Dec 22)
+- [accuracy] **By Jan 3 the resort snow grades will rest on dry mornings.** *Evidence:* Copper and A-Basin have 8 counted reports so far (Dec 15 to 22;
+  Dec 12 to 14 are `history` rows and don't count), and 3 of the 8 had any snow (`live/reported.csv`). The scorecard's "RRFS and HRRR at two points"
+  prints an average error at 20 rows, dry mornings included, so it can look good on days nothing fell. *Proposal:* before anyone reads it, add the count
+  of mornings with 1"+ reported or forecast beside each snow row, and let the Jan 3 review name no winner from fewer than 20 of those. (Claude, Dec 22)
 - [accuracy] **Three Colorado resorts are still read 6 to 8 km off outside the NBM and NWS lanes.** Those two lanes read
   Copper (CO070), Arapahoe Basin (SCEC2) and Winter Park (CABTP) at the resort now (`fcst_point` in `pipeline/flow.json`). Left:
   (1) done Dec 22: RRFS and HRRR are also saved and scored at the resort (`rrfs_save.py` header, RESORT POINTS; scorecard "RRFS and
-  HRRR at two points"). Runs before that hold the plume site only; adding the resort to them is a dispatch with `fill_points`, about
-  0.5 GB a day of runs, on Aybars's yes. Every other RRFS and HRRR table still reads the plume site;
+  HRRR at two points"). Runs since Dec 11 hold both points
+  (filled Dec 22); earlier ones hold the plume site only. Every other RRFS and HRRR table still reads the plume site;
   (2) the NBM archives on `research-data` are at the plume sites, so `research/backtest.md` "Short range against NBM" still
   sets NBM 6 to 7 km from Copper and Arapahoe Basin; (3) rows logged before the change hold old-point values, shown apart on
   the scorecard; rebuilding them needs a pull of NOAA's NBM archive at the resort points (no stored run holds them), and no
