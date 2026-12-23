@@ -88,7 +88,7 @@ site's fcst_point is at the "old point" (old_point()). No old value is rebuilt o
 
 Method and writer (Aybars, Dec 17 2026; definitions and the version log: pipeline/SCAN.md "Method version").
 Each forecasts.csv row from Dec 17 2026 carries `method` (m1, m2, ...: the forecasting method version) and
-`writer` (<model>/<run>, run one of WRITER_RUNS, the evening ones under "Evening edition"; blind only on source blind). The scorer copies both onto the
+`writer` (<model>/<run>, run one of WRITER_RUNS, with "@HH:MM" from the two-update days on: "Standing forecast"; blind only on source blind). The scorer copies both onto the
 water and snow ledgers (appended columns, blank on older rows) and the scored files, and the snow section
 prints counted rows by method version (system rows) and by writer (system and blind). A blank label prints as
 "before versioning" on a row issued before M1_START and "unlabelled" from it; one that breaks the format as
@@ -131,71 +131,65 @@ Same-day revisions (Dec 22 2026). Fixed before any such row could be graded; no 
   Limit: a revision that also changes the window or the report mornings has a different key and stays a separate,
     counted row, so that storm day still counts twice in our tallies.
 
-Evening edition (Dec 23 2026; for Aybars's "Evening, plus 5 am on ski days", DECISIONS.md Dec 22). Written before any evening
-row existed. Off: EVENING_START is None and nothing below changes a number until it is set.
-  Switch: EVENING_START = the MT date of the first evening write-up that replaces the morning brief. One constant; the scorer,
-    check_freshness.py (missed-run alert, start and push gate) and the web app (through app_data.py) all read it. Merge it before that
-    day's morning. On that day no morning brief runs, only the quiet morning log, and the first evening is that evening. Every issue
-    day belongs to one edition: before the date = morning, from it on = evening.
-  Writers (`writer` = <model>/<run>): evening; evening-late (a catch-up run); evening-trial (trial week); 5am (the 5 am check).
-  What counts (system and system-day rows):
-    - Morning edition: every row as before, /afternoon rows included ("Same-day revisions"). An /evening or /evening-late row
-      from before the switch is a slip: listed, not counted.
-    - Evening edition: only /evening and /evening-late rows. Any other writer's row issued from the switch on (scan,
-      afternoon, chat, blank) is listed, not counted: "the first row counts" would let a midday chat row displace the
-      evening's. So is a row whose first report morning is the issue day or earlier: that report is already out. A blind row
-      counts as before.
-    - Two rows of one evening with the same key: the first counts, the later is a same-day revision. Unlike the morning
-      edition's, it is never a storm's final call either: of one evening's rows for the whole storm only the first can be, even
-      if that one has no snow range (or, for water, no usable number); then the storm keeps the call from before that evening.
-      Limit: the scorer can't tell two write-ups on one evening apart. check_freshness.py's gate is what stops the second;
-      if one lands anyway, a window or site only it called is counted as if the first had called it.
-    - A window an evening repeats the next day is a new row at a shorter lead and counts again, as every morning's did. The
-      evening logs every amount, changed or not, so no lead holds only the calls that moved. Rows of one storm are not
-      independent: read the storm count beside them.
-    - The 5 am check logs no forecast row; one it logs anyway is listed, not counted.
-  Never one rate over both editions. At 5 pm, 12 of the 24 h behind tomorrow's 5 am report are over; at 10 am, 5 h are. Both are
-    "lead 1" (leads stay whole days), so an evening rate should look better with no added skill, most at lead 1. Every
-    table of our rows prints once per edition, the evening's first, and each starts its counts, thin lines and reading sizes
-    at zero. The same-day pairing's "system" member (RRFS, HRRR, Blend) is the running edition's rows only.
-  Storms across the switch. Final calls: storms are formed from every row of both editions first, then the whole storm goes to
-    the edition of its final call (without one, of its first row): the call that would be graded had there been no switch, so
-    the split chooses nothing. The slices' independent storms are counted from each edition's own rows, so there such a storm
-    is in both, and the two counts are never added.
-  First reading ("First reading" below): the EVENING edition's slices, 30 rows and 30 storms counted from the switch; the
-    questions, their order and the Apr 30 2027 fallback stay. Why: it is the edition he will use, and the morning edition closes
-    after about two and a half weeks of rows, far too few storms ever to reach 30; its slices are described beside it. Cost,
-    accepted: reading size comes later, perhaps not before Apr 30.
-  NBM: the evening writes the day's one issue record (issue_record.py; the quiet morning log writes none), so its rows are held
-    against the NBM of that evening. Its ledger and frozen keys end "|evening", so a value frozen for a morning row never stands in.
-  Expert and model rows pair with our evening row of the same issue day, site and mornings, as now. A post read that morning is
-    then about 7 to 10 h older than our number, and our run has read it: the pairs favour us more than the
-    morning edition's did, and are no evidence that we beat a forecaster. Pairing with the evening before instead would favour the
-    forecaster by about 17 h. `nws` rows are made in the evening run from that evening's grid, except tomorrow morning's: its
-    first step is over, so it comes from a grid fetched before 11 am MST (nws_rows.py), 6 h or more older than our number. The
-    Jackson shadow reads one fixed NBM run whatever the hour: not split.
-  Time: a write-up counts as that evening's if it STARTS by 21:00 MT (check_freshness.EVENING_LATEST). Until then no
-    00z run is in (flow branch fetch times, Dec 17-23: one GEFS at 21:17, every other after midnight). One from about 19:00 to
-    20:00 has the 18z ensembles a 17:15 run lacks: accepted, to lose fewer evenings. A start from 18:00 is /evening-late: same
-    pile, and the writer line counts it apart. A run that started in time has until 22:00 to write its issue record, and may
-    push after that: a run told "words only" writes no record, so the record says which kind of run it was, and the push gate
-    and the scorer ask the same question of it (written on the issue date, 16:00 to before 22:00 MT). No such record = the rows
-    are listed, not counted. From 21:00 to midnight a run may write the words and a `call` row at its real time, no forecast
-    row. After midnight nothing: a missed evening is never backfilled, under any date.
-  Missed evenings are counted and listed with the reason. They are not a random sample (an outage can come with the storm).
-  Trial week: a trial run keeps its rows, brief and record out of the live files (live/evening/) and writes no
-    live/briefs/<date>.inputs.json: the morning's rows are held against that record, so issue_record.py won't replace a committed
-    one. An /evening-trial row that lands in live/forecasts.csv anyway is a slip, before or after the switch: listed, not counted. A
-    trial row in live/decisions.csv is refused. A week is one or two storms: it can show that the runs come out whole, nothing
-    about skill, so no score of it is made.
-  Decision log: not split; each call prints its edition, by issue day. The graded call is still the last one before the region's
-    cutoff, now normally the evening's; before the switch the 17:17 look could already change it, and either way it is the call
-    standing overnight. /5am rows are never graded, decided by writer and not by clock: one stamped 04:55 slips under a 05:00
-    cutoff with the overnight snow, and maybe the report, in view. The call's line shows what the check did (kept, switched to a
-    resort, cancelled, or a changed word) beside his 1-5. The check writes a `call` row every time it runs, "kept" included, for
-    that one day: otherwise a kept pick and a check that never ran look the same ("none logged"). The headline grade still goes to
-    the resort he skied if the evening named it, so a 5 am switch can move which resort is first, never the call that is graded. A
-    chat's row is still judged by its time.
+Standing forecast (Dec 23 2026; DECISIONS.md Dec 23, the app replaces the brief: words, numbers and calls written about 10 am and 5:15 pm MT, plus a
+short 5 am check on days a GO or WATCH covers). Written before any such row existed and before it was run on any real row. It replaces the evening
+edition's rules (PR 164), which were never turned on. Off: STANDING_START is None and nothing below changes a number until it is set.
+  Graded: the forecast STANDING at 7:00 pm MT the evening before its own first report morning, for one site. Not each row, and not each update.
+    - A row stands from the time it was logged until a later row for the site has a report morning in common with it. An older row stands until
+      then, however old. The later row replaces the whole of the older one: mornings it leaves out hold no forecast unless logged again.
+    - A row is graded if it was logged by its own cutoff and still stands at it. Sites are read in order of first morning, and a row that shares a
+      morning with one already graded is never graded: that storm has been counted. So no report morning, and no storm at a site, counts twice.
+      Two windows that only touch are two forecasts for different mornings; the independent-storm count (Slices) still joins them.
+    - Nothing logged after a cutoff can change which row is graded at it. Later rows are shown, never graded.
+    - Why 7:00 pm: the 5:15 pm update logs its rows after 5:30, and may run late. One finished at 7:20 pm is after the cutoff: the 10 am row (or an older
+      one) is graded, and the 7:20 row stands for storms that start later. About 14 of the 24 h behind a 5 am report are over at 7 pm.
+    - What stands is what he was last given, not the best row: one with half a range replaces the row before it, and is then listed, not counted.
+      A snow row is read on its snow_from..snow_to. Water is read the same way on the rows whose three water numbers are usable, at the same cutoff.
+    - Single-morning rows (system-day) are read by the same rule among themselves. Blind rows count as before.
+  Log: every update stamps its rows with one time and one name, in `writer`: <model>/<run>@HH:MM, run = am, pm or 5am (chat rows the same way:
+    chat@19:50). HH:MM is MT, from `date`, taken once, right before the update's commit, so it is when he could read it, never when the run
+    started. `issued` stays the date. A row with no time is read as logged at the end of its issue day (23:59): never earlier than it was. File order
+    breaks ties. The scorer cannot check a typed time.
+  Kept numbers. No "kept" mark is needed at 10 am or 5:15 pm: silence leaves the older row standing, which is the right grade, and the saved update shows that it
+    ran. Logging a kept number again is also right: same grade, younger age. The 5 am check runs on some days only, so there silence is
+    ambiguous: when it gives snow numbers it logs one row for each, kept ones included, with the standing row's mornings.
+    A storm dropped or moved is not silence: its old mornings need a row (0" is a forecast), or the old number is graded.
+  A missed update needs no rule: the older forecast stands and is graded. Its age at the cutoff is printed beside it.
+  Three series, one per clock, never pooled: standing at 11:30 am the day before the first morning, at 7:00 pm the day before (the graded one),
+    and at 7:00 am on the morning itself, the last only where a /5am row is what stands. Each is chosen by the rule above with its own clock.
+    Compared only as pairs, 11:30 am with 7 pm and 5 am with 7 pm, on storms where both exist with the same report mornings. Under STANDING_PAIRS (20)
+    pairs: counts only. From it a description, never a finding. Most 11:30 and 7 pm pairs may be one unchanged row: those are counted apart, and
+    "closer" is counted on the changed ones. The 5 am number is made after the report's 24 h have ended and maybe with the report in view: it is no forecast
+    of that morning, has no NBM beside it and is never evidence of skill. It says only how far the last look was from the report.
+  Leads. One forecast a storm, the evening before, is always lead 1. So the slices' longer leads are the same rule at 7:00 pm three evenings
+    before a row's first morning ("lead 2-3") and five ("lead 4-7"), chosen now: 3 is in the COMMIT stage (2-3 days), 5 in WATCH (4-6). Each is its own
+    series on its own mornings, with its own storm count, never added to another. A storm called five days out and later dropped stays in that series.
+  NBM beside it: the newest run the system had fetched AT THE CUTOFF, never the one it had when the row was written. Fairer: at 7 pm both numbers were
+    his to read, and leaving ours alone was a choice made with newer runs up. Holding a two-day-old number of ours against a two-day-old NBM would hide
+    what not updating costs. It gives NBM up to about 1.5 h more than a 5:30 pm row and more after a missed update, so if it leans, it leans against us. The run
+    is named by its fetch time (runs/nbm on flow), must be at most NBM_MAX_AGE_H (12) old at the cutoff, and is frozen from an hour after it.
+  issue_record.py is not read for that. It is still used once a day, by the first update: for the stations a water row is held
+    to, the NBM beside expert and model rows, and the record of which runs a forecast used. It never replaces a committed record without --replace.
+  Start: STANDING_START = the MT day of the first graded cutoffs (7 pm that day, for the next morning's report), set on Aybars's yes on Jan 3 2027.
+    - Rows issued before it (through Jan 2) have a date and no clock. They stay in the tables they are in, by the rules they were logged under, with that
+      table's name and end date; they are not graded again by this rule. Why: their hours can't be recovered row by row (three of Dec 15's
+      notes say 7:50 pm, most briefs ran about 10 am), and most of their outcomes were known when this was written.
+    - One can still be what stands at a cutoff on or after the start, if no update replaced it. It is then graded here too, read as 23:59 of its day. A storm whose
+      first morning is after the start day has no final call in the old tables. The two sets are never added.
+    - Trial week, Dec 27 to Jan 2: the brief's rows (scan, afternoon, chat) count, in the old tables. Any am, pm or 5am row in
+      live/forecasts.csv from before the start is a trial row: listed, in no score, never what stands, whatever date is set later. So the first update on the start
+      day logs every number it shows, kept or not. In live/decisions.csv a trial am or pm row holds no day; a /5am row is shown, as always.
+  First reading: restarts. It is taken on this rule's slices, counted from STANDING_START; its questions, their order, 30 rows and 30 storms, and the
+    Apr 30 2027 fallback stay. Question 4's leads are the series above. The older rows are described beside it. Cost, accepted: one row a storm and site
+    is far fewer rows than one a day, so it is likely to be read on Apr 30, as a description.
+  Likely band and 6"+ odds (band_score.py): graded on the same rows, as their own pool.
+  Expert and model rows pair with our FIRST row of the same issue day, site and mornings, as before: normally the 10 am update's, made after reading them. Not with
+    the graded row, which saw up to 9 h more. Their tables are split at the start too.
+  Decision log: unchanged. The graded call is still the last one before the region's cutoff (5:00 am in Colorado), whatever update or chat made it; a
+    /5am row is never graded, decided by its writer and not its clock. The call's line shows what the check did (kept, switched, cancelled, or a
+    changed word). The check writes a `call` row every time it runs, "kept" included, for that one day: otherwise a kept pick and a check that never
+    ran look the same. Whether that cutoff should become 7:00 pm too is open for Aybars; nothing here assumes it.
+  Missed-run alert (check_freshness.py) and the page's note use one pair of hours: the 10 am update is due by 1 pm MT, the 5:15 pm one by 8 pm.
 
 Moved away from NBM (Aybars, Dec 22 2026: DECISIONS.md; fixed before any real row was split by it). Does moving our most
 likely off the NBM's land closer to the report? Snow only.
@@ -275,8 +269,8 @@ morning a verified report; blind rows never) so that the days that matter are no
     prints statistics marked "description"; at READING_ROWS (30) rows and READING_STORMS (30) storms it is
     marked "reading size". The 12"+ slice always prints "description only (never graded)" and counts only. No
     status makes a result a finding, and under the first reading's rule below nothing in it does yet.
-First reading (Dec 17 2026; the dated next action is in TODO.md item B; after a switch, the evening edition's slices: "Evening
-edition"). Fixed before any real slice was read.
+First reading (Dec 17 2026; the dated next action is in TODO.md item B; from STANDING_START, the standing
+forecasts' slices: "Standing forecast"). Fixed before any real slice was read.
   Date: at the first monthly playbook review (about the 10th of the month) after the 6"+ slice reaches reading
     size (30+ rows and 30+ independent storms); if it has not by Apr 30 2027 (season's end), on that date, as a
     description. The Jan 10 2027 review reads the slice counts (rows, storms) only, no rate or error.
