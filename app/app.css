@@ -1319,3 +1319,26 @@ h1.long {
 .soon {
   margin: 0 0 20px;
 }
+
+/* The way in to the experimental storm maps */
+.try em {
+  font-style: normal;
+  font-size: 0.72em;
+  font-weight: 600;
+  background: #ffd400;
+  color: #17132b;
+  border-radius: 4px;
+  padding: 3px 7px 1px;
+  margin-left: 4px;
+  vertical-align: 2px;
+}
+.try .btn {
+  display: inline-flex;
+  align-items: center;
+  margin: 10px 6px 0 0;
+  text-decoration: none;
+  color: inherit;
+}
+.try + .two {
+  margin-top: 34px;
+}
