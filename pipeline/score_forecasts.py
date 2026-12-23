@@ -874,6 +874,28 @@ definition above and no forecasts.csv row.
     checked. A mismatch corrects nothing by itself: it goes to IMPROVE.md that day with both values, and any
     correction follows reported.csv's own rule. Read at each monthly review as counts (checked, mismatches,
     unreadable, unavailable); a mismatch share is stated from 20 checks, as a description.
+
+The 5 am pick (Aybars, Dec 23 2026: "why wouldnt we grade a resort that changed?"). Did a change of resort on the ski morning find
+more snow than the pick that stood overnight? Its own table under the decision log. It changes no grade, count or call above.
+  Written Dec 23 with one day's outcome already known: Dec 22 (Winter Park the evening before, Copper that morning; 6" and 7" reported)
+    is what prompted it. That day, and any before PICK_FROM (2026-12-24), is printed and is in no count.
+  Day: a Tier 3 day whose final call ("Decision log", the one that is graded) is a GO on its best day, a WATCH or a SKIP.
+  Standing pick = that final call's first-named resort, whoever wrote it.
+  5 am pick = the first-named resort of the last `call` row for the region that covers the day, has a `writer` ending /5am or /chat, and
+    is stamped (`issued`, `time`) that same day from the region's cutoff (05:00 MT in Colorado) to before PICK_BY (09:00 MT, first
+    chair as in live/timing.csv: later he has seen the hill). No other writer's row is ever one, nor a /5am row stamped before the cutoff.
+  Three kinds: "kept" (the same resort, or SKIP both times): counted, nothing to compare. A chat that keeps the pick logs no row, so
+    this counts mostly /5am rows and is never the bottom of a rate. "GO/SKIP": one of the two is a SKIP, so there is one resort at
+    most: listed with its report, counted apart, no difference (staying home is not 0"). "Switched": two resorts, compared.
+  Difference = the 5 am pick's reported 24 h minus the standing pick's, each at its scored stake (the 6" grade's number), both
+    verified reports of that morning. Either one missing or estimated: not compared and said so (waiting for SNOW_GRACE days, then no report).
+  Gained = +PICK_GAIN (2") or more, lost = -2" or less, else neither. Why 2": reports are whole inches, so each can be off by half an
+    inch and 1" can be rounding alone; 2" cannot. It does not mean 2" is worth a drive, and two resorts' stakes differ in height and wind.
+  Beside it, never in the difference: snow since the lifts closed (the resort's own number in live/reported.csv; else to_report, 4 pm
+    to 5 am, of the newest live/timing.csv row from before that day, marked "our forecast"; else "not given"), and his answer row.
+  Minimum: SLICE_THIN (20) compared switches, ROADMAP §3's thin line; until then counts only, no share. One winter may not get there.
+    From 20 a description still, at any count: he switches only on mornings that look worth it, the reports were partly out when he
+    chose (so more snow at the new pick is expected, and says little about forecasting), and days of one storm are not independent.
 """
 import csv
 import datetime as dt
@@ -937,6 +959,8 @@ TRIAL_RUN, FIVE_RUN = "evening-trial", "5am"
 EVENING_FROM, EVENING_BY = 16, 22        # MT hours an evening's issue record must fall in: [16:00, 22:00)
 DLOG_START = dt.date(2026, 12, 21)       # the day PR 97 merged; rows issued earlier are not counted
 DLOG_CALLS = ("GO", "WATCH", "SKIP")
+PICK_FROM = dt.date(2026, 12, 24)        # mornings from here count (header, "The 5 am pick"); earlier ones are only printed
+PICK_GAIN, PICK_BY = 2.0, 9              # inches; MT hour
 DLOG_MISSING = 7                         # days after an asked-about day before no answer is "missing"
 DLOG_CUTOFF = "05:00"                    # MT, for a region with no report_mt
 DLOG_MAX_DAYS = 200                      # typo guard: a ski day further than this from its issue date is a bad date
@@ -4161,7 +4185,8 @@ def score_decisions(main_dir, now):
     for c in calls:
         c["edition"] = f", {'evening' if evening_era(c['issued']) else 'morning'} edition" if switched(now) else ""
     (resorts, _, _), reported = load_resorts(main_dir), load_reported(main_dir)
-    finals, late, gone = dlog_finals(calls, report_clocks(main_dir), now)
+    clocks = report_clocks(main_dir)
+    finals, late, gone = dlog_finals(calls, clocks, now)
     said, replaced = {}, []   # (region, day) -> his answer; the last row wins, as in live/reported.csv
     for a in sorted(answers, key=lambda a: (a["at"], a["i"])):
         k = (a["region"], a["from"])
@@ -4199,12 +4224,84 @@ def score_decisions(main_dir, now):
                            "state": "skied anyway" if "skied" in did else "not skied" if did else "unknown"})
     since = {(s, day): rep["since_close"] for (slug, day), rep in reported.items() for s in resorts
              if resorts[s] == slug and rep["since_close"] is not None}
-    return {"since": since, "calls": calls, "days": days, "late": late, "gone": gone, "nocall": nocall, "missed": missed, "bad": bad,
+    return {"since": since, "picks": morning_picks(days, calls, clocks, lambda s, day: dlog_state(s, day, 0, resorts, reported, today)),
+            "calls": calls, "days": days, "late": late, "gone": gone, "nocall": nocall, "missed": missed, "bad": bad,
             "old": old, "replaced": replaced, "today": today,
             "asked": {"answered": [x["key"] for x, ok in asked if ok],
                       "waiting": [x["key"] for x, ok in asked if not ok and 0 < (today - x["key"][1]).days < DLOG_MISSING],
                       "missing": [x["key"] for x, ok in asked if not ok and (today - x["key"][1]).days >= DLOG_MISSING]},
             "unit": dlog_units(set(finals) | set(said), [m["key"] for m in missed])}
+
+
+def morning_picks(days, calls, clocks, state):
+    """One dict per Tier 3 day with a morning call beside its graded one (header, "The 5 am pick"): x = the day, m = the morning's
+    row, kind = kept | GO/SKIP | switched, reps = [(site, state, inches)] of the standing pick and the morning's, diff in inches."""
+    out = []
+    for x in days:
+        c, (region, day) = x["c"], x["key"]
+        if c["tier"] != "3" or not x["grades"]:
+            continue
+
+        def morning(m):
+            if m is c or m["region"] != region or m["issued"] != day or not m["from"] <= day <= m["to"]:
+                return False
+            return run_of(m) in (FIVE_RUN, "chat") and m["at"] >= dlog_cutoff(region, day, clocks) and m["at"].astimezone(MT).hour < PICK_BY
+        m = max((m for m in calls if morning(m)), key=lambda m: (m["at"], m["i"]), default=None)
+        if m is None:
+            continue
+        skips = [k["call"] == "SKIP" for k in (c, m)]
+        kind = "GO/SKIP" if skips[0] != skips[1] else "kept" if skips[0] or c["sites"][0] == m["sites"][0] else "switched"
+        reps = [(k["sites"][0], *state(k["sites"][0], day)) if k["sites"] and k["call"] != "SKIP" else None for k in (c, m)]
+        diff = round(reps[1][2] - reps[0][2], 1) if kind == "switched" and None not in (reps[0][2], reps[1][2]) else None
+        out.append({"x": x, "m": m, "kind": kind, "reps": reps, "diff": diff})
+    return out
+
+
+def pick_word(p):
+    if p["diff"] is None:
+        return "waiting" if any(r and r[1] == "waiting" for r in p["reps"]) else "no report"
+    return "gained" if p["diff"] >= PICK_GAIN else "lost" if p["diff"] <= -PICK_GAIN else "neither"
+
+
+def pick_section(r, main_dir):
+    """The 5 am pick against the pick that stood overnight; [] while no day has both."""
+    if not r["picks"]:
+        return []
+    ours = {}   # (site, day) -> our forecast of the snow from 4 pm to 5 am, from the newest split made before that day
+    for t in csv_rows(main_dir / "live" / "timing.csv"):
+        if t.get("issued", "") < t.get("ski_day", "") and num(t.get("to_report")) is not None:
+            ours[(t.get("site"), t["ski_day"])] = num(t["to_report"])
+
+    def two(p, f):
+        return " → ".join("no resort" if rep is None else f(rep) for rep in p["reps"])
+
+    def since(site, day):
+        v, o = r["since"].get((site, day)), ours.get((site, day))
+        return f'{v:g}"' if v is not None else f'{o:g}" (our forecast)' if o is not None else "not given"
+
+    out = ["", "### The 5 am pick against the pick that stood overnight",
+           "Did changing resort on the ski morning find more snow? Reported 24 h at each pick's scored stake. A description that changes no grade "
+           "above. Definitions: this script's header, \"The 5 am pick\".", "",
+           "| Day | Standing pick → 5 am pick | Reported 24 h | Of it, since the lifts closed | Difference | What he did |", "|---|---|---|---|---|---|"]
+    for p in r["picks"]:
+        c, m, (_, day) = p["x"]["c"], p["m"], p["x"]["key"]
+        if p["kind"] == "kept":
+            continue
+        name = lambda k: f"{k['call']} {k['sites'][0] if k['sites'] else 'region-wide'} ({k['at'].astimezone(MT):%b %-d %H:%M}, {run_of(k) or 'no writer'})"   # noqa: E731
+        word = pick_word(p)
+        diff = "not compared, one resort" if p["kind"] == "GO/SKIP" else f"not compared, {word}" if p["diff"] is None else f'{p["diff"]:+g}": {word}'
+        out.append(f"| {day}{'' if day >= PICK_FROM else ' (known before the rule: in no count)'} | {name(c)} → {name(m)} | "
+                   + two(p, lambda rep: f"{rep[0]} " + (rep[1] if rep[2] is None else f'{rep[2]:g}"')) + " | "
+                   + two(p, lambda rep: since(rep[0], day.isoformat())) + f" | {diff} | {dlog_answer_text(p['x']['answer']).strip() or 'no answer logged'} |")
+    count = [p for p in r["picks"] if p["x"]["key"][1] >= PICK_FROM]
+    of = lambda kind, *words: [p["x"]["key"] for p in count if p["kind"] == kind and (not words or pick_word(p) in words)]   # noqa: E731
+    g = f'{PICK_GAIN:g}"+'
+    out += ["", f"- Switches from {PICK_FROM} on, rows (units): " + dlog_cell(
+        [(f"gained {g}", of("switched", "gained")), (f"lost {g}", of("switched", "lost")), ("neither", of("switched", "neither"))], r["unit"],
+        [("waiting for a report, not compared", of("switched", "waiting")), ("a report missing, not compared", of("switched", "no report"))])
+        + f". No share before {SLICE_THIN} compared.",
+        f"- Mornings the pick was kept: {dlog_n(of('kept'), r['unit'])}. GO turned SKIP or back: {dlog_n(of('GO/SKIP'), r['unit'])}."]
+    return out
 
 
 def dlog_call_text(c):
@@ -4307,6 +4404,7 @@ def decision_section(main_dir, now):
         xs = sorted((x for x in xs if x["grades"] or x["answer"]), key=lambda x: x["key"][::-1])
         if xs:
             out += ["", f"### {title}"] + [dlog_day_line(x, r["since"]) for x in xs]
+    out += pick_section(r, main_dir)
     out += [""] + [f"- skied, no call: {x['key'][1]} {x['key'][0]}." + (
         " Morning report {}, with in-day snow {}.".format(*("{}{}".format(
             "" if v is None else f"{v:g}\"{more} ", {"under": "not made"}.get(s, s))
