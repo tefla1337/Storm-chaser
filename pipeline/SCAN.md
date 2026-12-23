@@ -1,6 +1,6 @@
 # The app's updates: procedure
 
-Two scheduled tasks on Aybars's PC write the web app's words, snow numbers and calls by this file: the **10 am update** (after the expert posts) and the **5:15 pm update** (17:17 MT, after the 12z runs). The short 5 am check: `pipeline/SCAN-5AM.md`. Change steps here, not in the task prompts. Tiers and rules: `ROADMAP.md` §1–3 (read it). Why a step exists: `pipeline/SCAN-NOTES.md`, same headings. **The notes aren't part of the run's read**, but for one section: **through Sat Jan 2 2027 each update also makes the brief**, by its [Side-by-side week](SCAN-NOTES.md#side-by-side-week).
+Two scheduled tasks on Aybars's PC write the web app's words, snow numbers and calls by this file: the **10 am update** (after the expert posts) and the **5:15 pm update** (17:17 MT, after the 12z runs). The short 5 am check, not scheduled yet: `pipeline/SCAN-5AM.md`. Change steps here, not in the task prompts. Tiers and rules: `ROADMAP.md` §1–3 (read it). Why a step exists: `pipeline/SCAN-NOTES.md`, same headings. **The notes aren't part of the run's read**, but for one section: **through Sat Jan 2 2027 each update also makes the brief**, by its [Side-by-side week](SCAN-NOTES.md#side-by-side-week).
 
 ## What your prompt's words mean here
 The task prompts were written for the old brief and can't be changed. **Where a prompt and this file differ, this file wins.**
@@ -213,6 +213,7 @@ Two ski days in a row: the first day's after close is the second day's before fi
 #### Snow after the lifts close, in words
 The page draws it from the timing row. In words only under Next ski day, for a Colorado day-trip resort in play inside 60 h. No new amount is judged; the 6" grade stays on the 24 h.
 - Beside that morning's number, the newest timing row's `to_report`: `Winter Park: 6" on Tuesday's report, about 4.5" of it after the lifts close`. As much as the number or more: "all or nearly all of it", no number. No [single-morning number](#single-morning-number): the total and its mornings, then `about 3.5" of it after the lifts close, by Tuesday's report`.
+- **Two resorts close on 24 h** (each one's most likely is inside the other's range): name which has more after the lifts close. Information, not a rule for the pick; if either wasn't read, say they can't be compared.
 - No timing row, or `to_report` blank: "after the lifts close: timing not read". Never a guess, a 0 or a share.
 - Winter Park, Snowmass: say once, "stake cleared at 4 pm, so its morning number may already be mostly or only snow since the close" (`obs.json`).
 
@@ -409,7 +410,7 @@ When an expert gives a number for a scored site's own stake and for report morni
 
 Log it as stated: the middle of a range is `snow_ml` only when no most-likely is given; a zone-wide number or a different window gets no row. One row per source, site and window on each issue day. The `opensnow`, `steenburgh` and `linden` rows are copied from that day's expert-log rows that meet this rule (the discussions' numbers are zone-wide and stay in the log only).
 
-**Feedback.** When our most likely sits outside the expert's range, or differs from their middle by more than a third, Why says so in one line.
+**Feedback.** When our most likely sits outside the expert's range, or differs from their middle by more than a third, Why says so in one line. The monthly playbook review updates "Calibration so far" on each expert's `playbook/forecasters/` card from their scores.
 
 ### Write step 5: Thursdays, the weekly season note
 `live/season-*.md`, from reads this scan already made:
@@ -459,8 +460,8 @@ The prompt's "Afternoon second look". Every day. Steps as above, but:
    - One sentence: is it worth it, where, and when the snow falls. Nothing to chase: "nothing to chase", and whether it is a nice, OK or rough day to be out, and why (the app's own tag: `git show origin/site:data/app.json` after fetching `site`, `sites.<CODE>.days`).
    - A bullet per resort in play: the 24 h number for that morning's report (ours if logged, else NBM's, called NBM's); in words, how much is already down (NBM's 24 h against its 4 pm to 5 am in `hours.md`); [after the lifts close](#snow-after-the-lifts-close-in-words), to first chair, to noon, after noon, the heaviest hours, with source and run. Snow after 5 am is on the next day's report.
    - Lift-hours snow behind the call: the ["Storm days"](../playbook/chase-rules.md#storm-days-tier-3-yours) rule, by name. Wind, temperature and light while the lifts run.
-   - What would change it by 5 am, and whether a 5 am check will run (only when a call covers that day; don't write "GO or WATCH" here, the check reads it as one).
-6. **Then re-read every section of `live/states.md` and `live/overview.md`** and ask: did a number, a call, a day or the reason in it move? Yes: write it anew. No: the words stay. [Date them all](#the-web-apps-overview) either way. Always written: `## What changed`, `## Overall` (its first paragraph is now the next ski day) and `## Notes`, which keeps the 10 am `Inputs as issued:` line and says which 12z runs were in.
+   - What would change it by 5 am, and where he can look then (the resort's own report). **No 5 am check is scheduled yet** (`TODO.md`, Dec 26): never say or imply that one will run. Don't write "GO or WATCH" here; `brief_check.py` reads it as a call.
+6. **Then re-read every section of `live/states.md` and `live/overview.md`** and ask: did a number, a call, a day or the reason in it move? Yes: write it anew. No: the words stay. [Date them all](#the-web-apps-overview) either way. Always written: `## What changed`, `## Overall` (its first paragraph is now the next ski day) and `## Notes`, which keeps the 10 am `Inputs as issued:` and shadow lines and says which 12z runs were in.
 7. [Finish](#write-step-7-check-save-then-commit). Later that night nothing is rerun: a chat that changes a call logs its own row.
 
 ## Blind second forecast (Tier 1–2 at COMMIT only)

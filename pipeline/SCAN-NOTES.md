@@ -398,6 +398,7 @@ The GitHub link: Aybars, Dec 14.
 - **Late start:** the desktop app runs a missed task when the PC wakes, so the check stops itself after 6:30 am. The hour is our choice.
 
 **Turning it on (Aybars, scheduled tasks on claude.ai):** copy "Storm Chaser afternoon look" (same project, model, computer, permission mode, push on), name it "Storm Chaser 5 am check", daily 5:07 Mountain, prompt: "Attach tefla1337/Storm-chaser with push access and clone it. Follow pipeline/SCAN-5AM.md exactly, its gate first. If the gate says stop, finish with the one line it gives."
+Then, in `SCAN.md`: drop "not scheduled yet" in the opening, and in the 5:15 pm item 5 have the last bullet say a 5 am check runs when a call covers that day.
 And take "a quiet day is short" out of the "Storm Chaser daily brief" prompt: it contradicts his Dec 17 decision.
 
 ## Expert log
