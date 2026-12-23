@@ -12,8 +12,8 @@ process, advocate.
 
 - [accuracy] **The ensembles warn of big days NBM misses, and the brief never says when they do.** *Evidence:* six winters (`research/backtest.md`, "Do the ensembles warn of big days?"): with ECMWF and GEFS a quarter or more above NBM (both corrected), big misses at Alta came 31% of the time against 13%, 1 to 2 days out; Jackson and Colorado 8% against 7%.
   A quarter above NBM on a Utah chart is not the same thing: it was met on 6 of 13 windows this December, against 18% in the test. *Proposal:* that section's, waiting on Aybars: build the flag as tested, show it at Alta, log it everywhere, move no number until live storms are scored. (Claude, Dec 22)
-- [accuracy] **Our snow ranges do not widen with distance, and nothing in the instructions says they should.** *Evidence:* logged ranges run 0.5 to 1.7 times the most likely at days 1 to 2, 3 to 5 and 6 to 8 alike; on three past winters 80% took 0.47 to 1.63, 0.34 to 1.91 and
-  0.18 to 2.26, less for the big ones (water; `research/backtest.md`, "How wide should a range be"). *Proposal:* that section's, waiting on Aybars. The scorecard's lead slices (2 to 3, 4 to 7) can check it on our own calls at the first reading. (Claude, Dec 22)
+- [accuracy] **The new week-out ranges are tested on water, not on our own snow calls.** *Evidence:* `playbook/model-trust.md`, "Ranges widen with distance": past gauges, 3-morning totals only; snow adds the ratio's doubt, and our most likely may be better or worse than the
+  ensemble's middle. *Proposal:* at the scorecard's first reading, set the range hits of its 4 to 7 day slice beside 80%, before and after method m9; until then nobody tunes the shares. (Claude, Dec 22)
 - [build] **Snow by the hour (PR 148), left for a small follow-up.** (1) `hours/page-failed` is written after the fetch, so a run killed before that leaves the old page with no mark: the
   page's "Written" time and check 7's 16 h limit still show it, more slowly. Write it before the fetch. (2) The afternoon Run order doesn't name `latest/hours.md`; on Dec 22 HRRR had 3.8" and NBM
   0.2" at A-Basin for the next ski day, and that evening's look had no reason to open the page. Proposal: when the two differ that much, the evening look says so in one line. (Claude, Dec 22)
@@ -172,6 +172,10 @@ process, advocate.
   percents where a label turns on a decimal (print one decimal; a label within a point of its bar reads as marginal); in
   daylight time no lead-2 row at a verdict site is an exact NBM pair, so print paired rows by lead, month and site beside
   the draw. (Claude, Dec 20; merged Dec 21)
+- [accuracy] **In an overlap the picture says more than the reading does.** *Evidence:* the thick GEFS line is drawn on top (all 117 shared
+  values that later readings contradicted were ECMWF's), so its own value is readable there, and the ECMWF line's exposed edge often is too.
+  `fam_total.py` still gives both a range: American 12.8 to 17.7" for Jackson's Dec 25-27 (12z Dec 22), where the visible line gives
+  about 15", which leaves the split check open. *Proposal:* read them as own values in `utah_fam_read.py`, reviewed before use. (Claude, Dec 22)
 - [accuracy] **Family-mean rows in an overlap carry the visible (GEFS) line's value for both families.** Ten Alta pictures:
   90 of 396 steps were overlap, 7 ECMWF overlap values were later read lower. Proposal: once rows are counted, compare
   overlap and non-overlap errors; if they differ, read the hidden line from its free edge or leave overlap rows out. OCR
@@ -343,6 +347,7 @@ where they belong: memory, a site file, ROADMAP).
 
 ## Done
 History is in the git log; older entries were pruned on Dec 21.
+- Dec 22: [accuracy] All seven 12z Dec 22 Utah ensemble charts were refused ("01-Jan" misread) → date labels read cleanly, and a refusal is read again once by each newer reader (`utah_fam_read.py` header).
 - Dec 22: [accuracy] Ensemble family amounts were read off the plume by eye, Jackson's Christmas ones wrongly → `pipeline/fam_total.py` prints them from the saved pixel readings and the scan quotes it (m6).
 - Dec 22: [process] A chat moved the GO and logged no row → chats append their own `call` row, or end with a `Decision log row:` line the next scan copies (`PROJECT_INSTRUCTIONS.md`, `SCAN.md` Write step 3).
 - Dec 22: [accuracy] "Go elsewhere if the lift goes on hold" switched too fast → a routine avalanche hold gets a time to wait until (`playbook/chase-rules.md`).

@@ -4,6 +4,7 @@
 Usage:
     range_width.py counts <research-data checkout>                          how many wet windows; no gauge is read
     range_width.py past   <research-data checkout> <forecasts.csv> <out.md> --reviewed      past winters, ECMWF and GEFS together
+    range_width.py rule   <research-data checkout>                          the drafted rule (band_score.START) on both sets of winters
     range_width.py briefs <forecasts.csv>                                   how wide our logged ranges are; no result is read
     range_width.py utah   <runs-<season> checkout> [<alta daily csv> --read]   this winter's Utah ranges: counts only, or the one reading
 
@@ -28,6 +29,8 @@ import ens_score as es
 WET = 0.50
 DRAWS, SEED = 2000, 20261223
 KINDS = ("as is", "stretched", "fixed share")
+# Window a-b holds the gauge's days D+a to D+b, which are report mornings D+a+1 to D+b+1. Our logged rows are matched on the first morning.
+MORNINGS = {"1-2": (2, 3), "3-5": (4, 6), "6-8": (7, 9)}
 REG = {p: i for i, ps in enumerate(es.REGIONS.values()) for p in ps}
 PENALTY = 10                                 # 2 / 0.2, the interval score of an 80% range
 K_MORNINGS, DRY_IN, MIN_VOTES = (2, 5, 8), 0.05, 10
@@ -265,7 +268,7 @@ def counts(data):
 
 # ---------- our own logged ranges ----------
 def briefs(path):
-    """{window: [(low, high) over most likely]} by days from issue to first report morning; most likely 3"+. Widths only: no report is read."""
+    """{window: [(low, high) over most likely]} by the first report morning (MORNINGS); most likely 3"+. Widths only: no report is read."""
     rows = [r for r in csv.DictReader(x for x in open(path) if not x.startswith("#")) if r.get("source") in ("system", "")]
     got = {}
     for r in rows:
@@ -275,7 +278,7 @@ def briefs(path):
         except (ValueError, KeyError, TypeError):
             continue
         if ml >= 3:
-            w = next((w for w in es.WINDOWS if int(w[0]) <= lead <= int(w[2])), None)
+            w = next((w for w, (a, b) in MORNINGS.items() if a <= lead <= b), None)
             if w:
                 got.setdefault(w, []).append((lo / ml, hi / ml))
     return got
@@ -286,6 +289,22 @@ def read_side(ours, r95, low):
     if r95[0] <= ours <= r95[1]:
         return "in line"
     return "narrower" if (ours > r95[1]) == low else "wider"
+
+
+def rule(data):
+    """The drafted starting ranges against 0.50 to 1.70 of the middle for every window: held, above, below, score. 13:1 snow for the size."""
+    import band_score as bs
+    table, _ = es.load(data, es.OLD + es.NEW)
+    print("| Winters | Days | Size of the middle | Drafted rule: held, above / below, score | 0.50 to 1.70: held, above / below, score |\n|---|---|---|---|---|")
+    for ss in (es.NEW, es.OLD):
+        t = {k: es.era(r, ss) for k, r in table.items()}
+        for win in ("3-5", "6-8"):
+            d = ranges(Pool(t, win))
+            s = np.array([bs.start_shares(max(m * 13, bs.START_MIN), MORNINGS[win][0]) for m in d["mid"]]).T
+            d["r"] = {"rule": s * d["mid"], "usual": np.outer((.5, 1.7), d["mid"])}
+            for name, pick in (("all", None), ('0.50 to 1.00"', d["mid"] < 1), ('1.00"+', d["mid"] >= 1)):
+                cell = [f"{p0(g[0])}, {p0(g[1])} / {p0(g[2])}, {g[3]:.2f}" for g in (tally(d, k, pick) for k in ("rule", "usual"))]
+                print(f"| {ss[0]}-{(ss[-1] + 1) % 100} | {win} | {name} | {cell[0]} | {cell[1]} |")
 
 
 # ---------- this winter's Utah ranges ----------
@@ -364,6 +383,8 @@ def utah(folder, daily=None, today=None):
 def main(a):
     if len(a) == 2 and a[0] == "counts":
         counts(pathlib.Path(a[1]))
+    elif len(a) == 2 and a[0] == "rule":
+        rule(pathlib.Path(a[1]))
     elif len(a) >= 4 and a[0] == "past":
         if a[4:] != ["--reviewed"]:
             sys.exit("the rules and this code are reviewed before any result is read (section 16): add --reviewed once they are")

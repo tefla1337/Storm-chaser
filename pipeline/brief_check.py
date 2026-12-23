@@ -215,6 +215,9 @@ class Check:
                 rows = by.get(sites[named[0]], []) if named else sum(by.values(), [])
                 if any(near(a, lo) and near(b, hi) for lo, _, hi in rows) if b is not None else any(near(a, ml) for _, ml, _ in rows):
                     continue
+                if b is not None and re.search(r"\blikely\s+(?:band\s+)?$", before) and any(
+                        None not in r and 0 < r[0] < r[1] < r[2] and all(map(near, (a, b), bs.band(*r)[:2])) for r in rows):
+                    continue                       # the likely band of one of its rows
                 # is it clearly this resort's, and ours? look from its name to the end of the amount's own clause
                 clause = re.split(rf'[,;:.()—]|\b(?:and|or|but)\b|{AMOUNT.pattern}', after)[0].replace(at.group(1) if at else "\0", "")
                 beside = clause if at or not named else before[before.rindex(named[0]) + len(named[0]):] + " " + clause

@@ -492,7 +492,7 @@ with tempfile.TemporaryDirectory() as t:
 from PIL import Image as _Im  # noqa: E402
 drawn = _Im.open(FIX / "date_labels_drawn.png").convert("RGB")
 for i, want in enumerate("01-Jan 05-Jan 11-Jan 20-Jan 31-Jan 05-Feb 22-Feb 04-Apr 13-Apr 27-Apr 05-May 21-May 05-Nov".split()):
-    got = r.read_date_label(drawn.crop((0, 60 * i, 85, 60 * i + 60)), 42, 0, dt.datetime(2027, 1, 1))
+    got = r.read_date_label(drawn.crop((0, 60 * i, 85, 60 * i + 60)), 42, 0, dt.datetime(2027, r.MONTHS[want[3:]], 1))
     check(got == want, f"drawn date label {want} read as {got!r}")
 
 # --- review of PR 24: a run ending as heavy snow starts. A real Alta chart (06z Dec 15) with the snow panel

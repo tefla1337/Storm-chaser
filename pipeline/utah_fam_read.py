@@ -4,8 +4,12 @@
   utah_fam_read.py <archive checkout> <plumes checkout> [--flow flow.json]
   Reads every plume of the SITES below on the plumes checkout (ens/<YYYYMMDDHH>/<CODE>.png, the original picture;
   plumes keeps 7 days) that has no utah/<name>-fam/<YYYYMMDDHH>.json on the archive checkout (runs-<season>) yet,
-  and writes that file. APPEND-ONLY, as the text runs: the first reading of a run is kept and never replaced, so a
-  score built on it cannot change under it. Reads no network. Exit 1 if tesseract is missing (nothing is written then: a missing
+  and writes that file. APPEND-ONLY for values, as the text runs: a file with status "read" is kept and never replaced,
+  so a score built on it cannot change under it. A REFUSAL holds no values and is read again while its picture is still on
+  plumes, once per reader version (its "reader" is not READER): a fixed reader recovers the last 7 days' refusals, and
+  the new result, a reading or a refusal with its reason, replaces the old refusal. The reader then says which version
+  read it; the scorer dates a run by when its picture was posted, not by when it was read. Bump READER with every
+  change to how a picture is read. Reads no network. Exit 1 if tesseract is missing (nothing is written then: a missing
   tool is not a refusal). The original is read, not the 64-colour copy keep_runs.py keeps (utah/<name>-png/): on
   the ten Alta runs on hand (Dec 12-18 2026) OCR of the title or time axis failed on 5 of the 64-colour copies (and on
   2 and 1 of 5 hard ones at 128 and 256 colours), never on an original; where both were read, the values agreed.
@@ -91,7 +95,9 @@ HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import rrfs_save as rs  # noqa: E402
 
-READER = "2026-12-22"   # Dec 22: January-safe date labels, first and last label required; 12-18f2: y_range, seven sites
+# 22b: date labels read clear of the hour label and the picture's edge, only the run's months' letters offered;
+# 22: January-safe date labels, first and last label required; 12-18f2: y_range, seven sites
+READER = "2026-12-22b"
 FAMILIES = (("gefs", (0, 0, 255)), ("ecmwf", (191, 0, 191)))   # thick "GEFS Mean", thick "ENS Mean"
 STEP_H = 6
 TOL_PX = rs.TOL_PX
@@ -112,7 +118,7 @@ def read_x_axis(img, a, frame, run):
         labelled.append(x)
         hh = rs.ocr_text(img.crop((int(x) - 30, b + 4, int(x) + 31, b + 30)), 7, "0123456789z").replace(" ", "")
         dd = rs.read_date_label(img, x, b, run)
-        m1, m2 = re.fullmatch(r"(\d\d)[z27]", hh), re.fullmatch(r"(\d{1,2})-?([A-Z][a-z]{2})", dd)
+        m1, m2 = re.fullmatch(r"(\d\d)[z27]", hh), re.fullmatch(r"(\d\d)-?([A-Z][a-z]{2})", dd)
         if not (m1 and m2 and m2.group(2) in rs.MONTHS and int(m1.group(1)) < 24):
             continue
         cands = []
@@ -359,8 +365,20 @@ def site_lls(flow_json):
     return {c: got[c] for c in SITES}
 
 
+def settled(out_p):
+    """True if this run's file stays as it is: a reading, or a refusal by this reader version (header, APPEND-ONLY). A
+    file that can't be read as one of ours is left alone too."""
+    if not out_p.exists():
+        return False
+    try:
+        j = json.loads(out_p.read_text())
+        return not (j["status"] == "refused" and j.get("reader") != READER)
+    except (ValueError, KeyError, TypeError):
+        return True
+
+
 def read_all(archive_dir, plumes_dir, lls):
-    """Read every plume of SITES on plumes that has no reading yet. Returns {"read", "refused", "kept", "sites":
+    """Read every plume of SITES on plumes whose file is not settled. Returns {"read", "refused", "kept", "sites":
     {code: {"read", "refused", "kept"}}}. lls: {code: (lat, lon)}; a site not in it is skipped."""
     src = pathlib.Path(plumes_dir) / "ens"
     done = {"read": 0, "refused": 0, "kept": 0, "sites": {}}
@@ -371,7 +389,7 @@ def read_all(archive_dir, plumes_dir, lls):
         per = done["sites"].setdefault(code, {"read": 0, "refused": 0, "kept": 0})
         for p in sorted(src.glob(f"*/{code}.png")) if src.is_dir() else []:
             out_p = dst / f"{p.parent.name}.json"
-            if out_p.exists():
+            if settled(out_p):
                 done["kept"] += 1
                 per["kept"] += 1
                 continue
@@ -392,13 +410,13 @@ def read_all(archive_dir, plumes_dir, lls):
 
 
 def pending(archive_dir, plumes_dir):
-    """(code, run) pairs on plumes with no reading on the archive (the workflow installs tesseract only when there
+    """(code, run) pairs on plumes with no settled file on the archive (the workflow installs tesseract only when there
     are some)."""
     out = []
     for code, name in SITES.items():
-        have = {p.stem for p in (pathlib.Path(archive_dir) / "utah" / f"{name}-fam").glob("*.json")}
+        dst = pathlib.Path(archive_dir) / "utah" / f"{name}-fam"
         out += [(code, p.parent.name) for p in sorted((pathlib.Path(plumes_dir) / "ens").glob(f"*/{code}.png"))
-                if p.parent.name not in have]
+                if not settled(dst / f"{p.parent.name}.json")]
     return out
 
 

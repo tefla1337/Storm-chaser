@@ -107,6 +107,7 @@ item when it's done (CLAUDE.md, "One home per fact").
       claims", "This season so far" (`climo` branch, rows dated Dec 21 and 22). An illustration: no result changes.
 - [ ] **Wed Dec 23, or the first brief after it with a Jackson or other split:** check that the brief ran `fam_total.py` on the total it logged,
       showed both families and started at the printed middle (method m7, PR 150). Look at the wording and rows only, no grades.
+- [ ] **First brief with a 6"+ total first due 4 to 9 mornings out:** check that its range started at `band_score.py --range` and stands with its likely band and odds (method m9, PR 154). Wording and rows only, no grades.
 - [ ] **Mon Dec 28:** verify `live/jackson-2026-12-25` (Fri–Sun mornings; fallback Tue Dec 29).
 - [ ] **Mon Mar 15 2027 (first weekday of daylight time):** check the Aspen pages' clock in `obs` `aspen/log.csv`: "Last
       refreshed" was `last_modified` (UTC) minus 7 h in every fetch through Dec 21; minus 6 h means the page moved to MDT. Record it in
