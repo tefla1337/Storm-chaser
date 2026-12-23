@@ -58,6 +58,23 @@ Six places pooled, factored members. Each cell: average odds given, then how oft
 | Days 6-8 | ecmwf | 0.1511 | 3% / 7% (966) | 20% / 23% (560) | 40% / 35% (400) | 60% / 50% (316) | 79% / 70% (282) | 96% / 91% (182) |
 | Days 6-8 | gefs | 0.1699 | 3% / 11% (992) | 20% / 24% (580) | 40% / 32% (395) | 59% / 52% (305) | 79% / 68% (284) | 95% / 85% (150) |
 
+## After the result was seen: the same gain with other corrections (stress check, no verdict)
+
+| Correction | Region | Days 1-2, 95% | Days 3-5, 95% | Days 6-8, 95% |
+|---|---|---|---|---|
+| One factor for both families | All | +8%, +2% to +13% | +11%, +6% to +16% | +10%, +5% to +14% |
+| One factor for both families | Utah | -5%, -18% to +10% | +4%, -6% to +13% | +8%, +1% to +15% |
+| One factor for both families | Jackson | +7%, -2% to +15% | +11%, +2% to +18% | +10%, +6% to +15% |
+| One factor for both families | Colorado | +15%, +10% to +20% | +17%, +9% to +24% | +10%, +2% to +18% |
+| None, raw grid output | All | -0%, -4% to +4% | +3%, -1% to +6% | +5%, +3% to +8% |
+| None, raw grid output | Utah | -11%, -16% to -7% | -7%, -9% to -4% | -2%, -4% to +0% |
+| None, raw grid output | Jackson | -4%, -13% to +6% | +1%, -7% to +9% | +6%, +1% to +11% |
+| None, raw grid output | Colorado | +13%, +9% to +16% | +13%, +9% to +16% | +11%, +8% to +15% |
+
+Split storms with one shared factor: average miss in inches, ECMWF / GEFS / middle.
+- Days 3-5: 101 storms, 0.49 / 0.69 / 0.52; ECMWF minus GEFS -0.35 to -0.07, GEFS minus middle +0.10 to +0.25, ECMWF minus middle -0.11 to +0.05
+- Days 6-8: 114 storms, 0.56 / 0.68 / 0.57; ECMWF minus GEFS -0.22 to -0.02, GEFS minus middle +0.06 to +0.16, ECMWF minus middle -0.07 to +0.04
+
 ## Windows left out (all six winters)
 
 - Steamboat, Tower, days 1-2: gauge gap 2
