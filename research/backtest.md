@@ -3194,3 +3194,102 @@ against 18% and 29% of rows in the test. (NBM: the first run saved after 07z tha
 - **Show it at Alta only, 1 to 2 days out.** When it is on, the brief says so in one line, with the past rate at Alta (about 3 in 10 days far bigger than NBM, against 1 in 8) and that it missed about half of Alta's big misses (19 of 40). It moves no number and no odds line.
 - **Log it silently everywhere else, and at 3 to 5 days out everywhere,** on or off, and score it. By spring there is a first look at whether it holds on NBM v5 and whether it earns a place in Colorado and Jackson briefs.
 - It says nothing when NBM itself already calls a big storm (1.00"+ of water): too few to test.
+
+## RRFS and HRRR water this fall, against four snow gauges (PLAN §18; Dec 23 2026)
+**What it changes for Aybars: nothing in the brief today.** From Oct 2 to Dec 11, both short-range models' night-before runs put out more water than the gauges at Copper, A-Basin and Berthoud Summit caught, and by §18's rule both get the label "ran wet". The label is a description of one fall, not a finding. It gives the
+Jan 3 review one line per model. It does not say which model is closer, it is not a correction factor, and it says nothing about snow inches.
+
+| Night-before run | Label | Water ÷ gauge water | Without the storm that ran highest over the gauges |
+|---|---|---|---|
+| RRFS (member mean) | ran wet | 1.55 | 1.42 (Oct 13 to 15 out) |
+| HRRR | ran wet | 1.71 | 1.51 (Oct 13 to 15 out) |
+
+The label needs 1.33 or more both ways. n: 71 days at each of four pairs (284 pair-days, 89 of them wet), no day left out, in 16 storms by §18's count. **For Jan 3:** "this fall RRFS's water ran about 1.55 times the gauges, over the four pairs", and "this fall HRRR's water ran about 1.71 times the gauges, over the four pairs".
+
+Rules fixed at ae48ee83, before any fall value at the resorts was set beside a gauge; script reviewed at 917ea5c8, then run once. Forecasts: `runs-2026-27` at 873ab86d. Gauges: `research/fall-gauges-2026.csv`, fetched Dec 23. Run: `research/fall_reading.py read SAVE research/fall-gauges-2026.csv --reviewed`.
+Everything below is a description, with no label and no verdict. Sums over the four pairs and by storm are recounts from the same pairs, not lines the script prints.
+
+**1. By pair, night-before run (the main read).** Wet: the gauge had 0.1"+. Copper and Grizzly Peak are read at the resort point (Copper, A-Basin), Loveland Basin and Berthoud Summit at the plume site (A-Basin, Winter Park).
+
+| Pair | Days | Wet days | Gauge | RRFS | HRRR |
+|---|---|---|---|---|---|
+| Copper Mountain | 71 | 23 | 3.40" | 6.47" | 5.42" |
+| Grizzly Peak | 71 | 20 | 4.00" | 5.96" | 6.45" |
+| Loveland Basin | 71 | 20 | 4.10" | 6.77" | 7.81" |
+| Berthoud Summit | 71 | 26 | 5.20" | 6.68" | 8.91" |
+
+Both models' totals were above the gauge at all four pairs.
+
+**2. The morning-of run (decides nothing).** It stops a day sooner, Dec 10.
+
+| Pair | Days | Wet days | Gauge | RRFS | HRRR |
+|---|---|---|---|---|---|
+| Copper Mountain | 70 | 22 | 3.20" | 5.59" | 5.05" |
+| Grizzly Peak | 70 | 20 | 4.00" | 4.44" | 4.12" |
+| Loveland Basin | 70 | 19 | 4.00" | 5.17" | 5.42" |
+| Berthoud Summit | 70 | 25 | 5.00" | 5.40" | 5.54" |
+
+The morning-of totals sit nearer the gauges than the night-before ones, and are still above them at every pair. Over the same 70 days and four pairs, against 16.20" at the gauges: RRFS 25.42" the night before and 20.60" the morning of; HRRR 28.10" and 20.13". Copper moved least.
+
+**3. Split where RRFS went operational (night-before run; 33 days to Nov 3, 38 from Nov 4).**
+
+| Pair | To Nov 3: days / wet | Gauge | RRFS | HRRR | From Nov 4: days / wet | Gauge | RRFS | HRRR |
+|---|---|---|---|---|---|---|---|---|
+| Copper Mountain | 33 / 10 | 1.10" | 3.26" | 2.66" | 38 / 13 | 2.30" | 3.21" | 2.76" |
+| Grizzly Peak | 33 / 10 | 1.50" | 2.65" | 3.03" | 38 / 10 | 2.50" | 3.31" | 3.42" |
+| Loveland Basin | 33 / 9 | 1.80" | 3.07" | 4.10" | 38 / 11 | 2.30" | 3.70" | 3.71" |
+| Berthoud Summit | 33 / 9 | 1.60" | 3.05" | 4.08" | 38 / 17 | 3.60" | 3.63" | 4.83" |
+
+The two parts look different from each other and from the whole. Four pairs together, to Nov 3: gauges 6.00", RRFS 12.03", HRRR 13.87". From Nov 4: gauges 10.70", RRFS 13.85", HRRR 14.72". So the excess behind the 1.55 and 1.71 did not build up evenly through the fall. The date is RRFS's, yet HRRR's totals shifted the same way across it, so the split
+cannot show what RRFS going operational did.
+
+**4. A few days carry much of it (recount).** Water above the gauges, four pairs together:
+
+| | Gauges | RRFS above them | HRRR above them |
+|---|---|---|---|
+| Whole fall | 16.70" | 9.18" | 11.89" |
+| Oct 13 to 15, the storm the rule takes out | 2.20" | 3.06" | 4.43" |
+| Nov 4, one day (the last of a Nov 1 to 4 storm) | 0.20" | 2.24" | 3.17" |
+| Everything else | 14.30" | 3.88" | 4.29" |
+
+The rule takes out one storm, and both labels stand on that. Nov 4 was picked after seeing the result, so the last row changes no label; it shows how much of the size of these ratios rests on those four days. The excess was not in every storm either: over Nov 25 to Dec 3, the storm with the most gauge water, the gauges had 6.10", RRFS 6.24" and HRRR 6.10",
+and in 5 of the 16 storms each model totaled less than the gauges (not the same five).
+
+**5. Days a gauge had 0.3"+ (night-before run).** Picked by what fell, so it shows misses and not false alarms. 15 lines, but only 8 dates.
+
+| Day | Pair | Gauge | RRFS | HRRR |
+|---|---|---|---|---|
+| 2026-10-14 | Berthoud Summit | 0.50" | 1.19" | 1.76" |
+| 2026-10-14 | Grizzly Peak | 0.50" | 1.13" | 1.50" |
+| 2026-10-14 | Loveland Basin | 0.50" | 1.10" | 1.62" |
+| 2026-11-01 | Loveland Basin | 0.30" | 0.14" | 0.22" |
+| 2026-11-02 | Berthoud Summit | 0.40" | 0.47" | 0.78" |
+| 2026-11-21 | Berthoud Summit | 0.30" | 0.08" | 0.02" |
+| 2026-11-28 | Berthoud Summit | 0.60" | 0.77" | 0.95" |
+| 2026-11-28 | Copper Mountain | 0.60" | 0.67" | 0.60" |
+| 2026-11-28 | Grizzly Peak | 1.00" | 0.63" | 0.75" |
+| 2026-11-28 | Loveland Basin | 0.90" | 0.77" | 0.88" |
+| 2026-12-03 | Berthoud Summit | 0.60" | 0.63" | 0.77" |
+| 2026-12-03 | Grizzly Peak | 0.40" | 0.34" | 0.38" |
+| 2026-12-03 | Loveland Basin | 0.30" | 0.38" | 0.35" |
+| 2026-12-05 | Berthoud Summit | 0.30" | 0.19" | 0.26" |
+| 2026-12-09 | Berthoud Summit | 0.40" | 0.10" | 0.15" |
+
+**6. Days either model said 0.3"+ and the gauge had under 0.1" (night-before run).** 6 lines, 4 dates.
+
+| Day | Pair | Gauge | RRFS | HRRR |
+|---|---|---|---|---|
+| 2026-10-25 | Berthoud Summit | 0.00" | 0.07" | 0.37" |
+| 2026-11-04 | Berthoud Summit | 0.00" | 0.45" | 0.94" |
+| 2026-11-04 | Grizzly Peak | 0.00" | 0.55" | 0.80" |
+| 2026-11-04 | Loveland Basin | 0.00" | 0.60" | 0.86" |
+| 2026-11-14 | Loveland Basin | 0.00" | 0.53" | 0.61" |
+| 2026-12-02 | Grizzly Peak | 0.00" | 0.50" | 0.10" |
+
+**What could still be wrong.**
+- **The gauges.** They read in 0.1" steps and miss some windblown snow, which alone makes a model look wet. That is why §18 puts the line at a third over and gives a smaller lean no label. Both ratios are past the line, but part of each may still be the gauge, and nothing here measures how much. So "1.55 times the gauges" is not "1.55 times what fell".
+- **Few storms, and shared ones.** One fall, 16 storms, the same ones for both models, so two labels are not two separate confirmations. Two of the four pairs are A-Basin's, so its storms count twice.
+- **Could it be chance?** In §18's invented falls a model with no lean was called wet 0 to 2% of the time, but the day-to-day noise in those falls was assumed.
+- **Not covered:** Winter Park's resort point (its only gauge is 9.0 km away), any other resort, NBM, and winter. Dec 12 on is unread here.
+
+**Next.** Because there is a label, §18's winter check is due: Dec 12 to Jan 1, same pairs, same rule, run Jan 2 (`TODO.md`). Only if a model earns the same label there is a change to how a brief reads its amounts proposed, and Aybars decides.

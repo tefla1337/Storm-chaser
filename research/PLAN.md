@@ -2116,4 +2116,4 @@ One PR, one builder and one reviewer on different models.
 9. Done Dec 22: §14's ECMWF against GEFS test (`research/backtest.md`, "ECMWF against GEFS"); its proposal waits for Aybars.
 10. Done Dec 22: §15's two more Alta flow claims (`research/backtest.md`, "Two more Alta flow claims").
 11. Done Dec 22: §17's test of whether the ensembles warn of big days (`research/backtest.md`, "Do the ensembles warn of big days?"); its proposal waits for Aybars.
-12. Added Dec 23: §18's fall reading of RRFS and HRRR water at the three resorts (rules reviewed first, then the script and one run, before Jan 3).
+12. Done Dec 23: §18's fall reading of RRFS and HRRR water (`research/backtest.md`, "RRFS and HRRR water this fall"); its winter check is due Jan 2 (`TODO.md`).

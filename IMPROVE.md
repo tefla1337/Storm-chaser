@@ -106,8 +106,8 @@ process, advocate.
   Copper (CO070), Arapahoe Basin (SCEC2) and Winter Park (CABTP) at the resort now (`fcst_point` in `pipeline/flow.json`). Left:
   (1) done Dec 22: RRFS and HRRR are also saved and scored at the resort (`rrfs_save.py` header, RESORT POINTS; scorecard "RRFS and
   HRRR at two points"). Runs since Dec 11 hold both points
-  (filled Dec 22). Earlier ones held the plume site only; Oct 1 to Dec 10 was filled in Dec 22 and is
-  read once, apart from the scorecard (`research/PLAN.md` §18). Every other RRFS and HRRR table still reads the plume site;
+  (filled Dec 22). Earlier ones held the plume site only; Oct 1 to Dec 10 was filled in Dec 22 and was
+  read once, Dec 23, apart from the scorecard (`research/backtest.md`, "RRFS and HRRR water this fall"). Every other RRFS and HRRR table still reads the plume site;
   (2) the NBM archives on `research-data` are at the plume sites, so `research/backtest.md` "Short range against NBM" still
   sets NBM 6 to 7 km from Copper and Arapahoe Basin; (3) rows logged before the change hold old-point values, shown apart on
   the scorecard; rebuilding them needs a pull of NOAA's NBM archive at the resort points (no stored run holds them), and no
