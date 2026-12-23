@@ -36,5 +36,12 @@ run_utc,site,part,status,detail
 2026122318,*,A,members,n=5 listed besides the control: m001 m002 m003 m004 m005
 2026122318,*,A,fetch,requests=236 MB=95.3
 2026122318,*,A,done,"requests=236 MB=95.3 fetches=1 leads=12,13,14,17,18,19,36,37,38,41,42,43,60"
+2026122318,CABTP,B,verified,"13 hours, worst 0.0075 in, tolerance 0.0151 in (2.5 px)"
+2026122318,CLN,B,verified,"13 hours, worst 0.0014 in, tolerance 0.0151 in (2.5 px)"
+2026122318,CO070,B,verified,"13 hours, worst 0.0051 in, tolerance 0.0151 in (2.5 px)"
+2026122318,JHRV,B,unverified,visible member ending 0.545 matches no NOAA member (nearest off 0.018)
+2026122318,SCEC2,B,verified,"13 hours, worst 0.0061 in, tolerance 0.0151 in (2.5 px)"
+2026122318,SMASS,B,verified,"13 hours, worst 0.0048 in, tolerance 0.0151 in (2.5 px)"
+2026122318,STORM,B,verified,"13 hours, worst 0.0038 in, tolerance 0.0151 in (2.5 px)"
 2026122318,*,H,fetch,requests=6 MB=3.3
 2026122318,*,H,done,"requests=6 MB=3.3 fetches=1 leads=14,38"
