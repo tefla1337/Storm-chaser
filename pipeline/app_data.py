@@ -18,11 +18,15 @@ Where each number comes from, so the page can never disagree with the brief:
 - Wind, temperature: the NWS grid's 6 h steps. 700 hPa flow: IFS ensemble (flow runs/), hidden where it is under the model's ground.
 - Days with snow in the models: share of members with 1 mm+ of water per day (flow runs/), five ensembles, raw grid: timing, not amounts.
 - What fell: live/reported.csv, the newest row per morning at each site's scored stake; base and open terrain from the resort headline.
+- Single ski days (weather tags, the next day's snow by part of the day, avalanche danger, NWS alerts on the drives): app_days.py.
+- "Did you ski": score_forecasts.score_decisions()'s own list of asked-about days with no answer, 7 days back, and 6"+ Colorado
+  mornings with no call and no answer. A day leaves the list once live/decisions.csv holds its `did` row (log_answer.py files them).
 - How unusual: the published marks on research-data rarity/resort_windows.json.
 A model source that is missing or unreadable leaves its part out and is named in `problems`, which the page shows. If one of
 our own files can't be read (OURS), the exit code is 1 and nothing is written: the last good page stays up rather than one without our call.
 """
 import argparse
+import concurrent.futures as cf
 import csv
 import datetime as dt
 import json
@@ -34,9 +38,11 @@ from zoneinfo import ZoneInfo
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+import app_days as days  # noqa: E402
 import band_score as bs  # noqa: E402
 import brief_visual as bv  # noqa: E402
 import nws_rows as nr  # noqa: E402
+import score_forecasts as sf  # noqa: E402
 from archive_storms import season_branch  # noqa: E402
 from utah_fam_read import plausible  # noqa: E402
 
@@ -208,7 +214,7 @@ def our_calls(main, today):
     for v in out.values():
         v.sort(key=lambda k: k["first"])
     timing = bv.days(bv.read_timing(main), issued, afternoon=True) if issued else []
-    return issued, out, [{"site": d["site"], "day": d["day"].isoformat(), "inches": d["inches"]} for d in timing]
+    return issued, out, [{"site": d["site"], "day": d["day"].isoformat(), "inches": d["inches"], "report": d["report"]} for d in timing]
 
 
 def decisions(main, today):
@@ -236,6 +242,18 @@ def decisions(main, today):
         if got:
             out[key] = got
     return out
+
+
+def asks(main, now):
+    """[{day, region, call, site} or {day, region, inches: [[site, amount], ...]}], newest first: the ski days the log still wants an answer for."""
+    s = sf.score_decisions(main, now)
+    if not s:
+        return []
+    held = {x["key"]: x["c"] for x in s["days"]}
+    out = [{"day": d.isoformat(), "region": r, "call": held[r, d]["call"], "site": (held[r, d]["sites"] or [""])[0]} for r, d in s["asked"]["waiting"]]
+    out += [{"day": m["key"][1].isoformat(), "region": m["key"][0], "inches": [list(x) for x in m["made"]]}
+            for m in s["missed"] if m["state"] == "unknown" and 0 < (s["today"] - m["key"][1]).days < sf.DLOG_MISSING]
+    return sorted({x["day"]: x for x in reversed(out)}.values(), key=lambda x: x["day"], reverse=True)
 
 
 def experts(main, now):
@@ -421,7 +439,15 @@ def fell(main, today):
     for c in SITES:
         stake = next(x for x in REPORTS[c] if x["primary"])
         days = [(today - dt.timedelta(k)).isoformat() for k in range(9, -1, -1)]
-        got = [{"d": d, "in": num(last[stake["slug"], d]["snow_24h"])} for d in days if (stake["slug"], d) in last]
+        got = []
+        for d in days:
+            if (stake["slug"], d) in last:
+                r = last[stake["slug"], d]
+                x = {"d": d, "in": num(r["snow_24h"])}
+                since = num(r.get("snow_since_close"))      # the resort's own number, where it gives one; never larger than its 24 h
+                if since is not None and x["in"] is not None and since <= x["in"]:
+                    x["since"] = since
+                got.append(x)
         # base at the stake itself where the report gives one, else the resort's headline; terrain open is on the headline row
         base, pct = (next((last[k, d] for k in slugs for d in reversed(days) if (k, d) in last and last[k, d][col]), None)
                      for slugs, col in (((stake["slug"], HEADLINE[c]), "base"), ((HEADLINE[c], stake["slug"]), "pct_open")))
@@ -436,7 +462,7 @@ def rarity(git):
     return {c: {w: v["all"]["cuts"] for w, v in j["resorts"][n].items() if (v.get("all") or {}).get("cuts")} for c, n in RARITY.items() if n in j["resorts"]}
 
 
-def build(main, git, now, maps):
+def build(main, git, now, maps, online=True):
     today, problems = now.astimezone(MT).date(), []
     runs = season_branch(today).replace("storms-", "runs-", 1)
     data = {"made": iso(now), "today": today.isoformat(), "regions": {k: {"name": v["name"], "sites": v["sites"]} for k, v in REGIONS.items()}}
@@ -454,6 +480,7 @@ def build(main, git, now, maps):
     part("experts", lambda: experts(main, now), {})
     part("fell", lambda: fell(main, today), {})
     part("rarity", lambda: rarity(git), {})
+    part("asks", lambda: asks(main, now), [])
     data["snow"] = {}
     for k in REGIONS:                       # the snow grids app_maps.py left in the same folder: their days and run
         try:
@@ -473,6 +500,25 @@ def build(main, git, now, maps):
             problems.append({"what": what, "why": str(e)[:200]})
     m, data["runs"] = models(git, runs, now, problems, maps)
     issued, calls, data["timing"] = data.pop("calls")
+    nxt = days.next_day(now)
+    data["next"] = {"day": nxt.isoformat(), "snow": {}, "runs": {}}
+    for c, x in m.items():
+        x["days"] = days.weather(x.get("steps") or [], nxt)
+
+    point = lambda c: tuple((SITES[c].get("fcst_point") or SITES[c])[k] for k in ("lat", "lon"))
+    asked = {"snow by the hour (HRRR, NBM)": lambda: days.snow_by_part(git, now, nxt), "avalanche danger": lambda: days.avalanche(now),
+             "NWS weather alerts": lambda: days.alerts({k: {c: point(c) for c in v["sites"] if c != "GTFM"} for k, v in REGIONS.items()}, now)}
+    got = dict.fromkeys(asked)
+    with cf.ThreadPoolExecutor(3) as pool:
+        for what, job in {w: pool.submit(f) for w, f in asked.items() if online}.items():
+            try:
+                got[what] = job.result()
+            except Exception as e:  # noqa: BLE001
+                problems.append({"what": what, "why": f"{type(e).__name__}: {e}"[:200]})
+    snow, data["avalanche"], data["alerts"] = got.values()          # None: not read, which the page says; never "no danger" or "no alerts"
+    if snow:
+        data["next"]["snow"], data["next"]["runs"] = snow
+    data["routes"] = {k: {"name": v["name"], "status": v["status"], "places": list(v["points"])} for k, v in days.ROUTES.items()}
     data["issued"] = issued
     data["sites"] = {c: {"name": bv.NAMES[c], "full": FULL[c], "lat": (SITES[c].get("fcst_point") or SITES[c])["lat"],
                          "lon": (SITES[c].get("fcst_point") or SITES[c])["lon"], "calls": calls.get(c, []), "fell": data["fell"].get(c),

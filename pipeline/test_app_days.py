@@ -1,0 +1,207 @@
+"""Tests for app_days.py and log_answer.py: python3 pipeline/test_app_days.py   (no network)"""
+import contextlib
+import datetime as dt
+import io
+import json
+import pathlib
+import re
+import sys
+import tempfile
+
+HERE = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import app_days as ad  # noqa: E402
+import avalanche as av  # noqa: E402
+import log_answer as la  # noqa: E402
+import score_forecasts as sf  # noqa: E402
+import snow_hours as sh  # noqa: E402
+
+UTC, H = dt.timezone.utc, dt.timedelta(hours=1)
+NOW = dt.datetime(2026, 12, 23, 3, tzinfo=UTC)          # Tue Dec 22, 8 pm MST
+HEAD = "# note\n" + ",".join(la.COLS) + "\n"
+
+
+def refuses(f, words):
+    try:
+        f()
+    except ValueError as e:
+        assert words in str(e), str(e)
+    else:
+        raise AssertionError(f"should refuse: {words}")
+
+
+def test_the_day_turns_over_at_eleven():
+    at = lambda h, m=0: ad.next_day(dt.datetime(2026, 12, 22, h, m, tzinfo=ad.MT)).isoformat()
+    assert (at(5), at(10, 59), at(11), at(23)) == ("2026-12-22", "2026-12-22", "2026-12-23", "2026-12-23")
+
+
+def test_wind_chill_matches_the_nws_chart():
+    chart = {(0, 15): -19, (-10, 30): -39, (20, 10): 9, (5, 40): -22, (30, 5): 25}
+    assert {k: ad.feels(*k) for k in chart} == chart
+    assert ad.feels(10, 3) == 10 and ad.feels(55, 20) == 55
+
+
+def test_tags_follow_the_written_rule_at_its_edges():
+    t = lambda sky=20, gust=10, feel=20, snow=0.0, rain=False: ad.tag(sky, gust, feel, snow, rain)[0]
+    assert t() == t(sky=50) == t(gust=29) == t(feel=5) == "nice"
+    assert t(sky=51) == t(gust=30) == t(feel=4) == t(gust=44) == t(feel=-17) == "ok"
+    assert t(gust=45) == t(feel=-18) == t(rain=True) == "rough"
+    assert t(sky=88) == t(sky=70, snow=0.1) == "ok"                      # flat light alone
+    assert t(sky=88, gust=35) == t(sky=70, snow=0.1, feel=0) == "rough"   # with wind or cold
+    assert t(sky=70, gust=35) == "ok"                                    # cloud without snow isn't called flat
+    assert ad.tag(70, 36, -20, 0.3, False)[1] == ["windy", "bitter cold", "flat light likely"]
+    assert ad.tag(40, 10, 20, 0, False)[1] == ["partly sunny"]
+
+
+def step(t, **kv):
+    return {"t": t, "lo": 10, "hi": 20, "wind": 5, "gust": 12, "snow": 0.0, "sky": [90, 10], "wx": ""} | kv
+
+
+def test_a_day_needs_both_steps_and_every_number():
+    a, b = step("2026-12-23T12:00Z", lo=4, gust=33), step("2026-12-23T18:00Z", sky=[10, 40], snow=0.2)
+    d, = ad.weather([a, b, step("2026-12-24T12:00Z")], dt.date(2026, 12, 23))
+    assert (d["d"], d["lo"], d["hi"], d["gust"], d["sky"], d["snow"]) == ("2026-12-23", 4, 20, 33, 20, 0.2)     # the 5 to 8 am block is left out
+    assert (d["tag"], d["why"]) == ("ok", ["breezy", "sunny"])
+    for k in ("gust", "wind", "snow", "hi"):
+        assert ad.weather([a, b | {k: None}], dt.date(2026, 12, 23)) == []
+    assert ad.weather([a, b | {"sky": [10, None]}], dt.date(2026, 12, 23)) == []
+
+
+class Hours:
+    def __init__(self, files):
+        self.files = files
+
+    def newest(self, branch, folder, n, pat):
+        assert (branch, folder) == ("flow", "hours")
+        return [p for p in self.files if re.search(pat, p)]
+
+    def read(self, branch, path):
+        return json.dumps(self.files[path])
+
+
+def test_snow_by_part_never_calls_a_missing_hour_dry():
+    run = dt.datetime(2026, 12, 22, 18)
+    hrs = lambda n, v: {"read": "2026-12-22T20:00Z", "snow": {str(h): {c: v(h) for c in sh.SITES} for h in range(1, n + 1)}}
+    git = Hours({"hours/cells.json": {}, f"hours/nbm-{run:%Y%m%d%H}.json": hrs(29, lambda h: 0.1), f"hours/hrrr-{run:%Y%m%d%H}.json": hrs(20, lambda h: 0.2 * h)})
+    snow, runs = ad.snow_by_part(git, NOW, dt.date(2026, 12, 23))
+    assert runs == {"hrrr": "2026-12-22T18:00Z", "nbm": "2026-12-22T18:00Z"}
+    assert snow["CLN"] == {"nbm": [1.3, 0.4, 0.3, 0.4], "hrrr": [2.6, None, None, None]}      # HRRR here stops at 14Z
+    refuses(lambda: ad.snow_by_part(git, NOW + 12 * H, dt.date(2026, 12, 23)), "no run")
+
+
+def zone(level, word, lat=40.577, lon=-111.638, **kv):
+    box = [[lon - 0.1, lat - 0.1], [lon + 0.1, lat - 0.1], [lon + 0.1, lat + 0.1], [lon - 0.1, lat + 0.1], [lon - 0.1, lat - 0.1]]
+    return {"id": 1, "geometry": {"type": "Polygon", "coordinates": [box]},
+            "properties": {"off_season": False, "danger_level": level, "danger": word, "center_id": "UAC", "name": "Salt Lake", "link": "https://uac",
+                           "start_date": "2026-12-22T13:00:00", "end_date": "2026-12-23T13:00:00", "warning": {"product": None}} | kv}
+
+
+def with_feed(zones, forecast, f):
+    was = av.fetch, av.forecast
+    av.fetch, av.forecast = lambda: zones, forecast
+    try:
+        return f()
+    finally:
+        av.fetch, av.forecast = was
+
+
+def test_avalanche_keeps_the_higher_rating_and_says_when_there_is_none():
+    higher = lambda *a: {"level": 3, "problem": "wind slab", "tomorrow": (dt.date(2026, 12, 23), 4)}
+    got = with_feed([zone(2, "moderate", warning={"product": "warning"})], higher, lambda: ad.avalanche(NOW))
+    assert got["CLN"] == {"center": "UAC", "link": "https://uac", "warn": "warning", "level": 3, "word": "considerable", "problem": "wind slab",
+                          "start": "2026-12-22T13:00Z", "until": "2026-12-23T13:00Z", "next": {"d": "2026-12-23", "level": 4, "word": "high"}}
+    assert got["STORM"]["why"] and "level" not in got["STORM"]
+
+    def down(*a):
+        raise OSError
+    assert with_feed([zone(2, "moderate")], down, lambda: ad.avalanche(NOW))["CLN"]["level"] == 2
+    none = with_feed([zone(-1, "no rating")], higher, lambda: ad.avalanche(NOW))["CLN"]
+    assert none["why"] == "no rating posted" and "level" not in none
+
+
+def test_alerts_are_grouped_by_drive_and_past_ones_dropped():
+    a = {"event": "Winter Storm Warning", "status": "Actual", "messageType": "Alert", "onset": "2026-12-22T17:00:00-07:00", "ends": "2026-12-23T17:00:00-07:00"}
+    over, test, gone = a | {"event": "Old", "ends": "2026-12-22T19:00:00-07:00"}, a | {"event": "Test", "status": "Test"}, a | {"event": "Gone", "messageType": "Cancel"}
+    no_end = a | {"event": "Wind Advisory", "ends": None, "expires": "2026-12-23T06:00:00-07:00"}
+
+    def get(lat, lon):
+        return [a, over, test, gone] if lat in (39.68, 39.53, 39.5) else [no_end] if lat == 43.497 else []
+    x, y = ad.alerts({"colorado": {"CO070": (39.5, -106)}}, NOW, get)
+    assert x == {"region": "colorado", "event": "Winter Storm Warning", "from": "2026-12-23T00:00Z", "to": "2026-12-24T00:00Z",
+                 "on": ["Eisenhower Tunnel", "Vail Pass"], "at": ["CO070"]}
+    assert (y["region"], y["event"], y["to"], y["on"]) == ("wyoming", "Wind Advisory", "2026-12-23T13:00Z", ["Teton Pass"])
+
+
+# ------------------------------------------------------------------ the answer
+def event(body, title="Ski day 2026-12-22", who="owner"):
+    return {"repository": {"owner": {"login": "owner"}}, "issue": {"title": title, "body": body, "user": {"login": who}, "created_at": "2026-12-23T03:15:00Z"}}
+
+
+SKIED = "did: skied\r\nwhere: CO070\r\nregion: Colorado\r\nworth: 4\r\nnote: light, dry snow"
+
+
+def file(ev, text=HEAD):
+    """(exit code, reply, the log after)"""
+    d = pathlib.Path(tempfile.mkdtemp())
+    (d / "live").mkdir()
+    (d / "live" / "decisions.csv").write_text(text, encoding="utf-8")
+    (d / "event.json").write_text(json.dumps(ev), encoding="utf-8")
+    with contextlib.redirect_stdout(io.StringIO()) as out:
+        code = la.main([str(d / "event.json"), "--main", str(d)])
+    return code, out.getvalue().strip(), d
+
+
+def test_an_answer_becomes_a_row_the_scorer_reads():
+    code, said, d = file(event(SKIED), HEAD.rstrip("\n"))
+    calls, answers, bad, old = sf.load_decisions(d)
+    assert code == 0 and not (calls or bad or old)
+    a, = answers
+    assert (a["did"], a["where"], a["worth"], a["region"], a["from"].isoformat(), a["issued"].isoformat()) == ("skied", "CO070", 4, "Colorado", "2026-12-22", "2026-12-22")
+    line = (d / "live" / "decisions.csv").read_text().splitlines()[-1]
+    assert line == "did,2026-12-22,20:15,Colorado,,,2026-12-22,2026-12-22,,,,,,,skied,CO070,4,light; dry snow"
+    assert said.startswith("Filed: Tue Dec 22, skied CO070, worth 4 of 5.")
+
+
+def test_not_skied_and_other_places():
+    code, said, d = file(event("did: not\nwhere:\nregion: Utah\nworth: \nnote: "))
+    assert code == 0 and "not skied" in said and sf.load_decisions(d)[1][0]["region"] == "Utah"
+    r = la.row(event("did: skied\nwhere: Snowbird\nregion: Utah\nworth: 5\nnote: a\nwhere: CLN\nb"))
+    assert (r["where"], r["note"]) == ("Snowbird", "a where: CLN b")        # after "note:" everything is the note
+    assert la.row(event(SKIED.replace("region: Colorado", "region: Utah")))["region"] == "Colorado"      # the site settles it
+
+
+def test_bad_answers_change_nothing():
+    for ev, words in ((event(SKIED, who="stranger"), "owner"), (event(SKIED, title="Ski day soon"), "title"), (event(""), "region"),
+                      (event(SKIED.replace("4", "9")), "worth"), (event(SKIED, title="Ski day 2026-12-25"), "before the day"),
+                      (event(SKIED, title="Ski day 2026-13-45"), "bad date"), (event("did: skied\nwhere: Snowbird\nregion: Mars"), "region"),
+                      (event("did: skied\nregion: Utah"), "where")):
+        code, said, d = file(ev)
+        assert code == 3 and words in said and (d / "live" / "decisions.csv").read_text() == HEAD, (said, words)
+
+
+def test_a_note_can_only_be_a_note():
+    r = la.row(event(SKIED.replace("light, dry snow", '=cmd|"x"\u0007\n\n#did,2026\n$(rm -rf)' + "z" * 900)))
+    assert r["note"].startswith("cmd|in xin  #did;2026 $(rm -rf)".replace("  ", " ")) and len(r["note"]) == la.NOTE_MAX and "," not in r["note"]
+    wf = (HERE.parent / ".github/workflows/answers.yml").read_text()
+    assert "github.event.issue.body" not in wf and wf.count("github.event.issue.title") == 1
+    assert "github.event.issue.user.login == github.repository_owner" in wf
+
+
+def test_the_real_log_still_has_our_columns():
+    d = pathlib.Path(tempfile.mkdtemp()) / "decisions.csv"
+    d.write_text((HERE.parent / "live" / "decisions.csv").read_text(encoding="utf-8"), encoding="utf-8")
+    la.add(d, la.row(event(SKIED)))
+
+
+def test_the_form_and_the_filing_script_agree():
+    js = (HERE.parent / "app" / "app.js").read_text(encoding="utf-8")
+    places = dict(re.findall(r'\["([A-Z0-9]+)", "(Colorado|Utah|Jackson)"\]', js))
+    assert places and all(sf.SLICE_REGION[c] == r for c, r in places.items())
+    assert "Ski day ${d}" in js and all(f"`{k}: ${{" in js for k in la.FIELDS)
+
+
+if __name__ == "__main__":
+    for name, f in list(globals().items()):
+        if name.startswith("test_"):
+            f()
+            print("ok", name)

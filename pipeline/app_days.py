@@ -68,10 +68,10 @@ def tag(sky, gust, feel, snow, rain):
     word = "sunny" if sky <= SUNNY else "partly sunny" if sky <= PARTLY else "mostly cloudy" if sky <= MOSTLY else "cloudy"
     flat = word == "cloudy" or word == "mostly cloudy" and snow >= FALLING
     why = ["rain"] if rain else []
-    if gust >= WINDY:
-        why.append("very windy" if gust >= VERY_WINDY else "windy")
-    if feel <= COLD:
-        why.append("bitter cold" if feel <= BITTER else "very cold")
+    if gust >= NICE_GUST:
+        why.append("very windy" if gust >= VERY_WINDY else "windy" if gust >= WINDY else "breezy")
+    if feel < NICE_FEEL:
+        why.append("bitter cold" if feel <= BITTER else "very cold" if feel <= COLD else "cold")
     why.append("flat light likely" if flat else word)
     if rain or gust >= VERY_WINDY or feel <= BITTER or flat and (gust >= WINDY or feel <= COLD):
         return "rough", why

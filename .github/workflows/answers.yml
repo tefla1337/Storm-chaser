@@ -1,0 +1,55 @@
+name: File a ski-day answer
+
+# The web app's "Did you ski" form opens a filled-in GitHub issue; when the owner presses Create, this files the answer as one row in
+# live/decisions.csv on main, replies on the issue and closes it. Checks and format: pipeline/log_answer.py.
+# Issues anyone else opens never start the job. The issue's text only reaches the script as the event file, never a shell line.
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: answers
+  cancel-in-progress: false
+
+jobs:
+  file:
+    if: github.event.issue.user.login == github.repository_owner && startsWith(github.event.issue.title, 'Ski day ')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: File it, reply and close
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE: ${{ github.event.issue.number }}
+        run: |
+          git config user.name "ski-day answers"
+          git config user.email "actions@users.noreply.github.com"
+          pushed=""
+          for try in 1 2 3 4; do
+            code=0
+            python3 pipeline/log_answer.py "$GITHUB_EVENT_PATH" > /tmp/reply || code=$?
+            if [ "$code" = 3 ]; then break; fi
+            if [ "$code" != 0 ]; then exit "$code"; fi
+            git add live/decisions.csv
+            git commit -q -m "Ski-day answer from the web app (issue $ISSUE)"
+            if git push -q origin HEAD:main; then pushed=yes; break; fi
+            # someone else pushed first: take theirs and add the row again
+            git fetch -q origin main
+            git reset -q --hard origin/main
+            sleep $((try * 3))
+          done
+          if [ "$code" = 0 ] && [ -z "$pushed" ]; then echo "::error::main could not be pushed; the issue stays open"; exit 1; fi
+          jq -Rs '{body: .}' /tmp/reply | gh api "repos/$GITHUB_REPOSITORY/issues/$ISSUE/comments" --input - >/dev/null
+          if [ "$code" = 0 ]; then gh api -X PATCH "repos/$GITHUB_REPOSITORY/issues/$ISSUE" -f state=closed -f state_reason=completed >/dev/null; fi

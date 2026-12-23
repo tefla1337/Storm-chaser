@@ -112,8 +112,8 @@ item when it's done (CLAUDE.md, "One home per fact").
 - [ ] **Mon Mar 15 2027 (first weekday of daylight time):** check the Aspen pages' clock in `obs` `aspen/log.csv`: "Last
       refreshed" was `last_modified` (UTC) minus 7 h in every fetch through Dec 21; minus 6 h means the page moved to MDT. Record it in
       `pipeline/aspen_stations.py`'s header ("Station facts") before any row after Mar 14 is scored (`IMPROVE.md`, Aspen item).
-- [ ] **Evening edition, before Sun Jan 3 2027** (`DECISIONS.md`, Dec 22): (1) the web app online (PR 134 merged; Aybars switches on GitHub Pages); (2) one PR for what the app lacks: tomorrow's ski day at the top, a strip of nice and miserable days,
-      snow since the lifts closed, avalanche and road lines, a way to answer "did you ski", a plain warning when the words are old and an alert when an evening run is missed; (3) `SCAN.md` steps for a full evening write-up,
+- [ ] **Evening edition, before Sun Jan 3 2027** (`DECISIONS.md`, Dec 22): (1) the web app is online; (2) what the app lacked is in the PR "the next ski day" (its old-words warning is for one brief a morning: reset `oldWords` in `app/app.js` to the evening
+      at the switch); an alert when an evening run is missed is still to build; (3) `SCAN.md` steps for a full evening write-up,
       a quiet morning log and the 5 am check; (4) a reviewed rule for grading evening calls apart from morning ones, before any is read; (5) a trial week beside the morning brief, then he decides on the switch.
 - [ ] **Sun Jan 3 2027:** afternoon-look practice mode ends: ask Aybars whether to keep it daily (he's leaning
       yes). Short-range trial ends: review it (`pipeline/REVIEW.md`), reweigh `model-trust.md` "Inside 60
