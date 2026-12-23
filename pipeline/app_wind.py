@@ -89,7 +89,8 @@ def top(out, now):
         had = {}
     old = had and now - dt.datetime.fromisoformat(had["run"].replace("Z", "+00:00")) > dt.timedelta(hours=al.MAX_AGE)
     if old:
-        path.unlink()                           # the maps would go on showing it
+        path.unlink()                           # the maps would go on showing it, and its hours are no record of last evening
+        had = {}
     whole = had.get("gaps") == 0 and not old
     try:
         run = al.newest(now)
@@ -103,7 +104,7 @@ def top(out, now):
     with cf.ThreadPoolExecutor(6) as pool:
         got = dict(pool.map(lambda f: (f, tried(run, f, failed)), range(1, al.REACH + 1)))
     gaps = sum(x is None for x in got.values())
-    if whole and gaps:
+    if whole and gaps or had.get("run") == am.iso(run) and had["gaps"] <= gaps:
         return had
     if gaps == al.REACH:
         raise RuntimeError(f"no hour of HRRR's {am.iso(run)} run could be read")

@@ -56,6 +56,14 @@ def test_a_word_the_lists_never_used_is_refused():
         assert ar.main(d, MORNING, lambda k: list_) == 1 and load(d, "maps/status.json")["jackson"]["d"] == "2026-12-01" and not (d / "data" / "groomed.json").exists()
 
 
+def test_text_where_aspen_sends_a_flag_is_refused():
+    try:
+        ar.aspen(json.dumps({"areas": [{"trails": [{"name": "Naked Lady", "isOpen": True, "isDayOpen": True, "isGroomed": "no"}]}]}))
+        raise AssertionError("a word isn't a flag")
+    except KeyError:
+        pass
+
+
 def test_names_match_literally_first_then_loosely():
     rows = [("The Crags", True, True), ("Crags Run", False, False), ("Upper Teewinot", True, True), ("Lower Teewinot", True, False), ("Après Vous", True, False), ("3 Bears", True, True)]
     got = ar.matched("jackson", ["Crags Run", "The Crags", "Teewinot", "Upper Teewinot", "Apres Vous", "Not There"], rows)
@@ -99,7 +107,7 @@ def test_the_lists_are_asked_every_three_hours_by_day_only():
     asked, last = day(lambda h: jackson(("Sundance", "OPEN", "")))
     assert asked == [6, 9, 12] and last == {"d": "2026-12-23", "r": {"Sundance": "o"}}             # between readings and in the evening, the held one
     asked, _ = day(lambda h: jackson(("Sundance", "OPEN" if h > 7 else "CLOSED", "")))             # all closed before the lifts start: asked again
-    assert asked == [6, 7, 8, 11, 14]
+    assert asked == [6, 7, 8, 11]
 
 
 def test_the_record_keeps_the_first_reading_after_eight_and_new_runs():

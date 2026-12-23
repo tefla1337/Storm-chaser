@@ -84,6 +84,7 @@ def test_the_hours_since_the_lifts_closed_are_kept_from_the_run_before():
     hours = read(had=had)[0]["maps"]["copper"]["hours"]
     assert [h["t"] for h in hours] == [aw.am.iso(RUN + dt.timedelta(hours=h)) for h in range(-12, 49)]        # 5 pm, the snow of 4 to 5, comes first
     assert {h["snow"] for h in hours[:13]} == {0.5} and hours[13]["snow"] == 0.1
+    assert len(read(had=had | {"run": "2026-12-22T18:00Z"})[0]["maps"]["copper"]["hours"]) == 48              # from a run too old to show, none
     again = read(had={"run": "2026-12-23T12:00Z", "gaps": 1, "maps": {"copper": {"hours": hours}}})[0]["maps"]["copper"]["hours"]
     assert again == hours and len(read()[0]["maps"]["copper"]["hours"]) == 48
 
@@ -117,6 +118,8 @@ def test_an_outage_is_given_up_on_early():
         pass
     out, asked, _ = read(gone=set(range(5, 49)))
     assert len(asked) <= 4 + al.ENOUGH + 6 and out["gaps"] == 44
+    one = {"run": "2026-12-23T12:00Z", "gaps": 1, "maps": {}}
+    assert read(had=one, gone=set(range(5, 49)))[0] == one                  # a second try that went worse doesn't replace the first
 
 
 def test_a_days_total_is_found_by_noaas_own_name_for_it():

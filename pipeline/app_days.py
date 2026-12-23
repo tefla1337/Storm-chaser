@@ -176,7 +176,7 @@ def get_alerts(lat, lon):
 
 
 def alerts(sites, now, get=get_alerts):
-    """([{region, event, from, to, on: [places on the drive], at: [resort codes]}], by region, soonest first; {region: [places and codes with no answer]}).
+    """([{region, event, from, to, on: [places on the drive], at: [resort codes]}], by region, soonest first; {region: [places and codes with no answer], or True when none answered}).
     An error only when nothing answered. sites: {region: {code: (lat, lon)}}"""
     asks = [(r, "on", n, p) for r, x in ROUTES.items() for n, p in x["points"].items()]
     asks += [(r, "at", c, p) for r, x in sites.items() for c, p in x.items()]
@@ -198,4 +198,4 @@ def alerts(sites, now, get=get_alerts):
             x = out.setdefault((region, p["event"], a, b), {"region": region, "event": p["event"], "from": a, "to": b, "on": [], "at": []})
             if name not in x[kind]:
                 x[kind].append(name)
-    return sorted(out.values(), key=lambda x: (list(ROUTES).index(x["region"]), x["from"], x["event"])), missed
+    return sorted(out.values(), key=lambda x: (list(ROUTES).index(x["region"]), x["from"], x["event"])), {r: len(v) == sum(a[0] == r for a in asks) or v for r, v in missed.items()}

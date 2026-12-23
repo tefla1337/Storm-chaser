@@ -582,9 +582,10 @@
     return `<ul class="danger">${Object.entries(D.routes || {})
       .map(([r, v]) => {
         const got = (D.alerts || []).filter((x) => x.region === r),
-          missed = (D.alertsMissed?.[r] || []).map((x) => D.sites[x]?.name || x);
+          silent = D.alertsMissed?.[r] === true,
+          missed = silent ? [] : (D.alertsMissed?.[r] || []).map((x) => D.sites[x]?.name || x);
         return `<li><div><b>${esc(v.name)}</b>: ${
-          !D.alerts
+          !D.alerts || silent
             ? "weather alerts didn't load"
             : got.length
               ? got

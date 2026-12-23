@@ -4,8 +4,8 @@
   python3 pipeline/app_runs.py SITE_DIR      after the storm maps are copied into SITE_DIR/maps
 
 The lists need no key or sign-in. The request says it is a script, and all nine answered that on Dec 23 2026; no robots.txt rules the addresses out
-(Copper and Snowbird have none). One that stops answering is left alone, not worked around. Each is read about every three hours from 6 am to 3 pm
-Mountain, or the next hour after a reading that failed; never in the evening, when a resort may already show its runs as closed.
+(Copper and Snowbird have none). One that stops answering is left alone, not worked around. Each is read about every three hours from 6 am to 2 pm
+Mountain, or the next hour after a reading that failed; not later, because resorts mark runs closed from early afternoon (Highlands: 37 at 2:13 pm, 43 at 2:39).
 WHAT IS REFUSED, so a changed list can't pass as "all closed" or "nothing groomed": a list with a word the tables below don't know, with fewer than 80
 runs, with fewer than half of the map's runs in it, or with nothing open (before the lifts start; a whole mountain on hold looks the same). That mountain
 keeps its last reading with that day on it. The day is the list's own newest one where it has any; Jackson and Aspen's two give none, so a list that
@@ -30,7 +30,7 @@ import urllib.request
 from zoneinfo import ZoneInfo
 
 MT = ZoneInfo("America/Denver")
-FROM, UNTIL, EVERY, KEEP_AT = 6, 15, 2.75, 8        # hours, Mountain; EVERY is a little under 3 because the job is hourly and drifts
+FROM, UNTIL, EVERY, KEEP_AT = 6, 14, 2.75, 8        # hours, Mountain; EVERY is a little under 3 because the job is hourly and drifts
 FEWEST, SHARE = 80, 0.5                             # runs in a list that was read whole (the shortest, Highlands', has 126), and the map's runs found in it (84% or more on Dec 23)
 NIGHT = 6                                           # before this hour a reading still belongs to the day before
 CODES = "gpohc"
@@ -46,7 +46,7 @@ PARTS = {"altabird": ("alta", "snowbird")}           # one map, two lists
 OPEN = {"open": True, "OPEN": True, "closed": False, "CLOSED": False, "lower_open": "part", "upper_open": "part", "partially_open": "part", "closed_race_in_progress": False,
         "open_ski_school_only": False, "hold": False, "on_hold": False}
 GROOMED = {"Yes": True, "No": False, "groomed": True, "not_groomed": False, "": False, "Groomed AM": True, "Groomed PM": True}
-YES = {"true": True, "false": False}
+YES = {"true": True, "false": False, True: True, False: False}
 STAMP = re.compile(r'"(?:UpdateDate|updated_at|updated)":"?(\d{4}-\d\d-\d\d|\d{10}\b)')
 
 
@@ -72,7 +72,7 @@ def jackson(s):
 
 
 def aspen(s):
-    return [(t["name"], bool(t["isOpen"] or t["isDayOpen"]), bool(t["isGroomed"])) for a in json.loads(s)["areas"] or [] for t in a["trails"] or []]
+    return [(t["name"], YES[t["isOpen"]] or YES[t["isDayOpen"]], YES[t["isGroomed"]]) for a in json.loads(s)["areas"] or [] for t in a["trails"] or []]
 
 
 READ = {"winterpark": powder, "steamboat": powder, "abasin": powder, "copper": powdr, "snowbird": powdr, "alta": alta, "jackson": jackson, "snowmass": aspen, "highlands": aspen}
@@ -177,7 +177,7 @@ def keep(log, day, now_read):
 
 
 def main(site, now=None, get=get):
-    """0, or 1 when every list that was asked failed."""
+    """0, or 1 when more than half of the mountains could not be read: one resort being down is its own trouble, and a warning."""
     now = now or dt.datetime.now(dt.timezone.utc)
     maps, held_at, log_at = site / "maps", site / "data" / "run-status.json", site / "data" / "groomed.json"
     if not (maps / "data.json").exists():
@@ -212,7 +212,7 @@ def main(site, now=None, get=get):
     # A mountain never read keeps the copy the maps came with
     came = json.loads((maps / "status.json").read_text(encoding="utf-8")) if (maps / "status.json").exists() else {}
     (maps / "status.json").write_text(json.dumps(came | {k: {"d": x["d"], "r": x["r"]} for k, x in held.items() if k in ours}, separators=(",", ":")), encoding="utf-8")
-    return int(bool(jobs) and failed == len(jobs))
+    return int(failed > len(ours) / 2)
 
 
 if __name__ == "__main__":
