@@ -1,10 +1,103 @@
-# Daily scan: notes and history
+# The app's updates: notes and history
 
 Why the steps in `SCAN.md` are what they are: who decided and when, how a problem was found, past examples, superseded
-behaviour, and the method-version log. **Not part of the scan's read.** Open it when a step is questioned. The steps
+behaviour, and the method-version log. **Not part of a run's read**, but for the section just below, through Jan 2. Open the rest when a step is questioned. The steps
 themselves live only in `SCAN.md`, under the same headings. Split out Dec 22 2026 (`DECISIONS.md`); until then these passages sat inside the steps.
 
-- The procedure was agreed with Aybars Dec 11 2026.
+- The procedure was agreed with Aybars Dec 11 2026. Two written updates of the app instead of a brief: Aybars, Dec 23 (`DECISIONS.md`).
+
+## Side-by-side week
+Sun Dec 27 to Sat Jan 2: every update writes the app **and** the brief. The judgment is written once, in `live/states.md` and `live/overview.md`; this assembles the brief from them, so never edit the brief by hand.
+1. Write `live/states.md` and `live/overview.md`, with every row logged.
+2. From the repo root (5:15 pm: `pm` for `am`; no brief yet today: `am`): `sed -n '/^```python/,/^```$/p' pipeline/SCAN-NOTES.md | sed '1d;$d' > /tmp/brief.py && python3 /tmp/brief.py am`
+   It writes `live/briefs/<today>.md`, or replaces its `## Afternoon update`, and draws the picture. No picture (`brief_visual.py` failed): say so in Data gaps.
+3. Go on with `SCAN.md` Write step 7, from its check. A MISS is fixed in the two files, then step 2 again.
+4. Commit the brief and its `.svg` files with the update.
+
+```python
+import csv, datetime as dt, pathlib, re, subprocess, sys
+from zoneinfo import ZoneInfo
+now = dt.datetime.now(ZoneInfo("America/Denver"))
+pm = sys.argv[1:2] == ["pm"]
+day = sys.argv[2] if len(sys.argv) > 2 else f"{now:%F}"
+L, d0 = pathlib.Path("live"), dt.date.fromisoformat(day)
+def parts(name):                      # {heading without its date: (is it a 5:15 pm one, text)}, today's sections only
+    t = (L / name).read_text(encoding="utf-8")
+    return {m[1]: (bool(m[2]), m[3].strip()) for m in re.finditer(rf"(?ms)^## ([^(\n]+?) \({day}(, afternoon)?[^)\n]*\)\n(.*?)(?=^## |\Z)", t)}
+S, O = parts("states.md"), parts("overview.md")
+say = lambda h: O.get(h, (0, ""))[1]
+bold = lambda t: re.sub(r"(?m)^### (.+)$", r"**\1:**", t)          # brief_check.py looks for "Days:" in bold
+sub = lambda t, h: (re.search(rf"(?ms)^### {h}[^\n]*\n(.*?)(?=^### |\Z)", t) or ["", ""])[1].strip()
+link = f"https://github.com/tefla1337/Storm-chaser/blob/main/live/briefs/{day}.md"
+pic = subprocess.run([sys.executable, "pipeline/brief_visual.py", "--issued", day] + ["--afternoon"] * pm, capture_output=True, text=True).stdout.strip()
+notes = S["Notes"][1]
+path = L / "briefs" / f"{day}.md"
+if pm:
+    out = [f"## Afternoon update\n{link}", f"**{say('What changed')}**", pic]
+    for state, name in (("Colorado", "Colorado"), ("Utah", "Utah"), ("Wyoming", "Jackson")):
+        new, t = S[state]
+        t = "\n\n".join(f"**{h}:**\n{sub(t, h)}" for h in ("Next ski day", "Ahead", "Our numbers", "Avalanche and roads", "Why") if sub(t, h)) if new else "nothing here changed since the morning."
+        out.append(f"- **{name}:** " + "\n".join("  " + x if x.strip() else "" for x in t.splitlines()).strip())
+    old = path.read_text(encoding="utf-8").split("\n## Afternoon update")[0].rstrip()
+    path.write_text(old + "\n\n" + "\n\n".join(out + [notes]) + "\n", encoding="utf-8")
+else:
+    rows = [r for r in csv.DictReader(x for x in (L / "reported.csv").open(encoding="utf-8") if not x.startswith("#")) if r["kind"] != "estimated"]
+    days = [str(d0 - dt.timedelta(n)) for n in (2, 1, 0)]
+    got = {(r["resort"], r["morning"]): r for r in rows if r["window"] == "report" and r["morning"] in days}
+    cell = lambda r, k, unit: (r or {}).get(k) and r[k] + unit or "–"
+    table = ["| Resort | " + " | ".join(days) + " | Base | Open |", "|---" * 6 + "|"]
+    for x in dict.fromkeys(k[0] for k in got):
+        table.append(f"| {x} | " + " | ".join(cell(got.get((x, m)), "snow_24h", '"') for m in days) + f" | {cell(got.get((x, day)), 'base', chr(34))} | {cell(got.get((x, day)), 'pct_open', '%')} |")
+    did = "\n".join(sub(S[s][1], "How we did") for s in ("Utah", "Wyoming", "Colorado"))
+    foot = "Afternoon look: the 5:15 pm update runs daily · Read today: under Sources in each state\n" + notes
+    path.write_text("\n\n".join([f"# Daily brief — {d0:%a} {d0.month}/{d0.day}\n{link}", f"**{say('What changed') or say('Headline')}** {say('Headline') if say('What changed') else ''}".strip()]
+        + ([f"## Our snow forecast\n{pic}"] if pic else [])
+        + [f"## The big picture\n{say('Overall')}\n\n{say('Long range')}", "## What fell (resort-reported)\n" + "\n".join(table) + "\n\n" + did]
+        + [f"## {n}\n{bold(S[s][1])}" for s, n in (("Colorado", "Colorado"), ("Utah", "Utah (Alta/Snowbird)"), ("Wyoming", "Jackson (JHMR · Targhee)"))]
+        + ["## On the radar\n" + "\n".join(filter(None, (sub(S[s][1], "Ahead") for s in ("Wyoming", "Utah", "Colorado")))), "---\n" + foot]) + "\n", encoding="utf-8")
+print(path, path.stat().st_size, "bytes")
+```
+
+### The Jan 3 switch
+Only with his yes, asked Sun Jan 3 (`TODO.md`). One PR; no task's clock time changes.
+- [ ] `SCAN.md`: in the opening, the sentence "**through Sat Jan 2 2027 each update also makes the brief** …"; Write step 7 item 1; in item 2, "never in the brief, and make the brief again"; Write step 8 item 4, "Through Jan 2 …"; what is left of "Being built by others".
+- [ ] This file: "Side-by-side week" down to here.
+- [ ] **Code first, or the check and the app break:** `brief_check.py` reads `live/states.md` and `live/overview.md` instead of the brief (and drops its "Afternoon look:", picture and `radar.md` checks); `app_data.py` takes the day from the overview, not from the newest brief (`overview(main, today, day)` hides every section once briefs stop), and `brief()`'s region, radar, question and "What our brief says" text from `states.md`; `app.js` `oldWords()` counts the update, not the brief; the missed-run alert covers both updates; `issue_record.py` still writes to `live/briefs/`, which the scorer and `nws_rows.py` read: leave the path.
+- [ ] Words that name the brief: `CLAUDE.md` (tiered read, rules), `PROJECT_INSTRUCTIONS.md` (the "Always" read; "the daily brief has its own format"; tell Aybars to paste it), `ROADMAP.md` §1 and its daily-scan lines, `playbook/decide.md`, `playbook/method.md` "Answer format", `pipeline/README.md`, `pipeline/REVIEW.md` item 4, `live/briefs/README.md` (closed, kept as the record), root `README.md`.
+- [ ] Aybars: rename "Storm Chaser daily brief" and "afternoon look"; prompts say "Follow pipeline/SCAN.md, the 10 am (5:15 pm) update, exactly".
+- [ ] Going back: revert the PR. The logs need no repair.
+
+## Step audit
+Dec 23 2026, for the two updates. **Cut** = done in this file's PR. The rest waits for what is named.
+
+| Step in `SCAN.md` | Verdict | Why |
+|---|---|---|
+| Dispatch, stale branches | Keep; to code later | Hourly jobs dispatch too (cron-job.org), but a run needs the newest page at its own minute |
+| Always: playbook, decisions, NWS, WPC, CPC, experts | Keep | Every call rests on them |
+| Always: last two briefs | **Cut** | "What changed" compares with `states.md` and `overview.md`: about 40 KB less to read |
+| `fam_total.py` and its change lines | Keep; to code | Could run in the flow job and print one page for all seven sites |
+| Resort reports, since close, stakes, spot-check | Keep | They are what our numbers are scored on. Copper's feed could be read by code; the others build in a browser |
+| Colorado by resort | Keep | `opensnow-model` rows |
+| Seth, WeatherBell, storm falling, lake effect | Keep, on their triggers | Read on few days |
+| Avalanche and road lines | Keep | His rule, every GO |
+| Short-range trial | Keep to Jan 3 | Its review decides; then cut to what survives (`TODO.md`) |
+| RRFS rows in the scorecard | **Cut** | It said only that nobody does anything |
+| Timing rows, after the lifts close | Keep; to code | The arithmetic is mechanical once the hours page covers the window |
+| Rarity | **Moved** to `RARITY.md` §6 | Needed only at WATCH or higher. The table lookup could be code |
+| Lookalikes, NWS totals, blind forecast | Keep | Judgment, or already one command |
+| Brief format, big picture, On the radar | **Cut** as writing | State detail and overview hold them; the brief is assembled |
+| What fell table by hand | **Cut** | From `reported.csv` by code. The grading words stay, under How we did |
+| Each day's weather by hand (Days) | **Cut** | The app's Ski days tab has it by code. Best, avoid, why and days 4–7 stay |
+| Picture by code | **Cut** from the steps | The assembly runs it; gone on Jan 3, since the app draws the numbers |
+| Band and odds pasted into words | Keep to Jan 3, then drop | The app shows them from the row; `brief_check.py` still looks for the text |
+| Jackson shadow: row / line | Keep / ask him | The row is scored. That the line shows was his pick (`DECISIONS.md`, Dec 21): dropping it needs his yes |
+| Inputs as issued, forecast, decision, expert rows, verify line | Keep | Scoring |
+| "Did you ski" line | Keep; drop once the app's own question has been answered there | The app asks it already |
+| Radar line (`live/radar.md`) | Keep to Jan 3, then drop | No script but `brief_check.py` reads it; saved updates will hold the same |
+| Light or full look, practice mode, `## Afternoon update` format | **Cut** | One 5:15 pm update every day |
+| Evening gate, quiet morning log, trial in a scratch copy | **Cut** | Superseded Dec 23 |
+| `brief_check.py` | Keep; needs a states edition | Listed under the switch |
+| Final message | **Shortened** | The app is where he reads it |
 
 ## 1. Read (text first, images last; read each thing once)
 
@@ -91,7 +184,7 @@ Aybars signed off Dec 14.
 - Why 6 h steps can't make a split: they end at 5 and 11 am MST, so neither NWS nor NBM says what fell by 9 am.
 - The factor: the shape is the source's, the size is ours. Below 0.5 or above 2 means the source is telling another story.
 
-#### Snow after the lifts close, in the brief
+#### Snow after the lifts close, in words
 - Aybars, Dec 22 2026 (`DECISIONS.md`): shown beside the 24 h, no weighting and no combined score.
 - Why `to_report` is its own column: the blocks run to 9 am, and the snow from 5 to 9 am is on the next day's report. Taken with the row's own run and factor, it can't be more than its
   before first chair. It can pass the single-morning number, which is judged apart (Dec 21: 4.5" against 4" at Winter Park), hence "all or nearly all",
@@ -127,8 +220,9 @@ Agreed Dec 13. The 700 mb archive column as model output, not a measurement: aud
 
 ## 3. Write
 
-### Write step 1: the brief
-- Format reworked with Aybars, Dec 13 2026 (replaces the Dec 11 "at a glance" format).
+### Write step 1: the state detail
+- **Its home, `live/states.md` (Dec 23):** its own file, not more sections in `overview.md`, because the overview is a casual reader's page and an unknown heading there shows as a problem in the app.
+- The brief's format, which its fields come from, was reworked with Aybars, Dec 13 2026 (replaces the Dec 11 "at a glance" format).
 - Every region always gets a section: all are reachable, and season progress matters even when quiet.
 - "What fell", like for like: a call for Alta-Collins through Sat evening is scored on Alta-Collins through Sat evening, not on the resort's Sat + Sun
   mornings. The Dec 13 brief's "17" vs 9–14"" mixed the two.
@@ -153,7 +247,7 @@ baseline is the NBM you actually saw and the station set can't drift.
 - The rules as a set: Aybars, Dec 13. "NBM", never "the Blend": Dec 21. Likely band and odds: Dec 20 2026. Quiet days: Dec 17.
   A question asked twice is not asked again: Dec 21. Own call before any question: Dec 13. How rare, in conversation: Dec 17.
 
-#### Days line
+#### Days
 Aybars, Dec 17 and 21.
 
 #### The web app's overview
@@ -199,76 +293,27 @@ Aybars, Dec 21.
 ### Write step 8: final message
 The GitHub link: Aybars, Dec 14.
 
-## Afternoon second look (17:17 MT)
+## The 5:15 pm update (17:17 MT)
 - Moved from 3:15 pm with Aybars, Dec 13: the 12z IFS ENS reaches Open-Meteo ~4 pm MT and the 12z Utah plumes post ~4–4:15 pm MT (`plumes`
   `publish-times.csv`; one came at ~9 pm). At 3:15 the look saw neither.
-- The update's one format, for both looks: Aybars, Dec 23 ("Either format it for readability or move/remove it").
-- Practice mode (Aybars, Dec 13): to get reps on the data pulls, the analysis and the format. Aybars is leaning toward keeping the look daily; decide Jan 3.
-- The GitHub link at the top: Aybars, Dec 14.
+- Until Dec 23 it was a "second look" with a light and a full form, in practice mode to Jan 3. No paragraph of numbers: Aybars, Dec 23 ("Either format it for readability or move/remove it").
+- **12z Utah charts** (`plumes` `publish-times.csv`, `ens` rows, Dec 9 to 22): there at 5:17 on 7 of 14 evenings; three came at 9:02 to 9:12 pm; four days have no 12z row at all. The family reading follows our fetch by about 11 minutes: hence `fam_total.py` after it.
+- **When it lands:** the run starts 17:20 to 17:27, and its commits so far came between 17:20 and 17:32. A grading cut at exactly 5:30 pm would miss some of them.
+- **The heading label is `, afternoon`** because `app_data.py` already reads it. Not `, evening`: `score_forecasts.py` and `check_freshness.py` take that as the evening edition's done marker.
+- **No method bump:** the same sources feed the logged amounts, and hours by HRRR and NBM were already in (`m8`).
+- **What the dry run changed (Dec 22's 5:15 pm and Dec 23's 10 am, from the stored branches and the real briefs):** a trip window that spans two states needed one home; "GO or WATCH" in Next ski day set off the check; all three states had to be rewritten at 5:15 on Dec 22, so "only what moved" saves little on a day like that. `brief_check.py --afternoon` asks for a road line for a GO already skied until PR 166 merges.
 - One `nws` row a day: the first row of the day is the one graded (PR 107).
-- The afternoon picture shows the day's newest calls and what moved since the morning.
 
-## Evening edition
-For `pipeline/SCAN-EVENING.md`, a draft written Dec 23 2026. Nothing in it is in force, so no method bump.
-- **Why:** the web app, written up once each evening, is to replace the brief as "my primary touch point", with a short 5 am check on days a GO or WATCH covers
-  (Aybars, Dec 22). The morning brief stays until a trial week is done and he switches, about Jan 3. Quiet days are not shorter (Dec 17).
-- **12z Utah charts** (`plumes` `publish-times.csv`, `ens` rows, Dec 9 to 22): ten runs logged. Seven posted 4:02 to 4:38 pm MT, three at 9:02 to 9:12 pm. Dec 10, 13, 19 and
-  21 have no 12z row at all (never posted, or missed by our job: not checked). So they were there at 5:17 on 7 of 14 evenings. On three of the last five on-time evenings our job
-  fetched them at 5:11, and the family reading follows at about 5:22 to 5:24: hence `fam_total.py` after the fetch, not before.
-- **When morning reports are out** (`live/reported.csv` report times, eight mornings, Dec 15 to 22, as read about 10 am, so a re-issued report shows a later time than its first). By 5:15:
-  Copper 8 of 8, Snowbird 5, Steamboat 4, Winter Park 3, A-Basin 2. By 5:45: Winter Park 5, A-Basin 6. Alta always showed 9 am or later, Snowmass never before 7:05. "5:00" on
-  the Jackson and Steamboat stakes is the end of their 24 h, not when the page came up.
-- **Run times** (scheduled-task records, Dec 22): morning scan 10:11 to 10:23, afternoon look 17:20 to 17:27. Tasks start about 3 to 4 minutes after the set minute.
-- **Trial in a scratch copy** (Dec 23): PR 164 (`23b2e42`) reads every row in `live/forecasts.csv`, so a trial row there would change the morning's picture, band lines, `brief_check.py` and the app. The trial's rows, brief, pictures and record go to
-  `live/evening/`, which no script reads; its three `.csv` files hold rows only, no header, so they can be added to the scratch logs the next evening. Setting `live/` and `TODO.md` back to last midnight also hides this morning's call, rows, `live/` files, radar line and verify lines.
-  What today changed that the evening needs comes back: reports, expert log, season note, and the decision rows no scan or afternoon look wrote (chat, 5 am, `did`). `--replace`: the morning's record is committed. The scratch copy can't push.
-- **5 am rows cover one day** (Dec 23): the scorer never grades a `/5am` row, even one covering a whole window. The app and `brief_check.py` take the newest row that covers a day, so a longer one would stand for the days after.
-- **NWS rows in the evening:** `nws_rows.py` needs every 6 h step of the window. For the next morning's report it fell back to Boulder's 4:45 am grid on Dec 22 and refused Alta. Windows from the day
-  after on used that day's newer grids. Left out rather than logged (coordinator, Dec 23): a 12 h old grid beside a 5 pm number is no fair pair.
-- **Dry run, Dec 22 evening and 5 am:** what it changed. (1) Monday's GO named Winter Park and Snowmass, and the Tuesday switch went to Copper, which a check of only the named resorts would never
-  have read: the check now reads three I-70 resorts. (2) Riverton's 3:30 pm product carried a section from Monday 1:20 am: quote each part's own time. (3) HRRR had 2.7" and NBM 0.6" at
-  Winter Park after the lifts close, and most of NBM's 24 h was already down. (4) `brief_check.py` looks for amounts and the after-close line in the region sections, so they stay there.
-- **5 am late start:** the desktop app runs a missed task when the PC wakes, so the check stops itself after 6:30 am. The hour is our choice.
+## 5 am check
+- **Why its own file:** a five-line run most mornings shouldn't read `SCAN.md` whole. It was section 3 of `SCAN-EVENING.md`, the evening-only plan of Dec 22 that the two updates replaced on Dec 23; that file's trial, gate and quiet morning log are in git history (`19eb5e0`).
+- **Time:** 5:07, or 5:45 if he prefers (`TODO.md`, Dec 26). Out by 5:15 and by 5:45, from report times in `live/reported.csv`, eight mornings, Dec 15 to 22, as read about 10 am, so a re-issued report shows later than its first: Copper 8 and 8 of 8, Snowbird 5 by 5:15, Steamboat 4 by 5:15, Winter Park 3 and 5, A-Basin 2 and 6.
+  Alta always showed 9 am or later, Snowmass never before 7:05. "5:00" on the Jackson and Steamboat stakes is the end of their 24 h, not when the page came up.
+- **Rows cover one day:** the app and `brief_check.py` take the newest row that covers a day, so a longer one would stand for the days after.
+- **Three I-70 resorts:** the Dec 21 GO named Winter Park and Snowmass, and the switch went to Copper, which a check of only the named resorts would never have read.
+- **Late start:** the desktop app runs a missed task when the PC wakes, so the check stops itself after 6:30 am. The hour is our choice.
 
-### How the trial is judged
-**How he compares:** each evening's message against the next morning's brief. Nothing to fill in. On Jan 3 he is asked: did the evening one answer what you needed for the next day; did you still need the morning one; did the 5 am lines come in time?
-
-**What decides it (fixed before the week starts):**
-
-| Measure | Read from | Ready to switch |
-|---|---|---|
-| Runs that came | the last line of each `live/evening/` brief | at least 6 of 7, none written after 18:30 |
-| Skipped steps | the same line, and each file against section 6's `brief_check.py` bullet, read on Jan 3 | no evening without a Tomorrow section; at most 2 misses in the week that the file didn't name itself |
-| Cost | the scheduled task's run times and his usage page | shown beside the morning run's; no pass mark, he judges |
-| 5 am check | commits, on days with a GO or WATCH | on his phone by 5:25. No such day in the week: the check stays "on trial" after the switch |
-| His verdict | his answer on Jan 3 | yes. Without it nothing switches |
-
-Accuracy is not a measure: seven evenings can't show it.
-
-### Trial start
-1. The grading rule is merged (PR 164: `issue_record.py --replace`, the `/evening-trial` and `/5am` labels), and `SCAN-EVENING.md`'s first line says "ON TRIAL, Dec 27 to Jan 2".
-2. Aybars, scheduled tasks on claude.ai. Both new ones copy "Storm Chaser afternoon look": same project, model, computer, permission mode, push on. Change only:
-   - **Storm Chaser evening trial:** daily 17:47 Mountain. Prompt: "Attach tefla1337/Storm-chaser with push access and clone it. Read CLAUDE.md. Follow pipeline/SCAN-EVENING.md section 6 (trial) and section 1 exactly. Finish with the message it asks for."
-   - **Storm Chaser 5 am check:** daily 5:07 Mountain. Prompt: "Attach tefla1337/Storm-chaser with push access and clone it. Follow pipeline/SCAN-EVENING.md section 3 exactly, its gate first; until the switch also section 6's 5 am paragraph. If the gate says stop, finish with the one line it gives."
-3. **"Storm Chaser daily brief" task prompt: take out "a quiet day is short".** It contradicts `SCAN.md` (§3, "Length") and his Dec 17 decision. Worth doing today, trial or not.
-4. His computer must be on with the Claude app open at both times: the resort and OpenSnow pages need its browser.
-5. No code change, and no edit to `SCAN.md`, `CLAUDE.md` or `PROJECT_INSTRUCTIONS.md`.
-
-**Trial end, whatever he decides:** pause "evening trial" after its Sat Jan 2 run. No switch within a few days: pause "5 am check" too, or ask him to keep it.
-
-### The switch, in one PR, after his yes
-The first evening is the date in `EVENING_START`. **That day has no morning brief, only the morning log.** So the evening before, after the 17:17 look: merge the PR, then Aybars changes both prompts (step 8). Not both done by 9 pm: move `EVENING_START` a day later, or revert.
-1. **`pipeline/score_forecasts.py`:** `EVENING_START` = that date. It turns on the grading, the missed-evening alert (fails the freshness check when the evening heading is missing at 9 pm MT) and the app's "No update yet tonight".
-2. **`pipeline/SCAN.md`:** Run order "Morning" becomes one line, "do `SCAN-EVENING.md` section 4", so even an old prompt writes no brief on the switch day; "Afternoon" points to section 1; "Afternoon second look" goes, and Write step 1's format gains the Tomorrow section; bump **Method version** (what a forecast reads changes) with its line in `SCAN-NOTES.md`; add `evening`, `evening-late` and `5am` to the `writer` list. `SCAN-EVENING.md` loses its draft line and section 6.
-3. **`pipeline/brief_check.py`, an evening edition (to build).** By code: Tomorrow with all its parts, Days lines that start tomorrow; days ahead start tomorrow, so a GO already skied asks for nothing (`IMPROVE.md`); the Tomorrow section's call against `live/decisions.csv`; a window starting tomorrow needs its Data gaps line, not an `nws` row; the overview heading; `writer` labels; the issue record, or no rows on a words-only evening. It drops "yesterday's afternoon update" and the "Afternoon look:" label.
-4. **`pipeline/app_data.py`, `app/app.js`:** show the Tomorrow and 5 am check sections, which `brief()` drops today.
-5. **`pipeline/brief_visual.py`:** "morning brief" and the am/pm trend note become the evening's.
-6. **`pipeline/README.md`, the cloud catch-up's prompt:** it says "the evening steps in `pipeline/SCAN.md`"; point it to `SCAN-EVENING.md` section 1 before that task is created.
-7. **Words elsewhere:** `CLAUDE.md` (tiered read, scheduled tasks), `PROJECT_INSTRUCTIONS.md` (the newest brief is last evening's, with a 5 am check on ski days; the next *run* copies rows), `ROADMAP.md` §4 and its daily-scan lines, `playbook/decide.md`, `playbook/method.md` "Answer format", `pipeline/README.md`, `pipeline/REVIEW.md`, `live/briefs/README.md`, root `README.md`. One `DECISIONS.md` line.
-8. **Aybars, that same evening, by 9 pm:** "Storm Chaser daily brief": rename to "morning log", 10:07 stays, prompt "Follow pipeline/SCAN-EVENING.md section 4 exactly", push as settled (`TODO.md`). "Storm Chaser afternoon look": prompt "Follow pipeline/SCAN-EVENING.md section 1 exactly", 17:17 stays, push on.
-9. **A morning brief ran on the switch day anyway:** its rows are listed, not counted. That evening writes the brief file anew and runs `issue_record.py --replace` (section 1, step 13). The first morning log can't report a missed evening: section 4 skips days before `EVENING_START`.
-10. **Wording left from PR 164:** the scorer header's `nws` paragraph (the evening logs no row for tomorrow's report), and the gate's WORDS ONLY line naming `/evening-late`.
-11. **Going back:** put the two old prompts back and revert the PR. The logs need no repair.
+**Turning it on (Aybars, scheduled tasks on claude.ai):** copy "Storm Chaser afternoon look" (same project, model, computer, permission mode, push on), name it "Storm Chaser 5 am check", daily 5:07 Mountain, prompt: "Attach tefla1337/Storm-chaser with push access and clone it. Follow pipeline/SCAN-5AM.md exactly, its gate first. If the gate says stop, finish with the one line it gives."
+And take "a quiet day is short" out of the "Storm Chaser daily brief" prompt: it contradicts his Dec 17 decision.
 
 ## Expert log
 - So experts can be scored (Aybars, Dec 17 2026).

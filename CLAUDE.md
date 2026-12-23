@@ -104,7 +104,8 @@ second copy, delete it rather than update it.
 |---|---|
 | Tiers, bars, notice, rule ladder, size limits | `ROADMAP.md` (`decide.md` keeps its one-page table for the call) |
 | What Aybars decided | `DECISIONS.md` |
-| Clock times, schedules, what each run reads and writes | `pipeline/SCAN.md`, `pipeline/REVIEW.md` |
+| Clock times, schedules, what each run reads and writes | `pipeline/SCAN.md`, `pipeline/SCAN-5AM.md`, `pipeline/REVIEW.md` |
+| Each state's current reasoning, ski quality and sources (our amounts: `live/forecasts.csv`) | `live/states.md` (through Jan 2 2027 the brief is assembled from it) |
 | Why a scan step exists, past incidents, the method-version log | `pipeline/SCAN-NOTES.md` (not part of the scan's read) |
 | What's built and how it's triggered | `pipeline/README.md` |
 | Open problems and proposals | `IMPROVE.md` |

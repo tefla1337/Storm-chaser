@@ -123,9 +123,8 @@ item when it's done (CLAUDE.md, "One home per fact").
 - [ ] **Mon Mar 15 2027 (first weekday of daylight time):** check the Aspen pages' clock in `obs` `aspen/log.csv`: "Last
       refreshed" was `last_modified` (UTC) minus 7 h in every fetch through Dec 21; minus 6 h means the page moved to MDT. Record it in
       `pipeline/aspen_stations.py`'s header ("Station facts") before any row after Mar 14 is scored (`IMPROVE.md`, Aspen item).
-- [ ] **Sun Jan 3 2027, the app replaces the brief** (`DECISIONS.md`, Dec 23): after Dec 27 to Jan 2 with both, ask Aybars to stop the separate brief. Needed first: the two-update steps, saved updates, the grading at 5:30 pm MT (its definitions reviewed before any result is read), and a missed-run alert for both updates.
-- [ ] **Sun Jan 3 2027:** afternoon-look practice mode ends: ask Aybars whether to keep it daily (he's leaning
-      yes). Short-range trial ends: review it (`pipeline/REVIEW.md`), reweigh `model-trust.md` "Inside 60
+- [ ] **Sun Jan 3 2027, the app replaces the brief** (`DECISIONS.md`, Dec 23): after Dec 27 to Jan 2 with both, ask Aybars to stop the separate brief; then `pipeline/SCAN-NOTES.md`, "The Jan 3 switch". Needed first: the two-update steps, saved updates, the grading at 5:30 pm MT (its definitions reviewed before any result is read), and a missed-run alert for both updates.
+- [ ] **Sun Jan 3 2027:** Short-range trial ends: review it (`pipeline/REVIEW.md`), reweigh `model-trust.md` "Inside 60
       hours" (at Copper and A-Basin, snow from the resort rows of the scorecard's "RRFS and HRRR at two points"; the runs since Dec 11 are filled in, but counted reports start Dec 15, so a cell reaches its 20 rows on Jan 3 only if no morning is missed), ask Aybars to renew, narrow or drop; empty `rrfs_sites` if dropped; cut the trial section of
       `SCAN.md` down to what survives.
 - [ ] **Sun Jan 10 2027 (monthly review):** read the scorecard's "Moved away from NBM" counts (rule:
