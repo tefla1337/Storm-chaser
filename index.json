@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-23T22:11+00:00",
- "mb": 92.1,
+ "updated": "2026-12-23T23:11+00:00",
+ "mb": 94.5,
  "max_mb": 800,
  "full": false,
  "files": {
@@ -181,6 +181,7 @@
   "flow/ncep_aigefs025/2026122206.json": "766d97a01aea2901",
   "flow/ncep_aigefs025/2026122212.json": "3b8809b825b36f48",
   "flow/ncep_aigefs025/2026122218.json": "9688d73e0a7e02fe",
+  "flow/ncep_aigefs025/2026122312.json": "82b01bcff1c2e053",
   "flow/ncep_gefs05/2026121112.json": "5b7f258c4212e6d6",
   "flow/ncep_gefs05/2026121212.json": "bea9c9e5a6f3c46f",
   "flow/ncep_gefs05/2026121300.json": "463b162ac3e9cd99",
@@ -267,6 +268,12 @@
   "rrfs/2026122306/SCEC2.png": "5cc04448a065bab4",
   "rrfs/2026122306/SMASS.png": "49c99a5445b705d6",
   "rrfs/2026122306/STORM.png": "b9b1fc8b733732a6",
+  "rrfs/2026122318/CABTP.png": "9f0ebb13f89ded18",
+  "rrfs/2026122318/CO070.png": "41cda8e2257656db",
+  "rrfs/2026122318/JHRV.png": "60c38615f772dfb7",
+  "rrfs/2026122318/SCEC2.png": "ab1513714a9195c7",
+  "rrfs/2026122318/SMASS.png": "ac972bb111f1b61c",
+  "rrfs/2026122318/STORM.png": "0fb87d6f00f4147c",
   "text/alta/2026121100.json": "f2d1bfc7f6143e21",
   "text/alta/2026121112.json": "7b4602fb0d400e18",
   "text/alta/2026121200.json": "9edd3a72747d5587",
@@ -869,6 +876,7 @@
     "flow/ncep_aigefs025/2026122206.json",
     "flow/ncep_aigefs025/2026122212.json",
     "flow/ncep_aigefs025/2026122218.json",
+    "flow/ncep_aigefs025/2026122312.json",
     "flow/ncep_gefs05/2026122000.json",
     "flow/ncep_gefs05/2026122006.json",
     "flow/ncep_gefs05/2026122012.json",
@@ -889,7 +897,8 @@
     "flow/nws/202612231221.json",
     "rrfs/2026122206/JHRV.png",
     "rrfs/2026122218/JHRV.png",
-    "rrfs/2026122306/JHRV.png"
+    "rrfs/2026122306/JHRV.png",
+    "rrfs/2026122318/JHRV.png"
    ],
    "why": {
     "ens/2026122000/GTFM.png": "issued",
@@ -943,6 +952,7 @@
     "flow/ncep_aigefs025/2026122206.json": "issued",
     "flow/ncep_aigefs025/2026122212.json": "cycle",
     "flow/ncep_aigefs025/2026122218.json": "issued",
+    "flow/ncep_aigefs025/2026122312.json": "cycle",
     "flow/ncep_gefs05/2026122000.json": "cycle",
     "flow/ncep_gefs05/2026122006.json": "issued",
     "flow/ncep_gefs05/2026122012.json": "cycle",
@@ -963,7 +973,8 @@
     "flow/nws/202612231221.json": "cycle",
     "rrfs/2026122206/JHRV.png": "cycle",
     "rrfs/2026122218/JHRV.png": "cycle",
-    "rrfs/2026122306/JHRV.png": "cycle"
+    "rrfs/2026122306/JHRV.png": "cycle",
+    "rrfs/2026122318/JHRV.png": "cycle"
    },
    "cited_missing": [],
    "waiting_for_complete_run": []
@@ -1036,6 +1047,7 @@
     "flow/ncep_aigefs025/2026122206.json",
     "flow/ncep_aigefs025/2026122212.json",
     "flow/ncep_aigefs025/2026122218.json",
+    "flow/ncep_aigefs025/2026122312.json",
     "flow/ncep_gefs05/2026122100.json",
     "flow/ncep_gefs05/2026122106.json",
     "flow/ncep_gefs05/2026122112.json",
@@ -1077,7 +1089,12 @@
     "rrfs/2026122306/CO070.png",
     "rrfs/2026122306/SCEC2.png",
     "rrfs/2026122306/SMASS.png",
-    "rrfs/2026122306/STORM.png"
+    "rrfs/2026122306/STORM.png",
+    "rrfs/2026122318/CABTP.png",
+    "rrfs/2026122318/CO070.png",
+    "rrfs/2026122318/SCEC2.png",
+    "rrfs/2026122318/SMASS.png",
+    "rrfs/2026122318/STORM.png"
    ],
    "why": {
     "ens/2026122100/CABTP.png": "issued",
@@ -1131,6 +1148,7 @@
     "flow/ncep_aigefs025/2026122206.json": "issued",
     "flow/ncep_aigefs025/2026122212.json": "cycle",
     "flow/ncep_aigefs025/2026122218.json": "issued",
+    "flow/ncep_aigefs025/2026122312.json": "cycle",
     "flow/ncep_gefs05/2026122100.json": "cycle",
     "flow/ncep_gefs05/2026122106.json": "issued",
     "flow/ncep_gefs05/2026122112.json": "cycle",
@@ -1172,7 +1190,12 @@
     "rrfs/2026122306/CO070.png": "cycle",
     "rrfs/2026122306/SCEC2.png": "cycle",
     "rrfs/2026122306/SMASS.png": "cycle",
-    "rrfs/2026122306/STORM.png": "cycle"
+    "rrfs/2026122306/STORM.png": "cycle",
+    "rrfs/2026122318/CABTP.png": "cycle",
+    "rrfs/2026122318/CO070.png": "cycle",
+    "rrfs/2026122318/SCEC2.png": "cycle",
+    "rrfs/2026122318/SMASS.png": "cycle",
+    "rrfs/2026122318/STORM.png": "cycle"
    },
    "cited_missing": [],
    "waiting_for_complete_run": []

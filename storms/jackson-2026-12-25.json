@@ -64,6 +64,7 @@
   "flow/ncep_aigefs025/2026122206.json",
   "flow/ncep_aigefs025/2026122212.json",
   "flow/ncep_aigefs025/2026122218.json",
+  "flow/ncep_aigefs025/2026122312.json",
   "flow/ncep_gefs05/2026122000.json",
   "flow/ncep_gefs05/2026122006.json",
   "flow/ncep_gefs05/2026122012.json",
@@ -84,7 +85,8 @@
   "flow/nws/202612231221.json",
   "rrfs/2026122206/JHRV.png",
   "rrfs/2026122218/JHRV.png",
-  "rrfs/2026122306/JHRV.png"
+  "rrfs/2026122306/JHRV.png",
+  "rrfs/2026122318/JHRV.png"
  ],
  "why": {
   "ens/2026122000/GTFM.png": "issued",
@@ -138,6 +140,7 @@
   "flow/ncep_aigefs025/2026122206.json": "issued",
   "flow/ncep_aigefs025/2026122212.json": "cycle",
   "flow/ncep_aigefs025/2026122218.json": "issued",
+  "flow/ncep_aigefs025/2026122312.json": "cycle",
   "flow/ncep_gefs05/2026122000.json": "cycle",
   "flow/ncep_gefs05/2026122006.json": "issued",
   "flow/ncep_gefs05/2026122012.json": "cycle",
@@ -158,7 +161,8 @@
   "flow/nws/202612231221.json": "cycle",
   "rrfs/2026122206/JHRV.png": "cycle",
   "rrfs/2026122218/JHRV.png": "cycle",
-  "rrfs/2026122306/JHRV.png": "cycle"
+  "rrfs/2026122306/JHRV.png": "cycle",
+  "rrfs/2026122318/JHRV.png": "cycle"
  },
  "cited_missing": [],
  "waiting_for_complete_run": [],
