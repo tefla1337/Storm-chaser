@@ -14,6 +14,7 @@ without new evidence, and name the line you're challenging when you do.
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
 ## 2026-12-23
+- PR 164 merged (evening grading rule, missed-run alert, page note; all off until a switch date is set). At the merge Aybars questioned two of its choices ("Why wouldnt we want to backfill a missing evening? And why wouldnt we grade a resort that changed?"); Claude proposed, for a follow-up PR before the switch: a missed evening gets a full forecast the next morning, marked late and scored apart; a 5 am change of resort gets its own score against the evening pick, never mixed into the evening calls.
 - The fall reading of RRFS and HRRR water is merged, and the same check runs on winter days (Dec 12 to Jan 1) on Jan 2 (decision card for PR 168, option "Merge, recheck January 2"). → `research/backtest.md` "RRFS and HRRR water this fall", `TODO.md`
 - The app is only published if every tab opens without a script error; otherwise the last good page stays up (card for PR 167, "Merge it"). → `pipeline/app_open.py`
 - The draft steps for the evening write-up, the 5 am check and the quiet morning log are merged (card for PR 163, "Merge it"). Not in force: the trial week needs PR 164 merged and his yes, and the switch another. → `pipeline/SCAN-EVENING.md`
