@@ -23,5 +23,159 @@ TEST 2, spread across a mountain: hide one of JHS, JHR, JHBRG, JHTTP (Jackson) o
   Score: mean miss in mph at each hidden station, averaged over the eight. `sim` passes against `plain`, and `live` against `others`, if it misses at least 10% less, is
   more than 10% worse at no more than two of the eight, and is better in at least 90% of 1,000 redraws of the test days.
   A pass earns a place on the experimental maps as "how strong it is here against there". It is no claim about any one spot's mph.
+TEST 3, other models (Aybars, Dec 23 2026: "identify if there are any other models that would make good additions or considerations for our blend"; rules added the
+  same day, before any reading was set beside any model in this file). At the stations of test 1 that have enough hours (CAABT left out), same runs, hours, learning and test days, one factor a
+  model and station learned in November:
+    rrfs  NOAA's RRFS, 3 km, 80 m wind        nbm  National Blend, 2.5 km, 10 m wind        euro  ECMWF IFS open data, 0.25 degrees (about 15 miles), 100 m wind
+  Hours with HRRR and all three only. A model `joins` if the plain mean of factored HRRR and factored it misses at least 5% less than factored HRRR, averaged over the
+  stations, is more than 10% worse at no more than one of them, and is better in at least 90% of redraws. It `replaces` HRRR if it does that alone by 10%. Three models
+  are tried, so one narrow pass is not a finding. `euro` is also asked if it can carry the maps past HRRR's 48 hours: only as a direction (test 1's direction line).
+  Direction: share within 45 degrees, each model's own.
+  hrdps, Canada's 2.5 km model, 80 m wind, reaches Jackson only and its server keeps 30 days: runs of Nov 25 to Dec 15 at JHS, factors learned on the other two of three
+  one-week blocks, beside HRRR treated the same way. One station and three weeks: printed, decides nothing.
 RESULT: see the end of this file.
 """
+import concurrent.futures as cf
+import csv
+import datetime as dt
+import json
+import math
+import pathlib
+import random
+import statistics as st
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "pipeline"))
+import app_light as al  # noqa: E402
+import summit_wind as sw  # noqa: E402
+from app_wind import wind  # noqa: E402
+
+UTC, H = dt.timezone.utc, dt.timedelta(hours=1)
+RUNS = [dt.datetime(2026, 11, 1, tzinfo=UTC) + dt.timedelta(k) for k in range(45)]
+LEADS, CUT = range(12, 34, 3), dt.datetime(2026, 12, 1, tzinfo=UTC)
+ONE = {"STORM": "Steamboat", "AMB": "Alta", "HDP": "Snowbird", "JHS": "Jackson", "CAALP": "Snowmass", "CAHPK": "Highlands", "CALVP": "A-Basin (Loveland Pass)",
+       "CAABT": "A-Basin summit, printed only"}
+SPREAD = {"Jackson": ("JHS", "JHR", "JHBRG", "JHTTP"), "Alta/Snowbird": ("AMB", "ALT", "CLN", "HDP")}
+POINTS = {s: {"lat": sw.STATIONS[s][3], "lon": sw.STATIONS[s][4]} for s in dict.fromkeys([*ONE, *SPREAD["Jackson"], *SPREAD["Alta/Snowbird"]])}
+
+
+def near(a, b):
+    return abs((a - b + 180) % 360 - 180) <= 45
+
+
+def measured(folder):
+    """{station: {hour: (mph, direction or None)}}."""
+    got = {s: {} for s in POINTS}
+    for path in sorted((folder / "wind").glob("20*.csv")):
+        for r in csv.DictReader(path.open()):
+            if r["station"] not in got or r["mph"] == "" or r["flags"][0] == "X":
+                continue
+            t = dt.datetime.fromisoformat(r["time_utc"].replace("Z", "+00:00"))
+            for h in {(t + H / 2).replace(minute=0, second=0), (t - H / 2).replace(minute=0, second=0) + H}:
+                if abs(h - t) <= H / 2:
+                    got[r["station"]].setdefault(h, []).append((float(r["mph"]), math.radians(float(r["dir"])) if r["dir"] else None))
+    out = {}
+    for s, hours in got.items():
+        out[s] = {}
+        for h, x in hours.items():
+            if mph := sum(a for a, _ in x) / len(x):
+                w = [(a, b) for a, b in x if b is not None]
+                out[s][h] = mph, math.degrees(math.atan2(sum(a * math.sin(b) for a, b in w), sum(a * math.cos(b) for a, b in w))) % 360 if w else None
+    return out
+
+
+def pull(job):
+    run, f, cache = job
+    path = cache / f"summit-{run:%m%d}-{f}.json"
+    if not path.exists():
+        got = al.read(run, f, POINTS, {x: (f"{x.upper()}GRD", "80 m above ground") for x in "uv"})
+        path.write_text(json.dumps(got))
+    return run + f * H, json.loads(path.read_text())
+
+
+def forecasts(cache):
+    """{(hour, station): (mph, direction)}."""
+    cache.mkdir(parents=True, exist_ok=True)
+    with cf.ThreadPoolExecutor(6) as pool:
+        got = list(pool.map(pull, [(r, f, cache) for r in RUNS for f in LEADS]))
+    return {(t, s): wind(x["u"][s], x["v"][s], p["lon"]) for t, x in got if x for s, p in POINTS.items()}
+
+
+def ratios():
+    table = {(r["station"], int(r["input_dir"])): float(r["speed_ratio"]) for r in csv.DictReader((ROOT / "research/windninja_stations.csv").open())}
+
+    def at(s, way):
+        i, w = int(way // 45) * 45 % 360, way % 45 / 45
+        return table[s, i] * (1 - w) + table[s, (i + 45) % 360] * w
+    return at
+
+
+def redraws(rows, better, n=1000):
+    """Share of redraws of whole test days (a run's hours stay together) in which better(rows) holds."""
+    days = {}
+    for r in rows:
+        days.setdefault((r[0] - 12 * H).date(), []).append(r)
+    keys, rng = sorted(days), random.Random(1)
+    return sum(better([r for d in rng.choices(keys, k=len(keys)) for r in days[d]]) for _ in range(n)) / n
+
+
+def test_one(obs, fc):
+    print("TEST 1, one station a mountain")
+    for s, name in ONE.items():
+        rows = [(t, *fc[t, s], *obs[s][t]) for t in sorted(obs[s]) if (t, s) in fc]
+        old, new = [r for r in rows if r[0] < CUT], [r for r in rows if r[0] >= CUT]
+        print(f"{name} ({s}): {len(old)} hours to learn, {len(new)} to test")
+        if len(old) < 60 or len(new) < 60:
+            print("   too few")
+            if len(old) < 20 or len(new) < 20:
+                continue
+        k, mean = sum(r[3] for r in old) / sum(r[1] for r in old), st.mean(r[3] for r in old)
+        off = lambda x, f: sum(abs(f(r) - r[3]) for r in x) / len(x)  # noqa: E731
+        won = lambda x: off(x, lambda r: r[1] * k) <= 0.9 * off(x, lambda r: mean)  # noqa: E731
+        way = [near(r[2], r[4]) for r in new if r[3] >= 10 and r[4] is not None]
+        print(f"   factor {k:.2f}; November mean {mean:.0f}, December {st.mean(r[3] for r in new):.0f}, most {max(r[3] for r in new):.0f}")
+        print(f"   miss: factored {off(new, lambda r: r[1] * k):.1f}, as forecast {off(new, lambda r: r[1]):.1f}, November mean {off(new, lambda r: mean):.1f}"
+              f" -> speed {'PASSES' if won(new) else 'fails'} (holds in {redraws(new, won):.0%} of redraws)")
+        print(f"   direction within 45: {sum(way)} of {len(way)} -> {'PASSES' if len(way) >= 30 and sum(way) >= 0.8 * len(way) else 'fails'}")
+
+
+def test_two(obs, fc, ratio):
+    print("TEST 2, spread across a mountain")
+    miss, rows = {}, []
+    for group in SPREAD.values():
+        for x in group:
+            rest = [s for s in group if s != x]
+            learn = [(obs[s][t][0], fc[t, s][0], fc[t, s][0] * ratio(s, fc[t, s][1])) for s in rest for t in obs[s] if t < CUT and (t, s) in fc]
+            kp, ks = sum(a for a, *_ in learn) / sum(b for _, b, _ in learn), sum(a for a, *_ in learn) / sum(c for *_, c in learn)
+            for t in sorted(obs[x]):
+                now = [(obs[s][t][0], ratio(s, fc[t, x][1])) for s in rest if t in obs[s]] if (t, x) in fc else []
+                if t < CUT or not now:
+                    continue
+                v, way = fc[t, x]
+                est = {"plain": kp * v, "sim": ks * v * ratio(x, way), "others": st.mean(a for a, _ in now), "live": st.median(a / b for a, b in now) * ratio(x, way)}
+                rows.append((t, x, {n: abs(e - obs[x][t][0]) for n, e in est.items()}))
+    stations = list(dict.fromkeys(r[1] for r in rows))
+
+    def score(data, n):
+        return {s: st.mean(m) for s in stations if (m := [r[2][n] for r in data if r[1] == s])}
+    for s in stations:
+        miss[s] = {n: score(rows, n)[s] for n in ("plain", "sim", "others", "live")}
+        mean = st.mean(obs[s][t][0] for t, x, _ in rows if x == s)
+        print(f"   {s:6} {sum(r[1] == s for r in rows):3} hours, mean {mean:4.1f}; miss " + ", ".join(f"{n} {v:.1f}" for n, v in miss[s].items()))
+    for new, old in (("sim", "plain"), ("live", "others")):
+        a, b = st.mean(miss[s][new] for s in stations), st.mean(miss[s][old] for s in stations)
+        worse = [s for s in stations if miss[s][new] > 1.1 * miss[s][old]]
+        share = redraws(rows, lambda d: st.mean(score(d, new).values()) < st.mean(score(d, old).values()))
+        ok = len(stations) == 8 and a <= 0.9 * b and len(worse) <= 2 and share >= 0.9
+        print(f"   {new} {a:.1f} against {old} {b:.1f} ({a / b - 1:+.0%}); more than 10% worse at {worse}; better in {share:.0%} of redraws -> {'PASSES' if ok else 'fails'}")
+
+
+def main(folder, cache):
+    obs, fc = measured(folder), forecasts(cache)
+    test_one(obs, fc)
+    test_two(obs, fc, ratios())
+
+
+if __name__ == "__main__":
+    main(*map(pathlib.Path, sys.argv[1:3]))
