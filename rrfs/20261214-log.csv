@@ -2,6 +2,7 @@ run_utc,site,part,status,detail
 2026121400,*,A,members,n=5 listed besides the control: m001 m002 m003 m004 m005
 2026121400,*,A,fetch,requests=308 MB=115.5
 2026121400,*,A,done,"requests=308 MB=115.5 fetches=1 leads=6,7,8,11,12,13,30,31,32,35,36,37,54,55,56,59,60"
+2026121400,*,A,fill,612 rows added at CABTP-resort CO070-resort SCEC2-resort; requests=306 MB=115.5; 0 stored values differ from the file now
 2026121400,CABTP,B,absent,no picture on the plumes branch by 96 h after the run (none can arrive later)
 2026121400,CLN,B,absent,no picture on the plumes branch by 96 h after the run (none can arrive later)
 2026121400,CO070,B,absent,no picture on the plumes branch by 96 h after the run (none can arrive later)
@@ -12,6 +13,7 @@ run_utc,site,part,status,detail
 2026121406,*,A,members,n=5 listed besides the control: m001 m002 m003 m004 m005
 2026121406,*,A,fetch,requests=326 MB=118.6
 2026121406,*,A,done,"requests=326 MB=118.6 fetches=1 leads=1,2,5,6,7,24,25,26,29,30,31,48,49,50,53,54,55,60"
+2026121406,*,A,fill,648 rows added at CABTP-resort CO070-resort SCEC2-resort; requests=324 MB=118.6; 0 stored values differ from the file now
 2026121406,CABTP,B,verified,"18 hours, worst 0.0110 in, tolerance 0.0151 in (2.5 px)"
 2026121406,CLN,B,verified,"18 hours, worst 0.0048 in, tolerance 0.0151 in (2.5 px)"
 2026121406,CO070,B,verified,"18 hours, worst 0.0046 in, tolerance 0.0151 in (2.5 px)"
@@ -21,9 +23,11 @@ run_utc,site,part,status,detail
 2026121406,STORM,B,unverified,visible member ending 0.479 matches no NOAA member (nearest off 0.016)
 2026121406,*,H,fetch,requests=24 MB=11.1
 2026121406,*,H,done,"requests=24 MB=11.1 fetches=1 leads=1,2,5,24,25,26,29,30"
+2026121406,*,H,fill,48 rows added at CABTP-resort CO070-resort SCEC2-resort; requests=24 MB=11.1; 0 stored values differ from the file now
 2026121412,*,A,members,n=5 listed besides the control: m001 m002 m003 m004 m005
 2026121412,*,A,fetch,requests=254 MB=96.0
 2026121412,*,A,done,"requests=254 MB=96.0 fetches=1 leads=1,18,19,20,23,24,25,42,43,44,47,48,49,60"
+2026121412,*,A,fill,504 rows added at CABTP-resort CO070-resort SCEC2-resort; requests=252 MB=95.9; 0 stored values differ from the file now
 2026121412,CABTP,B,verified,"14 hours, worst 0.0059 in, tolerance 0.0151 in (2.5 px)"
 2026121412,CLN,B,verified,"14 hours, worst 0.0057 in, tolerance 0.0151 in (2.5 px)"
 2026121412,CO070,B,verified,"14 hours, worst 0.0057 in, tolerance 0.0151 in (2.5 px)"
@@ -33,6 +37,7 @@ run_utc,site,part,status,detail
 2026121412,STORM,B,verified,"14 hours, worst 0.0081 in, tolerance 0.0151 in (2.5 px)"
 2026121412,*,H,fetch,requests=12 MB=5.7
 2026121412,*,H,done,"requests=12 MB=5.7 fetches=1 leads=1,23,24,25"
+2026121412,*,H,fill,24 rows added at CABTP-resort CO070-resort SCEC2-resort; requests=12 MB=5.7; 0 stored values differ from the file now
 2026121418,*,A,members,n=5 listed besides the control: m001 m002 m003 m004 m005
 2026121418,*,A,fetch,requests=236 MB=85.4
 2026121418,*,A,done,"requests=236 MB=85.4 fetches=1 leads=12,13,14,17,18,19,36,37,38,41,42,43,60"
