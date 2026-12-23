@@ -26,7 +26,7 @@ item when it's done (CLAUDE.md, "One home per fact").
 - [ ] First scorecard read (`obs` branch `latest/scorecard.md`): are rows written every storm day, range hit rate.
 
 ## Dated
-- [ ] **Before Sun Jan 3 2027:** build and run the fall reading of RRFS and HRRR water at Copper, A-Basin and Winter Park (`research/PLAN.md` §18;
+- [ ] **Before Sun Jan 3 2027:** run the fall reading of RRFS and HRRR water at Copper, A-Basin and Winter Park (`research/fall_reading.py`, `research/PLAN.md` §18;
       one PR, one run). No fall error is read before the script is reviewed. `RESORT_FIRST_RUN` stays where it is.
 - [ ] **Research month (to ~Jan 15), run from Claude Code** (`CLAUDE.md` "Where the work happens"): workstreams
       and gates in `research/PLAN.md`; the next jobs, in the order Aybars approved (each code or findings
