@@ -10,6 +10,8 @@ process, advocate.
 
 ## Open
 
+- [accuracy] **Wind-loading maps look more certain than their evidence.** *Evidence:* a 3D page now colors eight mountains by which slopes a storm's wind likely loads or strips. Against a NASA snow-depth flight (Apr 19 2019) the method barely passed at Copper and failed at Breckenridge and A-Basin, and that whole-winter depth can't separate wind from sun or say anything about one storm.
+  Local claims written down first mostly fit (Spaulding, Highland Bowl), but they are few and vague. Nobody but its author has reviewed it. *Proposal:* keep it out of briefs and the app until it has a review and some ski days behind it: before a day after a windy storm, name two open areas, one likely deeper and one thinner, ask Aybars which was, and log it. Read it after ten such days; if it is right no more than about half the time, drop it. (Claude, Dec 23)
 - [accuracy] **`fam_total.py` can print NO FIGURE where a range is right.** *Evidence:* when a wide hidden-line reading contradicts the clear readings beside it, the total is dropped (PR 165 review, made-up files only; none in 2,072 real totals).
   *Proposal:* no work until a brief hits it; then fall back to the range the clear readings allow, and add the case as a test. (Claude, Dec 23)
 - [accuracy] **On the scorecard, resort-point water is graded against the wrong gauge for two hills.** *Evidence:* Winter Park's resort point is 9.0 km from its only gauge, at Berthoud Pass; A-Basin's

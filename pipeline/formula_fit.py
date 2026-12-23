@@ -1408,6 +1408,12 @@ def lead_key(lead, mornings, groups=None):
     return name + (f" ({mornings} mornings)" if mornings > 1 else "")
 
 
+def live_label():
+    """Pool B's name in every output: once an evening edition exists, load_live and live_unranged read the morning's rows only."""
+    import score_forecasts as sf
+    return "live (source system)" if sf.EVENING_START is None else "live, morning edition only (source system)"
+
+
 def pool_b(main):
     """Pool B, live: band_score.load_live (source system, ranged rows; truth = verified reports at the primary stake).
     Returns (rows with truth in the common shape, rows due, rows outside leads 1 to 5)."""
@@ -1437,7 +1443,7 @@ def live_unranged(main):
     with (pathlib.Path(main) / "live" / "forecasts.csv").open(encoding="utf-8") as fh:
         data = [r for r in csv.DictReader(line for line in fh if line.strip() and not line.startswith("#"))]
     for i, r in enumerate(data, 1):
-        if (r.get("source") or "").strip() != "system":
+        if (r.get("source") or "").strip() != "system" or sf.evening_era(r.get("issued")):
             continue
         if (r.get("snow_lo") or "").strip() and (r.get("snow_hi") or "").strip():
             continue
@@ -1775,7 +1781,7 @@ def check_lines(d):
             f" of {sum(1 for x in d['fit'] if x['site'] == 'JHRV' and x['lead'] == lead and x['cell'] == c)}"
             for c in CELL_NAMES))
     b_rows, b_due, b_out = d["B"]
-    L += ["", "## Pool B: live (source system)", "",
+    L += ["", f"## Pool B: {live_label()}", "",
           f"Ranged rows due {len(b_due)}; with truth {len(b_rows)}; outside leads 1 to 5: {b_out}. "
           f"Rows with no snow range (skipped by band_score's live pool; never in a cell): {len(d['unranged'])}.", ""]
     L += count_table(b_rows, b_due, "site report windows")
@@ -1910,7 +1916,7 @@ def run_records(d, flags):
                                      "2020-21 and 2021-22", items)
                 recs.append(rec)
     b_rows = d["B"][0]
-    recs += other_records("B", "live (source system)", b_rows, "")
+    recs += other_records("B", live_label(), b_rows, "")
     for name, (rows, _, leak) in d["C"].items():
         recs += other_records("C", name, rows, "leak caveat" if leak else "")
         if leak:
