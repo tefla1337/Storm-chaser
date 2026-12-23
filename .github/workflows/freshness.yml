@@ -7,6 +7,8 @@ name: Data freshness check
 # or the snow-by-the-hour page on flow has stopped being refreshed
 # or (once the evening edition is on) an evening write-up is missing
 # (pipeline/check_freshness.py).
+# The evening run also fails when a line in today's live files can't be read (pipeline/preflight.py), which the
+# scan checks itself before it pushes: evening only, so a line left unfixed is one red run a day.
 # Dispatched by cron-job.org twice a day; the cron is a fallback, since GitHub skips most crons here.
 on:
   schedule:
@@ -30,3 +32,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 pipeline/check_freshness.py | tee -a "$GITHUB_STEP_SUMMARY"; exit ${PIPESTATUS[0]}
+      - name: Read today's live files (evening run only)
+        if: always()
+        run: |
+          [ "$(date -u +%-H)" -lt 12 ] || { echo "morning run: skipped"; exit 0; }
+          python3 pipeline/preflight.py | tee -a "$GITHUB_STEP_SUMMARY"; exit ${PIPESTATUS[0]}

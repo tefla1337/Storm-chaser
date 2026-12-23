@@ -408,7 +408,11 @@ Log it as stated: the middle of a range is `snow_ml` only when no most-likely is
 If the run noticed one (a source that keeps failing, an input that was read but useless, an inconsistency, a missing verification), add one item to `IMPROVE.md`. Most days: none.
 
 ### Write step 7: check for skipped steps, then commit
-With every row, file and the text written, run `python3 pipeline/brief_check.py --issued <today>`. Fix each MISS, or name it in Data gaps; look at each CHECK BY HAND yourself; run it again after fixing. It never holds the brief back. Commit and push to `main` (message: `Brief YYYY-MM-DD`), including `live/briefs/<date>.inputs.json`, the picture's two `live/briefs/<date>.*.svg` files and the day's `live/experts.csv` rows.
+With every row, file and the text written, run `python3 pipeline/brief_check.py --issued <today>`. Fix each MISS, or name it in Data gaps; look at each CHECK BY HAND yourself; run it again after fixing. It never holds the brief back.
+
+Then, last before every push, morning and afternoon: `python3 pipeline/preflight.py`. Fix each line it names and run it again; one you can't fix goes in Data gaps, and you push all the same.
+
+Commit and push to `main` (message: `Brief YYYY-MM-DD`), including `live/briefs/<date>.inputs.json`, the picture's two `live/briefs/<date>.*.svg` files and the day's `live/experts.csv` rows.
 
 ### Write step 8: final message
 Finish with the brief as the final message (he gets it as a phone notification every day):
@@ -435,7 +439,7 @@ Timed for the 12z runs. **Practice mode until Sun Jan 3 2027: run every day, fla
 - Each Colorado day-trip resort in play for a day ahead inside 60 h gets its 24 h number and its snow [after the lifts close](#snow-after-the-lifts-close-in-the-brief), changed or not.
 - After appending any row, run Write's [Band and odds by code](#band-and-odds-by-code) step and paste that row's line (the last one for its site and window). Don't rerun `issue_record.py`. A window with an `nws` row from the morning gets no second one, on purpose.
 - Then, every day, run `python3 pipeline/brief_visual.py --issued <today> --afternoon`, paste the line it prints under the update's opening sentences, and commit its two `live/briefs/<date>-pm.*.svg` files (if it fails, leave it out and say so).
-- Last before the commit, run `python3 pipeline/brief_check.py --issued <today> --afternoon` as in Write step 7 (a miss you can't fix is named in the update). Push.
+- Last before the commit, run `python3 pipeline/brief_check.py --issued <today> --afternoon` as in Write step 7 (a miss you can't fix is named in the update), then `python3 pipeline/preflight.py`. Push.
 - Finish with the update as the message, opening with the same GitHub link to today's brief file, and one more line at the end, `[Our snow forecast, in one picture](<that link>#afternoon-update)`; never paste the `<picture>` line in the message.
 
 ## Blind second forecast (Tier 1–2 at COMMIT only)
@@ -456,7 +460,7 @@ What the scan keeps from each expert post it read, in `live/experts.csv` (column
   - `ref` is that product's `path` copied whole from the branch's `nws/index.csv`, never built from a time: a corrected or amended product carries a suffix (`nws/AFDPIH/2026-12/AFDPIH_202612110049Z_CCA.txt`). `issued_utc` is the same row's. Not on the branch yet: dispatch `experts` and wait for the row.
   - `url` is IEM's own permalink for that product (`https://mesonet.agron.iastate.edu/wx/afos/p.php?pil=<PIL>&e=<YYYYMMDDHHMM>`), taken from IEM, not from the file name: the two times can differ by 1-3 minutes. IEM down: use the path's time in the link and say so in `note`.
 - **Public repo and copyright (the one home for this rule).** NWS, WPC and CPC text is public domain and is kept whole on the `experts` branch. OpenSnow (paid), Jim's blog and Seth's and Chris's Facebook posts: in the repo only our own summary, at most one verbatim quote of 25 words or fewer per post, the numbers and the link. Never their full text, anywhere in the repo, briefs, `live/` files and cases included.
-- **Write** with Python's `csv` module (`csv.writer(open('live/experts.csv', 'a', newline='')).writerow([...])`), never by hand. `python3 pipeline/test_experts_log.py` checks the file; run it before committing.
+- **Write** with Python's `csv` module (`csv.writer(open('live/experts.csv', 'a', newline='')).writerow([...])`), never by hand. `python3 pipeline/preflight.py` checks the file before the push.
 
 ## Method version
 Every row in `live/forecasts.csv` says which method made it and who wrote it.

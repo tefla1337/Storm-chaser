@@ -1,0 +1,353 @@
+#!/usr/bin/env python3
+"""Can everything that reads today's live files still read them? Run by the scan right before it pushes (pipeline/SCAN.md, Write step 7).
+
+Usage: python3 pipeline/preflight.py [--main DIR] [--now 2026-12-23T18:00Z]
+Repo files only: no network, writes nothing, a few seconds. One line per problem: the file, the line, what is wrong and how to write
+it. Exits 1 if there is any, else 0. A problem means: fix that line. It is never a reason to hold an update back.
+
+brief_check.py asks whether a step was skipped; this asks whether what was written can be read. It holds every check on live content
+that used to sit in the tests (rule: pipeline/README.md, "Tests and live content"), so an odd line shows up here, for the run that
+wrote it, and not as a red X on somebody's code:
+- the newest brief: every "On the radar" bullet becomes a row in the app, with no word lost;
+- live/forecasts.csv, decisions.csv, timing.csv, reported.csv, reported_check.csv, experts.csv: columns, dates, numbers, labels, and
+  each reader's own refusals;
+- the picture draws and the app's data builds from our files (a missing model source is not our line, so it is not named);
+- the scorer and the monthly rules check run through.
+.github/workflows/freshness.yml runs it once a day on main, so a run that skipped it is seen.
+"""
+import argparse
+import contextlib
+import csv
+import datetime as dt
+import io
+import json
+import pathlib
+import re
+import sys
+import tempfile
+import xml.dom.minidom
+from unittest import mock
+
+HERE = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import app_data as ad  # noqa: E402
+import band_score as bs  # noqa: E402
+import brief_visual as bv  # noqa: E402
+import log_answer  # noqa: E402
+import nws_rows  # noqa: E402
+import rules_check  # noqa: E402
+import score_forecasts as sf  # noqa: E402
+
+COLUMNS = {
+    "forecasts": sf.FIELDS + sf.SNOW_FIELDS + list(sf.PW) + sf.VERSION_FIELDS,
+    "decisions": log_answer.COLS,
+    "timing": "issued,site,ski_day,to_report,before_chair,lift_hours,after_close,basis,method,writer".split(","),
+    "reported": "morning,resort,snow_24h,kind,base,pct_open,report_time,captured,note,window,swe_24h,snow_since_close".split(","),
+    "reported_check": "checked,morning,resort,row_24h,page,page_24h,result,writer,note".split(","),
+    "experts": ("issued_utc,read_utc,scan,source,author,region,url,ref,summary,quote,site,stake,window_from,window_to,window_stated,"
+                "snow_lo,snow_hi,snow_ml,water_lo,water_hi,snow_level_ft,timing,confidence,note").split(",")}
+RADAR = "write it `- **Tue 12/29 · Colorado (Tier 3): GO.** what's needed`: date, ` · `, place and call, all inside one bold"
+STAKES = {x["slug"]: x.get("since_close", "") for xs in ad.REPORTS.values() for x in xs}
+
+
+def table(main, name):
+    """(rows as [(line number, {column: stripped text})], problems) of live/<name>.csv: its columns, and every row's field count.
+    Columns added later left older rows short, so a row may be short only above the first full one."""
+    path, want = main / "live" / f"{name}.csv", COLUMNS[name]
+    at = f"live/{name}.csv"
+    lines = [(n, x) for n, x in enumerate(path.read_text(encoding="utf-8").splitlines(keepends=True), 1) if x.strip() and not x.startswith("#")]
+    reader = csv.reader([x for _, x in lines])
+    if next(reader, None) != want:
+        return [], [f"{at} line {lines[0][0] if lines else 1}: the header must be exactly {','.join(want)}"]
+    rows, bad, full = [], [], name == "experts"
+    for r in reader:
+        n = lines[reader.line_num - 1][0]
+        if len(r) > len(want) or (full and len(r) < len(want)):
+            bad.append(f"{at} line {n}: {len(r)} fields, want {len(want)}: a comma inside a field, or an empty one left out (write rows with Python's csv module)")
+            continue
+        full = full or len(r) == len(want)
+        rows.append((n, dict.fromkeys(want, "") | {k: v.strip() for k, v in zip(want, r)}))
+    return rows, bad
+
+
+def is_day(s):
+    try:
+        return dt.date.fromisoformat(s).isoformat() == s
+    except ValueError:
+        return False
+
+
+def not_number(r, keys):
+    """"snow_ml '9 in'" for each filled field that is no number."""
+    return [f"{k} {r[k]!r}" for k in keys if r[k] and sf.num(r[k]) is None]
+
+
+# ------------------------------------------------------------------ the brief
+def radar(main):
+    path = max(main.glob("live/briefs/????-??-??.md"), default=None)
+    if not path:
+        return ["live/briefs: no brief to read"]
+    at = f"live/briefs/{path.name}, \"On the radar\""
+    text = ad.sections(path.read_text(encoding="utf-8")).get("On the radar", "")
+    if not text:
+        return [f"{at}: the section is missing or empty; {RADAR}"]
+    out, words = [], lambda t: set(re.findall(r"[\w'’~–/°]+", t))
+    first, *bullets = re.split(r"^- ", text, flags=re.M)
+    if first.strip():
+        out.append(f"{at}: words before the first bullet ({first.strip()[:60]!r}), so the app can't make rows; {RADAR}")
+    for b in bullets:
+        said = " ".join(b.split())[:70]
+        rows = ad.radar("- " + b)
+        if re.search(r"\n\s*\n\s*\S", b):
+            out.append(f"{at}: a paragraph after the bullet \"{said}...\", so the app can't make rows; put it in a bullet or another section")
+        elif not rows:
+            out.append(f"{at}: the bullet \"{said}...\" is no row in the app; {RADAR}. A note that is no date to watch (a tool that failed) goes in the footer's Data gaps")
+        else:
+            lost = words(re.sub(r"\*\*(Question|Still open)[^*]*\*\*", "", b)) - words(" ".join(v for r in rows for v in r.values()))
+            if lost:
+                out.append(f"{at}: the app would lose {', '.join(sorted(lost))} from \"{said}...\"; {RADAR}")
+    if not out and not ad.radar(text):
+        out.append(f"{at}: the app can't make rows of it; {RADAR}")
+    return out
+
+
+# ------------------------------------------------------------------ the logs
+def forecasts(main):
+    rows, out = table(main, "forecasts")
+    for n, r in rows:
+        ours = not (sf.is_compare(r) or sf.is_shadow(r) or sf.is_day(r))
+        why = [f"{k} {r[k]!r} is not YYYY-MM-DD" for k in ("issued", "start", "end") if not is_day(r[k])]
+        why += [f"{k} {r[k]!r} is not YYYY-MM-DD" for k in ("snow_from", "snow_to") if r[k] and not is_day(r[k])]
+        why += [f"{x} is not a number" for x in not_number(r, ("water_ml", "water_lo", "water_hi", "snow_ml", "snow_lo", "snow_hi", *sf.PW))]
+        why += [f"no {k} on one of our rows" for k in ("water_ml", "water_lo", "water_hi") if ours and not r[k]]
+        why += [f"{k} {sf.label_text(r, k)}" for k in sf.VERSION_FIELDS if sf.label_text(r, k).endswith("(malformed)")]
+        if r["site"] not in ad.SITES:
+            why.append(f"unknown site {r['site']!r}")
+        if sf.source_of(r) not in sf.KNOWN_SOURCES:
+            why.append(f"unknown source {r['source']!r}")
+        if r["snow_from"] > r["snow_to"]:
+            why.append("snow_from is after snow_to, or one is blank")
+        if why:
+            out.append(f"live/forecasts.csv line {n}: {'; '.join(why)} (is a comma missing or extra?)")
+    return out + rebuilt(main, rows)
+
+
+def rebuilt(main, rows):
+    """Each rebuilt Dec 18-21 nws row names a fetch made by its brief's recorded instant, adds up, and stands beside an uncounted original."""
+    xs = [(n, r) for n, r in rows if r["source"] == "nws" and is_day(r["issued"])]
+    key = lambda r: (r["issued"], r["site"], r["snow_from"], r["snow_to"])  # noqa: E731
+    old = {key(r) for _, r in xs if sf.rebuilt_day(dt.date.fromisoformat(r["issued"])) and not r["note"].startswith(sf.GRID_STEPS)}
+    new, out = [(n, r) for n, r in xs if sf.is_rebuilt(r)], []
+    if len({key(r) for _, r in new}) != len(new) or {key(r) for _, r in new} != old:
+        out.append("live/forecasts.csv: the Dec 18-21 nws rows and their rebuilt copies no longer pair up one to one; restore the rows as they were")
+    with mock.patch.object(nws_rows, "LOG", main / "live" / "forecasts.csv"):
+        for n, r in new:
+            try:
+                asof = nws_rows.issue_instant(dt.date.fromisoformat(r["issued"]))
+                steps = re.search(r"; steps ([\d. ]+);", r["note"])[1].split()
+                a, b = (dt.date.fromisoformat(r[k]) for k in ("snow_from", "snow_to"))
+                assert f"as of the brief's issue {asof:%Y-%m-%dT%H:%M:%SZ} " in r["note"]
+                assert nws_rows.fetched_by(re.search(r"; fetch (\d{12})Z; ", r["note"])[1], asof)
+                assert len(steps) == len(nws_rows.needed(a, b)) and f"{sum(map(float, steps)):.1f}" == r["snow_ml"]
+            except (AssertionError, TypeError, ValueError):
+                out.append(f"live/forecasts.csv line {n}: this rebuilt nws row no longer matches its own note; restore it as it was")
+    return out
+
+
+def decisions(main):
+    rows, out = table(main, "decisions")
+    for n, r in rows:
+        try:
+            if sf.is_trial(r):
+                raise ValueError("an evening-trial row is not a call")
+            if r["kind"] not in ("call", "did"):
+                raise ValueError(f"kind {r['kind']!r} is not call or did")
+            sf.dlog_row(r, 0)
+        except ValueError as e:
+            out.append(f"live/decisions.csv line {n}: {e}; the scorecard would leave this row out")
+    return out
+
+
+def timing(main):
+    rows, out = table(main, "timing")
+    out += [f"live/timing.csv line {n}: issued {r['issued']!r} is not YYYY-MM-DD" for n, r in rows if not is_day(r["issued"])]
+    issued = max((r["issued"] for _, r in rows if is_day(r["issued"])), default=None)
+    refused, err = [], io.StringIO()
+    with contextlib.redirect_stderr(err):
+        bv.days([r for _, r in rows], issued, True, refused)
+    for site, day in refused:
+        n = max(n for n, r in rows if (r["issued"], r["site"], r["ski_day"]) == (issued, site, day))
+        out.append(f"live/timing.csv line {n}: refused, so nothing is drawn for {site or '?'} {day or '?'}: needs a known site, a ski day after the "
+                   "issue day, three amounts (to_report no larger than before_chair, or blank) and a basis without commas")
+    return out
+
+
+def reported(main):
+    rows, out = table(main, "reported")
+    before = {}
+    for n, r in rows:
+        why, since = [], r["snow_since_close"]
+        if not is_day(r["morning"]):
+            why.append(f"morning {r['morning']!r} is not YYYY-MM-DD")
+        if r["resort"] not in STAKES:
+            why.append(f"unknown resort {r['resort']!r}")
+        why += [f"{x} is not a number of inches (blank if not read)" for x in not_number(r, ("snow_24h", "base", "pct_open", "swe_24h", "snow_since_close"))]
+        if since and not why:
+            if not STAKES[r["resort"]].startswith("Read, logged"):
+                why.append(f"snow_since_close is logged only for stakes obs.json lists as read, not {r['resort']}")
+            if sf.num(r["snow_24h"]) is None or sf.num(since) > sf.num(r["snow_24h"]):
+                why.append(f"snow_since_close {since} is more than the 24 h it is part of ({r['snow_24h'] or 'blank'})")
+        k = (r["morning"], r["resort"])
+        if "to fill snow_since_close" in r["note"]:
+            same = lambda y: {c: v for c, v in y.items() if c not in ("captured", "note", "snow_since_close")}  # noqa: E731
+            if k not in before or same(r) != same(before[k]) or not since:
+                why.append("a row added to fill snow_since_close must repeat every other value of the row it replaces")
+        before[k] = r
+        if why:
+            out.append(f"live/reported.csv line {n}: {'; '.join(why)}")
+    checks, bad = table(main, "reported_check")
+    return out + bad + [f"live/reported_check.csv line {n}: result {r['result']!r} is not one of {', '.join(sf.DLOG_CHECK)}"
+                        for n, r in checks if r["result"].lower() not in sf.DLOG_CHECK]
+
+
+SOURCES = {"nws", "wpc", "cpc", "steenburgh", "linden", "horner", "opensnow"}
+REGIONS = {"utah", "jackson", "colorado", "national"}
+SITES = {"CLN", "JHRV", "GTFM", "STORM", "CABTP", "SCEC2", "CO070", "SMASS"}
+UTC = re.compile(r"^\d{4}-\d\d-\d\dT\d\d:\d\dZ$")
+LOCAL = re.compile(r"^\d{4}-\d\d-\d\d(T\d\d:\d\d)?$")
+NUM = re.compile(r"^\d+(\.\d+)?$")
+LEVEL = re.compile(r"^\d+(-\d+)?$")
+NUMBERS = ("snow_lo", "snow_hi", "snow_ml", "water_lo", "water_hi")
+GOV = ("nws", "wpc", "cpc")  # public-domain products saved whole on the experts branch
+# an experts-branch path as fetch_experts.py names it; a corrected or amended product ends _CCA, _AAA, ...
+ARCHIVE = re.compile(r"^nws/([A-Z0-9]{6})/(\d{4})-(\d\d)/\1_\2\3\d{6}Z(_[A-Z]{3})?\.txt$")
+
+
+def post_key(d):
+    """The one identity of a post (SCAN.md "One post, one key"): source + ref where ref is an archive path
+    (NWS/WPC/CPC) or a post id (OpenSnow), else source + the post's permalink. Never issued_utc, never a blank ref."""
+    return (d["source"], d["ref"] if d["source"] in GOV + ("opensnow",) else d["url"])
+
+
+def experts(main):
+    """Every break of the expert log's rules (pipeline/SCAN.md "Expert log")."""
+    rows, out = table(main, "experts")
+    quotes = {}
+    for n, d in rows:
+        bad = lambda why: out.append(f"live/experts.csv line {n}: {why}")  # noqa: E731, B023
+        if d["source"] not in SOURCES: bad(f"source {d['source']!r} is not one of {', '.join(sorted(SOURCES))}")
+        if d["region"] not in REGIONS: bad(f"region {d['region']!r} is not one of {', '.join(sorted(REGIONS))}")
+        if d["scan"] not in ("morning", "afternoon"): bad(f"scan {d['scan']!r} is not morning or afternoon")
+        if not UTC.match(d["read_utc"]): bad("read_utc not YYYY-MM-DDTHH:MMZ")
+        if d["issued_utc"] and not UTC.match(d["issued_utc"]): bad("issued_utc not YYYY-MM-DDTHH:MMZ")
+        if not d["url"]: bad("no url")
+        if not d["summary"] or len(d["summary"]) > 300: bad(f"summary missing or over 300 characters ({len(d['summary'])})")
+        if len(d["quote"].split()) > 25: bad("quote over 25 words")
+        if d["site"] and d["site"] not in SITES: bad(f"site {d['site']!r} is not one of our codes")
+        for k in ("window_from", "window_to"):
+            if d[k] and not LOCAL.match(d[k]): bad(f"{k} not a local ISO date or date-time")
+        for k in NUMBERS:
+            if d[k] and not NUM.match(d[k]): bad(f"{k} {d[k]!r} is not a number of inches")
+        if d["snow_level_ft"] and not LEVEL.match(d["snow_level_ft"]): bad("snow_level_ft not N or lo-hi")
+        if d["source"] in GOV and not ARCHIVE.match(d["ref"]):
+            bad("ref is not an experts-branch path (copy it whole from nws/index.csv)")
+        if d["source"] == "opensnow" and not d["ref"]: bad("opensnow row without its post id in ref")
+        if d["quote"]:
+            post = post_key(d)
+            if post in quotes and d["source"] not in GOV:
+                bad(f"second quote from one post (first on line {quotes[post]})")
+            quotes.setdefault(post, n)
+    return out
+
+
+# ------------------------------------------------------------------ what is built from them
+class NoBranches:
+    """The app's model branches, absent: they are not ours to fix here, and reading them needs a fetch."""
+    def newest(self, *a, **k):
+        raise OSError("not read here")
+
+    ls = read = newest
+
+
+def picture(main):
+    log = bs.read_forecasts(main)
+    issued = max((r["issued"] for r in bs.system_ranged(log)), default=None)
+    out = []
+    for pm in (False, True):
+        cs = bv.calls(log, issued, pm) if issued else []
+        with contextlib.redirect_stderr(io.StringIO()):
+            ds = bv.days(bv.read_timing(main), issued, pm)
+        for theme in bv.THEMES if cs else ():
+            svg = bv.draw(cs, dt.date.fromisoformat(issued), theme, pm, ds)
+            xml.dom.minidom.parseString(svg)
+            if "None" in svg or "nan" in svg:
+                out.append(f"the picture for {issued} shows an empty number: complete snow_lo, snow_ml and snow_hi in that day's live/forecasts.csv rows")
+                break
+    return out
+
+
+OWN = {"brief": "the newest live/briefs/ file", "overview": "live/overview.md", "calls": "live/forecasts.csv or live/timing.csv", "decisions": "live/decisions.csv",
+       "experts": "live/experts.csv", "fell": "live/reported.csv", "asks": "live/decisions.csv or live/reported.csv"}
+
+
+def app(main, now):
+    with tempfile.TemporaryDirectory() as t, contextlib.redirect_stderr(io.StringIO()):
+        data = ad.build(main, NoBranches(), now, pathlib.Path(t), online=False)
+    json.dumps(data)
+    out = [f"{OWN[p['what']]}: the app can't read it ({p['why']})" for p in data["problems"] if p["what"] in OWN]
+    out += [f"live/overview.md: {p['what']} has a heading the app doesn't know; write `## Overall (YYYY-MM-DD)` (names: {', '.join(ad.WORDS)})"
+            for p in data["problems"] if p["why"] == "heading not understood"]
+    b = data["brief"]
+    if b and not b["lead"]:
+        out.append(f"live/briefs/{b['day']}.md: no opening the app can show; start the brief's first paragraph in bold")
+    if b and not b["picture"]:
+        out.append(f"live/briefs/{b['day']}.md: nothing under `## The big picture`")
+    return out
+
+
+def scorer(main):
+    with tempfile.TemporaryDirectory() as t, mock.patch.object(sys, "argv", ["score_forecasts.py", str(main), t]), \
+            contextlib.redirect_stdout(io.StringIO()) as said:
+        sf.main()
+    return [f"the scorer: {x.strip()}" for x in said.getvalue().splitlines() if "scoring failed" in x]
+
+
+def rules(main):
+    with tempfile.TemporaryDirectory() as t:
+        err = io.StringIO()
+        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(err):
+            code = rules_check.cli(["--main", str(main), "--out", t, "--offline"])
+        if code:
+            return [f"the monthly rules check stops on DECISIONS.md, TODO.md, cases/, playbook/ or live/: {err.getvalue().strip()[-200:]}"]
+        r = json.loads((pathlib.Path(t) / "candidates.json").read_text(encoding="utf-8"))
+    return [] if r["moved_the_call"]["months"] else ["live/briefs: no brief has a readable \"Moved the call:\" line in its footer"]
+
+
+def problems(main, now=None):
+    """Every problem, in the order of the files. A check that stops is a problem of its own, never a pass."""
+    main, now, out = pathlib.Path(main), now or dt.datetime.now(dt.timezone.utc), []
+    for name, f in (("the radar bullets", radar), ("live/forecasts.csv", forecasts), ("live/decisions.csv", decisions), ("live/timing.csv", timing),
+                    ("live/reported.csv", reported), ("live/experts.csv", experts), ("the picture", picture), ("the app's data", lambda m: app(m, now)),
+                    ("the scorer", scorer), ("the monthly rules check", rules)):
+        try:
+            out += f(main)
+        except (Exception, SystemExit) as e:  # noqa: BLE001
+            out.append(f"{name}: can't be read or made ({type(e).__name__}: {e}); look at the lines written today")
+    return out
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--main", default=str(HERE.parent))
+    ap.add_argument("--now", help="UTC, for a rerun of a past hour")
+    a = ap.parse_args(argv)
+    out = problems(a.main, ad.when(a.now))
+    for x in out:
+        print("FIX:", x)
+    print(f"{len(out)} to fix. Fix each line above and run this again. One you can't fix: name it in Data gaps and push all the same; this never holds an update back."
+          if out else "preflight: every live file reads, and the picture and the app build from them")
+    return 1 if out else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

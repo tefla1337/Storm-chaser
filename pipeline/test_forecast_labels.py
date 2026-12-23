@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Checks for the forecast labels (Aybars, Dec 17 2026): every live/forecasts.csv row carries `method` (the
 forecasting method version) and `writer` (<model>/<run>); definitions in pipeline/SCAN.md "Method version".
+The log itself is checked by preflight.py (tests: test_preflight.py).
 No network, no pytest. Run from anywhere: python3 pipeline/test_forecast_labels.py (exits 1 on the first failure)
 
-Covers: the real log's header ends with the two columns and every real row still parses (structure only, no
-score); the label format (blank = before versioning before 2026-12-17, unlabelled from it; malformed shown as
+Covers: the label format (blank = before versioning before 2026-12-17, unlabelled from it; malformed shown as
 such; blind only on blind rows); a non-number in a pw field (shifted labels) named on the scorecard; the
 scorer carries both labels onto the water and snow ledgers (old headers upgraded in place, old rows kept byte
 for byte) and the scored files; the snow section's by-method and by-writer lines, counts only under 20 rows."""
@@ -33,29 +33,6 @@ def write(path, text):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(text)
 
-
-# ---------------------------------------------------------------- the real log (structure only)
-with (HERE.parent / "live" / "forecasts.csv").open() as f:
-    lines = [ln for ln in f if not ln.startswith("#")]
-head = next(csv.reader(lines[:1]))
-check(head[-2:] == ["method", "writer"], "live/forecasts.csv: method and writer are the header's last two columns")
-check(head[:len(sf.FIELDS)] == sf.FIELDS and head[len(sf.FIELDS):-2] == sf.SNOW_FIELDS + ["pw_ml", "pw_lo", "pw_hi"],
-      "live/forecasts.csv: the older columns keep their order (append-only header)")
-rows = list(csv.DictReader(lines))
-bad = []
-for i, r in enumerate(rows, 2):
-    try:
-        for k in ("issued", "start", "end"):
-            dt.date.fromisoformat(r[k])
-        assert r["site"] and None not in r                                   # no field past the header
-        assert all(r.get(k) in (None, "") or sf.num(r[k]) is not None for k in ("pw_ml", "pw_lo", "pw_hi"))
-        assert not any(sf.label_text(r, k).endswith("(malformed)") for k in sf.VERSION_FIELDS)
-        assert sf.source_of(r) in sf.KNOWN_SOURCES                           # PR 64 review: a typo is never scored
-        assert sf.is_compare(r) or sf.is_shadow(r) or sf.is_day(r) or all(sf.num(r[k]) is not None for k in ("water_ml", "water_lo", "water_hi"))
-    except Exception:
-        bad.append(i)
-check(rows and not bad, f"every real row parses: dates, no extra field, pw blank or a number, labels blank or well formed, "
-      f"source known (system, blind, expert or model), water numbers on our rows ({len(rows)} rows; bad: {bad})")
 
 # ---------------------------------------------------------------- the label format
 lt = sf.label_text
