@@ -3,13 +3,16 @@
 
   python3 pipeline/app_runs.py SITE_DIR      after the storm maps are copied into SITE_DIR/maps
 
-The lists need no key or sign-in. The request says it is a script, and all nine answered that on Dec 23 2026; no robots.txt rules
-the addresses out (Copper and Snowbird have none). One that stops answering is left alone, not worked around. Each is read about every three hours from 6 am to 3 pm Mountain, never in
-the evening, when a resort may already show its runs as closed.
+The lists need no key or sign-in. The request says it is a script, and all nine answered that on Dec 23 2026; no robots.txt rules the addresses out
+(Copper and Snowbird have none). One that stops answering is left alone, not worked around. Each is read about every three hours from 6 am to 3 pm
+Mountain, or the next hour after a reading that failed; never in the evening, when a resort may already show its runs as closed.
+WHAT IS REFUSED, so a changed list can't pass as "all closed" or "nothing groomed": a list with a word the tables below don't know, with fewer than 80
+runs, with fewer than half of the map's runs in it, or with nothing open (before the lifts start; a whole mountain on hold looks the same). That mountain
+keeps its last reading with that day on it. The day is the list's own newest one where it has any; Jackson and Aspen's two give none, so a list that
+stopped being updated there would pass as today's.
 Writes, and app.yml publishes:
-  data/run-status.json {mountain: {"d": the day it was read, "r": {run on our map: code}}}, copied to maps/status.json, where the maps read it.
-                       Codes: g open and groomed, p partly groomed, o open and not groomed, c closed. A run the list lacks is left out. A mountain
-                       whose list fails keeps its last one with that day on it.
+  data/run-status.json {mountain: {"at": when it was read, "d": its day, "r": {run on our map: code}}}, copied to maps/status.json, where the maps read it.
+                       Codes: g open and groomed, p partly groomed, o open and not groomed, h partly open, c closed. A run the list lacks is left out.
   data/groomed.json    {mountain: {"runs": [names], "days": {day: one code a run, "-" for not listed}}}: one reading a morning, the first after 8 am,
                        to tell later which runs are groomed most nights.
 Matching the lists' names to the map's is by hand where they differ (ALIAS), written with the maps (branch storm-maps, make/resort.py).
@@ -28,8 +31,9 @@ from zoneinfo import ZoneInfo
 
 MT = ZoneInfo("America/Denver")
 FROM, UNTIL, EVERY, KEEP_AT = 6, 15, 2.75, 8        # hours, Mountain; EVERY is a little under 3 because the job is hourly and drifts
-FEWEST = 40                                          # runs in a list that was read whole; the shortest (Highlands) has over 100
-CODES = "gpoc"
+FEWEST, SHARE = 80, 0.5                             # runs in a list that was read whole (the shortest, Highlands', has 126), and the map's runs found in it (84% or more on Dec 23)
+NIGHT = 6                                           # before this hour a reading still belongs to the day before
+CODES = "gpohc"
 ASPEN = "https://www.aspensnowmass.com/AspenSnowmass/GroomingReport/Feed?mountain="
 URL = {"winterpark": "https://mtnpowder.com/feed?resortId=5", "steamboat": "https://mtnpowder.com/feed?resortId=6", "abasin": "https://mtnpowder.com/feed?resortId=93",
        "copper": "https://api.coppercolorado.com/api/v1/dor/drupal/trails", "snowbird": "https://api.snowbird.com/api/v1/dor/drupal/trails",
@@ -38,23 +42,33 @@ URL = {"winterpark": "https://mtnpowder.com/feed?resortId=5", "steamboat": "http
 PARTS = {"altabird": ("alta", "snowbird")}           # one map, two lists
 
 
-# ------------------------------------------------------------------ reading: each gives [(name, open, groomed)]
+# ------------------------------------------------------------------ reading: each gives [(name, open: True, False or "part", groomed)]
+OPEN = {"open": True, "OPEN": True, "closed": False, "CLOSED": False, "lower_open": "part", "upper_open": "part", "partially_open": "part", "closed_race_in_progress": False,
+        "open_ski_school_only": False, "hold": False, "on_hold": False}
+GROOMED = {"Yes": True, "No": False, "groomed": True, "not_groomed": False, "": False, "Groomed AM": True, "Groomed PM": True}
+YES = {"true": True, "false": False}
+STAMP = re.compile(r'"(?:UpdateDate|updated_at|updated)":"?(\d{4}-\d\d-\d\d|\d{10}\b)')
+
+
+class NothingOpen(Exception):
+    pass
+
+
 def powder(s):
-    """"lower_open" is open; "open_ski_school_only" isn't, for you."""
-    return [(t["Name"], "open" in t["StatusEnglish"] and "only" not in t["StatusEnglish"], t["Grooming"] == "Yes") for a in json.loads(s)["MountainAreas"] for t in a["Trails"]]
+    return [(t["Name"], OPEN[t["StatusEnglish"]], GROOMED[t["Grooming"]]) for a in json.loads(s)["MountainAreas"] for t in a["Trails"]]
 
 
 def powdr(s):
-    return [(t["name"], "open" in t["status"], t["groom_status"] == "groomed") for t in json.loads(s) if t["type"] == "alpine_trail"]
+    return [(t["name"], OPEN[t["status"]], GROOMED[t["groom_status"]]) for t in json.loads(s) if t["type"] == "alpine_trail"]
 
 
 def alta(s):
     found = re.findall(r'"name":("(?:[^"\\]|\\.)*"),"slug":"[^"]*","open":(\w+),"groomed":(\w+),"difficulty":"(?:green|blue|black)"', s)
-    return [(json.loads(n), o == "true", g == "true") for n, o, g in found]
+    return [(json.loads(n), YES[o], YES[g]) for n, o, g in found]
 
 
 def jackson(s):
-    return [(t["name"], t.get("openingStatus") == "OPEN", "Groomed" in (t.get("groomingStatus") or "")) for t in json.loads(s)["trails"].values() if t.get("trailLevel")]
+    return [(t["name"], OPEN[t["openingStatus"]], GROOMED[t["groomingStatus"]]) for t in json.loads(s)["trails"].values() if t.get("trailLevel") and "openingStatus" in t]
 
 
 def aspen(s):
@@ -70,13 +84,19 @@ def get(k):
 
 
 def listed(mountain, get):
-    out = []
+    """(its runs, the oldest of its lists' own days or None). Each list is judged alone: one resort's error page can't hide behind its neighbor's list."""
+    out, days = [], []
     for k in PARTS.get(mountain, (mountain,)):
-        part = READ[k](get(k))
-        if len(part) < FEWEST:
-            raise ValueError(f"only {len(part)} runs in {k}'s list")
-        out += part
-    return out
+        s = get(k)
+        rows = READ[k](s)
+        if len(rows) < FEWEST:
+            raise ValueError(f"only {len(rows)} runs in {k}'s list")
+        if not any(on for _, on, _ in rows):
+            raise NothingOpen(k)
+        stamps = [x if "-" in x else dt.datetime.fromtimestamp(int(x), MT).date().isoformat() for x in STAMP.findall(s)]
+        out += rows
+        days += [max(stamps)] if stamps else []
+    return out, min(days, default=None)
 
 
 # ------------------------------------------------------------------ matching names
@@ -105,28 +125,46 @@ def plain(s, base=False):
 WAYS = (lambda s: html.unescape(s).strip().lower(), plain, lambda s: re.sub(r"[^a-z0-9]", "", re.sub(r"\band\b", "n", s.lower().replace("&", "and"))), lambda s: plain(s, True))
 
 
+def half(s):
+    """Which part of a run a name means: upper, lower, middle or none."""
+    w = set(re.findall(r"[a-z]+", s.lower()))
+    return {p for p, q in (("upper", {"upper", "u"}), ("lower", {"lower", "l"}), ("middle", {"middle", "mid"})) if w & q}
+
+
+def code(hit):
+    on, groomed = [r[1] for r in hit], [r[2] for r in hit]
+    if not any(on):
+        return "c"
+    if any(x is not True for x in on):
+        return "h"
+    return "g" if all(groomed) else "p" if any(groomed) else "o"
+
+
 def matched(mountain, names, rows):
-    """{name on our map: code}, for those the list has."""
-    by = [collections.defaultdict(list) for _ in WAYS]
+    """{name on our map: code}, for those the list has. A run whose lower part has a line of its own on the map is matched to the rest of it only."""
+    by, own = [collections.defaultdict(list) for _ in WAYS], {plain(n) for n in names}
     for r in rows:
         for way, d in zip(WAYS, by):
             d[way(r[0])].append(r)
     out = {}
     for name in names:
         want = ALIAS.get(mountain, {}).get(name, name)
-        hit = next((d[way(want)] for way, d in zip(WAYS, by) if way(want) and way(want) in d), None)
+        way, d = next(((way, d) for way, d in zip(WAYS, by) if way(want) and way(want) in d), (None, None))
+        hit = d[way(want)] if d else []
+        if d is by[-1]:
+            hit = [r for r in hit if not half(r[0])] if half(want) else [r for r in hit if plain(r[0]) not in own]
         if hit:
-            groomed = [g for _, on, g in hit if on]
-            out[name] = "c" if not groomed else "g" if all(groomed) else "p" if any(groomed) else "o"
+            out[name] = code(hit)
+    if len(out) < SHARE * len(set(names)):
+        raise ValueError(f"only {len(out)} of the map's {len(set(names))} runs are in the list")
     return out
 
 
 # ------------------------------------------------------------------ keeping
-def due(now, held):
-    """Is it time to read the lists again?"""
-    t = now.astimezone(MT)
-    last = held.get("at") and dt.datetime.fromisoformat(held["at"])
-    return FROM <= t.hour < UNTIL and not (last and now - last < dt.timedelta(hours=EVERY))
+def due(now, had):
+    """Is it time to read this mountain's list again? had: its last reading."""
+    last = had and dt.datetime.fromisoformat(had["at"])
+    return FROM <= now.astimezone(MT).hour < UNTIL and not (last and now - last < dt.timedelta(hours=EVERY))
 
 
 def keep(log, day, now_read):
@@ -139,32 +177,43 @@ def keep(log, day, now_read):
 
 
 def main(site, now=None, get=get):
+    """0, or 1 when every list that was asked failed."""
     now = now or dt.datetime.now(dt.timezone.utc)
     maps, held_at, log_at = site / "maps", site / "data" / "run-status.json", site / "data" / "groomed.json"
     if not (maps / "data.json").exists():
-        return print("no storm maps this time: run lists not read")
+        print("no storm maps this time: run lists not read")
+        return 0
     held = json.loads(held_at.read_text(encoding="utf-8")) if held_at.exists() else {}
-    if due(now, held):
-        day = now.astimezone(MT).date().isoformat()
-        ours = {k: [r[0] for r in m["runs"] if r[0] not in ("", "-")] for k, m in json.loads((maps / "data.json").read_text(encoding="utf-8")).items()}
-        with cf.ThreadPoolExecutor(4) as pool:
-            jobs = {k: pool.submit(lambda k=k: matched(k, ours[k], listed(k, get))) for k in ours}
-        read = {}
-        for k, j in jobs.items():
-            try:
-                read[k] = j.result()
-            except Exception as e:              # one resort's list, whatever is wrong with it, never holds up the rest
-                print(f"::warning::{k}: run list not read ({type(e).__name__}: {e})", file=sys.stderr)
-        held = {"at": now.isoformat(timespec="seconds"), "maps": held.get("maps", {}) | {k: {"d": day, "r": r} for k, r in read.items()}}
+    day = (now.astimezone(MT) - dt.timedelta(hours=NIGHT)).date().isoformat()
+    ours = {k: [r[0] for r in m["runs"] if r[0] not in ("", "-")] for k, m in json.loads((maps / "data.json").read_text(encoding="utf-8")).items()}
+
+    def one(k):
+        rows, own = listed(k, get)
+        return {"at": now.isoformat(timespec="seconds"), "d": min(day, own or day), "r": matched(k, ours[k], rows)}
+    with cf.ThreadPoolExecutor(4) as pool:
+        jobs = {k: pool.submit(one, k) for k in ours if due(now, held.get(k))}
+    read, failed = {}, 0
+    for k, j in jobs.items():
+        try:
+            read[k] = j.result()
+        except NothingOpen as e:
+            print(f"{k}: nothing open on {e}'s list, so it is read again next hour")
+        except Exception as e:                  # one resort's list, whatever is wrong with it, never holds up the rest
+            failed += 1
+            print(f"::warning::{k}: run list not used ({type(e).__name__}: {e})", file=sys.stderr)
+    if read:
+        held |= read
         held_at.write_text(json.dumps(held, separators=(",", ":")), encoding="utf-8")
         if now.astimezone(MT).hour >= KEEP_AT:
             log = json.loads(log_at.read_text(encoding="utf-8")) if log_at.exists() else {}
-            keep(log, day, read)
+            keep(log, day, {k: x["r"] for k, x in read.items() if x["d"] == day})
             log_at.write_text(json.dumps(log, separators=(",", ":"), sort_keys=True), encoding="utf-8")
-        print("run lists:", {k: {c: list(r.values()).count(c) for c in CODES} for k, r in read.items()})
-    if held.get("maps"):                        # nothing read yet: the maps keep the copy they came with
-        (maps / "status.json").write_text(json.dumps(held["maps"], separators=(",", ":")), encoding="utf-8")
+        print("run lists:", {k: {c: list(x["r"].values()).count(c) for c in CODES} for k, x in read.items()})
+    # A mountain never read keeps the copy the maps came with
+    came = json.loads((maps / "status.json").read_text(encoding="utf-8")) if (maps / "status.json").exists() else {}
+    (maps / "status.json").write_text(json.dumps(came | {k: {"d": x["d"], "r": x["r"]} for k, x in held.items() if k in ours}, separators=(",", ":")), encoding="utf-8")
+    return int(bool(jobs) and failed == len(jobs))
 
 
 if __name__ == "__main__":
-    main(pathlib.Path(sys.argv[1]))
+    sys.exit(main(pathlib.Path(sys.argv[1])))

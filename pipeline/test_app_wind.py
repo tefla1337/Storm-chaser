@@ -77,6 +77,17 @@ def test_a_held_run_is_not_read_again_unless_it_has_a_gap():
     assert len(read(had=now | {"gaps": 1})[1]) == 48 and len(read(had=WHOLE)[1]) == 48
 
 
+def test_the_hours_since_the_lifts_closed_are_kept_from_the_run_before():
+    """RUN is 5 am Mountain on Dec 23: the hours after 4 pm on Dec 22 stay, up to where RUN takes over."""
+    was = [{"t": aw.am.iso(RUN + dt.timedelta(hours=h)), "snow": 0.5} for h in range(-20, 30)]
+    had = WHOLE | {"maps": {"copper": {"tested": True, "hours": was}}}
+    hours = read(had=had)[0]["maps"]["copper"]["hours"]
+    assert [h["t"] for h in hours] == [aw.am.iso(RUN + dt.timedelta(hours=h)) for h in range(-12, 49)]        # 5 pm, the snow of 4 to 5, comes first
+    assert {h["snow"] for h in hours[:13]} == {0.5} and hours[13]["snow"] == 0.1
+    again = read(had={"run": "2026-12-23T12:00Z", "gaps": 1, "maps": {"copper": {"hours": hours}}})[0]["maps"]["copper"]["hours"]
+    assert again == hours and len(read()[0]["maps"]["copper"]["hours"]) == 48
+
+
 def test_a_bad_read_never_replaces_a_whole_run_from_today():
     old = WHOLE | {"run": "2026-12-22T18:00Z"}                           # 18 h: too old to keep, or to leave for the maps to read
     assert read(had=WHOLE, gone={5})[0] == WHOLE and read(had=WHOLE, down=True)[0] == WHOLE and read(had=old, gone={5})[0]["gaps"] == 1

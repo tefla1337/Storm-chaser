@@ -663,7 +663,7 @@ def build(main, git, now, maps, online=True):
             problems.append({"what": "all of the hours on top of the mountains (HRRR)", "why": f"{wind[0]['gaps']} of 48 hours missing"})
         for c, hill in wind[1].items():
             m[c]["top"] = {k: hill[k] for k in ("at", "miss")} | {"ft": wind[2][hill["top"]]["ft"], "hours": [
-                {k: h[k] for k in ("t", "mph", "dir")} for h in wind[0]["maps"][hill["top"]]["hours"]]}
+                {k: h[k] for k in ("t", "mph", "dir")} for h in wind[0]["maps"][hill["top"]]["hours"] if h["t"] > wind[0]["run"]]}
     if snow:
         data["next"]["snow"], data["next"]["runs"] = snow
     data["routes"] = {k: {"name": v["name"], "status": v["status"], "places": list(v["points"])} for k, v in days.ROUTES.items()}

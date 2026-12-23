@@ -71,8 +71,15 @@ def hour(k, t, x, before):
             "sun": round(x["sun"][k]), "temp": round((x["temp"][k] - 273.15) * 1.8 + 32 - 3.6 * (p["ft"] - p["ground"]) / 1000)}
 
 
+def past(had, k, run, now):
+    """The hours up to run's start from the file held, back to when the lifts closed yesterday."""
+    close = dt.datetime.combine(now.astimezone(al.MT).date() - dt.timedelta(days=1), dt.time(16), al.MT).astimezone(al.UTC)
+    return [h for h in had.get("maps", {}).get(k, {}).get("hours", []) if am.iso(close) < h["t"] <= am.iso(run)]
+
+
 def top(out, now):
-    """{"run", "gaps", "maps": {mountain: {"tested", "hours": [hour()]}}}: every hour of the newest whole run, from DIR/storm.json when that holds it. When NOAA
+    """{"run", "gaps", "maps": {mountain: {"tested", "hours": [hour()]}}}: every hour of the newest whole run, from DIR/storm.json when that holds it, after the
+    hours before it that an earlier run gave, back to 4 pm Mountain the day before (the snow since the lifts closed). When NOAA
     doesn't answer, or gives only part of the run, a whole run held from the last MAX_AGE hours stays. With none held, an hour that could not be read is left out
     and counted in "gaps", and the run is read again next time."""
     path = pathlib.Path(out) / "storm.json"
@@ -102,6 +109,6 @@ def top(out, now):
         raise RuntimeError(f"no hour of HRRR's {am.iso(run)} run could be read")
     got[0] = {}
     new = {"run": am.iso(run), "gaps": gaps, "maps": {
-        k: {"tested": "by" in p, "hours": [hour(k, run + dt.timedelta(hours=f), got[f], got[f - 1]) for f in range(1, al.REACH + 1) if got[f]]} for k, p in TOPS.items()}}
+        k: {"tested": "by" in p, "hours": past(had, k, run, now) + [hour(k, run + dt.timedelta(hours=f), got[f], got[f - 1]) for f in range(1, al.REACH + 1) if got[f]]} for k, p in TOPS.items()}}
     path.write_text(json.dumps(new, separators=(",", ":")), encoding="utf-8")
     return new
