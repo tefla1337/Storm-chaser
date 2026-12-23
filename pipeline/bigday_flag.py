@@ -118,7 +118,7 @@ def record(day, fetch, ens):
 def line(day):
     a, b = (f"{m:%a %b} {m.day}" for m in mornings(day, "1-2"))
     return (f"**Big day watch, Alta:** for the {a} and {b} morning reports together, the average of the European and American ensembles runs well above NBM. In past winters, when "
-            f"they did that on a storm this size, about {SHARE[0]} in 10 came in far bigger than NBM said (half again as much or more), against about {SHARE[1]} in 10 "
+            f"it did that on a storm this size, about {SHARE[0]} in 10 came in far bigger than NBM said (half again as much or more), against about {SHARE[1]} in 10 "
             "when it didn't. It does not change our number.")
 
 
