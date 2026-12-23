@@ -20,7 +20,9 @@ It makes no number of its own. One card per call, by report window, most snow fi
   "Single-morning calls") gets one text line with that report alone, the newest row; its change since the morning is
   listed at the foot like the others.
 - When it falls: the day's `live/timing.csv` rows (hours and rules in its header), three amounts per day-trip resort,
-  to the half inch, darker for more snow, above the key because they need none. Nothing is drawn without a row.
+  to the half inch, darker for more snow, above the key because they need none, and under them our number for
+  that morning's report and the part of it from 4 pm to 5 am (`to_report`; nothing when blank; "nearly all", no number,
+  when it is as much as ours or more). Nothing is drawn without a row.
 - Stake: `obs.json` "reports", the primary entry's stake and stake_ft (approximate).
 """
 import argparse
@@ -41,6 +43,8 @@ NAMES = {"CLN": "Alta", "JHRV": "Jackson", "GTFM": "Targhee", "STORM": "Steamboa
 STAKES = {site: f'{x["stake"]}, {x["stake_ft"]:,} ft'
           for site, xs in json.loads((HERE / "obs.json").read_text(encoding="utf-8"))["reports"].items()
           for x in xs if x["primary"]}
+FIVE_AM = {site for site, xs in json.loads((HERE / "obs.json").read_text(encoding="utf-8"))["reports"].items()
+           for x in xs if x["primary"] and x.get("report_mt") == "05:00"}      # Winter Park and Snowmass publish no hour
 THEMES = {
     "light": {"bg": "#ffffff", "card": "#f4f6f8", "ink": "#191919", "dim": "#5f5f5f", "grid": "#dcdcdc",
               "blue": "#257de0", "tail": 0.40, "on_blue": "#ffffff", "odds": "#00a37f",
@@ -61,7 +65,8 @@ def is_pm(r):
 def calls(rows, issued, afternoon=False):
     """The day's calls, one per site and report window: {site, first, last, lo, ml, hi, ok, trend: [(issue
     day, afternoon?, most likely)] of each look that logged one, am: this morning's (lo, ml, hi), None if not called then,
-    alone: {day, lo, ml, hi, am} of the newest single-morning row inside the window, or None}."""
+    alone: {day, lo, ml, hi, am} of the newest single-morning row inside the window, or None,
+    mornings: {day: most likely} of the newest single-morning row for each day in it}."""
     import score_forecasts as sf
     seen = {}
     for r in bs.system_ranged(rows):
@@ -92,7 +97,9 @@ def calls(rows, issued, afternoon=False):
         looks = {(x[0], x[1]): x[3] for x in xs if x[3] is not None}        # a look's last row wins
         out.append({"site": site, "first": first, "last": last, "lo": lo, "ml": ml, "hi": hi,
                     "ok": bs.na_reason(lo, ml, hi) is None, "trend": [(*k, v) for k, v in sorted(looks.items())],
-                    "am": next((x[2:] for x in reversed(today) if not x[1]), None), "alone": alone(site, first, last)})
+                    "am": next((x[2:] for x in reversed(today) if not x[1]), None), "alone": alone(site, first, last),
+                    "mornings": {sf.d(r["snow_from"]): sf.num(r["snow_ml"]) for r in days
+                                 if r["site"].strip() == site and first <= sf.d(r["snow_from"]) <= last}})
     return sorted(out, key=lambda c: (c["first"], c["last"], -(c["ml"] if c["ml"] is not None else -1), c["site"]))
 
 
@@ -189,13 +196,17 @@ def trend(s, c, y):
                "ink" if now else "dim", "middle", 600 if now else 400)
 
 
-def days(rows, issued, afternoon=False):
+def days(rows, issued, afternoon=False, refused=None):
     """The day's "when it falls" rows: the newest per site and ski day still ahead, as {site, day, inches: [one per
-    FALLS]}, by day, most by last chair first. A row with no basis or an unreadable number is left out and named."""
-    seen = {}
+    FALLS], report: inches from 4 pm to 5 am or None}, by day, most by last chair first. A row with no basis or an
+    unreadable number is left out and named, and no earlier row stands in for it. `refused`, a list, gets the (site, day)
+    of each one no later row put right: one for the same site and day, or, a mistyped site or day, the same amounts and basis."""
+    seen, typos = {}, {}
     for r in rows:
         if (r.get("issued") or "").strip() != issued:
             continue
+        key = tuple((r.get(k) or "").strip() for k in ("site", "ski_day"))
+        same = tuple((r.get(k) or "").strip() for k in ("to_report", "before_chair", "lift_hours", "after_close", "basis"))
         try:
             if None in r:                       # a comma in basis shifts writer, so the look can't be told
                 raise ValueError("too many fields: no commas in basis")
@@ -205,11 +216,19 @@ def days(rows, issued, afternoon=False):
             inches = [round(2 * float(r[k])) / 2 for k in ("before_chair", "lift_hours", "after_close")]
             if site not in NAMES or not (r["basis"] or "").strip() or not all(0 <= v < 100 for v in inches) or day.isoformat() <= issued:
                 raise ValueError("needs a known site, a basis, three amounts and a ski day after the issue day")
+            by5 = (r.get("to_report") or "").strip()
+            by5 = round(2 * float(by5)) / 2 if by5 else None
+            if by5 is not None and not 0 <= by5 <= inches[0]:
+                raise ValueError("to_report is part of before_chair: 0 up to that amount, or blank")
         except (KeyError, TypeError, ValueError, OverflowError, AttributeError) as e:
             print(f"live/timing.csv row not drawn ({e}): {r}", file=sys.stderr)
+            seen[key], typos[same] = None, key
             continue
-        seen[site, day] = inches
-    out = [{"site": site, "day": day, "inches": v} for (site, day), v in seen.items()]
+        seen.pop(typos.pop(same, None), None)
+        seen[key] = {"site": site, "day": day, "inches": inches, "report": by5}
+    if refused is not None:
+        refused += [k for k, d in seen.items() if d is None]
+    out = [d for d in seen.values() if d]
     return sorted(out, key=lambda d: (d["day"], -sum(d["inches"][:2]), d["site"]))
 
 
@@ -224,22 +243,43 @@ def read_timing(main_dir):
 FALLS = ("before first chair", "lifts running", "after close")
 
 
-def falls(s, ds, y):
+def since_close(d, cs):
+    """A "when it falls" row's 4 pm to 5 am part, beside our number for that morning's report: 'Tue 5 am report: most likely
+    7", ~5.5" of it since 4 pm Mon'. "Nearly all" when it is as much as that number or more (a total holding the morning
+    caps it too), so no part is larger than its whole. "" when it wasn't read."""
+    part = d["report"]
+    if part is None:
+        return ""
+    mine = [c for c in cs if c["site"] == d["site"] and c["first"] <= d["day"] <= c["last"]]
+    ours = [c["mornings"].get(d["day"], c["ml"] if c["first"] == c["last"] else None) for c in mine]
+    ours = next((v for v in ours if v is not None), None)
+    most = part and any(v is not None and part >= v for v in [ours, *(c["ml"] for c in mine)])
+    report, since = f'{d["day"]:%a} {"5 am " if d["site"] in FIVE_AM else ""}report', f"4 pm {d['day'] - dt.timedelta(1):%a}"
+    if ours is None:
+        return f"{since} to the {report}: " + ("nearly all of the total" if most else f'~{bs.inch(part)}"')
+    return f'{report}: most likely {bs.inch(ours)}", ' + ("nearly all" if most else f'~{bs.inch(part)}" of it') + f" since {since}"
+
+
+def falls(s, ds, y, cs):
     """The "when it falls" section: a card per resort, three tiles side by side, darker for more snow."""
     for day in dict.fromkeys(d["day"] for d in ds):
         s.text(PAD, y + 8, f'When it falls: {day.strftime("%a %b")} {day.day}', 15, weight=700)
         s.text(PAD, y + 23, "Overnight from 4 pm, lifts 9 am to 4 pm, after close to 9 am", 11, "dim")
         y += 30
         for d in (d for d in ds if d["day"] == day):
-            s.rect(PAD, y, W - 2 * PAD, 74, "card", 6)
+            part = since_close(d, cs)
+            h = 90 if part else 74
+            s.rect(PAD, y, W - 2 * PAD, h, "card", 6)
             title(s, d["site"], y)
+            if part:
+                s.text(22, y + 80, part, 11)
             for i, (name, v) in enumerate(zip(FALLS, d["inches"])):
                 a, w = 22 + i * 117, 112
                 heavy = min(v / 8, 1)
                 s.rect(a, y + 29, w, 36, mix(s.t["card"], s.t["blue"], 0.10 + 0.55 * heavy), 4)
                 s.text(a + w / 2, y + 46, f'~{bs.inch(v)}"', 15, "ink", "middle", 700)
                 s.text(a + w / 2, y + 59, name, 10, "ink", "middle")
-            y += 74 + GAP
+            y += h + GAP
         y += 16
     return y
 
@@ -335,7 +375,7 @@ def draw(cs, issued, theme, afternoon=False, ds=()):
     s.text(PAD, 25, "Our snow forecast", 19, weight=700)
     s.text(W - PAD, 25, f'{issued.strftime("%a %b")} {issued.day}, {"afternoon update" if afternoon else "morning brief"}',
            11, "dim", "end")
-    y = falls(s, ds, 44)
+    y = falls(s, ds, 44, cs)
     key(s, y - 6)
     y += 108
     yday = (issued - dt.timedelta(1)).strftime("%a")
@@ -389,7 +429,8 @@ def alt(cs, issued, afternoon=False, ds=()):
     text = f'Our snow forecast, {issued} {"afternoon" if afternoon else "morning"}. ' + "; ".join(map(one, cs)) + "."
     for d in ds:
         text += (f' When it falls, {NAMES.get(d["site"], d["site"])} {d["day"]:%a}: '
-                 + ", ".join(f'about {bs.inch(v)} in {name}' for name, v in zip(FALLS, d["inches"])) + ".")
+                 + ", ".join(f'about {bs.inch(v)} in {name}' for name, v in zip(FALLS, d["inches"])) + "."
+                 + (f" {since_close(d, cs)}.".replace("~", "about ").replace('"', " in") if since_close(d, cs) else ""))
     moved = moves(cs) if afternoon else []
     if moved:
         text += " Since this morning's brief: " + "; ".join(

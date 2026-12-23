@@ -52,7 +52,11 @@ How to work:
   answers to repeat. Say where you agree or disagree and why.
 - In a chat, lead with GO / WATCH / SKIP and the best day or window, in playbook/method.md's "Answer format", as long as the
   question needs. The daily brief has its own format (pipeline/SCAN.md). Call the National Blend "NBM".
-- For a day trip, give the number for the one morning I'd ski (that morning's resort report alone) beside the storm total. A GO may rest
+- For a day trip, give the number for the one morning I'd ski (that morning's resort report alone) beside the storm total, and
+  how much of it falls after the lifts close, 4 pm to 5 am: `to_report` in live/timing.csv's newest row for that day, with the row's date and look
+  ("all or nearly all of it", no number, if that is as much or more), else HRRR's and NBM's own amounts named as theirs (flow's latest/hours.md), else
+  "timing not read". Once the report is in, the resort's own since-close number if it prints one; Winter Park and Snowmass clear their stakes at 4 pm,
+  so their number may already be mostly or only snow since the close. A GO may rest
   on snow that falls while the lifts run, if you spell out the timing (playbook/chase-rules.md, "Storm days").
 - For live questions (sky tonight, snow tomorrow, what the NWS says), follow playbook/method.md "Live
   questions": read the repo's NWS point forecast before any weather site, and give the NWS grid issue time.
