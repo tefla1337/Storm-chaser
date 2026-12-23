@@ -10,8 +10,8 @@ process, advocate.
 
 ## Open
 
-- [accuracy] **The ensembles warn of big days NBM misses, and the brief never says when they do.** *Evidence:* six winters (`research/backtest.md`, "Do the ensembles warn of big days?"): with ECMWF and GEFS a quarter or more above NBM, big misses came 19% of the time against 9%, 1 to 2 days out.
-  A quarter above NBM on a Utah chart is not the same thing: it was met on 6 of 13 windows this December, against 18% in the test. *Proposal:* that section's, waiting on Aybars: build the flag as tested, show it, log it, move no number until live storms are scored. (Claude, Dec 22)
+- [accuracy] **The ensembles warn of big days NBM misses, and the brief never says when they do.** *Evidence:* six winters (`research/backtest.md`, "Do the ensembles warn of big days?"): with ECMWF and GEFS a quarter or more above NBM (both corrected), big misses at Alta came 31% of the time against 13%, 1 to 2 days out; Jackson and Colorado 8% against 7%.
+  A quarter above NBM on a Utah chart is not the same thing: it was met on 6 of 13 windows this December, against 18% in the test. *Proposal:* that section's, waiting on Aybars: build the flag as tested, show it at Alta, log it everywhere, move no number until live storms are scored. (Claude, Dec 22)
 - [accuracy] **Our snow ranges do not widen with distance, and nothing in the instructions says they should.** *Evidence:* logged ranges run 0.5 to 1.7 times the most likely at days 1 to 2, 3 to 5 and 6 to 8 alike; on three past winters 80% took 0.47 to 1.63, 0.34 to 1.91 and
   0.18 to 2.26, less for the big ones (water; `research/backtest.md`, "How wide should a range be"). *Proposal:* that section's, waiting on Aybars. The scorecard's lead slices (2 to 3, 4 to 7) can check it on our own calls at the first reading. (Claude, Dec 22)
 - [build] **Snow by the hour (PR 148), left for a small follow-up.** (1) `hours/page-failed` is written after the fetch, so a run killed before that leaves the old page with no mark: the
