@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Which HRRR wind is closest to the wind measured on top of our mountains?   python3 research/top_wind_check.py CACHE_DIR
+"""Which HRRR wind is closest to the wind measured on top of our mountains?   python3 research/top_wind_check.py CACHE_DIR [--longer]
 
 RULES (fixed Dec 23 2026, before any forecast was set beside a measurement)
 Truth: the stations on or beside our summits that the NWS API serves: Copper (KCCU, 12,030 ft), Berthoud Pass for Winter Park (K0CO, 12,480 ft), Storm
@@ -15,6 +15,14 @@ Score: mean miss in mph, averaged over the four stations. The app shows the best
   (it is the smallest to fetch), and shows no wind at all unless that one beats `flat`. Direction, when 10 mph or more was measured: share within 45 degrees.
 Gusts: HRRR's surface gust against the measured one, shown in the app only if it beats the station's own mean gust.
 Six days are a first look, not a track record: the app says "forecast" and gives no skill claim.
+
+SECOND TEST, --longer (rules fixed Dec 23 2026, after the first test was read and before these days were)
+The first test: the free wind ran 12 to 17 mph too strong in Colorado and Utah's was close; 80 m was nearest but beat no station's own mean.
+Can the 80 m wind be used once each hill's own lean is taken out? Copper and Berthoud Pass only: the others have no open archive.
+Truth: the Iowa archive of the same two stations, same half-hour rule. Runs: 00z of every day Nov 1 to Dec 15 2026, same hours.
+Learn on hours before Dec 1: one factor a hill, all measured wind over all forecast wind. Test on hours from Dec 1.
+Passes if the factored wind misses by at least 10% less than the hill's own November mean does, at both hills. Then the app may show it at those two
+  hills only. Printed beside it, deciding nothing: hours of 25 mph or more caught (forecast 20 or more), and the same way within 45 degrees.
 RESULT: see the end of this file.
 """
 import concurrent.futures as cf
@@ -77,6 +85,55 @@ def measured(name):
     return out
 
 
+def iowa(name):
+    """{time: (mph, way)} from the Iowa archive."""
+    q = ("https://mesonet.agron.iastate.edu/cgi-bin/request/asos.py?station=" + name[1:] + "&data=sknt&data=drct&year1=2026&month1=11&day1=1&year2=2026&month2=12"
+         "&day2=17&tz=Etc/UTC&format=onlycomma&missing=M")
+    near = {}
+    for line in urllib.request.urlopen(q, timeout=60).read().decode().splitlines()[1:]:
+        _, when, kt, way = line.split(",")
+        t = dt.datetime.strptime(when, "%Y-%m-%d %H:%M").replace(tzinfo=UTC)
+        for h in {(t + H / 2).replace(minute=0), (t - H / 2).replace(minute=0) + H}:
+            if kt != "M" and abs(h - t) <= H / 2:
+                near.setdefault(h, []).append((float(kt) * 1.150779, None if way == "M" else math.radians(float(way))))
+    out = {}
+    for h, x in near.items():
+        if mph := sum(a for a, _ in x) / len(x):
+            w = [(a, b) for a, b in x if b is not None]
+            out[h] = mph, math.degrees(math.atan2(sum(a * math.sin(b) for a, b in w), sum(a * math.cos(b) for a, b in w))) % 360 if w else None
+    return out
+
+
+def mast(job):
+    run, f, cache = job
+    path = cache / f"mast-{run:%m%d}-{f}.json"
+    if not path.exists():
+        points = {c: {"lat": STATIONS[c][0], "lon": STATIONS[c][1]} for c in ("KCCU", "K0CO")}
+        got = al.read(run, f, points, {x: (f"{x.upper()}GRD", "80 m above ground") for x in "uv"})
+        path.write_text(json.dumps(got))
+    return run + f * H, json.loads(path.read_text())
+
+
+def longer(cache):
+    cache.mkdir(parents=True, exist_ok=True)
+    runs = [dt.datetime(2026, 11, 1, tzinfo=UTC) + dt.timedelta(k) for k in range(45)]
+    with cf.ThreadPoolExecutor(8) as pool:
+        fc = {t: x for t, x in pool.map(mast, [(r, f, cache) for r in runs for f in LEADS]) if x}
+    cut = dt.datetime(2026, 12, 1, tzinfo=UTC)
+    for c in ("KCCU", "K0CO"):
+        obs = iowa(c)
+        rows = [(t, *wind(fc[t]["u"][c], fc[t]["v"][c], STATIONS[c][1]), *obs[t]) for t in sorted(set(fc) & set(obs))]
+        old, new = [r for r in rows if r[0] < cut], [r for r in rows if r[0] >= cut]
+        k, mean = sum(r[3] for r in old) / sum(r[1] for r in old), sum(r[3] for r in old) / len(old)
+        off = lambda f: sum(abs(f(r) - r[3]) for r in new) / len(new)  # noqa: E731
+        windy = [r for r in new if r[3] >= 25]
+        said = [r for r in new if r[1] * k >= 20]
+        way = [abs((r[2] - r[4] + 180) % 360 - 180) <= 45 for r in new if r[3] >= 10 and r[4] is not None]
+        print(f"{c}: {len(old)} hours to learn, {len(new)} to test; factor {k:.2f}, November mean {mean:.0f} mph, December {sum(r[3] for r in new) / len(new):.0f}")
+        print(f"   miss: factored {off(lambda r: r[1] * k):.1f}, as forecast {off(lambda r: r[1]):.1f}, November mean {off(lambda r: mean):.1f}")
+        print(f"   {len(windy)} hours of 25+ measured, {sum(r[1] * k >= 20 for r in windy)} caught; {len(said)} called 20+, {sum(r[3] >= 20 for r in said)} were; way within 45: {sum(way)} of {len(way)}")
+
+
 def pull(job):
     run, f, cache = job
     path = cache / f"{run:%d}-{f}.json"
@@ -119,4 +176,4 @@ def main(cache):
 
 
 if __name__ == "__main__":
-    main(pathlib.Path(sys.argv[1]))
+    (longer if "--longer" in sys.argv else main)(pathlib.Path(sys.argv[1]))
