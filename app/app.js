@@ -435,11 +435,10 @@
       if (a === 0 && b === "tr") return "Trace";
       return a === b ? `${a === "tr" ? "Trace" : a + '"'}` : `${a === "tr" ? "TR" : a}–${b === "tr" ? "TR" : b + '"'}`;
     };
-  function nextDay() {
+  function nextDay(list) {
     const d = D.next?.day;
     if (!d) return "";
     const S = D.next.snow,
-      list = ["CABTP", "SCEC2", "CO070", "SMASS", "STORM", "CLN", "JHRV"],
       part = (c, i) => spread(Object.values(S[c] || {}).map((v) => v[i])),
       sum = (c, ...i) => spread(Object.values(S[c] || {}).map((v) => (i.some((k) => v[k] == null) ? null : i.reduce((t, k) => t + v[k], 0))));
     const on = Object.keys(D.regions).flatMap((r) =>
@@ -480,27 +479,26 @@
                   : "";
         return `<div class="nx"><h3>${esc(s.name)}</h3><p><b>${since || "–"}</b><small>${by5}</small><small>${total}</small></p><p><b>${t ? `${g(t.inches[1])}"` : sum(c, 2, 3) || "–"}</b><small>${t ? "our split of the day" : part(c, 2) && part(c, 3) ? `${part(c, 2)} by noon` : ""}</small></p><div class="wx">${
           w
-            ? `<span class="tag ${w.tag}">${TAG[w.tag]}</span><span>${esc(cap(w.why.join(", ")))}</span>${lightHours(w.light)}<small>${minus(w.lo)} to ${minus(w.hi)}°, feels ${minus(w.feel)}° midday, gusts ${w.gust} mph</small>`
+            ? `<span class="tag ${w.tag}">${TAG[w.tag]}</span><span>${esc(cap(w.why.join(", ")))}</span><small>${minus(w.lo)} to ${minus(w.hi)}°, feels ${minus(w.feel)}° midday, gusts ${w.gust} mph</small>`
             : `<small>No full NWS forecast for this day.</small>`
-        }</div></div>`;
+        }</div><div class="sun">${lightHours(w?.light)}</div></div>`;
       })
       .join("");
     const R = D.next.runs,
       runs = [R.hrrr && `HRRR ${mt(R.hrrr)}`, R.nbm && `NBM ${mt(R.nbm)}`].filter(Boolean).join(" and ");
-    return `<section class="band" id="next"><h1>${esc(dayName(d))}</h1>${say}
-    <div class="nexts"><div class="nx head"><span></span><span>New since lifts closed</span><span>While lifts run</span><span>What it's like outside</span></div>${rows}</div>
-    <p class="small">${
+    return `<section class="band" id="next"><h2>${esc(dayName(d))}</h2>${say}
+    <div class="nexts"><div class="nx head"><span></span><span>New since lifts closed</span><span>While lifts run</span><span>What it's like outside</span><span>Sun by the hour, 9 am to 3 pm</span></div>${rows}</div>
+    ${list.some((c) => (D.sites[c].days || []).find((x) => x.d === d)?.light) ? `<p class="small suns-key"><span class="suns"><i class="good"></i></span> sun <span class="suns"><i class="soft"></i></span> some shadow <span class="suns"><i class="flat"></i></span> flat light</p>` : ""}<details class="how"><summary>How to read this</summary><p class="small">${
       runs
         ? `Snow ranges run from the lower to the higher of two short-range models (${runs}). New since lifts closed runs from 4 pm ${wd(plus(d, -1))} to first chair, about 9 am ${wd(d)}; the 24-hour number stops at the morning report, about 5 am. Lifts run 9 am to 4 pm. TR is a trace, under a quarter inch. Only NBM gives the 24-hour number, from another part of that model, so the two can differ a little.`
         : "The short-range models aren't in right now, so there is no split of the snow by time of day."
     }</p>
-    ${list.some((c) => (D.sites[c].days || []).find((x) => x.d === d)?.light) ? `<p class="small suns-key"><span class="suns"><i class="good"></i></span> good light <span class="suns"><i class="soft"></i></span> some shadow <span class="suns"><i class="flat"></i></span> flat: one dot an hour, 9 am to 3 pm. This is direct sun in the HRRR model (${mt(D.runs.light)} run). Trust an empty dot more than a sunny one: at two mountain weather stations, Nov 15 to Dec 21, hours it called flat were flat about 5 times in 6, but hours it gave sun were still flat about 1 time in 3.</p>` : ""}
-    <div class="two ways"><div><h3>Avalanche danger, backcountry</h3>${danger(d, list)}</div><div><h3>Getting there</h3>${roads()}</div></div></section>`;
+    ${list.some((c) => (D.sites[c].days || []).find((x) => x.d === d)?.light) ? `<p class="small">The sun dots are direct sun in the HRRR model (${mt(D.runs.light)} run). Trust an empty dot more than a sunny one: at two mountain weather stations, Nov 15 to Dec 21, hours it called flat were flat about 5 times in 6, but hours it gave sun were still flat about 1 time in 3.</p>` : ""}</details></section>`;
   }
   /* Seven small suns, 9 am to 3 pm: full for good light, half for some shadow, empty for flat (app_light.py). */
   const lightHours = (h) =>
     h
-      ? `<span class="suns" role="img" aria-label="${h.map((x, i) => `${((i + 8) % 12) + 1} ${i < 3 ? "am" : "pm"} ${x}`).join(", ")}">${h.map((x, i) => `<i class="${x}" data-tip="${esc(`<b>${((i + 8) % 12) + 1} ${i < 3 ? "am" : "pm"}</b>${{ good: "Good light expected", soft: "Some shadow expected", flat: "Flat: little or no direct sun expected" }[x]}`)}"></i>`).join("")}</span>`
+      ? `<span class="suns" role="img" aria-label="${h.map((x, i) => `${((i + 8) % 12) + 1} ${i < 3 ? "am" : "pm"} ${{ good: "sun", soft: "some shadow", flat: "flat light" }[x]}`).join(", ")}">${h.map((x, i) => `<i class="${x}" data-tip="${esc(`<b>${((i + 8) % 12) + 1} ${i < 3 ? "am" : "pm"}</b>${{ good: "Good light expected", soft: "Some shadow expected", flat: "Flat: little or no direct sun expected" }[x]}`)}"></i>`).join("")}</span>`
       : "";
   /* One line per danger level, the resorts it covers together. The rating for the day shown when it is out, else today's, and the line says so. */
   function danger(d, list) {
@@ -579,15 +577,11 @@
   }
   const weekNote = () =>
     `<p class="small">From the National Weather Service forecast for each mountain. Nice: some sun, gusts under 30 mph, feels 5° or warmer. Rough: gusts of 45 or more, feels −18° or colder, rain, or flat light with wind or cold. ${D.runs.light ? "Light comes from the direct sun in the HRRR model for the first day or two; after that, " : ""}"${D.runs.light ? "f" : "F"}lat light likely" is our reading of the cloud and snow forecast. New snow doesn't count toward the word; 1" or more on the morning report (NBM) is written under it. Past the third day, treat it as a first look.</p>`;
+  const written = () => `written ${wd(D.brief.day)} ${md(D.brief.day)}`;
+  /* The overview: how the West looks, in words (live/overview.md), then our calls. The day-to-day conditions have their own tab. */
   function today() {
     const b = D.brief,
-      /* The headline is the lead's own bold opening. Under it the overview, then what the afternoon look added. */
-      lead = b.pmLead || b.lead,
-      bold = lead.match(/^\*\*(.+?)\*\*([\s\S]*)/),
-      [head, rest] = bold ? [bold[1].trim().replace(/[:,]$/, ""), bold[2].trim()] : sentence(lead),
-      own = rest ? `<p>${inline(rest.charAt(0).toUpperCase() + rest.slice(1))}</p>` : "",
-      O = D.overview,
-      more = !O.overall ? own : markdown(O.overall) + (b.pmLead && !O.pm ? `<h3>This afternoon</h3>${own}` : "");
+      O = D.overview;
     const R = Object.keys(D.regions)
       .flatMap((r) =>
         (calls(r).length ? calls(r) : [undefined]).map((c) => {
@@ -596,12 +590,18 @@
         }),
       )
       .join("");
-    return `${nextDay()}<section class="band panel hero"><div><h2${head.length > 48 ? ' class="long"' : ""}>${esc(head)}</h2>${oldWords()}<p class="sub">From the brief of ${wd(b.day)} ${md(b.day)}${b.pmLead ? ", afternoon update" : ""}. <a href="${esc(b.url)}">Read all of it</a>. Its amounts are from when it was written; the tables use the newest runs.</p><div class="lead">${more}</div><div class="calls">${R}</div></div>
+    return `<section class="band panel hero"><div>${O.headline ? `<h1 class="long">${inline(O.headline)}</h1>` : "<h1>Across the West</h1>"}${oldWords()}<p class="sub">${cap(written())}; the maps and tables are newer. <a href="${esc(b.url)}">Read the full brief</a>.</p><div class="lead">${markdown(O.overall || b.picture)}</div><div class="calls">${R}</div></div>
     <div>${flowMap("flow-s", ["track", "total", "shape"])}</div></section>
-  <section class="band"><h2>Good days and bad days to be out</h2><p class="sub">The week's weather, not a chase call.</p>${week(["CABTP", "CLN", "JHRV"])}${weekNote()}</section>
-  <section class="band panel md"><h2>On the radar</h2>${radar(b)}</section>
-  <section class="band"><h2>Which days have snow in the models</h2><p class="sub">Average share of members, across five ensembles, with 0.04" or more of water that day (1 mm). It is about timing. It does not say how much. Days here run midnight to midnight, so snow under Friday can land in Friday's or Saturday's morning report.</p>${wetGrid(["CLN", "JHRV", "CABTP", "SMASS", "STORM"].map((c) => [D.sites[c].name, siteWet(c)]))}</section>
-  <section class="band panel md"><h2>The big picture</h2><br>${markdown(b.picture)}</section>${questions()}`;
+  <section class="band"><h2>On the radar</h2>${radar(b)}</section>
+  <section class="band panel"><h2>Which days have snow in the models</h2><p class="sub">Average share of members, across five ensembles, with 0.04" or more of water that day (1 mm). It is about timing. It does not say how much. Days here run midnight to midnight, so snow under Friday can land in Friday's or Saturday's morning report.</p>${wetGrid(["CLN", "JHRV", "CABTP", "SMASS", "STORM"].map((c) => [D.sites[c].name, siteWet(c)]))}</section>${questions()}`;
+  }
+  /* What it is like out there: the next ski day resort by resort, then the week, then danger and roads. */
+  function days() {
+    const all = ["CABTP", "SCEC2", "CO070", "SMASS", "STORM", "CLN", "JHRV"],
+      d = D.next?.day;
+    return `<section class="band head"><h1>Ski days</h1><p class="sub">What it's like out there: sun, wind, cold and new snow, day by day. Weather, not a chase call.</p></section>${nextDay(all)}
+  <section class="band panel"><h2>Good days and bad days to be out</h2><p class="sub">Each mountain through the week.</p>${week(innerWidth > 760 ? all : ["CABTP", "CLN", "JHRV", ...all.filter((c) => !["CABTP", "CLN", "JHRV"].includes(c))])}${weekNote()}</section>
+  ${d ? `<section class="band two ways"><div><h2>Avalanche danger, backcountry</h2><br>${danger(d, all)}</div><div><h2>Getting there</h2><br>${roads()}</div></section>` : ""}`;
   }
   /* The brief's questions wait at the end of the page, and a count of them stays in the header until each is dealt with. The page can't
      take an answer itself (it is only files), so it hands over the question ready to answer in the forecast chat. */
@@ -737,7 +737,13 @@
     draws.push(versus);
     setTimeout(versus);
     const E = D.experts.big || [];
-    return `<section class="band"><h1>The next 15 days</h1><p class="sub">European model. The storm track and total snow are one high-resolution run; the other maps are the average or spread of its 51-member ensembles: the regular one, and the one run by its AI model (AIFS).</p>${flowMap("flow-b", ["track", "total", "shape", "diff", "wet", "jet", "spread"])}</section>
+    const say = D.overview.long;
+    return `<section class="band${say ? " take" : ""}"><h1>The next 15 days</h1>${
+      say
+        ? `${oldWords()}<div class="lead">${markdown(say)}</div><p class="small">Our read, ${written()}.</p></section>
+  <section class="band panel"><h2>The pattern on the map</h2>`
+        : ""
+    }<p class="sub">European model. The storm track and total snow are one high-resolution run; the other maps are the average or spread of its 51-member ensembles: the regular one, and the one run by its AI model (AIFS).</p>${flowMap("flow-b", ["track", "total", "shape", "diff", "wet", "jet", "spread"])}</section>
   <section class="band panel two"><div class="md"><h2>Where the AI and the regular European differ</h2>${D.overview.ai ? `<p class="sub">Written ${wd(D.overview.aiDay)} ${md(D.overview.aiDay)}${D.overview.aiRun ? ` from the ${mt(D.overview.aiRun, { weekday: "short", hour: "numeric" })} run` : ""}.</p>${markdown(D.overview.ai)}` : `<p class="sub">No written comparison in the last two days. The chart is current.</p>`}</div>
   <div><h3>Upper-level heights over the West, compared with normal</h3><p class="small">Below the line is a trough: storms and colder air. Above it is a ridge: dry and milder. "Match" is how alike the two maps are from Hawaii to the Plains; 100 is the same pattern.</p><p class="unit">Height of the 500 mb level, meters above or below normal</p><svg id="versus" height="300" role="img" aria-label="Height over the West in both ensembles, day by day"></svg><p class="small" id="versusRun"></p></div></section>
   <section class="band"><h2>Snow days, model by model</h2><p class="unit">Percent of each model's runs with snow or rain that day</p><p class="sub">Share of each ensemble's members with 0.04" or more of water that day. When all five are dark, the day is likely to have snow. Past day 7, look for a run of shaded days, not a single one. Days run midnight to midnight here, not 5 am to 5 am as in the morning reports.</p>
@@ -895,6 +901,7 @@
       resort(r, sites.includes(store.get(r)) ? store.get(r) : c?.site || sites[0]);
     });
     return `<section class="band"><div class="row" style="gap:16px;align-items:flex-start;flex-wrap:nowrap">${sign(c)}<div><h1>${esc(R.name)}</h1><p class="sub" style="margin-bottom:0"><strong>${esc(a)}.</strong> ${esc(b)}</p></div></div>
+    ${D.overview[r] ? `${oldWords()}<div class="lead take">${markdown(D.overview[r])}</div><p class="small">Our read, ${written()}.</p>` : ""}
     ${
       more.length
         ? `<div class="calls">${more
@@ -1281,14 +1288,15 @@
   }
 
   /* ---- start ---- */
-  const PAGES = { today, outlook, colorado: () => state("colorado"), utah: () => state("utah"), wyoming: () => state("wyoming") };
+  const PAGES = { today, days, outlook, colorado: () => state("colorado"), utah: () => state("utah"), wyoming: () => state("wyoming") };
   function route() {
     const p = location.hash.slice(1) in PAGES ? location.hash.slice(1) : "today";
     draws = [];
     hide();
     $("#main").innerHTML = PAGES[p]();
     askCount();
-    document.title = p === "today" ? "Storm Chaser" : `${p === "outlook" ? "Long range" : D.regions[p].name} | Storm Chaser`;
+    document.title =
+      p === "today" ? "Storm Chaser" : `${p === "outlook" ? "Long range" : p === "days" ? "Ski days" : D.regions[p].name} | Storm Chaser`;
     document.querySelectorAll("#nav a").forEach((a) => {
       if (a.hash === "#" + p) {
         a.setAttribute("aria-current", "page");

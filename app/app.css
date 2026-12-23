@@ -938,7 +938,7 @@ h1.long {
 }
 .nx {
   display: grid;
-  grid-template-columns: 150px 190px 150px 1fr;
+  grid-template-columns: 130px 170px 130px 1fr 200px;
   gap: 4px 20px;
   align-items: center;
   padding: 10px 0;
@@ -1139,7 +1139,7 @@ h1.long {
   outline: 3px solid var(--hot);
   outline-offset: 2px;
 }
-@media (max-width: 760px) {
+@media (max-width: 1000px) {
   .nx {
     grid-template-columns: 1fr 1fr;
     align-items: start;
@@ -1169,12 +1169,27 @@ h1.long {
   .nx p:nth-of-type(2)::before {
     content: "While lifts run";
   }
+  .nx .sun:not(:empty) {
+    grid-column: 1 / -1;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+  .nx .sun:empty {
+    display: none;
+  }
+  .nx .sun:not(:empty)::before {
+    content: "Sun by the hour, 9 am to 3 pm";
+  }
+  .nx .sun::before,
   .nx p::before {
     display: block;
     font-size: 12px;
     font-weight: 600;
     color: var(--dim);
   }
+}
+@media (max-width: 760px) {
   .week {
     grid-auto-flow: column;
     grid-template-columns: 54px;
@@ -1210,4 +1225,15 @@ h1.long {
 .suns-key .suns {
   vertical-align: -2px;
   margin-left: 6px;
+}
+.how {
+  margin-top: 4px;
+}
+.lead.take,
+.take .lead {
+  max-width: 72ch;
+  margin-top: 14px;
+}
+.band.head {
+  padding-bottom: 0;
 }
