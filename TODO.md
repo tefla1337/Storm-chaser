@@ -114,9 +114,6 @@ item when it's done (CLAUDE.md, "One home per fact").
       Read Steamboat summit as the fourth big-day case (`IMPROVE.md`, "three biggest days").
 - [ ] **Thu Dec 24:** fill in what fell at Collins for the Dec 22 and Dec 23 report mornings in `research/backtest.md`, "Four flow
       claims", "This season so far" (`climo` branch, rows dated Dec 21 and 22). An illustration: no result changes.
-- [ ] **Wed Dec 23, or the first brief after it with a Jackson or other split:** check that the brief ran `fam_total.py` on the total it logged,
-      showed both families and started at the printed middle (method m7, PR 150). Look at the wording and rows only, no grades.
-- [ ] **First brief with a 6"+ total first due 4 to 9 mornings out:** check that its range started at `band_score.py --range` and stands with its likely band and odds (method m9, PR 154). Wording and rows only, no grades.
 - [ ] **Sat Dec 26 2026, before the two-update week starts** (`DECISIONS.md`, Dec 23): the new `SCAN.md` steps, `pipeline/save_update.py` and the app's "What changed" and "Earlier" are merged and were tried on a real day. Ask Aybars: 5:07 or 5:45 for the 5 am check?
       (Winter Park and A-Basin are out by 5:10 on 3 and 1 of 8 mornings; default 5:07); and to take "a quiet day is short" out of the "Storm Chaser daily brief" prompt.
 - [ ] **Mon Dec 28:** verify `live/jackson-2026-12-25` (Fri–Sun mornings; fallback Tue Dec 29).

@@ -277,7 +277,7 @@
           el.querySelector(".says").textContent = L.says;
           sl.setAttribute("aria-valuetext", wh.textContent);
         } catch (e) {
-          wh.textContent = "This map didn't load";
+          wh.textContent = SET ? "Not saved on this phone" : "This map didn't load";
           console.error(e);
         }
         busy = false;
@@ -452,6 +452,38 @@
           .map(([r, c, [a, b]]) => `<a href="#${r}">${sign(c)}<span><b>${esc(D.regions[r].name)}: ${esc(a)}</b><small>${esc(b)}</small></span></a>`)
           .join("")}</div>`
       : `<p class="sub"><strong>We have no call for this day.</strong> These are the models and the NWS forecast, not a recommendation.</p>`;
+    /* A dry stretch is one quiet word, not a row of zeros; a trace has no smaller print. */
+    const NONE = '0"',
+      snow = (x, none) => (x === NONE ? `<b class="dry">${none}</b>` : `<b${x === "Trace" ? ` class="dry"` : ""}>${x || "–"}</b>`),
+      small = (...x) =>
+        x
+          .filter(Boolean)
+          .map((y) => `<small>${y}</small>`)
+          .join(""),
+      /* Two windows as one amount, and how it splits at the hour between them. Zero only when every model has both windows and none has snow in them. */
+      stretch = (c, i, j, by) => {
+        const v = Object.values(S[c] || {}),
+          none = (k) => v.every((x) => x[k] != null && x[k] < 0.05),
+          most = (k, other) => v.every((x) => x[k] >= 4 * x[other]),
+          all = sum(c, i, j),
+          [early, late] = [part(c, i), part(c, j)];
+        if (!v.length || v.some((x) => x[i] == null || x[j] == null))
+          return {
+            is: all === NONE ? null : all,
+            note: early && early !== NONE ? `${early} by ${by}` : late && late !== NONE ? `${late} after ${by}` : "",
+          };
+        const split = none(j)
+          ? `all by ${by}`
+          : none(i)
+            ? `all after ${by}`
+            : most(i, j)
+              ? `mostly by ${by}`
+              : most(j, i)
+                ? `mostly after ${by}`
+                : `${early} by ${by}`;
+        return { is: all, note: [NONE, "Trace"].includes(all) ? "" : split };
+      };
+    let wet = false;
     const rows = list
       .map((c) => {
         const s = D.sites[c],
@@ -461,23 +493,22 @@
           m = s.mornings.find((x) => x.d === d),
           got = s.fell.days.find((x) => x.d === d && x.in != null),
           total = got
-            ? `${g(got.in)}" reported (24 h)`
+            ? got.in > 0 && `${g(got.in)}" reported (24 h)`
             : own
-              ? `${g(own.ml)}" on the report, our call`
-              : m?.nbm != null
-                ? `${amount(m.nbm)} on the report (NBM, 24 h)`
-                : "",
+              ? own.ml > 0 && `${g(own.ml)}" on the report, our call`
+              : m?.nbm >= 0.2 && `${amount(m.nbm)} on the report (NBM, 24 h)`,
           /* To first chair, so nothing between the 5 am report and the lifts drops out; then the part the report itself can hold. */
-          since = t ? `${g(t.inches[0])}"` : sum(c, 0, 1),
-          by5 =
-            got?.since != null
-              ? `${g(got.since)}" of it reported by 5 am`
-              : t
-                ? `our split${t.report != null ? `, ${g(t.report)}" of it by 5 am` : ""}`
-                : part(c, 0) && since && since !== '0"'
-                  ? `${part(c, 0)} of it by 5 am`
-                  : "";
-        return `<div class="nx"><h3>${esc(s.name)}</h3><p><b>${since || "–"}</b><small>${by5}</small><small>${total}</small></p><p><b>${t ? `${g(t.inches[1])}"` : sum(c, 2, 3) || "–"}</b><small>${t ? "our split of the day" : part(c, 2) && part(c, 3) ? `${part(c, 2)} by noon` : ""}</small></p><div class="wx">${
+          since = t
+            ? { is: `${g(t.inches[0])}"`, note: `our split${t.report != null ? `, ${g(t.report)}" of it by 5 am` : ""}` }
+            : stretch(c, 0, 1, "5 am"),
+          lifts = t ? { is: `${g(t.inches[1])}"`, note: "our split of the day" } : stretch(c, 2, 3, "noon");
+        /* The resort's own amount so far, in place of the models' when they have less for the whole stretch. */
+        const models = Math.max(0, ...Object.values(S[c] || {}).map((x) => (x[0] || 0) + (x[1] || 0)));
+        if (got?.since > (t ? t.inches[0] : models)) Object.assign(since, { is: `${g(got.since)}"`, note: "reported by 5 am" });
+        else if (got?.since > 0) since.note = `${g(got.since)}" of it reported by 5 am`;
+        const dry = since.is === NONE && lifts.is === NONE && !total;
+        wet ||= !dry;
+        return `<div class="nx"><h3>${esc(s.name)}</h3>${dry ? `<p class="both">${snow(NONE, "Dry")}</p>` : `<p>${snow(since.is, "None")}${small(since.is !== NONE && since.note, total)}</p><p>${snow(lifts.is, "None")}${small(lifts.is !== NONE && lifts.note)}</p>`}<div class="wx">${
           w
             ? `<span class="tag ${w.tag}">${TAG[w.tag]}</span><span>${esc(cap(w.why.join(", ")))}</span><small>${minus(w.lo)} to ${minus(w.hi)}°, feels ${minus(w.feel)}° midday, gusts ${w.gust} mph</small>`
             : `<small>No full NWS forecast for this day.</small>`
@@ -486,8 +517,8 @@
       .join("");
     const R = D.next.runs,
       runs = [R.hrrr && `HRRR ${mt(R.hrrr)}`, R.nbm && `NBM ${mt(R.nbm)}`].filter(Boolean).join(" and ");
-    return `<section class="band" id="next"><h2>${esc(dayName(d))}</h2>${say}
-    <div class="nexts"><div class="nx head"><span></span><span>New since lifts closed</span><span>While lifts run</span><span>What it's like outside</span><span>Sun by the hour, 9 am to 3 pm</span></div>${rows}</div>
+    return `<section class="band" id="next"><h2>${esc(dayName(d))}</h2>${say}${wet ? "" : `<p class="sub">Dry everywhere: no new snow in the forecast.</p>`}
+    <div class="nexts${wet ? "" : " nosnow"}"><div class="nx head"><span></span>${wet ? "<span>New since lifts closed</span><span>While lifts run</span>" : ""}<span>What it's like outside</span><span>Sun by the hour, 9 am to 3 pm</span></div>${rows}</div>
     ${list.some((c) => (D.sites[c].days || []).find((x) => x.d === d)?.light) ? `<p class="small suns-key"><span class="suns"><i class="good"></i></span> sun <span class="suns"><i class="soft"></i></span> some shadow <span class="suns"><i class="flat"></i></span> flat light</p>` : ""}<details class="how"><summary>How to read this</summary><p class="small">${
       runs
         ? `Snow ranges run from the lower to the higher of two short-range models (${runs}). New since lifts closed runs from 4 pm ${wd(plus(d, -1))} to first chair, about 9 am ${wd(d)}; the 24-hour number stops at the morning report, about 5 am. Lifts run 9 am to 4 pm. TR is a trace, under a quarter inch. Only NBM gives the 24-hour number, from another part of that model, so the two can differ a little.`
@@ -590,11 +621,22 @@
         }),
       )
       .join("");
-    return `<section class="band panel hero"><div>${O.headline ? `<h1 class="long">${inline(O.headline)}</h1>` : "<h1>Across the West</h1>"}${oldWords()}<p class="sub">${cap(written())}; the maps and tables are newer. <a href="${esc(b.url)}">Read the full brief</a>.</p><div class="lead">${markdown(O.overall || b.picture)}</div><div class="calls">${R}</div></div>
+    return `<section class="band panel hero"><div><h1 class="long">${inline(O.headline || opening(O.overall || b.picture))}</h1>${oldWords()}<p class="sub">${cap(written())}; the maps and tables are newer. <a href="${esc(b.url)}">Read the full brief</a>.</p><div class="lead">${markdown(O.overall || b.picture)}</div><div class="calls">${R}</div></div>
     <div>${flowMap("flow-s", ["track", "total", "shape"])}</div></section>
   <section class="band"><h2>On the radar</h2>${radar(b)}</section>
   <section class="band panel"><h2>Which days have snow in the models</h2><p class="sub">Average share of members, across five ensembles, with 0.04" or more of water that day (1 mm). It is about timing. It does not say how much. Days here run midnight to midnight, so snow under Friday can land in Friday's or Saturday's morning report.</p>${wetGrid(["CLN", "JHRV", "CABTP", "SMASS", "STORM"].map((c) => [D.sites[c].name, siteWet(c)]))}</section>${questions()}`;
   }
+  /* On a day with no written title, the overview's own first sentence, or its first clause when that is long. */
+  const opening = (text) => {
+    const plain = (text || "")
+        .replace(/\*\*/g, "")
+        .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
+        .trim()
+        .split("\n")[0]
+        .replace(/\b(Mt|St|Ft)\. /g, (_, x) => ({ Mt: "Mount ", St: "Saint ", Ft: "Fort " })[x]),
+      first = sentence(plain)[0];
+    return (first.length > 90 ? first.split(/[:;] /)[0] : first).replace(/[.:;]$/, "") || "Across the West";
+  };
   /* What it is like out there: the next ski day resort by resort, then the week, then danger and roads. */
   function days() {
     const all = ["CABTP", "SCEC2", "CO070", "SMASS", "STORM", "CLN", "JHRV"],
@@ -665,23 +707,26 @@
     say.innerHTML = `Press Create on the GitHub page that opened. The question goes away here once it's filed, within the hour. ${f.dataset.day ? `<button type="button" class="btn" data-skied="${d}">Hide it now</button>` : ""}`;
   });
   /* Say plainly when the written part is behind: before 1 pm Mountain yesterday's is normal, after that today's should be in. Once there are two
-     updates a day (D.updates, set by the scorer's STANDING_START; the same hours as its UPDATE_DUE), the 5:15 pm one should be in by 8 pm. */
+     updates a day (D.twice, set by the scorer's STANDING_START; the same hours as its UPDATE_DUE), the 5:15 pm one should be in by 8 pm. */
   function oldWords() {
     const now = new Date().toISOString(),
       today = mtDay(now),
       hour = mtHour(now),
-      U = D.updates,
-      due = hour >= 20 ? [today, "pm"] : hour >= 13 ? [today, "am"] : [plus(today, -1), "pm"];
-    if (U && due[0] >= U.start) {
-      if (U.last && U.last.join() >= due.join()) return "";
+      U = D.twice,
+      wrote = U?.last?.[0] || D.brief.day;
+    /* A saved copy can't know what has come in since, and nothing on it is still updating. */
+    if (SET) return wrote < today ? `<p class="late"><b>These words are from ${dayName(wrote)}.</b></p>` : "";
+    const want = hour >= 20 ? [today, "pm"] : hour >= 13 ? [today, "am"] : [plus(today, -1), "pm"];
+    if (U && want[0] >= U.start) {
+      if (U.last && U.last.join() >= want.join()) return "";
       const name = (s) => (s === "am" ? "10 am" : "5:15 pm"),
         old = U.last && Math.round(((day(today) - day(U.last[0])) / 864e5) * 24 + hour - (U.last[1] === "am" ? 10 : 17));
-      return `<p class="late"><b>The ${name(due[1])} update hasn't come in.</b> The words, snow numbers and calls below are from ${U.last ? `the ${name(U.last[1])} update on ${dayName(U.last[0])}, about ${old} hours ago` : `the ${wd(D.brief.day)} ${md(D.brief.day)} brief`}${Date.parse(now) - Date.parse(D.made) < 8 * 36e5 ? "; the maps and tables are still updating" : ""}.</p>`;
+      return `<p class="late"><b>The ${name(want[1])} update hasn't come in.</b> Our words, snow numbers and calls below are from ${U.last ? `the ${name(U.last[1])} update on ${dayName(U.last[0])}, about ${old} hours ago` : `the ${wd(D.brief.day)} ${md(D.brief.day)} brief`}.</p>`;
     }
-    const by = hour >= 13 ? today : plus(today, -1),
-      late = Math.round((day(by) - day(D.brief.day)) / 864e5);
+    const due = hour >= 13 ? today : plus(today, -1),
+      late = Math.round((day(due) - day(D.brief.day)) / 864e5);
     return late > 0
-      ? `<p class="late"><b>These words are old.</b> The last brief is from ${wd(D.brief.day)} ${md(D.brief.day)}${late > 1 ? `, ${late} days behind` : `, and ${by === today ? "today" : "yesterday"}'s hasn't come in`}. The maps, tables and ski-day weather are still updating.</p>`
+      ? `<p class="late"><b>These words are old.</b> The last brief is from ${wd(D.brief.day)} ${md(D.brief.day)}${late > 1 ? `, ${late} days behind` : `, and ${due === today ? "today" : "yesterday"}'s hasn't come in`}. The maps, tables and ski-day weather are still updating.</p>`
       : "";
   }
   function askCount() {
@@ -727,6 +772,7 @@
     if (!b.rows) return "<br>" + markdown(b.radar);
     return `<div class="radar">${b.rows
       .map((x) => {
+        if (x.plain) return `<div><span></span><div class="says wide"><p class="rest">${inline(x.plain)}</p></div></div>`;
         const [first, rest] = sentence(x.text);
         return `<div>${x.call ? `<span class="sign ${x.call}">${x.call}</span>` : `<span class="sign none">Ahead</span>`}<div class="what"><h3>${esc(x.where)}</h3><b>${esc(x.when)}</b>${x.tier ? `<small>${esc(x.tier)}</small>` : ""}</div>
     <div class="says"><p>${x.status ? `<strong>${esc(cap(x.status))}.</strong> ` : ""}${inline(cap(first))}</p>${rest ? `<p class="rest">${inline(rest)}</p>` : ""}${x.ask ? `<p class="rest"><a href="#questions" data-questions>Has a question for you, at the end of this page</a></p>` : ""}</div></div>`;
@@ -1006,7 +1052,7 @@
           else if (m.until < b)
             right.innerHTML = `${a === m.until ? `Only the ${wd(a)}` : `Only ${wd(a)} to ${wd(m.until)}`} report${a === m.until ? "" : "s"}<small>This run stops there. Nothing later is counted</small>`;
         } catch (e) {
-          el.querySelector(".when").textContent = "The snow map didn't load";
+          el.querySelector(".when").textContent = SET ? "Not saved on this phone" : "The snow map didn't load";
           console.error(e);
         }
       };
@@ -1313,6 +1359,22 @@
   addEventListener("scroll", hide, { passive: true });
   let wide = innerWidth,
     later = 0;
+  const FLOW = ["height", "jet", "spread", "wet"],
+    REGIONS = ["colorado", "utah", "wyoming"],
+    SAVED = [
+      ...["./", "app.css", "bands.js", "maps.js", "app.js", "assets/overpass.woff2", "assets/outline.json", "assets/normal500.json"],
+      ...["wide", "near", ...REGIONS].flatMap((x) => ["night", "shade"].map((t) => `assets/terrain-${x}-${t}.webp`)),
+      ...[
+        "app",
+        "flow",
+        "runs",
+        "compare",
+        "track",
+        "total",
+        ...FLOW.flatMap((x) => ["flow-" + x, "flow-ai-" + x]),
+        ...REGIONS.map((x) => "snow-" + x),
+      ].map((x) => `data/${x}.json`),
+    ];
   const redraw = () => {
     draws.forEach((f) => f());
     $("#resort")?.draw?.();
@@ -1326,6 +1388,58 @@
   matchMedia("(prefers-color-scheme: dark)").addEventListener("change", redraw);
   const themed = new MutationObserver(redraw);
   themed.observe(document.documentElement, { attributeFilter: ["data-theme"] });
+  /* Saves a build whole for sw.js to open with no signal: about 4 MB, once a build. "done" goes in last, and only if the site was still on that build at the
+     end, so a set is never half one build and half the next. One tab saves at a time. made: the build the site is on.
+     True once that set can be opened. */
+  async function save(made) {
+    if (!navigator.serviceWorker || navigator.connection?.saveData) return false;
+    await navigator.serviceWorker.register("sw.js");
+    const name = "storm-chaser " + made,
+      finished = async () => Boolean(await caches.match("done", { cacheName: name })),
+      get = async (u, how) => {
+        const r = await fetch(u, { cache: how });
+        if (!ours(u, r)) throw Error(u);
+        return r;
+      };
+    const run = async () => {
+      const c = await caches.open(name);
+      if (!(await finished()))
+        try {
+          for (const u of SAVED) await c.put(u, await get(u, u.startsWith("assets/") ? "force-cache" : "no-cache"));
+          for (const r of [await c.match("data/app.json"), await get("data/app.json", "no-store")])
+            if ((await r.json()).made !== made) throw Error("a newer build came out");
+          await c.put("done", new Response(made));
+        } catch (e) {
+          if (!(await finished())) await caches.delete(name);
+          throw e;
+        }
+      await openingMaps(c).catch(() => {}); // a set without them still opens
+      for (const n of await caches.keys()) if (n.startsWith("storm-chaser ") && ![name, FRAMES, SET].includes(n)) await caches.delete(n);
+    };
+    await (navigator.locks ? navigator.locks.request("storm-chaser save", run) : run());
+    if (made === D.made) file.set = name;
+    return true;
+  }
+  /* The storm track's next two days go into the set itself, so the map the page opens on isn't blank. */
+  async function openingMaps(c) {
+    const g = await (await c.match("data/track.json")).json(),
+      from = Date.now() - 6 * 36e5;
+    for (const x of g.frames) {
+      const u = "data/" + x.img,
+        t = Date.parse(g.run) + x.h * 36e5;
+      if (t < from || t > from + 54 * 36e5 || (await c.match(u))) continue;
+      const r = (await caches.match(u)) || (await fetch(u, { signal: AbortSignal.timeout(20000) }));
+      if (ours(u, r)) await c.put(u, r);
+    }
+  }
+  /* A page opened from the saved copy: when the signal turns out to be only slow, fetch the newer build whole, then offer it. */
+  async function catchUp() {
+    const now = await (await fetch("data/app.json", { cache: "no-cache" })).json();
+    if (!(now.made > D.made)) return;
+    if (!(await save(now.made))) return;
+    $("#stale").innerHTML =
+      `A newer forecast has come in, from ${mt(now.made, { weekday: "long", hour: "numeric", minute: "2-digit" })}. <a href="./?saved=new${location.hash}">Open it</a>`;
+  }
   (async () => {
     try {
       const [d, f, runs] = await Promise.all([getJSON("data/app.json"), ...["flow", "runs"].map((x) => getJSON(`data/${x}.json`).catch(() => null))]);
@@ -1335,9 +1449,11 @@
       D.snow = d.snow || {};
       const old = (Date.now() - Date.parse(D.made)) / 36e5;
       $("#asof").textContent = `Updated ${mt(D.made, { weekday: "short", hour: "numeric", minute: "2-digit" })}`;
-      if (old > 8) {
+      if (old > 8 || SET) {
+        const from = mt(D.made, { weekday: "long", hour: "numeric", minute: "2-digit" });
         $("#stale").hidden = false;
-        $("#stale").textContent = `This page was last updated ${ago(D.made)}. Check the brief before you drive.`;
+        $("#stale").innerHTML =
+          `${SET ? `${location.search === "?saved=new" ? "The signal is slow" : "Little or no signal"}, so this is the saved forecast from ${from}.` : `This page was last updated ${ago(D.made)}.`}${old > 8 ? " Check the brief before you drive." : ""}${SET ? ` <a href="./">Try again</a>` : ""}`;
       }
       const run = (n, t) => (t ? `${n} ${mt(t, { weekday: "short", hour: "numeric" })}` : null),
         R = D.runs;
@@ -1345,17 +1461,22 @@
         `<p>Runs shown (start time, Mountain): ${[run("European ensemble", R.ens?.European), run("flow maps", f?.run), run("storm track", D.track), run("NBM", R.nbm?.run), run("Utah Snow Ensemble", R.utah?.JHRV || R.utah?.CLN), run("short-range ensemble", R.rrfs?.JHRV || R.rrfs?.CLN)].filter(Boolean).join(", ")}.${D.problems.length ? ` Missing right now: ${D.problems.map((p) => esc(p.what)).join(", ")}.` : ""}</p>
       <p>Storm track, total snow and flow maps: ECMWF open data (CC BY 4.0), changed by us: averaged, smoothed or turned into snow, cropped and drawn. Utah snow ratio: <a href="https://doi.org/10.1175/WAF-D-24-0233.1">Veals and others, 2025</a>. The AI ensemble is ECMWF's AIFS. Normals: NOAA PSL. Snow map: NOAA National Blend of Models. Ensembles: Open-Meteo (CC BY 4.0). Utah Snow Ensemble and the hourly chart: University of Utah. Ski-day weather and alerts: National Weather Service. Avalanche danger: avalanche.org. Terrain: AWS Terrain Tiles. Lines: Natural Earth. Resort boundaries: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, via OpenSkiMap.</p><p>A personal forecast, not an avalanche or road-safety product.</p>`;
       addEventListener("hashchange", route);
-      document.addEventListener("visibilitychange", async () => {
-        if (document.hidden || Date.now() - Date.parse(D.made) < 36e5) return;
+      const newer = async () => {
+        if (document.hidden || (!SET && Date.now() - Date.parse(D.made) < 36e5)) return;
         const now = await fetch("data/app.json", { cache: "no-cache" })
           .then((r) => r.json())
-          .catch(() => D);
-        if (now.made !== D.made) location.reload();
-      });
+          .catch(() => null);
+        if (now && (SET || now.made !== D.made)) location.reload();
+      };
+      document.addEventListener("visibilitychange", newer);
+      if (SET) addEventListener("online", newer);
       document.fonts?.ready.then(redraw);
       route();
+      if (location.search) history.replaceState(null, "", "./" + location.hash); // so opening it again asks the network
+      setTimeout(() => (SET ? catchUp() : save(D.made)).catch(() => {}), 3000); // the page works without it
     } catch (e) {
       console.error(e);
+      if (!SET && !location.search && navigator.serviceWorker?.controller) return location.replace("?saved" + location.hash);
       $("#main").innerHTML =
         `<p class="loading">The forecast didn't load. <a href="https://github.com/tefla1337/Storm-chaser/tree/main/live/briefs">Read the brief on GitHub</a>.</p>`;
     }

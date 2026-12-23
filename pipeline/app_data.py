@@ -179,7 +179,8 @@ def overview(main, today, day):
 
 def radar(text):
     """The brief's "On the radar" bullets, `**when · where (Tier n): status** the rest`, taken apart so the page can set them as rows.
-    None if any bullet is written another way: the page then shows the section as it stands."""
+    A bullet written another way becomes {"plain": its text}. None if no bullet can be read, or if there is text outside them: the page then shows
+    the section as it stands."""
     out = []
     first, *bullets = re.split(r"^- ", text, flags=re.M)
     if first.strip():
@@ -187,16 +188,18 @@ def radar(text):
     for b in bullets:
         if re.search(r"\n\s*\n\s*\S", b):           # a paragraph after the list
             return None
-        m = re.match(r"\*\*(.+?) · (.+?)\*\*(.*)", re.sub(r"\s+", " ", b).strip())
+        b = re.sub(r"\s+", " ", b).strip()
+        m = re.match(r"\*\*([^*]+?) · ([^*]+?)\*\*(.*)", b)
         if not m:
-            return None
+            out.append({"plain": b})
+            continue
         where, _, status = m[2].partition(":")
         t = re.fullmatch(r"(.+?)(?:, (Tier \d.*)| \((Tier \d[^)]*)\))", where)
         call = re.match(r"(?:still )?(GO|WATCH|SKIP)\b[ ,.]*(.*)", status.strip())
         rest, _, ask = re.sub(r"\*\*((?:Question|Still open)[^*]*?):?\*\*:?", "\0", m[3], count=1).partition("\0")
         out.append({"when": m[1], "where": t[1] if t else where, "tier": (t[2] or t[3]) if t else "", "call": call[1] if call else "",
                     "status": (call[2] if call else status.strip()).rstrip("."), "text": rest.strip(" ,"), "ask": ask.strip()})
-    return out or None
+    return out if any("when" in r for r in out) else None
 
 
 def our_calls(main, today):
@@ -498,8 +501,8 @@ def build(main, git, now, maps, online=True):
         problems.append({"what": f"the section \u201c{h[:60]}\u201d of the write-up", "why": "heading not understood"})
     # The first graded day of the two updates and the newest one written, for the page's own "no update" note (app.js oldWords); None while off
     marker = main / "live" / "overview.md"
-    data["updates"] = sf.STANDING_START and {"start": sf.STANDING_START.isoformat(),
-                                             "last": sf.update_written(marker.read_text(encoding="utf-8")) if marker.exists() else None}
+    data["twice"] = sf.STANDING_START and {"start": sf.STANDING_START.isoformat(),
+                                           "last": sf.update_written(marker.read_text(encoding="utf-8")) if marker.exists() else None}
     part("calls", lambda: our_calls(main, today), (None, {}, []))
     part("decisions", lambda: decisions(main, today), {})
     part("experts", lambda: experts(main, now), {})

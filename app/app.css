@@ -1,3 +1,9 @@
+@font-face {
+  font-family: "Overpass";
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("assets/overpass.woff2") format("woff2");
+}
 /* Colours come from the snow scale itself (maps.js SNOW): indigo leads, ice blue supports, magenta marks the most likely. */
 :root {
   color-scheme: light dark;
@@ -833,6 +839,9 @@ h1.long {
   padding: 0;
   border: 0;
 }
+.radar .wide {
+  grid-column: 2 / -1;
+}
 .radar p {
   margin: 0;
 }
@@ -957,6 +966,20 @@ h1.long {
 .nx p b {
   font-size: 22px;
   font-weight: 800;
+}
+.nx p b.dry {
+  font-size: 17px;
+  font-weight: 400;
+  color: var(--dim);
+}
+.nx .both {
+  grid-column: span 2;
+}
+.nosnow .nx {
+  grid-template-columns: 130px 1fr 200px;
+}
+.nosnow .both {
+  display: none;
 }
 .nx small {
   display: block;
@@ -1163,7 +1186,10 @@ h1.long {
   .nx .wx span:not(.tag) {
     font-size: 15px;
   }
-  .nx p:nth-of-type(1)::before {
+  .nosnow .nx {
+    grid-template-columns: 1fr 1fr;
+  }
+  .nx p:not(.both):nth-of-type(1)::before {
     content: "New since lifts closed";
   }
   .nx p:nth-of-type(2)::before {
