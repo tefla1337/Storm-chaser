@@ -38,10 +38,10 @@ const WATER = [
   [0.3, "#1f8236", "#355985", "#d03f2e"],
   [0.4, "#10682d", "#3a3189", "#b52a25"],
   [0.5, "#0b5226", "#3f098d", "#98191f"],
-  [0.75, "#c9d13a", "#5a0f8f", "#7c0f1b"],
-  [1, "#f0d33c", "#781693", "#640a19"],
-  [1.5, "#f0a834", "#b3259b", "#4e0717"],
-  [2, "#e0662b", "#e833a3", "#3a0513"],
+  [0.75, "#a9c832", "#5a0f8f", "#7c0f1b"],
+  [1, "#dfe04a", "#781693", "#640a19"],
+  [1.5, "#f7f08a", "#b3259b", "#4e0717"],
+  [2, "#fffcd6", "#e833a3", "#3a0513"],
 ];
 /* The storm track and the snow maps: light lines and names on a charcoal ground. */
 const LOOK = {
@@ -69,7 +69,13 @@ const LAYERS = {
     title: "Rain, snow and ice",
     from: "European model (ECMWF), high-resolution run",
     what: "Inches of water, 6 hours up to this time",
-    says: "One run of the European model, the high-resolution one. Color is the water that falls in the 6 hours ending at the time shown: blue to purple as snow, green as rain (yellow when heavy), orange to red as sleet or freezing rain. Each place gets the kind most of it falls as. Solid lines are sea-level pressure, lightly smoothed; L and H mark the centers, which can read a few millibars milder than the raw model. Dashed lines are thickness, a stand-in for how cold the air is: blue is 540 and colder, red is warmer. Past about day 5, read it as one possible track, not the forecast.",
+    says: "One run of the European model, the high-resolution one. Color is the water that falls in the 6 hours ending at the time shown: blue to purple as snow, green as rain (pale yellow when heavy), orange to dark red as sleet or freezing rain. Each place gets the kind most of it falls as. Solid lines are sea-level pressure, lightly smoothed; L and H mark the centers, which can read a few millibars milder than the raw model. Dashed lines are thickness, a stand-in for how cold the air is: blue is 540 and colder, red is warmer. Past about day 5, read it as one possible track, not the forecast.",
+  },
+  total: {
+    name: "Total snow",
+    title: "Total snow",
+    from: "European model (ECMWF), high-resolution run",
+    says: "All the snow one run of the European model makes up to the time shown. Every run is counted from the same moment, the start of the newest one, so you can compare them. It is that run's answer, not our forecast. The model gives water; a snow ratio turns it into inches. The Utah ratio is the University of Utah's 2025 formula, built from measured snow at western mountains, Alta among them: it uses the temperature and wind above the ground. Kuchera uses only the warmest air in the column; in Utah's tests at those mountains it ran high and missed by more. Neither takes anything off for settling, wind or melting. The table reads each resort at its snow stake's height, so it can differ a little from the color there. Past about day 5, read it as one possible outcome.",
   },
   shape: {
     name: "Troughs and ridges",
@@ -177,6 +183,11 @@ const MODELS = {
   ai: { name: "European AI ensemble (AIFS)", from: "European AI ensemble (AIFS), 51 forecasts", file: "flow-ai-" },
 };
 
+/* The two ways the total snow map turns water into snow. from: which color of its pictures holds the total. */
+const RATIOS = {
+  utah: { name: "Utah ratio", from: 0 },
+  kuchera: { name: "Kuchera ratio", from: 1 },
+};
 const cache = {};
 const getJSON = (u) =>
   (cache[u] ||= fetch(u, { cache: "no-cache" })
@@ -537,7 +548,7 @@ function pixel(pic, x, y) {
   const q = 4 * (Math.max(0, Math.min(pic.height - 1, Math.round(y))) * pic.width + Math.max(0, Math.min(pic.width - 1, Math.round(x))));
   return pic.bytes.subarray(q, q + 3);
 }
-/* The storm track's rain and snow for one hour: the picture app_maps.py made, as it is (no colour management). */
+/* One hour of the storm track or the total snow: the picture app_maps.py made, as it is (no colour management). */
 const rainPicture = (g, k) =>
   (cache["r" + g.frames[k].img] ||= fetch("data/" + g.frames[k].img)
     .then((r) => (r.ok ? r.blob() : Promise.reject(Error(g.frames[k].img))))
@@ -546,32 +557,35 @@ const rainPicture = (g, k) =>
       delete cache["r" + g.frames[k].img];
       throw e;
     }));
+/* One total out of a total snow picture, square root of inches, less what had fallen by picture b. from: 0 Utah, 1 Kuchera, 2 water. */
+const MOST = [150, 150, 15];
+function sinceThen(pic, b, from) {
+  const id = [from, b?.width].join();
+  if (pic.since?.id !== id) {
+    pixel(pic, 0, 0);
+    if (b) pixel(b, 0, 0);
+    const v = new Float32Array(pic.width * pic.height);
+    for (let i = 0, o = from; i < v.length; i++, o += 4)
+      v[i] = Math.sqrt((Math.max(0, pic.bytes[o] ** 2 - (b ? b.bytes[o] ** 2 : 0)) * MOST[from]) / 65025);
+    pic.since = { id, v, nx: pic.width, ny: pic.height };
+  }
+  return pic.since;
+}
 /* ECMWF's single run: rain, snow and ice, pressure and thickness. k: the hour's number in the list, or t: the time to show.
-   between: 0 to 1, how far on the way to the next hour, for play. */
-async function drawTrack(cv, view, k, t, dir = "data/", between = 0) {
-  const [g, lines] = await Promise.all([getJSON(dir + "track.json"), getJSON("assets/outline.json")]);
+   between: 0 to 1, how far on the way to the next hour, for play. ratio: draw that run's total snow instead, by this RATIOS name,
+   counted from the time `since` (the newest run's start), so that an older run isn't ahead only because it began earlier. */
+async function drawTrack(cv, view, k, t, dir = "data/", between = 0, ratio = null, since = null) {
+  const [g, lines] = await Promise.all([getJSON(dir + (ratio ? "total.json" : "track.json")), getJSON("assets/outline.json")]);
   k = pickFrame(g, k, t);
   const next = between && k + 1 < g.frames.length ? k + 1 : k,
     on = next === k ? 0 : between,
     F = g.frames[k],
     N = g.frames[next],
-    [rain, rain2] = await Promise.all([rainPicture(g, k), rainPicture(g, next)]);
+    start = ratio ? g.frames.findIndex((f) => Date.parse(g.run) + f.h * 36e5 === Date.parse(since)) : -1,
+    [rain, rain2, before] = await Promise.all([rainPicture(g, k), rainPicture(g, next), start < 0 ? null : rainPicture(g, start)]);
   const V = VIEWS[view],
     L = LOOK,
-    P = lambert(V.lon, V.lat),
-    { nx, ny } = g.lines,
-    fold2 = g.lines.step / 2;
-  const line = (s, scale) => {
-    const v = decode({ nx, ny, delta: true, frames: [{ b: s }] }, 0);
-    return finer(scale === 1 ? v : v.map((x) => x * scale), nx, ny);
-  };
-  for (const f of new Set([F, N])) {
-    f.msl ||= line(f.p, 0.1);
-    f.thick ||= line(f.t, 1);
-  }
-  const mix = (a, b) => (on ? { ...a, v: a.v.map((x, i) => x + (b.v[i] - x) * on) } : a),
-    msl = mix(F.msl, N.msl),
-    thick = mix(F.thick, N.thick);
+    P = lambert(V.lon, V.lat);
   const w = cv.clientWidth,
     h = Math.round(Math.min(w * (w < 560 ? 1 : 0.68), 720)),
     ctx = sizeCanvas(cv, h),
@@ -600,9 +614,15 @@ async function drawTrack(cv, view, k, t, dir = "data/", between = 0) {
   ctx.fillStyle = L.ground;
   ctx.fillRect(0, 0, w, h);
   ctx.drawImage(ground, 0, 0, w, h);
+  const totals = (from) => ({ a: sinceThen(rain, before, from), b: sinceThen(rain2, before, from) });
   ctx.globalAlpha = RAIN;
   ctx.drawImage(
-    bands({ W, H, pos, a: rain, b: rain2, f: on, scale: 255 / 100, steps: WATER.map(([v, ...c]) => [Math.sqrt(v), ...c]), shade, light: 0.6 }),
+    bands({
+      ...{ W, H, pos, f: on, shade, light: 0.6 },
+      ...(ratio
+        ? { ...totals(RATIOS[ratio].from), steps: L.snow.map(([v, c]) => [Math.sqrt(v), c]) }
+        : { a: rain, b: rain2, scale: 255 / 100, steps: WATER.map(([v, ...c]) => [Math.sqrt(v), ...c]) }),
+    }),
     0,
     0,
     w,
@@ -611,6 +631,48 @@ async function drawTrack(cv, view, k, t, dir = "data/", between = 0) {
   ctx.globalAlpha = 1;
   polylines(ctx, lines.westStates, to, ...L.border);
   polylines(ctx, lines.west, to, ...L.coast);
+  const shown = {
+    time: new Date(Date.parse(g.run) + (on < 0.5 ? F : N).h * 36e5),
+    hour: (on < 0.5 ? F : N).h,
+    hours: g.frames.map((f) => f.h),
+    run: g.run,
+    k: on < 0.5 ? k : next,
+    count: g.frames.length,
+  };
+  if (ratio) {
+    places(ctx, to, w, true, L);
+    return {
+      ...shown,
+      sites: Object.fromEntries(Object.entries(g.sites).map(([c, v]) => [c, v[shown.k].map((x, i) => Math.max(0, x - (v[start]?.[i] ?? 0)))])),
+      since: start < 0 ? g.run : since,
+      read: (x, y) => {
+        const [lo, la] = lonlat(x, y),
+          [i, j] = [(lo - g.w) / g.step, (g.n - la) / g.step];
+        if (i < -0.5 || j < -0.5 || i > g.nx - 0.5 || j > g.ny - 0.5) return null;
+        const now = pixel(on < 0.5 ? rain : rain2, i, j),
+          then = before ? pixel(before, i, j) : [0, 0, 0],
+          inches = MOST.map((most, c) => (Math.max(0, now[c] ** 2 - then[c] ** 2) * most) / 65025),
+          water = inches[2],
+          say = (v) => (v < 0.15 ? "0" : v < 1 ? v.toFixed(1) : Math.round(v)) + '"',
+          own = RATIOS[ratio],
+          other = Object.values(RATIOS).find((r) => r !== own);
+        return `<b>${say(inches[own.from])} of snow</b>${own.name}. ${other.name}: ${say(inches[other.from])}. Water: ${water.toFixed(water < 1 ? 2 : 1)}"${water >= 0.05 ? `, so about ${Math.round(inches[own.from] / water)} to 1` : ""}`;
+      },
+    };
+  }
+  const { nx, ny } = g.lines,
+    fold2 = g.lines.step / 2;
+  const line = (s, scale) => {
+    const v = decode({ nx, ny, delta: true, frames: [{ b: s }] }, 0);
+    return finer(scale === 1 ? v : v.map((x) => x * scale), nx, ny);
+  };
+  for (const f of new Set([F, N])) {
+    f.msl ||= line(f.p, 0.1);
+    f.thick ||= line(f.t, 1);
+  }
+  const mix = (a, b) => (on ? { ...a, v: a.v.map((x, i) => x + (b.v[i] - x) * on) } : a),
+    msl = mix(F.msl, N.msl),
+    thick = mix(F.thick, N.thick);
   const px = (x, y) => to(g.w + x * fold2, g.n - y * fold2),
     seen = [];
   const draw = (z, lo, hi, step, look) => {
@@ -674,12 +736,7 @@ async function drawTrack(cv, view, k, t, dir = "data/", between = 0) {
   tag(thick, 4800, 5940, 60, { near: [-112.5, -104.5], west: [-116, -103], wide: [-138, -120, -104] }[view], cold);
   places(ctx, to, w, true, L);
   return {
-    time: new Date(Date.parse(g.run) + (on < 0.5 ? F : N).h * 36e5),
-    hour: (on < 0.5 ? F : N).h,
-    hours: g.frames.map((f) => f.h),
-    run: g.run,
-    k: on < 0.5 ? k : next,
-    count: g.frames.length,
+    ...shown,
     read: (x, y) => {
       const [lo, la] = lonlat(x, y),
         [a, b] = [(lo - g.w) / fold2, (g.n - la) / fold2],
@@ -695,13 +752,14 @@ async function drawTrack(cv, view, k, t, dir = "data/", between = 0) {
 }
 
 /* The flow map: canvas, layer name, frame number (or the time to show) -> draws it. Returns read(x, y), the pointer's text. */
-async function drawFlow(cv, layer, k, at0, model = "phys", dir = "data/") {
+/* dir: the folder of the run shown; regular: the folder with the regular ensemble of that run, for the AI against physics map. */
+async function drawFlow(cv, layer, k, at0, model = "phys", dir = "data/", regular = dir) {
   const L = LAYERS[layer],
     base = dir + MODELS[model].file,
     [g, extra, other, normal, lines] = await Promise.all([
       getJSON(layer === "diff" ? dir + "flow-ai-height.json" : base + "height.json"),
       L.file ? getJSON(`${base}${L.file}.json`) : null,
-      layer === "diff" ? getJSON(dir + "flow-height.json") : null,
+      layer === "diff" ? getJSON(regular + "flow-height.json") : null,
       getJSON("assets/normal500.json"),
       getJSON("assets/outline.json"),
     ]);
@@ -959,8 +1017,10 @@ async function drawSnow(cv, region, first, last, ours, sites, close, dir = "data
     /* At a resort the pointer reads that resort's own number, the one in the table; elsewhere the cells around it. */
     read: (x, y) => {
       const s = sites.find((q) => Math.hypot(to(q.lon, q.lat)[0] - x, to(q.lon, q.lat)[1] - y) < 14);
+      if (!use.length) return null;
       return s ? { v: own(s), name: s.name } : { v: val(v.w + x / k, mer(v.n) - y / k) };
     },
     until: g.frames.at(-1).morning,
+    run: g.run,
   };
 }

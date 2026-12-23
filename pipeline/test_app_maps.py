@@ -93,6 +93,9 @@ def test_storm_track_picture_holds_amount_and_kind():
     assert list(ice) == [False] * 18 + [True] * 6
     half = am.water_picture(tp, sf, [kind, np.where(kind == 3, 1, kind), np.where(kind == 3, 1, kind)])
     assert (half[12, 20:, 2] < 128).all()                                 # icy one time in three: not shown as ice
+    kind[:], kind[12, 9], kind[4:20, 15] = 1, 3, 3                        # one icy cell, and a band one cell wide: both kept
+    thin = am.water_picture(tp, sf, [kind, kind])[..., 2] > 127
+    assert thin.sum() == 17 and thin[12, 9] and thin[4:20, 15].all()
 
 
 def test_every_storm_track_hour_has_the_hour_six_before():
@@ -114,16 +117,16 @@ def test_pressure_centers_are_found_once_and_not_at_the_edge():
 
 def test_a_failed_part_leaves_its_last_files_and_fails_the_job():
     out = pathlib.Path(tempfile.mkdtemp())
-    (out / "flow.json").write_text('{"run": "last good"}')
-    real = am.flow, am.flow_ai, am.track, am.snow
+    (out / "flow.json").write_text('{"run": "2026-12-22T00:00Z"}')
+    real = am.flow, am.flow_ai, am.track, am.total, am.snow
     try:
         done = []
-        am.flow, am.flow_ai, am.track, am.snow = (lambda *a: 1 / 0,) + tuple(lambda *a, n=n: done.append(n) for n in range(3))
+        am.flow, am.flow_ai, am.track, am.total, am.snow = (lambda *a: 1 / 0,) + tuple(lambda *a, n=n: done.append(n) for n in range(4))
         with contextlib.redirect_stderr(io.StringIO()) as err:
             assert am.main(["--out", str(out)]) == 1
     finally:
-        am.flow, am.flow_ai, am.track, am.snow = real
-    assert done == [0, 1, 2] and "flow map not updated" in err.getvalue() and am.old_run(out / "flow.json") == "last good"
+        am.flow, am.flow_ai, am.track, am.total, am.snow = real
+    assert done == [0, 1, 2, 3] and "flow map not updated" in err.getvalue() and am.old_run(out / "flow.json") == "2026-12-22T00:00Z"
 
 
 def test_a_replaced_run_is_kept_a_missing_one_read_again_and_an_old_one_dropped():
@@ -141,7 +144,7 @@ def test_a_replaced_run_is_kept_a_missing_one_read_again_and_an_old_one_dropped(
 
     def step(was):
         with contextlib.redirect_stdout(io.StringIO()):
-            bad = am.earlier(out, run(0), "track", {"track": track}, was)
+            bad = am.earlier(out, run(0), "track", track, was)
             am.list_runs(out)
         return bad, json.loads((out / "runs.json").read_text())["track"]
     (out / "track").mkdir()
@@ -157,6 +160,63 @@ def test_a_replaced_run_is_kept_a_missing_one_read_again_and_an_old_one_dropped(
     assert sorted(p.name[:10] for p in (out / "track").glob("*")) == ["2026122200", "2026122212"]
     (am.folder(out, run(12)) / "track.json").unlink()
     assert step({"track.json": (out / "track.json").read_bytes()})[1] == got and read[1] == run(12)       # nothing new: read again
+
+
+def test_an_ai_run_is_offered_only_with_the_regular_one_beside_it():
+    out = pathlib.Path(tempfile.mkdtemp())
+    run = lambda h: am.iso(dt.datetime(2026, 12, 22, 12, tzinfo=am.UTC) - dt.timedelta(hours=h))
+
+    def put(h, *names):
+        d = am.folder(out, am.when(run(h))) if h else out
+        d.mkdir(parents=True, exist_ok=True)
+        for n in names:
+            (d / n).write_text(json.dumps({"run": run(h)}))
+    put(0, "flow.json", "flow-height.json")
+    put(12, "flow.json", "flow-height.json", "compare.json", "flow-ai-height.json")
+    (out / "compare.json").write_text(json.dumps({"run": run(12)}))             # the newest AI run failed: the last one stays in its place
+    (out / "flow-ai-height.json").write_text(json.dumps({"run": run(12)}))
+    with contextlib.redirect_stdout(io.StringIO()):
+        am.list_runs(out)
+        got = json.loads((out / "runs.json").read_text())
+        assert got["flow"] == [run(0), run(12)] and got["ai"] == [run(12)]
+        put(0, "compare.json")
+        am.list_runs(out)
+        assert json.loads((out / "runs.json").read_text())["ai"] == [run(0), run(12)]
+    assert {p.name for p in am.files(out, "flow")} == {"flow.json", "flow-height.json"}
+    assert {p.name for p in am.files(out, "ai")} == {"flow-ai-height.json", "compare.json"}
+
+
+def test_snow_ratios_follow_their_formulas():
+    z = np.array([100, 800, 1500, 3000, 4200, 5600, 7200.])[:, None, None] * np.ones((1, 1, 2))
+    t = 280 - .0065 * z                                                          # 280 K at sea level, 6.5 K colder a km
+    wind = z / 500
+    ground = np.array([[2500., 1000.]])
+    utah, kuchera = am.ratios(t, wind, z, ground)
+    for i, g in enumerate(ground[0]):
+        lo, hi = g + 400, g + 2400
+        want = 179.94046516 - .6324308 * (280 - .0065 * lo) + .00990011 * (280 - .0065 * hi) - .22083777 * lo / 500 - .03482679 * hi / 500
+        assert abs(utah[0, i] - want) < 1e-6 and 5 < want < 25
+    assert abs(kuchera[0, 0] - (12 + 271.16 - 263.75)) < 1e-6                    # colder than 271.16: 1 a degree
+    assert abs(kuchera[0, 1] - (12 - 2 * (273.5 - 271.16))) < 1e-6               # warmer: 2 a degree
+    nose = t.copy()
+    nose[3] = 275                                                                # warm air aloft counts, below 500 hPa only
+    assert abs(am.ratios(nose, wind, z, ground)[1][0, 0] - (12 - 2 * (275 - 271.16))) < 1e-6
+    nose = t.copy()
+    nose[6] = 290
+    assert abs(am.ratios(nose, wind, z, ground)[1][0, 0] - kuchera[0, 0]) < 1e-6
+    hot = am.ratios(t + 60, wind, z, ground)
+    assert (hot[0] == 2).all() and (hot[1] == 0).all()
+
+
+def test_snow_adds_up_step_by_step():
+    step = lambda water, utah, kuchera: np.array([water, utah, kuchera], "f8")[:, None]
+    a, b, c = step(0, 10, 20), step(.5, 20, 30), step(.4, 8, 8)
+    one = am.add_up(a, b, np.zeros((3, 1)))
+    assert np.allclose(one[:, 0], [7.5, 12.5, .5])
+    assert np.allclose(am.add_up(b, c, one), one)                                # a total that dips by rounding takes nothing back
+    g = np.arange(12.).reshape(3, 4)
+    assert am.between(g, 1.5, .5) == 3.5 and am.between(g, 3, 2) == 11 and am.between(np.stack([g, g + 1]), 0, 1).tolist() == [4, 5]
+    assert am.TOTAL_HOURS[0] == 0 and set(np.diff(am.TOTAL_HOURS)) == {6} and set(am.STAKE) == set(am.SITES)
 
 
 def test_two_ensembles_compared():

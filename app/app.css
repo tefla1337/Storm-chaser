@@ -315,6 +315,7 @@ main {
   flex: none;
 }
 .chips.views,
+.chips.ratios,
 .chips.models {
   margin: 10px 0 14px;
 }
@@ -540,7 +541,11 @@ main {
 }
 .facts dd {
   margin: 0;
+  white-space: nowrap;
   font-weight: 600;
+}
+.facts .so dd {
+  white-space: normal;
 }
 .facts small {
   font-weight: 400;
@@ -567,6 +572,10 @@ main {
   .sr .plot {
     grid-column: 1 / -1;
   }
+}
+.stakes:not(:empty) {
+  margin-top: 14px;
+  max-width: 560px;
 }
 .odds {
   display: grid;
@@ -896,10 +905,12 @@ h1.long {
   .runs em {
     display: none;
   }
-  .snow .key {
+  .snow .key,
+  .key.many {
     font-size: 11px;
   }
-  .snow .key span:nth-child(n + 13):nth-child(even) {
+  .snow .key span:nth-child(n + 13):nth-child(even),
+  .key.many span:nth-child(n + 13):nth-child(even) {
     font-size: 0;
   }
 }
@@ -909,5 +920,14 @@ h1.long {
   }
   .radar .says {
     grid-column: 1 / -1;
+  }
+}
+@media (max-width: 480px) {
+  .tbl.us {
+    font-size: 13px;
+  }
+  .tbl.us td,
+  .tbl.us th {
+    padding-right: 5px;
   }
 }
