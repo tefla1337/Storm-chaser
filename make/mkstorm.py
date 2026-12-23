@@ -26,6 +26,11 @@ C['lightthenblow']=mk(RUN,lambda i,l:(225,8,.4 if i<18 else 0,800,15) if i<20 el
 C['lightturn']=mk(RUN,lambda i,l:(225,8,.4 if i<18 else 0,100,15) if i<20 else (45,22,0,100,15))
 C['warmnight']=mk(RUN,lambda i,l:(270,15,.4 if i<14 else 0,800,39 if i<14 else 30))
 C['text']=mk(RUN,lambda i,l:(270,15,'x',800,20))
+C['corrected']=json.loads(json.dumps(C['after']))
+for k,v in C['corrected']['maps'].items():
+    v['dirTested']=k not in('steamboat','highlands')
+    for x in v['hours']:x['mph']=13
+C['uncorrected']=json.loads(json.dumps(C['corrected']));[v.pop('dirTested') for v in C['uncorrected']['maps'].values()]
 C['rain']=mk(RUN,lambda i,l:(180,35,.01,0,37))
 C['dst']=mk('2027-03-13T18:00Z',lambda i,l:(270,20,.2,100,25))
 C['nojack']=json.loads(json.dumps(C['west']));del C['nojack']['maps']['jackson'];C['nojack']['maps']['abasin']={'tested':False};C['nojack']['maps']['steamboat']['hours'][30]['temp']=None

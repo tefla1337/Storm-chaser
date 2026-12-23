@@ -15,3 +15,9 @@ Changed after the second-model review, Dec 23 (before going live):
 - The wind while the lifts run is said when it averages 25+ mph, or 12+ and a quarter turn or more from the wind that came with the snow. It does not change the plan.
 - Summit 36F+ in any hour with snow, or a cloudy day with a high of 36F+: "may be warm enough for rain or wet snow". The file does not carry rain.
 - 1"+ of snow and 25+ mph while the lifts run brings the slide warning even if the storm's own wind was light.
+
+Changed after the summit wind test, Dec 23 (research/summit_test.py):
+- While the file lacks "dirTested" (with it, the file's speeds are already corrected), untested speeds get a factor by mountain instead of 0.87: Jackson 0.91 and Snowmass 0.63
+  from their stations; Alta/Snowbird, Steamboat and Highlands none, since theirs didn't help; A-Basin 0.87, between Loveland Pass (0.63) and its own summit station (1.16).
+  Picked after seeing December, so a judgment.
+- The page says where the test found the model weak: direction at Highlands (rough guess, said in the opening sentence) and Steamboat, strength at Alta/Snowbird (off either way). On a day with little new snow the note shows only with 25+ mph. Light stays under 12 mph.
