@@ -4,13 +4,16 @@
 Used by app_data.py. Needs numpy and pygrib (through app_maps). Writes DIR/storm.json, which the experimental storm maps read (branch storm-maps) and from
 which the page takes the wind on top of Copper and Winter Park. A run already held is not read again. About 270 MB a run, four runs a day.
 
-WHICH WIND. HRRR's wind 80 m above its ground, read at the cell of each mountain's summit weather station (Loveland Pass, 3 miles away, for A-Basin) and
+WHICH WIND. HRRR's wind 80 m above its ground, read at the cell of each mountain's summit weather station and
 multiplied by one factor a station: HRRR's ground is smoother than the real one, so each leans its own way. Factors were learned on November 2026 and tested on
 Dec 1 to 15 by two studies: research/top_wind_check.py (Copper, Winter Park) and research/summit_test.py (the others). Speed and direction are judged apart:
   "tested"     the speed missed by at least 10% less than the station's usual wind did. Thin at Copper, Steamboat and Snowmass.
   "dirTested"  the direction was within 45 degrees in at least 80% of the hours of 10 mph or more. Steamboat had 76%, Highlands 61%.
-Where the speed failed, the factor still stands, as the better guess. Strong hours are under-called at most places. Averaging in NBM's wind cut the average miss by
-12% more, under 1 mph; that is not worth a second download here. The wind at the summit's pressure level ran 12 to 17 mph too strong in Colorado. No gusts:
+Where the speed failed, the factor is a guess. Highlands has none, because its own made December worse (seen afterwards). A-Basin's summit station stopped about
+Dec 12: its speed failed and its direction had 72%, so its direction rests on Loveland Pass, 3 miles away (75 of 76 hours). Loveland Pass also passed on speed, but
+with a factor of 0.63 against the summit's 1.16, so it says nothing about the speed on A-Basin's ridge.
+Strong hours are under-called at most places, and called too often at Jackson. Averaging in NBM's wind cut the average miss by 12% more, under 1 mph, and half of
+Jackson's false strong hours; that is not worth a second download yet. The wind at the summit's pressure level ran 12 to 17 mph too strong in Colorado. No gusts:
 HRRR's failed. The page shows the wind of Copper and Winter Park only; the maps, marked experimental, use all eight.
 THE REST. Snow is HRRR's own snowfall in the hour, the difference of two run totals. Sun is the direct beam on a surface facing it, clouds included (app_light.py).
 Temperature is the 2 m one, brought from HRRR's ground up to the summit at 3.6 F a thousand feet. None of the three was tested here.
@@ -33,13 +36,13 @@ TOPS = {"copper": {"lat": 39.47523, "lon": -106.15228, "ft": 12030, "ground": 10
         "winterpark": {"lat": 39.79453, "lon": -105.76393, "ft": 12480, "ground": 11523,
                        "by": 0.92, "speed": True, "way": True},
         "abasin": {"lat": 39.6297, "lon": -105.8549, "ft": 13199, "ground": 12198,
-                   "at": (39.6747, -105.8939), "by": 0.63, "speed": True, "way": True},
+                   "at": (39.6245, -105.8763), "by": 1.16, "speed": False, "way": True},
         "steamboat": {"lat": 40.4560, "lon": -106.7402, "ft": 10572, "ground": 9758,
                       "at": (40.4551, -106.7443), "by": 1.08, "speed": True, "way": False},
         "snowmass": {"lat": 39.1574, "lon": -106.9662, "ft": 12685, "ground": 11410,
                      "at": (39.1682, -106.9522), "by": 0.63, "speed": True, "way": True},
         "highlands": {"lat": 39.1291, "lon": -106.8769, "ft": 12383, "ground": 10942,
-                      "at": (39.1292, -106.8769), "by": 1.38, "speed": False, "way": False},
+                      "at": (39.1292, -106.8769), "by": 1, "speed": False, "way": False},
         "altabird": {"lat": 40.5520, "lon": -111.6567, "ft": 11481, "ground": 9986,
                      "at": (40.5611, -111.6452), "by": 0.96, "speed": False, "way": True},
         "jackson": {"lat": 43.5973, "lon": -110.8713, "ft": 10444, "ground": 8921,

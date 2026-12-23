@@ -56,10 +56,10 @@ def test_every_hour_at_every_mountain():
     got, asked, out = read()
     assert sorted(asked) == list(range(1, 49)) and got["gaps"] == 0 and got["run"] == "2026-12-23T12:00Z" and set(got["maps"]) == set(aw.TOPS)
     cu, ab = got["maps"]["copper"], got["maps"]["abasin"]
-    assert [k for k, m in got["maps"].items() if not m["tested"]] == ["highlands", "altabird", "jackson"]
+    assert [k for k, m in got["maps"].items() if not m["tested"]] == ["abasin", "highlands", "altabird", "jackson"]
     assert [k for k, m in got["maps"].items() if not m["dirTested"]] == ["steamboat", "highlands"] and len(cu["hours"]) == 48
     assert cu["hours"][0]["t"] == "2026-12-23T13:00Z" and cu["hours"][-1]["t"] == "2026-12-25T12:00Z"
-    assert cu["hours"][0]["mph"] == round(22.3694 * 0.81) and ab["hours"][0]["mph"] == round(22.3694 * 0.63)
+    assert cu["hours"][0]["mph"] == round(22.3694 * 0.81) and ab["hours"][0]["mph"] == round(22.3694 * 1.16)
     assert {h["snow"] for h in cu["hours"]} == {0.1} and cu["hours"][5]["sun"] == 500                          # an hour's snow, not the run's total
     assert ab["hours"][0]["temp"] == round(14 - 3.6 * 1.001)                                                     # 14 F at HRRR's ground, 1,001 ft below the top
     assert json.loads((out / "storm.json").read_text()) == got
@@ -69,7 +69,7 @@ def test_the_wind_is_read_at_the_station_and_the_rest_at_the_top():
     x = {f: {k: 0.0 for k in aw.POINTS} for f in aw.FIELDS} | {"temp": dict.fromkeys(aw.POINTS, 263.15)}
     x["u"]["abasin wind"], x["snow"]["abasin"], x["snow"]["abasin wind"] = 10.0, 0.0254, 9.9
     h = aw.hour("abasin", RUN, x, {})
-    assert (h["mph"], h["snow"]) == (14, 1.0) and aw.POINTS["abasin wind"]["lat"] == 39.6747 and aw.POINTS["copper wind"]["lat"] == aw.TOPS["copper"]["lat"]
+    assert (h["mph"], h["snow"]) == (26, 1.0) and aw.POINTS["abasin wind"]["lat"] == 39.6245 and aw.POINTS["copper wind"]["lat"] == aw.TOPS["copper"]["lat"]
 
 
 def test_a_missing_hour_is_left_out_and_the_next_ones_snow_unknown():
