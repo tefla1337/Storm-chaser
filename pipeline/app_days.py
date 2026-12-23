@@ -12,10 +12,12 @@ start at 12Z and 18Z (5 am to 5 pm MST, 6 to 6 in summer time):
   gusts   the higher of the two steps.
   flat light likely: cloudy, or mostly cloudy with 0.1"+ of snow falling in those 12 h. An inference from cloud and snow, not a forecast
           of visibility.
+          Where app_light.py has a reading of HRRR's direct sun for the day (today and usually the next one or two), that decides both this
+          and "enough sun" for NICE, and its words stand in for the sky's: it sees thin cloud from thick, which cloud cover can't.
   ROUGH   gusts of 45 mph or more (about where the NWS issues a wind advisory, and where exposed lifts start to go on hold); or feels
           like -18 F or colder (frostbite inside 30 minutes on the NWS chart); or rain; or flat light together with gusts of 35+ or
           a feel of 0 F or colder.
-  NICE    sunny or partly sunny up to half cloud (50%), gusts under 30, feels 5 F or warmer.
+  NICE    sunny or partly sunny up to half cloud (50%), or a "good light" reading; gusts under 30, feels 5 F or warmer.
   OK      everything else. Reasons are listed for every tag.
 A day missing any of these numbers has no tag. The cut-offs are sensible defaults, not tested against anyone's ski days.
 
@@ -63,25 +65,26 @@ def feels(temp, wind):
     return round(35.74 + 0.6215 * temp - 35.75 * wind ** 0.16 + 0.4275 * temp * wind ** 0.16)
 
 
-def tag(sky, gust, feel, snow, rain):
-    """(tag, reasons) by the header's rule."""
+def tag(sky, gust, feel, snow, rain, light=None):
+    """(tag, reasons) by the header's rule. light: app_light.py's reading for the day, or None."""
     word = "sunny" if sky <= SUNNY else "partly sunny" if sky <= PARTLY else "mostly cloudy" if sky <= MOSTLY else "cloudy"
-    flat = word == "cloudy" or word == "mostly cloudy" and snow >= FALLING
+    flat = light["kind"] == "flat" if light else word == "cloudy" or word == "mostly cloudy" and snow >= FALLING
+    sunny = light["kind"] == "good" if light else sky <= NICE_SKY
     why = ["rain"] if rain else []
     if gust >= NICE_GUST:
         why.append("very windy" if gust >= VERY_WINDY else "windy" if gust >= WINDY else "breezy")
     if feel < NICE_FEEL:
         why.append("bitter cold" if feel <= BITTER else "very cold" if feel <= COLD else "cold")
-    why.append("flat light likely" if flat else word)
+    why.append(light["says"] if light else "flat light likely" if flat else word)
     if rain or gust >= VERY_WINDY or feel <= BITTER or flat and (gust >= WINDY or feel <= COLD):
         return "rough", why
-    if sky <= NICE_SKY and gust < NICE_GUST and feel >= NICE_FEEL:
+    if sunny and gust < NICE_GUST and feel >= NICE_FEEL:
         return "nice", why
     return "ok", why
 
 
-def weather(steps, first):
-    """[{d, tag, why, lo, hi, feel, gust, sky, snow}] for the ski days from `first` that the NWS grid covers whole."""
+def weather(steps, first, light=None):
+    """[{d, tag, why, lo, hi, feel, gust, sky, snow, light}] (light: each hour's word, where read) for the ski days from `first` that the NWS grid covers whole."""
     at, out = {s["t"]: s for s in steps}, []
     for n in range(AHEAD):
         d = first + dt.timedelta(n)
@@ -95,9 +98,10 @@ def weather(steps, first):
         cloud, gust, snow = sum(sky) / 3, max(a["gust"], b["gust"]), a["snow"] + b["snow"]
         feel = feels((b["lo"] + b["hi"]) / 2, b["wind"])
         rain = any("rain" in (s["wx"] or "").lower() for s in (a, b))
-        t, why = tag(cloud, gust, feel, snow, rain)
+        seen = (light or {}).get(d.isoformat())
+        t, why = tag(cloud, gust, feel, snow, rain, seen)
         out.append({"d": d.isoformat(), "tag": t, "why": why, "lo": min(a["lo"], b["lo"]), "hi": max(a["hi"], b["hi"]), "feel": feel,
-                    "gust": gust, "sky": round(cloud), "snow": round(snow, 1)})
+                    "gust": gust, "sky": round(cloud), "snow": round(snow, 1), "light": seen and seen["hours"]})
     return out
 
 
