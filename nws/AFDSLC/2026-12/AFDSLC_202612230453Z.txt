@@ -1,0 +1,96 @@
+FXUS65 KSLC 230453
+AFDSLC
+
+Area Forecast Discussion
+National Weather Service Salt Lake City UT
+953 PM MST Tue Dec 22 2026
+
+.KEY MESSAGES...
+
+- Periods of lake effect showers downstream of the Great Salt 
+  Lake continue through the evening before tapering off.
+
+- Very cold temperatures are expected through Thursday morning for
+  much of Utah and southwest Wyoming, with widespread apparent
+  temperatures in the single digits to below zero.
+
+- High pressure brings temperatures back to near normal for
+  Christmas Eve before a weak system brings potential for light 
+  snow across northern Utah on Christmas Day.
+
+&&
+
+.DISCUSSION...The back edge of the broad Pacific Northwest trough
+that has brought snow and cold is moving through the area this
+evening. Most associated snow has ended, but lake effect snow
+persists south of the Great Salt Lake near the Salt Lake/Tooele
+county line, with some additional lake effect off of Utah Lake.
+Anticipating this snow to persist through the remainder of the
+evening, tapering off near midnight as the system exits the area.
+Additional accumulations will be light, but any snow that does
+fall will immediately stick to roadways, impacting travel.
+
+With clearing behind the exiting storm system, already cold
+temperatures will plummet overnight, with the lower valleys of
+southern Utah seeing lows around 20 and valleys elsewhere seeing
+lows in the upper single digits to the teens. These temperatures
+will cause impacts for unsheltered populations and others without
+access to adequate heating. In the mountains, many locations will
+see wind chills in the -20 to -30F range, which will be dangerous
+for anyone recreating or working in the mountains. 
+
+High pressure is then expected to build over Utah and southwest
+Wyoming for Wednesday into Thursday, keeping conditions dry and
+allowing temperatures to become steadily less cold. After another
+day below freezing for most locations Wednesday, highs for
+Christmas Eve will run at least 10F warmer, bringing temperatures
+back around seasonal normals. 
+
+A somewhat disorganized storm system is expected to bring a
+relatively weak cold front across northern Utah on Christmas Day,
+which will be accompanied by some light precipitation. The air
+with this system will not be nearly as cold as the current system,
+with most guidance showing 700mb temperatures bottoming out around
+-10C or -11C. Still, it should be cold enough for snow down to
+ northern Utah valley floors, with a decent chance of
+ accumulations. 
+
+A relatively active pattern is expected to continue thereafter.
+After dry weather on Sunday, another grazing system is expected to
+follow on Sunday, with some potential for a stronger system to
+impact the area by the middle of next week. 
+
+&&
+
+.AVIATION, Issued 601 PM MST Tue Dec 22 2026...
+
+KSLC...Passing snow showers will bring intermittent MVFR to IFR 
+conditions over the KSLC terminal through around 03Z. Thereafter, 
+snow showers will be far less likely (10-15% chance or less) through 
+the remainder of the night. Otherwise, northwest winds will prevail 
+through the evening and overnight, with a period of variable flow 
+possible during the early morning.
+
+REST OF UTAH AND SOUTHWEST WYOMING...Isolated to scattered light 
+snow showers will continue from near KOGD southward through KCDC and 
+generally along the I-15 corridor through around 03-04Z before 
+activity decreases overnight. Under these snow showers, a reduction 
+to MVFR to IFR conditions can be expected from low VIS and CIGs 
+below 2kft AGL. North to northwest winds are expected across a 
+majority of the area through the late evening hours, becoming 
+generally light and variable overnight.
+
+&&
+
+.SLC WATCHES/WARNINGS/ADVISORIES...
+UT...None.
+WY...None.
+&&
+
+$$
+
+PUBLIC...Traphagan	
+AVIATION...Webber
+
+For more information from NOAA's National Weather Service visit...
+http://weather.gov/saltlakecity
