@@ -3121,3 +3121,60 @@ two to three days out (3"+), with a most likely that ran low. The windows are 2,
 
 **Proposal to Aybars (one; drafted Dec 22 on his "Merge and draft the rule", home now `playbook/model-trust.md` "Ranges widen with distance").** Change the range only where it was out of line: 6"+ totals first due 4 to 9 mornings out start from item 6's rule; everything else stays by judgment. Item 5 favours following the day's own spread a week out,
 but no saved product gives the spread of a total between two mornings, so the draft uses set shares; they scored worse than the day's spread there and still much better than a flat 0.50 to 1.70. **It cuts against his Dec 18 complaint that the ranges are too wide,** so the brief never quotes those ranges without the likely band and the odds.
+
+## Do the ensembles warn of big days? (PLAN §17; Dec 22 2026)
+**What it changes for Aybars: yes, they warn, and close in it is mostly an Alta signal. At Alta, 1 to 2 days out, when NBM called a middling storm and ECMWF and GEFS together ran at least a quarter above it, about 3 in 10 of those days came in far bigger than NBM, against about 1 in 8 without the warning. In Jackson and Colorado that near in, the warning made no
+clear difference (8% against 7%). At 3 to 5 days out it showed in all three regions. It is a reason to raise the odds of a big day, not the most likely number. Two in three big misses a day or two out came with no warning, so a quiet ensemble is not an all-clear.** "NBM" here is NBM after a correction for its usual shortfall at each gauge. Water at gauges, not inches; raw
+ensembles, not the Utah charts. Nothing in a brief changes until he says so (proposal below). Rules changed once after review (0411f76) and settled at 9cbcd8a, both before any result; one run. Table: `research-data` `ensembles/bigday.md`. Run: `pipeline/bigday_ens.py score DATA OUT --reviewed`.
+
+**1. The verdict (finding, under §17's reading rules).** Six winters, 2020-21 to 2025-26. A row is a region and issue day with NBM at 0.25" to under 1.00" of water over the window (about 3 to 12" of snow). Warned: ensembles 1.25 times NBM or more, each after its seasonal correction.
+
+| Days ahead | Reading | Lift (95% range) | Big misses, points more (95% range) | Warned rows / all rows | 10-day blocks with a warned row |
+|---|---|---|---|---|---|
+| **1 to 2 (main)** | **They warn** | 1.28 (1.13 to 1.49) | +10 (+3 to +20) | 140 / 784 | 63 |
+| 3 to 5 (supporting) | They warn | 1.65 (1.46 to 1.99) | +16 (+9 to +28) | 244 / 836 | 69 |
+
+Lift 1.28: against NBM, warned rows got 28% more water than unwarned ones of the same region and size. A big miss: 1.5 times NBM or more, and at least 0.30" above it (about 4" of snow). Rows are not storms: one storm fills several.
+By winter the lift was 1.21, 1.22, 1.49, 1.02, 1.36, 1.59 at days 1 to 2 and 1.02, 1.43, 1.65, 1.41, 1.19, 2.91 at days 3 to 5. The last winter's 2.91 comes from 7 blocks.
+
+**2. In plainer terms, all regions together (description, worked out after the result; unwarned rows weighted to the warned rows' mix of region and size).**
+
+| | Days 1 to 2: warned | not warned | Days 3 to 5: warned | not warned |
+|---|---|---|---|---|
+| Water that fell, over NBM's | 1.18 | 0.92 | 1.54 | 0.93 |
+| Big misses | 19% | 9% | 32% | 16% |
+| Came in under NBM | 42% | 61% | 38% | 62% |
+
+Unweighted, 27 of the 81 big misses at days 1 to 2 had a warning, and 79 of 164 at days 3 to 5. **In the three newest winters** the lift at days 1 to 2 held (1.25, 1.05 to 1.48) but the extra big misses did not clear 0 (+5 points, -4 to +16), so 19% against 9% leans on the older winters.
+
+**3. Where (description; no region has its own verdict).** Lift, 95% range:
+
+| | Days 1 to 2 | Days 3 to 5 |
+|---|---|---|
+| Utah (Alta) | 1.40 (1.19 to 1.68) | 1.77 (1.43 to 2.48) |
+| Jackson | 1.10 (0.82 to 1.59) | 1.49 (1.19 to 1.87) |
+| Colorado | 1.16 (0.87 to 1.49) | 1.59 (1.26 to 2.16) |
+
+A day or two out only Alta is clear alone: 21 of 68 warned rows were big misses (31%), against 19 of 148 (13%). In Colorado it was 2 of 28 against 16 of 275, and in Jackson 4 of 44 against 19 of 221: together 8% against 7%, lift 1.12 (0.92 to 1.41; the reviewer's count). At days 3 to 5 the two together had a lift of 1.53 (reviewer).
+**Against NBM's own uncorrected number** Alta's big misses were 43% with a warning and 21% without (reviewer), because more fell there than NBM said anyway (about a quarter more). The ensembles run lower still: at Alta the warning is on once their raw water reaches about 0.62 of NBM's raw water (three newest winters).
+
+**4. What to do with the number (§17's second step).** The halfway number's average miss against NBM's, warned rows: days 1 to 2, -0.007" (-0.029 to +0.012), so only the odds or the high end may be touched. Days 3 to 5, -0.023" (-0.045 to -0.006), a small
+gain, but §17 lets only the main window lead to a proposal, so it is reported and watched.
+
+**5. Beside it (descriptions).** ECMWF alone warned about as well as the pair (1.29 and 1.74); GEFS alone less (1.15, 0.98 to 1.32; and 1.29, 1.10 to 1.48). At 1.5 times NBM the lift was 1.49 and 1.80. The mirror holds: where the ensembles were 0.8 of NBM or less, less fell (0.79 and 0.55).
+
+**6. Tried on this December (dry run; forecasts only, no result looked at).** The middle of the Utah charts' two families against NBM's snow, 00z runs Dec 12 to 22, six sites, windows where NBM had 3"+. With no correction, the 1.25 line was met on 6 of 13 windows at days 1 to 2 and 10 of 22 at days 3 to 5,
+against 18% and 29% of rows in the test. (NBM: the first run saved after 07z that morning; other fair choices give 5 of 11 to 5 of 15 at days 1 to 2. A hand script, not in the repo.) The charts run higher against NBM than the corrected ensembles do, so **the 1.25 line cannot be read straight off a chart.** The sample is a few storms. No run around Dec 15 to 17 could be compared, so this does not say whether the three big days were warned.
+
+**What could still be wrong.**
+- **The clock.** NBM comes in 6 h steps, and the split assumes water spread evenly inside each. Moving NBM's window 6 h off raised the lift to 1.84 and 1.58 (days 1 to 2), so timing error does make a lift by itself. What the hourly split leaves is up to two thirds of one edge period's water on the wrong side at a SNOTEL gauge, five sixths at Alta. The reviewer weighted the edges by the neighbouring periods instead (lift 1.27), and built a deliberate worst case from the forecasts (1.14, 0.94 to 1.36). So
+  timing is unlikely to explain the days 1 to 2 result, but it is not ruled out.
+- **Checked by the reviewer:** leaving out any one winter gives 1.23 to 1.35, each range above 1. It is not only NBM running low in some months or, at Alta, in some flows. January alone showed no warning (0.94; a description).
+- **NBM v4 was tested; the briefs use v5.** No past winter has v5, so a live flag would put v4's corrections on v5's numbers.
+- **The factors** are fitted on the same winters. A live season's factor is not known until it ends.
+- **Storms NBM already calls big are untested:** 5 warned rows at 1.00"+ a day or two out, 26 at days 3 to 5. The Dec 15 to 17 Steamboat storm was a three-morning window at a summit stake with no past record.
+
+**Proposal to Aybars (one).** Build the warning as it was tested: raw ECMWF and GEFS water at the gauges against NBM's, with the same corrections.
+- **Show it at Alta only, 1 to 2 days out.** When it is on, the brief says so in one line, with the past rate at Alta (about 3 in 10 days far bigger than NBM, against 1 in 8) and that it missed about half of Alta's big misses (19 of 40). It moves no number and no odds line.
+- **Log it silently everywhere else, and at 3 to 5 days out everywhere,** on or off, and score it. By spring there is a first look at whether it holds on NBM v5 and whether it earns a place in Colorado and Jackson briefs.
+- It says nothing when NBM itself already calls a big storm (1.00"+ of water): too few to test.

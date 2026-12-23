@@ -1925,6 +1925,98 @@ Before the factor the real count is 374 windows at days 3 to 5, 239 and 275 in t
 **Order of work:** (1) these rules and the code reviewed; (2) one run; (3) the reading, `research/backtest.md`, "How wide should a range be". One PR, one builder and one reviewer on different models.
 **Done Dec 22 (Part 1):** scored at 4cd9f25; the ensembles' own range too narrow in all three windows; the fixed share holds, not shown better; our briefs narrower than it on both sides from day 3, though not for 1.00"+ middles at days 3 to 5 (a cut made after the result).
 
+## 17. Do the ensembles warn of big days NBM misses? (rules fixed Dec 22 2026, before any forecast was set beside a gauge for this question)
+**Why (Aybars, Dec 22, card "Run it").** The three biggest live days fell at about twice our call, and NBM was low on all three (`IMPROVE.md`). §9 found no general NBM shortfall on its own big calls a day out, and left
+moderate calls that turn big unexplained. **Gate:** whether a brief raises its most likely number, or its odds of a big day, when ECMWF and GEFS together run well above NBM. Next use: any such day 1 to 5 days out.
+
+**Seen before the rules were fixed.** Everything §14 and §16 published, §9's reading, and a forecast-only count of storms with a power trial on invented reports. In that count gauge totals were used only to set each model's
+seasonal factor. No NBM miss was set beside an ensemble.
+
+**Changed after review, before any result (Dec 23).** The code review (PR 155) found two faults in these rules: how NBM's water was fitted to the gauge day, and leaving a winter out of its own factor. Both are changed below, and the test without
+the two gauges far from their NBM point is added to what is printed. No threshold changed. `score` had not been run on real data, and no real lift, big-miss share or miss by group of rows had been computed.
+
+**Rows.** §14's gauges, regions, windows, issue days, gauge days and gap rules, all six winters. Windows **days 1 to 2 (main)** and **days 3 to 5 (supporting)**, never pooled.
+- **NBM:** the archived 07z run's 6 h water (`research-data` `blend/core/`) at the forecast point nearest each gauge: Alta CLN; Phillips Bench JHRV; Tower STORM; Berthoud Summit CABTP; Grizzly Peak SCEC2; Copper Mountain
+  CO070. Split by hours onto the gauge day, as the ensembles are: 11z to 11z for Alta, 08z to 08z for the rest. A 6 h period across an edge counts by its share of hours, so of a 06z to 12z period 1/6 falls after Alta's edge and 4/6
+  after a SNOTEL gauge's. A run-day stored from the 01z run stays in. A missing 6 h period, a part one included, drops the place's window and is counted.
+- **Ensembles:** the plain average of the two family means, 00z run, as stored for §14.
+- **Factors:** NBM and the ensembles each get one factor per place, window and era (§14's eras): gauge total over forecast total in all the era's winters, refitted in each redraw. So a winter's own gauge total enters its factor. The
+  factor is one number for every row of that place and era, and never sees which rows are warned. **Why:** the first version left the row's own winter out. With no effect planted, that put the typical lift at 0.93 to 0.99 in our
+  invented reports and 0.91 to 0.98 in the reviewer's, because a factor fitted without a dry winter runs high in it and brings more small, mostly warned calls into the test. With every winter in, both give 0.99 to 1.00.
+- **One row is one region and issue day.** N, E and Y are the averages over the region's gauges of factored NBM, factored ensembles and gauge water. If any gauge of the region is out, the row is out. All issue days are used;
+  no peak day is picked, because picking NBM's own wettest day would make NBM look too wet.
+
+**Set by the forecasts alone.** A row is in the test if N is 0.25" to under 1.00" (about 3 to 12" of snow over the window). **Warned:** E is 1.25 times N or more. **Not warned:** the rest.
+
+**Two numbers, warned against not warned.** Six cells: region by N under or over 0.50". The not-warned rows are averaged cell by cell and weighted to the warned rows' mix of cells, so a difference in place or size of call is not
+read as a warning. A cell with warned rows and under 5 not-warned rows is dropped from both sides and counted.
+- **Lift:** (total Y over total N, warned) divided by (the same, not warned, weighted). 1.30 means warned storms beat NBM by 30% more than unwarned ones did.
+- **Big misses:** the share of rows with Y at least 1.5 times N and at least 0.30" above it, warned minus not warned.
+- **Ranges:** 95%, whole 10-day blocks of issue days redrawn within each winter, all regions together, factors refitted and rows re-sorted each time, 10,000 times, seed 20261224.
+
+**Reading (first that fits; the supporting window gets the same words marked "supporting").**
+1. **Too thin:** warned rows (dropped cells out) in under 20 blocks. Counts only.
+2. **They warn:** lift's range wholly above 1; lift 1.10 or more; lift above 1 in at least four of the winters that count (a winter counts with 5+ warned rows from 3+ blocks; at least four must count; its lift uses its own rows and cells alone) and in the three newest winters
+   pooled; and more big misses among warned rows (point value above 0).
+3. **No useful warning:** lift's range tops out under 1.15.
+4. **Not decided:** anything else. Never worded as "they don't warn".
+
+**Which window can lead to a proposal (fixed before the run):** a change to a brief needs days 1 to 2 to read "They warn". If only days 3 to 5 does, that is reported and watched live, and nothing is proposed from it.
+
+**Only if they warn, what to do with it.** On warned rows, compare the average miss of N with the average miss of the halfway number, (N + E) / 2, same redraws. Range of the difference wholly below 0: **"start at the middle"** may be
+proposed. Otherwise a proposal may touch only the odds or the high end. If they do not warn, this is printed as a description.
+
+**Printed beside, no verdict:** each region; each era; ECMWF alone and GEFS alone as E; the test without Phillips Bench and Tower (Jackson drops out and Colorado is its other three gauges); the test's lift with NBM in
+whole 6 h periods from the edge nearest the gauge day (12z Alta, 06z the rest), and with that window one 6 h step later and earlier; warned at 1.5 times; the mirror case (E at 0.8 of N or less, against the rest); how often big misses came with and without a warning, in counts (what share of
+big misses were warned is picked by what fell, so it is a description); and the count, only the count, of warned rows with N 1.00"+.
+
+**What a result can do.** One proposal to Aybars. Nothing in `playbook/` changes here.
+
+**Known weak spots.**
+- Water, not inches, and raw ensembles, not the Utah charts. A brief compares inches with inches, with none of these factors, so any proposal must say how its trigger would be read from a brief and be scored live.
+- NBM v4 here, v5 in the briefs. ECMWF before Jun 2023 was coarser. NBM blends other models' output, so the two are not independent and the honest effect may be small.
+- The 07z NBM run is 7 hours newer than the ensembles. That favours NBM.
+- Splitting a 6 h period by hours treats its water as even, and it isn't. In the reviewer's invented storms, with N and E the same forecast, nearest edges alone made a lift of 1.41; the split leaves 1.19. With independent errors 1.07
+  becomes 1.00. So a small part of a warning could still be timing. The two shifted windows can't rule that out: both sit further from the gauge day than the nearest edges do.
+- NBM is read 8.9 km from Phillips Bench and 10.2 km from Tower (the others: 4.6 km or less), while the ensembles are read at the gauge. A local difference in terrain could look like a warning there, which is why the test is also printed without them.
+- Steamboat is the Tower gauge, not the summit stake. Calls already at 1.00"+ have too few warned storms to test. Three-morning windows, such as Dec 15 to 17, are nearest to days 1 to 2 but not the same.
+- **Regression to the mean:** N is low by chance on some warned days. That is part of what a warning is, and is why the lift is measured against unwarned days, not against 1.
+
+**Power.** `power` redoes the step-one trial under these rules on invented reports before the run, and its table goes on the page. It never reads a miss.
+
+**Counted (Dec 23, under the changed rules; forecasts and seasonal factors only).** Rows in the test / warned rows / 10-day blocks holding a warned row / warned storms (one per 5 days either side, widest E minus N first).
+| | 2020-21 | 2021-22 | 2022-23 | 2023-24 | 2024-25 | 2025-26 | All |
+|---|---|---|---|---|---|---|---|
+| **Days 1 to 2:** Utah | 33 / 9 / 7 / 7 | 27 / 13 / 8 / 8 | 43 / 11 / 9 / 8 | 45 / 19 / 9 / 9 | 38 / 10 / 7 / 6 | 30 / 6 / 5 / 5 | 216 / 68 / 45 / 43 |
+| Jackson | 46 / 6 / 4 / 4 | 40 / 11 / 7 / 7 | 46 / 7 / 6 / 6 | 42 / 6 / 4 / 4 | 50 / 9 / 7 / 7 | 41 / 5 / 5 / 5 | 265 / 44 / 33 / 33 |
+| Colorado | 53 / 8 / 4 / 4 | 32 / 6 / 5 / 4 | 66 / 1 / 1 / 1 | 49 / 6 / 4 / 2 | 56 / 0 / 0 / 0 | 47 / 7 / 7 / 7 | 303 / 28 / 21 / 18 |
+| All | 132 / 23 / 10 / 15 | 99 / 30 / 11 / 19 | 155 / 19 / 11 / 15 | 136 / 31 / 12 / 15 | 144 / 19 / 9 / 13 | 118 / 18 / 10 / 17 | 784 / 140 / 63 / 94 |
+| **Days 3 to 5:** Utah | 32 / 21 / 11 / 11 | 27 / 24 / 10 / 10 | 35 / 17 / 10 / 10 | 33 / 21 / 11 / 11 | 32 / 7 / 5 / 5 | 31 / 16 / 5 / 6 | 190 / 106 / 52 / 53 |
+| Jackson | 45 / 3 / 3 / 3 | 37 / 12 / 8 / 9 | 55 / 15 / 11 / 11 | 57 / 15 / 8 / 8 | 60 / 17 / 11 / 9 | 44 / 10 / 4 / 5 | 298 / 72 / 45 / 45 |
+| Colorado | 43 / 9 / 7 / 7 | 46 / 15 / 6 / 7 | 70 / 5 / 2 / 2 | 61 / 15 / 8 / 8 | 64 / 5 / 4 / 3 | 64 / 17 / 6 / 6 | 348 / 66 / 33 / 33 |
+| All | 120 / 33 / 12 / 21 | 110 / 51 / 12 / 26 | 160 / 37 / 13 / 23 | 151 / 51 / 14 / 27 | 156 / 29 / 11 / 17 | 139 / 43 / 7 / 17 | 836 / 244 / 69 / 131 |
+
+No cell is dropped, and all six winters count in both windows. Six place windows a window were lost to NBM. N 1.00"+: 277 rows, 5 warned (days 1 to 2); 498, 26 warned (days 3 to 5). Without Phillips Bench and Tower: 468 rows, 88 warned in
+50 blocks (days 1 to 2); 530, 152 warned in 59 blocks (days 3 to 5).
+
+**What it can see (invented reports on the real forecasts, changed rules; 400 tries a line, 400 redraws a try).** True effect: what fell is N times (E/N) to that power, so 0 is no warning and 0.5 is halfway to the ensembles. "Too thin" never came up.
+| Days | Scatter (log sd) | True effect | They warn | No useful warning | Not decided | Lift, typical (middle 80%) |
+|---|---|---|---|---|---|---|
+| 1 to 2 | 0.50 / 0.65 | 0 | 2 / 1% | 62 / 44% | 36 / 55% | 1.00 (0.91 to 1.09) / 0.99 (0.89 to 1.12) |
+| | | 0.25 | 38 / 24% | 6 / 6% | 56 / 71% | 1.12 (1.03 to 1.22) / 1.12 (0.99 to 1.26) |
+| | | 0.5 | 91 / 74% | 0 / 0% | 9 / 25% | 1.25 (1.15 to 1.37) / 1.25 (1.12 to 1.41) |
+| 3 to 5 | 0.65 / 0.85 | 0 | 1 / 1% | 43 / 28% | 56 / 71% | 0.99 (0.90 to 1.09) / 0.99 (0.85 to 1.13) |
+| | | 0.25 | 23 / 10% | 5 / 4% | 72 / 86% | 1.12 (1.01 to 1.23) / 1.10 (0.96 to 1.28) |
+| | | 0.5 | 76 / 43% | 0 / 0% | 24 / 57% | 1.25 (1.13 to 1.38) / 1.24 (1.08 to 1.42) |
+
+So a warning worth about half the gap is likely to be found at days 1 to 2, and at days 3 to 5 only if the scatter is at its narrower width. One worth a quarter of the gap would most likely read "not decided". With no effect, "they warn" came up in
+1 to 2% of tries. The trial invents no winter-to-winter NBM bias and no timing error, so it can't show what those would do.
+**One slip:** the first draft of `power` built its invented reports on the real one-winter-out factors, so its no-effect lines carried a faint trace of real results by winter. It now uses one factor a place and era. No rule was changed because of it.
+
+**Built in** `pipeline/bigday_ens.py`: `counts`, `power` and `score`, which refuses without `--reviewed`. Tests: `pipeline/test_bigday_ens.py`, invented data.
+**Order of work:** (1) these rules and the code reviewed; (2) one run; (3) the reading, `research/backtest.md`, "Do the ensembles warn of big days?". One PR, one builder and one reviewer on different models.
+**Done Dec 22:** scored at 9cbcd8a. They warn, both windows; halfway number not shown closer at days 1 to 2, so only the odds or the high end may be touched.
+
 ## Order
 1. Done Dec 15: the archive probe; the Rendezvous Bowl record; the first extraction sample (result and next
    step on `research-data`, `extraction-sample/RESULT.md`); the Hours fill, which mostly failed
@@ -1940,3 +2032,4 @@ Before the factor the real count is 374 windows at days 3 to 5, 239 and 275 in t
 8. Done Dec 22: §12's four flow claims (`research/backtest.md`, "Four flow claims"); its proposals wait for Aybars.
 9. Done Dec 22: §14's ECMWF against GEFS test (`research/backtest.md`, "ECMWF against GEFS"); its proposal waits for Aybars.
 10. Done Dec 22: §15's two more Alta flow claims (`research/backtest.md`, "Two more Alta flow claims").
+11. Done Dec 22: §17's test of whether the ensembles warn of big days (`research/backtest.md`, "Do the ensembles warn of big days?"); its proposal waits for Aybars.
