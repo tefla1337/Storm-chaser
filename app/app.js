@@ -452,6 +452,16 @@
           .map(([r, c, [a, b]]) => `<a href="#${r}">${sign(c)}<span><b>${esc(D.regions[r].name)}: ${esc(a)}</b><small>${esc(b)}</small></span></a>`)
           .join("")}</div>`
       : `<p class="sub"><strong>We have no call for this day.</strong> These are the models and the NWS forecast, not a recommendation.</p>`;
+    /* A dry stretch is one quiet word, not a row of zeros; a trace has no smaller print. */
+    const NONE = '0"',
+      snow = (x, none) => (x === NONE ? `<b class="dry">${none}</b>` : `<b${x === "Trace" ? ` class="dry"` : ""}>${x || "–"}</b>`),
+      small = (...x) =>
+        x
+          .filter(Boolean)
+          .map((y) => `<small>${y}</small>`)
+          .join(""),
+      share = (some, all, by) => (some === NONE ? `all after ${by}` : some === all ? `all by ${by}` : `${some} by ${by}`);
+    let wet = false;
     const rows = list
       .map((c) => {
         const s = D.sites[c],
@@ -464,20 +474,24 @@
             ? `${g(got.in)}" reported (24 h)`
             : own
               ? `${g(own.ml)}" on the report, our call`
-              : m?.nbm != null
+              : m?.nbm >= 0.2
                 ? `${amount(m.nbm)} on the report (NBM, 24 h)`
                 : "",
           /* To first chair, so nothing between the 5 am report and the lifts drops out; then the part the report itself can hold. */
           since = t ? `${g(t.inches[0])}"` : sum(c, 0, 1),
+          lifts = t ? `${g(t.inches[1])}"` : sum(c, 2, 3),
           by5 =
             got?.since != null
               ? `${g(got.since)}" of it reported by 5 am`
               : t
                 ? `our split${t.report != null ? `, ${g(t.report)}" of it by 5 am` : ""}`
-                : part(c, 0) && since && since !== '0"'
-                  ? `${part(c, 0)} of it by 5 am`
-                  : "";
-        return `<div class="nx"><h3>${esc(s.name)}</h3><p><b>${since || "–"}</b><small>${by5}</small><small>${total}</small></p><p><b>${t ? `${g(t.inches[1])}"` : sum(c, 2, 3) || "–"}</b><small>${t ? "our split of the day" : part(c, 2) && part(c, 3) ? `${part(c, 2)} by noon` : ""}</small></p><div class="wx">${
+                : part(c, 0) && since && ![NONE, "Trace"].includes(since)
+                  ? share(part(c, 0), since, "5 am")
+                  : "",
+          noon = t ? "our split of the day" : part(c, 2) && lifts && ![NONE, "Trace"].includes(lifts) ? share(part(c, 2), lifts, "noon") : "",
+          dry = since === NONE && lifts === NONE;
+        wet ||= !dry || total;
+        return `<div class="nx"><h3>${esc(s.name)}</h3>${dry ? `<p class="both">${snow(NONE, "Dry")}${small(total)}</p>` : `<p>${snow(since, "None")}${small(since === NONE ? "" : by5, total)}</p><p>${snow(lifts, "None")}${small(lifts === NONE ? "" : noon)}</p>`}<div class="wx">${
           w
             ? `<span class="tag ${w.tag}">${TAG[w.tag]}</span><span>${esc(cap(w.why.join(", ")))}</span><small>${minus(w.lo)} to ${minus(w.hi)}°, feels ${minus(w.feel)}° midday, gusts ${w.gust} mph</small>`
             : `<small>No full NWS forecast for this day.</small>`
@@ -486,8 +500,8 @@
       .join("");
     const R = D.next.runs,
       runs = [R.hrrr && `HRRR ${mt(R.hrrr)}`, R.nbm && `NBM ${mt(R.nbm)}`].filter(Boolean).join(" and ");
-    return `<section class="band" id="next"><h2>${esc(dayName(d))}</h2>${say}
-    <div class="nexts"><div class="nx head"><span></span><span>New since lifts closed</span><span>While lifts run</span><span>What it's like outside</span><span>Sun by the hour, 9 am to 3 pm</span></div>${rows}</div>
+    return `<section class="band" id="next"><h2>${esc(dayName(d))}</h2>${say}${wet ? "" : `<p class="sub">Dry everywhere: no new snow in the forecast.</p>`}
+    <div class="nexts${wet ? "" : " nosnow"}"><div class="nx head"><span></span>${wet ? "<span>New since lifts closed</span><span>While lifts run</span>" : ""}<span>What it's like outside</span><span>Sun by the hour, 9 am to 3 pm</span></div>${rows}</div>
     ${list.some((c) => (D.sites[c].days || []).find((x) => x.d === d)?.light) ? `<p class="small suns-key"><span class="suns"><i class="good"></i></span> sun <span class="suns"><i class="soft"></i></span> some shadow <span class="suns"><i class="flat"></i></span> flat light</p>` : ""}<details class="how"><summary>How to read this</summary><p class="small">${
       runs
         ? `Snow ranges run from the lower to the higher of two short-range models (${runs}). New since lifts closed runs from 4 pm ${wd(plus(d, -1))} to first chair, about 9 am ${wd(d)}; the 24-hour number stops at the morning report, about 5 am. Lifts run 9 am to 4 pm. TR is a trace, under a quarter inch. Only NBM gives the 24-hour number, from another part of that model, so the two can differ a little.`
