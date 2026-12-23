@@ -1961,6 +1961,8 @@ read as a warning. A cell with warned rows and under 5 not-warned rows is droppe
 3. **No useful warning:** lift's range tops out under 1.15.
 4. **Not decided:** anything else. Never worded as "they don't warn".
 
+**Which window can lead to a proposal (fixed before the run):** a change to a brief needs days 1 to 2 to read "They warn". If only days 3 to 5 does, that is reported and watched live, and nothing is proposed from it.
+
 **Only if they warn, what to do with it.** On warned rows, compare the average miss of N with the average miss of the halfway number, (N + E) / 2, same redraws. Range of the difference wholly below 0: **"start at the middle"** may be
 proposed. Otherwise a proposal may touch only the odds or the high end. If they do not warn, this is printed as a description.
 
