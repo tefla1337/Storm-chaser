@@ -217,5 +217,7 @@ The GitHub link: Aybars, Dec 14.
     the picture by eye. No rule card changed.
   - `m7`, from 2026-12-23 (the merge commit of the PR that added the split check to `pipeline/fam_total.py`; correct the date if it
     merges later): a new card, "ECMWF and GEFS far apart, 3 to 8 days out" (`model-trust.md`). No existing card changed.
+  - `m8`, from 2026-12-23 (the merge commit of the PR that added `pipeline/snow_hours.py`; correct the date if it merges
+    later): the short-range look (§1) can read HRRR and NBM snow by the hour from `flow` `latest/hours.md`. No rule card changed.
 - Not `research/PLAN.md` §7's replay `method` (`pb-<main SHA>+<model ID>`): that labels replay rows by playbook
   copy; here `m…` maps to its `main` SHA in this log, and `writer`'s model is the same model ID shortened.
