@@ -61,6 +61,18 @@ jobs:
       - name: Copy the pages
         run: rsync -a --delete --exclude data --exclude .git --exclude README.md main/app/ site/
 
+      # The experimental wind and sun maps: a finished page kept on its own branch (its README), 49 MB, so main and `site` don't carry it. Without it the app
+      # shows no link to it (app_data.py looks for the folder).
+      - name: Copy the storm maps
+        continue-on-error: true
+        timeout-minutes: 3
+        run: |
+          cd main
+          git fetch -q --depth 1 origin storm-maps || { sleep 10; git fetch -q --depth 1 origin storm-maps; }
+          mkdir ../maps-new
+          git archive FETCH_HEAD maps | tar -x -C ../maps-new
+          mv ../maps-new/maps ../site/maps
+
       # A failure here keeps the last good maps and still lets the rest update; the job ends red.
       - name: Flow and snowfall maps
         id: maps
@@ -97,6 +109,7 @@ jobs:
           echo "The forecast web app as published (generated). Written by \`.github/workflows/app.yml\` on main; one force-pushed commit, no history. Edit \`app/\` on main instead." > README.md
           rm -rf .git
           git init -q -b site
+          echo /maps/ >> .git/info/exclude
           git config user.name "forecast-app"
           git config user.email "actions@users.noreply.github.com"
           git add -A

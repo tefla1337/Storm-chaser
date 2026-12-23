@@ -1387,7 +1387,7 @@
       flow = noon(stand || c);
     const F = s.fell,
       total = F.days.reduce((a, x) => a + (x.in || 0), 0);
-    el.innerHTML = `<div class="two"><div><h3>Models by morning report</h3><p class="small">New snow in the 24 hours to each morning. A wide gap between marks means the models disagree.${D.runs.utah?.[c] && M.some((m) => m.one) ? " Where the European and American lines overlap on the Utah chart, one triangle stands for both." : ""}${s.proxy ? ` The Utah chart is for ${esc(s.proxy)}, a few miles away.` : ""}</p><div class="legend">${used.map(([k, n]) => `<span><svg viewBox="0 0 14 14">${mark(k, 7, 7)}</svg>${n}</span>`).join("")}</div>${M.length ? `<p class="unit">Inches of new snow, 24 hours to 5 am</p><svg id="models" height="250"></svg>` : "<p>No current model numbers.</p>"}
+    el.innerHTML = `${stormMaps(c)}<div class="two"><div><h3>Models by morning report</h3><p class="small">New snow in the 24 hours to each morning. A wide gap between marks means the models disagree.${D.runs.utah?.[c] && M.some((m) => m.one) ? " Where the European and American lines overlap on the Utah chart, one triangle stands for both." : ""}${s.proxy ? ` The Utah chart is for ${esc(s.proxy)}, a few miles away.` : ""}</p><div class="legend">${used.map(([k, n]) => `<span><svg viewBox="0 0 14 14">${mark(k, 7, 7)}</svg>${n}</span>`).join("")}</div>${M.length ? `<p class="unit">Inches of new snow, 24 hours to 5 am</p><svg id="models" height="250"></svg>` : "<p>No current model numbers.</p>"}
       <details><summary>Show the numbers</summary><div class="scroll"><table class="tbl"><thead><tr><th>Morning</th>${used.map(([, n]) => `<th class="n">${n.replace(/ \(.+| forecast grid| members/g, "")}</th>`).join("")}<th class="n">Low / high</th><th class="n">Gust</th></tr></thead><tbody>${M.map((m) => `<tr><td>${wd(m.d)} ${md(m.d)}</td>${used.map(([k]) => `<td class="n">${m[k] == null ? "–" : (m.about && (k === "gefs" || k === "ecmwf") ? "≈" : "") + m[k].toFixed(1) + '"'}</td>`).join("")}<td class="n">${m.lo ?? "–"} / ${m.hi ?? "–"}°</td><td class="n">${m.gust ?? "–"} mph</td></tr>`).join("")}</tbody></table></div><p class="small">Low, high and gust are the NBM's for 6 am to 6 am, from its run of ${D.runs.nbm_temps ? mt(D.runs.nbm_temps) : "the last day"}; its snow is from the run of ${D.runs.nbm ? mt(D.runs.nbm.run) : "the last day"}.</p></details></div>
     <div><h3>Hour by hour, short range</h3>${s.hourly?.length ? `<p class="small">Average of the short-range (RRFS) ensemble, run of ${mt(D.runs.rrfs[c], { weekday: "short", hour: "numeric" })}. Shaded: lifts running, about 9 am to 4 pm.${s.proxy ? ` Read at ${esc(s.proxy)}, a few miles away.` : ""}</p><p class="unit">Inches of new snow each hour</p><svg id="hours" height="250"></svg><p id="split" class="small"></p>` : `<p class="small">${c === "GTFM" ? "We don't fetch the short-range ensemble for Targhee." : "No checked run in the last 36 hours."}</p>`}</div></div>
   <div class="block"><h3>Weather on the mountain</h3><p class="small">NWS ${esc(D.runs.nws?.[c]?.office)} forecast grid${D.runs.nws?.[c]?.ft ? `, at ${D.runs.nws[c].ft.toLocaleString("en-US")} ft` : ""}. Each column is the 6 hours from the time shown.</p>${
@@ -1457,6 +1457,28 @@
       return `<g data-tip="${esc(`<b>${wd(m.d)} ${md(m.d)} report</b>${v.map(([k, l]) => `${k === "gefs" && m.one ? "European and American (lines overlap)" : l}: ${m.about && (k === "gefs" || k === "ecmwf") ? "≈" : ""}${m[k].toFixed(1)}"`).join("<br>")}`)}"><rect x="${x - w / 2}" y="0" width="${w}" height="${H + 34}" fill="transparent"/><line x1="${x}" x2="${x}" y1="${Y(Math.max(...n))}" y2="${Y(Math.min(...n))}" stroke="var(--soft)" stroke-width="6" stroke-linecap="round"/>${v.map(([k]) => mark(k, x, Y(m[k]))).join("")}<text x="${x}" y="${H + 18}" text-anchor="middle">${w < 34 ? wd(m.d)[0] : wd(m.d)}</text><text x="${x}" y="${H + 34}" text-anchor="middle">${num(m.d)}</text></g>`;
     }).join("")}</g>`;
   }
+  /* The wind and sun maps are a page of their own (branch storm-maps), too big to save on the phone. */
+  const STORM_MAPS = {
+    CABTP: [["winterpark", "Winter Park"]],
+    SCEC2: [["abasin", "A-Basin"]],
+    CO070: [["copper", "Copper"]],
+    STORM: [["steamboat", "Steamboat"]],
+    SMASS: [
+      ["snowmass", "Snowmass"],
+      ["highlands", "Aspen Highlands"],
+    ],
+    CLN: [
+      ["altabird:Alta", "Alta"],
+      ["altabird:Snowbird", "Snowbird"],
+    ],
+    JHRV: [["jackson", "Jackson Hole"]],
+  };
+  const stormMaps = (c) =>
+    D.maps && STORM_MAPS[c]
+      ? `<div class="block try"><h3>Where to ski on the mountain <em>Experimental</em></h3><p class="small">A 3D map of which slopes the wind likely fills or strips and where the sun gets to, with runs and ratings. You pick the kind of day and the wind. Not tested yet: compare it with what you find.${SET ? " It needs a signal." : ""}</p>${
+          SET ? "" : STORM_MAPS[c].map(([k, n]) => `<a class="btn" href="maps/?m=${k}">Open ${esc(n)}</a>`).join(" ")
+        }</div>`
+      : "";
   /* Copper and Winter Park only: the two hills where HRRR's wind passed a test against the summit's own weather station (pipeline/app_wind.py). */
   function topWind(w) {
     const h = w.hours.filter((x) => Date.parse(x.t) > Date.now() - 36e5),

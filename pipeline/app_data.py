@@ -686,6 +686,7 @@ def main(argv=None):
         return 1
     out = pathlib.Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
+    data["maps"] = (out.parent / "maps" / "index.html").exists()           # the storm maps' own page, copied in by app.yml: no page, no link
     (out / "app.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print("app.json", (out / "app.json").stat().st_size, "bytes; brief", data["brief"]["day"], "; problems", len(data["problems"]))
     return 0
