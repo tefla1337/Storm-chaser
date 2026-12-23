@@ -2,6 +2,7 @@ run_utc,site,part,status,detail
 2026112000,*,A,members,n=5 listed besides the control: m001 m002 m003 m004 m005
 2026112000,*,A,fetch,requests=308 MB=90.0
 2026112000,*,A,done,"requests=308 MB=90.0 fetches=1 leads=6,7,8,11,12,13,30,31,32,35,36,37,54,55,56,59,60"
+2026112000,*,A,fill,612 rows added at CABTP-resort CO070-resort SCEC2-resort; requests=306 MB=90.0; 0 stored values differ from the file now
 2026112000,CABTP,B,absent,"no picture on the plumes branch when first checked; the run is older than the pictures' 4 days, so one may have come and gone"
 2026112000,CLN,B,absent,"no picture on the plumes branch when first checked; the run is older than the pictures' 4 days, so one may have come and gone"
 2026112000,CO070,B,absent,"no picture on the plumes branch when first checked; the run is older than the pictures' 4 days, so one may have come and gone"
@@ -12,6 +13,7 @@ run_utc,site,part,status,detail
 2026112006,*,A,members,n=5 listed besides the control: m001 m002 m003 m004 m005
 2026112006,*,A,fetch,requests=326 MB=94.7
 2026112006,*,A,done,"requests=326 MB=94.7 fetches=1 leads=1,2,5,6,7,24,25,26,29,30,31,48,49,50,53,54,55,60"
+2026112006,*,A,fill,648 rows added at CABTP-resort CO070-resort SCEC2-resort; requests=324 MB=94.7; 0 stored values differ from the file now
 2026112006,CABTP,B,absent,"no picture on the plumes branch when first checked; the run is older than the pictures' 4 days, so one may have come and gone"
 2026112006,CLN,B,absent,"no picture on the plumes branch when first checked; the run is older than the pictures' 4 days, so one may have come and gone"
 2026112006,CO070,B,absent,"no picture on the plumes branch when first checked; the run is older than the pictures' 4 days, so one may have come and gone"
@@ -19,9 +21,12 @@ run_utc,site,part,status,detail
 2026112006,SCEC2,B,absent,"no picture on the plumes branch when first checked; the run is older than the pictures' 4 days, so one may have come and gone"
 2026112006,SMASS,B,absent,"no picture on the plumes branch when first checked; the run is older than the pictures' 4 days, so one may have come and gone"
 2026112006,STORM,B,absent,"no picture on the plumes branch when first checked; the run is older than the pictures' 4 days, so one may have come and gone"
+2026112006,*,H,fetch,requests=24 MB=8.1
+2026112006,*,H,done,"requests=24 MB=8.1 fetches=1 leads=1,2,5,24,25,26,29,30"
 2026112012,*,A,members,n=5 listed besides the control: m001 m002 m003 m004 m005
 2026112012,*,A,fetch,requests=254 MB=79.1
 2026112012,*,A,done,"requests=254 MB=79.1 fetches=1 leads=1,18,19,20,23,24,25,42,43,44,47,48,49,60"
+2026112012,*,A,fill,504 rows added at CABTP-resort CO070-resort SCEC2-resort; requests=252 MB=79.1; 0 stored values differ from the file now
 2026112012,CABTP,B,absent,"no picture on the plumes branch when first checked; the run is older than the pictures' 4 days, so one may have come and gone"
 2026112012,CLN,B,absent,"no picture on the plumes branch when first checked; the run is older than the pictures' 4 days, so one may have come and gone"
 2026112012,CO070,B,absent,"no picture on the plumes branch when first checked; the run is older than the pictures' 4 days, so one may have come and gone"
@@ -29,9 +34,12 @@ run_utc,site,part,status,detail
 2026112012,SCEC2,B,absent,"no picture on the plumes branch when first checked; the run is older than the pictures' 4 days, so one may have come and gone"
 2026112012,SMASS,B,absent,"no picture on the plumes branch when first checked; the run is older than the pictures' 4 days, so one may have come and gone"
 2026112012,STORM,B,absent,"no picture on the plumes branch when first checked; the run is older than the pictures' 4 days, so one may have come and gone"
+2026112012,*,H,fetch,requests=12 MB=4.5
+2026112012,*,H,done,"requests=12 MB=4.5 fetches=1 leads=1,23,24,25"
 2026112018,*,A,members,n=5 listed besides the control: m001 m002 m003 m004 m005
 2026112018,*,A,fetch,requests=236 MB=72.4
 2026112018,*,A,done,"requests=236 MB=72.4 fetches=1 leads=12,13,14,17,18,19,36,37,38,41,42,43,60"
+2026112018,*,A,fill,468 rows added at CABTP-resort CO070-resort SCEC2-resort; requests=234 MB=72.3; 0 stored values differ from the file now
 2026112018,CABTP,B,absent,"no picture on the plumes branch when first checked; the run is older than the pictures' 4 days, so one may have come and gone"
 2026112018,CLN,B,absent,"no picture on the plumes branch when first checked; the run is older than the pictures' 4 days, so one may have come and gone"
 2026112018,CO070,B,absent,"no picture on the plumes branch when first checked; the run is older than the pictures' 4 days, so one may have come and gone"
@@ -39,3 +47,5 @@ run_utc,site,part,status,detail
 2026112018,SCEC2,B,absent,"no picture on the plumes branch when first checked; the run is older than the pictures' 4 days, so one may have come and gone"
 2026112018,SMASS,B,absent,"no picture on the plumes branch when first checked; the run is older than the pictures' 4 days, so one may have come and gone"
 2026112018,STORM,B,absent,"no picture on the plumes branch when first checked; the run is older than the pictures' 4 days, so one may have come and gone"
+2026112018,*,H,fetch,requests=6 MB=2.9
+2026112018,*,H,done,"requests=6 MB=2.9 fetches=1 leads=14,38"
