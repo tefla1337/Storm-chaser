@@ -11,7 +11,7 @@ process, advocate.
 ## Open
 
 - [accuracy] **Our snow ranges do not widen with distance, and nothing in the instructions says they should.** *Evidence:* logged ranges run 0.5 to 1.7 times the most likely at days 1 to 2, 3 to 5 and 6 to 8 alike; on three past winters 80% took 0.47 to 1.63, 0.34 to 1.91 and
-  0.18 to 2.26 (water; `research/backtest.md`, "How wide should a range be"). *Proposal:* that section's, waiting on Aybars. The scorecard's lead slices (2 to 3, 4 to 7) can check it on our own calls at the first reading. (Claude, Dec 22)
+  0.18 to 2.26, less for the big ones (water; `research/backtest.md`, "How wide should a range be"). *Proposal:* that section's, waiting on Aybars. The scorecard's lead slices (2 to 3, 4 to 7) can check it on our own calls at the first reading. (Claude, Dec 22)
 - [accuracy] **The past winters hold too few storms for most wind claims.** *Evidence:* of six claims tried at three mountains on 2021-26, one passed (A1), one was too thin. A real 25% miss
   would have passed 7 to 9 times in 100 for A2 (`research/PLAN.md` §15) and 7 to 21 for A1 (§12); a 50% miss 24 to 52 and 24 to 70. Each round costs a design, a scorer and two reviews. *Proposal:*
   before the next claim is designed, work out its counts and its chance of passing on invented reports, and put that to Aybars first, so a round likely to end in "not shown" is his choice. (Claude, Dec 22)

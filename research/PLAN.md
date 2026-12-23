@@ -1908,7 +1908,7 @@ it is. (3) The gauge's own error is inside the widths. (4) Not a grade of the Ut
 | Too narrow / about right / too wide / not settled | 0 / 0 / 10 / 90 | 6 / 4 / 0 / 90 | 85 / 0 / 0 / 15 | 100 / 0 / 0 / 0 | 100 / 0 / 0 / 0 |
 | Stretched: works / holds, not shown better / does not hold | 0 / 88 / 12 | 0 / 92 / 8 | 0 / 100 / 0 | 32 / 65 / 3 | 96 / 1 / 3 |
 So "too narrow" is found when it is real, "about right" will almost never be shown even if true, and "not settled" most likely means the ensemble is near honest. Refitted ranges hold about 78 to 79% here, not 80, because two winters set each fit.
-The real count is smaller: 374 windows at days 3 to 5 before the factor, 239 and 275 in the others. **"Works" was loosened twice on tries like these, before any real result** (it began at 75 to 85% and every winter 65 to 92%, which failed an honest refit more often than not).
+Before the factor the real count is 374 windows at days 3 to 5, 239 and 275 in the others (corrected after the run: with it, 823, 565 and 735). **"Works" was loosened twice on tries like these, before any real result** (it began at 75 to 85% and every winter 65 to 92%, which failed an honest refit more often than not).
 **"Follow the day's spread" can also be won by differences between places,** not only between days.
 
 ### Part 2: this winter's Utah ranges (read once, on or after Apr 30 2027)
@@ -1923,7 +1923,7 @@ The real count is smaller: 374 windows at days 3 to 5 before the factor, 239 and
 
 **Built in** `pipeline/range_width.py`: `counts` and `briefs` read no result; `past` refuses without `--reviewed`; `utah` prints counts, and refuses to read before Apr 30. Tests: `pipeline/test_range_width.py`, invented data.
 **Order of work:** (1) these rules and the code reviewed; (2) one run; (3) the reading, `research/backtest.md`, "How wide should a range be". One PR, one builder and one reviewer on different models.
-**Done Dec 22 (Part 1):** scored at 4cd9f25; the ensembles' own range too narrow in all three windows; the fixed share holds, not shown better; our briefs narrower than it on both sides from day 3.
+**Done Dec 22 (Part 1):** scored at 4cd9f25; the ensembles' own range too narrow in all three windows; the fixed share holds, not shown better; our briefs narrower than it on both sides from day 3, though not for 1.00"+ middles at days 3 to 5 (a cut made after the result).
 
 ## Order
 1. Done Dec 15: the archive probe; the Rendezvous Bowl record; the first extraction sample (result and next
