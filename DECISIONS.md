@@ -14,6 +14,7 @@ without new evidence, and name the line you're challenging when you do.
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
 ## 2026-12-23
+- A "live trip" is a Tier 1 or 2 trip 3 days out or less whose draft call is GO or WATCH, or is a SKIP whose range of snow still to come reaches a trip's inches at its top. It gets the avalanche and road lines and, at 2 to 3 days out, one blind second forecast; any other SKIP, or a window he ruled out, gets none (Claude's proposal; accepted by merging the PR that added this line). → `pipeline/SCAN.md` "Draft call and live trips"
 - The app opens with no signal from the last forecast the phone saved, and says from when it is (Aybars, PR 170: "do a final independent check and then merge it"). → `app/sw.js`
 - On Ski days a dry stretch reads "Dry" or "None", not zeros, and the snow columns go away when it is dry everywhere; the Outlook title always says something about the weather (Aybars, app feedback, Dec 23). → `app/app.js`
 - The app replaces the daily brief: our words, snow numbers and calls are written twice a day (about 10 am and 5:15 pm MT), plus a short 5 am check on days a GO or WATCH covers; model numbers refresh hourly without Claude; earlier updates and what changed can be seen in the app. Both formats run Dec 27 to Jan 2 and the brief stops Jan 3 with his yes (decision card, "Two written updates a day"). Replaces the evening-only plan of Dec 22 and its separate trial week. → plan: https://claude.ai/artifact/LGDZ9WtnygXGxsBWwJh8KJ
