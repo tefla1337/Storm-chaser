@@ -126,15 +126,17 @@ Data work only: no forecast, no brief, no overview, no radar line.
 **Moved to the evening:** the brief and picture, every forecast, timing, `nws` and Jackson shadow row, expert posts and their log, avalanche and road lines, the short-range trial, the overview, the radar line, the "Did you ski" question and the issue record.
 
 ## 5. What each run logs
-**Provisional: a proposal with the grading thread.** Its reviewed rule replaces this table before any evening row is graded.
+**Labels agreed with the grading thread (Dec 23), not merged.** Its reviewed rule replaces this table before any evening row is graded.
 
 | Run | `writer` ends | Writes |
 |---|---|---|
 | Evening | `/evening` | Everything `SCAN.md` Write step 3 and 4 ask for. `issued` = that evening's date; first report morning = tomorrow or later |
 | 5 am check | `/5am` | A `call` row, only when the call or pick changed. No forecast row |
 | Morning log | none | `reported.csv`, `reported_check.csv`, `opensnow-model` and `did` rows, copied chat rows |
-| Catch-up | `/catchup` | As the evening, `issued` and `time` = when it runs, never backdated; first report morning = tomorrow or later from then |
+| Catch-up | `/evening-late` | As the evening, `issued` and `time` = when it runs, never backdated; first report morning = tomorrow or later from then |
 
+- **Done marker:** the last commit heads the overview `## Overall (YYYY-MM-DD, evening)`; the missed-run alert looks for it. A catch-up uses the same heading.
+- During the trial every row's `writer` ends `/evening-trial`.
 - An evening run that starts late but before midnight is still `/evening`. After midnight it is a catch-up, and its file is named for the day it runs. That evening's normal write-up then replaces the file; the catch-up's rows stay.
 - The expert log's `scan` column has only `morning` and `afternoon`: the evening writes `afternoon`.
 - Tomorrow's report counts snow since 5 am today, so an evening row for it is partly a report of what fell. The [NWS row](SCAN.md#expert-rows) for that window comes from a grid issued before 11 am, or is refused. Paste what the script prints.
@@ -177,7 +179,7 @@ Accuracy is not a measure: seven evenings can't show it.
 4. No code change, and no edit to `SCAN.md`, `CLAUDE.md` or `PROJECT_INSTRUCTIONS.md`.
 
 ### Switch, in one PR, after his yes
-1. **`pipeline/SCAN.md`:** Run order "Morning" and "Afternoon" point here; "Afternoon second look" goes, and Write step 1's format gains the Tomorrow section; bump **Method version** (what a forecast reads changes) with its line in `SCAN-NOTES.md`; add `evening`, `5am` and `catchup` to the `writer` list. This file loses its draft line and section 6.
+1. **`pipeline/SCAN.md`:** Run order "Morning" and "Afternoon" point here; "Afternoon second look" goes, and Write step 1's format gains the Tomorrow section; bump **Method version** (what a forecast reads changes) with its line in `SCAN-NOTES.md`; add `evening`, `evening-late` and `5am` to the `writer` list. This file loses its draft line and section 6.
 2. **`pipeline/score_forecasts.py`:** `WRITER_RUNS` (and its test) gets the same three, or their labels print "(malformed)". Plus whatever the grading rule needs.
 3. **`pipeline/brief_check.py`:** `SECTIONS` gets "Tomorrow"; days ahead start tomorrow, so a GO already skied asks for nothing (`IMPROVE.md`); the "yesterday's afternoon update" check and the "Afternoon look:" footer label go.
 4. **`pipeline/app_data.py`, `app/app.js`:** show the Tomorrow and 5 am check sections, which `brief()` now drops; `oldWords` turns at about 7 pm, not 1 pm.
