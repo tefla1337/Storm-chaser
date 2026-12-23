@@ -14,6 +14,7 @@ without new evidence, and name the line you're challenging when you do.
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
 ## 2026-12-23
+- The rules for reading the fall's RRFS and HRRR runs at Copper, A-Basin and Winter Park against snow gauges are fixed, and the fall gets read once under them before Jan 3 (decision card for PR 161, option "Merge, then grade the fall"). → `research/PLAN.md` §18
 - The app reads flat light hour by hour from HRRR's direct sun, for the day or two it covers, instead of guessing from cloud and snow (card for PR 162, "Merge it"). → `pipeline/app_light.py`, `research/light_check.py`
 - When ECMWF and GEFS are far apart 3 to 8 days out, the brief shows both and starts the most likely at the middle, never at GEFS alone; in Colorado the middle is rounded to ECMWF's side (drafted on the card for PR 149, option "Merge and draft the rule"; merged on his yes, PR 150). → `playbook/model-trust.md` "ECMWF and GEFS far apart"
 - The Alta big-day warning is logged daily and not shown in briefs for now; scored by Apr 30 2027, or sooner at 20 warned rows, before it can earn a place (card for PR 157, "Merge and log it quietly"). Replaces the "shown at Alta" part of the line below. → `TODO.md`, `research/backtest.md` "Do the ensembles warn of big days?" item 7

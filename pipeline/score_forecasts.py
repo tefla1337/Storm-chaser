@@ -422,8 +422,8 @@ Copper, A-Basin and Winter Park at the resort, site <CODE>-resort (rrfs_save.py 
   built by the same code (windows, run choice, member rule, clocks, no-row rules) from <CODE>-resort instead of <CODE>. Own
   keys in the same two ledgers. Nothing switches over: no other row, table, pairing set or count reads them, and the Utah
   plume's rows (rrfs-utah) stay at the picture's point. A run saved before the point was added gives no row.
-  Runs before 2026-12-11 00z (RESORT_FIRST_RUN; the run's start, not the day it is scored on) are saved but not scored
-  until their reading rules are fixed in research/PLAN.md.
+  Runs before 2026-12-11 00z (RESORT_FIRST_RUN; the run's start, not the day it is scored on) are saved but never
+  scored here: they are read once, on their own page (research/PLAN.md §18).
   "RRFS and HRRR at two points" on the scorecard: only site-days where both points have a scored row from the same run and
   label; water by label, snow on counted reports; never pooled over sites; RRFS_THIN applies. A parallel check, not a test.
   The nearer point differs by gauge, so distances are printed. Which point a later review leans on is settled by geography,
