@@ -7,8 +7,8 @@ which also covers the charts and maps drawn after the page. It judges drawing, n
 loaded, so another company's slow server can't hold up a forecast. A Chrome that doesn't start gets one more try.
 --no-signal instead opens the site once, lets it save its copy (app/sw.js), stops answering, and opens every tab again from that copy. app.yml runs it on
 pull requests only: a phone copy that stopped working must not hold back a forecast.
---maps taps through every map: each layer, area, model and snow ratio, and the oldest run kept. A map passes when the page says it finished drawing, it isn't
-one flat color, and the graphics card reported no error. The first check can't see maps, because Chrome there has no WebGL. On a pull request a map that
+--maps taps through every map: each layer, area and snow ratio, and each model with its newest and oldest run kept. A map passes when the page says it
+finished drawing, it isn't one flat color, and the graphics card reported no error. The first check can't see maps, because Chrome there has no WebGL. On a pull request a map that
 doesn't draw fails the check; when publishing, the page still goes out and the job ends red.
 """
 import concurrent.futures as cf
@@ -133,23 +133,27 @@ MAPS = """(async () => {
       const box = cv.closest(".map"), all = box.closest("#snow") || box.parentElement, on = (q) => [...all.querySelectorAll(q)].filter(shown);
       const judge = async (name) => {
         const says = () => box.querySelector(".when").textContent, gone = () => /didn't load/.test(says());
-        await until(async () => cv.dataset.drawn || gone(), 20);
+        stuck = !(await until(async () => cv.dataset.drawn || gone(), 15));
         const err = f.contentWindow.eval("typeof gpu === 'undefined' || !gpu ? 0 : gpu.gl.getError()");
         const why = gone() ? "didn't load" : !cv.dataset.drawn ? "never finished" : err ? `graphics error ${err}` : colors(cv) < 12 ? "is blank" : "";
         if (why) bad.push(`${name} ${why}`);
-        n++;
+        out.count = (out.count || 0) + 1;
       };
-      const tap = async (b, name) => { delete cv.dataset.drawn; box.querySelector(".when").textContent = ""; b.click(); await judge(`${name}${b.textContent.trim()}`); };
-      let n = 0;
+      const tap = async (b, name) => { if (stuck) return; delete cv.dataset.drawn; box.querySelector(".when").textContent = ""; const what = name + b.textContent.trim(); b.click(); await judge(what); };
+      let stuck = false; // after a map that never finishes, the rest of its set is skipped, so the report still arrives
       await judge("first map");
       for (const l of on("[data-layer]").length ? on("[data-layer]") : [null]) {
         const name = l ? `${l.textContent.trim()}, ` : "snow, ";
         if (l) await tap(l, "");
-        for (const kind of ["ratio", "model", "view", "a"]) for (const b of on(`[data-${kind}]`)) await tap(b, name);
-        const runs = on("[data-run]");
-        if (runs.length > 1) { await tap(runs.at(-1), `${name}run `); await tap(on("[data-run]")[0], `${name}run `); }
+        for (const kind of ["ratio", "view", "a"]) for (const b of on(`[data-${kind}]`)) await tap(b, name);
+        for (const m of on("[data-model]").length ? on("[data-model]") : [null]) {
+          if (m) await tap(m, name);
+          const runs = on("[data-run]"), by = m ? `${name}${m.textContent.trim()}, run ` : `${name}run `;
+          if (runs.length > 1) { await tap(runs.at(-1), by); await tap(on("[data-run]")[0], by); }
+        }
       }
-      out.count = (out.count || 0) + n;
+      const zoom = all.querySelector("#zoom");
+      if (zoom) { await tap(zoom, "snow, "); await tap(zoom, "snow, "); }
     }
     out[tab] = bad.length ? bad.join("; ") : maps.length || tab === "days" ? null : "no map on it";
   }
