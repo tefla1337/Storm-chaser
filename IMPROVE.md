@@ -10,11 +10,9 @@ process, advocate.
 
 ## Open
 
-- [build] **The check before publishing the app never sees a map.** *Evidence:* GitHub's Chrome has no WebGL the way `app_open.py` starts it, so every map there said "This map didn't load" while all six tabs passed (found Dec 23 on PR 170). A change that broke only the maps would be published.
-  *Proposal:* once PR 170 is merged, start Chrome with software WebGL in both checks, and fail a pull request, not a publish, when a map doesn't draw: one bad map should not hold back a forecast. (Claude, Dec 23)
 - [accuracy] **Snowbird's OpenSnow number and its own page disagreed by 4" on a storm morning (spot-check mismatch, Dec 23).** *Evidence:* OpenSnow's snow-report showed Snowbird 14" in 24 h, "Reported at 5:38am"; snowbird.com showed 24 Hour 10" and Overnight (4 pm - 9 am) 4" at its 06:00 update, base 62" vs 59" (`live/reported_check.csv`). OpenSnow's 5-day total (21") equals 7" + 14", so its 14" is not a 48 h figure. Alta, next door, reported 12". *Proposal:* keep the logged 14" (the scored source is OpenSnow's page); at the Christmas storm check both again, and if Snowbird's own page keeps differing on snow mornings, note in `pipeline/obs.json` which number Snowbird's "report" means. Snowbird is not a scored stake, so no score moves. (Claude, Dec 23)
 - [accuracy] **Wind-loading maps look more certain than their evidence.** *Evidence:* a 3D page now colors eight mountains by which slopes a storm's wind likely loads or strips. Against a NASA snow-depth flight (Apr 19 2019) the method barely passed at Copper and failed at Breckenridge and A-Basin (averaged with a WindNinja wind simulation it now matches better, correlation 0.18 to 0.24 over the three, mostly from Breckenridge; A-Basin still weak), and that whole-winter depth can't separate wind from sun or say anything about one storm.
-  Local claims written down first mostly fit (Spaulding, Highland Bowl), but they are few and vague. Nobody but its author has reviewed it. *Proposal:* keep it out of briefs and the app until it has a review and some ski days behind it: before a day after a windy storm, name two open areas, one likely deeper and one thinner, ask Aybars which was, and log it. Read it after ten such days; if it is right no more than about half the time, drop it. (Claude, Dec 23)
+  Local claims written down first mostly fit (Spaulding, Highland Bowl), but they are few and vague. Nobody but its author has reviewed it. *Proposal:* it goes into the app now, labelled experimental, with the review alongside (Aybars, Dec 23); keep it out of briefs, and keep the label, until the review's fixes are in and some ski days are behind it. Before a day after a windy storm, name two open areas, one likely deeper and one thinner, ask Aybars which was, and log it. Read it after ten such days; if it is right no more than about half the time, drop it. Two gaps to close first: speed on top is only corrected at Copper and Berthoud Pass, so elsewhere the maps should follow wind direction only; and the page can't yet see closed terrain, though the resorts' own run lists carry it for all but Aspen's mountains (`make/rate.py` on branch `storm-maps`). (Claude, Dec 23)
 - [accuracy] **`fam_total.py` can print NO FIGURE where a range is right.** *Evidence:* when a wide hidden-line reading contradicts the clear readings beside it, the total is dropped (PR 165 review, made-up files only; none in 2,072 real totals).
   *Proposal:* no work until a brief hits it; then fall back to the range the clear readings allow, and add the case as a test. (Claude, Dec 23)
 - [accuracy] **On the scorecard, resort-point water is graded against the wrong gauge for two hills.** *Evidence:* Winter Park's resort point is 9.0 km from its only gauge, at Berthoud Pass; A-Basin's
@@ -35,11 +33,6 @@ process, advocate.
   A quarter above NBM on a Utah chart is not the same thing: it was met on 6 of 13 windows this December, against 18% in the test. *Since:* rechecked on NBM's snow at Alta, where the last two winters alone don't show it; logged daily and not shown (Aybars, PR 157). *Proposal:* score it by Apr 30 2027 or at 20 warned rows (`TODO.md`), and only then ask whether it belongs in a brief. (Claude, Dec 22)
 - [accuracy] **The new week-out ranges are tested on water, not on our own snow calls.** *Evidence:* `playbook/model-trust.md`, "Ranges widen with distance": past gauges, 3-morning totals only; snow adds the ratio's doubt, and our most likely may be better or worse than the
   ensemble's middle. *Proposal:* at the scorecard's first reading, set the range hits of its 4 to 7 day slice beside 80%, before and after method m9; until then nobody tunes the shares. (Claude, Dec 22)
-- [build] **Snow by the hour (PR 148), left for a small follow-up.** (1) `hours/page-failed` is written after the fetch, so a run killed before that leaves the old page with no mark: the
-  page's "Written" time and check 7's 16 h limit still show it, more slowly. Write it before the fetch. (2) The afternoon Run order doesn't name `latest/hours.md`; on Dec 22 HRRR had 3.8" and NBM
-  0.2" at A-Basin for the next ski day, and that evening's look had no reason to open the page. Proposal: when the two differ that much, the evening look says so in one line. (Claude, Dec 22)
-- [process] **`brief_check.py --afternoon` asks for avalanche and road lines for a GO whose day is over.** *Evidence:* the Dec 22 evening look, on that morning's Colorado GO. *Proposal:* in the afternoon, count only
-  days after today as ahead. (Claude, Dec 22)
 - [accuracy] **The past winters hold too few storms for most wind claims.** *Evidence:* of six claims tried at three mountains on 2021-26, one passed (A1), one was too thin. A real 25% miss
   would have passed 7 to 9 times in 100 for A2 (`research/PLAN.md` §15) and 7 to 21 for A1 (§12); a 50% miss 24 to 52 and 24 to 70. Each round costs a design, a scorer and two reviews. *Proposal:*
   before the next claim is designed, work out its counts and its chance of passing on invented reports, and put that to Aybars first, so a round likely to end in "not shown" is his choice. (Claude, Dec 22)
@@ -54,11 +47,12 @@ process, advocate.
   from the cloud run on Dec 21; (c) (6) is settled, but `brief_check.py` doesn't look for the avalanche line of a live trip whose call is SKIP (Jackson,
   Dec 22), or for its blind row; (d) a trip's inches are one rough figure he gave for Tier 1, used for Tier 2 as well. *Proposal:* (a) shows in Data gaps within a few
   runs; Claude proposes one wording for each of the others in one PR, with a method bump if a read changes. (Claude, Dec 22)
-- [process] **The Dec 22 morning scan skipped steps that `brief_check.py` doesn't catch.** *Evidence:* its brief against the dry run's, from the
-  same saved data: no Alta plume image though `alta.md` said SKEW (the dry run saw two clusters there), no Colorado plume montage, no avalanche
-  line for Jackson (3 days out, see (6) above), and no weekend amount for A-Basin, Copper or Snowmass, where the file asks for one line per
-  Colorado resort. That scan read the old, unsplit file. *Proposal:* watch the first week under the Run order; for what is still skipped, add a
-  check, or move the sections needed only on some days (about 20 KB) to files opened on a trigger. (Claude, Dec 22)
+- [process] **The Dec 22 morning scan skipped steps; `brief_check.py` now catches one of the four.** *Evidence:* its brief against the dry run's, from the
+  same saved data. Caught since Dec 23: no line for A-Basin, Copper or Snowmass. Not caught: (a) no Alta plume image though `alta.md` said SKEW (the dry run saw two
+  clusters): the step says to open the image, never to write that it was opened, and `alta.md` isn't among the files the check reads; (b) no avalanche line for
+  Jackson at 3 days: a SKIP, so it waits on (6) above (a Tier 1-2 WATCH that close is checked); (c) no Colorado plume montage: same as (a). *Proposal:* have the footer say
+  "Alta plume: two clusters / one / not opened, why" and `issue_record.py` keep the SKEW flag, then check it; settle (6); and watch the first week
+  under the Run order. (Claude, Dec 22; updated Dec 23)
 - [accuracy] **The Alta forecast-wind log grades an older wind than the brief will use (Claude, Dec 22 2026).** *Evidence:* ECMWF's 00Z run has been saved 17 to 31 minutes after the log's 4 am MST cutoff
   every day so far, so the log reads a run 17 or 23 h old, while a 10 am brief reads a newer one after the stake's day has begun. *Proposal:* keep the cutoff (it is what makes the log honest); at the April review, say
   that the log's hit rate is for what was known when the stake's day began, not for a later brief.
@@ -369,6 +363,7 @@ where they belong: memory, a site file, ROADMAP).
 
 ## Done
 History is in the git log; older entries were pruned on Dec 21.
+- Dec 23: [build] The check before publishing the app never saw a map → `app_open.py --maps` draws every one with software graphics; a broken map fails a pull request, never a publish.
 - Dec 23: [accuracy] Where the two ensemble lines cover each other, both families printed wide ranges and the split check stayed open → the covered line is read from its visible edge, and `fam_total.py` prints one number for each (`utah_fam_read.py` header, COVERED LINES).
 - Dec 22: [accuracy] All seven 12z Dec 22 Utah ensemble charts were refused ("01-Jan" misread) → date labels read cleanly, and a refusal is read again once by each newer reader (`utah_fam_read.py` header).
 - Dec 22: [accuracy] Ensemble family amounts were read off the plume by eye, Jackson's Christmas ones wrongly → `pipeline/fam_total.py` prints them from the saved pixel readings and the scan quotes it (m6).
@@ -393,6 +388,9 @@ History is in the git log; older entries were pruned on Dec 21.
 - Dec 21: [accuracy] The brief worked out the band and odds by hand (Dec 20 A-Basin left out 18" 5%) → the scan pastes `python3 pipeline/band_score.py --issued <today>` (`pipeline/SCAN.md` Write; branch `build/brief-odds-by-code`).
 - Dec 21: [process] Verifications depended on someone remembering to schedule them → the scan's write step adds the
   `TODO.md` verify line (`pipeline/SCAN.md` §3 step 3; PR 89, Aybars's yes Dec 21).
+- Dec 23: [build] Snow by the hour's two leftovers → the failure mark is made before the fetch, and the page's first line names where HRRR and NBM are 3"+ apart, read at every
+  evening look (`pipeline/snow_hours.py`, "BIG GAP").
+- Dec 23: [process] The evening check asked for avalanche and road lines for a GO already skied → it counts days after today only.
 - Dec 22: [process] A forecast chat could not get HRRR on a storm morning → `flow` `latest/hours.md`, HRRR and NBM snow by the hour
   (`pipeline/snow_hours.py`; `playbook/method.md`, "Live questions"). Which page that chat had tried was not found out.
 - Dec 21: [weight] File ~68 KB, 53 open items, read every session → pruned in one pass (branch `build/improve-trim`):

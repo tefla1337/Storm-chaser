@@ -1,3 +1,9 @@
+@font-face {
+  font-family: "Overpass";
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("assets/overpass.woff2") format("woff2");
+}
 /* Colours come from the snow scale itself (maps.js SNOW): indigo leads, ice blue supports, magenta marks the most likely. */
 :root {
   color-scheme: light dark;
@@ -556,7 +562,7 @@ main {
   margin: 0;
   grid-template-columns: repeat(4, 1fr);
 }
-.tbl.us small {
+.tbl small {
   display: block;
   font-size: 12px;
   color: var(--dim);
@@ -1256,4 +1262,60 @@ h1.long {
 }
 .band.head {
   padding-bottom: 0;
+}
+
+/* The written updates: picker, what changed, and the note on an earlier one */
+.updates {
+  margin: 14px 0;
+}
+.updates .chip {
+  min-height: 36px;
+  padding: 4px 10px 1px;
+  font-size: 14px;
+}
+.changed {
+  border-left: 4px solid var(--hot);
+  padding: 2px 0 2px 16px;
+  margin: 0 0 20px;
+}
+.changed h2 {
+  font-size: 19px;
+  margin: 0 0 6px;
+}
+.changed p {
+  margin: 0 0 8px;
+}
+.changed .calls {
+  margin: 0 0 8px;
+}
+.changed ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.changed li {
+  padding: 4px 0;
+}
+.changed small {
+  color: var(--dim);
+  font-size: 14px;
+}
+.changed svg {
+  display: inline;
+  width: 16px;
+  vertical-align: -2px;
+  margin-right: 3px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+}
+.band.old {
+  padding-top: 12px;
+  padding-bottom: 0;
+}
+.old .btn {
+  margin-left: 8px;
+}
+.soon {
+  margin: 0 0 20px;
 }

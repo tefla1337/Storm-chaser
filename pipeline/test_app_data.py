@@ -170,7 +170,9 @@ def test_radar_bullets_become_rows_or_stay_as_they_are():
     assert ad.radar("- plain words\n") is None and ad.radar("") is None
     mixed = ad.radar("- **Sat · Alta:** snow.\n- **Chrome check:** it\n  didn't answer · twice.\n")         # a note among them keeps the rows
     assert mixed[0]["when"] == "Sat" and mixed[1] == {"plain": "**Chrome check:** it didn't answer · twice."}, mixed
-    for p in sorted((ROOT / "live" / "briefs").glob("2026-12-??.md"))[-5:]:         # no word of a real bullet goes missing
+    for p in sorted((ROOT / "live" / "briefs").glob("2026-12-??.md")):         # no word of a real bullet goes missing
+        if not "2026-12-19" <= p.stem <= "2026-12-23":              # fixed days: a new brief must never turn every pull request red (it did on Dec 23)
+            continue
         text = ad.sections(p.read_text(encoding="utf-8")).get("On the radar", "")
         rows = ad.radar(text)
         words = lambda t: set(re.findall(r"[\w'’~–/°]+", t))
@@ -232,8 +234,9 @@ def test_the_old_words_note():
     pick = lambda a, b: js[js.index(a):js.index(b, js.index(a))]
     code = (pick("  const mtDay =", "  const plus") + pick("  const plus =", "  const inch") + pick("  function oldWords()", "  function askCount") + """
       const day = (s) => new Date(s + "T12:00:00"), wd = (s) => s, md = () => "", dayName = (s) => s, Real = Date;
-      let D;
-      const at = (now, brief, evening, made = now) => {
+      let D, SET = null, OLD = null;
+      const at = (now, brief, evening, made = now, saved = null) => {
+        SET = saved;
         D = { brief: { day: brief }, evening, made };
         globalThis.Date = class extends Real { constructor(...a) { super(...(a.length ? a : [now])); } static now() { return Real.parse(now); } };
         return oldWords().replace(/<[^>]+>/g, "");
@@ -249,7 +252,9 @@ def test_the_old_words_note():
         at("2027-07-02T01:59Z", "2027-06-30", E("2027-06-30")), at("2027-07-02T02:00Z", "2027-06-30", E("2027-06-30")),   // 8 pm MDT
         at("2027-01-03T03:00Z", "2027-01-01", E(null)),
         at("2027-01-04T03:00Z", "2027-01-03", E(null)), at("2027-01-03T21:00Z", "2027-01-03", E(null)),   // a morning brief ran on the switch day all the same
-        at("2027-01-03T21:00Z", "2027-01-01", E(null))]));   // 8 pm the evening before the switch: still the morning rule
+        at("2027-01-03T21:00Z", "2027-01-01", E(null)),   // 8 pm the evening before the switch: still the morning rule
+        ...[["2026-12-24T22:00Z", "2026-12-23", null], ["2026-12-31T22:00Z", "2026-12-23", null], ["2027-01-05T15:00Z", "2027-01-02", E("2027-01-03")],
+          ["2026-12-23T22:00Z", "2026-12-23", null]].map((x) => at(...x, "2026-12-23T16:30Z", "a saved copy"))]));   // no signal
     """)
     got = json.loads(subprocess.run(["node", "-e", code], capture_output=True, text=True, check=True).stdout)
     tonight, last = "No update yet tonight. The words below are from {}", "No update last night. The words below are from {}"
@@ -257,7 +262,8 @@ def test_the_old_words_note():
     assert got[0] == "" and got[1].startswith("These words are old."), got
     assert got[2:6] == ["", "", tonight.format("2027-01-02") + live, ""], got
     assert got[10].startswith("These words are old."), got
-    assert got[11:] == [tonight.format("2027-01-03") + live, "", last.format("2027-01-01") + live], got
+    assert got[14:] == ["These words are from 2026-12-23.", "These words are from 2026-12-23.", "These words are from 2027-01-03.", ""], got
+    assert got[11:14] == [tonight.format("2027-01-03") + live, "", last.format("2027-01-01") + live], got
     assert got[6:10] == [last.format("2027-01-03") + live, last.format("2027-01-03") + ".", "", tonight.format("2027-06-30") + live], got
 
 
