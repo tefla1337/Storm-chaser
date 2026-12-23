@@ -1,0 +1,34 @@
+# Made-up storm files for testing the storm view. python3 mkstorm.py <out folder>
+import json,sys,datetime as dt
+KEY='copper winterpark abasin steamboat snowmass highlands altabird jackson'.split()
+def mk(run,f,tested=('copper','winterpark')):
+    r=dt.datetime.fromisoformat(run.replace('Z','+00:00'));h=[]
+    for i in range(1,49):
+        t=r+dt.timedelta(hours=i);loc=(t-dt.timedelta(hours=8))   # hour start, MST
+        d,mph,snow,sun,temp=f(i,loc);h.append(dict(t=t.strftime('%Y-%m-%dT%H:%MZ'),dir=d%360,mph=mph,snow=snow,sun=sun if 8<=loc.hour<16 else 0,temp=temp))
+    return {'run':run,'gaps':0,'maps':{k:{'tested':k in tested,'hours':h} for k in KEY}}
+RUN='2026-12-23T18:00Z'
+C={
+ 'west':mk(RUN,lambda i,l:(270,28,.5 if 8<i<20 else 0,800,15)),
+ 'front':mk(RUN,lambda i,l:(225 if i<14 else 310,20,.4 if 6<i<22 else 0,100,15)),
+ 'swirl':mk(RUN,lambda i,l:([0,120,240][i%3],20,.4 if 6<i<26 else 0,0,15)),
+ 'dry':mk(RUN,lambda i,l:(90,30,0,900,40)),
+ 'cloudydry':mk(RUN,lambda i,l:(90,30,.01,0,20)),
+ 'allday':mk(RUN,lambda i,l:(355,15,.3,0,8)),
+ 'calm':mk(RUN,lambda i,l:(10,5,.5 if i<20 else 0,850,8)),
+ 'night':mk('2026-12-24T06:00Z',lambda i,l:(270,28,.5 if i<9 else 0,800,15)),
+ 'spring':mk('2027-03-20T18:00Z',lambda i,l:(270,10,0,900,45)),
+}
+C['after']=mk(RUN,lambda i,l:(225,22,.5 if i<18 else 0,800,15) if i<20 else (315,45,0,800,15))
+C['turnday']=mk(RUN,lambda i,l:(225,22,.4 if i<18 else 0,100,15) if i<20 else (315,18,0,100,15))
+C['halves']=mk(RUN,lambda i,l:(270,15,.06 if i<20 else .08,0,15))
+C['lightthenblow']=mk(RUN,lambda i,l:(225,8,.4 if i<18 else 0,800,15) if i<20 else (315,45,0,800,15))
+C['lightturn']=mk(RUN,lambda i,l:(225,8,.4 if i<18 else 0,100,15) if i<20 else (45,22,0,100,15))
+C['warmnight']=mk(RUN,lambda i,l:(270,15,.4 if i<14 else 0,800,39 if i<14 else 30))
+C['text']=mk(RUN,lambda i,l:(270,15,'x',800,20))
+C['rain']=mk(RUN,lambda i,l:(180,35,.01,0,37))
+C['dst']=mk('2027-03-13T18:00Z',lambda i,l:(270,20,.2,100,25))
+C['nojack']=json.loads(json.dumps(C['west']));del C['nojack']['maps']['jackson'];C['nojack']['maps']['abasin']={'tested':False};C['nojack']['maps']['steamboat']['hours'][30]['temp']=None
+C['gaps']=json.loads(json.dumps(C['west']))
+for m in C['gaps']['maps'].values():m['hours']=[x for i,x in enumerate(m['hours']) if i not in(10,11,12)];m['hours'][10]['snow']=None
+for k,v in C.items():json.dump(v,open(f'{sys.argv[1]}/{k}.json','w'))

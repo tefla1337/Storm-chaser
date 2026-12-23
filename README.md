@@ -8,6 +8,9 @@ mountain. It never touches GO / WATCH / SKIP and is not for the backcountry.
   thaw. Wind: N, NE, E, SE, S, SW, W, NW. Keys: `copper`, `winterpark`, `abasin`, `steamboat`, `snowmass`,
   `highlands`, `altabird:Alta`, `altabird:Snowbird`, `jackson`.
 - **Finished drawing:** the map canvas gets `data-drawn="<key>"` (without the part after the colon).
+- **Our forecast:** the page reads `../data/storm.json` (hourly wind, snow, sun and temperature for the top of each mountain) and sets the
+  wind and kind of day from it; rules in `make/RULE-6.md`, made-up test storms from `make/mkstorm.py`. With no file, a broken one or a run
+  over 14 hours old, the viewer picks by hand.
 - **Open and groomed runs:** `python make/resort.py maps/status.json` reads the resorts' own public lists (no keys) and writes
   `{mountain: {"d": date, "r": {run: g|p|o|h|c}}}`: groomed, partly groomed, open and not groomed, partly open, closed. The page reads it beside
   itself and falls back to the copy in `data.json`. A list that fails, uses a word it doesn't know or shows nothing open is named on stderr, and that mountain keeps
