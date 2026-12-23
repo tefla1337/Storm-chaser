@@ -78,7 +78,7 @@ Then read the playbook and experts, and fetch the branches ~5–8 min later.
   - The picture is for the shape, the spread and whether there are two clusters, never for an amount between two mornings. If the command refuses, or gives a family no figure, say so in data gaps, and mark any amount still read off the picture "read by eye".
   - If `latest/alta.md` says **SKEW**, open the plume image. Name a family only from the image or `fam_total.py`.
   - Two clusters in the image: give them separately for the days they differ, never the blended P50 or P90. One: the blend stands.
-  - `fam_total.py` prints **SPLIT**: the ensembles' one number is the middle it gives, by the card "ECMWF and GEFS far apart" (`playbook/model-trust.md`). Name both families and the middle in the brief.
+  - `fam_total.py` prints **SPLIT**: the ensembles' one number is the middle it gives, by the card "ECMWF and GEFS far apart" (`playbook/model-trust.md`), unless a NW-flow card it names applies. Run it on the mornings of the total you will log. Name both families and the middle in the brief.
   - The IFS · GEFS column in `flow` `trend.md` says which days the families differ on the raw grid; don't take the wetter family from it alone.
 
 ### Stale or missing branches
