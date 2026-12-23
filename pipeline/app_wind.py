@@ -12,7 +12,8 @@ Alta's speed is the University of Utah's (Steenburgh group, experimental: an hou
 9.1 (research/utah_wind_product.py). Its direction stays HRRR's. Without a file for the run HRRR's speed stands in, "source" says so, and it is asked for again hourly.
   "speed", "side"  how far to trust the strength and the direction: good, fair or rough. Judgments made after seeing the results: roughly, passed clearly, passed thinly or
                    just missed, failed. "tested" is whether the speed is better than rough.
-A-Basin's summit station stopped about Dec 12 and its speed failed; its direction rests on Loveland Pass, 3 miles away. HRRR's strong hours are under-called at most places
+A-Basin's summit station stopped about Dec 12 and its speed failed; its direction rests on Loveland Pass, 3 miles away
+(at its own summit it was right 72% of the time). HRRR's strong hours are under-called at most places
 and called too often at Jackson. The wind at the summit's pressure level ran 12 to 17 mph too strong in Colorado. No gusts: HRRR's failed and Utah's have not been tested.
 The page shows the wind of Copper and Winter Park only; the maps, marked experimental, use all of them.
 THE REST. Snow is HRRR's own snowfall in the hour, the difference of two run totals. Sun is the direct beam on a surface facing it, clouds included (app_light.py).
