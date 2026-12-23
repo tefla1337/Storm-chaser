@@ -1,0 +1,131 @@
+FXUS65 KBOU 230521
+AFDBOU
+
+Area Forecast Discussion
+National Weather Service Denver/Boulder CO
+1021 PM MST Tue Dec 22 2026
+
+.KEY MESSAGES... 
+
+- Potential for a round of very light snow for the western Denver
+  metro and southern foothills overnight tonight.
+ 
+- Chilly through Thursday morning, with breezy conditions leading
+  to especially frigid wind chills in the mountains Wednesday
+  night.
+
+- Turning milder Christmas Eve into Christmas, with gusty winds in
+  the mountains. 
+
+- Mountain snow possible Friday night through Saturday night and
+  Sunday night into Monday. 
+
+&&
+
+.DISCUSSION /Through Tuesday/...
+Issued at 204 PM MST Tue Dec 22 2026
+
+Radar imagery shows snow is ongoing across the mountains mainly 
+along and south of I-70, South Park, the southern foothills, and the 
+Palmer Divide. There is a Winter Weather Advisory in effect for all 
+of those locations except for the Palmer Divide as that area will 
+see lighter amounts. The Winter Weather Advisory was left unchanged 
+but updated to reflect that roughly 1-2" of additional accumulation 
+is expected through 5pm. 
+
+Looking at water vapor imagery, the best upper level forcing of the 
+event has just moved over our forecast area out ahead of the axis of 
+a shortwave trough over southwest Colorado. However, the low level 
+forcing that was ideal this morning for the snow in Denver, has 
+flipped to neutral or low level descent. The reason for this is low 
+level winds have turned to southwesterly for much of the Denver 
+metro which is downslope flow. The other factor limiting snowfall 
+across Denver and the northeast plains is the very dry air. Dew 
+points at KDEN dropped to 5 F earlier and the dew point has 
+fallen to -1 F in Greeley. So while there is good forcing aloft 
+creating snow aloft, the dry air and subsident flow at the surface
+is sublimating this snow as it falls resulting in dry conditions 
+at the ground. Therefore, PoPs were kept low across the plains as 
+a result and basically no accumulation is expected. In the 
+foothills and mountains, there is better moisture and the upper 
+level forcing is having a bigger impact there. This is the reason 
+the snow is still ongoing and the Winter Weather Advisory was kept
+intact. 
+
+Later tonight, generally after midnight and before sunrise, there 
+will be a weak cold front that will move through our forecast area. 
+This front is currently in NE Wyoming so it increases confidence 
+that the models are correct in showing this boundary. This boundary 
+will create light snow showers across the foothills and western 
+part of the Denver metro due to increased northeast winds leading 
+to upslope flow. Snow accumulation will be minimal with less than 
+0.5" expected although it could make the roads a tad slick in the 
+morning. 
+
+The focus then shifts to cold weather tonight through tomorrow 
+night. With the relatively dry air in place and recent snowfall, 
+lows will drop to the low teens or upper single digits across the 
+plains tonight. In the higher terrain, all areas will be below 0 
+tonight with negative teens above 10,000 and negative single 
+digits in the mountain valleys. Wind chills will drop below 0 
+across the plains tonight with wind chills in the negative teens 
+in the mountain valleys. Temperatures will remain chilly on 
+Wednesday with highs in the 20s on the plains. Wednesday night 
+will be another chilly night. Across the plains, similar low 
+temperatures will occur to tonight. However, a jet stream will 
+move over Colorado and will increase winds in the mountains with 
+gusts up to 65 mph across the mountain ridges. The combination of 
+chilly temperatures and strong wind will create quite low wind 
+chills in the mountains. Some of the mountain peaks may see wind 
+chills around -50 F. There was consideration for a Extreme Cold 
+Warning for the mountain zones, however, most of the population 
+areas are forecast to have wind chills between -25 to -35 F. That 
+is just a tad warmer than the threshold of -35 F for a warning. 
+Therefore, no cold highlights were issued but our office will 
+message the cold conditions. 
+
+On Thursday, ridging aloft will move over Colorado with dry 
+conditions and warming temperatures. Flow aloft will turn more zonal 
+on Friday through Sunday. There will be a weak shortwave trough 
+within this flow that will bring light snow to the mountains Friday 
+night through Saturday night. Once this event gets closer, the high 
+resolution models may give us more information on the chance of snow 
+for the I-25 corridor. If the shortwave is stronger than currently 
+expected, there is a chance a couple bands of snow could make it 
+onto the plains with minimal accumulation. 
+
+Another trough will move through Colorado bringing mountain snow 
+Sunday night into Monday with the plains remaining dry. The pattern 
+remains active in the extended range with multiple shots of mountain 
+snow. 
+
+&&
+
+.AVIATION /06Z TAFS through 06Z Thursday/...
+Issued at 1012 PM MST Tue Dec 22 2026
+
+A cold front was moving across the area late this evening with
+gusty north winds behind it. The north winds will gradually
+decrease by 08z. There is still a 20-30% percent chc of light 
+snow overnight (08z-12z) with BJC being the most favored location
+at this time. Ceilings will be in the 5000-6000 ft range but may
+briefly drop to 2000-3000 ft if light snow occurs. Visibility 
+should stay above 6sm except at BJC where it may drop to 5sm.
+
+Snow chances should end by 12z with winds having a NW-N direction.
+Ceilings will remain in the 5000-6000 ft range thru 19z.  By 19z
+north winds will increase with gusts up to 30 mph at APA and DIA.
+Ceilings will rise up to 8000 ft. By 01z to 02z north winds will
+gradually decrease as cloud cover scatters out. 
+
+&&
+
+.BOU WATCHES/WARNINGS/ADVISORIES...
+None.
+
+&&
+
+$$
+
+DISCUSSION...Danielson
+AVIATION...RPK
