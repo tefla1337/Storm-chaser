@@ -10,7 +10,7 @@ Morning (rows whose `writer` ends "/afternoon" that day are ignored): sections, 
 clearly our call for a named resort); each amount's band and odds as
 band_score.py makes them ("report alone" beside a single morning's), and no ranged amount without a row; the current method label; a decisions.csv
 call behind each GO, WATCH or SKIP in "On the radar"; no decisions.csv row of today timed later than now (MT); a system-day row where Write step 4 asks for one,
-and beside it the snow after the lifts close (live/timing.csv `to_report`, or "timing not read"); `nws` rows; TODO's
+and inside 60 h a line naming the resort with "after the lifts close" (that it is there, not its number); no refused live/timing.csv row; `nws` rows; TODO's
 verify line and a live/ file for open calls; the radar.md line; inputs.json; at a GO, an avalanche and a road line;
 "Blend" where NBM is meant; yesterday's afternoon update (daily through PRACTICE_END). --afternoon checks the update.
 """
@@ -40,7 +40,7 @@ RATING = r"\b(?:low|moderate|considerable|high|extreme|no rating|unavailable)\b"
 ASK = re.compile(r"\bDid you ski\b[^?]*\?", re.I)   # SCAN.md Write step 3's check-in names a past call; it makes none
 NUM = r"\d+(?:\.\d+)?"
 AMOUNT = re.compile(rf'({NUM})(?:\s*[–-]\s*({NUM}))?"(?!\+)')
-CHANGE = (r"\b(?:up|down|by|another|add(?:s|ed)?)\s+(?:about\s+|~)?$", r"\s*(?:(?:\w+\s+)?(?:edge|more|less|deeper|higher|lower)\b|of it (?:falls )?after the lifts close)")
+CHANGE = (r"\b(?:up|down|by|another|add(?:s|ed)?)\s+(?:about\s+|~)?$", r"\s*(?:(?:\w+\s+)?(?:edge|more|less|deeper|higher|lower)\b|(?:of it )?(?:falls )?after (?:the )?lifts close)")
 # The opening check: amounts that plainly aren't a snow call, skipped (before, after): water, a rate, the number it moved from.
 # '20" (water ~1.4")' and '20" water-rich snow' are snow: the amount is water only when "water" itself follows it
 NOT_SNOW = (r"\bwater(?:\s+(?:of|is|at|near|about))?[:\s(~]*$",
@@ -327,14 +327,18 @@ class Check:
             if words - covered:
                 self.hand(f'"{label}...": match {", ".join(sorted(words))} to live/decisions.csv')
 
-    def after_close(self, site, day, ml):
-        """One resort's snow after the lifts close: timing.csv's number, or the words for none."""
-        by5 = {(x["site"], x["day"]): x["report"] for x in days(read_timing(self.main), self.day, self.pm)}.get((site, day))
-        want = ("timing not read" if by5 is None else "nearly all of it" if ml is not None and by5 >= ml
-                else f'{bs.inch(by5)}" of it')
-        lines = (self.update if self.pm else body(self.secs, "Colorado") or "").split("\n")
-        if not any(NAMES.get(site, site) in x and "after the lifts close" in x and re.search(rf"(?<![\d.–]){re.escape(want)}", x) for x in lines):
-            self.miss(f"{NAMES.get(site, site)}: no line with its snow after the lifts close for the {day} report ({want})")
+    def after_close(self, site, day):
+        """A bullet or paragraph that names the resort and its snow after the lifts close. Its number is not checked."""
+        text = self.update if self.pm else body(self.secs, "Colorado") or ""
+        lines = (" ".join(x.split()) for x in re.split(r"\n\s*\n|\n(?=\s*[-*+] )", text))
+        if not any(NAMES.get(site, site) in x and re.search(r"after (?:the )?lifts close\b", x, re.I) for x in lines):
+            self.miss(f'{NAMES.get(site, site)}: no line with its snow after the lifts close for the {day} report, or "timing not read"')
+
+    def timing(self):
+        refused = []
+        days(read_timing(self.main), self.day, self.pm, refused)
+        for site, day in refused:
+            self.miss(f"live/timing.csv: the {site or '?'} row for {day or '?'} is refused, so nothing is drawn for it (brief_visual.py says why): add a corrected one")
 
     def single_morning(self):
         for c in self.ahead("Colorado"):
@@ -354,8 +358,8 @@ class Check:
                     self.miss(f"{NAMES.get(site, site)}: no system-day row for the {day} report ({c['call']}, best day)")
                 elif own and len(own) < len(one):
                     self.miss(f"{NAMES.get(site, site)}: a system-day row repeats the one-morning system row for {day}")
-                if one:
-                    self.after_close(site, day, sf.num((own or one)[-1]["snow_ml"]))
+                if one and (day - self.issued).days <= 2:   # a ski day inside 60 h: no timing row is made further out
+                    self.after_close(site, day)
         for r in filter(sf.is_day, self.rows):
             if sf.day_problem(r):
                 self.miss(f"system-day row {r['site']} {r['snow_from']}: {sf.day_problem(r)}")
@@ -434,7 +438,7 @@ class Check:
             self.miss(f"yesterday's brief ({y}) has no afternoon update")
 
     def run(self):
-        for f in (self.layout, self.opening, self.method, self.amounts, self.decisions, self.times, self.single_morning, self.nws, self.open_calls, self.go_lines,
+        for f in (self.layout, self.opening, self.method, self.amounts, self.decisions, self.times, self.single_morning, self.timing, self.nws, self.open_calls, self.go_lines,
                   self.files):
             try:
                 f()

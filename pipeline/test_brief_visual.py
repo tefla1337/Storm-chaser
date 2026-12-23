@@ -90,6 +90,38 @@ def timing(site="CABTP", before="4", lifts="2", after="1.5", day="2026-12-22", b
             "after_close": after, "basis": basis, "method": "m1", "writer": writer}
 
 
+def test_part_never_larger_than_the_report():
+    def our(site, call, last="2026-12-23", source="system"):
+        return row(site, last=last, source=source, **dict(zip(("ml", "lo", "hi"), call.split(","))))
+
+    def shown(part, rows):
+        ds = bv.days([timing(before="6", report=part)], "2026-12-21")
+        return bv.draw(bv.calls(rows, "2026-12-21"), DAY, "dark", ds=ds)
+    total, alone = our("CABTP", "9,5,15"), our("CABTP", "4,2,7", "2026-12-22", "system-day")
+    assert ">4 pm–5 am: ~3.5\"<" in shown("3.5", [total, alone])
+    for part in ("4", "4.5"):                                            # as much as that report's most likely, or more
+        svg = shown(part, [total, alone])
+        assert ">4 pm–5 am: nearly all of the report<" in svg and "Tue: 4 pm–5 am nearly all of the report; about 6 in" in svg
+        assert f"am: ~{part}" not in svg and f"am about {part}" not in svg
+    lines = re.findall(r'y="([\d.]+)"[^>]*>(Winter Park|~6"|4 pm–5 am: [^<]+)<', shown("4", [total, alone]))
+    assert len({y for y, _ in lines[:3]}) == 3, lines                    # its own line: the words are too wide beside the name
+    assert ">4 pm–5 am: ~4.5\"<" in shown("4.5", [total])                # no number for that morning: the total caps it
+    assert "nearly all of the report" in shown("4.5", [our("CABTP", "4,2,7")])
+    assert "nearly all of the report" in shown("4.5", [our("CABTP", "4,2,7", "2026-12-22")])
+    assert ">4 pm–5 am: ~4.5\"<" in shown("4.5", [total, {**alone, "site": "SMASS"}, our("SMASS", "9,5,15")])   # another resort's
+
+
+def test_refused_row_has_no_stand_in():
+    day, good, bad = "2026-12-21", timing(), timing(before="4", report="5", writer="m/afternoon")
+    with contextlib.redirect_stderr(io.StringIO()) as err:
+        lost = []
+        assert bv.days([good, bad], day, True, lost) == [] and lost == [("CABTP", "2026-12-22")]
+        assert "to_report" in err.getvalue()
+        lost = []
+        assert bv.days([good, bad], day, False, lost)[0]["report"] == 3.5 and lost == []          # the morning's picture
+        assert len(bv.days([good, bad, timing(before="6", report="5", writer="m/afternoon")], day, True, lost)) == 1 and lost == []
+
+
 def test_when_it_falls():
     rows = [timing(), timing("SMASS", "6.5"), timing(before="5", writer="m/afternoon")]
     got = [(d["site"], d["inches"][0]) for d in bv.days(rows, "2026-12-21")]
@@ -106,11 +138,11 @@ def test_when_it_falls():
     xml.dom.minidom.parseString(svg)
     assert "When it falls: Tue Dec 22" in svg and "~6.5" in svg and "about 6.5 in before first chair" in svg
     assert "When it falls" not in bv.draw(cs, DAY, "dark")
-    assert svg.count(">~3.5\" by the 5 am report<") == 2 and "Tue: about 3.5 in from 4 pm to the 5 am report; about 4 in before" in svg
+    assert svg.count(">4 pm–5 am: ~3.5\"<") == 2 and "Tue: 4 pm–5 am about 3.5 in; about 4 in before" in svg
     blank = bv.draw(cs, DAY, "dark", ds=bv.days([timing(report="")], "2026-12-21"))         # not read: said nowhere, never a 0
-    assert "about 4 in before first chair" in blank and "5 am report" not in blank and "None" not in blank
+    assert "about 4 in before first chair" in blank and "4 pm–5 am" not in blank and "None" not in blank
     none = bv.draw(cs, DAY, "dark", ds=bv.days([timing(report="0")], "2026-12-21"))         # read, and none by then: that is said
-    assert ">~0\" by the 5 am report<" in none and "about 0 in from 4 pm to the 5 am report" in none
+    assert ">4 pm–5 am: ~0\"<" in none and "4 pm–5 am about 0 in; " in none
     old = {k: v for k, v in timing().items() if k != "to_report"}
     assert bv.days([old], "2026-12-21")[0]["report"] is None
     with contextlib.redirect_stderr(io.StringIO()) as err:                                   # a part can't pass its whole

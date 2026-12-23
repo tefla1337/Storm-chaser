@@ -94,7 +94,9 @@ Aybars signed off Dec 14.
 #### Snow after the lifts close, in the brief
 - Aybars, Dec 22 2026 (`DECISIONS.md`): shown beside the 24 h, no weighting and no combined score.
 - Why `to_report` is its own column: the blocks run to 9 am, and the snow from 5 to 9 am is on the next day's report. Taken with the row's own run and factor, it can't be more than its
-  before first chair. It can pass the single-morning number, which is judged apart (Dec 21: 4.5" against 4" at Winter Park), hence "all or nearly all".
+  before first chair. It can pass the single-morning number, which is judged apart (Dec 21: 4.5" against 4" at Winter Park), hence "all or nearly all",
+  in the picture too.
+- Why 60 h: timing rows stop there. Why the stake line: with a 4 pm clearing the morning number may hold no lift-hours snow, so a part of it "after the close" can understate.
 - No method bump: one more hour of a source the step already reads, and no logged amount is made differently.
 
 #### RRFS rows in the scorecard

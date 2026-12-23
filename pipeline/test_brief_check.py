@@ -200,28 +200,38 @@ def test_single_morning():
 
 
 def test_snow_after_the_lifts_close():
-    line, t = "  Winter Park: about 4.5\" of it after the lifts close.\n", "live/timing.csv"
+    line, tail = "  Winter Park: about 4.5\" of it after the lifts close.\n", "of it after the lifts close.\n- Aval"
     says = "MISS: Winter Park: no line with its snow after the lifts close for the 2026-12-29 report"
-    one(f'{says} (4.5" of it)', (B, line, ""))
-    one(says, (B, "about 4.5", "about 14.5"))                              # another amount, or another resort's
-    one(says, (B, "  Winter Park: about", "  Copper: about"))
-    one(says, (B, "7\" on Tuesday's report, about 4.5\"", "7\" on Tuesday's report, about 4\""), files=PM, pm=True)
-    one(says, (B, "of it after the lifts close.\n- Aval", "of it by first chair.\n- Aval"))
-    # no row for that day, or no 5 am value: only "timing not read" will do, never the old number
-    for gone in ((t, "2026-12-28,CABTP", "2026-12-27,CABTP"), (t, ",4.5,5,", ",,5,"), (t, None, None)):
-        one(f"{says} (timing not read)", gone)
-        assert run(FILES, gone, (B, line, "  Winter Park, after the lifts close: timing not read.\n")) == []
-    # as much as the morning's own number or more: words, not a part larger than the whole
-    for v in ("7", "7.5"):
-        assert run(FILES, (t, "4.5,5,", f"{v},8,"), (B, 'about 4.5" of it', "all or nearly all of it")) == []
-        one(f"{says} (nearly all of it)", (t, "4.5,5,", f"{v},8,"), (B, 'about 4.5"', f'about {v}"'))
-    # the evening's newer row counts in the evening only
-    pm = {**PM, t: f"{THEAD}2026-12-28,CABTP,2026-12-29,4.5,5,2,1,a,{M},m/scan\n2026-12-28,CABTP,2026-12-29,6,6,2,1,b,{M},m/afternoon\n"}
-    one('(6" of it)', files=pm, pm=True)
-    assert run(pm) == []
-    # a WATCH needs it too; a Tier 2 call does not
+    one(says, (B, line, ""))
+    one(says, (B, "  Winter Park: about", "- Copper: about"))                 # another resort's line
+    one(says, (B, tail, "of it by first chair.\n- Aval"))
+    one(says, (B, tail, "of it after the lifts closed.\n- Aval"))                # the reported half isn't the forecast
+    one(says, (B, "- Winter Park: 7\" on Tuesday's report, about 4.5\" of it after the lifts close.\n", ""), files=PM, pm=True)
+    for ok in ('4.5" after the lifts close', "about 4.5\" of it after lifts close", "about 4.5\" of it after\n  the lifts close",
+               "all of it after the lifts close", "all or nearly all of it after the lifts close", "after the lifts close: timing not read",
+               "most of it falls After the lifts close"):
+        assert run(FILES, (B, 'about 4.5" of it after the lifts close', ok)) == [], ok
+    # in the opening too, the part is not a call of ours to check against the day's rows
+    o = "Winter Park: about 7\" on Tuesday's report, 4.5\" after {}lifts close."
+    for the in ("the ", ""):
+        assert opening("**" + o.format(the) + "**", [("CABTP", "7,4,12")]) == []
+    # a WATCH needs it too; a Tier 2 call and a day beyond 60 h do not
     assert says in " ".join(run(FILES, (D, "2026-12-29,GO", "2026-12-29,WATCH"), (B, line, "")))
     assert says not in " ".join(run(FILES, (D, "medium,3", "medium,2"), (B, line, "")))
+    for day, asked in (("2026-12-30", True), ("2026-12-31", False)):
+        own = next(x for x in FILES[F].splitlines() if ",system-day," in x).replace("2026-12-29", day)
+        got = " ".join(run({**FILES, F: FILES[F] + own + "\n"}, (D, "2026-12-29,2026-12-29,2026-12-29,GO", f"2026-12-29,{day},{day},GO"), (B, line, "")))
+        assert ("after the lifts close" in got) is asked, got
+
+
+def test_refused_timing_row():
+    t, good = "live/timing.csv", FILES["live/timing.csv"]
+    bad = f"2026-12-28,CABTP,2026-12-29,6,5,2,1,RRFS 18z,{M},m/afternoon\n"          # more by 5 am than by 9 am
+    assert run({**PM, t: good}, pm=True) == []
+    one("the CABTP row for 2026-12-29 is refused", files={**PM, t: good + bad}, pm=True)
+    assert run({**PM, t: good + bad}) == []                                          # the evening's row, not the morning's
+    assert run({**PM, t: good + bad + bad.replace(",6,5,", ",5,6,")}, pm=True) == []   # put right by a new row
+    assert run(FILES, (t, None, None)) == []
 
 
 def test_nws():
