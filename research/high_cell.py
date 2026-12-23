@@ -15,3 +15,76 @@ HIGH = {  # station: (latitude, longitude, HRRR's ground there in ft; at the sta
     "STORM": (40.4968, -106.6689, 10252, 9757, 10531), "AMB": (40.5274, -111.6798, 10028, 9986, 11066), "HDP": (40.5274, -111.6798, 10028, 9986, 11000),
     "JHS": (43.6733, -110.8133, 9876, 8921, 10328), "CAALP": (39.1169, -106.9804, 12229, 10794, 11970), "CALVP": (39.6377, -105.8186, 12801, 11373, 11890),
     "CAHPK": (39.1169, -106.9804, 12229, 10942, 12392)}
+import concurrent.futures as cf
+import json
+import pathlib
+import statistics as st
+import sys
+
+import summit_test as t
+
+SPOT = {s: {"lat": x[0], "lon": x[1]} for s, x in HIGH.items()}
+
+
+def high(cache):
+    """{(hour, station): (mph, direction)} at the high cells."""
+    def one(job):
+        run, f = job
+        path = cache / f"high-{run:%m%d}-{f}.json"
+        if not path.exists():
+            path.write_text(json.dumps(t.al.read(run, f, SPOT, {x: (f"{x.upper()}GRD", "80 m above ground") for x in "uv"})))
+        return run + f * t.H, json.loads(path.read_text())
+    with cf.ThreadPoolExecutor(8) as pool:
+        got = list(pool.map(one, [(r, f) for r in t.RUNS for f in t.LEADS]))
+    return {(h, s): t.wind(x["u"][s], x["v"][s], p["lon"]) for h, x in got if x for s, p in SPOT.items()}
+
+
+def look(obs, fc):
+    """Highlands' station against HRRR at its own cell and at Snowmass's: the look that came first."""
+    have = [h for h in sorted(obs) if (h, "CAHPK") in fc and (h, "CAALP") in fc]
+    way = [h for h in have if obs[h][0] >= 10 and obs[h][1] is not None]
+    print("LOOK, Highlands Peak's station")
+    for cell in ("CAHPK", "CAALP"):
+        k = sum(obs[h][0] for h in have if h < t.CUT) / sum(fc[h, cell][0] for h in have if h < t.CUT)
+        good = [h for h in way if t.near(fc[h, cell][1], obs[h][1])]
+        print(f"   HRRR at {cell}'s cell: factor {k:.2f}, December miss {st.mean(abs(k * fc[h, cell][0] - obs[h][0]) for h in have if h >= t.CUT):.1f}; direction "
+              + ", ".join(f"{n} {sum(f(h) for h in good)} of {sum(f(h) for h in way)}" for n, f in (("November", lambda h: h < t.CUT), ("December", lambda h: h >= t.CUT))))
+    for name, east in (("NNW through SE", True), ("the rest", False)):
+        some = [h for h in way if (fc[h, "CAHPK"][1] >= 337 or fc[h, "CAHPK"][1] < 157) == east]
+        print(f"   own cell's wind from {name}: {len(some)} hours, direction right in {sum(t.near(fc[h, 'CAHPK'][1], obs[h][1]) for h in some)}, "
+              f"HRRR {st.mean(fc[h, 'CAHPK'][0] for h in some):.0f} mph, station {st.mean(obs[h][0] for h in some):.0f}")
+
+
+def main(folder, cache):
+    obs, fc = t.measured(folder), t.forecasts(cache)
+    look(obs["CAHPK"], fc)
+    up, rows, table = high(cache), [], {}
+    print("TEST, own cell against high cell")
+    for s in HIGH:
+        have = [h for h in sorted(obs[s]) if (h, s) in fc and (h, s) in up]
+        old, new = [h for h in have if h < t.CUT], [h for h in have if h >= t.CUT]
+        k = [sum(obs[s][h][0] for h in old) / sum(x[h, s][0] for h in old) for x in (fc, up)]
+        miss = [[abs(k[i] * x[h, s][0] - obs[s][h][0]) for h in new] for i, x in enumerate((fc, up))]
+        way = [h for h in new if obs[s][h][0] >= 10 and obs[s][h][1] is not None]
+        right = [sum(t.near(x[h, s][1], obs[s][h][1]) for h in way) for x in (fc, up)]
+        strong = [h for h in new if obs[s][h][0] >= 25]
+        call = [sum(k[i] * x[h, s][0] >= 25 for h in strong) for i, x in enumerate((fc, up))]
+        false = [sum(k[i] * x[h, s][0] >= 25 > obs[s][h][0] for h in new) for i, x in enumerate((fc, up))]
+        mean = st.mean(obs[s][h][0] for h in old)
+        print(f"   {s:6} {len(new)} hours; factor {k[0]:.2f}, {k[1]:.2f}; miss {st.mean(miss[0]):.1f}, {st.mean(miss[1]):.1f} (November mean {st.mean(abs(mean - obs[s][h][0]) for h in new):.1f}); "
+              f"direction of {len(way)}: {right[0]}, {right[1]}; 25+ of {len(strong)}: {call[0]}, {call[1]}; false {false[0]}, {false[1]}")
+        if s != "CAHPK":
+            table[s] = st.mean(miss[0]), st.mean(miss[1]), right, len(way)
+            rows += [(h, s, a, b) for h, a, b in zip(new, *miss)]
+
+    def score(data, i):
+        return st.mean(st.mean(m) for s in table if (m := [r[i] for r in data if r[1] == s]))
+    a, b = score(rows, 2), score(rows, 3)
+    share, worse = t.redraws(rows, lambda d: score(d, 3) < score(d, 2)), [s for s, x in table.items() if x[1] > 1.1 * x[0]]
+    print(f"   six stations: {a:.2f}, {b:.2f} ({b / a - 1:+.0%}); over 10% worse at {worse}; lower in {share:.0%} -> speed", "PASSES" if b <= 0.95 * a and len(worse) <= 1 and share >= 0.9 else "fails")
+    own, top = (sum(x[2][i] for x in table.values()) for i in (0, 1))
+    print(f"   direction {own}, {top} -> direction", "PASSES" if top >= own and all((x[2][0] - x[2][1]) / x[3] <= 0.05 for x in table.values()) else "fails")
+
+
+if __name__ == "__main__":
+    main(*map(pathlib.Path, sys.argv[1:3]))
