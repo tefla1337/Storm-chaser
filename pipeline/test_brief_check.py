@@ -271,7 +271,7 @@ def test_go_lines():
 def test_avalanche_line_at_a_close_watch():
     """A Tier 2 WATCH 0 to 3 days out is at COMMIT however that is read; a SKIP is the open question, so nothing is asked."""
     near = (D, "JHRV,,2027-01-02,2027-01-03,,WATCH", "JHRV,,2026-12-31,2027-01-03,,WATCH")
-    one("BY HAND: WATCH 3 days out or less in Jackson: is its avalanche line from Bridger-Teton", near)
+    one("MISS: WATCH 3 days out or less in Jackson: no avalanche line", near)     # Colorado's line is there; it doesn't stand in
     line = (B, "Quiet.\n", "Avalanche (BTAC, Tetons at Jackson Hole): moderate (2 of 5), top problem wind slab.\n")
     assert run(FILES, near, line) == [] and run(PM, near, pm=True) == []         # no road line asked, and only the morning's step
     one("MISS: WATCH 3 days out or less in Jackson: no avalanche line", near, (D, "2026-12-29,GO", "2026-12-29,WATCH"), (B, "3): GO.", "3): WATCH."),
@@ -279,6 +279,26 @@ def test_avalanche_line_at_a_close_watch():
     assert run(FILES, (D, "JHRV,,2027-01-02,", "JHRV,,2027-01-01,")) == []       # 4 days out: WATCH, not COMMIT
     for was, now in ((",,WATCH,low,2,", ",,SKIP,medium,2,"), (",,WATCH,low,2,", ",,WATCH,low,3,")):
         assert not any("avalanche" in x for x in run(FILES, near, (D, was, now))), now
+
+
+def test_avalanche_line_is_the_regions_own():
+    near = (D, "JHRV,,2027-01-02,2027-01-03,,WATCH", "JHRV,,2026-12-31,2027-01-03,,WATCH")
+    co, jh = "- Avalanche (CAIC, Vail and Summit): considerable, wind slab.\n", "Avalanche (BTAC, Tetons): {}\n"
+    asked = lambda *edits: [x for x in run(FILES, near, *edits) if "avalanche" in x]
+    gone = (B, co, co.replace("considerable, wind slab", "unavailable (map only)"))
+    out = asked(gone)                                                            # Colorado's says unavailable, Jackson has none: two different lines
+    assert len(out) == 2 and "BY HAND: GO in Colorado: its avalanche line says unavailable" in out[0] and "MISS: WATCH 3 days out or less in Jackson: no" in out[1], out
+    assert ["Colorado" in x for x in asked(gone, (B, "Quiet.\n", jh.format("moderate, wind slab.")))] == [True]
+    out = asked((B, "Quiet.\n", jh.format("unavailable (no rating).")))
+    assert len(out) == 1 and "Jackson: its avalanche line says unavailable" in out[0], out
+    out = asked((B, "Quiet.\n", "Avalanche danger: moderate, wind slab.\n"))     # in Jackson's section, no center named: only a person can tell
+    assert len(out) == 1 and "BY HAND: WATCH 3 days out or less in Jackson: is its avalanche line from Bridger-Teton" in out[0], out
+    assert "MISS" in asked((B, "(CAIC, Vail and Summit): cons", "danger: cons"), (B, "GO.** See Colorado.", "GO.**"))[1]   # that, in Colorado's: no help to Jackson
+    for both, left in (("Avalanche: CAIC unavailable; BTAC moderate.", "Colorado: its avalanche line says unavailable"),
+                       ("Avalanche: CAIC moderate; BTAC unavailable.", "Jackson: its avalanche line says unavailable"),
+                       ("Avalanche: CAIC and BTAC moderate.", "Colorado: is its avalanche line from CAIC")):
+        out = asked((B, co, f"- {both}\n"))
+        assert len(out) == 1 and "BY HAND" in out[0] and left in out[0], out
 
 
 def test_colorado_line_per_resort():
@@ -291,6 +311,13 @@ def test_colorado_line_per_resort():
     assert said('| Steamboat | 3" |', '- Arapahoe Basin: about 1"', "Copper and Snowmass: a dusting.") == []
     # the Dec 22 way: named only in a line about reports or bases, or with no amount
     assert said('**Today:** Snowmass and Copper reported 7".', '**Season:** A-Basin 22" base.', "- Steamboat: see Friday.") == ["Steamboat", "A-Basin", "Copper", "Snowmass"]
+    every = ["Steamboat", "A-Basin", "Copper", "Snowmass"]
+    for ok in ("{}: 0", "{}: 1-2 inches", "{}: 1–2 in.", "{}: quiet", "{} stay quiet until Friday.", "Tue 12/22 {}: 3\"", "**Sat 12/26 – Sun 12/27:** {}, 2–4\"", "Dec 22: {}: –",
+               "{}: 7\" fell overnight; 2–4\" more today."):
+        assert said(ok.format("Steamboat, A-Basin, Copper and Snowmass")) == [], ok
+    for no in ("{} reported 7\" this morning.", "{}: 7\" this morning.", "{}: 5\" since the lifts closed", "Tue 12/22 {}: 7\" fell.", "{}: nothing fell.", "{} — 7\" reported",
+               "{}: 0 °F", "{}: 0–10 °F", "{}: 0.5 miles", "{}: 3 in the morning"):
+        assert said(no.format("Steamboat, A-Basin, Copper and Snowmass")) == every, no
 
 
 def test_did_you_ski_is_not_a_call():

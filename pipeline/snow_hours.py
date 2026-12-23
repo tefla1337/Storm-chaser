@@ -24,7 +24,7 @@ NEXT: the page says when the next run that reaches as far should be up (NEXT_MIN
 BIG GAP (the page's first line; fixed Dec 23 2026 before counting how often it fires). For each Colorado day-trip resort (HOURLY), HRRR's and
 NBM's snow over one whole ski day, 4 pm to 4 pm, as printed (to 0.1"). The day is the next one still to be skied: today's until 9 am, then
 tomorrow's. A gap is big at GAP_IN or more: 3", half the 6" day-trip bar, so one model alone could turn half a bar into a full one or into
-nothing, and more than a skier would shrug off. Either model short of any hour of that day: "can't compare", never "no gap". It says that
+nothing, and more than a skier would shrug off. Either model short of any hour of that day, or STALE: "can't compare", never "no gap". It says that
 the two disagree, not which is right, and it moves no number.
 FAILURES. A listing, a read or an hour NOAA listed but did not give is named at the top of the page. If the page itself cannot be
 built, hours.md says so and hours/page-failed stays behind, which check_freshness.py alarms on. The mark is made before anything is
@@ -355,24 +355,27 @@ def gap_line(store, now):
     """The page's first line: where HRRR and NBM are far apart for the next ski day (header, "BIG GAP")."""
     day = ski_days(now)[1 if 9 <= local(now).hour < 16 else 0]
     w = windows(day)
-    a, b, st, names = w[0][0], w[-1][1], {}, []
+    a, b, st, names, stale = w[0][0], w[-1][1], {}, [], []
     for m in MODELS:
         seg, st[m] = day_steps(m, store[m], day)
-        old = seg and now > seg[-1][0] + STALE_H * H
-        names.append(f"{MODELS[m]} {f'{seg[-1][0]:%H}z' if seg else 'missing'}{' STALE' if old else ''}")
+        run = f"{MODELS[m]} {f'{seg[-1][0]:%H}z' if seg else 'missing'}"
+        if seg and now > seg[-1][0] + STALE_H * H:
+            run += " STALE"
+            stale.append(f"{MODELS[m]}'s run started over {STALE_H} h ago")
+        names.append(run)
     big, small, cannot = [], [], []
     for s in HOURLY:
         got = {m: window(st[m][s], a, b) for m in MODELS}
         short = [f"{MODELS[m]} has {held} of {want} h" for m, (_, held, want) in got.items() if held != want]
         h, n = (round(got[m][0], 1) for m in MODELS)
-        if short:
-            cannot.append(f"{SITES[s]} ({', '.join(short)})")
+        if short or stale:
+            cannot.append(SITES[s] + (f" ({', '.join(short)})" if short else ""))
         elif round(abs(h - n), 1) >= GAP_IN:
             big.append(f'{SITES[s]} (HRRR {h:.1f}", NBM {n:.1f}")')
         else:
             small.append(SITES[s])
     said = [f'big gap ({GAP_IN:g}"+) at {", ".join(big)}'] if big else [f'no big gap ({GAP_IN:g}"+) at {", ".join(small)}'] if small else []
-    said += [f"can't compare {', '.join(cannot)}"] if cannot else []
+    said += [f"can't compare {', '.join(cannot)}" + (f": {' and '.join(stale)}" if stale else "")] if cannot else []
     return (f"**HRRR against NBM, {day:%a} {day.month}/{day.day} ski day (4 pm {local(a):%a} to 4 pm {local(b):%a}; {', '.join(names)}): "
             f"{'; '.join(said)}.** Information only: it doesn't say which is right.")
 

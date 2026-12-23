@@ -426,7 +426,7 @@ Timed for the 12z runs. **Practice mode until Sun Jan 3 2027: run every day, fla
 - **Other flags (full look):** first dispatch `flow`, `plumes` and `obs` (as in Read), then re-read only what bears on the flagged window: `flow` `trend.md` and the site's `<CODE>.md`, `plumes` `latest/alta.md` (Utah), `obs`, the afternoon NWS discussion for that office, and any new expert post. Name which 12z runs were in; if one isn't, say so rather than waiting.
 
 **Either look**
-- After the dispatch has published, read the first line under the title of `flow` `latest/hours.md`, HRRR against NBM for the next ski day in Colorado. "Big gap": repeat it in the update, both numbers. "Can't compare" is not "no gap". It says neither model is right and moves no number of ours.
+- After the dispatch has published, read the first line under the title of `flow` `latest/hours.md`, HRRR against NBM for the next ski day in Colorado. "Big gap": repeat it in the update, both numbers. "Can't compare", or a line not naming tomorrow, is not "no gap". It says neither model is right and moves no number of ours.
 - A Tier 3 GO for tomorrow standing: run `avalanche.py` again and paste its line in the update.
 - The afternoon NWS discussions and any new expert post read get their expert-log rows (`scan` = afternoon; [Expert log](#expert-log)).
 - Append trial results for qualifying windows even if unchanged. Update today's `## Afternoon update` and any changed storm log.

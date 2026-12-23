@@ -277,6 +277,12 @@ check("no big gap" not in none and none.count("HRRR has 5 of 24 h, NBM has 5 of 
 check("HRRR missing, NBM missing): can't compare" in sh.gap_line({m: {} for m in sh.MODELS}, T("2026-12-23T00:17Z")), "nor is no run at all")
 check("Tue 12/22 ski day (4 pm Mon" in gap(0, 0, "2026-12-22T15:59Z", "2026-12-21T18Z") and "Wed 12/23 ski day" in gap(0, 0, "2026-12-22T16Z", "2026-12-22T06Z"), "today's ski day until 9 am, then tomorrow's")
 check("HRRR 18z STALE, NBM 18z STALE" in gap(0, 0, "2026-12-23T04:01Z") and "STALE" not in gap(0, 0, "2026-12-23T04Z"), "a run over 10 h old is marked in the line too")
+old = gap(9.0, 0.0, "2026-12-23T04:01Z")
+check("can't compare Winter Park, Copper, A-Basin, Steamboat summit, Snowmass: HRRR's run started over 10 h ago and NBM's run started over 10 h ago.**" in old
+      and "big gap" not in old and "big gap" not in gap(0, 0, "2026-12-23T04:01Z"), "a stale run can't be compared, and the line says why: neither a gap nor \"no big gap\"")
+half = {m: {T(run): {"snow": {str(h): {s: 0.0 for s in SITES} for h in range(1, 49)}}} for m, run in (("hrrr", "2026-12-22T06Z"), ("nbm", "2026-12-22T18Z"))}
+check(": HRRR's run started over 10 h ago.**" in sh.gap_line(half, T("2026-12-23T00:17Z")) and "big gap" not in sh.gap_line(half, T("2026-12-23T00:17Z")),
+      "one stale run is enough (HRRR 06z beside NBM 18z)")
 with tempfile.TemporaryDirectory() as tmp:
     text = build(pathlib.Path(tmp), "2026-12-23T00:17Z", NOAA())[1].splitlines()
     check(text[0] == sh.BANNER and text[2].startswith("**HRRR against NBM, Wed 12/23") and "no big gap" in text[2], "it is the page's first line")

@@ -57,7 +57,11 @@ UNCLEAR = (r"\b(?:your|from|was|were|had|than|over|under|least|against|versus|vs
 # ... or a capitalized word beside it that isn't one of these: another place, a model, a person
 PLAIN = re.compile(r"(?:Mon|Tues?|Wed(?:nes)?|Thu(?:rs)?|Fri|Sat(?:ur)?|Sun)(?:day)?|" + "|".join(MONTHS) + r"|January|December|Christmas|New|Year|Eve|Day|I|GO|WATCH|SKIP|"
                    r"The|It|About|Most|MT|Hole|Springs")
-CENTER = {"Colorado": "CAIC", "Utah": "UAC", "Jackson": "Bridger-Teton|BTAC"}
+CENTER = {"Colorado": "CAIC|Colorado Avalanche", "Utah": "UAC|Utah Avalanche", "Jackson": "Bridger-Teton|BTAC"}
+CENTERS = re.compile("|".join(CENTER.values()))
+# The Colorado lines check: a date in front of the resort; words and places that make a clause one about snow already on the ground
+LEAD_DATE = re.compile(r"^(?:(?:(?:Mon|Tues?|Wed(?:nes)?|Thu(?:rs)?|Fri|Sat(?:ur)?|Sun)(?:day)?\b|\d+/\d+\b|(?:" + "|".join(MONTHS) + r")[a-z]*\.? \d+\b)[\s,:+–—()|-]*)+")
+FELL = re.compile(r"\b(?:reported|fell|fallen|got|picked up|measured|came in|since (?:the )?(?:lifts )?clos)|\"\s+(?:this morning|so far|already)\b", re.I)
 
 
 def norm(s):
@@ -418,32 +422,56 @@ class Check:
             for b in blocks(body(self.secs, "On the radar") or ""):
                 gos |= set(regions_in(b.split("\n")[0])) if re.search(r"\bGO\b", b) else set()
         text = self.morning.split("\n---")[0] + (self.update if self.pm else "")
+        rated = self.avalanche_lines(text)
         for region in sorted(gos | near):
-            what = f"{'GO' if region in gos else 'WATCH 3 days out or less'} in {region}"
-            lines = [x for x in norm(text.replace("\n", "¶")).split("¶") if re.search(rf"avalanche\b(?![ -]cent)[^.]*{RATING}", x, re.I)]
-            if not lines:
-                self.miss(f"{what}: no avalanche line (danger and top problem, {CENTER[region].split('|')[0]})")
-            elif all(re.search(r"\bunavailable\b", x, re.I) for x in lines):
+            what, center = f"{'GO' if region in gos else 'WATCH 3 days out or less'} in {region}", CENTER[region].split("|")[0]
+            own = [x for named, x in rated if named == region]
+            if own and all(re.search(r"\bunavailable\b", x, re.I) for x in own):
                 self.hand(f"{what}: its avalanche line says unavailable; read it now, or tell him where to look")
-            elif not any(re.search(CENTER[region], x) for x in lines):
-                self.hand(f"{what}: is its avalanche line from {CENTER[region].split('|')[0]}?")
+            elif not own and any(isinstance(named, set) and region in named for named, _ in rated):
+                self.hand(f"{what}: is its avalanche line from {center}?")
+            elif not own:
+                self.miss(f"{what}: no avalanche line (danger and top problem, {center})")
             if region not in gos:
                 continue
             here = self.update if self.pm else text
             if not re.search(r"\broad (?:check|status)|\broute status|\broads?\b[^:.\n]{0,40}:|CDOT|COtrip|UDOT|WYDOT", here, re.I):
                 (self.hand if re.search(r"\broads?\b", here, re.I) else self.miss)(f"{what}: no road line")
 
+    def avalanche_lines(self, text):
+        """[(whose, words)] of the avalanche lines. whose: the region whose center the line names (a line naming two is cut at each name), or,
+        with no center named, the set of regions it could be for: those it names and the one whose section it sits in, else any."""
+        out, section = [], None
+        for x in text.split("\n"):
+            if x.startswith("## "):
+                section = next((r for r in REGIONS if x[3:].startswith(r)), None)
+            x = norm(x)
+            if not re.search(rf"avalanche\b(?![ -]cent)[^.]*{RATING}", x, re.I):
+                continue
+            named = [(m.start(), next(r for r in REGIONS if re.search(CENTER[r], m[0]))) for m in CENTERS.finditer(x)]
+            if len({r for _, r in named}) < 2:
+                out.append((named[0][1] if named else set(regions_in(x)) | ({section} if section else set()) or set(REGIONS), x))
+                continue
+            for (i, r), (j, _) in zip(named, named[1:] + [(len(x), None)]):
+                out.append((r if re.search(RATING, x[i:j], re.I) else {r}, x[i:j]))   # "CAIC and BTAC: moderate" can't be cut: by hand
+        return out
+
     def colorado_lines(self):
         """One line per Colorado resort when its pages, read today, showed snow (SCAN.md, "Colorado by resort"): a line that starts with the
-        resort, alone or in a list, then an amount, a dash or a word for none. 1"+ at any of them counts as snow. Whose number it is isn't checked."""
+        resort (a date may come first), alone or in a list, then an amount, a dash or a word for none. A clause on snow already down (FELL) doesn't
+        count. 1"+ at any of them counts as snow. Whose number it is isn't checked."""
         if self.pm or not any(sf.source_of(r) == "opensnow-model" and sf.SLICE_REGION.get(r["site"].strip()) == "Colorado"
                               and (sf.num(r["snow_ml"]) or 0) >= 1 for r in self.all_rows):
             return
         said = set()
         for x in (body(self.secs, "Colorado") or "").split("\n"):
             x = re.sub(r"^[\s\-+|]+", "", x.replace("*", "").replace("Arapahoe Basin", "A-Basin"))
-            lead, rest = re.match(r'([^:|"\d–—]*)(.*)', x).groups()
-            if re.search(rf"{NUM}\"|^[:|\s]*[–—-]", rest) or re.search(r"\b(?:none|nothing|no (?:new )?snow|trace|dusting|dry(?=[.;]|$))\b", x, re.I):
+            lead, rest = re.match(r'([^:|"\d–—]*)(.*)', LEAD_DATE.sub("", x)).groups()
+            if FELL.search(lead):
+                continue
+            rest = " ".join(c for c in re.split(r"(?<=[.;,])\s+", rest) if not FELL.search(c))
+            if (re.search(rf"{NUM}(?:\"|\s*(?:inch(?:es)?\b|in(?=[.,;)|]|\s*$)))", rest) or re.search(r"^[:|\s]*(?:[–—-]+\s*(?=[|.,;(]|$)|0(?![\d.–-]|\s*(?:°|%|mph)))", rest)
+                    or re.search(r"\b(?:none|nothing|no (?:new )?snow|trace|dusting|quiet|dry(?=[.;]|$))\b", f"{lead} {rest}", re.I)):
                 said |= {s for s, n in NAMES.items() if re.search(rf"\b{re.escape(n)}\b", lead)}
         for site, name in NAMES.items():
             if sf.SLICE_REGION[site] == "Colorado" and site not in said:
