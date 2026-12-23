@@ -72,6 +72,11 @@ jobs:
         timeout-minutes: 5
         run: python3 main/pipeline/app_data.py --out site/data
 
+      # A page that can't draw is never published: the last good one stays up, and after 8 h it says it is old.
+      - name: Open every tab
+        timeout-minutes: 5
+        run: python3 main/pipeline/app_open.py site
+
       - name: Publish the site branch (single commit)
         if: github.event_name != 'pull_request'
         run: |

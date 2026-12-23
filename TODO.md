@@ -26,8 +26,15 @@ item when it's done (CLAUDE.md, "One home per fact").
 - [ ] First scorecard read (`obs` branch `latest/scorecard.md`): are rows written every storm day, range hit rate.
 
 ## Dated
-- [ ] **Before Sun Jan 3 2027:** build and run the fall reading of RRFS and HRRR water at Copper, A-Basin and Winter Park (`research/PLAN.md` §18;
-      one PR, one run). No fall error is read before the script is reviewed. `RESORT_FIRST_RUN` stays where it is.
+- [ ] **Sat Jan 2 2027 (afternoon), before the Jan 3 review:** the winter check of the fall "ran wet" labels, RRFS and HRRR both (`research/PLAN.md` §18; `research/backtest.md`, "RRFS and HRRR water this fall").
+      No winter value is set beside a gauge before then. Dec 12 to Jan 1, one run, from the repo root:
+      ```
+      git clone --depth 1 --branch runs-2026-27 https://github.com/tefla1337/Storm-chaser ../winter-save
+      python3 research/fall_reading.py fetch  research/winter-gauges-2027.csv --first 2026-12-12 --last 2027-01-01
+      python3 research/fall_reading.py counts ../winter-save research/winter-gauges-2027.csv --first 2026-12-12 --last 2027-01-01
+      python3 research/fall_reading.py read   ../winter-save research/winter-gauges-2027.csv --first 2026-12-12 --last 2027-01-01 --reviewed
+      ```
+      Commit the new gauge file and add the result to that section. Take each model's fall line to the Jan 3 review. Only a model that is "ran wet" again gets a proposal on how a brief reads its amounts (Aybars decides); otherwise nothing changes.
 - [ ] **Research month (to ~Jan 15), run from Claude Code** (`CLAUDE.md` "Where the work happens"): workstreams
       and gates in `research/PLAN.md`; the next jobs, in the order Aybars approved (each code or findings
       change is a PR, review level per `pipeline/REVIEW.md` "Which review a PR gets").

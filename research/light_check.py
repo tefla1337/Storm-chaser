@@ -121,7 +121,7 @@ if __name__ == "__main__":
 #   Day one, both stations: beam 0.44, NBM cloud 0.06, HRRR cloud 0.37. Day two: beam 0.38, HRRR cloud 0.28. The beam was ahead at each station too.
 # READ AFTER THE FIRST RESULT, so description and not part of the test:
 #   This does not show that the beam beats cloud cover. NBM cloud seldom reaches 87.5%, and with a 50% line (picked after seeing the data, by the PR 162 reviewer)
-#   it scores 0.46 by the hour, no different from the beam. The page's old rule also called flat at 62.5% with snow, which was not scored.
+#   it scores 0.46 by the hour, no different from the beam. The page's old rule also called flat at 62.5% with snow: scored by whole days in cloud_line_check.py.
 #   Whole days (more than half the hours flat; 74 station-days): beam caught 25 of 33 and called 3 of 41 others flat; NBM at 50%, 27 of 33 and 8 of 41.
 #   By station the beam caught 20 of 23 at Moose, 5 of 10 at Boulder. A day further out, 22 of 33 and 4 of 41.
 #   An hour the beam calls flat was flat 141 times in 167. An hour it gives sun was still flat 104 times in 277 (73 in 246 without the shade hour below).
