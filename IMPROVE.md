@@ -12,6 +12,11 @@ process, advocate.
 
 - [accuracy] **Our snow ranges do not widen with distance, and nothing in the instructions says they should.** *Evidence:* logged ranges run 0.5 to 1.7 times the most likely at days 1 to 2, 3 to 5 and 6 to 8 alike; on three past winters 80% took 0.47 to 1.63, 0.34 to 1.91 and
   0.18 to 2.26, less for the big ones (water; `research/backtest.md`, "How wide should a range be"). *Proposal:* that section's, waiting on Aybars. The scorecard's lead slices (2 to 3, 4 to 7) can check it on our own calls at the first reading. (Claude, Dec 22)
+- [build] **Snow by the hour (PR 148), left for a small follow-up.** (1) `hours/page-failed` is written after the fetch, so a run killed before that leaves the old page with no mark: the
+  page's "Written" time and check 7's 16 h limit still show it, more slowly. Write it before the fetch. (2) The afternoon Run order doesn't name `latest/hours.md`; on Dec 22 HRRR had 3.8" and NBM
+  0.2" at A-Basin for the next ski day, and that evening's look had no reason to open the page. Proposal: when the two differ that much, the evening look says so in one line. (Claude, Dec 22)
+- [process] **`brief_check.py --afternoon` asks for avalanche and road lines for a GO whose day is over.** *Evidence:* the Dec 22 evening look, on that morning's Colorado GO. *Proposal:* in the afternoon, count only
+  days after today as ahead. (Claude, Dec 22)
 - [accuracy] **The past winters hold too few storms for most wind claims.** *Evidence:* of six claims tried at three mountains on 2021-26, one passed (A1), one was too thin. A real 25% miss
   would have passed 7 to 9 times in 100 for A2 (`research/PLAN.md` §15) and 7 to 21 for A1 (§12); a 50% miss 24 to 52 and 24 to 70. Each round costs a design, a scorer and two reviews. *Proposal:*
   before the next claim is designed, work out its counts and its chance of passing on invented reports, and put that to Aybars first, so a round likely to end in "not shown" is his choice. (Claude, Dec 22)
@@ -37,8 +42,6 @@ process, advocate.
   line for Jackson (3 days out, see (6) above), and no weekend amount for A-Basin, Copper or Snowmass, where the file asks for one line per
   Colorado resort. That scan read the old, unsplit file. *Proposal:* watch the first week under the Run order; for what is still skipped, add a
   check, or move the sections needed only on some days (about 20 KB) to files opened on a trigger. (Claude, Dec 22)
-- [process] **A forecast chat could not get HRRR on a storm morning.** *Evidence:* the Dec 22 chat that moved the pick to Copper said so, and used RRFS, NBM and
-  the NWS grid instead. *Proposal:* find out why (which page or feed it tried), then give chats one readable source or a line saying to skip it. (Claude, Dec 22)
 - [accuracy] **The Alta forecast-wind log grades an older wind than the brief will use (Claude, Dec 22 2026).** *Evidence:* ECMWF's 00Z run has been saved 17 to 31 minutes after the log's 4 am MST cutoff
   every day so far, so the log reads a run 17 or 23 h old, while a 10 am brief reads a newer one after the stake's day has begun. *Proposal:* keep the cutoff (it is what makes the log honest); at the April review, say
   that the log's hit rate is for what was known when the stake's day began, not for a later brief.
@@ -312,9 +315,9 @@ process, advocate.
   on the bar; n = 2 at one stake, so how often the grade would differ is unknown.
   `snow_since_close` now keeps the number where the source prints it: of the scored stakes only
   Steamboat summit and (Dec 22) Copper so far; Alta and Grand Targhee need their hours settled first (`pipeline/obs.json`
-  `since_close`). Proposal: once enough mornings carry both, decide whether the grade moves to the overnight number, by a
-  rule (count needed, what would move it, what a stake with no such number does) written before those mornings are
-  read. (Claude, Dec 21)
+  `since_close`). **Dec 22, Copper:** 7" in 24 h, 5" since close; Aybars found 4-5" in most spots, about 7" on runs that had not been open the day before, and gave it 4/5. By since close at 6" that day would be a miss.
+  **Decided (Aybars, Dec 22):** the grade stays on the 24 h; both numbers are shown (`DECISIONS.md`). *Left:* the brief's day-trip lines should give both, forecast and reported. A weighting is Aybars's to set: his 1-5 ratings
+  on days when the two differ are the evidence to bring, and they will be few (about six such storms are needed for even a one-sided record, likely years), so don't fit one. (Claude, Dec 22)
 - [build] **The Utah RRFS test (PR 123) has two loose ends.** The first save and page ran clean on GitHub (Dec 22).
   (1) NBM's hourly snow is read by two fetchers,
   `shortrange_save.nbm_hours` and `blend_archive_fetch.py` `asnow1h` (PR 122): merge them into one later. (2) "Inside 12 hours"
@@ -358,6 +361,8 @@ History is in the git log; older entries were pruned on Dec 21.
 - Dec 21: [accuracy] The brief worked out the band and odds by hand (Dec 20 A-Basin left out 18" 5%) → the scan pastes `python3 pipeline/band_score.py --issued <today>` (`pipeline/SCAN.md` Write; branch `build/brief-odds-by-code`).
 - Dec 21: [process] Verifications depended on someone remembering to schedule them → the scan's write step adds the
   `TODO.md` verify line (`pipeline/SCAN.md` §3 step 3; PR 89, Aybars's yes Dec 21).
+- Dec 22: [process] A forecast chat could not get HRRR on a storm morning → `flow` `latest/hours.md`, HRRR and NBM snow by the hour
+  (`pipeline/snow_hours.py`; `playbook/method.md`, "Live questions"). Which page that chat had tried was not found out.
 - Dec 21: [weight] File ~68 KB, 53 open items, read every session → pruned in one pass (branch `build/improve-trim`):
   dated actions to `TODO.md`, loose ends merged, done or superseded items closed below.
 - Dec 21: [accuracy] OpenSnow's page day against our report mornings → it runs 6 pm to 6 pm (OpenSnow's support pages); rows now

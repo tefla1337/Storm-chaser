@@ -328,12 +328,14 @@ def file_path(source, run, lead):
     return SOURCES[source]["path"].format(d=f"{run:%Y%m%d}", hh=f"{run:%H}", lead=lead)
 
 
-def select_records(recs, run, lead):
+def select_records(recs, run, lead, variables=None):
     """{var: [record, copies...]} for the two run totals in one file's .idx, and {var: why} for those missing.
     A record must name this run, level surface and the period 0-lead."""
     stamp = f"{run:%Y%m%d%H}"
     found, missing = {}, {}
     for var, (name, *_rest) in VARS.items():
+        if variables and var not in variables:
+            continue
         hits = [r for r in recs if r["var"] == name and r["level"] == "surface" and acc_hours(r["ftime"]) == (0, lead)]
         if not hits:
             missing[var] = f"no {name} 0-{lead} h record"
@@ -467,12 +469,14 @@ def decode_hgt(msg, grid):
 
 
 # ---------------------------------------------------------------- one run
-def fetch_run(client, source, run, grid, decoder=decode, want_hgt=False, hgt_decoder=decode_hgt, leads=None):
+def fetch_run(client, source, run, grid, decoder=decode, want_hgt=False, hgt_decoder=decode_hgt, leads=None,
+              variables=None):
     """(status, detail, rows, hgt, block). status ok | partial | gap. rows: [run_utc, point, lead, valid, apcp,
     asnow] at the nearest cell; block: [run_utc, point, lead, dj, di, apcp, asnow] at the 3x3 cells.
     hgt: {"values": {point: {(dj, di): m}}, "file"} if want_hgt and it could be read, else None. Raises
     GridChanged or network RuntimeError (run not stored). leads: default HOURS[run.hour]; the daily RRFS save
-    (rrfs_save.py, part H) passes its own."""
+    (rrfs_save.py, part H) passes its own. variables: default both; a tuple of VARS names downloads only those and
+    leaves the others' cells empty (snow_hours.py reads snowfall alone)."""
     leads = HOURS[run.hour] if leads is None else tuple(leads)
     paths = {h: file_path(source, run, h) for h in leads}
     idx, notes, cell_gaps = {}, [], []
@@ -485,7 +489,7 @@ def fetch_run(client, source, run, grid, decoder=decode, want_hgt=False, hgt_dec
             cell_gaps.append(f"f{h:02d} file missing")
     jobs = {}  # (lead, var) -> [records]
     for h in sorted(idx):
-        found, missing = select_records(idx[h], run, h)
+        found, missing = select_records(idx[h], run, h, variables)
         for var, why in missing.items():
             cell_gaps.append(f"f{h:02d} {var}: {why}")
         for var, recs in found.items():
