@@ -305,14 +305,15 @@ process, advocate.
   outside the scorers: print them from `blend_score.py` and `leadtime_score.py` in one small PR. (Claude, Dec 17–18)
 - [accuracy] **The 6" grade counts yesterday's lift-hours snow; his priority is what fell after the lifts closed.** Aybars
   (Dec 21): snow on the morning report, "after lifts closed the day before but before lifts started the next day". The
-  Decision log's 6" grade uses each stake's 24 h to the report. Steamboat summit's own split: Dec 15, 8" with 6" since
-  close; Dec 16, 9" with 8.5" (`live/reported.csv`). Neither since-close value falls below 6", though Dec 15's is exactly 6,
-  on the bar; n = 2 at one stake, so how often the grade would differ is unknown.
-  `snow_since_close` now keeps the number where the source prints it: of the scored stakes only
-  Steamboat summit and (Dec 22) Copper so far; Alta and Grand Targhee need their hours settled first (`pipeline/obs.json`
-  `since_close`). Proposal: once enough mornings carry both, decide whether the grade moves to the overnight number, by a
-  rule (count needed, what would move it, what a stake with no such number does) written before those mornings are
-  read. (Claude, Dec 21)
+  Decision log's 6" grade uses each stake's 24 h to the report. *Evidence that swapping the number alone could be worse:* Copper, Dec 22,
+  reported 7" in 24 h and 5" since close. He found 4–5" in most spots, about 7" on runs that had mostly been closed Monday, and rated it 4/5
+  (`live/colorado-2026-12-22.md`): a hit by 24 h, a miss by since close at 6" (the stake's
+  number only: the graded call that day was Winter Park). Most spots skied like the since-close number, so the
+  number fits what he skied while the 6" bar does not. One day. *Rule, written before the mornings it counts:*
+  `pipeline/score_forecasts.py` header, "Since-close rule"; no grade changes now, first read Apr 30 2027 (`TODO.md`). *Limits:* only
+  Copper and, some days, Steamboat's summit print the number, and too few mornings are expected to settle it this season, so it
+  may end as his preference. Snowmass's stake clears at 4 pm and its report window is unconfirmed (`pipeline/obs.json`): its "24 h"
+  may already be since-close snow, which one question to the resort would settle. (Claude, Dec 21; rule Dec 22)
 - [build] **The Utah RRFS test (PR 123) has two loose ends.** The first save and page ran clean on GitHub (Dec 22).
   (1) NBM's hourly snow is read by two fetchers,
   `shortrange_save.nbm_hours` and `blend_archive_fetch.py` `asnow1h` (PR 122): merge them into one later. (2) "Inside 12 hours"

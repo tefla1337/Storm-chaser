@@ -775,6 +775,37 @@ definition above and no forecasts.csv row.
     Tiers 1-2 are listed call by call, never as a rate. Every statement is a DESCRIPTION (ROADMAP §3) at any count:
     calls choose their own days, days of one storm are not independent, and missing answers need not be missing at
     random. No test is defined; one is a later, reviewed change made before the rates it would read.
+  Since-close rule (Dec 22 2026): does the Tier 3 6" grade move from the 24 h to the snow since the lifts closed (his
+    "Priority is snow on the morning report", what fell after the close)? Nothing moves today; the last word is Aybars's at every
+    outcome, because the bar is his choice, not a measurement. Written before any morning it counts.
+    Grades compared, on the scored stake's own printed numbers. Example: 7" in 24 h, 2" of it in yesterday's lift hours.
+      A: 24 h >= 6" (today's). Yesterday's lift-hours snow counts in full, skied off or not: made.
+      B: since close >= 6". That snow counts for nothing. Since close is part of the 24 h, so B can only take days away from
+         A, never add one: not made.
+      C: since close >= 5", the one lower bar tried. It takes days away and can add one (5" in 24 h, all since close): made.
+    Seen, never counted: every morning through Dec 23 2026 (last one logged: Dec 22). At 24 h 5"+ (under it no two grades can differ) with both numbers:
+      Steamboat summit Dec 15 (8", 6") and Dec 16 (9", 8.5"), Copper Dec 22 (7", 5"): 3 mornings, 2 storms. A 3 made, B 2,
+      C 3; B differs on Copper's alone, a day he rated 4 of 5, so moving the number at an unchanged 6" would call a day
+      worth skiing a miss. C passes that day because the day suggested it, which is why the day cannot count for C. He also called it
+      "probably a 3/5 overall": at 3 it would side with B. One point on his scale turns a morning.
+    Counted: Colorado report mornings from Dec 24 2026, or the day after this rule merges if later, verified, 24 h 5"+, both
+      numbers printed. A blank since-close is counted as blank and left out. Consecutive dates, at either stake, are one storm.
+    Stakes: Copper prints it daily and Steamboat's summit on some days. Winter Park, A-Basin and Snowmass do not (obs.json
+      "since_close") and keep A at every outcome: no estimate from a sensor, SNOTEL or a neighbour. So a move would leave two
+      yardsticks: rows graded on each would be counted apart, and region-wide SKIPs and missed days, which take any site, keep A.
+    His worth: only a morning he skied at that stake, with a number, where the candidate and A differ, votes, whatever our call was: for the grade
+      that said made if worth is 4-5, for the other if 1-3. One vote per storm; a storm that splits has none. Between A and B
+      this only asks whether such days were worth it, and he may rate most days he picks 4-5, so his worth on mornings both
+      grades call made is printed beside it.
+    Read Apr 30 2027 and each Apr 30 after. B and C are each tested once, on the first of those dates with 6 voting storms. Outcomes:
+      1. Under 6 voting storms: A stays. Shown instead: mornings and storms with both numbers, blanks, how often B and C differ
+         from A, and each such day he skied with its worth; no rate under SLICE_THIN mornings, no recommendation.
+      2. 6+, and it beats A on a two-sided sign test under 0.05 (6 of 6, 7 of 7, 8 of 8, 8 of 9): propose it to Aybars for the
+         stakes that print it; if both B and C do, he gets both.
+      3. 6+ and it does not: A stays and that candidate is dropped.
+    Expect outcome 1 this season and maybe for years: Copper reported 6"+ on 5 to 21 mornings a season, 4 to 15 separate runs
+      of days (2020-21 to 2025-26; research-data stakes/), and a vote also needs lift-hours snow to decide the grade and him there.
+      Aybars can change the number or the bar sooner as a preference; it is then recorded as that, not as a result.
   Spot-check of live/reported.csv (1 in 10; written to live/reported_check.csv, append only). Drawn: a row with
     kind reported, captured = morning, morning >= DLOG_START, where int(sha256("reported-check-v1|<morning>|
     <resort>").hexdigest()[:8], 16) % 10 == 0 (reproducible; on the 104 such rows on main

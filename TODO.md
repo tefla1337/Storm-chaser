@@ -125,6 +125,8 @@ item when it's done (CLAUDE.md, "One home per fact").
 - [ ] **Sun Jan 10 2027 (monthly review):** Jackson headline shadow (scorecard, "Jackson Hole headline shadow"): read
       counts only (rows, units). Each later monthly review, until it has 20 counted rows: counts only; the first with
       20+ reads T once by the rule in `pipeline/score_forecasts.py`'s header; Apr 30 2027 at the latest, as a description.
+- [ ] **Fri Apr 30 2027:** first reading of the since-close rule (`pipeline/score_forecasts.py` header, "Since-close rule"): count by hand from
+      `live/reported.csv` and `live/decisions.csv`, name the outcome, take it to Aybars. No grade moves before that unless he says so.
 - [ ] **~Jan 10 2027 (scheduled):** monthly playbook review, run as the first monthly rules run (`pipeline/REVIEW.md`,
       "Monthly rules run"; the 8th's `rules` output, then its PR on the 10th): promote / demote / prune per the ladder, size
       limits, `decide.md` one page. Candidates: "Split or northern-track troughs" (3 seasons) → trusted?;
