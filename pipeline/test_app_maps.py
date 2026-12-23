@@ -158,6 +158,14 @@ def test_a_replaced_run_is_kept_a_missing_one_read_again_and_an_old_one_dropped(
     assert read == [run(24)] and len(bad) == 1 and "gone" in bad[0]          # the replaced run was kept, not read
     assert got == [am.iso(run(0)), am.iso(run(12))] and not stale.exists()
     assert sorted(p.name[:10] for p in (out / "track").glob("*")) == ["2026122200", "2026122212"]
+    real, am.get = am.get, lambda *a: 1 / 0
+    old = am.track
+    try:
+        with contextlib.redirect_stdout(io.StringIO()):
+            assert am.earlier(out, run(0), "track", old, {}) == [f"track {am.iso(run(24))}: ZeroDivisionError: division by zero"]
+    finally:
+        am.get = real
+    assert (am.folder(out, run(12)) / "track.json").exists()                 # the network failing doesn't cost a run already here
     (am.folder(out, run(12)) / "track.json").unlink()
     assert step({"track.json": (out / "track.json").read_bytes()})[1] == got and read[1] == run(12)       # nothing new: read again
 

@@ -76,7 +76,7 @@ WET = "tpg5"
 TOTAL_HOURS = list(range(0, 241, 6))
 LEVELS = (1000, 925, 850, 700, 600, 500, 400)
 # Snow ratio from temperature (K) and wind speed (m/s) at 400 and 2400 m above the ground: Veals et al. 2025, Weather and Forecasting,
-# doi 10.1175/WAF-D-24-0233.1, the version fitted to GFS analyses (theirs has none for ECMWF): start, T 400, T 2400, wind 400, wind 2400
+# doi 10.1175/WAF-D-24-0233.1, the version fitted to GFS forecasts of hours 12 to 24 (theirs has none for ECMWF): start, T 400, T 2400, wind 400, wind 2400
 UTAH = (179.94046516, -0.63243080, 0.00990011, -0.22083777, -0.03482679)
 REGIONS = {
     "colorado": {"w": -109.2, "e": -104.4, "s": 36.9, "n": 41.1, "nx": 240, "tile_zoom": 9},
@@ -728,6 +728,8 @@ def earlier(out, now, kind, part, was):
         if before == iso(r) and old_run(d / last) != before:
             for name, b in was.items():
                 (d / name).write_bytes(b)
+        if old_run(d / last) == iso(r):             # here already: nothing to ask the network, so nothing that can fail
+            continue
         try:
             part(d, now, False, r)
         except Exception as e:  # noqa: BLE001  the newest maps don't wait for an old one

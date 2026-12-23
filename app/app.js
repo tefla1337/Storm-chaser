@@ -244,6 +244,7 @@
             total = layer === "total";
           if (!D.runList[kind()]?.[run]) run = 0;
           now = await (single() ? paint(+sl.value, want) : drawFlow(cv, layer, +sl.value, want, model, from(), regular()));
+          sl.min = now.first || 0;
           sl.max = now.count - 1;
           sl.disabled = false;
           /* Unless something was tapped while this was drawing: then its own time or slider number goes next. */
@@ -296,10 +297,10 @@
           if (busy || !alive()) continue;
           const hs = now.hours,
             end = hs.at(-1);
-          clock ??= now.k === hs.length - 1 ? hs[0] : now.hour;
+          clock ??= now.k === hs.length - 1 ? hs[now.first || 0] : now.hour;
           clock += last ? Math.min(60, at - last) / 100 : 0;
           last = at;
-          if (clock > end + 10) clock = hs[0];
+          if (clock > end + 10) clock = hs[now.first || 0];
           const k = Math.max(
             0,
             hs.findLastIndex((h) => h <= clock),

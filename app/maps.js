@@ -75,7 +75,7 @@ const LAYERS = {
     name: "Total snow",
     title: "Total snow",
     from: "European model (ECMWF), high-resolution run",
-    says: "All the snow one run of the European model makes up to the time shown. Every run is counted from the same moment, the start of the newest one, so you can compare them. It is that run's answer, not our forecast. The model gives water; a snow ratio turns it into inches. The Utah ratio is the University of Utah's 2025 formula, built from measured snow at western mountains, Alta among them: it uses the temperature and wind above the ground. Kuchera uses only the warmest air in the column; in Utah's tests at those mountains it ran high and missed by more. Neither takes anything off for settling, wind or melting. The table reads each resort at its snow stake's height, so it can differ a little from the color there. Past about day 5, read it as one possible outcome.",
+    says: "All the snow one run of the European model makes up to the time shown. Every run is counted from the same moment, the start of the newest one, so you can compare them. It is that run's answer, not our forecast. The model gives water; a snow ratio turns it into inches. The Utah ratio is the University of Utah's 2025 formula, built from measured snow at western mountains, Alta among them: it uses the temperature and wind above the ground. Kuchera uses only the warmest air in the column; in Utah's tests at those mountains it ran high and missed by more. Utah fitted it to American model forecasts; we use it on the European. Neither takes anything off for snow that settles, blows away or melts after it lands. The table reads each resort at its snow stake's height, so it can differ a little from the color there. Past about day 5, read it as one possible outcome.",
   },
   shape: {
     name: "Troughs and ridges",
@@ -576,12 +576,13 @@ function sinceThen(pic, b, from) {
    counted from the time `since` (the newest run's start), so that an older run isn't ahead only because it began earlier. */
 async function drawTrack(cv, view, k, t, dir = "data/", between = 0, ratio = null, since = null) {
   const [g, lines] = await Promise.all([getJSON(dir + (ratio ? "total.json" : "track.json")), getJSON("assets/outline.json")]);
-  k = pickFrame(g, k, t);
+  /* where the count starts in this run, and so its first hour with anything to show */
+  const start = ratio ? g.frames.findIndex((f) => Date.parse(g.run) + f.h * 36e5 === Date.parse(since)) : -1;
+  k = Math.max(pickFrame(g, k, t), start + 1);
   const next = between && k + 1 < g.frames.length ? k + 1 : k,
     on = next === k ? 0 : between,
     F = g.frames[k],
     N = g.frames[next],
-    start = ratio ? g.frames.findIndex((f) => Date.parse(g.run) + f.h * 36e5 === Date.parse(since)) : -1,
     [rain, rain2, before] = await Promise.all([rainPicture(g, k), rainPicture(g, next), start < 0 ? null : rainPicture(g, start)]);
   const V = VIEWS[view],
     L = LOOK,
@@ -637,6 +638,7 @@ async function drawTrack(cv, view, k, t, dir = "data/", between = 0, ratio = nul
     hours: g.frames.map((f) => f.h),
     run: g.run,
     k: on < 0.5 ? k : next,
+    first: start + 1,
     count: g.frames.length,
   };
   if (ratio) {

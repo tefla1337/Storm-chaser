@@ -461,8 +461,8 @@ def build(main, git, now, maps):
             data["snow"][k] = {"run": j["run"], "mornings": [f["morning"] for f in j["frames"] if f["morning"] > today.isoformat()]}
         except (OSError, ValueError, KeyError) as e:
             problems.append({"what": f"snow map, {REGIONS[k]['name']}", "why": str(e)[:200]})
-    for name in ("flow", "track", "compare"):
-        what = {"flow": "flow map", "track": "storm track map", "compare": "European AI ensemble"}[name]
+    for name in ("flow", "track", "total", "compare"):
+        what = {"flow": "flow map", "track": "storm track map", "total": "total snow map", "compare": "European AI ensemble"}[name]
         try:
             run = when(json.loads((maps / f"{name}.json").read_text())["run"])
             if name == "track":
