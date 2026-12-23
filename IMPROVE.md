@@ -81,8 +81,9 @@ process, advocate.
   as named only when all its missing periods are), asked by the PR 127 code review. (Claude, Dec 22)
 - [accuracy] **By Jan 3 the resort snow grades will rest on dry mornings.** *Evidence:* Copper and A-Basin have 8 counted reports so far (Dec 15 to 22;
   Dec 12 to 14 are `history` rows and don't count), and 3 of the 8 had any snow (`live/reported.csv`). The scorecard's "RRFS and HRRR at two points"
-  prints an average error at 20 rows, dry mornings included, so it can look good on days nothing fell. *Proposal:* before anyone reads it, add the count
-  of mornings with 1"+ reported or forecast beside each snow row, and let the Jan 3 review name no winner from fewer than 20 of those. (Claude, Dec 22)
+  prints an average error at 20 rows, dry mornings included, so it can look good on days nothing fell. *Done Dec 23:* each line shows how many
+  of its days it fell ("With snow or rain": mornings with 1"+ reported, or observed water of 0.1"+). The forecast is left out so a site's
+  two lines share one count. *Open:* let the Jan 3 review name no winner from fewer than 20 snowy mornings. (Claude, Dec 22)
 - [accuracy] **Three Colorado resorts are still read 6 to 8 km off outside the NBM and NWS lanes.** Those two lanes read
   Copper (CO070), Arapahoe Basin (SCEC2) and Winter Park (CABTP) at the resort now (`fcst_point` in `pipeline/flow.json`). Left:
   (1) done Dec 22: RRFS and HRRR are also saved and scored at the resort (`rrfs_save.py` header, RESORT POINTS; scorecard "RRFS and

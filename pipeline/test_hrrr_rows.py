@@ -576,7 +576,8 @@ with tempfile.TemporaryDirectory() as tmp:   # one member not filled at the reso
           and not [x for x in led(t, "rrfs_ledger") if x["source"] == "rrfs-resort" and x["label"] == "night-before"],
           "a member missing at the resort gives no resort row (never fewer members), and the site-day leaves the block")
 
-x = {"source": "rrfs", "site": "CO070", "day": "2026-12-15", "label": "night-before", "run": "2026121418", "counted": True, "err": 0.1}
+x = {"source": "rrfs", "site": "CO070", "day": "2026-12-15", "label": "night-before", "run": "2026121418", "counted": True, "err": 0.1,
+     "obs": 0.0, "forecast": 0.1}
 y = {**x, "source": "rrfs-resort"}
 sno = {**x, "source": "rrfs-model", "label": sf.RRFS_SNOW_LABEL, "counted": False}
 check(sf.own_sites({"a": {("r", c, "control", "apcp"): {} for c in ("CO070", "CO070-resort", "SMASS", "SMASS-plume")}}) == {"CO070", "SMASS"},
@@ -587,4 +588,29 @@ check(sf.resort_point_lines(([x, y], [], [], {}, pt_store, {}), None, none)
       and not sf.resort_point_lines(([x, {**y, "run": "2026121412"}], [], [], {}, pt_store, {}), None, none)
       and not sf.resort_point_lines(([sno, {**sno, "source": "rrfs-model-resort"}], [], [], {}, pt_store, {}), None, none)
       and not sf.resort_point_lines(None, None, none), "only the same run at both points, and counted reports, make a pair")
+
+
+# "With snow or rain" (header): observed days only. Each case: (day, observed, plume forecast, resort forecast, counted report).
+def fell_column(src, label, cases):
+    rows = [{**x, "source": src + tail, "label": label, "day": day, "obs": obs, "forecast": fc, "err": fc - obs, "counted": counted}
+            for day, obs, *fcs, counted in cases for tail, fc in zip(("", "-resort"), fcs)]
+    out = sf.resort_point_lines((rows, [], [], {}, pt_store, {}), None, none)
+    head = next(z for z in out if z.startswith("| Model, site, run"))
+    cells = [[c.strip() for c in z.split("|")] for z in out if z.startswith("| RRFS ")]
+    i = [c.strip() for c in head.split("|")].index("With snow or rain")
+    return [(c[i - 1].split(" (")[0], c[i]) for c in cells], out
+
+
+got, out = fell_column("rrfs-model", sf.RRFS_SNOW_LABEL, [
+    ("2026-12-15", 1.0, 0.0, 0.0, True), ("2026-12-16", 0.0, 0.0, 0.0, True), ("2026-12-17", 0.5, 2.0, 2.0, True),
+    ("2026-12-18", 0.0, 9.0, 12.0, True), ("2026-12-19", 8.0, 8.0, 8.0, False)])
+check(got == [("4", "1"), ("4", "1")], "snow count: a 1\" report counts; 0\", a trace below 1 and a big forecast on a 0\" morning don't; "
+      "an uncounted report stays out; both lines show one count")
+check(any("an average over mostly dry days says little about snow days" in z for z in out), "the block's text says so")
+got, _ = fell_column("rrfs", "night-before", [
+    ("2026-12-15", sf.WET_DAY, 0.0, 0.0, True), ("2026-12-16", 0.09, 0.5, 0.0, True), ("2026-12-17", 0.0, 0.0, 0.9, True),
+    ("2026-12-18", 0.4, 0.0, 0.0, True)])
+check(got == [("4", "2"), ("4", "2")], "water count: exactly 0.1 observed counts, less doesn't, whatever either point forecast")
+got, _ = fell_column("rrfs", "night-before", [(f"2027-01-{n:02d}", 0.2 if n <= 3 else 0.0, 0.1, 0.1, True) for n in range(1, 21)])
+check(got == [("20", "3"), ("20", "3")], "the count prints beside a cell that has statistics too")
 print("all checks passed")
