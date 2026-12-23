@@ -481,16 +481,22 @@ def read_y_axis(img, a, frame):
 
 def read_date_label(img, x, b, run):
     """The "20-Dec" text under the tick at column x of a frame whose bottom spine is row b (spaces dropped), or whatever
-    tesseract makes of it. Used for the RRFS charts and the 82-member ones (utah_fam_read.py): same font, same place.
-    The digits stand on row b+48; the crop goes on to b+55 for the letters that hang below it ("Jan", "May", "Apr"), and
-    gets a 10 px white border: with ink close to the crop's edge tesseract read this font's leading 2 as a 5 ("50-Dec") on
-    every RRFS chart that reached Dec 20 2026, and "Jan" loses its J. The letters O and S are offered only when the chart
-    can show a month that has them (August to October), since they are read for 0 and 5 ("O6-Apr", "0S-Jan")."""
+    tesseract makes of it: a misreading is never repaired here. Used for the RRFS charts and the 82-member ones
+    (utah_fam_read.py): same font, same place, at most 10 days long.
+    Nothing but the label is in the crop: it starts at b+28, under the hour label (which ends on b+26), goes to b+55 for the
+    letters that hang below the digits' row b+48 ("Jan", "May", "Apr"), and stops at the picture's own edge, 41 px right of
+    an 82-member chart's last tick (PIL fills a crop past the edge with black). It gets a 10 px white border: with ink close
+    to the crop's edge tesseract read this font's leading 2 as a 5 ("50-Dec") on every RRFS chart that reached Dec 20 2026,
+    and "Jan" loses its J.
+    Only the letters of the run's month and the next are offered: any others get read for digits ("o1Jan" on all seven 12z
+    charts of Dec 22 2026, "0l-Jan", "O6-Apr", "0S-Jan"). At 3x, not ocr's 4x: every date drawn from October to May reads
+    right on its own month's charts, where 4x lost "31-Oct"."""
     from PIL import ImageOps
-    crop = img.crop((int(x) - 42, b + 25, int(x) + 43, b + 56))
-    letters = set("".join(MONTHS)) - (set() if run.month in (7, 8, 9, 10) else {"O", "S"})
+    crop = img.crop((max(int(x) - 42, 0), b + 28, min(int(x) + 43, img.width), b + 56))
+    names = list(MONTHS)
+    letters = set(names[run.month - 1] + names[run.month % 12])
     return ocr_text(ImageOps.expand(crop, 10, (255, 255, 255)), 7,
-                    "0123456789-" + "".join(sorted(letters))).replace(" ", "")
+                    "0123456789-" + "".join(sorted(letters)), 3).replace(" ", "")
 
 
 def read_x_axis(img, a, frame, run):
@@ -503,8 +509,9 @@ def read_x_axis(img, a, frame, run):
         hh = ocr_text(img.crop((int(x) - 30, b + 4, int(x) + 31, b + 30)), 7, "0123456789z")
         dd = read_date_label(img, x, b, run)
         # labels are "HHz"; tesseract reads this font's z as 2 or 7 after some digits, so the third
-        # character only has to be there. A misread hour cannot pass the straight-line fit below.
-        m1, m2 = re.fullmatch(r"(\d\d)[z27]", hh), re.fullmatch(r"(\d{1,2})-([A-Z][a-z]{2})", dd)
+        # character only has to be there. A misread hour cannot pass the straight-line fit below. The charts write days with
+        # two digits, so "1-Jan" is a label that lost one, not a date.
+        m1, m2 = re.fullmatch(r"(\d\d)[z27]", hh), re.fullmatch(r"(\d\d)-([A-Z][a-z]{2})", dd)
         if not (m1 and m2 and m2.group(2) in MONTHS and int(m1.group(1)) < 24):
             continue
         cands = []

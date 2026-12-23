@@ -8,7 +8,7 @@ The picture fixture is the real Alta plume of the 00z Dec 18 2026 run with every
 lines with known values in the chart's own style (3 px dark edge, 9 px fill, 3 px dark edge; ENS Mean drawn first,
 GEFS Mean over it), placed with a scale taken by eye from the fixture's ticks (0" at row 617, 100" at row 132; 0 h
 at column 1092, 240 h at column 1939), not from the reader.
-The title fixture is the real title strip (the top 82 px, in grey) of A-Basin's (SCEC2) plume of the same run.
+The dates fixture is a real label strip (12z Dec 22 2026, Jackson). The title fixture is the real title strip (the top 82 px, in grey) of A-Basin's (SCEC2) plume of the same run.
 """
 import csv
 import datetime as dt
@@ -168,6 +168,24 @@ with tempfile.TemporaryDirectory() as td:
           and (arch / "utah/alta-fam/2026121800.json").read_bytes() == first,
           "append-only: a reading is never replaced")
 
+    # a refusal is read again while its picture is on plumes, once per reader version; a reading never is
+    ref_p, read_p = arch / "utah/alta-fam/2026121812.json", arch / "utah/alta-fam/2026121800.json"
+    check(u.pending(arch, pl) == [], "a refusal by this reader version does not wait again")
+    old_read = json.dumps({**json.loads(read_p.read_text()), "reader": "older"})
+    read_p.write_text(old_read)
+    ref_p.write_text(json.dumps({"run": "2026121812", "reader": "older", "status": "refused", "reason": "old reason"}))
+    check(u.pending(arch, pl) == [("CLN", "2026121812")], "an older version's refusal waits, its reading does not")
+    done = u.read_all(arch, pl, {"CLN": LL})["sites"]["CLN"]
+    ref = json.loads(ref_p.read_text())
+    check(done == {"read": 0, "refused": 1, "kept": 1} and ref["reader"] == u.READER and "old reason" not in ref["reason"]
+          and read_p.read_text() == old_read, "read again and refused again: the new reason stored; the older reading untouched")
+    check(u.read_all(arch, pl, {"CLN": LL})["sites"]["CLN"] == {"read": 0, "refused": 0, "kept": 2}
+          and not u.pending(arch, pl), "and not tried a second time by the same version")
+    (pl / "ens" / "2026121800" / "CLN.png").write_bytes((td / "syn.png").read_bytes())
+    read_p.write_text(json.dumps({"run": "2026121800", "reader": "older", "status": "refused", "reason": "old reason"}))
+    check(u.read_all(arch, pl, {"CLN": LL})["sites"]["CLN"]["read"] == 1 and read_p.read_bytes() == first,
+          "a refusal the newer reader can read becomes a reading")
+
     # the picture archive: 64-colour copy, append-only, a broken picture not kept
     (pl / "ens" / "2026121900").mkdir()
     (pl / "ens" / "2026121900" / "CLN.png").write_bytes(b"")
@@ -192,6 +210,26 @@ check((title["run"], title["members"], title["lat"], title["lon"]) == (RUN, 82, 
       "A-Basin's title: run, members and grid point read whole (39.679N, not 39.6/79N)")
 check(rs.haversine(*u.site_lls(HERE / "flow.json")["SCEC2"], title["lat"], title["lon"]) <= rs.MAX_POINT_KM,
       "and its point is within MAX_POINT_KM of flow.json's SCEC2 point")
+
+# ------------------------------------------------------------------ the time axis's date labels
+# Jackson's real label strip, 12z Dec 22 2026 (rows from the snow panel's bottom spine down, columns 1040 to the picture's
+# right edge): "01-Jan" read "o1Jan", with the hour label's feet and 2 px beyond the picture in the crop
+strip = Image.open(HERE / "fixtures" / "utah_fam" / "2026122212_JHRV_dates.png").convert("RGB")
+AX = (46, 0, 903, 0)
+D22 = dt.datetime(2026, 12, 22, 12)
+xa = u.read_x_axis(strip, np.asarray(strip).astype(int), AX, D22)
+check((xa["first_h"], xa["last_h"]) == (0, 240), "12z Dec 22's axis reads to its last label, 01-Jan")
+real_ocr = rs.read_date_label
+try:
+    for bad in ("1-Jan", "o1Jan"):   # a label that lost a digit, or a letter for one: unread, never a guess
+        rs.read_date_label = lambda im, x, b, run: bad if x > 900 else real_ocr(im, x, b, run)   # noqa: B023
+        try:
+            u.read_x_axis(strip, np.asarray(strip).astype(int), AX, D22)
+            check(False, f"a last label read {bad!r} must refuse")
+        except rs.Refused as e:
+            check("first or last label" in str(e), f"last label read {bad!r}: refused, not repaired")
+finally:
+    rs.read_date_label = real_ocr
 
 # ------------------------------------------------------------------ plausibility (header, PLAUSIBILITY)
 T6 = ["2026-12-20T06:00Z", "2026-12-20T12:00Z", "2026-12-20T18:00Z", "2026-12-21T00:00Z"]
