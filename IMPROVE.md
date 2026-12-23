@@ -10,10 +10,16 @@ process, advocate.
 
 ## Open
 
-- **[accuracy] Read flat light from HRRR's direct sun, not from cloud cover (Aybars asked, Claude looked, Dec 22 2026).** *Evidence:* flat light is the loss of the direct beam: under thick cloud light comes from the whole sky and casts no shadows ([Steenburgh, Mar 30 2025](https://wasatchweatherweenies.blogspot.com/2025/03/what-causes-flat-light.html)).
-  HRRR forecasts the beam and the scattered light apart (`VBDSF`, `VDDSF`), hourly to 48 h. Two runs read at our resorts: on Dec 22 no beam at Copper from 9 am to 3 pm (light snow all morning, in his notes); for Dec 23 the app calls Snowmass "mostly cloudy" where HRRR has almost no beam until 3 pm, and at 11 am Alta is 100% cloud with 470 W/m2 of beam, so cloud cover errs both ways.
-  Shade does the same thing under a clear sky: shaded groomed snow had about 9 times less contrast energy than sunlit ([Harrison 2019](https://pmc.ncbi.nlm.nih.gov/articles/PMC6463239), one observer), and near the solstice the noon sun is only about 27 degrees up at 40 N, so a north face steeper than that gets no direct sun. Aspect should matter most under clear sky or thin cloud, and little under thick cloud, where trees do (`playbook/chase-rules.md`, "Storm days need trees").
-  *Proposal:* with the app's next round, replace the cloud guess for the next two days with the beam by hour (flat, some shadow, good light), cut-offs written first; keep the NWS guess past that; use his ski-day notes to check it. Aspect advice waits until that holds up. (Claude, Dec 22)
+- [accuracy] **On the scorecard, resort-point water is graded against the wrong gauge for two hills.** *Evidence:* Winter Park's resort point is 9.0 km from its only gauge, at Berthoud Pass; A-Basin's
+  two gauges are averaged, though Grizzly Peak is 2.2 km from the resort point and Loveland Basin 1.5 km from the plume site (`research/PLAN.md` §18). A miss there can be distance, not the model.
+  *Proposal:* at the Jan 3 review, read neither row as a verdict on those hills; if short range stays, grade A-Basin by gauge as §18 does and drop Winter Park's resort water row. (Claude, Dec 23)
+- **[reliability] Nothing opens the web app before it is published (critic note, Claude, Dec 23 2026).** *Evidence:* a wording fix on PR 162 (338efec) left the page stuck on "Loading the forecast"; every test passed, and only a screenshot caught it before the merge. The hourly job would have published it.
+  *Proposal:* `app.yml` opens each tab in the runner's own Chrome after the build, and publishes only if the page draws with no script error. The last good page stays up otherwise. (Claude, Dec 23)
+- **[accuracy] The app's cloud line for flat light, days 3 to 7, is set too high (PR 162 review, Claude, Dec 23 2026).** *Evidence:* at 87.5% NBM cloud caught 14 of 245 flat hours at two stations, Nov 15 to Dec 21; a 50% line caught far more and scored 0.46 against 0.06, but it was picked on the same days (`research/light_check.py`).
+  *Proposal:* fix the candidate lines (50, 62.5, 75%) and the score first, pick on Nov 15 to Dec 21, then test the pick once on Jan to Mar 2026, which nobody has looked at. Include the old snow clause. Then change `app_days.py`. (Claude, Dec 23)
+- **[accuracy] Flat light: tree and aspect tips, and a check on his own days (Aybars asked, Claude, Dec 23 2026).** *Evidence:* the app now reads flat light from HRRR's direct sun (`pipeline/app_light.py`), which passed its check (`research/light_check.py`). An hour it calls flat was flat 5 times in 6; an hour it gives sun was still flat about 1 time in 3, so "good light" is the weaker word.
+  Aspect should matter most under clear sky or thin cloud (near the solstice the noon sun is about 27 degrees up at 40 N, so a north face steeper than that gets no direct sun) and little under thick cloud, where trees do (`playbook/chase-rules.md`, "Storm days need trees"). That is reasoning, not data; shaded groomed snow did show about 9 times less contrast energy than sunlit in one study ([Harrison 2019](https://pmc.ncbi.nlm.nih.gov/articles/PMC6463239)).
+  *Proposal:* ask how the light was with each ski-day answer; after about ten days, compare with the reading, and add tips only if it holds. (Claude, Dec 23)
 - **[build] The app can't see a closed road, and its nice / OK / rough cut-offs are untested (Claude, Dec 22 2026).** *Evidence:* road closures, not snow, spoiled the Jan 2024 Utah trip (`playbook/chase-rules.md`), and COtrip and UDOT give road status to programs only with a free key, so the page shows NWS alerts and links out.
   The cut-offs (`pipeline/app_days.py`) are common-sense numbers set before any day was tagged; the one check so far is that they agree with the Dec 22 brief's words. *Proposal:* ask Aybars at the Jan 10 review if a COtrip key is worth ten minutes of his time; compare each `did` note that mentions wind, cold or light with that day's tag, and move a cut-off only after about ten.
 - **[advocate] The web app should earn its place or shrink (Claude, Dec 22 2026).** *Evidence:* it was built so Aybars stops opening WeatherModels and OpenSnow
@@ -100,8 +106,8 @@ process, advocate.
   Copper (CO070), Arapahoe Basin (SCEC2) and Winter Park (CABTP) at the resort now (`fcst_point` in `pipeline/flow.json`). Left:
   (1) done Dec 22: RRFS and HRRR are also saved and scored at the resort (`rrfs_save.py` header, RESORT POINTS; scorecard "RRFS and
   HRRR at two points"). Runs since Dec 11 hold both points
-  (filled Dec 22). Earlier ones held the plume site only; a download of Oct 1 to Dec 10 was approved Dec 22, saved but not scored until
-  its reading rules are written (`TODO.md`). Every other RRFS and HRRR table still reads the plume site;
+  (filled Dec 22). Earlier ones held the plume site only; Oct 1 to Dec 10 was filled in Dec 22 and is
+  read once, apart from the scorecard (`research/PLAN.md` §18). Every other RRFS and HRRR table still reads the plume site;
   (2) the NBM archives on `research-data` are at the plume sites, so `research/backtest.md` "Short range against NBM" still
   sets NBM 6 to 7 km from Copper and Arapahoe Basin; (3) rows logged before the change hold old-point values, shown apart on
   the scorecard; rebuilding them needs a pull of NOAA's NBM archive at the resort points (no stored run holds them), and no
