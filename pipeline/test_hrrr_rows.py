@@ -288,7 +288,7 @@ check(not [r for r in rows2 if r["source"] == "rrfs" and r["label"] == "night-be
       "a missing HRRR lead gives no row and a note, never another run")
 
 
-# No resort row before RESORT_FIRST_DAY (header, "RRFS and HRRR at the resort"): the cut is on the row's day, not its run's.
+# No resort row from a run before RESORT_FIRST_RUN (header, "RRFS and HRRR at the resort"): the cut is on the run's start.
 def shifted(part, days):
     rows, logs = part()
     back = lambda run: f"{dt.datetime.strptime(run, '%Y%m%d%H') - dt.timedelta(days):%Y%m%d%H}"
@@ -298,7 +298,8 @@ def shifted(part, days):
 
 KINDS = [("night-before", "water"), ("morning-of", "water"), (sf.RRFS_SNOW_LABEL, "model")]
 for name, part, loader in (("RRFS", rrfs_part, sf.load_rrfs), ("HRRR", hrrr_part, sf.load_hrrr)):
-    for days, first_allowed in ((5, False), (4, True)):   # station day and report morning Dec 10, then Dec 11
+    # Dec 10: every run is too early. Dec 11: only the morning-of row's run (Dec 11 06z) is late enough. Dec 12: all are.
+    for days, kept in ((5, []), (4, ["morning-of"]), (3, [k[0] for k in KINDS])):
         day = D15 - dt.timedelta(days)
         store = load(*shifted(part, days), loader)
         span = (["STORM"], {"STORM": "05:00"}, day, day, day)
@@ -307,11 +308,8 @@ for name, part, loader in (("RRFS", rrfs_part, sf.load_rrfs), ("HRRR", hrrr_part
         key = lambda xs: [(r["label"], "water" if r["source"].split("-")[1:] in ([], ["resort"]) else "model", r["run"], r["value"])
                           for r in xs if not r["source"].startswith("rrfs-utah")]
         check([k[:2] for k in key(plume)] == KINDS, f"{name} {day}: the plume site has its water and snow rows")
-        if first_allowed:
-            check(key(resort) == key(plume) and resort[0]["run"] == "2026121018",
-                  f"{name} {day}: the first allowed day has all three resort rows, night-before from a Dec 10 run")
-        else:
-            check(resort == [], f"{name} {day}: no resort row, water or snow, before the first resort day")
+        check(key(resort) == [k for k in key(plume) if k[0] in kept] and all(r["run"] >= "2026121100" for r in resort),
+              f"{name} {day}: resort rows only from runs of Dec 11 on ({', '.join(kept) or 'none'})")
 
 
 # ------------------------------------------------------------------ 5. Blend rows
