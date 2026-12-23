@@ -1,0 +1,105 @@
+FXUS65 KSLC 230101
+AFDSLC
+
+Area Forecast Discussion
+National Weather Service Salt Lake City UT
+601 PM MST Tue Dec 22 2026
+
+.KEY MESSAGES, Issued 1222 PM MST Tue Dec 22 2026...
+
+
+- Periods of lake-enhanced showers downstream of the Great Salt
+  Lake continue through this afternoon and evening.
+
+- Very cold temperatures are expected through Thursday morning for
+  much of Utah and southwest Wyoming, with widespread apparent
+  temperatures in the single digits to below zero.
+
+- A weak system brings potential for light snow across northern
+  Utah on Christmas Day.
+
+&&
+
+.DISCUSSION, Issued 1222 PM MST Tue Dec 22 2026...
+Spotty snow showers continue across much of Utah and
+southwest Wyoming this afternoon as instability increases across
+the region. Steep lapse rates will continue to develop through the
+afternoon given significant cooling aloft, resulting in convective
+snow showers that will be capable of producing efficient hourly
+snowfall rates of over an inch per hour. However, the spotty
+coverage of showers statewide will limit impacts locally, with
+main concern for difficult travel from slick roads and rapid
+deterioration in visibility under snow showers. More organization
+in shower activity exists across portions of the Wasatch Front,
+Wasatch Back, and northern mountains downstream of the Great Salt
+Lake as very cold temperatures aloft interact with a relatively
+warm lake to produce more consistent shower activity. A general
+lull has developed early this afternoon, but recent mesoanalysis
+shows notable cooling around 500 mb mid to late afternoon that
+will result in a reinvigoration of showers across the area through
+this period. 
+
+Snow showers are expected to taper off late this evening as
+instability wanes across the region as the associated upper trough
+continues shifting eastward. Clearing skies are expected overnight
+given dry northwest flow in place, allowing for temperatures to
+plummet significantly overnight. Low temperatures are forecast to
+dip into the teens to single digits across most of Utah and
+southwest Wyoming by Wednesday morning, except lower Washington
+County where lows drop into the low 20s. While these temperatures
+aren't too anomalous for our region, these temperatures will feel
+downright frigid especially relative to the mild winter we had 
+last year. 
+
+Transient ridging is expected to traverse our region Wednesday
+into Thursday, allowing a slight uptick in temperatures. However,
+this won't provide too much relief for Thursday morning's lows as
+similar conditions are expected. Expect improvement through the
+remainder of the week however, as a gradual warming trend 
+continues into the weekend.
+
+Models are still indicating potential for a weak system ejecting
+off a mean longwave trough centered over the Gulf of Alaska on
+Christmas Day. Ensembles show likely chances (70%+ chances) for
+this system to produce at least an accumulating snowfall >0.1" 
+for many Wasatch Front, Wasatch Back, and southwest Wyoming 
+locations, keeping folks across these areas' White Christmas 
+dreams alive. Overall, any snowfall from this system will be light
+and mainly focused across northern Utah, with dry and mild 
+conditions prevailing across the remainder of the forecast area.
+
+
+&&
+
+.AVIATION...
+
+KSLC...Passing snow showers will bring intermittent MVFR to IFR 
+conditions over the KSLC terminal through around 03Z. Thereafter, 
+snow showers will be far less likely (10-15% chance or less) through 
+the remainder of the night. Otherwise, northwest winds will prevail 
+through the evening and overnight, with a period of variable flow 
+possible during the early morning.
+
+REST OF UTAH AND SOUTHWEST WYOMING...Isolated to scattered light 
+snow showers will continue from near KOGD southward through KCDC and 
+generally along the I-15 corridor through around 03-04Z before 
+activity decreases overnight. Under these snow showers, a reduction 
+to MVFR to IFR conditions can be expected from low VIS and CIGs 
+below 2kft AGL. North to northwest winds are expected across a 
+majority of the area through the late evening hours, becoming 
+generally light and variable overnight.
+
+&&
+
+.SLC WATCHES/WARNINGS/ADVISORIES...
+UT...None.
+WY...None.
+&&
+
+$$
+
+PUBLIC...Whitlam
+AVIATION...Webber
+
+For more information from NOAA's National Weather Service visit...
+http://weather.gov/saltlakecity
