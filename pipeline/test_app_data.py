@@ -317,6 +317,50 @@ def test_the_page_names_no_brief_where_there_is_none():
     assert none == ["<p>This update has no words here.</p>", "update", "asked-2027-01-03-Fri 1/8", "<br><p>This update has no words here.</p>"], none
 
 
+def test_short_range_hours_past_the_first_day():
+    """app.js hours(), run by node: the short-range chart is drawn fainter from 24 h after the run began, whatever the next report; each total under it names its hours and says if it reaches past that."""
+    if not shutil.which("node"):
+        return
+    js = (ROOT / "app" / "app.js").read_text(encoding="utf-8")
+    pick = lambda a, b: js[js.index(a):js.index(b, js.index(a))]
+    code = pick("  const day =", "  const inch =") + pick("  function underHours(", "  function fell(d)") + pick("  function axis(", "  function models(") + """
+      const [h, run, d] = JSON.parse(process.argv[1]), D = { short: { d } }, chart = { clientWidth: 358 }, words = {}, esc = (x) => x, $ = (id) => (id === "#hours" ? chart : words);
+      hours(h, run);
+      console.log(JSON.stringify([chart.innerHTML, words.innerHTML]));"""
+
+    def under(run, report, inches=0.1, hours=range(1, 61)):
+        t0 = dt.datetime.fromisoformat(run + ":00+00:00")
+        h = [{"t": (t0 + dt.timedelta(hours=k)).strftime("%Y-%m-%dT%H:%MZ"), "in": inches(k) if callable(inches) else inches} for k in hours]
+        svg, html = json.loads(subprocess.run(["node", "-e", code, json.dumps([h, run + "Z", report])], capture_output=True, text=True, check=True).stdout)
+        bars = re.findall(r'fill="var\(--indigo\)"( class="late")?/>', svg)
+        assert [bool(x) for x in bars] == [k > 24 for k in hours] and svg.count('class="day"') == (max(hours) > 24)
+        return [x.split("<br>") for x in re.findall(r'<p class="small">(.*?)</p>', html)]
+
+    why = lambda t: [f"Fainter after {t}, a day after the run began: we trust this model less that far out."]
+    # Loaded in the afternoon, the 12z run: the first day ends at the report.
+    assert under("2026-12-24T12:00", "2026-12-25") == [why("Fri 5 AM"), [
+        'Thu 5 AM to Fri 5 AM, up to the report: 2.4"', 'Thu 9 AM to 4 PM, lifts running: 0.7"', 'Thu 4 PM to Fri 9 AM, before lifts: 1.7" (partly fainter)',
+        'Fri 9 AM to 4 PM, lifts running: 0.7" (fainter)', 'Fri 4 PM to Sat 9 AM, before lifts: 1.7" (fainter)', 'Sat 9 AM to 4 PM, lifts running: 0.7" (fainter)']]
+    # Late in the evening, the 00z run: solid for 24 hours, not the 12 to the report, whose total says where it starts.
+    said = under("2026-12-25T00:00", "2026-12-25")
+    assert said[0] == why("Fri 5 PM") and said[1][:4] == [
+        'Thu 5 PM to Fri 5 AM, up to the report: 1.2"', 'Thu 5 PM to Fri 9 AM, before lifts: 1.6"', 'Fri 9 AM to 4 PM, lifts running: 0.7"', 'Fri 4 PM to Sat 9 AM, before lifts: 1.7" (partly fainter)'], said
+    # At 4:30 am, the 06z run: that day's lifts are inside the first day.
+    said = under("2026-12-24T06:00", "2026-12-24")
+    assert said[0] == why("Thu 11 PM") and said[1][:3] == ['Wed 11 PM to Thu 5 AM, up to the report: 0.6"', 'Wed 11 PM to Thu 9 AM, before lifts: 1.0"', 'Thu 9 AM to 4 PM, lifts running: 0.7"'], said
+    # The oldest run the page takes, 36 hours: everything still to come is fainter, the next report's total too.
+    said = under("2026-12-24T00:00", "2026-12-26")
+    assert said[0] == why("Thu 5 PM") and 'Fri 5 AM to Sat 5 AM, up to the report: 2.4" (fainter)' in said[1], said
+    # A run that stops at 24 hours has nothing fainter; next to no snow; an hour missing in a total's middle or at its end takes that total out.
+    assert under("2026-12-24T12:00", "2026-12-25", hours=range(1, 25)) == [['Thu 5 AM to Fri 5 AM, up to the report: 2.4"', 'Thu 9 AM to 4 PM, lifts running: 0.7"']]
+    assert under("2026-12-24T12:00", "2026-12-25", 0.005)[1:] == [['Thu 5 AM to Fri 5 AM, up to the report: 0.1"'], ['Under 0.3" in any full night or ski day this run covers.']]
+    # Dry until the part-night the run ends in, which holds 3.9": the words speak of full ones only.
+    assert under("2026-12-24T00:00", "2026-12-25", lambda k: 0.3 if k >= 48 else 0)[1:] == [['Thu 5 AM to Fri 5 AM, up to the report: 0.0" (partly fainter)'], ['Under 0.3" in any full night or ski day this run covers.']]
+    for gone in (15, 24):
+        said = under("2026-12-24T12:00", "2026-12-25", hours=[k for k in range(1, 61) if k != gone])
+        assert said[1][0] == 'Thu 9 AM to 4 PM, lifts running: 0.7"' and said[1][1].startswith("Fri 9 AM"), said
+
+
 def test_the_title_when_none_was_written():
     if not shutil.which("node"):
         return
