@@ -86,6 +86,9 @@ DHEAD = "kind,issued,time,region,site,alt_sites,ski_from,ski_to,best_day,call,co
 CALLS = f"""call,2026-12-28,10:30,Colorado,CABTP,,2026-12-29,2026-12-29,2026-12-29,GO,medium,3,{M},m/scan,,,,
 call,2026-12-27,10:30,Jackson,JHRV,,2027-01-02,2027-01-03,,WATCH,low,2,{M},m/scan,,,,
 """
+RAN = f"{bc.tw.RAN}2026-12-28 10:12 MT: logged 0 rows.\n"
+
+
 def owed_file(made="2026-12-28T17:10", storms=(), unsure=(), unread=()):
     """live/owed.json as owed.py writes it; made in UTC (17:10 = 10:10 am MT)."""
     day = lambda n: dt.date.fromisoformat(f"2026-12-{n}")  # noqa: E731
@@ -100,7 +103,7 @@ FILES = {
     "live/owed.json": owed_file(storms=[("CABTP", "NBM", 29, 30, (9.0, 9.0))]),
     "live/timing.csv": f"# c\n{THEAD}2026-12-28,CABTP,2026-12-29,4.5,5,2,1,RRFS 12z,{M},m/scan\n",
     "live/briefs/2026-12-28.md": BRIEF, "live/briefs/2026-12-27.md": "x\n\n## Afternoon update\nok\n",
-    "live/forecasts.csv": "# c\n" + FHEAD + ROWS, "live/decisions.csv": "# c\n" + DHEAD + CALLS,
+    "live/forecasts.csv": f"# c\n{RAN}" + FHEAD + ROWS, "live/decisions.csv": "# c\n" + DHEAD + CALLS,
     "live/radar.md": "2026-12-28 | UT | WY | CO | GO\n", "live/briefs/2026-12-28.inputs.json": "{}",
     "live/colorado-2026-12-29.md": "---\nregion: colorado\nverified: no   # yes after\n---\n",
     "live/jackson-2027-01-02.md": "---\nregion: jackson\nverified: no\n---\n",
@@ -146,7 +149,7 @@ def one(says, *edits, **k):
 
 
 O = "live/owed.json"
-PM = {**FILES, B: BRIEF + UPDATE, F: FILES[F] + PMROW, O: owed_file("2026-12-29T00:25")}
+PM = {**FILES, B: BRIEF + UPDATE, F: FILES[F].replace("10:12", "17:24") + PMROW, O: owed_file("2026-12-29T00:25")}
 
 
 def test_complete_day_passes():
@@ -251,6 +254,23 @@ def test_nws():
     one("MISS: Alta", (F, "1,nws,grid-steps x", "1,nws,summed text"))
     one("BY HAND: Alta", (F, row, ""), (B, "Data gaps: none", "Data gaps: NWS grid stale at Alta"))
     assert run(FILES, (F, row, ""), (B, "Data gaps: none", "Data gaps: no nws row, CLN 2026-12-29..2026-12-30: grid is STALE")) == []
+
+
+def test_three_way_left_its_line():
+    """Any update of the day: three_way.py ran, or there is a MISS. The quiet day's line is test_three_way.py's."""
+    want = "MISS: live/forecasts.csv has no line from three_way.py for this update"
+    one(want, (F, RAN, ""))
+    one(want, (F, "28 10:12", "27 10:12"))                                              # yesterday's
+    one(want, (F, "17:24", "10:12"), files=PM, pm=True)                                 # the morning's, at 5:15 pm
+    one(want, (F, "17:24", "15:59"), files=PM, pm=True)
+    assert run(PM, (F, "17:24", "16:00"), pm=True) == []
+    assert run(PM, (F, "17:24", "10:12"), pm=True, now=mt("2026-12-28", "21:10")) == []  # started after 9 pm: it runs without --write
+    assert run({**FILES, B: BRIEF + UPDATE}, (F, "10:12", "17:24")) == []               # the evening's took the morning's place
+    keep, bc.THREE_FROM = bc.THREE_FROM, "2026-12-29"
+    try:
+        assert run(FILES, (F, RAN, "")) == []                                           # an update from before the step
+    finally:
+        bc.THREE_FROM = keep
 
 
 def test_owed_number():

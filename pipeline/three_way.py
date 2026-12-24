@@ -29,11 +29,15 @@ Note: run, top (the largest member), each member, and when it was read (MT). Log
 the backtest's own cut) or the site already has a row today, so a storm that faded by 5:15 pm is not left on its 10 am numbers. With no average,
 the nbm-alone row is logged by itself, so the storm stays whole and the gap is counted. A run already logged today is not repeated.
 Refused with --now, and for a morning that is the day it runs (after midnight that report's rows are the evening's).
+
+THE LINE (--write). One comment line above the log's column names, RAN, says when this last ran and what it did, on a quiet day and when the
+archive could not be read too. A rerun replaces it, so there is never a second. brief_check.py looks for this update's.
 """
 import argparse
 import csv
 import datetime as dt
 import pathlib
+import re
 import subprocess
 import sys
 import tempfile
@@ -48,6 +52,7 @@ import utah_rrfs_score as urs  # noqa: E402
 ROOT = HERE.parent
 SITES = sf.START_SITES
 AVERAGE, ALONE = sf.START_SOURCES
+RAN = "# three_way.py --write last ran "
 MEMBERS = {"N": "NBM", "H": "HRRR", "U": "Utah chart"}
 
 
@@ -137,6 +142,21 @@ def read_log(log):
     return r.fieldnames, rows
 
 
+def leave_line(log, now, what):
+    """Puts THE LINE (header) above the column names, in the place of any older one. Every other byte stays."""
+    lines = log.read_bytes().splitlines(keepends=True)
+    lines = [x for x in lines if not x.startswith(RAN.encode())]
+    at = next((n for n, x in enumerate(lines) if not x.startswith(b"#")), len(lines))
+    lines.insert(at, f"{RAN}{now.astimezone(sf.MT):%Y-%m-%d %H:%M} MT: {what}\n".encode())
+    log.write_bytes(b"".join(lines))
+
+
+def last_ran(log):
+    """When THE LINE says this last ran (MT), or None."""
+    m = re.search(rf"(?m)^{re.escape(RAN)}(\d{{4}}-\d\d-\d\d \d\d:\d\d) MT: ", log.read_text(encoding="utf-8"))
+    return dt.datetime.strptime(m[1], "%Y-%m-%d %H:%M").replace(tzinfo=sf.MT) if m else None
+
+
 def fetch(days, into):
     """The two or three day files needed, off the season's archive branch."""
     branch = nr.season_branch(days[-1]).replace("storms-", "runs-", 1)
@@ -167,6 +187,8 @@ def main(argv=None, now=None, log=ROOT / "live" / "forecasts.csv"):
                 fetch([day - dt.timedelta(1), day], pathlib.Path(tmp) / "runs")
             except ValueError as e:
                 print(f"NO AVERAGE: {e}. Start every resort from NBM (`latest/nbm.md`) and name it in Data gaps.")
+                if a.write:
+                    leave_line(log, now, "no average, the season archive could not be read.")
                 return 1
         xs = build(ROOT, a.runs or pathlib.Path(tmp) / "runs", now)
     print(page(xs, now, bool(a.now)))
@@ -175,8 +197,10 @@ def main(argv=None, now=None, log=ROOT / "live" / "forecasts.csv"):
         new = rows_for(xs, now, logged)
         with log.open("a", newline="", encoding="utf-8") as f:
             csv.writer(f, lineterminator="\n").writerows([r.get(k, "") for k in head] for r in new)
-        print(f"Logged {len(new)} rows: " + (", ".join(f"{r['site']} {r['source']} {r['snow_ml']}" for r in new) or
-                                            f"no resort has {sf.START_IN:g}\"+ in a model, or this run is logged already") + ".")
+        did = f"logged {len(new)} rows: " + (", ".join(f"{r['site']} {r['source']} {r['snow_ml']}" for r in new) or
+                                             f"no resort has {sf.START_IN:g}\"+ in a model, or this run is logged already") + "."
+        leave_line(log, now, did)
+        print(did[0].upper() + did[1:])
     return 0
 
 
