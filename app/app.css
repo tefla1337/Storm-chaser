@@ -19,7 +19,6 @@
   --ice: light-dark(#b9d7ea, #2c4a63);
   --link: light-dark(#3b2a8c, #b3aaf5);
   --warn: light-dark(#8a4b00, #f2b36b);
-  --rrfs: light-dark(#7a5c00, #b58a12);
   --nbm: light-dark(#3b5bdb, #5b8def);
   --nws: light-dark(#d9480f, #d9722e);
   --gefs: light-dark(#0b8f78, #1aa088);
@@ -534,40 +533,6 @@ main {
   border-radius: 0 3px 3px 0;
   background: light-dark(#138a6b, #35c79c);
 }
-.beside {
-  grid-area: 2 / 3;
-  margin: 0 12px;
-}
-.beside .lane {
-  position: relative;
-}
-.beside svg {
-  width: 14px;
-  height: 14px;
-}
-.beside .lane svg {
-  position: absolute;
-  margin-left: -7px;
-}
-.beside span {
-  white-space: nowrap;
-}
-.beside p {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 2px 14px;
-  margin: 4px 0 0;
-  font-size: 14px;
-  color: var(--dim);
-}
-.beside p svg {
-  display: inline-block;
-  margin-right: 4px;
-  vertical-align: -2px;
-}
-.beside b {
-  color: var(--ink);
-}
 .facts {
   margin: 0;
   font-size: 14px;
@@ -610,9 +575,8 @@ main {
   .sr .num {
     justify-self: end;
   }
-  .sr .plot,
-  .beside {
-    grid-area: auto / 1 / auto / -1;
+  .sr .plot {
+    grid-column: 1 / -1;
   }
 }
 .stakes:not(:empty) {

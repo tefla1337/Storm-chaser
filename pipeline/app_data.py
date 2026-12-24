@@ -15,7 +15,7 @@ Where each number comes from, so the page can never disagree with the brief:
   NWS grid (nws_rows.pick) and the Utah Snow Ensemble's two family means (runs-<season> utah/<site>-fam, only steps that pass
   utah_fam_read.plausible(), as the scorer reads them; where the two lines overlap only the visible one is read: `about`, `one`). A morning with a missing end is left out. NBM's low, high and gust: flow runs/nbm, 6 am to 6 am MT.
 - Next 60 h by the hour: the RRFS ensemble's mean snow, from the Utah chart as saved (rrfs/<day>.csv, part B, `verified` only); added up by report
-  morning too (short_mornings()), beside our own number.
+  morning too (short_mornings()), a table of its own on each state's page.
 - Wind, temperature: the NWS grid's 6 h steps. 700 hPa flow: IFS ensemble (flow runs/), hidden where it is under the model's ground.
 - Days with snow in the models: share of members with 1 mm+ of water per day (flow runs/), five ensembles, raw grid: timing, not amounts.
 - What fell: live/reported.csv, the newest row per morning at each site's scored stake; base and open terrain from the resort headline.
