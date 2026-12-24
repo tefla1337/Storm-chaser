@@ -209,17 +209,17 @@ def test_overview_sections_and_a_heading_it_does_not_know():
     assert "odd" not in page["overview"] and any("Outlok" in x["what"] for x in page["problems"])
 
 
-def test_evening_marker_reaches_the_page():
+def test_the_newest_update_reaches_the_page():
     d = temp_main()
-    (d / "live" / "overview.md").write_text("intro\n\n## Overall (2027-01-03, evening)\nFine.\n")
+    (d / "live" / "overview.md").write_text("intro\n\n## Overall (2027-01-03, afternoon)\nFine.\n")
     assert ad.overview(d, dt.date(2027, 1, 3), "2027-01-03") == {"overall": "Fine.", "pm": True, "ai": None}
-    keep = ad.sf.EVENING_START
+    keep = ad.sf.STANDING_START
     try:
-        for start, want in ((None, None), (dt.date(2027, 1, 3), {"start": "2027-01-03", "words": "2027-01-03"})):
-            ad.sf.EVENING_START = start
-            assert ad.build(d, NoGit(), dt.datetime(2027, 1, 4, 3, tzinfo=dt.timezone.utc), d, online=False)["evening"] == want
+        for start, want in ((None, None), (dt.date(2027, 1, 3), {"start": "2027-01-03", "last": ("2027-01-03", "pm")})):
+            ad.sf.STANDING_START = start
+            assert ad.build(d, NoGit(), dt.datetime(2027, 1, 4, 3, tzinfo=dt.timezone.utc), d, online=False)["twice"] == want
     finally:
-        ad.sf.EVENING_START = keep
+        ad.sf.STANDING_START = keep
 
 
 def test_the_title_when_none_was_written():
@@ -236,44 +236,48 @@ def test_the_title_when_none_was_written():
 
 
 def test_the_old_words_note():
-    """app.js oldWords(), run by node with a set clock: the morning rule while there is no evening edition, then the evening one."""
+    """app.js oldWords(), run by node with a set clock: the one-brief rule while there is no start day, then the two updates' rule, at the hours the
+    missed-run alert uses."""
     if not shutil.which("node"):
         return
     js = (ROOT / "app" / "app.js").read_text(encoding="utf-8")
     pick = lambda a, b: js[js.index(a):js.index(b, js.index(a))]
+    cases = [("2027-01-03T19:59Z", None), ("2027-01-03T20:00Z", None),                                                     # the start day, 12:59 and 1 pm MST
+             ("2027-01-03T20:00Z", ["2027-01-03", "am"]), ("2027-01-04T02:59Z", ["2027-01-03", "am"]), ("2027-01-04T03:00Z", ["2027-01-03", "am"]),
+             ("2027-01-04T15:00Z", ["2027-01-03", "am"]), ("2027-01-04T15:00Z", ["2027-01-03", "pm"]), ("2027-01-04T20:00Z", ["2027-01-03", "pm"]),
+             ("2027-07-02T01:59Z", ["2027-07-01", "am"]), ("2027-07-02T02:00Z", ["2027-07-01", "am"])]                      # 8 pm MDT
     code = (pick("  const mtDay =", "  const plus") + pick("  const plus =", "  const inch") + pick("  function oldWords()", "  function askCount") + """
       const day = (s) => new Date(s + "T12:00:00"), wd = (s) => s, md = () => "", dayName = (s) => s, Real = Date;
       let D, SET = null, OLD = null;
-      const at = (now, brief, evening, made = now, saved = null) => {
+      const at = (now, brief, last, saved = null) => {
         SET = saved;
-        D = { brief: { day: brief }, evening, made };
+        D = { brief: { day: brief }, twice: last === undefined ? null : { start: "2027-01-03", last }, made: now };
         globalThis.Date = class extends Real { constructor(...a) { super(...(a.length ? a : [now])); } static now() { return Real.parse(now); } };
         return oldWords().replace(/<[^>]+>/g, "");
       };
-      const E = (words) => ({ start: "2027-01-03", words });
-      console.log(JSON.stringify([
-        at("2026-12-23T19:30Z", "2026-12-22", null), at("2026-12-23T20:30Z", "2026-12-22", null),   // 12:30 and 1:30 pm
-        at("2027-01-03T21:00Z", "2027-01-02", E(null)),                    // the switch day, 2 pm: nothing is due yet
-        at("2027-01-04T02:59Z", "2027-01-02", E(null)), at("2027-01-04T03:00Z", "2027-01-02", E(null)),     // 7:59 and 8 pm MST
-        at("2027-01-04T03:00Z", "2027-01-03", E("2027-01-03")),
-        at("2027-01-05T15:00Z", "2027-01-03", E("2027-01-03")),            // the next day but one, 8 am
-        at("2027-01-05T15:00Z", "2027-01-03", E("2027-01-03"), "2027-01-05T06:00Z"),   // the page's own data 9 h old
-        at("2027-07-02T01:59Z", "2027-06-30", E("2027-06-30")), at("2027-07-02T02:00Z", "2027-06-30", E("2027-06-30")),   // 8 pm MDT
-        at("2027-01-03T03:00Z", "2027-01-01", E(null)),
-        at("2027-01-04T03:00Z", "2027-01-03", E(null)), at("2027-01-03T21:00Z", "2027-01-03", E(null)),   // a morning brief ran on the switch day all the same
-        at("2027-01-03T21:00Z", "2027-01-01", E(null)),   // 8 pm the evening before the switch: still the morning rule
-        ...[["2026-12-24T22:00Z", "2026-12-23", null], ["2026-12-31T22:00Z", "2026-12-23", null], ["2027-01-05T15:00Z", "2027-01-02", E("2027-01-03")],
-          ["2026-12-23T22:00Z", "2026-12-23", null]].map((x) => at(...x, "2026-12-23T16:30Z", "a saved copy"))]));   // no signal
+      console.log(JSON.stringify([[at("2026-12-23T19:30Z", "2026-12-22"), at("2026-12-23T20:30Z", "2026-12-22"),   // off: 12:30 and 1:30 pm
+        at("2027-01-05T15:00Z", "2027-01-02", ["2027-01-03", "am"])],                                                 // two updates missed
+        [["2026-12-24T22:00Z", "2026-12-23"], ["2027-01-05T15:00Z", "2027-01-02", ["2027-01-03", "am"]], ["2027-01-05T15:00Z", "2027-01-02", null],
+          ["2026-12-23T22:00Z", "2026-12-23"]].map(([now, brief, last]) => at(now, brief, last, "a saved copy")),       // no signal
+        """ + json.dumps(cases) + """.map(([now, last]) => at(now, "2027-01-02", last))]));
     """)
-    got = json.loads(subprocess.run(["node", "-e", code], capture_output=True, text=True, check=True).stdout)
-    tonight, last = "No update yet tonight. The words below are from {}", "No update last night. The words below are from {}"
-    live = "; the maps and tables are still updating."
-    assert got[0] == "" and got[1].startswith("These words are old."), got
-    assert got[2:6] == ["", "", tonight.format("2027-01-02") + live, ""], got
-    assert got[10].startswith("These words are old."), got
-    assert got[14:] == ["These words are from 2026-12-23.", "These words are from 2026-12-23.", "These words are from 2027-01-03.", ""], got
-    assert got[11:14] == [tonight.format("2027-01-03") + live, "", last.format("2027-01-01") + live], got
-    assert got[6:10] == [last.format("2027-01-03") + live, last.format("2027-01-03") + ".", "", tonight.format("2027-06-30") + live], got
+    (off, on, stale), saved, got = json.loads(subprocess.run(["node", "-e", code], capture_output=True, text=True, check=True).stdout)
+    assert off == "" and on.startswith("These words are old."), (off, on)
+    assert stale.endswith("the 10 am update on 2027-01-03, about 46 hours ago."), stale
+    assert saved == ["These words are from 2026-12-23.", "These words are from 2027-01-03.", "These words are from 2027-01-02.", ""], saved
+    assert "still updating" not in "".join([stale] + saved + got)
+    words = "The {} update hasn't come in. Our words, snow numbers and calls below are from {}."
+    assert got == ["", words.format("10 am", "2027-01-02 "), "", "", words.format("5:15 pm", "the 10 am update on 2027-01-03, about 10 hours ago"),
+                   words.format("5:15 pm", "the 10 am update on 2027-01-03, about 22 hours ago"), "", words.format("10 am", "the 5:15 pm update on 2027-01-03, about 20 hours ago"),
+                   "", words.format("5:15 pm", "the 10 am update on 2027-07-01, about 10 hours ago")], got
+    import check_freshness as cf
+    keep, cf.sf.STANDING_START = cf.sf.STANDING_START, dt.date(2027, 1, 3)
+    try:
+        for (when, last), note in zip(cases, got):
+            text = f"## Overall ({last[0]}{', afternoon' if last[1] == 'pm' else ''})\n" if last else "intro\n"
+            assert bool(cf.check_updates(text, dt.datetime.fromisoformat(when.replace("Z", "+00:00")))[1]) == bool(note), (when, last)
+    finally:
+        cf.sf.STANDING_START = keep
 
 
 def test_old_model_runs_are_named_not_shown():

@@ -59,7 +59,8 @@ TREND_N = 7
 
 
 def is_pm(r):
-    return (r.get("writer") or "").strip().endswith("/afternoon")
+    import score_forecasts as sf
+    return sf.run_of(r) in ("afternoon", "pm")
 
 
 def calls(rows, issued, afternoon=False):

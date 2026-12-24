@@ -827,28 +827,29 @@
     );
     say.innerHTML = `Press Create on the GitHub page that opened. The question goes away here once it's filed, within the hour. ${f.dataset.day ? `<button type="button" class="btn" data-skied="${d}">Hide it now</button>` : ""}`;
   });
-  /* The written part is one a day. Say so plainly when it is behind: before 1 pm Mountain yesterday's is normal, after that today's should be in.
-     From the first evening edition on (D.evening, set by the scorer's EVENING_START), tonight's should be in by 8 pm. */
+  /* Say plainly when the written part is behind: before 1 pm Mountain yesterday's is normal, after that today's should be in. Once there are two
+     updates a day (D.twice, set by the scorer's STANDING_START; the same hours as its UPDATE_DUE), the 5:15 pm one should be in by 8 pm. */
   function oldWords() {
     if (OLD) return "";
     const now = new Date().toISOString(),
-      E = D.evening,
+      today = mtDay(now),
+      hour = mtHour(now),
+      U = D.twice,
       from = D.written || D.brief.day,
-      wrote = E?.words || from;
+      wrote = U?.last?.[0] || from;
     /* A saved copy can't know what has come in since, and nothing on it is still updating. */
-    if (SET) return wrote < mtDay(now) ? `<p class="late"><b>These words are from ${dayName(wrote)}.</b></p>` : "";
-    if (E && mtDay(now) >= E.start) {
-      const tonight = mtHour(now) >= 20,
-        last = E.words || [from, plus(E.start, -1)].sort()[0], // a morning brief on the first evening's day is not that evening
-        behind = Math.round((day(tonight ? mtDay(now) : plus(mtDay(now), -1)) - day(last)) / 864e5);
-      return behind > 0
-        ? `<p class="late"><b>${tonight ? "No update yet tonight." : "No update last night."}</b> The words below are from ${dayName(wrote)}${Date.parse(now) - Date.parse(D.made) < 8 * 36e5 ? "; the maps and tables are still updating" : ""}.</p>`
-        : "";
+    if (SET) return wrote < today ? `<p class="late"><b>These words are from ${dayName(wrote)}.</b></p>` : "";
+    const want = hour >= 20 ? [today, "pm"] : hour >= 13 ? [today, "am"] : [plus(today, -1), "pm"];
+    if (U && want[0] >= U.start) {
+      if (U.last && U.last.join() >= want.join()) return "";
+      const name = (s) => (s === "am" ? "10 am" : "5:15 pm"),
+        old = U.last && Math.round(((day(today) - day(U.last[0])) / 864e5) * 24 + hour - (U.last[1] === "am" ? 10 : 17));
+      return `<p class="late"><b>The ${name(want[1])} update hasn't come in.</b> Our words, snow numbers and calls below are from ${U.last ? `the ${name(U.last[1])} update on ${dayName(U.last[0])}, about ${old} hours ago` : `${wd(from)} ${md(from)}`}.</p>`;
     }
-    const due = mtHour(now) >= 13 ? mtDay(now) : plus(mtDay(now), -1),
+    const due = hour >= 13 ? today : plus(today, -1),
       late = Math.round((day(due) - day(from)) / 864e5);
     return late > 0
-      ? `<p class="late"><b>These words are old.</b> They are from ${wd(from)} ${md(from)}${late > 1 ? `, ${late} days behind` : `, and ${due === mtDay(now) ? "today" : "yesterday"}'s haven't come in`}. The maps, tables and ski-day weather are still updating.</p>`
+      ? `<p class="late"><b>These words are old.</b> They are from ${wd(from)} ${md(from)}${late > 1 ? `, ${late} days behind` : `, and ${due === today ? "today" : "yesterday"}'s haven't come in`}. The maps, tables and ski-day weather are still updating.</p>`
       : "";
   }
   function askCount() {
@@ -1019,6 +1020,7 @@
       sum = got.reduce((t, x) => t + x.in, 0),
       ticks = Array.from({ length: Math.floor(max / stepOf(max)) + 1 }, (_, i) => i * stepOf(max)),
       notes = [];
+    for (const x of k.added || []) notes.push(`${x.first === x.last ? md(x.first) : `${md(x.first)}–${num(x.last)}`}, the added part: most likely ${g(x.ml)}", ${g(x.lo)}–${g(x.hi)}"`);
     if (k.alone) notes.push(`${wd(k.alone.day)}'s report alone: most likely ${g(k.alone.ml)}", ${g(k.alone.lo)}–${g(k.alone.hi)}"`);
     if (s.fell.also) {
       const own = s.fell.also.days.filter((x) => x.in != null && x.d >= k.first && x.d <= k.last);
