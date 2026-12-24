@@ -71,6 +71,11 @@ def test_a_lane_is_not_a_road():
                                               "Eastbound closed.", "Safety closure.", "Road closed due to a one vehicle crash."))
     assert not any(rn.closure(x) for x in ("Right lane closed.", "Express lane closed.", "Left lane closure.", "Seasonal closure.", "Exit ramp closed.", "Icy spots.", "Traffic impacts."))
     assert rn.read(PAGE.replace("I-70 westbound", "I-70 Westbound"), {}, ad.when("2026-12-24T19:15Z"))["closed"][0]["way"] == "westbound"
+    for name, way in (("", None), (" in both directions", None), (" Both Directions", None), (" Eastbound", "eastbound"), (" Northbound", None)):
+        got = rn.read(PAGE.replace("I-70 westbound:", f"I-70{name}:"), {}, ad.when("2026-12-24T19:15Z"))
+        assert got["closed"][0]["way"] == way and ad.checked(got) == got
+    for name in ("Frontage Road", "Business", "Eastbound Ramp"):
+        assert not rn.read(PAGE.replace("I-70 westbound:", f"I-70 {name}:"), {}, ad.when("2026-12-24T19:15Z"))["closed"], "not our road"
 
 
 def test_every_spot_has_a_place():

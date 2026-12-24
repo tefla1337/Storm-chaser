@@ -361,7 +361,7 @@ def checked(got):
         raise ValueError("closures aren't a list")
     for x in got["closed"]:
         when(x["at"])
-        if not (isinstance(x["road"], str) and x["way"] in (None, "eastbound", "westbound", "in both directions") and x["from"] <= x["to"] + 0.0):
+        if not (isinstance(x["road"], str) and x["way"] in (None, "eastbound", "westbound") and x["from"] <= x["to"] + 0.0):
             raise ValueError(f"a closure that can't be read: {x}")
     return got
 
@@ -372,7 +372,7 @@ def shut(got, code, leave, up, now):
     for x in got["closed"] if got and when(got["read"]).astimezone(MT).date() == leave.date() else ():
         for name, low, high, way in LEGS[code]:
             against = {"westbound": "eastbound", "eastbound": "westbound"}[way] if up else way
-            if code == "SCEC2-tunnel" and name == "US 6" and x["from"] >= 219 and x["to"] > high:
+            if code == "SCEC2-tunnel" and name == "US 6" and x["from"] >= 219 and x["to"] > 224:
                 continue                         # Loveland Pass's own row, from below A-Basin over the top: this is the way around it
             if x["road"] == name and x["from"] < high and x["to"] > low and x["way"] != against:
                 old = max(leave, now) - when(got["read"]) > CARRY * H

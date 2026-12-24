@@ -145,12 +145,12 @@ def test_closures_on_the_way():
     go = lambda code, got, up=True, t=leave, now=NOW: ad.shut(got, code, t, up, now)  # noqa: E731
     assert go("CO070", row("I-70", "westbound", 213, 216)) == "I-70 is closed westbound from milepost 213 to 216, as of 3:45 am. " and not go("CO070", row("I-70", "eastbound", 213, 216))
     assert go("CO070", row("I-70", "eastbound", 213, 216), False) and not go("CABTP", row("I-70", "westbound", 213, 216))
-    assert go("CABTP", row("US 40", None, 244, 257)) and go("SCEC2", row("US 6", "in both directions", 226, 229.9)) and go("SCEC2-tunnel", row("US 6", "eastbound", 209, 216))
+    assert go("CABTP", row("US 40", None, 244, 257)) and go("SCEC2", row("US 6", None, 226, 229.9)) and go("SCEC2-tunnel", row("US 6", "eastbound", 209, 216))
     assert not go("SCEC2-tunnel", row("US 6", "westbound", 209, 216)) and go("SCEC2-tunnel", row("US 6", "westbound", 209, 216), False)
     assert go("CO070", row("I-70", "eastbound", 213, 216), False, leave + 7 * H) == "I-70 was closed eastbound from milepost 213 to 216, as of 3:55 am. "
     assert ad.stamp(ad.when("2026-12-22T00:15Z"), NOW) == "5:15 pm yesterday" and ad.stamp(NOW, NOW) == "3:55 am" and ad.stamp(NOW - 72 * H, NOW) == "3:55 am on Dec 19"
     assert not go("SCEC2-tunnel", row("US 6", None, 219.9, 229.9)), "the way around Loveland Pass doesn't use it"
-    assert go("SCEC2-tunnel", row("US 6", None, 219.5, 221)) and go("SCEC2-tunnel", row("US 6", None, 209, 229.9)), "below A-Basin it does"
+    assert go("SCEC2-tunnel", row("US 6", None, 219.5, 221)) and go("SCEC2-tunnel", row("US 6", None, 220, 223)) and go("SCEC2-tunnel", row("US 6", None, 209, 229.9)), "below A-Basin it does"
     assert go("CO070", row("I-70", "westbound", 213, 216), now=NOW + 6 * H) == "I-70 was closed westbound from milepost 213 to 216, as of 3:55 am. "
     assert go("CABTP", None) == "" and not go("CO070", row("I-70", None, 213, 216), t=leave + 24 * H), "today's closure isn't tomorrow's"
 
