@@ -31,12 +31,14 @@ BRIEF, F, D, T, R, X, O = ("live/briefs/2026-12-23.md", "live/forecasts.csv", "l
                            "live/experts.csv", "live/overview.md")
 KEPT = "live/updates/2026-12-23-1034.json"
 ODD = next(x for x in (DAY / BRIEF).read_text(encoding="utf-8").splitlines() if x.startswith("- **Chrome check:**"))
+HELD = next(x for x in re.split(r"(?<=\.) ", (DAY / BRIEF).read_text(encoding="utf-8")) if pf.looks(x))     # the sample's one sentence that personal() would name
 
 
 def sample(t):
-    """A copy of the sample to change, with one kept update."""
+    """A copy of the sample to change, with one kept update and without the brief's one line on a room."""
     main = pathlib.Path(t) / "main"
     shutil.copytree(DAY, main)
+    (main / BRIEF).write_text((main / BRIEF).read_text(encoding="utf-8").replace(HELD, ""), encoding="utf-8")
     (main / KEPT).parent.mkdir()
     (main / KEPT).write_text(json.dumps({k: {} for k in su.PARTS} | {"at": "2026-12-23T17:34Z"}), encoding="utf-8")
     return main
@@ -99,7 +101,7 @@ def test_any_later_day_reads_the_same():
 
 def test_radar():
     at = "- **Sat 12/26 · Steamboat (Tier 3): possible soft refresh**"
-    whole = (DAY / BRIEF).read_text(encoding="utf-8").replace(ODD + "\n", "").split("## On the radar\n")[1].split("\n## ")[0].split("\n---")[0]
+    whole = (DAY / BRIEF).read_text(encoding="utf-8").replace(ODD + "\n", "").replace(HELD, "").split("## On the radar\n")[1].split("\n## ")[0].split("\n---")[0]
     assert run((BRIEF, whole, "- Nothing ahead.\n")) == [], "a quiet day, as the assembled brief writes it"
     one("Dec 24: dry", (BRIEF, at, "- **Dec 24: dry.** Ridge.\n" + at))
     one("words before the first bullet", (BRIEF, at, "A note.\n" + at), (BRIEF, "## On the radar\n", "## On the radar\nTwo things.\n"))
@@ -278,6 +280,77 @@ def test_a_padded_value_is_named():
     one(f"region ' {region} ' has a space", (X, None, row.replace(f",{region},", f", {region} ,", 1) + "\n"), n=n + 1)
     one("snow_ml ' 3' has a space", (F, None, "2026-12-23,CLN,2026-12-24,2026-12-24,0.1,0.1,0.2, 3,low,system,x,1,5,2026-12-24,2026-12-24,,,,m9,opus-5.5/scan\n"))
     assert run((X, None, row.replace(row.split(",")[-1], row.split(",")[-1] + " ") + "\n")) == [], "a note may end in a space"
+
+
+# Every person, number and place of stay below is made up.
+PRIVATE = {
+    "an email address": ["Write to pat.sample@example.com first."],
+    "a phone number": ["Call 303-555-0142.", "The desk is (307) 555-0142", "Text them at 303 555 0142", "+13035550142"],
+    "a street address": ["Park at 1420 Sample Hollow Road.", "It is 118 N. Maple St, side door", "Apt 4B", "the door code is on the fridge"],
+    "a confirmation number": ["Confirmation: QX7T2P", "reservation number to follow", "booking #88213", "record locator in the mail"],
+    "a payment": ["4000 1234 5678 9010", "A free-cancel bed for Friday", "It cancels free until Sunday", "about $140 a night", "You paid $310", "the deposit is $90", "non-refundable"],
+    "a flight": ["Your flight lands at 9 pm", "A Friday night flight, then ski", "you fly Thursday", "Fly home Sunday", "flying into Boise", "on UA 1234"],
+    "lodging": ["an Airbnb in town", "The hotel is close", "your room is ready", "you're staying in Boise", "check-in is 4 pm", "staying at the condo", "https://www.airbnb.com/rooms/1"],
+    "a booking": ["The trip is booked.", "Book a room by Friday", "hold a cheap, quiet room", "a dog-friendly place", "your dinner reservation"]}
+SKI = ["The lodge stake reads 12\" and Interlodge ended at 9 am.", "The Alta Lodge side skis best.", "A flight to quality: north trees.", "Flight levels near 500 mb; the NASA snow-depth flight of Apr 19.",
+       "SLC flight delays are likely.", "Paid parking is $30 and a parking reservation is needed.", "Reservations to park open Tuesday.", "The storm books a second round.", "By the book: cold, then deep.",
+       "Snow levels staying at 7,000 ft; we're staying with 6\".", "I'm holding a 10\" call at the bowl.", "The crust will hold a slick bed surface for weeks.", "Winds deposit snow on east faces; a deposit of 4\".",
+       "Check in after the 12z runs.", "Confirmation: NBM and HRRR agree.", "Heights 500-700 1000, runs 1200 1800 0000 0600.", "US 40 Berthoud Pass Road, SR 210 Canyon Road and Dec 26 Teton Pass Road are open.",
+       "Since 2026 Teton Pass Road closes less.", "B6 335/155 rows.", "A suite of models; our suite agrees.", "Snow starts to fly Friday, flying in the wind.", "[Report](https://example.com/a/303-555-0142/x@y.com)", "a free day; cancel the WATCH"]
+
+
+def test_personal_words_are_told_from_ski_words():
+    for kind, xs in PRIVATE.items():
+        for x in xs:
+            assert kind in pf.looks(x), (kind, x, pf.looks(x))
+            assert kind in pf.looks('   "why": "Dry.\\n' + x.replace('"', '\\"') + '",'), ("in a kept update", x)
+    for x in SKI:
+        assert not pf.looks(x), (x, pf.looks(x))
+    assert [k for k, _ in pf.PERSONAL] == list(PRIVATE), "every kind has its samples"
+
+
+SECRET = "Confirmation: QX7T2P, call 303-555-0142."
+
+
+def test_personal_words_hold_the_push_and_are_never_printed():
+    with tempfile.TemporaryDirectory() as t:
+        main = sample(t)
+        (main / "live/states.md").write_text(STATES.replace("A ridge.", "A ridge.\n" + SECRET), encoding="utf-8")
+        (main / O).write_text((main / O).read_text(encoding="utf-8") + f"\n## Colorado (2026-12-23)\n{SECRET}\n", encoding="utf-8")
+        kept = json.loads((main / KEPT).read_text(encoding="utf-8")) | {"overview": {"colorado": SECRET}}
+        (main / KEPT).write_text(json.dumps(kept, indent=1), encoding="utf-8")
+        # a bullet that can't be read either: the problem that would quote it is named without its words
+        (main / BRIEF).write_text((main / BRIEF).read_text(encoding="utf-8").replace(ODD, f"- {SECRET}"), encoding="utf-8")
+        said = io.StringIO()
+        with contextlib.redirect_stdout(said), contextlib.redirect_stderr(said):
+            assert pf.main(["--main", str(main), "--now", "2026-12-23T18:00Z"]) == 1
+        said = said.getvalue()
+        for f in ("live/states.md", O, KEPT, BRIEF):
+            n = next(i for i, x in enumerate((main / f).read_text(encoding="utf-8").splitlines(), 1) if SECRET in x)
+            assert f"FIX: {f} line {n}: looks like a phone number and a confirmation number; " in said, (f, n, said)
+        assert not re.search("QX7T2P|0142|555", said), said
+        assert f"{BRIEF}: something else to fix" in said and "What looks personal comes out before the push, always." in said, said
+
+
+def test_words_of_an_earlier_day_are_not_named_again():
+    old, late = STATES.replace("12-23", "12-22").replace("A ridge.", SECRET), pf.ad.when("2026-12-24T07:30Z")          # half past midnight on the 24th here: still the 23rd's update
+    with tempfile.TemporaryDirectory() as t:
+        main = sample(t)
+        (main / "live/states.md").write_text(old, encoding="utf-8")
+        (main / BRIEF).with_name("2026-12-22.md").write_text(SECRET, encoding="utf-8")
+        (main / KEPT).with_name("2026-12-22-1717.json").write_text(json.dumps(SECRET), encoding="utf-8")
+        assert pf.personal(main, NOW) == []
+        (main / BRIEF).write_text(SECRET, encoding="utf-8")
+        assert [f for f, _ in pf.personal(main, late)] == [BRIEF] and pf.personal(main, late + dt.timedelta(days=1)) == []
+        (main / "live/states.md").write_text(old.replace(" (2026-12-22)", ""), encoding="utf-8")
+        assert "live/states.md" in [f for f, _ in pf.personal(main, NOW)], "a section with no date counts"
+
+
+def test_a_pull_request_answers_only_for_personal_words_it_adds():
+    add = lambda x: lambda main: (main / BRIEF).write_text(x + (main / BRIEF).read_text(encoding="utf-8"), encoding="utf-8")  # noqa: E731
+    code, said = against_main(add(SECRET + "\n\n"), lambda main: None)
+    assert code == 1 and f"{BRIEF} line 1: looks like" in said and "QX7T2P" not in said, said
+    assert against_main(add("A line.\n\n" + SECRET + "\n\n"), add(SECRET + "\n\n"))[0] == 0, "on main already, only moved"
 
 
 def test_the_live_trip_inches():
