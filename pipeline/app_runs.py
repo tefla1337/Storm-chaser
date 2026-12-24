@@ -7,7 +7,7 @@ The lists need no key or sign-in. The request says it is a script, and all nine 
 (Copper and Snowbird have none). One that stops answering is left alone, not worked around. Each is read about every three hours from 6 am to 2 pm
 Mountain, or the next hour after a reading that failed; not later, because resorts mark runs closed from early afternoon (Highlands: 37 at 2:13 pm, 43 at 2:39).
 WHAT IS REFUSED, so a changed list can't pass as "all closed" or "nothing groomed": a list with a word the tables below don't know on more than five
-of its runs (up to five are left out and named in a warning: on Dec 24 2026 Copper's new "expected" on three runs held back the other 159), with fewer than 80
+of its runs (up to five a list are left out and named in a warning; Alta and Aspen send true or false, and anything else refuses their list: on Dec 24 2026 Copper's new "expected" on three runs held back the other 159), with fewer than 80
 runs, with fewer than half of the map's runs in it, or with nothing open (before the lifts start; a whole mountain on hold looks the same). That mountain
 keeps its last reading with that day on it. The day is the list's own newest one where it has any; Jackson and Aspen's two give none, so a list that
 stopped being updated there would pass as today's.
@@ -96,7 +96,6 @@ def listed(mountain, get):
             raise ValueError(f"{len(odd)} runs in {k}'s list have a word we don't know")
         if odd:
             print(f"::warning::{k}: left out for a word we don't know: {', '.join(odd)}", file=sys.stderr)
-        rows = [r for r in rows if None not in r[1:]]
         if len(rows) < FEWEST:
             raise ValueError(f"only {len(rows)} runs in {k}'s list")
         if not any(on for _, on, _ in rows):
@@ -161,7 +160,7 @@ def matched(mountain, names, rows):
         hit = d[way(want)] if d else []
         if d is by[-1]:
             hit = [r for r in hit if not half(r[0])] if half(want) else [r for r in hit if plain(r[0]) not in own]
-        if hit:
+        if hit and not any(None in r[1:] for r in hit):          # a word we don't know: no code, and never a similar name's
             out[name] = code(hit)
     if len(out) < SHARE * len(set(names)):
         raise ValueError(f"only {len(out)} of the map's {len(set(names))} runs are in the list")

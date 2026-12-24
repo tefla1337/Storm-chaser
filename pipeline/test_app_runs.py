@@ -62,6 +62,10 @@ def test_a_word_the_lists_never_used_on_a_few_runs_leaves_only_those_out():
     d = site("Sundance", "Run 0", "Gros Ventre")
     assert ar.main(d, MORNING, lambda k: jackson(("Sundance", "OPEN", "Groomed AM"), ("Gros Ventre", "CLOSED", ""), *five)) == 0
     assert load(d, "maps/status.json")["jackson"] == {"d": "2026-12-23", "r": {"Sundance": "g", "Gros Ventre": "c"}}
+    # it takes no code from a run with a similar name
+    d = site("Crags Run", "Sundance")
+    assert ar.main(d, MORNING, lambda k: jackson(("Crags Run", "Maybe", ""), ("The Crags", "CLOSED", ""), ("Sundance", "OPEN", ""))) == 0
+    assert load(d, "maps/status.json")["jackson"]["r"] == {"Sundance": "o"}
     # Copper, Dec 24 2026: expected to open is not open yet
     assert ar.powdr(json.dumps([{"name": "Far East", "type": "alpine_trail", "status": "expected", "groom_status": "not_groomed"}])) == [("Far East", False, False)]
 
