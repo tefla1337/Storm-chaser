@@ -3,7 +3,7 @@
 No network, no pytest, fixtures only: python3 pipeline/test_moved_off_nbm.py   (exits 1 on the first failure)
 
 The two-part threshold on both edges, an NBM of 0, closer / farther / tied, up and down, old-point rows apart, leads,
-counts only under 20 moved rows and shares from 20, which rows are in, no NBM rows, and every other line of the
+counts only under 20 moved rows and shares from 20, rows still on the three-model average apart, which rows are in, no NBM rows, and every other line of the
 scorecard and every score file the same with and without the section."""
 import contextlib
 import datetime as dt
@@ -92,6 +92,52 @@ check("Of 20 moved rows: closer 12 (60%), farther 6 (30%), tied 2 (10%)." in t20
       "20 moved rows: shares of the moved rows, ties in the total, old-point rows in none of them")
 check("description, not a finding" in t20, "the shares are labelled a description")
 
+# ---------- still on the three-model average ----------
+def mark(xs, *start):
+    return [{**x, "start_mark": m} for x, m in zip(xs, start, strict=True)]
+
+
+# NBM 4", average 6": ours at 6 or 6.9 never left it; 7.2 did and moved off NBM; 4.5 left it and stayed near NBM; no average, or several mornings: as before
+on = mark([row(6, 4), row(6.9, 4), row(4.4, 4), row(7.2, 4), row(4.5, 4), row(6, 4), row(6, 4)], 6.0, 6.0, 4.6, 6.0, 6.0, "none", "long")
+out = sf.moved_lines(on)
+check(cells(out, "All, current NBM point") == cells(out, "All, lead 1") == [4, 1, 3, 3, 0, 0, 1, 2], "a row that never left the average is in no line of the table")
+LINE = ("5 with an average standing, 2 left it (in the table) and 3 never did (in no line of it: not a move by us; 2 of them far enough from the NBM to have "
+        "counted as moved). Counted as before: 1 with no average standing, 1 of several mornings")
+check(LINE in "\n".join(out), "the split under the table, and it adds up to the rows in")
+check("three-model average" not in text, "no such line before the first row of that method")
+check([sf.on_average(x) for x in mark([row(a, 5) for a in (11.9, 12.0, 8.0, 0.9, 1.0)], 10.0, 10.0, 10.0, 0.0, 0.0)] == [True, False, False, True, False],
+      "leaving the average is Moved's own two-part test, either way")
+kept = "\n".join(sf.moved_lines(base + [row(8, 5, obs=8)] + mark([row(8, 5, obs=8)] * 9, *[8.0] * 9)))
+check("Of 20 moved rows: closer 12 (60%)" in kept, "nor in the shares")
+
+
+def logged(source, ml, day="25", to=None, run="2026122412", site="CLN", method="m12", issued="2026-12-24"):
+    m = f"2026-12-{day}"
+    note = f"run={run} top=6.00 N=1 H=1 U=1 read=x" if source in sf.START_SOURCES else "t"
+    return {"issued": issued, "site": site, "start": m if note != "t" else issued, "end": m, "snow_from": m, "snow_to": f"2026-12-{to or day}", "snow_ml": str(ml),
+            "source": source, "note": note, "method": "" if note != "t" else method}
+
+
+def marks(*rows):
+    rows = [dict(r) for r in rows]
+    sf.mark_starts(rows)
+    check(not any("start_mark" in r for r in rows if r["source"] != "system"), "only our own rows are marked")
+    return [r.get("start_mark") for r in rows if r["source"] == "system"]
+
+
+avg, alone, ours = logged("three-way", 6), logged("nbm-alone", 4), logged("system", 6)
+pm = [logged(s, v, run="2026122418") for s, v in (("three-way", 9), ("nbm-alone", 5))]
+check(marks(avg, alone, ours, *pm, ours) == [6.0, 9.0], "several runs in a day: the one logged above our row, not the newest of the day")
+check(marks(ours, avg, alone) == ["none"], "an average logged after our row was not its start")
+check(marks(avg, alone, pm[1], ours) == ["none"], "the last run had no average: the earlier run's doesn't stand in")
+check(marks(ours) == marks(logged("three-way", 6, site="CO070"), ours) == marks(logged("three-way", 6, day="24", issued="2026-12-23"), ours) == ["none"],
+      "none logged, another resort's, another day's: none stands")
+check(marks(logged("three-way", 6, to="26"), {**avg, "note": "typed by hand"}, ours) == ["none"], "a start row that can't be read is not a start")
+check(marks(avg, logged("system", 9, to="26")) == ["long"], "several mornings from the next report: not split")
+check(marks(avg, logged("system", 9, day="26"), logged("system", 9, site="SMASS"), logged("blind", 9)) == [None, None], "a later morning or another resort: not in it")
+check(marks(avg, *[logged("system", 6, method=m) for m in ("m9", "m11", "m12", "m13", "m100", "", "12", "m12b")])
+      == [None, None, 6.0, 6.0, 6.0, None, None, None], "methods compare as numbers: m9 and m11 are before m12, m100 after; a blank or malformed label is before")
+
 # ---------- nothing to compare ----------
 for ys, what in (([], "no counted rows"), ([row(5, None)], "no row with an NBM number")):
     out = sf.moved_lines(ys)
@@ -114,9 +160,9 @@ sf.dt.datetime = FakeNow
 REAL = sf.moved_lines
 
 
-def call(site, ml, day="24", source="system", conf="medium"):
+def call(site, ml, day="24", source="system", conf="medium", method=None):
     m = f"2026-12-{day}"
-    return f"2026-12-23,{site},2026-12-23,{m},0.3,0.1,0.6,{ml},{conf},{source},t,0,20,{m},{m}\n"
+    return f"2026-12-23,{site},2026-12-23,{m},0.3,0.1,0.6,{ml},{conf},{source},t,0,20,{m},{m}" + (f",{method}" if method else "") + "\n"
 
 
 # Alta at the plume site; Copper stored with no point = the old one. Alta: counted, revised the same day, then a
@@ -170,6 +216,12 @@ sf.moved_lines = REAL
 check(card[:start] + card[end:] == bare, "every other scorecard line is the same without the section")
 check(files == bare_files and "snow_ledger.csv" in files, "every score file and ledger is byte for byte the same")
 check(rc.parse_slices(card) == rc.parse_slices(bare) and rc.parse_slices(card), "the rules check still reads our Slices table")
+# the same Alta call at m12 on an average of 8": in through main(), out of the table
+START = "2026-12-23,CLN,2026-12-24,2026-12-24,,,,8,,three-way,run=2026122312 top=9.00 N=5 H=9 U=10 read=x,,,2026-12-24,2026-12-24\n"
+mine = LOG.replace(HEAD, HEAD.rstrip("\n") + ",method\n" + START).replace(call("CLN", 8), call("CLN", 8, method="m12"))
+card = scored(mine)[0].splitlines()
+check(cells(card, "All, current NBM point") == [0] * 8 and any("1 with an average standing, 0 left it (in the table) and 1 never did" in x for x in card),
+      "end to end: a call still on the average leaves the count")
 none = scored(LOG, nbm=False)[0]
 check(TITLE in none and "No counted row with an NBM snow number yet." in none, "a scorecard with no NBM snow says so")
 print("all moved-off-NBM checks passed")
