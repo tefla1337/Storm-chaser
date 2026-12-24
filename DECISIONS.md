@@ -14,6 +14,7 @@ without new evidence, and name the line you're challenging when you do.
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
 ## 2026-12-24
+- PR 201 merged (decision card, "Merge it"): the drive section's data. The 4 am COtrip reading comes with the GO-day page's own PR; the cameras are still untried in the dark or a storm.
 - The drive section answers from COtrip's road reports and cameras, read in the browser on Aybars's PC, and never tells Aybars to check them ("Saying 'check it yourself' completely removes the purpose of this section and I'd sooner remove it then"). → `pipeline/road_now.py`, `pipeline/app_drive.py`
 - Road snow on the passes is estimated from the road leading up to them and the forecast on the pass, not left unknown, but tested first ("I'd obviously prefer not to just guess"). Marked as estimated wherever it shows. → `pipeline/app_drive.py`, `research/drive_check.py`
 - PR 205 merged (decision card, "Merge once tests pass"): a morning number that just keeps the three-model average no longer counts as our move off NBM, ahead of the Jan 10 count. How a row is judged to have left the average is Claude's choice. → `pipeline/score_forecasts.py` header, "Still on the average"
