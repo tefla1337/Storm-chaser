@@ -39,7 +39,7 @@ def test_a_hold_needs_the_wind_and_names_only_upper_lifts_that_run():
 def test_one_resort():
     page = {"stake": {"in": [4, 5], "since": "5:20 pm"}, "gauge_in": 4, "more": {"9": [0.5, 1.5]}}
     got = sd.resort("CABTP", hours([20, 17, 12, 7, 7, 10, 12], temp=-5), ["flat"] * 7, LIST, page)
-    assert got == {"temp": [-5, -5], "feels": -29, "mph": [7, 20], "peak": "9 am", "from": "east", "rough": False, "light": "Flat all day", "shut": ["Panoramic"],
+    assert got == {"temp": [-5, -5], "feels": -29, "feels_at": "9 am", "mostly": -24, "mph": [7, 20], "peak": "9 am", "from": "east", "rough": False, "light": "Flat all day", "shut": ["Panoramic"],
                    "hold": {"word": "none", "lifts": []}, "slides": True}
     basin = sd.resort("SCEC2", hours([5] * 7), ["flat"] * 3 + ["good"] * 4, LIST, {"stake": None, "gauge_in": 2, "more": {"9": [1, 1.5]}})
     assert sd.resort("SCEC2", hours([4, 5, 6, 7, 21, 8, 9]), ["flat"] * 7, LIST, {})["peak"] == "1 pm"

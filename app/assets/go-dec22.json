@@ -1,7 +1,7 @@
 {
  "v": 1,
  "day": "2026-12-22",
- "asof": "2026-12-22T10:50Z",
+ "asof": "2026-12-22T10:55Z",
  "example": "A rehearsal with real readings, made afterwards",
  "pick": {
   "call": "GO",
@@ -22,7 +22,7 @@
  },
  "read": [
   "Winter Park still gets the nod, but it's close. Copper did about an inch better overnight, and both should see around 3\" more by 4. The difference is the afternoon: Copper shuts off around 4, Winter Park keeps going into evening. A-Basin only managed 2\" overnight on the gauge. It might get the most today, but it's starting from behind.",
-  "The models split on timing: HRRR holds most of Winter Park's snow until afternoon, NBM has it falling all morning. It'll ski soft and very cold, with flat light all day. Expect snow the whole drive. Don't sleep through this one."
+  "The models split on timing: HRRR holds most of Winter Park's snow until afternoon, NBM has it falling all morning. It'll ski soft and very cold in flat light. Snow the whole drive, likely sticking from Floyd Hill up, maybe right from Denver. Don't sleep through this one."
  ],
  "gauge": [
   "4 pm",
@@ -107,7 +107,7 @@
   }
  ],
  "ski": {
-  "say": "Very cold, and flat light all day, so stick near the trees where you can see the snow. Winter Park's top is windiest first thing, then it eases off. Copper hardly gets any.",
+  "say": "Flat light all day and bitter cold. Winter Park's −29° hangs on HRRR's 20 mph up top at 9 am; at half that it's about −22°. Copper hardly gets any wind. A-Basin's is the shakiest: its summit station has been down since about Dec 12.",
   "run": "2026-12-22T09:00Z",
   "lists": "2026-12-23",
   "resorts": {
@@ -117,6 +117,8 @@
      0
     ],
     "feels": -29,
+    "feels_at": "9 am",
+    "mostly": -20,
     "mph": [
      7,
      20
@@ -143,6 +145,8 @@
      3
     ],
     "feels": -15,
+    "feels_at": "3 pm",
+    "mostly": -10,
     "mph": [
      5,
      10
@@ -170,6 +174,8 @@
      -2
     ],
     "feels": -28,
+    "feels_at": "3 pm",
+    "mostly": -19,
     "mph": [
      4,
      21
@@ -194,11 +200,14 @@
   }
  },
  "drive": {
-  "note": "Drive: being redone with road cameras. Dec 22 was snowing, with snow-covered stretches from downtown Denver to Copper.",
   "alert": {
    "what": "Winter weather advisory until 5 pm",
    "where": "I-70 from Georgetown to Vail Pass, and Berthoud Pass",
    "more": "3–6\" more"
+  },
+  "drove": {
+   "when": "Added after",
+   "say": "You drove it: snow-covered in stretches from downtown Denver to Copper. No camera reading exists for that morning."
   }
  },
  "avalanche": {
@@ -209,7 +218,7 @@
  "unread": [
   "A-Basin's stake",
   "Any resort's morning report",
-  "Road closures"
+  "Road cameras and closures"
  ],
  "drive_file": "assets/drive-dec22.json",
  "where": {
@@ -221,9 +230,8 @@
     "wind": 5,
     "head": "Winter Park: where to ski while it snows",
     "say": "Start at Mary Jane front bumps. It’s partly out of the southwest wind, so it may collect a little extra snow. Only Sober Englishman is open at Mary Jane front bumps today.",
-    "care": "Steep slopes that catch wind-blown snow can slide, even inside a resort. Ski them only once patrol has opened them, and keep a partner in sight.",
     "pic": "assets/go-dec22-winterpark.webp",
-    "note": "Wind set by hand: southwest, as measured on Berthoud Pass from 5 to 9 pm. It then turned light and northerly, and the heaviest snow fell after that. Open runs are from Dec 23's list."
+    "note": "This map uses last evening's southwest wind. It went light and northerly before the heaviest snow, so there may be less extra here than it shows. Open runs are from Dec 23's list."
    },
    "CO070": {
     "map": "copper",
@@ -231,9 +239,8 @@
     "wind": 4,
     "head": "Copper: where to ski while it snows",
     "say": "Start at Upper Enchanted Forest. It’s partly out of the south wind, so it may collect a little extra snow. If you can’t see, try the trees at the east side of Super Bee. The resort lists only Hallelujah Ridge as open at Upper Enchanted Forest today.",
-    "care": "Steep slopes that catch wind-blown snow can slide, even inside a resort. Ski them only once patrol has opened them, and keep a partner in sight. Ski the run beside the trees, not under them. Loose snow around a trunk can trap you.",
     "pic": "assets/go-dec22-copper.webp",
-    "note": "Wind set by hand: south, as measured on top until about 11 pm, then light. Open runs are from Dec 23's list."
+    "note": "This map uses last evening's south wind, which died off about 11 pm. Open runs are from Dec 23's list."
    }
   }
  }

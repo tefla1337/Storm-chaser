@@ -6,7 +6,8 @@ FILE is the page's file (app/app.js, "the morning of a GO day"); its "ski" is re
 the `summit-wind` branch. Without --run: the newest HRRR run that reaches 3 pm. --lists: the first day of the lift lists, where they are not the day's own.
 
 WIND, COLD, LIGHT. All HRRR, through app_wind.py (its factors, and how far each mountain is trusted) and app_light.py (its rule for flat light). The wind is an average, not a
-gust. "Feels like" is the NWS wind chill (weather.gov/safety/cold-wind-chill-chart: at or under 50 F and over 3 mph; else the air's own). Both are for the top, not the trees.
+gust. "Feels like" is the NWS wind chill (weather.gov/safety/cold-wind-chill-chart: at or under 50 F and over 3 mph; else the air's own): the coldest hour with its
+time, and "mostly", the middle of the seven hours, since one windy hour can make the coldest. Both are for the top, not the trees.
 
 NOT OPEN YET. A lift on the resort's own list that was closed on every look kept. It can't tell a lift that hasn't opened this season from one shut for days for another reason.
 
@@ -27,6 +28,7 @@ import datetime as dt
 import json
 import math
 import pathlib
+import statistics
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
@@ -95,11 +97,12 @@ def resort(site, hours, light, rows, page):
     """One resort's words for the page. hours: app_wind.hour()'s, 9 am to 3 pm; light: app_light.hour()'s words for the same; page: the resort's entry in the page's file."""
     name, top = RESORTS[site]
     shut, running = lifts(rows, name)
-    temp, mph = [h["temp"] for h in hours], [h["mph"] for h in hours]
+    temp, mph, cold = [h["temp"] for h in hours], [h["mph"] for h in hours], [chill(h["temp"], h["mph"]) for h in hours]
+    clock = lambda i: f"{(al.HOURS[i] - 1) % 12 + 1} {'am' if al.HOURS[i] < 12 else 'pm'}"  # noqa: E731
     kind, says = al.day(light)
     new = fresh(page)
-    return {"temp": [min(temp), max(temp)], "feels": round(min(chill(h["temp"], h["mph"]) for h in hours)), "mph": [min(mph), max(mph)],
-            "peak": f"{(al.HOURS[mph.index(max(mph))] - 1) % 12 + 1} {'am' if al.HOURS[mph.index(max(mph))] < 12 else 'pm'}", "from": ways(hours),
+    return {"temp": [min(temp), max(temp)], "feels": round(min(cold)), "feels_at": clock(cold.index(min(cold))), "mostly": round(statistics.median(cold)), "mph": [min(mph), max(mph)],
+            "peak": clock(mph.index(max(mph))), "from": ways(hours),
             "rough": aw.TOPS[top]["speed"] == "rough", "light": "Flat all day" if says == "flat light all day" else LIGHT[kind],
             "shut": [n for n, _ in shut] if shut or running else None, "hold": hold(hours, running), "slides": new is not None and new >= SLIDES}
 
