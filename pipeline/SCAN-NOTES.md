@@ -318,6 +318,14 @@ Aybars, Dec 21 2026. It draws the same rows as the band and odds: a multi-mornin
 Audit F-08/F-14; every brief from Dec 14 2026. The scorer uses the `.inputs.json` file's NBM snapshot and SNOTEL stations for every row issued that day, so the
 baseline is the NBM you actually saw and the station set can't drift.
 
+#### Why: plain words, few numbers
+Dec 23, after the first run by these steps: 354 to 479 words and 64 to 75 numbers a state. Aybars, Dec 23, on numbers in paragraphs: "word salad", "format it for readability or move/remove it"; Dec 17: a quiet day is still not a short brief. So the figures moved and the reasoning stayed. "About three" is Claude's choice, not a tested limit.
+- **Why Sources holds the figures:** the page shows it behind its own tap, `save_update.py` keeps it with every update, and the next update compares with it. A storm with an open `live/` log already had them in a table. No script reads a number from Why or Sources: `brief_check.py` takes our amounts from the rows, `rules_check.py` the "Moved the call:" line. The assembled 5:15 pm brief leaves Sources out, as before.
+- No method bump: how it is written, not how an amount is made.
+
+#### Nothing personal
+Dec 23, after the first 5:15 pm update: trip plans had reached a public page. The `Asked:` line is there because a question put only in the final message leaves nothing to `grep`. Files from before are left alone.
+
 #### Rules for the writing
 - The rules as a set: Aybars, Dec 13. "NBM", never "the Blend": Dec 21. Likely band and odds: Dec 20 2026. Quiet days: Dec 17.
   A question asked twice is not asked again: Dec 21. Own call before any question: Dec 13. How rare, in conversation: Dec 17.
@@ -330,7 +338,7 @@ Rewritten Dec 23 2026 on his notes about the app; no method bump (it logs no amo
 - **What he said:** he didn't want a headline about our calls, but "just a quick sentence or two on how things are looking across the west broadly". The afternoon paragraph was "word salad". The long range should open with "your overall thoughts" and "identify the real synoptic trends", and each state should get "a simple takeaway section like that".
 - **His to change, all Claude's choice:** the word limits, the standings and their tests. 6", 3" and 1" are there to stop loose use; they were not fitted to anything.
 - **Long range's sources reach different distances:** `trend.md` stops at day 10; CPC's text and `compare.json` cover the second week.
-- **The headings are read by code** (`pipeline/app_data.py`): it skips a heading it doesn't know and lists it as a problem on the page, so change it there first.
+- **The headings are read by code** (`pipeline/app_data.py`): it skips a heading it doesn't know and lists it as a problem on the page, so change it there first. On Dec 23 the AI section's heading said "afternoon" as well as its run, and the page left it out.
 - **For later, `brief_check.py`:** the seven headings with their dates, words per section, GO/WATCH/SKIP outside the 5 am sentence, "today" or "tomorrow", a standing from the list (its last line takes what is left, so one always fits), the same sentence in two sections. The afternoon update: one bold sentence, one bullet per region.
 
 ### Write step 3: open calls and the decision log
