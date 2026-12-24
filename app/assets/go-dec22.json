@@ -22,7 +22,7 @@
  },
  "read": [
   "Winter Park still gets the nod, but it's close. Copper did about an inch better overnight, and both should see around 3\" more by 4. The difference is the afternoon: Copper shuts off around 4, Winter Park keeps going into evening. A-Basin only managed 2\" overnight on the gauge. It might get the most today, but it's starting from behind.",
-  "The models split on timing: HRRR holds most of Winter Park's snow until afternoon, NBM has it falling all morning. Denver's roads should be dry when you leave, with light snow falling, but the road's already snow-covered at Idaho Springs, and colder from there up. Don't sleep through this one."
+  "The models split on timing: HRRR holds most of Winter Park's snow until afternoon, NBM has it falling all morning. It'll ski soft and very cold, with flat light all day. Expect snow the whole drive. Don't sleep through this one."
  ],
  "gauge": [
   "4 pm",
@@ -106,7 +106,95 @@
    "stake": null
   }
  ],
+ "ski": {
+  "say": "Very cold, and flat light all day, so stick near the trees where you can see the snow. Winter Park's top is windiest first thing, then it eases off. Copper hardly gets any.",
+  "run": "2026-12-22T09:00Z",
+  "lists": "2026-12-23",
+  "resorts": {
+   "CABTP": {
+    "temp": [
+     -5,
+     0
+    ],
+    "feels": -29,
+    "mph": [
+     7,
+     20
+    ],
+    "peak": "9 am",
+    "from": "southeast, then north",
+    "rough": false,
+    "light": "Flat all day",
+    "shut": [
+     "Panoramic",
+     "Eagle Wind",
+     "Iron Horse",
+     "Challenger"
+    ],
+    "hold": {
+     "word": "none",
+     "lifts": []
+    },
+    "slides": true
+   },
+   "CO070": {
+    "temp": [
+     1,
+     3
+    ],
+    "feels": -15,
+    "mph": [
+     5,
+     10
+    ],
+    "peak": "3 pm",
+    "from": "northeast",
+    "rough": false,
+    "light": "Flat all day",
+    "shut": [
+     "Three Bears",
+     "Mountain Chief",
+     "Celebrity Ridge",
+     "Resolution",
+     "Black Jack"
+    ],
+    "hold": {
+     "word": "none",
+     "lifts": []
+    },
+    "slides": true
+   },
+   "SCEC2": {
+    "temp": [
+     -5,
+     -2
+    ],
+    "feels": -28,
+    "mph": [
+     4,
+     21
+    ],
+    "peak": "3 pm",
+    "from": "southeast, then north",
+    "rough": true,
+    "light": "Flat all day",
+    "shut": [
+     "Zuma",
+     "Beavers"
+    ],
+    "hold": {
+     "word": "possible",
+     "lifts": [
+      "Lenawee",
+      "Pallavicini"
+     ]
+    },
+    "slides": false
+   }
+  }
+ },
  "drive": {
+  "note": "Drive: being redone with road cameras. Dec 22 was snowing, with snow-covered stretches from downtown Denver to Copper.",
   "alert": {
    "what": "Winter weather advisory until 5 pm",
    "where": "I-70 from Georgetown to Vail Pass, and Berthoud Pass",
@@ -125,7 +213,7 @@
  ],
  "drive_file": "assets/drive-dec22.json",
  "where": {
-  "general": "Flat light all day and snow until at least 4 pm at all three, more of it after 9 am than before. Trees close to a run give your eyes something to judge by.",
+  "general": "Snow until at least 4 pm at all three, more of it after 9 am than before.",
   "maps": {
    "CABTP": {
     "map": "winterpark",

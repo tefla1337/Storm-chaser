@@ -235,13 +235,13 @@ def test_the_form_and_the_filing_script_agree():
 
 def test_the_go_page():
     """app.js goPage() on its worked example, run by node: what is missing reads "Not read", never none or 0; another day's file says so first; a stake
-    that can't be read gives way to the gauge by name; the write-up keeps its length and comes before what is still to come; the drive is app_drive.py's words, only for the same day; the storm map's words are copied and never change the pick."""
+    that can't be read gives way to the gauge by name; the write-up keeps its length and comes before what is still to come; how it will ski is ski_day.py's, its two lift lists apart; the drive is app_drive.py's words, only for the same day; the storm map's words are copied and never change the pick."""
     if not shutil.which("node"):
         return
     js = (HERE.parent / "app" / "app.js").read_text(encoding="utf-8")
     pick = lambda a, b: js[js.index(a):js.index(b, js.index(a))]
     code = (pick("  const $ =", "  const ago =") + "const addEventListener = () => 0;" + pick("  const goSpan =", "  function go()") + """
-      const e = { ...JSON.parse(process.argv[1]), road: JSON.parse(process.argv[2]) }, at = (iso) => { Date.now = () => Date.parse(iso); }, copy = () => structuredClone(e), out = {};
+      const all = JSON.parse(process.argv[1]), e = { ...all, drive: { ...all.drive, note: null }, road: JSON.parse(process.argv[2]) }, at = (iso) => { Date.now = () => Date.parse(iso); }, copy = () => structuredClone(e), out = {};
       at("2026-12-22T10:55Z"); out.day = goPage(e);
       at("2026-12-23T10:55Z"); out.late = goPage(e);
       at("2026-12-22T10:55Z");
@@ -258,20 +258,37 @@ def test_the_go_page():
       x = copy(); x.where = null; out.nomap = goPage(x);
       x = copy(); Object.assign(x.road.spots.denver.now, { state: "Moist", at: "2026-12-22T10:09Z" }); x.road.spots.golden.now = x.road.spots.berthoud.now = null; x.road.spots.georgetown.now.near = "Empire";
       Object.assign(x.road.spots.idaho, { now: { state: "Frost", at: "2026-12-22T10:10Z", near: null, temp: 14.6 } }); out.surf = goPage(x);
+      x = structuredClone(all); x.road = e.road; out.redo = goPage(x);
+      x = copy(); x.ski.resorts.SCEC2.hold.word = "none"; x.ski.resorts.CO070.shut = null; delete x.ski.resorts.CABTP; out.ski = goPage(x);
+      x = copy(); x.ski = null; out.noski = goPage(x);
+      x = copy(); x.stakes.pics = "Pictures from <Dec 23>"; x.resorts[0].pic = "local/stake0.png"; x.resorts[1].pic = "https://x.example/a.png"; out.pics = goPage(x);
       out.span = [[0, 0], [0, 0.5], [2, 2]].map((v) => goSpan(v));
       process.stdout.write(JSON.stringify(out));""")
     example = (HERE.parent / "app" / "assets" / "go-dec22.json").read_text(encoding="utf-8")
     drive = (HERE.parent / "app" / "assets" / "drive-dec22.json").read_text(encoding="utf-8")
     out = json.loads(subprocess.run(["node", "-e", code, example, drive], capture_output=True, text=True, check=True).stdout)
     text = lambda k: re.sub(r"<[^>]+>", " ", out[k])
+    flat_nb = lambda k: re.sub(r"[ \n]+", " ", text(k))
     assert "Not today's" not in text("day") and text("late").split()[:2] == ["Not", "today's."]
     assert "as of 3:50 am" in text("day") and "Leave by 5:15" in text("day")
     assert text("day").count("Not read") == 1 and text("gap").count("Not read") == 3      # the foot's heading; then the stake and the 9 am range too
     assert '2" deeper gauge, since 4 pm Gauges nearby' in " ".join(text("day").split()) and 'Gauges nearby, 4 pm to 3 am: 4", 5", 2" deeper' in text("day") and '4", not read, 2" deeper' in text("gap")
     assert '3–5"' in text("stake") and "since last cleared, noon or 4 pm" in text("stake") and "Example stakes" in text("day") and "Example stakes" not in text("stake")
-    order = [text("day").index(x) for x in ("Leave by", "On the stakes", "still gets the nod", "Still to come", "The drive", "Where to ski", "Avalanche danger")]
+    order = [text("day").index(x) for x in ("Leave by", "On the stakes", "still gets the nod", "Still to come", "How it'll ski", "Where to ski", "The drive", "Avalanche danger")]
     said = " ".join(json.loads(example)["read"])
-    assert order == sorted(order) and 80 <= len(said.split()) <= 110 and not re.search(r"roads? (is|are) (fine|clear|good)|report", said, re.I)
+    assert order == sorted(order) and 80 <= len(said.split()) <= 110 and not re.search(r"roads? (is|are) (fine|clear|good)|\bdry\b|report", said, re.I)
+    # the drive's note stands alone; nothing on the page sends him to look at the roads himself
+    assert "Drive: being redone with road cameras." in text("redo") and not any(x in text("redo") for x in ("Road now", "Going up", "advisory", "Snow in Denver"))
+    assert not any(re.search("cotrip|check the road", out[k], re.I) for k in out if isinstance(out[k], str)) and "cotrip" not in js[js.index("  function goDrive"):js.index("  /* ---- start")].lower()
+    ski = lambda k: " ".join(text(k).split())[" ".join(text(k).split()).index("How it'll ski"):]
+    assert "Lifts not open yet lift list from Dec 23 Winter Park Panoramic, Eagle Wind, Iron Horse, Challenger Copper" in ski("day") and "−29° at the coldest" in ski("day")
+    assert "Could be on hold our guess, untested A-Basin Lenawee, Pallavicini: possible, around 3\u00a0pm Winter Park, Copper: no wind holds expected." in flat_nb("day")
+    assert "SE, then N" in ski("day") and ski("day").count("rough guess") == 1 and "upper lifts at Winter Park and Copper may open late" in ski("day")
+    assert "Copper Not read A-Basin Zuma, Beavers" in ski("ski") and "untested No wind holds expected." in ski("ski") and "upper lifts at Copper may" in ski("ski") and "Feels Not read" in ski("ski")
+    assert ski("noski").startswith("How it'll ski Not read") and "wind holds" not in text("noski")
+    # stake pictures: only from the machine's own folder, which git ignores; none in the committed example
+    assert out["pics"].count("<img src=\"local/") == 1 and "x.example" not in out["pics"] and "Pictures from &" in out["pics"] and "local/" not in out["day"] + example
+    assert "app/local/" in (HERE.parent / ".gitignore").read_text(encoding="utf-8").split()
     assert "Stay home" in text("off") and "Leave" not in text("off")
     assert "<img src=x>" not in out["safe"] and "javascript:" not in out["safe"]
     d, w = json.loads(drive), json.loads(example)["where"]
@@ -280,7 +297,7 @@ def test_the_go_page():
     home = d["trips"]["CABTP"]["home"]["says"].split(" Falling hardest")[0]
     for x in (home, w["general"], *(w["maps"][k][f] for k in w["maps"] for f in ("head", "say", "care"))):
         assert same(x) in same(text("day")), x      # word for word
-    assert "Falling hardest" not in text("day") and "The drive COtrip: closures Snow in Denver 4 am to 9 am and 11 am to 1 pm, about 0.3&quot; in all. Winter" in flat("day").replace("&#34;", "&quot;")
+    assert "Falling hardest" not in text("day") and "The drive Snow in Denver 4 am to 9 am and 11 am to 1 pm, about 0.3&quot; in all. Winter" in flat("day").replace("&#34;", "&quot;")
     assert out["hour"] == ["None", 'l Light under 0.1"', 'l Maybe up to 0.4"', 's Snow 0.2–0.4"', 'h Snow 0.4"', "No reading", "No reading"]
     f = 'Light under 0.1"'
     assert f"Denver Dry road at 5:15, air 31°F {f} {f} {f} {f} {f} Floyd Hill Snow-covered likely road at about 5:40, air 18°F Maybe" in flat("day")
@@ -293,8 +310,6 @@ def test_the_go_page():
                                    "Georgetown No sensor nearest: Empire, wet, 22°F, 3:46 Berthoud Pass No sensor nearest: no reading Tunnel")
     sure = flat("day")[flat("day").index("Tested on 86"):]
     assert sure.startswith("Tested on 86 winter days. Going up, the road was snowy or icy 83% of the time where this said likely and 44% where it said possible; between them they caught 98% of the snowy hours. Coming home it was 75% and 30%, and they caught 55%.")
-    for place in re.findall(r"snow-covered at ([A-Z]\w+(?: [A-Z]\w+)*)", said):      # the write-up leans on the sensor, or doesn't say it
-        assert [s["now"]["state"] for s in d["spots"].values() if s["name"] == place and not s["now"]["near"]] == ["Snow"], place
     ons = lambda k: re.findall(r'<div class="(\w* on)">', out[k])
     assert ons("day") == ["l on", "l on", "l on", "l on"] and not ons("unknown")
     assert 'Floyd Hill 0.1–0.7" Berthoud Pass 0.6–2" Eisenhower Tunnel 0.5–1.3"' in flat("day") and "Loveland Pass" not in text("day")
@@ -302,7 +317,7 @@ def test_the_go_page():
     assert "Tunnel to Copper Snow-covered likely" in flat("basin") and "Loveland Pass to A-Basin Snow-covered likely road at 6:22, air -3°F Maybe: the models disagree. Driving home" in flat("basin")
     assert "not read" in text("nodrive") and "Driving home" not in text("nodrive") and "Snow in Denver" not in text("nodrive") and "Flurries" not in text("day") and "Maybe: the models disagree. Driving home" in flat("day")
     assert "<b>Elsewhere" not in out["map"] and "x.example" not in out["map"] and "No map read for Copper" in text("map")
-    top = lambda k: out[k][: out[k].index("The drive")]
+    top = lambda k: out[k][: out[k].index("How it'll ski")]
     assert top("map") == top("nomap") == top("day") and "Where to ski" not in text("nomap") and "never tested on the hill" in text("day")
     assert out["span"] == ["None", '0–0.5"', 'about 2"']
     assert not re.search(r"roads? (is|are) clear", js, re.I)

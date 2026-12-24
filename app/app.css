@@ -1441,6 +1441,7 @@ h1.long {
   font-weight: 400;
   color: var(--dim);
 }
+.go .where > summary em,
 .go .top em {
   display: inline-block;
   padding: 2px 7px;
@@ -1458,8 +1459,16 @@ h1.long {
   font-size: 20px;
   line-height: 36px;
 }
-.go .deep + .small {
+.go .deep + .small,
+.go .pics + .small {
   margin: 0;
+}
+/* a stake's picture: only ever on our own machine */
+.go .deep img {
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  margin-top: 6px;
+  border-radius: 4px;
 }
 .go .read {
   margin: 10px 0 0;
@@ -1557,6 +1566,54 @@ h1.long {
 }
 .go .btn + p {
   margin: 12px 0 0;
+}
+/* How it'll ski */
+.go.ski {
+  display: block;
+}
+.go.ski .home {
+  margin-top: 16px;
+}
+.go .lifts li {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  padding: 3px 0;
+}
+.go.ski small b {
+  font-size: inherit;
+}
+.go .wind {
+  margin-bottom: 3px;
+}
+.go .wind .may {
+  background: light-dark(#9fd3cd, #2c6a64);
+}
+.go .wind .sure {
+  background: light-dark(#0f6b62, #4fb3a8);
+}
+.go .lifts {
+  list-style: none;
+  margin: 2px 0 0;
+  padding: 0;
+  font-size: 16px;
+  line-height: 1.35;
+}
+.go .hold {
+  margin: 8px 0 0;
+}
+.go .redo {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 6px;
+  background: light-dark(#e3e2e8, #35323f);
+}
+.go .where {
+  margin-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.go .where > summary {
+  color: inherit;
+  font-size: 20px;
 }
 /* The road now: one sensor's word a spot, in colors that are not the snowfall's */
 .go .surf {
