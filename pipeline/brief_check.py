@@ -63,6 +63,11 @@ PLAIN = re.compile(r"(?:Mon|Tues?|Wed(?:nes)?|Thu(?:rs)?|Fri|Sat(?:ur)?|Sun)(?:d
                    r"The|It|About|Most|MT|Hole|Springs")
 CENTER = {"Colorado": "CAIC|Colorado Avalanche", "Utah": "UAC|Utah Avalanche", "Jackson": "Bridger-Teton|BTAC"}
 CENTERS = re.compile("|".join(CENTER.values()))
+# The road-line check: what makes a line one, whose roads it names (I-80 is Utah's and Wyoming's, so nobody's), and a road said to be open or not without the word
+ROAD = re.compile(r"\broad (?:check|status)|\broute status|\broads?\b[^:.\n]{0,40}:|CDOT|COtrip|UDOT|WYDOT|wyoroad", re.I)
+ROUTES = {"Colorado": r"CDOT|COtrip|\b(?:I[- ]?70|US[- ]?(?:40|6|285)|CO[- ]?9|Berthoud|Loveland Pass|Vail Pass|Rabbit Ears|Glenwood Canyon|Eisenhower)\b",
+          "Utah": r"UDOT|\bSR[- ]?210\b|Cottonwood|Parleys", "Jackson": r"WYDOT|wyoroad|\bTeton Pass\b|\bWY[- ]?22\b|Hoback|Togwotee"}
+ROAD_STATE = re.compile(r"\b(?:open|clos(?:ed|ure)|traction|chains?|snow-packed|icy|unavailable)\b", re.I)
 # The Colorado lines check: a date in front of the resort; words and places that make a clause one about snow already on the ground
 LEAD_DATE = re.compile(r"^(?:(?:(?:Mon|Tues?|Wed(?:nes)?|Thu(?:rs)?|Fri|Sat(?:ur)?|Sun)(?:day)?\b|\d+/\d+\b|(?:" + "|".join(MONTHS) + r")[a-z]*\.? \d+\b)[\s,:+–—()|-]*)+")
 FELL = re.compile(r"\b(?:reported|fell|fallen|got|picked up|measured|came in|since (?:the )?(?:lifts )?clos)|\"\s+(?:this morning|so far|already)\b", re.I)
@@ -503,9 +508,48 @@ class Check:
                 self.miss(f"{what}: no avalanche line (danger and top problem, {center})")
             if region not in gos:
                 continue
-            here = self.update if self.pm else text
-            if not re.search(r"\broad (?:check|status)|\broute status|\broads?\b[^:.\n]{0,40}:|CDOT|COtrip|UDOT|WYDOT", here, re.I):
-                (self.hand if re.search(r"\broads?\b", here, re.I) else self.miss)(f"{what}: no road line")
+            sure, maybe = self.road_lines(self.update if self.pm else text, len(gos) == 1)
+            if region not in sure:
+                (self.hand if region in maybe else self.miss)(f"{what}: no road line" + (" that is clearly its own" if region in maybe else ""))
+
+    def road_lines(self, text, alone):
+        """(regions with a road line of their own, regions that may have one). A line's home is the state section it sits in, else the region its top
+        bullet opens with. It is for its home and for the roads and agencies it names; with no one home, for the places its sentence names too. Only
+        maybe: its home when it names just another region's roads, a place named later in it, and any region when it names nobody (alone: there is one
+        GO, so it is that one's). Roads mentioned some other way are maybe too."""
+        named = lambda x: set(regions_in(x)) | ({"Jackson"} if re.search(r"\bWyoming\b", x) else set())  # noqa: E731
+        bullet, road = re.compile(r"\s*[-*+] "), re.compile(r"\broads?\b", re.I)
+        lines, home, sure, maybe = text.split("\n") + [""], set(), set(), set()
+        in_state, before = False, ""
+        for n, x in enumerate(lines):
+            last, before = before, x
+            if x.startswith("## "):
+                home = {r for r in REGIONS if x[3:].startswith(r)}
+                in_state = bool(home)
+            if not x.strip() or x.startswith("#") or re.fullmatch(r"\W*avalanche and roads\W*", x, re.I):     # the assembled brief's heading is no line
+                continue
+            deep = len(x) - len(x.lstrip())
+            if not deep and not in_state:
+                home = named((re.match(r"\s*[-*+] \*\*.+?\*\*", x) or [x])[0]) if bullet.match(x) else set()
+            if last.strip() and not last.startswith("#") and not bullet.match(x) and not road.search(x):
+                continue                                                                 # a wrapped line: read with the one it belongs to
+            own, whole = [x], [x]                                                        # with its wrapped lines; and with the bullets under it
+            for y in lines[n + 1:]:
+                under = len(y) - len(y.lstrip()) > deep or not bullet.match(x) and x.rstrip("* ").endswith(":")
+                if not y.strip() or y.startswith("#") or bullet.match(y) and not under:
+                    break
+                own += [y] if len(own) == len(whole) and not bullet.match(y) else []
+                whole.append(y)
+            own, whole = " ".join(own), " ".join(whole)
+            routes, hit = {r for r in REGIONS if re.search(ROUTES[r], whole, re.I)}, ROAD.search(own)
+            if not (hit or road.search(own) or routes and ROAD_STATE.search(whole)):
+                continue
+            sentence = next((y for y in re.split(r"(?<=[.!?])\s+", own) if ROAD.search(y)), "")
+            mine = routes | (set(regions_in(sentence)) if len(home) != 1 else home if not routes else set())
+            might = mine | home | named(whole) or set(REGIONS)
+            maybe |= might
+            sure |= (mine or (might if alone else set())) if hit else set()
+        return sure, maybe
 
     def avalanche_lines(self, text):
         """[(whose, words)] of the avalanche lines. whose: the region whose center the line names (a line naming two is cut at each name), or,

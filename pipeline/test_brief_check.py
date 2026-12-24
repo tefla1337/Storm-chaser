@@ -358,6 +358,48 @@ def test_go_lines():
     assert asked(run(FILES, *over[:1], over[3]))                                 # the morning still asks for today's
 
 
+def test_road_line_is_the_regions_own():
+    co, jh = "- Road check (CDOT, I-70 and US-40): at this evening's look.\n", "Quiet.\n"
+    avy = "Avalanche (BTAC, Tetons at Jackson Hole): moderate (2 of 5), top problem wind slab.\n"
+    two = [(D, ",,2027-01-02,2027-01-03,,WATCH", ",,2027-01-02,2027-01-03,2027-01-02,GO"), (B, "Tier 2: WATCH (low)", "Tier 2: GO (low)")]
+    asked = lambda *edits, only=(): [x for x in run(FILES, *(only or two), *edits) if "road line" in x]  # noqa: E731
+    # one state's line doesn't stand in for the other's, whichever has it
+    miss = "MISS: GO in {}: no road line".format
+    assert asked() == [miss("Jackson")]
+    assert asked((B, co, ""), (B, jh, "Roads (WYDOT, 10:20 am): Teton Pass open.\n")) == [miss("Colorado")]
+    assert asked((B, co, "")) == [miss("Colorado"), miss("Jackson")]
+    # right wordings, each in its own section
+    for ok in ("Roads: open, checked 10:20 am.", "**Roads (WYDOT, 10:20 am):** Teton Pass open.", "- Road check at this evening's look.", "Route status unavailable (wyoroad.info).",
+               "**Avalanche and roads:**\n" + avy + "Roads (10:20 am, wyoroad.info): I-80 closed Laramie to Rawlins;\nTeton Pass open.",
+               "**Roads, 10:20 am:**\n- Teton Pass: open\n- I-80 in Wyoming: open", "Roads: I-80 open from Evanston to Rock Springs."):
+        assert asked((B, jh, ok + "\n")) == [], ok
+    # one line for both, wherever it stands
+    for ok in ("- Roads (CDOT and WYDOT, 10:20 am): I-70 open, Teton Pass open.\n", "- Roads, 10:20 am: I-70 open. Teton Pass closed until 6 pm.\n",
+               "- Roads, 10:20 am:\n  - I-70: open\n  - Teton Pass: open\n"):
+        assert asked((B, co, ""), (B, "A front.", "A front.\n\n" + ok)) == [] == asked((B, co, ok)), ok
+    assert asked((B, co, ""), (B, "A front.", "A front.\n\nRoads to Winter Park and Jackson: open.")) == []
+    # under its call on the radar
+    assert asked((B, "Tier 2: GO (low).**", "Tier 2: GO (low).** Road check at this evening's look.")) == []
+    # not clear whose, or roads in passing: for a person, never a MISS
+    hand = "BY HAND: GO in Jackson: no road line that is clearly its own"
+    for maybe in ("Roads (CDOT, 10:20 am): open.", "Tonight's roads look bad.", "Teton Pass: open, read 10:20 am."):
+        out = asked((B, jh, maybe + "\n"))
+        assert len(out) == 1 and hand in out[0], (maybe, out)
+    out = asked((B, "A front.", "A front.\n\nRoads: open at 10:20 am."))
+    assert len(out) == 1 and hand in out[0], out
+    # the brief's own heading over an avalanche line is not a road line
+    assert asked((B, jh, "**Avalanche and roads:**\n" + avy)) == [miss("Jackson")]
+    # one GO: a line that names nobody is that one's, another state's is not
+    only = [(D, "WATCH,low", "WATCH,low")]
+    assert asked((B, co, ""), (B, "A front.", "A front.\n\nRoads: open at 10:20 am."), only=only) == []
+    assert asked((B, co, ""), (B, jh, "Roads (WYDOT): Teton Pass open.\n"), only=only) == [miss("Colorado")]
+    # the evening's update, by bullet
+    pm = lambda *edits: [x for x in run(PM, *two, (B, "still a WATCH", "still a GO"), *edits, pm=True) if "road line" in x]  # noqa: E731
+    assert pm() == [miss("Jackson")]
+    for name in ("Jackson", "Wyoming"):
+        assert pm((B, "- **Jackson:** still a GO.", f"- **{name}:** **Ahead:**\n  - Still a GO.\n\n  **Avalanche and roads:**\n  - Roads, 5:20 pm: open.")) == [], name
+
+
 def test_avalanche_line_at_a_close_watch():
     """A Tier 2 WATCH 0 to 3 days out is at COMMIT however that is read; a SKIP is the open question, so nothing is asked."""
     near = (D, "JHRV,,2027-01-02,2027-01-03,,WATCH", "JHRV,,2026-12-31,2027-01-03,,WATCH")
