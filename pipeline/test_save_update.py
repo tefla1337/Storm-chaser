@@ -229,6 +229,23 @@ def test_a_save_is_kept_and_only_its_own_draft_replaced():
         pass
 
 
+def test_a_save_with_the_same_words_keeps_their_split():
+    """The early check saves again without writing the day-by-day words anew: the boxes stay with the words, though the models moved."""
+    said = "## Overall (2026-12-23)\n%s\n"
+    d = folder(states=STATES, overview=said % "Old words.")
+    logs(d)
+    page = lambda nbm: {"made": "2026-12-23T17:00Z", "runs": {"nbm": {"run": "x"}, "utah": {}}, "sites": {"CABTP": {"mornings": [], "nbm6": {"from": "2026-12-20T12:00Z", "in": nbm}}}}  # noqa: E731
+    git = lambda *a: subprocess.run(["git", "-C", str(d), "-c", "user.name=t", "-c", "user.email=t@t", *a], check=True, capture_output=True)  # noqa: E731
+    split = lambda p: [x["in"] for x in json.loads(p.read_text(encoding="utf-8"))["calls"]["CABTP"][0]["split"]]  # noqa: E731
+    git("init", "-q")
+    one = split(su.save(d, NOW, page([1, 0, 0, 0] * 15)))
+    git("add", "-A")
+    git("commit", "-qm", "x")
+    assert sum(one) == 9 and split(su.save(d, NOW + dt.timedelta(minutes=5), page([0, 0, 1, 0] * 15))) == one
+    (d / "live" / "overview.md").write_text(said % "New words.", encoding="utf-8")
+    assert split(su.save(d, NOW + dt.timedelta(minutes=9), page([0, 0, 1, 0] * 15))) != one
+
+
 def test_the_last_calls_and_what_fell():
     """The Dec 23 brief worked these out by hand from the same reports: Winter Park 9" against 9", Copper 9" against 6"."""
     d = folder()

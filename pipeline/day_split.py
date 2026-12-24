@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """When a storm's snow falls: our storm total shared out over its days and nights, for the boxes under each range bar in the app.
 
-Run by each update after its rows are in live/forecasts.csv and before it writes its words (pipeline/SCAN.md, "Which day it snows"), from the repo root:
-  python3 pipeline/day_split.py          prints the split of every number of ours; write the day-by-day words from it
-save_update.py keeps the same split with the update, and app_data.py shows the kept one, so the boxes and the words stay together until the next update.
+Run by each update once its rows and words are in (pipeline/SCAN.md, Write step 7, item 1), from the repo root:
+  python3 pipeline/day_split.py          prints the split of every number of ours; the day-by-day words are made to agree with it
+save_update.py keeps the split with the update and prints it again, and app_data.py shows the kept one, so the boxes and the words stay together until
+the next update. A save with the overview unchanged (the early check) keeps the split those words were written from.
 
 The total is our call and is never changed here. Only its timing comes from models:
   day    5 am to 5 pm, night  5 pm to 5 am, Mountain standard time: two 6 h steps each, cut where the morning reports end
@@ -93,30 +94,41 @@ def kept(k, site, updates, same=False):
     return None
 
 
-def add(calls, sites, today, now, updates, page=False):
-    """Puts "split" (or None) on every number of ours. page: the app, which shows the newest update's own split; an update makes a new one."""
+def add(calls, sites, today, now, updates, keep=False):
+    """Puts "split" (or None) on every number of ours. keep: the newest update's own split first, while our total stands (the app, and a save with no new words)."""
     for c, v in calls.items():
         for k in v:
             begun = now >= pieces(dt.date.fromisoformat(k["first"]), dt.date.fromisoformat(k["last"]), today)[0][0]
-            k["split"] = (kept(k, c, updates[:1], same=True) if page else None) or fresh(k, sites.get(c) or {}, today) or (kept(k, c, updates) if begun else None)
+            k["split"] = (kept(k, c, updates[:1], same=True) if keep else None) or fresh(k, sites.get(c) or {}, today) or (kept(k, c, updates) if begun else None)
 
 
 def main():
     import app_data as ad
     import save_update as su
     now = dt.datetime.now(UTC)
-    page, root = su.live_page(), su.ROOT
+    root = su.ROOT
+    try:
+        page = su.live_page()
+    except (OSError, ValueError) as e:
+        print(f"The live page can't be read ({type(e).__name__}). No split; write no day-by-day amounts.")
+        return 0
     if now - ad.when(page["made"]) > dt.timedelta(hours=su.PAGE_HOURS):
         print(f"The live page is from {page['made']}: too old. No split; write no day-by-day amounts.")
         return 0
     today = now.astimezone(ad.MT).date()
     calls = ad.our_calls(root, today)[1]
     add(calls, page["sites"], today, now, su.load(root, KEPT))
+    print("\n".join(lines(calls)))
+    return 0
+
+
+def lines(calls):
+    out = []
     for c, v in calls.items():
         for k in v:
             said = ", ".join(f"{x['label']} {x['in']:g}\"" for x in k["split"] if x["in"]) if k["split"] else "no split (the models don't cover it, or have no snow)"
-            print(f"{c} {k['first']} to {k['last']}, {k['ml']:g}\": {said}")
-    return 0
+            out.append(f"{c} {k['first']} to {k['last']}, {k['ml']:g}\": {said}")
+    return out
 
 
 if __name__ == "__main__":

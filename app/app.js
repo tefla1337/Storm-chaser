@@ -1011,6 +1011,8 @@
   /* A round top for a group's scale, so its biggest range nearly fills the line. */
   const topOf = (x) => [4, 6, 8, 10, 12, 16, 20, 24, 30, 36, 48, 60, 80].find((v) => v >= x) || Math.ceil(x / 20) * 20,
     stepOf = (m) => (m <= 6 ? 1 : m <= 12 ? 2 : m <= 24 ? 4 : m <= 36 ? 6 : 12);
+  /* The 12 h "day" of the boxes in clock time: 5 AM to 5 PM, an hour later in summer time. */
+  const dayHours = (d) => [12, 24].map((h) => mt(new Date(Date.parse(`${d}T00:00Z`) + h * 36e5), { hour: "numeric" })).join(" to ");
   /* When our total falls: one box per day and night (whole days for a long or distant storm), darker for more, from day_split.py. all: every number on the page,
      so storms that share days line up under each other. Days dry at every resort are cut from both ends. */
   function whenItFalls(k, all) {
@@ -1022,6 +1024,7 @@
       cols = [...new Map(near.flatMap((y) => y.split).map((x) => [x.at, x.label]))]
         .filter(([at]) => at >= wet[0] && at <= wet.at(-1))
         .sort((p, q) => (p[0] < q[0] ? -1 : 1));
+    if (cols.length > 8 && all.length > 1) return whenItFalls(k, [k]); // too many to read: this storm's own days only
     return `<p class="cap when">When that ${g(k.ml)}" falls</p><div class="boxes" style="--n:${cols.length}">${cols
       .map(([at, label]) => {
         const x = k.split.find((y) => y.at === at);
@@ -1219,7 +1222,7 @@
               return `<h2 class="storm">${esc(k.head)} <small>${esc(k.dates)}${old}</small></h2><div class="rows">${list.map(([x, y]) => row(x, y, max, cards.map(([, z]) => z))).join("")}</div>`;
             })
             .join("") +
-          `<p class="small" style="margin-top:12px">Our forecast, from the brief of ${wd(D.issued)} ${md(D.issued)} unless the heading names an earlier day. Pink line: most likely. Dark bar: likely. Pale bar: possible. Green line: reported so far. Each storm has its own scale. Odds are estimates.${cards.some(([, k]) => k.split) ? " Boxes: our total, split by when NBM and the NWS have it falling. Day is 5 AM to 5 PM." : ""}</p>`
+          `<p class="small" style="margin-top:12px">Our forecast, from the brief of ${wd(D.issued)} ${md(D.issued)} unless the heading names an earlier day. Pink line: most likely. Dark bar: likely. Pale bar: possible. Green line: reported so far. Each storm has its own scale. Odds are estimates.${cards.some(([, k]) => k.split) ? " Boxes: our total, split by when NBM and the NWS have it falling. Day is " + dayHours(cards[0][1].first) + "." : ""}</p>`
         : `<p style="margin-top:18px">The brief has no snow range open for ${esc(R.name)} right now. The models are below.</p>`
     }</section>
   ${shortRange(sites)}

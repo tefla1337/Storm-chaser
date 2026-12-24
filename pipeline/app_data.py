@@ -732,7 +732,7 @@ def build(main, git, now, maps, online=True):
             problems.append({"what": what, "why": str(e)[:200]})
     m, data["runs"] = models(git, runs, now, problems, maps)
     issued, calls, data["timing"] = data.pop("calls")
-    part("split", lambda: day_split.add(calls, m, today, now, su.load(main, day_split.KEPT), page=True), None)      # onto each of our calls: which day it snows
+    part("split", lambda: day_split.add(calls, m, today, now, su.load(main, day_split.KEPT), keep=True), None)      # onto each of our calls: which day it snows
     del data["split"]
     part("updates", lambda: updates(main, now, today, data | {"problems": problems}, calls, m), None)
     nxt = days.next_day(now)

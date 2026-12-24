@@ -56,7 +56,9 @@ def snapshot(main, now, page):
     words, states, _ = ad.words(main, today, b)
     issued, calls, timing = ad.our_calls(main, today)
     fresh = page and now - ad.when(page["made"]) <= dt.timedelta(hours=PAGE_HOURS)
-    day_split.add(calls, page["sites"] if fresh else {}, today, now, load(main, day_split.KEPT))
+    was = load(main, day_split.KEPT)
+    plain = lambda o: {k: v for k, v in o.items() if not k.startswith("ai")}  # noqa: E731
+    day_split.add(calls, page["sites"] if fresh else {}, today, now, was, keep=bool(was) and plain(was[0]["overview"]) == plain(words))
     return {"at": ad.iso(now), "written": ad.written_day(main, today), "overview": words, "brief": {k: b[k] for k in ("day", "issued", "url", "lead", "pmLead", "rows")} | ({} if b["rows"] else {"radar": b["radar"]}), "states": states,
             "issued": issued, "calls": calls, "timing": timing, "decisions": ad.decisions(main, today),
             "models": {c: [{k: m[k] for k in ("d", *MODELS, "one") if m.get(k) is not None} for m in s["mornings"]]
@@ -195,6 +197,7 @@ def main():
     got = json.loads(out.read_text(encoding="utf-8"))
     print(f"{out.relative_to(ROOT).as_posix()}: {len(got['overview'])} parts of the overview, {sum(map(len, got['calls'].values()))} snow numbers, "
           f"{sum(map(len, got['decisions'].values()))} calls, model numbers for {len(got['models'])} resorts. Commit it with the rest.")
+    print("\n".join(day_split.lines(got["calls"])))
 
 
 if __name__ == "__main__":

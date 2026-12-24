@@ -64,9 +64,9 @@ def test_the_page_shows_the_updates_own_split_until_the_next():
     was = {**k(4), "split": ds.fresh(k(4), site("2026-12-25T12:00", [0, 0, 1, 1]), TODAY)}
     new = {"STORM": site("2026-12-25T12:00", [1, 1, 0, 0])}
 
-    def run(ml, now, page):
+    def run(ml, now, keep):
         calls = {"STORM": [k(ml)]}
-        ds.add(calls, new, TODAY, now, [{"calls": {"STORM": [was]}}], page=page)
+        ds.add(calls, new, TODAY, now, [{"calls": {"STORM": [was]}}], keep=keep)
         return [x[1] for x in said(calls["STORM"][0]["split"])]
     assert run(4, NOW, True) == [0, 4], "the page: the kept one"
     assert run(4, NOW, False) == [4, 0], "a new update: the newest models"
