@@ -82,11 +82,12 @@ def test_a_spot_with_no_sensor_is_estimated_from_the_two_beside_it():
 def test_denver_says_what_the_table_says():
     date = dt.date(2026, 12, 22)
 
-    def say(hrrr, nbm, late=(0, 0)):
+    def say(hrrr, nbm, late=(0, 0), gone=()):
         """hrrr, nbm: inches an hour until 9 am; late: the two from noon to 1 pm. Snow shown is NBM's early and HRRR's late."""
         hours = {}
         for h in range(5, 19):
             a, b = (hrrr, nbm) if h < 10 else late if h == 13 else (0, nbm and 0)
+            b = None if h in gone else b
             hours[ad.am.iso(ad.at(date, dt.time(h)))] = {"spots": {"denver": {"snow": a if b is None or h > 9 else b, "hrrr": a, "nbm": b, "lo": None if b is None else min(a, b), "hi": None if b is None else max(a, b)}}}
         return ad.denver(hours, date)["says"]
     assert say(0, 0.05) == "Light snow in Denver 4 am to 9 am, up to 0.2\" in all."
@@ -94,6 +95,8 @@ def test_denver_says_what_the_table_says():
     assert say(0.4, 0) == "Snow possible in Denver 4 am to 9 am, up to 2.0\" in all.", "the model not shown counts too"
     assert say(0, 0, (0, 0.4)) == "Snow possible in Denver noon to 1 pm, up to 0.4\" in all."
     assert say(0.1, 0.2) == "Snow in Denver 4 am to 9 am, 0.5 to 1.0\" in all." and say(0, 0).startswith("No snow forecast in Denver")
+    assert say(0.4, 0, gone=(18,)).startswith("Snow possible in Denver 4 am to 9 am, up to 2.0\" in all. NBM is missing"), "one missing hour doesn't hide the rest"
+    assert say(0.4, None, (0, None)).startswith("Snow in Denver 4 am to 9 am, about 2.0\" in all. NBM is missing")
     assert say(0, None) == "No snow forecast in Denver from 4 am to 6 pm. NBM is missing for some of these hours, so snow is easier to miss."
 
 
@@ -113,7 +116,7 @@ def test_the_words():
     spot = lambda n, road, snow=0.0, up=True: {"name": n, "road": road, "snow": snow, "hi": snow, "falling": ad.falling(snow), "fresh": True, "own": n != "Copper", "estimated": up and n == "Copper"}  # noqa: E731
     say = lambda roads, snow=0.0, up=True: ad.says([spot(n, k, snow, up) for n, k in zip(places, roads)], places, up, False)  # noqa: E731
     assert say(["clear"] * 4) == "Dry road likely. No snow forecast to be falling as you pass. Copper is estimated: no road sensor there."
-    assert "one of the two models" in ad.says([spot("Denver", "clear") | {"hi": 0.4}], places[:1], True, False)
+    assert "one of the two models" in ad.says([spot("Denver", "clear") | {"hi": 0.03}], places[:1], True, False)
     two = ad.says([spot(n, "clear") | {"estimated": True} for n in places[:3]], places[:3], True, False)
     assert two.endswith("Denver, Golden and Georgetown are estimated: no road sensor there.")
     assert say(["clear", "maybe", "snow", "snow"], 0.4) == "Snow on the road likely from Georgetown up. Possible at Golden. Falling hardest at Denver, about 0.4\" an hour. Copper is estimated: no road sensor there."

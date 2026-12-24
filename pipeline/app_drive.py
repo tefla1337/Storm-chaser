@@ -307,7 +307,7 @@ def spread(names, places):
 
 
 def says(spots, places, up, early):
-    """Two or three plain sentences on a trip. Missing hours are said, never read as no snow. early: too long before the drive for a sensor reading to count."""
+    """A few plain sentences on a trip. Missing hours are said, never read as no snow. early: too long before the drive for a sensor reading to count."""
     if any(s["falling"] is None for s in spots):
         return "The forecast for part of this drive could not be read."
     by = {s["name"]: s for s in spots}
@@ -326,7 +326,7 @@ def says(spots, places, up, early):
     if not out:
         out.append("Dry road likely.")
     top = max(spots, key=lambda s: s["snow"])
-    out.append(("Snow possible as you pass: one of the two models has it." if any((s["hi"] or 0) >= SOME for s in spots) else "No snow forecast to be falling as you pass.") if top["falling"] == "none" else f"Light snow falling, most at {top['name']}." if top["falling"] == "light" else
+    out.append(("Snow possible as you pass: one of the two models has it." if any(falling(s["hi"] or 0) != "none" for s in spots) else "No snow forecast to be falling as you pass.") if top["falling"] == "none" else f"Light snow falling, most at {top['name']}." if top["falling"] == "light" else
                f"Falling hardest at {top['name']}, about {top['snow']:.1f}\" an hour.")
     if guessed := [s["name"] for s in spots if s["estimated"] and s["road"] != "unknown"]:
         out.append(f"{' and '.join([', '.join(guessed[:-1])] * (len(guessed) > 1) + guessed[-1:])} {'are' if len(guessed) > 1 else 'is'} estimated: no road sensor there.")
@@ -350,7 +350,7 @@ def denver(hours, day):
     """Is it snowing down to Denver? "stretches": the hours when either model has snow, 4 am to 6 pm, the drive up (to 9 am) apart from the rest, as [from, to] on the 24-hour clock."""
     got = [(t, hours.get(am.iso(at(day, dt.time(t))))) for t in range(FIRST, LAST + 1)]
     if any(x is None for _, x in got):
-        return {"stretches": None, "inches": None, "says": "The forecast for Denver could not be read in full."}
+        return {"stretches": None, "lo": None, "hi": None, "inches": None, "says": "The forecast for Denver could not be read in full."}
     x, runs = {t: y["spots"]["denver"] for t, y in got}, []
     words = {t: word(y) or ("None" if falling(y["snow"]) == "none" else "Snow" if y["snow"] >= SOME else "Light") for t, y in x.items()}       # the table's; without NBM, HRRR's
     for t, w in words.items():
@@ -362,7 +362,7 @@ def denver(hours, day):
     name = lambda h: "noon" if h == 12 else f"{h % 12} {'am' if h < 12 else 'pm'}"  # noqa: E731
     kind = lambda a, b: next(say for w, say in (("Snow", "snow"), ("Maybe", "snow possible"), ("Light", "light snow")) if w in [words[t] for t in range(a + 1, b + 1)])  # noqa: E731
     both = all(y["nbm"] is not None for y in x.values())
-    lo, hi = (f([round(sum(y[m] for y in x.values()), 1) for m in (("hrrr", "nbm") if both else ("snow",))]) for f in (min, max))
+    lo, hi = (f([round(sum(y["hrrr"] if y[m] is None else y[m] for y in x.values()), 1) for m in ("hrrr", "nbm")]) for f in (min, max))
     parts = [f"{kind(a, b)}{' in Denver' * (not i)} {name(a)} to {name(b)}" for i, (a, b) in enumerate(runs)]
     text = ", ".join(parts + ["a trace" if hi < 0.1 else f"about {hi:.1f}\" in all" if lo == hi else f"{lo:.1f} to {hi:.1f}\" in all" if lo else f"up to {hi:.1f}\" in all"]) + "." if runs else "No snow forecast in Denver from 4 am to 6 pm."
     return {"stretches": runs, "lo": lo if both else None, "hi": hi if both else None, "inches": round(sum(y["snow"] for y in x.values()), 1),
