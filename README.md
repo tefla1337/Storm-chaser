@@ -9,7 +9,9 @@ mountain. It never touches GO / WATCH / SKIP and is not for the backcountry.
   `highlands`, `altabird:Alta`, `altabird:Snowbird`, `jackson`.
 - **Small version for another page:** `maps/?m=copper&embed=1&hour=8` shows only the headline, the plan and Play, opens at that
   clock hour, and loads the 3D map only when "Show it on the mountain" is tapped (`&map=1` opens it at once). It keeps no settings. In a frame on this
-  site it also posts `{maps: {m, title, plan, care, wind, height}}` to the page around it, so that page can print the words itself. `make/em2.js` tests it.
+  site it also posts `{maps: {m, ok, date, title, plan, care, forecast, wind, warn, height}}` to the page around it, so that page can print the words itself. Print `warn`
+  and `care` with the plan, always; `ok` is false, and the plan empty, when there is no fresh forecast (unless `&day=` picks one by hand). Hours 16 to 23 mean the
+  evening before. `make/em2.js` and `em3.js` test it.
 - **Moving wind:** `<mountain>-flow.png` from `make/flow.py`; rules, station checks and what failed in `make/RULE-9.md`. The lines are a sketch and no plan uses
   them. `make/solver/` holds the slower WindNinja runs that did worse and are not used.
 - **Finished drawing:** the map canvas gets `data-drawn="<key>"` (without the part after the colon).
