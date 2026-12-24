@@ -264,6 +264,10 @@ def test_three_way_left_its_line():
     one(want, (F, "17:24", "10:12"), files=PM, pm=True)                                 # the morning's, at 5:15 pm
     one(want, (F, "17:24", "15:59"), files=PM, pm=True)
     assert run(PM, (F, "17:24", "16:00"), pm=True) == []
+    none = (F, "logged 0 rows.", f"{bc.tw.NO_DATA}, the season archive could not be fetched.")
+    one("BY HAND: three_way.py ran, but no run data was read, the season", none)        # it ran and read nothing: never a pass
+    one("BY HAND: three_way.py ran, but no run data was read, the season", none, files=PM, pm=True)
+    one(want, none, (F, "28 10:12", "27 10:12"))
     assert run(PM, (F, "17:24", "10:12"), pm=True, now=mt("2026-12-28", "21:10")) == []  # started after 9 pm: it runs without --write
     assert run({**FILES, B: BRIEF + UPDATE}, (F, "10:12", "17:24")) == []               # the evening's took the morning's place
     keep, bc.THREE_FROM = bc.THREE_FROM, "2026-12-29"
@@ -382,13 +386,29 @@ def test_road_line_is_the_regions_own():
     assert asked((B, "Tier 2: GO (low).**", "Tier 2: GO (low).** Road check at this evening's look.")) == []
     # not clear whose, or roads in passing: for a person, never a MISS
     hand = "BY HAND: GO in Jackson: no road line that is clearly its own"
-    for maybe in ("Roads (CDOT, 10:20 am): open.", "Tonight's roads look bad.", "Teton Pass: open, read 10:20 am."):
+    for maybe in ("Roads (CDOT, 10:20 am): open.", "Tonight's roads look bad.", "The roads look bad\ntonight: snow until 9."):
         out = asked((B, jh, maybe + "\n"))
         assert len(out) == 1 and hand in out[0], (maybe, out)
     out = asked((B, "A front.", "A front.\n\nRoads: open at 10:20 am."))
     assert len(out) == 1 and hand in out[0], out
     # the brief's own heading over an avalanche line is not a road line
     assert asked((B, jh, "**Avalanche and roads:**\n" + avy)) == [miss("Jackson")]
+    # a forecast or a lift line with a road's place in it is no road line: MISS, as before there was a check per region. From "NBM" on, after lines in the Dec 13-20 briefs
+    one_go = [(D, "WATCH,low", "WATCH,low")]
+    for x in ("Berthoud: gusts 60 mph, upper chairs likely closed early Tue.", "Snow reaches Vail Pass Monday night; lifts open at 9.", "Teton Pass: open, read 10:20 am.",
+              "NBM has 55–58 mph gusts at Berthoud and the Eisenhower Tunnel.",
+              "NWS Boulder flags strong frontogenesis and a low chance of squalls on I-70. The bowls open late.",
+              "**The Utah ensemble barely moved (00z):** Berthoud ~9\" (10 / 8), Eisenhower ~7.5\", Vail Pass ~6\" (both). Alta is 81% open."):
+        assert asked((B, co, f"- {x}\n"), only=one_go) == [miss("Colorado")], x
+        assert asked((B, co, f"- {x}\n")) == [miss("Colorado"), miss("Jackson")], x
+        one(miss("Colorado"), (B, "  - Roads (CDOT, 5:20 pm): open, snow-packed.\n", f"  - {x}\n"), files=PM, pm=True)
+    # and the evening's real one (Dec 21) is
+    real = "  - **Roads (Tier 3, the evening before): route status unavailable.** The CDOT page could not be read from this run, so check COtrip before you leave.\n"
+    assert run(PM, (B, "  - Roads (CDOT, 5:20 pm): open, snow-packed.\n", real), pm=True) == []
+    # Cottonwood Pass is Colorado's; the canyons are Utah's
+    whose = lambda x: bc.Check.road_lines(None, x, False)[0]  # noqa: E731
+    assert whose("## Colorado\nRoads (CDOT): I-70 open; Cottonwood Pass closed.") == {"Colorado"}
+    assert whose("Roads: Big Cottonwood closed.") == whose("Roads: Little Cottonwood Canyon open.") == {"Utah"}
     # one GO: a line that names nobody is that one's, another state's is not
     only = [(D, "WATCH,low", "WATCH,low")]
     assert asked((B, co, ""), (B, "A front.", "A front.\n\nRoads: open at 10:20 am."), only=only) == []

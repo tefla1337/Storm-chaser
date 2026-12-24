@@ -31,7 +31,8 @@ the nbm-alone row is logged by itself, so the storm stays whole and the gap is c
 Refused with --now, and for a morning that is the day it runs (after midnight that report's rows are the evening's).
 
 THE LINE (--write). One comment line above the log's column names, RAN, says when this last ran and what it did, on a quiet day and when the
-archive could not be read too. A rerun replaces it, so there is never a second. brief_check.py looks for this update's.
+archive could not be read too. A rerun replaces it, so there is never a second. brief_check.py looks for this update's, and asks for a look when
+it starts with NO_DATA: the archive could not be fetched, or it holds no member at any site for the next report. That is not a quiet day.
 """
 import argparse
 import csv
@@ -53,6 +54,7 @@ ROOT = HERE.parent
 SITES = sf.START_SITES
 AVERAGE, ALONE = sf.START_SOURCES
 RAN = "# three_way.py --write last ran "
+NO_DATA = "no run data was read"
 MEMBERS = {"N": "NBM", "H": "HRRR", "U": "Utah chart"}
 
 
@@ -152,9 +154,9 @@ def leave_line(log, now, what):
 
 
 def last_ran(log):
-    """When THE LINE says this last ran (MT), or None."""
-    m = re.search(rf"(?m)^{re.escape(RAN)}(\d{{4}}-\d\d-\d\d \d\d:\d\d) MT: ", log.read_text(encoding="utf-8"))
-    return dt.datetime.strptime(m[1], "%Y-%m-%d %H:%M").replace(tzinfo=sf.MT) if m else None
+    """(when THE LINE says this last ran (MT) or None, what it says it did)"""
+    m = re.search(rf"(?m)^{re.escape(RAN)}(\d{{4}}-\d\d-\d\d \d\d:\d\d) MT: (.*)", log.read_text(encoding="utf-8"))
+    return (dt.datetime.strptime(m[1], "%Y-%m-%d %H:%M").replace(tzinfo=sf.MT), m[2]) if m else (None, "")
 
 
 def fetch(days, into):
@@ -188,7 +190,7 @@ def main(argv=None, now=None, log=ROOT / "live" / "forecasts.csv"):
             except ValueError as e:
                 print(f"NO AVERAGE: {e}. Start every resort from NBM (`latest/nbm.md`) and name it in Data gaps.")
                 if a.write:
-                    leave_line(log, now, "no average, the season archive could not be read.")
+                    leave_line(log, now, f"{NO_DATA}, the season archive could not be fetched.")
                 return 1
         xs = build(ROOT, a.runs or pathlib.Path(tmp) / "runs", now)
     print(page(xs, now, bool(a.now)))
@@ -199,6 +201,8 @@ def main(argv=None, now=None, log=ROOT / "live" / "forecasts.csv"):
             csv.writer(f, lineterminator="\n").writerows([r.get(k, "") for k in head] for r in new)
         did = f"logged {len(new)} rows: " + (", ".join(f"{r['site']} {r['source']} {r['snow_ml']}" for r in new) or
                                              f"no resort has {sf.START_IN:g}\"+ in a model, or this run is logged already") + "."
+        if all(v is None for x in xs for v in x["got"].values()):
+            did = f"{NO_DATA}, the archive holds none for the next report at any resort."
         leave_line(log, now, did)
         print(did[0].upper() + did[1:])
     return 0

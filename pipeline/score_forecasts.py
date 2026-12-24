@@ -203,7 +203,9 @@ likely off the NBM's land closer to the report? Snow only.
       so lead 1), with an average standing. Methods compare by the number after the m (m9 is before m12); a blank or malformed label is before it.
     - The average standing: from the last three_way.py run logged above our row in the file, for the same issue day, site and morning. File order,
       since a run is logged before the rows that start from it: a 5:15 pm average can't be the start of a 10 am row. No run above it, or that run
-      had no average: none stands. A page with nothing at 3"+ logs none, so this also holds rows that did start from an average nobody can now read.
+      logged NBM alone: none stands. A page with nothing at 3"+ logs none, so this also holds rows that did start from an average nobody can now read.
+      Known limit: a 5:15 pm run that logs no row (archive not read, or after 9 pm) leaves the morning's average standing for a row of ours first
+      logged that evening. The log can't tell it from an evening whose newest model run was already logged, when the morning's average is still right.
     - Left it: Moved's own two-part test with the average in the NBM's place. Then the row is counted against the NBM like any other, moved or stayed.
     - Never left it: in no line of the table, neither moved nor stayed, and never graded here ("Three-model start" grades the average). Counted under
       the table, with how many of them were far enough from the NBM to have counted as moved.

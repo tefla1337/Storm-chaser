@@ -63,11 +63,11 @@ PLAIN = re.compile(r"(?:Mon|Tues?|Wed(?:nes)?|Thu(?:rs)?|Fri|Sat(?:ur)?|Sun)(?:d
                    r"The|It|About|Most|MT|Hole|Springs")
 CENTER = {"Colorado": "CAIC|Colorado Avalanche", "Utah": "UAC|Utah Avalanche", "Jackson": "Bridger-Teton|BTAC"}
 CENTERS = re.compile("|".join(CENTER.values()))
-# The road-line check: what makes a line one, whose roads it names (I-80 is Utah's and Wyoming's, so nobody's), and a road said to be open or not without the word
+# The road-line check: what makes a line one, and whose roads it names (I-80 is Utah's and Wyoming's, so nobody's). A place alone never makes a road line:
+# forecasts name Berthoud and Vail Pass, and lifts are open or closed too
 ROAD = re.compile(r"\broad (?:check|status)|\broute status|\broads?\b[^:.\n]{0,40}:|CDOT|COtrip|UDOT|WYDOT|wyoroad", re.I)
 ROUTES = {"Colorado": r"CDOT|COtrip|\b(?:I[- ]?70|US[- ]?(?:40|6|285)|CO[- ]?9|Berthoud|Loveland Pass|Vail Pass|Rabbit Ears|Glenwood Canyon|Eisenhower)\b",
-          "Utah": r"UDOT|\bSR[- ]?210\b|Cottonwood|Parleys", "Jackson": r"WYDOT|wyoroad|\bTeton Pass\b|\bWY[- ]?22\b|Hoback|Togwotee"}
-ROAD_STATE = re.compile(r"\b(?:open|clos(?:ed|ure)|traction|chains?|snow-packed|icy|unavailable)\b", re.I)
+          "Utah": r"UDOT|\bSR[- ]?210\b|Cottonwood(?! Pass)|Parleys", "Jackson": r"WYDOT|wyoroad|\bTeton Pass\b|\bWY[- ]?22\b|Hoback|Togwotee"}
 # The Colorado lines check: a date in front of the resort; words and places that make a clause one about snow already on the ground
 LEAD_DATE = re.compile(r"^(?:(?:(?:Mon|Tues?|Wed(?:nes)?|Thu(?:rs)?|Fri|Sat(?:ur)?|Sun)(?:day)?\b|\d+/\d+\b|(?:" + "|".join(MONTHS) + r")[a-z]*\.? \d+\b)[\s,:+–—()|-]*)+")
 FELL = re.compile(r"\b(?:reported|fell|fallen|got|picked up|measured|came in|since (?:the )?(?:lifts )?clos)|\"\s+(?:this morning|so far|already)\b", re.I)
@@ -421,7 +421,13 @@ class Check:
 
     def three_way(self):
         """Both updates run three_way.py --write every day (SCAN.md, "Tomorrow morning's start"); its line is there on a quiet day too."""
-        if self.day >= THREE_FROM and self.this_update(tw.last_ran(self.main / "live" / "forecasts.csv")) is False:
+        if self.day < THREE_FROM:
+            return
+        made, did = tw.last_ran(self.main / "live" / "forecasts.csv")
+        ours = self.this_update(made)
+        if ours and did.startswith(tw.NO_DATA):     # by hand, not a MISS: the step was run, and a rerun can't mend an archive that is down
+            self.hand(f"three_way.py ran, but {did.rstrip('.')}: run it again; if it still reads none, start from NBM and name it in Data gaps")
+        if ours is False:
             self.miss("live/forecasts.csv has no line from three_way.py for this update: run python3 pipeline/three_way.py --write, and start tomorrow's number from its page")
 
     def owed(self):
@@ -516,7 +522,7 @@ class Check:
         """(regions with a road line of their own, regions that may have one). A line's home is the state section it sits in, else the region its top
         bullet opens with. It is for its home and for the roads and agencies it names; with no one home, for the places its sentence names too. Only
         maybe: its home when it names just another region's roads, a place named later in it, and any region when it names nobody (alone: there is one
-        GO, so it is that one's). Roads mentioned some other way are maybe too."""
+        GO, so it is that one's). The word "road" in passing is maybe too; a line with neither that nor an agency is no road line."""
         named = lambda x: set(regions_in(x)) | ({"Jackson"} if re.search(r"\bWyoming\b", x) else set())  # noqa: E731
         bullet, road = re.compile(r"\s*[-*+] "), re.compile(r"\broads?\b", re.I)
         lines, home, sure, maybe = text.split("\n") + [""], set(), set(), set()
@@ -540,10 +546,11 @@ class Check:
                     break
                 own += [y] if len(own) == len(whole) and not bullet.match(y) else []
                 whole.append(y)
+            hit = any(map(ROAD.search, own))                                             # line by line: joined, a later colon would make "roads" one
             own, whole = " ".join(own), " ".join(whole)
-            routes, hit = {r for r in REGIONS if re.search(ROUTES[r], whole, re.I)}, ROAD.search(own)
-            if not (hit or road.search(own) or routes and ROAD_STATE.search(whole)):
+            if not (hit or road.search(own)):
                 continue
+            routes = {r for r in REGIONS if re.search(ROUTES[r], whole, re.I)}
             sentence = next((y for y in re.split(r"(?<=[.!?])\s+", own) if ROAD.search(y)), "")
             mine = routes | (set(regions_in(sentence)) if len(home) != 1 else home if not routes else set())
             might = mine | home | named(whole) or set(REGIONS)

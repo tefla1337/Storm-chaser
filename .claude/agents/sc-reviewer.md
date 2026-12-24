@@ -1,6 +1,6 @@
 ---
 name: sc-reviewer
-description: Blind independent reviewer for a storm-chaser pull request whose author was an Opus agent (pipeline/REVIEW.md, Mode C). Reproduces key numbers with its own code and posts one review comment. Changes nothing. On Sonnet until Fable is back (Aybars, Dec 24 2026).
+description: Blind independent reviewer for a storm-chaser pull request whose author was an Opus agent (pipeline/REVIEW.md, Mode C). Reproduces key numbers with its own code and posts one review comment. Changes nothing. On Sonnet until Fable is back (Aybars, Dec 22 2026).
 model: sonnet
 isolation: worktree
 disallowedTools: Agent

@@ -137,9 +137,9 @@ with tempfile.TemporaryDirectory() as tmp:
           "--write appends to the log once")
     check(pf.forecasts(t) == [], "the pre-push check takes the rows")
     ran = lambda: [x for x in log.read_text().splitlines() if x.startswith(tw.RAN)]  # noqa: E731
-    check(ran() == [tw.RAN + '2027-01-11 17:30 MT: logged 0 rows: no resort has 3"+ in a model, or this run is logged already.'] and tw.last_ran(log) == EVE,
+    check(ran() == [tw.RAN + '2027-01-11 17:30 MT: logged 0 rows: no resort has 3"+ in a model, or this run is logged already.'] and tw.last_ran(log)[0] == EVE,
           "two runs leave one line that says it ran, the newest")
-    check(log.read_text().splitlines()[2] == head and tw.last_ran(HERE / "fixtures/day/live/forecasts.csv") is None, "it stands right above the column names")
+    check(log.read_text().splitlines()[2] == head and tw.last_ran(HERE / "fixtures/day/live/forecasts.csv") == (None, ""), "it stands right above the column names")
     quiet = b"# c\n" + head.encode() + b"\n2027-01-10,CLN,x\r\n"                  # the real log has rows ending both ways
     log.write_bytes(quiet)
     archive(t / "dry", {("2027011112", "CO070"): {"N": 0.0, "H": 0.0, "U": 0.0}})
@@ -149,11 +149,19 @@ with tempfile.TemporaryDirectory() as tmp:
         tw.main(["--runs", str(t / "dry"), "--write"], now=NOON, log=log)
         check(len(ran()) == 1 and "10:20 MT: logged 0 rows" in ran()[0], "a quiet day leaves the line")
         check(b"".join(x for x in log.read_bytes().splitlines(keepends=True) if not x.startswith(tw.RAN.encode())) == quiet, "and no other byte of the log changes")
+        (t / "empty").mkdir()
+        archive(t / "old", {("2027010912", "CO070"): ALL})                        # a clone whose newest day file is days old
+        for bare in ("empty", "nowhere", "old"):
+            tw.main(["--runs", str(t / bare), "--write"], now=EVE, log=log)
+            check(tw.last_ran(log)[1].startswith(tw.NO_DATA) and '3"+' not in ran()[0], f"runs folder {bare}: the line says no run data was read, not a quiet day")
+        archive(t / "nbm", {("2027011112", "CO070"): {"N": 0.0}})
+        tw.main(["--runs", str(t / "nbm"), "--write"], now=EVE, log=log)
+        check("logged 0 rows" in ran()[0], "one member read at one resort is run data")
         real_fetch = tw.fetch
         tw.fetch = lambda *a: (_ for _ in ()).throw(ValueError("secret url"))
         code = tw.main(["--write"], now=EVE, log=log)
         tw.fetch = real_fetch
-    check(code == 1 and len(ran()) == 1 and "17:30 MT: no average, the season archive could not be read." in ran()[0], "an archive it can't reach leaves the line too, saying so")
+    check(code == 1 and len(ran()) == 1 and "17:30 MT: no run data was read, the season archive could not be fetched." in ran()[0], "an archive it can't reach leaves the line too, saying so")
 r = subprocess.run([sys.executable, str(HERE / "three_way.py"), "--now", "2027-01-12T00:15Z", "--write"], capture_output=True, text=True)
 check(r.returncode != 0 and "only logged live" in r.stderr, "--write is refused with --now")
 
