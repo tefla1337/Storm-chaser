@@ -190,7 +190,7 @@ Through the January 3, 2027 review. Skip dry periods, dates ruled out and sites 
 #### Weighing it
 (`model-trust.md`, "Inside 60 hours".) Timing and amount are separate:
 - *Timing* (arrival, peak hours, end, snow-level drop, wind at peak rates): RRFS and HRRR carry substantial weight. If timing moves snow from after opening to before it (or the reverse), change the ski window even when the storm total stays put.
-- *Amounts*: move the most likely value, or widen the range, only when the comparison uses the same quantity (water vs water, snow vs snow), a comparable elevation (the plot header has the grid point's; it can sit hundreds of feet off the site) and the same valid hours. Write down the physical reason and what else supports it (HRRR water for the same hours, the Utah ensemble's upper members, NWS, an expert). An outlying RRFS mean alone means a closer look, not a change. **Tomorrow's report** at the five resorts of [Tomorrow morning's start](#tomorrow-mornings-start): RRFS and HRRR are already in the average, so neither moves it again.
+- *Amounts*: move the most likely value, or widen the range, only when the comparison uses the same quantity (water vs water, snow vs snow), a comparable elevation (the plot header has the grid point's; it can sit hundreds of feet off the site) and the same valid hours. Write down the physical reason and what else supports it (HRRR water for the same hours, the Utah ensemble's upper members, NWS, an expert). An outlying RRFS mean alone means a closer look, not a change. **Tomorrow's report** at the five resorts of [Tomorrow morning's start](#tomorrow-mornings-start): the runs on the page are already in the average and don't move it again; a newer NBM or HRRR run that changes the storm may (the card).
 - *Stale anchor*: Utah Snow Ensemble stale or missing: the freshest guidance sets the range, confidence a notch lower; say which stood in.
 
 #### After reading
@@ -229,7 +229,7 @@ Follow `playbook/method.md`: big picture, phases, which tools to trust, a range 
 **Both updates, every day, after the branches have built:** `python3 pipeline/three_way.py --write`. It prints one page and logs its own rows; never type them. Card: "Tomorrow morning's number" (`playbook/model-trust.md`).
 - **Alta, Jackson, Steamboat, A-Basin and Copper, the next morning's report only:** the most likely starts from the page's **Start from** column, in a `system-day` or one-morning row, as that morning's share of a longer total, and in a row that is [owed](#owed-a-number). Move off it only for a reason the card allows, named in Why; the range is judged as before.
 - "NO AVERAGE": start that resort from the NBM number shown and name it in Data gaps. Never average two models by hand, and never mix runs.
-- At 5:15 pm start from the new page, not the 10 am one: it may use a newer run.
+- At 5:15 pm start from the new page, not the 10 am one: it may use a newer run. A 5:15 pm update started after 9 pm runs it without `--write`, so it logs no late rows.
 - Every other resort and every later morning: as before. The early check gives no snow number and doesn't run this.
 
 ### NWS totals
