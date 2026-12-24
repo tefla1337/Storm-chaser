@@ -49,11 +49,21 @@ def test_each_list_is_read():
     assert ar.aspen(json.dumps(aspen)) == [("Naked Lady", True, True)]
 
 
-def test_a_word_the_lists_never_used_is_refused():
-    for list_ in (jackson(("Sundance", "Open", "")), jackson(("Sundance", "OPEN", "Combed")), jackson(("Sundance", "OPEN", "")).replace("openingStatus", "status"),
+def test_a_word_the_lists_never_used_is_refused_on_many_runs():
+    six = [f"Run {i}" for i in range(6)]
+    for list_ in (jackson(("Sundance", "OPEN", ""), others="Shut"), jackson(("Sundance", "OPEN", ""), *((n, "Open", "") for n in six)), jackson(("Sundance", "OPEN", ""), *((n, "OPEN", "Combed") for n in six)), jackson(("Sundance", "OPEN", "")).replace("openingStatus", "status"),
                   jackson(("Sundance", "OPEN", "")).replace("groomingStatus", "grooming")):
         d = site("Sundance")
         assert ar.main(d, MORNING, lambda k: list_) == 1 and load(d, "maps/status.json")["jackson"]["d"] == "2026-12-01" and not (d / "data" / "groomed.json").exists()
+
+
+def test_a_word_the_lists_never_used_on_a_few_runs_leaves_only_those_out():
+    five = [(f"Run {i}", "Maybe", "") for i in range(4)] + [("Rendezvous", "OPEN", "Combed")]
+    d = site("Sundance", "Run 0", "Gros Ventre")
+    assert ar.main(d, MORNING, lambda k: jackson(("Sundance", "OPEN", "Groomed AM"), ("Gros Ventre", "CLOSED", ""), *five)) == 0
+    assert load(d, "maps/status.json")["jackson"] == {"d": "2026-12-23", "r": {"Sundance": "g", "Gros Ventre": "c"}}
+    # Copper, Dec 24 2026: expected to open is not open yet
+    assert ar.powdr(json.dumps([{"name": "Far East", "type": "alpine_trail", "status": "expected", "groom_status": "not_groomed"}])) == [("Far East", False, False)]
 
 
 def test_text_where_aspen_sends_a_flag_is_refused():
