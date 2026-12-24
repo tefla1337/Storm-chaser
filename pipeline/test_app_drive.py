@@ -57,6 +57,18 @@ def test_the_road():
     assert ad.road(None, None, None, now, False) == "unknown", "a missing forecast is never a clear road"
 
 
+def test_the_way_home_goes_by_the_forecast():
+    now = NOW + 4 * H
+    assert ad.road(x(), sensor("Ice", -3), None, now, False) == "maybe" and ad.road(x(0.3), sensor("Dry", -3), None, now, False) == "snow"
+
+
+def test_road_spots_never_share_a_grid_cell_with_a_summit():
+    """app_light remembers cells by point name, and both read the same grid in one build."""
+    import app_maps
+    import app_wind
+    assert not set(ad.POINTS) & (set(app_wind.POINTS) | set(app_maps.SITES))
+
+
 def test_a_spot_with_no_sensor_of_its_own_is_never_called_clear_early():
     now = NOW + 2 * H
     assert ad.road(x(), None, None, now, True) == ad.road(x(), sensor("Dry"), "Herman Gulch", now, True) == "unknown"
@@ -79,16 +91,17 @@ def test_the_pavement_table():
 
 def test_the_words():
     places = ["Denver", "Golden", "Georgetown", "Copper"]
-    spot = lambda n, road, snow=0.0: {"name": n, "road": road, "snow": snow, "falling": ad.falling(snow), "fresh": True}  # noqa: E731
-    say = lambda roads, snow=0.0, up=True: ad.says([spot(n, k, snow) for n, k in zip(places, roads)], places, up)  # noqa: E731
+    spot = lambda n, road, snow=0.0: {"name": n, "road": road, "snow": snow, "falling": ad.falling(snow), "fresh": True, "own": n != "Copper"}  # noqa: E731
+    say = lambda roads, snow=0.0, up=True: ad.says([spot(n, k, snow) for n, k in zip(places, roads)], places, up, False)  # noqa: E731
     assert say(["clear"] * 4) == "No snow on the road expected. No snow forecast to be falling as you pass."
     assert say(["clear", "maybe", "snow", "snow"], 0.4) == "Snow on the road likely from Georgetown up. Maybe slick at Golden. Falling hardest at Denver, about 0.4\" an hour."
     assert say(["snow"] * 4, up=False).startswith("Snow on the road possible all the way from Denver.")
     assert say(["snow", "maybe", "snow", "clear"]).startswith("Snow on the road likely in places from Denver to Georgetown. No snow")
     assert say(["clear", "clear", "clear", "unknown"]).startswith("Not known at Copper: no road sensor there.")
+    assert "Not known at Golden: no recent reading" in say(["clear", "unknown", "clear", "clear"])
     late = [spot(n, "unknown") | {"fresh": False} for n in places]
-    assert ad.says(late, places, True).startswith("Too early for the pavement sensors")
-    assert "could not be read" in ad.says([spot("Denver", "clear"), spot("Golden", "unknown") | {"falling": None}], places, True)
+    assert ad.says(late, places, True, True).startswith("Too early for the pavement sensors") and ad.says(late, places, True, False).startswith("The pavement sensors could not")
+    assert "could not be read" in ad.says([spot("Denver", "clear"), spot("Golden", "unknown") | {"falling": None}], places, True, False)
 
 
 def test_a_whole_morning():
@@ -136,7 +149,8 @@ def test_failures_are_said():
         with noaa(up=lambda m, r: m == "HRRR" and r <= NOW - 1.5 * H):
             d = ad.drive(out, NOW, broken)
         assert [p.split(":")[0] for p in d["problems"]] == ["NBM not read", "pavement sensors not read"] and d["hours"]["2026-12-22T13:00Z"]["snowFrom"] == "HRRR"
-        assert d["spots"]["denver"]["now"] is None
+        assert d["spots"]["denver"]["now"] is None and d["sure"]["up"].startswith("Less sure than usual, without NBM's snow and a fresh reading")
+        assert "could not be read" in d["trips"]["CO070"]["up"]["says"]
         with noaa(up=lambda m, r: False):                    # tomorrow, NOAA down: yesterday's drive must not stay up
             try:
                 ad.drive(out, NOW + 24 * H, lambda now: rows("Dry"))

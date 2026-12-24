@@ -17,17 +17,17 @@ MEASURED  Colorado DOT's own pavement sensors, through Iowa State's public archi
           Closures, chain law and traffic are not here: COtrip has them, and reading it needs a key we don't have.
 
 WHAT THE ROAD IS LIKE when you pass ("road")
-  snow     SNOWY inches or more forecast in the three hours up to then, at COLD F or colder; or, within CARRY hours of its reading, the sensor says Snow, Ice or Frost
-  maybe    a little snow (SOME inches in three hours, or any falling in freezing air), or a sensor that said Snow, Ice or Frost longer ago than CARRY hours, or damp and freezing within them
+  snow     SNOWY inches or more forecast in the three hours up to then, at COLD F or colder; or, on the way up only, the sensor said Snow, Ice or Frost within CARRY hours
+  maybe    a little snow (SOME inches in three hours, or any falling in freezing air), or a sensor that said Snow, Ice or Frost longer ago (on the way home, at all), or going up damp and freezing
   unknown  the early drive, no snow forecast, and no fresh sensor at the spot itself. The forecasts alone miss most snowy roads before 8 am: the snow is already down
   clear    none of these. It means wet or dry, never "good"
-HOW IT DID  research/drive_check.py, against Snow, Ice or Frost on the pavement at 12 sensors, from the 2 am runs. The numbers and the choices (NBM or the sensor on the
-way up, HRRR alone on the way home) came from Dec 8 to 23 2026 and were then tested on Nov 10 to Dec 7. There, going up (5 to 8 am) it was right 92% of the
-time and caught 84% of the snowy hours, and 3 in 10 of the hours it called snowy were not; NBM alone caught 43%, HRRR alone 27%. Going home (noon to 3 pm) it was right 97%
-and caught 80%, but about half of the hours it called snowy were not: plows and sun. So the words say "likely" for the way up and "possible" for the way home.
+HOW IT DID  research/drive_check.py, against Snow, Ice or Frost on the pavement at 11 sensors, from the 2 am runs. The numbers and the choices (NBM or the sensor on the
+way up, HRRR alone on the way home) came from Dec 8 to 23 2026 and were then tested on Nov 10 to Dec 7, 11 of those 28 days with a snowy road. Going up (5 to 8 am) it
+caught 87% of the snowy hours, and 1 in 4 of the hours it called snowy were not; NBM alone caught 47%, HRRR alone 30%. Going home (noon to 3 pm) it caught 88%, but
+nearly half of the hours it called snowy were not: plows and sun. So the words say "likely" for the way up and "possible" for the way home.
 Untested: Berthoud Pass, Loveland Pass and every other spot without its own sensor, "maybe", and a drive read the evening before.
-"falling" is the snow in the hour: none under 0.02", light, steady from 0.3", heavy from 1". Light snow in Denver can be missed: on the way up NBM caught 21 of 24
-snowy airport hours in the first four weeks and 6 of 16 in the last two. So "none forecast" is not "none".
+"falling" is the snow in the hour: none under 0.02", light, steady from 0.3", heavy from 1". Light snow in Denver can be missed: on the way up NBM caught 16 of 18
+snowy airport hours in the first four weeks and 6 of 13 in the last two. So "none forecast" is not "none".
 TIMES are dry-road estimates from Denver, by the mile posts; in snow every one is later. Leaving at 5:15 is SCAN-EARLY.md's; heading home at noon is the weekday habit.
 """
 import argparse
@@ -51,7 +51,8 @@ MT, UTC, H = al.MT, dt.timezone.utc, dt.timedelta(hours=1)
 FIRST, SWITCH, LAST = 6, 9, 18      # the hours ending 6 am to 6 pm; NBM's snow through the one ending 9 am
 SNOWY, SOME, COLD, CARRY, MAX_AGE = 0.3, 0.1, 33, 5, 3
 WAIT = 1.5
-SURE = {"up": "Tested on 28 mornings: caught 84% of snowy roads; 3 in 10 it called snowy were not.", "home": "Tested on 28 days: caught 80% of snowy roads; about half it called snowy were not."}
+SURE = {"up": "Tested on 28 mornings, 11 with a snowy road: caught 87% of the snowy hours; 1 in 4 it called snowy were not.",
+        "home": "Tested on 28 days, 11 with a snowy road: caught 88% of the snowy hours; nearly half it called snowy were not."}
 UP, HOME = dt.time(5, 15), dt.time(12)
 SLICK, DAMP = ("Snow", "Ice", "Frost"), ("Wet", "Moist")
 # name, road, where, height in feet, the pavement sensor, and where that is when it is not at the spot itself
@@ -62,7 +63,7 @@ SPOTS = {
     "empire": ("the Empire turnoff", "I-70", 39.7571, -105.6571, 8280, "CO191", None),
     "georgetown": ("Georgetown", "I-70", 39.7040, -105.7041, 8780, "CO164", None),
     "herman": ("Herman Gulch", "I-70", 39.7018, -105.8615, 10400, "CO124", None),
-    "tunnel": ("the Eisenhower Tunnel", "I-70", 39.6741, -105.9659, 10590, "CO157", None),
+    "tunnel": ("the climb west of the tunnel", "I-70", 39.6741, -105.9659, 10590, "CO157", None),
     "silverthorne": ("Silverthorne", "I-70", 39.6245, -106.0559, 9020, "CO069", None),
     "frisco": ("Frisco", "I-70", 39.5632, -106.1296, 9280, "CO155", None),
     "copper": ("Copper", "I-70", 39.5150, -106.1455, 9680, "CO154", None),
@@ -79,7 +80,8 @@ TRIPS = {
     "SCEC2": ("A-Basin", "over Loveland Pass", WEST + [("loveland", 67), ("abasin", 76)]),
     "SCEC2-tunnel": ("A-Basin", "through the tunnel and Keystone, when Loveland Pass is closed", WEST + [("tunnel", 60), ("silverthorne", 67), ("keystone", 80), ("abasin", 92)])}
 FIELDS = {"snow": ("ASNOW", "surface", "total"), "temp": ("TMP", "2 m above ground"), "gust": ("GUST", "surface"), "vis": ("VIS", "surface")}
-POINTS = {k: {"lat": v[2], "lon": v[3]} for k, v in SPOTS.items()}
+# "road": app_light.py remembers a point's grid cell by its name, and app_wind.py has a "copper" on the summit
+POINTS = {"road " + k: {"lat": v[2], "lon": v[3]} for k, v in SPOTS.items()}
 NBM = "https://noaa-nbm-grib2-pds.s3.amazonaws.com/"
 SENSORS = "https://mesonet.agron.iastate.edu/cgi-bin/request/rwis.py?"
 
@@ -109,6 +111,7 @@ def newest(model, now, last, wait=0):
 
 def hour(k, x, before, early):
     """One hour at one spot. before, early: the run totals one and three hours before it ({} at the run's start)."""
+    k = "road " + k
     inches = lambda a: max(0.0, x["snow"][k] - (a["snow"][k] if a else 0)) * 39.3701  # noqa: E731
     return {"snow": round(inches(before), 2), "last3": round(inches(early), 2), "temp": round((x["temp"][k] - 273.15) * 1.8 + 32),
             "gust": round(x["gust"][k] * 2.23694), "vis": round(x["vis"][k] / 1609.34, 1)}
@@ -136,12 +139,17 @@ def hrrr(run, times):
             for t, n in leads.items() if None not in (got[n], got[n - 1], got[n - 3])}
 
 
+def client():
+    """NBM's reader with less patience than its own: a server that never answers costs about a minute and a half, inside the build's five."""
+    return baf.Client(threads=6, retries=2, opener=lambda req: urllib.request.urlopen(req, timeout=20).read())
+
+
 def nbm(run, times):
     """{time: {"run", "spots": {spot: {"snow", "last3"}}}}, as hrrr(). NBM stores each hour's snow by itself."""
-    pts = [{"code": k, **p} for k, p in POINTS.items()]
+    pts = [{"code": k, **POINTS["road " + k]} for k in SPOTS]
     leads = {t: (t - run) // H for t in times if t - run >= 3 * H}
     need = sorted({n - b for n in leads.values() for b in (0, 1, 2)})
-    got, notes = srs.nbm_hours(baf.Client(threads=4, retries=2), baf.Grid(pts), run.replace(tzinfo=None), [(n - 1, n) for n in need])
+    got, notes = srs.nbm_hours(client(), baf.Grid(pts), run.replace(tzinfo=None), [(n - 1, n) for n in need])
     if notes:
         print("NBM on the road: " + "; ".join(notes)[:300], file=sys.stderr)
     each = lambda n, k: got.get((n - 1, n), {}).get(k)  # noqa: E731
@@ -201,8 +209,8 @@ def falling(snow):
 
 
 def road(x, sensor, near, passed, up):
-    """How the road is likely to be (header). x: hour() or None; sensor: a pavement() reading or None; near: it is not at the spot itself; passed: when."""
-    fresh = sensor and passed - dt.datetime.fromisoformat(sensor["at"].replace("Z", "+00:00")) <= CARRY * H
+    """How the road is likely to be (header). x: hour() or None; sensor: a pavement() reading or None, which on the way home can only make it "maybe"; near: it is not at the spot itself; passed: when."""
+    fresh = up and sensor and passed - dt.datetime.fromisoformat(sensor["at"].replace("Z", "+00:00")) <= CARRY * H
     slick = sensor and sensor["state"] in SLICK
     if x and x["last3"] >= SNOWY and x["temp"] <= COLD or fresh and slick:
         return "snow"
@@ -225,8 +233,8 @@ def spread(names, places):
     return where if names == places[places.index(a):places.index(b) + 1] else "in places " + where
 
 
-def says(spots, places, up):
-    """Two or three plain sentences on a trip. Missing hours are said, never read as no snow."""
+def says(spots, places, up, early):
+    """Two or three plain sentences on a trip. Missing hours are said, never read as no snow. early: too long before the drive for a sensor reading to count."""
     if any(s["falling"] is None for s in spots):
         return "The forecast for part of this drive could not be read."
     by = {s["name"]: s for s in spots}
@@ -237,9 +245,11 @@ def says(spots, places, up):
     if some:
         out.append(f"Maybe slick {spread(some, places)}.")
     if up and not any(s["fresh"] for s in spots):
-        out.append("Too early for the pavement sensors to say what the road will be like.")
-    elif blind:
-        out.append(f"Not known {spread(blind, places)}: no road sensor there.")
+        out.append("Too early for the pavement sensors to say what the road will be like." if early else "The pavement sensors could not be read, so the road may be worse than this.")
+    else:
+        for own, why in ((False, "no road sensor there"), (True, "no recent reading from the road sensor")):
+            if some := [n for n in blind if by[n]["own"] == own]:
+                out.append(f"Not known {spread(some, places)}: {why}.")
     if not out:
         out.append("No snow on the road expected.")
     top = max(spots, key=lambda s: s["snow"])
@@ -248,7 +258,7 @@ def says(spots, places, up):
     return " ".join(out)
 
 
-def trip(route, leave, up, hours, sensors):
+def trip(route, leave, up, hours, sensors, now):
     total, spots = route[-1][1], []
     for k, m in route if up else route[::-1]:
         t = leave + dt.timedelta(minutes=m if up else total - m)
@@ -257,8 +267,8 @@ def trip(route, leave, up, hours, sensors):
         read = sensors.get(SPOTS[k][5])
         spots.append({"spot": k, "name": SPOTS[k][0], "at": am.iso(t), "clock": clock(t), "snow": x and x["snow"], "last3": x and x["last3"], "temp": x and x["temp"], "gust": x and x["gust"],
                       "vis": x and x["vis"], "falling": x and falling(x["snow"]), "road": road(x, read, SPOTS[k][6], t, up),
-                      "fresh": bool(read) and t - dt.datetime.fromisoformat(read["at"].replace("Z", "+00:00")) <= CARRY * H})
-    return {"leave": am.iso(leave), "leaveClock": clock(leave), "arrive": am.iso(leave + dt.timedelta(minutes=total)), "spots": spots, "says": says(spots, [SPOTS[k][0] for k, _ in route], up)}
+                      "own": SPOTS[k][6] is None, "fresh": bool(read) and t - dt.datetime.fromisoformat(read["at"].replace("Z", "+00:00")) <= CARRY * H})
+    return {"leave": am.iso(leave), "leaveClock": clock(leave), "arrive": am.iso(leave + dt.timedelta(minutes=total)), "spots": spots, "says": says(spots, [SPOTS[k][0] for k, _ in route], up, leave - now > (CARRY - 1) * H)}
 
 
 def denver(hours, day):
@@ -304,9 +314,11 @@ def drive(out, now, sensors=ask, wait=0):
         problems.append(f"pavement sensors not read: {type(e).__name__}: {e}"[:200])
     trips = {}
     for k, (name, via, route) in TRIPS.items():
-        trips[k] = {"resort": name, "via": via, "up": trip(route, at(day, UP), True, hours, read), "home": trip(route, at(day, HOME), False, hours, read)}
+        trips[k] = {"resort": name, "via": via, "up": trip(route, at(day, UP), True, hours, read, now), "home": trip(route, at(day, HOME), False, hours, read, now)}
+    gone = ["NBM's snow"] * any(x["snowFrom"] != "NBM" for x in list(hours.values())[:SWITCH - FIRST + 1]) + ["a fresh reading from the pavement sensors"] * (not any(x["fresh"] for t in trips.values() for x in t["up"]["spots"]))
+    sure = SURE | ({"up": f"Less sure than usual, without {' and '.join(gone)}: forecasts alone miss most snowy roads this early."} if gone else {})
     made = {"made": am.iso(now), "day": day.isoformat(), "run": max((x["run"] for x in hours.values()), default=None), "source": "NOAA NBM and HRRR; Colorado DOT pavement sensors through Iowa State University",
-            "status": ["COtrip", "https://www.cotrip.org"], "sure": SURE, "denver": denver(hours, day), "trips": trips,
+            "status": ["COtrip", "https://www.cotrip.org"], "sure": sure, "denver": denver(hours, day), "trips": trips,
             "spots": {k: {"name": v[0], "road": v[1], "lat": v[2], "lon": v[3], "ft": v[4], "now": v[5] and read.get(v[5]) and read[v[5]] | {"near": v[6]}} for k, v in SPOTS.items()},
             "hours": hours, "held": {"hrrr": h, "nbm": n}, "problems": problems}
     path.parent.mkdir(parents=True, exist_ok=True)
