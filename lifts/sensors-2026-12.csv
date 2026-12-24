@@ -239,3 +239,19 @@ fetched_utc,feed_time,resort,sensor,mph,gust_mph,dir,temp_f
 2026-12-24T12:18Z,2026-12-24T12:18:00Z,Jackson,Top of Bridger (Current),8,,,3
 2026-12-24T12:18Z,2026-12-24T12:18:00Z,Jackson,Tram Summit (Current),0,,,2
 2026-12-24T12:18Z,2026-12-24T12:18:00Z,Jackson,Base (Current),,,,10
+2026-12-24T13:18Z,2026-12-24T06:12:12-0700,Winter Park,Village,4,6,N,1
+2026-12-24T13:18Z,2026-12-24T06:12:12-0700,Winter Park,Mid-Mountain,6,14,NW,-4
+2026-12-24T13:18Z,2026-12-24T06:12:12-0700,Winter Park,Summit,4,9,NNW,31
+2026-12-24T13:18Z,2026-12-24T06:12:21-0700,Winter Park,Mary Jane,,,,-3
+2026-12-24T13:18Z,2026-12-24T06:12:21-0700,Winter Park,Lunch Rock,8,13,NNW,-5
+2026-12-24T13:18Z,2026-12-24T06:12:22-0700,Winter Park,Eagle Wind,22,39,N,-7
+2026-12-24T13:18Z,2026-12-24T06:12:23-0700,Winter Park,Cirque,24,40,WNW,-7
+2026-12-24T13:18Z,2026-12-24T06:12:12-0700,Steamboat,Base,0,,N,2
+2026-12-24T13:18Z,2026-12-24T06:12:12-0700,Steamboat,Mid-Mountain,2,,WNW,1
+2026-12-24T13:18Z,2026-12-24T06:12:12-0700,Steamboat,Storm Peak,20,30,W,-6
+2026-12-24T13:18Z,2026-12-24T06:12:23-0700,Steamboat,Sunshine Peak,3,,SW,-4
+2026-12-24T13:18Z,2026-12-24T06:12:23-0700,A-Basin,Mid-Mountain,54,,Northwest,-5
+2026-12-24T13:18Z,2026-12-24T13:18:03Z,Jackson,Mid-Mountain (Current Temp),4,,,6
+2026-12-24T13:18Z,2026-12-24T13:18:03Z,Jackson,Top of Bridger (Current),9,,,4
+2026-12-24T13:18Z,2026-12-24T13:18:03Z,Jackson,Tram Summit (Current),0,,,2
+2026-12-24T13:18Z,2026-12-24T13:18:03Z,Jackson,Base (Current),,,,9
