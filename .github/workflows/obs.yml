@@ -74,6 +74,12 @@ jobs:
       - name: Utah RRFS test page (no Claude usage)
         run: timeout 120 python3 main/pipeline/utah_rrfs_score.py main archive "${{ steps.rrfs.outputs.dir }}" || echo "::warning::Utah RRFS page failed; obs still published"
 
+      # A ledger that lost a row never replaces the published one: the guard puts the last good scores and their pages back,
+      # the SNOTEL data still goes out, and the last step ends the job red. If the guard itself fails, nothing is published.
+      - name: Check no score ledger got shorter
+        id: guard
+        run: python3 main/pipeline/keep_scores.py guard archive
+
       - name: Publish (single commit, rolling window)
         run: |
           cd archive
@@ -81,7 +87,8 @@ jobs:
           # Snow observations (generated)
           Observations lane of the storm-chaser pipeline, written by `.github/workflows/obs.yml` on main.
           One force-pushed commit; no history. Read `latest/obs.md`; `daily/` keeps 30 days of snapshots.
-          `latest/scorecard.md` scores every logged forecast (main's `live/forecasts.csv`); `scores/` holds its state.
+          `latest/scorecard.md` scores every logged forecast (main's `live/forecasts.csv`); `scores/` holds its state
+          (dated copies of its ledgers: `obs/` on `runs-<season>`; main's `pipeline/keep_scores.py`).
           `latest/utah-rrfs.md`: the Utah RRFS test (main's `research/PLAN.md` section 11).
           Source: USDA NRCS SNOTEL via the AWDB REST API (public domain).
           EOT
@@ -92,3 +99,9 @@ jobs:
           git add -A
           git commit -q -m "Obs $(date -u +%Y-%m-%dT%H:%MZ)"
           git push -q --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" obs
+
+      - name: End red if a ledger lost something
+        if: steps.guard.outputs.shrunk == 'true'
+        run: |
+          echo "::error::a score ledger lost rows, so this run's scores were not published; the guard step names it"
+          exit 1
