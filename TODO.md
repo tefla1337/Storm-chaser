@@ -30,6 +30,7 @@ item when it's done (CLAUDE.md, "One home per fact").
 
 ## Dated
 - [ ] **Mon Jan 25: the storm maps' wind on new days.** Run `research/summit_test.py`'s three tests with the same factors on hours from Dec 24 to Jan 22 (`summit-wind` branch), rules unchanged (the script needs those dates and the November factors kept: change and push that first). Asks: does HRRR with NBM still beat HRRR alone, and are Utah's strong hours still under-called? Same day, rules first: `research/high_cell.py` with its November factors, Highlands (0.78) now scored too (the script leaves it out and stops at Dec 15: change and push that first), and `research/utah_wind_product.py` at Mt Baldy and, new, at Snowbird. Two more: at Steamboat, turning HRRR's southwest wind (203 to 247 degrees at the high cell) 60 degrees toward south, against leaving it; and how many hours early or late HRRR turns the wind, now on hourly readings (`IMPROVE.md`, "Wind-loading maps").
+- [ ] **By the Jan 3 review if it can be done, else after:** the backtest of past RRFS snow with Utah's ratio (`research/PLAN.md` §20): fetch and script, counts, one run where the private files are.
 - [ ] **Sat Jan 2 2027 (afternoon), before the Jan 3 review:** the winter check of the fall "ran wet" labels, RRFS and HRRR both (`research/PLAN.md` §18; `research/backtest.md`, "RRFS and HRRR water this fall").
       No winter value is set beside a gauge before then. Dec 12 to Jan 1, one run, from the repo root:
       ```
@@ -102,18 +103,6 @@ item when it's done (CLAUDE.md, "One home per fact").
       7. ~~Avalanche-center email~~ sent Dec 20 (Aybars); reply awaited ("Waiting on Aybars").
       8. ~~Two suspected archive faults~~ merged Dec 17 (PR 44): IFS doubled at leads 4–6 through Feb 26 2024 (dropped in
          the scorer; tables not yet re-run, no statement uses them); GEM wet at Targhee is the model's own terrain.
-      G. **Models beside our forecast in the brief's picture** (Aybars, Dec 21: our own forecast first; short range is
-         the one he cares about most, then the Utah Snow Ensemble). A small, lighter chart, inches per report window
-         only. What each needs:
-         1. Short range (RRFS, `runs-2026-27` `rrfs/<day>.csv`): use the Utah chart's mean line (part B, `snow_utah`), which
-            has every whole hour 0 to 60 (`verified` rows). Winter Park's, A-Basin's and Copper's charts are Berthoud Pass,
-            the Eisenhower Tunnel's east portal and Vail Pass, 6 to 8 km off: label them so. An 18z run starts
-            after the report window opened, so it needs a rule for the missing first hours (the 12z run's, or say "from
-            11 am"). No member spread from the chart; NOAA's member rows (part A) keep too few hours for these windows.
-         2. Utah Snow Ensemble (GEFS and ECMWF family means, `runs-2026-27` `utah/<site>-fam/`): saved already. Needs a
-            rule for a "missing" start value when the total is near zero, and a run-time label, because the 12z run is
-            often not posted by the afternoon look.
-         3. NBM (`runs-2026-27` `runs/nbm/`): already by report morning; no new data.
 - [ ] **When the Dec 24 verification of `live/colorado-2026-12-22.md` is on `main`:** dispatch `archive700` for it ("After each verification", below).
 - [ ] **Thu Dec 24, the 10 am update:** weigh Alta for Christmas by the normal rules and log a number if it earns one: on Dec 23 the evening words said 2–4" plus 1–2" with no number of ours, and that night's short-range run had about 6" there by late Friday.
 - [ ] **After the next weekly `climo` build (on Dec 24 the branch ended at Dec 20):** fill in what fell at Collins for the Dec 22 and Dec 23 report mornings in `research/backtest.md`, "Four flow

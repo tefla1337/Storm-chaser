@@ -672,6 +672,10 @@ svg .v {
   font-size: 15px;
   width: 100%;
 }
+
+.tbl.short {
+  max-width: 560px;
+}
 .md th,
 .md td,
 .tbl th,

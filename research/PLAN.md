@@ -2169,7 +2169,7 @@ Forecasts are the ones the scan had, or could have had, the morning before, for 
 
 \* NBM's 1 pm run, 30 minutes after the call was logged; the brief quoted no NBM number. † NOAA files, mean of six members; no Utah chart was saved. ‡ Pixel readings, unverified,
 of the newest chart out that morning (00z Dec 11, 00z Dec 13 twice, 12z Dec 14, 00z Dec 16, 00z Dec 21, 00z Dec 22); the briefs read some by eye and differ by an inch or two. § ECMWF ensemble, §12's log method, from the newest run in hand at 5 am MST the day before. Sources: `live/forecasts.csv`, `live/reported.csv`, `live/colorado-2026-12-12.md` and `-22.md`, `runs-2026-27` (`runs/nbm`, `runs/nws`, `runs/ecmwf_ifs025_ensemble`,
-`rrfs/`, `utah/storm-fam/`), NRCS hourly for Tower (fetched Dec 24, to Dec 20 only), `summit-wind` (`wind/2026-12.csv`), Open-Meteo for the wind that happened (as §12). Ratios are mine, from rounded numbers.
+`rrfs/`, `utah/storm-fam/`), NRCS hourly for Tower (fetched Dec 24), `summit-wind` (`wind/2026-12.csv`), Open-Meteo for the wind that happened (as §12). Ratios are mine, from rounded numbers.
 ¶ Tower's running total read 0.1" lower at 5 am Dec 22 than at 5 am Dec 21, and the same on Dec 23. It can't fall, so both are entered as 0.0". The snow pillow beside it rose 0.1", then nothing, and the depth went 35, 37, 37". The gauge swung up 0.2 to 0.3" each afternoon and back each night. The live file's morning note also had 0.0" for Dec 22. Fetched again Dec 24, to 9 pm Dec 23; NRCS's hourly clock is Pacific time, so 5 am here is its 4:00, which gives all five filled cells.
 ‖ Dec 22's day holds the front. The 700 mb wind went from 213° to 338°; Storm Peak blew 30 to 35 mph from 5 am to 3 pm Monday, then 12 to 19 mph, gusts under 30, from 5 pm on, when all 4" fell. Storm Peak wind from 2 pm Dec 21 on was read Dec 24 from the NOAA hourly files `summit-wind` saves, every third hour as it does, before the branch had them: ten of the thirteen from NOAA's two-day folder, not its archive.
 **Dec 23 as it looked at the Dec 21 call:** NBM 0.7" / 0.00 (16z run), Utah chart 3.2 / 1.6, NWS grid 0.5".
@@ -2190,7 +2190,7 @@ After review only these changed: which NBM, the "can't say" answers, and who own
 **Dec 22 and 23, read Dec 24. One more storm on a list of four; it closes nothing.** Together: summit 4 + 3 = 7", mid-mountain 4 + 2 = 6", Tower 0.0", against NBM's 4.6" on 0.19" of water at the call. Our call was 6" (3 to 11").
 - **Step 1:** both summit reports are in. **Step 2:** summit over NBM, 7 − 4.6 = 2.4", more than 2", so not "no repeat". **Step 3:** mid-mountain reported both mornings, 6" in all. **Step 4:** A = 6 ÷ 4.6 = 1.30, over 1.25: **the models were low at mid-mountain too.** C = 0.0 ÷ 0.19 = 0, but Tower read under 0.2" in all, so **water or ratio: can't say which.** Steps 5 and 6 aren't reached; B = 7 ÷ 6 = 1.17, for the record.
 - **Second line, the morning-before NBM (4.1" on 0.23"):** 2.9" over, A = 1.46, Tower the same. The same answer.
-- **How firm: not very.** Each stake reports whole inches. One inch less at the summit (6") is 1.4" over NBM: "no repeat". One inch less at mid-mountain (5") makes A 1.09 and B 1.4: "stake gap". The summit was 1.5 times NBM, against 2.3 to 7.3 times on Dec 12, 15 and 16. It was 1" over our own number and inside our range. Dec 22 alone was no repeat (summit 4", mid 4", NBM 3.9"). The miss was Dec 23: 3" and 2" where NBM said 0.7" at the call and 0.2" the morning before, with no water the gauge could read, at 0 °F and colder.
+- **How firm: not very.** Each stake reports whole inches. One inch less at the summit (6") is 1.4" over NBM: "no repeat". One inch less at mid-mountain (5") makes A 1.09 and B 1.4: "stake gap". The summit was 1.5 times NBM, against 2.3 to 7.3 times on Dec 12, 15 and 16. It was 1" over our own number and inside our range. Dec 22 alone was no repeat (summit 4", mid 4", NBM 3.9"). The miss was Dec 23: 3" and 2" where NBM said 0.7" at the call and 0.2" the morning before, with no water the gauge could read, at about +4 to −7 °F at Tower.
 - **Cause e, hours: not this time.** Dec 22's 4" all fell after the lifts closed (Tower's depth rose from 9 to 11 pm). On Dec 23, 2 of the summit's 3" fell in lift hours. Nothing sat near 5 am. **Cause g, our weighing: no net cost.** We went from 8" to 6" on Dec 21 as NBM fell from 6.4 to 4.6", and 7" fell: 1" too high became 1" too low. We were over NBM again, and nearer than it. **Cause i, a dropped wave: in part, Dec 23 only.** The ECMWF mean on the Utah chart had 3.2" for that morning at the call and 1.0" a day later. NBM had 2.3 to 3.3" for it on Dec 14 and 15, a week out, then less each day: 1.6" at most on Dec 18, 0.8" on Dec 21, 0.4" on Dec 22 (every saved run, `runs/nbm`). One morning, 3" at stake, a week-old number: it fits i and shows nothing.
 
 ### Is there a summit record?
@@ -2237,6 +2237,74 @@ Steamboat day trips only, and nothing from this page: today's call stays the sum
 **Counts from** `research/steamboat_counts.py` (counts only; Steamboat's 2022-23 wind is fetched, as `research-data` has none).
 **Order of work.** (1) This page reviewed. (2) The Dec 22 and 23 blanks filled and read. (3) Test 1 as a claim in `pipeline/flow_claims.py`, with tests, one run, one reading. (4) Test 2 when a record exists.
 
+## 20. Past RRFS snow with Utah's ratio, beside HRRR and NBM (rules fixed Dec 24 2026, before any of these forecasts was set beside a snow report)
+**Why.** Aybars asked (Dec 24): "get the historical RRFS data for our corresponding locations and then apply the Utah SLR to it retroactively to do some type of back test of
+inside-24-48 hours comparision". §11 asks the same question live and can't answer before March. **Gate:** two choices at or after the Jan 3 short-range review: whether a brief may quote the
+Utah chart's inches as a next-day number before §11's look (day 1 reads the 12z run, which lands about 5 h into the 24 h, so it speaks for the afternoon look, not the morning brief: §11), and which snow number our own RRFS rows and the web app show, NOAA's or water times Utah's ratio.
+
+**A description, whatever it shows.** One month of a 2024 test version and six weeks of this fall are not three seasons (`ROADMAP.md` §3): no rule card, no weight, no correction factor. **It changes nothing in §11**
+(its members, looks and lines stand) or in §18's winter check, and reads no report after Dec 11, so neither is touched.
+
+**What exists (checked Dec 24).**
+- **RRFS.** Jan 8 to Feb 8 2024: NOAA's retrospective, one run, no members (`research-data` `rrfs_det/`). This fall: the control and five members (`runs-2026-27` `rrfs/`; parallel to Nov 3, operational after).
+  Nothing in between.
+- **Utah's ratio.** The model behind the charts is not public that we found. Their published formula (Veals et al. 2025, `pipeline/app_maps.py`) needs wind and temperature aloft, and matched the charts poorly:
+  over 22 site-runs of Dec 15 to 21, 60 h snow was 0.62 to 1.31 times the chart's, lowest at Jackson, and its 6 h ratios hardly followed the chart's (correlation 0.2). The charts' own ratio barely moves: across 178 24 h
+  stretches with 0.10"+ of water (verified charts at all seven chart sites, runs of Dec 14 to 23, hours 0 to 24 and 24 to 48), half were above 14.9 and 8 in 10 between 13.5 and 16.8.
+- **So Utah's ratio here is one number per hill,** the median of those stretches: **Alta 16.3, Jackson 14.0, Steamboat 16.2, Arapahoe Basin 15.0, Copper 14.3.** Set from charts alone, no snow report. It can't
+  follow a very cold storm, so this tests "RRFS water at about 15 to 1", close to the chart and not the chart.
+- **Warm storms.** Those December days were cold; this fall was not. Of 41 fall day-1 site-days where water at these ratios said 3"+, 15 had RRFS's own snow at under 11 to 1, against none of 34 in 2024 (review of PR 196, Alta's 2024 days not counted).
+  Counting wet snow or rain at 15 to 1 would blame the chart for something it may never show. So **where RRFS's own snow over the window is under 11 times its water, U takes RRFS's own snow** (both as the means defined below, never run by run). 11 is about the lowest the charts went
+  (1 stretch in 10 at Jackson was under 11.3). Those rows then say nothing about Utah's ratio, and tie in pair 3; the page prints how many there are, and pairs 1 and 2 again without them, with no reading.
+
+**Seen before these rules.** RRFS's 3"+ mornings and the big-day dates (6"+ reports) of both periods, for counting; 2024 RRFS and HRRR water against the Collins stake (`research/backtest.md`, §6's reading); fall RRFS and HRRR water, about 1.5 to 1.7 times
+the Colorado gauges (§18). So U and H reading high in Colorado this fall would be no surprise. No RRFS snow number of either period was set beside a report.
+
+**Members (inches over the report's own 24 h; same run hour for all; read at the resort).**
+- **U** = RRFS water × the hill's ratio above, or R in a warm window (above). Water = the mean of the control and five members this fall, the one run in 2024. **R** = the mean of the same runs' own snowfall (ASNOW).
+- **N** = NBM's ASNOW over exactly the window's hours, from its 1 h records. Day 2 at a 12Z report uses 1 h records to hour 36 and the two 6 h totals to hour 48, in both periods, because 2024 has no 1 h snow past hour 36;
+  Alta's 2024 day 2 can't be built that way and has no N. **H** = HRRR's ASNOW, by run-total difference. **UN** = (U + N) / 2.
+- NBM was version 4 in 2024 and is version 5 now, another reason the two periods are always printed apart.
+
+**Windows.** E = the report hour, S = 24 h before it: 11Z at Alta (4 am MST), 12Z elsewhere (5 am MST).
+
+| | 12Z report | 11Z report (Alta) |
+|---|---|---|
+| **Day 1** (0 to 24 h out) | 12z run at S, hours 0 to 24 | 06z run 5 h before S, hours 5 to 29 |
+| **Day 2** (24 to 48 h out) | 12z run a day before S, hours 24 to 48 | the 12z run, hours 23 to 47 |
+
+A missing run or hour drops the row for every member of that pair; never an older run. NOAA's 2024 set starts with the 12z run of Jan 8, so Jan 9 has no day 2, and no day 1 at Alta.
+
+**Reports.** The resort's own morning number, private files, `estimated` = no only, exactly as §10 reads them: Alta; Jackson and Steamboat by their headline (not the Bowl or the summit §11 uses; Steamboat's is mid-mountain and the read point is near the summit, the same for every member); Arapahoe Basin; Copper.
+Mornings: Jan 9 to Feb 9 2024 and Nov 2 to Dec 11 2026 (all on standard time). Winter Park, Snowmass and Targhee have no confirmed 5 am clock and are out.
+
+**Which mornings, and votes: §11's rules.** **Pairs 1 and 2:** rows where U, N, H and the report exist and U, N or H says 3"+. **Pair 3:** rows where U, R and the report exist and U or R says 3"+, so that neither side picks the mornings; its storms are drawn from U and R alone. A storm = consecutive mornings in one region (Utah, Jackson, Colorado) on which any of those members
+says 3"+ at any of its sites, drawn before incomplete rows are dropped and never across the two periods. One vote per storm and pair, the majority of its non-tied rows; closer = smaller absolute error, unrounded; an even split is no vote. The joined count makes all regions one.
+
+**Pairs, each for day 1 and day 2.**
+1. **UN against N: does adding Utah-style RRFS snow to NBM help?** The main one.
+2. **U against N:** by itself?
+3. **U against R:** does Utah's ratio beat NOAA's own RRFS snowfall?
+Printed beside, no reading: H against N, U against H, 6"+ mornings, by region, the fall's control alone against its six-run mean.
+
+**Reading, per pair and day.**
+- **"Leaned to A":** 20+ votes, exact two-sided P under 0.025 (two days read), the joined count on the same side, and neither period's votes on the other side. That is 16 of 20, 19 of 25 or 22 of 30.
+- **"Too few storms":** under 20 votes. **"Not shown":** anything else, never read as "no use" or "as good".
+- Beside every line, for each period and both: rows, storms, votes, mean error, median absolute error, mean forecast and mean report.
+- **What to expect.** RRFS's own snow said 3"+ at these sites in 32 region storms on day 1 (15 in 2024, 17 this fall; control run, Alta counted to 12Z) and 35 on day 2, 29 of them with an N; N and H add some, missing or estimated reports and ties remove some. If one side
+  truly wins 6 storms in 10, 30 votes show it 1 time in 11; at 7 in 10, under half the time; at 8 in 10, 7 times in 8. So "not shown" is the likely answer unless the gap is large.
+
+**What a reading can do; each is a proposal, Aybars decides.**
+- Pair 1 or 2 leaned to N on day 1: a brief does not quote the Utah chart's inches as its next-day number before §11's look; its use for timing stands.
+- Pair 1 leaned to UN on day 1: said at the review as a hint, and still no weight; §11 decides.
+- Pair 3 leaned either way on day 1: the RRFS snow we show, in our rows and the app, uses that version (Utah's ratio with the same fall-back to RRFS's own snow in a warm window). Too few or not shown: it stays as it is.
+- Day 2 is said beside each and changes nothing alone.
+
+**New downloads: about 2 GB, stored as point values.** RRFS and HRRR 06z of 2024 for Alta; HRRR day 2 this fall; NBM hourly snow this fall (days 1 and 2) and day 2 of 2024 (not Alta). Everything else is stored.
+
+**Order of work.** (1) These rules, reviewed. (2) The fetch and one script with tests on invented data: windows at both clocks; a missing hour or an estimated report drops the row for every member of the pair; a warm window makes U equal R and a tie in pair 3; a storm of win, tie, win is one
+vote; no storm spans the two periods; the counts step prints no error. Pair, vote and storm code comes from `pipeline/utah_rrfs_score.py`. (3) Counts only: rows, storms, reports missing. (4) One run where the private files are, one reading in `research/backtest.md`.
+
 ## Order
 1. Done Dec 15: the archive probe; the Rendezvous Bowl record; the first extraction sample (result and next
    step on `research-data`, `extraction-sample/RESULT.md`); the Hours fill, which mostly failed
@@ -2255,3 +2323,4 @@ Steamboat day trips only, and nothing from this page: today's call stays the sum
 11. Done Dec 22: §17's test of whether the ensembles warn of big days (`research/backtest.md`, "Do the ensembles warn of big days?"); its proposal waits for Aybars.
 12. Done Dec 23: §18's fall reading of RRFS and HRRR water (`research/backtest.md`, "RRFS and HRRR water this fall"); its winter check is due Jan 2 (`TODO.md`).
 13. Added Dec 24: §19's list of why Steamboat's summit beats our calls (design reviewed first, then the Dec 22 and 23 reading, then Test 1).
+14. Added Dec 24: §20's backtest of past RRFS snow with Utah's ratio beside HRRR and NBM (rules reviewed first, then the fetch and script, then one run where `private/` is).
