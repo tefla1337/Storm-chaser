@@ -26,7 +26,7 @@ On a fresh clone of `main`, from its root: `python3 pipeline/early_check.py`. It
 8. **Write it in two places.** Change no section's date, or the app drops it.
    - `live/states.md`: `### Early check (Wed 12/23, 3:50 am)`, first under the state: the message's points, with the avalanche line as printed, the runs' ages and each source's time.
    - `live/overview.md`: one sentence first under `## Overall (…)`, starting `**Wednesday 3:50 am:**`. It may name the call.
-9. `python3 pipeline/save_update.py`, then the [pre-push check](SCAN.md#write-step-7-check-save-then-commit) (its item 4; fix each line it names and run both again; one you can't fix: push all the same). One commit with the row, both word files and the `live/updates/` file it named (`Early check YYYY-MM-DD`), push; [refused](SCAN.md#late-missed-twice-or-refused). Still refused: one more message, "Not saved to GitHub: the app shows last evening's page."
+9. `python3 pipeline/save_update.py`, then the [pre-push check](SCAN.md#write-step-7-check-save-then-commit) (its item 4; fix each line it names and run both again; one you can't fix: push all the same). One commit with the row, any stake row, both word files and the `live/updates/` file it named (`Early check YYYY-MM-DD`), push; [refused](SCAN.md#late-missed-twice-or-refused). Still refused: one more message, "Not saved to GitHub: the app shows last evening's page."
 
 ## The stake
 `python3 pipeline/stake_cams.py <codes>`: the pick and any rival the call names. It saves Copper's and Snowbird's pictures, prints each one's age and what the wipe means, and gives a link for the rest. Open the pictures yourself, for 2 minutes at most, then delete the folder.
