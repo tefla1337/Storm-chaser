@@ -1013,8 +1013,29 @@
   /* A round top for a group's scale, so its biggest range nearly fills the line. */
   const topOf = (x) => [4, 6, 8, 10, 12, 16, 20, 24, 30, 36, 48, 60, 80].find((v) => v >= x) || Math.ceil(x / 20) * 20,
     stepOf = (m) => (m <= 6 ? 1 : m <= 12 ? 2 : m <= 24 ? 4 : m <= 36 ? 6 : 12);
-  /* One resort's line in a storm group. max: the group's shared scale. */
-  function row(c, k, max) {
+  /* The 12 h "day" of the boxes in clock time: 5 AM to 5 PM, an hour later in summer time. */
+  const dayHours = (d) => [12, 24].map((h) => mt(new Date(Date.parse(`${d}T00:00Z`) + h * 36e5), { hour: "numeric" })).join(" to ");
+  /* When our total falls: one box per day and night (whole days for a long or distant storm), darker for more, from day_split.py. all: every number on the page,
+     so storms that share days line up under each other. Days dry at every resort are cut from both ends. */
+  function whenItFalls(k, all) {
+    if (!k.split) return "";
+    const near = all.filter(
+        (y) => y.split && y.split[0].steps === k.split[0].steps && y.split[0].at <= k.split.at(-1).at && y.split.at(-1).at >= k.split[0].at,
+      ),
+      wet = near.flatMap((y) => y.split.filter((x) => x.in).map((x) => x.at)).sort(),
+      cols = [...new Map(near.flatMap((y) => y.split).map((x) => [x.at, x.label]))]
+        .filter(([at]) => at >= wet[0] && at <= wet.at(-1))
+        .sort((p, q) => (p[0] < q[0] ? -1 : 1));
+    if (cols.length > 8 && all.length > 1) return whenItFalls(k, [k]); // too many to read: this storm's own days only
+    return `<p class="cap when">When that ${g(k.ml)}" falls</p><div class="boxes" style="--n:${cols.length}">${cols
+      .map(([at, label]) => {
+        const x = k.split.find((y) => y.at === at);
+        return x ? `<div${x.in ? ` class="wet" style="--q:${Math.min(100, Math.round(18 + x.in * 23))}%"` : ""}><b>${x.in ? g(x.in) + '"' : "–"}</b>${label}</div>` : '<div class="out"></div>';
+      })
+      .join("")}</div>`;
+  }
+  /* One resort's line in a storm group. max: the group's shared scale. all: every number on the page. */
+  function row(c, k, max, all) {
     const s = D.sites[c],
       p = (v) => Math.max(0, Math.min(100, (100 * v) / max)),
       n = (day(k.last) - day(k.first)) / 864e5 + 1,
@@ -1047,14 +1068,16 @@
               : t.report === 0
                 ? ` None of it falls between 4 pm ${wd(plus(t.day, -1))}, when the lifts close, and the ${wd(t.day)} morning report.`
                 : ` ${all != null && t.report >= all ? "Nearly all" : `About ${g(t.report)}"`} of ${all == null ? "it" : `the ${g(all)}" on ${wd(t.day)}'s report`} falls after the lifts close at 4 pm ${wd(plus(t.day, -1))}.`;
-        return `<div class="wide"><p class="small">When it falls, ${wd(t.day)} ${md(t.day)} (rough, about 9 am to 4 pm for the lifts).${since}</p><div class="odds falls">${part.join("")}</div></div>`;
+        return `<div class="wide"><p class="small">Hour by hour, ${wd(t.day)} ${md(t.day)} (rough, about 9 am to 4 pm for the lifts).${since}</p><div class="odds falls">${part.join("")}</div></div>`;
       })
       .join("");
     return `<article class="sr"><div class="who"><h3>${esc(both(s))}</h3><small>${esc(s.fell.stake)}, ${s.fell.about ? "about " : ""}${s.fell.ft.toLocaleString("en-US")} ft</small></div>
     <div class="num"><b>${g(k.ml)}"</b>${trend(k)}</div>
-    <div class="plot" role="img" aria-label="Range ${g(k.lo)} to ${g(k.hi)} inches, most likely ${g(k.ml)}, on a scale of 0 to ${max}">${ticks.map((t) => `<i class="tick" style="left:${p(t)}%"></i><em style="left:${p(t)}%">${t}"</em>`).join("")}<i class="w" style="left:${p(k.lo)}%;width:${p(k.hi) - p(k.lo)}%"></i>${k.band ? `<i class="b" style="left:${p(k.band[0])}%;width:${p(k.band[1]) - p(k.band[0])}%"></i>` : ""}<i class="m" style="left:${p(k.ml)}%"></i>${got.length ? `<i class="got" style="width:${p(sum)}%"></i>` : ""}</div>
+    <p class="cap total">Storm total, ${esc(k.head)}</p>
+    <div class="plot" role="img" aria-label="Storm total, range ${g(k.lo)} to ${g(k.hi)} inches, most likely ${g(k.ml)}, on a scale of 0 to ${max}">${ticks.map((t) => `<i class="tick" style="left:${p(t)}%"></i><em style="left:${p(t)}%">${t}"</em>`).join("")}<i class="w" style="left:${p(k.lo)}%;width:${p(k.hi) - p(k.lo)}%"></i>${k.band ? `<i class="b" style="left:${p(k.band[0])}%;width:${p(k.band[1]) - p(k.band[0])}%"></i>` : ""}<i class="m" style="left:${p(k.ml)}%"></i>${got.length ? `<i class="got" style="width:${p(sum)}%"></i>` : ""}</div>
     <dl class="facts"><div><dt>Likely</dt><dd>${k.band ? `${g(k.band[0])}–${g(k.band[1])}"` : "–"}</dd></div><div><dt>Possible</dt><dd>${g(k.lo)}–${g(k.hi)}"</dd></div>${got.length ? `<div class="so"><dt>So far</dt><dd>${g(sum)}" <small>${got.length} of ${n} reports</small></dd></div>` : ""}</dl>
     <div class="odds">${k.odds.map(([t, q]) => `<div style="--p:${q * 100}%"><b>${t}"+</b>${Math.round(q * 100)}%</div>`).join("")}</div>
+    ${whenItFalls(k, all)}
     ${falls}${notes.length ? `<p class="wide small">${esc(notes.join(". "))}.</p>` : ""}</article>`;
   }
   const regionOf = (c) => Object.keys(D.regions).find((r) => D.regions[r].sites.includes(c));
@@ -1198,10 +1221,10 @@
             .map(({ k, list }) => {
               const max = topOf(Math.max(...list.map(([x, y]) => y.hi)));
               const old = list.every(([, y]) => y.issued !== D.issued) ? `, ${wd(k.issued)}'s call, storm under way` : "";
-              return `<h2 class="storm">${esc(k.head)} <small>${esc(k.dates)}${old}</small></h2><div class="rows">${list.map(([x, y]) => row(x, y, max)).join("")}</div>`;
+              return `<h2 class="storm">${esc(k.head)} <small>${esc(k.dates)}${old}</small></h2><div class="rows">${list.map(([x, y]) => row(x, y, max, cards.map(([, z]) => z))).join("")}</div>`;
             })
             .join("") +
-          `<p class="small" style="margin-top:12px">Our forecast, from the brief of ${wd(D.issued)} ${md(D.issued)} unless the heading names an earlier day. Pink line: most likely. Dark bar: likely. Pale bar: possible. Green line: reported so far. Each storm has its own scale. Odds are estimates.</p>`
+          `<p class="small" style="margin-top:12px">Our forecast, from the brief of ${wd(D.issued)} ${md(D.issued)} unless the heading names an earlier day. Pink line: most likely. Dark bar: likely. Pale bar: possible. Green line: reported so far. Each storm has its own scale. Odds are estimates.${cards.some(([, k]) => k.split) ? " Boxes: our total, split by when NBM and the NWS have it falling. Day is " + dayHours(cards[0][1].first) + "." : ""}</p>`
         : `<p style="margin-top:18px">The brief has no snow range open for ${esc(R.name)} right now. The models are below.</p>`
     }</section>
   ${shortRange(sites)}

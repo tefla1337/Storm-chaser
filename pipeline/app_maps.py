@@ -49,7 +49,7 @@ ground can be 2,000 ft lower than the stake. It is one run, not our forecast, an
 DIR/snow-<region>.json: NBM snowfall (ASNOW, the blend's own snow ratio), inches per report morning: the four 6 h periods
 from 12Z to 12Z (5 am to 5 am MST), read from the newest run that is posted through the last hour with whole 6 h periods (00/06/12/18z, and 05/11/17/23z) (hours of the
 current day that are already past come from the run that started them), resampled from its 2.5 km grid. "sites" holds each resort's own number per morning: the NBM cell nearest its point (flow.json,
-`fcst_point` where it has one; NBM_CELL for two), not the resampled map. It is the NBM, not our forecast: the page says so on the map.
+`fcst_point` where it has one; NBM_CELL for two), not the resampled map, and "steps" the same by 6 h period, the first starting at "from". It is the NBM, not our forecast: the page says so on the map.
 DIR/runs/<YYYYMMDDHH>/: the same files for the two runs before the newest (12 and 24 h older for ECMWF, 6 and 12 h for the NBM), kept
 when a new run replaces them, read again when one is missing. Their pictures stay in DIR/track/ and DIR/total/.
 DIR/runs.json: {"flow", "ai", "track", "total", "snow": [run, ...] newest first, "sites": [{site: {morning: inches}}, ...] for the "snow" runs}.
@@ -853,7 +853,8 @@ def snow(out, now, force, run=None):
         (out / f"snow-{k}.json").write_text(json.dumps(
             {"run": iso(run), "made": iso(now), "merc": True, "w": r["w"], "e": r["e"], "s": r["s"], "n": r["n"], "nx": nx, "ny": ny,
              "scale": SNOW_SCALE, "sites": {c: [round(sum(at[p][c] for p in ps), 1) for _, ps in days] for c, q in SITES.items()
-                                            if r["w"] < q["lon"] < r["e"] and r["s"] < q["lat"] < r["n"]}, "source": "NOAA National Blend of Models", "frames": frames}, separators=(",", ":")))
+                                            if r["w"] < q["lon"] < r["e"] and r["s"] < q["lat"] < r["n"]}, "steps": {c: [round(at[p][c], 2) for _, ps in days for p in ps] for c, q in SITES.items() if r["w"] < q["lon"] < r["e"] and r["s"] < q["lat"] < r["n"]},
+             "from": iso(days[0][1][0][0] + dt.timedelta(hours=days[0][1][0][1] - 6)), "source": "NOAA National Blend of Models", "frames": frames}, separators=(",", ":")))
     print("snow: wrote", iso(run), "mornings", days[0][0], "to", days[-1][0])
 
 
