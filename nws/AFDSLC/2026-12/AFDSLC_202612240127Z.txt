@@ -1,0 +1,102 @@
+FXUS65 KSLC 240127
+AFDSLC
+
+Area Forecast Discussion
+National Weather Service Salt Lake City UT
+627 PM MST Wed Dec 23 2026
+
+.KEY MESSAGES, Issued 1127 AM MST Wed Dec 23 2026...
+
+
+- Very cold overnight temperatures expected again tonight into
+  Thursday morning, with widespread apparent temperatures in
+  single digits to below zero for much of Utah and southwest
+  Wyoming.
+
+- Temperatures moderate back nearer to normal by Christmas. A weak
+  passing system continues to provide favorable odds of light snow
+  across portions of northern to central Utah and southwest
+  Wyoming on Christmas Day.
+
+- Another quick system is anticipated Sunday. Models support
+  potential for a more widespread system somewhere mid to late
+  next week, but confidence in regards to details is low at this
+  time.
+
+&&
+
+.DISCUSSION, Issued 1127 AM MST Wed Dec 23 2026...
+A cold deep north to northwest flow remains over the 
+area behind a departing trough. This resulted in a very chilly 
+night with widespread low elevation apparent temperatures in the 
+single digits if not below zero in some locations, and even an 
+overnight low temperature of -2F at Brigham City. Additionally, it
+has allowed for a lake effect band of snow to persist over 
+portions of the Oquirrh Mountains and western Salt Lake Valley 
+into the morning. So far it has outlasted most model expectations,
+but would anticipate it becoming increasingly diffuse and 
+eventually waning over the next few hours.
+
+Forecast overnight lows tonight into Thursday morning will once 
+again be very cold, with similar temperatures and apparent 
+temperatures to Wednesday morning's low marks. One caveat is that 
+there will be a little moisture pushing in with an approaching 
+shortwave ridge which will start increasing cloud cover. 
+Currently, models favor this holding off more until after sunrise,
+so leaning in favor of the cold potential. As the ridge continues
+to build in Thursday, temperatures will rebound a bit with 
+afternoon highs around 5F or so below seasonal normal in most 
+spots.
+
+Models continue to show good agreement in a quick moving low 
+amplitude shortwave trough following behind this ridge through 
+Christmas Day. Given the it is a much shallower trough, 
+temperatures with it are more modest with 700 mb temps generally 
+-7C to -10C or so. While somewhat meager, sufficient moisture in 
+combination with those modestly cold temperatures will support 
+potential for light snow showers across portions of northern to 
+central Utah as well as southwest Wyoming. While mountain 
+accumulation may be up to a few inches or so, low elevation 
+accumulations will remain quite modest with many ensemble members 
+carrying around a T to an inch. Snow showers will gradually taper 
+off from the evening hours into the overnight.
+
+A somewhat progressive pattern continues thereafter into early 
+next week. Day to day temperatures don't look to vary 
+substantially, and another quick moving system appears to shift 
+through the area on Sunday. Like the Christmas system, it will 
+favor the northern portion of the area, and forecast snow totals 
+are pretty meager. There is some continued ensemble support for a 
+more widespread and moist system pushing inland somewhere from the
+middle to latter portion of the upcoming week. That said, any 
+real confidence in specifics remains low at this time, and it'll 
+be another system to watch and see how things trend in time.
+
+
+&&
+
+.AVIATION...
+
+KSLC...The SLC terminal will see VFR conditions through the night 
+with some high clouds. Southerly winds will continue through the 
+overnight hours. 
+
+REST OF UTAH AND SOUTHWEST WYOMING...The airspace will see 
+predominately VFR conditions through the night with increasing high 
+clouds tomorrow. There is a low chance of patchy fog developing in 
+prone spots, including KLGU, overnight, diminishing after sunrise. 
+
+&&
+
+.SLC WATCHES/WARNINGS/ADVISORIES...
+UT...None.
+WY...None.
+&&
+
+$$
+
+PUBLIC...Warthen
+AVIATION...Traphagan
+
+For more information from NOAA's National Weather Service visit...
+http://weather.gov/saltlakecity
