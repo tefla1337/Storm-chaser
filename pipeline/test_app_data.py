@@ -259,6 +259,46 @@ def test_the_newest_update_reaches_the_page():
         ad.sf.STANDING_START = keep
 
 
+def test_words_after_the_last_brief_take_nothing_from_it():
+    """The briefs stop (Jan 3 2027): their last text, link and question day must not stand on the page as today's, nor in a saved update."""
+    d, read = temp_main(), lambda: ad.build(d, NoGit(), dt.datetime(2027, 1, 4, 3, tzinfo=dt.timezone.utc), d, online=False)
+    for name in ("forecasts", "decisions", "timing", "reported", "experts"):
+        shutil.copy(DAY / "live" / f"{name}.csv", d / "live")
+    (d / "live/briefs/2027-01-02.md").write_text(BRIEF + "\n## On the radar\n- **Fri 1/8 · Alta:** old. **Question:** free?\n", encoding="utf-8")
+    over, states = d / "live" / "overview.md", d / "live" / "states.md"
+    over.write_text("## Overall (2027-01-02, afternoon)\nFine.\n", encoding="utf-8")
+    page = read()                                                               # the last brief's own day, and the night after it: as ever
+    assert page["brief"]["day"] == "2027-01-02" and page["brief"]["url"] and page["brief"]["picture"] == "Trough." and page["twice"] is None
+    over.write_text("## Long range (2027-01-03)\nWet.\n", encoding="utf-8")       # the next update left Overall out
+    states.write_text("## Utah (2027-01-03)\n### Ahead\n- **Fri 1/8 · Alta:** new. **Question:** still free?\n", encoding="utf-8")
+    page = read()
+    b = page["brief"]
+    assert (b["day"], b["url"], b["issued"], b["regions"]) == ("2027-01-03", None, None, {}) and not any(b[k] for k in ("lead", "pmLead", "picture", "radar", "fell"))
+    assert [x["ask"] for x in b["rows"]] == ["still free?"] and "Trough" not in json.dumps(page) and page["overview"]["overall"] is None
+    assert page["twice"] == {"start": "2027-01-03", "last": None}, "a missed update is said on the page with the 7 pm grading off too"
+    states.write_text("", encoding="utf-8")
+    assert read()["brief"]["rows"] == []
+    kept = ad.su.snapshot(d, dt.datetime(2027, 1, 4, 3, tzinfo=dt.timezone.utc), None)
+    assert (kept["written"], kept["brief"]["day"], kept["brief"]["url"], kept["brief"]["lead"]) == ("2027-01-03", "2027-01-03", None, "")
+    (d / "live/briefs/2027-01-03.md").write_text(BRIEF, encoding="utf-8")       # a brief again: read as ever
+    assert read()["brief"]["url"].endswith("2027-01-03.md") and read()["twice"] is None
+
+
+def test_the_page_names_no_brief_where_there_is_none():
+    if not shutil.which("node"):
+        return
+    js = (ROOT / "app" / "app.js").read_text(encoding="utf-8")
+    pick = lambda a, b: js[js.index(a):js.index(b, js.index(a))]
+    code = pick("  const thatBrief =", "  const oldNote =") + pick("  const askKey =", "    /* \"Did you ski\"").rstrip().rstrip(",") + ";" + pick("  function radar(b)", "  function outlook") + """
+      const esc = (x) => x, md = (x) => x, markdown = (x) => x || "";
+      let D;
+      const at = (brief) => { D = { brief }; return [thatBrief(), paper(), askKey({ when: "Fri 1/8" }), radar({ rows: [], radar: "" })]; };
+      console.log(JSON.stringify([at({ day: "2027-01-02", url: "u" }), at({ day: "2027-01-03", url: null })]));"""
+    had, none = json.loads(subprocess.run(["node", "-e", code], capture_output=True, text=True, check=True).stdout)
+    assert had[:3] == ['<p><a href="u">Read the 2027-01-02 brief</a></p>', "brief", "asked-2027-01-02-Fri 1/8"], had
+    assert none == ["<p>This update has no words here.</p>", "update", "asked-2027-01-03-Fri 1/8", "<br><p>This update has no words here.</p>"], none
+
+
 def test_the_title_when_none_was_written():
     if not shutil.which("node"):
         return

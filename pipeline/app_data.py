@@ -9,7 +9,8 @@ Where each number comes from, so the page can never disagree with the brief:
 - Our forecast: live/forecasts.csv through brief_visual.calls(); band and odds by band_score.py. The newest issue day's
   calls with a report morning still to come (Mountain Time), the afternoon update included.
 - GO / WATCH: live/decisions.csv, each day's newest call for its region by its `issued` and `time` (stamp()), until the last ski day is over.
-- Words: the newest live/briefs/<day>.md, split at its own headings. Nothing is rewritten.
+- Words: live/overview.md and live/states.md, and the newest live/briefs/<day>.md, split at its own headings. Nothing is rewritten. Once they are of a later
+  day than the newest brief, the briefs have stopped: its text and link are left out (words()). Read off the dates, so no switch day is set here.
 - Forecasters: live/experts.csv, our short summary and the link of each forecaster's newest post, 48 h back.
 - Models by report morning, all 5 am to 5 am MST: NBM (app_maps.py's "sites", the same numbers as the snowfall map's labels), the
   NWS grid (nws_rows.pick) and the Utah Snow Ensemble's two family means (runs-<season> utah/<site>-fam, only steps that pass
@@ -217,11 +218,15 @@ def states(main, today, day):
 
 def words(main, today, b):
     """Everything written, as the page shows it and save_update.py keeps it: (overview, states, headings not understood). b: brief(main), changed in place. The states'
-    "Ahead" lists are the page's "On the radar" rows, GO and WATCH first, once live/states.md has every state; until then a brief of the same day keeps its own list."""
+    "Ahead" lists are the page's "On the radar" rows, GO and WATCH first, once live/states.md has every state; until then a brief of the same day keeps its own list.
+    Words of a later day than the newest brief have none: b then keeps nothing of it, its url is None and its day is theirs."""
     day = written_day(main, today)
     o, s = overview(main, today, day), states(main, today, day)
     odd = [*o.pop("odd", ()), *s.pop("odd", ())]
-    if b and any("ahead" in s.get(k, {}) for k in REGIONS) and (all(k in s for k in REGIONS) or b["day"] < day):
+    late = b and b["day"] < (day or "")
+    if late:
+        b |= {"day": day, "issued": None, "url": None, "regions": {}} | dict.fromkeys(("lead", "pmLead", "picture", "radar", "fell"), "")
+    if late or b and any("ahead" in s.get(k, {}) for k in REGIONS) and all(k in s for k in REGIONS):
         b["rows"] = sorted((x for k in REGIONS for x in ahead(s.get(k, {}).get("ahead"))), key=lambda x: ("GO", "WATCH").index(x["call"]) if x.get("call") in ("GO", "WATCH") else 2)
     return o, s, odd
 
@@ -707,10 +712,11 @@ def build(main, git, now, maps, online=True):
     data["written"] = written_day(main, today)
     for h in odd:
         problems.append({"what": f"the section \u201c{h[:60]}\u201d of the write-up", "why": "heading not understood"})
-    # The first graded day of the two updates and the newest one written, for the page's own "no update" note (app.js oldWords); None while off
-    marker = main / "live" / "overview.md"
-    data["twice"] = sf.STANDING_START and {"start": sf.STANDING_START.isoformat(),
-                                           "last": sf.update_written(marker.read_text(encoding="utf-8")) if marker.exists() else None}
+    # The first graded day of the two updates and the newest one written, for the page's own "no update" note (app.js oldWords); None while off. Words with
+    # no brief of their own turn it on too: from then on the two updates are all there is, graded by the 7 pm rule or not
+    marker, no_brief = main / "live" / "overview.md", data["brief"] and not data["brief"]["url"]
+    start = min(filter(None, (sf.STANDING_START and sf.STANDING_START.isoformat(), no_brief and data["written"])), default=None)
+    data["twice"] = start and {"start": start, "last": sf.update_written(marker.read_text(encoding="utf-8")) if marker.exists() else None}
     part("calls", lambda: our_calls(main, today), (None, {}, []))
     part("decisions", lambda: decisions(main, today), {})
     part("experts", lambda: experts(main, now), {})
