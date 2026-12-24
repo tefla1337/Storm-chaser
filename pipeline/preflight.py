@@ -4,7 +4,7 @@
 Usage: python3 pipeline/preflight.py [--main DIR] [--base DIR] [--now 2026-12-23T18:00Z]
 --base: main without this change; only what DIR doesn't have already is named (.github/workflows/live.yml, on a pull request that edits live/).
 Repo files only: no network, writes nothing, a few seconds. One line per problem: the file, the line, what is wrong and how to write
-it; a crash of this script itself is one such line too. Exits 1 if there is any, else 0. A problem means: fix that line. It is never a
+it; a crash of this script itself is one such line too, and says that the words were not checked. Exits 1 if there is any, else 0. A problem means: fix that line. It is never a
 reason to hold an update back, with one exception: words that look personal come out before the push.
 
 brief_check.py asks whether a step was skipped; this asks whether what was written can be read. It holds every check on live content
@@ -17,7 +17,7 @@ wrote it, and not as a red X on somebody's code:
   each reader's own refusals; no forecast row of today with a label the scorer won't grade; no value with a space around it, no log that lost its rows;
 - live/updates/: every kept update opens;
 - nothing that looks like a booking, lodging, flight, payment, confirmation number, phone, email or street address in the words the page shows from
-  this update (current()); named by file, line and kind only, never quoted. Who is coming is not something it can see;
+  this update (current(): the state and overview sections, the brief, the kept update, today's expert summaries); named by file, line and kind only, never quoted. Who is coming is not something it can see;
 - the picture draws and the app's data builds from our files (a missing model source is not our line, so it is not named);
 - the scorer and the monthly rules check run through; the inches SCAN.md's live-trip test points at are in playbook/chase-rules.md.
 .github/workflows/freshness.yml runs it once a day on main, so a run that skipped it is seen.
@@ -48,7 +48,7 @@ def cut(x):
 
 if __name__ == "__main__":          # set before our own modules load, so one that can't be imported is a line too, not a traceback
     sys.excepthook = lambda kind, e, tb: print("FIX:", cut(f"preflight itself stopped ({kind.__name__}: {e}), so no live file was checked."),
-                                               "Name it in Data gaps and push all the same.")
+                                               "The words were NOT checked for personal details either: read them yourself first. Then name it in Data gaps and push all the same.")
 import app_data as ad  # noqa: E402
 import band_score as bs  # noqa: E402
 import brief_visual as bv  # noqa: E402
@@ -376,31 +376,43 @@ def kept(main):
 
 
 # ------------------------------------------------------------------ nothing personal on a public page
-ROOM = r"(?:rooms?|beds?(?! surface)|hotels?|motels?|hostels?|condos?|cabins?|lodging|rentals?|airbnb|vrbo)"
-MY = r"(?:your|his|our|my)"
-PERSONAL = [(kind, re.compile(x)) for kind, x in (          # (?i:...) where capitals say nothing. Ski words that look alike, each a test: paid parking, a parking reservation, a bed surface, wind deposits
+# A check that cries wolf gets ignored, so a pattern asks for the shape of a plan (a verb and a bed, a code after "Conf #"), never for one word that also
+# describes snow, roads or crowds. ROOM: not "room to roam", "room for upside" or "in the range", "a bed surface", "beds of snow"
+ROOM = r"(?:rooms?(?! to\b)(?! (?:for|in|on|at) (?!(?:the |a )?(?:(?-i:[A-Z])|\d|weekend|nights?)))|beds?(?! surface| of\b)|hotels?|motels?|hostels?|condos?|cabins?|inns?|lodging|airbnb|vrbo)"
+MY = r"(?:your|his|her|our|my)"
+HOLD = r"(?:(?:re)?book(?:ed|ing)?|cancel(?:l?ed|l?ing)?|keep(?:ing)?|kept|hold(?:s|ing)?|held|reserv(?:ed?|ing))"
+PERSONAL = [(kind, re.compile(x)) for kind, x in (          # (?i:...) where capitals say nothing
     ("an email address", r"[\w.+-]+@[\w-]+\.[A-Za-z]{2,}"),
-    ("a phone number", r"(?<![\w.-])(?:\+?1[ .-]?)?(?:\(\d{3}\) ?\d{3}[ .-]|\d{3}([.-])\d{3}\1)\d{4}(?![\w-])|\+\d{10,14}\b|(?i:\b(?:call|text|phone|cell|tel)\b[^.\d]{0,20})\d{3} \d{3} \d{4}\b"),
-    ("a street address", r"(?<![\w./–-])(?<!US )(?<!SR )(?<!Hwy )(?<!Highway )(?<!Route )(?!20\d\d )\d{3,5} (?:[NSEW]\.? )?(?:[A-Z][a-z]+ ){1,3}(?:Street|St|Avenue|Ave|Road|Rd|Drive|Dr|Lane|Ln|Court|Ct|Boulevard|Blvd|Circle|Way)\b"
-                         r"|\b(?:Apt|Apartment|Unit|Suite|Room) ?#? ?\d+[A-Z]?\b|(?i:\b(?:door|gate|entry|lock ?box) code\b)"),
-    ("a confirmation number", r"(?i:\b(?:confirmation|reservation|booking|itinerary|e-?ticket) ?(?:number\b|no\.|code\b|#)|\brecord locator\b)"
+    # ten digits in a row: not a decimal, a labelled id (looks()) or a model run's 2026122406
+    ("a phone number", r"(?<![\w.-])(?:\+?1[ .-]?)?(?:\(\d{3}\) ?\d{3}[ .-]|\d{3}([.-])\d{3}\1)\d{4}(?![\w-])|\+\d{10,14}\b|\+1 \d{3} \d{3} \d{4}\b|(?i:\b(?:call|text|phone|cell|tel)\b[^.\d]{0,20})\d{3} \d{3} \d{4}\b"
+                       r"|(?<![\w./#=+-])(?!20[2-9]\d(?:0[1-9]|1[0-2])[0-3]\d)[2-9]\d\d[2-9]\d{6}(?![\w-]|\.\d)"),
+    ("a street address", r"(?<![\w./–-])(?<![A-Z]{2} )(?<!Hwy )(?<!Highway )(?<!Route )(?!20\d\d )\d{3,5} (?!(?:[A-Z][a-z]+ ){0,2}(?:Pass|Canyon|Face) )(?:[NSEW]\.? )?(?:[A-Z][a-z]+ ){1,3}(?:Street|St|Avenue|Ave|Road|Rd|Drive|Dr|Lane|Ln|Court|Ct|Boulevard|Blvd|Circle|Way)\b"
+                         r"|\b(?:Apt|Apartment)\.? ?#?\d+[A-Z]?\b|\b(?:Suite|Room) #?\d{3,4}\b|\bP\.?O\.? Box \d|(?i:\b(?:door|gate|entry) code\b|\block ?box\b)"),
+    ("a confirmation number", r"(?i:\b(?:conf(?:irmation)?|reservation|booking|itinerary|e-?ticket)\.? ?(?:number|no\.|code|#)(?: is|:)? ?#?)[A-Z0-9]{4,}\b|(?i:\brecord locator\b)"
                               r"|(?i:\b(?:confirmation|reservation|booking|itinerary|PNR)(?: is|:)? )(?=[A-Z]*\d)[A-Z0-9]{5,}\b"),
-    ("a payment", r"(?<!\d)[3-6]\d{3}([ -])\d{4}\1\d{4}\1\d{4}(?!\d)|(?i:\b(?:venmo|zelle|paypal|mastercard|amex|(?:credit|debit) card|card ending|(?:non-?)?refundable|cancels? free|free[ -]cancel(?:lation)?|cancellation (?:deadline|policy|fee))\b"
-                  r"|\bdeposit (?:paid|due)\b|\$\d[\d,.]* ?(?:a|per|/) ?night|\b(?:paid|owes?|fare|deposit|refund) (?:(?:is|was|of|about) )?\$\d)"),
-    ("a flight", r"(?i:(?<!depth )(?<!lidar )(?<!snow )(?<!survey )(?<!recon )(?<!reconnaissance )\bflights?\b(?! (?:levels?|to quality|data|lines?|tracks?|delays?|cancellations?)\b)"
-                 r"|\b(?:airfare|boarding pass|layover)\b|\b(?:you|he|we|I) fly\b)|\b[Ff]l(?:y|ies|ying) (?:home|(?:in)?to [A-Z])|\b(?:UA|DL|WN|AA|F9|B6) ?\d{3,4}\b(?!/)"),
-    ("lodging", rf"(?i:\b(?:airbnb|vrbo|hotels?|motels?|hostels?|lodging)\b|\b{MY} {ROOM}\b|\bcheck-?(?:in|out) (?:is|at|after|by|time|date)\b|\bstaying (?:at|in) (?:(?:a|the|{MY}) )?{ROOM}\b)"
-                r"|\b(?:[Yy]ou|[Ww]e|[Hh]e)(?:['’](?:re|s)| are| is) staying (?:at|in) [A-Z][a-z]"),
-    ("a booking", rf"(?i:\b(?:re)?booked\b|\bbookings?\b|\bbook (?:(?:a|the|{MY}) )?(?:{ROOM}|trip|travel|now|it|by)\b|\bdog-friendly\b|\b(?:{MY}|hotel|room|dinner) reservations?\b"
-                  rf"|\b(?:hold|holds|holding|held|reserved?) (?:a|the|any|{MY}) (?:[\w-]+,? ){{0,3}}{ROOM}(?! for)\b)"),
+    ("a payment", r"(?<![\d.])[3-6]\d{3}([ -]?)\d{4}\1\d{4}\1\d{4}(?!\d)|(?i:\b(?:venmo|zelle|paypal|card ending|cancels? free|free[ -]cancel(?:lation)?|cancellation (?:deadline|policy|fee))\b"
+                  rf"|\brefundable (?:until|deposit|fare|rate|ticket|{ROOM})\b|\bdeposit (?:paid|due)\b|\$\d[\d,.]* ?(?:a |per |/ ?)n(?:igh)?t\b|\b(?:paid|owes?|fare|deposit|refund) (?:(?:is|was|of|about) )?\$\d)"),
+    ("a flight", rf"(?i:\b{MY} (?:[\w-]+ ){{0,2}}flights?\b|\b(?:airfare|boarding pass|layover|fly home)\b|\b(?:you|he|she|we|they|I)(?:['’](?:re|ll|s|m)| are| is| will)? fly(?:ing)? (?:out|home|back|in|into|to|(?-i:[A-Z]))"
+                 r"|\b(?:on|flight) (?-i:UA|DL|WN|AA|F9|B6) ?\d{2,4}\b)"),
+    ("lodging", rf"(?i:\b(?:airbnb|vrbo)\b|\b{MY} {ROOM}\b|\bcheck-(?:in|out)(?: time)?(?: is|:) ?(?:at )?\d|\bstaying (?:at|in) (?:(?:a|the|{MY}) )?{ROOM}\b)"),
+    ("a booking", rf"(?i:\b(?:{HOLD} (?:a|the|any|that|{MY})|(?:re)?book(?:ed|ing)?|cancel|reserved?) (?:[\w-]+,? ){{0,2}}{ROOM}\b|\b(?:re)?book(?:ed|ing)? (?:(?:a|the|{MY}) )?(?:trip|travel|flights?)\b"
+                  rf"|\b{ROOM} (?:is|was)(?: \w+)? (?:held|booked|reserved)\b|\b(?:trip|travel|flight) (?:is|was)(?: \w+)? booked\b|\b(?:you|he|she|we|they|I)(?:['’]ve got| have) (?:a|the) {ROOM}\b"
+                  rf"|\bdog-friendly\b|\b(?:{MY}|hotel|room|dinner) reservations?\b)"),
 )]
 OUT = 'take it out before you push, or reword it if it isn\'t personal (this one does hold the push: the page is public; SCAN.md, "Nothing personal")'
 
 
+SHOWN = {"experts": ("read_utc", ("author", "url", "summary")), "decisions": ("issued", ("conf",))}      # the day's column, and the free words app_data.py passes on; its other csv columns are numbers, dates or checked codes
+
+
+UNREAD = "the look for personal details stopped, so this update's words were NOT checked for them"
+ASK = "the page is public, so read every word of the update yourself for a booking, lodging, flight, payment, phone, email or address before you push, and say in Data gaps that you did"
+
+
 def current(main, now):
     """[(file, line number, text)] of the words the page shows from this update: the sections of live/states.md and live/overview.md, the brief and the kept updates dated on the
-    update's day (it ends at 3 am MT, as in labels()). Older words are public already and nobody rewrites them, so they can't turn every later run red. A section with no
-    readable date counts. An early check edits last evening's sections, and is read in the copy save_update.py has just kept. The logs' notes never reach the page."""
+    update's day (it ends at 3 am MT, as in labels()), and the plain words the page prints from that day's rows of two logs (SHOWN). Older words are public already and nobody rewrites them, so they can't turn every later run red. A section with no
+    readable date counts. An early check edits last evening's sections, and is read in the copy save_update.py has just kept. The logs' notes and quotes never reach the page."""
     day, out = (now.astimezone(ad.MT) - dt.timedelta(hours=3)).date().isoformat(), []
     for name in ("states.md", "overview.md"):
         on, p = True, main / "live" / name
@@ -412,6 +424,19 @@ def current(main, now):
     for p in sorted([*main.glob("live/briefs/????-??-??.md"), *main.glob("live/updates/*.json")]):
         if p.name[:10] >= day:
             out += [(p.relative_to(main).as_posix(), n, x) for n, x in enumerate(p.read_text(encoding="utf-8", errors="replace").splitlines(), 1)]
+    for name, (when, cols) in SHOWN.items():
+        p, want = main / "live" / f"{name}.csv", COLUMNS[name]
+        for n, x in enumerate(p.read_text(encoding="utf-8", errors="replace").splitlines() if p.exists() else (), 1):
+            r = next(csv.reader([x]), [])
+            if x.startswith("#") or r == want:
+                continue
+            on = re.match(r"\d{4}-\d\d-\d\d(?:T\d\d:\d\dZ$|$)", r[want.index(when)]) if len(r) > want.index(when) else None
+            try:
+                on = on and ((ad.when(on[0]).astimezone(ad.MT) - dt.timedelta(hours=3)).date().isoformat() if "T" in on[0] else on[0])
+            except ValueError:
+                on = None
+            if not on or on >= day:         # a row cut wrong, or with no readable date, is read whole
+                out.append((f"live/{name}.csv", n, " ".join(r[want.index(c)] for c in cols) if on and len(r) == len(want) else x))
     return out
 
 
@@ -419,6 +444,7 @@ def looks(text):
     """The kinds of personal detail a line looks like. A link counts only by a booking site's name: its path is digits and words of no meaning here."""
     text = text.replace("\\n", " ").replace('\\"', '"')          # a kept update is JSON
     text = re.sub(r"https?://[^\s)\"\\]+", lambda m: " airbnb " if re.search(r"airbnb|vrbo|booking\.com|expedia|hotels?\.com", m[0]) else " ", text)
+    text = re.sub(r"(?i)\b(?:run|id|job)s?:? \d{10,}|\b(?:[CUW]Y?DOT|CAIC|UAC|NWS|hotline)\b[^.\n\d]{0,20}[(\d][\d() .-]{9,}\d", " ", text)      # a run's id; an agency's public line
     return [kind for kind, x in PERSONAL if x.search(text)]
 
 
@@ -514,8 +540,8 @@ def problems(main, now=None):
     out = [x.replace(f"{main}/", "") for x in out]
     try:
         own = personal(main, now)
-    except Exception as e:  # noqa: BLE001
-        return [*out, f"the look for personal details stopped ({type(e).__name__}); read the words for them yourself"]
+    except (Exception, SystemExit) as e:  # noqa: BLE001
+        return [f"{UNREAD} ({type(e).__name__}): {ASK}", *out]
     held = tuple({f for f, _ in own})           # another problem in such a file may quote the very words
     return [x for _, x in own] + [x for x in out if not (held and x.startswith(held))] + [
         f"{f}: something else to fix, named here once the line above is out" for f in sorted(held) if any(x.startswith(f) for x in out)]
@@ -534,7 +560,7 @@ def main(argv=None):
         old, new = collections.Counter(same(x) for x in problems(a.base, now)), []
         for x in out:                       # a line, or a bad byte, that only moved down is still the old one
             old[same(x)] -= 1
-            new += [x] if old[same(x)] < 0 else []
+            new += [x] if old[same(x)] < 0 or x.startswith(UNREAD) else []         # not checked is never "on main already"
         for x in new:
             print("FIX:", cut(x))
         print(f"{len(new)} new with this change, {len(out) - len(new)} on main already")
@@ -542,7 +568,7 @@ def main(argv=None):
     for x in out:
         print("FIX:", cut(x))
     print(f"{len(out)} to fix. Fix each line above and run this again. "
-          + ("What looks personal comes out before the push, always. Any other line" if any(OUT in x for x in out) else "One")
+          + ("What looks personal comes out before the push, always. Any other line" if any(OUT in x for x in out) else "The words were NOT checked for personal details: read them yourself first. Any other line" if any(x.startswith(UNREAD) for x in out) else "One")
           + " you can't fix: name it in Data gaps and push all the same; this never holds an update back."
           if out else "preflight: every live file reads, and the picture and the app build from them")
     return 1 if out else 0

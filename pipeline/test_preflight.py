@@ -285,18 +285,26 @@ def test_a_padded_value_is_named():
 # Every person, number and place of stay below is made up.
 PRIVATE = {
     "an email address": ["Write to pat.sample@example.com first."],
-    "a phone number": ["Call 303-555-0142.", "The desk is (307) 555-0142", "Text them at 303 555 0142", "+13035550142"],
-    "a street address": ["Park at 1420 Sample Hollow Road.", "It is 118 N. Maple St, side door", "Apt 4B", "the door code is on the fridge"],
-    "a confirmation number": ["Confirmation: QX7T2P", "reservation number to follow", "booking #88213", "record locator in the mail"],
-    "a payment": ["4000 1234 5678 9010", "A free-cancel bed for Friday", "It cancels free until Sunday", "about $140 a night", "You paid $310", "the deposit is $90", "non-refundable"],
-    "a flight": ["Your flight lands at 9 pm", "A Friday night flight, then ski", "you fly Thursday", "Fly home Sunday", "flying into Boise", "on UA 1234"],
-    "lodging": ["an Airbnb in town", "The hotel is close", "your room is ready", "you're staying in Boise", "check-in is 4 pm", "staying at the condo", "https://www.airbnb.com/rooms/1"],
-    "a booking": ["The trip is booked.", "Book a room by Friday", "hold a cheap, quiet room", "a dog-friendly place", "your dinner reservation"]}
+    "a phone number": ["Call 303-555-0142.", "The desk is (307) 555-0142", "Text them at 303 555 0142", "+13035550142", "Ring +1 303 555 0142", "Reach me at 3035550142."],
+    "a street address": ["Park at 1420 Sample Hollow Road.", "It is 118 N. Maple St, side door", "Apt 4B", "the door code is on the fridge", "PO Box 114", "it is in the lockbox"],
+    "a confirmation number": ["Confirmation: QX7T2P", "reservation number is 88213", "booking #88213", "Conf #QX7T2P", "Conf. no. 884213", "record locator in the mail"],
+    "a payment": ["4000 1234 5678 9010", "A free-cancel bed for Friday", "It cancels free until Sunday", "about $140 a night", "$99/nt at the inn", "You paid $310", "the deposit is $90", "a non-refundable rate"],
+    "a flight": ["Your flight lands at 9 pm", "you fly Thursday", "Fly home Sunday", "we're flying into Boise", "on UA 1234"],
+    "lodging": ["an Airbnb in town", "your room is ready", "check-in is 4 pm", "staying at the condo", "https://www.airbnb.com/rooms/1"],
+    "a booking": ["The trip is booked.", "Book a room by Friday", "hold a cheap, quiet room", "a dog-friendly place", "your dinner reservation", "Cancel the room by Dec 27.",
+                  "Keep the Victor room.", "The bed is still held for Jan 1.", "A room is held for New Year.", "We have a room for Dec 31 to Jan 3."]}
 SKI = ["The lodge stake reads 12\" and Interlodge ended at 9 am.", "The Alta Lodge side skis best.", "A flight to quality: north trees.", "Flight levels near 500 mb; the NASA snow-depth flight of Apr 19.",
        "SLC flight delays are likely.", "Paid parking is $30 and a parking reservation is needed.", "Reservations to park open Tuesday.", "The storm books a second round.", "By the book: cold, then deep.",
        "Snow levels staying at 7,000 ft; we're staying with 6\".", "I'm holding a 10\" call at the bowl.", "The crust will hold a slick bed surface for weeks.", "Winds deposit snow on east faces; a deposit of 4\".",
        "Check in after the 12z runs.", "Confirmation: NBM and HRRR agree.", "Heights 500-700 1000, runs 1200 1800 0000 0600.", "US 40 Berthoud Pass Road, SR 210 Canyon Road and Dec 26 Teton Pass Road are open.",
-       "Since 2026 Teton Pass Road closes less.", "B6 335/155 rows.", "A suite of models; our suite agrees.", "Snow starts to fly Friday, flying in the wind.", "[Report](https://example.com/a/303-555-0142/x@y.com)", "a free day; cancel the WATCH"]
+       "Since 2026 Teton Pass Road closes less.", "B6 335/155 rows.", "A suite of models; our suite agrees.", "Snow starts to fly Friday, flying in the wind.", "[Report](https://example.com/a/303-555-0142/x@y.com)", "a free day; cancel the WATCH",
+       # the review of PR 215: figures of speech, research flights, crowds, roads and public phone lines
+       "The pattern is booked for another round Sunday.", "Winter is booking a return trip.", "Book it: a cold trough lands Saturday.", "Lapse rates text book now.", "Booked-out parking: no booking needed for lifts.",
+       "Your room to roam is on the back side.", "We hold a little room for more, some room in the range.", "Holding the lower-density beds of snow for Sunday.", "Hurricane Hunter flights and the NWS flight sampled the trough.",
+       "Flurries will be flying into Utah by noon; the jet core flies to Wyoming.", "Denver airport flights may be delayed.", "UA 700 mb winds; AA 1200 guidance; B6 0012 run.", "Lodging sells out and the motels of Victor fill.",
+       "Hotel rates aside, hotels are booked solid.", "Snowbird lodging guests are under Interlodge.", "Confirmation number one: the ECMWF trended wetter.", "The crust is non-refundable, as they say.",
+       "Above 10500 Loveland Pass Road turns slick; 100 North Face Road.", "WY 390 Moose Wilson Road is icy.", "Unit 3 of the closures.", "The CAIC hotline (303) 555-0100 and CDOT's recorded line 303-555-0111.",
+       "Check-out time for the storm is Sunday.", "If you're staying in Colorado, ski Copper.", "39.8868123456, -105.7625123456", "run 9876543210 of 2026122406, 1798765432"]
 
 
 def test_personal_words_are_told_from_ski_words():
@@ -330,6 +338,29 @@ def test_personal_words_hold_the_push_and_are_never_printed():
             assert f"FIX: {f} line {n}: looks like a phone number and a confirmation number; " in said, (f, n, said)
         assert not re.search("QX7T2P|0142|555", said), said
         assert f"{BRIEF}: something else to fix" in said and "What looks personal comes out before the push, always." in said, said
+
+
+def test_todays_words_in_the_logs_are_read():
+    """The expert summaries the page prints under "What the forecasters say", and a call's confidence."""
+    row = lambda read, said, more="": f"2026-12-23T16:00Z,{read},morning,steenburgh,Jim,utah,https://example.com/p,,{said},{more}{',' * 14}\n"  # noqa: E731
+    n = last(X)[0] + 1
+    for read, day in (("2026-12-23T16:30Z", 1), ("2026-12-24T07:30Z", 1), ("2026-12-23T07:30Z", 0), ("soon", 1), ("2026-13-45T16:30Z", 1)):
+        out = [x for x in run((X, None, row(read, f'"{SECRET}"'))) if "looks like" in x]
+        assert len(out) == day and all(x.startswith(f"{X} line {n}: looks like a phone number and a confirmation number") for x in out), (read, out)
+    assert not any("looks like" in x for x in run((X, None, row("2026-12-23T16:30Z", "Dry.", f'"{SECRET}"')))), "a quote stays in the log"
+    assert any("looks like" in x for x in run((X, None, row("2026-12-23T16:30Z", SECRET, ",,,")))), "a row cut wrong is read whole"
+    call = "call,2026-12-23,10:00,Colorado,CO070,,2026-12-24,2026-12-24,2026-12-24,WATCH,your hotel,3,m5,x/scan,,,,a note"
+    assert any(x.startswith(D) and "looks like lodging" in x for x in run((D, None, call + "\n")))
+
+
+def test_a_look_that_stops_says_the_words_were_not_checked():
+    said = io.StringIO()
+    with tempfile.TemporaryDirectory() as t, mock.patch.object(pf, "looks", side_effect=ValueError(SECRET)), contextlib.redirect_stdout(said), contextlib.redirect_stderr(said):
+        assert pf.main(["--main", str(sample(t)), "--now", "2026-12-23T18:00Z"]) == 1
+        code, pr = against_main(lambda main: None, lambda main: None)
+    for x in (said.getvalue(), pr):
+        assert "words were NOT checked for them (ValueError)" in x and "0142" not in x, x
+    assert "read them yourself first" in said.getvalue() and code == 1 and "1 new with this change" in pr, (code, pr)
 
 
 def test_words_of_an_earlier_day_are_not_named_again():
@@ -394,7 +425,7 @@ def test_a_crash_is_one_line_and_never_holds_an_update_back():
             (pipe / f).write_text(s + "\n" + new if old is None else s.replace(old, new, 1), encoding="utf-8")
             p = subprocess.run([sys.executable, str(pipe / "preflight.py"), "--main", str(DAY)], capture_output=True, text=True)
         assert p.returncode == 1 and p.stderr == "" and p.stdout.count("\n") == 1, (f, p)
-        assert p.stdout.startswith("FIX: preflight itself stopped") and "push all the same" in p.stdout, p.stdout
+        assert p.stdout.startswith("FIX: preflight itself stopped") and "push all the same" in p.stdout and "NOT checked for personal details" in p.stdout, p.stdout
 
 
 def against_main(ours, theirs):
