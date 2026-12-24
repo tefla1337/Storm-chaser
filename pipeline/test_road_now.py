@@ -106,6 +106,9 @@ def test_the_steps_read_the_roads_for_him():
               "Closures not known", "[warning](SCAN.md#warnings)"):
         assert x in early, x
     assert "READING COTRIP" in rn.__doc__
+    assert "only if its `day` is today" in early
+    page = (here.parent / "app" / "app.js").read_text(encoding="utf-8").lower()
+    assert "check the road" not in page and "before you leave" not in page
     for s in (early, scan):
         assert "cotrip.org" not in s and "to open before" not in s and "No program can read" not in s
     for x in ("never tell him to check a road", "#### Warnings\n", "specific to this situation", "days 4 to 7 included", "Each CHECK BY HAND is fixed the same way, or answered in Data gaps, before the push"):
