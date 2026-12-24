@@ -132,6 +132,11 @@ def test_the_page():
     for x, says in ((300, "dense <span>10:1"), (200, "light <span>15:1"), (230, "<em><span>13:1")):
         its = page(runs(kept(30), None), water=wet(x))
         assert its.count(says) == 2 and its.count("<em><span>") + its.count("dense <") + its.count("light <") == 2 and "Infinity" not in its and "NaN" not in its, says
+    # a trace of snow on a trace of water, and water that rounds to none or below: no ratio
+    thin = {n: {now: {c: [[0 if i < 30 else 4 + (i >= 34) * 4 for i in range(61)]] * ar.MEMBERS[n] for c in ar.PLACES}} for n in ar.MEMBERS}
+    for x in (0, 1, -1):
+        its = page(thin, water=wet(x))
+        assert its.count("<em><span>") + its.count("dense <") + its.count("light <") == 0 and "Infinity" not in its and "NaN" not in its, x
     # a drop-down an ensemble, closed, with every member's line at both places
     assert got.count("<details") == 3 and " open>" not in got and got.count("<path") == 2 * sum(ar.MEMBERS.values()) + 2 * (3 + 3) * 2 + 3   # and 3 in the sample bar
     # snow in every step: the boxes add up to the total, the first and last hours included, in winter and in summer time

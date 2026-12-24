@@ -22,7 +22,7 @@ USUAL is an average 15 days from December to March: Alta's stake, winters 2019-2
 Beside the Utah Snow Ensemble at Alta it reads higher for the European (Dec 24 2026: 32" by Jan 2, theirs 24" from an earlier run; American 40" and 37").
 
 RATIO. `water` is the average member's water, so a day's snow over its water is that day's snow ratio. The page calls 11 to 1 or less dense and 15 to 1 or
-more light: two either side of Alta's usual 13.3, the median of 2004-2020 at the Collins stake (Tekoe, University of Utah, atmos.utah.edu a_tekoe.pdf).
+more light: two either side of Alta's usual 13.3, the median of 2004-2020 at the Collins stake, October to March, days of 4" or more (Tekoe, University of Utah, atmos.utah.edu a_tekoe.pdf).
 No such record was found for Jackson, so it gets Alta's cut-offs.
 
 LIMITS. The European single run's amount comes from total.json (9 km, raised by ONE). A run read while Open-Meteo swaps it for the next one is
@@ -181,7 +181,7 @@ def report(j):
         for d, a, b in days:
             row = [f"{n} {(m[n][:, b] - m[n][:, a]).mean():4.1f} ({100 * ((m[n][:, b] - m[n][:, a]) >= 3).mean():3.0f}%)" for n in names]
             fell, rain = (sum(x) for x in zip(*(((m[n][:, b] - m[n][:, a]).mean(), (j["water"][n][t][c][b] - j["water"][n][t][c][a]) / 100) for n in names)))
-            row.append(f"{fell / rain:.0f}:1" if fell >= 1.5 and rain else "-")
+            row.append(f"{fell / rain:.0f}:1" if fell >= 1.5 and rain > 0 else "-")
             out.append(f"    {d:%a} {d.month}/{d.day:<3} " + "  ".join(row) + (f"  {its(a, b)}" if at else ""))
         out.append(f"  Trend, the same days in the last {len(back)} runs, average:" if len(back) > 1 else "  Trend: only one run held yet.")
         for n in names if len(back) > 1 else ():

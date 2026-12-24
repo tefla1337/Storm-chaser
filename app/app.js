@@ -984,7 +984,7 @@
       const p = (v) => Math.max(0, Math.min(100, (100 * (v - low)) / (top - low))),
         one = lone(t, c),
         ticks = Array.from({ length: Math.round((top - low) / step) + 1 }, (_, i) => low + i * step),
-        /* the deterministic run is the European ensemble's control member: a third line in that ensemble's key, and a ring on its bar */
+        /* the deterministic run is the European ensemble's control member: a third line in that ensemble's key, and an upright line through its bar */
         single = () => {
           const [end, v] = one.at(-1),
             when = (ms, o) => `${wd(mtDay(ms))}${o ? ` ${mt(new Date(ms), o)}` : ` ${md(mtDay(ms))}`}`,
@@ -1028,7 +1028,9 @@
             [lo, hi] = [0.1, 0.9].map((q) => share(inches(t, c, to, from), q)),
             wet = snow > 0 || Math.round(hi) >= 1,
             /* inches of snow to one of water, and a word when it is well off Alta's usual 13 */
-            slr = snow > 0 ? Math.round((all(t, c, to) - all(t, c, from)) / (rain(t, c, to) - rain(t, c, from))) : 0;
+            fell = all(t, c, to) - all(t, c, from),
+            water = rain(t, c, to) - rain(t, c, from),
+            slr = snow > 0 && fell >= 0.5 && water > 0 ? Math.round(fell / water) : 0;
           return `<div${wet ? ` class="wet${snow > 8 ? " deep" : ""}" style="--q:${snow > 8 ? Math.min(100, 34 + snow * 4) : Math.round(8 + snow * 5.5)}%"` : ""}>${wd(d)} ${num(d)}<b>${wet ? `${snow}"` : "–"}</b>${wet ? `<small>${range([lo, hi])}</small>` : ""}${slr ? `<em>${slr <= 11 ? "dense " : slr >= 15 ? "light " : ""}<span>${slr}:1</span></em>` : ""}</div>`;
         })
         .join("")}</div><p class="sub">The bottom line is the snow ratio, inches of snow to one of water. Dense is 11:1 or less, light 15:1 or more. Alta's usual is about 13:1.</p>`;

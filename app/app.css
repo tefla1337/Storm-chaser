@@ -943,19 +943,20 @@ footer p {
 .every .cap {
   margin-top: 4px;
 }
-/* the deterministic run: a ring, in the European ensemble's key and on its bar */
-.ranges .facts .r::before,
-.ranges .plot .r {
-  box-sizing: border-box;
-  border: 3px solid var(--ink);
-  border-radius: 50%;
-  background: var(--bg);
+/* the deterministic run: an upright line, in the European ensemble's key and through its bar */
+.ranges .facts .r::before {
+  width: 4px;
+  height: 14px;
+  margin: 0 8px -2px 3px;
+  background: var(--ink);
 }
 .ranges .plot .r {
-  top: 15px;
-  width: 16px;
-  height: 16px;
-  margin-left: -8px;
+  top: 2px;
+  width: 4px;
+  height: 36px;
+  margin-left: -2px;
+  background: var(--ink);
+  box-shadow: 0 0 0 2px var(--bg);
 }
 .ranges .who small {
   display: block;
