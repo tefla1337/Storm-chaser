@@ -1090,7 +1090,7 @@
             )
             .join(
               "; ",
-            )}.${far.length ? ` ${far.map((c) => `${esc(D.sites[c].name)} is read at ${esc(D.sites[c].proxy)}`).join(", ")}, a few miles away.` : ""}</p>`
+            )}.${runs.some((t) => new Date(t) > new Date(`${days[0]}T12:00Z`) - 864e5) ? " Snow before a run began comes from the run before it." : ""}${far.length ? ` ${far.map((c) => `${esc(D.sites[c].name)} is read at ${esc(D.sites[c].proxy)}`).join(", ")}, a few miles away.` : ""}</p>`
         : `<p class="sub">No checked run in the last 36 hours.</p>`
     }</section>`;
   }
