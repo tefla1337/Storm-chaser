@@ -275,13 +275,27 @@ def test_words_after_the_last_brief_take_nothing_from_it():
     b = page["brief"]
     assert (b["day"], b["url"], b["issued"], b["regions"]) == ("2027-01-03", None, None, {}) and not any(b[k] for k in ("lead", "pmLead", "picture", "radar", "fell"))
     assert [x["ask"] for x in b["rows"]] == ["still free?"] and "Trough" not in json.dumps(page) and page["overview"]["overall"] is None
-    assert page["twice"] == {"start": "2027-01-03", "last": None}, "a missed update is said on the page with the 7 pm grading off too"
+    assert page["twice"] == {"start": "2027-01-03", "last": ("2027-01-03", "am")}, "on with the 7 pm grading off too; an update without Overall still came in"
     states.write_text("", encoding="utf-8")
     assert read()["brief"]["rows"] == []
     kept = ad.su.snapshot(d, dt.datetime(2027, 1, 4, 3, tzinfo=dt.timezone.utc), None)
     assert (kept["written"], kept["brief"]["day"], kept["brief"]["url"], kept["brief"]["lead"]) == ("2027-01-03", "2027-01-03", None, "")
     (d / "live/briefs/2027-01-03.md").write_text(BRIEF, encoding="utf-8")       # a brief again: read as ever
     assert read()["brief"]["url"].endswith("2027-01-03.md") and read()["twice"] is None
+
+
+def test_an_update_that_dated_only_the_states_ends_the_brief_too():
+    d, now = temp_main(), dt.datetime(2027, 1, 4, 3, tzinfo=dt.timezone.utc)
+    (d / "live/briefs/2027-01-02.md").write_text(BRIEF, encoding="utf-8")
+    (d / "live/overview.md").write_text("## Overall (2027-01-02, afternoon)\nLast week's.\n", encoding="utf-8")
+    states = d / "live/states.md"
+    states.write_text("## Utah (2027-01-03, afternoon)\n### Why\nNew.\n\n## Notes (2027-01-04)\nA day too far.\n", encoding="utf-8")
+    page = ad.build(d, NoGit(), now, d, online=False)
+    assert (page["written"], page["brief"]["day"], page["brief"]["url"], page["overview"]["overall"]) == ("2027-01-03", "2027-01-03", None, None)
+    assert page["states"]["utah"]["why"] == "New." and "Trough" not in json.dumps(page) and "Last week" not in json.dumps(page)
+    assert page["twice"] == {"start": "2027-01-03", "last": ("2027-01-03", "pm")}, "a date still to come is no update"
+    states.write_text("## Utah (2027-01-02, afternoon)\n### Why\nSame day.\n", encoding="utf-8")
+    assert ad.build(d, NoGit(), now, d, online=False)["brief"]["url"], "the brief's own day: it stands"
 
 
 def test_the_page_names_no_brief_where_there_is_none():

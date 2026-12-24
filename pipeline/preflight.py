@@ -119,9 +119,9 @@ def headings(main):
 
 
 def brief_done(main):
-    """live/states.md has a section dated after the newest brief: the brief has stopped (Jan 3 2027), so its old lines are nobody's to fix."""
+    """live/states.md or live/overview.md has a section dated after the newest brief: the brief has stopped (Jan 3 2027), so its old lines are nobody's to fix."""
     day = max((p.stem for p in main.glob("live/briefs/????-??-??.md")), default="")
-    return any(d > day for h in headings(main) for d in re.findall(r"\((\d{4}-\d\d-\d\d)", h))
+    return any(d > day for d, _ in ad.dated(main))
 
 
 def radar(main):

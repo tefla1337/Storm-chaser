@@ -9,7 +9,7 @@ Where each number comes from, so the page can never disagree with the brief:
 - Our forecast: live/forecasts.csv through brief_visual.calls(); band and odds by band_score.py. The newest issue day's
   calls with a report morning still to come (Mountain Time), the afternoon update included.
 - GO / WATCH: live/decisions.csv, each day's newest call for its region by its `issued` and `time` (stamp()), until the last ski day is over.
-- Words: live/overview.md and live/states.md, and the newest live/briefs/<day>.md, split at its own headings. Nothing is rewritten. Once they are of a later
+- Words: live/overview.md and live/states.md, and the newest live/briefs/<day>.md, split at its own headings. Nothing is rewritten. Once either is of a later
   day than the newest brief, the briefs have stopped: its text and link are left out (words()). Read off the dates, so no switch day is set here.
 - Forecasters: live/experts.csv, our short summary and the link of each forecaster's newest post, 48 h back.
 - Models by report morning, all 5 am to 5 am MST: NBM (app_maps.py's "sites", the same numbers as the snowfall map's labels), the
@@ -167,10 +167,15 @@ def brief(main):
 WORDS = {"Headline": "headline", "What changed": "changed", "Overall": "overall", "Long range": "long", "Colorado": "colorado", "Utah": "utah", "Wyoming": "wyoming", "AI and regular European": "ai"}
 
 
+def dated(main):
+    """[(day, "am" | "pm")] of every dated section of live/overview.md and live/states.md: an update that dated only one of them still wrote words."""
+    files = [p.read_text(encoding="utf-8") for p in (main / "live" / "overview.md", main / "live" / "states.md") if p.exists()]
+    return [(d, "pm" if pm else "am") for t in files for d, pm in re.findall(r"^## [^(\n]+\((\d{4}-\d\d-\d\d)(, afternoon|, evening)?[,)]", t, re.M)]
+
+
 def written_day(main, today):
-    """The day of the newest words: the newest brief's, or the newest section date in live/overview.md where that is later. None if nothing is."""
-    days, p = [p.stem for p in main.glob("live/briefs/????-??-??.md")], main / "live" / "overview.md"
-    days += re.findall(r"^## [^(\n]+\((\d{4}-\d\d-\d\d)[,)]", p.read_text(encoding="utf-8"), re.M) if p.exists() else []
+    """The day of the newest words: the newest brief's, or the newest section date (dated()) where that is later. None if nothing is."""
+    days = [p.stem for p in main.glob("live/briefs/????-??-??.md")] + [d for d, _ in dated(main)]
     return max((d for d in days if d <= today.isoformat()), default=None)
 
 
@@ -713,10 +718,11 @@ def build(main, git, now, maps, online=True):
     for h in odd:
         problems.append({"what": f"the section \u201c{h[:60]}\u201d of the write-up", "why": "heading not understood"})
     # The first graded day of the two updates and the newest one written, for the page's own "no update" note (app.js oldWords); None while off. Words with
-    # no brief of their own turn it on too: from then on the two updates are all there is, graded by the 7 pm rule or not
-    marker, no_brief = main / "live" / "overview.md", data["brief"] and not data["brief"]["url"]
+    # no brief of their own turn it on too: from then on the two updates are all there is, graded by the 7 pm rule or not. "last" goes by any section, so
+    # an update that left one out is not called missing over its own words
+    no_brief = data["brief"] and not data["brief"]["url"]
     start = min(filter(None, (sf.STANDING_START and sf.STANDING_START.isoformat(), no_brief and data["written"])), default=None)
-    data["twice"] = start and {"start": start, "last": sf.update_written(marker.read_text(encoding="utf-8")) if marker.exists() else None}
+    data["twice"] = start and {"start": start, "last": max((u for u in dated(main) if u[0] <= today.isoformat()), default=None)}
     part("calls", lambda: our_calls(main, today), (None, {}, []))
     part("decisions", lambda: decisions(main, today), {})
     part("experts", lambda: experts(main, now), {})

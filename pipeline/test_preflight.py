@@ -176,6 +176,9 @@ def test_the_brief_is_checked_until_it_stops():
     same, later = with_states(STATES, lead, odd), with_states(STATES.replace("2026-12-23", "2026-12-24"), lead, odd, now=NOW + dt.timedelta(days=1))
     assert len([x for x in same if x.startswith(BRIEF)]) == 2, same
     assert later == [], later
+    # an update that dated only the overview: the states are named, and no brief, least of all one of today that nobody wrote
+    half = with_states(STATES, lead, odd, (O, "## Overall (2026-12-23)", "## Overall (2026-12-24)"), now=NOW + dt.timedelta(days=1))
+    assert any(x.startswith("live/states.md") for x in half) and not any("live/briefs/" in x for x in half), half
 
 
 def test_forecasts():
