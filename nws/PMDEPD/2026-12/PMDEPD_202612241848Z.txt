@@ -1,0 +1,129 @@
+FXUS02 KWBC 241848
+PMDEPD
+
+Extended Forecast Discussion
+NWS Weather Prediction Center College Park MD
+148 PM EST Thu Dec 24 2026
+
+Valid 12Z Sun Dec 27 2026 - 12Z Thu Dec 31 2026
+
+
+...A series of systems will bring significant mountain snow and 
+coastal rain to the West Coast...
+
+...Major East Coastal Storm with heavy rain, high wind/waves and 
+interior snow threats up through the Northeast early next week...
+
+
+...Overview...
+
+This forecast period begins Sunday with an active southern stream 
+through the Southeast, expected to support a deepening East Coast 
+storm early next week. This likely brings heavy rain/wind/waves and
+interior snows from the Mid-Atlantic northward to the Northeast. 
+Meanwhile, a series of powerful Pacific storms will keep conditions
+highly unsettled and wet/windy for the Northwest and California 
+through the period and beyond, with heavy rains, significant 
+mountain snows and high winds/waves.
+
+
+...Guidance/Predictability Assessment...
+
+Confidence has increased for major East Coast storm development 
+early next week. There remains some uncertainty on the timing of 
+the system and exactly how close to the coast the storm actually 
+tracks, which would impact the snowfall axis across the Northeast.
+Despite uncertainty, there is high confidence for an impactful and
+deep storm to move up the East Coast Sunday-Tuesday next week.
+
+The guidance also continues to agree that the Northwest/California
+will remain quite stormy through the period, and beyond per latest
+forecasts from the Climate Prediction Center. This features highly
+amplified mean troughing anchored off the West Coast, sending in a
+series of shortwaves and anomalous atmospheric rivers into the 
+region. Timing of these systems remains less certain, but 
+confidence has increased for a significant series of storms and 
+very heavy rainfall and mountain snow for especially California and
+the Sierra Nevada.
+
+Favor a composite of better than normally clustered models,
+ensembles and machine learning guidance through much of the period,
+but leaning more toward the most cycle to cycle consistent 
+ensemble means into later next week. This acts to maintain good 
+product and threat messaging continuity for a busy holiday season.
+
+
+...Weather/Hazards Highlights...
+
+An energetic shortwave digging into the Southeast on Sunday will 
+induce coastal low genesis off the East Coast next Sunday, with a 
+possibly rapidly deepening low pressure center that tracks up the 
+Mid- Atlantic and Northeast coasts Monday into Tuesday. Lingering 
+track/detail uncertainty has implications on impacts across these 
+regions early next week, especially with winter areas. But still, 
+the trend has been for a stronger storm which likely brings heavy 
+coastal rain, inland snow, gusty winds and maritime hazards. Cold 
+flow behind the departing system Tuesday into Thursday will support
+an extended period favorable for lake effect snows. There is also
+a signal in some guidance supporting shortwave initiating weak 
+secondary wave developent on a trailing front through the cooled 
+eastern U.S. into next midweek to keep and eye on for validity.
+
+Out West, the pattern remains active through at least the medium 
+range period with a series of Atmospheric Rivers. The first of the 
+period arrives Monday with some modest coastal rain and mountain 
+snow for the Northwest into northern California. By Tuesday, mean 
+troughing anchored off the West Coast will send several waves of 
+channeled moisture into especially California resulting in a 
+multi-day period of heavy rainfall, even into southern California,
+and significant snowfall for the Sierra Nevada. Gusty winds and 
+high waves will accompany this system, with flooding a threat for 
+especially small streams, urban areas, and burn scars. There is
+also a growing signal showing quite an amomalously wet atmospheric
+river to fuel activity into California by next midweek to monitor.
+
+
+Santorelli/Schichtel
+
+
+Additional 3-7 Day Hazard information can be found on the WPC 
+medium range hazards outlook chart at: 
+https://www.wpc.ncep.noaa.gov/threats/threats.php
+
+WPC medium range 500mb heights, surface systems, weather grids, 
+quantitative precipitation forecast, excessive rainfall outlook, 
+winter weather outlook probabilities, heat indices and Key Messages
+are at:
+
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst500_wbg.gif 
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst_wbg_conus.gif 
+https://www.wpc.ncep.noaa.gov/5km_grids/5km_gridsbody.html 
+https://www.wpc.ncep.noaa.gov/qpf/day4-7.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ero 
+https://www.wpc.ncep.noaa.gov/wwd/pwpf_d47/pwpf_medr.php?day=4 
+https://www.wpc.ncep.noaa.gov/heat_index.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ovw
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+$$
