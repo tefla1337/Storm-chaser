@@ -127,6 +127,25 @@ def test_alerts_keep_the_offices_words_and_only_these_regions():
     assert "not read" in ec.alert_lines({"colorado": ["CABTP"]}, NOW, down)[0]
 
 
+def test_a_place_with_no_alert_answer_is_named_and_never_none():
+    gone = {ec.days.ROUTES["colorado"]["points"]["Vail Pass"], tuple(ec.days.av.sites()["CABTP"][1][k] for k in ("lat", "lon"))}
+
+    def silent(places, found=()):
+        def get(lat, lon):
+            if (lat, lon) in places:
+                raise OSError("x")
+            return list(found)
+        return get
+    ask = lambda get, **s: ec.alert_lines(s or {"colorado": ["CABTP", "CO070"]}, NOW, get)  # noqa: E731
+    assert ask(silent(gone)) == ["- alerts not read for Vail Pass, Winter Park"], "no 'none' beside a gap"
+    a = {"event": "Winter Storm Warning", "status": "Actual", "messageType": "Alert", "onset": "2026-12-21T22:55:00-07:00", "ends": "2026-12-22T17:00:00-07:00"}
+    got = ask(silent(gone, [a]))
+    assert len(got) == 2 and "Winter Storm Warning" in got[0] and got[1] == "- alerts not read for Vail Pass, Winter Park", got
+    drive = set(ec.days.ROUTES["colorado"]["points"].values())
+    assert ask(silent(drive), colorado=[]) == ["- alerts not read for any place in Colorado"]
+    assert ask(silent(drive), utah=["CLN"]) == ["- none on the drive or at the resorts"], "a gap in a region not asked about"
+
+
 if __name__ == "__main__":
     for k, f in list(globals().items()):
         if k.startswith("test_"):

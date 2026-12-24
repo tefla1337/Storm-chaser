@@ -144,15 +144,17 @@ def alert_lines(sites, now, get=days.get_alerts):
     at = days.av.sites()                 # {code: (name, the resort's own point)}
     where = {k: {c: (at[c][1]["lat"], at[c][1]["lon"]) for c in v} for k, v in sites.items()}
     try:
-        found = [x for x in days.alerts(where, now, keep) if x["region"] in sites]
+        found, missed = days.alerts(where, now, keep)
     except Exception as e:  # noqa: BLE001
         return [f"- NWS alerts not read ({type(e).__name__})"]
     out = []
-    for x in found:
+    for x in (x for x in found if x["region"] in sites):
         a, b = (ad.when(x[k]).astimezone(MT) for k in ("from", "to"))
         said = " ".join(re.sub(r"\s+", " ", m[1]).strip() for d in text.get((x["event"], ad.when(x["from"])), ()) for k in ("WHAT", "IMPACTS")
                         if (m := re.search(rf"\* {k}\.\.\.(.*?)(?=\n\s*\n|\n\* |\Z)", d, re.S)))
         out.append(f"- {x['event']}, {a:%a %-H:%M} to {b:%a %-H:%M}: {', '.join(x['on'] + [NAMES[c] for c in x['at']])}. {said}")
+    for k in (k for k in sites if k in missed):
+        out.append("- alerts not read for " + (f"any place in {ad.REGIONS[k]['name']}" if missed[k] is True else ", ".join(NAMES.get(n, n) for n in missed[k])))
     return out or ["- none on the drive or at the resorts"]
 
 

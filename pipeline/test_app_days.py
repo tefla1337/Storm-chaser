@@ -126,10 +126,28 @@ def test_alerts_are_grouped_by_drive_and_past_ones_dropped():
 
     def get(lat, lon):
         return [a, over, test, gone] if lat in (39.68, 39.53, 39.5) else [no_end] if lat == 43.497 else []
-    x, y = ad.alerts({"colorado": {"CO070": (39.5, -106)}}, NOW, get)
+    (x, y), missed = ad.alerts({"colorado": {"CO070": (39.5, -106)}}, NOW, get)
+    assert missed == {}
     assert x == {"region": "colorado", "event": "Winter Storm Warning", "from": "2026-12-23T00:00Z", "to": "2026-12-24T00:00Z",
                  "on": ["Eisenhower Tunnel", "Vail Pass"], "at": ["CO070"]}
     assert (y["region"], y["event"], y["to"], y["on"]) == ("wyoming", "Wind Advisory", "2026-12-23T13:00Z", ["Teton Pass"])
+
+    def some(lat, lon):
+        if lat in (43.497, 39.5):
+            raise OSError("502")
+        return get(lat, lon)
+    (x,), missed = ad.alerts({"colorado": {"CO070": (39.5, -106)}}, NOW, some)          # one place without an answer doesn't hide the rest, and is named
+    assert (x["on"], x["at"], missed) == (["Eisenhower Tunnel", "Vail Pass"], [], {"colorado": ["CO070"], "wyoming": ["Teton Pass"]})
+    def none_in_utah(lat, lon):
+        if lat == 40.57:
+            raise OSError("502")
+        return []
+    assert ad.alerts({}, NOW, none_in_utah) == ([], {"utah": True})                      # nothing answered on that drive: not "no alerts at the places that answered"
+    try:
+        ad.alerts({}, NOW, lambda *a: (_ for _ in ()).throw(OSError("502")))
+        raise AssertionError("no answer at all isn't \"no alerts\"")
+    except OSError:
+        pass
 
 
 # ------------------------------------------------------------------ the answer

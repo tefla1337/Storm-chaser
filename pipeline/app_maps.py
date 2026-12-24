@@ -104,12 +104,12 @@ STAKE = {c: next(x["stake_ft"] for x in v if x["primary"]) for c, v in json.load
 NBM_CELL = {"JHRV": {"lat": 43.585, "lon": -110.885}, "GTFM": {"lat": 43.773, "lon": -110.920}}
 
 
-def get(url, span=None, tries=4):
-    """Bytes of url (or of an inclusive byte span); None on 404. A short answer to a span is an error, never used."""
+def get(url, span=None, tries=4, wait=60):
+    """Bytes of url (or of an inclusive byte span); None on 404. A short answer to a span is an error, never used. wait: seconds without a byte."""
     for k in range(tries):
         try:
             req = urllib.request.Request(url, headers={"Range": f"bytes={span[0]}-{span[1]}"} if span else {})
-            with urllib.request.urlopen(req, timeout=60) as r:
+            with urllib.request.urlopen(req, timeout=wait) as r:
                 b = r.read()
             if span and len(b) != span[1] - span[0] + 1:
                 raise OSError(f"got {len(b)} bytes, wanted {span[1] - span[0] + 1}")
@@ -651,7 +651,10 @@ def snow(out, now, force, run=None):
     for k in range(1 if run else 36):
         run = want - dt.timedelta(hours=k)
         days = snow_hours(run)
-        if posted(run, days[-1][1][-1][1]):
+        if not posted(run, days[-1][1][-1][1]):
+            continue
+        # NOAA doesn't always post the hours in order: until they are all there, the run before is the newest
+        if all(old_run(out / f"snow-{k}.json") == iso(run) for k in REGIONS) or all(posted(r, f) for _, ps in days for r, f in ps if r == run):
             break
     else:
         raise RuntimeError("no complete NBM run " + (iso(want) if k == 0 else "in the last 36 h"))
