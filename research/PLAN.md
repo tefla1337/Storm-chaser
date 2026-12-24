@@ -2306,6 +2306,7 @@ Printed beside, no reading: H against N, U against H, 6"+ mornings, by region, t
 
 **Order of work.** (1) These rules, reviewed. (2) The fetch and one script with tests on invented data: windows at both clocks; a missing hour or an estimated report drops the row for every member of the pair; a warm window makes U equal R and a tie in pair 3; a storm of win, tie, win is one
 vote; no storm spans the two periods; the counts step prints no error. Pair, vote and storm code comes from `pipeline/utah_rrfs_score.py`. (3) Counts only: rows, storms, reports missing. (4) One run where the private files are, one reading in `research/backtest.md`.
+**Done Dec 24:** script reviewed at 0ecf7665, then read once. Day 1: pair 1 leaned to UN, a hint and no weight; pairs 2 and 3 not shown. Day 2: none shown (`research/backtest.md`, "Past RRFS snow at Utah's ratio").
 
 ## Order
 1. Done Dec 15: the archive probe; the Rendezvous Bowl record; the first extraction sample (result and next
@@ -2325,4 +2326,4 @@ vote; no storm spans the two periods; the counts step prints no error. Pair, vot
 11. Done Dec 22: §17's test of whether the ensembles warn of big days (`research/backtest.md`, "Do the ensembles warn of big days?"); its proposal waits for Aybars.
 12. Done Dec 23: §18's fall reading of RRFS and HRRR water (`research/backtest.md`, "RRFS and HRRR water this fall"); its winter check is due Jan 2 (`TODO.md`).
 13. Added Dec 24: §19's list of why Steamboat's summit beats our calls (design reviewed first, then the Dec 22 and 23 reading, then Test 1). Test 1 done Dec 24: not shown (`research/backtest.md`, "Does northwest flow make NBM miss low at Steamboat?"); Test 2 waits for a summit record.
-14. Added Dec 24: §20's backtest of past RRFS snow with Utah's ratio beside HRRR and NBM (rules reviewed first, then the fetch and script, then one run where `private/` is).
+14. Done Dec 24: §20's backtest of past RRFS snow with Utah's ratio beside HRRR and NBM (`research/backtest.md`, "Past RRFS snow at Utah's ratio"); its one hint goes to the Jan 3 review.
