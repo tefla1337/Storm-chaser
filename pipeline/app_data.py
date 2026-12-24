@@ -593,7 +593,12 @@ def read_light(maps, now):
 
 def read_wind(maps, now):
     import app_wind                         # as read_light
-    return app_wind.top(maps, now), app_wind.HILLS, app_wind.TOPS
+    feed = app_wind.top(maps, now)
+    try:
+        app_wind.keep(maps, feed, now)
+    except (OSError, KeyError, TypeError, ValueError) as e:          # a record for later: it must not cost the page its wind
+        print(f"::warning::the storm maps' morning feed was not kept: {type(e).__name__}: {e}")
+    return feed, app_wind.HILLS, app_wind.TOPS
 
 
 def updates(main, now, today, data, calls, m):

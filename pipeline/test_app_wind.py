@@ -157,6 +157,27 @@ def test_a_bad_read_never_replaces_a_whole_run_from_today():
         al.newest = was
 
 
+def test_a_storm_mornings_feed_is_kept_once():
+    """RUN is 5 am Mountain: 12 hours held since 4 pm and 11 to come before 4 pm."""
+    def feed(copper, jackson, run="2026-12-23T12:00Z"):
+        hours = lambda x: [{"t": am.iso(RUN + dt.timedelta(hours=h)), "snow": x, "mph": 20} for h in range(-20, 30)]
+        return {"run": run, "gaps": 0, "maps": {"copper": {"side": "good", "hours": hours(copper)}, "jackson": {"side": "good", "hours": hours(jackson)}}}
+    out = pathlib.Path(tempfile.mkdtemp()) / "data"
+    out.mkdir()
+    assert aw.keep(out, feed(0.2, 0.2), RUN - dt.timedelta(minutes=1)) is None and aw.keep(out, feed(0.2, 0.2), RUN + dt.timedelta(hours=6)) is None
+    assert aw.keep(out, feed(0.1, 0.12), RUN) is None and not (out / "storm-days").exists()                    # 2.4" and 2.9"
+    (out.parent / "maps").mkdir()
+    (out.parent / "maps" / "version.txt").write_text("abc123\n")
+    gap = lambda h: aw.keep(out.parent / "other", feed(0.2, 0.2) | {"gaps": 1}, RUN + dt.timedelta(hours=h))
+    (out.parent / "other").mkdir()
+    assert gap(3) is None and gap(4)["gaps"] == 1                                                                # 8 am: a whole feed may still come; 9 am: this one, then
+    got = aw.keep(out, feed(0.1, 0.2), RUN + dt.timedelta(hours=1))                                             # a later build can be the first with 3"
+    assert list(got["maps"]) == ["copper", "jackson"] and got["pages"] == "abc123" and got["maps"]["jackson"]["side"] == "good"
+    assert [h["t"] for h in got["maps"]["jackson"]["hours"]][::23] == ["2026-12-23T00:00Z", "2026-12-23T23:00Z"]
+    assert aw.keep(out, feed(0.5, 0.5, run="2026-12-23T18:00Z"), RUN + dt.timedelta(hours=5)) is None            # the morning's stays as it was
+    assert json.loads((out / "storm-days" / "2026-12-23.json").read_text()) == got
+
+
 def test_an_outage_is_given_up_on_early():
     """One reader at a time: with the build's own, a slow good hour can come after the fourth failure and be left alone too."""
     pool = aw.cf.ThreadPoolExecutor
