@@ -6,8 +6,10 @@
 The lists need no key or sign-in. The request says it is a script, and all nine answered that on Dec 23 2026; no robots.txt rules the addresses out
 (Copper and Snowbird have none). One that stops answering is left alone, not worked around. Each is read about every three hours from 6 am to 2 pm
 Mountain, or the next hour after a reading that failed; not later, because resorts mark runs closed from early afternoon (Highlands: 37 at 2:13 pm, 43 at 2:39).
-WHAT IS REFUSED, so a changed list can't pass as "all closed" or "nothing groomed": a list with a word the tables below don't know, with fewer than 80
-runs, with fewer than half of the map's runs in it, or with nothing open (before the lifts start; a whole mountain on hold looks the same). That mountain
+WHAT IS REFUSED, so a changed list can't pass as "all closed" or "nothing groomed": a list with a word the tables below don't know on more than five of
+its runs, with fewer than 80 runs, with fewer than half of the map's runs in it, or with nothing open (before the lifts start; a whole mountain on hold
+looks the same). Up to five runs with such a word get no code, and a warning names them (Dec 24 2026: Copper's new "expected" on three runs had held back
+the other 159); Alta and Aspen send true or false, where anything else refuses the list. A refused mountain
 keeps its last reading with that day on it. The day is the list's own newest one where it has any; Jackson and Aspen's two give none, so a list that
 stopped being updated there would pass as today's.
 Writes, and app.yml publishes:
@@ -31,6 +33,7 @@ from zoneinfo import ZoneInfo
 
 MT = ZoneInfo("America/Denver")
 FROM, UNTIL, EVERY, KEEP_AT = 6, 14, 2.75, 8        # hours, Mountain; EVERY is a little under 3 because the job is hourly and drifts
+ODD = 5                                             # runs with an unknown word a list may have
 FEWEST, SHARE = 80, 0.5                             # runs in a list that was read whole (the shortest, Highlands', has 126), and the map's runs found in it (84% or more on Dec 23)
 NIGHT = 6                                           # before this hour a reading still belongs to the day before
 CODES = "gpohc"
@@ -42,9 +45,9 @@ URL = {"winterpark": "https://mtnpowder.com/feed?resortId=5", "steamboat": "http
 PARTS = {"altabird": ("alta", "snowbird")}           # one map, two lists
 
 
-# ------------------------------------------------------------------ reading: each gives [(name, open: True, False or "part", groomed)]
+# ------------------------------------------------------------------ reading: each gives [(name, open: True, False or "part", groomed)], None for a word we don't know
 OPEN = {"open": True, "OPEN": True, "closed": False, "CLOSED": False, "lower_open": "part", "upper_open": "part", "partially_open": "part", "closed_race_in_progress": False,
-        "open_ski_school_only": False, "hold": False, "on_hold": False}
+        "open_ski_school_only": False, "hold": False, "on_hold": False, "expected": False}      # expected to open, not open yet
 GROOMED = {"Yes": True, "No": False, "groomed": True, "not_groomed": False, "": False, "Groomed AM": True, "Groomed PM": True}
 YES = {"true": True, "false": False, True: True, False: False}
 STAMP = re.compile(r'"(?:UpdateDate|updated_at|updated)":"?(\d{4}-\d\d-\d\d|\d{10}\b)')
@@ -55,11 +58,11 @@ class NothingOpen(Exception):
 
 
 def powder(s):
-    return [(t["Name"], OPEN[t["StatusEnglish"]], GROOMED[t["Grooming"]]) for a in json.loads(s)["MountainAreas"] for t in a["Trails"]]
+    return [(t["Name"], OPEN.get(t["StatusEnglish"]), GROOMED.get(t["Grooming"])) for a in json.loads(s)["MountainAreas"] for t in a["Trails"]]
 
 
 def powdr(s):
-    return [(t["name"], OPEN[t["status"]], GROOMED[t["groom_status"]]) for t in json.loads(s) if t["type"] == "alpine_trail"]
+    return [(t["name"], OPEN.get(t["status"]), GROOMED.get(t["groom_status"])) for t in json.loads(s) if t["type"] == "alpine_trail"]
 
 
 def alta(s):
@@ -68,7 +71,7 @@ def alta(s):
 
 
 def jackson(s):
-    return [(t["name"], OPEN[t["openingStatus"]], GROOMED[t["groomingStatus"]]) for t in json.loads(s)["trails"].values() if t.get("trailLevel") and "openingStatus" in t]
+    return [(t["name"], OPEN.get(t["openingStatus"]), GROOMED.get(t["groomingStatus"])) for t in json.loads(s)["trails"].values() if t.get("trailLevel") and "openingStatus" in t]
 
 
 def aspen(s):
@@ -89,6 +92,11 @@ def listed(mountain, get):
     for k in PARTS.get(mountain, (mountain,)):
         s = get(k)
         rows = READ[k](s)
+        odd = [r[0] for r in rows if None in r[1:]]
+        if len(odd) > ODD:
+            raise ValueError(f"{len(odd)} runs in {k}'s list have a word we don't know")
+        if odd:
+            print(f"::warning::{k}: left out for a word we don't know: {', '.join(odd)}", file=sys.stderr)
         if len(rows) < FEWEST:
             raise ValueError(f"only {len(rows)} runs in {k}'s list")
         if not any(on for _, on, _ in rows):
@@ -153,7 +161,7 @@ def matched(mountain, names, rows):
         hit = d[way(want)] if d else []
         if d is by[-1]:
             hit = [r for r in hit if not half(r[0])] if half(want) else [r for r in hit if plain(r[0]) not in own]
-        if hit:
+        if hit and not any(None in r[1:] for r in hit):          # a word we don't know: no code, and never a similar name's
             out[name] = code(hit)
     if len(out) < SHARE * len(set(names)):
         raise ValueError(f"only {len(out)} of the map's {len(set(names))} runs are in the list")
