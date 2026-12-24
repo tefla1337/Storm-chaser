@@ -3338,3 +3338,113 @@ By size of call, as printed (a description):
 | 3" to 6" | 25 | 4.4" | 54 | 4.2" | 0.86" |
 | 6" to 12" | 18 | 8.0" | 53 | 8.1" | 0.72" |
 | 12"+ | 9 | 14.4" | 19 | 17.0" | 0.52" |
+
+## Past RRFS snow at Utah's ratio, beside NBM and HRRR (PLAN §20; Dec 24 2026)
+**What it changes for Aybars: nothing in the brief today. It gives the Jan 3 review one hint.** One day out, the plain average of NBM and RRFS snow at Utah's ratio was closer to the resorts' reports than NBM alone in 23 storms, and NBM was closer in 8 (P 0.011; 8 to 2 with regions joined; the same side in both periods). By §20's rule: **"Leaned to the U and N average over NBM.
+A hint for the review, and still no weight; §11 decides."** The gain is small: the median miss was 2.1" against 2.2". Nothing else passed. RRFS at Utah's ratio alone was not shown closer than NBM. Utah's ratio was not shown closer than RRFS's own snowfall, so the RRFS snow we show stays as it is. Two days out, nothing was shown. A lean to NBM would have led to a proposal that briefs stop quoting the Utah chart's inches; there was none.
+
+Everything here is a description, not a finding: one month of 2024 and six weeks of this fall. No rule card, no weight, no correction factor. Rules: `research/PLAN.md` §20, fixed at a77cc310 before any of these forecasts was set beside a report. Script: `research/rrfs_snow.py` (a45f015f), reviewed at 0ecf7665, then read once, on `runs-2026-27` at 75ed8e98 and `research-data` at 0f1ed3b2.
+The point values and download log (`points.csv`, `log.csv`) are on `research-data`, folder `rrfs_snow/`; the run's full output is in the project's files, folder `rrfs-snow/`. The resort reports are private and stay out.
+
+**U** = RRFS water times one fixed ratio per hill (14.0 to 16.3), or RRFS's own snow in a warm storm. **N** = NBM. **UN** = their plain average. **R** = RRFS's own snowfall. Five resorts: Alta, Jackson, Steamboat, Arapahoe Basin, Copper. A row is one resort morning on which a member said 3"+; each storm in a region casts one vote.
+
+**1. The six readings.** Day 1 is 0 to 24 hours out, day 2 is 24 to 48. A lean needs 20+ votes, P under 0.025, the joined count on the same side, and neither period on the other. Storms that split evenly cast no vote (5 of the main pair's 36). UN against N on day 1 was named the main one beforehand.
+
+| Day | Pair | Rows / storms | Votes | P | Regions joined | Reading |
+|---|---|---|---|---|---|---|
+| **1** | **UN against N (main)** | 94 / 36 | **23 to 8** | 0.011 | 8 to 2 | **Leaned to UN** |
+| 1 | U against N | 94 / 36 | 18 to 11 | 0.265 | 7 to 4 | Not shown |
+| 1 | U against R | 79 / 31 | 11 to 16 | 0.442 | 4 to 8 | Not shown |
+| 2 | UN against N | 85 / 30 | 15 to 10 | 0.424 | 6 to 2 | Not shown |
+| 2 | U against N | 85 / 30 | 12 to 12 | 1.000 | 5 to 4 | Not shown |
+| 2 | U against R | 86 / 31 | 5 to 15 | 0.041 | 3 to 8 | Not shown |
+
+"Not shown" is not "no use" and not "as good". §20 said beforehand it was the likely answer unless the gap was large: a side that truly wins 6 storms in 10 shows at 30 votes 1 time in 11. Day 2 changes nothing alone.
+
+**2. Beside them, by period.** Inches; the first number in each cell is the pair's first member. Mean error is forecast minus report, so minus means too little snow was forecast.
+
+| Day | Pair | Where | Rows | Storms | Votes | Mean error | Median miss | Mean forecast | Mean report |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | UN against N | 2024 | 57 | 17 | 12 to 5 | -0.7 / -0.7 | 2.5 / 2.6 | 7.5 / 7.4 | 8.1 |
+| 1 | UN against N | fall 2026 | 37 | 19 | 11 to 3 | +0.7 / +0.1 | 1.7 / 1.9 | 6.0 / 5.4 | 5.3 |
+| 1 | UN against N | both | 94 | 36 | 23 to 8 | -0.1 / -0.4 | 2.1 / 2.2 | 6.9 / 6.6 | 7.0 |
+| 1 | U against N | 2024 | 57 | 17 | 10 to 6 | -0.6 / -0.7 | 2.0 / 2.6 | 7.5 / 7.4 | 8.1 |
+| 1 | U against N | fall 2026 | 37 | 19 | 8 to 5 | +1.2 / +0.1 | 1.8 / 1.9 | 6.5 / 5.4 | 5.3 |
+| 1 | U against N | both | 94 | 36 | 18 to 11 | +0.1 / -0.4 | 1.9 / 2.2 | 7.1 / 6.6 | 7.0 |
+| 1 | U against R | 2024 | 48 | 14 | 7 to 6 | -0.3 / -0.3 | 2.0 / 2.5 | 8.6 / 8.6 | 8.9 |
+| 1 | U against R | fall 2026 | 31 | 17 | 4 to 10 | +1.7 / +1.0 | 2.0 / 1.6 | 7.4 / 6.8 | 5.7 |
+| 1 | U against R | both | 79 | 31 | 11 to 16 | +0.5 / +0.2 | 2.0 / 2.2 | 8.1 / 7.9 | 7.7 |
+| 2 | UN against N | 2024 | 47 | 12 | 8 to 3 | -0.7 / -1.2 | 2.3 / 2.9 | 6.0 / 5.5 | 6.7 |
+| 2 | UN against N | fall 2026 | 38 | 18 | 7 to 7 | +1.1 / +0.9 | 2.2 / 2.4 | 6.0 / 5.8 | 4.9 |
+| 2 | UN against N | both | 85 | 30 | 15 to 10 | +0.1 / -0.3 | 2.2 / 2.7 | 6.0 / 5.6 | 5.9 |
+| 2 | U against N | 2024 | 47 | 12 | 6 to 5 | -0.1 / -1.2 | 2.1 / 2.9 | 6.6 / 5.5 | 6.7 |
+| 2 | U against N | fall 2026 | 38 | 18 | 6 to 7 | +1.2 / +0.9 | 2.1 / 2.4 | 6.1 / 5.8 | 4.9 |
+| 2 | U against N | both | 85 | 30 | 12 to 12 | +0.5 / -0.3 | 2.1 / 2.7 | 6.4 / 5.6 | 5.9 |
+| 2 | U against R | 2024 | 56 | 15 | 2 to 10 | +0.5 / +0.6 | 2.6 / 2.5 | 8.9 / 8.9 | 8.4 |
+| 2 | U against R | fall 2026 | 30 | 16 | 3 to 5 | +1.8 / +1.4 | 2.6 / 2.4 | 7.4 / 7.1 | 5.7 |
+| 2 | U against R | both | 86 | 31 | 5 to 15 | +1.0 / +0.9 | 2.6 / 2.5 | 8.4 / 8.3 | 7.4 |
+
+**3. Without the warm rows, UN against N (no reading).** In a warm storm U is RRFS's own snow and says nothing about Utah's ratio: 9 of the 94 day-1 rows and 17 of the 85 on day 2, all but 2 of them this fall.
+
+| Day | Where | Rows | Storms | Votes | Mean error | Median miss |
+|---|---|---|---|---|---|---|
+| 1 | 2024 | 57 | 17 | 12 to 5 | -0.7 / -0.7 | 2.5 / 2.6 |
+| 1 | fall 2026 | 28 | 14 | 7 to 3 | +0.8 / -0.1 | 1.6 / 1.8 |
+| 1 | both | 85 | 31 | 19 to 8 | -0.2 / -0.5 | 2.3 / 2.2 |
+| 2 | 2024 | 45 | 10 | 6 to 3 | -0.7 / -1.3 | 2.3 / 3.0 |
+| 2 | fall 2026 | 23 | 11 | 2 to 8 | +1.0 / +0.3 | 1.8 / 2.0 |
+| 2 | both | 68 | 21 | 8 to 11 | -0.1 / -0.8 | 2.1 / 2.5 |
+
+The day-1 votes keep their side, but the average's median miss is then no smaller than NBM's (2.3" against 2.2"). On day 2 this fall's votes turn to NBM, 2 to 8.
+
+**4. By region and on bigger mornings, day 1, UN against N (no reading).** Utah here is Alta alone.
+
+| Where | Rows | Storms | Votes | Mean error | Median miss |
+|---|---|---|---|---|---|
+| Utah | 24 | 12 | 8 to 2 | +0.9 / +0.9 | 2.4 / 2.6 |
+| Jackson | 23 | 14 | 8 to 4 | -1.7 / -2.5 | 1.7 / 2.2 |
+| Colorado | 47 | 10 | 7 to 2 | +0.1 / -0.0 | 2.2 / 2.1 |
+| A member said 6"+ | 58 | 25 | 15 to 7 | +0.2 / -0.0 | 2.4 / 2.6 |
+
+On the 6"+ mornings U alone went 11 to 10 against NBM, and 2 to 6 this fall. HRRR alone against NBM, all 94 rows: 19 to 15.
+
+**5. All three averaged, looked at after the reading (no reading).** Aybars asked on Dec 23 whether a blend of all three fits. §20 has no such pair, and its result was already known when this was run, so no P value or lean is given: it is a lead, not evidence of the same kind as table 1. The mix is §11's own, a plain average, not fitted. HN = NBM and HRRR, UHN = all three; same rows and storms as UN against N.
+
+| Day | Pair | Votes | 2024 | Fall 2026 | Regions joined | A member said 6"+ | Median miss |
+|---|---|---|---|---|---|---|---|
+| 1 | HN against N | 23 to 11 | 12 to 5 | 11 to 6 | 9 to 2 | 15 to 7 | 1.9 / 2.2 |
+| 1 | UHN against N | 24 to 5 | 12 to 3 | 12 to 2 | 8 to 1 | 19 to 4 | 1.7 / 2.2 |
+| 1 | UHN against HN | 21 to 11 | 13 to 4 | 8 to 7 | 6 to 3 | 12 to 8 | 1.7 / 1.9 |
+| 1 | UHN against UN | 21 to 13 | 10 to 7 | 11 to 6 | 8 to 1 | 14 to 6 | 1.7 / 2.1 |
+| 2 | UHN against N | 13 to 11 | 8 to 4 | 5 to 7 | 6 to 5 | 10 to 9 | 2.3 / 2.7 |
+
+One day out all three together did best. Whether RRFS adds to HRRR and NBM is what §11's pair 3 asks, on the real charts; here it is 21 to 11, and 8 to 7 this fall. Two days out the votes show nothing against NBM.
+
+**6. Mornings of 12" or more, day 1, looked at after the reading (no reading).** Aybars asked for these too. Too few to say anything about who is closer; most are from 2024. The first two rows pick mornings by a forecast, the last by the report, which favors whichever member runs higher.
+
+| Mornings | Rows | Storms | 2024 / fall | UHN against N | Mean forecast, UHN / N | Mean report |
+|---|---|---|---|---|---|---|
+| A member said 12"+ | 18 | 11 | 15 / 3 | 7 to 4 | 14.2 / 14.3 | 12.3 |
+| UHN said 12"+ | 11 | 9 | 8 / 3 | 5 to 4 | 16.6 / 16.8 | 14.1 |
+| The resort reported 12"+ | 14 | 9 | 11 / 3 | 6 to 3 | 12.1 / 11.6 | 14.9 |
+
+Of the 14 mornings that reported 12"+, UHN had said 12"+ on 6 and NBM on 5. Averaging does not fix the missed big days.
+
+**What could still be wrong.**
+- **The gain is far smaller than the vote count sounds.** A vote says which was nearer, not by how much. The median miss differs by 0.1" both periods together (0.1" in 2024, 0.2" this fall), well under the inch a resort reports in.
+- **It may be averaging, not Utah's ratio.** Averaging in a second forecast tends to help, whatever the second one is. This test had no other average beside it, so it can't tell that apart from anything Utah's ratio adds. The pair that does bear on the ratio, U against R, showed nothing, and its votes sat on the side of RRFS's own snow on both days (11 to 16, 5 to 15).
+  The plain HRRR and NBM average has also sat nearer than NBM the morning before, at the Collins stake and Steamboat, though not at Arapahoe Basin or Copper, and overall that was "not shown" ("Short range against NBM, same time").
+  After this reading that average was looked at on these same 94 rows too: closer than NBM in 23 storms, NBM in 11 (table 5). It points to averaging as a likely part of the lean.
+- **Six readings were tried,** this one and five others. The rule's P of 0.025 allows for two days, not six pairs and days. Six times 0.011 is 0.066. What speaks for it is that it was named the main one first.
+- **Few separate storms.** With regions joined there are only 14 day-1 storms and 10 votes. Colorado's 32 rows of 2024 come from 4 storms.
+- **The two periods are not alike.** 2024 is one run of a test version of RRFS; this fall is the mean of six members of a newer one. NBM was version 4 then and is version 5 now. The fall is early-season snow, Nov 2 to Dec 11.
+- **This fall U ran high:** on day 1 it said 6.5" on average and 5.3" was reported, 1.2" too much (37 rows; NBM 0.1" too much). The average of the two was 0.7" too much.
+- **It does not grade the Utah charts.** U is RRFS water at one ratio per hill, fitted to this December's charts. The real charts' ratio varies from storm to storm, mostly between 13.5 and 16.8 (§20), and our saved charts start after the last of these mornings.
+- **When it is available.** At the 5 am resorts day 1 is the 12z run, which lands about 5 hours into the 24 it covers. So it speaks for an afternoon look, not the morning brief.
+- **One morning is missing:** Alta, Jan 10 2024, day 1. NOAA's RRFS forecast files for that run (06z, Jan 9) exist, but their index files do not, and the fetch reads through the index (the log first said "file missing"; its wording was corrected by hand). By §20 the row is dropped for every member. The 7 other day-1 rows lost against NBM, and all 4 lost against R, had no resort number, or an estimated one.
+- **Day 2 has gaps of its own.** Alta's 2024 day 2 has no NBM (16 rows), so 2024 has no Utah row against NBM. At the other four, hours 36 to 48 use NBM's 6-hour totals, which do not always equal its hourly ones: over 0.25" apart in 9 of 200 checks by the author and 3 of 40 by the reviewer.
+- **The date on a report.** That a report's date is the morning it was posted was checked at Alta only and is assumed at the other four. Steamboat's number is its mid-mountain headline; the forecasts are read near its summit, the same for every member.
+
+**Against this page's earlier statements:** nothing needs rewording. U running high this fall fits "RRFS and HRRR water this fall", whose winter check (Jan 2) is untouched. As with HRRR, nothing here lets a brief say that RRFS, or its average with NBM, beats NBM.
+
+**Next (§20's one follow-up).** Say the hint at the Jan 3 short-range review. §11's live test, on the real charts, decides; nothing in it changes.

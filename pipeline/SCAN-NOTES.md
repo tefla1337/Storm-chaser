@@ -477,5 +477,7 @@ The GitHub link: Aybars, Dec 14.
     last report, and `start` is today when only tomorrow's is left (Write step 4), which moves the logged water, not the snow. No rule card changed.
   - `m11`, from 2026-12-24 (the merge commit of the PR that added `pipeline/owed.py`; correct the date if it merges later): every resort with 3"+ for a storm in NBM, the NWS
     or an ensemble family gets a row (Write step 4), so the logged rows hold more low calls than before. No rule card changed.
+  - `m12`, from 2026-12-24 (the merge commit of the PR that added `pipeline/three_way.py`; correct the date if it merges later): at five resorts the next morning's number starts from
+    the average of NBM, HRRR and the Utah RRFS chart, not from NBM (§1, §2; a new card, "Tomorrow morning's number", with a pointer in "Inside 60 hours" and "NBM calling 6" to under 12"", `model-trust.md`).
 - Not `research/PLAN.md` §7's replay `method` (`pb-<main SHA>+<model ID>`): that labels replay rows by playbook
   copy; here `m…` maps to its `main` SHA in this log, and `writer`'s model is the same model ID shortened.

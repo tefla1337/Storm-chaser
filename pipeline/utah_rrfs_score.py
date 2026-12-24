@@ -178,11 +178,12 @@ def n_storms(rows):
     return len(set(storm_ids(rows).values()))
 
 
-def pair_table(rows, kind, ids, obs="rep"):
-    """{(a, b): figures} for every pair, from the rows in ids that have the pair's members in `kind`."""
+def pair_table(rows, kind, ids, obs="rep", pairs=PAIRS, base="UNH"):
+    """{(a, b): figures} for every pair, from the rows in ids that have the pair's members and `base`'s in `kind`.
+    research/rrfs_snow.py passes its own pairs and base; the live test uses the defaults."""
     out = {}
-    for a, b in PAIRS:
-        need, xs = set(a + b + "UNH"), []
+    for a, b in pairs:
+        need, xs = set(a + b + base), []
         for r in rows:
             v = r[kind]
             if (r["site"], r["day"]) in ids and None not in (*(v[k] for k in need), r[obs]):
