@@ -107,14 +107,32 @@ def weather(steps, first, light=None):
     return out
 
 
-def snow_by_part(git, now, day, max_age=12):
-    """({site: {model: [inches or None, one per window]}}, {model: run start}) for one ski day, from the `flow` branch's hours/."""
+def hour_store(git):
+    """snow_hours.py's saved runs, {model: {run: file}}, from the `flow` branch's hours/."""
     import snow_hours as sh
     with tempfile.TemporaryDirectory() as t:
         (pathlib.Path(t) / "hours").mkdir()
         for p in git.newest("flow", "hours", 99, r"/(hrrr|nbm)-\d{10}\.json$"):
             (pathlib.Path(t) / p).write_text(git.read("flow", p), encoding="utf-8")
-        store = sh.load(pathlib.Path(t))
+        return sh.load(pathlib.Path(t))
+
+
+def report_snow(git, now, end, max_age=12):
+    """({site: HRRR inches in the 24 h to `end`}, run start), by snow_hours.py's rule for which run fills which hour. A site missing an hour is left out."""
+    import snow_hours as sh
+    runs, b = hour_store(git)["hrrr"], end.astimezone(UTC).replace(tzinfo=None)
+    a, naive = b - dt.timedelta(days=1), now.astimezone(UTC).replace(tzinfo=None)
+    seg = sh.choose({r: {int(h) for h in x["snow"]} for r, x in runs.items()}, a, b)
+    if not seg or naive - seg[-1][0] > dt.timedelta(hours=max_age):
+        raise ValueError(f"no run of the last {max_age} h covers {end:%Y-%m-%d}")
+    got = {c: sh.window([x for r, p, q in seg for x in sh.steps("hrrr", r, p, q, runs[r]["snow"], c)], a, b) for c in sh.SITES}
+    return {c: round(v, 2) for c, (v, held, want) in got.items() if held == want}, seg[-1][0].strftime("%Y-%m-%dT%H:%MZ")
+
+
+def snow_by_part(git, now, day, max_age=12):
+    """({site: {model: [inches or None, one per window]}}, {model: run start}) for one ski day, from the `flow` branch's hours/."""
+    import snow_hours as sh
+    store = hour_store(git)
     out, runs, naive = {}, {}, now.astimezone(UTC).replace(tzinfo=None)
     for m in sh.MODELS:
         seg, st = sh.day_steps(m, store[m], day)

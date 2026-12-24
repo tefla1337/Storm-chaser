@@ -176,6 +176,27 @@ def test_overlapping_lines_are_one_number_marked_as_such():
     assert got == {"2026-12-23": {"gefs": 3, "ecmwf": 3, "about": True, "one": True}, "2026-12-24": {"gefs": 2, "ecmwf": 1, "about": True}}
 
 
+def test_short_range_covers_the_next_report_only():
+    at = lambda *a: dt.datetime(2026, 12, *a, tzinfo=ad.UTC)
+    assert ad.next_report(at(23, 11, 59)) == at(23, 12) and ad.next_report(at(23, 12)) == at(24, 12) == ad.next_report(at(24, 3))
+    new, old = {h: h * 0.1 for h in range(61)}, {h: h * 0.2 for h in range(61)}
+    runs = {at(23, 18): new, at(23, 12): old, at(23, 6): {h: 9.0 * h for h in range(61)}}
+    # water a tenth of the snow on average; members at 0.5, 0.75, 1, 1.25 and 1.5 times that
+    wet = {at(23, 18): {f"m{i}": {h: h * 0.01 * k for h in (18, 42, 60)} for i, k in enumerate((0.5, 0.75, 1, 1.25, 1.5))}}
+    # Dec 24's report: 12Z to 18Z from the 12Z run (1.2", the same at both ends), then 18 hours of the new one
+    assert ad.short_morning(runs, wet, at(24, 12)) == (3.0, [2.1, 3.9]) and ad.short_morning(runs, wet, at(25, 12)) == (2.4, [1.2, 3.6])
+    # with no older run its first hours are unknown; past the run's end there is nothing
+    assert ad.short_morning({at(23, 18): new}, wet, at(24, 12)) is None and ad.short_morning(runs, wet, at(26, 12)) is None and ad.short_morning({}, {}, at(24, 12)) is None
+    # one hidden hour at an end is the middle of its neighbors; two are not guessed
+    assert ad.short_morning({at(23, 12): {h: v for h, v in new.items() if h != 24}}, {}, at(24, 12)) == (2.4, None)
+    assert ad.short_morning({at(23, 12): {h: v for h, v in new.items() if h not in (24, 25)}}, {}, at(24, 12)) is None
+    # a member missing an hour, too few members, no water, or next to no snow: no range rather than a narrow one
+    w = wet[at(23, 18)]
+    for bad in ({**w, "m0": {42: 0.2}}, dict(list(w.items())[:4]), {m: {h: 0 for h in x} for m, x in w.items()}):
+        assert ad.short_morning(runs, {at(23, 18): bad}, at(25, 12)) == (2.4, None)
+    assert ad.short_morning({at(23, 18): {h: v / 100 for h, v in new.items()}}, wet, at(25, 12)) == (0.02, None)
+
+
 def test_radar_bullets_become_rows_or_stay_as_they_are():
     got = ad.radar("""- **Tue 12/22 · Colorado (Tier 3): GO, under way.** Winter Park, ~6". Verify Thursday.
 - **Sat 12/26 · Steamboat (Tier 3): possible soft refresh**, ~5" summit.
