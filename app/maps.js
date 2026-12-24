@@ -69,13 +69,13 @@ const LAYERS = {
     title: "Rain, snow and ice",
     from: "European model (ECMWF), high-resolution run",
     what: "Inches of water, 6 hours up to this time",
-    says: "One run of the European model, the high-resolution one. Color is the water that falls in the 6 hours ending at the time shown: blue to purple as snow, green as rain (pale yellow when heavy), orange to dark red as sleet or freezing rain. Each place gets the kind most of it falls as. Solid lines are sea-level pressure, lightly smoothed; L and H mark the centers, which can read a few millibars milder than the raw model. Dashed lines are thickness, a stand-in for how cold the air is: blue is 540 and colder, red is warmer. Past about day 5, read it as one possible track, not the forecast.",
+    says: "One run of the European model, the high-resolution one. Color is the water that falls in the 6 hours ending at the time shown: blue to purple as snow, green as rain (pale yellow when heavy), orange to dark red as sleet or freezing rain. Each place gets the kind most of it falls as. Solid lines are sea-level pressure, lightly smoothed; L and H mark the centers, which can read a few millibars milder than the raw model. Dashed lines are thickness, a stand-in for how cold the air is: blue is 540 and colder, red is warmer.",
   },
   total: {
     name: "Total snow",
     title: "Total snow",
     from: "European model (ECMWF), high-resolution run",
-    says: "All the snow one run of the European model makes up to the time shown. Every run is counted from the same moment, the start of the newest one, so you can compare them. It is that run's answer, not our forecast. The model gives water; a snow ratio turns it into inches. The Utah ratio is the University of Utah's 2025 formula, built from measured snow at western mountains, Alta among them: it uses the temperature and wind above the ground. Kuchera uses only the warmest air in the column; in Utah's tests at those mountains it ran high and missed by more. Utah fitted it to American model forecasts; we use it on the European. Neither takes anything off for snow that settles, blows away or melts after it lands. The table reads each resort at its snow stake's height, so it can differ a little from the color there. Past about day 5, read it as one possible outcome.",
+    says: "All the snow one run of the European model makes up to the time shown. Every run is counted from the same moment, the start of the newest one, so you can compare them. It is that run's answer, not our forecast. The model gives water; a snow ratio turns it into inches. The Utah ratio is the University of Utah's 2025 formula, built from measured snow at western mountains, Alta among them: it uses the temperature and wind above the ground. Kuchera uses only the warmest air in the column; in Utah's tests at those mountains it ran high and missed by more. Utah fitted it to American model forecasts; we use it on the European. Neither takes anything off for snow that settles, blows away or melts after it lands. The table reads each resort at its snow stake's height, so it can differ a little from the color there.",
   },
   shape: {
     name: "Troughs and ridges",
@@ -690,11 +690,11 @@ async function drawTrack(cv, view, k, t, dir = "data/", between = 0, ratio = nul
   };
   for (const f of new Set([F, N])) {
     f.msl ||= line(f.p, 0.1);
-    f.thick ||= line(f.t, 1);
+    if (f.t) f.thick ||= line(f.t, 1); // a run just in has no thickness yet (app_maps.py, "full")
   }
   const mix = (a, b) => (on ? { ...a, v: a.v.map((x, i) => x + (b.v[i] - x) * on) } : a),
     msl = mix(F.msl, N.msl),
-    thick = mix(F.thick, N.thick);
+    thick = F.thick && mix(F.thick, N.thick);
   const px = (x, y) => to(g.w + x * fold2, g.n - y * fold2),
     seen = [];
   const draw = (z, lo, hi, step, look) => {
@@ -730,7 +730,7 @@ async function drawTrack(cv, view, k, t, dir = "data/", between = 0, ratio = nul
   const cold = (l) => ({ color: l <= 5400 ? L.cold : L.warm, width: l === 5400 ? 2.2 : 1, text: String(l / 10) }),
     iso = (l) => ({ color: L.ink, width: 1.2, text: String(l) });
   ctx.setLineDash([5, 4]);
-  draw(thick, 4800, 5940, 60, cold);
+  if (thick) draw(thick, 4800, 5940, 60, cold);
   ctx.setLineDash([]);
   draw(msl, 940, 1060, 4, iso);
   /* Between two hours a center slides to where the same kind of center is next, if one is near; else it stays with the nearer hour. */
@@ -755,10 +755,11 @@ async function drawTrack(cv, view, k, t, dir = "data/", between = 0, ratio = nul
   }
   seen.push(...room);
   tag(msl, 940, 1060, 4, { near: [-114, -108.5, -103], west: [-120, -108, -100], wide: [-146, -128, -112, -100] }[view], iso);
-  tag(thick, 4800, 5940, 60, { near: [-112.5, -104.5], west: [-116, -103], wide: [-138, -120, -104] }[view], cold);
+  if (thick) tag(thick, 4800, 5940, 60, { near: [-112.5, -104.5], west: [-116, -103], wide: [-138, -120, -104] }[view], cold);
   places(ctx, to, w, true, L);
   return {
     ...shown,
+    partial: !thick,
     read: (x, y) => {
       const [lo, la] = lonlat(x, y),
         [a, b] = [(lo - g.w) / fold2, (g.n - la) / fold2],
@@ -768,7 +769,7 @@ async function drawTrack(cv, view, k, t, dir = "data/", between = 0, ratio = nul
         q = (amount / 100) ** 2,
         kind =
           ice > 127 ? "sleet or freezing rain" : snow > 216 ? "snow" : snow < 39 ? "rain" : `rain and snow, more ${snow > 127 ? "snow" : "rain"}`;
-      return `<b>${q < 0.015 ? "Dry" : `${q < 0.1 ? q.toFixed(2) : q.toFixed(1)}" of water as ${kind}`}</b>In the 6 hours before. Pressure ${Math.round(p)} mb, thickness ${Math.round(at(thick.v, thick.nx, thick.ny, a, b) / 10)}`;
+      return `<b>${q < 0.015 ? "Dry" : `${q < 0.1 ? q.toFixed(2) : q.toFixed(1)}" of water as ${kind}`}</b>In the 6 hours before. Pressure ${Math.round(p)} mb${thick ? `, thickness ${Math.round(at(thick.v, thick.nx, thick.ny, a, b) / 10)}` : ""}`;
     },
   };
 }

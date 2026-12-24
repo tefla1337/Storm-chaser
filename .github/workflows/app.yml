@@ -3,7 +3,8 @@ name: Forecast web app
 # Builds the interactive forecast (app/ plus the data app_maps.py and app_data.py make) into the `site` branch, and puts it
 # online when GitHub Pages is on with "GitHub Actions" as its source. That setting is the only switch: with it off, the
 # branch is still kept current and the deploy job is skipped.
-# Triggers: after every flow table (dispatched hourly by cron-job.org), so the models are at most about an hour behind;
+# Triggers: after every flow table (dispatched hourly by cron-job.org); new_runs.yml, which looks every 4 minutes and starts a build when a
+# model run the page doesn't show has been posted;
 # a push that changes live/ (a brief, the evening look) or the app, so our own call shows within minutes; and dispatch.
 # On a pull request it builds everything from live data and publishes nothing.
 # A model source that fails leaves its last good maps up, or is named at the foot of the page. If our own files can't be
@@ -47,7 +48,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - run: pip install -q numpy pygrib pillow
+      - run: pip install -q numpy pygrib pillow omfiles
 
       # File lists only; `git show` then fetches the few files it reads.
       - name: Fetch the data branches
