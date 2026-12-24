@@ -1,12 +1,13 @@
 name: Summit wind and lift status (storm maps)
 
-# Saves measured summit wind and the resorts' live lift and sensor feeds to the `summit-wind` branch, kept for the 3D storm maps
+# Saves measured summit wind, the resorts' live lift and sensor feeds and HRRRCast's forecast at the same stations to the `summit-wind` branch, kept for the 3D storm maps
 # (Aybars, Dec 23 2026). Raw; nothing is scored or shown. Format and rules: pipeline/summit_wind.py header.
 # Triggers: after every flow run (cron-job.org dispatches flow hourly), a cron as a fallback, and dispatch.
 # lifts: every trigger, skipped if the feeds were looked at under 50 minutes ago.
 # wind: about once a day, when the last good save is 20 h old: up to 30 hourly NOAA files, ~33 MB each, not stored. A dispatch with
 # `since` fills older hours instead, up to max_hours.
-# The two jobs may overlap: each pushes without force and, when rejected, applies its results again on the newer branch.
+# cast: about once a day, once the newest 00z HRRRCast run is posted (~8 h after it starts), and again each time until it is whole. ~120 MB a run.
+# The jobs may overlap: each pushes without force and, when rejected, applies its results again on the newer branch.
 on:
   workflow_run:
     workflows: ["700 hPa flow table (lane B)"]
@@ -46,6 +47,7 @@ jobs:
     timeout-minutes: 10
     outputs:
       wind: ${{ steps.due.outputs.wind }}
+      cast: ${{ steps.due.outputs.cast }}
     steps:
       - name: Check out main (script)
         uses: actions/checkout@v5
@@ -59,7 +61,7 @@ jobs:
       - name: Check out the summit-wind branch (or start it)
         run: bash main/pipeline/checkout_branch.sh "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" summit-wind out
 
-      - name: Is a wind save due?
+      - name: Is a wind or HRRRCast save due?
         id: due
         run: python3 main/pipeline/summit_wind.py due --out out >> "$GITHUB_OUTPUT"
 
@@ -108,3 +110,31 @@ jobs:
             if [ -n "$UNTIL" ]; then args+=(--until "$UNTIL"); fi
           fi
           python3 main/pipeline/summit_wind.py wind --out out --publish "${args[@]}"
+
+  cast:
+    needs: lifts
+    if: ${{ !cancelled() && needs.lifts.outputs.cast == 'yes' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out main (script)
+        uses: actions/checkout@v5
+        with:
+          path: main
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install pygrib and numpy
+        run: pip install -q pygrib numpy
+
+      - name: Check out the summit-wind branch (or start it)
+        run: bash main/pipeline/checkout_branch.sh "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" summit-wind out
+
+      - name: Save HRRRCast
+        run: |
+          git -C out remote get-url origin >/dev/null 2>&1 || git -C out remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          git -C out config user.name "summit-wind"
+          git -C out config user.email "actions@users.noreply.github.com"
+          python3 main/pipeline/summit_wind.py cast --out out --publish
