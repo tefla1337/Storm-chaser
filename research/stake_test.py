@@ -29,3 +29,70 @@ Use      PASS: a range in the message. THIN: the same, called experimental. FAIL
 Fallback if fewer than 3 snowy blind mornings are readable: the 3:40 reading beside the resort's own hourly sensor ("New Snow" since 4 pm, branch obs,
          aspen/, from Dec 16; Mid Alt for Snowmass, N.Woods for Highlands), same marks. Description only: it cannot lift THIN to PASS.
 """
+import csv
+import pathlib
+import sys
+
+NOT_BLIND = ("2026-12-12", "2026-12-16", "2026-12-22", "2026-12-23")
+# (cam, morning): (low, most likely, high) at 3:40 am, inches. Written before live/reported.csv was opened; the blind ones before their dates were known.
+READ = {
+    ("snowmass", "2026-12-12"): (6.5, 7.5, 8.5),
+    ("snowmass", "2026-12-13"): (0, 0, 0.5),
+    ("snowmass", "2026-12-14"): (0, 0, 0.5),
+    ("snowmass", "2026-12-15"): (0, 0, 0.5),
+    ("snowmass", "2026-12-16"): (0.5, 1, 1.5),
+    ("snowmass", "2026-12-17"): (0, 0, 0),
+    ("snowmass", "2026-12-18"): (0, 0, 0),
+    ("snowmass", "2026-12-19"): (0, 0, 0),
+    ("snowmass", "2026-12-20"): (0, 0, 0),
+    ("snowmass", "2026-12-21"): (0, 0, 0),
+    ("snowmass", "2026-12-22"): (5, 6, 6.5),
+    ("snowmass", "2026-12-23"): (0, 0.5, 0.5),
+    ("aspenhighlands", "2026-12-12"): (4, 4.5, 5.5),
+    ("aspenhighlands", "2026-12-13"): (0.5, 1, 1.5),
+    ("aspenhighlands", "2026-12-14"): (0, 0, 0.5),
+    ("aspenhighlands", "2026-12-15"): (0, 0, 0.5),
+    ("aspenhighlands", "2026-12-16"): (0.5, 1, 1.5),
+    ("aspenhighlands", "2026-12-17"): (0, 0, 0),
+    ("aspenhighlands", "2026-12-18"): (0, 0, 0),
+    ("aspenhighlands", "2026-12-19"): (0, 0, 0),
+    ("aspenhighlands", "2026-12-20"): (0, 0, 0),
+    ("aspenhighlands", "2026-12-21"): (0, 0, 0),
+    ("aspenhighlands", "2026-12-22"): (5.5, 6.5, 7),
+    ("aspenhighlands", "2026-12-23"): (0, 0, 0.5),
+}
+
+
+def right(read, report):
+    return abs(read - report) <= (1 if report < 5 else max(1, 0.2 * report))
+
+
+def verdict(pairs):
+    """pairs: [(read, report)] of blind, readable mornings."""
+    snowy = [p for p in pairs if p[1] >= 1]
+    if any(x and sum(right(*p) for p in x) / len(x) < 0.8 for x in (pairs, snowy)):
+        return "FAIL"
+    return "THIN" if len(pairs) < 10 or len(snowy) < 3 else "PASS"
+
+
+def main():
+    path = pathlib.Path(__file__).resolve().parent.parent / "live" / "reported.csv"
+    rows = csv.DictReader(x for x in path.read_text(encoding="utf-8").splitlines() if not x.startswith("#"))
+    rep = {(r["resort"], r["morning"]): float(r["snow_24h"]) for r in rows if r["kind"] == "reported" and r["snow_24h"]}
+    blind = {}
+    for (cam, day), (low, best, high) in READ.items():
+        got = rep.get((cam, day))
+        seen = day in NOT_BLIND
+        if got is not None and not seen:
+            blind.setdefault(cam, []).append((best, got))
+        print(f"{cam:15} {day}  read {low}-{high}, {best}  report {got}  {'' if got is None else 'right' if right(best, got) else 'WRONG'}{'  (not blind)' if seen else ''}")
+    for cam, p in blind.items():
+        print(cam, verdict(p), f"{sum(right(*x) for x in p)} of {len(p)}")
+    both = sum(blind.values(), [])
+    each = [verdict(p) for p in blind.values()]
+    print("both", "FAIL" if "FAIL" in each else verdict(both), f"{sum(right(*x) for x in both)} of {len(both)}, snowy {sum(x[1] >= 1 for x in both)}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
