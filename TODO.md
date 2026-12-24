@@ -5,7 +5,6 @@ proposals in `IMPROVE.md`, what's built in `pipeline/README.md`, history in the 
 item when it's done (CLAUDE.md, "One home per fact").
 
 ## Next working session (raise first)
-- [ ] **Right after PR 198 merges: update the live 4 am task's prompt** ("Check GO days at 4 am") to the copy in `pipeline/SCAN-NOTES.md`, "Early check". Until then its "the one page" would keep it off COtrip.
 - [ ] **First snowy morning with the early check's COtrip reading** (`SCAN-EARLY.md` step 4): could the cameras be read in the dark and in time, and did Aybars's word on the drive agree?
       Real rows of COtrip's Closures list have not been seen yet for I-70.
 - [ ] **Apr 30 2027, or at 20 warned rows: score the Alta big day watch** (`bigday_flag.py score` on a `runs-2026-27` checkout).
