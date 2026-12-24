@@ -29,7 +29,7 @@ together; untested per gauge). That was NBM v4: since v5.0 (May 2026) its water 
 and can move the ski window by itself. Amounts: the Utah Snow Ensemble keeps the range; RRFS moves the
 most likely or widens the range only on a like-for-like comparison (quantity, elevation, valid hours)
 with a stated reason and corroboration (`SCAN.md`). Six raw-grid members: never their spread as the range.  **Status:** prior (trial; Aybars signed off Dec 14 2026;
-reweigh Jan 3)  **Evidence:** `[expert: Jim Steenburgh, 2024-11-05]` `[yours]`  **Reviewed:** 2026-12-14
+reweigh Jan 3)  **Not for:** the next morning's amount at the five resorts of "Tomorrow morning's number" (below), which starts from an average that holds both.  **Evidence:** `[expert: Jim Steenburgh, 2024-11-05]` `[yours]`  **Reviewed:** 2026-12-14
 
 ## Wasatch
 
@@ -137,9 +137,15 @@ Tetons stay cold and lighter. At D-1 to D-3 compare destinations on the track, n
 **Rule:** when several global models agree and the GFS is the lone outlier, side with the consensus.
 **Status:** observed  **Evidence:** `[case:2 jackson-2025-02-01, utah-2021-02-11]` (arctic GFS folded to the ECMWF/Canadian by D-1)  **Reviewed:** 2026-12-13
 
+### Tomorrow morning's number: start from three models (trial)
+**Rule:** at Alta, Jackson, Steamboat, Arapahoe Basin and Copper, the number for the next morning's report starts from the plain average of NBM, HRRR and the Utah RRFS chart, not from NBM alone.  **Status:** prior (trial; Aybars, Dec 23 2026; when it is read and what ends it: `TODO.md`)
+**When:** the next report only; two or more mornings out, and every other resort, nothing changes. `pipeline/three_way.py` prints it; a model missing there means no average, and the start is NBM.  **Do:** take the average as the most likely, then move off it, either way, only for a named reason: a card here for the setup (the Alta northwest-flow cards go first), what the gauges show has already fallen, a newer NBM or HRRR run that changes the storm, a forecaster's reasoned case. One of the three sitting high or low is no reason: it is already in. At 10 am the run may be six hours older than the one tested.
+**Evidence:** `[backtest: 94 resort mornings in 36 storms, research/backtest.md "Past RRFS snow at Utah's ratio", table 5]`: one day out, closer than NBM in 24 storms to 5, typical miss 1.7" against 2.2".
+**Against:** looked at after that test's result, so a lead, not proof; it used RRFS water at a fixed ratio, not the charts themselves; NBM averaged with HRRR alone was nearly as good. 24 to 48 h out: a coin flip. 12"+: too few to say, and it did not fix the missed big days.  **Reviewed:** 2026-12-24
+
 ### NBM calling 6" to under 12" the day before
 **Rule:** NBM's next-morning calls of 6" to under 12" came in at or above the report more often than not, so a number above one needs a named reason.  **Status:** prior (a description of older NBM, no correction tested)
-**When:** NBM calls 6" to under 12" for tomorrow morning's report (lead 1 only).  **Do:** when our most likely sits above NBM, name the evidence for it (a card here, a like-for-like tool, an expert). No scaling by hand; NBM does not become the default.
+**When:** NBM calls 6" to under 12" for tomorrow morning's report (lead 1 only).  **Do:** when our most likely sits above NBM, name the evidence for it (a card here, a like-for-like tool, an expert). No scaling by hand; NBM does not become the default. Where the card above gives an average, the average is evidence enough to be above NBM; going above the average needs its own.
 **Evidence:** `[backtest: median report ÷ NBM 0.87 (90% interval 0.83–0.96), n=335 rows in 155 storm blocks, eight sites pooled, research/backtest.md "Big-day under-call"]`; older NBM (patched v4.0 to v4.3; briefs read v5.x), its 06z run, the resort headline (not our stake at Jackson or Steamboat).
 **Against:** not every site. Only Steamboat's interval is wholly under 1.00, and that is its mid-mountain headline (about a fifth of the rows), not the summit stake we score. The medians at Winter Park, Snowmass and Jackson are above 1.00, with intervals that include it. Two mornings added at lead 2 ran the other way pooled, NBM low, clearest at Jackson, not at every site. Per site: same page, Tables D1 and D3.  **Reviewed:** 2026-12-21
 
