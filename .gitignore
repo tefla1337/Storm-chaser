@@ -8,3 +8,5 @@ private/
 app/data/
 # The experimental storm maps, copied here only to look at them locally (branch storm-maps)
 app/maps/
+# Snow stake pictures Aybars takes on his own PC (tools/stakes): never committed
+stake-shots/

@@ -61,6 +61,7 @@ COLUMNS = {
     "decisions": log_answer.COLS,
     "timing": "issued,site,ski_day,to_report,before_chair,lift_hours,after_close,basis,method,writer".split(","),
     "reported": "morning,resort,snow_24h,kind,base,pct_open,report_time,captured,note,window,swe_24h,snow_since_close".split(","),
+    "stakes": "morning,resort,read_at,low,high,since,writer,note".split(","),
     "reported_check": "checked,morning,resort,row_24h,page,page_24h,result,writer,note".split(","),
     "experts": ("issued_utc,read_utc,scan,source,author,region,url,ref,summary,quote,site,stake,window_from,window_to,window_stated,"
                 "snow_lo,snow_hi,snow_ml,water_lo,water_hi,snow_level_ft,timing,confidence,note").split(",")}
@@ -93,7 +94,7 @@ def table(main, name):
         full = full or len(r) == len(want)
         bad += [f"{at} line {n}: {k} {v!r} has a space before or after it; take it out" for k, v in zip(want, r) if v != v.strip() and k not in FREE]
         rows.append((n, dict.fromkeys(want, "") | {k: v.strip() for k, v in zip(want, r)}))
-    if not rows and not bad and name != "timing":          # no timing row had been logged by Dec 23 2026
+    if not rows and not bad and name not in ("timing", "stakes"):          # no row of either had been logged by Dec 23 2026
         bad.append(f"{at}: no rows left under the header; it only ever grows, so restore it (git log -- {at})")
     return rows, bad
 
@@ -278,7 +279,24 @@ def reported(main):
         out.append("live/reported.csv: no row has snow_since_close any more; restore the values that were logged")
     checks, bad = table(main, "reported_check")
     return out + bad + [f"live/reported_check.csv line {n}: result {r['result']!r} is not one of {', '.join(sf.DLOG_CHECK)}"
-                        for n, r in checks if r["result"].lower() not in sf.DLOG_CHECK]
+                        for n, r in checks if r["result"].lower() not in sf.DLOG_CHECK] + stakes(main)
+
+
+def stakes(main):
+    """live/stakes.csv: readings off a webcam (SCAN-EARLY.md, "The stake"), kept apart from the reports."""
+    rows, out = table(main, "stakes")
+    for n, r in rows:
+        lo, hi = sf.num(r["low"]), sf.num(r["high"])
+        why = [f"{x} is not a number of inches" for x in not_number(r, ("low", "high"))]
+        if not is_day(r["morning"]) or r["resort"] not in STAKES:
+            why.append(f"morning {r['morning']!r} or resort {r['resort']!r} is not one reported.csv would have")
+        if not why and ((lo is None) != (hi is None) or (lo is None and not r["note"]) or (lo is not None and lo > hi)):
+            why.append("give low and high, low first; both blank only with a note saying why it couldn't be read")
+        if not why and lo is not None and (lo % 1 or hi % 1):
+            why.append("low and high are whole inches: it is read by eye")
+        if why:
+            out.append(f"live/stakes.csv line {n}: {'; '.join(why)}")
+    return out
 
 
 SOURCES = {"nws", "wpc", "cpc", "steenburgh", "linden", "horner", "opensnow"}
