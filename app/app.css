@@ -1536,6 +1536,9 @@ h1.long {
 .go .small {
   margin: 12px 0 0;
 }
+.go .strip + .small {
+  margin-top: 6px;
+}
 .go p {
   line-height: 1.4;
 }

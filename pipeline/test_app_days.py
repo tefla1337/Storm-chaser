@@ -253,7 +253,7 @@ def test_the_go_page():
       x = copy(); x.pick.leave = "4:45"; x.road.table.floyd.hours.splice(2, 1); x.road.table.berthoud.home = null; out.unknown = goPage(x);
       x = copy(); x.pick.site = "SCEC2"; out.basin = goPage(x);
       out.hour = [["None", 0, 0.01], ["Flurries", 0, 0.08], ["Maybe", 0.04, 0.43], ["Snow", 0.17, 0.35], ["Snow", 0.39, 0.43], ["Snow", null, 0.4], [null, 0, 0]].map(([word, lo, hi]) => goHour({ word, lo, hi }).join(" ").trim());
-      x = copy(); x.road.table.denver.hours[1].road = "maybe"; x.road.table.floyd.hours[1].road = "unknown"; x.road.table.berthoud.hours[2].road = "wet"; x.road.table.denver.hours[3].word = "Snow"; x.road.sure.up = "Not tested <yet>."; out.expect = goPage(x);
+      x = copy(); x.road.table.denver.hours[1].road = "maybe"; x.road.table.floyd.hours[1].road = "unknown"; x.road.table.berthoud.hours[2].road = "wet"; x.road.denver = null; x.road.sure.up = "Not tested <yet>."; out.expect = goPage(x);
       x = copy(); x.where.maps.CABTP.say = "<b>Elsewhere</b>"; x.where.maps.CABTP.pic = "https://x.example/a.png"; delete x.where.maps.CO070; out.map = goPage(x);
       x = copy(); x.where = null; out.nomap = goPage(x);
       x = copy(); Object.assign(x.road.spots.denver.now, { state: "Moist", at: "2026-12-22T10:09Z" }); x.road.spots.golden.now = x.road.spots.berthoud.now = null; x.road.spots.georgetown.now.near = "Empire";
@@ -280,12 +280,12 @@ def test_the_go_page():
     home = d["trips"]["CABTP"]["home"]["says"].split(" Falling hardest")[0]
     for x in (home, w["general"], *(w["maps"][k][f] for k in w["maps"] for f in ("head", "say", "care"))):
         assert same(x) in same(text("day")), x      # word for word
-    assert "Falling hardest" not in text("day") and "The drive COtrip: closures Flurries in Denver. Snow at Floyd Hill from 6, Berthoud Pass from 7. Winter" in flat("day")
-    assert out["hour"] == ["None", 'Flurries under 0.1"', 'l Maybe up to 0.4"', 's Snow 0.2–0.4"', 'h Snow 0.4"', "No reading", "No reading"]
-    f = 'Flurries under 0.1"'
+    assert "Falling hardest" not in text("day") and "The drive COtrip: closures Snow in Denver 4 am to 9 am and 11 am to 1 pm, about 0.3&quot; in all. Winter" in flat("day").replace("&#34;", "&quot;")
+    assert out["hour"] == ["None", 'l Light under 0.1"', 'l Maybe up to 0.4"', 's Snow 0.2–0.4"', 'h Snow 0.4"', "No reading", "No reading"]
+    f = 'Light under 0.1"'
     assert f"Denver Dry road at 5:15, air 31°F {f} {f} {f} {f} {f} Floyd Hill Snow-covered likely road at about 5:40, air 18°F Maybe" in flat("day")
     assert 'to Winter Park Snow-covered likely road at 6:18, air 0°F Maybe up to 0.2" Maybe up to 0.3" Maybe up to 0.4" Snow 0.5–0.7" Snow 0.4–0.6" Eisenhower Tunnel to Copper, A-Basin Snow-covered likely road at 6:15, air -3°F' in flat("day")
-    assert all(x in flat("expect") for x in ("Denver Snow-covered possible road at 5:15", "Floyd Hill Not known road at about 5:40", "Winter Park Wet road at 6:18", "Snow in Denver from 7 am.", "Up: Not tested &"))
+    assert all(x in flat("expect") for x in ("Denver Snow-covered possible road at 5:15", "Floyd Hill Not known road at about 5:40", "Winter Park Wet road at 6:18", "Snow in Denver: no reading.", "Up: Not tested &"))
     surf = lambda k: flat(k)[flat(k).index("Road now"):flat(k).index("Going up")]
     assert surf("day") == surf("late") == ("Road now pavement, one patch each Denver Dry 36°F, 3:46 Golden Dry 3:45 Idaho Springs Snow 25°F, 3:46 Georgetown Wet 22°F, 3:46 "
                                            "Berthoud Pass No sensor nearest: Herman Gulch, snow, 13°F, 3:46 Tunnel, west side Snow 18°F, 3:46 ")
@@ -296,11 +296,11 @@ def test_the_go_page():
     for place in re.findall(r"snow-covered at ([A-Z]\w+(?: [A-Z]\w+)*)", said):      # the write-up leans on the sensor, or doesn't say it
         assert [s["now"]["state"] for s in d["spots"].values() if s["name"] == place and not s["now"]["near"]] == ["Snow"], place
     ons = lambda k: re.findall(r'<div class="(\w* on)">', out[k])
-    assert ons("day") == [" on", "l on", "l on", "l on"] and not ons("unknown")
+    assert ons("day") == ["l on", "l on", "l on", "l on"] and not ons("unknown")
     assert 'Floyd Hill 0.1–0.7" Berthoud Pass 0.6–2" Eisenhower Tunnel 0.5–1.3"' in flat("day") and "Loveland Pass" not in text("day")
     assert flat("unknown").count("No reading") == 1 and flat("unknown").count("no reading") == 1 and flat("unknown").count("Not known road as you pass") == 4
-    assert "Tunnel to Copper Snow-covered likely" in flat("basin") and "Loveland Pass to A-Basin Snow-covered likely road at 6:22, air -3°F Driving home" in flat("basin")
-    assert "not read" in text("nodrive") and "Driving home" not in text("nodrive") and "Flurries" not in text("nodrive")
+    assert "Tunnel to Copper Snow-covered likely" in flat("basin") and "Loveland Pass to A-Basin Snow-covered likely road at 6:22, air -3°F Maybe: the models disagree. Driving home" in flat("basin")
+    assert "not read" in text("nodrive") and "Driving home" not in text("nodrive") and "Snow in Denver" not in text("nodrive") and "Flurries" not in text("day") and "Maybe: the models disagree. Driving home" in flat("day")
     assert "<b>Elsewhere" not in out["map"] and "x.example" not in out["map"] and "No map read for Copper" in text("map")
     top = lambda k: out[k][: out[k].index("The drive")]
     assert top("map") == top("nomap") == top("day") and "Where to ski" not in text("nomap") and "never tested on the hill" in text("day")

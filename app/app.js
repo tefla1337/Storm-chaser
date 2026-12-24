@@ -1669,15 +1669,7 @@
   const goAmount = (lo, hi) => (hi < 0.1 ? 'under 0.1"' : tenth(lo) === tenth(hi) ? `${tenth(hi)}"` : tenth(lo) === 0 ? `up to ${tenth(hi)}"` : `${tenth(lo)}–${tenth(hi)}"`);
   function goHour(x) {
     if (x?.word == null || x.lo == null || x.hi == null) return ["", "No", "reading"];
-    return [x.word === "Snow" ? (tenth(x.lo) >= 0.4 ? "h" : "s") : x.word === "Maybe" ? "l" : "", x.word, x.word === "None" ? "" : goAmount(x.lo, x.hi)];
-  }
-  /* The headline: Denver's strongest word from 4 to 9 am, then the first hour both models have snow on the way to the pick. */
-  function goSay(e, r) {
-    const word = (k) => ["Snow", "Maybe", "Flurries", "None"].find((w) => r.table?.[k]?.hours.some((x) => x.word === w)),
-      first = (k) => r.table?.[k]?.hours.find((x) => x.word === "Snow")?.hour,
-      up = [["floyd", "Floyd Hill"], e.pick.site === "CABTP" ? ["berthoud", "Berthoud Pass"] : ["eisenhower", "the tunnel"]].filter(([k]) => first(k)),
-      den = { Snow: `Snow in Denver from ${first("denver")} am.`, Maybe: "Maybe snow in Denver.", Flurries: "Flurries in Denver.", None: "No snow in Denver." }[word("denver")];
-    return `${den || "Snow in Denver: no reading."}${up.length ? ` Snow at ${up.map(([k, n]) => `${n} from ${first(k)}`).join(", ")}.` : ""}`;
+    return [x.word === "Snow" ? (tenth(x.lo) >= 0.4 ? "h" : "s") : x.word === "Maybe" || x.word === "Flurries" ? "l" : "", x.word === "Flurries" ? "Light" : x.word, x.word === "None" ? "" : goAmount(x.lo, x.hi)];
   }
   /* The road as it is: the sensor's word, never the forecast's. A reading from elsewhere is only ever "nearest", and one over 45 minutes old says so. */
   const GO_NOW = [["denver", "Denver"], ["golden", "Golden"], ["idaho", "Idaho Springs"], ["georgetown", "Georgetown"], ["berthoud", "Berthoud Pass", true], ["tunnel", "Tunnel, west side"]],
@@ -1743,6 +1735,7 @@
       }`;
         })
         .join("")}
+      <p class="small">Maybe: the models disagree.</p>
       <h3 class="home">Driving home <span>snow, noon to 3 pm</span></h3>
       <dl>${rows.slice(1, 4).filter(([k]) => rows.length < 5 || k !== "berthoud").map(([k, name]) => `<div><dt>${name}</dt><dd>${home(k)}</dd></div>`).join("")}</dl>
       <p class="now">${trip?.home?.says ? esc(trip.home.says.replace(/\s*(Falling hardest|Light snow falling|No snow forecast to be falling).*$/, "")) : "The road: no reading."}</p>
@@ -1763,7 +1756,7 @@
       a = e.drive?.alert;
     return `<section class="band panel go">
       <div class="hd"><h2>The drive</h2><a class="btn" href="https://www.cotrip.org">COtrip: closures</a></div>
-      ${r ? `<p class="say">${esc(goSay(e, r))}</p>` : `<p class="say">Snow on the road: not read.</p>`}
+      ${r ? `<p class="say">${esc(r.denver?.says || "Snow in Denver: no reading.")}</p>` : `<p class="say">Snow on the road: not read.</p>`}
       ${a ? `<p class="alert"><b>${esc(a.what)}</b>${a.more ? `, ${esc(a.more)}` : ""}. ${esc(a.where)}.</p>` : ""}
       ${r ? goRoad(e, r) : ""}
     </section>`;
