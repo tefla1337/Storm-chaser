@@ -44,7 +44,7 @@ Read the pick and, in Colorado, the I-70 three:
 
 ## The message
 Read in ten seconds, half asleep: aim at 90 words, cap 130. Bold starts, in this order. Nothing [personal](SCAN.md#nothing-personal).
-1. **The call, whether it changed, when to leave, and the one reason:** `**GO Winter Park, no change. Leave by 5:15.** Both models give it the most this afternoon.` Changed: the new place first, then the fact that did it. Cancelled: `**Stay home: …**`, with the fact. The time is the `Leave Denver` line's; `now` there, or a time that will have passed when he reads it: `Leave now.`
+1. **The call, whether it changed, when to leave, and the one reason:** `**GO Winter Park, no change. Leave by 5:15.** Nothing overnight beats last night's pick.` A stronger reason only if it is a fact: the most at the gauges by more than 1", or the most still to come by at least 0.5" in both models. Changed: the new place first, then the fact that did it. Cancelled: `**Stay home: …**`, with the fact. The time is the `Leave Denver` line's; `now` there, or a time that will have passed when he reads it: `Leave now.`
    - Best day is another one: `**GO Copper, but Sunday is the day it names. Going today: leave by 5:15.**`
    - Another I-70 resort just as good: that sentence (step 5) right after it.
 2. **One line per resort,** in Colorado always the I-70 three and the pick, the pick first: `**Copper:** 5" deeper at the gauge since 4 pm, still snowing. 0.5–1.5" more by 9, about 2" by noon. Tapers about 4 pm.`
