@@ -290,6 +290,48 @@ with tempfile.TemporaryDirectory() as tmp:
     text = build(pathlib.Path(tmp), "2026-12-23T00:17Z", NOAA())[1].splitlines()
     check(text[0] == sh.BANNER and text[2].startswith("**HRRR against NBM, Wed 12/23") and "no big gap" in text[2], "it is the page's first line")
 
+# ------------------------------------------------------------------ snow still to come, for the early check's message
+def come(hrrr, nbm, now="2026-12-22T10:50Z", drop=(), run="2026-12-22T06Z", end=48):
+    """Copper's two lines. hrrr, nbm: {hours from 3 am MST: inches in that hour}, from one run; drop: (model, lead) not held."""
+    r, store = T(run), {}
+    for m, v in (("hrrr", hrrr), ("nbm", nbm)):
+        tot, x = 0.0, {}
+        for h in range(1, end + 1):
+            one = v.get((r + (h - 1) * H - T("2026-12-22T10Z")) // H, 0.0)
+            tot += one
+            if (m, h) not in drop:
+                x[str(h)] = {s: tot if m == "hrrr" else one for s in SITES}
+        store[m] = {r: {"snow": x}}
+    out = sh.to_come(store, T(now))
+    i = next((i for i, x in enumerate(out) if x.startswith("- **Copper:**")), None)
+    return ("", "", "") if i is None else (out[0], out[i][len("- **Copper:** "):], out[i + 1])
+
+
+flat = lambda a, b, v=0.2: {h: v for h in range(a, b)}   # noqa: E731
+head, line, own = come(flat(0, 8), flat(0, 10, 0.3))      # HRRR 3 to 11 am, NBM 3 am to 1 pm
+check(head == "## Still to come today, from 3 am" and line == 'Should still be snowing. 1–2" more by 9, 1.5–2.5" by noon. Tapers about 1 pm.',
+      "from this hour to 9 and to noon, each model to the half inch, as a range; tapers 2 h apart: the later")
+check("HRRR 0.20 this hour, 1.2 by 9, 1.6 by noon, 0.0 noon to 4, tapers Tue 12/22 11:00 am; NBM 0.30 this hour, 1.8 by 9, 2.7 by noon, 0.3 noon to 4, tapers Tue 12/22 1:00 pm" in own,
+      "each model's own numbers under it")
+check(come(flat(0, 8), flat(0, 11))[1].endswith("Tapers 11 am to 2 pm."), "3 h apart: the span")
+check([sh.half(x) for x in (0.24, 0.25, 0.74, 0.75, 1.0)] == [0, 0.5, 0.5, 1, 1] and sh.inches([0.1, 0.2]) == 'under 0.5"' and sh.inches([0.1, 0.6]) == '0–0.5"'
+      and sh.inches([0.9, 1.1]) == 'about 1"', "halves round up; a trace is said as one, not as none")
+check(come(flat(0, 2), {})[1].startswith("Models disagree on snow now.") and come({6: 1.0}, {7: 1.0})[1].startswith("Little falling now."), "snowing now: only when both have it")
+check(', another 0–1" by 4' in come(flat(9, 13, 0.25), {})[1] and "by 4" not in come(flat(9, 13), {})[1], "the afternoon is named from 1\" in either model")
+lull = {**flat(0, 2), **flat(6, 9)}                        # quiet 5 to 9 am, then 0.6" more
+check(come(lull, lull)[1].endswith("Tapers about 12 pm.") and come({**flat(0, 2), 6: 0.4}, {**flat(0, 2), 6: 0.4})[1].endswith("Tapers about 5 am."),
+      "a lull with half an inch still to fall by 4 pm is no taper")
+check(come({**flat(0, 2), 4: 0.2}, {**flat(0, 2), 4: 0.2})[1].endswith("Tapers about 8 am."), "two quiet hours are not enough")
+check(come(flat(0, 60), flat(0, 60))[1].endswith("Tapers past 4 pm Wed.") and come(flat(0, 5), flat(0, 60))[1].endswith("Tapers 8 am to past 4 pm Wed."), "still snowing where the hours end")
+check(come({}, {})[1] == 'Little falling now. No more by noon. Under 0.1" an hour from now on.', "a dry morning")
+part = come(flat(0, 8), flat(0, 8), drop=[("nbm", 8)])
+check(part[1].startswith("HRRR only, the other not read: ") and "NBM" not in part[2], "a model short of an hour is left out and the line says so")
+check(come({}, {}, run="2026-12-22T00Z")[1] == "not read." and come({}, {}, now="2026-12-22T15:59Z", run="2026-12-22T06Z")[0].endswith("from 8 am"), "stale runs give no line")
+check(come({}, {}, now="2026-12-22T16Z") == come({}, {}, now="2026-12-23T03Z", run="2026-12-22T18Z") == ("", "", ""), "from 9 am and in the evening the section is not there")
+with tempfile.TemporaryDirectory() as tmp:
+    text = build(pathlib.Path(tmp), "2026-12-22T10:50Z", NOAA())[1]
+    check('- **Copper:** Should still be snowing. About 0.5" more by 9, about 1" by noon. Tapers past ' in text and text.index("## Still to come") < text.index("## Current ski day"), "it is on the page")
+
 # ------------------------------------------------------------------ the shared readers
 check({p["code"]: (p["lat"], p["lon"]) for p in sh.points()}
       == {p["code"].split("/")[0]: (p["lat"], p["lon"]) for p in srs.points() if p["code"].endswith("/resort")} and len(sh.points()) == 7,

@@ -1,5 +1,5 @@
 # Snow stakes read by eye by the early check, off his cams page or a webcam, note says which (pipeline/SCAN-EARLY.md, "The stake"; fallback: pipeline/stake_cams.py).
 # An estimate, never a report: nothing here goes into reported.csv or a score. Kept to be set beside that morning's row there (TODO.md).
-# morning: the date (MT). resort: spelled as in reported.csv. read_at: the picture's own time, MT. low, high: whole inches, blank if it couldn't be
+# morning: the ski morning it is for (MT): a row by the 5:15 pm update (writer ending /afternoon) is the evening-before baseline, so tomorrow's. resort: spelled as in reported.csv. read_at: the picture's own time, MT. low, high: whole inches, blank if it couldn't be
 # read (note says why). since: what the snow on the board dates from, or unknown. writer: as in decisions.csv. note: no commas.
 morning,resort,read_at,low,high,since,writer,note

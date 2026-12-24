@@ -28,6 +28,13 @@ NBM's snow over one whole ski day, 4 pm to 4 pm, as printed (to 0.1"). The day i
 tomorrow's. A gap is big at GAP_IN or more: 3", half the 6" day-trip bar, so one model alone could turn half a bar into a full one or into
 nothing, and more than a skier would shrug off. Either model short of any hour of that day, or STALE: "can't compare", never "no gap". It says that
 the two disagree, not which is right, and it moves no number.
+STILL TO COME (fixed Dec 24 2026 before it was run on a real morning; for the early check's message, SCAN-EARLY.md). Midnight to 9 am only: per resort one line to
+paste, then each model's own numbers. Hours count from the top of the hour the page is written in, to 9 am, to noon, and noon to 4 pm. Each model
+is summed, then rounded to the nearest half inch; the line gives the two as a range. Noon to 4 pm is in it when either model has TELL_IN there.
+Falling now: that first hour at QUIET_IN or more in both models, in neither, or "models disagree". TAPER, per model: the start of the first three hours in a row under
+QUIET_IN each, unless TELL_AGAIN or more still falls after it by 4 pm (that is a lull). The two within 2 h: the later one; further apart: the
+span. None before the hours held end, or before a missing hour: "past" the end of the last hour with snow. A model that is STALE or short of any hour to 4 pm is left out
+and the line says so: one model alone is never put as what will happen.
 FAILURES. A listing, a read or an hour NOAA listed but did not give is named at the top of the page. If the page itself cannot be
 built, hours.md says so and hours/page-failed stays behind, which check_freshness.py alarms on. The mark is made before anything is
 fetched and cleared by a whole page, so a run stopped part-way leaves it too. Files are replaced whole; one that
@@ -60,6 +67,7 @@ MODELS = {"hrrr": "HRRR", "nbm": "NBM"}
 EARLY = {"hrrr": (2, 3, 4), "nbm": (2, 4)}   # local start hours; why: pipeline/README.md, "Snow by the hour"
 STALE_H = 10
 GAP_IN = 3.0
+QUIET_IN, TELL_AGAIN, TELL_IN = 0.1, 0.5, 1.0   # inches: an hour's; before 4 pm; noon to 4 pm ("STILL TO COME")
 SEASON = (11, 12, 1, 2, 3, 4, 5)
 # minutes from a run's start until NOAA had posted its hours through the current ski day's close, and through the next one's:
 # the longest of 10 runs of each start hour used, Dec 13 to 22 2026
@@ -382,6 +390,70 @@ def gap_line(store, now):
             f"{'; '.join(said)}.** Information only: it doesn't say which is right.")
 
 
+def half(x):
+    return int(x * 2 + 0.5 + 1e-6) / 2
+
+
+def inches(vals):
+    """The models' amounts as one range, to the half inch."""
+    lo, hi = half(min(vals)), half(max(vals))
+    if hi == 0:
+        return "under 0.5\"" if max(vals) >= 0.05 else "none"
+    return f'about {hi:g}"' if lo == hi else f'{lo:g}–{hi:g}"'
+
+
+def taper(st, a, close):
+    """(hour, True) where a model's snow tapers from a on; (the end of its last hour with snow, False) if that is not in the hours held."""
+    by, t, last = {x[0]: x[2] for x in st if x[1] - x[0] == H}, a, a
+    snows = lambda x: by[x] >= QUIET_IN - 1e-6   # noqa: E731
+    while t in by:
+        if all(x in by and not snows(x) for x in (t, t + H, t + 2 * H)) and sum(v for x, v in by.items() if t <= x < close) < TELL_AGAIN - 1e-6:
+            return t, True
+        t += H
+        last = t if snows(t - H) else last
+    return last, False
+
+
+def taper_words(tapers, a):
+    day = lambda t: clock(t) + ("" if local(t).date() == local(a).date() else f" {local(t):%a}")   # noqa: E731
+    (t0, _), (t1, sure) = min(tapers), max(tapers)
+    if t1 == a and sure:
+        return "Under 0.1\" an hour from now on"
+    if t1 - t0 <= 2 * H or not min(tapers)[1]:
+        return f"Tapers {'about' if all(k for _, k in tapers) else 'past'} {day(t1)}"
+    return f"Tapers {'any time from now' if t0 == a else day(t0)} to {'' if sure else 'past '}{day(t1)}"
+
+
+def to_come(store, now):
+    """The page's lines on the snow still to come today ("STILL TO COME")."""
+    today, tomorrow = ski_days(now)
+    a, (_, (_, nine), (_, noon), (_, four)) = now.replace(minute=0, second=0, microsecond=0), windows(today)
+    if local(now).hour >= 9:
+        return []
+    out = [f"## Still to come today, from {clock(a)}", "", "To paste, then each model's own. Rounded to the half inch; what each word means: `pipeline/snow_hours.py`, \"STILL TO COME\".", ""]
+    st, stale = {}, set()
+    for m in MODELS:
+        (seg, one), (_, two) = (day_steps(m, store[m], d) for d in (today, tomorrow))
+        st[m] = {s: one[s] + two[s] for s in SITES}
+        if seg and now > seg[-1][0] + STALE_H * H:
+            stale.add(m)
+    for s, label in SITES.items():
+        have = [m for m in MODELS if m not in stale and window(st[m][s], a, four)[1:] == ((four - a) // H,) * 2 and any(x[:2] == (a, a + H) for x in st[m][s])]
+        if not have:
+            out.append(f"- **{label}:** not read.")
+            continue
+        got = {m: [window(st[m][s], x, y)[0] for x, y in ((a, a + H), (a, nine), (a, noon), (noon, four))] + [taper(st[m][s], a, four)] for m in have}
+        first, by9, by12, after, ends = zip(*got.values())
+        falls = {v >= QUIET_IN - 1e-6 for v in first}
+        now_ = "Models disagree on snow now" if len(falls) > 1 else "Should still be snowing" if falls == {True} else "Little falling now"
+        line = f"{now_}. " + (f"{inches(by9).capitalize()} more by 9, {inches(by12)} by noon" if max(by12) >= 0.05 else "No more by noon") + (f", another {inches(after)} by 4" if max(after) >= TELL_IN - 1e-6 else "") + f". {taper_words(ends, a)}."
+        if len(have) < 2:
+            line = f"{MODELS[have[0]]} only, the other not read: {line}"
+        out += [f"- **{label}:** {line}", "  - " + "; ".join(
+            f"{MODELS[m]} {v[0]:.2f} this hour, {v[1]:.1f} by 9, {v[2]:.1f} by noon, {v[3]:.1f} noon to 4, tapers {'' if v[4][1] else 'past '}{when(v[4][0])}" for m, v in got.items())]
+    return out + [""]
+
+
 def page(root, now, rebuilt=False, failed=None):
     if local(now).month not in SEASON:
         return f"{BANNER}\n\nOff season: nothing is read from June to October. Written {when(now)} MT.\n"
@@ -399,6 +471,7 @@ def page(root, now, rebuilt=False, failed=None):
             + ". What is below may rest on older runs.**", ""]
     out += [RECORD, "", "The 5 am cut is where the Copper, A-Basin, Steamboat and Jackson morning reports end (Alta's: 4 am MST; Winter Park and Snowmass "
             "state no hours; `pipeline/obs.json`): the first column is the one to set beside a resort's \"since the lifts closed\" number.", ""]
+    out += to_come(store, now)
     for k, day in enumerate(ski_days(now)):
         w, seg, st = windows(day), {}, {}
         for m in MODELS:
