@@ -1023,8 +1023,7 @@
     if (short != null) out.push({ k: "rrfs", name: "Short range", v: short });
     else if (before != null) out.push({ k: "rrfs", name: "Short range", v: before + part.in, by: part.to });
     const [eu, am] = ["ecmwf", "gefs"].map((id) => famOf(s, id, k.first, k.last));
-    if (eu?.[2] && am?.[2] && Math.abs(eu[0] - am[0]) < 0.5)
-      out.push({ k: "gefs", name: "European and American together", v: am[0], about: true });
+    if (eu?.[2] && am?.[2] && Math.abs(eu[0] - am[0]) < 0.5) out.push({ k: "gefs", name: "European and American together", v: am[0], about: true });
     else {
       if (eu) out.push({ k: "ecmwf", name: "European", v: eu[0], about: eu[1] });
       if (am) out.push({ k: "gefs", name: "American", v: am[0], about: am[1] });
