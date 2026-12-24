@@ -255,6 +255,8 @@ def test_the_go_page():
       out.hour = [0.01, 0.04, 0.28, 0.31, 0.97, 1.2, null].map((v) => goHour(v).slice(1).join(" ").trim());
       x = copy(); x.where.maps.CABTP.say = "<b>Elsewhere</b>"; x.where.maps.CABTP.pic = "https://x.example/a.png"; delete x.where.maps.CO070; out.map = goPage(x);
       x = copy(); x.where = null; out.nomap = goPage(x);
+      x = copy(); Object.assign(x.road.spots.denver.now, { state: "Moist", at: "2026-12-22T10:09Z" }); x.road.spots.golden.now = x.road.spots.berthoud.now = null; x.road.spots.georgetown.now.near = "Empire";
+      Object.assign(x.road.spots.idaho, { now: { state: "Frost", at: "2026-12-22T10:10Z", near: null, air: 14.6, pavement: 0 }, expect: { surface: "snow-covered", temp: 16 } }); out.surf = goPage(x);
       out.span = [[0, 0], [0, 0.5], [2, 2]].map((v) => goSpan(v));
       process.stdout.write(JSON.stringify(out));""")
     example = (HERE.parent / "app" / "assets" / "go-dec22.json").read_text(encoding="utf-8")
@@ -279,8 +281,16 @@ def test_the_go_page():
         assert same(x) in same(text("day")), x      # word for word
     assert "possible" in road[1] and "Falling hardest" not in text("day")
     assert out["hour"] == ["None", 'Light under 0.1"', 'Light under 0.3"', 'Steady 0.3"', 'Steady under 1"', 'Heavy 1.2"', "No reading"]
-    assert 'Denver pass 5:15 Light under 0.1" Light under 0.1" Light under 0.1" Light under 0.1" None Pavement at 3:46: dry' in flat("day")      # 5 am's box is the hour ending 6
+    assert 'Denver pass 5:15 Light under 0.1" Light under 0.1" Light under 0.1" Light under 0.1" None Idaho Springs' in flat("day")      # 5 am's box is the hour ending 6
     assert 'to Winter Park pass 6:18 Light under 0.3" Steady 0.4" Steady 0.5" Steady 0.4" Steady 0.4" Eisenhower' in flat("day")      # Berthoud has no sensor: another place's is not shown
+    surf = lambda k: flat(k)[flat(k).index("Road now"):flat(k).index("Each sensor")]
+    assert surf("day") == surf("late") == ("Road now pavement sensors Denver Dry 3:46 Golden Dry 3:45 Idaho Springs Snow 3:46 Georgetown Wet 3:46 "
+                                           "Berthoud Pass No sensor nearest: Herman Gulch, snow, 3:46 Tunnel, west side Snow 3:46 ")      # no temperature: the file has none measured
+    assert surf("surf").startswith("Road now pavement sensors Denver Wet 3:09, over 45 min old Golden No reading Idaho Springs Ice 3:10, air 15°, pavement 0° as you pass at 5:48: likely snow-covered, 16° "
+                                   "Georgetown No sensor nearest: Empire, wet, 3:46 Berthoud Pass No sensor nearest: no reading Tunnel")
+    assert flat("day").index("Road now") < flat("day").index("Snow falling") and "Pavement at" not in flat("day")
+    for place in re.findall(r"snow-covered at ([A-Z]\w+(?: [A-Z]\w+)*)", said):      # the write-up leans on the sensor, or doesn't say it
+        assert [s["now"]["state"] for s in d["spots"].values() if s["name"] == place and not s["now"]["near"]] == ["Snow"], place
     assert re.findall(r'<div class="(\w* on)">', out["day"]) == ["l on", "l on", "s on", "s on"] and ' on">' not in out["unknown"][out["unknown"].index("The drive"):out["unknown"].index("Where to ski")]
     assert 'Idaho Springs about 0.5" Berthoud Pass about 2" Eisenhower Tunnel about 1"' in flat("day") and "Loveland Pass" not in text("day")
     assert flat("unknown").count("No reading") == 4 and flat("unknown").count("no reading") == 3 and "pass 5:15" not in text("unknown")

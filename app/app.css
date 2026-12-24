@@ -844,7 +844,7 @@ h1.long {
   border: 0;
 }
 .radar .wide {
-  grid-column: 2 / -1;
+  grid-column: 1 / -1;
 }
 .radar p {
   margin: 0;
@@ -1554,6 +1554,64 @@ h1.long {
 }
 .go .btn + p {
   margin: 12px 0 0;
+}
+/* The road now: one sensor's word a spot, in colors that are not the snowfall's */
+.go .surf {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+}
+.go .surf li {
+  display: grid;
+  grid-template-columns: 132px 80px 1fr;
+  align-items: center;
+  column-gap: 10px;
+  padding: 4px 0;
+  border-bottom: 1px solid var(--line);
+}
+.go .surf h4 {
+  margin: 0;
+  font-size: 15px;
+}
+.go .surf b {
+  padding: 2px 0;
+  border: 1px dashed var(--dim);
+  border-radius: 4px;
+  text-align: center;
+  font-size: 14px;
+  line-height: 1.3;
+}
+.go .surf span,
+.go .surf p {
+  font-size: 14px;
+  line-height: 1.3;
+  color: var(--dim);
+}
+.go .surf p {
+  grid-column: 1 / -1;
+  margin: 3px 0 0;
+}
+.go .surf .dry {
+  border: 1px solid transparent;
+  background: light-dark(#e6dcc3, #574c36);
+}
+.go .surf .wet {
+  border: 1px solid transparent;
+  background: light-dark(#0f6b62, #14766c);
+  color: #fff;
+}
+.go .surf .snow {
+  border: 1px solid #191530;
+  background: #fff;
+  color: #191530;
+}
+.go .surf .ice {
+  border: 1px solid transparent;
+  background: #b3206f;
+  color: #fff;
+}
+.go .surf + .now + .tell {
+  margin-top: 14px;
 }
 /* The road, top to bottom in driving order: one box an hour */
 .go .pl {
