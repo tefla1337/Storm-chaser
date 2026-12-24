@@ -1,0 +1,133 @@
+FXUS65 KSLC 240519
+AFDSLC
+
+Area Forecast Discussion
+National Weather Service Salt Lake City UT
+1019 PM MST Wed Dec 23 2026
+
+.KEY MESSAGES, Issued 1127 AM MST Wed Dec 23 2026...
+
+
+- Very cold overnight temperatures expected again tonight into
+  Thursday morning, with widespread apparent temperatures in
+  single digits to below zero for much of Utah and southwest
+  Wyoming.
+
+- Temperatures climb closer to normal by Christmas. A weak 
+  passing system continues to provide favorable odds of light snow
+  across portions of northern to central Utah and southwest 
+  Wyoming on Christmas Day.
+
+- Another quick system is anticipated Sunday. Models support
+  potential for a more widespread system somewhere mid to late
+  next week, but confidence in regards to details is low at this
+  time.
+
+&&
+
+.DISCUSSION...Cold temperatures left in the wake of the most
+recent storm system will bring another night of some of the
+coldest temperatures we've seen across the region in quite some
+time. To be more precise, the last time the low temperature in 
+Salt Lake City reached below 15 degrees (forecast is for 14) was 
+in January of 2024. Just before sunrise on Thursday morning, low
+temperatures across the region will fall into the upper single
+digits to low teens for the lower elevations valleys, and into the
+low single digits above zero to low single digits below zero in
+the higher elevation valleys. These cold temperatures, when paired
+with nocturnal drainage winds, may present apparent temperatures
+up to 5 degrees colder! 
+
+Warmer temperatures will build into the region over the coming
+days as a compact ridge of high pressure translates through the
+region and helps to phase out the colder temperatures. This brief,
+compact ridge of high pressure will bring stabilizing conditions
+across the region on Thursday, leading to a pleasant winter day.
+This ridge will, however, quickly move east of the region by mid-
+to-late day Thursday which will help to introduce increasing high
+level cloud cover during the second half of the day. Upstream, a
+deep and broad trough positioned over the northeast Pacific will
+keep a relatively active weather pattern in play over the eastern
+Great Basin as we head into Christmas day and beyond, with only
+temporary stabilization expected in between shortwave troughs. 
+
+The first shortwave trough to move into the region will be
+expected on Christmas Day as it ejects from the aforementioned
+longwave trough to our west. Models are in fairly good agreement
+that this shortwave will move into the region through the day on
+Friday, introducing a quick hitting cold front. Sufficient low-
+level moisture paired with favorable dynamics along the cold
+frontal boundary (and in the mid-levels) will help to support
+snowfall across the northern half of the forecast area, with the
+highest likelihood for snowfall (75% chance) existing from the
+Salt Lake Valley northward through the Cache Valley and eastern
+Box Elder County. Current most likely accumulations throughout the
+day range from around 0.5 to 2.5 inches of snowfall. A nice treat
+on Christmas Day.
+
+Quickly stabilizing conditions return in the wake of this
+system by Saturday as another quick moving ridge translates
+through the region. Any colder temperatures left in the wake of
+the Friday cold front will quickly become scoured out as strong
+warm advection spreads over the region from the south, allowing
+for daytime high temperatures to warm into the upper-30s to
+low-40s.
+
+Another ejecting shortwave trough looks to translate across the
+northern Rockies/ northern Great Basin region on Sunday, however,
+there are some notable differences between guidance members. While
+the overall trend will want to favor a broad ridge over the
+interior Western U.S., the GEFS ensemble favors a more robust
+shortwave trough than the EPS suite. As such, the GEFS output is
+in support of a relatively deeper shortwave trough which produces
+precipitation as far south as Richfield, whereas the EPS suite
+only supports precipitation from the northern Skyline northward.
+As such, there is greater confidence that the northern third of
+Utah will see another round of light valley and mountain snowfall
+again on Sunday with lower confidence farther south. 
+
+A ridge of high pressure is expected to build in the wake of this
+shortwave once again as we head into the beginning of next week,
+with the upstream trough remaining steadfast over the northeast
+Pacific. That said, another chunk of shortwave energy looks to be
+released from this trough around the Tuesday through Wednesday
+timeframe which would act to bring another round of precipitation
+into the forecast area. This shortwave, however, looks to approach
+the region from the southwest as opposed to the west/ northwest
+approach from the previously mentioned waves. As this is the case,
+the southwest trajectory will carry potential to introduce a
+moderate amount of warmer, subtropical moisture. There is
+currently a relatively high amount of uncertainty with this system
+and how much moisture is actually introduced into the region,
+however, one thing looks more certain... and that's the potential
+for valley rainfall. How much and when remains some of the bigger
+questions as the low end forecasts for valley QPF range from as
+little as nothing to as much as 1+ inch.
+
+&&
+
+.AVIATION...
+
+KSLC...The SLC terminal will see VFR conditions through the night 
+with some high clouds. Southerly winds will continue through the 
+overnight hours. 
+
+REST OF UTAH AND SOUTHWEST WYOMING...The airspace will see 
+predominately VFR conditions through the night with increasing high 
+clouds tomorrow. Some patchy fog will continue to develop overnight 
+in prone spots, including KLGU, diminishing after sunrise. 
+
+&&
+
+.SLC WATCHES/WARNINGS/ADVISORIES...
+UT...None.
+WY...None.
+&&
+
+$$
+
+PUBLIC...Webber
+AVIATION...Traphagan
+
+For more information from NOAA's National Weather Service visit...
+http://weather.gov/saltlakecity
