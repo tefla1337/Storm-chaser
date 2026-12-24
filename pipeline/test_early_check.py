@@ -14,8 +14,8 @@ HEAD = "kind,issued,time,region,site,alt_sites,ski_from,ski_to,best_day,call,con
 NOW = dt.datetime(2026, 12, 22, 3, 45, tzinfo=ec.MT)
 
 
-def call(day, clock, region, site, a, b, word, alt="", run="afternoon"):
-    return f"call,{day},{clock},{region},{site},{alt},{a},{b},,{word},medium,3,m1,x-1/{run},,,,\n"
+def call(day, clock, region, site, a, b, word, alt="", run="afternoon", best=""):
+    return f"call,{day},{clock},{region},{site},{alt},{a},{b},{best},{word},medium,3,m1,x-1/{run},,,,\n"
 
 
 GO = call("2026-12-21", "17:32", "Colorado", "CABTP", "2026-12-22", "2026-12-22", "GO", "SMASS")
@@ -35,12 +35,80 @@ def test_the_gate():
     assert why is None and list(calls) == ["colorado"] and calls["colorado"]["site"] == "CABTP"
     assert g(GO, NOW + dt.timedelta(days=1))[0], "yesterday's call"
     assert g(GO + call("2026-12-21", "21:00", "Colorado", "", "2026-12-22", "2026-12-22", "SKIP", run="chat"))[0], "cancelled in a chat that night"
-    assert g(call("2026-12-21", "17:32", "Jackson", "JHRV", "2026-12-20", "2026-12-23", "WATCH"))[0] is None, "a WATCH, mid-window"
+    assert g(call("2026-12-21", "17:32", "Jackson", "JHRV", "2026-12-20", "2026-12-23", "GO"))[0] is None, "a trip GO, mid-window"
     assert g(call("2026-12-21", "17:32", "Colorado", "CABTP", "2026-12-22", "2026-12-22", "SKIP"))[0]
     assert g(GO, NOW.replace(hour=5, minute=29))[0] is None and "too late" in g(GO, NOW.replace(hour=5, minute=30))[0]
     assert g(GO + call("2026-12-22", "03:52", "Colorado", "CO070", "2026-12-22", "2026-12-22", "GO", run="5am@03:52"))[0] == "already done today"
     late = dt.datetime(2026, 12, 22, 12, 29, tzinfo=dt.timezone.utc)
     assert g(GO, late)[0] is None, "the clock is Mountain time, whatever the machine's"
+
+
+def test_a_watch_outside_colorado_is_left_alone():
+    for region, site in (("Jackson", "JHRV"), ("Utah", "CLN")):
+        watch = call("2026-12-21", "17:32", region, site, "2026-12-22", "2026-12-23", "WATCH")
+        why, calls = ec.gate(repo(watch), NOW)
+        assert why.startswith("no GO or WATCH to check today") and site in why and calls == {}
+        assert list(ec.gate(repo(watch + GO), NOW)[1]) == ["colorado"], "and it doesn't ride along with a Colorado GO"
+
+
+def test_a_colorado_call_with_a_best_day():
+    g = lambda word, best: ec.gate(repo(call("2026-12-21", "17:32", "Colorado", "CO070", "2026-12-22", "2026-12-24", word, best=best)), NOW)  # noqa: E731
+    assert g("WATCH", "")[0] is None and g("WATCH", "2026-12-22")[0] is None
+    why, calls = g("WATCH", "2026-12-24")
+    assert why == "no GO or WATCH to check today (left alone: Colorado WATCH CO070, best day Thu 2026-12-24)" and calls == {}
+    assert g("GO", "2026-12-24")[1]["colorado"]["best"] == "2026-12-24", "a GO runs on every day it covers"
+
+
+def first_lines(rows, now):
+    out, was = io.StringIO(), ec.gauges
+    ec.gauges = lambda *a: []
+    try:
+        with contextlib.redirect_stdout(out):
+            assert ec.main(["--now", now], repo(rows)) == 0
+    finally:
+        ec.gauges = was
+    return out.getvalue().splitlines()[:2]
+
+
+def test_the_check_line_names_a_best_day_that_is_not_today():
+    row = lambda best: call("2026-12-21", "17:32", "Colorado", "CO070", "2026-12-22", "2026-12-24", "GO", best=best)  # noqa: E731
+    got = first_lines(row("2026-12-24"), "2026-12-22T10:45Z")
+    assert "best day Thu 2026-12-24" in got[0] and got[0].endswith("NOT TODAY: say so in line 1"), got
+    assert "NOT TODAY" not in first_lines(row("2026-12-22"), "2026-12-22T10:45Z")[0] and "NOT TODAY" not in first_lines(row(""), "2026-12-22T10:45Z")[0]
+    assert got[1] == "Leave Denver: Copper, Winter Park, A-Basin by 5:15"
+
+
+def test_a_leave_time_that_has_passed_is_never_printed_as_one():
+    at = lambda h, m: ec.leave(["CO070", "SMASS"], NOW.replace(hour=h, minute=m))  # noqa: E731
+    assert at(3, 45) == "Leave Denver: Copper by 5:15; Snowmass by 4:15" and "Snowmass by 4:15" in at(4, 5)
+    assert at(4, 6) == at(4, 40) == "Leave Denver: Copper by 5:15; Snowmass now, 4:15 is too close or past"
+    assert "Copper, Snowmass" not in at(5, 20) and "by" not in at(5, 20)
+    table = (pathlib.Path(ec.__file__).parent / "SCAN-EARLY.md").read_text(encoding="utf-8").split("### When to leave")[1]
+    for c, t in ec.LEAVE.items():
+        assert any(ec.NAMES[c] in x and f"| {t:%-H:%M}" in x for x in table.splitlines()), f"SCAN-EARLY.md's table disagrees on {c}"
+
+
+def test_an_unknown_site_code_loses_nothing_else():
+    a = {"event": "Winter Storm Warning", "status": "Actual", "messageType": "Alert", "onset": "2026-12-21T22:55:00-07:00", "ends": "2026-12-22T17:00:00-07:00"}
+    got = ec.alert_lines({"colorado": ["COPPER", "CABTP"]}, NOW, lambda lat, lon: [a])
+    assert "Winter Storm Warning" in got[0] and got[1] == "- alerts not read for COPPER", got
+    assert ec.gauges(["COPPER"], NOW, lambda *a: 1 / 0) == ["- no gauge known for COPPER"]
+
+
+def test_the_aspen_drive_is_asked_for_snowmass_only():
+    asked = []
+    get = lambda lat, lon: asked.append((lat, lon)) or []  # noqa: E731
+    none = ec.alert_lines({"colorado": ["CABTP"]}, NOW, get)[0]
+    assert not set(ec.ASPEN_DRIVE.values()) & set(asked) and "Glenwood" not in none
+    none = ec.alert_lines({"colorado": ["SMASS"]}, NOW, get)[0]
+    assert set(ec.ASPEN_DRIVE.values()) <= set(asked) and "Glenwood Canyon" in none and "CO-82" in none
+    assert not set(ec.ASPEN_DRIVE) & set(ec.days.ROUTES["colorado"]["points"]), "the app's list is untouched"
+
+    def down(lat, lon):
+        if (lat, lon) in ec.ASPEN_DRIVE.values():
+            raise OSError("x")
+        return []
+    assert ec.alert_lines({"colorado": ["SMASS"]}, NOW, down) == ["- alerts not read for Glenwood Canyon, CO-82 at Basalt"]
 
 
 def test_a_stop_reads_nothing_and_prints_one_line():
@@ -106,6 +174,20 @@ def test_aspen_since_4_pm():
     assert all("not read" in x or "no reading" in x for x in ec.aspen_lines(NOW, down))
 
 
+def test_aspens_hour_is_denvers_clock():
+    def at(now, page_day, hour):
+        cell = lambda d, h, v: (d, h, "Timbline", "New Snow", "in", v)  # noqa: E731
+        four = ec.close(now).astimezone(dt.timezone(dt.timedelta(hours=-7)))
+        was = ec.aspen.parse
+        ec.aspen.parse = lambda page, html: ([cell(f"{four:%m/%d}", f"{four:%H}:00", "1.0"), cell(page_day, hour, "2.0")], "")
+        try:
+            return ec.aspen_lines(now, lambda url: ("", ""))[0]
+        finally:
+            ec.aspen.parse = was
+    assert "to 4 am: 1.0\"" in at(dt.datetime(2027, 3, 20, 4, 10, tzinfo=ec.MT), "03/20", "03:00"), "the page's 3:00 is 4 am in summer time"
+    assert "to 7 pm: 1.0\"" in at(dt.datetime(2026, 12, 22, 19, 10, tzinfo=ec.MT), "12/22", "19:00")
+
+
 def test_an_old_copper_report_is_never_quoted():
     x = [{"date": "2026-12-21 05:00:00", "amount": 88, "overnight_amount": 77}]
     assert "not posted yet" in ec.copper(NOW, lambda: x)[0] and "88" not in ec.copper(NOW, lambda: x)[0]
@@ -120,7 +202,8 @@ def test_alerts_keep_the_offices_words_and_only_these_regions():
     got = ec.alert_lines({"colorado": ["CABTP"]}, NOW, lambda lat, lon: [a])
     assert len(got) == 1 and "Mon 22:55 to Tue 17:00" in got[0] and "Eisenhower Tunnel" in got[0] and "Winter Park" in got[0]
     assert "accumulations between 3 and 6 inches. Slick roads." in got[0]
-    assert ec.alert_lines({"colorado": ["CABTP"]}, NOW, lambda *x: []) == ["- none on the drive or at the resorts"]
+    assert ec.alert_lines({"colorado": ["CABTP"]}, NOW, lambda *x: []) == [
+        "- none at Floyd Hill, Eisenhower Tunnel, Vail Pass, Berthoud Pass, Rabbit Ears Pass, Winter Park"]
 
     def down(lat, lon):
         raise OSError("x")
@@ -143,7 +226,7 @@ def test_a_place_with_no_alert_answer_is_named_and_never_none():
     assert len(got) == 2 and "Winter Storm Warning" in got[0] and got[1] == "- alerts not read for Vail Pass, Winter Park", got
     drive = set(ec.days.ROUTES["colorado"]["points"].values())
     assert ask(silent(drive), colorado=[]) == ["- alerts not read for any place in Colorado"]
-    assert ask(silent(drive), utah=["CLN"]) == ["- none on the drive or at the resorts"], "a gap in a region not asked about"
+    assert ask(silent(drive), utah=["CLN"]) == ["- none at the canyon, Alta"], "a gap in a region not asked about"
 
 
 if __name__ == "__main__":

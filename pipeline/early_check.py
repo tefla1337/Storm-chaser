@@ -3,9 +3,11 @@
 
 Run first by the check at about 3:40 am MT (pipeline/SCAN-EARLY.md), from the repo root. The first line is the gate:
   STOP: <why>                     nothing to check, or too late. Nothing else is read; the run ends silently.
-  CHECK: Colorado GO CABTP ...    one part per region whose newest call covers today with a GO or a WATCH; then the readings.
-The gate: app_data.decisions(), the app's own reading of live/decisions.csv (each day belongs to its newest row). It stops from LATE on, because
-Aybars has left by then, and when a /5am row is already logged today. /5am is that check's name in the log, whatever its clock (score_forecasts.py).
+  CHECK: Colorado GO CABTP ...    one part per region with a call to check today; then the readings.
+The gate: app_data.decisions(), the app's own reading of live/decisions.csv (each day belongs to its newest row). Outside Colorado only a GO
+counts: he'd be there, and a WATCH there is a trip still being weighed from Denver. In Colorado a WATCH counts too, unless it names a best day that isn't
+today. A GO that names another best day is checked, and the CHECK line says which day. It stops from LATE on, because Aybars has left by then, and when a
+/5am row is already logged today. /5am is that check's name in the log, whatever its clock (score_forecasts.py).
 
 Readings, for the resorts the call names and, for a Colorado call, the three that share the I-70 drive (I70):
   gauge   SNOTEL (fetch_obs.py's stations, reader and smoothing): depth and water now against 4 pm, when the lifts close. The two are never turned
@@ -14,7 +16,9 @@ Readings, for the resorts the call names and, for a Colorado call, the three tha
           Highlands one about midday; read Dec 16 to 23 2026), so what fell since 4 pm is the newest reading less the 4 pm one; one that fell by
           more than half an inch was cleared, and is said so. A sensor, not the snow report.
   Copper  the date of the newest report in Copper's public feed. Its number is printed only if it is today's.
-  alerts  the NWS's, on the drive and at the resorts (app_days.py), with the office's own amounts and road impacts.
+  alerts  the NWS's, on the drive and at the resorts (app_days.py), with the office's own amounts and road impacts. For a Snowmass or Highlands
+          call also ASPEN_DRIVE, asked here only, so the app's own list of places stays as it is. "None" names every place that was asked.
+  leave   when to be out of his door (LEAVE; the same table with its reasons: SCAN-EARLY.md, "When to leave"), or "now" once that is too close.
 Not here: hourly snow still to come (flow latest/hours.md), avalanche.py, and any road status: no source for Colorado is open without a key.
 A reading that fails says so in its own line and stops nothing. Standard library only; writes nothing. --now rehearses the gate and the gauges
 for a past morning, from what those stations show now; the rest can't be read back. Tests: test_early_check.py."""
@@ -40,6 +44,10 @@ I70 = ("CABTP", "CO070", "SCEC2")
 COPPER = "https://api.coppercolorado.com/api/v1/dor/drupal/snow-reports?sort=date&direction=desc"
 NAMES = {"CABTP": "Winter Park", "CO070": "Copper", "SCEC2": "A-Basin", "STORM": "Steamboat", "SMASS": "Snowmass", "CLN": "Alta",
          "JHRV": "Jackson", "GTFM": "Targhee"}
+LEAVE = {**dict.fromkeys(I70, dt.time(5, 15)), **dict.fromkeys(("STORM", "SMASS"), dt.time(4, 15))}
+SEND = dt.timedelta(minutes=10)          # from here to the message on his phone: a leave time closer than this is "now"
+# With Vail Pass and Snowmass itself these reach every NWS forecast zone of the drive past Vail (COZ010, COZ008; api.weather.gov/points, Dec 23 2026).
+ASPEN_DRIVE = {"Glenwood Canyon": (39.59, -107.19), "CO-82 at Basalt": (39.37, -107.03)}
 ASPEN = (("snowmass", "Timbline", "Snowmass, Timberline"), ("snowmass", "Mid Alt", "Snowmass, mid-mountain"),
          ("highlands", "N.Woods", "Aspen Highlands, in the Bowl"))
 
@@ -50,11 +58,29 @@ def gate(main, now):
     calls = {k: c for k, v in ad.decisions(main, t.date()).items() for c in v if c["from"] <= f"{t:%F}" <= c["to"] and c["call"] in ("GO", "WATCH")}
     if not calls:
         return "no GO or WATCH covers today", {}
+    quiet = {k for k, c in calls.items() if c["call"] == "WATCH" and (k != "colorado" or c["best"] not in ("", f"{t:%F}"))}
+    if quiet == set(calls):
+        return "no GO or WATCH to check today (left alone: " + "; ".join(said(k, calls[k]) for k in calls) + ")", {}
+    calls = {k: c for k, c in calls.items() if k not in quiet}
     if t.time() >= LATE:
         return f"started too late ({t:%-H:%M})", {}
     if any(r["kind"] == "call" and r["issued"] == f"{t:%F}" and r["writer"].split("@")[0].endswith("/5am") for r in ad.rows(main / "live" / "decisions.csv")):
         return "already done today", {}
     return None, calls
+
+
+def said(k, c):
+    best = f", best day {dt.date.fromisoformat(c['best']):%a %F}" if c.get("best") else ""
+    return f"{ad.REGIONS[k]['name']} {c['call']} {' '.join([c['site'], *c['alt']]).strip()}{best}"
+
+
+def leave(codes, now):
+    """The line saying when to be out of his door in Denver for each of these resorts."""
+    t, at = now.astimezone(MT), {}
+    for c in (c for c in codes if c in LEAVE):
+        gone = t + SEND > dt.datetime.combine(t.date(), LEAVE[c], MT)
+        at.setdefault("now, " + f"{LEAVE[c]:%-H:%M} is too close or past" if gone else f"by {LEAVE[c]:%-H:%M}", []).append(NAMES[c])
+    return "Leave Denver: " + "; ".join(f"{', '.join(v)} {k}" for k, v in at.items())
 
 
 def in_play(calls):
@@ -72,6 +98,8 @@ def gauges(codes, now, get=fo.get_json):
     """A line per SNOTEL station of these sites."""
     a, end = close(now), time.monotonic() + 90
     st = [(x["code"], s) for x in json.loads((HERE / "obs.json").read_text(encoding="utf-8"))["sites"] if x["code"] in codes for s in x["stations"]]
+    if not st:
+        return ["- no gauge known for " + ", ".join(NAMES.get(c, c) for c in codes)]
     ask = {"stationTriplets": ",".join(s["triplet"] for _, s in st)}
     raw = get("data", {**ask, "elements": "SNWD,PREC", "duration": "HOURLY", "periodRef": "END", "returnFlags": "false",
                        "beginDate": f"{a.date()} 00:00", "endDate": f"{now.astimezone(MT):%F} 23:00"}, "gauges", end)
@@ -108,7 +136,7 @@ def aspen_lines(now, get=aspen.fetch):
                 out.append(f"- {name}: no reading for 4 pm or the last 4 hours")
                 continue
             new, old = v[f"{hour:%m/%d}", f"{hour:%H}:00"], v[f"{a:%m/%d}", f"{a:%H}:00"]
-            out.append(f"- {name}, the resort's own sensor to {hour.hour} am: " + (
+            out.append(f"- {name}, the resort's own sensor to {hour.astimezone(MT):%-I} {'am' if hour.astimezone(MT).hour < 12 else 'pm'}: " + (
                 f"{max(new - old, 0):.1f}\" since 4 pm" if new >= old - 0.5 else f"cleared since 4 pm; {new:.1f}\" since then"))
         except Exception as e:  # noqa: BLE001  one page down leaves the other
             cells.setdefault(page, [])
@@ -142,7 +170,7 @@ def alert_lines(sites, now, get=days.get_alerts):
                 text.setdefault((p["event"], ad.when(p.get("onset") or p["effective"]).astimezone(UTC)), {})[p["description"]] = 1
         return got
     at = days.av.sites()                 # {code: (name, the resort's own point)}
-    where = {k: {c: (at[c][1]["lat"], at[c][1]["lon"]) for c in v} for k, v in sites.items()}
+    where = {k: {c: (at[c][1]["lat"], at[c][1]["lon"]) for c in v if c in at} | (ASPEN_DRIVE if "SMASS" in v else {}) for k, v in sites.items()}
     try:
         found, missed = days.alerts(where, now, keep)
     except Exception as e:  # noqa: BLE001
@@ -152,10 +180,12 @@ def alert_lines(sites, now, get=days.get_alerts):
         a, b = (ad.when(x[k]).astimezone(MT) for k in ("from", "to"))
         said = " ".join(re.sub(r"\s+", " ", m[1]).strip() for d in text.get((x["event"], ad.when(x["from"])), ()) for k in ("WHAT", "IMPACTS")
                         if (m := re.search(rf"\* {k}\.\.\.(.*?)(?=\n\s*\n|\n\* |\Z)", d, re.S)))
-        out.append(f"- {x['event']}, {a:%a %-H:%M} to {b:%a %-H:%M}: {', '.join(x['on'] + [NAMES[c] for c in x['at']])}. {said}")
-    for k in (k for k in sites if k in missed):
-        out.append("- alerts not read for " + (f"any place in {ad.REGIONS[k]['name']}" if missed[k] is True else ", ".join(NAMES.get(n, n) for n in missed[k])))
-    return out or ["- none on the drive or at the resorts"]
+        out.append(f"- {x['event']}, {a:%a %-H:%M} to {b:%a %-H:%M}: {', '.join(x['on'] + [NAMES.get(c, c) for c in x['at']])}. {said}")
+    for k, v in sites.items():
+        gap = missed.get(k, [])
+        if gap is True or (gap := gap + [c for c in v if c not in at]):
+            out.append("- alerts not read for " + (f"any place in {ad.REGIONS[k]['name']}" if gap is True else ", ".join(NAMES.get(n, n) for n in gap)))
+    return out or ["- none at " + ", ".join(NAMES.get(n, n) for k in sites for n in (*days.ROUTES[k]["points"], *where[k]))]
 
 
 def main(argv=None, root=None):
@@ -169,7 +199,10 @@ def main(argv=None, root=None):
         return 0
     sites = in_play(calls)
     every = [c for v in sites.values() for c in v]
-    print("CHECK: " + "; ".join(f"{ad.REGIONS[k]['name']} {c['call']} {' '.join([c['site'], *c['alt']]).strip()} (logged {c['issued']} {c['time']})" for k, c in calls.items()))
+    print("CHECK: " + "; ".join(f"{said(k, c)} (logged {c['issued']} {c['time']})" + (", NOT TODAY: say so in line 1" if c.get("best") and c["best"] != f"{now.astimezone(MT):%F}" else "")
+                                 for k, c in calls.items()))
+    if "colorado" in sites:
+        print(leave(sites["colorado"], now))
     print(f"\nOvernight at the gauges, read {now.astimezone(MT):%-H:%M} MT (settled depth and water; not a snow report):")
     try:
         print("\n".join(gauges(every, now)))

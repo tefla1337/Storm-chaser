@@ -405,23 +405,26 @@ The GitHub link: Aybars, Dec 14.
 - **What is up at 3:40 to 3:55, as read Dec 19 to 23:**
   - SNOTEL: hourly, about 1 to 2 hours behind (at 5:22 am on Dec 22 most stood at 5:00, some at 4:00). It carries depth and water; no ratio for a gauge is tested here, so it is never turned into new snow.
   - Aspen's sensor pages: refreshed at five past every hour (3:05 am on Dec 22). On that storm Timberline had 4.8" since 4 pm by 3 am; Snowmass then reported 7" for its 24 h.
-  - HRRR and NBM: the 2 am MT runs are up by 3:22 and 2:45. Before Dec 23 `snow_hours.py` read none between 11 pm and 3 am, so the page would have been the 11 pm one.
-  - A `flow` dispatch: 0.6 to 4.7 min from asking to published, 2 to 5 am MT, Dec 19 to 23. The timer's own check at 3:17 is there if it fails.
+  - HRRR and NBM: the 2 am MT runs were up by 3:26 and 2:46 at the latest (77 to 86 and 41 to 46 min after their start through the 4 pm close, the widest of two counts, Dec 13 to 23). Before Dec 23 `snow_hours.py` read none between 11 pm and 3 am, so the page would have been the 11 pm one.
+  - A `flow` dispatch: 0.6 to 4.7 min from asking to published, 2 to 5 am MT, Dec 19 to 23. If it fails, the timer's own check at 3:17 is no stand-in for HRRR's 2 am run, which is usually posted just after it; the page then has an older one, and says so.
   - RRFS: its 06z run posts about 4 am, so the newest is the evening's.
   - Avalanche: Colorado's forecast (4:30 pm) covers the morning; Utah's and Bridger-Teton's are the day before's until about 7.
   - NWS: grids and discussions of about 11:30 pm to 3 am; alerts live, with road words for the I-70 mountains and Berthoud Pass.
 - **Roads:** COtrip's page builds itself on screen and its data service answers "Not Authorized" without a key (Dec 23). A free key would add road conditions, closures and incidents by highway, so the message could say "I-70 open at 3:45"; until then he opens the page. Wyoming's and the Cottonwoods' pages can be read as text.
 - **Rows cover one day:** the app and `brief_check.py` take the newest row that covers a day, so a longer one would stand for the days after.
 - **Three I-70 resorts:** the Dec 21 GO named Winter Park and Snowmass, and the switch went to Copper, which a check of only the named resorts would never have read.
-- **Late start:** past 5:30 he has left. The hour is our choice.
+- **Late start:** past 5:30 he has left. The hour is our choice. A leave time under 10 minutes off is printed as `now`.
+- **Which calls (our choice, Dec 23):** a Jackson or Utah WATCH is weighed from Denver, 8 hours away, so only a GO there is checked. A Colorado WATCH naming a later best day would have woken him each day before it; a GO is checked every day it covers, and says so when its best day is another.
+- **A WATCH gets settled (our choice, Dec 23):** "WATCH, leave by 5:15" at 3:50 am leaves him the work. The storm-day rule's own limit stands: where the hourly models split, it stays open and he gets the one number.
+- **Alerts on the Aspen drive:** Glenwood Canyon and CO-82 at Basalt are asked in `early_check.py`, not in the app's list (`app_days.py` `ROUTES`), which would change the app's page. With Vail Pass and Snowmass they reach each NWS forecast zone past Vail; a small warning drawn between the points (a snow squall) can still be missed.
 - **A silent day and a failed run look the same.** The evening's plan is written to stand alone for that reason.
 
 **The scheduled run.** In this project, a fresh cloud session each time, daily at `CRON_TZ=America/Denver 40 3 * * *` (Mountain time, so nothing to change in March), phone notification on. Nothing in the repo has to change when it is switched on or off. Its prompt:
 
 > This is the Storm Chaser early check. It must be quiet on most days.
 > 1. Attach the GitHub repository tefla1337/Storm-chaser with push access and clone its main branch. If it can't be attached, try once more, then clone the public repository and go on without pushing.
-> 2. From the clone's root, run `python3 pipeline/early_check.py` before reading anything else. If its first line starts with STOP, end now: post no message, write nothing, commit nothing, and mark this thread resolved.
-> 3. If it starts with CHECK, read `pipeline/SCAN-EARLY.md` and follow it exactly. He reads your message in bed at about 3:55 am and may drive on it: post it in this thread by then, as one short message in that file's shape, before you log anything or write the app's words.
+> 2. From the clone's root, run `python3 pipeline/early_check.py` before reading anything else. If its first line starts with CHECK or with "STOP: no GO or WATCH", open the project memory if you can and look for a newer `Decision log row:` line whose days include today; if there is one, append that row to `live/decisions.csv`, run the command again and use its new first line. If the line is then a STOP, end now: post no message, commit and push nothing, and mark this thread resolved. If the command fails, or its first line is neither STOP nor CHECK, that is not a STOP: go to step 3 and use that file's "If something is missing".
+> 3. On CHECK, read `pipeline/SCAN-EARLY.md` and follow it exactly. He reads your message in bed at about 3:55 am and may drive on it: post it in this thread by then, as one short message in that file's shape, before you log anything or write the app's words.
 > 4. Then log, save, check and push to main as the file says. Post nothing more unless the push failed. Leave the thread open.
 > Work alone: no browser, no questions to him, no other workflow than the one the file names, no pull request.
 

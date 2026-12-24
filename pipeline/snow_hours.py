@@ -18,7 +18,7 @@ the run that reaches furthest into the day, the newest of those that reach equal
 the newest 00/06/12/18z run that had started by then. Runs looked at: 00/06/12/18z (HRRR 48 h; NBM's hourly snow 48 h), and
 the ones that start before a storm-morning decision (EARLY: 2, 3 and 4 am MT for HRRR, which
 reaches 18 h; 2 and 4 am MT for NBM. The 2 am ones are for the early check at 3:40, SCAN-EARLY.md: up through the 4 pm close
-77 to 82 and 41 to 45 min after their start, Dec 13 to 23 2026).
+77 to 86 and 41 to 46 min after their start, Dec 13 to 23 2026).
 AMOUNTS. HRRR stores a run total, so an hour is the difference of two; NBM stores each hour. Over a missing HRRR hour the
 difference spans two hours: it counts in a window that holds both and in neither window when it straddles a cut. A window
 missing any hour is never printed as a total: it says how many hours it holds. A missing run is "missing", never 0.
