@@ -5,6 +5,8 @@ proposals in `IMPROVE.md`, what's built in `pipeline/README.md`, history in the 
 item when it's done (CLAUDE.md, "One home per fact").
 
 ## Next working session (raise first)
+- [ ] **When the GO-day page is merged: `SCAN-EARLY.md` step 4 reads COtrip with `pipeline/road_now.py`** (steps in its header); without it no camera or state report reaches the drive section.
+      First snowy morning after that: could the cameras be read in the dark, and did Aybars's word on the drive agree? Real rows of COtrip's Closures list have not been seen yet for I-70.
 - [ ] **Apr 30 2027, or at 20 warned rows: score the Alta big day watch** (`bigday_flag.py score` on a `runs-2026-27` checkout).
 - [ ] **Correct the big-day under-call** (Aybars, Dec 21: a priority, "let's not bury that one too far"; placed first
       here by Claude on that basis; `IMPROVE.md`, "[accuracy] The three biggest days so far were all called at about half
@@ -18,8 +20,9 @@ item when it's done (CLAUDE.md, "One home per fact").
       correction test (S1)") is merged (PR 94). Aybars chose the shadow number first (Dec 21, `DECISIONS.md`): the
       shadow row (`SCAN.md` Write step 1, `pipeline/jackson_shadow.py`, the scorer's "Jackson Hole headline shadow")
       is merged (PR 95, Dec 21). No card, no method-version bump. What remains: the Alta and Steamboat summit days are still
-      unexplained (`IMPROVE.md`). Steamboat's causes, reading sheet and two tests: `research/PLAN.md` §19; next, in its order of
-      work: fill and read the Dec 22 and 23 columns, then Test 1.
+      unexplained (`IMPROVE.md`). Steamboat's causes, reading sheet and two tests: `research/PLAN.md` §19. The Dec 22 and 23 columns
+      are filled and read (Dec 24: the models were low at mid-mountain too, water or ratio can't be told; it closes nothing). Test 1 ran Dec 24:
+      northwest flow is not shown to make NBM miss low at mid-mountain (`research/backtest.md`, "Does northwest flow make NBM miss low at Steamboat?"). Left: Test 2, the summit itself, on Apr 30 (below), or sooner if the locked 2024-25 record is shared.
 - [ ] **Read the Utah RRFS test** (`research/PLAN.md` §11, page `latest/utah-rrfs.md` on `obs`): the first 10th of a month with
       30+ storms (likely Mar 10 or Apr 10), and Apr 30. Counts only before then.
       **After look 2 is settled (from Apr 30, by May 14 2027):** switch `.github/workflows/shortrange_save.yml` off. The
@@ -27,8 +30,9 @@ item when it's done (CLAUDE.md, "One home per fact").
 - [ ] First scorecard read (`obs` branch `latest/scorecard.md`): are rows written every storm day, range hit rate.
 
 ## Dated
+- [ ] **Thu Dec 24, the 5:15 pm update:** each state's "Days" also says how Mon Dec 28 to Thu Dec 31 looks (best and worst day, why): this morning's stopped at the weekend and `brief_check.py` printed CHECK BY HAND for all three. Delete this line when done.
+- [ ] **Fri Dec 25, morning:** did the silent stakes test (3:28 am MT, standing thread "Check GO days at 4 am") still reach the PC's browser? If not: a scheduled task tied to his PC; `stake_cams.py` stands in meanwhile.
 - [ ] **Mon Jan 25: the storm maps' wind on new days.** Run `research/summit_test.py`'s three tests with the same factors on hours from Dec 24 to Jan 22 (`summit-wind` branch), rules unchanged (the script needs those dates and the November factors kept: change and push that first). Asks: does HRRR with NBM still beat HRRR alone, and are Utah's strong hours still under-called? Same day, rules first: `research/high_cell.py` with its November factors, Highlands (0.78) now scored too (the script leaves it out and stops at Dec 15: change and push that first), and `research/utah_wind_product.py` at Mt Baldy and, new, at Snowbird. Two more: at Steamboat, turning HRRR's southwest wind (203 to 247 degrees at the high cell) 60 degrees toward south, against leaving it; and how many hours early or late HRRR turns the wind, now on hourly readings (`IMPROVE.md`, "Wind-loading maps").
-- [ ] **By the Jan 3 review if it can be done, else after:** the backtest of past RRFS snow with Utah's ratio (`research/PLAN.md` §20): fetch and script, counts, one run where the private files are.
 - [ ] **Sat Jan 2 2027 (afternoon), before the Jan 3 review:** the winter check of the fall "ran wet" labels, RRFS and HRRR both (`research/PLAN.md` §18; `research/backtest.md`, "RRFS and HRRR water this fall").
       No winter value is set beside a gauge before then. Dec 12 to Jan 1, one run, from the repo root:
       ```
@@ -101,14 +105,13 @@ item when it's done (CLAUDE.md, "One home per fact").
       7. ~~Avalanche-center email~~ sent Dec 20 (Aybars); reply awaited ("Waiting on Aybars").
       8. ~~Two suspected archive faults~~ merged Dec 17 (PR 44): IFS doubled at leads 4–6 through Feb 26 2024 (dropped in
          the scorer; tables not yet re-run, no statement uses them); GEM wet at Targhee is the model's own terrain.
-- [ ] **Thu Dec 24:** verify `live/colorado-2026-12-22.md` (Tue Dec 22 and Wed Dec 23 reports; fallback Fri Dec 25).
-      Read Steamboat summit as the fourth big-day case with the sheet and the fixed reading rules in `research/PLAN.md` §19.
-- [ ] **Thu Dec 24, the 10 am update:** weigh Alta for Christmas by the normal rules and log a number if it earns one: on Dec 23 the evening words said 2–4" plus 1–2" with no number of ours, and that night's short-range run had about 6" there by late Friday.
-- [ ] **Thu Dec 24:** fill in what fell at Collins for the Dec 22 and Dec 23 report mornings in `research/backtest.md`, "Four flow
+- [ ] **After the next weekly `climo` build (on Dec 24 the branch ended at Dec 20):** fill in what fell at Collins for the Dec 22 and Dec 23 report mornings in `research/backtest.md`, "Four flow
       claims", "This season so far" (`climo` branch, rows dated Dec 21 and 22). An illustration: no result changes.
 - [ ] **First GO day the early check runs** (Claude; on since Dec 23 2026, 3:40 am MT daily): was the message there by 3:55, and did it say anything he used? Steps: `pipeline/SCAN-NOTES.md`, "Early check".
 - [ ] **When a stake has 10 readable mornings in `live/stakes.csv` read at the check (`writer` ending `/5am`), at least 3 of them with 3"+ reported (each stake on its own):** set `(low+high)/2` beside that morning's report in `live/reported.csv` (same marks as `research/stake_test.py`: 80% within 1", or 20% from 5" up, on all and on the snowy ones, 3"+ reported). Passes: drop "experimental" for that stake only. Fails: take its reading out.
 - [ ] **Mon Dec 28:** verify `live/jackson-2026-12-25` (Fri–Sun mornings; fallback Tue Dec 29).
+- [ ] **First monthly review (~the 10th) with 20 storms that have a winner on the scorecard's "three-model average against NBM alone", or Fri Apr 30 2027 if that comes first:** read it once (bar fixed Dec 24 2026, `pipeline/score_forecasts.py` header, "Three-model start"). The average closer in more storms than NBM: it stays the start.
+      Otherwise, a tie included: back to NBM, the card and `SCAN.md`'s step come out, and the method version is bumped. Before then nobody acts on the tally. If `research/PLAN.md` §11 gives its own outcome first, that proposal goes to Aybars beside it.
 - [ ] **Mon Mar 15 2027 (first weekday of daylight time):** check the Aspen pages' clock in `obs` `aspen/log.csv`: "Last
       refreshed" was `last_modified` (UTC) minus 7 h in every fetch through Dec 21; minus 6 h means the page moved to MDT. Record it in
       `pipeline/aspen_stations.py`'s header ("Station facts") before any row after Mar 14 is scored (`IMPROVE.md`, Aspen item).
@@ -124,6 +127,7 @@ item when it's done (CLAUDE.md, "One home per fact").
       Colorado, morning before or night before; the average still sits nearer at the Collins stake and Steamboat the morning before; at Steamboat it simply says less).
       Then "…, storm nights": outcome 3, the average closer than NBM on Colorado nights with snow already falling, by 0.1" to 0.4", mostly Steamboat's and possibly the
       daytime estimate's bias; none at Copper. Open for Aybars: a scored storm-night shadow line.
+      Then "Past RRFS snow at Utah's ratio", as a hint and no weight: one day out, averaging it with NBM was closer than NBM in 23 storms to 8, the median miss only 0.1" smaller; `research/PLAN.md` §11 decides. Its table 5, looked at afterwards: all three averaged, 24 to 5 and 0.5" smaller. That average is now the next morning's start on trial (the 20-storm line in this file).
       Open for Aybars: which NBM run the evening brief's number comes from and how old it is; a shadow line for the average at Alta and Steamboat only.
 - [ ] **Sun Jan 10 2027 (monthly review):** Jackson headline shadow (scorecard, "Jackson Hole headline shadow"): read
       counts only (rows, units). Each later monthly review, until it has 20 counted rows: counts only; the first with

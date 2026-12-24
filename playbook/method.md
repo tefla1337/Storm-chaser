@@ -129,6 +129,7 @@ Answer from the repo's NWS point forecast, not from weather sites (Aybars, Dec 1
    mornings: `python3 pipeline/fam_total.py CLN 2026-12-22 2026-12-23`, not a reading off the plume picture.
 6. For **when** it snows on a Colorado day trip, today or tomorrow, read `sc-flow/latest/hours.md`: HRRR and NBM by the hour, to the 5 am
    report, to first chair, to noon and after. Written over 2 h ago, or now past its "newer run due up" or "stale after" time: step 2's dispatch, once, refreshes it too.
+7. For **our number for tomorrow morning's report** at Alta, Jackson, Steamboat, A-Basin or Copper, start from `python3 pipeline/three_way.py` in a clone of `main` (card: `model-trust.md`, "Tomorrow morning's number"). No `--write` in a chat.
 
 ## Answer format
 The two daily updates and the brief follow `pipeline/SCAN.md`, not this block. A chat

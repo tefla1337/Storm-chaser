@@ -187,7 +187,7 @@ def bullets(at, text):
 def forecasts(main):
     rows, out = table(main, "forecasts")
     for n, r in rows:
-        ours = not (sf.is_compare(r) or sf.is_shadow(r) or sf.is_day(r))
+        ours = not (sf.is_compare(r) or sf.is_shadow(r) or sf.is_day(r) or sf.is_start(r))
         why = [f"{k} {r[k]!r} is not YYYY-MM-DD" for k in ("issued", "start", "end") if not is_day(r[k])]
         why += [f"{k} {r[k]!r} is not YYYY-MM-DD" for k in ("snow_from", "snow_to") if r[k] and not is_day(r[k])]
         why += [f"{x} is not a number" for x in not_number(r, ("water_ml", "water_lo", "water_hi", "snow_ml", "snow_lo", "snow_hi", *sf.PW))]

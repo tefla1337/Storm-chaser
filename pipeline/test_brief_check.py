@@ -86,11 +86,24 @@ DHEAD = "kind,issued,time,region,site,alt_sites,ski_from,ski_to,best_day,call,co
 CALLS = f"""call,2026-12-28,10:30,Colorado,CABTP,,2026-12-29,2026-12-29,2026-12-29,GO,medium,3,{M},m/scan,,,,
 call,2026-12-27,10:30,Jackson,JHRV,,2027-01-02,2027-01-03,,WATCH,low,2,{M},m/scan,,,,
 """
+RAN = f"{bc.tw.RAN}2026-12-28 10:12 MT: logged 0 rows.\n"
+
+
+def owed_file(made="2026-12-28T17:10", storms=(), unsure=(), unread=()):
+    """live/owed.json as owed.py writes it; made in UTC (17:10 = 10:10 am MT)."""
+    day = lambda n: dt.date.fromisoformat(f"2026-12-{n}")  # noqa: E731
+    both = lambda xs, **k: [{"site": s, "source": src, "first": day(a), "last": day(b), "total": t, "days": {day(a): t[0] / 2, day(b): t[0] / 2}, **k} for s, src, a, b, t in xs]  # noqa: E731
+    return bc.ow.dump({"made": dt.datetime.fromisoformat(made + "+00:00"), "from": day(29), "to": dt.date(2027, 1, 4),
+                       "storms": both(storms), "unsure": both(unsure, why="run is 13 h old"), "spells": [],
+                       "unread": [{"site": s, "source": src, "why": "run is 13 h old", "mornings": [day(n)]} for s, src, n in unread]})
+
+
 THEAD = "issued,site,ski_day,to_report,before_chair,lift_hours,after_close,basis,method,writer\n"
 FILES = {
+    "live/owed.json": owed_file(storms=[("CABTP", "NBM", 29, 30, (9.0, 9.0))]),
     "live/timing.csv": f"# c\n{THEAD}2026-12-28,CABTP,2026-12-29,4.5,5,2,1,RRFS 12z,{M},m/scan\n",
     "live/briefs/2026-12-28.md": BRIEF, "live/briefs/2026-12-27.md": "x\n\n## Afternoon update\nok\n",
-    "live/forecasts.csv": "# c\n" + FHEAD + ROWS, "live/decisions.csv": "# c\n" + DHEAD + CALLS,
+    "live/forecasts.csv": f"# c\n{RAN}" + FHEAD + ROWS, "live/decisions.csv": "# c\n" + DHEAD + CALLS,
     "live/radar.md": "2026-12-28 | UT | WY | CO | GO\n", "live/briefs/2026-12-28.inputs.json": "{}",
     "live/colorado-2026-12-29.md": "---\nregion: colorado\nverified: no   # yes after\n---\n",
     "live/jackson-2027-01-02.md": "---\nregion: jackson\nverified: no\n---\n",
@@ -135,7 +148,8 @@ def one(says, *edits, **k):
     assert len(out) == 1 and says in out[0], out
 
 
-PM = {**FILES, B: BRIEF + UPDATE, F: FILES[F] + PMROW}
+O = "live/owed.json"
+PM = {**FILES, B: BRIEF + UPDATE, F: FILES[F].replace("10:12", "17:24") + PMROW, O: owed_file("2026-12-29T00:25")}
 
 
 def test_complete_day_passes():
@@ -242,6 +256,86 @@ def test_nws():
     assert run(FILES, (F, row, ""), (B, "Data gaps: none", "Data gaps: no nws row, CLN 2026-12-29..2026-12-30: grid is STALE")) == []
 
 
+def test_three_way_left_its_line():
+    """Any update of the day: three_way.py ran, or there is a MISS. The quiet day's line is test_three_way.py's."""
+    want = "MISS: live/forecasts.csv has no line from three_way.py for this update"
+    one(want, (F, RAN, ""))
+    one(want, (F, "28 10:12", "27 10:12"))                                              # yesterday's
+    one(want, (F, "17:24", "10:12"), files=PM, pm=True)                                 # the morning's, at 5:15 pm
+    one(want, (F, "17:24", "15:59"), files=PM, pm=True)
+    assert run(PM, (F, "17:24", "16:00"), pm=True) == []
+    none = (F, "logged 0 rows.", f"{bc.tw.NO_DATA}, the season archive could not be fetched.")
+    one("BY HAND: three_way.py ran, but no run data was read, the season", none)        # it ran and read nothing: never a pass
+    one("BY HAND: three_way.py ran, but no run data was read, the season", none, files=PM, pm=True)
+    one(want, none, (F, "28 10:12", "27 10:12"))
+    assert run(PM, (F, "17:24", "10:12"), pm=True, now=mt("2026-12-28", "21:10")) == []  # started after 9 pm: it runs without --write
+    assert run({**FILES, B: BRIEF + UPDATE}, (F, "10:12", "17:24")) == []               # the evening's took the morning's place
+    keep, bc.THREE_FROM = bc.THREE_FROM, "2026-12-29"
+    try:
+        assert run(FILES, (F, RAN, "")) == []                                           # an update from before the step
+    finally:
+        bc.THREE_FROM = keep
+
+
+def test_owed_number():
+    due = dict(storms=[("SMASS", "NWS", 30, 31, (3.4, 3.4)), ("CABTP", "NBM", 29, 30, (9.0, 9.0))])
+    want = 'MISS: Snowmass: owed a number, no row of ours holds NWS 3.4" Wed 12/30 to Thu 12/31'
+    one(want, files={**FILES, O: owed_file(**due)})
+    one(want, files={**PM, O: owed_file("2026-12-29T00:25", **due)}, pm=True)
+    late = ROWS.split("\n")[2].replace("CLN,2026-12-29", "SMASS,2026-12-30").replace("2026-12-29,2026-12-30,m", "2026-12-30,2026-12-31,m").replace("2026-12-29", "2026-12-30")
+    assert not [x for x in run({**PM, F: PM[F] + late.replace("/scan", "/afternoon") + "\n", O: owed_file("2026-12-29T00:25", **due)}, pm=True) if "owed" in x]
+    one(want, files={**FILES, F: FILES[F] + late.replace("/scan", "/afternoon") + "\n", O: owed_file(**due)})     # the morning's check leaves out an evening row
+    one("CHECK BY HAND: 3\"+ can't be ruled out: Copper, can't tell: American Wed 12/30 to Thu 12/31 (run is 13 h old)",
+        files={**FILES, O: owed_file(unsure=[("CO070", "American", 30, 31, (3.4, 3.4)), ("CABTP", "NBM", 29, 30, (3.4, 3.4))])})      # Winter Park's row holds it
+    assert run({**FILES, O: owed_file(unread=[("CO070", "American", 31)])}) == []       # a gap that can't hide 3"
+    # a 10 am update that ran late made its file after 4 pm: checked, until the evening's update is in the brief
+    one(want, files={**FILES, O: owed_file("2026-12-28T23:05", **due)})
+    assert run({**FILES, B: BRIEF + UPDATE, O: owed_file("2026-12-28T23:05", **due)}) == []
+    assert run({**PM, O: owed_file("2026-12-28T23:00")}, pm=True) == []                 # 4:00 pm is the evening's, 3:59 isn't
+    one("MISS: live/owed.json is not from this update", files={**PM, O: owed_file("2026-12-28T22:59")}, pm=True)
+    not_run = "MISS: live/owed.json is not from this update"
+    one(not_run, (O, None, None))
+    one(not_run, files={**FILES, O: owed_file("2026-12-27T17:10")})
+    one(not_run, files={**PM, O: FILES[O]}, pm=True)                                  # the morning's file at 5:15 pm
+    assert run({**PM, O: FILES[O]}, pm=True, now=mt("2026-12-28", "21:10")) == []     # started after 9 pm: it writes no rows
+    one("the owed check failed", files={**FILES, O: "{"})
+
+
+def test_a_window_never_shrinks():
+    cln = ROWS.split("\n")[2]
+    was = lambda a, b, issued="2026-12-27": FILES[F] + cln.replace("2026-12-28,", issued + ",", 1).replace("2026-12-29,2026-12-30,m", f"{a},{b},m") + "\n"  # noqa: E731
+    old = lambda *a: [x for x in run({**FILES, F: "# c\n" + FHEAD + was(*a)[len(FILES[F]):] + ROWS}) if "wider row" in x or "older number" in x]  # noqa: E731
+    assert old("2026-12-29", "2026-12-31") == ["MISS: Alta 2026-12-29..2026-12-30: an earlier window of ours held more mornings, still ahead; "
+                                               "log it for 2026-12-29..2026-12-31, or the older number is graded"]
+    assert old("2026-12-30", "2026-12-31")                                              # it moved: a morning in common
+    assert old("2026-12-29", "2026-12-29") == [] == old("2026-12-31", "2026-12-31")     # it grew; another storm
+    assert old("2026-12-28", "2026-12-31") == []                                        # already falling
+
+
+def test_from_the_standing_start_a_left_morning_needs_its_own_row():
+    """The storm was Dec 29 to 30 and is now Dec 30 to 31. Winter Park and the rest of the day are as in FILES."""
+    cln = ROWS.split("\n")[2]
+    row = lambda a, b, ml="1", issued="2026-12-28": cln.replace("2026-12-28,", issued + ",", 1).replace("30,1,", f"30,{ml},").replace("2026-12-29,2026-12-30,m", f"{a},{b},m") + "\n"  # noqa: E731
+    was, now, zero = row("2026-12-29", "2026-12-30", "4", "2026-12-27"), row("2026-12-30", "2026-12-31"), row("2026-12-29", "2026-12-29", "0")
+
+    def says(*rows, start=dt.date(2026, 12, 28)):
+        keep, bc.sf.STANDING_START = bc.sf.STANDING_START, start
+        try:
+            return [x for x in run({**FILES, F: "# c\n" + FHEAD + ROWS.replace(cln + "\n", "") + "".join(rows)}) if "an earlier window of ours" in x]
+        finally:
+            bc.sf.STANDING_START = keep
+    assert says(was, now, zero) == [] == says(was, zero, now)
+    out = says(was, now)                                                                # neither kept nor given a row
+    assert len(out) == 1 and "Alta 2026-12-30..2026-12-31: an earlier window of ours also held 2026-12-29, still ahead" in out[0], out
+    assert says(zero.replace("2026-12-28,", "2026-12-26,", 1), was, now) == out         # a 0" row older than the window doesn't count
+    assert says(was, now, zero.replace("CLN", "SMASS")) == out                          # nor does another resort's
+    assert says(was, row("2026-12-29", "2026-12-31")) == []                             # kept
+    assert len(says(was, now, row("2026-12-29", "2026-12-30", "0"))) == 1               # the whole old window at 0" would hide the new number
+    for start in (None, dt.date(2026, 12, 29)):                                         # before the start a 0" row doesn't settle it
+        out = says(was, now, zero, start=start)
+        assert out and all("held more mornings" in x for x in out), out
+
+
 def test_open_calls():
     one("no verify line for live/colorado-2026-12-29.md", ("TODO.md", "colorado-2026-12-29", "colorado-2026-12-22"))
     one("was due for verification 2026-12-26", ("TODO.md", "Thu Dec 31", "Sat Dec 26"))
@@ -266,6 +360,64 @@ def test_go_lines():
     assert asked(run(PM, *over, pm=True)) == []
     assert len(asked(run(PM, *over, (D, "2026-12-28,2026-12-28,2026-12-28", "2026-12-28,2026-12-29,2026-12-28"), pm=True))) == 2
     assert asked(run(FILES, *over[:1], over[3]))                                 # the morning still asks for today's
+
+
+def test_road_line_is_the_regions_own():
+    co, jh = "- Road check (CDOT, I-70 and US-40): at this evening's look.\n", "Quiet.\n"
+    avy = "Avalanche (BTAC, Tetons at Jackson Hole): moderate (2 of 5), top problem wind slab.\n"
+    two = [(D, ",,2027-01-02,2027-01-03,,WATCH", ",,2027-01-02,2027-01-03,2027-01-02,GO"), (B, "Tier 2: WATCH (low)", "Tier 2: GO (low)")]
+    asked = lambda *edits, only=(): [x for x in run(FILES, *(only or two), *edits) if "road line" in x]  # noqa: E731
+    # one state's line doesn't stand in for the other's, whichever has it
+    miss = "MISS: GO in {}: no road line".format
+    assert asked() == [miss("Jackson")]
+    assert asked((B, co, ""), (B, jh, "Roads (WYDOT, 10:20 am): Teton Pass open.\n")) == [miss("Colorado")]
+    assert asked((B, co, "")) == [miss("Colorado"), miss("Jackson")]
+    # right wordings, each in its own section
+    for ok in ("Roads: open, checked 10:20 am.", "**Roads (WYDOT, 10:20 am):** Teton Pass open.", "- Road check at this evening's look.", "Route status unavailable (wyoroad.info).",
+               "**Avalanche and roads:**\n" + avy + "Roads (10:20 am, wyoroad.info): I-80 closed Laramie to Rawlins;\nTeton Pass open.",
+               "**Roads, 10:20 am:**\n- Teton Pass: open\n- I-80 in Wyoming: open", "Roads: I-80 open from Evanston to Rock Springs."):
+        assert asked((B, jh, ok + "\n")) == [], ok
+    # one line for both, wherever it stands
+    for ok in ("- Roads (CDOT and WYDOT, 10:20 am): I-70 open, Teton Pass open.\n", "- Roads, 10:20 am: I-70 open. Teton Pass closed until 6 pm.\n",
+               "- Roads, 10:20 am:\n  - I-70: open\n  - Teton Pass: open\n"):
+        assert asked((B, co, ""), (B, "A front.", "A front.\n\n" + ok)) == [] == asked((B, co, ok)), ok
+    assert asked((B, co, ""), (B, "A front.", "A front.\n\nRoads to Winter Park and Jackson: open.")) == []
+    # under its call on the radar
+    assert asked((B, "Tier 2: GO (low).**", "Tier 2: GO (low).** Road check at this evening's look.")) == []
+    # not clear whose, or roads in passing: for a person, never a MISS
+    hand = "BY HAND: GO in Jackson: no road line that is clearly its own"
+    for maybe in ("Roads (CDOT, 10:20 am): open.", "Tonight's roads look bad.", "The roads look bad\ntonight: snow until 9."):
+        out = asked((B, jh, maybe + "\n"))
+        assert len(out) == 1 and hand in out[0], (maybe, out)
+    out = asked((B, "A front.", "A front.\n\nRoads: open at 10:20 am."))
+    assert len(out) == 1 and hand in out[0], out
+    # the brief's own heading over an avalanche line is not a road line
+    assert asked((B, jh, "**Avalanche and roads:**\n" + avy)) == [miss("Jackson")]
+    # a forecast or a lift line with a road's place in it is no road line: MISS, as before there was a check per region. From "NBM" on, after lines in the Dec 13-20 briefs
+    one_go = [(D, "WATCH,low", "WATCH,low")]
+    for x in ("Berthoud: gusts 60 mph, upper chairs likely closed early Tue.", "Snow reaches Vail Pass Monday night; lifts open at 9.", "Teton Pass: open, read 10:20 am.",
+              "NBM has 55–58 mph gusts at Berthoud and the Eisenhower Tunnel.",
+              "NWS Boulder flags strong frontogenesis and a low chance of squalls on I-70. The bowls open late.",
+              "**The Utah ensemble barely moved (00z):** Berthoud ~9\" (10 / 8), Eisenhower ~7.5\", Vail Pass ~6\" (both). Alta is 81% open."):
+        assert asked((B, co, f"- {x}\n"), only=one_go) == [miss("Colorado")], x
+        assert asked((B, co, f"- {x}\n")) == [miss("Colorado"), miss("Jackson")], x
+        one(miss("Colorado"), (B, "  - Roads (CDOT, 5:20 pm): open, snow-packed.\n", f"  - {x}\n"), files=PM, pm=True)
+    # and the evening's real one (Dec 21) is
+    real = "  - **Roads (Tier 3, the evening before): route status unavailable.** The CDOT page could not be read from this run, so check COtrip before you leave.\n"
+    assert run(PM, (B, "  - Roads (CDOT, 5:20 pm): open, snow-packed.\n", real), pm=True) == []
+    # Cottonwood Pass is Colorado's; the canyons are Utah's
+    whose = lambda x: bc.Check.road_lines(None, x, False)[0]  # noqa: E731
+    assert whose("## Colorado\nRoads (CDOT): I-70 open; Cottonwood Pass closed.") == {"Colorado"}
+    assert whose("Roads: Big Cottonwood closed.") == whose("Roads: Little Cottonwood Canyon open.") == {"Utah"}
+    # one GO: a line that names nobody is that one's, another state's is not
+    only = [(D, "WATCH,low", "WATCH,low")]
+    assert asked((B, co, ""), (B, "A front.", "A front.\n\nRoads: open at 10:20 am."), only=only) == []
+    assert asked((B, co, ""), (B, jh, "Roads (WYDOT): Teton Pass open.\n"), only=only) == [miss("Colorado")]
+    # the evening's update, by bullet
+    pm = lambda *edits: [x for x in run(PM, *two, (B, "still a WATCH", "still a GO"), *edits, pm=True) if "road line" in x]  # noqa: E731
+    assert pm() == [miss("Jackson")]
+    for name in ("Jackson", "Wyoming"):
+        assert pm((B, "- **Jackson:** still a GO.", f"- **{name}:** **Ahead:**\n  - Still a GO.\n\n  **Avalanche and roads:**\n  - Roads, 5:20 pm: open.")) == [], name
 
 
 def test_avalanche_line_at_a_close_watch():
@@ -532,6 +684,7 @@ def test_real_dec_21():
             assert bc.main(["--issued", "2026-12-21", "--main", str(DAY)] + pm, now=mt("2026-12-22", "10:23")) == 1
         out = buf.getvalue()
         assert ('the opening says 2" for Winter Park' in out) != bool(pm), out   # a real amount with no row behind it
+        assert "owed" not in out, out                                         # the step began Dec 24
         assert "MISS: GO in Colorado: no avalanche line" in out and "check failed" not in out, out
         assert ("Winter Park: no system-day row" in out) == bool(pm), out     # the morning logged no GO row at all
         assert ("radar says GO for Colorado" in out) != bool(pm), out
