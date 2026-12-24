@@ -313,6 +313,48 @@ def test_the_page_names_no_brief_where_there_is_none():
     assert none == ["<p>This update has no words here.</p>", "update", "asked-2027-01-03-Fri 1/8", "<br><p>This update has no words here.</p>"], none
 
 
+def test_short_range_hours_past_the_next_report():
+    """app.js hours(), run by node: which hours of the short-range chart are drawn fainter, and the totals under it with their hours."""
+    if not shutil.which("node"):
+        return
+    js = (ROOT / "app" / "app.js").read_text(encoding="utf-8")
+    pick = lambda a, b: js[js.index(a):js.index(b, js.index(a))]
+    code = pick("  const day =", "  const inch =") + pick("  const lateFrom =", "  function fell(d)") + pick("  function axis(", "  function models(") + """
+      const [h, d] = JSON.parse(process.argv[1]), D = { short: { d } }, chart = { clientWidth: 358 }, words = {}, esc = (x) => x, $ = (id) => (id === "#hours" ? chart : words);
+      hours(h);
+      console.log(JSON.stringify([chart.innerHTML, words.innerHTML]));"""
+
+    def under(run, report, inches, hole=None):
+        t0 = dt.datetime.fromisoformat(run + ":00+00:00")
+        h = [{"t": (t0 + dt.timedelta(hours=k)).strftime("%Y-%m-%dT%H:%MZ"), "in": inches} for k in range(1, 61) if k != hole]
+        svg, html = json.loads(subprocess.run(["node", "-e", code, json.dumps([h, report])], capture_output=True, text=True, check=True).stdout)
+        bars = re.findall(r'fill="var\(--indigo\)"( class="late")?/>', svg)
+        late = next((i for i, x in enumerate(bars) if x), -1)
+        assert len(bars) == len(h) and all(bars[late:] if late >= 0 else [True]) and svg.count('class="report"') == (late >= 0)
+        return late, [re.sub(r"</?b>", "", x).split("<br>") for x in re.findall(r'<p class="small">(.*?)</p>', html)]
+
+    # Loaded in the afternoon, the 12z run: 24 hours to the report. The night to first chair reaches past it, so its total stands below the reason.
+    late, (near, why, rest) = under("2026-12-24T12:00", "2026-12-25", 0.1)
+    assert late == 24
+    assert near == ['24 hours, Thu 5 AM to Fri 5 AM: 2.4"', '7 hours, Thu 9 AM to 4 PM, lifts running: 0.7"'], near
+    assert why[0].startswith("Fainter after Fri 5 AM: "), why
+    assert rest == ['17 hours, Thu 4 PM to Fri 9 AM, before first chair: 1.7"', '7 hours, Fri 9 AM to 4 PM, lifts running: 0.7"',
+                    '17 hours, Fri 4 PM to Sat 9 AM, before first chair: 1.7"', '7 hours, Sat 9 AM to 4 PM, lifts running: 0.7"'], rest
+    # Loaded late in the evening, the 00z run: only the 12 hours it has before the report, and the total says so.
+    late, (near, why, rest) = under("2026-12-25T00:00", "2026-12-25", 0.1)
+    assert late == 12 and near == ['12 hours, Thu 5 PM to Fri 5 AM: 1.2"'] and rest[0] == '16 hours, Thu 5 PM to Fri 9 AM, before first chair: 1.6"', (late, near, rest)
+    # Loaded after the morning's report with the same run: the line moves to the next report, and the total is the 24 hours to it, not all 36.
+    late, (near, why, rest) = under("2026-12-25T00:00", "2026-12-26", 0.1)
+    assert late == 36 and near[0] == '24 hours, Fri 5 AM to Sat 5 AM: 2.4"' and why[0].startswith("Fainter after Sat 5 AM: "), (late, near, why)
+    # The oldest run the page takes, 36 hours, with the report a day off: every hour is before it, so nothing is fainter and no reason is given.
+    late, said = under("2026-12-24T00:00", "2026-12-26", 0.1)
+    assert late == -1 and len(said) == 1 and said[0][0] == '24 hours, Fri 5 AM to Sat 5 AM: 2.4"', (late, said)
+    # Next to no snow, and an hour the chart hid: no total claims hours it doesn't have.
+    assert under("2026-12-24T12:00", "2026-12-25", 0.005)[1][-1] == ['No full night or ski day from Thu 5 AM to Sat 5 PM reaches 0.3".']
+    late, said = under("2026-12-24T12:00", "2026-12-25", 0.1, hole=15)
+    assert late == 23 and not any(x.startswith(("24 hours", "17 hours, Thu")) for p in said for x in p), (late, said)
+
+
 def test_the_title_when_none_was_written():
     if not shutil.which("node"):
         return

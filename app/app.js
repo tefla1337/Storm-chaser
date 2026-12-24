@@ -1475,7 +1475,7 @@
       total = F.days.reduce((a, x) => a + (x.in || 0), 0);
     el.innerHTML = `${stormMaps(c)}<div class="two"><div><h3>Models by morning report</h3><p class="small">New snow in the 24 hours to each morning. A wide gap between marks means the models disagree.${D.runs.utah?.[c] && M.some((m) => m.one) ? " Where the European and American lines overlap on the Utah chart, one triangle stands for both." : ""}${s.proxy ? ` The Utah chart is for ${esc(s.proxy)}, a few miles away.` : ""}</p><div class="legend">${used.map(([k, n]) => `<span><svg viewBox="0 0 14 14">${mark(k, 7, 7)}</svg>${n}</span>`).join("")}</div>${M.length ? `<p class="unit">Inches of new snow, 24 hours to 5 am</p><svg id="models" height="250"></svg>` : "<p>No current model numbers.</p>"}
       <details><summary>Show the numbers</summary><div class="scroll"><table class="tbl"><thead><tr><th>Morning</th>${used.map(([, n]) => `<th class="n">${n.replace(/ \(.+| forecast grid| members/g, "")}</th>`).join("")}<th class="n">Low / high</th><th class="n">Gust</th></tr></thead><tbody>${M.map((m) => `<tr><td>${wd(m.d)} ${md(m.d)}</td>${used.map(([k]) => `<td class="n">${m[k] == null ? "–" : (m.about && (k === "gefs" || k === "ecmwf") ? "≈" : "") + m[k].toFixed(1) + '"'}</td>`).join("")}<td class="n">${m.lo ?? "–"} / ${m.hi ?? "–"}°</td><td class="n">${m.gust ?? "–"} mph</td></tr>`).join("")}</tbody></table></div><p class="small">Low, high and gust are the NBM's for 6 am to 6 am, from its run of ${D.runs.nbm_temps ? zrun(D.runs.nbm_temps) : "the last day"}; its snow is from the run of ${D.runs.nbm ? zrun(D.runs.nbm.run) : "the last day"}.</p></details></div>
-    <div><h3>Hour by hour, short range</h3>${s.hourly?.length ? `<p class="small">Average of the short-range (RRFS) ensemble, run of ${zrun(D.runs.rrfs[c])}. Shaded: lifts running, about 9 am to 4 pm.${s.proxy ? ` Read at ${esc(s.proxy)}, a few miles away.` : ""}</p><p class="unit">Inches of new snow each hour</p><svg id="hours" height="250"></svg><p id="split" class="small"></p>` : `<p class="small">${c === "GTFM" ? "We don't fetch the short-range ensemble for Targhee." : "No checked run in the last 36 hours."}</p>`}</div></div>
+    <div><h3>Hour by hour, short range</h3>${s.hourly?.length ? `<p class="small">Average of the short-range (RRFS) ensemble, run of ${zrun(D.runs.rrfs[c])}. Shaded: lifts running, about 9 am to 4 pm.${s.proxy ? ` Read at ${esc(s.proxy)}, a few miles away.` : ""}</p><p class="unit">Inches of new snow each hour</p><svg id="hours" height="250"></svg><div id="split"></div>` : `<p class="small">${c === "GTFM" ? "We don't fetch the short-range ensemble for Targhee." : "No checked run in the last 36 hours."}</p>`}</div></div>
   <div class="block"><h3>Weather on the mountain</h3><p class="small">NWS ${esc(D.runs.nws?.[c]?.office)} forecast grid${D.runs.nws?.[c]?.ft ? `, at ${D.runs.nws[c].ft.toLocaleString("en-US")} ft` : ""}. Each column is the 6 hours from the time shown.</p>${
     steps.length
       ? `<div class="scroll"><div class="grid" style="grid-template-columns:72px repeat(${steps.length},minmax(70px,1fr));min-width:${72 + 73 * steps.length}px"><span class="r"></span>${steps.map((x) => `<span class="d ${mtHour(x.t) === 5 ? "we" : ""}">${mt(x.t, { weekday: "short" })}<br>${mt(x.t, { hour: "numeric" })}</span>`).join("")}
@@ -1585,8 +1585,43 @@
     <div class="scroll"><div class="grid" style="grid-template-columns:84px repeat(${h.length},minmax(44px,1fr));min-width:${84 + 47 * h.length}px"><span class="r"></span>${h.map((x, i) => `<span class="d">${i && mtHour(x.t) ? "" : mt(x.t, { weekday: "short" })}<br>${mt(x.t, { hour: "numeric" })}</span>`).join("")}
     <span class="r">Wind, mph</span>${h.map((x) => `<span style="${mtHour(x.t) >= 9 && mtHour(x.t) <= 16 ? "background:var(--panel);" : ""}${x.mph >= 30 ? "font-weight:800;color:var(--hot)" : ""}">${arrow(x.dir)}<br>${x.mph}</span>`).join("")}</div></div></div>`;
   }
+  /* Hour by hour, short range: the first hour past the next morning's report, -1 if the run stops before it. From there the bars are drawn fainter. */
+  const lateFrom = (h, end) => h.findIndex((x) => Date.parse(x.t) > end);
+  /* The words under that chart: the snow to the next morning's report, why the rest is fainter, then each night's and ski day's snow that reaches past the report. Every total names its hours. */
+  function underHours(h, end) {
+    const span = (a, b) => `${(b - a) / 36e5} hours, ${mt(a)} to ${mt(b, mtDay(a) === mtDay(b) ? { hour: "numeric" } : undefined)}`,
+      parts = {};
+    for (const x of h) {
+      const b = Date.parse(x.t),
+        a = b - 36e5,
+        q = mtHour(a),
+        lift = q >= 9 && q < 16,
+        p = (parts[(q >= 16 ? plus(mtDay(a), 1) : mtDay(a)) + lift] ||= { lift, a, v: 0, n: 0 });
+      p.v += x.in;
+      p.b = b;
+      p.n++;
+    }
+    /* only up to a real first chair or last chair, and with no hour missing; a night the run starts inside says from when */
+    const all = Object.values(parts).filter((p) => p.v >= 0.3 && (p.b - p.a) / 36e5 === p.n && (p.lift ? p.n === 7 : mtHour(p.b) === 9 && p.n >= 6)),
+      say = (list) => list.map((p) => `${span(p.a, p.b)}, ${p.lift ? "lifts running" : "before first chair"}: ${p.v.toFixed(1)}"`).join("<br>"),
+      near = h.filter((x) => Date.parse(x.t) <= end && Date.parse(x.t) > end - 864e5),
+      from = near.length && Date.parse(near[0].t) - 36e5,
+      to = near.length && Date.parse(near.at(-1).t),
+      report = near.length === (to - from) / 36e5 && near.length ? `${span(from, to)}: <b>${near.reduce((t, x) => t + x.in, 0).toFixed(1)}"</b>` : "",
+      why =
+        lateFrom(h, end) < 0
+          ? ""
+          : `Fainter after ${mt(end)}: this model is trusted less that far out, and our own test has not shown that it helps then.`,
+      none = `No full night or ski day from ${mt(Date.parse(h[0].t) - 36e5)} to ${mt(h.at(-1).t)} reaches 0.3".`;
+    return [[report, say(all.filter((p) => p.b <= end))].filter(Boolean).join("<br>"), why, say(all.filter((p) => p.b > end)), all.length ? "" : none]
+      .filter(Boolean)
+      .map((t) => `<p class="small">${t}</p>`)
+      .join("");
+  }
   function hours(h) {
     const el = $("#hours"),
+      end = Date.parse(`${D.short.d}T12:00Z`),
+      late = lateFrom(h, end),
       W = el.clientWidth,
       H = 200,
       top = 12,
@@ -1604,29 +1639,10 @@
         sum += x.in;
         const y = (H * x.in) / sc[0],
           q = mtHour(x.t);
-        return `<g data-tip="${esc(`<b>${mt(+new Date(x.t) - 36e5)} to ${mt(x.t, { hour: "numeric" })}</b>${x.in.toFixed(2)}" this hour<br>${sum.toFixed(1)}" since the run started`)}"><rect x="${x0 + w * i}" y="0" width="${w}" height="${H}" fill="transparent"/><rect x="${x0 + w * i + 0.75}" y="${H - y}" width="${Math.max(1, w - 1.5)}" height="${y}" rx="1.5" fill="var(--indigo)"/></g>${q === 0 || q === 12 ? `<text x="${x0 + w * (i + 1)}" y="${H + 18}" text-anchor="middle">${q ? "noon" : "12 am"}</text>${q ? `<text class="v" x="${x0 + w * (i + 1)}" y="${H + 34}" text-anchor="middle">${mt(x.t, { weekday: "short" })}</text>` : ""}` : ""}`;
+        return `<g data-tip="${esc(`<b>${mt(+new Date(x.t) - 36e5)} to ${mt(x.t, { hour: "numeric" })}</b>${x.in.toFixed(2)}" this hour<br>${sum.toFixed(1)}" since the run started`)}"><rect x="${x0 + w * i}" y="0" width="${w}" height="${H}" fill="transparent"/><rect x="${x0 + w * i + 0.75}" y="${H - y}" width="${Math.max(1, w - 1.5)}" height="${y}" rx="1.5" fill="var(--indigo)"${late >= 0 && i >= late ? ' class="late"' : ""}/></g>${q === 0 || q === 12 ? `<text x="${x0 + w * (i + 1)}" y="${H + 18}" text-anchor="middle">${q ? "noon" : "12 am"}</text>${q ? `<text class="v" x="${x0 + w * (i + 1)}" y="${H + 34}" text-anchor="middle">${mt(x.t, { weekday: "short" })}</text>` : ""}` : ""}`;
       })
-      .join("")}</g>`;
-    const parts = {};
-    for (const x of h) {
-      const e = +new Date(x.t) - 1,
-        q = mtHour(e),
-        d = mtDay(e),
-        k = q >= 9 && q < 16 ? [d, 1] : [q >= 16 ? plus(d, 1) : d, 0];
-      const id = k.join("|");
-      (parts[id] ||= { d: k[0], lift: k[1], v: 0, n: 0, from: mt(e + 1 - 36e5, { hour: "numeric" }).toLowerCase() }).v += x.in;
-      parts[id].last = mtHour(+new Date(x.t));
-      parts[id].n++;
-    }
-    $("#split").textContent =
-      Object.values(parts)
-        /* only up to a real first chair or last chair; a night the run starts inside says from when */
-        .filter((p) => p.v >= 0.3 && (p.lift ? p.n === 7 : p.last === 9 && p.n >= 6))
-        .map((p) =>
-          p.lift ? `${wd(p.d)} with lifts running: ${p.v.toFixed(1)}"` : `Before ${wd(p.d)}'s first chair (from ${p.from}): ${p.v.toFixed(1)}"`,
-        )
-        .join(". ") + ".";
-    if ($("#split").textContent === ".") $("#split").textContent = 'Under 0.3" in any night or ski day this run covers.';
+      .join("")}${late < 0 ? "" : `<line class="report" x1="${x0 + w * late}" x2="${x0 + w * late}" y1="${-top}" y2="${H}"/>`}</g>`;
+    $("#split").innerHTML = underHours(h, end);
   }
   function fell(d) {
     const el = $("#fell");
