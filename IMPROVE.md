@@ -176,10 +176,10 @@ process, advocate.
 - [build] **Run health.** The Dec 19 brief quoted Monday's gusts as Tuesday's and AIGEFS sat on 12z Dec 16 unflagged:
   fixed in PR 86 (merged Dec 21). Left: no afternoon update on `main` for Dec 20 (17:17 look, daily through Jan 3); the Fri
   Dec 18 Aspen check is past due (`TODO.md`). (Claude review, Dec 20)
-- [build] **The runs-saved alarm has blind spots, and the SNOTEL try limit may be tight.** Deferred from PR 103's review:
-  the runs-saved alarm misses AIGEFS losing one cycle every day (3 of 4 passes) and any model losing a run on alternate
-  days; 90 s a try may cut off a slow but complete answer. (Claude, Dec 21) The SNOTEL age check reads when the fetch last
-  got an answer, not how old the readings are: an answer holding only old readings passes. (Claude, Dec 22)
+- [build] **The runs-saved alarm can go red for days over AIGEFS gaps we can't fix.** Open-Meteo posted no AIGEFS run Dec 17-19 or, by
+  Dec 24 19:21Z, since the Dec 23 12z one (flow job logs), and the alarm can't tell that from a run we lost; so losses on alternate days are
+  watched for the other four models only. Proposal: have `fetch_flow.py` keep a list of every run it saw posted, and alarm on posted but not
+  saved. The SNOTEL 90 s try limit stays: one fetch has failed on it since Dec 21, and nothing shows a good answer cut off. (Claude, Dec 24)
 - [process] **Two hand-made inputs fed calls for days before anyone checked them against their own source.** NWS totals added up
   from text periods ran high at every site (PR 105), and OpenSnow's "Next 1-5 Days" total did not match our report mornings
   (PR 104). Both surfaced only when the rows were about to be scored, after Dec 18-21 briefs had quoted them. Proposal: any
@@ -326,8 +326,6 @@ process, advocate.
   Snowmass while the Divide plumes on `plumes` ran higher. Proposal: on a Tier 3 day read every fetched Colorado plume as
   one montage (`plume_montage.py` needs an `rrfs/` option) or the RRFS save's site numbers before naming candidates. Settle
   at the Jan 3 review. (Claude, Dec 15)
-- [build] **The score ledger has no history** (`scores/` lives in one force-pushed commit on `obs`). Proposal: copy
-  `scores/` to `storms-<season>` at the end of the obs job. (Claude, Dec 14; ChatGPT, 2026-12-14)
 - [weight] **The research month can bury the playbook in tables.** Each workstream ends in one page and a short list of
   card changes (or "no change"); check at the Jan 10 review. (Claude, Dec 15)
 - [accuracy] **Observation clocks: Alta's "provisional" stake mark can be lifted** (a row dated D covers 04 MST D to 04 MST

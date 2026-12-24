@@ -2,7 +2,7 @@
 """Fail loudly when the outside timer or a data job stops (Dec 17 2026).
 
 GitHub fires few scheduled runs on this repo, so flow, plumes and obs are dispatched by cron-job.org
-(pipeline/README.md, "External trigger"). Nine checks, any of which makes the run exit 1 (red X and
+(pipeline/README.md, "External trigger"). Ten checks, any of which makes the run exit 1 (red X and
 GitHub's failed-run email):
 1. Timer: flow and plumes are each dispatched hourly by cron-job.org; the scan adds only 2-3 a day. Fewer
    than MIN_DISPATCHES in the last 12 h means the timer has stopped (one token and account serve all three
@@ -13,7 +13,8 @@ GitHub's failed-run email):
    data check alone would NOT notice a dead timer; that is what check 1 is for. experts (Dec 17) commits only
    when it saved something new; its limit allows a quiet day. The obs job also commits when the SNOTEL fetch got no
    data (the scorer still runs), so for SNOTEL the `fetched` time inside the newest `daily/<date>.json` snapshot on obs
-   is checked too (SNOTEL_LIMIT_H); a snapshot or time that is missing or unreadable fails.
+   is checked too (SNOTEL_LIMIT_H), and so is the age of the readings in it (READINGS_LIMIT_H, the middle station), since an answer can hold
+   only old ones. A snapshot or time that is missing or unreadable fails. A single dead station is not an alarm.
 3. Monthly rules run (`pipeline/REVIEW.md`, "Monthly rules run"): the `rules` branch's own newest commit (author
    rules-check) is at most 35 days old, and after the 12th of a month, from 2027-01 on, a pull request of any
    state whose title contains `Monthly rules run YYYY-MM` for that month exists when that month's snapshot,
@@ -25,8 +26,10 @@ GitHub's failed-run email):
    after the first run) a `rules` branch that does not exist yet is reported "not started", not stale.
 4. Runs saved (Dec 21 2026): each ensemble model's runs in the season archive (runs-<season>, `runs/<model>/`),
    counted by the UTC day the run started, against CADENCE; fails when a model was short on both of the last two
-   finished days. Checks 1 and 2 stayed green while every 18z run was dropped through Dec 20 2026, because other
-   runs were still being saved. A lost run cannot be fetched again, so only the last two finished days count: the
+   finished days, or on the newest and the one two days before it. Open-Meteo itself skips cycles of the models in SKIPS, so the
+   second half is off for them; instead they fail when one hour's run was missing on each of the last three finished days while every
+   other hour's was saved on at least two. Checks 1 and 2 stayed green while every 18z run was dropped through Dec 20 2026, because other
+   runs were still being saved. A lost run cannot be fetched again, so every rule needs the newest finished day short: the
    alarm clears after one full day. It cannot tell a run Open-Meteo never posted from one we failed to save.
 5. Utah charts (Dec 22 2026): the RRFS plume pictures rrfs_save.py reads (its log, rrfs/<YYYYMMDD>-log.csv on
    runs-<season>). Fails when fewer than half the charts verified in each of the last two runs read, or when no run of
@@ -51,6 +54,8 @@ GitHub's failed-run email):
    new hour of station wind read for WIND_LIMIT_H (a fill of old hours does not count), or no whole HRRRCast run that started in the last
    CAST_LIMIT_H. A failing feed does not
    turn its own hourly job red; it is named here. A branch or file that does not exist yet is "not started" until SUMMIT_STARTS.
+10. Score ledger copies (Dec 24 2026; keep_scores.py): obs/copied.txt on runs-<season> must be at most COPIES_LIMIT_H old. The save skips a day
+   on which nothing changed, but Aspen's log on obs gains lines every day. A missing file is "not started" until COPIES_STARTS.
 
 Usage: python3 pipeline/check_freshness.py            (reads GitHub through `gh api`)
 """
@@ -77,6 +82,9 @@ AUTHORS = {"flow": "flow-table", "plumes": "plume-archiver", "obs": "obs-archive
 # longest gap between two successful runs was about 18 h (Dec 11-12, before the timer had its Dec 17 times). 26 h leaves
 # 4 h for a late run.
 SNOTEL_LIMIT_H = 26
+# Hours since the middle station's newest reading. In all 77 snapshots published Dec 12-24 2026 it was at most 1.4 h older than
+# the fetch (no station was over 3.1 h), so 28 h is the limit above plus 2 h.
+READINGS_LIMIT_H = 28
 # A branch that does not exist yet is "not started" (not stale) until this time (first rules run: Jan 8 2027).
 NOT_STARTED = "not started"
 STARTS = {"rules": datetime(2027, 1, 9, tzinfo=timezone.utc)}
@@ -89,9 +97,11 @@ MIN_DISPATCHES, WINDOW_H = 6, 12
 # lines of all 182 flow jobs Dec 11-21 2026 and the files on runs-2026-27.
 #   IFS, AIFS, GEFS: 4. Open-Meteo posted all four cycles on every day the hourly checks can show (Dec 17-20).
 #   WeatherNext 2: 2. It runs 00z and 12z only.
-#   AIGEFS: 3. Open-Meteo itself skips some of its cycles; no day in those logs shows all four, the best show three.
+#   AIGEFS: 3. Open-Meteo itself skips some of its cycles; through Dec 20 no day had more than three (Dec 21 and 22 had four).
 CADENCE = {"ecmwf_ifs025_ensemble": 4, "ecmwf_aifs025_ensemble": 4, "ncep_gefs05": 4, "ncep_aigefs025": 3,
            "google_weathernext2_ensemble": 2}
+# Models whose cycles Open-Meteo itself skips: none of AIGEFS was posted Dec 17-19 2026, nor from Dec 23 18z to at least Dec 24 19z.
+SKIPS = {"ncep_aigefs025": ("00", "06", "12", "18")}
 # A UTC day is counted once it has been over for this long, 18 h after its 18z run started. By the files'
 # `fetched` times through Dec 21 2026, every run was saved within 12.3 h of its start except four: one the Dec 21 fix
 # picked up late (18.3 h, a 12z run: 24 h by this rule) and three 00z runs of Dec 11-12, the archive's first two days
@@ -121,6 +131,10 @@ HOURS_STARTS = datetime(2026, 12, 25, tzinfo=timezone.utc)
 # run about 48 h, so 60 h speaks up while the newest run can still be had.
 LIFTS_LIMIT_H, WIND_LIMIT_H, CAST_LIMIT_H = 14, 60, 60
 SUMMIT_STARTS = datetime(2026, 12, 30, tzinfo=timezone.utc)
+
+# The score ledgers' copy is tried after every flow run (about hourly) until the day's is made (keep_scores.py).
+COPIES_LIMIT_H = 72
+COPIES_STARTS = datetime(2026, 12, 27, tzinfo=timezone.utc)
 
 
 def parse(ts):
@@ -153,15 +167,22 @@ def check(last_written, now, limits=LIMITS_H):
     return lines, stale
 
 
-def check_snotel(fetched, now, limit=SNOTEL_LIMIT_H):
-    """fetched: datetime of the newest SNOTEL snapshot, or None if missing or unreadable. Returns (lines, failing)."""
+def check_snotel(fetched, readings, now, limit=SNOTEL_LIMIT_H):
+    """fetched: datetime of the newest SNOTEL snapshot, or None if missing or unreadable; readings: the time of each
+    station's newest reading in it, None for a station without one. Returns (lines, failing)."""
     if fetched is None:
         return ["STALE snotel: could not read a `fetched` time from the newest snapshot on obs"], ["snotel"]
     age = (now - fetched).total_seconds() / 3600
     ok = age <= limit
     line = (f"{'ok   ' if ok else 'STALE'} snotel: last data fetched {fetched:%Y-%m-%d %H:%M} UTC, "
             f"{age:.1f} h ago (limit {limit} h)")
-    return [line], ([] if ok else ["snotel"])
+    never = datetime.min.replace(tzinfo=timezone.utc)
+    middle = sorted((t or never for t in readings), reverse=True)[len(readings) // 2] if readings else never
+    old = (now - middle).total_seconds() / 3600
+    good = old <= READINGS_LIMIT_H
+    read = (f"{'ok   ' if good else 'STALE'} snotel readings: " + (f"newest at the middle station {middle:%Y-%m-%d %H:%M} UTC, {old:.1f} h ago "
+            f"(limit {READINGS_LIMIT_H} h)" if middle != never else "none at half the stations or more"))
+    return [line, read], ([] if ok and good else ["snotel"])
 
 
 def check_timer(counts, minimum=MIN_DISPATCHES):
@@ -222,17 +243,39 @@ def check_cadence(saved, now, cadence=CADENCE):
     lines, short = [], []
     first = min((s[:8] for m in cadence for s in saved.get(m, [])), default=None)
     last = (now - timedelta(hours=SETTLE_H)).date() - timedelta(days=1)
-    days = [d for d in (last - timedelta(days=1), last) if first and f"{d:%Y%m%d}" > first]
+    days = [d for d in (last - timedelta(days=i) for i in (2, 1, 0)) if first and f"{d:%Y%m%d}" > first]
     if len(days) < 2:
         return ["ok    runs saved: fewer than two finished days in the season archive yet"], []
     for m, want in cadence.items():
-        hours = {d: sorted(s[8:] for s in set(saved.get(m, [])) if s[:8] == f"{d:%Y%m%d}") for d in days}
-        bad = all(len(h) < want for h in hours.values())
+        hours = [sorted(s[8:] for s in set(saved.get(m, [])) if s[:8] == f"{d:%Y%m%d}") for d in days]
+        low = [len(h) < want for h in hours]
+        bad, why = low[-1] and low[-2], ""
+        if not bad and len(days) == 3:
+            if m in SKIPS:   # header, check 4: one hour's run gone every day while the others come
+                n = {c: sum(c in h for h in hours) for c in SKIPS[m]}
+                gone = [c for c in n if n[c] == 0]
+                bad = len(gone) == 1 and all(n[c] >= 2 for c in n if c != gone[0])
+                why = f"; the {gone[0]}z run every day" if bad else ""
+            else:
+                bad = low[-1] and low[0]
         lines.append(f"{'SHORT' if bad else 'ok   '} runs saved {m}: " + ", ".join(
-            f"{d:%b %d} {len(h)} of {want} ({' '.join(x + 'z' for x in h) or 'none'})" for d, h in hours.items()))
+            f"{d:%b %d} {len(h)} of {want} ({' '.join(x + 'z' for x in h) or 'none'})" for d, h in zip(days, hours)) + why)
         if bad:
             short.append(m)
     return lines, short
+
+
+def check_copies(text, now):
+    """text: obs/copied.txt on the season archive, NOT_STARTED if it does not exist, None if unreadable. Returns (lines, failing)."""
+    if text == NOT_STARTED and now < COPIES_STARTS:
+        return [f"ok    score ledger copies: not started (checked from {COPIES_STARTS:%Y-%m-%d})"], []
+    try:
+        when = datetime.strptime(text.strip(), "%Y-%m-%dT%H:%MZ").replace(tzinfo=timezone.utc)
+    except (AttributeError, ValueError):
+        return ["STOP  score ledger copies: " + ("none on the season archive" if text == NOT_STARTED else "could not read obs/copied.txt")], ["score copies"]
+    age = (now - when).total_seconds() / 3600
+    ok = age <= COPIES_LIMIT_H
+    return [f"{'ok   ' if ok else 'STALE'} score ledger copies: last made {age:.1f} h ago (limit {COPIES_LIMIT_H} h)"], [] if ok else ["score copies"]
 
 
 def check_charts(log, now):
@@ -412,19 +455,35 @@ def own_commit_date(branch):
         return None
 
 
-def snotel_fetched():
-    """The `fetched` time of the newest daily/<date>.json on obs, or None if missing or unreadable. An unreadable
-    newest snapshot does not fall back to an older one."""
+def snotel_newest():
+    """(the `fetched` time, [each station's newest reading time or None]) of the newest daily/<date>.json on obs; (None, []) if
+    missing or unreadable. An unreadable newest snapshot does not fall back to an older one."""
     names = gh(f"repos/{REPO}/contents/daily?ref=obs", ".[].name")
     days = re.findall(r"^\d{4}-\d\d-\d\d\.json$", names or "", re.M)
     if not days:
-        return None
+        return None, []
     out = gh(f"repos/{REPO}/contents/daily/{max(days)}?ref=obs", ".content")
     try:
-        when = datetime.fromisoformat(json.loads(base64.b64decode(out or ""))["fetched"])
-    except (ValueError, KeyError, TypeError):
+        snap = json.loads(base64.b64decode(out or ""))
+        times = [datetime.fromisoformat(t) if t else None for t in
+                 (snap["fetched"], *(s["as_of"] for s in snap["stations"].values()))]
+    except (ValueError, KeyError, TypeError, AttributeError):
+        return None, []
+    if times[0] is None or any(t and not t.tzinfo for t in times):
+        return None, []
+    return times[0].astimezone(timezone.utc), [t and t.astimezone(timezone.utc) for t in times[1:]]
+
+
+def copies_stamp(now):
+    """obs/copied.txt on this season's archive branch; NOT_STARTED if the branch is readable but has no obs/; None if unreadable."""
+    branch = season_branch(now.astimezone(ZoneInfo("America/Denver")).date()).replace("storms-", "runs-", 1)
+    top = gh(f"repos/{REPO}/git/trees/{branch}", ".tree[].path")
+    if not top:
         return None
-    return when.astimezone(timezone.utc) if when.tzinfo else None
+    if "obs" not in top.splitlines():
+        return NOT_STARTED
+    out = gh(f"repos/{REPO}/contents/obs/copied.txt?ref={branch}", ".content")
+    return base64.b64decode(out).decode() if out else None
 
 
 def dispatches(wf, now):
@@ -532,7 +591,7 @@ def main(now=None):
     now = now or datetime.now(timezone.utc)
     t_lines, t_bad = check_timer({wf: dispatches(wf, now) for wf in TIMER_WORKFLOWS})
     d_lines, stale = check({b: own_commit_date(b) for b in LIMITS_H}, now)
-    s_lines, s_bad = check_snotel(snotel_fetched(), now)
+    s_lines, s_bad = check_snotel(*snotel_newest(), now)
     p_lines, p_bad = check_rules_pr(pr_titles() if rules_pr_due(now) or now >= FIRST_READING_BY else [], now,
                                     rules_candidates(now) if rules_pr_due(now) else None)
     c_lines, short = check_cadence(saved_runs(now), now)
@@ -543,8 +602,9 @@ def main(now=None):
                       else ([f"ok    short-range save: over for the season (last run date {srs.LAST})"], []))
     h_lines, h_bad = check_hours(hours_names(), now)
     w_lines, w_bad = check_summit(summit_saved(), now)
+    k_lines, k_bad = check_copies(copies_stamp(now), now)
     e_lines, e_bad = check_updates(overview_text() if sf.STANDING_START else None, now)
-    print("\n".join(t_lines + d_lines + s_lines + p_lines + c_lines + u_lines + r_lines + h_lines + w_lines + e_lines))
+    print("\n".join(t_lines + d_lines + s_lines + p_lines + c_lines + u_lines + r_lines + h_lines + w_lines + k_lines + e_lines))
     if t_bad:
         print("\nThe outside timer seems to have stopped: check the cron-job.org jobs (enabled? History page "
               "answers 204?) and the token's expiry (pipeline/README.md, 'External trigger').")
@@ -552,12 +612,12 @@ def main(now=None):
         print(f"\nData stopped updating: {', '.join(stale)}. Open that workflow's recent runs for the error.")
     if s_bad:
         print("\nNo recent SNOTEL data: the obs job can run and publish without it. Look for a \"fetch_obs\" warning "
-              "in the obs workflow's recent logs.")
+              "in the obs workflow's recent logs; if the fetch is fine and only the readings are old, the gauges' own feed (NRCS) has stopped.")
     if p_bad:
         print("\nNo monthly rules run PR this month though the run needed action, or no readable decision: check the scheduled Claude Code task on the 10th "
               "(pipeline/REVIEW.md, \"Monthly rules run\") and the rules branch.")
     if short:
-        print(f"\nRuns missing from the season archive two days running: {', '.join(short)}. In the flow workflow's logs, "
+        print(f"\nRuns keep going missing from the season archive: {', '.join(short)}. In the flow workflow's logs, "
               "compare each model's \"latest run\" with what was stored: \"dropped\" means our fetch lost it; a cycle "
               "that never shows as latest was not posted by Open-Meteo.")
     if u_bad:
@@ -576,10 +636,13 @@ def main(now=None):
               " lifts/log.csv). NOAA keeps the "
               "wind files and the next good run catches up; lift status, resort sensors "
               "and HRRRCast runs (kept about 48 h) missed now are lost.")
+    if k_bad:
+        print("\nThe score ledgers on `obs` are not being copied, and obs keeps no history of its own: look for a \"score ledgers\" warning in "
+              "the keep_runs workflow's recent logs. The next good run copies them as they are then.")
     if e_bad:
         print("\nA written update is missing. Is the PC on, the Claude app open, and the task's run finished (History; a run can stop on a permission "
               "prompt)? Run it late if it still helps: until it comes, the older forecast stands and the app says how old it is.")
-    return 1 if (t_bad or stale or s_bad or p_bad or short or u_bad or r_bad or h_bad or w_bad or e_bad) else 0
+    return 1 if (t_bad or stale or s_bad or p_bad or short or u_bad or r_bad or h_bad or w_bad or k_bad or e_bad) else 0
 
 
 if __name__ == "__main__":

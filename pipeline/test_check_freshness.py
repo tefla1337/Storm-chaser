@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Tests for check_freshness.py (run: python3 pipeline/test_check_freshness.py)."""
 import base64, contextlib, io, json, os, sys
-from datetime import timedelta
+from datetime import datetime, timedelta
 sys.path.insert(0, os.path.dirname(__file__))
 import check_freshness as cf
 from check_freshness import (check, check_timer, check_rules_pr, check_cadence, check_charts, charts_wanted, check_shortrange,
@@ -109,7 +109,22 @@ assert short(archive(full), late) == []
 # the Dec 2026 fault: 18z dropped every day while 00/06/12z were saved; one short day alone is not an alarm
 assert short(archive(full, **{IFS: {18: ["18"], 19: ["18"]}}), late) == [IFS]
 assert short(archive(full, **{IFS: {19: ["00", "06", "12", "18"]}}), late) == []
-assert short(archive(full, **{IFS: {17: ["18"], 19: ["18"]}}), late) == []
+# a run lost on alternate days: an alarm on the day after a loss, none on the day after a full one, none for losses three days apart
+alternate = archive(full, **{IFS: {15: ["18"], 17: ["18"], 19: ["18"]}})
+assert short(alternate, late) == [IFS] and short(alternate, "2026-12-19T12:00:00Z") == []
+assert short(archive(full, **{IFS: {16: ["18"], 19: ["18"]}}), late) == []
+assert short(archive(range(17, 20), **{IFS: {17: ["18"], 19: ["18"]}}), late) == []      # the archive's first day is a part day
+# AIGEFS, whose cycles Open-Meteo skips itself: the same hour lost every day while the others come, 3 of 4 saved, is an alarm
+assert short(archive(full, **{AIG: {d: ["06"] for d in range(10, 20)}}), late) == [AIG]
+assert "06z run every day" in "".join(check_cadence(archive(full, **{AIG: {d: ["06"] for d in range(10, 20)}}), parse(late))[0])
+assert short(archive(full, **{AIG: {18: ["06"], 19: ["06"]}}), late) == []                 # two days are not enough
+assert short(archive(full, **{AIG: {17: ["06"], 18: ["12"], 19: ["18"]}}), late) == []     # skipped here and there
+assert short(archive(full, **{AIG: {17: ["00", "06"], 19: ["00", "06"]}}), late) == []     # its alternate days stay quiet
+# its real days, Dec 12-23 2026: on Dec 16 (3 of 3) only the hour rule sees 18z, which our fetch was dropping; nothing on Dec 21-23
+REAL = {12: "00 12", 13: "00 06 12", 14: "00 06", 15: "12", 16: "00 06 12", 20: "06 12", 21: "00 06 12 18", 22: "00 06 12 18", 23: "12"}
+real = archive(range(11, 24)) | {AIG: [f"202612{d}{h}" for d, hs in REAL.items() for h in hs.split()]}
+fired = [d for d in range(13, 24) if short(real, f"2026-12-{d + 1}T12:00:00Z")]
+assert fired == [14, 15, 16, 18, 19, 20], fired
 # a day is not counted until 18 h after its 18z: runs not yet due are never missing
 assert short(archive(full, **{IFS: {18: ["18"], 19: ["18"]}}), "2026-12-20T11:59:00Z") == []
 assert short(archive(range(10, 21)) | {IFS: archive(full)[IFS]}, "2026-12-21T11:59:00Z") == []
@@ -271,9 +286,18 @@ got = cf.summit_saved()
 assert got["lifts"][0]["resort"] == "Alta" and got["wind"] is None and got["cast"] == NOT_STARTED
 cf.gh, cf.branch_missing = real_gh, real_missing
 
+# the score ledgers' daily copy: "not started" until Dec 27 2026, then missing fails; unreadable always fails
+assert cf.check_copies(NOT_STARTED, cf.COPIES_STARTS - day)[1] == [] and cf.check_copies(NOT_STARTED, cf.COPIES_STARTS)[1] == ["score copies"]
+assert cf.check_copies(None, now)[1] == cf.check_copies("", now)[1] == cf.check_copies("yesterday", now)[1] == ["score copies"]
+stamp = base64.encodebytes(b"2026-12-17T01:20Z\n").decode()
+for top, content, want in ((None, stamp, None), ("runs\nrrfs", None, NOT_STARTED), ("runs\nobs", None, None), ("runs\nobs", stamp, "2026-12-17T01:20Z\n")):
+    cf.gh = lambda path, jq, tries=3: content if "/contents/obs/copied.txt?ref=runs-2026-27" in path else top
+    assert cf.copies_stamp(now) == want, (top, want)
+cf.gh = real_gh
+
 # SNOTEL: the obs job commits even when the fetch got no data, so main() also reads the newest snapshot's `fetched`.
 # Run whole, with every other check green and `gh` faked for the two reads of the obs branch.
-for name in ("own_commit_date", "dispatches", "saved_runs", "pr_titles", "rules_candidates", "chart_log", "shortrange_rows", "hours_names", "summit_saved"):
+for name in ("own_commit_date", "dispatches", "saved_runs", "pr_titles", "rules_candidates", "chart_log", "shortrange_rows", "hours_names", "summit_saved", "copies_stamp"):
     assert hasattr(cf, name)
 cf.own_commit_date = lambda branch: now - timedelta(hours=1)
 cf.dispatches = lambda wf, when: 12
@@ -284,10 +308,17 @@ cf.rules_candidates = lambda when: None
 cf.shortrange_rows = lambda when: sr(["2026121706"])
 cf.hours_names = lambda: hrs("2026121712")
 cf.summit_saved = summit
+cf.copies_stamp = lambda when: f"{when - timedelta(hours=20):%Y-%m-%dT%H:%MZ}\n"
 
 
-def snap(fetched):
-    return base64.encodebytes(json.dumps({"fetched": fetched, "stations": {}}).encode()).decode().strip()
+def snap(fetched, readings=None):
+    """A snapshot of three stations; their newest readings are an hour older than the fetch unless given."""
+    if readings is None:
+        try:
+            readings = [(datetime.fromisoformat(fetched) - timedelta(hours=1)).isoformat()] * 3
+        except (TypeError, ValueError):
+            readings = []
+    return base64.encodebytes(json.dumps({"fetched": fetched, "stations": {str(i): {"as_of": t} for i, t in enumerate(readings)}}).encode()).decode().strip()
 
 
 def ago(**kw):
@@ -313,6 +344,13 @@ assert run(snap(ago(hours=22)))[0] == 0                                         
 assert run(snap(ago(hours=cf.SNOTEL_LIMIT_H)))[0] == 0
 code, line = run(snap(ago(hours=cf.SNOTEL_LIMIT_H, minutes=1)))
 assert code == 1 and line[0].startswith("STALE")
+# an answer just fetched that holds only old readings: judged on the middle station, so one dead gauge is no alarm
+fine, old = ago(hours=2), ago(hours=cf.READINGS_LIMIT_H, minutes=1)
+assert run(snap(ago(hours=1), [fine, fine, old]))[0] == 0 and run(snap(ago(hours=1), [fine, None, fine]))[0] == 0
+assert run(snap(ago(hours=1), [ago(hours=cf.READINGS_LIMIT_H)] * 3))[0] == 0
+for readings in ([fine, old, old], [old] * 3, [None] * 3, []):
+    assert run(snap(ago(hours=1), readings))[0] == 1, readings
+assert cf.check_snotel(now, [parse(ago(hours=40)[:16] + ":00Z")] * 3, now)[0][1].startswith("STALE snotel readings")
 # missing: no listing, no snapshot files, a failed read, no `fetched` key
 for code, line in (run(None, names=None), run(None, names=""), run(None), run(base64.b64encode(b"{}").decode())):
     assert code == 1 and "could not read" in line[0]
@@ -334,6 +372,10 @@ cf.hours_names = lambda: hrs("2026121706")
 cf.summit_saved = lambda: summit(15)
 assert run(snap(ago(hours=1)))[0] == 1                                           # and a stopped lift save
 cf.summit_saved = summit
+cf.copies_stamp = lambda when: "2026-12-14T15:00Z\n"
+assert run(snap(ago(hours=1)))[0] == 1                                           # and a score ledger copy over three days old
+cf.copies_stamp = lambda when: "2026-12-14T16:00Z\n"
+assert run(snap(ago(hours=1)))[0] == 0
 cf.overview_text, cf.sf.STANDING_START = lambda: "## Overall (2026-12-15)\n", (now - timedelta(days=2)).date()
 assert run(snap(ago(hours=1)))[0] == 1                                           # and, once it is on, a missing written update
 cf.overview_text = lambda: "## Overall (2026-12-17, afternoon)\n"
