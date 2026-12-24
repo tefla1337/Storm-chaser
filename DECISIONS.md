@@ -14,6 +14,8 @@ without new evidence, and name the line you're challenging when you do.
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
 ## 2026-12-24
+- Storm maps show wind as snow plumes on all eight maps, without the old lines (decision card, "Put them live"; "its the best we have so far"). Looks only, no plan or score changed. From 240 m below the top the snow shows no direction, because the simulated direction failed at three Jackson stations. → branch `storm-maps` 1975f78, `make/RULE-9.md`, `make/RULE-11.md`
+- Storm maps draw laser-scan trees, real hourly light and 2023/2024 photos on all eight maps ("I definitely want the USGS laser points for all of the maps"). Looks only, no plan or score changed. → branch `storm-maps` f2c6728, `make/look/README.md`
 - PR 214 merged (decision card, "Merge once tests pass"): the app's hour-by-hour short-range chart keeps its 60 hours, but draws those more than 24 h after the run began as pale outlines. → `app/app.js`
 - PRs 198 and 213 merged (decision cards): the 4 am text reads COtrip for him, warnings only if specific to the setup, and from Jan 3 each update saves before it checks itself. Stopping the brief is still asked, on Jan 2. → `pipeline/SCAN-EARLY.md`, `pipeline/SCAN.md` Write step 7
 - PR 212 merged (decision card, "Merge once tests pass"): once briefs stop, the app shows only the update's own words, and rows the scorer would refuse are named before the push. Neither stops the brief nor starts the 7 pm grading; each is still asked. → `pipeline/app_data.py`, `pipeline/preflight.py`, `pipeline/brief_check.py`
