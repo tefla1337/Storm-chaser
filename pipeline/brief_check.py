@@ -721,7 +721,7 @@ class Check:
 
 STATES = {"Colorado": "Colorado", "Utah": "Utah", "Wyoming": "Jackson"}      # a state's heading in both files: its name in decisions.csv
 AFTER = r"after (?:the )?lifts close\b|timing not read"
-OVERVIEW = ("What changed", "Headline", "Overall", "Long range", *STATES)    # the AI section may be left out, and carries no label
+OVERVIEW = ("What changed", "Headline", "Overall", "Long range", *STATES)    # the AI and 15-day sections may be left out, and carry no label
 PARTS = ("Why", "Skiing", "Days", "Sources")                                 # in every state, at both updates
 BAR = re.compile(rf'{NUM}\s*[–-]\s*{NUM}"\s+(?:that\s+)?(?:a|the|this)\s+(?:[\w-]+\s+){{0,2}}trip\s+(?:needs|takes|wants)\b')     # what a trip needs, no forecast
 # Whose amount is it, in words nobody checks by eye first? THEIRS: a source or an old report, before the amount in its own clause. BOTH: we are in that clause

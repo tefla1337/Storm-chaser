@@ -1,0 +1,197 @@
+"""python3 pipeline/test_app_radar.py: the storm radar's arithmetic and what it keeps. No network."""
+import datetime as dt
+import json
+import pathlib
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+
+import numpy as np
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import app_maps as am  # noqa: E402
+import app_radar as ar  # noqa: E402
+
+RUN = dt.datetime(2026, 12, 24, 12, tzinfo=am.UTC)
+N = 408
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+
+
+def answer(run=RUN, members=51, wet=(300, 324)):
+    """An ensemble's hours from 00z of the run's day: every member dry but for `wet`, run hours in which half of them get 1 mm an hour."""
+    zero = run.replace(hour=0) - dt.timedelta(days=1)
+    got = {"time": [f"{zero + dt.timedelta(hours=i):%Y-%m-%dT%H:%M}" for i in range(N)], "precipitation": np.zeros((members, N))}
+    got["precipitation"][: members // 2, 24 + run.hour + wet[0] + 1:24 + run.hour + wet[1] + 1] = 1
+    for p, t, z in ((700, -8, 3050), (600, -15, 4250), (500, -25, 5600), (400, -36, 7200)):
+        got |= {f"temperature_{p}hPa": np.full((members, N), float(t)), f"wind_speed_{p}hPa": np.full((members, N), 10.0), f"geopotential_height_{p}hPa": np.full((members, N), float(z))}
+    return got
+
+
+def test_a_members_snow_adds_up_at_the_right_hours():
+    fell, rain = ar.snow(answer(), RUN, "CLN", "European")
+    ground = am.STAKE["CLN"] * .3048
+    at = lambda v, h: np.interp(h, (3050, 4250, 5600, 7200), v)
+    ratio = am.UTAH[0] + sum(a * b for a, b in zip(am.UTAH[1:], (at((265.15, 258.15, 248.15, 237.15), ground + 400), at((265.15, 258.15, 248.15, 237.15), ground + 2400), 10, 10)))
+    want = 24 / 25.4 * ar.WATER["CLN"]["European"] * ratio
+    assert abs(fell[0].sum() - want) < 1e-6 and fell[-1].sum() == 0, (fell[0].sum(), want)
+    got = ar.reduce(fell)
+    # it falls in run hours 300 to 324: nothing by step 50, half by step 52, all by step 54
+    assert want > 18 and len(got) == 51 and all(len(m) == 61 for m in got) and not any(got[-1])
+    # its water, before Utah's ratio: 24 mm raised to the stake
+    assert abs(rain[0].sum() - 24 / 25.4 * ar.WATER["CLN"]["European"]) < 1e-6 and rain.shape == fell.shape
+    assert (got[0][50], got[0][52], got[0][54], got[0][60]) == (0, round(want * 5), round(want * 10), round(want * 10))
+
+
+def test_a_run_with_a_gap_is_refused():
+    for harm in ("member", "hour"):
+        got = answer(members=50) if harm == "member" else answer()
+        if harm == "hour":
+            got["temperature_700hPa"][3, 300:310] = np.nan
+        try:
+            ar.snow(got, RUN, "CLN", "European")
+        except ValueError:
+            continue
+        raise AssertionError(harm)
+
+
+def test_runs_are_kept_and_one_ensemble_down_leaves_the_rest():
+    was = ar.newest, ar.read
+    asked, now, run = [], RUN + dt.timedelta(hours=9), {"t": RUN}
+    names = {k: ar.MEMBERS[n] for k, n in ar.MODELS.items()}
+
+    def read(model, place):
+        asked.append(model)
+        if model == "ncep_gefs05" and down:
+            raise OSError("no answer")
+        return answer(run["t"], names[model])
+    ar.newest, ar.read = lambda k: run["t"], read
+    try:
+        out, down = pathlib.Path(tempfile.mkdtemp()), True
+        held = lambda: {n: list(v) for n, v in json.loads((out / "radar.json").read_text())["runs"].items()}
+        assert [x.split(":")[0] for x in ar.radar(out, now)] == ["American"]
+        assert held() == {"European": ["2026-12-24T12:00Z"], "European AI": ["2026-12-24T12:00Z"]}
+        down, asked[:] = False, []
+        assert ar.radar(out, now) == [] and set(asked) == {"ncep_gefs05"}                  # the other two are held
+        run["t"] = RUN + dt.timedelta(hours=6)                                             # an 18z run is no row
+        asked[:] = []
+        assert ar.radar(out, now + dt.timedelta(hours=6)) == [] and asked == [] and set(map(len, held().values())) == {1}
+        run["t"] = RUN + dt.timedelta(hours=12)
+        assert ar.radar(out, now + dt.timedelta(hours=12)) == [] and held()["American"] == ["2026-12-25T00:00Z", "2026-12-24T12:00Z"]
+        ar.newest = lambda k: 1 / 0
+        assert len(ar.radar(out, now + dt.timedelta(hours=13))) == 3 and set(map(len, held().values())) == {2}
+    finally:
+        ar.newest, ar.read = was
+
+
+def test_the_single_run_comes_from_the_total_snow_map():
+    out = pathlib.Path(tempfile.mkdtemp())
+    assert ar.single(out) is None
+    j = {"run": "2026-12-24T12:00Z", "frames": [{"h": h} for h in range(6, 361, 6)], "sites": {c: [[h / 10, 1, 1] for h in range(6, 361, 6)] for c in ar.PLACES}}
+    (out / "total.json").write_text(json.dumps(j))
+    got = ar.single(out)
+    assert got["run"] == j["run"] and all(len(x) == 61 and x[0] == 0 and x[40] == round(24 * ar.ONE[c]) for c, x in got["sum"].items())
+    j["frames"] = []
+    (out / "total.json").write_text(json.dumps(j))
+    assert ar.single(out) is None
+
+
+def page(runs, single=None, then="", water=None):
+    """app.js farOut(), run by node on a made-up radar.json: the section's HTML, or None while it stays hidden. then: script run on it first."""
+    js = (ROOT / "app/app.js").read_text(encoding="utf-8")
+    a = js.index("  async function farOut() {")
+    body = js[a:js.index("\n  }\n", a) + 5]
+    j = {"places": {c: {"usual": p["usual"]} for c, p in ar.PLACES.items()}, "members": ar.MEMBERS, "runs": runs, "single": single}
+    j["water"] = water or {n: {t: {c: [10 * i for i in range(61)] for c in ar.PLACES} for t in held} for n, held in runs.items()}
+    code = """let chips; const D = { overview: {} }, draws = [], innerWidth = 1200, mt = (d) => d.toISOString(), getComputedStyle = () => ({ paddingLeft: "16px", paddingRight: "16px" }), el = { hidden: true, innerHTML: "", clientWidth: 1100, isConnected: true, querySelectorAll: () => [] }, $ = () => el,
+      getJSON = async () => JSON.parse(require("fs").readFileSync(0)), day = (s) => new Date(s + "T12:00Z"), wd = (s) => "Day", md = (s) => s.slice(5), num = (s) => String(+s.slice(8)),
+      esc = (s) => s, zrun = (t) => t, runChips = (el, list, on, pick) => (chips = { list, on, pick }),
+      mtDay = (t) => new Date(t).toLocaleDateString("en-CA", { timeZone: "America/Denver" }),
+      mtHour = (t) => +new Date(t).toLocaleString("en-US", { timeZone: "America/Denver", hour: "numeric", hourCycle: "h23" });
+    """ + body + f"\nfarOut().then(() => {{ {then}; console.log(JSON.stringify(el.hidden ? null : el.innerHTML)); }});"
+    return json.loads(subprocess.run(["node", "-e", code], input=json.dumps(j), capture_output=True, text=True, check=True).stdout)
+
+
+def test_the_page():
+    if not shutil.which("node"):
+        return
+    now, was = "2026-12-24T12:00Z", "2026-12-24T00:00Z"
+    storm = lambda size, at: [0 if i < at else size * 10 for i in range(61)]               # all of it in the step that ends at `at`
+    kept = lambda at, scale=1: {n: {c: [storm(scale * (k % 5 + 1) * 10, at) for k in range(m)] for c in ar.PLACES} for n, m in ar.MEMBERS.items()}
+    runs = lambda new, old: {n: {now: new[n]} | ({was: old[n]} if old else {}) for n in ar.MEMBERS}
+    assert page({}) is None and page({"European": {now: kept(30)["European"]}}) is None    # none yet, or not all three
+    got = page(runs(kept(30), None))
+    # sizes 10 to 50 in turn: 51 members average 29.6, 31 average 29.4
+    assert got.count("Likely <b>20 to 40\"</b> by Day 01-08, average 30\"") == 2 and got.count("Starts with the next run.") == 2 and "NaN" not in got and "undefined" not in got
+    assert got.count("<dd>20–40\"</dd>") == 6                                             # each model's own likely range, two places
+    # step 30 ends at 00z Jan 1, 5 pm on Dec 31: all of it in that day's box
+    assert got.count('Day 31<b>30"</b><small>10–50"</small>') == 2 and got.count("Day 30<b>–</b>") == 2 and got.count("Day 1<b>–</b>") == 2
+    # 30" on 3" of water that day is 10 to 1; on 2" it is 15, on 2.3" 13, and dry days get no ratio
+    wet = lambda x: {n: {now: {c: [0 if i < 30 else x for i in range(61)] for c in ar.PLACES}} for n in ar.MEMBERS}
+    for x, says in ((300, "dense <span>10:1"), (200, "light <span>15:1"), (230, "<em><span>13:1")):
+        its = page(runs(kept(30), None), water=wet(x))
+        assert its.count(says) == 2 and its.count("<em><span>") + its.count("dense <") + its.count("light <") == 2 and "Infinity" not in its and "NaN" not in its, says
+    # a trace of snow on a trace of water, and water that rounds to none or below: no ratio
+    thin = {n: {now: {c: [[0 if i < 30 else 4 + (i >= 34) * 4 for i in range(61)]] * ar.MEMBERS[n] for c in ar.PLACES}} for n in ar.MEMBERS}
+    for x in (0, 1, -1):
+        its = page(thin, water=wet(x))
+        assert its.count("<em><span>") + its.count("dense <") + its.count("light <") == 0 and "Infinity" not in its and "NaN" not in its, x
+    # a drop-down an ensemble, closed, with every member's line at both places
+    assert got.count("<details") == 3 and " open>" not in got and got.count("<path") == 2 * sum(ar.MEMBERS.values()) + 2 * (3 + 3) * 2 + 3   # and 3 in the sample bar
+    # snow in every step: the boxes add up to the total, the first and last hours included, in winter and in summer time
+    steady = {n: {c: [[round(i * (5 + k % 7)) for i in range(61)] for k in range(m)] for c in ar.PLACES} for n, m in ar.MEMBERS.items()}
+    for run in ("2026-12-24T00:00Z", "2026-12-24T12:00Z", "2027-03-05T12:00Z", "2027-03-14T12:00Z", "2027-03-20T00:00Z", "2027-04-10T12:00Z"):
+        html = page({n: {run: steady[n]} for n in ar.MEMBERS})
+        for part in html.split('class="boxes"')[1:]:
+            day = [int(x) for x in re.findall(r'<b>(\d+)"</b><small>', part.split("</svg>")[0])]
+            assert len(day) == 16 and sum(day) == int(re.search(r"Adds up to (\d+)", html)[1]), (run, day)
+    # the run 12 hours before had the same storm (its step 32) at half the size
+    both = runs(kept(30), kept(32, .5))
+    row = lambda *v: "".join(f'<td class="n">{x}"</td>' for x in v)
+    new = page(both)
+    assert new.count(row(15, 30) + '<td class="n"><b>↑ Up 15"</b>') == 4 and new.count(row(15, 29) + '<td class="n"><b>↑ Up 14"</b>') == 2
+    old = page(both, then="chips.pick(1)")
+    assert old.count("Likely <b>10 to 20\"") == 2 and old.count("This is the oldest run kept.") == 2
+    dry = page(runs(kept(61), None))
+    assert dry.count("Likely <b>0 to 0\"") == 2 and "NaN" not in dry
+    one = lambda run, n=61: page(runs(kept(30), None), {"run": run, "sum": {c: list(range(n)) for c in ar.PLACES}})
+    ring = lambda html, v: html.count(f'<dt class="r">Deterministic</dt><dd>{v}"</dd>') == 2 and html.count('<i class="r" style="left:') == 2
+    note = lambda html: re.findall(r"<small>Deterministic: ([^<]*)</small>", html)
+    assert ring(one(now), 60) and note(one(now)) == []                                     # the ensemble's own run: its time stands beside the members
+    late = one("2026-12-25T00:00Z")                                                        # a newer run: its first 14.5 days
+    assert ring(late, 58) and len(note(late)) == 2 and all(x.startswith("2026-12-25T00:00Z, from ") for x in note(late))
+    # step 7 ends the first whole day, Dec 25: hour 42 of this run, hour 30 (5 steps) of the newer one
+    assert late.count('European deterministic: 5"') == 2 and one(now).count('European deterministic: 7"') == 2
+    assert ring(one(was), 58) and note(one(was)) == [f"{was}, through Day 01-07"] * 2         # an older one, from this run's start
+    far = one("2026-12-22T12:00Z")                                                         # too old to set beside it
+    assert "total snow map" in one(now) and "control run" in one(now) and "total snow map" not in far and "eterministic" not in far
+    assert note(one(now, 41)) == [f"{now}, through Day 01-03"] * 2                        # it stops early
+
+
+def test_the_report_has_the_charts_numbers():
+    now, was = "2026-12-24T12:00Z", "2026-12-24T00:00Z"
+    storm = lambda size, at: [0 if i < at else size * 10 for i in range(61)]
+    held = lambda m, at, scale: {c: [storm(scale * (k % 5 + 1) * 10, at) for k in range(m)] for c in ar.PLACES}  # noqa: E731
+    runs = {n: {now: held(m, 30, 1), was: held(m, 32, .5)} for n, m in ar.MEMBERS.items()}
+    j = {"places": {c: {"usual": p["usual"]} for c, p in ar.PLACES.items()}, "members": ar.MEMBERS, "runs": runs, "water": {n: {now: {c: [0 if i < 30 else 300 for i in range(61)] for c in ar.PLACES}} for n in ar.MEMBERS}, "single": {"run": now, "sum": {c: list(range(61)) for c in ar.PLACES}}}
+    got = ar.report(j)
+    assert "Heading: run 2026-12-24T12:00Z, that is 12z 12/24." in got and got.count("European deterministic, 12z 12/24: 60\"") == 2
+    assert got.count("likely 20-40  possible 10-50  lowest 10, highest 50") == 6 and got.count("European     00z 12/24 15\", 12z 12/24 30\"") == 2
+    assert re.search(r"Thu 12/31 +European 29.6 \(100%\)", got) and re.search(r"Fri 1/1 +European  0.0", got)
+    # a deterministic run that began 12 h later, and one that stops early, say what they miss
+    late = ar.report(j | {"single": {"run": "2026-12-25T00:00Z", "sum": {c: list(range(61)) for c in ar.PLACES}}})
+    assert late.count('58", without the 12 h before it began') == 2 and re.search(r"Thu 12/24 .*  1 \(part of the day\)", late), late[:900]
+    short = ar.report(j | {"single": {"run": now, "sum": {c: list(range(41)) for c in ar.PLACES}}})
+    assert short.count('40", without the last 120 h') == 2 and short.count("not covered") >= 8
+    assert "No run" in ar.report(j | {"runs": {"European": runs["European"]}})
+    # its days are the chart's, in summer time too
+    for run in ("2026-12-24T00:00Z", "2026-12-24T12:00Z", "2027-03-14T00:00Z", "2027-04-10T12:00Z"):
+        days = ar.day_steps(run)
+        assert len(days) == 16 and [b for _, _, b in days][:-1] == [a for _, a, _ in days][1:] and len({d for d, _, _ in days}) == 16, run
+
+
+for k, f in list(globals().items()):
+    if k.startswith("test_"):
+        f()
+        print("ok", k)

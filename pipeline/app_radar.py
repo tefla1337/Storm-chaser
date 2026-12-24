@@ -1,0 +1,196 @@
+"""Snow for the next 15 days on the web app: running snow totals at Alta/Snowbird and Jackson, every member of three ensembles.
+
+Used by app_data.py. Needs numpy. Writes DIR/radar.json, which is also its own memory: the last KEEP 00z and 12z runs of each ensemble, so the
+page can show whether a storm holds from run to run. A run already held is not read again. keep_runs.py --snow15 saves every run for good.
+`python3 pipeline/app_radar.py radar.json` prints its numbers in words and tables, for the read written above the chart (SCAN.md, "Next 15 days").
+
+THE SNOW. Every member of the regular European, the European AI and the American ensemble gets its own, hour by hour: its water, times WATER,
+times Utah's snow ratio (app_maps.UTAH) from its own temperature and wind above the resort's stake.
+
+WATER. The ensembles' 25 km cells smooth the mountains out and hold too little water. WATER is what the gauge caught divided by what the ensemble
+gave there, days 6 to 8, winters 2023-24 to 2025-26 (research-data `ensembles/` and `backtest/obs/`, read with ens_score.py; 451 issue days a place).
+Alta: the Collins stake. Jackson: Phillips Bench on Teton Pass, the nearest gauge with a record, so the water is read at its cell. Days 1 to 2 and
+3 to 5 give nearly the same factors (within 7%), so one is used for all 15 days; nothing past day 8 was checked. The AI ensemble has no such
+record here and takes the regular European's.
+ONE is the same for the European single run's 9 km grid at the resorts' points: gauge over model, December to March of those three winters, from
+Open-Meteo's stitched record of it (the first hours of each run; by winter 2.22, 2.16, 2.04 at Alta, 1.21, 1.21, 1.31 at Jackson). Longer leads were not
+checked. The total snow map shows that run as it comes, so the two differ.
+How it did at days 6 to 8, on the winters the factors come from (both ensembles averaged, gauge water at 13.5 to 1): when this many members had
+  18"+ in three days at Alta      3, 16, 33, 50, 76%    it came 3, 19, 46, 49, 78% of the time (measured snow is softer: 64% at the top, 10% at 16)
+  12"+ in three days at Jackson   3, 17, 32, 48, 71%    it came 7, 20, 34, 48, 84%
+USUAL is an average 15 days from December to March: Alta's stake, winters 2019-20 to 2025-26 (51"); Phillips Bench since 1995 (water at 13.5 to 1, 35").
+Beside the Utah Snow Ensemble at Alta it reads higher for the European (Dec 24 2026: 32" by Jan 2, theirs 24" from an earlier run; American 40" and 37").
+
+RATIO. `water` is the average member's water, so a day's snow over its water is that day's snow ratio. The page calls 11 to 1 or less dense and 15 to 1 or
+more light: two either side of Alta's usual 13.3, the median of 2004-2020 at the Collins stake, October to March, days of 4" or more (Tekoe, University of Utah, atmos.utah.edu a_tekoe.pdf).
+No such record was found for Jackson, so it gets Alta's cut-offs.
+
+LIMITS. The European single run's amount comes from total.json (9 km, raised by ONE). A run read while Open-Meteo swaps it for the next one is
+dropped and read at the next build. 06z and 18z runs are skipped: the regular European ends at hour 144 there.
+"""
+import concurrent.futures as cf
+import datetime as dt
+import json
+import pathlib
+import sys
+import urllib.parse
+import urllib.request
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import app_maps as am  # noqa: E402
+import fetch_flow as ff  # noqa: E402
+
+MODELS = {"ecmwf_ifs025_ensemble": "European", "ecmwf_aifs025_ensemble": "European AI", "ncep_gefs05": "American"}
+MEMBERS = {"European": 51, "European AI": 51, "American": 31}
+PLACES = {"CLN": {"lat": 40.577, "lon": -111.638, "usual": 50},
+          "JHRV": {"lat": 43.51687, "lon": -110.91258, "usual": 35}}
+WATER = {"CLN": {"European": 2.76, "European AI": 2.76, "American": 2.35}, "JHRV": {"European": 1.36, "European AI": 1.36, "American": 1.18}}
+ONE = {"CLN": 2.15, "JHRV": 1.24}  # the European single run, at the resorts' own points
+LEVELS = (700, 600, 500, 400)
+END, STEP, EVERY = 360, 3, 6
+KEEP = 5                            # runs a model: the newest and two days of older ones
+
+
+def ask(url):
+    """JSON from Open-Meteo. Gives up soon: this runs in a step with five minutes, and an outage must not hold up a forecast."""
+    for left in (1, 0):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": ff.UA}), timeout=20) as r:
+                return json.load(r)
+        except (OSError, ValueError):
+            if not left:
+                raise
+
+
+def newest(model):
+    return dt.datetime.fromtimestamp(ask(f"{ff.API}/data/{model}/static/meta.json")["last_run_initialisation_time"], am.UTC)
+
+
+def read(model, place):
+    """One ensemble at one place, hourly: {"time": [...], variable: [member, hour]}."""
+    import numpy as np
+    names = ["precipitation", *(f"{v}_{p}hPa" for v in ("temperature", "wind_speed", "geopotential_height") for p in LEVELS)]
+    q = {"latitude": place["lat"], "longitude": place["lon"], "cell_selection": "nearest", "models": model, "hourly": ",".join(names),
+         "forecast_days": 16, "past_days": 1, "timezone": "GMT", "wind_speed_unit": "ms"}
+    h = ask(f"{ff.API}/v1/ensemble?{urllib.parse.urlencode(q)}")["hourly"]
+    return {"time": h["time"]} | {n: np.array(ff.member_series(h, n, ""), dtype=float) for n in names}
+
+
+def snow(got, run, code, name):
+    """Inches of snow and of water, [member, hour] each, in the run's 360 hours, or an error when the run isn't all there."""
+    import numpy as np
+    i0 = got["time"].index(f"{run:%Y-%m-%dT%H:%M}")
+    part = lambda n: got[n][:, i0:i0 + END + 1]
+    water = part("precipitation")[:, 1:] / 25.4 * WATER[code][name]
+    t, wind, z = (np.stack([part(f"{v}_{p}hPa")[:, ::STEP] for p in LEVELS]) for v in ("temperature", "wind_speed", "geopotential_height"))
+    if water.shape != (MEMBERS[name], END) or any(np.isnan(x).any() for x in (water, t, wind, z)):
+        raise ValueError(f"the run is not whole: {water.shape[0]} members, {int(np.isnan(water).any(0).sum())} hours with a gap in the water")
+    ground = am.STAKE[code] * .3048
+    at = [am.at_height(v, z, ground + up) for v in (t + 273.15, wind) for up in (400, 2400)]
+    ratio = np.clip(am.UTAH[0] + sum(a * b for a, b in zip(am.UTAH[1:], at)), 2, 35)
+    return water * np.repeat((ratio[:, :-1] + ratio[:, 1:]) / 2, STEP, axis=1), water
+
+
+def reduce(fell):
+    """Each member's running total in tenths of an inch, every EVERY hours from the run's start."""
+    import numpy as np
+    total = np.concatenate([np.zeros((len(fell), 1)), fell.cumsum(1)], 1)[:, ::EVERY]
+    return np.round(total * 10).astype(int).tolist()
+
+
+def one(model, name, held):
+    """The newest 00z or 12z run of a model: (run, {place: every member's snow}, {place: the average member's water, hundredths of an inch}); None when it is held or the newest one is an 06z or 18z."""
+    run = newest(model)
+    if run.hour % 12 or am.iso(run) in held:
+        return None
+    got = {c: snow(read(model, p), run, c, name) for c, p in PLACES.items()}
+    if newest(model) != run:
+        raise OSError("a newer run came in while this one was read")
+    return am.iso(run), {c: reduce(s) for c, (s, _) in got.items()}, {c: reduce(10 * w.mean(0, keepdims=True))[0] for c, (_, w) in got.items()}
+
+
+def single(maps):
+    """The European single run's running total every EVERY hours from its start, from the total snow map's file, or None."""
+    try:
+        j = json.loads((maps / "total.json").read_text())
+        at = {f["h"]: i for i, f in enumerate(j["frames"])}
+        return {"run": j["run"], "sum": {c: [round(j["sites"][c][at[h]][0] * ONE[c]) if h else 0 for h in range(0, max(at) + 1, EVERY)] for c in PLACES}}
+    except (OSError, ValueError, KeyError):
+        return None
+
+
+def radar(maps, now):
+    """Reads what is new and writes radar.json. Returns what went wrong, for the page's list."""
+    f = maps / "radar.json"
+    try:
+        j = json.loads(f.read_text())
+        runs, water = j["runs"], j["water"]
+    except (OSError, ValueError, KeyError):
+        runs, water = {}, {}
+    bad = []
+    with cf.ThreadPoolExecutor(len(MODELS)) as pool:
+        for name, job in {n: pool.submit(one, k, n, runs.get(n, {})) for k, n in MODELS.items()}.items():
+            try:
+                got = job.result()
+                if got:
+                    runs.setdefault(name, {})[got[0]], water.setdefault(name, {})[got[0]] = got[1:]
+            except Exception as e:  # noqa: BLE001  one ensemble down must not take the others' rows
+                bad.append(f"{name}: {type(e).__name__}: {e}"[:200])
+    runs = {n: {r: v for r, v in sorted(runs[n].items(), reverse=True)[:KEEP] if now - am.when(r) <= dt.timedelta(days=8)} for n in MODELS.values() if n in runs}
+    water = {n: {r: water[n][r] for r in v} for n, v in runs.items()}
+    f.write_text(json.dumps({"made": am.iso(now), "places": {c: {k: p[k] for k in ("usual",)} for c, p in PLACES.items()},
+                             "raised": {c: WATER[c] | {"European deterministic": ONE[c]} for c in PLACES}, "members": MEMBERS, "runs": runs, "water": water, "single": single(maps)}, separators=(",", ":")))
+    return bad
+
+
+def day_steps(run):
+    """[(day, first step, last step)] of a run as the chart's boxes cut it: midnight to midnight in the mountains (11 pm to 11 pm in winter), with its first and last hours."""
+    from zoneinfo import ZoneInfo
+    local = [(am.when(run) + dt.timedelta(hours=EVERY * i)).astimezone(ZoneInfo("America/Denver")) for i in range(END // EVERY + 1)]
+    cuts = [0, *(i for i, t in enumerate(local) if t.hour in (23, 0) and 0 < i < END // EVERY), END // EVERY]
+    return [((local[a] + (local[b] - local[a]) / 2).date(), a, b) for a, b in zip(cuts, cuts[1:])]
+
+
+def report(j):
+    """radar.json in words and tables: what the chart shows and what it can't, such as how many members have the storm and which one is wild."""
+    import numpy as np
+    z = lambda t: f"{am.when(t):%Hz} {am.when(t).month}/{am.when(t).day}"  # noqa: E731
+    names = list(j["members"])
+    runs = sorted(set.intersection(*(set(j["runs"].get(n, {})) for n in names)), reverse=True)
+    if not runs:
+        return "No run that all three ensembles share: the chart is hidden, so leave the section as it is.\n"
+    t, back = runs[0], runs[:3][::-1]
+    days = day_steps(t)
+    out = [f"Heading: run {t}, that is {z(t)}. Inches of snow at the Utah ratio, water raised to the gauges. Days in Mountain time."]
+    for c, name in (("CLN", "ALTA/SNOWBIRD"), ("JHRV", "JACKSON HOLE")):
+        m = {n: np.array(j["runs"][n][t][c]) / 10 for n in names}
+        out.append(f"\n{name}. A normal 15 days in winter: about {j['places'][c]['usual']}\"")
+        for n in names:
+            q = np.floor(np.percentile(m[n][:, -1], (0, 10, 25, 75, 90, 100), method="inverted_cdf") + .5)                     # halves up, as the page rounds
+            out.append(f"  {n:12} average {m[n][:, -1].mean():3.0f}\"  likely {q[2]:.0f}-{q[3]:.0f}  possible {q[1]:.0f}-{q[4]:.0f}  lowest {q[0]:.0f}, highest {q[5]:.0f}")
+        s = j.get("single")
+        if s and abs(am.when(s["run"]) - am.when(t)) <= dt.timedelta(hours=12):
+            shift, held = int((am.when(t) - am.when(s["run"])).total_seconds() // 3600 // EVERY), len(s["sum"][c]) - 1
+            at = lambda i: s["sum"][c][min(max(i + shift, 0), held)]  # noqa: E731
+            its = lambda a, b: f"{at(b) - at(a)}" if a + shift >= 0 and b + shift <= held else "not covered" if b + shift <= 0 or a + shift >= held else f"{at(b) - at(a)} (part of the day)"  # noqa: E731
+            part = f", without the {-6 * shift} h before it began" if shift < 0 else "" if held - shift >= END // EVERY else f", without the last {6 * (END // EVERY + shift - held)} h"
+            out.append(f"  European deterministic, {z(s['run'])}: {at(END // EVERY) - at(0)}\"{part}")
+        else:
+            at = None
+        out.append("  By day, average (share of members with 3\" or more), then the snow ratio of all three:" + ("  the deterministic run last" if at else ""))
+        for d, a, b in days:
+            row = [f"{n} {(m[n][:, b] - m[n][:, a]).mean():4.1f} ({100 * ((m[n][:, b] - m[n][:, a]) >= 3).mean():3.0f}%)" for n in names]
+            fell, rain = (sum(x) for x in zip(*(((m[n][:, b] - m[n][:, a]).mean(), (j["water"][n][t][c][b] - j["water"][n][t][c][a]) / 100) for n in names)))
+            row.append(f"{fell / rain:.0f}:1" if fell >= 1.5 and rain > 0 else "-")
+            out.append(f"    {d:%a} {d.month}/{d.day:<3} " + "  ".join(row) + (f"  {its(a, b)}" if at else ""))
+        out.append(f"  Trend, the same days in the last {len(back)} runs, average:" if len(back) > 1 else "  Trend: only one run held yet.")
+        for n in names if len(back) > 1 else ():
+            until = am.when(back[0]) + dt.timedelta(hours=END)
+            step = lambda run, when: int((when - am.when(run)).total_seconds() // 3600 // EVERY)  # noqa: E731
+            v = [np.array(j["runs"][n][r][c]) / 10 for r in back]
+            out.append(f"    {n:12} " + ", ".join(f"{z(r)} {(x[:, step(r, until)] - x[:, step(r, am.when(t))]).mean():.0f}\"" for r, x in zip(back, v)))
+    return "\n".join(out) + "\n"
+
+
+if __name__ == "__main__":
+    print(report(json.loads(pathlib.Path(sys.argv[1]).read_text())), end="")
