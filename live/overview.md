@@ -2,37 +2,40 @@
 Shown by the app (`app/`, read by `pipeline/app_data.py`). Rewritten in place each morning after the brief; it restates the brief in
 plain words and makes no call of its own. A section is dated, so an old one drops off the page by itself.
 
-## Headline (2026-12-23)
-Stormy on the West Coast this weekend, reaching inland around New Year's. Until then the Rockies are mostly quiet, except the Tetons at Christmas.
+## What changed (2026-12-23, afternoon)
+The evening models nudged New Year's wetter and Christmas at Jackson a little drier, but the ensemble that sets the New Year's number hasn't updated, so the numbers hold for now.
 
-## Overall (2026-12-23)
-Utah has the best of it right now: Alta reported a foot of light, cold snow on Wednesday morning, on top of Tuesday's. Colorado's storm is mostly done. It's frigid everywhere on Wednesday. Thursday starts bitterly cold, then warms up, with sun in Utah and at Jackson and a hard wind on Colorado's Divide.
+## Headline (2026-12-23, afternoon)
+Stormy on the West Coast through New Year's, with the storms reaching inland around December 31. Until then the Rockies stay mostly quiet, except the Tetons at Christmas.
 
-A quick storm crosses the north from Thursday night into Friday. Jackson gets the most, with its deepest snow on Saturday morning. Utah only catches the edge, and Steamboat could ski soft on Saturday. A weaker wave follows Saturday night into Sunday, then Monday and Tuesday look mostly dry. The bigger storms wait for New Year's.
+## Overall (2026-12-23, afternoon)
+Thursday starts as the coldest morning of the season, then warms. Utah is the place to be: sunny, light wind and soft, settled powder at Alta. Jackson is sunny and cold too. Colorado's Divide gets a hard west wind, so it's a rough day there.
 
-## Long range (2026-12-23)
-**The West is heading into a good pattern, with real storm potential from about Wednesday, December 30, into early January. The catch is that it starts mild.**
+Snow reaches the Tetons Thursday night and keeps going through Christmas Day, with Saturday morning the deepest report and another round Saturday night. Utah gets a few soft inches on Christmas, and Steamboat could ski soft on Saturday. Monday and Tuesday look mostly dry before the bigger storms.
 
-**Where the snow goes.** The West Coast first. A strong, windy Pacific storm brings heavy mountain snow to the Northwest and California this weekend, and another follows Monday or Tuesday. California looks like the bullseye after that, with a deep plume of Pacific moisture aimed at it. Then it spreads inland: Utah and Wyoming look best placed of our three states, and Colorado is on the edge.
+## Long range (2026-12-23, afternoon)
+**The West is heading into a stormy pattern from about Wednesday, December 30, into early January, but it starts mild.**
 
-**Why.** A deep trough, the dip in the jet stream that carries storms, is setting up just off the West Coast, with high pressure parked over eastern Canada. My read is that this keeps it from moving on, so it sends in one Pacific storm after another. The flow ahead of it comes from the southwest, a mild direction, so the first snow looks dense. The colder, better snow probably waits until January 2 or later.
+**Where the snow goes.** The coast gets it first: a train of wet, windy Pacific storms reaches the Northwest and California from this weekend, and California becomes the bullseye of a deep moisture plume by midweek. Inland, Utah and Wyoming look best placed of our three states around New Year's Eve. Colorado is on the edge, with its better odds a day or two later.
 
-**How sure.** Fairly sure it turns stormy: the European, American and Canadian models agree on the trough, so do the forecasters we follow, and the signal grew overnight. How much, and when the cold arrives, are open: the European and American models are far apart on amounts.
+**Why.** A deep trough, the dip in the jet stream that carries storms, parks off the West Coast under a blocking ridge over eastern Canada, so it keeps sending storms in rather than moving on. The flow ahead of it comes from the southwest, a mild direction, so the first snow looks dense. Colder air probably waits until January 2 or later.
 
-**What would change it.** My read: if the trough comes inland sooner, so does the snow, and maybe the cold. If it hangs back, the coast keeps more. By Saturday we should know more.
+**How sure.** Fairly sure it turns stormy: the European, American and Canadian models agree, and this evening's runs held the signal or nudged it up. How much falls, and when the colder air arrives, are still open, because the main ensembles remain far apart on amounts.
 
-## Colorado (2026-12-23)
-**On the edge of the track.** The main storms pass to the north and west. A light one Friday night into Saturday favors Steamboat, which could ski soft that morning; the I-70 resorts get less. Around New Year's the forecasters expect more snow than the models show so far, with Snowmass and Steamboat best placed.
+**What would change it.** My read: one family of models has run about a day faster for three runs in a row; if the others follow, the snow starts on December 30. If the trough hangs back offshore, the coast keeps more of it. Saturday's runs should tell us.
 
-## Utah (2026-12-23)
-**Between storms.** The Cottonwoods are deep in light, cold snow, and Thursday should still ski soft in warmer air. The systems on Friday and Sunday only brush the Wasatch. The next real chance starts around Wednesday, December 30. It looks like a big one, but mild enough for dense snow at first.
+## Colorado (2026-12-23, afternoon)
+**On the edge of the track.** A light storm Friday night into Saturday favors Steamboat, which could ski soft that morning; the I-70 resorts get less. Thursday is windy and bitterly cold on the Divide. Around New Year's the chances are rising, with Snowmass and Steamboat best placed, but the main storms aim north and west.
 
-## Wyoming (2026-12-23)
-**In the crosshairs.** The Christmas storm runs into the Tetons on cold air and light wind, so it should ski well, and Saturday morning looks deepest. Every model has it, though the amounts slipped a little overnight. Another wave follows Saturday night into Sunday, and Jackson is in line again around New Year's.
+## Utah (2026-12-23, afternoon)
+**Between storms.** The Cottonwoods are deep in light, cold snow, and Thursday is a sunny, soft day. Christmas and Sunday only brush the Wasatch with a few inches. The next real chance starts around Wednesday, December 30: coming, amount open, and mild enough for dense snow at first.
 
-## AI and regular European (2026-12-23, run 2026-12-23T00:00Z)
-**Yesterday's difference held: the AI ensemble brings New Year's in sooner and deeper.** The two match closely through Christmas weekend. From December 29 on, the AI ensemble has upper-level heights over the West 30 to 50 meters lower than the regular one, and its trough sits a couple of degrees farther east, a little closer to the regular run than yesterday's three or four.
+## Wyoming (2026-12-23, afternoon)
+**In the crosshairs.** Snow reaches the Tetons Thursday night and runs through Christmas Day on cold air and light wind, so it should ski well, with Saturday morning the deepest. A second wave Saturday night adds a few inches. Jackson is in line again around New Year's, in colder air than Utah gets.
 
-**What it could mean.** The AI version gets the snow going on December 30. In the 24 hours before 5 pm on the 30th, 59% of AI members have at least 0.2" of water at Jackson, against 8% in the regular ensemble; Alta is 21% against 5%. By New Year's Eve both have most of Jackson wet, and they agree again by January 2. My guess: the AI path means an extra day of snow at the front and possibly colder air sooner. The regular path keeps the mild southwest start longer. Winter Park stays under 10% in both until January 2.
+## AI and regular European (2026-12-23, afternoon, run 2026-12-23T12:00Z)
+**The difference held for a third run: the AI ensemble brings New Year's in sooner and deeper.** The two match through Christmas weekend. From December 30, the AI ensemble has heights over the West about 45 meters lower than the regular one, a clear gap, while its trough sits in nearly the same place.
 
-**How much weight to give it.** ECMWF's testing has the AI ensemble better at the large-scale pattern this far out and weaker on heavy precipitation. Two runs in a row is worth watching the early end of the window for, but it moves no snow number.
+**What it could mean.** In the 24 hours to 5 am on New Year's Eve, 89% of AI members have at least 0.2" of water at Jackson, against 26% of the regular ensemble; Alta is 44% against 13%. By New Year's Day they agree, and on January 2 the regular one is the wetter at Alta. My guess: the AI path adds a night of snow at the front and possibly colder air sooner; the regular path keeps the mild southwest start longer. Winter Park stays under a quarter of members wet in both through January 3.
+
+**How much weight to give it.** ECMWF's testing has the AI ensemble better at the large-scale pattern this far out and weaker on heavy precipitation. Three runs in a row make the early end of the window worth watching, but it moves no snow number.
