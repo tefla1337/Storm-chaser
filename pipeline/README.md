@@ -116,11 +116,11 @@ read/write) expires Dec 12 2027; it lives only in cron-job.org.
 GitHub's failed-run email, when `flow` or `plumes` got fewer than 6 dispatches in 12 h (the timer has stopped;
 the scan alone gives 2-3 a day), or when a job's own last publish is older than 14 h (`flow`, `plumes`), 26 h
 (`obs`), 30 h (`experts`) or 35 days (`rules`; "not started" until Jan 9 2027), or when the newest SNOTEL snapshot on `obs`
-was `fetched` more than 26 h ago or its time cannot be read (the job publishes even with no data), or when no `Monthly rules run YYYY-MM`
+was `fetched` more than 26 h ago, its time cannot be read (the job publishes even with no data) or its readings are more than 28 h old at the middle station, or when no `Monthly rules run YYYY-MM`
 PR exists after the 12th (from Jan 2027) in a month whose snapshot needed action (or a `First reading: scorecard slices` PR when it says due, and from May 4 2027), or when an ensemble model
-saved fewer runs than its cadence to `runs-<season>` on both of the last two finished UTC days (4 a day for IFS, AIFS and GEFS,
-3 for AIGEFS, 2 for WeatherNext 2; evidence beside `CADENCE` in the script; it clears after one full day), or when fewer than half the Utah RRFS charts verified in each of the last two runs read, or none was read for 54 h, or when the newest complete NBM
-or HRRR run in `shortrange/` on `runs-<season>` started more than 24 h ago, or that folder is missing ("not started" until Dec 25 2026; after the save's last run, Apr 30 18z, ages stop at 24 h past it; off after May 14 2027), or when the newest HRRR or NBM run behind `flow` `latest/hours.md` started more than 16 h ago or that page could not be built (November to May; "not started" until Dec 25 2026), or when `summit-wind` has no good look at one of the resorts' lift feeds for 14 h or no new hour of station wind for 60 h, or its newest whole HRRRCast run started more than 60 h ago ("not started" until Dec 30 2026). Each cron-job.org
+saved fewer runs than its cadence to `runs-<season>` on both of the last two finished UTC days, or on the last and the one two before it (a run the flow jobs' logs show Open-Meteo never posted is a `NOTE` line, not a failure, until a model has had none for 7 days: then one day of red; with no log readable, a warning, and AIGEFS fails only under 3 a day two days running) (4 a day,
+2 for WeatherNext 2; evidence beside `CADENCE` in the script; it clears after one full day), or when fewer than half the Utah RRFS charts verified in each of the last two runs read, or none was read for 54 h, or when the newest complete NBM
+or HRRR run in `shortrange/` on `runs-<season>` started more than 24 h ago, or that folder is missing ("not started" until Dec 25 2026; after the save's last run, Apr 30 18z, ages stop at 24 h past it; off after May 14 2027), or when the newest HRRR or NBM run behind `flow` `latest/hours.md` started more than 16 h ago or that page could not be built (November to May; "not started" until Dec 25 2026), or when `summit-wind` has no good look at one of the resorts' lift feeds for 14 h or no new hour of station wind for 60 h, or its newest whole HRRRCast run started more than 60 h ago ("not started" until Dec 30 2026), or when the score ledgers' last copy on `runs-<season>` is more than 72 h old ("not started" until Dec 27 2026). Each cron-job.org
 job's History page shows every dispatch and GitHub's answer (204 = accepted).
 
 **Two written updates a day: a missed one (Dec 23; not turned on).** Nothing here runs until `STANDING_START` in `score_forecasts.py` is set (what it
@@ -136,6 +136,10 @@ time, and a late one never replaces an on-time number. The scorecard lists every
 a checkout of the branch. `checkout_branch.sh` does that checkout: it starts an empty branch only when the remote
 says the branch doesn't exist, and fails the job on any other error so a failed read can't be published over
 the data. Tests: `python3 pipeline/test_audit_fixes.py` (guard section).
+**Score ledger copies (Dec 24):** once a day `keep_runs.yml` copies the files on `obs` that can't be rebuilt to `obs/` on `runs-<season>`, whose commits are the dated copies, and
+the obs job won't publish a ledger that lost rows (it keeps the last good scores and ends red; the error says how to clear it when the change is meant). Which files, and both rules: `keep_scores.py`; tests `test_keep_scores.py`.
+To restore: `git log origin/runs-<season> -- obs/scores/<file>` finds the last good copy; with no obs run in progress, put `git show <commit>:obs/scores/<file>` back at `scores/<file>`
+(Aspen: `aspen/<file>`) in a checkout of `obs` and push it as an ordinary commit. The next obs run scores on from there.
 
 **Storm archive (Dec 14):** `archive_storms.py`, run at the end of the `plumes` workflow, copies the plumes and
 model run files for storms with a `live/` log to a `storms-<season>` branch that is never pruned (which runs,
