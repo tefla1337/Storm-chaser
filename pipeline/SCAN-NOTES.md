@@ -11,7 +11,7 @@ From the first update after PR 179's merge (planned: 5:15 pm, Wed Dec 23) to Sat
 1. Write `live/states.md` and `live/overview.md`, with every row logged.
 2. From the repo root, the same at every update: `sed -n '/^```python/,/^```$/p' pipeline/SCAN-NOTES.md | sed '1d;$d' > /tmp/brief.py && python3 /tmp/brief.py`
    At 10 am it writes `live/briefs/<today>.md` anew, at 5:15 pm its `## Afternoon update` (after a missed 10 am, both), with the picture. No row to draw: no picture, nothing to say. A row but no picture: Data gaps.
-3. Go on with `SCAN.md` Write step 7, from its check. A MISS is fixed in the two files or the rows, then step 2 again. "Its Days line names no day … (days 4-7)" needs no fix: Days is a sentence or two now.
+3. Go on with `SCAN.md` Write step 7, from its check. A MISS is fixed in the two files or the rows, then step 2 again.
 4. Commit the brief and its `.svg` files (if any) with the update.
 
 ```python
@@ -219,7 +219,7 @@ Decided Dec 21 and Dec 22 (PRs 102 and 130; `DECISIONS.md`).
 The page text is ~2,500 characters. One line per morning puts the storm total on file by verification day.
 
 ### At WATCH or higher
-- **Road pages:** the ones the web app links (`pipeline/app_days.py`). COtrip could not be read from the cloud run on Dec 21; its travel alerts were on Dec 22.
+- **Road pages:** the ones the web app links (`pipeline/app_days.py`). COtrip can't be read from a cloud run by itself, but can in the browser on his PC (Dec 24; `road_now.py` header).
 - **Avalanche line:** `avalanche.py` prints the danger with its valid period, tomorrow's danger and the top problem when the center's feed gives them (UAC's doesn't).
 - **Roads** (Aybars: road status once a chase is confirmed; audit F-18, Dec 13 2026). Read only for a live trip or a Tier 3 GO: usage.
 
@@ -422,7 +422,7 @@ The GitHub link: Aybars, Dec 14.
   - RRFS: its 06z run posts about 4 am, so the newest is the evening's.
   - Avalanche: Colorado's forecast (4:30 pm) covers the morning; Utah's and Bridger-Teton's are the day before's until about 7.
   - NWS: grids and discussions of about 11:30 pm to 3 am; alerts live, with road words for the I-70 mountains and Berthoud Pass.
-- **Roads:** COtrip's page builds itself on screen and its data service answers "Not Authorized" without a key (Dec 23). A free key would add road conditions, closures and incidents by highway, so the message could say "I-70 open at 3:45"; until then he opens the page. Wyoming's and the Cottonwoods' pages can be read as text.
+- **Roads:** COtrip's page builds itself on screen and its data service answers "Not Authorized" without a key (Dec 23). A free key would add road conditions, closures and incidents by highway, so the message could say "I-70 open at 3:45"; until then the check opens the page itself, in the browser on his PC, as he would (Aybars, Dec 24, `DECISIONS.md`: "check it yourself" defeats the section). On Dec 22 he drove a variable to snow-covered road from downtown Denver on, and our first version had Denver dry (`app_drive.py` header), hence the cameras. Tried once, Dec 24 at noon, about a minute: not yet in the dark, in a storm or against the 3:55 clock; the caps in step 4 are our choice. `road-now.json` goes to `main` because the app is built from there. Wyoming's and the Cottonwoods' pages can be read as text.
 - **Rows cover one day:** the app and `brief_check.py` take the newest row (by `issued` and `time`) that covers a day, so a longer one would stand for the days after.
 - **Three I-70 resorts:** the Dec 21 GO named Winter Park and Snowmass, and the switch went to Copper, which a check of only the named resorts would never have read.
 - **Late start:** past 5:30 he has left. The hour is our choice. A leave time under 10 minutes off is printed as `now`.
@@ -430,16 +430,24 @@ The GitHub link: Aybars, Dec 14.
 - **"Just as good" (our choice, Dec 23, not tested):** 1" because a gauge's depth is read to the inch and jitters; to noon because he often leaves then on a weekday. It never moves the pick, only names the report to look at.
 - **Alerts on the Aspen drive:** Glenwood Canyon and CO-82 at Basalt are asked in `early_check.py`, not in the app's list (`app_days.py` `ROUTES`), which would change the app's page. With Vail Pass and Snowmass they reach each NWS forecast zone past Vail; a small warning drawn between the points (a snow squall) can still be missed.
 - **Stake cams (Aybars, Dec 23):** the test on Aspen's two cams is `research/stake_test.py`: Snowmass 6 of 6, all dry mornings, so too thin to call; Highlands failed on its one snowy morning, when the report, taken in the Bowl, had 3" and the board at Cloud Nine none. After it, their player's robots.txt was found to turn Claude away by name, so no run fetches them. Copper, Snowbird and Jackson have never been set beside a report, hence "experimental" and the log. Who may be fetched and why: the header of `stake_cams.py`. The 2" and the time caps are our choice.
+- **One page for every stake (Aybars, Dec 23, `DECISIONS.md`):** his OpenSnow favorite cams, tried that evening about 9:50 pm: 40 seconds, legible in two columns at 780 x 800; pictures load only once scrolled to; a click on a cam opens a video player. On it: Snowbird, Jackson Hole, Alta (no label), Aspen Highlands and Steamboat Summit (cleared 4 pm), Copper (4 am), A-Basin (5 am; marks too small and dim), Winter Park (12 pm; `obs.json` has 4 pm). Read at 3:27 am on Dec 24, all eight stakes. A-Basin alone at about 500 wide (one column) is untried. The 5:15 pm update reads the same page before a GO, so the morning's stake can be taken against the same stake the evening before: the only way to the same hours when each is cleared at its own time. It replaces the picture tool of the same evening.
 - **A silent day and a failed run look the same.** The evening's plan is written to stand alone for that reason.
 
-**The scheduled run.** In this project, a fresh cloud session each time, daily at `CRON_TZ=America/Denver 40 3 * * *` (Mountain time, so nothing to change in March), phone notification on. Nothing in the repo has to change when it is switched on or off. Its prompt:
+**The scheduled run.** A scheduled message into one standing thread of this project, "Check GO days at 4 am" (since Dec 24; a fresh session each time before that), daily at `CRON_TZ=America/Denver 40 3 * * *` (Mountain time, so nothing to change in March), phone notification on. Nothing in the repo has to change when it is switched on or off. Its prompt is below.
+- **Why one thread:** the cams page needs a thread connected to his PC. He allowed that once, in this one, on Dec 24.
+- **Never mark it resolved:** that probably drops the connection. On Dec 24 a thread resolved the evening before had lost its browser tools at 3:25 am, while one left open read all eight stakes at 3:27. The cause is not proven.
+- **His PC must be on with the Claude app open.** Otherwise the check falls back to `stake_cams.py`.
+- **Next test:** a silent stakes reading in that thread, once, Dec 25 at 3:28 am. If it fails: a scheduled task tied to his PC instead.
 
-> This is the Storm Chaser early check. It must be quiet on most days.
-> 1. Attach the GitHub repository tefla1337/Storm-chaser with push access and clone its main branch. If it can't be attached, try once more, then clone the public repository and go on without pushing.
-> 2. From the clone's root, run `python3 pipeline/early_check.py` before reading anything else. If its first line starts with CHECK or with "STOP: no GO covers today", open the project memory if you can and look for a `Decision log row:` line whose days include today; if it is stamped later than that region's latest row for today in `live/decisions.csv` (latest by `issued` and `time`, not the lowest line), append it there as `pipeline/SCAN.md` Write step 3 says (it trims anything personal from the note), run the command again and use its new first line. If the line is then a STOP, end now: post no message, commit and push nothing, and mark this thread resolved. If the command fails, or its first line is neither STOP nor CHECK, that is not a STOP: go to step 3 and use that file's "If something is missing".
+The prompt (this is the copy; the live scheduled message is updated to match it after the merge, not before):
+
+> This is the Storm Chaser early check for today (America/Denver). It must be quiet on most days. Work from the files, not from what earlier mornings in this thread said.
+> 1. Attach the GitHub repository tefla1337/Storm-chaser with push access if it isn't attached, and get a fresh copy of its main branch (pull, or clone again if the folder is gone). If it can't be attached, try once more, then clone the public repository and go on without pushing.
+> 2. From the clone's root, run `python3 pipeline/early_check.py` before reading anything else. If its first line starts with CHECK or with "STOP: no GO covers today", open the project memory if you can and look for a `Decision log row:` line whose days include today; if it is stamped later than that region's latest row for today in `live/decisions.csv` (latest by `issued` and `time`, not the lowest line), append it there as `pipeline/SCAN.md` Write step 3 says (it trims anything personal from the note), run the command again and use its new first line. If the line is then a STOP, end now: post no message, commit and push nothing, and end the turn silently. If the command fails, or its first line is neither STOP nor CHECK, that is not a STOP: go to step 3 and use that file's "If something is missing".
 > 3. On CHECK, read `pipeline/SCAN-EARLY.md` and follow it exactly. He reads your message in bed at about 3:55 am and may drive on it: post it in this thread by then, as one short message in that file's shape, before you log anything or write the app's words.
-> 4. Then log, save, check and push to main as the file says. Post nothing more unless the push failed. Leave the thread open.
-> Work alone: no browser, no questions to him, no other workflow than the one the file names, no pull request.
+> 4. Then log, save, check and push to main as the file says. Post nothing more unless the push failed.
+> Never mark this thread resolved, on a STOP day either: it holds the connection to his PC. Never post a connect card at this hour.
+> Work alone: no browser but the pages `SCAN-EARLY.md` names (if it names none, no browser), no questions to him, no other workflow than the one the file names, no pull request.
 
 ## Expert log
 - So experts can be scored (Aybars, Dec 17 2026).

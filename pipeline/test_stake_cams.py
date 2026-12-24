@@ -69,25 +69,30 @@ def test_the_script_name_is_plain():
     assert len(sent) == 1 and sent[0].header_items() == [("User-agent", "stake-cam-script/1.0")], sent
 
 
-def test_a_barred_resort_is_never_fetched_and_points_to_his_tool():
+def test_a_barred_resort_is_never_fetched():
     def never(url):
         raise AssertionError(url)
-    here = pathlib.Path(__file__).parent
-    for tool, there in ((here, True), (here / "no such folder", False)):
-        f = io.StringIO()
-        with contextlib.redirect_stdout(f), mock.patch.object(sc, "TOOL", tool):
-            assert sc.main([*sc.OTHERS, "XXX"], NOW, never) == 0
-        out = f.getvalue()
-        assert ("For the message: Winter Park, A-Basin" in out) == there and "XXX: no stake cam known" in out and "Winter Park: never fetched; wiped 4 pm" in out, out
-        assert "http" not in out and "rm -r" not in out, out
+    f = io.StringIO()
+    with contextlib.redirect_stdout(f):
+        assert sc.main([*sc.OTHERS, "XXX"], NOW, never) == 0
+    out = f.getvalue()
+    assert "XXX: no stake cam known" in out and "Winter Park: never fetched; wiped noon or 4 pm, not settled" in out, out
+    assert "http" not in out and "rm -r" not in out, out
     assert set(sc.CAMS) == {"CO070", "CLN", "JHRV"} and not set(sc.CAMS) & set(sc.OTHERS)
 
 
 def test_the_steps_keep_the_limits():
-    s = (pathlib.Path(sc.__file__).parent / "SCAN-EARLY.md").read_text(encoding="utf-8")
+    here = pathlib.Path(sc.__file__).parent
+    s = (here / "SCAN-EARLY.md").read_text(encoding="utf-8")
     for x in ("timeout 60 python3 pipeline/stake_cams.py", "eyeball estimate", "experimental", "never a report", "`live/stakes.csv`", "at least 2\"", "Not read by 3:50: leave it out",
-              "never fetch its cam", "never saved, committed or posted", "never moves the pick by itself"):
+              "never fetch its cam", "never saved, committed or posted", "never moves the pick by itself",
+              "never ask to connect", "One page load a run, no click on a cam, no picture saved", "over 30 minutes old", "Only the 24-hour side",
+              "since it was last cleared (noon or 4 pm)", "Never rank stakes cleared at different times on the number alone"):
         assert x in s, x
+    urls = [u for u in s.split("`") if "opensnow.com" in u]
+    assert urls == ["https://opensnow.com/user/favorites/cams"], urls
+    assert "no browser but the pages `SCAN-EARLY.md` names" in (here / "SCAN-NOTES.md").read_text(encoding="utf-8")
+    assert "stake-shots/" in (here.parent / ".gitignore").read_text(encoding="utf-8").splitlines()
 
 
 if __name__ == "__main__":

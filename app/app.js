@@ -602,7 +602,7 @@
       .join("")}</ul><p class="small">Alerts are the National Weather Service's, for ${Object.values(D.routes || {})
       .flatMap((v) => v.places)
       .filter((x) => x !== "the canyon")
-      .join(", ")}, Little Cottonwood and the resorts. This page can't see closures, so check the road link before you leave.</p>`;
+      .join(", ")}, Little Cottonwood and the resorts. This list is weather alerts only, not closures.</p>`;
   }
   /* Resorts across, days down on a phone; the other way round on a wide screen (.week). */
   function week(list) {

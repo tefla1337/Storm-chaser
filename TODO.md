@@ -5,10 +5,9 @@ proposals in `IMPROVE.md`, what's built in `pipeline/README.md`, history in the 
 item when it's done (CLAUDE.md, "One home per fact").
 
 ## Next working session (raise first)
-- [ ] **When the GO-day page is merged: `SCAN-EARLY.md` step 4 reads COtrip with `pipeline/road_now.py`** (steps in its header); without it no camera or state report reaches the drive section.
-      First snowy morning after that: could the cameras be read in the dark, and did Aybars's word on the drive agree? Real rows of COtrip's Closures list have not been seen yet for I-70.
-- [ ] **Before the first ski morning it is used: try `tools/stakes/Snow stakes.cmd` on Aybars's PC**, typing `copper`: the picture is the whole screen and sharp, the sheet opens,
-      Ctrl+V pastes it, no false warning about the browser. Then the usual three, for the pages never opened (list at the top of `stakes.ps1`).
+- [ ] **Right after PR 198 merges: update the live 4 am task's prompt** ("Check GO days at 4 am") to the copy in `pipeline/SCAN-NOTES.md`, "Early check". Until then its "the one page" would keep it off COtrip.
+- [ ] **First snowy morning with the early check's COtrip reading** (`SCAN-EARLY.md` step 4): could the cameras be read in the dark and in time, and did Aybars's word on the drive agree?
+      Real rows of COtrip's Closures list have not been seen yet for I-70.
 - [ ] **Apr 30 2027, or at 20 warned rows: score the Alta big day watch** (`bigday_flag.py score` on a `runs-2026-27` checkout).
 - [ ] **Correct the big-day under-call** (Aybars, Dec 21: a priority, "let's not bury that one too far"; placed first
       here by Claude on that basis; `IMPROVE.md`, "[accuracy] The three biggest days so far were all called at about half
@@ -110,7 +109,7 @@ item when it's done (CLAUDE.md, "One home per fact").
 - [ ] **After the next weekly `climo` build (on Dec 24 the branch ended at Dec 20):** fill in what fell at Collins for the Dec 22 and Dec 23 report mornings in `research/backtest.md`, "Four flow
       claims", "This season so far" (`climo` branch, rows dated Dec 21 and 22). An illustration: no result changes.
 - [ ] **First GO day the early check runs** (Claude; on since Dec 23 2026, 3:40 am MT daily): was the message there by 3:55, and did it say anything he used? Steps: `pipeline/SCAN-NOTES.md`, "Early check".
-- [ ] **When `live/stakes.csv` has 10 readable Copper mornings read at the check, at least 3 of them with 3"+ reported:** set `(low+high)/2` beside that morning's report in `live/reported.csv` (same marks as `research/stake_test.py`: 80% within 1", or 20% from 5" up, on all and on the snowy ones, 3"+ reported). Passes: drop "experimental" for Copper only. Fails: take Copper's reading out. Snowbird and Jackson stay experimental either way.
+- [ ] **When a stake has 10 readable mornings in `live/stakes.csv` read at the check (`writer` ending `/5am`), at least 3 of them with 3"+ reported (each stake on its own):** set `(low+high)/2` beside that morning's report in `live/reported.csv` (same marks as `research/stake_test.py`: 80% within 1", or 20% from 5" up, on all and on the snowy ones, 3"+ reported). Passes: drop "experimental" for that stake only. Fails: take its reading out.
 - [ ] **Mon Dec 28:** verify `live/jackson-2026-12-25` (Fri–Sun mornings; fallback Tue Dec 29).
 - [ ] **First monthly review (~the 10th) with 20 storms that have a winner on the scorecard's "three-model average against NBM alone", or Fri Apr 30 2027 if that comes first:** read it once (bar fixed Dec 24 2026, `pipeline/score_forecasts.py` header, "Three-model start"). The average closer in more storms than NBM: it stays the start.
       Otherwise, a tie included: back to NBM, the card and `SCAN.md`'s step come out, and the method version is bumped. Before then nobody acts on the tally. If `research/PLAN.md` §11 gives its own outcome first, that proposal goes to Aybars beside it.
