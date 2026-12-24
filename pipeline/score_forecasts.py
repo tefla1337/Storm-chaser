@@ -177,8 +177,9 @@ revised after review, all before any real row was scored under it. It replaces t
     of the same issue day, site and mornings; their tables are split at the start too. The same-day pairing (RRFS, HRRR, Blend, ours) counts our
     rows from the start on only.
   Decision log: not changed by this. The graded call is the last one before the region's cutoff (5:00 am in Colorado), whoever made it. A /5am row is
-    never graded, whatever its clock says; the call's line shows what that check did (kept, switched, cancelled, or a changed word) to the call that stood
-    when it ran ("Early check, before this call" where the graded one came after it), so it logs a `call` row every time it runs.
+    never graded, whatever its clock says; the call's line shows that check (kept, switched, cancelled, or a changed word) against the graded call, even
+    if a chat's ungraded row came between them. Only where the graded call came after the check is it against the call that stood
+    when it ran ("Early check, before this call"). So it logs a `call` row every time it runs.
     Whether that cutoff should be 7:00 pm too is open for Aybars.
   Missed update: check_freshness.py and the page's note read the date in live/overview.md's "## Overall" heading. The 10 am one is due by 1 pm MT, the
     5:15 pm one ("(date, afternoon)") by 8 pm. The scorecard lists each one missed, or later than 11:30 am or 7:00 pm.
@@ -893,8 +894,9 @@ more snow than the pick that stood overnight? Its own table under the decision l
   Beside it, never in the difference: snow since the lifts closed (the resort's own number in live/reported.csv; else to_report, 4 pm
     to 5 am, of the newest live/timing.csv row from before that day, marked "our forecast"; else "not given"), and his answer row.
   Minimum: SLICE_THIN (20) compared switches, ROADMAP §3's thin line; until then counts only, no share. One winter may not get there.
-    From 20 a description still, at any count: he switches only on mornings that look worth it, the reports were partly out when he
-    chose (so more snow at the new pick is expected, and says little about forecasting), and days of one storm are not independent.
+    From 20 a description still, at any count: he switches only on mornings that look worth it, and days of one storm are not independent.
+    The totals pool two kinds of switch: the early check's, made about 4 am before most resorts report, and a later chat's, made with the reports
+    partly out (so more snow at the new pick is expected, and says little about forecasting).
 """
 import csv
 import datetime as dt
@@ -4439,7 +4441,7 @@ def score_decisions(main_dir, now):
         a = said.get((region, day))
         five = [x for x in calls if run_of(x) == FIVE_RUN and x["region"] == region and x["issued"] == day and x["from"] <= day <= x["to"]]
         x = {"key": (region, day), "c": c, "answer": a, "grades": [], "five": five[-1] if five else None}   # grades: (site or None, primary, in-day)
-        x["stood"] = overnight(calls, region, day, five[-1]["at"]) if five and c["at"] > five[-1]["at"] else c   # the call the check was made on
+        x["stood"] = overnight(calls, region, day, five[-1]["at"]) if five and c["at"] > five[-1]["at"] else c   # what the check is shown against: dlog_five
         if c["call"] != "GO" or day == c["best"]:
             x["grades"] = [(s, *both(dlog_state, s, day)) for s in c["sites"]] or \
                           [(None, *both(dlog_region_state, region, day))]
@@ -4573,7 +4575,8 @@ def dlog_since(since, site, day):
 
 
 def dlog_five(x):
-    """What the early check did to the call that stood when it ran: beside the graded call, never graded (header, "Standing forecast")."""
+    """The early check against the graded call, or against the call that stood when it ran where the graded one came after it; never graded
+    itself (header, "Standing forecast")."""
     c, five, stood = x["c"], x["five"], x["stood"]
     if not five:
         due = STANDING_START is not None and x["key"][1] > STANDING_START and c["call"] != "SKIP"
