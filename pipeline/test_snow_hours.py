@@ -43,8 +43,9 @@ check(sh.ski_days(T("2026-12-22T22:59Z"))[0] == D(2026, 12, 22), "3:59 pm MST is
 check(sh.ski_days(T("2026-12-22T23Z")) == [D(2026, 12, 23), D(2026, 12, 24)], "from 4 pm MST the current ski day is tomorrow")
 check(sh.ski_days(T("2027-04-06T22Z"))[0] == D(2027, 4, 7), "in daylight time that is 22Z")
 check(sh.ski_days(T("2026-12-22T03Z"))[0] == D(2026, 12, 22), "8 pm the evening before, already the next UTC day, is the morning's ski day")
-check(set(r.hour for r in sh.candidates("hrrr", T("2026-12-22T12:30Z"))) == {0, 6, 12, 18, 10, 11}, "HRRR's extra runs start at 3 and 4 am MST")
-check({9, 10} <= set(r.hour for r in sh.candidates("hrrr", T("2027-04-06T12Z"))), "and at 3 and 4 am MDT")
+check(set(r.hour for r in sh.candidates("hrrr", T("2026-12-22T12:30Z"))) == {0, 6, 12, 18, 9, 10, 11}, "HRRR's extra runs start at 2, 3 and 4 am MST")
+check(set(r.hour for r in sh.candidates("nbm", T("2026-12-22T12:30Z"))) == {0, 6, 12, 18, 9, 11}, "NBM's at 2 and 4 am")
+check({8, 9, 10} <= set(r.hour for r in sh.candidates("hrrr", T("2027-04-06T12Z"))), "and an hour earlier in UTC in daylight time")
 
 # ------------------------------------------------------------------ hours, missing hours, straddling hours
 R, a, b = T("2026-12-22T11Z"), T("2026-12-22T11Z"), T("2026-12-22T23Z")
@@ -184,9 +185,11 @@ with tempfile.TemporaryDirectory() as tmp:
 with tempfile.TemporaryDirectory() as tmp:
     text = build(pathlib.Path(tmp), "2026-12-22T12:17Z", NOAA())[1].split("## Next")
     check("HRRR: 10z run" in text[0] and "Newer run (11z) due up by Tue 12/22 5:28 am." in text[0], "5:17 am: the 3 am HRRR, and the 4 am one due up by 5:28")
+    early = build(pathlib.Path(tmp) / "early", "2026-12-22T10:40Z", NOAA())[1].split("## Next")[0]
+    check("HRRR: 09z run" in early and "NBM: 09z run" in early, "3:40 am, the early check: both 2 am runs")
     check("HRRR: 06z run" in text[1] and "Newer run (12z) due up by Tue 12/22 6:56 am." in text[1], "tomorrow's needs a run that reaches it: the 5 am one, through more hours")
 check(sh.next_run("hrrr", T("2026-12-22T11Z"), T("2026-12-22T23Z"), 0)[0] == T("2026-12-22T12Z")
-      and sh.next_run("hrrr", T("2027-04-06T06Z"), T("2027-04-06T22Z"), 0)[0] == T("2027-04-06T09Z"), "the next run in standard and in daylight time")
+      and sh.next_run("hrrr", T("2027-04-06T06Z"), T("2027-04-06T22Z"), 0)[0] == T("2027-04-06T08Z"), "the next run in standard and in daylight time")
 with tempfile.TemporaryDirectory() as tmp:
     root = pathlib.Path(tmp)
     fine = build(root, "2026-12-22T12:30Z", NOAA())[1]
@@ -202,7 +205,7 @@ with tempfile.TemporaryDirectory() as tmp:
             if m == "nbm":
                 raise RuntimeError("cut off")
             return super().read(m, run, todo, cells)
-    check("from NOAA: NBM 18z, 00z, 06z, 11z. What" in build(pathlib.Path(tmp), "2026-12-22T12:30Z", Broken())[1], "and one whose download fails")
+    check("from NOAA: NBM 18z, 00z, 06z, 09z, 11z. What" in build(pathlib.Path(tmp), "2026-12-22T12:30Z", Broken())[1], "and one whose download fails")
 
 with tempfile.TemporaryDirectory() as tmp:
     root = pathlib.Path(tmp)

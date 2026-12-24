@@ -6,7 +6,7 @@ Run last before the commit by every run that writes words, snow numbers or calls
 Writes live/updates/<YYYY-MM-DD>-<HHMM>.json (Mountain time) and prints its name; commit it with the rest. Everything in it comes from the files
 that run just wrote and from the live page; nothing is typed:
   at         when it was saved (UTC)
-  written    the day of the words (a 5 am check is a new update with the evening's words)
+  written    the day of the words (an early check is a new update with the evening's words)
   overview   the sections of live/overview.md the app shows today
   states     the sections of live/states.md, by state
   brief      its day, link, opening and "On the radar" rows (not the long text, which stays in live/briefs/)
