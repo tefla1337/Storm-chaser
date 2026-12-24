@@ -229,7 +229,7 @@ def overview(main, today, day):
     p = main / "live" / "overview.md"
     out = {"overall": None, "ai": None}
     for h, text in sections(p.read_text(encoding="utf-8")).items() if p.exists() else ():
-        m = re.fullmatch(rf"({'|'.join(WORDS)}) \((\d{{4}}-\d\d-\d\d)(?:, run (\S+)|(, afternoon|, evening))?\)", h)
+        m = re.fullmatch(rf"({'|'.join(WORDS)}) \((\d{{4}}-\d\d-\d\d)(, afternoon|, evening)?(?:, run (\S+))?\)", h)
         try:
             on = m and dt.date.fromisoformat(m[2])
         except ValueError:          # Feb 30
@@ -238,9 +238,9 @@ def overview(main, today, day):
             out.setdefault("odd", []).append(h)
         elif m and m[1] == "AI and regular European":
             if 0 <= (today - on).days <= 2:
-                out |= {"ai": text, "aiDay": m[2], "aiRun": m[3]}
+                out |= {"ai": text, "aiDay": m[2], "aiRun": m[4]}
         elif m and m[2] == day and text.strip():
-            out |= {WORDS[m[1]]: text} | ({"pm": bool(m[4])} if m[1] == "Overall" else {})
+            out |= {WORDS[m[1]]: text} | ({"pm": bool(m[3])} if m[1] == "Overall" else {})
     return out
 
 
@@ -261,6 +261,7 @@ def radar(text):
             out.append({"plain": b})
             continue
         where, _, status = m[2].partition(":")
+        where = where.rstrip(" .")
         t = re.fullmatch(r"(.+?)(?:, (Tier \d.*)| \((Tier \d[^)]*)\))", where)
         call = re.match(r"(?:still )?(GO|WATCH|SKIP)\b[ ,.]*(.*)", status.strip())
         rest, _, ask = re.sub(r"\*\*((?:Question|Still open)[^*]*?):?\*\*:?", "\0", m[3], count=1).partition("\0")
