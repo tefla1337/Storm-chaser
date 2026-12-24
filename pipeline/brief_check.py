@@ -11,8 +11,8 @@ clearly our call for a named resort); each amount's band and odds as
 band_score.py makes them ("report alone" beside a single morning's), and no ranged amount without a row; the current method label; a decisions.csv
 call behind each GO, WATCH or SKIP in "On the radar"; no decisions.csv row of today timed later than now (MT); a system-day row where Write step 4 asks for one,
 and inside 60 h a line naming the resort with "after the lifts close" (that it is there, not its number); no refused live/timing.csv row; `nws` rows;
-a number of ours for every resort live/owed.json says is owed one (owed.py; both updates); a window that dropped a morning still ahead; TODO's verify line and a live/ file for open calls; the radar.md
-line; inputs.json; at a GO, an avalanche and a road line (--afternoon: only for a GO with a day after today); an avalanche line for a Tier 1-2 WATCH 0 to 3 days out; a Colorado line per resort on a day its pages showed snow;
+a number of ours for every resort live/owed.json says is owed one (owed.py; both updates); the line three_way.py leaves in live/forecasts.csv (both); a window that dropped a morning still ahead; TODO's verify line and a live/ file for open calls; the radar.md
+line; inputs.json; at a GO, an avalanche and a road line for each region (--afternoon: only for a GO with a day after today); an avalanche line for a Tier 1-2 WATCH 0 to 3 days out; a Colorado line per resort on a day its pages showed snow;
 "Blend" where NBM is meant; yesterday's afternoon update (daily through PRACTICE_END). --afternoon checks the update.
 """
 import argparse
@@ -28,9 +28,11 @@ sys.path.insert(0, str(HERE))
 import band_score as bs  # noqa: E402
 import owed as ow  # noqa: E402
 import score_forecasts as sf  # noqa: E402
+import three_way as tw  # noqa: E402
 from brief_visual import NAMES, days, is_pm, read_timing  # noqa: E402
 
 OWED_FROM = "2026-12-24"        # the day of the decision (owed.py); older updates had no such step
+THREE_FROM = "2026-12-25"       # the first day after three_way.py began to leave its line (three_way.py, "THE LINE")
 PRACTICE_END = dt.date(2027, 1, 3)
 SECTIONS = ("The big picture", "What fell", "Colorado", "Utah", "Jackson", "On the radar")
 REGIONS = ("Colorado", "Utah", "Jackson")
@@ -61,6 +63,11 @@ PLAIN = re.compile(r"(?:Mon|Tues?|Wed(?:nes)?|Thu(?:rs)?|Fri|Sat(?:ur)?|Sun)(?:d
                    r"The|It|About|Most|MT|Hole|Springs")
 CENTER = {"Colorado": "CAIC|Colorado Avalanche", "Utah": "UAC|Utah Avalanche", "Jackson": "Bridger-Teton|BTAC"}
 CENTERS = re.compile("|".join(CENTER.values()))
+# The road-line check: what makes a line one, and whose roads it names (I-80 is Utah's and Wyoming's, so nobody's). A place alone never makes a road line:
+# forecasts name Berthoud and Vail Pass, and lifts are open or closed too
+ROAD = re.compile(r"\broad (?:check|status)|\broute status|\broads?\b[^:.\n]{0,40}:|CDOT|COtrip|UDOT|WYDOT|wyoroad", re.I)
+ROUTES = {"Colorado": r"CDOT|COtrip|\b(?:I[- ]?70|US[- ]?(?:40|6|285)|CO[- ]?9|Berthoud|Loveland Pass|Vail Pass|Rabbit Ears|Glenwood Canyon|Eisenhower)\b",
+          "Utah": r"UDOT|\bSR[- ]?210\b|Cottonwood(?! Pass)|Parleys", "Jackson": r"WYDOT|wyoroad|\bTeton Pass\b|\bWY[- ]?22\b|Hoback|Togwotee"}
 # The Colorado lines check: a date in front of the resort; words and places that make a clause one about snow already on the ground
 LEAD_DATE = re.compile(r"^(?:(?:(?:Mon|Tues?|Wed(?:nes)?|Thu(?:rs)?|Fri|Sat(?:ur)?|Sun)(?:day)?\b|\d+/\d+\b|(?:" + "|".join(MONTHS) + r")[a-z]*\.? \d+\b)[\s,:+–—()|-]*)+")
 FELL = re.compile(r"\b(?:reported|fell|fallen|got|picked up|measured|came in|since (?:the )?(?:lifts )?clos)|\"\s+(?:this morning|so far|already)\b", re.I)
@@ -403,18 +410,35 @@ class Check:
             say = self.hand if re.search(r"\bnws\b", self.gaps, re.I) and (site in self.gaps or NAMES[site] in self.gaps) else self.miss
             say(f'{NAMES[site]} {a}..{b}: no grid `nws` row, and Data gaps has no "no nws row, {site} {a}..{b}: reason"')
 
+    def this_update(self, made):
+        """Was a file or line a script leaves, made at `made` (MT) or None, left by this update? None: nothing to ask of it."""
+        of_pm = made is not None and made.date() == self.issued and made.hour >= 16     # 10 am starts by 3 pm, the other at 5:15
+        if of_pm and not self.pm and self.update:
+            return None                                                                 # the evening's took the morning's place; no update yet: a late 10 am one
+        if made is None or made.date() != self.issued or self.pm and not of_pm:
+            return None if self.pm and self.now.date() == self.issued and self.now.hour >= 21 else False     # started too late: it writes no rows
+        return True
+
+    def three_way(self):
+        """Both updates run three_way.py --write every day (SCAN.md, "Tomorrow morning's start"); its line is there on a quiet day too."""
+        if self.day < THREE_FROM:
+            return
+        made, did = tw.last_ran(self.main / "live" / "forecasts.csv")
+        ours = self.this_update(made)
+        if ours and did.startswith(tw.NO_DATA):     # by hand, not a MISS: the step was run, and a rerun can't mend an archive that is down
+            self.hand(f"three_way.py ran, but {did.rstrip('.')}: run it again; if it still reads none, start from NBM and name it in Data gaps")
+        if ours is False:
+            self.miss("live/forecasts.csv has no line from three_way.py for this update: run python3 pipeline/three_way.py --write, and start tomorrow's number from its page")
+
     def owed(self):
         """Every resort owed a number has one (owed.py's header). The rows are read now: the file was made before they were written."""
         if self.day < OWED_FROM:
             return
         path = self.main / "live" / "owed.json"
         found = ow.load(path) if path.exists() else None
-        made = found and found["made"].astimezone(sf.MT)
-        of_pm = bool(found) and made.date() == self.issued and made.hour >= 16      # 10 am starts by 3 pm, the other at 5:15
-        if of_pm and not self.pm and self.update:
-            return                                                                  # the evening's file took the morning's place; no update yet: a late 10 am one
-        if not found or made.date() != self.issued or self.pm and not of_pm:
-            if not (self.pm and self.now.date() == self.issued and self.now.hour >= 21):     # started too late: it writes no rows
+        ours = self.this_update(found["made"].astimezone(sf.MT) if found else None)
+        if not ours:
+            if ours is False:
                 self.miss("live/owed.json is not from this update: run python3 pipeline/owed.py and log a row for each resort it names")
             return
         due, _, unknown = ow.owed(found, [r for r in bs.read_forecasts(self.main) if self.pm or r["issued"].strip() != self.day or not is_pm(r)])
@@ -490,9 +514,49 @@ class Check:
                 self.miss(f"{what}: no avalanche line (danger and top problem, {center})")
             if region not in gos:
                 continue
-            here = self.update if self.pm else text
-            if not re.search(r"\broad (?:check|status)|\broute status|\broads?\b[^:.\n]{0,40}:|CDOT|COtrip|UDOT|WYDOT", here, re.I):
-                (self.hand if re.search(r"\broads?\b", here, re.I) else self.miss)(f"{what}: no road line")
+            sure, maybe = self.road_lines(self.update if self.pm else text, len(gos) == 1)
+            if region not in sure:
+                (self.hand if region in maybe else self.miss)(f"{what}: no road line" + (" that is clearly its own" if region in maybe else ""))
+
+    def road_lines(self, text, alone):
+        """(regions with a road line of their own, regions that may have one). A line's home is the state section it sits in, else the region its top
+        bullet opens with. It is for its home and for the roads and agencies it names; with no one home, for the places its sentence names too. Only
+        maybe: its home when it names just another region's roads, a place named later in it, and any region when it names nobody (alone: there is one
+        GO, so it is that one's). The word "road" in passing is maybe too; a line with neither that nor an agency is no road line."""
+        named = lambda x: set(regions_in(x)) | ({"Jackson"} if re.search(r"\bWyoming\b", x) else set())  # noqa: E731
+        bullet, road = re.compile(r"\s*[-*+] "), re.compile(r"\broads?\b", re.I)
+        lines, home, sure, maybe = text.split("\n") + [""], set(), set(), set()
+        in_state, before = False, ""
+        for n, x in enumerate(lines):
+            last, before = before, x
+            if x.startswith("## "):
+                home = {r for r in REGIONS if x[3:].startswith(r)}
+                in_state = bool(home)
+            if not x.strip() or x.startswith("#") or re.fullmatch(r"\W*avalanche and roads\W*", x, re.I):     # the assembled brief's heading is no line
+                continue
+            deep = len(x) - len(x.lstrip())
+            if not deep and not in_state:
+                home = named((re.match(r"\s*[-*+] \*\*.+?\*\*", x) or [x])[0]) if bullet.match(x) else set()
+            if last.strip() and not last.startswith("#") and not bullet.match(x) and not road.search(x):
+                continue                                                                 # a wrapped line: read with the one it belongs to
+            own, whole = [x], [x]                                                        # with its wrapped lines; and with the bullets under it
+            for y in lines[n + 1:]:
+                under = len(y) - len(y.lstrip()) > deep or not bullet.match(x) and x.rstrip("* ").endswith(":")
+                if not y.strip() or y.startswith("#") or bullet.match(y) and not under:
+                    break
+                own += [y] if len(own) == len(whole) and not bullet.match(y) else []
+                whole.append(y)
+            hit = any(map(ROAD.search, own))                                             # line by line: joined, a later colon would make "roads" one
+            own, whole = " ".join(own), " ".join(whole)
+            if not (hit or road.search(own)):
+                continue
+            routes = {r for r in REGIONS if re.search(ROUTES[r], whole, re.I)}
+            sentence = next((y for y in re.split(r"(?<=[.!?])\s+", own) if ROAD.search(y)), "")
+            mine = routes | (set(regions_in(sentence)) if len(home) != 1 else home if not routes else set())
+            might = mine | home | named(whole) or set(REGIONS)
+            maybe |= might
+            sure |= (mine or (might if alone else set())) if hit else set()
+        return sure, maybe
 
     def avalanche_lines(self, text):
         """[(whose, words)] of the avalanche lines. whose: the region whose center the line names (a line naming two is cut at each name), or,
@@ -567,7 +631,7 @@ class Check:
             self.miss(f"yesterday's brief ({y}) has no afternoon update")
 
     def run(self):
-        for f in (self.layout, self.opening, self.method, self.amounts, self.decisions, self.times, self.single_morning, self.timing, self.nws, self.owed, self.windows, self.open_calls, self.go_lines, self.colorado_lines,
+        for f in (self.layout, self.opening, self.method, self.amounts, self.decisions, self.times, self.single_morning, self.timing, self.nws, self.three_way, self.owed, self.windows, self.open_calls, self.go_lines, self.colorado_lines,
                   self.files):
             try:
                 f()

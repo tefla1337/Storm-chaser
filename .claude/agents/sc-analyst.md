@@ -1,7 +1,7 @@
 ---
 name: sc-analyst
-description: Reads backtest or scorecard output under the reading rules already fixed in research/PLAN.md and writes the findings section, with proposals. Use for interpretation and write-ups, not code.
-model: fable
+description: Reads backtest or scorecard output under the reading rules already fixed in research/PLAN.md and writes the findings section, with proposals. Use for interpretation and write-ups, not code. On Opus until Fable is back (Aybars, Dec 22 2026).
+model: opus
 isolation: worktree
 disallowedTools: Agent
 ---
