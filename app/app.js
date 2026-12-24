@@ -1011,6 +1011,50 @@
   /* A round top for a group's scale, so its biggest range nearly fills the line. */
   const topOf = (x) => [4, 6, 8, 10, 12, 16, 20, 24, 30, 36, 48, 60, 80].find((v) => v >= x) || Math.ceil(x / 20) * 20,
     stepOf = (m) => (m <= 6 ? 1 : m <= 12 ? 2 : m <= 24 ? 4 : m <= 36 ? 6 : 12);
+  /* What the models give for the same mornings as our call: [{k, name, v, about, by}]. by: the short-range run ends before the last report, so its
+     snow up to then, which gets no mark on the scale. Not for a storm already under way, whose first mornings the models no longer cover. */
+  function beside(s, k) {
+    if (OLD || k.first <= asOf()) return [];
+    const whole = (id) => sumOf(s, id, k.first, k.last),
+      out = [];
+    const short = whole("rrfs"),
+      part = s.part?.d >= k.first && s.part.d <= k.last ? s.part : null,
+      before = part && (part.d === k.first ? 0 : sumOf(s, "rrfs", k.first, plus(part.d, -1)));
+    if (short != null) out.push({ k: "rrfs", name: "Short range", v: short });
+    else if (before != null) out.push({ k: "rrfs", name: "Short range", v: before + part.in, by: part.to });
+    for (const [id, name] of [
+      ["ecmwf", "European"],
+      ["gefs", "American"],
+    ]) {
+      const x = famOf(s, id, k.first, k.last);
+      if (x) out.push({ k: id, name, v: x[0], about: x[1] });
+    }
+    const nbm = whole("nbm");
+    if (nbm != null) out.push({ k: "nbm", name: "NBM", v: nbm });
+    return out;
+  }
+  /* Their marks under our bar, on its scale; marks that would touch step down a line. */
+  function besideRow(list, p) {
+    const at = list.filter((x) => !x.by).sort((x, y) => x.v - y.v),
+      rows = [];
+    for (const x of at) {
+      let i = rows.findIndex((last) => p(x.v) - last >= 6);
+      if (i < 0) i = rows.push(0) - 1;
+      rows[i] = p(x.v);
+      x.row = i;
+    }
+    const icon = (x, more = "") => `<svg viewBox="0 0 14 14" aria-hidden="true"${more}>${mark(x.k, 7, 7)}</svg>`;
+    return `<div class="beside">${at.length ? `<div class="lane" style="height:${rows.length * 14}px" aria-hidden="true">${at.map((x) => icon(x, ` style="left:${p(x.v)}%;top:${x.row * 14}px"`)).join("")}</div>` : ""}<p>${list.map((x) => `<span>${icon(x)}${x.name} <b>${x.about ? "≈" : ""}${amount(x.v)}</b>${x.by ? ` by ${mt(x.by)}` : ""}</span>`).join("")}</p></div>`;
+  }
+  function besideNote(cards) {
+    const seen = cards.flatMap(([x, k]) => beside(D.sites[x], k).map((m) => [m.k, x])),
+      at = (k) => seen.find((q) => q[0] === k)?.[1],
+      run = (n, t) => `${n}, ${mt(t)} run`,
+      R = D.runs,
+      fam = at("ecmwf") || at("gefs");
+    if (!seen.length) return "";
+    return ` The small marks are what the models give for the same mornings, not our forecast: ${[at("rrfs") && run("short range (the average of the RRFS ensemble, with no mark while it ends before the last report)", R.rrfs[at("rrfs")]), fam && run("European and American (member averages on the Utah Snow Ensemble)", R.utah[fam]), at("nbm") && run("NBM", R.nbm.run)].filter(Boolean).join("; ")}. ≈ is good to about an inch.`;
+  }
   /* One resort's line in a storm group. max: the group's shared scale. */
   function row(c, k, max) {
     const s = D.sites[c],
@@ -1018,11 +1062,15 @@
       n = (day(k.last) - day(k.first)) / 864e5 + 1,
       span = n <= 3 ? 3 : n <= 5 ? 5 : 7,
       mark = s.rarity[`${span}-day`],
+      models = beside(s, k),
       got = s.fell.days.filter((x) => x.in != null && x.d >= k.first && x.d <= k.last),
       sum = got.reduce((t, x) => t + x.in, 0),
       ticks = Array.from({ length: Math.floor(max / stepOf(max)) + 1 }, (_, i) => i * stepOf(max)),
       notes = [];
-    for (const x of k.added || []) notes.push(`${x.first === x.last ? md(x.first) : `${md(x.first)}–${num(x.last)}`}, the added part: most likely ${g(x.ml)}", ${g(x.lo)}–${g(x.hi)}"`);
+    for (const x of k.added || [])
+      notes.push(
+        `${x.first === x.last ? md(x.first) : `${md(x.first)}–${num(x.last)}`}, the added part: most likely ${g(x.ml)}", ${g(x.lo)}–${g(x.hi)}"`,
+      );
     if (k.alone) notes.push(`${wd(k.alone.day)}'s report alone: most likely ${g(k.alone.ml)}", ${g(k.alone.lo)}–${g(k.alone.hi)}"`);
     if (s.fell.also) {
       const own = s.fell.also.days.filter((x) => x.in != null && x.d >= k.first && x.d <= k.last);
@@ -1031,6 +1079,7 @@
       );
     }
     if (mark && (k.band || [0, k.hi])[1] >= mark.notable) notes.push(`${g(mark.notable)}" or more would be a notable ${span}-day storm here`);
+    if (s.proxy && models.some((x) => x.k !== "nbm")) notes.push(`Short range, European and American are read at ${s.proxy}, a few miles away`);
     const falls = D.timing
       .filter((t) => t.site === c && t.day >= k.first && t.day <= k.last)
       .map((t) => {
@@ -1048,6 +1097,7 @@
     return `<article class="sr"><div class="who"><h3>${esc(both(s))}</h3><small>${esc(s.fell.stake)}, ${s.fell.about ? "about " : ""}${s.fell.ft.toLocaleString("en-US")} ft</small></div>
     <div class="num"><b>${g(k.ml)}"</b>${trend(k)}</div>
     <div class="plot" role="img" aria-label="Range ${g(k.lo)} to ${g(k.hi)} inches, most likely ${g(k.ml)}, on a scale of 0 to ${max}">${ticks.map((t) => `<i class="tick" style="left:${p(t)}%"></i><em style="left:${p(t)}%">${t}"</em>`).join("")}<i class="w" style="left:${p(k.lo)}%;width:${p(k.hi) - p(k.lo)}%"></i>${k.band ? `<i class="b" style="left:${p(k.band[0])}%;width:${p(k.band[1]) - p(k.band[0])}%"></i>` : ""}<i class="m" style="left:${p(k.ml)}%"></i>${got.length ? `<i class="got" style="width:${p(sum)}%"></i>` : ""}</div>
+    ${models.length ? besideRow(models, p) : ""}
     <dl class="facts"><div><dt>Likely</dt><dd>${k.band ? `${g(k.band[0])}–${g(k.band[1])}"` : "–"}</dd></div><div><dt>Possible</dt><dd>${g(k.lo)}–${g(k.hi)}"</dd></div>${got.length ? `<div class="so"><dt>So far</dt><dd>${g(sum)}" <small>${got.length} of ${n} reports</small></dd></div>` : ""}</dl>
     <div class="odds">${k.odds.map(([t, q]) => `<div style="--p:${q * 100}%"><b>${t}"+</b>${Math.round(q * 100)}%</div>`).join("")}</div>
     ${falls}${notes.length ? `<p class="wide small">${esc(notes.join(". "))}.</p>` : ""}</article>`;
@@ -1140,12 +1190,12 @@
       cards.length
         ? storms
             .map(({ k, list }) => {
-              const max = topOf(Math.max(...list.map(([x, y]) => y.hi)));
+              const max = topOf(Math.max(...list.flatMap(([x, y]) => [y.hi, ...beside(D.sites[x], y).map((m) => m.v)])));
               const old = list.every(([, y]) => y.issued !== D.issued) ? `, ${wd(k.issued)}'s call, storm under way` : "";
               return `<h2 class="storm">${esc(k.head)} <small>${esc(k.dates)}${old}</small></h2><div class="rows">${list.map(([x, y]) => row(x, y, max)).join("")}</div>`;
             })
             .join("") +
-          `<p class="small" style="margin-top:12px">Our forecast, from the brief of ${wd(D.issued)} ${md(D.issued)} unless the heading names an earlier day. Pink line: most likely. Dark bar: likely. Pale bar: possible. Green line: reported so far. Each storm has its own scale. Odds are estimates.</p>`
+          `<p class="small" style="margin-top:12px">Our forecast, from the brief of ${wd(D.issued)} ${md(D.issued)} unless the heading names an earlier day. Pink line: most likely. Dark bar: likely. Pale bar: possible. Green line: reported so far. Each storm has its own scale. Odds are estimates.${besideNote(cards)}</p>`
         : `<p style="margin-top:18px">The brief has no snow range open for ${esc(R.name)} right now. The models are below.</p>`
     }</section>
   ${ours ? words : ""}
@@ -1293,17 +1343,19 @@
     };
   /* The forecast made at Alta's Collins stake is for Snowbird too. */
   const both = (s) => (s.fell.also ? `${s.name} and ${s.fell.also.name}` : s.name);
+  /* One model's snow over the mornings a to b, null when a morning is missing; and a Utah chart family's, [inches, about?]. */
+  const sumOf = (s, k, a, b) => {
+      const v = s.mornings.filter((m) => m.d >= a && m.d <= b && m[k] != null);
+      return v.length === (day(b) - day(a)) / 864e5 + 1 ? v.reduce((t, m) => t + m[k], 0) : null;
+    },
+    famOf = (s, k, a, b) => {
+      const p = s.cum?.[k]?.[plus(a, -1)],
+        q = s.cum?.[k]?.[b];
+      return p && q ? [Math.max(0, q[0] - p[0]), p[1] || q[1]] : null;
+    };
   function sameMornings(sites, ours, a, b, run) {
-    const n = (day(b) - day(a)) / 864e5 + 1,
-      sum = (s, k) => {
-        const v = s.mornings.filter((m) => m.d >= a && m.d <= b && m[k] != null);
-        return v.length === n ? v.reduce((t, m) => t + m[k], 0) : null;
-      },
-      fam = (s, k) => {
-        const p = s.cum?.[k]?.[plus(a, -1)],
-          q = s.cum?.[k]?.[b];
-        return p && q ? [Math.max(0, q[0] - p[0]), p[1] || q[1]] : null;
-      };
+    const sum = (s, k) => sumOf(s, k, a, b),
+      fam = (s, k) => famOf(s, k, a, b);
     /* Our number for these mornings. Whole calls inside them count as written. Mornings we wrote nothing for get the middle of the
        models (the first one here, normally NBM, if fewer than three have the day), marked as such, so the column is never blank and never passes a model off as our call. */
     const mine = (s) => {
@@ -1365,6 +1417,7 @@
     ["nws", "NWS forecast grid", (x, y) => `<rect x="${x - 4.5}" y="${y - 4.5}" width="9" height="9"/>`],
     ["ecmwf", "European members (Utah chart)", (x, y) => `<path d="M${x} ${y - 6.5}l6.5 6.5-6.5 6.5-6.5-6.5z"/>`],
     ["gefs", "American members (Utah chart)", (x, y) => `<path d="M${x} ${y - 6}l6 11h-12z"/>`],
+    ["rrfs", "Short range (RRFS average)", (x, y) => `<path d="M${x - 2} ${y - 6}h4v4h4v4h-4v4h-4v-4h-4v-4h4z"/>`],
   ];
   const mark = (k, x, y) => {
     const s = SERIES.find((s) => s[0] === k);

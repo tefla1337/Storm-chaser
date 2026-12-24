@@ -14,7 +14,8 @@ Where each number comes from, so the page can never disagree with the brief:
 - Models by report morning, all 5 am to 5 am MST: NBM (app_maps.py's "sites", the same numbers as the snowfall map's labels), the
   NWS grid (nws_rows.pick) and the Utah Snow Ensemble's two family means (runs-<season> utah/<site>-fam, only steps that pass
   utah_fam_read.plausible(), as the scorer reads them; where the two lines overlap only the visible one is read: `about`, `one`). A morning with a missing end is left out. NBM's low, high and gust: flow runs/nbm, 6 am to 6 am MT.
-- Next 60 h by the hour: the RRFS ensemble's mean snow, from the Utah chart as saved (rrfs/<day>.csv, part B, `verified` only).
+- Next 60 h by the hour: the RRFS ensemble's mean snow, from the Utah chart as saved (rrfs/<day>.csv, part B, `verified` only); added up by report
+  morning too (short_mornings()), beside our own number.
 - Wind, temperature: the NWS grid's 6 h steps. 700 hPa flow: IFS ensemble (flow runs/), hidden where it is under the model's ground.
 - Days with snow in the models: share of members with 1 mm+ of water per day (flow runs/), five ensembles, raw grid: timing, not amounts.
 - What fell: live/reported.csv, the newest row per morning at each site's scored stake; base and open terrain from the resort headline.
@@ -415,6 +416,36 @@ def fam_mornings(cum):
     return out
 
 
+def short_mornings(runs, today):
+    """RRFS mean snow by report morning (12Z to 12Z) from {run start: {lead: inches since the start}}: ({morning: inches}, the newest run's last, unfinished
+    morning as {"d", "in", "to"} or None). The newest run counts; the hours before it began come from the run before that saw both ends of them."""
+    def at(run, t):
+        v, h = runs[run], int((t - run).total_seconds() // 3600)
+        if h in v:
+            return v[h]
+        return (v[h - 1] + v[h + 1]) / 2 if h - 1 in v and h + 1 in v else None         # one hour the chart hid
+
+    new, out = max(runs), {}
+    ends = max(runs[new])
+    for n in range(1, 5):
+        b = dt.datetime.combine(today + dt.timedelta(n), dt.time(12), UTC)
+        a = b - dt.timedelta(days=1)
+        if a >= new + dt.timedelta(hours=ends):
+            break
+        had, start = 0, at(new, a) if a >= new else 0
+        if a < new:
+            sums = [at(r, new) - at(r, a) for r in sorted(runs) if r <= a and at(r, new) is not None and at(r, a) is not None]
+            had = sums[-1] if sums else None
+        to = min(b, new + dt.timedelta(hours=ends))
+        if had is None or start is None or at(new, to) is None:
+            continue
+        x = round(max(0, had) + max(0, at(new, to) - start), 2)
+        if to < b:
+            return out, {"d": b.date().isoformat(), "in": x, "to": iso(to)}
+        out[b.date().isoformat()] = x
+    return out, None
+
+
 def models(git, runs, now, problems, maps):
     out, head = {c: {"mornings": {}} for c in SITES}, {}
     today = now.astimezone(MT).date()
@@ -512,6 +543,10 @@ def models(git, runs, now, problems, maps):
             if now - t0 > dt.timedelta(hours=36):
                 continue
             head["rrfs"][c] = iso(t0)
+            whole = {dt.datetime.strptime(k[1], "%Y%m%d%H").replace(tzinfo=UTC): x for k, x in best.items() if k[0] == c and len(x) >= 55}
+            got, out[c]["part"] = short_mornings(whole, today)
+            for day, x in got.items():
+                put(c, day, rrfs=x)
             hs = [h for h in range(1, 61) if h in v and (h - 1 in v or h == 1)]
             out[c]["hourly"] = [{"t": iso(t0 + dt.timedelta(hours=h)), "in": round(max(0, v[h] - v.get(h - 1, 0)), 4)} for h in hs]
 

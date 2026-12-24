@@ -99,18 +99,6 @@ item when it's done (CLAUDE.md, "One home per fact").
       7. ~~Avalanche-center email~~ sent Dec 20 (Aybars); reply awaited ("Waiting on Aybars").
       8. ~~Two suspected archive faults~~ merged Dec 17 (PR 44): IFS doubled at leads 4–6 through Feb 26 2024 (dropped in
          the scorer; tables not yet re-run, no statement uses them); GEM wet at Targhee is the model's own terrain.
-      G. **Models beside our forecast in the brief's picture** (Aybars, Dec 21: our own forecast first; short range is
-         the one he cares about most, then the Utah Snow Ensemble). A small, lighter chart, inches per report window
-         only. What each needs:
-         1. Short range (RRFS, `runs-2026-27` `rrfs/<day>.csv`): use the Utah chart's mean line (part B, `snow_utah`), which
-            has every whole hour 0 to 60 (`verified` rows). Winter Park's, A-Basin's and Copper's charts are Berthoud Pass,
-            the Eisenhower Tunnel's east portal and Vail Pass, 6 to 8 km off: label them so. An 18z run starts
-            after the report window opened, so it needs a rule for the missing first hours (the 12z run's, or say "from
-            11 am"). No member spread from the chart; NOAA's member rows (part A) keep too few hours for these windows.
-         2. Utah Snow Ensemble (GEFS and ECMWF family means, `runs-2026-27` `utah/<site>-fam/`): saved already. Needs a
-            rule for a "missing" start value when the total is near zero, and a run-time label, because the 12z run is
-            often not posted by the afternoon look.
-         3. NBM (`runs-2026-27` `runs/nbm/`): already by report morning; no new data.
 - [ ] **Thu Dec 24:** verify `live/colorado-2026-12-22.md` (Tue Dec 22 and Wed Dec 23 reports; fallback Fri Dec 25).
       Read Steamboat summit as the fourth big-day case (`IMPROVE.md`, "three biggest days").
 - [ ] **Thu Dec 24:** fill in what fell at Collins for the Dec 22 and Dec 23 report mornings in `research/backtest.md`, "Four flow

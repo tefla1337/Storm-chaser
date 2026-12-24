@@ -164,6 +164,23 @@ def test_overlapping_lines_are_one_number_marked_as_such():
     assert got == {"2026-12-23": {"gefs": 3, "ecmwf": 3, "about": True, "one": True}, "2026-12-24": {"gefs": 2, "ecmwf": 1, "about": True}}
 
 
+def test_short_range_snow_by_report_morning():
+    """An 18Z run on Dec 23 (11 am Mountain) reaches 6Z on Dec 26. today is Dec 23."""
+    at = lambda *a: dt.datetime(2026, 12, *a, tzinfo=ad.UTC)
+    new, old = {h: h * 0.1 for h in range(61)}, {h: h * 0.2 for h in range(61)}
+    today = dt.date(2026, 12, 23)
+    got, part = ad.short_mornings({at(23, 18): new, at(23, 12): old, at(23, 6): {h: 9.0 * h for h in range(61)}}, today)
+    # Dec 24's report: 12Z to 18Z from the 12Z run (1.2"), then 18 hours of the new one
+    assert got == {"2026-12-24": 3.0, "2026-12-25": 2.4} and part == {"d": "2026-12-26", "in": 1.8, "to": "2026-12-26T06:00Z"}
+    # with no older run its first hours are unknown, so that morning is left out and the next ones stand
+    assert ad.short_mornings({at(23, 18): new}, today) == ({"2026-12-25": 2.4}, part)
+    # one hidden hour at an end is the middle of its neighbors; two are not guessed
+    assert ad.short_mornings({at(23, 12): {h: v for h, v in new.items() if h != 24}}, today)[0]["2026-12-24"] == 2.4
+    assert "2026-12-24" not in ad.short_mornings({at(23, 12): {h: v for h, v in new.items() if h not in (24, 25)}}, today)[0]
+    # a 12Z run ends on a report hour: nothing is unfinished
+    assert ad.short_mornings({at(24, 0): new}, today)[1] is None and list(ad.short_mornings({at(24, 0): new, at(23, 12): old}, today)[0]) == ["2026-12-24", "2026-12-25", "2026-12-26"]
+
+
 def test_radar_bullets_become_rows_or_stay_as_they_are():
     got = ad.radar("""- **Tue 12/22 · Colorado (Tier 3): GO, under way.** Winter Park, ~6". Verify Thursday.
 - **Sat 12/26 · Steamboat (Tier 3): possible soft refresh**, ~5" summit.
