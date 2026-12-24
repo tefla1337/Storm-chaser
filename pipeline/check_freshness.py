@@ -24,13 +24,18 @@ GitHub's failed-run email):
    in any case after May 3 2027 (PR 51's Apr 30 fallback, read from the date). A quiet month needs no PR; a
    snapshot that is missing, unreadable or for another month fails. Until 2027-01-09 (the day
    after the first run) a `rules` branch that does not exist yet is reported "not started", not stale.
-4. Runs saved (Dec 21 2026): each ensemble model's runs in the season archive (runs-<season>, `runs/<model>/`),
-   counted by the UTC day the run started, against CADENCE; fails when a model was short on both of the last two
-   finished days, or on the newest and the one two days before it. Open-Meteo itself skips cycles of the models in SKIPS, so the
-   second half is off for them; instead they fail when one hour's run was missing on each of the last three finished days while every
-   other hour's was saved on at least two. Checks 1 and 2 stayed green while every 18z run was dropped through Dec 20 2026, because other
+4. Runs saved (Dec 21 2026; what Open-Meteo posted, Dec 24): each ensemble model's runs in the season archive (runs-<season>,
+   `runs/<model>/`), counted by the UTC day the run started, against CADENCE. A missing run counts against us unless the flow jobs' own
+   logs show it was never posted. Each hourly check prints the newest run Open-Meteo had ("latest run", fetch_flow.py; GitHub keeps
+   logs 90 days); a run is "not posted" only when no check from POST_FROM_H to POST_TO_H after its start saw it, those checks are at
+   most SEEN_GAP_H apart, each could read Open-Meteo's answer, and some model did save a run of that day. So a log we can't read, a
+   stopped timer or an Open-Meteo that answers for no model leaves the run counted as missing. Fails when a model has a run missing on both of
+   the last two finished days, or on the newest and the one two days before it. A run not posted is a NOTE line and no failure, but a model with no run
+   saved for exactly QUIET_DAYS finished days fails for that one day, so that a model dropped or renamed is seen once; after it, the NOTE goes on.
+   Checks 1 and 2 stayed green while every 18z run was dropped through Dec 20 2026, because other
    runs were still being saved. A lost run cannot be fetched again, so every rule needs the newest finished day short: the
-   alarm clears after one full day. It cannot tell a run Open-Meteo never posted from one we failed to save.
+   alarm clears after one full day. Logs are read only when a run is missing. A run on show for less than the time between two checks passes as not
+   posted: GEFS 18z is the one at risk (seen by two checks only on Dec 24 2026, 03:48 and 04:17Z).
 5. Utah charts (Dec 22 2026): the RRFS plume pictures rrfs_save.py reads (its log, rrfs/<YYYYMMDD>-log.csv on
    runs-<season>). Fails when fewer than half the charts verified in each of the last two runs read, or when no run of
    the last CHART_QUIET_H hours has been read. From Dec 17 to 21 2026 no chart verified while the save job stayed green;
@@ -60,6 +65,7 @@ GitHub's failed-run email):
 Usage: python3 pipeline/check_freshness.py            (reads GitHub through `gh api`)
 """
 import base64, csv, io, json, pathlib, re, subprocess, sys, time
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
@@ -97,11 +103,15 @@ MIN_DISPATCHES, WINDOW_H = 6, 12
 # lines of all 182 flow jobs Dec 11-21 2026 and the files on runs-2026-27.
 #   IFS, AIFS, GEFS: 4. Open-Meteo posted all four cycles on every day the hourly checks can show (Dec 17-20).
 #   WeatherNext 2: 2. It runs 00z and 12z only.
-#   AIGEFS: 3. Open-Meteo itself skips some of its cycles; through Dec 20 no day had more than three (Dec 21 and 22 had four).
-CADENCE = {"ecmwf_ifs025_ensemble": 4, "ecmwf_aifs025_ensemble": 4, "ncep_gefs05": 4, "ncep_aigefs025": 3,
+#   AIGEFS: 4, though Open-Meteo skips some: none posted Dec 17 to 19 12z, nor from Dec 23 18z to at least Dec 24 19z.
+CADENCE = {"ecmwf_ifs025_ensemble": 4, "ecmwf_aifs025_ensemble": 4, "ncep_gefs05": 4, "ncep_aigefs025": 4,
            "google_weathernext2_ensemble": 2}
-# Models whose cycles Open-Meteo itself skips: none of AIGEFS was posted Dec 17-19 2026, nor from Dec 23 18z to at least Dec 24 19z.
-SKIPS = {"ncep_aigefs025": ("00", "06", "12", "18")}
+# When a posted run is on show, hours after its start. In the 270 flow logs of Dec 11-24 2026 no run was first seen before 6.9 h, and
+# only GEFS's 00z runs, which Open-Meteo shows again a day later, were first seen after 18 h. The timer checks hourly: 2.5 h lets one check go missing.
+POST_FROM_H, POST_TO_H, SEEN_GAP_H = 6, 24, 2.5
+# The longest gap so far left AIGEFS without a saved run on three finished days (Dec 17-19 2026). 7 is over twice that, and the age at which its last
+# run also leaves `flow` (flow.json keep_days).
+QUIET_DAYS = 7
 # A UTC day is counted once it has been over for this long, 18 h after its 18z run started. By the files'
 # `fetched` times through Dec 21 2026, every run was saved within 12.3 h of its start except four: one the Dec 21 fix
 # picked up late (18.3 h, a 12z run: 24 h by this rule) and three 00z runs of Dec 11-12, the archive's first two days
@@ -235,34 +245,49 @@ def check_rules_pr(titles, now, candidates):
     return lines, (["rules PR"] if any(l.startswith("STOP") for l in lines) else [])
 
 
-def check_cadence(saved, now, cadence=CADENCE):
+def not_posted(run, seen, now):
+    """True only when the flow checks prove Open-Meteo never had this run (header, check 4). seen: [(time, newest run posted or None)]."""
+    start = datetime.strptime(run, "%Y%m%d%H").replace(tzinfo=timezone.utc)
+    a, b = start + timedelta(hours=POST_FROM_H), min(now, start + timedelta(hours=POST_TO_H))
+    at = [a] + sorted(t for t, r in seen if r and a < t < b) + [b]
+    return all(r != run for _, r in seen) and all(y - x <= timedelta(hours=SEEN_GAP_H) for x, y in zip(at, at[1:]))
+
+
+def check_cadence(saved, now, checks=lambda since: {}, cadence=CADENCE):
     """saved: {model: [run stamps YYYYMMDDHH]}, or None if the archive is unreadable. A model missing from it saved
-    nothing. Days up to the archive's first run (a part day) are not counted. Returns (lines, short models)."""
+    nothing. Days up to the archive's first run (a part day) are not counted. checks(since): {model: [(time, newest run posted or None)]} from
+    the flow jobs' logs, called only when a run is missing. Returns (lines, failing models)."""
     if saved is None:
         return ["STOP  runs saved: could not read the season archive"], ["runs saved"]
-    lines, short = [], []
+    lines, bad, seen = [], [], None
     first = min((s[:8] for m in cadence for s in saved.get(m, [])), default=None)
     last = (now - timedelta(hours=SETTLE_H)).date() - timedelta(days=1)
-    days = [d for d in (last - timedelta(days=i) for i in (2, 1, 0)) if first and f"{d:%Y%m%d}" > first]
+    days = [f"{d:%Y%m%d}" for d in (last - timedelta(days=i) for i in (2, 1, 0)) if first and f"{d:%Y%m%d}" > first]
     if len(days) < 2:
         return ["ok    runs saved: fewer than two finished days in the season archive yet"], []
+    alive = {s[:8] for m in cadence for s in saved.get(m, [])}   # days on which some model's run was saved
     for m, want in cadence.items():
-        hours = [sorted(s[8:] for s in set(saved.get(m, [])) if s[:8] == f"{d:%Y%m%d}") for d in days]
-        low = [len(h) < want for h in hours]
-        bad, why = low[-1] and low[-2], ""
-        if not bad and len(days) == 3:
-            if m in SKIPS:   # header, check 4: one hour's run gone every day while the others come
-                n = {c: sum(c in h for h in hours) for c in SKIPS[m]}
-                gone = [c for c in n if n[c] == 0]
-                bad = len(gone) == 1 and all(n[c] >= 2 for c in n if c != gone[0])
-                why = f"; the {gone[0]}z run every day" if bad else ""
-            else:
-                bad = low[-1] and low[0]
-        lines.append(f"{'SHORT' if bad else 'ok   '} runs saved {m}: " + ", ".join(
-            f"{d:%b %d} {len(h)} of {want} ({' '.join(x + 'z' for x in h) or 'none'})" for d, h in zip(days, hours)) + why)
-        if bad:
-            short.append(m)
-    return lines, short
+        have, parts, lost, unposted = set(saved.get(m, [])), [], [], False
+        for d in days:
+            gone = [d + f"{h:02d}" for h in range(0, 24, 24 // want) if d + f"{h:02d}" not in have]
+            if gone and seen is None:
+                seen = checks(parse(f"{days[0][:4]}-{days[0][4:6]}-{days[0][6:]}T00:00:00Z"))
+            never = [r for r in gone if d in alive and not_posted(r, seen.get(m, []), now)]
+            posted = [r for r in gone if any(r == x for _, x in seen.get(m, []))]
+            says = [f"{' '.join(r[8:] + 'z' for r in rs)} {what}" for rs, what in (
+                (posted, "posted, not saved"), ([r for r in gone if r not in never + posted], "missing, not known whether posted"),
+                (never, "not posted by Open-Meteo")) if rs]
+            parts.append(f"{datetime.strptime(d, '%Y%m%d'):%b %d} {want - len(gone)} of {want}" + (f" ({'; '.join(says)})" if says else ""))
+            lost.append(len(gone) > len(never))
+            unposted |= bool(never)
+        newest = max(have, default=first)
+        quiet = (last - datetime.strptime(newest[:8], "%Y%m%d").date()).days
+        short = lost[-1] and any(lost[:-1])
+        lines.append(f"{'SHORT' if short or quiet == QUIET_DAYS else 'NOTE ' if unposted else 'ok   '} runs saved {m}: " + ", ".join(parts)
+                     + (f"; no run saved for {quiet} finished day{'s' * (quiet > 1)}, newest {newest if have else 'none'}" if quiet > 0 else ""))
+        if short or quiet == QUIET_DAYS:
+            bad.append(m)
+    return lines, bad
 
 
 def check_copies(text, now):
@@ -408,9 +433,10 @@ def check_updates(text, now):
 
 
 def gh(path, jq, tries=3):
+    """jq None: the answer as it is (a log is not JSON)."""
     for i in range(tries):
         try:
-            return subprocess.run(["gh", "api", path, "--jq", jq], capture_output=True, text=True,
+            return subprocess.run(["gh", "api", path] + (["--jq", jq] if jq else []), capture_output=True, text=True,
                                   timeout=60, check=True).stdout.strip()
         except (OSError, subprocess.SubprocessError):
             if i < tries - 1:
@@ -510,6 +536,39 @@ def saved_runs(now):
     return out
 
 
+def flow_labels():
+    """{the name fetch_flow.py prints: model id}."""
+    cfg = json.loads((pathlib.Path(__file__).resolve().parent / "flow.json").read_text())
+    return {m["label"]: m["id"] for m in cfg["models"]}
+
+
+def posted_in(log):
+    """[(model, time, newest run Open-Meteo had, or None if its answer could not be read)] from one flow job's log."""
+    ids = flow_labels()
+    return [(ids[name], parse(t + "Z"), None if run == "None" else run) for t, name, run in
+            re.findall(r"^\ufeff?(\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d)\S* (\w+): latest run (\d{10}|None);", log, re.M) if name in ids]
+
+
+def flow_checks(since):
+    """{model: [(time, newest run posted)]} from the logs of the flow jobs started after `since`. A log that can't be read is left out: one try
+    each, since a check that goes missing here can only keep a run counted as missing."""
+    ids, page = [], 1
+    while page == 1 or len(ids) == 100 * (page - 1):
+        out = gh(f"repos/{REPO}/actions/workflows/flow.yml/runs?per_page=100&page={page}&created=>={since:%Y-%m-%dT%H:%M:%SZ}",
+                 ".workflow_runs[].id")
+        ids, page = ids + (out or "").split(), page + 1
+
+    def log(run):
+        job = gh(f"repos/{REPO}/actions/runs/{run}/jobs", ".jobs[0].id", tries=1)
+        return gh(f"repos/{REPO}/actions/jobs/{job}/logs", None, tries=1) if job else None
+    seen = {}
+    with ThreadPoolExecutor(8) as pool:
+        for text in pool.map(log, ids):
+            for m, t, run in posted_in(text or ""):
+                seen.setdefault(m, []).append((t, run))
+    return seen
+
+
 def chart_log(now):
     """The rrfs log rows of the last CHART_LOG_DAYS days from this season's archive branch, or None if unreadable."""
     branch = season_branch(now.astimezone(ZoneInfo("America/Denver")).date()).replace("storms-", "runs-", 1)
@@ -594,7 +653,7 @@ def main(now=None):
     s_lines, s_bad = check_snotel(*snotel_newest(), now)
     p_lines, p_bad = check_rules_pr(pr_titles() if rules_pr_due(now) or now >= FIRST_READING_BY else [], now,
                                     rules_candidates(now) if rules_pr_due(now) else None)
-    c_lines, short = check_cadence(saved_runs(now), now)
+    c_lines, short = check_cadence(saved_runs(now), now, flow_checks)
     cfg = json.loads((pathlib.Path(__file__).resolve().parent / "plumes.json").read_text())
     u_lines, u_bad = (check_charts(chart_log(now), now) if charts_wanted(cfg, now)
                       else (["ok    Utah charts: RRFS pictures are not fetched (plumes.json)"], []))
@@ -617,9 +676,9 @@ def main(now=None):
         print("\nNo monthly rules run PR this month though the run needed action, or no readable decision: check the scheduled Claude Code task on the 10th "
               "(pipeline/REVIEW.md, \"Monthly rules run\") and the rules branch.")
     if short:
-        print(f"\nRuns keep going missing from the season archive: {', '.join(short)}. In the flow workflow's logs, "
-              "compare each model's \"latest run\" with what was stored: \"dropped\" means our fetch lost it; a cycle "
-              "that never shows as latest was not posted by Open-Meteo.")
+        print(f"\nRuns saved: {', '.join(short)}. \"posted, not saved\": our fetch lost it (look for \"dropped\" in the flow workflow's logs). \"not known\": "
+              f"the flow checks were too far apart, or their logs or Open-Meteo's answer could not be read. No run for {QUIET_DAYS} days: see whether Open-Meteo "
+              "dropped or renamed the model (flow.json); this one is said once.")
     if u_bad:
         print("\nThe Utah RRFS charts are not being read. The reasons are in rrfs/<date>-log.csv on the runs-<season> branch. "
               "The pictures stay on `plumes` for 4 days only: copy them first, fix the reader (pipeline/rrfs_save.py), "

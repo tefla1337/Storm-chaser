@@ -176,10 +176,9 @@ process, advocate.
 - [build] **Run health.** The Dec 19 brief quoted Monday's gusts as Tuesday's and AIGEFS sat on 12z Dec 16 unflagged:
   fixed in PR 86 (merged Dec 21). Left: no afternoon update on `main` for Dec 20 (17:17 look, daily through Jan 3); the Fri
   Dec 18 Aspen check is past due (`TODO.md`). (Claude review, Dec 20)
-- [build] **The runs-saved alarm can go red for days over AIGEFS gaps we can't fix.** Open-Meteo posted no AIGEFS run Dec 17-19 or, by
-  Dec 24 19:21Z, since the Dec 23 12z one (flow job logs), and the alarm can't tell that from a run we lost; so losses on alternate days are
-  watched for the other four models only. Proposal: have `fetch_flow.py` keep a list of every run it saw posted, and alarm on posted but not
-  saved. The SNOTEL 90 s try limit stays: one fetch has failed on it since Dec 21, and nothing shows a good answer cut off. (Claude, Dec 24)
+- [build] **An hourly check can miss a GEFS 18z run that Open-Meteo shows only briefly.** The runs-saved alarm now reads what was posted from the flow
+  logs, so a run no check saw counts as never posted. On Dec 24 only two checks saw the Dec 23 18z GEFS (03:48 and 04:17Z); it was saved. Proposal:
+  nothing until the alarm's line says a GEFS 18z was "not posted" twice in a week; then check more often from 01 to 05Z. (Claude, Dec 24)
 - [process] **Two hand-made inputs fed calls for days before anyone checked them against their own source.** NWS totals added up
   from text periods ran high at every site (PR 105), and OpenSnow's "Next 1-5 Days" total did not match our report mornings
   (PR 104). Both surfaced only when the rows were about to be scored, after Dec 18-21 briefs had quoted them. Proposal: any

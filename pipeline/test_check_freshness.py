@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Tests for check_freshness.py (run: python3 pipeline/test_check_freshness.py)."""
-import base64, contextlib, io, json, os, sys
+import base64, contextlib, io, json, os, sys, tempfile
 from datetime import datetime, timedelta
 sys.path.insert(0, os.path.dirname(__file__))
 import check_freshness as cf
@@ -100,8 +100,8 @@ def archive(days, **lost):
                 if h not in lost.get(m, {}).get(d, [])] for m in CADENCE}
 
 
-def short(saved, now):
-    return check_cadence(saved, parse(now))[1]
+def short(saved, now, *checks):
+    return check_cadence(saved, parse(now), *checks)[1]
 
 
 full, late = range(10, 20), "2026-12-20T12:00:00Z"       # late: the first moment Dec 19 counts
@@ -114,26 +114,109 @@ alternate = archive(full, **{IFS: {15: ["18"], 17: ["18"], 19: ["18"]}})
 assert short(alternate, late) == [IFS] and short(alternate, "2026-12-19T12:00:00Z") == []
 assert short(archive(full, **{IFS: {16: ["18"], 19: ["18"]}}), late) == []
 assert short(archive(range(17, 20), **{IFS: {17: ["18"], 19: ["18"]}}), late) == []      # the archive's first day is a part day
-# AIGEFS, whose cycles Open-Meteo skips itself: the same hour lost every day while the others come, 3 of 4 saved, is an alarm
-assert short(archive(full, **{AIG: {d: ["06"] for d in range(10, 20)}}), late) == [AIG]
-assert "06z run every day" in "".join(check_cadence(archive(full, **{AIG: {d: ["06"] for d in range(10, 20)}}), parse(late))[0])
-assert short(archive(full, **{AIG: {18: ["06"], 19: ["06"]}}), late) == []                 # two days are not enough
-assert short(archive(full, **{AIG: {17: ["06"], 18: ["12"], 19: ["18"]}}), late) == []     # skipped here and there
-assert short(archive(full, **{AIG: {17: ["00", "06"], 19: ["00", "06"]}}), late) == []     # its alternate days stay quiet
-# its real days, Dec 12-23 2026: on Dec 16 (3 of 3) only the hour rule sees 18z, which our fetch was dropping; nothing on Dec 21-23
+
+
+# --- what Open-Meteo posted, read from the flow jobs' logs: a run it never had is a NOTE, not a failure ---
+def shown(posts, start="2026-12-10T00:17:00Z", end="2027-01-10T00:00:00Z", drop=lambda t: False):
+    """checks() for hourly flow jobs: each model shows its newest run in posts from 9 h after the run started."""
+    def checks(since):
+        out, t = {}, parse(start)
+        while t < parse(end):
+            for m, runs in posts.items():
+                if t >= since and not drop(t):
+                    out.setdefault(m, []).append((t, max((r for r in runs if parse(f"{r[:4]}-{r[4:6]}-{r[6:8]}T{r[8:]}:00:00Z") + timedelta(hours=9) <= t), default=None)))
+            t += timedelta(hours=1)
+        return out
+    return checks
+
+
+everything = archive(range(9, 20))
+two = archive(full, **{IFS: {18: ["18"], 19: ["18"]}})
+assert short(two, late, shown(everything)) == [IFS]                                         # posted, not saved
+assert "Dec 19 3 of 4 (18z posted, not saved)" in "".join(check_cadence(two, parse(late), shown(everything))[0])
+lines, bad = check_cadence(two, parse(late), shown(two))                                    # the same runs never posted
+assert bad == [] and [l for l in lines if l.startswith("NOTE ") and IFS in l and "18z not posted by Open-Meteo" in l] and len(lines) == len(CADENCE)
+# each way of not knowing leaves the run counted as missing: no logs, no answer from Open-Meteo, checks 3 h apart while it would have been on show, no run of any model that day
+at19 = parse("2026-12-20T05:17:00Z")
+unread = lambda checks: lambda since: {m: [(t, None) for t, _ in v] for m, v in checks(since).items()}   # noqa: E731
+assert short(two, late, lambda since: {}) == short(two, late, unread(shown(two))) == [IFS]
+assert short(two, late, shown(two, drop=lambda t: at19 <= t < at19 + timedelta(hours=1))) == []           # one check missed: still proof
+assert short(two, late, shown(two, drop=lambda t: at19 <= t < at19 + timedelta(hours=2))) == []           # Dec 18's is proven, so Dec 19 stands alone
+gone = archive(full, **{IFS: {18: ["18"], 19: ["00", "18"]}})
+blind = shown(gone, drop=lambda t: t.hour in (2, 3))
+assert short(gone, late, blind) == [IFS] and "18z missing, not known whether posted" in "".join(check_cadence(gone, parse(late), blind)[0])
+dark = archive(full, **{m: {d: ["00", "06", "12", "18"] for d in (18, 19)} for m in CADENCE})
+assert short(dark, late, shown(dark)) == list(CADENCE)
+# the logs are read only when a run is missing
+assert short(archive(full), late, lambda since: 1 / 0) == []
+
+# AIGEFS, Dec 12-17 2026: the real checks ("DDHHMM:run" from the flow logs). Our fetch dropped the 18z runs of the 12th and 15th; the checks were hours apart.
+SEEN = """121142:1200 121546:1200 121617:1200 121815:1200 121941:1200 122135:1200 122323:1212 130749:1218 131135:1300 131715:1306 132318:1312
+132331:1312 132343:1312 132351:1312 132357:1312 140018:1312 141105:1400 141135:1400 141715:1406 142157:1406 142331:1406 150017:1406 150902:1406
+151135:1406 151715:1406 152335:1512 160018:1512 160437:1518 161136:1600 161541:1606 161711:1606 162249:1612 162335:1612 170203:1612 170302:1612
+170338:1612 170521:1612 170621:1612 170721:1612 170821:1612 170919:1612 171021:1612 171040:1612 171121:1612"""
 REAL = {12: "00 12", 13: "00 06 12", 14: "00 06", 15: "12", 16: "00 06 12", 20: "06 12", 21: "00 06 12 18", 22: "00 06 12 18", 23: "12"}
 real = archive(range(11, 24)) | {AIG: [f"202612{d}{h}" for d, hs in REAL.items() for h in hs.split()]}
-fired = [d for d in range(13, 24) if short(real, f"2026-12-{d + 1}T12:00:00Z")]
-assert fired == [14, 15, 16, 18, 19, 20], fired
+logs = lambda since: {AIG: [(parse(f"2026-12-{x[:2]}T{x[2:4]}:{x[4:6]}:00Z"), "202612" + x[7:]) for x in SEEN.split()]}   # noqa: E731
+fired = [d for d in range(13, 17) if short(real, f"2026-12-{d + 1}T12:00:00Z", logs)]
+assert fired == [13, 14, 15], fired
+said = {d: "".join(l for l in check_cadence(real, parse(f"2026-12-{d + 1}T12:00:00Z"), logs)[0] if AIG in l) for d in (13, 15, 16)}
+assert "Dec 12 2 of 4 (18z posted, not saved" in said[13] and "Dec 15 1 of 4 (18z posted, not saved" in said[15]
+assert "Dec 16 3 of 4 (18z not posted by Open-Meteo)" in said[16]
+# the other three lost their 18z runs with it, every day: still an alarm with logs that show them posted
+fault = archive(range(11, 21), **{m: {d: ["18"] for d in range(12, 20)} for m in CADENCE if m not in (AIG, WN2)})
+assert short(fault, late, shown(everything)) == [m for m in CADENCE if m not in (AIG, WN2)]
+
+# the outage that began Dec 23 18z, if it lasts: a NOTE every day, one day of red once 7 finished days have no run, then a NOTE again
+out = archive(range(11, 41)) | {AIG: real[AIG]}
+out = {m: [r if int(r[6:8]) < 32 else f"202701{int(r[6:8]) - 31:02d}{r[8:]}" for r in runs] for m, runs in out.items()}
+days = [parse("2026-12-22T12:00:00Z") + timedelta(days=i) for i in range(17)]
+result = {f"{d:%m%d}": check_cadence({m: [r for r in v if r < f"{d:%Y%m%d%H}"] for m, v in out.items()}, d, shown(out)) for d in days}
+assert [d for d, (_, bad) in result.items() if bad] == ["1231"] and result["1231"][1] == [AIG], [(d, b) for d, (_, b) in result.items() if b]
+assert all(any(l.startswith("NOTE ") and AIG in l for l in result[d][0]) for d in ("1224", "1225", "1226", "1230", "0101", "0107"))
+assert "no run saved for 7 finished days, newest 2026122312" in "".join(result["1231"][0])
+# and it never hides a loss: the same outage with one posted run dropped on each of two days
+lossy = shown(out | {AIG: out[AIG] + ["2026122606", "2026122706"]})
+assert short({m: [r for r in v if r < "2026122812"] for m, v in out.items()}, "2026-12-28T12:00:00Z", lossy) == [AIG]
+
+# the log line is the one fetch_flow.py prints, for every model, with a run and without
+import fetch_flow as ff
+with tempfile.TemporaryDirectory() as tmp:
+    ff.model_meta = lambda mid: (None, None) if mid == cfg["models"][0].get("meta", cfg["models"][0]["id"]) else (datetime(2026, 12, 1, 3), datetime(2026, 12, 16))
+    argv, sys.argv = sys.argv, ["fetch_flow.py", os.path.join(os.path.dirname(os.path.abspath(__file__)), "flow.json"), tmp]
+    printed = io.StringIO()
+    with contextlib.redirect_stdout(printed):
+        ff.main()        # 03z is no cycle we keep, so nothing is fetched
+    sys.argv = argv
+log = "\ufeff" + "\n".join("2026-12-24T19:21:32.5816933Z " + l for l in printed.getvalue().splitlines())
+assert cf.posted_in(log) == [(m["id"], parse("2026-12-24T19:21:32Z"), None if i == 0 else "2026120103") for i, m in enumerate(cfg["models"])], log
+# reading the logs: every page of jobs, a log that can't be read is left out, and nothing at all when the list can't be read
+was = cf.gh
+
+
+def fake_logs(path, jq, tries=3):
+    if "/workflows/flow.yml/runs?" in path:
+        assert "created=>=2026-12-17T00:00:00Z" in path
+        return "\n".join(map(str, range(100))) if "&page=1&" in path else "100\n101"
+    n = int(path.split("/")[-2])
+    return str(n) if path.endswith("/jobs") else None if n == 100 else log
+
+
+cf.gh = fake_logs
+got = cf.flow_checks(parse("2026-12-17T00:00:00Z"))
+assert set(got) == set(CADENCE) and {len(v) for v in got.values()} == {101}
+cf.gh = lambda path, jq, tries=3: None
+assert cf.flow_checks(parse("2026-12-17T00:00:00Z")) == {}
+cf.gh = was
+
 # a day is not counted until 18 h after its 18z: runs not yet due are never missing
 assert short(archive(full, **{IFS: {18: ["18"], 19: ["18"]}}), "2026-12-20T11:59:00Z") == []
 assert short(archive(range(10, 21)) | {IFS: archive(full)[IFS]}, "2026-12-21T11:59:00Z") == []
 # old gaps clear after one full day
 gap = {IFS: {d: ["18"] for d in range(10, 19)}}
 assert short(archive(full, **gap), "2026-12-19T12:00:00Z") == [IFS] and short(archive(full, **gap), late) == []
-# AIGEFS may miss one cycle a day (Open-Meteo skips some), not two
-assert short(archive(full, **{AIG: {18: ["00"], 19: ["18"]}}), late) == []
-assert short(archive(full, **{AIG: {18: ["00", "18"], 19: ["12", "18"]}}), late) == [AIG]
+# AIGEFS is held to all four like the rest: only the logs can excuse a run
+assert short(archive(full, **{AIG: {18: ["00"], 19: ["18"]}}), late) == [AIG]
 assert short(archive(full, **{WN2: {18: ["12"], 19: ["00"]}}), late) == [WN2]
 # before the archive began, and on its part first day, nothing is missing
 assert short(archive([18, 19]), late) == [] and short({}, late) == []
@@ -141,7 +224,7 @@ assert short(archive([17, 18, 19], **{IFS: {17: ["00"]}}), late) == []
 # a model the archive has never held is short once others have two full days; an unreadable archive fails
 none = {m: s for m, s in archive([17, 18, 19]).items() if m != AIG}
 lines, bad = check_cadence(none, parse(late))
-assert bad == [AIG] and any("Dec 19 0 of 3 (none)" in l for l in lines)
+assert bad == [AIG] and any("Dec 19 0 of 4 (00z 06z 12z 18z missing, not known whether posted)" in l for l in lines)
 assert check_cadence(None, parse(late))[1] == ["runs saved"]
 
 # Utah charts: fewer than half verified in both of the last two runs read is an alarm; one bad run is not
