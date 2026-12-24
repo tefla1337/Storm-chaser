@@ -136,6 +136,8 @@ def test_the_page():
     says = lambda v: f'single run, {{}}</small></div><div class="mid"><b>{v}"</b>'
     assert one(now).count(says(60).format(now)) == 2
     assert one("2026-12-25T00:00Z").count(says(58).format("2026-12-25T00:00Z")) == 2       # a newer run: its first 14.5 days
+    # step 7 ends the first whole day, Dec 25: hour 42 of this run, hour 30 (5 steps) of the newer one
+    assert one("2026-12-25T00:00Z").count('European single run: 5"') == 2 and one(now).count('European single run: 7"') == 2
     assert one("2026-12-25T00:00Z").count("<dt>From</dt>") == 2 and "<dt>From</dt>" not in one(now)
     assert one(was).count(says(58).format(was)) == 2                                       # an older one, from this run's start
     assert "total snow map" in one(now) and "total snow map" not in one("2026-12-22T12:00Z")

@@ -663,7 +663,9 @@
           )
           .join("")}</div>`
       : "";
-  const thatBrief = () => `<p><a href="${esc(D.brief.url)}">Read the ${md(D.brief.day)} brief</a></p>`;
+  /* Words newer than the last brief have no brief of their own: app_data.py words() then leaves its link and text out. */
+  const thatBrief = () => (D.brief.url ? `<p><a href="${esc(D.brief.url)}">Read the ${md(D.brief.day)} brief</a></p>` : `<p>This update has no words here.</p>`),
+    paper = () => (D.brief.url ? "brief" : "update");
   const oldNote = () =>
     OLD
       ? `<div class="band old"><p class="late" role="status"><b>You're reading the update from ${mt(OLD.at, { weekday: "long", hour: "numeric", minute: "2-digit" })}.</b> Its words, snow numbers and calls are old. Everything else here is current: maps, model tables, weather, snow reports and forecasters' notes. <button type="button" class="btn" data-update="-1">Back to the newest</button></p></div>`
@@ -742,7 +744,7 @@
         }),
       )
       .join("");
-    return `<section class="band panel hero"><div><h1 class="long">${inline(O.headline || opening(O.overall || b.picture))}</h1>${oldWords()}${newerRuns(Object.keys(D.sites))}<p class="sub">${cap(written())}; the maps and tables are newer. <a href="${esc(b.url)}">Read the full brief</a>.</p>${picker()}${changed()}<div class="lead">${markdown(O.overall || b.picture)}</div><div class="calls">${R}</div></div>
+    return `<section class="band panel hero"><div><h1 class="long">${inline(O.headline || opening(O.overall || b.picture))}</h1>${oldWords()}${newerRuns(Object.keys(D.sites))}<p class="sub">${cap(written())}; the maps and tables are newer.${b.url ? ` <a href="${esc(b.url)}">Read the full brief</a>.` : ""}</p>${picker()}${changed()}<div class="lead">${markdown(O.overall || b.picture) || thatBrief()}</div><div class="calls">${R}</div></div>
     <div>${flowMap("flow-s", ["track", "total", "shape"])}</div></section>
   <section class="band"><h2>On the radar</h2>${radar(b)}</section>
   <section class="band panel"><h2>Which days have snow in the models</h2><p class="sub">Average share of members, across five ensembles, with 0.04" or more of water that day (1 mm). It is about timing. It does not say how much. Days here run midnight to midnight, so snow under Friday can land in Friday's or Saturday's morning report.</p>${wetGrid(["CLN", "JHRV", "CABTP", "SMASS", "STORM"].map((c) => [D.sites[c].name, siteWet(c)]))}</section>${questions()}`;
@@ -889,7 +891,7 @@
     }
     const said = b.parentElement.querySelector("[role=status]");
     try {
-      await navigator.clipboard.writeText(`About the ${md(D.brief.day)} brief, ${x.where}, ${x.when}: ${x.ask.replace(/\*\*/g, "")}\n\nMy answer: `);
+      await navigator.clipboard.writeText(`About the ${md(D.brief.day)} ${paper()}, ${x.where}, ${x.when}: ${x.ask.replace(/\*\*/g, "")}\n\nMy answer: `);
       said.textContent = "Copied. Paste it in your forecast chat and finish the last line.";
     } catch {
       said.textContent = "Your browser blocked copying. Select the question above instead.";
@@ -897,7 +899,7 @@
   });
   /* What is coming, one row each: the call, the days and place in larger type, the point first, the rest smaller, a question to answer set apart. */
   function radar(b) {
-    if (!b.rows) return "<br>" + markdown(b.radar);
+    if (!b.rows?.length) return "<br>" + (markdown(b.radar) || thatBrief());
     return `<div class="radar">${b.rows
       .map((x) => {
         if (x.plain) return `<div><span></span><div class="says wide"><p class="rest">${inline(x.plain)}</p></div></div>`;
@@ -933,7 +935,7 @@
           `<div class="block"><h3>${n}</h3>${wetGrid(Object.entries(D.sites[c].wet || {}).map(([m, v]) => [m, (d) => (v[d] == null ? [null] : [v[d], `${v[d]}% of members`])]))}</div>`,
       )
       .join("")}</section>
-  <section class="band two"><div class="md"><h2>What our brief says</h2><br>${OLD ? thatBrief() : markdown(D.brief.picture)}</div><div><h2>What the national centers say</h2><br>${says(E)}</div></section>`;
+  <section class="band${D.brief.url ? ` two"><div class="md"><h2>What our brief says</h2><br>${OLD ? thatBrief() : markdown(D.brief.picture)}</div>` : `">`}<div><h2>What the national centers say</h2><br>${says(E)}</div></section>`;
   }
   /* Snow for the next 15 days at Alta/Snowbird and Jackson, model by model (radar.json; how the snow is worked out: pipeline/app_radar.py): each model's
      range as a bar, snow by day in boxes, and one line a model for when it adds up. It shows the newest run all three ensembles have, so that none is
@@ -999,7 +1001,7 @@
               one.at(-1)[1],
               "total",
               "",
-Date.parse(r.single.run) > Date.parse(t)
+              Date.parse(r.single.run) > Date.parse(t)
                 ? `<div><dt>From</dt><dd>${wd(mtDay(Date.parse(r.single.run)))} ${mt(new Date(r.single.run), { hour: "numeric" })}</dd></div>` // the hours before it began are missing
                 : one.at(-1)[0] < LAST
                   ? `<div><dt>Through</dt><dd>${wd(mtDay(Date.parse(t) + one.at(-1)[0] * STEP))} ${md(mtDay(Date.parse(t) + one.at(-1)[0] * STEP))}</dd></div>`
@@ -1056,7 +1058,7 @@ Date.parse(r.single.run) > Date.parse(t)
         bold = [0, 6].includes(day(d).getDay()) ? ' class="v"' : "";
       return `${named ? `<text x="${mid}" y="${H + 20}" text-anchor="middle"${bold}>${wd(d)[0]}</text><text x="${mid}" y="${H + 35}" text-anchor="middle"${bold}>${num(d)}</text>` : ""}
   <rect x="${x(i)}" width="${w}" y="0" height="${H + 40}" fill="transparent" data-tip="${esc(
-    `<b>Total by the end of ${wd(d)} ${md(d)}</b>${[...names.map((n, k) => [n, mids[k][i + 4][1]]), ...(one[i + 4] ? [["European single run", one[i + 4][1]]] : [])].map(([n, v]) => `${n}: ${Math.round(v)}"`).join("<br>")}`,
+    `<b>Total by the end of ${wd(d)} ${md(d)}</b>${[...names.map((n, k) => [n, mids[k][i + 4][1]]), ...one.filter(([j]) => j === i + 4).map(([, v]) => ["European single run", v])].map(([n, v]) => `${n}: ${Math.round(v)}"`).join("<br>")}`,
   )}"/>`;
     })
     .join("")}</svg>`;
@@ -1363,7 +1365,7 @@ Date.parse(r.single.run) > Date.parse(t)
     }
     /* Once an update has written this state's page, it stands right under our numbers; the old brief's long text stays near the end. */
     const ours = Boolean(P.skiing || P.why || P.days),
-      words = `<section class="band panel two"><div class="md">${ours ? ourWords(P) : `<h2>What our brief says</h2><p class="sub">Written from the model runs it names. The tables and maps above move on to newer ones, so the amounts can differ.</p>${!w ? thatBrief() : w.pm ? `<h3>Afternoon update</h3>${markdown(w.pm)}<details><summary>This morning's section</summary>${markdown(w.am)}</details>` : markdown(w.am)}`}</div><div><h2>What the forecasters say</h2><p class="sub">Our short notes, newest first. The full posts are theirs.</p>${says(D.experts[r] || [])}</div></section>`;
+      words = `<section class="band panel two"><div class="md">${ours ? ourWords(P) : !D.brief.url ? `<h2>How it should ski</h2>${thatBrief()}` : `<h2>What our brief says</h2><p class="sub">Written from the model runs it names. The tables and maps above move on to newer ones, so the amounts can differ.</p>${!w ? thatBrief() : w.pm ? `<h3>Afternoon update</h3>${markdown(w.pm)}<details><summary>This morning's section</summary>${markdown(w.am)}</details>` : markdown(w.am)}`}</div><div><h2>What the forecasters say</h2><p class="sub">Our short notes, newest first. The full posts are theirs.</p>${says(D.experts[r] || [])}</div></section>`;
     setTimeout(() => {
       snowMap(r);
       resort(r, sites.includes(store.get(r)) ? store.get(r) : c?.site || sites[0]);
@@ -1389,8 +1391,8 @@ Date.parse(r.single.run) > Date.parse(t)
               return `<h2 class="storm">${esc(k.head)} <small>${esc(k.dates)}${old}</small></h2><div class="rows">${list.map(([x, y]) => row(x, y, max, cards.map(([, z]) => z))).join("")}</div>`;
             })
             .join("") +
-          `<p class="small" style="margin-top:12px">Our forecast, from the brief of ${wd(D.issued)} ${md(D.issued)} unless the heading names an earlier day. Pink line: most likely. Solid bar: likely. Faint bar: possible. Green line: reported so far. Each storm has its own scale. Odds are estimates.${cards.some(([, k]) => k.split) ? " Boxes: our total, split by when NBM and the NWS have it falling. Day is " + dayHours(cards[0][1].first) + "." : ""}</p>`
-        : `<p style="margin-top:18px">The brief has no snow range open for ${esc(R.name)} right now. The models are below.</p>`
+          `<p class="small" style="margin-top:12px">Our forecast, from the ${paper()} of ${wd(D.issued)} ${md(D.issued)} unless the heading names an earlier day. Pink line: most likely. Solid bar: likely. Faint bar: possible. Green line: reported so far. Each storm has its own scale. Odds are estimates.${cards.some(([, k]) => k.split) ? " Boxes: our total, split by when NBM and the NWS have it falling. Day is " + dayHours(cards[0][1].first) + "." : ""}</p>`
+        : `<p style="margin-top:18px">The ${paper()} has no snow range open for ${esc(R.name)} right now. The models are below.</p>`
     }</section>
   ${shortRange(sites)}
   ${ours ? words : ""}
@@ -1906,6 +1908,7 @@ Date.parse(r.single.run) > Date.parse(t)
       if (ours(u, r)) await c.put(u, r);
     }
   }
+  const WORDS = "https://github.com/tefla1337/Storm-chaser/blob/main/live/overview.md"; // every update writes it, with a brief or without
   /* A page opened from the saved copy: when the signal turns out to be only slow, fetch the newer build whole, then offer it. */
   async function catchUp() {
     const now = await (await fetch("data/app.json", { cache: "no-cache" })).json();
@@ -1927,7 +1930,7 @@ Date.parse(r.single.run) > Date.parse(t)
         const from = mt(D.made, { weekday: "long", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
         $("#stale").hidden = false;
         $("#stale").innerHTML =
-          `${SET ? `${location.search === "?saved=new" ? "The signal is slow" : "Little or no signal"}, so this is the saved forecast from ${from}.` : `This page was last updated ${ago(D.made)}.`}${old > 8 ? " Check the brief before you drive." : ""}${SET ? ` <a href="./">Try again</a>` : ""}`;
+          `${SET ? `${location.search === "?saved=new" ? "The signal is slow" : "Little or no signal"}, so this is the saved forecast from ${from}.` : `This page was last updated ${ago(D.made)}.`}${old > 8 ? (D.brief.url ? " Check the brief before you drive." : ` Check <a href="${WORDS}">our newest words</a> before you drive.`) : ""}${SET ? ` <a href="./">Try again</a>` : ""}`;
       }
       const run = (n, t) => (t ? `${n} ${zrun(t)}` : null),
         R = D.runs;
@@ -1952,7 +1955,7 @@ Date.parse(r.single.run) > Date.parse(t)
       console.error(e);
       if (!SET && !location.search && navigator.serviceWorker?.controller) return location.replace("?saved" + location.hash);
       $("#main").innerHTML =
-        `<p class="loading">The forecast didn't load. <a href="https://github.com/tefla1337/Storm-chaser/tree/main/live/briefs">Read the brief on GitHub</a>.</p>`;
+        `<p class="loading">The forecast didn't load. <a href="${WORDS}">Read our newest words on GitHub</a>.</p>`;
     }
   })();
 }
