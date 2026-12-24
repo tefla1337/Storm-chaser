@@ -1,0 +1,120 @@
+FXUS65 KBOU 232338
+AFDBOU
+
+Area Forecast Discussion
+National Weather Service Denver/Boulder CO
+438 PM MST Wed Dec 23 2026
+
+.KEY MESSAGES... 
+
+- Mountain snow showers through early evening with light 
+  accumulations.
+ 
+- Cold tonight, with windy conditions leading to frigid wind 
+  chills in the mountains tonight.
+
+- Turning milder Christmas Eve into Christmas, with very windy
+  conditions for the Front Range mountains and foothills. 
+
+- Mountain snow possible Friday night through Saturday night and
+  Sunday night into Monday.
+
+&&
+
+.DISCUSSION /Through Wednesday/...
+Issued at 105 PM MST Wed Dec 23 2026
+
+A deep upper level trough over the middle of the country will 
+continue progressing eastward, away from Colorado. Cold northerly 
+flow behind the upper level low will bring another cold night to 
+the area. Temperatures will be below zero over the mountains and 
+mountain valleys tonight. For the mountains, the coldest 
+temperatures will be this evening as warm air advection begins 
+around midnight. Forecasting low temperatures for the mountain 
+valleys will be tricky due to varying cloud cover and wind. Places
+that see ideal radiational cooling conditions (clear skies and 
+light winds) overnight will likely see temps fall to -15 to -30F.
+Though most locations are expected to see some cloud and wind 
+which will hold temperatures up. Speaking of wind, wind chills 
+will be bitterly cold falling to -10 to -30F overnight. For the
+urban corridor and eastern plains, lows will fall into the zero 
+to 15F range.
+
+Flow aloft backs to the northwest on Thursday as the upper level
+trough continues to pull away from the region and weak ridging 
+moves over the Great Basin. This will begin our warming trend as 
+temperatures climb close to normal with highs in the lower to mid 
+40s across northeast Colorado. Windy conditions are expected, 
+especially along the Front Range mountains and foothills where 
+gusts up to 70 mph will be possible Thursday and Thursday night. 
+Areas along the base of the foothills could see gusts to 60 mph 
+with 40 mph gusts possible over the plains. A few favorable 
+features for a mountain wave develop, such as a stable layer above
+ridge top, flow more perpendicular (westerly) to the mountains, 
+and decreasing flow aloft at 500mb and above (allowing the 
+mountain wave to amplify). The HRRR and RRFS models are out of 
+sync showing the strongest winds occurring early Thursday, while 
+the best mountain wave setup is late Thursday and early Friday. We
+will hold off on issuing any high wind products at this time, but
+we will continue to monitor the situation. 
+
+The ridge to our west flattens as it progresses eastward over the
+Central Rockies on Christmas Day (Friday). We will see mild and 
+dry conditions on Christmas Day with highs in the upper 40s to 
+lower 50s. An upper level trough will be on the heels of the 
+ridge, likely bringing snow to the mountains Christmas evening and
+Christmas night. The last 3 runs of the GFS show snow for the 
+Denver area Christmas night while the ECMWF continues to keep it 
+dry (due to downslope flow). Bumped up PoPs to 20-30 percent, in 
+case the GFS is onto something. Temperatures take a step back with
+highs in the lower to mid 40s over northeast Colorado Saturday.
+
+For Sunday through Wednesday, an active westerly flow aloft will
+prevail across the western half of the country. Another quick
+moving shortwave trough is expected to bring a round of light snow
+to the mountains Sunday and possibly into Sunday night depending
+on the timing of this system. Monday and Tuesday are on track to
+be dry as ridging prevails in the westerly flow aloft. There isn't
+much agreement yet on when the next shortwave trough will affect
+the region. Temperatures will be near normal with highs in the 40s
+to lower 50s across northeast Colorado each day. 
+
+&&
+
+.AVIATION /00Z TAFS through 00Z Friday/...
+Issued at 435 PM MST Wed Dec 23 2026
+
+VFR conditions are expected through the TAF period. Some virga has
+moved over and near KDEN during the past few hours. Current radar
+shows another virga shower just north of KDEN, which could 
+briefly lower ceilings over the next hour. Winds should quickly 
+die down with clouds decreasing at KDEN and KAPA this evening. An
+eventual turn to a W/SW drainage through the overnight is expected.
+At KBJC, guidance keeps stronger winds just to the west of the 
+site through the overnight. Typically in these patterns, KBJC is 
+able to get gusts of around 20 kts. This is what is in the TAF 
+with perhaps some lulls at times through the overnight and into
+Thursday morning. There remains about a 20% chance that KBJC is
+light and VRB tonight.
+
+By late Thursday morning, we expect strong westerly winds at KDEN
+and KAPA (and continuing at KBJC). Some MOS guidance shows the
+potential for KDEN to have lighter west winds in the afternoon,
+but think this potential is rather low (~20%). Gusts at KBJC 
+could reach 35-45 kts in the afternoon, so have introduced a TEMPO
+for stronger wind gusts. At KDEN and KAPA, we believe gusts 
+should be between 20 and 30 kts through the afternoon. The 
+stronger wind gusts quickly shut off and winds turn to drainage 
+tomorrow evening.
+
+&&
+
+.BOU WATCHES/WARNINGS/ADVISORIES...
+None.
+
+&&
+
+$$
+
+DISCUSSION...BM
+AVIATION...MV
