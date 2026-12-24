@@ -3,8 +3,8 @@
 One scheduled run a day, in the cloud, starting about 3:40 am MT, so its message is on his phone by 3:55. It is silent, with no commit, unless a GO covers today, in any region. The call was made the evening before: this confirms it and, in Colorado, helps him choose between Winter Park, Copper and A-Basin. The two written updates: `pipeline/SCAN.md`. Its prompt, and why the times and sources are these: `pipeline/SCAN-NOTES.md`, "Early check" (not part of the run's read).
 
 ## Gate, before anything else
-On a fresh clone of `main`, from its root: `python3 pipeline/early_check.py`. Its first line decides:
-- **`STOP: …`** (no GO today, already done, or past 5:30 am, when he has left): end the run there. No other read but the chat's row below, no commit, **no message of any kind**.
+On a fresh copy of `main`, from its root: `python3 pipeline/early_check.py`. Its first line decides:
+- **`STOP: …`** (no GO today, already done, or past 5:30 am, when he has left): end the run there. No other read but the chat's row below, no commit, **no message of any kind**, and never mark the thread resolved: it holds the connection to his PC.
 - **`CHECK: …`**: go on. It has already printed when to leave, the overnight gauges, Aspen's own sensors when Snowmass is named, whether Copper has reported, and the NWS alerts. For Colorado that covers Winter Park, Copper and A-Basin, named or not: they share the drive.
 - **Neither, or an error:** not a STOP. Go by hand ([If something is missing](#if-something-is-missing)).
 
