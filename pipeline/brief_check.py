@@ -20,7 +20,7 @@ live/overview.md and the newest file in live/updates/ instead (class Updates), a
 it a missing brief is a MISS as ever, and from it on a brief that is there is still checked as one. The last line printed names the edition. The app
 draws band, odds, picture and resort lines from the rows, so those checks ask for the rows; every check on rows, calls, files and roads stays.
 Run it after save_update.py: it also asks whether this update was saved, as the files now stand; after a fix run both again.
-In doubt whose amount or whose call words are, it says CHECK BY HAND. Once a later update has written the files, it says so and checks nothing.
+In doubt whose amount or whose call words are, it says CHECK BY HAND. Once a later update has written the files, it says so and checks only that this one was saved.
 """
 import argparse
 import csv
@@ -689,7 +689,9 @@ MAYBE = re.compile(r"\b(?:if|unless|could|might|may|would|up to|season|depth|bas
 DEPTH = (r"(?<!at the )\b(?:base|snowpack|depth)\s+(?:(?:depth|of|is|at|near|about)\s+)*~?$", r"\s+(?:base|snowpack)\b")
 # a call word in a sentence that makes no call ("No GO this weekend", "whether it becomes a GO")
 NO_CALL = re.compile(r"\b(?i:no|not|never|\w+n['’]t|whether|if|until|unless|could|would|might|may|becomes?)\b[^.,;:!?*()\n]*\b(?:GO|WATCH|SKIP)\b")
-NOT_READ = re.compile(r"\b(?:no|not|unread|missing|skipped|down|failed)\b|n['’]t\b", re.I)
+NOT_READ = r"\b(?:no|not|unread|missing|skipped|down|failed)\b|n['’]t\b"
+PLACE = rf"\b(?:{'|'.join([*NAMES.values(), *STATES])})\b"
+PLACES = re.compile(rf"{PLACE}(?:(?:[\s,&/:]|\band\b)+{PLACE})*")
 NOTES = ("Short-range check:", "Data gaps:", "Moved the call:", "Inputs as issued:")
 
 
@@ -700,8 +702,6 @@ class Updates(Check):
 
     def read_words(self):
         self.stamp = f"({self.day}, afternoon)" if self.pm else f"({self.day})"
-        if self.pm and self.now.date() == self.issued + dt.timedelta(1) and self.now.hour < 3:       # saved past midnight, the evening's still (the early check starts at 3)
-            self.now = dt.datetime.combine(self.issued, dt.time(23, 59), sf.MT)
         self.states, self.over = self.current("states.md"), self.current("overview.md")     # an older section is no word of this update
         self.notes = self.states.get("Notes", "")
         self.gaps = next((x for x in self.notes.split("\n") if norm(x).lstrip("- ").startswith("Data gaps:")), "")
@@ -736,12 +736,21 @@ class Updates(Check):
         newest = max(have, default=("", ""))
         if not self.states and newest > (self.day, ", afternoon" if self.pm else ""):
             which = f"{newest[0]} {'5:15 pm' if newest[1] else '10 am'}"
-            return [f"CHECK BY HAND: live/states.md already holds a later update's words ({which}), so this update was not checked; check that one (if these are "
+            import save_update as su
+            gone = [] if any(map(self.is_this, su.load(self.main, 9999))) else [
+                f"MISS: live/updates/ has no file from the {'5:15 pm' if self.pm else '10 am'} update of {self.day}: it was skipped or never saved, and saving now would keep the later words"]
+            return gone + [f"CHECK BY HAND: live/states.md already holds a later update's words ({which}), so this update was not checked; check that one (if these are "
                     f"this update's words, their headings must end {self.stamp})"]
         return super().run()
 
-    def gap_items(self):
-        return re.split(r";\s*|\.\s+(?=[A-Z])", self.gaps)
+    def excuses(self):
+        """Data gaps cut at commas too, but not inside a list of resorts, and only the pieces about one place or one list: what a gap can excuse without doubt."""
+        cut = re.split(r"[,;]|\.\s+(?=[A-Z])", PLACES.sub(lambda m: m[0].replace(",", " and"), self.gaps))
+        return [x for x in cut if len(PLACES.findall(x)) == 1]
+
+    def doubtful(self, name, words):
+        """The first item of Data gaps, cut at semicolons only, with this resort and these words: to ask about, by hand."""
+        return next((x for x in re.split(r";\s*|\.\s+(?=[A-Z])", self.gaps) if name in x and re.search(words, x, re.I)), None)
 
     def late(self):
         """A 5:15 pm update started after 9 pm: words and calls, no rows (SCAN.md, "Late, missed, twice or refused")."""
@@ -807,23 +816,42 @@ class Updates(Check):
 
     def decisions(self):
         self.radar_calls()
-        self.calls_named([(b, [r] if r else regions_in(b)) for _, r, t in self.loud() for b in blocks(self.settled(t))])
-        for s, r in STATES.items():                          # a GO said anywhere else in the state: Days, Skiing, Sources, the rest of Why
-            rest = re.sub(r"(?ms)^### (?:Ahead|Next ski day)\b.*?(?=^### |\Z)", "", self.states.get(s, ""))
-            if re.search(r"\bGO\b", NO_CALL.sub("", re.sub(r"(?ms)^- \*\*.+?\*\*", "", rest))) and not any(c["call"] == "GO" for c in self.ahead(r)):
-                self.hand(f"{s}: its words say GO, and live/decisions.csv has none ahead for {r}")
+        found = []
+        for where, r, t in self.loud():
+            for b in blocks(self.settled(t)):
+                reg = [r] if r else regions_in(b)
+                if (len(reg) != 1 or len(set(CALL.findall(b))) != 1) and self.ask_go(where, b, r):       # calls_named could take it for another region's
+                    b = re.sub(r"\bGO\b", "(call)", b)
+                found.append((b, reg))
+        self.calls_named(found)
+        for s, r in STATES.items():                          # and wherever else a GO is said
+            for p in re.split(r"(?m)^(?=### )", self.states.get(s, "")):
+                if re.match(r"### (?:Ahead|Next ski day)\b", p):
+                    p = p.split("\n")[0]
+                self.ask_go(s, re.sub(r"(?ms)^- \*\*.+?\*\*", "", p) if p.startswith("### Why") else p, r)
+        for h, t in [("Notes", self.notes), *((f'overview, "{h}"', t) for h, t in self.over.items() if h not in OVERVIEW)]:
+            self.ask_go(h, t)
+
+    def ask_go(self, where, text, region=None):
+        """Each sentence that says GO, "No GO" too, where no region it can mean has one logged ahead: asked about, by hand. Were there any?"""
+        said = [norm(s).strip() for s in re.split(r"(?<=[.!?])\s+|\n(?=\s*(?:[-*+#]|\n))", ASK.sub("", text)) if re.search(r"\bGO\b", s)
+                and not any(c["call"] == "GO" for r in ([region] if region else regions_in(s) or REGIONS) for c in self.ahead(r))]
+        for s in said:
+            self.hand(f'{where}: "{s}" says GO, and live/decisions.csv has none ahead')
+        return bool(said)
 
     def after_close(self, site, day):
         """The app draws it from the timing row; the words carry it under Next ski day alone, so only the evening before."""
         name, next_day = NAMES.get(site, site), self.pm and day == self.issued + dt.timedelta(1)
-        words = "\n\n".join([self.part(s, "Next ski day") for s in STATES] if next_day else [self.states.get("Colorado", ""), *self.gap_items()])
+        words = "\n\n".join([self.part(s, "Next ski day") for s in STATES] if next_day else [self.states.get("Colorado", ""), *self.excuses()])
         lines = [" ".join(x.split()) for x in re.split(r"\n\s*\n|\n(?=\s*[-*+] )", words)]
         lines = [x for x in lines if name in x and re.search(AFTER, x, re.I)]
         both = "|".join(NAMES.values())                       # the resort's name, then the words, and no other resort between them but in a list
         if any(re.search(rf"\b{name}\b(?:(?:{both}|and|[\s,&/])*:?\s*|(?:(?!\b(?:{both})\b).)*?)(?i:{AFTER})", x) for x in lines):
             return
-        if lines:
-            return self.hand(f'{name}: is "{norm(lines[0])[:60].strip()}..." its snow after the lifts close, or "timing not read"? Its line names another resort')
+        doubt = lines[0] if lines else None if next_day else self.doubtful(name, AFTER)
+        if doubt:
+            return self.hand(f'{name}: is "{norm(doubt)[:60].strip()}..." its snow after the lifts close, or "timing not read"? Its line names more than this resort')
         if next_day:
             self.miss(f'{name}: "Next ski day" has no line with its snow after the lifts close, or "timing not read"')
         elif not any(d["site"] == site and d["day"] == day for d in days(read_timing(self.main), self.day, self.pm)):
@@ -838,9 +866,8 @@ class Updates(Check):
         for site, name in NAMES.items():
             if sf.SLICE_REGION[site] != "Colorado" or site in have:
                 continue
-            said = [x for x in self.gap_items() if name in x and NOT_READ.search(x)]
-            if not any("OpenSnow" in x for x in said):      # another gap of that resort's is no reason for this one
-                (self.hand if said else self.miss)(f"{name}: no opensnow-model row today and no number of ours, so the app shows a dash; add the row, or write "
+            if not any(name in x and re.search(rf"OpenSnow|{PLACE} pages? not read", x) and re.search(NOT_READ, x, re.I) for x in self.excuses()):
+                (self.hand if self.doubtful(name, NOT_READ) else self.miss)(f"{name}: no opensnow-model row today and no number of ours, so the app shows a dash; add the row, or write "
                                                    f'"{name}: OpenSnow page not read" in Data gaps')
 
     def files(self):
@@ -855,16 +882,21 @@ class Updates(Check):
             self.miss(f"yesterday's 5:15 pm update ({y}) is not in live/updates/")
         self.saved()
 
+    def is_this(self, u):
+        """Is a saved update this one? Up to 3 am is still the evening; an early check's file, later, has its words too and is not it."""
+        import app_data as ad
+        at = ad.when(u["at"]).astimezone(sf.MT) - dt.timedelta(hours=3)
+        return u["written"] == self.day and at.date() == self.issued and (at.hour >= 13) == self.pm
+
     def saved(self):
         """The newest saved update is this one, and holds what the files hold now: an edit after save_update.py would leave the app's list of updates behind."""
         import app_data as ad
         import save_update as su
         fix = "run python3 pipeline/save_update.py"
         new = next(iter(su.load(self.main, 1)), None)
-        at = new and ad.when(new["at"]).astimezone(sf.MT) - dt.timedelta(hours=3)       # up to 3 am is still the evening; an early check's file has its words too, and is not it
-        if not new or new["written"] != self.day or at.date() != self.issued or (at.hour >= 13) != self.pm:
+        if not new or not self.is_this(new):
             return self.miss(f"live/updates/ has no file from this update: {fix}")
-        if self.now.date() == self.issued:              # later rows and words would make an old update look wrong
+        if (self.now - dt.timedelta(hours=3)).date() == self.issued:              # later rows and words would make an old update look wrong
             now = su.json.loads(su.json.dumps(su.snapshot(self.main, ad.when(new["at"]), None)))
             old = [k for k in ("overview", "states", "issued", "calls", "timing", "decisions") if now[k] != new[k]]
             if old:

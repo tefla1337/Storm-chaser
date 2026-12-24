@@ -868,7 +868,10 @@ def test_no_brief_an_excuse_is_the_resorts_own():
     gap = lambda x: dict(files={**Q, "live/timing.csv": f"# c\n{THEAD}", S: Q[S].replace("Data gaps: none", f"Data gaps: {x}")})  # noqa: E731
     lone("MISS: Winter Park: no live/timing.csv row", **gap("Winter Park's mountain report under maintenance; Steamboat: timing not read"))
     lone("BY HAND: Winter Park: is ", **gap("Winter Park's page down, Steamboat: timing not read"))
-    assert nobrief(**gap("Seth unread; Winter Park and Steamboat: timing not read")) == []
+    for x in ("Winter Park webcam down, Utah timing not read", "Winter Park webcam down and Utah timing not read"):
+        lone("BY HAND: Winter Park: is ", **gap(x))
+    for x in ("Seth unread; Winter Park and Steamboat: timing not read", "Winter Park, Copper and Steamboat timing not read, Seth unread"):
+        assert nobrief(**gap(x)) == [], x
 
 
 def test_no_brief_whose_amount():
@@ -893,22 +896,34 @@ def test_no_brief_a_sentence_that_makes_no_call():
 
 def test_no_brief_a_go_nobody_logged():
     at = "Firm.\n### Days\nWednesday is sunny, Saturday cloudy.\n### Sources\nNBM.\n\n## Wyoming"
-    for x in ("Firm.", "cloudy.", "NBM."):
-        lone("BY HAND: Utah: its words say GO", (S, at, at.replace(x, x + " Alta is a GO.")))
-    lone("BY HAND: Utah: its words say GO", (S, "** Dry.", "** Dry, and a GO."))
+    for go in ("Alta is a GO.", "No change — still a GO.", "Don't wait — Alta is a GO.", "No GO here."):
+        for x in ("Firm.", "cloudy.", "NBM."):
+            lone(f'BY HAND: Utah: "{go}" says GO', (S, at, at.replace(x, f"{x} {go}")))
+    lone('BY HAND: Utah: "- Alta is a GO.', (S, at, "- **Alta is a GO.** " + at))
+    lone('Dry, and a GO." says GO', (S, "** Dry.", "** Dry, and a GO."))
+    lone('BY HAND: Notes: "Moved the call: Alta is a GO." says GO', (S, "nothing new.", "Alta is a GO."))
+    # a GO logged in Colorado and a WATCH in Jackson are no answer for Utah
+    lone('overview, "Overall": "Alta and Jackson are a GO." says GO', (V, "## Overall (2026-12-28)\nWords.", "## Overall (2026-12-28)\nWinter Park is a GO. Alta and Jackson are a GO."))
     lone('BY HAND: Wyoming: "### Ahed" is no heading', (S, "## Wyoming (2026-12-28)\n### Ahead", "## Wyoming (2026-12-28)\n### Ahed"))
     assert nobrief(Q, (S, "Soft.", "Soft, and a GO.")) == []                                                      # logged
 
 
 def test_no_brief_a_later_updates_words():
     lone("already holds a later update's words (2026-12-28 5:15 pm)", files={**Q, S: later(Q[S]), V: later(TOLD)})
-    lone("already holds a later update's words (2026-12-29 10 am)", files={**QPM, S: Q[S].replace("(2026-12-28)", "(2026-12-29)")}, pm=True)
+    lone("already holds a later update's words (2026-12-29 10 am)", files=QPM, late=[(S, "(2026-12-28, afternoon)", "(2026-12-29)")], pm=True)
+    out = nobrief({**Q, S: later(Q[S]), V: later(TOLD)}, saved=False)                                              # skipped, or never saved
+    assert len(out) == 2 and out[0].startswith("MISS: live/updates/ has no file from the 10 am update of 2026-12-28"), out
+    out = nobrief(QPM, late=[(S, "(2026-12-28, afternoon)", "(2026-12-29)")], pm=True, saved=False)                # only the 10 am one is saved
+    assert len(out) == 2 and out[0].startswith("MISS: live/updates/ has no file from the 5:15 pm update"), out
 
 
 def test_no_brief_saved_past_midnight():
     late = dict(pm=True, at="00:20", now=mt("2026-12-29", "00:25"))
     assert nobrief(QPM, **late) == []
     lone("older than the files (states changed since)", files=QPM, late=[(S, "Soft.", "Softer.")], **late)
+    for gone, says in ((O, "live/owed.json is not from this update"), ("live/briefs/2026-12-28.inputs.json", "no .inputs.json")):       # on time, checked late
+        lone(says, (gone, None, None), files=QPM, **late)
+    lone("no line from three_way.py for this update", files={**QPM, F: QPM[F].replace("17:24 MT", "10:12 MT")}, **late)
     lone("no file from this update", files=QPM, **{**late, "at": "05:20"})                                          # an early check's
 
 
@@ -919,7 +934,11 @@ def test_no_brief_colorado_resorts():
     gap = lambda x: dict(files={**Q, F: Q[F] + four, S: Q[S].replace("Data gaps: none", f"Data gaps: {x}")})  # noqa: E731
     assert nobrief(**gap("Snowmass: OpenSnow page not read; Seth's posts unread")) == []
     lone("MISS: Snowmass: no opensnow-model row", **gap("Snowmass's mountain report read on the retry; Copper: OpenSnow page not read"))      # another gap, another resort
-    lone("BY HAND: Snowmass: no opensnow-model row", **gap("Snowmass page didn't load"))
+    for x in ("Snowmass page didn't load", "Copper OpenSnow page not read, Snowmass read", "Copper OpenSnow page not read and Snowmass read",
+              "Snowmass road report not read, OpenSnow pages fine elsewhere"):
+        lone("BY HAND: Snowmass: no opensnow-model row", **gap(x))
+    for x in ("Copper, A-Basin and Snowmass pages not read", "Copper, A-Basin, and Snowmass: OpenSnow pages not read, Seth unread"):
+        assert nobrief({**Q, F: Q[F] + row.format("STORM", 2)}, (S, "Data gaps: none", f"Data gaps: {x}")) == [], x           # all three
     assert nobrief({**Q, F: Q[F] + row.format("CO070", 0)}) == []
 
 
