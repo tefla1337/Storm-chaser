@@ -137,7 +137,7 @@ def main():
 if __name__ == "__main__":
     main()
 
-# RESULT (Dec 24 2026). "high" and "lower" are estimates of a hidden sensor, "not hidden" what that sensor itself would have given on the same hours, then each high one.
+# RESULT (Dec 24 2026). "high" and "lower" are estimates of a hidden sensor, "not hidden" what that sensor itself would have given when it had a reading, then each high one.
 # SET: 2025-12-01 to 2026-03-07 and 2026-11-10 to 2026-12-23
 #   141 days, 67 with a snowy road
 #   up                snow      764 hours: snow 630 (82%), wet 110 (14%), dry 24 (3%); 76% of all snowy hours
