@@ -86,11 +86,12 @@ DHEAD = "kind,issued,time,region,site,alt_sites,ski_from,ski_to,best_day,call,co
 CALLS = f"""call,2026-12-28,10:30,Colorado,CABTP,,2026-12-29,2026-12-29,2026-12-29,GO,medium,3,{M},m/scan,,,,
 call,2026-12-27,10:30,Jackson,JHRV,,2027-01-02,2027-01-03,,WATCH,low,2,{M},m/scan,,,,
 """
-def owed_file(made="2026-12-28T17:10", storms=(), unread=()):
+def owed_file(made="2026-12-28T17:10", storms=(), unsure=(), unread=()):
     """live/owed.json as owed.py writes it; made in UTC (17:10 = 10:10 am MT)."""
     day = lambda n: dt.date.fromisoformat(f"2026-12-{n}")  # noqa: E731
+    both = lambda xs, **k: [{"site": s, "source": src, "first": day(a), "last": day(b), "total": t, "days": {day(a): t[0] / 2, day(b): t[0] / 2}, **k} for s, src, a, b, t in xs]  # noqa: E731
     return bc.ow.dump({"made": dt.datetime.fromisoformat(made + "+00:00"), "from": day(29), "to": dt.date(2027, 1, 4),
-                       "storms": [{"site": s, "source": src, "first": day(a), "last": day(b), "total": t, "days": {day(a): t[0] / 2, day(b): t[0] / 2}} for s, src, a, b, t in storms],
+                       "storms": both(storms), "unsure": both(unsure, why="run is 13 h old"), "spells": [],
                        "unread": [{"site": s, "source": src, "why": "run is 13 h old", "mornings": [day(n)]} for s, src, n in unread]})
 
 
@@ -260,14 +261,31 @@ def test_owed_number():
     late = ROWS.split("\n")[2].replace("CLN,2026-12-29", "SMASS,2026-12-30").replace("2026-12-29,2026-12-30,m", "2026-12-30,2026-12-31,m").replace("2026-12-29", "2026-12-30")
     assert not [x for x in run({**PM, F: PM[F] + late.replace("/scan", "/afternoon") + "\n", O: owed_file("2026-12-29T00:25", **due)}, pm=True) if "owed" in x]
     one(want, files={**FILES, F: FILES[F] + late.replace("/scan", "/afternoon") + "\n", O: owed_file(**due)})     # the morning's check leaves out an evening row
-    one("CHECK BY HAND: 3\"+ can't be ruled out where a source was not read: Copper: American not read for Thu 12/31 (run is 13 h old)",
-        files={**FILES, O: owed_file(unread=[("CO070", "American", 31), ("CABTP", "NBM", 30)])})      # Winter Park's row holds Dec 30
+    one("CHECK BY HAND: 3\"+ can't be ruled out: Copper, can't tell: American Wed 12/30 to Thu 12/31 (run is 13 h old)",
+        files={**FILES, O: owed_file(unsure=[("CO070", "American", 30, 31, (3.4, 3.4)), ("CABTP", "NBM", 29, 30, (3.4, 3.4))])})      # Winter Park's row holds it
+    assert run({**FILES, O: owed_file(unread=[("CO070", "American", 31)])}) == []       # a gap that can't hide 3"
+    # a 10 am update that ran late made its file after 4 pm: checked, until the evening's update is in the brief
+    one(want, files={**FILES, O: owed_file("2026-12-28T23:05", **due)})
+    assert run({**FILES, B: BRIEF + UPDATE, O: owed_file("2026-12-28T23:05", **due)}) == []
+    assert run({**PM, O: owed_file("2026-12-28T23:00")}, pm=True) == []                 # 4:00 pm is the evening's, 3:59 isn't
+    one("MISS: live/owed.json is not from this update", files={**PM, O: owed_file("2026-12-28T22:59")}, pm=True)
     not_run = "MISS: live/owed.json is not from this update"
     one(not_run, (O, None, None))
     one(not_run, files={**FILES, O: owed_file("2026-12-27T17:10")})
     one(not_run, files={**PM, O: FILES[O]}, pm=True)                                  # the morning's file at 5:15 pm
     assert run({**PM, O: FILES[O]}, pm=True, now=mt("2026-12-28", "21:10")) == []     # started after 9 pm: it writes no rows
     one("the owed check failed", files={**FILES, O: "{"})
+
+
+def test_a_window_never_shrinks():
+    cln = ROWS.split("\n")[2]
+    was = lambda a, b, issued="2026-12-27": FILES[F] + cln.replace("2026-12-28,", issued + ",", 1).replace("2026-12-29,2026-12-30,m", f"{a},{b},m") + "\n"  # noqa: E731
+    old = lambda *a: [x for x in run({**FILES, F: "# c\n" + FHEAD + was(*a)[len(FILES[F]):] + ROWS}) if "wider row" in x or "older number" in x]  # noqa: E731
+    assert old("2026-12-29", "2026-12-31") == ["MISS: Alta 2026-12-29..2026-12-30: an earlier window of ours held more mornings, still ahead; "
+                                               "log it for 2026-12-29..2026-12-31, or the older number is graded"]
+    assert old("2026-12-30", "2026-12-31")                                              # it moved: a morning in common
+    assert old("2026-12-29", "2026-12-29") == [] == old("2026-12-31", "2026-12-31")     # it grew; another storm
+    assert old("2026-12-28", "2026-12-31") == []                                        # already falling
 
 
 def test_open_calls():

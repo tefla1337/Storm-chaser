@@ -7,19 +7,24 @@ number, the source and its total, whether a row of ours already holds it, and wh
 brief_check.py holds against the rows. It names what must be forecast, never how much: a source's total is no hint of ours, and 0" is
 an answer. --flow DIR and --runs DIR read checkouts instead of origin; --main DIR is the repo whose rows are read and live/owed.json written.
 
-Definition (the one home; fixed Dec 24 2026, before it was run on any real day):
+Definition (the one home; Dec 24 2026, fixed before it was run on any real day but for the 0.5", which review changed the same day):
 - Resorts: the seven scored resorts. Grand Targhee only with --targhee, once a Jackson trip is planned (ROADMAP.md); no family is read there.
 - Mornings: report mornings from tomorrow (MT) to 7 days from today, where the NWS grid ends. A storm across an edge counts by its mornings
   inside. One farther out is owed nothing yet, but still gets a row whenever we give an amount for it (Write step 4).
-- Storm: in one source, a run of consecutive report mornings with 1"+ each. A drier morning ends it, as in flow_claims.py and
-  research/PLAN.md; so does one that was not read. A spell that never reaches 1" on a morning is no storm.
+- Storm: in one source, a run of consecutive report mornings with 0.5"+ each. A drier morning ends it; so does one that was not read. Not the 1"
+  of flow_claims.py and research/PLAN.md, which marks a wet day: 2.8", 0.5", 1.5" is one storm to a skier, and at 1" it was never owed. Not any
+  snow at all: on Dec 21 to 23 that tied two storms and the trace between them into one of a week. Chosen on forecasts
+  alone, never on what fell.
+- A wet spell the 0.5" breaks up (every morning 0.1"+, 3.0"+ in all, no owed storm there in any source) is printed, for the forecaster to judge.
 - Owed: that run adds up to 3.0"+ in any ONE source. Four sources, each on its own, never added or averaged: NBM, the NWS, the European and the
   American mean of the Utah Snow Ensemble. All amounts to 0.1", as printed.
 - Read as elsewhere: NBM = the newest stored fetch's ski mornings (24 h to 6 am MT); NWS = nws_rows.pick(), morning by morning; families =
   fam_total.py's reading of the newest saved run that gives a figure. Where the lines hide each other fam_total.py gives a range. A run's
   mornings are then drawn on the one line that is visible, as the app draws them (kept inside the range), and its total is that range: owed
   when the low end is 3"+, "can't tell" when only the high end is.
-- Unknown, never "under 3": a morning with no figure, NBM older than NBM_MAX_H, an NWS grid past flow.json's stale_hours, a chart fam_total.py calls STALE.
+- Not read, always named and never taken as 0": a morning with no figure, NBM older than NBM_MAX_H, an NWS grid past flow.json's stale_hours, a chart
+  fam_total.py calls STALE. "Can't tell" only when it could matter: give each unread morning the most any other source has for it; a run through one of them
+  that then reaches 3.0"+ can't be ruled out. Nor can a morning no source was read for.
 - Held by our rows: together, our `system` rows for the site hold the source's wettest morning (either, on a tie) and at least half of its
   total. The sources start and end one storm a morning apart, so all its mornings is too much to ask; the wettest one alone would let a
   one-day row pass for a storm of three or more.
@@ -32,6 +37,7 @@ import json
 import pathlib
 import sys
 import tempfile
+from collections import Counter
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -43,8 +49,9 @@ from brief_visual import NAMES  # noqa: E402
 
 SITES = tuple(ft.uf.SITES)      # the seven scored resorts
 TARGHEE = "GTFM"
-OWED_IN, WET_IN, DAYS = 3.0, 1.0, 7
+OWED_IN, WET_IN, SPELL_IN, DAYS = 3.0, 0.5, 0.1, 7
 NBM_MAX_H = 12                  # SCAN.md "Data gaps": an input older than this is named as a gap
+SOURCES = 2 + len(ft.NAMES)
 NEVER_READ = "no family chart is read there"
 
 
@@ -124,9 +131,9 @@ def families(runs, site, mornings, now):
 
 
 # ------------------------------------------------------------------ the definition
-def storms(vals, total=None):
-    """[{first, last, total (low, high), days {morning: inches}}] of the runs of mornings at WET_IN or more whose total can reach OWED_IN."""
-    wet, out = sorted(m for m, v in vals.items() if not isinstance(v, str) and v >= WET_IN), []
+def storms(vals, total=None, least=WET_IN):
+    """[{first, last, total (low, high), days {morning: inches}}] of the runs of mornings at `least` or more whose total can reach OWED_IN."""
+    wet, out = sorted(m for m, v in vals.items() if not isinstance(v, str) and v >= least), []
     while wet:
         n = next((k for k in range(1, len(wet)) if wet[k] - wet[k - 1] > dt.timedelta(1)), len(wet))
         run, wet = wet[:n], wet[n:]
@@ -155,11 +162,23 @@ def holds(ours, storm):
     return any(days[m] == top for m in ours & set(days)) and 2 * sum(v for m, v in days.items() if m in ours) >= sum(days.values())
 
 
+def unsure(name, src):
+    """The storms source `name` might hold in its unread mornings (header, "Not read"), each with the reason they were not read."""
+    vals = src[name][0]
+    most = {m: max((x[m] for x, _ in src.values() if not isinstance(x[m], str)), default=0) for m, v in vals.items() if isinstance(v, str)}
+    return [{**s, "why": next(vals[m] for m in s["days"] if m in most)} for s in storms({**vals, **most}) if set(s["days"]) & set(most)]
+
+
+def spells(src, owed_days):
+    """The wet spells no owed storm of the site touches (header, "A wet spell")."""
+    return [{"source": n, **s} for n, (vals, total) in src.items() for s in storms(vals, total, SPELL_IN) if s["total"][0] >= OWED_IN and not owed_days & set(s["days"])]
+
+
 def find(nbm, nws, runs, now, targhee=False):
-    """{"made", "from", "to", "storms", "unread"}. nbm, nws: (stem, data) lists; runs: a runs-<season> checkout, or the reason there is none."""
+    """{"made", "from", "to", "storms", "unsure", "spells", "unread"}. nbm, nws: (stem, data) lists; runs: a runs-<season> checkout, or the reason there is none."""
     today = now.astimezone(sf.MT).date()
     mornings = [today + dt.timedelta(k) for k in range(1, DAYS + 1)]
-    out = {"made": now, "from": mornings[0], "to": mornings[-1], "storms": [], "unread": []}
+    out = {"made": now, "from": mornings[0], "to": mornings[-1], "storms": [], "unsure": [], "spells": [], "unread": []}
     for site in SITES + (TARGHEE,) * targhee:
         src = {"NBM": (read_nbm(nbm, site, mornings, now), None), "NWS": (read_nws(nws, site, mornings, now), None)}
         if site == TARGHEE:
@@ -170,11 +189,14 @@ def find(nbm, nws, runs, now, targhee=False):
             src.update(families(runs, site, mornings, now))
         for name, (vals, total) in src.items():
             out["storms"] += [{"site": site, "source": name, **s} for s in storms(vals, total)]
+            out["unsure"] += [{"site": site, "source": name, **s} for s in unsure(name, src)]
             why = {}
             for m, v in vals.items():
                 if isinstance(v, str):
                     why.setdefault(v, []).append(m)
             out["unread"] += [{"site": site, "source": name, "why": w, "mornings": ms} for w, ms in why.items()]
+        taken = {m for s in out["storms"] if s["site"] == site and s["total"][0] >= OWED_IN for m in s["days"]}
+        out["spells"] += [{"site": site, **s} for s in spells(src, taken)]
     return out
 
 
@@ -188,14 +210,15 @@ def dump(found):
             return [plain(v) for v in x]
         return x if isinstance(x, str) else round(x, 2) if isinstance(x, (int, float)) else x.isoformat()
     lines = [f'"{k}": {json.dumps(plain(found[k]))}' for k in ("made", "from", "to")]
-    lines += [f'"{k}": [' + ",".join("\n  " + json.dumps(plain(x)) for x in found[k]) + "]" for k in ("storms", "unread")]
+    lines += [f'"{k}": [' + ",".join("\n  " + json.dumps(plain(x)) for x in found[k]) + "]" for k in ("storms", "unsure", "spells", "unread")]
     return "{" + ",\n".join(lines) + "}\n"
 
 
 def load(path):
     j, day = json.loads(path.read_text(encoding="utf-8")), dt.date.fromisoformat
+    dated = lambda k: [{**s, "first": day(s["first"]), "last": day(s["last"]), "days": {day(m): v for m, v in s["days"].items()}} for s in j[k]]  # noqa: E731
     return {"made": nr.fn.parse_time(j["made"]), "from": day(j["from"]), "to": day(j["to"]),
-            "storms": [{**s, "first": day(s["first"]), "last": day(s["last"]), "days": {day(k): v for k, v in s["days"].items()}} for s in j["storms"]],
+            **{k: dated(k) for k in ("storms", "unsure", "spells")},
             "unread": [{**u, "mornings": [day(m) for m in u["mornings"]]} for u in j["unread"]]}
 
 
@@ -207,7 +230,7 @@ def text(s):
 def owed(found, log):
     """({site: [storms with no number of ours]}, {site: [those that are held]}, [what can't be settled, as text])."""
     today = found["from"] - dt.timedelta(1)
-    due, done, open_, gaps = {}, {}, [], {}
+    due, done, open_ = {}, {}, []
     ours = {s: our_mornings(log, s, today) for s in SITES + (TARGHEE,)}
     for s in found["storms"]:
         held = holds(ours[s["site"]], s)
@@ -215,17 +238,27 @@ def owed(found, log):
             (done if held else due).setdefault(s["site"], []).append(s)
         elif not held:
             open_.append(f"{NAMES[s['site']]}, can't tell: {text(s)}")
+    open_ += [f"{NAMES[s['site']]}, can't tell: {s['source']} {span(s['first'], s['last'])} ({s['why']})" for s in found["unsure"] if not holds(ours[s["site"]], s)]
+    count, blind = Counter((u["site"], m) for u in found["unread"] for m in u["mornings"]), {}
+    for (site, m), n in sorted(count.items()):
+        if n == SOURCES and m not in ours[site]:
+            blind.setdefault(site, []).append(m)
+    same = {}
+    for site, ms in blind.items():
+        same.setdefault(tuple(ms), []).append(NAMES[site])
+    return due, done, open_ + [f"{', '.join(names)}, can't tell: no source read for {dates(ms)}" for ms, names in same.items()]
+
+
+def dates(ms):
+    return ", ".join(map(label, ms)) if len(ms) < DAYS else "any morning"
+
+
+def not_read(found):
+    """Every gap as text, resorts with the same one together."""
+    gaps = {}
     for u in found["unread"]:
-        left = tuple(m for m in u["mornings"] if m not in ours[u["site"]])
-        if left:
-            gaps.setdefault((u["why"], left), {}).setdefault(u["source"], []).append(NAMES[u["site"]])
-    for (why, left), by in gaps.items():
-        who = {}
-        for source, names in by.items():
-            who.setdefault(", ".join(names), []).append(source)
-        what = "; ".join(f"{names}: {' and '.join(x)}" for names, x in who.items())
-        open_.append(f"{what} not read for {', '.join(map(label, left)) if len(left) < DAYS else 'any morning'} ({why})")
-    return due, done, open_
+        gaps.setdefault((u["source"], u["why"], tuple(u["mornings"])), []).append(NAMES[u["site"]])
+    return [f"{source}, {', '.join(names)}: {dates(ms)} ({why})" for (source, why, ms), names in gaps.items()]
 
 
 def report(found, log):
@@ -234,6 +267,9 @@ def report(found, log):
     for title, group in (("OWED, no row yet:", due), ("Held by a row of ours:", done)):
         out += [title] * bool(group) + [f"  {NAMES[site]} ({site}): " + "; ".join(map(text, xs)) for site, xs in group.items()]
     out += ["UNKNOWN, not under 3\":"] * bool(open_) + ["  " + x for x in open_]
+    seen = [f"{NAMES[s['site']]}: {text(s)}" for s in found["spells"]]
+    for title, xs in (('Not owed, for you to judge: 3"+ in a wet spell broken by a morning under 0.5":', seen), ('Not read (named as a gap, no row asked for it):', not_read(found))):
+        out += [title] * bool(xs) + ["  " + x for x in xs]
     return "\n".join(out + ["Nothing is owed."] * (not due and not done and not open_))
 
 

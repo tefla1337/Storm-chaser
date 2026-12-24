@@ -72,9 +72,18 @@ def test_three_inches_in_one_source_is_owed_and_sources_are_never_added():
     assert got(find(g=[nws(snow=[0, 0, 0, 3.2, 0, 0, 0])])) == [("NWS", 26, 26, (3.2, 3.2))]
 
 
-def test_a_morning_under_an_inch_ends_the_storm():
-    assert got(find([nbm(snow=[2, 0.9, 2, 0, 0, 0, 0])])) == []
-    assert got(find([nbm(snow=[2, 1.0, 2, 0.9, 0.9, 0, 0])])) == [("NBM", 23, 25, (5.0, 5.0))]
+def test_a_morning_under_half_an_inch_ends_the_storm():
+    assert got(find([nbm(snow=[2, 0.4, 2, 0, 0, 0, 0])])) == []
+    assert got(find([nbm(snow=[2, 0.5, 2, 0.4, 0.4, 0, 0])])) == [("NBM", 23, 25, (4.5, 4.5))]
+    assert got(find([nbm(snow=[0.4] * 7)])) == []                                            # a week of traces
+
+
+def test_a_wet_spell_a_drier_morning_breaks_is_printed_not_owed():
+    said = lambda *a: "Alta: NBM 5.4\" Fri 12/25 to Sun 12/27" in o.report(find(*a), []).partition("Not owed, for you to judge")[2]  # noqa: E731
+    broken = nbm(snow=[0, 0, 2.9, 0.4, 2.1, 0, 0])
+    assert said([broken]) and due(find([broken])) == []
+    assert not said([broken], [nws(snow=[0, 0, 3.0, 0, 0, 0, 0])])                           # owed there already
+    assert not find([nbm(snow=[0, 0, 2.9, 0, 2.1, 0, 0])])["spells"]                         # a dry morning between: two spells
 
 
 def test_two_storms_in_a_week_are_two_numbers():
@@ -104,7 +113,7 @@ def test_hidden_lines_give_a_total_that_may_not_settle_it():
     low, high = got(f, "JHRV")[0][3]
     assert low < 3 <= high and due(f, site="JHRV") == []
     assert any("Jackson, can't tell: European" in x for x in o.owed(f, [])[2])
-    assert not any("can't tell" in x for x in o.owed(f, [row("2026-12-26", "2026-12-26", "JHRV")])[2])
+    assert not any("Jackson" in x for x in o.owed(f, [row("2026-12-26", "2026-12-26", "JHRV")])[2])
     # a flat hidden line is dry mornings, though each could hold 1.5": no week-long storm
     f = find(charts=[("JHRV", chart(0, ecmwf=[6, 0, 0, 0, 0, 0, 0], gefs=[6, 0, 0, 0, 0, 0, 0], shared=range(10, 30)))])
     assert [(s[1], s[2]) for s in got(f, "JHRV")] == [(23, 23)] * 2
@@ -115,7 +124,7 @@ def test_a_missing_or_stale_source_is_unknown_never_under_three():
     assert f["storms"] == [] and {(u["source"], len(u["mornings"])) for u in f["unread"] if u["site"] == "CLN"} == {
         ("NBM", 7), ("NWS", 7), ("European", 7), ("American", 7)}
     text = o.report(f, [])
-    assert "UNKNOWN, not under 3" in text and "Nothing is owed" not in text
+    assert "UNKNOWN, not under 3" in text and "Snowmass, Steamboat, can't tell: no source read for any morning" in text and "Nothing is owed" not in text
     f = find([nbm(snow=[5] * 7, run="2026-12-22T04:00:00+00:00")], [nws(snow=[5] * 7, update="2026-12-22T01:00:00+00:00")],
              [("JHRV", chart(gefs=[5] * 7, run="2026122012"))])
     why = " ".join(u["why"] for u in f["unread"])
@@ -123,18 +132,54 @@ def test_a_missing_or_stale_source_is_unknown_never_under_three():
     assert {u["why"] for u in o.find([], [], "could not fetch runs", NOW)["unread"] if u["source"] == "European"} == {"could not fetch runs"}
 
 
-def test_a_gap_ends_the_storm_and_is_named_unless_a_row_holds_it():
-    f = find([nbm(snow=[0, 2, None, 2, 0, 0, 0])])
-    gap = [u for u in f["unread"] if u["site"] == "CLN" and u["source"] == "NBM"]
-    assert got(f) == [] and [m.day for u in gap for m in u["mornings"]] == [25]
-    said = lambda *r: any("Alta" in x and "NBM" in x for x in o.owed(f, list(r))[2])  # noqa: E731
-    assert said() and not said(row("2026-12-24", "2026-12-26"))
+def test_a_gap_asks_for_a_row_only_where_it_could_hide_three_inches():
+    asks = lambda f, *r: [x for x in o.owed(f, list(r))[2] if "Alta" in x and ("NBM" in x or "no source" in x)]  # noqa: E731
+    gap = nbm(snow=[0, 2, None, 0, 0, 0, 0])
+    f = find([gap], [nws(snow=[0, 0, 1.0, 0, 0, 0, 0])])                                     # 2.0", then up to 1.0"
+    assert got(f) == [] and asks(f) == ["Alta, can't tell: NBM Thu 12/24 to Fri 12/25 (no figure)"]
+    assert asks(f, row("2026-12-24", "2026-12-24")) == []                                    # the same rule holds it
+    f = find([gap], [nws(snow=[0, 0, 0.9, 0, 0, 0, 0])])                                     # 2.9" at most
+    assert asks(f) == [] and "NBM, Alta: Fri 12/25 (no figure)" in o.report(f, []).partition("Not read (")[2]
+    f = find([nbm(snow=[0, 0, 0, 2, 1, 0, None])], [nws()])                                  # an unread morning away from the storm
+    assert asks(f) == []
+    f = find([nbm(snow=[0] * 6 + [None])], [nws(snow=[0] * 6)])                              # no source has Dec 29
+    assert asks(f) == ["Alta, can't tell: no source read for Tue 12/29"] and asks(f, row("2026-12-29", "2026-12-29")) == []
+
+
+def test_the_first_morning_is_tomorrow_in_mountain_time():
+    f = find([nbm(snow=[4] + [0] * 6)], now=dt.datetime(2026, 12, 23, 0, 25, tzinfo=UTC))    # 5:25 pm MST, Dec 22
+    assert (f["from"], f["to"]) == (D(23), D(29)) and got(f) == [("NBM", 23, 23, (4, 4))]
+
+
+def test_a_family_run_newer_than_now_is_not_read():
+    late = [("JHRV", chart(gefs=[0, 0, 5, 0, 0, 0, 0])), ("JHRV", chart(gefs=[0] * 7, run="2026122218"))]
+    assert got(find(charts=late), "JHRV") == [("American", 25, 25, (5, 5))]
+
+
+def test_a_window_that_shrinks_leaves_the_older_number_graded():
+    """Why SCAN.md says a window never shrinks: final_calls and the standing forecast's rule, on one storm's three rows."""
+    def graded(first, *rest):
+        rows = [dict(row(a, b, issued=i, ml=ml), snow_lo="1", snow_hi="20", writer="m/am@10:10") for i, a, b, ml in (first, *rest)]
+        xs = [{"site": "CLN", "issued": r["issued"], "a": o.sf.snow_window(r)[0], "b": o.sf.snow_window(r)[1], "ml": r["snow_ml"], "_i": i} for i, r in enumerate(rows)]
+        was, o.sf.STANDING_START = o.sf.STANDING_START, dt.date(2026, 12, 1)
+        try:
+            return [x["ml"] for x in o.sf.final_calls(xs, "a", "b")[1]], [rows[i]["snow_ml"] for i in o.sf.standing(rows)]
+        finally:
+            o.sf.STANDING_START = was
+    d22, d23 = ("2026-12-22", "2026-12-26", "2026-12-27", "6"), ("2026-12-23", "2026-12-26", "2026-12-28", "7")
+    assert graded(d22, d23, ("2026-12-25", "2026-12-26", "2026-12-27", "14"))[0] == ["7"]    # the reviewer's case
+    assert graded(d22, d23, ("2026-12-25", "2026-12-26", "2026-12-28", "14")) == (["14"], ["14"])
+    early = ("2026-12-23", "2026-12-25", "2026-12-27", "7")                                  # grown at the front
+    assert graded(d22, early, ("2026-12-24", "2026-12-26", "2026-12-27", "14")) == (["7"], ["7"])
+    assert graded(d22, early, ("2026-12-24", "2026-12-25", "2026-12-27", "14")) == (["14"], ["14"])
+    assert graded(d22, ("2026-12-24", "2026-12-26", "2026-12-28", "14"), ("2026-12-26", "2026-12-29", "2026-12-29", "2"))[1] == ["14", "2"]     # falling: added morning alone
 
 
 def test_a_row_holds_a_storm_with_its_wettest_morning_and_half_its_total():
     f = find([nbm(snow=[0, 1, 2, 4, 3, 0, 0])])                  # 10" over Dec 24 to 27, the wettest Dec 26
     assert due(f, row("2026-12-26", "2026-12-27")) == []
     assert due(f, row("2026-12-26", "2026-12-26")) == [("NBM", 24)]            # the wettest alone, 4 of 10
+    assert due(find([nbm(snow=[0, 0, 2, 4, 2, 0, 0])]), row("2026-12-26", "2026-12-26")) == []      # 4 of 8: half is enough
     assert due(f, row("2026-12-24", "2026-12-25")) == [("NBM", 24)]            # not the wettest
     assert due(f, row("2026-12-24", "2026-12-25"), row("2026-12-26", "2026-12-26")) == []      # two rows between them
     assert due(f, row("2026-12-26", "2026-12-27", ml="0")) == []               # 0" is an answer

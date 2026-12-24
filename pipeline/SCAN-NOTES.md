@@ -362,9 +362,13 @@ Rewritten Dec 23 2026 on his notes about the app; no method bump (it logs no amo
 
 #### Owed a number
 - Aybars, Dec 24 2026 (decision card, "Yes, 3' or more"). On Dec 23 Alta had no number for the Dec 26 to 28 reports while NBM, the European and the American each had 6" or more there; had it surprised, no score would have shown it.
-- Replayed on the six updates of Dec 21 to 23: 2, 2 and 1 more rows a day, all from the 10 am update, and one window a morning wider at Jackson (one day) and Steamboat (two days). The table: the PR that added `owed.py`.
+- Replayed on the six updates of Dec 21 to 23: 2, 4 and 3 more rows a day, and Steamboat's window a morning wider on two days; up to 3 more where a chart's hidden lines leave it open. The table: the PR that added `owed.py`.
+- **0.5" a morning, not 1" (review, Dec 24):** at 1", 13 of 156 NBM and NWS wet spells of 3"+ (Dec 18 to 23) had no owed storm in that source; at 0.5", 6, and those are printed when nothing else is owed there. Any snow at all
+  would catch every one, but with rows at three more resorts than 1" on Dec 22 and four on Dec 23, and storms of six and seven mornings. At 1" the same replay gave 2, 2 and 1 rows.
 - **Why widen, not add:** the scorer groups rows that share a morning into one storm, and grades only a row that covers all of it. On the Dec 24 log, a Steamboat row for Dec 23 and 24, issued with the storm already under
   way, would have cost that storm its final call; one for the added morning alone does not.
+- **Why a window never shrinks:** three rows for one storm, 6" on two mornings, 7" on three, then 14" on two again: the scorer's final call was the stale 7" (review, Dec 24). From the standing forecast's start a dropped first morning does the same.
+  Holds for every row of ours, not just owed ones; `brief_check.py` checks it. The real log has it on Dec 14 and 15.
 - **What it does to the scores:** low numbers that verify low enter "every row" and the storms line and lift their hit rate, as dry days do. The 3"+ and 6"+ slices take them only when 3" or 6" was forecast or fell, so a brush-by that surprises now counts there as a miss.
 
 #### Single-morning number

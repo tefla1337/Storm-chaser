@@ -11,7 +11,7 @@ clearly our call for a named resort); each amount's band and odds as
 band_score.py makes them ("report alone" beside a single morning's), and no ranged amount without a row; the current method label; a decisions.csv
 call behind each GO, WATCH or SKIP in "On the radar"; no decisions.csv row of today timed later than now (MT); a system-day row where Write step 4 asks for one,
 and inside 60 h a line naming the resort with "after the lifts close" (that it is there, not its number); no refused live/timing.csv row; `nws` rows;
-a number of ours for every resort live/owed.json says is owed one (owed.py; both updates); TODO's verify line and a live/ file for open calls; the radar.md
+a number of ours for every resort live/owed.json says is owed one (owed.py; both updates); a window that dropped a morning still ahead; TODO's verify line and a live/ file for open calls; the radar.md
 line; inputs.json; at a GO, an avalanche and a road line (--afternoon: only for a GO with a day after today); an avalanche line for a Tier 1-2 WATCH 0 to 3 days out; a Colorado line per resort on a day its pages showed snow;
 "Blend" where NBM is meant; yesterday's afternoon update (daily through PRACTICE_END). --afternoon checks the update.
 """
@@ -406,8 +406,8 @@ class Check:
         found = ow.load(path) if path.exists() else None
         made = found and found["made"].astimezone(sf.MT)
         of_pm = bool(found) and made.date() == self.issued and made.hour >= 16      # 10 am starts by 3 pm, the other at 5:15
-        if of_pm and not self.pm:
-            return                                                                  # the evening's file took the morning's place
+        if of_pm and not self.pm and self.update:
+            return                                                                  # the evening's file took the morning's place; no update yet: a late 10 am one
         if not found or made.date() != self.issued or self.pm and not of_pm:
             if not (self.pm and self.now.date() == self.issued and self.now.hour >= 21):     # started too late: it writes no rows
                 self.miss("live/owed.json is not from this update: run python3 pipeline/owed.py and log a row for each resort it names")
@@ -416,7 +416,23 @@ class Check:
         for site, storms in due.items():
             self.miss(f"{NAMES[site]}: owed a number, no row of ours holds {'; '.join(map(ow.text, storms))}")
         if unknown:
-            self.hand('3"+ can\'t be ruled out where a source was not read: ' + "; ".join(unknown))
+            self.hand('3"+ can\'t be ruled out: ' + "; ".join(unknown))
+
+    def windows(self):
+        """A window of ours keeps its mornings while they are all ahead (SCAN.md Write step 4, "Window"): dropped ones would leave the older, wider row graded."""
+        if self.day < OWED_FROM:
+            return
+        rows = [(r, sf.snow_window(r)[:2]) for r in bs.read_forecasts(self.main) if sf.source_of(r) == "system" and sf.num(r.get("snow_ml")) is not None
+                and r["issued"].strip() <= self.day and (self.pm or r["issued"].strip() != self.day or not is_pm(r))]
+        seen = []
+        for k, (r, w) in reversed(list(enumerate(rows))):
+            if r["issued"].strip() != self.day or any(s == r["site"] and sf.share_morning(w, x) for s, x in seen):
+                continue
+            seen.append((r["site"], w))
+            old = [x for q, x in rows[:k] if q["site"] == r["site"] and x[0] > self.issued and sf.share_morning(w, x)]
+            whole = min([w[0]] + [x[0] for x in old]), max([w[1]] + [x[1] for x in old])
+            if whole != w:
+                self.miss(f"{NAMES[r['site']]} {w[0]}..{w[1]}: an earlier window of ours held more mornings, still ahead; log it for {whole[0]}..{whole[1]}, or the older number is graded")
 
     def open_calls(self):
         todo = (self.main / "TODO.md").read_text(encoding="utf-8")
@@ -538,7 +554,7 @@ class Check:
             self.miss(f"yesterday's brief ({y}) has no afternoon update")
 
     def run(self):
-        for f in (self.layout, self.opening, self.method, self.amounts, self.decisions, self.times, self.single_morning, self.timing, self.nws, self.owed, self.open_calls, self.go_lines, self.colorado_lines,
+        for f in (self.layout, self.opening, self.method, self.amounts, self.decisions, self.times, self.single_morning, self.timing, self.nws, self.owed, self.windows, self.open_calls, self.go_lines, self.colorado_lines,
                   self.files):
             try:
                 f()
