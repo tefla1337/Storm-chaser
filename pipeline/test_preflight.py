@@ -194,6 +194,31 @@ def test_forecasts():
     one("no longer pair up", (F, "; rebuilt ", "; re-built "))
 
 
+def test_a_label_the_scorer_refuses_is_named_the_day_it_is_written():
+    n, row = last(F)
+    put = lambda run: (F, None, row.rpartition("/")[0] + f"/{run}\n") if "/" in row.rpartition(",")[2] else (F, None, row.rpartition(",")[0] + f",opus-5.6/{run}\n")  # noqa: E731
+
+    def says(run_, start=None, now=NOW):
+        with mock.patch.object(pf.sf, "STANDING_START", start):
+            return [x for x in run(put(run_), now=now) if "never grade" in x]
+    day = dt.date(2026, 12, 23)
+    assert row.startswith("2026-12-23,")
+    for label, end in (("am@10:02", "end it /scan "), ("pm@17:21", "end it /afternoon "), ("am", "end it /scan ")):
+        out = says(label)
+        assert len(out) == 1 and f"{F} line {n + 1}:" in out[0] and end in out[0] and f"ends /{label} and STANDING_START" in out[0] and "is not set" in out[0], out
+        assert "is 2026-12-24" in says(label, day + dt.timedelta(1))[0], "dated before the start"
+        assert says(label, day) == [], "graded from the start on"
+    for good in ("scan", "afternoon", "chat@12:00"):
+        assert says(good) == [], good
+    for start in (None, day):
+        assert "take the row out" in says("5am@03:50", start)[0], "no amount from the early check is ever graded"
+    # still this update after midnight; from the next day on it is the scorecard's to list, and no later run turns red over it
+    assert says("pm@17:21", now=pf.ad.when("2026-12-24T09:30Z")) and says("pm@17:21", now=pf.ad.when("2026-12-24T04:40Z"))
+    assert says("pm@17:21", now=pf.ad.when("2026-12-24T17:00Z")) == []
+    with mock.patch.object(pf.sf, "split_slips", lambda rows: (rows, [])):
+        assert says("am@10:02") == [], "the scorer's own rule decides"
+
+
 def test_decisions():
     n, row = last(D)
     good = "call,2026-12-23,10:30,Jackson,JHRV,,2026-12-31,2027-01-02,,WATCH,low,1,m9,opus-5.5/scan,,,,\n"
