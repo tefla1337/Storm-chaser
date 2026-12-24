@@ -111,7 +111,7 @@ Because.
 ### Next ski day (Thu 12/24)
 Alta.
 ### Ahead
-- **Thu 12/31 · Alta (Tier 2): WATCH** decide Saturday. **Question:** Sarah?
+- **Thu 12/31 · Alta (Tier 2): WATCH** decide Saturday. **Question:** Solo?
 ### Surprise
 x
 ## Wyoming (2026-12-22, afternoon)
@@ -143,7 +143,7 @@ def test_state_sections_and_the_radar_made_from_them():
     assert s["utah"]["next"] == "Alta." and s["utah"]["nextDay"] == "Thu 12/24" and s["utah"]["pm"]
     assert sorted(odd) == ["Idaho (2026-12-23)", "Utah, Surprise", "Wyoming (2026-12-22, afternoon)"], odd
     assert [(x.get("where"), x.get("call"), x.get("plain")) for x in b["rows"]] == [("Alta", "WATCH", None), ("Steamboat", "", None), (None, None, "odd bullet")], b["rows"]
-    assert b["rows"][0]["ask"] == "Sarah?"
+    assert b["rows"][0]["ask"] == "Solo?"
     (d / "live" / "briefs" / "2026-12-23.md").write_text("# x\n\n**Lead.**\n\n## On the radar\n- **Fri · Copper: GO.** go.\n", encoding="utf-8")
     b = ad.brief(d)
     ad.words(d, DAY, b)
