@@ -1067,6 +1067,8 @@
         return hi > lo ? `<small>${lo}–${hi}"</small>` : "";
       },
       names = (list) => list.map((c) => esc(D.sites[c].name)).join(", "),
+      end = new Date(`${D.short.d}T12:00Z`),
+      hours = `${mt(new Date(end - 864e5))} to ${mt(end)}`,
       day = `${wd(D.short.d)} ${md(D.short.d)}`,
       models = [
         ["hrrr", "HRRR"],
@@ -1091,11 +1093,11 @@
         `${runs} Hours before a run began come from an earlier run${has("rrfs") ? " and add no spread" : ""}.`,
       ].filter(Boolean);
     let body;
-    if (!models.length) body = `<p class="sub">No short-range run is in for ${day}'s report.</p>`;
+    if (!models.length) body = `<p class="sub">No short-range run is in for ${day}'s morning report.</p>`;
     else if (two && at.every((c) => x(c).rrfs < 0.2 && x(c).hrrr < 0.2))
-      body = `<p class="sub">No new snow by ${day}'s report in either short-range model.</p><p class="small">${runs}</p>`;
+      body = `<p class="sub">No new snow for ${day}'s morning report in either short-range model.</p><p class="small">${runs}</p>`;
     else
-      body = `<p class="sub">New snow by ${day}'s report from ${two ? "two short-range models" : "one short-range model"}, not our forecast.</p>
+      body = `<p class="sub">New snow for ${day}'s morning report, from ${two ? "two short-range models" : "one short-range model"}. Not our forecast.</p>
       <table class="tbl short"><thead><tr><th></th>${models.map(([, name]) => `<th class="n">${name}</th>`).join("")}</tr></thead><tbody>${at
         .map(
           (c) =>
@@ -1103,7 +1105,7 @@
         )
         .join("")}</tbody></table>
       ${line ? `<p class="small" style="margin-top:12px">${line}</p>` : ""}<details><summary>Where these come from</summary><p class="small">${more.join(" ")}</p></details>`;
-    return `<section class="band"><h2>Short range</h2>${body}</section>`;
+    return `<section class="band"><h2>Short range</h2><h3 style="margin-top:8px">24 hours, ${hours}</h3>${body}</section>`;
   }
 
   /* What each stake reported on the last mornings, and how our last finished call did, for one state. */
