@@ -13,6 +13,9 @@ without new evidence, and name the line you're challenging when you do.
 
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
+## 2026-12-24
+- A tool he starts by hand takes pictures of the snow stake cam pages on his own PC ("Ok setup an action to take a screenshot of those pages then. And I'll run it"). → `tools/stakes/`
+
 ## 2026-12-23
 - The early check estimates snow stakes by eye off the cams ("You could view the ski areas snow stake and estimate visually"), experimental. It reads Copper, Snowbird and Jackson by itself ("This is personal use, use the Jackson cam", 8:04 pm); every other resort only from pictures he takes himself. → `pipeline/stake_cams.py`, `pipeline/SCAN-EARLY.md` "The stake"
 - The ski-morning check runs at about 4 am, not 5:07 or 5:45 ("The early check run on ski days should honestly be at like 4am or something"), because bad roads come with the snow: "Out the door by like 515am if it's a proper snow day. Earlier if I'm chasing Aspen especially." GO days only ("it only needs to be for GO days since that is usually decided the night before and just confirmed in the morning (or decided for what resort since often times the CO resorts closest to Denver are dependent on just small differences)", PR 190, 8:03 pm). On editing the scheduled tasks' prompts by hand: he hasn't, and doesn't have time ("I don't have time") (both via the project chat, 7:01 pm). Our inference, not his words: don't ask him again, since `SCAN.md` already overrides the prompts. → `pipeline/SCAN-EARLY.md`
