@@ -309,7 +309,7 @@ Paste a line it prints unchanged in `## Notes`; it moves no number of ours. Noth
 Once a day, in the first update, after the day's rows: `python3 pipeline/issue_record.py`. Paste the line it prints in `## Notes` and commit the `live/briefs/<date>.inputs.json` it writes. It fails: write the line by hand from the manifests and say so in Data gaps. Never rerun it: that day's rows are held against it.
 
 #### Nothing personal
-The app and this repo are public. No file a run writes (words, brief, `live/` logs, season note, row notes, commit message) says who is coming, gives a name other than Aybars's or a forecaster's, or mentions booking dates, holds or lodging. Say "a longer trip" or "Tier 1". The rest goes only in the [final message](#write-step-8-final-message).
+The app and this repo are public. No file a run writes (words, brief, `live/` logs, season note, row notes, commit message) names a companion: say "with company". No confirmation number or payment detail either. **Lodging is welcome:** with a trip in play, holds, booking dates and cancellation deadlines go in the words, under Ahead.
 
 #### Warnings
 For every word he reads, the overview and the early check's message too (Aybars, Dec 24 2026). Keep a warning or an uncertainty only if it is **specific to this situation** and **not common knowledge** for an experienced skier, storm chaser and weather enthusiast without formal training. Then name what is uncertain in this setup and what will settle it, and when. Never a generic line: models can't be trusted this far out, there is always uncertainty, an open road can close. Nothing specific: say nothing.
@@ -325,7 +325,7 @@ For the state detail; the overview has its own rules below.
 - **6"+ calls at Alta or the Steamboat summit:** until six such days are scored, say in Why, once a storm, in one clause and with no caveat after it, that our three biggest reports there so far came in at about double our call. It moves no number.
 - **Our number above NBM the day before:** name the evidence for it (`model-trust.md`, "NBM calling 6""). At the five resorts of [Tomorrow morning's start](#tomorrow-mornings-start), our number off the average, up or down: name it.
 - **Length:** whatever the day needs. **A quiet day is not a short one:** the setup, the long range and every state's parts are still written.
-- **Questions:** at most one or two a day. One about company or bookings goes only in the final message, with one neutral line in Notes for the count: `Asked: companion for New Year's (2nd time)`. One asked on two days with no answer is not asked again: state the default you assume, in the place the question went. **Asked before?** `grep -rohi "asked: [^(]*([^)]*)" live/updates` lists those lines; for any other, or one from before Dec 24, `grep -rlsi "<its key words>" live/updates live/briefs`. One date, one ask. "Did you ski" keeps its own rule (step 3).
+- **Questions:** at most one or two a day. One about company says "with company", never a name. One asked on two days with no answer is not asked again: state the default you assume, in the place the question went. **Asked before?** `grep -rlsi "<its key words>" live/updates live/briefs`. One date, one ask. "Did you ski" keeps its own rule (step 3).
 - **Tier 1–2 items: my own call before any question:** "In your shoes: I'd go / I'd save the trip", with the reason, including what spending one of the season's few trips costs now (`chase-rules.md`, season-level bar). Say "this is the trip" only when the setup earns it.
 - **How rare** (a storm worth talking about): the marks it reaches ([Rarity](#rarity)), then what that means for this season so far and what is left of it.
 
@@ -464,7 +464,7 @@ With every row and word written, in this order:
 His phone shows the first line. In this order:
 1. A GO or a new WATCH, if there is one: call, place, day. Then the What changed sentence.
 2. The Headline (5:15 pm: the Next ski day's first sentence for each state that has one).
-3. Any question and the "Did you ski" line. **Only here:** who is coming, and bookings. With a Tier 1 or 2 trip in play, say whether now is a sensible time to hold a bed that cancels free, how he travels (`chase-rules.md`), and what the cancellation deadline would force.
+3. Any question and the "Did you ski" line. With a Tier 1 or 2 trip in play, here and under Ahead, say whether now is a sensible time to hold a bed that cancels free, how he travels (`chase-rules.md`), and what the cancellation deadline would force.
 4. The app: `https://tefla1337.github.io/Storm-chaser/`. Through Jan 2 also the brief's GitHub link.
 
 ## The 5:15 pm update (17:17 MT)
