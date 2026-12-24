@@ -13,7 +13,7 @@ mountain. It never touches GO / WATCH / SKIP and is not for the backcountry.
   and `care` with the plan, always; `ok` is false, and the plan empty, when there is no fresh forecast (unless `&day=` picks one by hand). Hours 16 to 23 mean the
   evening before. `make/em2.js` and `em3.js` test it.
 - **Moving wind:** `<mountain>-flow.png` from `make/flow.py`; rules, station checks and what failed in `make/RULE-9.md`. The lines are a sketch and no plan uses
-  them. `make/solver/` holds the slower WindNinja runs that did worse and are not used.
+  them. `make/solver/` holds the slower WindNinja runs that did worse and are not used. The lines are stretched over each mountain's own range on purpose. Every hour shows its wind; the sun is the small dial under the compass.
 - **Finished drawing:** the map canvas gets `data-drawn="<key>"` (without the part after the colon).
 - **Our forecast:** the page reads `../data/storm.json` (hourly wind, snow, sun and temperature for the top of each mountain) and sets the
   wind and kind of day from it; rules in `make/RULE-6.md` and, for the wind, `make/RULE-7.md` (each snowy hour is scored by its own wind).

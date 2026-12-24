@@ -1,0 +1,13 @@
+maroon 2019-04-07 10595 cells, 103 squares; T S M H N after sun [0.408 0.43  0.457 0.411 0.516] before sun [0.453 0.465 0.493 0.418 0.545] | turned maps beaten [5, 6, 6, 0, 6] | mix: deepest third over thinnest 2.51
+east 2018-03-31 10773 cells, 95 squares; T S M H N after sun [0.459 0.5   0.514 0.371 0.54 ] before sun [0.501 0.532 0.549 0.371 0.564] | turned maps beaten [6, 7, 7, 0, 7] | mix: deepest third over thinnest 2.20
+east 2019-04-07 12250 cells, 102 squares; T S M H N after sun [0.411 0.485 0.485 0.42  0.537] before sun [0.478 0.535 0.541 0.419 0.577] | turned maps beaten [6, 7, 6, 2, 6] | mix: deepest third over thinnest 1.98
+taylor 2018-03-30 11948 cells, 106 squares; T S M H N after sun [0.611 0.58  0.63  0.375 0.644] before sun [0.637 0.597 0.65  0.383 0.66 ] | turned maps beaten [6, 7, 6, 2, 7] | mix: deepest third over thinnest 3.96
+taylor 2019-04-08 6512 cells, 75 squares; T S M H N after sun [0.509 0.501 0.546 0.376 0.575] before sun [0.502 0.498 0.543 0.376 0.574] | turned maps beaten [6, 6, 6, 0, 7] | mix: deepest third over thinnest 2.21
+M-T {'maroon': np.float64(0.049), 'east': np.float64(0.065), 'taylor': np.float64(0.028)} mean +0.0471 90% range +0.039 to +0.055
+S-T {'maroon': np.float64(0.022), 'east': np.float64(0.058), 'taylor': np.float64(-0.02)} mean +0.0201 90% range +0.003 to +0.034
+S-M {'maroon': np.float64(-0.026), 'east': np.float64(-0.007), 'taylor': np.float64(-0.048)} mean -0.0270 90% range -0.037 to -0.018
+N-M {'maroon': np.float64(0.059), 'east': np.float64(0.039), 'taylor': np.float64(0.021)} mean +0.0398 90% range +0.028 to +0.052
+H-N {'maroon': np.float64(-0.105), 'east': np.float64(-0.143), 'taylor': np.float64(-0.233)} mean -0.1605 90% range -0.183 to -0.134
+DECISION 2: the mix stays, item closes
+ALSO: hollows in place of the simulation is a proposal
+Score M at new places: {'maroon': (0.46, 6), 'east': (0.5, 7), 'taylor': (0.59, 6)} {'maroon': True, 'east': True, 'taylor': True} CONFIRMED
