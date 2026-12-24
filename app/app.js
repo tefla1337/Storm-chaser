@@ -1616,8 +1616,106 @@
       .join("")}<line x1="0" x2="${W}" y1="${H}" y2="${H}" stroke="var(--line)"/></g>`;
   }
 
+  /* ---- the morning of a GO day (#go): one file, written by the early check ----
+     live/early.json straight from GitHub (a build of this site takes minutes more), then this site's copy, then the last one this phone opened.
+     Until the check writes it, a real morning worked through afterwards. Amounts are inches; ranges are HRRR's and NBM's, already rounded by snow_hours.py.
+       day, asof, from ("3 am": where the hours still to come start), gauge ["4 pm", "3 am"]
+       pick {call, name, site, leave, why}   rival {name, say, button, url} or null
+       resorts [{site, name, gauge_in, more {"9","12","16"}: [low, high] from `from`, tapers, stake null or {in: [low, high], since}}]; null = not read
+       drive {say, places [{name, on, now, temp_f, hours {from, hrrr[], nbm[]}, home {hrrr, nbm}}], alert {what, where, more} or null}
+       avalanche {level, word, where} or null   unread [words] */
+  const GO_FILES = ["https://raw.githubusercontent.com/tefla1337/Storm-chaser/main/live/early.json", "data/early.json"];
+  async function goFile() {
+    for (const u of GO_FILES)
+      try {
+        const r = await fetch(u, { cache: "no-cache", signal: AbortSignal.timeout(6000) });
+        if (!r.ok) continue;
+        const e = await r.json();
+        store.set("go", JSON.stringify(e));
+        return e;
+      } catch {
+        /* the next one */
+      }
+    return JSON.parse(store.get("go")) || (await getJSON("assets/go-dec22.json"));
+  }
+  const goSpan = ([a, b], u = '"') => (b === 0 ? "None" : a === b ? `about ${a}${u}` : `${a}–${b}${u}`);
+  /* One hour on the road. Under 0.1" in both is flurries (snow_hours.py QUIET_IN); one model alone at 0.1" or more is "maybe". */
+  function roadHour(h, n) {
+    if (h == null || n == null) return ["", "Not read"];
+    const [a, b] = [Math.min(h, n), Math.max(h, n)].map((x) => Math.round(x * 10) / 10);
+    if (Math.max(h, n) < 0.02) return ["", "None"];
+    if (Math.max(h, n) < 0.1) return ["f", "Flurries", 'under 0.1"'];
+    if (Math.min(h, n) < 0.1) return ["m", "Maybe", `up to ${b}"`];
+    return [b >= 0.5 ? "h" : "s", "Snow", a === b ? `${a}"` : goSpan([a, b])];
+  }
+  const clock12 = (h) => `${h % 12 || 12}`;
+  function goPage(e) {
+    const late = e.day !== mtDay(Date.now()),
+      off = e.pick.call !== "GO",
+      top = Math.max(1, ...e.resorts.flatMap((r) => [r.gauge_in || 0, ...Object.values(r.more || {}).map((x) => x[1])])),
+      w = (x) => `${((100 * x) / top).toFixed(1)}%`,
+      row = (title, when, cell) =>
+        `<h3>${title} <span>${when}</span></h3><div class="g3">${e.resorts.map((r) => `<div${r.site === e.pick.site ? ' class="on"' : ""}>${cell(r)}</div>`).join("")}</div>`,
+      more = (k) => (r) => {
+        const v = r.more?.[k];
+        return v ? `<b>${goSpan(v)}</b><i class="bar"><i class="may" style="width:${w(v[1])}"></i><i class="sure" style="width:${w(v[0])}"></i></i>` : `<small>Not read</small>`;
+      },
+      stakes = e.resorts.some((r) => r.stake),
+      d = e.drive,
+      home = d.places.map((p) => [p.name, p.home && [p.home.hrrr, p.home.nbm]]).filter(([, v]) => v && Math.max(...v) >= 0.25),
+      half = (x) => Math.round(x * 2) / 2,
+      link = (u, t) => (/^https:\/\//.test(u || "") ? `<a class="btn" href="${esc(u)}">${esc(t)}</a>` : "");
+    return `<section class="band go">
+      ${late ? `<p class="late"><b>Not today's.</b> This is ${fmt(day(e.day), { weekday: "long", month: "short", day: "numeric" })}.${e.example ? ` ${esc(e.example)}.` : ""}</p>` : ""}
+      <p class="stamp">${wd(e.day)} ${md(e.day)}, as of ${mt(e.asof, { hour: "numeric", minute: "2-digit" }).replace(/\s?[AP]M/, (x) => " " + x.trim().toLowerCase())}</p>
+      <h1>${off ? "Stay home" : `<span class="sign GO">GO</span> ${esc(e.pick.name)}`}</h1>
+      ${off ? "" : `<p class="leave">${e.pick.leave === "now" ? "Leave now" : `Leave by ${esc(e.pick.leave)}`}</p>`}
+      <p>${esc(e.pick.why)}</p>
+      ${e.rival ? `<div class="rival"><p>${esc(e.rival.say)}</p>${link(e.rival.url, e.rival.button)}</div>` : ""}
+      <div class="g3 names">${e.resorts.map((r) => `<div${r.site === e.pick.site ? ' class="on"' : ""}>${esc(r.name)}</div>`).join("")}</div>
+      ${row("Deeper at the gauge", `${esc(e.gauge[0])} to ${esc(e.gauge[1])}`, (r) => (r.gauge_in == null ? "<small>Not read</small>" : `<b>${r.gauge_in > 0 ? `${g(r.gauge_in)}"` : "None"}</b><i class="bar"><i class="got" style="width:${w(Math.max(0, r.gauge_in))}"></i></i>`))}
+      ${row("More to come", `${esc(e.from)} to 9 am`, more("9"))}
+      ${row("More to come", `${esc(e.from)} to noon`, more("12"))}
+      ${row("More to come", `${esc(e.from)} to 4 pm`, more("16"))}
+      ${row("Tapers", "", (r) => (r.tapers ? `<span class="t">${esc(r.tapers)}</span>` : "<small>Not read</small>"))}
+      ${stakes ? row("Stake, by eye", "", (r) => (r.stake ? `<b>${goSpan(r.stake.in)}</b><small>since ${esc(r.stake.since)}</small>` : "<small>Not read</small>")) : `<p class="small">Snow stakes: not read.</p>`}
+    </section>
+    <section class="band panel go">
+      <h2>The drive</h2>
+      <p class="say">${esc(d.say)}</p>
+      ${d.alert ? `<p class="alert"><b>${esc(d.alert.what)}</b>${d.alert.more ? `, ${esc(d.alert.more)}` : ""}. ${esc(d.alert.where)}.</p>` : ""}
+      <p class="road">${link("https://www.cotrip.org", "Road status on COtrip")}</p>
+      <div class="strip hrs">${(d.places[0]?.hours.hrrr || []).map((_, i) => `<span>${clock12(d.places[0].hours.from + i)} am</span>`).join("")}</div>
+      ${d.places
+        .map(
+          (p) => `<div class="pl"><h3>${esc(p.name)}${p.on ? ` <span>${esc(p.on)}</span>` : ""}</h3>${p.temp_f ? `<em>${p.temp_f[0]} to ${p.temp_f[1]}°F</em>` : ""}</div>
+      <div class="strip">${p.hours.hrrr
+        .map((h, i) => roadHour(h, p.hours.nbm[i]))
+        .map(([c, a, b]) => `<div class="${c}">${a}${b ? `<small>${b}</small>` : ""}</div>`)
+        .join("")}</div>${p.now ? `<p class="now">${esc(p.now)}.</p>` : ""}`,
+        )
+        .join("")}
+      <p class="small">Snow in the hour from each time, by HRRR and NBM. Maybe: only one of them has it.</p>
+      <h3 class="home">Driving home <span>snow, noon to 3 pm</span></h3>
+      ${home.length ? `<dl>${home.map(([n, v]) => `<div><dt>${esc(n)}</dt><dd>${goSpan([half(Math.min(...v)), half(Math.max(...v))])}</dd></div>`).join("")}</dl>` : "<p>Little or none anywhere on the way.</p>"}
+    </section>
+    <section class="band go">
+      ${e.avalanche ? `<div class="av"><span class="lv l${+e.avalanche.level}">${+e.avalanche.level}</span><p><b>${esc(e.avalanche.word)}, ${+e.avalanche.level} of 5</b><br>Avalanche danger, ${esc(e.avalanche.where)}</p></div>` : ""}
+      ${e.unread?.length ? `<h3>Not read</h3><p class="small">${e.unread.map(esc).join(". ")}.</p>` : ""}
+    </section>`;
+  }
+  function go() {
+    goFile()
+      .then((e) => goPage(e))
+      .catch(() => `<p class="loading">This morning's check didn't load. <a href="https://www.cotrip.org">COtrip</a> has the roads.</p>`)
+      .then((html) => {
+        if (location.hash === "#go") $("#main").innerHTML = html;
+      });
+    return `<p class="loading">Loading this morning's check</p>`;
+  }
+
   /* ---- start ---- */
-  const PAGES = { today, days, outlook, colorado: () => state("colorado"), utah: () => state("utah"), wyoming: () => state("wyoming") };
+  const PAGES = { today, days, go, outlook, colorado: () => state("colorado"), utah: () => state("utah"), wyoming: () => state("wyoming") };
   function route() {
     const p = location.hash.slice(1) in PAGES ? location.hash.slice(1) : "today";
     draws = [];
@@ -1625,7 +1723,7 @@
     $("#main").innerHTML = oldNote() + PAGES[p]();
     askCount();
     document.title =
-      p === "today" ? "Storm Chaser" : `${p === "outlook" ? "Long range" : p === "days" ? "Ski days" : D.regions[p].name} | Storm Chaser`;
+      p === "today" ? "Storm Chaser" : `${p === "outlook" ? "Long range" : p === "days" ? "Ski days" : p === "go" ? "This morning" : D.regions[p].name} | Storm Chaser`;
     document.querySelectorAll("#nav a").forEach((a) => {
       if (a.hash === "#" + p) {
         a.setAttribute("aria-current", "page");
