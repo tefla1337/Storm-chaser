@@ -1629,10 +1629,10 @@
          where it's the right one. Why the pick, what fell, what's left and when it quits, where the models split, the drive. Facts only from this page's own
          readings, and a gauge's number is called the gauge's. A road is snow-covered only where its own sensor read Snow. No resort's report, nothing personal, never "roads are fine".
        drive {alert {what, where, more} or null}: the rest of the drive is data/drive.json (app_drive.py), used only when it is for the same day. The page reads there, for each spot:
-         spots.<spot>.now {state, at, near, air, pavement} or null: the pavement sensor. state Dry, Moist, Wet, Snow, Ice or Frost, the one most often read in the hour
-           up to `at`; near: where that sensor is when it isn't at the spot itself, else null; air, pavement: optional, °F, only as measured, never a model's
-         spots.<spot>.expect {surface: "wet" or "snow-covered", temp}: optional, the surface expected as he passes, with the forecast °F. The page only repeats it;
-           no field, no line
+         table.<spot> {hours [{hour, lo, hi, temp, word, road}], home {lo, hi}}: snow falling in the hour from `hour`, the forecast air °F, and the surface expected.
+           The page repeats word and road; a null or a missing hour is "No reading"
+         spots.<spot>.now {state, temp, at, near} or null: the pavement sensor. state Dry, Moist, Wet, Snow, Ice or Frost, the one most often read in the hour
+           up to `at`; temp: the pavement's, °F, null when not measured; near: where that sensor is when it isn't at the spot itself, else null
        where {general, maps {site: {map, day, wind, head, say, care, pic, note}}} or null: the storm map's own words, copied, never part of the pick
        avalanche {level, word, where} or null   unread [words] */
   const GO_FILES = ["https://raw.githubusercontent.com/tefla1337/Storm-chaser/main/live/early.json", "data/early.json"];
@@ -1654,78 +1654,99 @@
     return { ...e, road: await getJSON(e.drive_file) };
   }
   const goSpan = ([a, b], u = '"') => (b === 0 ? "None" : a === b ? `about ${a}${u}` : `${a}–${b}${u}`);
-  /* The drive, from app_drive.py's file. `hours` is keyed by the hour's end, so the 5 am box is the one ending at 6. A box's word is that script's own `falling`
-     class, and its amount never reads past the class. The road is the script's own sentence; the way home is only "possible". Missing is "no reading", never none. */
+  /* The drive, from app_drive.py's file: `table` for what falls and the surface expected, `trips` for when he passes. The words are that script's own.
+     Two things, two looks: snow falling is the blue boxes, the road's surface is a tag in the colors of "Road now". Missing is "No reading", never none. */
   const GO_ROAD = [
-      ["denver", "Denver", "", ""],
-      ["idaho", "Idaho Springs", "", ""],
-      ["berthoud", "Berthoud Pass", "to Winter Park", "CABTP"],
-      ["tunnel", "Eisenhower Tunnel", "to Copper, A-Basin", "CO070"],
-      ["loveland", "Loveland Pass", "to A-Basin", "SCEC2"],
+      ["denver", "Denver", "", "", "denver"],
+      ["floyd", "Floyd Hill", "", "", "floyd"],
+      ["berthoud", "Berthoud Pass", "to Winter Park", "CABTP", "berthoud"],
+      ["eisenhower", "Eisenhower Tunnel", "to Copper, A-Basin", "CO070", "tunnel"],
+      ["loveland", "Loveland Pass", "to A-Basin", "SCEC2", "loveland"],
     ],
-    FALLS = [["None", "", 0.02], ["Light", "l", 0.3], ["Steady", "s", 1], ["Heavy", "h", Infinity]];
+    GO_HOURS = [4, 5, 6, 7, 8],
+    EXPECT = { snow: ["Snow-covered likely", "snow"], maybe: ["Snow-covered possible", "maybe"], wet: ["Wet", "wet"], clear: ["Dry", "dry"] },
+    tenth = (x) => Math.round(x * 10) / 10;
+  const goAmount = (lo, hi) => (hi < 0.1 ? 'under 0.1"' : tenth(lo) === tenth(hi) ? `${tenth(hi)}"` : tenth(lo) === 0 ? `up to ${tenth(hi)}"` : `${tenth(lo)}–${tenth(hi)}"`);
   function goHour(x) {
-    if (x == null) return ["", "No", "reading"];
-    const [word, c, end] = FALLS.find((f) => x < f[2]),
-      v = Math.round(x * 10) / 10;
-    return [c, word, c ? (x < 0.1 ? 'under 0.1"' : v >= end ? `under ${end}"` : `${v}"`) : ""];
+    if (x?.word == null || x.lo == null || x.hi == null) return ["", "No", "reading"];
+    return [x.word === "Snow" ? (tenth(x.lo) >= 0.4 ? "h" : "s") : x.word === "Maybe" ? "l" : "", x.word, x.word === "None" ? "" : goAmount(x.lo, x.hi)];
+  }
+  /* The headline: Denver's strongest word from 4 to 9 am, then the first hour both models have snow on the way to the pick. */
+  function goSay(e, r) {
+    const word = (k) => ["Snow", "Maybe", "Flurries", "None"].find((w) => r.table?.[k]?.hours.some((x) => x.word === w)),
+      first = (k) => r.table?.[k]?.hours.find((x) => x.word === "Snow")?.hour,
+      up = [["floyd", "Floyd Hill"], e.pick.site === "CABTP" ? ["berthoud", "Berthoud Pass"] : ["eisenhower", "the tunnel"]].filter(([k]) => first(k)),
+      den = { Snow: `Snow in Denver from ${first("denver")} am.`, Maybe: "Maybe snow in Denver.", Flurries: "Flurries in Denver.", None: "No snow in Denver." }[word("denver")];
+    return `${den || "Snow in Denver: no reading."}${up.length ? ` Snow at ${up.map(([k, n]) => `${n} from ${first(k)}`).join(", ")}.` : ""}`;
   }
   /* The road as it is: the sensor's word, never the forecast's. A reading from elsewhere is only ever "nearest", and one over 45 minutes old says so. */
   const GO_NOW = [["denver", "Denver"], ["golden", "Golden"], ["idaho", "Idaho Springs"], ["georgetown", "Georgetown"], ["berthoud", "Berthoud Pass", true], ["tunnel", "Tunnel, west side"]],
     SURFACE = { Dry: ["Dry", "dry"], Moist: ["Wet", "wet"], Wet: ["Wet", "wet"], Snow: ["Snow", "snow"], Ice: ["Ice", "ice"], Frost: ["Ice", "ice"] };
-  function goNow(e, r, passes) {
+  function goNow(e, r) {
     const today = new Date(Date.now()).toLocaleDateString("en-CA", { timeZone: "America/Denver" }) === e.day,
       asof = today ? Date.now() : Date.parse(e.asof) /* another day's page: as it stood then */,
-      deg = (x) => [["air", x.air], ["pavement", x.pavement]].filter(([, v]) => v != null).map(([k, v]) => `, ${k} ${Math.round(v)}°`).join("");
-    return `<h3 class="home">Road now <span>pavement sensors</span></h3>
+      deg = (x) => (x.temp == null ? "" : `${Math.round(x.temp)}°F, `);
+    return `<h3 class="home">Road now <span>pavement, one patch each</span></h3>
       <ul class="surf">${GO_NOW.map(([k, name, none]) => {
-        const { now, expect } = r.spots?.[k] || {},
+        const { now } = r.spots?.[k] || {},
           [word, c] = SURFACE[now?.state] || [],
           when = word && `${mt(now.at, { hour: "numeric", minute: "2-digit" }).replace(/\s?[AP]M/, "")}${asof - Date.parse(now.at) > 45 * 6e4 ? ", over 45 min old" : ""}`,
-          p = expect && passes(k, k === "tunnel" ? "CO070" : k === "berthoud" ? "CABTP" : null),
           own = word && !now.near && !none;
-        return `<li><h4>${name}</h4>${own ? `<b class="${c}">${word}</b><span>${when}${deg(now)}</span>` : `<b>${none || now?.near ? "No sensor" : "No reading"}</b>`}${
-          own || !(none || now?.near) ? "" : `<p>nearest: ${word && now.near ? `${esc(now.near)}, ${word.toLowerCase()}, ${when}` : "no reading"}</p>`
-        }${expect?.surface ? `<p>as you pass${p ? ` at ${esc(p.clock)}` : ""}: likely ${esc(expect.surface)}${expect.temp == null ? "" : `, ${Math.round(expect.temp)}°`}</p>` : ""}</li>`;
-      }).join("")}</ul>
-      <p class="now">Each sensor covers one patch of pavement.</p>`;
+        return `<li><h4>${name}</h4>${own ? `<b class="${c}">${word}</b><span>${deg(now)}${when}</span>` : `<b>${none || now?.near ? "No sensor" : "No reading"}</b>`}${
+          own || !(none || now?.near) ? "" : `<p>nearest: ${word && now.near ? `${esc(now.near)}, ${word.toLowerCase()}, ${deg(now)}${when}` : "no reading"}</p>`
+        }</li>`;
+      }).join("")}</ul>`;
   }
   function goRoad(e, r) {
-    const at = (h) => +mt(h, { hour: "numeric", hourCycle: "h23" }) - 1 /* the hour it starts */,
-      hours = Object.fromEntries(Object.entries(r.hours || {}).map(([k, v]) => [at(k), v.spots])),
-      snow = (spot, h) => hours[h]?.[spot]?.snow,
+    const trip = r.trips?.[e.pick.site],
       rows = GO_ROAD.filter(([k]) => k !== "loveland" || e.pick.site === "SCEC2"),
-      trip = r.trips?.[e.pick.site],
-      road = (w) => (w?.says ? esc(w.says.replace(/\s*(Falling hardest|Light snow falling|No snow forecast to be falling).*$/, "")) : "The road: no reading."),
       passes = (k, site) => {
-        const up = r.trips?.[site || e.pick.site]?.up;
-        return up?.leaveClock === e.pick.leave ? up.spots.find((s) => s.spot === k) : null;
+        const up = r.trips?.[site || e.pick.site]?.up,
+          on = (n) => up.spots.find((s) => s.spot === n);
+        if (up?.leaveClock !== e.pick.leave) return null;
+        if (k !== "floyd") return on(k);
+        /* Floyd Hill has no time of its own: as far along from Golden to Idaho Springs as it lies, to five minutes */
+        const [a, f, b] = ["golden", "floyd", "idaho"].map((n) => r.spots?.[n]),
+          [t, u] = [on("golden"), on("idaho")].map((x) => Date.parse(x?.at)),
+          far = (p, q) => Math.hypot(p.lat - q.lat, (p.lon - q.lon) * 0.77);
+        if (!a || !f || !b || !(u > t)) return null;
+        const at = new Date(Math.round((t + ((u - t) * far(a, f)) / (far(a, f) + far(f, b))) / 3e5) * 3e5);
+        return { at, clock: `about ${mt(at, { hour: "numeric", minute: "2-digit" }).replace(/\s?[AP]M/, "")}` };
       },
       home = (k) => {
-        const v = [12, 13, 14].map((h) => snow(k, h));
-        if (v.some((x) => x == null)) return "no reading";
-        const sum = v[0] + v[1] + v[2];
-        return sum < 0.25 ? "little or none" : `about ${Math.round(sum * 2) / 2}"`;
-      };
-    return `${goNow(e, r, passes)}
-      <p class="tell">${road(trip?.up)}</p>
-      <h3 class="home">Snow falling <span>in the hour from</span></h3>
-      <div class="strip hrs">${[5, 6, 7, 8, 9].map((h) => `<span>${h} am</span>`).join("")}</div>
+        const v = r.table?.[k]?.home;
+        return v?.lo == null || v.hi == null ? "no reading" : goAmount(v.lo, v.hi);
+      },
+      n = [r.sure.up, r.sure.home].map((x) => x.match(/^Tested on (\d+) winter days.*?(\d+)% of the time.*?Possible: snowy (\d+)%.*?(\d+)% of the snowy hours/)),
+      sure =
+        n[0] && n[1]
+          ? `Tested on ${n[0][1]} winter days. Going up, the road was snowy or icy ${n[0][2]}% of the time where this said likely and ${n[0][3]}% where it said possible; between them they caught ${n[0][4]}% of the snowy hours. Coming home it was ${n[1][2]}% and ${n[1][3]}%, and they caught ${n[1][4]}%.`
+          : `Up: ${r.sure.up} Home: ${r.sure.home}`;
+    return `${goNow(e, r)}
+      <h3 class="home">Going up <span>snow falling in the hour from</span></h3>
+      <div class="strip hrs">${GO_HOURS.map((h) => `<span>${h} am</span>`).join("")}</div>
       ${rows
-        .map(([k, name, to, site]) => {
-          const p = passes(k, site),
-            on = p && at(p.at) + 1;
-          return `<div class="pl"><h3>${name}${to ? ` <span>${k === "tunnel" && rows.length > 4 ? "to Copper" : to}</span>` : ""}</h3>${p ? `<em>pass ${esc(p.clock)}</em>` : ""}</div>
-      <div class="strip">${[5, 6, 7, 8, 9]
-        .map((h) => [h, ...goHour(snow(k, h))])
-        .map(([h, c, a, b]) => `<div class="${c}${h === on ? " on" : ""}">${a}${b ? `<small>${b}</small>` : ""}</div>`)
-        .join("")}</div>`;
+        .map(([k, name, to, site, spot]) => {
+          const p = passes(spot, site),
+            on = p && +mt(p.at, { hour: "numeric", hourCycle: "h23" }),
+            hours = r.table?.[k]?.hours,
+            x = k === "loveland" ? p : p && hours?.find((h) => h.hour === on),
+            [word, c] = EXPECT[x?.road] || ["Not known", ""];
+          return `<h3 class="pl">${name}${to ? ` <span>${k === "eisenhower" && rows.length > 4 ? "to Copper" : to}</span>` : ""}</h3>
+      <p class="exp"><b class="${c}">${word}</b> road${p ? ` at ${esc(p.clock)}` : " as you pass"}${x?.temp == null ? "" : `, air ${Math.round(x.temp)}°F`}</p>${
+        k === "loveland" /* no hourly boxes in the file */
+          ? ""
+          : `
+      <div class="strip">${GO_HOURS.map((h) => [h, ...goHour(hours?.find((y) => y.hour === h))])
+        .map(([h, c, a, b]) => `<div class="${c}${h === on ? " on" : ""}">${esc(a)}${b ? `<small>${b}</small>` : ""}</div>`)
+        .join("")}</div>`
+      }`;
         })
         .join("")}
       <h3 class="home">Driving home <span>snow, noon to 3 pm</span></h3>
-      <dl>${rows.slice(1).filter(([k]) => rows.length < 5 || k !== "berthoud").map(([k, name]) => `<div><dt>${name}</dt><dd>${home(k)}</dd></div>`).join("")}</dl>
-      <p class="now">${road(trip?.home)}</p>
-      <details><summary>How often this is right</summary><p class="small">Up: ${esc(r.sure.up)} Home: ${esc(r.sure.home)}</p></details>`;
+      <dl>${rows.slice(1, 4).filter(([k]) => rows.length < 5 || k !== "berthoud").map(([k, name]) => `<div><dt>${name}</dt><dd>${home(k)}</dd></div>`).join("")}</dl>
+      <p class="now">${trip?.home?.says ? esc(trip.home.says.replace(/\s*(Falling hardest|Light snow falling|No snow forecast to be falling).*$/, "")) : "The road: no reading."}</p>
+      <details><summary>How often this is right</summary><p class="small">${esc(sure)}</p></details>`;
   }
   /* The pick, and the resort that is just as good: one choice, for the map. */
   const goBoth = (e) => [e.pick, e.rival].filter((x) => x?.site),
@@ -1742,7 +1763,7 @@
       a = e.drive?.alert;
     return `<section class="band panel go">
       <div class="hd"><h2>The drive</h2><a class="btn" href="https://www.cotrip.org">COtrip: closures</a></div>
-      ${r ? `<p class="say">${esc(r.denver.says)}</p>` : `<p class="say">Snow on the road: not read.</p>`}
+      ${r ? `<p class="say">${esc(goSay(e, r))}</p>` : `<p class="say">Snow on the road: not read.</p>`}
       ${a ? `<p class="alert"><b>${esc(a.what)}</b>${a.more ? `, ${esc(a.more)}` : ""}. ${esc(a.where)}.</p>` : ""}
       ${r ? goRoad(e, r) : ""}
     </section>`;

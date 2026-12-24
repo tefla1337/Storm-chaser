@@ -1591,15 +1591,21 @@ h1.long {
   grid-column: 1 / -1;
   margin: 3px 0 0;
 }
+.go .exp .dry,
 .go .surf .dry {
   border: 1px solid transparent;
   background: light-dark(#e6dcc3, #574c36);
 }
+.go .exp .wet,
 .go .surf .wet {
   border: 1px solid transparent;
   background: light-dark(#0f6b62, #14766c);
   color: #fff;
 }
+.go .exp .maybe {
+  border: 1px dashed var(--ink);
+}
+.go .exp .snow,
 .go .surf .snow {
   border: 1px solid #191530;
   background: #fff;
@@ -1610,21 +1616,21 @@ h1.long {
   background: #b3206f;
   color: #fff;
 }
-.go .surf + .now + .tell {
-  margin-top: 14px;
-}
 /* The road, top to bottom in driving order: one box an hour */
 .go .pl {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 10px;
-  margin: 7px 0 2px;
+  margin: 8px 0 0;
 }
-.go .pl em {
-  flex: none;
-  font-style: normal;
+/* the surface expected as he passes: a tag in the sensor's colors, apart from the boxes of falling snow */
+.go .exp {
+  margin: 1px 0 4px;
   font-size: 14px;
+  line-height: 1.3;
+}
+.go .exp b {
+  display: inline-block;
+  padding: 0 7px;
+  border: 1px dashed var(--dim);
+  border-radius: 4px;
 }
 .go .strip {
   display: grid;
