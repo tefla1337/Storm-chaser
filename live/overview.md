@@ -33,7 +33,7 @@ Snow reaches the Tetons Thursday night and keeps going through Christmas Day, wi
 ## Wyoming (2026-12-23, afternoon)
 **In the crosshairs.** Snow reaches the Tetons Thursday night and runs through Christmas Day on cold air and light wind, so it should ski well, with Saturday morning the deepest. A second wave Saturday night adds a few inches. Jackson is in line again around New Year's, in colder air than Utah gets.
 
-## AI and regular European (2026-12-23, afternoon, run 2026-12-23T12:00Z)
+## AI and regular European (2026-12-23, run 2026-12-23T12:00Z)
 **The difference held for a third run: the AI ensemble brings New Year's in sooner and deeper.** The two match through Christmas weekend. From December 30, the AI ensemble has heights over the West about 45 meters lower than the regular one, a clear gap, while its trough sits in nearly the same place.
 
 **What it could mean.** In the 24 hours to 5 am on New Year's Eve, 89% of AI members have at least 0.2" of water at Jackson, against 26% of the regular ensemble; Alta is 44% against 13%. By New Year's Day they agree, and on January 2 the regular one is the wetter at Alta. My guess: the AI path adds a night of snow at the front and possibly colder air sooner; the regular path keeps the mild southwest start longer. Winter Park stays under a quarter of members wet in both through January 3.
