@@ -229,8 +229,6 @@ def decisions(main):
     rows, out = table(main, "decisions")
     for n, r in rows:
         try:
-            if sf.is_trial(r):
-                raise ValueError("an evening-trial row is not a call")
             if r["kind"] not in ("call", "did"):
                 raise ValueError(f"kind {r['kind']!r} is not call or did")
             sf.dlog_row(r, 0)

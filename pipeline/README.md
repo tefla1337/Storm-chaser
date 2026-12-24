@@ -93,7 +93,7 @@ their own block and files, in no other count (the script's header). Tests: `pyth
 landed closer to the report. Definition: the script's header, same name. Tests: `python3 pipeline/test_moved_off_nbm.py`.
 **Decision log (Dec 21):** the same script grades `live/decisions.csv` and counts `live/reported_check.csv` in the scorecard's
 last section; `score_forecasts.py --spot-check [date]` prints a day's drawn rows, offline. Rules: its header,
-"Decision log". Tests: `python3 pipeline/test_decision_log.py`.
+"Decision log". A change of resort on the ski morning gets its own table there (header, "The 5 am pick"). Tests: `python3 pipeline/test_decision_log.py`.
 Expert and outside-model rows (decided Dec 17; rows issued from Dec 18 count; what they hold: `SCAN.md` Write
 step 4, "Expert rows"; scoring rules: the script's header): `opensnow`, `nws`, `steenburgh` and `linden` rows each get a block, `opensnow-model` sits in a
 block beside NBM, each with our slices on its own rows (same status and first-reading rule); snow only, paired
@@ -120,34 +120,14 @@ saved fewer runs than its cadence to `runs-<season>` on both of the last two fin
 or HRRR run in `shortrange/` on `runs-<season>` started more than 24 h ago, or that folder is missing ("not started" until Dec 25 2026; after the save's last run, Apr 30 18z, ages stop at 24 h past it; off after May 14 2027), or when the newest HRRR or NBM run behind `flow` `latest/hours.md` started more than 16 h ago or that page could not be built (November to May; "not started" until Dec 25 2026), or when `summit-wind` has no good look at one of the resorts' lift feeds for 14 h or no new hour of station wind for 60 h, or its newest whole HRRRCast run started more than 60 h ago ("not started" until Dec 30 2026). Each cron-job.org
 job's History page shows every dispatch and GitHub's answer (204 = accepted).
 
-**Evening edition: a missed run (Dec 23; not turned on).** *Superseded the same day by the two updates (`DECISIONS.md`): leave `EVENING_START` unset and don't create the catch-up task below. The missed-run alert for the two updates is still to be built.* Nothing here runs until `EVENING_START` in `score_forecasts.py` is set to the
-date of the first evening write-up (rule, writers and reasons: that script's header, "Evening edition"). Merging that one line, before that day's
-morning (no morning brief runs on it, only the quiet morning log), turns on the grading, the web app's own "No update yet tonight" note (from 8 pm MT; worked out in the browser, so it shows with
-every job down) and one more reason for the freshness check to fail: no `## Overall (YYYY-MM-DD, evening)` in `live/overview.md` by 9 pm MT. The
-existing 04:40 UTC dispatch sees it at 9:40 pm MST (10:40 pm MDT); no new cron-job.org job is needed.
-- *Late run on the PC (free, always there).* Claude's desktop app starts one catch-up run of a missed task when the app opens or the PC
-  wakes, up to seven days late, for the most recent missed time only ([docs, "Missed runs"](https://code.claude.com/docs/en/desktop-scheduled-tasks#missed-runs)).
-  It can't tell whether 11 pm or 8 am is too late, so the evening task starts with the gate (`check_freshness.py --evening`, which reads the switch, the hours and the marker from `origin/main`,
-  not from the PC's copy). It does nothing while the PC is off or the app
-  closed, and a run that started and stalled is not a missed one.
-- *Cloud catch-up (one short check a night; for the PC being off, or a stalled run).* A [cloud scheduled task](https://code.claude.com/docs/en/routines) on
-  this repo with push access, `CRON_TZ=America/Denver 37 18 * * *`. Prompt:
-
-  > Catch-up for the evening write-up. In the Storm-chaser clone, on `main`, run `python3 pipeline/check_freshness.py --evening` first. If it prints STOP, end
-  > here in one line: most nights the PC's run has done it. If it prints WRITE or WORDS ONLY, do what that line allows and no more, with the
-  > writer it names. Follow the evening steps in `pipeline/SCAN.md`, shorter: use only this repo (`flow`, `plumes`, `obs`,
-  > `runs-<season>`, `live/`), `avalanche.py` and the NWS discussions on `experts`. You have no signed-in browser, so no OpenSnow or
-  > WeatherBell page. Never fill in for one: say in the first paragraph, "Short update: the usual run didn't happen, and OpenSnow
-  > and WeatherBell weren't read", plus anything else that failed. Lead with tomorrow, then any open GO or WATCH, then what
-  > changed since the last write-up. A call may change only on something you read tonight, and say what it was. Put everything in one
-  > commit on `main` and push to `main`, not to a `claude/` branch: nothing reads the write-up anywhere else. Right before pushing run
-  > `python3 pipeline/check_freshness.py --evening --push`: on STOP drop your commit and end; on PUSH THE WORDS ONLY take the forecast rows and
-  > the issue record out first. Push without force; if the push is refused, fetch, run that check again, and only then rebase and push.
-- *Why two runs never both land.* Rows, issue record and done marker go in one commit, and each run asks the gate before it
-  starts (by 9 pm for a full write-up) and again, with `--push`, before it pushes. The second time the clock no longer decides, the issue record does: a run that
-  started at 8:50 pm has until 10 pm to write it. If both are working at once, GitHub refuses the second push because `main` has moved; that
-  run asks again, finds the marker, and drops its commit. The cost of a tie is one wasted run. If this is ever broken the scorer
-  can't tell the two apart: the first row for a window counts, but so does a window only the second called.
+**Two written updates a day: a missed one (Dec 23; not turned on).** Nothing here runs until `STANDING_START` in `score_forecasts.py` is set (what it
+turns on for the grading: that script's header, "Standing forecast"). Then the freshness check also fails when the newest update named in
+`live/overview.md` (`## Overall (YYYY-MM-DD)` = 10 am, `(YYYY-MM-DD, afternoon)` = 5:15 pm) is not the newest one due, 1 pm MT for the first and 8 pm for the second,
+and the web app says which update is missing and how old its words are, worked out in the browser. The 04:40 UTC dispatch sees a missed 5:15 pm. A missed 10 am needs a run after
+1 pm MT: the workflow's own 20:10 UTC cron, which GitHub may skip, so give cron-job.org's freshness job that time too. A missed update is not filled in: the older
+forecast stands. Claude's desktop app starts one catch-up run when it opens or the PC wakes
+([docs, "Missed runs"](https://code.claude.com/docs/en/desktop-scheduled-tasks#missed-runs)); a late run is safe: each row carries its own
+time, and a late one never replaces an on-time number. The scorecard lists every update missed or late.
 
 **Data-branch guard (Dec 14):** `summit-wind` is permanent and only ever added to. `flow`, `obs`, `plumes` and `climo` are each one force-pushed commit, rebuilt from
 a checkout of the branch. `checkout_branch.sh` does that checkout: it starts an empty branch only when the remote

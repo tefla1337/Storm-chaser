@@ -43,19 +43,16 @@ GitHub's failed-run email):
    2 cannot see it. Also fails on hours/page-failed, which that script leaves when it could not build the page. A folder that
    does not exist yet is "not started" until HOURS_STARTS.
 
-8. Evening edition (off while score_forecasts.EVENING_START is None): from EVENING_LATEST (9 pm MT) that day's done marker,
-   `## Overall (YYYY-MM-DD, evening)` in live/overview.md on main, must be there; before it, the evening before's. The 04:40
-   UTC dispatch is 9:40 pm MST and 10:40 pm MDT, so it sees a missed evening the same night; the 16:40 one repeats it.
+8. The two written updates (off while score_forecasts.STANDING_START is None): the newest update live/overview.md on main names (`## Overall
+   (YYYY-MM-DD)` = 10 am, `(YYYY-MM-DD, afternoon)` = 5:15 pm) must be the newest one due: the 10 am one from 1 pm MT, the 5:15 pm one from 8 pm
+   (score_forecasts.UPDATE_DUE; the web app's own note uses the same hours). The 04:40 UTC dispatch (9:40 pm MST) sees a missed 5:15 pm. A missed 10 am
+   is seen only by a run between 1 pm and the 5:15 pm update: the 20:10 UTC one (1:10 pm MST).
 9. Summit wind and lift status (Dec 23 2026; summit_wind.py, branch summit-wind): a resort's feed not read for LIFTS_LIMIT_H, or no
    new hour of station wind read for WIND_LIMIT_H (a fill of old hours does not count), or no whole HRRRCast run that started in the last
    CAST_LIMIT_H. A failing feed does not
    turn its own hourly job red; it is named here. A branch or file that does not exist yet is "not started" until SUMMIT_STARTS.
 
 Usage: python3 pipeline/check_freshness.py            (reads GitHub through `gh api`)
-       python3 pipeline/check_freshness.py --evening         (an evening write-up asks before it starts: may it write, and as
-                                                              which writer? Exits 1 on STOP)
-       python3 pipeline/check_freshness.py --evening --push  (and again right before it pushes: is the evening still
-                                                              unwritten, and does its issue record let its rows count?)
 """
 import base64, csv, io, json, pathlib, re, subprocess, sys, time
 from datetime import datetime, timedelta, timezone
@@ -124,10 +121,6 @@ HOURS_STARTS = datetime(2026, 12, 25, tzinfo=timezone.utc)
 # run about 48 h, so 60 h speaks up while the newest run can still be had.
 LIFTS_LIMIT_H, WIND_LIMIT_H, CAST_LIMIT_H = 14, 60, 60
 SUMMIT_STARTS = datetime(2026, 12, 30, tzinfo=timezone.utc)
-
-# MT hours at which an evening write-up may start: on time, late (writer .../evening-late), then words only until midnight.
-# Reasons: score_forecasts.py header, "Evening edition".
-EVENING_OPENS, EVENING_ON_TIME, EVENING_LATEST = 17, 18, 21
 
 
 def parse(ts):
@@ -358,37 +351,17 @@ def check_summit(saved, now):
     return lines, bad
 
 
-def check_evening(text, now):
+def check_updates(text, now):
     """text: live/overview.md on main, or None if unreadable. Returns (lines, failing)."""
-    t = now.astimezone(ZoneInfo("America/Denver"))
-    due = t.date() - timedelta(days=t.hour < EVENING_LATEST)
-    if sf.EVENING_START is None or due < sf.EVENING_START:
+    due = sf.update_due(now)
+    if sf.STANDING_START is None or due[0] < sf.STANDING_START.isoformat():
         return [], []
-    done = sf.evening_written(text)
-    if done and done >= due.isoformat():
-        return [f"ok    evening edition: written {done}"], []
-    return [f"STOP  evening edition: none for {due}; " + ("could not read live/overview.md" if text is None else
-                                                          f"the newest is {done or 'none yet'}")], ["evening edition"]
-
-
-def evening_gate(text, now, problem=False):
-    """(may it go on, what it may write) for an evening write-up at `now`; text as check_evening. problem: before a push,
-    score_forecasts.evening_problem() of today's issue record (None = its rows count); False = the check before a start."""
-    t = now.astimezone(ZoneInfo("America/Denver"))
-    words = "no live/forecasts.csv row and no issue record."
-    if text is None:
-        return False, "STOP: can't reach GitHub, so another run's write-up can't be ruled out."
-    if sf.EVENING_START is None or t.date() < sf.EVENING_START:
-        return False, "STOP: the evening edition is not switched on."
-    if (sf.evening_written(text) or "") >= t.date().isoformat():
-        return False, f"STOP: the evening of {t.date()} is already written. Push nothing."
-    if t.hour < EVENING_OPENS:
-        return False, "STOP: too early for tonight's, and a missed evening is never written up the next day."
-    if problem is not False:
-        return True, f"PUSH THE WORDS ONLY ({problem}): {words}" if problem else "PUSH, all of it."
-    if t.hour < EVENING_LATEST:
-        return True, f"WRITE, all of it, writer <model>/{'evening' if t.hour < EVENING_ON_TIME else 'evening-late'}."
-    return True, f"WORDS ONLY: the write-up, and a `call` row if a call changes; {words}"
+    name = lambda u: f"{u[0]} {'10 am' if u[1] == 'am' else '5:15 pm'}"   # noqa: E731
+    done = sf.update_written(text)
+    if done and done >= due:
+        return [f"ok    written update: {name(done)}"], []
+    return [f"STOP  written update: none for {name(due)}; " + ("could not read live/overview.md" if text is None else
+                                                               f"the newest is {name(done) if done else 'none yet'}")], ["written update"]
 
 
 def gh(path, jq, tries=3):
@@ -555,27 +528,6 @@ def overview_text():
     return base64.b64decode(out).decode() if out else None
 
 
-def evening_cmd(push=False, now=None, root=pathlib.Path(__file__).resolve().parent.parent):
-    """--evening: origin/main as it is now, read with git, since the runs that ask have a clone but maybe no gh. The switch and
-    the hours come from there too: a clone that is behind must not answer from its own."""
-    git = ["git", "-C", str(root)]
-    now = now or datetime.now(timezone.utc)
-    try:
-        subprocess.run([*git, "fetch", "-q", "origin", "main"], check=True, timeout=120)
-        text, scorer, me = (subprocess.run([*git, "show", f"FETCH_HEAD:{f}"], check=True, capture_output=True, timeout=60).stdout.decode()
-                            for f in ("live/overview.md", "pipeline/score_forecasts.py", "pipeline/check_freshness.py"))
-        sf.EVENING_START = None   # off, if main's line can't be found
-        for src, names in ((scorer, vars(sf)), (me, globals())):
-            exec("\n".join(re.findall(r"^EVENING_[A-Z_]+(?:, EVENING_[A-Z_]+)* = .*", src, re.M)), names)
-        ok, line = evening_gate(text, now, sf.evening_problem(root, now.astimezone(ZoneInfo("America/Denver")).date().isoformat()) if push else False)
-    except (OSError, subprocess.SubprocessError):
-        ok, line = evening_gate(None, now)
-    except Exception as e:   # a run acts on STOP, not on a traceback
-        ok, line = False, f"STOP: main's EVENING_ lines can't be used ({type(e).__name__}: {e})."
-    print(line)
-    return 0 if ok else 1
-
-
 def main(now=None):
     now = now or datetime.now(timezone.utc)
     t_lines, t_bad = check_timer({wf: dispatches(wf, now) for wf in TIMER_WORKFLOWS})
@@ -591,7 +543,7 @@ def main(now=None):
                       else ([f"ok    short-range save: over for the season (last run date {srs.LAST})"], []))
     h_lines, h_bad = check_hours(hours_names(), now)
     w_lines, w_bad = check_summit(summit_saved(), now)
-    e_lines, e_bad = check_evening(overview_text() if sf.EVENING_START else None, now)
+    e_lines, e_bad = check_updates(overview_text() if sf.STANDING_START else None, now)
     print("\n".join(t_lines + d_lines + s_lines + p_lines + c_lines + u_lines + r_lines + h_lines + w_lines + e_lines))
     if t_bad:
         print("\nThe outside timer seems to have stopped: check the cron-job.org jobs (enabled? History page "
@@ -625,11 +577,10 @@ def main(now=None):
               "wind files and the next good run catches up; lift status, resort sensors "
               "and HRRRCast runs (kept about 48 h) missed now are lost.")
     if e_bad:
-        print("\nNo evening write-up. Is the PC on, the Claude app open, and the task's run finished (History; a run can stop on a "
-              "permission prompt)? Until 9 pm MT a late run still counts; after that it writes words only (pipeline/README.md, "
-              "\"Evening edition: a missed run\").")
+        print("\nA written update is missing. Is the PC on, the Claude app open, and the task's run finished (History; a run can stop on a permission "
+              "prompt)? Run it late if it still helps: until it comes, the older forecast stands and the app says how old it is.")
     return 1 if (t_bad or stale or s_bad or p_bad or short or u_bad or r_bad or h_bad or w_bad or e_bad) else 0
 
 
 if __name__ == "__main__":
-    sys.exit(evening_cmd("--push" in sys.argv) if "--evening" in sys.argv else main())
+    sys.exit(main())
