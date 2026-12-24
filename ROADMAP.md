@@ -8,7 +8,7 @@ Make good chase decisions with enough lead time, in this order of importance:
 
 | Trip tier | What it is | Destinations | Bar | Notice needed |
 |---|---|---|---|---|
-| **Tier 1** | The one longer trip of the season with Sarah (and the dog) | Jackson (Victor/Driggs lodging) or Alta/Snowbird | Plausibly the best cycle of the season | Soft plan at 5–7 days; commit at 2–3 |
+| **Tier 1** | The one longer trip of the season, with company (and the dog) | Jackson (Victor/Driggs lodging) or Alta/Snowbird | Plausibly the best cycle of the season | Soft plan at 5–7 days; commit at 2–3 |
 | **Tier 2** | Solo ski-bum trips, ~3 nights (longer if it's really good), cheapest decent lodging; 1–2 per season. No one-day out-of-state trips on most occasions (~15–16 h of driving for one ski day; Aybars, Dec 16) | Alta/Snowbird (cheaper) or Jackson | Clearly beats Colorado for those days; a top-few cycle | Heads-up at 4–5 days; commit at 2–3 |
 | **Tier 3** | Colorado day trips | Winter Park, Copper, A-Basin; Aspen, Steamboat (Aspen: very early start or a booked bed) | Low; timing is everything. Scored as worth the drive at 6"+ reported at the stake the site is scored on (`pipeline/obs.json` "reports"; Aybars, Dec 17) | 0–2 days |
 

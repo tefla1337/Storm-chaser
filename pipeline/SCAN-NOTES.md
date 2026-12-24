@@ -105,10 +105,11 @@ print(path, path.stat().st_size, "bytes")
 ### The Jan 3 switch
 Only with his yes, asked Sun Jan 3 (`TODO.md`). One PR; no task's clock time changes.
 - [ ] `SCAN.md`: cut in the opening "**through Sat Jan 2 2027 each update also makes the brief** …", the brief in Write step 7 item 1 (the check stays), and in Write step 8 item 4 "Through Jan 2 …".
-- [ ] **Rows, with PR 176's `STANDING_START = dt.date(2027, 1, 4)` in the same PR** (rule: `score_forecasts.py` header, "Standing forecast"). **Merge it after the Jan 3 5:15 pm update and before 10 am on Jan 4.** Not Jan 3: that morning's rows end `/scan` with no time, count as logged at 23:59, miss that day's 7 pm cutoff, and an older number would be graded in their place. Through Jan 3 the endings stay `/scan`, `/afternoon` and `/5am`, graded as now (an `/am` or `/pm` row dated before the start isn't scored). In `SCAN.md` "Method version", Write step 4, 5:15 pm item 4, and `SCAN-5AM.md` step 7:
-  - `writer` ends `/am@HH:MM`, `/pm@HH:MM`, `/5am@HH:MM`, or in a chat `/chat@HH:MM` (`PROJECT_INSTRUCTIONS.md` too): MT from `date`, one time per update for all its rows, taken right before the commit.
-  - 10 am logs a row for every number the page shows, changed or not. 5:15 pm logs only what changed.
-  - A dropped or moved storm needs a row for its old mornings (0" is a forecast). A new row that overlaps an older one replaces **all** of it: log again any morning it leaves out.
+- [ ] **Rows, with PR 176's `STANDING_START = dt.date(2027, 1, 4)` in the same PR** (rule: `score_forecasts.py` header, "Standing forecast"). **Merge it after the Jan 3 5:15 pm update and before 10 am on Jan 4.** Not Jan 3: that morning's rows end `/scan` with no time, count as logged at 23:59, miss that day's 7 pm cutoff, and an older number would be graded in their place. Through Jan 3 the endings stay `/scan`, `/afternoon` and `/5am`, graded as now (an `/am` or `/pm` row dated before the start isn't scored). In `SCAN.md` "Method version", Write step 4, 5:15 pm item 4, the "10 am missed" row of "Late, missed, twice or refused" (rows `/pm@HH:MM`), and `SCAN-5AM.md` step 7:
+  - `writer` ends `/am@HH:MM`, `/pm@HH:MM`, `/5am@HH:MM`, or in a chat `/chat@HH:MM` (`PROJECT_INSTRUCTIONS.md` too): MT from `date`, one time per update for all its rows, taken once, before `save_update.py` runs.
+  - 10 am logs a row for every number the page shows, changed or not. 5:15 pm logs only what changed, report mornings included.
+  - A new row replaces an older one only if it starts on the same report morning, not every row it overlaps. A storm that moves or is dropped gets a 0" row for each report morning it leaves (or the amount you still expect there), or the old number is graded. One that grows after its first 7 pm gets its own row for the added mornings. This takes the place of the two "moved" points under 5:15 pm item 4, which fit only the grading through Jan 3.
+  - A chat that logs a snow number also runs `save_update.py` and commits its file (`PROJECT_INSTRUCTIONS.md` too), or the number is flagged when graded.
   - 5 am: one `call` row per region checked, every run, "kept" included; no snow number.
   - `issue_record.py` once a day, in the first update.
 - [ ] Delete `SCAN-EVENING.md` with what reads it in `test_forecast_labels.py` (the `evening` text, its run-order check and links); no need to wait for Jan 3.
@@ -317,6 +318,14 @@ Aybars, Dec 21 2026. It draws the same rows as the band and odds: a multi-mornin
 Audit F-08/F-14; every brief from Dec 14 2026. The scorer uses the `.inputs.json` file's NBM snapshot and SNOTEL stations for every row issued that day, so the
 baseline is the NBM you actually saw and the station set can't drift.
 
+#### Why: plain words, few numbers
+Dec 23, after the first run by these steps: 354 to 479 words and 64 to 75 numbers a state. Aybars, Dec 23, on numbers in paragraphs: "word salad", "format it for readability or move/remove it"; Dec 17: a quiet day is still not a short brief. So the figures moved and the reasoning stayed. "About three" is Claude's choice, not a tested limit.
+- **Why Sources holds the figures:** the page shows it behind its own tap, `save_update.py` keeps it with every update, and the next update compares with it. A storm with an open `live/` log already had them in a table. No script reads a number from Why or Sources: `brief_check.py` takes our amounts from the rows, `rules_check.py` the "Moved the call:" line. The assembled 5:15 pm brief leaves Sources out, as before.
+- No method bump: how it is written, not how an amount is made.
+
+#### Nothing personal
+Dec 23, after the first 5:15 pm update: trip plans had reached a public page. The `Asked:` line is there because a question put only in the final message leaves nothing to `grep`. Files from before are left alone.
+
 #### Rules for the writing
 - The rules as a set: Aybars, Dec 13. "NBM", never "the Blend": Dec 21. Likely band and odds: Dec 20 2026. Quiet days: Dec 17.
   A question asked twice is not asked again: Dec 21. Own call before any question: Dec 13. How rare, in conversation: Dec 17.
@@ -329,7 +338,7 @@ Rewritten Dec 23 2026 on his notes about the app; no method bump (it logs no amo
 - **What he said:** he didn't want a headline about our calls, but "just a quick sentence or two on how things are looking across the west broadly". The afternoon paragraph was "word salad". The long range should open with "your overall thoughts" and "identify the real synoptic trends", and each state should get "a simple takeaway section like that".
 - **His to change, all Claude's choice:** the word limits, the standings and their tests. 6", 3" and 1" are there to stop loose use; they were not fitted to anything.
 - **Long range's sources reach different distances:** `trend.md` stops at day 10; CPC's text and `compare.json` cover the second week.
-- **The headings are read by code** (`pipeline/app_data.py`): it skips a heading it doesn't know and lists it as a problem on the page, so change it there first.
+- **The headings are read by code** (`pipeline/app_data.py`): it skips a heading it doesn't know and lists it as a problem on the page, so change it there first. On Dec 23 the AI section's heading said "afternoon" as well as its run, and the page left it out.
 - **For later, `brief_check.py`:** the seven headings with their dates, words per section, GO/WATCH/SKIP outside the 5 am sentence, "today" or "tomorrow", a standing from the list (its last line takes what is left, so one always fits), the same sentence in two sections. The afternoon update: one bold sentence, one bullet per region.
 
 ### Write step 3: open calls and the decision log
@@ -388,6 +397,8 @@ The GitHub link: Aybars, Dec 14.
 - **The HRRR against NBM line:** on Dec 22 they were 3.7" and 0.2" at A-Basin for the next day, and the look had no reason to open the page. What counts as big, and why: `snow_hours.py` header, "BIG GAP". No method bump: information only.
 - Which posts: the afternoon rows logged through Dec 22 are all NWS, WPC or CPC.
 - One `nws` row a day: the first row of the day is the one graded (PR 107).
+- **A storm that moved (Dec 23), tried on invented rows.** Display: an afternoon row drops the morning's window only where the two share a report morning (PR 183), so a window left with none in common stays until its own dates are logged again. Logging an overlapped old window again brings it back in place of the new one.
+  Grading through Jan 3: nothing withdraws a row. The first row for each set of dates counts, so the morning's number and the new window's both do. The old window logged again at 0" is a same-day revision, in no count but its storm's final call, which it corrects. A row for only part of the old window would be a new counted row: hence none. A storm that moved with a morning in common has no final call unless one row covers all its mornings. No method bump: when a row is due, not how an amount is made.
 
 ## 5 am check
 - **Why its own file:** a five-line run most mornings shouldn't read `SCAN.md` whole. It was section 3 of `SCAN-EVENING.md`, the evening-only plan of Dec 22 that the two updates replaced on Dec 23; that file is superseded and goes with its lines in `test_forecast_labels.py`.

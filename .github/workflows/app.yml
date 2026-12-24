@@ -72,6 +72,7 @@ jobs:
           git fetch -q --depth 1 origin storm-maps || { sleep 10; git fetch -q --depth 1 origin storm-maps; }
           mkdir ../maps-new
           git archive FETCH_HEAD maps | tar -x -C ../maps-new
+          git rev-parse FETCH_HEAD > ../maps-new/maps/version.txt
           mv ../maps-new/maps ../site/maps
 
       # A failure here keeps the last good maps and still lets the rest update; the job ends red.
@@ -84,6 +85,13 @@ jobs:
       - name: Forecast data
         timeout-minutes: 5
         run: python3 main/pipeline/app_data.py --out site/data
+
+      # Which runs are open and groomed, from the resorts' own lists, for the storm maps. Any trouble keeps the last lists, or the ones the maps came with.
+      - name: Open and groomed runs for the storm maps
+        id: runs
+        continue-on-error: ${{ github.event_name != 'pull_request' }}
+        timeout-minutes: 3
+        run: python3 main/pipeline/app_runs.py site
 
       # A page that can't draw is never published: the last good one stays up, and after 8 h it says it is old.
       - name: Open every tab
@@ -133,10 +141,11 @@ jobs:
           path: site
 
       - name: Say so if the maps failed
-        if: steps.maps.outcome == 'failure' || steps.storm.outcome == 'failure' || steps.drawn.outcome == 'failure'
+        if: steps.maps.outcome == 'failure' || steps.storm.outcome == 'failure' || steps.runs.outcome == 'failure' || steps.drawn.outcome == 'failure'
         run: |
           if [ "${{ steps.maps.outcome }}" = failure ]; then echo "::error::a map could not be updated; the page still shows the last good one with its run time"; fi
           if [ "${{ steps.storm.outcome }}" = failure ]; then echo "::error::the storm maps could not be copied in; the page has no links to them this hour"; fi
+          if [ "${{ steps.runs.outcome }}" = failure ]; then echo "::error::the open and groomed runs could not be updated; the storm maps show older ones with their day"; fi
           if [ "${{ steps.drawn.outcome }}" = failure ]; then echo "::error::a map on the published page doesn't draw: see \"Draw every map\""; fi
           exit 1
 
