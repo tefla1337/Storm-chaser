@@ -34,7 +34,7 @@ is summed, then rounded to the nearest half inch; the line gives the two as a ra
 Falling now: that first hour at QUIET_IN or more in both models, in neither, or "models disagree". TAPER, per model: the start of the first three hours in a row under
 QUIET_IN each, unless TELL_AGAIN or more still falls after it by 4 pm (that is a lull). The two within 2 h: the later one; further apart: the
 span. None before the hours held end, or before a missing hour: "past" the end of the last hour with snow.
-After 4 pm each hour comes from the newest run that holds it: today's run is read on to its end (HRRR's 2 am one: 8 pm MST, 9 pm MDT), an older run only
+After 4 pm each hour comes from the newest run that holds it: today's run is read on to its end (HRRR's 2 am one: 8 pm), an older run only
 after that. Still snowing in that run's last hour, quiet in the older one: "past" that hour. Both models quiet from now on: "No real snow through 4 pm",
 and when it starts if a model has TELL_AGAIN or more from 4 pm to midnight (its first hour there at QUIET_IN or more). A model that is STALE or short of any hour to 4 pm is left out
 and the line says so: one model alone is never put as what will happen.
