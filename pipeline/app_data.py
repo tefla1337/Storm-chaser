@@ -83,6 +83,11 @@ class Git:
     def read(self, branch, path):
         return subprocess.run(["git", "-C", str(ROOT), "show", f"origin/{branch}:{path}"], capture_output=True, check=True).stdout.decode("utf-8")
 
+    def tip(self, branch):
+        """When the newest commit we hold of a branch was made; None if we hold none."""
+        r = subprocess.run(["git", "-C", str(ROOT), "log", "-1", "--format=%cI", f"origin/{branch}"], capture_output=True, text=True)
+        return iso(when(r.stdout.strip())) if r.returncode == 0 else None
+
     def newest(self, branch, folder, n=1, pat=r"\d+\.json$"):
         return [p for p in self.ls(branch, folder) if re.search(pat, p)][-n:]
 
@@ -782,11 +787,13 @@ def main(argv=None):
     ap.add_argument("--now", help="UTC, for a rerun of a past hour")
     a = ap.parse_args(argv)
     now = when(a.now) if a.now else dt.datetime.now(UTC)
-    data = build(pathlib.Path(a.main), Git(), now, pathlib.Path(a.out))
+    git = Git()
+    data = build(pathlib.Path(a.main), git, now, pathlib.Path(a.out))
     for p in data["problems"]:
         print(f"::{'error' if p['what'] in OURS else 'warning'}::{p['what']}: {p['why']}", file=sys.stderr)
     if any(p["what"] in OURS for p in data["problems"]):
         return 1
+    data["kept"] = git.tip(season_branch(now.astimezone(MT).date()).replace("storms-", "runs-", 1))      # new_runs.py: a chart saved since isn't on this page
     out = pathlib.Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     data["maps"] = (out.parent / "maps" / "index.html").exists()           # the storm maps' own page, copied in by app.yml: no page, no link

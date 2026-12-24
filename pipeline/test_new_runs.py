@@ -16,7 +16,7 @@ KINDS = ("light", *nr.ENSEMBLES.values())
 
 
 def page(**k):
-    return {"made": "2026-12-24T18:20Z", "full": True, "rrfs fetched": "2026-12-24T17:11Z", "utah fetched": "2026-12-24T17:11Z", "rrfs saved": "2026-12-24T17:13Z",
+    return {"kept": "2026-12-24T17:20Z", "full": True, "rrfs fetched": "2026-12-24T17:11Z", "utah fetched": "2026-12-24T17:11Z", "rrfs saved": "2026-12-24T17:13Z",
             "utah saved": "2026-12-24T17:19Z", **{x: B for x in ("track", "total", "flow", "snow", "page rrfs", "page utah", "rrfs", "utah", "read", *KINDS)},
             **{f"page {n}": B for n in KINDS}} | k
 
@@ -53,14 +53,14 @@ def test_utah_pictures_go_through_three_jobs():
     assert nr.due(page(**old), NEW) == [("plumes", "utah", B)]
     assert nr.due(page(**old | {"utah": B}), NEW) == [("keep_runs", "utah", B)]
     held = old | {"utah": B, "read": B}
-    assert nr.due(page(**held), NEW) == []                              # the page was made after that, and couldn't use it
+    assert nr.due(page(**held), NEW) == []                              # the page had that save, and couldn't use it
     assert nr.due(page(**held | {"utah saved": "2026-12-24T18:25Z"}), NEW) == [("app", "utah", B)]
     old = {"rrfs": A, "page rrfs": A}
     assert nr.due(page(**old), NEW) == [("plumes", "rrfs", B)]
     held = {"page rrfs": A, "rrfs fetched": "2026-12-24T18:22Z"}
     assert nr.due(page(**held), NEW) == [("rrfs_save", "rrfs", B)]
     assert nr.due(page(**held | {"rrfs saved": "2026-12-24T18:25Z"}), NEW) == [("app", "rrfs", B)]
-    assert nr.due(page(**held | {"rrfs saved": "2026-12-24T18:25Z", "made": "2026-12-24T18:28Z"}), NEW) == []
+    assert nr.due(page(**held | {"rrfs saved": "2026-12-24T18:25Z", "kept": "2026-12-24T18:25Z"}), NEW) == []
 
 
 def test_a_run_is_asked_for_twice_at_most():

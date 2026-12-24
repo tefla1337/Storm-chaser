@@ -91,7 +91,7 @@ def holds():
     def page():
         j = stored("site", "data/app.json")
         r = j["runs"]
-        return {"made": j["made"], "page light": r.get("light") or "", "page rrfs": (r.get("rrfs") or {}).get(LAST, ""),
+        return {"kept": j.get("kept") or j["made"], "page light": r.get("light") or "", "page rrfs": (r.get("rrfs") or {}).get(LAST, ""),
                 "page utah": (r.get("utah") or {}).get(LAST, "")} | {f"page {n}": (r.get("ens") or {}).get(n) or "" for n in ENSEMBLES.values()}
 
     def maps():
@@ -185,9 +185,9 @@ def due(have, new):
     if not check("plumes", "rrfs", new.get("rrfs"), have.get("rrfs")) and later(have.get("rrfs"), have.get("page rrfs")):
         # the save's commit says when it ran; whether it could read the pictures only the page tells
         check("rrfs_save", "rrfs", have["rrfs"], "" if later(have["rrfs fetched"], have.get("rrfs saved")) else None)
-        check("app", "rrfs", have["rrfs"], "" if later(have.get("rrfs saved"), max(have["rrfs fetched"], have["made"])) else None)
+        check("app", "rrfs", have["rrfs"], "" if later(have.get("rrfs saved"), max(have["rrfs fetched"], have["kept"])) else None)
     if not check("plumes", "utah", new.get("utah"), have.get("utah")) and not check("keep_runs", "utah", have.get("utah"), have.get("read")):
-        if later(have.get("utah saved"), have.get("made")):
+        if later(have.get("utah saved"), have.get("kept")):
             check("app", "utah", have.get("read"), have["page utah"])
     return out
 
