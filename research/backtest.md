@@ -3294,11 +3294,56 @@ and in 5 of the 16 storms each model totaled less than the gauges (not the same 
 
 **Next.** Because there is a label, §18's winter check is due: Dec 12 to Jan 1, same pairs, same rule, run Jan 2 (`TODO.md`). Only if a model earns the same label there is a change to how a brief reads its amounts proposed, and Aybars decides.
 
+## Does northwest flow make NBM miss low at Steamboat? (PLAN §19, Test 1; Dec 24 2026)
+
+**For Aybars: not shown.** Several December calls gave northwest flow as a reason to go above NBM at Steamboat. Past winters at the mid-mountain stake give no support for adding inches for that reason. When NBM called 1" or more in northwest flow,
+0.87" fell for every inch it called. In other winds it was 0.70". So NBM did not run low in northwest flow: it ran high, by less than in other winds.
+**No call or number changes.** Under §19's rules, a brief that gives northwest flow as a reason at Steamboat says it is untested. It can't say "tested and not found": that wording was kept for a clearer answer than this one.
+
+**What was asked.** On northwest days (24 h mean 700 mb wind from 280 to 340 degrees), did NBM miss low, and by more than on other days? Report mornings Nov 15 to Apr 15, 2022-23 to 2025-26, NBM's 06z run the day before. Rules fixed in §19; code reviewed at ffc49845, then run once, after the Dec 22 and 23
+reading was written. The **index** is what fell on northwest days, divided by what would have fallen had NBM missed as it does on other days with a similar call. 1.00 means the wind made no difference.
+
+| | Northwest days | Other days |
+|---|---|---|
+| Days / storms | 72 / 50 | 181 / 78 |
+| Fell per inch NBM called | **0.87"** | 0.70" |
+
+| §19's test for a yes | Result | Met? |
+|---|---|---|
+| 90% range on the index wholly above 1.00 | index 1.24, range 1.05 to 1.44 | yes |
+| No winter that counts under 1.00 | 1.32, 1.32, 1.26, then **0.89** in 2025-26 | **no** |
+| More than half the storm votes | 28.8 of 50 | yes |
+| Index at NBM 3"+ not under 1.00 | 1.21 | yes |
+| At least 1.10" fell per inch called | 0.87" | **no** |
+
+- **What blocked it.** Last winter alone went the other way: 0.89, on 11 northwest days in 10 storms. That is a thin winter, but it met the bar for counting that was set beforehand, so it counts.
+- **This was not a near miss for a yes.** With last winter on side the answer would have been "different, no use": NBM merely less high in northwest flow. A yes also needed 1.10" per inch called.
+- **What "not shown" is worth** (made-up reports on Steamboat's real calls and winds, PR 197). With no lean at all the test says "not shown" 64 to 76% of the time; with 25% more snow in northwest flow, 36 to 62%; with 50% more, 4 to 19%, or 27 to 28% in the reviewer's
+  harsher version. So a lean near 50% is unlikely, and a lean near 25% and no lean at all are both still open.
+
+**What this can't say.**
+- **Nothing about the summit.** Every report here is mid-mountain, about 9,080 ft. NBM is read for 10,447 ft, so some of its running high here may be height. How the summit does in northwest flow is still unknown.
+- **It would not explain Dec 12 or 16, even as a yes.** The wind on both days averaged west (262 and 278 degrees).
+- **The index is not proof of a smaller lean.** A 90% range clears 1.00 by luck about 1 time in 20 when there is nothing there, an easier bar than the earlier flow claims had, and this is the seventh flow claim we have tried.
+- **The wind is what happened.** A forecaster has only a forecast, which will put some days in the wrong group.
+- **NBM was v4 in these winters.** It is v5 now.
+
+**Next.** These winters are not run again for this question. What is left is §19's Test 2, the summit itself: this winter's log on Apr 30, or sooner if the locked 2024-25 record is shared. Even there, wind direction is a description beside the result, with no verdict of its own.
+
+By size of call, as printed (a description):
+
+| NBM call | Northwest days | Mean call | Other days | Mean call | Other days: fell per inch called |
+|---|---|---|---|---|---|
+| 1" to 3" | 20 | 2.0" | 55 | 2.0" | 0.83" |
+| 3" to 6" | 25 | 4.4" | 54 | 4.2" | 0.86" |
+| 6" to 12" | 18 | 8.0" | 53 | 8.1" | 0.72" |
+| 12"+ | 9 | 14.4" | 19 | 17.0" | 0.52" |
+
 ## Past RRFS snow at Utah's ratio, beside NBM and HRRR (PLAN §20; Dec 24 2026)
 **What it changes for Aybars: nothing in the brief today. It gives the Jan 3 review one hint.** One day out, the plain average of NBM and RRFS snow at Utah's ratio was closer to the resorts' reports than NBM alone in 23 storms, and NBM was closer in 8 (P 0.011; 8 to 2 with regions joined; the same side in both periods). By §20's rule: **"Leaned to the U and N average over NBM.
 A hint for the review, and still no weight; §11 decides."** The gain is small: the median miss was 2.1" against 2.2". Nothing else passed. RRFS at Utah's ratio alone was not shown closer than NBM. Utah's ratio was not shown closer than RRFS's own snowfall, so the RRFS snow we show stays as it is. Two days out, nothing was shown. A lean to NBM would have led to a proposal that briefs stop quoting the Utah chart's inches; there was none.
 
-Everything here is a description, not a finding: one month of 2024 and six weeks of this fall. No rule card, no weight, no correction factor. Rules: `research/PLAN.md` §20, fixed at a77cc310 before any of these forecasts was set beside a report. Script: `research/rrfs_snow.py` (a45f015f), reviewed at 0ecf7665, then read once.
+Everything here is a description, not a finding: one month of 2024 and six weeks of this fall. No rule card, no weight, no correction factor. Rules: `research/PLAN.md` §20, fixed at a77cc310 before any of these forecasts was set beside a report. Script: `research/rrfs_snow.py` (a45f015f), reviewed at 0ecf7665, then read once, on `runs-2026-27` at 75ed8e98 and `research-data` at 0f1ed3b2.
 The point values and download log (`points.csv`, `log.csv`) and the run's full output are in the project's files, folder `rrfs-snow/`, not in this repo; the first two go to `research-data`, folder `rrfs_snow/`, once this is merged. The resort reports are private and stay out.
 
 **U** = RRFS water times one fixed ratio per hill (14.0 to 16.3), or RRFS's own snow in a warm storm. **N** = NBM. **UN** = their plain average. **R** = RRFS's own snowfall. Five resorts: Alta, Jackson, Steamboat, Arapahoe Basin, Copper. A row is one resort morning on which a member said 3"+; each storm in a region casts one vote.
@@ -3316,7 +3361,7 @@ The point values and download log (`points.csv`, `log.csv`) and the run's full o
 
 "Not shown" is not "no use" and not "as good". §20 said beforehand it was the likely answer unless the gap was large: a side that truly wins 6 storms in 10 shows at 30 votes 1 time in 11. Day 2 changes nothing alone.
 
-**2. Beside them, by period.** Inches; the first number in each cell is the pair's first member.
+**2. Beside them, by period.** Inches; the first number in each cell is the pair's first member. Mean error is forecast minus report, so minus means too little snow was forecast.
 
 | Day | Pair | Where | Rows | Storms | Votes | Mean error | Median miss | Mean forecast | Mean report |
 |---|---|---|---|---|---|---|---|---|---|
@@ -3366,7 +3411,8 @@ On the 6"+ mornings U alone went 11 to 10 against NBM, and 2 to 6 this fall. HRR
 **What could still be wrong.**
 - **The gain is far smaller than the vote count sounds.** A vote says which was nearer, not by how much. The median miss differs by 0.1" both periods together (0.1" in 2024, 0.2" this fall), well under the inch a resort reports in.
 - **It may be averaging, not Utah's ratio.** Averaging in a second forecast tends to help, whatever the second one is. This test had no other average beside it, so it can't tell that apart from anything Utah's ratio adds. The pair that does bear on the ratio, U against R, showed nothing, and its votes sat on the side of RRFS's own snow on both days (11 to 16, 5 to 15).
-  The plain HRRR and NBM average has also sat nearer than NBM the morning before, at the Collins stake and Steamboat ("Short range against NBM, same time").
+  The plain HRRR and NBM average has also sat nearer than NBM the morning before, at the Collins stake and Steamboat, though not at Arapahoe Basin or Copper, and overall that was "not shown" ("Short range against NBM, same time").
+  After this reading the reviewer looked at that average on these same 94 rows: closer than NBM in 23 storms, NBM in 11. That was not planned in §20 and is no reading. It is given because it points to averaging as a likely part of the lean.
 - **Six readings were tried,** this one and five others. The rule's P of 0.025 allows for two days, not six pairs and days. Six times 0.011 is 0.066. What speaks for it is that it was named the main one first.
 - **Few separate storms.** With regions joined there are only 14 day-1 storms and 10 votes. Colorado's 32 rows of 2024 come from 4 storms.
 - **The two periods are not alike.** 2024 is one run of a test version of RRFS; this fall is the mean of six members of a newer one. NBM was version 4 then and is version 5 now. The fall is early-season snow, Nov 2 to Dec 11.

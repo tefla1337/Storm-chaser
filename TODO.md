@@ -20,8 +20,9 @@ item when it's done (CLAUDE.md, "One home per fact").
       correction test (S1)") is merged (PR 94). Aybars chose the shadow number first (Dec 21, `DECISIONS.md`): the
       shadow row (`SCAN.md` Write step 1, `pipeline/jackson_shadow.py`, the scorer's "Jackson Hole headline shadow")
       is merged (PR 95, Dec 21). No card, no method-version bump. What remains: the Alta and Steamboat summit days are still
-      unexplained (`IMPROVE.md`). Steamboat's causes, reading sheet and two tests: `research/PLAN.md` §19; next, in its order of
-      work: fill and read the Dec 22 and 23 columns, then Test 1.
+      unexplained (`IMPROVE.md`). Steamboat's causes, reading sheet and two tests: `research/PLAN.md` §19. The Dec 22 and 23 columns
+      are filled and read (Dec 24: the models were low at mid-mountain too, water or ratio can't be told; it closes nothing). Test 1 ran Dec 24:
+      northwest flow is not shown to make NBM miss low at mid-mountain (`research/backtest.md`, "Does northwest flow make NBM miss low at Steamboat?"). Left: Test 2, the summit itself, on Apr 30 (below), or sooner if the locked 2024-25 record is shared.
 - [ ] **Read the Utah RRFS test** (`research/PLAN.md` §11, page `latest/utah-rrfs.md` on `obs`): the first 10th of a month with
       30+ storms (likely Mar 10 or Apr 10), and Apr 30. Counts only before then.
       **After look 2 is settled (from Apr 30, by May 14 2027):** switch `.github/workflows/shortrange_save.yml` off. The
@@ -30,6 +31,7 @@ item when it's done (CLAUDE.md, "One home per fact").
 
 ## Dated
 - [ ] **Mon Jan 25: the storm maps' wind on new days.** Run `research/summit_test.py`'s three tests with the same factors on hours from Dec 24 to Jan 22 (`summit-wind` branch), rules unchanged (the script needs those dates and the November factors kept: change and push that first). Asks: does HRRR with NBM still beat HRRR alone, and are Utah's strong hours still under-called? Same day, rules first: `research/high_cell.py` with its November factors, Highlands (0.78) now scored too (the script leaves it out and stops at Dec 15: change and push that first), and `research/utah_wind_product.py` at Mt Baldy and, new, at Snowbird. Two more: at Steamboat, turning HRRR's southwest wind (203 to 247 degrees at the high cell) 60 degrees toward south, against leaving it; and how many hours early or late HRRR turns the wind, now on hourly readings (`IMPROVE.md`, "Wind-loading maps").
+- [ ] **When PR 199 merges:** put the past RRFS snow points (`points.csv`, `log.csv`, in the project's files, `rrfs-snow/`) on `research-data`, folder `rrfs_snow/`, and point the section in `research/backtest.md` there.
 - [ ] **Sat Jan 2 2027 (afternoon), before the Jan 3 review:** the winter check of the fall "ran wet" labels, RRFS and HRRR both (`research/PLAN.md` §18; `research/backtest.md`, "RRFS and HRRR water this fall").
       No winter value is set beside a gauge before then. Dec 12 to Jan 1, one run, from the repo root:
       ```
@@ -102,10 +104,9 @@ item when it's done (CLAUDE.md, "One home per fact").
       7. ~~Avalanche-center email~~ sent Dec 20 (Aybars); reply awaited ("Waiting on Aybars").
       8. ~~Two suspected archive faults~~ merged Dec 17 (PR 44): IFS doubled at leads 4–6 through Feb 26 2024 (dropped in
          the scorer; tables not yet re-run, no statement uses them); GEM wet at Targhee is the model's own terrain.
-- [ ] **Thu Dec 24:** verify `live/colorado-2026-12-22.md` (Tue Dec 22 and Wed Dec 23 reports; fallback Fri Dec 25).
-      Read Steamboat summit as the fourth big-day case with the sheet and the fixed reading rules in `research/PLAN.md` §19.
+- [ ] **When the Dec 24 verification of `live/colorado-2026-12-22.md` is on `main`:** dispatch `archive700` for it ("After each verification", below).
 - [ ] **Thu Dec 24, the 10 am update:** weigh Alta for Christmas by the normal rules and log a number if it earns one: on Dec 23 the evening words said 2–4" plus 1–2" with no number of ours, and that night's short-range run had about 6" there by late Friday.
-- [ ] **Thu Dec 24:** fill in what fell at Collins for the Dec 22 and Dec 23 report mornings in `research/backtest.md`, "Four flow
+- [ ] **After the next weekly `climo` build (on Dec 24 the branch ended at Dec 20):** fill in what fell at Collins for the Dec 22 and Dec 23 report mornings in `research/backtest.md`, "Four flow
       claims", "This season so far" (`climo` branch, rows dated Dec 21 and 22). An illustration: no result changes.
 - [ ] **First GO day the early check runs** (Claude; on since Dec 23 2026, 3:40 am MT daily): was the message there by 3:55, and did it say anything he used? Steps: `pipeline/SCAN-NOTES.md`, "Early check".
 - [ ] **When `live/stakes.csv` has 10 readable Copper mornings read at the check, at least 3 of them with 3"+ reported:** set `(low+high)/2` beside that morning's report in `live/reported.csv` (same marks as `research/stake_test.py`: 80% within 1", or 20% from 5" up, on all and on the snowy ones, 3"+ reported). Passes: drop "experimental" for Copper only. Fails: take Copper's reading out. Snowbird and Jackson stay experimental either way.
