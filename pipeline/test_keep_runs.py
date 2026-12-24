@@ -80,4 +80,13 @@ with tempfile.TemporaryDirectory() as t:
     r["runs"]["European AI"]["2026-12-24T12:00Z"]["CLN"][0][1] = 99
     w(f"{t}/radar.json", json.dumps(r | {"single": None}))
     assert keep_snow15(f"{t}/radar.json", f"{t}/arch") == 0 and kept("european-ai/2026122412")["sum"]["CLN"][0] == [0, 12]
+    del r["raised"]["CLN"]["European AI"]                            # a factor that isn't there: an error, and nothing half written
+    r["runs"]["European AI"]["2026-12-25T00:00Z"] = {"CLN": [[0, 1]]}
+    w(f"{t}/radar.json", json.dumps(r))
+    before = sorted(os.listdir(f"{t}/arch/snow15/european-ai"))
+    try:
+        keep_snow15(f"{t}/radar.json", f"{t}/arch")
+        raise AssertionError("no error")
+    except KeyError:
+        assert sorted(os.listdir(f"{t}/arch/snow15/european-ai")) == before
 print("snow15: all tests pass")

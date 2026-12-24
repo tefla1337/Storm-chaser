@@ -58,7 +58,7 @@ def snapshot(main, now, page):
     fresh = page and now - ad.when(page["made"]) <= dt.timedelta(hours=PAGE_HOURS)
     was = load(main, day_split.KEPT)
     # the early check adds only a dated sentence under Overall (SCAN-EARLY.md): a new update rewrites the headline, what changed and the rest
-    plain = lambda o: {k: v for k, v in o.items() if not k.startswith("ai") and k not in ("overall", "pm")}  # noqa: E731
+    plain = lambda o: {k: v for k, v in o.items() if not k.startswith(("ai", "plume")) and k not in ("overall", "pm")}  # noqa: E731
     day_split.add(calls, page["sites"] if fresh else {}, today, now, was, keep=bool(was) and plain(was[0]["overview"]) == plain(words))
     return {"at": ad.iso(now), "written": ad.written_day(main, today), "overview": words, "brief": {k: b[k] for k in ("day", "issued", "url", "lead", "pmLead", "rows")} | ({} if b["rows"] else {"radar": b["radar"]}), "states": states,
             "issued": issued, "calls": calls, "timing": timing, "decisions": ad.decisions(main, today),
@@ -105,8 +105,8 @@ def load(main, n, bad=None):
 
 
 def same_words(update, words, states, b):
-    """Is `update` what the page shows now? Not when a run wrote new words and didn't save them. The European comparison drops out by age, so it doesn't count."""
-    plain = lambda o: {k: v for k, v in o.items() if not k.startswith("ai")}
+    """Is `update` what the page shows now? Not when a run wrote new words and didn't save them. The European comparison and the 15-day read drop out by age, so they don't count."""
+    plain = lambda o: {k: v for k, v in o.items() if not k.startswith(("ai", "plume"))}
     told = lambda x: {k: x.get(k) for k in ("day", "pmLead", "rows")}
     return json.loads(json.dumps([plain(words), states, told(b)])) == [plain(update["overview"]), update["states"], told(update["brief"])]
 

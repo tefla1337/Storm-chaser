@@ -335,7 +335,7 @@ The page lists each day's weather by code. Say only what it can't, in two or thr
 - Colorado's is for the resorts its section names; with none, Winter Park for I-70, plus any place that clearly differs.
 
 #### The web app's overview
-`live/overview.md`, after the state detail, for a casual reader. It makes no call or snow number of its own: every claim is in `live/states.md` or a source the table names for its section. Long range may also reason, worded as ours ("my read is …"), with no amount. Headings, in this order. **Both updates date every section of this file and of `live/states.md` with their own label, a re-read section left unchanged too:** `(YYYY-MM-DD)` at 10 am, `(YYYY-MM-DD, afternoon)` at 5:15 pm. The page hides one with an older date. Only the AI section keeps its run heading:
+`live/overview.md`, after the state detail, for a casual reader. It makes no call or snow number of its own: every claim is in `live/states.md` or a source the table names for its section. Long range may also reason, worded as ours ("my read is …"), with no amount. Headings, in this order. **Both updates date every section of this file and of `live/states.md` with their own label, a re-read section left unchanged too:** `(YYYY-MM-DD)` at 10 am, `(YYYY-MM-DD, afternoon)` at 5:15 pm. The page hides one with an older date. Only the AI and 15-day sections keep their run headings:
 
 | Section | Words, at most | From | What it says |
 |---|---|---|---|
@@ -345,6 +345,7 @@ The page lists each day's weather by code. Say only what it can't, in two or thr
 | `## Long range (YYYY-MM-DD)` | 240 (aim for 200) | WPC, CPC (6–10 and 8–14 day), the experts read; `compare.json` (below; `west` is the whole West, to day 15); `flow` `trend.md` (our places only, to day 10) | About 1 to 2+ weeks out, in the shape below |
 | `## Colorado (…)`, `## Utah (…)`, `## Wyoming (…)` | 60 each | The state's detail, that state's experts | A [standing](#standings-for-the-states) in bold, then two or three sentences: the next snow, what comes after, the catch |
 | `## AI and regular European (YYYY-MM-DD, run <run>)`, at both updates; **never ", afternoon"**, or the page drops it | 240 | `compare.json` | Below |
+| `## Next 15 days (YYYY-MM-DD, run <run>)`, at both updates; **never ", afternoon"** | 200 (aim for 150) | `app_radar.py` on the page's own numbers (below); the state detail; `trend.md` | Our read of the 15-day snow chart at Alta/Snowbird and Jackson, right above it |
 
 **Long range, its shape.** A bold statement of how good the pattern is for the West, never an answer ("Yes, …"): nobody asked. Then four short paragraphs, opening with these bold words:
 - **Where the snow goes.** The whole West first, and how strong the storms are (California, the Northwest, British Columbia, the interior, as far as the sources say), then our three states in order; who is left out.
@@ -354,7 +355,15 @@ The page lists each day's weather by code. Say only what it can't, in two or thr
 
 **AI and regular European:** what the AI ensemble does differently, what each would mean for our places (a guess; say so), and how much weight it gets in this setup, never how such models do in general. Say if yesterday's difference held. Source: `git fetch --depth 1 origin site`, then `git show FETCH_HEAD:data/compare.json` (its `run`; per day, at the hour in `t`: `match` of the two patterns, `west` heights vs normal in meters and `low` longitude of the trough as [regular, AI], `clear` when the gap is real, `wet` % of members with 0.2"+ of water in the 24 hours before at Alta, Jackson and Winter Park). No branch or a run over 36 h old: leave the section out.
 
-**Rules** (every section but the AI one; What changed may name a call)
+**Next 15 days** (Aybars, Dec 24 2026: "What's your read? What are the trends? Things that impact your confidence? What you might dismiss?"). The chart below it has every number, so interpret, don't recite. After the same fetch: `git show FETCH_HEAD:data/radar.json > /tmp/radar.json`, then `python3 pipeline/app_radar.py /tmp/radar.json`: it prints the run for the heading, each ensemble's range, the days, how many members have the snow, the wildest member and the trend. Short paragraphs, each opening with its bold words; leave out one with nothing specific to say:
+- **My read.** What the 15 days bring to each place in one or two sentences: which storm matters, which place it favors, against a normal 15 days. Late snow every ensemble spreads thin over many days is a wet pattern, not a storm: say so.
+- **The trend.** Which way each ensemble moved for the same days, and whether the storm's day held. With one run held, use `trend.md`'s Δ columns and say so.
+- **What moves my confidence.** Only what is particular to this setup: ensembles apart on a day, members split into two camps, the deterministic run away from its own ensemble, mild air that makes the ratio matter.
+- **What I'd dismiss.** What the chart shows and we don't believe, and why: one wild member, one model alone on a day, a dry deterministic run after a day most members have snow.
+
+It makes no call and moves no logged number: where it differs from our own number for the same mornings, say which one he should go by and why. It may name models, their runs ("12z 12/24") and a few amounts. Long range points to it rather than say the same. If the command says no run is shared, or the run is the one the section already names and nothing else moved, leave the section as it is, date and all: the page dates it and drops it after two days. The early check never touches it.
+
+**Rules** (every section but the AI and 15-day ones; What changed may name a call)
 - At most about one number a paragraph (days and dates don't count). No ranges, odds or per-resort lists: the page has those.
 - No GO, WATCH or SKIP and no news about our calls ("No call changed").
 - Days by name. Past a week, add the date once ("Wednesday, December 30").

@@ -66,7 +66,7 @@ jobs:
       - name: Copy run files (never deletes)
         run: python3 main/pipeline/keep_runs.py flow keep plumes
 
-      # A failure never stops the publish: the app holds the last five runs, two days of them, so a later run catches up.
+      # A failure never stops the publish: the app holds the ensembles' last five runs (two days) and the newest deterministic run (12 h), so a later run catches up.
       - name: Copy the ensemble runs behind the app's 15-day snow (append-only)
         run: |
           { git clone -q --depth 1 --filter=blob:none --no-checkout --branch site "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" site \

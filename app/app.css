@@ -933,6 +933,47 @@ footer p {
 .every .cap {
   margin-top: 4px;
 }
+.ranges .plot.with,
+.ranges .plot.with .tick {
+  height: 62px;
+}
+.ranges .det {
+  position: absolute;
+  top: 40px;
+  font-size: 12px;
+  line-height: 18px;
+  white-space: nowrap;
+  color: var(--dim);
+}
+.ranges .det i {
+  top: 4px;
+  left: -5px;
+  width: 10px;
+  height: 10px;
+  border-radius: 1px;
+  background: var(--ink);
+  transform: rotate(45deg);
+}
+.ranges .det span {
+  position: absolute;
+  left: 12px;
+  padding: 0 3px;
+  background: var(--bg);
+}
+.ranges .det.left span {
+  right: 12px;
+  left: auto;
+}
+.ranges .det b {
+  color: var(--ink);
+}
+.ranges .det u {
+  text-decoration: none;
+}
+.read {
+  max-width: 78ch;
+  margin-top: 12px;
+}
 .ranges .axis {
   position: relative;
   grid-column: 1 / -1;
@@ -952,6 +993,12 @@ footer p {
 .far .boxes div {
   font-size: 12px;
   white-space: nowrap;
+}
+.far .boxes .wet {
+  background: color-mix(in oklab, light-dark(#3b2a8c, #6a5bd0) var(--q), var(--panel));
+}
+.far .boxes .deep {
+  color: light-dark(#fff, var(--ink));
 }
 .far .boxes b {
   margin: 2px 0;
@@ -978,6 +1025,9 @@ footer p {
   }
 }
 @media (max-width: 560px) {
+  .ranges .det u {
+    display: none;
+  }
   .far .trends th,
   .far .trends td {
     padding-left: 2px;

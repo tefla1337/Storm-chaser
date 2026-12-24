@@ -2,6 +2,7 @@
 
 Used by app_data.py. Needs numpy. Writes DIR/radar.json, which is also its own memory: the last KEEP 00z and 12z runs of each ensemble, so the
 page can show whether a storm holds from run to run. A run already held is not read again. keep_runs.py --snow15 saves every run for good.
+`python3 pipeline/app_radar.py radar.json` prints its numbers in words and tables, for the read written above the chart (SCAN.md, "Next 15 days").
 
 THE SNOW. Every member of the regular European, the European AI and the American ensemble gets its own, hour by hour: its water, times WATER,
 times Utah's snow ratio (app_maps.UTAH) from its own temperature and wind above the resort's stake.
@@ -134,3 +135,52 @@ def radar(maps, now):
     f.write_text(json.dumps({"made": am.iso(now), "places": {c: {k: p[k] for k in ("usual",)} for c, p in PLACES.items()},
                              "raised": {c: WATER[c] | {"European deterministic": ONE[c]} for c in PLACES}, "members": MEMBERS, "runs": runs, "single": single(maps)}, separators=(",", ":")))
     return bad
+
+
+def day_steps(run):
+    """[(day, first step, last step)] of a run as the chart's boxes cut it: midnight to midnight in the mountains (11 pm to 11 pm in winter), with its first and last hours."""
+    from zoneinfo import ZoneInfo
+    local = [(am.when(run) + dt.timedelta(hours=EVERY * i)).astimezone(ZoneInfo("America/Denver")) for i in range(END // EVERY + 1)]
+    cuts = [0, *(i for i, t in enumerate(local) if t.hour in (23, 0) and 0 < i < END // EVERY), END // EVERY]
+    return [((local[a] + (local[b] - local[a]) / 2).date(), a, b) for a, b in zip(cuts, cuts[1:])]
+
+
+def report(j):
+    """radar.json in words and tables: what the chart shows and what it can't, such as how many members have the storm and which one is wild."""
+    import numpy as np
+    z = lambda t: f"{am.when(t):%Hz} {am.when(t).month}/{am.when(t).day}"  # noqa: E731
+    names = list(j["members"])
+    runs = sorted(set.intersection(*(set(j["runs"].get(n, {})) for n in names)), reverse=True)
+    if not runs:
+        return "No run that all three ensembles share: the chart is hidden, so leave the section as it is.\n"
+    t, back = runs[0], runs[:3][::-1]
+    days = day_steps(t)
+    out = [f"Heading: run {t}, that is {z(t)}. Inches of snow at the Utah ratio, water raised to the gauges. Days in Mountain time."]
+    for c, name in (("CLN", "ALTA/SNOWBIRD"), ("JHRV", "JACKSON HOLE")):
+        m = {n: np.array(j["runs"][n][t][c]) / 10 for n in names}
+        out.append(f"\n{name}. A normal 15 days in winter: about {j['places'][c]['usual']}\"")
+        for n in names:
+            q = np.percentile(m[n][:, -1], (0, 10, 25, 75, 90, 100), method="inverted_cdf")
+            out.append(f"  {n:12} average {m[n][:, -1].mean():3.0f}\"  likely {q[2]:.0f}-{q[3]:.0f}  possible {q[1]:.0f}-{q[4]:.0f}  lowest {q[0]:.0f}, highest {q[5]:.0f}")
+        s = j.get("single")
+        if s and abs(am.when(s["run"]) - am.when(t)) <= dt.timedelta(hours=12):
+            shift = int((am.when(t) - am.when(s["run"])).total_seconds() // 3600 // EVERY)
+            at = lambda i: s["sum"][c][min(max(i + shift, 0), len(s["sum"][c]) - 1)]  # noqa: E731
+            out.append(f"  European deterministic, {z(s['run'])}: {at(END // EVERY) - at(0)}\"")
+        else:
+            at = None
+        out.append("  By day, average (share of members with 3\" or more):" + ("  the deterministic run last" if at else ""))
+        for d, a, b in days:
+            row = [f"{n} {(m[n][:, b] - m[n][:, a]).mean():4.1f} ({100 * ((m[n][:, b] - m[n][:, a]) >= 3).mean():3.0f}%)" for n in names]
+            out.append(f"    {d:%a} {d.month}/{d.day:<3} " + "  ".join(row) + (f"  {at(b) - at(a)}" if at else ""))
+        out.append(f"  Trend, the same days in the last {len(back)} runs, average:" if len(back) > 1 else "  Trend: only one run held yet.")
+        for n in names if len(back) > 1 else ():
+            until = am.when(back[0]) + dt.timedelta(hours=END)
+            step = lambda run, when: int((when - am.when(run)).total_seconds() // 3600 // EVERY)  # noqa: E731
+            v = [np.array(j["runs"][n][r][c]) / 10 for r in back]
+            out.append(f"    {n:12} " + ", ".join(f"{z(r)} {(x[:, step(r, until)] - x[:, step(r, am.when(t))]).mean():.0f}\"" for r, x in zip(back, v)))
+    return "\n".join(out) + "\n"
+
+
+if __name__ == "__main__":
+    print(report(json.loads(pathlib.Path(sys.argv[1]).read_text())), end="")

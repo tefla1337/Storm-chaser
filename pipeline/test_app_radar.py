@@ -101,7 +101,7 @@ def page(runs, single=None, then=""):
     a = js.index("  async function farOut() {")
     body = js[a:js.index("\n  }\n", a) + 5]
     j = {"places": {c: {"usual": p["usual"]} for c, p in ar.PLACES.items()}, "members": ar.MEMBERS, "runs": runs, "single": single}
-    code = """let chips; const draws = [], innerWidth = 1200, mt = (d) => d.toISOString(), getComputedStyle = () => ({ paddingLeft: "16px", paddingRight: "16px" }), el = { hidden: true, innerHTML: "", clientWidth: 1100, isConnected: true, querySelectorAll: () => [] }, $ = () => el,
+    code = """let chips; const D = { overview: {} }, draws = [], innerWidth = 1200, mt = (d) => d.toISOString(), getComputedStyle = () => ({ paddingLeft: "16px", paddingRight: "16px" }), el = { hidden: true, innerHTML: "", clientWidth: 1100, isConnected: true, querySelectorAll: () => [] }, $ = () => el,
       getJSON = async () => JSON.parse(require("fs").readFileSync(0)), day = (s) => new Date(s + "T12:00Z"), wd = (s) => "Day", md = (s) => s.slice(5), num = (s) => String(+s.slice(8)),
       esc = (s) => s, zrun = (t) => t, runChips = (el, list, on, pick) => (chips = { list, on, pick }),
       mtDay = (t) => new Date(t).toLocaleDateString("en-CA", { timeZone: "America/Denver" }),
@@ -119,7 +119,7 @@ def test_the_page():
     runs = lambda new, old: {n: {now: new[n]} | ({was: old[n]} if old else {}) for n in ar.MEMBERS}
     assert page({}) is None and page({"European": {now: kept(30)["European"]}}) is None    # none yet, or not all three
     got = page(runs(kept(30), None))
-    # sizes 10 to 50 in turn: 51 members average 29.8, 31 average 29.0, so the three together 29.6
+    # sizes 10 to 50 in turn: 51 members average 29.6, 31 average 29.4
     assert got.count("Likely <b>20 to 40\"</b> by Day 01-08, average 30\"") == 2 and got.count("Starts with the next run.") == 2 and "NaN" not in got and "undefined" not in got
     assert got.count("<dd>20–40\"</dd>") == 6                                             # each model's own likely range, two places
     # step 30 ends at 00z Jan 1, 5 pm on Dec 31: all of it in that day's box
@@ -143,16 +143,33 @@ def test_the_page():
     dry = page(runs(kept(61), None))
     assert dry.count("Likely <b>0 to 0\"") == 2 and "NaN" not in dry
     one = lambda run, n=61: page(runs(kept(30), None), {"run": run, "sum": {c: list(range(n)) for c in ar.PLACES}})
-    says = lambda v: f'single run, {{}}</small></div><div class="mid"><b>{v}"</b>'
+    says = lambda v: f'<b>Deterministic {v}"</b> {{}}'
     assert one(now).count(says(60).format(now)) == 2
     late = one("2026-12-25T00:00Z")                                                        # a newer run: its first 14.5 days
-    assert late.count(says(58).format("2026-12-25T00:00Z")) == 2 and late.count("<dt>From</dt>") == 2 and "<dt>From</dt>" not in one(now)
+    assert late.count(says(58).format("2026-12-25T00:00Z")) == 2 and late.count("<u>, from ") == 2 and "<u>, from " not in one(now)
     # step 7 ends the first whole day, Dec 25: hour 42 of this run, hour 30 (5 steps) of the newer one
     assert late.count('European deterministic: 5"') == 2 and one(now).count('European deterministic: 7"') == 2
     assert one(was).count(says(58).format(was)) == 2                                       # an older one, from this run's start
     far = one("2026-12-22T12:00Z")                                                         # too old to set beside it
-    assert "total snow map" in one(now) and "control run" in one(now) and "total snow map" not in far and "deterministic" not in far
-    assert one(now, 41).count("<dt>Through</dt><dd>Day 01-03</dd>") == 2                   # it stops early
+    assert "total snow map" in one(now) and "control run" in one(now) and "total snow map" not in far and "eterministic" not in far
+    assert one(now, 41).count("<u>, through Day 01-03</u>") == 2                   # it stops early
+
+
+def test_the_report_has_the_charts_numbers():
+    now, was = "2026-12-24T12:00Z", "2026-12-24T00:00Z"
+    storm = lambda size, at: [0 if i < at else size * 10 for i in range(61)]
+    held = lambda m, at, scale: {c: [storm(scale * (k % 5 + 1) * 10, at) for k in range(m)] for c in ar.PLACES}  # noqa: E731
+    runs = {n: {now: held(m, 30, 1), was: held(m, 32, .5)} for n, m in ar.MEMBERS.items()}
+    j = {"places": {c: {"usual": p["usual"]} for c, p in ar.PLACES.items()}, "members": ar.MEMBERS, "runs": runs, "single": {"run": now, "sum": {c: list(range(61)) for c in ar.PLACES}}}
+    got = ar.report(j)
+    assert "Heading: run 2026-12-24T12:00Z, that is 12z 12/24." in got and got.count("European deterministic, 12z 12/24: 60\"") == 2
+    assert got.count("likely 20-40  possible 10-50  lowest 10, highest 50") == 6 and got.count("European     00z 12/24 15\", 12z 12/24 30\"") == 2
+    assert re.search(r"Thu 12/31 +European 29.6 \(100%\)", got) and re.search(r"Fri 1/1 +European  0.0", got)
+    assert "No run" in ar.report(j | {"runs": {"European": runs["European"]}})
+    # its days are the chart's, in summer time too
+    for run in ("2026-12-24T00:00Z", "2026-12-24T12:00Z", "2027-03-14T00:00Z", "2027-04-10T12:00Z"):
+        days = ar.day_steps(run)
+        assert len(days) == 16 and [b for _, _, b in days][:-1] == [a for _, a, _ in days][1:] and len({d for d, _, _ in days}) == 16, run
 
 
 for k, f in list(globals().items()):

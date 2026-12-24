@@ -982,39 +982,26 @@
       const p = (v) => Math.max(0, Math.min(100, (100 * (v - low)) / (top - low))),
         one = lone(t, c),
         ticks = Array.from({ length: Math.round((top - low) / step) + 1 }, (_, i) => low + i * step),
-        line = (color, name, note, mid, word, marks, facts) =>
-          `<div class="who"><h4><i style="background:${color}"></i>${name}</h4><small>${note}</small></div><div class="mid"><b>${Math.round(mid)}"</b><small>${word}</small></div><dl class="facts">${facts}</dl>
-  <div class="plot">${ticks.map((v) => `<i class="tick" style="left:${p(v)}%"></i>`).join("")}${marks}<i class="m" style="left:${p(mid)}%"></i></div>`;
+        /* the deterministic run is the European ensemble's control member, so it is marked under that bar: its words on the side with room */
+        mark = () => {
+          const v = one.at(-1)[1],
+            at = p(v),
+            end = one.at(-1)[0],
+            when = (ms, o) => `${wd(mtDay(ms))}${o ? ` ${mt(new Date(ms), o)}` : ` ${md(mtDay(ms))}`}`,
+            /* the hours before it began, or after it stops, are missing */
+            part = Date.parse(r.single.run) > Date.parse(t) ? `, from ${when(Date.parse(r.single.run), { hour: "numeric" })}` : end < LAST ? `, through ${when(Date.parse(t) + end * STEP)}` : "";
+          return `<div class="det${at > 50 ? " left" : ""}" style="left:${at}%"><i></i><span><b>Deterministic ${Math.round(v)}"</b> ${zrun(r.single.run)}<u>${part}</u></span></div>`;
+        };
       return `<div class="ranges">${names
         .map((n) => {
-          const [a, b, d, e] = [0.1, 0.25, 0.75, 0.9].map((q) => share([r.runs[n][t][c].map((m) => m[LAST] / 10)], q));
-          return line(
-            COLOR[n],
-            n,
-            `${r.members[n]} members, ${zrun(t)}`,
-            avg(n, t, c, LAST),
-            "average",
-            `<i class="w" style="left:${p(a)}%;width:${p(e) - p(a)}%"></i><i class="b" style="left:${p(b)}%;width:${p(d) - p(b)}%"></i>`,
-            `<div><dt class="b">Likely</dt><dd>${range([b, d])}</dd></div><div><dt class="w">Possible</dt><dd>${range([a, e])}</dd></div>`,
-          );
+          const [a, b, d, e] = [0.1, 0.25, 0.75, 0.9].map((q) => share([r.runs[n][t][c].map((m) => m[LAST] / 10)], q)),
+            mid = avg(n, t, c, LAST),
+            det = n === "European" && one.length;
+          return `<div class="who"><h4><i style="background:${COLOR[n]}"></i>${n}</h4><small>${r.members[n]} members, ${zrun(t)}</small></div><div class="mid"><b>${Math.round(mid)}"</b><small>average</small></div>
+  <dl class="facts"><div><dt class="b">Likely</dt><dd>${range([b, d])}</dd></div><div><dt class="w">Possible</dt><dd>${range([a, e])}</dd></div></dl>
+  <div class="plot${det ? " with" : ""}">${ticks.map((v) => `<i class="tick" style="left:${p(v)}%"></i>`).join("")}<i class="w" style="left:${p(a)}%;width:${p(e) - p(a)}%"></i><i class="b" style="left:${p(b)}%;width:${p(d) - p(b)}%"></i><i class="m" style="left:${p(mid)}%"></i>${det ? mark() : ""}</div>`;
         })
-        .join("")}${
-        one.length
-          ? line(
-              "var(--ink)",
-              DET,
-              `single run, ${zrun(r.single.run)}`,
-              one.at(-1)[1],
-              "total",
-              "",
-              Date.parse(r.single.run) > Date.parse(t)
-                ? `<div><dt>From</dt><dd>${wd(mtDay(Date.parse(r.single.run)))} ${mt(new Date(r.single.run), { hour: "numeric" })}</dd></div>` // the hours before it began are missing
-                : one.at(-1)[0] < LAST
-                  ? `<div><dt>Through</dt><dd>${wd(mtDay(Date.parse(t) + one.at(-1)[0] * STEP))} ${md(mtDay(Date.parse(t) + one.at(-1)[0] * STEP))}</dd></div>`
-                  : "",
-            )
-          : ""
-      }<div class="axis">${ticks.map((v) => `<em style="left:${p(v)}%">${v}"</em>`).join("")}</div></div>`;
+        .join("")}<div class="axis">${ticks.map((v) => `<em style="left:${p(v)}%">${v}"</em>`).join("")}</div></div>`;
     };
     /* the days of a run: four 6 h steps each from the one that ends at midnight in the mountains, or an hour before it in winter time */
     const daysOf = (t) => {
@@ -1036,7 +1023,7 @@
             snow = Math.round(all(t, c, to)) - Math.round(all(t, c, from)),
             [lo, hi] = [0.1, 0.9].map((q) => share(inches(t, c, to, from), q)),
             wet = snow > 0 || Math.round(hi) >= 1;
-          return `<div${wet ? ` class="wet" style="--q:${Math.min(100, 12 + snow * 9)}%"` : ""}>${wd(d)} ${num(d)}<b>${wet ? `${snow}"` : "–"}</b>${wet ? `<small>${range([lo, hi])}</small>` : ""}</div>`;
+          return `<div${wet ? ` class="wet${snow > 8 ? " deep" : ""}" style="--q:${Math.min(100, Math.round(8 + snow * 5.5))}%"` : ""}>${wd(d)} ${num(d)}<b>${wet ? `${snow}"` : "–"}</b>${wet ? `<small>${range([lo, hi])}</small>` : ""}</div>`;
         })
         .join("")}</div>`;
     };
@@ -1111,7 +1098,10 @@
     })
     .join("")}</tbody></table>`;
       };
-      el.innerHTML = `<h2>Snow for the next 15 days</h2><p class="sub">What each model brings to Alta/Snowbird and Jackson Hole. Low confidence past a week.</p>
+      const read = D.overview.plume;
+      el.innerHTML = `<h2>Snow for the next 15 days</h2>${
+        read ? `<div class="md read">${markdown(read)}</div><p class="small">Our read, written ${wd(D.overview.plumeDay)} ${md(D.overview.plumeDay)}${D.overview.plumeRun ? ` from the ${zrun(D.overview.plumeRun)} runs${D.overview.plumeRun === runs[0] ? "" : "; the chart has a newer one"}` : ""}.</p>` : ""
+      }<p class="sub">What each model brings to Alta/Snowbird and Jackson Hole. Low confidence past a week.</p>
   <div class="howto"><div><h3>How to read the bars</h3><p>Each model is run many times, from slightly different starts. Every one of those runs is a member, and together they are the ensemble.</p><p><b>Short bar:</b> its members agree. <b>Long bar:</b> they don't. <b>Bars in line:</b> the models agree with each other.</p></div>
   <svg viewBox="0 0 440 124" role="img" aria-label="A sample bar: the line is the average, the dark part holds half of the members, the whole bar eight in ten"><text class="v" x="220" y="13" text-anchor="middle">Average</text><path d="M220 18v10"/>
   <rect x="10" y="42" width="420" height="13" rx="4" fill="var(--soft)"/><rect x="110" y="37" width="220" height="23" rx="4" fill="var(--indigo)"/><rect x="216" y="31" width="8" height="35" fill="var(--panel)"/><rect x="218" y="33" width="4" height="31" rx="2" fill="var(--hot)"/>

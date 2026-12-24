@@ -164,7 +164,7 @@ def brief(main):
             "fell": pick("What fell"), "regions": {k: {"am": pick(r["heading"]), "pm": region_part(pm, r["heading"])} for k, r in REGIONS.items()}}
 
 
-WORDS = {"Headline": "headline", "What changed": "changed", "Overall": "overall", "Long range": "long", "Colorado": "colorado", "Utah": "utah", "Wyoming": "wyoming", "AI and regular European": "ai"}
+WORDS = {"Headline": "headline", "What changed": "changed", "Overall": "overall", "Long range": "long", "Colorado": "colorado", "Utah": "utah", "Wyoming": "wyoming", "AI and regular European": "ai", "Next 15 days": "plume"}
 
 
 def dated(main):
@@ -242,8 +242,8 @@ def ahead(text):
 
 def overview(main, today, day):
     """live/overview.md, by section: {"overall", "ai"} always (None where there is nothing current); "headline", "long", "colorado", "utah", "wyoming", "pm"
-    (Overall rewritten after the morning), "aiDay", "aiRun" where there is one; "odd", headings it doesn't know. Every section shows only on the day of
-    the brief it restates (day: written_day()), but the notes on the two European ensembles for two days (the page dates them)."""
+    (Overall rewritten after the morning), "aiDay", "aiRun" where there is one; "plume", "plumeDay", "plumeRun", the read above the 15-day snow chart, where there is one; "odd", headings it doesn't know. Every section shows only on the day of
+    the brief it restates (day: written_day()), but the notes on the two European ensembles and the 15-day read for two days (the page dates them)."""
     p = main / "live" / "overview.md"
     out = {"overall": None, "ai": None}
     for h, text in sections(p.read_text(encoding="utf-8")).items() if p.exists() else ():
@@ -254,9 +254,10 @@ def overview(main, today, day):
             m = on = None
         if h and not m:
             out.setdefault("odd", []).append(h)
-        elif m and m[1] == "AI and regular European":
-            if 0 <= (today - on).days <= 2:
-                out |= {"ai": text, "aiDay": m[2], "aiRun": m[4]}
+        elif m and m[1] in ("AI and regular European", "Next 15 days"):
+            if 0 <= (today - on).days <= 2 and text.strip():
+                k = WORDS[m[1]]
+                out |= {k: text, f"{k}Day": m[2], f"{k}Run": m[4]}
         elif m and m[2] == day and text.strip():
             out |= {WORDS[m[1]]: text} | ({"pm": bool(m[3])} if m[1] == "Overall" else {})
     return out
