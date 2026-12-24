@@ -7,7 +7,8 @@ repo; the PR that acts on its output is opened by a separate scheduled task. In 
 - rule cards (`##`/`###` blocks in playbook/**/*.md holding `**Status:**`) and their `[case:N …]` tags in the
   `**Evidence:**` field, `[contradicted: N …]` in `**Against:**` or Evidence, and `[backtest: …]` anywhere (a field
   runs from its `**Name:**` to the next `**X:**` or the card's end); cases/<region>/<id>.md and verified
-  live/<id>.md logs; the "Moved the call:" line of each live/briefs/YYYY-MM-DD.md (a monthly description);
+  live/<id>.md logs; the "Moved the call:" line of each live/briefs/YYYY-MM-DD.md, and from NO_BRIEF_FROM, on a day
+  without one, of the Notes saved in live/updates/ (a monthly description);
 - DECISIONS.md (`rules-declined: <key> @ <fingerprint>` lines) and TODO.md (`Rules check:` lines);
 - obs `latest/scorecard.md` (its "Slices" table), research-data `findings/cells.csv` and the research-data
   `replay/` listing, through `gh api` at the branch's current commit, or local files given by flag.
@@ -50,6 +51,10 @@ Choices the spec leaves open (also listed in the build report, PR 58 follow-up):
   Riverton/RIW, Grand Junction/GJT, Boulder/BOU, Pocatello/PIH; forecasters also by surname). "Nothing moved"
   = the line starts with nothing/none/no change/held. A line naming no listed input is counted as such; its
   text stays in candidates.json (names are not extracted).
+- From NO_BRIEF_FROM a day without a brief is read from its saved updates, by the day of their words (`written`): one count
+  per day per input, whichever of its updates name it; "nothing moved" only when every line says so. Before it the first
+  line of the brief, the 10 am one, was read alone, so counts from then on also hold what moved a call at 5:15 pm. Every
+  calendar day up to yesterday is in the tally; one with no saved update, or no line in any, is named.
 - An "open lesson" for the cost cap = a case lesson in the queue or an open live lesson; unresolved anchors and
   file targets do not count.
 - Backticked lesson targets without `#` (`forecasters/alan-smith`, `sites/jackson`) point at a file, not a
@@ -63,7 +68,7 @@ Exit 0 when the outputs are written (missing inputs included); 2 when a remote r
 reason than "not found" (so the workflow does not publish a half-read result); 1 on bad arguments.
 """
 import argparse, csv, hashlib, io, json, os, re, subprocess, sys
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 
 REPO = "tefla1337/Storm-chaser"
 LADDER = ["prior", "expert", "yours", "observed", "working", "trusted"]
@@ -71,6 +76,9 @@ RANK = {"prior": 0, "expert": 0, "yours": 0, "observed": 1, "working": 2, "trust
 ID_RE = r"[a-z]+-\d{4}-\d{2}-\d{2}"
 OPEN_DAYS = 60
 LIVE_RECHECK_ROWS = 20
+# The first day an update makes no brief. The one date both this tally and brief_check.py go by: the brief stops later than planned, move it.
+# A day from here on that has a brief is still read, and checked, as a day with one. Planned Jan 3 2027 (SCAN-NOTES.md, "The Jan 3 switch").
+NO_BRIEF_FROM = "2027-01-03"
 SIZE = {"file": 300, "patterns": 15, "model-trust": 4, "decide": 60}
 
 
@@ -633,35 +641,69 @@ def moved_inputs(text):
     return [name for name, _ in MOVED_INPUTS if MOVED_RE[name].search(text)]
 
 
-def moved_the_call(main):
-    """Per calendar month: briefs naming each listed input, days nothing moved, briefs without the line."""
-    bdir = os.path.join(main, "live", "briefs")
-    months = {}
-    for f in sorted(os.listdir(bdir)) if os.path.isdir(bdir) else []:
-        m = re.fullmatch(r"(\d{4}-\d{2})-\d{2}\.md", f)
-        if not m:
+def moved_line(lines):
+    """The words after the first "Moved the call:" that starts a line, or None."""
+    for x in lines:
+        x = re.sub(r"^[\s>*_-]*", "", x.rstrip("\n")).replace("**", "")
+        if x.startswith("Moved the call:"):
+            return x[len("Moved the call:"):].strip()
+    return None
+
+
+def saved_lines(main):
+    """{day of the words: [each saved update's "Moved the call" line or None]}, from NO_BRIEF_FROM on."""
+    udir, out = os.path.join(main, "live", "updates"), {}
+    for f in sorted(os.listdir(udir)) if os.path.isdir(udir) else []:
+        if not re.fullmatch(r"\d{4}-\d\d-\d\d-\d{4}\.json", f) or f[:10] < NO_BRIEF_FROM:
             continue
-        mo = months.setdefault(m.group(1), {"month": m.group(1), "briefs": 0, "inputs": {}, "nothing_moved": 0,
-                                            "no_line": 0, "no_listed_input": 0, "days": []})
-        mo["briefs"] += 1
-        line = None
-        for x in open(os.path.join(bdir, f), encoding="utf-8"):
-            x = re.sub(r"^[\s>*_-]*", "", x.rstrip("\n")).replace("**", "")
-            if x.startswith("Moved the call:"):
-                line = x[len("Moved the call:"):].strip()
-                break
-        day = {"date": f[:-3], "line": line}
-        if line is None:
+        try:
+            u = json.load(open(os.path.join(udir, f), encoding="utf-8"))
+            day, notes = u["written"], u["states"].get("notes") or ""
+        except (ValueError, KeyError, TypeError, AttributeError):
+            continue                                    # preflight.py names a file that doesn't open
+        if day and day >= NO_BRIEF_FROM:
+            out.setdefault(day, []).append(moved_line(notes.split("\n")))
+    return out
+
+
+def moved_the_call(main, today=None):
+    """Per calendar month: days naming each listed input, days nothing moved, days without the line. One entry a day: its brief's, else
+    (from NO_BRIEF_FROM) its saved updates' together. today: a day before it with neither is in the tally too."""
+    bdir = os.path.join(main, "live", "briefs")
+    briefs = [f[:-3] for f in (os.listdir(bdir) if os.path.isdir(bdir) else []) if re.fullmatch(r"\d{4}-\d{2}-\d{2}\.md", f)]
+    saved, d = saved_lines(main), date.fromisoformat(NO_BRIEF_FROM)
+    while today and d < today:
+        saved.setdefault(d.isoformat(), [])
+        d += timedelta(days=1)
+    months = {}
+    for name in sorted({*briefs, *saved}):
+        mo = months.setdefault(name[:7], {"month": name[:7], "briefs": 0, "inputs": {}, "nothing_moved": 0,
+                                          "no_line": 0, "no_listed_input": 0, "days": []})
+        if name in briefs:
+            mo["briefs"] += 1
+            with open(os.path.join(bdir, name + ".md"), encoding="utf-8") as fh:
+                lines = [moved_line(fh)]
+        else:
+            mo["update_days"] = mo.get("update_days", 0) + bool(saved[name])
+            lines = saved[name]
+        lines = [x for x in lines if x is not None]
+        day = {"date": name, "line": " | ".join(dict.fromkeys(lines)) if lines else None}
+        moved = [x for x in lines if not NOTHING_MOVED_RE.match(x)]
+        if name not in briefs and not saved[name]:
+            mo["no_update"] = mo.get("no_update", 0) + 1
+            day["state"] = "no saved update"
+        elif not lines:
             mo["no_line"] += 1
             day["state"] = "no line"
-        elif NOTHING_MOVED_RE.match(line):
+        elif not moved:
             mo["nothing_moved"] += 1
             day["state"] = "nothing moved"
             day["inputs"] = []
         else:
-            day["inputs"] = moved_inputs(line)
-            for name in day["inputs"]:
-                mo["inputs"][name] = mo["inputs"].get(name, 0) + 1
+            got = {n for x in moved for n in moved_inputs(x)}
+            day["inputs"] = [n for n, _ in MOVED_INPUTS if n in got]
+            for n in day["inputs"]:
+                mo["inputs"][n] = mo["inputs"].get(n, 0) + 1
             day["state"] = "moved" if day["inputs"] else "no listed input named"
             if not day["inputs"]:
                 mo["no_listed_input"] += 1
@@ -863,7 +905,7 @@ def run(a):
     checks = later_checks(a.main, ev, cards, today)
     sizes = size_limits(a.main, cards)
     reading = first_reading(slices, texts.get("titles"))
-    moved = moved_the_call(a.main)
+    moved = moved_the_call(a.main, today)
 
     # cost cap: the monthly Claude task stops without a PR when this is false
     open_live = [x for x in lessons if x["open"]]
@@ -1024,11 +1066,19 @@ def render(r):
         o.append("No briefs yet.")
     for mo in r["moved_the_call"]["months"]:
         named = ", ".join(f"{n} {k}" for n, k in mo["inputs"].items()) or "none"
-        o.append(f"- {mo['month']} ({mo['briefs']} brief(s)): {named}. Nothing moved: {mo['nothing_moved']} day(s)"
+        count = f"{mo['briefs']} brief(s)" + (f", {mo['update_days']} day(s) of saved updates" if "update_days" in mo else "")
+        o.append(f"- {mo['month']} ({count}): {named}. Nothing moved: {mo['nothing_moved']} day(s)"
                  + (f"; no listed input named: {mo['no_listed_input']}" if mo["no_listed_input"] else "")
-                 + (f"; no \"Moved the call\" line: {mo['no_line']}" if mo["no_line"] else "") + ".")
+                 + (f"; no \"Moved the call\" line: {mo['no_line']}" if mo["no_line"] else "")
+                 + (f"; no saved update: {mo['no_update']}" if mo.get("no_update") else "") + ".")
+        lost = [x["date"][5:] for x in mo["days"] if x["date"] >= NO_BRIEF_FROM and x["line"] is None]
+        if lost:
+            o.append(f"  **{len(lost)} day(s) can't be counted, no line to read:** {', '.join(lost)}.")
     o.append("Counts are briefs naming the input on their \"Moved the call\" line (fixed list in the script; other "
              "names are not counted).")
+    if any("update_days" in mo for mo in r["moved_the_call"]["months"]):
+        o.append(f"From {NO_BRIEF_FROM} a day with no brief is read from `live/updates/`: one count a day, its 10 am and 5:15 pm "
+                 "lines together. The briefs' counts hold the 10 am line only, so don't compare the two month by month.")
     o += ["", "## Tried, not passing"]
     for t in r["tried_not_passing"]:
         what = f"\"{t['heading']}\"" if t.get("heading") else f"cell `{t.get('cell')}`"

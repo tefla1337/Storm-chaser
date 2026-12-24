@@ -277,7 +277,8 @@ description** candidate. With no comparable slice the card stays `working` and t
   nor `[no change: …]`. The PR files it (edits a card, adds an id, or adds a `cases/` lesson) and marks the item.
 - An item open over 60 days is flagged at the top of the next run.
 - *Inputs that moved the call* (Aybars, Dec 17: every input stays; what matters is when each one moved a call):
-  the run tallies, per month, the inputs named on each brief's "Moved the call" line (`live/briefs/`, the
+  the run tallies, per month, the inputs named on each brief's "Moved the call" line (`live/briefs/`; once the brief
+  stops, the day's saved updates in `live/updates/` together, one count a day, days with no line named; the
   script's fixed list of input names; other names are not counted, and each line is kept whole in
   `candidates.json`) and days when nothing moved. A
   description beside the forecaster and model-trust cards, never a candidate.
