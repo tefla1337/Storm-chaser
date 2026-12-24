@@ -102,13 +102,20 @@ def test_denver_says_what_the_table_says():
 
 
 def test_what_was_seen_corrects_the_sensors():
-    saw = lambda level, hours=1: {"idaho": {"level": level, "words": "", "at": ad.am.iso(NOW - hours * H), "from": "road camera"}}  # noqa: E731
+    saw = lambda level, hours=1: {"idaho": [{"level": level, "words": "", "at": ad.am.iso(NOW - hours * H), "read": ad.am.iso(NOW - min(hours, 1) * H), "from": "x"}]}  # noqa: E731
     go = lambda f, look, s=None: ad.expect("idaho", f, {"CO190": s} if s else {}, look, None, NOW + 2 * H, True)  # noqa: E731
     assert go(x(), saw("snow"), sensor("Dry")) == "snow" and go(x(), saw("spots"), sensor("Dry")) == "spots", "a dry sensor under a snowy road"
     assert go(x(), saw("wet"), sensor("Ice", 2)) == "wet" and go(x(), saw("clear"), sensor("Snow", 2)) == "clear", "an older snowy sensor on a road seen bare"
     assert go(x(), saw("clear", 2), sensor("Snow", 0)) == "snow" and go(x(0.3), saw("clear"), sensor("Dry")) == "snow", "it has turned since, or snow is on the way"
     assert go(x(0.1), saw("clear")) == "wet" and go(x(0.3), saw("spots")) == "spots" and go(None, saw("clear")) == "unknown" and go(None, saw("spots")) == "spots"
-    assert go(x(), saw("snow", 4), sensor("Dry")) == "clear", "too old to count"
+    assert go(x(), saw("snow", 8), sensor("Dry")) == "snow" and go(x(), saw("snow", 14), sensor("Dry")) == "clear" and go(x(), saw("clear", 4)) == "unknown", "snow still listed counts for longer"
+    late = {"idaho": [y | {"read": ad.am.iso(NOW - 4 * H)} for y in saw("snow", 4)["idaho"]]}
+    assert go(x(), late, sensor("Dry")) == "clear", "a list read too long ago"
+    both = {"idaho": saw("snow", 14)["idaho"] + saw("spots")["idaho"]}
+    assert go(x(), both, sensor("Dry")) == "spots", "an old report never hides a fresh camera"
+    beside = {"CO191": sensor("Snow", 0), "CO124": sensor("Snow", 0)}
+    pas = lambda level: ad.expect("berthoud", x(0.2), beside, {"berthoud": saw(level)["idaho"]}, None, NOW + 2 * H, True)  # noqa: E731
+    assert pas("wet") == pas("spots") == "snow", "both sensors beside it have turned since"
     assert ad.expect("idaho", x(), {}, saw("snow"), None, NOW + 9 * H, False) == "clear", "the way home goes by the forecast"
 
 
@@ -120,19 +127,27 @@ def test_snow_falling_around_denver():
     assert air["now"] == ["DEN", "FNL"] and air["hour"] == ["DEN", "BJC", "FNL"] and air["says"] == "Snowing now at Denver's airport and Fort Collins as of 3:53."
     assert ad.snowing(got[3:4], NOW)["says"] == "No snow falling at the airports around Denver as of 3:53." and ad.snowing([], NOW) is None
     go = lambda f, k="denver", a=air: ad.expect(k, f, {"CO220": sensor("Dry", temp=36), "CO190": sensor("Dry", temp=36)}, {}, a, NOW + 2 * H, True)  # noqa: E731
+    assert not ad.snowing([("DEN", NOW, "BLSN", "3")], NOW)["now"]
     assert go(x(0.08)) == "maybe" and go(x(0.08), a=None) == go(x(0.08), "idaho") == go(x(0.01)) == go(x(0.08, 36)) == "clear"
 
 
 def test_a_look_in_the_words():
     places = ["Denver", "Golden", "Georgetown", "Copper"]
-    spot = lambda n, road, look: {"name": n, "road": road, "snow": 0.0, "hi": 0.0, "falling": "none", "fresh": True, "own": True, "estimated": False, "look": look, "looked": "3:50"}  # noqa: E731
+    spot = lambda n, road, look: {"name": n, "road": road, "snow": 0.0, "hi": 0.0, "falling": "none", "fresh": True, "own": True, "estimated": False, "look": look, "looked": "2026-12-22T10:50Z" if n != "Copper" else "2026-12-22T09:00Z"}  # noqa: E731
     say = lambda *r: ad.says([spot(n, a, b) for n, (a, b) in zip(places, r)], places, True, False)  # noqa: E731
-    assert say(("clear", "clear"), ("spots", "spots"), ("snow", "snow"), ("snow", "snow")) == "Snow-covered road from Georgetown up, as of 3:50. Icy or snow-packed spots at Golden. No snow forecast to be falling as you pass."
-    assert say(("clear", "clear"), ("snow", None), ("spots", "spots"), ("spots", "spots")).startswith("Icy or snow-packed spots from Georgetown up, as of 3:50. Snow on the road likely at Golden.")
-    shut = {"closed": [{"road": "I-70", "way": "westbound", "from": 213.0, "to": 216.0, "at": "2026-12-22T10:45Z"}, {"road": "I-70", "way": "eastbound", "from": 213.0, "to": 216.0, "at": "2026-12-22T10:45Z"},
-                       {"road": "US 40", "way": None, "from": 235.0, "to": 250.0, "at": "2026-12-22T10:45Z"}]}
-    assert ad.shut(shut, ad.TRIPS["CO070"][2], True) == "I-70 is closed westbound from milepost 213 to 216, as of 3:45. "
-    assert ad.shut(shut, ad.TRIPS["CABTP"][2], True) == "US 40 is closed from milepost 235 to 250, as of 3:45. " and ad.shut(None, ad.TRIPS["CABTP"][2], True) == ""
+    assert say(("clear", "clear"), ("spots", "spots"), ("snow", "snow"), ("snow", "snow")) == "Snow-covered road from Georgetown up, as of 2:00. Icy or snow-packed spots at Golden, as of 3:50. No snow forecast to be falling as you pass."
+    assert say(("clear", "clear"), ("snow", None), ("spots", "spots"), ("spots", "spots")).startswith("Icy or snow-packed spots from Georgetown up, as of 2:00. Snow on the road likely at Golden.")
+
+
+def test_closures_on_the_way():
+    leave = NOW + 1.3 * H
+    row = lambda name, way, a, b: {"read": ad.am.iso(NOW), "closed": [{"road": name, "way": way, "from": a, "to": b, "at": "2026-12-22T10:45Z"}]}  # noqa: E731
+    go = lambda code, got, up=True, t=leave: ad.shut(got, code, t, up)  # noqa: E731
+    assert go("CO070", row("I-70", "westbound", 213, 216)) == "I-70 is closed westbound from milepost 213 to 216, as of 3:45. " and not go("CO070", row("I-70", "eastbound", 213, 216))
+    assert go("CO070", row("I-70", "eastbound", 213, 216), False) and not go("CABTP", row("I-70", "westbound", 213, 216))
+    assert go("CABTP", row("US 40", None, 244, 257)) and go("SCEC2", row("US 6", "in both directions", 226, 229.9)) and go("SCEC2-tunnel", row("US 6", "eastbound", 209, 216))
+    assert not go("SCEC2-tunnel", row("US 6", "westbound", 209, 216)) and go("SCEC2-tunnel", row("US 6", "westbound", 209, 216), False)
+    assert go("CABTP", None) == "" and not go("CO070", row("I-70", None, 213, 216), t=leave + 24 * H), "today's closure isn't tomorrow's"
 
 
 def test_the_pavement_table():
@@ -228,6 +243,13 @@ def test_failures_are_said():
             except RuntimeError:
                 pass
         assert not (pathlib.Path(out) / "drive.json").exists()
+
+
+def test_a_broken_reading_is_said_and_left_out():
+    for bad in ({"read": "2026-12-22T10:50Z"}, [1], {"read": "yesterday"}):
+        with tempfile.TemporaryDirectory() as out, noaa(up=lambda m, r: r <= NOW - 1.5 * H):
+            d = ad.drive(out, NOW, lambda now: rows("Dry"), seen=lambda: bad)
+            assert d["look"] is None and "road reports and cameras" in d["problems"][0]
 
 
 def test_the_day_turns_at_four():

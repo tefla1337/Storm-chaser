@@ -14,8 +14,9 @@ MEASURED  Colorado DOT's own pavement sensors, through Iowa State's public archi
           The archive's names for the sensors numbered 069 to 191 are out of date; the places here are by their coordinates, which match the National Weather
           Service's current list. No sensor sits on Berthoud Pass, Loveland Pass, at Floyd Hill, the Eisenhower Tunnel itself, Winter Park, Keystone or A-Basin. Those are ESTIMATED from the
           two sensors either side ("beside") and the spot's own forecast, and marked "estimated"; "now" is then the first of the two that reads.
-LOOKED AT Colorado's road reports and road cameras, from live/road-now.json (road_now.py: read in the browser on Aybars's PC by the 4 am check). Where there is one it stands in for the sensors
-          ("look"), and the forecast is laid on top: more snow on the way still raises it. A sensor that has turned snowy since is believed over it.
+LOOKED AT Colorado's road reports and road cameras, from live/road-now.json (road_now.py: read in the browser on Aybars's PC; SCAN-EARLY.md gets that step with the GO-day page). Where
+          there is one it stands in for the sensors ("look"; of several, the worst), and the forecast is laid on top: more snow on the way still raises it. A sensor there or beside it that has
+          turned snowy since is believed over it. Snow or icy spots the state still lists count for LISTED hours after its time stamp, wet and dry for CARRY; none once the list itself is CARRY old.
 SNOWING   Whether snow is falling now at the seven airports around Denver, as they report it ("air").
 
 WHAT THE ROAD IS LIKE when you pass ("road"). Falling snow alone doesn't say: on cold pavement it mostly stays, above freezing it mostly melts. SNOWY is 0.3" and SOME 0.1" forecast in the three hours up to then, in air at COLD F or below; a reading counts for CARRY hours, and on the way up only.
@@ -69,6 +70,7 @@ import datetime as dt
 import io
 import json
 import pathlib
+import re
 import sys
 import urllib.parse
 import urllib.request
@@ -82,7 +84,7 @@ import shortrange_save as srs  # noqa: E402
 
 MT, UTC, H = al.MT, dt.timezone.utc, dt.timedelta(hours=1)
 FIRST, SWITCH, LAST = 5, 9, 18      # the hours ending 5 am to 6 pm; NBM's snow through the one ending 9 am
-SNOWY, SOME, BOTH, COLD, HARD, FROZEN, CARRY, MAX_AGE, TRACE = 0.3, 0.1, 0.5, 33, 28, 25, 5, 3, 0.02
+SNOWY, SOME, BOTH, COLD, HARD, FROZEN, CARRY, MAX_AGE, TRACE, LISTED = 0.3, 0.1, 0.5, 33, 28, 25, 5, 3, 0.02, 12
 WAIT = 1.5
 SURE = {"up": "Tested on 86 winter days. Where it says likely, the pavement was snowy or icy 83% of the time, wet 14% and dry 3%. Possible: snowy 44%. The two together caught 98% of the snowy hours.",
         "home": "Tested on 86 winter days. Where it says likely, the pavement was snowy or icy 75% of the time, wet 21% and dry 4%. Possible: snowy 30%. The two together caught only 55% of the snowy hours.",
@@ -118,11 +120,15 @@ TRIPS = {
     "CO070": ("Copper", "through the tunnel", WEST + [("tunnel", 60), ("silverthorne", 67), ("frisco", 73), ("copper", 78)]),
     "SCEC2": ("A-Basin", "over Loveland Pass", WEST + [("loveland", 67), ("abasin", 76)]),
     "SCEC2-tunnel": ("A-Basin", "through the tunnel and Keystone, when Loveland Pass is closed", WEST + [("tunnel", 60), ("silverthorne", 67), ("keystone", 80), ("abasin", 92)])}
+# the roads each trip uses, by the state's miles, and which way is up
+LEGS = {"CABTP": [("I-70", 231, 275, "westbound"), ("US 40", 231, 259, "westbound")], "CO070": [("I-70", 194, 275, "westbound")],
+        "SCEC2": [("I-70", 213, 275, "westbound"), ("US 6", 222, 230, "westbound")], "SCEC2-tunnel": [("I-70", 204, 275, "westbound"), ("US 6", 208, 222, "eastbound")]}
 FIELDS = {"snow": ("ASNOW", "surface", "total"), "temp": ("TMP", "2 m above ground"), "gust": ("GUST", "surface"), "vis": ("VIS", "surface")}
 # "road": app_light.py remembers a point's grid cell by its name, and app_wind.py has a "copper" on the summit
 POINTS = {"road " + k: {"lat": v[2], "lon": v[3]} for k, v in SPOTS.items()}
 NBM = "https://noaa-nbm-grib2-pds.s3.amazonaws.com/"
 AIR = {"DEN": "Denver's airport", "BJC": "Broomfield", "APA": "Centennial", "BKF": "Aurora", "EIK": "Erie", "LMO": "Longmont", "FNL": "Fort Collins"}
+SNOW = re.compile(r"(?<!BL)(?<!DR)SN")           # not snow only blown or drifted
 METRO = ("denver", "golden")
 SENSORS = "https://mesonet.agron.iastate.edu/cgi-bin/request/rwis.py?"
 
@@ -275,8 +281,8 @@ def snowing(got, now):
     if not got:
         return None
     last = {a: (t, w, v) for a, t, w, v in sorted(got, key=lambda x: x[1])}
-    on = [a for a in AIR if a in last and "SN" in last[a][1]]
-    hour = [a for a in AIR if any(x[0] == a and "SN" in x[2] and x[1] >= now - H for x in got)]
+    on = [a for a in AIR if a in last and SNOW.search(last[a][1])]
+    hour = [a for a in AIR if any(x[0] == a and SNOW.search(x[2]) and x[1] >= now - H for x in got)]
     names = [AIR[a] for a in on]
     at = max(t for t, _, _ in last.values())
     text = (f"Snowing now at {', '.join(names[:-1]) + ' and ' if len(names) > 1 else ''}{names[-1]}" if on else "No snow falling at the airports around Denver") + f" as of {clock(at)}."
@@ -330,43 +336,45 @@ def road(x, read, own, up):
 
 def expect(k, x, sensors, looked, air, passed, up):
     """road() at a spot when you pass, corrected by what was seen there and, around Denver, by snow already falling (header)."""
-    read, cold = readings(k, sensors, passed), bool(x) and x["temp"] <= COLD
+    read = readings(k, sensors, passed)
     level = road(x, read, k in OWN, up)
     if not up:
         return level
-    look = looking(k, sensors, looked, passed)
-    if look:
-        if look["level"] == "snow":
+    if look := looking(k, sensors, looked, passed):
+        if look["level"] == "snow" or level == "snow" and turned(k, sensors, look):
             return "snow"
         temp = read[0]["temp"] if read and k in OWN else None
-        ahead = road(x, [{"state": "Dry", "temp": temp}], True, True) if x else "unknown"
-        level = ahead if ahead == "snow" or look["level"] != "spots" and ahead == "maybe" else ahead if ahead in ("wet", "unknown") and look["level"] != "spots" and (ahead == "unknown" or look["level"] == "clear") else look["level"]
-    if level in ("wet", "clear") and k in METRO and air and air["hour"] and cold and x["most3"] >= TRACE:
+        ahead = road(x, [{"state": "Dry", "temp": temp}], True, True) if x else "unknown"          # by the forecast alone
+        if look["level"] == "spots":
+            level = "snow" if ahead == "snow" else "spots"
+        else:
+            level = "wet" if ahead == "clear" and look["level"] == "wet" else ahead
+    if level in ("wet", "clear") and k in METRO and air and air["hour"] and x and x["temp"] <= COLD and x["most3"] >= TRACE:
         return "maybe"
     return level
 
 
-def timely(look, now):
-    return now - when(look["at"]) <= CARRY * H
-
-
-def shut(look, route, up):
-    """A sentence on each closure along a trip, in its direction."""
-    out, against = [], "eastbound" if up else "westbound"
-    for x in look["closed"] if look else ():
-        miles = [rn.PLACES[k][1] for k, _ in route if rn.PLACES[k][0] == x["road"]]
-        if miles and x["from"] <= max(miles) and x["to"] >= min(miles) and x["way"] != against:
-            out.append(f"{x['road']} is closed{' ' + x['way'] if x['way'] else ''} from milepost {x['from']:g} to {x['to']:g}, as of {clock(when(x['at']))}. ")
+def shut(got, code, leave, up):
+    """A sentence on each closure along a trip, in its direction, from a list read within CARRY hours of leaving."""
+    out = []
+    for x in got["closed"] if got and leave - when(got["read"]) <= CARRY * H else ():
+        for name, low, high, way in LEGS[code]:
+            against = {"westbound": "eastbound", "eastbound": "westbound"}[way] if up else way
+            if x["road"] == name and x["from"] < high and x["to"] > low and x["way"] != against:
+                out.append(f"{name} is closed{' ' + x['way'] if x['way'] else ''} from milepost {x['from']:g} to {x['to']:g}, as of {clock(when(x['at']))}. ")
     return "".join(out)
 
 
+def turned(k, sensors, look):
+    """Has a sensor at the spot, or one of the two beside it, read snow or ice since the look?"""
+    return any(c in sensors and sensors[c]["state"] in SLICK and sensors[c]["at"] > look["at"] for c in SPOTS[k][5])
+
+
 def looking(k, sensors, looked, passed):
-    """What was seen at a spot (road_now.looks()), if it still counts when you pass and the spot's own sensor hasn't turned snowy since. Else None."""
-    look = looked.get(k)
-    if not look or passed - when(look["at"]) > CARRY * H or passed < when(look["at"]) - H:
-        return None
-    own = [sensors[c] for c, near in SPOTS[k][5].items() if near is None and c in sensors]
-    return None if look["level"] != "snow" and any(r["state"] in SLICK and r["at"] > look["at"] for r in own) else look
+    """What was seen at a spot, the worst of what still counts when you pass (header), or None."""
+    ok = [x for x in looked.get(k, ()) if -H <= passed - when(x["read"]) <= CARRY * H
+          and (when(x["read"]) - when(x["at"]) <= LISTED * H if x["level"] in ("snow", "spots") else passed - when(x["at"]) <= CARRY * H and not turned(k, sensors, x))]
+    return rn.worst(ok) if ok else None
 
 
 def clock(t):
@@ -391,12 +399,11 @@ def says(spots, places, up, early):
     seen, patchy = ([n for n in on if by[n]["look"] == "snow"], [n for n in places if by[n]["road"] == "spots"])
     on = [n for n in on if n not in seen]
     outside = lambda names, of: [n for n in names if not (of and places.index(of[0]) < places.index(n) < places.index(of[-1]))]  # noqa: E731
-    for more in (seen, on, patchy):      # a lesser spot inside a snowy stretch adds nothing
-        some, wet = outside(some, more), outside(wet, more)
-    wet = outside(wet, some)
-    out = [f"Snow-covered road {spread(seen, places)}, as of {spots[0]['looked']}."] if seen else []
+    some, wet = outside(outside(some, seen), on), outside(outside(outside(outside(wet, seen), on), patchy), some)      # a lesser spot inside a snowy stretch adds nothing
+    since = lambda names: clock(when(min(by[n]["looked"] for n in names)))      # the oldest of them  # noqa: E731
+    out = [f"Snow-covered road {spread(seen, places)}, as of {since(seen)}."] if seen else []
     if patchy:
-        out.append(f"Icy or snow-packed spots {spread(patchy, places)}" + ("." if seen else f", as of {spots[0]['looked']}."))
+        out.append(f"Icy or snow-packed spots {spread(patchy, places)}" + f", as of {since(patchy)}.")
     if dark:
         return " ".join(out + ["The forecast for part of this drive could not be read."])
     if on:
@@ -419,9 +426,8 @@ def says(spots, places, up, early):
     return " ".join(out)
 
 
-def trip(route, leave, up, hours, sensors, now, looked=None, air=None, look_all=None):
+def trip(code, route, leave, up, hours, sensors, now, looked=None, air=None, look_all=None):
     total, spots, looked = route[-1][1], [], looked or {}
-    newest_look = max((x["at"] for x in looked.values()), default=None)
     for k, m in route if up else route[::-1]:
         t = leave + dt.timedelta(minutes=m if up else total - m)
         end = t.astimezone(UTC).replace(minute=0, second=0, microsecond=0) + H          # the hour it falls in, by its end
@@ -429,8 +435,8 @@ def trip(route, leave, up, hours, sensors, now, looked=None, air=None, look_all=
         read, look = readings(k, sensors, t), looking(k, sensors, looked, t) if up else None
         spots.append({"spot": k, "name": SPOTS[k][0], "at": am.iso(t), "clock": clock(t), "snow": x and x["snow"], "last3": x and x["last3"], "hi": x and x["hi"], "temp": x and x["temp"], "gust": x and x["gust"],
                       "vis": x and x["vis"], "falling": x and falling(x["snow"]), "road": expect(k, x, sensors, looked, air, t, up),
-                      "look": look and look["level"], "looked": newest_look and clock(when(newest_look)), "own": k in OWN, "estimated": up and k not in OWN and not look, "fresh": bool(read or look)})
-    return {"leave": am.iso(leave), "leaveClock": clock(leave), "arrive": am.iso(leave + dt.timedelta(minutes=total)), "spots": spots, "says": shut(look_all, route, up) + says(spots, [SPOTS[k][0] for k, _ in route], up, leave - now > (CARRY - 1) * H)}
+                      "look": look and look["level"], "looked": look and look["at"], "own": k in OWN, "estimated": up and k not in OWN and not look, "fresh": bool(read or look)})
+    return {"leave": am.iso(leave), "leaveClock": clock(leave), "arrive": am.iso(leave + dt.timedelta(minutes=total)), "spots": spots, "says": shut(look_all, code, leave, up) + says(spots, [SPOTS[k][0] for k, _ in route], up, leave - now > (CARRY - 1) * H)}
 
 
 def denver(hours, day, air=None):
@@ -467,7 +473,7 @@ def table(hours, sensors, day, looked=None, air=None):
             rows.append({"hour": h, "lo": x and x["lo"], "hi": x and x["hi"], "temp": x and x["temp"], "word": word(x), "road": expect(k, x, sensors, looked or {}, air, at(day, dt.time(h, 30)), True)})
         late = [(hours.get(am.iso(at(day, dt.time(h)))) or {"spots": {}})["spots"].get(k) for h in (13, 14, 15)]
         whole = all(x and x["lo"] is not None for x in late)
-        out[k] = {"pass": clock(at(day, UP) + dt.timedelta(minutes=minutes)), "estimated": k not in OWN and not (looked or {}).get(k), "hours": rows, "home": {"lo": round(min(sum(x[m] for x in late) for m in ("hrrr", "nbm")), 1), "hi": round(max(sum(x[m] for x in late) for m in ("hrrr", "nbm")), 1)} if whole else None}
+        out[k] = {"pass": clock(at(day, UP) + dt.timedelta(minutes=minutes)), "estimated": k not in OWN and not looking(k, sensors, looked or {}, at(day, UP) + dt.timedelta(minutes=minutes)), "hours": rows, "home": {"lo": round(min(sum(x[m] for x in late) for m in ("hrrr", "nbm")), 1), "hi": round(max(sum(x[m] for x in late) for m in ("hrrr", "nbm")), 1)} if whole else None}
     return out
 
 
@@ -501,19 +507,23 @@ def drive(out, now, sensors=ask, wait=0, sky=None, seen=None):
     except Exception as e:  # noqa: BLE001
         air = None
         problems.append(f"airports not read: {type(e).__name__}: {e}"[:200])
-    got = (seen or rn.held)()
-    got = got if got and dt.timedelta(0) <= now - when(got["read"]) <= CARRY * H else None
-    looked = {k: x for k, x in rn.looks(got).items() if timely(x, now)}
+    try:
+        got = (seen or rn.held)()
+        got = got if got and dt.timedelta(0) <= now - when(got["read"]) <= CARRY * H else None
+        looked, state = rn.looks(got), got and {k: got[k] for k in ("read", "source", "closed", "law")}
+    except Exception as e:  # noqa: BLE001
+        got, looked, state = None, {}, None
+        problems.append(f"the road reports and cameras held can't be used: {type(e).__name__}: {e}"[:200])
     trips = {}
     for k, (name, via, route) in TRIPS.items():
-        trips[k] = {"resort": name, "via": via, "up": trip(route, at(day, UP), True, hours, read, now, looked, air, got), "home": trip(route, at(day, HOME), False, hours, read, now, look_all=got)}
+        trips[k] = {"resort": name, "via": via, "up": trip(k, route, at(day, UP), True, hours, read, now, looked, air, got), "home": trip(k, route, at(day, HOME), False, hours, read, now, look_all=got)}
     gone = ["NBM's snow"] * any(x["snowFrom"] != "NBM" for x in list(hours.values())[:SWITCH - FIRST + 1]) + ["a fresh reading from the pavement sensors"] * (not any(x["fresh"] for t in trips.values() for x in t["up"]["spots"]))
     sure = SURE | ({"up": f"Less sure than usual, without {' and '.join(gone)}: forecasts alone miss most snowy roads this early."} if gone else {})
     if any(x["nbm"] is None for t in hours if when(t).astimezone(MT).hour > 12 for x in hours[t]["spots"].values()):
         sure["home"] = "Less sure than usual, without NBM's snow: the levels were tested with both models, and none can say the road is clear."
     made = {"made": am.iso(now), "day": day.isoformat(), "run": max((x["run"] for x in hours.values()), default=None), "source": "NOAA NBM and HRRR; Colorado DOT pavement sensors through Iowa State University",
-            "sure": sure, "denver": denver(hours, day, air), "trips": trips, "table": table(hours, read, day, looked, air), "air": air, "look": got and {k: got[k] for k in ("read", "source", "closed", "law")},
-            "spots": {k: {"name": v[0], "road": v[1], "lat": v[2], "lon": v[3], "ft": v[4], "estimated": k not in OWN and k not in looked, "look": looked.get(k)} | nearby(k, read) for k, v in SPOTS.items()},
+            "sure": sure, "denver": denver(hours, day, air), "trips": trips, "table": table(hours, read, day, looked, air), "air": air, "look": state,
+            "spots": {k: {"name": v[0], "road": v[1], "lat": v[2], "lon": v[3], "ft": v[4], "estimated": k not in OWN and not looking(k, read, looked, now), "look": looking(k, read, looked, now)} | nearby(k, read) for k, v in SPOTS.items()},
             "hours": hours, "held": {"hrrr": h, "nbm": n}, "problems": problems}
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(made, separators=(",", ":")), encoding="utf-8")

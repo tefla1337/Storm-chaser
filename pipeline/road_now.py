@@ -27,11 +27,13 @@ UTC = dt.timezone.utc
 FILE = pathlib.Path(__file__).resolve().parents[1] / "live" / "road-now.json"
 LEVELS = ("clear", "wet", "spots", "snow")                     # from best to worst
 ZONES = {"EST": 5, "EDT": 4, "CST": 6, "CDT": 5, "MST": 7, "MDT": 6}
-# where each of app_drive.py's spots is, by road and mile post
+# where each of app_drive.py's spots is, by road and posted mile. The state's list counts miles up to 2 lower than the posts on I-70 (exit 205 at 203.7), hence NEAR: a row counts for a spot
+# within that many miles, and the worst of them stands
+NEAR = 2
 PLACES = {"denver": ("I-70", 274), "golden": ("I-70", 261), "floyd": ("I-70", 246), "idaho": ("I-70", 240), "empire": ("I-70", 232.5), "georgetown": ("I-70", 228), "herman": ("I-70", 218),
           "tunnel": ("I-70", 211.5), "eisenhower": ("I-70", 214), "silverthorne": ("I-70", 205.5), "frisco": ("I-70", 201.5), "copper": ("I-70", 195.3), "berthoud": ("US 40", 243),
           "winterpark": ("US 40", 232), "loveland": ("US 6", 225), "keystone": ("US 6", 216), "abasin": ("US 6", 222)}
-ROW = re.compile(r"^(I-70|US 40|US 6)( [a-z ]+)?: (.+)$")
+ROW = re.compile(r"^(I-70|US 40|US 6)( [A-Za-z ]+)?: (.+)$")
 STAMP = re.compile(r"^(\d+)/(\d+)/(\d\d) (\d+):(\d\d) ?([AP]M) (\w+)$")
 MILES = re.compile(r"from Mile Point ([\d.]+) to Mile Point ([\d.]+)\.")
 
@@ -39,14 +41,23 @@ MILES = re.compile(r"from Mile Point ([\d.]+) to Mile Point ([\d.]+)\.")
 def level(words):
     """The worst thing the state's words say of the pavement, or None when they say nothing of it."""
     said = set()
-    for part in re.split(r"[.;]\s*", words.lower()):
-        if re.search(r"\b(snow|ic[ey]+|slush\w*|frost)\b", part) and "blowing" not in part:
-            said.add("spots" if "spots" in part and not part.startswith("snow with") or "slush" in part or "in areas" in part else "snow")
-        elif re.search(r"\bwet\b", part):
+    for part in re.split(r"[.;]\s*", re.sub(r"(patchy )?blowing snow", "", words.lower())):
+        rest = re.sub(r"\b((ic[ey]+|snow|snow[- ]?packed|slush\w*|packed|frost|and|or)[ ,/]+)+(spots|(in )?areas)\b", "", part)
+        if rest != part or "slush" in part:
+            said.add("spots")
+        if re.search(r"\b(snow\w*|ic[ey]+|frost)\b", rest):
+            said.add("snow")
+        elif re.search(r"\bwet\b", rest):
             said.add("wet")
-        elif re.search(r"\bdry\b", part):
+        elif re.search(r"\bdry\b", rest):
             said.add("clear")
     return max(said, key=LEVELS.index) if said else None
+
+
+def closure(says):
+    """Is the road itself shut? Not a lane, a ramp or a pass closed for the winter."""
+    says = says.lower()
+    return bool(re.search(r"\b(road|highway|interstate|tunnel|pass|all lanes)\b[a-z ]*\bclos(ed|ure)|^closed\b", says)) and "season" not in says and not re.search(r"\b(right|left|center|one|express|ramp|shoulder)\b", says)
 
 
 def rows(text):
@@ -63,28 +74,34 @@ def rows(text):
         at = dt.datetime(2000 + yr, mo, day, h % 12 + 12 * (when[6] == "PM"), mi, tzinfo=UTC) + dt.timedelta(hours=ZONES[when[7]])
         miles, words = MILES.search(said), said[MILES.search(said).end():].strip()
         a, b = sorted((float(miles[1]), float(miles[2])))
-        out.append({"road": m[1], "way": (m[2] or "").strip() or None, "says": m[3], "from": a, "to": b, "words": words, "level": level(m[3] + " " + words), "at": f"{at:%Y-%m-%dT%H:%MZ}"})
+        out.append({"road": m[1], "way": (m[2] or "").strip().lower() or None, "says": m[3], "from": a, "to": b, "words": words, "level": level(m[3] + " " + words), "at": f"{at:%Y-%m-%dT%H:%MZ}"})
     return out
 
 
 def read(text, cameras, now):
     found = rows(text)
-    shut = [r for r in found if "closed" in r["says"].lower() or "closure" in r["says"].lower()]
+    shut = [r for r in found if closure(r["says"])]
     law = [r for r in found if "law" in r["says"].lower() and "lifted" not in r["says"].lower()]
     return {"read": f"{now:%Y-%m-%dT%H:%MZ}", "source": "Colorado's road reports and cameras, on COtrip", "reports": [r for r in found if r["level"] and r not in shut + law], "closed": shut, "law": law,
             "cameras": cameras}
 
 
 def looks(got):
-    """{spot: {"level", "words", "at", "from"}}: the worse of the state's report and the cameras at each spot. {} for None."""
+    """{spot: [{"level", "words", "at", "from", "read"}]}: the state's reports and the camera at each spot; app_drive.looking() picks. {} for None."""
     out = {}
     for k, (route, mile) in PLACES.items() if got else ():
-        on = [{"level": r["level"], "words": r["words"], "at": r["at"], "from": "state road report"} for r in got["reports"] if r["road"] == route and r["from"] <= mile <= r["to"]]
+        on = [{"level": r["level"], "words": r["words"], "at": r["at"], "from": "state road report", "read": got["read"]}
+              for r in got["reports"] if r["road"] == route and r["from"] <= mile + NEAR and r["to"] >= mile - NEAR]
         if cam := got["cameras"].get(k):
-            on.append({"level": cam["level"], "words": cam["what"], "at": got["read"], "from": "road camera"})
+            on.append({"level": cam["level"], "words": cam["what"], "at": got["read"], "from": "road camera", "read": got["read"]})
         if on:
-            out[k] = max(on, key=lambda x: LEVELS.index(x["level"]))
+            out[k] = on
     return out
+
+
+def worst(on):
+    """The worst of a spot's looks, the newest of equals."""
+    return max(on, key=lambda x: (LEVELS.index(x["level"]), x["at"]))
 
 
 def held(path=FILE):
@@ -109,10 +126,11 @@ def main(argv=None):
             ap.error(f"--camera {x}: SPOT=LEVEL:WHAT, with a spot of {', '.join(PLACES)} and a level of {', '.join(LEVELS)}")
         cameras[m[1]] = {"level": m[2], "what": m[3].strip()}
     got = read(a.page.read_text(encoding="utf-8"), cameras, dt.datetime.fromisoformat(a.at.replace("Z", "+00:00")) if a.at else dt.datetime.now(UTC))
-    if not got["reports"] and not cameras:
-        ap.error("no road report and no camera in that: nothing saved")
+    if not got["reports"] and not got["closed"] and not cameras:
+        ap.error("no road report, closure or camera in that: nothing saved")
     a.out.write_text(json.dumps(got, indent=1) + "\n", encoding="utf-8")
-    for k, x in looks(got).items():
+    for k, on in looks(got).items():
+        x = worst(on)
         print(f"{k:13}{x['level']:6} {x['words']} ({x['from']}, {x['at'][11:]})")
     print(f"not known: {', '.join(k for k in PLACES if k not in looks(got)) or 'none'} | closed: {len(got['closed'])} | traction law: {len(got['law'])}")
     return 0

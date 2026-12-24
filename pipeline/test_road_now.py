@@ -50,7 +50,8 @@ Between Exit 216 and Exit 213 from Mile Point 216 to Mile Point 213. Road closed
 
 def test_the_states_words():
     want = {"Icy spots. Slushy. Wet in areas.": "spots", "Icy and snow packed.": "snow", "Snow with ice and snow packed.": "snow", "Icy and snow packed spots. Wet.": "spots", "Wet.": "wet", "High wind. Dry.": "clear",
-            "Snow with icy and snow packed spots.": "snow", "Slushy.": "spots", "High wind.": None, "Patchy blowing snow. Dry.": "clear", "Seasonal closure.": None, "Snow packed in areas.": "spots"}
+            "Snow with icy and snow packed spots.": "snow", "Slushy.": "spots", "High wind.": None, "Patchy blowing snow. Dry.": "clear", "Seasonal closure.": None, "Snow packed in areas.": "spots", "Snow packed and blowing snow.": "snow", "Icy and blowing snow.": "snow", "Snow packed with icy spots.": "snow",
+            "Snowpacked.": "snow", "Icy.": "snow", "Snow packed spots.": "spots", "Snow packed. Wet.": "snow", "Wet in areas.": "wet"}
     assert {k: rn.level(k) for k in want} == want
 
 
@@ -58,9 +59,16 @@ def test_the_page():
     got = rn.read(PAGE, {"denver": {"level": "wet", "what": "I-70 at I-25"}, "herman": {"level": "clear", "what": "x"}}, ad.when("2026-12-24T19:15Z"))
     assert [(r["road"], r["from"], r["level"], r["at"]) for r in got["reports"]] == [("I-70", 212.5, "spots", "2026-12-24T19:00Z"), ("I-70", 238.7, "clear", "2026-12-24T19:00Z"), ("US 6", 219.9, "snow", "2026-12-24T18:43Z")]
     assert [(r["way"], r["from"], r["to"], r["at"]) for r in got["closed"]] == [("westbound", 213.0, 216.0, "2026-12-24T07:05Z")]
-    see = rn.looks(got)
-    assert {k: x["level"] for k, x in see.items()} == {"denver": "wet", "floyd": "clear", "idaho": "clear", "herman": "spots", "eisenhower": "spots", "loveland": "snow", "abasin": "snow"}, "the worse of the two; the rest not known"
+    see = {k: rn.worst(v) for k, v in rn.looks(got).items()}
+    assert len(rn.looks(got)["herman"]) == 2
+    assert {k: x["level"] for k, x in see.items()} == {"denver": "wet", "floyd": "clear", "idaho": "clear", "herman": "spots", "georgetown": "spots", "tunnel": "spots", "eisenhower": "spots", "loveland": "snow", "abasin": "snow"}, "the worse of the two; the rest not known"
     assert see["denver"]["from"] == "road camera" and rn.looks(None) == {}
+
+
+def test_a_lane_is_not_a_road():
+    assert all(rn.closure(x) for x in ("Road closed.", "Closed due to safety concerns.", "All lanes closed.", "Road closure.", "Tunnel closed."))
+    assert not any(rn.closure(x) for x in ("Right lane closed.", "Express lane closed.", "Left lane closure.", "Seasonal closure.", "Exit ramp closed.", "Icy spots.", "Traffic impacts."))
+    assert rn.read(PAGE.replace("I-70 westbound", "I-70 Westbound"), {}, ad.when("2026-12-24T19:15Z"))["closed"][0]["way"] == "westbound"
 
 
 def test_every_spot_has_a_place():
