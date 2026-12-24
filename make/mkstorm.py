@@ -45,6 +45,15 @@ C['swwest']=mk(RUN,lambda i,l:(225 if i<9 else 270,25,.3 if i<19 else 0,0,15))
 C['northwest']=mk(RUN,lambda i,l:(315,25,.4 if i<19 else 0,0,15))
 C['swdry']=mk(RUN,lambda i,l:(225,35,0,800,15))
 C['swrough']=json.loads(json.dumps(C['sw']));C['swrough']['maps']['steamboat'].update(side='rough',speed='good')
+def lit(f,q):return mk(RUN,lambda i,l:f(i)[:3]+(q[l.hour-8] if 8<=l.hour<=14 else 0,f(i)[3]))
+NEW=lambda i:(270,20,.4 if i<19 else 0,15);DRY=lambda i:(270,8,0,15);CALM=lambda i:(270,6,.4 if i<19 else 0,15);BLOW=lambda i:(225,32,.4 if i<19 else 0,15)
+for n,q in dict(flat=[0]*7,most=[0,0,500,0,0,0,500],am=[0,0,0,700,700,700,700],pm=[700,700,700,700,0,0,0]).items():
+    for k,f in dict(new=NEW,dry=DRY,calm=CALM,blow=BLOW).items():C[f'l{n}{k}']=lit(f,q)
+for n,q in dict(am=[0,0,0,700,700,700,700],pm=[700,700,700,0,0,0,700],flat=[0]*7).items():
+    C[f's{n}']=mk('2027-03-20T18:00Z',lambda i,l:(270,10,0,q[l.hour-7] if 7<=l.hour<=13 else 0,45))
+C['lnosun']=json.loads(json.dumps(C['lflatnew']))
+for v in C['lnosun']['maps'].values():
+    for x in v['hours']:x.pop('sun')
 C['odd']=json.loads(json.dumps(C['west']));O=C['odd']['maps'];O['highlands'].update(side='unknown',speed=3);O['alta']={'hours':[]};O['snowbird']={'tested':False}
 C['rain']=mk(RUN,lambda i,l:(180,35,.01,0,37))
 C['dst']=mk('2027-03-13T18:00Z',lambda i,l:(270,20,.2,100,25))
