@@ -2246,14 +2246,14 @@ Utah chart's inches as a next-day number before §11's look (day 1 reads the 12z
 - **So Utah's ratio here is one number per hill,** the median of those stretches: **Alta 16.3, Jackson 14.0, Steamboat 16.2, Arapahoe Basin 15.0, Copper 14.3.** Set from charts alone, no snow report. It can't
   follow a very cold storm, so this tests "RRFS water at about 15 to 1", close to the chart and not the chart.
 - **Warm storms.** Those December days were cold; this fall was not. Of 41 fall day-1 site-days where water at these ratios said 3"+, 15 had RRFS's own snow at under 11 to 1, against none of 34 in 2024 (review of PR 196, Alta's 2024 days not counted).
-  Counting wet snow or rain at 15 to 1 would blame the chart for something it may never show. So **where RRFS's own snow over the window is under 11 times its water, U takes RRFS's own snow.** 11 is about the lowest the charts went
-  (1 stretch in 10 at Jackson was under 11.3). Those rows then say nothing about Utah's ratio; the page prints how many there are.
+  Counting wet snow or rain at 15 to 1 would blame the chart for something it may never show. So **where RRFS's own snow over the window is under 11 times its water, U takes RRFS's own snow** (both as the means defined below, never run by run). 11 is about the lowest the charts went
+  (1 stretch in 10 at Jackson was under 11.3). Those rows then say nothing about Utah's ratio, and tie in pair 3; the page prints how many there are, and pairs 1 and 2 again without them, with no reading.
 
 **Seen before these rules.** RRFS's 3"+ mornings and the big-day dates (6"+ reports) of both periods, for counting; 2024 RRFS and HRRR water against the Collins stake (`research/backtest.md`, §6's reading); fall RRFS and HRRR water, about 1.5 to 1.7 times
 the Colorado gauges (§18). So U and H reading high in Colorado this fall would be no surprise. No RRFS snow number of either period was set beside a report.
 
 **Members (inches over the report's own 24 h; same run hour for all; read at the resort).**
-- **U** = RRFS water × the hill's ratio above, or R in a warm window (above). Water = the mean of the control and five members this fall, the one run in 2024. **R** = the same runs' own snowfall (ASNOW).
+- **U** = RRFS water × the hill's ratio above, or R in a warm window (above). Water = the mean of the control and five members this fall, the one run in 2024. **R** = the mean of the same runs' own snowfall (ASNOW).
 - **N** = NBM's ASNOW over exactly the window's hours, from its 1 h records. Day 2 at a 12Z report uses 1 h records to hour 36 and the two 6 h totals to hour 48, in both periods, because 2024 has no 1 h snow past hour 36;
   Alta's 2024 day 2 can't be built that way and has no N. **H** = HRRR's ASNOW, by run-total difference. **UN** = (U + N) / 2.
 - NBM was version 4 in 2024 and is version 5 now, another reason the two periods are always printed apart.
@@ -2289,7 +2289,7 @@ Printed beside, no reading: H against N, U against H, 6"+ mornings, by region, t
 **What a reading can do; each is a proposal, Aybars decides.**
 - Pair 1 or 2 leaned to N on day 1: a brief does not quote the Utah chart's inches as its next-day number before §11's look; its use for timing stands.
 - Pair 1 leaned to UN on day 1: said at the review as a hint, and still no weight; §11 decides.
-- Pair 3 leaned either way on day 1: the RRFS snow we show, in our rows and the app, uses that version. Too few or not shown: it stays as it is.
+- Pair 3 leaned either way on day 1: the RRFS snow we show, in our rows and the app, uses that version (Utah's ratio with the same fall-back to RRFS's own snow in a warm window). Too few or not shown: it stays as it is.
 - Day 2 is said beside each and changes nothing alone.
 
 **New downloads: about 2 GB, stored as point values.** RRFS and HRRR 06z of 2024 for Alta; HRRR day 2 this fall; NBM hourly snow this fall (days 1 and 2) and day 2 of 2024 (not Alta). Everything else is stored.
