@@ -122,7 +122,7 @@ TRIPS = {
     "SCEC2-tunnel": ("A-Basin", "through the tunnel and Keystone, when Loveland Pass is closed", WEST + [("tunnel", 60), ("silverthorne", 67), ("keystone", 80), ("abasin", 92)])}
 # the roads each trip uses, by the state's miles, and which way is up
 LEGS = {"CABTP": [("I-70", 231, 275, "westbound"), ("US 40", 231, 259, "westbound")], "CO070": [("I-70", 194, 275, "westbound")],
-        "SCEC2": [("I-70", 213, 275, "westbound"), ("US 6", 222, 230, "westbound")], "SCEC2-tunnel": [("I-70", 204, 275, "westbound"), ("US 6", 208, 220, "eastbound")]}
+        "SCEC2": [("I-70", 213, 275, "westbound"), ("US 6", 222, 230, "westbound")], "SCEC2-tunnel": [("I-70", 204, 275, "westbound"), ("US 6", 208, 219, "eastbound")]}
 FIELDS = {"snow": ("ASNOW", "surface", "total"), "temp": ("TMP", "2 m above ground"), "gust": ("GUST", "surface"), "vis": ("VIS", "surface")}
 # "road": app_light.py remembers a point's grid cell by its name, and app_wind.py has a "copper" on the summit
 POINTS = {"road " + k: {"lat": v[2], "lon": v[3]} for k, v in SPOTS.items()}
@@ -515,15 +515,16 @@ def drive(out, now, sensors=ask, wait=0, sky=None, seen=None):
         air = None
         problems.append(f"airports not read: {type(e).__name__}: {e}"[:200])
     try:
-        got = (seen or rn.held)()
-        got = got if got and dt.timedelta(0) <= now - when(got["read"]) <= CARRY * H else None
+        listed = (seen or rn.held)()
+        listed = listed if listed and when(listed["read"]) <= now and isinstance(listed["closed"], list) else None    # its closures stand all day, as "was closed"
+        got = listed if listed and now - when(listed["read"]) <= CARRY * H else None
         looked, state = rn.looks(got), got and {k: got[k] for k in ("read", "source", "closed", "law")}
     except Exception as e:  # noqa: BLE001
-        got, looked, state = None, {}, None
+        listed, looked, state = None, {}, None
         problems.append(f"the road reports and cameras held can't be used: {type(e).__name__}: {e}"[:200])
     trips = {}
     for k, (name, via, route) in TRIPS.items():
-        trips[k] = {"resort": name, "via": via, "up": trip(k, route, at(day, UP), True, hours, read, now, looked, air, got), "home": trip(k, route, at(day, HOME), False, hours, read, now, look_all=got)}
+        trips[k] = {"resort": name, "via": via, "up": trip(k, route, at(day, UP), True, hours, read, now, looked, air, listed), "home": trip(k, route, at(day, HOME), False, hours, read, now, look_all=listed)}
     gone = ["NBM's snow"] * any(x["snowFrom"] != "NBM" for x in list(hours.values())[:SWITCH - FIRST + 1]) + ["a fresh reading from the pavement sensors"] * (not any(x["fresh"] for t in trips.values() for x in t["up"]["spots"]))
     sure = SURE | ({"up": f"Less sure than usual, without {' and '.join(gone)}: forecasts alone miss most snowy roads this early."} if gone else {})
     if any(x["nbm"] is None for t in hours if when(t).astimezone(MT).hour > 12 for x in hours[t]["spots"].values()):

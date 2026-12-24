@@ -149,7 +149,7 @@ def test_closures_on_the_way():
     assert not go("SCEC2-tunnel", row("US 6", "westbound", 209, 216)) and go("SCEC2-tunnel", row("US 6", "westbound", 209, 216), False)
     assert go("CO070", row("I-70", "eastbound", 213, 216), False, leave + 7 * H) == "I-70 was closed eastbound from milepost 213 to 216, as of 3:55 am. "
     assert ad.stamp(ad.when("2026-12-22T00:15Z"), NOW) == "5:15 pm yesterday" and ad.stamp(NOW, NOW) == "3:55 am"
-    assert not go("SCEC2-tunnel", row("US 6", None, 221, 229)), "the way around Loveland Pass doesn't use it"
+    assert not go("SCEC2-tunnel", row("US 6", None, 219.9, 229.9)), "the way around Loveland Pass doesn't use it"
     assert go("CABTP", None) == "" and not go("CO070", row("I-70", None, 213, 216), t=leave + 24 * H), "today's closure isn't tomorrow's"
 
 
@@ -253,6 +253,15 @@ def test_a_broken_reading_is_said_and_left_out():
         with tempfile.TemporaryDirectory() as out, noaa(up=lambda m, r: r <= NOW - 1.5 * H):
             d = ad.drive(out, NOW, lambda now: rows("Dry"), seen=lambda: bad)
             assert d["look"] is None and "road reports and cameras" in d["problems"][0]
+
+
+def test_a_closure_read_at_four_still_shows_late_in_the_morning():
+    seen = lambda: {"read": "2026-12-22T10:50Z", "source": "COtrip", "law": None, "closed": [{"road": "I-70", "way": "eastbound", "from": 213, "to": 216, "at": "2026-12-22T10:40Z"}], "reports": [], "cameras": {}}  # noqa: E731
+    for late in (0, 6.5):
+        with tempfile.TemporaryDirectory() as out, noaa(up=lambda m, r: r <= NOW - 1.5 * H):
+            d = ad.drive(out, NOW + late * H, lambda now: rows("Dry"), seen=seen)
+            assert d["trips"]["CO070"]["home"]["says"].startswith("I-70 was closed eastbound from milepost 213 to 216, as of 3:50 am. ") and "closed" not in d["trips"]["CO070"]["up"]["says"]
+            assert (d["look"] is None) == bool(late), "the looks themselves are too old by then"
 
 
 def test_the_day_turns_at_four():
