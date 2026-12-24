@@ -1130,7 +1130,7 @@
           .join("")}</div></details>`,
     )
     .join("")}</div>
-  <p class="small">${lone(t, "CLN").length ? "The European deterministic run is ECMWF's one high-resolution (9 km) forecast, long called HRES. Since May 2026 it is also the ensemble's control run. " : ""}Likely is the middle half of an ensemble, possible is eight in ten of it. All snow uses the Utah ratio. The models' own water is far too low for the Wasatch and a little low for the Tetons, so it is raised to what gauges at Alta and on Teton Pass caught in the last three winters.${lone(t, "CLN").length ? " The total snow map above shows the deterministic run as it comes, so its number at Alta is about half of this one." : ""}</p>`;
+  <p class="small">${lone(t, "CLN").length ? "The European deterministic run is ECMWF's main 9 km forecast, long called HRES. Since May 2026 the same run is also the ensemble's control run. " : ""}Likely is the middle half of an ensemble, possible is eight in ten of it. All snow uses the Utah ratio. The models' own water is far too low for the Wasatch and a little low for the Tetons, so it is raised to what gauges at Alta and on Teton Pass caught in the last three winters.${lone(t, "CLN").length ? " The total snow map above shows the deterministic run as it comes, so its number at Alta is about half of this one." : ""}</p>`;
       runChips(el, runs, run, (i) => {
         run = i;
         paint();
