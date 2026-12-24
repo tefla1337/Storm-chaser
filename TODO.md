@@ -5,6 +5,8 @@ proposals in `IMPROVE.md`, what's built in `pipeline/README.md`, history in the 
 item when it's done (CLAUDE.md, "One home per fact").
 
 ## Next working session (raise first)
+- [ ] **First snowy morning with the early check's COtrip reading** (`SCAN-EARLY.md` step 4): could the cameras be read in the dark and in time, and did Aybars's word on the drive agree?
+      Real rows of COtrip's Closures list have not been seen yet for I-70.
 - [ ] **Apr 30 2027, or at 20 warned rows: score the Alta big day watch** (`bigday_flag.py score` on a `runs-2026-27` checkout).
 - [ ] **Correct the big-day under-call** (Aybars, Dec 21: a priority, "let's not bury that one too far"; placed first
       here by Claude on that basis; `IMPROVE.md`, "[accuracy] The three biggest days so far were all called at about half
@@ -28,6 +30,8 @@ item when it's done (CLAUDE.md, "One home per fact").
 - [ ] First scorecard read (`obs` branch `latest/scorecard.md`): are rows written every storm day, range hit rate.
 
 ## Dated
+- [ ] **Thu Dec 24, the 5:15 pm update:** each state's "Days" also says how Mon Dec 28 to Thu Dec 31 looks (best and worst day, why): this morning's stopped at the weekend and `brief_check.py` printed CHECK BY HAND for all three. Delete this line when done.
+- [ ] **Fri Dec 25, morning:** did the silent stakes test (3:28 am MT, standing thread "Check GO days at 4 am") still reach the PC's browser? If not: a scheduled task tied to his PC; `stake_cams.py` stands in meanwhile.
 - [ ] **Mon Jan 25: the storm maps' wind on new days.** Run `research/summit_test.py`'s three tests with the same factors on hours from Dec 24 to Jan 22 (`summit-wind` branch), rules unchanged (the script needs those dates and the November factors kept: change and push that first). Asks: does HRRR with NBM still beat HRRR alone, and are Utah's strong hours still under-called? Same day, rules first: `research/high_cell.py` with its November factors, Highlands (0.78) now scored too (the script leaves it out and stops at Dec 15: change and push that first), and `research/utah_wind_product.py` at Mt Baldy and, new, at Snowbird. Two more: at Steamboat, turning HRRR's southwest wind (203 to 247 degrees at the high cell) 60 degrees toward south, against leaving it; and how many hours early or late HRRR turns the wind, now on hourly readings (`IMPROVE.md`, "Wind-loading maps").
 - [ ] **Sat Jan 2 2027 (afternoon), before the Jan 3 review:** the winter check of the fall "ran wet" labels, RRFS and HRRR both (`research/PLAN.md` §18; `research/backtest.md`, "RRFS and HRRR water this fall").
       No winter value is set beside a gauge before then. Dec 12 to Jan 1, one run, from the repo root:
