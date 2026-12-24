@@ -3293,3 +3293,48 @@ and in 5 of the 16 storms each model totaled less than the gauges (not the same 
 - **Not covered:** Winter Park's resort point (its only gauge is 9.0 km away), any other resort, NBM, and winter. Dec 12 on is unread here.
 
 **Next.** Because there is a label, §18's winter check is due: Dec 12 to Jan 1, same pairs, same rule, run Jan 2 (`TODO.md`). Only if a model earns the same label there is a change to how a brief reads its amounts proposed, and Aybars decides.
+
+## Does northwest flow make NBM miss low at Steamboat? (PLAN §19, Test 1; Dec 24 2026)
+
+**For Aybars: not shown.** Several December calls gave northwest flow as a reason to go above NBM at Steamboat. Past winters at the mid-mountain stake give no support for adding inches for that reason. When NBM called 1" or more in northwest flow,
+0.87" fell for every inch it called. In other winds it was 0.70". So NBM did not run low in northwest flow: it ran high, by less than in other winds.
+**No call or number changes.** Under §19's rules, a brief that gives northwest flow as a reason at Steamboat says it is untested. It can't say "tested and not found": that wording was kept for a clearer answer than this one.
+
+**What was asked.** On northwest days (24 h mean 700 mb wind from 280 to 340 degrees), did NBM miss low, and by more than on other days? Report mornings Nov 15 to Apr 15, 2022-23 to 2025-26, NBM's 06z run the day before. Rules fixed in §19; code reviewed at ffc49845, then run once, after the Dec 22 and 23
+reading was written. The **index** is what fell on northwest days, divided by what would have fallen had NBM missed as it does on other days with a similar call. 1.00 means the wind made no difference.
+
+| | Northwest days | Other days |
+|---|---|---|
+| Days / storms | 72 / 50 | 181 / 78 |
+| Fell per inch NBM called | **0.87"** | 0.70" |
+
+| §19's test for a yes | Result | Met? |
+|---|---|---|
+| 90% range on the index wholly above 1.00 | index 1.24, range 1.05 to 1.44 | yes |
+| No winter that counts under 1.00 | 1.32, 1.32, 1.26, then **0.89** in 2025-26 | **no** |
+| More than half the storm votes | 28.8 of 50 | yes |
+| Index at NBM 3"+ not under 1.00 | 1.21 | yes |
+| At least 1.10" fell per inch called | 0.87" | **no** |
+
+- **What blocked it.** Last winter alone went the other way: 0.89, on 11 northwest days in 10 storms. That is a thin winter, but it met the bar for counting that was set beforehand, so it counts.
+- **This was not a near miss for a yes.** With last winter on side the answer would have been "different, no use": NBM merely less high in northwest flow. A yes also needed 1.10" per inch called.
+- **What "not shown" is worth** (made-up reports on Steamboat's real calls and winds, PR 197). With no lean at all the test says "not shown" 64 to 76% of the time; with 25% more snow in northwest flow, 36 to 62%; with 50% more, 4 to 19%, or 27 to 28% in the reviewer's
+  harsher version. So a lean near 50% is unlikely, and a lean near 25% and no lean at all are both still open.
+
+**What this can't say.**
+- **Nothing about the summit.** Every report here is mid-mountain, about 9,080 ft. NBM is read for 10,447 ft, so some of its running high here may be height. How the summit does in northwest flow is still unknown.
+- **It would not explain Dec 12 or 16, even as a yes.** The wind on both days averaged west (262 and 278 degrees).
+- **The index is not proof of a smaller lean.** A 90% range clears 1.00 by luck about 1 time in 20 when there is nothing there, an easier bar than the earlier flow claims had, and this is the seventh flow claim we have tried.
+- **The wind is what happened.** A forecaster has only a forecast, which will put some days in the wrong group.
+- **NBM was v4 in these winters.** It is v5 now.
+
+**Next.** These winters are not run again for this question. What is left is §19's Test 2, the summit itself: this winter's log on Apr 30, or sooner if the locked 2024-25 record is shared. Even there, wind direction is a description beside the result, with no verdict of its own.
+
+By size of call, as printed (a description):
+
+| NBM call | Northwest days | Mean call | Other days | Mean call | Other days: fell per inch called |
+|---|---|---|---|---|---|
+| 1" to 3" | 20 | 2.0" | 55 | 2.0" | 0.83" |
+| 3" to 6" | 25 | 4.4" | 54 | 4.2" | 0.86" |
+| 6" to 12" | 18 | 8.0" | 53 | 8.1" | 0.72" |
+| 12"+ | 9 | 14.4" | 19 | 17.0" | 0.52" |
