@@ -982,24 +982,23 @@
       const p = (v) => Math.max(0, Math.min(100, (100 * (v - low)) / (top - low))),
         one = lone(t, c),
         ticks = Array.from({ length: Math.round((top - low) / step) + 1 }, (_, i) => low + i * step),
-        /* the deterministic run is the European ensemble's control member, so it is marked under that bar: its words on the side with room */
-        mark = () => {
-          const v = one.at(-1)[1],
-            at = p(v),
-            end = one.at(-1)[0],
+        gap = (kind, marks) => `<div class="plot${kind}">${ticks.map((v) => `<i class="tick" style="left:${p(v)}%"></i>`).join("")}${marks}</div>`,
+        /* the deterministic run, the European ensemble's control member, right under that ensemble: one forecast, so a diamond where the others have a bar */
+        single = () => {
+          const [end, v] = one.at(-1),
             when = (ms, o) => `${wd(mtDay(ms))}${o ? ` ${mt(new Date(ms), o)}` : ` ${md(mtDay(ms))}`}`,
             /* the hours before it began, or after it stops, are missing */
             part = Date.parse(r.single.run) > Date.parse(t) ? `, from ${when(Date.parse(r.single.run), { hour: "numeric" })}` : end < LAST ? `, through ${when(Date.parse(t) + end * STEP)}` : "";
-          return `<div class="det"><i style="left:${at}%"></i><span style="${at > 50 ? `left:0;right:calc(${100 - at}% + 12px);text-align:right` : `left:calc(${at}% + 12px);right:0`}"><b>Deterministic ${Math.round(v)}"</b> ${zrun(r.single.run)}${part}</span></div>`;
+          return `<div class="who"><h4><i class="d"></i>European deterministic</h4><small>1 run, ${zrun(r.single.run)}${part}</small></div><div class="mid one"><b>${Math.round(v)}"</b><small>total</small></div><p class="facts">One forecast, so no range</p>
+  ${gap(" one", `<i class="d" style="left:${p(v)}%"></i>`)}`;
         };
       return `<div class="ranges">${names
         .map((n) => {
           const [a, b, d, e] = [0.1, 0.25, 0.75, 0.9].map((q) => share([r.runs[n][t][c].map((m) => m[LAST] / 10)], q)),
-            mid = avg(n, t, c, LAST),
-            det = n === "European" && one.length;
+            mid = avg(n, t, c, LAST);
           return `<div class="who"><h4><i style="background:${COLOR[n]}"></i>${n}</h4><small>${r.members[n]} members, ${zrun(t)}</small></div><div class="mid"><b>${Math.round(mid)}"</b><small>average</small></div>
   <dl class="facts"><div><dt class="b">Likely</dt><dd>${range([b, d])}</dd></div><div><dt class="w">Possible</dt><dd>${range([a, e])}</dd></div></dl>
-  <div class="plot${det ? " with" : ""}">${ticks.map((v) => `<i class="tick" style="left:${p(v)}%"></i>`).join("")}<i class="w" style="left:${p(a)}%;width:${p(e) - p(a)}%"></i><i class="b" style="left:${p(b)}%;width:${p(d) - p(b)}%"></i><i class="m" style="left:${p(mid)}%"></i>${det ? mark() : ""}</div>`;
+  ${gap("", `<i class="w" style="left:${p(a)}%;width:${p(e) - p(a)}%"></i><i class="b" style="left:${p(b)}%;width:${p(d) - p(b)}%"></i><i class="m" style="left:${p(mid)}%"></i>`)}${n === "European" && one.length ? single() : ""}`;
         })
         .join("")}<div class="axis">${ticks.map((v) => `<em style="left:${p(v)}%">${v}"</em>`).join("")}</div></div>`;
     };

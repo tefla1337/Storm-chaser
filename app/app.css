@@ -943,31 +943,28 @@ footer p {
 .every .cap {
   margin-top: 4px;
 }
-.ranges .plot.with,
-.ranges .plot.with .tick {
-  height: 62px;
+.ranges .plot.one,
+.ranges .plot.one .tick {
+  height: 26px;
 }
-.ranges .det {
-  position: absolute;
-  inset: 40px 0 0;
-  font-size: 12px;
-  line-height: 18px;
-  color: var(--dim);
-}
-.ranges .det i {
-  top: 4px;
-  width: 10px;
-  height: 10px;
-  margin-left: -5px;
+.ranges i.d {
   border-radius: 1px;
   background: var(--ink);
   transform: rotate(45deg);
 }
-.ranges .det span {
-  position: absolute;
+.ranges .plot .d {
+  top: 7px;
+  width: 12px;
+  height: 12px;
+  margin-left: -6px;
 }
-.ranges .det b {
-  color: var(--ink);
+.ranges .mid.one small {
+  border: 0;
+}
+.ranges p.facts {
+  margin: 0;
+  font-size: 12px;
+  color: var(--dim);
 }
 .read {
   max-width: 78ch;
@@ -1007,13 +1004,6 @@ footer p {
 }
 .trends {
   width: 100%;
-}
-/* room for the deterministic run's words on two lines */
-@media (max-width: 1100px) {
-  .ranges .plot.with,
-  .ranges .plot.with .tick {
-    height: 80px;
-  }
 }
 @media (max-width: 1120px) {
   .snow {

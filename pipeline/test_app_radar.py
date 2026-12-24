@@ -143,16 +143,16 @@ def test_the_page():
     dry = page(runs(kept(61), None))
     assert dry.count("Likely <b>0 to 0\"") == 2 and "NaN" not in dry
     one = lambda run, n=61: page(runs(kept(30), None), {"run": run, "sum": {c: list(range(n)) for c in ar.PLACES}})
-    says = lambda v: f'<b>Deterministic {v}"</b> {{}}'
+    says = lambda v: f'<small>1 run, {{}}</small></div><div class="mid one"><b>{v}"</b><small>total</small>'
     assert one(now).count(says(60).format(now)) == 2
     late = one("2026-12-25T00:00Z")                                                        # a newer run: its first 14.5 days
-    assert late.count(says(58).format("2026-12-25T00:00Z")) == 2 and len(re.findall(r", from [^<]*</span></div>", late)) == 2 and not re.search(r", from [^<]*</span></div>", one(now))
+    assert late.count('<div class="mid one"><b>58"</b>') == 2 and len(re.findall(r"1 run, 2026-12-25T00:00Z, from [^<]*</small>", late)) == 2 and late.count('class="plot one"') == 2
     # step 7 ends the first whole day, Dec 25: hour 42 of this run, hour 30 (5 steps) of the newer one
     assert late.count('European deterministic: 5"') == 2 and one(now).count('European deterministic: 7"') == 2
-    assert one(was).count(says(58).format(was)) == 2                                       # an older one, from this run's start
+    assert one(was).count(says(58).format(was + ", through Day 01-07")) == 2                                       # an older one, from this run's start
     far = one("2026-12-22T12:00Z")                                                         # too old to set beside it
     assert "total snow map" in one(now) and "control run" in one(now) and "total snow map" not in far and "eterministic" not in far
-    assert one(now, 41).count(", through Day 01-03</span>") == 2                   # it stops early
+    assert one(now, 41).count(", through Day 01-03</small>") == 2                   # it stops early
 
 
 def test_the_report_has_the_charts_numbers():
