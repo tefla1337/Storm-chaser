@@ -166,8 +166,8 @@ process, advocate.
   in `TODO.md` is Claude's placement on that basis.
   What a 6"+ call says meanwhile: `pipeline/SCAN.md` Write, rules for the writing.
   Steamboat's candidate causes, reading sheet and tests, fixed before results: `research/PLAN.md` §19 (Dec 24).
-  Tue–Wed Dec 22–23 at Steamboat summit is the fourth case (`TODO.md` Dec 24). Aybars did not ski Dec 16: no ski report
-  for that day. (Claude review, Dec 20; updated Dec 21)
+  Fourth case, Dec 22–23, read Dec 24 by §19's fixed rules: summit 7" (mid 6") on NBM's 4.6" and our 6": the models were low at mid-mountain too;
+  water or ratio can't be told (Tower read 0.0"). One inch either way flips it: still unexplained. Aybars did not ski Dec 16. (Claude, Dec 20; updated Dec 24)
 - [build] **Run health.** The Dec 19 brief quoted Monday's gusts as Tuesday's and AIGEFS sat on 12z Dec 16 unflagged:
   fixed in PR 86 (merged Dec 21). Left: no afternoon update on `main` for Dec 20 (17:17 look, daily through Jan 3); the Fri
   Dec 18 Aspen check is past due (`TODO.md`). (Claude review, Dec 20)
