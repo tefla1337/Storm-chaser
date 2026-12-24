@@ -34,6 +34,7 @@ PLACES = {"denver": ("I-70", 274), "golden": ("I-70", 261), "floyd": ("I-70", 24
           "tunnel": ("I-70", 211.5), "eisenhower": ("I-70", 214), "silverthorne": ("I-70", 205.5), "frisco": ("I-70", 201.5), "copper": ("I-70", 195.3), "berthoud": ("US 40", 243),
           "winterpark": ("US 40", 232), "loveland": ("US 6", 225), "keystone": ("US 6", 216), "abasin": ("US 6", 222)}
 ROW = re.compile(r"^(I-70|US 40|US 6)( [A-Za-z ]+)?: (.+)$")
+WAYS = {"": None, "eastbound": "eastbound", "westbound": "westbound", "in both directions": None, "both directions": None, "northbound": None, "southbound": None}   # any other name (a frontage or business road) isn't our road
 STAMP = re.compile(r"^(\d+)/(\d+)/(\d\d) (\d+):(\d\d) ?([AP]M) (\w+)$")
 MILES = re.compile(r"from Mile Point ([\d.]+) to Mile Point ([\d.]+)\.")
 
@@ -70,13 +71,14 @@ def rows(text):
         m, body = ROW.match(lines[i]), [x for x in lines[i + 1:j] if x]
         when = next((s for x in body if (s := STAMP.match(x))), None)
         said = next((x for x in body if MILES.search(x)), None)
-        if not when or not said or when[7] not in ZONES:
+        way = (m[2] or "").strip().lower()
+        if way not in WAYS or not when or not said or when[7] not in ZONES:
             continue
         mo, day, yr, h, mi = (int(when[n]) for n in range(1, 6))
         at = dt.datetime(2000 + yr, mo, day, h % 12 + 12 * (when[6] == "PM"), mi, tzinfo=UTC) + dt.timedelta(hours=ZONES[when[7]])
         miles, words = MILES.search(said), said[MILES.search(said).end():].strip()
         a, b = sorted((float(miles[1]), float(miles[2])))
-        out.append({"road": m[1], "way": (m[2] or "").strip().lower() or None, "says": m[3], "from": a, "to": b, "words": words, "level": level(m[3] + " " + words), "at": f"{at:%Y-%m-%dT%H:%MZ}"})
+        out.append({"road": m[1], "way": WAYS[way], "says": m[3], "from": a, "to": b, "words": words, "level": level(m[3] + " " + words), "at": f"{at:%Y-%m-%dT%H:%MZ}"})
     return out
 
 
