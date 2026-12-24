@@ -217,6 +217,40 @@ def moved_the_call_tally_per_month():
 
 
 @test
+def moved_the_call_from_saved_updates_once_the_brief_stops():
+    main = copy_main()
+    folder = os.path.join(main, "live", "updates")
+    os.makedirs(folder, exist_ok=True)
+    def save(name, written, notes):
+        with open(os.path.join(folder, name + ".json"), "w", encoding="utf-8") as fh:
+            json.dump({"written": written, "states": {} if notes is None else {"notes": notes}}, fh)
+    save("2027-01-02-1730", "2027-01-02", "Moved the call: SNOTEL.")                                 # before the switch: not read
+    save("2027-01-03-1020", "2027-01-03", "Data gaps: none\n**Moved the call:** NBM and Evan up.")
+    save("2027-01-03-1730", "2027-01-03", "Moved the call: NBM again, and the HRRR.")
+    save("2027-01-04-0350", "2027-01-03", "Moved the call: NBM again, and the HRRR.")                # an early check: the evening's words
+    save("2027-01-04-1020", "2027-01-04", "Moved the call: nothing new.")
+    save("2027-01-04-1730", "2027-01-04", "Moved the call: nothing; NBM held.")
+    save("2027-01-05-1020", "2027-01-05", "Data gaps: none")                                         # no line
+    save("2027-01-07-1020", "2027-01-07", None)                                                      # nothing on the 6th
+    save("2027-01-08-1020", "2027-01-08", "Moved the call: Joel.")
+    with open(os.path.join(main, "live", "briefs", "2027-01-08.md"), "w", encoding="utf-8") as fh:
+        fh.write("Moved the call: the Canadian.\n")                                                 # a brief that day: its line, not both
+    r = run(main=main, today="2027-01-10")
+    jan = r["moved_the_call"]["months"][-1]
+    assert jan["inputs"] == {"NBM": 1, "HRRR": 1, "GEM/Canadian": 1, "Evan": 1}, jan
+    assert [d["state"] for d in jan["days"]] == ["moved", "nothing moved", "no line", "no saved update", "no line", "moved", "no saved update"], jan
+    assert (jan["briefs"], jan["update_days"], jan["nothing_moved"], jan["no_line"], jan["no_update"]) == (1, 4, 1, 2, 2)
+    assert "4 day(s) can't be counted, no line to read:** 01-05, 01-06, 01-07, 01-09." in r["_md"], r["_md"]
+    before = run(main=main, today="2027-01-02")["moved_the_call"]["months"]
+    assert before[:2] == run(today="2027-01-02")["moved_the_call"]["months"]                         # the months of briefs, unchanged
+    for f in os.listdir(folder):
+        os.unlink(os.path.join(folder, f))
+    r = run(main=main, today="2027-01-06")                                                            # nothing saved at all is said, never an empty tally
+    assert "**3 day(s) can't be counted, no line to read:** 01-03, 01-04, 01-05." in r["_md"]
+    assert "can't be counted" not in run(main=main, today="2027-01-03")["_md"]
+
+
+@test
 def action_needed_flag_and_first_line():
     r = run()
     assert r["action_needed"] is True and "passing candidate" in r["action_reason"]

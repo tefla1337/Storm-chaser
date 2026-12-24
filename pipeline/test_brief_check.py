@@ -690,6 +690,208 @@ def test_real_dec_21():
         assert ("radar says GO for Colorado" in out) != bool(pm), out
 
 
+# ------------------------------------------------------------------ an update with no brief (brief_check.py, "WITHOUT A BRIEF")
+S, V, G = "live/states.md", "live/overview.md", "live/updates/"
+WORDS = f"""# State detail
+## Colorado (2026-12-28)
+### Next ski day (Tue 12/29)
+Worth it on Tuesday, at Winter Park.
+- Winter Park: 7" on Tuesday's report, about 4.5" of it after the lifts close.
+### Ahead
+- **Tue 12/29 · Winter Park (Tier 3): GO.** ~7" on Tuesday's report; the bar is 6", and NBM has 8".
+### Avalanche and roads
+- Avalanche (CAIC, Vail and Summit): considerable, wind slab.
+- Roads: I-70 and US-40 open, 10:20 am (COtrip).
+### Why
+- **I'm at 9" for Winter Park over the two reports.** NBM has 8" and Joel 6–10".
+### Skiing
+Soft.
+### Days
+Tuesday is best; Friday to Monday are cloudy.
+### Sources
+- Winter Park: NBM 8".
+
+## Utah (2026-12-28)
+### Why
+- **Alta only gets 1".** Dry.
+### Skiing
+Firm.
+### Days
+Wednesday is sunny, Saturday cloudy.
+### Sources
+NBM.
+
+## Wyoming (2026-12-28)
+### Ahead
+- **Jan 2–3 · Jackson (Tier 2): WATCH.** Well under the 18–20" a trip needs so far.
+### Why
+- **Still open.**
+### Skiing
+Firm.
+### Days
+Wednesday is sunny, Saturday cloudy.
+### Sources
+NBM.
+
+## Notes (2026-12-28)
+Short-range check: Winter Park
+Data gaps: none
+**Moved the call:** nothing new.
+Inputs as issued: 17:28Z
+"""
+TOLD = "# Overview\n" + "".join(f"## {h} (2026-12-28)\nWords.\n\n" for h in bc.OVERVIEW)
+later = lambda t: t.replace("(2026-12-28)", "(2026-12-28, afternoon)")  # noqa: E731
+Q = {**{k: v for k, v in FILES.items() if "radar" not in k and ".svg" not in k and k != B}, S: WORDS.replace("### Next ski day (Tue 12/29)\nWorth it on Tuesday, at Winter Park.\n- Winter Park: 7\" on Tuesday's report, about 4.5\" of it after the lifts close.\n", ""),
+     V: TOLD, "live/reported.csv": "morning,resort,snow_24h,kind,base,pct_open,report_time,captured,note,window,swe_24h,snow_since_close\n"}
+Q[F] = Q[F].replace("m/scan", "m/am@10:14")
+Q[D] = Q[D].replace("m/scan", "m/am@10:14")
+QPM = {**Q, S: later(WORDS).replace("I'm at 9", "I'm at 10"), V: later(TOLD), F: Q[F].replace("10:12 MT", "17:24 MT") + PMROW.replace("m/afternoon", "m/pm@17:31"), O: owed_file("2026-12-29T00:25"),
+       "live/timing.csv": FILES["live/timing.csv"] + f"2026-12-28,CABTP,2026-12-29,4.5,5,2,1,RRFS 18z,{M},m/pm@17:31\n"}
+
+
+def nobrief(files=Q, *edits, pm=False, saved=True, late=(), start="2026-12-28", now=None, day="2026-12-28"):
+    """run() with the switch on: save_update.py runs after `edits`, unless saved is False; `late` are edits made after it."""
+    import save_update as su
+    clock, was = "17:40" if pm else "10:40", bc.NO_BRIEF_FROM
+    def edit(t, them):  # noqa: E306
+        for name, old, new in them:
+            p = pathlib.Path(t) / name
+            text = p.read_text(encoding="utf-8")
+            assert old is None or old in text, (name, old)
+            p.unlink() if new is None else p.write_text(text.replace(old, new), encoding="utf-8")
+    with tempfile.TemporaryDirectory() as t:
+        for name, text in files.items():
+            p = pathlib.Path(t) / name
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_text(text, encoding="utf-8")
+        old = {"written": "2026-12-27", "overview": {"pm": True}, "at": "2026-12-28T00:30Z"}
+        (pathlib.Path(t) / G).mkdir()
+        (pathlib.Path(t) / G / "2026-12-27-1730.json").write_text(su.json.dumps(dict.fromkeys(su.PARTS, {}) | old))
+        edit(t, edits)
+        for c in ["10:18"] * (saved or pm) + ["17:38"] * (pm and saved):
+            (pathlib.Path(t) / G / f"2026-12-28-{c.replace(':', '')}.json").write_text(su.json.dumps(su.snapshot(pathlib.Path(t), mt("2026-12-28", c), None)))
+        edit(t, late)
+        buf, bc.NO_BRIEF_FROM = io.StringIO(), start
+        try:
+            with contextlib.redirect_stdout(buf):
+                code = bc.main(["--issued", day, "--main", t] + ["--afternoon"] * pm, now=now or mt("2026-12-28", clock))
+        finally:
+            bc.NO_BRIEF_FROM = was
+    out = buf.getvalue().strip().split("\n")
+    assert code == (0 if out[-1].endswith("all checks passed") else 1), out
+    return [] if code == 0 else [x for x in out if not x.startswith("(checked as the ")]
+
+
+def lone(says, *edits, **k):
+    out = nobrief(k.pop("files", Q), *edits, **k)
+    assert len(out) == 1 and says in out[0], out
+
+
+def test_no_brief_a_complete_update_passes():
+    assert nobrief() == []
+    assert nobrief(QPM, pm=True) == []
+    old = lambda q: {k: v.replace("m/am@10:14", "m/scan").replace("m/pm@17:31", "m/afternoon") for k, v in q.items()}  # noqa: E731
+    assert nobrief(old(Q)) == [] and nobrief(old(QPM), pm=True) == []                     # the labels before STANDING_START
+
+
+def test_no_brief_before_the_switch_is_a_miss():
+    lone("can't read the files: FileNotFoundError('live/briefs/2026-12-28.md')", start="2026-12-29")
+    assert bc.NO_BRIEF_FROM == bc.sys.modules["rules_check"].NO_BRIEF_FROM
+    # a day from the switch on that has a brief is checked as a brief, whole
+    out = nobrief({**Q, B: BRIEF.replace("## The big picture", "## The picture")})
+    assert 'MISS: no "## The big picture" section' in out, out
+
+
+def test_no_brief_sections():
+    y = ("(2026-12-28)", "(2026-12-27, afternoon)")
+    out = nobrief(Q, (V, *y))
+    assert out[0].startswith("MISS: live/overview.md: no words of this update under What changed, Headline, Overall, Long range, Colorado, Utah, Wyoming"), out
+    lone("live/overview.md: no words of this update under Utah", (V, "## Utah (2026-12-28)", "## Utah (2026-12-27)"))
+    assert any("live/states.md: no words of this update under Colorado, Utah, Wyoming, Notes" in x for x in nobrief(Q, (S, *y)))
+    out = nobrief(Q, pm=True)                                                # the 5:15 pm update wrote nothing
+    assert any("each heading ends (2026-12-28, afternoon)" in x for x in out) and any('no state has a "### Next ski day"' in x for x in out), out
+    lone('Utah: nothing under "### Days"', (S, "### Days\nWednesday is sunny, Saturday cloudy.\n### Sources\nNBM.\n\n## Wyoming", "### Days\n### Sources\nNBM.\n\n## Wyoming"))
+    lone('Colorado: nothing under "### Why"', (S, "### Why\n- **I'm at", "### Reasons\n- **I'm at"))
+    lone('BY HAND: Colorado: its "Days" line names no day', (S, "; Friday to Monday are cloudy", ""))
+    for n in bc.NOTES:
+        assert f'MISS: Notes: no line starting "{n}"' in nobrief(Q, (S, n, "Gone:")), n
+    assert "MISS: no live/states.md" not in nobrief(Q, (S, None, None)) and nobrief(Q, (S, None, None))
+
+
+def test_no_brief_amounts():
+    lone('"Ahead", Tue 12/29 · Winter Park (Tier 3): GO says 3" for Winter Park', (S, '~7" on Tuesday\'s report;', '~3" on Tuesday\'s report. But'))            # the bullet's place, not in its sentence
+    lone('Colorado, "Why" says 11" for Winter Park', (S, "I'm at 9", "I'm at 11"))
+    lone('overview, "Overall" says 4" for Alta', (V, "## Overall (2026-12-28)\nWords.", '## Overall (2026-12-28)\nAlta gets 4" on Wednesday.'))
+    lone('Colorado, "Why" says 9" for Winter Park', (S, "I'm at 10", "I'm at 9"), files=QPM, pm=True)                   # the 10 am row, replaced since
+    assert nobrief(Q, (S, "NBM has 8\" and Joel", "NBM has 13\" and Joel")) == []                                         # a source's number behind the point
+    lone("BY HAND: \"Ahead\", Tue 12/29 · Winter Park (Tier 3): GO's 12\" (Winter Park)", (S, 'NBM has 8".', 'it may be a settled 12" by Yule, on NBM\'s 8".'))
+    lone('BY HAND: "2–6", most likely 4""', (S, "Firm.\n### Days\nWednesday is sunny, Saturday cloudy.\n### Sources\nNBM.\n\n## Wyoming",
+                                              '2–6", most likely 4".\n### Days\nWednesday is sunny, Saturday cloudy.\n### Sources\nNBM.\n\n## Wyoming'))
+    lone("incomplete range", (F, ",9,system,,5,15,", ",9,system,,,15,"), files={**Q, S: Q[S].replace("I'm at 9\" for", "Two storms for")})
+
+
+def test_no_brief_yesterdays_number_still_stands():
+    older = Q[F].replace("2026-12-28,CLN,2026-12-29,2026-12-30,1,system", "2026-12-27,CLN,2026-12-29,2026-12-30,1,system")
+    assert nobrief({**Q, F: older}) == []
+    both = older + f"2026-12-28,CLN,2026-12-29,2026-12-30,3,system,,2,6,2026-12-29,2026-12-30,{M},m/am@10:14\n"
+    lone('Utah, "Why" says 1" for Alta', files={**Q, F: both})
+
+
+def test_no_brief_calls():
+    lone('"Ahead" says WATCH for Colorado', (S, "(Tier 3): GO.**", "(Tier 3): WATCH.**"))
+    lone('"Ahead" says SKIP for Jackson', (S, "(Tier 2): WATCH.**", "(Tier 2): SKIP.**"))
+    lone("the update says SKIP for Jackson", (S, "**Still open.**", "**Still a SKIP.**"))
+    lone("the update says WATCH for Colorado", (S, "Worth it on Tuesday", "A WATCH on Tuesday"), files=QPM, pm=True)
+
+
+def test_no_brief_go_lines():
+    avy, road = "- Avalanche (CAIC, Vail and Summit): considerable, wind slab.\n", "- Roads: I-70 and US-40 open, 10:20 am (COtrip).\n"
+    for q, pm in ((Q, False), (QPM, True)):
+        lone("GO in Colorado: no road line", (S, road, ""), files=q, pm=pm)
+        lone("GO in Colorado: no avalanche line", (S, avy, ""), files=q, pm=pm)
+        lone("GO in Colorado: no road line", (S, road, ""), (S, "### Sources\n- Winter", "### Sources\n- Roads: I-70 open.\n- Winter"), files=q, pm=pm)       # its one home
+        close = [(D, "2027-01-02,2027-01-03,,WATCH", "2026-12-31,2027-01-01,,WATCH"), (S, "Jan 2–3 ·", "Dec 31 – Jan 1 ·")]
+        lone("WATCH 3 days out or less in Jackson: no avalanche line", *close, files=q, pm=pm)
+
+
+def test_no_brief_after_the_lifts_close():
+    line = "- Winter Park: 7\" on Tuesday's report, about 4.5\" of it after the lifts close.\n"
+    lone('Winter Park: "Next ski day" has no line', (S, line, ""), files=QPM, pm=True)
+    assert nobrief(QPM, (S, "about 4.5\" of it after the lifts close", "after the lifts close: timing not read"), pm=True) == []
+    none = f"# c\n{THEAD}"
+    lone("no live/timing.csv row for 2026-12-29", files={**Q, "live/timing.csv": none})
+    assert nobrief({**Q, "live/timing.csv": none}, (S, "Data gaps: none", "Data gaps: Winter Park: timing not read")) == []
+
+
+def test_no_brief_colorado_resorts():
+    row = "2026-12-28,{0},2026-12-29,2027-01-02,{1},opensnow-model,,,,2026-12-29,2027-01-02,,\n"
+    four = "".join(row.format(s, n) for s, n in (("STORM", 0), ("SCEC2", 0), ("CO070", 2)))
+    lone("Snowmass: no opensnow-model row today", files={**Q, F: Q[F] + four})
+    assert nobrief({**Q, F: Q[F] + four}, (S, "Data gaps: none", "Data gaps: Snowmass page didn't load")) == []
+    assert nobrief({**Q, F: Q[F] + row.format("CO070", 0)}) == []
+
+
+def test_no_brief_saved_update_and_files():
+    lone("live/updates/ has no file from this update", saved=False)
+    lone("live/updates/ has no file from this update", files=QPM, pm=True, saved=False)                 # only the 10 am one
+    lone("the saved update is older than the files (states changed since)", late=[(S, "Soft.", "Softer.")])
+    lone("calls changed since", late=[(F, ",1,system,,0,3,", ",1,system,,0,4,")])
+    assert nobrief(late=[(S, "Soft.", "Softer.")], now=mt("2026-12-30", "09:00")) == []                      # a rerun for a past day
+    lone("yesterday's 5:15 pm update (2026-12-27) is not in live/updates/", (G + "2026-12-27-1730.json", "true", "false"))
+    lone("no .inputs.json", ("live/briefs/2026-12-28.inputs.json", None, None))
+    lone('"Blend" 1 time(s)', (S, "Soft.", "The Blend is soft."))
+    lone("TODO.md has no verify line for live/colorado-2026-12-29.md", ("TODO.md", "verify `live/colorado", "check `live/colorado"))      # the checks both editions share
+    lone("live/owed.json is not from this update", (O, None, None))
+    lone("Copper: owed a number", files={**Q, O: owed_file(storms=[("CO070", "NBM", 29, 30, (4.0, 4.0))])})
+    lone("Winter Park: no system-day row", (F, "2026-12-28,CABTP,2026-12-29,2026-12-29,7,system-day", "2026-12-27,CABTP,2026-12-29,2026-12-29,7,system-day"))
+    lone("have method m0", (F, f",{M},m/am@10:14", ",m0,m/am@10:14"))
+
+
+def test_no_brief_a_late_update_owes_no_rows():
+    late = {**QPM, F: Q[F], O: Q[O], "live/timing.csv": FILES["live/timing.csv"], S: QPM[S].replace("I'm at 10", "I'm at 9").replace("Inputs as issued: 17:28Z\n", "")}
+    assert nobrief({k: v for k, v in late.items() if "inputs" not in k}, pm=True, now=mt("2026-12-28", "21:30")) == []
+
+
 if __name__ == "__main__":
     fails = 0
     for name, f in sorted(globals().items()):
