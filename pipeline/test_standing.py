@@ -116,7 +116,7 @@ with tempfile.TemporaryDirectory() as tmp:
     a, b = card.index("### Standing forecast"), card.index("\n## Water at SNOTEL")
     check((card[:a] + card[b:]).split() == base["latest/scorecard.md"].split() and all(mixed[f] == v for f, v in base.items() if f != "latest/scorecard.md"),
           "off: a stray am, pm or 5am row changes no other line and no file")
-    check(card[a:b].count("- not scored, an update row dated before the start") == 2 and card[a:b].count("- not scored, the 5 am check gives no snow number") == 1 and "Standing forecast" not in base["latest/scorecard.md"], "off: they are listed; with none, no new word")
+    check(card[a:b].count("- not scored, an update row dated before the start") == 2 and card[a:b].count("- not scored, the early check gives no snow number") == 1 and "Standing forecast" not in base["latest/scorecard.md"], "off: they are listed; with none, no new word")
     check(score(t, "early", OLD, D(2027, 2, 1)) == base, "a start still ahead changes nothing")
 
     # ---- the walk-through: Steamboat's Jan 5 storm, start Jan 3; reported 6"
@@ -137,7 +137,7 @@ with tempfile.TemporaryDirectory() as tmp:
     check("- not graded: 2027-01-04 19:20:00 STORM 2027-01-05..2027-01-05: 7 (3.5-14): logged after the cutoff." in day["late_pm"]["latest/scorecard.md"]
           and ("pm@19:20", 7, 3, 701) in view(day["late_pm"]), "7:20 pm: too late for tomorrow, shown; it stands for a later storm")
     five = day["five"]["latest/scorecard.md"]
-    check(day["five"]["scores/scored_standing.csv"] == day["normal"]["scores/scored_standing.csv"] and five.count("- not scored, the 5 am check gives no snow number") == 2
+    check(day["five"]["scores/scored_standing.csv"] == day["normal"]["scores/scored_standing.csv"] and five.count("- not scored, the early check gives no snow number") == 2
           and "no water score" not in five, "a 5am row in the forecast log is listed, never scored, never what stands, not even for a later storm")
     check("| Pairs | Same number |" in five and "| 5 am that morning" not in five, "one comparison: 10 am with 7 pm")
     card = day["normal"]["latest/scorecard.md"]
@@ -363,13 +363,21 @@ with tempfile.TemporaryDirectory() as tmp:
                       (call("2027-01-05", "04:55", "CO070", "GO", "5am", "2027-01-05"), "switched to CO070"),
                       (call("2027-01-05", "04:55", "STORM", "WATCH", "5am", "2027-01-05"), "GO to WATCH"), ("", "none logged")):
         out = dlog(go, row)
-        check(f"GO, tier 3 (issued 2027-01-04 17:30): headline STORM 6\": right (with in-day snow: 12\": right). 5 am check: {word}." in out and "after the cutoff" not in out,
-              f"the standing call is graded, the 5 am check shown beside it: {word}")
+        check(f"GO, tier 3 (issued 2027-01-04 17:30): headline STORM 6\": right (with in-day snow: 12\": right). Early check: {word}." in out and "after the cutoff" not in out,
+              f"the standing call is graded, the early check shown beside it: {word}")
     check("SKIP, tier 3 (issued 2027-01-04 21:00)" in dlog(go, call("2027-01-04", "21:00", "STORM", "SKIP", "chat", "2027-01-05")), "the call's own cutoff is still 5 am, not 7 pm")
-    check("- a 5 am check, never graded: 2027-01-05: Colorado GO STORM" in dlog(call("2027-01-05", "04:55", "STORM", "GO", "5am", "2027-01-05")), "a 5 am row with no call before it is named as one")
+    check("- an early check, never graded: 2027-01-05: Colorado GO STORM" in dlog(call("2027-01-05", "04:55", "STORM", "GO", "5am", "2027-01-05")), "a /5am row with no call before it is named as one")
+    # a chat after the 4 am check becomes the graded call: the line says what the check did to the call before it
+    chat = call("2027-01-05", "04:20", "CO070", "GO", "chat", "2027-01-05")
+    for rows, word in (((go, call("2027-01-05", "03:50", "STORM", "GO", "5am", "2027-01-05"), chat), "kept"),
+                       ((go, call("2027-01-05", "03:50", "CO070", "GO", "5am", "2027-01-05"), chat), "switched to CO070"),
+                       ((call("2027-01-05", "03:50", "STORM", "GO", "5am", "2027-01-05"), chat), "GO STORM, no call stood")):
+        check(f" Early check, before this call: {word}." in next(x for x in dlog(*rows).split("\n") if "(issued 2027-01-05 04:20)" in x), f"a chat after the check is graded, the check's own word stays true: {word}")
+    check(" Early check: kept." in dlog(go, call("2027-01-05", "05:05", "CO070", "GO", "chat", "2027-01-05"), call("2027-01-05", "05:10", "STORM", "GO", "5am", "2027-01-05")),
+          "a chat past the cutoff changes neither the graded call nor the check's word")
     out = dlog(call("2027-01-02", "10:00", "STORM", "GO", "scan", "2027-01-03"), call("2027-01-02", "17:30", "STORM", "SKIP", "pm", "2027-01-03"),
                call("2027-01-03", "05:10", "CO070", "GO", "5am", "2027-01-03"))
-    check("SKIP, tier 3 (issued 2027-01-02 17:30): headline STORM 6\": wrong (with in-day snow: 12\": wrong). 5 am check: switched to CO070, SKIP to GO." in out,
+    check("SKIP, tier 3 (issued 2027-01-02 17:30): headline STORM 6\": wrong (with in-day snow: 12\": wrong). Early check: switched to CO070, SKIP to GO." in out,
           "before the start too, the last call before the cutoff is the graded one, whatever its label")
 
 # ---- the alert
