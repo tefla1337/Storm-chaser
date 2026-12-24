@@ -36,6 +36,7 @@ MT, UTC = ZoneInfo("America/Denver"), dt.timezone.utc
 HRRR = "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.{d:%Y%m%d}/conus/hrrr.t{d:%H}z.wrfsfcf{f:02d}.grib2"
 HOURS = range(9, 16)
 SHINES, REACH, MAX_AGE = 120, 48, 14
+ENOUGH = 4         # failed hours after which the rest of a run isn't tried: this runs in a step with five minutes, and an outage must not hold up a forecast
 FIELDS = {"beam": ("VBDSF", "surface"), "sky": ("VDDSF", "surface")}
 SAY = {"flat": "flat light most of the day", "am": "flat light until about noon", "pm": "flat light after about noon", "good": "good light", "soft": "patchy light"}
 
@@ -66,25 +67,31 @@ def day(hours):
 
 
 def read(run, f, points, fields=FIELDS, url=HRRR):
-    """{field: {point: value}} of one forecast hour, or None if NOAA hasn't posted it."""
+    """{field: {point: value}} of one forecast hour, or None if NOAA hasn't posted it. fields: {name: (variable, level)}, or (variable, level, "total") for the sum
+    since the run began. A sum is given as posted (snow is in meters, so a rounded one would lose inches), the rest to one decimal."""
     link = url.format(d=run, f=f)
-    index = am.get(link + ".idx")
+    index = get(link + ".idx")
     if index is None:
         return None
     lines, out = [x.split(":") for x in index.decode().splitlines()], {}
-    for name, (var, level) in fields.items():
-        hit = [i for i, p in enumerate(lines) if p[3] == var and p[4] == level and p[5] == f"{f} hour fcst" and not "".join(p[6:]).strip()]
+    for name, (var, level, *total) in fields.items():
+        span = (f"0-{f} hour acc fcst", f"0-{f / 24:g} day acc fcst") if total else (f"{f} hour fcst",)
+        hit = [i for i, p in enumerate(lines) if p[3] == var and p[4] == level and p[5] in span and not "".join(p[6:]).strip()]
         if len(hit) != 1 or hit[0] + 1 >= len(lines):
             raise ValueError(f"{link}: {len(hit)} records of {var}")
-        v, lat, lon, _ = am.grib(am.get(link, (int(lines[hit[0]][1]), int(lines[hit[0] + 1][1]) - 1)))
-        out[name] = {c: round(float(v.flat[cell(lat, lon, c, p)]), 1) for c, p in points.items()}
+        v, lat, lon, _ = am.grib(get(link, (int(lines[hit[0]][1]), int(lines[hit[0] + 1][1]) - 1)))
+        out[name] = {c: round(float(v.flat[cell(lat, lon, c, p)]), 6 if total else 1) for c, p in points.items()}
     return out
 
 
-def tried(run, f, points):
+def tried(run, f, points, failed):
+    """read(), or None. failed: the hours that failed so far."""
+    if len(failed) >= ENOUGH:
+        return None
     try:
         return read(run, f, points)
     except Exception as e:  # noqa: BLE001
+        failed.append(f)
         print(f"HRRR {am.iso(run)} f{f:02d}: {type(e).__name__}: {e}", file=sys.stderr)
         return None
 
@@ -105,12 +112,17 @@ def wanted(now, days=3):
     return [(d, [dt.datetime(d.year, d.month, d.day, h, tzinfo=MT).astimezone(UTC) for h in HOURS]) for d in (first + dt.timedelta(k) for k in range(days))]
 
 
+def get(url, span=None):
+    """A server that takes a call and never answers costs about 45 seconds, not the four and a half minutes of am.get()'s own patience."""
+    return am.get(url, span, tries=2, wait=20)
+
+
 def newest(now):
     """The newest 00, 06, 12 or 18z run with every hour to 48 posted."""
     r = now.astimezone(UTC).replace(minute=0, second=0, microsecond=0)
     r -= dt.timedelta(hours=r.hour % 6)
     while now - r <= dt.timedelta(hours=MAX_AGE):
-        if am.get(HRRR.format(d=r, f=REACH) + ".idx") is not None:
+        if get(HRRR.format(d=r, f=REACH) + ".idx") is not None:
             return r
         r -= dt.timedelta(hours=6)
     raise RuntimeError(f"no whole HRRR run in the last {MAX_AGE} h")
@@ -136,8 +148,9 @@ def light(out, now, points=am.SITES):
         return had
     days = [(d, ts) for d, ts in wanted(now) if ts[0] > run and ts[-1] <= run + dt.timedelta(hours=REACH)]
     steps = sorted({t for _, ts in days for t in ts})
+    failed = []
     with cf.ThreadPoolExecutor(4) as pool:
-        got = dict(zip(steps, pool.map(lambda t: tried(run, int((t - run).total_seconds() // 3600), points), steps)))
+        got = dict(zip(steps, pool.map(lambda t: tried(run, int((t - run).total_seconds() // 3600), points, failed), steps)))
     new = {"run": am.iso(run), "gaps": sum(x is None for x in got.values()), "days": kept}
     for c, p in points.items():
         for d, ts in days:

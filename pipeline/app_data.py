@@ -229,7 +229,7 @@ def overview(main, today, day):
     p = main / "live" / "overview.md"
     out = {"overall": None, "ai": None}
     for h, text in sections(p.read_text(encoding="utf-8")).items() if p.exists() else ():
-        m = re.fullmatch(rf"({'|'.join(WORDS)}) \((\d{{4}}-\d\d-\d\d)(?:, run (\S+)|(, afternoon|, evening))?\)", h)
+        m = re.fullmatch(rf"({'|'.join(WORDS)}) \((\d{{4}}-\d\d-\d\d)(, afternoon|, evening)?(?:, run (\S+))?\)", h)
         try:
             on = m and dt.date.fromisoformat(m[2])
         except ValueError:          # Feb 30
@@ -238,9 +238,9 @@ def overview(main, today, day):
             out.setdefault("odd", []).append(h)
         elif m and m[1] == "AI and regular European":
             if 0 <= (today - on).days <= 2:
-                out |= {"ai": text, "aiDay": m[2], "aiRun": m[3]}
+                out |= {"ai": text, "aiDay": m[2], "aiRun": m[4]}
         elif m and m[2] == day and text.strip():
-            out |= {WORDS[m[1]]: text} | ({"pm": bool(m[4])} if m[1] == "Overall" else {})
+            out |= {WORDS[m[1]]: text} | ({"pm": bool(m[3])} if m[1] == "Overall" else {})
     return out
 
 
@@ -261,6 +261,7 @@ def radar(text):
             out.append({"plain": b})
             continue
         where, _, status = m[2].partition(":")
+        where = where.rstrip(" .")
         t = re.fullmatch(r"(.+?)(?:, (Tier \d.*)| \((Tier \d[^)]*)\))", where)
         call = re.match(r"(?:still )?(GO|WATCH|SKIP)\b[ ,.]*(.*)", status.strip())
         rest, _, ask = re.sub(r"\*\*((?:Question|Still open)[^*]*?):?\*\*:?", "\0", m[3], count=1).partition("\0")
@@ -592,7 +593,7 @@ def read_light(maps, now):
 
 def read_wind(maps, now):
     import app_wind                         # as read_light
-    return app_wind.top(maps, now), app_wind.HILLS
+    return app_wind.top(maps, now), app_wind.HILLS, app_wind.TOPS
 
 
 def updates(main, now, today, data, calls, m):
@@ -663,7 +664,7 @@ def build(main, git, now, maps, online=True):
     point = lambda c: tuple((SITES[c].get("fcst_point") or SITES[c])[k] for k in ("lat", "lon"))
     asked = {"snow by the hour (HRRR, NBM)": lambda: days.snow_by_part(git, now, nxt), "avalanche danger": lambda: days.avalanche(now),
              "NWS weather alerts": lambda: days.alerts({k: {c: point(c) for c in v["sites"] if c != "GTFM"} for k, v in REGIONS.items()}, now),
-             "direct sun (HRRR)": lambda: read_light(maps, now), "wind on top (HRRR)": lambda: read_wind(maps, now)}
+             "direct sun (HRRR)": lambda: read_light(maps, now), "the hours on top of the mountains (HRRR)": lambda: read_wind(maps, now)}
     got = dict.fromkeys(asked)
     with cf.ThreadPoolExecutor(4) as pool:
         for what, job in {w: pool.submit(f) for w, f in asked.items() if online}.items():
@@ -671,16 +672,20 @@ def build(main, git, now, maps, online=True):
                 got[what] = job.result()
             except Exception as e:  # noqa: BLE001
                 problems.append({"what": what, "why": f"{type(e).__name__}: {e}"[:200]})
-    snow, data["avalanche"], data["alerts"], light, wind = got.values()          # None: not read, which the page says; never "no danger" or "no alerts"
+    snow, data["avalanche"], alerts, light, wind = got.values()          # None: not read, which the page says; never "no danger" or "no alerts"
+    data["alerts"], data["alertsMissed"] = alerts or (None, {})
+    if data["alertsMissed"]:
+        problems.append({"what": "some NWS weather alerts", "why": "no answer for " + ", ".join(n for r, v in data["alertsMissed"].items() for n in ([r] if v is True else v))})
     for c, x in m.items():
         x["days"] = days.weather(x.get("steps") or [], nxt, light and light["days"].get(c))
     data["runs"]["light"] = light and min((x[nxt.isoformat()].get("run", light["run"]) for x in light["days"].values() if nxt.isoformat() in x), default=None)
     if wind and now - when(wind[0]["run"]) <= dt.timedelta(hours=14):
         data["runs"]["wind"] = wind[0]["run"]
         if wind[0]["gaps"]:
-            problems.append({"what": "all of the wind on top (HRRR)", "why": f"{wind[0]['gaps']} of 48 hours missing"})
+            problems.append({"what": "all of the hours on top of the mountains (HRRR)", "why": f"{wind[0]['gaps']} of 48 hours missing"})
         for c, hill in wind[1].items():
-            m[c]["top"] = {k: hill[k] for k in ("ft", "at", "miss")} | {"hours": wind[0]["hours"][c]}
+            m[c]["top"] = {k: hill[k] for k in ("at", "miss")} | {"ft": wind[2][hill["top"]]["ft"], "hours": [
+                {k: h[k] for k in ("t", "mph", "dir")} for h in wind[0]["maps"][hill["top"]]["hours"] if h["t"] > wind[0]["run"]]}
     if snow:
         data["next"]["snow"], data["next"]["runs"] = snow
     data["routes"] = {k: {"name": v["name"], "status": v["status"], "places": list(v["points"])} for k, v in days.ROUTES.items()}

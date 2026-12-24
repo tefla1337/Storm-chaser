@@ -204,7 +204,8 @@ assert [r["resort"] for r in rows(tmp / "cmd/lifts/log.csv") if r["status"] == "
 import app_maps as am                                               # noqa: E402
 import app_wind                                                     # noqa: E402
 
-assert {k: (v["lat"], v["lon"]) for k, v in S.CAST_POINTS.items() if k not in S.STATIONS} == {k: (v["lat"], v["lon"]) for k, v in app_wind.POINTS.items()}
+assert {k: (v["lat"], v["lon"]) for k, v in S.CAST_POINTS.items() if k not in S.STATIONS} == {
+    k: (v["lat"], v["lon"]) for k, v in (("KCCU", app_wind.POINTS["copper wind"]), ("K0CO", app_wind.POINTS["winterpark wind"]))}
 RUN = dt.datetime(2026, 12, 23, tzinfo=UTC)
 LAT, LON = (np.array([[p[k] for p in S.CAST_POINTS.values()]]) for k in ("lat", "lon"))
 

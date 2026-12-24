@@ -242,6 +242,18 @@ def test_two_ensembles_compared():
     assert not near["clear"] and near["low"] == [None, None]
 
 
+def test_a_run_still_arriving_is_left_for_the_next_hour():
+    """NOAA had posted the 20z run's last hour before f190 (Dec 23 2026): the run before, already held, stays, and nothing fails."""
+    full, late, was, asked = utc(23, 18), utc(23, 20), (am.posted, am.old_run), []
+    am.posted = lambda run, f: asked.append((run, f)) or run in (full, utc(23, 14), utc(23, 12)) or run == late and f != 190
+    am.old_run = lambda path: am.iso(full)
+    try:
+        am.snow(pathlib.Path("nowhere"), utc(23, 20) + dt.timedelta(minutes=48) + dt.timedelta(hours=1), False)
+    finally:
+        am.posted, am.old_run = was
+    assert (late, 190) in asked
+
+
 if __name__ == "__main__":
     for name, f in list(globals().items()):
         if name.startswith("test_"):

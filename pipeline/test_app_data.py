@@ -175,6 +175,8 @@ def test_radar_bullets_become_rows_or_stay_as_they_are():
     assert got[1]["text"] == '~5" summit.' and (got[2]["text"], got[2]["ask"]) == ("a storm.", "is it free?")
     later = ad.radar("- **Dec 25–27 · Jackson, Tier 2 heads-up (rising): still WATCH, low.** Cold.")[0]
     assert (later["where"], later["tier"], later["call"], later["status"]) == ("Jackson", "Tier 2 heads-up (rising)", "WATCH", "low")
+    full_stop = ad.radar("- **Sat 12/26 · Steamboat (Tier 3).** ~5\" on the summit.")[0]
+    assert (full_stop["where"], full_stop["tier"], full_stop["text"]) == ("Steamboat", "Tier 3", '~5" on the summit.')
     assert ad.radar("Before.\n- **a · b:** c") is None and ad.radar("- **a · b:** c\n\nAfter.") is None
     assert ad.radar("- plain words\n") is None and ad.radar("") is None
     mixed = ad.radar("- **Sat · Alta:** snow.\n- **Chrome check:** it\n  didn't answer · twice.\n")         # a note among them keeps the rows
@@ -195,6 +197,8 @@ def test_overview_drops_off_when_it_is_old():
     day = dt.date(2026, 12, 22)
     assert ad.overview(d, day, "2026-12-22") == {"overall": "Fine.", "pm": False, "ai": "Close.", "aiDay": "2026-12-21", "aiRun": "2026-12-21T12:00Z"}
     assert ad.overview(d, dt.date(2026, 12, 24), "2026-12-24") == {"overall": None, "ai": None}
+    (d / "live" / "overview.md").write_text("## AI and regular European (2026-12-22, afternoon, run 2026-12-22T12:00Z)\nApart.\n")         # as the first 5:15 pm update wrote it
+    assert ad.overview(d, day, "2026-12-22") == {"overall": None, "ai": "Apart.", "aiDay": "2026-12-22", "aiRun": "2026-12-22T12:00Z"}
     assert ad.overview(ROOT / "nowhere", day, "2026-12-22") == {"overall": None, "ai": None}
 
 
