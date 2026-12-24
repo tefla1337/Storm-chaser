@@ -1,0 +1,136 @@
+#!/usr/bin/env python3
+"""When a storm's snow falls: our storm total shared out over its days and nights, for the boxes under each range bar in the app.
+
+Run by each update once its rows and words are in (pipeline/SCAN.md, Write step 7, item 1), from the repo root:
+  python3 pipeline/day_split.py          prints the split of every number of ours; the day-by-day words are made to agree with it
+save_update.py keeps the split with the update and prints it again, and app_data.py shows the kept one, so the boxes and the words stay together until
+the next update. A save that rewrites nothing but Overall (the early check) keeps the split those words were written from.
+
+The total is our call and is never changed here. Only its timing comes from models:
+  day    5 am to 5 pm, night  5 pm to 5 am, Mountain standard time: two 6 h steps each, cut where the morning reports end
+  days   24 h pieces, 5 am to 5 am, for a storm of more than HALF_MORNINGS reports or one that starts FAR_DAYS or more after today
+  share  each model's snow in a piece over its snow in the whole window, then the plain average of the models: NBM (6 h snowfall, app_maps.py) and the NWS
+         grid (6 h snow, fetch_nws.py). A model that is missing any step of the window, or has no snow in it, is left out. Neither: no split.
+  tidy   pieces under MIN_IN are dropped and the rest scaled back up, then rounded to 0.5", or to 1" from WHOLE_IN up, so they add to our total exactly.
+A storm under way keeps its last shares once the models no longer hold its first hours (5 am on its second day). If our total has changed since, the same
+shares are used on it.
+This is a display. It is not graded, and how good the models' timing is some days ahead has not been tested.
+"""
+import datetime as dt
+import pathlib
+import sys
+
+HALF_MORNINGS, FAR_DAYS, MIN_IN, WHOLE_IN, KEPT = 4, 5, 0.25, 10, 20
+UTC, H6 = dt.timezone.utc, dt.timedelta(hours=6)
+
+
+def iso(t):
+    return t.strftime("%Y-%m-%dT%H:%MZ")
+
+
+def pieces(first, last, today):
+    """[(start, number of 6 h steps)] of the report mornings first..last (dates)."""
+    n = (last - first).days + 1
+    long = 4 if n > HALF_MORNINGS or (first - dt.timedelta(1) - today).days >= FAR_DAYS else 2
+    start = dt.datetime.combine(first - dt.timedelta(1), dt.time(12), UTC)
+    return [(start + k * H6, long) for k in range(0, 4 * n, long)]
+
+
+def label(start, steps):
+    day = f"{start - dt.timedelta(hours=7):%a}"                 # 12Z is 5 am, 0Z is 5 pm the day before
+    return f"{day} + night" if steps == 4 else f"{day} {'day' if start.hour == 12 else 'night'}"
+
+
+def rounded(total, shares):
+    """The total by its shares, in half inches (whole ones for a big storm), adding to it exactly. None if it can't."""
+    unit = 1 if total >= WHOLE_IN and total == int(total) else 0.5
+    if total <= 0 or total / unit != int(total / unit):
+        return None
+    keep = [x if x * total >= MIN_IN else 0 for x in shares]
+    if not sum(keep):
+        return None
+    want = [x / sum(keep) * total / unit for x in keep]
+    got = [int(x + 1e-9) for x in want]
+    for i in sorted(range(len(want)), key=lambda i: (got[i] - want[i], i))[:round(total / unit) - sum(got)]:
+        got[i] += 1
+    return [x * unit for x in got]
+
+
+def shares(cut, models):
+    """The average share of each piece. models: [{step start: inches}]. None if no model covers the window with snow in it."""
+    each = []
+    for m in models:
+        steps = [[m.get(iso(t + k * H6)) for k in range(n)] for t, n in cut]
+        if any(x is None for s in steps for x in s) or not sum(map(sum, steps)):
+            continue
+        whole = sum(map(sum, steps))
+        each.append([sum(s) / whole for s in steps])
+    return [sum(x) / len(each) for x in zip(*each)] if each else None
+
+
+def boxes(total, cut, share):
+    got = share and rounded(total, share)
+    return got and [{"at": iso(t), "steps": n, "label": label(t, n), "in": x, "share": round(s, 3)} for (t, n), x, s in zip(cut, got, share)]
+
+
+def fresh(k, site, today):
+    """The split of one of our numbers (app_data.our_calls) by the newest models. site: its entry in app.json."""
+    cut = pieces(dt.date.fromisoformat(k["first"]), dt.date.fromisoformat(k["last"]), today)
+    nbm = site.get("nbm6") or {}
+    start = nbm and dt.datetime.strptime(nbm["from"], "%Y-%m-%dT%H:%MZ").replace(tzinfo=UTC)
+    models = [{iso(start + i * H6): x for i, x in enumerate(nbm["in"])} if nbm else {}, {r["t"]: r["snow"] for r in site.get("steps") or []}]
+    return boxes(k["ml"], cut, shares(cut, models))
+
+
+def kept(k, site, updates, same=False):
+    """The split of the same mornings in the newest kept update that has one, on our total now. same: only if the total was the same too."""
+    for u in updates:
+        for old in u["calls"].get(site, []):
+            if old.get("split") and (old["first"], old["last"]) == (k["first"], k["last"]) and (old["ml"] == k["ml"] or not same):
+                if old["ml"] == k["ml"]:
+                    return old["split"]
+                cut = [(dt.datetime.strptime(x["at"], "%Y-%m-%dT%H:%MZ").replace(tzinfo=UTC), x["steps"]) for x in old["split"]]
+                return boxes(k["ml"], cut, [x["share"] for x in old["split"]])
+    return None
+
+
+def add(calls, sites, today, now, updates, keep=False):
+    """Puts "split" (or None) on every number of ours. keep: the newest update's own split first, while our total stands (the app, and a save with no new words)."""
+    for c, v in calls.items():
+        for k in v:
+            begun = now >= pieces(dt.date.fromisoformat(k["first"]), dt.date.fromisoformat(k["last"]), today)[0][0]
+            k["split"] = (kept(k, c, updates[:1], same=True) if keep else None) or fresh(k, sites.get(c) or {}, today) or (kept(k, c, updates) if begun else None)
+
+
+def main():
+    import app_data as ad
+    import save_update as su
+    now = dt.datetime.now(UTC)
+    root = su.ROOT
+    try:
+        page = su.live_page()
+    except (OSError, ValueError) as e:
+        print(f"The live page can't be read ({type(e).__name__}). No split; write no day-by-day amounts.")
+        return 0
+    if now - ad.when(page["made"]) > dt.timedelta(hours=su.PAGE_HOURS):
+        print(f"The live page is from {page['made']}: too old. No split; write no day-by-day amounts.")
+        return 0
+    today = now.astimezone(ad.MT).date()
+    calls = ad.our_calls(root, today)[1]
+    add(calls, page["sites"], today, now, su.load(root, KEPT))
+    print("\n".join(lines(calls)))
+    return 0
+
+
+def lines(calls):
+    out = []
+    for c, v in calls.items():
+        for k in v:
+            said = ", ".join(f"{x['label']} {x['in']:g}\"" for x in k["split"] if x["in"]) if k["split"] else "no split (the models don't cover it, or have no snow)"
+            out.append(f"{c} {k['first']} to {k['last']}, {k['ml']:g}\": {said}")
+    return out
+
+
+if __name__ == "__main__":
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+    sys.exit(main())
