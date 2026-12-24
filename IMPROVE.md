@@ -10,6 +10,8 @@ process, advocate.
 
 ## Open
 
+- [process] **An update can go out with a CHECK BY HAND line nobody answered (Claude, Dec 24 2026).** *Evidence:* on Dec 24 at 10 am all three "Days" lines stopped at the weekend; `brief_check.py` said so three times, and the update went out with no word on Mon to Thu, where the New Year's storm falls. `SCAN.md` Write step 7 says only "Look at each CHECK BY HAND", and its "Days" step asks for one best and one worst day, not for days 4 to 7.
+  *Proposal:* in the next `SCAN.md` PR: "Days" covers the next seven days in two or three sentences, and a CHECK BY HAND is fixed, or answered in Data gaps, before the push.
 - [accuracy] **The scorecard's "Moved away from NBM" count will now include days we only took the three-model average (review of PR 202, Claude, Dec 24 2026).** *Evidence:* at five resorts the next morning's number starts from the average, which is rarely NBM's own number, so a row that never left its start still counts as our move off NBM. *Proposal:* before the Jan 10 look at that count, split rows with method `m12` or later at lead 1 by whether they left the average (`three-way` row of the same day), in a reviewed PR; the count's rules are otherwise unchanged.
 - [process] **Nothing notices if an update skips the three-model step (Claude, Dec 24 2026).** *Evidence:* `three_way.py --write` logs the average and NBM for the comparison Aybars asked for, but `brief_check.py` has no check for it; a skipped evening just leaves the tally one morning short. The rows can't be told from a quiet day (nothing at 3"+ logs none).
   *Proposal:* have it always leave one line in `## Notes`, and `brief_check.py` look for that line. Left out of the first PR to keep it small; PR 200 had just changed `brief_check.py`.
