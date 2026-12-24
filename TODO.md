@@ -19,8 +19,9 @@ item when it's done (CLAUDE.md, "One home per fact").
       (B) and is closed, its evidence going to the odds decision.** The reading (`research/backtest.md`, "Step 2: the
       correction test (S1)") is merged (PR 94). Aybars chose the shadow number first (Dec 21, `DECISIONS.md`): the
       shadow row (`SCAN.md` Write step 1, `pipeline/jackson_shadow.py`, the scorer's "Jackson Hole headline shadow")
-      is in review (full), to merge before Wed Dec 23, the first morning that could qualify. No card, no method-version
-      bump. What remains: (1) merge it; (2) the Alta and Steamboat summit days are still unexplained (`IMPROVE.md`).
+      is merged (PR 95, Dec 21). No card, no method-version bump. What remains: the Alta and Steamboat summit days are still
+      unexplained (`IMPROVE.md`). Steamboat's causes, reading sheet and two tests: `research/PLAN.md` §19; next, in its order of
+      work: fill and read the Dec 22 and 23 columns, then Test 1.
 - [ ] **Read the Utah RRFS test** (`research/PLAN.md` §11, page `latest/utah-rrfs.md` on `obs`): the first 10th of a month with
       30+ storms (likely Mar 10 or Apr 10), and Apr 30. Counts only before then.
       **After look 2 is settled (from Apr 30, by May 14 2027):** switch `.github/workflows/shortrange_save.yml` off. The
@@ -114,7 +115,7 @@ item when it's done (CLAUDE.md, "One home per fact").
             often not posted by the afternoon look.
          3. NBM (`runs-2026-27` `runs/nbm/`): already by report morning; no new data.
 - [ ] **Thu Dec 24:** verify `live/colorado-2026-12-22.md` (Tue Dec 22 and Wed Dec 23 reports; fallback Fri Dec 25).
-      Read Steamboat summit as the fourth big-day case (`IMPROVE.md`, "three biggest days").
+      Read Steamboat summit as the fourth big-day case with the sheet and the fixed reading rules in `research/PLAN.md` §19.
 - [ ] **Thu Dec 24, the 10 am update:** weigh Alta for Christmas by the normal rules and log a number if it earns one: on Dec 23 the evening words said 2–4" plus 1–2" with no number of ours, and that night's short-range run had about 6" there by late Friday.
 - [ ] **Thu Dec 24:** fill in what fell at Collins for the Dec 22 and Dec 23 report mornings in `research/backtest.md`, "Four flow
       claims", "This season so far" (`climo` branch, rows dated Dec 21 and 22). An illustration: no result changes.
@@ -158,6 +159,7 @@ item when it's done (CLAUDE.md, "One home per fact").
       winters are in, and "Four flow claims", proposal 4 (`research/backtest.md`). A1 to A4 are tested.
 - [ ] **Before the first read of the Utah chart grades:** decide whether the Nov 17 to Dec 11 pictures (`runs-2026-27` `utah/`, posting times in `utah/older-posted.csv`) are graded. They need their posting times
       in `pipeline/utah_post_bounds.csv` (a definition change, full review), and most need resort reports from before Dec 12, which `live/reported.csv` does not have.
+- [ ] **Fri Apr 30 2027:** where Steamboat's summit landed when NBM called 3"+ (`research/PLAN.md` §19 Test 2, this winter's log from Dec 24).
 - [ ] **Fri Apr 30 2027:** the one read of this winter's Utah ranges at Alta (`range_width.py utah`, `research/PLAN.md` §16 Part 2), with the raw-ensemble counts beside it. Counts only before then.
 - [ ] **Fri Apr 16 2027:** read Alta's forecast-wind log for the season (`flow_claims.py log` on `runs-2026-27`) by the rule in
       `research/PLAN.md` §12, "Forecast-wind log"; a description only. The reading's code and this winter's archived 700 mb wind come first.
