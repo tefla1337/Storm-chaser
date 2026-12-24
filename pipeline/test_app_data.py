@@ -326,7 +326,7 @@ def test_short_range_hours_past_the_first_day():
 
     def under(run, report, inches=0.1, hours=range(1, 61)):
         t0 = dt.datetime.fromisoformat(run + ":00+00:00")
-        h = [{"t": (t0 + dt.timedelta(hours=k)).strftime("%Y-%m-%dT%H:%MZ"), "in": inches} for k in hours]
+        h = [{"t": (t0 + dt.timedelta(hours=k)).strftime("%Y-%m-%dT%H:%MZ"), "in": inches(k) if callable(inches) else inches} for k in hours]
         svg, html = json.loads(subprocess.run(["node", "-e", code, json.dumps([h, run + "Z", report])], capture_output=True, text=True, check=True).stdout)
         bars = re.findall(r'fill="var\(--indigo\)"( class="late")?/>', svg)
         assert [bool(x) for x in bars] == [k > 24 for k in hours] and svg.count('class="day"') == (max(hours) > 24)
@@ -349,7 +349,9 @@ def test_short_range_hours_past_the_first_day():
     assert said[0] == why("Thu 5 PM") and 'Fri 5 AM to Sat 5 AM, up to the report: 2.4" (fainter)' in said[1], said
     # A run that stops at 24 hours has nothing fainter; next to no snow; an hour missing in a total's middle or at its end takes that total out.
     assert under("2026-12-24T12:00", "2026-12-25", hours=range(1, 25)) == [['Thu 5 AM to Fri 5 AM, up to the report: 2.4"', 'Thu 9 AM to 4 PM, lifts running: 0.7"']]
-    assert under("2026-12-24T12:00", "2026-12-25", 0.005)[1:] == [['Thu 5 AM to Fri 5 AM, up to the report: 0.1"'], ['Under 0.3" in any night or ski day this run covers.']]
+    assert under("2026-12-24T12:00", "2026-12-25", 0.005)[1:] == [['Thu 5 AM to Fri 5 AM, up to the report: 0.1"'], ['Under 0.3" in any full night or ski day this run covers.']]
+    # Dry until the part-night the run ends in, which holds 3.9": the words speak of full ones only.
+    assert under("2026-12-24T00:00", "2026-12-25", lambda k: 0.3 if k >= 48 else 0)[1:] == [['Thu 5 AM to Fri 5 AM, up to the report: 0.0" (partly fainter)'], ['Under 0.3" in any full night or ski day this run covers.']]
     for gone in (15, 24):
         said = under("2026-12-24T12:00", "2026-12-25", hours=[k for k in range(1, 61) if k != gone])
         assert said[1][0] == 'Thu 9 AM to 4 PM, lifts running: 0.7"' and said[1][1].startswith("Fri 9 AM"), said

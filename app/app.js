@@ -1608,7 +1608,7 @@
     return [
       Date.parse(h.at(-1).t) > day ? `Fainter after ${mt(day)}, a day after the run began: we trust this model less that far out.` : "",
       [...upTo, ...days].sort((p, q) => p.a - q.a || p.b - q.b).map(line).join("<br>"),
-      days.length ? "" : 'Under 0.3" in any night or ski day this run covers.',
+      days.length ? "" : 'Under 0.3" in any full night or ski day this run covers.',
     ]
       .filter(Boolean)
       .map((t) => `<p class="small">${t}</p>`)
