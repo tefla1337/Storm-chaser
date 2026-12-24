@@ -20,7 +20,7 @@ Where each number comes from, so the page can never disagree with the brief:
 - Wind, temperature: the NWS grid's 6 h steps. 700 hPa flow: IFS ensemble (flow runs/), hidden where it is under the model's ground.
 - Days with snow in the models: share of members with 1 mm+ of water per day (flow runs/), five ensembles, raw grid: timing, not amounts.
 - What fell: live/reported.csv, the newest row per morning at each site's scored stake; base and open terrain from the resort headline.
-- Single ski days (weather tags, the next day's snow by part of the day, avalanche danger, NWS alerts on the drives): app_days.py; flat light: app_light.py; wind on top of Copper and Winter Park: app_wind.py.
+- Single ski days (weather tags, the next day's snow by part of the day, avalanche danger, NWS alerts on the drives): app_days.py; flat light: app_light.py; wind on top of Copper and Winter Park: app_wind.py; the drive from Denver: app_drive.py (drive.json).
 - "Did you ski": score_forecasts.score_decisions()'s own list of asked-about days with no answer, 7 days back, and 6"+ Colorado
   mornings with no call and no answer. A day leaves the list once live/decisions.csv holds its `did` row (log_answer.py files them).
 - How unusual: the published marks on research-data rarity/resort_windows.json.
@@ -662,6 +662,11 @@ def read_wind(maps, now):
     return feed, app_wind.HILLS, app_wind.TOPS
 
 
+def read_drive(maps, now):
+    import app_drive                        # as read_light. The page reads its drive.json; only what went wrong is needed here
+    return app_drive.drive(maps, now)["problems"]
+
+
 def updates(main, now, today, data, calls, m):
     """The written updates kept in live/updates/ (save_update.py): when the words on the page were saved, what changed since the update before, storms the models
     have moved a lot on since, and the earlier ones for the page's picker. None before the first is saved. Words that were never saved have no time ("at" None),
@@ -731,7 +736,8 @@ def build(main, git, now, maps, online=True):
     asked = {"snow by the hour (HRRR, NBM)": lambda: days.snow_by_part(git, now, nxt), "avalanche danger": lambda: days.avalanche(now),
              "HRRR snow by the next report": lambda: days.report_snow(git, now, next_report(now)),
              "NWS weather alerts": lambda: days.alerts({k: {c: point(c) for c in v["sites"] if c != "GTFM"} for k, v in REGIONS.items()}, now),
-             "direct sun (HRRR)": lambda: read_light(maps, now), "the hours on top of the mountains (HRRR)": lambda: read_wind(maps, now)}
+             "direct sun (HRRR)": lambda: read_light(maps, now), "the hours on top of the mountains (HRRR)": lambda: read_wind(maps, now),
+             "snow along the drive from Denver": lambda: read_drive(maps, now)}
     got = dict.fromkeys(asked)
     with cf.ThreadPoolExecutor(4) as pool:
         for what, job in {w: pool.submit(f) for w, f in asked.items() if online}.items():
@@ -739,7 +745,8 @@ def build(main, git, now, maps, online=True):
                 got[what] = job.result()
             except Exception as e:  # noqa: BLE001
                 problems.append({"what": what, "why": f"{type(e).__name__}: {e}"[:200]})
-    snow, data["avalanche"], hrrr, alerts, light, wind = got.values()          # None: not read, which the page says; never "no danger" or "no alerts"
+    snow, data["avalanche"], hrrr, alerts, light, wind, road = got.values()          # None: not read, which the page says; never "no danger" or "no alerts"
+    problems += [{"what": "some of the snow along the drive from Denver", "why": x} for x in road or []]
     data["alerts"], data["alertsMissed"] = alerts or (None, {})
     if data["alertsMissed"]:
         problems.append({"what": "some NWS weather alerts", "why": "no answer for " + ", ".join(n for r, v in data["alertsMissed"].items() for n in ([r] if v is True else v))})
