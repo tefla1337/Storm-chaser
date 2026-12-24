@@ -14,6 +14,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import app_data as ad  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+DAY = ROOT / "pipeline" / "fixtures" / "day"     # live/ as saved on Dec 23 2026 (test_preflight.py says what it holds)
 NOW = dt.datetime(2026, 12, 22, 15, tzinfo=dt.timezone.utc)
 BRIEF = """# Dec 22
 
@@ -178,9 +179,9 @@ def test_radar_bullets_become_rows_or_stay_as_they_are():
     assert ad.radar("- plain words\n") is None and ad.radar("") is None
     mixed = ad.radar("- **Sat · Alta:** snow.\n- **Chrome check:** it\n  didn't answer · twice.\n")         # a note among them keeps the rows
     assert mixed[0]["when"] == "Sat" and mixed[1] == {"plain": "**Chrome check:** it didn't answer · twice."}, mixed
-    for p in sorted((ROOT / "live" / "briefs").glob("2026-12-??.md")):         # no word of a real bullet goes missing
-        if not "2026-12-19" <= p.stem <= "2026-12-23":              # fixed days: a new brief must never turn every pull request red (it did on Dec 23)
-            continue
+    saved = sorted((DAY / "live" / "briefs").glob("2026-12-??.md"))
+    assert len(saved) == 5
+    for p in saved:         # no word of a real bullet goes missing, the odd one of Dec 23 included
         text = ad.sections(p.read_text(encoding="utf-8")).get("On the radar", "")
         rows = ad.radar(text)
         words = lambda t: set(re.findall(r"[\w'’~–/°]+", t))
@@ -281,7 +282,7 @@ def test_old_model_runs_are_named_not_shown():
         (d / f"snow-{k}.json").write_text(json.dumps({"run": "2026-12-20T00:00Z", "frames": [{"morning": "2026-12-23"}], "sites": {"CLN": [3.0]}}))
     for name in ("flow", "track", "total", "compare"):
         (d / f"{name}.json").write_text(json.dumps({"run": "2026-12-20T00:00Z"}))
-    data = ad.build(ROOT, NoGit(), NOW, d, online=False)
+    data = ad.build(DAY, NoGit(), NOW, d, online=False)
     why = {p["what"]: p["why"] for p in data["problems"]}
     assert "2026-12-20" in why["NBM by resort"] and "a flow map from the last 36 hours" in why and "a storm track map from the last 36 hours" in why and data["sites"]["CLN"]["mornings"] == []
 
@@ -298,13 +299,13 @@ def test_a_stalled_nws_read_gives_no_day_a_tag():
 
         def read(self, *a):
             return json.dumps({"sites": {"CABTP": site("2026-12-22T14:00+00:00"), "STORM": site("2026-12-21T20:00+00:00")}})
-    data = ad.build(ROOT, Nws(), NOW, pathlib.Path(tempfile.mkdtemp()), online=False)
+    data = ad.build(DAY, Nws(), NOW, pathlib.Path(tempfile.mkdtemp()), online=False)
     assert [x["tag"] for x in data["sites"]["CABTP"]["days"]] == ["nice"] and data["sites"]["STORM"]["days"] == []
     assert "not read for over 18 h: Steamboat" in next(p["why"] for p in data["problems"] if p["what"] == "NWS grid")
 
 
-def test_missing_models_are_named_and_the_real_log_still_reads():
-    data = ad.build(ROOT, NoGit(), dt.datetime.now(ad.UTC), pathlib.Path(tempfile.mkdtemp()), online=False)
+def test_missing_models_are_named_and_a_saved_day_reads():
+    data = ad.build(DAY, NoGit(), dt.datetime(2026, 12, 23, 18, tzinfo=ad.UTC), pathlib.Path(tempfile.mkdtemp()), online=False)
     named = [p["what"] for p in data["problems"]]
     assert not set(named) & set(ad.OURS), named
     assert {"rarity", "NBM by resort", "NWS grid", "Ensembles", "snow map, Utah", "flow map", "storm track map", "total snow map", "European AI ensemble"} <= set(named)

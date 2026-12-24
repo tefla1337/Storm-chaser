@@ -20,6 +20,7 @@ import json
 import pathlib
 import sys
 import tempfile
+import threading
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -76,13 +77,14 @@ class Bucket(FakeBucket):
 
     def __init__(self, gone=()):
         super().__init__()
-        self.gone = set(gone)
+        self.gone, self.lock = set(gone), threading.Lock()
 
     def __call__(self, req):
         lead = int(req.full_url.rsplit("/", 1)[1].split(".grib2")[0].split("f")[-1])
-        self.missing = {lead} if lead in self.gone else set()
-        self.dup = ("apcp", "equal") if lead == 1 else None
-        return super().__call__(req)
+        with self.lock:                        # two client threads: one must not see the other's lead
+            self.missing = {lead} if lead in self.gone else set()
+            self.dup = ("apcp", "equal") if lead == 1 else None
+            return super().__call__(req)
 
 
 PTS = [{"code": "STORM", "lat": 40.455, "lon": -106.744}, {"code": "CLN", "lat": 40.577, "lon": -111.638}]
