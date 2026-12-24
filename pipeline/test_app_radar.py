@@ -28,23 +28,17 @@ def answer(run=RUN, members=51, wet=(300, 324)):
     return got
 
 
-def test_a_storm_counts_for_the_mornings_whose_three_days_hold_it():
+def test_a_members_snow_adds_up_at_the_right_hours():
     fell = ar.snow(answer(), RUN, "CLN", "European")
     ground = am.STAKE["CLN"] * .3048
     at = lambda v, h: np.interp(h, (3050, 4250, 5600, 7200), v)
     ratio = am.UTAH[0] + sum(a * b for a, b in zip(am.UTAH[1:], (at((265.15, 258.15, 248.15, 237.15), ground + 400), at((265.15, 258.15, 248.15, 237.15), ground + 2400), 10, 10)))
     want = 24 / 25.4 * ar.WATER["CLN"]["European"] * ratio
     assert abs(fell[0].sum() - want) < 1e-6 and fell[-1].sum() == 0, (fell[0].sum(), want)
-    got = ar.reduce(fell, RUN, 18)
-    assert want > 18 and got["halves"] == [[0, 0, 0], [0, 0, round(want)]]
-    # it falls from 00z Jan 6 to 00z Jan 7: whole in the three days to the mornings of Jan 7 and 8, half of it by Jan 6
-    assert got["chance"] == {f"{RUN.date() + dt.timedelta(days=d)}": 49 if d in (14, 15) else 0 for d in range(6, 16)}
-    assert max(ar.reduce(fell, RUN, want / 2 - .1)["chance"]) and ar.reduce(fell, RUN, want / 2 - .1)["chance"]["2027-01-06"] == 49
-
-
-def test_a_run_from_midnight_stops_a_morning_earlier():
-    run = RUN.replace(hour=0)
-    assert max(ar.reduce(ar.snow(answer(run), run, "JHRV", "European"), run, 12)["chance"]) == "2027-01-07"
+    got = ar.reduce(fell)
+    # it falls in run hours 300 to 324: nothing by step 50, half by step 52, all by step 54
+    assert want > 18 and len(got) == 51 and all(len(m) == 61 for m in got) and not any(got[-1])
+    assert (got[0][50], got[0][52], got[0][54], got[0][60]) == (0, round(want * 5), round(want * 10), round(want * 10))
 
 
 def test_a_run_with_a_gap_is_refused():
@@ -94,42 +88,49 @@ def test_the_single_run_comes_from_the_total_snow_map():
     j = {"run": "2026-12-24T12:00Z", "frames": [{"h": h} for h in range(6, 361, 6)], "sites": {c: [[h / 10, 1, 1] for h in range(6, 361, 6)] for c in ar.PLACES}}
     (out / "total.json").write_text(json.dumps(j))
     got = ar.single(out)
-    assert got["run"] == j["run"] and all(len(x) == 31 and x[0] == 0 and x[20] == 24 and x[30] == 36 for x in got["sum"].values())
+    assert got["run"] == j["run"] and all(len(x) == 61 and x[0] == 0 and x[40] == 24 and x[60] == 36 for x in got["sum"].values())
     j["frames"] = []
     (out / "total.json").write_text(json.dumps(j))
     assert ar.single(out) is None
 
 
-def page(runs, single=None, today="2026-12-24"):
-    """app.js farOut(), run by node on a made-up radar.json: the section's HTML, or None while it stays hidden."""
+def page(runs, single=None, then=""):
+    """app.js farOut(), run by node on a made-up radar.json: the section's HTML, or None while it stays hidden. then: script run on it first."""
     js = (ROOT / "app/app.js").read_text(encoding="utf-8")
     a = js.index("  async function farOut() {")
     body = js[a:js.index("\n  }\n", a) + 5]
-    j = {"places": {c: {k: p[k] for k in ("big", "usual")} for c, p in ar.PLACES.items()}, "members": ar.MEMBERS, "runs": runs, "single": single}
-    code = """const el = { hidden: true, innerHTML: "" }, $ = () => el, D = { today: process.argv[2] }, getJSON = async () => JSON.parse(process.argv[1]),
-      day = (s) => new Date(s + "T12:00Z"), wd = (s) => "", md = (s) => s.slice(5), num = (s) => String(+s.slice(8)), ramp = (p) => "", esc = (s) => s,
-      zrun = (t) => t, mtDay = (t) => new Date(t).toISOString().slice(0, 10);
-    """ + body + "\nfarOut().then(() => console.log(JSON.stringify(el.hidden ? null : el.innerHTML)));"
-    return json.loads(subprocess.run(["node", "-e", code, json.dumps(j), today], capture_output=True, text=True, check=True).stdout)
+    j = {"places": {c: {"usual": p["usual"]} for c, p in ar.PLACES.items()}, "members": ar.MEMBERS, "runs": runs, "single": single}
+    code = """let chips; const draws = [], innerWidth = 1200, el = { hidden: true, innerHTML: "", clientWidth: 1100, isConnected: true }, $ = () => el,
+      getJSON = async () => JSON.parse(require("fs").readFileSync(0)), day = (s) => new Date(s + "T12:00Z"), wd = (s) => "Day", md = (s) => s.slice(5), num = (s) => String(+s.slice(8)),
+      esc = (s) => s, zrun = (t) => t, runChips = (el, list, on, pick) => (chips = { list, on, pick }),
+      mtDay = (t) => new Date(t).toLocaleDateString("en-CA", { timeZone: "America/Denver" }),
+      mtHour = (t) => +new Date(t).toLocaleString("en-US", { timeZone: "America/Denver", hour: "numeric", hourCycle: "h23" });
+    """ + body + f"\nfarOut().then(() => {{ {then}; console.log(JSON.stringify(el.hidden ? null : el.innerHTML)); }});"
+    return json.loads(subprocess.run(["node", "-e", code], input=json.dumps(j), capture_output=True, text=True, check=True).stdout)
 
 
 def test_the_page():
     if not shutil.which("node"):
         return
-    now, was = "2026-12-24T12:00Z", "2026-12-23T12:00Z"
-    kept = lambda p: {c: {"chance": {f"2027-01-0{d}": p if d == 3 else 0 for d in range(1, 9)}, "halves": [[1, 5, 9], [2, 7, 30]]} for c in ar.PLACES}
-    runs = lambda a, b: {n: {now: kept(a), was: kept(b)} for n in ar.MEMBERS}
-    assert page({}) is None and page({"European": {now: kept(5)}}) is None                 # none yet, or not all three
-    assert "<b>60%</b>" in page(runs(60, 30)) and "it has grown" in page(runs(60, 30))
-    assert "it has faded" in page(runs(30, 60)) and "it is holding" in page(runs(60, 58))
-    none = page(runs(0, 0))
-    assert "No sign of 18" in none and "holding" not in none and "Single" not in none
-    low = page(runs(8, 12))
-    assert "up to  01-03" in low and "12%" in low and "holding" not in low
-    one = lambda run: page(runs(60, 60), {"run": run, "sum": {c: list(range(0, 62, 2)) for c in ar.PLACES}})
-    for run in (now, "2026-12-25T00:00Z"):                                                 # 2" every 12 h: 20 in each half, also from a newer run
-        assert one(run).count('<b>20"</b>') == 4, run
-    assert one("2026-12-24T00:00Z").count("<b>–</b>") == 2                                 # an older one ends before the second half does
+    now, was = "2026-12-24T12:00Z", "2026-12-24T00:00Z"
+    storm = lambda size, at: [0 if i < at else size * 10 for i in range(61)]               # all of it in the step that ends at `at`
+    kept = lambda at, scale=1: {n: {c: [storm(scale * (k % 5 + 1) * 10, at) for k in range(m)] for c in ar.PLACES} for n, m in ar.MEMBERS.items()}
+    runs = lambda new, old: {n: {now: new[n]} | ({was: old[n]} if old else {}) for n in ar.MEMBERS}
+    assert page({}) is None and page({"European": {now: kept(30)["European"]}}) is None    # none yet, or not all three
+    got = page(runs(kept(30), None))
+    assert got.count("Likely <b>20 to 40\"</b> by Day 01-08") == 2 and "before had" not in got and "NaN" not in got and "undefined" not in got
+    # step 30 ends at 00z Jan 1, 5 pm on Dec 31: all of it on that day's bar
+    assert got.count('<b>Day 12-31</b>This day: 30"') == 2 and got.count('<b>Day 12-30</b>This day: 0"') == 2 and got.count('<b>Day 01-01</b>This day: 0"') == 2
+    # the run 12 hours before had the same storm (its step 32) at half the size
+    both = runs(kept(30), kept(32, .5))
+    assert page(both).count('this run has 30". The run before had 15".') == 2
+    old = page(both, then="chips.pick(1)")
+    assert old.count("Likely <b>10 to 20\"") == 2 and "before had" not in old
+    one = lambda run: page(runs(kept(30), None), {"run": run, "sum": {c: list(range(61)) for c in ar.PLACES}})
+    assert one(now).count('>60"</text><text x="4" y="12" style="font-size:11px">Single run') == 2
+    assert one("2026-12-25T00:00Z").count('>58"</text><text x="4" y="12" style="font-size:11px">Single run') == 2      # a newer run: its first 14.5 days
+    assert one(was).count('>58"</text><text x="4" y="12" style="font-size:11px">Single run') == 2                      # an older one, from this run's start
+    assert ">Single run" not in one("2026-12-22T12:00Z")                                   # too old to set beside it
 
 
 for k, f in list(globals().items()):

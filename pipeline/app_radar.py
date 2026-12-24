@@ -1,25 +1,21 @@
-"""Storm radar for the web app: is a big storm showing 6 to 15 days out at Alta/Snowbird or Jackson, and does it hold from run to run?
+"""Our own snow plume for the web app: 15 days of running snow totals at Alta/Snowbird and Jackson, every member of three ensembles.
 
-Used by app_data.py. Needs numpy. Writes DIR/radar.json, which is also its own memory: the last KEEP 00z and 12z runs of each ensemble.
-A run already held is not read again.
+Used by app_data.py. Needs numpy. Writes DIR/radar.json, which is also its own memory: the last KEEP 00z and 12z runs of each ensemble, so the
+page can show whether a storm holds from run to run. A run already held is not read again.
 
-WHAT IT COUNTS. Every member of three ensembles (regular European, European AI, American) gets its own snow, hour by hour: its water, times
-WATER, times Utah's snow ratio (app_maps.UTAH) from its own temperature and wind above the resort's stake. A member shows a storm when BIG
-inches or more fall in the 72 hours up to 5 am MST of a morning. `chance` is the share of members that do, for each morning.
-`halves` is each member's snow in hours 120 to 240 of its run and in hours 240 to 360: days 6 to 10, then 11 to 15. Both, because a storm that comes
-half a day sooner would otherwise just vanish from the later days.
+THE SNOW. Every member of the regular European, the European AI and the American ensemble gets its own, hour by hour: its water, times WATER,
+times Utah's snow ratio (app_maps.UTAH) from its own temperature and wind above the resort's stake.
 
 WATER. The ensembles' 25 km cells smooth the mountains out and hold too little water. WATER is what the gauge caught divided by what the ensemble
 gave there, days 6 to 8, winters 2023-24 to 2025-26 (research-data `ensembles/` and `backtest/obs/`, read with ens_score.py; 451 issue days a place).
 Alta: the Collins stake. Jackson: Phillips Bench on Teton Pass, the nearest gauge with a record, so the water is read at its cell. Days 1 to 2 and
-3 to 5 give nearly the same factors (within 7%), which is the reason to carry them on to day 15; nothing past day 8 was checked. The AI ensemble
-has no such record here and takes the regular European's.
-With these factors the chances were honest at days 6 to 8, on the winters the factors come from (both ensembles averaged, gauge water at 13.5 to 1).
-Against the snow measured at Alta's stake the ends are softer: said 16% came 10%, said 76% came 64%.
-  Alta, 18"+       said 3, 16, 33, 50, 76% of the time: it came 3, 19, 46, 49, 78%
-  Jackson, 12"+    said 3, 17, 32, 48, 71%: it came 7, 20, 34, 48, 84%
-USUAL is how often any three days from December to March do it: Alta's stake, winters 2019-20 to 2025-26 (snow;
-before that its record lists few dry days), Phillips Bench since 1979 (water at 13.5 to 1).
+3 to 5 give nearly the same factors (within 7%), so one is used for all 15 days; nothing past day 8 was checked. The AI ensemble has no such
+record here and takes the regular European's.
+How it did at days 6 to 8, on the winters the factors come from (both ensembles averaged, gauge water at 13.5 to 1): when this many members had
+  18"+ in three days at Alta      3, 16, 33, 50, 76%    it came 3, 19, 46, 49, 78% of the time (measured snow is softer: 64% at the top, 10% at 16)
+  12"+ in three days at Jackson   3, 17, 32, 48, 71%    it came 7, 20, 34, 48, 84%
+USUAL is an average 15 days from December to March: Alta's stake, winters 2019-20 to 2025-26 (51"); Phillips Bench since 1995 (water at 13.5 to 1, 35").
+Beside the Utah Snow Ensemble at Alta it reads higher for the European (Dec 24 2026: 32" by Jan 2, theirs 24" from an earlier run; American 40" and 37").
 
 LIMITS. The European single run's amount comes from total.json (9 km, no WATER factor). A run read while Open-Meteo swaps it for the next one is
 dropped and read at the next build. 06z and 18z runs are skipped: the regular European ends at hour 144 there.
@@ -38,13 +34,12 @@ import fetch_flow as ff  # noqa: E402
 
 MODELS = {"ecmwf_ifs025_ensemble": "European", "ecmwf_aifs025_ensemble": "European AI", "ncep_gefs05": "American"}
 MEMBERS = {"European": 51, "European AI": 51, "American": 31}
-PLACES = {"CLN": {"lat": 40.577, "lon": -111.638, "big": 18, "usual": 23},
-          "JHRV": {"lat": 43.51687, "lon": -110.91258, "big": 12, "usual": 20}}
+PLACES = {"CLN": {"lat": 40.577, "lon": -111.638, "usual": 50},
+          "JHRV": {"lat": 43.51687, "lon": -110.91258, "usual": 35}}
 WATER = {"CLN": {"European": 2.76, "European AI": 2.76, "American": 2.35}, "JHRV": {"European": 1.36, "European AI": 1.36, "American": 1.18}}
 LEVELS = (700, 600, 500, 400)
-SPAN, HALVES, END, STEP = 72, ((120, 240), (240, 360)), 360, 3
-KEEP, FIRST, LAST = 14, 6, 15       # runs a model; days ahead a morning must be at the run's start to be kept
-HOUR = dt.timedelta(hours=1)
+END, STEP, EVERY = 360, 3, 6
+KEEP = 5                            # runs a model: the newest and two days of older ones
 
 
 def ask(url):
@@ -87,17 +82,11 @@ def snow(got, run, code, name):
     return water * np.repeat((ratio[:, :-1] + ratio[:, 1:]) / 2, STEP, axis=1)
 
 
-def reduce(fell, run, big):
-    """What is kept of a run at a place: {"chance": {morning: %}, "halves": [[25th, middle, 75th], the same]}."""
+def reduce(fell):
+    """Each member's running total in tenths of an inch, every EVERY hours from the run's start."""
     import numpy as np
-    total = np.concatenate([np.zeros((len(fell), 1)), fell.cumsum(1)], 1)
-    chance = {}
-    for d in range(FIRST, LAST + 1):
-        m = run.date() + dt.timedelta(days=d)
-        h = round((dt.datetime(m.year, m.month, m.day, 12, tzinfo=am.UTC) - run) / HOUR)
-        if h <= END:
-            chance[m.isoformat()] = round(100 * float((total[:, h] - total[:, h - SPAN] >= big).mean()))
-    return {"chance": chance, "halves": [[round(float(x)) for x in np.percentile(total[:, b] - total[:, a], (25, 50, 75))] for a, b in HALVES]}
+    total = np.concatenate([np.zeros((len(fell), 1)), fell.cumsum(1)], 1)[:, ::EVERY]
+    return np.round(total * 10).astype(int).tolist()
 
 
 def one(model, name, held):
@@ -105,18 +94,18 @@ def one(model, name, held):
     run = newest(model)
     if run.hour % 12 or am.iso(run) in held:
         return None
-    out = {c: reduce(snow(read(model, p), run, c, name), run, p["big"]) for c, p in PLACES.items()}
+    out = {c: reduce(snow(read(model, p), run, c, name)) for c, p in PLACES.items()}
     if newest(model) != run:
         raise OSError("a newer run came in while this one was read")
     return am.iso(run), out
 
 
 def single(maps):
-    """The European single run's running total every 12 hours, from the total snow map's file, or None. The page takes the ensembles' own days out of it."""
+    """The European single run's running total every EVERY hours from its start, from the total snow map's file, or None."""
     try:
         j = json.loads((maps / "total.json").read_text())
         at = {f["h"]: i for i, f in enumerate(j["frames"])}
-        return {"run": j["run"], "sum": {c: [round(j["sites"][c][at[h]][0]) if h else 0 for h in range(0, max(at) + 1, 12)] for c in PLACES}}
+        return {"run": j["run"], "sum": {c: [round(j["sites"][c][at[h]][0]) if h else 0 for h in range(0, max(at) + 1, EVERY)] for c in PLACES}}
     except (OSError, ValueError, KeyError):
         return None
 
@@ -138,6 +127,6 @@ def radar(maps, now):
             except Exception as e:  # noqa: BLE001  one ensemble down must not take the others' rows
                 bad.append(f"{name}: {type(e).__name__}: {e}"[:200])
     runs = {n: {r: v for r, v in sorted(runs[n].items(), reverse=True)[:KEEP] if now - am.when(r) <= dt.timedelta(days=8)} for n in MODELS.values() if n in runs}
-    f.write_text(json.dumps({"made": am.iso(now), "places": {c: {k: p[k] for k in ("big", "usual")} for c, p in PLACES.items()},
+    f.write_text(json.dumps({"made": am.iso(now), "places": {c: {k: p[k] for k in ("usual",)} for c, p in PLACES.items()},
                              "members": MEMBERS, "runs": runs, "single": single(maps)}, separators=(",", ":")))
     return bad

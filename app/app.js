@@ -935,8 +935,9 @@
       .join("")}</section>
   <section class="band two"><div class="md"><h2>What our brief says</h2><br>${OLD ? thatBrief() : markdown(D.brief.picture)}</div><div><h2>What the national centers say</h2><br>${says(E)}</div></section>`;
   }
-  /* Storms 6 to 15 days out at Alta/Snowbird and Jackson (radar.json; what is counted: pipeline/app_radar.py). A row is one run, the average of the
-     three ensembles, and needs all three, so that two rows differ by the forecast and not by who is in them. */
+  /* Our own snow plume for Alta/Snowbird and Jackson, 15 days (radar.json; how the snow is worked out: pipeline/app_radar.py). It shows the newest
+     run all three ensembles have, so that no line is newer than another. Both places share one scale. "All runs" weighs the ensembles alike, though
+     the American has fewer members. */
   async function farOut() {
     const el = $("#farout");
     let r;
@@ -946,62 +947,98 @@
       return;
     }
     const names = Object.keys(r.members),
-      rows = Object.keys(r.runs[names[0]] || {})
-        .filter((t) => names.every((n) => r.runs[n]?.[t]))
-        .slice(0, 8);
-    if (!el || !rows.length) return;
-    const of = (t, c, m) => names.map((n) => r.runs[n][t][c].chance[m]),
-      avg = (t, c, m) => (of(t, c, m).some((x) => x == null) ? null : of(t, c, m).reduce((a, b) => a + b) / names.length),
-      dayName = (m) => `${wd(m)} ${md(m)}`,
-      now = rows[0],
-      at = (h) => Date.parse(now) + h * 36e5,
-      halves = [
-        [120, 240],
-        [240, 360],
-      ];
-    const place = (c, name) => {
-      const { big, usual } = r.places[c],
-        cols = Object.keys(r.runs[names[0]][now][c].chance).filter((m) => m > D.today),
-        best = cols.reduce((a, m) => (avg(now, c, m) > avg(now, c, a) ? m : a)),
-        top = Math.round(avg(now, c, best)),
-        before = rows.find((t) => Date.parse(now) - Date.parse(t) >= 24 * 36e5 && avg(t, c, best) != null),
-        was = before && Math.round(avg(before, c, best)),
-        /* the ensembles' own days out of the single run, which is often one run newer */
-        sum = (h) => r.single?.sum[c][(at(h) - Date.parse(r.single.run)) / 432e5],
-        one = halves.map(([a, b]) => (sum(a) == null || sum(b) == null ? null : sum(b) - sum(a)));
-      return `<div class="block"><h3>${name}</h3><p>${top < 10 ? `No sign of ${big}" or more in three days: at most ${top}% of members, for the three days up to ${dayName(best)}.` : `Best odds of ${big}" or more in three days: <b>${top}%</b>, for the three days up to ${dayName(best)}.`} A usual three days in winter here: ${usual}%.${
-        before && Math.max(top, was) >= 10 ? ` The ${zrun(before)} run had ${was}% for the same days${Math.abs(top - was) < 8 ? (top < 10 ? "" : ", so it is holding") : top > was ? ", so it has grown" : ", so it has faded"}.` : ""
-      }</p>
-  <div class="scroll"><div class="grid" style="grid-template-columns:minmax(84px,1.2fr) repeat(${cols.length},minmax(42px,1fr))"><span class="r">Three days to</span>${cols
-    .map((m) => `<span class="d ${[0, 6].includes(day(m).getDay()) ? "we" : ""}">${wd(m)}<br>${num(m)}</span>`)
-    .join("")}${rows
-    .map(
-      (t) =>
-        `<span class="r">${zrun(t)}</span>${cols
-          .map((m) => {
-            const p = avg(t, c, m);
-            return p == null
-              ? `<span class="d">–</span>`
-              : `<span style="${ramp(p)}" data-tip="${esc(`<b>${zrun(t)} run, three days to ${dayName(m)}</b>${names.map((n, i) => `${n}: ${of(t, c, m)[i]}%`).join("<br>")}`)}">${Math.round(p)}</span>`;
-          })
-          .join("")}`,
-    )
-    .join("")}</div></div>
-  <table class="tbl short" style="margin-top:18px"><thead><tr><th>Snow: middle member, and the middle half</th>${halves
-    .map(([a, b]) => `<th class="n">${md(mtDay(at(a)))} to ${md(mtDay(at(b)))}</th>`)
-    .join("")}</tr></thead><tbody>${names
-    .map(
-      (n) =>
-        `<tr><td>${n} ensemble</td>${r.runs[n][now][c].halves.map(([a, b, z]) => `<td class="n"><b>${b}"</b><br><span class="small">${a} to ${z}"</span></td>`).join("")}</tr>`,
-    )
-    .join("")}${
-        one.every((x) => x == null)
-          ? ""
-          : `<tr><td>Single European run, ${zrun(r.single.run)}: one possible outcome</td>${one.map((x) => `<td class="n"><b>${x == null ? "–" : `${x}"`}</b></td>`).join("")}</tr>`
-      }</tbody></table></div>`;
+      runs = Object.keys(r.runs[names[0]] || {}).filter((t) => names.every((n) => r.runs[n]?.[t]));
+    if (!el || !runs.length) return;
+    const COLOR = { European: "var(--ecmwf)", "European AI": "var(--nws)", American: "var(--gefs)" },
+      PLACE = { CLN: "Alta/Snowbird", JHRV: "Jackson Hole" },
+      STEP = 6 * 36e5,
+      LAST = 60,
+      Q = [0.25, 0.5, 0.75];
+    let run = 0;
+    /* the value a share q of all runs stay under: values is one list a model */
+    const share = (values, q) => {
+      const all = values.flatMap((v) => v.map((x) => [x, 1 / v.length / values.length])).sort((a, b) => a[0] - b[0]);
+      let sum = 0;
+      return all.find(([, w]) => (sum += w) >= q - 1e-9)[0];
     };
-    el.innerHTML = `<h2>Is a chase setting up?</h2><p class="sub">Low confidence at this range. Read down a column to see whether a storm holds from run to run.</p><p class="unit">Percent of ensemble members with a big three-day storm, by the morning it ends (5 am)</p>${place("CLN", "Alta/Snowbird")}${place("JHRV", "Jackson Hole")}<p class="small">Average of the European, European AI and American ensembles. Snow uses the Utah ratio, worked out member by member, after raising the models' mountain water to what gauges at Alta and on Teton Pass caught in the last three winters. That step was checked for days 6 to 8 only, and the AI ensemble borrows the regular European's. The single run isn't raised, so it likely reads low beside them.</p>`;
+    const inches = (t, c, i, from = 0) => names.map((n) => r.runs[n][t][c].map((m) => (m[i] - (from == null ? 0 : m[from])) / 10));
+    const chart = (t, c, top, most) => {
+      const W = Math.max(300, (el.clientWidth - (innerWidth > 900 ? 48 : 0)) / (innerWidth > 900 ? 2 : 1)),
+        L = 34,
+        R = 94,
+        H = 250,
+        B = 300,
+        T0 = Date.parse(t),
+        x = (i) => L + ((W - L - R) * i) / LAST,
+        y = (v) => 10 + (H - 10) * (1 - v / top),
+        b = (v) => B + 84 * (1 - v / most),
+        line = (m) => m.map((v, i) => `${i ? "L" : "M"}${x(i).toFixed(1)} ${y(v).toFixed(1)}`).join(""),
+        mids = names.map((n) => r.runs[n][t][c][0].map((_, i) => share([r.runs[n][t][c].map((m) => m[i] / 10)], 0.5))),
+        /* midnight in the mountains is an hour past a step: a day is the four steps from 11 pm to 11 pm */
+        first = Array.from({ length: 5 }, (_, i) => i).find((i) => mtHour(T0 + i * STEP) >= 22),
+        days = [];
+      for (let i = first; i + 4 <= LAST; i += 4) days.push([i, mtDay(T0 + i * STEP + 12 * 36e5)]);
+      /* the newest single run, beside an ensemble run within 12 hours of it: older ones start too far back */
+      const off = r.single ? (T0 - Date.parse(r.single.run)) / STEP : 9,
+        one = Math.abs(off) <= 2 && r.single.sum[c],
+        base = one && (off >= 0 ? one[off] : 0),
+        single = one ? Array.from({ length: LAST + 1 }, (_, i) => [i, one[i + off]]).filter(([, v]) => v != null) : [];
+      const ends = names.map((n, k) => ({ n, v: mids[k][LAST], c: COLOR[n] }));
+      if (single.length) ends.push({ n: "Single run", v: single[single.length - 1][1] - base, c: "var(--ink)" });
+      ends.sort((p, q) => q.v - p.v).forEach((e, i, a) => (e.y = i ? Math.max(y(e.v), a[i - 1].y + 26) : y(e.v)));
+      const over = Math.max(0, ends[ends.length - 1].y + 14 - H);
+      return `<svg width="${W}" height="${B + 124}" role="img" aria-label="Running snow total for 15 days in every member of three ensembles, and snow by day"><clipPath id="plume-${c}"><rect x="${L}" y="4" width="${W - L - R}" height="${H}"/></clipPath>
+  ${Array.from({ length: top / 20 + 1 }, (_, k) => k * 20)
+    .map((v) => `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${v}"</text>`)
+    .join("")}
+  ${names.map((n) => `<g fill="none" stroke="${COLOR[n]}" stroke-width="1" opacity=".22" clip-path="url(#plume-${c})">${r.runs[n][t][c].map((m) => `<path d="${line(m.map((v) => v / 10))}"/>`).join("")}</g>`).join("")}
+  ${names.map((n, k) => `<path d="${line(mids[k])}" fill="none" stroke="var(--bg)" stroke-width="7" stroke-linejoin="round"/><path d="${line(mids[k])}" fill="none" stroke="${COLOR[n]}" stroke-width="4" stroke-linejoin="round"/>`).join("")}
+  ${single.length ? `<path d="${single.map(([i, v], k) => `${k ? "L" : "M"}${x(i).toFixed(1)} ${y(v - base).toFixed(1)}`).join("")}" fill="none" stroke="var(--ink)" stroke-width="2" stroke-dasharray="5 4"/>` : ""}
+  ${ends.map((e) => `<g transform="translate(${W - R + 8} ${e.y - over})"><line x2="0" x1="-6" stroke="${e.c}" stroke-width="3"/><text x="4" y="0" class="v">${Math.round(e.v)}"</text><text x="4" y="12" style="font-size:11px">${e.n}</text></g>`).join("")}
+  <text x="${L}" y="${B - 14}">Snow each day</text>
+  <line x1="${L}" x2="${W - R}" y1="${b(0)}" y2="${b(0)}" stroke="var(--line)"/>
+  ${days
+    .map(([i, d]) => {
+      const [lo, mid, hi] = Q.map((q) => share(inches(t, c, i + 4, i), q)),
+        w = x(4) - x(0);
+      return `<rect x="${x(i) + 2}" width="${w - 4}" y="${b(hi)}" height="${b(0) - b(hi)}" rx="2" fill="var(--soft)"/>${mid >= 0.5 ? `<rect x="${x(i) + 2}" width="${w - 4}" y="${b(mid)}" height="${b(0) - b(mid)}" fill="var(--indigo)"/><text class="v" x="${x(i) + w / 2}" y="${b(mid) - 5}" text-anchor="middle">${Math.round(mid)}</text>` : ""}
+  <text x="${x(i) + w / 2}" y="${B + 102}" text-anchor="middle"${[0, 6].includes(day(d).getDay()) ? ' class="v"' : ""}>${wd(d)[0]}</text><text x="${x(i) + w / 2}" y="${B + 117}" text-anchor="middle"${[0, 6].includes(day(d).getDay()) ? ' class="v"' : ""}>${num(d)}</text>
+  <rect x="${x(i)}" width="${w}" y="0" height="${B + 120}" fill="transparent" data-tip="${esc(`<b>${wd(d)} ${md(d)}</b>This day: ${Math.round(mid)}", likely ${Math.round(lo)} to ${Math.round(hi)}"<br>Total by that night:<br>${names.map((n, k) => `${n}: ${Math.round(mids[k][i + 4])}"`).join("<br>")}`)}"/>`;
+    })
+    .join("")}</svg>`;
+    };
+    const paint = () => {
+      const t = runs[run],
+        end = (c, q) => Math.round(share(inches(t, c, LAST), q)),
+        top = 20 * Math.ceil(Math.max(20, ...Object.keys(PLACE).map((c) => share(inches(t, c, LAST), 0.98))) / 20), // a lone wild one runs off the top
+        most = Math.max(4, ...Object.keys(PLACE).flatMap((c) => Array.from({ length: LAST - 3 }, (_, i) => share(inches(t, c, i + 4, i), 0.75)))),
+        last = mtDay(Date.parse(t) + LAST * STEP);
+      /* how the same days looked in the runs before: up to the hour the oldest of them reaches */
+      const held = (c) => {
+        const back = runs.slice(run, run + 4);
+        if (back.length < 2) return "";
+        const until = Date.parse(back[back.length - 1]) + LAST * STEP,
+          from = Date.parse(t),
+          total = back.map((b) => Math.round(share(inches(b, c, (until - Date.parse(b)) / STEP, (from - Date.parse(b)) / STEP), 0.5)));
+        return ` For the days up to ${wd(mtDay(until))} ${md(mtDay(until))}, this run has ${total[0]}". The ${back.length === 2 ? "run" : `${["two", "three"][back.length - 3]} runs`} before had ${total.slice(1).map((v) => `${v}"`).join(", ").replace(/, ([^,]*)$/, " and $1")}.`;
+      };
+      el.innerHTML = `<h2>Snow for the next 15 days</h2><p class="sub">Every thin line is one version of the forecast. Lines close together mean the models agree. A steep climb in most of them at once is a storm. The later days are low confidence.</p><div class="runs"></div>
+  <div class="two" style="margin-top:18px">${Object.entries(PLACE)
+    .map(
+      ([c, name]) =>
+        `<div><h3>${name}</h3><p>Likely <b>${end(c, 0.25)} to ${end(c, 0.75)}"</b> by ${wd(last)} ${md(last)}. A normal 15 days in winter brings about ${r.places[c].usual}".${held(c)}</p>${chart(t, c, top, most)}</div>`,
+    )
+    .join("")}</div>
+  <p class="small">Thick lines: the middle of each ensemble. Dashed: the single European run${r.single ? `, ${zrun(r.single.run)}` : ""}, one possible outcome. Bars: the solid part is the middle of all the lines for that day, the faint part what it could reach. Snow uses the Utah ratio, worked out line by line, after raising the ensembles' mountain water to what gauges at Alta and on Teton Pass caught in the last three winters. The single run isn't raised, so it likely reads low.</p>`;
+      runChips(el, runs, run, (i) => {
+        run = i;
+        paint();
+      });
+      el.hidden = false;
+    };
     el.hidden = false;
+    paint();
+    draws.push(() => el.isConnected && paint());
   }
   /* The two European ensembles over the West, day by day (compare.json). Solid is the regular one and dashed the AI, as on the map. */
   async function versus() {
@@ -1294,7 +1331,7 @@
               return `<h2 class="storm">${esc(k.head)} <small>${esc(k.dates)}${old}</small></h2><div class="rows">${list.map(([x, y]) => row(x, y, max, cards.map(([, z]) => z))).join("")}</div>`;
             })
             .join("") +
-          `<p class="small" style="margin-top:12px">Our forecast, from the brief of ${wd(D.issued)} ${md(D.issued)} unless the heading names an earlier day. Pink line: most likely. Dark bar: likely. Pale bar: possible. Green line: reported so far. Each storm has its own scale. Odds are estimates.${cards.some(([, k]) => k.split) ? " Boxes: our total, split by when NBM and the NWS have it falling. Day is " + dayHours(cards[0][1].first) + "." : ""}</p>`
+          `<p class="small" style="margin-top:12px">Our forecast, from the brief of ${wd(D.issued)} ${md(D.issued)} unless the heading names an earlier day. Pink line: most likely. Solid bar: likely. Faint bar: possible. Green line: reported so far. Each storm has its own scale. Odds are estimates.${cards.some(([, k]) => k.split) ? " Boxes: our total, split by when NBM and the NWS have it falling. Day is " + dayHours(cards[0][1].first) + "." : ""}</p>`
         : `<p style="margin-top:18px">The brief has no snow range open for ${esc(R.name)} right now. The models are below.</p>`
     }</section>
   ${shortRange(sites)}
