@@ -910,6 +910,7 @@
   function outlook() {
     draws.push(versus);
     setTimeout(versus);
+    setTimeout(radar);
     const E = D.experts.big || [];
     const say = D.overview.long;
     return `<section class="band${say ? " take" : ""}"><h1>The next 15 days</h1>${
@@ -918,6 +919,7 @@
   <section class="band panel"><h2>The pattern on the map</h2>`
         : ""
     }<p class="sub">European model. The storm track and total snow are one high-resolution run; the other maps are the average or spread of its 51-member ensembles: the regular one, and the one run by its AI model (AIFS).</p>${flowMap("flow-b", ["track", "total", "shape", "diff", "wet", "jet", "spread"])}</section>
+  <section class="band" id="radar" hidden></section>
   <section class="band panel two"><div class="md"><h2>Where the AI and the regular European differ</h2>${D.overview.ai ? `<p class="sub">Written ${wd(D.overview.aiDay)} ${md(D.overview.aiDay)}${D.overview.aiRun ? ` from the ${zrun(D.overview.aiRun)} run` : ""}.</p>${markdown(D.overview.ai)}` : `<p class="sub">No written comparison in the last two days. The chart is current.</p>`}</div>
   <div><h3>Upper-level heights over the West, compared with normal</h3><p class="small">Below the line is a trough: storms and colder air. Above it is a ridge: dry and milder. "Match" is how alike the two maps are from Hawaii to the Plains; 100 is the same pattern.</p><p class="unit">Height of the 500 mb level, meters above or below normal</p><svg id="versus" height="300" role="img" aria-label="Height over the West in both ensembles, day by day"></svg><p class="small" id="versusRun"></p></div></section>
   <section class="band"><h2>Snow days, model by model</h2><p class="unit">Percent of each model's runs with snow or rain that day</p><p class="sub">Share of each ensemble's members with 0.04" or more of water that day. When all five are dark, the day is likely to have snow. Past day 7, look for a run of shaded days, not a single one. Days run midnight to midnight here, not 5 am to 5 am as in the morning reports.</p>
@@ -932,6 +934,60 @@
       )
       .join("")}</section>
   <section class="band two"><div class="md"><h2>What our brief says</h2><br>${OLD ? thatBrief() : markdown(D.brief.picture)}</div><div><h2>What the national centers say</h2><br>${says(E)}</div></section>`;
+  }
+  /* Storms 6 to 15 days out at Alta/Snowbird and Jackson (radar.json; what is counted: pipeline/app_radar.py). A row is one run, the average of the
+     three ensembles, and needs all three, so that two rows differ by the forecast and not by who is in them. */
+  async function radar() {
+    const el = $("#radar");
+    let r;
+    try {
+      r = await getJSON("data/radar.json");
+    } catch (e) {
+      return;
+    }
+    const names = Object.keys(r.members),
+      rows = Object.keys(r.runs[names[0]] || {})
+        .filter((t) => names.every((n) => r.runs[n]?.[t]))
+        .slice(0, 8);
+    if (!el || !rows.length) return;
+    const of = (t, c, m) => names.map((n) => r.runs[n][t][c].chance[m]),
+      avg = (t, c, m) => (of(t, c, m).some((x) => x == null) ? null : of(t, c, m).reduce((a, b) => a + b) / names.length),
+      dayName = (m) => `${wd(m)} ${md(m)}`,
+      now = rows[0],
+      hour = (h) => plus(mtDay(Date.parse(now) + h * 36e5), 0);
+    const place = (c, name) => {
+      const { big, usual } = r.places[c],
+        cols = Object.keys(r.runs[names[0]][now][c].chance).filter((m) => m > D.today),
+        best = cols.reduce((a, m) => (avg(now, c, m) > avg(now, c, a) ? m : a)),
+        top = Math.round(avg(now, c, best)),
+        before = rows.find((t) => Date.parse(now) - Date.parse(t) >= 24 * 36e5 && avg(t, c, best) != null),
+        was = before && Math.round(avg(before, c, best)),
+        single = r.single?.late[c];
+      return `<div class="block"><h3>${name}</h3><p>Best odds of ${big}" or more in three days: <b>${top}%</b>, for the three days up to ${dayName(best)}. A usual three days in winter here: ${usual}%.${
+        before ? ` The ${zrun(before)} run had ${was}% for the same days${Math.abs(top - was) < 8 ? ", so it is holding" : top > was ? ", so it has grown" : ", so it has faded"}.` : ""
+      }</p>
+  <div class="scroll"><div class="grid" style="grid-template-columns:minmax(84px,1.2fr) repeat(${cols.length},minmax(42px,1fr))"><span class="r">Three days to</span>${cols
+    .map((m) => `<span class="d ${[0, 6].includes(day(m).getDay()) ? "we" : ""}">${wd(m)}<br>${num(m)}</span>`)
+    .join("")}${rows
+    .map(
+      (t) =>
+        `<span class="r">${zrun(t)}</span>${cols
+          .map((m) => {
+            const p = avg(t, c, m);
+            return p == null
+              ? `<span class="d">–</span>`
+              : `<span style="${ramp(p)}" data-tip="${esc(`<b>${zrun(t)} run, three days to ${dayName(m)}</b>${names.map((n, i) => `${n}: ${of(t, c, m)[i]}%`).join("<br>")}`)}">${Math.round(p)}</span>`;
+          })
+          .join("")}`,
+    )
+    .join("")}</div></div>
+  <table class="tbl short"><thead><tr><th>Snow, ${md(hour(240))} to ${md(hour(360))}</th><th class="n">Middle</th><th class="n">Half of the members</th></tr></thead><tbody>${names
+    .map((n) => [n, r.runs[n][now][c].late])
+    .map(([n, [a, b, z]]) => `<tr><td>${n} ensemble</td><td class="n">${b}"</td><td class="n">${a} to ${z}"</td></tr>`)
+    .join("")}${single == null ? "" : `<tr><td>Single European run, ${zrun(r.single.run)}: one possible outcome</td><td class="n">${single}"</td><td class="n"></td></tr>`}</tbody></table></div>`;
+    };
+    el.innerHTML = `<h2>Storm radar: is a chase setting up?</h2><p class="sub">Low confidence at this range. Read down a column to see whether a storm holds from run to run.</p><p class="unit">Percent of ensemble members with a big three-day storm, by the morning it ends (5 am)</p>${place("CLN", "Alta/Snowbird")}${place("JHRV", "Jackson Hole")}<p class="small">Average of the European, European AI and American ensembles. Snow uses the Utah ratio, worked out member by member, after raising the models' mountain water to what gauges at Alta and on Teton Pass caught in the last three winters.</p>`;
+    el.hidden = false;
   }
   /* The two European ensembles over the West, day by day (compare.json). Solid is the regular one and dashed the AI, as on the map. */
   async function versus() {
@@ -1654,6 +1710,7 @@
         "flow",
         "runs",
         "compare",
+        "radar",
         "track",
         "total",
         ...FLOW.flatMap((x) => ["flow-" + x, "flow-ai-" + x]),
