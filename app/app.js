@@ -990,7 +990,7 @@
             when = (ms, o) => `${wd(mtDay(ms))}${o ? ` ${mt(new Date(ms), o)}` : ` ${md(mtDay(ms))}`}`,
             /* the hours before it began, or after it stops, are missing */
             part = Date.parse(r.single.run) > Date.parse(t) ? `, from ${when(Date.parse(r.single.run), { hour: "numeric" })}` : end < LAST ? `, through ${when(Date.parse(t) + end * STEP)}` : "";
-          return `<div class="det${at > 50 ? " left" : ""}" style="left:${at}%"><i></i><span><b>Deterministic ${Math.round(v)}"</b> ${zrun(r.single.run)}<u>${part}</u></span></div>`;
+          return `<div class="det"><i style="left:${at}%"></i><span style="${at > 50 ? `left:0;right:calc(${100 - at}% + 12px);text-align:right` : `left:calc(${at}% + 12px);right:0`}"><b>Deterministic ${Math.round(v)}"</b> ${zrun(r.single.run)}${part}</span></div>`;
         };
       return `<div class="ranges">${names
         .map((n) => {
@@ -1023,7 +1023,7 @@
             snow = Math.round(all(t, c, to)) - Math.round(all(t, c, from)),
             [lo, hi] = [0.1, 0.9].map((q) => share(inches(t, c, to, from), q)),
             wet = snow > 0 || Math.round(hi) >= 1;
-          return `<div${wet ? ` class="wet${snow > 8 ? " deep" : ""}" style="--q:${Math.min(100, Math.round(8 + snow * 5.5))}%"` : ""}>${wd(d)} ${num(d)}<b>${wet ? `${snow}"` : "–"}</b>${wet ? `<small>${range([lo, hi])}</small>` : ""}</div>`;
+          return `<div${wet ? ` class="wet${snow > 8 ? " deep" : ""}" style="--q:${snow > 8 ? Math.min(100, 34 + snow * 4) : Math.round(8 + snow * 5.5)}%"` : ""}>${wd(d)} ${num(d)}<b>${wet ? `${snow}"` : "–"}</b>${wet ? `<small>${range([lo, hi])}</small>` : ""}</div>`;
         })
         .join("")}</div>`;
     };

@@ -335,7 +335,7 @@ The page lists each day's weather by code. Say only what it can't, in two or thr
 - Colorado's is for the resorts its section names; with none, Winter Park for I-70, plus any place that clearly differs.
 
 #### The web app's overview
-`live/overview.md`, after the state detail, for a casual reader. It makes no call or snow number of its own: every claim is in `live/states.md` or a source the table names for its section. Long range may also reason, worded as ours ("my read is …"), with no amount. Headings, in this order. **Both updates date every section of this file and of `live/states.md` with their own label, a re-read section left unchanged too:** `(YYYY-MM-DD)` at 10 am, `(YYYY-MM-DD, afternoon)` at 5:15 pm. The page hides one with an older date. Only the AI and 15-day sections keep their run headings:
+`live/overview.md`, after the state detail, for a casual reader. It makes no call or snow number of its own: every claim is in `live/states.md` or a source the table names for its section. Long range may also reason, worded as ours ("my read is …"), with no amount. Headings, in this order. **Both updates date every section of this file and of `live/states.md` with their own label, a re-read section left unchanged too:** `(YYYY-MM-DD)` at 10 am, `(YYYY-MM-DD, afternoon)` at 5:15 pm. The page hides one with an older date. Only the AI and 15-day sections keep their run headings, and the 15-day one the date it was written (below):
 
 | Section | Words, at most | From | What it says |
 |---|---|---|---|
@@ -361,7 +361,7 @@ The page lists each day's weather by code. Say only what it can't, in two or thr
 - **What moves my confidence.** Only what is particular to this setup: ensembles apart on a day, members split into two camps, the deterministic run away from its own ensemble, mild air that makes the ratio matter.
 - **What I'd dismiss.** What the chart shows and we don't believe, and why: one wild member, one model alone on a day, a dry deterministic run after a day most members have snow.
 
-It makes no call and moves no logged number: where it differs from our own number for the same mornings, say which one he should go by and why. It may name models, their runs ("12z 12/24") and a few amounts. Long range points to it rather than say the same. If the command says no run is shared, or the run is the one the section already names and nothing else moved, leave the section as it is, date and all: the page dates it and drops it after two days. The early check never touches it.
+It makes no call and moves no logged number: where it differs from our own number for the same mornings, say which one he should go by and why. It may name models, their runs ("12z 12/24") and a few amounts. Long range points to it rather than say the same. If `radar.json` is missing or the command fails or says no run is shared (name that in Data gaps), or the run is the one the section already names and nothing else moved, leave the section as it is and don't redate it: the page dates it and drops it after two days. The early check never touches it.
 
 **Rules** (every section but the AI and 15-day ones; What changed may name a call)
 - At most about one number a paragraph (days and dates don't count). No ranges, odds or per-resort lists: the page has those.

@@ -146,13 +146,13 @@ def test_the_page():
     says = lambda v: f'<b>Deterministic {v}"</b> {{}}'
     assert one(now).count(says(60).format(now)) == 2
     late = one("2026-12-25T00:00Z")                                                        # a newer run: its first 14.5 days
-    assert late.count(says(58).format("2026-12-25T00:00Z")) == 2 and late.count("<u>, from ") == 2 and "<u>, from " not in one(now)
+    assert late.count(says(58).format("2026-12-25T00:00Z")) == 2 and len(re.findall(r", from [^<]*</span></div>", late)) == 2 and not re.search(r", from [^<]*</span></div>", one(now))
     # step 7 ends the first whole day, Dec 25: hour 42 of this run, hour 30 (5 steps) of the newer one
     assert late.count('European deterministic: 5"') == 2 and one(now).count('European deterministic: 7"') == 2
     assert one(was).count(says(58).format(was)) == 2                                       # an older one, from this run's start
     far = one("2026-12-22T12:00Z")                                                         # too old to set beside it
     assert "total snow map" in one(now) and "control run" in one(now) and "total snow map" not in far and "eterministic" not in far
-    assert one(now, 41).count("<u>, through Day 01-03</u>") == 2                   # it stops early
+    assert one(now, 41).count(", through Day 01-03</span>") == 2                   # it stops early
 
 
 def test_the_report_has_the_charts_numbers():
@@ -165,6 +165,11 @@ def test_the_report_has_the_charts_numbers():
     assert "Heading: run 2026-12-24T12:00Z, that is 12z 12/24." in got and got.count("European deterministic, 12z 12/24: 60\"") == 2
     assert got.count("likely 20-40  possible 10-50  lowest 10, highest 50") == 6 and got.count("European     00z 12/24 15\", 12z 12/24 30\"") == 2
     assert re.search(r"Thu 12/31 +European 29.6 \(100%\)", got) and re.search(r"Fri 1/1 +European  0.0", got)
+    # a deterministic run that began 12 h later, and one that stops early, say what they miss
+    late = ar.report(j | {"single": {"run": "2026-12-25T00:00Z", "sum": {c: list(range(61)) for c in ar.PLACES}}})
+    assert late.count('58", without the 12 h before it began') == 2 and re.search(r"Thu 12/24 .*  1 \(part of the day\)", late), late[:900]
+    short = ar.report(j | {"single": {"run": now, "sum": {c: list(range(41)) for c in ar.PLACES}}})
+    assert short.count('40", without the last 120 h') == 2 and short.count("not covered") >= 8
     assert "No run" in ar.report(j | {"runs": {"European": runs["European"]}})
     # its days are the chart's, in summer time too
     for run in ("2026-12-24T00:00Z", "2026-12-24T12:00Z", "2027-03-14T00:00Z", "2027-04-10T12:00Z"):

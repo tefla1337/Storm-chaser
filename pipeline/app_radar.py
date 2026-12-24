@@ -160,19 +160,21 @@ def report(j):
         m = {n: np.array(j["runs"][n][t][c]) / 10 for n in names}
         out.append(f"\n{name}. A normal 15 days in winter: about {j['places'][c]['usual']}\"")
         for n in names:
-            q = np.percentile(m[n][:, -1], (0, 10, 25, 75, 90, 100), method="inverted_cdf")
+            q = np.floor(np.percentile(m[n][:, -1], (0, 10, 25, 75, 90, 100), method="inverted_cdf") + .5)                     # halves up, as the page rounds
             out.append(f"  {n:12} average {m[n][:, -1].mean():3.0f}\"  likely {q[2]:.0f}-{q[3]:.0f}  possible {q[1]:.0f}-{q[4]:.0f}  lowest {q[0]:.0f}, highest {q[5]:.0f}")
         s = j.get("single")
         if s and abs(am.when(s["run"]) - am.when(t)) <= dt.timedelta(hours=12):
-            shift = int((am.when(t) - am.when(s["run"])).total_seconds() // 3600 // EVERY)
-            at = lambda i: s["sum"][c][min(max(i + shift, 0), len(s["sum"][c]) - 1)]  # noqa: E731
-            out.append(f"  European deterministic, {z(s['run'])}: {at(END // EVERY) - at(0)}\"")
+            shift, held = int((am.when(t) - am.when(s["run"])).total_seconds() // 3600 // EVERY), len(s["sum"][c]) - 1
+            at = lambda i: s["sum"][c][min(max(i + shift, 0), held)]  # noqa: E731
+            its = lambda a, b: f"{at(b) - at(a)}" if a + shift >= 0 and b + shift <= held else "not covered" if b + shift <= 0 or a + shift >= held else f"{at(b) - at(a)} (part of the day)"  # noqa: E731
+            part = f", without the {-6 * shift} h before it began" if shift < 0 else "" if held - shift >= END // EVERY else f", without the last {6 * (END // EVERY + shift - held)} h"
+            out.append(f"  European deterministic, {z(s['run'])}: {at(END // EVERY) - at(0)}\"{part}")
         else:
             at = None
         out.append("  By day, average (share of members with 3\" or more):" + ("  the deterministic run last" if at else ""))
         for d, a, b in days:
             row = [f"{n} {(m[n][:, b] - m[n][:, a]).mean():4.1f} ({100 * ((m[n][:, b] - m[n][:, a]) >= 3).mean():3.0f}%)" for n in names]
-            out.append(f"    {d:%a} {d.month}/{d.day:<3} " + "  ".join(row) + (f"  {at(b) - at(a)}" if at else ""))
+            out.append(f"    {d:%a} {d.month}/{d.day:<3} " + "  ".join(row) + (f"  {its(a, b)}" if at else ""))
         out.append(f"  Trend, the same days in the last {len(back)} runs, average:" if len(back) > 1 else "  Trend: only one run held yet.")
         for n in names if len(back) > 1 else ():
             until = am.when(back[0]) + dt.timedelta(hours=END)
