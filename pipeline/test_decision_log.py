@@ -7,7 +7,7 @@ time); a GO only on its best day and a superseded GO not at all; SKIP per named 
 incomplete negative waiting and then unscorable; WATCH states; the primary and in-day grades; headline and all-resorts
 counts apart; Tiers 1-2 floor only; worth; answers asked, waiting and missing; skied without a call; missed days in three
 states; units; the thin line and the shares; the spot-check draw, counts and command; bad rows listed, never a crash;
-the 5 am pick table; the empty log's one line; the snow since the lifts closed (read, shown beside the 24 h, in no grade); and the rest of the scorecard unchanged by the section."""
+the morning pick table (3 am boundary, apart from the graded call's cutoff); the empty log's one line; the snow since the lifts closed (read, shown beside the 24 h, in no grade); and the rest of the scorecard unchanged by the section."""
 import contextlib
 import datetime as dt
 import hashlib
@@ -260,7 +260,7 @@ check(not r["missed"], "a day a GO or WATCH holds is not missed, the GO's other 
 r, _ = score(call("12-23 09:00", "Colorado", "SMASS", "12-23", "12-23", "12-23", "GO"), big)
 check([m["key"][1].day for m in r["missed"]] == [23, 24, 25], "a GO issued after that morning's report does not save the day")
 
-# ---------------------------------------------------------------- the 5 am pick against the pick that stood overnight
+# ---------------------------------------------------------------- the morning pick against the pick that stood overnight
 AM5 = lambda day, clock, site, word="GO", run="5am": call(f"{day} {clock}", "Colorado", site, day, day, day if word == "GO" else "", word).replace("x-1/scan", f"x-1/{run}")  # noqa: E731
 EVE = lambda day, site, word="GO", before="12-23": call(f"{before} 17:20", "Colorado", site, day, day, day if word == "GO" else "", word)  # noqa: E731
 
@@ -272,7 +272,7 @@ def pick(log, reports="", now="12-30"):
 
 CLOSE = lambda day, site, snow, close: rep(day, site, snow).rstrip("\n") + f",{close}\n"  # noqa: E731
 t = pick(EVE("12-24", "CABTP"))[1]
-check("The 5 am pick" not in t, "no morning row: no table")
+check("The morning pick" not in t, "no morning row: no table")
 for a, b, diff, word in ((4, 6, 2.0, "gained"), (6, 4, -2.0, "lost"), (6, 7, 1.0, "neither"), (6, 4.5, -1.5, "neither")):
     got, t = pick(EVE("12-24", "CABTP") + AM5("12-24", "05:12", "CO070") + did("12-24", "Colorado", "12-24", "skied", "CO070", 4), rep("12-24", "CABTP", a) + CLOSE("12-24", "CO070", b, 3))
     check(got == [("switched", diff, word)] and f'| CABTP {a}" → CO070 {b}" | not given → 3" | {diff:+g}": {word} | Skied CO070, worth 4 (worth it). |' in t
@@ -302,17 +302,32 @@ check(not pick(two("12-25"), rep("12-24", "CABTP", 4) + rep("12-24", "CO070", 9)
 check(pick(two(""), rep("12-24", "CABTP", 4) + rep("12-24", "CO070", 9))[0] == [("switched", 5.0, "gained")], "a standing WATCH with no best day is one for each day of its window")
 check("it includes snow from the day before's lift hours" in t, "the table says what its 24 h holds")
 check(pick(EVE("12-24", "", "SKIP") + AM5("12-24", "05:12", "", "SKIP"))[0][0][0] == "kept", "SKIP both times is kept")
-# which morning rows: a /5am or /chat one from the cutoff to 9 am; never a scan's, another day's, or the graded one
+# which morning rows: a /5am or /chat one from 3 am to 9 am; never a scan's, another day's, or an overnight one
 both = rep("12-24", "CABTP", 6) + rep("12-24", "CO070", 9)
 for row, n in ((AM5("12-24", "05:45", "CO070", run="chat"), 1), (AM5("12-24", "08:59", "CO070", run="chat"), 1), (AM5("12-24", "09:00", "CO070", run="chat"), 0),
-               (AM5("12-24", "06:30", "CO070", run="scan"), 0), (AM5("12-24", "05:00", "CO070"), 1), (AM5("12-24", "04:55", "CO070"), 0), (AM5("12-24", "09:00", "CO070"), 0),
+               (AM5("12-24", "06:30", "CO070", run="scan"), 0), (AM5("12-24", "03:00", "CO070"), 1), (AM5("12-24", "03:50", "CO070"), 1), (AM5("12-24", "02:50", "CO070"), 0),
+               (AM5("12-24", "03:00", "CO070", run="chat"), 1), (AM5("12-24", "02:59", "CO070", run="chat"), 0), (AM5("12-24", "04:20", "CO070", run="scan"), 0), (AM5("12-24", "09:00", "CO070"), 0),
                (call("12-23 20:00", "Colorado", "CO070", "12-25", "12-25", "12-25", "GO").replace("/scan", "/chat"), 0)):
     check(len(pick(EVE("12-24", "CABTP") + row, both)[0]) == n, f"{'a pick' if n else 'no pick'}: {row.split(',')[2]} {row.split(',')[13]} for {row.split(',')[6]}")
-check(pick(EVE("12-24", "CABTP") + AM5("12-24", "04:50", "CO070", run="chat") + AM5("12-24", "05:12", "CABTP"), both)[0] == [("switched", -3.0, "lost")],
-      "a chat's call before the cutoff is the standing pick itself")
+check(pick(EVE("12-24", "CABTP") + AM5("12-24", "02:59", "CO070", run="chat") + AM5("12-24", "03:50", "CABTP"), both)[0] == [("switched", -3.0, "lost")],
+      "a chat's call before 3 am is the standing pick itself")
+# the check runs about 4 am: a chat's answer to it, before the 5 am cutoff, is the graded call and still a morning pick
+check(pick(EVE("12-24", "CABTP") + AM5("12-24", "03:50", "CABTP"), both)[0][0][0] == "kept", "a 3:50 check that keeps the pick")
+check(pick(EVE("12-24", "CABTP") + AM5("12-24", "02:50", "CO070") + AM5("12-24", "03:50", "CABTP"), both)[0][0][0] == "kept", "a /5am row before 3 am is never the standing pick either")
+for ran in (AM5("12-24", "03:50", "CABTP"), AM5("12-24", "03:50", "CO070"), ""):
+    r, t = score(EVE("12-24", "CABTP") + ran + AM5("12-24", "04:20", "CO070", run="chat"), both)
+    check([(p["kind"], p["diff"], p["c"]["sites"][0]) for p in r["picks"]] == [("switched", 3.0, "CABTP")] and "| GO CABTP (Dec 23 17:20, scan) → GO CO070 (Dec 24 04:20, chat) |" in t
+          and "GO, tier 3 (issued 2026-12-24 04:20): headline CO070 9\": right" in t, "a 4:20 chat switch is graded, and the table shows it against the overnight pick")
+r, _ = score(EVE("12-24", "CABTP") + AM5("12-24", "03:50", "CO070"), both)
+check(r["days"][0]["c"]["sites"] == ["CABTP"] and r["picks"][0]["diff"] == 3.0, "a 3:50 /5am row is a morning pick and never the graded call")
+check(not pick(AM5("12-24", "03:50", "CABTP") + AM5("12-24", "04:20", "CO070", run="chat"), both)[0], "no call before 3 am: a graded morning call has no standing pick to be set against")
+check(not pick(call("12-23 17:20", "Colorado", "CABTP", "12-24", "12-24", "12-24", "GO", 2) + AM5("12-24", "04:20", "CO070", run="chat"), both)[0], "a trip's standing call (Tier 1-2) stays out, whatever tier the graded one is")
+for clock in ("", "about 4am"):
+    r, _ = score(EVE("12-24", "CABTP") + AM5("12-24", "04:20", "CO070", run="chat").replace(",04:20,", f",{clock},"), both)
+    check(len(r["bad"]) == 1 and not r["picks"], f"a row with time {clock!r} is listed as unreadable, on neither side")
 check(pick(EVE("12-24", "CABTP") + AM5("12-24", "05:12", "CABTP") + AM5("12-24", "05:45", "CO070", run="chat"), both)[0] == [("switched", 3.0, "gained")], "the last one before 9 am is the pick")
 check(not pick(call("12-23 17:20", "Jackson", "JHRV", "12-24", "12-24", "12-24", "GO", 2) + call("12-24 05:12", "Jackson", "GTFM", "12-24", "12-24", "12-24", "GO", 2).replace("/scan", "/5am"))[0], "Tier 3 only")
-check("put off" not in pick(EVE("12-24", "", "SKIP").replace("2026-12-24,2026-12-24,,", "2026-12-24,2026-12-25,2026-12-25,") + AM5("12-24", "05:12", "CO070"), both)[1].split("### The 5 am pick")[1].split("- Switches")[0],
+check("put off" not in pick(EVE("12-24", "", "SKIP").replace("2026-12-24,2026-12-24,,", "2026-12-24,2026-12-25,2026-12-25,") + AM5("12-24", "05:12", "CO070"), both)[1].split("### The morning pick")[1].split("- Switches")[0],
       "a SKIP that names a better day is a SKIP, not a pick put off")
 trip = call("12-24 06:00", "Colorado", "CO070", "12-24", "12-24", "", "WATCH", 2).replace("/scan", "/chat")
 check(pick(EVE("12-24", "CABTP") + AM5("12-24", "05:12", "CABTP") + trip, both)[0][0][0] == "kept", "a trip's morning row (Tier 1-2) does not replace the day-trip pick")
