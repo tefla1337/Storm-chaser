@@ -51,15 +51,18 @@ ASPEN = (("snowmass", "Timbline", "Snowmass, Timberline"), ("snowmass", "Mid Alt
          ("highlands", "N.Woods", "Aspen Highlands, in the Bowl"))
 
 
+SKEW = dt.timedelta(minutes=15)   # a writer's clock a little ahead must not hide its GO
+
+
 def gate(main, now):
     """(why it stops or None, {region key: its call today}). now: aware."""
     t = now.astimezone(MT)
-    calls = {k: c for k, v in ad.decisions(main, t.date(), now).items() for c in v if c["from"] <= f"{t:%F}" <= c["to"] and c["call"] == "GO"}
+    calls = {k: c for k, v in ad.decisions(main, t.date(), now + SKEW).items() for c in v if c["from"] <= f"{t:%F}" <= c["to"] and c["call"] == "GO"}
     if not calls:
         return "no GO covers today", {}
     if t.time() >= LATE:
         return f"started too late ({t:%-H:%M})", {}
-    if any(r["kind"] == "call" and r["issued"] == f"{t:%F}" and r["writer"].split("@")[0].endswith("/5am") and ad.stamp(r) <= now
+    if any(r["kind"] == "call" and r["issued"] == f"{t:%F}" and (r["writer"] or "").split("@")[0].endswith("/5am") and ad.stamp(r) <= now
            for r in ad.rows(main / "live" / "decisions.csv")):
         return "already done today", {}
     return None, calls

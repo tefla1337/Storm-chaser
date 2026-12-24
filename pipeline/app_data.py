@@ -323,11 +323,11 @@ def stamp(r):
     sorts a blank the same way). No readable date: before everything."""
     try:
         day = dt.date.fromisoformat(r["issued"])
-    except ValueError:
+    except (ValueError, TypeError):
         return dt.datetime.min.replace(tzinfo=UTC)
     try:
         clock = dt.datetime.strptime(r["time"], "%H:%M").time()
-    except ValueError:
+    except (ValueError, TypeError):
         clock = dt.time()
     return dt.datetime.combine(day, clock, MT).astimezone(UTC)
 

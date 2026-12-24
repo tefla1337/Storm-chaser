@@ -55,6 +55,9 @@ def test_the_standing_call_is_the_latest_by_its_stamp_not_the_lowest_line():
     assert ec.gate(repo(skip + old("GO")), NOW) == ("no GO covers today", {}), "an older GO appended late"
     check = lambda clock: call(dec22, clock, "Colorado", "CABTP", dec22, dec22, "GO", run="5am")  # noqa: E731
     assert ec.gate(repo(GO + check("03:52")), NOW)[0] is None and ec.gate(repo(GO + check("03:45")), NOW)[0] == "already done today"
+    fast = call(dec22, "03:55", "Colorado", "CO070", dec22, dec22, "GO", run="chat")
+    assert ec.gate(repo(fast), NOW)[1]["colorado"]["site"] == "CO070", "a clock ten minutes ahead must not hide a GO"
+    assert ec.gate(repo(GO + "call,2026-12-22\n"), NOW)[1]["colorado"]["site"] == "CABTP", "a cut-off row stops nothing"
 
 
 def test_only_a_go_is_checked():
