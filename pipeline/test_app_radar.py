@@ -33,7 +33,7 @@ def test_a_storm_counts_for_the_mornings_whose_three_days_hold_it():
     want = 24 / 25.4 * ar.WATER["CLN"]["European"] * ratio
     assert abs(fell[0].sum() - want) < 1e-6 and fell[-1].sum() == 0, (fell[0].sum(), want)
     got = ar.reduce(fell, RUN, 18)
-    assert want > 18 and got["late"] == [0, 0, round(want)]
+    assert want > 18 and got["halves"] == [[0, 0, 0], [0, 0, round(want)]]
     # it falls from 00z Jan 6 to 00z Jan 7: whole in the three days to the mornings of Jan 7 and 8, half of it by Jan 6
     assert got["chance"] == {f"{RUN.date() + dt.timedelta(days=d)}": 49 if d in (14, 15) else 0 for d in range(6, 16)}
     assert max(ar.reduce(fell, RUN, want / 2 - .1)["chance"]) and ar.reduce(fell, RUN, want / 2 - .1)["chance"]["2027-01-06"] == 49
@@ -57,7 +57,7 @@ def test_a_run_with_a_gap_is_refused():
 
 
 def test_runs_are_kept_and_one_ensemble_down_leaves_the_rest():
-    was = ar.ff.model_run, ar.read
+    was = ar.newest, ar.read
     asked, now, run = [], RUN + dt.timedelta(hours=9), {"t": RUN}
     names = {k: ar.MEMBERS[n] for k, n in ar.MODELS.items()}
 
@@ -66,7 +66,7 @@ def test_runs_are_kept_and_one_ensemble_down_leaves_the_rest():
         if model == "ncep_gefs05" and down:
             raise OSError("no answer")
         return answer(run["t"], names[model])
-    ar.ff.model_run, ar.read = lambda k: run["t"], read
+    ar.newest, ar.read = lambda k: run["t"], read
     try:
         out, down = pathlib.Path(tempfile.mkdtemp()), True
         held = lambda: {n: list(v) for n, v in json.loads((out / "radar.json").read_text())["runs"].items()}
@@ -79,19 +79,20 @@ def test_runs_are_kept_and_one_ensemble_down_leaves_the_rest():
         assert ar.radar(out, now + dt.timedelta(hours=6)) == [] and asked == [] and set(map(len, held().values())) == {1}
         run["t"] = RUN + dt.timedelta(hours=12)
         assert ar.radar(out, now + dt.timedelta(hours=12)) == [] and held()["American"] == ["2026-12-25T00:00Z", "2026-12-24T12:00Z"]
-        ar.ff.model_run = lambda k: None
+        ar.newest = lambda k: 1 / 0
         assert len(ar.radar(out, now + dt.timedelta(hours=13))) == 3 and set(map(len, held().values())) == {2}
     finally:
-        ar.ff.model_run, ar.read = was
+        ar.newest, ar.read = was
 
 
 def test_the_single_run_comes_from_the_total_snow_map():
     out = pathlib.Path(tempfile.mkdtemp())
     assert ar.single(out) is None
-    j = {"run": "2026-12-24T12:00Z", "frames": [{"h": 240}, {"h": 360}], "sites": {c: [[10.2, 1, 1], [31.0, 1, 1]] for c in ar.PLACES}}
+    j = {"run": "2026-12-24T12:00Z", "frames": [{"h": h} for h in range(6, 361, 6)], "sites": {c: [[h / 10, 1, 1] for h in range(6, 361, 6)] for c in ar.PLACES}}
     (out / "total.json").write_text(json.dumps(j))
-    assert ar.single(out) == {"run": j["run"], "late": {"CLN": 21, "JHRV": 21}}
-    j["frames"].pop()                                                                      # an older map, to hour 240
+    got = ar.single(out)
+    assert got["run"] == j["run"] and all(len(x) == 31 and x[0] == 0 and x[20] == 24 and x[30] == 36 for x in got["sum"].values())
+    j["frames"] = []
     (out / "total.json").write_text(json.dumps(j))
     assert ar.single(out) is None
 

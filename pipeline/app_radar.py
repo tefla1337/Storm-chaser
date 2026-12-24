@@ -6,7 +6,8 @@ A run already held is not read again.
 WHAT IT COUNTS. Every member of three ensembles (regular European, European AI, American) gets its own snow, hour by hour: its water, times
 WATER, times Utah's snow ratio (app_maps.UTAH) from its own temperature and wind above the resort's stake. A member shows a storm when BIG
 inches or more fall in the 72 hours up to 5 am MST of a morning. `chance` is the share of members that do, for each morning.
-`late` is each member's snow in hours 240 to 360 of its run, days 10 to 15.
+`halves` is each member's snow in hours 120 to 240 of its run and in hours 240 to 360: days 6 to 10, then 11 to 15. Both, because a storm that comes
+half a day sooner would otherwise just vanish from the later days.
 
 WATER. The ensembles' 25 km cells smooth the mountains out and hold too little water. WATER is what the gauge caught divided by what the ensemble
 gave there, days 6 to 8, winters 2023-24 to 2025-26 (research-data `ensembles/` and `backtest/obs/`, read with ens_score.py; 451 issue days a place).
@@ -27,6 +28,7 @@ import json
 import pathlib
 import sys
 import urllib.parse
+import urllib.request
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import app_maps as am  # noqa: E402
@@ -38,9 +40,24 @@ PLACES = {"CLN": {"lat": 40.577, "lon": -111.638, "big": 18, "usual": 27},
           "JHRV": {"lat": 43.51687, "lon": -110.91258, "big": 12, "usual": 20}}
 WATER = {"CLN": {"European": 2.76, "European AI": 2.76, "American": 2.35}, "JHRV": {"European": 1.36, "European AI": 1.36, "American": 1.18}}
 LEVELS = (700, 600, 500, 400)
-SPAN, LATE, STEP = 72, (240, 360), 3
+SPAN, HALVES, END, STEP = 72, ((120, 240), (240, 360)), 360, 3
 KEEP, FIRST, LAST = 14, 6, 15       # runs a model; days ahead a morning must be at the run's start to be kept
 HOUR = dt.timedelta(hours=1)
+
+
+def ask(url):
+    """JSON from Open-Meteo. Gives up soon: this runs in a step with five minutes, and an outage must not hold up a forecast."""
+    for left in (1, 0):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": ff.UA}), timeout=20) as r:
+                return json.load(r)
+        except (OSError, ValueError):
+            if not left:
+                raise
+
+
+def newest(model):
+    return dt.datetime.fromtimestamp(ask(f"{ff.API}/data/{model}/static/meta.json")["last_run_initialisation_time"], am.UTC)
 
 
 def read(model, place):
@@ -49,10 +66,7 @@ def read(model, place):
     names = ["precipitation", *(f"{v}_{p}hPa" for v in ("temperature", "wind_speed", "geopotential_height") for p in LEVELS)]
     q = {"latitude": place["lat"], "longitude": place["lon"], "cell_selection": "nearest", "models": model, "hourly": ",".join(names),
          "forecast_days": 16, "timezone": "GMT", "wind_speed_unit": "ms"}
-    j = ff.get_json(f"{ff.API}/v1/ensemble?{urllib.parse.urlencode(q)}")
-    if not j:
-        raise OSError("no answer")
-    h = j["hourly"]
+    h = ask(f"{ff.API}/v1/ensemble?{urllib.parse.urlencode(q)}")["hourly"]
     return {"time": h["time"]} | {n: np.array(ff.member_series(h, n, ""), dtype=float) for n in names}
 
 
@@ -60,10 +74,10 @@ def snow(got, run, code, name):
     """[member, hour] inches of snow in each of the run's 360 hours, or an error when the run isn't all there."""
     import numpy as np
     i0 = got["time"].index(f"{run:%Y-%m-%dT%H:%M}")
-    part = lambda n: got[n][:, i0:i0 + LATE[1] + 1]
+    part = lambda n: got[n][:, i0:i0 + END + 1]
     water = part("precipitation")[:, 1:] / 25.4 * WATER[code][name]
     t, wind, z = (np.stack([part(f"{v}_{p}hPa")[:, ::STEP] for p in LEVELS]) for v in ("temperature", "wind_speed", "geopotential_height"))
-    if water.shape != (MEMBERS[name], LATE[1]) or any(np.isnan(x).any() for x in (water, t, wind, z)):
+    if water.shape != (MEMBERS[name], END) or any(np.isnan(x).any() for x in (water, t, wind, z)):
         raise ValueError(f"the run is not whole: {water.shape[0]} members, {int(np.isnan(water).any(0).sum())} hours with a gap in the water")
     ground = am.STAKE[code] * .3048
     at = [am.at_height(v, z, ground + up) for v in (t + 273.15, wind) for up in (400, 2400)]
@@ -72,39 +86,35 @@ def snow(got, run, code, name):
 
 
 def reduce(fell, run, big):
-    """What is kept of a run at a place: {"chance": {morning: %}, "late": [25th, middle, 75th]}."""
+    """What is kept of a run at a place: {"chance": {morning: %}, "halves": [[25th, middle, 75th], the same]}."""
     import numpy as np
     total = np.concatenate([np.zeros((len(fell), 1)), fell.cumsum(1)], 1)
     chance = {}
     for d in range(FIRST, LAST + 1):
         m = run.date() + dt.timedelta(days=d)
         h = round((dt.datetime(m.year, m.month, m.day, 12, tzinfo=am.UTC) - run) / HOUR)
-        if h <= LATE[1]:
+        if h <= END:
             chance[m.isoformat()] = round(100 * float((total[:, h] - total[:, h - SPAN] >= big).mean()))
-    late = total[:, LATE[1]] - total[:, LATE[0]]
-    return {"chance": chance, "late": [round(float(x)) for x in np.percentile(late, (25, 50, 75))]}
+    return {"chance": chance, "halves": [[round(float(x)) for x in np.percentile(total[:, b] - total[:, a], (25, 50, 75))] for a, b in HALVES]}
 
 
-def one(model, name):
-    """The newest 00z or 12z run of a model: (run, {place: what is kept}); None when the newest one is an 06z or 18z."""
-    run = ff.model_run(model)
-    if run is None:
-        raise OSError("no run time")
-    if run.hour % 12:
+def one(model, name, held):
+    """The newest 00z or 12z run of a model: (run, {place: what is kept}); None when it is held or the newest one is an 06z or 18z."""
+    run = newest(model)
+    if run.hour % 12 or am.iso(run) in held:
         return None
     out = {c: reduce(snow(read(model, p), run, c, name), run, p["big"]) for c, p in PLACES.items()}
-    if ff.model_run(model) != run:
+    if newest(model) != run:
         raise OSError("a newer run came in while this one was read")
     return am.iso(run), out
 
 
 def single(maps):
-    """The European single run's snow in hours 240 to 360, from the total snow map's file, or None."""
+    """The European single run's running total every 12 hours, from the total snow map's file, or None. The page takes the ensembles' own days out of it."""
     try:
         j = json.loads((maps / "total.json").read_text())
         at = {f["h"]: i for i, f in enumerate(j["frames"])}
-        a, b = (at[h] for h in LATE)
-        return {"run": j["run"], "late": {c: round(j["sites"][c][b][0] - j["sites"][c][a][0]) for c in PLACES}}
+        return {"run": j["run"], "sum": {c: [round(j["sites"][c][at[h]][0]) if h else 0 for h in range(0, max(at) + 1, 12)] for c in PLACES}}
     except (OSError, ValueError, KeyError):
         return None
 
@@ -118,7 +128,7 @@ def radar(maps, now):
         runs = {}
     bad = []
     with cf.ThreadPoolExecutor(len(MODELS)) as pool:
-        for name, job in {n: pool.submit(lambda k=k, n=n: None if am.iso(ff.model_run(k) or now) in runs.get(n, {}) else one(k, n)) for k, n in MODELS.items()}.items():
+        for name, job in {n: pool.submit(one, k, n, runs.get(n, {})) for k, n in MODELS.items()}.items():
             try:
                 got = job.result()
                 if got:
