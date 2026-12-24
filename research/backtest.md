@@ -3418,7 +3418,17 @@ On the 6"+ mornings U alone went 11 to 10 against NBM, and 2 to 6 this fall. HRR
 | 1 | UHN against UN | 21 to 13 | 10 to 7 | 11 to 6 | 8 to 1 | 14 to 6 | 1.7 / 2.1 |
 | 2 | UHN against N | 13 to 11 | 8 to 4 | 5 to 7 | 6 to 5 | 10 to 9 | 2.3 / 2.7 |
 
-One day out all three together did best. Whether RRFS adds to HRRR and NBM is what §11's pair 3 asks, on the real charts; here it is 21 to 11, and 8 to 7 this fall. Two days out there is nothing to see against NBM.
+One day out all three together did best. Whether RRFS adds to HRRR and NBM is what §11's pair 3 asks, on the real charts; here it is 21 to 11, and 8 to 7 this fall. Two days out the votes show nothing against NBM.
+
+**6. Mornings of 12" or more, day 1, looked at after the reading (no reading).** Aybars asked for these too. Too few to say anything about who is closer; most are from 2024. The first two rows pick mornings by a forecast, the last by the report, which favors whichever member runs higher.
+
+| Mornings | Rows | Storms | 2024 / fall | UHN against N | Mean forecast, UHN / N | Mean report |
+|---|---|---|---|---|---|---|
+| A member said 12"+ | 18 | 11 | 15 / 3 | 7 to 4 | 14.2 / 14.3 | 12.3 |
+| UHN said 12"+ | 11 | 9 | 8 / 3 | 5 to 4 | 16.6 / 16.8 | 14.1 |
+| The resort reported 12"+ | 14 | 9 | 11 / 3 | 6 to 3 | 12.1 / 11.6 | 14.9 |
+
+Of the 14 mornings that reported 12"+, UHN had said 12"+ on 6 and NBM on 5. Averaging does not fix the missed big days.
 
 **What could still be wrong.**
 - **The gain is far smaller than the vote count sounds.** A vote says which was nearer, not by how much. The median miss differs by 0.1" both periods together (0.1" in 2024, 0.2" this fall), well under the inch a resort reports in.
