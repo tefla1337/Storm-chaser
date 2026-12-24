@@ -5,8 +5,8 @@ proposals in `IMPROVE.md`, what's built in `pipeline/README.md`, history in the 
 item when it's done (CLAUDE.md, "One home per fact").
 
 ## Next working session (raise first)
-- [ ] **Before the first ski morning it is used: try `tools/stakes/Snow stakes.cmd` on Aybars's PC**, typing `copper`: the picture is the whole screen and sharp, the sheet opens,
-      Ctrl+V pastes it, no false warning about the browser. Then the usual three, for the pages never opened (list at the top of `stakes.ps1`).
+- [ ] **Before the first ski morning it is used: try `tools/stakes/Snow stakes.cmd` on Aybars's PC**, pressing Enter: the OpenSnow cams page opens signed in, the picture is the whole screen and the inch marks can be read in the chat, the result opens,
+      Ctrl+V pastes it, no false warning about the browser. Try a second picture too (Enter, click the browser). Then the backup, `winterpark abasin copper`, for the pages never opened (list at the top of `stakes.ps1`).
 - [ ] **Apr 30 2027, or at 20 warned rows: score the Alta big day watch** (`bigday_flag.py score` on a `runs-2026-27` checkout).
 - [ ] **Correct the big-day under-call** (Aybars, Dec 21: a priority, "let's not bury that one too far"; placed first
       here by Claude on that basis; `IMPROVE.md`, "[accuracy] The three biggest days so far were all called at about half

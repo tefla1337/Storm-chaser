@@ -1,8 +1,13 @@
 # Snow stake pictures. Aybars starts it by double-clicking "Snow stakes.cmd"; nothing else may start it (no timer, no Claude run).
-# It opens each cam's public page once in the normal browser, waits, and takes a picture of the main screen. It never clicks, retries,
+# Enter alone opens one page, his own OpenSnow favorite cams, where he is signed in; typed names open the resorts' public pages (backup).
+# Each page opens once in the normal browser, then it waits and takes a picture of the main screen. It never clicks, scrolls, retries,
 # or gets past anything: a login, a block or a cookie banner is what the picture shows. Windows PowerShell 5.1; plain ASCII only.
 
-# Short name | name on the sheet | page | seconds before the picture. "yes" = page opened and checked Dec 24 2026; "search" = seen in search
+# The one page. OpenSnow's terms bar automated reading, so it stays a page he opens and photographs himself, up to $MaxPictures times.
+$OnePage = @{ Key = 'opensnow'; Name = 'OpenSnow cams'; Sec = 20; Url = 'https://opensnow.com/user/favorites/cams' }   # not opened by the builder
+$MaxPictures = 4
+
+# The backup, one page per resort. Short name | name on the sheet | page | seconds before the picture. "yes" = page opened and checked Dec 24 2026; "search" = seen in search
 # results only, not opened (those sites bar bots); "no stake" = the resort's cam page, but no stake cam was found named on it.
 $Pages = @(
     @{ Key = 'winterpark'; Name = 'Winter Park';     Sec = 25; Url = 'https://www.winterparkresort.com/the-mountain/mountain-cams' }                  # search
@@ -15,21 +20,21 @@ $Pages = @(
     @{ Key = 'highlands';  Name = 'Aspen Highlands'; Sec = 25; Url = 'https://www.aspensnowmass.com/our-mountains/aspen-highlands/mountain-cams' }    # search
     @{ Key = 'jackson';    Name = 'Jackson Hole';    Sec = 25; Url = 'https://www.jacksonhole.com/live-mountain-cams' }                               # no stake
 )
-$Usual = 'winterpark', 'abasin', 'copper'
 $Browsers = 'chrome', 'msedge', 'firefox', 'brave', 'opera', 'vivaldi', 'arc'
 
-# What he typed -> the pages. Enter alone is the usual three; an unknown name returns nothing, so he is asked again.
+# What he typed -> the pages. Enter alone is the one OpenSnow page; an unknown name returns nothing, so he is asked again.
 function Select-Pages([string]$Typed) {
     $want = @($Typed.ToLower() -split '[,\s]+' | Where-Object { $_ })
-    if (-not $want) { $want = $Usual }
+    if (-not $want) { return $OnePage }
     if ($want -contains 'all') { return $Pages }
     if ($want | Where-Object { $Pages.Key -notcontains $_ }) { return }
     $Pages | Where-Object { $want -contains $_.Key }
 }
 
-# Where each picture goes: 1 = whole sheet, 2 = side by side, 3 or 4 = two by two, so none gets too small to read.
+# Where each picture goes: 1 = whole sheet, 2 = side by side, 3 or 4 = two by two. One alone keeps its full size.
 function Get-SheetLayout([int]$Count, [int]$Width, [int]$Height, [int]$MaxWidth = 1920, [int]$Label = 70) {
     $cols = [int][Math]::Ceiling([Math]::Sqrt($Count))
+    if ($Count -eq 1) { $MaxWidth = $Width }
     $w = [Math]::Min($Width, $MaxWidth); $h = [int]($Height * $w / $Width)
     $cells = for ($i = 0; $i -lt $Count; $i++) {
         [pscustomobject]@{ X = ($i % $cols) * $w; Y = [int][Math]::Floor($i / $cols) * ($h + $Label); W = $w; H = $h }
@@ -37,8 +42,10 @@ function Get-SheetLayout([int]$Count, [int]$Width, [int]$Height, [int]$MaxWidth 
     [pscustomobject]@{ Width = $cols * $w; Height = [int][Math]::Ceiling($Count / $cols) * ($h + $Label); Label = $Label; Cells = @($cells) }
 }
 
-# One sheet from the shots (Name, Time, File or $null, Note).
+# One sheet from the shots (Name, Time, File or $null, Note). One good picture is the sheet itself, untouched.
 function New-Sheet($Shots, [int]$Width, [int]$Height, [string]$Out) {
+    $Shots = @($Shots)
+    if ($Shots.Count -eq 1 -and $Shots[0].File -and -not $Shots[0].Note) { Copy-Item $Shots[0].File $Out; return }
     $lay = Get-SheetLayout $Shots.Count $Width $Height
     $sheet = New-Object System.Drawing.Bitmap $lay.Width, $lay.Height
     $g = [System.Drawing.Graphics]::FromImage($sheet)
@@ -93,11 +100,12 @@ Add-Type -AssemblyName System.Drawing
 try { Add-Type -AssemblyName System.Windows.Forms } catch { }
 
 Write-Host "`nSNOW STAKE PICTURES`n"
-Write-Host 'Each cam page opens in your browser, then the whole main screen is photographed. Close anything private first.'
-Write-Host 'While each page is up: close a cookie banner, press play if the cam is not moving, and scroll so the stake shows.'
-Write-Host "One beep = 5 seconds left. Then leave it alone until the next page opens. Nothing is clicked for you.`n"
-Write-Host "Names: $($Pages.Key -join ', '), or all"
-do { $list = @(Select-Pages (Read-Host 'Press Enter for Winter Park, A-Basin and Copper, or type names'))
+Write-Host 'Your OpenSnow cams page opens in your browser, then the whole main screen is photographed. Close anything private first.'
+Write-Host 'While the page is up: scroll so the stakes show, and close a cookie banner if there is one.'
+Write-Host 'Tip: if the pictures are too small to read the inch marks, click a cam to enlarge it, or zoom the browser with Ctrl +.'
+Write-Host "One beep = 5 seconds left. Then leave it alone until the picture is saved. Nothing is clicked for you.`n"
+Write-Host "Backup, one page per resort: $($Pages.Key -join ', '), or all"
+do { $list = @(Select-Pages (Read-Host 'Press Enter for your OpenSnow cams page, or type resort names'))
      if (-not $list) { Write-Host '  I do not know one of those names. Try again.' } } until ($list)
 
 $started = Get-Date
@@ -106,18 +114,26 @@ $dir = Join-Path (Split-Path (Split-Path $PSScriptRoot)) ('stake-shots/' + $star
 $bounds = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
 $shots = @(); $links = @()
 foreach ($p in $list) {
-    $shot = @{ Name = $p.Name; Time = ''; File = $null; Note = '' }
-    try {
-        Write-Host "`n$($p.Name): opening the page, picture in $($p.Sec) seconds."
-        Start-Process $p.Url
-        Start-Sleep -Seconds ($p.Sec - 5); [Console]::Beep(); Start-Sleep -Seconds 5
-        $file = Join-Path $dir "$($p.Key).png"
-        $shot.Time = (Get-Date).ToString('MMM d h:mm tt')
-        $shot.Note = [string](Save-Screen $bounds $file); $shot.File = $file
-        Write-Host "  Picture saved ($($bounds.Width) x $($bounds.Height))."
-    } catch { $shot.Note = 'NO PICTURE'; Write-Host "  $($_.Exception.Message)" }
-    if ($shot.Note) { Write-Host "  Problem: $($shot.Note). Look yourself: $($p.Url)"; $links += "$($p.Name): $($p.Url)" }
-    $shots += $shot
+    for ($n = 1; $n -le $MaxPictures; $n++) {
+        $more = if ($n -gt 1) { " $n" } else { '' }
+        $shot = @{ Name = $p.Name + $more; Time = ''; File = $null; Note = '' }
+        try {
+            if ($n -eq 1) {
+                Write-Host "`n$($p.Name): opening the page, picture in $($p.Sec) seconds."
+                Start-Process $p.Url
+                Start-Sleep -Seconds ($p.Sec - 5)
+            } else { Write-Host '  Click the browser now: picture in 5 seconds.' }
+            [Console]::Beep(); Start-Sleep -Seconds 5
+            $file = Join-Path $dir "$($p.Key)$($more.Trim()).png"
+            $shot.Time = (Get-Date).ToString('MMM d h:mm tt')
+            $shot.Note = [string](Save-Screen $bounds $file); $shot.File = $file
+            Write-Host "  Picture saved ($($bounds.Width) x $($bounds.Height))."
+        } catch { $shot.Note = 'NO PICTURE'; Write-Host "  $($_.Exception.Message)" }
+        if ($shot.Note) { Write-Host "  Problem: $($shot.Note). Look yourself: $($p.Url)"; $links += "$($shot.Name): $($p.Url)" }
+        $shots += $shot
+        if ($p.Key -ne $OnePage.Key -or $n -eq $MaxPictures) { break }
+        if ((Read-Host 'Another picture? Scroll the page, then press Enter here; type d when done') -like 'd*') { break }
+    }
 }
 if ($links) { $links | Set-Content (Join-Path $dir 'look-yourself.txt') }
 
