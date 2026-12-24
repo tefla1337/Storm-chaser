@@ -21,19 +21,25 @@ DIR/compare.json: AI minus physics for each of those days ("days"), for the page
   clear   true where the West's gap is more than twice its sampling error (each spread / sqrt 51, both ensembles)
   low     where the deepest departure below normal sits, degrees W, 165-95 W, averaged over 36-50 N: [physics, AI]; null where nothing
           is 30 m or more below normal
-DIR/track.json: the storm track, from ECMWF's single high-resolution run (IFS, not the ensemble; open data, CC BY 4.0), newest
-00z or 12z run posted to hour 360: every 3 h to hour 144, then every 6 h, the first at hour 6. Each frame has
-  img the picture DIR/track/<run>-<hour>.webp (lossless, 0.1 degree, the model's own 9 km grid): red = the water that fell in the 6 h
+DIR/track.json: the storm track, from ECMWF's single high-resolution run (IFS, not the ensemble; CC BY 4.0), newest 00z or 12z run posted
+to hour 360: every 3 h to hour 144, then every 6 h, the first at hour 6. It comes from two places, because ECMWF's own free 9 km files are
+the last to post (all times are hours after the run's start, seen Dec 21 to 24 2026):
+  6.4 to 6.9   Open-Meteo's public copy of the model's own 9 km grid (FAST): water, snow water and sea-level pressure, but no upper air
+  7.6          ECMWF's 0.25 degree files (EC1): thickness and the kind of precipitation. "full" is false until these are in, and the run
+               is then drawn a second time, its pictures under new names (a phone keeps a picture by its name)
+  9.7          ECMWF's 0.1 degree files (EC01): only for the water of a run Open-Meteo doesn't have whole
+Each frame has
+  img the picture DIR/track/<run>-<hour>[-full].webp (lossless, 0.1 degree, from the model's own 9 km grid): red = the water that fell in the 6 h
       ending then, as round(100 * sqrt(inches)); green = the part of it that was snow (`sf` against `tp`), blue = how much of the
       time it fell as sleet or freezing rain (`ptype` at the start, middle and end of the 6 h, or start and end after hour 144),
-      both 0 to 255. Snow is in 15 steps and lightly smoothed, weighted by water, so one stray cell doesn't break a rain and snow
-      line. Ice is all or nothing, where it is more than half the time, and never smoothed: the bands are a cell or two wide
+      both 0 to 255; `ptype` is on the 0.25 degree grid. Snow is in 15 steps and lightly smoothed, weighted by water, so one stray cell doesn't break a rain and snow
+      line. Ice is all or nothing, where it is more than half the time, and never smoothed away: the bands are a cell or two wide
   p   sea-level pressure in tenths of a hPa and t  1000-500 hPa thickness in m, "delta" int16 rows at 0.5 degree, lightly smoothed
-      (sea-level pressure is a guess under high ground, and raw contours there are noise), from the 0.25 degree files
+      (sea-level pressure is a guess under high ground, and raw contours there are noise), on the 0.25 degree grid; no t until "full"
   c   pressure centers [L or H, lon, lat, hPa]: the lowest or highest point within 5 degrees, away from the map's edge
-DIR/total.json: total snow from the same single run, every 6 h to hour 240, added up from the run's start two ways. Each 6 h of
+DIR/total.json: total snow from the same single run, every 6 h to hour 360, added up from the run's start two ways. Each 6 h of
 snow water (`sf`) is multiplied by a snow ratio, the average of the ratios at its two ends, worked out from the 0.25 degree
-temperature, wind and height on 7 pressure levels over the model's own 9 km ground:
+temperature, wind and height on 7 pressure levels over the model's own 9 km ground, so it waits for the 0.25 degree files:
   utah     the University of Utah's 2025 formula for western mountains (UTAH below), kept between 2 and 35: our limits, not the paper's
   kuchera  12 to 1 when the warmest air from the ground to 500 hPa is 271.16 K, 1 more a degree colder, 2 less a degree warmer
 Each frame's img is the picture DIR/total/<run>-<hour>.webp (lossless, 0.1 degree): red = the Utah total, green = the Kuchera total,
@@ -57,6 +63,7 @@ import argparse
 import base64
 import concurrent.futures as cf
 import datetime as dt
+import functools
 import json
 import math
 import os
@@ -71,9 +78,10 @@ FLOW_HOURS = list(range(0, 361, 12))
 TRACK = {"w": -152, "e": -92, "s": 25, "n": 57, "step": 0.25}
 FINE = {**TRACK, "step": 0.1}
 TRACK_HOURS = [*range(6, 145, 3), *range(150, 361, 6)]
+RUN_HOURS = [3, *TRACK_HOURS]       # hour 9 needs hour 3
 ICE = (3, 4, 8, 12)         # ptype (WMO table 4.201): freezing rain, mixed or ice, ice pellets, freezing drizzle
 WET = "tpg5"
-TOTAL_HOURS = list(range(0, 241, 6))
+TOTAL_HOURS = list(range(0, 361, 6))
 LEVELS = (1000, 925, 850, 700, 600, 500, 400)
 # Snow ratio from temperature (K) and wind speed (m/s) at 400 and 2400 m above the ground: Veals et al. 2025, Weather and Forecasting,
 # doi 10.1175/WAF-D-24-0233.1, the version fitted to GFS forecasts of hours 12 to 24 (theirs has none for ECMWF): start, T 400, T 2400, wind 400, wind 2400
@@ -90,6 +98,7 @@ ECAI = "https://storage.googleapis.com/ecmwf-open-data/{d:%Y%m%d}/{d:%H}z/aifs-e
 AI_HOURS = list(range(0, 361, 24))
 EC1 = "https://storage.googleapis.com/ecmwf-open-data/{d:%Y%m%d}/{d:%H}z/ifs/0p25/oper/{d:%Y%m%d%H}0000-{f}h-oper-fc"
 EC01 = "https://storage.googleapis.com/ecmwf-open-data/{d:%Y%m%d}/{d:%H}z/ifs/0p1/oper/{d:%Y%m%d%H}0000-{f}h-oper-fc-sfc"
+FAST = "https://openmeteo.s3.amazonaws.com/data_spatial/ecmwf_ifs/{d:%Y/%m/%d/%H}00Z/"
 NBM = "https://noaa-nbm-grib2-pds.s3.amazonaws.com/blend.{d:%Y%m%d}/{d:%H}/core/blend.t{d:%H}z.core.f{f:03d}.co.grib2"
 UTC = dt.timezone.utc
 SNOW_SCALE = 0.2
@@ -200,15 +209,18 @@ def crop(v, lat, lon, box=FLOW):
     return v[np.ix_(j, i)]
 
 
-def flow(out, now, force, run=None):
+def newest_flow(now, run=None):
+    """(the newest whole 00z or 12z ensemble run, or the one asked for if it is; its flow_index())."""
     want = run or now.replace(minute=0, second=0, microsecond=0, hour=now.hour // 12 * 12)
     for k in range(1 if run else 5):
-        run = want - dt.timedelta(hours=12 * k)
-        idx = flow_index(run)
-        if idx:
-            break
-    else:
-        raise RuntimeError("no complete ECMWF ensemble run " + (iso(want) if k == 0 else "in the last 60 h"))
+        r = want - dt.timedelta(hours=12 * k)
+        if idx := flow_index(r):
+            return r, idx
+    raise RuntimeError("no complete ECMWF ensemble run " + (iso(run) if run else "in the last 60 h"))
+
+
+def flow(out, now, force, run=None):
+    run, idx = newest_flow(now, run)
     if old_run(out / "flow.json") == iso(run) and not force:
         print("flow: already has", iso(run))
         return
@@ -368,12 +380,17 @@ def flow_ai(out, now, force, run=None):
 
 
 # ------------------------------------------------------------------ storm track
-def water_picture(tp, sf, kinds):
-    """6 h water (inches), the part of it that fell as snow, and the ptype fields met on the way -> RGB bytes; see the header."""
+def icy(kinds):
+    """Where the ptype fields met on the way say ice more than half the time there was anything."""
+    import numpy as np
+    k = np.stack([np.round(np.nan_to_num(x)).astype(int) for x in kinds])
+    return np.isin(k, ICE).sum(0) * 2 > (k > 0).sum(0)
+
+
+def water_picture(tp, sf, ice):
+    """6 h water (inches), the part of it that fell as snow, and where it was ice -> RGB bytes; see the header."""
     import numpy as np
     tp, sf = np.maximum(tp, 0), np.maximum(sf, 0)
-    k = np.stack([np.round(np.nan_to_num(x)).astype(int) for x in kinds])
-    ice = np.isin(k, ICE).sum(0) * 2 > (k > 0).sum(0)
     w = np.where(tp >= .004, tp, 0) + 1e-7                       # dry cells take their wet neighbours' kind, a few cells out
     snow = smooth(w * np.minimum(sf / np.maximum(tp, 1e-9), 1) * (w > 1e-6), 3) / smooth(w, 3)
     near = smooth((w > 1e-6).astype(float), 3) > 0
@@ -424,21 +441,155 @@ def ec_fields(base, want, run, h, box):
     return out
 
 
-def track_hour(job):
-    """One hour of the run, in its own process: reading a global 9 km field takes over a second."""
+class Remote:
+    """A file on the web as omfiles reads one. It asks for a grid in pieces of about 1.5 kB, so each request brings the next 1 MB along."""
+
+    def __init__(self, url):
+        self.url, self.at, self.b, self.n = url, 0, b"", None
+
+    def size(self, path):
+        if self.n is None:
+            for k in range(4):
+                try:
+                    with urllib.request.urlopen(urllib.request.Request(self.url, method="HEAD"), timeout=30) as r:
+                        self.n = int(r.headers["Content-Length"])
+                    break
+                except OSError:
+                    if k == 3:
+                        raise
+                    time.sleep(2 * 2 ** k)
+        return self.n
+
+    def cat_file(self, path, start=None, end=None, **_):
+        if not self.at <= start <= end <= self.at + len(self.b):
+            b = get(self.url, (start, min(max(end, start + 2 ** 20), self.size(None)) - 1), wait=30)
+            if b is None:
+                raise OSError(f"{self.url} is gone")
+            self.at, self.b = start, b
+        return self.b[start - self.at:end - self.at]
+
+
+@functools.lru_cache(1)
+def native_rows():
+    """The model's own grid (O1280: 2,560 rows from the north, 4 more points in each to the equator): (latitude, points, first index) of the
+    northern half's rows."""
+    import numpy as np
+    n = 4 * np.arange(1, 1281) + 16
+    return np.degrees(np.arcsin(-np.polynomial.legendre.leggauss(2560)[0][:1280])), n, np.cumsum(n) - n
+
+
+@functools.lru_cache(4)
+def native_cells(w, e, s, n, step):
+    """The four of the model's own points around each cell of a box, and their weights: (first index, last index + 1, [4, y, x] from the
+    first, weights)."""
+    import numpy as np
+    lat, count, first = native_rows()
+    y, x = np.arange(n, s - 1e-6, -step), np.arange(w, e + 1e-6, step) % 360
+    up = np.searchsorted(-lat, -y, side="right") - 1            # the row just north of each of the box's
+    f = (lat[up] - y) / (lat[up] - lat[up + 1])
+    ids, ws = [], []
+    for row, part in ((up, 1 - f), (up + 1, f)):
+        at = x[None] / 360 * count[row][:, None]
+        i = np.floor(at).astype(int)
+        for k, q in ((i, 1 - (at - i)), (i + 1, at - i)):
+            ids.append(first[row][:, None] + k % count[row][:, None])
+            ws.append(part[:, None] * q)
+    lo, hi = int(first[up.min()]), int(first[up.max() + 1] + count[up.max() + 1])
+    return lo, hi, np.stack(ids) - lo, np.stack(ws)
+
+
+def native(url, want):
+    """{name: the box} for want {name: box} out of one of Open-Meteo's files."""
+    import numpy as np
+    from omfiles import OmFileReader
+    f, out = OmFileReader.from_fsspec(Remote(url), url), {}
+    for name, box in want.items():
+        lo, hi, ids, ws = native_cells(*(box[k] for k in ("w", "e", "s", "n", "step")))
+        g = f.get_child_by_name(name)
+        if g.shape[-1] != 6599680:
+            raise ValueError(f"{url}: not the grid this expects, {g.shape}")
+        out[name] = (np.asarray(g[0, lo:hi], "f8")[ids] * ws).sum(0)
+        if not np.isfinite(out[name]).all():
+            raise ValueError(f"{url}: {name} has a hole in it")
+    return out
+
+
+def fast_hours(run):
+    """The forecast hours Open-Meteo holds of a run, if all of it is there, or None; None too when it doesn't answer: ECMWF's own files are next."""
+    try:
+        m = json.loads(get(FAST.format(d=run) + "meta.json", tries=2, wait=20) or b"{}")
+    except (RuntimeError, ValueError) as e:
+        print(f"::warning::Open-Meteo's copy of the European run: {e}", file=sys.stderr)
+        return None
+    if not m.get("completed") or m.get("reference_time") != f"{run:%Y-%m-%dT%H:%M:%SZ}" or not {"precipitation", "snowfall_water_equivalent",
+                                                                                               "pressure_msl"} <= set(m.get("variables", ())):
+        return None
+    hours = sorted(round((when(v) - run).total_seconds() / 3600) for v in m["valid_times"])
+    return hours if {0, *RUN_HOURS} <= set(hours) else None
+
+
+def water_hour(job):
+    """The water and snow water (inches) at hour h, in its own process: since the run's start from ECMWF, since the hour before in RUN_HOURS
+    from Open-Meteo (whose files hold what fell since the file before: `hours`), which has the pressure (hPa) too."""
+    run, h, hours = job
+    if hours is None:
+        v = ec_fields(EC01.format(d=run, f=h), {("tp", None): "tp", ("sf", None): "sf"}, run, h, FINE)
+        return {k: x * 39.3701 for k, x in v.items()}
+    out = {"tp": 0, "sf": 0}
+    for x in hours:
+        v = native(f"{FAST.format(d=run)}{run + dt.timedelta(hours=x):%Y-%m-%dT%H%M}.om",
+                   {"precipitation": FINE, "snowfall_water_equivalent": FINE} | ({"pressure_msl": TRACK} if x == h else {}))
+        out["tp"], out["sf"] = out["tp"] + v["precipitation"] / 25.4, out["sf"] + v["snowfall_water_equivalent"] / 25.4
+    return out | {"msl": v["pressure_msl"] / 100}
+
+
+@functools.lru_cache(1)
+def water(run):
+    """{hour: {"tp", "sf": inches since the run's start on the FINE box, "msl": hPa on the TRACK box, from Open-Meteo only}}, for the storm track
+    and the total snow alike, so that a run is read once."""
+    hours = fast_hours(run)
+    try:
+        return read_water(run, hours)
+    except Exception as e:  # noqa: BLE001  whatever went wrong there, ECMWF's own files may be in
+        if not hours or get(EC01.format(d=run, f=TRACK_HOURS[-1]) + ".index") is None:
+            raise
+        print(f"::warning::Open-Meteo's copy of {iso(run)} can't be read, so ECMWF's is: {type(e).__name__}: {e}", file=sys.stderr)
+        return read_water(run, None)
+
+
+def read_water(run, hours):
+    out, last = {}, 0
+    jobs = [(run, h, hours and [x for x in hours if (RUN_HOURS[k - 1] if k else 0) < x <= h]) for k, h in enumerate(RUN_HOURS)]
+    if hours:                       # worked out once, before the processes start: it takes seconds
+        for box in (FINE, TRACK):
+            native_cells(*(box[k] for k in ("w", "e", "s", "n", "step")))
+    with cf.ProcessPoolExecutor(8 if hours else os.cpu_count()) as ex:
+        for (_, h, _), v in zip(jobs, ex.map(water_hour, jobs)):
+            if hours and last:
+                v |= {k: v[k] + out[last][k] for k in ("tp", "sf")}
+            out[h] = {k: x.astype("f4") for k, x in v.items()}
+            last = h
+    print("water:", iso(run), "from", "Open-Meteo" if hours else "ECMWF's 0.1 degree files")
+    return out
+
+
+def upper_hour(job):
+    """One hour of the 0.25 degree fields the storm track needs, in its own process."""
     run, h = job
-    v = ec_fields(EC01.format(d=run, f=h), {("tp", None): "tp", ("sf", None): "sf", ("ptype", None): "kind"}, run, h, FINE)
-    if h in TRACK_HOURS:
-        v |= ec_fields(EC1.format(d=run, f=h), {("msl", None): "msl", ("gh", "1000"): "z1000", ("gh", "500"): "z500"}, run, h, TRACK)
-    return v
+    return ec_fields(EC1.format(d=run, f=h), {("ptype", None): "kind", ("msl", None): "msl", ("gh", "1000"): "z1000", ("gh", "500"): "z500"}, run, h, TRACK)
 
 
-def newest_single(now, run=None):
-    """The newest 00z or 12z high-resolution run posted to its last hour (or the one asked for, if it is)."""
+def has_upper(run):
+    """Are ECMWF's 0.25 degree files posted to the run's last hour?"""
+    return get(EC1.format(d=run, f=TRACK_HOURS[-1]) + ".index") is not None
+
+
+def newest_single(now, run=None, upper=False):
+    """The newest 00z or 12z high-resolution run posted to its last hour (or the one asked for, if it is); upper: with its upper air."""
     want = run or now.replace(minute=0, second=0, microsecond=0, hour=now.hour // 12 * 12)
     for k in range(1 if run else 5):
         r = want - dt.timedelta(hours=12 * k)
-        if all(get(x.format(d=r, f=TRACK_HOURS[-1]) + ".index") for x in (EC01, EC1)):
+        if (not upper or has_upper(r)) and (fast_hours(r) or (has_upper(r) and get(EC01.format(d=r, f=TRACK_HOURS[-1]) + ".index"))):
             return r
     raise RuntimeError("no complete ECMWF high-resolution run " + (iso(run) if run else "in the last 60 h"))
 
@@ -453,33 +604,34 @@ def pictures(out, name):
 def track(out, now, force, run=None):
     import numpy as np
     from PIL import Image
-    run = newest_single(now, run)
-    if old_run(out / "track.json") == iso(run) and not force:
-        print("track: already has", iso(run))
+    run, held = newest_single(now, run), old_run(out / "track.json")
+    full = has_upper(run)
+    # held can be the newer one: with Open-Meteo down, ECMWF's own files are hours behind the run already drawn from it
+    if held and not force and (held > iso(run) or held == iso(run) and (not full or json.loads((out / "track.json").read_text()).get("full", True))):
+        print("track: already has", held)
         return
-    pics, frames, seen = pictures(out, "track"), [], {}
-    hours = sorted({3, *TRACK_HOURS})
-    with cf.ProcessPoolExecutor(os.cpu_count()) as ex:
-        for h, v in zip(hours, ex.map(track_hour, [(run, h) for h in hours])):
-            seen[h] = {"tp": v["tp"] * 39.3701, "sf": v["sf"] * 39.3701, "kind": v["kind"]}       # m of water since the start -> inches
-            if h not in TRACK_HOURS:
-                continue
-            six = {k: seen[h][k] - (seen[h - 6][k] if h > 6 else 0) for k in ("tp", "sf")}
-            kinds = [seen[x]["kind"] for x in (h - 6, h - 3, h) if x in seen]
-            for x in [x for x in seen if x < h - 6]:
-                del seen[x]
-            p, thick = smooth(v["msl"] / 100, 4), smooth(v["z500"] - v["z1000"], 2)
-            if not 900 < p.min() < p.max() < 1080 or not 4600 < thick.min() < thick.max() < 6100 or six["tp"].max() > 15:
-                raise ValueError(f"values out of range at {h} h")
-            name = f"track/{run:%Y%m%d%H}-{h:03d}.webp"
-            Image.fromarray(water_picture(six["tp"], six["sf"], kinds)).save(pics.parent / name, lossless=True, quality=80, method=4)
-            frames.append({"h": h, "img": name, "p": pack_delta(p[::2, ::2] * 10), "t": pack_delta(thick[::2, ::2]), "c": centers(p, TRACK)})
-    ny, nx = six["tp"].shape
+    fell, pics, frames, air = water(run), pictures(out, "track"), [], {}
+    ny, nx = fell[6]["tp"].shape
+    y, x = np.mgrid[:ny, :nx] * FINE["step"] / TRACK["step"]
+    if full:
+        with cf.ProcessPoolExecutor(os.cpu_count()) as ex:
+            air = dict(zip(RUN_HOURS, ex.map(upper_hour, [(run, h) for h in RUN_HOURS])))
+    for h in TRACK_HOURS:
+        six = {k: fell[h][k] - (fell[h - 6][k] if h > 6 else 0) for k in ("tp", "sf")}
+        ice = between(icy([air[q]["kind"] for q in (h - 6, h - 3, h) if q in air]).astype("f4"), x, y) > .5 if full else np.zeros((ny, nx), bool)
+        p = smooth(air[h]["msl"] / 100 if full else fell[h]["msl"].astype("f8"), 4)
+        thick = smooth(air[h]["z500"] - air[h]["z1000"], 2) if full else None
+        if not 900 < p.min() < p.max() < 1080 or full and not 4600 < thick.min() < thick.max() < 6100 or six["tp"].max() > 15:
+            raise ValueError(f"values out of range at {h} h")
+        name = f"track/{run:%Y%m%d%H}-{h:03d}{'-full' if full else ''}.webp"
+        Image.fromarray(water_picture(six["tp"], six["sf"], ice)).save(pics.parent / name, lossless=True, quality=80, method=4)
+        frames.append({"h": h, "img": name, "p": pack_delta(p[::2, ::2] * 10), "c": centers(p, TRACK)}
+                      | ({"t": pack_delta(thick[::2, ::2])} if full else {}))
     (out / "track.json").write_text(json.dumps(
-        {"run": iso(run), "made": iso(now), "w": TRACK["w"], "n": TRACK["n"], "step": FINE["step"], "nx": nx, "ny": ny,
+        {"run": iso(run), "made": iso(now), "full": full, "w": TRACK["w"], "n": TRACK["n"], "step": FINE["step"], "nx": nx, "ny": ny,
          "lines": {"step": 2 * TRACK["step"], "nx": p[::2, ::2].shape[1], "ny": p[::2, ::2].shape[0]},
-         "source": "ECMWF IFS high-resolution run, open data, CC BY 4.0", "frames": frames}, separators=(",", ":")))
-    print("track: wrote", iso(run))
+         "source": "ECMWF IFS high-resolution run, open data, CC BY 4.0; 9 km fields by Open-Meteo", "frames": frames}, separators=(",", ":")))
+    print("track: wrote", iso(run), "" if full else "(no ice or thickness yet)")
 
 
 # ------------------------------------------------------------------ total snow
@@ -515,7 +667,7 @@ def spot(p, box):
 
 
 def total_hour(job):
-    """One hour of the run -> (snow water since the start in inches, Utah ratio, Kuchera ratio) on the map and [site] at the stakes."""
+    """One hour of the run -> (Utah ratio, Kuchera ratio) on the map and [site] at the stakes."""
     import numpy as np
     run, h, ground = job
     v = ec_fields(EC1.format(d=run, f=h), {(p, str(l)): (p, l) for p in ("t", "u", "v", "gh") for l in LEVELS}, run, h, TRACK)
@@ -523,13 +675,19 @@ def total_hour(job):
     if not 170 < t.min() < t.max() < 340 or not (np.diff(z, axis=0) > 0).all():
         raise ValueError(f"temperatures or heights out of range at {h} h")
     col = (t, np.hypot(u, w), z)
-    water = np.maximum(ec_fields(EC01.format(d=run, f=h), {("sf", None): "sf"}, run, h, FINE)["sf"], 0) * 39.3701 if h else ground * 0
     ny, nx = ground.shape
     y, x = np.mgrid[:ny, :nx] * FINE["step"] / TRACK["step"]
-    out = np.stack([water, *ratios(*(between(a, x, y) for a in col), ground)]).astype("f4")
-    at = np.array([[between(water, *spot(SITES[c], FINE)),
-                    *ratios(*(between(a, *spot(SITES[c], TRACK)) for a in col), ft * .3048)] for c, ft in STAKE.items()])
-    return out, at
+    out = np.stack(ratios(*(between(a, x, y) for a in col), ground)).astype("f4")
+    return out, np.array([ratios(*(between(a, *spot(SITES[c], TRACK)) for a in col), ft * .3048) for c, ft in STAKE.items()])
+
+
+def model_ground(run):
+    """The height of the model's own ground, m. It doesn't change, and its file is among the last a run posts: the newest one there is."""
+    for k in range(6):
+        r = run - dt.timedelta(hours=12 * k)
+        if get(EC01.format(d=r, f=0) + ".index"):
+            return ec_fields(EC01.format(d=r, f=0), {("z", None): "z"}, r, 0, FINE)["z"] / 9.80665
+    raise RuntimeError("no file with the model's ground in the last 60 h")
 
 
 def add_up(before, now, total):
@@ -542,23 +700,24 @@ def add_up(before, now, total):
 def total(out, now, force, run=None):
     import numpy as np
     from PIL import Image
-    run = newest_single(now, run)
-    if old_run(out / "total.json") == iso(run) and not force:
-        print("total: already has", iso(run))
+    run, held = newest_single(now, run, upper=True), old_run(out / "total.json")
+    if held and not force and (held > iso(run) or held == iso(run) and json.loads((out / "total.json").read_text())["frames"][-1]["h"] == TOTAL_HOURS[-1]):
+        print("total: already has", held)
         return
-    ground = ec_fields(EC01.format(d=run, f=0), {("z", None): "z"}, run, 0, FINE)["z"] / 9.80665
+    ground, fell = model_ground(run), water(run)
     if not -300 < ground.min() < 100 or not 3000 < ground.max() < 4400:
         raise ValueError("the model's ground is out of range")
     pics, frames, sites, last = pictures(out, "total"), [], {c: [] for c in STAKE}, None
     with cf.ProcessPoolExecutor(os.cpu_count()) as ex:
         for h, (a, s) in zip(TOTAL_HOURS, ex.map(total_hour, [(run, h, ground) for h in TOTAL_HOURS])):
-            s = s.T
+            w = np.maximum(fell[h]["sf"], 0) if h else ground * 0
+            a, s = np.stack([w, *a]), np.stack([[between(w, *spot(SITES[c], FINE)) for c in STAKE], *s.T])
             if last is None:
                 last, sums = (a, s), [np.zeros(a.shape), np.zeros(s.shape)]
                 continue
             sums = [add_up(p, q, t) for p, q, t in zip(last, (a, s), sums)]
             last = a, s
-            if not 0 < sums[0][2].max() < 40:
+            if not 0 < sums[0][2].max() < 60:
                 raise ValueError(f"snow water out of range at {h} h")
             name = f"total/{run:%Y%m%d%H}-{h:03d}.webp"
             rgb = np.stack([np.minimum(np.round(255 * np.sqrt(x / most)), 255) for x, most in zip(sums[0], (150, 150, 15))], -1)
@@ -568,7 +727,7 @@ def total(out, now, force, run=None):
                 sites[c].append([round(float(x[0]), 1), round(float(x[1]), 1), round(float(x[2]), 2)])
     (out / "total.json").write_text(json.dumps(
         {"run": iso(run), "made": iso(now), "w": FINE["w"], "n": FINE["n"], "step": FINE["step"], "nx": ground.shape[1], "ny": ground.shape[0],
-         "source": "ECMWF IFS high-resolution run, open data, CC BY 4.0; ratio of Veals et al. 2025", "sites": sites, "frames": frames},
+         "source": "ECMWF IFS high-resolution run, open data, CC BY 4.0; 9 km fields by Open-Meteo; ratio of Veals et al. 2025", "sites": sites, "frames": frames},
         separators=(",", ":")))
     print("total: wrote", iso(run))
 
@@ -645,19 +804,25 @@ def posted(run, f):
         return False
 
 
-def snow(out, now, force, run=None):
-    import numpy as np
+def newest_snow(now, have=None, run=None):
+    """The newest NBM run posted through its last whole morning, or the one asked for if it is. have: a run known to be whole."""
     want = run or now.replace(minute=0, second=0, microsecond=0)
     for k in range(1 if run else 36):
-        run = want - dt.timedelta(hours=k)
-        days = snow_hours(run)
-        if not posted(run, days[-1][1][-1][1]):
+        r = want - dt.timedelta(hours=k)
+        days = snow_hours(r)
+        if not posted(r, days[-1][1][-1][1]):
             continue
         # NOAA doesn't always post the hours in order: until they are all there, the run before is the newest
-        if all(old_run(out / f"snow-{k}.json") == iso(run) for k in REGIONS) or all(posted(r, f) for _, ps in days for r, f in ps if r == run):
-            break
-    else:
-        raise RuntimeError("no complete NBM run " + (iso(want) if k == 0 else "in the last 36 h"))
+        if have == iso(r) or all(posted(q, f) for _, ps in days for q, f in ps if q == r):
+            return r
+    raise RuntimeError("no complete NBM run " + (iso(run) if run else "in the last 36 h"))
+
+
+def snow(out, now, force, run=None):
+    import numpy as np
+    held = {old_run(out / f"snow-{k}.json") for k in REGIONS}
+    run = newest_snow(now, held.pop() if len(held) == 1 else None, run)
+    days = snow_hours(run)
     names = [out / f"snow-{k}.json" for k in REGIONS]
     if all(old_run(p) == iso(run) for p in names) and not force:
         print("snow: already has", iso(run))
