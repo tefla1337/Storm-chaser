@@ -93,7 +93,7 @@ their own block and files, in no other count (the script's header). Tests: `pyth
 landed closer to the report. Definition: the script's header, same name. Tests: `python3 pipeline/test_moved_off_nbm.py`.
 **Decision log (Dec 21):** the same script grades `live/decisions.csv` and counts `live/reported_check.csv` in the scorecard's
 last section; `score_forecasts.py --spot-check [date]` prints a day's drawn rows, offline. Rules: its header,
-"Decision log". Tests: `python3 pipeline/test_decision_log.py`.
+"Decision log". A change of resort on the ski morning gets its own table there (header, "The 5 am pick"). Tests: `python3 pipeline/test_decision_log.py`.
 Expert and outside-model rows (decided Dec 17; rows issued from Dec 18 count; what they hold: `SCAN.md` Write
 step 4, "Expert rows"; scoring rules: the script's header): `opensnow`, `nws`, `steenburgh` and `linden` rows each get a block, `opensnow-model` sits in a
 block beside NBM, each with our slices on its own rows (same status and first-reading rule); snow only, paired
