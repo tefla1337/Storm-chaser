@@ -235,34 +235,45 @@ def test_the_form_and_the_filing_script_agree():
 
 def test_the_go_page():
     """app.js goPage() on its worked example, run by node: what is missing reads "Not read", never none or 0; another day's file says so first; gauge and
-    forecast stay apart; the words for an hour on the road."""
+    forecast stay apart; the drive is app_drive.py's words, only for the same day; the storm map's words are copied and never change the pick."""
     if not shutil.which("node"):
         return
     js = (HERE.parent / "app" / "app.js").read_text(encoding="utf-8")
     pick = lambda a, b: js[js.index(a):js.index(b, js.index(a))]
-    code = (pick("  const $ =", "  const ago =") + pick("  const goSpan =", "  function go()") + """
-      const e = JSON.parse(process.argv[1]), at = (iso) => { Date.now = () => Date.parse(iso); }, copy = () => structuredClone(e), out = {};
+    code = (pick("  const $ =", "  const ago =") + "const addEventListener = () => 0;" + pick("  const goSpan =", "  function go()") + """
+      const e = { ...JSON.parse(process.argv[1]), road: JSON.parse(process.argv[2]) }, at = (iso) => { Date.now = () => Date.parse(iso); }, copy = () => structuredClone(e), out = {};
       at("2026-12-22T10:55Z"); out.day = goPage(e);
       at("2026-12-23T10:55Z"); out.late = goPage(e);
       at("2026-12-22T10:55Z");
-      let x = copy(); x.resorts[1].gauge_in = null; delete x.resorts[1].more["9"]; x.drive.places[0].hours.hrrr[0] = null; out.gap = goPage(x);
+      let x = copy(); x.resorts[1].gauge_in = null; delete x.resorts[1].more["9"]; out.gap = goPage(x);
       x = copy(); x.resorts[1].stake = { in: [3, 5], since: "5:20 pm" }; out.stake = goPage(x);
       x = copy(); x.pick.call = "SKIP"; out.off = goPage(x);
       x = copy(); x.pick.why = "<img src=x>"; x.rival.url = "javascript:alert(1)"; out.safe = goPage(x);
-      out.road = [[0, 0], [0, 0.04], [0.01, 0.08], [0, 0.2], [0.1, 0.1], [0.3, 0.43], [0.66, 0.47], [null, 0.3]].map(([a, b]) => roadHour(a, b));
+      x = copy(); x.road.day = "2026-12-21"; out.nodrive = goPage(x);
+      x = copy(); x.road.trips.CABTP.up.spots[1].road = "unknown"; x.road.trips.CABTP.up.spots[2].road = "clear"; x.road.trips.CABTP.up.spots[3].falling = null; out.unknown = goPage(x);
+      x = copy(); x.where.maps.CABTP.say = "<b>Elsewhere</b>"; x.where.maps.CABTP.pic = "https://x.example/a.png"; delete x.where.maps.CO070; out.map = goPage(x);
+      x = copy(); x.where = null; out.nomap = goPage(x);
       out.span = [[0, 0], [0, 0.5], [2, 2]].map((v) => goSpan(v));
       process.stdout.write(JSON.stringify(out));""")
     example = (HERE.parent / "app" / "assets" / "go-dec22.json").read_text(encoding="utf-8")
-    out = json.loads(subprocess.run(["node", "-e", code, example], capture_output=True, text=True, check=True).stdout)
+    drive = (HERE.parent / "app" / "assets" / "drive-dec22.json").read_text(encoding="utf-8")
+    out = json.loads(subprocess.run(["node", "-e", code, example, drive], capture_output=True, text=True, check=True).stdout)
     text = lambda k: re.sub(r"<[^>]+>", " ", out[k])
     assert "Not today's" not in text("day") and text("late").split()[:2] == ["Not", "today's."]
     assert "as of 3:50 am" in text("day") and "Leave by 5:15" in text("day") and "Snow stakes: not read" in text("day")
-    assert text("day").count("Not read") == 1 and text("gap").count("Not read") == 4      # the foot's heading; then the gauge, the 9 am range and the hour too
+    assert text("day").count("Not read") == 1 and text("gap").count("Not read") == 3      # the foot's heading; then the gauge and the 9 am range too
     assert '3–5"' in text("stake") and "since 5:20 pm" in text("stake") and text("stake").count("Not read") == 3
     assert "Stay home" in text("off") and "Leave" not in text("off")
-    assert "<img" not in out["safe"] and "javascript:" not in out["safe"]
-    assert [r[1] for r in out["road"]] == ["None", "Flurries", "Flurries", "Maybe", "Snow", "Snow", "Snow", "Not read"], out["road"]
-    assert out["road"][3][2] == 'up to 0.2"' and out["road"][5][2] == '0.3–0.4"'
+    assert "<img src=x>" not in out["safe"] and "javascript:" not in out["safe"]
+    d, w = json.loads(drive), json.loads(example)["where"]
+    for x in (d["denver"]["says"], *(d["trips"][k][way]["says"] for k in ("CABTP", "CO070") for way in ("up", "home")), w["general"], *(w["maps"][k][f] for k in w["maps"] for f in ("head", "say", "care"))):
+        assert re.sub(r"[\"']", "", x) in re.sub(r"&#\d+;|&\w+;|[\"']", "", text("day")), x      # word for word
+    assert "Berthoud Pass  Steady  Snow likely  –" in re.sub(r"\s{2,}", "  ", text("day")) and "Same road to Empire, 5:55" in text("day")
+    assert "not read" in text("nodrive") and "Snow likely" not in text("nodrive") and d["denver"]["says"][:14] not in text("nodrive")
+    assert re.search(r"Golden\s+Light\s+Unknown\s+Dry", text("unknown")) and re.search(r"Idaho Springs\s+Light\s+Clear\s+Snow", text("unknown")) and re.search(r"Empire turnoff\s+Not read", text("unknown"))
+    assert "<b>Elsewhere" not in out["map"] and "x.example" not in out["map"] and "No map read for Copper" in text("map")
+    top = lambda k: out[k][: out[k].index("The drive")]
+    assert top("map") == top("nomap") == top("day") and "Where to ski" not in text("nomap") and "never tested on the hill" in text("day")
     assert out["span"] == ["None", '0–0.5"', 'about 2"']
     assert not re.search(r"roads? (is|are) clear", js, re.I)
 

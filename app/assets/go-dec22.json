@@ -12,11 +12,15 @@
  },
  "rival": {
   "name": "Copper",
-  "say": "Copper is just as good. Its 5:00 report decides, before you turn off I-70 at Empire.",
+  "say": "Copper is just as good. Its 5:00 report decides, before Empire.",
   "button": "Copper's report",
-  "url": "https://www.coppercolorado.com/the-mountain/conditions-weather/snow-report"
+  "url": "https://www.coppercolorado.com/the-mountain/conditions-weather/snow-report",
+  "site": "CO070"
  },
- "gauge": ["4 pm", "3 am"],
+ "gauge": [
+  "4 pm",
+  "3 am"
+ ],
  "from": "3 am",
  "resorts": [
   {
@@ -24,9 +28,18 @@
    "name": "Winter Park",
    "gauge_in": 4,
    "more": {
-    "9": [0.5, 1.5],
-    "12": [1, 2.5],
-    "16": [3, 3.5]
+    "9": [
+     0.5,
+     1.5
+    ],
+    "12": [
+     1,
+     2.5
+    ],
+    "16": [
+     3,
+     3.5
+    ]
    },
    "tapers": "about 9 pm",
    "stake": null
@@ -36,9 +49,18 @@
    "name": "Copper",
    "gauge_in": 5,
    "more": {
-    "9": [0.5, 1],
-    "12": [2, 2],
-    "16": [2.5, 3]
+    "9": [
+     0.5,
+     1
+    ],
+    "12": [
+     2,
+     2
+    ],
+    "16": [
+     2.5,
+     3
+    ]
    },
    "tapers": "about 4 pm",
    "stake": null
@@ -48,73 +70,24 @@
    "name": "A-Basin",
    "gauge_in": 2,
    "more": {
-    "9": [1, 1.5],
-    "12": [2, 2.5],
-    "16": [3, 4]
+    "9": [
+     1,
+     1.5
+    ],
+    "12": [
+     2,
+     2.5
+    ],
+    "16": [
+     3,
+     4
+    ]
    },
    "tapers": "about 5 pm",
    "stake": null
   }
  ],
  "drive": {
-  "say": "Denver dry at the last reading, flurries possible. Snow from Floyd Hill up by 6 am.",
-  "places": [
-   {
-    "name": "Denver",
-    "now": "No snow at the airport at 2:53 am, or in Broomfield at 3:35",
-    "temp_f": [27, 31],
-    "hours": {
-     "from": 4,
-     "hrrr": [0.0, 0.0, 0.0, 0.01, 0.01],
-     "nbm": [0.04, 0.04, 0.04, 0.08, 0.08]
-    },
-    "home": {
-     "hrrr": 0.04,
-     "nbm": 0.08
-    }
-   },
-   {
-    "name": "Floyd Hill",
-    "temp_f": [10, 19],
-    "hours": {
-     "from": 4,
-     "hrrr": [0.0, 0.01, 0.33, 0.55, 0.51],
-     "nbm": [0.28, 0.28, 0.35, 0.43, 0.47]
-    },
-    "home": {
-     "hrrr": 0.38,
-     "nbm": 0.68
-    }
-   },
-   {
-    "name": "Berthoud Pass",
-    "now": "No snow at the pass station at 3:35 am, light snow at 3:15",
-    "temp_f": [-2, 3],
-    "hours": {
-     "from": 4,
-     "hrrr": [0.0, 0.0, 0.04, 0.66, 0.63],
-     "nbm": [0.2, 0.28, 0.43, 0.47, 0.39]
-    },
-    "home": {
-     "hrrr": 1.97,
-     "nbm": 0.64
-    }
-   },
-   {
-    "name": "Eisenhower Tunnel",
-    "on": "for Copper, A-Basin",
-    "temp_f": [-3, 9],
-    "hours": {
-     "from": 4,
-     "hrrr": [0.0, 0.0, 0.0, 0.26, 0.76],
-     "nbm": [0.08, 0.16, 0.39, 0.31, 0.43]
-    },
-    "home": {
-     "hrrr": 1.3,
-     "nbm": 0.52
-    }
-   }
-  ],
   "alert": {
    "what": "Winter weather advisory until 5 pm",
    "where": "I-70 from Georgetown to Vail Pass, and Berthoud Pass",
@@ -126,5 +99,35 @@
   "word": "Considerable",
   "where": "backcountry near Winter Park"
  },
- "unread": ["Snow stakes", "Any resort's morning report", "Road status: COtrip has it"]
+ "unread": [
+  "Snow stakes",
+  "Any resort's morning report",
+  "Road closures"
+ ],
+ "drive_file": "assets/drive-dec22.json",
+ "where": {
+  "general": "Flat light all day and snow until at least 4 pm at all three, more of it after 9 am than before. Trees close to a run give your eyes something to judge by.",
+  "maps": {
+   "CABTP": {
+    "map": "winterpark",
+    "day": 0,
+    "wind": 5,
+    "head": "Winter Park: where to ski while it snows",
+    "say": "Start at Mary Jane front bumps. It’s partly out of the southwest wind, so it may collect a little extra snow. Only Sober Englishman is open at Mary Jane front bumps today.",
+    "care": "Steep slopes that catch wind-blown snow can slide, even inside a resort. Ski them only once patrol has opened them, and keep a partner in sight.",
+    "pic": "assets/go-dec22-winterpark.webp",
+    "note": "Wind set by hand: southwest, as measured on Berthoud Pass from 5 to 9 pm. It then turned light and northerly, and the heaviest snow fell after that. Open runs are from Dec 23's list."
+   },
+   "CO070": {
+    "map": "copper",
+    "day": 0,
+    "wind": 4,
+    "head": "Copper: where to ski while it snows",
+    "say": "Start at Upper Enchanted Forest. It’s partly out of the south wind, so it may collect a little extra snow. If you can’t see, try the trees at the east side of Super Bee. The resort lists only Hallelujah Ridge as open at Upper Enchanted Forest today.",
+    "care": "Steep slopes that catch wind-blown snow can slide, even inside a resort. Ski them only once patrol has opened them, and keep a partner in sight. Ski the run beside the trees, not under them. Loose snow around a trunk can trap you.",
+    "pic": "assets/go-dec22-copper.webp",
+    "note": "Wind set by hand: south, as measured on top until about 11 pm, then light. Open runs are from Dec 23's list."
+   }
+  }
+ }
 }
