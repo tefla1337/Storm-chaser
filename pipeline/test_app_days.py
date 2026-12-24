@@ -250,7 +250,9 @@ def test_the_go_page():
       x = copy(); x.pick.call = "SKIP"; out.off = goPage(x);
       x = copy(); x.pick.why = x.read[0] = "<img src=x>"; x.rival.url = "javascript:alert(1)"; out.safe = goPage(x);
       x = copy(); x.road.day = "2026-12-21"; out.nodrive = goPage(x);
-      x = copy(); x.road.trips.CABTP.up.spots[1].road = "unknown"; x.road.trips.CABTP.up.spots[2].road = "clear"; x.road.trips.CABTP.up.spots[3].falling = null; out.unknown = goPage(x);
+      x = copy(); x.pick.leave = "4:45"; delete x.road.hours["2026-12-22T14:00Z"]; delete x.road.hours["2026-12-22T20:00Z"]; out.unknown = goPage(x);
+      x = copy(); x.pick.site = "SCEC2"; out.basin = goPage(x);
+      out.hour = [0.01, 0.04, 0.28, 0.31, 0.97, 1.2, null].map((v) => goHour(v).slice(1).join(" ").trim());
       x = copy(); x.where.maps.CABTP.say = "<b>Elsewhere</b>"; x.where.maps.CABTP.pic = "https://x.example/a.png"; delete x.where.maps.CO070; out.map = goPage(x);
       x = copy(); x.where = null; out.nomap = goPage(x);
       out.span = [[0, 0], [0, 0.5], [2, 2]].map((v) => goSpan(v));
@@ -270,11 +272,20 @@ def test_the_go_page():
     assert "Stay home" in text("off") and "Leave" not in text("off")
     assert "<img src=x>" not in out["safe"] and "javascript:" not in out["safe"]
     d, w = json.loads(drive), json.loads(example)["where"]
-    for x in (d["denver"]["says"], *(d["trips"][k][way]["says"] for k in ("CABTP", "CO070") for way in ("up", "home")), w["general"], *(w["maps"][k][f] for k in w["maps"] for f in ("head", "say", "care"))):
-        assert re.sub(r"[\"']", "", x) in re.sub(r"&#\d+;|&\w+;|[\"']", "", text("day")), x      # word for word
-    assert "Berthoud Pass  Steady  Snow likely  –" in re.sub(r"\s{2,}", "  ", text("day")) and "Same road to Empire, 5:55" in text("day")
-    assert "not read" in text("nodrive") and "Snow likely" not in text("nodrive") and d["denver"]["says"][:14] not in text("nodrive")
-    assert re.search(r"Golden\s+Light\s+Unknown\s+Dry", text("unknown")) and re.search(r"Idaho Springs\s+Light\s+Clear\s+Snow", text("unknown")) and re.search(r"Empire turnoff\s+Not read", text("unknown"))
+    flat = lambda k: " ".join(text(k).split())
+    same = lambda x: re.sub(r"&#\d+;|&\w+;|[\"']", "", x)
+    road = [d["trips"]["CABTP"][way]["says"].split(" Falling hardest")[0] for way in ("up", "home")]
+    for x in (d["denver"]["says"], *road, w["general"], *(w["maps"][k][f] for k in w["maps"] for f in ("head", "say", "care"))):
+        assert same(x) in same(text("day")), x      # word for word
+    assert "possible" in road[1] and "Falling hardest" not in text("day")
+    assert out["hour"] == ["None", 'Light under 0.1"', 'Light under 0.3"', 'Steady 0.3"', 'Steady under 1"', 'Heavy 1.2"', "No reading"]
+    assert 'Denver pass 5:15 Light under 0.1" Light under 0.1" Light under 0.1" Light under 0.1" None Pavement at 3:46: dry' in flat("day")      # 5 am's box is the hour ending 6
+    assert 'to Winter Park pass 6:18 Light under 0.3" Steady 0.4" Steady 0.5" Steady 0.4" Steady 0.4" Eisenhower' in flat("day")      # Berthoud has no sensor: another place's is not shown
+    assert re.findall(r'<div class="(\w* on)">', out["day"]) == ["l on", "l on", "s on", "s on"] and ' on">' not in out["unknown"][out["unknown"].index("The drive"):out["unknown"].index("Where to ski")]
+    assert 'Idaho Springs about 0.5" Berthoud Pass about 2" Eisenhower Tunnel about 1"' in flat("day") and "Loveland Pass" not in text("day")
+    assert flat("unknown").count("No reading") == 4 and flat("unknown").count("no reading") == 3 and "pass 5:15" not in text("unknown")
+    assert "Tunnel to Copper pass" in flat("basin") and "Loveland Pass to A-Basin pass 6:22" in flat("basin")
+    assert "not read" in text("nodrive") and "Driving home" not in text("nodrive") and d["denver"]["says"][:14] not in text("nodrive")
     assert "<b>Elsewhere" not in out["map"] and "x.example" not in out["map"] and "No map read for Copper" in text("map")
     top = lambda k: out[k][: out[k].index("The drive")]
     assert top("map") == top("nomap") == top("day") and "Where to ski" not in text("nomap") and "never tested on the hill" in text("day")
