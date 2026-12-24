@@ -28,6 +28,14 @@ Verdict  per cam, on blind readable mornings only:
 Use      PASS: a range in the message. THIN: the same, called experimental. FAIL: only a link to the cam.
 Fallback if fewer than 3 snowy blind mornings are readable: the 3:40 reading beside the resort's own hourly sensor ("New Snow" since 4 pm, branch obs,
          aspen/, from Dec 16; Mid Alt for Snowmass, N.Woods for Highlands), same marks. Description only: it cannot lift THIN to PASS.
+
+RESULT (Dec 23 2026; everything above was written before it). Snowmass THIN: 6 of 6 right, but all six were dry. Highlands FAIL: 5 of 6; its one snowy
+morning, Dec 15, was read 0 and reported 3 (in the Bowl). Both together FAIL. Dec 12 to 14 have no `reported` row (kind history), so they are not counted.
+Not blind, not counted (read, report): Snowmass Dec 16 1, 2; Dec 22 6, 7; Dec 23 0.5, 1. Highlands 1, 3; 6.5, 8; 0, 1.
+Fallback, "New Snow" 4 pm to 4 am: Dec 17 to 21 0 to 0.1" at both, read 0. Dec 22: Mid Alt 5.4, read 6; N.Woods 6.3, read 6.5. Dec 23: 0.4 and 0.2, read 0.5 and 0.
+So the picture can be read; whether it says what the REPORT will is not shown, and on all six not-blind mornings with a report the reading was the lower one.
+Departures: the player's robots.txt names ClaudeBot, Claude-Web and anthropic-ai as not allowed. That was read only after the frames, so none was
+fetched since, and don't rerun this on that site without its owner's yes. All frames were deleted.
 """
 import csv
 import pathlib

@@ -69,6 +69,17 @@ def one(words, *edits, f=None, n=None):
     return out
 
 
+def test_a_stake_reading_is_a_range_or_says_why_not():
+    row = "2026-12-24,copper,03:38,{},about 4:30 am Dec 23,early/5am,{}\n"
+    f = "live/stakes.csv"
+    for good in (row.format("5,6", ""), row.format(",", "dark")):
+        assert run((f, None, good)) == [], run((f, None, good))
+    for bad in (row.format("6,5", ""), row.format("5,", ""), row.format(",", "")):
+        one("low first", (f, None, bad))
+    one("not a number", (f, None, row.format("5-6,7", "")))
+    one("resort", (f, None, row.format("5,6", "").replace("copper", "coper")))
+
+
 def test_a_good_day_passes_and_an_odd_bullet_is_named():
     with mock.patch.object(socket.socket, "connect", side_effect=AssertionError("network")):
         assert run() == [], run()
