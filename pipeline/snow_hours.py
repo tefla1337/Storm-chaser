@@ -16,7 +16,9 @@ are clock times turned into UTC, so the day of a clock change has 23 or 25 h.
 WHICH RUN. A run counts once NOAA has posted the hours the page needs (the .idx file's Last-Modified). For each ski day and model:
 the run that reaches furthest into the day, the newest of those that reach equally far. Hours before that run started come from
 the newest 00/06/12/18z run that had started by then. Runs looked at: 00/06/12/18z (HRRR 48 h; NBM's hourly snow 48 h), and
-the ones that start before a storm-morning decision (EARLY: 3 and 4 am MT for HRRR, which reaches 18 h; 4 am MT for NBM).
+the ones that start before a storm-morning decision (EARLY: 2, 3 and 4 am MT for HRRR, which
+reaches 18 h; 2 and 4 am MT for NBM. The 2 am ones are for the early check at 3:40, SCAN-EARLY.md: up through the 4 pm close
+77 to 82 and 41 to 45 min after their start, Dec 13 to 23 2026).
 AMOUNTS. HRRR stores a run total, so an hour is the difference of two; NBM stores each hour. Over a missing HRRR hour the
 difference spans two hours: it counts in a window that holds both and in neither window when it straddles a cut. A window
 missing any hour is never printed as a total: it says how many hours it holds. A missing run is "missing", never 0.
@@ -55,7 +57,7 @@ SITES = {"CABTP": "Winter Park", "CO070": "Copper", "SCEC2": "A-Basin", "STORM":
          "CLN": "Alta", "JHRV": "Jackson (Rendezvous Bowl)"}
 HOURLY = ("CABTP", "CO070", "SCEC2", "STORM", "SMASS")   # the hour table: day-trip resorts only
 MODELS = {"hrrr": "HRRR", "nbm": "NBM"}
-EARLY = {"hrrr": (3, 4), "nbm": (4,)}   # local start hours; why: pipeline/README.md, "Snow by the hour"
+EARLY = {"hrrr": (2, 3, 4), "nbm": (2, 4)}   # local start hours; why: pipeline/README.md, "Snow by the hour"
 STALE_H = 10
 GAP_IN = 3.0
 SEASON = (11, 12, 1, 2, 3, 4, 5)

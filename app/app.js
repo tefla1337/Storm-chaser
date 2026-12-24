@@ -622,7 +622,7 @@
   const weekNote = () =>
     `<p class="small">From the National Weather Service forecast for each mountain. Nice: some sun, gusts under 30 mph, feels 5° or warmer. Rough: gusts of 45 or more, feels −18° or colder, rain, or flat light with wind or cold. ${D.runs.light ? "Light comes from the direct sun in the HRRR model for the first day or two; after that, " : ""}"${D.runs.light ? "f" : "F"}lat light likely" is our reading of the cloud and snow forecast. New snow doesn't count toward the word; 1" or more on the morning report (NBM) is written under it. Past the third day, treat it as a first look.</p>`;
   const written = () => {
-    const at = OLD?.at || D.updates?.at, // a 5 am check is saved too, but it leaves the words as they were
+    const at = OLD?.at || D.updates?.at, // an early check is saved too, but it leaves the words as they were
       from = D.written || D.brief.day;
     return at && (OLD || mtDay(at) === from) ? `written ${mt(at)}` : `written ${wd(from)} ${md(from)}`;
   };
@@ -1124,7 +1124,7 @@
     });
     return `<section class="band"><div class="row" style="gap:16px;align-items:flex-start;flex-wrap:nowrap">${sign(c)}<div><h1>${esc(R.name)}</h1><p class="sub" style="margin-bottom:0"><strong>${esc(a)}.</strong> ${esc(b)}</p></div></div>
     ${D.overview[r] ? `${oldWords()}<div class="lead take">${markdown(D.overview[r])}</div><p class="small">Our read, ${written()}.</p>` : ""}${newerRuns(R.sites)}${picker()}
-    ${P.check ? `<div class="changed"><h2>5 am check</h2>${markdown(P.check)}</div>` : ""}
+    ${P.check ? `<div class="changed"><h2>Early check${P.checkAt ? `, ${esc(P.checkAt)}` : ""}</h2>${markdown(P.check)}</div>` : ""}
     ${P.next ? `<div class="soon"><h2>Next ski day${P.nextDay ? `, ${esc(P.nextDay)}` : ""}</h2>${markdown(P.next)}</div>` : ""}
     ${
       more.length

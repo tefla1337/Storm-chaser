@@ -115,8 +115,7 @@ item when it's done (CLAUDE.md, "One home per fact").
       Read Steamboat summit as the fourth big-day case (`IMPROVE.md`, "three biggest days").
 - [ ] **Thu Dec 24:** fill in what fell at Collins for the Dec 22 and Dec 23 report mornings in `research/backtest.md`, "Four flow
       claims", "This season so far" (`climo` branch, rows dated Dec 21 and 22). An illustration: no result changes.
-- [ ] **Sat Dec 26 2026, two questions on the two updates** (running since PR 179's merge; `DECISIONS.md`, Dec 23). Ask Aybars: 5:07 or 5:45 for the 5 am check?
-      (Winter Park and A-Basin are out by 5:10 on 3 and 1 of 8 mornings; default 5:07); and to take "a quiet day is short" out of the "Storm Chaser daily brief" prompt.
+- [ ] **Once its PR is merged: switch on the early check** (Claude; the time and prompt: `pipeline/SCAN-NOTES.md`, "Early check"). First GO or WATCH day it runs: was the message there by 3:55, and did it say anything he used?
 - [ ] **Mon Dec 28:** verify `live/jackson-2026-12-25` (Fri–Sun mornings; fallback Tue Dec 29).
 - [ ] **Mon Mar 15 2027 (first weekday of daylight time):** check the Aspen pages' clock in `obs` `aspen/log.csv`: "Last
       refreshed" was `last_modified` (UTC) minus 7 h in every fetch through Dec 21; minus 6 h means the page moved to MDT. Record it in

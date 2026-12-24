@@ -105,19 +105,18 @@ print(path, path.stat().st_size, "bytes")
 ### The Jan 3 switch
 Only with his yes, asked Sun Jan 3 (`TODO.md`). One PR; no task's clock time changes.
 - [ ] `SCAN.md`: cut in the opening "**through Sat Jan 2 2027 each update also makes the brief** …", the brief in Write step 7 item 1 (the check stays), and in Write step 8 item 4 "Through Jan 2 …".
-- [ ] **Rows, with PR 176's `STANDING_START = dt.date(2027, 1, 4)` in the same PR** (rule: `score_forecasts.py` header, "Standing forecast"). **Merge it after the Jan 3 5:15 pm update and before 10 am on Jan 4.** Not Jan 3: that morning's rows end `/scan` with no time, count as logged at 23:59, miss that day's 7 pm cutoff, and an older number would be graded in their place. Through Jan 3 the endings stay `/scan`, `/afternoon` and `/5am`, graded as now (an `/am` or `/pm` row dated before the start isn't scored). In `SCAN.md` "Method version", Write step 4, 5:15 pm item 4, the "10 am missed" row of "Late, missed, twice or refused" (rows `/pm@HH:MM`), and `SCAN-5AM.md` step 7:
+- [ ] **Rows, with PR 176's `STANDING_START = dt.date(2027, 1, 4)` in the same PR** (rule: `score_forecasts.py` header, "Standing forecast"). **Merge it after the Jan 3 5:15 pm update and before 10 am on Jan 4.** Not Jan 3: that morning's rows end `/scan` with no time, count as logged at 23:59, miss that day's 7 pm cutoff, and an older number would be graded in their place. Through Jan 3 the endings stay `/scan`, `/afternoon` and `/5am`, graded as now (an `/am` or `/pm` row dated before the start isn't scored). In `SCAN.md` "Method version", Write step 4, 5:15 pm item 4, the "10 am missed" row of "Late, missed, twice or refused" (rows `/pm@HH:MM`), and `SCAN-EARLY.md` step 7:
   - `writer` ends `/am@HH:MM`, `/pm@HH:MM`, `/5am@HH:MM`, or in a chat `/chat@HH:MM` (`PROJECT_INSTRUCTIONS.md` too): MT from `date`, one time per update for all its rows, taken once, before `save_update.py` runs.
   - 10 am logs a row for every number the page shows, changed or not. 5:15 pm logs only what changed, report mornings included.
   - A new row replaces an older one only if it starts on the same report morning, not every row it overlaps. A storm that moves or is dropped gets a 0" row for each report morning it leaves (or the amount you still expect there), or the old number is graded. One that grows after its first 7 pm gets its own row for the added mornings. This takes the place of the two "moved" points under 5:15 pm item 4, which fit only the grading through Jan 3.
   - A chat that logs a snow number also runs `save_update.py` and commits its file (`PROJECT_INSTRUCTIONS.md` too), or the number is flagged when graded.
-  - 5 am: one `call` row per region checked, every run, "kept" included; no snow number.
+  - Early check: one `call` row per region checked, every run, "kept" included; no snow number.
   - `issue_record.py` once a day, in the first update.
 - [ ] Delete `SCAN-EVENING.md` with what reads it in `test_forecast_labels.py` (the `evening` text, its run-order check and links); no need to wait for Jan 3.
 - [ ] This file: "Side-by-side week" down to here.
 - [ ] **Code first, or the check, the tally and the app break:** `rules_check.py` `moved_the_call()` reads "Moved the call:" only from `live/briefs/`: from Jan 3 read it from the Notes in `live/updates/` (one a day), or his monthly tally stops with no error; `brief_check.py` reads `live/states.md` and `live/overview.md` instead of the brief (and drops its "Afternoon look:", picture and `radar.md` checks); `app_data.py` and `app.js` still need a newest brief for the link "Read the full brief", its day, and what a reader without `states.md` sees (`written_day()` already takes the later of brief and overview); the missed-run alert and the page's own note come with `STANDING_START`; `issue_record.py` still writes to `live/briefs/`, which the scorer and `nws_rows.py` read: leave the path.
 - [ ] **Jackson shadow line:** he picked a labelled line in the brief (Dec 21). In Notes it is folded under the app's "System notes, for debugging", so paste it as the last line of Wyoming's `### Why` instead (`SCAN.md`, "Jackson headline shadow"), unless he drops it when asked.
 - [ ] Words that name the brief: `CLAUDE.md` (tiered read, rules), `PROJECT_INSTRUCTIONS.md` (the "Always" read; "the daily brief has its own format"; tell Aybars to paste it), `ROADMAP.md` §1 and its daily-scan lines, `playbook/decide.md`, `playbook/method.md` "Answer format", `pipeline/README.md`, `pipeline/REVIEW.md` item 4, `live/briefs/README.md` (closed, kept as the record), root `README.md`.
-- [ ] Aybars: rename "Storm Chaser daily brief" and "afternoon look"; prompts say "Follow pipeline/SCAN.md, the 10 am (5:15 pm) update, exactly".
 - [ ] Going back: revert the PR. The logs need no repair.
 
 ## Step audit
@@ -393,24 +392,38 @@ The GitHub link: Aybars, Dec 14.
 - **The heading label is `, afternoon`** because `app_data.py` already reads it. Not `, evening`: `score_forecasts.py` and `check_freshness.py` take that as the evening edition's done marker.
 - **No method bump:** the same sources feed the logged amounts, and hours by HRRR and NBM were already in (`m8`).
 - **What the dry run changed (Dec 22's 5:15 pm and Dec 23's 10 am, from the stored branches and the real briefs):** a trip window that spans two states needed one home; "GO or WATCH" in Next ski day set off the check; all three states had to be rewritten at 5:15 on Dec 22, so "only what moved" saves little on a day like that.
-- **Every section dated by both updates (Dec 23):** the page shows only sections of the newest day (`app_data.py`), so one left with its old date would vanish the next time the others moved on. The 5 am check changes no date for the same reason: its words sit on the evening's page.
+- **Every section dated by both updates (Dec 23):** the page shows only sections of the newest day (`app_data.py`), so one left with its old date would vanish the next time the others moved on. The early check changes no date for the same reason: its words sit on the evening's page.
 - **The HRRR against NBM line:** on Dec 22 they were 3.7" and 0.2" at A-Basin for the next day, and the look had no reason to open the page. What counts as big, and why: `snow_hours.py` header, "BIG GAP". No method bump: information only.
 - Which posts: the afternoon rows logged through Dec 22 are all NWS, WPC or CPC.
 - One `nws` row a day: the first row of the day is the one graded (PR 107).
 - **A storm that moved (Dec 23), tried on invented rows.** Display: an afternoon row drops the morning's window only where the two share a report morning (PR 183), so a window left with none in common stays until its own dates are logged again. Logging an overlapped old window again brings it back in place of the new one.
   Grading through Jan 3: nothing withdraws a row. The first row for each set of dates counts, so the morning's number and the new window's both do. The old window logged again at 0" is a same-day revision, in no count but its storm's final call, which it corrects. A row for only part of the old window would be a new counted row: hence none. A storm that moved with a morning in common has no final call unless one row covers all its mornings. No method bump: when a row is due, not how an amount is made.
 
-## 5 am check
-- **Why its own file:** a five-line run most mornings shouldn't read `SCAN.md` whole. It was section 3 of `SCAN-EVENING.md`, the evening-only plan of Dec 22 that the two updates replaced on Dec 23; that file is superseded and goes with its lines in `test_forecast_labels.py`.
-- **Time:** 5:07, or 5:45 if he prefers (`TODO.md`, Dec 26). Out by 5:15 and by 5:45, from report times in `live/reported.csv`, eight mornings, Dec 15 to 22, as read about 10 am, so a re-issued report shows later than its first: Copper 8 and 8 of 8, Snowbird 5 by 5:15, Steamboat 4 by 5:15, Winter Park 3 and 5, A-Basin 2 and 6.
-  Alta always showed 9 am or later, Snowmass never before 7:05. "5:00" on the Jackson and Steamboat stakes is the end of their 24 h, not when the page came up.
+## Early check
+- **Time (Aybars, Dec 23 2026):** "honestly … like 4am or something", because the roads are bad when it snows: "Out the door by like 515am if it's a proper snow day. Earlier if I'm chasing Aspen especially." It replaces 5:07 and 5:45. One run serves Aspen too.
+- **What that costs: no resort has reported.** Of about 90 resort mornings in `live/reported.csv` (Dec 15 to 23), the earliest page time is 4:38 (Steamboat, Dec 19); Copper is 5:00 or 5:02 every day, Snowbird from 5:06, Winter Park and A-Basin from 5:05 and 5:10 but often after 6, Snowmass never before 7:05. "5:00" on the Jackson and Steamboat stakes is the end of their 24 h, not when the page came up. So the check rests on gauges, and names the report to look at before he leaves.
+- **What is up at 3:40 to 3:55, as read Dec 19 to 23:**
+  - SNOTEL: hourly, about 1 to 2 hours behind (at 5:22 am on Dec 22 most stood at 5:00, some at 4:00). It carries depth and water; no ratio for a gauge is tested here, so it is never turned into new snow.
+  - Aspen's sensor pages: refreshed at five past every hour (3:05 am on Dec 22). On that storm Timberline had 4.8" since 4 pm by 3 am; Snowmass then reported 7" for its 24 h.
+  - HRRR and NBM: the 2 am MT runs are up by 3:22 and 2:45. Before Dec 23 `snow_hours.py` read none between 11 pm and 3 am, so the page would have been the 11 pm one.
+  - A `flow` dispatch: 0.6 to 4.7 min from asking to published, 2 to 5 am MT, Dec 19 to 23. The timer's own check at 3:17 is there if it fails.
+  - RRFS: its 06z run posts about 4 am, so the newest is the evening's.
+  - Avalanche: Colorado's forecast (4:30 pm) covers the morning; Utah's and Bridger-Teton's are the day before's until about 7.
+  - NWS: grids and discussions of about 11:30 pm to 3 am; alerts live, with road words for the I-70 mountains and Berthoud Pass.
+- **Roads:** COtrip's page builds itself on screen and its data service answers "Not Authorized" without a key (Dec 23). A free key would add road conditions, closures and incidents by highway, so the message could say "I-70 open at 3:45"; until then he opens the page. Wyoming's and the Cottonwoods' pages can be read as text.
 - **Rows cover one day:** the app and `brief_check.py` take the newest row that covers a day, so a longer one would stand for the days after.
 - **Three I-70 resorts:** the Dec 21 GO named Winter Park and Snowmass, and the switch went to Copper, which a check of only the named resorts would never have read.
-- **Late start:** the desktop app runs a missed task when the PC wakes, so the check stops itself after 6:30 am. The hour is our choice.
+- **Late start:** past 5:30 he has left. The hour is our choice.
+- **A silent day and a failed run look the same.** The evening's plan is written to stand alone for that reason.
 
-**Turning it on (Aybars, scheduled tasks on claude.ai):** copy "Storm Chaser afternoon look" (same project, model, computer, permission mode, push on), name it "Storm Chaser 5 am check", daily 5:07 Mountain, prompt: "Attach tefla1337/Storm-chaser with push access and clone it. Follow pipeline/SCAN-5AM.md exactly, its gate first. If the gate says stop, finish with the one line it gives."
-Then, in `SCAN.md`: drop "not scheduled yet" in the opening, and in the 5:15 pm item 5 have the last bullet say a 5 am check runs when a call covers that day.
-And take "a quiet day is short" out of the "Storm Chaser daily brief" prompt: it contradicts his Dec 17 decision.
+**The scheduled run.** In this project, a fresh cloud session each time, daily at `CRON_TZ=America/Denver 40 3 * * *` (Mountain time, so nothing to change in March), phone notification on. Nothing in the repo has to change when it is switched on or off. Its prompt:
+
+> This is the Storm Chaser early check. It must be quiet on most days.
+> 1. Attach the GitHub repository tefla1337/Storm-chaser with push access and clone its main branch. If it can't be attached, try once more, then clone the public repository and go on without pushing.
+> 2. From the clone's root, run `python3 pipeline/early_check.py` before reading anything else. If its first line starts with STOP, end now: post no message, write nothing, commit nothing, and mark this thread resolved.
+> 3. If it starts with CHECK, read `pipeline/SCAN-EARLY.md` and follow it exactly. He reads your message in bed at about 3:55 am and may drive on it: post it in this thread by then, as one short message in that file's shape, before you log anything or write the app's words.
+> 4. Then log, save, check and push to main as the file says. Post nothing more unless the push failed. Leave the thread open.
+> Work alone: no browser, no questions to him, no other workflow than the one the file names, no pull request.
 
 ## Expert log
 - So experts can be scored (Aybars, Dec 17 2026).

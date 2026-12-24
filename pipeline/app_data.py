@@ -165,12 +165,12 @@ def written_day(main, today):
     return max((d for d in days if d <= today.isoformat()), default=None)
 
 
-PARTS = {"5 am check": "check", "Next ski day": "next", "Ahead": "ahead", "Avalanche and roads": "roads", "Why": "why", "Skiing": "skiing", "Days": "days",
+PARTS = {"Early check": "check", "Next ski day": "next", "Ahead": "ahead", "Avalanche and roads": "roads", "Why": "why", "Skiing": "skiing", "Days": "days",
          "Sources": "sources", "Our numbers": None, "How we did": None}      # None: the page makes these itself
 
 
 def states(main, today, day):
-    """live/states.md, what our updates say about each state: {region: {part: text, "nextDay": "Wed 12/23", "pm": True}}, "notes" (the technical footer) and
+    """live/states.md, what our updates say about each state: {region: {part: text, "nextDay": "Wed 12/23", "checkAt": "Wed 12/23, 3:50 am", "pm": True}}, "notes" (the technical footer) and
     "odd", what it can't place. A section older than the newest words (day: written_day) isn't shown, and that is named too."""
     p, out, odd = main / "live" / "states.md", {}, []
     names = {r["name"]: k for k, r in REGIONS.items()} | {"Notes": "notes"}
@@ -202,8 +202,8 @@ def states(main, today, day):
                 odd.append(f"{m[1]}, {title.strip() or 'a part with no name'}")
             elif PARTS[t[1]] and body.strip():
                 got[PARTS[t[1]]] = "\n\n".join(filter(None, (got.get(PARTS[t[1]]), body.strip())))
-                if t[1] == "Next ski day" and t[2]:
-                    got["nextDay"] = t[2]
+                if t[2] and t[1] in ("Next ski day", "Early check"):
+                    got["nextDay" if t[1] == "Next ski day" else "checkAt"] = t[2]
     return out | ({"odd": odd} if odd else {})
 
 
