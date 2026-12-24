@@ -197,6 +197,18 @@ likely off the NBM's land closer to the report? Snow only.
   Closer, farther, tied: our absolute error against the NBM's, moved rows only, each to 0.1" as in the snow table's
     column; equal = tied.
   Old-point rows ("Forecast point" above) are counted on their own line, never in another, and never get a share.
+  Still on the average (Dec 24 2026, before any `three-way` row was logged). From method m12 our number for the next report starts, at five
+    sites, from the average of three models ("Three-model start" below), not from the NBM. A row that never left that start is not a move by us.
+    - Which rows: current-point rows of method START_METHOD (m12) or later, for the next report alone (snow_from = snow_to = the day after issue,
+      so lead 1), with an average standing. Methods compare by the number after the m (m9 is before m12); a blank or malformed label is before it.
+    - The average standing: from the last three_way.py run logged above our row in the file, for the same issue day, site and morning. File order,
+      since a run is logged before the rows that start from it: a 5:15 pm average can't be the start of a 10 am row. No run above it, or that run
+      had no average: none stands. A page with nothing at 3"+ logs none, so this also holds rows that did start from an average nobody can now read.
+    - Left it: Moved's own two-part test with the average in the NBM's place. Then the row is counted against the NBM like any other, moved or stayed.
+    - Never left it: in no line of the table, neither moved nor stayed, and never graded here ("Three-model start" grades the average). Counted under
+      the table, with how many of them were far enough from the NBM to have counted as moved.
+    - No average standing: counted as before. So is a row of several mornings that begins with the next report: the average covers only its first,
+      so its total can't be split. Both are numbered under the table, since a move there may be the average's.
   Leads: the Slices' lead groups on every current-point row (not only 3"+ rows), counts only at any size.
   Under MOVED_THIN moved current-point rows: counts only, no rate. From it, closer, farther and tied as shares of the
     moved rows (ties stay in the total). A description at any count: rows of one storm are not independent.
