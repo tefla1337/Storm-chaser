@@ -213,7 +213,7 @@ Two ski days in a row: the first day's after close is the second day's before fi
 The page draws it from the timing row. In words only under Next ski day, for a Colorado day-trip resort in play inside 60 h. No new amount is judged; the 6" grade stays on the 24 h.
 - Beside that morning's number, the newest timing row's `to_report`: `Winter Park: 6" on Tuesday's report, about 4.5" of it after the lifts close`. As much as the number or more: "all or nearly all of it", no number. No [single-morning number](#single-morning-number): the total and its mornings, then `about 3.5" of it after the lifts close, by Tuesday's report`.
 - **Two resorts close on 24 h** (each one's most likely is inside the other's range): name which has more after the lifts close. Information, not a rule for the pick; if either wasn't read, say they can't be compared.
-- No timing row, or `to_report` blank: "after the lifts close: timing not read". Never a guess, a 0 or a share.
+- No timing row, or `to_report` blank: "after the lifts close: timing not read". At 10 am, or for a day after the next one, there is no Next ski day to say it under: with no row, put "<resort>: timing not read" in Data gaps, one per resort. Never a guess, a 0 or a share.
 - Winter Park, Snowmass: say once, "stake cleared at 4 pm, so its morning number may already be mostly or only snow since the close" (`obs.json`).
 
 #### At verification
@@ -451,9 +451,12 @@ A source that keeps failing, a useless input, an inconsistency, a missing verifi
 
 ### Write step 7: check, save, then commit
 With every row and word written, in this order:
-1. `python3 pipeline/day_split.py`: the days and nights each of our totals falls in, as the app's boxes will show them. Make every share of a storm total in both word files ("about half", "most of it", an amount for one day) agree with it, and name that share by when the snow falls ("Sunday during the day"); report mornings stay the way to name a window. A reason to expect other timing goes in Why. The first chair and lift-hours blocks stay with [When it falls](#when-it-falls). Then, through Jan 2: make the brief ([Side-by-side week](SCAN-NOTES.md#side-by-side-week)), then `python3 pipeline/brief_check.py --issued <today>` (5:15 pm: add `--afternoon`). Fix each MISS in `live/states.md`, `live/overview.md` or the rows, never in the brief, and make the brief again; one you can't fix is named in Data gaps. Each CHECK BY HAND is fixed the same way, or answered in Data gaps, before the push. None of it holds an update back.
+1. `python3 pipeline/day_split.py`: the days and nights each of our totals falls in, as the app's boxes will show them. Make every share of a storm total in both word files ("about half", "most of it", an amount for one day) agree with it, and name that share by when the snow falls ("Sunday during the day"); report mornings stay the way to name a window. A reason to expect other timing goes in Why. The first chair and lift-hours blocks stay with [When it falls](#when-it-falls).
+   - **Through Jan 2:** make the brief ([Side-by-side week](SCAN-NOTES.md#side-by-side-week)), then `python3 pipeline/brief_check.py --issued <today>` (5:15 pm: add `--afternoon`). After a fix, make the brief again.
+   - **From Jan 3, no brief:** `save_update.py` (item 3) first, then the same `brief_check.py` line. It reads `live/states.md`, `live/overview.md` and the saved update. After a fix, both again, in that order.
+   - Fix each MISS in `live/states.md`, `live/overview.md` or the rows, never in the brief; one you can't fix is named in Data gaps. Each CHECK BY HAND is fixed the same way, or answered in Data gaps, before the push. None of it holds an update back.
 2. Look yourself: every section dated for this update; every state has Why, Skiing, Days and Sources.
-3. `python3 pipeline/save_update.py`; again after any later edit. It prints the split it kept: where a line differs from item 1's, fix the words and save once more.
+3. `python3 pipeline/save_update.py`; again after any later edit. From Jan 3 it already ran in item 1: only after a later edit, then the check again too. It prints the split it kept: where a line differs from item 1's, fix the words and save once more.
 4. **Pre-push check**, last before every push: `python3 pipeline/preflight.py`. Fix each line it names and run it again (words or rows changed: from item 1); one you can't fix, or the script stopping, goes in Data gaps, and you push all the same.
 5. One commit with the rows, `live/owed.json`, both word files, the `live/updates/` file item 3 named and the `.inputs.json` (`Update YYYY-MM-DD 10 am` or `… 5:15 pm`). Push to `main`; [refused](#late-missed-twice-or-refused).
 
