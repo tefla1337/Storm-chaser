@@ -11,6 +11,10 @@ Frames   3:40 am (the one judged); the evening before about 4:30 pm, after the w
 Reading  the snow surface against the stake's own printed numbers, where it meets the stake: most likely to 0.5", with a low and a high. If the board
          was not at 0 after the wipe, the difference. Dark, iced over, out of view, or numbers that can't be made out: unreadable, no guess.
          All readings are written in READ below and committed before live/reported.csv is opened; none is changed after.
+Scale    learned on the Dec 21 and 22 frames, which do not count, and fixed before a blind one was opened: the board marked 24 HOUR TOTAL; the top edge of
+         each numbered bar is its number (that puts the empty board at 0); read the level of the top of the snow in its middle, not a peak at the back or
+         the rounded front corners. In the 1920x1080 frame 0" is at row 978 at Snowmass and 925 at Highlands, and an inch is 27.4 rows. The blind frames
+         are cropped to the board with lines every 2" from those numbers, and shuffled, so the date is not known while reading.
 Report   snow_24h, kind reported, last row of the morning. It differs from the cam in ways that are not reading errors: whether it is 24 h or since 4 pm
          is unconfirmed (snow before 4 pm was wiped off the board); it is posted after 7 am, so it can hold snow that fell after 3:40; and the Highlands
          number comes from Northwoods in the Bowl, not Cloud Nine, so that cam is judged by itself. None of this is corrected for: the question is
