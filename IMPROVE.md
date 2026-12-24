@@ -179,10 +179,10 @@ process, advocate.
 - [build] **Run health.** The Dec 19 brief quoted Monday's gusts as Tuesday's and AIGEFS sat on 12z Dec 16 unflagged:
   fixed in PR 86 (merged Dec 21). Left: no afternoon update on `main` for Dec 20 (17:17 look, daily through Jan 3); the Fri
   Dec 18 Aspen check is past due (`TODO.md`). (Claude review, Dec 20)
-- [build] **The runs-saved alarm has blind spots, and the SNOTEL try limit may be tight.** Deferred from PR 103's review:
-  the runs-saved alarm misses AIGEFS losing one cycle every day (3 of 4 passes) and any model losing a run on alternate
-  days; 90 s a try may cut off a slow but complete answer. (Claude, Dec 21) The SNOTEL age check reads when the fetch last
-  got an answer, not how old the readings are: an answer holding only old readings passes. (Claude, Dec 22)
+- [build] **The 90 s try limit on the SNOTEL fetch may cut off a slow but complete answer.** Since it went in, 23 of 24 fetches took 4-37 s and one was cut off on all three tries (Dec 22 04:42Z), not known whether an answer was coming; before it, one good fetch of three requests took 206 s with no error (Dec 19 22:05Z). Proposal: 150 s a try if a second fetch is lost this way. (Claude, Dec 24)
+- [build] **An hourly check can miss a GEFS 18z run that Open-Meteo shows only briefly.** The runs-saved alarm now reads what was posted from the flow
+  logs, so a run no check saw counts as never posted. On Dec 24 only two checks saw the Dec 23 18z GEFS (03:48 and 04:17Z); it was saved. Proposal:
+  nothing until the alarm's line says a GEFS 18z was "not posted" twice in a week; then check more often from 01 to 05Z. (Claude, Dec 24)
 - [process] **Two hand-made inputs fed calls for days before anyone checked them against their own source.** NWS totals added up
   from text periods ran high at every site (PR 105), and OpenSnow's "Next 1-5 Days" total did not match our report mornings
   (PR 104). Both surfaced only when the rows were about to be scored, after Dec 18-21 briefs had quoted them. Proposal: any
@@ -329,8 +329,6 @@ process, advocate.
   Snowmass while the Divide plumes on `plumes` ran higher. Proposal: on a Tier 3 day read every fetched Colorado plume as
   one montage (`plume_montage.py` needs an `rrfs/` option) or the RRFS save's site numbers before naming candidates. Settle
   at the Jan 3 review. (Claude, Dec 15)
-- [build] **The score ledger has no history** (`scores/` lives in one force-pushed commit on `obs`). Proposal: copy
-  `scores/` to `storms-<season>` at the end of the obs job. (Claude, Dec 14; ChatGPT, 2026-12-14)
 - [weight] **The research month can bury the playbook in tables.** Each workstream ends in one page and a short list of
   card changes (or "no change"); check at the Jan 10 review. (Claude, Dec 15)
 - [accuracy] **Observation clocks: Alta's "provisional" stake mark can be lifted** (a row dated D covers 04 MST D to 04 MST
