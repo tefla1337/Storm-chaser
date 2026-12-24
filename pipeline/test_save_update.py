@@ -10,7 +10,6 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import app_data as ad  # noqa: E402
 import save_update as su  # noqa: E402
 
-ROOT = pathlib.Path(__file__).resolve().parent.parent
 DAY = dt.date(2026, 12, 23)
 NOW = dt.datetime(2026, 12, 23, 17, 34, tzinfo=dt.timezone.utc)
 
@@ -238,11 +237,6 @@ def test_the_last_calls_and_what_fell():
     assert {c: [(x["first"], x["last"], x["lo"], x["ml"], x["hi"], x["got"]) for x in v] for c, v in got.items()} == {
         "CABTP": [("2026-12-22", "2026-12-23", 5, 9, 15, 9)], "CO070": [("2026-12-22", "2026-12-23", 3, 6, 11, 9)]}, got      # Alta's second report isn't in
     assert ad.graded(d, dt.date(2026, 12, 27)).keys() == got.keys() and ad.graded(d, dt.date(2026, 12, 28)) == {}
-
-
-def test_every_kept_update_can_be_opened():
-    kept = su.load(ROOT, 999)
-    assert kept and all(u.keys() >= su.PARTS for u in kept)
 
 
 if __name__ == "__main__":

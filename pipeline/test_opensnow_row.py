@@ -40,7 +40,7 @@ def test_ten_half_days():
 
 
 def test_row():
-    header = next(x for x in (HERE.parent / "live/forecasts.csv").read_text().splitlines() if not x.startswith("#"))
+    header = next(x for x in (HERE / "fixtures/day/live/forecasts.csv").read_text().splitlines() if not x.startswith("#"))
     r = next(csv.DictReader([header, o.row(TEXT, "SMASS", AT)]))
     # midpoints 0.5 + 7 + 3 + 0.5 + 0 * 5 + 1.5 = 12.5
     assert {k: v for k, v in r.items() if v} == {

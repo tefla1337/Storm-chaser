@@ -5,6 +5,7 @@ import math
 import pathlib
 import sys
 import tempfile
+from unittest import mock
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import app_light as al  # noqa: E402
@@ -84,12 +85,15 @@ def test_a_bad_read_never_replaces_a_whole_run_from_today():
 
 
 def test_an_outage_is_given_up_on_early():
-    try:
-        read(gone=set(range(1, 49)))
-    except RuntimeError:
-        pass
-    out, asked, _ = read(gone=set(range(5, 49)))
-    assert len(asked) <= 4 + aw.ENOUGH + 4 and out["gaps"] == 44
+    """One reader at a time: with the build's four, a slow good hour can come after the fourth failure and be left alone too."""
+    pool = aw.cf.ThreadPoolExecutor
+    with mock.patch.object(aw.cf, "ThreadPoolExecutor", lambda n: pool(1)):
+        try:
+            read(gone=set(range(1, 49)))
+        except RuntimeError:
+            pass
+        out, asked, _ = read(gone=set(range(5, 49)))
+    assert asked == list(range(1, 5 + aw.ENOUGH)) and out["gaps"] == 44
 
 
 if __name__ == "__main__":

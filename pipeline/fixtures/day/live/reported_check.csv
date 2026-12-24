@@ -1,0 +1,10 @@
+# Spot-check of live/reported.csv, 1 row in 10, against a second page (pipeline/score_forecasts.py header,
+# "Decision log", spot-check: which rows are drawn, which page, what is a mismatch). Append only. note: no commas.
+# checked: MT date of the check. morning, resort: the drawn row's key. row_24h: its snow_24h. page: the page read
+# (e.g. resort site, BTAC plot, Steamboat Daily Message, OpenSnow snow-report). page_24h: inches as shown there (cm
+# converted, x 0.3937). result: match|mismatch|unreadable|unavailable. writer: <model>/<run> as in pipeline/SCAN.md "Method version".
+checked,morning,resort,row_24h,page,page_24h,result,writer,note
+2026-12-22,2026-12-22,snowbird,7,Snowbird mountain report (snowbird.com),7,match,opus-5.5/scan,24 Hour 7 at 09:00 am update (overnight 4pm-9am 2; base 59 vs 55 on OpenSnow)
+2026-12-23,2026-12-23,snowbird,14,Snowbird mountain report (snowbird.com),10,mismatch,opus-5.5/scan,24 Hour 10 and Overnight (4pm-9am) 4 at the 06:00 am update vs OpenSnow 14 at 5:38 am; base 62 vs 59
+2026-12-23,2026-12-23,steamboat-summit,3,none (only the Daily Message gives the summit),,unavailable,opus-5.5/scan,OpenSnow and the steamboat.com tiles show mid-mountain only
+2026-12-23,2026-12-23,steamboat-mid,2,OpenSnow snow-report (mid-mountain),2,match,opus-5.5/scan,OpenSnow 2 at 5:35 am; steamboat.com tile Mid-Mountain 2 today
