@@ -86,8 +86,17 @@ DHEAD = "kind,issued,time,region,site,alt_sites,ski_from,ski_to,best_day,call,co
 CALLS = f"""call,2026-12-28,10:30,Colorado,CABTP,,2026-12-29,2026-12-29,2026-12-29,GO,medium,3,{M},m/scan,,,,
 call,2026-12-27,10:30,Jackson,JHRV,,2027-01-02,2027-01-03,,WATCH,low,2,{M},m/scan,,,,
 """
+def owed_file(made="2026-12-28T17:10", storms=(), unread=()):
+    """live/owed.json as owed.py writes it; made in UTC (17:10 = 10:10 am MT)."""
+    day = lambda n: dt.date.fromisoformat(f"2026-12-{n}")  # noqa: E731
+    return bc.ow.dump({"made": dt.datetime.fromisoformat(made + "+00:00"), "from": day(29), "to": dt.date(2027, 1, 4),
+                       "storms": [{"site": s, "source": src, "first": day(a), "last": day(b), "total": t, "days": {day(a): t[0] / 2, day(b): t[0] / 2}} for s, src, a, b, t in storms],
+                       "unread": [{"site": s, "source": src, "why": "run is 13 h old", "mornings": [day(n)]} for s, src, n in unread]})
+
+
 THEAD = "issued,site,ski_day,to_report,before_chair,lift_hours,after_close,basis,method,writer\n"
 FILES = {
+    "live/owed.json": owed_file(storms=[("CABTP", "NBM", 29, 30, (9.0, 9.0))]),
     "live/timing.csv": f"# c\n{THEAD}2026-12-28,CABTP,2026-12-29,4.5,5,2,1,RRFS 12z,{M},m/scan\n",
     "live/briefs/2026-12-28.md": BRIEF, "live/briefs/2026-12-27.md": "x\n\n## Afternoon update\nok\n",
     "live/forecasts.csv": "# c\n" + FHEAD + ROWS, "live/decisions.csv": "# c\n" + DHEAD + CALLS,
@@ -135,7 +144,8 @@ def one(says, *edits, **k):
     assert len(out) == 1 and says in out[0], out
 
 
-PM = {**FILES, B: BRIEF + UPDATE, F: FILES[F] + PMROW}
+O = "live/owed.json"
+PM = {**FILES, B: BRIEF + UPDATE, F: FILES[F] + PMROW, O: owed_file("2026-12-29T00:25")}
 
 
 def test_complete_day_passes():
@@ -240,6 +250,24 @@ def test_nws():
     one("MISS: Alta", (F, "1,nws,grid-steps x", "1,nws,summed text"))
     one("BY HAND: Alta", (F, row, ""), (B, "Data gaps: none", "Data gaps: NWS grid stale at Alta"))
     assert run(FILES, (F, row, ""), (B, "Data gaps: none", "Data gaps: no nws row, CLN 2026-12-29..2026-12-30: grid is STALE")) == []
+
+
+def test_owed_number():
+    due = dict(storms=[("SMASS", "NWS", 30, 31, (3.4, 3.4)), ("CABTP", "NBM", 29, 30, (9.0, 9.0))])
+    want = 'MISS: Snowmass: owed a number, no row of ours holds NWS 3.4" Wed 12/30 to Thu 12/31'
+    one(want, files={**FILES, O: owed_file(**due)})
+    one(want, files={**PM, O: owed_file("2026-12-29T00:25", **due)}, pm=True)
+    late = ROWS.split("\n")[2].replace("CLN,2026-12-29", "SMASS,2026-12-30").replace("2026-12-29,2026-12-30,m", "2026-12-30,2026-12-31,m").replace("2026-12-29", "2026-12-30")
+    assert not [x for x in run({**PM, F: PM[F] + late.replace("/scan", "/afternoon") + "\n", O: owed_file("2026-12-29T00:25", **due)}, pm=True) if "owed" in x]
+    one(want, files={**FILES, F: FILES[F] + late.replace("/scan", "/afternoon") + "\n", O: owed_file(**due)})     # the morning's check leaves out an evening row
+    one("CHECK BY HAND: 3\"+ can't be ruled out where a source was not read: Copper: American not read for Thu 12/31 (run is 13 h old)",
+        files={**FILES, O: owed_file(unread=[("CO070", "American", 31), ("CABTP", "NBM", 30)])})      # Winter Park's row holds Dec 30
+    not_run = "MISS: live/owed.json is not from this update"
+    one(not_run, (O, None, None))
+    one(not_run, files={**FILES, O: owed_file("2026-12-27T17:10")})
+    one(not_run, files={**PM, O: FILES[O]}, pm=True)                                  # the morning's file at 5:15 pm
+    assert run({**PM, O: FILES[O]}, pm=True, now=mt("2026-12-28", "21:10")) == []     # started after 9 pm: it writes no rows
+    one("the owed check failed", files={**FILES, O: "{"})
 
 
 def test_open_calls():
@@ -532,6 +560,7 @@ def test_real_dec_21():
             assert bc.main(["--issued", "2026-12-21", "--main", str(DAY)] + pm, now=mt("2026-12-22", "10:23")) == 1
         out = buf.getvalue()
         assert ('the opening says 2" for Winter Park' in out) != bool(pm), out   # a real amount with no row behind it
+        assert "owed" not in out, out                                         # the step began Dec 24
         assert "MISS: GO in Colorado: no avalanche line" in out and "check failed" not in out, out
         assert ("Winter Park: no system-day row" in out) == bool(pm), out     # the morning logged no GO row at all
         assert ("radar says GO for Colorado" in out) != bool(pm), out

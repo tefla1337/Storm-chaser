@@ -10,9 +10,9 @@ Morning (rows whose `writer` ends "/afternoon" that day are ignored): sections, 
 clearly our call for a named resort); each amount's band and odds as
 band_score.py makes them ("report alone" beside a single morning's), and no ranged amount without a row; the current method label; a decisions.csv
 call behind each GO, WATCH or SKIP in "On the radar"; no decisions.csv row of today timed later than now (MT); a system-day row where Write step 4 asks for one,
-and inside 60 h a line naming the resort with "after the lifts close" (that it is there, not its number); no refused live/timing.csv row; `nws` rows; TODO's
-verify line and a live/ file for open calls; the radar.md line; inputs.json; at a GO, an avalanche and a road line (--afternoon: only for a
-GO with a day after today); an avalanche line for a Tier 1-2 WATCH 0 to 3 days out; a Colorado line per resort on a day its pages showed snow;
+and inside 60 h a line naming the resort with "after the lifts close" (that it is there, not its number); no refused live/timing.csv row; `nws` rows;
+a number of ours for every resort live/owed.json says is owed one (owed.py; both updates); TODO's verify line and a live/ file for open calls; the radar.md
+line; inputs.json; at a GO, an avalanche and a road line (--afternoon: only for a GO with a day after today); an avalanche line for a Tier 1-2 WATCH 0 to 3 days out; a Colorado line per resort on a day its pages showed snow;
 "Blend" where NBM is meant; yesterday's afternoon update (daily through PRACTICE_END). --afternoon checks the update.
 """
 import argparse
@@ -26,9 +26,11 @@ from collections import Counter
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import band_score as bs  # noqa: E402
+import owed as ow  # noqa: E402
 import score_forecasts as sf  # noqa: E402
 from brief_visual import NAMES, days, is_pm, read_timing  # noqa: E402
 
+OWED_FROM = "2026-12-24"        # the day of the decision (owed.py); older updates had no such step
 PRACTICE_END = dt.date(2027, 1, 3)
 SECTIONS = ("The big picture", "What fell", "Colorado", "Utah", "Jackson", "On the radar")
 REGIONS = ("Colorado", "Utah", "Jackson")
@@ -396,6 +398,26 @@ class Check:
             say = self.hand if re.search(r"\bnws\b", self.gaps, re.I) and (site in self.gaps or NAMES[site] in self.gaps) else self.miss
             say(f'{NAMES[site]} {a}..{b}: no grid `nws` row, and Data gaps has no "no nws row, {site} {a}..{b}: reason"')
 
+    def owed(self):
+        """Every resort owed a number has one (owed.py's header). The rows are read now: the file was made before they were written."""
+        if self.day < OWED_FROM:
+            return
+        path = self.main / "live" / "owed.json"
+        found = ow.load(path) if path.exists() else None
+        made = found and found["made"].astimezone(sf.MT)
+        of_pm = bool(found) and made.date() == self.issued and made.hour >= 16      # 10 am starts by 3 pm, the other at 5:15
+        if of_pm and not self.pm:
+            return                                                                  # the evening's file took the morning's place
+        if not found or made.date() != self.issued or self.pm and not of_pm:
+            if not (self.pm and self.now.date() == self.issued and self.now.hour >= 21):     # started too late: it writes no rows
+                self.miss("live/owed.json is not from this update: run python3 pipeline/owed.py and log a row for each resort it names")
+            return
+        due, _, unknown = ow.owed(found, [r for r in bs.read_forecasts(self.main) if self.pm or r["issued"].strip() != self.day or not is_pm(r)])
+        for site, storms in due.items():
+            self.miss(f"{NAMES[site]}: owed a number, no row of ours holds {'; '.join(map(ow.text, storms))}")
+        if unknown:
+            self.hand('3"+ can\'t be ruled out where a source was not read: ' + "; ".join(unknown))
+
     def open_calls(self):
         todo = (self.main / "TODO.md").read_text(encoding="utf-8")
         live = set()
@@ -516,7 +538,7 @@ class Check:
             self.miss(f"yesterday's brief ({y}) has no afternoon update")
 
     def run(self):
-        for f in (self.layout, self.opening, self.method, self.amounts, self.decisions, self.times, self.single_morning, self.timing, self.nws, self.open_calls, self.go_lines, self.colorado_lines,
+        for f in (self.layout, self.opening, self.method, self.amounts, self.decisions, self.times, self.single_morning, self.timing, self.nws, self.owed, self.open_calls, self.go_lines, self.colorado_lines,
                   self.files):
             try:
                 f()

@@ -360,6 +360,13 @@ Rewritten Dec 23 2026 on his notes about the app; no method bump (it logs no amo
 - The scorer is automatic (obs workflow) and keeps every score in an append-only ledger on the `obs` branch.
 - Labels: Dec 17.
 
+#### Owed a number
+- Aybars, Dec 24 2026 (decision card, "Yes, 3' or more"). On Dec 23 Alta had no number for the Dec 26 to 28 reports while NBM, the European and the American each had 6" or more there; had it surprised, no score would have shown it.
+- Replayed on the six updates of Dec 21 to 23: 2, 2 and 1 more rows a day, all from the 10 am update, and one window a morning wider at Jackson (one day) and Steamboat (two days). The table: the PR that added `owed.py`.
+- **Why widen, not add:** the scorer groups rows that share a morning into one storm, and grades only a row that covers all of it. On the Dec 24 log, a Steamboat row for Dec 23 and 24, issued with the storm already under
+  way, would have cost that storm its final call; one for the added morning alone does not.
+- **What it does to the scores:** low numbers that verify low enter "every row" and the storms line and lift their hit rate, as dry days do. The 3"+ and 6"+ slices take them only when 3" or 6" was forecast or fell, so a brush-by that surprises now counts there as a miss.
+
 #### Single-morning number
 Aybars, Dec 21 2026. Scored apart, never in our tallies: `score_forecasts.py` header, "Single-morning calls".
 
@@ -463,5 +470,7 @@ The GitHub link: Aybars, Dec 14.
   - `m10`, from 2026-12-23 (the merge commit of the PR that settled ten open points in this file's steps; correct the date if it merges later): the newest NWS
     discussion is read, updates included, and Seth on one trigger (§1); lookalikes may be named to 10 days out (§2); a row's `end` is the day before its
     last report, and `start` is today when only tomorrow's is left (Write step 4), which moves the logged water, not the snow. No rule card changed.
+  - `m11`, from 2026-12-24 (the merge commit of the PR that added `pipeline/owed.py`; correct the date if it merges later): every resort with 3"+ for a storm in NBM, the NWS
+    or an ensemble family gets a row (Write step 4), so the logged rows hold more low calls than before. No rule card changed.
 - Not `research/PLAN.md` §7's replay `method` (`pb-<main SHA>+<model ID>`): that labels replay rows by playbook
   copy; here `m…` maps to its `main` SHA in this log, and `writer`'s model is the same model ID shortened.
