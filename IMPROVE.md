@@ -12,6 +12,7 @@ process, advocate.
 
 - [accuracy] **Two European runs a day still never reach the maps (critic note, Claude, Dec 24 2026).** *Evidence:* ECMWF posts its 06z and 18z high-resolution runs to hour 144, on the fast source about 6 hours after they start (Dec 21 to 24), and WeatherBELL readers see them; our storm track and total snow take 00z and 12z only, because those reach hour 360. The AI ensemble's maps also wait close to two hours for the regular ensemble, so that the two can be compared.
   *Proposal:* offer the 06z and 18z runs in the "Model run" row, ending at hour 144 and saying so, and keep the newest 360-hour run as the one that opens. The AI wait stays unless Aybars misses it. (Claude, Dec 24)
+- [build] **The score guard lets a ledger's last column be renamed by adding letters (second review of PR 207, Claude, Dec 24 2026).** *Evidence:* `keep_scores.py`'s fast path compares only how the header starts, so `v` to `v2` passes. No code renames one today. *Proposal:* compare the whole header, or the header plus a comma, with the next edit to that file.
 - [accuracy] **The drive home is the weak half of the road forecast, and the passes are estimates (critic note, Claude, Dec 24 2026).** *Evidence:* `research/drive_check.py`, Dec 2024 to Feb 2025: at 4 am the levels "likely" and "possible" caught only 55% of the snowy hours from noon to 3 pm, against 98% going up. Berthoud and Loveland Pass have no pavement sensor; estimates of hidden high sensors were right on snow 72% of the time, but only 40% at Vail Pass. *Proposal:* read COtrip's road reports and cameras again about 11:30 on days Aybars skis; after about ten ski days, set their own word on the drive beside it. Dec 22 was the first such check, and it was wrong in Denver.
 - [accuracy] **The wind simulation behind the storm maps is weak below the summit, and half of each slope's wind score comes from it (critic note, Claude, Dec 24 2026).** *Evidence:* against nine mountain stations (Nov 1 to Dec 23), WindNinja's bends missed the direction by about as much as no bending at all (50 against 47 degrees), and its strength ran about twice too high below the top; its slower solver and a shelter-angle term both did worse (`storm-maps` branch, `make/RULE-9.md`). The moving wind now in the app is toned down and labelled a sketch, but the slope scores still average a terrain rule with WindNinja.
   *Proposal:* next accuracy job on the maps: write the rule first, then test the terrain rule alone against the 50/50 mix on the one snow-depth flight we have (Copper, Breckenridge, A-Basin, Apr 19 2019) and on the areas Aybars compares this winter; keep the mix only if it does better.
@@ -181,10 +182,10 @@ process, advocate.
 - [build] **Run health.** The Dec 19 brief quoted Monday's gusts as Tuesday's and AIGEFS sat on 12z Dec 16 unflagged:
   fixed in PR 86 (merged Dec 21). Left: no afternoon update on `main` for Dec 20 (17:17 look, daily through Jan 3); the Fri
   Dec 18 Aspen check is past due (`TODO.md`). (Claude review, Dec 20)
-- [build] **The runs-saved alarm has blind spots, and the SNOTEL try limit may be tight.** Deferred from PR 103's review:
-  the runs-saved alarm misses AIGEFS losing one cycle every day (3 of 4 passes) and any model losing a run on alternate
-  days; 90 s a try may cut off a slow but complete answer. (Claude, Dec 21) The SNOTEL age check reads when the fetch last
-  got an answer, not how old the readings are: an answer holding only old readings passes. (Claude, Dec 22)
+- [build] **The 90 s try limit on the SNOTEL fetch may cut off a slow but complete answer.** Since it went in, 23 of 24 fetches took 4-37 s and one was cut off on all three tries (Dec 22 04:42Z), not known whether an answer was coming; before it, one good fetch of three requests took 206 s with no error (Dec 19 22:05Z). Proposal: 150 s a try if a second fetch is lost this way. (Claude, Dec 24)
+- [build] **An hourly check can miss a GEFS 18z run that Open-Meteo shows only briefly.** The runs-saved alarm now reads what was posted from the flow
+  logs, so a run no check saw counts as never posted. On Dec 24 only two checks saw the Dec 23 18z GEFS (03:48 and 04:17Z); it was saved. Proposal:
+  nothing until the alarm's line says a GEFS 18z was "not posted" twice in a week; then check more often from 01 to 05Z. (Claude, Dec 24)
 - [process] **Two hand-made inputs fed calls for days before anyone checked them against their own source.** NWS totals added up
   from text periods ran high at every site (PR 105), and OpenSnow's "Next 1-5 Days" total did not match our report mornings
   (PR 104). Both surfaced only when the rows were about to be scored, after Dec 18-21 briefs had quoted them. Proposal: any
@@ -331,8 +332,6 @@ process, advocate.
   Snowmass while the Divide plumes on `plumes` ran higher. Proposal: on a Tier 3 day read every fetched Colorado plume as
   one montage (`plume_montage.py` needs an `rrfs/` option) or the RRFS save's site numbers before naming candidates. Settle
   at the Jan 3 review. (Claude, Dec 15)
-- [build] **The score ledger has no history** (`scores/` lives in one force-pushed commit on `obs`). Proposal: copy
-  `scores/` to `storms-<season>` at the end of the obs job. (Claude, Dec 14; ChatGPT, 2026-12-14)
 - [weight] **The research month can bury the playbook in tables.** Each workstream ends in one page and a short list of
   card changes (or "no change"); check at the Jan 10 review. (Claude, Dec 15)
 - [accuracy] **Observation clocks: Alta's "provisional" stake mark can be lifted** (a row dated D covers 04 MST D to 04 MST
