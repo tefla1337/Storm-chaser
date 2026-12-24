@@ -14,6 +14,7 @@ without new evidence, and name the line you're challenging when you do.
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
 ## 2026-12-24
+- PR 214 merged (decision card, "Merge once tests pass"): the app's hour-by-hour short-range chart keeps its 60 hours, but draws those more than 24 h after the run began as pale outlines. → `app/app.js`
 - PRs 198 and 213 merged (decision cards): the 4 am text reads COtrip for him, warnings only if specific to the setup, and from Jan 3 each update saves before it checks itself. Stopping the brief is still asked, on Jan 2. → `pipeline/SCAN-EARLY.md`, `pipeline/SCAN.md` Write step 7
 - PR 212 merged (decision card, "Merge once tests pass"): once briefs stop, the app shows only the update's own words, and rows the scorer would refuse are named before the push. Neither stops the brief nor starts the 7 pm grading; each is still asked. → `pipeline/app_data.py`, `pipeline/preflight.py`, `pipeline/brief_check.py`
 - PR 210 merged (decision card, "Merge once tests pass"): from Jan 3 the skipped-step check and the monthly tally read the app's own files in place of the brief. Stopping the brief itself is still asked, on Jan 2. → `pipeline/rules_check.py` `NO_BRIEF_FROM`, `pipeline/brief_check.py`
