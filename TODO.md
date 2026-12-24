@@ -125,6 +125,7 @@ item when it's done (CLAUDE.md, "One home per fact").
 - [ ] **Sun Jan 3 2027:** Short-range trial ends: review it (`pipeline/REVIEW.md`), reweigh `model-trust.md` "Inside 60
       hours" (at Copper and A-Basin, snow from the resort rows of the scorecard's "RRFS and HRRR at two points"; the runs since Dec 11 are filled in, but counted reports start Dec 15, so a cell reaches its 20 rows on Jan 3 only if no morning is missed), ask Aybars to renew, narrow or drop; empty `rrfs_sites` if dropped; cut the trial section of
       `SCAN.md` down to what survives.
+- [ ] **Sun Jan 3 2027, with the switch to two updates a day, on his yes:** set `STANDING_START` to Jan 4 (`pipeline/score_forecasts.py`), after the Jan 3 5:15 pm update; the run steps then log `/am@HH:MM` and `/pm@HH:MM`. First check: `pipeline/SCAN-NOTES.md` "The Jan 3 switch" matches the "Standing forecast" definition, and cron-job.org's freshness job has a third time, 1:10 pm MT, so a missed 10 am update is seen the same day.
 - [ ] **Sun Jan 10 2027 (monthly review):** read the scorecard's "Moved away from NBM" counts (rule:
       `pipeline/score_forecasts.py` header, same name).
 - [ ] **Sun Jan 3 2027, with the short-range review:** read `research/backtest.md`, "Short range against NBM, same time" (outcome
