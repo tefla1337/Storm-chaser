@@ -1,0 +1,115 @@
+FXUS65 KBOU 241755
+AFDBOU
+
+Area Forecast Discussion
+National Weather Service Denver/Boulder CO
+1055 AM MST Thu Dec 24 2026
+
+.KEY MESSAGES... 
+
+- Turning milder Christmas Eve into Christmas, with very windy
+  conditions for the Front Range mountains and foothills. 
+
+- Mountain snow possible Friday night through Saturday night and
+  Sunday night into Monday.
+
+&&
+
+.DISCUSSION /Through Wednesday/...
+Issued at 1135 PM MST Wed Dec 23 2026
+
+As expected, it's quite cold across the higher elevations 
+tonight. Temperatures generally range from about zero degrees over
+the mountain valleys to around -15 to -20F over the mountain 
+peaks. While we haven't seen an observation from Berthoud Pass 
+(K0CO) in a while, available observations suggest that winds are 
+starting to increase near the higher peaks. CAIC observations from
+Arapahoe Basin Summit and Breckenridge Peak 6/Peak 8 have 
+recorded a few gusts between 60-70 mph over the last couple of 
+hours. At the time of this AFD, the Breck Peak 8 site recorded a 
+temperature of -21F concurrent with a 51 mph wind (gusting to 69 
+mph). That works out to a -61F wind chill! While wind chill 
+values of -30 to -50F will be common above timberline, a majority 
+of the mountain communities won't be as cold or windy, with wind 
+chills bottoming out around -15 to -30F. Across most of the Denver
+metro and plains overnight lows are expected to reach the single 
+digits to low teens, with wind chills in the negative single 
+digits. Overnight lows will likely be recorded fairly early 
+tonight, with a slow warming trend during most of the morning 
+hours.
+
+Wind will be the primary focus through Christmas morning. The 
+HRRR and RRFS remain rather bullish on wind gust potential tonight
+through most of Christmas Eve, spitting out several hours of 
+70-80 mph wind gusts across the Front Range mountains and higher 
+foothills. The overall mountain wave setup is not too impressive 
+tonight, with moisture dampening any potential wave, while most of
+the flow aloft is closer to due north. While it's plausible that 
+we'll see a few gusts up to 75 mph across the highest mountain 
+peaks overnight, most gusts should end up closer to 60-70 mph and 
+should be confined to elevations above 9000ft. For the foothills, 
+a few gusts to 60 mph will be possible in wind prone areas. Those 
+gusty winds are expected to continue through most of the day 
+Thursday. As the flow turns a bit more westerly, there could be a 
+period where the mountain wave attempts to amplify Thursday 
+evening/Thursday night. Both the HRRR and RRFS hint at this but 
+again are much stronger than other regional/global deterministic 
+guidance. Winds should diminish quickly by Christmas morning as 
+the flow aloft weakens considerably.
+
+Outside of the winds, the next couple of days look to be mild and
+dry as weak/flat ridging builds in between storm systems. 
+Temperatures for Christmas even should return to near normal 
+values across most of the CWA, before warming further on Christmas
+Day. Temperatures should reach the upper 40s to low 50s for the 
+Denver metro.
+
+Light snow is expected to return to the mountains by Friday night
+as a weak shortwave races through the region. This leaves a small
+window for orographic snow across the mountains through Saturday 
+morning before moisture quickly exits to the east. The forecast is
+a little less certain across the plains. A cold front should move
+through the area overnight, with the GFS still insistent on some 
+light snow showers developing across the plains. That's garnered 
+support from the GEM/RGEM though most other guidance is dry. There
+will be a brief break between systems Saturday night before 
+another shortwave quickly pushes through Sunday. This should bring
+another round of light snow to the mountains with generally dry 
+conditions prevailing across the plains.
+
+The first half of next week looks relatively mild and dry, but 
+guidance has a signal for a more active storm track across the 
+state towards the end of the forecast period.
+
+&&
+
+.AVIATION /18Z TAFS through 18Z Friday/...
+Issued at 1038 AM MST Thu Dec 24 2026
+
+VFR conditions are expected through the TAF period. Gusty W/NW are
+present at BJC and will develop at DEN and APA in the next hour 
+or two. The strongest winds will be at BJC, with gusts up to 36kts
+this afternoon. At DEN and APA, wind gusts should remain closer 
+to 22kts today. Winds will weaken around 23Z for DEN and APA, with
+winds remaining WNW for an hour or two before becoming lighter 
+and eventually turning more towards drainage around 4Z or 5Z. 
+Winds at BJC this evening are more uncertain. Gusty winds are 
+forecast to hold on later into the evening, with potential for 
+gusty winds to stick around into the overnight period. Right now, 
+confidence is too low to keep strong winds overnight at BJC, but 
+this is something we'll keep an eye on. A cyclone will develop 
+late tomorrow morning near the TAF sites. Models have differing 
+locations for where it will develop, leading to low confidence in 
+winds tomorrow after 18Z. 
+
+&&
+
+.BOU WATCHES/WARNINGS/ADVISORIES...
+None.
+
+&&
+
+$$
+
+DISCUSSION...Hiris
+AVIATION...AP
