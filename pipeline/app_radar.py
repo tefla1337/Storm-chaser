@@ -1,4 +1,4 @@
-"""Our own snow plume for the web app: 15 days of running snow totals at Alta/Snowbird and Jackson, every member of three ensembles.
+"""Snow for the next 15 days on the web app: running snow totals at Alta/Snowbird and Jackson, every member of three ensembles.
 
 Used by app_data.py. Needs numpy. Writes DIR/radar.json, which is also its own memory: the last KEEP 00z and 12z runs of each ensemble, so the
 page can show whether a storm holds from run to run. A run already held is not read again.
@@ -11,13 +11,16 @@ gave there, days 6 to 8, winters 2023-24 to 2025-26 (research-data `ensembles/` 
 Alta: the Collins stake. Jackson: Phillips Bench on Teton Pass, the nearest gauge with a record, so the water is read at its cell. Days 1 to 2 and
 3 to 5 give nearly the same factors (within 7%), so one is used for all 15 days; nothing past day 8 was checked. The AI ensemble has no such
 record here and takes the regular European's.
+ONE is the same for the European single run's 9 km grid at the resorts' points: gauge over model, December to March of those three winters, from
+Open-Meteo's stitched record of it (the first hours of each run; by winter 2.22, 2.16, 2.04 at Alta, 1.21, 1.21, 1.31 at Jackson). Longer leads were not
+checked. The total snow map shows that run as it comes, so the two differ.
 How it did at days 6 to 8, on the winters the factors come from (both ensembles averaged, gauge water at 13.5 to 1): when this many members had
   18"+ in three days at Alta      3, 16, 33, 50, 76%    it came 3, 19, 46, 49, 78% of the time (measured snow is softer: 64% at the top, 10% at 16)
   12"+ in three days at Jackson   3, 17, 32, 48, 71%    it came 7, 20, 34, 48, 84%
 USUAL is an average 15 days from December to March: Alta's stake, winters 2019-20 to 2025-26 (51"); Phillips Bench since 1995 (water at 13.5 to 1, 35").
 Beside the Utah Snow Ensemble at Alta it reads higher for the European (Dec 24 2026: 32" by Jan 2, theirs 24" from an earlier run; American 40" and 37").
 
-LIMITS. The European single run's amount comes from total.json (9 km, no WATER factor). A run read while Open-Meteo swaps it for the next one is
+LIMITS. The European single run's amount comes from total.json (9 km, raised by ONE). A run read while Open-Meteo swaps it for the next one is
 dropped and read at the next build. 06z and 18z runs are skipped: the regular European ends at hour 144 there.
 """
 import concurrent.futures as cf
@@ -37,6 +40,7 @@ MEMBERS = {"European": 51, "European AI": 51, "American": 31}
 PLACES = {"CLN": {"lat": 40.577, "lon": -111.638, "usual": 50},
           "JHRV": {"lat": 43.51687, "lon": -110.91258, "usual": 35}}
 WATER = {"CLN": {"European": 2.76, "European AI": 2.76, "American": 2.35}, "JHRV": {"European": 1.36, "European AI": 1.36, "American": 1.18}}
+ONE = {"CLN": 2.15, "JHRV": 1.24}  # the European single run, at the resorts' own points
 LEVELS = (700, 600, 500, 400)
 END, STEP, EVERY = 360, 3, 6
 KEEP = 5                            # runs a model: the newest and two days of older ones
@@ -105,7 +109,7 @@ def single(maps):
     try:
         j = json.loads((maps / "total.json").read_text())
         at = {f["h"]: i for i, f in enumerate(j["frames"])}
-        return {"run": j["run"], "sum": {c: [round(j["sites"][c][at[h]][0]) if h else 0 for h in range(0, max(at) + 1, EVERY)] for c in PLACES}}
+        return {"run": j["run"], "sum": {c: [round(j["sites"][c][at[h]][0] * ONE[c]) if h else 0 for h in range(0, max(at) + 1, EVERY)] for c in PLACES}}
     except (OSError, ValueError, KeyError):
         return None
 

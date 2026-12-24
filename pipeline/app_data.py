@@ -20,7 +20,7 @@ Where each number comes from, so the page can never disagree with the brief:
 - Wind, temperature: the NWS grid's 6 h steps. 700 hPa flow: IFS ensemble (flow runs/), hidden where it is under the model's ground.
 - Days with snow in the models: share of members with 1 mm+ of water per day (flow runs/), five ensembles, raw grid: timing, not amounts.
 - What fell: live/reported.csv, the newest row per morning at each site's scored stake; base and open terrain from the resort headline.
-- Single ski days (weather tags, the next day's snow by part of the day, avalanche danger, NWS alerts on the drives): app_days.py; flat light: app_light.py; wind on top of Copper and Winter Park: app_wind.py; the drive from Denver: app_drive.py (drive.json); storms 6 to 15 days out: app_radar.py (radar.json).
+- Single ski days (weather tags, the next day's snow by part of the day, avalanche danger, NWS alerts on the drives): app_days.py; flat light: app_light.py; wind on top of Copper and Winter Park: app_wind.py; the drive from Denver: app_drive.py (drive.json); snow for the next 15 days: app_radar.py (radar.json).
 - "Did you ski": score_forecasts.score_decisions()'s own list of asked-about days with no answer, 7 days back, and 6"+ Colorado
   mornings with no call and no answer. A day leaves the list once live/decisions.csv holds its `did` row (log_answer.py files them).
 - How unusual: the published marks on research-data rarity/resort_windows.json.

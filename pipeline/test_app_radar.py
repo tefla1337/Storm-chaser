@@ -88,7 +88,7 @@ def test_the_single_run_comes_from_the_total_snow_map():
     j = {"run": "2026-12-24T12:00Z", "frames": [{"h": h} for h in range(6, 361, 6)], "sites": {c: [[h / 10, 1, 1] for h in range(6, 361, 6)] for c in ar.PLACES}}
     (out / "total.json").write_text(json.dumps(j))
     got = ar.single(out)
-    assert got["run"] == j["run"] and all(len(x) == 61 and x[0] == 0 and x[40] == 24 and x[60] == 36 for x in got["sum"].values())
+    assert got["run"] == j["run"] and all(len(x) == 61 and x[0] == 0 and x[40] == round(24 * ar.ONE[c]) for c, x in got["sum"].items())
     j["frames"] = []
     (out / "total.json").write_text(json.dumps(j))
     assert ar.single(out) is None
@@ -100,7 +100,7 @@ def page(runs, single=None, then=""):
     a = js.index("  async function farOut() {")
     body = js[a:js.index("\n  }\n", a) + 5]
     j = {"places": {c: {"usual": p["usual"]} for c, p in ar.PLACES.items()}, "members": ar.MEMBERS, "runs": runs, "single": single}
-    code = """let chips; const draws = [], innerWidth = 1200, el = { hidden: true, innerHTML: "", clientWidth: 1100, isConnected: true }, $ = () => el,
+    code = """let chips; const draws = [], innerWidth = 1200, getComputedStyle = () => ({ paddingLeft: "16px", paddingRight: "16px" }), el = { hidden: true, innerHTML: "", clientWidth: 1100, isConnected: true }, $ = () => el,
       getJSON = async () => JSON.parse(require("fs").readFileSync(0)), day = (s) => new Date(s + "T12:00Z"), wd = (s) => "Day", md = (s) => s.slice(5), num = (s) => String(+s.slice(8)),
       esc = (s) => s, zrun = (t) => t, runChips = (el, list, on, pick) => (chips = { list, on, pick }),
       mtDay = (t) => new Date(t).toLocaleDateString("en-CA", { timeZone: "America/Denver" }),
@@ -119,18 +119,26 @@ def test_the_page():
     assert page({}) is None and page({"European": {now: kept(30)["European"]}}) is None    # none yet, or not all three
     got = page(runs(kept(30), None))
     assert got.count("Likely <b>20 to 40\"</b> by Day 01-08") == 2 and "before had" not in got and "NaN" not in got and "undefined" not in got
-    # step 30 ends at 00z Jan 1, 5 pm on Dec 31: all of it on that day's bar
-    assert got.count('<b>Day 12-31</b>This day: 30"') == 2 and got.count('<b>Day 12-30</b>This day: 0"') == 2 and got.count('<b>Day 01-01</b>This day: 0"') == 2
+    assert got.count("<dd>20–40\"</dd>") == 6                                             # each model's own likely range, two places
+    # step 30 ends at 00z Jan 1, 5 pm on Dec 31: all of it in that day's box
+    assert got.count('Day 31<b>30"</b><small>20–40"</small>') == 2 and got.count("Day 30<b>–</b>") == 2 and got.count("Day 1<b>–</b>") == 2
+    # every run has 14 whole days, in summer time too (a day then starts right on a step)
+    for run in ("2026-12-24T00:00Z", "2027-03-05T12:00Z", "2027-03-14T12:00Z", "2027-03-20T00:00Z", "2027-04-10T12:00Z"):
+        assert page({n: {run: kept(30)[n]} for n in ar.MEMBERS}).count("Total by") == 28, run
     # the run 12 hours before had the same storm (its step 32) at half the size
     both = runs(kept(30), kept(32, .5))
     assert page(both).count('this run has 30". The run before had 15".') == 2
     old = page(both, then="chips.pick(1)")
     assert old.count("Likely <b>10 to 20\"") == 2 and "before had" not in old
-    one = lambda run: page(runs(kept(30), None), {"run": run, "sum": {c: list(range(61)) for c in ar.PLACES}})
-    assert one(now).count('>60"</text><text x="4" y="12" style="font-size:11px">Single run') == 2
-    assert one("2026-12-25T00:00Z").count('>58"</text><text x="4" y="12" style="font-size:11px">Single run') == 2      # a newer run: its first 14.5 days
-    assert one(was).count('>58"</text><text x="4" y="12" style="font-size:11px">Single run') == 2                      # an older one, from this run's start
-    assert ">Single run" not in one("2026-12-22T12:00Z")                                   # too old to set beside it
+    dry = page(runs(kept(61), None))
+    assert dry.count("Likely <b>0 to 0\"") == 2 and "NaN" not in dry
+    one = lambda run, n=61: page(runs(kept(30), None), {"run": run, "sum": {c: list(range(n)) for c in ar.PLACES}})
+    says = lambda v: f'single run, {{}}</small></div><b class="mid">{v}"</b>'
+    assert one(now).count(says(60).format(now)) == 2
+    assert one("2026-12-25T00:00Z").count(says(58).format("2026-12-25T00:00Z")) == 2       # a newer run: its first 14.5 days
+    assert one(was).count(says(58).format(was)) == 2                                       # an older one, from this run's start
+    assert "single run," not in one("2026-12-22T12:00Z")                                   # too old to set beside it
+    assert one(now, 41).count("<dt>Through</dt><dd>Day 01-03</dd>") == 2                   # it stops early
 
 
 for k, f in list(globals().items()):

@@ -827,6 +827,97 @@ footer a {
 footer p {
   max-width: 90ch;
 }
+.far .cap {
+  margin: 22px 0 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.models {
+  display: grid;
+  grid-template-columns: 132px 44px minmax(0, 1fr) 136px;
+  grid-auto-flow: dense;
+  column-gap: 12px;
+  align-items: center;
+}
+.models h4 {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.2;
+}
+.models h4 i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 6px;
+  border-radius: 2px;
+}
+.models small {
+  font-size: 12px;
+  color: var(--dim);
+}
+.models .mid {
+  font-size: 20px;
+  text-align: right;
+}
+.models .facts {
+  grid-column: 4;
+}
+.models .plot {
+  grid-column: 3;
+  height: 46px;
+  margin: 0;
+}
+.models .plot .tick {
+  height: 46px;
+}
+.models .plot .w {
+  top: 17px;
+}
+.models .plot .b {
+  top: 12px;
+}
+.models .plot .m {
+  top: 8px;
+}
+.models .axis {
+  position: relative;
+  grid-column: 3;
+  height: 18px;
+  font-size: 12px;
+  color: var(--dim);
+}
+.models .axis em {
+  position: absolute;
+  transform: translateX(-50%);
+  font-style: normal;
+}
+.far .boxes {
+  margin: 0;
+}
+.far .boxes div {
+  font-size: 12px;
+  white-space: nowrap;
+}
+.far .boxes b {
+  margin: 2px 0;
+}
+.far .boxes small {
+  font-size: 12px;
+}
+@media (max-width: 1100px) {
+  .models {
+    grid-template-columns: 1fr auto 130px;
+    grid-auto-flow: row;
+  }
+  .models .facts {
+    grid-column: 3;
+  }
+  .models .plot,
+  .models .axis {
+    grid-column: 1 / -1;
+    margin: 0 10px;
+  }
+}
 @media (max-width: 1120px) {
   .snow {
     grid-template-columns: minmax(0, 1fr);
