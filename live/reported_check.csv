@@ -8,3 +8,5 @@ checked,morning,resort,row_24h,page,page_24h,result,writer,note
 2026-12-23,2026-12-23,snowbird,14,Snowbird mountain report (snowbird.com),10,mismatch,opus-5.5/scan,24 Hour 10 and Overnight (4pm-9am) 4 at the 06:00 am update vs OpenSnow 14 at 5:38 am; base 62 vs 59
 2026-12-23,2026-12-23,steamboat-summit,3,none (only the Daily Message gives the summit),,unavailable,opus-5.5/scan,OpenSnow and the steamboat.com tiles show mid-mountain only
 2026-12-23,2026-12-23,steamboat-mid,2,OpenSnow snow-report (mid-mountain),2,match,opus-5.5/scan,OpenSnow 2 at 5:35 am; steamboat.com tile Mid-Mountain 2 today
+2026-12-24,2026-12-24,copper,1,Copper's own snow report (coppercolorado.com),1,match,opus-5.5/scan,24 Hour 1 and Overnight 0 dated December 24 2026 05:00 am
+2026-12-24,2026-12-24,jacksonhole-raymer,0.0,none (only the BTAC sheet gives Raymer; jacksonhole.com shows Summit and Mid),,unavailable,opus-5.5/scan,jacksonhole.com Past 24 Hours Summit 0 Mid 0 for context

@@ -752,6 +752,22 @@ and is never a call: it changes no number, range or odds in a brief and no syste
     card (research/backtest.md, step 2, proposal 1) to Aybars; T above 0 closes the shadow (rows stop). The Jan 10 2027
     review reads counts only. On SHADOW_LAST_READ (Apr 30 2027) it is read as a description whatever the count.
 
+Three-model start (Aybars, Dec 23 2026: DECISIONS.md). Fixed Dec 24 2026, before any such row existed. Which was closer to the
+resort's report, the plain average of NBM, HRRR and the Utah RRFS chart that tomorrow morning's number starts from, or NBM alone?
+It grades the two model numbers, never our call. pipeline/three_way.py writes the rows and defines them.
+  Rows: sources START_SOURCES, one report morning each, the day after the issue day. main() takes them out before anything else reads
+    the log, as it does shadow rows: no ledger, no place in any other count. Recomputed every run from what is on main.
+  One pair per site and morning, from the last run logged (the 5:15 pm update's, else the 10 am one's): the average and NBM off that
+    same run. It counts when a member said START_IN (3") or more, note's `top`, and the morning is a verified report. A last run
+    without an average gives no pair and is counted apart; an earlier run's average never stands in.
+  Closer = the smaller absolute error, unrounded. A storm is a run of consecutive mornings in one region with a 3"+ last run, with or
+    without an average; it casts one vote, the majority of its untied pairs, and an even split casts none (the backtest's own votes).
+  Printed: every storm's vote and the newest pairs from the first one on, since showing each storm is what they asked for; the typical (median)
+    miss from SLICE_THIN pairs.
+  Read once, at the first monthly review with START_VOTES (20) storms that cast a vote, else on Apr 30 2027. The average closer in more
+    storms than NBM: it stays the start. Otherwise, a tie included: back to NBM. Nothing is read before.
+  It is not research/PLAN.md section 11's test and changes nothing there: that one's pairs are other pairs, on its own page.
+
 Single-morning calls (Aybars, Dec 21 2026, "All six"). Fixed before any such row existed. When a day trip's GO or WATCH names
 one best ski day D (pipeline/SCAN.md Write step 4 has when a row is due), the call for the resort's report on morning D
 alone: the number the 6" grade below reads. Source DAY_SOURCE ("system-day"), a separate source because morning D sits
@@ -938,7 +954,11 @@ REBUILT_DAYS = (dt.date(2026, 12, 18), dt.date(2026, 12, 21))   # the only issue
 COMPARE_SOURCES = EXPERT_SOURCES + MODEL_SOURCES
 DAY_SOURCE = "system-day"   # our call for one report morning (header, "Single-morning calls"): its own block, never "system"
 DAY_MAX_LEAD = 3
-KNOWN_SOURCES = ("system", "blind") + COMPARE_SOURCES + ("shadow-jh155", DAY_SOURCE)   # else listed unscorable (header)
+START_SOURCES = ("three-way", "nbm-alone")   # header, "Three-model start"
+START_SITES = ("CLN", "JHRV", "STORM", "SCEC2", "CO070")
+START_IN, START_VOTES = 3.0, 20
+START_NOTE_RE = re.compile(r"^run=(\d{10}) top=([0-9.]+) ")
+KNOWN_SOURCES = ("system", "blind") + COMPARE_SOURCES + ("shadow-jh155", DAY_SOURCE) + START_SOURCES   # else listed unscorable (header)
 EXPERT_START = dt.date(2026, 12, 18)   # expert and model rows count from this issue date (PR 64's merge day; header)
 SOURCE_NAMES = {"opensnow": "OpenSnow Daily Snow author", "nws": "NWS point forecast",
                 "steenburgh": "Jim Steenburgh (Alta-Collins)", "linden": "Seth Linden",
@@ -996,6 +1016,10 @@ def is_compare(r):
 
 def is_shadow(r):
     return source_of(r) == SHADOW_SOURCE
+
+
+def is_start(r):
+    return source_of(r) in START_SOURCES
 
 
 def is_day(r):
@@ -4220,6 +4244,67 @@ def shadow_section(res, today):
     return L + [""]
 
 
+# ---------------------------------------------------------------- three-model start (header, "Three-model start")
+def score_start(rows, main_dir, now):
+    """{"pairs", "votes": {storm: +1 the average, -1 NBM, 0 even}, "waiting", "no_average", "no_report", "bad"}"""
+    resorts, reported, today = load_resorts(main_dir)[0], load_reported(main_dir), now.astimezone(MT).date()
+    last, bad = {}, []
+    for r in rows:
+        m, day = START_NOTE_RE.search(r.get("note") or ""), (r.get("snow_from") or "").strip()
+        try:
+            ok = m and num(m[2]) is not None and num(r["snow_ml"]) is not None and r["site"] in START_SITES
+            ok = ok and day == r["start"] == r["end"] == r["snow_to"] and d(day) == d(r["issued"]) + dt.timedelta(1)
+        except (KeyError, ValueError):
+            ok = False
+        if not ok:
+            bad.append(r)
+            continue
+        k = (r["site"], d(day))
+        if k not in last or last[k]["run"] != m[1]:
+            last[k] = {"site": r["site"], "day": k[1], "run": m[1], "top": num(m[2])}
+        last[k][source_of(r)] = num(r["snow_ml"])
+    big = {k: x for k, x in last.items() if x["top"] >= START_IN and START_SOURCES[1] in x}
+    wet = {(SLICE_REGION[s], day) for s, day in big}
+    out = {"pairs": [], "votes": {}, "waiting": 0, "no_average": 0, "no_report": 0, "bad": bad}
+    for (site, day), x in sorted(big.items(), key=lambda kv: (kv[0][1], kv[0][0])):
+        if START_SOURCES[0] not in x:
+            out["no_average"] += 1
+            continue
+        obs, _, prov, _ = snow_obs(resorts[site], reported, day, day) if day <= today else (None, {}, {}, None)
+        if obs is None or not verified_report(prov):
+            out["waiting" if (today - day).days <= SNOW_GRACE else "no_report"] += 1
+            continue
+        first = day
+        while (SLICE_REGION[site], first - dt.timedelta(1)) in wet:
+            first -= dt.timedelta(1)
+        gap = abs(x[START_SOURCES[1]] - obs) - abs(x[START_SOURCES[0]] - obs)
+        out["pairs"].append({**x, "obs": obs, "storm": (SLICE_REGION[site], first), "closer": 0 if abs(gap) < 1e-9 else 1 if gap > 0 else -1})
+    for x in out["pairs"]:
+        out["votes"][x["storm"]] = out["votes"].get(x["storm"], 0) + x["closer"]
+    out["votes"] = {k: (v > 0) - (v < 0) for k, v in out["votes"].items()}
+    return out
+
+
+def start_section(res):
+    xs, votes = res["pairs"], list(res["votes"].values())
+    a, b = votes.count(1), votes.count(-1)
+    L = ["### Tomorrow's number: the three-model average against NBM alone (trial)",
+         "The average of NBM, HRRR and the Utah RRFS chart is where the next morning's number starts at five resorts; NBM off the same run stands "
+         f"beside it. Two model numbers, not our call. Mornings on which a model said {START_IN:g}\"+. Definitions: this script's header, \"Three-model start\".",
+         f"**Storms: the average closer in {a}, NBM closer in {b}, even {votes.count(0)}.** Read once, at {START_VOTES} storms with a winner "
+         f"({a + b} so far) or on Apr 30 2027; until then a tally, not an answer.",
+         f"Mornings compared: {len(xs)}; waiting for a report: {res['waiting']}; no average (a model missing): {res['no_average']}; no usable "
+         f"report: {res['no_report']}; rows that can't be read: {len(res['bad'])}."]
+    if len(xs) >= SLICE_THIN:
+        miss = [st.median(abs(x[k] - x["obs"]) for x in xs) for k in START_SOURCES]
+        L.append(f"Typical (median) miss: the average {miss[0]:.1f}\", NBM {miss[1]:.1f}\".")
+    if xs:
+        L += ["", "| Report (newest 10) | Site | Run | Average | NBM alone | Reported | Closer |", "|---|---|---|---|---|---|---|"]
+        L += [f"| {x['day']} | {x['site']} | {x['run'][-2:]}z | {x[START_SOURCES[0]]:.1f} | {x[START_SOURCES[1]]:.1f} | {x['obs']:g} | "
+              f"{ {1: 'average', -1: 'NBM', 0: 'tie'}[x['closer']]} |" for x in xs[-10:]]
+    return L + [""]
+
+
 # ---------------------------------------------------------------- decision log (header, "Decision log")
 def csv_rows(path):
     """A live/ csv's rows with every value a stripped string (short rows give ""); [] when there is no file."""
@@ -4805,6 +4890,7 @@ def main():
     rows, slips = split_slips(rows)   # header, "Standing forecast"
     # Shadow rows leave here, before anything else reads the log (header, "Jackson Hole headline shadow").
     shadow_rows, rows = [r for r in rows if is_shadow(r)], [r for r in rows if not is_shadow(r)]
+    start_rows, rows = [r for r in rows if is_start(r)], [r for r in rows if not is_start(r)]   # header, "Three-model start"
     # So do the single-morning calls (header, "Single-morning calls"): the same storm is in a system row.
     day_rows, rows = [r for r in rows if is_day(r)], [r for r in rows if not is_day(r)]
     broken = [(r, unreadable(r)) for r in rows if unreadable(r)]   # named, never scored (header, "Rows that can't be read")
@@ -4973,6 +5059,11 @@ def main():
             snow = snow[:-1] + shadow_section(score_shadow(shadow_rows, main_dir, now), now.astimezone(MT).date()) + snow[-1:]
         except Exception as e:
             print(f"shadow scoring failed: {e!r}")
+    if start_rows:
+        try:
+            snow = snow[:-1] + start_section(score_start(start_rows, main_dir, now)) + snow[-1:]
+        except Exception as e:
+            print(f"three-model start scoring failed: {e!r}")
     if day_rows:
         try:
             snow = snow[:-1] + day_section(day_rows, main_dir, obs_dir, flow_dir, now, at_cutoff) + snow[-1:]
