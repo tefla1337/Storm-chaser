@@ -943,9 +943,9 @@ footer p {
 .every .cap {
   margin-top: 4px;
 }
-.ranges .plot.one,
-.ranges .plot.one .tick {
-  height: 26px;
+.ranges .plot.with,
+.ranges .plot.with .tick {
+  height: 56px;
 }
 .ranges i.d {
   border-radius: 1px;
@@ -953,13 +953,22 @@ footer p {
   transform: rotate(45deg);
 }
 .ranges .plot .d {
-  top: 7px;
-  width: 12px;
-  height: 12px;
-  margin-left: -6px;
+  top: 39px;
+  width: 11px;
+  height: 11px;
+  margin-left: -5.5px;
 }
-.ranges .mid.one small {
-  border: 0;
+/* the deterministic run's line, nested under the European ensemble's */
+.ranges .who.one {
+  margin: 6px 0 0 4px;
+  padding-left: 12px;
+  border-left: 2px solid var(--line);
+}
+.ranges .one h4 {
+  font-size: 13px;
+}
+.ranges .mid.one b {
+  font-size: 16px;
 }
 .ranges p.facts {
   margin: 0;
