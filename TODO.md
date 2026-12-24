@@ -18,8 +18,9 @@ item when it's done (CLAUDE.md, "One home per fact").
       correction test (S1)") is merged (PR 94). Aybars chose the shadow number first (Dec 21, `DECISIONS.md`): the
       shadow row (`SCAN.md` Write step 1, `pipeline/jackson_shadow.py`, the scorer's "Jackson Hole headline shadow")
       is merged (PR 95, Dec 21). No card, no method-version bump. What remains: the Alta and Steamboat summit days are still
-      unexplained (`IMPROVE.md`). Steamboat's causes, reading sheet and two tests: `research/PLAN.md` §19; next, in its order of
-      work: fill and read the Dec 22 and 23 columns, then Test 1.
+      unexplained (`IMPROVE.md`). Steamboat's causes, reading sheet and two tests: `research/PLAN.md` §19. The Dec 22 and 23 columns
+      are filled and read (Dec 24: the models were low at mid-mountain too, water or ratio can't be told; it closes nothing). Test 1 ran Dec 24:
+      northwest flow is not shown to make NBM miss low at mid-mountain (`research/backtest.md`, "Does northwest flow make NBM miss low at Steamboat?"). Left: Test 2, the summit itself, on Apr 30 (below), or sooner if the locked 2024-25 record is shared.
 - [ ] **Read the Utah RRFS test** (`research/PLAN.md` §11, page `latest/utah-rrfs.md` on `obs`): the first 10th of a month with
       30+ storms (likely Mar 10 or Apr 10), and Apr 30. Counts only before then.
       **After look 2 is settled (from Apr 30, by May 14 2027):** switch `.github/workflows/shortrange_save.yml` off. The
@@ -101,10 +102,8 @@ item when it's done (CLAUDE.md, "One home per fact").
       7. ~~Avalanche-center email~~ sent Dec 20 (Aybars); reply awaited ("Waiting on Aybars").
       8. ~~Two suspected archive faults~~ merged Dec 17 (PR 44): IFS doubled at leads 4–6 through Feb 26 2024 (dropped in
          the scorer; tables not yet re-run, no statement uses them); GEM wet at Targhee is the model's own terrain.
-- [ ] **Thu Dec 24:** verify `live/colorado-2026-12-22.md` (Tue Dec 22 and Wed Dec 23 reports; fallback Fri Dec 25).
-      Read Steamboat summit as the fourth big-day case with the sheet and the fixed reading rules in `research/PLAN.md` §19.
 - [ ] **Thu Dec 24, the 10 am update:** weigh Alta for Christmas by the normal rules and log a number if it earns one: on Dec 23 the evening words said 2–4" plus 1–2" with no number of ours, and that night's short-range run had about 6" there by late Friday.
-- [ ] **Thu Dec 24:** fill in what fell at Collins for the Dec 22 and Dec 23 report mornings in `research/backtest.md`, "Four flow
+- [ ] **After the next weekly `climo` build (on Dec 24 the branch ended at Dec 20):** fill in what fell at Collins for the Dec 22 and Dec 23 report mornings in `research/backtest.md`, "Four flow
       claims", "This season so far" (`climo` branch, rows dated Dec 21 and 22). An illustration: no result changes.
 - [ ] **First GO day the early check runs** (Claude; on since Dec 23 2026, 3:40 am MT daily): was the message there by 3:55, and did it say anything he used? Steps: `pipeline/SCAN-NOTES.md`, "Early check".
 - [ ] **When a stake has 10 readable mornings in `live/stakes.csv` read at the check (`writer` ending `/5am`), at least 3 of them with 3"+ reported (each stake on its own):** set `(low+high)/2` beside that morning's report in `live/reported.csv` (same marks as `research/stake_test.py`: 80% within 1", or 20% from 5" up, on all and on the snowy ones, 3"+ reported). Passes: drop "experimental" for that stake only. Fails: take its reading out.

@@ -10,6 +10,7 @@ import math
 import pathlib
 import random
 import re
+import shutil
 import sys
 import tempfile
 
@@ -50,7 +51,7 @@ cases = [("A1", 280, -10.0, "claim"), ("A1", 339.9, -15, "claim"), ("A1", 340, -
 check(all(fc.cell(c, wind(d, t)) == want for c, d, t, want in cases),
       "a direction range holds its first number and not its last; A1 needs -10 C or colder; each Alta claim leaves out the other's flow")
 check(fc.cell("A1", None) is None, "a day without wind is in no cell")
-check([(c["dir"], c["t_max"], c["side"]) for c in fc.CLAIMS.values()] ==
+check([(c["dir"], c["t_max"], c["side"]) for c in (fc.CLAIMS[k] for k in fc.FOUR)] ==
       [((280, 340), -10.0, 1), ((235, 260), None, -1), ((250, 280), None, 1), ((300, 350), None, 1)],
       "the four claims are the ones fixed in the plan")
 
@@ -360,6 +361,139 @@ with tempfile.TemporaryDirectory() as tmp:
     f.unlink()
     check(refused(["score", tmp, out, "--reviewed", "--private", str(root / "priv")], "CLN_2021.csv"), "score refuses while a wind file is missing")
     check(refused(["counts", tmp, "--private", tmp], "private resort record"), "refused without the private record")
+
+# --- Steamboat, northwest flow (section 19, Test 1)
+def sb(rows, n=400):
+    return fc.evaluate_sb(rows, n)
+
+
+def failing(r_):
+    return [k_ for k_, v in r_["checks"].items() if not v]
+
+
+def nw(x):
+    return fc.cell("SB1", x["wind"]) == "claim"
+
+
+check([fc.cell("SB1", wind(d, 0)) for d in (279.9, 280, 339.9, 340, 235)] == ["other", "claim", "claim", "other", "other"] and fc.cell("SB1", None) is None,
+      "Steamboat: northwest is 280 up to but not 340 deg at any temperature, every other direction is other flow, no wind is neither")
+check((fc.SB_SEED, fc.BOOT_N, fc.SB_TAIL, fc.SB_DAYS, fc.MIN_STORMS) == (20261224, 10000, 0.05, 40, 20) and fc.CLOCK["STORM"] == "05:00",
+      "Steamboat: the plan's seed, redraws, 90% range, bars and 5 am clock")
+lean = winters("SB1", miss=1.25, wob=0.0, claim_days=2)
+r = sb(lean)
+check(all(abs(r[k] - 1.25) < 1e-9 for k in ("index", "low", "top", "big", "raw")) and r["outcome"] == "yes" and set(r["seasons"]) == set(fc.MAIN),
+      "Steamboat: a planted 25% lean comes back as 1.25 and reads yes; 2021-22 is not in it")
+r = sb(winters("SB1", miss=1.5, claim_days=2))
+c, o = fc.split(winters("SB1", miss=1.5, claim_days=2), "SB1", fc.MAIN)
+b = fc.boot_index(c, o, 400, 20261224)
+check(r["outcome"] == "yes" and (r["low"], r["top"]) == (b[19], b[379]) and r["low"] < r["top"], "Steamboat: the range is the 5th and 95th percent of the redraws, nearest rank, by its own seed")
+check([sb(winters("SB1", miss=1.0, base=b_, claim_days=2))["outcome"] for b_ in (0.6, 1.0, 1.6)] == ["no"] * 3,
+      "Steamboat: no lean reads no, whether NBM runs high, right or low in every flow")
+r = sb(winters("SB1", miss=1.5, base=0.6, claim_days=2))
+check(r["outcome"] == "different, no use" and not failing(r) and r["raw"] < 1.1, "Steamboat: less high than elsewhere, but not low: different, no use")
+r = sb(winters("SB1", wob=0.0, claim_days=2))
+check(r["votes"] == (0, 0) and r["index"] == 1 and failing(r) == ["range", "storms"] and r["outcome"] == "no",
+      "Steamboat: every day a tie: no storm votes, 1.00 is not under 1.00 in a winter or at 3\"+, and not above it either")
+r = sb(winters("SB1", miss=1.1, wob=0.0, claim_days=2))
+check(r["outcome"] == "yes", "Steamboat: exactly 1.10 is not a top under 1.10, and is 1.10 inches per inch called")
+check(sb(winters("SB1", miss=1.09, wob=0.0, claim_days=2))["outcome"] == "no", "Steamboat: a top of 1.09 is a no though every check holds")
+
+
+def with_winters(miss, days=2, per=7):
+    return [x for y in fc.MAIN for x in winter("SB1", y, per, miss=miss.get(y, 2.0), wob=0.0, claim_days=days)]
+
+
+r = sb(with_winters({2024: 0.95}))
+check(failing(r) == ["seasons"] and r["outcome"] == "not shown", "Steamboat: one winter under 1.00 blocks a yes")
+check(sb(with_winters({2024: 1.0}))["outcome"] == "yes", "Steamboat: a winter at 1.00 does not")
+rows = with_winters({2024: 0.5})
+drop = [x for x in rows if x["season"] == 2024 and nw(x)][9:]
+r = sb([x for x in rows if x not in drop])
+check(2024 not in r["seasons"] and r["outcome"] == "yes", "Steamboat: a winter of 9 northwest days does not count, so cannot block")
+two = {id(x) for x in rows if x["season"] == 2024 and nw(x)}
+r = sb([dict(x, storm="one" if i % 2 else "two") if id(x) in two else x for i, x in enumerate(rows)])
+check(2024 not in r["seasons"], "Steamboat: 14 days from 2 storms do not count")
+rows = with_winters({}, per=10)
+few = [x for x in rows if x["season"] in (2024, 2025) and nw(x)]
+r = sb([x for x in rows if x not in few or x["day"].month == 11])
+check(len(r["seasons"]) == 2 and r["days"] >= 40 and failing(r) == ["seasons"] and r["outcome"] == "not shown", "Steamboat: with two winters that count there is no yes")
+rows = winters("SB1", miss=0.95, wob=0.0, claim_days=2)
+for y in fc.MAIN:   # two of seven storms each winter carry everything
+    for x in [x for x in rows if x["season"] == y and nw(x)][4:8]:
+        x["R"] = x["n"] * 5
+r = sb(rows)
+check(r["low"] > 1 and r["votes"] == (8, 28) and failing(r) == ["storms"] and r["outcome"] == "not shown", "Steamboat: a few storms carrying the index is not shown")
+rows = winters("SB1", wob=0.0, n=(4.0,), claim_days=2)
+for i, x in enumerate([x for x in rows if nw(x) and x["season"] in fc.MAIN]):
+    x["R"] = x["n"] * (2.0 if i // 2 % 2 else 0.95)
+r = sb(rows)
+check(r["votes"] == (14, 28) and failing(r) == ["storms"], "Steamboat: exactly half the storm votes is not more than half")
+big = [dict(x, storm=x["storm"] + "big") for y in fc.MAIN for x in winter("SB1", y, 3, n=(4.0,), miss=0.9, wob=0.0)]
+r = sb([x for y in fc.MAIN for x in winter("SB1", y, 12, n=(2.0,), miss=2.5, wob=0.0)] + big)
+check(failing(r) == ['3"+ calls'] and r["outcome"] == "not shown", 'Steamboat: 3"+ calls under 1.00 block a yes')
+rows = winters("SB1", miss=1.1, wob=0.0, claim_days=2)
+for i, x in enumerate([x for x in rows if nw(x)]):
+    x["R"] *= 0.2 if i // 2 % 3 == 0 else 1.5
+r = sb(rows)
+check("range" in failing(r) and r["top"] > 1.1 and r["outcome"] == "not shown", "Steamboat: a range over both 1.00 and 1.10 is not shown")
+
+rows = [x for y in fc.MAIN for x in winter("SB1", y, 5, miss=2.0, claim_days=2)]
+check(sb(rows)["outcome"] == "yes" and (sb(rows)["days"], sb(rows)["storms"], sb(rows)["other_storms"]) == (40, 20, 20), "Steamboat: 40 days, 20 storms and 20 other-flow storms are enough")
+c1, o1 = (next(x for x in rows if nw(x) is w) for w in (True, False))
+r = sb([x for x in rows if x is not c1])
+check(r["thin"] == ["39 northwest days, needs 40"] and r["outcome"] == "too thin" and "index" not in r, "Steamboat: 39 days is too thin, and no index is worked out")
+check(sb([dict(x, storm="2022-2") if x["storm"] == c1["storm"] else x for x in rows])["thin"] == ["19 northwest storms, needs 20"], "Steamboat: 19 northwest storms is too thin")
+check(sb([x for x in rows if x["storm"] != o1["storm"]])["thin"] == ["19 other-flow storms, needs 20"], "Steamboat: 19 other-flow storms is too thin")
+gone = [dict(x, R=99.0, wind=None, storm=x["storm"] + "?") for x in rows] + [dict(x, R=None, storm=x["storm"] + "?") for x in rows]
+check(sb(rows + gone) == sb(rows), "Steamboat: a morning without wind, or without a report, is in neither group")
+both = [dict(x, storm=f"{x['season']}-{int(x['storm'].split('-')[1]) // 2}") for x in rows]
+r = sb(both)
+check((r["storms"], r["other_storms"], r["outcome"]) == (20, 20, "yes") and fc.boot_index(*fc.split(both, "SB1", fc.MAIN), 50) != fc.boot_index(*fc.split(rows, "SB1", fc.MAIN), 50),
+      "Steamboat: a storm with both flows counts on both sides and is redrawn whole")
+
+page = {k: "\n".join(fc.sb_lines(v, 200)) for k, v in {
+    "yes": lean, "no": winters("SB1", claim_days=2), "different, no use": winters("SB1", miss=1.5, base=0.6, claim_days=2),
+    "not shown": with_winters({2024: 0.95}), "too thin": with_winters({}, days=1)}.items()}
+check(all(v.startswith(f"# Steamboat, northwest flow: {k}\n") and fc.SB_OUTCOMES[k] in v and not re.search(r"\d{4}-\d{2}-\d{2}", v) for k, v in page.items()),
+      "Steamboat: the page opens with the outcome and what it changes, and holds no date")
+check("Index" not in page["too thin"] and "per inch" not in page["too thin"], "Steamboat: too thin prints counts only")
+check("unknown at the summit" in page["no"] and "unknown at the summit" in page["different, no use"] and "nothing for the summit" in page["yes"], "Steamboat: no outcome speaks for the summit")
+four = [x for cl in ("A1", "J1", "W1") for x in winters(cl)]
+check(fc.score_lines(four, 50) == fc.score_lines(four + lean, 50) and fc.counts_lines(four, []) == fc.counts_lines(four + lean, []), "Steamboat's rows never reach the four claims' pages")
+
+with tempfile.TemporaryDirectory() as tmp:
+    root = pathlib.Path(tmp)
+
+    def sb_tree(amount):
+        tree(root)
+        f_ = root / "blend/asnow/2023-24.csv"
+        f_.write_text(f_.read_text().replace(",CLN,", ",STORM,"))     # Steamboat's hours are 7 to 30: 23 at 0.25", one at 9"
+        for y in fc.MAIN:
+            (root / f"backtest/l0_700/CLN_{y}.csv").rename(root / f"backtest/l0_700/STORM_{y}.csv")
+        for old_ in ("blend/asnow1h", "rendezvous-bowl", "backtest/obs"):
+            shutil.rmtree(root / old_)
+        put(root, "priv/resort_daily_snow.csv", ["resort", "date", "snow_in", "estimated"],
+            [["Winter Park", "2024-01-10", 77, "no"], ["Steamboat", "2024-01-09", 77, "no"], ["Steamboat", "2024-01-10", amount, "no"]])
+
+    sb_tree(5)
+    P = ["--claim", "SB1", "--private", str(root / "priv")]
+    got = fc.load_sb(root, root / "priv", True)
+    check([(x["site"], x["day"], round(x["n"], 3), x["R"], round(x["wind"]["wd"])) for x in got] == [("STORM", dt.date(2024, 1, 10), 14.75, 5.0, 310)],
+          "Steamboat: NBM's 06z run over 5 am to 5 am, the morning's own mid-mountain report, wind at STORM, and no other lane's files needed")
+    check(fc.load_sb(root, root / "priv", False)[0]["R"] is True, "Steamboat: `counts` is told only that a report exists")
+    said = []
+    for amount in (5, 0, 40):
+        sb_tree(amount)
+        with contextlib.redirect_stdout(io.StringIO()) as buf:
+            fc.main(["counts", tmp, *P])
+        said.append(buf.getvalue())
+    check(len(set(said)) == 1 and '| NBM 1"+, northwest | 0 / 0 | 1 / 1 | 0 / 0 | 0 / 0 | 1 / 1 |' in said[0], "Steamboat: the counts page is the same whatever fell, a reported 0 included")
+    check(refused(["score", tmp, str(root / "out"), *P], "--reviewed"), "Steamboat: score refuses without --reviewed")
+    with contextlib.redirect_stdout(io.StringIO()):
+        fc.main(["score", tmp, str(root / "out"), "--reviewed", *P])
+    check([f_.name for f_ in (root / "out").iterdir()] == ["steamboat-nw.md"], "Steamboat: score writes its own page and not the four claims'")
+    (root / "backtest/l0_700/STORM_2022.csv").unlink()
+    check(refused(["score", tmp, str(root / "out"), "--reviewed", *P], "STORM_2022.csv"), "Steamboat: score refuses while a wind file is missing")
 
 # --- stress: descriptions of A1 only
 def srow(i, n, r, storm, wd=200, t=-5):

@@ -109,6 +109,7 @@ Only with his yes, asked Sun Jan 3 (`TODO.md`). One PR; no task's clock time cha
   - `writer` ends `/am@HH:MM`, `/pm@HH:MM`, `/5am@HH:MM`, or in a chat `/chat@HH:MM` (`PROJECT_INSTRUCTIONS.md` too): MT from `date`, one time per update for all its rows, taken once, before `save_update.py` runs.
   - 10 am logs a row for every number the page shows, changed or not. 5:15 pm logs only what changed, report mornings included.
   - A new row replaces an older one only if it starts on the same report morning, not every row it overlaps. A storm that moves or is dropped gets a 0" row for each report morning it leaves (or the amount you still expect there), or the old number is graded. One that grows after its first 7 pm gets its own row for the added mornings. This takes the place of the two "moved" points under 5:15 pm item 4, which fit only the grading through Jan 3.
+  - `SCAN.md` Write step 4, "A window can grow, never shrink", and the line under "Owed a number" that repeats it: a storm that moved or shrank may leave a morning still ahead if that morning gets its own row, 0" or what you still expect there; never the whole old window logged again beside the new one. One with neither is still wrong. `brief_check.py` changes to this by itself for rows issued from `STANDING_START` on.
   - A chat that logs a snow number also runs `save_update.py` and commits its file (`PROJECT_INSTRUCTIONS.md` too), or the number is flagged when graded.
   - Early check: one `call` row per region checked, every run, "kept" included; no snow number.
   - `issue_record.py` once a day, in the first update.
@@ -360,6 +361,17 @@ Rewritten Dec 23 2026 on his notes about the app; no method bump (it logs no amo
 - The scorer is automatic (obs workflow) and keeps every score in an append-only ledger on the `obs` branch.
 - Labels: Dec 17.
 
+#### Owed a number
+- Aybars, Dec 24 2026 (decision card, "Yes, 3' or more"). On Dec 23 Alta had no number for the Dec 26 to 28 reports while NBM, the European and the American each had 6" or more there; had it surprised, no score would have shown it.
+- Replayed on the six updates of Dec 21 to 23: 2, 4 and 3 more rows a day, and Steamboat's window a morning wider on two days; up to 3 more where a chart's hidden lines leave it open. The table: the PR that added `owed.py`.
+- **0.5" a morning, not 1" (review, Dec 24):** at 1", 13 of 156 NBM and NWS wet spells of 3"+ (Dec 18 to 23) had no owed storm in that source; at 0.5", 6, and those are printed when nothing else is owed there. Any snow at all
+  would catch every one, but with rows at three more resorts than 1" on Dec 22 and four on Dec 23, and storms of six and seven mornings. At 1" the same replay gave 2, 2 and 1 rows.
+- **Why widen, not add:** the scorer groups rows that share a morning into one storm, and grades only a row that covers all of it. On the Dec 24 log, a Steamboat row for Dec 23 and 24, issued with the storm already under
+  way, would have cost that storm its final call; one for the added morning alone does not.
+- **Why a window never shrinks:** three rows for one storm, 6" on two mornings, 7" on three, then 14" on two again: the scorer's final call was the stale 7" (review, Dec 24). From the standing forecast's start a dropped first morning does the same, unless it gets its own row ("The Jan 3 switch").
+  Holds for every row of ours, not just owed ones; `brief_check.py` checks it. The real log has it on Dec 14 and 15.
+- **What it does to the scores:** low numbers that verify low enter "every row" and the storms line and lift their hit rate, as dry days do. The 3"+ and 6"+ slices take them only when 3" or 6" was forecast or fell, so a brush-by that surprises now counts there as a miss.
+
 #### Single-morning number
 Aybars, Dec 21 2026. Scored apart, never in our tallies: `score_forecasts.py` header, "Single-morning calls".
 
@@ -464,5 +476,7 @@ The GitHub link: Aybars, Dec 14.
   - `m10`, from 2026-12-23 (the merge commit of the PR that settled ten open points in this file's steps; correct the date if it merges later): the newest NWS
     discussion is read, updates included, and Seth on one trigger (§1); lookalikes may be named to 10 days out (§2); a row's `end` is the day before its
     last report, and `start` is today when only tomorrow's is left (Write step 4), which moves the logged water, not the snow. No rule card changed.
+  - `m11`, from 2026-12-24 (the merge commit of the PR that added `pipeline/owed.py`; correct the date if it merges later): every resort with 3"+ for a storm in NBM, the NWS
+    or an ensemble family gets a row (Write step 4), so the logged rows hold more low calls than before. No rule card changed.
 - Not `research/PLAN.md` §7's replay `method` (`pb-<main SHA>+<model ID>`): that labels replay rows by playbook
   copy; here `m…` maps to its `main` SHA in this log, and `writer`'s model is the same model ID shortened.

@@ -6,6 +6,7 @@ Usage:
     flow_claims.py counts <data_dir> [--private DIR]              days and storms per cell; no snow amount, ratio or error
     flow_claims.py score  <data_dir> <out_dir> --reviewed [--private DIR]   writes flow-claims.md
     flow_claims.py stress <data_dir> <out_dir> --reviewed [--private DIR]  writes stress.md: descriptions of A1, written after its result
+    flow_claims.py counts|score ... --claim SB1                   Steamboat's northwest-wind test alone (section 19, Test 1): steamboat-nw.md
     flow_claims.py log    <runs checkout> [out.md]                A1's forecast-wind log, from the saved runs; never what fell
 
 `log` reads runs/nbm and runs/ecmwf_ifs025_ensemble of a runs-<season> checkout and nothing else; rules: section 12, "Forecast-wind log".
@@ -14,7 +15,8 @@ Usage:
 a report exists; only `score` reads its amount.
 
 <data_dir> is a checkout of research-data: blend/asnow, blend/asnow1h/12z, backtest/l0_700, backtest/obs,
-rendezvous-bowl/rb_daily.csv. DIR (default: private/ in this repo) holds resort_daily_snow.csv, read for Winter Park.
+rendezvous-bowl/rb_daily.csv. DIR (default: private/ in this repo) holds resort_daily_snow.csv, read for Winter Park
+(and, with --claim SB1, for Steamboat's mid-mountain; that needs only blend/asnow and backtest/l0_700 beside it).
 The output holds counts and cell aggregates, never a date or a day's value.
 
 Definitions (PLAN section 12):
@@ -78,6 +80,7 @@ CLAIMS = {
     "J1": {"site": "JHRV", "dir": (250, 280), "t_max": None, "side": 1, "out": ((250, 280),), "alt": ALT},
     "W1": {"site": "CABTP", "dir": (300, 350), "t_max": None, "side": 1, "out": ((300, 350),)},
 }
+FOUR, SITES = tuple(CLAIMS), tuple(CLOCK)   # section 12's: `counts` and `score` without --claim
 OUTCOMES = {
     "too thin": "too thin to say: counts only.",
     "fail": "no: the interval leaves no room for a 10% miss of the claimed kind beyond other flows.",
@@ -88,6 +91,21 @@ OUTCOMES = {
 # what a result may say, whatever the outcome (section 12: A1 is never worded as a flow effect)
 WHERE = {"A1": "on cold northwest days"}   # every other claim: "in this flow"
 LIMIT = {"A1": "Cold northwest days as a package: whether the cold or the direction does it is not separated."}
+
+# Section 19, Test 1: Steamboat, northwest flow, the private mid-mountain report. Rows, flow, storms, bands, index, redraw and votes are
+# section 12's; the outcomes, the range and the season check are its own (evaluate_sb).
+SB, SB_SITE = "SB1", "STORM"
+CLOCK[SB_SITE], SITE_NAME[SB_SITE] = "05:00", "Steamboat (mid-mountain)"
+CLAIMS[SB] = {"site": SB_SITE, "dir": (280, 340), "t_max": None, "side": 1, "out": ((280, 340),)}
+SB_SEED, SB_TAIL, SB_DAYS = 20261224, 0.05, 40   # a 90% range; under 40 claim days is too thin
+SB_NO = 'a brief that gives northwest flow as a reason adds "tested at mid-mountain and not found; unknown at the summit".'
+SB_OUTCOMES = {
+    "too thin": "too thin to say: counts only. The brief says it is untested.",
+    "no": f"no: the range leaves no room for a 10% miss beyond other flows; {SB_NO}",
+    "yes": "yes: a shadow number at mid-mountain on mornings forecast northwest, scored beside the live rows. Never a rule, and nothing for the summit.",
+    "different, no use": f"NBM is merely less high in this flow; {SB_NO}",
+    "not shown": "not shown: a modest effect is still possible. The brief says it is untested.",
+}
 
 
 # ---------------------------------------------------------------- rows, flow, storms
@@ -131,9 +149,9 @@ def assign_storms(rows):
         prev = r
 
 
-def build_rows(n_of, wind_of, report_of, seasons=SEASONS):
+def build_rows(n_of, wind_of, report_of, seasons=SEASONS, sites=None):
     """Rows with N >= CUT_IN. n_of, wind_of, report_of: f(site, morning) -> value or None. "R" is None without a report."""
-    rows = [{"site": s, "day": d, "season": y, "n": n_of(s, d)} for s in CLOCK for y in seasons for d in mornings(y)]
+    rows = [{"site": s, "day": d, "season": y, "n": n_of(s, d)} for s in sites or CLOCK for y in seasons for d in mornings(y)]
     rows = [r for r in rows if r["n"] is not None]
     assign_storms(rows)
     rows = [r for r in rows if r["storm"]]
@@ -142,11 +160,11 @@ def build_rows(n_of, wind_of, report_of, seasons=SEASONS):
     return rows
 
 
-def wind_files_missing(rd):
+def wind_files_missing(rd, sites=SITES, seasons=SEASONS):
     """Wind files `score` needs that are missing or short. Not Winter Park's 2021-22: its NBM starts in 2022-23."""
     out = []
-    for s in CLOCK:
-        for y in SEASONS:
+    for s in sites:
+        for y in seasons:
             if s in POINT or (s, y) == ("CABTP", 2021):
                 continue
             f = rd / "backtest" / "l0_700" / f"{s}_{y}.csv"
@@ -156,19 +174,41 @@ def wind_files_missing(rd):
     return out
 
 
+def load_private(private):
+    f = pathlib.Path(private) / "resort_daily_snow.csv"
+    if not f.exists():
+        raise SystemExit(f"refused: the private resort record is not staged at {f} (CLAUDE.md, 'Private data')")
+    return rp.read_resort([str(f)])
+
+
+def load_sb(rd, private, amounts):
+    """Steamboat's rows, test winters only. amounts=False as in load()."""
+    asnow = ff.load_asnow(rd, [bs.season_label(y)[:7] for y in MAIN])
+    if not asnow:
+        raise SystemExit(f"refused: blend/asnow is missing under {rd}")
+    wind, resort = bs.load_l0(rd / "backtest", SB_SITE), load_private(private)
+
+    def n_of(site, m):
+        v = ff.n_value(asnow, site, m - D1, 1, CLOCK[site])[0]
+        return v["n_in"] if v and v["n_exact"] else None
+
+    def report_of(site, m):
+        v = resort.get((rp.RESORT_NAME[site], m))
+        return v if amounts or v is None else True
+
+    return build_rows(n_of, lambda s, m: bs.summarize_700(wind, report_hours(s, m)), report_of, MAIN, (SB_SITE,))
+
+
 def load(rd, private, amounts):
     """Rows from the data branch. amounts=False replaces every report by True: a count can never see an amount."""
     asnow = ff.load_asnow(rd, [bs.season_label(y)[:7] for y in SEASONS])
     store = hs.same_load(rd, {WP_POINT})
     if not asnow or store is None:
         raise SystemExit(f"refused: blend/asnow or blend/asnow1h/12z is missing under {rd}")
-    wind = {s: bs.load_l0(rd / "backtest", POINT.get(s, s)) for s in CLOCK}
+    wind = {s: bs.load_l0(rd / "backtest", POINT.get(s, s)) for s in SITES}
     alta = bs.load_alta(rd / "backtest")
     bowl = bs.load_rb(rd / "rendezvous-bowl" / "rb_daily.csv")
-    f = pathlib.Path(private) / "resort_daily_snow.csv"
-    if not f.exists():
-        raise SystemExit(f"refused: the private resort record is not staged at {f} (CLAUDE.md, 'Private data')")
-    resort = rp.read_resort([str(f)])
+    resort = load_private(private)
 
     def n_of(site, m):
         if site == "CABTP":
@@ -181,7 +221,7 @@ def load(rd, private, amounts):
              "CABTP": lambda: resort.get((WP_RESORT, m))}[POINT.get(site, site)]()
         return v if amounts or v is None else True
 
-    return build_rows(n_of, lambda s, m: bs.summarize_700(wind[s], report_hours(s, m)), report_of)
+    return build_rows(n_of, lambda s, m: bs.summarize_700(wind[s], report_hours(s, m)), report_of, sites=SITES)
 
 
 def split(rows, claim, seasons, cut=CUT_IN, site=None):
@@ -421,7 +461,7 @@ def counts_lines(rows, missing):
         out += [f"Wind missing or short: {', '.join(missing)}. The verdict on what is thin waits for it.", ""]
     for cut in (CUT_IN, CUT2_IN):
         out += [f'## NBM says {cut:g}"+', "", f"| claim | cell | {head} | test seasons |", "|---|---|" + "---|" * (len(SEASONS) + 1)]
-        for cl, c in CLAIMS.items():
+        for cl, c in ((k, CLAIMS[k]) for k in FOUR):
             cells = [("claim", 0, None), ("other flow", 1, None)]
             if c["t_max"] is not None:
                 cells.append((f"other flow, {COLD_C:g} C or colder", 2, None))
@@ -438,12 +478,12 @@ def counts_lines(rows, missing):
                 out.append(f"| {cl} | {name} | {' | '.join(cols)} | {ds(pick(MAIN))} |")
         out.append("")
     out += ["## Days in neither cell", ""]
-    for cl, c in CLAIMS.items():
+    for cl, c in ((k, CLAIMS[k]) for k in FOUR):
         rs = [r for r in rows if r["site"] == c["site"]]
         out.append(f"- {cl}: {sum(cell(cl, r['wind']) == 'left out' for r in rs)} left out by direction or temperature, "
                    f"{sum(r['wind'] is None for r in rs)} without wind, {sum(r['R'] is None for r in rs)} without a report.")
     if not missing:
-        out += ["", "## Thin?", ""] + [f"- {cl}: {'; '.join(thin_reasons(rows, cl)) or 'enough storms: scored'}." for cl in CLAIMS]
+        out += ["", "## Thin?", ""] + [f"- {cl}: {'; '.join(thin_reasons(rows, cl)) or 'enough storms: scored'}." for cl in FOUR]
         out += ["", "## What can block a pass", ""] + block_lines(rows)
     return out
 
@@ -463,7 +503,7 @@ def extra_lines(r):
 def block_lines(rows):
     """From counts alone: which of the extra comparisons rest on enough storms."""
     out = []
-    for cl, c in CLAIMS.items():
+    for cl, c in ((k, CLAIMS[k]) for k in FOUR):
         a, b = (n_storms(x) for x in split(rows, cl, MAIN, CUT2_IN))
         out.append(f'- {cl}, 3"+: {a} claim storms, {b} other-flow storms; {"can" if min(a, b) >= CUT2_STORMS else "cannot"} block '
                    f"(needs {CUT2_STORMS} of each).")
@@ -477,8 +517,18 @@ def block_lines(rows):
     return out
 
 
+def band_table(c, o):
+    gs = band_groups(o)
+    out = ["| NBM call | claim days | mean call | other days | mean call | other: fell per inch called |", "|---|---|---|---|---|---|"]
+    for (lo, hi), kk in zip(gs, rates(o, gs)):
+        a, b = ([x["n"] for x in rs if lo <= x["n"] < hi] for rs in (c, o))
+        mean = lambda v: f"{sum(v) / len(v):.1f}" if v else "-"   # noqa: E731
+        out.append(f'| {lo:g}"{"+" if hi == math.inf else f" to {hi:g}" + chr(34)} | {len(a)} | {mean(a)} | {len(b)} | {mean(b)} | {kk:.2f} |')
+    return out
+
+
 def score_lines(rows, n=BOOT_N):
-    res = [evaluate(rows, cl, n) for cl in CLAIMS]
+    res = [evaluate(rows, cl, n) for cl in FOUR]
     out = ["# Flow claims: result", "",
            "Index: what fell on the claim's days, over what would have fallen if NBM missed there as it does on other-flow "
            "days with a similar call. 1.00 = no different. Definitions: `research/PLAN.md` section 12.", "",
@@ -495,8 +545,6 @@ def score_lines(rows, n=BOOT_N):
             out += [f"- Thin: {'; '.join(r['thin'])}.", ""]
             continue
         c, o = split(rows, cl, MAIN)
-        gs = band_groups(o)
-        k = rates(o, gs)
         out += [f"- Index {r['index']:.2f}; pass limit {r['near']:.2f} (has to be {'above' if side > 0 else 'below'} 1.00); "
                 f"far end {r['far']:.2f} (short of {EFFECT[side]:.2f} is a fail).",
                 f"- Inches that fell per inch NBM called: {r['raw']:.2f} {where}, {r['raw_other']:.2f} in other flows.",
@@ -507,14 +555,79 @@ def score_lines(rows, n=BOOT_N):
                 + f"; meets the ladder's season bar for `working`: {'yes' if r['ladder'] else 'no'}.",
                 f'- Index at 3"+: {"too few storms, blocks nothing" if r["big"] is None else format(r["big"], ".2f")}.',
                 *extra_lines(r),
-                "", "| NBM call | claim days | mean call | other days | mean call | other: fell per inch called |",
-                "|---|---|---|---|---|---|"]
-        for (lo, hi), kk in zip(gs, k):
-            a, b = ([x["n"] for x in rs if lo <= x["n"] < hi] for rs in (c, o))
-            mean = lambda v: f"{sum(v) / len(v):.1f}" if v else "-"   # noqa: E731
-            out.append(f'| {lo:g}"{"+" if hi == math.inf else f" to {hi:g}" + chr(34)} | {len(a)} | {mean(a)} | {len(b)} | {mean(b)} | {kk:.2f} |')
-        out.append("")
+                "", *band_table(c, o), ""]
     return out
+
+
+# ---------------------------------------------------------------- Steamboat, northwest flow (PLAN section 19, Test 1)
+def at_least(x, edge):
+    """x at or over edge, a hair of floating point allowed: a value on a line is on it."""
+    return x > edge - 1e-9
+
+
+def sb_thin(rows):
+    c, o = split(rows, SB, MAIN)
+    have = ((len(c), SB_DAYS, "northwest days"), (n_storms(c), MIN_STORMS, "northwest storms"), (n_storms(o), MIN_STORMS, "other-flow storms"))
+    return [f"{n} {what}, needs {want}" for n, want, what in have if n < want]
+
+
+def sb_seasons(rows):
+    """{winter: index against its own other-flow days, or None without any} for the winters that count (10+ claim days from 3+ storms)."""
+    cells = {y: split(rows, SB, (y,)) for y in MAIN}
+    return {y: index(c, o) for y, (c, o) in cells.items() if len(c) >= LADDER_DAYS and n_storms(c) >= LADDER_STORMS}
+
+
+def evaluate_sb(rows, n=BOOT_N):
+    """First match wins: too thin, no, yes, different (no use), not shown."""
+    c, o = split(rows, SB, MAIN)
+    res = {"days": len(c), "storms": n_storms(c), "other_days": len(o), "other_storms": n_storms(o), "thin": sb_thin(rows)}
+    if res["thin"]:
+        return dict(res, outcome="too thin")
+    b = boot_index(c, o, n, SB_SEED)
+    k, m = votes(c, o, 1)
+    res.update(index=index(c, o), low=quantile(b, SB_TAIL), top=quantile(b, 1 - SB_TAIL), seasons=sb_seasons(rows), votes=(k, m),
+               raw=math.fsum(r["R"] for r in c) / math.fsum(r["n"] for r in c),
+               raw_other=math.fsum(r["R"] for r in o) / math.fsum(r["n"] for r in o), big=index(*split(rows, SB, MAIN, CUT2_IN)))
+    s = res["seasons"].values()
+    res["checks"] = {"range": not at_least(1.0, res["low"]),
+                     "seasons": len(s) >= MIN_COUNTING and all(v is not None and at_least(v, 1.0) for v in s),
+                     "storms": 2 * k > m + 1e-9, '3"+ calls': res["big"] is not None and at_least(res["big"], 1.0)}
+    if not at_least(res["top"], EFFECT[1]):
+        return dict(res, outcome="no")
+    if not all(res["checks"].values()):
+        return dict(res, outcome="not shown")
+    return dict(res, outcome="yes" if at_least(res["raw"], EFFECT[1]) else "different, no use")
+
+
+def sb_counts_lines(rows, missing):
+    out = ["# Steamboat, northwest flow: counts only", "", "Report mornings / storms, by NBM's snowfall call. No snow amount, ratio or error is read or printed.", ""]
+    if missing:
+        out += [f"Wind missing or short: {', '.join(missing)}. The counts are not final.", ""]
+    out += ["| | " + " | ".join(bs.season_label(y)[:7] for y in MAIN) + " | All |", "|---|" + "---|" * (len(MAIN) + 1)]
+    for cut in (CUT_IN, CUT2_IN):
+        for i, name in enumerate(("northwest", "other")):
+            cells = [split(rows, SB, ys, cut)[i] for ys in (*((y,) for y in MAIN), MAIN)]
+            out.append(f'| NBM {cut:g}"+, {name} | ' + " | ".join(f"{len(x)} / {n_storms(x)}" for x in cells) + " |")
+    return out + ["", f"{sum(r['wind'] is None for r in rows)} mornings without wind, {sum(r['R'] is None for r in rows)} without a report. "
+                  f"Thin: {'; '.join(sb_thin(rows)) or 'no'}."]
+
+
+def sb_lines(rows, n=BOOT_N):
+    r = evaluate_sb(rows, n)
+    out = [f"# Steamboat, northwest flow: {r['outcome']}", "", claim_text(SB) + ". Definitions: `research/PLAN.md` section 19, Test 1, and section 12.", "",
+           f"- **Reading:** {SB_OUTCOMES[r['outcome']]}",
+           "- **Limit:** mid-mountain, not the summit; the wind that happened, not a forecast. Even a yes would not explain Dec 12 or 16 2026, when the wind averaged west.",
+           f"- Days / storms: {r['days']} / {r['storms']}; other flow {r['other_days']} / {r['other_storms']}."]
+    if r["thin"]:
+        return out + [f"- Thin: {'; '.join(r['thin'])}."]
+    c, o = split(rows, SB, MAIN)
+    big = "nothing to compare" if r["big"] is None else f"{r['big']:.2f}"
+    return out + [f"- Index {r['index']:.2f}, 90% range {r['low']:.2f} to {r['top']:.2f} (1.00 = no different from other flows).",
+                  f"- Inches that fell per inch NBM called: {r['raw']:.2f} in this flow, {r['raw_other']:.2f} in other flows.",
+                  f"- Storm votes above the median other-flow day: {r['votes'][0]:.1f} of {r['votes'][1]}.",
+                  "- By winter that counts: " + (", ".join(f"{bs.season_label(y)[:7]} " + ("-" if v is None else f"{v:.2f}") for y, v in r["seasons"].items()) or "none") + ".",
+                  f'- Index at NBM 3"+: {big}.', "- Checks: " + ", ".join(f"{a} {'yes' if v else 'no'}" for a, v in r["checks"].items()) + ".", "",
+                  *band_table(c, o)]
 
 
 # ---------------------------------------------------------------- stress: descriptions of A1, written after the result
@@ -771,16 +884,20 @@ def main(argv=None):
     ap.add_argument("out_dir", type=pathlib.Path, nargs="?")
     ap.add_argument("--private", type=pathlib.Path, default=HERE.parent / "private")
     ap.add_argument("--reviewed", action="store_true")
+    ap.add_argument("--claim", choices=(SB,), help="Steamboat's test (section 19) instead of section 12's four; counts and score only")
     a = ap.parse_args(argv)
+    if a.claim and a.mode not in ("counts", "score"):
+        ap.error("--claim goes with counts or score")
     if a.mode == "log":
         text = "\n".join(log_lines(log_rows(a.data_dir))) + "\n"
         if a.out_dir:   # for this mode a file, not a folder
             a.out_dir.write_text(text, encoding="utf-8")
         print(text)
         return
-    missing = wind_files_missing(a.data_dir)
+    missing = wind_files_missing(a.data_dir, (SB_SITE,), MAIN) if a.claim else wind_files_missing(a.data_dir)
+    loader = load_sb if a.claim else load
     if a.mode == "counts":
-        print("\n".join(counts_lines(load(a.data_dir, a.private, amounts=False), missing)))
+        print("\n".join((sb_counts_lines if a.claim else counts_lines)(loader(a.data_dir, a.private, amounts=False), missing)))
         return
     if not a.reviewed:
         raise SystemExit(f"refused: {a.mode} needs --reviewed, passed only after the design and this code are reviewed")
@@ -788,10 +905,10 @@ def main(argv=None):
         raise SystemExit(f"refused: 700 mb wind missing or short: {', '.join(missing)}")
     if a.out_dir is None:
         raise SystemExit(f"refused: {a.mode} needs an output folder")
-    rows = load(a.data_dir, a.private, amounts=True)
-    text = "\n".join(stress_lines(a.data_dir, rows) if a.mode == "stress" else score_lines(rows)) + "\n"
+    rows = loader(a.data_dir, a.private, amounts=True)
+    text = "\n".join(stress_lines(a.data_dir, rows) if a.mode == "stress" else (sb_lines if a.claim else score_lines)(rows)) + "\n"
     a.out_dir.mkdir(parents=True, exist_ok=True)
-    (a.out_dir / ("stress.md" if a.mode == "stress" else "flow-claims.md")).write_text(text, encoding="utf-8")
+    (a.out_dir / ("stress.md" if a.mode == "stress" else "steamboat-nw.md" if a.claim else "flow-claims.md")).write_text(text, encoding="utf-8")
     print(text)
 
 
