@@ -15,6 +15,8 @@ Where each number comes from, so the page can never disagree with the brief:
   NWS grid (nws_rows.pick) and the Utah Snow Ensemble's two family means (runs-<season> utah/<site>-fam, only steps that pass
   utah_fam_read.plausible(), as the scorer reads them; where the two lines overlap only the visible one is read: `about`, `one`). A morning with a missing end is left out. NBM's low, high and gust: flow runs/nbm, 6 am to 6 am MT.
 - Next 60 h by the hour: the RRFS ensemble's mean snow, from the Utah chart as saved (rrfs/<day>.csv, part B, `verified` only).
+- Short range for the next morning report only (Aybars, Dec 23: no days past that): HRRR (app_days.report_snow()) beside the average and the range of
+  Utah's RRFS ensemble (short_morning()). Neither is shown to be better (research/PLAN.md section 11 is the live test).
 - Wind, temperature: the NWS grid's 6 h steps. 700 hPa flow: IFS ensemble (flow runs/), hidden where it is under the model's ground.
 - Days with snow in the models: share of members with 1 mm+ of water per day (flow runs/), five ensembles, raw grid: timing, not amounts.
 - What fell: live/reported.csv, the newest row per morning at each site's scored stake; base and open terrain from the resort headline.
@@ -430,6 +432,44 @@ def fam_mornings(cum):
     return out
 
 
+def next_report(now):
+    """The next morning report's end: the first 12Z (5 am MST, where most of our resorts' reports end) still to come."""
+    end = now.astimezone(UTC).replace(hour=12, minute=0, second=0, microsecond=0)
+    return end if end > now else end + dt.timedelta(days=1)
+
+
+def short_morning(mean, water, end):
+    """Utah's RRFS ensemble for the 24 h to `end`: (average inches, [lowest, highest member] or None), or None where the runs do not cover it.
+    `mean` {run start: {lead: inches of snow since the start}}, off the chart; `water` {run start: {member: {lead: inches}}}, NOAA's own numbers.
+    The newest run counts; the hours before it began come from the run before that saw both ends of them, the same in the lowest and the highest.
+    Utah draws the members' snow only as lines, so a member's snow is its water times the average's snow for its water (against 45 charts' own ends
+    at hour 60: median miss 0.1", nine in ten under 0.5"). No range without all the run's members, five or more, or under 0.2" on average."""
+    hour = lambda run, t: int((t - run).total_seconds() // 3600)
+
+    def at(run, t):
+        v, h = mean[run], hour(run, t)
+        if h in v:
+            return v[h]
+        return (v[h - 1] + v[h + 1]) / 2 if h - 1 in v and h + 1 in v else None         # one hour the chart hid
+
+    if not mean:
+        return None
+    new, a, before, start = max(mean), end - dt.timedelta(days=1), 0, 0
+    if a >= new:
+        start = at(new, a) if a > new else 0
+    else:
+        sums = [at(r, new) - at(r, a) for r in sorted(mean) if r <= a and at(r, new) is not None and at(r, a) is not None]
+        before = max(0, sums[-1]) if sums else None
+    if None in (before, start, at(new, end)):
+        return None
+    snow = max(0, at(new, end) - start)
+    ends = [(0 if a <= new else w.get(hour(new, a)), w.get(hour(new, end))) for w in water.get(new, {}).values()]
+    if len(ends) < 5 or any(None in e for e in ends) or before + snow < 0.2 or sum(q - p for p, q in ends) <= 0:
+        return round(before + snow, 2), None
+    fell = [max(0, q - p) for p, q in ends]
+    return round(before + snow, 2), [round(before + snow * len(fell) * w / sum(fell), 2) for w in (min(fell), max(fell))]
+
+
 def models(git, runs, now, problems, maps):
     out, head = {c: {"mornings": {}} for c in SITES}, {}
     today = now.astimezone(MT).date()
@@ -514,11 +554,13 @@ def models(git, runs, now, problems, maps):
 
     def rrfs():
         head["rrfs"] = {}
-        best = {}
+        best, wet = {}, {}
         for p in git.newest(runs, "rrfs", 2, r"/\d{8}\.csv$"):
             for r in csv.DictReader(git.read(runs, p).splitlines()):
                 if r["part"] == "B" and r["member"] == "mean" and r["var"] == "snow_utah" and r["status"] == "verified" and r["value_in"]:
                     best.setdefault((r["site"], r["run_utc"]), {})[int(r["lead_h"])] = float(r["value_in"])
+                elif r["part"] == "A" and r["var"] == "apcp" and r["status"] == "ok" and r["value_in"]:
+                    wet.setdefault((r["site"], r["run_utc"]), {}).setdefault(r["member"], {})[int(r["lead_h"])] = float(r["value_in"])
         for c in SITES:
             run = max((k[1] for k, v in best.items() if k[0] == c and len(v) >= 55), default=None)
             if not run:
@@ -527,6 +569,10 @@ def models(git, runs, now, problems, maps):
             if now - t0 > dt.timedelta(hours=36):
                 continue
             head["rrfs"][c] = iso(t0)
+            mine = lambda d: {dt.datetime.strptime(k[1], "%Y%m%d%H").replace(tzinfo=UTC): x for k, x in d.items() if k[0] == c}
+            got = short_morning({r: x for r, x in mine(best).items() if len(x) >= 55}, mine(wet), next_report(now))
+            if got:
+                out[c]["short"] = {"rrfs": got[0], "range": got[1]}
             hs = [h for h in range(1, 61) if h in v and (h - 1 in v or h == 1)]
             out[c]["hourly"] = [{"t": iso(t0 + dt.timedelta(hours=h)), "in": round(max(0, v[h] - v.get(h - 1, 0)), 4)} for h in hs]
 
@@ -683,6 +729,7 @@ def build(main, git, now, maps, online=True):
     data["next"] = {"day": nxt.isoformat(), "snow": {}, "runs": {}}
     point = lambda c: tuple((SITES[c].get("fcst_point") or SITES[c])[k] for k in ("lat", "lon"))
     asked = {"snow by the hour (HRRR, NBM)": lambda: days.snow_by_part(git, now, nxt), "avalanche danger": lambda: days.avalanche(now),
+             "HRRR snow by the next report": lambda: days.report_snow(git, now, next_report(now)),
              "NWS weather alerts": lambda: days.alerts({k: {c: point(c) for c in v["sites"] if c != "GTFM"} for k, v in REGIONS.items()}, now),
              "direct sun (HRRR)": lambda: read_light(maps, now), "the hours on top of the mountains (HRRR)": lambda: read_wind(maps, now)}
     got = dict.fromkeys(asked)
@@ -692,7 +739,7 @@ def build(main, git, now, maps, online=True):
                 got[what] = job.result()
             except Exception as e:  # noqa: BLE001
                 problems.append({"what": what, "why": f"{type(e).__name__}: {e}"[:200]})
-    snow, data["avalanche"], alerts, light, wind = got.values()          # None: not read, which the page says; never "no danger" or "no alerts"
+    snow, data["avalanche"], hrrr, alerts, light, wind = got.values()          # None: not read, which the page says; never "no danger" or "no alerts"
     data["alerts"], data["alertsMissed"] = alerts or (None, {})
     if data["alertsMissed"]:
         problems.append({"what": "some NWS weather alerts", "why": "no answer for " + ", ".join(n for r, v in data["alertsMissed"].items() for n in ([r] if v is True else v))})
@@ -706,13 +753,16 @@ def build(main, git, now, maps, online=True):
         for c, hill in wind[1].items():
             m[c]["top"] = {k: hill[k] for k in ("at", "miss")} | {"ft": wind[2][hill["top"]]["ft"], "hours": [
                 {k: h[k] for k in ("t", "mph", "dir")} for h in wind[0]["maps"][hill["top"]]["hours"] if h["t"] > wind[0]["run"]]}
+    data["short"] = {"d": next_report(now).date().isoformat(), "hrrr": hrrr and hrrr[1]}
+    for c, x in (hrrr[0] if hrrr else {}).items():
+        m[c].setdefault("short", {})["hrrr"] = x
     if snow:
         data["next"]["snow"], data["next"]["runs"] = snow
     data["routes"] = {k: {"name": v["name"], "status": v["status"], "places": list(v["points"])} for k, v in days.ROUTES.items()}
     data["issued"] = issued
     data["sites"] = {c: {"name": bv.NAMES[c], "full": FULL[c], "lat": (SITES[c].get("fcst_point") or SITES[c])["lat"],
                          "lon": (SITES[c].get("fcst_point") or SITES[c])["lon"], "calls": calls.get(c, []), "fell": data["fell"].get(c), "graded": data["graded"].get(c, []),
-                         "rarity": data["rarity"].get(c, {}), "proxy": SITES[c]["name"] if "fcst_point" in SITES[c] else None, **m[c]} for c in SITES}
+                         "rarity": data["rarity"].get(c, {}), "proxy": re.sub("^E ", "the east end of the ", SITES[c]["name"]) if "fcst_point" in SITES[c] else None, **m[c]} for c in SITES}
     del data["fell"], data["rarity"], data["graded"]
     data["problems"] = problems
     return data

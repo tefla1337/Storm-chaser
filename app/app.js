@@ -1022,7 +1022,10 @@
       sum = got.reduce((t, x) => t + x.in, 0),
       ticks = Array.from({ length: Math.floor(max / stepOf(max)) + 1 }, (_, i) => i * stepOf(max)),
       notes = [];
-    for (const x of k.added || []) notes.push(`${x.first === x.last ? md(x.first) : `${md(x.first)}–${num(x.last)}`}, the added part: most likely ${g(x.ml)}", ${g(x.lo)}–${g(x.hi)}"`);
+    for (const x of k.added || [])
+      notes.push(
+        `${x.first === x.last ? md(x.first) : `${md(x.first)}–${num(x.last)}`}, the added part: most likely ${g(x.ml)}", ${g(x.lo)}–${g(x.hi)}"`,
+      );
     if (k.alone) notes.push(`${wd(k.alone.day)}'s report alone: most likely ${g(k.alone.ml)}", ${g(k.alone.lo)}–${g(k.alone.hi)}"`);
     if (s.fell.also) {
       const own = s.fell.also.days.filter((x) => x.in != null && x.d >= k.first && x.d <= k.last);
@@ -1053,6 +1056,57 @@
     ${falls}${notes.length ? `<p class="wide small">${esc(notes.join(". "))}.</p>` : ""}</article>`;
   }
   const regionOf = (c) => Object.keys(D.regions).find((r) => D.regions[r].sites.includes(c));
+
+  /* Short range, the next morning's report only: HRRR beside the average of Utah's RRFS ensemble, its lowest to highest member in small type. A model with nothing in has no column. */
+  function shortRange(sites) {
+    const at = sites.filter((c) => c !== "GTFM"),
+      x = (c) => D.sites[c].short || {},
+      say = (v) => (v == null ? "n/a" : v < 0.2 ? "None" : `<b>${amount(v)}</b>`),
+      span = (r) => {
+        const [lo, hi] = (r || []).map(Math.round);
+        return hi > lo ? `<small>${lo}–${hi}"</small>` : "";
+      },
+      names = (list) => list.map((c) => esc(D.sites[c].name)).join(", "),
+      end = new Date(`${D.short.d}T12:00Z`),
+      hours = `${mt(new Date(end - 864e5))} to ${mt(end)}`,
+      day = `${wd(D.short.d)} ${md(D.short.d)}`,
+      models = [
+        ["hrrr", "HRRR"],
+        ["rrfs", "Utah RRFS"],
+      ].filter(([k]) => at.some((c) => x(c)[k] != null)),
+      two = models.length === 2,
+      has = (k) => models.some(([m]) => m === k),
+      utah = at.filter((c) => x(c).rrfs != null),
+      starts = [...new Set(utah.map((c) => D.runs.rrfs[c]))].sort().reverse(),
+      far = utah.filter((c) => D.sites[c].proxy),
+      newest = [
+        has("hrrr") ? `HRRR ${mt(D.short.hrrr)}` : "",
+        has("rrfs") ? `Utah RRFS ${starts.map((t, i) => mt(t) + (i ? ` (${names(utah.filter((c) => D.runs.rrfs[c] === t))})` : "")).join(", ")}` : "",
+      ].filter(Boolean),
+      line = [two ? "Neither has proven better." : "", has("rrfs") ? "Small numbers: the lowest and highest of Utah's six members." : ""]
+        .filter(Boolean)
+        .join(" "),
+      runs = `Newest runs: ${newest.join("; ")}.`,
+      more = [
+        has("rrfs") ? "Utah RRFS is the average of the University of Utah's snow ensemble, built on NOAA's RRFS." : "",
+        far.length ? `Its charts are for ${far.map((c) => `${esc(D.sites[c].proxy)} (${esc(D.sites[c].name)})`).join(", ")}, a few miles away.` : "",
+        `${runs} Hours before a run began come from an earlier run${has("rrfs") ? " and add no spread" : ""}.`,
+      ].filter(Boolean);
+    let body;
+    if (!models.length) body = `<p class="sub">No short-range run is in for ${day}'s morning report.</p>`;
+    else if (two && at.every((c) => x(c).rrfs < 0.2 && x(c).hrrr < 0.2))
+      body = `<p class="sub">No new snow for ${day}'s morning report in either short-range model.</p><p class="small">${runs}</p>`;
+    else
+      body = `<p class="sub">New snow for ${day}'s morning report, from ${two ? "two short-range models" : "one short-range model"}. Not our forecast.</p>
+      <table class="tbl short"><thead><tr><th></th>${models.map(([, name]) => `<th class="n">${name}</th>`).join("")}</tr></thead><tbody>${at
+        .map(
+          (c) =>
+            `<tr><td>${esc(D.sites[c].name)}</td>${models.map(([k]) => `<td class="n">${say(x(c)[k])}${k === "rrfs" ? span(x(c).range) : ""}</td>`).join("")}</tr>`,
+        )
+        .join("")}</tbody></table>
+      ${line ? `<p class="small" style="margin-top:12px">${line}</p>` : ""}<details><summary>Where these come from</summary><p class="small">${more.join(" ")}</p></details>`;
+    return `<section class="band"><h2>Short range</h2><h3 style="margin-top:8px">24 hours, ${hours}</h3>${body}</section>`;
+  }
 
   /* What each stake reported on the last mornings, and how our last finished call did, for one state. */
   function whatFell(r) {
@@ -1148,6 +1202,7 @@
           `<p class="small" style="margin-top:12px">Our forecast, from the brief of ${wd(D.issued)} ${md(D.issued)} unless the heading names an earlier day. Pink line: most likely. Dark bar: likely. Pale bar: possible. Green line: reported so far. Each storm has its own scale. Odds are estimates.</p>`
         : `<p style="margin-top:18px">The brief has no snow range open for ${esc(R.name)} right now. The models are below.</p>`
     }</section>
+  ${shortRange(sites)}
   ${ours ? words : ""}
   <section class="band"><h2>Good days and bad days to be out</h2><p class="sub">The week's weather, not a chase call.</p>${week(sites)}${weekNote()}</section>
   <section class="band panel"><h2>Where the snow falls</h2><p class="sub">Colors are the National Blend of Models (NBM), not our forecast. A number beside a resort is our most likely call. Yellow lines are the resort boundaries. Tap one morning, then a later one to add up everything between.</p><div id="snow"></div></section>
