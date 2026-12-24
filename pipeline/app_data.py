@@ -43,6 +43,7 @@ sys.path.insert(0, str(HERE))
 import app_days as days  # noqa: E402
 import band_score as bs  # noqa: E402
 import brief_visual as bv  # noqa: E402
+import day_split  # noqa: E402
 import nws_rows as nr  # noqa: E402
 import save_update as su  # noqa: E402
 import score_forecasts as sf  # noqa: E402
@@ -496,6 +497,8 @@ def models(git, runs, now, problems, maps):
                 for f, x in zip(j["frames"], v):
                     if f["morning"] > today.isoformat():
                         put(c, f["morning"], nbm=x)
+            for c, v in j.get("steps", {}).items():         # not in a file made before Dec 24 2026
+                out[c]["nbm6"] = {"from": j["from"], "in": v}
 
     def nbm_temps():
         j = json.loads(git.read("flow", git.newest("flow", "runs/nbm")[-1]))
@@ -729,6 +732,8 @@ def build(main, git, now, maps, online=True):
             problems.append({"what": what, "why": str(e)[:200]})
     m, data["runs"] = models(git, runs, now, problems, maps)
     issued, calls, data["timing"] = data.pop("calls")
+    part("split", lambda: day_split.add(calls, m, today, now, su.load(main, day_split.KEPT), page=True), None)      # onto each of our calls: which day it snows
+    del data["split"]
     part("updates", lambda: updates(main, now, today, data | {"problems": problems}, calls, m), None)
     nxt = days.next_day(now)
     data["next"] = {"day": nxt.isoformat(), "snow": {}, "runs": {}}

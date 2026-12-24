@@ -14,6 +14,7 @@ without new evidence, and name the line you're challenging when you do.
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
 ## 2026-12-24
+- Under each storm total the app shows which days and nights the snow falls in, as shaded boxes; the range bar stays and is labelled "Storm total" ("understanding the time series of when snow is actually falling"; "I like this, I'm good to role with this format for now"). Claude's choices: the split comes from NBM's and the NWS grid's 6 h steps, 12 h blocks only; whole days from five days out or past four mornings. → `pipeline/day_split.py`
 - PR 206 merged (decision card, "Merge it"): road closures on the drive say how old they are, and one between Keystone and A-Basin shows.
 - PR 201 merged (decision card, "Merge it"): the drive section's data. The 4 am COtrip reading comes with the GO-day page's own PR; the cameras are still untried in the dark or a storm.
 - The drive section answers from COtrip's road reports and cameras, read in the browser on Aybars's PC, and never tells Aybars to check them ("Saying 'check it yourself' completely removes the purpose of this section and I'd sooner remove it then"). → `pipeline/road_now.py`, `pipeline/app_drive.py`

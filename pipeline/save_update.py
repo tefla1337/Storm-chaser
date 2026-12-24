@@ -10,7 +10,8 @@ that run just wrote and from the live page; nothing is typed:
   overview   the sections of live/overview.md the app shows today
   states     the sections of live/states.md, by state
   brief      its day, link, opening and "On the radar" rows (not the long text, which stays in live/briefs/)
-  issued, calls, timing, decisions   our numbers (most likely, range, likely band, odds) per resort and window, and our calls: as app_data.py reads them
+  issued, calls, timing, decisions   our numbers (most likely, range, likely band, odds) per resort and window, with
+             the days and nights each falls in ("split", day_split.py), and our calls: as app_data.py reads them
   models     {resort: [{d, nbm, ecmwf, gefs}]}, inches per report morning (one: one line was read for both ensembles that day), and runs: which model runs. Read from the live page, so they are the numbers a
              reader saw then. {} if the page can't be read or is over 3 h old: the app's "newer runs" line then waits for the next update.
 Append only: a saved update is never changed. Run again before the commit, it replaces this run's own uncommitted file.
@@ -33,6 +34,9 @@ import sys
 import urllib.request
 from zoneinfo import ZoneInfo
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import day_split  # noqa: E402
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 MT, UTC = ZoneInfo("America/Denver"), dt.timezone.utc
 PAGE = "https://tefla1337.github.io/Storm-chaser/data/app.json"
@@ -52,6 +56,7 @@ def snapshot(main, now, page):
     words, states, _ = ad.words(main, today, b)
     issued, calls, timing = ad.our_calls(main, today)
     fresh = page and now - ad.when(page["made"]) <= dt.timedelta(hours=PAGE_HOURS)
+    day_split.add(calls, page["sites"] if fresh else {}, today, now, load(main, day_split.KEPT))
     return {"at": ad.iso(now), "written": ad.written_day(main, today), "overview": words, "brief": {k: b[k] for k in ("day", "issued", "url", "lead", "pmLead", "rows")} | ({} if b["rows"] else {"radar": b["radar"]}), "states": states,
             "issued": issued, "calls": calls, "timing": timing, "decisions": ad.decisions(main, today),
             "models": {c: [{k: m[k] for k in ("d", *MODELS, "one") if m.get(k) is not None} for m in s["mornings"]]
