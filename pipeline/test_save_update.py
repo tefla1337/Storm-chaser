@@ -231,8 +231,8 @@ def test_a_save_is_kept_and_only_its_own_draft_replaced():
 
 def test_a_save_with_the_same_words_keeps_their_split():
     """The early check saves again without writing the day-by-day words anew: the boxes stay with the words, though the models moved."""
-    said = "## Overall (2026-12-23)\n%s\n"
-    d = folder(states=STATES, overview=said % "Old words.")
+    said = "## Headline (2026-12-23)\n%s\n\n## Overall (2026-12-23)\n%s\n"
+    d = folder(states=STATES, overview=said % ("Old.", "Old words."))
     logs(d)
     page = lambda nbm: {"made": "2026-12-23T17:00Z", "runs": {"nbm": {"run": "x"}, "utah": {}}, "sites": {"CABTP": {"mornings": [], "nbm6": {"from": "2026-12-20T12:00Z", "in": nbm}}}}  # noqa: E731
     git = lambda *a: subprocess.run(["git", "-C", str(d), "-c", "user.name=t", "-c", "user.email=t@t", *a], check=True, capture_output=True)  # noqa: E731
@@ -241,8 +241,9 @@ def test_a_save_with_the_same_words_keeps_their_split():
     one = split(su.save(d, NOW, page([1, 0, 0, 0] * 15)))
     git("add", "-A")
     git("commit", "-qm", "x")
+    (d / "live" / "overview.md").write_text(said % ("Old.", "**Wednesday 3:50 am:** Go.\n\nOld words."), encoding="utf-8")
     assert sum(one) == 9 and split(su.save(d, NOW + dt.timedelta(minutes=5), page([0, 0, 1, 0] * 15))) == one
-    (d / "live" / "overview.md").write_text(said % "New words.", encoding="utf-8")
+    (d / "live" / "overview.md").write_text(said % ("New.", "New words."), encoding="utf-8")
     assert split(su.save(d, NOW + dt.timedelta(minutes=9), page([0, 0, 1, 0] * 15))) != one
 
 

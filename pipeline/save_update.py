@@ -57,7 +57,8 @@ def snapshot(main, now, page):
     issued, calls, timing = ad.our_calls(main, today)
     fresh = page and now - ad.when(page["made"]) <= dt.timedelta(hours=PAGE_HOURS)
     was = load(main, day_split.KEPT)
-    plain = lambda o: {k: v for k, v in o.items() if not k.startswith("ai")}  # noqa: E731
+    # the early check adds only a dated sentence under Overall (SCAN-EARLY.md): a new update rewrites the headline, what changed and the rest
+    plain = lambda o: {k: v for k, v in o.items() if not k.startswith("ai") and k not in ("overall", "pm")}  # noqa: E731
     day_split.add(calls, page["sites"] if fresh else {}, today, now, was, keep=bool(was) and plain(was[0]["overview"]) == plain(words))
     return {"at": ad.iso(now), "written": ad.written_day(main, today), "overview": words, "brief": {k: b[k] for k in ("day", "issued", "url", "lead", "pmLead", "rows")} | ({} if b["rows"] else {"radar": b["radar"]}), "states": states,
             "issued": issued, "calls": calls, "timing": timing, "decisions": ad.decisions(main, today),

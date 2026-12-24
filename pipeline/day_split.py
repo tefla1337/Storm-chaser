@@ -4,7 +4,7 @@
 Run by each update once its rows and words are in (pipeline/SCAN.md, Write step 7, item 1), from the repo root:
   python3 pipeline/day_split.py          prints the split of every number of ours; the day-by-day words are made to agree with it
 save_update.py keeps the split with the update and prints it again, and app_data.py shows the kept one, so the boxes and the words stay together until
-the next update. A save with the overview unchanged (the early check) keeps the split those words were written from.
+the next update. A save that rewrites nothing but Overall (the early check) keeps the split those words were written from.
 
 The total is our call and is never changed here. Only its timing comes from models:
   day    5 am to 5 pm, night  5 pm to 5 am, Mountain standard time: two 6 h steps each, cut where the morning reports end
