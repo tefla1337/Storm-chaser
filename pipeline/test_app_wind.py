@@ -56,8 +56,8 @@ def test_every_hour_at_every_mountain():
     got, asked, out = read()
     assert sorted(asked) == list(range(1, 49)) and got["gaps"] == 0 and got["run"] == "2026-12-23T12:00Z" and set(got["maps"]) == set(aw.TOPS)
     cu, ab = got["maps"]["copper"], got["maps"]["abasin"]
-    assert [k for k, m in got["maps"].items() if not m["tested"]] == ["abasin", "alta", "jackson"]
-    assert [(k, m["side"]) for k, m in got["maps"].items() if m["side"] != "good"] == [("steamboat", "fair"), ("highlands", "fair")] and len(cu["hours"]) == 48
+    assert [k for k, m in got["maps"].items() if not m["tested"]] == ["abasin", "highlands", "alta", "jackson"]
+    assert [(k, m["side"]) for k, m in got["maps"].items() if m["side"] != "good"] == [("abasin", "fair"), ("steamboat", "fair"), ("highlands", "rough")] and len(cu["hours"]) == 48
     assert cu["hours"][0]["t"] == "2026-12-23T13:00Z" and cu["hours"][-1]["t"] == "2026-12-25T12:00Z"
     assert cu["hours"][0]["mph"] == round(22.3694 * 0.81) and ab["hours"][0]["mph"] == round(22.3694 * 1.16)
     assert {h["snow"] for h in cu["hours"]} == {0.1} and cu["hours"][5]["sun"] == 500                          # an hour's snow, not the run's total
@@ -83,6 +83,9 @@ def test_altas_speed_is_utahs_where_it_has_one():
     late, asked, out = read(had=plain, utah=want)                                                                # posted after HRRR was read: put in, HRRR not read again
     assert late == whole and not asked and json.loads((out / "storm.json").read_text()) == whole
     assert read(had=whole, utah={})[:2] == (whole, [])
+    before = plain | {"run": "2026-12-23T06:00Z"}                                                                # the run held stays, and still gets Utah's
+    for held in (read(had=before, utah=want, down=True), read(had=before, utah=want, gone={5}), read(had=plain | {"gaps": 1}, utah=want, gone={5})):
+        assert held[0]["run"] in (before["run"], plain["run"]) and held[0]["maps"] == whole["maps"]
 
 
 def text(run="12Z 23-DEC-2026", hours=48, first="AMB"):
@@ -98,6 +101,11 @@ def test_utahs_text_is_read_only_when_it_is_this_runs_and_in_its_known_form():
             aw.urllib.request.urlopen = lambda req, timeout, body=body: io.BytesIO(body.encode())
             got = aw.utah(RUN)
             assert got == ({am.iso(RUN + dt.timedelta(hours=f)): f + 5 for f in range(1, 49)} if good else None)
+
+        def cut(req, timeout):
+            raise aw.http.client.IncompleteRead(b"half")
+        aw.urllib.request.urlopen = cut
+        assert aw.utah(RUN) is None
     finally:
         aw.urllib.request.urlopen = was
 
