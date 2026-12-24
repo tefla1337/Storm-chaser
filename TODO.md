@@ -21,7 +21,8 @@ item when it's done (CLAUDE.md, "One home per fact").
       shadow row (`SCAN.md` Write step 1, `pipeline/jackson_shadow.py`, the scorer's "Jackson Hole headline shadow")
       is merged (PR 95, Dec 21). No card, no method-version bump. What remains: the Alta and Steamboat summit days are still
       unexplained (`IMPROVE.md`). Steamboat's causes, reading sheet and two tests: `research/PLAN.md` §19. The Dec 22 and 23 columns
-      are filled and read (Dec 24: the models were low at mid-mountain too, water or ratio can't be told; it closes nothing). Next, in its order of work: Test 1.
+      are filled and read (Dec 24: the models were low at mid-mountain too, water or ratio can't be told; it closes nothing). Test 1 ran Dec 24:
+      northwest flow is not shown to make NBM miss low at mid-mountain (`research/backtest.md`, "Does northwest flow make NBM miss low at Steamboat?"). Left: Test 2, the summit itself, on Apr 30 (below), or sooner if the locked 2024-25 record is shared.
 - [ ] **Read the Utah RRFS test** (`research/PLAN.md` §11, page `latest/utah-rrfs.md` on `obs`): the first 10th of a month with
       30+ storms (likely Mar 10 or Apr 10), and Apr 30. Counts only before then.
       **After look 2 is settled (from Apr 30, by May 14 2027):** switch `.github/workflows/shortrange_save.yml` off. The

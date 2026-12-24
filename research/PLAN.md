@@ -2202,6 +2202,8 @@ After review only these changed: which NBM, the "can't say" answers, and who own
 - **So past winters say nothing yet, either way, about the summit against NBM.** §9's 0.75 (typical day, mid over NBM) can't be multiplied by 1.26 (a season's total) to get there: different days, different winters.
 
 ### Test 1: does northwest flow make NBM miss low at Steamboat? (past winters, mid-mountain)
+**Run Dec 24: not shown.** Reading: `research/backtest.md`, "Does northwest flow make NBM miss low at Steamboat?". The rules below are as fixed before the run.
+
 **Why this one.** "The summit stake runs high in northwest flow" is written beside several December calls as a reason to stay above NBM. Nobody has checked it here.
 - **Rows:** report mornings Nov 15 to Apr 15, 2022-23 to 2025-26, **picked because NBM's 06z run the day before said 1"+** for the report's 24 h, 5 am to 5 am. Report = the private mid-mountain record, reported mornings only. NBM and wind are read at STORM.
 - **Claim days:** 24 h mean 700 mb wind from 280 to 340 degrees (§12's northwest, not fitted to December). **Other days:** the rest. Winds are what happened, not a forecast (§12's limit).
@@ -2322,5 +2324,5 @@ vote; no storm spans the two periods; the counts step prints no error. Pair, vot
 10. Done Dec 22: §15's two more Alta flow claims (`research/backtest.md`, "Two more Alta flow claims").
 11. Done Dec 22: §17's test of whether the ensembles warn of big days (`research/backtest.md`, "Do the ensembles warn of big days?"); its proposal waits for Aybars.
 12. Done Dec 23: §18's fall reading of RRFS and HRRR water (`research/backtest.md`, "RRFS and HRRR water this fall"); its winter check is due Jan 2 (`TODO.md`).
-13. Added Dec 24: §19's list of why Steamboat's summit beats our calls (design reviewed first, then the Dec 22 and 23 reading, then Test 1).
+13. Added Dec 24: §19's list of why Steamboat's summit beats our calls (design reviewed first, then the Dec 22 and 23 reading, then Test 1). Test 1 done Dec 24: not shown (`research/backtest.md`, "Does northwest flow make NBM miss low at Steamboat?"); Test 2 waits for a summit record.
 14. Added Dec 24: §20's backtest of past RRFS snow with Utah's ratio beside HRRR and NBM (rules reviewed first, then the fetch and script, then one run where `private/` is).
