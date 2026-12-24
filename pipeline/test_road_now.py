@@ -51,7 +51,8 @@ Between Exit 216 and Exit 213 from Mile Point 216 to Mile Point 213. Road closed
 def test_the_states_words():
     want = {"Icy spots. Slushy. Wet in areas.": "spots", "Icy and snow packed.": "snow", "Snow with ice and snow packed.": "snow", "Icy and snow packed spots. Wet.": "spots", "Wet.": "wet", "High wind. Dry.": "clear",
             "Snow with icy and snow packed spots.": "snow", "Slushy.": "spots", "High wind.": None, "Patchy blowing snow. Dry.": "clear", "Seasonal closure.": None, "Snow packed in areas.": "spots", "Snow packed and blowing snow.": "snow", "Icy and blowing snow.": "snow", "Snow packed with icy spots.": "snow",
-            "Snowpacked.": "snow", "Icy.": "snow", "Snow packed spots.": "spots", "Snow packed. Wet.": "snow", "Wet in areas.": "wet"}
+            "Snowpacked.": "snow", "Icy.": "snow", "Snow packed spots.": "spots", "Snow packed. Wet.": "snow", "Wet in areas.": "wet",
+            "Blowing and drifting snow. Dry.": "clear", "Drifting snow. Dry.": "clear", "Snowplows in the area. Wet.": "wet", "Snow covered.": "snow", "Snow-packed.": "snow"}
     assert {k: rn.level(k) for k in want} == want
 
 
@@ -66,7 +67,8 @@ def test_the_page():
 
 
 def test_a_lane_is_not_a_road():
-    assert all(rn.closure(x) for x in ("Road closed.", "Closed due to safety concerns.", "All lanes closed.", "Road closure.", "Tunnel closed."))
+    assert all(rn.closure(x) for x in ("Road closed.", "Closed due to safety concerns.", "All lanes closed.", "Road closure.", "Tunnel closed.", "All westbound lanes closed.", "Both directions closed.",
+                                              "Eastbound closed.", "Safety closure.", "Road closed due to a one vehicle crash."))
     assert not any(rn.closure(x) for x in ("Right lane closed.", "Express lane closed.", "Left lane closure.", "Seasonal closure.", "Exit ramp closed.", "Icy spots.", "Traffic impacts."))
     assert rn.read(PAGE.replace("I-70 westbound", "I-70 Westbound"), {}, ad.when("2026-12-24T19:15Z"))["closed"][0]["way"] == "westbound"
 

@@ -124,8 +124,8 @@ def test_snow_falling_around_denver():
     got = [("DEN", NOW - 2 * m, "-SN", "10+"), ("DEN", NOW - 60 * m, "", "10+"), ("FNL", NOW - 10 * m, "-SN BR", "1.25"), ("APA", NOW - 2 * m, "", "10+"), ("BJC", NOW - 50 * m, "-SN", "3"), ("BJC", NOW - 9 * m, "", "10+"),
            ("LMO", NOW + 5 * m, "SN", "1"), ("EIK", NOW - 90 * m, "SN", "1")]
     air = ad.snowing(got, NOW)
-    assert air["now"] == ["DEN", "FNL"] and air["hour"] == ["DEN", "BJC", "FNL"] and air["says"] == "Snowing now at Denver's airport and Fort Collins as of 3:53."
-    assert ad.snowing(got[3:4], NOW)["says"] == "No snow falling at the airports around Denver as of 3:53." and ad.snowing([], NOW) is None
+    assert air["now"] == ["DEN", "FNL"] and air["hour"] == ["DEN", "BJC", "FNL"] and air["says"] == "Snowing now at Denver's airport and Fort Collins as of 3:53 am."
+    assert ad.snowing(got[3:4], NOW)["says"] == "No snow falling at the airports around Denver as of 3:53 am." and ad.snowing([], NOW) is None
     go = lambda f, k="denver", a=air: ad.expect(k, f, {"CO220": sensor("Dry", temp=36), "CO190": sensor("Dry", temp=36)}, {}, a, NOW + 2 * H, True)  # noqa: E731
     assert not ad.snowing([("DEN", NOW, "BLSN", "3")], NOW)["now"]
     assert go(x(0.08)) == "maybe" and go(x(0.08), a=None) == go(x(0.08), "idaho") == go(x(0.01)) == go(x(0.08, 36)) == "clear"
@@ -134,19 +134,22 @@ def test_snow_falling_around_denver():
 def test_a_look_in_the_words():
     places = ["Denver", "Golden", "Georgetown", "Copper"]
     spot = lambda n, road, look: {"name": n, "road": road, "snow": 0.0, "hi": 0.0, "falling": "none", "fresh": True, "own": True, "estimated": False, "look": look, "looked": "2026-12-22T10:50Z" if n != "Copper" else "2026-12-22T09:00Z"}  # noqa: E731
-    say = lambda *r: ad.says([spot(n, a, b) for n, (a, b) in zip(places, r)], places, True, False)  # noqa: E731
-    assert say(("clear", "clear"), ("spots", "spots"), ("snow", "snow"), ("snow", "snow")) == "Snow-covered road from Georgetown up, as of 2:00. Icy or snow-packed spots at Golden, as of 3:50. No snow forecast to be falling as you pass."
-    assert say(("clear", "clear"), ("snow", None), ("spots", "spots"), ("spots", "spots")).startswith("Icy or snow-packed spots from Georgetown up, as of 2:00. Snow on the road likely at Golden.")
+    say = lambda *r: ad.says([spot(n, a, b) for n, (a, b) in zip(places, r)], places, True, False, NOW)  # noqa: E731
+    assert say(("clear", "clear"), ("spots", "spots"), ("snow", "snow"), ("snow", "snow")) == "Snow-covered road from Georgetown up, as of 2:00 am. Icy or snow-packed spots at Golden, as of 3:50 am. No snow forecast to be falling as you pass."
+    assert say(("clear", "clear"), ("snow", None), ("spots", "spots"), ("spots", "spots")).startswith("Icy or snow-packed spots from Georgetown up, as of 2:00 am. Snow on the road likely at Golden.")
 
 
 def test_closures_on_the_way():
     leave = NOW + 1.3 * H
     row = lambda name, way, a, b: {"read": ad.am.iso(NOW), "closed": [{"road": name, "way": way, "from": a, "to": b, "at": "2026-12-22T10:45Z"}]}  # noqa: E731
     go = lambda code, got, up=True, t=leave: ad.shut(got, code, t, up)  # noqa: E731
-    assert go("CO070", row("I-70", "westbound", 213, 216)) == "I-70 is closed westbound from milepost 213 to 216, as of 3:45. " and not go("CO070", row("I-70", "eastbound", 213, 216))
+    assert go("CO070", row("I-70", "westbound", 213, 216)) == "I-70 is closed westbound from milepost 213 to 216, as of 3:45 am. " and not go("CO070", row("I-70", "eastbound", 213, 216))
     assert go("CO070", row("I-70", "eastbound", 213, 216), False) and not go("CABTP", row("I-70", "westbound", 213, 216))
     assert go("CABTP", row("US 40", None, 244, 257)) and go("SCEC2", row("US 6", "in both directions", 226, 229.9)) and go("SCEC2-tunnel", row("US 6", "eastbound", 209, 216))
     assert not go("SCEC2-tunnel", row("US 6", "westbound", 209, 216)) and go("SCEC2-tunnel", row("US 6", "westbound", 209, 216), False)
+    assert go("CO070", row("I-70", "eastbound", 213, 216), False, leave + 7 * H) == "I-70 was closed eastbound from milepost 213 to 216, as of 3:55 am. "
+    assert ad.stamp(ad.when("2026-12-22T00:15Z"), NOW) == "5:15 pm yesterday" and ad.stamp(NOW, NOW) == "3:55 am"
+    assert not go("SCEC2-tunnel", row("US 6", None, 221, 229)), "the way around Loveland Pass doesn't use it"
     assert go("CABTP", None) == "" and not go("CO070", row("I-70", None, 213, 216), t=leave + 24 * H), "today's closure isn't tomorrow's"
 
 
@@ -194,7 +197,7 @@ def test_a_whole_morning():
         up, home = d["trips"]["CO070"]["up"], d["trips"]["CO070"]["home"]
         assert [up["spots"][0]["clock"], up["spots"][-1]["clock"], up["spots"][-1]["name"]] == ["5:15", "6:33", "Copper"]
         assert [home["spots"][0]["clock"], home["spots"][0]["name"], home["spots"][-1]["name"], home["spots"][-1]["clock"]] == ["12:00", "Copper", "Denver", "1:18"]
-        assert d["denver"]["stretches"] == [[4, 9], [9, 18]] and d["denver"]["says"] == "Snow in Denver 4 am to 9 am, snow 9 am to 6 pm, 1.4 to 2.8\" in all. No snow falling at the airports around Denver as of 3:50." and d["air"]["now"] == [] and d["look"] is None and "status" not in d
+        assert d["denver"]["stretches"] == [[4, 9], [9, 18]] and d["denver"]["says"] == "Snow in Denver 4 am to 9 am, snow 9 am to 6 pm, 1.4 to 2.8\" in all. No snow falling at the airports around Denver as of 3:50 am." and d["air"]["now"] == [] and d["look"] is None and "status" not in d
         assert d["spots"]["berthoud"]["now"] == {"state": "Dry", "temp": 20, "at": "2026-12-22T10:05Z", "near": "the Empire turnoff", "station": "the Empire turnoff"}
         assert [b["station"] for b in d["spots"]["berthoud"]["beside"]] == ["the Empire turnoff", "Herman Gulch"] and d["spots"]["berthoud"]["estimated"]
         assert d["spots"]["denver"]["now"]["station"] == "Denver" and not d["spots"]["denver"]["estimated"]

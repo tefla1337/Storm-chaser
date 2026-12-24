@@ -27,8 +27,8 @@ UTC = dt.timezone.utc
 FILE = pathlib.Path(__file__).resolve().parents[1] / "live" / "road-now.json"
 LEVELS = ("clear", "wet", "spots", "snow")                     # from best to worst
 ZONES = {"EST": 5, "EDT": 4, "CST": 6, "CDT": 5, "MST": 7, "MDT": 6}
-# where each of app_drive.py's spots is, by road and posted mile. The state's list counts miles up to 2 lower than the posts on I-70 (exit 205 at 203.7), hence NEAR: a row counts for a spot
-# within that many miles, and the worst of them stands
+# where each of app_drive.py's spots is, by road and posted mile. The state's list counts miles up to 2 lower than the posts on I-70 (exit 205 at 203.7), hence NEAR: a row with
+# snow or spots counts for a spot within that many miles; a wet or dry one only where it holds the spot. The worst of them stands
 NEAR = 2
 PLACES = {"denver": ("I-70", 274), "golden": ("I-70", 261), "floyd": ("I-70", 246), "idaho": ("I-70", 240), "empire": ("I-70", 232.5), "georgetown": ("I-70", 228), "herman": ("I-70", 218),
           "tunnel": ("I-70", 211.5), "eisenhower": ("I-70", 214), "silverthorne": ("I-70", 205.5), "frisco": ("I-70", 201.5), "copper": ("I-70", 195.3), "berthoud": ("US 40", 243),
@@ -41,11 +41,11 @@ MILES = re.compile(r"from Mile Point ([\d.]+) to Mile Point ([\d.]+)\.")
 def level(words):
     """The worst thing the state's words say of the pavement, or None when they say nothing of it."""
     said = set()
-    for part in re.split(r"[.;]\s*", re.sub(r"(patchy )?blowing snow", "", words.lower())):
+    for part in re.split(r"[.;]\s*", re.sub(r"(patchy |areas of )?((blowing|drifting)( and |, | )?)+snow", "", words.lower())):
         rest = re.sub(r"\b((ic[ey]+|snow|snow[- ]?packed|slush\w*|packed|frost|and|or)[ ,/]+)+(spots|(in )?areas)\b", "", part)
         if rest != part or "slush" in part:
             said.add("spots")
-        if re.search(r"\b(snow\w*|ic[ey]+|frost)\b", rest):
+        if re.search(r"\b(snow([- ]?(packed|covered|y))?|ic[ey]+|frost)\b", rest):
             said.add("snow")
         elif re.search(r"\bwet\b", rest):
             said.add("wet")
@@ -55,9 +55,11 @@ def level(words):
 
 
 def closure(says):
-    """Is the road itself shut? Not a lane, a ramp or a pass closed for the winter."""
+    """Is the road itself shut? Not a lane, a ramp or a pass closed for the winter. Unknown wording counts as shut."""
     says = says.lower()
-    return bool(re.search(r"\b(road|highway|interstate|tunnel|pass|all lanes)\b[a-z ]*\bclos(ed|ure)|^closed\b", says)) and "season" not in says and not re.search(r"\b(right|left|center|one|express|ramp|shoulder)\b", says)
+    if not re.search(r"\bclos(ed|ure)\b", says) or "season" in says:
+        return False
+    return bool(re.search(r"\broad clos|\ball\b", says)) or not re.search(r"\b(lanes?|ramps?|shoulders?|exits?|rest area|parking)\b", says)
 
 
 def rows(text):
@@ -91,7 +93,7 @@ def looks(got):
     out = {}
     for k, (route, mile) in PLACES.items() if got else ():
         on = [{"level": r["level"], "words": r["words"], "at": r["at"], "from": "state road report", "read": got["read"]}
-              for r in got["reports"] if r["road"] == route and r["from"] <= mile + NEAR and r["to"] >= mile - NEAR]
+              for r in got["reports"] if r["road"] == route and r["from"] - (near := NEAR if r["level"] in ("snow", "spots") else 0) <= mile <= r["to"] + near]
         if cam := got["cameras"].get(k):
             on.append({"level": cam["level"], "words": cam["what"], "at": got["read"], "from": "road camera", "read": got["read"]})
         if on:

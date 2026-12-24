@@ -122,7 +122,7 @@ TRIPS = {
     "SCEC2-tunnel": ("A-Basin", "through the tunnel and Keystone, when Loveland Pass is closed", WEST + [("tunnel", 60), ("silverthorne", 67), ("keystone", 80), ("abasin", 92)])}
 # the roads each trip uses, by the state's miles, and which way is up
 LEGS = {"CABTP": [("I-70", 231, 275, "westbound"), ("US 40", 231, 259, "westbound")], "CO070": [("I-70", 194, 275, "westbound")],
-        "SCEC2": [("I-70", 213, 275, "westbound"), ("US 6", 222, 230, "westbound")], "SCEC2-tunnel": [("I-70", 204, 275, "westbound"), ("US 6", 208, 222, "eastbound")]}
+        "SCEC2": [("I-70", 213, 275, "westbound"), ("US 6", 222, 230, "westbound")], "SCEC2-tunnel": [("I-70", 204, 275, "westbound"), ("US 6", 208, 220, "eastbound")]}
 FIELDS = {"snow": ("ASNOW", "surface", "total"), "temp": ("TMP", "2 m above ground"), "gust": ("GUST", "surface"), "vis": ("VIS", "surface")}
 # "road": app_light.py remembers a point's grid cell by its name, and app_wind.py has a "copper" on the summit
 POINTS = {"road " + k: {"lat": v[2], "lon": v[3]} for k, v in SPOTS.items()}
@@ -285,7 +285,7 @@ def snowing(got, now):
     hour = [a for a in AIR if any(x[0] == a and SNOW.search(x[2]) and x[1] >= now - H for x in got)]
     names = [AIR[a] for a in on]
     at = max(t for t, _, _ in last.values())
-    text = (f"Snowing now at {', '.join(names[:-1]) + ' and ' if len(names) > 1 else ''}{names[-1]}" if on else "No snow falling at the airports around Denver") + f" as of {clock(at)}."
+    text = (f"Snowing now at {', '.join(names[:-1]) + ' and ' if len(names) > 1 else ''}{names[-1]}" if on else "No snow falling at the airports around Denver") + f" as of {stamp(at, now)}."
     return {"now": on, "hour": hour, "at": am.iso(at), "read": len(last), "visibility": {a: last[a][2] for a in on}, "says": text}
 
 
@@ -355,13 +355,14 @@ def expect(k, x, sensors, looked, air, passed, up):
 
 
 def shut(got, code, leave, up):
-    """A sentence on each closure along a trip, in its direction, from a list read within CARRY hours of leaving."""
+    """A sentence on each closure along a trip, in its direction, from a list read on the day of the drive. "Was" when the list is over CARRY hours old by then."""
     out = []
-    for x in got["closed"] if got and leave - when(got["read"]) <= CARRY * H else ():
+    for x in got["closed"] if got and when(got["read"]).astimezone(MT).date() == leave.date() else ():
         for name, low, high, way in LEGS[code]:
             against = {"westbound": "eastbound", "eastbound": "westbound"}[way] if up else way
             if x["road"] == name and x["from"] < high and x["to"] > low and x["way"] != against:
-                out.append(f"{name} is closed{' ' + x['way'] if x['way'] else ''} from milepost {x['from']:g} to {x['to']:g}, as of {clock(when(x['at']))}. ")
+                old = leave - when(got["read"]) > CARRY * H
+                out.append(f"{name} {'was' if old else 'is'} closed{' ' + x['way'] if x['way'] else ''} from milepost {x['from']:g} to {x['to']:g}, as of {stamp(when(got['read'] if old else x['at']), leave)}. ")
     return "".join(out)
 
 
@@ -382,6 +383,12 @@ def clock(t):
     return f"{x.hour % 12 or 12}:{x:%M}"
 
 
+def stamp(t, day):
+    """A clock time with am or pm, and "yesterday" when it isn't the day of `day`."""
+    x = t.astimezone(MT)
+    return f"{clock(t)} {'am' if x.hour < 12 else 'pm'}" + ("" if x.date() == day.astimezone(MT).date() else " yesterday")
+
+
 def spread(names, places):
     """Where along a trip, in words, from Denver up."""
     a, b = names[0], names[-1]
@@ -391,7 +398,7 @@ def spread(names, places):
     return where if names == places[places.index(a):places.index(b) + 1] else "in places " + where
 
 
-def says(spots, places, up, early):
+def says(spots, places, up, early, day=None):
     """A few plain sentences on a trip. Missing hours are said, never read as no snow. early: too long before the drive for a sensor reading to count."""
     dark = any(s["falling"] is None for s in spots)
     by = {s["name"]: s for s in spots}
@@ -400,7 +407,7 @@ def says(spots, places, up, early):
     on = [n for n in on if n not in seen]
     outside = lambda names, of: [n for n in names if not (of and places.index(of[0]) < places.index(n) < places.index(of[-1]))]  # noqa: E731
     some, wet = outside(outside(some, seen), on), outside(outside(outside(outside(wet, seen), on), patchy), some)      # a lesser spot inside a snowy stretch adds nothing
-    since = lambda names: clock(when(min(by[n]["looked"] for n in names)))      # the oldest of them  # noqa: E731
+    since = lambda names: stamp(when(min(by[n]["looked"] for n in names)), day)      # the oldest of them  # noqa: E731
     out = [f"Snow-covered road {spread(seen, places)}, as of {since(seen)}."] if seen else []
     if patchy:
         out.append(f"Icy or snow-packed spots {spread(patchy, places)}" + f", as of {since(patchy)}.")
@@ -436,7 +443,7 @@ def trip(code, route, leave, up, hours, sensors, now, looked=None, air=None, loo
         spots.append({"spot": k, "name": SPOTS[k][0], "at": am.iso(t), "clock": clock(t), "snow": x and x["snow"], "last3": x and x["last3"], "hi": x and x["hi"], "temp": x and x["temp"], "gust": x and x["gust"],
                       "vis": x and x["vis"], "falling": x and falling(x["snow"]), "road": expect(k, x, sensors, looked, air, t, up),
                       "look": look and look["level"], "looked": look and look["at"], "own": k in OWN, "estimated": up and k not in OWN and not look, "fresh": bool(read or look)})
-    return {"leave": am.iso(leave), "leaveClock": clock(leave), "arrive": am.iso(leave + dt.timedelta(minutes=total)), "spots": spots, "says": shut(look_all, code, leave, up) + says(spots, [SPOTS[k][0] for k, _ in route], up, leave - now > (CARRY - 1) * H)}
+    return {"leave": am.iso(leave), "leaveClock": clock(leave), "arrive": am.iso(leave + dt.timedelta(minutes=total)), "spots": spots, "says": shut(look_all, code, leave, up) + says(spots, [SPOTS[k][0] for k, _ in route], up, leave - now > (CARRY - 1) * H, leave)}
 
 
 def denver(hours, day, air=None):
