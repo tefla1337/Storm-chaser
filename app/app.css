@@ -702,6 +702,16 @@ svg .v {
   fill: var(--ink);
   font-weight: 700;
 }
+/* Hour by hour, short range: the hours more than a day after the run began, hollow as well as fainter, and the line where they start */
+#hours .late {
+  fill-opacity: 0.15;
+  stroke: var(--indigo);
+  stroke-opacity: 0.65;
+}
+#hours .day {
+  stroke: var(--dim);
+  stroke-dasharray: 4 3;
+}
 .legend {
   display: flex;
   flex-wrap: wrap;
