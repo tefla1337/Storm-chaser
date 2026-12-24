@@ -336,6 +336,60 @@ def test_from_the_standing_start_a_left_morning_needs_its_own_row():
         assert out and all("held more mornings" in x for x in out), out
 
 
+def test_a_storm_dropped_whole_is_named():
+    """Steamboat's Jan 1 to 2 storm, last logged at 4". The brief's day and the update with no brief ask the same."""
+    start = dt.date(2026, 12, 28)
+    row = lambda issued, ml, run="am@10:14", site="STORM", a="2027-01-01", b="2027-01-02": f"{issued},{site},{a},{b},{ml},system,,{ml / 2},{ml * 2},{a},{b},{M},m/{run}\n"  # noqa: E731
+    had = '### Ahead\n- **Fri 1/1 – Sat 1/2 · Steamboat (Tier 3).** Colder.\n'
+
+    def says(files, *rows, pm=False, start=start, am='', now='', at="17:40"):
+        """am, now: what the 10 am and the 5:15 pm words have under Colorado's "Ahead" for it."""
+        import save_update as su
+        words = lambda t, x: t.replace("### Ahead\n", x or "### Ahead\n", 1)  # noqa: E731
+        keep, bc.sf.STANDING_START = bc.sf.STANDING_START, start
+        load = su.load
+        u = dict.fromkeys(su.PARTS, {}) | {"written": "2026-12-28", "at": "2026-12-28T17:18Z", "states": {"colorado": {"ahead": (am or "").replace("### Ahead\n", "")}}}
+        su.load = lambda main, n, bad=None: ([u] if am is not None else [])
+        try:
+            ran = nobrief if S in files else run
+            out = ran({**files, F: files[F] + "".join(rows), **({S: words(files[S], now)} if S in files else {})}, pm=pm, now=mt("2026-12-28", at if pm else "10:40"))
+            return [x for x in out if "Steamboat" in x and "is graded" in x]
+        finally:
+            bc.sf.STANDING_START, su.load = keep, load
+
+    old, today, noon = row("2026-12-27", 4, "scan"), row("2026-12-28", 4), row("2026-12-28", 4, "pm@17:31")
+    for files, pm in ((FILES, False), (Q, False), (PM, True), (QPM, True)):       # from the day before, with nothing today: never logged by the day's first update
+        out = says(files, old, pm=pm)
+        assert out == ['MISS: Steamboat 2027-01-01..2027-01-02: our 4" of 2026-12-27 is still ahead and no row of today covers it: log what you expect now, '
+                       '0" if the storm is gone, or the old 4" is graded'], (pm, out)
+        assert says(files, old, today, pm=pm) == []                                     # logged again
+        assert says(files, old, row("2026-12-28", 0), pm=pm) == []                      # dropped with its 0" row
+        assert says(files, row("2026-12-27", 0, "scan"), pm=pm) == []                   # dropped the day before: 0" stands
+        assert says(files, old, today.replace("STORM", "SMASS"), pm=pm) == out          # another resort's row
+        assert says(files, old, today.replace("2027-01-0", "2027-01-1"), pm=pm) == out  # moved clear of its old mornings
+        assert says(files, row("2026-12-27", 4, "scan", a="2026-12-28", b="2026-12-30"), pm=pm) == []     # already falling: its number is fixed
+        for off in (None, dt.date(2026, 12, 29)):
+            assert says(files, old, pm=pm, start=off) == [], "silent before the start"
+    assert says(Q, old, noon) == says(Q, old) != []                                     # the 10 am check doesn't count the evening's row
+    assert says(QPM, old, pm=True, at="21:10") == []                                    # started after 9 pm: it writes no rows
+    # 5:15 pm, after a 10 am row: only what moved is logged, so silence is normal
+    for files in (PM, QPM):
+        assert says(files, today, pm=True) == []                                        # the 10 am words never listed it
+    for same in (had, had.replace("Fri 1/1 – Sat 1/2", "Sat 1/2"), had.replace("Steamboat", "Colorado")):
+        assert says(QPM, today, pm=True, am=had, now=same) == [], same
+    gone = says(QPM, today, pm=True, am=had)
+    assert len(gone) == 1 and gone[0].startswith('CHECK BY HAND: Steamboat 2027-01-01..2027-01-02: it was under "Ahead" at 10 am'), gone
+    assert says(QPM, today, pm=True, am=had, now=had.replace("Fri 1/1 – Sat 1/2", "Tue 1/5")) == gone     # another storm's dates
+    assert says(QPM, today, pm=True, am=had, now=had.replace("Steamboat", "Copper")) == gone               # another resort's bullet
+    assert says(QPM, today, row("2026-12-28", 0, "pm@17:31"), pm=True, am=had) == [] == says(QPM, today, noon, pm=True, am=had)
+    near = had.replace("Fri 1/1 – Sat 1/2", "Tue 12/29")
+    tomorrow = row("2026-12-28", 4, a="2026-12-29", b="2026-12-29")
+    assert len(says(QPM, tomorrow, pm=True, am=near)) == 1
+    assert says(QPM, tomorrow, pm=True, am=near, now="- Steamboat: 4\" on Tuesday's report, timing not read.\n### Ahead\n") == []       # it is under "Next ski day"
+    lost = says(QPM, today, pm=True, am=None)
+    assert len(lost) == 1 and "CHECK BY HAND" in lost[0] and "no saved 10 am words" in lost[0], lost
+
+
 def test_open_calls():
     one("no verify line for live/colorado-2026-12-29.md", ("TODO.md", "colorado-2026-12-29", "colorado-2026-12-22"))
     one("was due for verification 2026-12-26", ("TODO.md", "Thu Dec 31", "Sat Dec 26"))

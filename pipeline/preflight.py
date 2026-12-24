@@ -14,7 +14,7 @@ wrote it, and not as a red X on somebody's code:
 - live/states.md, where there is one: its three states, then Notes; headings and parts as app_data.py's own reader takes them; "Ahead" bullets
   as in the brief;
 - live/forecasts.csv, decisions.csv, timing.csv, reported.csv, reported_check.csv, experts.csv: columns, dates, numbers, labels, and
-  each reader's own refusals; no value with a space around it, no log that lost its rows;
+  each reader's own refusals; no forecast row of today with a label the scorer won't grade; no value with a space around it, no log that lost its rows;
 - live/updates/: every kept update opens;
 - the picture draws and the app's data builds from our files (a missing model source is not our line, so it is not named);
 - the scorer and the monthly rules check run through; the inches SCAN.md's live-trip test points at are in playbook/chase-rules.md.
@@ -119,9 +119,9 @@ def headings(main):
 
 
 def brief_done(main):
-    """live/states.md has a section dated after the newest brief: the brief has stopped (Jan 3 2027), so its old lines are nobody's to fix."""
+    """live/states.md or live/overview.md has a section dated after the newest brief: the brief has stopped (Jan 3 2027), so its old lines are nobody's to fix."""
     day = max((p.stem for p in main.glob("live/briefs/????-??-??.md")), default="")
-    return any(d > day for h in headings(main) for d in re.findall(r"\((\d{4}-\d\d-\d\d)", h))
+    return any(d > day for d, _ in ad.dated(main))
 
 
 def radar(main):
@@ -202,6 +202,22 @@ def forecasts(main):
         if why:
             out.append(f"live/forecasts.csv line {n}: {'; '.join(why)} (is a comma missing or extra?)")
     return out + rebuilt(main, rows)
+
+
+def labels(main, now):
+    """Snow rows whose label the scorer leaves out (its own split_slips()). Only rows of the current update's day, which ends at 3 am MT as in brief_check.py:
+    the log only grows, so an older one would turn every later run red over a row nobody may edit. The scorecard goes on listing those."""
+    day, out = (now.astimezone(sf.MT) - dt.timedelta(hours=3)).date().isoformat(), []
+    start = f"is {sf.STANDING_START}" if sf.STANDING_START else "is not set"
+    for n, r in table(main, "forecasts")[0]:
+        if r["issued"] < day or not sf.split_slips([r])[1]:
+            continue
+        five = sf.run_of(r) == sf.FIVE_RUN
+        out.append(f"live/forecasts.csv line {n}: the scorer would never grade this row, because its writer ends /{r['writer'].rpartition('/')[2]} and " + (
+            "the early check gives no snow numbers; take the row out before you push" if five else
+            f"STANDING_START in pipeline/score_forecasts.py {start}. Before you push, end it "
+            f"{'/scan' if sf.run_of(r) == 'am' else '/afternoon'} and say in Data gaps that the new labels aren't switched on; if it is on main already, leave it and log the row again that way"))
+    return out
 
 
 def rebuilt(main, rows):
@@ -433,7 +449,7 @@ def rules(main):
 def problems(main, now=None):
     """Every problem, in the order of the files, named by its path in the repo. A check that stops is a problem of its own, never a pass."""
     main, now, out = pathlib.Path(main).resolve(), now or dt.datetime.now(dt.timezone.utc), []
-    for name, f in (("the radar bullets", radar), ("live/states.md", lambda m: states(m, now)), ("live/forecasts.csv", forecasts), ("live/decisions.csv", decisions), ("live/timing.csv", timing),
+    for name, f in (("the radar bullets", radar), ("live/states.md", lambda m: states(m, now)), ("live/forecasts.csv", forecasts), ("live/forecasts.csv", lambda m: labels(m, now)), ("live/decisions.csv", decisions), ("live/timing.csv", timing),
                     ("live/reported.csv", reported), ("live/experts.csv", experts), ("live/updates/", kept), ("the picture", picture), ("the app's data", lambda m: app(m, now)),
                     ("playbook/chase-rules.md", live_trip), ("the scorer", scorer), ("the monthly rules check", rules)):
         try:
