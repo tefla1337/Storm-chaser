@@ -89,6 +89,17 @@ def test_snow_by_part_never_calls_a_missing_hour_dry():
     refuses(lambda: ad.snow_by_part(git, NOW + 12 * H, dt.date(2026, 12, 23)), "no run")
 
 
+def test_hrrr_by_the_next_report_leaves_out_a_place_missing_an_hour():
+    hrs = lambda n, v, skip=(): {"read": "2026-12-22T20:00Z", "snow": {str(h): {c: v * h for c in sh.SITES if (c, h) not in skip} for h in range(1, n + 1)}}
+    end = dt.datetime(2026, 12, 23, 12, tzinfo=dt.timezone.utc)
+    files = {"hours/hrrr-2026122212.json": hrs(48, 0.1), "hours/hrrr-2026122218.json": hrs(48, 0.2, {("CLN", 18)})}
+    snow, run = ad.report_snow(Hours(files), NOW, end)          # 6 hours of the 12z run, then 18 of the newer one
+    assert run == "2026-12-22T18:00Z" and snow["JHRV"] == 4.2 and "CLN" not in snow
+    refuses(lambda: ad.report_snow(Hours(files), NOW + 12 * H, end), "no run")
+    del files["hours/hrrr-2026122212.json"]
+    assert ad.report_snow(Hours(files), NOW, end)[0] == {}       # the first six hours are missing everywhere
+
+
 def zone(level, word, lat=40.577, lon=-111.638, **kv):
     box = [[lon - 0.1, lat - 0.1], [lon + 0.1, lat - 0.1], [lon + 0.1, lat + 0.1], [lon - 0.1, lat + 0.1], [lon - 0.1, lat - 0.1]]
     return {"id": 1, "geometry": {"type": "Polygon", "coordinates": [box]},
