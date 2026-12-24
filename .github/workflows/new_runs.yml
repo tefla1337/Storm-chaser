@@ -1,0 +1,37 @@
+name: Watch for new model runs
+
+# Looks every 4 minutes for a model run the web app doesn't show yet and starts the job that brings it in (pipeline/new_runs.py has the list).
+# Why: hourly jobs left a new run waiting up to an hour, or two where one job needs another's result (Aybars, Dec 24 2026: newest runs when they
+# come out). It only looks and starts other jobs. If it stops, the hourly jobs carry on as before.
+# Trigger: after every flow run, which cron-job.org starts at :17. Each watch ends at :14, just before the next. A flow run in between
+# (this job starts some) finds a watch going and leaves it alone. The repo is public, so its minutes cost nothing.
+on:
+  workflow_run:
+    workflows: ["700 hPa flow table (lane B)"]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: read
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 70
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Is another watch going?
+        id: other
+        run: |
+          n=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/new_runs.yml/runs?status=in_progress&per_page=20" -q "[.workflow_runs[] | select(.id < $GITHUB_RUN_ID)] | length" || echo 0)
+          echo "going=$n" >> "$GITHUB_OUTPUT"
+          echo "$n other"
+
+      - uses: actions/checkout@v5
+        if: steps.other.outputs.going == '0'
+
+      - name: Watch until just before the next hourly run
+        if: steps.other.outputs.going == '0'
+        run: python3 -u pipeline/new_runs.py
