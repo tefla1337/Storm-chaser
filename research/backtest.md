@@ -3408,11 +3408,23 @@ The day-1 votes keep their side, but the average's median miss is then no smalle
 
 On the 6"+ mornings U alone went 11 to 10 against NBM, and 2 to 6 this fall. HRRR alone against NBM, all 94 rows: 19 to 15.
 
+**5. All three averaged, looked at after the reading (no reading).** Aybars asked on Dec 23 whether a blend of all three fits. §20 has no such pair, and its result was already known when this was run, so no P value or lean is given: it is a lead, not evidence of the same kind as table 1. The mix is §11's own, a plain average, not fitted. HN = NBM and HRRR, UHN = all three; same rows and storms as UN against N.
+
+| Day | Pair | Votes | 2024 | Fall 2026 | Regions joined | A member said 6"+ | Median miss |
+|---|---|---|---|---|---|---|---|
+| 1 | HN against N | 23 to 11 | 12 to 5 | 11 to 6 | 9 to 2 | 15 to 7 | 1.9 / 2.2 |
+| 1 | UHN against N | 24 to 5 | 12 to 3 | 12 to 2 | 8 to 1 | 19 to 4 | 1.7 / 2.2 |
+| 1 | UHN against HN | 21 to 11 | 13 to 4 | 8 to 7 | 6 to 3 | 12 to 8 | 1.7 / 1.9 |
+| 1 | UHN against UN | 21 to 13 | 10 to 7 | 11 to 6 | 8 to 1 | 14 to 6 | 1.7 / 2.1 |
+| 2 | UHN against N | 13 to 11 | 8 to 4 | 5 to 7 | 6 to 5 | 10 to 9 | 2.3 / 2.7 |
+
+One day out all three together did best. Whether RRFS adds to HRRR and NBM is what §11's pair 3 asks, on the real charts; here it is 21 to 11, and 8 to 7 this fall. Two days out there is nothing to see against NBM.
+
 **What could still be wrong.**
 - **The gain is far smaller than the vote count sounds.** A vote says which was nearer, not by how much. The median miss differs by 0.1" both periods together (0.1" in 2024, 0.2" this fall), well under the inch a resort reports in.
 - **It may be averaging, not Utah's ratio.** Averaging in a second forecast tends to help, whatever the second one is. This test had no other average beside it, so it can't tell that apart from anything Utah's ratio adds. The pair that does bear on the ratio, U against R, showed nothing, and its votes sat on the side of RRFS's own snow on both days (11 to 16, 5 to 15).
   The plain HRRR and NBM average has also sat nearer than NBM the morning before, at the Collins stake and Steamboat, though not at Arapahoe Basin or Copper, and overall that was "not shown" ("Short range against NBM, same time").
-  After this reading the reviewer looked at that average on these same 94 rows: closer than NBM in 23 storms, NBM in 11. That was not planned in §20 and is no reading. It is given because it points to averaging as a likely part of the lean.
+  After this reading that average was looked at on these same 94 rows too: closer than NBM in 23 storms, NBM in 11 (table 5). It points to averaging as a likely part of the lean.
 - **Six readings were tried,** this one and five others. The rule's P of 0.025 allows for two days, not six pairs and days. Six times 0.011 is 0.066. What speaks for it is that it was named the main one first.
 - **Few separate storms.** With regions joined there are only 14 day-1 storms and 10 votes. Colorado's 32 rows of 2024 come from 4 storms.
 - **The two periods are not alike.** 2024 is one run of a test version of RRFS; this fall is the mean of six members of a newer one. NBM was version 4 then and is version 5 now. The fall is early-season snow, Nov 2 to Dec 11.

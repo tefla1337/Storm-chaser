@@ -126,7 +126,7 @@ item when it's done (CLAUDE.md, "One home per fact").
       Colorado, morning before or night before; the average still sits nearer at the Collins stake and Steamboat the morning before; at Steamboat it simply says less).
       Then "…, storm nights": outcome 3, the average closer than NBM on Colorado nights with snow already falling, by 0.1" to 0.4", mostly Steamboat's and possibly the
       daytime estimate's bias; none at Copper. Open for Aybars: a scored storm-night shadow line.
-      Then "Past RRFS snow at Utah's ratio", as a hint and no weight: one day out, averaging it with NBM was closer than NBM in 23 storms to 8, the median miss only 0.1" smaller; `research/PLAN.md` §11 decides.
+      Then "Past RRFS snow at Utah's ratio", as a hint and no weight: one day out, averaging it with NBM was closer than NBM in 23 storms to 8, the median miss only 0.1" smaller; `research/PLAN.md` §11 decides. Its table 5, looked at afterwards: all three averaged, 24 to 5 and 0.5" smaller. For Aybars: show that average as a reference beside our number, without changing the forecast?
       Open for Aybars: which NBM run the evening brief's number comes from and how old it is; a shadow line for the average at Alta and Steamboat only.
 - [ ] **Sun Jan 10 2027 (monthly review):** Jackson headline shadow (scorecard, "Jackson Hole headline shadow"): read
       counts only (rows, units). Each later monthly review, until it has 20 counted rows: counts only; the first with
