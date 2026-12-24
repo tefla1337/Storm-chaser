@@ -98,6 +98,20 @@ def test_the_command():
         assert rn.held(out)["cameras"] and rn.held(pathlib.Path(d) / "none") is None
 
 
+def test_the_steps_read_the_roads_for_him():
+    """Aybars, Dec 24 2026: "check it yourself" removes the purpose of the section."""
+    here = pathlib.Path(rn.__file__).parent
+    early, scan = ((here / f).read_text(encoding="utf-8") for f in ("SCAN-EARLY.md", "SCAN.md"))
+    for x in ('"READING COTRIP" in the header of `pipeline/road_now.py`', "python3 pipeline/app_drive.py --out", "never tell him to look", "never guess a level", "`live/road-now.json` if step 4 wrote it",
+              "Closures not known", "[warning](SCAN.md#warnings)"):
+        assert x in early, x
+    assert "READING COTRIP" in rn.__doc__
+    for s in (early, scan):
+        assert "cotrip.org" not in s and "to open before" not in s and "No program can read" not in s
+    for x in ("never tell him to check a road", "#### Warnings\n", "specific to this situation", "days 4 to 7 included", "Each CHECK BY HAND is fixed the same way, or answered in Data gaps, before the push"):
+        assert x in scan, x
+
+
 if __name__ == "__main__":
     for name, f in list(globals().items()):
         if name.startswith("test_"):
