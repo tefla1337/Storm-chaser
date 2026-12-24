@@ -324,7 +324,7 @@ Dec 23, after the first run by these steps: 354 to 479 words and 64 to 75 number
 - No method bump: how it is written, not how an amount is made.
 
 #### Nothing personal
-Dec 23, after the first 5:15 pm update: trip plans had reached a public page. The `Asked:` line is there because a question put only in the final message leaves nothing to `grep`. Files from before are left alone.
+A companion's name: Dec 23. Lodging and booking notes, kept out Dec 23 and 24, are welcome again: Aybars, Dec 24 (`DECISIONS.md`); so questions about them sit in the words, where a `grep` finds them. Confirmation numbers and payment details stay out as plain care, not a ruling of his.
 
 #### Rules for the writing
 - The rules as a set: Aybars, Dec 13. "NBM", never "the Blend": Dec 21. Likely band and odds: Dec 20 2026. Quiet days: Dec 17.
