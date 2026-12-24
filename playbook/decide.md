@@ -10,7 +10,7 @@ Never skip a storm that looks exceptional on its own evidence just because a rul
 ## 1. Which tier, and how much notice?
 | Tier | Heads-up | Commit | Bar |
 |---|---|---|---|
-| 1 (with Sarah) | Soft plan at 5–7 days | 2–3 days | Plausibly the best cycle of the season |
+| 1 (with company) | Soft plan at 5–7 days | 2–3 days | Plausibly the best cycle of the season |
 | 2 (solo, Utah or Jackson) | 4–5 days | 2–3 days | Clearly beats Colorado; a top-few cycle |
 | 3 (Colorado) | 1–2 days | Day before | Better than the other Colorado options |
 
