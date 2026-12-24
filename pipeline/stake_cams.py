@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """The snow stake cams at 3:40 am: python3 pipeline/stake_cams.py CABTP CO070 SCEC2   (site codes: the pick, and the resorts beside it)
 
-It saves the pictures of Copper, Snowbird and Jackson in a new temp folder and prints each one's age and what the wipe means; the run then LOOKS at
+The fallback when his cams page can't be read. It saves the pictures of Copper, Snowbird and Jackson in a new temp folder and prints each one's age and what the wipe means; the run then LOOKS at
 them (pipeline/SCAN-EARLY.md, "The stake"). It reads no number itself. Delete the folder after: no picture is committed, posted or kept. For every
-other resort it fetches nothing: it says when that stake is wiped and points Aybars to the tool he starts himself (tools/stakes/, if it is there).
+other resort it fetches nothing: it says when that stake is wiped.
 
 Who is fetched. Copper and Snowbird (robots.txt and terms, Dec 23 2026): img.hdrelay.com has no robots.txt, and the resorts' own sites allow every
 agent. Jackson: robots.txt of cams.jacksonhole.com (Dec 23 2026) allows every agent on /webcam/ and names none; the resort's terms say personal use, which
@@ -40,9 +40,8 @@ CAMS = {"CO070": ("Copper", "copper", HOST.format("fb469125-f1f3-459f-aeb4-98cb6
         "JHRV": ("Jackson (Raymer)", "jacksonhole-raymer", JACKSON,
                  "Raymer, 9,360 ft, not Rendezvous Bowl. When it is wiped is NOT KNOWN, so say \"on the board\", never \"overnight\" or \"new\". Read the post on the "
                  "right: 2 is its lowest number, a mark every 2 inches")}
-OTHERS = {"CABTP": ("Winter Park", "wiped 4 pm"), "SCEC2": ("A-Basin", "wiped 5 am"), "SMASS": ("Snowmass and Highlands", "wiped 4 pm"),
+OTHERS = {"CABTP": ("Winter Park", "wiped noon or 4 pm, not settled"), "SCEC2": ("A-Basin", "wiped 5 am"), "SMASS": ("Snowmass and Highlands", "wiped 4 pm"),
           "STORM": ("Steamboat", "wipe not settled, 4 pm or 5 am"), "GTFM": ("Targhee", "wipe not known")}
-TOOL = pathlib.Path(__file__).resolve().parent.parent / "tools" / "stakes"
 
 
 def fetch(url):
@@ -95,9 +94,6 @@ def main(argv=None, now=None, get=fetch):
             print("\n".join(look(c, now, folder, get)), flush=True)
         else:
             print("{}: never fetched; {} (pipeline/obs.json)".format(*OTHERS[c]) if c in OTHERS else f"{c}: no stake cam known", flush=True)
-    names = [OTHERS[c][0] for c in codes if c in OTHERS]
-    if names and TOOL.is_dir():
-        print(f"For the message: {', '.join(names)}: start \"Snow stakes\" on your computer and paste the sheet here.")
     return 0
 
 
