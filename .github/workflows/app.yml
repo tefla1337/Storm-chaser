@@ -72,6 +72,7 @@ jobs:
           git fetch -q --depth 1 origin storm-maps || { sleep 10; git fetch -q --depth 1 origin storm-maps; }
           mkdir ../maps-new
           git archive FETCH_HEAD maps | tar -x -C ../maps-new
+          git rev-parse FETCH_HEAD > ../maps-new/maps/version.txt
           mv ../maps-new/maps ../site/maps
 
       # A failure here keeps the last good maps and still lets the rest update; the job ends red.

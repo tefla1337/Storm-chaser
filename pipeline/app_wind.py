@@ -18,6 +18,8 @@ A-Basin's summit station stopped about Dec 12 and its speed failed; its directio
 the time). HRRR's strong hours are under-called at most places and called too often at Jackson. The wind at the summit's pressure level ran 12 to 17 mph too
 strong in Colorado. No gusts: HRRR's failed and Utah's have not been tested. The page shows the wind of Copper and Winter Park only; the maps, marked
 experimental, use all of them.
+KEPT. The maps say where to ski first from this feed, and the feed is replaced every six hours. So that they can be graded against what was skied, keep() saves
+DIR/storm-days/YYYY-MM-DD.json once a day: the first feed after 5 am Mountain, for the mountains with BIG inches from 4 pm the day before to 4 pm that day.
 THE REST. Snow is HRRR's own snowfall in the hour, the difference of two run totals. Sun is the direct beam on a surface facing it, clouds included (app_light.py).
 Temperature is the 2 m one, brought from HRRR's ground up to the summit at 3.6 F a thousand feet. None of the three was tested here.
 """
@@ -55,6 +57,7 @@ TOPS = {"copper": {"lat": 39.47523, "lon": -106.15228, "ft": 12030, "ground": 10
                      "at": (40.5274, -111.6798), "by": 1.06, "speed": "good", "side": "good"},
         "jackson": {"lat": 43.5973, "lon": -110.8713, "ft": 10444, "ground": 8921,
                     "at": (43.5965, -110.8691), "by": 0.91, "speed": "rough", "side": "good"}}
+BIG = 3
 # the two whose wind the page shows: the average miss in the test, mph
 HILLS = {"CO070": {"top": "copper", "miss": 4, "at": "the weather station on top of Copper"},
          "CABTP": {"top": "winterpark", "miss": 7, "at": "the weather station above Berthoud Pass, a few miles from the lifts"}}
@@ -165,3 +168,22 @@ def top(out, now):
         k: {"tested": p["speed"] != "rough", "speed": p["speed"], "side": p["side"], "source": "HRRR",
             "hours": past(had, k, run, now) + [hour(k, run + dt.timedelta(hours=f), got[f], got[f - 1]) for f in range(1, al.REACH + 1) if got[f]]} for k, p in TOPS.items()}}
     return with_utah(new, path)
+
+
+def keep(out, feed, now):
+    """The feed as it stood on a storm morning, for grading the maps; None when it isn't one, or the morning is held already. "pages": the maps' version, from
+    which the advice they gave can be drawn again (app.yml writes it beside them)."""
+    day = now.astimezone(al.MT)
+    path = pathlib.Path(out) / "storm-days" / f"{day:%Y-%m-%d}.json"
+    if not 5 <= day.hour < 16 or path.exists():
+        return None
+    first, last = (am.iso(dt.datetime.combine(day.date() + dt.timedelta(days=d), dt.time(16), al.MT).astimezone(al.UTC)) for d in (-1, 0))
+    maps = {k: m | {"hours": [h for h in m["hours"] if first < h["t"] <= last]} for k, m in feed["maps"].items()}
+    maps = {k: m for k, m in maps.items() if sum(h["snow"] or 0 for h in m["hours"]) >= BIG}
+    if not maps:
+        return None
+    version = pathlib.Path(out).parent / "maps" / "version.txt"
+    got = {"made": am.iso(now), "run": feed["run"], "gaps": feed["gaps"], "pages": version.read_text().strip() if version.exists() else None, "maps": maps}
+    path.parent.mkdir(exist_ok=True)
+    path.write_text(json.dumps(got, separators=(",", ":")), encoding="utf-8")
+    return got
