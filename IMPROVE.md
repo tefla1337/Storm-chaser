@@ -162,6 +162,7 @@ process, advocate.
   not a rule; a low bias on big days is the costly direction. Aybars (Dec 21): a priority, not to be buried; first place
   in `TODO.md` is Claude's placement on that basis.
   What a 6"+ call says meanwhile: `pipeline/SCAN.md` Write, rules for the writing.
+  Steamboat's candidate causes, reading sheet and tests, fixed before results: `research/PLAN.md` §19 (Dec 24).
   Tue–Wed Dec 22–23 at Steamboat summit is the fourth case (`TODO.md` Dec 24). Aybars did not ski Dec 16: no ski report
   for that day. (Claude review, Dec 20; updated Dec 21)
 - [build] **Run health.** The Dec 19 brief quoted Monday's gusts as Tuesday's and AIGEFS sat on 12z Dec 16 unflagged:
@@ -367,7 +368,8 @@ process, advocate.
 ## Questions for Aybars
 Ask 2–3 per session at most, the most decision-relevant first. Remove when answered (answers go
 where they belong: memory, a site file, ROADMAP).
-- None open (Dec 21).
+- Will you ask for Steamboat's daily summit snow history? A 2024-25 record exists but is locked to a research team (`research/PLAN.md` §19); the resort or the dataset's
+  author (through datahelp@eol.ucar.edu) could say yes. It is the only past record that can say whether the summit runs over the Blend. (Claude, Dec 24)
 
 ## Done
 History is in the git log; older entries were pruned on Dec 21.
