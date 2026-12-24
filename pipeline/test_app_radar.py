@@ -124,6 +124,8 @@ def test_the_page():
     assert "it has faded" in page(runs(30, 60)) and "it is holding" in page(runs(60, 58))
     none = page(runs(0, 0))
     assert "No sign of 18" in none and "holding" not in none and "Single" not in none
+    low = page(runs(8, 12))
+    assert "up to  01-03" in low and "12%" in low and "holding" not in low
     one = lambda run: page(runs(60, 60), {"run": run, "sum": {c: list(range(0, 62, 2)) for c in ar.PLACES}})
     for run in (now, "2026-12-25T00:00Z"):                                                 # 2" every 12 h: 20 in each half, also from a newer run
         assert one(run).count('<b>20"</b>') == 4, run

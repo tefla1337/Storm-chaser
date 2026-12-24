@@ -969,8 +969,8 @@
         /* the ensembles' own days out of the single run, which is often one run newer */
         sum = (h) => r.single?.sum[c][(at(h) - Date.parse(r.single.run)) / 432e5],
         one = halves.map(([a, b]) => (sum(a) == null || sum(b) == null ? null : sum(b) - sum(a)));
-      return `<div class="block"><h3>${name}</h3><p>${top < 10 ? `No sign of ${big}" or more in three days: at most ${top}% of members.` : `Best odds of ${big}" or more in three days: <b>${top}%</b>, for the three days up to ${dayName(best)}.`} A usual three days in winter here: ${usual}%.${
-        before && Math.max(top, was) >= 10 ? ` The ${zrun(before)} run had ${was}% for the same days${Math.abs(top - was) < 8 ? ", so it is holding" : top > was ? ", so it has grown" : ", so it has faded"}.` : ""
+      return `<div class="block"><h3>${name}</h3><p>${top < 10 ? `No sign of ${big}" or more in three days: at most ${top}% of members, for the three days up to ${dayName(best)}.` : `Best odds of ${big}" or more in three days: <b>${top}%</b>, for the three days up to ${dayName(best)}.`} A usual three days in winter here: ${usual}%.${
+        before && Math.max(top, was) >= 10 ? ` The ${zrun(before)} run had ${was}% for the same days${Math.abs(top - was) < 8 ? (top < 10 ? "" : ", so it is holding") : top > was ? ", so it has grown" : ", so it has faded"}.` : ""
       }</p>
   <div class="scroll"><div class="grid" style="grid-template-columns:minmax(84px,1.2fr) repeat(${cols.length},minmax(42px,1fr))"><span class="r">Three days to</span>${cols
     .map((m) => `<span class="d ${[0, 6].includes(day(m).getDay()) ? "we" : ""}">${wd(m)}<br>${num(m)}</span>`)
