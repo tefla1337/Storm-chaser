@@ -228,7 +228,7 @@ Follow `playbook/method.md`: big picture, phases, which tools to trust, a range 
 ### NWS totals
 An NWS total over several periods comes only from the grid's 6 h steps, never from adding text periods (they print some steps twice).
 - For any stored site and report mornings, before any row exists, out to about 7 days: `python3 pipeline/nws_rows.py --total JHRV 2026-12-25 2026-12-27` (writes nothing). If it refuses, there is no total.
-- Late in the day it may add a second line, NOT THE NEWEST GRID, with the newer grid's PARTIAL total: quote the first with its issue time, and the partial only as partial.
+- Late in the day it may add a second line, NOT THE NEWEST GRID, with the newer grid's PARTIAL total: quote the first with its issue time (in Sources), and the partial only as partial.
 - A single period may still be quoted as printed.
 
 ### Rarity
@@ -282,7 +282,7 @@ Written by the 10 am and 5:15 pm updates (pipeline/SCAN.md, Write step 1). Reaso
 | Why | Always; sits behind a tap | In [its shape](#why-plain-words-few-numbers): what's coming, my call and the reasoning; where I agree or disagree with the experts; confidence next to normal for that lead time; what would change it. Per resort where they differ |
 | Skiing | Always | Density, wind, light, terrain open, base; one line on the season so far |
 | Days | Always | One or two sentences: [the best day, the day to avoid, why](#days) |
-| Sources | Always; behind a tap | **The input numbers' one home.** A bullet per storm: each input's figure over the same mornings, now and at the last update. A storm with an open `live/` log keeps them in its table instead; the bullet names the file. Then one line: the runs, grids and posts this state rests on, each with its time |
+| Sources | Always; behind a tap | **The input numbers' one home.** A bullet per storm: each input's figure over the same mornings, now and at the last update. A storm with an open `live/` log keeps them instead, in a new dated table under that update (never the `(as of logging)` one); the bullet names the file. Then one line: the runs, grids and posts this state rests on, each with its time |
 
 **`## Notes`:** one line each, none left out: `Short-range check:` · `Data gaps:` · `Moved the call:` (input → what moved, or "nothing new") · `Did you ski` when due (step 3) · `Asked:` when [one was](#rules-for-the-writing) · the [shadow](#jackson-headline-shadow) line · `Inputs as issued:`.
 **Data gaps:** from `flow` `manifest.json` (`flow_status` sites_missing; `nbm` status and fetch time), the plume manifest's newest complete run, and any stale notice at the top of `alta.md`. For any input older than ~12 h or missing for a site, give its age and the decision it holds back.
@@ -383,7 +383,7 @@ Take the first line whose whole test the state's detail meets, from the top; the
 
 **Decision log (`live/decisions.csv`).** Whenever an update or a chat first states, or changes, a GO, WATCH or SKIP for a region with a ski day or window (a change: call, tier, pick, best day or window, or a named alternative added or dropped on purpose), append a `call` row in the same commit, before the ski day (days a moved window drops get their own row too: SKIP, unless their call still stands); `issued` and `time` come from `TZ=America/Denver date '+%F %H:%M'`, never an estimate.
 - **A chat** logs its own row right after its answer, a switch on the ski morning included (`PROJECT_INSTRUCTIONS.md`).
-- **A chat that couldn't push** leaves one `Decision log row:` line per row due, for calls and for his answers (format: `PROJECT_INSTRUCTIONS.md`). Append each one found in the project memory file as it stands, with the chat's own `issued` and `time`, and add `; row added <HH:MM> MT` to its note (from `date`; with the day if it isn't the chat's). Skip a line only if a row already there equals it in every column but `note`.
+- **A chat that couldn't push** leaves one `Decision log row:` line per row due, for calls and for his answers (format: `PROJECT_INSTRUCTIONS.md`). Append each one found in the project memory file as it stands (but cut from its note anything a [public page](#nothing-personal) can't hold), with the chat's own `issued` and `time`, and add `; row added <HH:MM> MT` to its note (from `date`; with the day if it isn't the chat's). Skip a line only if a row already there equals it in every column but `note`.
 - A row past the region's cutoff is still written: the scorer shows it, ungraded, and sets a chat's ski-morning row from before 9 am against the standing pick in its own table.
 
 **"Did you ski" line.** From the day after a GO or WATCH final call's asked-about day, until he answers or it was asked on two days (the same [`grep`](#rules-for-the-writing)), each 10 am update carries one line in `## Notes` and the message (one of the day's questions): "Did you ski <day> (<call>, <site>)? Where, and worth it 1–5? Any other ski days since the last ask?"
