@@ -458,7 +458,7 @@ With every row and word written, in this order:
 2. Look yourself: every section dated for this update; every state has Why, Skiing, Days and Sources.
 3. `python3 pipeline/save_update.py`; again after any later edit. From Jan 3 it already ran in item 1: only after a later edit, then the check again too. It prints the split it kept: where a line differs from item 1's, fix the words and save once more.
 4. **Pre-push check**, last before every push: `python3 pipeline/preflight.py`. Fix each line it names and run it again (words or rows changed: from item 1); one you can't fix, or the script stopping, goes in Data gaps, and you push all the same.
-5. One commit with the rows, `live/owed.json`, both word files, the `live/updates/` file item 3 named and the `.inputs.json` (`Update YYYY-MM-DD 10 am` or `… 5:15 pm`). Push to `main`; [refused](#late-missed-twice-or-refused).
+5. One commit with the rows, `live/owed.json`, both word files, the `live/updates/` file `save_update.py` named and the `.inputs.json` (`Update YYYY-MM-DD 10 am` or `… 5:15 pm`). Push to `main`; [refused](#late-missed-twice-or-refused).
 
 ### Write step 8: final message
 His phone shows the first line. In this order:
