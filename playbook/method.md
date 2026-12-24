@@ -131,7 +131,7 @@ Answer from the repo's NWS point forecast, not from weather sites (Aybars, Dec 1
    report, to first chair, to noon and after. Written over 2 h ago, or now past its "newer run due up" or "stale after" time: step 2's dispatch, once, refreshes it too.
 
 ## Answer format
-The daily brief and the afternoon update follow `pipeline/SCAN.md` (Write; "Afternoon second look"), not this block. A chat
+The two daily updates and the brief follow `pipeline/SCAN.md`, not this block. A chat
 answer about a storm leads with the decision and is as long as the question needs:
 
 ```

@@ -297,3 +297,28 @@ A-Basin 37%, Aspen Highlands 23%, Copper 21% (the last two about a fifth at 5 da
    already published, it names 11 of the 30 resort-windows, at four resorts: Grand Targhee and Arapahoe Basin at 3, 5
    and 7 days, Aspen Highlands at 3, 5 and 7, Copper at 5 and 7. The shares quoted above were known when 15% was set,
    and all exceed it.
+
+## 6. Reading it for a forecast
+The steps an update or a chat follows (moved here from `SCAN.md` §2 on Dec 23 2026, unchanged: they are needed only at WATCH or higher).
+
+For anything at WATCH or higher: a simple read of how rare the cycle is in an average season, ski quality first. At a resort in the resort-window table the two parts come from two sources; say which is which. Neither read is a trip threshold.
+
+**How rare: resort snow** (the resorts in `research-data` `rarity/resort_windows.md`; definition and rule 7: §5, "Changed again: fixed windows").
+1. Take the forecast's most-likely total in the resort's report (`snow_ml`, the same inches as the forecast log).
+2. Pick the window by the forecast cycle's length: 1–3 days → the 3-day table, 4–5 → 5-day, 6–7 → 7-day; a longer cycle uses its best 7-day stretch against the 7-day table, and the words give the cycle's length beside the label.
+3. **If that window's "all complete seasons" set prints percentile marks (p10 to p95), lead with the percentile:** the highest mark the total reaches and the next one up, e.g. "between about the 80th and 90th percentile of Alta's 6"+ 5-day storms", never one interpolated figure; at or above the highest mark printed, say "at or above" that mark's own percentile (not the 95th when p95 prints "none").
+4. Then the tier: compare with that window's cuts under "all complete seasons" and say which marks (notable, rare, very rare) the total reaches. At or above a cut means at least that tier. Below a cut does not rule that tier out (a forecast is ranked by its own percentile, and just under the cut it can already reach it): say "just under the rare mark", never "not rare" or "not top 3%". With no marks printed (a page from before the rerun, or a set too small) give the cuts read alone, worded the same way.
+5. The season check adds scale: at or above its median best, "at least the size of the median season's best 5-day stretch".
+6. Read `snow_lo`–`snow_hi` the same way, in words ("reaches the notable mark, the rare mark at the high end").
+
+**Stake mismatch:** the table counts each resort's headline, but `snow_ml` is our scored stake (`pipeline/obs.json` "reports"). Where they differ (Jackson: Rendezvous Bowl vs a headline that leans to the snowier plot; Steamboat: summit vs the mid-mountain headline), rank a headline forecast if we have one; otherwise call the read a proxy ("about the rare mark, on our stake against the resort's headline record") and give no tier or percentile.
+
+**Caveats, in words:**
+- The all-seasons set warns the very-rare tier rests on fewer than 3 windows: call very rare a rough mark.
+- The table says a cut changes tier without 2025–26 and the forecast sits near that cut: note it lightly.
+- The page names that resort and window under "Gap share above 15%" (on a page without that list: its "windows skipped for gaps" line shows a large share): say its percentile and tier are less sure.
+
+**What kind of rare, and sites not in that table:** from `latest/climo.md`.
+- Put the forecast in the same units (Alta: light snow, i.e. snow at ≤10% density, over 3 or 7 days; other targets: cold new snow, i.e. settled-depth gain at the SNOTEL on days averaging ≤28 °F, roughly half the forecast upper-mountain inches in a cold storm). Tier both the ski measure and water, and give one two-part label, how rare and what kind of rare: "rare ski storm", "notable ski storm (water rare)", "very rare wet storm (ski quality common)".
+- Never call a big wet storm common: it's rare, just the wrong kind. Forecast wind (P6) can knock the ski side down a tier. Don't estimate the chance it's the season's best.
+- At a resort in the resort-window table, its tier is the "how rare" and the climo tiers say only what kind (ski quality vs water, cold vs wet), e.g. "rare at Alta by resort snow; a cold, light-snow storm (water notable)". Resort snow stays the size reference. When the marks differ, name the measure and window separately (Alta-Collins light snow at Alta, SNOTEL cold new snow elsewhere, or water as applicable).

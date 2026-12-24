@@ -1,74 +1,25 @@
 #!/usr/bin/env python3
-"""Checks live/experts.csv, the expert log (rules: pipeline/SCAN.md "Expert log"). No network.
+"""Tests the expert log's checker (preflight.experts; rules: pipeline/SCAN.md "Expert log") on good and bad rows. No network.
 Run from anywhere: python3 pipeline/test_experts_log.py   (exits 1 on the first failure)
 
-First the checker itself is tested on good and bad rows, then it runs on the real file."""
+It does not read live/experts.csv: preflight.py does, for the run that wrote it."""
 import csv
 import io
 import pathlib
-import re
 import sys
+import tempfile
 
-ROOT = pathlib.Path(__file__).resolve().parent.parent
-COLUMNS = ("issued_utc,read_utc,scan,source,author,region,url,ref,summary,quote,site,stake,window_from,"
-           "window_to,window_stated,snow_lo,snow_hi,snow_ml,water_lo,water_hi,snow_level_ft,timing,"
-           "confidence,note").split(",")
-SOURCES = {"nws", "wpc", "cpc", "steenburgh", "linden", "horner", "opensnow"}
-REGIONS = {"utah", "jackson", "colorado", "national"}
-SITES = {"CLN", "JHRV", "GTFM", "STORM", "CABTP", "SCEC2", "CO070", "SMASS"}
-UTC = re.compile(r"^\d{4}-\d\d-\d\dT\d\d:\d\dZ$")
-LOCAL = re.compile(r"^\d{4}-\d\d-\d\d(T\d\d:\d\d)?$")
-NUM = re.compile(r"^\d+(\.\d+)?$")
-LEVEL = re.compile(r"^\d+(-\d+)?$")
-NUMBERS = ("snow_lo", "snow_hi", "snow_ml", "water_lo", "water_hi")
-GOV = ("nws", "wpc", "cpc")  # public-domain products saved whole on the experts branch
-# an experts-branch path as fetch_experts.py names it; a corrected or amended product ends _CCA, _AAA, ...
-ARCHIVE = re.compile(r"^nws/([A-Z0-9]{6})/(\d{4})-(\d\d)/\1_\2\3\d{6}Z(_[A-Z]{3})?\.txt$")
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from preflight import COLUMNS, experts, post_key  # noqa: E402
 
-
-def post_key(d):
-    """The one identity of a post (SCAN.md "One post, one key"): source + ref where ref is an archive path
-    (NWS/WPC/CPC) or a post id (OpenSnow), else source + the post's permalink. Never issued_utc, never a blank ref."""
-    return (d["source"], d["ref"] if d["source"] in GOV + ("opensnow",) else d["url"])
+COLUMNS = COLUMNS["experts"]
+MAIN = pathlib.Path(tempfile.mkdtemp())
+(MAIN / "live").mkdir()
 
 
 def problems(text):
-    """Every rule break in an experts.csv text, as 'line N: why' strings."""
-    out = []
-    lines = [(n, l) for n, l in enumerate(text.splitlines(keepends=True), 1) if not l.startswith("#")]
-    rows = list(csv.reader(io.StringIO("".join(l for _, l in lines))))
-    if not rows or rows[0] != COLUMNS:
-        return ["header is not the documented column list"]
-    quotes = {}
-    for (n, _), r in zip(lines[1:], rows[1:]):
-        if len(r) != len(COLUMNS):
-            out.append(f"line {n}: {len(r)} fields, want {len(COLUMNS)} (write rows with the csv module)")
-            continue
-        d = dict(zip(COLUMNS, r))
-        bad = lambda why: out.append(f"line {n}: {why}")  # noqa: E731
-        if d["source"] not in SOURCES: bad(f"source {d['source']!r}")
-        if d["region"] not in REGIONS: bad(f"region {d['region']!r}")
-        if d["scan"] not in ("morning", "afternoon"): bad(f"scan {d['scan']!r}")
-        if not UTC.match(d["read_utc"]): bad("read_utc not YYYY-MM-DDTHH:MMZ")
-        if d["issued_utc"] and not UTC.match(d["issued_utc"]): bad("issued_utc not YYYY-MM-DDTHH:MMZ")
-        if not d["url"]: bad("no url")
-        if not d["summary"] or len(d["summary"]) > 300: bad("summary missing or over 300 characters")
-        if len(d["quote"].split()) > 25: bad("quote over 25 words")
-        if d["site"] and d["site"] not in SITES: bad(f"site {d['site']!r}")
-        for k in ("window_from", "window_to"):
-            if d[k] and not LOCAL.match(d[k]): bad(f"{k} not a local ISO date or date-time")
-        for k in NUMBERS:
-            if d[k] and not NUM.match(d[k]): bad(f"{k} {d[k]!r} is not a number of inches")
-        if d["snow_level_ft"] and not LEVEL.match(d["snow_level_ft"]): bad("snow_level_ft not N or lo-hi")
-        if d["source"] in GOV and not ARCHIVE.match(d["ref"]):
-            bad("ref is not an experts-branch path (copy it whole from nws/index.csv)")
-        if d["source"] == "opensnow" and not d["ref"]: bad("opensnow row without its post id in ref")
-        if d["quote"]:
-            post = post_key(d)
-            if post in quotes and d["source"] not in GOV:
-                bad(f"second quote from one post (first on line {quotes[post]})")
-            quotes.setdefault(post, n)
-    return out
+    (MAIN / "live" / "experts.csv").write_text(text, encoding="utf-8")
+    return experts(MAIN)
 
 
 HEAD = "# comment, with a comma\n" + ",".join(COLUMNS) + "\n"
@@ -144,10 +95,4 @@ expect(HEAD + row(url="https://sethsweather.com/weather-report/a", quote="one", 
 # one OpenSnow post is one post whether or not issued_utc was filled on every row
 expect(HEAD + row(quote="one") + row(quote="two", issued_utc="2026-12-17T14:45Z"), "second quote")
 
-# the real file
-real = (ROOT / "live/experts.csv").read_text()
-got = problems(real)
-if got:
-    print("live/experts.csv:\n  " + "\n  ".join(got))
-    sys.exit(1)
 print("experts log: all checks passed")

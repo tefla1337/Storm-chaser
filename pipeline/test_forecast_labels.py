@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Checks for the forecast labels (Aybars, Dec 17 2026): every live/forecasts.csv row carries `method` (the
 forecasting method version) and `writer` (<model>/<run>); definitions in pipeline/SCAN.md "Method version".
+The log itself is checked by preflight.py (tests: test_preflight.py).
 No network, no pytest. Run from anywhere: python3 pipeline/test_forecast_labels.py (exits 1 on the first failure)
 
-Covers: the real log's header ends with the two columns and every real row still parses (structure only, no
-score); the label format (blank = before versioning before 2026-12-17, unlabelled from it; malformed shown as
+Covers: the label format (blank = before versioning before 2026-12-17, unlabelled from it; malformed shown as
 such; blind only on blind rows); a non-number in a pw field (shifted labels) named on the scorecard; the
 scorer carries both labels onto the water and snow ledgers (old headers upgraded in place, old rows kept byte
 for byte) and the scored files; the snow section's by-method and by-writer lines, counts only under 20 rows."""
@@ -33,29 +33,6 @@ def write(path, text):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(text)
 
-
-# ---------------------------------------------------------------- the real log (structure only)
-with (HERE.parent / "live" / "forecasts.csv").open() as f:
-    lines = [ln for ln in f if not ln.startswith("#")]
-head = next(csv.reader(lines[:1]))
-check(head[-2:] == ["method", "writer"], "live/forecasts.csv: method and writer are the header's last two columns")
-check(head[:len(sf.FIELDS)] == sf.FIELDS and head[len(sf.FIELDS):-2] == sf.SNOW_FIELDS + ["pw_ml", "pw_lo", "pw_hi"],
-      "live/forecasts.csv: the older columns keep their order (append-only header)")
-rows = list(csv.DictReader(lines))
-bad = []
-for i, r in enumerate(rows, 2):
-    try:
-        for k in ("issued", "start", "end"):
-            dt.date.fromisoformat(r[k])
-        assert r["site"] and None not in r                                   # no field past the header
-        assert all(r.get(k) in (None, "") or sf.num(r[k]) is not None for k in ("pw_ml", "pw_lo", "pw_hi"))
-        assert not any(sf.label_text(r, k).endswith("(malformed)") for k in sf.VERSION_FIELDS)
-        assert sf.source_of(r) in sf.KNOWN_SOURCES                           # PR 64 review: a typo is never scored
-        assert sf.is_compare(r) or sf.is_shadow(r) or sf.is_day(r) or all(sf.num(r[k]) is not None for k in ("water_ml", "water_lo", "water_hi"))
-    except Exception:
-        bad.append(i)
-check(rows and not bad, f"every real row parses: dates, no extra field, pw blank or a number, labels blank or well formed, "
-      f"source known (system, blind, expert or model), water numbers on our rows ({len(rows)} rows; bad: {bad})")
 
 # ---------------------------------------------------------------- the label format
 lt = sf.label_text
@@ -166,4 +143,47 @@ check("- By method version (system rows): before versioning 1; m1 1; unlabelled 
 check(sf.shifted_lines([{"pw_ml": "", "pw_lo": None}, {"pw_ml": "0.4", "pw_lo": "0.2", "pw_hi": "0.6"}]) == []
       and len(sf.shifted_lines([{"issued": "2026-12-18", "site": "X", "pw_hi": "m1"}])) == 2,
       "blank or numeric pw fields are not flagged; a non-number in any pw field is")
+# ---------------------------------------------------------------- SCAN.md: what a row's dates mean, what a live trip is, links
+import datetime as dt  # noqa: E402
+import re  # noqa: E402
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+scan, evening = ((ROOT / "pipeline" / n).read_text(encoding="utf-8") for n in ("SCAN.md", "SCAN-EVENING.md"))
+win = next(ln for ln in scan.splitlines() if ln.startswith("- **Window** (`start`..`end`)"))
+day = r"(\d{4}-\d\d-\d\d)"
+a, b, c, e = re.search(rf"`end` {day}\.\.{day}, `snow_from`\.\.`snow_to` {day}\.\.{day}", win).groups()
+check(tuple(map(str, sf.snow_window({"start": a, "end": b})[:2])) == (c, e), "its example: the scorer derives the same report mornings from start..end")
+D, one = (lambda n: dt.date(2026, 12, n)), dt.timedelta(1)
+
+
+def window(issued, first, last):
+    """start..end as the Window line has it."""
+    end = last - one
+    return max(first - one, min(issued + one, end)), end
+
+
+said = [tuple(map(int, re.search(p, win).groups())) for p in (r"Wed and Thu reports, (\d\d)\.\.(\d\d)", r"Wed's alone, (\d\d)\.\.(\d\d)")]
+check([tuple(x.day for x in window(D(22), D(23), n)) for n in (D(24), D(23))] == said, "its two examples issued Tue 12/22 follow the same rule")
+for first, last in ((D(23), D(23)), (D(23), D(24)), (D(23), D(26))):
+    logged = []
+    for n in range(19, last.day):   # a row every day until the last report; mornings already reported drop out
+        x, y = window(D(n), max(first, D(n + 1)), last)
+        logged.append({"site": "CLN", "issued": str(D(n)), "a": x, "b": y})
+    storms, finals = sf.final_calls(logged, "a", "b")
+    check(len(storms) == 1 and [f["issued"] for f in finals] == [str(first - 2 * one)],
+          f"rows logged daily for the reports {first}..{last}: one water storm, its final call the last one made before the snow's first day")
+card = scan.split("### Draft call and live trips\n")[1].split("\n## ")[0]
+name = re.search(r'`chase-rules\.md`, "([^"]+)"', card).group(1)
+check(re.search(rf'\*\*{re.escape(name)}:\*\* \d+–\d+"', (HERE / "fixtures" / "day" / "playbook" / "chase-rules.md").read_text(encoding="utf-8")) is not None,
+      "the live-trip test points at a line of chase-rules.md (as saved Dec 23 2026) that gives inches; preflight.py looks for it in the real file")
+check("reaches COMMIT" not in scan + evening and "trip at COMMIT" not in evening, "COMMIT is only the 2-3 day stage, never the name of the live-trip test")
+to = "[live trip](#draft-call-and-live-trips)"
+check(all(s in scan for s in (f"for a {to} and **every Tier 3 GO**", f"**Roads**, for a {to}", f"Jackson is a {to} 2–3 days out")),
+      "the blind forecast, avalanche and road steps use that one test")
+for text, where in ((scan.split("**Morning**")[1].split("**Afternoon**")[0], "SCAN.md"), (evening.split("### Run order")[1].split("### ")[0], "SCAN-EVENING.md")):
+    steps = re.findall(r"(?m)^\d+\. (.+)$", text)
+    at = [next(i for i, s in enumerate(steps) if w in s) for w in ("draft call](", "lind second forecast", "avalanche and road lines](#" if where == "SCAN.md" else "avalanche and road lines", "single")]
+    check(at[0] < at[1] == at[2] < at[3], f"{where}: the draft call comes before the steps that read it, and those before the rows")
+heads = {re.sub(r"[^\w\- ]", "", h.lower()).replace(" ", "-") for h in re.findall(r"(?m)^#+ (.+)$", scan)}
+lost = {x for x in re.findall(r"\]\(#([^)]+)\)", scan) + re.findall(r"\]\(SCAN\.md#([^)]+)\)", evening) if x not in heads}
+check(not lost, f"every link to a SCAN.md heading has one: {sorted(lost)}")
 print("all forecast-label checks passed")

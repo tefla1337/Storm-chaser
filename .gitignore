@@ -6,3 +6,5 @@ private/
 
 # The web app's generated data (pipeline/app_data.py, app_maps.py): published on the `site` branch, never committed here
 app/data/
+# The experimental storm maps, copied here only to look at them locally (branch storm-maps)
+app/maps/

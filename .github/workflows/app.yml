@@ -61,6 +61,19 @@ jobs:
       - name: Copy the pages
         run: rsync -a --delete --exclude data --exclude .git --exclude README.md main/app/ site/
 
+      # The experimental wind and sun maps: a finished page kept on its own branch (its README), 49 MB, so main and `site` don't carry it. Without it the app
+      # shows no link to it (app_data.py looks for the folder).
+      - name: Copy the storm maps
+        id: storm
+        continue-on-error: ${{ github.event_name != 'pull_request' }}
+        timeout-minutes: 3
+        run: |
+          cd main
+          git fetch -q --depth 1 origin storm-maps || { sleep 10; git fetch -q --depth 1 origin storm-maps; }
+          mkdir ../maps-new
+          git archive FETCH_HEAD maps | tar -x -C ../maps-new
+          mv ../maps-new/maps ../site/maps
+
       # A failure here keeps the last good maps and still lets the rest update; the job ends red.
       - name: Flow and snowfall maps
         id: maps
@@ -77,6 +90,19 @@ jobs:
         timeout-minutes: 5
         run: python3 main/pipeline/app_open.py site
 
+      # On pull requests only: a phone copy that stopped working must not hold back a forecast.
+      - name: Open every tab with no signal
+        if: github.event_name == 'pull_request'
+        timeout-minutes: 5
+        run: python3 main/pipeline/app_open.py site --no-signal
+
+      # A pull request that breaks a map fails here. When publishing, one bad map must not hold back a forecast: the page goes out and the job ends red.
+      - name: Draw every map
+        id: drawn
+        continue-on-error: ${{ github.event_name != 'pull_request' }}
+        timeout-minutes: 5
+        run: python3 main/pipeline/app_open.py site --maps
+
       - name: Publish the site branch (single commit)
         if: github.event_name != 'pull_request'
         run: |
@@ -84,6 +110,7 @@ jobs:
           echo "The forecast web app as published (generated). Written by \`.github/workflows/app.yml\` on main; one force-pushed commit, no history. Edit \`app/\` on main instead." > README.md
           rm -rf .git
           git init -q -b site
+          echo /maps/ >> .git/info/exclude
           git config user.name "forecast-app"
           git config user.email "actions@users.noreply.github.com"
           git add -A
@@ -106,14 +133,16 @@ jobs:
           path: site
 
       - name: Say so if the maps failed
-        if: steps.maps.outcome == 'failure'
+        if: steps.maps.outcome == 'failure' || steps.storm.outcome == 'failure' || steps.drawn.outcome == 'failure'
         run: |
-          echo "::error::a map could not be updated; the page still shows the last good one with its run time"
+          if [ "${{ steps.maps.outcome }}" = failure ]; then echo "::error::a map could not be updated; the page still shows the last good one with its run time"; fi
+          if [ "${{ steps.storm.outcome }}" = failure ]; then echo "::error::the storm maps could not be copied in; the page has no links to them this hour"; fi
+          if [ "${{ steps.drawn.outcome }}" = failure ]; then echo "::error::a map on the published page doesn't draw: see \"Draw every map\""; fi
           exit 1
 
   deploy:
     needs: build
-    # Also after a build whose only failure was a map: the site it packed is good.
+    # Also after a build whose only failure was a map: the rest of the site it packed is good.
     if: ${{ !cancelled() && needs.build.outputs.pages == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10

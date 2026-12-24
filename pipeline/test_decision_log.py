@@ -413,21 +413,8 @@ check(sf.load_reported(MAIN)[key("STORM", "12-24")]["since_close"] is None, "a c
 (MAIN / "live/reported.csv").write_text(REP_HEAD.replace(",snow_since_close", "") + rep("12-24", "STORM", 9), encoding="utf-8")
 check(sf.load_reported(MAIN)[key("STORM", "12-24")] == got[key("STORM", "12-24")], "a file from before the column parses the same")
 
-REAL = HERE.parent
-rows = sf.csv_rows(REAL / "live/reported.csv")
 stakes = {x["slug"]: x.get("since_close", "") for xs in json.loads((HERE / "obs.json").read_text(encoding="utf-8"))["reports"].values() for x in xs}
-check(list(rows[0])[-1] == "snow_since_close" and all(stakes.values()), "live/reported.csv ends in the column; obs.json says for every stake whether its source prints the number")
-logged = [x for x in rows if x["snow_since_close"]]
-check(logged and all(stakes[x["resort"]].startswith("Read, logged") and sf.num(x["snow_since_close"]) is not None for x in logged),
-      "logged only for stakes obs.json lists as read, and always a number")
-check(all(sf.num(x["snow_since_close"]) <= sf.num(x["snow_24h"]) for x in logged), "never more than the 24 h it is part of (the scorer would drop it)")
-before = {}
-for x in rows:
-    k = (x["morning"], x["resort"])
-    if "to fill snow_since_close" in x["note"]:
-        same = lambda y: {c: v or "" for c, v in y.items() if c not in ("captured", "note", "snow_since_close")}  # noqa: E731
-        check(k in before and same(x) == same(before[k]) and x["snow_since_close"], f"{k}: a row added to fill the column repeats every other value of the row it replaces")
-    before[k] = x
+check(all(stakes.values()), "obs.json says for every stake whether its source prints the number")   # the log's own rows: preflight.py, test_preflight.py
 
 # ---------------------------------------------------------------- the scorecard
 def card(obs, stub=None):

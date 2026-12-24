@@ -25,7 +25,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import score_forecasts as sf  # noqa: E402
 
-sf.EVENING_START = None   # these fixtures are morning rows that run past any switch date
+sf.STANDING_START = None   # these fixtures are rows from before the two updates that run past any start date
 
 REAL_START = sf.EXPERT_START
 # The fixtures below were written before the start date and are dated Dec 14-17; they test the scoring rules, so

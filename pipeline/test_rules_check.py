@@ -4,14 +4,14 @@
 One test per rule in pipeline/REVIEW.md "Monthly rules run". Fixtures: pipeline/fixtures/rules/ (a small main
 checkout in main/, cells.csv, two scorecards, a replay/ folder). Tests that change a file copy main/ first.
 """
-import contextlib, io, json, os, shutil, subprocess, sys, tempfile
+import contextlib, io, json, os, re, shutil, subprocess, sys, tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import rules_check as rc
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FIX = os.path.join(HERE, "fixtures", "rules")
 MAIN = os.path.join(FIX, "main")
-REPO = os.path.dirname(HERE)
+DAY = os.path.join(HERE, "fixtures", "day")   # live/ and two real rule cards as saved on Dec 23 2026 (test_preflight.py)
 TESTS = []
 
 
@@ -518,7 +518,7 @@ def later_checks_exact_pattern_ids_and_mixed_totals():
     assert [l["log"] for l in [x for x in run(main=m)["later_checks"] if x["card"] == "P1"][0]["logs"]] == ["utah-2026-12-01"]
     assert rc.total_verdict("## Score and lessons\n- **Total:** 2 of 5 inside; Steamboat high, Winter Park low.\n") == "mixed"
     assert rc.total_verdict("## Score and lessons\n- **Total:** **hit**, all inside.\n") == "hit"
-    assert rc.total_verdict(open(os.path.join(REPO, "live", "colorado-2026-12-12.md"), encoding="utf-8").read()) == "mixed"
+    assert rc.total_verdict(open(os.path.join(DAY, "live", "colorado-2026-12-12.md"), encoding="utf-8").read()) == "mixed"
     assert all("impact" in l for x in r["later_checks"] for l in x["logs"])
     assert "only a shown worsening adds" in r["_md"]
 
@@ -549,9 +549,13 @@ def outputs_name_commits_and_keys():
 
 
 @test
-def real_repo_tree_exits_0():
-    out = tempfile.mkdtemp()
-    p = subprocess.run([sys.executable, os.path.join(HERE, "rules_check.py"), "--main", REPO, "--out", out, "--offline",
+def saved_real_tree_exits_0():
+    out, main = tempfile.mkdtemp(), os.path.join(tempfile.mkdtemp(), "main")
+    shutil.copytree(DAY, main)
+    for i in set(re.findall(r"\b(?:utah|jackson|colorado)-\d{4}-\d\d-\d\d\b", open(os.path.join(main, "playbook", "model-trust.md"), encoding="utf-8").read())):
+        os.makedirs(os.path.join(main, "cases", i.split("-")[0]), exist_ok=True)       # the cards' evidence: that each case exists
+        open(os.path.join(main, "cases", i.split("-")[0], i + ".md"), "w").close()
+    p = subprocess.run([sys.executable, os.path.join(HERE, "rules_check.py"), "--main", main, "--out", out, "--offline",
                         "--scorecard", os.path.join(out, "absent.md"), "--cells", os.path.join(out, "absent.csv")],
                        capture_output=True, text=True)
     assert p.returncode == 0, p.stderr

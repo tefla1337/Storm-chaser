@@ -1,5 +1,6 @@
 """Tests for app_open.py: python3 pipeline/test_app_open.py   (opens Chrome when there is one; no network)"""
 import pathlib
+import re
 import sys
 import tempfile
 
@@ -35,6 +36,37 @@ def test_broken_pages_in_chrome():
         (d / "index.html").write_text(f"<nav></nav>{LOADING}<script>{script}</script>")
         got = ao.check(d)
         assert sum(map(bool, got.values())) == bad, (name, got)
+
+
+def test_broken_maps_in_chrome():
+    """One tab with one map and two layers; the page's own script stands in for the app's."""
+    if not ao.CHROME:
+        print("   no Chrome here: skipped")
+        return
+    paint = "for (let i = 0; i < 300; i++) { x.fillStyle = `hsl(${i} 90% 50%)`; x.fillRect(i, 0, 1, 150); }"
+    cases = {"good": (paint, None), "one layer fails": ("if (l === 'b') throw 0;" + paint, "B didn't load"), "one layer is blank": ("if (l === 'b') x.clearRect(0, 0, 300, 150); else {" + paint + "}", "B is blank"),
+             "no map": (None, "no map on it")}
+    every, ao.TABS = ao.TABS, ["utah"]
+    try:
+        for name, (script, want) in cases.items():
+            d = pathlib.Path(tempfile.mkdtemp())
+            box = '<div><button data-layer="a">A</button><button data-layer="b">B</button><div class="map"><div class="when"></div><canvas></canvas></div></div>' if script else ""
+            js = f"""const cv = document.querySelector("canvas"), x = cv.getContext("2d"), w = document.querySelector(".when");
+const go = (l) => {{ try {{ {script} w.textContent = l; cv.dataset.drawn = l; }} catch {{ w.textContent = "This map didn't load"; }} }};
+document.querySelectorAll("button").forEach((b) => (b.onclick = () => setTimeout(go, 50, b.dataset.layer))); go("a");""" if script else ""
+            (d / "index.html").write_text(f'{NAV.format("utah")}<main id="main"><h1>x</h1>{box}</main><script>{js}</script>')
+            assert ao.maps(d) == {"utah": want}, name
+    finally:
+        ao.TABS = every
+
+
+def test_what_the_phone_saves():
+    """The page's own files are on the list, and it asks no other company for anything. app_open.py --no-signal checks the whole copy (app.yml, on pull requests)."""
+    app = pathlib.Path(__file__).resolve().parents[1] / "app"
+    names = set(re.findall(r'"([^"]+)"', re.search(r"SAVED = \[\n(.*?)\n", (app / "app.js").read_text())[1]))
+    page = (app / "index.html").read_text()
+    assert {*re.findall(r'<script src="([^"]+)"', page), "app.css", "./", "assets/overpass.woff2"} <= names and all((app / n).exists() for n in names)
+    assert "https://" not in re.sub(r"<meta.*?>", "", page)
 
 
 if __name__ == "__main__":

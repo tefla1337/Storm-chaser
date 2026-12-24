@@ -8,7 +8,7 @@ from check_freshness import (check, check_timer, check_rules_pr, check_cadence, 
                              shortrange_wanted, parse, LIMITS_H, AUTHORS, MIN_DISPATCHES,
                              NOT_STARTED, CADENCE)
 
-cf.sf.EVENING_START = None   # whatever the repo has: the evening check is set where it is tested
+cf.sf.STANDING_START = None   # whatever the repo has: the updates check is set where it is tested
 now = parse("2026-12-17T16:00:00Z")
 fresh = {b: now - timedelta(hours=1) for b in LIMITS_H}
 lines, stale = check(fresh, now)
@@ -238,9 +238,42 @@ for top, sub, want in ((None, None, None), ("latest\nruns", None, NOT_STARTED), 
     assert cf.hours_names() == want
 cf.gh = real_gh
 
+# summit wind and lifts: limits, a fill of old hours, a failed look, and nothing red before the first run
+def summit(lifts_ago=1, wind_ago=20, lift="ok", wind="ok", lag=50, cast_ago=33, cast="ok"):
+    read = now - timedelta(hours=wind_ago)
+    return {"lifts": [{"fetched_utc": f"{now - timedelta(hours=lifts_ago if k == 'Alta' else 1):%Y-%m-%dT%H:%MZ}", "resort": k,
+                       "status": lift if k == "Alta" else "ok"} for k in cf.summit_wind.SOURCES],
+            "wind": [{"hour": f"{read - timedelta(hours=lag):%Y-%m-%dT%H:%MZ}", "status": wind, "rows": "60",
+                      "read_utc": f"{read:%Y-%m-%dT%H:%MZ}"}],
+            "cast": [{"run": f"{now - timedelta(hours=cast_ago):%Y-%m-%dT%H:%MZ}", "status": cast, "rows": "616", "read_utc": f"{now:%Y-%m-%dT%H:%MZ}"}]}
+
+
+wbad = lambda saved, when=now: cf.check_summit(saved, when)[1]
+assert wbad(summit(14, 60)) == [] and wbad(summit(15, 60)) == ["summit lifts (Alta)"] and wbad(summit(14, 61)) == ["summit wind"]
+assert wbad(summit(lift="failed")) == ["summit lifts (Alta)"] and wbad(summit(wind="missing")) == ["summit wind"]
+assert wbad(summit(lag=24 * 30)) == ["summit wind"]                               # a fill of old hours does not hide a stopped save
+assert wbad(summit(cast_ago=60)) == [] and wbad(summit(cast_ago=61)) == ["summit cast"]    # by the run's start, not when it was read
+assert wbad(summit(cast="partial")) == ["summit cast"]
+two = summit()
+two["lifts"] = [r for r in two["lifts"] if r["resort"] not in ("Alta", "Copper")]
+assert wbad(two) == ["summit lifts (Copper, Alta)"]                              # every dead feed is named
+both, day = ["summit lifts", "summit wind", "summit cast"], timedelta(days=1)
+none = dict.fromkeys(("lifts", "wind", "cast"), NOT_STARTED)
+assert wbad(none, cf.SUMMIT_STARTS - day) == [] and wbad(none, cf.SUMMIT_STARTS) == both
+assert wbad(dict.fromkeys(none), cf.SUMMIT_STARTS - day) == both                  # unreadable is never "not started"
+real_missing = cf.branch_missing
+log = base64.encodebytes(b"fetched_utc,resort,status,detail\n2026-12-17T15:00Z,Alta,ok,x\n").decode()
+for tree, gone, want in ((None, True, none), (None, False, dict.fromkeys(none)), ("README.md a", False, none)):
+    cf.gh, cf.branch_missing = lambda path, jq, tries=3: tree, lambda b: gone
+    assert cf.summit_saved() == want
+cf.gh = lambda path, jq, tries=3: "lifts/log.csv s1\nwind/hours.csv s2" if "trees" in path else log if path.endswith("s1") else None
+got = cf.summit_saved()
+assert got["lifts"][0]["resort"] == "Alta" and got["wind"] is None and got["cast"] == NOT_STARTED
+cf.gh, cf.branch_missing = real_gh, real_missing
+
 # SNOTEL: the obs job commits even when the fetch got no data, so main() also reads the newest snapshot's `fetched`.
 # Run whole, with every other check green and `gh` faked for the two reads of the obs branch.
-for name in ("own_commit_date", "dispatches", "saved_runs", "pr_titles", "rules_candidates", "chart_log", "shortrange_rows", "hours_names"):
+for name in ("own_commit_date", "dispatches", "saved_runs", "pr_titles", "rules_candidates", "chart_log", "shortrange_rows", "hours_names", "summit_saved"):
     assert hasattr(cf, name)
 cf.own_commit_date = lambda branch: now - timedelta(hours=1)
 cf.dispatches = lambda wf, when: 12
@@ -250,6 +283,7 @@ cf.chart_log = lambda when: charts(r2026121700=(7, 0, 0), r2026121706=(7, 0, 0))
 cf.rules_candidates = lambda when: None
 cf.shortrange_rows = lambda when: sr(["2026121706"])
 cf.hours_names = lambda: hrs("2026121712")
+cf.summit_saved = summit
 
 
 def snap(fetched):
@@ -297,8 +331,11 @@ cf.shortrange_rows = lambda when: sr(["2026121706"])
 cf.hours_names = lambda: hrs("2026121618")
 assert run(snap(ago(hours=1)))[0] == 1                                           # and a stopped snow-by-the-hour page
 cf.hours_names = lambda: hrs("2026121706")
-cf.overview_text, cf.sf.EVENING_START = lambda: "## Overall (2026-12-15, evening)\n", (now - timedelta(days=2)).date()
-assert run(snap(ago(hours=1)))[0] == 1                                           # and, once it is on, a missing evening write-up
-cf.overview_text = lambda: "## Overall (2026-12-16, evening)\n"
+cf.summit_saved = lambda: summit(15)
+assert run(snap(ago(hours=1)))[0] == 1                                           # and a stopped lift save
+cf.summit_saved = summit
+cf.overview_text, cf.sf.STANDING_START = lambda: "## Overall (2026-12-15)\n", (now - timedelta(days=2)).date()
+assert run(snap(ago(hours=1)))[0] == 1                                           # and, once it is on, a missing written update
+cf.overview_text = lambda: "## Overall (2026-12-17, afternoon)\n"
 assert run(snap(ago(hours=1)))[0] == 0
 print("check_freshness: all tests passed")

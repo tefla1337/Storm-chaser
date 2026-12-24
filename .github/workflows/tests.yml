@@ -1,7 +1,8 @@
 name: Pipeline tests
 
-# Runs every pipeline/test_*.py on each pull request and push to main that touches pipeline/, live/experts.csv
-# (the scan appends to it daily; test_experts_log.py checks it) or this file.
+# Runs every pipeline/test_*.py on each pull request and push to main that touches pipeline/ or this file.
+# The files the daily runs rewrite are removed first: code is tested on the samples in pipeline/fixtures/, so a
+# day's brief can't turn a pull request red. Live content is checked by pipeline/preflight.py (freshness.yml).
 # A red X means at least one test file exited non-zero; the last step names the files that failed, and the
 # log above it shows the failing check. All files run even after one fails. No network or secrets needed.
 on:
@@ -9,12 +10,10 @@ on:
     branches: [main]
     paths:
       - "pipeline/**"
-      - "live/experts.csv"
       - ".github/workflows/tests.yml"
   pull_request:
     paths:
       - "pipeline/**"
-      - "live/experts.csv"
       - ".github/workflows/tests.yml"
   workflow_dispatch:
 
@@ -32,15 +31,16 @@ jobs:
         with:
           python-version: "3.12"
 
-      # pygrib and numpy for the GRIB readers, Pillow for the plume pictures, tesseract for test_rrfs_save.py.
-      - name: Install pygrib, numpy, Pillow and tesseract
+      # pygrib and numpy for the GRIB readers, netCDF4 for the summit wind files, Pillow for the plume pictures, tesseract for test_rrfs_save.py.
+      - name: Install pygrib, numpy, netCDF4, Pillow and tesseract
         run: |
-          pip install -q pygrib numpy pillow
+          pip install -q pygrib numpy netCDF4 pillow
           sudo apt-get update -qq
           sudo apt-get install -y -qq tesseract-ocr >/dev/null
 
       - name: Run every pipeline/test_*.py (from the repo root)
         run: |
+          rm -rf live cases playbook DECISIONS.md TODO.md IMPROVE.md
           failed=""
           for f in pipeline/test_*.py; do
             echo "::group::$f"
