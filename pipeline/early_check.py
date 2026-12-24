@@ -4,9 +4,8 @@
 Run first by the check at about 3:40 am MT (pipeline/SCAN-EARLY.md), from the repo root. The first line is the gate:
   STOP: <why>                     nothing to check, or too late. Nothing else is read; the run ends silently.
   CHECK: Colorado GO CABTP ...    one part per region with a call to check today; then the readings.
-The gate: app_data.decisions(), the app's own reading of live/decisions.csv (each day belongs to its newest row). Outside Colorado only a GO
-counts: he'd be there, and a WATCH there is a trip still being weighed from Denver. In Colorado a WATCH counts too, unless it names a best day that isn't
-today. A GO that names another best day is checked, and the CHECK line says which day. It stops from LATE on, because Aybars has left by then, and when a
+The gate: a GO that covers today, in any region, by app_data.decisions(), the app's own reading of live/decisions.csv (each day belongs to its newest
+row). A GO that names another best day is checked, and the CHECK line says which day. It stops from LATE on, because Aybars has left by then, and when a
 /5am row is already logged today. /5am is that check's name in the log, whatever its clock (score_forecasts.py).
 
 Readings, for the resorts the call names and, for a Colorado call, the three that share the I-70 drive (I70):
@@ -55,13 +54,9 @@ ASPEN = (("snowmass", "Timbline", "Snowmass, Timberline"), ("snowmass", "Mid Alt
 def gate(main, now):
     """(why it stops or None, {region key: its call today}). now: aware."""
     t = now.astimezone(MT)
-    calls = {k: c for k, v in ad.decisions(main, t.date()).items() for c in v if c["from"] <= f"{t:%F}" <= c["to"] and c["call"] in ("GO", "WATCH")}
+    calls = {k: c for k, v in ad.decisions(main, t.date()).items() for c in v if c["from"] <= f"{t:%F}" <= c["to"] and c["call"] == "GO"}
     if not calls:
-        return "no GO or WATCH covers today", {}
-    quiet = {k for k, c in calls.items() if c["call"] == "WATCH" and (k != "colorado" or c["best"] not in ("", f"{t:%F}"))}
-    if quiet == set(calls):
-        return "no GO or WATCH to check today (left alone: " + "; ".join(said(k, calls[k]) for k in calls) + ")", {}
-    calls = {k: c for k, c in calls.items() if k not in quiet}
+        return "no GO covers today", {}
     if t.time() >= LATE:
         return f"started too late ({t:%-H:%M})", {}
     if any(r["kind"] == "call" and r["issued"] == f"{t:%F}" and r["writer"].split("@")[0].endswith("/5am") for r in ad.rows(main / "live" / "decisions.csv")):

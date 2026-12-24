@@ -30,7 +30,7 @@ def repo(rows):
 
 def test_the_gate():
     g = lambda rows, now=NOW: ec.gate(repo(rows), now)  # noqa: E731
-    assert g("") == ("no GO or WATCH covers today", {})
+    assert g("") == ("no GO covers today", {})
     why, calls = g(GO)
     assert why is None and list(calls) == ["colorado"] and calls["colorado"]["site"] == "CABTP"
     assert g(GO, NOW + dt.timedelta(days=1))[0], "yesterday's call"
@@ -43,20 +43,22 @@ def test_the_gate():
     assert g(GO, late)[0] is None, "the clock is Mountain time, whatever the machine's"
 
 
-def test_a_watch_outside_colorado_is_left_alone():
-    for region, site in (("Jackson", "JHRV"), ("Utah", "CLN")):
-        watch = call("2026-12-21", "17:32", region, site, "2026-12-22", "2026-12-23", "WATCH")
-        why, calls = ec.gate(repo(watch), NOW)
-        assert why.startswith("no GO or WATCH to check today") and site in why and calls == {}
-        assert list(ec.gate(repo(watch + GO), NOW)[1]) == ["colorado"], "and it doesn't ride along with a Colorado GO"
+def test_only_a_go_is_checked():
+    for region, site in (("Jackson", "JHRV"), ("Utah", "CLN"), ("Colorado", "CO070")):
+        watch = call("2026-12-21", "17:32", region, site, "2026-12-22", "2026-12-23", "WATCH", best="2026-12-22")
+        assert ec.gate(repo(watch), NOW) == ("no GO covers today", {}), region
+        go = call("2026-12-21", "21:00", region, site, "2026-12-22", "2026-12-22", "GO", run="chat")
+        assert len(ec.gate(repo(watch + go), NOW)[1]) == 1, "a chat's GO that night, once its row is in"
+    watch = call("2026-12-21", "17:32", "Jackson", "JHRV", "2026-12-22", "2026-12-23", "WATCH")
+    assert list(ec.gate(repo(watch + GO), NOW)[1]) == ["colorado"], "a WATCH doesn't ride along"
+    here = pathlib.Path(ec.__file__).parent
+    for f in ("SCAN-EARLY.md", "SCAN-NOTES.md"):
+        assert "STOP: no GO covers today" in (here / f).read_text(encoding="utf-8"), f"{f} must name the line the code prints"
 
 
-def test_a_colorado_call_with_a_best_day():
-    g = lambda word, best: ec.gate(repo(call("2026-12-21", "17:32", "Colorado", "CO070", "2026-12-22", "2026-12-24", word, best=best)), NOW)  # noqa: E731
-    assert g("WATCH", "")[0] is None and g("WATCH", "2026-12-22")[0] is None
-    why, calls = g("WATCH", "2026-12-24")
-    assert why == "no GO or WATCH to check today (left alone: Colorado WATCH CO070, best day Thu 2026-12-24)" and calls == {}
-    assert g("GO", "2026-12-24")[1]["colorado"]["best"] == "2026-12-24", "a GO runs on every day it covers"
+def test_a_go_runs_on_every_day_it_covers():
+    go = call("2026-12-21", "17:32", "Colorado", "CO070", "2026-12-22", "2026-12-24", "GO", best="2026-12-24")
+    assert ec.gate(repo(go), NOW)[1]["colorado"]["best"] == "2026-12-24"
 
 
 def first_lines(rows, now):
@@ -119,7 +121,7 @@ def test_a_stop_reads_nothing_and_prints_one_line():
             assert ec.main([], repo("")) == 0
     finally:
         ec.gauges = was
-    assert out.getvalue() == "STOP: no GO or WATCH covers today\n"
+    assert out.getvalue() == "STOP: no GO covers today\n"
 
 
 def test_a_failed_reading_stops_nothing():
