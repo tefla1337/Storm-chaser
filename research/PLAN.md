@@ -2100,20 +2100,21 @@ card, no model weight, no correction factor, and nothing about snow inches: this
 swapping the models swaps the labels, a missing day drops for both. (2) It first prints counts only (days, storms, days left out). (3) One run, one reading in `research/backtest.md`, before Jan 3.
 One PR, one builder and one reviewer on different models.
 
-## 19. Why does Steamboat's summit get more than we call? (causes, reading sheet and tests fixed Dec 24 2026, before the Dec 22 and 23 reports were read here)
+## 19. Why does Steamboat's summit get more than we call? (causes, reading sheet and tests fixed Dec 24 2026, before the Dec 22 and 23 reports were read here; revised the same day after review)
 **Why (Aybars: a definite priority).** At the summit stake (site STORM, about 10,580 ft) we called 5" and 9" fell (Dec 16), and 8" and 19" fell (Dec 15 to 17 together). On Dec 12, logged as history, 13" fell on a
-call of 5 to 9". **Gate:** whether a Steamboat summit number should sit further above the Blend, and for what reason. Next use: the next Steamboat call.
+call of 5 to 9". **Gate:** whether a Steamboat summit number should sit further above NBM, and for what reason. Next use: the next Steamboat call.
 
 **This is 3 or 4 storms, all but the last picked because they beat the call. The sheet describes them. It can't find a cause.**
 
-**What was known when this was written.** Everything on the sheet for Dec 12 to 17, and §9's Steamboat results. The coordinating session knew that all of Monday Dec 21's calls landed inside their ranges (Steamboat's: 6", range 3 to
-11"), so **the fourth case is not fully blind**: more than 11" is already ruled out. The writer opened no Dec 22 or 23 Steamboat report. But the Dec 21 brief, opened for its forecast, also said that Steamboat reported no new snow on the morning of Dec 21
-and that the Tower gauge had 0.0" by 5 pm that day, 12 hours into the Dec 22 report. Copper's 5" on Dec 22 and Aybars's Copper ski day were seen in passing.
+**What was known when this was written.** Everything on the sheet for Dec 12 to 17, and §9's Steamboat results. **The fourth case is not fully blind:** the coordinating session knew that all of Monday Dec 21's calls landed inside their ranges (Steamboat's: 6", range 3
+to 11"), so more than 11" is ruled out. **And the Dec 22 and 23 summit amounts were already on `main`,** in `live/colorado-2026-12-22.md`, used here for its Dec 21 forecasts. The writer, and the reviser after review, report not opening them. The reviewer saw
+them in a search, and didn't use or repeat them (PR 193, comment 8020326059). So the reading rules below may change only for a stated reason, never to fit. The Dec 21 brief also gave no new snow that morning and 0.0" at Tower by 5 pm, 12
+hours into the Dec 22 report. Copper's 5" on Dec 22 was seen too.
 
 ### Where each number is for
 | Source | Height it stands for | Against the stake |
 |---|---|---|
-| NBM (Blend) | 10,447 ft, a 2.5 km cell at Storm Peak Lab | 130 ft low |
+| NBM | 10,447 ft, a 2.5 km cell at Storm Peak Lab | 130 ft low |
 | HRRR / RRFS | about 9,757 ft (nearest 3 km cell, HRRR's terrain) / 9,566 ft (Utah chart) | 820 / 1,010 ft low |
 | NWS grid | 9,728 ft (Grand Junction) | 850 ft low |
 | Raw ECMWF / AIFS ensembles (flow lane) | 8,650 / 8,215 ft, a 25 km cell | about 2,000 ft low |
@@ -2121,80 +2122,87 @@ and that the Tower gauge had 0.0" by 5 pm that day, 12 hours into the Dec 22 rep
 | Mid-mountain stake, the resort's headline | about 9,080 ft | 1,500 ft low |
 | Tower gauge (water) | 10,610 ft, on Buffalo Pass, 10 km from the forecast point | same height, another place |
 
-So the first lead is half right. The NWS and short-range numbers are for lower ground, but the Blend, which anchors our call, is already near stake height. If its number behaves like mid-mountain, height isn't why.
+The NWS and short-range numbers are for lower ground, but NBM, which anchors our call, is already near stake height. If it behaves like mid-mountain, height isn't why.
 
 ### Causes to test
 | | Cause | We'd see | Against it | Seen so far (description) | Past winters |
 |---|---|---|---|---|---|
-| a | **Stake gap.** The summit gets more than mid-mountain, and we forecast something nearer mid | Mid lands on the forecast, summit well over | Mid beats the forecast too, or the gap comes and goes | Summit over mid 1.44, 1.6, 1.45, 1.8 times, then under it (2" against 3"). But mid also beat the Blend by 1.25 to 5 times on the three big mornings | **Not with what we have.** Test 2 if the summit record is shared |
-| b | **Too little water** in the models | Gauge water well over forecast water, at usual ratios | Water matches | Tower 0.6, 0.4, 0.6" against the Blend's 0.32, 0.10, 0.23". In past winters Tower ran about 1.2 times the Blend's water when it said 0.10 to 0.50" (142 days) | Tower only, already printed (`research-data` `blend/score/results/per_gauge.md`); its place mismatch can't be removed |
-| c | **Too little snow per inch of water** | Water matches, inches don't | Forecast ratio is at or over what fell | The Blend's own ratio was 16, 11, 17. Summit inches over Tower water: 22, 20, 15. Only Dec 15 leans this way | No: no water is measured at either stake |
+| a | **Stake gap.** The summit gets more than mid-mountain, and we forecast something nearer mid | Mid lands on the forecast, summit well over | Mid beats the forecast too, or the gap comes and goes | Summit over mid 1.44, 1.6, 1.45, 1.8 times, then under it (2" against 3"). But mid also beat NBM by 1.25 to 5 times on the three big mornings | **Not with what we have.** Test 2 if the summit record is shared |
+| b | **Too little water** in the models | Gauge water well over forecast water, at usual ratios | Water matches | Tower 0.6, 0.4, 0.6" against NBM's 0.32, 0.10, 0.23". In past winters Tower ran about 1.2 times NBM's water when it said 0.10 to 0.50" (142 days) | Tower only, already printed (`research-data` `blend/score/results/per_gauge.md`); its place mismatch can't be removed |
+| c | **Too little snow per inch of water** | Water matches, inches don't | Forecast ratio is at or over what fell | NBM's own ratio was 16, 11, 17. Summit inches over Tower water: 22, 20, 15. Dec 12 and 15 lean this way, Dec 16 the other | No: no water is measured at either stake |
 | d | **Wind piles snow on the summit stake** | Biggest summit to mid gap on the windiest mornings; summit "new snow" with none at mid | A big gap on a calm morning | Dec 15 was the calmest big morning (15 mph average, gusts to 29) and still 1.45 times. Joel calls the stake "always wind-affected" | Test 2, as a description |
-| e | **Hours don't line up** | A burst near 5 am, or snow split across two reports | Burst well inside one report | Dec 16: 8.5 of 9" fell after close, burst forecast 8 pm to 1 am. An hour's shift (the Blend is read 6 to 6) changes little there | §9 matched hours exactly; no Steamboat low showed next morning |
+| e | **Hours don't line up** | A burst near 5 am, or snow split across two reports | Burst well inside one report | Dec 16: 8.5 of 9" fell after close, burst forecast 8 pm to 1 am. An hour's shift (NBM is read 6 to 6) changes little there | §9 matched hours exactly; no Steamboat low showed next morning |
 | f | **Northwest flow** does better here than models think | NBM low in that flow, by more than in others | Same miss in every flow | By the whole-day 700 mb wind only Dec 15 was northwest (288 degrees). Dec 12, 14, 16, 17 were 262, 280 (just under), 278, 275: west. Our notes call them all northwest | **Yes, at mid-mountain: Test 1** |
-| g | **Our own weighing** trims toward the low source | Our number under the average of the sources | Our number over them, and still low | Dec 16: 6" trimmed to 5" for the RRFS and Blend, so 1" of the 4" miss. We were over the Blend every time | No: our calls start this winter |
-| h | **Chance and picking** | No lean once days are picked by the forecast | A lean that lasts on forecast-picked days | §9: when the Blend said 6 to 12", mid-mountain got 0.77 of it, typically; at 3 to 6", 0.74, and one morning in ten beat 1.84 times | Tests 1 and 2 are built this way |
-| i | **A wave the newest runs dropped** | Older runs had it | No run had it | Dec 15: the 06z Dec 14 RRFS had 4.0" (0.22" water) for that report, the 12z run 2.3", the Blend 1.1" | Not proposed: needs run-to-run archives |
+| g | **Our own weighing** trims toward the low source | Our number under the average of the sources | Our number over them, and still low | Dec 16: 6" trimmed to 5" for the RRFS and NBM, so 1" of the 4" miss. We were over NBM every time | No: our calls start this winter |
+| h | **Chance and picking** | No lean once days are picked by the forecast | A lean that lasts on forecast-picked days | §9: when NBM said 6 to 12", mid-mountain got 0.77 of it, typically; at 3 to 6", 0.74, and one morning in ten beat 1.84 times | Tests 1 and 2 are built this way |
+| i | **A wave the newest runs dropped** | Older runs had it | No run had it | Dec 15: the 06z Dec 14 RRFS had 4.0" (0.22" water) for that report, the 12z run 2.3", NBM 1.1" | Not proposed: needs run-to-run archives |
 | j | **How snow is measured.** Boards read twice a day settle less than one 24 h read, and a model's sum differs again | Gap grows with the number of reads | Same gap on one-read mornings | 6" of the 8" on Dec 15 was since close, so it was read twice; Dec 16 nearly all in one read and the gap was larger | No: the split isn't in any archive we have |
 | k | **NBM changed.** v4 was tested, v5 is live. v5's water runs about a third dry at Alta (§17) | v5 low on forecast-picked days here | v5 level | Not looked at | No past winter has v5. Test 2's live read |
 
-**The base-depth jump is not evidence of drifting.** Summit base went 36, 50, 32" on Dec 18 to 20 with no new snow, but mid-mountain's went 21, 35, 19" the same days on the same page, while OpenSnow showed 20" for mid on Dec 19. Both rose by 14 or 15" and fell
-back together. That looks like a page error, not wind on one stake.
+**The base-depth jump is not evidence of drifting.** Summit base went 36, 50, 32" on Dec 18 to 20 with no new snow, but mid-mountain's went 21, 35, 19" the same days,
+while OpenSnow showed 20" for mid on Dec 19. Both rose 14 or 15" and fell back together: a page error by the look of it, not wind on one stake.
 
 **Can't be told apart with this data.** a, d and j: each lifts the summit over mid, and nobody measures water there. b, c and k: gauge water is 10 km away, reads in 0.1" steps and wobbles by 0.1 to 0.3" in a day. f and h: four storms, picked. Only i, e and g can be judged storm by storm.
 
 ### Reading sheet
-Forecasts are the ones the scan had, or could have had, the morning before, for the 24 h to that morning's report (HRRR was not read then). Dec 15 had no call of its own; the window call from Dec 13 (8" for Dec 15 to 17) had the Blend at 5.2".
+Forecasts are the ones the scan had, or could have had, the morning before, for the 24 h to that morning's report (HRRR was not read then). Dec 15 had no call of its own; the window call from Dec 13 (8" for Dec 15 to 17) had NBM at 5.2".
 | Report morning | Dec 12 | Dec 14 | Dec 15 | Dec 16 | Dec 17 | Dec 22 | Dec 23 |
 |---|---|---|---|---|---|---|---|
 | Our call, summit (most likely) | 5–9 (none) | 2–5 (none) | none | 3–8 (5) | none | 3–11 (6), both mornings | same call |
-| Blend, snow / water | 5.2 / 0.32 * | 2.4 / 0.19 | 1.1 / 0.10 | 4.0 / 0.23 | 0.0 / 0.00 | 3.9 / 0.19 | 0.7 / 0.00; next day's run 0.2 / 0.04 |
+| NBM, snow / water | 5.2 / 0.32 * | 2.4 / 0.19 | 1.1 / 0.10 | 4.0 / 0.23 | 0.0 / 0.00 | 3.9 / 0.19 | 0.2 / 0.04 |
 | RRFS 12z, Utah chart, snow / water | not saved | 3.3 / 0.19 † | 2.0 / 0.12 | 3.6 / 0.23 | 0.8 / 0.06 | 3.1 / 0.17 | 0.7 / 0.05 |
 | HRRR 12z, snow / water | 4.7 / 0.28 | 3.1 / 0.19 | 1.8 / 0.11 | 4.4 / 0.28 | 0.3 / 0.02 | 6.6 / 0.42 | 0.4 / 0.02 |
-| Utah ensemble chart, ECMWF / GEFS mean ‡ | 7.6 / 3.0 | 3.8 / 2.0 | 2.9 / 1.3 | 5.8 / 3.4 | 0.8 / 0.3 | 4.9 / 3.9 | 3.2 / 1.6 |
-| NWS | 4–6 (text, all mountains) | under 3 (text, Park Range) | none noted | 2–4 (text) | none noted | 5.0 grid; 6–11 text; both mornings | same |
+| Utah ensemble chart, ECMWF / GEFS mean ‡ | 7.6 / 3.0 | 3.8 / 2.0 | 2.9 / 1.3 | 5.8 / 3.4 | 0.8 / 0.3 | 4.9 / 3.9 | 1.0 / 0.8 |
+| NWS | 4–6 (text, all mountains) | under 3 (text, Park Range) | none noted | 2–4 (text) | none noted | 4.5 grid; text 6–11 for both mornings | 0.3 grid |
 | OpenSnow page | 4–8 | not kept | not kept | 5–9 (read Dec 14) | not kept | not kept by morning | not kept by morning |
-| 700 mb wind forecast, ECMWF | not saved before the call | 272° | 278° | 277° | 257° | 246°, turning 339° by 5 am | 309°, light |
+| 700 mb wind forecast § | not saved | 270° | 281° | 274° | 265° | 232° | 314°, light |
 | **Summit** | **13** | **4** | **8** (6 since close) | **9** (8.5) | **2** | | |
 | **Mid-mountain** | **9** | **2.5** | **5.5** (3.5) | **5** (5) | **3** | | |
 | Tower water, 5 am to 5 am | 0.6 | 0.3 | 0.4 | 0.6 | 0.1 | | |
 | 700 mb wind that happened | 262° | 280° | 288° | 278° | 275° | | |
 | Storm Peak wind, average / top gust, mph | 21 / 49 | 19 / 35 | 15 / 29 | 20 / 52 | 15 / 25 | | |
-| **Step 1:** mid ÷ Blend | 1.7 | 1.0 | 5.0 | 1.25 | – | | |
-| **Step 2:** summit ÷ mid | 1.44 | 1.6 | 1.45 | 1.8 | 0.7 | | |
-| **Step 3:** Tower water ÷ Blend water | 1.9 | 1.6 | 4 | 2.6 | – | | |
+| **A:** mid ÷ NBM | 1.7 | 1.0 | 5.0 | 1.25 | – | | |
+| **B:** summit ÷ mid | 1.44 | 1.6 | 1.45 | 1.8 | 0.7 | | |
+| **C:** Tower water ÷ NBM water | 1.9 | 1.6 | 4 | 2.6 | – | | |
 | Summit inches ÷ Tower water | 22 | 13 | 20 | 15 | – | | |
+| **Reading rules below, dry run** | water | no repeat | water | stake gap | no repeat | | |
 
-\* The Blend's 1 pm run, 30 minutes after the call was logged; the brief quoted no Blend number. † NOAA files, mean of six members; no Utah chart was saved. ‡ Pixel readings, unverified,
-of the newest chart out that morning (00z Dec 11, 00z Dec 13 twice, 12z Dec 14, 00z Dec 16, 00z Dec 21 twice); the briefs read some by eye and differ by an inch or two. Sources: `live/forecasts.csv`, `live/reported.csv`, `live/colorado-2026-12-12.md` and `-22.md`, `runs-2026-27` (`runs/nbm`, `runs/ecmwf_ifs025_ensemble`,
+\* NBM's 1 pm run, 30 minutes after the call was logged; the brief quoted no NBM number. † NOAA files, mean of six members; no Utah chart was saved. ‡ Pixel readings, unverified,
+of the newest chart out that morning (00z Dec 11, 00z Dec 13 twice, 12z Dec 14, 00z Dec 16, 00z Dec 21, 00z Dec 22); the briefs read some by eye and differ by an inch or two. § ECMWF ensemble, §12's log method, from the newest run in hand at 5 am MST the day before. Sources: `live/forecasts.csv`, `live/reported.csv`, `live/colorado-2026-12-12.md` and `-22.md`, `runs-2026-27` (`runs/nbm`, `runs/nws`, `runs/ecmwf_ifs025_ensemble`,
 `rrfs/`, `utah/storm-fam/`), NRCS hourly for Tower (fetched Dec 24, to Dec 20 only), `summit-wind` (`wind/2026-12.csv`), Open-Meteo for the wind that happened (as §12). Ratios are mine, from rounded numbers.
+**Dec 23 as it looked at the Dec 21 call:** NBM 0.7" / 0.00 (16z run), Utah chart 3.2 / 1.6, NWS grid 0.5".
 
-**What the filled columns say.** Both steps were over 1 on Dec 12, 15 and 16. The stake gap alone turns the Blend's 4.0" on Dec 16 into about 7", not 9". On Dec 15 most of the miss was the Blend missing the wave, at mid-mountain as well.
+**What the filled columns say.** A and B were both over 1 on Dec 12, 15 and 16. The stake gap alone turns NBM's 4.0" on Dec 16 into about 7", not 9". On Dec 15 most of the miss was NBM missing the wave, at mid-mountain as well.
 
-**How Dec 22 and 23 get read, fixed now.** Fill the blanks for each morning, then use the two mornings added together, with the Blend at 3.9 + 0.7 = 4.6" (water 0.19").
-1. If summit is no more than 2" over the Blend: the lean did not repeat. Say so first.
-2. Else step 2 at 1.25 or more with step 1 from 0.75 to 1.25: fits a stake gap (a, d or j).
-3. Else step 1 over 1.25: the models were low at mid too. With step 3 at 1.5 or more it fits water (b, k or i); under that, ratio (c).
-4. Anything else: fits none of them. Step 1 and 2 are not worked out when mid is under 2", nor step 3 when Tower has under 0.2".
-Whatever it says, it is one more storm on a list of four. It passes or closes nothing.
+**How Dec 22 and 23 get read, fixed now.** Fill the blanks, then add the two mornings together. **NBM is what it said at the call: 3.9 + 0.7 = 4.6", water 0.19" (16z run, Dec 21).** The call was one number for both mornings, logged that day with NBM's 4.6" beside it
+(`live/forecasts.csv`), so 4.6" is what we did or didn't go far enough above. It also makes "it repeated" harder to say. If the morning-before sum (3.9 + 0.2 = 4.1", water 0.23") lands on another answer, a second line says so; the first stands. First match wins, ratios unrounded.
+1. Summit report missing on either morning: **can't say.**
+2. Summit 2" or less over NBM: **no repeat.** Say so first.
+3. Mid missing on a morning, or under 2" in all: it repeated, **can't say why.**
+4. A over 1.25: models low at mid too. C at 1.5 or more fits **water** (b, k or i); under 1.5, **ratio** (c). Tower missing on a day, or under 0.2" in all: can't say which.
+5. A from 0.75 to 1.25, both ends in, and B at 1.25 or more: fits a **stake gap** (a, d or j).
+6. Anything else: fits none of them.
+
+After review only these changed: which NBM, the "can't say" answers, and who owns a value on a line (Dec 16's A is exactly 1.25). Whatever it says, it is one more storm on a list of four. It passes or closes nothing.
 
 ### Is there a summit record?
 - **One winter, locked.** "Steamboat Ski Resort Snow Data" (A. G. Hallar, NSF NCAR Earth Observing Laboratory, doi 10.26023/R7A0-6Y6B-QQ13): daily snowfall and base depth at **mid-mountain and summit**, Oct 1 2024 to May 1 2025. The catalog page says it needs a
   password; the archive's note (read only as a search result) calls it proprietary, not to be shared beyond the S2noCliME science team. **Not downloaded, and not to be used without a yes** from its author or the resort.
-- **Nothing longer found in public** (six searches, Dec 24). The resort's page and OpenSnow's history are mid-mountain. News and Joel's posts give summit numbers now and then, on big days, so they are picked by what fell and are not used.
-- **What the gap looks like over time.** By Mar 23 2023 the resort had 507" at the summit and 401.5" at mid-mountain, 1.26 times (Denver Gazette). In 2007-08 mid-mountain had a record winter while Tower was near average (Colton et al., NWS Grand Junction). So there is
-  a usual gap, smaller than December's 1.45 to 1.8, and the pattern of the winter can change it.
-- **Put together (rough, mine):** 0.75 (mid over Blend, §9) times 1.26 is about 0.95. On that arithmetic the old Blend was close to right at the summit on days it called 3"+. So past winters give **no support today for a standing multiplier**, and December is the exception to explain.
+- **Nothing longer found in public** (six searches, Dec 24). The resort's page and OpenSnow's history are mid-mountain. News and Joel's posts give summit numbers on big days only: picked by what fell, so not used.
+- **The gap in past winters: one number.** By Mar 23 2023 the resort had 507" at the summit and 401.5" at mid-mountain, 1.26 times (Denver Gazette). One season-to-date total doesn't show a usual gap, or the gap on big days. Tower usually beats the ski area and town in La Niña winters, as a
+  percent of normal, and in 2007-08 that was reversed ([Colton et al., abstract](https://ams.confex.com/ams/13MontMet17AP/webprogram/Paper141298.html)). That is Tower, not the summit stake.
+- **So past winters say nothing yet, either way, about the summit against NBM.** §9's 0.75 (typical day, mid over NBM) can't be multiplied by 1.26 (a season's total) to get there: different days, different winters.
 
 ### Test 1: does northwest flow make NBM miss low at Steamboat? (past winters, mid-mountain)
-**Why this one.** "The summit stake runs high in northwest flow" is written beside several December calls as a reason to stay above the Blend. Nobody has checked it here. §12 ran Alta, Jackson and Winter Park.
+**Why this one.** "The summit stake runs high in northwest flow" is written beside several December calls as a reason to stay above NBM. Nobody has checked it here.
 - **Rows:** report mornings Nov 15 to Apr 15, 2022-23 to 2025-26, **picked because NBM's 06z run the day before said 1"+** for the report's 24 h, 5 am to 5 am. Report = the private mid-mountain record, reported mornings only. NBM and wind are read at STORM.
 - **Claim days:** 24 h mean 700 mb wind from 280 to 340 degrees (§12's northwest, not fitted to December). **Other days:** the rest. Winds are what happened, not a forecast (§12's limit).
 - **Number:** §12's index: inches that fell on claim days, over what would have fallen had NBM missed as it does on other-flow days with a similar call (its bands and joining rule). 90% range: §9's method, 10,000 redraws, here of whole storms (§12's), seed 20261224.
-- **Outcomes, first match wins.** *Too thin:* under 40 claim days or 20 claim storms, or under 20 other-flow storms. *No:* range tops out under 1.10. *Yes:* range wholly above 1.00; §9's season check (10+ claim days from 3+ storms count; three must; none under 1.00); at NBM 3"+ not under
-  1.00; and 1.10"+ fell per inch called on claim days. *Different, no use:* all but the last: NBM is merely less high in that flow. *Not shown:* anything else.
-- **What each changes.** *Yes:* a shadow number at **mid-mountain** on northwest days (NBM times what fell per inch called), scored beside the live rows. Never a rule from this, and nothing for the summit by itself. *No* or *Different, no use:* briefs stop giving northwest
-  flow as the reason for a Steamboat number above the Blend. *Not shown* or *Too thin:* nothing changes; the brief says the reason is untested.
+- **Outcomes, first match wins.** *Too thin:* under 40 claim days or 20 claim storms, or under 20 other-flow storms. *No:* range tops out under 1.10. *Yes:* range wholly above 1.00; §9's season check (10+ claim days from 3+ storms count; three must; none under 1.00); more than half of §12's
+  storm votes; at NBM 3"+ not under 1.00; and 1.10"+ fell per inch called on claim days. *Different, no use:* all but the last: NBM is merely less high in that flow. *Not shown:* anything else.
+- **§12's less-used-winters check is left out:** 2021-22 is an older NBM, and 2022-23 has enough claim days (18 in 12 storms) to block a yes in the season check.
+- **What each changes.** *Yes:* a shadow number at **mid-mountain** (NBM times what fell per inch called), scored beside the live rows, on mornings *forecast* northwest: 280 to 340 degrees by the sheet's wind row (§). Never a rule, and nothing for the summit. *No* or
+  *Different, no use:* a brief that gives northwest flow as a reason adds "tested at mid-mountain and not found; unknown at the summit". It may still give it for the summit. *Not shown* or *Too thin:* the brief says it is untested.
 - **Counts (days / storms; no amount read):**
 
 | | 2022-23 | 2023-24 | 2024-25 | 2025-26 | All |
@@ -2204,21 +2212,20 @@ Whatever it says, it is one more storm on a list of four. It passes or closes no
 | NBM 3"+, northwest | 15 / 11 | 11 / 10 | 18 / 11 | 8 / 8 | 52 / 40 |
 | NBM 3"+, other | 43 / 21 | 29 / 15 | 30 / 16 | 24 / 16 | 126 / 68 |
 
-Enough to run. A storm with both flows counts in both rows. **Even a yes would not explain Dec 12 or 16:** those days' winds averaged west. **Likely result:** given 0.75 overall, "different, no use" or "no".
+Enough to run. A storm with both flows counts in both rows. **Even a yes would not explain Dec 12 or 16:** those winds averaged west. **Likely result,** given §9's 0.75: "different, no use" or "no".
 
 ### Test 2: where does the summit land when NBM calls 3"+? (needs a summit record)
-The question we really have. **It can't be run today.** Two ways to run it, whichever comes first, read apart and never pooled: (i) the 2024-25 record, if its author or the resort says yes; (ii) this winter's log, from Dec 24 to Apr 15, read once on Apr 30 2027. Dec 12 to 23 is left out: it raised the question.
+The question we really have. **It can't be run today.** Two ways, never pooled: (i) the 2024-25 record, if its author or the resort says yes; (ii) this winter's log, from Dec 24 to Apr 15, read once on Apr 30 2027. Dec 12 to 23 is left out: it raised the question.
 - **Rows:** NBM 3"+ for the next report. (i): the 06z run the day before. (ii): the newest run saved before the morning brief. **Number:** the median of summit ÷ NBM, 90% range as in Test 1, with mid ÷ NBM and total summit ÷ total mid on the same days beside it.
 - **Outcomes.** *Too thin:* under 40 days or 20 storms; counts and the days listed, no verdict. *Low at the summit:* range wholly above 1.10. *Not low:* range tops out at 1.10 or under. *Not decided:* the rest.
 - **What each changes.** *Low:* a shadow summit number, NBM times that median, scored on the next storms. One winter can't meet the three-season check, so no rule card. *Not low:* no multiplier, and December stands as storms, not a habit. *Not decided* or *Too thin:* nothing.
 - **Beside it, no verdict:** summit ÷ mid by flow (Test 1's split) and by Storm Peak wind (under or over 20 mph average), for causes d and f.
-- **Counts:** 2024-25 had 49 mornings in 20 storms with NBM at 3"+ (68 in 23 at 1"+; 24 in 14 at 6"+). That is right at the bar: one storm without a summit report makes it too thin. This winter is likely to fall short of it too.
+- **Counts:** 2024-25 had 49 mornings in 20 storms with NBM at 3"+ (68 in 23 at 1"+; 24 in 14 at 6"+). **(i) is probably too thin already:** mid-mountain reported 48 of the 49, in 19 storms, under the bar of 20. This winter is likely to fall short too.
 
 ### What could change, and for whom
-For Aybars, on Steamboat day trips only. Nothing changes from this page. Today's call stays: the summit number with mid-mountain beside it, and no multiplier. The most a result can do is add a shadow number that is scored and not shown as our call, or take away a reason we have been
-giving. No result here touches Alta or Jackson.
+Steamboat day trips only, and nothing from this page: today's call stays the summit number with mid-mountain beside it, no multiplier. The most a result can do is add a shadow number, scored and not shown as our call, or change what a brief says about northwest flow.
 
-**Rejected.** Tower as a stand-in for the summit stake: water, not inches, 10 km off, and 2007-08 shows it can part from the ski area for a whole winter. A factor from the December storms. A summit series made from mid-mountain. Reading sporadic summit numbers out of posts.
+**Rejected.** Tower as a stand-in for the summit stake: water, not inches, 10 km off, and in 2007-08 its usual relation to the ski area reversed. A factor from the December storms. A summit series made from mid-mountain.
 **Counts from** `research/steamboat_counts.py` (counts only; Steamboat's 2022-23 wind is fetched, as `research-data` has none).
 **Order of work.** (1) This page reviewed. (2) The Dec 22 and 23 blanks filled and read. (3) Test 1 as a claim in `pipeline/flow_claims.py`, with tests, one run, one reading. (4) Test 2 when a record exists.
 

@@ -113,12 +113,8 @@ item when it's done (CLAUDE.md, "One home per fact").
             often not posted by the afternoon look.
          3. NBM (`runs-2026-27` `runs/nbm/`): already by report morning; no new data.
 - [ ] **Thu Dec 24:** verify `live/colorado-2026-12-22.md` (Tue Dec 22 and Wed Dec 23 reports; fallback Fri Dec 25).
-<<<<<<< HEAD
-      Read Steamboat summit as the fourth big-day case with the sheet and the four fixed steps in `research/PLAN.md` §19.
-=======
-      Read Steamboat summit as the fourth big-day case (`IMPROVE.md`, "three biggest days").
+      Read Steamboat summit as the fourth big-day case with the sheet and the fixed reading rules in `research/PLAN.md` §19.
 - [ ] **Thu Dec 24, the 10 am update:** weigh Alta for Christmas by the normal rules and log a number if it earns one: on Dec 23 the evening words said 2–4" plus 1–2" with no number of ours, and that night's short-range run had about 6" there by late Friday.
->>>>>>> origin/main
 - [ ] **Thu Dec 24:** fill in what fell at Collins for the Dec 22 and Dec 23 report mornings in `research/backtest.md`, "Four flow
       claims", "This season so far" (`climo` branch, rows dated Dec 21 and 22). An illustration: no result changes.
 - [ ] **First GO day the early check runs** (Claude; on since Dec 23 2026, 3:40 am MT daily): was the message there by 3:55, and did it say anything he used? Steps: `pipeline/SCAN-NOTES.md`, "Early check".

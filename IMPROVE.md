@@ -372,7 +372,7 @@ process, advocate.
 Ask 2–3 per session at most, the most decision-relevant first. Remove when answered (answers go
 where they belong: memory, a site file, ROADMAP).
 - Will you ask for Steamboat's daily summit snow history? A 2024-25 record exists but is locked to a research team (`research/PLAN.md` §19); the resort or the dataset's
-  author (through datahelp@eol.ucar.edu) could say yes. It is the only past record that can say whether the summit runs over the Blend. (Claude, Dec 24)
+  author (through datahelp@eol.ucar.edu) could say yes. It is the only past record that can say whether the summit runs over NBM. (Claude, Dec 24)
 
 ## Done
 History is in the git log; older entries were pruned on Dec 21.

@@ -45,7 +45,8 @@ def main(rd, resort):
             print(f'  NBM {cut}"+, {name}:', "; ".join(show([r for r in use if r["season"] == y]) for y in SEASONS), "| all", show(use))
     print("Test 2, 2024-25, forecast alone")
     for cut in (1, 3, 6):
-        print(f'  NBM {cut}"+:', show([r for r in rows if r["season"] == 2024 and r["n"] >= cut]))
+        use = [r for r in rows if r["season"] == 2024 and r["n"] >= cut]
+        print(f'  NBM {cut}"+:', show(use), "| with a mid-mountain report:", show([r for r in use if r["R"]]))
 
 
 if __name__ == "__main__":
