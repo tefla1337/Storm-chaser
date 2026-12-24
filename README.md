@@ -14,4 +14,6 @@ and Colorado sites (lowercase plume code), shrunk to 64 colours, first copy kept
 `utah/<name>-fam/<run>.json`: its GEFS and ECMWF family means read by pixel from the original picture,
 first reading kept, a refused one tried again by a newer reader, unverified (`pipeline/utah_fam_read.py`).
 `utah/<name>-lines/<run>.json`: the steps where those two lines cover each other, read a second time; not scored.
+`obs/`: the score ledgers and Aspen station tables of the `obs` branch, copied at most once a day; older copies are in
+this branch's history (`pipeline/keep_scores.py`; restoring: `pipeline/README.md`, "Data-branch guard").
 Kept so stated ranges can be checked against what fell; nothing else archives these.

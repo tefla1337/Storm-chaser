@@ -1,0 +1,37 @@
+page,year,date,time,tz,group,column,unit,stored_value,page_value,kind,fetched_utc
+highlands,2026,12/19,11:00,unstated,Loge,Temp,°F,,27,filled,2026-12-20T00:25Z
+highlands,2026,12/19,11:00,unstated,Loge,Wind Spd,mph,,9,filled,2026-12-20T00:25Z
+highlands,2026,12/19,11:00,unstated,Loge,Wind Dir,deg,,331,filled,2026-12-20T00:25Z
+highlands,2026,12/19,11:00,unstated,Loge,Max Gust,mph,,24,filled,2026-12-20T00:25Z
+highlands,2026,12/19,11:00,unstated,Loge,Net Rad,W/m²,,0,filled,2026-12-20T00:25Z
+highlands,2026,12/19,11:00,unstated,Loge,Batt,V,,14.02,filled,2026-12-20T00:25Z
+highlands,2026,12/19,12:00,unstated,Loge,Temp,°F,,30,filled,2026-12-20T00:25Z
+highlands,2026,12/19,12:00,unstated,Loge,Wind Spd,mph,,5,filled,2026-12-20T00:25Z
+highlands,2026,12/19,12:00,unstated,Loge,Wind Dir,deg,,351,filled,2026-12-20T00:25Z
+highlands,2026,12/19,12:00,unstated,Loge,Max Gust,mph,,14,filled,2026-12-20T00:25Z
+highlands,2026,12/19,12:00,unstated,Loge,Net Rad,W/m²,,0,filled,2026-12-20T00:25Z
+highlands,2026,12/19,12:00,unstated,Loge,Batt,V,,13.95,filled,2026-12-20T00:25Z
+highlands,2026,12/20,10:00,unstated,Loge,Temp,°F,,32,filled,2026-12-20T22:47Z
+highlands,2026,12/20,10:00,unstated,Loge,Wind Spd,mph,,19,filled,2026-12-20T22:47Z
+highlands,2026,12/20,10:00,unstated,Loge,Wind Dir,deg,,238,filled,2026-12-20T22:47Z
+highlands,2026,12/20,10:00,unstated,Loge,Max Gust,mph,,25,filled,2026-12-20T22:47Z
+highlands,2026,12/20,10:00,unstated,Loge,Net Rad,W/m²,,0,filled,2026-12-20T22:47Z
+highlands,2026,12/20,10:00,unstated,Loge,Batt,V,,13.99,filled,2026-12-20T22:47Z
+snowmass,2026,12/21,12:00,unstated,Alpine,Temp,°F,,22,filled,2026-12-22T00:12Z
+snowmass,2026,12/21,12:00,unstated,Alpine,Rel Hum,%,,89,filled,2026-12-22T00:12Z
+snowmass,2026,12/21,12:00,unstated,Alpine,Wind,mph,,30,filled,2026-12-22T00:12Z
+snowmass,2026,12/21,12:00,unstated,Alpine,Wind Dir,deg,,225,filled,2026-12-22T00:12Z
+snowmass,2026,12/21,12:00,unstated,Alpine,Max Gust,mph,,54,filled,2026-12-22T00:12Z
+snowmass,2026,12/21,12:00,unstated,Alpine,Batt,V,,12.51,filled,2026-12-22T00:12Z
+highlands,2026,12/21,17:00,unstated,Loge,Temp,°F,,18,filled,2026-12-22T05:12Z
+highlands,2026,12/21,17:00,unstated,Loge,Wind Spd,mph,,14,filled,2026-12-22T05:12Z
+highlands,2026,12/21,17:00,unstated,Loge,Wind Dir,deg,,224,filled,2026-12-22T05:12Z
+highlands,2026,12/21,17:00,unstated,Loge,Max Gust,mph,,30,filled,2026-12-22T05:12Z
+highlands,2026,12/21,17:00,unstated,Loge,Net Rad,W/m²,,0,filled,2026-12-22T05:12Z
+highlands,2026,12/21,17:00,unstated,Loge,Batt,V,,12.93,filled,2026-12-22T05:12Z
+highlands,2026,12/22,13:00,unstated,Loge,Temp,°F,,5,filled,2026-12-23T01:12Z
+highlands,2026,12/22,13:00,unstated,Loge,Wind Spd,mph,,8,filled,2026-12-23T01:12Z
+highlands,2026,12/22,13:00,unstated,Loge,Wind Dir,deg,,345,filled,2026-12-23T01:12Z
+highlands,2026,12/22,13:00,unstated,Loge,Max Gust,mph,,12,filled,2026-12-23T01:12Z
+highlands,2026,12/22,13:00,unstated,Loge,Net Rad,W/m²,,0,filled,2026-12-23T01:12Z
+highlands,2026,12/22,13:00,unstated,Loge,Batt,V,,12.53,filled,2026-12-23T01:12Z
