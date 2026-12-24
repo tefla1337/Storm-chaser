@@ -100,7 +100,7 @@ def page(runs, single=None, then=""):
     a = js.index("  async function farOut() {")
     body = js[a:js.index("\n  }\n", a) + 5]
     j = {"places": {c: {"usual": p["usual"]} for c, p in ar.PLACES.items()}, "members": ar.MEMBERS, "runs": runs, "single": single}
-    code = """let chips; const draws = [], innerWidth = 1200, getComputedStyle = () => ({ paddingLeft: "16px", paddingRight: "16px" }), el = { hidden: true, innerHTML: "", clientWidth: 1100, isConnected: true }, $ = () => el,
+    code = """let chips; const draws = [], innerWidth = 1200, mt = (d) => d.toISOString(), getComputedStyle = () => ({ paddingLeft: "16px", paddingRight: "16px" }), el = { hidden: true, innerHTML: "", clientWidth: 1100, isConnected: true }, $ = () => el,
       getJSON = async () => JSON.parse(require("fs").readFileSync(0)), day = (s) => new Date(s + "T12:00Z"), wd = (s) => "Day", md = (s) => s.slice(5), num = (s) => String(+s.slice(8)),
       esc = (s) => s, zrun = (t) => t, runChips = (el, list, on, pick) => (chips = { list, on, pick }),
       mtDay = (t) => new Date(t).toLocaleDateString("en-CA", { timeZone: "America/Denver" }),
@@ -124,7 +124,7 @@ def test_the_page():
     assert got.count('Day 31<b>30"</b><small>20–40"</small>') == 2 and got.count("Day 30<b>–</b>") == 2 and got.count("Day 1<b>–</b>") == 2
     # every run has 14 whole days, in summer time too (a day then starts right on a step)
     for run in ("2026-12-24T00:00Z", "2027-03-05T12:00Z", "2027-03-14T12:00Z", "2027-03-20T00:00Z", "2027-04-10T12:00Z"):
-        assert page({n: {run: kept(30)[n]} for n in ar.MEMBERS}).count("Total by") == 28, run
+        assert page({n: {run: kept(30)[n]} for n in ar.MEMBERS}).count("Total by the end") == 28, run
     # the run 12 hours before had the same storm (its step 32) at half the size
     both = runs(kept(30), kept(32, .5))
     assert page(both).count('this run has 30". The run before had 15".') == 2
@@ -133,10 +133,12 @@ def test_the_page():
     dry = page(runs(kept(61), None))
     assert dry.count("Likely <b>0 to 0\"") == 2 and "NaN" not in dry
     one = lambda run, n=61: page(runs(kept(30), None), {"run": run, "sum": {c: list(range(n)) for c in ar.PLACES}})
-    says = lambda v: f'single run, {{}}</small></div><b class="mid">{v}"</b>'
+    says = lambda v: f'single run, {{}}</small></div><div class="mid"><b>{v}"</b>'
     assert one(now).count(says(60).format(now)) == 2
     assert one("2026-12-25T00:00Z").count(says(58).format("2026-12-25T00:00Z")) == 2       # a newer run: its first 14.5 days
+    assert one("2026-12-25T00:00Z").count("<dt>From</dt>") == 2 and "<dt>From</dt>" not in one(now)
     assert one(was).count(says(58).format(was)) == 2                                       # an older one, from this run's start
+    assert "total snow map" in one(now) and "total snow map" not in one("2026-12-22T12:00Z")
     assert "single run," not in one("2026-12-22T12:00Z")                                   # too old to set beside it
     assert one(now, 41).count("<dt>Through</dt><dd>Day 01-03</dd>") == 2                   # it stops early
 

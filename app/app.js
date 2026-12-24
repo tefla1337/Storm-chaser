@@ -974,8 +974,8 @@
       const p = (v) => Math.max(0, Math.min(100, (100 * v) / top)),
         one = lone(t, c),
         ticks = Array.from({ length: Math.floor(top / step) + 1 }, (_, i) => i * step),
-        line = (color, name, note, mid, marks, facts) =>
-          `<div class="who"><h4><i style="background:${color}"></i>${name}</h4><small>${note}</small></div><b class="mid">${Math.round(mid)}"</b><dl class="facts">${facts}</dl>
+        line = (color, name, note, mid, word, marks, facts) =>
+          `<div class="who"><h4><i style="background:${color}"></i>${name}</h4><small>${note}</small></div><div class="mid"><b>${Math.round(mid)}"</b><small>${word}</small></div><dl class="facts">${facts}</dl>
   <div class="plot">${ticks.map((v) => `<i class="tick" style="left:${p(v)}%"></i>`).join("")}${marks}<i class="m" style="left:${p(mid)}%"></i></div>`;
       return `<div class="models">${names
         .map((n) => {
@@ -983,10 +983,11 @@
           return line(
             COLOR[n],
             n,
-            `ensemble, ${r.members[n]} runs`,
+            `ensemble of ${r.members[n]}`,
             mid,
+            "middle",
             `<i class="w" style="left:${p(a)}%;width:${p(e) - p(a)}%"></i><i class="b" style="left:${p(b)}%;width:${p(d) - p(b)}%"></i>`,
-            `<div><dt>Likely</dt><dd>${range([b, d])}</dd></div><div><dt>Possible</dt><dd>${range([a, e])}</dd></div>`,
+            `<div><dt class="b">Likely</dt><dd>${range([b, d])}</dd></div><div><dt class="w">Possible</dt><dd>${range([a, e])}</dd></div>`,
           );
         })
         .join("")}${
@@ -996,8 +997,13 @@
               "European",
               `single run, ${zrun(r.single.run)}`,
               one.at(-1)[1],
+              "total",
               "",
-              one.at(-1)[0] < LAST ? `<div><dt>Through</dt><dd>${wd(mtDay(Date.parse(t) + one.at(-1)[0] * STEP))} ${md(mtDay(Date.parse(t) + one.at(-1)[0] * STEP))}</dd></div>` : "",
+Date.parse(r.single.run) > Date.parse(t)
+                ? `<div><dt>From</dt><dd>${wd(mtDay(Date.parse(r.single.run)))} ${mt(new Date(r.single.run), { hour: "numeric" })}</dd></div>` // the hours before it began are missing
+                : one.at(-1)[0] < LAST
+                  ? `<div><dt>Through</dt><dd>${wd(mtDay(Date.parse(t) + one.at(-1)[0] * STEP))} ${md(mtDay(Date.parse(t) + one.at(-1)[0] * STEP))}</dd></div>`
+                  : "",
             )
           : ""
       }<div class="axis">${ticks.map((v) => `<em style="left:${p(v)}%">${v}"</em>`).join("")}</div></div>`;
@@ -1050,7 +1056,7 @@
         bold = [0, 6].includes(day(d).getDay()) ? ' class="v"' : "";
       return `${named ? `<text x="${mid}" y="${H + 20}" text-anchor="middle"${bold}>${wd(d)[0]}</text><text x="${mid}" y="${H + 35}" text-anchor="middle"${bold}>${num(d)}</text>` : ""}
   <rect x="${x(i)}" width="${w}" y="0" height="${H + 40}" fill="transparent" data-tip="${esc(
-    `<b>Total by ${wd(d)} ${md(d)}, 11 PM</b>${[...names.map((n, k) => [n, mids[k][i + 4][1]]), ...(one[i + 4] ? [["European single run", one[i + 4][1]]] : [])].map(([n, v]) => `${n}: ${Math.round(v)}"`).join("<br>")}`,
+    `<b>Total by the end of ${wd(d)} ${md(d)}</b>${[...names.map((n, k) => [n, mids[k][i + 4][1]]), ...(one[i + 4] ? [["European single run", one[i + 4][1]]] : [])].map(([n, v]) => `${n}: ${Math.round(v)}"`).join("<br>")}`,
   )}"/>`;
     })
     .join("")}</svg>`;
@@ -1071,7 +1077,7 @@
           total = back.map((b) => Math.round(share(inches(b, c, (until - Date.parse(b)) / STEP, (from - Date.parse(b)) / STEP), 0.5)));
         return ` For the days up to ${wd(mtDay(until))} ${md(mtDay(until))}, this run has ${total[0]}". The ${back.length === 2 ? "run" : `${["two", "three"][back.length - 3]} runs`} before had ${total.slice(1).map((v) => `${v}"`).join(", ").replace(/, ([^,]*)$/, " and $1")}.`;
       };
-      el.innerHTML = `<h2>Snow for the next 15 days</h2><p class="sub">Bars that line up mean the models agree. A long bar means that model's own runs don't. Low confidence past a week.</p><div class="runs"></div>
+      el.innerHTML = `<h2>Snow for the next 15 days</h2><p class="sub">Bars that line up mean the models agree. A long bar means that model disagrees with itself. Low confidence past a week.</p><div class="runs"></div>
   <div class="two" style="margin-top:18px">${Object.entries(PLACE)
     .map(
       ([c, name]) =>
@@ -1081,7 +1087,7 @@
   <p class="cap">When it adds up, middle of each model</p>${lines(t, c, top, step)}</div>`,
     )
     .join("")}</div>
-  <p class="small">Likely is the middle half of a model's runs, possible is eight in ten. All snow uses the Utah ratio. The models' own water is far too low for the Wasatch and a little low for the Tetons, so it is raised to what gauges at Alta and on Teton Pass caught in the last three winters. The total snow map above shows the single run as it comes, so its number at Alta is about half of this one.</p>`;
+  <p class="small">Likely is the middle half of an ensemble, possible is eight in ten of it. All snow uses the Utah ratio. The models' own water is far too low for the Wasatch and a little low for the Tetons, so it is raised to what gauges at Alta and on Teton Pass caught in the last three winters.${lone(t, "CLN").length ? " The total snow map above shows the single run as it comes, so its number at Alta is about half of this one." : ""}</p>`;
       runChips(el, runs, run, (i) => {
         run = i;
         paint();
