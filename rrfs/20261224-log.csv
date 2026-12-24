@@ -9,3 +9,9 @@ run_utc,site,part,status,detail
 2026122400,SCEC2,B,verified,"17 hours, worst 0.0070 in, tolerance 0.0151 in (2.5 px)"
 2026122400,SMASS,B,verified,"17 hours, worst 0.0039 in, tolerance 0.0151 in (2.5 px)"
 2026122400,STORM,B,verified,"17 hours, worst 0.0053 in, tolerance 0.0151 in (2.5 px)"
+2026122406,*,A,members,n=5 listed besides the control: m001 m002 m003 m004 m005
+2026122406,*,A,fetch,requests=322 MB=124.0
+2026122406,*,A,pending,m005 f055: file missing
+2026122406,*,A,pending,m005 f060: file missing
+2026122406,*,H,fetch,requests=24 MB=10.7
+2026122406,*,H,done,"requests=24 MB=10.7 fetches=1 leads=1,2,5,24,25,26,29,30"
