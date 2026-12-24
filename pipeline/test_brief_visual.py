@@ -193,9 +193,9 @@ def test_when_it_falls():
     with contextlib.redirect_stderr(io.StringIO()) as err:                                   # a part can't pass its whole
         assert bv.days([timing(report="4.5"), timing(report="-1"), timing(report="x")], "2026-12-21") == []
     assert err.getvalue().count("not drawn") == 3
-    with (pathlib.Path(bv.HERE).parent / "live" / "timing.csv").open(encoding="utf-8") as fh:
+    with (pathlib.Path(bv.HERE) / "fixtures" / "day" / "live" / "timing.csv").open(encoding="utf-8") as fh:
         head = next(line for line in fh if not line.startswith("#")).strip().split(",")
-    assert head == list(timing())                                       # the real file has the columns read here
+    assert head == list(timing())                                       # the saved file has the columns read here; preflight.py holds the real one to them
 
 
 def test_trend_labels():

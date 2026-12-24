@@ -416,7 +416,8 @@ with tempfile.TemporaryDirectory() as t:
     (arch / "latest").mkdir()
     (arch / PAGE).write_text("old page")
     r = subprocess.run([sys.executable, str(HERE / "utah_rrfs_score.py"), str(main), str(arch), str(runs / "none")], capture_output=True, text=True)
-    check(r.returncode == 1 and (arch / PAGE).read_text() == "old page" and not (arch / LEDGER).exists(),
+    over = dt.datetime.now(ur.sf.MT).date() > ur.ss.SEASON_END        # the command takes today's date, and ends quietly after Jun 30 2027
+    check(r.returncode == (0 if over else 1) and (arch / PAGE).read_text() == "old page" and not (arch / LEDGER).exists(),
           "no saved runs to read: exit 1, the last page stays and nothing is settled")
 
 # a site joins only from the first morning entered for it

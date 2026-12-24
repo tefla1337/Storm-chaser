@@ -4,7 +4,6 @@ import contextlib
 import datetime as dt
 import io
 import pathlib
-import shutil
 import sys
 import tempfile
 
@@ -12,6 +11,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import brief_check as bc  # noqa: E402
 
+DAY = HERE / "fixtures" / "day"     # live/ as saved on Dec 23 2026 (test_preflight.py)
 LINK = "https://github.com/tefla1337/Storm-chaser/blob/main/live/briefs/2026-12-28.md"
 PIC = '<picture><source srcset="2026-12-28{0}.dark.svg"><img src="2026-12-28{0}.light.svg" alt="x"></picture>'
 BRIEF = f"""# Daily brief — Mon 12/28
@@ -506,7 +506,7 @@ def test_real_dec_19_to_23_colorado_lines_and_evening_go():
         for pm in ([], ["--afternoon"]) if day < "2026-12-23" else ([],):
             buf = io.StringIO()
             with contextlib.redirect_stdout(buf):
-                bc.main(["--issued", day] + pm, now=mt("2026-12-23", "08:00"))
+                bc.main(["--issued", day, "--main", str(DAY)] + pm, now=mt("2026-12-23", "08:00"))
             out = buf.getvalue()
             missing = [n for n in ("Steamboat", "Winter Park", "A-Basin", "Copper", "Snowmass") if f"MISS: {n}: no line of its own" in out]
             assert missing == (["A-Basin", "Copper", "Snowmass"] if day >= "2026-12-22" and not pm else []), out
@@ -519,26 +519,22 @@ def test_real_dec_22():
     for clock, found in (("10:23", True), ("10:55", False)):
         buf = io.StringIO()
         with contextlib.redirect_stdout(buf):
-            bc.main(["--issued", "2026-12-22"], now=mt("2026-12-22", clock))
+            bc.main(["--issued", "2026-12-22", "--main", str(DAY)], now=mt("2026-12-22", clock))
         out = buf.getvalue()
         assert ("MISS: live/decisions.csv, Jackson SKIP: time 10:55 is later than now (10:23 MT)" in out) == found, out
         assert "check failed" not in out and "can't read" not in out, out
 
 
 def test_real_dec_21():
-    with tempfile.TemporaryDirectory() as t:
-        t = pathlib.Path(t)
-        shutil.copytree(HERE.parent / "live", t / "live")
-        (t / "TODO.md").write_text((HERE.parent / "TODO.md").read_text(encoding="utf-8"), encoding="utf-8")
-        for pm in ([], ["--afternoon"]):
-            buf = io.StringIO()
-            with contextlib.redirect_stdout(buf):
-                assert bc.main(["--issued", "2026-12-21", "--main", str(t)] + pm, now=mt("2026-12-22", "10:23")) == 1
-            out = buf.getvalue()
-            assert ('the opening says 2" for Winter Park' in out) != bool(pm), out   # a real amount with no row behind it
-            assert "MISS: GO in Colorado: no avalanche line" in out and "check failed" not in out, out
-            assert ("Winter Park: no system-day row" in out) == bool(pm), out     # the morning logged no GO row at all
-            assert ("radar says GO for Colorado" in out) != bool(pm), out
+    for pm in ([], ["--afternoon"]):
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            assert bc.main(["--issued", "2026-12-21", "--main", str(DAY)] + pm, now=mt("2026-12-22", "10:23")) == 1
+        out = buf.getvalue()
+        assert ('the opening says 2" for Winter Park' in out) != bool(pm), out   # a real amount with no row behind it
+        assert "MISS: GO in Colorado: no avalanche line" in out and "check failed" not in out, out
+        assert ("Winter Park: no system-day row" in out) == bool(pm), out     # the morning logged no GO row at all
+        assert ("radar says GO for Colorado" in out) != bool(pm), out
 
 
 if __name__ == "__main__":
