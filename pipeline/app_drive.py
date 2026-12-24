@@ -14,7 +14,7 @@ MEASURED  Colorado DOT's own pavement sensors, through Iowa State's public archi
           The archive's names for the sensors numbered 069 to 191 are out of date; the places here are by their coordinates, which match the National Weather
           Service's current list. No sensor sits on Berthoud Pass, Loveland Pass, at Floyd Hill, the Eisenhower Tunnel itself, Winter Park, Keystone or A-Basin. Those are ESTIMATED from the
           two sensors either side ("beside") and the spot's own forecast, and marked "estimated"; "now" is then the first of the two that reads.
-LOOKED AT Colorado's road reports and road cameras, from live/road-now.json (road_now.py: read in the browser on Aybars's PC; SCAN-EARLY.md gets that step with the GO-day page). Where
+LOOKED AT Colorado's road reports and road cameras, from live/road-now.json (road_now.py: read in the browser on Aybars's PC; SCAN-EARLY.md step 4). Where
           there is one it stands in for the sensors ("look"; of several, the worst), and the forecast is laid on top: more snow on the way still raises it. A sensor there or beside it that has
           turned snowy since is believed over it. Snow or icy spots the state still lists count for LISTED hours after its time stamp, wet and dry for CARRY; none once the list itself is CARRY old.
 SNOWING   Whether snow is falling now at the seven airports around Denver, as they report it ("air").

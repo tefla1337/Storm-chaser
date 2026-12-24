@@ -145,12 +145,12 @@ with tempfile.TemporaryDirectory() as tmp:
           "it writes only latest/ and hours/: nothing the archive or the Utah RRFS test reads")
     check(any(ln == "| Copper | 11,250 ft | 9,000 ft | height unknown |" for ln in text.splitlines()), "stake height beside the cell's; an unread height is said so")
     first = len(n.asked)
-    build(root, "2026-12-22T12:35Z", n)
+    build(root, "2026-12-22T12:31Z", n)
     check(len(n.asked) == first and first > 0, "a second check with no new run downloads nothing")
     build(root, "2026-12-22T14:10Z", n)
     new = n.asked[first:]
     every = [(m, r, h) for m, r, todo, _ in n.asked for h in todo]
-    check(("hrrr", "2212", list(range(1, 12)), False) in new and len(every) == len(set(every)), "a new run is read as soon as it reaches 4 pm; no hour is read twice, and cell heights once")
+    check(("hrrr", "2212", list(range(1, 27)), False) in new and len(every) == len(set(every)), "a new run is read as soon as it reaches 4 pm, on to its last posted hour; no hour is read twice, and cell heights once")
     # the job keeps running but NOAA cannot be reached: the page is written from what is held, marked STALE, and the step fails
     code, text = build(root, "2026-12-22T22:30Z", NOAA(down=("hrrr", "nbm")))
     check(code == 1 and "- HRRR: **STALE** 12z run" in text and "- NBM: **STALE** 12z run" in text, "NOAA unreachable all day: a run over 10 h old is STALE")
@@ -289,6 +289,72 @@ check(": HRRR's run started over 10 h ago.**" in sh.gap_line(half, T("2026-12-23
 with tempfile.TemporaryDirectory() as tmp:
     text = build(pathlib.Path(tmp), "2026-12-23T00:17Z", NOAA())[1].splitlines()
     check(text[0] == sh.BANNER and text[2].startswith("**HRRR against NBM, Wed 12/23") and "no big gap" in text[2], "it is the page's first line")
+
+# ------------------------------------------------------------------ snow still to come, for the early check's message
+def come(hrrr, nbm, now="2026-12-22T10:50Z", drop=(), run="2026-12-22T06Z", end=48):
+    """Copper's two lines. hrrr, nbm: {hours from 3 am MST: inches in that hour}, from one run; drop: (model, lead) not held."""
+    r, store = T(run), {}
+    for m, v in (("hrrr", hrrr), ("nbm", nbm)):
+        tot, x = 0.0, {}
+        for h in range(1, end + 1):
+            one = v.get((r + (h - 1) * H - T("2026-12-22T10Z")) // H, 0.0)
+            tot += one
+            if (m, h) not in drop:
+                x[str(h)] = {s: tot if m == "hrrr" else one for s in SITES}
+        store[m] = {r: {"snow": x}}
+    out = sh.to_come(store, T(now))
+    i = next((i for i, x in enumerate(out) if x.startswith("- **Copper:**")), None)
+    return ("", "", "") if i is None else (out[0], out[i][len("- **Copper:** "):], out[i + 1])
+
+
+flat = lambda a, b, v=0.2: {h: v for h in range(a, b)}   # noqa: E731
+head, line, own = come(flat(0, 8), flat(0, 10, 0.3))      # HRRR 3 to 11 am, NBM 3 am to 1 pm
+check(head == "## Still to come today, from 3 am" and line == 'Should still be snowing. 1–2" more by 9, 1.5–2.5" by noon. Tapers about 1 pm.',
+      "from this hour to 9 and to noon, each model to the half inch, as a range; tapers 2 h apart: the later")
+check("HRRR 0.20 this hour, 1.2 by 9, 1.6 by noon, 0.0 noon to 4, tapers Tue 12/22 11:00 am; NBM 0.30 this hour, 1.8 by 9, 2.7 by noon, 0.3 noon to 4, tapers Tue 12/22 1:00 pm" in own,
+      "each model's own numbers under it")
+check(come(flat(0, 8), flat(0, 11))[1].endswith("Tapers 11 am to 2 pm."), "3 h apart: the span")
+check([sh.half(x) for x in (0.24, 0.25, 0.74, 0.75, 1.0)] == [0, 0.5, 0.5, 1, 1] and sh.inches([0.1, 0.2]) == 'under 0.5"' and sh.inches([0.1, 0.6]) == '0–0.5"'
+      and sh.inches([0.9, 1.1]) == 'about 1"', "halves round up; a trace is said as one, not as none")
+check(come(flat(0, 2), {})[1].startswith("Models disagree on snow now.") and come({6: 1.0}, {7: 1.0})[1].startswith("Little falling now."), "snowing now: only when both have it")
+check(', another 0–1" by 4' in come(flat(9, 13, 0.25), {})[1] and "by 4" not in come(flat(9, 13), {})[1], "the afternoon is named from 1\" in either model")
+lull = {**flat(0, 2), **flat(6, 9)}                        # quiet 5 to 9 am, then 0.6" more
+check(come(lull, lull)[1].endswith("Tapers about 12 pm.") and come({**flat(0, 2), 6: 0.4}, {**flat(0, 2), 6: 0.4})[1].endswith("Tapers about 5 am."),
+      "a lull with half an inch still to fall by 4 pm is no taper")
+check(come({**flat(0, 2), 4: 0.2}, {**flat(0, 2), 4: 0.2})[1].endswith("Tapers about 8 am."), "two quiet hours are not enough")
+check(come(flat(0, 60), flat(0, 60))[1].endswith("Tapers past 4 pm Wed.") and come(flat(0, 5), flat(0, 60))[1].endswith("Tapers 8 am to past 4 pm Wed."), "still snowing where the hours end")
+check(come({}, {})[1] == 'Little falling now. No more by noon. No real snow through 4 pm.', "a dry morning")
+eve = flat(14, 18, 0.5)                                    # 5 to 9 pm
+check(come(eve, eve)[1].endswith("No real snow through 4 pm; snow from about 5 pm.") and come(eve, {})[1].endswith("through 4 pm; HRRR has snow from about 5 pm.")
+      and come({14: 0.3}, {8: 0.2, 9: 0.25})[1].endswith("No real snow through 4 pm."), "a dry day before evening snow says when it starts, and in which model; a little is not told")
+
+
+def two_runs(new, old, last=18):
+    """Copper's line with HRRR's 2 am run holding `new` to lead `last` and the 11 pm one `old`; NBM quiet. {hours from 3 am MST: inches}."""
+    def snow(v, r, n):
+        return {str(h): {s: sum(x for k, x in v.items() if T("2026-12-22T10Z") + (k + 1) * H <= r + h * H) for s in SITES} for h in range(1, n + 1)}
+    n, o = T("2026-12-22T09Z"), T("2026-12-22T06Z")
+    out = sh.to_come({"hrrr": {n: {"snow": snow(new, n, last)}, o: {"snow": snow(old, o, 41)}}, "nbm": {n: {"snow": {str(h): {s: 0.0 for s in SITES} for h in range(1, 39)}}}},
+                     T("2026-12-22T10:50Z"))
+    i = next(i for i, x in enumerate(out) if x.startswith("- **Copper:**"))
+    return out[i].split(". ")[-1], out[i + 1].split(";")[0].split("tapers ")[1]
+
+
+check(two_runs(flat(0, 15), flat(0, 13)) == ("Tapers any time from now to 6 pm.", "Tue 12/22 6:00 pm"), "after 4 pm: the 2 am run's hours, not the 11 pm run's")
+check(two_runs(flat(0, 16), {**flat(0, 13), 17: 0.2})[1] == "Tue 12/22 9:00 pm", "past its end the older run's hours count")
+check(two_runs(flat(0, 17), flat(0, 13)) == ("Tapers any time from now to past 8 pm.", "past Tue 12/22 8:00 pm") and two_runs(flat(0, 17), {}, 14)[1] == "past Tue 12/22 4:00 pm",
+      "still snowing where the 2 am run ends: past it, whatever the older run says")
+check(sh.taper_words([(T("2026-12-23T03Z"), False), (T("2026-12-23T09Z"), True)], T("2026-12-22T10Z"), {}) == "Tapers past 8 pm", "one model's run ends first: past its end")
+part = come(flat(0, 8), flat(0, 8), drop=[("nbm", 8)])
+check(part[1].startswith("HRRR only, the other not read: ") and "NBM" not in part[2], "a model short of an hour is left out and the line says so")
+check(come({}, {}, run="2026-12-22T00Z")[1] == "not read." and come({}, {}, now="2026-12-22T15:59Z", run="2026-12-22T06Z")[0].endswith("from 8 am"), "stale runs give no line")
+check(come({}, {}, now="2026-12-22T16Z") == come({}, {}, now="2026-12-23T03Z", run="2026-12-22T18Z") == ("", "", ""), "from 9 am and in the evening the section is not there")
+with tempfile.TemporaryDirectory() as tmp:
+    n = NOAA()
+    text = build(pathlib.Path(tmp), "2026-12-22T10:50Z", n)[1]
+    check(any(m == "hrrr" and r == "2209" and todo[-1] == 18 for m, r, todo, _ in n.asked), "the 2 am HRRR is read to its end, 8 pm")
+    check("Snow between a gauge's last reading and 3 am is in neither" in text, "the hours in neither number are named")
+    check('- **Copper:** Should still be snowing. About 0.5" more by 9, about 1" by noon. Tapers past ' in text and text.index("## Still to come") < text.index("## Current ski day"), "it is on the page")
 
 # ------------------------------------------------------------------ the shared readers
 check({p["code"]: (p["lat"], p["lon"]) for p in sh.points()}
