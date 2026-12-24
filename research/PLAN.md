@@ -1481,6 +1481,9 @@ has about 45. Power: if the mix truly wins 60% of storms, a pass is unlikely thi
 3. *Neither.* No change. The page gives the counts and the power line. The test carries on next season, on new storms only,
    if Aybars wants it.
 Until then a brief may show the chart but gives it no fixed weight from this test (`playbook/model-trust.md` stands).
+**Dec 24 2026, overridden for the briefs only (Aybars, Dec 23: `DECISIONS.md`):** at these five sites the next morning's number now starts from the plain average of U, N and H, on the evidence of a different set of storms (§20's follow-up), before any look here. This test is not affected: it scores the
+models' own saved numbers against the reports, never our call; its members, runs, pairs, looks, bars and page stay as written, and none of it was computed for that decision. The scorecard's own table of that average against N (`score_forecasts.py` header, "Three-model start") is open from its first storm. It is none of the three
+pairs above and settles nothing here, but it shares their mornings, so from here on no rule of this section changes because of what that table shows.
 
 **The night before ("inside of 12 hours").** Only a report that starts when the lifts close can test the 18z run (00z starts after the lifts close, so
 no report matches it). Two scored stakes print one (`snow_since_close`): **Steamboat's summit**, on some mornings, and **Copper**, every morning.

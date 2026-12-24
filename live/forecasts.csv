@@ -7,7 +7,8 @@
 # (snow only, water blank, start..end = snow_from..snow_to; rules: pipeline/SCAN.md Write step 4 "Expert rows"),
 # or system-day (our call for one report morning of a day trip: water blank, all four dates = that morning; SCAN.md Write
 # step 4 "Single-morning number"),
-# or shadow-jh155 (written only by pipeline/jackson_shadow.py; rules: pipeline/score_forecasts.py header).
+# or shadow-jh155 (written only by pipeline/jackson_shadow.py; rules: pipeline/score_forecasts.py header),
+# or three-way and nbm-alone (two model numbers for the next report; written only by pipeline/three_way.py; its header).
 # note: optional, no commas. RRFS rows are built by the scorer
 # from the RRFS save, never typed here (pipeline/score_forecasts.py header).
 # Snow (rows from Dec 15 2026; earlier rows have snow_ml only and are not range-scored): snow_ml and
