@@ -102,6 +102,18 @@ def test_newest_decision_per_window_and_none_past():
     assert got["colorado"][0]["call"] == "GO" and got["colorado"][0]["alt"] == ["SMASS", "STORM"]
 
 
+def test_the_newest_decision_is_by_its_stamp():
+    head = "issued,time,region,kind,tier,call,site,alt_sites,ski_from,ski_to,best_day,conf\n"
+    row = lambda issued, time, site: f"{issued},{time},Colorado,call,3,GO,{site},,2026-12-23,2026-12-23,,low\n"  # noqa: E731
+    site = lambda *r: ad.decisions(temp_main(decisions=head + "".join(r)), NOW.date())["colorado"][0]["site"]  # noqa: E731
+    new, old = row("2026-12-21", "17:32", "NEW"), row("2026-12-21", "9:05", "OLD")
+    assert site(old, new) == site(new, old) == "NEW" and site(new, row("2026-12-20", "23:00", "OLD")) == "NEW"
+    assert site(row("2026-12-21", "17:32", "UP"), row("2026-12-21", "17:32", "LOW")) == "LOW", "a tie goes to the lower line"
+    for blank in ("", "am"):      # the start of its day: under a timed row of that day, over the day before
+        assert site(new, row("2026-12-21", blank, "BLANK")) == "NEW" and site(row("2026-12-20", "23:00", "OLD"), row("2026-12-21", blank, "BLANK")) == "BLANK"
+    assert site(new, row("Dec 21", "18:00", "BAD")) == "NEW", "a date that can't be read takes nothing over, and stops nothing"
+
+
 def test_a_storm_under_way_keeps_its_call():
     cols = "issued,site,start,end,snow_from,snow_to,snow_lo,snow_ml,snow_hi,source,writer"
     line = lambda issued, site, a, b, ml: f"{issued},{site},{a},{b},{a},{b},{ml / 2},{ml},{ml * 2},system,m/scan\n"

@@ -8,7 +8,7 @@ On a fresh clone of `main`, from its root: `python3 pipeline/early_check.py`. It
 - **`CHECK: …`**: go on. It has already printed when to leave, the overnight gauges, Aspen's own sensors when Snowmass is named, whether Copper has reported, and the NWS alerts. For Colorado that covers Winter Park, Copper and A-Basin, named or not: they share the drive.
 - **Neither, or an error:** not a STOP. Go by hand ([If something is missing](#if-something-is-missing)).
 
-**A chat's call that couldn't be pushed** may sit in the [project memory](SCAN.md#always). On `CHECK`, and on `STOP: no GO covers today`, open it if this run can. A `Decision log row:` line there whose days hold today, stamped later than the region's last row in `live/decisions.csv`: append it to that file as [SCAN.md](SCAN.md#write-step-3-open-calls-and-the-decision-log) says (nothing personal in its note), run the command again, and go by the new first line. Can't open it, or nothing newer: go by the line you have.
+**A chat's call that couldn't be pushed** may sit in the [project memory](SCAN.md#always). On `CHECK`, and on `STOP: no GO covers today`, open it if this run can. A `Decision log row:` line there whose days hold today, stamped later than the region's latest row for today in `live/decisions.csv` (latest by `issued` and `time`, not the lowest line): append it to that file as [SCAN.md](SCAN.md#write-step-3-open-calls-and-the-decision-log) says (nothing personal in its note), run the command again, and go by the new first line. Can't open it, or nothing newer: go by the line you have.
 
 ## Steps
 **The message leaves by 3:55, with whatever is in hand;** the log and the app come after it. Started after 4:10: skip the wait in step 1 and send within 5 minutes.

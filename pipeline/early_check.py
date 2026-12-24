@@ -5,8 +5,8 @@ Run first by the check at about 3:40 am MT (pipeline/SCAN-EARLY.md), from the re
   STOP: <why>                     nothing to check, or too late. Nothing else is read; the run ends silently.
   CHECK: Colorado GO CABTP ...    one part per region with a call to check today; then the readings.
 The gate: a GO that covers today, in any region, by app_data.decisions(), the app's own reading of live/decisions.csv (each day belongs to its newest
-row). A GO that names another best day is checked, and the CHECK line says which day. It stops from LATE on, because Aybars has left by then, and when a
-/5am row is already logged today. /5am is that check's name in the log, whatever its clock (score_forecasts.py).
+row by `issued` and `time`, wherever it sits in the file), less any row stamped after now. A GO that names another best day
+is checked, and the CHECK line says which day. It stops from LATE on, because Aybars has left by then, and when a /5am row is already logged today. /5am is that check's name in the log, whatever its clock (score_forecasts.py).
 
 Readings, for the resorts the call names and, for a Colorado call, the three that share the I-70 drive (I70):
   gauge   SNOTEL (fetch_obs.py's stations, reader and smoothing): depth and water now against 4 pm, when the lifts close. The two are never turned
@@ -54,12 +54,13 @@ ASPEN = (("snowmass", "Timbline", "Snowmass, Timberline"), ("snowmass", "Mid Alt
 def gate(main, now):
     """(why it stops or None, {region key: its call today}). now: aware."""
     t = now.astimezone(MT)
-    calls = {k: c for k, v in ad.decisions(main, t.date()).items() for c in v if c["from"] <= f"{t:%F}" <= c["to"] and c["call"] == "GO"}
+    calls = {k: c for k, v in ad.decisions(main, t.date(), now).items() for c in v if c["from"] <= f"{t:%F}" <= c["to"] and c["call"] == "GO"}
     if not calls:
         return "no GO covers today", {}
     if t.time() >= LATE:
         return f"started too late ({t:%-H:%M})", {}
-    if any(r["kind"] == "call" and r["issued"] == f"{t:%F}" and r["writer"].split("@")[0].endswith("/5am") for r in ad.rows(main / "live" / "decisions.csv")):
+    if any(r["kind"] == "call" and r["issued"] == f"{t:%F}" and r["writer"].split("@")[0].endswith("/5am") and ad.stamp(r) <= now
+           for r in ad.rows(main / "live" / "decisions.csv")):
         return "already done today", {}
     return None, calls
 
@@ -185,7 +186,8 @@ def alert_lines(sites, now, get=days.get_alerts):
 
 def main(argv=None, root=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("--now", type=ad.when, help="rehearse a past morning, e.g. 2026-12-22T10:50Z: gate and gauges only")
+    ap.add_argument("--now", type=ad.when, help="rehearse a past morning, e.g. 2026-12-22T10:50Z: gate and gauges only. The hours still to come can't be replayed: "
+                    "flow keeps no history")
     a = ap.parse_args(argv)
     now = a.now or dt.datetime.now(UTC)
     why, calls = gate(root or HERE.parent, now)
