@@ -24,7 +24,8 @@ Definition (the one home; Dec 24 2026, fixed before it was run on any real day b
   when the low end is 3"+, "can't tell" when only the high end is.
 - Not read, always named and never taken as 0": a morning with no figure, NBM older than NBM_MAX_H, an NWS grid past flow.json's stale_hours, a chart
   fam_total.py calls STALE. "Can't tell" only when it could matter: give each unread morning the most any other source has for it; a run through one of them
-  that then reaches 3.0"+ can't be ruled out. Nor can a morning no source was read for.
+  that then reaches 3.0"+ can't be ruled out. Nor can one that does so on what the source itself last had there, if that was in a storm of 3"+ (the
+  live/owed.json this run replaces, handed on while the source stays unread). Nor can a morning no source was read for.
 - Held by our rows: together, our `system` rows for the site hold the source's wettest morning (either, on a tie) and at least half of its
   total. The sources start and end one storm a morning apart, so all its mornings is too much to ask; the wettest one alone would let a
   one-day row pass for a storm of three or more.
@@ -162,10 +163,11 @@ def holds(ours, storm):
     return any(days[m] == top for m in ours & set(days)) and 2 * sum(v for m, v in days.items() if m in ours) >= sum(days.values())
 
 
-def unsure(name, src):
-    """The storms source `name` might hold in its unread mornings (header, "Not read"), each with the reason they were not read."""
+def unsure(name, src, was=None):
+    """The storms source `name` might hold in its unread mornings (header, "Not read"), each with the reason they were not read.
+    was, {morning: inches}: go by what the source itself last had there, not by the other sources."""
     vals = src[name][0]
-    most = {m: max((x[m] for x, _ in src.values() if not isinstance(x[m], str)), default=0) for m, v in vals.items() if isinstance(v, str)}
+    most = {m: max((x[m] for x, _ in src.values() if not isinstance(x[m], str)), default=0) if was is None else was.get(m, 0) for m, v in vals.items() if isinstance(v, str)}
     return [{**s, "why": next(vals[m] for m in s["days"] if m in most)} for s in storms({**vals, **most}) if set(s["days"]) & set(most)]
 
 
@@ -174,8 +176,9 @@ def spells(src, owed_days):
     return [{"source": n, **s} for n, (vals, total) in src.items() for s in storms(vals, total, SPELL_IN) if s["total"][0] >= OWED_IN and not owed_days & set(s["days"])]
 
 
-def find(nbm, nws, runs, now, targhee=False):
-    """{"made", "from", "to", "storms", "unsure", "spells", "unread"}. nbm, nws: (stem, data) lists; runs: a runs-<season> checkout, or the reason there is none."""
+def find(nbm, nws, runs, now, targhee=False, last=None):
+    """{"made", "from", "to", "storms", "unsure", "spells", "unread"}. nbm, nws: (stem, data) lists; runs: a runs-<season> checkout, or the reason there is none.
+    last: the find() of the run before, or None."""
     today = now.astimezone(sf.MT).date()
     mornings = [today + dt.timedelta(k) for k in range(1, DAYS + 1)]
     out = {"made": now, "from": mornings[0], "to": mornings[-1], "storms": [], "unsure": [], "spells": [], "unread": []}
@@ -190,6 +193,8 @@ def find(nbm, nws, runs, now, targhee=False):
         for name, (vals, total) in src.items():
             out["storms"] += [{"site": site, "source": name, **s} for s in storms(vals, total)]
             out["unsure"] += [{"site": site, "source": name, **s} for s in unsure(name, src)]
+            was = {m: v for s in (last["storms"] + [u for u in last["unsure"] if u.get("own")] if last else []) if (s["site"], s["source"]) == (site, name) for m, v in s["days"].items()}
+            out["unsure"] += [{"site": site, "source": name, "own": True, **s} for s in unsure(name, src, was)]
             why = {}
             for m, v in vals.items():
                 if isinstance(v, str):
@@ -239,6 +244,7 @@ def owed(found, log):
         elif not held:
             open_.append(f"{NAMES[s['site']]}, can't tell: {text(s)}")
     open_ += [f"{NAMES[s['site']]}, can't tell: {s['source']} {span(s['first'], s['last'])} ({s['why']})" for s in found["unsure"] if not holds(ours[s["site"]], s)]
+    open_ = list(dict.fromkeys(open_))
     count, blind = Counter((u["site"], m) for u in found["unread"] for m in u["mornings"]), {}
     for (site, m), n in sorted(count.items()):
         if n == SOURCES and m not in ours[site]:
@@ -289,8 +295,13 @@ def main(argv=None, now=None):
                 ft.fetch("*", now.astimezone(ft.MST).date(), runs)
         except ValueError as e:
             runs = str(e)
-        found = find(nbm, nws, runs, now, a.targhee)
-    (a.main / "live" / "owed.json").write_text(dump(found), encoding="utf-8")
+        path = a.main / "live" / "owed.json"
+        try:
+            last = load(path) if path.exists() else None
+        except (ValueError, KeyError, TypeError) as e:
+            last = print(f"the last live/owed.json can't be read, so an unread source's last storm isn't known: {e!r}")
+        found = find(nbm, nws, runs, now, a.targhee, last)
+    path.write_text(dump(found), encoding="utf-8")
     print(report(found, bs.read_forecasts(a.main)))
     return 0
 

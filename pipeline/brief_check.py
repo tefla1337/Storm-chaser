@@ -130,6 +130,11 @@ def days_of(text, issued):
     return [a + dt.timedelta(n) for n in range((b - a).days + 1)] or None
 
 
+def span(a, b):
+    """The days from a to b, both in."""
+    return {a + dt.timedelta(n) for n in range((b - a).days + 1)}
+
+
 class Check:
     def __init__(self, main, issued, pm, now=None):
         self.now = (now or dt.datetime.now(sf.MT)).astimezone(sf.MT)   # now: a test's clock
@@ -419,7 +424,8 @@ class Check:
             self.hand('3"+ can\'t be ruled out: ' + "; ".join(unknown))
 
     def windows(self):
-        """A window of ours keeps its mornings while they are all ahead (SCAN.md Write step 4, "Window"): dropped ones would leave the older, wider row graded."""
+        """A window of ours keeps its mornings while they are all ahead (SCAN.md Write step 4, "Window"): dropped ones would leave the older, wider row graded.
+        From sf.STANDING_START one it left may have a later row of its own instead (0" is a forecast: SCAN-NOTES.md, "The Jan 3 switch")."""
         if self.day < OWED_FROM:
             return
         rows = [(r, sf.snow_window(r)[:2]) for r in bs.read_forecasts(self.main) if sf.source_of(r) == "system" and sf.num(r.get("snow_ml")) is not None
@@ -429,7 +435,14 @@ class Check:
             if r["issued"].strip() != self.day or any(s == r["site"] and sf.share_morning(w, x) for s, x in seen):
                 continue
             seen.append((r["site"], w))
-            old = [x for q, x in rows[:k] if q["site"] == r["site"] and x[0] > self.issued and sf.share_morning(w, x)]
+            old = [(n, x) for n, (q, x) in enumerate(rows[:k]) if q["site"] == r["site"] and x[0] > self.issued and sf.share_morning(w, x)]
+            if sf.in_updates(self.day):
+                left = {m for n, x in old for m in span(*x) - span(*w) if not any(q["site"] == r["site"] and m in span(*y) for q, y in rows[n + 1:])}
+                if left:
+                    self.miss(f"{NAMES[r['site']]} {w[0]}..{w[1]}: an earlier window of ours also held {', '.join(map(str, sorted(left)))}, still ahead, with no newer row: "
+                              'log one for each (0" if nothing), or the older number is graded or the morning gets no grade')
+                continue
+            old = [x for _, x in old]
             whole = min([w[0]] + [x[0] for x in old]), max([w[1]] + [x[1] for x in old])
             if whole != w:
                 self.miss(f"{NAMES[r['site']]} {w[0]}..{w[1]}: an earlier window of ours held more mornings, still ahead; log it for {whole[0]}..{whole[1]}, or the older number is graded")

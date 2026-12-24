@@ -146,6 +146,23 @@ def test_a_gap_asks_for_a_row_only_where_it_could_hide_three_inches():
     assert asks(f) == ["Alta, can't tell: no source read for Tue 12/29"] and asks(f, row("2026-12-29", "2026-12-29")) == []
 
 
+def test_a_source_that_goes_unread_keeps_the_storm_only_it_showed():
+    asks = lambda f, *r: [x for x in o.owed(f, list(r))[2] if "Alta, can't tell: NBM" in x]  # noqa: E731
+    dry, stale = [nws()], [nbm(snow=[0, 2, 3, 0, 0, 0, 0], run="2026-12-22T04:00:00+00:00")]
+    first = find([nbm(snow=[0, 2, 3, 0, 0, 0, 0])], dry)
+    want = ["Alta, can't tell: NBM Thu 12/24 to Fri 12/25 (run is 13 h old)"]
+    f = find(stale, dry, last=first)
+    assert asks(find(stale, dry)) == [] and asks(f) == want and f["storms"] == []
+    assert asks(f, row("2026-12-24", "2026-12-25")) == []                                    # a row of ours holds it
+    assert asks(find(stale, dry, last=f)) == want                                            # run again, or still unread at the next update
+    assert asks(find([nbm()], dry, last=f)) == []                                            # read, and dry
+    assert asks(find(stale, dry, last=find([nbm(snow=[0, 2, .9, 0, 0, 0, 0])], dry))) == []  # it had 2.9"
+    f = find(stale, [nws(snow=[0, 2, 3, 0, 0, 0, 0])], last=first)
+    assert asks(f) == want                                                                   # said once, though the NWS says it too
+    f = find(stale, [nws(snow=[0, 0, 0, 0, 4, 0, 0])])                                       # another source's number is not handed on
+    assert asks(f) and asks(find(stale, dry, last=f)) == []
+
+
 def test_the_first_morning_is_tomorrow_in_mountain_time():
     f = find([nbm(snow=[4] + [0] * 6)], now=dt.datetime(2026, 12, 23, 0, 25, tzinfo=UTC))    # 5:25 pm MST, Dec 22
     assert (f["from"], f["to"]) == (D(23), D(29)) and got(f) == [("NBM", 23, 23, (4, 4))]
@@ -224,6 +241,13 @@ def test_the_command_writes_the_file_the_check_reads_and_gives_no_number_of_ours
         back = o.load(t / "live" / "owed.json")
         assert back["made"] == NOW and got(back) == [("NBM", 26, 27, [6, 6])] and due(back) == [("NBM", 26)]
         assert '  Alta (CLN): NBM 6.0" Sat 12/26 to Sun 12/27\n' in out.getvalue(), out.getvalue()
+        for text in (None, "{"):                                                             # by then that NBM is old: the file it left is read, or said to be broken
+            if text:
+                (t / "live" / "owed.json").write_text(text)
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                assert o.main(["--flow", str(t), "--runs", str(t), "--main", str(t)], NOW + dt.timedelta(hours=11)) == 0
+            assert ("Alta, can't tell: NBM Sat 12/26 to Sun 12/27" in out.getvalue()) != bool(text) == ("can't be read" in out.getvalue()), out.getvalue()
 
 
 if __name__ == "__main__":

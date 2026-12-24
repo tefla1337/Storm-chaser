@@ -288,6 +288,30 @@ def test_a_window_never_shrinks():
     assert old("2026-12-28", "2026-12-31") == []                                        # already falling
 
 
+def test_from_the_standing_start_a_left_morning_needs_its_own_row():
+    """The storm was Dec 29 to 30 and is now Dec 30 to 31. Winter Park and the rest of the day are as in FILES."""
+    cln = ROWS.split("\n")[2]
+    row = lambda a, b, ml="1", issued="2026-12-28": cln.replace("2026-12-28,", issued + ",", 1).replace("30,1,", f"30,{ml},").replace("2026-12-29,2026-12-30,m", f"{a},{b},m") + "\n"  # noqa: E731
+    was, now, zero = row("2026-12-29", "2026-12-30", "4", "2026-12-27"), row("2026-12-30", "2026-12-31"), row("2026-12-29", "2026-12-29", "0")
+
+    def says(*rows, start=dt.date(2026, 12, 28)):
+        keep, bc.sf.STANDING_START = bc.sf.STANDING_START, start
+        try:
+            return [x for x in run({**FILES, F: "# c\n" + FHEAD + ROWS.replace(cln + "\n", "") + "".join(rows)}) if "an earlier window of ours" in x]
+        finally:
+            bc.sf.STANDING_START = keep
+    assert says(was, now, zero) == [] == says(was, zero, now)
+    out = says(was, now)                                                                # neither kept nor given a row
+    assert len(out) == 1 and "Alta 2026-12-30..2026-12-31: an earlier window of ours also held 2026-12-29, still ahead" in out[0], out
+    assert says(zero.replace("2026-12-28,", "2026-12-26,", 1), was, now) == out         # a 0" row older than the window doesn't count
+    assert says(was, now, zero.replace("CLN", "SMASS")) == out                          # nor does another resort's
+    assert says(was, row("2026-12-29", "2026-12-31")) == []                             # kept
+    assert len(says(was, now, row("2026-12-29", "2026-12-30", "0"))) == 1               # the whole old window at 0" would hide the new number
+    for start in (None, dt.date(2026, 12, 29)):                                         # before the start a 0" row doesn't settle it
+        out = says(was, now, zero, start=start)
+        assert out and all("held more mornings" in x for x in out), out
+
+
 def test_open_calls():
     one("no verify line for live/colorado-2026-12-29.md", ("TODO.md", "colorado-2026-12-29", "colorado-2026-12-22"))
     one("was due for verification 2026-12-26", ("TODO.md", "Thu Dec 31", "Sat Dec 26"))
