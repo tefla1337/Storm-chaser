@@ -439,7 +439,7 @@ The GitHub link: Aybars, Dec 14.
 - **His PC must be on with the Claude app open.** Otherwise the check falls back to `stake_cams.py`.
 - **Next test:** a silent stakes reading in that thread, once, Dec 25 at 3:28 am. If it fails: a scheduled task tied to his PC instead.
 
-The prompt:
+The prompt (this is the copy; the live scheduled message is updated to match it after the merge, not before):
 
 > This is the Storm Chaser early check for today (America/Denver). It must be quiet on most days. Work from the files, not from what earlier mornings in this thread said.
 > 1. Attach the GitHub repository tefla1337/Storm-chaser with push access if it isn't attached, and get a fresh copy of its main branch (pull, or clone again if the folder is gone). If it can't be attached, try once more, then clone the public repository and go on without pushing.

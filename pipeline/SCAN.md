@@ -298,7 +298,7 @@ Written by the 10 am and 5:15 pm updates (pipeline/SCAN.md, Write step 1). Reaso
 The page already draws every model's amounts.
 - **A bullet per point, opening with the point itself in bold plain words:** "**I'm staying at 5" for Steamboat.**", not "**Steamboat, Friday night:**". Then why, in one to four short sentences.
 - **About three numbers a bullet at most,** ours included (days and dates don't count): the ones the reasoning turns on. For the rest say who is higher, lower or moved, and which I trust and why.
-- **No codes or shorthand:** no "raw grid", "700 mb", "signal rose 15 points", "n = 3" or run and issue times. Say "cold wind from the west-northwest", "more of the models' members have it", "this afternoon's run".
+- **No codes or shorthand:** no "raw grid", "700 mb", "signal rose 15 points", "n = 3" or issue times. Say "cold wind from the west-northwest", "more of the models' members have it"; a run, where it matters, as "the 12z 12/24 run".
 - **No input or reason is left out,** only its figures: they go in Sources. A quiet state gets the same shape.
 
 #### Jackson headline shadow
@@ -320,6 +320,7 @@ For the state detail; the overview has its own rules below.
 - **Reported snow = what the resort reports**, never an expert's recap or SNOTEL.
 - **Name a source** when it matters (they disagree, one is notable, they all agree), not after every number. Plain words for models ("the European ensemble"), no codes; always "NBM", never "the Blend".
 - **Our snow amounts:** at most the row's most likely and its mornings; the page draws the rest. Give a range only when it is the point, never alone for a 6"+ total first due 4 to 9 days out.
+- **A model run goes by its z start and date** ("12z 12/24", the date in UTC), never "this morning's run" or "the 5 pm run". The times a forecast is for stay Mountain (Aybars, Dec 24 2026).
 - **Days by name**, never "today" or "tomorrow" alone: the words stay up overnight.
 - **6"+ calls at Alta or the Steamboat summit:** until six such days are scored, say in Why, once a storm, in one clause and with no caveat after it, that our three biggest reports there so far came in at about double our call. It moves no number.
 - **Our number above NBM the day before:** name the evidence for it (`model-trust.md`, "NBM calling 6""). At the five resorts of [Tomorrow morning's start](#tomorrow-mornings-start), our number off the average, up or down: name it.
