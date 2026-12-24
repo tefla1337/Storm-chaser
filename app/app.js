@@ -1508,7 +1508,7 @@
   <ul class="links">${D.runs.utah?.[c] ? `<li><a href="${esc(utahChart(c))}">${esc(s.name)} on the Utah Snow Ensemble</a></li>` : ""}<li><a href="https://opensnow.com/location/${{ SCEC2: "arapahoebasin", CABTP: "winterpark", CO070: "copper", SMASS: "snowmass", STORM: "steamboat", CLN: "alta", JHRV: "jacksonhole", GTFM: "grandtarghee" }[c]}/snow-summary">${esc(s.name)} on OpenSnow</a></li><li><a href="https://forecast.weather.gov/MapClick.php?lat=${s.lat}&amp;lon=${s.lon}">${esc(s.name)} on weather.gov</a></li></ul>`;
     const charts = () => {
       models(M, used);
-      if (s.hourly?.length) hours(s.hourly);
+      if (s.hourly?.length) hours(s.hourly, D.runs.rrfs[c]);
       fell(F.days);
     };
     el.draw = charts;
@@ -1585,43 +1585,40 @@
     <div class="scroll"><div class="grid" style="grid-template-columns:84px repeat(${h.length},minmax(44px,1fr));min-width:${84 + 47 * h.length}px"><span class="r"></span>${h.map((x, i) => `<span class="d">${i && mtHour(x.t) ? "" : mt(x.t, { weekday: "short" })}<br>${mt(x.t, { hour: "numeric" })}</span>`).join("")}
     <span class="r">Wind, mph</span>${h.map((x) => `<span style="${mtHour(x.t) >= 9 && mtHour(x.t) <= 16 ? "background:var(--panel);" : ""}${x.mph >= 30 ? "font-weight:800;color:var(--hot)" : ""}">${arrow(x.dir)}<br>${x.mph}</span>`).join("")}</div></div></div>`;
   }
-  /* Hour by hour, short range: the first hour past the next morning's report, -1 if the run stops before it. From there the bars are drawn fainter. */
-  const lateFrom = (h, end) => h.findIndex((x) => Date.parse(x.t) > end);
-  /* The words under that chart: the snow to the next morning's report, why the rest is fainter, then each night's and ski day's snow that reaches past the report. Every total names its hours. */
-  function underHours(h, end) {
-    const span = (a, b) => `${(b - a) / 36e5} hours, ${mt(a)} to ${mt(b, mtDay(a) === mtDay(b) ? { hour: "numeric" } : undefined)}`,
-      parts = {};
+  /* The words under "Hour by hour, short range": why the bars past `day` are fainter, then the snow up to the next morning's report and in each night and ski day, in time order, each with its hours. */
+  function underHours(h, day, report) {
+    const parts = {},
+      near = h.filter((x) => Date.parse(x.t) <= report && Date.parse(x.t) > report - 864e5);
     for (const x of h) {
       const b = Date.parse(x.t),
         a = b - 36e5,
         q = mtHour(a),
-        lift = q >= 9 && q < 16,
-        p = (parts[(q >= 16 ? plus(mtDay(a), 1) : mtDay(a)) + lift] ||= { lift, a, v: 0, n: 0 });
-      p.v += x.in;
-      p.b = b;
-      p.n++;
+        lift = q >= 9 && q < 16;
+      (parts[(q >= 16 ? plus(mtDay(a), 1) : mtDay(a)) + lift] ||= { name: lift ? "lifts running" : "before lifts", lift, a, hs: [] }).hs.push(x);
     }
-    /* only up to a real first chair or last chair, and with no hour missing; a night the run starts inside says from when */
-    const all = Object.values(parts).filter((p) => p.v >= 0.3 && (p.b - p.a) / 36e5 === p.n && (p.lift ? p.n === 7 : mtHour(p.b) === 9 && p.n >= 6)),
-      say = (list) => list.map((p) => `${span(p.a, p.b)}, ${p.lift ? "lifts running" : "before first chair"}: ${p.v.toFixed(1)}"`).join("<br>"),
-      near = h.filter((x) => Date.parse(x.t) <= end && Date.parse(x.t) > end - 864e5),
-      from = near.length && Date.parse(near[0].t) - 36e5,
-      to = near.length && Date.parse(near.at(-1).t),
-      report = near.length === (to - from) / 36e5 && near.length ? `${span(from, to)}: <b>${near.reduce((t, x) => t + x.in, 0).toFixed(1)}"</b>` : "",
-      why =
-        lateFrom(h, end) < 0
-          ? ""
-          : `Fainter after ${mt(end)}: this model is trusted less that far out, and our own test has not shown that it helps then.`,
-      none = `No full night or ski day from ${mt(Date.parse(h[0].t) - 36e5)} to ${mt(h.at(-1).t)} reaches 0.3".`;
-    return [[report, say(all.filter((p) => p.b <= end))].filter(Boolean).join("<br>"), why, say(all.filter((p) => p.b > end)), all.length ? "" : none]
+    /* only up to a real report, first chair or last chair, and with no hour missing; one the run starts inside says from when */
+    const sum = (p) => p.hs.reduce((t, x) => t + x.in, 0),
+      whole = (p) => p.b - p.a === p.hs.length * 36e5,
+      days = Object.values(parts)
+        .map((p) => ({ ...p, b: Date.parse(p.hs.at(-1).t) }))
+        .filter((p) => sum(p) >= 0.3 && whole(p) && (p.lift ? p.hs.length === 7 : mtHour(p.b) === 9 && p.hs.length >= 6)),
+      upTo = near.length ? [{ name: "up to the report", a: Date.parse(near[0].t) - 36e5, b: report, hs: near }].filter(whole) : [],
+      line = (p) =>
+        `${mt(p.a)} to ${mt(p.b, mtDay(p.a) === mtDay(p.b) ? { hour: "numeric" } : undefined)}, ${p.name}: ${sum(p).toFixed(1)}"${p.b <= day ? "" : p.a < day ? " (partly fainter)" : " (fainter)"}`;
+    return [
+      Date.parse(h.at(-1).t) > day ? `Fainter after ${mt(day)}, a day after the run began: we trust this model less that far out.` : "",
+      [...upTo, ...days].sort((p, q) => p.a - q.a || p.b - q.b).map(line).join("<br>"),
+      days.length ? "" : 'Under 0.3" in any night or ski day this run covers.',
+    ]
       .filter(Boolean)
       .map((t) => `<p class="small">${t}</p>`)
       .join("");
   }
-  function hours(h) {
+  function hours(h, run) {
     const el = $("#hours"),
-      end = Date.parse(`${D.short.d}T12:00Z`),
-      late = lateFrom(h, end),
+      /* the first bar more than a day after the run began (playbook/model-trust.md, "Inside 60 hours"), -1 if none: fainter from there */
+      day = Date.parse(run) + 864e5,
+      late = h.findIndex((x) => Date.parse(x.t) > day),
       W = el.clientWidth,
       H = 200,
       top = 12,
@@ -1641,8 +1638,8 @@
           q = mtHour(x.t);
         return `<g data-tip="${esc(`<b>${mt(+new Date(x.t) - 36e5)} to ${mt(x.t, { hour: "numeric" })}</b>${x.in.toFixed(2)}" this hour<br>${sum.toFixed(1)}" since the run started`)}"><rect x="${x0 + w * i}" y="0" width="${w}" height="${H}" fill="transparent"/><rect x="${x0 + w * i + 0.75}" y="${H - y}" width="${Math.max(1, w - 1.5)}" height="${y}" rx="1.5" fill="var(--indigo)"${late >= 0 && i >= late ? ' class="late"' : ""}/></g>${q === 0 || q === 12 ? `<text x="${x0 + w * (i + 1)}" y="${H + 18}" text-anchor="middle">${q ? "noon" : "12 am"}</text>${q ? `<text class="v" x="${x0 + w * (i + 1)}" y="${H + 34}" text-anchor="middle">${mt(x.t, { weekday: "short" })}</text>` : ""}` : ""}`;
       })
-      .join("")}${late < 0 ? "" : `<line class="report" x1="${x0 + w * late}" x2="${x0 + w * late}" y1="${-top}" y2="${H}"/>`}</g>`;
-    $("#split").innerHTML = underHours(h, end);
+      .join("")}${late < 0 ? "" : `<line class="day" x1="${x0 + w * late}" x2="${x0 + w * late}" y1="${-top}" y2="${H}"/>`}</g>`;
+    $("#split").innerHTML = underHours(h, day, Date.parse(`${D.short.d}T12:00Z`));
   }
   function fell(d) {
     const el = $("#fell");
