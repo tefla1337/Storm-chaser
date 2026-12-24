@@ -1057,26 +1057,53 @@
   }
   const regionOf = (c) => Object.keys(D.regions).find((r) => D.regions[r].sites.includes(c));
 
-  /* Short range, the next morning's report only: HRRR beside the average of Utah's RRFS ensemble, its lowest to highest member in small type. */
+  /* Short range, the next morning's report only: HRRR beside the average of Utah's RRFS ensemble, its lowest to highest member in small type. A model with nothing in has no column. */
   function shortRange(sites) {
-    const at = sites.filter((c) => D.sites[c].short),
-      x = (c) => D.sites[c].short,
+    const at = sites.filter((c) => c !== "GTFM"),
+      x = (c) => D.sites[c].short || {},
       say = (v) => (v == null ? "n/a" : v < 0.2 ? "None" : `<b>${amount(v)}</b>`),
       span = (r) => {
         const [lo, hi] = (r || []).map(Math.round);
         return hi > lo ? `<small>${lo}–${hi}"</small>` : "";
       },
+      names = (list) => list.map((c) => esc(D.sites[c].name)).join(", "),
       day = `${wd(D.short.d)} ${md(D.short.d)}`,
+      models = [
+        ["hrrr", "HRRR"],
+        ["rrfs", "Utah RRFS"],
+      ].filter(([k]) => at.some((c) => x(c)[k] != null)),
+      two = models.length === 2,
+      has = (k) => models.some(([m]) => m === k),
       utah = at.filter((c) => x(c).rrfs != null),
-      runs = [...new Set(utah.map((c) => D.runs.rrfs[c]))].sort().reverse(),
+      starts = [...new Set(utah.map((c) => D.runs.rrfs[c]))].sort().reverse(),
       far = utah.filter((c) => D.sites[c].proxy),
-      body = !at.length
-        ? `<p class="sub">No short-range run is in for ${day}'s report.</p>`
-        : at.every((c) => x(c).rrfs < 0.2 && x(c).hrrr < 0.2)
-          ? `<p class="sub">No new snow by ${day}'s report in either short-range model.</p>`
-          : `<p class="sub">New snow by ${day}'s report from two short-range models, not our forecast.</p><table class="tbl short"><thead><tr><th></th><th class="n">HRRR</th><th class="n">Utah RRFS</th></tr></thead><tbody>${at.map((c) => `<tr><td>${esc(D.sites[c].name)}</td><td class="n">${say(x(c).hrrr)}</td><td class="n">${say(x(c).rrfs)}${span(x(c).range)}</td></tr>`).join("")}</tbody></table>
-      <p class="small" style="margin-top:12px">Neither has proven better. Utah RRFS is the average of the University of Utah's six-member ensemble; small numbers are its lowest and highest member.${far.length ? ` Utah's charts are for ${far.map((c) => `${esc(D.sites[c].proxy)} (${esc(D.sites[c].name)})`).join(", ")}, a few miles away.` : ""}</p>`;
-    return `<section class="band"><h2>Short range</h2>${body}${at.length ? `<p class="small">Runs: ${[D.short.hrrr ? `HRRR ${mt(D.short.hrrr)}` : "", runs.length ? `Utah RRFS ${runs.map((t) => mt(t)).join(" or ")}` : ""].filter(Boolean).join(", ")}.</p>` : ""}</section>`;
+      newest = [
+        has("hrrr") ? `HRRR ${mt(D.short.hrrr)}` : "",
+        has("rrfs") ? `Utah RRFS ${starts.map((t, i) => mt(t) + (i ? ` (${names(utah.filter((c) => D.runs.rrfs[c] === t))})` : "")).join(", ")}` : "",
+      ].filter(Boolean),
+      line = [two ? "Neither has proven better." : "", has("rrfs") ? "Small numbers: the lowest and highest of Utah's six members." : ""]
+        .filter(Boolean)
+        .join(" "),
+      runs = `Newest runs: ${newest.join("; ")}.`,
+      more = [
+        has("rrfs") ? "Utah RRFS is the average of the University of Utah's snow ensemble, built on NOAA's RRFS." : "",
+        far.length ? `Its charts are for ${far.map((c) => `${esc(D.sites[c].proxy)} (${esc(D.sites[c].name)})`).join(", ")}, a few miles away.` : "",
+        `${runs} Hours before a run began come from the run before it${has("rrfs") ? " and add nothing to the range" : ""}.`,
+      ].filter(Boolean);
+    let body;
+    if (!models.length) body = `<p class="sub">No short-range run is in for ${day}'s report.</p>`;
+    else if (two && at.every((c) => x(c).rrfs < 0.2 && x(c).hrrr < 0.2))
+      body = `<p class="sub">No new snow by ${day}'s report in either short-range model.</p><p class="small">${runs}</p>`;
+    else
+      body = `<p class="sub">New snow by ${day}'s report from ${two ? "two short-range models" : "one short-range model"}, not our forecast.</p>
+      <table class="tbl short"><thead><tr><th></th>${models.map(([, name]) => `<th class="n">${name}</th>`).join("")}</tr></thead><tbody>${at
+        .map(
+          (c) =>
+            `<tr><td>${esc(D.sites[c].name)}</td>${models.map(([k]) => `<td class="n">${say(x(c)[k])}${k === "rrfs" ? span(x(c).range) : ""}</td>`).join("")}</tr>`,
+        )
+        .join("")}</tbody></table>
+      ${line ? `<p class="small" style="margin-top:12px">${line}</p>` : ""}<details><summary>Where these come from</summary><p class="small">${more.join(" ")}</p></details>`;
+    return `<section class="band"><h2>Short range</h2>${body}</section>`;
   }
 
   /* What each stake reported on the last mornings, and how our last finished call did, for one state. */
