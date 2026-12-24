@@ -11,7 +11,7 @@ clearly our call for a named resort); each amount's band and odds as
 band_score.py makes them ("report alone" beside a single morning's), and no ranged amount without a row; the current method label; a decisions.csv
 call behind each GO, WATCH or SKIP in "On the radar"; no decisions.csv row of today timed later than now (MT); a system-day row where Write step 4 asks for one,
 and inside 60 h a line naming the resort with "after the lifts close" (that it is there, not its number); no refused live/timing.csv row; `nws` rows;
-a number of ours for every resort live/owed.json says is owed one (owed.py; both updates); the line three_way.py leaves in live/forecasts.csv (both); a window that dropped a morning still ahead; TODO's verify line and a live/ file for open calls; the radar.md
+a number of ours for every resort live/owed.json says is owed one (owed.py; both updates); the line three_way.py leaves in live/forecasts.csv (both); a window that dropped a morning still ahead, or a storm dropped whole; TODO's verify line and a live/ file for open calls; the radar.md
 line; inputs.json; at a GO, an avalanche and a road line for each region (--afternoon: only for a GO with a day after today); an avalanche line for a Tier 1-2 WATCH 0 to 3 days out; a Colorado line per resort on a day its pages showed snow;
 "Blend" where NBM is meant; yesterday's afternoon update (daily through PRACTICE_END). --afternoon checks the update.
 
@@ -506,6 +506,51 @@ class Check:
             if whole != w:
                 self.miss(f"{NAMES[r['site']]} {w[0]}..{w[1]}: an earlier window of ours held more mornings, still ahead; log it for {whole[0]}..{whole[1]}, or the older number is graded")
 
+    def late(self):
+        """A 5:15 pm update started after 9 pm: words and calls, no rows (SCAN.md, "Late, missed, twice or refused")."""
+        return self.pm and self.now.date() == self.issued and self.now.hour >= 21
+
+    def dropped(self):
+        """From sf.STANDING_START: a storm of ours still ahead that this update left out whole. Its old number is graded unless a newer row starts on the same
+        morning, 0" included (score_forecasts.py, "Standing forecast"); a storm with some row now is windows()'s. The day's first update logs every number, so one
+        from an earlier day with no row since is a MISS. Later that day only what moved is logged, so no row usually means unchanged: by hand, and only when
+        "Ahead" held the storm in the 10 am update's saved words and neither it nor "Next ski day" does now. One the 10 am words never listed isn't seen."""
+        if not sf.in_updates(self.day) or self.late():
+            return
+        import app_data as ad
+        import save_update as su
+        rows = [r for r in sf.split_slips(bs.read_forecasts(self.main))[0] if r["issued"].strip() <= self.day and (self.pm or r["issued"].strip() != self.day or not is_pm(r))]
+        ours = [(r, sf.snow_window(r)[:2]) for r in rows if sf.source_of(r) == "system" and sf.has_snow(r)]
+        was = next((u["states"] for u in su.load(self.main, 12) if u["written"] == self.day and ad.when(u["at"]).astimezone(sf.MT).hour < 17), None) if self.pm else None
+        said = ad.states(self.main, self.issued, self.day) if self.pm else {}
+        for i in sf.standing(rows):
+            r, w = rows[i], sf.snow_window(rows[i])[:2]
+            today = r["issued"].strip() == self.day
+            if w[0] <= self.issued or not sf.num(r["snow_ml"]) or today and (not self.pm or is_pm(r)) or any(
+                    x["site"] == r["site"] and x["issued"].strip() == self.day and (not today or is_pm(x)) and sf.share_morning(w, y) for x, y in ours):
+                continue
+            storm, old = f"{NAMES[r['site']]} {w[0]}..{w[1]}", f'{sf.num(r["snow_ml"]):g}"'
+            if not today:
+                self.miss(f'{storm}: our {old} of {r["issued"]} is still ahead and no row of today covers it: log what you expect now, 0" if the storm is gone, or the old {old} is graded')
+            elif (was is None or self.listed_ahead(was, r["site"], w)) and not self.listed_ahead(said, r["site"], w):
+                gone = "no saved 10 am words to compare" if was is None else 'it was under "Ahead" at 10 am'
+                self.hand(f'{storm}: {gone}, and "Ahead" doesn\'t list it now. If the storm is gone, log it at 0", or this morning\'s {old} is graded; if it still stands, put it back in the words')
+
+    def listed_ahead(self, states, site, w):
+        """Do these words (app_data.states) list a storm: a bullet of "Ahead" with one of its days and its resort, or its state with no resort named; or, for tomorrow's report, "Next ski day"?"""
+        import app_data as ad
+        name = rf"\b{re.escape(NAMES[site])}\b"
+        for k, region in ad.REGIONS.items():
+            words = states.get(k, {})
+            if w[0] <= self.issued + dt.timedelta(1) <= w[1] and re.search(name, words.get("next", "")):
+                return True
+            for b in blocks(words.get("ahead", "")):
+                head = (re.search(r"\*\*(.+?)\*\*", b, re.S) or [b, b])[1]
+                if span(*w) & set(days_of(head, self.issued) or ()) and (
+                        re.search(name, head) or site in region["sites"] and not any(re.search(rf"\b{re.escape(n)}\b", head) for n in NAMES.values())):
+                    return True
+        return False
+
     def open_calls(self):
         todo = (self.main / "TODO.md").read_text(encoding="utf-8")
         live = set()
@@ -665,7 +710,7 @@ class Check:
             self.miss(f"yesterday's brief ({y}) has no afternoon update")
 
     def run(self):
-        for f in (self.layout, self.opening, self.method, self.amounts, self.decisions, self.times, self.single_morning, self.timing, self.nws, self.three_way, self.owed, self.windows, self.open_calls, self.go_lines, self.colorado_lines,
+        for f in (self.layout, self.opening, self.method, self.amounts, self.decisions, self.times, self.single_morning, self.timing, self.nws, self.three_way, self.owed, self.windows, self.dropped, self.open_calls, self.go_lines, self.colorado_lines,
                   self.files):
             try:
                 f()
@@ -751,10 +796,6 @@ class Updates(Check):
     def doubtful(self, name, words):
         """The first item of Data gaps, cut at semicolons only, with this resort and these words: to ask about, by hand."""
         return next((x for x in re.split(r";\s*|\.\s+(?=[A-Z])", self.gaps) if name in x and re.search(words, x, re.I)), None)
-
-    def late(self):
-        """A 5:15 pm update started after 9 pm: words and calls, no rows (SCAN.md, "Late, missed, twice or refused")."""
-        return self.pm and self.now.date() == self.issued and self.now.hour >= 21
 
     def standing_rows(self):
         """Our newest number for each storm still ahead: a row of an earlier update goes once a newer one of the same kind shares a morning with it."""
