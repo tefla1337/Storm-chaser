@@ -1088,7 +1088,7 @@
       more = [
         has("rrfs") ? "Utah RRFS is the average of the University of Utah's snow ensemble, built on NOAA's RRFS." : "",
         far.length ? `Its charts are for ${far.map((c) => `${esc(D.sites[c].proxy)} (${esc(D.sites[c].name)})`).join(", ")}, a few miles away.` : "",
-        `${runs} Hours before a run began come from the run before it${has("rrfs") ? " and add nothing to the range" : ""}.`,
+        `${runs} Hours before a run began come from an earlier run${has("rrfs") ? " and add no spread" : ""}.`,
       ].filter(Boolean);
     let body;
     if (!models.length) body = `<p class="sub">No short-range run is in for ${day}'s report.</p>`;
