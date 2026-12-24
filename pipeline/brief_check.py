@@ -148,7 +148,7 @@ class Check:
         self.logged_today = [c for c in log if c["issued"] == issued]
         log = [c for c in log if c["kind"] == "call" and c["issued"] <= issued
                and (pm or c["issued"] < issued or not is_pm(c))]
-        self.log = sorted(log, key=lambda c: (c["issued"], c["time"]))   # stable: the later line wins a tie
+        self.log = sorted(log, key=lambda c: (c["issued"], c["time"].zfill(5) if re.fullmatch(r"\d\d?:\d\d", c["time"] or "") else ""))   # stable: the later line wins a tie
 
     def brief(self, day):
         p = self.main / "live" / "briefs" / f"{day}.md"

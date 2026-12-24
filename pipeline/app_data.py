@@ -8,7 +8,7 @@ on origin/flow, runs-<season> and research-data (fetch those first). Writes DIR/
 Where each number comes from, so the page can never disagree with the brief:
 - Our forecast: live/forecasts.csv through brief_visual.calls(); band and odds by band_score.py. The newest issue day's
   calls with a report morning still to come (Mountain Time), the afternoon update included.
-- GO / WATCH: live/decisions.csv, each day's newest call for its region, until the last ski day is over.
+- GO / WATCH: live/decisions.csv, each day's newest call for its region by its `issued` and `time` (stamp()), until the last ski day is over.
 - Words: the newest live/briefs/<day>.md, split at its own headings. Nothing is rewritten.
 - Forecasters: live/experts.csv, our short summary and the link of each forecaster's newest post, 48 h back.
 - Models by report morning, all 5 am to 5 am MST: NBM (app_maps.py's "sites", the same numbers as the snowfall map's labels), the
@@ -320,12 +320,27 @@ def our_calls(main, today):
     return issued, out, [{"site": d["site"], "day": d["day"].isoformat(), "inches": d["inches"], "report": d["report"]} for d in timing]
 
 
-def decisions(main, today):
+def stamp(r):
+    """When a decisions.csv row was made. No readable time: the start of its issue day, so it never displaces a timed row of that day (brief_check.py
+    sorts a blank the same way). No readable date: before everything."""
+    try:
+        day = dt.date.fromisoformat(r["issued"])
+    except (ValueError, TypeError):
+        return dt.datetime.min.replace(tzinfo=UTC)
+    try:
+        clock = dt.datetime.strptime(r["time"], "%H:%M").time()
+    except (ValueError, TypeError):
+        clock = dt.time()
+    return dt.datetime.combine(day, clock, MT).astimezone(UTC)
+
+
+def decisions(main, today, now=None):
     """Each region's calls still ahead. The log's own rule (score_forecasts.py, "Decision log"): a row holds its days until a newer
     row for the region covers them, whatever the tier. So every day belongs to its newest row, and a row shows once per unbroken
-    run of days it still holds."""
+    run of days it still holds. Newest is by stamp(), the lower line winning a tie: a chat's unsaved row is appended late with its own
+    earlier stamp (SCAN.md Write step 3). now: leave out rows stamped after it."""
     held = {}
-    for r in rows(main / "live" / "decisions.csv"):
+    for r in sorted((r for r in rows(main / "live" / "decisions.csv") if now is None or stamp(r) <= now), key=stamp):
         key = next((k for k, v in REGIONS.items() if v["log"] == r["region"]), None)
         if r["kind"] == "call" and key and r["ski_from"]:
             a, b = (dt.date.fromisoformat(r[c] or r["ski_from"]) for c in ("ski_from", "ski_to"))

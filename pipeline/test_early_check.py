@@ -38,9 +38,26 @@ def test_the_gate():
     assert g(call("2026-12-21", "17:32", "Jackson", "JHRV", "2026-12-20", "2026-12-23", "GO"))[0] is None, "a trip GO, mid-window"
     assert g(call("2026-12-21", "17:32", "Colorado", "CABTP", "2026-12-22", "2026-12-22", "SKIP"))[0]
     assert g(GO, NOW.replace(hour=5, minute=29))[0] is None and "too late" in g(GO, NOW.replace(hour=5, minute=30))[0]
-    assert g(GO + call("2026-12-22", "03:52", "Colorado", "CO070", "2026-12-22", "2026-12-22", "GO", run="5am@03:52"))[0] == "already done today"
+    assert g(GO + call("2026-12-22", "03:52", "Colorado", "CO070", "2026-12-22", "2026-12-22", "GO", run="5am@03:52"), NOW.replace(hour=4))[0] == "already done today"
     late = dt.datetime(2026, 12, 22, 12, 29, tzinfo=dt.timezone.utc)
     assert g(GO, late)[0] is None, "the clock is Mountain time, whatever the machine's"
+
+
+def test_the_standing_call_is_the_latest_by_its_stamp_not_the_lowest_line():
+    day, dec22 = NOW.date(), "2026-12-22"
+    late = call(dec22, "05:45", "Colorado", "CO070", dec22, dec22, "GO", "CABTP", run="chat")
+    got = ec.gate(repo(GO + late), NOW)[1]["colorado"]                      # Dec 22 2026 as it was logged, replayed at 3:45
+    assert (got["site"], got["alt"], got["time"]) == ("CABTP", ["SMASS"], "17:32")
+    assert ec.ad.decisions(repo(GO + late), day, NOW.replace(hour=5, minute=50))["colorado"][0]["site"] == "CO070"
+    old = lambda word: call("2026-12-21", "12:00", "Colorado", "" if word == "SKIP" else "STORM", dec22, dec22, word, run="chat")  # noqa: E731
+    skip = call("2026-12-21", "21:00", "Colorado", "", dec22, dec22, "SKIP", run="chat")
+    assert ec.gate(repo(GO + old("SKIP")), NOW)[1]["colorado"]["site"] == "CABTP", "an older SKIP appended late"
+    assert ec.gate(repo(skip + old("GO")), NOW) == ("no GO covers today", {}), "an older GO appended late"
+    check = lambda clock: call(dec22, clock, "Colorado", "CABTP", dec22, dec22, "GO", run="5am")  # noqa: E731
+    assert ec.gate(repo(GO + check("03:52")), NOW)[0] is None and ec.gate(repo(GO + check("03:45")), NOW)[0] == "already done today"
+    fast = call(dec22, "03:55", "Colorado", "CO070", dec22, dec22, "GO", run="chat")
+    assert ec.gate(repo(fast), NOW)[1]["colorado"]["site"] == "CO070", "a clock ten minutes ahead must not hide a GO"
+    assert ec.gate(repo(GO + "call,2026-12-22\n"), NOW)[1]["colorado"]["site"] == "CABTP", "a cut-off row stops nothing"
 
 
 def test_only_a_go_is_checked():
