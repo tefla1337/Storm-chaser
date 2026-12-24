@@ -1,0 +1,5 @@
+tram top in the runs {225: (221.2, 1.79), 270: (264.72, 0.78), 315: (324.4, 0.54)}
+JHR    424 h  side missed: straight 131, live 145, 3D 142 deg | strength missed: live 3.9, 3D 3.7 mph | share of the top: measured 0.55, 3D 0.56, live 0.54
+JHBRG  153 h  side missed: straight 68, live 75, 3D 65 deg | strength missed: live 3.8, 3D 2.1 mph | share of the top: measured 0.32, 3D 0.28, live 0.41
+JHTTP  270 h  side missed: straight 48, live 56, 3D 47 deg | strength missed: live 3.1, 3D 5.0 mph | share of the top: measured 0.40, 3D 0.27, live 0.44
+side [82.6 92.1 84.6] fails | strength [3.6 3.6] fails
