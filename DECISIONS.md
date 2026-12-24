@@ -14,6 +14,7 @@ without new evidence, and name the line you're challenging when you do.
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
 ## 2026-12-24
+- PR 209 merged (decision card, "Yes, merge when tests pass"): under each storm total the app shows which days and nights the snow falls in, as shaded boxes; the range bar stays and is labelled "Storm total" ("understanding the time series of when snow is actually falling"; "I like this, I'm good to role with this format for now"). Claude's choices: the split comes from NBM's and the NWS grid's 6 h steps, 12 h blocks only; whole days from five days out or past four mornings. → `pipeline/day_split.py`
 - PR 207 merged (decision card, "Merge once tests pass"): the scores and Aspen tables get a dated copy a day, a run that would shorten a score ledger is stopped, and a model run its source never posted no longer sets off the alarm. The limits (7 days without a model, 72 h without a copy, 28 h for SNOTEL readings) are Claude's. → `pipeline/keep_scores.py`, `pipeline/check_freshness.py`, `pipeline/README.md` "Data-branch guard"
 - PR 206 merged (decision card, "Merge it"): road closures on the drive say how old they are, and one between Keystone and A-Basin shows.
 - PR 201 merged (decision card, "Merge it"): the drive section's data. The 4 am COtrip reading comes with the GO-day page's own PR; the cameras are still untried in the dark or a storm.
