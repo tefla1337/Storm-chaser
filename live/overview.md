@@ -1,6 +1,7 @@
 # Overview for the web app
-Shown by the app (`app/`, read by `pipeline/app_data.py`). Rewritten in place each morning after the brief; it restates the brief in
-plain words and makes no call of its own. A section is dated, so an old one drops off the page by itself.
+Shown by the app (`app/`, read by `pipeline/app_data.py`). Written by the 10 am and 5:15 pm updates (`pipeline/SCAN.md`,
+"The web app's overview"), after `live/states.md`: it restates that file in plain words and makes no call or snow number of its own. Both updates date
+every section, so an old one drops off the page by itself.
 
 ## What changed (2026-12-23, afternoon)
 The evening models nudged New Year's wetter and Christmas at Jackson a little drier, but the ensemble that sets the New Year's number hasn't updated, so the numbers hold for now.
