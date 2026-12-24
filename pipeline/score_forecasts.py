@@ -969,6 +969,7 @@ DAY_MAX_LEAD = 3
 START_SOURCES = ("three-way", "nbm-alone")   # header, "Three-model start"
 START_SITES = ("CLN", "JHRV", "STORM", "SCEC2", "CO070")
 START_IN, START_VOTES = 3.0, 20
+START_METHOD = 12     # from m12 the next report's number starts from the average (header, "Still on the average")
 START_NOTE_RE = re.compile(r"^run=(\d{10}) top=([0-9.]+) ")
 KNOWN_SOURCES = ("system", "blind") + COMPARE_SOURCES + ("shadow-jh155", DAY_SOURCE) + START_SOURCES   # else listed unscorable (header)
 EXPERT_START = dt.date(2026, 12, 18)   # expert and model rows count from this issue date (PR 64's merge day; header)
@@ -2070,16 +2071,50 @@ MOVED_IN, MOVED_SHARE = 1.0, 0.20   # both at once = we moved off the NBM (heade
 MOVED_THIN = 20                     # moved rows; under it counts only (DECISIONS.md, Dec 22)
 
 
+def moved_off(ml, base):
+    diff = round(abs(ml - base), 6)   # 6: float noise only
+    return diff >= MOVED_IN and diff >= round(MOVED_SHARE * base, 6)
+
+
 def moved_off_nbm(x):
-    diff = round(abs(num(x["snow_ml"]) - x["nbm_snow"]), 6)   # 6: float noise only
-    return diff >= MOVED_IN and diff >= round(MOVED_SHARE * x["nbm_snow"], 6)
+    return moved_off(num(x["snow_ml"]), x["nbm_snow"])
+
+
+def mark_starts(rows):
+    """Sets r["start_mark"] on our rows of START_METHOD or later at START_SITES that begin with the next report: the average standing when the
+    row was logged, "none", or "long" for several mornings (header, "Still on the average"). rows: the whole log in file order."""
+    last = {}   # {(issued, site, morning): (run, average or None)} of the last three_way.py run so far
+    for r in rows:
+        if is_start(r):
+            x = start_row(r)
+            if x:
+                k = (r["issued"].strip(), x["site"], x["day"])
+                run, avg = last.get(k, (None, None))
+                last[k] = (x["run"], num(r["snow_ml"]) if source_of(r) == START_SOURCES[0] else avg if run == x["run"] else None)
+            continue
+        m = (r.get("method") or "").strip()
+        if source_of(r) != "system" or r["site"].strip() not in START_SITES or not METHOD_RE.fullmatch(m) or int(m[1:]) < START_METHOD:
+            continue
+        try:
+            (a, b, how), day = snow_window(r), d(r["issued"]) + dt.timedelta(1)
+        except (KeyError, ValueError):   # a row no score reads
+            continue
+        if how == "explicit" and a == day:
+            avg = last.get((r["issued"].strip(), r["site"].strip(), day), (None, None))[1]
+            r["start_mark"] = "long" if b > a else "none" if avg is None else avg
+
+
+def on_average(x):
+    """True for a row that never left the three-model average it started from."""
+    return isinstance(x.get("start_mark"), float) and not moved_off(num(x["snow_ml"]), x["start_mark"])
 
 
 def moved_lines(sysrows, rows_in='the rows behind "Us vs NBM snow" on "every row" above (our counted rows, a call\'s first same-day row, with '
                 "an NBM snow number)"):
     """Did moving off the NBM's snow land closer? Counted system rows in, counts out (header, "Moved away from NBM")."""
     paired = [x for x in sysrows if x["nbm_err"] is not None]
-    new, old = [x for x in paired if not x["nbm_old_point"]], [x for x in paired if x["nbm_old_point"]]
+    now, old = [x for x in paired if not x["nbm_old_point"]], [x for x in paired if x["nbm_old_point"]]
+    new, still = [x for x in now if not on_average(x)], [x for x in now if on_average(x)]
     out = ["", "### Moved away from NBM (snow; definition: `pipeline/score_forecasts.py` header, \"Moved away from NBM\")",
            f"Rows in: {rows_in}. Moved = our most likely differs from the NBM's by {MOVED_IN:g}\" or more and by {MOVED_SHARE:.0%} or more "
            f"of the NBM's value (NBM 0: by {MOVED_IN:g}\" or more); the difference is not rounded. Up = ours is higher. Closer, farther, "
@@ -2100,6 +2135,12 @@ def moved_lines(sysrows, rows_in='the rows behind "Us vs NBM snow" on "every row
     out += ["", "| Rows in | With an NBM number | Stayed | Moved | Moved up | Moved down | Closer | Farther | Tied |",
             "|---|---|---|---|---|---|---|---|---|"]
     out += [f"| {name} | " + " | ".join(map(str, split(xs))) + " |" for name, xs in groups]
+    marks = [x["start_mark"] for x in now if x.get("start_mark") is not None]
+    if marks:
+        had = sum(1 for m in marks if isinstance(m, float))
+        out += ["", f"Our numbers for the next report that start from the three-model average: {had} with an average standing, {had - len(still)} left it (in the table) and "
+                f"{len(still)} never did (in no line of it: not a move by us; {sum(map(moved_off_nbm, still))} of them far enough from the NBM to have counted as moved). "
+                f"Counted as before: {marks.count('none')} with no average standing, {marks.count('long')} of several mornings that begin with the next report."]
     _, _, n, _, _, closer, farther, tied = split(new)
     if n < MOVED_THIN:
         return out + ["", f"Fewer than {MOVED_THIN} moved rows at the current NBM point: counts only, no rate is given yet."]
@@ -4257,23 +4298,29 @@ def shadow_section(res, today):
 
 
 # ---------------------------------------------------------------- three-model start (header, "Three-model start")
+def start_row(r):
+    """{"site", "day", "run", "top"} of a row three_way.py logged, or None when it can't be read as one."""
+    m, day = START_NOTE_RE.search(r.get("note") or ""), (r.get("snow_from") or "").strip()
+    try:
+        ok = m and num(m[2]) is not None and num(r["snow_ml"]) is not None and r["site"] in START_SITES
+        ok = ok and day == r["start"] == r["end"] == r["snow_to"] and d(day) == d(r["issued"]) + dt.timedelta(1)
+        return {"site": r["site"], "day": d(day), "run": m[1], "top": num(m[2])} if ok else None
+    except (KeyError, ValueError):
+        return None
+
+
 def score_start(rows, main_dir, now):
     """{"pairs", "votes": {storm: +1 the average, -1 NBM, 0 even}, "waiting", "no_average", "no_report", "bad"}"""
     resorts, reported, today = load_resorts(main_dir)[0], load_reported(main_dir), now.astimezone(MT).date()
     last, bad = {}, []
     for r in rows:
-        m, day = START_NOTE_RE.search(r.get("note") or ""), (r.get("snow_from") or "").strip()
-        try:
-            ok = m and num(m[2]) is not None and num(r["snow_ml"]) is not None and r["site"] in START_SITES
-            ok = ok and day == r["start"] == r["end"] == r["snow_to"] and d(day) == d(r["issued"]) + dt.timedelta(1)
-        except (KeyError, ValueError):
-            ok = False
-        if not ok:
+        x = start_row(r)
+        if not x:
             bad.append(r)
             continue
-        k = (r["site"], d(day))
-        if k not in last or last[k]["run"] != m[1]:
-            last[k] = {"site": r["site"], "day": k[1], "run": m[1], "top": num(m[2])}
+        k = (x["site"], x["day"])
+        if k not in last or last[k]["run"] != x["run"]:
+            last[k] = x
         last[k][source_of(r)] = num(r["snow_ml"])
     big = {k: x for k, x in last.items() if x["top"] >= START_IN and START_SOURCES[1] in x}
     wet = {(SLICE_REGION[s], day) for s, day in big}
@@ -4900,6 +4947,7 @@ def main():
                 if any(str(v).strip() for v in r.values()):
                     rows.append(r)
     rows, slips = split_slips(rows)   # header, "Standing forecast"
+    mark_starts(rows)                 # before three_way.py's rows leave (header, "Still on the average")
     # Shadow rows leave here, before anything else reads the log (header, "Jackson Hole headline shadow").
     shadow_rows, rows = [r for r in rows if is_shadow(r)], [r for r in rows if not is_shadow(r)]
     start_rows, rows = [r for r in rows if is_start(r)], [r for r in rows if not is_start(r)]   # header, "Three-model start"
