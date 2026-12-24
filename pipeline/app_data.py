@@ -732,7 +732,7 @@ def build(main, git, now, maps, online=True):
     data["issued"] = issued
     data["sites"] = {c: {"name": bv.NAMES[c], "full": FULL[c], "lat": (SITES[c].get("fcst_point") or SITES[c])["lat"],
                          "lon": (SITES[c].get("fcst_point") or SITES[c])["lon"], "calls": calls.get(c, []), "fell": data["fell"].get(c), "graded": data["graded"].get(c, []),
-                         "rarity": data["rarity"].get(c, {}), "proxy": SITES[c]["name"] if "fcst_point" in SITES[c] else None, **m[c]} for c in SITES}
+                         "rarity": data["rarity"].get(c, {}), "proxy": re.sub("^E ", "the east end of the ", SITES[c]["name"]) if "fcst_point" in SITES[c] else None, **m[c]} for c in SITES}
     del data["fell"], data["rarity"], data["graded"]
     data["problems"] = problems
     return data

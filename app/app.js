@@ -1022,12 +1022,12 @@
       before = part && (part.d === k.first ? 0 : sumOf(s, "rrfs", k.first, plus(part.d, -1)));
     if (short != null) out.push({ k: "rrfs", name: "Short range", v: short });
     else if (before != null) out.push({ k: "rrfs", name: "Short range", v: before + part.in, by: part.to });
-    for (const [id, name] of [
-      ["ecmwf", "European"],
-      ["gefs", "American"],
-    ]) {
-      const x = famOf(s, id, k.first, k.last);
-      if (x) out.push({ k: id, name, v: x[0], about: x[1] });
+    const [eu, am] = ["ecmwf", "gefs"].map((id) => famOf(s, id, k.first, k.last));
+    if (eu?.[2] && am?.[2] && Math.abs(eu[0] - am[0]) < 0.5)
+      out.push({ k: "gefs", name: "European and American together", v: am[0], about: true });
+    else {
+      if (eu) out.push({ k: "ecmwf", name: "European", v: eu[0], about: eu[1] });
+      if (am) out.push({ k: "gefs", name: "American", v: am[0], about: am[1] });
     }
     const nbm = whole("nbm");
     if (nbm != null) out.push({ k: "nbm", name: "NBM", v: nbm });
@@ -1046,14 +1046,35 @@
     const icon = (x, more = "") => `<svg viewBox="0 0 14 14" aria-hidden="true"${more}>${mark(x.k, 7, 7)}</svg>`;
     return `<div class="beside">${at.length ? `<div class="lane" style="height:${rows.length * 14}px" aria-hidden="true">${at.map((x) => icon(x, ` style="left:${p(x.v)}%;top:${x.row * 14}px"`)).join("")}</div>` : ""}<p>${list.map((x) => `<span>${icon(x)}${x.name} <b>${x.about ? "≈" : ""}${amount(x.v)}</b>${x.by ? ` by ${mt(x.by)}` : ""}</span>`).join("")}</p></div>`;
   }
+  /* What the marks are and which run each comes from; resorts whose newest run is another one are named. */
   function besideNote(cards) {
-    const seen = cards.flatMap(([x, k]) => beside(D.sites[x], k).map((m) => [m.k, x])),
-      at = (k) => seen.find((q) => q[0] === k)?.[1],
-      run = (n, t) => `${n}, ${mt(t)} run`,
-      R = D.runs,
-      fam = at("ecmwf") || at("gefs");
-    if (!seen.length) return "";
-    return ` The small marks are what the models give for the same mornings, not our forecast: ${[at("rrfs") && run("short range (the average of the RRFS ensemble, with no mark while it ends before the last report)", R.rrfs[at("rrfs")]), fam && run("European and American (member averages on the Utah Snow Ensemble)", R.utah[fam]), at("nbm") && run("NBM", R.nbm.run)].filter(Boolean).join("; ")}. ≈ is good to about an inch.`;
+    const sites = (...ids) => [...new Set(cards.filter(([x, k]) => beside(D.sites[x], k).some((m) => ids.includes(m.k))).map(([x]) => x))],
+      runs = (of, at) => {
+        const times = [...new Set(at.map((x) => of[x]))].sort().reverse();
+        return times
+          .map(
+            (t, i) =>
+              `${mt(t)} run${
+                i
+                  ? ` at ${at
+                      .filter((x) => of[x] === t)
+                      .map((x) => esc(D.sites[x].name))
+                      .join(" and ")}`
+                  : ""
+              }`,
+          )
+          .join(", ");
+      },
+      short = sites("rrfs"),
+      fam = sites("ecmwf", "gefs"),
+      parts = [];
+    if (short.length)
+      parts.push(`short range (the average of the RRFS ensemble, with no mark while it ends before the last report), ${runs(D.runs.rrfs, short)}`);
+    if (fam.length) parts.push(`European and American (member averages on the Utah Snow Ensemble), ${runs(D.runs.utah, fam)}`);
+    if (sites("nbm").length) parts.push(`NBM, ${mt(D.runs.nbm.run)} run`);
+    return parts.length
+      ? ` The small marks are what the models give for the same mornings, not our forecast: ${parts.join("; ")}. ≈ is good to about an inch.`
+      : "";
   }
   /* One resort's line in a storm group. max: the group's shared scale. */
   function row(c, k, max) {
@@ -1343,7 +1364,7 @@
     };
   /* The forecast made at Alta's Collins stake is for Snowbird too. */
   const both = (s) => (s.fell.also ? `${s.name} and ${s.fell.also.name}` : s.name);
-  /* One model's snow over the mornings a to b, null when a morning is missing; and a Utah chart family's, [inches, about?]. */
+  /* One model's snow over the mornings a to b, null when a morning is missing; and a Utah chart family's, [inches, about?, lines overlapped at both ends?]. */
   const sumOf = (s, k, a, b) => {
       const v = s.mornings.filter((m) => m.d >= a && m.d <= b && m[k] != null);
       return v.length === (day(b) - day(a)) / 864e5 + 1 ? v.reduce((t, m) => t + m[k], 0) : null;
@@ -1351,7 +1372,7 @@
     famOf = (s, k, a, b) => {
       const p = s.cum?.[k]?.[plus(a, -1)],
         q = s.cum?.[k]?.[b];
-      return p && q ? [Math.max(0, q[0] - p[0]), p[1] || q[1]] : null;
+      return p && q ? [Math.max(0, q[0] - p[0]), p[1] || q[1], p[1] && q[1]] : null;
     };
   function sameMornings(sites, ours, a, b, run) {
     const sum = (s, k) => sumOf(s, k, a, b),

@@ -177,7 +177,7 @@ def test_short_range_snow_by_report_morning():
     # one hidden hour at an end is the middle of its neighbors; two are not guessed
     assert ad.short_mornings({at(23, 12): {h: v for h, v in new.items() if h != 24}}, today)[0]["2026-12-24"] == 2.4
     assert "2026-12-24" not in ad.short_mornings({at(23, 12): {h: v for h, v in new.items() if h not in (24, 25)}}, today)[0]
-    # a 12Z run ends on a report hour: nothing is unfinished
+    # a 0Z run ends on a report hour: nothing is unfinished
     assert ad.short_mornings({at(24, 0): new}, today)[1] is None and list(ad.short_mornings({at(24, 0): new, at(23, 12): old}, today)[0]) == ["2026-12-24", "2026-12-25", "2026-12-26"]
 
 
