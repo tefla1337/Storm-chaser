@@ -866,7 +866,7 @@ footer p {
 }
 .ranges {
   display: grid;
-  grid-template-columns: 1fr auto 152px;
+  grid-template-columns: 1fr auto 164px;
   column-gap: 14px;
   align-items: center;
 }
@@ -900,7 +900,7 @@ footer p {
   border-bottom: 3px solid var(--hot);
 }
 .ranges .facts div {
-  grid-template-columns: 80px 1fr;
+  grid-template-columns: 102px 1fr;
 }
 .ranges dt[class]::before {
   content: "";
@@ -943,37 +943,22 @@ footer p {
 .every .cap {
   margin-top: 4px;
 }
-.ranges .plot.with,
-.ranges .plot.with .tick {
-  height: 56px;
+/* the deterministic run: a ring, in the European ensemble's key and on its bar */
+.ranges .facts .r::before,
+.ranges .plot .r {
+  box-sizing: border-box;
+  border: 3px solid var(--ink);
+  border-radius: 50%;
+  background: var(--bg);
 }
-.ranges i.d {
-  border-radius: 1px;
-  background: var(--ink);
-  transform: rotate(45deg);
+.ranges .plot .r {
+  top: 15px;
+  width: 16px;
+  height: 16px;
+  margin-left: -8px;
 }
-.ranges .plot .d {
-  top: 39px;
-  width: 11px;
-  height: 11px;
-  margin-left: -5.5px;
-}
-/* the deterministic run's line, nested under the European ensemble's */
-.ranges .who.one {
-  margin: 6px 0 0 4px;
-  padding-left: 12px;
-  border-left: 2px solid var(--line);
-}
-.ranges .one h4 {
-  font-size: 13px;
-}
-.ranges .mid.one b {
-  font-size: 16px;
-}
-.ranges p.facts {
-  margin: 0;
-  font-size: 12px;
-  color: var(--dim);
+.ranges .who small {
+  display: block;
 }
 .read {
   max-width: 78ch;
@@ -1010,6 +995,19 @@ footer p {
 }
 .far .boxes small {
   font-size: 12px;
+}
+.far .boxes em {
+  display: block;
+  font-style: normal;
+  font-weight: 700;
+  white-space: normal;
+}
+.far .boxes em span {
+  white-space: nowrap;
+}
+.far .boxes + .sub {
+  margin: 6px 0 0;
+  font-size: 13px;
 }
 .trends {
   width: 100%;

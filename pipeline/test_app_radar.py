@@ -30,7 +30,7 @@ def answer(run=RUN, members=51, wet=(300, 324)):
 
 
 def test_a_members_snow_adds_up_at_the_right_hours():
-    fell = ar.snow(answer(), RUN, "CLN", "European")
+    fell, rain = ar.snow(answer(), RUN, "CLN", "European")
     ground = am.STAKE["CLN"] * .3048
     at = lambda v, h: np.interp(h, (3050, 4250, 5600, 7200), v)
     ratio = am.UTAH[0] + sum(a * b for a, b in zip(am.UTAH[1:], (at((265.15, 258.15, 248.15, 237.15), ground + 400), at((265.15, 258.15, 248.15, 237.15), ground + 2400), 10, 10)))
@@ -39,6 +39,8 @@ def test_a_members_snow_adds_up_at_the_right_hours():
     got = ar.reduce(fell)
     # it falls in run hours 300 to 324: nothing by step 50, half by step 52, all by step 54
     assert want > 18 and len(got) == 51 and all(len(m) == 61 for m in got) and not any(got[-1])
+    # its water, before Utah's ratio: 24 mm raised to the stake
+    assert abs(rain[0].sum() - 24 / 25.4 * ar.WATER["CLN"]["European"]) < 1e-6 and rain.shape == fell.shape
     assert (got[0][50], got[0][52], got[0][54], got[0][60]) == (0, round(want * 5), round(want * 10), round(want * 10))
 
 
@@ -95,12 +97,13 @@ def test_the_single_run_comes_from_the_total_snow_map():
     assert ar.single(out) is None
 
 
-def page(runs, single=None, then=""):
+def page(runs, single=None, then="", water=None):
     """app.js farOut(), run by node on a made-up radar.json: the section's HTML, or None while it stays hidden. then: script run on it first."""
     js = (ROOT / "app/app.js").read_text(encoding="utf-8")
     a = js.index("  async function farOut() {")
     body = js[a:js.index("\n  }\n", a) + 5]
     j = {"places": {c: {"usual": p["usual"]} for c, p in ar.PLACES.items()}, "members": ar.MEMBERS, "runs": runs, "single": single}
+    j["water"] = water or {n: {t: {c: [10 * i for i in range(61)] for c in ar.PLACES} for t in held} for n, held in runs.items()}
     code = """let chips; const D = { overview: {} }, draws = [], innerWidth = 1200, mt = (d) => d.toISOString(), getComputedStyle = () => ({ paddingLeft: "16px", paddingRight: "16px" }), el = { hidden: true, innerHTML: "", clientWidth: 1100, isConnected: true, querySelectorAll: () => [] }, $ = () => el,
       getJSON = async () => JSON.parse(require("fs").readFileSync(0)), day = (s) => new Date(s + "T12:00Z"), wd = (s) => "Day", md = (s) => s.slice(5), num = (s) => String(+s.slice(8)),
       esc = (s) => s, zrun = (t) => t, runChips = (el, list, on, pick) => (chips = { list, on, pick }),
@@ -124,6 +127,11 @@ def test_the_page():
     assert got.count("<dd>20–40\"</dd>") == 6                                             # each model's own likely range, two places
     # step 30 ends at 00z Jan 1, 5 pm on Dec 31: all of it in that day's box
     assert got.count('Day 31<b>30"</b><small>10–50"</small>') == 2 and got.count("Day 30<b>–</b>") == 2 and got.count("Day 1<b>–</b>") == 2
+    # 30" on 3" of water that day is 10 to 1; on 2" it is 15, on 2.3" 13, and dry days get no ratio
+    wet = lambda x: {n: {now: {c: [0 if i < 30 else x for i in range(61)] for c in ar.PLACES}} for n in ar.MEMBERS}
+    for x, says in ((300, "dense <span>10:1"), (200, "light <span>15:1"), (230, "<em><span>13:1")):
+        its = page(runs(kept(30), None), water=wet(x))
+        assert its.count(says) == 2 and its.count("<em><span>") + its.count("dense <") + its.count("light <") == 2 and "Infinity" not in its and "NaN" not in its, says
     # a drop-down an ensemble, closed, with every member's line at both places
     assert got.count("<details") == 3 and " open>" not in got and got.count("<path") == 2 * sum(ar.MEMBERS.values()) + 2 * (3 + 3) * 2 + 3   # and 3 in the sample bar
     # snow in every step: the boxes add up to the total, the first and last hours included, in winter and in summer time
@@ -143,16 +151,17 @@ def test_the_page():
     dry = page(runs(kept(61), None))
     assert dry.count("Likely <b>0 to 0\"") == 2 and "NaN" not in dry
     one = lambda run, n=61: page(runs(kept(30), None), {"run": run, "sum": {c: list(range(n)) for c in ar.PLACES}})
-    says = lambda v: f'<small>1 run, {{}}</small></div><div class="mid one"><b>{v}"</b></div>'
-    assert one(now).count(says(60).format(now)) == 2
+    ring = lambda html, v: html.count(f'<dt class="r">Deterministic</dt><dd>{v}"</dd>') == 2 and html.count('<i class="r" style="left:') == 2
+    note = lambda html: re.findall(r"<small>Deterministic: ([^<]*)</small>", html)
+    assert ring(one(now), 60) and note(one(now)) == []                                     # the ensemble's own run: its time stands beside the members
     late = one("2026-12-25T00:00Z")                                                        # a newer run: its first 14.5 days
-    assert late.count('<div class="mid one"><b>58"</b>') == 2 and len(re.findall(r"1 run, 2026-12-25T00:00Z, from [^<]*</small>", late)) == 2 and late.count('class="plot with"') == 2
+    assert ring(late, 58) and len(note(late)) == 2 and all(x.startswith("2026-12-25T00:00Z, from ") for x in note(late))
     # step 7 ends the first whole day, Dec 25: hour 42 of this run, hour 30 (5 steps) of the newer one
     assert late.count('European deterministic: 5"') == 2 and one(now).count('European deterministic: 7"') == 2
-    assert one(was).count(says(58).format(was + ", through Day 01-07")) == 2                                       # an older one, from this run's start
+    assert ring(one(was), 58) and note(one(was)) == [f"{was}, through Day 01-07"] * 2         # an older one, from this run's start
     far = one("2026-12-22T12:00Z")                                                         # too old to set beside it
     assert "total snow map" in one(now) and "control run" in one(now) and "total snow map" not in far and "eterministic" not in far
-    assert one(now, 41).count(", through Day 01-03</small>") == 2                   # it stops early
+    assert note(one(now, 41)) == [f"{now}, through Day 01-03"] * 2                        # it stops early
 
 
 def test_the_report_has_the_charts_numbers():
@@ -160,7 +169,7 @@ def test_the_report_has_the_charts_numbers():
     storm = lambda size, at: [0 if i < at else size * 10 for i in range(61)]
     held = lambda m, at, scale: {c: [storm(scale * (k % 5 + 1) * 10, at) for k in range(m)] for c in ar.PLACES}  # noqa: E731
     runs = {n: {now: held(m, 30, 1), was: held(m, 32, .5)} for n, m in ar.MEMBERS.items()}
-    j = {"places": {c: {"usual": p["usual"]} for c, p in ar.PLACES.items()}, "members": ar.MEMBERS, "runs": runs, "single": {"run": now, "sum": {c: list(range(61)) for c in ar.PLACES}}}
+    j = {"places": {c: {"usual": p["usual"]} for c, p in ar.PLACES.items()}, "members": ar.MEMBERS, "runs": runs, "water": {n: {now: {c: [0 if i < 30 else 300 for i in range(61)] for c in ar.PLACES}} for n in ar.MEMBERS}, "single": {"run": now, "sum": {c: list(range(61)) for c in ar.PLACES}}}
     got = ar.report(j)
     assert "Heading: run 2026-12-24T12:00Z, that is 12z 12/24." in got and got.count("European deterministic, 12z 12/24: 60\"") == 2
     assert got.count("likely 20-40  possible 10-50  lowest 10, highest 50") == 6 and got.count("European     00z 12/24 15\", 12z 12/24 30\"") == 2
