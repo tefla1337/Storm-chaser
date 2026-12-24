@@ -33,7 +33,10 @@ paste, then each model's own numbers. Hours count from the top of the hour the p
 is summed, then rounded to the nearest half inch; the line gives the two as a range. Noon to 4 pm is in it when either model has TELL_IN there.
 Falling now: that first hour at QUIET_IN or more in both models, in neither, or "models disagree". TAPER, per model: the start of the first three hours in a row under
 QUIET_IN each, unless TELL_AGAIN or more still falls after it by 4 pm (that is a lull). The two within 2 h: the later one; further apart: the
-span. None before the hours held end, or before a missing hour: "past" the end of the last hour with snow. A model that is STALE or short of any hour to 4 pm is left out
+span. None before the hours held end, or before a missing hour: "past" the end of the last hour with snow.
+After 4 pm each hour comes from the newest run that holds it: today's run is read on to its end (HRRR's 2 am one: 8 pm MST, 9 pm MDT), an older run only
+after that. Still snowing in that run's last hour, quiet in the older one: "past" that hour. Both models quiet from now on: "No real snow through 4 pm",
+and when it starts if a model has TELL_AGAIN or more from 4 pm to midnight (its first hour there at QUIET_IN or more). A model that is STALE or short of any hour to 4 pm is left out
 and the line says so: one model alone is never put as what will happen.
 FAILURES. A listing, a read or an hour NOAA listed but did not give is named at the top of the page. If the page itself cannot be
 built, hours.md says so and hours/page-failed stays behind, which check_freshness.py alarms on. The mark is made before anything is
@@ -279,6 +282,9 @@ def fetch(root, now, src):
             w = windows(day)
             for run, s, e in choose(up, w[0][0], w[-1][1]):
                 need.setdefault(run, set()).update(h for h in leads(model, run, s, e) if h in up[run])
+        (_, four), (_, end) = (windows(day)[-1] for day in ski_days(now))
+        if local(now).hour < 9 and (seg := choose(up, windows(ski_days(now)[0])[0][0], four)):   # "STILL TO COME": today's run, on to its end
+            need[seg[-1][0]].update(h for h in up[seg[-1][0]] if four < seg[-1][0] + h * H <= end)
         for run in sorted(need, reverse=True):
             have = store[model].get(run, {"snow": {}})
             todo = sorted(h for h in need[run] if str(h) not in have["snow"])
@@ -402,23 +408,35 @@ def inches(vals):
     return f'about {hi:g}"' if lo == hi else f'{lo:g}–{hi:g}"'
 
 
-def taper(st, a, close):
-    """(hour, True) where a model's snow tapers from a on; (the end of its last hour with snow, False) if that is not in the hours held."""
+def taper(st, a, close, end):
+    """(hour, True) where a model's snow tapers from a on; (the end of its last hour with snow, False) if that is not in the hours held,
+    or if it is still snowing at `end`, where today's run stops and an older one goes on."""
     by, t, last = {x[0]: x[2] for x in st if x[1] - x[0] == H}, a, a
     snows = lambda x: by[x] >= QUIET_IN - 1e-6   # noqa: E731
     while t in by:
         if all(x in by and not snows(x) for x in (t, t + H, t + 2 * H)) and sum(v for x, v in by.items() if t <= x < close) < TELL_AGAIN - 1e-6:
-            return t, True
+            return t, not (t == end and t > a and snows(t - H))
         t += H
         last = t if snows(t - H) else last
     return last, False
 
 
-def taper_words(tapers, a):
+def evening(st, four, midnight):
+    """The hour snow starts between 4 pm and midnight, if TELL_AGAIN or more falls there."""
+    mine = [x for x in st if x[1] - x[0] == H and four <= x[0] < midnight]
+    return min((x[0] for x in mine if x[2] >= QUIET_IN - 1e-6), default=None) if sum(x[2] for x in mine) >= TELL_AGAIN - 1e-6 else None
+
+
+def taper_words(tapers, a, later):
+    """later: {model: the hour snow starts after 4 pm, or None}"""
     day = lambda t: clock(t) + ("" if local(t).date() == local(a).date() else f" {local(t):%a}")   # noqa: E731
     (t0, _), (t1, sure) = min(tapers), max(tapers)
     if t1 == a and sure:
-        return "Under 0.1\" an hour from now on"
+        starts = {m: t for m, t in later.items() if t is not None}
+        who = "snow" if len(starts) == len(later) else f"{' and '.join(MODELS[m] for m in starts)} has snow"
+        return "No real snow through 4 pm" + (f"; {who} from about {day(min(starts.values()))}" if starts else "")
+    if not min(tapers)[1] and sure:
+        return f"Tapers past {day(t0)}"
     if t1 - t0 <= 2 * H or not min(tapers)[1]:
         return f"Tapers {'about' if all(k for _, k in tapers) else 'past'} {day(t1)}"
     return f"Tapers {'any time from now' if t0 == a else day(t0)} to {'' if sure else 'past '}{day(t1)}"
@@ -430,11 +448,16 @@ def to_come(store, now):
     a, (_, (_, nine), (_, noon), (_, four)) = now.replace(minute=0, second=0, microsecond=0), windows(today)
     if local(now).hour >= 9:
         return []
-    out = [f"## Still to come today, from {clock(a)}", "", "To paste, then each model's own. Rounded to the half inch; what each word means: `pipeline/snow_hours.py`, \"STILL TO COME\".", ""]
-    st, stale = {}, set()
+    out = [f"## Still to come today, from {clock(a)}", "", "To paste, then each model's own. Rounded to the half inch; what each word means: `pipeline/snow_hours.py`, \"STILL TO COME\".",
+           f"Snow between a gauge's last reading and {clock(a)} is in neither the gauge nor these numbers: an hour or two.", ""]
+    st, ends_at, stale = {}, {}, set()
     for m in MODELS:
         (seg, one), (_, two) = (day_steps(m, store[m], d) for d in (today, tomorrow))
-        st[m] = {s: one[s] + two[s] for s in SITES}
+        st[m] = {}
+        for s in SITES:   # after 4 pm: today's run while it lasts, then the older one
+            own = [x for x in steps(m, seg[-1][0], four, windows(tomorrow)[-1][1], store[m][seg[-1][0]]["snow"], s) if x[1] - x[0] == H] if seg else []
+            ends_at[m, s] = max((x[1] for x in own), default=four)
+            st[m][s] = sorted(one[s] + own + [x for x in two[s] if x[0] not in {y[0] for y in own}])
         if seg and now > seg[-1][0] + STALE_H * H:
             stale.add(m)
     for s, label in SITES.items():
@@ -442,11 +465,11 @@ def to_come(store, now):
         if not have:
             out.append(f"- **{label}:** not read.")
             continue
-        got = {m: [window(st[m][s], x, y)[0] for x, y in ((a, a + H), (a, nine), (a, noon), (noon, four))] + [taper(st[m][s], a, four)] for m in have}
+        got = {m: [window(st[m][s], x, y)[0] for x, y in ((a, a + H), (a, nine), (a, noon), (noon, four))] + [taper(st[m][s], a, four, ends_at[m, s])] for m in have}
         first, by9, by12, after, ends = zip(*got.values())
         falls = {v >= QUIET_IN - 1e-6 for v in first}
         now_ = "Models disagree on snow now" if len(falls) > 1 else "Should still be snowing" if falls == {True} else "Little falling now"
-        line = f"{now_}. " + (f"{inches(by9).capitalize()} more by 9, {inches(by12)} by noon" if max(by12) >= 0.05 else "No more by noon") + (f", another {inches(after)} by 4" if max(after) >= TELL_IN - 1e-6 else "") + f". {taper_words(ends, a)}."
+        line = f"{now_}. " + (f"{inches(by9).capitalize()} more by 9, {inches(by12)} by noon" if max(by12) >= 0.05 else "No more by noon") + (f", another {inches(after)} by 4" if max(after) >= TELL_IN - 1e-6 else "") + f". {taper_words(ends, a, {m: evening(st[m][s], four, utc(tomorrow, 0)) for m in have})}."
         if len(have) < 2:
             line = f"{MODELS[have[0]]} only, the other not read: {line}"
         out += [f"- **{label}:** {line}", "  - " + "; ".join(
