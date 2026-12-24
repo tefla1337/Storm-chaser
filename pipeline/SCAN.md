@@ -376,7 +376,7 @@ Take the first line whose whole test the state's detail meets, from the top; the
 **Decision log (`live/decisions.csv`).** Whenever an update or a chat first states, or changes, a GO, WATCH or SKIP for a region with a ski day or window (a change: call, tier, pick, best day or window, or a named alternative added or dropped on purpose), append a `call` row in the same commit, before the ski day (days a moved window drops get their own row too: SKIP, unless their call still stands); `issued` and `time` come from `TZ=America/Denver date '+%F %H:%M'`, never an estimate.
 - **A chat** logs its own row right after its answer, a switch on the ski morning included (`PROJECT_INSTRUCTIONS.md`).
 - **A chat that couldn't push** leaves one `Decision log row:` line per row due, for calls and for his answers (format: `PROJECT_INSTRUCTIONS.md`). Append each one found in the project memory file as it stands, with the chat's own `issued` and `time`, and add `; row added <HH:MM> MT` to its note (from `date`; with the day if it isn't the chat's). Skip a line only if a row already there equals it in every column but `note`.
-- A row past the region's cutoff is still written.
+- A row past the region's cutoff is still written: the scorer shows it, ungraded, and sets a chat's ski-morning row from before 9 am against the standing pick in its own table.
 
 **"Did you ski" line.** From the day after a GO or WATCH final call's asked-about day, until he answers or it was asked on two days (the same [`grep`](#rules-for-the-writing)), each 10 am update carries one line in `## Notes` and the message (one of the day's questions): "Did you ski <day> (<call>, <site>)? Where, and worth it 1–5? Any other ski days since the last ask?"
 - When yesterday, or a day since the last ask, was a verified 6"+ Colorado morning at a scored stake with no Colorado GO or WATCH, that line's last question names it too ("… including <day>, <n>" at <resort>?"): still one line.
@@ -426,7 +426,7 @@ With every row and word written, in this order:
 1. Through Jan 2: make the brief ([Side-by-side week](SCAN-NOTES.md#side-by-side-week)), then `python3 pipeline/brief_check.py --issued <today>` (5:15 pm: add `--afternoon`). Fix each MISS in `live/states.md`, `live/overview.md` or the rows, never in the brief, and make the brief again; one you can't fix is named in Data gaps. Look at each CHECK BY HAND. It never holds an update back.
 2. Look yourself: every section dated for this update; every state has Why, Skiing, Days and Sources.
 3. `python3 pipeline/save_update.py`; again after any later edit.
-4. **Pre-push check**, last before every push: `python3 pipeline/preflight.py`; if that file doesn't exist, `python3 pipeline/test_experts_log.py`. Fix each line it names and run it again (words or rows changed: from item 1); one you can't fix goes in Data gaps, and you push all the same.
+4. **Pre-push check**, last before every push: `python3 pipeline/preflight.py`. Fix each line it names and run it again (words or rows changed: from item 1); one you can't fix, or the script stopping, goes in Data gaps, and you push all the same.
 5. One commit with the rows, both word files, the `live/updates/` file item 3 named and the `.inputs.json` (`Update YYYY-MM-DD 10 am` or `… 5:15 pm`). Push to `main`; [refused](#late-missed-twice-or-refused).
 
 ### Write step 8: final message

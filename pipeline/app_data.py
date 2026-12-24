@@ -272,12 +272,26 @@ def radar(text):
 
 def our_calls(main, today):
     """{site: [card, ...]} of the newest issue day, windows not yet fully reported. A brief logs no new row for a storm already
-    falling, so an earlier day's call also stays until its last report, if its first report is in and no newer call covers those mornings."""
-    log = bs.read_forecasts(main)
-    looks = sorted({r["issued"].strip() for r in bs.system_ranged(log)}, reverse=True)
+    falling, so an earlier day's call also stays until its last report, if its first report is in and no newer call covers those mornings.
+    Two windows of one day that share a morning: the one logged later is the call, as it is the one graded (score_forecasts.py header, "Standing
+    forecast"). A row for the mornings a storm gained after its number was fixed is no second call: it is on the storm's card, as `added`."""
+    log, pm, late = bs.read_forecasts(main), set(), set()
+    for r in log:   # late: an afternoon row, and any row (a chat's) below one of its site and day
+        k = r["issued"].strip(), r["site"].strip()
+        pm |= {k} if bv.is_pm(r) else set()
+        late |= {id(r)} if k in pm else set()
+    clock = lambda r: (sf.logged_time(r) or dt.time(23, 59), sf.logged_time(r) is None and id(r) in late)   # noqa: E731   no time: morning, then late
+    log = sorted(log, key=clock)
+    ours = [((r["issued"].strip(), r["site"].strip(), *sf.snow_window(r)[:2]), r) for r in bs.system_ranged(log)]
+    newest = sorted({k: (k[0], clock(r), -k[2].toordinal(), n) for n, (k, r) in enumerate(ours)}.items(), key=lambda x: x[1], reverse=True)   # one update: the earlier window
+    held = []
+    for k, _ in newest:
+        if not any(k[:2] == h[:2] and sf.share_morning(k[2:], h[2:]) for h in held):
+            held.append(k)
+    looks = sorted({k[0] for k, _ in ours}, reverse=True)
     issued = looks[0] if looks else None
-    out = {}
-    for look, c in [(d, c) for d in looks[:7] for c in bv.calls(log, d, afternoon=True)]:
+    out, lost = {}, {id(r): k[0] for k, r in ours if k not in held}   # a lost window still counts in an earlier day's trend
+    for look, c in [(d, c) for d in looks[:7] for c in bv.calls([r for r in log if lost.get(id(r)) != d], d, afternoon=True)]:
         if c["last"] < today or any(k["first"] <= c["last"].isoformat() and c["first"].isoformat() <= k["last"] for k in out.get(c["site"], [])):
             continue
         if look != issued and c["first"] > today:
@@ -291,6 +305,13 @@ def our_calls(main, today):
             "lo": c["lo"], "ml": c["ml"], "hi": c["hi"], "band": b, "odds": bv.odds(c),
             "change": ch and {"by": ch[0], "since": ch[1]}, "trend": [{"day": d, "pm": pm, "ml": v} for d, pm, v in c["trend"]],
             "alone": al and {"day": al["day"].isoformat(), "lo": al["lo"], "ml": al["ml"], "hi": al["hi"]}})
+    for (look, site, a, b), r in reversed(ours):   # newest first
+        for k in out.get(site, []) if look == issued else []:
+            first, new = dt.date.fromisoformat(k["first"]), {"first": a.isoformat(), "last": b.isoformat(), **{x: sf.num(r[f"snow_{x}"]) for x in ("lo", "ml", "hi")}}
+            fixed = sf.logged_time(r) and sf.logged_at(r) > sf.cutoff(first, sf.GRADED)
+            if k["issued"] == look and fixed and k["first"] < new["first"] and new["last"] <= k["last"] and b >= today and new["ml"] is not None and not any(
+                    sf.share_morning((x["first"], x["last"]), (new["first"], new["last"])) for x in k.get("added", [])):
+                k["added"] = sorted(k.get("added", []) + [new], key=lambda x: x["first"])
     for v in out.values():
         v.sort(key=lambda k: k["first"])
     timing = bv.days(bv.read_timing(main), issued, afternoon=True) if issued else []
@@ -304,7 +325,7 @@ def decisions(main, today):
     held = {}
     for r in rows(main / "live" / "decisions.csv"):
         key = next((k for k, v in REGIONS.items() if v["log"] == r["region"]), None)
-        if r["kind"] == "call" and key and r["ski_from"] and not sf.is_trial(r):
+        if r["kind"] == "call" and key and r["ski_from"]:
             a, b = (dt.date.fromisoformat(r[c] or r["ski_from"]) for c in ("ski_from", "ski_to"))
             for n in range((b - a).days + 1):
                 held.setdefault(key, {})[a + dt.timedelta(days=n)] = r
@@ -607,10 +628,10 @@ def build(main, git, now, maps, online=True):
     data["written"] = written_day(main, today)
     for h in odd:
         problems.append({"what": f"the section \u201c{h[:60]}\u201d of the write-up", "why": "heading not understood"})
-    # The first evening edition's day and the newest one written, for the page's own "no update" note (app.js oldWords); None while off
+    # The first graded day of the two updates and the newest one written, for the page's own "no update" note (app.js oldWords); None while off
     marker = main / "live" / "overview.md"
-    data["evening"] = sf.EVENING_START and {"start": sf.EVENING_START.isoformat(),
-                                            "words": sf.evening_written(marker.read_text(encoding="utf-8")) if marker.exists() else None}
+    data["twice"] = sf.STANDING_START and {"start": sf.STANDING_START.isoformat(),
+                                           "last": sf.update_written(marker.read_text(encoding="utf-8")) if marker.exists() else None}
     part("calls", lambda: our_calls(main, today), (None, {}, []))
     part("decisions", lambda: decisions(main, today), {})
     part("experts", lambda: experts(main, now), {})

@@ -207,9 +207,9 @@ def test_a_note_can_only_be_a_note():
     assert "github.event.issue.user.login == github.repository_owner" in wf
 
 
-def test_the_real_log_still_has_our_columns():
+def test_a_saved_log_has_our_columns():
     d = pathlib.Path(tempfile.mkdtemp()) / "decisions.csv"
-    d.write_text((HERE.parent / "live" / "decisions.csv").read_text(encoding="utf-8"), encoding="utf-8")
+    d.write_text((HERE / "fixtures" / "day" / "live" / "decisions.csv").read_text(encoding="utf-8"), encoding="utf-8")
     la.add(d, la.row(event(SKIED)))
 
 

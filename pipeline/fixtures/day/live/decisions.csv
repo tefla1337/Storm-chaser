@@ -1,0 +1,18 @@
+# Decision log: each GO / WATCH / SKIP, what Aybars did, and whether it was worth it (TODO.md item D; ROADMAP.md §6).
+# Rows from Dec 21 2026, graded on the scorecard ("Decision log"). Definitions, grading and the reading rule:
+# pipeline/score_forecasts.py's header, "Decision log"; when rows are written: pipeline/SCAN.md Write step 3.
+# Append only; never edit old rows. note: no commas.
+# kind call: written at the call, before the ski day; a new row at every change of call, tier, site, best day or window,
+#   or a named alternative added or dropped on purpose.
+#   issued/time: MT date and HH:MM. region: Utah|Jackson|Colorado. site: obs code of the pick (blank only on a
+#   region-wide SKIP). alt_sites: other codes named, space-separated. ski_from..ski_to: ski days covered. best_day:
+#   the day it says to ski. call: GO|WATCH|SKIP. conf: low|medium|high. tier: 1|2|3. method, writer: SCAN.md
+#   "Method version". did, where, worth: blank.
+# kind did: his answer. issued/time = when logged; ski_from = ski_to = the day; did: skied|not; where: obs code or the
+#   resort's name; worth: 1-5 (his number; blank if not skied). No answer = no row (counted missing, never guessed).
+kind,issued,time,region,site,alt_sites,ski_from,ski_to,best_day,call,conf,tier,method,writer,did,where,worth,note
+call,2026-12-21,17:32,Colorado,CABTP,SMASS,2026-12-22,2026-12-22,2026-12-22,GO,medium,3,m1,opus-5.5/afternoon,,,,afternoon look: lean Winter Park over Snowmass; row added 17:42 MT (the look wrote none)
+call,2026-12-21,17:32,Jackson,JHRV,,2026-12-25,2026-12-26,,WATCH,low,2,m1,opus-5.5/afternoon,,,,Christmas; decide Tue 12/22 morning; row added 17:42 MT (the look wrote none)
+call,2026-12-22,10:55,Jackson,JHRV,,2026-12-25,2026-12-27,,SKIP,medium,2,m5,opus-5.5/scan,,,,Christmas Tier 2 trip saved: ~12in at the bowl Fri-Sun and ~15in Dec 25-28 vs the 18-20in bar; warm-up Mon-Tue after; Dec 30-Jan 4 the better target
+call,2026-12-22,05:45,Colorado,CO070,CABTP,2026-12-22,2026-12-22,2026-12-22,GO,medium,3,m5,unknown/chat,,,,time approximate (after ~5:30 road read; before lifts opened); Copper over Winter Park on the morning reports; row added 14:52 MT from the chat he pasted (the chat logged none)
+did,2026-12-22,14:52,Colorado,,,2026-12-22,2026-12-22,,,,,,,skied,CO070,4,4 for early season; 3 overall; 4-5in in most spots and ~7in where runs had been closed Monday; very cold; light wind; moderate crowds; left at noon

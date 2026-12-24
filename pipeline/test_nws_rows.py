@@ -306,23 +306,6 @@ def test_origin_rebuild_reads_flow_and_the_season_archive():
     assert sorted(seen) == [(DEC21, "nws", "flow"), (DEC21, "nws", "runs-2026-27")]
 
 
-def test_every_rebuilt_row_in_the_real_log():
-    """Offline: each names a fetch made by its brief's recorded instant, adds up, and stands beside an uncounted original."""
-    xs = [r for r in csv.DictReader(x for x in n.LOG.read_text(encoding="utf-8").splitlines() if not x.startswith("#"))
-          if r["source"] == "nws"]
-    key = lambda r: (r["issued"], r["site"], r["snow_from"], r["snow_to"])  # noqa: E731
-    old = {key(r) for r in xs if sf.rebuilt_day(dt.date.fromisoformat(r["issued"])) and not r["note"].startswith(sf.GRID_STEPS)}
-    new = [r for r in xs if sf.is_rebuilt(r)]
-    assert len({key(r) for r in new}) == len(new) and {key(r) for r in new} == old
-    for r in new:
-        asof = n.issue_instant(dt.date.fromisoformat(r["issued"]))
-        assert f"as of the brief's issue {asof:%Y-%m-%dT%H:%M:%SZ} " in r["note"], r
-        assert n.fetched_by(re.search(r"; fetch (\d{12})Z; ", r["note"])[1], asof), r
-        steps = re.search(r"; steps ([\d. ]+);", r["note"])[1].split()
-        a, b = (dt.date.fromisoformat(r[k]) for k in ("snow_from", "snow_to"))
-        assert len(steps) == len(n.needed(a, b)) and f"{sum(map(float, steps)):.1f}" == r["snow_ml"], r
-
-
 if __name__ == "__main__":
     fails = 0
     for name, f in sorted(globals().items()):

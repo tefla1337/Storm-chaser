@@ -1409,9 +1409,9 @@ def lead_key(lead, mornings, groups=None):
 
 
 def live_label():
-    """Pool B's name in every output: once an evening edition exists, load_live and live_unranged read the morning's rows only."""
+    """Pool B's name in every output: once the two updates start, load_live and live_unranged read the rows issued before them."""
     import score_forecasts as sf
-    return "live (source system)" if sf.EVENING_START is None else "live, morning edition only (source system)"
+    return "live (source system)" if sf.STANDING_START is None else f"live, issued before {sf.STANDING_START} (source system)"
 
 
 def pool_b(main):
@@ -1443,7 +1443,7 @@ def live_unranged(main):
     with (pathlib.Path(main) / "live" / "forecasts.csv").open(encoding="utf-8") as fh:
         data = [r for r in csv.DictReader(line for line in fh if line.strip() and not line.startswith("#"))]
     for i, r in enumerate(data, 1):
-        if (r.get("source") or "").strip() != "system" or sf.evening_era(r.get("issued")):
+        if (r.get("source") or "").strip() != "system" or sf.in_updates(r.get("issued")):
             continue
         if (r.get("snow_lo") or "").strip() and (r.get("snow_hi") or "").strip():
             continue

@@ -1,0 +1,25 @@
+name: Live files check
+
+# Runs pipeline/preflight.py on a pull request that itself edits live/, and on no other. A red X means the change adds a line
+# that the app, the picture or the scorer can't read; the log names the file and line. A problem main already has is not counted.
+# The daily updates go straight to main and run the same check before their push (pipeline/SCAN.md).
+on:
+  pull_request:
+    paths:
+      - "live/**"
+
+permissions:
+  contents: read
+
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 2     # the merge with main, and main itself (its first parent)
+      - name: Read the live files, with this change and without it
+        run: |
+          git worktree add -q --detach "$RUNNER_TEMP/base" HEAD^1
+          python3 pipeline/preflight.py --base "$RUNNER_TEMP/base" | tee -a "$GITHUB_STEP_SUMMARY"; exit ${PIPESTATUS[0]}
