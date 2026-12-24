@@ -2,6 +2,8 @@
 import datetime as dt
 import json
 import pathlib
+import shutil
+import subprocess
 import sys
 import tempfile
 
@@ -12,14 +14,15 @@ import app_maps as am  # noqa: E402
 import app_radar as ar  # noqa: E402
 
 RUN = dt.datetime(2026, 12, 24, 12, tzinfo=am.UTC)
-N = 384
+N = 408
+ROOT = pathlib.Path(__file__).resolve().parents[1]
 
 
 def answer(run=RUN, members=51, wet=(300, 324)):
     """An ensemble's hours from 00z of the run's day: every member dry but for `wet`, run hours in which half of them get 1 mm an hour."""
-    zero = run.replace(hour=0)
+    zero = run.replace(hour=0) - dt.timedelta(days=1)
     got = {"time": [f"{zero + dt.timedelta(hours=i):%Y-%m-%dT%H:%M}" for i in range(N)], "precipitation": np.zeros((members, N))}
-    got["precipitation"][: members // 2, run.hour + wet[0] + 1:run.hour + wet[1] + 1] = 1
+    got["precipitation"][: members // 2, 24 + run.hour + wet[0] + 1:24 + run.hour + wet[1] + 1] = 1
     for p, t, z in ((700, -8, 3050), (600, -15, 4250), (500, -25, 5600), (400, -36, 7200)):
         got |= {f"temperature_{p}hPa": np.full((members, N), float(t)), f"wind_speed_{p}hPa": np.full((members, N), 10.0), f"geopotential_height_{p}hPa": np.full((members, N), float(z))}
     return got
@@ -95,6 +98,36 @@ def test_the_single_run_comes_from_the_total_snow_map():
     j["frames"] = []
     (out / "total.json").write_text(json.dumps(j))
     assert ar.single(out) is None
+
+
+def page(runs, single=None, today="2026-12-24"):
+    """app.js farOut(), run by node on a made-up radar.json: the section's HTML, or None while it stays hidden."""
+    js = (ROOT / "app/app.js").read_text(encoding="utf-8")
+    a = js.index("  async function farOut() {")
+    body = js[a:js.index("\n  }\n", a) + 5]
+    j = {"places": {c: {k: p[k] for k in ("big", "usual")} for c, p in ar.PLACES.items()}, "members": ar.MEMBERS, "runs": runs, "single": single}
+    code = """const el = { hidden: true, innerHTML: "" }, $ = () => el, D = { today: process.argv[2] }, getJSON = async () => JSON.parse(process.argv[1]),
+      day = (s) => new Date(s + "T12:00Z"), wd = (s) => "", md = (s) => s.slice(5), num = (s) => String(+s.slice(8)), ramp = (p) => "", esc = (s) => s,
+      zrun = (t) => t, mtDay = (t) => new Date(t).toISOString().slice(0, 10);
+    """ + body + "\nfarOut().then(() => console.log(JSON.stringify(el.hidden ? null : el.innerHTML)));"
+    return json.loads(subprocess.run(["node", "-e", code, json.dumps(j), today], capture_output=True, text=True, check=True).stdout)
+
+
+def test_the_page():
+    if not shutil.which("node"):
+        return
+    now, was = "2026-12-24T12:00Z", "2026-12-23T12:00Z"
+    kept = lambda p: {c: {"chance": {f"2027-01-0{d}": p if d == 3 else 0 for d in range(1, 9)}, "halves": [[1, 5, 9], [2, 7, 30]]} for c in ar.PLACES}
+    runs = lambda a, b: {n: {now: kept(a), was: kept(b)} for n in ar.MEMBERS}
+    assert page({}) is None and page({"European": {now: kept(5)}}) is None                 # none yet, or not all three
+    assert "<b>60%</b>" in page(runs(60, 30)) and "it has grown" in page(runs(60, 30))
+    assert "it has faded" in page(runs(30, 60)) and "it is holding" in page(runs(60, 58))
+    none = page(runs(0, 0))
+    assert "No sign of 18" in none and "holding" not in none and "Single" not in none
+    one = lambda run: page(runs(60, 60), {"run": run, "sum": {c: list(range(0, 62, 2)) for c in ar.PLACES}})
+    for run in (now, "2026-12-25T00:00Z"):                                                 # 2" every 12 h: 20 in each half, also from a newer run
+        assert one(run).count('<b>20"</b>') == 4, run
+    assert one("2026-12-24T00:00Z").count("<b>–</b>") == 2                                 # an older one ends before the second half does
 
 
 for k, f in list(globals().items()):

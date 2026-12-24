@@ -969,8 +969,8 @@
         /* the ensembles' own days out of the single run, which is often one run newer */
         sum = (h) => r.single?.sum[c][(at(h) - Date.parse(r.single.run)) / 432e5],
         one = halves.map(([a, b]) => (sum(a) == null || sum(b) == null ? null : sum(b) - sum(a)));
-      return `<div class="block"><h3>${name}</h3><p>Best odds of ${big}" or more in three days: <b>${top}%</b>, for the three days up to ${dayName(best)}. A usual three days in winter here: ${usual}%.${
-        before ? ` The ${zrun(before)} run had ${was}% for the same days${Math.abs(top - was) < 8 ? ", so it is holding" : top > was ? ", so it has grown" : ", so it has faded"}.` : ""
+      return `<div class="block"><h3>${name}</h3><p>${top < 10 ? `No sign of ${big}" or more in three days: at most ${top}% of members.` : `Best odds of ${big}" or more in three days: <b>${top}%</b>, for the three days up to ${dayName(best)}.`} A usual three days in winter here: ${usual}%.${
+        before && Math.max(top, was) >= 10 ? ` The ${zrun(before)} run had ${was}% for the same days${Math.abs(top - was) < 8 ? ", so it is holding" : top > was ? ", so it has grown" : ", so it has faded"}.` : ""
       }</p>
   <div class="scroll"><div class="grid" style="grid-template-columns:minmax(84px,1.2fr) repeat(${cols.length},minmax(42px,1fr))"><span class="r">Three days to</span>${cols
     .map((m) => `<span class="d ${[0, 6].includes(day(m).getDay()) ? "we" : ""}">${wd(m)}<br>${num(m)}</span>`)
@@ -1000,7 +1000,7 @@
           : `<tr><td>Single European run, ${zrun(r.single.run)}: one possible outcome</td>${one.map((x) => `<td class="n"><b>${x == null ? "–" : `${x}"`}</b></td>`).join("")}</tr>`
       }</tbody></table></div>`;
     };
-    el.innerHTML = `<h2>Is a chase setting up?</h2><p class="sub">Low confidence at this range. Read down a column to see whether a storm holds from run to run.</p><p class="unit">Percent of ensemble members with a big three-day storm, by the morning it ends (5 am)</p>${place("CLN", "Alta/Snowbird")}${place("JHRV", "Jackson Hole")}<p class="small">Average of the European, European AI and American ensembles. Snow uses the Utah ratio, worked out member by member, after raising the models' mountain water to what gauges at Alta and on Teton Pass caught in the last three winters.</p>`;
+    el.innerHTML = `<h2>Is a chase setting up?</h2><p class="sub">Low confidence at this range. Read down a column to see whether a storm holds from run to run.</p><p class="unit">Percent of ensemble members with a big three-day storm, by the morning it ends (5 am)</p>${place("CLN", "Alta/Snowbird")}${place("JHRV", "Jackson Hole")}<p class="small">Average of the European, European AI and American ensembles. Snow uses the Utah ratio, worked out member by member, after raising the models' mountain water to what gauges at Alta and on Teton Pass caught in the last three winters. That step was checked for days 6 to 8 only, and the AI ensemble borrows the regular European's. The single run isn't raised, so it likely reads low beside them.</p>`;
     el.hidden = false;
   }
   /* The two European ensembles over the West, day by day (compare.json). Solid is the regular one and dashed the AI, as on the map. */

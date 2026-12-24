@@ -12,12 +12,14 @@ half a day sooner would otherwise just vanish from the later days.
 WATER. The ensembles' 25 km cells smooth the mountains out and hold too little water. WATER is what the gauge caught divided by what the ensemble
 gave there, days 6 to 8, winters 2023-24 to 2025-26 (research-data `ensembles/` and `backtest/obs/`, read with ens_score.py; 451 issue days a place).
 Alta: the Collins stake. Jackson: Phillips Bench on Teton Pass, the nearest gauge with a record, so the water is read at its cell. Days 1 to 2 and
-3 to 5 give nearly the same factors (within 5%), which is the reason to carry them on to day 15; nothing past day 8 was checked. The AI ensemble
+3 to 5 give nearly the same factors (within 7%), which is the reason to carry them on to day 15; nothing past day 8 was checked. The AI ensemble
 has no such record here and takes the regular European's.
-With these factors the chances were honest at days 6 to 8, on the winters the factors come from (both ensembles averaged, water at 13.5 to 1):
+With these factors the chances were honest at days 6 to 8, on the winters the factors come from (both ensembles averaged, gauge water at 13.5 to 1).
+Against the snow measured at Alta's stake the ends are softer: said 16% came 10%, said 76% came 64%.
   Alta, 18"+       said 3, 16, 33, 50, 76% of the time: it came 3, 19, 46, 49, 78%
   Jackson, 12"+    said 3, 17, 32, 48, 71%: it came 7, 20, 34, 48, 84%
-USUAL is how often any three days from December to March do it: Alta's stake since 2004 (snow), Phillips Bench since 1979 (water at 13.5 to 1).
+USUAL is how often any three days from December to March do it: Alta's stake, winters 2019-20 to 2025-26 (snow;
+before that its record lists few dry days), Phillips Bench since 1979 (water at 13.5 to 1).
 
 LIMITS. The European single run's amount comes from total.json (9 km, no WATER factor). A run read while Open-Meteo swaps it for the next one is
 dropped and read at the next build. 06z and 18z runs are skipped: the regular European ends at hour 144 there.
@@ -36,7 +38,7 @@ import fetch_flow as ff  # noqa: E402
 
 MODELS = {"ecmwf_ifs025_ensemble": "European", "ecmwf_aifs025_ensemble": "European AI", "ncep_gefs05": "American"}
 MEMBERS = {"European": 51, "European AI": 51, "American": 31}
-PLACES = {"CLN": {"lat": 40.577, "lon": -111.638, "big": 18, "usual": 27},
+PLACES = {"CLN": {"lat": 40.577, "lon": -111.638, "big": 18, "usual": 23},
           "JHRV": {"lat": 43.51687, "lon": -110.91258, "big": 12, "usual": 20}}
 WATER = {"CLN": {"European": 2.76, "European AI": 2.76, "American": 2.35}, "JHRV": {"European": 1.36, "European AI": 1.36, "American": 1.18}}
 LEVELS = (700, 600, 500, 400)
@@ -65,7 +67,7 @@ def read(model, place):
     import numpy as np
     names = ["precipitation", *(f"{v}_{p}hPa" for v in ("temperature", "wind_speed", "geopotential_height") for p in LEVELS)]
     q = {"latitude": place["lat"], "longitude": place["lon"], "cell_selection": "nearest", "models": model, "hourly": ",".join(names),
-         "forecast_days": 16, "timezone": "GMT", "wind_speed_unit": "ms"}
+         "forecast_days": 16, "past_days": 1, "timezone": "GMT", "wind_speed_unit": "ms"}
     h = ask(f"{ff.API}/v1/ensemble?{urllib.parse.urlencode(q)}")["hourly"]
     return {"time": h["time"]} | {n: np.array(ff.member_series(h, n, ""), dtype=float) for n in names}
 
