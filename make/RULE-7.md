@@ -11,3 +11,6 @@ After the second-model review, Dec 23:
 - The slide warning adds up, for each steep area, the snow that falls with any wind that loads it, and speaks at 0.3"+, also on days with under 1" in all. A blend can cancel; a loaded slope does not.
 - An unknown trust word counts as missing. A mountain's own wind entry that gives no day falls back to the shared one.
 - The University of Utah's Alta wind is credited in the forecast box with a link; it gives the strength, HRRR the direction.
+Steamboat, Dec 23, from the summit wind thread's comparison (a description, unreviewed; set before any plan with it was read):
+- Of the snow that falls at 12+ mph (or, with no such storm, the wind while lifts run), if 30% or more comes with HRRR from 203 to 248 degrees, the note says the station on top often has the wind more from the south: HRRR's side was right in 11 of 44 such hours. Else if half or more comes from 248 to 293, no direction note: right in 148 of 168. Else the general "fair" note. A side the file calls rough keeps the rough note. The arrow and scores are not turned.
+- The trust section says a change of wind can come about three hours earlier or later than shown: 12 of the 13 turns HRRR had were within 3 hours (project file summit-wind/turn-timing.py; 20 turns, unreviewed).
