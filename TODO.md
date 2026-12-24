@@ -31,7 +31,7 @@ item when it's done (CLAUDE.md, "One home per fact").
 
 ## Dated
 - [ ] **Mon Jan 25: the storm maps' wind on new days.** Run `research/summit_test.py`'s three tests with the same factors on hours from Dec 24 to Jan 22 (`summit-wind` branch), rules unchanged (the script needs those dates and the November factors kept: change and push that first). Asks: does HRRR with NBM still beat HRRR alone, and are Utah's strong hours still under-called? Same day, rules first: `research/high_cell.py` with its November factors, Highlands (0.78) now scored too (the script leaves it out and stops at Dec 15: change and push that first), and `research/utah_wind_product.py` at Mt Baldy and, new, at Snowbird. Two more: at Steamboat, turning HRRR's southwest wind (203 to 247 degrees at the high cell) 60 degrees toward south, against leaving it; and how many hours early or late HRRR turns the wind, now on hourly readings (`IMPROVE.md`, "Wind-loading maps").
-- [ ] **By the Jan 3 review if it can be done, else after:** the backtest of past RRFS snow with Utah's ratio (`research/PLAN.md` §20): fetch and script, counts, one run where the private files are.
+- [ ] **When PR 199 merges:** put the past RRFS snow points (`points.csv`, `log.csv`, in the project's files, `rrfs-snow/`) on `research-data`, folder `rrfs_snow/`, and point the section in `research/backtest.md` there.
 - [ ] **Sat Jan 2 2027 (afternoon), before the Jan 3 review:** the winter check of the fall "ran wet" labels, RRFS and HRRR both (`research/PLAN.md` §18; `research/backtest.md`, "RRFS and HRRR water this fall").
       No winter value is set beside a gauge before then. Dec 12 to Jan 1, one run, from the repo root:
       ```
@@ -127,6 +127,7 @@ item when it's done (CLAUDE.md, "One home per fact").
       Colorado, morning before or night before; the average still sits nearer at the Collins stake and Steamboat the morning before; at Steamboat it simply says less).
       Then "…, storm nights": outcome 3, the average closer than NBM on Colorado nights with snow already falling, by 0.1" to 0.4", mostly Steamboat's and possibly the
       daytime estimate's bias; none at Copper. Open for Aybars: a scored storm-night shadow line.
+      Then "Past RRFS snow at Utah's ratio", as a hint and no weight: one day out, averaging it with NBM was closer than NBM in 23 storms to 8, the median miss only 0.1" smaller; `research/PLAN.md` §11 decides. Its table 5, looked at afterwards: all three averaged, 24 to 5 and 0.5" smaller. That average is now the next morning's start on trial (the 20-storm line in this file).
       Open for Aybars: which NBM run the evening brief's number comes from and how old it is; a shadow line for the average at Alta and Steamboat only.
 - [ ] **Sun Jan 10 2027 (monthly review):** Jackson headline shadow (scorecard, "Jackson Hole headline shadow"): read
       counts only (rows, units). Each later monthly review, until it has 20 counted rows: counts only; the first with
