@@ -121,13 +121,19 @@ def test_a_fast_run_counts_only_when_all_of_it_is_there():
     m = {"completed": True, "reference_time": "2026-12-24T12:00:00Z", "variables": ["precipitation", "snowfall_water_equivalent", "pressure_msl"],
          "valid_times": [am.iso(run + dt.timedelta(hours=h)) for h in [*range(91), *range(93, 145, 3), *range(150, 361, 6)]]}
     try:
-        am.get = lambda url: json.dumps(m).encode()
+        am.get = lambda url, **_: json.dumps(m).encode()
         assert am.fast_hours(run)[-1] == 360 and am.fast_hours(utc(24, 0)) is None
         for k, v in (("completed", False), ("variables", ["precipitation"]), ("valid_times", m["valid_times"][:-1])):
-            am.get = lambda url, k=k, v=v: json.dumps(m | {k: v}).encode()
+            am.get = lambda url, k=k, v=v, **_: json.dumps(m | {k: v}).encode()
             assert am.fast_hours(run) is None
-        am.get = lambda url: None
+        am.get = lambda url, **_: None
         assert am.fast_hours(run) is None
+
+        def down(url, **_):
+            raise RuntimeError("503")
+        am.get = down
+        with contextlib.redirect_stderr(io.StringIO()) as said:
+            assert am.fast_hours(run) is None and "503" in said.getvalue()
     finally:
         am.get = was
 
@@ -152,6 +158,41 @@ def test_water_adds_up_from_either_source():
     finally:
         am.fast_hours, am.native, am.ec_fields, am.cf.ProcessPoolExecutor, am.native_cells = was
         am.water.cache_clear()
+
+
+def test_ecmwfs_own_files_step_in_when_the_fast_ones_fail():
+    run, was, asked = utc(24, 12), (am.fast_hours, am.read_water, am.get), []
+
+    def read(r, hours):
+        asked.append(hours)
+        if hours:
+            raise ValueError("cut short")
+        return {}
+    try:
+        am.fast_hours, am.read_water = lambda r: [0, 360], read
+        for theirs in (b"{}", None):
+            am.water.cache_clear()
+            asked.clear()
+            am.get = lambda url: theirs
+            with contextlib.redirect_stderr(io.StringIO()):
+                assert raises(am.water, run) if theirs is None else am.water(run) == {}
+            assert asked == ([[0, 360]] if theirs is None else [[0, 360], None])
+    finally:
+        am.fast_hours, am.read_water, am.get = was
+        am.water.cache_clear()
+
+
+def test_an_older_run_never_replaces_a_newer_one():
+    """Open-Meteo goes down after a run was drawn from it, before ECMWF's own files: the newest whole run is then the one before."""
+    out, was = pathlib.Path(tempfile.mkdtemp()), (am.newest_single, am.has_upper, am.water)
+    am.newest_single, am.has_upper, am.water = lambda now, run=None, upper=False: utc(24, 0), lambda r: True, lambda r: 1 / 0
+    try:
+        for k, f in (("track", am.track), ("total", am.total)):
+            (out / f"{k}.json").write_text(json.dumps({"run": am.iso(utc(24, 12)), "full": False, "frames": [{"h": 360}]}))
+            with contextlib.redirect_stdout(io.StringIO()):
+                f(out, utc(24, 20), False)
+    finally:
+        am.newest_single, am.has_upper, am.water = was
 
 
 def test_the_storm_track_is_drawn_again_when_its_upper_air_is_in():
@@ -223,7 +264,7 @@ def test_a_replaced_run_is_kept_a_missing_one_read_again_and_an_old_one_dropped(
     assert read == [run(24)] and len(bad) == 1 and "gone" in bad[0]          # the replaced run was kept, not read
     assert got == [am.iso(run(0)), am.iso(run(12))] and not stale.exists()
     assert sorted(p.name[:10] for p in (out / "track").glob("*")) == ["2026122200", "2026122212"]
-    real, am.get = am.get, lambda *a: 1 / 0
+    real, am.get = am.get, lambda *a, **k: 1 / 0
     old = am.track
     try:
         with contextlib.redirect_stdout(io.StringIO()):

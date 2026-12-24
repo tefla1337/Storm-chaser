@@ -5,6 +5,8 @@ proposals in `IMPROVE.md`, what's built in `pipeline/README.md`, history in the 
 item when it's done (CLAUDE.md, "One home per fact").
 
 ## Next working session (raise first)
+- [ ] **When the GO-day page is merged: `SCAN-EARLY.md` step 4 reads COtrip with `pipeline/road_now.py`** (steps in its header); without it no camera or state report reaches the drive section.
+      First snowy morning after that: could the cameras be read in the dark, and did Aybars's word on the drive agree? Real rows of COtrip's Closures list have not been seen yet for I-70.
 - [ ] **Before the first ski morning it is used: try `tools/stakes/Snow stakes.cmd` on Aybars's PC**, typing `copper`: the picture is the whole screen and sharp, the sheet opens,
       Ctrl+V pastes it, no false warning about the browser. Then the usual three, for the pages never opened (list at the top of `stakes.ps1`).
 - [ ] **Apr 30 2027, or at 20 warned rows: score the Alta big day watch** (`bigday_flag.py score` on a `runs-2026-27` checkout).

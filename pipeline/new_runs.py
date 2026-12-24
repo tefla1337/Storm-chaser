@@ -5,16 +5,14 @@ Usage: python3 pipeline/new_runs.py [--once]       (standard library only; needs
 Run by .github/workflows/new_runs.yml, which starts it after every hourly `flow` run. It looks every EVERY minutes until just before the next
 one is due, so the page no longer waits for the hour. It reads and starts jobs, and writes nothing.
 
-Each look compares what a source has posted with what the published page shows (branch `site`) or a data branch holds:
-  job     source                                                    page or branch
-  app     ECMWF's high-resolution run (app_maps.newest_single)      track.json; its upper air: total.json, and track.json's "full"
-          ECMWF ensemble maps, NBM snowfall map (app_maps)          flow.json; runs.json
-          Utah charts saved since the page was made (commits on runs-<season>)     app.json runs.rrfs, runs.utah
-  flow    Open-Meteo's five ensembles (their meta.json)             app.json runs.ens
-          HRRR to hour 48 (NOAA)                                    app.json runs.light
-  plumes  Utah's ensemble and RRFS pictures (Jackson's, the last)   plumes manifest.json
-  keep_runs   the ensemble pictures on `plumes`, not yet read       runs-<season> utah/jhrv-fam/
-`app` follows every `flow` run by itself, and rrfs_save.yml every `plumes` run. A look that fails is named and skipped: the hourly jobs still run.
+Each look compares what a source has posted, what the data branches hold and what the published page (branch `site`) shows. For each new run it
+starts the first job that has its input and hasn't brought it on:
+  European high-resolution run, its upper air, ensemble maps, NBM snowfall map (app_maps.py)     app
+  Open-Meteo's five ensembles (their meta.json), HRRR to hour 48 (NOAA)                          flow, then app
+  Utah's RRFS pictures (Jackson's, the last to post)                                             plumes, then rrfs_save, then app
+  Utah's ensemble pictures (the same)                                                            plumes, then keep_runs, then app
+It starts the later jobs itself, because GitHub doesn't let a job started with a workflow's own token set off the ones that follow it. A look
+that finds a part missing goes without that part: the hourly jobs still run.
 A run is asked for at most TRIES times, AGAIN minutes apart, so a source that is broken doesn't start a job at every look.
 """
 import argparse
@@ -82,25 +80,72 @@ def stamp(run):
     return am.iso(dt.datetime.strptime(run, "%Y%m%d%H").replace(tzinfo=UTC))
 
 
+def minute(t):
+    return am.iso(dt.datetime.fromisoformat(t).astimezone(UTC))
+
+
 def holds():
-    """What the page and the data branches hold: {name: run, or None}."""
-    app, runs = stored("site", "data/app.json"), stored("site", "data/runs.json")
-    track = stored("site", "data/track.json")
-    first = lambda k: (runs.get(k) or [None])[0]
-    plumes = {k: v["latest_by_site"].get(LAST) for k, v in stored("plumes", "manifest.json")["products"].items()}
+    """What the page and the data branches hold: {name: run, "" for none yet}. A file that can't be read leaves its names out."""
     season = season_branch(dt.date.today()).replace("storms-", "runs-", 1)
-    read = [x["name"][:10] for x in api(f"contents/utah/{LAST.lower()}-fam?ref={season}") if x["name"][:10].isdigit()]
-    kept = {}
-    for c in api(f"commits?sha={season}&per_page=30"):
-        for k, start in (("rrfs", "RRFS save"), ("ens", "Runs kept")):
-            if c["commit"]["message"].startswith(start):
-                kept.setdefault(k, c["commit"]["committer"]["date"])
-    r = app["runs"]
-    return {"made": app["made"], "track": track["run"], "full": track["run"] if track.get("full", True) else None, "total": first("total"),
-            "flow": first("flow"), "snow": first("snow"), "light": r.get("light"), "ens": r.get("ens") or {},
-            "page rrfs": (r.get("rrfs") or {}).get(LAST), "page ens": (r.get("utah") or {}).get(LAST),
-            "rrfs": plumes.get("rrfs") and stamp(plumes["rrfs"]), "utah": plumes.get("ens") and stamp(plumes["ens"]),
-            "read": stamp(max(read)) if read else None, "kept": kept}
+
+    def page():
+        j = stored("site", "data/app.json")
+        r = j["runs"]
+        return {"made": j["made"], "page light": r.get("light") or "", "page rrfs": (r.get("rrfs") or {}).get(LAST, ""),
+                "page utah": (r.get("utah") or {}).get(LAST, "")} | {f"page {n}": (r.get("ens") or {}).get(n) or "" for n in ENSEMBLES.values()}
+
+    def maps():
+        j = stored("site", "data/runs.json")
+        return {k: (j.get(k) or [""])[0] for k in ("total", "flow", "snow")}
+
+    def track():
+        j = stored("site", "data/track.json")
+        return {"track": j["run"], "full": j.get("full", True)}
+
+    def flow():
+        j = stored("flow", "manifest.json")["latest_runs"]
+        return {n: stamp(j[k]) if j.get(k) else "" for k, n in ENSEMBLES.items()}
+
+    def hours():
+        got = [x["name"][5:15] for x in api("contents/hours?ref=flow") if x["name"].startswith("hrrr-")]
+        return {"light": max((stamp(x) for x in got if int(x[8:]) % 6 == 0), default="")}
+
+    def plumes():
+        out = {}
+        for name, k in (("rrfs", "rrfs"), ("utah", "ens")):
+            j = stored("plumes", "manifest.json")["products"][k]
+            run = j["latest_by_site"].get(LAST)
+            out |= {name: stamp(run) if run else "", f"{name} fetched": minute(j["runs"][run][LAST]["fetched"]) if run else ""}
+        return out
+
+    def read():
+        try:
+            got = [x["name"][:10] for x in api(f"contents/utah/{LAST.lower()}-fam?ref={season}")]
+        except urllib.error.HTTPError as e:
+            if e.code != 404:           # a new season's branch has none yet
+                raise
+            got = []
+        return {"read": max((stamp(x) for x in got if x.isdigit()), default="")}
+
+    def saved():
+        out = {"rrfs saved": "", "utah saved": ""}
+        for c in api(f"commits?sha={season}&per_page=30"):      # newest first
+            for k, start in (("rrfs saved", "RRFS save"), ("utah saved", "Runs kept")):
+                if c["commit"]["message"].startswith(start):
+                    out[k] = out[k] or minute(c["commit"]["committer"]["date"])
+        return out
+    return together({f.__name__: f for f in (page, maps, track, flow, hours, plumes, read, saved)}, lambda k, v: v)
+
+
+def together(looks, name):
+    """Every look's answer in one dict; one that fails is said and left out."""
+    out = {}
+    for k, look in looks.items():
+        try:
+            out |= name(k, look())
+        except Exception as e:  # noqa: BLE001  one source down must not hide the others
+            print(f"::warning::{k}: {type(e).__name__}: {e}", flush=True)
+    return out
 
 
 def posted(now, have):
@@ -111,41 +156,39 @@ def posted(now, have):
             raise OSError("no answer")
         return am.iso(t)
     looks = {"track": lambda: am.iso(am.newest_single(now)), "upper": lambda: am.iso(am.newest_single(now, upper=True)),
-             "flow": lambda: am.iso(am.newest_flow(now)[0]), "snow": lambda: am.iso(am.newest_snow(now, have["snow"])),
-             "light": lambda: am.iso(al.newest(now)), "rrfs": lambda: utah_newest("rrfs", now, have["rrfs"] or ""),
-             "utah": lambda: utah_newest("ens", now, have["utah"] or "")}
-    out = {}
-    for k, look in (looks | {f"ens {n}": lambda k=k: ensemble(k) for k, n in ENSEMBLES.items()}).items():
-        try:
-            out[k] = look()
-        except Exception as e:  # noqa: BLE001  one source down must not hide the others
-            print(f"::warning::{k}: {type(e).__name__}: {e}")
-    return out
+             "flow": lambda: am.iso(am.newest_flow(now)[0]), "snow": lambda: am.iso(am.newest_snow(now, have.get("snow"))),
+             "light": lambda: am.iso(al.newest(now)), "rrfs": lambda: utah_newest("rrfs", now, have["rrfs"]),
+             "utah": lambda: utah_newest("ens", now, have["utah"])}
+    return together(looks | {n: lambda k=k: ensemble(k) for k, n in ENSEMBLES.items()}, lambda k, v: {k: v})
 
 
 def due(have, new):
-    """[(job, what, run)] for everything posted that the page doesn't show yet."""
+    """[(job, what, run)] for everything posted that the page doesn't show yet. What couldn't be read counts as nothing to do."""
     out = []
 
+    def later(run, held):
+        """Is `run` there and newer than what's held? No if either is unknown."""
+        return bool(run) and held is not None and run > held
+
     def check(job, what, run, held):
-        if run and run > (held or ""):
+        if later(run, held):
             out.append((job, what, run))
-    check("app", "track", new.get("track"), have["track"])
-    check("app", "total", new.get("upper"), have["total"])
-    check("app", "full", new.get("upper"), have["full"])
-    check("app", "flow", new.get("flow"), have["flow"])
-    check("app", "snow", new.get("snow"), have["snow"])
-    check("flow", "light", new.get("light"), have["light"])
-    for n in ENSEMBLES.values():
-        check("flow", f"ens {n}", new.get(f"ens {n}"), have["ens"].get(n))
-    check("plumes", "rrfs", new.get("rrfs"), have["rrfs"])
-    check("plumes", "utah", new.get("utah"), have["utah"])
-    check("keep_runs", "utah", have["utah"], have["read"])
-    # on a data branch since the page was made
-    if have["kept"].get("rrfs", "") > have["made"]:
-        check("app", "rrfs", have["rrfs"], have["page rrfs"])
-    if have["read"] and have["kept"].get("ens", "") > have["made"]:
-        check("app", "utah", have["read"], have["page ens"])
+        return later(run, held)
+    check("app", "track", new.get("track"), have.get("track"))
+    if have.get("full") is False and new.get("upper") == have["track"]:
+        out.append(("app", "track's upper air", new["upper"]))
+    check("app", "total", new.get("upper"), have.get("total"))
+    check("app", "flow", new.get("flow"), have.get("flow"))
+    check("app", "snow", new.get("snow"), have.get("snow"))
+    for n in ("light", *ENSEMBLES.values()):
+        check("flow", n, new.get(n), have.get(n)) or check("app", n, have.get(n), have.get(f"page {n}"))
+    if not check("plumes", "rrfs", new.get("rrfs"), have.get("rrfs")) and later(have.get("rrfs"), have.get("page rrfs")):
+        # the save's commit says when it ran; whether it could read the pictures only the page tells
+        check("rrfs_save", "rrfs", have["rrfs"], "" if later(have["rrfs fetched"], have.get("rrfs saved")) else None)
+        check("app", "rrfs", have["rrfs"], "" if later(have.get("rrfs saved"), max(have["rrfs fetched"], have["made"])) else None)
+    if not check("plumes", "utah", new.get("utah"), have.get("utah")) and not check("keep_runs", "utah", have.get("utah"), have.get("read")):
+        if later(have.get("utah saved"), have.get("made")):
+            check("app", "utah", have.get("read"), have["page utah"])
     return out
 
 

@@ -515,9 +515,12 @@ def native(url, want):
 
 
 def fast_hours(run):
-    """The forecast hours Open-Meteo holds of a run, if all of it is there, or None."""
-    b = get(FAST.format(d=run) + "meta.json")
-    m = json.loads(b) if b else {}
+    """The forecast hours Open-Meteo holds of a run, if all of it is there, or None; None too when it doesn't answer: ECMWF's own files are next."""
+    try:
+        m = json.loads(get(FAST.format(d=run) + "meta.json", tries=2, wait=20) or b"{}")
+    except (RuntimeError, ValueError) as e:
+        print(f"::warning::Open-Meteo's copy of the European run: {e}", file=sys.stderr)
+        return None
     if not m.get("completed") or m.get("reference_time") != f"{run:%Y-%m-%dT%H:%M:%SZ}" or not {"precipitation", "snowfall_water_equivalent",
                                                                                                "pressure_msl"} <= set(m.get("variables", ())):
         return None
@@ -544,7 +547,18 @@ def water_hour(job):
 def water(run):
     """{hour: {"tp", "sf": inches since the run's start on the FINE box, "msl": hPa on the TRACK box, from Open-Meteo only}}, for the storm track
     and the total snow alike, so that a run is read once."""
-    hours, out, last = fast_hours(run), {}, 0
+    hours = fast_hours(run)
+    try:
+        return read_water(run, hours)
+    except Exception as e:  # noqa: BLE001  whatever went wrong there, ECMWF's own files may be in
+        if not hours or get(EC01.format(d=run, f=TRACK_HOURS[-1]) + ".index") is None:
+            raise
+        print(f"::warning::Open-Meteo's copy of {iso(run)} can't be read, so ECMWF's is: {type(e).__name__}: {e}", file=sys.stderr)
+        return read_water(run, None)
+
+
+def read_water(run, hours):
+    out, last = {}, 0
     jobs = [(run, h, hours and [x for x in hours if (RUN_HOURS[k - 1] if k else 0) < x <= h]) for k, h in enumerate(RUN_HOURS)]
     if hours:                       # worked out once, before the processes start: it takes seconds
         for box in (FINE, TRACK):
@@ -590,10 +604,11 @@ def pictures(out, name):
 def track(out, now, force, run=None):
     import numpy as np
     from PIL import Image
-    run = newest_single(now, run)
+    run, held = newest_single(now, run), old_run(out / "track.json")
     full = has_upper(run)
-    if old_run(out / "track.json") == iso(run) and not force and (not full or json.loads((out / "track.json").read_text()).get("full", True)):
-        print("track: already has", iso(run))
+    # held can be the newer one: with Open-Meteo down, ECMWF's own files are hours behind the run already drawn from it
+    if held and not force and (held > iso(run) or held == iso(run) and (not full or json.loads((out / "track.json").read_text()).get("full", True))):
+        print("track: already has", held)
         return
     fell, pics, frames, air = water(run), pictures(out, "track"), [], {}
     ny, nx = fell[6]["tp"].shape
@@ -685,9 +700,9 @@ def add_up(before, now, total):
 def total(out, now, force, run=None):
     import numpy as np
     from PIL import Image
-    run = newest_single(now, run, upper=True)
-    if old_run(out / "total.json") == iso(run) and not force:
-        print("total: already has", iso(run))
+    run, held = newest_single(now, run, upper=True), old_run(out / "total.json")
+    if held and not force and (held > iso(run) or held == iso(run) and json.loads((out / "total.json").read_text())["frames"][-1]["h"] == TOTAL_HOURS[-1]):
+        print("total: already has", held)
         return
     ground, fell = model_ground(run), water(run)
     if not -300 < ground.min() < 100 or not 3000 < ground.max() < 4400:
