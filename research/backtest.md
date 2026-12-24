@@ -3344,7 +3344,7 @@ By size of call, as printed (a description):
 A hint for the review, and still no weight; §11 decides."** The gain is small: the median miss was 2.1" against 2.2". Nothing else passed. RRFS at Utah's ratio alone was not shown closer than NBM. Utah's ratio was not shown closer than RRFS's own snowfall, so the RRFS snow we show stays as it is. Two days out, nothing was shown. A lean to NBM would have led to a proposal that briefs stop quoting the Utah chart's inches; there was none.
 
 Everything here is a description, not a finding: one month of 2024 and six weeks of this fall. No rule card, no weight, no correction factor. Rules: `research/PLAN.md` §20, fixed at a77cc310 before any of these forecasts was set beside a report. Script: `research/rrfs_snow.py` (a45f015f), reviewed at 0ecf7665, then read once, on `runs-2026-27` at 75ed8e98 and `research-data` at 0f1ed3b2.
-The point values and download log (`points.csv`, `log.csv`) and the run's full output are in the project's files, folder `rrfs-snow/`, not in this repo; the first two go to `research-data`, folder `rrfs_snow/`, once this is merged. The resort reports are private and stay out.
+The point values and download log (`points.csv`, `log.csv`) are on `research-data`, folder `rrfs_snow/`; the run's full output is in the project's files, folder `rrfs-snow/`. The resort reports are private and stay out.
 
 **U** = RRFS water times one fixed ratio per hill (14.0 to 16.3), or RRFS's own snow in a warm storm. **N** = NBM. **UN** = their plain average. **R** = RRFS's own snowfall. Five resorts: Alta, Jackson, Steamboat, Arapahoe Basin, Copper. A row is one resort morning on which a member said 3"+; each storm in a region casts one vote.
 
