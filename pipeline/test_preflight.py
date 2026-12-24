@@ -18,6 +18,7 @@ import socket
 import subprocess
 import sys
 import tempfile
+import time
 from unittest import mock
 
 HERE = pathlib.Path(__file__).resolve().parent
@@ -284,15 +285,21 @@ def test_a_padded_value_is_named():
 
 # Every person, number and place of stay below is made up.
 PRIVATE = {
-    "an email address": ["Write to pat.sample@example.com first."],
+    "an email address": ["Write to pat.sample@example.com first.", "a" * 70 + " pat@mail.example.com"],
     "a phone number": ["Call 303-555-0142.", "The desk is (307) 555-0142", "Text them at 303 555 0142", "+13035550142", "Ring +1 303 555 0142", "Reach me at 3035550142."],
     "a street address": ["Park at 1420 Sample Hollow Road.", "It is 118 N. Maple St, side door", "Apt 4B", "the door code is on the fridge", "PO Box 114", "it is in the lockbox"],
     "a confirmation number": ["Confirmation: QX7T2P", "reservation number is 88213", "booking #88213", "Conf #QX7T2P", "Conf. no. 884213", "record locator in the mail"],
     "a payment": ["4000 1234 5678 9010", "A free-cancel bed for Friday", "It cancels free until Sunday", "about $140 a night", "$99/nt at the inn", "You paid $310", "the deposit is $90", "a non-refundable rate"],
-    "a flight": ["Your flight lands at 9 pm", "you fly Thursday", "Fly home Sunday", "we're flying into Boise", "on UA 1234"],
+    "a flight": ["Your flight lands at 9 pm", "you fly Thursday", "Fly home Sunday", "we're flying into Boise", "Flying out Sunday, back Monday.", "on UA 1234"],
     "lodging": ["an Airbnb in town", "your room is ready", "check-in is 4 pm", "staying at the condo", "https://www.airbnb.com/rooms/1"],
     "a booking": ["The trip is booked.", "Book a room by Friday", "hold a cheap, quiet room", "a dog-friendly place", "your dinner reservation", "Cancel the room by Dec 27.",
-                  "Keep the Victor room.", "The bed is still held for Jan 1.", "A room is held for New Year.", "We have a room for Dec 31 to Jan 3."]}
+                  "Keep the Victor room.", "The bed is still held for Jan 1.", "A room is held for New Year.", "We have a room for Dec 31 to Jan 3.",
+                  # the second review: a person, nights or dates tied to it
+                  "We booked the Old Mill lodge for Jan 2.", "Book the Birch Lodge by Friday", "You've booked the Cedar Hollow Inn.", "Pat booked the Birch Lodge for Jan 2-4.", "He booked the Birch for Friday.",
+                  "Booked two nights at the Birch.", "They reserved three nights in Driggs.", "You're staying three nights in Victor.", "Two nights at the Birch Lodge, then home.", "The nights of Jan 3 and 4 are paid for.",
+                  "We're booked at the Birch.", "Got a room in Sandy for two nights.", "I found us a cheap room", "We got a condo in Frisco.", "I reserved us a bunk in Jackson.", "We have a place to stay in Victor.",
+                  "Staying with friends in Sandy.", "We're staying at the Birch Lodge.", "We check in to the Cedar Inn Thursday.", "The room at the Birch is paid for.", "The Birch Lodge is reserved for Jan 3 to 5.",
+                  "The reservation can be cancelled until Jan 2.", "Your stay can be cancelled through Friday.", "Cancel the reservation by Friday.", "You can cancel until Jan 1."]}
 SKI = ["The lodge stake reads 12\" and Interlodge ended at 9 am.", "The Alta Lodge side skis best.", "A flight to quality: north trees.", "Flight levels near 500 mb; the NASA snow-depth flight of Apr 19.",
        "SLC flight delays are likely.", "Paid parking is $30 and a parking reservation is needed.", "Reservations to park open Tuesday.", "The storm books a second round.", "By the book: cold, then deep.",
        "Snow levels staying at 7,000 ft; we're staying with 6\".", "I'm holding a 10\" call at the bowl.", "The crust will hold a slick bed surface for weeks.", "Winds deposit snow on east faces; a deposit of 4\".",
@@ -304,7 +311,13 @@ SKI = ["The lodge stake reads 12\" and Interlodge ended at 9 am.", "The Alta Lod
        "Flurries will be flying into Utah by noon; the jet core flies to Wyoming.", "Denver airport flights may be delayed.", "UA 700 mb winds; AA 1200 guidance; B6 0012 run.", "Lodging sells out and the motels of Victor fill.",
        "Hotel rates aside, hotels are booked solid.", "Snowbird lodging guests are under Interlodge.", "Confirmation number one: the ECMWF trended wetter.", "The crust is non-refundable, as they say.",
        "Above 10500 Loveland Pass Road turns slick; 100 North Face Road.", "WY 390 Moose Wilson Road is icy.", "Unit 3 of the closures.", "The CAIC hotline (303) 555-0100 and CDOT's recorded line 303-555-0111.",
-       "Check-out time for the storm is Sunday.", "If you're staying in Colorado, ski Copper.", "39.8868123456, -105.7625123456", "run 9876543210 of 2026122406, 1798765432"]
+       "Check-out time for the storm is Sunday.", "If you're staying in Colorado, ski Copper.", "39.8868123456, -105.7625123456", "run 9876543210 of 2026122406, 1798765432",
+       # the second review
+       "Our flight-level winds say 45 kt; your flight level is 300 mb.", "That one is in the books; we have two storms in the books and a third due Friday.", "Slide at mile post 205 on WY 22; I-70 at exit 205, open by 9 am Jan 2.",
+       "The Alta Lodge side and the Snowpine lift open at 9:15 Friday.", "We got a foot at the lodge stake on Friday.", "The low booked two nights of wind.", "Snowbird got two nights to refill.", "Alta booked 14\" at the lodge from Friday to Sunday.",
+       "He booked 30 days there last winter.", "You booked your best day at Copper on Friday.", "We're booked for another round Sunday.", "We reserved judgment on Friday until the 12z run.", "Reserve Sunday for the Wildcat lift.",
+       "Parking reservations can be cancelled until 6 am.", "Your parking reservation can be cancelled until midnight.", "Your reservation window for parking opens Tuesday.", "We're staying in the cold air through Saturday.", "Book the powder day Friday at Winter Park.",
+       "The cold is locked in for two nights.", "Get a cabin seat on the tram early.", "A hotel-friendly storm.", "Room 100 percent saturated.", "Elevation 10500 Summit County Road 8 gets upslope.", "Stay inside the lodge until Interlodge lifts."]
 
 
 def test_personal_words_are_told_from_ski_words():
@@ -315,6 +328,13 @@ def test_personal_words_are_told_from_ski_words():
     for x in SKI:
         assert not pf.looks(x), (x, pf.looks(x))
     assert [k for k, _ in pf.PERSONAL] == list(PRIVATE), "every kind has its samples"
+
+
+def test_a_very_long_line_is_read_fast():
+    for x in ("x", "1", "a.", "x@", "we booked the old ", "two nights at the a "):
+        t = time.perf_counter()
+        pf.looks(x * (100_000 // len(x)))
+        assert time.perf_counter() - t < 10, x          # 0.3 s; the email pattern alone took 45 s
 
 
 SECRET = "Confirmation: QX7T2P, call 303-555-0142."
@@ -337,7 +357,7 @@ def test_personal_words_hold_the_push_and_are_never_printed():
             n = next(i for i, x in enumerate((main / f).read_text(encoding="utf-8").splitlines(), 1) if SECRET in x)
             assert f"FIX: {f} line {n}: looks like a phone number and a confirmation number; " in said, (f, n, said)
         assert not re.search("QX7T2P|0142|555", said), said
-        assert f"{BRIEF}: something else to fix" in said and "What looks personal comes out before the push, always." in said, said
+        assert f"{BRIEF}: something else to fix" in said and "What looks personal comes out before the push: reword that line once; if it still stops, leave it out and push the rest." in said, said
 
 
 def test_todays_words_in_the_logs_are_read():
@@ -518,6 +538,8 @@ def test_every_run_has_it_last_before_the_push():
     at = [finish.find(x) for x in ("brief_check.py", "`python3 pipeline/save_update.py`", "`python3 pipeline/preflight.py`", "One commit", "Push to `main`")]
     assert -1 not in at and at == sorted(at), at
     assert "push all the same" in finish and "the script stopping" in finish and "doesn't exist" not in finish
+    out = "comes out before the push: reword it once, and if it still stops, leave that line out and push the rest"          # a false stop never holds back the page
+    assert out in finish and out in re.search(r"^9\. .*", five, re.M)[0]
     morning = re.search(r"^14\. .*", scan.split("## Run order")[1], re.M)[0]
     assert re.search("save, pre-push check, commit", morning), morning
     link = "(#write-step-7-check-save-then-commit)"
