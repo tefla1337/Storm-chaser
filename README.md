@@ -24,7 +24,7 @@ mountain. It never touches GO / WATCH / SKIP and is not for the backcountry.
   source is `maps/index.html`. The scripts read work files that are not here, so treat them as the record of the method.
 - **Rules fixed before results:** `make/CLAIMS.md`, `RULE-5.md`, `SUN-CLAIMS.md`, `RULE-4.md`, `RULE-6.md`, `RULE-7.md`, `RULE-8.md` (one choice changed after the picks were seen, logged there).
 - **Checks:** `make/plans.js` (needs `site/` served on port 8130) writes every plan; `make/chk.py` looks for unsafe or contradictory ones; `make/st7.js` and
-  `make/warn.js` print and recompute plans for made-up storms, `make/light.js` prints them for flat-light days. `make/phototrees.py` and `judge.py` compare the tree reading with aerial photos.
+  `make/warn.js` print and recompute plans for made-up storms, `make/light.js` prints them for flat-light days. `make/sm1.js`, `sm2.js` and `sm4.js` check the motion between hours (pictures at rest, steadiness, controls). `make/phototrees.py` and `judge.py` compare the tree reading with aerial photos.
 - **Sources:** USGS 3DEP terrain and aerial photos, USFS tree cover, OpenStreetMap runs and lifts (ODbL), run ratings
   from each resort's own list and OpenStreetMap where a list lacks the run. three.js r128 is MIT, Barlow is OFL.
 

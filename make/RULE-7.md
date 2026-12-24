@@ -18,3 +18,8 @@ Highlands, Dec 23: a rough side there reads "hasn't been tested enough here yet"
 Deep cold, Dec 23, written after the first real file read badly ("once the sun has loosened it" with a high of 5) and before any plan with it was read:
 - With a forecast high on top under 20°F the page never says the sun will soften or loosen snow, or turn powder heavy. Dry day: shade is still softest; the sunny side is the place to warm up, unless the wind is strong (25 mph+) or the chill is at the frostbite line. The 20 is a judgement, not tested.
 - When the National Weather Service wind chill formula, on the mean temperature and wind of the lift hours, gives -19°F or colder, the forecast box says bare skin can get frostbite in 30 minutes or less (its chart's 30-minute line). Our wind is 80 m up, stronger than at face height, so this leans careful.
+
+## Moving between hours on the map (Dec 23 2026, Aybars asked for smoother transitions)
+- The map at one hour now shows that hour's wind at its real angle, a straight-line mix of the two nearest of the eight simulated winds, as the scores above do. Before, it showed the nearest of the eight.
+- Between two windy hours the wind turns the shorter way round, at an even pace, and the colors follow. Between anything else (wind to sun, light wind to wind) one picture fades into the other. In-between moments are drawing only: no score, plan or sentence uses them.
+- A slope that goes from deeper to thinner passes through no color.

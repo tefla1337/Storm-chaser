@@ -1,0 +1,9 @@
+// Old page and new page side by side at rest: whole day, a wind hour, a sun hour, steepness, ratings
+const {chromium}=require('playwright'),fs=require('fs');(async()=>{const b=await chromium.launch({args:['--use-gl=swiftshader','--ignore-gpu-blocklist']});
+const go=async(dir,m)=>{const p=await b.newPage({viewport:{width:900,height:1000}});p.on('pageerror',e=>console.log('ERR',dir,m,e.message));p.on('console',e=>e.type()=='error'&&!/404|ERR_/.test(e.text())&&console.log('CON',dir,e.text().slice(0,300)));await p.clock.install({time:new Date('2026-12-24T04:25:00Z')});await p.clock.resume();
+await p.route('**/data/storm.json',r=>r.fulfill({body:fs.readFileSync('/tmp/w/live/storm.json'),contentType:'application/json'}));await p.goto(`http://127.0.0.1:8140/${dir}/?m=${m}`);await p.waitForFunction(m=>document.querySelector('#map canvas')?.dataset.drawn==m,m);
+const shot=async n=>{await p.waitForTimeout(900);await p.locator('#map').screenshot({path:`/tmp/w/sm/${m}-${n}-${dir}.png`})};
+await shot('day');const set=i=>p.evaluate(i=>{const h=document.getElementById('hx');h.value=i;h.dispatchEvent(new Event('input'));h.dispatchEvent(new Event('change'));return document.getElementById('hxl').textContent},i);const hrs=[-1,-1];for(let i=0;i<24;i++){const t=await set(i);if(/adds or strips/.test(t)&&hrs[0]<0)hrs[0]=i;if(/shows the sun/.test(t)&&hrs[1]<0)hrs[1]=i}console.log(dir,m,hrs);
+for(const[i,n]of[[hrs[0],'wind'],[hrs[1],'sun']])if(i>=0){await set(i);await p.waitForTimeout(600);await shot(n)}
+await set(-1);for(const[i,n]of[[2,'steep'],[3,'rate'],[1,'sunday']]){await p.evaluate(i=>document.querySelectorAll('#col button')[i].click(),i);await shot(n)}await p.close()};
+await Promise.all([go('old','jackson'),go('maps','jackson'),go('old','copper'),go('maps','copper')]);await b.close()})()
