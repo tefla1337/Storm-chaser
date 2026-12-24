@@ -1,14 +1,17 @@
 #!/usr/bin/env python3
-"""Does app_drive.py know which roads are snowy?   python3 research/drive_check.py FIRST LAST CACHE_DIR      (dates; one file a day is kept)
+"""Does app_drive.py know what the road will be like?   python3 research/drive_check.py CACHE_DIR FIRST LAST [FIRST LAST ...]      (dates; one file a day is kept)
 
-RULES (the numbers, 0.3" in three hours at 33 F or colder, set Dec 24 2026 before any forecast was read beside a sensor)
-Truth: Colorado DOT's pavement sensors at the 11 spots below (Iowa State's archive), an hour being snowy when at least half its readings say Snow, Ice or Frost.
-Forecast: the 2 am Mountain runs of HRRR and NBM, as a 3:55 am check has them, for the hours ending 5 am to 6 pm. An hour's forecast is set beside the readings of that
-  same hour, as app_drive.trip() uses it (the first version was an hour off; the review of PR 201 caught it, and the choices did not change).
-Sensor: its state in the hour before 2:55 am, since readings reach the archive about an hour late.
-FIRST LOOK, Dec 8 to 23: HRRR, NBM, their mean and the sensor, alone and together. From it: NBM or the sensor for the way up (5 to 8 am), HRRR alone
-  for the way home (noon to 3 pm). TEST: the same choices on Nov 10 to Dec 7. That they were made first is the author's account; the commits can't show it.
-Denver's snow: the hours NBM and HRRR give 0.02" or more at three airports, against snow in their hourly reports.
+Truth: Colorado DOT's pavement sensors at the 11 spots below (Iowa State's archive): an hour is snowy when at least half its readings say Snow, Ice or Frost, else dry when Dry
+  is the state most often read, else wet.
+Forecast: the 2 am Mountain runs of HRRR and NBM, as a 3:55 am check has them. Sensor: the hour before 2:55 am, since readings reach the archive an hour or so late.
+Scored: app_drive.road() itself, for the hours 5 to 8 am (up) and noon to 3 pm (home). Also NBM's and HRRR's 0.02" or more an hour at three Denver airports against snow in their reports.
+
+HOW THE RULE CAME ABOUT (Dec 24 2026; the author's account, which the commits can't all show)
+  1. NBM or the sensor going up, HRRR alone going home, snow yes or no: chosen on Dec 8 to 23 2026, tested on Nov 10 to Dec 7 (commit 4c9b3b7 has it and its counts: up 125 of 144
+     snowy hours caught, 45 of the 170 called snowy were not).
+  2. Aybars found that too many. Most of the false hours were wet roads, few dry, and pavement temperature told many of them apart. The levels and the numbers in road() were
+     then set on SET below, which includes every day looked at before.
+  3. TEST: the winter before, read once, after the rule was written down.
 RESULT: see the end of this file.
 """
 import collections
@@ -53,9 +56,7 @@ def forecasts(day, cache):
     return json.loads(path.read_text())
 
 
-def main():
-    first, last, cache = dt.date.fromisoformat(sys.argv[1]), dt.date.fromisoformat(sys.argv[2]), pathlib.Path(sys.argv[3])
-    cache.mkdir(parents=True, exist_ok=True)
+def score(first, last, cache, counts):
     days = [first + dt.timedelta(d) for d in range((last - first).days + 1)]
     span = [("sts", f"{first}T07:00Z"), ("ets", f"{last + dt.timedelta(1)}T07:00Z")]
 
@@ -65,63 +66,91 @@ def main():
         except Exception as e:  # noqa: BLE001
             print(f"{d} left out: {type(e).__name__}: {e}")
     with cf.ThreadPoolExecutor(8) as pool:
-        road = pool.submit(ask, "rwis.py", [("network", "CO_RWIS"), ("what", "txt"), ("tz", "UTC"), ("delim", "comma"), ("vars", "tfs0_text"), *span] + [("stations", s) for s in SENSORS])
+        road = pool.submit(ask, "rwis.py", [("network", "CO_RWIS"), ("what", "txt"), ("tz", "UTC"), ("delim", "comma"), ("vars", "tfs0"), ("vars", "tfs0_text"), *span] + [("stations", s) for s in SENSORS])
         sky = pool.submit(ask, "asos.py", [("data", "wxcodes"), ("tz", "UTC"), ("format", "onlycomma"), ("latlon", "no"), *span] + [("station", s) for s in AIRPORTS])
         got = {d: x for d, x in zip(days, pool.map(safe, days)) if x}
-    seen, heard = collections.defaultdict(list), collections.defaultdict(list)
+    seen, table, snowing, snowy = collections.defaultdict(list), collections.defaultdict(list), collections.defaultdict(bool), set()
     for r in road.result():
         if r["tfs0_text"]:
-            seen[r["station"], r["obtime"][:13]].append(r["tfs0_text"] in ad.SLICK)
-            heard[r["station"], r["obtime"][:10]].append((r["obtime"][11:16], r["tfs0_text"]))
-    snowing = collections.defaultdict(bool)
+            seen[r["station"], r["obtime"][:13]].append(r["tfs0_text"])
+            table[r["obtime"][:10]].append(r)
     for r in sky.result():
         snowing[r["station"], r["valid"][:13]] |= "SN" in r["wxcodes"]
-    score, snowy = collections.defaultdict(collections.Counter), set()
     for d, x in got.items():
         run = ad.at(d, dt.time(2))
-        part = lambda f: "up" if 4 <= f <= 6 else "home" if 11 <= f <= 13 else "between"  # noqa: E731
-        inches = {"hrrr": lambda s, f: (x["hrrr"][f"{f}"][s][0] - (x["hrrr"][f"{f - 1}"][s][0] if f > 1 else 0)), "nbm": lambda s, f: x["nbm"][f"{f}"][s]}
-        for f in range(3, 17):
+        text = "station,obtime,tfs0,tfs0_text\n" + "".join(f"{r['station']},{r['obtime']},{r['tfs0']},{r['tfs0_text']}\n" for r in table[f"{run:%Y-%m-%d}"])
+        read = ad.pavement(text, run + dt.timedelta(minutes=55))
+        total = lambda s, f: x["hrrr"][f"{f}"][s][0] if f else 0  # noqa: E731
+        for f in (4, 5, 6, 11, 12, 13):
+            up = f < 9
             for s in SENSORS:
-                truth = seen.get((s, f"{run + (f - 1) * H:%Y-%m-%d %H}"))
-                lo, hi = (f"{run + k * H:%H}:55" for k in (-1, 0))
-                now = [state for t, state in heard[s, f"{run:%Y-%m-%d}"] if lo < t <= hi]
+                states = seen.get((s, f"{run + (f - 1) * H:%Y-%m-%d %H}"))
                 try:
-                    v = {m: sum(max(0, get(s, g)) for g in (f - 2, f - 1, f)) for m, get in inches.items()}
-                    cold = x["hrrr"][f"{f}"][s][1] <= ad.COLD
+                    h, n = max(0, total(s, f) - total(s, f - 3)), sum(x["nbm"][f"{g}"][s] for g in (f - 2, f - 1, f))
+                    hour = {"last3": n if up else h, "both3": min(h, n), "most3": max(h, n), "temp": x["hrrr"][f"{f}"][s][1]}
                 except (KeyError, TypeError):
                     continue
-                if not truth or not now:
+                if not states or s not in read or read[s]["at"] < ad.am.iso(run - H):
                     continue
-                truth, was = 2 * sum(truth) >= len(truth), max(now, key=now.count) in ad.SLICK
-                snowy |= {d} if truth else set()
-                for m, y in (v | {"mean": sum(v.values()) / 2}).items():
-                    said = cold and y >= ad.SNOWY
-                    score[part(f), m][said, truth] += 1
-                    score[part(f), m + " or sensor"][said or was, truth] += 1
-                score[part(f), "sensor"][was, truth] += 1
+                truth = "snow" if 2 * sum(y in ad.SLICK for y in states) >= len(states) else "dry" if max(states, key=states.count) == "Dry" else "wet"
+                snowy |= {d} if truth == "snow" else set()
+                counts["up" if up else "home", ad.road(hour, read[s], None, run + (f - 0.5) * H, up)][truth] += 1
             for s in AIRPORTS:
                 key = s, f"{run + (f - 1) * H:%Y-%m-%d %H}"
                 if key in snowing and f"{f}" in x["nbm"] and x["hrrr"].get(f"{f}"):
-                    for m, get in inches.items():
-                        score[part(f), "Denver snow, " + m][get(s, f) >= 0.02, snowing[key]] += 1
-    print(len(got), "days,", len(snowy), "with a snowy road")
-    for (when, what), c in sorted(score.items()):
-        hit, false, miss, clear = (c[k] for k in ((True, True), (True, False), (False, True), (False, False)))
-        print(f"{when:8}{what:24} right {(hit + clear) / sum(c.values()):4.0%}  caught {hit} of {hit + miss} snowy hours ({hit / max(1, hit + miss):.0%})  said snowy and wasn't {false} of {hit + false}")
+                    for m, v in (("NBM", x["nbm"][f"{f}"][s]), ("HRRR", total(s, f) - total(s, f - 1))):
+                        counts["up" if up else "home", f"Denver airports, {m}"][("snow " if v >= 0.02 else "none ") + ("fell" if snowing[key] else "didn't")] += 1
+    return len(got), len(snowy)
+
+
+def main():
+    cache, dates = pathlib.Path(sys.argv[1]), [dt.date.fromisoformat(a) for a in sys.argv[2:]]
+    cache.mkdir(parents=True, exist_ok=True)
+    counts = collections.defaultdict(collections.Counter)
+    days = [score(a, b, cache, counts) for a, b in zip(dates[::2], dates[1::2])]
+    print(sum(d for d, _ in days), "days,", sum(n for _, n in days), "with a snowy road")
+    for way in ("up", "home"):
+        whole = sum(c["snow"] for (w, _), c in counts.items() if w == way)
+        for level in ("snow", "maybe", "wet", "clear", "unknown"):
+            if c := counts.get((way, level)):
+                print(f"{way:5}{level:8}{sum(c.values()):5} hours: " + ", ".join(f"{k} {c[k]} ({c[k] / sum(c.values()):.0%})" for k in ("snow", "wet", "dry")) + f"; {c['snow'] / whole:.0%} of all snowy hours")
+        for m in ("NBM", "HRRR"):
+            c, no = counts[way, f"Denver airports, {m}"], "snow didn't"
+            print(f"{way:5}Denver airports, {m}: caught {c['snow fell']} of {c['snow fell'] + c['none fell']} hours of snow; {c[no]} false")
 
 
 if __name__ == "__main__":
     main()
 
-# RESULT (Dec 24 2026), snowy hours caught, and how many of the hours called snowy were not
-#                                    Dec 8 to 23 (first look)     Nov 10 to Dec 7 (test; 11 of 28 days with a snowy road)
-#   up    NBM or sensor  (used)      147 of 158, 12 of 159        125 of 144, 45 of 170
-#         HRRR or sensor             142 of 158, 14 of 156        109 of 144, 44 of 153
-#         sensor alone               135 of 158, 12 of 147         94 of 144, 29 of 123
-#         NBM alone                   36 of 158,  0 of 36          67 of 144, 16 of 83
-#   home  HRRR alone     (used)       46 of  57, 23 of 69          21 of  24, 17 of 38
-#         NBM alone                   29 of  57, 11 of 40          19 of  24, 21 of 40
-#         HRRR or sensor              56 of  57, 116 of 172        23 of  24, 123 of 146       (why the sensor is left out going home)
-#   Denver's airports on the way up: NBM caught 6 of 13 and 16 of 18 hours of snow, HRRR 1 of 13 and 16 of 18.
-# The choices held. Hours in a row and neighboring sensors go together, so these are a few storms, not hundreds of cases.
+# RESULT (Dec 24 2026)
+# SET: 2025-12-01 to 2026-03-07 and 2026-11-10 to 2026-12-23
+#   141 days, 67 with a snowy road
+#   up   snow      764 hours: snow 630 (82%), wet 110 (14%), dry 24 (3%); 76% of all snowy hours
+#   up   maybe     247 hours: snow 124 (50%), wet 91 (37%), dry 32 (13%); 15% of all snowy hours
+#   up   wet       689 hours: snow 48 (7%), wet 570 (83%), dry 71 (10%); 6% of all snowy hours
+#   up   clear    2893 hours: snow 28 (1%), wet 167 (6%), dry 2698 (93%); 3% of all snowy hours
+#   up   Denver airports, NBM: caught 51 of 85 hours of snow; 8 false
+#   up   Denver airports, HRRR: caught 38 of 85 hours of snow; 7 false
+#   home snow      117 hours: snow 87 (74%), wet 21 (18%), dry 9 (8%); 42% of all snowy hours
+#   home maybe     233 hours: snow 82 (35%), wet 76 (33%), dry 75 (32%); 39% of all snowy hours
+#   home wet       399 hours: snow 20 (5%), wet 170 (43%), dry 209 (52%); 10% of all snowy hours
+#   home clear    3809 hours: snow 19 (0%), wet 383 (10%), dry 3407 (89%); 9% of all snowy hours
+#   home Denver airports, NBM: caught 20 of 40 hours of snow; 8 false
+#   home Denver airports, HRRR: caught 22 of 40 hours of snow; 12 false
+# TEST: 2024-12-05 to 2025-02-28
+#   86 days, 50 with a snowy road
+#   up   snow      782 hours: snow 647 (83%), wet 111 (14%), dry 24 (3%); 93% of all snowy hours
+#   up   maybe      73 hours: snow 32 (44%), wet 25 (34%), dry 16 (22%); 5% of all snowy hours
+#   up   wet       483 hours: snow 9 (2%), wet 387 (80%), dry 87 (18%); 1% of all snowy hours
+#   up   clear    1477 hours: snow 9 (1%), wet 65 (4%), dry 1403 (95%); 1% of all snowy hours
+#   up   unknown     2 hours: snow 0 (0%), wet 0 (0%), dry 2 (100%); 0% of all snowy hours
+#   up   Denver airports, NBM: caught 44 of 100 hours of snow; 2 false
+#   up   Denver airports, HRRR: caught 42 of 100 hours of snow; 4 false
+#   home snow       52 hours: snow 39 (75%), wet 11 (21%), dry 2 (4%); 24% of all snowy hours
+#   home maybe     169 hours: snow 51 (30%), wet 77 (46%), dry 41 (24%); 31% of all snowy hours
+#   home wet       318 hours: snow 52 (16%), wet 137 (43%), dry 129 (41%); 32% of all snowy hours
+#   home clear    2251 hours: snow 22 (1%), wet 451 (20%), dry 1778 (79%); 13% of all snowy hours
+#   home Denver airports, NBM: caught 13 of 61 hours of snow; 1 false
+#   home Denver airports, HRRR: caught 29 of 61 hours of snow; 7 false
+# "snow" going up held at 83% and "maybe" is a real middle. Going home the levels rank rightly, but two snowy hours in five sat under wet or clear: the forecast had too little snow.
+# Hours in a row and neighboring sensors go together, so these are dozens of storms, not thousands of cases.
