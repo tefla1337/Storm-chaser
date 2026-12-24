@@ -106,9 +106,10 @@ print(path, path.stat().st_size, "bytes")
 Only with his yes, asked Sun Jan 3 (`TODO.md`). One PR; no task's clock time changes.
 - [ ] `SCAN.md`: cut in the opening "**through Sat Jan 2 2027 each update also makes the brief** …", the brief in Write step 7 item 1 (the check stays), and in Write step 8 item 4 "Through Jan 2 …".
 - [ ] **Rows, with PR 176's `STANDING_START = dt.date(2027, 1, 4)` in the same PR** (rule: `score_forecasts.py` header, "Standing forecast"). **Merge it after the Jan 3 5:15 pm update and before 10 am on Jan 4.** Not Jan 3: that morning's rows end `/scan` with no time, count as logged at 23:59, miss that day's 7 pm cutoff, and an older number would be graded in their place. Through Jan 3 the endings stay `/scan`, `/afternoon` and `/5am`, graded as now (an `/am` or `/pm` row dated before the start isn't scored). In `SCAN.md` "Method version", Write step 4, 5:15 pm item 4, and `SCAN-5AM.md` step 7:
-  - `writer` ends `/am@HH:MM`, `/pm@HH:MM`, `/5am@HH:MM`, or in a chat `/chat@HH:MM` (`PROJECT_INSTRUCTIONS.md` too): MT from `date`, one time per update for all its rows, taken right before the commit.
-  - 10 am logs a row for every number the page shows, changed or not. 5:15 pm logs only what changed.
-  - A dropped or moved storm needs a row for its old mornings (0" is a forecast). A new row that overlaps an older one replaces **all** of it: log again any morning it leaves out.
+  - `writer` ends `/am@HH:MM`, `/pm@HH:MM`, `/5am@HH:MM`, or in a chat `/chat@HH:MM` (`PROJECT_INSTRUCTIONS.md` too): MT from `date`, one time per update for all its rows, taken once, before `save_update.py` runs.
+  - 10 am logs a row for every number the page shows, changed or not. 5:15 pm logs only what changed, report mornings included.
+  - A new row replaces an older one only if it starts on the same report morning, not every row it overlaps. A storm that moves or is dropped gets a 0" row for each report morning it leaves (or the amount you still expect there), or the old number is graded. One that grows after its first 7 pm gets its own row for the added mornings. This takes the place of the two "moved" points under 5:15 pm item 4, which fit only the grading through Jan 3.
+  - A chat that logs a snow number also runs `save_update.py` and commits its file (`PROJECT_INSTRUCTIONS.md` too), or the number is flagged when graded.
   - 5 am: one `call` row per region checked, every run, "kept" included; no snow number.
   - `issue_record.py` once a day, in the first update.
 - [ ] Delete `SCAN-EVENING.md` with what reads it in `test_forecast_labels.py` (the `evening` text, its run-order check and links); no need to wait for Jan 3.
@@ -388,6 +389,8 @@ The GitHub link: Aybars, Dec 14.
 - **The HRRR against NBM line:** on Dec 22 they were 3.7" and 0.2" at A-Basin for the next day, and the look had no reason to open the page. What counts as big, and why: `snow_hours.py` header, "BIG GAP". No method bump: information only.
 - Which posts: the afternoon rows logged through Dec 22 are all NWS, WPC or CPC.
 - One `nws` row a day: the first row of the day is the one graded (PR 107).
+- **A storm that moved (Dec 23), tried on invented rows.** Display: an afternoon row drops the morning's window only where the two share a report morning (PR 183), so a window left with none in common stays until its own dates are logged again. Logging an overlapped old window again brings it back in place of the new one.
+  Grading through Jan 3: nothing withdraws a row. The first row for each set of dates counts, so the morning's number and the new window's both do. The old window logged again at 0" is a same-day revision, in no count but its storm's final call, which it corrects. A row for only part of the old window would be a new counted row: hence none. A storm that moved with a morning in common has no final call unless one row covers all its mornings. No method bump: when a row is due, not how an amount is made.
 
 ## 5 am check
 - **Why its own file:** a five-line run most mornings shouldn't read `SCAN.md` whole. It was section 3 of `SCAN-EVENING.md`, the evening-only plan of Dec 22 that the two updates replaced on Dec 23; that file is superseded and goes with its lines in `test_forecast_labels.py`.
