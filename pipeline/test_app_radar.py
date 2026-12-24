@@ -2,6 +2,7 @@
 import datetime as dt
 import json
 import pathlib
+import re
 import shutil
 import subprocess
 import sys
@@ -100,7 +101,7 @@ def page(runs, single=None, then=""):
     a = js.index("  async function farOut() {")
     body = js[a:js.index("\n  }\n", a) + 5]
     j = {"places": {c: {"usual": p["usual"]} for c, p in ar.PLACES.items()}, "members": ar.MEMBERS, "runs": runs, "single": single}
-    code = """let chips; const draws = [], innerWidth = 1200, mt = (d) => d.toISOString(), getComputedStyle = () => ({ paddingLeft: "16px", paddingRight: "16px" }), el = { hidden: true, innerHTML: "", clientWidth: 1100, isConnected: true }, $ = () => el,
+    code = """let chips; const draws = [], innerWidth = 1200, mt = (d) => d.toISOString(), getComputedStyle = () => ({ paddingLeft: "16px", paddingRight: "16px" }), el = { hidden: true, innerHTML: "", clientWidth: 1100, isConnected: true, querySelectorAll: () => [] }, $ = () => el,
       getJSON = async () => JSON.parse(require("fs").readFileSync(0)), day = (s) => new Date(s + "T12:00Z"), wd = (s) => "Day", md = (s) => s.slice(5), num = (s) => String(+s.slice(8)),
       esc = (s) => s, zrun = (t) => t, runChips = (el, list, on, pick) => (chips = { list, on, pick }),
       mtDay = (t) => new Date(t).toLocaleDateString("en-CA", { timeZone: "America/Denver" }),
@@ -118,30 +119,39 @@ def test_the_page():
     runs = lambda new, old: {n: {now: new[n]} | ({was: old[n]} if old else {}) for n in ar.MEMBERS}
     assert page({}) is None and page({"European": {now: kept(30)["European"]}}) is None    # none yet, or not all three
     got = page(runs(kept(30), None))
-    assert got.count("Likely <b>20 to 40\"</b> by Day 01-08") == 2 and "before had" not in got and "NaN" not in got and "undefined" not in got
+    # sizes 10 to 50 in turn: 51 members average 29.8, 31 average 29.0, so the three together 29.6
+    assert got.count("Likely <b>20 to 40\"</b> by Day 01-08, average 30\"") == 2 and got.count("Starts with the next run.") == 2 and "NaN" not in got and "undefined" not in got
     assert got.count("<dd>20–40\"</dd>") == 6                                             # each model's own likely range, two places
     # step 30 ends at 00z Jan 1, 5 pm on Dec 31: all of it in that day's box
-    assert got.count('Day 31<b>30"</b><small>20–40"</small>') == 2 and got.count("Day 30<b>–</b>") == 2 and got.count("Day 1<b>–</b>") == 2
-    # every run has 14 whole days, in summer time too (a day then starts right on a step)
-    for run in ("2026-12-24T00:00Z", "2027-03-05T12:00Z", "2027-03-14T12:00Z", "2027-03-20T00:00Z", "2027-04-10T12:00Z"):
-        assert page({n: {run: kept(30)[n]} for n in ar.MEMBERS}).count("Total by the end") == 28, run
+    assert got.count('Day 31<b>30"</b><small>10–50"</small>') == 2 and got.count("Day 30<b>–</b>") == 2 and got.count("Day 1<b>–</b>") == 2
+    # a drop-down an ensemble, closed, with every member's line at both places
+    assert got.count("<details") == 3 and " open>" not in got and got.count("<path") == 2 * sum(ar.MEMBERS.values()) + 2 * (3 + 3) * 2
+    # snow in every step: the boxes add up to the total, the first and last hours included, in winter and in summer time
+    steady = {n: {c: [[round(i * (5 + k % 7)) for i in range(61)] for k in range(m)] for c in ar.PLACES} for n, m in ar.MEMBERS.items()}
+    for run in ("2026-12-24T00:00Z", "2026-12-24T12:00Z", "2027-03-05T12:00Z", "2027-03-14T12:00Z", "2027-03-20T00:00Z", "2027-04-10T12:00Z"):
+        html = page({n: {run: steady[n]} for n in ar.MEMBERS})
+        for part in html.split('class="boxes"')[1:]:
+            day = [int(x) for x in re.findall(r'<b>(\d+)"</b><small>', part.split("</svg>")[0])]
+            assert len(day) == 16 and sum(day) == int(re.search(r"Adds up to (\d+)", html)[1]), (run, day)
     # the run 12 hours before had the same storm (its step 32) at half the size
     both = runs(kept(30), kept(32, .5))
-    assert page(both).count('this run has 30". The run before had 15".') == 2
+    row = lambda *v: "".join(f'<td class="n">{x}"</td>' for x in v)
+    new = page(both)
+    assert new.count(row(15, 30) + '<td class="n"><b>↑ Up 15"</b>') == 4 and new.count(row(15, 29) + '<td class="n"><b>↑ Up 14"</b>') == 2
     old = page(both, then="chips.pick(1)")
-    assert old.count("Likely <b>10 to 20\"") == 2 and "before had" not in old
+    assert old.count("Likely <b>10 to 20\"") == 2 and old.count("This is the oldest run kept.") == 2
     dry = page(runs(kept(61), None))
     assert dry.count("Likely <b>0 to 0\"") == 2 and "NaN" not in dry
     one = lambda run, n=61: page(runs(kept(30), None), {"run": run, "sum": {c: list(range(n)) for c in ar.PLACES}})
     says = lambda v: f'single run, {{}}</small></div><div class="mid"><b>{v}"</b>'
     assert one(now).count(says(60).format(now)) == 2
-    assert one("2026-12-25T00:00Z").count(says(58).format("2026-12-25T00:00Z")) == 2       # a newer run: its first 14.5 days
+    late = one("2026-12-25T00:00Z")                                                        # a newer run: its first 14.5 days
+    assert late.count(says(58).format("2026-12-25T00:00Z")) == 2 and late.count("<dt>From</dt>") == 2 and "<dt>From</dt>" not in one(now)
     # step 7 ends the first whole day, Dec 25: hour 42 of this run, hour 30 (5 steps) of the newer one
-    assert one("2026-12-25T00:00Z").count('European single run: 5"') == 2 and one(now).count('European single run: 7"') == 2
-    assert one("2026-12-25T00:00Z").count("<dt>From</dt>") == 2 and "<dt>From</dt>" not in one(now)
+    assert late.count('European deterministic: 5"') == 2 and one(now).count('European deterministic: 7"') == 2
     assert one(was).count(says(58).format(was)) == 2                                       # an older one, from this run's start
-    assert "total snow map" in one(now) and "total snow map" not in one("2026-12-22T12:00Z")
-    assert "single run," not in one("2026-12-22T12:00Z")                                   # too old to set beside it
+    far = one("2026-12-22T12:00Z")                                                         # too old to set beside it
+    assert "total snow map" in one(now) and "control run" in one(now) and "total snow map" not in far and "deterministic" not in far
     assert one(now, 41).count("<dt>Through</dt><dd>Day 01-03</dd>") == 2                   # it stops early
 
 

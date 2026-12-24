@@ -938,8 +938,10 @@
   <section class="band${D.brief.url ? ` two"><div class="md"><h2>What our brief says</h2><br>${OLD ? thatBrief() : markdown(D.brief.picture)}</div>` : `">`}<div><h2>What the national centers say</h2><br>${says(E)}</div></section>`;
   }
   /* Snow for the next 15 days at Alta/Snowbird and Jackson, model by model (radar.json; how the snow is worked out: pipeline/app_radar.py): each model's
-     range as a bar, snow by day in boxes, and one line a model for when it adds up. It shows the newest run all three ensembles have, so that none is
-     newer than another. Both places share one scale. "All models" weighs the ensembles alike, though the American has fewer members. */
+     range as a bar, snow by day in boxes, one line a model for when it adds up, and each ensemble's members in a drop-down. Averages, not middles, so that the
+     days add up to the total. It shows the newest run all three ensembles have, so that none is
+     newer than another. Both places share one scale. The three ensembles weigh alike, though the American has fewer members.
+     The deterministic run (once HRES) has been the ensemble's control run too since ECMWF's May 2026 upgrade, so it is one of the 51, at 9 km. */
   async function farOut() {
     const el = $("#farout");
     let r;
@@ -955,7 +957,8 @@
       PLACE = { CLN: "Alta/Snowbird", JHRV: "Jackson Hole" },
       STEP = 6 * 36e5,
       LAST = 60,
-      Q = [0.25, 0.5, 0.75];
+      DET = "European deterministic";
+    const mean = (v) => v.reduce((a, b) => a + b, 0) / v.length;
     let run = 0;
     /* the value a share q of all runs stay under: values is one list a model */
     const share = (values, q) => {
@@ -965,13 +968,16 @@
     };
     const inches = (t, c, i, from = 0) => names.map((n) => r.runs[n][t][c].map((m) => (m[i] - (from == null ? 0 : m[from])) / 10));
     const range = (q, unit = '"') => `${Math.round(q[0])}–${Math.round(q[1])}${unit}`;
-    /* the newest European single run, beside an ensemble run within 12 hours of it (older ones start too far back), counted from that run's start */
+    /* the newest deterministic run, beside an ensemble run within 12 hours of it (older ones start too far back), counted from that run's start */
     const lone = (t, c) => {
       const off = r.single ? (Date.parse(t) - Date.parse(r.single.run)) / STEP : 9,
         sum = r.single?.sum[c];
       if (Math.abs(off) > 2 || !sum) return [];
       return Array.from({ length: LAST + 1 }, (_, i) => [i, sum[i + off] - (off > 0 ? sum[off] : 0)]).filter(([, v]) => !isNaN(v));
     };
+    /* the average of one ensemble, or of the three, in inches after i steps */
+    const avg = (n, t, c, i) => mean(r.runs[n][t][c].map((m) => m[i])) / 10,
+      all = (t, c, i) => mean(names.map((n) => avg(n, t, c, i)));
     const bars = (t, c, top, step) => {
       const p = (v) => Math.max(0, Math.min(100, (100 * v) / top)),
         one = lone(t, c),
@@ -981,13 +987,13 @@
   <div class="plot">${ticks.map((v) => `<i class="tick" style="left:${p(v)}%"></i>`).join("")}${marks}<i class="m" style="left:${p(mid)}%"></i></div>`;
       return `<div class="models">${names
         .map((n) => {
-          const [a, b, mid, d, e] = [0.1, 0.25, 0.5, 0.75, 0.9].map((q) => share([r.runs[n][t][c].map((m) => m[LAST] / 10)], q));
+          const [a, b, d, e] = [0.1, 0.25, 0.75, 0.9].map((q) => share([r.runs[n][t][c].map((m) => m[LAST] / 10)], q));
           return line(
             COLOR[n],
             n,
-            `ensemble of ${r.members[n]}`,
-            mid,
-            "middle",
+            `${r.members[n]} members, ${zrun(t)}`,
+            avg(n, t, c, LAST),
+            "average",
             `<i class="w" style="left:${p(a)}%;width:${p(e) - p(a)}%"></i><i class="b" style="left:${p(b)}%;width:${p(d) - p(b)}%"></i>`,
             `<div><dt class="b">Likely</dt><dd>${range([b, d])}</dd></div><div><dt class="w">Possible</dt><dd>${range([a, e])}</dd></div>`,
           );
@@ -996,7 +1002,7 @@
         one.length
           ? line(
               "var(--ink)",
-              "European",
+              DET,
               `single run, ${zrun(r.single.run)}`,
               one.at(-1)[1],
               "total",
@@ -1018,38 +1024,46 @@
       for (let i = first; i + 4 <= LAST; i += 4) out.push([i, mtDay(at + i * STEP + 12 * 36e5)]);
       return out;
     };
-    const boxes = (t, c) =>
-      `<div class="boxes" style="--n:7">${daysOf(t)
-        .map(([i, d]) => {
-          const [lo, mid, hi] = Q.map((q) => share(inches(t, c, i + 4, i), q)),
-            wet = Math.round(hi) >= 1;
-          return `<div${wet ? ` class="wet" style="--q:${Math.min(100, Math.round(12 + mid * 9))}%"` : ""}>${wd(d)} ${num(d)}<b>${wet ? `${Math.round(mid)}"` : "–"}</b>${wet ? `<small>${range([lo, hi])}</small>` : ""}</div>`;
+    /* The run's first and last hours get a box too, and the rounding is carried along, so that the boxes add up to the 15-day average. */
+    const boxes = (t, c) => {
+      const cuts = daysOf(t).map(([i]) => i),
+        ends = [0, ...cuts, cuts.at(-1) + 4, LAST];
+      return `<div class="boxes" style="--n:8">${ends
+        .slice(1)
+        .map((to, k) => {
+          const from = ends[k],
+            d = mtDay(Date.parse(t) + ((from + to) / 2) * STEP),
+            snow = Math.round(all(t, c, to)) - Math.round(all(t, c, from)),
+            [lo, hi] = [0.1, 0.9].map((q) => share(inches(t, c, to, from), q)),
+            wet = snow > 0 || Math.round(hi) >= 1;
+          return `<div${wet ? ` class="wet" style="--q:${Math.min(100, 12 + snow * 9)}%"` : ""}>${wd(d)} ${num(d)}<b>${wet ? `${snow}"` : "–"}</b>${wet ? `<small>${range([lo, hi])}</small>` : ""}</div>`;
         })
         .join("")}</div>`;
-    const lines = (t, c, top, step) => {
+    };
+    /* running totals: thick = [{n, c, m: [[step, inches]], dash}], each named at its right end; thin = one ensemble's members in its color */
+    const lines = (t, c, top, step, thick, thin) => {
       const wide = innerWidth > 860, // where app.css puts the two places side by side
         pad = getComputedStyle(el),
         room = el.clientWidth - parseFloat(pad.paddingLeft) - parseFloat(pad.paddingRight),
         W = Math.max(280, (room - (wide ? 48 : 0)) / (wide ? 2 : 1)),
         L = 34,
-        R = 134,
+        R = 114,
         H = 210,
         x = (i) => L + ((W - L - R) * i) / LAST,
         y = (v) => 10 + (H - 10) * (1 - v / top),
+        id = `far-${c}-${thin ? names.indexOf(thick[0].model) : "all"}`,
         path = (m) => m.map(([i, v], k) => `${k ? "L" : "M"}${x(i).toFixed(1)} ${y(v).toFixed(1)}`).join(""),
-        mids = names.map((n) => Array.from({ length: LAST + 1 }, (_, i) => [i, share([r.runs[n][t][c].map((m) => m[i] / 10)], 0.5)])),
-        one = lone(t, c),
-        ends = names.map((n, k) => ({ n, v: mids[k][LAST][1], c: COLOR[n] }));
-      if (one.length) ends.push({ n: "European single run", v: one.at(-1)[1], c: "var(--ink)", dash: true });
-      ends.sort((p, q) => q.v - p.v).forEach((e, i, a) => (e.y = i ? Math.max(y(e.v), a[i - 1].y + 17) : y(e.v)));
-      const over = Math.max(0, ends.at(-1).y - H);
-      return `<svg width="${W}" height="${H + 44}" role="img" aria-label="Running snow total for 15 days, one line a model">
+        ends = thick.map((e) => ({ ...e, v: e.m.at(-1)[1] }));
+      ends.sort((p, q) => q.v - p.v).forEach((e, i, a) => (e.y = i ? Math.max(y(e.v), a[i - 1].y + 27) : y(e.v)));
+      const over = Math.max(0, ends.at(-1).y + 13 - H);
+      return `<svg width="${W}" height="${H + 44}" role="img" aria-label="Running snow total for 15 days, ${thin ? `${thin.length} members of the ${thick[0].model} ensemble and their average` : "one line a model"}">
+  <clipPath id="${id}"><rect x="${L}" y="4" width="${W - L - R}" height="${H}"/></clipPath>
   ${Array.from({ length: Math.floor(top / step) + 1 }, (_, k) => k * step)
     .map((v) => `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${v}"</text>`)
     .join("")}
-  ${mids.map((m, k) => `<path d="${path(m)}" fill="none" stroke="var(--bg)" stroke-width="6" stroke-linejoin="round"/><path d="${path(m)}" fill="none" stroke="${COLOR[names[k]]}" stroke-width="3" stroke-linejoin="round"/>`).join("")}
-  ${one.length ? `<path d="${path(one)}" fill="none" stroke="var(--ink)" stroke-width="2" stroke-dasharray="5 4"/>` : ""}
-  ${ends.map((e) => `<g transform="translate(${W - R + 4} ${e.y - over})"><line x2="10" y1="0" y2="0" stroke="${e.c}" stroke-width="3"${e.dash ? ' stroke-dasharray="4 2"' : ""}/><text x="14" y="4" class="v" style="font-size:12px">${e.n}</text></g>`).join("")}
+  ${thin ? `<g fill="none" stroke="${thick[0].c}" stroke-width="1" opacity=".35" clip-path="url(#${id})">${thin.map((m) => `<path d="${path(m.map((v, i) => [i, v / 10]))}"/>`).join("")}</g>` : ""}
+  ${thick.map((e) => `<path d="${path(e.m)}" fill="none" stroke="var(--bg)" stroke-width="6" stroke-linejoin="round"/><path d="${path(e.m)}" fill="none" stroke="${e.c}" stroke-width="${e.dash ? 2 : 3}"${e.dash ? ' stroke-dasharray="5 4"' : ""} stroke-linejoin="round"/>`).join("")}
+  ${ends.map((e) => `<g transform="translate(${W - R + 4} ${e.y - over})"><line x2="10" y1="0" y2="0" stroke="${e.c}" stroke-width="3"${e.dash ? ' stroke-dasharray="4 2"' : ""}/><text x="14" y="4" class="v" style="font-size:12px">${e.short || e.n}</text><text x="14" y="16" style="font-size:11px">${zrun(e.run)}</text></g>`).join("")}
   ${daysOf(t)
     .map(([i, d], k) => {
       const w = x(4) - x(0),
@@ -1058,42 +1072,70 @@
         bold = [0, 6].includes(day(d).getDay()) ? ' class="v"' : "";
       return `${named ? `<text x="${mid}" y="${H + 20}" text-anchor="middle"${bold}>${wd(d)[0]}</text><text x="${mid}" y="${H + 35}" text-anchor="middle"${bold}>${num(d)}</text>` : ""}
   <rect x="${x(i)}" width="${w}" y="0" height="${H + 40}" fill="transparent" data-tip="${esc(
-    `<b>Total by the end of ${wd(d)} ${md(d)}</b>${[...names.map((n, k) => [n, mids[k][i + 4][1]]), ...one.filter(([j]) => j === i + 4).map(([, v]) => ["European single run", v])].map(([n, v]) => `${n}: ${Math.round(v)}"`).join("<br>")}`,
+    `<b>Total by the end of ${wd(d)} ${md(d)}</b>${thick
+      .flatMap((e) => e.m.filter(([j]) => j === i + 4).map(([, v]) => `${e.n}: ${Math.round(v)}"`))
+      .concat(thin ? [`Lowest: ${Math.round(Math.min(...thin.map((m) => m[i + 4])) / 10)}"`, `Highest: ${Math.round(Math.max(...thin.map((m) => m[i + 4])) / 10)}"`] : [])
+      .join("<br>")}`,
   )}"/>`;
     })
     .join("")}</svg>`;
     };
+    const line = (n, t, c) => Array.from({ length: LAST + 1 }, (_, i) => [i, avg(n, t, c, i)]),
+      open = new Set(); // the drop-downs that stay open when another run is picked
     const paint = () => {
       const t = runs[run],
         end = (c, q) => Math.round(share(inches(t, c, LAST), q)),
         far = Math.max(...Object.keys(PLACE).flatMap((c) => [...names.map((n) => share([r.runs[n][t][c].map((m) => m[LAST] / 10)], 0.9)), lone(t, c).at(-1)?.[1] || 0])),
-        step = [2, 5, 10, 20, 50].find((v) => far / v <= 6) || 100,
-        top = Math.max(step * 2, step * Math.ceil(far / step)),
+        scale = (far) => ((step) => [Math.max(step * 2, step * Math.ceil(far / step)), step])([2, 5, 10, 20, 50].find((v) => far / v <= 6) || 100),
+        [top, step] = scale(far),
+        /* the members' own scale, the same in every drop-down; the wildest 2% run off the top */
+        wide = scale(Math.max(...Object.keys(PLACE).flatMap((c) => names.map((n) => share([r.runs[n][t][c].map((m) => m[LAST] / 10)], 0.98))))),
         last = mtDay(Date.parse(t) + LAST * STEP);
-      /* how the same days looked in the runs before: up to the hour the oldest of them reaches */
-      const held = (c) => {
-        const back = runs.slice(run, run + 4);
-        if (back.length < 2) return "";
-        const until = Date.parse(back[back.length - 1]) + LAST * STEP,
+      /* each ensemble's average for the same days in this run and the two before it: from this run's start to the last hour the oldest of them reaches */
+      const trends = (c) => {
+        const back = runs.slice(run, run + 3).reverse();
+        if (back.length < 2) return `<p class="cap">Trend</p><p class="small" style="margin:0">${runs.length > 1 ? "This is the oldest run kept." : "Starts with the next run."}</p>`;
+        const until = Date.parse(back[0]) + LAST * STEP,
           from = Date.parse(t),
-          total = back.map((b) => Math.round(share(inches(b, c, (until - Date.parse(b)) / STEP, (from - Date.parse(b)) / STEP), 0.5)));
-        return ` For the days up to ${wd(mtDay(until))} ${md(mtDay(until))}, this run has ${total[0]}". The ${back.length === 2 ? "run" : `${["two", "three"][back.length - 3]} runs`} before had ${total.slice(1).map((v) => `${v}"`).join(", ").replace(/, ([^,]*)$/, " and $1")}.`;
+          total = (n, b) => Math.round(avg(n, b, c, (until - Date.parse(b)) / STEP) - avg(n, b, c, (from - Date.parse(b)) / STEP));
+        return `<p class="cap">Trend: the same days in the last ${back.length} runs, through ${wd(mtDay(until))} ${md(mtDay(until))}</p>
+  <table class="tbl trends"><thead><tr><th></th>${back.map((b) => `<th class="n">${zrun(b)}</th>`).join("")}<th class="n">Change</th></tr></thead><tbody>${names
+    .map((n) => {
+      const v = back.map((b) => total(n, b)),
+        by = v.at(-1) - v[0],
+        still = Math.abs(by) < Math.max(2, 0.1 * Math.max(...v)); // under a tenth is no trend
+      return `<tr><td><i style="background:${COLOR[n]}"></i>${n}</td>${v.map((x) => `<td class="n">${x}"</td>`).join("")}<td class="n"><b>${still ? "Steady" : `${by > 0 ? "↑ Up" : "↓ Down"} ${Math.abs(by)}"`}</b></td></tr>`;
+    })
+    .join("")}</tbody></table>`;
       };
       el.innerHTML = `<h2>Snow for the next 15 days</h2><p class="sub">Bars that line up mean the models agree. A long bar means that model disagrees with itself. Low confidence past a week.</p><div class="runs"></div>
   <div class="two" style="margin-top:18px">${Object.entries(PLACE)
     .map(
       ([c, name]) =>
-        `<div class="far"><h3>${name}</h3><p>Likely <b>${end(c, 0.25)} to ${end(c, 0.75)}"</b> by ${wd(last)} ${md(last)}, all models together. A normal 15 days in winter brings about ${r.places[c].usual}".${held(c)}</p>
+        `<div class="far"><h3>${name}</h3><p>Likely <b>${end(c, 0.25)} to ${end(c, 0.75)}"</b> by ${wd(last)} ${md(last)}, average ${Math.round(all(t, c, LAST))}". A normal 15 days in winter brings about ${r.places[c].usual}".</p>
   <p class="cap">15-day total, model by model</p>${bars(t, c, top, step)}
-  <p class="cap">Snow each day, all models together, likely range below</p>${boxes(t, c)}
-  <p class="cap">When it adds up, middle of each model</p>${lines(t, c, top, step)}</div>`,
+  <p class="cap">Snow each day, average of the three ensembles, ${zrun(t)}, possible range below. Adds up to ${Math.round(all(t, c, LAST))}"</p>${boxes(t, c)}
+  <p class="cap">When it adds up, average of each ensemble</p>${lines(t, c, top, step, [
+    ...names.map((n) => ({ n, run: t, c: COLOR[n], m: line(n, t, c) })),
+    ...(lone(t, c).length ? [{ n: DET, short: "Deterministic", run: r.single.run, c: "var(--ink)", m: lone(t, c), dash: true }] : []),
+  ])}
+  ${trends(c)}</div>`,
     )
     .join("")}</div>
-  <p class="small">Likely is the middle half of an ensemble, possible is eight in ten of it. All snow uses the Utah ratio. The models' own water is far too low for the Wasatch and a little low for the Tetons, so it is raised to what gauges at Alta and on Teton Pass caught in the last three winters.${lone(t, "CLN").length ? " The total snow map above shows the single run as it comes, so its number at Alta is about half of this one." : ""}</p>`;
+  <div class="every">${names
+    .map(
+      (n) =>
+        `<details data-model="${n}"${open.has(n) ? " open" : ""}><summary>${n} ensemble, ${zrun(t)}, all ${r.members[n]} members</summary><div class="two">${Object.entries(PLACE)
+          .map(([c, name]) => `<div class="far"><p class="cap">${name}, each thin line one member</p>${lines(t, c, ...wide, [{ n: "Average", model: n, run: t, c: COLOR[n], m: line(n, t, c) }], r.runs[n][t][c])}</div>`)
+          .join("")}</div></details>`,
+    )
+    .join("")}</div>
+  <p class="small">${lone(t, "CLN").length ? "The European deterministic run is ECMWF's one high-resolution (9 km) forecast, long called HRES. Since May 2026 it is also the ensemble's control run. " : ""}Likely is the middle half of an ensemble, possible is eight in ten of it. All snow uses the Utah ratio. The models' own water is far too low for the Wasatch and a little low for the Tetons, so it is raised to what gauges at Alta and on Teton Pass caught in the last three winters.${lone(t, "CLN").length ? " The total snow map above shows the deterministic run as it comes, so its number at Alta is about half of this one." : ""}</p>`;
       runChips(el, runs, run, (i) => {
         run = i;
         paint();
       });
+      el.querySelectorAll(".every details").forEach((x) => x.addEventListener("toggle", () => open[x.open ? "add" : "delete"](x.dataset.model)));
       el.hidden = false;
     };
     el.hidden = false;

@@ -834,7 +834,7 @@ footer p {
 }
 .models {
   display: grid;
-  grid-template-columns: 128px 44px minmax(0, 1fr) 152px;
+  grid-template-columns: 132px 50px minmax(0, 1fr) 152px;
   grid-auto-flow: dense;
   column-gap: 12px;
   align-items: center;
@@ -844,7 +844,8 @@ footer p {
   font-size: 14px;
   line-height: 1.2;
 }
-.models h4 i {
+.models h4 i,
+.trends i {
   display: inline-block;
   width: 10px;
   height: 10px;
@@ -904,6 +905,16 @@ footer p {
 .models .plot .m {
   top: 8px;
 }
+.every {
+  margin-top: 26px;
+}
+.every details {
+  margin: 0;
+  border-top: 1px solid var(--line);
+}
+.every .cap {
+  margin-top: 4px;
+}
 .models .axis {
   position: relative;
   grid-column: 3;
@@ -928,6 +939,9 @@ footer p {
 }
 .far .boxes small {
   font-size: 12px;
+}
+.trends {
+  width: 100%;
 }
 @media (max-width: 1100px) {
   .models {
@@ -958,6 +972,17 @@ footer p {
   }
 }
 @media (max-width: 560px) {
+  .far .trends th,
+  .far .trends td {
+    padding-left: 2px;
+    padding-right: 2px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  .far .boxes div,
+  .far .boxes small {
+    font-size: 11px;
+  }
   .key {
     font-size: 11px;
   }
