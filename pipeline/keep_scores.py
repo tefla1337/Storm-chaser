@@ -17,14 +17,17 @@ copy: to obs/<same path> on runs-<season>, at most one commit a UTC day and none
 overwritten in place: that branch is never force-pushed, so its commits are the dated copies. Nothing is deleted there.
 obs/copied.txt holds the time of the last copy (check_freshness.py reads it). Restoring: pipeline/README.md, "Data-branch guard".
 
-guard: compares scores/ with what the checkout's commit holds. A ledger (.csv) must still begin with every row it had (the
-header may gain columns), a .json must still hold every key, a look (.md) must be unchanged. If one does not, scores/ and
+guard: compares scores/ with what the checkout's commit holds. A ledger (.csv) must still begin with every row it had, read
+by column name, so columns may be added anywhere; a .json must still hold every key, a look (.md) must be unchanged. If one does not, scores/ and
 the pages made from it go back to the published ones, `shrunk=true` goes to GITHUB_OUTPUT and the exit code stays 0:
 obs.yml publishes the SNOTEL data with the last good scorecard and then ends red. Replayed over the 77 force-pushes of
-obs from Dec 12 to 24 2026: it would never have fired. A deliberate rewrite of a ledger has to change this rule first.
+obs from Dec 12 to 24 2026: it would never have fired. A run that is whole again passes by itself. A deliberate removal
+of rows, columns or entries would be put back on every run until the published file is changed the same way: CLEAR, printed with the error, says how.
 """
+import csv
 import datetime as dt
 import fnmatch
+import io
 import json
 import os
 import pathlib
@@ -38,6 +41,9 @@ KEPT = LEDGERS + ("aspen/*.csv",)
 REBUILT = ("scores/scored*.csv", "scores/standing_rows.csv", "scores/utah-rrfs-counts.csv")   # test_keep_scores.py: every file is in one list
 PAGES = ("latest/scorecard.md", "latest/utah-rrfs.md")
 STAMP = "obs/copied.txt"
+CLEAR = ("If the loss is a fault, fix the scorer: the next whole run passes by itself. If the change is meant, every run stays red until the published file has it: with no "
+         "obs run in progress, check out the `obs` branch, make the same change by hand in each file named above, commit it on top and push without force. "
+         "The next run compares with that commit. The older rows stay in obs/ on runs-<season>.")
 
 
 def matching(paths, patterns):
@@ -65,9 +71,16 @@ def lost(name, old, new):
         return f"lost {gone} of {len(was)} entries" if gone else ""
     if name.endswith(".md"):
         return "" if new == old else "changed"
-    rows, now = old.partition(b"\n")[2], new.partition(b"\n")[2]
-    if not now.startswith(rows):
-        return "lost or changed rows ({} lines before, {} now)".format(rows.count(b"\n"), now.count(b"\n"))
+    (head, _, rows), (head2, _, now) = old.partition(b"\n"), new.partition(b"\n")
+    if head2.startswith(head.rstrip(b"\r")) and now.startswith(rows):
+        return ""   # rows only added at the end
+    was, has = (csv.DictReader(io.StringIO(b.decode("utf-8", "replace"), newline="")) for b in (old, new))
+    gone = [c for c in was.fieldnames or [] if c not in (has.fieldnames or [])]
+    if gone:
+        return f"lost the column(s) {', '.join(gone)}"
+    a, b = list(was), list(has)   # a row written before a column was added has no value there, or an empty one
+    if len(b) < len(a) or any((y.get(c) or "") != (v or "") for x, y in zip(a, b) for c, v in x.items()):
+        return f"lost or changed rows ({len(a)} rows before, {len(b)} now)"
     return ""
 
 
@@ -120,6 +133,8 @@ def main(argv, now=None):
         bad = guard(argv[1])
         for name, why in bad:
             print(f"::error::{name} {why}; this run's scores are not published, the last good ones stay")
+        if bad:
+            print(CLEAR)
         if bad and os.environ.get("GITHUB_OUTPUT"):
             with open(os.environ["GITHUB_OUTPUT"], "a") as f:
                 f.write("shrunk=true\n")

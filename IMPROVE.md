@@ -176,6 +176,7 @@ process, advocate.
 - [build] **Run health.** The Dec 19 brief quoted Monday's gusts as Tuesday's and AIGEFS sat on 12z Dec 16 unflagged:
   fixed in PR 86 (merged Dec 21). Left: no afternoon update on `main` for Dec 20 (17:17 look, daily through Jan 3); the Fri
   Dec 18 Aspen check is past due (`TODO.md`). (Claude review, Dec 20)
+- [build] **The 90 s try limit on the SNOTEL fetch may cut off a slow but complete answer.** Since it went in, 23 of 24 fetches took 4-37 s and one was cut off on all three tries (Dec 22 04:42Z), not known whether an answer was coming; before it, one good fetch of three requests took 206 s with no error (Dec 19 22:05Z). Proposal: 150 s a try if a second fetch is lost this way. (Claude, Dec 24)
 - [build] **An hourly check can miss a GEFS 18z run that Open-Meteo shows only briefly.** The runs-saved alarm now reads what was posted from the flow
   logs, so a run no check saw counts as never posted. On Dec 24 only two checks saw the Dec 23 18z GEFS (03:48 and 04:17Z); it was saved. Proposal:
   nothing until the alarm's line says a GEFS 18z was "not posted" twice in a week; then check more often from 01 to 05Z. (Claude, Dec 24)

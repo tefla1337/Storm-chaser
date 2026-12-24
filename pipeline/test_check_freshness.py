@@ -203,11 +203,27 @@ def fake_logs(path, jq, tries=3):
 
 
 cf.gh = fake_logs
-got = cf.flow_checks(parse("2026-12-17T00:00:00Z"))
+with contextlib.redirect_stdout(io.StringIO()) as told:
+    got = cf.flow_checks(parse("2026-12-17T00:00:00Z"))
+assert "read 101 of 102 logs" in told.getvalue()
 assert set(got) == set(CADENCE) and {len(v) for v in got.values()} == {101}
-cf.gh = lambda path, jq, tries=3: None
-assert cf.flow_checks(parse("2026-12-17T00:00:00Z")) == {}
+for answer, told_as in ((lambda path, jq, tries=3: None, "read 0 of 0 logs"),
+                        (lambda path, jq, tries=3: None if path.endswith("/logs") else fake_logs(path, jq), "read 0 of 102 logs")):    # the second: a token refused the logs
+    cf.gh = answer
+    with contextlib.redirect_stdout(io.StringIO()) as told:
+        assert cf.flow_checks(parse("2026-12-17T00:00:00Z")) == {}
+    assert told_as in told.getvalue()
 cf.gh = was
+# a log that is not valid UTF-8 is still read: the real gh() against a stand-in `gh` command
+with tempfile.TemporaryDirectory() as tmp:
+    with open(os.path.join(tmp, "log"), "wb") as f:
+        f.write(b"\xff\xfe bad\n" + log[1:].encode())
+    with open(os.path.join(tmp, "gh"), "w") as f:
+        f.write(f"#!/bin/sh\ncat '{tmp}/log'\n")
+    os.chmod(os.path.join(tmp, "gh"), 0o755)
+    path, os.environ["PATH"] = os.environ["PATH"], tmp + os.pathsep + os.environ["PATH"]
+    assert cf.posted_in(cf.gh("x", None, tries=1)) == cf.posted_in(log) != []
+    os.environ["PATH"] = path
 
 # a day is not counted until 18 h after its 18z: runs not yet due are never missing
 assert short(archive(full, **{IFS: {18: ["18"], 19: ["18"]}}), "2026-12-20T11:59:00Z") == []
@@ -215,8 +231,16 @@ assert short(archive(range(10, 21)) | {IFS: archive(full)[IFS]}, "2026-12-21T11:
 # old gaps clear after one full day
 gap = {IFS: {d: ["18"] for d in range(10, 19)}}
 assert short(archive(full, **gap), "2026-12-19T12:00:00Z") == [IFS] and short(archive(full, **gap), late) == []
-# AIGEFS is held to all four like the rest: only the logs can excuse a run
-assert short(archive(full, **{AIG: {18: ["00"], 19: ["18"]}}), late) == [AIG]
+# AIGEFS is held to all four like the rest once any log can be read: only the logs can excuse a run
+one = archive(full, **{AIG: {18: ["18"], 19: ["18"]}})
+some = lambda since: {IFS: [(parse("2026-12-19T04:17:00Z"), "2026121818")]}   # noqa: E731
+assert short(one, late, some) == [AIG]
+# no log readable at all (a refused token): AIGEFS as before Dec 24, under three on both of the last two days; the others as strict as ever; a warning
+assert short(one, late) == [] == short(archive(full, **{AIG: {17: ["00", "18"], 19: ["00", "18"]}}), late)
+assert short(archive(full, **{AIG: {18: ["00", "18"], 19: ["12", "18"]}}), late) == [AIG]
+assert short(archive(full, **{AIG: {18: ["18"], 19: ["18"]}, IFS: {18: ["18"], 19: ["18"]}}), late) == [IFS]
+warned = lambda *a: [l for l in check_cadence(one, parse(late), *a)[0] if l.startswith("::warning::") and "NO FLOW LOG COULD BE READ" in l]   # noqa: E731
+assert len(warned()) == 1 and not warned(some)
 assert short(archive(full, **{WN2: {18: ["12"], 19: ["00"]}}), late) == [WN2]
 # before the archive began, and on its part first day, nothing is missing
 assert short(archive([18, 19]), late) == [] and short({}, late) == []

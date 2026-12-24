@@ -62,6 +62,14 @@ for n in named:
 assert ks.lost("x.csv", b"h\n1\n2\n", b"h\n1\n2\n3\n") == "" == ks.lost("x.csv", b"h\n1\n", b"h,new\n1\n")      # rows or a column added
 for new in (None, b"", b"h\n", b"h\n1\n", b"h\n2\n1\n", b"h\n1\n9\n3\n"):
     assert ks.lost("x.csv", b"h\n1\n2\n", new), new
+# a column added at the end or in the middle, with every old row rewritten, is no loss; a dropped column, or a changed value beside a new column, is
+LOOKS = b"date,kind,note\n2027-01-31,first,\"a, b\"\n2027-03-31,second\n"
+for new in (b"date,kind,note,extra\n2027-01-31,first,\"a, b\",\n2027-03-31,second,,\n2027-04-30,last,c,1\n", b"date,extra,kind,note\r\n2027-01-31,,first,\"a, b\"\r\n2027-03-31,,second,\r\n"):
+    assert ks.lost("scores/utah-rrfs-looks.csv", LOOKS, new) == "", new
+for new in (b"date,kind\n2027-01-31,first\n2027-03-31,second\n", b"date,kind,note,extra\n2027-01-31,FIRST,\"a, b\",\n2027-03-31,second,,\n", b"date,kind,note,extra\n2027-01-31,first,\"a, b\",\n",
+            b"date,kind,note,extra\n2027-03-31,second,,\n2027-01-31,first,\"a, b\",\n"):
+    assert ks.lost("scores/utah-rrfs-looks.csv", LOOKS, new), new
+assert ks.lost("x.csv", b"h\r\n1,5\r\n", b"h,new\r\n1,5\r\n2,6\r\n") == ""      # score_forecasts.py's upgrade_header: the header alone changes
 assert ks.lost("x.json", b'{"a": 1}', b'{"a": 2, "b": 1}') == "" == ks.lost("x.json", b"{oops", b"{}")
 for new in (None, b"", b'{"a": ', b"{}", b'{"b": 1}'):
     assert ks.lost("x.json", b'{"a": 1}', new), new
@@ -88,12 +96,29 @@ with tempfile.TemporaryDirectory() as t:
     put(obs, {"scores/ledger.csv": "key,nbm\n", "scores/new_ledger.csv": "k\n1\n"})
     os.environ["GITHUB_OUTPUT"] = str(t / "out")
     code, said = quiet("guard", obs)
-    assert code == 0 and "::error::scores/ledger.csv lost or changed rows (2 lines before, 0 now)" in said and (t / "out").read_text() == "shrunk=true\n"
+    assert code == 0 and "::error::scores/ledger.csv lost or changed rows (2 rows before, 0 now)" in said and ks.CLEAR in said and (t / "out").read_text() == "shrunk=true\n"
     assert all((obs / n).read_text() == START[n] for n in START if n != "latest/obs.md") and (obs / "latest/obs.md").read_text() == "new\n"
     assert not (obs / "scores/new_ledger.csv").exists()
     shutil.rmtree(obs / "scores")
     assert len(ks.guard(obs)) == 4 and (obs / "scores/ledger.csv").exists()        # the whole folder gone
     os.environ.pop("GITHUB_OUTPUT")
+    # a column added for good passes, and passes again once it is the published file
+    wider = {"scores/ledger.csv": "key,extra,nbm\na,,1\nb,,2\n"}
+    put(obs, wider)
+    assert ks.guard(obs) == []
+    git(obs, "commit", "-q", "-am", "x")
+    assert ks.guard(obs) == []
+    # a meant removal is put back every run, until the published file is changed as CLEAR says
+    meant = {"scores/ledger.csv": "key,extra,nbm\na,,1\n"}
+    for _ in range(2):
+        put(obs, meant)
+        assert ks.guard(obs) and (obs / "scores/ledger.csv").read_text() == wider["scores/ledger.csv"]
+    put(obs, meant)
+    git(obs, "commit", "-q", "-am", "x")
+    put(obs, {"scores/ledger.csv": meant["scores/ledger.csv"] + "c,,3\n"})
+    assert ks.guard(obs) == []
+    put(obs, START)
+    git(obs, "commit", "-q", "-am", "x")
 
     # copy: KEPT files only, at most once a day, nothing when nothing changed, nothing ever deleted
     keep = t / "keep"

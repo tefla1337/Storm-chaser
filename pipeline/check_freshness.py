@@ -34,7 +34,9 @@ GitHub's failed-run email):
    saved for exactly QUIET_DAYS finished days fails for that one day, so that a model dropped or renamed is seen once; after it, the NOTE goes on.
    Checks 1 and 2 stayed green while every 18z run was dropped through Dec 20 2026, because other
    runs were still being saved. A lost run cannot be fetched again, so every rule needs the newest finished day short: the
-   alarm clears after one full day. Logs are read only when a run is missing. A run on show for less than the time between two checks passes as not
+   alarm clears after one full day. Logs are read only when a run is missing, and the output says how many could be. If none
+   could, AIGEFS is judged by the rule from before Dec 24 (NO_LOGS), since its skipped runs would then look like losses, and a warning says so; the other
+   models' missing runs still count. A run on show for less than the time between two checks passes as not
    posted: GEFS 18z is the one at risk (seen by two checks only on Dec 24 2026, 03:48 and 04:17Z).
 5. Utah charts (Dec 22 2026): the RRFS plume pictures rrfs_save.py reads (its log, rrfs/<YYYYMMDD>-log.csv on
    runs-<season>). Fails when fewer than half the charts verified in each of the last two runs read, or when no run of
@@ -106,6 +108,9 @@ MIN_DISPATCHES, WINDOW_H = 6, 12
 #   AIGEFS: 4, though Open-Meteo skips some: none posted Dec 17 to 19 12z, nor from Dec 23 18z to at least Dec 24 19z.
 CADENCE = {"ecmwf_ifs025_ensemble": 4, "ecmwf_aifs025_ensemble": 4, "ncep_gefs05": 4, "ncep_aigefs025": 4,
            "google_weathernext2_ensemble": 2}
+# With no flow log readable: a model named here is short only when under this many runs on both of the last two finished days (no day of Dec 11-21 2026 had
+# more than three AIGEFS runs in the checks). The others keep CADENCE.
+NO_LOGS = {"ncep_aigefs025": 3}
 # When a posted run is on show, hours after its start. In the 270 flow logs of Dec 11-24 2026 no run was first seen before 6.9 h, and
 # only GEFS's 00z runs, which Open-Meteo shows again a day later, were first seen after 18 h. The timer checks hourly: 2.5 h lets one check go missing.
 POST_FROM_H, POST_TO_H, SEEN_GAP_H = 6, 24, 2.5
@@ -256,7 +261,7 @@ def not_posted(run, seen, now):
 def check_cadence(saved, now, checks=lambda since: {}, cadence=CADENCE):
     """saved: {model: [run stamps YYYYMMDDHH]}, or None if the archive is unreadable. A model missing from it saved
     nothing. Days up to the archive's first run (a part day) are not counted. checks(since): {model: [(time, newest run posted or None)]} from
-    the flow jobs' logs, called only when a run is missing. Returns (lines, failing models)."""
+    the flow jobs' logs, called only when a run is missing; empty when no log could be read. Returns (lines, failing models)."""
     if saved is None:
         return ["STOP  runs saved: could not read the season archive"], ["runs saved"]
     lines, bad, seen = [], [], None
@@ -267,7 +272,7 @@ def check_cadence(saved, now, checks=lambda since: {}, cadence=CADENCE):
         return ["ok    runs saved: fewer than two finished days in the season archive yet"], []
     alive = {s[:8] for m in cadence for s in saved.get(m, [])}   # days on which some model's run was saved
     for m, want in cadence.items():
-        have, parts, lost, unposted = set(saved.get(m, [])), [], [], False
+        have, parts, lost, count, unposted = set(saved.get(m, [])), [], [], [], False
         for d in days:
             gone = [d + f"{h:02d}" for h in range(0, 24, 24 // want) if d + f"{h:02d}" not in have]
             if gone and seen is None:
@@ -279,14 +284,21 @@ def check_cadence(saved, now, checks=lambda since: {}, cadence=CADENCE):
                 (never, "not posted by Open-Meteo")) if rs]
             parts.append(f"{datetime.strptime(d, '%Y%m%d'):%b %d} {want - len(gone)} of {want}" + (f" ({'; '.join(says)})" if says else ""))
             lost.append(len(gone) > len(never))
+            count.append(want - len(gone))
             unposted |= bool(never)
         newest = max(have, default=first)
         quiet = (last - datetime.strptime(newest[:8], "%Y%m%d").date()).days
         short = lost[-1] and any(lost[:-1])
+        if m in NO_LOGS and seen == {}:
+            short = max(count[-2:]) < NO_LOGS[m]
         lines.append(f"{'SHORT' if short or quiet == QUIET_DAYS else 'NOTE ' if unposted else 'ok   '} runs saved {m}: " + ", ".join(parts)
                      + (f"; no run saved for {quiet} finished day{'s' * (quiet > 1)}, newest {newest if have else 'none'}" if quiet > 0 else ""))
         if short or quiet == QUIET_DAYS:
             bad.append(m)
+    if seen == {}:
+        lines.insert(0, "::warning::RUNS SAVED: NO FLOW LOG COULD BE READ, so what Open-Meteo posted is not known. Every missing run counts as lost, except that "
+                     + ", ".join(f"{m} fails only under {n} a day two days running" for m, n in NO_LOGS.items())
+                     + ". If this repeats, the check's token may not read job logs (freshness.yml, `actions: read`).")
     return lines, bad
 
 
@@ -433,11 +445,11 @@ def check_updates(text, now):
 
 
 def gh(path, jq, tries=3):
-    """jq None: the answer as it is (a log is not JSON)."""
+    """jq None: the answer as it is (a log is not JSON). Bytes that are not UTF-8 are replaced, not an error."""
     for i in range(tries):
         try:
-            return subprocess.run(["gh", "api", path] + (["--jq", jq] if jq else []), capture_output=True, text=True,
-                                  timeout=60, check=True).stdout.strip()
+            return subprocess.run(["gh", "api", path] + (["--jq", jq] if jq else []), capture_output=True,
+                                  encoding="utf-8", errors="replace", timeout=60, check=True).stdout.strip()
         except (OSError, subprocess.SubprocessError):
             if i < tries - 1:
                 time.sleep(20)
@@ -551,7 +563,7 @@ def posted_in(log):
 
 def flow_checks(since):
     """{model: [(time, newest run posted)]} from the logs of the flow jobs started after `since`. A log that can't be read is left out: one try
-    each, since a check that goes missing here can only keep a run counted as missing."""
+    each, since a check that goes missing here can only keep a run counted as missing. Prints how many gave a "latest run" line."""
     ids, page = [], 1
     while page == 1 or len(ids) == 100 * (page - 1):
         out = gh(f"repos/{REPO}/actions/workflows/flow.yml/runs?per_page=100&page={page}&created=>={since:%Y-%m-%dT%H:%M:%SZ}",
@@ -561,11 +573,14 @@ def flow_checks(since):
     def log(run):
         job = gh(f"repos/{REPO}/actions/runs/{run}/jobs", ".jobs[0].id", tries=1)
         return gh(f"repos/{REPO}/actions/jobs/{job}/logs", None, tries=1) if job else None
-    seen = {}
+    seen, read = {}, 0
     with ThreadPoolExecutor(8) as pool:
         for text in pool.map(log, ids):
-            for m, t, run in posted_in(text or ""):
+            found = posted_in(text or "")
+            read += bool(found)
+            for m, t, run in found:
                 seen.setdefault(m, []).append((t, run))
+    print(f"runs saved: read {read} of {len(ids)} logs of the flow checks since {since:%b %d}")
     return seen
 
 
