@@ -1355,7 +1355,7 @@ h1.long {
 }
 .go.panel {
   max-width: none;
-  padding: 24px max(16px, calc((100vw - 608px) / 2));
+  padding: 14px max(16px, calc((100vw - 608px) / 2));
 }
 .go .stamp {
   margin: 0 0 6px;
@@ -1382,12 +1382,18 @@ h1.long {
   line-height: 1.2;
 }
 .go .rival {
+  display: flex;
+  gap: 12px;
+  align-items: center;
   border-left: 4px solid var(--hot);
   padding-left: 12px;
   margin: 12px 0 0;
 }
+.go .rival .btn {
+  flex: none;
+}
 .go .rival p {
-  margin: 0 0 8px;
+  margin: 0;
   line-height: 1.4;
 }
 .go .btn {
@@ -1414,7 +1420,7 @@ h1.long {
   line-height: 1.2;
 }
 .g3.names {
-  margin-top: 18px;
+  margin-top: 6px;
   font-weight: 800;
   font-size: 17px;
 }
@@ -1426,13 +1432,68 @@ h1.long {
 .g3.names > .on {
   border-color: light-dark(#0b7a43, #1c9a5b);
 }
-.go .run {
-  margin: 10px 0 2px;
-  padding-top: 10px;
-  border-top: 1px solid var(--line);
+.go .top {
+  font-size: 20px;
+  margin: 14px 0 0;
 }
-.g3 + h3 {
-  margin: 4px 0 2px;
+.go .top span {
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--dim);
+}
+.go .top em {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: #ffd400;
+  color: #14111f;
+  font-size: 13px;
+  font-style: normal;
+  font-weight: 700;
+}
+.g3.deep b {
+  font-size: 30px;
+}
+.g3.deep .by {
+  font-size: 20px;
+  line-height: 36px;
+}
+.go .deep + .small {
+  margin: 0;
+}
+.go .read {
+  margin: 10px 0 0;
+  font-size: 16px;
+}
+.go .read p {
+  margin: 0 0 10px;
+  line-height: 1.45;
+}
+.go details {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.go summary {
+  min-height: 0;
+  padding: 12px 0 8px;
+  color: var(--dim);
+  font-size: 14px;
+}
+.g3.left {
+  grid-template-columns: 56px repeat(3, minmax(0, 1fr));
+  gap: 0 8px;
+}
+.g3.names.left {
+  font-size: 14.5px;
+}
+.go .left h3 {
+  font-size: 14px;
+  white-space: nowrap;
+  line-height: 24px;
+}
+.left .t {
+  font-size: 15px;
 }
 .g3 b {
   font-size: 20px;
@@ -1459,9 +1520,6 @@ h1.long {
   top: 0;
   height: 100%;
   border-radius: 2px;
-}
-.g3 .got {
-  background: light-dark(#138a6b, #35c79c);
 }
 .g3 .may {
   background: var(--soft);
@@ -1490,7 +1548,7 @@ h1.long {
   margin: 0 0 10px;
 }
 .go .chips {
-  margin: 12px 0 10px;
+  margin: 8px 0 6px;
   padding: 0;
   border: 0;
 }
@@ -1548,7 +1606,7 @@ h1.long {
   outline-offset: -1px;
 }
 .go .home {
-  margin: 18px 0 4px;
+  margin: 12px 0 2px;
   font-size: 18px;
 }
 .go .home + p {
@@ -1582,6 +1640,9 @@ h1.long {
 }
 .go img + .small {
   margin: 4px 0 0;
+}
+.go > .av {
+  margin-top: -14px;
 }
 .go .av {
   display: flex;

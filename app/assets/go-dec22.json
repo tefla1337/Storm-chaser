@@ -7,8 +7,7 @@
   "call": "GO",
   "name": "Winter Park",
   "site": "CABTP",
-  "leave": "5:15",
-  "why": "Nothing overnight beats last night's pick."
+  "leave": "5:15"
  },
  "rival": {
   "name": "Copper",
@@ -17,6 +16,14 @@
   "url": "https://www.coppercolorado.com/the-mountain/conditions-weather/snow-report",
   "site": "CO070"
  },
+ "stakes": {
+  "at": "3:45 am",
+  "example": true
+ },
+ "read": [
+  "Winter Park still gets the nod, but it's close. Copper did about an inch better overnight, and both should see around 3\" more by 4. The difference is the afternoon: Copper winds down and shuts off around 4, Winter Park keeps going into the evening. A-Basin only managed 2\" overnight on the gauge. It might get the most today, but it's starting from behind.",
+  "The models don't agree on timing. HRRR holds most of Winter Park's snow until the afternoon, NBM has it coming down all morning. Drive looks slow: maybe slick out of Denver, snow on the road likely from Idaho Springs up, so don't sleep through this one."
+ ],
  "gauge": [
   "4 pm",
   "3 am"
@@ -42,7 +49,13 @@
     ]
    },
    "tapers": "about 9 pm",
-   "stake": null
+   "stake": {
+    "in": [
+     4,
+     5
+    ],
+    "since": "5:20 pm"
+   }
   },
   {
    "site": "CO070",
@@ -63,7 +76,13 @@
     ]
    },
    "tapers": "about 4 pm",
-   "stake": null
+   "stake": {
+    "in": [
+     5,
+     6
+    ],
+    "since": "5:20 pm"
+   }
   },
   {
    "site": "SCEC2",
@@ -100,7 +119,7 @@
   "where": "backcountry near Winter Park"
  },
  "unread": [
-  "Snow stakes",
+  "A-Basin's stake",
   "Any resort's morning report",
   "Road closures"
  ],
