@@ -12,6 +12,7 @@ import app_drive as ad  # noqa: E402
 
 UTC, H = dt.timezone.utc, dt.timedelta(hours=1)
 NOW = dt.datetime(2026, 12, 22, 10, 55, tzinfo=UTC)          # 3:55 am Mountain
+SKY = [("DEN", NOW - dt.timedelta(minutes=5), "", "10")]
 ROAD = "station,obtime,tfs0,tfs0_text\n"
 
 
@@ -42,7 +43,7 @@ def noaa(gone=(), up=lambda model, run: True, asked=None):
         return b"" if up(model, dt.datetime.strptime(day + z, "%Y%m%d%H").replace(tzinfo=UTC)) else None
     nbm = lambda client, grid, run, todo: ({p: dict.fromkeys(ad.SPOTS, 0.2) for p in todo}, [])  # noqa: E731
     with mock.patch.object(ad.al, "read", read), mock.patch.object(ad.al, "get", get), mock.patch.object(ad.srs, "nbm_hours", nbm), \
-            mock.patch.object(ad.baf, "Client", lambda **k: None), mock.patch.object(ad.baf, "Grid", lambda p: None):
+            mock.patch.object(ad, "reports", lambda now: SKY), mock.patch.object(ad.rn, "held", lambda: None), mock.patch.object(ad.baf, "Client", lambda **k: None), mock.patch.object(ad.baf, "Grid", lambda p: None):
         yield
 
 
@@ -100,6 +101,40 @@ def test_denver_says_what_the_table_says():
     assert say(0, None) == "No snow forecast in Denver from 4 am to 6 pm. NBM is missing for some of these hours, so snow is easier to miss."
 
 
+def test_what_was_seen_corrects_the_sensors():
+    saw = lambda level, hours=1: {"idaho": {"level": level, "words": "", "at": ad.am.iso(NOW - hours * H), "from": "road camera"}}  # noqa: E731
+    go = lambda f, look, s=None: ad.expect("idaho", f, {"CO190": s} if s else {}, look, None, NOW + 2 * H, True)  # noqa: E731
+    assert go(x(), saw("snow"), sensor("Dry")) == "snow" and go(x(), saw("spots"), sensor("Dry")) == "spots", "a dry sensor under a snowy road"
+    assert go(x(), saw("wet"), sensor("Ice", 2)) == "wet" and go(x(), saw("clear"), sensor("Snow", 2)) == "clear", "an older snowy sensor on a road seen bare"
+    assert go(x(), saw("clear", 2), sensor("Snow", 0)) == "snow" and go(x(0.3), saw("clear"), sensor("Dry")) == "snow", "it has turned since, or snow is on the way"
+    assert go(x(0.1), saw("clear")) == "wet" and go(x(0.3), saw("spots")) == "spots" and go(None, saw("clear")) == "unknown" and go(None, saw("spots")) == "spots"
+    assert go(x(), saw("snow", 4), sensor("Dry")) == "clear", "too old to count"
+    assert ad.expect("idaho", x(), {}, saw("snow"), None, NOW + 9 * H, False) == "clear", "the way home goes by the forecast"
+
+
+def test_snow_falling_around_denver():
+    m = dt.timedelta(minutes=1)
+    got = [("DEN", NOW - 2 * m, "-SN", "10+"), ("DEN", NOW - 60 * m, "", "10+"), ("FNL", NOW - 10 * m, "-SN BR", "1.25"), ("APA", NOW - 2 * m, "", "10+"), ("BJC", NOW - 50 * m, "-SN", "3"), ("BJC", NOW - 9 * m, "", "10+"),
+           ("LMO", NOW + 5 * m, "SN", "1"), ("EIK", NOW - 90 * m, "SN", "1")]
+    air = ad.snowing(got, NOW)
+    assert air["now"] == ["DEN", "FNL"] and air["hour"] == ["DEN", "BJC", "FNL"] and air["says"] == "Snowing now at Denver's airport and Fort Collins as of 3:53."
+    assert ad.snowing(got[3:4], NOW)["says"] == "No snow falling at the airports around Denver as of 3:53." and ad.snowing([], NOW) is None
+    go = lambda f, k="denver", a=air: ad.expect(k, f, {"CO220": sensor("Dry", temp=36), "CO190": sensor("Dry", temp=36)}, {}, a, NOW + 2 * H, True)  # noqa: E731
+    assert go(x(0.08)) == "maybe" and go(x(0.08), a=None) == go(x(0.08), "idaho") == go(x(0.01)) == go(x(0.08, 36)) == "clear"
+
+
+def test_a_look_in_the_words():
+    places = ["Denver", "Golden", "Georgetown", "Copper"]
+    spot = lambda n, road, look: {"name": n, "road": road, "snow": 0.0, "hi": 0.0, "falling": "none", "fresh": True, "own": True, "estimated": False, "look": look, "looked": "3:50"}  # noqa: E731
+    say = lambda *r: ad.says([spot(n, a, b) for n, (a, b) in zip(places, r)], places, True, False)  # noqa: E731
+    assert say(("clear", "clear"), ("spots", "spots"), ("snow", "snow"), ("snow", "snow")) == "Snow-covered road from Georgetown up, as of 3:50. Icy or snow-packed spots at Golden. No snow forecast to be falling as you pass."
+    assert say(("clear", "clear"), ("snow", None), ("spots", "spots"), ("spots", "spots")).startswith("Icy or snow-packed spots from Georgetown up, as of 3:50. Snow on the road likely at Golden.")
+    shut = {"closed": [{"road": "I-70", "way": "westbound", "from": 213.0, "to": 216.0, "at": "2026-12-22T10:45Z"}, {"road": "I-70", "way": "eastbound", "from": 213.0, "to": 216.0, "at": "2026-12-22T10:45Z"},
+                       {"road": "US 40", "way": None, "from": 235.0, "to": 250.0, "at": "2026-12-22T10:45Z"}]}
+    assert ad.shut(shut, ad.TRIPS["CO070"][2], True) == "I-70 is closed westbound from milepost 213 to 216, as of 3:45. "
+    assert ad.shut(shut, ad.TRIPS["CABTP"][2], True) == "US 40 is closed from milepost 235 to 250, as of 3:45. " and ad.shut(None, ad.TRIPS["CABTP"][2], True) == ""
+
+
 def test_the_pavement_table():
     text = ROAD + "A,2026-12-22 10:05:00,30,Wet\nA,2026-12-22 09:55:00,27,Snow\nA,2026-12-22 09:45:00,,Snow\nA,2026-12-22 08:30:00,,Dry\nA,2026-12-22 08:20:00,,Dry\nA,2026-12-22 08:10:00,,Dry\n"
     text += "B,2026-12-22 07:00:00,,Ice\nC,2026-12-22 10:05:00,,\nD,2026-12-22 11:30:00,,Ice\n"
@@ -113,7 +148,7 @@ def test_the_pavement_table():
 
 def test_the_words():
     places = ["Denver", "Golden", "Georgetown", "Copper"]
-    spot = lambda n, road, snow=0.0, up=True: {"name": n, "road": road, "snow": snow, "hi": snow, "falling": ad.falling(snow), "fresh": True, "own": n != "Copper", "estimated": up and n == "Copper"}  # noqa: E731
+    spot = lambda n, road, snow=0.0, up=True: {"name": n, "road": road, "snow": snow, "hi": snow, "falling": ad.falling(snow), "fresh": True, "own": n != "Copper", "estimated": up and n == "Copper", "look": None, "looked": None}  # noqa: E731
     say = lambda roads, snow=0.0, up=True: ad.says([spot(n, k, snow, up) for n, k in zip(places, roads)], places, up, False)  # noqa: E731
     assert say(["clear"] * 4) == "Dry road likely. No snow forecast to be falling as you pass. Copper is estimated: no road sensor there."
     assert "one of the two models" in ad.says([spot("Denver", "clear") | {"hi": 0.03}], places[:1], True, False)
@@ -129,7 +164,7 @@ def test_the_words():
     assert "Not known from Georgetown up: NBM is missing." in say(["wet", "wet", "unknown", "unknown"], up=False)
     late = [spot(n, "unknown") | {"fresh": False} for n in places]
     assert ad.says(late, places, True, True).startswith("Too early for the pavement sensors") and ad.says(late, places, True, False).startswith("No recent enough reading")
-    assert "could not be read" in ad.says([spot("Denver", "clear"), spot("Golden", "unknown") | {"falling": None}], places, True, False)
+    assert "could not be read" in ad.says([spot("Denver", "clear"), spot("Golden", "unknown") | {"falling": None}], places[:2], True, False)
 
 
 def test_a_whole_morning():
@@ -144,7 +179,7 @@ def test_a_whole_morning():
         up, home = d["trips"]["CO070"]["up"], d["trips"]["CO070"]["home"]
         assert [up["spots"][0]["clock"], up["spots"][-1]["clock"], up["spots"][-1]["name"]] == ["5:15", "6:33", "Copper"]
         assert [home["spots"][0]["clock"], home["spots"][0]["name"], home["spots"][-1]["name"], home["spots"][-1]["clock"]] == ["12:00", "Copper", "Denver", "1:18"]
-        assert d["denver"]["stretches"] == [[4, 9], [9, 18]] and d["denver"]["says"] == "Snow in Denver 4 am to 9 am, snow 9 am to 6 pm, 1.4 to 2.8\" in all."
+        assert d["denver"]["stretches"] == [[4, 9], [9, 18]] and d["denver"]["says"] == "Snow in Denver 4 am to 9 am, snow 9 am to 6 pm, 1.4 to 2.8\" in all. No snow falling at the airports around Denver as of 3:50." and d["air"]["now"] == [] and d["look"] is None and "status" not in d
         assert d["spots"]["berthoud"]["now"] == {"state": "Dry", "temp": 20, "at": "2026-12-22T10:05Z", "near": "the Empire turnoff", "station": "the Empire turnoff"}
         assert [b["station"] for b in d["spots"]["berthoud"]["beside"]] == ["the Empire turnoff", "Herman Gulch"] and d["spots"]["berthoud"]["estimated"]
         assert d["spots"]["denver"]["now"]["station"] == "Denver" and not d["spots"]["denver"]["estimated"]

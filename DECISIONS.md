@@ -14,6 +14,7 @@ without new evidence, and name the line you're challenging when you do.
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
 ## 2026-12-24
+- The drive section answers from COtrip's road reports and cameras, read in the browser on Aybars's PC, and never tells Aybars to check them ("Saying 'check it yourself' completely removes the purpose of this section and I'd sooner remove it then"). → `pipeline/road_now.py`, `pipeline/app_drive.py`
 - Road snow on the passes is estimated from the road leading up to them and the forecast on the pass, not left unknown, but tested first ("I'd obviously prefer not to just guess"). Marked as estimated wherever it shows. → `pipeline/app_drive.py`, `research/drive_check.py`
 - Every resort where NBM, the NWS or either ensemble (European or American) shows 3" or more for a storm gets our own number, logged and graded, even on a SKIP (decision card, option "Yes, 3' or more"). What counts as a storm (mornings of 0.5"+ in a row), the seven mornings it looks ahead, when a row holds one, and that a logged window never shrinks are Claude's choices. → `pipeline/owed.py`, `pipeline/SCAN.md` "Owed a number"
 - PRs 193, 195 and 197 merged (two cards). Northwest flow is an untested reason to go above NBM at Steamboat (past winters, mid-mountain: "not shown"), and briefs say so when they give it. December's low summit calls stay unexplained; the next test is Apr 30, or sooner if the locked 2024-25 summit record is shared. → `research/PLAN.md` §19, `research/backtest.md`
