@@ -19,7 +19,8 @@ the time). HRRR's strong hours are under-called at most places and called too of
 strong in Colorado. No gusts: HRRR's failed and Utah's have not been tested. The page shows the wind of Copper and Winter Park only; the maps, marked
 experimental, use all of them.
 KEPT. The maps say where to ski first from this feed, and the feed is replaced every six hours. So that they can be graded against what was skied, keep() saves
-DIR/storm-days/YYYY-MM-DD.json once a day: the first feed after 5 am Mountain, for the mountains with BIG inches from 4 pm the day before to 4 pm that day.
+DIR/storm-days/YYYY-MM-DD.json once a day: the first feed between 5 and 11 am Mountain with BIG inches at any mountain from 4 pm the day before to 4 pm that day.
+Every mountain is in it, since a drier one can catch up; one with missing hours waits until 9 for a whole one.
 THE REST. Snow is HRRR's own snowfall in the hour, the difference of two run totals. Sun is the direct beam on a surface facing it, clouds included (app_light.py).
 Temperature is the 2 m one, brought from HRRR's ground up to the summit at 3.6 F a thousand feet. None of the three was tested here.
 """
@@ -175,12 +176,11 @@ def keep(out, feed, now):
     which the advice they gave can be drawn again (app.yml writes it beside them)."""
     day = now.astimezone(al.MT)
     path = pathlib.Path(out) / "storm-days" / f"{day:%Y-%m-%d}.json"
-    if not 5 <= day.hour < 16 or path.exists():
+    if not 5 <= day.hour < 11 or path.exists() or feed["gaps"] and day.hour < 9:
         return None
     first, last = (am.iso(dt.datetime.combine(day.date() + dt.timedelta(days=d), dt.time(16), al.MT).astimezone(al.UTC)) for d in (-1, 0))
     maps = {k: m | {"hours": [h for h in m["hours"] if first < h["t"] <= last]} for k, m in feed["maps"].items()}
-    maps = {k: m for k, m in maps.items() if sum(h["snow"] or 0 for h in m["hours"]) >= BIG}
-    if not maps:
+    if all(sum(h["snow"] or 0 for h in m["hours"]) < BIG for m in maps.values()):
         return None
     version = pathlib.Path(out).parent / "maps" / "version.txt"
     got = {"made": am.iso(now), "run": feed["run"], "gaps": feed["gaps"], "pages": version.read_text().strip() if version.exists() else None, "maps": maps}

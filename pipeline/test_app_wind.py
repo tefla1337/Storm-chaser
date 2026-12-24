@@ -164,14 +164,17 @@ def test_a_storm_mornings_feed_is_kept_once():
         return {"run": run, "gaps": 0, "maps": {"copper": {"side": "good", "hours": hours(copper)}, "jackson": {"side": "good", "hours": hours(jackson)}}}
     out = pathlib.Path(tempfile.mkdtemp()) / "data"
     out.mkdir()
-    assert aw.keep(out, feed(0.2, 0.2), RUN - dt.timedelta(minutes=1)) is None and aw.keep(out, feed(0.2, 0.2), RUN + dt.timedelta(hours=11)) is None
+    assert aw.keep(out, feed(0.2, 0.2), RUN - dt.timedelta(minutes=1)) is None and aw.keep(out, feed(0.2, 0.2), RUN + dt.timedelta(hours=6)) is None
     assert aw.keep(out, feed(0.1, 0.12), RUN) is None and not (out / "storm-days").exists()                    # 2.4" and 2.9"
     (out.parent / "maps").mkdir()
     (out.parent / "maps" / "version.txt").write_text("abc123\n")
+    gap = lambda h: aw.keep(out.parent / "other", feed(0.2, 0.2) | {"gaps": 1}, RUN + dt.timedelta(hours=h))
+    (out.parent / "other").mkdir()
+    assert gap(3) is None and gap(4)["gaps"] == 1                                                                # 8 am: a whole feed may still come; 9 am: this one, then
     got = aw.keep(out, feed(0.1, 0.2), RUN + dt.timedelta(hours=1))                                             # a later build can be the first with 3"
-    assert list(got["maps"]) == ["jackson"] and got["pages"] == "abc123" and got["maps"]["jackson"]["side"] == "good"
+    assert list(got["maps"]) == ["copper", "jackson"] and got["pages"] == "abc123" and got["maps"]["jackson"]["side"] == "good"
     assert [h["t"] for h in got["maps"]["jackson"]["hours"]][::23] == ["2026-12-23T00:00Z", "2026-12-23T23:00Z"]
-    assert aw.keep(out, feed(0.5, 0.5, run="2026-12-23T18:00Z"), RUN + dt.timedelta(hours=8)) is None            # the morning's stays as it was
+    assert aw.keep(out, feed(0.5, 0.5, run="2026-12-23T18:00Z"), RUN + dt.timedelta(hours=5)) is None            # the morning's stays as it was
     assert json.loads((out / "storm-days" / "2026-12-23.json").read_text()) == got
 
 
