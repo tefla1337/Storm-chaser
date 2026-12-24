@@ -1,7 +1,7 @@
 """Snow for the next 15 days on the web app: running snow totals at Alta/Snowbird and Jackson, every member of three ensembles.
 
 Used by app_data.py. Needs numpy. Writes DIR/radar.json, which is also its own memory: the last KEEP 00z and 12z runs of each ensemble, so the
-page can show whether a storm holds from run to run. A run already held is not read again.
+page can show whether a storm holds from run to run. A run already held is not read again. keep_runs.py --snow15 saves every run for good.
 
 THE SNOW. Every member of the regular European, the European AI and the American ensemble gets its own, hour by hour: its water, times WATER,
 times Utah's snow ratio (app_maps.UTAH) from its own temperature and wind above the resort's stake.
@@ -132,5 +132,5 @@ def radar(maps, now):
                 bad.append(f"{name}: {type(e).__name__}: {e}"[:200])
     runs = {n: {r: v for r, v in sorted(runs[n].items(), reverse=True)[:KEEP] if now - am.when(r) <= dt.timedelta(days=8)} for n in MODELS.values() if n in runs}
     f.write_text(json.dumps({"made": am.iso(now), "places": {c: {k: p[k] for k in ("usual",)} for c, p in PLACES.items()},
-                             "members": MEMBERS, "runs": runs, "single": single(maps)}, separators=(",", ":")))
+                             "raised": {c: WATER[c] | {"European deterministic": ONE[c]} for c in PLACES}, "members": MEMBERS, "runs": runs, "single": single(maps)}, separators=(",", ":")))
     return bad

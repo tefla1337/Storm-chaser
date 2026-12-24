@@ -832,19 +832,40 @@ footer p {
   font-size: 14px;
   font-weight: 600;
 }
-.models {
+.howto {
   display: grid;
-  grid-template-columns: 132px 50px minmax(0, 1fr) 152px;
-  grid-auto-flow: dense;
-  column-gap: 12px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 440px);
+  gap: 12px 48px;
+  align-items: center;
+  margin: 18px 0;
+  padding: 16px 20px;
+  border-radius: 8px;
+  background: var(--panel);
+}
+.howto h3,
+.howto p {
+  margin: 0 0 6px;
+}
+.howto svg {
+  width: 100%;
+  max-width: 440px;
+}
+.howto path {
+  fill: none;
+  stroke: var(--dim);
+}
+.ranges {
+  display: grid;
+  grid-template-columns: 1fr auto 152px;
+  column-gap: 14px;
   align-items: center;
 }
-.models h4 {
+.ranges h4 {
   margin: 0;
   font-size: 14px;
   line-height: 1.2;
 }
-.models h4 i,
+.ranges h4 i,
 .trends i {
   display: inline-block;
   width: 10px;
@@ -852,26 +873,26 @@ footer p {
   margin-right: 6px;
   border-radius: 2px;
 }
-.models small {
+.ranges small {
   font-size: 12px;
   color: var(--dim);
 }
-.models .mid {
+.ranges .mid {
   text-align: right;
   line-height: 1.2;
 }
-.models .mid b {
+.ranges .mid b {
   display: block;
   font-size: 20px;
 }
-.models .mid small {
+.ranges .mid small {
   display: inline-block;
   border-bottom: 3px solid var(--hot);
 }
-.models .facts div {
+.ranges .facts div {
   grid-template-columns: 80px 1fr;
 }
-.models dt[class]::before {
+.ranges dt[class]::before {
   content: "";
   display: inline-block;
   width: 10px;
@@ -879,30 +900,27 @@ footer p {
   margin-right: 5px;
   border-radius: 2px;
 }
-.models dt.b::before {
+.ranges dt.b::before {
   background: var(--indigo);
 }
-.models dt.w::before {
+.ranges dt.w::before {
   background: var(--soft);
 }
-.models .facts {
-  grid-column: 4;
+.ranges .plot {
+  grid-column: 1 / -1;
+  height: 40px;
+  margin: 0 10px 8px;
 }
-.models .plot {
-  grid-column: 3;
-  height: 46px;
-  margin: 0;
+.ranges .plot .tick {
+  height: 40px;
 }
-.models .plot .tick {
-  height: 46px;
-}
-.models .plot .w {
+.ranges .plot .w {
   top: 17px;
 }
-.models .plot .b {
+.ranges .plot .b {
   top: 12px;
 }
-.models .plot .m {
+.ranges .plot .m {
   top: 8px;
 }
 .every {
@@ -915,14 +933,15 @@ footer p {
 .every .cap {
   margin-top: 4px;
 }
-.models .axis {
+.ranges .axis {
   position: relative;
-  grid-column: 3;
+  grid-column: 1 / -1;
+  margin: -4px 10px 0;
   height: 18px;
   font-size: 12px;
   color: var(--dim);
 }
-.models .axis em {
+.ranges .axis em {
   position: absolute;
   transform: translateX(-50%);
   font-style: normal;
@@ -943,26 +962,13 @@ footer p {
 .trends {
   width: 100%;
 }
-@media (max-width: 1100px) {
-  .models {
-    grid-template-columns: 1fr auto 152px;
-    grid-auto-flow: row;
-  }
-  .models .facts {
-    grid-column: 3;
-  }
-  .models .plot,
-  .models .axis {
-    grid-column: 1 / -1;
-    margin: 0 10px;
-  }
-}
 @media (max-width: 1120px) {
   .snow {
     grid-template-columns: minmax(0, 1fr);
   }
 }
 @media (max-width: 860px) {
+  .howto,
   .hero,
   .two {
     grid-template-columns: minmax(0, 1fr);

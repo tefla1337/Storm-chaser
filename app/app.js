@@ -978,14 +978,14 @@
     /* the average of one ensemble, or of the three, in inches after i steps */
     const avg = (n, t, c, i) => mean(r.runs[n][t][c].map((m) => m[i])) / 10,
       all = (t, c, i) => mean(names.map((n) => avg(n, t, c, i)));
-    const bars = (t, c, top, step) => {
-      const p = (v) => Math.max(0, Math.min(100, (100 * v) / top)),
+    const bars = (t, c, low, top, step) => {
+      const p = (v) => Math.max(0, Math.min(100, (100 * (v - low)) / (top - low))),
         one = lone(t, c),
-        ticks = Array.from({ length: Math.floor(top / step) + 1 }, (_, i) => i * step),
+        ticks = Array.from({ length: Math.round((top - low) / step) + 1 }, (_, i) => low + i * step),
         line = (color, name, note, mid, word, marks, facts) =>
           `<div class="who"><h4><i style="background:${color}"></i>${name}</h4><small>${note}</small></div><div class="mid"><b>${Math.round(mid)}"</b><small>${word}</small></div><dl class="facts">${facts}</dl>
   <div class="plot">${ticks.map((v) => `<i class="tick" style="left:${p(v)}%"></i>`).join("")}${marks}<i class="m" style="left:${p(mid)}%"></i></div>`;
-      return `<div class="models">${names
+      return `<div class="ranges">${names
         .map((n) => {
           const [a, b, d, e] = [0.1, 0.25, 0.75, 0.9].map((q) => share([r.runs[n][t][c].map((m) => m[LAST] / 10)], q));
           return line(
@@ -1088,6 +1088,8 @@
         far = Math.max(...Object.keys(PLACE).flatMap((c) => [...names.map((n) => share([r.runs[n][t][c].map((m) => m[LAST] / 10)], 0.9)), lone(t, c).at(-1)?.[1] || 0])),
         scale = (far) => ((step) => [Math.max(step * 2, step * Math.ceil(far / step)), step])([2, 5, 10, 20, 50].find((v) => far / v <= 6) || 100),
         [top, step] = scale(far),
+        near = Math.min(...Object.keys(PLACE).flatMap((c) => [...names.map((n) => share([r.runs[n][t][c].map((m) => m[LAST] / 10)], 0.1)), lone(t, c).at(-1)?.[1] ?? 1e9])),
+        low = Math.min(step * Math.floor(near / step), top - 2 * step), // the bars start at the lowest one, not at 0
         /* the members' own scale, the same in every drop-down; the wildest 2% run off the top */
         wide = scale(Math.max(...Object.keys(PLACE).flatMap((c) => names.map((n) => share([r.runs[n][t][c].map((m) => m[LAST] / 10)], 0.98))))),
         last = mtDay(Date.parse(t) + LAST * STEP);
@@ -1103,17 +1105,23 @@
     .map((n) => {
       const v = back.map((b) => total(n, b)),
         by = v.at(-1) - v[0],
-        still = Math.abs(by) < Math.max(2, 0.1 * Math.max(...v)); // under a tenth is no trend
-      return `<tr><td><i style="background:${COLOR[n]}"></i>${n}</td>${v.map((x) => `<td class="n">${x}"</td>`).join("")}<td class="n"><b>${still ? "Steady" : `${by > 0 ? "↑ Up" : "↓ Down"} ${Math.abs(by)}"`}</b></td></tr>`;
+        least = Math.max(2, 0.1 * Math.max(...v)), // under a tenth is no trend
+        still = Math.max(...v) - Math.min(...v) < least ? "Steady" : Math.abs(by) < least ? "Up and down" : "";
+      return `<tr><td><i style="background:${COLOR[n]}"></i>${n}</td>${v.map((x) => `<td class="n">${x}"</td>`).join("")}<td class="n"><b>${still || `${by > 0 ? "↑ Up" : "↓ Down"} ${Math.abs(by)}"`}</b></td></tr>`;
     })
     .join("")}</tbody></table>`;
       };
-      el.innerHTML = `<h2>Snow for the next 15 days</h2><p class="sub">Bars that line up mean the models agree. A long bar means that model disagrees with itself. Low confidence past a week.</p><div class="runs"></div>
+      el.innerHTML = `<h2>Snow for the next 15 days</h2><p class="sub">What each model brings to Alta/Snowbird and Jackson Hole. Low confidence past a week.</p>
+  <div class="howto"><div><h3>How to read the bars</h3><p>Each model is run many times, from slightly different starts. Every one of those runs is a member, and together they are the ensemble.</p><p><b>Short bar:</b> its members agree. <b>Long bar:</b> they don't. <b>Bars in line:</b> the models agree with each other.</p></div>
+  <svg viewBox="0 0 440 124" role="img" aria-label="A sample bar: the line is the average, the dark part holds half of the members, the whole bar eight in ten"><text class="v" x="220" y="13" text-anchor="middle">Average</text><path d="M220 18v10"/>
+  <rect x="10" y="42" width="420" height="13" rx="4" fill="var(--soft)"/><rect x="110" y="37" width="220" height="23" rx="4" fill="var(--indigo)"/><rect x="216" y="31" width="8" height="35" fill="var(--panel)"/><rect x="218" y="33" width="4" height="31" rx="2" fill="var(--hot)"/>
+  <path d="M110 66v7h220v-7"/><text x="220" y="88" text-anchor="middle"><tspan class="v">Likely:</tspan> half the members land here</text><path d="M10 61v37h420v-37"/><text x="220" y="115" text-anchor="middle"><tspan class="v">Possible:</tspan> 8 in 10 members land here</text></svg></div>
+  <div class="runs"></div>
   <div class="two" style="margin-top:18px">${Object.entries(PLACE)
     .map(
       ([c, name]) =>
         `<div class="far"><h3>${name}</h3><p>Likely <b>${end(c, 0.25)} to ${end(c, 0.75)}"</b> by ${wd(last)} ${md(last)}, average ${Math.round(all(t, c, LAST))}". A normal 15 days in winter brings about ${r.places[c].usual}".</p>
-  <p class="cap">15-day total, model by model</p>${bars(t, c, top, step)}
+  <p class="cap">15-day total, model by model</p>${bars(t, c, low, top, step)}
   <p class="cap">Snow each day, average of the three ensembles, ${zrun(t)}, possible range below. Adds up to ${Math.round(all(t, c, LAST))}"</p>${boxes(t, c)}
   <p class="cap">When it adds up, average of each ensemble</p>${lines(t, c, top, step, [
     ...names.map((n) => ({ n, run: t, c: COLOR[n], m: line(n, t, c) })),
@@ -1130,7 +1138,7 @@
           .join("")}</div></details>`,
     )
     .join("")}</div>
-  <p class="small">${lone(t, "CLN").length ? "The European deterministic run is ECMWF's main 9 km forecast, long called HRES. Since May 2026 the same run is also the ensemble's control run. " : ""}Likely is the middle half of an ensemble, possible is eight in ten of it. All snow uses the Utah ratio. The models' own water is far too low for the Wasatch and a little low for the Tetons, so it is raised to what gauges at Alta and on Teton Pass caught in the last three winters.${lone(t, "CLN").length ? " The total snow map above shows the deterministic run as it comes, so its number at Alta is about half of this one." : ""}</p>`;
+  <p class="small">${lone(t, "CLN").length ? "The European deterministic run is ECMWF's main 9 km forecast, long called HRES. Since May 2026 the same run is also the ensemble's control run. " : ""}All snow uses the Utah ratio. The models' own water is far too low for the Wasatch and a little low for the Tetons, so it is raised to what gauges at Alta and on Teton Pass caught in the last three winters.${lone(t, "CLN").length ? " The total snow map above shows the deterministic run as it comes, so its number at Alta is about half of this one." : ""}</p>`;
       runChips(el, runs, run, (i) => {
         run = i;
         paint();
