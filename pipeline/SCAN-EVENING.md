@@ -1,7 +1,7 @@
 # Evening write-up, 5 am check and quiet morning log
 
-**SUPERSEDED Dec 23 2026, never in force: no run follows this file.** The two updates (`pipeline/SCAN.md`) and the 5 am check
-(`pipeline/SCAN-5AM.md`) replaced this evening-only plan (`DECISIONS.md`, Dec 23). Kept only because `pipeline/test_forecast_labels.py` still reads it: delete both together.
+**SUPERSEDED Dec 23 2026, never in force: no run follows this file.** The two updates (`pipeline/SCAN.md`) and the early check
+(`pipeline/SCAN-EARLY.md`) replaced this evening-only plan (`DECISIONS.md`, Dec 23). Kept only because `pipeline/test_forecast_labels.py` still reads it: delete both together.
 
 | Run | Clock (MT) | Message to his phone |
 |---|---|---|

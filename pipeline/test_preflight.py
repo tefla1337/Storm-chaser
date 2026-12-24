@@ -369,7 +369,7 @@ def test_the_pull_request_check():
 
 
 def test_every_run_has_it_last_before_the_push():
-    scan, five = ((HERE / f).read_text(encoding="utf-8") for f in ("SCAN.md", "SCAN-5AM.md"))
+    scan, five = ((HERE / f).read_text(encoding="utf-8") for f in ("SCAN.md", "SCAN-EARLY.md"))
     finish = scan.split("### Write step 7")[1].split("\n### ")[0]
     at = [finish.find(x) for x in ("brief_check.py", "`python3 pipeline/save_update.py`", "`python3 pipeline/preflight.py`", "One commit", "Push to `main`")]
     assert -1 not in at and at == sorted(at), at

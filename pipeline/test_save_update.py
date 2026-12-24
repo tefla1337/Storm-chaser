@@ -67,7 +67,7 @@ def test_calls_are_told_apart_day_by_day():
     assert said(was, split) == [("wyoming", "WATCH", "GO", "26", "26")]
     one = lambda a, b, best: {**call("GO", "JHRV", d(a), d(b)), "best": best}
     look = lambda a, b: [(x["was"] and x["was"]["from"][-2:], x["now"] and x["now"]["from"][-2:]) for x in su.changes(old(None, {"wyoming": a}), {}, {"wyoming": b}, DAY)["calls"]]
-    assert look([one(23, 25, d(25))], [one(23, 23, ""), one(24, 25, d(25))]) == [] == look([one(23, 25, d(23))], [one(23, 23, d(23)), one(24, 25, "")]), "a 5 am check that keeps the pick"
+    assert look([one(23, 25, d(25))], [one(23, 23, ""), one(24, 25, d(25))]) == [] == look([one(23, 25, d(23))], [one(23, 23, d(23)), one(24, 25, "")]), "an early check that keeps the pick"
     assert look([one(25, 25, d(25))], [one(26, 26, d(26))]) == [("25", "26")], "one line for a call that moved a day"
     for k, v in (("best", d(27)), ("conf", "high")):
         before = {**was, "wyoming": [{**was["wyoming"][0], "best": d(26)}]}
@@ -97,7 +97,7 @@ def test_how_big_a_model_move_counts():
 
 STATES = """# State detail
 ## Colorado (2026-12-23)
-### 5 am check
+### Early check (Wed 12/23, 3:50 am)
 Go.
 
 ### Ahead
@@ -111,7 +111,7 @@ Because.
 ### Next ski day (Thu 12/24)
 Alta.
 ### Ahead
-- **Thu 12/31 · Alta (Tier 2): WATCH** decide Saturday. **Question:** Sarah?
+- **Thu 12/31 · Alta (Tier 2): WATCH** decide Saturday. **Question:** Solo?
 ### Surprise
 x
 ## Wyoming (2026-12-22, afternoon)
@@ -139,11 +139,11 @@ def test_state_sections_and_the_radar_made_from_them():
     b = ad.brief(d)
     o, s, odd = ad.words(d, DAY, b)
     assert o["headline"] == "New." and o["overall"] is None and o["changed"] == "Why."
-    assert set(s) == {"colorado", "utah", "notes"} and s["colorado"] == {"check": "Go.", "ahead": s["colorado"]["ahead"], "why": "Because."}
+    assert set(s) == {"colorado", "utah", "notes"} and s["colorado"] == {"check": "Go.", "checkAt": "Wed 12/23, 3:50 am", "ahead": s["colorado"]["ahead"], "why": "Because."}
     assert s["utah"]["next"] == "Alta." and s["utah"]["nextDay"] == "Thu 12/24" and s["utah"]["pm"]
     assert sorted(odd) == ["Idaho (2026-12-23)", "Utah, Surprise", "Wyoming (2026-12-22, afternoon)"], odd
     assert [(x.get("where"), x.get("call"), x.get("plain")) for x in b["rows"]] == [("Alta", "WATCH", None), ("Steamboat", "", None), (None, None, "odd bullet")], b["rows"]
-    assert b["rows"][0]["ask"] == "Sarah?"
+    assert b["rows"][0]["ask"] == "Solo?"
     (d / "live" / "briefs" / "2026-12-23.md").write_text("# x\n\n**Lead.**\n\n## On the radar\n- **Fri · Copper: GO.** go.\n", encoding="utf-8")
     b = ad.brief(d)
     ad.words(d, DAY, b)
@@ -158,7 +158,7 @@ def test_nothing_in_the_state_file_goes_missing_unnamed():
     text = STATES.replace("2026-12-22, afternoon", "2026-12-23").replace("## Idaho (2026-12-23)\nx\n", "").replace("### Surprise\nx\n", "")
     look = lambda t: ad.states(folder(states=t), DAY, "2026-12-23")
     assert "odd" not in look(text) and set(look(text)) == {"colorado", "utah", "wyoming", "notes"}
-    assert look(text.replace("### 5 am check\n", ""))["odd"] == ["Colorado, the text above its first part"]
+    assert look(text.replace("### Early check (Wed 12/23, 3:50 am)\n", ""))["odd"] == ["Colorado, the text above its first part"]
     assert look(text.replace("### Why\nOld", "###Why\nOld"))["wyoming"] == {"why": "Old."}
     assert look(text.replace("### Why\nOld", "### \nOld"))["odd"] == ["Wyoming, a part with no name"]
     assert look(text.replace("## Colorado", "# Colorado"))["odd"] == ["# Colorado (2026-12-23)"] and look(text.replace("## Utah", "##Utah"))["odd"] == ["Colorado, ##Utah (2026-12-23, afternoon)"]
