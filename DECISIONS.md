@@ -14,6 +14,7 @@ without new evidence, and name the line you're challenging when you do.
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
 ## 2026-12-24
+- PR 207 merged (decision card, "Merge once tests pass"): the scores and Aspen tables get a dated copy a day, a run that would shorten a score ledger is stopped, and a model run its source never posted no longer sets off the alarm. The limits (7 days without a model, 72 h without a copy, 28 h for SNOTEL readings) are Claude's. → `pipeline/keep_scores.py`, `pipeline/check_freshness.py`, `pipeline/README.md` "Data-branch guard"
 - PR 206 merged (decision card, "Merge it"): road closures on the drive say how old they are, and one between Keystone and A-Basin shows.
 - PR 201 merged (decision card, "Merge it"): the drive section's data. The 4 am COtrip reading comes with the GO-day page's own PR; the cameras are still untried in the dark or a storm.
 - The drive section answers from COtrip's road reports and cameras, read in the browser on Aybars's PC, and never tells Aybars to check them ("Saying 'check it yourself' completely removes the purpose of this section and I'd sooner remove it then"). → `pipeline/road_now.py`, `pipeline/app_drive.py`
