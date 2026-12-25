@@ -1859,3 +1859,467 @@ h1.long {
 .try + .two {
   margin-top: 34px;
 }
+
+/* ---- the morning of a GO day (#go): read half awake, on a phone ---- */
+.goday {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 16px;
+}
+.goday.panel {
+  max-width: none;
+  padding: 14px max(16px, calc((100vw - 608px) / 2));
+}
+.goday .stamp {
+  margin: 0 0 6px;
+  color: var(--dim);
+  font-size: 15px;
+}
+.goday h1 {
+  font-size: 34px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.goday h1 .sign {
+  font-size: 24px;
+}
+.goday .why {
+  margin: 8px 0 0;
+  line-height: 1.35;
+}
+.goday .why b {
+  display: block;
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+.goday .rival {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  border-left: 4px solid var(--hot);
+  padding-left: 12px;
+  margin: 12px 0 0;
+}
+.goday .rival .btn {
+  flex: none;
+}
+.goday .rival p {
+  margin: 0;
+  line-height: 1.4;
+}
+.goday .btn {
+  display: inline-flex;
+  align-items: center;
+  border-color: var(--link);
+  text-decoration: none;
+}
+.goday h3 {
+  font-size: 15px;
+  margin: 0;
+}
+.goday h3 span {
+  font-weight: 400;
+  color: var(--dim);
+}
+.g3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 10px;
+}
+.g3 > div {
+  padding: 1px 0 9px;
+  line-height: 1.2;
+}
+.g3.names {
+  margin-top: 6px;
+  font-weight: 800;
+  font-size: 17px;
+}
+.g3.names > div {
+  margin-bottom: 6px;
+  padding: 4px 0 3px;
+  border-bottom: 3px solid var(--line);
+}
+.g3.names > .on {
+  border-color: light-dark(#0b7a43, #1c9a5b);
+}
+.goday .top {
+  font-size: 20px;
+  margin: 14px 0 0;
+}
+.goday .top span {
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--dim);
+}
+.goday .where > summary em,
+.goday .drove em,
+.goday .top em {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: #ffd400;
+  color: #14111f;
+  font-size: 13px;
+  font-style: normal;
+  font-weight: 700;
+}
+.g3.deep b {
+  font-size: 30px;
+}
+.g3.deep .by {
+  font-size: 20px;
+  line-height: 36px;
+}
+.goday .deep + .small,
+.goday .pics + .small {
+  margin: 0;
+}
+/* a stake's picture: only ever on our own machine */
+.goday .deep img {
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  margin-top: 6px;
+  border-radius: 4px;
+}
+.goday .read {
+  margin: 10px 0 0;
+  font-size: 16px;
+}
+.goday .read p {
+  margin: 0 0 10px;
+  line-height: 1.45;
+}
+.goday details {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.goday summary {
+  min-height: 0;
+  padding: 12px 0 8px;
+  color: var(--dim);
+  font-size: 14px;
+}
+.g3.left {
+  grid-template-columns: 56px repeat(3, minmax(0, 1fr));
+  gap: 0 8px;
+}
+.g3.names.left {
+  font-size: 14.5px;
+}
+.goday .left h3 {
+  font-size: 14px;
+  white-space: nowrap;
+  line-height: 24px;
+}
+.left .t {
+  font-size: 15px;
+}
+.g3 b {
+  font-size: 20px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.g3 small {
+  display: block;
+  font-size: 13px;
+  color: var(--dim);
+}
+.g3 .t {
+  font-weight: 700;
+}
+.g3 .bar {
+  display: block;
+  position: relative;
+  height: 9px;
+  margin-top: 2px;
+}
+.g3 .bar i {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  border-radius: 2px;
+}
+.g3 .may {
+  background: var(--soft);
+}
+.g3 .sure {
+  background: var(--indigo);
+}
+.goday .say {
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.3;
+  margin: 8px 0 10px;
+}
+.goday .small {
+  margin: 12px 0 0;
+}
+.goday .strip + .small {
+  margin-top: 6px;
+}
+.goday p {
+  line-height: 1.4;
+}
+.goday .hd {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.goday .tell {
+  margin: 0 0 10px;
+}
+.goday .chips {
+  margin: 8px 0 6px;
+  padding: 0;
+  border: 0;
+}
+.goday .btn + p {
+  margin: 12px 0 0;
+}
+/* How it'll ski */
+.goday.ski {
+  display: block;
+}
+.goday.ski .home {
+  margin-top: 16px;
+}
+.goday .lifts li {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  padding: 3px 0;
+}
+.goday.ski small b {
+  font-size: inherit;
+}
+.goday .wind {
+  margin-bottom: 3px;
+}
+.goday .wind .may {
+  background: light-dark(#9fd3cd, #2c6a64);
+}
+.goday .wind .sure {
+  background: light-dark(#0f6b62, #4fb3a8);
+}
+.goday .lifts {
+  list-style: none;
+  margin: 2px 0 0;
+  padding: 0;
+  font-size: 16px;
+  line-height: 1.35;
+}
+.goday .hold {
+  margin: 8px 0 0;
+}
+.goday .where {
+  margin-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.goday .where > summary {
+  color: inherit;
+  font-size: 20px;
+}
+/* The road now: one sensor's word a spot, in colors that are not the snowfall's */
+.goday .surf {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+}
+.goday .surf li {
+  display: grid;
+  grid-template-columns: 124px 80px 1fr;
+  align-items: center;
+  column-gap: 10px;
+  padding: 4px 0;
+  border-bottom: 1px solid var(--line);
+}
+.goday .surf h4 {
+  margin: 0;
+  font-size: 15px;
+}
+.goday .surf b {
+  padding: 2px 0;
+  border: 1px dashed var(--dim);
+  border-radius: 4px;
+  text-align: center;
+  font-size: 14px;
+  line-height: 1.3;
+}
+.goday .surf span,
+.goday .surf p {
+  font-size: 14px;
+  line-height: 1.3;
+  color: var(--dim);
+}
+.goday .surf p {
+  grid-column: 1 / -1;
+  margin: 3px 0 0;
+}
+.goday .exp .dry,
+.goday .surf .dry {
+  border: 1px solid transparent;
+  background: light-dark(#e6dcc3, #574c36);
+}
+.goday .exp .wet,
+.goday .surf .wet {
+  border: 1px solid transparent;
+  background: light-dark(#0f6b62, #14766c);
+  color: #fff;
+}
+.goday .exp .spots,
+.goday .surf .spots {
+  border: 1px solid transparent;
+  background: light-dark(#c9d8f5, #6f8fc4);
+  color: #10131f;
+}
+.goday .exp .maybe {
+  border: 1px dashed var(--ink);
+}
+.goday .exp .snow,
+.goday .surf .snow {
+  border: 1px solid #191530;
+  background: #fff;
+  color: #191530;
+}
+.goday .surf .ice {
+  border: 1px solid transparent;
+  background: #b3206f;
+  color: #fff;
+}
+/* The road, top to bottom in driving order: one box an hour */
+.goday .pl {
+  margin: 8px 0 0;
+}
+/* the surface expected as he passes: a tag in the sensor's colors, apart from the boxes of falling snow */
+.goday .exp {
+  margin: 1px 0 4px;
+  font-size: 14px;
+  line-height: 1.3;
+}
+.goday .exp b {
+  display: inline-block;
+  padding: 0 7px;
+  border: 1px dashed var(--dim);
+  border-radius: 4px;
+}
+.goday .strip {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 2px;
+}
+.goday .strip > * {
+  min-height: 38px;
+  display: grid;
+  align-content: center;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.15;
+  background: light-dark(#e8e6f1, #2a263b);
+}
+.goday .strip small {
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+.goday .strip.hrs {
+  margin-top: 0;
+}
+.goday .strip.hrs > * {
+  min-height: 0;
+  background: none;
+}
+.goday .strip .l {
+  background: light-dark(#d5e4ef, #263a50);
+}
+.goday .strip .s {
+  background: light-dark(#a9cce4, #2f5d85);
+}
+.goday .strip .h {
+  background: light-dark(#2f6fa8, #a9d4f2);
+  color: light-dark(#fff, #10202e);
+}
+.goday .strip .on {
+  outline: 2px solid var(--ink);
+  outline-offset: -2px;
+}
+.goday .now {
+  margin: 2px 0 0;
+  font-size: 14px;
+  line-height: 1.3;
+}
+.goday .home {
+  margin: 12px 0 0;
+  font-size: 18px;
+}
+.goday dl {
+  margin: 0;
+}
+.goday dl div {
+  display: flex;
+  justify-content: space-between;
+  padding: 3px 0 1px;
+  border-bottom: 1px solid var(--line);
+}
+.goday dd {
+  margin: 0;
+  font-weight: 700;
+}
+.goday dl + .now {
+  margin-top: 6px;
+}
+.goday .now + details {
+  margin-top: 6px;
+}
+.goday .mh {
+  font-size: 18px;
+}
+.goday .mh + p {
+  margin: 4px 0 10px;
+}
+.goday img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+.goday img + .small {
+  margin: 4px 0 0;
+}
+.goday > .av {
+  margin-top: -14px;
+}
+.goday .av {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 16px;
+}
+.goday .av p {
+  margin: 0;
+  line-height: 1.35;
+}
+.goday .av + h3 + .small {
+  margin-top: 2px;
+}
+
+/* The line on the other pages, on the morning of a GO day */
+.gobar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px max(16px, calc((100vw - 1208px) / 2));
+  background: var(--panel);
+  color: inherit;
+}
+.goday .embed iframe {
+  display: block;
+  width: 100%;
+  height: 0;
+  border: 0;
+}

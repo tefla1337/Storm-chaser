@@ -442,15 +442,12 @@ def taper_words(tapers, a, later):
     return f"Tapers {'any time from now' if t0 == a else day(t0)} to {'' if sure else 'past '}{day(t1)}"
 
 
-def to_come(store, now):
-    """The page's lines on the snow still to come today ("STILL TO COME")."""
+def coming(store, now):
+    """The numbers under "Still to come today": (the hour they count from, {site: None if not read, else {model: [this hour, by 9, by noon, noon to 4, taper()'s pair]}},
+    {site: taper_words()}). Also what the GO-day page is made from (early_page.py), so the two always agree."""
     today, tomorrow = ski_days(now)
     a, (_, (_, nine), (_, noon), (_, four)) = now.replace(minute=0, second=0, microsecond=0), windows(today)
-    if local(now).hour >= 9:
-        return []
-    out = [f"## Still to come today, from {clock(a)}", "", "To paste, then each model's own. Rounded to the half inch; what each word means: `pipeline/snow_hours.py`, \"STILL TO COME\".",
-           f"Snow between a gauge's last reading and {clock(a)} is in neither the gauge nor these numbers: an hour or two.", ""]
-    st, ends_at, stale = {}, {}, set()
+    st, ends_at, stale, out, ends = {}, {}, set(), {}, {}
     for m in MODELS:
         (seg, one), (_, two) = (day_steps(m, store[m], d) for d in (today, tomorrow))
         st[m] = {}
@@ -460,16 +457,30 @@ def to_come(store, now):
             st[m][s] = sorted(one[s] + own + [x for x in two[s] if x[0] not in {y[0] for y in own}])
         if seg and now > seg[-1][0] + STALE_H * H:
             stale.add(m)
-    for s, label in SITES.items():
+    for s in SITES:
         have = [m for m in MODELS if m not in stale and window(st[m][s], a, four)[1:] == ((four - a) // H,) * 2 and any(x[:2] == (a, a + H) for x in st[m][s])]
-        if not have:
+        out[s] = {m: [window(st[m][s], x, y)[0] for x, y in ((a, a + H), (a, nine), (a, noon), (noon, four))] + [taper(st[m][s], a, four, ends_at[m, s])] for m in have} or None
+        ends[s] = taper_words([v[4] for v in out[s].values()], a, {m: evening(st[m][s], four, utc(tomorrow, 0)) for m in have}) if have else None
+    return a, out, ends
+
+
+def to_come(store, now):
+    """The page's lines on the snow still to come today ("STILL TO COME")."""
+    if local(now).hour >= 9:
+        return []
+    a, read, ends = coming(store, now)
+    out = [f"## Still to come today, from {clock(a)}", "", "To paste, then each model's own. Rounded to the half inch; what each word means: `pipeline/snow_hours.py`, \"STILL TO COME\".",
+           f"Snow between a gauge's last reading and {clock(a)} is in neither the gauge nor these numbers: an hour or two.", ""]
+    for s, label in SITES.items():
+        got = read[s]
+        if not got:
             out.append(f"- **{label}:** not read.")
             continue
-        got = {m: [window(st[m][s], x, y)[0] for x, y in ((a, a + H), (a, nine), (a, noon), (noon, four))] + [taper(st[m][s], a, four, ends_at[m, s])] for m in have}
-        first, by9, by12, after, ends = zip(*got.values())
+        have = list(got)
+        first, by9, by12, after, _ = zip(*got.values())
         falls = {v >= QUIET_IN - 1e-6 for v in first}
         now_ = "Models disagree on snow now" if len(falls) > 1 else "Should still be snowing" if falls == {True} else "Little falling now"
-        line = f"{now_}. " + (f"{inches(by9).capitalize()} more by 9, {inches(by12)} by noon" if max(by12) >= 0.05 else "No more by noon") + (f", another {inches(after)} by 4" if max(after) >= TELL_IN - 1e-6 else "") + f". {taper_words(ends, a, {m: evening(st[m][s], four, utc(tomorrow, 0)) for m in have})}."
+        line = f"{now_}. " + (f"{inches(by9).capitalize()} more by 9, {inches(by12)} by noon" if max(by12) >= 0.05 else "No more by noon") + (f", another {inches(after)} by 4" if max(after) >= TELL_IN - 1e-6 else "") + f". {ends[s]}."
         if len(have) < 2:
             line = f"{MODELS[have[0]]} only, the other not read: {line}"
         out += [f"- **{label}:** {line}", "  - " + "; ".join(

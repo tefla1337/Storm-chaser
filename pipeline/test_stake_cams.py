@@ -86,7 +86,7 @@ def test_the_steps_keep_the_limits():
     s = (here / "SCAN-EARLY.md").read_text(encoding="utf-8")
     for x in ("timeout 60 python3 pipeline/stake_cams.py", "eyeball estimate", "experimental", "never a report", "`live/stakes.csv`", "at least 2\"", "Not read by 3:50: leave it out",
               "never fetch its cam", "never saved, committed or posted", "never moves the pick by itself",
-              "never ask to connect", "One page load a run, no click on a cam, no picture saved", "over 30 minutes old", "Only the 24-hour side",
+              "never ask to connect", "One page load a run, no click on a cam.", "over 30 minutes old", "Only the 24-hour side",
               "since it was last cleared (noon or 4 pm)", "Never rank stakes cleared at different times on the number alone"):
         assert x in s, x
     urls = [u for u in s.split("`") if "opensnow.com" in u]

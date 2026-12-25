@@ -804,6 +804,17 @@ def build(main, git, now, maps, online=True):
     return data
 
 
+def early(main, out):
+    """This site's copy of the GO-day page (early_page.py), for a phone that can't reach GitHub's. None there, or one that can't be read: no copy, never a stale one."""
+    (out / "early.json").unlink(missing_ok=True)
+    try:
+        page = json.loads((main / "live" / "early.json").read_text(encoding="utf-8"))
+        dt.date.fromisoformat(page["day"])
+    except (OSError, ValueError, KeyError, TypeError):
+        return
+    (out / "early.json").write_text(json.dumps(page, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--out", required=True)
@@ -822,6 +833,7 @@ def main(argv=None):
     out.mkdir(parents=True, exist_ok=True)
     data["maps"] = (out.parent / "maps" / "index.html").exists()           # the storm maps' own page, copied in by app.yml: no page, no link
     (out / "app.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    early(pathlib.Path(a.main), out)
     print("app.json", (out / "app.json").stat().st_size, "bytes; brief", data["brief"]["day"], "; problems", len(data["problems"]))
     return 0
 

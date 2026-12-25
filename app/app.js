@@ -1985,23 +1985,339 @@
       .join("")}<line x1="0" x2="${W}" y1="${H}" y2="${H}" stroke="var(--line)"/></g>`;
   }
 
+  /* ---- the morning of a GO day (#go): one file, written by the early check ----
+     live/early.json (pipeline/early_page.py), straight from GitHub (a build of this site takes minutes more), then this site's copy, then the last one this phone opened.
+     Until the check writes it, a real morning worked through afterwards. Amounts are inches; ranges are HRRR's and NBM's, already rounded by snow_hours.py.
+       day, asof, from ("3 am": where the hours still to come start), gauge ["4 pm", "3 am"]
+       example: only on a rehearsal, whose words the page then puts first
+       pick {call, name, site, leave, why (only when there is no `read`, or the day is off)}   rival {name, site, say, button, url} or null
+       resorts [{site, name, gauge_in, more {"9","12","16"}: [low, high] from `from`, tapers, stake null or {in: [low, high], since}}]; null = not read
+         stake: by eye, this morning's reading less last evening's, so since is one time for all ("5:20 pm"); no evening reading: since is that stake's own
+         ("last cleared, noon or 4 pm"). Can't read it: null, and the gauge's number stands there under its own name and hours.
+       stakes {at: the pictures' time, example: true only when the numbers are made up}
+       read [two paragraphs]: the write-up. 80 to 110 words in all, casual, Aybars's voice: plain and direct, a skier talking to a friend; a weather word is fine
+         where it's the right one. Why the pick, what fell, what's left and when it quits, where the models split, the drive. Facts only from this page's own
+         readings, and a gauge's number is called the gauge's. One sentence on how it will ski. The drive in it agrees with trips.<site>.up.says and denver.says. No resort's report, nothing personal, never "roads are fine", and never
+         a word that he should look at the roads himself.
+       WARNINGS, anywhere on the page (Aybars, Dec 24 2026): one stays only if it is specific to this morning's setup AND not common knowledge for an experienced skier and
+         weather enthusiast ("What about this particular setups uncertainty?"). Say what is shaky, why, and what changes if it goes the other way: HRRR and NBM apart on
+         timing, a station that is down, one hour of wind that decides how cold it feels. Leave out the generic kind: models can be wrong, this is a guess, untested,
+         ski with a partner, steep slopes slide, stay out of the tree wells. Nothing specific to say: say nothing.
+       ski {say, run, lists, resorts {site: {temp, feels, feels_at, mostly, mph, peak, from, rough, light, shut, hold {word, lifts}, slides}}} or null: written by pipeline/ski_day.py, whose
+         header has the rules; only `say`, two or three casual sentences, is written by hand. A resort with
+         rough true gets its reason there, in words (which station is down). feels: the coldest hour's, at feels_at; mostly: the middle of the seven hours. shut null: the lift list wasn't read. lists: the first day of the lists used
+       resorts[].pic, stakes.pics: a small picture of the stake, inside this file (data:image/jpeg), and, only where it isn't from this morning, what to say of its time.
+         On the page and so open to anyone, "for now" (Aybars, Dec 24 2026).
+       drive {alerts [{what, where, more}], drove}. drove {when, say}: what he saw on the road himself, only in the worked example. The rest of the drive is `road`, app_drive.py's
+         drive.json as it stood at the check (its header has every rule), used only when it is for the same day. Its own sentences are shown as they are: denver.says, trips.<site>.up.says and home.says. For each spot:
+         table.<spot> {pass, estimated, hours [{hour, lo, hi, temp, word, road}], home {lo, hi}}: snow falling in the hour from `hour`, the forecast air °F, and the surface expected.
+           A null or a missing hour is "No reading"
+         spots.<spot>.look {level, words, at, from} or null: the state's road report or a road camera; it stands before the sensor and is named
+         spots.<spot>.now {state, temp, at, near} or null: the pavement sensor; near: where it is when it isn't at the spot itself. beside: that one, or the two either side
+         look {closed, law} or null: the state's closures and traction law
+       where: only in the worked example; on a real morning the storm map itself is asked (goWhere()). {general, maps {site: {map, day, wind, head, say, pic, note}}} or null: the storm map's own words, copied, never part of the pick; not its `care` (WARNINGS, above). note: only what
+         is specific to this morning, such as a wind that turned after the map's
+       avalanche {level, word, where} or null   unread [words] */
+  const GO_FILES = [
+    "https://api.github.com/repos/tefla1337/Storm-chaser/contents/live/early.json" /* new within seconds of the push; 60 asks an hour */,
+    "https://raw.githubusercontent.com/tefla1337/Storm-chaser/main/live/early.json" /* can be 5 minutes old, whatever is added to the address (tried Dec 24 2026) */,
+    "data/early.json",
+  ];
+  /* today: only this morning's, or null; for the line at the top of the other pages. */
+  async function goFile(today) {
+    for (const u of GO_FILES)
+      try {
+        const r = await fetch(u, { cache: "no-store", headers: { accept: "application/vnd.github.raw+json" }, signal: AbortSignal.timeout(5000) });
+        if (!r.ok) continue;
+        let e = await r.json();
+        const kept = JSON.parse(store.get("go") || "null");
+        if (kept?.asof > e.asof) e = kept; /* the site's own copy can be a build behind what this phone already has */
+        store.set("go", JSON.stringify(e));
+        return !today || e.day === mtDay(Date.now()) ? e : null;
+      } catch {
+        /* the next one */
+      }
+    const had = JSON.parse(store.get("go") || "null");
+    if (today) return had?.day === mtDay(Date.now()) ? had : null;
+    if (had) return had;
+    const e = await getJSON("assets/go-dec22.json");
+    return { ...e, road: await getJSON(e.drive_file) };
+  }
+  const goSpan = ([a, b], u = '"') => (b === 0 ? "None" : a === b ? `about ${a}${u}` : `${a}–${b}${u}`);
+  /* The drive, from app_drive.py's file: `table` for what falls and the surface expected, `trips` for when he passes. The words are that script's own.
+     Two things, two looks: snow falling is the blue boxes, the road's surface is a tag in the colors of "Road now". Missing is "No reading", never none. */
+  const GO_ROAD = [
+      ["denver", "Denver", ""],
+      ["floyd", "Floyd Hill", ""],
+      ["berthoud", "Berthoud Pass", "to Winter Park"],
+      ["eisenhower", "Eisenhower Tunnel", "to Copper, A-Basin"],
+      ["loveland", "Loveland Pass", "to A-Basin"],
+    ],
+    GO_HOURS = [4, 5, 6, 7, 8],
+    EXPECT = { snow: ["Snow-covered likely", "snow"], maybe: ["Snow-covered possible", "maybe"], spots: ["Icy or snowy spots", "spots"], wet: ["Wet", "wet"], clear: ["Dry", "dry"] },
+    tenth = (x) => Math.round(x * 10) / 10;
+  const goAmount = (lo, hi) => (hi < 0.1 ? 'under 0.1"' : tenth(lo) === tenth(hi) ? `${tenth(hi)}"` : tenth(lo) === 0 ? `up to ${tenth(hi)}"` : `${tenth(lo)}–${tenth(hi)}"`);
+  function goHour(x) {
+    if (x?.word == null || x.lo == null || x.hi == null) return ["", "No", "reading"];
+    return [x.word === "Snow" ? (tenth(x.lo) >= 0.4 ? "h" : "s") : x.word === "Maybe" || x.word === "Light" ? "l" : "", x.word, x.word === "None" ? "" : goAmount(x.lo, x.hi)];
+  }
+  /* The road as it is, never the forecast's: what the state reports or a camera shows, then the pavement sensor. Each says which it is; over 45 minutes old, it says so. */
+  const GO_NOW = [["denver", "Denver"], ["golden", "Golden"], ["idaho", "Idaho Springs"], ["georgetown", "Georgetown"], ["berthoud", "Berthoud Pass"], ["tunnel", "Tunnel, west side"]],
+    GO_END = { CABTP: ["winterpark", "Winter Park"], CO070: ["copper", "Copper"], SCEC2: ["abasin", "A-Basin"] },
+    SURFACE = { Dry: ["Dry", "dry"], Moist: ["Wet", "wet"], Wet: ["Wet", "wet"], Snow: ["Snow", "snow"], Ice: ["Ice", "ice"], Frost: ["Ice", "ice"] },
+    SEEN = { clear: ["Dry", "dry"], wet: ["Wet", "wet"], spots: ["Patchy", "spots"], snow: ["Snow", "snow"] };
+  function goNow(e, r) {
+    const asof = mtDay(Date.now()) === e.day ? Date.now() : Date.parse(e.asof) /* another day's page: as it stood then */,
+      when = (at) => `${mt(at, { hour: "numeric", minute: "2-digit" }).replace(/\s?[AP]M/, "")}${asof - Date.parse(at) > 45 * 6e4 ? ", over 45 min old" : ""}`,
+      sensor = (x) => `${x.temp == null ? "" : `${Math.round(x.temp)}°F, `}${when(x.at)}`,
+      word = (x) => SURFACE[x?.state]?.[0].toLowerCase(),
+      end = GO_END[e.pick.site],
+      there = r.spots?.[end?.[0]],
+      rows = [...GO_NOW, ...(there && (there.look || !there.estimated) ? [end] : [])] /* where he's going, when something reads there */;
+    return `<h3 class="home">Road now</h3>
+      <ul class="surf">${rows.map(([k, name]) => {
+        const { look, now, beside, estimated } = r.spots?.[k] || {},
+          own = word(now) && !now.near ? now : null,
+          near = [beside || now].flat().filter((x) => x?.near && word(x));
+        if (SEEN[look?.level])
+          return `<li><h4>${name}</h4><b class="${SEEN[look.level][1]}">${SEEN[look.level][0]}</b><span>${/camera/.test(look.from) ? "camera" : "state report"}, ${when(look.at)}</span><p>${esc(look.words.replace(/, milepost \d+$/, ""))}${own ? `${/\.$/.test(look.words) ? "" : "."} Sensor: ${word(own)}, ${sensor(own)}` : ""}</p></li>`;
+        if (own) return `<li><h4>${name}</h4><b class="${SURFACE[own.state][1]}">${SURFACE[own.state][0]}</b><span>sensor, ${sensor(own)}</span></li>`;
+        return `<li><h4>${name}</h4><b>${estimated || now?.near ? "No sensor" : "No reading"}</b>${near.length ? `<p>Either side: ${near.map((x) => `${esc(x.near)} ${word(x)}`).join(", ")}, ${when(near.map((x) => x.at).sort()[0])}</p>` : estimated ? "<p>Either side: no reading</p>" : ""}</li>`;
+      }).join("")}</ul>${rows.some(([k]) => r.spots?.[k]?.look?.level === "spots") ? `<p class="now">Patchy: icy, snowy or slushy spots.</p>` : ""}`;
+  }
+  function goRoad(e, r) {
+    const trip = r.trips?.[e.pick.site],
+      rows = GO_ROAD.filter(([k]) => k !== "loveland" || e.pick.site === "SCEC2"),
+      /* the file's times are for its own start; another one: no time, and no surface expected */
+      timed = trip?.up?.leaveClock === e.pick.leave,
+      home = (k) => {
+        const v = r.table?.[k]?.home;
+        return v?.lo == null || v.hi == null ? "no reading" : goAmount(v.lo, v.hi);
+      };
+    return `${goNow(e, r)}
+      <h3 class="home">Going up <span>snow falling in the hour from</span></h3>
+      <div class="strip hrs">${GO_HOURS.map((h) => `<span>${h} am</span>`).join("")}</div>
+      ${rows
+        .map(([k, name, to]) => {
+          const pass = k === "loveland" /* no hourly boxes in the file */ ? trip?.up?.spots?.find((s) => s.spot === k) : r.table?.[k],
+            clock = timed ? pass?.pass || pass?.clock : null,
+            on = clock && parseInt(clock),
+            hours = r.table?.[k]?.hours,
+            x = k === "loveland" ? clock && pass : hours?.find((h) => h.hour === on),
+            [word, c] = EXPECT[x?.road] || ["Not known", ""];
+          return `<h3 class="pl">${name}${to ? ` <span>${k === "eisenhower" && rows.length > 4 ? "to Copper" : to}</span>` : ""}</h3>
+      <p class="exp"><b class="${c}">${word}</b> ${clock ? `at ${esc(clock)}` : "as you pass"}${x && pass.estimated ? ", estimated" : ""}${x?.temp == null ? "" : `, air ${String(Math.round(x.temp)).replace("-", "−")}°F`}</p>${
+        k === "loveland"
+          ? ""
+          : `
+      <div class="strip">${GO_HOURS.map((h) => [h, ...goHour(hours?.find((y) => y.hour === h))])
+        .map(([h, c, a, b]) => `<div class="${c}${h === on ? " on" : ""}">${esc(a)}${b ? `<small>${b}</small>` : ""}</div>`)
+        .join("")}</div>`
+      }`;
+        })
+        .join("")}
+      ${rows.some(([k]) => r.table?.[k]?.hours?.some((h) => GO_HOURS.includes(h.hour) && h.word === "Maybe")) ? `<p class="small">Maybe: the models disagree.</p>` : ""}
+      <h3 class="home">Driving home <span>snow, noon to 3 pm</span></h3>
+      <dl>${rows.slice(1, 4).filter(([k]) => rows.length < 5 || k !== "berthoud").map(([k, name]) => `<div><dt>${name}</dt><dd>${home(k)}</dd></div>`).join("")}</dl>
+      <p class="now">${esc(trip?.home?.says || "The road: no reading.")}</p>`;
+  }
+  /* The pick, and the resort that is just as good: one choice, for the map. */
+  const goBoth = (e) => [e.pick, e.rival].filter((x) => x?.site),
+    goSwitch = (e) => (goBoth(e).length > 1 ? `<div class="chips">${goBoth(e).map((x, i) => `<button class="chip" data-go="${esc(x.site)}" aria-pressed="${!i}">${esc(x.name)}</button>`).join("")}</div>` : ""),
+    goEach = (e, f) => goBoth(e).map((x, i) => `<div data-for="${esc(x.site)}"${i ? " hidden" : ""}>${f(x, i)}</div>`).join("");
+  addEventListener("click", (e) => {
+    const b = e.target.closest?.("[data-go]");
+    if (!b) return;
+    document.querySelectorAll("[data-go]").forEach((x) => x.setAttribute("aria-pressed", x.dataset.go === b.dataset.go));
+    document.querySelectorAll("[data-for]").forEach((x) => (x.hidden = x.dataset.for !== b.dataset.go));
+  });
+  function goDrive(e) {
+    const r = e.road?.day === e.day ? e.road : null,
+      drove = e.drive?.drove,
+      up = r?.trips?.[e.pick.site]?.up?.says || "",
+      miles = (x) => `from milepost ${x.from} to ${x.to}`,
+      /* the trip's own sentence has the closures on its way; these are the rest */
+      also = r?.look ? [...(r.look.closed || []).filter((x) => !up.includes(miles(x))), ...(r.look.law || [])] : [];
+    return `<section class="band panel goday">
+      <h2>The drive</h2>
+      ${r ? `<p class="say">${esc(r.denver?.says || "Snow in Denver: no reading.")}</p>` : `<p class="say">Snow on the road: not read.</p>`}
+      ${(e.drive?.alerts || []).map((a) => `<p class="alert"><b>${esc(a.what)}</b>${a.more ? `, ${esc(a.more)}` : ""}. ${esc(a.where)}.</p>`).join("")}
+      ${also.map((x) => `<p class="alert"><b>${esc(x.road)}${x.way ? ` ${esc(x.way)}` : ""}</b>: ${esc(x.says)} From ${miles(x).slice(5)}.</p>`).join("")}
+      ${up ? `<p class="tell">${esc(up)}</p>` : ""}
+      ${drove ? `<p class="drove"><em>${esc(drove.when)}</em> ${esc(drove.say)}</p>` : ""}
+      ${r ? goRoad(e, r) : ""}
+    </section>`;
+  }
+  /* How it'll ski: ski_day.py's numbers. The lifts are two lists, never mixed: not open yet (the resort's list), and could be on hold (our estimate). */
+  function goSki(e) {
+    const k = e.ski,
+      on = e.resorts.filter((r) => k?.resorts?.[r.site]),
+      deg = (x) => `${x < 0 ? "−" : ""}${Math.abs(x)}°`,
+      top = Math.max(35, ...on.map((r) => k.resorts[r.site].mph[1])),
+      cell = (f) => (r) => (k.resorts[r.site] ? f(k.resorts[r.site]) : "<small>Not read</small>"),
+      row = (title, f) => `<div class="g3 left"><h3>${title}</h3>${e.resorts.map((r) => `<div>${cell(f)(r)}</div>`).join("")}</div>`,
+      span = ([a, b], f = (x) => x) => (a === b ? f(a) : `${f(a)}${f(a)[0] === "−" || f(b)[0] === "−" ? " to " : "–"}${f(b)}`),
+      list = (rows) => `<ul class="lifts">${rows.map(([n, x]) => `<li><b>${esc(n)}</b> <span>${esc(x)}</span></li>`).join("")}</ul>`,
+      held = on.filter((r) => k.resorts[r.site].hold.word !== "none"),
+      calm = on.filter((r) => !held.includes(r)).map((r) => r.name),
+      late = on.filter((r) => k.resorts[r.site].slides).map((r) => r.name);
+    if (!on.length) return `<section class="band panel goday"><h2>How it'll ski</h2><p class="small">Not read</p>${goWhere(e)}</section>`;
+    return `<section class="band panel goday ski">
+      <h2>How it'll ski</h2>
+      ${k.say ? `<p class="tell">${esc(k.say)}</p>` : ""}
+      <h3 class="home">On top <span>9 am to 3 pm</span></h3>
+      <div class="g3 names left"><span></span>${e.resorts.map((r) => `<div${r.site === e.pick.site ? ' class="on"' : ""}>${esc(r.name)}</div>`).join("")}</div>
+      ${row("Feels", (x) => `<b>${deg(x.mostly)}</b><small>typical hour</small><small>${deg(x.feels)} at ${esc(x.feels_at)}</small>`)}
+      ${row("Air", (x) => `<span class="t">${span(x.temp, deg)}</span>`)}
+      ${row("Wind", (x) => `<b>${span(x.mph, String)}</b> mph<i class="bar wind"><i class="may" style="width:${((100 * x.mph[1]) / top).toFixed(1)}%"></i><i class="sure" style="width:${((100 * x.mph[0]) / top).toFixed(1)}%"></i></i><small>most at ${esc(x.peak)}</small><small>${esc(x.from.replace(/(north|south)?(east|west)?/g, (_, a, b) => (a ? a[0].toUpperCase() : "") + (b ? b[0].toUpperCase() : "")))}</small>`)}
+      ${row("Light", (x) => `<span class="t">${esc(x.light)}</span>`)}
+      <h3 class="home">Lifts not open yet <span>lift list from ${md(k.lists)}</span></h3>
+      ${list(on.map((r) => [r.name, k.resorts[r.site].shut === null ? "Not read" : k.resorts[r.site].shut.join(", ") || "None"]))}
+      <h3 class="home">Could be on hold</h3>
+      ${list(held.map((r) => ((x) => [r.name, `${x.hold.lifts.join(", ")}: ${x.hold.word}, around ${x.peak.replace(" ", "\u00a0")}`])(k.resorts[r.site])))}
+      ${calm.length ? `<p class="hold">${held.length ? `${esc(calm.join(", "))}: no wind holds expected.` : "No wind holds expected."}</p>` : ""}
+      ${late.length ? `<p class="hold">6"+ new by 9 am, so upper lifts at ${esc(late.join(" and "))} may open late.</p>` : ""}
+      ${goWhere(e)}
+    </section>`;
+  }
+  /* Where to ski: the storm map's own small version (maps/?embed=1; its README has the message it sends) is asked, out of sight, when he opens the section. Its headline and
+     plan are printed only if it says they are good and for this day. Its own cautions are not (WARNINGS, above): the mark says experimental. The worked example has no
+     map to ask, so it carries that morning's words and picture. */
+  const GO_MAP = { CABTP: "winterpark", CO070: "copper", SCEC2: "abasin" };
+  function goWhere(e) {
+    const w = e.where;
+    if (!w && e.day !== mtDay(Date.now())) return "";
+    return `<details class="where try"><summary><b>Where to ski</b> <em>Experimental</em></summary>
+      ${w?.general ? `<p class="tell">${esc(w.general)}</p>` : ""}
+      ${goSwitch(e)}
+      ${goEach(e, (x) => {
+        if (!w) return `<div class="embed" data-map="${GO_MAP[x.site] || ""}" data-day="${esc(e.day)}"><p class="small">Loading the ${esc(x.name)} map</p></div>`;
+        const m = w.maps?.[x.site];
+        if (!m) return `<p class="small">No map read for ${esc(x.name)}.</p>`;
+        const url = `https://tefla1337.github.io/Storm-chaser/maps/?m=${encodeURIComponent(m.map)}${m.day == null ? "" : `&amp;day=${+m.day}`}${m.wind == null ? "" : `&amp;wind=${+m.wind}`}`;
+        return `<h3 class="mh">${esc(m.head)}</h3><p>${esc(m.say)}</p>
+        ${/^(assets|data)\/[\w./-]+$/.test(m.pic || "") ? `<img src="${esc(m.pic)}" width="716" height="608" alt="Map of ${esc(x.name)}: blue slopes likely gain wind-blown snow, orange lose it"><p class="small">Blue likely gains snow, orange loses it. 1 is best, × is closed or not listed.</p>` : ""}
+        <a class="btn" href="${url}">Open the ${esc(x.name)} map</a>
+        ${m.note ? `<p>${esc(m.note)}</p>` : ""}`;
+      })}
+    </details>`;
+  }
+  addEventListener(
+    "toggle",
+    (e) => {
+      if (!e.target.open || !e.target.matches?.(".goday .where")) return;
+      for (const box of e.target.querySelectorAll(".embed:not(.on)")) {
+        const f = document.createElement("iframe"),
+          say = box.querySelector("p"),
+          stop = () => {
+            clearTimeout(none);
+            removeEventListener("message", hear);
+            f.remove();
+          },
+          none = setTimeout(() => {
+            say.textContent = "No storm map for this morning.";
+            stop();
+          }, 15000),
+          hear = (x) => {
+            const m = x.source === f.contentWindow && x.origin === location.origin && x.data?.maps;
+            if (!m?.ok || m.date !== box.dataset.day || !m.plan) return;
+            box.innerHTML = `<h3 class="mh">${esc(m.title)}</h3><p>${esc(m.plan)}</p><a class="btn" href="maps/?m=${box.dataset.map}">Open the map</a>`;
+            stop();
+          };
+        box.classList.add("on");
+        f.title = "Storm map";
+        f.src = `maps/?m=${box.dataset.map}&embed=1&hour=8`;
+        addEventListener("message", hear);
+        box.append(f);
+      }
+    },
+    true,
+  );
+  function goPage(e) {
+    const late = e.day !== mtDay(Date.now()),
+      off = e.pick.call !== "GO",
+      top = Math.max(1, ...e.resorts.flatMap((r) => Object.values(r.more || {}).map((x) => x[1]))),
+      w = (x) => `${((100 * x) / top).toFixed(1)}%`,
+      row = (title, cell) =>
+        `<div class="g3 left"><h3>${title}</h3>${e.resorts.map((r) => `<div${r.site === e.pick.site ? ' class="on"' : ""}>${cell(r)}</div>`).join("")}</div>`,
+      more = (k) => (r) => {
+        const v = r.more?.[k];
+        return v ? `<b>${goSpan(v)}</b><i class="bar"><i class="may" style="width:${w(v[1])}"></i><i class="sure" style="width:${w(v[0])}"></i></i>` : `<small>Not read</small>`;
+      },
+      names = (first) => `<div class="g3 names${first ? " left" : ""}">${first}${e.resorts.map((r) => `<div${r.site === e.pick.site ? ' class="on"' : ""}>${esc(r.name)}</div>`).join("")}</div>`,
+      deep = (x) => (x == null ? "not read" : x > 0 ? `${g(x)}"` : "none"),
+      stake = (r) =>
+        r.stake
+          ? `<b>${goSpan(r.stake.in)}</b><small>${r.stake.since ? `since ${esc(r.stake.since)}` : "on the board"}</small>`
+          : r.gauge_in == null
+            ? "<small>Not read</small>"
+            : /* named as the gauge's */ `<b class="by">${r.gauge_in > 0 ? `${g(r.gauge_in)}" deeper` : "None"}</b><small>gauge, since ${esc(e.gauge[0])}</small>`,
+      pic = (r) => (/^data:image\/jpeg;base64,[\w+/=]+$/.test(r.pic || "") ? `<img src="${esc(r.pic)}" alt="Snow stake at ${esc(r.name)}">` : ""),
+      link = (u, t) => (/^https:\/\//.test(u || "") ? `<a class="btn" href="${esc(u)}">${esc(t)}</a>` : "");
+    return `<section class="band goday">
+      ${late || e.example ? `<p class="late"><b>${late ? "Not today's." : "Not a real call."}</b> ${late ? `This is ${fmt(day(e.day), { weekday: "long", month: "short", day: "numeric" })}.` : ""}${e.example ? ` ${esc(e.example)}.` : ""}</p>` : ""}
+      <p class="stamp">${wd(e.day)} ${md(e.day)}, as of ${mt(e.asof, { hour: "numeric", minute: "2-digit" }).replace(/\s?[AP]M/, (x) => " " + x.trim().toLowerCase())}</p>
+      <h1>${off ? "Stay home" : `<span class="sign ${late ? "none" : "GO"}">GO</span> ${esc(e.pick.name)}`}</h1>
+      <p class="why">${off ? "" : `<b>${e.pick.leave === "now" ? "Leave now" : `Leave by ${esc(e.pick.leave)}`}</b> `}${esc(e.pick.why || "")}</p>
+      ${e.rival ? `<div class="rival"><p>${esc(e.rival.say)}</p>${link(e.rival.url, e.rival.button)}</div>` : ""}
+      <h2 class="top">${e.resorts.some((r) => r.stake) ? "On the stakes" : "Overnight, at the gauges"} ${e.stakes?.at ? `<span>at ${esc(e.stakes.at)}</span>` : ""}${e.stakes?.example ? " <em>Example stakes</em>" : ""}</h2>
+      ${names("")}
+      <div class="g3 deep">${e.resorts.map((r) => `<div>${stake(r)}${pic(r)}</div>`).join("")}</div>
+      ${e.stakes?.pics && e.resorts.some(pic) ? `<p class="small pics">${esc(e.stakes.pics)}</p>` : ""}
+      ${e.resorts.some((r) => r.stake) ? `<p class="small">${e.gauge[1] ? `Gauges nearby, ${esc(e.gauge[0])} to ${esc(e.gauge[1])}: ${e.resorts.map((r) => deep(r.gauge_in)).join(", ")} deeper` : "Gauges nearby: not read"}</p>` : ""}
+      ${e.read?.length ? `<div class="read">${e.read.map((x) => `<p>${esc(x)}</p>`).join("")}</div>` : ""}
+      <h2 class="top">Still to come <span>running total from ${esc(e.from || "now")}</span></h2>
+      ${names("<span></span>")}
+      ${row("By 9 am", more("9"))}
+      ${row("By noon", more("12"))}
+      ${row("By 4 pm", more("16"))}
+      ${row("Tapers", (r) => (r.tapers ? `<span class="t">${esc(r.tapers)}</span>` : "<small>Not read</small>"))}
+    </section>
+    ${off ? "" : goSki(e) + goDrive(e)}
+    <section class="band goday">
+      ${e.avalanche ? `<div class="av"><span class="lv l${+e.avalanche.level}">${+e.avalanche.level}</span><p><b>${esc(e.avalanche.word)}, ${+e.avalanche.level} of 5</b><br>Avalanche danger, ${esc(e.avalanche.where)}</p></div>` : ""}
+      ${e.unread?.length ? `<h3>Not read</h3><p class="small">${e.unread.map(esc).join(". ")}.</p>` : ""}
+    </section>`;
+  }
+  /* It needs nothing from the rest of the site's data, so it is drawn before that has loaded, and stays when that fails. */
+  let goDrawn = false;
+  function go() {
+    goFile()
+      .then((e) => goPage(e))
+      .catch(() => `<p class="loading">This morning's check didn't load.</p>`)
+      .then((html) => {
+        if (location.hash === "#go") $("#main").innerHTML = html;
+      });
+    return `<p class="loading">Loading this morning's check</p>`;
+  }
+  /* On the morning itself, until the lifts have been open a while, the other pages say it is there. */
+  let goToday = null;
+  const goBar = () => (goToday ? `<a class="gobar" href="#go"><span class="sign ${goToday.pick.call === "GO" ? "GO" : "none"}">${goToday.pick.call === "GO" ? "GO" : "Off"}</span> <b>${goToday.pick.call === "GO" ? esc(goToday.pick.name) : "Stay home"}</b> This morning's page</a>` : "");
+  async function goLook() {
+    if (+mt(Date.now(), { hour: "numeric", hourCycle: "h23" }) >= 12) return;
+    goToday = await goFile(true).catch(() => null);
+    if (goToday && location.hash !== "#go") $("#main").insertAdjacentHTML("afterbegin", goBar());
+  }
+
   /* ---- start ---- */
-  const PAGES = { today, days, outlook, colorado: () => state("colorado"), utah: () => state("utah"), wyoming: () => state("wyoming") };
+  const PAGES = { today, days, go, outlook, colorado: () => state("colorado"), utah: () => state("utah"), wyoming: () => state("wyoming") };
   function route() {
     const p = location.hash.slice(1) in PAGES ? location.hash.slice(1) : "today";
     draws = [];
     hide();
-    $("#main").innerHTML = oldNote() + PAGES[p]();
+    const drawn = p === "go" && goDrawn;
+    goDrawn = false;
+    if (!drawn) $("#main").innerHTML = (p === "go" ? "" : goBar() + oldNote()) + PAGES[p]();
     askCount();
     document.title =
-      p === "today" ? "Storm Chaser" : `${p === "outlook" ? "Long range" : p === "days" ? "Ski days" : D.regions[p].name} | Storm Chaser`;
+      p === "today" ? "Storm Chaser" : `${p === "outlook" ? "Long range" : p === "days" ? "Ski days" : p === "go" ? "This morning" : D.regions[p].name} | Storm Chaser`;
     document.querySelectorAll("#nav a").forEach((a) => {
       if (a.hash === "#" + p) {
         a.setAttribute("aria-current", "page");
         a.scrollIntoView({ block: "nearest", inline: "center" });
       } else a.removeAttribute("aria-current");
     });
-    scrollTo(0, 0);
+    if (!drawn) scrollTo(0, 0);
   }
   addEventListener("pointerover", (e) => {
     const t = e.target.closest?.("[data-tip]");
@@ -2095,6 +2411,10 @@
       `A newer forecast has come in, from ${mt(now.made, { weekday: "long", hour: "numeric", minute: "2-digit" })}. <a href="./?saved=new${location.hash}">Open it</a>`;
   }
   (async () => {
+    if (location.hash === "#go") {
+      $("#main").innerHTML = go();
+      goDrawn = true;
+    }
     try {
       const [d, f, runs] = await Promise.all([getJSON("data/app.json"), ...["flow", "runs"].map((x) => getJSON(`data/${x}.json`).catch(() => null))]);
       D = LIVE = d;
@@ -2126,10 +2446,12 @@
       if (SET) addEventListener("online", newer);
       document.fonts?.ready.then(redraw);
       route();
+      goLook();
       if (location.search) history.replaceState(null, "", "./" + location.hash); // so opening it again asks the network
       setTimeout(() => (SET ? catchUp() : save(D.made)).catch(() => {}), 3000); // the page works without it
     } catch (e) {
       console.error(e);
+      if (goDrawn) return;
       if (!SET && !location.search && navigator.serviceWorker?.controller) return location.replace("?saved" + location.hash);
       $("#main").innerHTML =
         `<p class="loading">The forecast didn't load. <a href="${WORDS}">Read our newest words on GitHub</a>.</p>`;
