@@ -79,8 +79,8 @@ with tempfile.TemporaryDirectory() as t:
     assert kept("european-ai/2026122412") == {"run": "2026-12-24T12:00Z", "model": "European AI", "raised": {"CLN": 2.76}, "every_h": 6, "sum": {"CLN": [[0, 12], [0, 40]]}, "water": {"CLN": [0, 21]}}
     assert kept("european-deterministic/2026122412")["sum"] == {"CLN": [[0, 30]]}
     r["runs"]["European AI"]["2026-12-23T12:00Z"] = r["water"]["European AI"]["2026-12-23T12:00Z"] = {"CLN": [[0, 1]]}
-    w(f"{t}/radar.json", json.dumps(r | {"single": None, "trim": {"CLN": .9, "JHRV": 1}}))
-    assert keep_snow15(f"{t}/radar.json", f"{t}/arch") == 1 and kept("european-ai/2026122312")["trim"] == {"CLN": .9}
+    w(f"{t}/radar.json", json.dumps(r | {"single": None, "trim": {"CLN": .9, "JHRV": 1}, "bend": {"CLN": [[-20, -7], [1, 2]]}}))
+    assert keep_snow15(f"{t}/radar.json", f"{t}/arch") == 1 and kept("european-ai/2026122312")["trim"] == {"CLN": .9} and kept("european-ai/2026122312")["bend"] == {"CLN": [[-20, -7], [1, 2]]}
     r["runs"]["European AI"]["2026-12-24T12:00Z"]["CLN"][0][1] = 99
     w(f"{t}/radar.json", json.dumps(r | {"single": None}))
     assert keep_snow15(f"{t}/radar.json", f"{t}/arch") == 0 and kept("european-ai/2026122412")["sum"]["CLN"][0] == [0, 12]
