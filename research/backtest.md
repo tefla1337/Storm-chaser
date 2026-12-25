@@ -3925,7 +3925,7 @@ By the rule set first: **HOLDS.** Ours takes away 68% of the chart's miss (95% r
 | Jan 10 to Feb 8 2024, the stake, an older RRFS | 30 | 15.61" | 9.66" | 1.62 (1.24 to 1.89) |
 
 A description, not a finding. Against the Snowbird gauge alone this winter's figure is 1.21 (0.98 to 1.54), which does not rule out right water there. In Colorado this fall RRFS ran wet, and at Alta its snow at 16.3 to 1 ran 2.9" high (§20's fall mornings).
-Both fit one picture, if it holds: too little water, made too fluffy. Going by the table above, water × 1.38 at our ratio makes about a fifth less snow than the chart from 14 to 23 F, where the fluff wins, and about a quarter more from 0 to 14 F, where the missing water wins.
+Short water and high snow at Alta can both be true: too little water, made too fluffy. Going by the table above, water × 1.38 at our ratio makes about a fifth less snow than the chart from 14 to 23 F, where the fluff wins, and about a quarter more from 0 to 14 F, where the missing water wins.
 So the spring test's one candidate now mends both. The ratio alone is printed beside it.
 
 **Next.** Part 2, once, on Apr 30 2027, or the 10th of an earlier month if this winter has 18 Alta storms by then: about 32 storms with the 12 old ones, enough to see a gain of the size the ratio alone should bring 75 to 99 times in 100, if the forecast errors are like the invented ones (not worked out for water and ratio together). Files: `research/rrfs_chart_ratio.py`; the boards are §24's.
