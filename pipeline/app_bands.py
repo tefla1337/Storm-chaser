@@ -3,7 +3,7 @@
 
 Usage: python3 pipeline/app_bands.py SITE [--now 2026-12-25T04:00Z]      (needs numpy, pygrib and pillow)
 Run by .github/workflows/app.yml after app_data.py. Reads SITE/data (storm.json, total.json and the runs kept beside it) and NOAA's files by byte
-range; writes SITE/data/bands.json and nothing else. The storm maps' page (branch storm-maps, make/RULE-15.md) turns it into colored bands. EXPERIMENTAL:
+range; writes SITE/data/bands.json and nothing else. The storm maps' page (branch storm-maps, make/RULE-16.md, there once the view is live) turns it into colored bands. EXPERIMENTAL:
 a picture of a forecast. No brief, call or score reads it.
 
 A MORNING is the 24 h from 12Z to 12Z (5 am MST), the report day the app uses. The list starts with the one under way and holds MORNINGS.
@@ -13,12 +13,13 @@ OUR AVERAGE is made on the page from NBM, HRRR and RRFS of ONE run, the newest t
 is not each model's own newest, those older values are under "avg". It uses RRFS's own snowfall, not the Utah chart, so it is not the logged start.
 ECMWF: the app's total snow (total.json, Utah ratio) at the resort's own point and stake height; Aspen Highlands, which has none, from the total map.
 WIND, for the page's lean: snow-weighted share of the day's wind from each of 8 directions, times how far it may move snow (nothing below 12 mph, all
-of LEAN from 30 mph). From storm.json's hours where they hold the whole morning; else ECMWF at 700 hPa every 6 h (600 hPa times 0.6 where 700 hPa is under the
+of LEAN from 30 mph). From storm.json's hours where they hold the whole morning and have snow; else ECMWF at 700 hPa every 6 h (600 hPa times 0.6 where 700 hPa is under the
 model's ground, HIGH), weighted by its own snow. Null: no snow to time the wind by.
+A MODEL WITH NO RUN AT ALL in the last LOOK_BACK_H hours ends the job red. The last file stays until it is KEEP_H old; then the rest is written without that model.
 
 app_bands.json (fixed, made once): "grids" {model: [rows, columns, first cell's lat, lon, last cell's]}, checked on every read, so a changed grid stops the
 job instead of reading the wrong places; "maps" {map: site, g (rise of winter water per 1,000 ft, PRISM), ref ft, center, size m, points {model: [[cell, x, y, ground
-ft]]} (x, y in m from the map's north-west corner), stake [x, y, ft], cell {model: the cell our numbers read at the stake}}.
+ft]]} (x, y in m from the map's north-west corner), stake [x, y of the resort's forecast point, height of its snow stake in ft], cell {model: the cell our numbers read at the stake}}.
 bands.json: {"made", "ends": [ISO], "lean", "maps": {map: {"g", "ref", "size", "stake", "p": {model: [[x, y, ground ft, [inches or null per morning]]]},
 "s": {model: [inches at the stake's cell]}, "r": {model: [run or null]}, "avg": {"r": [run], "k": {morning: {model: [inches per point]}}, "s": {...}}, "wind": [...]}}}
 """
@@ -43,6 +44,7 @@ SOURCE = {"hrrr": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.{d:%Y%m%d}/co
           "nbm": am.NBM}
 LAST = {"nbm": 264, "hrrr": 48, "rrfs": 84}
 LOOK_BACK_H = 48
+KEEP_H = 12
 DAY = dt.timedelta(days=1)
 
 
@@ -211,7 +213,9 @@ def summit(storm, name, start):
     m = (storm or {}).get("maps", {}).get("snowbird" if name == "altabird" else name) or {}
     got = {h["t"]: h for h in m.get("hours", [])}
     rows = [got.get(am.iso(start + dt.timedelta(hours=k))) for k in range(24)]
-    return [(h["mph"], h["dir"], h["snow"]) for h in rows] if all(h and None not in (h["mph"], h["dir"], h["snow"]) for h in rows) else None
+    if not all(h and None not in (h["mph"], h["dir"], h["snow"]) for h in rows) or not sum(h["snow"] for h in rows):
+        return None
+    return [(h["mph"], h["dir"], h["snow"]) for h in rows]
 
 
 def build(site, now, reader=None, winds=upper):
@@ -259,6 +263,24 @@ def build(site, now, reader=None, winds=upper):
     return {"made": am.iso(now), "ends": [am.iso(d + DAY) for d in days], "lean": LEAN, "maps": {n: o for n, (o, _) in out.items()}}
 
 
+def silent(j):
+    """Models without a single morning."""
+    m = next(iter(j["maps"].values()))
+    return [k for k in LAST if not any(m["r"][k])]
+
+
+def save(f, j, now):
+    """Write the file, unless a model is silent and the last file is still fresh. Returns the silent models."""
+    gone = silent(j)
+    if gone and f.exists():
+        old = json.loads(f.read_text())
+        if len(gone) == len(LAST) or not silent(old) and now - am.when(old["made"]) < dt.timedelta(hours=KEEP_H):
+            return gone
+    f.with_suffix(".tmp").write_text(json.dumps(j, separators=(",", ":"), allow_nan=False))
+    f.with_suffix(".tmp").replace(f)
+    return gone
+
+
 def main(argv=None):
     p = argparse.ArgumentParser()
     p.add_argument("site")
@@ -266,11 +288,11 @@ def main(argv=None):
     a = p.parse_args(argv)
     now = am.when(a.now) if a.now else dt.datetime.now(am.UTC)
     j = build(a.site, now)
-    f = pathlib.Path(a.site) / "data" / "bands.json"
-    f.with_suffix(".tmp").write_text(json.dumps(j, separators=(",", ":"), allow_nan=False))
-    f.with_suffix(".tmp").replace(f)
+    gone = save(pathlib.Path(a.site) / "data" / "bands.json", j, now)
     first = next(iter(j["maps"].values()))
     print("bands:", {k: [r and r[5:13] for r in v] for k, v in {**first["r"], "avg": first["avg"]["r"]}.items()})
+    if gone:
+        sys.exit(f"no run of {', '.join(gone)} in the last {LOOK_BACK_H} hours")
 
 
 if __name__ == "__main__":

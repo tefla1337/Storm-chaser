@@ -111,6 +111,8 @@ def test_summit_wind_only_when_it_holds_the_whole_morning():
     hours = [{"t": ab.am.iso(T(25, 12) + dt.timedelta(hours=k)), "mph": 20, "dir": 270, "snow": .1} for k in range(24)]
     storm = {"maps": {"snowbird": {"hours": hours}}}
     assert len(ab.summit(storm, "altabird", T(25, 12))) == 24 and ab.summit(storm, "jackson", T(25, 12)) is None and ab.summit(None, "jackson", T(25, 12)) is None
+    dry = {"maps": {"jackson": {"hours": [{**h, "snow": 0} for h in hours]}}}
+    assert ab.summit(dry, "jackson", T(25, 12)) is None                     # nothing to time it by: ECMWF's turn
     hours[5]["snow"] = None
     assert ab.summit(storm, "altabird", T(25, 12)) is None
 
@@ -155,6 +157,18 @@ def test_the_whole_file():
     assert b["wind"][1]["dir"] == 270 and b["wind"][1]["mph"] == 22 and j["maps"]["copper"]["wind"][1]["mph"] == 13                # 600 hPa times 0.6
     assert j["maps"]["highlands"]["stake"] is None and j["maps"]["highlands"]["wind"][1] is None                              # no snow on the map there
     assert len(asked) == len(set(asked))
+
+
+def test_a_silent_model_keeps_the_last_file_for_a_while():
+    def made(at, **runs):
+        return {"made": ab.am.iso(at), "maps": {"copper": {"r": {k: runs.get(k, ["2026-12-25T00:00Z"]) for k in ab.LAST}}}}
+    f = pathlib.Path(tempfile.mkdtemp()) / "bands.json"
+    read = lambda: json.loads(f.read_text())["made"]  # noqa: E731
+    assert ab.save(f, made(T(25, 0)), T(25, 0)) == [] and read() == "2026-12-25T00:00Z"
+    assert ab.save(f, made(T(25, 1), rrfs=[None]), T(25, 1)) == ["rrfs"] and read() == "2026-12-25T00:00Z"
+    assert ab.save(f, made(T(25, 13), rrfs=[None]), T(25, 13)) == ["rrfs"] and read() == "2026-12-25T13:00Z"      # too old: the others go on
+    assert ab.save(f, made(T(25, 14), rrfs=[None]), T(25, 14)) == ["rrfs"] and read() == "2026-12-25T14:00Z"
+    assert len(ab.save(f, made(T(27, 0), nbm=[None], hrrr=[None], rrfs=[None]), T(27, 0))) == 3 and read() == "2026-12-25T14:00Z"
 
 
 if __name__ == "__main__":

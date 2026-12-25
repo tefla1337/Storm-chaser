@@ -15,9 +15,9 @@ on:
     types: [completed]
   push:
     branches: [main]
-    paths: ["live/**", "app/**", "pipeline/app_*.py", ".github/workflows/app.yml"]
+    paths: ["live/**", "app/**", "pipeline/app_*.py", "pipeline/app_bands.json", ".github/workflows/app.yml"]
   pull_request:
-    paths: ["app/**", "pipeline/app_*.py", ".github/workflows/app.yml"]
+    paths: ["app/**", "pipeline/app_*.py", "pipeline/app_bands.json", ".github/workflows/app.yml"]
   workflow_dispatch:
 
 permissions:
