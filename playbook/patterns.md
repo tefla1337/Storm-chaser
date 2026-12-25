@@ -17,7 +17,7 @@ pattern comes in cold enough and calm enough to ski well. Windows inside it
 (cold morning before the warm front, day after a cold front, sheltered terrain under a wind hold)
 can ski well even when the week doesn't; on a trip already in the pattern, plan around them
 (audit Dec 11: three of four "bad week" verdicts had missed one).
-**Evidence:** `[case:7 jackson-2025-02-01, jackson-2025-12-17, jackson-2025-12-24, utah-2025-12-24, utah-2017-02-06, utah-2025-12-05, jackson-2017-02-06]` `[yours]` `[backtest: 25 storms, research/backtest.md "How much snow a warm, wet storm makes at Alta"]` (the snow ratio only, at Alta, any wind)
+**Evidence:** `[case:7 jackson-2025-02-01, jackson-2025-12-17, jackson-2025-12-24, utah-2025-12-24, utah-2017-02-06, utah-2025-12-05, jackson-2017-02-06]` `[yours]` `[backtest: 25 storms, research/backtest.md "How much snow a warm, wet storm makes at Alta"]` (the page's "warmer than -5 C" row: the snow ratio only, at Alta, any wind)
 **Against:** `[contradicted: 0]`  **Reviewed:** 2026-12-11 (windows line)
 
 ## P2 — Upside-down storm

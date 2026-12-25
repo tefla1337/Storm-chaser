@@ -83,7 +83,7 @@ item when it's done (CLAUDE.md, "One home per fact").
          archive (April 2027).
       6. Harvest, 4 cases a day, one at a time, after the day's 10 am update is on main (Dec 16: four filed;
          Nov 2020 Utah filed Dec 24; filed Dec 25 in the overnight loops (`DECISIONS.md`, Dec 24): utah-2024-03-23 and
-         utah-2025-03-03 (the fill). Other past storms stay on hold until Aybars settles the roadmap order (Dec 24); first after that: Dec 27–29 2024 Utah (warm, wet; may be the second storm `IMPROVE.md` asks for); candidate list is on
+         utah-2025-03-03 (the fill). Other past storms stay on hold until Aybars settles the roadmap order (Dec 24); first after that: Dec 27–29 2024 Utah (warm, wet); candidate list is on
          `research-data` `harvest/candidates.md`, rebuilt from `climo` if lost); 1 in 5 spot-checked.
          Extraction spec v2 on 30 fresh discussions (Sonnet and Haiku against a Fable reference).
 - [ ] **After the next weekly `climo` build (on Dec 24 the branch ended at Dec 20):** fill in what fell at Collins for the Dec 22 and Dec 23 report mornings in `research/backtest.md`, "Four flow
@@ -131,6 +131,7 @@ item when it's done (CLAUDE.md, "One home per fact").
       in `pipeline/utah_post_bounds.csv` (a definition change, full review), and most need resort reports from before Dec 12, which `live/reported.csv` does not have.
 - [ ] **Sat Jan 23 2027:** does Utah's Alta level hold in January? Forecasts only, on that month's saved charts: `utah_level.py recipe` and `days`, `balloon_ratio.py`. Its snow over raw water times the formula ratio within 9% of the fall's (European 1.85, American 1.91): nothing changes. Further off: run `steps` on recipe and days files cut to January's runs and bring Aybars the card "Alta's start, January to April".
 - [ ] **Fri Apr 30 2027:** read "Alta's start, January to April" (`playbook/model-trust.md`) against this winter's Alta reports: the two family rows' middle, and the middle plus a tenth, storms with a day of 1"+ of water apart from the rest (Utah's formula runs high on those, PLAN §23). Keep or drop.
+- [ ] **Fri Apr 30 2027:** first look at "Warm, wet storm at Alta" (`playbook/model-trust.md`), by the rule in `IMPROVE.md` ("The warm, wet storm check at Alta"). Fewer than five storms: move this line to **Apr 30 2028**, when it is kept or dropped.
 - [ ] **Fri Apr 30 2027, or the 10th of an earlier month if this winter has 18 Alta storms by then:** the one read of Alta's next-morning number with the chart's water, raised by K, at our corrected ratio (`research/PLAN.md` §27 Parts 2 and 3). Write its code on invented data and have it reviewed by Mar 1, since the count could reach 18 by Mar 10; no read before that review. Counts only before then.
 - [ ] **Fri Apr 30 2027:** where Steamboat's summit landed when NBM called 3"+ (`research/PLAN.md` §19 Test 2, this winter's log from Dec 24).
 - [ ] **Fri Apr 30 2027:** the one read of this winter's Utah ranges at Alta (`range_width.py utah`, `research/PLAN.md` §16 Part 2), with the raw-ensemble counts beside it. Counts only before then.
