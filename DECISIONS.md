@@ -14,6 +14,7 @@ without new evidence, and name the line you're challenging when you do.
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
 ## 2026-12-25
+- PR 236 merged (decision card, "Merge"): the missed-data check reads the flow logs again, and runs AIGEFS never posted no longer send an alarm. → `pipeline/check_freshness.py` header, check 4
 - PR 237 merged (decision card, "Merge once tests pass"): the Alta notes say how much snow an inch of water makes in warm, wet storms; no number changes, and the forecast check tried beside it was dropped. → `playbook/sites/alta-snowbird.md`, `research/PLAN.md` §30
 - Finer steep ground on the live storm maps, for computers only, on all eight mountains (decision card, "Yes, all eight mountains"): half-meter heights where it's steep; phones load none of it. → `storm-maps` branch, `make/look/desktop/`
 - PR 234 merged (decision card, "Merge once tests pass"): the app keeps its day-by-day snow boxes, and the note under the ranges says how often the snowiest day was right on past storms. The live 15-storm check of the boxes becomes a description; its "if no better than even, whole days only" rule is dropped. → `app/app.js`, `research/backtest.md`, "Does NBM put a storm's snow on the right day?", `research/PLAN.md` §29
