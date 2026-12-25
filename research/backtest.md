@@ -3534,3 +3534,43 @@ and item 1's ranges run 14 to 20 points either side, so a gap of that size could
 **Against earlier statements:** `pipeline/app_radar.py`'s header said measured snow came in softer than the shares at days 6 to 8 (64% when 76% said so, Alta, three winters). That stands: over six winters, at 60%+ of members, 74% said and 66% came.
 
 **Proposal to Aybars (one; drafted in the same PR, `pipeline/SCAN.md` "Next 15 days" and the chart's own line).** Take no extra off the chart for distance through day 13, quote its three-day big-storm odds (the report now prints them, on the two ensembles tested), name a day past day 8 only where one stands out and then with its record, and give nothing extra on days 14 and 15 or on the AI ensemble alone.
+
+## Why our European reads twice Utah's at Alta, and should an Alta total start higher? (PLAN §22; Dec 24 2026)
+**What it changes for Aybars: nothing in the numbers, if the advice below is taken. Neither chart is broken.** Utah's middle sits a little under a typical Alta storm and our chart's corrected water a little over one, and they miss by the same amount.
+**Reading: "Raise it", by the rule and only just.** Raised by about 13%, Utah's middle splits the reports evenly, but its average miss doesn't shrink. The rule makes that a question for Aybars; the advice is to leave the start alone.
+
+**The gap itself.** To 5 pm on January 2 our European said 47" (12z 12/24) and Utah's 24" (00z 12/24): times 1.33 for a wetter run, times 1.74 for water, times 0.87 for the snow ratio (ours was the denser).
+The water part is a correction we make and Utah doesn't: we multiply the raw European by about 3 at Alta to match the stake's gauge, and Utah's terrain step multiplies it by 1.66.
+
+**The test.** 4,141 storm totals (Utah's rebuilt middle at 5"+; 2 or 3 mornings, 3 to 9 out) in 80 ten-day blocks, six winters, inches at the Collins stake. Ranges are 95%. `research-data` `utah-level/score.md`.
+
+| | Utah's own middle | Raised |
+|---|---|---|
+| Reports above it (half is right) | 57% (51 to 63) | 51% (45 to 57) |
+| Average miss | 7.6" | 7.6", smaller by 0% (-3 to 3) |
+| Nearer half, by winter | | 4 of 6, the fewest that passes |
+| The start over what fell, on average | 0.79 | 0.89 |
+
+- **The low lean is in the big storms.** On average Utah's middle holds 79% of the snow, yet it is near the middle outcome: a few huge storms carry the average.
+- **It moves with the winter.** Reports beat Utah's middle 62 to 68% of the time from 2022 to 2025, 46% in 2021-22 and 38% last winter, when raising would have made the miss 7.5" instead of 6.9". Last winter's snow was unusually dense.
+- **All three sizes passed the size check** (53, 62 and 58% above Utah's own; 49, 55 and 50% raised), and splits read like the rest (57%, 50% raised).
+
+**Each line alone, and our chart's water** (written after the result, no reading; `utah_level.py after`). The chart's rows are its water factors at one ratio, 12 to 1, not its own snow.
+
+| | Reports above it | It over what fell | Average miss |
+|---|---|---|---|
+| Utah's European | 65% | 0.66 | 8.2" |
+| Utah's American | 50% | 0.92 | 7.8" |
+| Utah's middle | 57% | 0.79 | 7.6" |
+| The chart's water, European | 46% | 0.97 | 7.9" |
+| The chart's water, American | 43% | 1.05 | 8.0" |
+| The chart's water, middle | 44% | 1.01 | 7.7" |
+
+- **Utah's European alone is the low one,** and its American is already at the middle: another reason to use the middle of the two and never one alone.
+- **Our chart gets the winter's total right and a typical storm a little high.** Its average is an average, not a most likely.
+- **At this range the water is the problem, not the snow ratio.** Giving each storm its measured ratio takes the average miss from 7.5" to 7.2"; the stake's own water at one ratio takes it to 4.4". (Each scaled by its own best number.)
+
+**Advice to Aybars: leave the start alone.** Two inches on a 17" call, no smaller miss, a worse one last winter, and a new step in the brief. Look again when the live grades of Utah's lines are read (30 storms or April 30 2027).
+If Aybars wants it anyway, §22 says what gets built.
+
+**What could still be wrong.** Utah's past charts are rebuilt from two numbers measured this fall, with one snow ratio for every storm; its real ratio moves with the weather and followed the stake's from day to day this fall (a quick look at 12 snow days), so its real lines may miss by less. The five-winter raise hardly varies (1.08 to 1.18), so its size is steady; whether a winter needs it is not. 00z runs and the Collins stake only. ECMWF's ensemble changed in May 2026.

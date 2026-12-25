@@ -7,6 +7,7 @@ Usage:
     utah_level.py counts DATA RECIPE     totals and splits; sets no forecast beside a stake
     utah_level.py trial  DATA RECIPE     how often the rules say "Raise it" on invented outcomes; opens no stake
     utah_level.py score  DATA RECIPE OUT.md --reviewed
+    utah_level.py after  DATA RECIPE     descriptions written after the result: each line alone, our chart's water, and what a perfect ratio or perfect water would give
 
 RUNS is a runs-<season> checkout (utah/alta-fam, alta-png). DATA is a research-data checkout: ensembles/daily/ and backtest/obs/. RECIPE is recipe's file.
 Needs numpy; recipe also Pillow, tesseract, xarray, zarr and icechunk (reads about 0.3 GB from dynamical.org, two minutes).
@@ -32,6 +33,8 @@ SIZES = ((5, 10), (10, 15), (15, 99))                # inches, Utah's own middle
 LEAN = .05                             # the share above must come this much nearer half
 DRAWS, SEED = 10_000, 20261226
 LINES = {"gefs": (128, 0, 0), "ecmwf": (255, 165, 0)}
+CHART = {"ecmwf": 2.76, "gefs": 2.35}  # after: the chart's water over the raw water, at the stake's four points (pipeline/app_radar.py, WATER)
+STAKE_RATIO = 12                       # after: inches of snow for an inch of water at the stake, December to March, six winters
 STEPS = 40                             # six-hour steps in a whole chart
 
 
@@ -225,6 +228,24 @@ def score(data, utah):
     return "\n".join(L) + "\n"
 
 
+def after(data, utah):
+    have, wet = stake(data), {}
+    with open(data / "backtest/obs/alta_collins_daily.csv") as h:
+        wet = {dt.date.fromisoformat(r["date"]): float(r["new_water"]) for r in csv.DictReader(h) if r["new_water"] != ""}
+    rows = [(r[3], y, w) for r in totals(data, utah) if middle(r[3]) >= STORM and (y := fell(have, *r[:3])) is not None and (w := fell(wet, *r[:3])) is not None]
+    y, w = np.array([r[1] for r in rows]), np.array([r[2] for r in rows])
+    line = {f: np.array([r[0][f] for r in rows]) for f in FAMS}
+    ours = {f: line[f] / utah[f][0] / utah[f][1] * CHART[f] * STAKE_RATIO for f in FAMS}
+    print(f"{len(rows)} totals of {STORM}\"+ with the stake's water too; {y.mean():.1f}\" on average")
+    for what, p in [(f"Utah's {n}", line[f]) for f, n in FAMS.items()] + [("Utah's middle", middle(line))] + [(f"the chart's water at {STAKE_RATIO} to 1, {n}", ours[f]) for f, n in FAMS.items()] + [("the chart's water, middle", middle(ours))]:
+        print(f"{what}: reports above {p15.pc((y > p).mean())}; it over what fell {p.sum() / y.sum():.2f}; average miss {np.abs(p - y).mean():.1f}\"")
+    water = middle({f: line[f] / utah[f][1] for f in FAMS})
+    real = np.where(w >= .1, y / np.maximum(w, .1), y.sum() / w.sum())
+    for what, p in (("Utah's middle", middle(line)), ("its water at each storm's measured ratio", water * real), ("the stake's own water at one ratio", w)):
+        ok = p > 0
+        print(f"{what}, times its own best number: average miss {np.abs(times(p[ok], y[ok]) * p - y).mean():.1f}\"")
+
+
 def main(argv):
     if len(argv) == 3 and argv[0] == "recipe":
         recipe(pathlib.Path(argv[1]), argv[2])
@@ -232,6 +253,8 @@ def main(argv):
         counts(pathlib.Path(argv[1]), lines_from(argv[2]))
     elif len(argv) == 3 and argv[0] == "trial":
         trial(pathlib.Path(argv[1]), lines_from(argv[2]))
+    elif len(argv) == 3 and argv[0] == "after":
+        after(pathlib.Path(argv[1]), lines_from(argv[2]))
     elif len(argv) == 5 and argv[0] == "score" and argv[4] == "--reviewed":
         pathlib.Path(argv[3]).write_text(score(pathlib.Path(argv[1]), lines_from(argv[2])))
     else:
