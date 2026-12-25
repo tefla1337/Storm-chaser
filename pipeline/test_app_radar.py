@@ -139,13 +139,15 @@ def test_the_page():
         assert its.count("<em><span>") + its.count("dense <") + its.count("light <") == 0 and "Infinity" not in its and "NaN" not in its, x
     # a dot a member at both places, and every member's snow by day in a table an ensemble: one day of it here, under the average's
     assert got.split('class="two"')[1].count('<i class="dot') == 2 * sum(ar.MEMBERS.values())
-    assert got.count('class="pic"') == 6 and [len(re.findall(f'<rect class="s{k}" x="7.03"', got)) for k in range(1, 7)] == [0, 0, 0, sum(2 * len(range(0, m, 5)) for m in ar.MEMBERS.values()), 0, sum(2 * (m - len(range(0, m, 5)) + 1) for m in ar.MEMBERS.values())]  # 10", and 20" up with the averages
+    sixes = lambda html, where: [len(re.findall(f'<{where.format(k)}', html)) for k in range(1, 7)]  # noqa: E731
+    assert sixes(got, 'rect class="s{}" x="7.03"') == [0, 0, 0, sum(2 * len(range(0, m, 5)) for m in ar.MEMBERS.values()), 0, sum(2 * (m - len(range(0, m, 5))) for m in ar.MEMBERS.values())]  # 10", and 20" up
+    assert sixes(got, 'b class="s{}">') == [0, 0, 0, 0, 0, 6] and got.count('<b class="s0"></b>') == 6 * 15  # the averages: 30" on one day, nothing on the others
     assert got.count("<b>51</b>") == 4 and got.count("<b>31</b>") == 2 + 4                # all of them have 3" or more that day; Dec 31 is in the dates four times
-    # the same day in all three: none stands apart. All of one ensemble's members a day later: framed on both days, that ensemble only
-    assert got.count("No day where one model") == 2 and 'class="apart"' not in got
+    # the same day in all three: none stands apart. All of one ensemble's members a day later: it says so on both days, that ensemble only
+    assert 'class="apart"' not in got
     alone = {**runs(kept(30), None), "American": runs(kept(34), None)["American"]}
     odd = page(alone)
-    assert odd.count('class="apart"') == 4 and odd.count("American 0\" on average, the other two about 30\"") == 2 and odd.count("American 29\" on average, the other two about 0\"") == 2
+    assert odd.count('<i class="apart"') == 4 and odd.count('<b>0"</b> here, others about 30"') == 2 and odd.count('<b>29"</b> here, others about 0"') == 2
     # the biggest cluster is counted, and a second only across a gap: 40 members at 20", then 11 at 80"
     assert its.count('class="most"') == 6                                                  # all in one spot
     two = {n: {now: {c: [[0] * 30 + [200 if k < m - 11 else 800] * 31 for k in range(m)] for c in ar.PLACES}} for n, m in ar.MEMBERS.items()}
@@ -160,7 +162,7 @@ def test_the_page():
         half = [int(x) for x in rng.integers(0, 30, 25)]
         even = half + [60 - x for x in half] + [30]
         its = page({n: {now: {c: [[0] * 30 + [x] * 31 for x in (even if m == 51 else even[10:25] + even[35:])] for c in ar.PLACES}} for n, m in ar.MEMBERS.items()})
-        assert its.count('<rect class="s2" x="7.03" y="0"') == 6
+        assert its.count('<b class="s2">3</b>') == 6
     # snow in every step: the boxes add up to the total, the first and last hours included, in winter and in summer time
     steady = {n: {c: [[round(i * (5 + k % 7)) for i in range(61)] for k in range(m)] for c in ar.PLACES} for n, m in ar.MEMBERS.items()}
     for run in ("2026-12-24T00:00Z", "2026-12-24T12:00Z", "2027-03-05T12:00Z", "2027-03-14T12:00Z", "2027-03-20T00:00Z", "2027-04-10T12:00Z"):

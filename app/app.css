@@ -1009,9 +1009,6 @@ footer p {
 .h15 {
   margin: 34px 0 4px;
 }
-.grid15 .pic {
-  position: relative;
-}
 .grid15 svg {
   display: block;
   width: 100%;
@@ -1043,14 +1040,54 @@ footer p {
   fill: var(--c);
   background: var(--c);
 }
-.grid15 .apart {
+/* where one model stands apart: said over its column */
+.grid15 .notes {
+  position: relative;
+}
+.grid15 .notes s {
+  display: block;
+  height: calc(var(--up) * 17px + 9px);
+}
+.grid15 .notes p {
   position: absolute;
-  top: -3px;
-  bottom: -3px;
+  bottom: calc(var(--up) * 17px + 8px);
+  margin: 0;
+  font-size: 13px;
+  line-height: 17px;
+  white-space: nowrap;
+}
+.grid15 .notes i {
+  position: absolute;
+  bottom: 0;
   width: 6.25%;
+  height: 7px;
   box-sizing: border-box;
-  border: 2.5px solid var(--ink);
-  border-radius: 4px;
+  border: 2px solid var(--ink);
+  border-bottom: 0;
+  border-radius: 2px 2px 0 0;
+}
+.grid15 .avg {
+  gap: 2px;
+  margin: 2px 0 4px;
+}
+.grid15 .avg b {
+  min-height: 22px;
+  font-size: 13px;
+  line-height: 22px;
+  border-radius: 3px;
+  background: var(--c, var(--panel));
+}
+.grid15 .avg .s0 {
+  color: var(--dim);
+}
+.grid15 .avg :is(.s1, .s2) {
+  color: light-dark(#13111c, #fff);
+}
+.grid15 .avg :is(.s3, .s6) {
+  color: #13111c;
+}
+.grid15 .avg :is(.s4, .s5) {
+  color: light-dark(#fff, #13111c);
 }
 .grid15 .m15 {
   margin: 14px 0 6px;

@@ -1102,8 +1102,8 @@
         })
         .join("")}</div><p class="sub">The bottom line is the snow ratio, inches of snow to one of water. Dense is 11:1 or less, light 15:1 or more. Alta's usual is about 13:1.</p>`;
     };
-    /* The three ensembles member by member on the same days: a row a member, snowiest first, under a wide row for the average, in steps of color (FELL).
-       Under each, how many members have 3" or more that day. Framed: the days one ensemble's average is well apart from the other two. */
+    /* The three ensembles member by member on the same days: a row a member, snowiest first, under a row of averages, in steps of color (FELL).
+       Under each, how many members have 3" or more that day. Bracketed and said on the spot: the days one ensemble's average is well apart from the other two. */
     const FELL = [1, 3, 6, 10, 15, 20]; // a color each in app.css, from s1 on; under an inch stays blank
     const grid = (t, c) => {
       const days = cutsOf(t),
@@ -1124,22 +1124,39 @@
         months = Object.entries(date.reduce((o, d) => ({ ...o, [md(d).split(" ")[0]]: (o[md(d).split(" ")[0]] || 0) + 1 }), {})),
         dates = `<div class="d days">${date.map((d) => `<span${we(d)}>${wd(d)[0]}<s>${wd(d).slice(1)}</s><b>${num(d)}</b></span>`).join("")}</div>`,
         month = `<div class="d month">${months.map(([m, k]) => `<span style="grid-column:span ${k}">${m}</span>`).join("")}</div>`,
-        cells = (m, y, h) => m.map((v, k) => (v >= FELL[0] ? `<rect class="s${FELL.filter((x) => x <= v).length}" x="${k + 0.03}" y="${y}" width=".94" height="${h}"/>` : "")).join("");
+        step = (v) => `s${FELL.filter((x) => x <= v).length}`,
+        cells = (m, i) => m.map((v, k) => (v >= FELL[0] ? `<rect class="${step(v)}" x="${k + 0.03}" y="${i}" width=".94" height=".86"/>` : "")).join(""),
+        /* the averages, each colored by the number it shows */
+        row = (n) => `<div class="d avg">${ave[n].map((v) => `<b class="${step(Math.round(v))}">${Math.round(v) || ""}</b>`).join("")}</div>`,
+        /* how much of the width one note takes, and which line each goes on so that none covers another */
+        long = (100 * 162) / roomy(),
+        notes = (n) => {
+          const ends = [];
+          return apart
+            .filter((x) => x.n === n)
+            .map(({ k, v, rest }) => {
+              const left = (100 * k) / 16,
+                flip = left + long > 100,
+                from = flip ? left + 6.25 - long : left,
+                free = ends.findIndex((e) => e <= from),
+                up = free < 0 ? ends.length : free;
+              ends[up] = from + long;
+              return `<p class="apart" style="--up:${up};${flip ? `right:${100 - left - 6.25}%` : `left:${left}%`}"><b>${Math.round(v)}"</b> here, others about ${Math.round(rest)}"</p><i class="apart" style="left:${left}%"></i>`;
+            })
+            .concat(ends.length ? `<s style="--up:${ends.length}"></s>` : "")
+            .join("");
+        };
       return `<div class="grid15">${month}${dates}${names
         .map((n) => {
-          const H = by[n].length * 1.12;
-          return `<p class="m15"><i style="background:${COLOR[n]}"></i><b>${n}</b> ${r.members[n]} members, ${zrun(t)}<span>Top row: average</span></p>
-  <div class="pic"><svg viewBox="0 0 16 ${H.toFixed(2)}" preserveAspectRatio="none" role="img" aria-label="Snow each day in each of the ${r.members[n]} members of the ${n} ensemble">${cells(ave[n], 0, by[n].length * 0.09)}${by[n].map((m, i) => cells(m, by[n].length * 0.12 + i, 0.86)).join("")}</svg>${apart
-    .filter((x) => x.n === n)
-    .map(({ k }) => `<i class="apart" style="left:${(100 * k) / 16}%"></i>`)
-    .join("")}</div>
+          return `<p class="m15"><i style="background:${COLOR[n]}"></i><b>${n}</b> ${r.members[n]} members, ${zrun(t)}<span>Top row: average, inches</span></p>
+  <div class="notes">${notes(n)}</div>${row(n)}
+  <svg viewBox="0 0 16 ${by[n].length}" preserveAspectRatio="none" role="img" aria-label="Snow each day in each of the ${r.members[n]} members of the ${n} ensemble">${by[n].map(cells).join("")}</svg>
   <p class="n15">Members with 3" or more, of ${r.members[n]}</p><div class="d n">${days
     .map((_, k) => by[n].filter((m) => m[k] >= 3).length)
     .map((v) => `<b${v ? "" : ' class="none"'}>${v}</b>`)
     .join("")}</div>`;
         })
-        .join("")}${dates}${month}
-  <p class="small">${apart.length ? `<b>Framed, where one model stands apart:</b> ${apart.map(({ n, k, v, rest }) => `${wd(date[k])} ${md(date[k])}, ${n} ${Math.round(v)}" on average, the other two about ${Math.round(rest)}"`).join("; ")}.` : "No day where one model's average stands well apart from the other two."}</p></div>`;
+        .join("")}${dates}${month}</div>`;
     };
     /* running totals: thick = [{n, c, m: [[step, inches]], dash}], each named at its right end */
     const lines = (t, c, top, step, thick) => {
