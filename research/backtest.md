@@ -3676,7 +3676,7 @@ Rules and code were reviewed by another model before any score (wording last cha
 | (a) 2.5% beyond the bottom over 1.00 | 1.04: yes | 1.01: yes |
 | (b) Index 1.10 or more | yes | yes |
 | (c) Whole winters redrawn, bottom over 1.00 | 1.07: yes | 1.07: yes |
-| (d) Over half the winters over 1.00 | 13 of 15: yes | 10 of 14: yes |
+| (d) Over half the winters over 1.00 | 13 of 15: yes | 9 of 14: yes |
 | (e) Over half the storm votes, ties dropped | 65.8 of 106: yes | 53.0 of 81: yes |
 | (f) Biggest forecast days (0.49"+) over 1.00 | 1.02, 27 storms: yes | **0.89, 12 storms: no** |
 | (g) Against its own temperature class | 1.17: yes | 1.08: yes |
