@@ -16,10 +16,19 @@ def cut(q,x0,y0,x1,y1,k=1):return np.asarray(q[np.ix_(np.clip(np.arange(y0//k,y1
 # middle snow depth on February 1 (m), from the nearest SNOTEL stations' records since 2000, one number a mountain
 DEEP=dict(copper=1.0,winterpark=1.1,abasin=1.1,steamboat=1.7,snowmass=1.1,highlands=1.1,altabird=1.9,jackson=1.8)[m]
 def snow(g,D):
-    # how thick the snow lies on ground g (0.5 m cells). Twice over, it evens out hollows and humps narrower than about 15 m, adding at most 1.3 times its depth to a hollow.
-    # It thins from 41 degrees and is nearly gone at 55, so gullies on the steepest faces keep much of their shape. A drawing rule set by eye against A-Basin's own winter photo, not a measured fill
-    e=nd.gaussian_filter(g,6);gy,gx=np.gradient(e,.5);s=np.degrees(np.arctan(np.hypot(gx,gy)));f=np.clip((55-s)/14,.06,1);r=nd.gaussian_filter(g,10)-g;a=np.clip(r,-.8*D,1.3*D);h=g+a;a=np.clip(a+nd.gaussian_filter(h,8)-h,-.8*D,1.3*D)
-    return nd.gaussian_filter(f*(D+a),.6)
+    # how thick the snow lies on ground g (0.5 m cells). It evens out hollows and humps narrower than about 15 m, adding up to about 1.3 times its depth to a hollow, easing toward that limit instead of stopping at it:
+    # the hard stop left the bare V of a gully inside smooth snow, drawn as a crack with a raised lip. Then corners are rounded over about 2.5 m. It thins from 41 degrees and is nearly gone at 55;
+    # inside a hollow it goes by the slope of the wider ground (15 m), so a narrow gully's own steep sides don't keep it empty. A drawing rule set by eye, not a measured fill
+    e=nd.gaussian_filter(g,6);gy,gx=np.gradient(e,.5);s=np.degrees(np.arctan(np.hypot(gx,gy)));f=np.clip((55-s)/14,.06,1)
+    r=nd.gaussian_filter(g,10)-g;gy,gx=np.gradient(nd.gaussian_filter(g,30),.5);sb=np.degrees(np.arctan(np.hypot(gx,gy)));k=np.clip((r-.15)/.5,0,1);k=nd.gaussian_filter(k*k*(3-2*k),1.5);f=f+(np.maximum(f,np.clip((55-sb)/14,.06,1))-f)*k
+    S=np.where(r>0,1.3*D,.8*D);a=S*np.tanh(r/S);h=g+a;a=a+nd.gaussian_filter(h,5)-h;return nd.gaussian_filter(f*(D+a),.6)
+# depth by height above the sea (m: m), where stations at several heights show the base far shallower than the top. Same source: SNOTEL February 1 middles; Highlands and Snowmass' shape also from NASA's April 7 2019 flight
+BYH=dict(steamboat=([2100,2510,2860,3235],[.75,1.15,1.35,2.0]),snowmass=([2450,2800,3050,3400],[.55,.9,1.0,1.2]),highlands=([2450,2800,3050,3400],[.55,.9,1.0,1.2])).get(m)
+def deep(g):return DEEP if not BYH else nd.gaussian_filter(np.interp(g,*BYH).astype('f4'),4)
+def debush(g,X0,Y0,X1,Y1):
+    # ground5 puts unclassified last returns back on treeless steep ground, for cliffs. Below 46 degrees at these mountains they are bushes and small firs (greener than their slope in the photo), so go back to the survey's own ground there
+    z1=cut(z,X0,Y0,X1,Y1).astype('f4');zz=nd.zoom(nd.gaussian_filter(z1,.4),2,order=1,grid_mode=True,mode='nearest');gy,gx=np.gradient(nd.gaussian_filter(z1,3));s=nd.zoom(np.degrees(np.arctan(np.hypot(gx,gy))),2,order=1,grid_mode=True,mode='nearest')
+    b=nd.gaussian_filter(g-zz,1);q=nd.binary_dilation((b>.35)&(s<46),iterations=4)&(s<49);w=nd.gaussian_filter(q.astype('f4'),1.2);return (g*(1-w)+zz*w).astype('f4'),float(q.mean())
 L=open(R0+'src/lit2.py').read();ns=dict(math=math,np=np);LL=Transformer.from_crs(crs,4326,always_xy=True).transform((a0+c0)/2,(b0+d0)/2);ns.update(LON=LL[0],LAT=LL[1]);exec(L[L.index('def sun(h)'):L.index('def save(')],ns);sun,sh=ns['sun'],ns['sh'];sky=np.array([.50,.60,.76],'f4')
 FA={h:np.load(R0+f'farr/{m}-{h}.npy',mmap_mode='r') for h in range(8,16)};AO=np.load(R0+f'farr/{m}-ao.npy',mmap_mode='r')
 def photo(X0,Y0,X1,Y1):
@@ -35,7 +44,7 @@ def photo(X0,Y0,X1,Y1):
     raise x
 def one(i,j):
     t0=time.time();x0,y0=i*T,j*T;x1,y1=min(W//2*2,x0+T),min(H//2*2,y0+T);X0,Y0,X1,Y1=x0-M,y0-M,x1+M,y1+M;N=R0+f'tiles6/{m}-t{i}_{j}-';ph=cf.ThreadPoolExecutor(1).submit(photo,x0,y0,x1,y1)
-    g0=np.load(R0+f'gd/{m}-{i}_{j}.npy');info=json.load(open(R0+f'gd/{m}-{i}_{j}.json'));dn=np.load(R0+f'gd/{m}-{i}_{j}-dn.npy')/255;SN=snow(g0,DEEP);f=g0+SN;t1=time.time();c=(slice(M*2,-M*2),)*2
+    g0=np.load(R0+f'gd/{m}-{i}_{j}.npy');info=json.load(open(R0+f'gd/{m}-{i}_{j}.json'));dn=np.load(R0+f'gd/{m}-{i}_{j}-dn.npy')/255;g0,bu=debush(g0,X0,Y0,X1,Y1) if BYH else (g0,0);info.append(('bushes',round(bu,4)));SN=snow(g0,deep(g0));f=g0+SN;t1=time.time();c=(slice(M*2,-M*2),)*2
     # heights at the corners of a 2 m grid, both edges included, so neighbours share theirs
     k=nd.uniform_filter(f,4,origin=0);h=k[M*2:M*2+(y1-y0)*2+1:4,M*2:M*2+(x1-x0)*2+1:4];lo=math.floor(h.min());v=np.round((h-lo)/.02).astype('u2');Image.fromarray(np.dstack([v>>8,v&255,v*0]).astype('u1')).save(N+'h.png')
     up=lambda q,k,o=1:nd.zoom(q.astype('f4'),k*2,order=o,grid_mode=True,mode='nearest')
@@ -47,11 +56,13 @@ def one(i,j):
         q=(-fx*math.sin(az)*math.cos(al)+math.sin(al)+fy*math.cos(az)*math.cos(al))/n;return np.clip(1+g*(q-up(nd.gaussian_filter(q[::4,::4],7.5),2)),.55,1.4)
     def out(col,nm):col=1-np.exp(-1.55*col[c]);Image.fromarray((np.clip(col/.93,0,1)*255).astype('u1')).save(N+f'lit-{nm}.webp',quality=74,method=4)
     out(np.array([.93,.96,1.],'f4')*(np.clip(.93+.4*(o-1),.5,1.03)*relief(math.radians(315),.9,.5))[...,None]*.98,'cloud')
+    # trees throw shade up to 110 m, so look past the square's own margin, on the 1 m ground there
+    G=60;C2=cut(can,X0-G,Y0-G,X1+G,Y1+G).astype('f4');f2=cut(z,X0-G,Y0-G,X1+G,Y1+G).astype('f4')+DEEP;f2+=np.median(f1-f2[G:-G,G:-G]);f2[G:-G,G:-G]=f1
     for hr in range(8,16):
         az,al=sun(hr+.5);V=(math.sin(az)*math.cos(al),math.sin(al),-math.cos(az)*math.cos(al));lam=np.clip((-fx*V[0]+V[1]-fy*V[2])/n,0,1);far=up(cut(FA[hr],X0,Y0,X1,Y1,2),2)/255
-        near=nd.gaussian_filter(sh(f,f,.5,1,48,az,al,.8),.6);tr=up(nd.gaussian_filter(sh(f1+C1,f1,1,1.5,min(110,32/math.tan(al)),az,al,1.5),.6),1) if (C>1).any() else 1
+        near=nd.gaussian_filter(sh(f,f,.5,1,48,az,al,.8),.6);tr=up(nd.gaussian_filter(sh(f2+C2,f2,1,1.5,min(110,32/math.tan(al)),az,al,1.5),.6)[G:-G,G:-G],1) if (C2>1).any() else 1
         warm=np.array([1.02,.93,.80],'f4')*(np.array([1,.93,.82],'f4') if al<.2 else 1);out(sky*(o*relief(az,.75))[...,None]+warm*(lam*far*np.minimum(near,1)*tr)[...,None],hr)
     Image.fromarray(ph.result()).save(N+'photo.webp',quality=72,method=4)
     S=sum(os.path.getsize(q) for q in glob.glob(N+'*'));json.dump(dict(i=i,j=j,w=x1-x0,h=y1-y0,lo=lo,r=r,dn=round(float(dn.mean()),2),sn=DEEP,info=info,kb=S//1000),open(N+'x.json','w'));print(m,i,j,'ground %d s all %d s %d kB'%(t1-t0,time.time()-t0,S//1000),info,flush=True)
 for i,j in jobs:
-    if not os.path.exists(R0+f'tiles6/{m}-t{i}_{j}-x.json'):one(i,j)
+    if os.environ.get('AGAIN') or not os.path.exists(R0+f'tiles6/{m}-t{i}_{j}-x.json'):one(i,j)

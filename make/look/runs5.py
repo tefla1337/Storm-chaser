@@ -60,4 +60,4 @@ for n,r in enumerate(R['runs']):
         P[k]='L'.join('%.1f %.1f'%tuple(v) for v in L)
     if ch:out[n]='M'+'M'.join(P)
 os.makedirs('/root/w/runs',exist_ok=True);json.dump(out,open(f'/root/w/runs/{m}.json','w'));print(m,len(out),'moved');[print('  ',*l) for l in log]
-np.savez('/tmp/r5.npz',g=g[600:2560,1900:3200],x=1900,y=600)
+np.savez(f'/tmp/r5-{m}.npz',g=g,x=0,y=0)

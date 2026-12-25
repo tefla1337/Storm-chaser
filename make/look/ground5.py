@@ -9,7 +9,7 @@ os.environ.update(GDAL_DISABLE_READDIR_ON_OPEN='EMPTY_DIR',CURL_CA_BUNDLE='/root
 R0='/root/w/';m=sys.argv[1];jobs=[tuple(map(int,q.split(','))) for q in sys.argv[2:]];T=768;M=60
 C16='USGS_LPC_CO_Central_Western_2016_LAS_2018';DR='CO_DRCOG_3_2020'
 # scans in order of how many ground points they have; a later one only fills holes. 'laz' = files fetched from USGS's own server
-SV=dict(copper=[C16],winterpark=[DR],abasin=[DR,C16],altabird=['USGS_LPC_UT_Central_QL1_B1_2018_LAS_2019','NV_USFSR4_2_D23'],highlands=['laz','CO_SanLuisJuanMiguel_2_2020'],snowmass=['laz','CO_SanLuisJuanMiguel_2_2020'],steamboat=['laz','CO_NWCO_2_2020'],jackson=['WY_NConverse_5_2020','WY_GrandTetonNP_1_D22'])[m]
+SV=dict(copper=[C16],winterpark=[DR],abasin=[DR,C16],altabird=['USGS_LPC_UT_Central_QL1_B1_2018_LAS_2019','NV_USFSR4_2_D23'],highlands=['laz','CO_SanLuisJuanMiguel_2_2020'],snowmass=['laz','CO_SanLuisJuanMiguel_2_2020'],steamboat=['laz','CO_NWCO_2_2020'],jackson=['WY_NConverse_5_2020','WY_NConverse_3_2020','WY_GrandTetonNP_1_D22'])[m]
 B=json.load(open(R0+'sm/make/box.json'))[m];a0,b0,c0,d0,crs=B;z=np.load(R0+f'all/{m}-z.npy',mmap_mode='r');can=np.load(R0+f'all/{m}-can.npy',mmap_mode='r');H,W=z.shape;P5=cf.ThreadPoolExecutor(12)
 def cut(q,x0,y0,x1,y1,k=1):return np.asarray(q[np.ix_(np.clip(np.arange(y0//k,y1//k),0,q.shape[0]-1),np.clip(np.arange(x0//k,x1//k),0,q.shape[1]-1))])
 def get(u):
@@ -36,7 +36,8 @@ def ept(sv,X0,Y0,X1,Y1):
     N,hit=EP[sv];b=transform_bounds(crs,3857,a0+X0,d0-Y1,a0+X1,d0-Y0);t=Transformer.from_crs(3857,crs,always_xy=True)
     return list(P5.map(lambda k:pick(laspy.read(io.BytesIO(get(R+'ept-data/'+k+'.laz'))),t,1.,X0,Y0,X1,Y1),[k for k,v in N.items() if hit(*v,b)]))
 def pick(l,t,fz,X0,Y0,X1,Y1):
-    c=np.asarray(l.classification);k=(c==2)|((c==1)&(np.asarray(l.return_number)==np.asarray(l.number_of_returns)));X,Y=t.transform(np.asarray(l.x)[k],np.asarray(l.y)[k]);X=X-a0;Y=d0-Y;Z=np.asarray(l.z)[k]*fz;c=c[k];q=(X>=max(0,X0))&(X<min(W,X1))&(Y>=max(0,Y0))&(Y<min(H,Y1));X,Y,Z,c=X[q],Y[q],Z[q],c[q]
+    c=np.asarray(l.classification).copy();c[c==21]=2;k=(c==2)|((c==1)&(np.asarray(l.return_number)==np.asarray(l.number_of_returns)));X,Y=t.transform(np.asarray(l.x)[k],np.asarray(l.y)[k]);X=X-a0;Y=d0-Y;Z=np.asarray(l.z)[k]*fz;c=c[k];q=(X>=max(0,X0))&(X<min(W,X1))&(Y>=max(0,Y0))&(Y<min(H,Y1));X,Y,Z,c=X[q],Y[q],Z[q],c[q]
+    # class 21 is ground still under snow: Jackson's top was flown May 29, 2021, with snow on Rendezvous Bowl and around Corbet's
     # rock with no trees keeps its unclassified last returns: the survey's own ground filter throws cliffs away
     i,j=np.clip((X-X0).astype(int),0,X1-X0-1),np.clip((Y-Y0).astype(int),0,Y1-Y0-1);g=(c==2)|(ROCK[j,i]&(abs(Z-Z1[j,i])<6));return np.c_[np.clip(X[g]-X0,0,X1-X0-.01),np.clip(Y[g]-Y0,0,Y1-Y0-.01),Z[g]].astype("f4")
 def lazs(X0,Y0,X1,Y1):
