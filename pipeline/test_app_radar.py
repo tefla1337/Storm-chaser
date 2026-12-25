@@ -216,9 +216,11 @@ def test_the_report_has_the_charts_numbers():
     assert "Heading: run 2026-12-24T12:00Z, that is 12z 12/24." in got and got.count("European deterministic, 12z 12/24: 60\"") == 2
     assert got.count("likely 20-40  possible 10-50  lowest 10, highest 50") == 6 and got.count("European     00z 12/24 15\", 12z 12/24 30\"") == 2
     assert re.search(r"Thu 12/31 +European 29.6 \(100%\)", got) and re.search(r"Fri 1/1 +European  0.0", got)
-    assert got.count("Past day 8 (days 9 to 13), no day stands out") == 2                    # all of its storm falls on day 7
-    late = {n: {now: held(m, 38, 1)} for n, m in ar.MEMBERS.items()}
-    assert ar.report(j | {"runs": late}).count("Past day 8 (days 9 to 13), Sat 1/2 stands out: 5.0 times their average day") == 2
+    assert got.count("no day of 9 to 13 stands out") == 2 and got.count("1/2-1/4 0% of members, 1/4-1/6 0% of members") == 2     # its storm falls on day 7
+    late = {n: {now: held(m, 38, 1 if n in ar.TESTED else 0)} for n, m in ar.MEMBERS.items()}       # an AI ensemble with nothing moves neither line
+    far = ar.report(j | {"runs": late})
+    assert far.count("Sat 1/2 stands out, 5.0 times the average of days 9 to 13") == 2
+    assert f"18\" or more in three days: 1/2-1/4 {50 * (40 / 51 + 24 / 31):.0f}% of members, 1/4-1/6 0%" in far and "12\" or more in three days: 1/2-1/4" in far, far
     # a deterministic run that began 12 h later, and one that stops early, say what they miss
     late = ar.report(j | {"single": {"run": "2026-12-25T00:00Z", "sum": {c: list(range(61)) for c in ar.PLACES}}})
     assert late.count('58", without the 12 h before it began') == 2 and re.search(r"Thu 12/24 .*  1 \(part of the day\)", late), late[:900]

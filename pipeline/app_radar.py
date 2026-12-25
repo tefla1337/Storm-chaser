@@ -12,7 +12,8 @@ gave there, days 6 to 8, winters 2023-24 to 2025-26 (research-data `ensembles/` 
 Alta: the Collins stake. Jackson: Phillips Bench on Teton Pass, the nearest gauge with a record, so the water is read at its cell. Days 1 to 2 and
 3 to 5 give nearly the same factors (within 7%), and so do days 9 to 13 (within 4%), so one is used for all 15 days. The AI ensemble has too short a
 record and takes the regular European's: it put out 0.87 (Alta) and 0.95 (Jackson) of that one's water in 2025-26, 1.05 and 0.98 this fall.
-PAST DAY 8, six winters (research/backtest.md, "The 15-day snow chart past day 8"): averages and shares held as shown to day 13; the day was a lean.
+PAST DAY 8, six winters (research/backtest.md, "The 15-day snow chart past day 8"): to day 13 the averages were neither high nor low, big three-day storms came about
+as often as their share of members, and a day that stood out was a lean. TESTED is the two ensembles that was tried on; its lines in the report use only them.
 ONE is the same for the European single run's 9 km grid at the resorts' points: gauge over model, December to March of those three winters, from
 Open-Meteo's stitched record of it (the first hours of each run; by winter 2.22, 2.16, 2.04 at Alta, 1.21, 1.21, 1.31 at Jackson). Longer leads were not
 checked. The total snow map shows that run as it comes, so the two differ.
@@ -152,12 +153,19 @@ def day_steps(run):
     return [((local[a] + (local[b] - local[a]) / 2).date(), a, b) for a, b in zip(cuts, cuts[1:])]
 
 
-FAR, STANDS = (9, 13), 1.5           # the days tested past day 8, and how many times their average a day must bring to be named (research/PLAN.md section 21)
+TESTED = ("European", "American")     # research/PLAN.md section 21: the AI ensemble had one winter
+STANDS = 1.5                         # a day past day 8 is named when it brings this many times the average of days 9 to 13
+BIG = {"CLN": 18, "JHRV": 12}         # a big three-day storm, inches
+
+
+def far_days(run):
+    """{days after the run's date: (day, first step, last step)} for days 9 to 13, the ones tested."""
+    return {k: (d, a, b) for d, a, b in day_steps(run) if 9 <= (k := (d - am.when(run).date()).days) <= 13}
 
 
 def standout(run, average):
-    """The day of FAR that stands out: (day, its snow over the average of the five), or None. average(first step, last step): inches."""
-    far = [(d, average(a, b)) for d, a, b in day_steps(run) if FAR[0] <= (d - am.when(run).date()).days <= FAR[1]]
+    """The day of 9 to 13 that stands out: (day, its snow over the average of the five), or None. average(first step, last step): inches."""
+    far = [(d, average(a, b)) for d, a, b in far_days(run).values()]
     each = sum(v for _, v in far) / len(far)
     day, most = max(far, key=lambda x: x[1])
     return (day, most / each) if each > 0 and most >= STANDS * each else None
@@ -226,8 +234,11 @@ def report(j):
             fell, rain = (sum(x) for x in zip(*(((m[n][:, b] - m[n][:, a]).mean(), (j["water"][n][t][c][b] - j["water"][n][t][c][a]) / 100) for n in names)))
             row.append(f"{fell / rain:.0f}:1" if fell >= 1.5 and rain > 0 else "-")
             out.append(f"    {d:%a} {d.month}/{d.day:<3} " + "  ".join(row) + (f"  {its(a, b)}" if at else ""))
-        top = standout(t, lambda a, b: float(np.mean([(m[n][:, b] - m[n][:, a]).mean() for n in names])))
-        out.append("  Past day 8 (days 9 to 13), " + (f"{top[0]:%a} {top[0].month}/{top[0].day} stands out: {top[1]:.1f} times their average day" if top else "no day stands out"))
+        two = lambda what: float(np.mean([what(m[n]) for n in TESTED]))  # noqa: E731
+        top, far = standout(t, lambda a, b: two(lambda v: (v[:, b] - v[:, a]).mean())), far_days(t)
+        out.append("  Past day 8, European and American: " + (f"{top[0]:%a} {top[0].month}/{top[0].day} stands out, {top[1]:.1f} times the average of days 9 to 13" if top else "no day of 9 to 13 stands out"))
+        big = [(far[i][0], far[k][0], 100 * two(lambda v, i=i, k=k: (v[:, far[k][2]] - v[:, far[i][1]] >= BIG[c]).mean())) for i, k in ((9, 11), (11, 13))]
+        out.append(f"    a big storm, {BIG[c]}\" or more in three days: " + ", ".join(f"{a.month}/{a.day}-{b.month}/{b.day} {v:.0f}% of members" for a, b, v in big))
         out.append(f"  Trend, the same days in the last {len(back)} runs, average:" if len(back) > 1 else "  Trend: only one run held yet.")
         for n in names if len(back) > 1 else ():
             until = am.when(back[0]) + dt.timedelta(hours=END)

@@ -513,6 +513,19 @@ def after(data):
         print(f"  days {win}: {pc(np.mean([s for _, s in k]))}, {pc(np.mean([gauge['CLN'].total(r.day, a, b) >= BIG['CLN'] for r, _ in k]))}, "
               f"{pc(np.mean([stake.total(r.day, a, b) >= 18 for r, _ in k]))}, {pc(np.mean([stake.usual_share(r.day, a, b, 18) for r, _ in k]))} "
               f"({len(k)}, {len(Draws([r.day for r, _ in k], n=1).blocks)}, {len(es.one_vote({r.day: s for r, s in k}))})")
+    print('The same by share of members, snow measured at the stake: said / came (windows, blocks); usual 20%')
+    for win, (a, b) in WINDOWS.items():
+        k = [(share_over(r, a, b, BIG["CLN"]), stake.total(r.day, a, b), r.day) for r in rs if r.place == "CLN"]
+        cells = [[o for o in k if lo <= o[0] < hi and not np.isnan(o[1])] for lo, hi in ((.25, .4), (.4, .6), (.6, 1.01))]
+        print(f"  days {win}: " + "; ".join(f"{pc(np.mean([o[0] for o in c]))} / {pc(np.mean([o[1] >= 18 for o in c]))} ({len(c)}, {len(Draws([o[2] for o in c], n=1).blocks)})" for c in cells))
+    print("Both places in water, days 9 to 11, 25%+ of members: said / came / usual, by winter (windows)")
+    t = [o for o in table_odds(rs, gauge, MAIN) if o[2] >= SHOWN]
+    print("  " + "; ".join(f"{s}-{s + 1 - 2000}: " + " / ".join(pc(np.mean([v[i] if i != 3 else v[3] >= BIG[v[0]] for v in t if winter(v[1]) == s])) for i in (2, 3, 4)) + f" ({sum(winter(v[1]) == s for v in t)})" for s in OLD + NEW))
+    print('One day at 0.22"+ of water (3" of snow at 13.5 to 1), days 9 to 13: said / came, by share of members (place-days, blocks)')
+    for p, name in PLACES.items():
+        k = [(share_over(r, j, j, .22), gauge[p].total(r.day, j, j), r.day) for r in rs if r.place == p for j in range(9, 14)]
+        cells = [[o for o in k if lo <= o[0] < hi and not np.isnan(o[1])] for lo, hi in ((0, .1), (.1, .25), (.25, .4), (.4, .6), (.6, 1.01))]
+        print(f"  {name}: " + "; ".join(f"{pc(np.mean([o[0] for o in c]))} / {pc(np.mean([o[1] >= .22 for o in c]))} ({len(c)}, {len(Draws([o[2] for o in c], n=1).blocks)})" for c in cells if c))
     print("Named days of 9 to 13, by the average water on that day: over an average day; wettest / within a day, all runs (by luck); no day of the five with 0.10\" (runs, blocks, storms)")
     for name, places in [("both", PLACES)] + [(n, (p,)) for p, n in PLACES.items()]:
         for size in (0, .22, .5):

@@ -392,7 +392,7 @@ where they belong: memory, a site file, ROADMAP).
 
 ## Done
 History is in the git log; older entries were pruned on Dec 21.
-- Dec 24: [accuracy] The 15-day snow chart was checked at days 6 to 8 only → tested to day 13 on six winters: amounts and big-storm odds hold as shown, the day is a lean (`research/backtest.md`, "The 15-day snow chart past day 8").
+- Dec 24: [accuracy] The 15-day snow chart was checked at days 6 to 8 only → tested to day 13 on six winters: on average neither high nor low, big-storm odds about right, the day a lean (`research/backtest.md`, "The 15-day snow chart past day 8").
 - Dec 24: [process] An update could go out with a CHECK BY HAND line nobody answered → fixed, or answered in Data gaps, before the push; "Days" covers the next seven days (`SCAN.md` Write step 7, "Days").
 - Dec 23: [accuracy] storm maps' advice could not be graded later → the feed behind them is kept once on each morning with 3"+ (PR 189).
 - Dec 23: [build] The check before publishing the app never saw a map → `app_open.py --maps` draws every one with software graphics; a broken map fails a pull request, never a publish.
