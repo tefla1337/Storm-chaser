@@ -2031,7 +2031,7 @@
         if (!r.ok) continue;
         let e = await r.json();
         const kept = JSON.parse(store.get("go") || "null");
-        if (kept?.day === e.day && kept.asof > e.asof) e = kept; /* the site's own copy can be a build behind what this phone already has */
+        if (kept?.asof > e.asof) e = kept; /* the site's own copy can be a build behind what this phone already has */
         store.set("go", JSON.stringify(e));
         return !today || e.day === mtDay(Date.now()) ? e : null;
       } catch {

@@ -166,6 +166,7 @@ def test_the_phone_keeps_the_newer_copy_and_only_today_counts_as_today():
     e = lambda d, h: {"day": f"2026-12-{d}", "asof": f"2026-12-{d}T{h}:00Z"}  # noqa: E731
     assert ask(e(23, 11), e(23, 10)) == ["2026-12-23T11:00Z"] * 2 and ask(None, e(23, 10)) == ["2026-12-23T10:00Z"] * 2
     assert ask(e(22, 11), e(22, 10)) == ["2026-12-22T11:00Z", None] and ask(e(22, 11), e(23, 10)) == ["2026-12-23T10:00Z"] * 2       # yesterday's is never this morning's
+    assert ask(e(23, 10), e(22, 11)) == ["2026-12-23T10:00Z"] * 2          # nor does an old copy from the site push this morning's off the phone
 
 
 def test_finish_refuses_what_would_not_be_this_mornings_page():
