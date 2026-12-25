@@ -200,11 +200,13 @@
   }
  },
  "drive": {
-  "alert": {
-   "what": "Winter weather advisory until 5 pm",
-   "where": "I-70 from Georgetown to Vail Pass, and Berthoud Pass",
-   "more": "3–6\" more"
-  },
+  "alerts": [
+   {
+    "what": "Winter weather advisory until 5 pm",
+    "where": "I-70 from Georgetown to Vail Pass, and Berthoud Pass",
+    "more": "3–6\" more"
+   }
+  ],
   "drove": {
    "when": "Added after",
    "say": "You drove it: snow-covered in stretches from downtown Denver to Copper. No camera reading exists for that morning."

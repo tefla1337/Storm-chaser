@@ -26,6 +26,7 @@ import tempfile
 import threading
 
 TABS = ["today", "days", "outlook", "colorado", "utah", "wyoming"]
+GO = "go"       # the GO-day page: in no menu, and one morning's file must not hold back everybody's forecast, so when it doesn't draw this only warns
 CHROME = next((p for p in (os.environ.get("CHROME"), shutil.which("google-chrome"), shutil.which("chromium"), "/opt/pw-browsers/chromium") if p and os.path.exists(p)), None)
 
 
@@ -48,6 +49,8 @@ def wrong(html, log, tab):
         return f"still loading: a script stopped or the data didn't load. {' '.join(errors(log))}"
     if errors(log):
         return f"a script stopped: {errors(log)[0]}"
+    if tab == GO:
+        return None if 'class="band go' in main[0] else "the page didn't draw"
     if not re.search(rf'href="#{tab}" aria-current="page"', html):
         return "another tab opened in its place"
     return None if "<h1" in main[0] else "no heading in it"
@@ -81,8 +84,8 @@ def check(site):
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     try:
         with cf.ThreadPoolExecutor(2) as pool:
-            pages = pool.map(lambda t: draw(f"http://127.0.0.1:{srv.server_port}/index.html#{t}"), TABS)
-            return {t: wrong(html, log, t) for t, (html, log) in zip(TABS, pages)}
+            pages = pool.map(lambda t: draw(f"http://127.0.0.1:{srv.server_port}/index.html#{t}"), [*TABS, GO])
+            return {t: wrong(html, log, t) for t, (html, log) in zip([*TABS, GO], pages)}
     finally:
         srv.shutdown()
 
@@ -232,6 +235,6 @@ if __name__ == "__main__":
         sys.exit("no Chrome found")
     bad = 0
     for tab, why in (no_signal if "--no-signal" in sys.argv else maps if "--maps" in sys.argv else check)(sys.argv[1]).items():
-        print(f"{tab}: {why or 'draws'}")
-        bad += bool(why)
+        print(f"{'::warning::' if why and tab == GO else ''}{tab}: {why or 'draws'}")
+        bad += bool(why) and tab != GO
     sys.exit(f"{bad} of these didn't draw" if bad else 0)

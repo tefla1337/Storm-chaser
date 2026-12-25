@@ -14,6 +14,7 @@ without new evidence, and name the line you're challenging when you do.
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
 ## 2026-12-24
+- The GO-day page's ninth picture is good to build ("Sure"), as a test copy first; which lifts go on hold first is left for later ("Punting this"), so our own rule stands. Small stake pictures are on the page, open to anyone "for now": he knows the address is public. → `pipeline/early_page.py`, `pipeline/SCAN-EARLY.md` "The page"
 - PR 225 merged (decision card, "Merge once tests pass"): the 15-day chart takes 10% off its snow at Alta, for every model. Not reopened before a new full winter. → `pipeline/app_radar.py`, `research/PLAN.md` §23
 - The two doubts about Alta's numbers, the chart's snow ratio and where our totals start from Utah's, are to be settled now, each with a test that ends in a change or closes it ("Either prove it and then we make an update or disprove it and let’s settle it"). → `research/PLAN.md` §23; the other is PR 223
 - PR 221 merged (decision card, "Merge once tests pass"): the 15-day chart's European factors are set at the cell it reads, 3.05 at Alta and 1.25 at Jackson, over PLAN §21's 10% line. Its gap to Utah's own European is next ("Yeah that's a gap we need to figure out"). → `pipeline/app_radar.py`, `IMPROVE.md`

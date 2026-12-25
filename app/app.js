@@ -1986,9 +1986,10 @@
   }
 
   /* ---- the morning of a GO day (#go): one file, written by the early check ----
-     live/early.json straight from GitHub (a build of this site takes minutes more), then this site's copy, then the last one this phone opened.
+     live/early.json (pipeline/early_page.py), straight from GitHub (a build of this site takes minutes more), then this site's copy, then the last one this phone opened.
      Until the check writes it, a real morning worked through afterwards. Amounts are inches; ranges are HRRR's and NBM's, already rounded by snow_hours.py.
        day, asof, from ("3 am": where the hours still to come start), gauge ["4 pm", "3 am"]
+       example: only on a rehearsal, whose words the page then puts first
        pick {call, name, site, leave, why (only when there is no `read`, or the day is off)}   rival {name, site, say, button, url} or null
        resorts [{site, name, gauge_in, more {"9","12","16"}: [low, high] from `from`, tapers, stake null or {in: [low, high], since}}]; null = not read
          stake: by eye, this morning's reading less last evening's, so since is one time for all ("5:20 pm"); no evening reading: since is that stake's own
@@ -2005,32 +2006,33 @@
        ski {say, run, lists, resorts {site: {temp, feels, feels_at, mostly, mph, peak, from, rough, light, shut, hold {word, lifts}, slides}}} or null: written by pipeline/ski_day.py, whose
          header has the rules; only `say`, two or three casual sentences, is written by hand. A resort with
          rough true gets its reason there, in words (which station is down). feels: the coldest hour's, at feels_at; mostly: the middle of the seven hours. shut null: the lift list wasn't read. lists: the first day of the lists used
-       resorts[].pic, stakes.pics: a picture of the stake ("local/x.png") and what to say of their time. ONLY for looking at this page on our own machine: the resorts' stake
-         pictures are never committed, never under app/ in git (app/local/ is ignored) and never on the public site. The screenshot script hands them in as the page loads.
-       drive {alert {what, where, more} or null, drove}. drove {when, say}: what he saw on the road himself, only in the worked example. The rest of the drive is data/drive.json
-         (app_drive.py; its header has every rule), used only when it is for the same day. Its own sentences are shown as they are: denver.says, trips.<site>.up.says and home.says. For each spot:
+       resorts[].pic, stakes.pics: a small picture of the stake, inside this file (data:image/jpeg), and, only where it isn't from this morning, what to say of its time.
+         On the page and so open to anyone, "for now" (Aybars, Dec 24 2026).
+       drive {alerts [{what, where, more}], drove}. drove {when, say}: what he saw on the road himself, only in the worked example. The rest of the drive is `road`, app_drive.py's
+         drive.json as it stood at the check (its header has every rule), used only when it is for the same day. Its own sentences are shown as they are: denver.says, trips.<site>.up.says and home.says. For each spot:
          table.<spot> {pass, estimated, hours [{hour, lo, hi, temp, word, road}], home {lo, hi}}: snow falling in the hour from `hour`, the forecast air °F, and the surface expected.
            A null or a missing hour is "No reading"
          spots.<spot>.look {level, words, at, from} or null: the state's road report or a road camera; it stands before the sensor and is named
          spots.<spot>.now {state, temp, at, near} or null: the pavement sensor; near: where it is when it isn't at the spot itself. beside: that one, or the two either side
          look {closed, law} or null: the state's closures and traction law
-       where {general, maps {site: {map, day, wind, head, say, pic, note}}} or null: the storm map's own words, copied, never part of the pick; not its `care` (WARNINGS, above). note: only what
+       where: only in the worked example; on a real morning the storm map itself is asked (goWhere()). {general, maps {site: {map, day, wind, head, say, pic, note}}} or null: the storm map's own words, copied, never part of the pick; not its `care` (WARNINGS, above). note: only what
          is specific to this morning, such as a wind that turned after the map's
        avalanche {level, word, where} or null   unread [words] */
   const GO_FILES = ["https://raw.githubusercontent.com/tefla1337/Storm-chaser/main/live/early.json", "data/early.json"];
-  async function goFile() {
+  /* today: only this morning's, or null; for the line at the top of the other pages. */
+  async function goFile(today) {
     for (const u of GO_FILES)
       try {
-        const r = await fetch(u, { cache: "no-cache", signal: AbortSignal.timeout(6000) });
+        const r = await fetch(`${u}?at=${Math.floor(Date.now() / 6e4)}` /* GitHub keeps an address's answer for 5 minutes */, { cache: "no-store", signal: AbortSignal.timeout(6000) });
         if (!r.ok) continue;
         const e = await r.json();
-        e.road = await getJSON("data/drive.json").catch(() => null);
         store.set("go", JSON.stringify(e));
-        return e;
+        return !today || e.day === mtDay(Date.now()) ? e : null;
       } catch {
         /* the next one */
       }
-    const had = JSON.parse(store.get("go"));
+    const had = JSON.parse(store.get("go") || "null");
+    if (today) return had?.day === mtDay(Date.now()) ? had : null;
     if (had) return had;
     const e = await getJSON("assets/go-dec22.json");
     return { ...e, road: await getJSON(e.drive_file) };
@@ -2125,7 +2127,6 @@
   });
   function goDrive(e) {
     const r = e.road?.day === e.day ? e.road : null,
-      a = e.drive?.alert,
       drove = e.drive?.drove,
       up = r?.trips?.[e.pick.site]?.up?.says || "",
       miles = (x) => `from milepost ${x.from} to ${x.to}`,
@@ -2134,7 +2135,7 @@
     return `<section class="band panel go">
       <h2>The drive</h2>
       ${r ? `<p class="say">${esc(r.denver?.says || "Snow in Denver: no reading.")}</p>` : `<p class="say">Snow on the road: not read.</p>`}
-      ${a ? `<p class="alert"><b>${esc(a.what)}</b>${a.more ? `, ${esc(a.more)}` : ""}. ${esc(a.where)}.</p>` : ""}
+      ${(e.drive?.alerts || []).map((a) => `<p class="alert"><b>${esc(a.what)}</b>${a.more ? `, ${esc(a.more)}` : ""}. ${esc(a.where)}.</p>`).join("")}
       ${also.map((x) => `<p class="alert"><b>${esc(x.road)}${x.way ? ` ${esc(x.way)}` : ""}</b>: ${esc(x.says)} From ${miles(x).slice(5)}.</p>`).join("")}
       ${up ? `<p class="tell">${esc(up)}</p>` : ""}
       ${drove ? `<p class="drove"><em>${esc(drove.when)}</em> ${esc(drove.say)}</p>` : ""}
@@ -2173,13 +2174,18 @@
       ${goWhere(e)}
     </section>`;
   }
+  /* Where to ski: the storm map's own small version (maps/?embed=1; its README has the message it sends) is asked, out of sight, when he opens the section. Its headline and
+     plan are printed only if it says they are good and for this day. Its `care` and `warn` are not (WARNINGS, above): the mark says experimental. The worked example has no
+     map to ask, so it carries that morning's words and picture. */
+  const GO_MAP = { CABTP: "winterpark", CO070: "copper", SCEC2: "abasin" };
   function goWhere(e) {
     const w = e.where;
-    if (!w) return "";
+    if (!w && e.day !== mtDay(Date.now())) return "";
     return `<details class="where try"><summary><b>Where to ski</b> <em>Experimental</em></summary>
-      ${w.general ? `<p class="tell">${esc(w.general)}</p>` : ""}
+      ${w?.general ? `<p class="tell">${esc(w.general)}</p>` : ""}
       ${goSwitch(e)}
       ${goEach(e, (x) => {
+        if (!w) return `<div class="embed" data-map="${GO_MAP[x.site] || ""}" data-day="${esc(e.day)}"><p class="small">Loading the ${esc(x.name)} map</p></div>`;
         const m = w.maps?.[x.site];
         if (!m) return `<p class="small">No map read for ${esc(x.name)}.</p>`;
         const url = `https://tefla1337.github.io/Storm-chaser/maps/?m=${encodeURIComponent(m.map)}${m.day == null ? "" : `&amp;day=${+m.day}`}${m.wind == null ? "" : `&amp;wind=${+m.wind}`}`;
@@ -2190,6 +2196,37 @@
       })}
     </details>`;
   }
+  addEventListener(
+    "toggle",
+    (e) => {
+      if (!e.target.open || !e.target.matches?.(".go .where")) return;
+      for (const box of e.target.querySelectorAll(".embed:not(.on)")) {
+        const f = document.createElement("iframe"),
+          say = box.querySelector("p"),
+          stop = () => {
+            clearTimeout(none);
+            removeEventListener("message", hear);
+            f.remove();
+          },
+          none = setTimeout(() => {
+            say.textContent = "No storm map for this morning.";
+            stop();
+          }, 15000),
+          hear = (x) => {
+            const m = x.source === f.contentWindow && x.origin === location.origin && x.data?.maps;
+            if (!m?.ok || m.date !== box.dataset.day || !m.plan) return;
+            box.innerHTML = `<h3 class="mh">${esc(m.title)}</h3><p>${esc(m.plan)}</p><a class="btn" href="maps/?m=${box.dataset.map}">Open the map</a>`;
+            stop();
+          };
+        box.classList.add("on");
+        f.title = "Storm map";
+        f.src = `maps/?m=${box.dataset.map}&embed=1&hour=8`;
+        addEventListener("message", hear);
+        box.append(f);
+      }
+    },
+    true,
+  );
   function goPage(e) {
     const late = e.day !== mtDay(Date.now()),
       off = e.pick.call !== "GO",
@@ -2205,25 +2242,25 @@
       deep = (x) => (x == null ? "not read" : x > 0 ? `${g(x)}"` : "none"),
       stake = (r) =>
         r.stake
-          ? `<b>${goSpan(r.stake.in)}</b><small>since ${esc(r.stake.since)}</small>`
+          ? `<b>${goSpan(r.stake.in)}</b><small>${r.stake.since ? `since ${esc(r.stake.since)}` : "on the board"}</small>`
           : r.gauge_in == null
             ? "<small>Not read</small>"
-            : `<b class="by">${r.gauge_in > 0 ? `${g(r.gauge_in)}" deeper` : "None"}</b><small>gauge, since ${esc(e.gauge[0])}</small>`,
-      pic = (r) => (/^local\/[\w-]+\.(png|jpg|webp)$/.test(r.pic || "") ? `<img src="${esc(r.pic)}" alt="Snow stake at ${esc(r.name)}">` : ""),
+            : /* named as the gauge's */ `<b class="by">${r.gauge_in > 0 ? `${g(r.gauge_in)}" deeper` : "None"}</b><small>gauge, since ${esc(e.gauge[0])}</small>`,
+      pic = (r) => (/^data:image\/jpeg;base64,[\w+/=]+$/.test(r.pic || "") ? `<img src="${esc(r.pic)}" alt="Snow stake at ${esc(r.name)}">` : ""),
       link = (u, t) => (/^https:\/\//.test(u || "") ? `<a class="btn" href="${esc(u)}">${esc(t)}</a>` : "");
     return `<section class="band go">
-      ${late ? `<p class="late"><b>Not today's.</b> This is ${fmt(day(e.day), { weekday: "long", month: "short", day: "numeric" })}.${e.example ? ` ${esc(e.example)}.` : ""}</p>` : ""}
+      ${late || e.example ? `<p class="late"><b>${late ? "Not today's." : "Not a real call."}</b> ${late ? `This is ${fmt(day(e.day), { weekday: "long", month: "short", day: "numeric" })}.` : ""}${e.example ? ` ${esc(e.example)}.` : ""}</p>` : ""}
       <p class="stamp">${wd(e.day)} ${md(e.day)}, as of ${mt(e.asof, { hour: "numeric", minute: "2-digit" }).replace(/\s?[AP]M/, (x) => " " + x.trim().toLowerCase())}</p>
-      <h1>${off ? "Stay home" : `<span class="sign GO">GO</span> ${esc(e.pick.name)}`}</h1>
+      <h1>${off ? "Stay home" : `<span class="sign ${late ? "none" : "GO"}">GO</span> ${esc(e.pick.name)}`}</h1>
       <p class="why">${off ? "" : `<b>${e.pick.leave === "now" ? "Leave now" : `Leave by ${esc(e.pick.leave)}`}</b> `}${esc(e.pick.why || "")}</p>
       ${e.rival ? `<div class="rival"><p>${esc(e.rival.say)}</p>${link(e.rival.url, e.rival.button)}</div>` : ""}
-      <h2 class="top">On the stakes ${e.stakes?.at ? `<span>at ${esc(e.stakes.at)}</span>` : ""}${e.stakes?.example ? " <em>Example stakes</em>" : ""}</h2>
+      <h2 class="top">${e.resorts.some((r) => r.stake) ? "On the stakes" : "Overnight, at the gauges"} ${e.stakes?.at ? `<span>at ${esc(e.stakes.at)}</span>` : ""}${e.stakes?.example ? " <em>Example stakes</em>" : ""}</h2>
       ${names("")}
       <div class="g3 deep">${e.resorts.map((r) => `<div>${stake(r)}${pic(r)}</div>`).join("")}</div>
       ${e.stakes?.pics && e.resorts.some(pic) ? `<p class="small pics">${esc(e.stakes.pics)}</p>` : ""}
-      <p class="small">Gauges nearby, ${esc(e.gauge[0])} to ${esc(e.gauge[1])}: ${e.resorts.map((r) => deep(r.gauge_in)).join(", ")} deeper</p>
+      ${e.resorts.some((r) => r.stake) ? `<p class="small">${e.gauge[1] ? `Gauges nearby, ${esc(e.gauge[0])} to ${esc(e.gauge[1])}: ${e.resorts.map((r) => deep(r.gauge_in)).join(", ")} deeper` : "Gauges nearby: not read"}</p>` : ""}
       ${e.read?.length ? `<div class="read">${e.read.map((x) => `<p>${esc(x)}</p>`).join("")}</div>` : ""}
-      <h2 class="top">Still to come <span>running total from ${esc(e.from)}</span></h2>
+      <h2 class="top">Still to come <span>running total from ${esc(e.from || "now")}</span></h2>
       ${names("<span></span>")}
       ${row("By 9 am", more("9"))}
       ${row("By noon", more("12"))}
@@ -2236,6 +2273,8 @@
       ${e.unread?.length ? `<h3>Not read</h3><p class="small">${e.unread.map(esc).join(". ")}.</p>` : ""}
     </section>`;
   }
+  /* It needs nothing from the rest of the site's data, so it is drawn before that has loaded, and stays when that fails. */
+  let goDrawn = false;
   function go() {
     goFile()
       .then((e) => goPage(e))
@@ -2245,6 +2284,14 @@
       });
     return `<p class="loading">Loading this morning's check</p>`;
   }
+  /* On the morning itself, until the lifts have been open a while, the other pages say it is there. */
+  let goToday = null;
+  const goBar = () => (goToday ? `<a class="gobar" href="#go"><span class="sign ${goToday.pick.call === "GO" ? "GO" : "none"}">${goToday.pick.call === "GO" ? "GO" : "Off"}</span> <b>${goToday.pick.call === "GO" ? esc(goToday.pick.name) : "Stay home"}</b> This morning's page</a>` : "");
+  async function goLook() {
+    if (+mt(Date.now(), { hour: "numeric", hourCycle: "h23" }) >= 12) return;
+    goToday = await goFile(true).catch(() => null);
+    if (goToday && location.hash !== "#go") $("#main").insertAdjacentHTML("afterbegin", goBar());
+  }
 
   /* ---- start ---- */
   const PAGES = { today, days, go, outlook, colorado: () => state("colorado"), utah: () => state("utah"), wyoming: () => state("wyoming") };
@@ -2252,7 +2299,9 @@
     const p = location.hash.slice(1) in PAGES ? location.hash.slice(1) : "today";
     draws = [];
     hide();
-    $("#main").innerHTML = oldNote() + PAGES[p]();
+    const drawn = p === "go" && goDrawn;
+    goDrawn = false;
+    if (!drawn) $("#main").innerHTML = (p === "go" ? "" : goBar() + oldNote()) + PAGES[p]();
     askCount();
     document.title =
       p === "today" ? "Storm Chaser" : `${p === "outlook" ? "Long range" : p === "days" ? "Ski days" : p === "go" ? "This morning" : D.regions[p].name} | Storm Chaser`;
@@ -2262,7 +2311,7 @@
         a.scrollIntoView({ block: "nearest", inline: "center" });
       } else a.removeAttribute("aria-current");
     });
-    scrollTo(0, 0);
+    if (!drawn) scrollTo(0, 0);
   }
   addEventListener("pointerover", (e) => {
     const t = e.target.closest?.("[data-tip]");
@@ -2356,6 +2405,10 @@
       `A newer forecast has come in, from ${mt(now.made, { weekday: "long", hour: "numeric", minute: "2-digit" })}. <a href="./?saved=new${location.hash}">Open it</a>`;
   }
   (async () => {
+    if (location.hash === "#go") {
+      $("#main").innerHTML = go();
+      goDrawn = true;
+    }
     try {
       const [d, f, runs] = await Promise.all([getJSON("data/app.json"), ...["flow", "runs"].map((x) => getJSON(`data/${x}.json`).catch(() => null))]);
       D = LIVE = d;
@@ -2387,10 +2440,12 @@
       if (SET) addEventListener("online", newer);
       document.fonts?.ready.then(redraw);
       route();
+      goLook();
       if (location.search) history.replaceState(null, "", "./" + location.hash); // so opening it again asks the network
       setTimeout(() => (SET ? catchUp() : save(D.made)).catch(() => {}), 3000); // the page works without it
     } catch (e) {
       console.error(e);
+      if (goDrawn) return;
       if (!SET && !location.search && navigator.serviceWorker?.controller) return location.replace("?saved" + location.hash);
       $("#main").innerHTML =
         `<p class="loading">The forecast didn't load. <a href="${WORDS}">Read our newest words on GitHub</a>.</p>`;

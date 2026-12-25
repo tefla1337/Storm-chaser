@@ -93,31 +93,41 @@ def close(now):
     return dt.datetime.combine(t.date() - dt.timedelta(t.hour < 16), dt.time(16), MT)
 
 
-def gauges(codes, now, get=fo.get_json):
-    """A line per SNOTEL station of these sites."""
+def gauge_rows(codes, now, get=fo.get_json):
+    """[{site, name, ft, last, depth, water}] of the SNOTEL stations of these sites, change since 4 pm; last None: no reading in the last 4 hours. None: not read."""
     a, end = close(now), time.monotonic() + 90
     st = [(x["code"], s) for x in json.loads((HERE / "obs.json").read_text(encoding="utf-8"))["sites"] if x["code"] in codes for s in x["stations"]]
     if not st:
-        return ["- no gauge known for " + ", ".join(NAMES.get(c, c) for c in codes)]
+        return []
     ask = {"stationTriplets": ",".join(s["triplet"] for _, s in st)}
     raw = get("data", {**ask, "elements": "SNWD,PREC", "duration": "HOURLY", "periodRef": "END", "returnFlags": "false",
                        "beginDate": f"{a.date()} 00:00", "endDate": f"{now.astimezone(MT):%F} 23:00"}, "gauges", end)
     if not raw:
-        return ["- gauges not read"]
+        return None
     got = fo.series(raw, "HOURLY")
     out = []
     for code, s in sorted(st, key=lambda x: codes.index(x[0])):
-        name = f"{NAMES[code]}, {s['name']} gauge {s['elev_ft']:,} ft"
+        x = {"site": code, "name": s["name"], "ft": s["elev_ft"], "last": None, "depth": None, "water": None}
+        out.append(x)
         v = {el: [(t, p.get("value")) for p in got.get(s["triplet"], {}).get(el, []) if (t := fo.to_utc(p["date"], -8)) <= now] for el in ("SNWD", "PREC")}
-        last = max((t for t, x in v["SNWD"] if x is not None), default=None)
+        last = max((t for t, x_ in v["SNWD"] if x_ is not None), default=None)
         if not last or last < now - 4 * H:
-            out.append(f"- {name}: no reading in the last 4 hours")
             continue
         # as in obs.md: the median of the last three hours against that of the three around 4 pm, because the sensors jitter
         depth, water = (fo.diff(fo.value_at(v[el], last - H), fo.value_at(v[el], a), clamp=el == "PREC", nd=n) for el, n in (("SNWD", 0), ("PREC", 1)))
-        out.append(f"- {name}, 4 pm to {last.astimezone(MT):%-I %p}".replace("AM", "am").replace("PM", "pm")
-                   + f": depth {fo.fmt(depth, 0, True)}\", water {fo.fmt(water, 1)}\"")
+        x |= {"last": last, "depth": depth, "water": water}
     return out
+
+
+def gauges(codes, now, get=fo.get_json):
+    """A line per SNOTEL station of these sites."""
+    rows = gauge_rows(codes, now, get)
+    if rows is None:
+        return ["- gauges not read"]
+    if not rows:
+        return ["- no gauge known for " + ", ".join(NAMES.get(c, c) for c in codes)]
+    return [f"- {NAMES[x['site']]}, {x['name']} gauge {x['ft']:,} ft" + (f", 4 pm to {x['last'].astimezone(MT):%-I %p}".replace("AM", "am").replace("PM", "pm")
+            + f": depth {fo.fmt(x['depth'], 0, True)}\", water {fo.fmt(x['water'], 1)}\"" if x["last"] else ": no reading in the last 4 hours") for x in rows]
 
 
 def aspen_lines(now, get=aspen.fetch):
@@ -158,8 +168,9 @@ def copper(now, get=get_copper):
         return [f"- Copper: feed not read ({type(e).__name__})"]
 
 
-def alert_lines(sites, now, get=days.get_alerts):
-    """The alerts of the regions in sites: {region: [codes]}, with the office's WHAT and IMPACTS words."""
+def alert_rows(sites, now, get=days.get_alerts):
+    """([app_days.alerts()'s rows for the regions in sites, each with "said": the office's WHAT and IMPACTS words], [the places with no answer, in words], {region: {place: point}} asked).
+    sites: {region: [codes]}. Raises when nothing answered."""
     text = {}
 
     def keep(lat, lon):
@@ -170,20 +181,28 @@ def alert_lines(sites, now, get=days.get_alerts):
         return got
     at = days.av.sites()                 # {code: (name, the resort's own point)}
     where = {k: {c: (at[c][1]["lat"], at[c][1]["lon"]) for c in v if c in at} | (ASPEN_DRIVE if "SMASS" in v else {}) for k, v in sites.items()}
-    try:
-        found, missed = days.alerts(where, now, keep)
-    except Exception as e:  # noqa: BLE001
-        return [f"- NWS alerts not read ({type(e).__name__})"]
-    out = []
-    for x in (x for x in found if x["region"] in sites):
-        a, b = (ad.when(x[k]).astimezone(MT) for k in ("from", "to"))
-        said = " ".join(re.sub(r"\s+", " ", m[1]).strip() for d in text.get((x["event"], ad.when(x["from"])), ()) for k in ("WHAT", "IMPACTS")
-                        if (m := re.search(rf"\* {k}\.\.\.(.*?)(?=\n\s*\n|\n\* |\Z)", d, re.S)))
-        out.append(f"- {x['event']}, {a:%a %-H:%M} to {b:%a %-H:%M}: {', '.join(x['on'] + [NAMES.get(c, c) for c in x['at']])}. {said}")
+    found, missed = days.alerts(where, now, keep)
+    rows = [x | {"said": " ".join(re.sub(r"\s+", " ", m[1]).strip() for d in text.get((x["event"], ad.when(x["from"])), ()) for k in ("WHAT", "IMPACTS")
+                                  if (m := re.search(rf"\* {k}\.\.\.(.*?)(?=\n\s*\n|\n\* |\Z)", d, re.S)))} for x in found if x["region"] in sites]
+    gaps = []
     for k, v in sites.items():
         gap = missed.get(k, [])
         if gap is True or (gap := gap + [c for c in v if c not in at]):
-            out.append("- alerts not read for " + (f"any place in {ad.REGIONS[k]['name']}" if gap is True else ", ".join(NAMES.get(n, n) for n in gap)))
+            gaps.append(f"any place in {ad.REGIONS[k]['name']}" if gap is True else ", ".join(NAMES.get(n, n) for n in gap))
+    return rows, gaps, where
+
+
+def alert_lines(sites, now, get=days.get_alerts):
+    """The alerts of the regions in sites: {region: [codes]}, with the office's WHAT and IMPACTS words."""
+    try:
+        rows, gaps, where = alert_rows(sites, now, get)
+    except Exception as e:  # noqa: BLE001
+        return [f"- NWS alerts not read ({type(e).__name__})"]
+    out = []
+    for x in rows:
+        a, b = (ad.when(x[k]).astimezone(MT) for k in ("from", "to"))
+        out.append(f"- {x['event']}, {a:%a %-H:%M} to {b:%a %-H:%M}: {', '.join(x['on'] + [NAMES.get(c, c) for c in x['at']])}. {x['said']}")
+    out += [f"- alerts not read for {g}" for g in gaps]
     return out or ["- none at " + ", ".join(NAMES.get(n, n) for k in sites for n in (*days.ROUTES[k]["points"], *where[k]))]
 
 

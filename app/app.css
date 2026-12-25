@@ -2307,3 +2307,19 @@ h1.long {
 .go .av + h3 + .small {
   margin-top: 2px;
 }
+
+/* The line on the other pages, on the morning of a GO day */
+.gobar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px max(16px, calc((100vw - 1208px) / 2));
+  background: var(--panel);
+  color: inherit;
+}
+.go .embed iframe {
+  display: block;
+  width: 100%;
+  height: 0;
+  border: 0;
+}

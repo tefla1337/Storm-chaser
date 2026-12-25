@@ -255,7 +255,7 @@ def test_the_go_page():
       out.hour = [["None", 0, 0.01], ["Light", 0, 0.08], ["Maybe", 0.04, 0.43], ["Snow", 0.17, 0.35], ["Snow", 0.39, 0.43], ["Snow", null, 0.4], [null, 0, 0]].map(([word, lo, hi]) => goHour({ word, lo, hi }).join(" ").trim());
       x = copy(); x.road.table.denver.hours[1].road = "maybe"; x.road.table.floyd.hours[1].road = "unknown"; x.road.table.berthoud.hours[2].road = "wet"; x.road.denver = null; out.expect = goPage(x);
       x = copy(); x.where.maps.CABTP.say = "<b>Elsewhere</b>"; x.where.maps.CABTP.pic = "https://x.example/a.png"; delete x.where.maps.CO070; out.map = goPage(x);
-      x = copy(); x.where = null; out.nomap = goPage(x);
+      x = copy(); x.where = null; out.asked = goPage(x); at("2026-12-23T10:55Z"); out.nomap = goPage(x); at("2026-12-22T10:55Z");
       x = copy(); Object.assign(x.road.spots.denver.now, { state: "Moist", at: "2026-12-22T10:09Z" }); x.road.spots.golden.now = x.road.spots.berthoud.now = null; x.road.spots.berthoud.beside = []; x.road.spots.golden.beside = [];
       Object.assign(x.road.spots.idaho, { now: { state: "Frost", at: "2026-12-22T10:10Z", near: null, temp: 14.6 } }); out.surf = goPage(x);
       x = copy(); const seen = (k, level, words, from, at = "2026-12-22T10:50Z") => Object.assign(x.road.spots[k], { estimated: false, look: { level, words, from, at } });
@@ -265,7 +265,7 @@ def test_the_go_page():
       x.road.trips.CABTP.up.says = "US 40 is closed from milepost 240 to 250.5, as of 3:50. " + x.road.trips.CABTP.up.says; out.look = goPage(x);
       x = copy(); x.ski.resorts.SCEC2.hold.word = "none"; x.ski.resorts.CO070.shut = null; delete x.ski.resorts.CABTP; out.ski = goPage(x);
       x = copy(); x.ski = null; out.noski = goPage(x);
-      x = copy(); x.stakes.pics = "Pictures from <Dec 23>"; x.resorts[0].pic = "local/stake0.png"; x.resorts[1].pic = "https://x.example/a.png"; out.pics = goPage(x);
+      x = copy(); x.stakes.pics = "Pictures from <Dec 23>"; x.resorts[0].pic = "data:image/jpeg;base64,/9j/4AA="; x.resorts[1].pic = "https://x.example/a.png"; x.resorts[2].pic = 'data:image/jpeg;base64,"onerror="x'; out.pics = goPage(x);
       out.span = [[0, 0], [0, 0.5], [2, 2]].map((v) => goSpan(v));
       process.stdout.write(JSON.stringify(out));""")
     example = (HERE.parent / "app" / "assets" / "go-dec22.json").read_text(encoding="utf-8")
@@ -292,9 +292,8 @@ def test_the_go_page():
     assert "SE, then N" in ski("day") and "summit station has been down" in ski("day") and "upper lifts at Winter Park and Copper may open late" in ski("day")
     assert "Copper Not read A-Basin Zuma, Beavers" in ski("ski") and "on hold No wind holds expected." in ski("ski") and "upper lifts at Copper may" in ski("ski") and "Feels Not read" in ski("ski")
     assert ski("noski").startswith("How it'll ski Not read") and "wind holds" not in text("noski")
-    # stake pictures: only from the machine's own folder, which git ignores; none in the committed example
-    assert out["pics"].count("<img src=\"local/") == 1 and "x.example" not in out["pics"] and "Pictures from &" in out["pics"] and "local/" not in out["day"] + example
-    assert "app/local/" in (HERE.parent / ".gitignore").read_text(encoding="utf-8").split()
+    # stake pictures: only from inside the file; none in the committed example
+    assert out["pics"].count("<img src=\"data:image/jpeg;base64,") == 1 and "x.example" not in out["pics"] and "onerror" not in out["pics"] and "Pictures from &" in out["pics"] and "base64" not in out["day"] + example
     assert "Stay home" in text("off") and "Leave" not in text("off")
     assert "<img src=x>" not in out["safe"] and "javascript:" not in out["safe"]
     d, w = json.loads(drive), json.loads(example)["where"]
@@ -325,7 +324,9 @@ def test_the_go_page():
     assert "not read" in text("nodrive") and "Driving home" not in text("nodrive") and "Snow in Denver" not in text("nodrive") and "Flurries" not in text("day") and "Maybe: the models disagree. Driving home" in flat("day")
     assert "<b>Elsewhere" not in out["map"] and "x.example" not in out["map"] and "No map read for Copper" in text("map")
     top = lambda k: out[k][: out[k].index("How it'll ski")]
-    assert top("map") == top("nomap") == top("day") and "Where to ski" not in text("nomap")
+    assert top("map") == top("asked") == top("day") and "Where to ski" not in text("nomap")
+    # a real morning: the storm map itself, asked for that day and only once he opens the section
+    assert re.findall(r'data-map="(\w+)" data-day="([\d-]+)"', out["asked"]) == [("winterpark", "2026-12-22"), ("copper", "2026-12-22")] and "<iframe" not in out["asked"]
     assert out["span"] == ["None", '0–0.5"', 'about 2"']
     assert not re.search(r"roads? (is|are) clear", js, re.I)
 
