@@ -153,7 +153,7 @@ def day_steps(run):
 
 def camps(v):
     """Do an ensemble's members fall in two camps, or is the dip chance? Silverman's test (1981): the least smoothing that leaves one hump, and how often as many
-    members drawn from that one hump would need as much. ((average of the low camp, of the high one, members in each), chance in percent); the draws are fixed, so a run reads the same twice."""
+    members drawn from that one hump would need as much. ((average of the low camp, of the high one, members in each), chance in percent); a camp has at least 5 members and a tenth of them all; the draws are fixed, so a run reads the same twice."""
     import numpy as np
     v, rng = np.sort(np.asarray(v, dtype=float)), np.random.default_rng(1)
     if v[-1] - v[0] < 1:
@@ -174,6 +174,8 @@ def camps(v):
         return None, 100
     between = (grid > at[0]) & (grid < at[1])
     dip = grid[between][y[between].argmin()]
+    if min((v < dip).sum(), (v >= dip).sum()) < max(5, len(v) / 10):
+        return None, 100
     return (v[v < dip].mean(), v[v >= dip].mean(), int((v < dip).sum()), int((v >= dip).sum())), chance
 
 

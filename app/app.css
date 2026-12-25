@@ -947,6 +947,12 @@ footer p {
   white-space: nowrap;
   color: var(--dim);
 }
+.ranges .plot .most.up {
+  top: -36px;
+}
+.ranges .plot:has(.up) {
+  margin-top: 42px;
+}
 .ranges .plot .most b {
   color: var(--ink);
 }

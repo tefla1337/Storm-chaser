@@ -937,8 +937,8 @@
       .join("")}</section>
   <section class="band${D.brief.url ? ` two"><div class="md"><h2>What our brief says</h2><br>${OLD ? thatBrief() : markdown(D.brief.picture)}</div>` : `">`}<div><h2>What the national centers say</h2><br>${says(E)}</div></section>`;
   }
-  /* Snow for the next 15 days at Alta/Snowbird and Jackson, model by model (radar.json; how the snow is worked out: pipeline/app_radar.py): each model's
-     range as a bar, snow by day in boxes, one line a model for when it adds up, and each ensemble's members in a drop-down. Averages, not middles, so that the
+  /* Snow for the next 15 days at Alta/Snowbird and Jackson, model by model (radar.json; how the snow is worked out: pipeline/app_radar.py): each
+     ensemble's members as dots with their range under them, snow by day in boxes, one line a model for when it adds up, and every member's snow day by day. Averages, not middles, so that the
      days add up to the total. It shows the newest run all three ensembles have, so that none is
      newer than another. Both places share one scale. The three ensembles weigh alike, though the American has fewer members.
      The deterministic run (once HRES) has been the ensemble's control run too since ECMWF's May 2026 upgrade, so it is one of the 51, at 9 km. */
@@ -980,6 +980,13 @@
       all = (t, c, i) => mean(names.map((n) => avg(n, t, c, i)));
     /* the ensembles' average water, in inches after i steps */
     const rain = (t, c, i) => mean(names.map((n) => r.water[n][t][c][i])) / 100;
+    /* how wide one place's charts are, in pixels */
+    const roomy = () => {
+      const wide = innerWidth > 860, // where app.css puts the two places side by side
+        pad = getComputedStyle(el),
+        room = el.clientWidth - parseFloat(pad.paddingLeft) - parseFloat(pad.paddingRight);
+      return Math.max(280, (room - (wide ? 48 : 0)) / (wide ? 2 : 1));
+    };
     const bars = (t, c, low, top, step) => {
       const p = (v) => Math.max(0, Math.min(100, (100 * (v - low)) / (top - low))),
         one = lone(t, c),
@@ -1010,12 +1017,19 @@
               .filter(([k, v]) => pairs.some(([j, w]) => j > Math.min(k, first[0]) && j < Math.max(k, first[0]) && w <= v / 3))
               .reduce((x, y) => (x ? more(x, y) : y), null),
             groups = [first, second].filter(Boolean).sort((x, y) => x[0] - y[0]),
-            most = groups
-              .map(([k, v], i) => {
-                const [x0, x1] = [low + k * bin, low + (k + 2) * bin],
-                  toLeft = groups[1] ? !i : p(x0) > 60;
-                return `<p class="most" style="${toLeft ? `right:${100 - p(x1)}%` : `left:${p(x0)}%`}"><b>${v} of ${m.length}</b> at ${g(x0)}–${g(x1)}"</p><i class="span" style="left:${p(x0)}%;width:${p(x1) - p(x0)}%"></i>`;
-              })
+            /* a count reads away from the other cluster, or toward it where the plot ends; two that would meet go one above the other */
+            long = (100 * 122) / (roomy() - 20),
+            spots = groups.map(([k, v], i) => {
+              const [x0, x1] = [low + k * bin, low + (k + 2) * bin],
+                left = groups[1] && !i ? p(x1) < long : p(x0) + long <= 100;
+              return { v, x0, x1, left, from: left ? p(x0) : p(x1) - long };
+            }),
+            meet = spots[1] && spots[0].from + long > spots[1].from,
+            most = spots
+              .map(
+                ({ v, x0, x1, left }, i) =>
+                  `<p class="most${meet && !i ? " up" : ""}" style="${left ? `left:${p(x0)}%` : `right:${100 - p(x1)}%`}"><b>${v} of ${m.length}</b> at ${g(x0)}–${g(x1)}"</p><i class="span" style="left:${p(x0)}%;width:${p(x1) - p(x0)}%"></i>`,
+              )
               .join(""),
             shade = (k) => Math.round(18 + 82 * Math.min(1, near(k, [-1, 0, 1]) / m.length / 0.45));
           return [
@@ -1093,8 +1107,8 @@
     const grid = (t, c) => {
       const days = cutsOf(t),
         date = days.map(([from, to]) => mtDay(Date.parse(t) + ((from + to) / 2) * STEP)),
-        fell = (m) => days.map(([from, to]) => m[to] - m[from]),
-        by = Object.fromEntries(names.map((n) => [n, [...r.runs[n][t][c]].sort((x, y) => y[LAST] - x[LAST]).map((m) => fell(m.map((v) => v / 10)))])),
+        fell = (m) => days.map(([from, to]) => (m[to] - m[from]) / 10), // whole tenths until here, so that 3.0" counts as 3"
+        by = Object.fromEntries(names.map((n) => [n, [...r.runs[n][t][c]].sort((x, y) => y[LAST] - x[LAST]).map(fell)])),
         ave = Object.fromEntries(names.map((n) => [n, days.map((_, k) => mean(by[n].map((m) => m[k])))])),
         apart = days
           .map((_, k) => {
@@ -1124,14 +1138,11 @@
     .join("")}</div>`;
         })
         .join("")}${dates}${month}
-  <p class="small">${apart.length ? `<b>Framed, where one model stands apart:</b> ${apart.map(({ n, k, v, rest }) => `${wd(date[k])} ${md(date[k])}, ${n} ${Math.round(v)}" on average, the other two ${Math.round(rest)}"`).join("; ")}.` : "No day where one model's average stands well apart from the other two."}</p></div>`;
+  <p class="small">${apart.length ? `<b>Framed, where one model stands apart:</b> ${apart.map(({ n, k, v, rest }) => `${wd(date[k])} ${md(date[k])}, ${n} ${Math.round(v)}" on average, the other two about ${Math.round(rest)}"`).join("; ")}.` : "No day where one model's average stands well apart from the other two."}</p></div>`;
     };
     /* running totals: thick = [{n, c, m: [[step, inches]], dash}], each named at its right end */
     const lines = (t, c, top, step, thick) => {
-      const wide = innerWidth > 860, // where app.css puts the two places side by side
-        pad = getComputedStyle(el),
-        room = el.clientWidth - parseFloat(pad.paddingLeft) - parseFloat(pad.paddingRight),
-        W = Math.max(280, (room - (wide ? 48 : 0)) / (wide ? 2 : 1)),
+      const W = roomy(),
         L = 34,
         R = 114,
         H = 210,

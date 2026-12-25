@@ -145,12 +145,15 @@ def test_the_page():
     assert got.count("No day where one model") == 2 and 'class="apart"' not in got
     alone = {**runs(kept(30), None), "American": runs(kept(34), None)["American"]}
     odd = page(alone)
-    assert odd.count('class="apart"') == 4 and odd.count("American 0\" on average, the other two 30\"") == 2 and odd.count("American 29\" on average, the other two 0\"") == 2
+    assert odd.count('class="apart"') == 4 and odd.count("American 0\" on average, the other two about 30\"") == 2 and odd.count("American 29\" on average, the other two about 0\"") == 2
     # the biggest cluster is counted, and a second only across a gap: 40 members at 20", then 11 at 80"
     assert its.count('class="most"') == 6                                                  # all in one spot
     two = {n: {now: {c: [[0] * 30 + [200 if k < m - 11 else 800] * 31 for k in range(m)] for c in ar.PLACES}} for n, m in ar.MEMBERS.items()}
     split = page(two)
     assert split.count('class="most"') == 12 and split.count("<b>40 of 51</b>") == split.count("<b>11 of 51</b>") == 4 and split.count("<b>11 of 31</b>") == 2
+    # 3.0" on top of 1.1" is 3", not a hair under it
+    inch = page({n: {now: {c: [[0] * 30 + [11] * 4 + [41] * 27] * m for c in ar.PLACES}} for n, m in ar.MEMBERS.items()})
+    assert inch.count("<b>51</b>") == 4
     # snow in every step: the boxes add up to the total, the first and last hours included, in winter and in summer time
     steady = {n: {c: [[round(i * (5 + k % 7)) for i in range(61)] for k in range(m)] for c in ar.PLACES} for n, m in ar.MEMBERS.items()}
     for run in ("2026-12-24T00:00Z", "2026-12-24T12:00Z", "2027-03-05T12:00Z", "2027-03-14T12:00Z", "2027-03-20T00:00Z", "2027-04-10T12:00Z"):
@@ -188,6 +191,7 @@ def test_two_camps_need_more_than_a_dip():
     # one bell of 51 members, forty times: rarely called a split
     assert sum(ar.camps(rng.normal(60, 20, 51))[1] < 5 for _ in range(40)) <= 4
     assert ar.camps([0] * 51) == (None, 100)
+    assert ar.camps(np.append(rng.normal(30, 4, 50), 75)) == (None, 100)                     # one wild member is no camp
 
 
 def test_the_report_has_the_charts_numbers():
