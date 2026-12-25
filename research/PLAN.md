@@ -2511,7 +2511,7 @@ any flow; that is already in the other-flow rate and is no result here.
 
 **Two claims share the 5%: 2.5% each, one-sided, whatever is too thin.** 10,000 redraws of whole storms, seed 20261225. **First match wins:**
 1. **Too thin:** under 40 days or 20 storms on the claim's side, under 20 other-flow storms, or under 8 winters that count (3+ claim storms, and 10+ other-flow days from 5+ storms).
-2. **Opposite:** the top of the range (2.5% beyond it) is under 1.00. Northwest days get *less* than their share.
+2. **Opposite:** the top of the range (1% beyond it) is under 1.00. Northwest days get *less* than their share. (1%, not the 2.5% first written: changed after `power`, before any score, because on invented falls with no effect 2.5% came up 4 to 6 times in 100.)
 3. **No:** the top (5% beyond it) is under 1.10. No miss worth a reason.
 4. **Shown:** all of (a) the bottom (2.5% beyond it) is over 1.00; (b) the index is 1.10 or more; (c) redrawing whole *winters* instead, the bottom (5% beyond it) is over 1.00; (d) more than half the winters that count are over 1.00, each against its own other-flow days; (e) more than half the storm votes
    are over the median other-flow day in the same band; (f) **on the biggest forecast days** (the top quarter of all days at 0.10"+, any flow, set from forecasts alone) the index is over 1.00, if 10+ storms stand on each side; (g) **against other-flow days of its own temperature class only**, the index is over 1.00, if that class has 20+ storms.
@@ -2532,12 +2532,35 @@ any flow; that is already in the other-flow rate and is no result here.
 
 **Counted once.** §22's tenth from January and this would both raise the same start, and §22's low middle may *be* these storms. The card there already says take the higher, never both; that stays, whatever N1 says. §24 (PR 229) changes the *snow ratio* on the chart by temperature, this the water: no overlap in water, and any fluff found here is already in §24, so none is proposed.
 
-**How big a miss could be seen.** Before any score, `power` runs these rules on the real forecasts with *invented* falls (two guesses at scatter; index 1.00, 1.10, 1.25, 1.50). The table goes here with the counts. It changes no rule unless marked as such and reviewed again.
+**The counts (Dec 25, forecasts alone; the stake not opened).** 2,282 of 2,283 runs read, 10.5 GB in 6 minutes; Feb 6 2006 has no wind file at NOAA and is out. Days / storms with 0.10"+ forecast:
+
+| | N1: northwest, warm | N2: northwest, cold | Other, warm | Other, cold |
+|---|---|---|---|---|
+| 15 winters | 125 / 106 | 99 / 81 | 396 / 250 | 80 / 61 |
+| Biggest forecasts (top quarter, 0.49" and up) | 28 / 27 | 12 / 12 | 124 / 100 | 11 / 9 |
+| 0.50 to 1.00" | 22 / 22 | 11 / 11 | 100 / 84 | 10 / 8 |
+| 1.00"+ | 4 / 4 | 0 / 0 | 21 / 19 | 1 / 1 |
+| Winters that count | 15 | 14 (not 2004-05) | | |
+
+Neither claim is too thin (§12's A1 had 25 storms). (f) can block both, N2 on only 12 storms. (g) can block both. Whole storms: 106 with a warm northwest day, 81 with a cold one, 188 with none. **Above an inch of forecast water there is nothing to say about northwest days.**
+
+**How big a miss could be seen** (`power`: the rules on the real forecasts with *invented* falls, 400 tries a cell, two guesses at how scattered falls are, less / more). In 100 tries:
+
+| True index | N1 shown | N1 "no" | N1 opposite | N2 shown | N2 "no" | N2 opposite |
+|---|---|---|---|---|---|---|
+| 1.00 | 1.5 / 1.2 | 25 / 20 | 1.2 / 2.0 | 1.5 / 1.0 | 21 / 17 | 1.8 / 2.8 |
+| 1.10 | 14 / 8 | 7 / 8 | 0.5 / 0.8 | 10 / 6 | 5 / 6 | 0 / 1.2 |
+| 1.25 | 50 / 26 | 0.5 / 1 | 0 / 0.2 | 50 / 22 | 0.2 / 1 | 0 / 0 |
+| 1.50 | 94 / 70 | 0 / 0.2 | 0 / 0 | 92 / 67 | 0 / 0 | 0 / 0 |
+
+- A miss of half again would very likely be seen, a quarter about one time in two or four, a tenth hardly ever. The idea's own figure was 1.37.
+- **With no effect at all the answer is "not shown" about three times in four,** and "no" most of the rest. So "not shown" will not mean the idea is wrong.
+- The scatter is a guess, not measured on these winters. Whole storms (the storm-total line) were not tried this way.
 
 **Known weak spots.** One stake; one member of an old model; an hour's offset. Collins's water comes from a board in the open, and wind can take some: that would hide a northwest miss, not make one. A day's average hides a wind shift. 700 mb is well above the model's smooth ground at Alta, so the wind is the free air's.
 **Rejected.** Sorting by wind that happened. Other angles, temperatures or cutoffs after a look. The ensemble mean (only 5 members, and no closer to NBM). More leads: another question.
 
-**Order:** (1) these rules, pushed; (2) `pipeline/alta_low_flow_fetch.py`, about 10 GB streamed and thrown away, one small file kept on `research-data` (`alta-low-flow/`); (3) `pipeline/alta_low_flow.py counts` and `power`, which never open the stake; (4) review of rules and code on another model; (5) `score --reviewed`, once; (6) the page.
+**Order:** (1) these rules, pushed; (2) `pipeline/alta_low_flow_fetch.py`, about 10 GB streamed and thrown away, one small file kept on `research-data` (`alta-low-flow/`); (3) `pipeline/alta_low_flow.py counts` and `power`, which never open the stake (1 to 3 done Dec 25); (4) review of rules and code on another model; (5) `score --reviewed`, once; (6) the page.
 
 ## Order
 1. Done Dec 15: the archive probe; the Rendezvous Bowl record; the first extraction sample (result and next
