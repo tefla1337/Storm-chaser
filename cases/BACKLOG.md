@@ -26,6 +26,33 @@ The library leans on 2025–26, a record-warm season. Balance it.
 
 Other candidates: (utah-2025-12-05 filed Dec 11 2026.)
 
+## Alta storms the forecasts under-called: how they are picked (Dec 25 2026)
+Why: Aybars wants to know why forecasts run low on big Alta storms, above all in warm, wet northwest flow. Two get
+written up. The rule was committed before any storm was looked at; it is run by `research/pick_alta_low.py`.
+- **Pool:** 3-day windows at Collins (branch `climo`, `data/alta_collins_daily.csv`), Nov 15 to Apr 15, winters 2020-21 to
+  2025-26, 2.2" or more of water (`climo.md`'s "notable"). Windows are taken from the wettest down; any that shares or
+  touches a day of one already taken, or a day of an already filed case, is dropped.
+- **Low:** the stake got at least 1.5 times NBM's own snowfall for the same 72 h, from the 06z run of the day before the
+  window opens (`research-data` `blend/asnow`; clock and matching as in `pipeline/flow_claims.py`).
+- **Warm northwest:** 700 mb wind over the window (`backtest/l0_700/CLN_*.csv`), averaged as a vector, from 280 to 340 deg,
+  mean temperature warmer than -10 C.
+- **Pick:** low and warm northwest, the wettest two. If fewer than two, fill from low storms of any flow whose mean
+  direction is nearest that range. A fill is called a fill.
+- **Controls,** for later comparison: every pool storm, filed cases included, where the stake got 0.8 to 1.25 times NBM.
+- If a winter lacks the data, that is said; the rule is not bent.
+
+How the loose points are read, also fixed beforehand:
+- A row dated D is 4 am MST on D to 4 am on D+1. All three dates are in the record and inside Nov 15 to Apr 15. "Touches" =
+  the day right before or after. Equal water: more snow first, then the earlier window. Filed = the Utah cases' `dates:` lines.
+- Filed storms can't be picked but can be controls, so they get a second pass after the first: windows that share or touch a
+  filed day, wettest down, dropping any that shares or touches one taken in either pass.
+- The run is the one dated the day before the window's first date (06z is 11 pm MST the evening before that date). It has only
+  6 h periods that far out, so its 72 h run 5 am to 5 am MST, an hour late. Water: the 07z run of the same date, same hours.
+  The run dated the first date itself, the one `flow_claims.py` uses for a single day, is shown beside it and picks nothing.
+- Classes: low 1.5 and up; called well 0.8 to 1.25; high under 0.8; between 1.25 and 1.5. A missing period = no class.
+- Wind needs 60 of the 72 hours. Fills go by degrees outside 280 to 340 (0 when inside but too cold), then by water.
+- Known before the run: Alta's 700 mb file starts in 2021-22, so no 2020-21 storm can be picked, as a match or a fill.
+
 ## Forecaster track record: Seth Linden (Colorado) — agreed Dec 11 2026
 Goal: learn how Seth forecasts and where he's right, then pull Colorado-specific knowledge into the
 playbook. Counts toward the 3–5 a day. Method: `HOW-TO-HARVEST.md` §2b. Chris Horner's posts in the
