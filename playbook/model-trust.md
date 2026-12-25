@@ -77,11 +77,6 @@ height, not model snowfall (HRRR snowfall ignores rain losses).  **Status:** wor
 flow with the plume aimed north: there the water can come in below every member.
 **Evidence:** `[case:4 utah-2025-12-24, utah-2026-01-02, utah-2025-12-05, utah-2019-02-02]` `[expert: Jim Steenburgh, 2025-12-24]`  **Against:** `[contradicted: 1 utah-2017-02-06]`  **Reviewed:** 2026-12-15
 
-### Warm, wet storm at Alta: check a source's snow against its own water (trial)
-**Rule:** in a warm, wet storm at Alta, any wind direction, a source making over 12" of snow per inch of water is probably too fluffy, but its total is high only if its water is right.  **Status:** prior (trial; the ratio is measured, the check on forecasts is not graded)
-**When:** up to 3 days out, the median of the sources used has 2"+ of water at Alta for the storm, and 700 mb averages warmer than -7.5 C while it snows.  **Do:** divide each source's storm snow by its own water, same point and hours. Alta makes about 8 to 1 warmer than -5 C, 10 from there to -7.5. Over 12, say the snow will be denser than that source implies. **Never lower a number on this check alone:** water often runs short at Alta, and with every source short a too-fluffy total can still come in low. Count its total as high only if its water is no lower than the others' and nothing says the field is short. Never multiply water by 8 or 10 to make a number. NBM only where `nbm.md` gives water; not the 15-day chart. "Tomorrow morning's number" and "Alta's start" don't move for this.
-**Evidence:** `[backtest: 61 storms, 18 winters, research/backtest.md "How much snow a warm, wet storm makes at Alta"]` `[case:1 utah-2020-02-05]` (forecast 13 to 1, fell 6 to 1; the case's one water forecast for Alta was 1.5", so this check would not have started)  **Against:** `[contradicted: 0]`; from -5 to -7.5 C one storm in four did make over 12.  **Reviewed:** 2026-12-25
-
 ### Dense layers inside multi-day cycles
 **Rule:** when HRRR and GFS both show a warm-advection dense layer, believe it; they differ only in degree.
 **Status:** observed  **Evidence:** `[case:1 utah-2024-01-12]`  **Reviewed:** 2026-12-10
