@@ -17,3 +17,8 @@ Aybars asked for sharper terrain and views, liked the Copper test copy, and chos
 - Alta and Snowbird have strips with no trees at the map's top-left corner and along its right edge, where the survey ends.
 - With Trees on Flat, and with no 3D, the same trees are painted as flat marks.
 - On phones a map draws at most as many trees as Copper's, the only one tried on a real phone.
+
+**Finer ground that loads as you zoom (Dec 24 2026, A-Basin's East Wall first)**
+Aybars: "getting more definition out of the coulouirs would be sick". Within about 2 km of the wall the page loads a patch: ground from a 0.5 m grid drawn every 2 m (3 m on phones), light pictures and photo at 0.6 m, run lines a third as wide, bare rock painted where it is steeper than about 55 degrees (steepness, not today's snow). Looks only: plans, scores and the steepness readout still use the 5 m ground.
+Order: `epts.py` (all points of one survey in a box), `fineground.py` (ground; puts back unclassified last returns on treeless slopes over 32 degrees, which the survey's own filter drops on cliffs), `litfine.py base cloud 8 ... 15`, `photofine.py`, then `patch4.py <old maps> <new maps>`.
+Limit: the 2016 survey is the only one there, 2.8 ground points per square meter, so real detail stops near 1 m. Rerun `litfine.py` with `lit2.py` when the sun date changes.
