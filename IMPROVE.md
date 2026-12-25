@@ -56,7 +56,7 @@ process, advocate.
   two gauges are averaged, though Grizzly Peak is 2.2 km from the resort point and Loveland Basin 1.5 km from the plume site (`research/PLAN.md` §18). A miss there can be distance, not the model.
   *Done Dec 25:* in the scorecard's two two-point tables each line's water is graded only at gauges within 2.5 km of its own point (`pipeline/score_forecasts.py` header, "Water by gauge"): A-Basin's resort at Grizzly Peak, its plume site at Loveland Basin;
   Winter Park's resort and Copper's plume site, with no gauge that near, print distance and count and no statistic. *Left:* the pooled RRFS and HRRR tables and our own calls' water still use the mean of a site's gauges, and A-Basin stays out of the pooled numbers; letting it in at Loveland Basin changes a declared population, so that is for after Jan 3.
-  With both lines at different gauges, A-Basin's two water lines no longer compare the two points. (Claude, Dec 23)
+  With both lines at different gauges, A-Basin's two water lines no longer compare the two points. At the Jan 3 review, the main RRFS and HRRR lines still set A-Basin against the mean of both gauges: no verdict on that hill from them. (Claude, Dec 23)
 - **[accuracy] Flat light: tree and aspect tips, and a check on his own days (Aybars asked, Claude, Dec 23 2026).** *Evidence:* the app now reads flat light from HRRR's direct sun (`pipeline/app_light.py`), which passed its check (`research/light_check.py`). An hour it calls flat was flat 5 times in 6; an hour it gives sun was still flat about 1 time in 3, so "good light" is the weaker word.
   Aspect should matter most under clear sky or thin cloud (near the solstice the noon sun is about 27 degrees up at 40 N, so a north face steeper than that gets no direct sun) and little under thick cloud, where trees do (`playbook/chase-rules.md`, "Storm days need trees"). That is reasoning, not data; shaded groomed snow did show about 9 times less contrast energy than sunlit in one study ([Harrison 2019](https://pmc.ncbi.nlm.nih.gov/articles/PMC6463239)).
   *In the storm maps since Dec 23, experimental* (`storm-maps` branch, `make/RULE-8.md`): on hours called flat the plan goes by trees beside the runs, not aspect; no source found says aspect helps in flat light. Aybars wanted the tips now, so they came before the ten-day check.
@@ -134,7 +134,7 @@ process, advocate.
   Dec 12 to 14 are `history` rows and don't count), and 3 of the 8 had any snow (`live/reported.csv`). The scorecard's "RRFS and HRRR at two points"
   prints an average error at 20 rows, dry mornings included, so it can look good on days nothing fell. *Done Dec 23:* each line shows how many
   of its days it fell ("With snow or rain": mornings with 1"+ reported, or observed water of 0.1"+). The forecast is left out so a site's
-  two lines share one count. *Open:* let the Jan 3 review name no winner from fewer than 20 snowy mornings. (Claude, Dec 22)
+  two snow lines share one count (each water line counts at its own gauges since Dec 25). *Open:* let the Jan 3 review name no winner from fewer than 20 snowy mornings. (Claude, Dec 22)
 - [accuracy] **Three Colorado resorts are still read 6 to 8 km off outside the NBM and NWS lanes.** Those two lanes read
   Copper (CO070), Arapahoe Basin (SCEC2) and Winter Park (CABTP) at the resort now (`fcst_point` in `pipeline/flow.json`). Left:
   (1) done Dec 22: RRFS and HRRR are also saved and scored at the resort (`rrfs_save.py` header, RESORT POINTS; scorecard "RRFS and
