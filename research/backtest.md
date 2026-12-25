@@ -3915,7 +3915,7 @@ By the rule set first: **HOLDS.** Ours takes away 68% of the chart's miss (95% r
 
 **Next.** Part 2, once, on Apr 30 2027, or the 10th of an earlier month if this winter has 18 Alta storms by then: about 32 storms with the 12 old ones, enough to see a gain of the size this ratio should bring 75 to 99 times in 100, if the forecast errors are like the invented ones. Files: `research/rrfs_chart_ratio.py`; the boards are §24's.
 
-## Does NBM put a storm's snow on the right day? (PLAN §28; Dec 25 2026)
+## Does NBM put a storm's snow on the right day? (PLAN §29; Dec 25 2026)
 
 **For Aybars: yes, a little better than spreading it evenly, for storms that start up to 4 days out.** The day boxes in the app can stay.
 - **Trust the biggest day more than the inches in each box.** NBM's biggest day was right 6 to 7 times in 10; guessing gets 4.3 to 5.4 in 10.
@@ -3925,7 +3925,7 @@ By the rule set first: **HOLDS.** Ours takes away 68% of the chart's miss (95% r
 
 **What was asked.** Six winters (2020-21 to 2025-26) of NBM's 06z snowfall against the morning reports at Alta's Collins stake, Jackson, Steamboat, Arapahoe Basin and Copper. Storms were picked by the forecast alone, and overlapping ones count once. Rules and code were reviewed by another model before any score. Scored once and rerun, identical.
 
-| Rule (§28); storm starts | Today or tomorrow | 2 to 3 days out | 4 days out |
+| Rule (§29); storm starts | Today or tomorrow | 2 to 3 days out | 4 days out |
 |---|---|---|---|
 | First report, mornings ahead | 1 to 2 | 3 to 4 | 5 |
 | Cases / storms (left out: under 2" fell) | 1,348 / 100 (40) | 839 / 116 (46) | 393 / 147 (55) |

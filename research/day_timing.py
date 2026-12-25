@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Does NBM put a storm's snow on the right morning better than an even split, and how many days ahead? Rules: research/PLAN.md section 28.
+"""Does NBM put a storm's snow on the right morning better than an even split, and how many days ahead? Rules: research/PLAN.md section 29.
 
 Usage (ASNOW: a folder with branch research-data's blend/asnow/<winter>.csv; COLLINS: branch climo's data/alta_collins_daily.csv; REPORTS: the two private
 resort files, read where they are and never copied; amounts leave this script only as shares averaged over storms):
@@ -7,7 +7,7 @@ resort files, read where they are and never copied; amounts leave this script on
     python3 research/day_timing.py power  ASNOW COLLINS REPORTS REPORTS [--tries N]  the rules on the real forecasts with invented snow
     python3 research/day_timing.py score  ASNOW COLLINS REPORTS REPORTS --reviewed   the reading; refuses without the flag
 
-Definitions (section 28):
+Definitions (section 29):
   Case      one 06z run at one mountain and a stretch of 2+ report mornings, each with WET_IN+ of NBM snow and TOTAL_IN+ together, cut from mornings 1 to 6.
   Ahead     the stretch's first report morning minus the run's date, 1 to 5. The app names a box by the day its snow falls, one day earlier: STARTS.
   Storm     cases of one distance whose mornings overlap, all mountains together. One vote: the plain average of its cases.
@@ -357,7 +357,7 @@ def score_lines(cases, fell, n=BOOT_N):
     tables = {k: Table(reported(cs, fell)) for k, cs in groups(cases).items()}
     snow = {k: actual(t.cases, fell) for k, t in tables.items()}
     res = in_order({k: evaluate(t, snow[k], n) for k, t in tables.items()})
-    out = ["Rules: research/PLAN.md section 28. Gain: points (hundredths of the storm's snow) NBM keeps off the wrong day against an even split."]
+    out = ["Rules: research/PLAN.md section 29. Gain: points (hundredths of the storm's snow) NBM keeps off the wrong day against an even split."]
     for k, r in res.items():
         out += ["", f"## Storms starting {STARTS[k]} (first report {k} ahead): {r['outcome']}" + (" (a nearer distance was not shown)" if r.get("held") else ""), "",
                 f"- {r['cases']} cases in {r['storms']} storms; {r['dry']} cases left out because under {FELL_IN:g}\" fell."]

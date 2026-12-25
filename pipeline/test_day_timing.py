@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Checks for the day-timing test (research/PLAN.md section 28). Invented data only; no network, no pytest. Needs numpy.
+"""Checks for the day-timing test (research/PLAN.md section 29). Invented data only; no network, no pytest. Needs numpy.
 Run: python3 pipeline/test_day_timing.py   (exits 1 on the first failure)"""
 import contextlib
 import csv

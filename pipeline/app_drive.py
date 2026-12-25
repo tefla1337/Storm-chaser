@@ -34,6 +34,9 @@ WHAT THE ROAD IS LIKE when you pass ("road"). Falling snow alone doesn't say: on
         maybe    HRRR has SNOWY
         wet      either has SOME
         unknown  none of these, but NBM is missing: HRRR alone misses too much to call a road clear
+  home, second look   where the spot's own sensor has read since LATE that morning, and both models are there; "average" is the two models' over the three hours
+        one step down (snow to maybe, maybe to wet) if the sensor isn't snowy and the average is under MUCH: a road kept clear all morning mostly stays so
+        maybe, not wet or clear, if it is snowy on pavement at CHILL F or colder and the average is LITTLE or more
   clear  none of these: the road is likely dry. Never "good"
 HOW IT DID  research/drive_check.py runs this very function against the pavement at 11 sensors, from the 2 am runs and a reading of about 3 am. The numbers were set on Dec 2025
 to Mar 2026 and Nov 10 to Dec 23 2026, then tested on Dec 5 2024 to Feb 28 2025, 50 of 86 days with a snowy road. What the pavement was:
@@ -43,10 +46,16 @@ to Mar 2026 and Nov 10 to Dec 23 2026, then tested on Dec 5 2024 to Feb 28 2025,
         wet                   2%        80%    18%          1%
         clear                 1%         4%    95%          1%
   home  snow                 75%        21%     4%         24%
-        maybe                30%        46%    24%         31%
-        wet                  16%        43%    41%         32%
+        maybe                29%        46%    25%         30%
+        wet                  16%        42%    42%         32%
         clear                 1%        20%    79%         13%
-So going home is much less sure: look at "now" again before leaving the hill.
+So going home is much less sure at 4 am. A SECOND LOOK is better (research/PLAN.md section 28: tuned on 225 days, then read once on Dec 2023 to Feb 2024, 16 of 70 days with a snowy road
+at home time), with the sensors as a build at 11:30 has them. On those 70 days, in brackets without the second look:
+  home  snow              81% (68%)     15%     4%         43% (43%)
+        maybe             52% (25%)     36%    12%         36% (21%)
+        wet                4% (14%)     55%    41%          7% (22%)
+        clear              1%           26%    73%         14%
+Untested: a build between 4 and 11:30 am, readings later than 10:30, and the spots with no sensor, which keep the 4 am rule.
 ESTIMATED spots were tested by hiding a sensor and estimating it from its neighbors: Vail Pass, Herman Gulch, the climb west of the tunnel and US-6's foot of Loveland Pass (no
 readings there in the test winter), and four lower spots. Same days, rule fixed first; in brackets, what the hidden sensor itself would have given:
                           snow or ice   wet    dry      share of all snowy hours
@@ -85,9 +94,12 @@ import shortrange_save as srs  # noqa: E402
 MT, UTC, H = al.MT, dt.timezone.utc, dt.timedelta(hours=1)
 FIRST, SWITCH, LAST = 5, 9, 18      # the hours ending 5 am to 6 pm; NBM's snow through the one ending 9 am
 SNOWY, SOME, BOTH, COLD, HARD, FROZEN, CARRY, MAX_AGE, TRACE, LISTED = 0.3, 0.1, 0.5, 33, 28, 25, 5, 3, 0.02, 12
+LATE, MUCH, LITTLE, CHILL = dt.time(9, 30), 1.0, 0.05, 25      # the second look at the drive home
 WAIT = 1.5
 SURE = {"up": "Tested on 86 winter days. Where it says likely, the pavement was snowy or icy 83% of the time, wet 14% and dry 3%. Possible: snowy 44%. The two together caught 98% of the snowy hours.",
-        "home": "Tested on 86 winter days. Where it says likely, the pavement was snowy or icy 75% of the time, wet 21% and dry 4%. Possible: snowy 30%. The two together caught only 55% of the snowy hours.",
+        "home": "Tested on 86 winter days. Where it says likely, the pavement was snowy or icy 75% of the time, wet 21% and dry 4%. Possible: snowy 29%. The two together caught only 54% of the snowy hours.",
+        "again": "Uses the pavement sensors' readings since 9:30 this morning. Tested on 70 winter days it had not seen, with readings of about 10 am: where it says likely, the pavement was snowy or icy 81% of the time. Possible: snowy 52%. The two together caught 79% of the snowy hours. "
+                 "Spots without a sensor or a reading go by the forecast alone, which is less sure.",
         "estimated": "No sensor sits here. Estimated from the two either side and the forecast. Tested by hiding high sensors for a winter: where it said likely, the road was snowy or icy 72% of the time, "
                      "against 75% with the sensor itself. Where it said wet or dry, 1% was snowy. The spots themselves can't be checked, and one of the high sensors (Vail Pass) was right only 40% of the time."}
 UP, HOME = dt.time(5, 15), dt.time(12)
@@ -334,12 +346,28 @@ def road(x, read, own, up):
     return "unknown" if not x else "wet" if damp or some else "clear"
 
 
+def second(k, x, read, passed):
+    """The reading a second look at the drive home goes by (header), or None."""
+    own = read[0] if read and k in OWN else None
+    return own if own and x and x["nbm"] is not None and when(own["at"]) >= at(passed.astimezone(MT).date(), LATE) else None
+
+
+def again(level, x, r):
+    """road()'s level for the drive home after a second look."""
+    average, snowy = (x["both3"] + x["most3"]) / 2, r["state"] in SLICK
+    if not snowy and average < MUCH:
+        return {"snow": "maybe", "maybe": "wet"}.get(level, level)
+    if snowy and r["temp"] is not None and r["temp"] <= CHILL and average >= LITTLE and level in ("wet", "clear"):
+        return "maybe"
+    return level
+
+
 def expect(k, x, sensors, looked, air, passed, up):
     """road() at a spot when you pass, corrected by what was seen there and, around Denver, by snow already falling (header)."""
     read = readings(k, sensors, passed)
     level = road(x, read, k in OWN, up)
     if not up:
-        return level
+        return again(level, x, r) if (r := second(k, x, read, passed)) else level
     if look := looking(k, sensors, looked, passed):
         if look["level"] == "snow" or level == "snow" and turned(k, sensors, look):
             return "snow"
@@ -456,7 +484,7 @@ def trip(code, route, leave, up, hours, sensors, now, looked=None, air=None, loo
         read, look = readings(k, sensors, t), looking(k, sensors, looked, t) if up else None
         spots.append({"spot": k, "name": SPOTS[k][0], "at": am.iso(t), "clock": clock(t), "snow": x and x["snow"], "last3": x and x["last3"], "hi": x and x["hi"], "temp": x and x["temp"], "gust": x and x["gust"],
                       "vis": x and x["vis"], "falling": x and falling(x["snow"]), "road": expect(k, x, sensors, looked, air, t, up),
-                      "look": look and look["level"], "looked": look and look["at"], "own": k in OWN, "estimated": up and k not in OWN and not look, "fresh": bool(read or look)})
+                      "look": look and look["level"], "looked": look and look["at"], "own": k in OWN, "estimated": up and k not in OWN and not look, "fresh": bool(read or look), "again": not up and bool(second(k, x, read, t))})
     return {"leave": am.iso(leave), "leaveClock": clock(leave), "arrive": am.iso(leave + dt.timedelta(minutes=total)), "spots": spots, "says": shut(look_all, code, leave, up, now) + says(spots, [SPOTS[k][0] for k, _ in route], up, leave - now > (CARRY - 1) * H, leave)}
 
 
@@ -540,9 +568,11 @@ def drive(out, now, sensors=ask, wait=0, sky=None, seen=None):
     for k, (name, via, route) in TRIPS.items():
         trips[k] = {"resort": name, "via": via, "up": trip(k, route, at(day, UP), True, hours, read, now, looked, air, listed), "home": trip(k, route, at(day, HOME), False, hours, read, now, look_all=listed)}
     gone = ["NBM's snow"] * any(x["snowFrom"] != "NBM" for x in list(hours.values())[:SWITCH - FIRST + 1]) + ["a fresh reading from the pavement sensors"] * (not any(x["fresh"] for t in trips.values() for x in t["up"]["spots"]))
-    sure = SURE | ({"up": f"Less sure than usual, without {' and '.join(gone)}: forecasts alone miss most snowy roads this early."} if gone else {})
+    sure = {k: v for k, v in SURE.items() if k != "again"} | ({"up": f"Less sure than usual, without {' and '.join(gone)}: forecasts alone miss most snowy roads this early."} if gone else {})
     if any(x["nbm"] is None for t in hours if when(t).astimezone(MT).hour > 12 for x in hours[t]["spots"].values()):
         sure["home"] = "Less sure than usual, without NBM's snow: the levels were tested with both models, and none can say the road is clear."
+    elif any(x["again"] for t in trips.values() for x in t["home"]["spots"]):
+        sure["home"] = SURE["again"]
     made = {"made": am.iso(now), "day": day.isoformat(), "run": max((x["run"] for x in hours.values()), default=None), "source": "NOAA NBM and HRRR; Colorado DOT pavement sensors through Iowa State University",
             "sure": sure, "denver": denver(hours, day, air), "trips": trips, "table": table(hours, read, day, looked, air), "air": air, "look": state,
             "spots": {k: {"name": v[0], "road": v[1], "lat": v[2], "lon": v[3], "ft": v[4], "estimated": k not in OWN and not looking(k, read, looked, now), "look": looking(k, read, looked, now)} | nearby(k, read) for k, v in SPOTS.items()},

@@ -2702,7 +2702,57 @@ Alta averages 20 storms with a 3"+ day from Dec 15 to Apr 30, 13 of them by Mar 
 **Tightened after Part 1's read, on review of PR 233, before any Part 2 number was made:** the stand-in named, how storms are drawn, the order of clipping and joining, missing hours, the early read's cutoff.
 **Done Dec 25:** Part 1 read once at 935039b: **HOLDS** (average miss a storm 7.33" at 16.3, 2.31" at ours, 7 of 7 winters; without the rainy boards 5.61" and 2.22", 7 of 7). Part 2 waits for spring (`research/backtest.md`, "The snow ratio inside Utah's RRFS chart, at Alta").
 
-## 28. Does NBM put a storm's snow on the right day? (rules fixed Dec 25 2026, before any of these splits was set beside a snow report)
+## 28. Can the 4 am check say more about the drive home? (rules fixed Dec 24 2026, before any change was tried)
+
+**Why.** Aybars asked (Dec 24) for hill-climb loops overnight on what we want to improve. Snow on the road from noon to 3 pm is the weak half of the road forecast: "likely" and "possible" together caught 55% of the snowy hours in the winter it was tested on, against 98% going up (`IMPROVE.md`, `research/drive_check.py`).
+**Gate:** the drive-home words on the GO-day page, read at 4 am: leave the hill early, take the slower car, or stay.
+
+**Truth and forecast** as `research/drive_check.py` has them: the state's pavement sensors, an hour snowy when half its readings say snow, ice or frost; the 2 am runs of HRRR and NBM; hours ending 1, 2 and 3 pm; sensors with a reading of about 3 am.
+Only what the 4 am check has may go into a rule. Nothing is used that the page doesn't already fetch.
+
+**The one score.** Points an hour, over the number of snowy hours, so 1.00 is every snowy hour called "likely" and nothing else called:
+
+| | snowy pavement | wet or dry |
+|---|---|---|
+| "likely" | +1 | -7/6 |
+| "possible" | +1/2 | -1/6 |
+| wet, clear or not known | 0 | 0 |
+
+So "likely" pays only where it is right more than two times in three, and "possible" where it is right more than one in four. Aybars set neither number; they follow what they have said (three false in ten is "a little higher than I'd like") and what the levels now mean.
+
+**Days.** *Tuning:* A, Dec 1 2025 to Mar 7 2026; B, Nov 10 to Dec 23 2026; C, Dec 5 2024 to Feb 28 2025. The rule in use was set on A and B and read on C, so C is no longer unseen. *Set aside:* D, Dec 1 2023 to Feb 29 2024, never pulled or read before tonight. Nine of the eleven sensors reported then (not Denver, not Fraser), and NBM was an older version.
+**Starting value** (tuning days): 0.240: "likely" right in 72% of 179 hours, "possible" snowy in 33% of 399. The review found that the draft (0.262, and `drive_check.py` before it) hadn't rounded the forecast to whole degrees and hundredths as the page does.
+
+**The climb.** One change at a time to `app_drive.road(up=False)`, each with its reason written beside it before it is run. A change is kept if all hold, against the best rule so far:
+1. The score rises by 0.02 or more.
+2. It rises in 95% or more of 4,000 redraws of the days in blocks. A block is a run of days in a row with a snowy road at home time; every other day is its own.
+3. It rises in at least two of A, B and C, and falls by more than 0.02 in none.
+4. "Likely" stays right in at least 70% of its hours.
+5. The drive up is untouched: the code for it doesn't change, so `drive_check.py`'s counts for it stay the same; the numbers the two rules share are not edited.
+
+Every try is logged, failures too. The script keeps, drops and stops by itself: after five in a row without a gain, or at 15 in all. A number inside a rule is tried on a coarse grid of at most three values, counted as one try; the best counts.
+
+**The outcome.** D is read once, start against the rule kept at the end. **PROPOSED** if the score rises there, in 90% or more of the redraws, and "likely" is right in at least 65% of its hours. Otherwise **NOT SHOWN**, and the rule stays as it is. Nothing merges without Aybars's yes.
+
+**Weak spots.** Hours in a row and sensors side by side go together, so this is dozens of storms. Up to 15 tries on the same tuning days will find something by luck now and then; D is there for that. Spots without a sensor (the passes, Floyd Hill, Winter Park, A-Basin) are scored nowhere here.
+A rule that uses the morning's pavement is tested with a 3 am reading; the page is also rebuilt later in the morning with newer ones. The 2 am runs only: later ones are not tested.
+
+**Built in** `research/drive_home_climb.py`. **Order:** rules and script reviewed on another model; the climb; D once; the log and result below this line and at the script's end.
+
+**Result, 4 am (Dec 24 2026): nothing kept.** Five tries, five failures (the log is `climb()`'s output at the script's end). The best two gained 0.013 and 0.014 against the 0.02 needed. So the 4 am rule stays, and D was not read.
+
+### Part 2: does a mid-morning pavement reading help? (rules fixed Dec 24 2026, after part 1 and before any mid-morning reading was set beside an afternoon)
+**Why.** The page is rebuilt every hour, and Aybars can look again before leaving the hill, but the drive-home words ignore the sensors at any hour: `road(up=False)` never sees one. Nothing tried on the 4 am inputs passed in part 1.
+**What changes.** The rule may also use the sensor's reading as a build at 11:30 am would have it: the state most often read in the hour up to its newest reading between 9:30 and 10:30 am, and the pavement's temperature then (readings reach the archive an hour or so late). The forecast stays the 2 am runs', though the page has a newer HRRR by then. Hours with no such reading are left out, so the start's value is counted again on the hours left.
+**Everything else as above:** the score, tuning days, keep rule, five failures or 15 tries, D read once at the end if anything is kept, and the verdict. Tries are counted from one again. The first try is the drive up's own rule as it stands, with this reading and the snow the page uses in the afternoon (HRRR's three hours).
+**Reach.** It speaks only for spots with their own sensor, and for builds from late morning on. The 4 am words don't change. A build between 4 am and 11:30 is not tested.
+
+**Result, part 2 (Dec 25 2026): PROPOSED.** Ten tries, two kept, stopped by five failures in a row. Score on the tuning days 0.235 to 0.377. On the set-aside winter, read once with the rule frozen (0ad475a): 0.198 to 0.430, above zero in all 4,000 redraws, "likely" right 81%.
+There "likely" was snowy in 54 of 67 hours (54 of 79 before), "possible" in 46 of 89 (27 of 106), and the snowy hours called neither fell from 46 to 27 of 127. 70 of its 91 days had the readings; 16 had a snowy road at home time.
+Kept: (a) one step down where the road isn't snowy at 10 am and the models average under 1" in three hours; (b) "possible" where it is snowy on pavement at 25 F or colder and they average 0.05" or more. Tried and dropped: the drive up's rule as it stands (calls every snowy morning a snowy afternoon, right 35%), and more ways to say "likely".
+In the page's code as `app_drive.again()`, which gives the same answer as the tested rule in all 6,601 tuning hours at spots the page has a sensor for.
+
+## 29. Does NBM put a storm's snow on the right day? (rules fixed Dec 25 2026, before any of these splits was set beside a snow report)
 **Done Dec 25: shown at all three distances** (scored once at c82ad80; `research/backtest.md`, "Does NBM put a storm's snow on the right day?"). The rules below are as they stood before the score.
 
 **Why.** The app shares our storm total over its days by NBM's and the NWS grid's 6 h snow (`pipeline/day_split.py`), and nobody has checked that timing (`IMPROVE.md`). **The question:** does NBM put a storm's snow on the right report morning better than an even split does, and how many days ahead does that last?
@@ -2797,4 +2847,4 @@ So a gain of 3 points (0.3" of a 10" storm) would probably be seen and one of 5 
 19. Done Dec 25: §26's test of Alta's water in northwest wind on fifteen older winters (`research/backtest.md`, "Does the water run short at Alta in northwest wind?"); its one proposal waits for Aybars.
 20. Done Dec 24: §24's search for what Utah's ratio misses at Alta (`research/backtest.md`, "What Utah's snow ratio misses at Alta"); the bend for a run's first 84 hours (PR 229).
 21. Done Dec 25: §27 Part 1, the RRFS chart's ratio against ours at Alta (`research/backtest.md`, "The snow ratio inside Utah's RRFS chart, at Alta"); Part 2 is read Apr 30 2027 at the latest.
-22. Done Dec 25: §28's test of which day NBM puts a storm's snow on (`research/backtest.md`, "Does NBM put a storm's snow on the right day?"); the boxes stay, with their record in the app's note (PR 234).
+22. Done Dec 25: §29's test of which day NBM puts a storm's snow on (`research/backtest.md`, "Does NBM put a storm's snow on the right day?"); the boxes stay, with their record in the app's note (PR 234).
