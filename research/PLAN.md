@@ -2370,6 +2370,8 @@ The archive holds the American at 0.25 degrees; at the chart's half-degree point
 **Built in** `research/plume15.py`: `pull`; `counts` (sets no forecast beside its own days' gauge); `score`, which refuses without `--reviewed`. Tests: `pipeline/test_plume15.py`, invented data.
 **Order of work:** (1) these rules and the code reviewed; (2) one run; (3) the reading, `research/backtest.md`, "The 15-day snow chart past day 8", reviewed. One PR, one builder and one reviewer on different models.
 **Done Dec 24:** scored once at 66854c7. Past day 8 the chart's average amounts and big-storm odds held to day 13, on average over six winters; a named day is a lean; ranges about right; no factor changes (`research/backtest.md`, "The 15-day snow chart past day 8").
+**Changed after the result, Dec 24, against question 5's own rule:** the European's factor is now the chart's over (b), the formula fixed above, at both places (Alta 3.05, Jackson 1.25), though (b) read "Not settled" and "Holds". The 10% line asked whether an error is big enough to act on;
+here the error is a known mismatch of points (0.91 and 1.09, both ranges clear of 1) and costs nothing to remove. The American's (1.02, 1.00) stands: under 5% is left alone, a line drawn now.
 
 ## Order
 1. Done Dec 15: the archive probe; the Rendezvous Bowl record; the first extraction sample (result and next

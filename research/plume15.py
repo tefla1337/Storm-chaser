@@ -53,6 +53,7 @@ NEAR = 30                                                                       
 OFF = .10                                                                         # a factor further off than this needs changing
 DRAWS, SEED = 10_000, 20261225
 MIN_BLOCKS = 20
+SCORED = {"CLN": {"European": 2.76, "American": 2.35}, "JHRV": {"European": 1.36, "American": 1.18}}      # the chart's factors on the day of the test; the European's changed after it
 
 
 # ---------- the pull ----------
@@ -183,7 +184,7 @@ def rows(fc, gauge, chart_factors=False):
     out = []
     for place in PLACES:
         for era in (OLD, NEW):
-            by = {f: ar.WATER[CODE[place]][CHART[f]] if chart_factors else factor(fc, gauge, place, f, era) for f in PAIR}
+            by = {f: SCORED[CODE[place]][CHART[f]] if chart_factors else factor(fc, gauge, place, f, era) for f in PAIR}
             for d in sorted({k[3] for k in fc if k[2] == place and winter(k[3]) in era}):
                 if all((f, "chart", place, d) in fc for f in PAIR):
                     out.append(Row(place, d, winter(d), era, {f: fc[f, "chart", place, d] * by[f] for f in PAIR}))
@@ -483,8 +484,8 @@ def score(data):
             at = [[fc[f, read, p, d][FIT[0] - 1:FIT[1]].sum(0).mean() for d in days] for read in ("chart", "gauge")]
             c, cr = Draws(days).ratio(*at)
             v, r = float(late(0)), span(late(1))
-            fixed[p, f] = ar.WATER[CODE[p]][CHART[f]] / (c if say_factor(c, cr) == "Needs its own" else 1)
-            L.append(f"| {name} | {CHART[f]} | {v:.2f} | {rg(r)} | **{say_factor(v, r)}** | {c:.2f} | {rg(cr)} | **{say_factor(c, cr)}** | {ar.WATER[CODE[p]][CHART[f]]} | {factor(fc, gauge, p, f, NEW):.2f} | "
+            fixed[p, f] = SCORED[CODE[p]][CHART[f]] / (c if say_factor(c, cr) == "Needs its own" else 1)
+            L.append(f"| {name} | {CHART[f]} | {v:.2f} | {rg(r)} | **{say_factor(v, r)}** | {c:.2f} | {rg(cr)} | **{say_factor(c, cr)}** | {SCORED[CODE[p]][CHART[f]]} | {factor(fc, gauge, p, f, NEW):.2f} | "
                      f"{fixed[p, f]:.2f} / {fixed[p, f] * (v if say_factor(v, r) == 'Needs its own' else 1):.2f} |")
     L += ["", "The European AI's water over the regular European's, the same cell and runs, days 1 to 13; forecasts only. Its factor on the chart is the regular European's.", "",
           "| Place | Winter 2025-26 | Range | Reading | This fall, Nov 1 to Dec 23 (today's versions of both), and range | Days 1 to 5 / 6 to 8 / 9 to 13, winter | Runs, winter / fall | Factor by the rules |", "|---|---|---|---|---|---|---|---|"]
@@ -541,6 +542,14 @@ def after(data):
             v, r95 = Draws([o[0] for o in t]).ratio([y[k] for _, k, y in t], [y.mean() for *_, y in t])
             print(f"  {name}, {size}\"+: {v:.2f}, {rg(r95)}; {pc((wet & (far == 0)).mean())} ({pc(.2 * wet.mean())}) / {pc((wet & (far <= 1)).mean())} ({pc((wet * luck).mean())}); {pc(1 - wet.mean())} "
                   f"({len(t)}, {len(Draws([o[0] for o in t], n=1).blocks)}, {len(es.one_vote(dict.fromkeys([o[0] for o in t], 1.)))})")
+    print("The European row, its factor on the day of the test and now: its water over the gauge's / average miss of a three-day total, inches of water (windows)")
+    raw = load(data, OLD + NEW)
+    for p, name in PLACES.items():
+        for era, label in ((OLD, "2020-23, in neither factor"), (NEW, "2023-26")):
+            for win, (a, b) in WINDOWS.items():
+                t = [(v[a - 1:b].sum(0).mean(), gauge[p].total(d, a, b)) for (f, _, q, d), v in raw.items() if (f, q) == ("ecmwf", p) and winter(d) in era]
+                x, y = np.array([o for o in t if not np.isnan(o[1])]).T
+                print(f"  {name}, {label}, days {win}: " + "; ".join(f"{k[CODE[p]]['European']} {(k[CODE[p]]['European'] * x).sum() / y.sum():.2f} / {np.abs(k[CODE[p]]['European'] * x - y).mean():.2f}" for k in (SCORED, ar.WATER)) + f" ({len(y)})")
 
 
 def main(argv):

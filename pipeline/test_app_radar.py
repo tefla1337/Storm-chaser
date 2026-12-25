@@ -85,6 +85,25 @@ def test_runs_are_kept_and_one_ensemble_down_leaves_the_rest():
         ar.newest, ar.read = was
 
 
+def test_a_changed_factor_restates_the_runs_already_held_once():
+    was, now = ar.newest, RUN + dt.timedelta(hours=9)
+    old = {c: by | {"European": by["European"] / 2} for c, by in ar.WATER.items()}
+    run = am.iso(RUN)
+    j = {"raised": old, "runs": {n: {run: {c: [[0, 11, 40], [0, 0, 7]] for c in ar.PLACES}} for n in ("European", "American")}, "water": {n: {run: {c: [0, 9, 30] for c in ar.PLACES}} for n in ("European", "American")}}
+    ar.newest = lambda k: RUN if k != "ecmwf_aifs025_ensemble" else 1 / 0
+    try:
+        out = pathlib.Path(tempfile.mkdtemp())
+        (out / "radar.json").write_text(json.dumps(j))
+        for _ in range(2):                                                                 # the second build finds today's factors and leaves them
+            ar.radar(out, now)
+            got = json.loads((out / "radar.json").read_text())
+            assert got["runs"]["European"][run]["CLN"] == [[0, 22, 80], [0, 0, 14]] and got["water"]["European"][run]["JHRV"] == [0, 18, 60]
+            assert got["runs"]["American"] == j["runs"]["American"] and got["water"]["American"] == j["water"]["American"]
+            assert got["raised"]["CLN"]["European"] == ar.WATER["CLN"]["European"]
+    finally:
+        ar.newest = was
+
+
 def test_the_single_run_comes_from_the_total_snow_map():
     out = pathlib.Path(tempfile.mkdtemp())
     assert ar.single(out) is None

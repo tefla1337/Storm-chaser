@@ -127,7 +127,7 @@ check(close(p.quantiles(one, 1, 13, (.1, .5, .51, .9)), [0, 3, 10, 20]), "ranges
 tot = sum(gg["CLN"].total(q.day, 6, 8) for q in rs if q.place == "CLN" and q.era == p.NEW)
 check(close(sum(q.x["gefs"][5:8].sum(0).mean() for q in rs if q.place == "CLN" and q.era == p.NEW), tot, 1e-6), "a factor makes days 6 to 8 add up to the gauge over its three winters")
 shown = p.rows(fc, gg, chart_factors=True)[0]
-check(close(shown.x["ecmwf"] / fc["ecmwf", "chart", "CLN", shown.day], p.ar.WATER["CLN"]["European"]), "the chart's own factors are the page's")
+check(close(shown.x["ecmwf"] / fc["ecmwf", "chart", "CLN", shown.day], p.SCORED["CLN"]["European"]), "the chart's own factors are those it had when it was tested")
 
 # --- the slope ---
 rng = np.random.default_rng(3)
