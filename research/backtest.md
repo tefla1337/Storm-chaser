@@ -3657,7 +3657,7 @@ The chart's snow ratios at Alta come down with the inches, so more days read "de
 
 ## Can the 15-day chart's storm sizes and odds be made better? (PLAN §25, Dec 24 2026)
 
-**What it changes: nothing on the chart, and it says where not to spend time.** Thirteen changes to how the chart turns the European and American ensembles into amounts and odds were tried one at a time on four winters, by rules fixed and reviewed first (scored once, commit 7b57cda). None was kept. For storms 3 to 11 days out none of them made it measurably better, and its miss is about what an honest chart would get by luck (below), so most of it looks to be the forecast itself.
+**What it changes: nothing on the chart, and it says where not to spend time.** Thirteen changes to how the chart turns the European and American ensembles into amounts and odds were tried one at a time on four winters, by rules fixed and reviewed first (scored once, commit 7b57cda). None was kept. For storms 3 to 11 days out none of them made it better by the 1% the rules asked (the nearest, counting the European more, gave 0.7%), and its miss is about what an honest chart would get by luck (below), so most of it looks to be the forecast itself.
 
 | | The chart | Always quoting the usual | A chart whose odds were exactly right (invented gauges, 24 sets) |
 |---|---|---|---|
