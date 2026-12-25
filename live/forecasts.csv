@@ -22,6 +22,7 @@
 # method version that made the row (m1 m2 ...); writer = model/run (e.g. fable-5.2/scan). Both are the last
 # two fields: a row with no plot water still writes its three empty pw fields first (...,2026-12-23,,,,m1,fable-5.2/scan).
 # Rows before Dec 17 2026 have neither and score as "before versioning"; a blank label later prints "unlabelled".
+# three_way.py --write last ran 2026-12-24 17:22 MT: logged 0 rows: no resort has 3"+ in a model, or this run is logged already.
 issued,site,start,end,water_ml,water_lo,water_hi,snow_ml,conf,source,note,snow_lo,snow_hi,snow_from,snow_to,pw_ml,pw_lo,pw_hi,method,writer
 2026-12-13,CLN,2026-12-14,2026-12-16,0.30,0.12,0.55,4,medium,system,Mon AM tail + Tue night wave
 2026-12-13,JHRV,2026-12-14,2026-12-15,0.45,0.20,0.80,9,medium,system,Sun night tail + Tue front
@@ -215,3 +216,4 @@ issued,site,start,end,water_ml,water_lo,water_hi,snow_ml,conf,source,note,snow_l
 2026-12-24,CABTP,2026-12-26,2026-12-27,,,,1.3,,nws,grid-steps NWS BOU grid issued Thu 12/24 03:26 MT; cell 10102 ft; point 39.87293 -105.786; fetch 202612241717Z; steps 0 0 0.1 0.6 0.6 0 0 0,,,2026-12-26,2026-12-27,,,,,
 2026-12-24,SMASS,2026-12-26,2026-12-28,,,,0.6,,nws,grid-steps NWS GJT grid issued Thu 12/24 09:17 MT; cell 9836 ft; point 39.19 -106.95; fetch 202612241717Z; steps 0 0 0.2 0.2 0.2 0 0 0 0 0 0 0,,,2026-12-26,2026-12-28,,,,,
 2026-12-24,JHRV,2026-12-26,2026-12-27,,,,13.795,,shadow-jh155,nbm06z=8.9 run=2026122406 snapshot=202612240817,,,2026-12-26,2026-12-27,,,,,
+2026-12-24,STORM,2026-12-25,2026-12-27,0.45,0.2,0.9,7,low,system,afternoon: NBM 23z 4.6+0.6+3.5=8.7in (am 16z 7.1); NWS GJT grid 6.8in 14:42 MT (am 2.3 at 09:17); BOU AFD 13:38 Park Range 2-4 locally higher Fri night-Sat; HRRR 18z 3.1in 4pm Fri-5am Sat vs NBM 2.4; raw grid 12z Sun +17 pts; Utah ens 12z not in (00z ENS 6.1 GEFS 6.4); raised 6 to 7,4,12,2026-12-26,2026-12-28,,,,m12,opus-5.5/afternoon
