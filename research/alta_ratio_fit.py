@@ -138,10 +138,11 @@ def table(work, files, winters, name):
                 if None in ends:
                     continue
                 g = np.array([hours.get(t + k * HOUR, none) for k in range(13)])
-                p = np.maximum.accumulate(np.nan_to_num(g[:, 0], nan=-1))
+                p = g[::4, 0]                       # the gauge at the start, 4 h, 8 h and the end; a missing or falling reading, or far more than the stake's water, leaves the timing unknown
+                p = np.maximum.accumulate(p) if not np.isnan(p).any() and p.max() - p[0] <= 2 * number(water) + .3 else np.full(4, np.nan)
                 row = {"start": t, "winter": winter(t), "snow": number(snow), "water": number(water), "before": last.get(t - 12 * HOUR, np.nan)}
                 row |= {f"{k}{u}": round(float(ends[0][k][i] + ends[1][k][i]) / 2, 2) for k in "twuvh" for i, u in enumerate(UP)}
-                row |= {f"part{k + 1}": round(p[4 * k + 4] - p[4 * k], 2) for k in range(3)} | {"air": round((np.nanmean(g[:, 1]) - 32) / 1.8, 2) if np.isfinite(g[:, 1]).any() else np.nan}
+                row |= {f"part{k + 1}": round(p[k + 1] - p[k], 2) for k in range(3)} | {"air": round((np.nanmean(g[:, 1]) - 32) / 1.8, 2) if np.isfinite(g[:, 1]).any() else np.nan}
                 rows.append(row)
     rows.sort(key=lambda r: r["start"])
     with open(work / name, "w", newline="") as o:
@@ -174,15 +175,15 @@ def one(x, scale, middle=0.):
 
 
 def settle(b, dt_s=900.):
-    """Share of a board's depth left after 12 h by a standard settling law (Anderson 1976: new-snow creep plus the weight above; its published constants), water falling as the gauge says."""
+    """Share of a board's depth left after 12 h by a standard settling law (Anderson 1976: new-snow creep plus the weight above; CLM's constants), water falling as the gauge says."""
     out = []
     n = int(12 * 3600 / dt_s)
     parts = np.column_stack([b["part1"], b["part2"], b["part3"]])
     for mm, t, rho0, p in zip(b["water"] * 25.4, np.minimum(b["t0"], 0), 1000 / b["utah"], parts):
-        p = p / p.sum() if p.sum() >= .2 else np.ones(3) / 3
+        p = p / p.sum() if np.nansum(p) >= .2 else np.ones(3) / 3
         m, rho = np.repeat(p, n // 3) / (n // 3) * mm, np.full(n, rho0)
         for k in range(1, n + 1):
-            above = (np.cumsum(m[:k][::-1])[::-1] - m[:k] / 2) * 9.81
+            above = (np.cumsum(m[:k][::-1])[::-1] - m[:k] / 2)                 # kg/m2, the unit CLM's 9e5 kg s/m2 goes with
             rho[:k] *= 1 + dt_s * (2.777e-6 * np.exp(.04 * t - .046 * np.maximum(rho[:k] - 100, 0)) + above / (9e5 * np.exp(-.08 * t + .023 * rho[:k])))
         out.append((m / rho).sum() * rho0 / mm)
     return np.array(out)
@@ -196,6 +197,7 @@ TRIES = {
     "0 Utah x one trim": (None, [FLAT], None),
     "1 bend with temperature at 400 m": ("0 Utah x one trim", [BEND], None),
 }
+MAIN, WET = None, None      # the frozen forms: the last kept try without water, and with it
 
 
 def design(b, terms):
@@ -268,6 +270,23 @@ def loop(work):
         print(k, "terms:", np.exp(fit(b, t, f, np.ones(len(b["snow"]), bool))).round(3))
 
 
+def final(work):
+    """Every form fitted on the 13 tuning winters, read once on the seven set aside."""
+    b, q = load(work / "boards.csv"), load(work / "aside.csv")
+    if set(np.unique(q["winter"])) != set(ASIDE):
+        sys.exit("aside.csv is not the seven set-aside winters")
+    whole, trim, first = np.ones(len(b["snow"]), bool), "0 Utah x one trim", "1 bend with temperature at 400 m"
+    made = {"Utah as published": q["water"] * q["utah"]} | {k: snow(q, t, f, fit(b, t, f, whole)) for k, (_, t, f) in TRIES.items() if k in (trim, first, MAIN, WET)}
+    s = {k: by_storm(q, p) for k, p in made.items()}
+    print(f"{len(q['snow'])} boards, {len(s[trim])} storms, {len(np.unique(q['winter']))} winters")
+    for k, p in made.items():
+        print(f"{k}: average miss a storm {miss(s[k]).mean():.2f}\", all stake snow over all made {q['snow'].sum() / p.sum():.2f}, boards of 0.75\"+ {heavy(q, p):.2f}")
+    for word, new, old, bar in (("main form", MAIN, trim, .05), ("first bend alone", first, trim, .05), ("later terms", MAIN, first, 0), ("water line", WET, MAIN, .05)):
+        if new and new != old:
+            g = gain(s[new], s[old])
+            print(f"{word}, {new} against {old}: {'HOLDS' if g[0] >= bar and g[2] > 0 and g[4] >= 5 else 'DOES NOT HOLD'}. Gain {g[0]:+.1%} (95% {g[2]:+.1%} to {g[3]:+.1%}), {g[4]} of 7 winters closer")
+
+
 if __name__ == "__main__":
     if len(sys.argv) < 3 or sys.argv[1] not in ("pull", "table", "loop", "final"):
         sys.exit(__doc__)
@@ -278,5 +297,7 @@ if __name__ == "__main__":
         table(WORK, REST, *((ASIDE, "aside.csv") if "--reviewed" in sys.argv else (TUNE, "boards.csv")))
     elif sys.argv[1] == "loop":
         loop(WORK)
+    elif "--reviewed" in sys.argv and MAIN:
+        final(WORK)
     else:
-        sys.exit("the final read is written once the loop has stopped (PLAN section 24)")
+        sys.exit("the read waits for the frozen forms (MAIN, WET) and a review: PLAN section 24")
