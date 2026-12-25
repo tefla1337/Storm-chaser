@@ -254,6 +254,22 @@ def test_split_check():
     assert "can't be made" in ft.split_check({"ecmwf": {"why": "x"}, "gefs": {"total": (1, 1)}}, "JHRV", 3, 3)
 
 
+def test_alta_start():
+    fam = lambda e, g: {"ecmwf": {"total": e}, "gefs": {"total": g}}  # noqa: E731
+    start = lambda e, g, site="CLN", lead=3, mornings=3: ft.alta_start(fam(e, g), site, lead, mornings)  # noqa: E731
+    assert start((13.3, 13.3), (20.3, 20.3), lead=7).startswith('ALTA\'S START: 18", the middle of the two (17") raised by a tenth'), "Dec 31 2026 to Jan 2 2027, 00z 12/24"
+    assert start((9.0, 9.0), (11.0, 11.0)).startswith('ALTA\'S START: 11"'), "split or not"
+    assert 'START: 11 to 13", the middle of the two (10 to 12")' in start((8.0, 12.0), (12.0, 12.0)), "a range stays a range"
+    assert start((4.0, 4.0), (5.9, 5.9)) is None and start((4.0, 4.0), (6.0, 6.0)), "a middle of 5 in or more"
+    assert start((9.0, 9.0), (11.0, 11.0), site="JHRV") is None, "Alta only"
+    for lead, mornings, ok in ((2, 3, 0), (3, 1, 0), (3, 4, 0), (7, 3, 1), (8, 3, 0), (8, 2, 1), (9, 2, 0)):
+        assert bool(start((9.0, 9.0), (11.0, 11.0), lead=lead, mornings=mornings)) == bool(ok), (lead, mornings)
+    assert start((3.0, 12.0), (4.0, 13.0)) is None, "the two lines hide each other"
+    assert ft.alta_start({"ecmwf": {"why": "x"}, "gefs": {"total": (9, 9)}}, "CLN", 3, 3) is None
+    at = lambda site: ft.split_check(fam((6.0, 6.0), (12.0, 12.0)), site, 3, 3)  # noqa: E731
+    assert "start the most likely at Alta's start below, never" in at("CLN") and "start the most likely at the middle, never" in at("JHRV")
+
+
 def test_split_line_is_printed_and_counts_from_the_run():
     ec, far = EC + [11, 11, 12, 12], GE + [30, 32, 34, 36]
     for now in (NOW, NOW + dt.timedelta(hours=20)):      # the same run read a day later gives the same line
