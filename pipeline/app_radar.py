@@ -25,7 +25,7 @@ How it did at days 6 to 8, on the winters the factors come from (both ensembles 
   12"+ in three days at Jackson   3, 17, 32, 48, 71%    it came 7, 20, 34, 48, 84%
 USUAL is an average 15 days from December to March: Alta's stake, winters 2019-20 to 2025-26 (51"); Phillips Bench since 1995 (water at 13.5 to 1, 35").
 Beside the Utah Snow Ensemble at Alta it reads far higher for the European: by 5 pm Jan 2 2027 43" (12z 12/24), theirs 24" (00z 12/24); American 38" and 37".
-Why is open (IMPROVE.md): this one is set to a gauge, and which of the two is nearer has not been graded.
+Why: a wetter run, and water set to a gauge here and not there (research/backtest.md, "Why our European reads twice Utah's at Alta"). Its inches days ahead have not been graded.
 
 RATIO. `water` is the average member's water, so a day's snow over its water is that day's snow ratio. The page calls 11 to 1 or less dense and 15 to 1 or
 more light: two either side of Alta's usual 13.3, the median of 2004-2020 at the Collins stake, October to March, days of 4" or more (Tekoe, University of Utah, atmos.utah.edu a_tekoe.pdf).

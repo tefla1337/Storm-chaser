@@ -2373,6 +2373,74 @@ The archive holds the American at 0.25 degrees; at the chart's half-degree point
 **Changed after the result, Dec 24, against question 5's own rule:** the European's factor is now the chart's over (b), the formula fixed above, at both places (Alta 3.05, Jackson 1.25), though (b) read "Not settled" and "Holds". The 10% line asked whether an error is big enough to act on;
 here the error is a known mismatch of points (0.91 and 1.09, both ranges clear of 1) and costs nothing to remove. The American's (1.02, 1.00) stands: under 5% is left alone, a line drawn now.
 
+## 22. Should an Alta storm total start from the middle of Utah's two lines as drawn, or raised to what Alta measures? (rules fixed Dec 24 2026, before any total in inches was set beside the stake)
+**Why (Aybars, Dec 24: "Yeah that's a gap we need to figure out").** For January 2 our 15-day chart's European read 47" at Alta and Utah's own 24". A third of that was a wetter run on our side; the rest is water. **Gate:** the number an Alta storm total starts from, 3 to 9 mornings out.
+Today that is the middle of Utah's American and European lines when they split (`playbook/model-trust.md`, "ECMWF and GEFS far apart"). Next use: the Dec 30 to Jan 4 storms.
+
+**How Utah gets its lines.** Each model's raw water, spread over the terrain by a seasonal pattern of how rain and snow grow with height, the same for both models and with no correction described for either's habits ([Steenburgh, Sept 2024](https://wasatchweatherweenies.blogspot.com/2024/09/the-utah-snow-ensemble.html)), times its own snow ratio.
+At Alta from Nov 17 to Dec 24: 1.66 times the raw water for the European and 1.67 for the American (33 runs of 00z, each 1.6 to 1.8), then a snow ratio of 13.6 and 14.9 (58 runs; 12.5 and 13.4 in November, 15.1 and 16.1 after Dec 10). `utah_level.py recipe`, forecasts only; `research-data` `utah-level/alta-fall2026.csv`.
+
+**Seen before the rules were fixed.** From §14 and §21's data: 1.65 times the raw water is 0.58 of what the Collins stake caught for the European and 0.73 for the American, days 1 to 10, six winters (0.51 to 0.68 and 0.65 to 0.92 by winter); and the stake's snow over its water, 12.0 to 1 from December to March (8.7 to 15.1 by winter).
+So on average Utah's middle holds about 0.78 of the snow. **Not seen:** any total in inches beside the stake, storm totals alone, or the middle outcome. Snow totals have a few very big ones, so a start can be low on average and still sit in the middle.
+
+**What is compared.** Inches at the Collins stake (its 24 h board, the report we score at Alta), in the card's own windows: 3 mornings first due 3 to 7 mornings after the run's date, or 2 first due 3 to 8, the last 9 at most. 00z runs of Nov 14 to Apr 2, six winters (`ensembles/daily/`, the four points around the stake).
+- **Utah's own start:** each family's average raw water times Utah's two numbers above, held fixed; then the middle of the two. A rebuild, not Utah's real past charts, which nobody kept.
+- **Storm totals:** those where Utah's own start is 5" or more. Only these are used, to make the raise and to read it.
+- **Raised:** that start times one number, the one with the smallest average miss on the storm totals of the **other five winters**. That puts the start at the middle outcome, which is what our "most likely" means (`playbook/method.md` §4).
+- **Ranges:** 95%, whole 10-day blocks of issue days redrawn within each winter, 10,000 times, seed 20261226; the raise is held as it is. A missing stake day drops the total and is counted.
+
+**One reading, first that fits**
+
+| Words | When |
+|---|---|
+| **Leave it: Utah's own start is not shown low** | the range of (share of reports above it) reaches 50% |
+| **Leave it: raising does not bring it to the middle** | the share above the raised start is not at least 5 points nearer 50%, or is nearer in fewer than 4 of the 6 winters |
+| **Leave it: raised, it misses by as much** | its average miss is not smaller |
+| **Raise it** | none of these |
+
+**Which sizes the raise is for.** Utah's start at 5 to 10", 10 to 15" and 15"+ are looked at one by one: the raise covers only those where the share above the raised start is nearer 50% than the share above Utah's own. Without this, a lean that shrinks with size would push up the biggest storms, which need it least.
+Where a size is left out, the start never falls below what the size under it gives, so it never drops as Utah's rises.
+
+**Tried on invented outcomes** (`trial`: the real forecasts' dates and sizes, reports scattered by 0.5, 0.7 and 0.9 on the log scale, 60 tries each). Utah's start already in the middle: "Raise it" in 0 of 60 every time. Reports 10% higher: 8 to 38. 20%: 43 to 59. 35%: 58 to 60. So a "Leave it" can still hide a lean of 10 to 20%.
+Reports 35 to 50% higher at 5 to 10", 20% at 10 to 15" and none or lower at 15"+: 25 to 54, with the biggest size covered in 0 to 6 of those.
+
+**Printed beside, no reading:** the range of the raised share and of the gain; each winter with its raise; 3 and 2 mornings; split and not; the start over what fell, on average.
+
+**What it changes, fixed now.** *Raise it:* one proposal to Aybars, for Alta only, and only for the windows and sizes above. `fam_total.py` prints Utah's middle times the six winters' raise (nearest 0.05) as the start; the two lines and the split check stay as Utah draws them.
+It does so split or not: when they don't split, today's start is a judgment between two lines that are close, and their middle stands for it here.
+The card says so, and that a raised start takes no further lean from the northwest-flow, orographic or "Utah Snow Ensemble at 5–7 days" cards; where "Long cold NW flow at Alta" applies, it still goes first. The method gets a new version. *Leave it, any kind:* no change to a number; the section in `research/backtest.md` explains the gap.
+Either way the live grades of Utah's lines stay on the lines as drawn, and nothing changes at Jackson or in Colorado, which this doesn't test.
+
+**Weak spots.** Utah's two numbers come from this fall alone. If its snow ratio runs lower from January to April, its real lines sit lower than the rebuild and the raise is too small; higher, and it is too big. The rebuild gives every storm the same ratio, where Utah's moves with the weather, so the real lines may miss by less than these do.
+ECMWF's ensemble was coarser before June 2023 and changed in May 2026. Totals overlap; the blocks allow for that. The stake's winters differ (238" to 688"), and last winter's snow was unusually dense.
+
+**Built in** `research/utah_level.py`: `recipe`, `counts` and `trial` (neither sets a forecast beside the stake), `score`, which refuses without `--reviewed`. Tests: `pipeline/test_utah_level.py`, invented data. Counts: 9,251 totals, 27 with a stake gap; 4,141 storm totals (2,192 of three mornings), 80 blocks; 1,603 split.
+**Order of work:** rules and code reviewed on a different model (first round: Sonnet 5.6 on e7e5b0a, four errors, all taken: the average instead of the middle outcome, two misread charts, a change wider than the test, one wrong sentence; second round on d3b472f, two errors, both taken: more misread charts, big storms raised on the small ones' lean); one run; the reading in `research/backtest.md`, reviewed; one PR.
+
+### Settling it: each past storm with Utah's ratio for its own weather (rules fixed Dec 24 2026, 10 pm MT, before this run)
+**Why.** The first run said "Raise it", but would have said "Leave it" on Utah's snow ratios since December 10. Aybars, Dec 24: "Either prove it and then we make an update or disprove it and let's settle it." So the one weak input is replaced, and this reading ends the question: **changed or closed**, no later look.
+
+**What is new.** One average ratio a family becomes a ratio for each day:
+- **The formula.** Utah's published one (`app_maps.UTAH`), on Salt Lake City's balloon soundings, for the stake days of the six winters where they allow (14 days lack them, which drops 340 of the 9,251 totals; `research/balloon_ratio.py`; `research-data` `utah-level/formula-ratio.csv`).
+- **Utah's charts beside it.** They run a little above the formula on the weather that came: 1.12 times for the European and 1.14 for the American, days 3 to 9 of this fall's charts (`utah_level.py days` and `over_formula`; `utah-level/alta-days2026.csv`). Each day's raw water times 1.66 or 1.67, times that day's formula ratio, times this, is the rebuilt line.
+- **How well the level is known: about 9%, not better.** The European's 1.66 was 1.64 to 1.71 by part of the fall, and Utah's terrain step changes with the season: in the climatology that kind of step is built on (PRISM normals, 800 m, Alta over a 0.25 degree average) no month from November to April is over 4% from the mean.
+  But the factor over the formula was 1.22 and 1.25 (European, American) in late November and 1.02 and 1.07 from December 11, so water times factor runs from 9% under to 8% over the fall's. The rule's 5% is a chosen margin that does not cover all of that; widening it would leave the test unable to see a 20% lean.
+  So the reading is taken at 0.95, 1 and 1.05 times the rebuilt lines; 0.91 and 1.09 are printed beside and decide nothing.
+
+Everything else is as above: the windows, the stake, Utah's middle at 5"+, the raise made on the other five winters, the blocks, the four-line table.
+
+| Words | When |
+|---|---|
+| **Changed: raise it** | the table says "Raise it" at all three levels |
+| **Closed: Utah's middle stays the start** | anything else |
+
+*Changed* builds what is written above, with the raise at the measured level. *Closed* changes no number, and the TODO line about a later look goes. Printed beside: the raise's own 95% range, so "closed" also says how big a lean could still be there, and each winter.
+
+**Seen already:** the first run and its re-runs; the formula against the stake's own ratio on the stake's water, by winter (0.89 to 1.25, all together 1.06). **Not seen:** any total rebuilt this way.
+**Tried on invented outcomes** (`trial`, last column; 60 tries, scatter 0.5, 0.7 and 0.9): with no lean, "changed" 0 times; reports 10% higher, 3 to 8; 20%, 21 to 54; 35%, 55 to 60. A lean of 10% will mostly read "closed" (under 2" on a 17" start), and a 20% lean (3.4") reads "closed" in 6 to 39 tries of 60. "Closed" means not shown, not disproved; the raise's range says what is left.
+**Done Dec 24:** run once at 31a0fc1: *Closed*. **Proposed after the result, against this rule:** a tenth from January to April 10, where the same rule reads "Raise it" (`research/backtest.md`, same section). Aybars took it on a decision card, Dec 24.
+**Weak spots.** The weather is what came, not what each run forecast, so the rebuilt lines know a little more than Utah's did. The soundings are 25 miles from Alta. This fall's two factors stand for six winters.
+
 ## 23. Does the 15-day chart make too much snow of its water at Alta? (rules fixed Dec 24 2026, before the test was run; revised the same evening after review, still before)
 
 **Why.** Aybars asked (Dec 24): "Either prove it and then we make an update or disprove it and let's settle it". The chart turns each member's water into inches with Utah's published formula (Veals et al. 2025, `app_maps.UTAH`). That formula was fitted so the
@@ -2482,5 +2550,6 @@ In the page's code as `app_drive.again()`, which gives the same answer as the te
 12. Done Dec 23: §18's fall reading of RRFS and HRRR water (`research/backtest.md`, "RRFS and HRRR water this fall"); its winter check is due Jan 2 (`TODO.md`).
 13. Added Dec 24: §19's list of why Steamboat's summit beats our calls (design reviewed first, then the Dec 22 and 23 reading, then Test 1). Test 1 done Dec 24: not shown (`research/backtest.md`, "Does northwest flow make NBM miss low at Steamboat?"); Test 2 waits for a summit record.
 14. Done Dec 24: §20's backtest of past RRFS snow with Utah's ratio beside HRRR and NBM (`research/backtest.md`, "Past RRFS snow at Utah's ratio"); its one hint goes to the Jan 3 review.
-15. Done Dec 24: §21's test of the 15-day snow chart past day 8 (`research/backtest.md`, "The 15-day snow chart past day 8"); its proposal waits for Aybars.
-17. Done Dec 24: §23's test of the chart's snow ratio at Alta (`research/backtest.md`, "The 15-day chart's snow ratio at Alta"); 10% off, waits for Aybars.
+15. Done Dec 24: §21's test of the 15-day snow chart past day 8 (`research/backtest.md`, "The 15-day snow chart past day 8"); merged (PR 220).
+16. Done Dec 24: §22's two runs on where an Alta storm total starts (`research/backtest.md`, "Why our European reads twice Utah's at Alta"): the whole season read "closed"; January to April alone reads low, and Aybars took a tenth there (PR 223).
+17. Done Dec 24: §23's test of the chart's snow ratio at Alta (`research/backtest.md`, "The 15-day chart's snow ratio at Alta"); 10% off (PR 225).
