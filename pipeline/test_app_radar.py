@@ -123,6 +123,12 @@ def test_a_changed_factor_restates_the_runs_already_held_once():
             assert got["runs"]["European"][run]["JHRV"] == [[0, 11, 40], [0, 0, 7]] and got["water"] == {n: j["water"][n] for n in got["water"]} and got["bend"] == ar.bent()
             (_, one, two), other = got["runs"]["European"][run]["CLN"]
             assert other == [0, one, two] and abs(one - warm) <= 1 and abs(two - one - best) <= 2, (one, two, warm, best)
+        # a changed trim leaves the bent first 84 hours alone
+        was_trim, ar.TRIM = ar.TRIM, {"CLN": .45, "JHRV": 1}
+        flat = {n: {run: {c: [[*range(0, 610, 10)]] for c in ar.PLACES}} for n in ("European",)}
+        got = ar.restate({"trim": was_trim, "bend": ar.bent(), "raised": ar.WATER, "runs": flat, "water": {"European": {run: {c: [*range(61)] for c in ar.PLACES}}}})[0]["European"][run]
+        ar.TRIM = was_trim
+        assert got["CLN"][0][14] == 140 and got["CLN"][0][60] == 140 + 230 and got["JHRV"] == flat["European"][run]["JHRV"]
         # a file with some other bend can't be restated: its runs are read again, not mixed in
         (out / "radar.json").write_text(json.dumps(j | {"bend": {"CLN": [[-20, -10, -5], [1, 1.1, 1]]}}))
         ar.newest = lambda k: 1 / 0
