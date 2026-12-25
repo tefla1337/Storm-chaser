@@ -15,8 +15,8 @@ The total is our call and is never changed here. Only its timing comes from mode
 A storm under way keeps its last shares once the models no longer hold its first hours (5 am on its second day). If our total has changed since, the same
 shares are used on it.
 This is a display. Tested on six past winters for storms starting up to 4 days out, whole days only: NBM (version 4) had the biggest day right 6 to 7 times
-in 10, guessing 4 to 5, and its inches a little closer than an even split. Farther out, the day and night halves, NBM v5 and the average with the NWS grid
-are untested (research/backtest.md, "Does NBM put a storm's snow on the right day?").
+in 10, guessing 4.3 to 5.4, and its inches a little closer than an even split. 4 days out that is two-morning storms only. Farther out, the day and night
+halves, NBM v5 and the average with the NWS grid are untested (research/backtest.md, "Does NBM put a storm's snow on the right day?").
 """
 import datetime as dt
 import pathlib

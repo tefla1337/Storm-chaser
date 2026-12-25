@@ -3886,10 +3886,10 @@ Only new storms can reopen it: Alta's forecast-wind log (§12) already keeps the
 ## Does NBM put a storm's snow on the right day? (PLAN §28; Dec 25 2026)
 
 **For Aybars: yes, a little better than spreading it evenly, for storms that start up to 4 days out.** The day boxes in the app can stay.
-- **Trust the biggest day more than the inches in each box.** NBM's biggest day was right 6 to 7 times in 10; guessing gets 4 to 5.
+- **Trust the biggest day more than the inches in each box.** NBM's biggest day was right 6 to 7 times in 10; guessing gets 4.3 to 5.4 in 10.
 - **The inches are only a bit better than even.** Of a 10" storm, NBM put 2.1 to 2.6" on the wrong day; an even split put 2.7 to 3.0".
 - **So the biggest day is wrong 3 or 4 times in 10.** Good for leaning toward a day, not for ruling the next one out.
-- **Not tested:** storms that start 5 or more days out, and the day and night halves of a box.
+- **Not tested:** the split the app shows. This is the older NBM (version 4) alone; the boxes average today's NBM (version 5) with the NWS grid. Also untested: storms that start 5 or more days out, storms of 3 or more mornings from 4 days out, and the day and night halves of a box.
 
 **What was asked.** Six winters (2020-21 to 2025-26) of NBM's 06z snowfall against the morning reports at Alta's Collins stake, Jackson, Steamboat, Arapahoe Basin and Copper. Storms were picked by the forecast alone, and overlapping ones count once. Rules and code were reviewed by another model before any score. Scored once and rerun, identical.
 
@@ -3922,8 +3922,9 @@ Only new storms can reopen it: Alta's forecast-wind log (§12) already keeps the
 - **Busts:** cases where under 2" fell are left out, 3% of them close in and 12% at 4 days out (my arithmetic). "Right 7 of 10" is for storms that came.
 - **The day and night halves, or amounts.** A morning report can't see the halves.
 
-### Proposals (Aybars decides; nothing applied)
-1. **Keep the day boxes** for storms that start up to 4 days out, with one line about whole days: "for storms starting today or tomorrow, the biggest day was right 7 of 10, 4.5 by guessing". At 2 to 3 days out it reads 6 of 10 and 4.3; at 4 days out, 7 of 10 and 5.4.
+### Proposals (Aybars decides)
+The sentence in the app (1), and dropping the "whole days only" rule (3), are in this section's pull request (234) and take effect only if Aybars says yes to merging it.
+1. **Keep the day boxes** for storms that start up to 4 days out, with one line about whole days: "for storms starting today or tomorrow, the biggest day was right 7 of 10, 4.5 by guessing". At 2 to 3 days out it reads 6 of 10 and 4.3; at 4 days out, 7 of 10 and 5.4, on two-morning storms only. Storms of 3 or more mornings closer in read 62% (today or tomorrow) and 57% (2 to 3 days out).
 2. **Storms that start 5 or more days out:** keep the boxes and say "timing this far out is untested". Say the same of the day and night halves wherever they show.
 3. **The live 15-storm check in `IMPROVE.md` becomes a description** of NBM v5, the NWS grid and our own windows. Its "whole days only" rule goes, because 15 storms can't settle a gain this small.
 
