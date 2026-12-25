@@ -98,6 +98,26 @@ def test_a_source_that_fails_is_left_out():
         nr.am.newest_single, nr.am.newest_flow, nr.am.newest_snow, nr.al.newest, nr.utah_newest, nr.ff.model_run = real
 
 
+def test_a_job_already_going_is_not_started_again():
+    real, state, asked = (nr.api, nr.holds, nr.posted), {}, []
+
+    def api(path, data=None, raw=False):
+        asked.append(path)
+        return {"workflow_runs": [{"status": "completed", "event": "push"}, {"status": "in_progress", "event": "pull_request"}, *state.get(path.split("/")[2], [])]}
+    nr.api, nr.holds, nr.posted = api, lambda: page(track=A, light=A), lambda now, have: NEW
+    try:
+        def look():
+            with contextlib.redirect_stdout(io.StringIO()) as said:
+                nr.main(["--once"])
+            return said.getvalue()
+        assert "would start app: track" in look() and "would start flow: light" in look()
+        state["app.yml"] = [{"status": "queued", "event": "workflow_run"}]
+        assert "start app" not in look() and "would start flow: light" in look()
+        assert not any("dispatches" in x for x in asked)
+    finally:
+        nr.api, nr.holds, nr.posted = real
+
+
 if __name__ == "__main__":
     for name, f in list(globals().items()):
         if name.startswith("test_"):

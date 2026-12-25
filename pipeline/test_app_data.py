@@ -232,6 +232,10 @@ def test_overview_drops_off_when_it_is_old():
     assert ad.overview(d, dt.date(2026, 12, 24), "2026-12-24") == {"overall": None, "ai": None}
     (d / "live" / "overview.md").write_text("## AI and regular European (2026-12-22, afternoon, run 2026-12-22T12:00Z)\nApart.\n")         # as the first 5:15 pm update wrote it
     assert ad.overview(d, day, "2026-12-22") == {"overall": None, "ai": "Apart.", "aiDay": "2026-12-22", "aiRun": "2026-12-22T12:00Z"}
+    # the read above the 15-day snow chart stays two days, like the AI one, and names its run
+    (d / "live" / "overview.md").write_text("## Next 15 days (2026-12-20, run 2026-12-20T12:00Z)\n**My read.** Snow.\n")
+    assert ad.overview(d, day, "2026-12-22") == {"overall": None, "ai": None, "plume": "**My read.** Snow.", "plumeDay": "2026-12-20", "plumeRun": "2026-12-20T12:00Z"}
+    assert ad.overview(d, dt.date(2026, 12, 23), "2026-12-23") == {"overall": None, "ai": None}
     assert ad.overview(ROOT / "nowhere", day, "2026-12-22") == {"overall": None, "ai": None}
 
 

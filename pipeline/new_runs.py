@@ -14,6 +14,7 @@ starts the first job that has its input and hasn't brought it on:
 It starts the later jobs itself, because GitHub doesn't let a job started with a workflow's own token set off the ones that follow it. A look
 that finds a part missing goes without that part: the hourly jobs still run.
 A run is asked for at most TRIES times, AGAIN minutes apart, so a source that is broken doesn't start a job at every look.
+A job that is already waiting or going is not started again: the next look sees what it brought.
 """
 import argparse
 import datetime as dt
@@ -192,6 +193,11 @@ def due(have, new):
     return out
 
 
+def under_way(job):
+    """Is a run of this job waiting or going? It may bring what is wanted, so the next look decides: flow's own followers start as this does."""
+    return any(r["status"] != "completed" and r["event"] != "pull_request" for r in api(f"actions/workflows/{job}.yml/runs?per_page=10")["workflow_runs"])
+
+
 def pick(wants, asked, now):
     """The jobs to start, {job: [what run]}, and a note of it in asked, {(job, what, run): [times]}."""
     out = {}
@@ -215,6 +221,8 @@ def main(argv=None):
         try:
             have = holds()
             wants = due(have, posted(now, have))
+            busy = {job for job in {w[0] for w in wants} if under_way(job)}
+            wants = [w for w in wants if w[0] not in busy]
             for job, why in ({w[0]: [f"{x[1]} {x[2]}" for x in wants if x[0] == w[0]] for w in wants} if a.once else pick(wants, asked, now)).items():
                 print(f"{now:%H:%M}Z {'would start' if a.once else 'starting'} {job}: {', '.join(why)}", flush=True)
                 if not a.once:

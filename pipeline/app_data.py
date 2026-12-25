@@ -21,7 +21,7 @@ Where each number comes from, so the page can never disagree with the brief:
 - Wind, temperature: the NWS grid's 6 h steps. 700 hPa flow: IFS ensemble (flow runs/), hidden where it is under the model's ground.
 - Days with snow in the models: share of members with 1 mm+ of water per day (flow runs/), five ensembles, raw grid: timing, not amounts.
 - What fell: live/reported.csv, the newest row per morning at each site's scored stake; base and open terrain from the resort headline.
-- Single ski days (weather tags, the next day's snow by part of the day, avalanche danger, NWS alerts on the drives): app_days.py; flat light: app_light.py; wind on top of Copper and Winter Park: app_wind.py; the drive from Denver: app_drive.py (drive.json).
+- Single ski days (weather tags, the next day's snow by part of the day, avalanche danger, NWS alerts on the drives): app_days.py; flat light: app_light.py; wind on top of Copper and Winter Park: app_wind.py; the drive from Denver: app_drive.py (drive.json); snow for the next 15 days: app_radar.py (radar.json).
 - "Did you ski": score_forecasts.score_decisions()'s own list of asked-about days with no answer, 7 days back, and 6"+ Colorado
   mornings with no call and no answer. A day leaves the list once live/decisions.csv holds its `did` row (log_answer.py files them).
 - How unusual: the published marks on research-data rarity/resort_windows.json.
@@ -164,7 +164,7 @@ def brief(main):
             "fell": pick("What fell"), "regions": {k: {"am": pick(r["heading"]), "pm": region_part(pm, r["heading"])} for k, r in REGIONS.items()}}
 
 
-WORDS = {"Headline": "headline", "What changed": "changed", "Overall": "overall", "Long range": "long", "Colorado": "colorado", "Utah": "utah", "Wyoming": "wyoming", "AI and regular European": "ai"}
+WORDS = {"Headline": "headline", "What changed": "changed", "Overall": "overall", "Long range": "long", "Colorado": "colorado", "Utah": "utah", "Wyoming": "wyoming", "AI and regular European": "ai", "Next 15 days": "plume"}
 
 
 def dated(main):
@@ -242,8 +242,8 @@ def ahead(text):
 
 def overview(main, today, day):
     """live/overview.md, by section: {"overall", "ai"} always (None where there is nothing current); "headline", "long", "colorado", "utah", "wyoming", "pm"
-    (Overall rewritten after the morning), "aiDay", "aiRun" where there is one; "odd", headings it doesn't know. Every section shows only on the day of
-    the brief it restates (day: written_day()), but the notes on the two European ensembles for two days (the page dates them)."""
+    (Overall rewritten after the morning), "aiDay", "aiRun" where there is one; "plume", "plumeDay", "plumeRun", the read above the 15-day snow chart, where there is one; "odd", headings it doesn't know. Every section shows only on the day of
+    the brief it restates (day: written_day()), but the notes on the two European ensembles and the 15-day read for two days (the page dates them)."""
     p = main / "live" / "overview.md"
     out = {"overall": None, "ai": None}
     for h, text in sections(p.read_text(encoding="utf-8")).items() if p.exists() else ():
@@ -254,9 +254,10 @@ def overview(main, today, day):
             m = on = None
         if h and not m:
             out.setdefault("odd", []).append(h)
-        elif m and m[1] == "AI and regular European":
-            if 0 <= (today - on).days <= 2:
-                out |= {"ai": text, "aiDay": m[2], "aiRun": m[4]}
+        elif m and m[1] in ("AI and regular European", "Next 15 days"):
+            if 0 <= (today - on).days <= 2 and text.strip():
+                k = WORDS[m[1]]
+                out |= {k: text, f"{k}Day": m[2], f"{k}Run": m[4]}
         elif m and m[2] == day and text.strip():
             out |= {WORDS[m[1]]: text} | ({"pm": bool(m[3])} if m[1] == "Overall" else {})
     return out
@@ -685,6 +686,11 @@ def read_drive(maps, now):
     return app_drive.drive(maps, now)["problems"]
 
 
+def read_radar(maps, now):
+    import app_radar                        # as read_drive
+    return app_radar.radar(maps, now)
+
+
 def updates(main, now, today, data, calls, m):
     """The written updates kept in live/updates/ (save_update.py): when the words on the page were saved, what changed since the update before, storms the models
     have moved a lot on since, and the earlier ones for the page's picker. None before the first is saved. Words that were never saved have no time ("at" None),
@@ -759,7 +765,7 @@ def build(main, git, now, maps, online=True):
              "HRRR snow by the next report": lambda: days.report_snow(git, now, next_report(now)),
              "NWS weather alerts": lambda: days.alerts({k: {c: point(c) for c in v["sites"] if c != "GTFM"} for k, v in REGIONS.items()}, now),
              "direct sun (HRRR)": lambda: read_light(maps, now), "the hours on top of the mountains (HRRR)": lambda: read_wind(maps, now),
-             "snow along the drive from Denver": lambda: read_drive(maps, now)}
+             "snow along the drive from Denver": lambda: read_drive(maps, now), "the storm radar": lambda: read_radar(maps, now)}
     got = dict.fromkeys(asked)
     with cf.ThreadPoolExecutor(4) as pool:
         for what, job in {w: pool.submit(f) for w, f in asked.items() if online}.items():
@@ -767,8 +773,9 @@ def build(main, git, now, maps, online=True):
                 got[what] = job.result()
             except Exception as e:  # noqa: BLE001
                 problems.append({"what": what, "why": f"{type(e).__name__}: {e}"[:200]})
-    snow, data["avalanche"], hrrr, alerts, light, wind, road = got.values()          # None: not read, which the page says; never "no danger" or "no alerts"
+    snow, data["avalanche"], hrrr, alerts, light, wind, road, radar = got.values()          # None: not read, which the page says; never "no danger" or "no alerts"
     problems += [{"what": "some of the snow along the drive from Denver", "why": x} for x in road or []]
+    problems += [{"what": "the newest run on the storm radar", "why": x} for x in radar or []]
     data["alerts"], data["alertsMissed"] = alerts or (None, {})
     if data["alertsMissed"]:
         problems.append({"what": "some NWS weather alerts", "why": "no answer for " + ", ".join(n for r, v in data["alertsMissed"].items() for n in ([r] if v is True else v))})

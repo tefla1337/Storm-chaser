@@ -291,7 +291,7 @@ Written by the 10 am and 5:15 pm updates (pipeline/SCAN.md, Write step 1). Reaso
 | Days | Always | Two or three sentences on the next seven days: [the best, the one to avoid, why](#days) |
 | Sources | Always; behind a tap | **The input numbers' one home.** A bullet per storm: each input's figure over the same mornings, now and at the last update. A storm with an open `live/` log keeps them instead, in a new dated table under that update (never the `(as of logging)` one); the bullet names the file. Then one line: the runs, grids and posts this state rests on, each with its time |
 
-**`## Notes`:** one line each, none left out: `Short-range check:` · `Data gaps:` · `Moved the call:` (input → what moved, or "nothing new") · `Did you ski` when due (step 3) · `Asked:` when [one was](#rules-for-the-writing) · the [shadow](#jackson-headline-shadow) line · `Inputs as issued:`.
+**`## Notes`:** one line each, none left out: `Short-range check:` · `Data gaps:` · `Moved the call:` (input → what moved, or "nothing new") · `Did you ski` when due (step 3) · the [shadow](#jackson-headline-shadow) line · `Inputs as issued:`.
 **Data gaps:** from `flow` `manifest.json` (`flow_status` sites_missing; `nbm` status and fetch time), the plume manifest's newest complete run, and any stale notice at the top of `alta.md`. For any input older than ~12 h or missing for a site, give its age and the decision it holds back.
 
 #### Why: plain words, few numbers
@@ -309,7 +309,7 @@ Paste a line it prints unchanged in `## Notes`; it moves no number of ours. Noth
 Once a day, in the first update, after the day's rows: `python3 pipeline/issue_record.py`. Paste the line it prints in `## Notes` and commit the `live/briefs/<date>.inputs.json` it writes. It fails: write the line by hand from the manifests and say so in Data gaps. Never rerun it: that day's rows are held against it.
 
 #### Nothing personal
-The app and this repo are public. No file a run writes (words, brief, `live/` logs, season note, row notes, commit message) says who is coming, gives a name other than Aybars's or a forecaster's, or mentions booking dates, holds or lodging. Say "a longer trip" or "Tier 1". The rest goes only in the [final message](#write-step-8-final-message).
+The app and this repo are public. No file a run writes (words, brief, `live/` logs, season note, row notes, commit message) names a companion: say "with company". No confirmation number or payment detail either. **Lodging is welcome:** with a trip in play, holds, booking dates and cancellation deadlines go in the words, under Ahead.
 
 #### Warnings
 For every word he reads, the overview and the early check's message too (Aybars, Dec 24 2026). Keep a warning or an uncertainty only if it is **specific to this situation** and **not common knowledge** for an experienced skier, storm chaser and weather enthusiast without formal training. Then name what is uncertain in this setup and what will settle it, and when. Never a generic line: models can't be trusted this far out, there is always uncertainty, an open road can close. Nothing specific: say nothing.
@@ -325,7 +325,7 @@ For the state detail; the overview has its own rules below.
 - **6"+ calls at Alta or the Steamboat summit:** until six such days are scored, say in Why, once a storm, in one clause and with no caveat after it, that our three biggest reports there so far came in at about double our call. It moves no number.
 - **Our number above NBM the day before:** name the evidence for it (`model-trust.md`, "NBM calling 6""). At the five resorts of [Tomorrow morning's start](#tomorrow-mornings-start), our number off the average, up or down: name it.
 - **Length:** whatever the day needs. **A quiet day is not a short one:** the setup, the long range and every state's parts are still written.
-- **Questions:** at most one or two a day. One about company or bookings goes only in the final message, with one neutral line in Notes for the count: `Asked: companion for New Year's (2nd time)`. One asked on two days with no answer is not asked again: state the default you assume, in the place the question went. **Asked before?** `grep -rohi "asked: [^(]*([^)]*)" live/updates` lists those lines; for any other, or one from before Dec 24, `grep -rlsi "<its key words>" live/updates live/briefs`. One date, one ask. "Did you ski" keeps its own rule (step 3).
+- **Questions:** at most one or two a day. One about company says "with company", never a name. One asked on two days with no answer is not asked again: state the default you assume, in the place the question went. **Asked before?** `grep -rlsi "<its key words>" live/updates live/briefs`. One date, one ask. "Did you ski" keeps its own rule (step 3).
 - **Tier 1–2 items: my own call before any question:** "In your shoes: I'd go / I'd save the trip", with the reason, including what spending one of the season's few trips costs now (`chase-rules.md`, season-level bar). Say "this is the trip" only when the setup earns it.
 - **How rare** (a storm worth talking about): the marks it reaches ([Rarity](#rarity)), then what that means for this season so far and what is left of it.
 
@@ -335,7 +335,7 @@ The page lists each day's weather by code. Say only what it can't, in two or thr
 - Colorado's is for the resorts its section names; with none, Winter Park for I-70, plus any place that clearly differs.
 
 #### The web app's overview
-`live/overview.md`, after the state detail, for a casual reader. It makes no call or snow number of its own: every claim is in `live/states.md` or a source the table names for its section. Long range may also reason, worded as ours ("my read is …"), with no amount. Headings, in this order. **Both updates date every section of this file and of `live/states.md` with their own label, a re-read section left unchanged too:** `(YYYY-MM-DD)` at 10 am, `(YYYY-MM-DD, afternoon)` at 5:15 pm. The page hides one with an older date. Only the AI section keeps its run heading:
+`live/overview.md`, after the state detail, for a casual reader. It makes no call or snow number of its own: every claim is in `live/states.md` or a source the table names for its section. Long range may also reason, worded as ours ("my read is …"), with no amount. Headings, in this order. **Both updates date every section of this file and of `live/states.md` with their own label, a re-read section left unchanged too:** `(YYYY-MM-DD)` at 10 am, `(YYYY-MM-DD, afternoon)` at 5:15 pm. The page hides one with an older date. Only the AI and 15-day sections keep their run headings, and the 15-day one the date it was written (below):
 
 | Section | Words, at most | From | What it says |
 |---|---|---|---|
@@ -345,6 +345,7 @@ The page lists each day's weather by code. Say only what it can't, in two or thr
 | `## Long range (YYYY-MM-DD)` | 240 (aim for 200) | WPC, CPC (6–10 and 8–14 day), the experts read; `compare.json` (below; `west` is the whole West, to day 15); `flow` `trend.md` (our places only, to day 10) | About 1 to 2+ weeks out, in the shape below |
 | `## Colorado (…)`, `## Utah (…)`, `## Wyoming (…)` | 60 each | The state's detail, that state's experts | A [standing](#standings-for-the-states) in bold, then two or three sentences: the next snow, what comes after, the catch |
 | `## AI and regular European (YYYY-MM-DD, run <run>)`, at both updates; **never ", afternoon"**, or the page drops it | 240 | `compare.json` | Below |
+| `## Next 15 days (YYYY-MM-DD, run <run>)`, at both updates; **never ", afternoon"** | 200 (aim for 150) | `app_radar.py` on the page's own numbers (below); the state detail; `trend.md` | Our read of the 15-day snow chart at Alta/Snowbird and Jackson, right above it |
 
 **Long range, its shape.** A bold statement of how good the pattern is for the West, never an answer ("Yes, …"): nobody asked. Then four short paragraphs, opening with these bold words:
 - **Where the snow goes.** The whole West first, and how strong the storms are (California, the Northwest, British Columbia, the interior, as far as the sources say), then our three states in order; who is left out.
@@ -354,7 +355,15 @@ The page lists each day's weather by code. Say only what it can't, in two or thr
 
 **AI and regular European:** what the AI ensemble does differently, what each would mean for our places (a guess; say so), and how much weight it gets in this setup, never how such models do in general. Say if yesterday's difference held. Source: `git fetch --depth 1 origin site`, then `git show FETCH_HEAD:data/compare.json` (its `run`; per day, at the hour in `t`: `match` of the two patterns, `west` heights vs normal in meters and `low` longitude of the trough as [regular, AI], `clear` when the gap is real, `wet` % of members with 0.2"+ of water in the 24 hours before at Alta, Jackson and Winter Park). No branch or a run over 36 h old: leave the section out.
 
-**Rules** (every section but the AI one; What changed may name a call)
+**Next 15 days** (Aybars, Dec 24 2026: "What's your read? What are the trends? Things that impact your confidence? What you might dismiss?"). The chart below it has every number, so interpret, don't recite. After the same fetch: `git show FETCH_HEAD:data/radar.json > /tmp/radar.json`, then `python3 pipeline/app_radar.py /tmp/radar.json`: it prints the run for the heading, each ensemble's range, the days with their snow ratio, how many members have the snow, the wildest member and the trend. Short paragraphs, each opening with its bold words; leave out one with nothing specific to say:
+- **My read.** What the 15 days bring to each place in one or two sentences: which storm matters, which place it favors, against a normal 15 days. Late snow every ensemble spreads thin over many days is a wet pattern, not a storm: say so.
+- **The trend.** Which way each ensemble moved for the same days, and whether the storm's day held. With one run held, use `trend.md`'s Δ columns and say so.
+- **What moves my confidence.** Only what is particular to this setup: ensembles apart on a day, members split into two camps (only where the command says "a split"), the deterministic run away from its own ensemble, mild air that makes the ratio matter.
+- **What I'd dismiss.** What the chart shows and we don't believe, and why: one wild member, one model alone on a day, a dry deterministic run after a day most members have snow.
+
+It makes no call and moves no logged number: where it differs from our own number for the same mornings, say which one he should go by and why. It may name models, their runs ("12z 12/24") and a few amounts. Long range points to it rather than say the same. If `radar.json` is missing or the command fails or says no run is shared (name that in Data gaps), or the run is the one the section already names and nothing else moved, leave the section as it is and don't redate it: the page dates it and drops it after two days. The early check never touches it.
+
+**Rules** (every section but the AI and 15-day ones; What changed may name a call)
 - At most about one number a paragraph (days and dates don't count). No ranges, odds or per-resort lists: the page has those.
 - No GO, WATCH or SKIP and no news about our calls ("No call changed").
 - Days by name. Past a week, add the date once ("Wednesday, December 30").
@@ -464,7 +473,7 @@ With every row and word written, in this order:
 His phone shows the first line. In this order:
 1. A GO or a new WATCH, if there is one: call, place, day. Then the What changed sentence.
 2. The Headline (5:15 pm: the Next ski day's first sentence for each state that has one).
-3. Any question and the "Did you ski" line. **Only here:** who is coming, and bookings. With a Tier 1 or 2 trip in play, say whether now is a sensible time to hold a bed that cancels free, how he travels (`chase-rules.md`), and what the cancellation deadline would force.
+3. Any question and the "Did you ski" line. With a Tier 1 or 2 trip in play, here and under Ahead, say whether now is a sensible time to hold a bed that cancels free, how he travels (`chase-rules.md`), and what the cancellation deadline would force.
 4. The app: `https://tefla1337.github.io/Storm-chaser/`. Through Jan 2 also the brief's GitHub link.
 
 ## The 5:15 pm update (17:17 MT)
@@ -497,7 +506,7 @@ The prompt's "Afternoon second look". Every day. Steps as above, but:
    - Lift-hours snow behind the call: the ["Storm days"](../playbook/chase-rules.md#storm-days-tier-3-yours) rule, by name. Wind, temperature and light while the lifts run.
    - On a day we send him somewhere: when to leave, in one clause ([times](SCAN-EARLY.md#when-to-leave)). For Snowmass, Aspen Highlands or Steamboat settle it here: the early check comes too late to change that drive.
    - What would change it overnight, and where he can look before leaving (the resort's own report). The plan has to stand on its own: never promise the early check, which can fail. Don't write "GO or WATCH" here; `brief_check.py` reads it as a call.
-6. **Then re-read every section of `live/states.md` and `live/overview.md`** and ask: did a number, a call, a day or the reason in it move? Yes: write it anew. No: the words stay. [Date them all](#the-web-apps-overview) either way. Always written: `## What changed`, `## Overall` (its first paragraph is now the next ski day) and `## Notes`, which keeps the 10 am `Inputs as issued:` and shadow lines and says which 12z runs were in.
+6. **Then re-read every section of `live/states.md` and `live/overview.md`** and ask: did a number, a call, a day or the reason in it move? Yes: write it anew. No: the words stay. [Date them all](#the-web-apps-overview) either way, but the 15-day section only when you write it anew. Always written: `## What changed`, `## Overall` (its first paragraph is now the next ski day) and `## Notes`, which keeps the 10 am `Inputs as issued:` and shadow lines and says which 12z runs were in.
 7. [Finish](#write-step-7-check-save-then-commit). Later that night nothing is rerun: a chat that changes a call logs its own row.
 
 ## Blind second forecast (Tier 1–2 at COMMIT only)
