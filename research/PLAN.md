@@ -2499,7 +2499,7 @@ Three-day totals of gauge days 3 to 5, 6 to 8 and 9 to 11, all issue days with a
 | Alta / Jackson | 42.1 / 46.2 | 65.3 / 62.1 | 11.58 / 11.39 | 18.26 / 14.57 |
 | Days 3 to 5 / 6 to 8 / 9 to 11 | 34.7 / 45.0 / 52.8 | 63.6 / 63.4 / 64.0 | 8.80 / 11.72 / 13.94 | 16.40 / 16.26 / 16.56 |
 
-**The winters.** Tuning: 2020-21, 2021-22, 2023-24, 2024-25. **Set aside: 2022-23 and 2025-26,** the last winter of each of §21's two eras, a pick no result had a say in. Until `aside` runs, the script reads no gauge day of either, not even for what is usual. A tuning winter being scored is left out of what is usual too.
+**The winters.** Tuning: 2020-21, 2021-22, 2023-24, 2024-25. **Set aside: 2022-23 and 2025-26,** the last winter of each of §21's two eras, a pick no result had a say in. Until `aside` runs, the script reads no gauge day of either, not even for what is usual. A tuning winter being scored is left out of what is usual too. At Alta the usual rests on 5 winters (2019-20, 2020-21, 2021-22, 2023-24, 2024-25), 4 when one of them is being scored.
 **This winter is not used at all:** its ensembles beside Alta are read once, on Apr 30 (§16 Part 2).
 **How weak the set-aside check is.** All six winters have been read here for other questions (§14, §16, §17, §21, §22), so it guards against picking by chance, not against ideas that came from those winters. Several did: a factor for each half of the season (§22, by winter, the two set aside included), four points for one cell and a factor for each distance (§21, pooled); and, less directly, the wind factor (§12, §15), European against American (§14), the spread and the odds changes (§16, §17, §21).
 The two winters are also odd ones: 2022-23 was Alta's snowiest since 2004 (903"), 2025-26 its least snowy (321") and densest. A real gain can fail there.
@@ -2512,16 +2512,16 @@ The two winters are also odd ones: 2022-23 was Alta's snowiest since 2004 (903")
 Settings are found on a grid, one a distance, always without the winter being scored. The two factors cut by wind or half season are measured against the place's level on all days, so they can't stand in for a wrong level, and are pulled toward 1 as if by 30 average cases.
 **Not tried:** a formula that blends the models (built and dropped, `DECISIONS.md`, "Replay batch 2"); anything on the snow ratio (§23, §24); a scatter put on each member's amounts (the reviewer's idea, for a next round).
 
-**Kept if all four hold:** its own score is 1% or more better; the 5th percentile of that gain is above 0 (whole 10-day blocks redrawn within each winter, both places together, 4,000 times); it is better in at least 3 of the 4 winters; the other score is at most 0.5% worse. (The 1st percentile until the invented gauges below showed it no safer, 2 or 3 false keeps in 24, and half as able to find a real fault. Every reading of those was on invented gauges.) Every try is logged, kept or not (`research-data` `ensembles/climb15.md`).
+**Kept if all four hold:** its own score is 1% or more better; the 5th percentile of that gain is above 0 (whole 10-day blocks redrawn within each winter, both places together, 4,000 times); it is better in at least 3 of the 4 winters; the other score is at most 0.5% worse. (It was the 1st percentile until 48 sets of invented gauges, each change tried alone, gave the 5th nearly as few false keeps, 3 climbs of 24 against 2, and found the 30% fault below 4 times in 8 against 1.) Every try is logged, kept or not (`research-data` `ensembles/climb15.md`).
 
-**Tried on invented gauges** (`noise`: what "fell" is drawn from the chart's own odds, so no change is right). Their luck runs as the real gauges' does against the starting chart on the tuning winters: a case's rank among its members goes with the next day's at 0.6, three days on at 0.1, with the other place's at 0.2 to 0.5, with the same days seen from another distance at 0.8; plus a winter's own luck of 0.2.
+**Tried on invented gauges** (`noise`: what "fell" is drawn from the chart's own odds, so no change is right). Their luck runs as the real gauges' does against the starting chart on the tuning winters: a case's rank among its members goes with the next day's at 0.6, three days on at 0.1, with the other place's at 0.2 to 0.5, with the same days seen from another distance at 0.8; plus a winter's own luck of 0.2. Measuring that showed two things about the starting chart before any change was scored: its spread is somewhat narrow (ranks spread 1.16 where 1 is right), and it ran a little high in 2020-22.
 
 | Invented gauges | Whole climbs | Kept something | What the right change was worth |
 |---|---|---|---|
 | Nothing wrong with the chart | 36 | **3**, each time the mark for "big" | |
-| 15% higher from January on | 12 | 2, both the right one | 0.3% of the size score on average |
-| 30% higher from January on | 12 | 3, all the right one | 1.3% |
-| The members' spread a quarter too narrow | 12 | 6: the right one once, a usual share 3 times, one odds change each time in the other 2 | 0.5% |
+| 15% higher from January on | 12 | 2, both the right one | 0.1 to 0.3% of the size score, on average, in two sets of 8 and 12 |
+| 30% higher from January on | 12 | 3, all the right one | 0.8 to 1.3% |
+| The members' spread a quarter too narrow | 12 | 6: the right one once, a usual share 3 times, one odds change each time in the other 2 | 0.4 to 0.5% |
 
 **So this can find a big fault, not a small one, and small ones cost little:** even a 30% error in half the season moves the score by about 1%, because chance in the weather is most of the miss. A kept change is probably real, not surely; a dropped one is not disproved. The first version of these rules kept a change by luck far more often when luck ran for ten days or more (the reviewer's test, 8 climbs of 24); two of its faults did that, and are fixed. The real gauges' luck doesn't run that long.
 More members alone lower the size score, by up to about 1.3%, so for yesterday's run, the shifted days and the share of what is usual the reading says how much of a gain that could be.

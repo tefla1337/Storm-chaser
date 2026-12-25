@@ -100,3 +100,7 @@ check(cl.judge(c, one, one * [[.9], [1]], 0, dr)[0] and not cl.judge(c, one, one
 half = np.where(np.isin(c.season, (2020, 2021)), .7, 1.05)
 check(not cl.judge(c, one, np.stack([half, one[1]]), 0, dr)[0], "two good winters of four are not enough")
 check(not set(cl.TUNE) & set(cl.ASIDE) and set(cl.TUNE) | set(cl.ASIDE) == set(cl.p15.OLD + cl.p15.NEW), "four winters to tune on, two set aside, none of this one")
+c, told = Fake(), []
+c.y[:] = np.where(c.late == 1, 3, 1) * c.y
+kept, _ = cl.climb(c, told.append)
+check(len(told) == len(cl.SIZES) + len(cl.ODDS) and "half" in kept and any("end of its grid" in t for t in told if "stretched" in t or "Big amounts" in t or "Members pushed" in t or "mark" in t), "a whole climb: every change once, a tripled late season found, grid ends marked")

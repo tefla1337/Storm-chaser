@@ -273,7 +273,8 @@ def climb(c, say=print):
             new, sets = held_out(c, chain + [k])
             keep, did = judge(c, best, new, aim, dr)
             found = "; ".join(" ".join(np.array2string(np.round(v, 2), separator=" ").replace("\n", "").split()) for v in ([s[k] for s in sets.values()] if k in NONE else []))
-            if k in NONE and any(tuple(np.atleast_1d(v)) in {tuple(np.atleast_1d(e)) for e in (GRID[k][0], GRID[k][-1])} and not np.allclose(v, NONE[k]) for s in sets.values() for v in s[k]):
+            ends = [f(np.array(GRID[k], float), axis=0) for f in (np.min, np.max)] if k in NONE else []
+            if any(np.isclose(v, e).any() and not np.allclose(v, NONE[k]) for e in ends for s in sets.values() for v in s[k]):
                 found += " (one or more on the end of its grid)"
             say(f"| {'odds' if aim else 'size'} | {words} | {'**kept**' if keep else 'dropped'} | {100 * did['gain']:+.1f}% ({100 * did['wide'][0]:+.1f} to {100 * did['wide'][1]:+.1f}; 5th percentile {100 * did['low']:+.1f}) | "
                 f"{', '.join(f'{100 * v:+.1f}' for v in did['won'])} | {100 * did['other']:+.1f}% | {found} |")
@@ -372,7 +373,7 @@ def main(argv):
         won = [1 - new[aim][c.season == s].sum() / old[aim][c.season == s].sum() for s in ASIDE]
         words = "nothing was kept" if not set(chain) & set((SIZES, ODDS)[aim]) and not (aim and chain) else "Holds" if 1 - r[1] > 0 and min(won) > 0 else "Same way, not shown" if g < 1 else "Gone"
         L.append(f"- **{name}: {words}.** Better by {100 * (1 - g):+.1f}% ({100 * (1 - r[1]):+.1f} to {100 * (1 - r[0]):+.1f}); {', '.join(f'{s}-{(s + 1) % 100} {100 * v:+.1f}%' for s, v in zip(ASIDE, won))}.")
-    L += ["", "Settings from the four tuning winters: " + json.dumps({k: np.asarray(P[k]).round(2).tolist() for k in chain}) + "."]
+    L += ["", "Settings from the four tuning winters: " + json.dumps({k: np.asarray(P[k]).round(2).tolist() if k in NONE else True for k in chain}) + "."]
     with log.open("a") as h:
         h.write("\n".join(L) + "\n")
 
