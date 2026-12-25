@@ -20,3 +20,5 @@ Counts only; no amount is shown. Rules: `research/PLAN.md` section 21. Script: `
 | 2026-27 (to Dec 23) | American | 53 | 53 | 2756 | 0 |
 | 2025-26 | European AI | 140 | 140 | 7280 | 0 |
 | 2026-27 (to Dec 23) | European AI | 53 | 53 | 2756 | 0 |
+
+**Kept:** Alta and Jackson only, water by gauge day 1 to 13, every member, at the chart's cell and at the gauge. **To rebuild** or add a place: `research/plume15.py pull OUT` on `main` (needs numpy, xarray, zarr, icechunk; no key; reads about 7 GB from dynamical.org in about 3 minutes, nothing big is stored). Places, cells and days are the constants at its top.
