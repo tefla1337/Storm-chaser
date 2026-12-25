@@ -46,6 +46,8 @@ MAIN = "9 to 11"
 BIG = {"CLN": 18 / 13.5, "689:WY:SNTL": 12 / 13.5}                                # a big three-day storm, inches of water: 18" of snow at Alta, 12" at Jackson
 SHOWN = .25                                                                       # a storm "on the chart": this share of the members or more
 NAMED = 1.5                                                                       # a day stands out: this many times the average of its five
+DAY = 1.5                                                                         # and must bring this many times an average day to be worth naming
+WET = .10                                                                         # five gauge days have a wettest one if it got this much, inches of water
 NEAR = 30                                                                         # days either side that make a date's usual
 OFF = .10                                                                         # a factor further off than this needs changing
 DRAWS, SEED = 10_000, 20261225
@@ -105,6 +107,8 @@ def pull(out):
             (out / f"{season}-{family}.csv.gz").write_bytes(gzip.compress(buf.getvalue().encode(), mtime=0))
             lines.append(f"| {season}-{(season + 1) % 100:02d}{' (to Dec 23)' if season == NOW else ''} | {CHART[family]} | {len(due)} | {len(todo)} | {rows} | {blank} |")
             print(lines[-1], flush=True)
+    lines += ["", "**Kept:** Alta and Jackson only, water by gauge day 1 to 13, every member, at the chart's cell and at the gauge. **To rebuild** or add a place: `research/plume15.py pull OUT` on `main` "
+              "(needs numpy, xarray, zarr, icechunk; no key; reads about 7 GB from dynamical.org in about 3 minutes, nothing big is stored). Places, cells and days are the constants at its top."]
     (out / "coverage.md").write_text("\n".join(lines) + "\n")
 
 
@@ -254,8 +258,9 @@ def held(x, y, group, scale, draws):
     return float(b[-1]), span(b[:-1])
 
 
-def say_held(b, r):
-    if r[0] <= 0:
+def say_held(b, r, null=0.0):
+    """null: the same slope against other winters' gauges. A range must clear it, too, to be a signal."""
+    if r[0] <= max(0, null):
         return "No useful signal" if r[1] < .5 else "No signal shown"
     return "Signal, overstated" if r[1] < 1 else "Signal, not shown overstated"
 
@@ -282,8 +287,16 @@ def say_range(share, r, aim):
     return "About right" if aim - .10 <= r[0] and r[1] <= aim + .10 else "Not settled"
 
 
-def say_day(r):
-    return "The day means something" if r[0] > 1 else "No day shown"
+def say_day(v, r):
+    if r[0] <= 1:
+        return "No day shown"
+    return "The day means something" if v >= DAY else "A weak hint"
+
+
+def say_ai(v, r, fall):
+    """The AI ensemble's reading; this fall disagrees when it is less than half as far from 1, or on the other side."""
+    says = say_factor(v, r)
+    return says + (", but this fall disagrees" if says == "Needs its own" and (fall - 1) / (v - 1) < .5 else "")
 
 
 def table_held(rs, gauge, win, other=0, families=PAIR):
@@ -292,8 +305,13 @@ def table_held(rs, gauge, win, other=0, families=PAIR):
     x, y, group, scale, day, f, fell, c = ([] for _ in range(8))
     six = OLD + NEW
     for r in rs:
-        d = r.day.replace(year=r.day.year - r.season + six[(six.index(r.season) + other) % 6]) if (r.day.month, r.day.day) != (2, 29) else None
-        got = np.nan if d is None else gauge[r.place].total(d, a, b)
+        d = r.day
+        if other:
+            try:
+                d = d.replace(year=d.year - r.season + six[(six.index(r.season) + other) % 6])
+            except ValueError:                                                    # Feb 29 has no such day in most winters
+                continue
+        got = gauge[r.place].total(d, a, b)
         if np.isnan(got):
             continue
         u = gauge[r.place].usual(d, a, b)
@@ -380,7 +398,7 @@ def score(data):
         cut += [slope(table_held(rs, gauge, win, families=(f,))) for f in PAIR]
         shown = slope(table_held(new(as_shown), gauge, win))
         null = [slope(table_held(rs, gauge, win, k))[0] for k in range(1, 6)]
-        L.append(f"| {win}{' (main)' if win == MAIN else ' (known)' if win == '6 to 8' else ''} | **{say_held(b, r)}** | {pc(b)} | {rg(r)} | " + " | ".join(f"{pc(v)}, {rg(q)}" for v, q in cut + [shown])
+        L.append(f"| {win}{' (main)' if win == MAIN else ' (known)' if win == '6 to 8' else ''} | **{say_held(b, r, np.mean(null))}** | {pc(b)} | {rg(r)} | " + " | ".join(f"{pc(v)}, {rg(q)}" for v, q in cut + [shown])
                  + f" | {pc(np.mean(null))} ({', '.join(pc(v) for v in null)}) | {len(t['f'])} / {len(Draws(t['day'], n=1).blocks)} |")
     L += ["", "Average miss of a three-day total, inches of water: the chart's average, a usual three days, and usual plus the part that came true (fitted on the other five winters).", "",
           "| Days ahead | Place | Chart | Usual | The part | Chart better than usual by | Part better than usual by |", "|---|---|---|---|---|---|---|"]
@@ -400,15 +418,15 @@ def score(data):
     L += ["", "## 2. When the chart shows a big storm", "", "Big: 18\" in three days at Alta, 12\" at Jackson, water at 13.5 to 1. Shown: 25% of the members or more.", "",
           "| Days ahead | Reading | Members that had it | It came | Usual for the date | Came over usual | Came over said | Windows / blocks |", "|---|---|---|---|---|---|---|---|"]
     bins = []
-    for win in WINDOWS:
-        t = table_odds(rs, gauge, win)
+    for win, q, own in [(w, rs, False) for w in WINDOWS] + [(w, new(as_shown), True) for w in WINDOWS]:
+        t = table_odds(q, gauge, win)
         k = [o for o in t if o[2] >= SHOWN]
         if k:
             dr = Draws([o[1] for o in k])
             said, came, usual = [o[2] for o in k], [o[3] >= BIG[o[0]] for o in k], [o[4] for o in k]
             (lift, lr), (true, tr) = dr.ratio(came, usual), dr.ratio(came, said)
-            L.append(f"| {win} | **{say_odds(len(dr.blocks), lr, tr)}** | {pc(np.mean(said))} | {pc(np.mean(came))} | {pc(np.mean(usual))} | {lift:.1f}, {rg(lr, '{:.1f}')} | {true:.2f}, {rg(tr)} | {len(k)} / {len(dr.blocks)} |")
-        for p, name in PLACES.items():
+            L.append(f"| {win}{', the chart' + chr(39) + 's own factors, 2023-26' if own else ''} | {'' if own else '**' + say_odds(len(dr.blocks), lr, tr) + '**'} | {pc(np.mean(said))} | {pc(np.mean(came))} | {pc(np.mean(usual))} | {lift:.1f}, {rg(lr, '{:.1f}')} | {true:.2f}, {rg(tr)} | {len(k)} / {len(dr.blocks)} |")
+        for p, name in () if own else PLACES.items():
             cells = []
             for lo, hi in ((0, .1), (.1, .25), (.25, .4), (.4, .6), (.6, 1.01)):
                 v = [o for o in t if o[0] == p and lo <= o[2] < hi]
@@ -422,15 +440,16 @@ def score(data):
         t = table_day(rs, gauge, a, b)
         dr = Draws([o[0] for o in t])
         v, r = dr.ratio([o[2][o[1]] for o in t], [o[2].mean() for o in t])
-        wet = [(k, int(y.argmax())) for _, k, y in t if y.max() >= .10]
+        wet = [(k, int(y.argmax())) for _, k, y in t if y.max() >= WET]
         near = np.mean([abs(k - j) <= 1 for k, j in wet])
         luck = np.mean([(2 if k in (0, 4) else 3) / 5 for k, _ in wet])
-        L.append(f"| {a} to {b}{'' if a == 9 else ' (nearer, to compare)'} | **{say_day(r)}** | {v:.2f} | {rg(r)} | {pc(np.mean([k == j for k, j in wet]))} (20%) | {pc(near)} ({pc(luck)}) | {len(t)} / {len(dr.blocks)} |")
+        L.append(f"| {a} to {b}{'' if a == 9 else ' (nearer, to compare)'} | **{say_day(v, r)}** | {v:.2f} | {rg(r)} | {pc(np.mean([k == j for k, j in wet]))} (20%) | {pc(near)} ({pc(luck)}) | {len(t)} / {len(dr.blocks)} |")
 
     L += ["", "## 4. The totals' ranges", "", "Both ensembles, weighed alike, against the gauge. Blocks of 20 days.", "",
           "| Total over days | Range | Aim | Reading | Held | Range of that | Fell below / above | Alta / Jackson | European alone / American alone | Runs / blocks |", "|---|---|---|---|---|---|---|---|---|---|"]
-    for a, b in ((1, 13), (9, 13)):
-        t = [(r, gauge[r.place].total(r.day, a, b)) for r in rs]
+    for a, b, runs, own in ((1, 13, rs, False), (9, 13, rs, False), (1, 13, new(as_shown), True), (9, 13, new(as_shown), True)):
+        which = f"{a} to {b}{', the chart' + chr(39) + 's own factors, 2023-26' if own else ''}"
+        t = [(r, gauge[r.place].total(r.day, a, b)) for r in runs]
         t = [(r, y) for r, y in t if not np.isnan(y)]
         dr = Draws([r.day for r, _ in t], 20)
         for name, lo, hi in (("Possible, 10 to 90%", .1, .9), ("Likely, 25 to 75%", .25, .75)):
@@ -443,15 +462,16 @@ def score(data):
             for f in PAIR:
                 e = np.array([np.percentile(r.x[f][a - 1:b].sum(0), (100 * lo, 100 * hi), method="inverted_cdf") for r, _ in t])
                 alone.append(pc(((y >= e[:, 0]) & (y <= e[:, 1])).mean()))
-            L.append(f"| {a} to {b} | {name} | {pc(hi - lo)} | **{say_range(v, r95, hi - lo)}** | {pc(v)} | {rg(r95)} | {pc((y < q[:, 0]).mean())} / {pc((y > q[:, 1]).mean())} | "
+            L.append(f"| {which} | {name} | {pc(hi - lo)} | {'' if own else '**' + say_range(v, r95, hi - lo) + '**'} | {pc(v)} | {rg(r95)} | {pc((y < q[:, 0]).mean())} / {pc((y > q[:, 1]).mean())} | "
                      + " / ".join(pc(ok[place == p].mean()) for p in PLACES) + f" | {' / '.join(alone)} | {len(t)} / {len(dr.blocks)} |")
         f, y, u = np.array([mean(r, a, b) for r, _ in t]), np.array([v for _, v in t]), np.array([gauge[r.place].usual(r.day, a, b) for r, _ in t])
         v, r95 = dr.ratio(np.abs(f - y), np.abs(u - y))
-        L.append(f"| {a} to {b} | Its average | | | misses by {np.abs(f - y).mean():.2f}\", a usual total by {np.abs(u - y).mean():.2f}\": {pc(1 - v)} better | {rg((1 - r95[1], 1 - r95[0]))} | | | | |")
+        L.append(f"| {which} | Its average | | | misses by {np.abs(f - y).mean():.2f}\", a usual total by {np.abs(u - y).mean():.2f}\": {pc(1 - v)} better | {rg((1 - r95[1], 1 - r95[0]))} | | | | |")
 
     L += ["", "## 5. The factors", "", "Later days: the factor days 9 to 13 would need over the one days 6 to 8 give, six winters. Cell: the chart's grid cell against the four points around the gauge that its factors were worked out from, "
           "winters 2023-26, days 6 to 8, forecasts only (above 1: the chart reads a wetter spot than its factor was made for, so it shows too much).", "",
-          "| Place | Ensemble | Later days | Range | Reading | Cell | Range | Reading | Factor on the chart | The recipe at the chart's cell |", "|---|---|---|---|---|---|---|---|---|---|"]
+          "| Place | Ensemble | Later days | Range | Reading | Cell | Range | Reading | Factor on the chart | The recipe at the chart's cell | By the rules: days 1 to 8 / day 9 on |", "|---|---|---|---|---|---|---|---|---|---|---|"]
+    fixed = {}
     for p, name in PLACES.items():
         for f in PAIR:
             t = [(r.day, r.x[f][FIT[0] - 1:FIT[1]].sum(0).mean(), gauge[p].total(r.day, *FIT), r.x[f][8:13].sum(0).mean(), gauge[p].total(r.day, 9, 13)) for r in rs if r.place == p]
@@ -462,16 +482,20 @@ def score(data):
             at = [[fc[f, read, p, d][FIT[0] - 1:FIT[1]].sum(0).mean() for d in days] for read in ("chart", "gauge")]
             c, cr = Draws(days).ratio(*at)
             v, r = float(late(0)), span(late(1))
-            L.append(f"| {name} | {CHART[f]} | {v:.2f} | {rg(r)} | **{say_factor(v, r)}** | {c:.2f} | {rg(cr)} | **{say_factor(c, cr)}** | {ar.WATER[CODE[p]][CHART[f]]} | {factor(fc, gauge, p, f, NEW):.2f} |")
+            fixed[p, f] = ar.WATER[CODE[p]][CHART[f]] / (c if say_factor(c, cr) == "Needs its own" else 1)
+            L.append(f"| {name} | {CHART[f]} | {v:.2f} | {rg(r)} | **{say_factor(v, r)}** | {c:.2f} | {rg(cr)} | **{say_factor(c, cr)}** | {ar.WATER[CODE[p]][CHART[f]]} | {factor(fc, gauge, p, f, NEW):.2f} | "
+                     f"{fixed[p, f]:.2f} / {fixed[p, f] * (v if say_factor(v, r) == 'Needs its own' else 1):.2f} |")
     L += ["", "The European AI's water over the regular European's, the same cell and runs, days 1 to 13; forecasts only. Its factor on the chart is the regular European's.", "",
-          "| Place | Winter 2025-26 | Range | Reading | This fall, Nov 1 to Dec 23 (today's versions of both) | Days 1 to 5 / 6 to 8 / 9 to 13, winter | Runs, winter / fall |", "|---|---|---|---|---|---|---|"]
+          "| Place | Winter 2025-26 | Range | Reading | This fall, Nov 1 to Dec 23 (today's versions of both), and range | Days 1 to 5 / 6 to 8 / 9 to 13, winter | Runs, winter / fall | Factor by the rules |", "|---|---|---|---|---|---|---|---|"]
     two = load(data, (2025, NOW), ("ecmwf", "aifs"))
     for p, name in PLACES.items():
         days = {s: sorted(d for f, _, q, d in two if f == "aifs" and q == p and winter(d) == s and ("ecmwf", "chart", p, d) in two) for s in (2025, NOW)}
         wet = lambda s, a, b: [[two[f, "chart", p, d][a - 1:b].sum(0).mean() for d in days[s]] for f in ("aifs", "ecmwf")]  # noqa: E731
         v, r = Draws(days[2025]).ratio(*wet(2025, 1, DAYS))
         over = lambda s, a, b: sum(wet(s, a, b)[0]) / sum(wet(s, a, b)[1])  # noqa: E731
-        L.append(f"| {name} | {v:.2f} | {rg(r)} | **{say_factor(v, r)}** | {over(NOW, 1, DAYS):.2f} | {' / '.join(f'{over(2025, *w):.2f}' for w in ((1, 5), (6, 8), (9, 13)))} | {len(days[2025])} / {len(days[NOW])} |")
+        fall, fr = Draws(days[NOW]).ratio(*wet(NOW, 1, DAYS))
+        says = say_ai(v, r, fall)
+        L.append(f"| {name} | {v:.2f} | {rg(r)} | **{says}** | {fall:.2f}, {rg(fr)} | {' / '.join(f'{over(2025, *w):.2f}' for w in ((1, 5), (6, 8), (9, 13)))} | {len(days[2025])} / {len(days[NOW])} | {fixed[p, 'ecmwf'] / (v if says == 'Needs its own' else 1):.2f} |")
     return "\n".join(L) + "\n"
 
 

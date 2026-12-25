@@ -118,6 +118,7 @@ check(np.isnan(p.Gauge({D(2020, 12, 1): 1}).total(D(2020, 11, 30), 1, 2)), "a mi
 # --- the chart's own arithmetic ---
 fc, gg = world(1, .35, .35)
 rs = p.rows(fc, gg)
+check(len(p.table_held(rs, gg, p.MAIN)["f"]) == 2 * 841 and len(p.table_held(rs, gg, p.MAIN, 1)["f"]) == 2 * 840, "Feb 29 counts, and drops only when another winter has none")
 check(len(rs) == 2 * 841 and {r.era for r in rs} == {p.OLD, p.NEW}, "one row a run and place")
 r = rs[0]
 check(close(p.mean(r, 9, 11), (r.x["ecmwf"][8:11].sum(0).mean() + r.x["gefs"][8:11].sum(0).mean()) / 2), "51 and 31 members weigh alike")
@@ -162,7 +163,9 @@ check([p.say_range(*q, .8) for q in ((.7, (.6, .78)), (.7, (.6, .85)), (.8, (.72
       == ["Too narrow", "Not settled", "About right", "Too wide"], "range words")
 check(p.say_odds(19, (2, 3), (.5, .9)) == "Counts only" and p.say_odds(20, (1.1, 3), (.5, .9)) == "Means something; came less often than said"
       and p.say_odds(20, (.9, 3), (.5, 1.2)).startswith("Not shown to beat the calendar"), "storm words")
-check((p.say_day((1.01, 2)), p.say_day((.9, 2))) == ("The day means something", "No day shown"), "day words")
+check([p.say_day(*q) for q in ((1.5, (1.01, 2)), (1.4, (1.2, 1.6)), (1.8, (.9, 2)))] == ["The day means something", "A weak hint", "No day shown"], "day words")
+check([p.say_ai(1.3, (1.2, 1.4), f) for f in (1.2, 1.1, .9)] == ["Needs its own", *["Needs its own, but this fall disagrees"] * 2] and p.say_ai(1.0, (.95, 1.05), 1.3) == "Holds", "an AI factor needs this fall to agree")
+check(p.say_held(.3, (.05, .9), .1) == "No signal shown" and p.say_held(.3, (.05, .9), -.1) == "Signal, overstated", "a signal must clear what other winters' gauges give")
 run = subprocess.run([sys.executable, str(HERE.parent / "research/plume15.py"), "score", "x", "y"], capture_output=True, text=True)
 check(run.returncode != 0 and "Usage" in run.stderr, "score refuses to run before the review")
 print("all passed")
