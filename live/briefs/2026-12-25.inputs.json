@@ -1,0 +1,132 @@
+{
+ "date": "2026-12-25",
+ "issued_utc": "2026-12-25T17:22:17Z",
+ "main_sha": "c7a246e1203e4553bf3d0e652763c9d12ffdcbdc",
+ "flow": {
+  "published": "2026-12-25T17:17:43+00:00",
+  "source_sha": "c7a246e1203e4553bf3d0e652763c9d12ffdcbdc",
+  "runs": {
+   "ecmwf_aifs025_ensemble": "2026122506",
+   "ecmwf_ifs025_ensemble": "2026122506",
+   "google_weathernext2_ensemble": "2026122500",
+   "ncep_aigefs025": "2026122418",
+   "ncep_gefs05": "2026122506"
+  },
+  "status": {
+   "ecmwf_aifs025_ensemble": {
+    "fetched": "2026-12-25T14:17+00:00",
+    "own_until": null,
+    "patched": null,
+    "run": "2026122506",
+    "sites_missing": []
+   },
+   "ecmwf_ifs025_ensemble": {
+    "fetched": "2026-12-25T14:49+00:00",
+    "own_until": "2026-12-31T09:00+00:00",
+    "patched": null,
+    "run": "2026122506",
+    "sites_missing": []
+   },
+   "google_weathernext2_ensemble": {
+    "fetched": "2026-12-25T10:31+00:00",
+    "own_until": null,
+    "patched": null,
+    "run": "2026122500",
+    "sites_missing": []
+   },
+   "ncep_aigefs025": {
+    "fetched": "2026-12-25T03:51+00:00",
+    "own_until": null,
+    "patched": null,
+    "run": "2026122418",
+    "sites_missing": []
+   },
+   "ncep_gefs05": {
+    "fetched": "2026-12-25T12:43+00:00",
+    "own_until": null,
+    "patched": null,
+    "run": "2026122506",
+    "sites_missing": []
+   }
+  }
+ },
+ "nbm": {
+  "snapshot": "202612251717",
+  "run": "2026-12-25T16:00:00+00:00",
+  "fetched": "2026-12-25T17:17+00:00",
+  "status": "ok"
+ },
+ "plumes": {
+  "published": "2026-12-25T17:12:26+00:00",
+  "ens_run": "2026122500",
+  "alta_run": "2026122500",
+  "alta_age_h": 17.4,
+  "alta_stale": false
+ },
+ "obs": {
+  "fetched": "2026-12-25T17:11+00:00",
+  "as_of_range": [
+   "2026-12-25T16:00+00:00",
+   "2026-12-25T17:00+00:00"
+  ]
+ },
+ "snotel": {
+  "CLN": [
+   "1308:UT:SNTL",
+   "766:UT:SNTL"
+  ],
+  "JHRV": [
+   "689:WY:SNTL"
+  ],
+  "GTFM": [
+   "1082:WY:SNTL"
+  ],
+  "STORM": [
+   "825:CO:SNTL"
+  ],
+  "CABTP": [
+   "335:CO:SNTL"
+  ],
+  "SCEC2": [
+   "505:CO:SNTL",
+   "602:CO:SNTL"
+  ],
+  "CO070": [
+   "415:CO:SNTL"
+  ],
+  "SMASS": [
+   "1326:CO:SNTL",
+   "542:CO:SNTL"
+  ]
+ },
+ "rows": [
+  "2026-12-25|CLN|2026-12-26|2026-12-26|three-way",
+  "2026-12-25|CLN|2026-12-26|2026-12-26|nbm-alone",
+  "2026-12-25|JHRV|2026-12-26|2026-12-26|three-way",
+  "2026-12-25|JHRV|2026-12-26|2026-12-26|nbm-alone",
+  "2026-12-25|STORM|2026-12-26|2026-12-26|three-way",
+  "2026-12-25|STORM|2026-12-26|2026-12-26|nbm-alone",
+  "2026-12-25|CLN|2026-12-25|2026-12-27|system",
+  "2026-12-25|CLN|2026-12-30|2026-12-31|system",
+  "2026-12-25|CLN|2027-01-01|2027-01-02|system",
+  "2026-12-25|JHRV|2026-12-30|2026-12-31|system",
+  "2026-12-25|STORM|2026-12-25|2026-12-27|system",
+  "2026-12-25|STORM|2026-12-30|2026-12-31|system",
+  "2026-12-25|CABTP|2026-12-25|2026-12-26|system",
+  "2026-12-25|SMASS|2026-12-25|2026-12-27|system",
+  "2026-12-25|SMASS|2026-12-30|2026-12-31|system",
+  "2026-12-25|STORM|2026-12-26|2026-12-30|opensnow-model",
+  "2026-12-25|CABTP|2026-12-26|2026-12-30|opensnow-model",
+  "2026-12-25|SCEC2|2026-12-26|2026-12-30|opensnow-model",
+  "2026-12-25|CO070|2026-12-26|2026-12-30|opensnow-model",
+  "2026-12-25|SMASS|2026-12-26|2026-12-30|opensnow-model",
+  "2026-12-25|CLN|2026-12-26|2026-12-28|nws",
+  "2026-12-25|CLN|2026-12-31|2027-01-01|nws",
+  "2026-12-25|JHRV|2026-12-31|2027-01-01|nws",
+  "2026-12-25|STORM|2026-12-26|2026-12-28|nws",
+  "2026-12-25|STORM|2026-12-31|2027-01-01|nws",
+  "2026-12-25|CABTP|2026-12-26|2026-12-27|nws",
+  "2026-12-25|SMASS|2026-12-26|2026-12-28|nws",
+  "2026-12-25|SMASS|2026-12-31|2027-01-01|nws"
+ ]
+}
