@@ -2709,7 +2709,7 @@ Alta averages 20 storms with a 3"+ day from Dec 15 to Apr 30, 13 of them by Mar 
 
 **Built in** `research/rrfs_chart_ratio.py` (`chart`, `water`, which refuses without `--reviewed`). Tests: `pipeline/test_rrfs_chart_ratio.py`. Part 2's code is written by Mar 1 on invented data and reviewed before it reads a report. **Order:** rules and code reviewed on another model; Part 1 read once; the page (`research/backtest.md`); the date in `TODO.md`.
 **Tightened after Part 1's read, on review of PR 233, before any Part 2 number was made:** the stand-in named, how storms are drawn, the order of clipping and joining, missing hours, the early read's cutoff.
-**Done Dec 25:** Part 1 read once at 935039b: **HOLDS** (average miss a storm 7.33" at 16.3, 2.31" at ours, 7 of 7 winters; without the rainy boards 5.61" and 2.22", 7 of 7). Part 2 waits for spring (`research/backtest.md`, "The snow ratio inside Utah's RRFS chart, at Alta").
+**Done Dec 25:** Part 3's description at cfdeac2: K 1.38 (1.12 to 1.77) this winter, 1.61 in early 2024. Part 1 read once at 935039b: **HOLDS** (average miss a storm 7.33" at 16.3, 2.31" at ours, 7 of 7 winters; without the rainy boards 5.61" and 2.22", 7 of 7). Part 2 waits for spring (`research/backtest.md`, "The snow ratio inside Utah's RRFS chart, at Alta").
 
 ## Order
 1. Done Dec 15: the archive probe; the Rendezvous Bowl record; the first extraction sample (result and next

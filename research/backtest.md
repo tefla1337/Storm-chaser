@@ -3913,4 +3913,18 @@ By the rule set first: **HOLDS.** Ours takes away 68% of the chart's miss (95% r
 - **It was not a blind test.** A rough preview had been seen when the odds for Part 2 were worked out (PLAN §27).
 - **Right ratio, wrong water?** The three-model average also depends on the water. In January 2024 HRRR ran 3.8" low at Alta, §20's stand-in for the chart only 0.5" low and NBM even (RRFS's water at 16.3 to 1, or its own snow in a warm window; there were no charts then), so a truer and denser ratio could have made that month's average worse. This fall the stand-in ran 2.9" high. That is why the forecast test decides.
 
-**Next.** Part 2, once, on Apr 30 2027, or the 10th of an earlier month if this winter has 18 Alta storms by then: about 32 storms with the 12 old ones, enough to see a gain of the size this ratio should bring 75 to 99 times in 100, if the forecast errors are like the invented ones. Files: `research/rrfs_chart_ratio.py`; the boards are §24's.
+**Why Utah's chart is built this way, and the water (added Dec 25, PLAN §27 Part 3).** Aybars asked why they set it up so.
+- **It is made for the whole country,** with NOAA money, for a national winter weather experiment: a random forest on once-a-day reports from 921 volunteer sites, missing by 2.9 points of ratio nationally against 3.5 to 4.8 for the methods in use ([slides, Dec 2024](https://origin-east-www-wpc.woc.noaa.gov/hmt/hmt_webpages/seminars/wwe/2025/slides_20241217.pdf); [Pletcher et al. 2026](https://repository.library.noaa.gov/view/noaa/73136)).
+  Few of those reports are from high country: in their western check, 399 of 3,570. By their own plot it says little under 6 or over 20 while reports run to 38.
+- **The formula behind their longer-range ensemble is the mountain one,** from 14 western sites measured mostly by snow-safety teams. We found no word on why the RRFS chart does not use it.
+- **Their own Alta study warns about mending the ratio alone** ([Pletcher et al. 2024](https://repository.library.noaa.gov/view/noaa/67862)): HRRR 29% short on water there, and too-fluffy ratios scored better because the errors cancel.
+
+| RRFS's water at Alta, 2 to 26 h out (2024: 5 to 29) | Days | Caught | RRFS said | Stake's water over RRFS's (95% range) |
+|---|---|---|---|---|
+| Nov 1 to Dec 24 2026, Snowbird gauge | 54 | 12.50" | 10.37" | 1.38 (1.12 to 1.77), with the stake catching 1.15 times that gauge |
+| Jan 9 to Feb 8 2024, the stake, an older RRFS | 30 | 15.52" | 9.66" | 1.61 (1.21 to 1.87) |
+
+A description, not a finding. In Colorado this fall's RRFS ran wet, so this is Alta's own. If it holds, the chart's two errors cancel in a middling storm and add up elsewhere: water × 1.38 at our ratio makes about a fifth less snow than the chart in the mid teens to low 20s F, and about a quarter more from 0 to 14 F, going by the table above.
+So the spring test's one candidate now mends both. The ratio alone is printed beside it.
+
+**Next.** Part 2, once, on Apr 30 2027, or the 10th of an earlier month if this winter has 18 Alta storms by then: about 32 storms with the 12 old ones, enough to see a gain of the size the ratio alone should bring 75 to 99 times in 100, if the forecast errors are like the invented ones (not worked out for water and ratio together). Files: `research/rrfs_chart_ratio.py`; the boards are §24's.
