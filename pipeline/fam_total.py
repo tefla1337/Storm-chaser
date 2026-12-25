@@ -30,8 +30,8 @@ clone of only those files into a temporary folder (as obs.yml does), or a checko
   ensembles' one number (playbook/model-trust.md, "ECMWF and GEFS far apart"; 4" stands for the test's 0.30" of water at about
   13:1). Where a total is a range, a split needs both ends to pass; if only some do, it says so and gives no middle.
   At the five Colorado sites the middle is rounded to a whole inch on the European side.
-- Alta's start (Dec 24 2026): in the same windows, split or not, a middle of 5" or more is printed a tenth higher as the ensembles' one number, because Alta's stake has beaten
-  Utah's middle in about 6 past storms of 10 (research/backtest.md, "Why our European reads twice Utah's at Alta"; card "Alta's start, 3 to 9 days out"). The families stay as drawn.
+- Alta's start (Dec 24 2026): in the same windows, split or not, first morning January 1 to April 10, a middle of 5" or more is printed a tenth higher as the ensembles' one number: on rebuilt past charts
+  those months' reports beat Utah's middle 6 to 6.5 times in 10 (research/backtest.md, "Why our European reads twice Utah's at Alta"; card "Alta's start, January to April"). The families stay as drawn.
 - A refusal prints its reason on stderr and exits 1: then there is no figure.
 """
 import argparse
@@ -53,7 +53,7 @@ STALE_H = 30      # a daily 00z run is 17 h old at the morning scan and 24 h at 
 MAX_AGE_H = 48
 POST_H = 11       # a run's pictures normally post 11-12 h after its start, sometimes 16 (plumes publish-times.csv, Dec 2026)
 SPLIT_TIMES, SPLIT_IN, SPLIT_DAYS, SPLIT_MORNINGS, SPLIT_END = 1.5, 4.0, (3, 8), (2, 3), 9   # model-trust.md, "ECMWF and GEFS far apart"
-ALTA, RAISE, RAISE_FROM = "CLN", 1.1, 5.0   # model-trust.md, "Alta's start, 3 to 9 days out"
+ALTA, RAISE, RAISE_FROM = "CLN", 1.1, 5.0   # model-trust.md, "Alta's start, January to April"
 COLORADO = ("STORM", "CABTP", "SCEC2", "CO070", "SMASS")
 MST = dt.timezone(dt.timedelta(hours=-7))
 CONTRADICTED = ("overlap value above a later own", "falls below an earlier")   # plausible()'s reasons for "not this family's line"
@@ -218,19 +218,19 @@ def middle(r):
     return tuple((a + b) / 2 for a, b in zip(e, g))
 
 
-def alta_start(r, site, lead, mornings):
-    """Alta's number to start from (header, Alta's start), or None."""
-    mid = middle(r) if site == ALTA and covered_window(lead, mornings) else None
+def alta_start(r, site, first, lead, mornings):
+    """Alta's number to start from (header, Alta's start), or None. first: the date of the first morning."""
+    mid = middle(r) if site == ALTA and (1, 1) <= (first.month, first.day) <= (4, 10) and covered_window(lead, mornings) else None
     if not mid or mid[0] < RAISE_FROM:
         return None
     lo, hi, was, top = (f"{x:.0f}" for x in (mid[0] * RAISE, mid[1] * RAISE, *mid))
     dash = lambda a, b: f'{a} to {b}"' if a != b else f'{a}"'  # noqa: E731
-    return (f"ALTA'S START: {dash(lo, hi)}, the middle of the two ({dash(was, top)}) raised by a tenth, split or not: Alta has beaten that middle in about 6 past storms of 10. "
-            "Quote the families as they are; a NW-flow card still goes first.")
+    return (f"ALTA'S START: {dash(lo, hi)}, the middle of the two ({dash(was, top)}) raised by a tenth, split or not: on rebuilt past charts, January to April, Alta's report beat that middle 6 to 6.5 times in 10. "
+            "Quote the families as they are; \"Long cold NW flow at Alta\" still goes first.")
 
 
-def split_check(r, site, lead, mornings):
-    """The line that says whether the families split, and the middle when they do. lead: days from the run's date to the first morning."""
+def split_check(r, site, lead, mornings, start=None):
+    """The line that says whether the families split, and the middle when they do. lead: days from the run's date to the first morning. start: alta_start()'s line, printed under this one."""
     e, g = (r[f].get("total") for f in NAMES)
     if not e or not g:
         return "Split check: can't be made, a family has no figure."
@@ -247,14 +247,14 @@ def split_check(r, site, lead, mornings):
     if lead + mornings - 1 > SPLIT_END:
         return f"Split check: far apart, but the rule stops at the morning {SPLIT_END} days after the run's date. No middle."
     if not all(hits):
-        return "Split check: may be a split, but a range leaves it open. Give both families; no middle."
+        return "Split check: may be a split, but a range leaves it open. Give both families; " + ("start at Alta's start below, whose middle is a range." if start else "no middle.")
     lo, hi = ((a + b) / 2 for a, b in zip(e, g))
     if site in COLORADO:
         mid = f'{math.ceil(round(hi, 2)) if e[0] > g[1] else math.floor(round(lo, 2))}" (rounded to the European side, the Colorado lean)'
     else:
         mid = f'{lo:.0f} to {hi:.0f}"' if f"{lo:.0f}" != f"{hi:.0f}" else f'{lo:.0f}"'
-    start = "Alta's start below" if alta_start(r, site, lead, mornings) else "the middle"
-    return f"SPLIT: the middle of the two is {mid}. Give both families; start the most likely at {start}, never at the American alone."
+    where = "Alta's start below" if start else "the middle"
+    return f"SPLIT: the middle of the two is {mid}. Give both families; start the most likely at {where}, never at the American alone."
 
 
 def versus(old, new):
@@ -311,7 +311,8 @@ def report(runs, site, first, last, now):
                                  + (f"\n    NOTE {r[f]['note']}" if r[f]["note"] else ""))
                 lines.append(f"  For the brief: {brief(r)} ({label} run{', STALE' if age > STALE_H else ''}).")
                 window = (first - t_used.date()).days, (last - first).days + 1
-                lines += ["  " + x for x in (split_check(r, site, *window), alta_start(r, site, *window)) if x]
+                start = alta_start(r, site, first, *window)
+                lines += ["  " + x for x in (split_check(r, site, *window, start), start) if x]
                 lines.append("  Same mornings, earlier runs:")
                 continue
             lines.append(f"    {label}: " + ", ".join(f"{n} {versus(r[f], used[f])}" for f, n in NAMES.items())

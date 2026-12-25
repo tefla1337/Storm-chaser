@@ -385,7 +385,7 @@ The prompt (this is the copy; the live scheduled message is updated to match it 
     or an ensemble family gets a row (Write step 4), so the logged rows hold more low calls than before. No rule card changed.
   - `m12`, from 2026-12-24 (the merge commit of the PR that added `pipeline/three_way.py`; correct the date if it merges later): at five resorts the next morning's number starts from
     the average of NBM, HRRR and the Utah RRFS chart, not from NBM (§1, §2; a new card, "Tomorrow morning's number", with a pointer in "Inside 60 hours" and "NBM calling 6" to under 12"", `model-trust.md`).
-  - `m13`, from 2026-12-24 (the merge commit of the PR that added ALTA'S START to `pipeline/fam_total.py`; correct the date if it merges later): at Alta, 3 to 9 days out, the ensembles' one
-    number is the middle of Utah's two families plus a tenth, split or not (§1; a new card, "Alta's start, 3 to 9 days out", with a pointer in "ECMWF and GEFS far apart", `model-trust.md`).
+  - `m13`, from 2026-12-24 (the merge commit of the PR that added ALTA'S START to `pipeline/fam_total.py`; correct the date if it merges later): at Alta, January to April 10, 3 to 9 days out, the ensembles'
+    one number is the middle of Utah's two families plus a tenth, split or not (§1; a new card, "Alta's start, January to April", with a pointer in "ECMWF and GEFS far apart", `model-trust.md`).
 - Not `research/PLAN.md` §7's replay `method` (`pb-<main SHA>+<model ID>`): that labels replay rows by playbook
   copy; here `m…` maps to its `main` SHA in this log, and `writer`'s model is the same model ID shortened.
