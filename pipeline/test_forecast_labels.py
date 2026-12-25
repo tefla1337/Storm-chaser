@@ -147,7 +147,7 @@ check(sf.shifted_lines([{"pw_ml": "", "pw_lo": None}, {"pw_ml": "0.4", "pw_lo": 
 import datetime as dt  # noqa: E402
 import re  # noqa: E402
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-scan, evening = ((ROOT / "pipeline" / n).read_text(encoding="utf-8") for n in ("SCAN.md", "SCAN-EVENING.md"))
+scan = (ROOT / "pipeline" / "SCAN.md").read_text(encoding="utf-8")
 win = next(ln for ln in scan.splitlines() if ln.startswith("- **Window** (`start`..`end`)"))
 day = r"(\d{4}-\d\d-\d\d)"
 a, b, c, e = re.search(rf"`end` {day}\.\.{day}, `snow_from`\.\.`snow_to` {day}\.\.{day}", win).groups()
@@ -175,15 +175,14 @@ card = scan.split("### Draft call and live trips\n")[1].split("\n## ")[0]
 name = re.search(r'`chase-rules\.md`, "([^"]+)"', card).group(1)
 check(re.search(rf'\*\*{re.escape(name)}:\*\* \d+–\d+"', (HERE / "fixtures" / "day" / "playbook" / "chase-rules.md").read_text(encoding="utf-8")) is not None,
       "the live-trip test points at a line of chase-rules.md (as saved Dec 23 2026) that gives inches; preflight.py looks for it in the real file")
-check("reaches COMMIT" not in scan + evening and "trip at COMMIT" not in evening, "COMMIT is only the 2-3 day stage, never the name of the live-trip test")
+check("reaches COMMIT" not in scan, "COMMIT is only the 2-3 day stage, never the name of the live-trip test")
 to = "[live trip](#draft-call-and-live-trips)"
 check(all(s in scan for s in (f"for a {to} and **every Tier 3 GO**", f"**Roads**, for a {to}", f"Jackson is a {to} 2–3 days out")),
       "the blind forecast, avalanche and road steps use that one test")
-for text, where in ((scan.split("**Morning**")[1].split("**Afternoon**")[0], "SCAN.md"), (evening.split("### Run order")[1].split("### ")[0], "SCAN-EVENING.md")):
-    steps = re.findall(r"(?m)^\d+\. (.+)$", text)
-    at = [next(i for i, s in enumerate(steps) if w in s) for w in ("draft call](", "lind second forecast", "avalanche and road lines](#" if where == "SCAN.md" else "avalanche and road lines", "single")]
-    check(at[0] < at[1] == at[2] < at[3], f"{where}: the draft call comes before the steps that read it, and those before the rows")
+steps = re.findall(r"(?m)^\d+\. (.+)$", scan.split("**Morning**")[1].split("**Afternoon**")[0])
+at = [next(i for i, s in enumerate(steps) if w in s) for w in ("draft call](", "lind second forecast", "avalanche and road lines](#", "single")]
+check(at[0] < at[1] == at[2] < at[3], "SCAN.md: the draft call comes before the steps that read it, and those before the rows")
 heads = {re.sub(r"[^\w\- ]", "", h.lower()).replace(" ", "-") for h in re.findall(r"(?m)^#+ (.+)$", scan)}
-lost = {x for x in re.findall(r"\]\(#([^)]+)\)", scan) + re.findall(r"\]\(SCAN\.md#([^)]+)\)", evening) if x not in heads}
+lost = {x for x in re.findall(r"\]\(#([^)]+)\)", scan) if x not in heads}
 check(not lost, f"every link to a SCAN.md heading has one: {sorted(lost)}")
 print("all forecast-label checks passed")

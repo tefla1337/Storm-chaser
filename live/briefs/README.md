@@ -1,6 +1,8 @@
-# Daily briefs
+# Daily briefs (closed Dec 24 2026)
 
-One file per day, `YYYY-MM-DD.md` (MT date), made by the 10 am update and extended by
-the 5:15 pm one. From the first update after PR 179 merged (Dec 2026) assembled from `live/states.md` and `live/overview.md` (`pipeline/SCAN-NOTES.md`, "Side-by-side week").
-Agreed with Aybars Dec 11 2026; the format will be iterated. Briefs are calls too: score them
-alongside `live/` logs. The `.light.svg` / `.dark.svg` pair is that brief's picture, `-pm` the afternoon update's (`pipeline/brief_visual.py`).
+One file per day, `YYYY-MM-DD.md` (MT date), Dec 11 to Dec 24 2026. Kept as the record; none is made any more (`DECISIONS.md`,
+Dec 24). Our newest words are in [`live/overview.md`](../overview.md) and [`live/states.md`](../states.md), earlier ones in
+`live/updates/`, and all of it in [the app](https://tefla1337.github.io/Storm-chaser/).
+
+Still written here every day: `YYYY-MM-DD.inputs.json`, what the day's numbers were made from (`pipeline/issue_record.py`). The scorer
+reads it. The `.light.svg` / `.dark.svg` pair is that day's brief picture, `-pm` the afternoon update's.

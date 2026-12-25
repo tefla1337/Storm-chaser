@@ -76,9 +76,9 @@ RANK = {"prior": 0, "expert": 0, "yours": 0, "observed": 1, "working": 2, "trust
 ID_RE = r"[a-z]+-\d{4}-\d{2}-\d{2}"
 OPEN_DAYS = 60
 LIVE_RECHECK_ROWS = 20
-# The first day an update makes no brief. The one date both this tally and brief_check.py go by: the brief stops later than planned, move it.
-# A day from here on that has a brief is still read, and checked, as a day with one. Planned Jan 3 2027 (SCAN-NOTES.md, "The Jan 3 switch").
-NO_BRIEF_FROM = "2027-01-03"
+# The first day an update makes no brief (Aybars, Dec 24 2026: DECISIONS.md). The one date this tally, brief_check.py and check_freshness.py's alert for a
+# missed update go by. A day from here on that has a brief is still read, and checked, as a day with one.
+NO_BRIEF_FROM = "2026-12-25"
 SIZE = {"file": 300, "patterns": 15, "model-trust": 4, "decide": 60}
 
 

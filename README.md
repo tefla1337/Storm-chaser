@@ -5,7 +5,7 @@ the Tetons (Jackson Hole) and Colorado. It combines ensemble guidance, forecaste
 and observations into a **GO / WATCH / SKIP** call, with a best ski window, a most likely amount,
 a range, confidence and the conditions that would change the call.
 
-[Daily briefs](live/briefs/) · [Season note](live/season-2026-27.md) · [Decision rules](playbook/decide.md) · [Case index](cases/INDEX.md) · [Live scorecard](https://github.com/tefla1337/Storm-chaser/blob/obs/latest/scorecard.md)
+[The app](https://tefla1337.github.io/Storm-chaser/) · [Newest words](live/overview.md) · [Daily briefs, to Dec 24 2026](live/briefs/) · [Season note](live/season-2026-27.md) · [Decision rules](playbook/decide.md) · [Case index](cases/INDEX.md) · [Live scorecard](https://github.com/tefla1337/Storm-chaser/blob/obs/latest/scorecard.md)
 
 ## The short version
 
@@ -34,11 +34,11 @@ that any short-range product was checked.
 
 **Forecast.** A scheduled Claude run follows [`pipeline/SCAN.md`](pipeline/SCAN.md) around 10:00 MT,
 after the morning expert posts, and writes the web app's words, numbers and calls. It reads the latest runs alongside the [playbook](playbook/method.md),
-open storm logs, season note and recent decisions. The brief states where the forecast departs from
+open storm logs, season note and recent decisions. The update states where the forecast departs from
 the National Weather Service (NWS), OpenSnow or the model guidance, and why. Subscriber sources
 use a signed-in desktop browser. The data workflows run independently of that machine.
 
-**Issue.** The scan commits the [brief](live/briefs/), [radar entry](live/radar.md), qualifying
+**Issue.** The scan commits the [overview](live/overview.md), [state detail](live/states.md), qualifying
 [forecast rows](live/forecasts.csv) and [input record](pipeline/issue_record.py) together on `main`.
 The input record identifies the archived ensemble cycles, National Blend of Models (NBM) snapshot
 and SNOTEL stations. Direct chart reads need a separate note with the cycle and valid hours.
@@ -87,7 +87,7 @@ a plan open. GO recommends committing the days. SKIP preserves them for a better
 For Tiers 1 and 2, the choice is Alta/Snowbird or Jackson Hole Mountain Resort. Grand Targhee
 enters the comparison once a Jackson trip is planned. At COMMIT, a second forecaster gets the
 inputs without seeing the first call. Both forecasts go on record. If the verdicts differ or totals diverge by more than a third,
-the brief explains why.
+the update explains why.
 
 Official route checks cover the planned drive at COMMIT and again on departure morning.
 Tier 3 uses the evening before and the morning of the trip. Avalanche forecasts and resort
@@ -187,7 +187,7 @@ from resort reports.
 ### From an issued row to a score
 
 1. **Log the forecast.** [`live/forecasts.csv`](live/forecasts.csv) is append-only. Every site amount
-   the brief gives is logged, whatever the amount or the call (from Dec 17 2026; before that, most likely
+   an update gives is logged, whatever the amount or the call (from Dec 17 2026; before that, most likely
    water 0.15 inches or WATCH, plus the three home mountains from Dec 16). The key is `issued | site | start | end | source`. Later issues retain
    their own lead times. Blind forecasts have a separate source.
 2. **Match the observations.** [`score_forecasts.py`](pipeline/score_forecasts.py) sums daily
@@ -238,7 +238,7 @@ start using older guidance. A successful workflow alone does not establish the a
 **Direct reads.** The scan uses NWS discussions from Salt Lake City, Riverton, Boulder and Grand
 Junction, WPC and CPC outlooks, OpenSnow and Jim Steenburgh’s posts. [Additional reads](pipeline/SCAN.md#effort-ladder)
 depend on the storm, including WeatherBell multi-run charts and Seth Linden’s Colorado reports.
-The brief’s **Moved the call** line identifies inputs that changed an amount, date or decision.
+The update’s **Moved the call** line identifies inputs that changed an amount, date or decision.
 
 **Afternoon update.** A second run at 17:17 MT, daily, writes the next ski day first, then whatever the
 12 UTC runs changed. It lists which 12 UTC products arrived. The December 13 update still had the 00 UTC Utah plume.
@@ -282,7 +282,7 @@ those show scored rows.
 | [`TODO.md`](TODO.md) · [`IMPROVE.md`](IMPROVE.md) | Priorities, unresolved findings and proposed tests |
 | [`playbook/`](playbook/) | Decision procedure, patterns, model trust, [sources](playbook/sources.md), site notes and forecaster scorecards |
 | [`cases/`](cases/) | Historical cycles, [phase index builder](cases/build_index.py), [lint checks](cases/lint_cases.py) and archived 700 hPa guidance |
-| [`live/`](live/) | Briefs and their inputs, storm logs, season notes, radar and forecast history |
+| [`live/`](live/) | The app's words, saved updates, storm logs, season notes, forecast history; the briefs and radar log to Dec 24 2026 |
 | [`pipeline/`](pipeline/) · [`.github/workflows/`](.github/workflows/) | Scheduled procedures, data collection, [rarity](pipeline/RARITY.md), scoring and workflow configuration |
 | [`CLAUDE.md`](CLAUDE.md) · [`PROJECT_INSTRUCTIONS.md`](PROJECT_INSTRUCTIONS.md) | Session instructions and responsibilities |
 | [`docs/img/`](docs/img/) | SVG diagrams and their Python generators |

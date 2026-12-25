@@ -119,7 +119,7 @@ def headings(main):
 
 
 def brief_done(main):
-    """live/states.md or live/overview.md has a section dated after the newest brief: the brief has stopped (Jan 3 2027), so its old lines are nobody's to fix."""
+    """live/states.md or live/overview.md has a section dated after the newest brief: the brief has stopped (after Dec 24 2026), so its old lines are nobody's to fix."""
     day = max((p.stem for p in main.glob("live/briefs/????-??-??.md")), default="")
     return any(d > day for d, _ in ad.dated(main))
 
@@ -134,7 +134,7 @@ def radar(main):
     text = ad.sections(path.read_text(encoding="utf-8")).get("On the radar", "")
     if path.stem == "2026-12-23":          # one bullet from before this check; that brief is not edited
         text = re.sub(r"^- \*\*Chrome check:\*\*.*\n?", "", text, flags=re.M)
-    if text.strip() == "- Nothing ahead.":          # as the brief's assembly writes it on a quiet day (SCAN-NOTES.md, "Side-by-side week")
+    if text.strip() == "- Nothing ahead.":          # as the last briefs had it on a quiet day
         return []
     return bullets(at, text) if text else [f"{at}: the section is missing or empty; {RADAR}"]
 

@@ -7,7 +7,7 @@ name: Data freshness check
 # or the snow-by-the-hour page on flow has stopped being refreshed
 # or the summit wind, lift status or HRRRCast save has stopped
 # or the SNOTEL readings are old though the fetch works, or the score ledgers are no longer copied each day
-# or (once the app is written twice a day) the 10 am or 5:15 pm update is missing
+# or (from Dec 25 2026) the 10 am or 5:15 pm update is missing
 # (pipeline/check_freshness.py).
 # The evening run also fails when a line in today's live files can't be read (pipeline/preflight.py), which the
 # scan checks itself before it pushes: evening only, so a line left unfixed is one red run a day.

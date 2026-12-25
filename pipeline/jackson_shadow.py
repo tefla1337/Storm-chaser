@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Jackson Hole headline shadow: the brief's one labelled line and its forecast-log row (Aybars, Dec 21 2026).
+"""Jackson Hole headline shadow: the update's one labelled line and its forecast-log row (Aybars, Dec 21 2026).
 
 Run by the morning scan (pipeline/SCAN.md, Write step 1), after the day's own rows are appended and before
 issue_record.py. Usage, from the repo root:
   python3 pipeline/jackson_shadow.py [--issued YYYY-MM-DD] [--flow DIR] [--write]
 Reads the flow branch's stored NBM fetches (runs/nbm/*.json; fetched from origin like issue_record.py, or from a
-checkout given with --flow). On a qualifying morning it prints the line for the brief's Jackson section, and with
+checkout given with --flow). On a qualifying morning it prints the line for Wyoming's Why (live/states.md), and with
 --write appends the row to live/forecasts.csv. Otherwise it prints nothing on stdout and says why on stderr:
 no 06z run stored (no row, never another run), or N outside 6 to under 12. --write is refused for any day but
 today (MT), and when a shadow row for that day is already logged.

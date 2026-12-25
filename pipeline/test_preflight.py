@@ -411,11 +411,11 @@ def test_the_pull_request_check():
 def test_every_run_has_it_last_before_the_push():
     scan, five = ((HERE / f).read_text(encoding="utf-8") for f in ("SCAN.md", "SCAN-EARLY.md"))
     finish = scan.split("### Write step 7")[1].split("\n### ")[0]
-    at = [finish.find(x) for x in ("brief_check.py", "`python3 pipeline/save_update.py`", "`python3 pipeline/preflight.py`", "One commit", "Push to `main`")]
+    at = [finish.find(x) for x in ("`python3 pipeline/save_update.py`", "`python3 pipeline/brief_check.py --issued", "`python3 pipeline/preflight.py`", "One commit", "Push to `main`")]
     assert -1 not in at and at == sorted(at), at
     assert "push all the same" in finish and "the script stopping" in finish and "doesn't exist" not in finish
     morning = re.search(r"^14\. .*", scan.split("## Run order")[1], re.M)[0]
-    assert re.search("save, pre-push check, commit", morning), morning
+    assert re.search("save, check, pre-push check, commit", morning), morning
     link = "(#write-step-7-check-save-then-commit)"
     afternoon = scan.split("## The 5:15 pm update")[1].split("\n## ")[0]
     assert link in morning and link in afternoon and "pre-push check](#write-step-7" in scan.split("| Push refused |")[1].split("\n")[0]

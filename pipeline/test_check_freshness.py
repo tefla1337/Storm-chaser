@@ -8,7 +8,12 @@ from check_freshness import (check, check_timer, check_rules_pr, check_cadence, 
                              shortrange_wanted, parse, LIMITS_H, AUTHORS, MIN_DISPATCHES,
                              NOT_STARTED, CADENCE)
 
-cf.sf.STANDING_START = None   # whatever the repo has: the updates check is set where it is tested
+# the written updates: silent through 12:59 pm MT on Dec 25 2026, whatever is missing; then the 10 am one is due at 1 pm, the 5:15 pm one at 8 pm, grading start or not
+for start in (None, datetime(2027, 1, 4).date()):
+    cf.sf.STANDING_START = start
+    for clock, text, bad in (("25T19:59", None, 0), ("25T20:10", None, 1), ("25T20:10", "## Overall (2026-12-24, afternoon)\n", 1), ("25T20:10", "## Overall (2026-12-25)\n", 0),
+                             ("26T04:40", "## Overall (2026-12-25)\n", 1), ("26T04:40", "## Overall (2026-12-25, afternoon)\n", 0)):
+        assert len(cf.check_updates(text, parse(f"2026-12-{clock}:00Z"))[1]) == bad, (start, clock, text)
 now = parse("2026-12-17T16:00:00Z")
 fresh = {b: now - timedelta(hours=1) for b in LIMITS_H}
 lines, stale = check(fresh, now)
@@ -483,7 +488,7 @@ cf.copies_stamp = lambda when: "2026-12-14T15:00Z\n"
 assert run(snap(ago(hours=1)))[0] == 1                                           # and a score ledger copy over three days old
 cf.copies_stamp = lambda when: "2026-12-14T16:00Z\n"
 assert run(snap(ago(hours=1)))[0] == 0
-cf.overview_text, cf.sf.STANDING_START = lambda: "## Overall (2026-12-15)\n", (now - timedelta(days=2)).date()
+cf.overview_text, cf.NO_BRIEF_FROM = lambda: "## Overall (2026-12-15)\n", "2026-12-15"
 assert run(snap(ago(hours=1)))[0] == 1                                           # and, once it is on, a missing written update
 cf.overview_text = lambda: "## Overall (2026-12-17, afternoon)\n"
 assert run(snap(ago(hours=1)))[0] == 0

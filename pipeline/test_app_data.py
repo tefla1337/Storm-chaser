@@ -410,13 +410,13 @@ def test_the_old_words_note():
                    words.format("5:15 pm", "the 10 am update on 2027-01-03, about 22 hours ago"), "", words.format("10 am", "the 5:15 pm update on 2027-01-03, about 20 hours ago"),
                    "", words.format("5:15 pm", "the 10 am update on 2027-07-01, about 10 hours ago")], got
     import check_freshness as cf
-    keep, cf.sf.STANDING_START = cf.sf.STANDING_START, dt.date(2027, 1, 3)
+    keep, cf.NO_BRIEF_FROM = cf.NO_BRIEF_FROM, "2027-01-03"
     try:
         for (when, last), note in zip(cases, got):
             text = f"## Overall ({last[0]}{', afternoon' if last[1] == 'pm' else ''})\n" if last else "intro\n"
             assert bool(cf.check_updates(text, dt.datetime.fromisoformat(when.replace("Z", "+00:00")))[1]) == bool(note), (when, last)
     finally:
-        cf.sf.STANDING_START = keep
+        cf.NO_BRIEF_FROM = keep
 
 
 def test_old_model_runs_are_named_not_shown():

@@ -53,10 +53,11 @@ GitHub's failed-run email):
    2 cannot see it. Also fails on hours/page-failed, which that script leaves when it could not build the page. A folder that
    does not exist yet is "not started" until HOURS_STARTS.
 
-8. The two written updates (off while score_forecasts.STANDING_START is None): the newest update live/overview.md on main names (`## Overall
+8. The two written updates (from rules_check.NO_BRIEF_FROM, Dec 25 2026: first due 1 pm MT that day): the newest update live/overview.md on main names (`## Overall
    (YYYY-MM-DD)` = 10 am, `(YYYY-MM-DD, afternoon)` = 5:15 pm) must be the newest one due: the 10 am one from 1 pm MT, the 5:15 pm one from 8 pm
    (score_forecasts.UPDATE_DUE; the web app's own note uses the same hours). The 04:40 UTC dispatch (9:40 pm MST) sees a missed 5:15 pm. A missed 10 am
-   is seen only by a run between 1 pm and the 5:15 pm update: the 20:10 UTC one (1:10 pm MST).
+   is seen only by a run between 1 pm and the 5:15 pm update: the 20:10 UTC one (1:10 pm MST). That run needs cron-job.org (TODO.md) or GitHub's own cron,
+   which may skip it; then a missed 10 am is not emailed.
 9. Summit wind and lift status (Dec 23 2026; summit_wind.py, branch summit-wind): a resort's feed not read for LIFTS_LIMIT_H, or no
    new hour of station wind read for WIND_LIMIT_H (a fill of old hours does not count), or no whole HRRRCast run that started in the last
    CAST_LIMIT_H. A failing feed does not
@@ -72,6 +73,7 @@ from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
 import score_forecasts as sf
+from rules_check import NO_BRIEF_FROM
 import shortrange_save as srs
 import snow_hours
 import summit_wind
@@ -434,7 +436,7 @@ def check_summit(saved, now):
 def check_updates(text, now):
     """text: live/overview.md on main, or None if unreadable. Returns (lines, failing)."""
     due = sf.update_due(now)
-    if sf.STANDING_START is None or due[0] < sf.STANDING_START.isoformat():
+    if due[0] < NO_BRIEF_FROM:
         return [], []
     name = lambda u: f"{u[0]} {'10 am' if u[1] == 'am' else '5:15 pm'}"   # noqa: E731
     done = sf.update_written(text)
@@ -677,7 +679,7 @@ def main(now=None):
     h_lines, h_bad = check_hours(hours_names(), now)
     w_lines, w_bad = check_summit(summit_saved(), now)
     k_lines, k_bad = check_copies(copies_stamp(now), now)
-    e_lines, e_bad = check_updates(overview_text() if sf.STANDING_START else None, now)
+    e_lines, e_bad = check_updates(overview_text() if sf.update_due(now)[0] >= NO_BRIEF_FROM else None, now)
     print("\n".join(t_lines + d_lines + s_lines + p_lines + c_lines + u_lines + r_lines + h_lines + w_lines + k_lines + e_lines))
     if t_bad:
         print("\nThe outside timer seems to have stopped: check the cron-job.org jobs (enabled? History page "

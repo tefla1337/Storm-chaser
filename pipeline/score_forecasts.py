@@ -818,7 +818,7 @@ definition above and no forecasts.csv row.
     a scored site); worth (1-5, his own number, blank if not skied); note; the rest blank. One per day asked about or
     skied. No answer = no row. Asked-about days: a GO's best_day; a WATCH's best_day, or every day of its window
     when blank. Asks start in the first brief after the day (after he could have skied it); the dated briefs in
-    live/briefs/ are the record of asks. An asked-about day with no answer row 7 days after it is "missing": counted,
+    live/briefs/ (through Dec 24 2026) and the saved updates are the record of asks. An asked-about day with no answer row 7 days after it is "missing": counted,
     never guessed or filled from a later brief's guess. The check-in also names a "missed day" (below) and his answer
     gets a row; with none, that day is "unknown" there, never "missing" here.
   Final call for a day D: the last call row for that region with D in ski_from..ski_to, issued before the region's
