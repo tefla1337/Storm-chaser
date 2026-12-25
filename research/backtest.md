@@ -3657,7 +3657,7 @@ The chart's snow ratios at Alta come down with the inches, so more days read "de
 
 ## Can the 15-day chart's storm sizes and odds be made better? (PLAN §25, Dec 24 2026)
 
-**What it changes: nothing on the chart, and it says where not to spend time.** Thirteen changes to how the chart turns the European and American ensembles into amounts and odds were tried one at a time on four winters, by rules fixed and reviewed first (scored once, commit 7b57cda). None was kept. For storms 3 to 11 days out the recipe is about as good as these can make it; what is left of the miss is the forecast itself.
+**What it changes: nothing on the chart, and it says where not to spend time.** Thirteen changes to how the chart turns the European and American ensembles into amounts and odds were tried one at a time on four winters, by rules fixed and reviewed first (scored once, commit 7b57cda). None was kept. For storms 3 to 11 days out none of them made it measurably better, and its miss is about what an honest chart would get by luck (below), so most of it looks to be the forecast itself.
 
 | | The chart | Always quoting the usual | A chart whose odds were exactly right (invented gauges, 24 sets) |
 |---|---|---|---|
@@ -3681,6 +3681,8 @@ The last column was worked out after the result, as a description: the chart sit
 | One factor to December, one from January | -0.2% (-0.7 to 0.2) | 0 | -0.3% |
 | A factor by 500 mb wind direction | -0.5% (-1.5 to 0.4) | 0 | -1.4% |
 
+More members alone lower the size score by up to about 1.3% (§25), so all of the shifted days' +0.3% could be that; yesterday's run and the share of the usual lost even with it.
+
 | Change to the odds only | Odds | Winters |
 |---|---|---|
 | The mark for "big" moved | -0.2% (-1.8 to 1.1) | 2 |
@@ -3689,8 +3691,8 @@ The last column was worked out after the result, as a description: the chart sit
 
 **The one near miss is the European.** Better in all four winters, and it missed the 1% bar. It is worth about 0.03" of the 2.7" size miss at Jackson over three days and 0.01" of 4.3" at Alta (water at 13.5 to 1). By the rules it is dropped, and it isn't worth a change on its own: today's chart also has the AI ensemble as a third, and nothing here says how much that should count.
 
-**What it settles for now.** Three things that looked worth building from earlier reads don't help the amounts here: a factor by wind direction, one for each half of the season, one for each distance. Fitted on three winters, none of them made the fourth reliably better.
-**It bears a little on Alta's tenth from January 1 (section above, §22).** In the ensembles' own water at Alta, after the chart's factors, what fell over what was forecast is 0.99 from January on and 1.00 before (a description, worked out after the result; by winter 0.81 to 1.11 and 0.56 to 1.38). So the forecasts don't dry out after New Year. The tenth rests on how Utah's own page reads, which this didn't test, and its Jan 23 and Apr 30 checks stand.
+**What it suggests for now.** Three things that looked worth building from earlier reads showed no gain for the amounts here: a factor by wind direction, one for each half of the season, one for each distance. Fitted on three winters, none of them made the fourth reliably better.
+**It bears a little on Alta's tenth from January 1 (section above, §22).** In the ensembles' own water at Alta, after the chart's factors, what fell over what was forecast is 0.99 from January on and 1.00 before (a description, worked out after the result; by winter 0.81 to 1.11 and 0.56 to 1.38). So these four winters show no drying after New Year, but they could not see one of a tenth: January on over before is 0.99, 95% range about 0.75 to 1.37. The tenth rests on how Utah's own page reads, which this didn't test, and its Jan 23 and Apr 30 checks stand.
 
 **The two winters set aside, 2022-23 and 2025-26, were not read.** With nothing kept there was nothing to check, so they stay as fresh as they were for the next round. This is the one step not done as §25 lists it.
 
