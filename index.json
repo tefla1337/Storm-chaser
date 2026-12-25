@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-25T07:11+00:00",
- "mb": 103.8,
+ "updated": "2026-12-25T09:11+00:00",
+ "mb": 103.9,
  "max_mb": 800,
  "full": false,
  "files": {
@@ -127,6 +127,7 @@
   "flow/ecmwf_aifs025_ensemble/2026122400.json": "4f4863539ed0976f",
   "flow/ecmwf_aifs025_ensemble/2026122406.json": "57775ed3556f5714",
   "flow/ecmwf_aifs025_ensemble/2026122412.json": "c77bbbd46ee1f03c",
+  "flow/ecmwf_aifs025_ensemble/2026122500.json": "3920e1cb6beff151",
   "flow/ecmwf_ifs025_ensemble/2026121212.json": "d1c199fd57244f23",
   "flow/ecmwf_ifs025_ensemble/2026121300.json": "077cc05d3d7d3306",
   "flow/ecmwf_ifs025_ensemble/2026121306.json": "ce568d2d9a054b5d",
@@ -888,6 +889,7 @@
     "flow/ecmwf_aifs025_ensemble/2026122400.json",
     "flow/ecmwf_aifs025_ensemble/2026122406.json",
     "flow/ecmwf_aifs025_ensemble/2026122412.json",
+    "flow/ecmwf_aifs025_ensemble/2026122500.json",
     "flow/ecmwf_ifs025_ensemble/2026122000.json",
     "flow/ecmwf_ifs025_ensemble/2026122006.json",
     "flow/ecmwf_ifs025_ensemble/2026122012.json",
@@ -987,6 +989,7 @@
     "flow/ecmwf_aifs025_ensemble/2026122400.json": "cycle",
     "flow/ecmwf_aifs025_ensemble/2026122406.json": "issued",
     "flow/ecmwf_aifs025_ensemble/2026122412.json": "cycle",
+    "flow/ecmwf_aifs025_ensemble/2026122500.json": "cycle",
     "flow/ecmwf_ifs025_ensemble/2026122000.json": "cycle",
     "flow/ecmwf_ifs025_ensemble/2026122006.json": "issued",
     "flow/ecmwf_ifs025_ensemble/2026122012.json": "cycle",
