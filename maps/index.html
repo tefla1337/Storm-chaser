@@ -257,10 +257,12 @@ const img=u=>new Promise((y,n)=>{const i=new Image();i.onload=()=>y(i);i.onerror
 
 /* Camera: looks at ctl.target. Tilt, distance and target are kept in range here. */
 function controls(){const c={target:new THREE.Vector3(),
- update(){const v=cam.position.clone().sub(c.target),q=new THREE.Spherical().setFromVector3(v),t=c.target;q.phi=Math.min(1.5,Math.max(.002,q.phi));q.radius=Math.min(16000,Math.max(FINE.list?80:200,q.radius));
+ update(){const v=cam.position.clone().sub(c.target),q=new THREE.Spherical().setFromVector3(v),t=c.target;q.phi=Math.min(1.5,Math.max(.002,q.phi));q.radius=Math.min(16000,Math.max(20,q.radius));
   if(M){t.x=Math.min(M.R.w,Math.max(0,t.x));t.z=Math.min(M.R.h,Math.max(0,t.z))}cam.position.copy(t).add(v.setFromSpherical(q));cam.lookAt(t)},
  getAzimuthalAngle(){return Math.atan2(cam.position.x-c.target.x,cam.position.z-c.target.z)}};return c}
 /* 3D scene */
+// On a phone, while fingers move the map (and a quarter second after), finer squares wait and the picture is drawn a little coarser, so it keeps up
+let HAND=0,MOVED=-1e9,idle=0,pace=0,coarse=1.5;const PHONE=matchMedia('(pointer:coarse)').matches,moving=()=>PHONE&&performance.now()-MOVED<(HAND?3000:250),touched=n=>{HAND=n;MOVED=performance.now()},settle=()=>{if(!idle)idle=setTimeout(()=>{idle=0;moving()?settle():ask()},270)};
 const box=$('map');let R3,scene,cam,ctl,mat,mesh,gl=true;
 try{R3=new THREE.WebGLRenderer({antialias:true,alpha:true});R3.setPixelRatio(Math.min(devicePixelRatio,2));box.insertBefore(R3.domElement,$('lab'));
  scene=new THREE.Scene();cam=new THREE.PerspectiveCamera(38,1,8,40000);ctl=controls();
@@ -351,7 +353,7 @@ let PLUME=false;const legend=()=>key(),FLOW=(()=>{if(!gl)return{wake(){},load(){
  function note(){const W=windNow();$('mvs').textContent=!st.v||!F?'':!W?X?HX<0&&st.c>0&&st.c<4?EM?'Press Play to see the wind move, hour by hour.':'Pick Wind or None above to see the blowing snow.':HX<0?'The wind comes from different sides that day, so there is no blowing snow for the whole day. Press Play to watch it hour by hour.':'No wind to draw for this hour.':EM?'No wind to draw for this kind of day.':'Pick Wind above to see the blowing snow.':W.v<9?'Too little wind this hour to move much snow.':'Longer, brighter, faster streaks are where a wind simulation blows harder, stretched so you can see the difference. It doesn’t know whether there is loose snow to move. Lower down, you see soft puffs that go nowhere, because we don’t know the wind’s direction there: at three Jackson weather stations below the top, the simulation missed it by about 90 degrees on average. So don’t use this to find shelter. How high the snow flies off a ridge is our drawing.'}
  let was=null;function wake(){note();const now=!!(st.v&&F&&M&&F.m==M.m&&blows());if(now!=was){was=now;PLUME=now;legend()}if(!F||!M||F.m!=M.m||!M.wind)return;if(still())return freeze();if(on)return;if(!now&&ms.visible){fade=0;ms.visible=false;mt.uniforms.o.value=mat.uniforms.f.value=0;ask()}if(!view||document.hidden||!now)return;on=true;last=0;requestAnimationFrame(run)}
  new IntersectionObserver(e=>{view=e.at(-1).isIntersecting;if(view)wake()}).observe(box);document.addEventListener('visibilitychange',()=>wake());
- return{wake,load,has:m=>F?.m==m,on:()=>was}})();
+ return{wake,load,px:k=>{mt.uniforms.x.value*=k},has:m=>F?.m==m,on:()=>was}})();
 function hAt(x,z){const y=FINE.at(x,z);return y==null?hBase(x,z):y}
 function hBase(x,z){const R=M.R,i=Math.min(R.nx-1.001,Math.max(0,x/R.cs-.5)),j=Math.min(R.ny-1.001,Math.max(0,z/R.cs-.5)),a=i|0,b=j|0,u=i-a,v=j-b,h=M.h,w=R.nx,o=b*w+a;return(h[o]*(1-u)+h[o+1]*u)*(1-v)+(h[o+w]*(1-u)+h[o+w+1]*u)*v}
 const inn=(x,z)=>x>=0&&z>=0&&x<=M.R.w&&z<=M.R.h;
@@ -366,41 +368,45 @@ const FINE=(()=>{const T=768,small=matchMedia('(pointer:coarse)').matches,MAX=sm
  const tx=(c,rgb)=>{const t=c.getContext?new THREE.CanvasTexture(c):new THREE.Texture(c);if(rgb)t.format=THREE.RGBFormat;t.anisotropy=Math.min(8,R3.capabilities.getMaxAnisotropy());t.needsUpdate=true;return t},key=(i,j)=>i+'_'+j;
  // phones keep a smaller copy of each picture
  const fit=i=>{if(!small)return i;const c=document.createElement('canvas');c.width=i.width*.6;c.height=i.height*.6;c.getContext('2d').drawImage(i,0,0,c.width,c.height);return c};
+ const rest=()=>new Promise(y=>{const t=()=>moving()?setTimeout(t,80):requestAnimationFrame(()=>setTimeout(y));t()}),gnd=()=>st.g,kk=()=>st.g+','+(M&&M.bk),pic=u=>img(u).then(i=>i.decode?i.decode().then(()=>i,()=>i):i);
  const name=(q,x)=>`${S.m}-t${q.i}_${q.j}-${x}`;
  function at(x,z){const F=S&&L.get(key(x/T|0,z/T|0));if(!F||x<0||z<0)return null;const w=F.w/2+1,a=Math.min(w-2,(x-F.x)/2|0),b=Math.min(F.h/2-1,(z-F.y)/2|0),u=(x-F.x)/2-a,v=(z-F.y)/2-b,h=F.H,o=b*w+a;return(h[o]*(1-u)+h[o+1]*u)*(1-v)+(h[o+w]*(1-u)+h[o+w+1]*u)*v}
  // the coarse ground is cut away under a loaded square, and a square eases into it along the sides that have no loaded neighbour
  function join(){if(!S)return;const d=mask.image.data;d.fill(0);for(const F of L.values()){d[(F.j*S.nx+F.i)*4]=255;const n=(i,j)=>L.has(key(i,j))?0:1;F.mat.uniforms.nb.value.set(n(F.i-1,F.j),n(F.i+1,F.j),n(F.i,F.j-1),n(F.i,F.j+1))}mask.needsUpdate=true;ask()}
  function free(F,never){if(!never)TREES.seat(F,1);scene.remove(F.mesh);F.mesh.geometry.dispose();for(const k of['pt','pd','pm'])F.mat.uniforms[k].value.dispose();F.mat.dispose()}
- function drop(){seq++;busy2=0;last='';for(const F of L.values())free(F);L.clear();S=null;list=new Map;if(gl){mat.uniforms.tn.value.set(0,0);close(0)}$('fineN').hidden=true}
+ function drop(){seq++;busy2=0;last='';for(const F of L.values())free(F,1);L.clear();S=null;list=new Map;if(gl){mat.uniforms.tn.value.set(0,0);close(0)}$('fineN').hidden=true}
  const close=y=>{cam.near=y?8:20;cam.updateProjectionMatrix()};
  async function open(){drop();if(!gl)return;const m=M.m,n=seq,j=await fetch(m+'-tiles.json').then(r=>r.ok?r.json():null).catch(()=>null);if(!j||n!=seq||!M||M.m!=m)return;const nx=Math.ceil(M.R.w/T),ny=Math.ceil(M.R.h/T);S={m,nx,ny,sn:j.sn};for(const[i,k,w,h,lo,r]of j.t)list.set(key(i,k),{i,j:k,x:i*T,y:k*T,w,h,lo,r});
   if(mask)mask.dispose();mask=new THREE.DataTexture(new Uint8Array(nx*ny*4),nx,ny,THREE.RGBAFormat);mask.needsUpdate=true;mat.uniforms.tm.value=mask;mat.uniforms.tn.value.set(M.R.w/T/nx,M.R.h/T/ny);close(1);$('fineN').hidden=false;ask()}
- async function load(q){const me=M,n=seq,k0=me.lit;const g=await Promise.all([img(name(q,'h.png')),q.r?img(name(q,'rock.webp')):null,img(name(q,k0+'.webp'))]).catch(()=>null);if(n!=seq||M!=me)return;if(!g){q.try=(q.try||0)+1;if(q.try>2)q.bad=1;last='';return}
+ async function load(q){const me=M,n=seq,k0=me.lit;const g=await Promise.all([pic(name(q,'h.png')),q.r?pic(name(q,'rock.webp')):null,pic(name(q,k0+'.webp'))]).catch(()=>null),ok=async()=>{await rest();return n==seq&&M==me};if(!await ok())return;if(!g){q.try=(q.try||0)+1;if(q.try>2)q.bad=1;last='';return}
   const w=q.w/2+1,h=q.h/2+1,c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(g[0],0,0);const p=x.getImageData(0,0,w,h).data,H=new Float32Array(w*h);for(let i=0;i<H.length;i++)H[i]=q.lo+(p[i*4]*256+p[i*4+1])*.02;
-  let rk=null;if(g[1]){rk=fit(g[1]);if(!rk.getContext){rk=document.createElement('canvas');rk.width=g[1].width;rk.height=g[1].height;rk.getContext('2d').drawImage(g[1],0,0)}const y=rk.getContext('2d'),d=y.getImageData(0,0,rk.width,rk.height),D=d.data;for(let i=0;i<D.length;i+=4){D[i+3]=D[i]*.86;D[i]=104;D[i+1]=99;D[i+2]=95}y.putImageData(d,0,0)}
-  const li=fit(g[2]),F={...q,H,rk,ph:null,lit:k0,cv:document.createElement('canvas'),mk:document.createElement('canvas')};F.cv.width=li.width;F.cv.height=li.height;F.mk.width=li.width>>1;F.mk.height=li.height>>1;
+  if(!await ok())return;let rk=null;if(g[1]){rk=fit(g[1]);if(!rk.getContext){rk=document.createElement('canvas');rk.width=g[1].width;rk.height=g[1].height;rk.getContext('2d').drawImage(g[1],0,0)}const y=rk.getContext('2d'),d=y.getImageData(0,0,rk.width,rk.height),D=d.data;for(let i=0;i<D.length;i+=4){D[i+3]=D[i]*.86;D[i]=104;D[i+1]=99;D[i+2]=95}y.putImageData(d,0,0)}
+  if(!await ok())return;const li=fit(g[2]);if(!await ok())return;const F={...q,H,rk,ph:null,lit:k0,cv:document.createElement('canvas'),mk:document.createElement('canvas')};F.cv.width=li.width;F.cv.height=li.height;F.mk.width=li.width>>1;F.mk.height=li.height>>1;
   const st=small?2:1,ax=[0],ay=[0];for(let i=0;i<w-1;i+=st)ax.push(i);ax.push(w-1,w-1);for(let j=0;j<h-1;j+=st)ay.push(j);ay.push(h-1,h-1);const A=ax.length,B=ay.length,V=new Float32Array(A*B*3),U=new Float32Array(A*B*2),K=new Float32Array(A*B*3),I=new Uint32Array((A-1)*(B-1)*6);let o=0,z=0;
   // a short skirt hangs from the edge, so no gap shows beside coarser ground
   for(let b=0;b<B;b++)for(let a=0;a<A;a++,o++){const X=q.x+ax[a]*2,Z=q.y+ay[b]*2,dn=!a||!b||a==A-1||b==B-1?12:0;V[o*3]=X;V[o*3+1]=H[ay[b]*w+ax[a]]-dn;V[o*3+2]=Z;U[o*2]=X/me.R.w;U[o*2+1]=1-Z/me.R.h;K[o*3]=hBase(X,Z)-dn;K[o*3+1]=ax[a]*2/q.w;K[o*3+2]=ay[b]*2/q.h;if(a<A-1&&b<B-1){I[z++]=o;I[z++]=o+A;I[z++]=o+1;I[z++]=o+1;I[z++]=o+A;I[z++]=o+A+1}}
   const G=new THREE.BufferGeometry;G.setAttribute('position',new THREE.BufferAttribute(V,3));G.setAttribute('uv',new THREE.BufferAttribute(U,2));G.setAttribute('g',new THREE.BufferAttribute(K,3));G.setIndex(new THREE.BufferAttribute(I,1));
   const N=F.mat=new THREE.ShaderMaterial({side:THREE.DoubleSide,extensions:{derivatives:true},vertexShader:mat.vertexShader,fragmentShader:mat.fragmentShader});N.uniforms={...mat.uniforms,pt:{value:tx(F.cv)},pm:{value:tx(F.mk)},pd:{value:tx(li,1)},po:{value:1},nb:{value:new THREE.Vector4(1,1,1,1)},tn:{value:new THREE.Vector2()}};F.mesh=new THREE.Mesh(G,N);
-  await draw2(F);if(n!=seq||M!=me){free(F,1);return}
+  // drawn again if the ground or the run colors were switched meanwhile; its pictures go to the graphics chip one at a time
+  let b;do{b=kk();await draw2(F,1);for(const k of['pd','pt','pm']){if(!await ok()){free(F,1);return}R3.initTexture(N.uniforms[k].value)}if(!await ok()){free(F,1);return}}while(b!==kk()||F.g!==gnd())
   L.set(key(q.i,q.j),F);scene.add(F.mesh);join();TREES.seat(F);light()}
  // one square's ground, rock or photo, and run lines. While its photo is on the way, or if it never comes, the wide photo stays
- async function draw2(F){const me=M,m=me.m;if(st.g&&!F.ph&&!F.nop){F.ph=await img(`${m}-t${F.i}_${F.j}-photo.webp`).then(fit).catch(()=>{F.nop=1;return null});if(M!=me)return}
-  if(!st.g)F.ph=null;
+ async function draw2(F,slow){F.g=st.g;const me=M,m=me.m;if(st.g&&!F.ph&&!F.nop){F.ph=await img(`${m}-t${F.i}_${F.j}-photo.webp`).then(fit).catch(()=>{F.nop=1;return null});if(M!=me)return}
+  if(!st.g)F.ph=null;F.g=st.g;
   const c=F.cv,x=c.getContext('2d'),k=c.width/F.w,o={s:k,x:F.x,y:F.y,q:.34},rated=LY().c==3;x.setTransform(1,0,0,1,0,0);
-  if(st.g&&F.ph)x.drawImage(F.ph,0,0,c.width,c.height);else if(st.g){const b=me.base[1],sx=b?b.width/me.R.w:0,sy=b?b.height/me.R.h:0;if(b)x.drawImage(b,F.x*sx,F.y*sy,F.w*sx,F.h*sy,0,0,c.width,c.height)}else{x.fillStyle='rgb(244,248,253)';x.fillRect(0,0,c.width,c.height);if(F.rk)x.drawImage(F.rk,0,0,c.width,c.height)}lines(x,0,0,rated,o);
+  if(st.g&&F.ph)x.drawImage(F.ph,0,0,c.width,c.height);else if(st.g){const b=me.base[1],sx=b?b.width/me.R.w:0,sy=b?b.height/me.R.h:0;if(b)x.drawImage(b,F.x*sx,F.y*sy,F.w*sx,F.h*sy,0,0,c.width,c.height)}else{x.fillStyle='rgb(244,248,253)';x.fillRect(0,0,c.width,c.height);if(F.rk)x.drawImage(F.rk,0,0,c.width,c.height)}lines(x,0,0,rated,o);if(slow){await rest();if(M!=me)return}
   const y=F.mk.getContext('2d');y.setTransform(1,0,0,1,0,0);y.clearRect(0,0,F.mk.width,F.mk.height);lines(y,0,0,rated,{...o,s:F.mk.width/F.w});F.mat.uniforms.pt.value.needsUpdate=F.mat.uniforms.pm.value.needsUpdate=true;ask()}
  function paint(){for(const F of L.values())draw2(F)}
+ // squares that were drawn for the other ground, after a quick switch there and back
+ function stale(){for(const F of L.values())if(F.g!==st.g)draw2(F)}
  async function light(){if(!M)return;const me=M,k=me.lit,n=++lk;await Promise.all([...L.values()].filter(F=>F.lit!=k).map(async F=>{const i=await img(name(F,k+'.webp')).catch(()=>null);if(!i||n!=lk||M!=me||me.lit!=k||!L.has(key(F.i,F.j)))return;F.lit=k;const u=F.mat.uniforms.pd;u.value.dispose();u.value=tx(fit(i),1);ask()}))}
  // which squares: those near the line from the camera to the spot it turns around, nearest first
- function near(){if(!S||!M||!M.lit||!list.size)return;const p=cam.position,t=ctl.target,sig=[p.x,p.y,p.z,t.x,t.z].map(v=>Math.round(v/25)).join()+busy2+L.size;if(sig==last)return;last=sig;const dx=t.x-p.x,dz=t.z-p.z,q2=dx*dx+dz*dz||1,W=[];
+ function near(){if(!S||!M||!M.lit||!list.size)return;if(moving())return settle();const p=cam.position,t=ctl.target,sig=[p.x,p.y,p.z,t.x,t.z].map(v=>Math.round(v/25)).join()+busy2+L.size;if(sig==last)return;last=sig;const dx=t.x-p.x,dz=t.z-p.z,q2=dx*dx+dz*dz||1,W=[];
   for(const[k,q]of list){if(q.bad)continue;const x=q.x+q.w/2,z=q.y+q.h/2,d=Math.hypot(x-p.x,z-p.z,hBase(x,z)-p.y);if(d>FAR)continue;const u=Math.min(1.25,Math.max(0,((x-p.x)*dx+(z-p.z)*dz)/q2));W.push([Math.hypot(x-p.x-dx*u,z-p.z-dz*u)+d*.35,k,q])}
-  W.sort((a,b)=>a[0]-b[0]);const want=W.slice(0,MAX);for(const w of want){if(busy2>1)break;if(L.has(w[1])||w[2].on)continue;
-   if(L.size+busy2>=MAX){const keep=new Set(want.map(w=>w[1]));let f=null,g=-1;for(const[k,F]of L)if(!keep.has(k)){const d=Math.hypot(F.x+F.w/2-t.x,F.y+F.h/2-t.z);if(d>g){g=d;f=k}}if(f==null)break;free(L.get(f));L.delete(f);join()}
+  W.sort((a,b)=>a[0]-b[0]);const want=W.slice(0,MAX);for(const w of want){if(busy2>(small?0:1))break;if(L.has(w[1])||w[2].on)continue;
+   if(L.size+busy2>=MAX){const keep=new Set(want.map(w=>w[1]));let f=null,g=-1;for(const[k,F]of L)if(!keep.has(k)){const d=(W.find(v=>v[1]==k)||[1e9])[0];if(d>g){g=d;f=k}}if(f==null||g<w[0]*1.2+60)break;free(L.get(f));L.delete(f);join()}
    const n=seq;busy2++;w[2].on=1;load(w[2]).catch(e=>{w[2].bad=1;console.log('square',e)}).finally(()=>{w[2].on=0;if(n==seq){busy2--;ask()}})}}
- return{at,drop,open,paint,light,near,get on(){return L.size>0},get n(){return L.size},get sn(){return S?S.sn:0},get list(){return list.size},seat(){for(const F of L.values())TREES.seat(F)}}})();window.FINE=FINE;
+ return{at,drop,open,paint,stale,light,near,get on(){return L.size>0},get n(){return L.size},get sn(){return S?S.sn:0},get list(){return list.size},seat(){for(const F of L.values())TREES.seat(F)}}})();window.FINE=FINE;
 // Trees from the laser scan: groups of about 250 m, thinned and widened with distance so a phone can keep up
 const TREES=(()=>{let G=[],cap=1;const small=matchMedia('(pointer:coarse)').matches,dark={value:0},cl={value:0},sd={value:new THREE.Vector3(.4,.4,.8)};
  if(gl){const k=new THREE.Mesh(new THREE.PlaneGeometry(2,2),new THREE.ShaderMaterial({depthTest:false,depthWrite:false,vertexShader:'varying float y;void main(){y=uv.y;gl_Position=vec4(position.xy,0.,1.);}',fragmentShader:'varying float y;void main(){gl_FragColor=vec4(mix(vec3(220.,236.,247.),vec3(127.,180.,224.),y)/255.,1.);}'}));k.frustumCulled=false;k.renderOrder=-9;scene.add(k)}
@@ -475,7 +481,7 @@ const TREES=(()=>{let G=[],cap=1;const small=matchMedia('(pointer:coarse)').matc
  function sun(){const k=M&&M.lit;cl.value=k=='lit-cloud'?1:0;const h=parseInt((k||'').slice(4));if(h>=0){const q=LIT[M.m][h];sd.value.set(...q)}}
  function cull(){dark.value=mat.uniforms.f.value;SNOW.value=st.g?.3:.8;const on=st.t!==0;F.setFromProjectionMatrix(Z.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse));const near=small?900:2200;for(const q of G){SP.center.copy(q.c);q.m.visible=on&&F.intersectsSphere(SP);if(q.m.visible){const d=cam.position.distanceTo(q.c);q.m.count=Math.ceil(q.n*cap*Math.max(small?.16:.35,Math.min(1,near/d)))}}}
  return{load,cull,sun,seat,get n(){return G.reduce((a,q)=>a+q.n,0)},get shown(){return G.reduce((a,q)=>a+(q.m.visible?q.m.count:0),0)}}})();
-if(gl){const f=R3.render.bind(R3);R3.render=(a,b)=>{b.updateMatrixWorld();b.matrixWorldInverse.copy(b.matrixWorld).invert();FINE.near();TREES.cull();f(a,b)}}window.TREES=TREES;if(location.hostname==='localhost')window.DBG=f=>eval(f);
+if(gl){const f=R3.render.bind(R3);R3.render=(a,b)=>{const full=Math.min(devicePixelRatio,2),mv=moving(),t=performance.now();if(mv){settle();requestAnimationFrame(n=>{const d=n-t;if(d<250){pace+=(d-pace)*.15;if(pace>38)coarse=1.1}})}const z=mv?Math.min(full,coarse):full;if(z!=R3.getPixelRatio()){FLOW.px(z/R3.getPixelRatio());R3.setPixelRatio(z)}b.updateMatrixWorld();b.matrixWorldInverse.copy(b.matrixWorld).invert();FINE.near();TREES.cull();f(a,b)}}window.TREES=TREES;if(location.hostname==='localhost')window.DBG=f=>eval(f);
 async function load(m){const me=++busy,R=D[m];$('load').textContent='Loading the mountain';
  const g=st.g?'photo':'snow',lk0=gl?litNow():'lit-cloud';const[h,b,w,sh]=await Promise.all([img(m+'-h.png'),img(`${m}-${g}.jpg`),img(m+'-wind.png'),img(m+'-'+lk0+'.webp')]);if(me!=busy)return;
  const c=document.createElement('canvas');c.width=R.nx;c.height=R.ny;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(h,0,0);const p=x.getImageData(0,0,R.nx,R.ny).data,H=new Float32Array(R.nx*R.ny);let lo=1e9,hi=0;
@@ -513,17 +519,17 @@ function treeMarks(x,W,H){const m=M;if(st.g||gl&&st.t||!m.tr)return;if(!m.fl){co
 async function paint(){if(!M||M.m!=st.m)return;const m=M,g=st.g,first=!m.bk;if(!m.base[g]){m.base[g]=await img(`${m.m}-${g?'photo':'snow'}.jpg`);if(M!=m||st.g!=g)return}
  const o=LY(),k=lk(o),c=m.cv,x=c.getContext('2d'),W=c.width,H=c.height,bk=[g,o.c==3,sel,sl,st.t].join('|');
  if(gl){if(bk!=m.bk){m.bk=bk;x.drawImage(m.base[g],0,0,W,H);treeMarks(x,W,H);lines(x,W,H,o.c==3);const y=m.mk.getContext('2d');y.clearRect(0,0,m.mk.width,m.mk.height);lines(y,m.mk.width,m.mk.height,o.c==3);mat.uniforms.t.value.needsUpdate=mat.uniforms.mk.value.needsUpdate=true;FINE.paint()}
-  mat.uniforms.c.value=st.l;mat.uniforms.k.value=g?.35:1;ask();if(P==HX&&!playing)await go(k,first);return}
+  FINE.stale();mat.uniforms.c.value=st.l;mat.uniforms.k.value=g?.35:1;ask();if(P==HX&&!playing)await go(k,first);return}
  if(sunny(k)&&!m.sun){await sunImg();if(M!=m||!same(lk(LY()),k))return}
  x.drawImage(m.base[g],0,0,W,H);treeMarks(x,W,H);if(!g){x.globalCompositeOperation='multiply';x.drawImage(m.shade,0,0,W,H);x.globalCompositeOperation='source-over'}const top=Object.entries(k).sort((a,b)=>b[1]-a[1])[0],l=top&&layCv(top[0]);if(l)x.drawImage(l,0,0,W,H);lines(x,W,H,o.c==3);show()}
 function view(k){if(!gl||!M)return;const R=M.R,a=FACE[M.m]/57.3,cx=R.w/2,cz=R.h/2,asp=box.clientWidth/box.clientHeight,t=Math.tan(19/57.3);
  if(k==1){const wide=Math.abs(Math.cos(a))*R.w+Math.abs(Math.sin(a))*R.h,deep=Math.abs(Math.sin(a))*R.w+Math.abs(Math.cos(a))*R.h,d=Math.max(wide/2/t/asp,deep*.42/t)*1.05+deep*.16,p=44/57.3;ctl.target.set(cx,(M.lo+M.hi)/2-60,cz);cam.position.set(cx-Math.sin(a)*d*Math.cos(p),ctl.target.y+d*Math.sin(p),cz+Math.cos(a)*d*Math.cos(p))}
  else{const d=Math.max(R.h/2/t,R.w/2/t/asp)*1.2;ctl.target.set(cx,(M.lo+M.hi)/2,cz);cam.position.set(cx,ctl.target.y+d,cz+d*.002)}ctl.update();ask()}
 // Put the pivot on the ground at the middle of the view. The picture does not change.
-function pivot(){const h=hit(box.clientWidth/2,box.clientHeight/2);if(!h)return;const d=new THREE.Vector3();cam.getWorldDirection(d);const g=new THREE.Vector3(h[0],hAt(...h),h[1]);ctl.target.copy(cam.position).addScaledVector(d,g.sub(cam.position).dot(d));}
+function pivot(){const h=hit(box.clientWidth/2,box.clientHeight/2);if(!h)return;const d=new THREE.Vector3();cam.getWorldDirection(d);const g=new THREE.Vector3(h[0],hAt(...h),h[1]);ctl.target.copy(cam.position).addScaledVector(d,Math.max(FINE.list?PHONE?120:80:200,g.sub(cam.position).dot(d)));}
 function orbit(a,b){const v=cam.position.clone().sub(ctl.target),q=new THREE.Spherical().setFromVector3(v);q.theta+=a;q.phi=Math.min(1.5,Math.max(.002,q.phi+b));cam.position.copy(ctl.target).add(v.setFromSpherical(q));ctl.update();ask()}
 // Zoom, and turn, about a fixed point on the ground
-function about(P,f,a){const r=cam.position.distanceTo(ctl.target);f=Math.min(16000/r,Math.max(200/r,f));for(const v of[cam.position,ctl.target]){v.sub(P).multiplyScalar(f);if(a)v.applyAxisAngle(cam.up,a);v.add(P)}ctl.update();ask()}
+function about(P,f,a){const r=cam.position.distanceTo(ctl.target);f=Math.min(Math.max(1,16000/r),Math.max(Math.min(1,(FINE.list?PHONE?120:80:200)/r),f));for(const v of[cam.position,ctl.target]){v.sub(P).multiplyScalar(f);if(a)v.applyAxisAngle(cam.up,a);v.add(P)}ctl.update();ask()}
 const rayAt=(x,y)=>new THREE.Vector3(x/box.clientWidth*2-1,1-y/box.clientHeight*2,.5).unproject(cam).sub(cam.position).normalize();
 const ground=(x,y)=>{const h=hit(x,y);return h?new THREE.Vector3(h[0],hAt(...h),h[1]):null};
 // Slide the map so that point P sits under the pointer
@@ -551,7 +557,7 @@ function comp(){const a=gl?ctl.getAzimuthalAngle()*57.3:0,i=Math.min(22,Math.max
  arrow=(f,g)=>{const p=f(A),q=f(B);if(p==null&&q==null)return'';const d=p==null?q:q==null?p:swing(p,q,u);return`<g transform="rotate(${d})" opacity="${p==null?u:q==null?1-u:1}">${g}</g>`};
  $('comp').innerHTML=`<circle r="40" fill="#12382ee0"/><g transform="rotate(${a})"><text y="-27" fill="#fff" font-size="14" font-weight="700" text-anchor="middle">N</text>${N?`<g transform="rotate(${N.a}) scale(${Math.min(1.3,.5+N.v/40)})"><path d="M0-17V13M-8 6L0 15L8 6" fill="none" stroke="#ffd400" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/></g>`:''}${arrow(W,'<path d="M0-17V13M-8 6L0 15L8 6" fill="none" stroke="#ffd400" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>')}${arrow(S,'<circle cy="-26" r="8" fill="#ffd400"/><path d="M0-14V8M-5 2L0 9L5 2" fill="none" stroke="#ffd400" stroke-width="3"/>')}</g>`;dial()}
 function show(){if(!M)return;const w=box.clientWidth,h=box.clientHeight;if(!w||!h)return;
- if(gl){if(inn(cam.position.x,cam.position.z)){const f=hAt(cam.position.x,cam.position.z)+25;if(cam.position.y<f)cam.position.y=f}
+ if(gl){if(inn(cam.position.x,cam.position.z)){const f=hAt(cam.position.x,cam.position.z)+25;if(cam.position.y<f){ctl.target.y+=f-cam.position.y;cam.position.y=f}}
   FLOW.wake();R3.render(scene,cam)}else{let c=box.querySelector('canvas');if(c!=M.cv){if(c)c.remove();box.insertBefore(M.cv,$('lab'));M.cv.style.objectFit='contain'}}
  const B=[],o=[],R=M.R,free=b=>b[0]>2&&b[1]>2&&b[2]<w-2&&b[3]<h-2&&!B.some(q=>b[0]<q[2]&&b[2]>q[0]&&b[1]<q[3]&&b[3]>q[1]);
  const bb=box.getBoundingClientRect();box.querySelectorAll('button,#comp,#sky').forEach(e=>{const r=e.getBoundingClientRect();B.push([r.left-bb.left-3,r.top-bb.top-3,r.right-bb.left+3,r.bottom-bb.top+3])});
@@ -601,15 +607,15 @@ if(gl){const on=new Map();let g=null,lastTap=null,fr=0;const two=()=>{const[a,b]
  box.addEventListener('contextmenu',e=>e.preventDefault());
  box.addEventListener('pointerdown',e=>{if(!M||e.target.closest('button'))return;const p=xy(e);
   if(e.pointerType=='mouse'){const s=e.button==1||e.button==2||e.shiftKey||e.ctrlKey||e.metaKey;on.clear();on.set(e.pointerId,p);start();if(s){dn=null;g={m:'spin',l:p}}if(e.button==1)e.preventDefault()}
-  else{on.set(e.pointerId,p);if(on.size>2){on.clear();g=null;return}if(on.size==2)dn=null;start()}box.setPointerCapture&&box.setPointerCapture(e.pointerId)});
- box.addEventListener('pointermove',e=>{if(!on.has(e.pointerId)||!g||!M)return;const p=xy(e);on.set(e.pointerId,p);
+  else{on.set(e.pointerId,p);touched(on.size);if(on.size>2){on.clear();touched(0);g=null;return}if(on.size==2)dn=null;start()}box.setPointerCapture&&box.setPointerCapture(e.pointerId)});
+ box.addEventListener('pointermove',e=>{if(!on.has(e.pointerId)||!g||!M)return;const p=xy(e);on.set(e.pointerId,p);if(e.pointerType!='mouse')touched(on.size);
   if(g.m=='spin'){orbit(-(p[0]-g.l[0])*.006,-(p[1]-g.l[1])*.005);g.l=p;return}
   if(g.m=='move'){if(g.P&&(!dn||Math.hypot(p[0]-dn[0],p[1]-dn[1])>6))slide(g.P,...p);return}
   if(on.size==2&&!fr)fr=requestAnimationFrame(pair)});
  const pair=()=>{fr=0;if(on.size!=2||!g||!M||!g.s)return;const t=two();let da=t.a-g.l.a;da=Math.atan2(Math.sin(da),Math.cos(da));
   if(!g.m){let A=t.a-g.s.a;A=Math.atan2(Math.sin(A),Math.cos(A));if(Math.abs(Math.log(t.d/g.s.d))>.09||Math.abs(A)>.14)g.m='pinch';else if(Math.abs(t.y-g.s.y)>16&&Math.abs(t.y-g.s.y)>1.5*Math.abs(t.x-g.s.x))g.m='tilt';else if(Math.hypot(t.x-g.s.x,t.y-g.s.y)>16)g.m='pinch';if(!g.m)return;if(g.m=='pinch'){g.l=t;return}}
   if(g.m=='tilt')orbit(0,-(t.y-g.l.y)*.006);else{about(g.P,g.l.d/t.d,da);slide(g.P,t.x,t.y)}g.l=t};
- const end=e=>{if(!on.delete(e.pointerId))return;if(on.size)start();else{g=null;if(M)pivot()}};
+ const end=e=>{if(!on.delete(e.pointerId))return;if(e.pointerType!='mouse'){touched(on.size);settle()}if(on.size)start();else{g=null;if(M)pivot()}};
  box.addEventListener('pointerup',e=>{const tap=dn&&on.size==1&&Math.hypot(xy(e)[0]-dn[0],xy(e)[1]-dn[1])<=6?xy(e):null;end(e);const now=performance.now();
   if(tap&&lastTap&&now-lastTap.t<320&&Math.hypot(tap[0]-lastTap.p[0],tap[1]-lastTap.p[1])<24){const P=ground(...tap);if(P)about(P,.5,0);lastTap=null}else lastTap=tap&&{t:now,p:tap}});
  box.addEventListener('pointercancel',end);
