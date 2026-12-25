@@ -5,7 +5,6 @@ proposals in `IMPROVE.md`, what's built in `pipeline/README.md`, history in the 
 item when it's done (CLAUDE.md, "One home per fact").
 
 ## Next working session (raise first)
-- [ ] **Right after PR 222 merges, with Aybars's yes on its card:** `CLAUDE.md` tiered read: "the newest brief in `live/briefs/`" becomes "`live/overview.md` and `live/states.md`"; its `live/states.md` row loses "(through Jan 2 2027 the brief is assembled from it)"; "Lead briefs with" becomes "Lead messages with". `.claude/agents/sc-harvest.md`: "after the day's brief" becomes "after the day's 10 am update".
 - [ ] **First snowy morning with the early check's COtrip reading** (`SCAN-EARLY.md` step 4): could the cameras be read in the dark and in time, and did Aybars's word on the drive agree?
       Real rows of COtrip's Closures list have not been seen yet for I-70.
 - [ ] **Apr 30 2027, or at 20 warned rows: score the Alta big day watch** (`bigday_flag.py score` on a `runs-2026-27` checkout).
