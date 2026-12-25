@@ -2179,7 +2179,7 @@
     </section>`;
   }
   /* Where to ski: the storm map's own small version (maps/?embed=1; its README has the message it sends) is asked, out of sight, when he opens the section. Its headline and
-     plan are printed only if it says they are good and for this day. Its `care` and `warn` are not (WARNINGS, above): the mark says experimental. The worked example has no
+     plan are printed only if it says they are good and for this day. Its own cautions are not (WARNINGS, above): the mark says experimental. The worked example has no
      map to ask, so it carries that morning's words and picture. */
   const GO_MAP = { CABTP: "winterpark", CO070: "copper", SCEC2: "abasin" };
   function goWhere(e) {

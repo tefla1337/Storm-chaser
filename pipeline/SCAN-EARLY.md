@@ -56,7 +56,7 @@ Read the pick and, in Colorado, the I-70 three:
 4. **`python3 pipeline/early_page.py finish <scratch folder>`**, after step 4's COtrip reading (it runs the drive again with it), with `--pic SITE=FILE@LEFT,TOP,WIDTH,HEIGHT` for each stake that was legible: a cut from this run's own screenshot, whose file the browser tool names (`[Image source: …]`), the stake and its marks only, about 3 wide to 2 high. It writes `live/early.json`. Fix a line it names if there is time.
 5. **Push at once,** alone: `live/early.json`, `live/stakes.csv`, and `live/road-now.json` if step 4 wrote it. The page reads GitHub's copy, so it is up as soon as the push is through. Refused twice: the whole message, no link.
 
-The three pictures are overwritten by the next GO day's; the address is open to anyone, which he knows (Dec 24, `DECISIONS.md`).
+The three pictures are overwritten by the next GO day's; the address is open to anyone, which Aybars knows (Dec 24, `DECISIONS.md`).
 
 ## The message
 **With the page pushed,** line 1 below, the "just as good" sentence if there is one, and the link, about 40 words: `**GO Winter Park, no change. Leave by 5:15.** Nothing overnight beats last night's pick. Copper is just as good: its 5:00 report decides, before you turn off I-70 at Empire. [Stakes, roads and how it'll ski](https://tefla1337.github.io/Storm-chaser/#go)`. A closure on his way or a new warning is the one thing more. **Without it,** all of this:

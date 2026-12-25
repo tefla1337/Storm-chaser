@@ -109,7 +109,7 @@ item when it's done (CLAUDE.md, "One home per fact").
          the scorer; tables not yet re-run, no statement uses them); GEM wet at Targhee is the model's own terrain.
 - [ ] **After the next weekly `climo` build (on Dec 24 the branch ended at Dec 20):** fill in what fell at Collins for the Dec 22 and Dec 23 report mornings in `research/backtest.md`, "Four flow
       claims", "This season so far" (`climo` branch, rows dated Dec 21 and 22). An illustration: no result changes.
-- [ ] **First GO day with the page (`#go`):** was it up when the message came, how long did `early_page.py` take, did the stake cuts show the marks, and which part did he not use? `pipeline/SCAN-EARLY.md`, "The page".
+- [ ] **First GO day with the page (`#go`):** was it up when the message came, how long did `early_page.py` take, did the stake cuts show the marks, and which part went unused? `pipeline/SCAN-EARLY.md`, "The page".
 - [ ] **First GO day the early check runs** (Claude; on since Dec 23 2026, 3:40 am MT daily): was the message there by 3:55, and did it say anything he used? Steps: `pipeline/SCAN-NOTES.md`, "Early check".
 - [ ] **When a stake has 10 readable mornings in `live/stakes.csv` read at the check (`writer` ending `/5am`), at least 3 of them with 3"+ reported (each stake on its own):** set `(low+high)/2` beside that morning's report in `live/reported.csv` (same marks as `research/stake_test.py`: 80% within 1", or 20% from 5" up, on all and on the snowy ones, 3"+ reported). Passes: drop "experimental" for that stake only. Fails: take its reading out.
 - [ ] **Mon Dec 28:** verify `live/jackson-2026-12-25` (Fri–Sun mornings; fallback Tue Dec 29).
@@ -152,6 +152,8 @@ item when it's done (CLAUDE.md, "One home per fact").
       winters are in, and "Four flow claims", proposal 4 (`research/backtest.md`). A1 to A4 are tested.
 - [ ] **Before the first read of the Utah chart grades:** decide whether the Nov 17 to Dec 11 pictures (`runs-2026-27` `utah/`, posting times in `utah/older-posted.csv`) are graded. They need their posting times
       in `pipeline/utah_post_bounds.csv` (a definition change, full review), and most need resort reports from before Dec 12, which `live/reported.csv` does not have.
+- [ ] **Sat Jan 23 2027:** does Utah's Alta level hold in January? Forecasts only, on that month's saved charts: `utah_level.py recipe` and `days`, `balloon_ratio.py`. Its snow over raw water times the formula ratio within 9% of the fall's (European 1.85, American 1.91): nothing changes. Further off: run `steps` on recipe and days files cut to January's runs and bring Aybars the card "Alta's start, January to April".
+- [ ] **Fri Apr 30 2027:** read "Alta's start, January to April" (`playbook/model-trust.md`) against this winter's Alta reports: the two family rows' middle, and the middle plus a tenth, storms with a day of 1"+ of water apart from the rest (Utah's formula runs high on those, PLAN §23). Keep or drop.
 - [ ] **Fri Apr 30 2027:** where Steamboat's summit landed when NBM called 3"+ (`research/PLAN.md` §19 Test 2, this winter's log from Dec 24).
 - [ ] **Fri Apr 30 2027:** the one read of this winter's Utah ranges at Alta (`range_width.py utah`, `research/PLAN.md` §16 Part 2), with the raw-ensemble counts beside it. Counts only before then.
 - [ ] **Fri Apr 16 2027:** read Alta's forecast-wind log for the season (`flow_claims.py log` on `runs-2026-27`) by the rule in
