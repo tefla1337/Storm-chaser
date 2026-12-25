@@ -75,6 +75,7 @@ site's fcst_point is at the "old point" (old_point()). No old value is rebuilt o
     prints these pairs in a third part, "at the plume site (gauge check)". Resort-read water is scored beside it on the
     same station days (source blend-resort, its own ledger keys): "NBM water at two points", a description, no test. The
     plume site is not the nearer point to every gauge (Copper's is nearer the resort), so that table prints the distances.
+    Each read is graded only at the gauges near it ("Water by gauge" below).
   NBM beside a row (snow, water, experts, Utah family means): the point is frozen with the value (`point` in
     nbm_frozen.json and nbm_snow_frozen.json, `nbm_point` in utah_fam_ledger.csv). An "NBM" cell compares on the current
     point only; pairs at the old point follow in the same cell, apart, after "at the old NBM point". The newest-10
@@ -500,9 +501,20 @@ Copper, A-Basin and Winter Park at the resort, site <CODE>-resort (rrfs_save.py 
   not by these scores: snow at the resort, where the report is made (as NBM snow since Dec 21); water in the pairing stays
   at the plume site. A stake with no report_mt (Winter Park) gets water rows only.
   "With snow or rain" (Dec 23 2026; fixed before any grade here was read): how many of a line's days it actually fell, from
-  the observation alone, never a forecast, so a pair's two lines show one count (read from the plume-site row). Snow: mornings
-  the resort reported RESORT_SNOW_DAY or more (reports are whole inches). Water: station days with observed water >= WET_DAY.
+  the observation alone, never a forecast. Snow: mornings the resort reported RESORT_SNOW_DAY or more (reports are whole
+  inches), one count for a pair's two lines. Water: station days with observed water >= WET_DAY, at the line's own gauges (next).
   Printed under RRFS_THIN too; no score, ledger, pooling or threshold reads it.
+  Water by gauge (Dec 25 2026; written before any error it changes was computed or read; same idea as research/PLAN.md §18). In
+  both two-point tables, this one and "NBM water at two points", each line's water is graded only against the site's gauges
+  within RRFS_CO_LOCATED_KM (2.5 km) of the point THAT line was read at, never a mean that includes a farther one. Two or more
+  that near: their mean. None: the distances, the number of rows and no statistic at any count, and "With snow or rain" counts
+  the mean of the site's gauges, as before. The two lines of a site can then have different gauges (A-Basin: Loveland Basin at the plume
+  site, Grizzly Peak at the resort), so they are not a comparison of the two points.
+    - The gauge's own day comes from the row's stored reading (obs_detail). A row without a reading for every near gauge is left
+      out of that line, never filled.
+    - Printing only: no ledger, scored file, run choice, pair of days or snow row changes, and the ledgers' obs stays the site mean.
+    - Not changed: every table that reads the plume site alone (RRFS, HRRR, the same-day pairing, our own calls). There a site of
+      two gauges still needs both within the distance, so A-Basin stays out of the pooled numbers.
 
 Utah Snow Ensemble rows (Dec 17 2026; Aybars: score the University of Utah Snow Ensemble plumes, Alta first). Written
 before any of these rows was built or scored on real data. Same optional 4th argument (runs-<season>); without
