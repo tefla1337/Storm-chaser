@@ -138,6 +138,68 @@ def test_a_fast_run_counts_only_when_all_of_it_is_there():
         am.get = was
 
 
+def test_06z_and_18z_runs_end_at_hour_144():
+    was, asked = (am.get, am.fast_hours), []
+    m = {"completed": True, "variables": ["precipitation", "snowfall_water_equivalent", "pressure_msl"]}
+    hours = [*range(91), *range(93, 145, 3)]
+    try:
+        for run, whole in ((utc(24, 18), True), (utc(24, 6), True), (utc(24, 12), False)):
+            am.get = lambda url, **_: json.dumps(m | {"reference_time": f"{run:%Y-%m-%dT%H}:00:00Z", "valid_times": [am.iso(run + dt.timedelta(hours=h)) for h in hours]}).encode()
+            assert bool(am.fast_hours(run)) == whole and am.reach(run, am.TRACK_HOURS)[-1] == am.reach(run, am.TOTAL_HOURS)[-1] == (144 if whole else 360)
+        am.fast_hours, am.get = lambda run: True, lambda url: asked.append(url) or b"{}"
+        for now, long, short in ((utc(25, 5), utc(25, 0), utc(24, 18)), (utc(25, 13), utc(25, 12), utc(25, 6)), (utc(25, 18), utc(25, 12), utc(25, 18)), (utc(25, 23), utc(25, 12), utc(25, 18))):
+            assert am.newest_single(now) == long and am.newest_single(now, upper=True, short=True) == short
+        assert all("-144h-" in x for x in asked)
+    finally:
+        am.get, am.fast_hours = was
+
+
+def test_two_06z_and_18z_runs_are_kept_beside_the_long_ones():
+    out, now, was, read, broken = pathlib.Path(tempfile.mkdtemp()), utc(25, 20), am.newest_single, [], set()
+    (out / "track").mkdir()
+
+    def part(kind):
+        def f(d, now, force, r):
+            read.append((kind, r))
+            if (kind, r) in broken:
+                raise RuntimeError("gone")
+            (d / f"{kind}.json").write_text(json.dumps({"run": am.iso(r)}))
+            (out / "track" / f"{r:%Y%m%d%H}-006.webp").write_bytes(b"x")
+        return f
+    parts = {k: part(k) for k in am.SINGLE}
+
+    def look(long, short):
+        am.newest_single = short if callable(short) else lambda now, **k: short
+        read.clear()
+        for k in am.SINGLE:
+            (out / f"{k}.json").write_text(json.dumps({"run": am.iso(long)}))
+        with contextlib.redirect_stdout(io.StringIO()):
+            bad = am.short_runs(out, now, parts)
+            am.earlier(out, now, "track", parts["track"], {})
+            am.list_runs(out)
+        got = json.loads((out / "runs.json").read_text())
+        assert got["track"] == [am.iso(long - dt.timedelta(hours=12 * k)) for k in range(3)]
+        return bad, [[int(f"{am.when(r):%d%H}") for r in got["short"][k]] for k in am.SINGLE]
+    try:
+        assert look(utc(25, 0), utc(25, 6)) == ([], [[2506, 2418]] * 2)
+        assert read[:4] == [("track", utc(25, 6)), ("total", utc(25, 6)), ("track", utc(24, 18)), ("total", utc(24, 18))]    # a run's water is read once
+        assert look(utc(25, 12), utc(25, 6)) == ([], [[2506, 2418]] * 2) and not any(am.is_short(r) for _, r in read)       # here already: not read again
+        broken.add(("total", utc(25, 18)))
+        bad, got = look(utc(25, 12), utc(25, 18))
+        assert len(bad) == 1 and "gone" in bad[0] and got == [[2518, 2506], [2506]]                                         # one map failing keeps the other
+        broken.clear()
+        assert look(utc(25, 12), utc(25, 18)) == ([], [[2518, 2506]] * 2)
+        assert not am.folder(out, utc(24, 18)).exists() and not list((out / "track").glob("2026122418*"))
+
+        def down(now, **k):
+            raise RuntimeError("no answer")
+        bad, got = look(utc(25, 12), down)
+        assert len(bad) == 1 and got == [[2518, 2506]] * 2                                                                  # no answer costs nothing
+        assert look(utc(29, 0), down)[1] == [[], []]                                                                        # but days old they are not offered
+    finally:
+        am.newest_single = was
+
+
 def test_water_adds_up_from_either_source():
     """Open-Meteo gives what fell since the file before, ECMWF what fell since the start: the same totals come out."""
     run, was = utc(24, 12), (am.fast_hours, am.native, am.ec_fields, am.cf.ProcessPoolExecutor, am.native_cells)
@@ -227,12 +289,14 @@ def test_a_failed_part_leaves_its_last_files_and_fails_the_job():
     real = am.flow, am.flow_ai, am.track, am.total, am.snow
     try:
         done = []
+        single, am.newest_single = am.newest_single, lambda *a, **k: utc(22, 6)
         am.flow, am.flow_ai, am.track, am.total, am.snow = (lambda *a: 1 / 0,) + tuple(lambda *a, n=n: done.append(n) for n in range(4))
         with contextlib.redirect_stderr(io.StringIO()) as err:
             assert am.main(["--out", str(out)]) == 1
     finally:
         am.flow, am.flow_ai, am.track, am.total, am.snow = real
-    assert done == [0, 1, 2, 3] and "flow map not updated" in err.getvalue() and am.old_run(out / "flow.json") == "2026-12-22T00:00Z"
+        am.newest_single = single
+    assert done[:4] == [0, 1, 2, 3] and "flow map not updated" in err.getvalue() and am.old_run(out / "flow.json") == "2026-12-22T00:00Z"
 
 
 def test_a_replaced_run_is_kept_a_missing_one_read_again_and_an_old_one_dropped():
