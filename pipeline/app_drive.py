@@ -47,7 +47,7 @@ to Mar 2026 and Nov 10 to Dec 23 2026, then tested on Dec 5 2024 to Feb 28 2025,
         clear                 1%         4%    95%          1%
   home  snow                 75%        21%     4%         24%
         maybe                29%        46%    25%         30%
-        wet                  16%        43%    41%         32%
+        wet                  16%        42%    42%         32%
         clear                 1%        20%    79%         13%
 So going home is much less sure at 4 am. A SECOND LOOK is better (research/PLAN.md section 24: tuned on 225 days, then read once on Dec 2023 to Feb 2024, 16 of 70 days with a snowy road
 at home time), with the sensors as a build at 11:30 has them. On those 70 days, in brackets without the second look:
@@ -98,8 +98,8 @@ LATE, MUCH, LITTLE, CHILL = dt.time(9, 30), 1.0, 0.05, 25      # the second look
 WAIT = 1.5
 SURE = {"up": "Tested on 86 winter days. Where it says likely, the pavement was snowy or icy 83% of the time, wet 14% and dry 3%. Possible: snowy 44%. The two together caught 98% of the snowy hours.",
         "home": "Tested on 86 winter days. Where it says likely, the pavement was snowy or icy 75% of the time, wet 21% and dry 4%. Possible: snowy 29%. The two together caught only 54% of the snowy hours.",
-        "again": "Uses this morning's pavement sensors. Tested on 70 winter days it had not seen: where it says likely, the pavement was snowy or icy 81% of the time. Possible: snowy 52%. The two together caught 79% of the snowy hours. "
-                 "Spots without a sensor go by the forecast alone, which is less sure.",
+        "again": "Uses the pavement sensors' readings since 9:30 this morning. Tested on 70 winter days it had not seen, with readings of about 10 am: where it says likely, the pavement was snowy or icy 81% of the time. Possible: snowy 52%. The two together caught 79% of the snowy hours. "
+                 "Spots without a sensor or a reading go by the forecast alone, which is less sure.",
         "estimated": "No sensor sits here. Estimated from the two either side and the forecast. Tested by hiding high sensors for a winter: where it said likely, the road was snowy or icy 72% of the time, "
                      "against 75% with the sensor itself. Where it said wet or dry, 1% was snowy. The spots themselves can't be checked, and one of the high sensors (Vail Pass) was right only 40% of the time."}
 UP, HOME = dt.time(5, 15), dt.time(12)
@@ -571,7 +571,7 @@ def drive(out, now, sensors=ask, wait=0, sky=None, seen=None):
     sure = {k: v for k, v in SURE.items() if k != "again"} | ({"up": f"Less sure than usual, without {' and '.join(gone)}: forecasts alone miss most snowy roads this early."} if gone else {})
     if any(x["nbm"] is None for t in hours if when(t).astimezone(MT).hour > 12 for x in hours[t]["spots"].values()):
         sure["home"] = "Less sure than usual, without NBM's snow: the levels were tested with both models, and none can say the road is clear."
-    if any(x["again"] for t in trips.values() for x in t["home"]["spots"]):
+    elif any(x["again"] for t in trips.values() for x in t["home"]["spots"]):
         sure["home"] = SURE["again"]
     made = {"made": am.iso(now), "day": day.isoformat(), "run": max((x["run"] for x in hours.values()), default=None), "source": "NOAA NBM and HRRR; Colorado DOT pavement sensors through Iowa State University",
             "sure": sure, "denver": denver(hours, day, air), "trips": trips, "table": table(hours, read, day, looked, air), "air": air, "look": state,
