@@ -3,6 +3,7 @@
 
   python3 research/drive_home_climb.py CACHE_DIR                  tuning days: the start, and the climb through TRIES
   python3 research/drive_home_climb.py CACHE_DIR --set-aside      then the start and the rule kept, on the days set aside. Once.
+  ... --late                                                      part 2: the same with a mid-morning pavement reading
 CACHE_DIR holds drive_check.py's forecasts, one file a day (the days set aside in w24 beside it); this script never fetches one, only the pavement readings (kept beside them).
 """
 import collections
@@ -40,8 +41,8 @@ def pavement(first, last, cache):
     return list(csv.DictReader(path.open()))
 
 
-def rows(parts, cache):
-    """One dict per sensor and hour with a 2 am forecast, a reading of about 3 am and the pavement's state at the time, as drive_check.py counts them."""
+def rows(parts, cache, late=False):
+    """One dict per sensor and hour with a 2 am forecast, a reading of about 3 am and the pavement's state at the time, as drive_check.py counts them. late: only those with a reading of about 10 am too (part 2)."""
     out = []
     for part, first, last in parts:
         seen, table = collections.defaultdict(list), collections.defaultdict(list)
@@ -57,6 +58,8 @@ def rows(parts, cache):
             x, run = json.loads(path.read_text()), ad.at(day, dt.time(2))
             text = "station,obtime,tfs0,tfs0_text\n" + "".join(f"{r['station']},{r['obtime']},{r['tfs0']},{r['tfs0_text']}\n" for r in table[f"{run:%Y-%m-%d}"])
             read = {s: y for s, y in ad.pavement(text, run + dt.timedelta(minutes=55)).items() if y["at"] >= ad.am.iso(run - H)}
+            then = ad.pavement(text, run + 8.5 * H)                    # the newest reading up to 10:30 am
+            then = {s: y for s, y in then.items() if y["at"] >= ad.am.iso(run + 7.5 * H)}
             for f in LEADS:
                 for s in dc.SENSORS:
                     states = seen.get((s, f"{run + (f - 1) * H:%Y-%m-%d %H}"))
@@ -69,10 +72,10 @@ def rows(parts, cache):
                     except (KeyError, TypeError):
                         continue
                     temp = [round(t) for t in temp]                                        # whole degrees, as app_drive.hour() gives them
-                    if states and s in read:
+                    if states and s in read and (not late or s in then):
                         snowy = 2 * sum(y in ad.SLICK for y in states) >= len(states)
                         out.append({"part": part, "day": day, "spot": s, "f": f, "truth": "snow" if snowy else "dry" if max(states, key=states.count) == "Dry" else "wet",
-                                    "hrrr": hrrr, "temp": temp, "nbm": nbm, "read": read[s]})
+                                    "hrrr": hrrr, "temp": temp, "nbm": nbm, "read": read[s], "late": then.get(s)})
     return out
 
 
@@ -129,13 +132,49 @@ def show(name, rs, rule):
     return c
 
 
-INPUTS = ("hrrr", "temp", "nbm", "read", "spot", "f")            # what a rule may see
-# (name, why, rules): a grid of up to three values is one try, the best by score counts. In the order tried; filled in after PLAN 24 was checked
-TRIES = []
+INPUTS = ("hrrr", "temp", "nbm", "read", "spot", "f", "late")    # what a rule may see
+SLICK = dc.ad.SLICK
+air = lambda r: r["temp"][-1]  # noqa: E731
+mean = lambda r, hours=3: sum(snow(r, hours)) / 2  # noqa: E731
+slick = lambda r: r["read"]["state"] in SLICK  # noqa: E731
+
+
+def lift(test, level, over=("maybe", "wet", "clear", "unknown")):
+    """The rule so far, but `level` where the test holds and the rule said one of `over`. {value: rule so far -> rule} is what a try is made of."""
+    return lambda old: lambda r: level if (said := old(r)) in over and test(r) else said
+
+
+def index(r, credit):
+    """New snow that can lie on the road: the models' average over three hours, all of it at 20 F or below and less as the air warms, plus a credit in cold air for a road snowy at 3 am."""
+    return mean(r) * max(0.3, min(1, 1 - 0.08 * (air(r) - 20))) + credit * (slick(r) and air(r) <= 25)
+
+
+def summed(r, credit, likely=0.5, possible=0.2):
+    n = index(r, credit)
+    return "snow" if n >= likely else "maybe" if n >= possible else "wet" if max(snow(r, 3)) >= dc.ad.SOME else "clear"
+
+
+# (name, why, {value: change}): a grid of up to three values is one try, the best by score counts. In the order tried; filled in after PLAN 24 was checked
+TRIES = [
+    ("likely when the two models' average is enough", "asking both models for 0.5\" throws away hours where one has much and the other a little less",
+     {x: (lambda x: lift(lambda r: mean(r) >= x and air(r) <= 25, "snow"))(x) for x in (0.5, 0.6, 0.7)}),
+    ("likely on a road already snowy at 3 am, with less new snow", "a cold road that starts snowy needs little to stay so",
+     {x: (lambda x: lift(lambda r: slick(r) and mean(r) >= x and air(r) <= 20, "snow"))(x) for x in (0.2, 0.3, 0.4)}),
+    ("possible on a road snowy at 3 am with a little new snow, in cold air", "the misses under wet and clear are nearly all roads that were snowy before dawn",
+     {x: (lambda x: lift(lambda r: slick(r) and mean(r) >= x and air(r) <= 20, "maybe", ("wet", "clear", "unknown")))(x) for x in (0.02, 0.05, 0.1)}),
+    ("possible only in air at some F or colder, unless the road was snowy at 3 am", "by afternoon, sun and salt clear a dry-start road that is near freezing",
+     {x: (lambda x: lift(lambda r: not slick(r) and air(r) > x, "wet", ("maybe",)))(x) for x in (20, 25, 30)}),
+    ("one sum for snow, cold and the 3 am road: likely from 0.5, possible from 0.2", "the three work together: warmer air needs more snow, a snowy start needs less, and steps at one temperature lose that",
+     {x: (lambda x: lambda old: lambda r: summed(r, x))(x) for x in (0.05, 0.1, 0.15)}),
+]
 
 
 def blind(rule):
-    return lambda r: rule({k: r[k] for k in INPUTS})
+    return lambda r: rule({k: r[k] for k in INPUTS})            # no truth, day or part; "late" is None in part 1
+
+
+# Part 2: the rule may use r["late"], the reading of about 10 am
+LATE = []
 
 
 def climb(rs, tries, say=print):
@@ -145,7 +184,7 @@ def climb(rs, tries, say=print):
         if failed == 5:
             say(f"stopped before {what}: five in a row without a gain")
             break
-        value, rule = max(((k, blind(x)) for k, x in grid.items()), key=lambda x: score(rs, x[1]))
+        value, rule = max(((k, blind(change(best))) for k, change in grid.items()), key=lambda x: score(rs, x[1]))
         gain, sure, parts = compare(rs, best, rule)
         hours = [r["truth"] == "snow" for r in rs if rule(r) == "snow"]
         right = sum(hours) / max(1, len(hours))
@@ -157,15 +196,16 @@ def climb(rs, tries, say=print):
 
 def main():
     cache = pathlib.Path(sys.argv[1])
-    rs = rows(TUNE, cache)
+    late = "--late" in sys.argv
+    rs = rows(TUNE, cache, late)
     print(len({r["day"] for r in rs}), "days,", len({r["day"] for r in rs if r["truth"] == "snow"}), "with a snowy road at home time,", len(set(storms(rs).values())), "blocks")
     show("start", rs, start)
-    best, name = climb(rs, TRIES)
+    best, name = climb(rs, LATE if late else TRIES)
     if best is start:
         sys.exit("nothing kept: the days set aside stay unread")
     show(name, rs, best)
     if "--set-aside" in sys.argv:
-        rs = rows(ASIDE, cache.parent / "w24")
+        rs = rows(ASIDE, cache.parent / "w24", late)
         print("\nSET ASIDE:", len({r["day"] for r in rs}), "days,", len({r["day"] for r in rs if r["truth"] == "snow"}), "with a snowy road at home time")
         show("start", rs, start)
         c = show(name, rs, best)
@@ -176,3 +216,16 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# PART 1, 4 am (Dec 24 2026)
+# 227 days, 50 with a snowy road at home time, 209 blocks
+# start: score 0.240
+#     snow    179 hours: snow 128 (72%), wet 38 (21%), dry 13 (7%); 34% of all snowy hours
+#     maybe   399 hours: snow 131 (33%), wet 151 (38%), dry 117 (29%); 35% of all snowy hours
+#     wet     721 hours: snow 72 (10%), wet 304 (42%), dry 345 (48%); 19% of all snowy hours
+#     clear  6049 hours: snow 41 (1%), wet 833 (14%), dry 5175 (86%); 11% of all snowy hours
+# 1. likely when the two models' average is enough [0.7]: score 0.242, gain +0.002, above zero in 58% of redraws, A +0.008, B +0.006, C -0.004, likely right 72% of 193: no
+# 2. likely on a road already snowy at 3 am, with less new snow [0.4]: score 0.224, gain -0.016, above zero in 21% of redraws, A -0.059, B -0.006, C +0.012, likely right 68% of 241: no
+# 3. possible on a road snowy at 3 am with a little new snow, in cold air [0.1]: score 0.253, gain +0.013, above zero in 91% of redraws, A +0.001, B +0.008, C +0.023, likely right 72% of 179: no
+# 4. possible only in air at some F or colder, unless the road was snowy at 3 am [30]: score 0.238, gain -0.002, above zero in 37% of redraws, A +0.004, B -0.019, C +0.002, likely right 72% of 179: no
+# 5. one sum for snow, cold and the 3 am road: likely from 0.5, possible from 0.2 [0.05]: score 0.254, gain +0.014, above zero in 64% of redraws, A +0.010, B +0.060, C -0.005, likely right 70% of 268: no
