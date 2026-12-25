@@ -1019,24 +1019,24 @@ footer p {
   background: var(--panel);
   border-radius: 4px;
 }
-/* a day's snow, a color a step, each step clear of the next for color-blind eyes too */
+/* a day's snow, a color a step, any two apart for color-blind eyes too */
 .s1 {
-  --c: light-dark(#d3e7f7, #23405f);
+  --c: light-dark(#d9ebf8, #23405f);
 }
 .s2 {
-  --c: light-dark(#79b6ea, #2f74b5);
+  --c: light-dark(#84c1f0, #2a6cab);
 }
 .s3 {
-  --c: light-dark(#2a78d0, #55aef5);
+  --c: light-dark(#3a8ae0, #5cb6fa);
 }
 .s4 {
-  --c: light-dark(#1b2f80, #c3d6ff);
+  --c: light-dark(#14215e, #e2ecff);
 }
 .s5 {
-  --c: light-dark(#a23abf, #c26cf0);
+  --c: light-dark(#861a9c, #c04be0);
 }
 .s6 {
-  --c: light-dark(#ff4d8b, #ff6a9c);
+  --c: light-dark(#ff5a92, #ff8a6a);
 }
 .grid15 rect,
 .key15 i {

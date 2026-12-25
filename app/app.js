@@ -1110,7 +1110,7 @@
         date = days.map(([from, to]) => mtDay(Date.parse(t) + ((from + to) / 2) * STEP)),
         fell = (m) => days.map(([from, to]) => (m[to] - m[from]) / 10), // whole tenths until here, so that 3.0" counts as 3"
         by = Object.fromEntries(names.map((n) => [n, [...r.runs[n][t][c]].sort((x, y) => y[LAST] - x[LAST]).map(fell)])),
-        ave = Object.fromEntries(names.map((n) => [n, days.map((_, k) => mean(by[n].map((m) => m[k])))])),
+        ave = Object.fromEntries(names.map((n) => [n, days.map((_, k) => +mean(by[n].map((m) => m[k])).toFixed(3))])),
         apart = days
           .map((_, k) => {
             const all = names.map((n) => ({ n, k, v: ave[n][k], rest: mean(names.filter((o) => o !== n).map((o) => ave[o][k])) }));

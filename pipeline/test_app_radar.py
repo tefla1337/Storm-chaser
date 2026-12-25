@@ -154,6 +154,13 @@ def test_the_page():
     # 3.0" on top of 1.1" is 3", not a hair under it
     inch = page({n: {now: {c: [[0] * 30 + [11] * 4 + [41] * 27] * m for c in ar.PLACES}} for n, m in ar.MEMBERS.items()})
     assert inch.count("<b>51</b>") == 4
+    # an average of just 3" takes the 3" color: members in pairs around it, eight draws
+    rng = np.random.default_rng(3)
+    for _ in range(8):
+        half = [int(x) for x in rng.integers(0, 30, 25)]
+        even = half + [60 - x for x in half] + [30]
+        its = page({n: {now: {c: [[0] * 30 + [x] * 31 for x in (even if m == 51 else even[10:25] + even[35:])] for c in ar.PLACES}} for n, m in ar.MEMBERS.items()})
+        assert its.count('<rect class="s2" x="7.03" y="0"') == 6
     # snow in every step: the boxes add up to the total, the first and last hours included, in winter and in summer time
     steady = {n: {c: [[round(i * (5 + k % 7)) for i in range(61)] for k in range(m)] for c in ar.PLACES} for n, m in ar.MEMBERS.items()}
     for run in ("2026-12-24T00:00Z", "2026-12-24T12:00Z", "2027-03-05T12:00Z", "2027-03-14T12:00Z", "2027-03-20T00:00Z", "2027-04-10T12:00Z"):
