@@ -1,6 +1,7 @@
-"""python3 pipeline/test_utah_level.py: research/utah_level.py on invented numbers. No network."""
+"""python3 pipeline/test_utah_level.py: research/utah_level.py on invented numbers. No network; the picture check needs tesseract, as test_utah_fam.py does."""
 import datetime as dt
 import pathlib
+import shutil
 import sys
 import tempfile
 
@@ -21,50 +22,62 @@ def check(ok, what):
 day = D(2024, 1, 10)
 member = np.zeros((13, 2))
 member[2:5] = [[1, 3], [0, 0], [2, 2]]                                              # water on gauge days 3, 4 and 5 only
-u.p15.load, was = (lambda *a, **k: {(f, "gauge", "CLN", day): member for f in u.FAMS} | {("ecmwf", "gauge", "CLN", D(2024, 1, 11)): member}), u.p15.load
+keep = u.p15.load, u.stake
+u.p15.load = lambda *a, **k: {(f, "gauge", "CLN", day): member for f in u.FAMS} | {("ecmwf", "gauge", "CLN", D(2024, 1, 11)): member}
 got = u.totals(None, {"ecmwf": (2, 5), "gefs": (1, 10)})
-u.p15.load = was
-check([r[1] for r in got] == [3, 4, 5, 6, 7] and {r[0] for r in got} == {day}, "five totals a run, and only runs both ensembles have")
-check([r[2]["ecmwf"] for r in got] == [20, 40, 20, 20, 0], "a total first due on morning m takes gauge days m-1 to m+1")
+check([(r[2], r[1]) for r in got] == [(3, m) for m in range(3, 8)] + [(2, m) for m in range(3, 9)] and {r[0] for r in got} == {day}, "eleven totals a run, the last morning 9 at most, and only runs both ensembles have")
+check([r[3]["ecmwf"] for r in got] == [20, 40, 20, 20, 0] + [20, 20, 20, 20, 0, 0], "a total first due on morning m starts with gauge day m-1")
 snow = {D(2024, 1, 13): 7., D(2024, 1, 14): 0., D(2024, 1, 15): 5.}
-check(u.fell(snow, day, 4) == 12 and u.fell(snow, day, 5) is None, "the stake's days are the same ones, and a gap drops the total")
+check(u.fell(snow, day, 4, 3) == 12 and u.fell(snow, day, 4, 2) == 7 and u.fell(snow, day, 5, 3) is None, "the stake's days are the same ones, and a gap drops the total")
 
-rows = [(D(2021, 1, 1), 3, {"ecmwf": 5., "gefs": 10.}, 10.), (D(2022, 1, 1), 3, {"ecmwf": 5., "gefs": 10.}, 20.), (D(2023, 1, 1), 3, {"ecmwf": 10., "gefs": 10.}, 30.)]
-check(np.allclose([list(x.values()) for x in u.raised(rows)], [[5 * 50 / 15, 25], [5 * 40 / 15, 20], [10 * 30 / 10, 15]]), "a winter is raised by the other winters only")
+rng = np.random.default_rng(3)
+said, y = rng.uniform(5, 30, 200), rng.gamma(2, 8, 200)
+tries = np.arange(.3, 3, .001)
+check(abs(u.times(said, y) - tries[np.argmin([np.abs(y - t * said).sum() for t in tries])]) < .003, "the raise is the one with the smallest average miss")
+check(u.others([D(2021, 1, 1), D(2022, 1, 1), D(2023, 1, 1)], np.array([10., 10, 20]), np.array([10., 20, 60])) == {2020: 3.0, 2021: 3.0, 2022: 1.0}, "a winter is raised by the other winters only")
 check(u.is_split({"ecmwf": 6., "gefs": 10.}) and not u.is_split({"ecmwf": 6., "gefs": 9.5}) and not u.is_split({"ecmwf": 9., "gefs": 13.}), "a split is 1.5 times and 4 inches")
 
-ok = (.8, (.7, .9), 1.0, (-.02, .1), 5)
-check(u.verdict(*ok) == "Raise it", "low, brought level, no worse miss: raise it")
-for i, v in ((1, (.7, 1.01)), (2, .83), (2, 1.17), (3, (-.1, -.01)), (4, 3)):
-    check(u.verdict(*ok[:i], v, *ok[i + 1:]).startswith("Leave it"), f"left alone on {('', 'its range', 'the raised level', 'its miss', 'its winters')[i]}: {v}")
+ok = (.62, (.53, .7), .5, .04, 5)
+check(u.verdict(*ok) == "Raise it", "low, brought to the middle, a smaller miss: raise it")
+for i, v in ((1, (.5, .7)), (2, .58), (2, .4), (3, 0), (4, 3)):
+    check(u.verdict(*ok[:i], v, *ok[i + 1:]).startswith("Leave it"), f"left alone on {('', 'its range', 'the raised share', 'its miss', 'its winters')[i]}: {v}")
 
-from PIL import Image  # noqa: E402
-a = np.full((1962, 1984, 3), 255, np.uint8)
-a[[120, 617], 114:965] = 0
-a[300:309, 900:964], a[500:509, 900:964] = (128, 0, 0), (255, 165, 0)
-with tempfile.TemporaryDirectory() as t:
-    Image.fromarray(a).save(f"{t}/x.png")
-    w = u.water_lines(f"{t}/x.png", 10)
-check(abs(w["gefs"] - (617 - 304) / 497 * 12.6) < .03 and abs(w["ecmwf"] - (617 - 504) / 497 * 12.6) < .03, "a water line is read at its middle on Utah's axis")
+if shutil.which("tesseract"):
+    from PIL import Image, ImageDraw, ImageFont
+    im = Image.new("RGB", (1984, 1962), "white")
+    dr, font = ImageDraw.Draw(im), ImageFont.load_default(20)
+    for x0, y0 in ((114, 120), (1114, 120), (114, 750), (1114, 750), (114, 1380), (1114, 1380)):
+        dr.rectangle((x0, y0, x0 + 848, y0 + 497), outline="black")
+        for i in range(4):                                                            # labels 0 to 3 with the frame ending at 3.0, not at 1.26 of anything
+            yy = y0 + 497 - round(i * 497 / 3)
+            dr.line((x0 - 5, yy, x0, yy), fill="black")
+            dr.text((x0 - 12, yy), f"{i}.0", fill="black", font=font, anchor="rm")
+    dr.rectangle((900, 300, 961, 308), fill=(128, 0, 0))
+    dr.rectangle((900, 500, 961, 508), fill=(255, 165, 0))
+    with tempfile.TemporaryDirectory() as t:
+        im.save(f"{t}/x.png")
+        w = u.water_lines(f"{t}/x.png")
+    check(abs(w["gefs"] - (617 - 304) / 497 * 3) < .02 and abs(w["ecmwf"] - (617 - 504) / 497 * 3) < .02, "a water line is read at its middle on the panel's own labels")
+else:
+    print("skipped: the picture check, no tesseract here")
 
-# --- six invented winters: raw water at a third of the truth, Utah's two lines worth .7 and 1 of what fell ---
+
+# --- six invented winters: what fell, and two ensembles that say `low` and all of it, give or take ---
 def world(low, seed=1):
-    rng, fc, days = np.random.default_rng(seed), {}, {}
+    g, fc, days = np.random.default_rng(seed), {}, {}
     for s in u.p15.OLD + u.p15.NEW:
-        real = rng.gamma(.35, 6, 170)
+        real = g.gamma(.35, 14, 170)
         for i in range(170):
             days[D(s, 11, 14) + dt.timedelta(days=i)] = real[i]
         for i in range(140):
-            said = real[i + 1:i + 14] * rng.lognormal(-.08, .4, 13)
-            for f, share in (("ecmwf", low), ("gefs", 1)):
-                fc[f, "gauge", "CLN", D(s, 11, 14) + dt.timedelta(days=i)] = np.tile(said[:, None] * share / 25, (1, 3))
+            told = real[i + 1:i + 14] * g.lognormal(0, .4, 13)
+            for f in u.FAMS:
+                fc[f, "gauge", "CLN", D(s, 11, 14) + dt.timedelta(days=i)] = np.tile(told[:, None] * low / 25, (1, 3))
     return fc, days
 
 
-for low, says in ((.6, "Raise it"), (1, "Leave it: Utah's own start is not shown low")):
+for low, says in ((.6, "Raise it"), (1.05, "Leave it: Utah's own start is not shown low")):
     fc, days = world(low)
-    keep = u.p15.load, u.stake
     u.p15.load, u.stake = (lambda *a, **k: fc), (lambda data: days)
-    page = u.score(None, {f: (1.65, 25 / 1.65) for f in u.FAMS})
-    u.p15.load, u.stake = keep
-    check(f"**{says}.**" in page, f"European at {low} of the truth: {says}")
+    check(f"**{says}.**" in u.score(None, {f: (1.65, 25 / 1.65) for f in u.FAMS}), f"Utah's lines at {low} of the truth: {says}")
+u.p15.load, u.stake = keep

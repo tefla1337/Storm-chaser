@@ -1,73 +1,82 @@
 #!/usr/bin/env python3
-"""Does our Alta storm total start closer when the Utah Snow Ensemble's two family lines are raised to what Alta measures? Rules, readings and limits:
+"""Does our Alta storm total start closer when the Utah Snow Ensemble's middle is raised to what Alta measures? Rules, readings and limits:
 research/PLAN.md section 22. One-off.
 
 Usage:
-    utah_level.py recipe RUNS OUT.csv    how Utah turns raw model water into its Alta lines, from this December's charts: forecasts only
-    utah_level.py counts DATA RECIPE     windows and splits; sets no forecast beside a stake
+    utah_level.py recipe RUNS OUT.csv    how Utah turns raw model water into its Alta lines, from this fall's charts: forecasts only
+    utah_level.py counts DATA RECIPE     totals and splits; sets no forecast beside a stake
     utah_level.py score  DATA RECIPE OUT.md --reviewed
 
-RUNS is a runs-<season> checkout (utah/alta, alta-fam, alta-png). DATA is a research-data checkout: ensembles/daily/ and backtest/obs/. RECIPE is recipe's file.
-Needs numpy; recipe also Pillow, xarray, zarr and icechunk (reads about 0.1 GB from dynamical.org).
+RUNS is a runs-<season> checkout (utah/alta-fam, alta-png). DATA is a research-data checkout: ensembles/daily/ and backtest/obs/. RECIPE is recipe's file.
+Needs numpy; recipe also Pillow, tesseract, xarray, zarr and icechunk (reads about 0.3 GB from dynamical.org, two minutes).
 """
 import csv
 import datetime as dt
 import json
 import pathlib
 import sys
+from concurrent.futures import ThreadPoolExecutor
 
 import numpy as np
 
-sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+HERE = pathlib.Path(__file__).resolve().parent
+sys.path[:0] = [str(HERE), str(HERE.parent / "pipeline")]
 import plume15 as p15  # noqa: E402
 
 FAMS = {"ecmwf": "European", "gefs": "American"}
-FIRST = range(3, 8)                    # mornings from the run's date to a total's first report
-LONG = 3                               # mornings in a total; the last is then 9 at most
-STORM = 6                              # inches: a total one of the two starts calls a storm
+WINDOWS = {3: range(3, 8), 2: range(3, 9)}          # mornings in a total: mornings from the run's date to its first report; the last is 9 at most (the card's own)
+STORM = 5                              # inches: Utah's own middle, for both the raise and the reading
 SPLIT = (1.5, 4)                       # the two lines apart: this many times and inches (pipeline/fam_total.py)
-LEAN = .05                             # raising must bring the level this much nearer to matter
+LEAN = .05                             # the share above must come this much nearer half
 DRAWS, SEED = 10_000, 20261226
-TOP = 1.26                             # Utah's charts end at 1.26 times the largest member (1.259 to 1.261 on the ten runs whose snow axis was read)
-WATER = {"box": (114, 964), "gefs": (128, 0, 0), "ecmwf": (255, 165, 0)}          # the top left panel: its columns, its two thick lines
+LINES = {"gefs": (128, 0, 0), "ecmwf": (255, 165, 0)}
+STEPS = 40                             # six-hour steps in a whole chart
 
 
 # ---------- the recipe ----------
-def water_lines(picture, most):
-    """{family: inches of water at the chart's right edge} off the Accumulated Precipitation panel. most: the largest member's, from the text page."""
+def water_lines(picture):
+    """{family: inches of water at the chart's right edge} off the Accumulated Precipitation panel, on the scale its own labels give."""
+    import rrfs_save as rs
     from PIL import Image
-    a = np.array(Image.open(picture).convert("RGB")).astype(int)
-    x0, x1 = WATER["box"]
-    edge = [y for y in range(60, 700) if (a[y, x0 + 30:x1 - 30].sum(1) < 90).mean() > .9]
-    y0, y1, out = min(edge), max(edge), {}
+    img = Image.open(picture).convert("RGB")
+    a = np.asarray(img).astype(int)
+    frame = rs.find_frames(a)[0]
+    axis, (_, y0, x1, y1), out = rs.read_y_axis(img, a, frame), frame, {}
     for f in FAMS:
-        ys = np.flatnonzero(np.abs(a[y0 + 2:y1 - 1, x1 - 4] - np.array(WATER[f])).sum(1) < 60)
+        ys = np.flatnonzero(np.abs(a[y0 + 2:y1 - 1, x1 - 2] - np.array(LINES[f])).sum(1) < 60)
         best = max(np.split(ys, np.flatnonzero(np.diff(ys) > 1) + 1), key=len) if len(ys) else ys
         if len(best) < 5:
             raise ValueError(f"no {f} line at the edge of {picture}")
-        out[f] = (y1 - (best[0] + best[-1]) / 2 - y0 - 2) / (y1 - y0) * TOP * most
+        out[f] = rs.value_at(axis, y0 + 2 + (best[0] + best[-1]) / 2)
     return out
 
 
 def recipe(runs, out):
     import ens_archive as ea
+    import rrfs_save as rs
     lat, lon, _ = ea.places()["CLN"]
     rows = []
-    for f in sorted((runs / "utah/alta").glob("*.json")):
-        fam, pic = (runs / f"utah/alta-{k}" / f"{f.stem}.{e}" for k, e in (("fam", "json"), ("png", "png")))
-        snow = json.loads(fam.read_text()) if fam.exists() else {}
-        if snow.get("status") == "read" and pic.exists():
-            water = water_lines(pic, json.loads(f.read_text())["tables"]["water_total"]["rows"]["Max"][-1])
-            rows += [{"run": f.stem, "family": k, "utah_water": round(water[k], 2), "utah_snow": snow[k][-1], "raw_water": ""} for k in FAMS]
+    for f in sorted((runs / "utah/alta-fam").glob("*.json")):
+        snow = json.loads(f.read_text())
+        try:
+            if snow["status"] != "read" or len(snow["times"]) < STEPS:
+                raise ValueError("its snow lines were not read to the end")
+            water = water_lines(runs / "utah/alta-png" / f"{f.stem}.png")
+        except (ValueError, OSError, rs.Refused) as e:
+            print(f"{f.stem} left out: {e}")
+            continue
+        rows += [{"run": f.stem, "family": k, "utah_water": round(water[k], 2), "utah_snow": snow[k][-1], "raw_water": ""} for k in FAMS]
     hours = slice(np.timedelta64(0, "h"), np.timedelta64(240, "h"))
     for k in FAMS:
         b = ea.open_id(p15.IDS[k]).sel(latitude=slice(43.75, 40.25), longitude=slice(-111.75, -110.75), lead_time=hours).transpose("init_time", "lead_time", "ensemble_member", "latitude", "longitude")
         near = ea.corners(lat, lon, b.latitude.values, b.longitude.values)
-        for r in rows:
-            if r["family"] == k and r["run"].endswith("00"):                      # the archive keeps 00z runs only
-                rates, ends = ea.read_run(b, dt.datetime.strptime(r["run"][:8], "%Y%m%d").date())
-                inches = (rates * np.diff([0] + list(ends))[:, None, None, None]).sum(0).mean(0) * 3600 / ea.IN_MM
-                r["raw_water"] = round(float(sum(w * inches[i, j] for i, j, w in near)), 3)
+
+        def raw(r):
+            rates, ends = ea.read_run(b, dt.datetime.strptime(r["run"][:8], "%Y%m%d").date())
+            inches = (rates * np.diff([0] + list(ends))[:, None, None, None]).sum(0).mean(0) * 3600 / ea.IN_MM
+            r["raw_water"] = round(float(sum(w * inches[i, j] for i, j, w in near)), 3)
+        with ThreadPoolExecutor(4) as pool:                                           # the archive keeps 00z runs only
+            list(pool.map(raw, [r for r in rows if r["family"] == k and r["run"].endswith("00")]))
     with open(out, "w", newline="") as h:
         w = csv.DictWriter(h, rows[0], lineterminator="\n")
         w.writeheader()
@@ -87,11 +96,11 @@ def lines_from(path):
 
 # ---------- the totals ----------
 def totals(data, utah):
-    """[(issue date, first morning, {family: Utah's inches})]. Gauge day k is on the report of morning k + 1."""
+    """[(issue date, first morning, mornings, {family: Utah's inches})]. Gauge day k is on the report of morning k + 1."""
     fc = p15.load(data, p15.OLD + p15.NEW, reads=("gauge",))
     days = sorted({k[3] for k in fc if k[2] == "CLN"})
-    return [(d, m, {f: float(fc[f, "gauge", "CLN", d][m - 2:m - 2 + LONG].sum(0).mean()) * utah[f][0] * utah[f][1] for f in FAMS})
-            for d in days if all((f, "gauge", "CLN", d) in fc for f in FAMS) for m in FIRST]
+    return [(d, m, n, {f: float(fc[f, "gauge", "CLN", d][m - 2:m - 2 + n].sum(0).mean()) * utah[f][0] * utah[f][1] for f in FAMS})
+            for d in days if all((f, "gauge", "CLN", d) in fc for f in FAMS) for n, first in WINDOWS.items() for m in first]
 
 
 def stake(data):
@@ -100,18 +109,9 @@ def stake(data):
         return {dt.date.fromisoformat(r["date"]): float(r["new_snow"]) for r in csv.DictReader(h) if r["new_snow"] != ""}
 
 
-def fell(snow, d, m):
-    v = [snow.get(d + dt.timedelta(days=m - 1 + i)) for i in range(LONG)]
+def fell(snow, d, m, n):
+    v = [snow.get(d + dt.timedelta(days=m - 1 + i)) for i in range(n)]
     return None if None in v else sum(v)
-
-
-def raised(rows):
-    """rows: [(date, first morning, {family: inches}, what fell)]. Each family times what fell over what it said in the OTHER winters."""
-    by = {}
-    for s in {p15.winter(r[0]) for r in rows}:
-        other = [r for r in rows if p15.winter(r[0]) != s]
-        by[s] = {f: sum(r[3] for r in other) / sum(r[2][f] for r in other) for f in FAMS}
-    return [{f: r[2][f] * by[p15.winter(r[0])][f] for f in FAMS} for r in rows]
 
 
 def middle(pair):
@@ -123,51 +123,72 @@ def is_split(pair):
     return hi >= SPLIT[0] * lo and hi - lo >= SPLIT[1]
 
 
-def verdict(level, r_level, up, r_gain, nearer):
-    """level: Utah's own; up: raised. r_: 95% ranges. nearer: winters where raised is nearer level."""
-    if r_level[1] >= 1:
+def times(said, y):
+    """The one number to multiply `said` by for the smallest average miss: the middle of y / said, each counted by its size."""
+    said, y = np.asarray(said), np.asarray(y)
+    o = np.argsort(y / said)
+    c = np.cumsum(said[o])
+    return float((y / said)[o][np.searchsorted(c, c[-1] / 2)])
+
+
+def others(dates, said, y):
+    """{winter: times() of the OTHER winters}."""
+    w = np.array([p15.winter(d) for d in dates])
+    return {int(s): times(said[w != s], y[w != s]) for s in sorted(set(w))}
+
+
+def verdict(own, r_own, up, gain, nearer):
+    """own, up: the share of reports above Utah's own start and above the raised one. r_own: its 95% range. gain: how much smaller the
+    raised start's average miss is. nearer: winters where the raised share is nearer half."""
+    if r_own[0] <= .5:
         return "Leave it: Utah's own start is not shown low"
-    if abs(up - 1) > abs(level - 1) - LEAN or nearer < 4:
-        return "Leave it: raising does not bring it level often enough"
-    if r_gain[1] < 0:
-        return "Leave it: raised, it misses by more"
+    if abs(up - .5) > abs(own - .5) - LEAN or nearer < 4:
+        return "Leave it: raising does not bring it to the middle"
+    if gain <= 0:
+        return "Leave it: raised, it misses by as much"
     return "Raise it"
 
 
 def counts(data, utah):
     print("Utah's inches of snow for an inch of raw water: " + "; ".join(f"{n} {utah[f][0]:.2f} x {utah[f][1]:.1f}" for f, n in FAMS.items()))
     rows, have = totals(data, utah), stake(data)
-    storm = [r for r in rows if middle(r[2]) >= STORM]
-    print(f"{len(rows)} totals; {sum(fell(have, r[0], r[1]) is None for r in rows)} with a stake gap; Utah's middle at {STORM}\"+ in {len(storm)}, {len(p15.Draws([r[0] for r in storm], n=1).blocks)} ten-day blocks; split in {sum(is_split(r[2]) for r in storm)}")
+    storm = [r for r in rows if middle(r[3]) >= STORM and fell(have, *r[:3]) is not None]
+    print(f"{len(rows)} totals; {sum(fell(have, *r[:3]) is None for r in rows)} with a stake gap; Utah's middle at {STORM}\"+ in {len(storm)} of the rest "
+          f"({sum(r[2] == 3 for r in storm)} of three mornings), {len(p15.Draws([r[0] for r in storm], n=1).blocks)} ten-day blocks; split in {sum(is_split(r[3]) for r in storm)}")
+
+
+def read(dates, said, y, draws=DRAWS):
+    """The reading: (words, {name: number}) for storm totals, what Utah's middle said and what fell."""
+    by = others(dates, said, y)
+    w = np.array([p15.winter(d) for d in dates])
+    up = said * np.array([by[int(s)] for s in w])
+    dr, one = p15.Draws(dates, n=draws, seed=SEED), np.ones(len(y))
+    (own, r_own), (high, r_high) = dr.ratio((y > said) * 1., one), dr.ratio((y > up) * 1., one)
+    g, rg = dr.ratio(np.abs(up - y), np.abs(said - y))
+    nearer = sum(abs((y > up)[w == s].mean() - .5) < abs((y > said)[w == s].mean() - .5) for s in by)
+    return verdict(own, r_own, high, 1 - g, nearer), dict(own=own, r_own=r_own, high=high, r_high=r_high, gain=1 - g, r_gain=(1 - rg[1], 1 - rg[0]), nearer=nearer, by=by, up=up)
 
 
 def score(data, utah):
     have = stake(data)
-    rows = [(*r, y) for r in totals(data, utah) if (y := fell(have, r[0], r[1])) is not None]
-    up = raised(rows)
-    rows = [(d, m, a, b, y) for (d, m, a, y), b in zip(rows, up)]
-    keep = [r for r in rows if max(middle(r[2]), middle(r[3])) >= STORM]
+    rows = [(*r, y) for r in totals(data, utah) if middle(r[3]) >= STORM and (y := fell(have, *r[:3])) is not None]
+    dates, said, y = [r[0] for r in rows], np.array([middle(r[3]) for r in rows]), np.array([r[4] for r in rows])
+    words, v = read(dates, said, y)
+    up, w, pc = v["up"], np.array([p15.winter(d) for d in dates]), p15.pc
 
     def line(name, q):
-        y, a, b = np.array([r[4] for r in q]), np.array([middle(r[2]) for r in q]), np.array([middle(r[3]) for r in q])
-        dr = p15.Draws([r[0] for r in q], n=DRAWS, seed=SEED)
-        (la, ra), (lb, rb) = dr.ratio(a, y), dr.ratio(b, y)
-        g, rg = dr.ratio(np.abs(b - y), np.abs(a - y))
-        return (la, ra, lb, rb, 1 - g, (1 - rg[1], 1 - rg[0])), f"| {name} | {la:.2f}, {p15.rg(ra)} | {lb:.2f}, {p15.rg(rb)} | {np.abs(a - y).mean():.1f}\" / {np.abs(b - y).mean():.1f}\" | {p15.pc(1 - g)}, {p15.rg((1 - rg[1], 1 - rg[0]))} | {len(q)} / {len(dr.blocks)} |"
+        return (f"| {name} | {pc((y > said)[q].mean())} | {pc((y > up)[q].mean())} | {np.abs(said - y)[q].mean():.1f}\" / {np.abs(up - y)[q].mean():.1f}\" | "
+                f"{said[q].sum() / y[q].sum():.2f} / {up[q].sum() / y[q].sum():.2f} | {q.sum()} / {len(p15.Draws([d for d, k in zip(dates, q) if k], n=1).blocks)} |") if q.any() else f"| {name} | none | | | | |"
 
-    (la, ra, lb, _, _, rg), main = line(f"**Totals of {STORM}\"+ (the reading)**", keep)
-    by = {s: line(f"{s}-{(s + 1) % 100}", q) for s in p15.OLD + p15.NEW if (q := [r for r in keep if p15.winter(r[0]) == s])}
-    nearer = sum(abs(v[2] - 1) < abs(v[0] - 1) for v, _ in by.values())
-    L = ["# Alta's start from Utah's two lines, as drawn and raised", "", "Rules: `research/PLAN.md` section 22. Script: `research/utah_level.py`. Inches at the Collins stake, three mornings together. Ranges are 95%.", "",
-         f"**{verdict(la, ra, lb, rg, nearer)}.** Raised is nearer level in {nearer} of {len(by)} winters.", "",
-         "| Totals | Utah's middle over what fell | Raised | Average miss, Utah's / raised | Raised closer by | Totals / blocks |", "|---|---|---|---|---|---|", main]
-    L += [t for _, t in by.values()]
-    for name, q in ((f"Raised middle {lo} to {hi}\"", [r for r in keep if lo <= middle(r[3]) < hi]) for lo, hi in ((6, 12), (12, 18), (18, 99))):
-        L.append(line(name, q)[1] if q else f"| {name} | none | | | | |")
-    L += [line(n, q)[1] for n, q in (("Split as Utah draws them", [r for r in keep if is_split(r[2])]), ("Split once raised", [r for r in keep if is_split(r[3])])) if q]
-    whole = {f: sum(r[4] for r in rows) / sum(r[2][f] for r in rows) for f in FAMS}
-    L += ["", "What fell over each of Utah's lines, all totals, six winters (what raising multiplies by): " + ", ".join(f"{n} {whole[f]:.2f}" for f, n in FAMS.items())
-          + ". Left out one winter at a time: " + "; ".join(f"{n} " + ", ".join(f"{sum(r[4] for r in q) / sum(r[2][f] for r in q):.2f}" for s in p15.OLD + p15.NEW if (q := [r for r in rows if p15.winter(r[0]) != s])) for f, n in FAMS.items()) + "."]
+    split, three = np.array([is_split(r[3]) for r in rows]), np.array([r[2] == 3 for r in rows])
+    L = ["# Alta's start from the middle of Utah's two lines, as drawn and raised", "", "Rules: `research/PLAN.md` section 22. Script: `research/utah_level.py`. Inches at the Collins stake, totals of 2 or 3 mornings. Ranges are 95%.", "",
+         f"**{words}.** Reports above Utah's own start: {pc(v['own'])}, {p15.rg(v['r_own'])}. Above the raised one: {pc(v['high'])}, {p15.rg(v['r_high'])}; nearer half in {v['nearer']} of {len(v['by'])} winters. "
+         f"Average miss smaller by {pc(v['gain'])}, {p15.rg(v['r_gain'])}.", "",
+         "| Totals | Reports above Utah's own | Above the raised | Average miss, own / raised | Start over what fell, own / raised | Totals / blocks |", "|---|---|---|---|---|---|", line(f"**Utah's middle at {STORM}\"+ (the reading)**", said > 0)]
+    L += [line(f"{s}-{(s + 1) % 100}, raised by {m:.2f}", w == s) for s, m in v["by"].items()]
+    L += [line(f"Utah's middle {lo} to {hi}\"", (said >= lo) & (said < hi)) for lo, hi in ((5, 10), (10, 15), (15, 99))]
+    L += [line("Three mornings", three), line("Two mornings", ~three), line("Split", split), line("Not split", ~split)]
+    L += ["", f"All six winters together: raise by {times(said, y):.2f}."]
     return "\n".join(L) + "\n"
 
 
