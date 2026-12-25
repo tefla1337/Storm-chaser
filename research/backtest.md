@@ -3536,9 +3536,9 @@ and item 1's ranges run 14 to 20 points either side, so a gap of that size could
 **Proposal to Aybars (one; drafted in the same PR, `pipeline/SCAN.md` "Next 15 days" and the chart's own line).** Take no extra off the chart for distance through day 13, quote its three-day big-storm odds (the report now prints them, on the two ensembles tested), name a day past day 8 only where one stands out and then with its record, and give nothing extra on days 14 and 15 or on the AI ensemble alone.
 
 ## Why our European reads twice Utah's at Alta, and should an Alta total start higher? (PLAN §22; Dec 24 2026)
-**What it changes for Aybars: one proposal, his to take or leave. Start an Alta storm total a tenth above the middle of Utah's two lines, 3 to 9 mornings out: 17" becomes about 18.5".**
-**What was settled: the middle of Utah's lines reads low at Alta.** On six rebuilt winters the report came in above it 62% of the time (56 to 67), and it still reads low if Utah's level is 5% higher than measured (59%, 53 to 64).
-**By the rule fixed beforehand the question is "Closed: Utah's middle stays the start".** The full raise, 22%, overshoots: it put the reports nearer the middle in 3 winters of 6 where the rule asked for 4. A tenth is the part the numbers do support. It was chosen after the result, so taking it means overriding the rule, and this page says so.
+**What it changes for Aybars: one proposal, Aybars's to take or leave. From January 1 to April 10, start an Alta storm total a tenth above the middle of Utah's two lines, 3 to 9 mornings out: 15" becomes 16.5". November and December stay as Utah draws them.**
+**The whole season is settled by the rule fixed beforehand: "Closed: Utah's middle stays the start".** The middle did read low over six rebuilt winters (62% of reports beat it, 56 to 67), but raising it brought them nearer half in 3 winters of 6, where the rule asks for 4.
+**Why it failed, found after the result: two different halves.** From January to April 65% of reports beat Utah's middle (58 to 70), and the same rule reads "Raise it" at every level tried. In November and December it was 54% (44 to 63), and raising made the miss no smaller. The months and the tenth were both chosen after looking, so a yes overrides the rule.
 
 **The gap itself.** To 5 pm on January 2 our European said 47" (12z 12/24) and Utah's 24" (00z 12/24): times 1.33 for a wetter run, times 1.77 for water, times 0.85 for the snow ratio (ours was the denser), all at the one cell the chart reads.
 The water part is a correction we make and Utah doesn't: we multiply the raw European by about 3 at Alta to match the stake's gauge, and Utah's terrain step multiplies it by 1.66 over the fall (1.72 on this run at that cell).
@@ -3584,19 +3584,34 @@ The water part is a correction we make and Utah doesn't: we multiply the raw Eur
 - **Low is shown at all three levels,** and at 9% either side.
 - **The full raise is not.** It brought 2022-23, 2023-24 and 2024-25 nearer half and pushed 2020-21, 2021-22 and last winter past it (to 46, 37 and 38%). Its average miss was smaller or the same in five of the six, but the rule reads the share.
 
-**A tenth, chosen after the result** (`utah_level.py steps`). It is the low end of the raise's range at the measured level.
+**By part of the winter** (after the result; the reviewer spotted it; `utah_level.py steps`, the same rules and code; a total belongs to its first morning's month).
 
-| Raised by a tenth | Each day's ratio | One ratio (the first run) |
+| | January to April | November and December |
 |---|---|---|
-| Reports above it (half is right) | 56% (50 to 61), was 62% | 52% (46 to 58), was 57% |
-| Average miss | 7.36" to 7.12", smaller by 3.3% (1.1 to 5.0) | 7.63" to 7.53", smaller by 1.3% (-1.0 to 3.2) |
-| Winters it missed by less | 5 of 6; 2021-22 worse by 0.1" | 4 of 6; 2021-22 and last winter worse by 0.2 to 0.3" |
-| 18"+ falls it had at 18"+ | 40%, was 32% | 38%, was 29% |
-| Its 18"+ starts that came | 78%, was 81% | 69%, was 71% |
+| Totals / ten-day blocks | 2,838 / 57 | 1,012 / 29 |
+| Reports above Utah's middle, each day's ratio | 65% (58 to 70) | 54% (44 to 63) |
+| The same, one ratio | 62% (55 to 68) | 45% (35 to 55) |
+| The rule's reading, each day's ratio, levels 0.91 to 1.09 | "Raise it" at all five | "Leave it" at all five |
+| The same, one ratio | "Raise it" at four; not at 1.09 | "Leave it" at all five |
+| The raise with the smallest miss, each day's ratio / one | 1.28 (1.14 to 1.39) / 1.21 (1.06 to 1.38) | 1.03 (0.87 to 1.29) / 0.88 (0.74 to 1.10) |
 
-The real charts sit between the two columns: the first rebuild ignores each storm's weather, the second knows the weather that came, which Utah's forecast doesn't.
+- **Five of six winters beat the middle more than half the time from January** (55, 47, 68, 72, 72 and 64%, from 2020-21).
+- **That the two halves differ is not itself shown:** their ranges overlap by day, and November and December have half the blocks.
 
-**Proposal to Aybars (one): raise it by a tenth, at Alta only.** For: the lean is shown both ways, the tenth misses by less both ways, it catches more of the big falls, and it can do little harm. Against: it overrides a rule fixed beforehand, the gain is small (a quarter inch on a 7" miss), and the two winters it didn't help are two of the last five.
-Built in the same PR as a trial (`pipeline/fam_total.py`, the card "Alta's start, 3 to 9 days out"), so the live grades can check it from the first storm. If Aybars says no, that part comes out and the question is closed.
+**A tenth from January to April.** Smaller than either rebuild's best raise, because the level is known to about 9% and the size was picked after looking.
 
-**What could still be wrong.** Utah's past charts are rebuilt, not kept, and the level behind them was measured this fall: it is known to about 9%. A level 9% higher still reads low, but only just (56%, 50 to 61). Salt Lake City's soundings are 25 miles from Alta. 00z runs and the Collins stake only. ECMWF's ensemble changed in May 2026.
+| Raised by a tenth, January to April | Each day's ratio | One ratio |
+|---|---|---|
+| Reports above it (half is right) | 59% (53 to 65), was 65% | 56% (49 to 63), was 62% |
+| Average miss | 7.48" to 7.14", smaller by 4.5% (2.3 to 6.3) | 7.74" to 7.52", smaller by 2.8% (0.5 to 4.8) |
+| Winters it missed by less | 5 of 6; 2021-22 worse by 0.1" | 5 of 6; 2021-22 worse by 0.3" |
+| 18"+ falls it had at 18"+ | 42%, was 32% | 37%, was 28% |
+| Its 18"+ starts that came | 82%, was 85% | 74%, was 77% |
+
+A tenth all season gains less (3.3%, 1.1 to 5.0; by one ratio 1.3%, -1.0 to 3.2) and gives some of it back in November and December (-0.5% and -3.2%).
+The real charts are neither column: one ratio ignores each storm's weather, and the day-by-day column knows the weather that came, which Utah's forecast doesn't. We expect the truth between them; nothing here shows it.
+
+**Proposal to Aybars (one): take the tenth from January to April 10, at Alta only.** For: those months read low in both rebuilds, it misses by less in both, and it catches more of the big falls. Against: it overrides a fixed rule on a cut made afterwards, and the gain is small (a third of an inch on a 7" miss).
+Built as a trial (`pipeline/fam_total.py`; the card "Alta's start, January to April"), checked on January's charts and read against this winter's reports on Apr 30 (`TODO.md`). If the answer is no, that part comes out and the question is closed.
+
+**What could still be wrong.** Utah's past charts are rebuilt, not kept, and the level behind them was measured this fall, to about 9%. **No Utah chart from January to April has been seen:** a level higher by more than that in those months would shrink the lean or remove it, and January's charts will tell. Salt Lake City's soundings are 25 miles from Alta. 00z runs and the Collins stake only. ECMWF's ensemble changed in May 2026.

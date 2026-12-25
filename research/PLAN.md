@@ -2438,6 +2438,7 @@ Everything else is as above: the windows, the stake, Utah's middle at 5"+, the r
 
 **Seen already:** the first run and its re-runs; the formula against the stake's own ratio on the stake's water, by winter (0.89 to 1.25, all together 1.06). **Not seen:** any total rebuilt this way.
 **Tried on invented outcomes** (`trial`, last column; 60 tries, scatter 0.5, 0.7 and 0.9): with no lean, "changed" 0 times; reports 10% higher, 3 to 8; 20%, 21 to 54; 35%, 55 to 60. A lean of 10% will mostly read "closed" (under 2" on a 17" start), and a 20% lean (3.4") reads "closed" in 6 to 39 tries of 60. "Closed" means not shown, not disproved; the raise's range says what is left.
+**Done Dec 24:** run once at 31a0fc1: *Closed*. **Proposed after the result, against this rule:** a tenth from January to April 10, where the same rule reads "Raise it" (`research/backtest.md`, same section). Aybars decides.
 **Weak spots.** The weather is what came, not what each run forecast, so the rebuilt lines know a little more than Utah's did. The soundings are 25 miles from Alta. This fall's two factors stand for six winters.
 
 ## Order
@@ -2460,4 +2461,4 @@ Everything else is as above: the windows, the stake, Utah's middle at 5"+, the r
 13. Added Dec 24: §19's list of why Steamboat's summit beats our calls (design reviewed first, then the Dec 22 and 23 reading, then Test 1). Test 1 done Dec 24: not shown (`research/backtest.md`, "Does northwest flow make NBM miss low at Steamboat?"); Test 2 waits for a summit record.
 14. Done Dec 24: §20's backtest of past RRFS snow with Utah's ratio beside HRRR and NBM (`research/backtest.md`, "Past RRFS snow at Utah's ratio"); its one hint goes to the Jan 3 review.
 15. Done Dec 24: §21's test of the 15-day snow chart past day 8 (`research/backtest.md`, "The 15-day snow chart past day 8"); merged (PR 220).
-16. Done Dec 24: §22's two runs on where an Alta storm total starts (`research/backtest.md`, "Why our European reads twice Utah's at Alta"): the lean is shown, the rule read "closed", and a raise of a tenth is proposed to Aybars.
+16. Done Dec 24: §22's two runs on where an Alta storm total starts (`research/backtest.md`, "Why our European reads twice Utah's at Alta"): the whole season read "closed"; January to April alone reads low, and a tenth there is proposed to Aybars.
