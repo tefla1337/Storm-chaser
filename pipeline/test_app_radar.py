@@ -34,7 +34,13 @@ def test_a_members_snow_adds_up_at_the_right_hours():
     ground = am.STAKE["CLN"] * .3048
     at = lambda v, h: np.interp(h, (3050, 4250, 5600, 7200), v)
     ratio = am.UTAH[0] + sum(a * b for a, b in zip(am.UTAH[1:], (at((265.15, 258.15, 248.15, 237.15), ground + 400), at((265.15, 258.15, 248.15, 237.15), ground + 2400), 10, 10)))
-    want = 24 / 25.4 * ar.WATER["CLN"]["European"] * ratio * .9                              # 10% off at Alta
+    base = 24 / 25.4 * ar.WATER["CLN"]["European"] * ratio
+    want = base * .9                                                             # 10% off at Alta, days ahead
+    cold = lambda wet: {k: v - 5 if k.startswith("temperature") else v for k, v in answer(wet=wet).items()}  # noqa: E731
+    near, far = (ar.snow(cold(w), RUN, "CLN", "European")[0][0].sum() for w in ((60, 84), (84, 108)))      # its bend and level to hour 84, the hour stamped 84 too
+    bent = np.exp(np.interp(at((-13, -20, -30, -41), ground + 400), (-20, -14.5, -7), np.log((.845, 1.192, .847)))) * .94
+    assert abs(near / far - bent / .9) < 1e-9 and bent > 1.1, (near / far, bent)
+    assert abs(ar.snow(answer(wet=(84, 108)), RUN, "CLN", "European")[0][0].sum() - want) < 1e-6
     assert abs(fell[0].sum() - want) < 1e-6 and fell[-1].sum() == 0, (fell[0].sum(), want)
     got = ar.reduce(fell)
     # it falls in run hours 300 to 324: nothing by step 50, half by step 52, all by step 54
@@ -94,7 +100,7 @@ def test_a_changed_factor_restates_the_runs_already_held_once():
     was, now = ar.newest, RUN + dt.timedelta(hours=9)
     old = {c: by | {"European": by["European"] / 2} for c, by in ar.WATER.items()}
     run = am.iso(RUN)
-    j = {"trim": ar.TRIM, "raised": old, "runs": {n: {run: {c: [[0, 11, 40], [0, 0, 7]] for c in ar.PLACES}} for n in ("European", "American")}, "water": {n: {run: {c: [0, 9, 30] for c in ar.PLACES}} for n in ("European", "American")}}
+    j = {"trim": ar.TRIM, "bend": ar.bent(), "raised": old, "runs": {n: {run: {c: [[0, 11, 40], [0, 0, 7]] for c in ar.PLACES}} for n in ("European", "American")}, "water": {n: {run: {c: [0, 9, 30] for c in ar.PLACES}} for n in ("European", "American")}}
     ar.newest = lambda k: RUN if k != "ecmwf_aifs025_ensemble" else 1 / 0
     try:
         out = pathlib.Path(tempfile.mkdtemp())
@@ -105,14 +111,29 @@ def test_a_changed_factor_restates_the_runs_already_held_once():
             assert got["runs"]["European"][run]["CLN"] == [[0, 22, 80], [0, 0, 14]] and got["water"]["European"][run]["JHRV"] == [0, 18, 60]
             assert got["runs"]["American"] == j["runs"]["American"] and got["water"]["American"] == j["water"]["American"]
             assert got["raised"]["CLN"]["European"] == ar.WATER["CLN"]["European"] and got["trim"] == ar.TRIM
-        # a file from before the trim: its inches come down at Alta only, its water stays
-        del j["trim"]
-        j["raised"] = ar.WATER
+        # a file from before the bend, 10% off: each step takes the bend its own snow ratio points to, at Alta only; its water stays
+        del j["bend"]
+        j |= {"trim": {"CLN": .9, "JHRV": 1}, "raised": ar.WATER}
+        warm, best = (round(.94 * k * 100) for k in ar.bend("CLN", np.array([-5, -14.5])))      # 100 tenths of Utah's inches after each: 10 inches of water of 1 to 1, then a ratio of 16.2
+        j["runs"]["European"][run]["CLN"], j["water"]["European"][run]["CLN"] = [[0, 90, 180]] * 2, [0, 1000, 1062]
         (out / "radar.json").write_text(json.dumps(j))
         for _ in range(2):
             ar.radar(out, now)
             got = json.loads((out / "radar.json").read_text())
-            assert got["runs"]["European"][run] == {"CLN": [[0, 10, 36], [0, 0, 6]], "JHRV": [[0, 11, 40], [0, 0, 7]]} and got["water"] == {n: j["water"][n] for n in got["water"]}
+            assert got["runs"]["European"][run]["JHRV"] == [[0, 11, 40], [0, 0, 7]] and got["water"] == {n: j["water"][n] for n in got["water"]} and got["bend"] == ar.bent()
+            (_, one, two), other = got["runs"]["European"][run]["CLN"]
+            assert other == [0, one, two] and abs(one - warm) <= 1 and abs(two - one - best) <= 2, (one, two, warm, best)
+        # a changed trim leaves the bent first 84 hours alone
+        was_trim, ar.TRIM = ar.TRIM, {"CLN": .45, "JHRV": 1}
+        flat = {n: {run: {c: [[*range(0, 610, 10)]] for c in ar.PLACES}} for n in ("European",)}
+        got = ar.restate({"trim": was_trim, "bend": ar.bent(), "raised": ar.WATER, "runs": flat, "water": {"European": {run: {c: [*range(61)] for c in ar.PLACES}}}})[0]["European"][run]
+        ar.TRIM = was_trim
+        assert got["CLN"][0][14] == 140 and got["CLN"][0][60] == 140 + 230 and got["JHRV"] == flat["European"][run]["JHRV"]
+        # a file with some other bend can't be restated: its runs are read again, not mixed in
+        (out / "radar.json").write_text(json.dumps(j | {"bend": {"CLN": [[-20, -10, -5], [1, 1.1, 1]]}}))
+        ar.newest = lambda k: 1 / 0
+        ar.radar(out, now)
+        assert json.loads((out / "radar.json").read_text())["runs"] == {}
     finally:
         ar.newest = was
 
@@ -120,10 +141,10 @@ def test_a_changed_factor_restates_the_runs_already_held_once():
 def test_the_single_run_comes_from_the_total_snow_map():
     out = pathlib.Path(tempfile.mkdtemp())
     assert ar.single(out) is None
-    j = {"run": "2026-12-24T12:00Z", "frames": [{"h": h} for h in range(6, 361, 6)], "sites": {c: [[h / 10, 1, 1] for h in range(6, 361, 6)] for c in ar.PLACES}}
+    j = {"run": "2026-12-24T12:00Z", "frames": [{"h": h} for h in range(6, 361, 6)], "sites": {c: [[h / 10, 1, h / 130] for h in range(6, 361, 6)] for c in ar.PLACES}}
     (out / "total.json").write_text(json.dumps(j))
     got = ar.single(out)
-    assert got["run"] == j["run"] and all(len(x) == 61 and x[0] == 0 and x[40] == round(24 * ar.ONE[c] * ar.TRIM[c]) for c, x in got["sum"].items())
+    assert got["run"] == j["run"] and all(len(x) == 61 and x[0] == 0 and x[40] == round(ar.ONE[c] * (.6 * 14 * .94 * ar.bend(c, np.array(ar.FIT[0] + ar.FIT[1] * 13)) + .6 * 26 * .9 if c == "CLN" else 24)) for c, x in got["sum"].items())
     j["frames"] = []
     (out / "total.json").write_text(json.dumps(j))
     assert ar.single(out) is None

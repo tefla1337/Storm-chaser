@@ -3650,7 +3650,235 @@ All five conditions held: 10% off is past the 5% line; the range leaves out 1; t
 The winters were not strictly blind (§23, "Seen before these rules").
 
 **A sixth winter, after the result (a description; the balloon weather reaches back to it, GFS's does not).** 2020-21, 20 storms, needed no trim: 1.04 on balloon weather, 1.01 once put on GFS's level (the balloon's formula ran 3% lower over the five winters). There the 10% would have made the average miss worse, 2.9" to 3.9".
-All six winters say 0.91 (0.87 to 0.96), so the 10% stands, but **two winters of six, 2020-21 and 2022-23, needed none**: it is right on average, not every winter. Nobody has tested what sets those two apart.
+All six winters say 0.91 (0.87 to 0.96), so the 10% stands, but **two winters of six, 2020-21 and 2022-23, needed none**: it is right on average, not every winter. (Tested the same night: next section.)
 
 **On the 12z 12/24 run** Alta's three-ensemble average goes from 73" to 66" in 15 days (likely 57 to 89" becomes 51 to 80"), the European's January 2 from 20" to 18", and the members with 18"+ on January 2 to 4 from 64% to 57%, European and American. By 5 pm on January 2 the European is 43" (47" before) beside 24" on Utah's own page (00z 12/24). Jackson doesn't move.
 The chart's snow ratios at Alta come down with the inches, so more days read "dense": of its days with 1"+ of snow, 3 dense and 2 light become 5 and none. That fits the wet days; on a light day the ratio shown is now about a tenth low.
+
+## What Utah's snow ratio misses at Alta: a bend with temperature (PLAN §24, Dec 24 2026)
+
+**What it changes (live since Dec 25, PR 229; it reopens the 10% of PR 225 hours after it merged, on Aybars's "we gotta go deeper here"): the chart's flat 10% off at Alta gives way to a correction by temperature for a run's first 84 hours.** Utah's ratio falls in a straight line as it warms. Alta's snow doesn't: it is fluffiest with about -18 to -14 C (0 to 7 F) 400 m above the stake, beats the line by most near -14.5 C (6 F), and by -7 C (19 F) is denser than the line says. *Finding*: one shape, picked on 13 winters, held on seven winters set aside and on the chart's own weather in two more. Rules fixed and reviewed first (9fb3f67, cd3f840), forms frozen in fd05f32, each read made once.
+
+| 400 m above the stake | Boards | The stake | Utah's formula | With the bend |
+|---|---|---|---|---|
+| colder than -18 C | 33 | 14.1 | 19.0 | 16.5 |
+| -18 to -16 | 54 | 19.2 | 17.3 | 17.8 |
+| -16 to -13 | 129 | 17.7 | 15.4 | 17.6 |
+| -13 to -10.5 | 148 | 14.2 | 13.7 | 14.4 |
+| -10.5 to -8 | 185 | 11.7 | 12.1 | 11.4 |
+| -8 to -6 | 125 | 9.0 | 10.1 | 8.7 |
+| -6 to -4 | 70 | 7.9 | 9.2 | 7.8 |
+| warmer than -4 | 54 | 5.6 | 7.1 | 6.0 |
+
+Inches of snow per inch of water, the seven set-aside winters only, 12-hour boards. (Quick scripts behind the descriptions here: project files, `alta-ratio/checks/`.)
+
+**The reads.**
+
+| Average miss a storm | 13 tuning winters, each left out in turn (312 storms) | 7 set-aside winters (173) | GFS weather, 2024-25 and 2025-26 (37) |
+|---|---|---|---|
+| Utah's formula as published | 3.58" | 2.77" | 4.30" |
+| with one trim for all storms | 3.48" | 2.83" | 3.17" (the live 10%) |
+| **with the bend** | **2.97"** | **2.31"** | **2.51"** |
+| with the bend and the amount of water | 2.72" | 2.02" | not read |
+
+- **Set aside: HOLDS.** 18% smaller than with one trim (95% 10 to 25%), closer in 7 winters of 7. Against the formula as published 17% (8 to 24%), 7 of 7. On the 62 storms of 18"+ the miss goes from 4.4" to 3.7".
+- **The chart's weather: PASSES,** closer in both winters (2.4 against 3.1", 2.7 against 3.3"). The live 10% was fitted partly on these two winters and the bend was not, which favors the 10%.
+- **The formula** at Alta: Utah's ratio times 0.845 at -20 C and colder, 1.192 at -14.5, 0.847 at -7 and warmer, the log of the factor straight between; on GFS weather times 0.94 for the level.
+
+**The loop.** Twelve changes, one at a time; the bend was the only one kept. Not kept: the bend read at the stake, 800 m or 1,500 m; a second bend at 2,400 m; new wind weights; humidity; wind direction; unstable air; day or night board; time of year; snow already on the board (`alta_ratio_fit.py loop`; two near misses in §24).
+
+**Why some winters needed no trim.** Mostly chance: the 13 winters differ by 0.058, and the same storms dealt out at random differ by 0.049 or so (as much or more in 18 deals of 100). The rest leans on temperature: a mild winter has more of the snow the straight line overdoes. On the seven older winters one trim did slightly worse than none, so **the flat 10% was treating a symptom.**
+
+**Heavy boards and settling.** The bend alone still makes 1"+ boards 9.8 to 1 where the stake has 8.3 (tuning winters: 10.5 and 9.1). At the same temperature each doubling of water gives 8% less snow per inch (95% 6 to 11%), 6% (3 to 9%) with Snowbird's gauge as the amount, so it isn't the stake's own water error. A term for it held too: 13% smaller again, 7 of 7.
+Settling on the board is the natural suspect, and Aybars is fine leaving that out, so it is not in the proposal. **But settling isn't shown to be the reason.** A standard settling law explains about 1% per doubling, not 8%; its constants are uncertain by several times. Snow that fell early in a board ought to be denser; the data can't say (the 95% range runs from well below nothing to several times the law's 8%). Heavier rime or broken crystals in hard snowfall would look the same. **The cost of leaving it out:** on half days with an inch or more of water the chart would read about 15% above the stake (18% on the set-aside winters, 32 boards; 15% on the others, 105).
+
+**On forecast temperatures: FADE.** The chart reads the bend on temperatures up to 15 days old, so both forms were run on ECMWF's past forecasts (WeatherBench 2, winters 2016-17 to 2021-22, 140 storms; rules in 6aaa998 and its review's fixes, before the one read). The stake's water, the balloons' wind, the forecast's temperature.
+
+| The run was | Flat trim | With the bend | Gain (90% range) | Winters closer | Temperature off by |
+|---|---|---|---|---|---|
+| that morning's | 3.43" | 2.80" | +18% (+11 to +25%) | 5 of 6 | 0.7 C |
+| about 3 days old | 3.37" | 2.81" | **+17% (+9 to +24%)** | 5 of 6 | 1.1 C |
+| about 6 days old | 4.46" | 4.55" | -2% (-9 to +4%) | 2 of 6 | 3.7 C |
+| about 9 days old | 4.15" | 4.35" | -5% (-11 to +1%) | 3 of 6 | 4.5 C |
+
+By the rule set first, the bend is proposed for a run's first 84 hours only, and the flat 10% after. All snow added up is the same either way at every lead (within 3% of the stake's), so what is lost at days 6 and 9 is the single storm, not the average. A single run held to the date is harsher than the chart's members, each with its own storm's temperature; days 4 and 5 were not read.
+**The price is a seam.** A storm's inches can change as it comes inside 84 hours with nothing new in the forecast: up to a quarter more near 6 F, a tenth less when mild. The chart's note says so.
+
+**What could still be wrong.** One stake, and a balloon twice a day in the valley some 35 km away. The bend was drawn after looking at the tuning winters; the set-aside read answers that, not whether it holds at another mountain. The lead test is ECMWF's single run, five of its six winters are tuning ones, and neither the American nor the AI ensemble was tried. The coldest boards (under -18 C) are few and still 17% too fluffy.
+
+**On the 12z 12/24 run** (a test copy) little moves now: the 15-day averages at Alta go up by about 1" (European 68" to 69", European AI 70" to 71", American 60" to 61"), nearly all of it on December 25, from 3.9" to 4.5". January 2 and later stay as they are. Runs already on the page are restated from each step's own ratio, within 0.1" of a fresh read in the 15-day average on the one run where both could be made. The European single run is always read that way, since only its totals are kept.
+
+## Can the 15-day chart's storm sizes and odds be made better? (PLAN §25, Dec 24 2026)
+
+**What it changes: nothing on the chart, and it says where not to spend time.** Thirteen changes to how the chart turns the European and American ensembles into amounts and odds were tried one at a time on four winters, by rules fixed and reviewed first (scored once, commit 7b57cda). None was kept. For storms 3 to 11 days out none of them made it better by the 1% the rules asked (the nearest, counting the European more, gave 0.7%), and its miss is about what an honest chart would get by luck (below), so most of it looks to be the forecast itself.
+
+| | The chart | Always quoting the usual | A chart whose odds were exactly right (invented gauges, 24 sets) |
+|---|---|---|---|
+| Size score, lower is better | 44.2 | 63.7 | 41.6, most sets between 38 and 45 |
+| Big-storm odds score | 11.49 | 16.41 | 10.6, most between 9.6 and 11.7 |
+
+The last column was worked out after the result, as a description: the chart sits inside what luck alone would do to an honest one.
+
+**The tries** (gain over the chart, 95% range; winters better of 4):
+
+| Change | Size | Winters | The odds' own change |
+|---|---|---|---|
+| **European counted more than American (0.7 to 0.3)** | **+0.7%** (0.1 to 1.4) | **4** | +1.7% |
+| Four grid points for the one cell | +0.3% (-0.3 to 0.9) | 3 | 0 |
+| Each member also a day early and late | +0.3% (0 to 0.6) | 3 | +0.5% |
+| Members pushed apart by a tenth | +0.1% (-0.1 to 0.4) | 3 | +0.3% |
+| A factor for each distance | 0 (-0.2 to 0.2) | 2 | +0.2% |
+| Big amounts raised more | 0 (-0.5 to 0.4) | 3 | +0.1% |
+| Yesterday's run counted in | -0.1% (-0.2 to 0.1) | 1 | -0.2% |
+| A share of the usual mixed in | -0.2% (-0.4 to 0.1) | 0 | -0.3% |
+| One factor to December, one from January | -0.2% (-0.7 to 0.2) | 0 | -0.3% |
+| A factor by 500 mb wind direction | -0.5% (-1.5 to 0.4) | 0 | -1.4% |
+
+More members alone lower the size score by up to about 1.3% (§25), so all of the shifted days' +0.3% could be that; yesterday's run and the share of the usual lost even with it.
+
+| Change to the odds only | Odds | Winters |
+|---|---|---|
+| The mark for "big" moved | -0.2% (-1.8 to 1.1) | 2 |
+| Pulled toward the usual | -0.3% (-0.7 to 0) | 0 |
+| Stretched and shifted | -1.6% (-3.4 to -0.1) | 2 |
+
+**The one near miss is the European.** Better in all four winters, and it missed the 1% bar. It is worth about 0.03" of the 2.7" size miss at Jackson over three days and 0.01" of 4.3" at Alta (water at 13.5 to 1). By the rules it is dropped, and it isn't worth a change on its own: today's chart also has the AI ensemble as a third, and nothing here says how much that should count.
+
+**What it suggests for now.** Three things that looked worth building from earlier reads showed no gain for the amounts here: a factor by wind direction, one for each half of the season, one for each distance. Fitted on three winters, none of them made the fourth reliably better.
+**It bears a little on Alta's tenth from January 1 (section above, §22).** In the ensembles' own water at Alta, after the chart's factors, what fell over what was forecast is 0.99 from January on and 1.00 before (a description, worked out after the result; by winter 0.81 to 1.11 and 0.56 to 1.38). So these four winters show no drying after New Year, but they could not see one of a tenth: January on over before is 0.99, 95% range about 0.75 to 1.37. The tenth rests on how Utah's own page reads, which this didn't test, and its Jan 23 and Apr 30 checks stand.
+
+**The two winters set aside, 2022-23 and 2025-26, were not read.** With nothing kept there was nothing to check, so they stay as fresh as they were for the next round. This is the one step not done as §25 lists it.
+
+**What it can't say.** The loop finds big faults only: on invented gauges a 30% error in half the season was found in 3 climbs of 12, and was worth about 1%. So small gains may be there, and would be small. Water at gauges, not inches; four winters; not the AI ensemble; two ideas untried (a scatter on each member's amounts, weights for three ensembles). Log, with each try's settings: `research-data` `ensembles/climb15.md`.
+
+## Why big Alta storms look under-called: 33 wet storms against NBM (Dec 25 2026)
+
+**A description, not a finding: the storms were picked by what fell, and no brief or rule changes.**
+
+**For Aybars.** The storms NBM under-called share one thing: **it had too little water.** In all 14 the stake got at least a quarter more water than NBM said, typically about twice. In 11 of 14 the snow was also fluffier than NBM's, so both errors pushed the same way.
+That shortfall is NBM v4's, on storms picked by what fell, so it must not be used as a factor on today's NBM (v5 since May 2026).
+The six storms it called well lack that: their water was within about a fifth of NBM's. Ten other storms were also short on water by a quarter or more, but their snow fell denser than NBM had it, and that hid the miss.
+**Warm northwest flow is not the usual case:** 2 of the 11 low storms with wind on file, against 1 of the 6 called well. The other nine came from the south-southwest to west.
+
+| NBM's snow was | Storms | Snow, fell over NBM | Water, fell over NBM | Ratio, fell over NBM | Ratio at the stake | Water short by a quarter or more | Fluffier than NBM's | 700 mb wind, middle (range) | Temperature | Northwest |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Low (1.5 times or more fell) | 14 | 2.25 | **1.94** | 1.30 | 12.2 | 14 | 11 | 20 kt (16 to 25) | -7.5 C | 2 of 11 |
+| Between | 8 | 1.34 | 1.52 | 0.88 | 10.2 | 6 | 2 | 25 kt (19 to 31) | -8.2 C | 1 of 8 |
+| Called well (0.8 to 1.25), the controls | 6 | 1.08 | **1.04** | 0.97 | 9.7 | 0 | 2 | 19 kt (16 to 32) | -5.5 C | 1 of 6 |
+| High (under 0.8) | 5 | 0.74 | 1.45 | **0.54** | 6.5 | 4 | 0 | 28 kt (24 to 31) | -5.7 C | 1 of 5 |
+
+Middle storm of each class. Source: `research/pick_alta_low.py`, which prints every storm; the wind ranges and the counts its summary lacks are recounts from that table. Rule, fixed before any storm was looked at: `cases/BACKLOG.md`, "Alta storms the forecasts under-called". Collins, three days, 2.2"+ of water, six winters. Northwest is a mean of 280 to 340 degrees. NBM's snow is hours 30 to 102 of the run dated the day before.
+
+**What the table shows**
+- **NBM's water was short in 29 of 33 storms** (middle storm 1.5 times), but not in every class alike: 14 of 14 low, 8 of 8 between, 4 of 5 high, and only 3 of the 6 called well.
+- **Water separates low from called well; the snow ratio does not, though among storms short on water it mostly splits low from the rest.** Of the 24 storms short on water by a quarter or more, 14 look low and 10 don't. In the 10, every one fell denser than NBM had it; in the 14, 11 fell fluffier.
+  Part of this is arithmetic, since snow is water times ratio.
+- **A perfect ratio would not cure it.** With the stake's own ratio on NBM's water, 18 of 33 storms would still be low, against 14 now: the wrong ratio was hiding misses more often than making them.
+- **Direction and temperature don't separate low from called well.** The low storms ran from 209 to 289 degrees and -2.8 to -12.6 C, the called-well from 230 to 285 and -3.5 to -10.5: the called-well lie inside the low on both.
+
+**What the cases add**
+- **In both new cases much of the missed snow came in light, moist northwest flow behind the front or low.** `utah-2024-03-23`: one Sunday of showers, wind about 17 kt, held 72% of NBM's shortfall. `utah-2025-03-03`: about 16" of storm 1's 25" fell after Monday afternoon in 13 to 19 kt, though Monday's daytime snow was missed too.
+- **It was mostly upper Little Cottonwood's snow.** That Sunday by day Collins got 12.5", Solitude 4" and Spruces 3"; in storm 1 of 2025, 25" against 10" and 9". The NWS ranges held, or nearly did, at most places outside the canyon.
+- **Two older cases, outside the pool, say it takes neither light wind nor northwest flow.** `utah-2020-02-05`: northwest at 41 kt, and Collins got 3.7 times the ensemble mean's water. `utah-2020-11-07`: light south-southwest wind, Collins 27" by 4 pm Sunday (21" of it in eight hours), three times the middle of Jim's 6–12". NBM was not checked for either.
+
+**Does light wind explain it? No, not on this table.**
+- **Against the controls it fails:** 20 kt in the low storms, 19 kt in the called-well. Of the 11 storms at about 20 kt or less, 6 were low, 3 called well and 2 between.
+- **Speed doesn't go with the water miss at all** (rank correlation 0.02 over 30 storms). It goes with the ratio (-0.51): the windier the storm, the denser its snow against NBM's. So all five storms called high blew 24 kt or more. Seen after looking, and wind or warmth on its day could each be behind it.
+- **Light *northwest* wind is not tested.** Seven storms averaged 270 degrees or more: the three at 16 to 19 kt were all low, the four at 24 to 32 kt were not. But all three are filed cases, two of them picked for being low; no called-well storm had light northwest wind to set beside them, and their water miss overlaps that of the four stronger ones (1.3 to 2.2 times against 1.0 to 2.0).
+- **The table holds three-day means only.** The light flow in the new cases lasted a night or a day, and a mean can hide it: 2025's window averages 276 degrees across two storms.
+
+**Built-in biases**
+- **Picking storms because 2.2"+ of water fell makes any forecast look short.** Picked the other way, by what NBM called, Alta's days with 1"+ called, outside cold northwest flow, got 0.85" of snow for each inch called ("Four flow claims"). So this is no sign that NBM runs low at Alta in general.
+- **"Low" guarantees a shortfall,** and the two new cases were chosen from it. They show how a miss happens, not how often.
+- **33 windows are not 33 storms.** Six pairs sit one or two days apart, and a window can join two storms (2025-03-03 does: storm 1 was under-called, storm 2 was not).
+- **One stake, one lead** (snow hours 30 to 102, water an hour earlier). On the run a day later 13 are low, but only 10 of the same 14, and 11 are called well.
+- **Six winters of changing NBM versions,** none of them today's v5. The water shortfall is NBM v4's, measured on storms picked by what fell: don't use it as a factor on today's NBM (v5 since May 5 2026), whose six-hour water runs lower against its own hourly water than v4.3's did (`IMPROVE.md`, "Our NBM water changes meaning at 36 hours"). Low storms run from 5 of 10 in 2022-23 to none of 4 in 2025-26, and all 3 in 2020-21, which has no wind on file.
+- **Six controls and 11 low storms with wind are few.** "Doesn't separate" means nothing large enough to see here.
+
+**What would test it.** Storms picked by the *forecast*, then graded on what fell. One such test, of Alta's water in northwest wind on the winters 2004-05 to 2018-19 with an older American model, has since been scored (PLAN §26; the next section). NBM's winters of 2022-23 to 2025-26 stay closed to new Alta wind claims ("Two more Alta flow claims").
+
+**How it fits the snow-ratio work.** The 10-to-1 item in `IMPROVE.md` and PR 229 (Alta's ratio by temperature) both fix the *ratio*, checked with the storm's own water. Neither touches a water miss.
+Both are about our own numbers, not NBM's. They matter most for the "high" kind of storm, dense snow, where NBM's ratio was far too fluffy (12.5 against 6.5). On a storm where the water is short, a denser and truer ratio puts the total further under. The 15-day chart sets its water to the gauge on average, so this warning is for a number started from NBM's water.
+
+**Proposal (nothing edited): one.** When the 10-to-1 item gets its rule, grade it twice on storms picked by the forecast: on the stake's water and on the forecast's. If it helps only on the first, it isn't ready for our calls, however right the ratio.
+
+## Does the water run short at Alta in northwest wind? (PLAN §26; Dec 25 2026)
+
+**For Aybars: almost nothing changes, and nothing about a big storm.** On fifteen older winters a global model did miss extra water at Alta when it forecast northwest wind warmer than -10 C: 1.16 times what other winds got for the same forecast.
+- **That is small:** about a tenth of an inch of water, or an inch of snow, a day, against other winds in this model.
+- **Looked at after the result, it sits on the light days.** Where the model had half an inch or more (half an inch of its water is about 8" of snow at the stake) nothing is seen: 1.02, and it could be anything from 0.87 to 1.17. Days above an inch of its water are too few (4) to say.
+- **It is less firm than "shown" sounds:** Snowbird's gauge next door gives 1.06 (0.93 to 1.20), which could be nothing, and without winter 2018-19 it would just have missed the bar.
+- **It is shown for one day's water only.** Storm totals did not clear the bar, so it gives no reason to raise one.
+- **NBM was not tested.** Nothing here says it is low, on any northwest wind.
+- **Colder northwest days: not shown.** They had the same index, but on the biggest forecast days the lean went the other way (0.89, only 12 storms). The named reason to go above NBM on cold northwest days stands on its own test (§12), neither helped nor hurt.
+
+**What was asked (Aybars, Dec 24: "run some hill climb loops on the relevant goals").** §12's look at NBM left an idea: on warmer northwest days the missed water goes with the wind, the extra fluff with the cold. This asks it of 2004-05 to 2018-19, in NOAA's GEFSv12 reforecast, control run, a day ahead, sorted by its own *forecast* wind.
+Rules and code were reviewed by another model before any score (wording last changed at d0753a3, no rule that decides an outcome). Scored once and rerun, identical: `research-data` `alta-low-flow/score.md`. The **index** is the water that fell over what other-flow days' rates say should have, for forecasts of the same size; 1.00 is no difference. It holds on days the model had 0.10 in or more.
+
+| Rule (§26) | N1: northwest, warmer than -10 C | N2: northwest, -10 C or colder |
+|---|---|---|
+| Days / storms | 125 / 106 | 99 / 81 |
+| **Index** | **1.16** | **1.16** |
+| Opposite? 1% beyond the top under 1.00 | 1.31: no | 1.36: no |
+| No? 5% beyond the top under 1.10 | 1.26: no | 1.29: no |
+| (a) 2.5% beyond the bottom over 1.00 | 1.04: yes | 1.01: yes |
+| (b) Index 1.10 or more | yes | yes |
+| (c) Whole winters redrawn, bottom over 1.00 | 1.07: yes | 1.07: yes |
+| (d) Over half the winters over 1.00 | 13 of 15: yes | 9 of 14: yes |
+| (e) Over half the storm votes, ties dropped | 65.8 of 106: yes | 53.0 of 81: yes |
+| (f) Biggest forecast days (0.49"+) over 1.00 | 1.02, 27 storms: yes | **0.89, 12 storms: no** |
+| (g) Against its own temperature class | 1.17: yes | 1.08: yes |
+| **Outcome** | **Shown** | **Not shown**, on (f) |
+| Whole storms (bottom must be over 1.00) | 1.10, bottom 0.997: day only | 1.08, bottom 0.98 |
+| Beside it, deciding nothing: snow / nearest point / without 4 doubtful dry days | 1.07 / 1.13 / 1.17 | 1.66 / 1.12 / 1.18 |
+
+- **"At any temperature" may not be written:** that needed both. N2, had it passed, could only have been called cold-and-northwest, the two not separated.
+- **The storm line missed by a hair, and it has little power.** That is no evidence that storms carry no miss; it is only not shown.
+- **Under the playbook's ladder this is a description, not a finding** (`ROADMAP.md` §3, my count): only three winters have the 10 days it asks for, and one of them leans the other way (1.17, 1.21, 0.97). It can lift no card.
+
+**Water per inch of water forecast** (days here, other flow). The raw model is far too dry at Alta in any wind; that is not the result.
+
+| Forecast | N1 | Other flow | N2 | Other flow |
+|---|---|---|---|---|
+| 0.10 to 0.25" | 2.74 (62) | 2.04 (180) | 2.58 (52) | 2.04 |
+| 0.25 to 0.50" | 2.17 (37) | 1.84 (164) | 2.29 (36) | 1.84 |
+| 0.50 to 1.00" | 1.70 (22) | 1.62 (110) | 1.38 (11) | 1.62 |
+| 1.00"+ | 1.34 (4) | 1.44 (22) | none | 1.44 |
+
+**Water or fluff (described, not tested; §24 (PR 229, not merged) had already seen the fluff in these winters).** The fluff went with the cold in any wind: 17.4 to 1 on cold northwest days and 16.1 on other cold ones, against 10.6 and 10.4 on warm ones. So the warm northwest miss reads as water, not fluff.
+
+### Trying to break it
+After the fact: these can weaken the result, never strengthen it. Ranges are 95%, whole storms redrawn. Not on the scorer's page; `stress.py` uses the scorer's own functions: `alta-low-flow/stress.py` and `stress.txt`; the two indexes were also rebuilt from the raw files without the scorer's code (`recount.py`: 1.156, 1.158).
+
+| Question | N1: what the days show | What it does to the reading |
+|---|---|---|
+| Does it reach days worth chasing? | 1.34 (1.10 to 1.61) at 0.10 to 0.25", 1.18 (0.96 to 1.43) to 0.5", **1.02 (0.87 to 1.17) at 0.5"+**. 95% of the extra water came on days under 0.5" | **Weakens it most.** (f) passed by 0.02 |
+| Is it only the hour the snow is booked? | No sign of it: the extra tenth of an inch is still there over the day and both neighbours (0.10"). Over that larger total it is only 1.08 (0.98 to 1.19) | Stands for the day; **too small a share of a storm to see** |
+| Do other gauges see it? | Snowbird's gauge, same days: **1.06 (0.93 to 1.20)**. Its day starts 3 hours earlier | **Weakens it.** One stake, not confirmed next door |
+| One winter? | Without 2018-19: 1.11, and the bottom is 0.999, so it would have missed by a hair. Any other winter out: 1.14 to 1.18 | **Weakens it:** the pass leans on one winter; the lean does not |
+| One storm? | Any one out: 1.14 to 1.17; bottom 1.02 at worst | Stands |
+| Smaller forecasts inside a band? | Finer bands 1.16; against the 20 nearest forecasts 1.17 (1.05 to 1.31) | Stands |
+| Which other winds? | Against southwest 1.21, west 1.17, **south 1.10 (0.95 to 1.27)** | Weakens it a little: not clear of southerly days |
+| All winter? | Nov-Dec 1.36, **Jan-Feb 1.01 (0.85 to 1.20)**, Mar-Apr 1.17 | Nothing seen in midwinter; small groups, no claim |
+
+- **N2, the same look:** nearly all of its lean is under half an inch too (0.85 at 0.5"+, 11 storms). Day plus neighbours is 1.00 (0.92 to 1.08): its extra on the day looks given back around it. Snowbird's gauge does lean its way (1.24, 1.04 to 1.47). None of this changes "not shown".
+- **The size is likely flattering.** §26's `power` said a true 1.10 passes about one time in ten and a true 1.25 one in two to four, so what passes tends to come out too big.
+
+### What it can't say
+- **NBM, or Utah's lines.** This is one member of an old, coarse global model. NBM is corrected toward what falls, and Utah's terrain step may already hold some of this; neither was tested.
+- **Storm totals, and days above an inch of forecast water** (4 northwest days).
+- **Whether cold or wind makes cold northwest days run low.** (g) can't separate them.
+- **More than one place.** Collins only. Wind off an open board could hide some of a miss, not make one.
+
+### Against the page's earlier statements (listed for rewording, none applied)
+- "Four flow claims", "Northwest days warmer than -10 C": the water figure of 1.37 there came from a look after the result, at NBM. Fifteen other winters of another model show a smaller lean, 1.16, not seen at half an inch of its water and up; that does not measure NBM. Its bold line, no support for going above NBM's snow on northwest wind alone, still stands.
+- Its proposal 4 kept the idea for new storms and for NBM. That NBM question is still untested.
+
+### Proposal (one, allowed by §26; not applied)
+One sentence at the end of "Cold NW flow, Little Cottonwood" (`playbook/model-trust.md`):
+> On a day forecast northwest (280 to 340 deg) but warmer than -10 C, the wind may be named as a reason to start *Utah's one-day water* above the middle of its lines, where they are light; never a storm total, never NBM, no multiplier `[backtest: 106 storms, research/backtest.md "Does the water run short at Alta in northwest wind?"]` (a global model's day-ahead water, 2004-2019: 1.16 times; looked at after the result, no lean seen at 0.5"+ of its water).
+
+**My advice: leave it out.** Snowbird's gauge could be showing nothing (1.06), the pass leans on one winter, and Utah's lines were never tested. The inch or so a day is against other winds in this model, not a measured move on Utah's lines, and storm totals did not clear the bar. The sentence would also cost every reader of the card. The card's last sentence stays true as written.
+
+**Closed; don't retry on these winters:** other angles, temperatures, months or cutoffs for either claim; the storm-total line (it needs more storms, not another cut); N2, which comes off the list here.
+Only new storms can reopen it: Alta's forecast-wind log (§12) already keeps the days, for NBM.
