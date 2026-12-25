@@ -1,0 +1,109 @@
+FXUS65 KBOU 250555
+AFDBOU
+
+Area Forecast Discussion
+National Weather Service Denver/Boulder CO
+1055 PM MST Thu Dec 24 2026
+
+.KEY MESSAGES... 
+
+- Strong winds over the Front Range mountains and foothills will
+  decrease overnight.
+  
+- Dry conditions with mild temperatures on Christmas Day. 
+
+- Mountain snow likely Friday night through Saturday night and 
+  Sunday night into Monday. A few flurries are possible on the 
+  plains during each of those periods. 
+
+&&
+
+.DISCUSSION /Through Thursday/...
+Issued at 138 PM MST Thu Dec 24 2026
+
+Observations show winds are decreasing in the Front Range 
+mountains and foothills but gusts are still above 50 mph with some
+of the windy spots near 60 mph. The mountain wave is decreasing 
+in strength and the winds will generally decrease through the 
+evening although there could be a couple gusts up to 65 mph on the
+ridge tops. Otherwise, today and tonight will remain dry with 
+near normal temperatures. 
+
+On Christmas, a ridge aloft will pass over eastern Colorado during
+the morning hours with more zonal flow aloft by the second half of
+the day. There will be warm air advection in the low levels which
+will increase temperatures to 5-10 degrees above normal. Highs
+across the plains will be in the upper 40s to low 50s. 
+
+By Friday night, a trough will move over Colorado with the axis of
+the trough moving across our forecast area Saturday morning. This
+trough will bring light snow to the mountains with 1-3" for the
+Front Range mountains and 2-4" with localized higher amounts for
+the Park Range. There will be some flurries across the plains when
+this system moves through but with dew points in the single digits
+to low teens, the amount of snow reaching the surface will be
+minimal and basically no accumulation is expected. PoPs were
+increased to between 10-15% across the plains. The other impact to
+note for Friday night is strong winds. There will be a mountain
+wave that sets up towards the base of the northern foothills
+Friday evening with gusts up to 50 mph on the west side of Boulder
+and Golden. The mountain wave will shift higher in elevation
+throughout the night and gusts could reach 65 mph near the ridges
+early Saturday morning. This event does not look like it will
+produce winds that meet High Wind Warning criteria because models
+seem to be too strong with the stability. The thinking is that the
+low level moisture and the snow in the mountains will make
+conditions less stable with a slightly weaker mountain wave than
+models like the HRRR have. 
+
+The aforementioned shortwave departs quickly on Saturday with 
+another shortwave trough moving over Colorado during the second 
+half of Sunday. This shortwave will be a tad stronger than the 
+first one with slightly more moisture. It will produce light snow 
+in the mountains with some flurries or light snow showers on the 
+plains. As with the first system, there will be strong wind gusts 
+in the Front Range mountains and foothills with gusts up to 65 mph
+but winds should remain below High Wind Warning criteria. 
+
+It appears there will be mild and dry conditions for much of the
+stretch from Tuesday the 29th through New Year's Day. The next
+chance for widespread precipitation across our forecast area will
+be January 2-4. 
+
+&&
+
+.AVIATION /06Z TAFS through 06Z Saturday/...
+Issued at 1054 PM MST Thu Dec 24 2026
+
+VFR conditions will persist through the TAF period. KBJC winds 
+have not slacked off yet, due to some mountain wave enhancement. 
+There are now signs of a weakening gradient and some local 
+reductions, so we do think gusty winds to ~30 kts will be 
+diminishing through 08Z-10Z as gradients continue to come down. 
+Otherwise, fairly normal drainage winds with just a bit more 
+westerly component from the SW expected at KDEN and KAPA through 
+12Z, with a chance (20-30%) of a brief W gust to 22kts if a 
+mountain wave briefly surfaces.
+
+Generally S-SW should persist through 18Z Friday, before trending
+more VRB with potential for a weak cyclone developing east of 
+KDEN in the afternoon. KBJC will still see a greater than 50% 
+probability of gusty west winds due to modest gradients in place 
+and some daytime heating/mixing/lee trofing. The combination of 
+the lee trough/weak cyclone east of Denver and then a weak cold 
+front/cold advection aloft should result (70% probability) in more
+of a NW component of winds establishing themselves 00Z-01Z and 
+beyond. Slight chance of G40 kts at KBJC due to mountain wave 
+enhancement, but under 20kts most likely at KDEN and KAPA. 
+
+&&
+
+.BOU WATCHES/WARNINGS/ADVISORIES...
+None.
+
+&&
+
+$$
+
+DISCUSSION...Danielson
+AVIATION...20
