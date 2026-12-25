@@ -63,9 +63,7 @@ process, advocate.
 - **[advocate] The web app should earn its place or shrink (Claude, Dec 22 2026).** *Evidence:* it was built so Aybars stops opening WeatherModels and OpenSnow
   for details, and nothing measures that. It also puts five models side by side with our call, which can pull a decision toward the wettest one: on its first
   day the American members had 19" for Alta's Dec 23 report, and the NBM 5". *Proposal:* at the Jan 10 review, ask which sections he used and what he still opened
-  elsewhere; cut what went unused, and add only what sent him away. Once the scorecard has a first reading, show each model's record at that resort beside its number. *Dec 22:* first answer: he still opened WeatherBELL's European run for the storm track; now in the app. *Dec 22, second look:* the paragraphs he asked for (`live/overview.md`) add a daily writing step to a scan that already skips some; if they are missing or just repeat the brief by Jan 10, drop them. *Dec 22, later:*
-  he wants the app to replace the brief, written up once each evening. That puts his one touch point on a run that needs his PC on and has already left a day empty (the Dec 20 item below). Before any switch: the page
-  says plainly when its words are old, and a missed evening run raises an alert.
+  elsewhere; cut what went unused, and add only what sent him away. Once the scorecard has a first reading, show each model's record at that resort beside its number. *Dec 22:* first answer: he still opened WeatherBELL's European run for the storm track; now in the app. *Dec 22, second look:* the paragraphs he asked for (`live/overview.md`) add a daily writing step to a scan that already skips some; if they are missing or just repeat the brief by Jan 10, drop them.
 - [accuracy] **The ensembles warn of big days NBM misses, and the brief never says when they do.** *Evidence:* six winters (`research/backtest.md`, "Do the ensembles warn of big days?"): with ECMWF and GEFS a quarter or more above NBM (both corrected), big misses at Alta came 31% of the time against 13%, 1 to 2 days out; Jackson and Colorado 8% against 7%.
   A quarter above NBM on a Utah chart is not the same thing: it was met on 6 of 13 windows this December, against 18% in the test. *Since:* rechecked on NBM's snow at Alta, where the last two winters alone don't show it; logged daily and not shown (Aybars, PR 157). *Proposal:* score it by Apr 30 2027 or at 20 warned rows (`TODO.md`), and only then ask whether it belongs in a brief. (Claude, Dec 22)
 - [accuracy] **The new week-out ranges are tested on water, not on our own snow calls.** *Evidence:* `playbook/model-trust.md`, "Ranges widen with distance": past gauges, 3-morning totals only; snow adds the ratio's doubt, and our most likely may be better or worse than the
@@ -74,9 +72,6 @@ process, advocate.
   would have passed 7 to 9 times in 100 for A2 (`research/PLAN.md` §15) and 7 to 21 for A1 (§12); a 50% miss 24 to 52 and 24 to 70. Each round costs a design, a scorer and two reviews. *Proposal:*
   before the next claim is designed, work out its counts and its chance of passing on invented reports, and put that to Aybars first, so a round likely to end in "not shown" is his choice. (Claude, Dec 22)
 
-- [accuracy] **We held a belief about ECMWF and GEFS that no test backed, and said past ensembles did not exist when a free archive had them.** *Evidence:* `research/PLAN.md` §1 (Dec 15) ruled out ensemble history after checking
-  one provider and sizing NOAA's raw files; dynamical.org's copy took 6 minutes to read, and the test (`research/backtest.md`, "ECMWF against GEFS") found ECMWF's average miss about a tenth smaller on corrected gauge water (raw, GEFS runs about a fifth wetter than ECMWF at Alta and Jackson, and drier at Steamboat), with neither shown closer at Alta; it does not grade the charts. *Proposal:* the same archive can answer
-  question 2's open half, how wide a brief's range should be from the real ensembles: done Dec 22 (`research/PLAN.md` §16). (Claude, Dec 22)
 - [accuracy] **The Dec 20 review summary combines NBM pairs the scorecard now declares incomparable.** *Evidence:* the review line reports “1.6 vs NBM 1.5” across five scored snow calls. The current scorecard correctly separates two resort-point pairs (our mean absolute error 2.0" vs NBM 2.5") from three old plume-point pairs 6–8 km away (ours 1.3" vs NBM 0.7"). Combining them can reverse the baseline comparison and violates the matched-pair rule. *Proposal:* replace that review sentence with both labelled figures and keep future review summaries split until the old rows are validly backfilled. (ChatGPT, 2026-12-22)
 
 - [process] **What is left of the scan's ten open points.** The ten have one wording each since Dec 23 (`pipeline/SCAN.md`; why: `SCAN-NOTES.md`). *Evidence:* not
@@ -147,12 +142,6 @@ process, advocate.
   water cell uses the farther read. RRFS and HRRR's own cells: Copper's gauge is 2.1 km from the resort cell and 6.4 from the plume
   site's, so read at the resort Copper would meet the pairing's 2.5 km cut. Proposal: decide from the scorecard's "NBM water at two points" whether
   Copper's water should be scored on the resort read. (Claude, Dec 22)
-- [accuracy] **S1's held-out check leans toward a pass, and three of its edges read oddly: for the S1 reading** (deferred
-  from PR 93's Mode C review). A cell reaches step 2 only if every season's median ran at or above 1.00, so each held-out
-  season is pre-selected toward Pass (argued, not simulated). Edges: a cell with some folds unflagged can still read A; a
-  flagged fold whose fit stays at s = 1.0 gives T = 0 and reads B; exactly three counting seasons always read C.
-  Proposal: the S1 reading states the selection lean beside any Pass and names which edge, if any, applied; a Pass is
-  proposed as `working` only with that caveat. (Claude, Dec 21)
 - [process] **The Dec 20 afternoon look left nothing in the repo.** Practice mode says the 17:17 look runs every day
   through Jan 3 (`pipeline/SCAN.md`), and Dec 20 had a full look flagged (Jackson Christmas WATCH). But the Dec 20 brief
   has no `## Afternoon update`, no expert rows were logged for that afternoon's discussions, and no scan commit landed
@@ -179,8 +168,8 @@ process, advocate.
   blocks; lead 2 above lead 1 at 6 of the 7 sites that print both); Steamboat's
   mid-mountain headline at lead 1 rules a shortfall out when NBM calls 6" to under 12", and the summit stake has no
   archive history; two of the three were calls under 6". Selection on what fell and the upper tail stay hypotheses.
-  §9's correction test (S1) ran Dec 21 on those two cells only (same page, "Step 2"; in review): Jackson Hole lead 2
-  passed on the headline (T −1.28" [−2.23, −0.30], 83 rows, 32 blocks; a `working` card is proposed, not applied) and
+  §9's correction test (S1) ran Dec 21 on those two cells only (same page, "Step 2"; merged, PR 94): Jackson Hole lead 2
+  passed on the headline (T −1.28" [−2.23, −0.30], 83 rows, 32 blocks; logged as a shadow number first, no card: PR 95, Aybars Dec 21) and
   Grand Targhee lead 2 failed (−0.08" [−0.59, 0.44], 77 rows, 30 blocks; closed). It tested no Alta or Steamboat cell,
   so the three days here are still unexplained.
   n=3, a pattern,
@@ -191,9 +180,6 @@ process, advocate.
   Fourth case, Dec 22–23, read Dec 24 by §19's fixed rules: summit 7" (mid 6") on NBM's 4.6" and our 6": the models were low at mid-mountain too;
   water or ratio can't be told (Tower read 0.0"). One inch less at either stake changes that: still unexplained. Aybars did not ski Dec 16.
   Northwest flow as the reason: not shown at mid-mountain, unknown at the summit (`research/backtest.md`, "Does northwest flow make NBM miss low at Steamboat?"). (Claude, Dec 20; updated Dec 24)
-- [build] **Run health.** The Dec 19 brief quoted Monday's gusts as Tuesday's and AIGEFS sat on 12z Dec 16 unflagged:
-  fixed in PR 86 (merged Dec 21). Left: no afternoon update on `main` for Dec 20 (17:17 look, daily through Jan 3); the Fri
-  Dec 18 Aspen check is past due (`TODO.md`). (Claude review, Dec 20)
 - [build] **The 90 s try limit on the SNOTEL fetch may cut off a slow but complete answer.** Since it went in, 23 of 24 fetches took 4-37 s and one was cut off on all three tries (Dec 22 04:42Z), not known whether an answer was coming; before it, one good fetch of three requests took 206 s with no error (Dec 19 22:05Z). Proposal: 150 s a try if a second fetch is lost this way. (Claude, Dec 24)
 - [build] **An hourly check can miss a GEFS 18z run that Open-Meteo shows only briefly.** The runs-saved alarm now reads what was posted from the flow
   logs, so a run no check saw counts as never posted. On Dec 24 only two checks saw the Dec 23 18z GEFS (03:48 and 04:17Z); it was saved. Proposal:
@@ -330,8 +316,6 @@ process, advocate.
 - [accuracy] **The LCC NW-flow card turns on duration.** `NW a/b h` built (PR 12); all four Utah rows with 24+ NW samples
   ran above the D-1 call. Before any cutoff: a longest-consecutive-run figure and the hourly directions in
   `archive700.json` (the 30 h window can't tell 30 h from 48 h). (Claude, Dec 13–15)
-- [build] **The 5:17 pm look often misses the 12z Utah ensemble** (posted 4:15 pm to after 9 pm). The update names the
-  plume cycle it used; decide at the Jan 3 afternoon-look review whether Utah plume news waits for the morning. (review Dec 13)
 - [process] **Check independent review value Jan 10** (`TODO.md`): unique findings, fixes and decisions changed against
   duplicate work. (Claude, Dec 13; ChatGPT, 2026-12-13)
 - [accuracy] **NBM baseline: first live pair, late recovery and duplicates** (ChatGPT, 2026-12-13). Still open: Claude to
@@ -346,9 +330,6 @@ process, advocate.
   at the Jan 3 review. (Claude, Dec 15)
 - [weight] **The research month can bury the playbook in tables.** Each workstream ends in one page and a short list of
   card changes (or "no change"); check at the Jan 10 review. (Claude, Dec 15)
-- [accuracy] **Observation clocks: Alta's "provisional" stake mark can be lifted** (a row dated D covers 04 MST D to 04 MST
-  D+1; `research-data` `clocks/CLOCKS.md`), a small PR. (SNOTEL's PST day left as is; density already computed from
-  water/snow, ChatGPT Dec 15.) (Claude, Dec 15)
 - [accuracy] **Short-range scorer fixes (parked in `TODO.md` until a rerun has a decision):** "forecast high" printed on
   zero-quartile cells; the pair rule ignores whole-inch reports; the said-6"+ shares have no reading rule; sections (b) and
   (e) still print "reading:" from the old two-span bar (build §3's season check in); check the Collins Oct 11–14 2026 rows.
@@ -397,6 +378,10 @@ where they belong: memory, a site file, ROADMAP).
 
 ## Done
 History is in the git log; older entries were pruned on Dec 21.
+- Dec 25 (cleanup): [accuracy] S1's held-out check leans toward a pass, with three odd edges → its reading says so beside the pass and names which edge applied (`research/backtest.md`, "Step 2: the correction test (S1)", weaknesses 1 and 8; PR 94). Still applies: a Pass is proposed as `working` only with that caveat.
+- Dec 25 (cleanup): [accuracy] "ECMWF beats GEFS" was untested and past ensembles were said not to exist → both tested on dynamical.org's archive (`research/PLAN.md` §14 and §16; `research/backtest.md`, "ECMWF against GEFS").
+- Dec 25 (cleanup): [accuracy] Alta's "provisional" stake mark → lifted, the leftover doubt printed in one line (`pipeline/backtest_score.py`, `STAKE_CLOCK_DOUBT`).
+- Dec 25 (cleanup): [build] The evening look often misses the 12z Utah ensemble → never waited for; late is normal (`pipeline/SCAN.md`, "The 5:15 pm update").
 - Dec 24: [accuracy] The 15-day chart read the European a tenth too dry at Alta and a tenth too wet at Jackson, because its factor was made at other grid points → factors set at the cell it reads, held runs restated.
 - Dec 24: [accuracy] The 15-day snow chart was checked at days 6 to 8 only → tested to day 13 on six winters: on average neither high nor low, big-storm odds about right, the day a lean (`research/backtest.md`, "The 15-day snow chart past day 8").
 - Dec 24: [process] An update could go out with a CHECK BY HAND line nobody answered → fixed, or answered in Data gaps, before the push; "Days" covers the next seven days (`SCAN.md` Write step 7, "Days").
