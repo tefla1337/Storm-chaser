@@ -5,6 +5,7 @@ research/PLAN.md section 22. One-off.
 Usage:
     utah_level.py recipe RUNS OUT.csv    how Utah turns raw model water into its Alta lines, from this fall's charts: forecasts only
     utah_level.py counts DATA RECIPE     totals and splits; sets no forecast beside a stake
+    utah_level.py trial  DATA RECIPE     how often the rules say "Raise it" on invented outcomes; opens no stake
     utah_level.py score  DATA RECIPE OUT.md --reviewed
 
 RUNS is a runs-<season> checkout (utah/alta-fam, alta-png). DATA is a research-data checkout: ensembles/daily/ and backtest/obs/. RECIPE is recipe's file.
@@ -27,6 +28,7 @@ FAMS = {"ecmwf": "European", "gefs": "American"}
 WINDOWS = {3: range(3, 8), 2: range(3, 9)}          # mornings in a total: mornings from the run's date to its first report; the last is 9 at most (the card's own)
 STORM = 5                              # inches: Utah's own middle, for both the raise and the reading
 SPLIT = (1.5, 4)                       # the two lines apart: this many times and inches (pipeline/fam_total.py)
+SIZES = ((5, 10), (10, 15), (15, 99))                # inches, Utah's own middle: the raise covers only the sizes it brings nearer the middle
 LEAN = .05                             # the share above must come this much nearer half
 DRAWS, SEED = 10_000, 20261226
 LINES = {"gefs": (128, 0, 0), "ecmwf": (255, 165, 0)}
@@ -43,10 +45,13 @@ def water_lines(picture):
     frame = rs.find_frames(a)[0]
     axis, (_, y0, x1, y1), out = rs.read_y_axis(img, a, frame), frame, {}
     for f in FAMS:
-        ys = np.flatnonzero(np.abs(a[y0 + 2:y1 - 1, x1 - 2] - np.array(LINES[f])).sum(1) < 60)
-        best = max(np.split(ys, np.flatnonzero(np.diff(ys) > 1) + 1), key=len) if len(ys) else ys
-        if len(best) < 5:
-            raise ValueError(f"no {f} line at the edge of {picture}")
+        col = a[y0 + 2:y1 - 1, x1 - 2]
+        ys = np.flatnonzero(np.abs(col - np.array(LINES[f])).sum(1) < 60)
+        black = lambda q: len(q) and (q.sum(1) < 60).any()  # noqa: E731
+        bands = [b for b in np.split(ys, np.flatnonzero(np.diff(ys) > 1) + 1) if len(b) > 4 and black(col[max(b[0] - 3, 0):b[0]]) and black(col[b[-1] + 1:b[-1] + 4])]
+        if len(bands) != 1:                                                           # thin member lines pile up in the same color, without the black edges
+            raise ValueError(f"no single whole {f} line at the edge of its water panel")
+        best = bands[0]
         out[f] = rs.value_at(axis, y0 + 2 + (best[0] + best[-1]) / 2)
     return out
 
@@ -157,16 +162,44 @@ def counts(data, utah):
           f"({sum(r[2] == 3 for r in storm)} of three mornings), {len(p15.Draws([r[0] for r in storm], n=1).blocks)} ten-day blocks; split in {sum(is_split(r[3]) for r in storm)}")
 
 
-def read(dates, said, y, draws=DRAWS):
-    """The reading: (words, {name: number}) for storm totals, what Utah's middle said and what fell."""
+def sized(said):
+    return [(said >= lo) & (said < hi) for lo, hi in SIZES]
+
+
+def read(dates, said, y, dr=None):
+    """The reading: (words, {name: number}) for storm totals, what Utah's middle said and what fell. covers: the SIZES the raise is for."""
     by = others(dates, said, y)
     w = np.array([p15.winter(d) for d in dates])
     up = said * np.array([by[int(s)] for s in w])
-    dr, one = p15.Draws(dates, n=draws, seed=SEED), np.ones(len(y))
+    dr, one = dr or p15.Draws(dates, n=DRAWS, seed=SEED), np.ones(len(y))
     (own, r_own), (high, r_high) = dr.ratio((y > said) * 1., one), dr.ratio((y > up) * 1., one)
     g, rg = dr.ratio(np.abs(up - y), np.abs(said - y))
-    nearer = sum(abs((y > up)[w == s].mean() - .5) < abs((y > said)[w == s].mean() - .5) for s in by)
-    return verdict(own, r_own, high, 1 - g, nearer), dict(own=own, r_own=r_own, high=high, r_high=r_high, gain=1 - g, r_gain=(1 - rg[1], 1 - rg[0]), nearer=nearer, by=by, up=up)
+    closer = lambda q: q.any() and abs((y > up)[q].mean() - .5) < abs((y > said)[q].mean() - .5)  # noqa: E731
+    nearer = sum(closer(w == s) for s in by)
+    return verdict(own, r_own, high, 1 - g, nearer), dict(own=own, r_own=r_own, high=high, r_high=r_high, gain=1 - g, r_gain=(1 - rg[1], 1 - rg[0]), nearer=nearer, by=by, up=up,
+                                                       covers=[z for z, q in zip(SIZES, sized(said)) if closer(q)])
+
+
+def trial(data, utah, tries=60, draws=400):
+    """Invented reports on the real totals: Utah's middle times a lean, times lognormal scatter shared by the totals of the same five days."""
+    rows = [r for r in totals(data, utah) if middle(r[3]) >= STORM]
+    dates, said = [r[0] for r in rows], np.array([middle(r[3]) for r in rows])
+    _, spell = np.unique([(r[0].toordinal() + r[1]) // 5 for r in rows], return_inverse=True)
+    dr = p15.Draws(dates, n=draws, seed=SEED)
+    print(f"Reports over Utah's middle at {', '.join(name(z) for z in SIZES)}; scatter; \"Raise it\" in {tries} tries; each size covered in those")
+    for lean in ((1, 1, 1), (1.1,) * 3, (1.2,) * 3, (1.35,) * 3, (1.35, 1.2, 1), (1.5, 1.2, .9)):
+        for sigma in (.5, .7, .9):
+            hits = []
+            for k in range(tries):
+                g = np.random.default_rng(k)
+                z = .8 * g.standard_normal(spell.max() + 1)[spell] + .6 * g.standard_normal(len(said))
+                words, v = read(dates, said, said * np.select(sized(said), lean) * np.exp(sigma * z), dr)
+                hits += [v["covers"]] if words == "Raise it" else []
+            print(lean, sigma, len(hits), [sum(z in c for c in hits) for z in SIZES])
+
+
+def name(size):
+    return f"{size[0]} to {size[1]}\"" if size[1] < 99 else f"{size[0]}\"+"
 
 
 def score(data, utah):
@@ -176,17 +209,17 @@ def score(data, utah):
     words, v = read(dates, said, y)
     up, w, pc = v["up"], np.array([p15.winter(d) for d in dates]), p15.pc
 
-    def line(name, q):
-        return (f"| {name} | {pc((y > said)[q].mean())} | {pc((y > up)[q].mean())} | {np.abs(said - y)[q].mean():.1f}\" / {np.abs(up - y)[q].mean():.1f}\" | "
-                f"{said[q].sum() / y[q].sum():.2f} / {up[q].sum() / y[q].sum():.2f} | {q.sum()} / {len(p15.Draws([d for d, k in zip(dates, q) if k], n=1).blocks)} |") if q.any() else f"| {name} | none | | | | |"
+    def line(what, q):
+        return (f"| {what} | {pc((y > said)[q].mean())} | {pc((y > up)[q].mean())} | {np.abs(said - y)[q].mean():.1f}\" / {np.abs(up - y)[q].mean():.1f}\" | "
+                f"{said[q].sum() / y[q].sum():.2f} / {up[q].sum() / y[q].sum():.2f} | {q.sum()} / {len(p15.Draws([d for d, k in zip(dates, q) if k], n=1).blocks)} |") if q.any() else f"| {what} | none | | | | |"
 
     split, three = np.array([is_split(r[3]) for r in rows]), np.array([r[2] == 3 for r in rows])
     L = ["# Alta's start from the middle of Utah's two lines, as drawn and raised", "", "Rules: `research/PLAN.md` section 22. Script: `research/utah_level.py`. Inches at the Collins stake, totals of 2 or 3 mornings. Ranges are 95%.", "",
          f"**{words}.** Reports above Utah's own start: {pc(v['own'])}, {p15.rg(v['r_own'])}. Above the raised one: {pc(v['high'])}, {p15.rg(v['r_high'])}; nearer half in {v['nearer']} of {len(v['by'])} winters. "
-         f"Average miss smaller by {pc(v['gain'])}, {p15.rg(v['r_gain'])}.", "",
+         f"Average miss smaller by {pc(v['gain'])}, {p15.rg(v['r_gain'])}. Sizes the raise brings nearer half: {', '.join(name(z) for z in v['covers']) or 'none'}.", "",
          "| Totals | Reports above Utah's own | Above the raised | Average miss, own / raised | Start over what fell, own / raised | Totals / blocks |", "|---|---|---|---|---|---|", line(f"**Utah's middle at {STORM}\"+ (the reading)**", said > 0)]
     L += [line(f"{s}-{(s + 1) % 100}, raised by {m:.2f}", w == s) for s, m in v["by"].items()]
-    L += [line(f"Utah's middle {lo} to {hi}\"", (said >= lo) & (said < hi)) for lo, hi in ((5, 10), (10, 15), (15, 99))]
+    L += [line(f"Utah's middle {name(z)}" + ("" if z in v["covers"] else ", not covered"), q) for z, q in zip(SIZES, sized(said))]
     L += [line("Three mornings", three), line("Two mornings", ~three), line("Split", split), line("Not split", ~split)]
     L += ["", f"All six winters together: raise by {times(said, y):.2f}."]
     return "\n".join(L) + "\n"
@@ -197,6 +230,8 @@ def main(argv):
         recipe(pathlib.Path(argv[1]), argv[2])
     elif len(argv) == 3 and argv[0] == "counts":
         counts(pathlib.Path(argv[1]), lines_from(argv[2]))
+    elif len(argv) == 3 and argv[0] == "trial":
+        trial(pathlib.Path(argv[1]), lines_from(argv[2]))
     elif len(argv) == 5 and argv[0] == "score" and argv[4] == "--reviewed":
         pathlib.Path(argv[3]).write_text(score(pathlib.Path(argv[1]), lines_from(argv[2])))
     else:

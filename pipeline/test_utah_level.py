@@ -42,6 +42,13 @@ check(u.verdict(*ok) == "Raise it", "low, brought to the middle, a smaller miss:
 for i, v in ((1, (.5, .7)), (2, .58), (2, .4), (3, 0), (4, 3)):
     check(u.verdict(*ok[:i], v, *ok[i + 1:]).startswith("Leave it"), f"left alone on {('', 'its range', 'the raised share', 'its miss', 'its winters')[i]}: {v}")
 
+g = np.random.default_rng(5)
+said = np.tile([7., 12, 20], 400)
+dates = [D(s, 11, 14) + dt.timedelta(days=int(i)) for s in u.p15.OLD + u.p15.NEW for i in np.repeat(np.arange(67), 3)[:200]]
+y = said * np.tile([1.5, 1.2, .9], 400) * g.lognormal(0, .4, 1200)
+words, v = u.read(dates, said, y)
+check(words == "Raise it" and v["covers"] == [(5, 10), (10, 15)], "big totals already high enough are left out of the raise")
+
 if shutil.which("tesseract"):
     from PIL import Image, ImageDraw, ImageFont
     im = Image.new("RGB", (1984, 1962), "white")
@@ -52,12 +59,13 @@ if shutil.which("tesseract"):
             yy = y0 + 497 - round(i * 497 / 3)
             dr.line((x0 - 5, yy, x0, yy), fill="black")
             dr.text((x0 - 12, yy), f"{i}.0", fill="black", font=font, anchor="rm")
-    dr.rectangle((900, 300, 961, 308), fill=(128, 0, 0))
-    dr.rectangle((900, 500, 961, 508), fill=(255, 165, 0))
+    dr.rectangle((900, 300, 970, 308), fill=(128, 0, 0), outline="black", width=2)
+    dr.rectangle((900, 500, 970, 508), fill=(255, 165, 0), outline="black", width=2)
+    dr.rectangle((900, 540, 970, 556), fill=(255, 165, 0))                            # a pile of member lines, taller than the family's own
     with tempfile.TemporaryDirectory() as t:
         im.save(f"{t}/x.png")
         w = u.water_lines(f"{t}/x.png")
-    check(abs(w["gefs"] - (617 - 304) / 497 * 3) < .02 and abs(w["ecmwf"] - (617 - 504) / 497 * 3) < .02, "a water line is read at its middle on the panel's own labels")
+    check(abs(w["gefs"] - (617 - 304) / 497 * 3) < .02 and abs(w["ecmwf"] - (617 - 504) / 497 * 3) < .02, "a water line is read at its middle on the panel's own labels, past a pile of member lines")
 else:
     print("skipped: the picture check, no tesseract here")
 
