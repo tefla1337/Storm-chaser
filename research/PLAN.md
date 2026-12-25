@@ -2671,6 +2671,8 @@ Neither claim is too thin (§12's A1 had 25 storms). (f) can block both, N2 on o
 **Outcome (Dec 25):** N1 shown, on the day only (1.16); N2 not shown, on (f) (1.16; 0.89 on the biggest forecast days, only 12 storms). Looked at after the result, N1's lean is not seen at half an inch of forecast water and up; days above an inch are too few to say. One sentence proposed, not applied, with advice to leave it out (`research/backtest.md`, "Does the water run short at Alta in northwest wind?").
 
 ## 28. Does NBM put a storm's snow on the right day? (rules fixed Dec 25 2026, before any of these splits was set beside a snow report)
+**Done Dec 25: shown at all three distances** (scored once at c82ad80; `research/backtest.md`, "Does NBM put a storm's snow on the right day?"). The rules below are as they stood before the score.
+
 **Why.** The app shares our storm total over its days by NBM's and the NWS grid's 6 h snow (`pipeline/day_split.py`), and nobody has checked that timing (`IMPROVE.md`). **The question:** does NBM put a storm's snow on the right report morning better than an even split does, and how many days ahead does that last?
 **Gate:** whether the app shows a day-by-day split at a given distance, and what it says about it. Next use: the storms on the page now.
 
@@ -2762,4 +2764,4 @@ So a gain of 3 points (0.3" of a 10" storm) would probably be seen and one of 5 
 18. Done Dec 24: §25's climb on the 15-day chart's storm sizes and big-storm odds, 13 changes, none kept (`research/backtest.md`, "Can the 15-day chart's storm sizes and odds be made better?"); 2022-23 and 2025-26 are still unread for that question.
 19. Done Dec 25: §26's test of Alta's water in northwest wind on fifteen older winters (`research/backtest.md`, "Does the water run short at Alta in northwest wind?"); its one proposal waits for Aybars.
 20. Done Dec 24: §24's search for what Utah's ratio misses at Alta (`research/backtest.md`, "What Utah's snow ratio misses at Alta"); the bend for a run's first 84 hours (PR 229).
-21. Added Dec 25: §28's test of which day NBM puts a storm's snow on; rules and script reviewed first, then `score`, once.
+21. Done Dec 25: §28's test of which day NBM puts a storm's snow on (`research/backtest.md`, "Does NBM put a storm's snow on the right day?"); its proposals wait for Aybars.
