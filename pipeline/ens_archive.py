@@ -118,9 +118,13 @@ def run_totals(rates, ends, lats, lons, pts):
 
 
 def open_archive(family):
+    return open_id(IDS[family])
+
+
+def open_id(name):
     import icechunk
     import xarray as xr
-    with urllib.request.urlopen(f"https://stac.dynamical.org/{IDS[family]}/collection.json", timeout=60) as r:
+    with urllib.request.urlopen(f"https://stac.dynamical.org/{name}/collection.json", timeout=60) as r:
         href = json.load(r)["assets"]["icechunk-https"]["href"]
     repo = icechunk.Repository.open(icechunk.http_storage(href))
     return xr.open_zarr(repo.readonly_session("main").store, chunks=None)["precipitation_surface"]

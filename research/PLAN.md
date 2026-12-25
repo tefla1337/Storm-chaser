@@ -2311,6 +2311,60 @@ Printed beside, no reading: H against N, U against H, 6"+ mornings, by region, t
 vote; no storm spans the two periods; the counts step prints no error. Pair, vote and storm code comes from `pipeline/utah_rrfs_score.py`. (3) Counts only: rows, storms, reports missing. (4) One run where the private files are, one reading in `research/backtest.md`.
 **Done Dec 24:** script reviewed at 0ecf7665, then read once. Day 1: pair 1 leaned to UN, a hint and no weight; pairs 2 and 3 not shown. Day 2: none shown (`research/backtest.md`, "Past RRFS snow at Utah's ratio").
 
+## 21. How far can the 15-day snow chart be trusted past day 8? (rules fixed Dec 24 2026, before any forecast past day 8 was set beside a gauge)
+**Why.** The app's "Snow for the next 15 days" (Alta/Snowbird and Jackson, `pipeline/app_radar.py`) was checked at days 6 to 8 only (`IMPROVE.md`, Dec 24), and its written read already leans on the back half: on Dec 24 it called January 2, day 9, "solid".
+**Gate:** what that read, and the chart, may say about an amount, a day or a storm more than 8 days out. Next use: every update, first the Dec 30 to Jan 4 storms.
+
+**Data.** §14's archives keep every member to 360 h, and ECMWF's AI ensemble since Jul 2025. Aybars approved the pull on Dec 24 (card, "Download six winters"): 00z runs of Nov 14 to Apr 2, six winters, European and American; the AI ensemble for 2025-26; all three for this fall.
+Every run was there, no member blank (`research-data` `ensembles/daily/coverage.md`); its days 6 to 8 match §14's stored totals to 0.0001".
+
+**Seen before the rules were fixed.** All that §14, §16 and §17 published, and the chart's own check at days 6 to 8 (its file's header): the same winters, so days 6 to 8 are a yardstick here, not a test. From the new pull, forecasts only: counts, and how widely the chart's average swings (below).
+
+**Terms**
+- **Day k** is the gauge's own day k after the run's date: Alta, the Collins stake, 11z to 11z; Jackson, Phillips Bench, 08z to 08z. So day 9 of a 00z run is the report ten mornings later. **Day 13 is the last whole one**; the chart's final 13 to 16 hours can't be tested.
+- **Forecast:** each member's water at the grid cell the chart reads (the nearest one: 0.25 degrees for both European ensembles, 0.5 for the American), times a factor by the chart's own recipe: gauge total over forecast total, days 6 to 8, one per ensemble, place and era
+  (§14's eras). No later day sets it. The chart weighs its ensembles alike, so the European and American count half each; the AI one has a single winter and is left out.
+- **Usual:** the same dates, 30 days either side, in the other winters of the gauge's record, never the row's own (Alta: the 7 winters since 2019-20, because the file lists only snowy days before that; Jackson: 45).
+- **Windows:** days 9 to 11 (**main**) and 11 to 13, with 6 to 8 beside them. Never pooled. A missing gauge day drops the window. All issue days count, dry ones too.
+- **Ranges:** 95%, whole 10-day blocks of issue days (20-day for the totals) redrawn within each winter, both places together, 10,000 times, seed 20261225. Factors and usuals are held as they are.
+
+**Five questions. The first is the verdict; the rest are supporting.**
+
+| Question | Measured by | Words, first that fits |
+|---|---|---|
+| **1. How much of a departure from usual comes true?** If the chart says 2" more water than usual and this is 50%, count on 1" more | Slope of (gauge minus usual) on (chart's average minus usual), three-day totals, both places, each in units of its usual, each place and era's own average taken out of both, so a steady offset is not counted as knowledge | Range reaches 0 or less: **No useful signal** if it tops out under 50%, else **No signal shown**. Above 0: **Signal, overstated** if it tops out under 100%, else **Signal, not shown overstated** |
+| **2. When the chart shows a big storm, does it come?** Big: 18" in three days at Alta, 12" at Jackson, water at 13.5 to 1. Shown: 25%+ of members, the two ensembles' shares averaged | How often it came, over usual, and over the share of members that had it | Under 20 blocks: **Counts only**. Range over usual above 1: **Means something**, else **Not shown to beat the calendar**. Then **less often** or **more often than said** if the range over the members' share is clear of 1 |
+| **3. Can it name the day?** The day of 9 to 13 with the highest average, where that is 1.5+ times the average of the five; days 4 to 8 beside it | What fell that day over the average of its five days | Range above 1: **The day means something**, else **No day shown** |
+| **4. Do its ranges hold?** "Possible" (10 to 90%) and "likely" (25 to 75%), days 1 to 13 and 9 to 13, read as `app/app.js` reads them | Share of gauge totals inside, ends included | **Too narrow / too wide:** 5+ points off the aim and the range clear of it. **About right:** the range within 10 points of the aim. Else **Not settled** |
+| **5. Are its factors right?** (a) Past day 8. (b) At the cell it reads: its factors came from the four points around the gauge, but it reads one cell. (c) For the AI ensemble, which borrows the European's | (a) The factor days 9 to 13 need, over days 6 to 8's. (b) Water at the chart's cell over water at the gauge point, days 6 to 8, three newer winters. (c) AI water over regular European water, 2025-26. (b) and (c) use no gauge | Range within 0.90 to 1.10: **Holds**. 10%+ off and the range clear of 1: **Needs its own**. Else **Not settled** |
+
+**Printed beside, no reading:** each place, each era, each ensemble alone and the chart's own factors for question 1; the same slope with every winter's forecasts set against another winter's gauge, which should be near 0; the average miss of the chart, of "usual", and of usual plus the part that came true
+(fitted on the other five winters); said against came by share of members; how often the wettest day was the named one, against chance; this fall's AI against European water, because both changed on May 12 2026 (AIFS ENS v2 and IFS cycle 50r1). If this fall disagrees with (c)'s reading, no AI factor is proposed.
+
+**What a result can do.** One proposal to Aybars: a line under the chart and in `pipeline/SCAN.md` "Next 15 days", and the factors. Fixed now:
+- **Signal:** past day 8 the read gives the share that came true, to the nearest tenth, and an amount only as "about usual" plus that share. **No signal, either kind:** the read names no amount past day 8 and the chart says so there.
+- **The day:** the read may name a day past day 8 only on "The day means something"; otherwise a stretch ("around New Year's").
+- **Big storms:** the line gives how often one came against usual, only on "Means something".
+- **Ranges and factors:** "Too narrow" is said beside the range with the share that held. "Needs its own" changes that factor; nothing else does.
+
+**What it can see** (invented winters, 60 a line; `test_plume15.py tries`). Bold: how far the chart's average leaves usual, as a share of the full swing; on the real forecasts it is 0.49 at days 9 to 11 and 0.38 at 11 to 13.
+
+| Bold / share of that which is real | Slope aimed at | Average slope found | No useful / no signal shown | Overstated | Not shown overstated |
+|---|---|---|---|---|---|
+| 0.35 / 0 | 0% | 1% | 90 / 3% | 7% | 0% |
+| 0.35 / 0.10 | 29% | 28% | 38 / 22% | 27% | 13% |
+| 0.35 / 0.20 | 57% | 48% | 12 / 3% | 50% | 35% |
+| 0.35 / 0.35 (honest) | 100% | 80% | 0 / 2% | 15% | 83% |
+| 0.50 / 0.35 | 70% | 63% | 0 / 2% | 52% | 47% |
+
+So a half-real signal is found about 8 times in 10 and a weak one (30%) 4 in 10, and one that knows nothing is called a signal 7 times in 100. A perfect ensemble of 82 scores about 80%, not 100%, mostly because the average of 82 members wobbles by itself; the reader of the chart sees that wobble too, so it is left in.
+
+**Weak spots.** Water, not inches: the chart's snow ratio adds doubt of its own. The factors are fitted on the same winters they are tried on, which is why each era's average is taken out of question 1; in question 2 it flatters "said" a little. Alta's usual rests on six other winters. 00z runs only, the chart also shows 12z.
+The archive holds the American at 0.25 degrees; at the chart's half-degree points the two should agree closely, not checked past 240 h, where the archive's own source is half-degree. The European was coarser before Jun 2023 and changed again in May 2026. Phillips Bench is about 6 miles from the Bowl.
+
+**Built in** `research/plume15.py`: `pull`; `counts` (sets no forecast beside its own days' gauge); `score`, which refuses without `--reviewed`. Tests: `pipeline/test_plume15.py`, invented data.
+**Order of work:** (1) these rules and the code reviewed; (2) one run; (3) the reading, `research/backtest.md`, "The 15-day snow chart past day 8", reviewed. One PR, one builder and one reviewer on different models.
+
 ## Order
 1. Done Dec 15: the archive probe; the Rendezvous Bowl record; the first extraction sample (result and next
    step on `research-data`, `extraction-sample/RESULT.md`); the Hours fill, which mostly failed
