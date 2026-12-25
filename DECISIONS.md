@@ -14,6 +14,7 @@ without new evidence, and name the line you're challenging when you do.
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
 ## 2026-12-25
+- Finer steep ground on the live storm maps, for computers only, on all eight mountains (decision card, "Yes, all eight mountains"): half-meter heights where it's steep; phones load none of it. → `storm-maps` branch, `make/look/desktop/`
 - PR 234 merged (decision card, "Merge once tests pass"): the app keeps its day-by-day snow boxes, and the note under the ranges says how often the snowiest day was right on past storms. The live 15-storm check of the boxes becomes a description; its "if no better than even, whole days only" rule is dropped. → `app/app.js`, `research/backtest.md`, "Does NBM put a storm's snow on the right day?", `research/PLAN.md` §29
 - PR 226 merged (decision card, "Merge it"): from late morning on a GO day the drive-home words use that morning's road sensors; the 4 am words stay.
 - PR 235 merged (decision card, "Merge once tests pass"): the spring test at Alta mends the RRFS chart's water and its ratio together, never the ratio alone. → `research/PLAN.md` §27 Part 3, `TODO.md`
