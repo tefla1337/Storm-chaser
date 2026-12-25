@@ -25,6 +25,7 @@ import rrfs_snow as rs  # noqa: E402
 CHART = rs.RATIO["CLN"]         # 16.3, section 20's one number for the chart at Alta, set from charts alone
 BANDS = (-40, -18, -15.5, -13, -10, -8, -5, 10)
 STEP, LEAST = 12, .1
+RAINY = -5.                     # C, 400 m above the stake: from here up the chart turns toward rain, so the reading must stand without these boards
 
 
 def corrected(t400, t2400, w400, w2400):
@@ -82,8 +83,29 @@ def made(b, flat):
     return {"the chart's 16.3": b["water"] * CHART, "the best single ratio": b["water"] * flat, "ours": b["water"] * corrected(b["t400"], b["t2400"], b["w400"], b["w2400"])}
 
 
-def verdict(g, winters):
-    return "HOLDS" if g[0] >= .05 and g[2] > 0 and g[4] >= 5 / 7 * winters else "DOES NOT HOLD"
+def verdict(gains):
+    """Section 27's line, which every one of the gains (all boards; without the RAINY ones) must pass. Seven winters."""
+    return "HOLDS" if all(g[0] >= .05 and g[2] > 0 and g[4] >= 5 for g in gains) else "DOES NOT HOLD"
+
+
+def without_rainy(t):
+    """The same boards and storms less those at RAINY or warmer; the storms are numbered afresh so none is empty."""
+    m = t["t400"] < RAINY
+    out = {k: v[m] for k, v in t.items()}
+    out["storm"] = np.unique(out["storm"], return_inverse=True)[1]
+    return out
+
+
+def compare(t, flat):
+    """Print each form's miss a storm on a table of boards; the gains of ours over the other two."""
+    s = {k: rf.by_storm(t, p) for k, p in made(t, flat).items()}
+    print(f"  {len(s['ours'])} storms, {len(t['snow'])} boards")
+    for k, x in s.items():
+        print(f"  {k}: average miss a storm {rf.miss(x).mean():.2f}\", made {x[:, 1].sum() / x[:, 0].sum():.2f} of the stake's snow")
+    gains = [rf.gain(s["ours"], s[rival]) for rival in list(s)[:2]]
+    for rival, g in zip(s, gains):
+        print(f"  ours against {rival}: gain {g[0]:+.1%} (95% {g[2]:+.1%} to {g[3]:+.1%}), {g[4]} of {len(np.unique(t['winter']))} winters closer")
+    return gains
 
 
 def water(work):
@@ -92,18 +114,14 @@ def water(work):
         sys.exit("the winters are not section 24's")
     flat = b["snow"].sum() / b["water"].sum()
     print(f"best single ratio, all snow over all water of the 13 tuning winters: {flat:.1f}")
-    for name, t in (("the seven set aside (the reading)", q), ("the 13 tuning winters (beside it: the bend was fitted on them)", b)):
-        s = {k: rf.by_storm(t, p) for k, p in made(t, flat).items()}
-        print(f"\n{name}: {len(s['ours'])} storms")
-        for k, x in s.items():
-            print(f"  {k}: average miss a storm {rf.miss(x).mean():.2f}\", made {x[:, 1].sum() / x[:, 0].sum():.2f} of the stake's snow")
-        n = len(np.unique(t["winter"]))
-        for rival in list(s)[:2]:
-            g = rf.gain(s["ours"], s[rival])
-            print(f"  ours against {rival}: {verdict(g, n) + '. ' if t is q and rival == list(s)[0] else ''}gain {g[0]:+.1%} (95% {g[2]:+.1%} to {g[3]:+.1%}), {g[4]} of {n} winters closer")
-        for word, lo, hi in (("warmer than -10 C", -10, 99), ("-18 to -10 C", -18, -10), ("colder than -18 C", -99, -18)):
-            m = (t["t400"] >= lo) & (t["t400"] < hi)
-            print(f"  boards {word}: {m.sum()}, the stake's ratio {t['snow'][m].sum() / t['water'][m].sum():.1f}, ours {made(t, flat)['ours'][m].sum() / t['water'][m].sum():.1f}")
+    read = []
+    for name, t in (("The seven set aside", q), (f"The seven, without boards at {RAINY:g} C or warmer", without_rainy(q)), ("Beside it, the 13 tuning winters, which the bend was fitted on", b)):
+        print(f"\n{name}")
+        read.append(compare(t, flat)[0])
+    print("\nThe reading:", verdict(read[:2]))
+    for word, lo, hi in (("-5 C or warmer", -5, 99), ("-10 to -5 C", -10, -5), ("-18 to -10 C", -18, -10), ("colder than -18 C", -99, -18)):
+        m = (q["t400"] >= lo) & (q["t400"] < hi)
+        print(f"  the seven, boards {word}: {m.sum()}, the stake's ratio {q['snow'][m].sum() / q['water'][m].sum():.1f}, ours {made(q, flat)['ours'][m].sum() / q['water'][m].sum():.1f}")
 
 
 if __name__ == "__main__":

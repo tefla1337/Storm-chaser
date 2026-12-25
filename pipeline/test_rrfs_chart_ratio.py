@@ -50,9 +50,44 @@ def test_only_verified_mean_lines_at_alta():
 
 
 def test_the_reading():
-    assert rc.verdict((.05, 0, .001, 0, 5, 0), 7) == "HOLDS"
+    good = (.05, 0, .001, 0, 5, 0)
+    assert rc.verdict([good, good]) == "HOLDS"
     for g in ((.049, 0, .001, 0, 7, 0), (.2, 0, -.001, 0, 7, 0), (.2, 0, .1, 0, 4, 0)):
-        assert rc.verdict(g, 7) == "DOES NOT HOLD"
+        assert rc.verdict([good, g]) == rc.verdict([g, good]) == "DOES NOT HOLD"
+
+
+def boards(work, name, winters, snow):
+    """Invented boards, two a storm, a storm a week; snow(ours, water, C) is what the stake got."""
+    rng = np.random.default_rng(3)
+    rows = []
+    for y in winters:
+        for k in range(20):
+            for half in (0, 12):
+                c, w = rng.uniform(-22, 0), rng.uniform(.2, 1)
+                t = dt.datetime(y, 11, 5, 4) + dt.timedelta(days=7 * k, hours=half)
+                ours = float(rc.corrected(c, c - 12, 10., 18.))
+                rows.append([t, y, snow(ours, w, c), w, 0, c, c - 12, 10, 18])
+    (work / name).write_text("start,winter,snow,water,before,t400,t2400,w400,w2400\n" + "".join(",".join(map(str, r)) + "\n" for r in rows))
+
+
+def test_the_whole_read_both_ways():
+    import contextlib
+    import io
+    warm_only = lambda ours, w, c: w * 1.02 * (ours if c >= -5 else rc.CHART)                                # noqa: E731
+    for snow, want in ((lambda ours, w, c: w * ours * 1.02, "HOLDS"), (lambda ours, w, c: w * rc.CHART * 1.02, "DOES NOT HOLD"), (warm_only, "DOES NOT HOLD")):
+        work = pathlib.Path(tempfile.mkdtemp())
+        boards(work, "boards.csv", rc.rf.TUNE, snow)
+        boards(work, "aside.csv", rc.rf.ASIDE, snow)
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            rc.water(work)
+        assert f"The reading: {want}\n" in out.getvalue(), out.getvalue()
+
+
+def test_storms_keep_their_boards_when_the_rainy_ones_go():
+    t = {"t400": np.array([-9., -4, -5, -8, -3]), "storm": np.array([0, 0, 1, 2, 2]), "snow": np.arange(5.)}
+    got = rc.without_rainy(t)
+    assert list(got["storm"]) == [0, 1] and list(got["snow"]) == [0, 3]
 
 
 def test_no_read_before_the_review():
