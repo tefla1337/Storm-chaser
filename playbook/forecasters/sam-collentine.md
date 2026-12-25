@@ -36,6 +36,7 @@ Primary input for Aspen (drive-range) calls and a second voice on the I-70 resor
 | jackson-2019-11-27 (D-2, Mountain Collective) | Jackson "should also do well", no number; Utah and California the focus | Jackson 36" vs Alta 64" in 5 days | hit (qualitative, no number) |
 | jackson-2020-01-08 (week, D-2, Mountain Collective) | Jackson over Alta/Snowbird (weaker LCC systems); target Thu Jan 9 and Sun Jan 12 | Jackson 63" vs Snowbird 61", Alta 57" Jan 9–13; Thu deep | hit on days; destinations about even |
 | jackson-2020-01-08 (tail, D-2, Mountain Collective) | Target Tue–Wed Jan 14–15 for the tail | Wed Jan 15 bluebird powder (JHMR) | hit |
+| utah-2020-02-05 (week, D-2, Mountain Collective) | Deep through Fri at Big Sky, Jackson, Aspen Snowmass, A-Basin; Alta/Snowbird not named; chase Fri–Sat | 5 days to Feb 10: Jackson 45", A-Basin 43", Big Sky 35", Snowbird 35", Alta 29" | hit on destinations (Aspen not checked); LCC's total unflagged |
 | jackson-2021-02-02 (week, D-1, Mountain Collective) | Tetons the big winners, 2–3 ft over 5 days (Feb 3) | ~51" Rendezvous Feb 4–8 (archive); Alta 27" through Feb 5 | low on amount, hit on destination |
 
 - Wrote the Jackson posts in 2017–18. Called a mild, jet-dependent Teton storm "deep" at D-1 after
