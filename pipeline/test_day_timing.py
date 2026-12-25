@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Checks for the day-timing test (research/PLAN.md section 27). Invented data only; no network, no pytest. Needs numpy.
+"""Checks for the day-timing test (research/PLAN.md section 28). Invented data only; no network, no pytest. Needs numpy.
 Run: python3 pipeline/test_day_timing.py   (exits 1 on the first failure)"""
 import contextlib
 import csv
@@ -85,6 +85,10 @@ check(near(m["gain"][:2], [0.8 - 1 / 3 - 0.2, -0.25]) and list(m["right"][:2]) =
 check(near(m["late"][:2], [0, 0.75]), "snow a day after NBM's reads as later")
 _, tie = d.measures(d.Table(d.draw_storms([case("CLN", 0, 2, [0.6, 0.4])])), np.array([[3, 3, 0, 0, 0, 0]], float))
 check(tie["right"][0] == 1 and tie["chance"][0] == 1, "two mornings tied for biggest: either is right, and chance says so")
+_, tie = d.measures(d.Table(d.draw_storms([case("CLN", 0, 4, [0.4, 0.4, 0.1, 0.1]), case("CLN", 0, 4, [0.1, 0.4, 0.4, 0.1]), case("CLN", 0, 4), case("CLN", 0, 4, [0.1, 0.4, 0.4, 0.1])])),
+                    np.array([[1, 5, 1, 1, 0, 0], [5, 1, 1, 1, 0, 0], [5, 1, 1, 1, 0, 0], [1, 5, 1, 5, 0, 0]], float))
+check(list(tie["right"]) == [1, 0, 1, 1], "NBM's own tie counts for either of its mornings, not just the first")
+check(near(tie["chance"], [1 / 2, 1 / 2, 1, 5 / 6]), "chance gets as many picks as NBM tied: 2 of 4 for one biggest, all of an even split, 5 of 6 pairs when two fell biggest")
 check(near(d.by_storm(np.array([1.0, 0, 0, 5]), np.array(["a", "a", "a", "b"])), [1 / 3, 5]), "one vote a storm, however many cases")
 
 # --- the usual shape never reads its own winter
@@ -182,8 +186,8 @@ with tempfile.TemporaryDirectory() as tmp:
     page, why = main(["score", *args])
     check(not page and "reviewed" in why, "score refuses without --reviewed and prints nothing")
     page, _ = main(["score", *args, "--reviewed"])
-    check("## First morning 1 to 2 days ahead: shown" in page and "## First morning 5 days ahead: too thin" in page, "planted snow that follows NBM is shown; an empty distance is too thin")
-    check("| 1 to 2 | 180 | 10 of 10 | 5.0 of 10 | 0.0\" |" in page, "the app's table")
+    check("## Storms starting today or tomorrow (first report 1 to 2 ahead): shown" in page and "## Storms starting 4 days out (first report 5 ahead): too thin" in page, "planted snow that follows NBM is shown; an empty distance is too thin")
+    check("| today or tomorrow (1 to 2) | 180 | 10 of 10 | 5.0 of 10 | 0.0\" |" in page, "the app's table")
     (tmp / "2020-21.csv").write_text("\n".join(x for x in (tmp / "2020-21.csv").read_text().splitlines() if ",CLN,12,18," not in x) + "\n")
     with (tmp / "2021-22.csv").open() as fh:
         text = [x for x in fh.read().splitlines() if ",12,18," not in x]

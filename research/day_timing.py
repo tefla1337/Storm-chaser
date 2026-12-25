@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Does NBM put a storm's snow on the right morning better than an even split, and how many days ahead? Rules: research/PLAN.md section 27.
+"""Does NBM put a storm's snow on the right morning better than an even split, and how many days ahead? Rules: research/PLAN.md section 28.
 
 Usage (ASNOW: a folder with branch research-data's blend/asnow/<winter>.csv; COLLINS: branch climo's data/alta_collins_daily.csv; REPORTS: the two private
 resort files, read where they are and never copied; amounts leave this script only as shares averaged over storms):
@@ -7,12 +7,14 @@ resort files, read where they are and never copied; amounts leave this script on
     python3 research/day_timing.py power  ASNOW COLLINS REPORTS REPORTS [--tries N]  the rules on the real forecasts with invented snow
     python3 research/day_timing.py score  ASNOW COLLINS REPORTS REPORTS --reviewed   the reading; refuses without the flag
 
-Definitions (section 27):
+Definitions (section 28):
   Case      one 06z run at one mountain and a stretch of 2+ report mornings, each with WET_IN+ of NBM snow and TOTAL_IN+ together, cut from mornings 1 to 6.
-  Ahead     the stretch's first report morning minus the run's date, 1 to 5.
+  Ahead     the stretch's first report morning minus the run's date, 1 to 5. The app names a box by the day its snow falls, one day earlier: STARTS.
   Storm     cases of one distance whose mornings overlap, all mountains together. One vote: the plain average of its cases.
   Misplaced half the sum of |a split's share - what fell's share| over the mornings: the part of the storm on the wrong day, 0 to 1.
   Gain      misplaced by the even split less misplaced by NBM.
+  Right     a biggest morning of NBM's is a biggest morning of what fell; a tie counts for either. Chance: the same number of mornings drawn at random
+            hits at least one of the actual biggest, so where NBM ties, chance is given the same extra picks.
 """
 import argparse
 import collections
@@ -33,6 +35,7 @@ SITES = ("CLN", "JHRV", "STORM", "SCEC2", "CO070")            # a stated report 
 REGIONS = {"Alta": ("CLN",), "Jackson": ("JHRV",), "Colorado": ("STORM", "SCEC2", "CO070"), "all but Copper": ("CLN", "JHRV", "STORM", "SCEC2")}
 MORNINGS, WET_IN, TOTAL_IN, FELL_IN = 6, 1.0, 3.0, 2.0
 AHEAD = {"1 to 2": (1, 2), "3 to 4": (3, 4), "5": (5,)}
+STARTS = {"1 to 2": "today or tomorrow", "3 to 4": "2 to 3 days out", "5": "4 days out"}    # the same distances as the app says them
 MIN_STORMS, MIN_WINTERS, WINTER_CASES, WINTER_STORMS, SHAPE_CASES = 20, 3, 10, 3, 10
 TAIL, TAIL5, WORTH = 0.025, 0.05, 0.02
 PATCHED = 2022                                                # winters from here on follow NBM's July 2022 patch
@@ -148,11 +151,17 @@ def usual(t, share, ok):
     return out
 
 
-def right(split, fell, on):
-    """1 where the split's biggest morning is (one of) the actual biggest."""
-    k = np.where(on, split, -1).argmax(1)
-    rows = np.arange(len(k))
-    return (fell[rows, k] >= np.where(on, fell, -1).max(1) - 1e-9).astype(float)
+def biggest(x, on):
+    """The biggest morning of each case, every one of a tie."""
+    top = np.where(on, x, -1)
+    return top >= top.max(1)[:, None] - 1e-9
+
+
+def right_and_chance(split, fell, on):
+    """1 where a biggest morning of the split is a biggest morning of what fell, and how often as many mornings drawn at random would manage it."""
+    a, b, n = biggest(split, on), biggest(fell, on), on.sum(1)
+    miss = [math.comb(int(k - y), int(x)) / math.comb(int(k), int(x)) for k, x, y in zip(n, a.sum(1), b.sum(1))]
+    return (a & b).any(1).astype(float), 1 - np.array(miss)
 
 
 def measures(t, fell):
@@ -161,10 +170,10 @@ def measures(t, fell):
     ok = whole >= FELL_IN - 1e-9
     share = fell / np.where(ok, whole, 1)[:, None]
     mis = {k: np.abs(s - share).sum(1) / 2 for k, s in (("nbm", t.nbm), ("even", t.even), ("shape", usual(t, share, ok)))}
-    top = np.where(t.on, fell, -1)
+    hit, chance = right_and_chance(t.nbm, fell, t.on)
     place = np.arange(MORNINGS)
-    return ok, {**mis, "gain": mis["even"] - mis["nbm"], "over shape": mis["shape"] - mis["nbm"], "right": right(t.nbm, fell, t.on),
-                "chance": (top >= top.max(1)[:, None] - 1e-9).sum(1) / t.n, "late": ((share - t.nbm) * place).sum(1)}
+    return ok, {**mis, "gain": mis["even"] - mis["nbm"], "over shape": mis["shape"] - mis["nbm"], "right": hit, "chance": chance,
+                "late": ((share - t.nbm) * place).sum(1)}
 
 
 def by_storm(x, storm):
@@ -229,7 +238,7 @@ def in_order(results):
     return out
 
 
-USE = {"shown": "the day boxes stay, with one plain line: how often the biggest day was right this far ahead (table below).",
+USE = {"shown": 'the day boxes stay, with one line: "the biggest day was right X of 10, Y by guessing" (table below). The day and night halves stay untested.',
        "worse": "propose the whole storm's total only for storms that start this far out.",
        "no gain worth showing": "propose the whole storm's total only for storms that start this far out.",
        "not shown": 'the boxes stay, and at this distance say "timing this far out is not shown to beat an even split". Not "no use".',
@@ -348,9 +357,9 @@ def score_lines(cases, fell, n=BOOT_N):
     tables = {k: Table(reported(cs, fell)) for k, cs in groups(cases).items()}
     snow = {k: actual(t.cases, fell) for k, t in tables.items()}
     res = in_order({k: evaluate(t, snow[k], n) for k, t in tables.items()})
-    out = ["Rules: research/PLAN.md section 27. Gain: points (hundredths of the storm's snow) NBM keeps off the wrong day against an even split."]
+    out = ["Rules: research/PLAN.md section 28. Gain: points (hundredths of the storm's snow) NBM keeps off the wrong day against an even split."]
     for k, r in res.items():
-        out += ["", f"## First morning {k} days ahead: {r['outcome']}" + (" (a nearer distance was not shown)" if r.get("held") else ""), "",
+        out += ["", f"## Storms starting {STARTS[k]} (first report {k} ahead): {r['outcome']}" + (" (a nearer distance was not shown)" if r.get("held") else ""), "",
                 f"- {r['cases']} cases in {r['storms']} storms; {r['dry']} cases left out because under {FELL_IN:g}\" fell."]
         if r["outcome"] != "too thin":
             out += [f"- On the wrong day: NBM {pct(r['nbm'])}, even {pct(r['even'])}, the usual shape {pct(r['shape'])}.",
@@ -362,11 +371,12 @@ def score_lines(cases, fell, n=BOOT_N):
         for name, keep in [*((a, np.isin(t.site, b)) for a, b in REGIONS.items()), ("2 mornings", t.n == 2), ("3+ mornings", t.n > 2)]:
             c, a = average(t, snow[k], keep)
             out.append(f"- Beside it, {name}: " + (f"{c} storms, gain {points(a['gain'])}, biggest right {pct(a['right'])} (chance {pct(a['chance'])})." if a else "too few."))
-    out += ["", "## For the app", "", "| First morning, days ahead | Storms | Biggest day right | By chance | On the wrong day, of a 10\" storm: NBM | even |", "|---" * 6 + "|"]
+    out += ["", "## For the app", "", "| Storm starts (first report, mornings ahead) | Storms | Biggest day right | By chance | On the wrong day, of a 10\" storm: NBM | even |", "|---" * 6 + "|"]
     for a, cs in [*groups(cases).items(), *((f"only {a}", cs) for a, cs in singles(cases).items())]:
         t = Table(reported(cs, fell))
         c, m = average(t, actual(t.cases, fell), np.ones(len(t.n), bool))
-        out.append(f"| {a} | {c} | " + (f"{10 * m['right']:.0f} of 10 | {10 * m['chance']:.1f} of 10 | {10 * m['nbm']:.1f}\" | {10 * m['even']:.1f}\" |" if m else "too few | | | |"))
+        start = STARTS.get(a) or f"{int(a.split()[1]) - 1} days out"
+        out.append(f"| {start} ({a}) | {c} | " + (f"{10 * m['right']:.0f} of 10 | {10 * m['chance']:.1f} of 10 | {10 * m['nbm']:.1f}\" | {10 * m['even']:.1f}\" |" if m else "too few | | | |"))
     return out
 
 

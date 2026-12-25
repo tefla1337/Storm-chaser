@@ -2679,13 +2679,13 @@ Neither claim is too thin (§12's A1 had 25 storms). (f) can block both, N2 on o
 **The clock.** A day is 5 am to 5 am MST, as in the app. Alta's stake is read at 4 am, and the resorts' 5 am is an hour earlier in daylight time: both an hour off, left as is.
 
 **The storms, picked by the forecast alone.** We have no record of the windows the app would have had, so NBM's own stands in: 2 or more report mornings in a row with 1"+ each and 3"+ together, among the six whole mornings the run covers.
-- **Days ahead** = the storm's first report morning less the run's date: **1 to 2, 3 to 4, and 5.** Six days ahead leaves one morning, so it can't be asked. A storm that runs past the sixth morning is cut there; one already under way starts at morning 1.
+- **Days ahead** = the storm's first report morning less the run's date: **1 to 2, 3 to 4, and 5.** The app names a box by the day the snow falls, which starts at 5 am the day before the report. So in the app's words these are storms that start **today or tomorrow, 2 to 3 days out, and 4 days out.** Six reports ahead leaves one morning, so it can't be asked. A storm that runs past the sixth morning is cut there; one already under way starts at morning 1.
 - **One vote a storm.** At each distance, cases whose mornings overlap are one storm, all mountains together, and it votes with their plain average. A busy stretch can chain into one long storm (27 days at most). That costs votes, it doesn't invent any.
 - **What NBM's own window hides.** Snow that fell just outside it isn't graded, so both splits look better than they are. Every morning in it had an inch forecast, so it leaves out our windows with a nearly dry day in the middle, where NBM and even differ most. The lean could go either way.
 
 **What is graded.** Only mornings that all have a report, and only if 2"+ fell on them: a bust has no timing (counted and printed).
 - **Main: the part of the storm put on the wrong day.** Half the sum of the gaps between a split's share and the real share, 0 to 100%. Of a 10" storm, 20% is 2" on the wrong day. **The gain** is even's less NBM's, in points. Amount plays no part.
-- **Plainer: the biggest day.** How often NBM's biggest morning was the actual biggest (a tie counts for either), against chance. An even split has no biggest day, so it gets chance.
+- **Plainer: the biggest day.** How often NBM's biggest morning was the actual biggest (a tie counts for either, in what fell and in NBM), against chance: how often as many mornings as NBM has tied for biggest, drawn at random, would include an actual biggest. So an NBM tie helps chance as much as it helps NBM. An even split has no biggest day, so it gets chance.
 - **A third split, the usual shape:** the average real shares by place in a storm of that length, from the other winters. If that does as well as NBM, the boxes aren't telling us about *this* storm.
 
 **Reading each distance.** Whole storms redrawn 10,000 times, seed 20261225. **First match wins:**
@@ -2698,16 +2698,19 @@ Neither claim is too thin (§12's A1 had 25 storms). (f) can block both, N2 on o
 **Three distances, one 5%.** They are read near to far, and a distance can be shown only if every nearer one was. So nothing needs splitting three ways.
 
 **What each outcome changes for Aybars.** Every change is a proposal they decide.
+The app's words: "starts today or tomorrow" is 1 to 2 in the tables here, "2 to 3 days out" is 3 to 4, "4 days out" is 5.
+
 | Outcome at a distance | The app, for storms that start that far out |
 |---|---|
-| **Shown** | The day boxes stay, with one line: "the biggest day was right X of 10 at N days ahead" |
+| **Shown** | The day boxes stay, with one line: "for storms starting [today or tomorrow], the biggest day was right X of 10, Y by guessing". It is about whole days; the day and night halves stay untested |
 | **Worse, or no gain worth showing** | The whole storm's total only, no day boxes |
 | **Not shown** | The boxes stay, and say timing this far out is not shown to beat an even split |
 | **Too thin** | The boxes stay, and say it is untested |
 
-- Storms starting 6 or more days out can't be tested here. They take day 5's outcome if that is worse or no gain; otherwise they say untested.
+- Storms starting 5 or more days out (first report 6 or more ahead) can't be tested here. They take the 4-days-out outcome if that is worse or no gain; otherwise they say untested.
+- The day and night halves of a box, shown on short storms that start within 4 days, are untested at every distance: a morning report can't see them.
 - The app quotes the three distances' own figures. Single days are printed beside them and are not quoted: each has its own luck.
-- **The live 15-storm check in `IMPROVE.md` stays, but as a description.** It alone sees NBM v5, the NWS grid and our own windows. Fifteen storms can't settle a gain this small, so its "if no better than even, whole days only" would go, and this table decides instead.
+- **Proposed: the live 15-storm check in `IMPROVE.md` stays, but as a description** (that page is not edited here). It alone sees NBM v5, the NWS grid and our own windows. Fifteen storms can't settle a gain this small, so its "if no better than even, whole days only" would go, and this table decides instead.
 
 **The counts (Dec 25, forecasts and which mornings were reported; no amount read).** 90 of 5,425 site-runs lack a step and are out.
 | Days ahead | Cases / storms | With every report | Storms a winter, fewest to most | Mornings: 2 / 3 / 4 / 5+ | Middle storm by NBM |
