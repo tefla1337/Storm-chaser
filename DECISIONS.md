@@ -14,6 +14,7 @@ without new evidence, and name the line you're challenging when you do.
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
 ## 2026-12-25
+- The small cliffs go back on all eight storm maps ("I feel like we've lost some of the smaller cliffs"; decision card, "Yes, put them back"): the drawn midwinter snow no longer covers cliffs of about 10 feet or more. → `storm-maps` branch, `make/look/README.md`
 - PR 228 merged (decision card, "Turn it on once tests pass"): on a GO morning for Winter Park, Copper or A-Basin the 4 am message is the call, the leave time, the reason and a link to the GO-day page; if the page fails, the full message as before. → `pipeline/SCAN-EARLY.md` "The page"
 - PRs 230, 231 and 232 merged (decision card, "Merge all three"): two big Alta storms NBM called low and what 33 wet storms share (too little water; NBM v4, no factor for today); warmer northwest wind at Alta is no reason to raise a storm total; TODO and IMPROVE cleaned of stale lines. → `cases/utah/`, `research/backtest.md` last two sections, `research/PLAN.md` §26
 - PR 227 merged (decision card, "Merge it"): the overnight loop on the 15-day chart is filed as a record. None of 13 changes to its storm sizes or big-storm odds cleared the bar, so the chart stays as it is; the next round waits for a second winter of the AI ensemble (May 2027). → `research/PLAN.md` §25
