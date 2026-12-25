@@ -38,7 +38,8 @@ LINES = {"gefs": (128, 0, 0), "ecmwf": (255, 165, 0)}
 CHART = {"ecmwf": 2.76, "gefs": 2.35}  # after: the chart's water over the raw water, at the stake's four points (pipeline/app_radar.py, WATER)
 STAKE_RATIO = 12                       # after: inches of snow for an inch of water at the stake, December to March, six winters
 NEAR = (3, 9)                          # settle: days into a run whose snow over water sets Utah's ratio beside the formula's
-SLACK = (.95, 1, 1.05)                 # settle: Utah's level is known to about 5%, so the reading must hold at each
+SLACK = (.95, 1, 1.05)                 # settle: the reading must hold at each of these times Utah's level; a chosen margin, the level is known to about 9%
+SHOWN = (.91, 1.09)                    # settle: printed beside, decide nothing
 STEPS = 40                             # six-hour steps in a whole chart
 
 
@@ -252,7 +253,7 @@ def trial(data, utah, tries=60, draws=400):
                 words, v = read(dates, said, y, dr)
                 if words == "Raise it":
                     hits.append(v["covers"])
-                    firm += all(read(dates, said * by, y, dr)[0] == words for by in SLACK if by != 1)
+                    firm += all(read(dates, said * by, y, dr)[0] == words for by in SLACK if by != 1)          # on the same totals; settle picks them again at each level
             print(lean, sigma, len(hits), [sum(z in c for c in hits) for z in SIZES], firm)
 
 
@@ -300,12 +301,12 @@ def settle(data, utah, path, by_day):
          f"Utah's snow ratio over the formula's, days {NEAR[0]} to {NEAR[1]}: " + ", ".join(f"{n} {k[f]:.2f}" for f, n in FAMS.items()) + ".", "",
          "| Utah's level | Reading | Reports above its own | Above the raised | Average miss, own / raised | Raise, all winters | Totals / blocks |", "|---|---|---|---|---|---|---|"]
     got = []
-    for by in SLACK:
+    for by in sorted((*SLACK, *SHOWN)):
         q = [(r[0], a * by, y) for r, a, y in rows if a * by >= STORM]
         dates, said, y = [r[0] for r in q], np.array([r[1] for r in q]), np.array([r[2] for r in q])
         words, v = read(dates, said, y)
-        got.append(words)
-        L.append(f"| {'as measured' if by == 1 else f'times {by}'} | {words} | {p15.pc(v['own'])}, {p15.rg(v['r_own'])} | {p15.pc(v['high'])}, {p15.rg(v['r_high'])} | {np.abs(said - y).mean():.2f}\" / {np.abs(v['up'] - y).mean():.2f}\" | "
+        got += [words] if by in SLACK else []
+        L.append(f"| {'as measured' if by == 1 else f'times {by}'}{'' if by in SLACK else ', beside'} | {words} | {p15.pc(v['own'])}, {p15.rg(v['r_own'])} | {p15.pc(v['high'])}, {p15.rg(v['r_high'])} | {np.abs(said - y).mean():.2f}\" / {np.abs(v['up'] - y).mean():.2f}\" | "
                  f"{times(said, y):.2f}, {p15.rg(lean(dates, said, y))} | {len(q)} / {len(p15.Draws(dates, n=1).blocks)} |")
         if by == 1:
             w = np.array([p15.winter(d) for d in dates])

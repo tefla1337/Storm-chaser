@@ -2421,10 +2421,11 @@ ECMWF's ensemble was coarser before June 2023 and changed in May 2026. Totals ov
 **Why.** The first run said "Raise it", but would have said "Leave it" on Utah's snow ratios since December 10. Aybars, Dec 24: "Either prove it and then we make an update or disprove it and let's settle it." So the one weak input is replaced, and this reading ends the question: **changed or closed**, no later look.
 
 **What is new.** One average ratio a family becomes a ratio for each day:
-- **The formula.** Utah's published one (`app_maps.UTAH`), on Salt Lake City's balloon soundings, for every stake day of the six winters (`research/balloon_ratio.py`; `research-data` `utah-level/formula-ratio.csv`).
+- **The formula.** Utah's published one (`app_maps.UTAH`), on Salt Lake City's balloon soundings, for the stake days of the six winters where they allow (14 days lack them, which drops 340 of the 9,251 totals; `research/balloon_ratio.py`; `research-data` `utah-level/formula-ratio.csv`).
 - **Utah's charts beside it.** They run a little above the formula on the weather that came: 1.12 times for the European and 1.14 for the American, days 3 to 9 of this fall's charts (`utah_level.py days` and `over_formula`; `utah-level/alta-days2026.csv`). Each day's raw water times 1.66 or 1.67, times that day's formula ratio, times this, is the rebuilt line.
-- **How well the level is known: about 5%.** The European's 1.66 was 1.64 to 1.71 by part of the fall. Utah's terrain step changes with the season; in the climatology that kind of step is built on (PRISM normals, 800 m, Alta over a 0.25 degree average) no month from November to April is over 4% from the mean.
-  So the reading is taken at 0.95, 1 and 1.05 times the rebuilt lines.
+- **How well the level is known: about 9%, not better.** The European's 1.66 was 1.64 to 1.71 by part of the fall, and Utah's terrain step changes with the season: in the climatology that kind of step is built on (PRISM normals, 800 m, Alta over a 0.25 degree average) no month from November to April is over 4% from the mean.
+  But the factor over the formula was 1.22 and 1.25 (European, American) in late November and 1.02 and 1.07 from December 11, so water times factor runs from 9% under to 8% over the fall's. The rule's 5% is a chosen margin that does not cover all of that; widening it would leave the test unable to see a 20% lean.
+  So the reading is taken at 0.95, 1 and 1.05 times the rebuilt lines; 0.91 and 1.09 are printed beside and decide nothing.
 
 Everything else is as above: the windows, the stake, Utah's middle at 5"+, the raise made on the other five winters, the blocks, the four-line table.
 
@@ -2436,7 +2437,7 @@ Everything else is as above: the windows, the stake, Utah's middle at 5"+, the r
 *Changed* builds what is written above, with the raise at the measured level. *Closed* changes no number, and the TODO line about a later look goes. Printed beside: the raise's own 95% range, so "closed" also says how big a lean could still be there, and each winter.
 
 **Seen already:** the first run and its re-runs; the formula against the stake's own ratio on the stake's water, by winter (0.89 to 1.25, all together 1.06). **Not seen:** any total rebuilt this way.
-**Tried on invented outcomes** (`trial`, last column; 60 tries, scatter 0.5, 0.7 and 0.9): with no lean, "changed" 0 times; reports 10% higher, 3 to 8; 20%, 21 to 54; 35%, 55 to 60. A lean of 10% will mostly read "closed": on a 17" start that is under 2".
+**Tried on invented outcomes** (`trial`, last column; 60 tries, scatter 0.5, 0.7 and 0.9): with no lean, "changed" 0 times; reports 10% higher, 3 to 8; 20%, 21 to 54; 35%, 55 to 60. A lean of 10% will mostly read "closed" (under 2" on a 17" start), and a 20% lean (3.4") reads "closed" in 6 to 39 tries of 60. "Closed" means not shown, not disproved; the raise's range says what is left.
 **Weak spots.** The weather is what came, not what each run forecast, so the rebuilt lines know a little more than Utah's did. The soundings are 25 miles from Alta. This fall's two factors stand for six winters.
 
 ## Order
