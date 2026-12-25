@@ -1,7 +1,6 @@
 # Radar log
 
-One line per morning scan (`pipeline/SCAN.md`), for the system's own record and the weekly season
-note. The daily brief in `live/briefs/` is the readable version.
+**Closed Dec 24 2026, kept as the record:** `live/updates/` holds each update since. One line per morning scan until then.
 
 `date | Utah | Jackson | Colorado | action`
 

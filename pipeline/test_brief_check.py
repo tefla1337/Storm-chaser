@@ -555,8 +555,12 @@ def test_files():
     one('"Blend" 1 time(s)', (B, "A front.", "A front in the Blend."))
     one("live/radar.md", ("live/radar.md", "2026-12-28", "2026-12-27"))
     one("inputs.json", ("live/briefs/2026-12-28.inputs.json", None, None))
+    keep, bc.PRACTICE_END = bc.PRACTICE_END, bc.dt.date(2026, 12, 27)
     one("has no afternoon update", ("live/briefs/2026-12-27.md", "## Afternoon", "## Late"))
-    out = run(FILES, (B, None, None))
+    bc.PRACTICE_END = bc.dt.date(2026, 12, 26)
+    assert run(FILES, ("live/briefs/2026-12-27.md", "## Afternoon", "## Late")) == []                # after the last brief's day, not asked
+    bc.PRACTICE_END = keep
+    out = run(FILES, day="2026-12-24")                                                              # the last day that had to have a brief
     assert out[0].startswith("MISS: can't read"), out
 
 
@@ -850,7 +854,7 @@ def test_no_brief_a_complete_update_passes():
 
 def test_no_brief_before_the_switch_is_a_miss():
     lone("can't read the files: FileNotFoundError('live/briefs/2026-12-28.md')", start="2026-12-29")
-    assert bc.NO_BRIEF_FROM == bc.sys.modules["rules_check"].NO_BRIEF_FROM
+    assert bc.NO_BRIEF_FROM == bc.sys.modules["rules_check"].NO_BRIEF_FROM == "2026-12-25" and str(bc.PRACTICE_END) == "2026-12-24"
     # a day from the switch on that has a brief is checked as a brief, whole
     out = nobrief({**Q, B: BRIEF.replace("## The big picture", "## The picture")})
     assert 'MISS: no "## The big picture" section' in out, out

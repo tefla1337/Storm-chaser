@@ -99,7 +99,7 @@ item when it's done (CLAUDE.md, "One home per fact").
       5. ~~Question 4 (lead time) scorer~~ merged Dec 17 (PR 38), first run and reading merged Dec 17 (PR 41;
          `research-data` `leadtime-score/`): description only; re-read season by season under item C above (one comparison
          passes: recall fell from three days to seven; the share cells wait on §3's wording).
-      6. Harvest, 4 cases a day, one at a time, after the day's brief is on main (Dec 16: four filed;
+      6. Harvest, 4 cases a day, one at a time, after the day's 10 am update is on main (Dec 16: four filed;
          Nov 2020 Utah filed Dec 24; on hold until Aybars settles the roadmap order (Dec 24); first after that: Dec 27–29 2024 Utah (warm, wet; may be the second storm `IMPROVE.md` asks for); candidate list is on
          `research-data` `harvest/candidates.md`, rebuilt from `climo` if lost); 1 in 5 spot-checked.
          Extraction spec v2 on 30 fresh discussions (Sonnet and Haiku against a Fable reference).
@@ -116,11 +116,11 @@ item when it's done (CLAUDE.md, "One home per fact").
 - [ ] **Mon Mar 15 2027 (first weekday of daylight time):** check the Aspen pages' clock in `obs` `aspen/log.csv`: "Last
       refreshed" was `last_modified` (UTC) minus 7 h in every fetch through Dec 21; minus 6 h means the page moved to MDT. Record it in
       `pipeline/aspen_stations.py`'s header ("Station facts") before any row after Mar 14 is scored (`IMPROVE.md`, Aspen item).
-- [ ] **Sat Jan 2 2027, after the 5:15 pm update (moved up a day: `SCAN.md` makes no brief on Jan 3), the app replaces the brief** (`DECISIONS.md`, Dec 23): ask Aybars to stop the separate brief. Yes or no, the steps are in `pipeline/SCAN-NOTES.md`, "The Jan 3 switch"; a no moves the dates there before 10 am on Jan 3. Needed first: the two-update steps, saved updates, the grading at 7:00 pm MT (`pipeline/score_forecasts.py` header, "Standing forecast"; its definitions reviewed before any result is read; on his yes set `STANDING_START` to Jan 4). The missed-run alert starts only with that: tell him on Jan 2 that until then nothing emails about a missed update.
+- [ ] **Now (from Fri Dec 25 2026):** cron-job.org's freshness job needs a third time, 1:10 pm MT, so a missed 10 am update is emailed the same day; until then only GitHub's own cron, which it may skip, can see one (`pipeline/README.md`, "a missed one"). It is Aybars's account.
 - [ ] **Sun Jan 3 2027:** Short-range trial ends: review it (`pipeline/REVIEW.md`), reweigh `model-trust.md` "Inside 60
       hours" (at Copper and A-Basin, snow from the resort rows of the scorecard's "RRFS and HRRR at two points"; the runs since Dec 11 are filled in, but counted reports start Dec 15, so a cell reaches its 20 rows on Jan 3 only if no morning is missed), ask Aybars to renew, narrow or drop; empty `rrfs_sites` if dropped; cut the trial section of
       `SCAN.md` down to what survives.
-- [ ] **Sun Jan 3 2027, with the switch to two updates a day, on his yes:** set `STANDING_START` to Jan 4 (`pipeline/score_forecasts.py`), after the Jan 3 5:15 pm update; the run steps then log `/am@HH:MM` and `/pm@HH:MM`. First check: `pipeline/SCAN-NOTES.md` "The Jan 3 switch" matches the "Standing forecast" definition, and cron-job.org's freshness job has a third time, 1:10 pm MT, so a missed 10 am update is seen the same day.
+- [ ] **Sun Jan 3 2027: ask Aybars to start the new grading** (each storm by the number standing at 7:00 pm MT; the brief already stopped, Dec 24). On his yes set `STANDING_START` to Jan 4 (`pipeline/score_forecasts.py`), after the Jan 3 5:15 pm update; the run steps then log `/am@HH:MM` and `/pm@HH:MM`. First check: `pipeline/SCAN-NOTES.md` "The grading start" matches the "Standing forecast" definition (`pipeline/score_forecasts.py` header), reviewed before any result is read.
 - [ ] **Sun Jan 10 2027 (monthly review):** read the scorecard's "Moved away from NBM" counts (rule:
       `pipeline/score_forecasts.py` header, same name).
 - [ ] **Sun Jan 3 2027, with the short-range review:** read `research/backtest.md`, "Short range against NBM, same time" (outcome
@@ -129,7 +129,7 @@ item when it's done (CLAUDE.md, "One home per fact").
       Then "…, storm nights": outcome 3, the average closer than NBM on Colorado nights with snow already falling, by 0.1" to 0.4", mostly Steamboat's and possibly the
       daytime estimate's bias; none at Copper. Open for Aybars: a scored storm-night shadow line.
       Then "Past RRFS snow at Utah's ratio", as a hint and no weight: one day out, averaging it with NBM was closer than NBM in 23 storms to 8, the median miss only 0.1" smaller; `research/PLAN.md` §11 decides. Its table 5, looked at afterwards: all three averaged, 24 to 5 and 0.5" smaller. That average is now the next morning's start on trial (the 20-storm line in this file).
-      Open for Aybars: which NBM run the evening brief's number comes from and how old it is; a shadow line for the average at Alta and Steamboat only.
+      Open for Aybars: which NBM run the 5:15 pm update's number comes from and how old it is; a shadow line for the average at Alta and Steamboat only.
 - [ ] **Sun Jan 10 2027 (monthly review):** Jackson headline shadow (scorecard, "Jackson Hole headline shadow"): read
       counts only (rows, units). Each later monthly review, until it has 20 counted rows: counts only; the first with
       20+ reads T once by the rule in `pipeline/score_forecasts.py`'s header; Apr 30 2027 at the latest, as a description.

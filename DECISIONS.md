@@ -14,6 +14,7 @@ without new evidence, and name the line you're challenging when you do.
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
 ## 2026-12-24
+- The separate daily brief stops now, not Jan 2 or 3 (7:08 pm: "I think there's no reason to hold onto the daily brief for longer if the app pipeline is ready and prepped to take over . Today, I only looked at that anyway and all the info in the daily brief is better served for me in the app"). Dec 24's is the last; from the Dec 25 10 am update the two updates write the app only, the check reads the app's files, and a missed update is emailed (a missed 10 am only if the 1:10 pm check runs: `TODO.md`). The grading start (7 pm rule) is still asked on its own, Jan 3. Replaces "asked on Jan 2" in the lines below. → `pipeline/SCAN.md`, `pipeline/rules_check.py` `NO_BRIEF_FROM`
 - PR 220 merged (decision card, "Merge it"): the 15-day chart says how it did on six past winters in place of "low confidence past a week", and the updates name a day past day 8 only as the likeliest, never solid. → `research/backtest.md`, `pipeline/SCAN.md` "Next 15 days"
 - Six winters of past ensembles downloaded to test the 15-day chart past day 8 (decision card, "Download six winters"); what a test pulls is kept small, with a way to rebuild it ("lets make sure we're not making things overly bloated"). → `research/PLAN.md` §21, `research-data` `ensembles/daily/`
 - PR 219 merged (decision card, "Merge"): November 2020 in Utah joins the case library. → `cases/utah/`

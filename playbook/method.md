@@ -132,7 +132,7 @@ Answer from the repo's NWS point forecast, not from weather sites (Aybars, Dec 1
 7. For **our number for tomorrow morning's report** at Alta, Jackson, Steamboat, A-Basin or Copper, start from `python3 pipeline/three_way.py` in a clone of `main` (card: `model-trust.md`, "Tomorrow morning's number"). No `--write` in a chat.
 
 ## Answer format
-The two daily updates and the brief follow `pipeline/SCAN.md`, not this block. A chat
+The two daily updates follow `pipeline/SCAN.md`, not this block. A chat
 answer about a storm leads with the decision and is as long as the question needs:
 
 ```

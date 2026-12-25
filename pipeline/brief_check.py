@@ -13,9 +13,9 @@ call behind each GO, WATCH or SKIP in "On the radar"; no decisions.csv row of to
 and inside 60 h a line naming the resort with "after the lifts close" (that it is there, not its number); no refused live/timing.csv row; `nws` rows;
 a number of ours for every resort live/owed.json says is owed one (owed.py; both updates); the line three_way.py leaves in live/forecasts.csv (both); a window that dropped a morning still ahead, or a storm dropped whole; TODO's verify line and a live/ file for open calls; the radar.md
 line; inputs.json; at a GO, an avalanche and a road line for each region (--afternoon: only for a GO with a day after today); an avalanche line for a Tier 1-2 WATCH 0 to 3 days out; a Colorado line per resort on a day its pages showed snow;
-"Blend" where NBM is meant; yesterday's afternoon update (daily through PRACTICE_END). --afternoon checks the update.
+"Blend" where NBM is meant; yesterday's afternoon update (through PRACTICE_END, the last brief's day). --afternoon checks the update.
 
-WITHOUT A BRIEF. From NO_BRIEF_FROM (rules_check.py: one date for both scripts) a day with no live/briefs/<day>.md is read from live/states.md,
+WITHOUT A BRIEF. From NO_BRIEF_FROM (rules_check.py: Dec 25 2026, one date for both scripts) a day with no live/briefs/<day>.md is read from live/states.md,
 live/overview.md and the newest file in live/updates/ instead (class Updates), at both updates. By date, not by whether a brief was made: before
 it a missing brief is a MISS as ever, and from it on a brief that is there is still checked as one. The last line printed names the edition. The app
 draws band, odds, picture and resort lines from the rows, so those checks ask for the rows; every check on rows, calls, files and roads stays.
@@ -41,7 +41,7 @@ from rules_check import NO_BRIEF_FROM  # noqa: E402
 
 OWED_FROM = "2026-12-24"        # the day of the decision (owed.py); older updates had no such step
 THREE_FROM = "2026-12-25"       # the first day after three_way.py began to leave its line (three_way.py, "THE LINE")
-PRACTICE_END = dt.date(2027, 1, 3)
+PRACTICE_END = dt.date.fromisoformat(NO_BRIEF_FROM) - dt.timedelta(1)     # the last brief's day
 SECTIONS = ("The big picture", "What fell", "Colorado", "Utah", "Jackson", "On the radar")
 REGIONS = ("Colorado", "Utah", "Jackson")
 FOOTER = ("Afternoon look:", "Short-range check:", "Data gaps", "Read today:", "Moved the call:", "Inputs as issued:")
@@ -484,7 +484,7 @@ class Check:
 
     def windows(self):
         """A window of ours keeps its mornings while they are all ahead (SCAN.md Write step 4, "Window"): dropped ones would leave the older, wider row graded.
-        From sf.STANDING_START one it left may have a later row of its own instead (0" is a forecast: SCAN-NOTES.md, "The Jan 3 switch")."""
+        From sf.STANDING_START one it left may have a later row of its own instead (0" is a forecast: SCAN-NOTES.md, "The grading start")."""
         if self.day < OWED_FROM:
             return
         rows = [(r, sf.snow_window(r)[:2]) for r in bs.read_forecasts(self.main) if sf.source_of(r) == "system" and sf.num(r.get("snow_ml")) is not None

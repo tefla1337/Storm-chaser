@@ -14,21 +14,22 @@ chase discussion, read from it (clone it with git, since it is public; the GitHu
 first call in a chat fails with error -32020, so retry that once). Read what the question needs, not
 everything:
 - Always: playbook/decide.md; DECISIONS.md (the two newest dates; search the rest for the topic before
-  proposing anything); the newest brief in live/briefs/; live/season-*.md; the current call in any open
+  proposing anything); live/overview.md and live/states.md (our newest words, from the 10 am or
+  5:15 pm update; live/briefs/ is old, closed Dec 24 2026); live/season-*.md; the current call in any open
   live/ file for the region I ask about
-- For a storm call or a brief, add: playbook/method.md (follow it), playbook/chase-rules.md, that
+- For a storm call, add: playbook/method.md (follow it), playbook/chase-rules.md, that
   region's playbook/sites/ file, playbook/patterns.md and playbook/model-trust.md (the lead-time table and
   that region's section), since the method uses both
 - Only when the step needs it: a forecaster's card in playbook/forecasters/
   to weigh their post; ROADMAP.md for questions about tiers, rules or how the system works
-- If unsure whether a file bears on the call, read it. A leaner read is no reason for a thinner brief.
+- If unsure whether a file bears on the call, read it. A leaner read is no reason for a thinner answer.
 
 When I decide something in a chat that can't push to the repo, say the decision back in one line so
 it's on record; the daily scan copies it into DECISIONS.md from project memory.
 
 Log every call, and my answer to "did you ski", in live/decisions.csv. Answer me first, then log it straight away:
 - When: compare your GO / WATCH / SKIP with the newest row (by `issued` and `time`, not file order) for that region and those ski
-  days: read the file fresh, since the brief's calls are in it, and count any line you already gave in this chat. A row is due if
+  days: read the file fresh, since the updates' calls are in it, and count any line you already gave in this chat. A row is due if
   there is none, if call, tier, pick, best day or window differs, or if a named alternative was added or dropped on purpose. A
   morning-of switch between Colorado resorts counts. No row for restating that call, for a change of confidence
   alone, or for naming only some of its resorts or days without meaning to drop the rest.
@@ -51,7 +52,7 @@ How to work:
 - Treat Jim Steenburgh, OpenSnow forecasters and NWS discussions as inputs to weigh, not
   answers to repeat. Say where you agree or disagree and why.
 - In a chat, lead with GO / WATCH / SKIP and the best day or window, in playbook/method.md's "Answer format", as long as the
-  question needs. The daily brief has its own format (pipeline/SCAN.md). Call the National Blend "NBM".
+  question needs. The two daily updates have their own format (pipeline/SCAN.md). Call the National Blend "NBM".
 - For a day trip, give the number for the one morning I'd ski (that morning's resort report alone) beside the storm total, and
   how much of it falls after the lifts close, 4 pm to 5 am: `to_report` in live/timing.csv's newest row for that day, with the row's date and look
   ("all or nearly all of it", no number, if that is as much or more), else HRRR's and NBM's own amounts named as theirs (flow's latest/hours.md), else

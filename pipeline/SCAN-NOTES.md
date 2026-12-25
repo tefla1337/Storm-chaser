@@ -1,124 +1,22 @@
 # The app's updates: notes and history
 
 Why the steps in `SCAN.md` are what they are: who decided and when, how a problem was found, past examples, superseded
-behaviour, and the method-version log. **Not part of a run's read**, but for the section just below, through Jan 2. Open the rest when a step is questioned. The steps
+behaviour, and the method-version log. **Not part of a run's read.** Open it when a step is questioned. The steps
 themselves live only in `SCAN.md`, under the same headings. Split out Dec 22 2026 (`DECISIONS.md`); until then these passages sat inside the steps.
 
 - The procedure was agreed with Aybars Dec 11 2026. Two written updates of the app instead of a brief: Aybars, Dec 23 (`DECISIONS.md`).
 
-## Side-by-side week
-From the first update after PR 179's merge (planned: 5:15 pm, Wed Dec 23) to Sat Jan 2: every update writes the app **and** the brief. The judgment is written once, in `live/states.md` and `live/overview.md`; this assembles the brief from them, so never edit the brief by hand. By code, from the logs: our numbers with band and odds, the snow after the lifts close, a line for every Colorado resort (ours, else OpenSnow's model by name, else a dash), What fell, the snow since the close, how our last calls did. The calls line at the top is the bold start of each Ahead bullet. Write none of them.
-1. Write `live/states.md` and `live/overview.md`, with every row logged.
-2. From the repo root, the same at every update: `sed -n '/^```python/,/^```$/p' pipeline/SCAN-NOTES.md | sed '1d;$d' > /tmp/brief.py && python3 /tmp/brief.py`
-   At 10 am it writes `live/briefs/<today>.md` anew, at 5:15 pm its `## Afternoon update` (after a missed 10 am, both), with the picture. No row to draw: no picture, nothing to say. A row but no picture: Data gaps.
-3. Go on with `SCAN.md` Write step 7, from its check. A MISS is fixed in the two files or the rows, then step 2 again.
-4. Commit the brief and its `.svg` files (if any) with the update.
-
-```python
-import datetime as dt, pathlib, re, subprocess, sys
-sys.path.insert(0, "pipeline")
-import app_data as ad, band_score as bs, brief_visual as bv, score_forecasts as sf
-now = dt.datetime.now(sf.MT)
-day = sys.argv[1] if len(sys.argv) > 1 else f"{now:%F}"
-L, d0 = pathlib.Path("live"), dt.date.fromisoformat(day)
-def parts(name):                      # {heading without its date: (", afternoon" or "", text)}, today's sections only
-    t = (L / name).read_text(encoding="utf-8")
-    return {m[1]: (m[2] or "", m[3].strip()) for m in re.finditer(rf"(?ms)^## ([^(\n]+?) \({day}(, afternoon)?[^)\n]*\)\n(.*?)(?=^## |\Z)", t)}
-S, O = parts("states.md"), parts("overview.md")
-pm = bool(S["Notes"][0])
-say = lambda h: O.get(h, ("", ""))[1]
-sub = lambda state, h: (re.search(rf"(?ms)^### {h}[^\n]*\n(.*?)(?=^### |\Z)", S[state][1]) or ["", ""])[1].strip()
-link = f"https://github.com/tefla1337/Storm-chaser/blob/main/live/briefs/{day}.md"
-pic = subprocess.run([sys.executable, "pipeline/brief_visual.py", "--issued", day] + ["--afternoon"] * pm, capture_output=True, text=True).stdout.strip()
-pic = pic if pic.startswith("<picture>") else ""                  # no row to draw: no picture
-calls = sorted((h.strip().rstrip(".:") for s in ("Colorado", "Utah", "Wyoming") for h in re.findall(r"(?m)^- \*\*(.+?)\*\*", sub(s, "Ahead"))),
-               key=lambda h: 0 if re.search(r"\bGO\b", h) else 1 if "WATCH" in h else 2)
-opening = f"**{say('What changed')}** {say('Headline')}\n\n**Calls and dates:** " + (" | ".join(calls) or "none ahead") + "."
-log = [r for r in bs.read_forecasts(".") if r["issued"].strip() <= day]
-rows = bs.system_ranged(log, ("system", sf.DAY_SOURCE))
-last = max((r["issued"].strip() for r in rows), default=day)      # the newest day with numbers, as in the app; both updates' rows
-rows = list({sf.call_key(r): r for r in rows if r["issued"].strip() == last and sf.snow_window(r)[1] > d0}.values())
-cut = lambda r, x: not bv.is_pm(r) and bv.is_pm(x) and r["site"] == x["site"] and sf.is_day(r) == sf.is_day(x) and all(sf.snow_window(p)[0] <= sf.snow_window(q)[1] for p, q in ((r, x), (x, r)))
-rows = [r for r in rows if not any(cut(r, x) for x in rows)]      # the 5:15 pm update moved a storm's mornings: its row replaces the 10 am one
-split = {(d["site"], d["day"]): d["report"] for d in bv.days(bv.read_timing("."), last, True)}
-def numbers(region):                  # our rows as band_score.py prints them, with the snow after the lifts close; in Colorado every resort
-    out, name = [], bv.NAMES
-    for r in rows:
-        c, (a, b, _), (lo, ml, hi) = r["site"].strip(), sf.snow_window(r), (sf.num(r[k]) for k in ("snow_lo", "snow_ml", "snow_hi"))
-        if sf.SLICE_REGION[c] != region:
-            continue
-        when = f"{a:%A} morning's report alone" if sf.is_day(r) else f"{bs.window_label(a, b)} (reports {a.month}/{a.day}–{b.month}/{b.day})"
-        x = f'- **{name[c]}, {when}: {bs.inch(lo)}–{bs.inch(hi)}", most likely {bs.inch(ml)}", {bs.brief_text(lo, ml, hi)}**'
-        if last < day:
-            x += f" ({dt.date.fromisoformat(last):%A}'s number, not logged again since.)"
-        near = [d for d in (a + dt.timedelta(n) for n in range((b - a).days + 1)) if (d - d0).days <= 2 or (c, d) in split] if region == "Colorado" else []
-        for d in near:
-            v = split.get((c, d))
-            x += f" {d:%A}'s report, after the lifts close: " + ("timing not read." if v is None else "all or nearly all of it." if v and v >= ml else f'about {bs.inch(v)}".')
-        out.append(x)
-    for r in log if region == "Colorado" else []:
-        c = r["site"].strip()
-        if sf.source_of(r) == "opensnow-model" and r["issued"].strip() == day and sf.SLICE_REGION[c] == region and not any(x.startswith(f"- **{name[c]}") for x in out):
-            a, b, _ = sf.snow_window(r)
-            out.append(f'- **{name[c]}:** {bs.inch(sf.num(r["snow_ml"]))}" in OpenSnow\'s model over the {a:%a} to {b:%a} reports; no number of ours.')
-    out += [f"- **{n}:** –" for c, n in name.items() if region == "Colorado" == sf.SLICE_REGION[c] and not any(x.startswith(f"- **{n}") for x in out)]
-    return "\n".join(out)
-def fell():                           # what the resorts reported, since the close, and how the storms just over did (app_data.graded(), as in the app)
-    named = {x["slug"]: bv.NAMES[c] + (f' ({x["stake"]})' if len(xs) > 1 and x["primary"] and c in ("JHRV", "STORM") else "") for c, xs in ad.REPORTS.items() for x in xs if x["primary"]}
-    named |= {"snowbird": "Snowbird", "jacksonhole": "Jackson Hole (resort)", "jacksonhole-raymer": "Jackson (Raymer)", "steamboat-mid": "Steamboat (mid-mountain)", "aspenhighlands": "Aspen Highlands"}
-    got = {(r["resort"], r["morning"]): r for r in ad.rows(L / "reported.csv") if r["window"] == "report" and r["kind"] != "estimated"}
-    days = [d0 - dt.timedelta(n) for n in (2, 1, 0)]
-    val = lambda x, d, k: (got.get((x, f"{d}")) or {}).get(k) or ""
-    out = ["| Resort | " + " | ".join(f"{d:%a} {d.month}/{d.day}" for d in days) + " | Three days | Base | Open |", "|---" * 7 + "|"]
-    for x, n in named.items():
-        v = [val(x, d, "snow_24h") for d in days]
-        total = bs.inch(sum(map(float, v))) + '"' if all(v) else "–"
-        base, pct = val(x, d0, "base"), val(x, d0, "pct_open")
-        out.append(f"| {n} | " + " | ".join(i + '"' if i else "–" for i in v) + f" | {total} | {base and base + chr(34) or '–'} | {pct and pct + '%' or '–'} |")
-    since = [f'{n} {s}"' for x, n in named.items() if (s := val(x, d0, "snow_since_close"))]
-    out += ["", f"**Of {d0:%A}'s reports, since the lifts closed:** " + (", ".join(since) + ". The others: not published." if since else "not published.")]
-    done = [f'- **{bv.NAMES[c]}, {k["dates"]}:** {bs.inch(k["got"])}" against {bs.inch(k["ml"])}" ({bs.inch(k["lo"])}–{bs.inch(k["hi"])}")' for c, v in ad.graded(pathlib.Path("."), d0).items() for k in v]
-    return "\n".join(out + (["", "**How our last calls did, reported against called:**", *done] if done else []))
-path = L / "briefs" / f"{day}.md"
-missed = "No 10 am update ran today"
-old = path.read_text(encoding="utf-8").split("\n## Afternoon update")[0].rstrip() if pm and path.exists() else ""
-if not old or missed in old:          # the brief itself; after a missed 10 am, with only what the section below doesn't hold
-    def state(s, n):
-        t = "\n\n".join(f"**{h}:**\n{x}" for h in ("Skiing", "Days", "Sources") if (x := sub(s, h))) if pm else re.sub(r"(?m)^### (.+)$", r"**\1:**", S[s][1])
-        return f"## {n}\n" + ("" if pm else f"**Our numbers:**\n{numbers(n.split(' ')[0]) or 'none ahead.'}\n\n") + t
-    old = "\n\n".join(filter(None, [f"# Daily brief — {d0:%a} {d0.month}/{d0.day}\n{link}", opening, f"{missed}: calls, numbers and reasons are in the afternoon update below." if pm else "",
-        f"## Our snow forecast\n{pic}" if pic and not pm else "", f"## The big picture\n{say('Overall')}\n\n{say('Long range')}", "## What fell (resort-reported)\n" + fell(),
-        *(state(s, n) for s, n in (("Colorado", "Colorado"), ("Utah", "Utah (Alta/Snowbird)"), ("Wyoming", "Jackson (JHMR · Targhee)"))),
-        "## On the radar\n" + ("\n".join(filter(None, (sub(s, "Ahead") for s in ("Wyoming", "Utah", "Colorado")))) or "- Nothing ahead."),
-        "---\nAfternoon look: the 5:15 pm update runs daily · Read today: under Sources in each state\n" + S["Notes"][1]]))
-out = [old]
-if pm:
-    out += [f"## Afternoon update\n{link}", opening, pic]
-    for s, n in (("Colorado", "Colorado"), ("Utah", "Utah"), ("Wyoming", "Jackson")):
-        t = "\n\n".join(f"**{h}:**\n{x}" for h in ("Next ski day", "Ahead", "Our numbers", "Avalanche and roads", "Why") if (x := numbers(n) if h == "Our numbers" else sub(s, h)))
-        out.append(f"- **{n}:** " + "\n".join("  " + x if x.strip() else "" for x in t.splitlines()).strip())
-    out.append(S["Notes"][1])
-path.write_text("\n\n".join(filter(None, out)) + "\n", encoding="utf-8")
-print(path, path.stat().st_size, "bytes")
-```
-
-### The Jan 3 switch
-Two separate yeses (`TODO.md`): stopping the brief, asked Sat Jan 2 after the 5:15 pm update; the new grading start ("Rows" below), asked Sun Jan 3. No task's clock time changes.
-**No yes to stopping the brief by then: before the 10 am update on Jan 3, move the date.** `NO_BRIEF_FROM` (`pipeline/rules_check.py`; one test in `test_rules_check.py` has its saved days in early January and moves with it), the "Jan 2" and "Jan 3" in `SCAN.md` (opening; Write step 7 items 1 and 3; step 8 item 4; not the short-range trial's) the Jan 2 in this file's opening and in "Side-by-side week", and `PRACTICE_END` in `brief_check.py` (the check that yesterday's brief has its afternoon part). Otherwise no brief is made that day, and nothing says so.
-- [ ] `SCAN.md`: cut in the opening "**through Sat Jan 2 2027 each update also makes the brief** …", the prompt table's "[code makes the brief]", "Through Jan 2" in Write step 7 item 1 (saving, then the check, stays), and in Write step 8 item 4 "Through Jan 2 …". Also the radar line (Write step 2, Run order item 12): the check stops reading it on Jan 3 ("Step audit").
+## The grading start
+What is left of the switch to two updates: grading by the number standing at 7:00 pm MT. The separate brief stopped after Dec 24 2026 (`DECISIONS.md`); this is asked on its own, Sun Jan 3 (`TODO.md`). No task's clock time changes. Until his yes every row keeps its ending, `/scan`, `/afternoon` or `/5am`, and is graded as before.
 - [ ] **Rows, with `STANDING_START = dt.date(2027, 1, 4)` in the same PR** (rule: `score_forecasts.py` header, "Standing forecast"), never one without the other: `/am@`, `/pm@` and `/5am@` rows with it unset are scored nowhere, and untimed rows after it can leave an older number graded. **If his yes comes late: merge after a 5:15 pm update and before the next 10 am, with `STANDING_START` that next day.** **Merge it after the Jan 3 5:15 pm update and before 10 am on Jan 4.** Not Jan 3: that morning's rows end `/scan` with no time, count as logged at 23:59, miss that day's 7 pm cutoff, and an older number would be graded in their place. Through Jan 3 the endings stay `/scan`, `/afternoon` and `/5am`, graded as now (an `/am` or `/pm` row dated before the start isn't scored). In `SCAN.md` "Method version", Write step 4, 5:15 pm item 4, the "10 am missed" row of "Late, missed, twice or refused" (rows `/pm@HH:MM`), and `SCAN-EARLY.md` step 7:
   - `writer` ends `/am@HH:MM`, `/pm@HH:MM`, `/5am@HH:MM`, or in a chat `/chat@HH:MM` (`PROJECT_INSTRUCTIONS.md` too): MT from `date`, one time per update for all its rows, taken once, before `save_update.py` runs.
   - 10 am logs a row for every number the page shows, changed or not. 5:15 pm logs only what changed, report mornings included.
   - A new row replaces an older one only if it starts on the same report morning, not every row it overlaps. A storm that moves or is dropped gets a 0" row for each report morning it leaves (or the amount you still expect there), or the old number is graded. One that grows after its first 7 pm gets its own row for the added mornings. This takes the place of the two "moved" points under 5:15 pm item 4, which fit only the grading through Jan 3.
   - `SCAN.md` Write step 4, "A window can grow, never shrink", and the line under "Owed a number" that repeats it: a storm that moved or shrank may leave a morning still ahead if that morning gets its own row, 0" or what you still expect there; never the whole old window logged again beside the new one. One with neither is still wrong. `brief_check.py` changes to this by itself for rows issued from `STANDING_START` on.
   - A chat that logs a snow number also runs `save_update.py` and commits its file (`PROJECT_INSTRUCTIONS.md` too), or the number is flagged when graded.
-- [ ] Delete `SCAN-EVENING.md` with what reads it in `test_forecast_labels.py` (the `evening` text, its run-order check and links); no need to wait for Jan 3.
-- [ ] This file: "Side-by-side week" down to here.
-- [x] **The check and the monthly tally** (PR 210): `brief_check.py` and `rules_check.py` `moved_the_call()` read the app's own files by themselves from `NO_BRIEF_FROM`.
-- [x] **The app** (PR 212): `app_data.py` and `app.js` go by the dates in the files, so the page drops the brief by itself with the first update that has none. The page's own note starts with that update too. The missed-run alert comes only with `STANDING_START`: until then nothing emails about a missed update. `issue_record.py` still writes to `live/briefs/`, which the scorer and `nws_rows.py` read: leave the path.
-- [ ] **Jackson shadow line:** he picked a labelled line in the brief (Dec 21). In Notes it is folded under the app's "System notes, for debugging", so paste it as the last line of Wyoming's `### Why` instead (`SCAN.md`, "Jackson headline shadow"), unless he drops it when asked.
-- [ ] Words that name the brief: `CLAUDE.md` (tiered read, the `live/states.md` row, rules), `PROJECT_INSTRUCTIONS.md` (the "Always" read; "the daily brief has its own format"), `ROADMAP.md` §1 and its daily-scan lines, `playbook/decide.md`, `playbook/method.md` "Answer format", `pipeline/README.md`, `pipeline/REVIEW.md` item 4, `live/briefs/README.md` (closed, kept as the record), root `README.md`.
-- [ ] Going back: revert the PR. The logs need no repair.
+- [ ] Going back: revert that PR. The logs need no repair.
+- **Bringing the brief back** (not planned): revert the PR that stopped it. Its assembly code is in this file's history before Dec 25 2026.
+- `issue_record.py` still writes `live/briefs/<date>.inputs.json`, which the scorer, `nws_rows.py` and `archive_storms.py` read: leave the path.
 
 ## Step audit
 Dec 23 2026, for the two updates. **Cut** = done in this file's PR. The rest waits for what is named.
@@ -138,18 +36,18 @@ Dec 23 2026, for the two updates. **Cut** = done in this file's PR. The rest wai
 | Timing rows, after the lifts close | Keep; to code | The arithmetic is mechanical once the hours page covers the window |
 | Rarity | **Moved** to `RARITY.md` §6 | Needed only at WATCH or higher. The table lookup could be code |
 | Lookalikes, NWS totals, blind forecast | Keep | Judgment, or already one command |
-| Brief format, big picture, On the radar | **Cut** as writing | State detail and overview hold them; the brief is assembled |
-| What fell table by hand | **Cut** | From `reported.csv` by code. So is the grading: `app_data.py` `graded()`, in the app and the brief |
+| Brief format, big picture, On the radar | **Cut** as writing | State detail and overview hold them |
+| What fell table by hand | **Cut** | From `reported.csv` by code. So is the grading: `app_data.py` `graded()`, in the app |
 | Each day's weather by hand (Days) | **Cut** | The app's Ski days tab has it by code. Best day, day to avoid and why stay, in a sentence or two |
-| Picture by code | **Cut** from the steps | The assembly runs it; gone on Jan 3, since the app draws the numbers |
-| Band and odds pasted into words | **Cut** | The app shows them from the row; the brief gets them by code while `brief_check.py` looks for the text |
-| Jackson shadow: row / line | Keep / ask him | The row is scored. That the line shows was his pick (`DECISIONS.md`, Dec 21): dropping it needs his yes |
+| Picture by code | **Cut** from the steps | The app draws the numbers |
+| Band and odds pasted into words | **Cut** | The app shows them from the row |
+| Jackson shadow: row / line | Keep | The row is scored. That the line shows was his pick (`DECISIONS.md`, Dec 21): dropping it needs his yes |
 | Inputs as issued, forecast, decision, expert rows, verify line | Keep | Scoring |
 | "Did you ski" line | Keep; drop once the app's own question has been answered there | The app asks it already |
-| Radar line (`live/radar.md`) | Keep to Jan 3, then drop | No script but `brief_check.py` reads it; saved updates will hold the same |
+| Radar line (`live/radar.md`) | **Cut** with the brief, Dec 24 | Only the check of a brief read it; saved updates hold the same |
 | Light or full look, practice mode, `## Afternoon update` format | **Cut** | One 5:15 pm update every day |
 | Evening gate, quiet morning log, trial in a scratch copy | **Cut** | Superseded Dec 23 |
-| `brief_check.py` | Keep | Checks the app's files once the brief stops (PR 210) |
+| `brief_check.py` | Keep | Checks the app's files now that the brief has stopped (PR 210) |
 | Final message | **Shortened** | The app is where he reads it |
 
 ## Late, missed, twice or refused
@@ -306,7 +204,7 @@ Claude's proposal, Aybars's to accept by merging its PR (Dec 23).
 Audit F-06.
 
 #### Jackson headline shadow
-Aybars, Dec 21 2026. What it computes and how it is scored: `pipeline/score_forecasts.py` header, "Jackson Hole headline shadow".
+Aybars, Dec 21 2026. What it computes and how it is scored: `pipeline/score_forecasts.py` header, "Jackson Hole headline shadow". He picked a labelled line he can read; Notes sit folded under the app's system notes, so it stands in Wyoming's Why (Dec 24).
 
 #### Band and odds by code
 Aybars, Dec 21 2026. `band_score.py` prints the report mornings each line covers and marks a "single morning".
@@ -320,7 +218,7 @@ baseline is the NBM you actually saw and the station set can't drift.
 
 #### Why: plain words, few numbers
 Dec 23, after the first run by these steps: 354 to 479 words and 64 to 75 numbers a state. Aybars, Dec 23, on numbers in paragraphs: "word salad", "format it for readability or move/remove it"; Dec 17: a quiet day is still not a short brief. So the figures moved and the reasoning stayed. "About three" is Claude's choice, not a tested limit.
-- **Why Sources holds the figures:** the page shows it behind its own tap, `save_update.py` keeps it with every update, and the next update compares with it. A storm with an open `live/` log already had them in a table. No script reads a number from Why or Sources: `brief_check.py` takes our amounts from the rows, `rules_check.py` the "Moved the call:" line. The assembled 5:15 pm brief leaves Sources out, as before.
+- **Why Sources holds the figures:** the page shows it behind its own tap, `save_update.py` keeps it with every update, and the next update compares with it. A storm with an open `live/` log already had them in a table. No script reads a number from Why or Sources: `brief_check.py` takes our amounts from the rows, `rules_check.py` the "Moved the call:" line.
 - No method bump: how it is written, not how an amount is made.
 
 #### Nothing personal
@@ -393,7 +291,7 @@ ROADMAP §2 asks for it weekly and no run wrote it until Dec 14.
 Aybars, Dec 21.
 
 ### Write step 8: final message
-The GitHub link: Aybars, Dec 14.
+A link in the message: Aybars, Dec 14 (then the brief's; the app's since the brief stopped).
 
 ## The 5:15 pm update (17:17 MT)
 - Moved from 3:15 pm with Aybars, Dec 13: the 12z IFS ENS reaches Open-Meteo ~4 pm MT and the 12z Utah plumes post ~4–4:15 pm MT (`plumes`

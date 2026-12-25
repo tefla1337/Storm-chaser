@@ -20,8 +20,8 @@ At 5–7 days the models are weak. The goal there is a soft plan on the radar, e
 cancel often, not a confident forecast.
 
 ## 2. Rhythm
-- **Daily scan (1–10 days out):** a daily brief (agreed Dec 11, `pipeline/SCAN.md`), with any GO or new
-  WATCH at the top. Tier 1 heads-up at about 5–7 days, Tier 2 at about 4–5. Built on the pipeline
+- **Daily scan (1–10 days out):** two written updates of the web app a day (`pipeline/SCAN.md`), with any GO or new
+  WATCH first in the message. Tier 1 heads-up at about 5–7 days, Tier 2 at about 4–5. Built on the pipeline
   (section 4).
 - **Per storm:** open a `live/` log at WATCH (4–6 days), update at COMMIT (2–3) and EXECUTE (0–1),
   verify within two days after. Verified logs count as evidence like cases.
@@ -103,7 +103,7 @@ run: `pipeline/SCAN.md`.
    NBM by site), `obs` (SNOTEL). No Claude usage and
    no dependence on Aybars's computer.
 2. **Daily scan:** a scheduled Claude run (~10 am MT, after the expert posts) reads the lanes, the
-   expert inputs and the playbook, and writes a daily brief with a phone notification, GO or a new
+   expert inputs and the playbook, and writes the web app's words, numbers and calls, with a phone notification, GO or a new
    WATCH first. A second written update follows the 12z runs at ~5:15 pm, every day
    (moved from 3:15 pm Dec 13: the 12z IFS ENS and Utah plumes land ~4 pm MT).
 3. **Subscriber lane:** the same scheduled runs use the desktop app's built-in browser on Aybars's
@@ -137,7 +137,7 @@ trust because it has a record: our calls graded on the scorecard beside the raw 
 and each trip decision graded on whether it was worth it. Sections 1–5 above are the standing charter;
 this section is the order of work. Open actions and dates live in `TODO.md`; this lists steps, not tasks.
 
-**Where we are:** the data lanes, the daily brief, the forecast log and scorecard, the six-season model
+**Where we are:** the data lanes, the two daily updates, the forecast log and scorecard, the six-season model
 backtest and the case index are built. The backtest graded the weather models (what to trust, by site and
 lead); the scorecard grades our own calls, which only exist from Dec 12. Few of our calls are scored yet.
 
@@ -147,20 +147,20 @@ lead); the scorecard grades our own calls, which only exist from Dec 12. Few of 
    writer model (`pipeline/SCAN.md`, "Method version"). Open: scorecard slices for 6"+ days and by lead time,
    with the backtest's model record shown beside our live rows (`TODO.md` B); then a decision log: each GO / WATCH / SKIP, what he did,
    and whether it was worth it (`TODO.md` D, moved up from "later"). *Depends on:* nothing.
-2. **Before the first real Tier 1 or Tier 2 signal: rarity in the brief.** The resort-snow cycle rarity
-   (`pipeline/RARITY.md` §5), given in the brief as a percentile and talked through in the context of the season
+2. **Before the first real Tier 1 or Tier 2 signal: rarity in the updates.** The resort-snow cycle rarity
+   (`pipeline/RARITY.md` §5), given in the words as a percentile and talked through in the context of the season
    and where we are in it, with a casual word on when to hold a refundable bed (`pipeline/SCAN.md`); his
    available windows and what the Tier 1 trip needs for both travellers (`playbook/chase-rules.md`). No fixed bar. *Depends on:* his windows;
    the rarity table needs the private resort history, run locally.
-3. **Experts beside us.** Log the experts' numbers in the forecast log and score them like the Blend; the brief
+3. **Experts beside us.** Log the experts' numbers in the forecast log and score them like NBM; the update
    says why when we differ a lot; forecaster cards are updated at the monthly review. *Depends on:* step 1's
    scorer changes.
 4. **By Jan 3–10: finish the research already running, then stop adding to it.** The night-before HRRR
    reading and the season-by-season re-read (`TODO.md` C) feed the Jan 3 short-range review and the Jan 10
    playbook review. New research passes the gate in `research/PLAN.md` or waits.
-5. **~Jan 15: research month ends.** `research/PLAN.md` is cut to a pointer; what continues is the daily
-   brief, the lanes, the scorecard and the monthly review.
-6. **Rest of the season: let the record build.** The daily brief is restructured (a separate job, not a cut: a
+5. **~Jan 15: research month ends.** `research/PLAN.md` is cut to a pointer; what continues is the two daily
+   updates, the lanes, the scorecard and the monthly review.
+6. **Rest of the season: let the record build.** The updates keep their full form (a
    quiet day still gets the synoptic picture, the long range and which days ski best). First real scorecard reading when
    the 6"+ slice has enough storms (likely Feb–Mar). April: season review, retests that need 2026–27 in the
    archive, and a check of the repo's size.
