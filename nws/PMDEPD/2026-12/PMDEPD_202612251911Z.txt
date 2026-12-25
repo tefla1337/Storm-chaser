@@ -1,0 +1,137 @@
+FXUS02 KWBC 251911
+PMDEPD
+
+Extended Forecast Discussion
+NWS Weather Prediction Center College Park MD
+211 PM EST Fri Dec 25 2026
+
+Valid 12Z Mon Dec 28 2026 - 12Z Fri Jan 01 2027
+
+
+...Significant mountain snow and coastal rain for the West Coast 
+next week...
+
+...Interior Northeast heavy snow, lower elevation heavy rain, and 
+coastal winds/waves on Monday and early Tuesday...
+
+
+...Overview...
+
+A strong North Pacific jet arcing across the Dateline will dive 
+into the West Coast next week, promoting an active period into the 
+new year with significant mountain snow and lower elevation rain 
+for much of the West and into the Intermountain West later in the 
+week. Ridging will move into and waver over the central CONUS with 
+downstream troughing over the Midwest pushing to the East Coast on 
+the heels of a quick-hitting but rather robust Nor'easter on Monday
+with significant interior snow and heavy coastal rain along the 
+I-95 corridor.
+
+
+...Guidance/Predictability Assessment...
+
+The ECMWF AIFS has led the way on the Northeast system, with the 
+other models now coming into better agreement. For the West, 
+ensembles are in lock step with the upper low over the Gulf of 
+Alaska eventually translating southeastward as the entire trough 
+axis heads toward the West Coast by the end of next week (though 
+likely not until next Saturday). Details will be ironed out over 
+the next few days with respect to embedded shortwaves within the 
+broader northeast Pacific longwave pattern, and a trend toward the 
+ensemble means was sufficient for now. 
+
+
+...Weather/Hazards Highlights...
+
+A compact, progressive, yet vigorous shortwave closing off over 
+the southern DelMarVa early Monday will lift northeastward across 
+southeastern New England and then Downeast Maine as its surface low
+rapidly intensifies near the NJ Coast. This will bring a surge of 
+moisture into an already soggy region from the Mid-Atlantic 
+northward along I-95. Marginal temperatures and a strong oceanic 
+fetch will bring mild air back to the Hudson Valley, liming snow to
+the I-81 corridor and into northern NYS/VT/NH and northwestern 
+Maine. Both the rain and snow could be heavy at times and 
+accumulate several inches (liquid) and perhaps over 6-10" of snow. 
+Strong winds along the coast may also be a hazard along with the 
+heavy rain and perhaps rough seas. The probabilistic WSSI shows a 
+20-50% chance of at least Moderate impacts over the interior 
+Northeast due to the snow, which could be a wet/heavy snow as well.
+Snow and rain will wind down on Tuesday. Cyclonic flow remaining 
+over the northeastern 1/3 of the CONUS will then promote light 
+rain/snow chances for the rest of the week. Will also need to watch
+for yet another quick-moving coastal low on Wednesday just 
+offshore Cape Cod.
+
+For the West, the lead frontal system on Monday will lie at the 
+forward side of the incoming Pacific jet, ushering in an unsettled 
+period for the rest of the week into the new year over much of the 
+coast and into the Great Basin/Intermountain west with time. The 
+focus for the heavier rain and snow will be into California -- the 
+coastal ranges especially -- and into the Sierra with heavy snow 
+likely. The precipitation will come in waves, the first on Monday 
+then a brief break early Tuesday followed by another surge Wed-Thu 
+before focusing farther south into SoCal by late Thu into Fri. By 
+midweek, moisture will likely stream across NV into the 
+Intermountain West (ID/western WY/northern and western UT) given 
+the relentless and persistent fetch. Several inches of rain are 
+possible in coastal areas, along with breezy/windy conditions near 
+the incoming cold fronts. Gusty winds will likely extend inland 
+especially over the Sierra and also through NV. This will create 
+blowing and drifting snow in the higher elevations. Snow 
+accumulations could be significant -- several feet including at the
+Sierra passes (e.g., I-80). The probabilistic WSSI shows >50% 
+chance of Extreme impacts in the high Sierra and >50% chance of 
+Major impacts above 6000ft or so. By later in the week, significant
+snow will be possible in the higher elevations outside Los Angeles
+as the moisture plume sinks southward. 
+
+
+Fracasso
+
+
+Additional 3-7 Day Hazard information can be found on the WPC 
+medium range hazards outlook chart at: 
+https://www.wpc.ncep.noaa.gov/threats/threats.php
+
+WPC medium range 500mb heights, surface systems, weather grids, 
+quantitative precipitation forecast, excessive rainfall outlook, 
+winter weather outlook probabilities, heat indices and Key Messages
+are at:
+
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst500_wbg.gif 
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst_wbg_conus.gif 
+https://www.wpc.ncep.noaa.gov/5km_grids/5km_gridsbody.html 
+https://www.wpc.ncep.noaa.gov/qpf/day4-7.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ero 
+https://www.wpc.ncep.noaa.gov/wwd/pwpf_d47/pwpf_medr.php?day=4 
+https://www.wpc.ncep.noaa.gov/heat_index.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ovw
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+$$
