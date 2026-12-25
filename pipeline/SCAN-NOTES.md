@@ -337,7 +337,7 @@ A link in the message: Aybars, Dec 14 (then the brief's; the app's since the bri
 - **Why one thread:** the cams page needs a thread connected to his PC. He allowed that once, in this one, on Dec 24.
 - **Never mark it resolved:** that probably drops the connection. On Dec 24 a thread resolved the evening before had lost its browser tools at 3:25 am, while one left open read all eight stakes at 3:27. The cause is not proven.
 - **His PC must be on with the Claude app open.** Otherwise the check falls back to `stake_cams.py`.
-- **Next test:** a silent stakes reading in that thread, once, Dec 25 at 3:28 am. If it fails: a scheduled task tied to his PC instead.
+- **Tested unattended Dec 25, 3:28 to 3:49 am:** the browser was still connected overnight, all eight stakes and both COtrip lists loaded, and the 3:40 check ran by itself. If the connection is ever lost: a scheduled task tied to his PC instead.
 
 The prompt (this is the copy; the live scheduled message is updated to match it after the merge, not before):
 
