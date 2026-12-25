@@ -34,7 +34,7 @@ def test_a_members_snow_adds_up_at_the_right_hours():
     ground = am.STAKE["CLN"] * .3048
     at = lambda v, h: np.interp(h, (3050, 4250, 5600, 7200), v)
     ratio = am.UTAH[0] + sum(a * b for a, b in zip(am.UTAH[1:], (at((265.15, 258.15, 248.15, 237.15), ground + 400), at((265.15, 258.15, 248.15, 237.15), ground + 2400), 10, 10)))
-    want = 24 / 25.4 * ar.WATER["CLN"]["European"] * ratio * np.interp(at((-8, -15, -25, -36), ground + 400), (-20, -14.5, -7), (.845, 1.192, .847)) * .94        # Alta's bend and level
+    want = 24 / 25.4 * ar.WATER["CLN"]["European"] * ratio * np.exp(np.interp(at((-8, -15, -25, -36), ground + 400), (-20, -14.5, -7), np.log((.845, 1.192, .847)))) * .94        # Alta's bend and level
     assert abs(fell[0].sum() - want) < 1e-6 and fell[-1].sum() == 0, (fell[0].sum(), want)
     got = ar.reduce(fell)
     # it falls in run hours 300 to 324: nothing by step 50, half by step 52, all by step 54

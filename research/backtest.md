@@ -3657,7 +3657,7 @@ The chart's snow ratios at Alta come down with the inches, so more days read "de
 
 ## What Utah's snow ratio misses at Alta: a bend with temperature (PLAN §24, Dec 24 2026)
 
-**What it changes (proposed, not live): the chart's flat 10% off at Alta gives way to a correction by temperature.** Utah's ratio falls in a straight line as it warms. Alta's snow doesn't: it is fluffiest with about -14.5 C (6 F) 400 m above the stake, and by -7 C (19 F) much denser than the line says. *Finding*: one shape, picked on 13 winters, held on seven winters set aside and on the chart's own weather in two more. Rules fixed and reviewed first (9fb3f67, cd3f840), forms frozen in fd05f32, each read made once.
+**What it changes (proposed, not live; it reopens the 10% of PR 225 hours after it merged, on Aybars's "we gotta go deeper here"): the chart's flat 10% off at Alta gives way to a correction by temperature.** Utah's ratio falls in a straight line as it warms. Alta's snow doesn't: it is fluffiest with about -18 to -14 C (0 to 7 F) 400 m above the stake, beats the line by most near -14.5 C (6 F), and by -7 C (19 F) is denser than the line says. *Finding*: one shape, picked on 13 winters, held on seven winters set aside and on the chart's own weather in two more. Rules fixed and reviewed first (9fb3f67, cd3f840), forms frozen in fd05f32, each read made once.
 
 | 400 m above the stake | Boards | The stake | Utah's formula | With the bend |
 |---|---|---|---|---|
@@ -3670,7 +3670,7 @@ The chart's snow ratios at Alta come down with the inches, so more days read "de
 | -6 to -4 | 70 | 7.9 | 9.2 | 7.8 |
 | warmer than -4 | 54 | 5.6 | 7.1 | 6.0 |
 
-Inches of snow per inch of water, the seven set-aside winters only, 12-hour boards.
+Inches of snow per inch of water, the seven set-aside winters only, 12-hour boards. (Quick scripts behind the descriptions here: project files, `alta-ratio/checks/`.)
 
 **The reads.**
 
@@ -3683,15 +3683,15 @@ Inches of snow per inch of water, the seven set-aside winters only, 12-hour boar
 
 - **Set aside: HOLDS.** 18% smaller than with one trim (95% 10 to 25%), closer in 7 winters of 7. Against the formula as published 17% (8 to 24%), 7 of 7. On the 62 storms of 18"+ the miss goes from 4.4" to 3.7".
 - **The chart's weather: PASSES,** closer in both winters (2.4 against 3.1", 2.7 against 3.3"). The live 10% was fitted partly on these two winters and the bend was not, which favors the 10%.
-- **The formula** at Alta: Utah's ratio times 0.845 at -20 C and colder, 1.192 at -14.5, 0.847 at -7 and warmer, straight lines between; on GFS weather times 0.94 for the level.
+- **The formula** at Alta: Utah's ratio times 0.845 at -20 C and colder, 1.192 at -14.5, 0.847 at -7 and warmer, the log of the factor straight between; on GFS weather times 0.94 for the level.
 
 **The loop.** Twelve changes, one at a time; the bend was the only one kept. Not kept: the bend read at the stake, 800 m or 1,500 m; a second bend at 2,400 m; new wind weights; humidity; wind direction; unstable air; day or night board; time of year; snow already on the board (`alta_ratio_fit.py loop`; two near misses in §24).
 
 **Why some winters needed no trim.** Mostly chance: the 13 winters differ by 0.058, and the same storms dealt out at random differ by 0.049 or so (as much or more in 18 deals of 100). The rest leans on temperature: a mild winter has more of the snow the straight line overdoes. On the seven older winters one trim did slightly worse than none, so **the flat 10% was treating a symptom.**
 
 **Heavy boards and settling.** The bend alone still makes 1"+ boards 9.9 to 1 where the stake has 8.5 (tuning winters: 10.5 and 9.2). At the same temperature each doubling of water gives 8% less snow per inch (95% 6 to 11%), 6% (3 to 9%) with Snowbird's gauge as the amount, so it isn't the stake's own water error. A term for it held too: 13% smaller again, 7 of 7.
-Settling on the board is the natural suspect, and Aybars is fine leaving that out, so it is not in the proposal. **But settling isn't shown to be the reason.** A standard settling law explains about 1% per doubling, not 8%; its constants are uncertain by several times. Snow that fell early in a board ought to be denser; the data can't say (17%, 95% -16 to +51%). Heavier rime or broken crystals in hard snowfall would look the same. **The cost of leaving it out:** in the wettest half days the chart reads about 15% above what Alta reports.
+Settling on the board is the natural suspect, and Aybars is fine leaving that out, so it is not in the proposal. **But settling isn't shown to be the reason.** A standard settling law explains about 1% per doubling, not 8%; its constants are uncertain by several times. Snow that fell early in a board ought to be denser; the data can't say (the 95% range runs from well below nothing to several times the law's 8%). Heavier rime or broken crystals in hard snowfall would look the same. **The cost of leaving it out:** on half days with an inch or more of water the chart would read about 15% above the stake (16% on the set-aside winters, 14% on the others).
 
-**What could still be wrong.** One stake, and a balloon twice a day in the valley 25 km away. The bend was drawn after looking at the tuning winters; the set-aside read answers that, not whether it holds at another mountain. Days ahead, a model that runs 3 C warm or cold will put the bend in the wrong place, and a flat trim can't make that mistake; nobody has tested it at 5 to 15 days. The coldest boards (under -18 C) are few and still 17% too fluffy.
+**What could still be wrong.** One stake, and a balloon twice a day in the valley some 35 km away. The bend was drawn after looking at the tuning winters; the set-aside read answers that, not whether it holds at another mountain. Days ahead, a model that runs 3 C warm or cold will put the bend in the wrong place, and a flat trim can't make that mistake; nobody has tested it at 5 to 15 days. The coldest boards (under -18 C) are few and still 17% too fluffy.
 
-**On the 12z 12/24 run** (a test copy) the 15-day averages at Alta barely move: European 68" to 67", European AI 70" to 71", American 60" to 64". The days do: the mild, dense December 30 to January 1 goes from 19" to 17", January 2 to 5 from 29" to 31". Runs already on the page are restated from each step's own ratio, within 0.3" in 15 days of a fresh read on the one run where both could be made.
+**On the 12z 12/24 run** (a test copy) the 15-day averages at Alta barely move: European 68" to 66", European AI 70" to 71", American 60" to 63", the European single run 54" to 50". The days do: the mild, dense December 30 to January 1 goes from 19" to 17", January 2 to 5 from 29" to 30". Runs already on the page are restated from each step's own ratio, within 0.1" in the 15-day average of a fresh read on the one run where both could be made; a single member can be off by up to 5", so for the first day or so a run-to-run change in one member, or a few points in a big-storm share, means nothing. The European single run is always read that way, since only its totals are kept.

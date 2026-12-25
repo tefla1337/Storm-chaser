@@ -33,7 +33,7 @@ No such record was found for Jackson, so it gets Alta's cut-offs.
 BEND and TRIM fit Utah's ratio to Alta's Collins stake, inches only, never the water. The formula is a straight line with temperature and Alta's snow is not: 400 m above the stake it makes too little
 near -14.5 C and too much near -7 C and warmer, and near -20 C. BEND is that shape, from 13 winters of 12-hour boards; on seven it never saw, the average miss a storm fell from 2.83" to 2.31". TRIM is
 the level left over on GFS weather, 2021-22 to 2023-24; on the two winters after, 2.51" against 3.17" for the 10% off everywhere that it replaced (research/PLAN.md section 24, research/backtest.md).
-Boards with an inch or more of water still come out about 10% too deep: what the snow settles in 12 h is left out (Aybars, Dec 24 2026). Jackson has no such record and keeps the formula as it is.
+Half days with an inch or more of water still come out about 15% too deep. Why is open: settling may be part of it, and Aybars is fine leaving settling out (Dec 24 2026). Jackson has no such record and keeps the formula as it is.
 
 LIMITS. The European single run's amount comes from total.json (9 km, raised by ONE). A run read while Open-Meteo swaps it for the next one is
 dropped and read at the next build. 06z and 18z runs are skipped: the regular European ends at hour 144 there.
@@ -57,7 +57,7 @@ PLACES = {"CLN": {"lat": 40.577, "lon": -111.638, "usual": 50},
 WATER = {"CLN": {"European": 3.05, "European AI": 3.05, "American": 2.35}, "JHRV": {"European": 1.25, "European AI": 1.25, "American": 1.18}}
 ONE = {"CLN": 2.15, "JHRV": 1.24}  # the European single run, at the resorts' own points
 TRIM = {"CLN": .94, "JHRV": 1}      # inches only
-BEND = {"CLN": [[-20, -14.5, -7], [.845, 1.192, .847]]}     # C 400 m above the stake, times Utah's ratio; straight lines between, flat outside
+BEND = {"CLN": [[-20, -14.5, -7], [.845, 1.192, .847]]}     # C 400 m above the stake, times Utah's ratio; between them the log runs straight, as fitted; flat outside
 FIT = (6.1, -1.27)                  # that temperature from Utah's ratio, for runs already added up
 LEVELS = (700, 600, 500, 400)
 END, STEP, EVERY = 360, 3, 6
@@ -92,7 +92,10 @@ def read(model, place):
 def bend(code, crest):
     """What Utah's ratio is multiplied by at this temperature 400 m above the stake, C."""
     import numpy as np
-    return np.interp(crest, *BEND[code]) if code in BEND else np.ones(np.shape(crest))
+    if code not in BEND:
+        return np.ones(np.shape(crest))
+    at, times = BEND[code]
+    return np.exp(np.interp(crest, at, np.log(times)))
 
 
 def bend_added_up(code, inches, water):

@@ -67,7 +67,9 @@ def test_a_storm_needs_its_water_and_the_settling_law_presses_more_on_more():
 
 
 def test_the_page_uses_the_bend_that_was_frozen_and_the_reads_wait_for_a_review():
-    assert ar.BEND["CLN"][0] == [-20, -14.5, -7] and rf.MAIN == rf.FIRST
+    assert rf.MAIN == rf.FIRST
+    b = {"t400": np.linspace(-30, 5, 141), "water": np.ones(141), "utah": np.full(141, 12.)}                    # the app's bend is the research one, between the knots too
+    assert np.abs(rf.snow(b, [rf.BEND], None, np.log(ar.BEND["CLN"][1])) / 12 - ar.bend("CLN", b["t400"])).max() < 1e-12
     for what in ("final", "chart"):
         r = subprocess.run([sys.executable, str(ROOT / "research/alta_ratio_fit.py"), what, "/nowhere"], capture_output=True, text=True)
         assert r.returncode and "review" in r.stderr, r.stderr
