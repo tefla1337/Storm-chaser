@@ -1,0 +1,109 @@
+FXUS65 KPIH 250001
+AFDPIH
+
+Area Forecast Discussion
+National Weather Service Pocatello ID
+501 PM MST Thu Dec 24 2026
+
+.KEY MESSAGES...
+
+- Next system moves into the area tonight into tomorrow morning
+  with light to moderate snow expected for many.
+
+- Another system arrives Saturday into Sunday increasing snow
+  chances.
+
+- Quiet weather to begin next week, but active weather pattern
+  expected to continue later in the week.
+
+&&
+
+.DISCUSSION...
+Issued at 1207 AM MST Thu Dec 24 2026
+
+Current satellite displays widespread mid-level clouds streaming 
+into the region ahead of our next system. Current conditions are 
+still quiet as the upper-level ridge axis is directly overhead. Flow 
+will shift southwesterly through the afternoon and allow 
+temperatures to be warmer than the last few days. Highs today will 
+range from low to mid 30s for the Magic Valley, and upper 20s to 
+near freezing for the Snake River Plain. Winds will be on the 
+increase as well this evening, gusts of 20 to 30 mph will be common 
+for valley locations, and gusts of 30 to 40 mph for the mountain 
+peaks. 
+
+For timing, snow will begin in the Central Mountains by late evening 
+into the overnight. Most guidance has the heavier precipitation 
+clearing out by early afternoon, with lingering snow showers through 
+the afternoon. By early Christmas morning, precip will increase in 
+coverage in the Eastern Highlands and Magic Valley. By early 
+afternoon, precipitation will overspread the Snake Plain and 
+Southeast Highlands. Temperatures will warm into the low to mid 30s 
+for the Magic valley and lower Snake Plain, but snow will still be 
+the primary precip type as surface wetbulb temps will be at or near 
+freezing. Most areas will see precip ending by late evening, with 
+light snow showers lingering in the Eastern Highlands into the 
+overnight period.
+
+Snow amounts have stayed consistent to prior forecasts, with 2 to 4 
+inches expected for the Central Mountains and Eastern Highlands. 3 
+to 5 inches is expected at Galena Summit, with a less than 20 
+percent of exceeding 5 inches. Expect 3 to 5 inches for Pine Creek 
+Pass as well, although probabilities of exceeding 5 inches have 
+increased to roughly 30 to 40 percent. Emigration Pass amounts will 
+be slightly lower, totaling in the 2 to 4 inch range, with 
+probabilities of exceeding 4 inches around 20 percent. Pass 
+locations are not expected to reach advisory criteria; however 
+travel issues can still be realized, so use caution if traveling 
+through these corridors for the holiday. The eastern Magic Valley 
+and lower Snake Plain currently fall in the 0.5 to 1.5 inch range, 
+which has stayed consistent. The upper Snake Plain from Rexburg to 
+Ashton Hill fall in the 1 to 3 inch range. Some minor travel impacts 
+are possible for valley locations as most of the snow will fall in 
+the morning and early afternoon on Christmas. But with temperatures 
+slated to warm above freezing in the afternoon, we should begin to 
+see improvements if there are any issues.
+
+Saturday morning will feature a quick break from the action for most 
+areas, but it will be short lived. Another system will already be 
+moving into the region, with snow expected to begin once again in 
+the Central Mountains by mid morning Saturday. Snow will then spread 
+into the Eastern Highlands Saturday afternoon into Sunday morning. 
+This system looks to favor the Central Mountains, with some of the 
+guidance suggesting amounts near advisory criteria. Amounts 
+generally appear lower for most other locations. Temperatures will 
+warm into the mid 30s on Saturday and Sunday in the valleys, which 
+will help alleviate any travel issues. Winds will increase Saturday 
+night into Sunday with gusts in the 25 to 35 mph range. 
+
+A look at the long range expresses that the region will experience a 
+break from activity to begin the week. By midweek, an atmospheric 
+river is forecasted to be present along the West Coast, and eastern 
+Idaho will be positioned in broad southwesterly flow. Exact details 
+at this range are limited, but above average temperatures and 
+a continuation of increased precipitation chances are possible.
+
+&&
+
+.AVIATION /00Z TAFS THROUGH 00Z SATURDAY/...
+Issued at 442 PM MST Thu Dec 24 2026
+
+VFR conditions remain for most sites, until CIGS start to drop 
+to MVFR conditions overnight tonight as light snow moves east 
+into the region. Downslope/south winds look to push back snow 
+development for PIH and BYI until after 18Z, but IDA, SUN and 
+DIJ are expected to see increasing light snow beginning around 
+12Z, with conditions occasionally dropping to IFR for SUN and 
+DIJ. SUN is expected to clear out around 03Z.
+
+&&
+
+.PIH WATCHES/WARNINGS/ADVISORIES...
+None.
+
+&&
+
+$$
+
+DISCUSSION...Bramblett
+AVIATION...Jacoby/13

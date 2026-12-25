@@ -1,0 +1,103 @@
+FXUS65 KBOU 242334
+AFDBOU
+
+Area Forecast Discussion
+National Weather Service Denver/Boulder CO
+434 PM MST Thu Dec 24 2026
+
+.KEY MESSAGES... 
+
+- Strong winds will decrease this evening over the Front Range 
+  mountains and foothills.
+  
+- Dry conditions with mild temperatures on Christmas Day. 
+
+- Mountain snow likely Friday night through Saturday night and 
+  Sunday night into Monday. A few flurries are possible on the 
+  plains during each of those periods. 
+
+&&
+
+.DISCUSSION /Through Thursday/...
+Issued at 138 PM MST Thu Dec 24 2026
+
+Observations show winds are decreasing in the Front Range 
+mountains and foothills but gusts are still above 50 mph with some
+of the windy spots near 60 mph. The mountain wave is decreasing 
+in strength and the winds will generally decrease through the 
+evening although there could be a couple gusts up to 65 mph on the
+ridge tops. Otherwise, today and tonight will remain dry with 
+near normal temperatures. 
+
+On Christmas, a ridge aloft will pass over eastern Colorado during
+the morning hours with more zonal flow aloft by the second half of
+the day. There will be warm air advection in the low levels which
+will increase temperatures to 5-10 degrees above normal. Highs
+across the plains will be in the upper 40s to low 50s. 
+
+By Friday night, a trough will move over Colorado with the axis of
+the trough moving across our forecast area Saturday morning. This
+trough will bring light snow to the mountains with 1-3" for the
+Front Range mountains and 2-4" with localized higher amounts for
+the Park Range. There will be some flurries across the plains when
+this system moves through but with dew points in the single digits
+to low teens, the amount of snow reaching the surface will be
+minimal and basically no accumulation is expected. PoPs were
+increased to between 10-15% across the plains. The other impact to
+note for Friday night is strong winds. There will be a mountain
+wave that sets up towards the base of the northern foothills
+Friday evening with gusts up to 50 mph on the west side of Boulder
+and Golden. The mountain wave will shift higher in elevation
+throughout the night and gusts could reach 65 mph near the ridges
+early Saturday morning. This event does not look like it will
+produce winds that meet High Wind Warning criteria because models
+seem to be too strong with the stability. The thinking is that the
+low level moisture and the snow in the mountains will make
+conditions less stable with a slightly weaker mountain wave than
+models like the HRRR have. 
+
+The aforementioned shortwave departs quickly on Saturday with 
+another shortwave trough moving over Colorado during the second 
+half of Sunday. This shortwave will be a tad stronger than the 
+first one with slightly more moisture. It will produce light snow 
+in the mountains with some flurries or light snow showers on the 
+plains. As with the first system, there will be strong wind gusts 
+in the Front Range mountains and foothills with gusts up to 65 mph
+but winds should remain below High Wind Warning criteria. 
+
+It appears there will be mild and dry conditions for much of the
+stretch from Tuesday the 29th through New Year's Day. The next
+chance for widespread precipitation across our forecast area will
+be January 2-4. 
+
+&&
+
+.AVIATION /00Z TAFS through 00Z Saturday/...
+Issued at 427 PM MST Thu Dec 24 2026
+
+VFR conditions should prevail through the TAF period.
+
+Main concern will be winds this evening at BJC, where stronger
+winds will slosh in and out of the area through the rest of the
+evening hours. Most of the gusts have generally been in the
+25-35kt range this afternoon but should diminish as the mountain
+wave weakens tonight.
+
+Otherwise, winds have already diminished at DEN and APA, and a
+turn towards drainage is likely through the next few hours. Winds
+should remain out of the south or southwest through the first half
+of Friday. A weak cyclone may develop east/southeast of DEN during
+the afternoon hours but speeds during that time look to be less
+than 10kt. 
+
+&&
+
+.BOU WATCHES/WARNINGS/ADVISORIES...
+None.
+
+&&
+
+$$
+
+DISCUSSION...Danielson
+AVIATION...Hiris
