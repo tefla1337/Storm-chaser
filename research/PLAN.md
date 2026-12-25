@@ -2481,6 +2481,64 @@ The formula by a day's water: wet days are expected to run highest. No trim by a
 **Built in** `research/alta_trim.py`: `pull`, `counts`, `tries`, and `score`, which refuses without `--reviewed`. Tests: `pipeline/test_alta_trim.py`. **Order:** rules and script reviewed on another model; one run; the result, and the change if there is one, in the same PR.
 **Done Dec 24:** scored once at 64f4744. **CHANGED, 0.90** (95% 0.86 to 0.94): `TRIM` in `app_radar.py` (`research/backtest.md`, "The 15-day chart's snow ratio at Alta").
 
+## 26. Does the water run short at Alta in northwest wind, warm or cold? Fifteen older winters (rules fixed Dec 25 2026, before any of these forecasts was set beside the stake)
+**Why (Aybars, Dec 24: "run some hill climb loops on the relevant goals").** §12 found NBM low at Alta on cold northwest days. Looking harder, it left an idea: on northwest days *warmer* than -10 C the missed **water** goes with the wind, and the extra
+**fluff** with the cold (water 1.37 times other flows, snow only 1.03). That came from winters 2021-22 to 2025-26, which `research/backtest.md` says to stop using for Alta wind claims. This asks it of 2004-05 to 2018-19.
+**Gate:** the card "Cold NW flow, Little Cottonwood" (`playbook/model-trust.md`) ends "Northwest wind warmer than -10 C gets no support for snow above NBM." A result can add to that sentence or harden it. Next use: any northwest storm at Alta this winter.
+
+**Seen before these rules.** No forecast of any kind for these winters has been set beside the stake here, a few storms in `cases/` aside. The stake itself is not unseen: §24 (PR 229) read its *snow for its water* against temperature in all 15 winters, and wind direction there too.
+So the water question is new and **the fluff is not: here it is only described, never a claim.** That northwest storms are Alta's big ones is long known; the question is what a model makes of them.
+
+**The forecast.** NOAA's GEFSv12 reforecast (public), one model version throughout, control member, 00z run, read a day ahead.
+- **Water:** its four 6 h totals from hour 12 to 36, on 0.25 degrees, from the four grid points around the Collins stake weighted by distance, as `ens_archive.py` reads GEFS (§14). The nearest single point is printed beside it.
+- **Wind and temperature: the run's own forecast** at 700 mb, hours 12, 18, 24, 30 and 36, 0.5 degrees, same four-point way; the first and last at half weight. Direction is the average wind's, as a vector. This is the forecast-wind log's own recipe (§12), and it removes §12's biggest weakness: a day is sorted by what could be known the day before.
+- Hours 12 to 36 are 5 am to 5 am MST. **The stake's day is 4 am to 4 am MST, so the two are an hour off,** in every flow alike.
+
+**The stake.** Collins daily water and snow (branch `climo`), the row dated the run's day. Nov 15 to Apr 15.
+- **A day not in the file is a day with no snow, not a missing one.** These winters list 43 to 92 fewer days than the season has; later ones list every day. Checked against Snowbird's gauge alone (SNOTEL 766): of the 1,024 absent days it caught nothing on 881 and 0.3"+ on 20 (2%). On days the complete winters since list as dry it did so as often (9 of 518, 2%; the gauge's day starts 3 hours earlier). Counted as zero. The index is also printed with those 20 left out.
+- **Same clock in all winters:** each winter's rows match the gauge's same date best (0.80 to 0.93), never the day before or after.
+
+**The days.** Forecast water of 0.10" or more. **Northwest** is from 280 up to but not including 340 deg; **cold** is -10.0 C or colder. A storm is a run of consecutive mornings with 0.10"+ forecast, drawn before the stake is opened; it brings all its days when storms are redrawn.
+**Other flow** is every other direction, warm and cold.
+
+| Claim | Days | The claim |
+|---|---|---|
+| **N1** (the question) | northwest, warmer than -10 C | more water falls per inch forecast than on other-flow days with a similar forecast |
+| **N2** (beside it) | northwest, -10 C or colder | the same |
+
+**The index** is §12's: what fell on the claim's days, over what should have fallen had they got other-flow days' inches per inch forecast, band by band (0.10 to 0.25", to 0.5", to 1", 1"+; a band under 10 days or 5 storms joins the one below). 1.00 is no difference. A raw global model is far too dry at Alta in
+any flow; that is already in the other-flow rate and is no result here.
+
+**Two claims share the 5%: 2.5% each, one-sided, whatever is too thin.** 10,000 redraws of whole storms, seed 20261225. **First match wins:**
+1. **Too thin:** under 40 days or 20 storms on the claim's side, under 20 other-flow storms, or under 8 winters that count (3+ claim storms, and 10+ other-flow days from 5+ storms).
+2. **Opposite:** the top of the range (2.5% beyond it) is under 1.00. Northwest days get *less* than their share.
+3. **No:** the top (5% beyond it) is under 1.10. No miss worth a reason.
+4. **Shown:** all of (a) the bottom (2.5% beyond it) is over 1.00; (b) the index is 1.10 or more; (c) redrawing whole *winters* instead, the bottom (5% beyond it) is over 1.00; (d) more than half the winters that count are over 1.00, each against its own other-flow days; (e) more than half the storm votes
+   are over the median other-flow day in the same band; (f) **on the biggest forecast days** (the top quarter of all days at 0.10"+, any flow, set from forecasts alone) the index is over 1.00, if 10+ storms stand on each side; (g) **against other-flow days of its own temperature class only**, the index is over 1.00, if that class has 20+ storms.
+5. **Not shown:** anything else. Never worded as "no effect". Which of (a) to (g) failed is said.
+
+**"At any temperature" may be written only if N1 and N2 are both shown.** N1 alone: "on warmer northwest days". N2 alone is the package §12 already has, and (g) says whether cold does it.
+
+**Day or storm? This decides the use.** §12's miss shrank from 2.07 on the day to 1.35 over the storm: some of a day's miss is snow the model put on the day before or after. So each storm's total forecast (its mornings) is set against what fell on them plus one morning either side, and storms with a claim day are compared with storms holding no northwest day (bands
+0.10 to 0.5", to 1", to 2", 2"+). **For storm totals a claim counts only if that index's bottom (5% beyond it) is over 1.00 too.** It never lifts a claim; it limits where one may be used.
+
+**Water or fluff (described, not tested).** For warm and cold northwest and warm and cold other days: water per inch of water forecast, snow per inch of water, and snow per inch of water forecast. The snow index is the water index times the fluff, so the page can say which part "low" is.
+
+**What each outcome changes for Aybars.** A coarse global model is not NBM. NBM is already corrected toward what falls, so **nothing here can say NBM is low, or put a snow number above it.** The closest use is Utah's ensemble lines: they start from global-model water and a terrain step. We have never seen that step depend on the wind, but haven't tested it.
+- **N1 shown, storms too:** a proposal of one sentence on that card: warmer northwest storms may be named as a reason to start *Utah's water* above the middle of its lines. Not NBM, no multiplier. Shown on the day only: the sentence says one-day water, not storm totals.
+- **N1 no, or opposite:** the card's last sentence gets harder: tested on 15 older winters, no reason to go above on warmer northwest wind (opposite: or a reason for caution).
+- **N2 shown:** the card's evidence gains a line: it held on *forecast* wind and older winters, in a global model's water. N2 no or opposite: a line under Against. Neither moves the card's status or adds to its lean.
+- **Not shown or too thin:** nothing changes; the idea comes off the list for these winters.
+
+**Counted once.** §22's tenth from January and this would both raise the same start, and §22's low middle may *be* these storms. The card there already says take the higher, never both; that stays, whatever N1 says. §24 (PR 229) changes the *snow ratio* on the chart by temperature, this the water: no overlap in water, and any fluff found here is already in §24, so none is proposed.
+
+**How big a miss could be seen.** Before any score, `power` runs these rules on the real forecasts with *invented* falls (two guesses at scatter; index 1.00, 1.10, 1.25, 1.50). The table goes here with the counts. It changes no rule unless marked as such and reviewed again.
+
+**Known weak spots.** One stake; one member of an old model; an hour's offset. Collins's water comes from a board in the open, and wind can take some: that would hide a northwest miss, not make one. A day's average hides a wind shift. 700 mb is well above the model's smooth ground at Alta, so the wind is the free air's.
+**Rejected.** Sorting by wind that happened. Other angles, temperatures or cutoffs after a look. The ensemble mean (only 5 members, and no closer to NBM). More leads: another question.
+
+**Order:** (1) these rules, pushed; (2) `pipeline/alta_low_flow_fetch.py`, about 10 GB streamed and thrown away, one small file kept on `research-data` (`alta-low-flow/`); (3) `pipeline/alta_low_flow.py counts` and `power`, which never open the stake; (4) review of rules and code on another model; (5) `score --reviewed`, once; (6) the page.
+
 ## Order
 1. Done Dec 15: the archive probe; the Rendezvous Bowl record; the first extraction sample (result and next
    step on `research-data`, `extraction-sample/RESULT.md`); the Hours fill, which mostly failed
