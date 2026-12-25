@@ -20,6 +20,7 @@ def test_what_counts_as_drawn():
     assert ao.wrong(ok, "", "wyoming") == "another tab opened in its place"
     assert ao.wrong(ok, STOPPED, "utah") == "a script stopped: Uncaught TypeError: a is not a function"
     assert ao.wrong(LOADING, "", "utah").startswith("still loading") and ao.wrong("", "cannot open display", "utah") == "no page came back: cannot open display"
+    assert ao.wrong('<main id="main"><section class="band goday"><h1>x</h1></section></main>', "", ao.GO) is None and ao.wrong(DRAWN, "", ao.GO) == "the page didn't draw"
     assert ao.wrong(NAV.format("utah") + '<h1>Bar</h1><main id="main"></main>', "", "utah") == "no heading in it"
 
 
@@ -35,6 +36,7 @@ def test_broken_pages_in_chrome():
         d = pathlib.Path(tempfile.mkdtemp())
         (d / "index.html").write_text(f"<nav></nav>{LOADING}<script>{script}</script>")
         got = ao.check(d)
+        assert bool(got.pop(ao.GO))                 # the GO-day page is looked at too, by its own mark: none of these has it
         assert sum(map(bool, got.values())) == bad, (name, got)
 
 
