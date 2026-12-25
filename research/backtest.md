@@ -3882,3 +3882,35 @@ One sentence at the end of "Cold NW flow, Little Cottonwood" (`playbook/model-tr
 
 **Closed; don't retry on these winters:** other angles, temperatures, months or cutoffs for either claim; the storm-total line (it needs more storms, not another cut); N2, which comes off the list here.
 Only new storms can reopen it: Alta's forecast-wind log (§12) already keeps the days, for NBM.
+
+## The snow ratio inside Utah's RRFS chart, at Alta (PLAN §27, Dec 25 2026)
+**What it changes: nothing live yet. Until spring, read that chart's water at Alta, and doubt its inches in a mild storm.** The chart is a third of our next-morning number at Alta. Its ratio is Utah's too, but not the formula our correction was fitted to, so the correction can't be laid on top of it; the chart's water would have to be turned to snow by our own ratio instead.
+Given the stake's own water, that is far closer. Whether it makes the three-model average closer can't be told from the 12 Alta storms with past RRFS runs. It is read once this spring, by Apr 30.
+
+**What the chart does.** Its ratio is learned from volunteer reports across the whole country ([Steenburgh, Nov 5 2024](https://wasatchweatherweenies.blogspot.com/2024/11/the-rrfs-snow-ensemble.html)). Half of the wet stretches on its December charts for Alta were above 16.1, and it made its fluffiest snow when it was mild. Alta's stake does the opposite.
+
+| C, 400 m above the stake (F) | The chart, 41 charts of Dec 14 to 25 | Alta's stake, seven winters | Our ratio, same boards |
+|---|---|---|---|
+| -5 and warmer (23 and up) | none read | 6.6 | 6.7 |
+| -10 to -5 (14 to 23) | 16.8 | 10.0 | 9.7 |
+| -18 to -10 (0 to 14) | 17.1 | 15.8 | 15.7 |
+| Colder than -18 (under 0) | 14.5 | 14.1 | 16.5 |
+
+The chart's column comes from five days, a handful of storms, with balloon temperatures; the stake's from 798 half-day boards. They are not the same storms.
+
+**The reading (Part 1).** The stake's own water, turned to snow three ways, against the stake's snow. Seven winters the correction never saw, 173 storms.
+
+| Ratio | Average miss a storm | Snow made, as a share of the stake's | Without the boards at -5 C or warmer |
+|---|---|---|---|
+| The chart's, as one number, 16.3 | 7.33" | 136% | 5.61", 128% |
+| The best single number, 12.0 | 4.87" | 101% | 4.13", 94% |
+| Ours, with the temperature correction | 2.31" | 100% | 2.22", 100% |
+
+By the rule set first: **HOLDS.** Ours takes away 68% of the chart's miss (95% range 62 to 74%), 7 of 7 winters closer; without the rainy boards 60% (52 to 67%), 7 of 7. About half of the gain is the level (16.3 is too fluffy for Alta) and half is following the temperature. On the 13 winters the correction was fitted on: 8.94", 5.56" and 2.95".
+
+**What it doesn't say.**
+- **16.3 stands in for the chart.** It is the middle of a cold December's charts. The real chart is lower in very cold air, where it matches the stake better than ours does (33 boards), and turns toward rain when it is warm.
+- **It was not a blind test.** A rough preview had been seen when the odds for Part 2 were worked out (PLAN §27).
+- **Right ratio, wrong water?** The three-model average also depends on the water. In January 2024 HRRR ran 3.8" low at Alta and the chart's extra fluff may have helped make up for it, so a truer ratio could make the average worse. That is why the forecast test decides.
+
+**Next.** Part 2, once, on Apr 30 2027, or the 10th of an earlier month if this winter has 18 Alta storms by then: about 32 storms with the 12 old ones, enough to see a real gain of this size 75 to 99 times in 100. Files: `research/rrfs_chart_ratio.py`; the boards are §24's.

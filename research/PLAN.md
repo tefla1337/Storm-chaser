@@ -2699,6 +2699,7 @@ Alta averages 20 storms with a 3"+ day from Dec 15 to Apr 30, 13 of them by Mar 
 - **Nothing is touched meanwhile:** the live number, its own read (the average against NBM, `TODO.md`) and §11's blind stay as they are. The numbers needed are saved already, or stay in NOAA's archive.
 
 **Built in** `research/rrfs_chart_ratio.py` (`chart`, `water`, which refuses without `--reviewed`). Tests: `pipeline/test_rrfs_chart_ratio.py`. Part 2's code is written before Apr 30 on invented data and reviewed before it reads a report. **Order:** rules and code reviewed on another model; Part 1 read once; the page (`research/backtest.md`); the date in `TODO.md`.
+**Done Dec 25:** Part 1 read once at 935039b: **HOLDS** (average miss a storm 7.33" at 16.3, 2.31" at ours, 7 of 7 winters; without the rainy boards 5.61" and 2.22", 7 of 7). Part 2 waits for spring (`research/backtest.md`, "The snow ratio inside Utah's RRFS chart, at Alta").
 
 ## Order
 1. Done Dec 15: the archive probe; the Rendezvous Bowl record; the first extraction sample (result and next
@@ -2725,3 +2726,4 @@ Alta averages 20 storms with a 3"+ day from Dec 15 to Apr 30, 13 of them by Mar 
 18. Done Dec 24: §25's climb on the 15-day chart's storm sizes and big-storm odds, 13 changes, none kept (`research/backtest.md`, "Can the 15-day chart's storm sizes and odds be made better?"); 2022-23 and 2025-26 are still unread for that question.
 19. Done Dec 25: §26's test of Alta's water in northwest wind on fifteen older winters (`research/backtest.md`, "Does the water run short at Alta in northwest wind?"); its one proposal waits for Aybars.
 20. Done Dec 24: §24's search for what Utah's ratio misses at Alta (`research/backtest.md`, "What Utah's snow ratio misses at Alta"); the bend for a run's first 84 hours (PR 229).
+21. Done Dec 25: §27 Part 1, the RRFS chart's ratio against ours at Alta (`research/backtest.md`, "The snow ratio inside Utah's RRFS chart, at Alta"); Part 2 is read Apr 30 2027 at the latest.
