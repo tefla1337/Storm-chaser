@@ -49,7 +49,7 @@ to Mar 2026 and Nov 10 to Dec 23 2026, then tested on Dec 5 2024 to Feb 28 2025,
         maybe                29%        46%    25%         30%
         wet                  16%        42%    42%         32%
         clear                 1%        20%    79%         13%
-So going home is much less sure at 4 am. A SECOND LOOK is better (research/PLAN.md section 27: tuned on 225 days, then read once on Dec 2023 to Feb 2024, 16 of 70 days with a snowy road
+So going home is much less sure at 4 am. A SECOND LOOK is better (research/PLAN.md section 28: tuned on 225 days, then read once on Dec 2023 to Feb 2024, 16 of 70 days with a snowy road
 at home time), with the sensors as a build at 11:30 has them. On those 70 days, in brackets without the second look:
   home  snow              81% (68%)     15%     4%         43% (43%)
         maybe             52% (25%)     36%    12%         36% (21%)

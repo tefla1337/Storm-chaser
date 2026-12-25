@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The drive home: one change at a time to app_drive.road(up=False), scored as research/PLAN.md section 27 fixes.
+"""The drive home: one change at a time to app_drive.road(up=False), scored as research/PLAN.md section 28 fixes.
 
   python3 research/drive_home_climb.py CACHE_DIR                  tuning days: the start, and the climb through TRIES
   python3 research/drive_home_climb.py CACHE_DIR --set-aside      then the start and the rule kept, on the days set aside. Once.
@@ -154,7 +154,7 @@ def summed(r, credit, likely=0.5, possible=0.2):
     return "snow" if n >= likely else "maybe" if n >= possible else "wet" if max(snow(r, 3)) >= dc.ad.SOME else "clear"
 
 
-# (name, why, {value: change}): a grid of up to three values is one try, the best by score counts. In the order tried; filled in after PLAN 27 was checked
+# (name, why, {value: change}): a grid of up to three values is one try, the best by score counts. In the order tried; filled in after PLAN 28 was checked
 TRIES = [
     ("likely when the two models' average is enough", "asking both models for 0.5\" throws away hours where one has much and the other a little less",
      {x: (lambda x: lift(lambda r: mean(r) >= x and air(r) <= 25, "snow"))(x) for x in (0.5, 0.6, 0.7)}),
