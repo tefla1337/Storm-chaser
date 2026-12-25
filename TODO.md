@@ -30,7 +30,6 @@ item when it's done (CLAUDE.md, "One home per fact").
 - [ ] First scorecard read (`obs` branch `latest/scorecard.md`): are rows written every storm day, range hit rate.
 
 ## Dated
-- [ ] **Thu Dec 24, the 5:15 pm update:** each state's "Days" also says how Mon Dec 28 to Thu Dec 31 looks (best and worst day, why): this morning's stopped at the weekend and `brief_check.py` printed CHECK BY HAND for all three. Delete this line when done.
 - [ ] **Fri Dec 25, morning:** did the silent stakes test (3:28 am MT, standing thread "Check GO days at 4 am") still reach the PC's browser? If not: a scheduled task tied to his PC; `stake_cams.py` stands in meanwhile.
 - [ ] **By Mon Jan 25: the light on the storm maps' snow.** It is Dec 24's sun all season. Redo the light pictures and the sun table for late January, and change the page's "sun of December 24" (`storm-maps` branch, `make/look/README.md`).
 - [ ] **Mon Jan 25: the storm maps' wind on new days.** Run `research/summit_test.py`'s three tests with the same factors on hours from Dec 24 to Jan 22 (`summit-wind` branch), rules unchanged (the script needs those dates and the November factors kept: change and push that first). Asks: does HRRR with NBM still beat HRRR alone, and are Utah's strong hours still under-called? Same day, rules first: `research/high_cell.py` with its November factors, Highlands (0.78) now scored too (the script leaves it out and stops at Dec 15: change and push that first), and `research/utah_wind_product.py` at Mt Baldy and, new, at Snowbird. Two more: at Steamboat, turning HRRR's southwest wind (203 to 247 degrees at the high cell) 60 degrees toward south, against leaving it; and how many hours early or late HRRR turns the wind, now on hourly readings (`IMPROVE.md`, "Wind-loading maps").
@@ -100,7 +99,7 @@ item when it's done (CLAUDE.md, "One home per fact").
          `research-data` `leadtime-score/`): description only; re-read season by season under item C above (one comparison
          passes: recall fell from three days to seven; the share cells wait on §3's wording).
       6. Harvest, 4 cases a day, one at a time, after the day's brief is on main (Dec 16: four filed;
-         next: Thanksgiving 2019 at Jackson, Feb 2020 Utah (wet), Nov 2020 Utah; candidate list is on
+         Thanksgiving 2019 at Jackson and Feb 2020 Utah (wet) are in PR 218; next: Nov 2020 Utah; candidate list is on
          `research-data` `harvest/candidates.md`, rebuilt from `climo` if lost); 1 in 5 spot-checked.
          Extraction spec v2 on 30 fresh discussions (Sonnet and Haiku against a Fable reference).
       7. ~~Avalanche-center email~~ sent Dec 20 (Aybars); reply awaited ("Waiting on Aybars").
