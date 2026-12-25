@@ -75,6 +75,7 @@ site's fcst_point is at the "old point" (old_point()). No old value is rebuilt o
     prints these pairs in a third part, "at the plume site (gauge check)". Resort-read water is scored beside it on the
     same station days (source blend-resort, its own ledger keys): "NBM water at two points", a description, no test. The
     plume site is not the nearer point to every gauge (Copper's is nearer the resort), so that table prints the distances.
+    Each read is graded only at the gauges near it ("Water by gauge" below).
   NBM beside a row (snow, water, experts, Utah family means): the point is frozen with the value (`point` in
     nbm_frozen.json and nbm_snow_frozen.json, `nbm_point` in utah_fam_ledger.csv). An "NBM" cell compares on the current
     point only; pairs at the old point follow in the same cell, apart, after "at the old NBM point". The newest-10
@@ -500,9 +501,20 @@ Copper, A-Basin and Winter Park at the resort, site <CODE>-resort (rrfs_save.py 
   not by these scores: snow at the resort, where the report is made (as NBM snow since Dec 21); water in the pairing stays
   at the plume site. A stake with no report_mt (Winter Park) gets water rows only.
   "With snow or rain" (Dec 23 2026; fixed before any grade here was read): how many of a line's days it actually fell, from
-  the observation alone, never a forecast, so a pair's two lines show one count (read from the plume-site row). Snow: mornings
-  the resort reported RESORT_SNOW_DAY or more (reports are whole inches). Water: station days with observed water >= WET_DAY.
+  the observation alone, never a forecast. Snow: mornings the resort reported RESORT_SNOW_DAY or more (reports are whole
+  inches), one count for a pair's two lines. Water: station days with observed water >= WET_DAY, at the line's own gauges (next).
   Printed under RRFS_THIN too; no score, ledger, pooling or threshold reads it.
+  Water by gauge (Dec 25 2026; written before any error it changes was computed or read; same idea as research/PLAN.md §18). In
+  both two-point tables, this one and "NBM water at two points", each line's water is graded only against the site's gauges
+  within RRFS_CO_LOCATED_KM (2.5 km) of the point THAT line was read at, never a mean that includes a farther one. Two or more
+  that near: their mean. None: the distances, the number of rows and no statistic at any count, and "With snow or rain" counts
+  the mean of the site's gauges, as before. The two lines of a site can then have different gauges (A-Basin: Loveland Basin at the plume
+  site, Grizzly Peak at the resort), so they are not a comparison of the two points.
+    - The gauge's own day comes from the row's stored reading (obs_detail). A row without a reading for every near gauge is left
+      out of that line, never filled.
+    - Printing only: no ledger, scored file, run choice, pair of days or snow row changes, and the ledgers' obs stays the site mean.
+    - Not changed: every table that reads the plume site alone (RRFS, HRRR, the same-day pairing, our own calls). There a site of
+      two gauges still needs both within the distance, so A-Basin stays out of the pooled numbers.
 
 Utah Snow Ensemble rows (Dec 17 2026; Aybars: score the University of Utah Snow Ensemble plumes, Alta first). Written
 before any of these rows was built or scored on real data. Same optional 4th argument (runs-<season>); without
@@ -3406,8 +3418,36 @@ def score_hrrr(runs_dir, main_dir, obs_dir, water, site_of, src, last_day, now):
             "bscored": bscored, "bbuilt": bbuilt, "bnotes": bnotes, "reads": read_points(main_dir)}
 
 
+def near_gauges(p, stations):
+    """(every gauge's distance as text, the gauges within RRFS_CO_LOCATED_KM) of the point p = (lat, lon) or None. A gauge
+    with no position is never near (header, "Water by gauge")."""
+    kms = [(g, rrfs_km(float(p[0]), float(p[1]), g["lat"], g["lon"])) for g in stations if p and g.get("lat")]
+    return (", ".join(f"{g['name']} {km:.1f} km" for g, km in kms) or "not measured",
+            [g["triplet"] for g, km in kms if km <= RRFS_CO_LOCATED_KM + 1e-9])
+
+
+def at_gauges(xs, near):
+    """The water rows xs against the mean of the gauges near alone, from the readings each row stores. A row without all of
+    them is left out."""
+    out = []
+    for x in xs:
+        got = [(json.loads(x.get("obs_detail") or "{}").get(t) or {}).get(x["day"]) for t in near]
+        if got and None not in got:
+            obs = round(st.mean(got), 2)
+            out.append({**x, "obs": obs, "err": round(x["forecast"] - obs, 4)})
+    return out
+
+
+def gauge_cell(xs, near):
+    """rrfs_cell for one water line: xs already at the near gauges, or with none near the count and no statistic."""
+    if near:
+        return rrfs_cell(xs, 2)
+    return f"{len(xs)} ({rrfs_days(xs)}; no gauge within {RRFS_CO_LOCATED_KM:g} km: no statistic)", "—", "—"
+
+
 def read_points(main_dir):
-    """{site: (plume text, resort text)}: the name of each point a moved site's NBM is read at and its km to each gauge."""
+    """{site: ((plume text, near gauges), (resort text, near gauges))}: the name of each point a moved site's NBM is read at,
+    its km to each gauge, and the gauges its water is graded at."""
     try:
         flow, obs = (json.loads((main_dir / "pipeline" / n).read_text())["sites"] for n in ("flow.json", "obs.json"))
     except Exception:
@@ -3415,15 +3455,15 @@ def read_points(main_dir):
     gauges = {s["code"]: s["stations"] for s in obs}
 
     def text(kind, p, site):
-        km = [f"{g['name']} {rrfs_km(p['lat'], p['lon'], g['lat'], g['lon']):.1f} km" for g in gauges.get(site, []) if g.get("lat")]
-        return f"{kind} ({p['name']}) | {', '.join(km) or 'not measured'}"
+        km, near = near_gauges((p["lat"], p["lon"]), gauges.get(site, []))
+        return f"{kind} ({p['name']}) | {km}", near
     return {s["code"]: (text("plume site", s, s["code"]), text("resort", s["fcst_point"], s["code"]))
             for s in flow if s.get("fcst_point")}
 
 
 def two_point_lines(bs, reads):
-    """NBM water at two points (header, "Gauge check"): station days with both reads of one snapshot, against the same
-    gauges. Nothing until there is one."""
+    """NBM water at two points (header, "Gauge check"): station days with both reads of one snapshot, each against
+    the gauges near its own point. Nothing until there is one."""
     resort = {(x["site"], x["day"], x["label"], x["run"]): x for x in bs if x["source"] == "blend-resort"}
     if not resort:
         return []
@@ -3432,18 +3472,20 @@ def two_point_lines(bs, reads):
     if not both:
         return []
     out = ["", "NBM water at two points, a parallel check and not a test: the same snapshot read at the plume site (the read "
-           "used above and in the pairing) and at the resort, each against the mean of the site's gauges on the same station "
-           "days. The nearer point differs by gauge.", "",
+           "used above and in the pairing) and at the resort, on the same station days, each graded only at the site's "
+           f"gauges within {RRFS_CO_LOCATED_KM:g} km of that point (none: no statistic). Two lines graded at different gauges don't "
+           "compare the two points.", "",
            "| Site, run | Read at | Distance to its gauge(s) | Rows (days) | Mean abs err | Bias |", "|---|---|---|---|---|---|"]
     for site in sorted({p["site"] for p, _ in both}):
         for label in RRFS_LABELS:
             xs = [b for b in both if b[0]["site"] == site and b[0]["label"] == label]
-            for i, where in enumerate(reads.get(site) or ("plume site | not measured", "resort | not measured")):
+            for i, (where, near) in enumerate(reads.get(site) or (("plume site | not measured", []), ("resort | not measured", []))):
                 if xs:
-                    out.append("| {}, {} | {} | {} | {} | {} |".format(site, label, where, *rrfs_cell([b[i] for b in xs], 2)))
+                    ys = [b[i] for b in xs]
+                    out.append("| {}, {} | {} | {} | {} | {} |".format(site, label, where, *gauge_cell(at_gauges(ys, near) if near else ys, near)))
     new = sorted((b for b in both if b[0]["label"] == "night-before"), key=lambda b: (b[0]["day"], b[0]["site"]))[-6:]
     if new:
-        out += ["", "| Newest, night-before run | Site | NBM at the plume site | NBM at the resort | SNOTEL |", "|---|---|---|---|---|"]
+        out += ["", "| Newest, night-before run | Site | NBM at the plume site | NBM at the resort | SNOTEL, mean of the site's gauges |", "|---|---|---|---|---|"]
         out += [f"| {p['day']} | {p['site']} | {p['forecast']:.2f} | {r['forecast']:.2f} | {p['obs']:.2f} |" for p, r in new]
     return out + [""]
 
@@ -3469,13 +3511,15 @@ def resort_point_lines(rrfs, hrrr, main_dir):
                 for i, (code, where) in enumerate(((site, f"plume site ({name.get('name', site)})"),
                                                    (site + RESORT, f"resort ({(name.get('fcst_point') or {}).get('name', site)})"))):
                     p = store["points"].get(code)
-                    km = [f"{g['name']} {rrfs_km(float(p[0]), float(p[1]), g['lat'], g['lon']):.1f} km"
-                          for g in (obs.get(site) or {}).get("stations", []) if p and g.get("lat")]
-                    far = "stake distance not measured" if kind == "snow" else ", ".join(km) or "not measured"
-                    pairs = [b for b in both if (b[0]["site"], b[0]["label"]) == (site, label)]
-                    floor = RESORT_SNOW_DAY if kind == "snow" else WET_DAY
-                    fell = sum(1 for p, _ in pairs if p["obs"] >= floor)   # observed only; one count for both lines
-                    n, mae, bias = rrfs_cell([b[i] for b in pairs], digits)
+                    far, near = near_gauges(p, (obs.get(site) or {}).get("stations", []))
+                    xs = [b[i] for b in both if (b[0]["site"], b[0]["label"]) == (site, label)]
+                    if kind == "snow":
+                        far, floor, cell = "stake distance not measured", RESORT_SNOW_DAY, rrfs_cell(xs, digits)
+                    else:   # header, "Water by gauge"
+                        xs = at_gauges(xs, near) if near else xs
+                        floor, cell = WET_DAY, gauge_cell(xs, near)
+                    n, mae, bias = cell
+                    fell = sum(1 for x in xs if x["obs"] >= floor)   # observed only
                     body.append("| {} {}, {}, {} | {} | {} | {} | {} | {} | {} |".format(model, kind, site, label, where, far,
                                                                                        n, fell, mae, bias))
     if not body:
@@ -3483,11 +3527,13 @@ def resort_point_lines(rrfs, hrrr, main_dir):
     clocks = report_clocks(main_dir)
     no_clock = sorted(s for s in sites if not clocks.get(s))
     return ["", "### RRFS and HRRR at two points", "A parallel check and not a test: the same run read at the plume site (the read "
-            "used in every table above) and at the resort, on the days both have a row. Water is against the mean of the site's "
-            "gauges, snow against counted reports. The nearer point differs by gauge. Which point a later review leans on is "
+            "used in every table above) and at the resort, on the days both have a row. Water is graded only at the site's "
+            f"gauges within {RRFS_CO_LOCATED_KM:g} km of that line's point (none: no statistic), so two lines graded at different gauges "
+            "don't compare the two points; snow is graded against counted reports. Which point a later review leans on is "
             "settled by geography, not by these scores: snow at the resort, where the report is made; water in the pairing "
             "stays at the plume site. With snow or rain counts the days it fell (a reported "
-            f"{RESORT_SNOW_DAY:g}\" or more for snow, {WET_DAY:g}\" of observed water or more for water); an average over mostly "
+            f"{RESORT_SNOW_DAY:g}\" or more for snow, {WET_DAY:g}\" of water or more at the line's gauges for water, "
+            "or at the mean of the site's gauges where none is near); an average over mostly "
             "dry days says little about snow days." + (f" No snow rows at {', '.join(no_clock)}: no report time in `obs.json`." if no_clock else ""),
             "", "| Model, site, run | Read at | Distance to its gauge(s) or stake | Rows (days) | With snow or rain | "
             "Mean abs err | Bias |", "|---|---|---|---|---|---|---|"] + body

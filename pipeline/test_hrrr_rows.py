@@ -527,7 +527,8 @@ def two_points(t, resort=True, kind="reported", skip=()):
     write(t / "main/live/reported.csv", "# c\n" + REP_HEAD + f"2026-12-15,copper,8,{kind},,,,2026-12-15,,report,\n"
           "2026-12-15,winterpark,5,reported,,,,2026-12-15,,report,\n")
     write(t / "main/pipeline/obs.json", json.dumps({
-        "sites": [{"code": c, "stations": [{"name": f"Gauge {c}", "lat": 40.4646, "lon": -106.7359}]} for c in ("CO070", "CABTP")],
+        "sites": [{"code": c, "stations": [{"triplet": f"{i}:CO:SNTL", "name": f"Gauge {c}", "lat": 40.4646, "lon": -106.7359}]}
+                  for i, c in ((1, "CO070"), (2, "CABTP"))],
         "reports": {"CO070": [{"slug": "copper", "primary": True, "report_mt": "05:00"}], "CABTP": [{"slug": "winterpark", "primary": True}]}}))
     write(t / "main/pipeline/flow.json", json.dumps({"sites": [
         {"code": c, "name": n, "lat": 40.0, "lon": -106.0, "fcst_point": {"lat": 40.1, "lon": -106.0, "name": f}}
@@ -580,10 +581,10 @@ with tempfile.TemporaryDirectory() as tmp:
     lines = cb[i:j].splitlines()
     check(len([x for x in lines if x.startswith(("| RRFS ", "| HRRR "))]) == 2 * 2 * 5
           and any(x.startswith("| RRFS water, CO070, night-before | plume site (Vail Pass) | Gauge CO070 0.0 km | 1 (1 day; under 20") for x in lines)
-          and any(x.startswith("| HRRR water, CABTP, morning-of | resort (Winter Park) | Gauge CABTP 3.9 km | 1 (1 day; under 20") for x in lines)
+          and any(x.startswith("| HRRR water, CABTP, morning-of | resort (Winter Park) | Gauge CABTP 3.9 km | 1 (1 day; no gauge within 2.5 km: no statistic) |") for x in lines)
           and any(x.startswith("| HRRR snow, CO070, latest-covering | resort (Copper Mountain) | stake distance not measured | 1 (1 day;") for x in lines)
           and any("No snow rows at CABTP" in x for x in lines) and not any("snow, CABTP" in x for x in lines),
-          "the block: each model, site and label at both points, distances to the gauge, thin cells n only")
+          "the block: each model, site and label at both points, distances to the gauge, thin cells n only, none near said so")
     n = len(led(b, "rrfs_ledger")), len(led(b, "hrrr_ledger"))
     (b / "obs/daily/2026-12-17.json").unlink()
     run(b)
@@ -638,5 +639,45 @@ got, _ = fell_column("rrfs", "night-before", [
     ("2026-12-18", 0.4, 0.0, 0.0, True)])
 check(got == [("4", "2"), ("4", "2")], "water count: exactly 0.1 observed counts, less doesn't, whatever either point forecast")
 got, _ = fell_column("rrfs", "night-before", [(f"2027-01-{n:02d}", 0.2 if n <= 3 else 0.0, 0.1, 0.1, True) for n in range(1, 21)])
-check(got == [("20", "3"), ("20", "3")], "the count prints beside a cell that has statistics too")
+check(got == [("20", "3"), ("20", "3")], "the count prints at 20 rows too")
+
+# Water by gauge (header): A-Basin's and Winter Park's real gauges and points. Grizzly read 0.2 every day, Loveland 0.6 on the
+# first day and 0 after, so their mean differs from both; the site mean stays in obs.
+with tempfile.TemporaryDirectory() as tmp:
+    m = pathlib.Path(tmp)
+    for f in ("flow.json", "obs.json"):
+        write(m / "pipeline" / f, (HERE / f).read_text())
+    G, L, B = "505:CO:SNTL", "602:CO:SNTL", "335:CO:SNTL"
+    flow = {z["code"]: z for z in json.loads((HERE / "flow.json").read_text())["sites"]}
+    pts = {"points": {c + tail: (q["lat"], q["lon"]) for c in ("SCEC2", "CABTP") for tail, q in (("", flow[c]), ("-resort", flow[c]["fcst_point"]))}}
+    rows = []
+    for n in range(20):
+        day = f"2027-01-{n + 1:02d}"
+        for site, det in (("SCEC2", {G: 0.2, L: 0.6 if n == 0 else 0.0}), ("CABTP", {B: 0.2})):
+            obs = round(sum(det.values()) / len(det), 2)
+            for src in ("rrfs", "rrfs-resort"):
+                rows.append({"source": src, "site": site, "day": day, "label": "night-before", "run": "r", "counted": True, "forecast": 0.5,
+                             "obs": obs, "err": round(0.5 - obs, 4), "obs_detail": json.dumps({t: {day: v} for t, v in det.items()})})
+    keep = json.dumps(rows)
+    lines = [[c.strip() for c in z.split("|")[2:-1]] for z in sf.resort_point_lines((rows, [], [], {}, pts, {}), None, m) if z.startswith("| RRFS ")]
+    check(lines[2:] == [["plume site (E Eisenhower Tunnel)", "Grizzly Peak 5.1 km, Loveland Basin 0.9 km", "20 (20 days)", "1", "0.48", "+0.47"],
+                        ["resort (Arapahoe Basin)", "Grizzly Peak 2.0 km, Loveland Basin 5.6 km", "20 (20 days)", "20", "0.30", "+0.30"]],
+          "A-Basin: the plume line is graded at Loveland Basin, the resort line at Grizzly Peak, never at their mean; so is the count of wet days")
+    check(lines[0][2:] == ["20 (20 days)", "20", "0.30", "+0.30"] and lines[1] == [
+        "resort (Winter Park)", "Berthoud Summit 7.7 km", "20 (20 days; no gauge within 2.5 km: no statistic)", "20", "—", "—"],
+          "Winter Park's resort line, its only gauge 7.7 km off, prints distance and count and no statistic at 20 rows")
+    check(json.dumps(rows) == keep, "the scored rows themselves are untouched")
+    reads = sf.read_points(m)
+    nbm = [{**z, "source": "blend" + z["source"][4:], "point": z["site"]} for z in rows if z["site"] == "SCEC2"]
+    lines = [z for z in sf.two_point_lines(nbm, reads) if z.startswith("| SCEC2, ")]
+    check([z.split(" | ")[-3:] for z in lines] == [["20 (20 days)", "0.48", "+0.47 |"], ["20 (20 days)", "0.30", "+0.30 |"]],
+          "NBM water at two points: by the same rule")
+    lost = [{**z, "obs_detail": json.dumps({L: {z["day"]: 0.0}})} if z["day"] == "2027-01-02" else z for z in rows]
+    check([len(sf.at_gauges([z for z in lost if z["site"] == "SCEC2" and z["source"] == "rrfs"], near)) for near in ([L], [G], [G, L])] == [20, 19, 19]
+          and sf.at_gauges([rows[0]], [G, L])[0]["obs"] == 0.4,
+          "two near gauges: their mean; a day without a near gauge's reading leaves the line, never filled")
+    here = (40.0, -106.0)
+    check(sf.near_gauges(here, [{"name": "a", "triplet": "a", "lat": 40.0 + km / 111.195, "lon": -106.0} for km in (2.49, 2.51)]
+                         + [{"name": "nowhere", "triplet": "n"}])[1] == ["a"] and sf.near_gauges(None, [{"name": "a", "triplet": "a", "lat": 40, "lon": -106}])
+          == ("not measured", []), "near means within 2.5 km; an unknown position is never near")
 print("all checks passed")
