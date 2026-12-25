@@ -515,6 +515,23 @@ Copper, A-Basin and Winter Park at the resort, site <CODE>-resort (rrfs_save.py 
     - Printing only: no ledger, scored file, run choice, pair of days or snow row changes, and the ledgers' obs stays the site mean.
     - Not changed: every table that reads the plume site alone (RRFS, HRRR, the same-day pairing, our own calls). There a site of
       two gauges still needs both within the distance, so A-Basin stays out of the pooled numbers.
+  Observer in town (Dec 25 2026; written before any forecast was set against it; Winter Park only, whose resort point has no gauge
+  near). WINTER PARK, NWS co-op 059175 (position and height: obs.json "town_observer"), reads 24 h of water once a morning, about 8 am MST. It is
+  as near as a gauge has to be, but some 1,200 ft below the resort's stake, where less falls: it can show which model follows
+  the ups and downs, never whether an amount is right. So a small table of its own under the two-point one, with no error and no bias.
+    - Forecast: RRFS's member mean and HRRR's water (member_mean) at CABTP-resort, one row a morning M, from M-1 13Z to M 13Z (6 am MST), run =
+      the latest covering, as the snow rows (12z M-1; the only HRRR run saved to 13Z). 13Z is the stored hour nearest the
+      reading: 15Z (8 am MST) isn't saved. A reading at 8 am MST then shares 22 of its 24 h with the forecast, one at 7 am 23. No other hour is made up,
+      and the station-day rows (to 1 am MST, 7 h off) are not used. Runs from RESORT_FIRST_RUN, so mornings from Dec 12 2026.
+    - Reading: the day's value filed under M. T = 0. Dropped, never filled: M (missing), any other letter on the number (A = several
+      days in one), no hour, an hour outside 6 to 9 am. A morning counts only with the reading and both models, so the two lines share their days.
+    - Printed at RRFS_THIN mornings, else counts only: the rank correlation (Spearman, ties at their mean rank; ranks because one big
+      day would decide the plain one) and the mornings of 0.1"+ (WET_DAY) as both / forecast only / town only. Forecast only is not a false
+      alarm by itself: more falls higher up. How many mornings town had 0.1"+ prints at any count.
+    - Weak: at 20 mornings a true correlation of 0.7 comes out anywhere from about 0.4 to 0.9 (Fisher's z, 95%), and dry mornings are most of the
+      ties. A description: in no pooled number, pairing set, count, ledger or declared reading (research/PLAN.md §11 and §18, the Jan 3
+      review), and no model wins on it.
+    - NBM is left out: its resort read starts Dec 22, so its days would differ from these two's.
 
 Utah Snow Ensemble rows (Dec 17 2026; Aybars: score the University of Utah Snow Ensemble plumes, Alta first). Written
 before any of these rows was built or scored on real data. Same optional 4th argument (runs-<season>); without
