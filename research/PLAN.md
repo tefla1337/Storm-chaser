@@ -2761,6 +2761,75 @@ There "likely" was snowy in 54 of 67 hours (54 of 79 before), "possible" in 46 o
 Kept: (a) one step down where the road isn't snowy at 10 am and the models average under 1" in three hours; (b) "possible" where it is snowy on pavement at 25 F or colder and they average 0.05" or more. Tried and dropped: the drive up's rule as it stands (calls every snowy morning a snowy afternoon, right 35%), and more ways to say "likely".
 In the page's code as `app_drive.again()`, which gives the same answer as the tested rule in all 6,601 tuning hours at spots the page has a sensor for.
 
+## 29. Does NBM put a storm's snow on the right day? (rules fixed Dec 25 2026, before any of these splits was set beside a snow report)
+**Done Dec 25: shown at all three distances** (scored once at c82ad80; `research/backtest.md`, "Does NBM put a storm's snow on the right day?"). The rules below are as they stood before the score.
+
+**Why.** The app shares our storm total over its days by NBM's and the NWS grid's 6 h snow (`pipeline/day_split.py`), and nobody has checked that timing (`IMPROVE.md`). **The question:** does NBM put a storm's snow on the right report morning better than an even split does, and how many days ahead does that last?
+**Gate:** whether the app shows a day-by-day split at a given distance, and what it says about it. Next use: the storms on the page now.
+
+**The forecast.** NBM's 06z snowfall (ASNOW), 6 h steps, six winters (2020-21 to 2025-26), already on `research-data` (`blend/asnow/`). No download. Shares are worked out by `day_split.py`'s own function, before its rounding.
+**The mountains.** The five with a stated report clock (§10): Alta (the Collins stake, branch `climo`), Jackson, Steamboat, Arapahoe Basin and Copper (the private files, estimated reports out). Copper's clock is stated, not confirmed by the resort, so the gain is also printed without it.
+**The clock.** A day is 5 am to 5 am MST, as in the app. Alta's stake is read at 4 am, and the resorts' 5 am is an hour earlier in daylight time: both an hour off, left as is.
+
+**The storms, picked by the forecast alone.** We have no record of the windows the app would have had, so NBM's own stands in: 2 or more report mornings in a row with 1"+ each and 3"+ together, among the six whole mornings the run covers.
+- **Days ahead** = the storm's first report morning less the run's date: **1 to 2, 3 to 4, and 5.** The app names a box by the day the snow falls, which starts at 5 am the day before the report. So in the app's words these are storms that start **today or tomorrow, 2 to 3 days out, and 4 days out.** Six reports ahead leaves one morning, so it can't be asked. A storm that runs past the sixth morning is cut there; one already under way starts at morning 1.
+- **One vote a storm.** At each distance, cases whose mornings overlap are one storm, all mountains together, and it votes with their plain average. A busy stretch can chain into one long storm (27 days at most). That costs votes, it doesn't invent any.
+- **What NBM's own window hides.** Snow that fell just outside it isn't graded, so both splits look better than they are. Every morning in it had an inch forecast, so it leaves out our windows with a nearly dry day in the middle, where NBM and even differ most. The lean could go either way.
+
+**What is graded.** Only mornings that all have a report, and only if 2"+ fell on them: a bust has no timing (counted and printed).
+- **Main: the part of the storm put on the wrong day.** Half the sum of the gaps between a split's share and the real share, 0 to 100%. Of a 10" storm, 20% is 2" on the wrong day. **The gain** is even's less NBM's, in points. Amount plays no part.
+- **Plainer: the biggest day.** How often NBM's biggest morning was the actual biggest (a tie counts for either, in what fell and in NBM), against chance: how often as many mornings as NBM has tied for biggest, drawn at random, would include an actual biggest. So an NBM tie helps chance as much as it helps NBM. An even split has no biggest day, so it gets chance.
+- **A third split, the usual shape:** the average real shares by place in a storm of that length, from the other winters. If that does as well as NBM, the boxes aren't telling us about *this* storm.
+
+**Reading each distance.** Whole storms redrawn 10,000 times, seed 20261225. **First match wins:**
+1. **Too thin:** under 20 storms, or under 3 winters that count (10+ cases from 3+ storms).
+2. **Worse:** the top of the range (2.5% beyond it) is under 0.
+3. **No gain worth showing:** the top (5% beyond it) is under 2 points, a fifth of an inch in a 10" storm. The bar is low because NBM's split is itself close to even: 20, 17 and 14 points apart at the three distances, which is the most it could gain if it were always right.
+4. **Shown:** (a) the bottom (2.5% beyond it) is over 0; (b) at most one counting winter points the other way, none if only three or four count (`ROADMAP.md` §3); (c) the winters since NBM's July 2022 patch alone gain; (d) NBM beats the usual shape; (e) its biggest morning is right more often than chance. (c) to (e) are signs, not tests.
+5. **Not shown:** anything else. Never worded as "no use".
+
+**Three distances, one 5%.** They are read near to far, and a distance can be shown only if every nearer one was. So nothing needs splitting three ways.
+
+**What each outcome changes for Aybars.** Every change is a proposal they decide.
+The app's words: "starts today or tomorrow" is 1 to 2 in the tables here, "2 to 3 days out" is 3 to 4, "4 days out" is 5.
+
+| Outcome at a distance | The app, for storms that start that far out |
+|---|---|
+| **Shown** | The day boxes stay, with one line: "for storms starting [today or tomorrow], the biggest day was right X of 10, Y by guessing". It is about whole days; the day and night halves stay untested |
+| **Worse, or no gain worth showing** | The whole storm's total only, no day boxes |
+| **Not shown** | The boxes stay, and say timing this far out is not shown to beat an even split |
+| **Too thin** | The boxes stay, and say it is untested |
+
+- Storms starting 5 or more days out (first report 6 or more ahead) can't be tested here. They take the 4-days-out outcome if that is worse or no gain; otherwise they say untested.
+- The day and night halves of a box, shown on short storms that start within 4 days, are untested at every distance: a morning report can't see them.
+- The app quotes the three distances' own figures. Single days are printed beside them and are not quoted: each has its own luck.
+- **Proposed: the live 15-storm check in `IMPROVE.md` stays, but as a description** (that page is not edited here). It alone sees NBM v5, the NWS grid and our own windows. Fifteen storms can't settle a gain this small, so its "if no better than even, whole days only" would go, and this table decides instead.
+
+**The counts (Dec 25, forecasts and which mornings were reported; no amount read).** 90 of 5,425 site-runs lack a step and are out.
+| Days ahead | Cases / storms | With every report | Storms a winter, fewest to most | Mornings: 2 / 3 / 4 / 5+ | Middle storm by NBM |
+|---|---|---|---|---|---|
+| 1 to 2 | 1,581 / 111 | 1,388 / 104 | 14 to 20 | 613 / 289 / 146 / 340 | 12.2" |
+| 3 to 4 | 1,033 / 126 | 885 / 122 | 16 to 25 | 281 / 422 / 182 / 0 | 8.5" |
+| 5 | 517 / 176 | 448 / 159 | 19 to 31 | 448 / 0 / 0 / 0 | 5.6" |
+
+All six winters count at every distance, unless the 2" rule takes too many. At day 5 a storm is always two mornings, so its question is only "which of the two".
+
+**How small a gain could be seen** (`power`: invented snow on the real forecasts, 400 tries a cell). In 100 tries, when luck is shared by a whole storm / by nothing:
+| True gain, points | 1 to 2: shown | no gain or worse | 3 to 4: shown | no gain or worse | 5: shown | no gain or worse |
+|---|---|---|---|---|---|---|
+| -3 | 0 / 0 | 100 / 100 | 0 / 0 | 100 / 100 | 0 / 0 | 100 / 100 |
+| 0 | 3 / 2 | 55 / 82 | 3 / 4 | 70 / 84 | 2 / 2 | 76 / 76 |
+| 2 | 33 / 58 | 5 / 5 | 62 / 70 | 4 / 5 | 44 / 62 | 7 / 4 |
+| 3 | 68 / 90 | 1 / 0 | 90 / 97 | 0 / 0 | 85 / 92 | 0 / 0 |
+| 5 | 97 / 100 | 0 / 0 | 100 / 100 | 0 / 0 | 100 / 100 | 0 / 0 |
+
+So a gain of 3 points (0.3" of a 10" storm) would probably be seen and one of 5 almost surely. The scatter of invented snow is a guess, and each distance was tried alone: the near-to-far order makes the farther two a little harder to show.
+
+**Weak spots.** NBM here is version 4; version 5 has been live since May 2026. The NWS grid isn't in the archive, so the app's average of the two is not what is graded. Daily reports say nothing about the day and night halves of a box. The 06z run is older than the one the app reads at 10 am. A report is one stake or plot, and wind moves some of its snow.
+**Rejected.** Our own past windows (too few). Other cutoffs, distances or groupings after a look. Grading inches: that mixes in the amount, which NBM's shares are not used for.
+
+**Order:** (1) these rules and `research/day_timing.py` with `counts` and `power`, which read no amount (done Dec 25); (2) review on another model; (3) `score --reviewed`, once; (4) the page (`research/backtest.md`), reviewed. Tests: `pipeline/test_day_timing.py`.
+
 ## Order
 1. Done Dec 15: the archive probe; the Rendezvous Bowl record; the first extraction sample (result and next
    step on `research-data`, `extraction-sample/RESULT.md`); the Hours fill, which mostly failed
@@ -2787,3 +2856,4 @@ In the page's code as `app_drive.again()`, which gives the same answer as the te
 19. Done Dec 25: §26's test of Alta's water in northwest wind on fifteen older winters (`research/backtest.md`, "Does the water run short at Alta in northwest wind?"); its one proposal waits for Aybars.
 20. Done Dec 24: §24's search for what Utah's ratio misses at Alta (`research/backtest.md`, "What Utah's snow ratio misses at Alta"); the bend for a run's first 84 hours (PR 229).
 21. Done Dec 25: §27 Part 1, the RRFS chart's ratio against ours at Alta (`research/backtest.md`, "The snow ratio inside Utah's RRFS chart, at Alta"); Part 2 is read Apr 30 2027 at the latest.
+22. Done Dec 25: §29's test of which day NBM puts a storm's snow on (`research/backtest.md`, "Does NBM put a storm's snow on the right day?"); the boxes stay, with their record in the app's note (PR 234).

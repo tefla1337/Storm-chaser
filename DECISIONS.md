@@ -14,6 +14,7 @@ without new evidence, and name the line you're challenging when you do.
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
 ## 2026-12-25
+- PR 234 merged (decision card, "Merge once tests pass"): the app keeps its day-by-day snow boxes, and the note under the ranges says how often the snowiest day was right on past storms. The live 15-storm check of the boxes becomes a description; its "if no better than even, whole days only" rule is dropped. → `app/app.js`, `research/backtest.md`, "Does NBM put a storm's snow on the right day?", `research/PLAN.md` §29
 - PR 226 merged (decision card, "Merge it"): from late morning on a GO day the drive-home words use that morning's road sensors; the 4 am words stay.
 - PR 233 merged (decision card, "Merge once tests pass"): Utah's RRFS chart keeps its own snow ratio in Alta's next-morning number for now; whether ours replaces it is read once, by Apr 30 2027. → `research/PLAN.md` §27, `TODO.md`
 - The small cliffs go back on all eight storm maps ("I feel like we've lost some of the smaller cliffs"; decision card, "Yes, put them back"): the drawn midwinter snow no longer covers cliffs of about 10 feet or more. → `storm-maps` branch, `make/look/README.md`
