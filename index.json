@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-25T21:11+00:00",
- "mb": 106.6,
+ "updated": "2026-12-25T23:00+00:00",
+ "mb": 107.2,
  "max_mb": 800,
  "full": false,
  "files": {
@@ -188,6 +188,7 @@
   "flow/google_weathernext2_ensemble/2026122400.json": "b7e9942783e9f474",
   "flow/google_weathernext2_ensemble/2026122412.json": "fe5e66ecc0fcdedb",
   "flow/google_weathernext2_ensemble/2026122500.json": "a3ee4133479e5829",
+  "flow/google_weathernext2_ensemble/2026122512.json": "1116f8f4928ff43c",
   "flow/ncep_aigefs025/2026121200.json": "d96b0e250de3c7b3",
   "flow/ncep_aigefs025/2026121212.json": "4ce2e69a1b90a88f",
   "flow/ncep_aigefs025/2026121300.json": "5849702e84df197d",
@@ -321,6 +322,7 @@
   "rrfs/2026122406/STORM.png": "f78096ef964e8da7",
   "rrfs/2026122418/JHRV.png": "a1e13dba233e8b25",
   "rrfs/2026122506/JHRV.png": "9ec2f8c0f5906815",
+  "rrfs/2026122518/JHRV.png": "51b50613f022145b",
   "text/alta/2026121100.json": "f2d1bfc7f6143e21",
   "text/alta/2026121112.json": "7b4602fb0d400e18",
   "text/alta/2026121200.json": "9edd3a72747d5587",
@@ -936,6 +938,7 @@
     "flow/google_weathernext2_ensemble/2026122400.json",
     "flow/google_weathernext2_ensemble/2026122412.json",
     "flow/google_weathernext2_ensemble/2026122500.json",
+    "flow/google_weathernext2_ensemble/2026122512.json",
     "flow/ncep_aigefs025/2026122006.json",
     "flow/ncep_aigefs025/2026122012.json",
     "flow/ncep_aigefs025/2026122100.json",
@@ -982,7 +985,8 @@
     "rrfs/2026122318/JHRV.png",
     "rrfs/2026122406/JHRV.png",
     "rrfs/2026122418/JHRV.png",
-    "rrfs/2026122506/JHRV.png"
+    "rrfs/2026122506/JHRV.png",
+    "rrfs/2026122518/JHRV.png"
    ],
    "why": {
     "ens/2026122000/GTFM.png": "issued",
@@ -1049,6 +1053,7 @@
     "flow/google_weathernext2_ensemble/2026122400.json": "cycle",
     "flow/google_weathernext2_ensemble/2026122412.json": "cycle",
     "flow/google_weathernext2_ensemble/2026122500.json": "cycle",
+    "flow/google_weathernext2_ensemble/2026122512.json": "cycle",
     "flow/ncep_aigefs025/2026122006.json": "issued",
     "flow/ncep_aigefs025/2026122012.json": "cycle",
     "flow/ncep_aigefs025/2026122100.json": "cycle",
@@ -1095,7 +1100,8 @@
     "rrfs/2026122318/JHRV.png": "cycle",
     "rrfs/2026122406/JHRV.png": "cycle",
     "rrfs/2026122418/JHRV.png": "cycle",
-    "rrfs/2026122506/JHRV.png": "cycle"
+    "rrfs/2026122506/JHRV.png": "cycle",
+    "rrfs/2026122518/JHRV.png": "cycle"
    },
    "cited_missing": [],
    "waiting_for_complete_run": []
