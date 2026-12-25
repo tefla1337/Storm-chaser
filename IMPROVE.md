@@ -54,7 +54,9 @@ process, advocate.
   *Proposal:* no work until a brief hits it; then fall back to the range the clear readings allow, and add the case as a test. (Claude, Dec 23)
 - [accuracy] **On the scorecard, resort-point water is graded against the wrong gauge for two hills.** *Evidence:* Winter Park's resort point is 9.0 km from its only gauge, at Berthoud Pass; A-Basin's
   two gauges are averaged, though Grizzly Peak is 2.2 km from the resort point and Loveland Basin 1.5 km from the plume site (`research/PLAN.md` §18). A miss there can be distance, not the model.
-  *Proposal:* at the Jan 3 review, read neither row as a verdict on those hills; if short range stays, grade A-Basin by gauge as §18 does and drop Winter Park's resort water row. (Claude, Dec 23)
+  *Done Dec 25:* in the scorecard's two two-point tables each line's water is graded only at gauges within 2.5 km of its own point (`pipeline/score_forecasts.py` header, "Water by gauge"): A-Basin's resort at Grizzly Peak, its plume site at Loveland Basin;
+  Winter Park's resort and Copper's plume site, with no gauge that near, print distance and count and no statistic. *Left:* the pooled RRFS and HRRR tables and our own calls' water still use the mean of a site's gauges, and A-Basin stays out of the pooled numbers; letting it in at Loveland Basin changes a declared population, so that is for after Jan 3.
+  With both lines at different gauges, A-Basin's two water lines no longer compare the two points. (Claude, Dec 23)
 - **[accuracy] Flat light: tree and aspect tips, and a check on his own days (Aybars asked, Claude, Dec 23 2026).** *Evidence:* the app now reads flat light from HRRR's direct sun (`pipeline/app_light.py`), which passed its check (`research/light_check.py`). An hour it calls flat was flat 5 times in 6; an hour it gives sun was still flat about 1 time in 3, so "good light" is the weaker word.
   Aspect should matter most under clear sky or thin cloud (near the solstice the noon sun is about 27 degrees up at 40 N, so a north face steeper than that gets no direct sun) and little under thick cloud, where trees do (`playbook/chase-rules.md`, "Storm days need trees"). That is reasoning, not data; shaded groomed snow did show about 9 times less contrast energy than sunlit in one study ([Harrison 2019](https://pmc.ncbi.nlm.nih.gov/articles/PMC6463239)).
   *In the storm maps since Dec 23, experimental* (`storm-maps` branch, `make/RULE-8.md`): on hours called flat the plan goes by trees beside the runs, not aspect; no source found says aspect helps in flat light. Aybars wanted the tips now, so they came before the ten-day check.
@@ -147,8 +149,8 @@ process, advocate.
   (Berthoud Summit 0.6 km, resort 7.7). Copper's gauge is nearer the resort (1.3 km, plume site 6.0), and Arapahoe Basin's two
   split (Grizzly Peak 5.1 and 2.0 km, Loveland Basin 0.9 and 5.6), so neither is in the co-located RRFS pairing and Copper's
   water cell uses the farther read. RRFS and HRRR's own cells: Copper's gauge is 2.1 km from the resort cell and 6.4 from the plume
-  site's, so read at the resort Copper would meet the pairing's 2.5 km cut. Proposal: decide from the scorecard's "NBM water at two points" whether
-  Copper's water should be scored on the resort read. (Claude, Dec 22)
+  site's, so read at the resort Copper would meet the pairing's 2.5 km cut. Proposal: decide by distance whether
+  Copper's water should be scored on the resort read (the scorecard's "NBM water at two points" no longer prints a statistic for the plume site's, 6.0 km off). (Claude, Dec 22)
 - [process] **The Dec 20 afternoon look left nothing in the repo.** Practice mode says the 17:17 look runs every day
   through Jan 3 (`pipeline/SCAN.md`), and Dec 20 had a full look flagged (Jackson Christmas WATCH). But the Dec 20 brief
   has no `## Afternoon update`, no expert rows were logged for that afternoon's discussions, and no scan commit landed

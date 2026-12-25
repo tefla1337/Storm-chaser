@@ -390,8 +390,8 @@ with tempfile.TemporaryDirectory() as tmp:
     check(len(trio) == 3 and all("| 2 (2 days" in x for x in trio), "the pairing takes the plume-site rows (Dec 19 and 21), not the resort's")
     n = sum(1 for x in bs if x["source"] == "blend")
     check(n < len(bs) and f"- Blend (blend): rows built {n}, scored {n} (" in out, "scorecard: the Blend line does not count the resort reads")
-    check("| CO070, night-before | plume site (Vail Pass) | Copper Mountain 6.0 km | 1 (1 day" in out
-          and "| CO070, night-before | resort (Copper Mountain) | Copper Mountain 1.3 km | 1 (1 day" in out
+    check("| CO070, night-before | plume site (Vail Pass) | Copper Mountain 6.0 km | 1 (1 day; no gauge within 2.5 km" in out
+          and "| CO070, night-before | resort (Copper Mountain) | Copper Mountain 1.3 km | 1 (1 day; under 20" in out
           and "| 2026-12-21 | CO070 | 0.24 | 0.48 | 0.20 |" in out and "| 2026-12-22 | CO070 |" not in out,
           "scorecard: the two reads side by side, same station days, with each point's distance to the gauge")
 
