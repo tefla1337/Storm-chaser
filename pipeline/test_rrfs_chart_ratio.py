@@ -119,7 +119,7 @@ def test_the_stake_over_the_gauge_is_whole_winters():
     for y in range(2004, 2024):
         (w / f"snotel/{y}.csv").write_text(f"mst,PREC,TOBS\n{y}-10-31 00:00,1,0\n{y}-11-01 00:00,3,0\n{y + 1}-05-01 00:00,13,0\n{y + 1}-05-01 05:00,20,0\n")
     (w / "b.csv").write_text("t,s,w\n" + "".join(f"{y}-10-31 16,0,9\n{y}-11-01 04,0,5\n{y + 1}-04-30 16,0,7\n" for y in range(2004, 2024)))
-    k, each = rc.stake_over_gauge(w, [w / "b.csv"])
+    k, each = rc.stake_over_gauge(w, rc.stake([w / "b.csv"]))
     assert abs(k - 1.2) < 1e-9 and len(each) == 20
 
 

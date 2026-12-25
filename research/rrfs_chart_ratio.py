@@ -148,15 +148,21 @@ def gauge_days(f, first):
     return {d: ends[d + dt.timedelta(1)] - v for d, v in ends.items() if d >= first and d + dt.timedelta(1) in ends}
 
 
-def stake_over_gauge(work, boards):
-    """All the stake's water of November to April over all the Snowbird gauge's rise, the winters of 2004-05 to 2023-24, and each winter's own."""
-    water = collections.Counter()
+def stake(boards):
+    """[(a board's start, MST, its water)], every board of Utah's files, the smallest too."""
+    rows = []
     for f in boards:
         with open(f) as o:
-            for a, _, w in list(csv.reader(o))[1:]:
-                t = dt.datetime.strptime(a, "%Y-%m-%d %H")
-                if t.month in (11, 12, 1, 2, 3, 4):
-                    water[rf.winter(t)] += rf.number(w)
+            rows += [(dt.datetime.strptime(a, "%Y-%m-%d %H"), rf.number(w)) for a, _, w in list(csv.reader(o))[1:]]
+    return rows
+
+
+def stake_over_gauge(work, rows):
+    """All the stake's water of November to April over all the Snowbird gauge's rise, the winters of 2004-05 to 2023-24, and each winter's own."""
+    water = collections.Counter()
+    for t, w in rows:
+        if t.month in (11, 12, 1, 2, 3, 4):
+            water[rf.winter(t)] += w
     rise = {}
     for y in range(2004, 2024):
         g = gauge(work / f"snotel/{y}.csv")
@@ -184,19 +190,19 @@ def factor(caught, said, n=4000):
 
 
 def short(save, rd, work, *boards):
-    b = rf.load(work / "boards.csv")
-    stake, each = stake_over_gauge(work, boards)
-    print(f"the stake's water over the Snowbird gauge's, {len(each)} winters: {stake:.2f} (by winter {min(each):.2f} to {max(each):.2f})")
+    rows = stake(boards)
+    times, each = stake_over_gauge(work, rows)
+    print(f"the stake's water over the Snowbird gauge's, {len(each)} winters: {times:.2f} (by winter {min(each):.2f} to {max(each):.2f})")
     first = dt.date(2026, 11, 1)
     said, caught = rrfs_days(save, first), gauge_days(work / "snotel/2026.csv", first)
     for name, a, z in (("this winter", first, dt.date(2027, 5, 1)), ("  November", first, dt.date(2026, 12, 1)), ("  December on", dt.date(2026, 12, 1), dt.date(2027, 5, 1))):
         k, lo, hi, n, got, put = factor({d: v for d, v in caught.items() if a <= d < z}, {d: v for d, v in said.items() if a <= d < z})
-        print(f"{name}, {n} days: gauge {got:.2f}\", RRFS {put:.2f}\", gauge over RRFS {k:.2f} ({lo:.2f} to {hi:.2f}); K, at the stake, {k * stake:.2f} ({lo * stake:.2f} to {hi * stake:.2f})")
+        print(f"{name}, {n} days: gauge {got:.2f}\", RRFS {put:.2f}\", gauge over RRFS {k:.2f} ({lo:.2f} to {hi:.2f}); K, at the stake, {k * times:.2f} ({lo * times:.2f} to {hi * times:.2f})")
     with open(rd / "rrfs_snow/points.csv") as o:
         v = {(r["run_utc"], r["end_h"]): float(r["inches"]) for r in csv.DictReader(o) if (r["model"], r["site"], r["var"]) == ("rrfs", "CLN", "apcp") and r["run_utc"][:4] == "2024"}
     said = {dt.datetime.strptime(k[:8], "%Y%m%d").date(): x - v[k, "5"] for (k, h), x in v.items() if h == "29" and (k, "5") in v}
     caught = {d: 0. for d in said}
-    for t, w in zip(b["start"], b["water"]):
+    for t, w in rows:
         if t.date() in caught:
             caught[t.date()] += w
     k, lo, hi, n, got, put = factor(caught, said)
