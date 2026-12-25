@@ -97,7 +97,7 @@ def test_the_single_run_comes_from_the_total_snow_map():
     assert ar.single(out) is None
 
 
-def page(runs, single=None, then="", water=None):
+def page(runs, single=None, then="", water=None, wide=1200):
     """app.js farOut(), run by node on a made-up radar.json: the section's HTML, or None while it stays hidden. then: script run on it first."""
     js = (ROOT / "app/app.js").read_text(encoding="utf-8")
     a = js.index("  async function farOut() {")
@@ -105,11 +105,11 @@ def page(runs, single=None, then="", water=None):
     j = {"places": {c: {"usual": p["usual"]} for c, p in ar.PLACES.items()}, "members": ar.MEMBERS, "runs": runs, "single": single}
     j["water"] = water or {n: {t: {c: [10 * i for i in range(61)] for c in ar.PLACES} for t in held} for n, held in runs.items()}
     code = """let chips; const D = { overview: {} }, draws = [], innerWidth = 1200, mt = (d) => d.toISOString(), getComputedStyle = () => ({ paddingLeft: "16px", paddingRight: "16px" }), el = { hidden: true, innerHTML: "", clientWidth: 1100, isConnected: true, querySelectorAll: () => [] }, $ = () => el,
-      getJSON = async () => JSON.parse(require("fs").readFileSync(0)), day = (s) => new Date(s + "T12:00Z"), wd = (s) => "Day", md = (s) => s.slice(5), num = (s) => String(+s.slice(8)),
+      getJSON = async () => JSON.parse(require("fs").readFileSync(0)), day = (s) => new Date(s + "T12:00Z"), wd = (s) => "Day", md = (s) => s.slice(5), num = (s) => String(+s.slice(8)), g = (x) => String(+(+x).toFixed(1)),
       esc = (s) => s, zrun = (t) => t, runChips = (el, list, on, pick) => (chips = { list, on, pick }),
       mtDay = (t) => new Date(t).toLocaleDateString("en-CA", { timeZone: "America/Denver" }),
       mtHour = (t) => +new Date(t).toLocaleString("en-US", { timeZone: "America/Denver", hour: "numeric", hourCycle: "h23" });
-    """ + body + f"\nfarOut().then(() => {{ {then}; console.log(JSON.stringify(el.hidden ? null : el.innerHTML)); }});"
+    """.replace("innerWidth = 1200", f"innerWidth = {wide}") + body + f"\nfarOut().then(() => {{ {then}; console.log(JSON.stringify(el.hidden ? null : el.innerHTML)); }});"
     return json.loads(subprocess.run(["node", "-e", code], input=json.dumps(j), capture_output=True, text=True, check=True).stdout)
 
 
@@ -137,8 +137,35 @@ def test_the_page():
     for x in (0, 1, -1):
         its = page(thin, water=wet(x))
         assert its.count("<em><span>") + its.count("dense <") + its.count("light <") == 0 and "Infinity" not in its and "NaN" not in its, x
-    # a drop-down an ensemble, closed, with every member's line at both places
-    assert got.count("<details") == 3 and " open>" not in got and got.count("<path") == 2 * sum(ar.MEMBERS.values()) + 2 * (3 + 3) * 2 + 3   # and 3 in the sample bar
+    # a dot a member at both places, and every member's snow by day in a table an ensemble: one day of it here, under the average's
+    assert got.split('class="two"')[1].count('<i class="dot') == 2 * sum(ar.MEMBERS.values())
+    sixes = lambda html, where: [len(re.findall(f'<{where.format(k)}', html)) for k in range(1, 7)]  # noqa: E731
+    assert sixes(got, 'rect class="s{}" x="7.03"') == [0, 0, 0, sum(2 * len(range(0, m, 5)) for m in ar.MEMBERS.values()), 0, sum(2 * (m - len(range(0, m, 5))) for m in ar.MEMBERS.values())]  # 10", and 20" up
+    assert sixes(got, 'b class="s{}">') == [0, 0, 0, 0, 0, 6] and got.count('<b class="s0"></b>') == 6 * 15  # the averages: 30" on one day, nothing on the others
+    assert got.count("<b>51</b>") == 4 and got.count("<b>31</b>") == 2 + 4                # all of them have 3" or more that day; Dec 31 is in the dates four times
+    # the same day in all three: none stands apart. All of one ensemble's members a day later: it says so on both days, that ensemble only
+    assert 'class="apart"' not in got
+    alone = {**runs(kept(30), None), "American": runs(kept(34), None)["American"]}
+    odd = page(alone)
+    assert odd.count('<i class="apart"') == 4 and odd.count(">Snowier than the other models<") == odd.count(">Drier than the other models<") == 2
+    # Alta alone has notes, two lines of them: Jackson leaves the same room beside it, and none on a phone
+    here = {n: {t: {c: (m if c == "CLN" else runs(kept(30), None)[n][t][c]) for c, m in p.items()} for t, p in alone[n].items()} for n in alone}
+    assert page(here).count('<s style="--up:2"></s>') == 2 and page(here, wide=800).count('<s style="--up:2"></s>') == 1
+    # the biggest cluster is counted, and a second only across a gap: 40 members at 20", then 11 at 80"
+    assert its.count('class="most"') == 6                                                  # all in one spot
+    two = {n: {now: {c: [[0] * 30 + [200 if k < m - 11 else 800] * 31 for k in range(m)] for c in ar.PLACES}} for n, m in ar.MEMBERS.items()}
+    split = page(two)
+    assert split.count('class="most"') == 12 and split.count("<b>40 of 51</b>") == split.count("<b>11 of 51</b>") == 4 and split.count("<b>11 of 31</b>") == 2
+    # 3.0" on top of 1.1" is 3", not a hair under it
+    inch = page({n: {now: {c: [[0] * 30 + [11] * 4 + [41] * 27] * m for c in ar.PLACES}} for n, m in ar.MEMBERS.items()})
+    assert inch.count("<b>51</b>") == 4
+    # an average of just 3" takes the 3" color: members in pairs around it, eight draws
+    rng = np.random.default_rng(3)
+    for _ in range(8):
+        half = [int(x) for x in rng.integers(0, 30, 25)]
+        even = half + [60 - x for x in half] + [30]
+        its = page({n: {now: {c: [[0] * 30 + [x] * 31 for x in (even if m == 51 else even[10:25] + even[35:])] for c in ar.PLACES}} for n, m in ar.MEMBERS.items()})
+        assert its.count('<b class="s2">3"</b>') == 6
     # snow in every step: the boxes add up to the total, the first and last hours included, in winter and in summer time
     steady = {n: {c: [[round(i * (5 + k % 7)) for i in range(61)] for k in range(m)] for c in ar.PLACES} for n, m in ar.MEMBERS.items()}
     for run in ("2026-12-24T00:00Z", "2026-12-24T12:00Z", "2027-03-05T12:00Z", "2027-03-14T12:00Z", "2027-03-20T00:00Z", "2027-04-10T12:00Z"):
@@ -167,6 +194,16 @@ def test_the_page():
     far = one("2026-12-22T12:00Z")                                                         # too old to set beside it
     assert "total snow map" in one(now) and "control run" in one(now) and "total snow map" not in far and "eterministic" not in far
     assert note(one(now, 41)) == [f"{now}, through Day 01-03"] * 2                        # it stops early
+
+
+def test_two_camps_need_more_than_a_dip():
+    rng = np.random.default_rng(7)
+    two, chance = ar.camps(np.concatenate([rng.normal(30, 4, 26), rng.normal(70, 4, 25)]))
+    assert chance < 5 and abs(two[0] - 30) < 4 and abs(two[1] - 70) < 4 and two[2:] == (26, 25), (two, chance)
+    # one bell of 51 members, forty times: rarely called a split
+    assert sum(ar.camps(rng.normal(60, 20, 51))[1] < 5 for _ in range(40)) <= 4
+    assert ar.camps([0] * 51) == (None, 100)
+    assert ar.camps(np.append(rng.normal(30, 4, 50), 75)) == (None, 100)                     # one wild member is no camp
 
 
 def test_the_report_has_the_charts_numbers():

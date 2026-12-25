@@ -151,6 +151,34 @@ def day_steps(run):
     return [((local[a] + (local[b] - local[a]) / 2).date(), a, b) for a, b in zip(cuts, cuts[1:])]
 
 
+def camps(v):
+    """Do an ensemble's members fall in two camps, or is the dip chance? Silverman's test (1981): the least smoothing that leaves one hump, and how often as many
+    members drawn from that one hump would need as much. ((average of the low camp, of the high one, members in each), chance in percent); a camp has at least 5 members and a tenth of them all; the draws are fixed, so a run reads the same twice."""
+    import numpy as np
+    v, rng = np.sort(np.asarray(v, dtype=float)), np.random.default_rng(1)
+    if v[-1] - v[0] < 1:
+        return None, 100
+    grid = np.linspace(v[0] - 5, v[-1] + 5, 400)
+
+    def tops(x, w):
+        y = np.exp(-.5 * ((grid[:, None] - x) / w) ** 2).sum(1)
+        return grid[1:-1][(y[1:-1] > y[:-2]) & (y[1:-1] >= y[2:])], y
+    lo, hi = .1, v[-1] - v[0]
+    for _ in range(20):
+        w = (lo + hi) / 2
+        lo, hi = (w, hi) if len(tops(v, w)[0]) > 1 else (lo, w)
+    draw = lambda: v.mean() + (rng.choice(v, len(v)) - v.mean() + hi * rng.standard_normal(len(v))) / np.sqrt(1 + hi ** 2 / v.var())  # noqa: E731
+    chance = 100 * np.mean([len(tops(draw(), hi)[0]) > 1 for _ in range(400)])
+    at, y = tops(v, lo)
+    if len(at) < 2:
+        return None, 100
+    between = (grid > at[0]) & (grid < at[1])
+    dip = grid[between][y[between].argmin()]
+    if min((v < dip).sum(), (v >= dip).sum()) < max(5, len(v) / 10):
+        return None, 100
+    return (v[v < dip].mean(), v[v >= dip].mean(), int((v < dip).sum()), int((v >= dip).sum())), chance
+
+
 def report(j):
     """radar.json in words and tables: what the chart shows and what it can't, such as how many members have the storm and which one is wild."""
     import numpy as np
@@ -168,6 +196,9 @@ def report(j):
         for n in names:
             q = np.floor(np.percentile(m[n][:, -1], (0, 10, 25, 75, 90, 100), method="inverted_cdf") + .5)                     # halves up, as the page rounds
             out.append(f"  {n:12} average {m[n][:, -1].mean():3.0f}\"  likely {q[2]:.0f}-{q[3]:.0f}  possible {q[1]:.0f}-{q[4]:.0f}  lowest {q[0]:.0f}, highest {q[5]:.0f}")
+            two, chance = camps(m[n][:, -1])
+            if two and chance < 30:
+                out.append(f"  {'':12} two camps, near {two[0]:.0f}\" ({two[2]} members) and {two[1]:.0f}\" ({two[3]}): {f'a dip that chance gives {chance:.0f}% of the time, no split' if chance >= 5 else f'a split (chance alone: {chance:.0f}%)'}")
         s = j.get("single")
         if s and abs(am.when(s["run"]) - am.when(t)) <= dt.timedelta(hours=12):
             shift, held = int((am.when(t) - am.when(s["run"])).total_seconds() // 3600 // EVERY), len(s["sum"][c]) - 1
