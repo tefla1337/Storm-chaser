@@ -14,6 +14,7 @@ without new evidence, and name the line you're challenging when you do.
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
 ## 2026-12-25
+- PR 233 merged (decision card, "Merge once tests pass"): Utah's RRFS chart keeps its own snow ratio in Alta's next-morning number for now; whether ours replaces it is read once, by Apr 30 2027. → `research/PLAN.md` §27, `TODO.md`
 - The small cliffs go back on all eight storm maps ("I feel like we've lost some of the smaller cliffs"; decision card, "Yes, put them back"): the drawn midwinter snow no longer covers cliffs of about 10 feet or more. → `storm-maps` branch, `make/look/README.md`
 - PR 228 merged (decision card, "Turn it on once tests pass"): on a GO morning for Winter Park, Copper or A-Basin the 4 am message is the call, the leave time, the reason and a link to the GO-day page; if the page fails, the full message as before. → `pipeline/SCAN-EARLY.md` "The page"
 - PRs 230, 231 and 232 merged (decision card, "Merge all three"): two big Alta storms NBM called low and what 33 wet storms share (too little water; NBM v4, no factor for today); warmer northwest wind at Alta is no reason to raise a storm total; TODO and IMPROVE cleaned of stale lines. → `cases/utah/`, `research/backtest.md` last two sections, `research/PLAN.md` §26
