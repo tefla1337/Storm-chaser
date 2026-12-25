@@ -6,6 +6,8 @@ The checkout needs blend/asnow, blend/core and backtest/l0_700; the csv is data/
 Clock, wind mean and NBM archive reading are pipeline/'s (flow_claims, formula_fit, backtest_score, replay).
 In the table, snow and water are inches; "x" is stake over NBM; x snow = x water times x ratio (ratio = inches of snow per inch
 of water). "Next run" is the run a day later, dated the storm's first date: shown only, it picks nothing.
+"Filed" means filed when the rule was committed (17b69f49, Dec 25 2026): the cases in FILED. A Utah case written since, the two picks
+included, counts as unfiled, so a rerun gives the same pool and picks. Don't add to FILED.
 A description of few storms, picked on being low, so a shortfall in the "low" class is there by construction."""
 import csv
 import datetime as dt
@@ -24,6 +26,8 @@ import replay as rp  # noqa: E402
 SITE, D1, DAYS, HOURS = "CLN", dt.timedelta(days=1), 3, 72
 SEASONS = range(2020, 2026)
 WATER_MIN, LOW, WELL, NW, MIN_WIND_H = 2.2, 1.5, (0.8, 1.25), (280, 340), 60
+FILED = """2017-02-06 2018-02-18 2019-02-02 2019-11-25 2020-01-08 2020-02-05 2020-11-07 2021-02-11 2021-12-14 2022-11-28 2023-02-21
+2023-02-26 2023-04-03 2024-01-12 2024-02-15 2024-12-13 2025-02-13 2025-03-17 2025-12-05 2025-12-24 2026-01-02 2026-04-02""".split()
 CLASSES = ("low", "between", "called well", "high")
 
 
@@ -90,7 +94,7 @@ def main(rd, alta_csv):
     rd = pathlib.Path(rd)
     with open(alta_csv, newline="") as fh:
         rows = {dt.date.fromisoformat(r["date"]): (float(r["new_snow"] or 0), float(r["new_water"] or 0)) for r in csv.DictReader(fh)}
-    cases = {c: (a, b) for c, (reg, a, b) in rp.case_spans(HERE.parent).items() if reg == "utah"}
+    cases = {c: (a, b) for c, (reg, a, b) in rp.case_spans(HERE.parent).items() if reg == "utah" and c[5:] in FILED}
     filed_days = {a + i * D1 for a, b in cases.values() for i in range((b - a).days + 1)}
     snow, water = load_nbm(rd)
     wind = bs.load_l0(rd / "backtest", SITE)
@@ -146,8 +150,10 @@ def main(rd, alta_csv):
             return statistics.median(v) if v else None
         winds = [s["wind"] for s in g if s["wind"]]
         print(f"  {c}: n {len(g)}; x snow {f(md('xs'), 2)}, x water {f(md('xw'), 2)}, x ratio {f(md('xr'), 2)}; stake ratio {f(md('r'))}, NBM ratio "
-              f"{f(md('nr'))}; {len(winds)} with wind: {f(statistics.median(w['t'] for w in winds) if winds else None)} C, northwest "
-              f"{sum(off_nw(w['wd']) == 0 for w in winds)}, warmer than {fc.COLD_C:g} C {sum(w['t'] > fc.COLD_C for w in winds)}, both {sum(s['match'] for s in g)}")
+              f"{f(md('nr'))}; {len(winds)} with wind: {f(statistics.median(w['t'] for w in winds) if winds else None)} C, "
+              f"{f(statistics.median(w['ws'] for w in winds) if winds else None)} kt, northwest "
+              f"{sum(off_nw(w['wd']) == 0 for w in winds)}, warmer than {fc.COLD_C:g} C {sum(w['t'] > fc.COLD_C for w in winds)}, both {sum(s['match'] for s in g)}; "
+              f"of all {len(g)}: stake water 1.25+ times NBM's {sum((s['xw'] or 0) >= WELL[1] for s in g)}, fluffier than NBM's {sum((s['xr'] or 0) > 1 for s in g)}")
 
 
 if __name__ == "__main__":

@@ -60,6 +60,7 @@ readers to official forecasts and road conditions.
 | utah-2020-11-07 (D-1) | 0.5–1.0" / 6–12" at Collins by Sun 5 pm; NAEFS 9–40" with extremes already dropped; leaned below it, called the GFS (1.77" / 23") often too wet | Collins 27" / 2.26" by Sun 4 pm (NWS totals); his own Monday-morning figures, no end time: 23" peak depth / about 1.75" | low (×3.0 on both; ×2.6 and ×2.3 on his figures); the GFS was closest |
 | utah-2024-03-23 (front, D-0) | 0.5–1" / 6–10" upper elevations by Sun 9 am | Collins 13" / 1.32" by Sun 6 am | low (×1.6 snow, ×1.8 water) |
 | utah-2024-03-23 (Sun showers, that morning) | 4–8" more at Collins, 7 am – 5 pm, odds leaning higher; between HRRR (11.1" / 0.66") and GFS (3.6" / 0.19") | 11" / 0.76" from 6 am to 4:31 pm | low (×1.8); risk leaned the right way, the HRRR he trimmed was right |
+| utah-2025-03-03 (storm 2, D-0; no post on storm 1) | 1.5–3" / 20–36" at Collins through Fri evening, dense then lighter; Deer Valley favored the first night | Collins 28" / 2.24" by Fri 4 pm; first night Deer Valley 1.41", Collins 1.02" (his figures) | hit (middle of both ranges; placement right) |
 | utah-2021-02-11 (D-0, 6-day cycle) | "Low expectations" 2.5–5" water / 33–66" at Alta; NAEFS mean ~6" / 100"; surprised if much below | Alta 87" by Wed AM, 103" Feb 11–18; LCC 4.0–6.65" SWE | low (hedged under the NAEFS mean, which verified) |
 
 ## How to weight him

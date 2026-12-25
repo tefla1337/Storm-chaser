@@ -101,7 +101,8 @@ item when it's done (CLAUDE.md, "One home per fact").
          `research-data` `leadtime-score/`): description only; re-read season by season under item C above (one comparison
          passes: recall fell from three days to seven; the share cells wait on §3's wording).
       6. Harvest, 4 cases a day, one at a time, after the day's 10 am update is on main (Dec 16: four filed;
-         Nov 2020 Utah filed Dec 24; on hold until Aybars settles the roadmap order (Dec 24); first after that: Dec 27–29 2024 Utah (warm, wet; may be the second storm `IMPROVE.md` asks for); candidate list is on
+         Nov 2020 Utah filed Dec 24; hold lifted Dec 25 only for big Alta storms the forecasts under-called: utah-2024-03-23 and
+         utah-2025-03-03 filed. Other past storms stay on hold until Aybars settles the roadmap order (Dec 24); first after that: Dec 27–29 2024 Utah (warm, wet; may be the second storm `IMPROVE.md` asks for); candidate list is on
          `research-data` `harvest/candidates.md`, rebuilt from `climo` if lost); 1 in 5 spot-checked.
          Extraction spec v2 on 30 fresh discussions (Sonnet and Haiku against a Fable reference).
       7. ~~Avalanche-center email~~ sent Dec 20 (Aybars); reply awaited ("Waiting on Aybars").
