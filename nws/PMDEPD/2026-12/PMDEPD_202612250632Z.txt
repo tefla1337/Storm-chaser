@@ -1,0 +1,115 @@
+FXUS02 KWBC 250632
+PMDEPD
+
+Extended Forecast Discussion
+NWS Weather Prediction Center College Park MD
+132 AM EST Fri Dec 25 2026
+
+Valid 12Z Mon Dec 28 2026 - 12Z Fri Jan 01 2027
+
+
+...A series of systems will bring significant mountain snow and 
+coastal rain to the West Coast...
+
+...Major East Coastal Storm with heavy rain, high wind/waves and 
+interior snow threats up through the Northeast early next week...
+
+
+...Overview...
+
+A closed mid-level low will generate heavy rain/snow and wind 
+impacts over the Northeast on Monday. This will be followed by a
+developing ridge over the Central U.S.. Broad diffluence over the
+West should support heavy rain and snow for the region beginning
+Monday.
+
+
+...Guidance/Predictability Assessment...
+
+Models have come into good agreement regarding the mid-level
+pattern during the medium range. A general model blend consisting
+of the 12z Euro/ECAIFS/AiGFS/CMC were used on days 3 and 4, due in
+part because of their well clustered solutions with the East Coast
+low and Central U.S. trough. The 12z Euro mean and GEFS are
+introduced to the blend by day 5 and continued through the end of 
+the period to mitigate some small scale differences with respect to
+a departing low in the Northeast/southeast Canada. The AiGFS is 
+included in the blend on days 6 and 7.
+
+
+...Weather/Hazards Highlights...
+
+An energetic shortwave digging into the Southeast on Sunday will 
+induce coastal low genesis off the East Coast, with a possibly 
+rapidly deepening low pressure center that tracks up the Mid- 
+Atlantic and Northeast coasts Monday into Tuesday. Lingering 
+track/detail uncertainty has implications on impacts across these 
+regions early next week, especially with winter areas. But still, 
+the trend has been for a stronger storm which likely brings heavy 
+coastal rain, inland snow, gusty winds and maritime hazards. Cold 
+flow behind the departing system Tuesday into Thursday will support
+an extended period favorable for lake effect snows. There is also 
+a signal in some guidance supporting shortwave initiating weak 
+secondary wave development on a trailing front through the cooled 
+eastern U.S. into the middle of next week.
+
+Out West, the pattern remains active through at least the medium 
+range period with a series of Atmospheric Rivers. The first of the 
+period arrives Monday with some modest coastal rain and mountain 
+snow for the Northwest into northern California. By Tuesday, mean 
+troughing anchored off the West Coast will send several waves of 
+channeled moisture into especially California resulting in a 
+multi-day period of heavy rainfall, even into southern California,
+and significant snowfall for the Sierra Nevada. Gusty winds and 
+high waves will accompany this system, with flooding a threat for 
+especially small streams, urban areas, and burn scars. There is
+also a growing signal showing quite an anomalously wet atmospheric
+river to fuel activity into California by next midweek to monitor.
+
+
+Kebede/Schichtel
+
+
+Additional 3-7 Day Hazard information can be found on the WPC 
+medium range hazards outlook chart at: 
+https://www.wpc.ncep.noaa.gov/threats/threats.php
+
+WPC medium range 500mb heights, surface systems, weather grids, 
+quantitative precipitation forecast, excessive rainfall outlook, 
+winter weather outlook probabilities, heat indices and Key Messages
+are at:
+
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst500_wbg.gif 
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst_wbg_conus.gif 
+https://www.wpc.ncep.noaa.gov/5km_grids/5km_gridsbody.html 
+https://www.wpc.ncep.noaa.gov/qpf/day4-7.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ero 
+https://www.wpc.ncep.noaa.gov/wwd/pwpf_d47/pwpf_medr.php?day=4 
+https://www.wpc.ncep.noaa.gov/heat_index.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ovw
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+$$

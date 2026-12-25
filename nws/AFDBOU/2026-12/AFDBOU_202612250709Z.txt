@@ -1,0 +1,114 @@
+FXUS65 KBOU 250709
+AFDBOU
+
+Area Forecast Discussion
+National Weather Service Denver/Boulder CO
+1209 AM MST Fri Dec 25 2026
+
+.KEY MESSAGES... 
+
+- Strong winds over the Front Range mountains and foothills will
+  decrease overnight.
+  
+- Dry conditions with mild temperatures on Christmas Day, before
+  another round of light mountain snow develops in the evening. 
+
+- A few rounds of mountain snow expected Friday into Saturday, and
+  Sunday into Monday, with mainly flurries possible for the lower
+  elevations.  
+
+&&
+
+.DISCUSSION /Through Thursday/...
+Issued at 1109 PM MST Thu Dec 24 2026
+
+The mountain wave has begun to retreat back up the foothills,
+replaced with a more noticeable silence here at the BOU WFO over
+the last hour or so. Before its retreat, a slight amplification 
+did allow for the Table Mesa Lab to gust to 82 mph before a steep
+drop off in observations can be noted within the 30 mins. This 
+coincides with ACARS soundings depicting a weakening inversion 
+just above ridgetop, suggesting an increasingly less favorable 
+environment for mountain wave amplification. While there are still
+a few stronger gusts observed in our more typical windy spots 
+(Coal Creek Canyon, Rocky Flats, Jamestown, etc.), the average 
+magnitude ranges between 55-65 mph along the Front Range 
+foothills, which remains below our High Wind thresholds, so no 
+High Wind Warning will be issued for tonight. As the east side of 
+the upper-level ridge and coinciding jet progresses eastward 
+through the night, winds will gradually diminish and flow aloft 
+will become more zonal through the overnight period. Overnight 
+lows will drop into the teens and 20s across the plains and urban 
+corridor, and single digits for the higher elevations. 
+
+Zonal flow aloft will be in place for Christmas Day while we are in 
+between a series of passing shortwaves. Mild, above-normal 
+temperatures and a reprieve from gusty winds will make for a 
+pleasant holiday. By late afternoon, mountain snow showers will 
+start to develop ahead of our next approaching shortwave. 
+Additionally, a cold front will spread south across the forecast 
+area through the evening. Ingredients aren't aligning for a high 
+wind event, but we could see a few hours of 50-60 mph wind gusts 
+in our lower foothills and adjacent plains of Boulder and 
+Jefferson County behind the front. Across the rest of the plains, 
+gusts between 25-40mph will be more common. For snow totals in the
+mountains, only light accumulations are expected, with generally 
+1-3" forecast for the Front Range mountains, and 2-4" forecast for
+the Gore and Park Ranges. Across the lower elevations, we could 
+see some snow flurries develop over the eastern plains overnight, 
+but any accumulations are expected to be minimal. As the shortwave
+exits and subsidence starts to set in early Saturday morning, we 
+could see one more additional wave of gusty winds slide down the 
+foothills bringing gusts between 45-55mph into the lower foothills
+and adjacent plains just before sunrise. Temperatures will be a 
+few degrees cooler than Friday behind the front, but still be 
+slightly above normal in the 40s across the plains, and 20s and 
+30s for the foothills and mountain valleys. 
+
+Another quick-hitting shortwave and cold front will move across the 
+forecast area on Sunday, bringing additional light mountain snow 
+showers and gusty winds to the eastern plains. Only light 
+accumulations are expected, once again, with low chances for much 
+more than some flurries and gusty winds across the lower elevations. 
+
+Ensembles show weak ridging develop behind the exiting shortwave,
+with generally above-normal temperatures and dry conditions
+expected leading up to the new year. 
+
+&&
+
+.AVIATION /06Z TAFS through 06Z Saturday/...
+Issued at 1054 PM MST Thu Dec 24 2026
+
+VFR conditions will persist through the TAF period. KBJC winds 
+have not slacked off yet, due to some mountain wave enhancement. 
+There are now signs of a weakening gradient and some local 
+reductions, so we do think gusty winds to ~30 kts will be 
+diminishing through 08Z-10Z as gradients continue to come down. 
+Otherwise, fairly normal drainage winds with just a bit more 
+westerly component from the SW expected at KDEN and KAPA through 
+12Z, with a chance (20-30%) of a brief W gust to 22kts if a 
+mountain wave briefly surfaces.
+
+Generally S-SW should persist through 18Z Friday, before trending
+more VRB with potential for a weak cyclone developing east of 
+KDEN in the afternoon. KBJC will still see a greater than 50% 
+probability of gusty west winds due to modest gradients in place 
+and some daytime heating/mixing/lee trofing. The combination of 
+the lee trough/weak cyclone east of Denver and then a weak cold 
+front/cold advection aloft should result (70% probability) in more
+of a NW component of winds establishing themselves 00Z-01Z and 
+beyond. Slight chance of G40 kts at KBJC due to mountain wave 
+enhancement, but under 20kts most likely at KDEN and KAPA. 
+
+&&
+
+.BOU WATCHES/WARNINGS/ADVISORIES...
+None.
+
+&&
+
+$$
+
+DISCUSSION...9
+AVIATION...20
