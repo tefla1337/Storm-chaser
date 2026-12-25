@@ -42,8 +42,8 @@ item when it's done (CLAUDE.md, "One home per fact").
       change is a PR, review level per `pipeline/REVIEW.md` "Which review a PR gets").
       **Gate check (`research/PLAN.md` "Research gate"), Dec 17:** items 1–8 pass (2 decides the Jan 3 short-range keep/narrow/drop; 3's
       `model-trust.md` wording, report times and the 18z pull set how HRRR is weighed the night before a day
-      trip; 4 and 5 were re-read under the season-by-season check Dec 17 (item C: nothing changes a card); 6 feeds the Jan 10
-      playbook review; 7 is Jackson truth data; 8 gates IFS at leads 4–6 and GEM at Jackson). Parked: the
+      trip; 4 and 5 (range test, lead time) were re-read under the season-by-season check Dec 17 (item C: nothing changes a card); 6 feeds the Jan 10
+      playbook review; 7 is Jackson truth data ("Waiting on Aybars", the avalanche-center email); 8 gates IFS at leads 4–6 and GEM at Jackson (`research/backtest.md`, "What looked wrong")). Parked: the
       short-range scorer's three rule fixes, until a rerun has a decision attached.
       **Added by the Dec 17 accuracy audit (`IMPROVE.md`, first item), before any new research item:**
       A. ~~`tests` workflow~~ done Dec 17: `.github/workflows/tests.yml` runs `pipeline/test_*.py` on PRs.
@@ -60,7 +60,7 @@ item when it's done (CLAUDE.md, "One home per fact").
          replay ones (`research/backtest.md`, "Likely band and odds, graded", proposal 2); decide any odds change there.
          The replay rerun for the withdrawn all-lines Brier scores ran Dec 21 (no label moved; numbers in PR 85's last
          Claude comment): copy them onto the page with the next edit to that section.
-      C. Season-by-season re-read of items 4 and 5: done Dec 17 (`research/backtest.md`, last section; branch `research/reread-season-check`, full
+      C. Season-by-season re-read of the range test and lead time: done Dec 17 (`research/backtest.md`, "Season-by-season re-read"; branch `research/reread-season-check`, full
          review). Aybars set how §3 counts a season in a cell of events on Dec 18 (`DECISIONS.md`); recounted in Table S4
          of that section (branch `research/event-count-rule`, full review). The pooled test for share cells is parked (Aybars, Dec 19);
          the scorer prints per-season counts (`IMPROVE.md`).

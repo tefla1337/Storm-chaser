@@ -376,7 +376,7 @@ where they belong: memory, a site file, ROADMAP).
 
 ## Done
 History is in the git log; older entries were pruned on Dec 21.
-- Dec 25 (cleanup): [accuracy] S1's held-out check leans toward a pass, with three odd edges → its reading says so beside the pass and names which edge applied (`research/backtest.md`, "Step 2: the correction test (S1)", weaknesses 1 and 8; PR 94).
+- Dec 25 (cleanup): [accuracy] S1's held-out check leans toward a pass, with three odd edges → its reading says so beside the pass and names which edge applied (`research/backtest.md`, "Step 2: the correction test (S1)", weaknesses 1 and 8; PR 94). Still applies: a Pass is proposed as `working` only with that caveat.
 - Dec 25 (cleanup): [accuracy] "ECMWF beats GEFS" was untested and past ensembles were said not to exist → both tested on dynamical.org's archive (`research/PLAN.md` §14 and §16; `research/backtest.md`, "ECMWF against GEFS").
 - Dec 25 (cleanup): [accuracy] Alta's "provisional" stake mark → lifted, the leftover doubt printed in one line (`pipeline/backtest_score.py`, `STAKE_CLOCK_DOUBT`).
 - Dec 25 (cleanup): [build] The evening look often misses the 12z Utah ensemble → never waited for; late is normal (`pipeline/SCAN.md`, "The 5:15 pm update").
