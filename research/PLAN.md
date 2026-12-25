@@ -2380,7 +2380,7 @@ average reading comes out right, each reading counting the same. A storm's inche
 
 **Seen before these rules** (quick, unreviewed). (1) 132 and 131 Collins readings of 2018 to 2024 that Utah's authors held out of two fits, in their own public files: average ratio 14.0 formula, 14.0 stake; the formula's snow in all 1.12 and 1.06 times the stake's; with 1"+ of water in 12 h, 11.8 against 9.2.
 (2) 12 days of Nov 17 to Dec 14 2026 on GFS weather: 1.10 times. So a trim near 0.9 is expected, and winters 2021-22 to 2023-24 overlap (1). **Winters 2024-25 and 2025-26 have not been set beside the formula here**, by anyone in this thread; the thread on section 22 has seen a balloon version winter by winter and kept it to itself.
-The stake alone was seen for every winter (snow over water, 8.9 to 1 in 2025-26, the lowest since 2004).
+The stake alone was seen for every winter (snow over water, 8.9 to 1 in 2025-26, the lowest since 2004). After these rules were written, a dry run on invented snow also printed the formula's own totals by winter; nothing in the rules changed after it.
 
 **Data.**
 - **Stake.** Collins, Alta's daily record: day D is two boards, 4 am to 4 pm and 4 pm to 4 am MST, added. Its snow and water, both as recorded.
