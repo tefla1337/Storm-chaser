@@ -2783,7 +2783,7 @@ So a gain of 3 points (0.3" of a 10" storm) would probably be seen and one of 5 
 5. Added Dec 21: §9's big-day diagnosis (design in full review), then its run where `private/` is staged.
 6. Added Dec 22: §10's HRRR, NBM and mix comparison (design reviewed first, then the run where `private/` is staged).
 7. Added Dec 22: §11's live test of the Utah RRFS beside NBM and HRRR (rules reviewed first, then the build).
-8. Done Dec 22: §12's four flow claims (`research/backtest.md`, "Four flow claims"); the boxes stay, with their record in the app's note (PR 234).
+8. Done Dec 22: §12's four flow claims (`research/backtest.md`, "Four flow claims"); its proposals wait for Aybars.
 9. Done Dec 22: §14's ECMWF against GEFS test (`research/backtest.md`, "ECMWF against GEFS"); its proposal waits for Aybars.
 10. Done Dec 22: §15's two more Alta flow claims (`research/backtest.md`, "Two more Alta flow claims").
 11. Done Dec 22: §17's test of whether the ensembles warn of big days (`research/backtest.md`, "Do the ensembles warn of big days?"); its proposal waits for Aybars.
