@@ -165,7 +165,7 @@ def avalanche(d, now, live):
     for c in ec.I70:
         said = av.line(c, *known[c], zones, now)
         m = re.search(r": (\w+) \((\d) of 5", said)
-        out[c] = {"level": int(m[2]), "word": m[1], "where": f"backcountry near {SLUG[c]}", "warning": (re.search(r"shows an avalanche (warning|watch)", said) or [None, None])[1]} if m else None
+        out[c] = {"level": int(m[2]), "word": m[1].capitalize(), "where": f"backcountry near {SLUG[c]}", "warning": (re.search(r"shows an avalanche (warning|watch)", said) or [None, None])[1]} if m else None
     if not any(out.values()):
         raise RuntimeError("no rating in force")
     return out

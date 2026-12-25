@@ -2116,7 +2116,7 @@
       }`;
         })
         .join("")}
-      <p class="small">Maybe: the models disagree.</p>
+      ${rows.some(([k]) => r.table?.[k]?.hours?.some((h) => GO_HOURS.includes(h.hour) && h.word === "Maybe")) ? `<p class="small">Maybe: the models disagree.</p>` : ""}
       <h3 class="home">Driving home <span>snow, noon to 3 pm</span></h3>
       <dl>${rows.slice(1, 4).filter(([k]) => rows.length < 5 || k !== "berthoud").map(([k, name]) => `<div><dt>${name}</dt><dd>${home(k)}</dd></div>`).join("")}</dl>
       <p class="now">${esc(trip?.home?.says || "The road: no reading.")}</p>`;
