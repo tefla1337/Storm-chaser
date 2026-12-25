@@ -2510,6 +2510,7 @@ The formula by a day's water: wet days are expected to run highest. No trim by a
 
 **What comes of it.** Nothing goes live. If both reads pass, the change to `app_radar.py` is proposed to Aybars, who decides. It never goes on top of ALTA'S START (section 22): that starts from Utah's own lines. **Weak spots:** a balloon 25 km away in the valley, twice a day; one stake; the chart's models days ahead have temperature errors that a bend can magnify.
 **Order:** these rules and the script reviewed on another model; the loop; the forms frozen; the read; a second check of the numbers; the page (`research/backtest.md`).
+**Done Dec 24:** read once, the set-aside winters at the commit after fd05f32: main form **HOLDS** (18% smaller miss, 7 of 7), water line HOLDS; GFS weather **PASSES** (2.51" against 3.17"). `research/backtest.md`, "What Utah's snow ratio misses at Alta"; the change waits for Aybars.
 
 ## Order
 1. Done Dec 15: the archive probe; the Rendezvous Bowl record; the first extraction sample (result and next
@@ -2533,3 +2534,4 @@ The formula by a day's water: wet days are expected to run highest. No trim by a
 15. Done Dec 24: §21's test of the 15-day snow chart past day 8 (`research/backtest.md`, "The 15-day snow chart past day 8"); merged (PR 220).
 16. Done Dec 24: §22's two runs on where an Alta storm total starts (`research/backtest.md`, "Why our European reads twice Utah's at Alta"): the whole season read "closed"; January to April alone reads low, and Aybars took a tenth there (PR 223).
 17. Done Dec 24: §23's test of the chart's snow ratio at Alta (`research/backtest.md`, "The 15-day chart's snow ratio at Alta"); 10% off (PR 225).
+18. Done Dec 24: §24's search for what Utah's ratio misses at Alta (`research/backtest.md`, "What Utah's snow ratio misses at Alta"); its proposal waits for Aybars.
