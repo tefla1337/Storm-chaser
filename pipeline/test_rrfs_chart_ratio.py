@@ -107,13 +107,24 @@ def test_a_day_needs_every_run_and_both_hours():
     text = "".join(row(2, m, 2, .1) + row(2, m, 26, .1 + i) + row(3, m, 2, 0) + row(2, m, 26, 99, "12") for i, m in enumerate(rc.rs.FALL_MEMBERS))
     (w / "rrfs/20261102.csv").write_text(head + text)
     assert rc.rrfs_days(w, dt.date(2026, 11, 1)) == {dt.date(2026, 11, 2): 2.5}
-    (w / "snotel/2026.csv").write_text("mst,PREC,TOBS\n2026-11-02 00:00,1,0\n2026-11-02 01:00,1.1,0\n2026-11-03 01:00,1.6,0\n2026-11-04 01:00,1.5,0\n2026-11-05 01:00,,0\n")
-    got = rc.gauge_days(w, dt.date(2026, 11, 1))
-    assert list(got) == [dt.date(2026, 11, 2), dt.date(2026, 11, 3)] and abs(got[dt.date(2026, 11, 2)] - .5) < 1e-9 and got[dt.date(2026, 11, 3)] == 0
+    f = w / "snotel/2026.csv"
+    f.write_text("mst,PREC,TOBS\n2026-11-02 00:00,1,0\n2026-11-02 01:00,1.1,0\n2026-11-03 00:00,1.6,0\n2026-11-04 00:00,1.5,0\n2026-11-05 00:00,,0\n")
+    got = rc.gauge_days(f, dt.date(2026, 11, 1))
+    assert list(got) == [dt.date(2026, 11, 2), dt.date(2026, 11, 3)] and abs(sum(got.values()) - .5) < 1e-9      # its jitter is not water
+
+
+def test_the_stake_over_the_gauge_is_whole_winters():
+    w = pathlib.Path(tempfile.mkdtemp())
+    (w / "snotel").mkdir()
+    for y in range(2004, 2024):
+        (w / f"snotel/{y}.csv").write_text(f"mst,PREC,TOBS\n{y}-10-31 00:00,1,0\n{y}-11-01 00:00,3,0\n{y + 1}-05-01 00:00,13,0\n{y + 1}-05-01 05:00,20,0\n")
+    (w / "b.csv").write_text("t,s,w\n" + "".join(f"{y}-10-31 16,0,9\n{y}-11-01 04,0,5\n{y + 1}-04-30 16,0,7\n" for y in range(2004, 2024)))
+    k, each = rc.stake_over_gauge(w, [w / "b.csv"])
+    assert abs(k - 1.2) < 1e-9 and len(each) == 20
 
 
 def test_no_read_before_the_review():
-    for args in (["water", "nowhere"], ["short", "a", "b", "c", "d"]):
+    for args in (["water", "nowhere"], ["short", "a", "b", "c", "d", "e"]):
         got = subprocess.run([sys.executable, str(ROOT / "research/rrfs_chart_ratio.py"), *args], capture_output=True, text=True)
         assert got.returncode and "--reviewed" in got.stderr
 

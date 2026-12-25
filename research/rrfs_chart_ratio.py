@@ -3,11 +3,11 @@
 
 Usage:
     rrfs_chart_ratio.py chart SAVE RAOB           the chart's own ratio at Alta by temperature, from its saved charts; no snow report is read
-    rrfs_chart_ratio.py short SAVE RD WORK --reviewed     how much water RRFS leaves out at the stake (Part 3's K), this winter and in early 2024
+    rrfs_chart_ratio.py short SAVE RD WORK BOARDS... --reviewed     how much water RRFS leaves out at the stake (Part 3's K), this winter and in early 2024
     rrfs_chart_ratio.py water WORK --reviewed     the one read: both ratios on the stake's own water, the seven winters section 24 set aside
 
 SAVE: a checkout of runs-2026-27 (rrfs/). RD: of research-data (rrfs_snow/). RAOB: a folder of Salt Lake City balloon files (raob/m*.csv, from alta_ratio_fit.RAOB) covering the charts' dates.
-WORK: alta_ratio_fit.py's folder, with boards.csv (the 13 tuning winters) and aside.csv (the seven); `short` also needs snotel/2026.csv, the Snowbird gauge since Oct 31 (alta_ratio_fit.SNOTEL).
+WORK: alta_ratio_fit.py's folder, with boards.csv (the 13 tuning winters) and aside.csv (the seven); `short` also needs every winter of WORK/snotel, with 2026.csv the Snowbird gauge since Oct 31 (alta_ratio_fit.SNOTEL, its first sensor, one line an hour, as pull writes it). BOARDS: Utah's two 12-hour files.
 """
 import collections
 import csv
@@ -136,12 +136,32 @@ def rrfs_days(save, first):
     return {d: np.mean([v[m, "26"] - v[m, "2"] for m in rs.FALL_MEMBERS]) for d, v in got.items() if d >= first and len(v) == 2 * len(rs.FALL_MEMBERS)}
 
 
-def gauge_days(work, first):
-    """{day: inches}: the Snowbird gauge from 1 am MST (08Z) to the next."""
-    with open(work / "snotel/2026.csv") as o:
-        p = {dt.datetime.strptime(r["mst"], "%Y-%m-%d %H:%M"): rf.number(r["PREC"]) for r in csv.DictReader(o)}
-    ends = {t.date(): v for t, v in p.items() if t.hour == 1 and not np.isnan(v)}
-    return {d: max(ends[d + dt.timedelta(1)] - v, 0) for d, v in ends.items() if d >= first and d + dt.timedelta(1) in ends}
+def gauge(f):
+    """{hour, PST as the gauge stamps it: its running total}."""
+    with open(f) as o:
+        return {dt.datetime.strptime(r["mst"], "%Y-%m-%d %H:%M"): v for r in csv.DictReader(o) if not np.isnan(v := rf.number(r["PREC"]))}
+
+
+def gauge_days(f, first):
+    """{day: inches}, midnight PST (08Z) to the next. A small fall is the gauge's jitter and stays, or the days would add up to more than it caught."""
+    ends = {t.date(): v for t, v in gauge(f).items() if t.hour == 0}
+    return {d: ends[d + dt.timedelta(1)] - v for d, v in ends.items() if d >= first and d + dt.timedelta(1) in ends}
+
+
+def stake_over_gauge(work, boards):
+    """All the stake's water of November to April over all the Snowbird gauge's rise, the winters of 2004-05 to 2023-24, and each winter's own."""
+    water = collections.Counter()
+    for f in boards:
+        with open(f) as o:
+            for a, _, w in list(csv.reader(o))[1:]:
+                t = dt.datetime.strptime(a, "%Y-%m-%d %H")
+                if t.month in (11, 12, 1, 2, 3, 4):
+                    water[rf.winter(t)] += rf.number(w)
+    rise = {}
+    for y in range(2004, 2024):
+        g = gauge(work / f"snotel/{y}.csv")
+        rise[y] = g[max(t for t in g if t <= dt.datetime(y + 1, 5, 1))] - g[min(t for t in g if t >= dt.datetime(y, 11, 1))]
+    return sum(water[y] for y in rise) / sum(rise.values()), [water[y] / rise[y] for y in rise]
 
 
 def spells(days, a, b, wet=.1):
@@ -163,14 +183,12 @@ def factor(caught, said, n=4000):
     return a.sum() / b.sum(), *np.percentile(a[i].sum(1) / b[i].sum(1), [2.5, 97.5]), len(days), a.sum(), b.sum()
 
 
-def short(save, rd, work):
+def short(save, rd, work, *boards):
     b = rf.load(work / "boards.csv")
-    g = b["part1"] + b["part2"] + b["part3"]
-    ok = ~np.isnan(g)
-    stake = b["water"][ok].sum() / g[ok].sum()
-    print(f"the stake over the Snowbird gauge, {ok.sum()} boards of 13 winters: {stake:.2f}")
+    stake, each = stake_over_gauge(work, boards)
+    print(f"the stake's water over the Snowbird gauge's, {len(each)} winters: {stake:.2f} (by winter {min(each):.2f} to {max(each):.2f})")
     first = dt.date(2026, 11, 1)
-    said, caught = rrfs_days(save, first), gauge_days(work, first)
+    said, caught = rrfs_days(save, first), gauge_days(work / "snotel/2026.csv", first)
     for name, a, z in (("this winter", first, dt.date(2027, 5, 1)), ("  November", first, dt.date(2026, 12, 1)), ("  December on", dt.date(2026, 12, 1), dt.date(2027, 5, 1))):
         k, lo, hi, n, got, put = factor({d: v for d, v in caught.items() if a <= d < z}, {d: v for d, v in said.items() if a <= d < z})
         print(f"{name}, {n} days: gauge {got:.2f}\", RRFS {put:.2f}\", gauge over RRFS {k:.2f} ({lo:.2f} to {hi:.2f}); K, at the stake, {k * stake:.2f} ({lo * stake:.2f} to {hi * stake:.2f})")
@@ -193,9 +211,9 @@ if __name__ == "__main__":
         if "--reviewed" not in sys.argv:
             sys.exit("the one read needs --reviewed: section 27's rules and this file reviewed first")
         water(pathlib.Path(sys.argv[2]))
-    elif what == "short" and len(sys.argv) > 5:
+    elif what == "short" and len(sys.argv) > 6:
         if "--reviewed" not in sys.argv:
             sys.exit("needs --reviewed")
-        short(*map(pathlib.Path, sys.argv[2:5]))
+        short(*(pathlib.Path(x) for x in sys.argv[2:] if x != "--reviewed"))
     else:
         sys.exit(__doc__)
