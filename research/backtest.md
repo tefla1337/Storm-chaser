@@ -3516,12 +3516,12 @@ One ensemble's bar alone held a little less: 70 to 72% and 45 to 47% (a descript
 
 **The European's factor after the fix (Dec 24, chosen after the result; descriptions, `plume15.py after`).** The chart's factor over the cell ratio above: Alta 2.76 is now 3.05, Jackson 1.36 is 1.25, and the AI ensemble borrows both. The American's stand. This fall's runs, on the version in use since May, show the same mismatch (0.92 and 1.11, forecasts only).
 
-| The European row alone, days 9 to 11: its water over the gauge's / average miss of three days | Before | After |
-|---|---|---|
-| Alta, 2020-23 (in neither factor) | 0.92 / 0.57" | 1.02 / 0.58" |
-| Alta, 2023-26 | 0.87 / 0.64" | 0.96 / 0.64" |
-| Jackson, 2020-23 (in neither factor) | 1.15 / 0.33" | 1.05 / 0.32" |
-| Jackson, 2023-26 | 1.07 / 0.38" | 0.98 / 0.37" |
+| The European row alone, days 9 to 11: its water over the gauge's / average miss of three days | Before | After | Windows |
+|---|---|---|---|
+| Alta, 2020-23 (in neither factor) | 0.92 / 0.57" | 1.02 / 0.58" | 417 |
+| Alta, 2023-26 | 0.87 / 0.64" | 0.96 / 0.64" | 421 |
+| Jackson, 2020-23 (in neither factor) | 1.15 / 0.33" | 1.05 / 0.32" | 420 |
+| Jackson, 2023-26 | 1.07 / 0.38" | 0.98 / 0.37" | 421 |
 
 - **It takes out a steady lean and nothing else.** Single storms miss by as much as before. Days 6 to 8 and 11 to 13 say the same.
 - **The lean itself moves from winter to winter:** Alta's European needed 2.4 (2020-21) to 3.6 (2024-25), and 2.5 last winter, when the old number was already too high.
