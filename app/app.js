@@ -2029,9 +2029,9 @@
       try {
         const r = await fetch(u, { cache: "no-store", headers: { accept: "application/vnd.github.raw+json" }, signal: AbortSignal.timeout(5000) });
         if (!r.ok) continue;
-        const e = await r.json();
-        const had = JSON.parse(store.get("go") || "null");
-        if (had && had.day === e.day && had.asof > e.asof) return had; /* the site's own copy can be a build behind what this phone already has */
+        let e = await r.json();
+        const kept = JSON.parse(store.get("go") || "null");
+        if (kept?.day === e.day && kept.asof > e.asof) e = kept; /* the site's own copy can be a build behind what this phone already has */
         store.set("go", JSON.stringify(e));
         return !today || e.day === mtDay(Date.now()) ? e : null;
       } catch {

@@ -155,6 +155,19 @@ def test_the_words_are_checked_and_never_block():
     assert "nowhere on the page: 9\"" in check(ok + ' 9"')[0] and "dash" in check(ok + " snow — cold")[0]
 
 
+def test_the_phone_keeps_the_newer_copy_and_only_today_counts_as_today():
+    if not shutil.which("node"):
+        return
+    js = (HERE.parent / "app" / "app.js").read_text(encoding="utf-8")
+    code = """const kept = JSON.parse(process.argv[1]), sent = JSON.parse(process.argv[2]), GO_FILES = ["x"], mtDay = () => "2026-12-23";
+      const store = { get: () => JSON.stringify(kept), set() {} }, fetch = async () => ({ ok: true, json: async () => sent });""" + js[js.index("  async function goFile("):js.index("  const goSpan =")] + """
+      Promise.all([goFile(), goFile(true)]).then((x) => process.stdout.write(JSON.stringify(x.map((e) => e && e.asof))));"""
+    ask = lambda kept, sent: json.loads(subprocess.run(["node", "-e", code, json.dumps(kept), json.dumps(sent)], capture_output=True, text=True, check=True).stdout)  # noqa: E731
+    e = lambda d, h: {"day": f"2026-12-{d}", "asof": f"2026-12-{d}T{h}:00Z"}  # noqa: E731
+    assert ask(e(23, 11), e(23, 10)) == ["2026-12-23T11:00Z"] * 2 and ask(None, e(23, 10)) == ["2026-12-23T10:00Z"] * 2
+    assert ask(e(22, 11), e(22, 10)) == ["2026-12-22T11:00Z", None] and ask(e(22, 11), e(23, 10)) == ["2026-12-23T10:00Z"] * 2       # yesterday's is never this morning's
+
+
 def test_finish_refuses_what_would_not_be_this_mornings_page():
     """Words that can't be drawn, or an earlier morning's readings: no file and exit 1, so that the whole message goes out and not a bare link."""
     with tempfile.TemporaryDirectory() as x:
@@ -169,7 +182,7 @@ def test_finish_refuses_what_would_not_be_this_mornings_page():
             assert go(WORDS) == (1, False)                                                    # no `start` known
             ep.put(d / "morning.json", "2026-12-22")
             assert go(WORDS) == (0, True) and go(WORDS, NOW + dt.timedelta(days=1)) == (1, False)
-            for bad in ([], {"site": "SMASS"}, WORDS | {"call": "MAYBE"}, WORDS | {"read": [1]}, WORDS | {"read": {"a": 1}}, WORDS | {"ski": ["Cold."]}):
+            for bad in ([], {"site": "SMASS"}, WORDS | {"site": ["CABTP"]}, WORDS | {"call": "MAYBE"}, WORDS | {"read": [1]}, WORDS | {"read": {"a": 1}}, WORDS | {"ski": ["Cold."]}):
                 assert go(bad) == (1, False), bad
             assert go(WORDS | {"call": "go", "read": "\n\n".join(WORDS["read"])}) == (0, True)
             page = json.loads(out.read_text(encoding="utf-8"))

@@ -438,7 +438,7 @@ def unusable(words):
     """Why no page can be drawn from words.json, or None."""
     if not isinstance(words, dict):
         return "words.json is missing or not valid JSON"
-    if words.get("site") not in SLUG:
+    if words.get("site") not in tuple(SLUG):
         return f"words.json's site must be one of {', '.join(SLUG)}"
     if str(words.get("call", "GO")).upper() not in ("GO", "SKIP"):
         return "words.json's call must be GO or SKIP"
