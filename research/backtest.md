@@ -3660,6 +3660,7 @@ The chart's snow ratios at Alta come down with the inches, so more days read "de
 **A description, not a finding: the storms were picked by what fell, and no brief or rule changes.**
 
 **For Aybars.** The storms NBM under-called share one thing: **it had too little water.** In all 14 the stake got at least a quarter more water than NBM said, typically about twice. In 11 of 14 the snow was also fluffier than NBM's, so both errors pushed the same way.
+That shortfall is NBM v4's, on storms picked by what fell, so it must not be used as a factor on today's NBM (v5 since May 2026).
 The six storms it called well lack that: their water was within about a fifth of NBM's. Ten other storms were also short on water by a quarter or more, but their snow fell denser than NBM had it, and that hid the miss.
 **Warm northwest flow is not the usual case:** 2 of the 11 low storms with wind on file, against 1 of the 6 called well. The other nine came from the south-southwest to west.
 
@@ -3695,10 +3696,10 @@ Middle storm of each class. Source: `research/pick_alta_low.py`, which prints ev
 - **"Low" guarantees a shortfall,** and the two new cases were chosen from it. They show how a miss happens, not how often.
 - **33 windows are not 33 storms.** Six pairs sit one or two days apart, and a window can join two storms (2025-03-03 does: storm 1 was under-called, storm 2 was not).
 - **One stake, one lead** (snow hours 30 to 102, water an hour earlier). On the run a day later 13 are low, but only 10 of the same 14, and 11 are called well.
-- **Six winters of changing NBM versions,** none of them today's v5. Low storms run from 5 of 10 in 2022-23 to none of 4 in 2025-26, and all 3 in 2020-21, which has no wind on file.
+- **Six winters of changing NBM versions,** none of them today's v5. The water shortfall is NBM v4's, measured on storms picked by what fell: don't use it as a factor on today's NBM (v5 since May 5 2026), whose six-hour water runs lower against its own hourly water than v4.3's did (`IMPROVE.md`, "Our NBM water changes meaning at 36 hours"). Low storms run from 5 of 10 in 2022-23 to none of 4 in 2025-26, and all 3 in 2020-21, which has no wind on file.
 - **Six controls and 11 low storms with wind are few.** "Doesn't separate" means nothing large enough to see here.
 
-**What would test it.** Storms picked by the *forecast*, then graded on what fell. One such test, of Alta's water in northwest wind on the winters 2004-05 to 2018-19 with an older American model, has since been scored on its own branch (PLAN §26, PR 231, under its own review); read it there. These winters stay closed to new Alta wind claims ("Two more Alta flow claims").
+**What would test it.** Storms picked by the *forecast*, then graded on what fell. One such test, of Alta's water in northwest wind on the winters 2004-05 to 2018-19 with an older American model, has since been scored on its own branch (PLAN §26, PR 231, under its own review); read it there. NBM's winters of 2022-23 to 2025-26 stay closed to new Alta wind claims ("Two more Alta flow claims").
 
 **How it fits the snow-ratio work.** The 10-to-1 item in `IMPROVE.md` and PR 229 (Alta's ratio by temperature) both fix the *ratio*, checked with the storm's own water. Neither touches a water miss.
 Both are about our own numbers, not NBM's. They matter most for the "high" kind of storm, dense snow, where NBM's ratio was far too fluffy (12.5 against 6.5). On a storm where the water is short, a denser and truer ratio puts the total further under. The 15-day chart sets its water to the gauge on average, so this warning is for a number started from NBM's water.
