@@ -3567,5 +3567,8 @@ All five conditions held: 10% off is past the 5% line; the range leaves out 1; t
 **What could still be wrong.** One number takes 10% off light days too, where the formula was about right, and still leaves the wettest days a little high (10.5 to 1 against 9.7). The winters moved from 0.81 to 1.01, so a single winter can miss by a tenth either way. The weather was GFS in its first hours; a model that runs cold or warm two weeks out adds its own error. The water was the stake's own, so this grades the ratio, not the chart.
 The winters were not strictly blind (§23, "Seen before these rules").
 
+**A sixth winter, after the result (a description; the balloon weather reaches back to it, GFS's does not).** 2020-21, 20 storms, needed no trim: 1.04 on balloon weather, 1.01 once put on GFS's level (the balloon's formula ran 3% lower over the five winters). There the 10% would have made the average miss worse, 2.9" to 3.9".
+All six winters say 0.91 (0.87 to 0.96), so the 10% stands, but **two winters of six, 2020-21 and 2022-23, needed none**: it is right on average, not every winter. Nobody has tested what sets those two apart.
+
 **On the 12z 12/24 run** Alta's three-ensemble average goes from 73" to 66" in 15 days (likely 57 to 89" becomes 51 to 80"), the European's January 2 from 20" to 18", and the members with 18"+ on January 2 to 4 from 64% to 57%, European and American. By 5 pm on January 2 the European is 43" (47" before) beside 24" on Utah's own page (00z 12/24). Jackson doesn't move.
 The chart's snow ratios at Alta come down with the inches, so more days read "dense": of its days with 1"+ of snow, 3 dense and 2 light become 5 and none. That fits the wet days; on a light day the ratio shown is now about a tenth low.
