@@ -951,10 +951,9 @@ def short_runs(out, now, part, wanted=SINGLE):
                 except Exception as e:  # noqa: BLE001  the other maps don't wait for it
                     bad.append(f"{kind} {iso(r)}: {type(e).__name__}: {e}")
     for kind in SINGLE:
-        for r in held_short(out, kind):
-            if r <= newest - dt.timedelta(hours=12 * EARLIER):
-                for p in files(folder(out, r), kind):
-                    p.unlink()
+        for r in held_short(out, kind)[EARLIER:]:   # the newest that are here, so a run that can't be had costs none
+            for p in files(folder(out, r), kind):
+                p.unlink()
     for d in (out / "runs").glob("*"):
         if not any(d.iterdir()):
             d.rmdir()
@@ -1006,10 +1005,10 @@ def main(argv=None):
             except Exception as e:  # noqa: BLE001  one part failing must not stop the others
                 bad.append(name)
                 print(f"::error::{name} map not updated: {type(e).__name__}: {e}", file=sys.stderr)
+    list_runs(out, tidy=False)                      # so the list is right even if the job is stopped while it reads another run
     if a.only in (None, *SINGLE):
         for e in short_runs(out, now, part, [k for k in SINGLE if a.only in (None, k)]):
             print(f"::warning::an 06z or 18z run is left out: {e}", file=sys.stderr)
-    list_runs(out, tidy=False)                      # so the list is right even if the job is stopped while it reads an old run
     for kind in KINDS:                              # after all the newest ones
         if a.only in (None, kind) and kind not in bad:
             for e in earlier(out, now, kind, part[kind], was[kind]):

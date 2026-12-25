@@ -186,7 +186,7 @@ def test_two_06z_and_18z_runs_are_kept_beside_the_long_ones():
         assert look(utc(25, 12), utc(25, 6)) == ([], [[2506, 2418]] * 2) and not any(am.is_short(r) for _, r in read)       # here already: not read again
         broken.add(("total", utc(25, 18)))
         bad, got = look(utc(25, 12), utc(25, 18))
-        assert len(bad) == 1 and "gone" in bad[0] and got == [[2518, 2506], [2506]]                                         # one map failing keeps the other
+        assert len(bad) == 1 and "gone" in bad[0] and got == [[2518, 2506], [2506, 2418]]                                      # one map failing costs neither the other nor an older run
         broken.clear()
         assert look(utc(25, 12), utc(25, 18)) == ([], [[2518, 2506]] * 2)
         assert not am.folder(out, utc(24, 18)).exists() and not list((out / "track").glob("2026122418*"))

@@ -11,7 +11,7 @@ WHICH RUN. For each morning and model: the newest run posted that holds all of i
 never mixed inside a morning. Runs looked at: 00, 06, 12 and 18z (HRRR reaches 48 h, RRFS 84 h). A morning no run holds whole is null.
 OUR AVERAGE is made on the page from NBM, HRRR and RRFS of ONE run, the newest that all three have for that morning (three_way.py's rule); where that
 is not each model's own newest, those older values are under "avg". It uses RRFS's own snowfall, not the Utah chart, so it is not the logged start.
-ECMWF: the app's total snow (total.json, Utah ratio) at the resort's own point and stake height; Aspen Highlands, which has none, from the total map.
+ECMWF: the app's total snow (total.json, Utah ratio; 00z and 12z runs) at the resort's own point and stake height; Aspen Highlands, which has none, from the total map.
 WIND, for the page's lean: snow-weighted share of the day's wind from each of 8 directions, times how far it may move snow (nothing below 12 mph, all
 of LEAN from 30 mph). From storm.json's hours where they hold the whole morning and have snow; else ECMWF at 700 hPa every 6 h (600 hPa times 0.6 where 700 hPa is under the
 model's ground, HIGH), weighted by its own snow. Null: no snow to time the wind by.
@@ -148,9 +148,9 @@ def choose(posted, now, days):
 
 # ------------------------------------------------------------------ ECMWF: the app's own total snow
 def totals(data):
-    """[(run, total.json)] newest first, of the runs the app keeps."""
+    """[(run, total.json)] newest first, of the 00z and 12z runs the app keeps."""
     out = [json.loads(p.read_text()) for p in [data / "total.json", *(data / "runs").glob("*/total.json")] if p.exists()]
-    return sorted(((am.when(j["run"]), j) for j in out), key=lambda x: x[0], reverse=True)
+    return sorted(((r, j) for j in out if not am.is_short(r := am.when(j["run"]))), key=lambda x: x[0], reverse=True)
 
 
 def at_center(data, j, h, center):
