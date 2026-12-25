@@ -64,6 +64,27 @@ def test_the_way_home_goes_by_the_forecast():
     assert [go(x(v) | alone) for v in (0, 0.1, 0.6)] == ["unknown", "wet", "maybe"], "nor is HRRR alone"
 
 
+def test_a_second_look_at_the_way_home():
+    noon = NOW + 8.5 * H                                               # passing at 12:25; hours=-6.5 is a reading at 10:25
+    go = lambda f, state, temp=20, hours=-6.5, k="copper": ad.expect(k, f, {c: sensor(state, hours, temp) for c in ad.SPOTS[k][5]}, {}, None, noon, False)  # noqa: E731
+    assert [go(f, "Dry") for f in (x(0.6), x(0.6, 30), x(0.1), x(), x(1.0))] == ["maybe", "wet", "wet", "clear", "snow"], "a bare road takes much more snow"
+    assert [go(f, "Ice") for f in (x(0.6), x(0.6, 30), x(0.05), x(0, most=0.1), x(0, most=0.08), x())] == ["snow", "maybe", "maybe", "maybe", "clear", "clear"]
+    assert go(x(0.1), "Snow", 26) == go(x(0.1), "Snow", None) == "wet", "warm pavement, or none given"
+    assert go(x(0.6), "Dry", hours=-5.5) == "snow", "9:25 is too early to count"
+    assert go(x(0.6), "Dry", k="berthoud") == "snow" and go(x(0.1) | {"nbm": None, "both3": 0}, "Snow") == "wet", "no sensor of its own, or no NBM: as at 4 am"
+    with tempfile.TemporaryDirectory() as out, noaa(up=lambda m, r: r <= NOW - 1.5 * H):
+        d = ad.drive(out, NOW, lambda now: rows("Dry"))
+        assert d["sure"]["home"] == ad.SURE["home"] and set(d["sure"]) == {"up", "home", "estimated"} and not any(s["again"] for s in d["trips"]["CO070"]["home"]["spots"])
+        d = ad.drive(out, NOW + 7.6 * H, lambda now: rows("Dry", "2026-12-22 17:20:00"))
+        assert d["sure"]["home"] == ad.SURE["again"] and [s["again"] for s in d["trips"]["CABTP"]["home"]["spots"]] == [False, False, True, True, False, True, True] and not any(s["again"] for s in d["trips"]["CABTP"]["up"]["spots"])
+    whole = ad.together
+    def short(h, n):                                                   # NBM gone for the hour ending 1 pm only
+        return whole(h, {t: v for t, v in n.items() if t != "2026-12-22T20:00Z"})
+    with tempfile.TemporaryDirectory() as out, noaa(up=lambda m, r: r <= NOW - 1.5 * H), mock.patch.object(ad, "together", short):
+        d = ad.drive(out, NOW + 7.6 * H, lambda now: rows("Dry", "2026-12-22 17:20:00"))
+        assert any(s["again"] for s in d["trips"]["CO070"]["home"]["spots"]) and d["sure"]["home"].startswith("Less sure than usual"), "a gap in NBM is still said"
+
+
 def test_road_spots_never_share_a_grid_cell_with_a_summit():
     """app_light remembers cells by point name, and both read the same grid in one build."""
     import app_maps

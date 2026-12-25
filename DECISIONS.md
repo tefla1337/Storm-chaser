@@ -14,6 +14,7 @@ without new evidence, and name the line you're challenging when you do.
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
 ## 2026-12-25
+- PR 226 merged (decision card, "Merge it"): from late morning on a GO day the drive-home words use that morning's road sensors; the 4 am words stay.
 - PR 233 merged (decision card, "Merge once tests pass"): Utah's RRFS chart keeps its own snow ratio in Alta's next-morning number for now; whether ours replaces it is read once, by Apr 30 2027. → `research/PLAN.md` §27, `TODO.md`
 - The small cliffs go back on all eight storm maps ("I feel like we've lost some of the smaller cliffs"; decision card, "Yes, put them back"): the drawn midwinter snow no longer covers cliffs of about 10 feet or more. → `storm-maps` branch, `make/look/README.md`
 - PR 228 merged (decision card, "Turn it on once tests pass"): on a GO morning for Winter Park, Copper or A-Basin the 4 am message is the call, the leave time, the reason and a link to the GO-day page; if the page fails, the full message as before. → `pipeline/SCAN-EARLY.md` "The page"

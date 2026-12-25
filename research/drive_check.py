@@ -96,7 +96,8 @@ def score(first, last, cache, counts):
                 states = seen.get((s, f"{run + (f - 1) * H:%Y-%m-%d %H}"))
                 try:
                     h, n = max(0, total(s, f) - total(s, f - 3)), sum(x["nbm"][f"{g}"][s] for g in (f - 2, f - 1, f))
-                    hour = {"last3": n if up else h, "both3": min(h, n), "most3": max(h, n), "nbm": n, "temp": x["hrrr"][f"{f}"][s][1]}
+                    h, n = round(h, 2), round(n, 2)                      # as app_drive.py has them; so is the temperature
+                    hour = {"last3": n if up else h, "both3": min(h, n), "most3": max(h, n), "nbm": n, "temp": round(x["hrrr"][f"{f}"][s][1])}
                 except (KeyError, TypeError):
                     continue
                 if not states:
@@ -144,7 +145,7 @@ def main():
 if __name__ == "__main__":
     main()
 
-# RESULT (Dec 24 2026). "high" and "lower" are estimates of a hidden sensor, "not hidden" what that sensor itself would have given when it had a reading, then each high one.
+# RESULT (Dec 24 2026; "up" and "home" counted again Dec 25 with the forecast rounded as the page rounds it, which moved a few hours). "high" and "lower" are estimates of a hidden sensor, "not hidden" what that sensor itself would have given when it had a reading, then each high one.
 # SET: 2025-12-01 to 2026-03-07 and 2026-11-10 to 2026-12-23
 #   141 days, 67 with a snowy road
 #   up                     snow      764 hours: snow 630 (82%), wet 110 (14%), dry 24 (3%); 76% of all snowy hours
@@ -153,10 +154,10 @@ if __name__ == "__main__":
 #   up                     clear    2893 hours: snow 28 (1%), wet 167 (6%), dry 2698 (93%); 3% of all snowy hours
 #   up   Denver airports, NBM: caught 51 of 85 hours of snow; 8 false
 #   up   Denver airports, HRRR: caught 38 of 85 hours of snow; 7 false
-#   home                   snow      117 hours: snow 87 (74%), wet 21 (18%), dry 9 (8%); 42% of all snowy hours
-#   home                   maybe     233 hours: snow 82 (35%), wet 76 (33%), dry 75 (32%); 39% of all snowy hours
-#   home                   wet       399 hours: snow 20 (5%), wet 170 (43%), dry 209 (52%); 10% of all snowy hours
-#   home                   clear    3809 hours: snow 19 (0%), wet 383 (10%), dry 3407 (89%); 9% of all snowy hours
+#   home                   snow      126 hours: snow 88 (70%), wet 27 (21%), dry 11 (9%); 42% of all snowy hours
+#   home                   maybe     229 hours: snow 81 (35%), wet 73 (32%), dry 75 (33%); 39% of all snowy hours
+#   home                   wet       399 hours: snow 20 (5%), wet 168 (42%), dry 211 (53%); 10% of all snowy hours
+#   home                   clear    3804 hours: snow 19 (0%), wet 382 (10%), dry 3403 (89%); 9% of all snowy hours
 #   home Denver airports, NBM: caught 20 of 40 hours of snow; 8 false
 #   home Denver airports, HRRR: caught 22 of 40 hours of snow; 12 false
 #   high                   snow      357 hours: snow 300 (84%), wet 19 (5%), dry 38 (11%); 70% of all snowy hours
@@ -207,15 +208,15 @@ if __name__ == "__main__":
 #   86 days, 50 with a snowy road
 #   up                     snow      782 hours: snow 647 (83%), wet 111 (14%), dry 24 (3%); 93% of all snowy hours
 #   up                     maybe      73 hours: snow 32 (44%), wet 25 (34%), dry 16 (22%); 5% of all snowy hours
-#   up                     wet       483 hours: snow 9 (2%), wet 387 (80%), dry 87 (18%); 1% of all snowy hours
-#   up                     clear    1477 hours: snow 9 (1%), wet 65 (4%), dry 1403 (95%); 1% of all snowy hours
+#   up                     wet       485 hours: snow 9 (2%), wet 387 (80%), dry 89 (18%); 1% of all snowy hours
+#   up                     clear    1475 hours: snow 9 (1%), wet 65 (4%), dry 1401 (95%); 1% of all snowy hours
 #   up                     unknown     2 hours: snow 0 (0%), wet 0 (0%), dry 2 (100%); 0% of all snowy hours
 #   up   Denver airports, NBM: caught 44 of 100 hours of snow; 2 false
 #   up   Denver airports, HRRR: caught 42 of 100 hours of snow; 4 false
-#   home                   snow       52 hours: snow 39 (75%), wet 11 (21%), dry 2 (4%); 24% of all snowy hours
-#   home                   maybe     169 hours: snow 51 (30%), wet 77 (46%), dry 41 (24%); 31% of all snowy hours
-#   home                   wet       318 hours: snow 52 (16%), wet 137 (43%), dry 129 (41%); 32% of all snowy hours
-#   home                   clear    2251 hours: snow 22 (1%), wet 451 (20%), dry 1778 (79%); 13% of all snowy hours
+#   home                   snow       53 hours: snow 40 (75%), wet 11 (21%), dry 2 (4%); 24% of all snowy hours
+#   home                   maybe     170 hours: snow 50 (29%), wet 78 (46%), dry 42 (25%); 30% of all snowy hours
+#   home                   wet       322 hours: snow 52 (16%), wet 136 (42%), dry 134 (42%); 32% of all snowy hours
+#   home                   clear    2245 hours: snow 22 (1%), wet 451 (20%), dry 1772 (79%); 13% of all snowy hours
 #   home Denver airports, NBM: caught 13 of 61 hours of snow; 1 false
 #   home Denver airports, HRRR: caught 29 of 61 hours of snow; 7 false
 #   high                   snow      253 hours: snow 181 (72%), wet 20 (8%), dry 52 (21%); 75% of all snowy hours

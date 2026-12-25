@@ -2015,6 +2015,7 @@
          spots.<spot>.look {level, words, at, from} or null: the state's road report or a road camera; it stands before the sensor and is named
          spots.<spot>.now {state, temp, at, near} or null: the pavement sensor; near: where it is when it isn't at the spot itself. beside: that one, or the two either side
          look {closed, law} or null: the state's closures and traction law
+         Later the same morning the way home comes from the site's hourly data/drive.json instead: goLater()
        where: only in the worked example; on a real morning the storm map itself is asked (goWhere()). {general, maps {site: {map, day, wind, head, say, pic, note}}} or null: the storm map's own words, copied, never part of the pick; not its `care` (WARNINGS, above). note: only what
          is specific to this morning, such as a wind that turned after the map's
        avalanche {level, word, where} or null   unread [words] */
@@ -2085,15 +2086,30 @@
         return `<li><h4>${name}</h4><b>${estimated || now?.near ? "No sensor" : "No reading"}</b>${near.length ? `<p>Either side: ${near.map((x) => `${esc(x.near)} ${word(x)}`).join(", ")}, ${when(near.map((x) => x.at).sort()[0])}</p>` : estimated ? "<p>Either side: no reading</p>" : ""}</li>`;
       }).join("")}</ul>${rows.some(([k]) => r.spots?.[k]?.look?.level === "spots") ? `<p class="now">Patchy: icy, snowy or slushy spots.</p>` : ""}`;
   }
-  function goRoad(e, r) {
-    const trip = r.trips?.[e.pick.site],
-      rows = GO_ROAD.filter(([k]) => k !== "loveland" || e.pick.site === "SCEC2"),
-      /* the file's times are for its own start; another one: no time, and no surface expected */
-      timed = trip?.up?.leaveClock === e.pick.leave,
+  const goRows = (e) => GO_ROAD.filter(([k]) => k !== "loveland" || e.pick.site === "SCEC2");
+  function goHome(e, r) {
+    const rows = goRows(e),
       home = (k) => {
         const v = r.table?.[k]?.home;
         return v?.lo == null || v.hi == null ? "no reading" : goAmount(v.lo, v.hi);
       };
+    return `<dl>${rows.slice(1, 4).filter(([k]) => rows.length < 5 || k !== "berthoud").map(([k, name]) => `<div><dt>${name}</dt><dd>${home(k)}</dd></div>`).join("")}</dl>
+      <p class="now">${esc(r.trips?.[e.pick.site]?.home?.says || "The road: no reading.")}</p>`;
+  }
+  /* From late morning the site's own hourly drive.json knows what the sensors read since 9:30 ("again" in app_drive.py), and the way home is taken from it, once the page is drawn. */
+  async function goLater(e) {
+    const box = document.getElementById("gohome");
+    if (!box || e.day !== mtDay(Date.now())) return;
+    const x = await (await fetch("data/drive.json", { cache: "no-store", signal: AbortSignal.timeout(15000) })).json(),
+      home = x.trips?.[e.pick.site]?.home;
+    if (x.day === e.day && x.made > (e.road.made || e.asof) && x.table && home?.says && home.spots.some((s) => s.again))
+      box.innerHTML = `${goHome(e, x)}<p class="small">Updated ${mt(x.made, { hour: "numeric", minute: "2-digit" }).replace(" AM", " am").replace(" PM", " pm")} with this morning's road sensors.</p>`;
+  }
+  function goRoad(e, r) {
+    const trip = r.trips?.[e.pick.site],
+      rows = goRows(e),
+      /* the file's times are for its own start; another one: no time, and no surface expected */
+      timed = trip?.up?.leaveClock === e.pick.leave;
     return `${goNow(e, r)}
       <h3 class="home">Going up <span>snow falling in the hour from</span></h3>
       <div class="strip hrs">${GO_HOURS.map((h) => `<span>${h} am</span>`).join("")}</div>
@@ -2118,8 +2134,7 @@
         .join("")}
       ${rows.some(([k]) => r.table?.[k]?.hours?.some((h) => GO_HOURS.includes(h.hour) && h.word === "Maybe")) ? `<p class="small">Maybe: the models disagree.</p>` : ""}
       <h3 class="home">Driving home <span>snow, noon to 3 pm</span></h3>
-      <dl>${rows.slice(1, 4).filter(([k]) => rows.length < 5 || k !== "berthoud").map(([k, name]) => `<div><dt>${name}</dt><dd>${home(k)}</dd></div>`).join("")}</dl>
-      <p class="now">${esc(trip?.home?.says || "The road: no reading.")}</p>`;
+      <div id="gohome">${goHome(e, r)}</div>`;
   }
   /* The pick, and the resort that is just as good: one choice, for the map. */
   const goBoth = (e) => [e.pick, e.rival].filter((x) => x?.site),
@@ -2282,12 +2297,15 @@
   /* It needs nothing from the rest of the site's data, so it is drawn before that has loaded, and stays when that fails. */
   let goDrawn = false;
   function go() {
+    let e;
     goFile()
-      .then((e) => goPage(e))
+      .then((x) => goPage((e = x)))
       .catch(() => `<p class="loading">This morning's check didn't load.</p>`)
       .then((html) => {
         if (location.hash === "#go") $("#main").innerHTML = html;
-      });
+      })
+      .then(() => goLater(e))
+      .catch(() => {}) /* the 4 am words stay */;
     return `<p class="loading">Loading this morning's check</p>`;
   }
   /* On the morning itself, until the lifts have been open a while, the other pages say it is there. */
