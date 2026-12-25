@@ -151,7 +151,7 @@ gone = archive(full, **{IFS: {18: ["18"], 19: ["00", "18"]}})
 blind = shown(gone, drop=lambda t: t.hour in (2, 3))
 assert short(gone, late, blind) == [IFS] and "18z missing, not known whether posted" in "".join(check_cadence(gone, parse(late), blind)[0])
 dark = archive(full, **{m: {d: ["00", "06", "12", "18"] for d in (18, 19)} for m in CADENCE})
-assert short(dark, late, shown(dark)) == list(CADENCE)
+assert short(dark, late, shown(dark)) == [m for m in CADENCE if m != AIG]         # AIGEFS skips runs: unknown is a NOTE for it (below)
 # the logs are read only when a run is missing
 assert short(archive(full), late, lambda since: 1 / 0) == []
 
@@ -199,35 +199,43 @@ assert cf.posted_in(log) == [(m["id"], parse("2026-12-24T19:21:32Z"), None if i 
 was = cf.gh
 
 
-def fake_logs(path, jq, tries=3):
+def fake_logs(path, jq, tries=3, why=None):
     if "/workflows/flow.yml/runs?" in path:
         assert "created=>=2026-12-17T00:00:00Z" in path
         return "\n".join(map(str, range(100))) if "&page=1&" in path else "100\n101"
     n = int(path.split("/")[-2])
-    return str(n) if path.endswith("/jobs") else None if n == 100 else log
+    if path.endswith("/jobs"):
+        return str(n)
+    return why.append("gh exit 1: gone (HTTP 410)") if n == 100 else log
 
 
 cf.gh = fake_logs
 with contextlib.redirect_stdout(io.StringIO()) as told:
     got = cf.flow_checks(parse("2026-12-17T00:00:00Z"))
-assert "read 101 of 102 logs" in told.getvalue()
+assert "read 101 of 102 logs" in told.getvalue() and "mostly: gh exit 1: gone (HTTP 410)" in told.getvalue()
 assert set(got) == set(CADENCE) and {len(v) for v in got.values()} == {101}
-for answer, told_as in ((lambda path, jq, tries=3: None, "read 0 of 0 logs"),
-                        (lambda path, jq, tries=3: None if path.endswith("/logs") else fake_logs(path, jq), "read 0 of 102 logs")):    # the second: a token refused the logs
+refuse = lambda path, jq, tries=3, why=None: why.append("gh exit 1: refused")   # noqa: E731
+for answer, told_as in ((refuse, "read 0 of 0 logs"), (lambda path, *a, **k: (refuse if path.endswith("/logs") else fake_logs)(path, *a, **k), "read 0 of 102 logs")):
     cf.gh = answer
     with contextlib.redirect_stdout(io.StringIO()) as told:
         assert cf.flow_checks(parse("2026-12-17T00:00:00Z")) == {}
-    assert told_as in told.getvalue()
+    assert told_as in told.getvalue() and "mostly: gh exit 1: refused" in told.getvalue()
 cf.gh = was
-# a log that is not valid UTF-8 is still read: the real gh() against a stand-in `gh` command
+# the real gh() against stand-in `gh` commands: a log that is not valid UTF-8 is still read, by the gh that prints colour codes only when told to
+# (2.107: the runner read 0 of 124 logs on Dec 25 2026) and by an older one that does not know the flag; a failure gives its reason, no signed address
 with tempfile.TemporaryDirectory() as tmp:
     with open(os.path.join(tmp, "log"), "wb") as f:
-        f.write(b"\xff\xfe bad\n" + log[1:].encode())
-    with open(os.path.join(tmp, "gh"), "w") as f:
-        f.write(f"#!/bin/sh\ncat '{tmp}/log'\n")
-    os.chmod(os.path.join(tmp, "gh"), 0o755)
+        f.write(b"\xff\xfe bad \x1b[36;1m\n" + log[1:].encode())
     path, os.environ["PATH"] = os.environ["PATH"], tmp + os.pathsep + os.environ["PATH"]
-    assert cf.posted_in(cf.gh("x", None, tries=1)) == cf.posted_in(log) != []
+    for script, works in ((f"""case "$*" in *--allow-escape-sequences*) cat '{tmp}/log';; *) echo 'the response contains terminal escape sequences' >&2; exit 1;; esac""", True),
+                          (f"""case "$*" in *--allow-escape-sequences*) echo 'unknown flag: --allow-escape-sequences' >&2; exit 1;; *) cat '{tmp}/log';; esac""", True),
+                          ("echo 'gh: Forbidden (HTTP 403) https://x.example/log.txt?sig=SECRET' >&2; exit 1", False)):
+        with open(os.path.join(tmp, "gh"), "w") as f:
+            f.write(f"#!/bin/sh\n{script}\n")
+        os.chmod(os.path.join(tmp, "gh"), 0o755)
+        why = []
+        got = cf.gh("x", None, tries=1, why=why)
+        assert (cf.posted_in(got) == cf.posted_in(log) != [] and why == []) if works else (got is None and "HTTP 403" in why[0] and "SECRET" not in why[0]), (script, why)
     os.environ["PATH"] = path
 
 # a day is not counted until 18 h after its 18z: runs not yet due are never missing
@@ -236,14 +244,18 @@ assert short(archive(range(10, 21)) | {IFS: archive(full)[IFS]}, "2026-12-21T11:
 # old gaps clear after one full day
 gap = {IFS: {d: ["18"] for d in range(10, 19)}}
 assert short(archive(full, **gap), "2026-12-19T12:00:00Z") == [IFS] and short(archive(full, **gap), late) == []
-# AIGEFS is held to all four like the rest once any log can be read: only the logs can excuse a run
+# AIGEFS skips runs, so only a log that shows one of its missing runs posted makes it a failure; a run of unknown status is a NOTE. The others stay strict
 one = archive(full, **{AIG: {18: ["18"], 19: ["18"]}})
 some = lambda since: {IFS: [(parse("2026-12-19T04:17:00Z"), "2026121818")]}   # noqa: E731
-assert short(one, late, some) == [AIG]
-# no log readable at all (a refused token): AIGEFS as before Dec 24, under three on both of the last two days; the others as strict as ever; a warning
-assert short(one, late) == [] == short(archive(full, **{AIG: {17: ["00", "18"], 19: ["00", "18"]}}), late)
-assert short(archive(full, **{AIG: {18: ["00", "18"], 19: ["12", "18"]}}), late) == [AIG]
-assert short(archive(full, **{AIG: {18: ["18"], 19: ["18"]}, IFS: {18: ["18"], 19: ["18"]}}), late) == [IFS]
+caught = lambda since: {AIG: [(parse("2026-12-19T04:17:00Z"), "2026121818")]}   # noqa: E731
+few = archive(full, **{AIG: {18: ["00", "06", "18"], 19: ["00", "06", "12"]}})      # the red runs of Dec 25 2026
+for saved in (one, few):
+    for logs_read in ((), (some,)):                                                   # no log at all; some, none of which shows an AIGEFS run
+        lines, bad = check_cadence(saved, parse(late), *logs_read)
+        assert bad == [] and any(l.startswith("NOTE ") and AIG in l and "missing, not known whether posted" in l for l in lines), lines
+    assert short(saved, late, caught) == [AIG]
+both_short = archive(full, **{AIG: {18: ["18"], 19: ["18"]}, IFS: {18: ["18"], 19: ["18"]}})
+assert short(both_short, late) == [IFS] == short(both_short, late, lambda since: {WN2: [(parse("2026-12-19T04:17:00Z"), "2026121812")]})
 warned = lambda *a: [l for l in check_cadence(one, parse(late), *a)[0] if l.startswith("::warning::") and "NO FLOW LOG COULD BE READ" in l]   # noqa: E731
 assert len(warned()) == 1 and not warned(some)
 assert short(archive(full, **{WN2: {18: ["12"], 19: ["00"]}}), late) == [WN2]
@@ -251,9 +263,9 @@ assert short(archive(full, **{WN2: {18: ["12"], 19: ["00"]}}), late) == [WN2]
 assert short(archive([18, 19]), late) == [] and short({}, late) == []
 assert short(archive([17, 18, 19], **{IFS: {17: ["00"]}}), late) == []
 # a model the archive has never held is short once others have two full days; an unreadable archive fails
-none = {m: s for m, s in archive([17, 18, 19]).items() if m != AIG}
+none = {m: s for m, s in archive([17, 18, 19]).items() if m != IFS}
 lines, bad = check_cadence(none, parse(late))
-assert bad == [AIG] and any("Dec 19 0 of 4 (00z 06z 12z 18z missing, not known whether posted)" in l for l in lines)
+assert bad == [IFS] and any("Dec 19 0 of 4 (00z 06z 12z 18z missing, not known whether posted)" in l for l in lines)
 assert check_cadence(None, parse(late))[1] == ["runs saved"]
 
 # Utah charts: fewer than half verified in both of the last two runs read is an alarm; one bad run is not
