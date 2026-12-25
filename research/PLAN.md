@@ -2413,6 +2413,33 @@ The formula by a day's water: wet days are expected to run highest. No trim by a
 **Built in** `research/alta_trim.py`: `pull`, `counts`, `tries`, and `score`, which refuses without `--reviewed`. Tests: `pipeline/test_alta_trim.py`. **Order:** rules and script reviewed on another model; one run; the result, and the change if there is one, in the same PR.
 **Done Dec 24:** scored once at 64f4744. **CHANGED, 0.90** (95% 0.86 to 0.94): `TRIM` in `app_radar.py` (`research/backtest.md`, "The 15-day chart's snow ratio at Alta").
 
+## 24. What is missing from Utah's snow ratio formula at Alta? (rules fixed Dec 24 2026, 10:45 pm MT, before the loop past its first try and before any set-aside winter was read)
+
+**Why.** Aybars (Dec 24): "we gotta go deeper here to get closer to both the cause and the fix to add what's missing to the simple formula. I do think it's reasonable to not include snow compaction in snowfall numbers", then for the night: "Run some hill climb loops on the relevant goals and metrics". Section 23 took 10% off everywhere; this looks for the reason. **Gate:** the inches on the 15-day chart's Alta side.
+
+**Data.** Alta's Collins stake in 12-hour boards (4 am and 4 pm MST, University of Utah Hive, to Apr 2024), Nov to Apr, boards with 0.05"+ of water. Weather: Salt Lake City's balloons (Iowa State), the average of the two nearest a board's ends, read at heights above the stake. Snowbird's hourly gauge (SNOTEL 766) for when the water fell.
+**The water is the stake's own**, so only the ratio is judged.
+
+**The score.** The average miss a storm, in inches of snow against the stake: boards no more than 24 h apart are one storm, 0.30"+ of water in all. Each winter is scored by a fit that never saw it. **Start: 3.58" for Utah's formula as published, 3.48" with one trim for all storms** (what the chart does now, fitted on these winters: 0.957 on balloon weather).
+
+**Winters.** Tuning: the 13 that start in 2004, 2006, 2008, 2010, 2012, 2014, 2016 and 2018 to 2023 (312 storms). **Set aside: 2005, 2007, 2009, 2011, 2013, 2015, 2017.** Picked before any balloon was set beside a stake; nobody here has read the formula against the stake in them. What was seen: Alta's snow over water by winter, no weather beside it. Utah's own fit used some of these boards (its files start in 2004), which could only help the formula as published.
+
+**Seen on the tuning winters before these rules** (tables by weather and about 15 quick fits; not a blind start). The formula makes 13% too much snow on boards of 0.75"+ of water. Two things go with it: **a bend with temperature** (400 m above the stake: right near -16 C and below, 16% too little at -16 to -13, 17% too much at -8 to -6), where the formula is a straight line; and **water**, 8 to 15% denser for each doubling at the same temperature. Winters differ by no more than storms drawn by chance would (0.058 against 0.049, 18 in 100).
+
+**The loop.** One change at a time, each set against the best kept form, all in `TRIES` of `research/alta_ratio_fit.py` in the order made, failures too. **Kept** if the miss falls by 1%+ and the gain's 5th percentile, storms redrawn, is above 0. Stop after five tries in a row not kept, or 20. The first ten, named now: the bend at 400 m; the bend read at the stake, 800 m and 1,500 m; a bend at 2,400 m; new weights for the formula's two winds; humidity over the crest; wind direction; how unstable the air is; day board against night board; time of year; snow already falling on the board before.
+
+**Snow compaction.** A board is cleared every 12 h, so its snow has already settled for up to 12 h, and no record here undoes that. Aybars is fine leaving it out. So **the main line never uses the amount of water or a settling law.** They are tried on a second line, from the best main form, and the page says what leaving them out costs. The loop can't tell settling from other reasons for heavy boards to be dense; a standard settling law with its published constants (`settle()`), and whether snow that fell early in a board is denser than snow that fell late, say how much settling could explain.
+
+**The one read, on the seven set-aside winters.** Every form is fitted on the 13 and frozen in a commit first.
+- **HOLDS** if the main form's average miss is 5%+ smaller than Utah's with one trim (fitted on the 13), the 95% range of that gain leaves out 0, and at least 5 of 7 winters are closer. Otherwise **DOES NOT HOLD**: the 10% stays and the page says so.
+- **The water line** the same way, set against the main form. It is reported, not proposed.
+- By how the tuning winters behave, the first try alone would HOLD in about 90 of 100 sets of seven winters like them.
+
+**Then the chart's own weather.** The formula runs a few percent higher on GFS than on balloons, so a form that HOLDS gets one level for GFS, fitted on 2021-22 to 2023-24 with section 23's data and days, and is read once on 2024-25 and 2025-26 beside the 0.90 that is live. It must not miss by more there. Those two winters were read for section 23's trim, never for a bend; 37 storms can catch a bad miss, not prove a gain.
+
+**What comes of it.** Nothing goes live. If both reads pass, the change to `app_radar.py` is proposed to Aybars, who decides. It never goes on top of ALTA'S START (section 22): that starts from Utah's own lines. **Weak spots:** a balloon 25 km away in the valley, twice a day; one stake; the chart's models days ahead have temperature errors that a bend can magnify.
+**Order:** these rules and the script reviewed on another model; the loop; the forms frozen; the read; a second check of the numbers; the page (`research/backtest.md`).
+
 ## Order
 1. Done Dec 15: the archive probe; the Rendezvous Bowl record; the first extraction sample (result and next
    step on `research-data`, `extraction-sample/RESULT.md`); the Hours fill, which mostly failed
