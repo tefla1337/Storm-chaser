@@ -1103,11 +1103,13 @@ footer p {
   margin-left: auto;
 }
 .grid15 .n15 {
-  margin: 8px 0 0;
+  margin: 0;
   font-size: 12px;
+  text-align: center;
   color: var(--dim);
 }
 .grid15 .m15 b {
+  flex: none;
   font-size: 14px;
   color: var(--ink);
 }
@@ -1145,6 +1147,9 @@ footer p {
   .grid15 .days s {
     display: none;
   }
+  .grid15 .avg b {
+    font-size: 11.5px;
+  }
 }
 .grid15 .days b {
   display: block;
@@ -1157,13 +1162,13 @@ footer p {
   font-weight: 700;
 }
 .grid15 .n {
-  margin-top: 1px;
+  margin-top: 5px;
 }
 .grid15 .n .none {
   font-weight: 400;
   color: var(--dim);
 }
-.grid15 .n + .days {
+.grid15 .n15 + .days {
   margin-top: 10px;
 }
 .key15 {

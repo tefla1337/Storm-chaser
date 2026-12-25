@@ -1127,34 +1127,33 @@
         step = (v) => `s${FELL.filter((x) => x <= v).length}`,
         cells = (m, i) => m.map((v, k) => (v >= FELL[0] ? `<rect class="${step(v)}" x="${k + 0.03}" y="${i}" width=".94" height=".86"/>` : "")).join(""),
         /* the averages, each colored by the number it shows */
-        row = (n) => `<div class="d avg">${ave[n].map((v) => `<b class="${step(Math.round(v))}">${Math.round(v) || ""}</b>`).join("")}</div>`,
+        row = (n) => `<div class="d avg">${ave[n].map((v) => `<b class="${step(Math.round(v))}">${Math.round(v) ? `${Math.round(v)}"` : ""}</b>`).join("")}</div>`,
         /* how much of the width one note takes, and which line each goes on so that none covers another */
-        long = (100 * 162) / roomy(),
+        long = (100 * 205) / roomy(),
         notes = (n) => {
           const ends = [];
           return apart
             .filter((x) => x.n === n)
             .map(({ k, v, rest }) => {
               const left = (100 * k) / 16,
-                flip = left + long > 100,
-                from = flip ? left + 6.25 - long : left,
+                from = Math.min(left, 100 - long),
                 free = ends.findIndex((e) => e <= from),
                 up = free < 0 ? ends.length : free;
               ends[up] = from + long;
-              return `<p class="apart" style="--up:${up};${flip ? `right:${100 - left - 6.25}%` : `left:${left}%`}"><b>${Math.round(v)}"</b> here, others about ${Math.round(rest)}"</p><i class="apart" style="left:${left}%"></i>`;
+              return `<p class="apart" style="--up:${up};left:${from}%">${v > rest ? "Snowier" : "Drier"} than the other models</p><i class="apart" style="left:${left}%"></i>`;
             })
             .concat(ends.length ? `<s style="--up:${ends.length}"></s>` : "")
             .join("");
         };
       return `<div class="grid15">${month}${dates}${names
         .map((n) => {
-          return `<p class="m15"><i style="background:${COLOR[n]}"></i><b>${n}</b> ${r.members[n]} members, ${zrun(t)}<span>Top row: average, inches</span></p>
+          return `<p class="m15"><i style="background:${COLOR[n]}"></i><b>${n}</b> ${r.members[n]} members, ${zrun(t)}<span>Top row: average</span></p>
   <div class="notes">${notes(n)}</div>${row(n)}
   <svg viewBox="0 0 16 ${by[n].length}" preserveAspectRatio="none" role="img" aria-label="Snow each day in each of the ${r.members[n]} members of the ${n} ensemble">${by[n].map(cells).join("")}</svg>
-  <p class="n15">Members with 3" or more, of ${r.members[n]}</p><div class="d n">${days
+  <div class="d n">${days
     .map((_, k) => by[n].filter((m) => m[k] >= 3).length)
     .map((v) => `<b${v ? "" : ' class="none"'}>${v}</b>`)
-    .join("")}</div>`;
+    .join("")}</div><p class="n15">Members with 3" or more, of ${r.members[n]}</p>`;
         })
         .join("")}${dates}${month}</div>`;
     };

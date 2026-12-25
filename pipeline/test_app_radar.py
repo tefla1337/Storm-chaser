@@ -147,7 +147,7 @@ def test_the_page():
     assert 'class="apart"' not in got
     alone = {**runs(kept(30), None), "American": runs(kept(34), None)["American"]}
     odd = page(alone)
-    assert odd.count('<i class="apart"') == 4 and odd.count('<b>0"</b> here, others about 30"') == 2 and odd.count('<b>29"</b> here, others about 0"') == 2
+    assert odd.count('<i class="apart"') == 4 and odd.count(">Snowier than the other models<") == odd.count(">Drier than the other models<") == 2
     # the biggest cluster is counted, and a second only across a gap: 40 members at 20", then 11 at 80"
     assert its.count('class="most"') == 6                                                  # all in one spot
     two = {n: {now: {c: [[0] * 30 + [200 if k < m - 11 else 800] * 31 for k in range(m)] for c in ar.PLACES}} for n, m in ar.MEMBERS.items()}
@@ -162,7 +162,7 @@ def test_the_page():
         half = [int(x) for x in rng.integers(0, 30, 25)]
         even = half + [60 - x for x in half] + [30]
         its = page({n: {now: {c: [[0] * 30 + [x] * 31 for x in (even if m == 51 else even[10:25] + even[35:])] for c in ar.PLACES}} for n, m in ar.MEMBERS.items()})
-        assert its.count('<b class="s2">3</b>') == 6
+        assert its.count('<b class="s2">3"</b>') == 6
     # snow in every step: the boxes add up to the total, the first and last hours included, in winter and in summer time
     steady = {n: {c: [[round(i * (5 + k % 7)) for i in range(61)] for k in range(m)] for c in ar.PLACES} for n, m in ar.MEMBERS.items()}
     for run in ("2026-12-24T00:00Z", "2026-12-24T12:00Z", "2027-03-05T12:00Z", "2027-03-14T12:00Z", "2027-03-20T00:00Z", "2027-04-10T12:00Z"):
