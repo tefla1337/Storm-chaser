@@ -117,7 +117,6 @@ item when it's done (CLAUDE.md, "One home per fact").
 - [ ] **Mon Mar 15 2027 (first weekday of daylight time):** check the Aspen pages' clock in `obs` `aspen/log.csv`: "Last
       refreshed" was `last_modified` (UTC) minus 7 h in every fetch through Dec 21; minus 6 h means the page moved to MDT. Record it in
       `pipeline/aspen_stations.py`'s header ("Station facts") before any row after Mar 14 is scored (`IMPROVE.md`, Aspen item).
-- [ ] **Now (from Fri Dec 25 2026):** cron-job.org's freshness job needs a third time, 1:10 pm MT, so a missed 10 am update is emailed the same day; until then only GitHub's own cron, which it may skip, can see one (`pipeline/README.md`, "a missed one"). It is Aybars's account.
 - [ ] **Sun Jan 3 2027:** Short-range trial ends: review it (`pipeline/REVIEW.md`), reweigh `model-trust.md` "Inside 60
       hours" (at Copper and A-Basin, snow from the resort rows of the scorecard's "RRFS and HRRR at two points"; the runs since Dec 11 are filled in, but counted reports start Dec 15, so a cell reaches its 20 rows on Jan 3 only if no morning is missed), ask Aybars to renew, narrow or drop; empty `rrfs_sites` if dropped; cut the trial section of
       `SCAN.md` down to what survives.

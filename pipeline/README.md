@@ -127,7 +127,7 @@ job's History page shows every dispatch and GitHub's answer (204 = accepted).
 **Two written updates a day: a missed one (on since Dec 25 2026, first due 1 pm MT).** From `NO_BRIEF_FROM` (`rules_check.py`) the freshness check also fails when the newest update named in
 `live/overview.md` (`## Overall (YYYY-MM-DD)` = 10 am, `(YYYY-MM-DD, afternoon)` = 5:15 pm) is not the newest one due, 1 pm MT for the first and 8 pm for the second,
 and the web app says which update is missing and how old its words are, worked out in the browser. The 04:40 UTC dispatch sees a missed 5:15 pm. A missed 10 am needs a run after
-1 pm MT: the workflow's own 20:10 UTC cron, which GitHub may skip, so cron-job.org's freshness job needs that time too (`TODO.md`); without either, a missed 10 am is not emailed. A missed update is not filled in: the older
+1 pm MT: cron-job.org dispatches one at 20:10 UTC (added Dec 24 2026 on Aybars's yes); the workflow's own cron at that hour is the fallback. A missed update is not filled in: the older
 forecast stands. Claude's desktop app starts one catch-up run when it opens or the PC wakes
 ([docs, "Missed runs"](https://code.claude.com/docs/en/desktop-scheduled-tasks#missed-runs)); a late run is safe: each row carries its own
 time, and a late one never replaces an on-time number. Once `STANDING_START` is set (`score_forecasts.py` header, "Standing forecast") the scorecard lists every update missed or late.
