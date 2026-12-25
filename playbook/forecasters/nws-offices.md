@@ -31,6 +31,8 @@ Office-to-site mapping and archive URLs are in `playbook/sources.md`.
 |---|---|---|---|---|
 | utah-2019-11-25 (front) | SLC | Mountains 5–10", high end 14" (D-1) | Collins 10.5" | hit |
 | utah-2019-11-25 (main storm) | SLC | "1-3 feet" many mountain areas Wed – Fri night (D-1) | Collins 53.5" Nov 27–29 | low (above the top) |
+| jackson-2019-11-27 (main storm, D-2 → D-1) | RIW | 6–12" → 8–16" → 10–20" mountains, isolated 2 ft | Rendezvous 19" (archive Nov 30), 25" by RIW's own Fri–Sat report, 20" resort 24 h | hit (top of range or just over; early calls low) |
+| jackson-2019-11-27 (lead waves, D-0) | RIW | 4–8", locally 12" through Thu night | Rendezvous 14" (archive Nov 28–29) | low (marginal) |
 | jackson-2025-12-17 (Wed storm) | RIW | 8–14" above 8,500 ft in the Tetons/Gros Ventre/Winds, peaks 16–20" (D-1) | 5–8" JHMR, 5" Targhee | high (range-wide number vs. resort obs; Alan Smith's 2–5" was closer) |
 | jackson-2025-12-17 (Wed wind) | RIW | 700 mb winds 60–80 kt → surface gusts 50–60, 70–80 possible (D-1) | 90 mph tram top, 60 mph JH airport | ridge-top gusts above their surface-gust range, as expected for an exposed summit |
 | jackson-2025-12-24 (snow level) | RIW | "around 8,000 ft" (D-2), ~7,000 ft by Christmas sunrise (D-0) | Rain to ~9,000 ft JHMR, 9,500–10,000 ft elsewhere | low by 1,000–2,000 ft |
@@ -100,6 +102,7 @@ Office-to-site mapping and archive URLs are in `playbook/sources.md`.
 | utah-2020-01-08 (storm 2, D-1) | SLC | Mountains 7–15", locally higher; Winter Weather Advisory | Collins 24" / 1.16" in a day; Alta 25" in 24 h | low (×2.2); headline understated |
 | utah-2020-01-08 (cycle, D-4 → D-3) | SLC | GFS 3–5.5" water, "could exceed 6 feet" vs ECMWF ~1 ft (Jan 7); "potential of 3 to 6 feet" north and central mountains through Wed (Jan 8) | Collins 73" / 3.29" Jan 8–14; advisories only all week | hit (sided with the GFS range) |
 | utah-2020-01-08 (pattern, D-5 → D-4) | SLC | Brief high Wed, then a "caboose" storm Thu night – Fri | Dry Wed – Thu; Collins 15" Fri Jan 17 | hit |
+| utah-2020-02-05 (warm AR in NW flow, D-1 → D-0) | SLC | 10–20" Wasatch → 1–2 ft; pockets over 2" of water; higher density; advisory | Collins 33" / 5.52" (17%), Snowbird 29"; Big Cottonwood 12–18", Park City 9–13" | low in Little Cottonwood (×2.2 → ×1.8); elsewhere 7–18", mostly at or under the range; density right in kind; headline understated |
 | utah-2022-11-28 (D-0) | SLC | Lake band >80%, CAMs near-unanimous; central Wasatch upgraded to warning | Band formed, went to north/east Salt Lake Valley; Cottonwoods 14–15" | band yes, placement no; warning-level total reached anyway |
 | jackson-2026-03-10 (Thu wind, D-1) | RIW | 700 mb 50–90 kt; 40–60 mph gusts, isolated 70; 60–90% for >55 mph | Tram 69 mph by early Thu, 110 Surprise Pinnacle | hit |
 | utah-2026-04-02 (D-0) | SLC | Progressively colder storms; advisory 4–8" more through Fri AM | ~12" storm 2 | low end / slightly low |

@@ -62,6 +62,8 @@ and is unlikely to this season. Look at Targhee only once a Jackson trip is on. 
 
 ## Terrain opening after storms
 General order: see "Terrain opens in order" in `chase-rules.md`. `[yours]` (interview, Dec 12 2026)
+- Before the tram opens, check the lift list first and read the Mid and Base plots, not Rendezvous Bowl.
+  **observed** `[case:1 jackson-2019-11-27]`
 - The tram usually runs right away, but the terrain off it may be limited at first. Sublette
   (Aybars's favorite) opens fairly quickly, not always at first chair: some terrain below it needs
   mitigation. Hike-to upper terrain can take a while, sometimes until the next day. `[yours]`
