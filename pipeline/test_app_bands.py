@@ -1,0 +1,164 @@
+"""Tests for app_bands.py: python3 pipeline/test_app_bands.py   (no network, made-up fields)"""
+import datetime as dt
+import json
+import math
+import pathlib
+import sys
+import tempfile
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import app_bands as ab  # noqa: E402
+
+UTC = dt.timezone.utc
+NOW = dt.datetime(2026, 12, 25, 4, 20, tzinfo=UTC)
+T = lambda d, h: dt.datetime(2026, 12, d, h, tzinfo=UTC)  # noqa: E731
+FIXED = json.loads(ab.FIXED.read_text())
+
+
+def test_a_morning_is_12z_to_12z_and_the_first_is_under_way():
+    assert ab.mornings(NOW)[:2] == [T(24, 12), T(25, 12)] and len(ab.mornings(NOW)) == ab.MORNINGS
+    assert ab.mornings(T(25, 12))[0] == T(25, 12) and ab.mornings(T(25, 11))[0] == T(24, 12)
+
+
+def test_runs_that_hold_a_whole_morning():
+    assert ab.candidates(NOW, T(24, 12), "hrrr")[0] == T(24, 12)            # a run after it started misses its first hours
+    assert ab.candidates(NOW, T(25, 12), "hrrr")[:2] == [T(25, 0), T(24, 18)]
+    assert ab.candidates(NOW, T(26, 12), "hrrr") == []                      # 36 + 24 h is past HRRR's 48
+    assert ab.candidates(NOW, T(27, 12), "rrfs")[0] == T(25, 0) and ab.candidates(NOW, T(28, 12), "rrfs") == []      # 60 + 24 is RRFS's last hour, 84
+
+
+def test_the_files_a_morning_needs():
+    assert ab.hours("nbm", T(25, 0), T(25, 12)) == [18, 24, 30, 36]
+    assert ab.hours("hrrr", T(25, 0), T(25, 12)) == [12, 36]
+    assert ab.hours("rrfs", T(25, 12), T(25, 12)) == [24]                   # nothing to take away at the start
+
+
+def test_our_average_is_one_run_that_all_three_have():
+    late = {("rrfs", T(25, 0))}                                             # RRFS's 00z isn't up yet
+    got = ab.choose(lambda m, r, d: (m, r) not in late, NOW, ab.mornings(NOW))
+    assert got["nbm"][1] == T(25, 0) and got["rrfs"][1] == T(24, 18) and got["avg"][1] == T(24, 18)
+    assert got["hrrr"][2] is None and got["avg"][2] is None and got["nbm"][2] == T(25, 0)
+
+
+def reader():
+    r = ab.Reader(FIXED)
+    c = r.cells["hrrr"][0]
+    r.fields = {("hrrr", T(25, 0), 12): {c: .0127}, ("hrrr", T(25, 0), 36): {c: .0889}, ("rrfs", T(25, 12), 24): {c: .0254},
+                **{("nbm", T(25, 0), f): {c: .0254} for f in (18, 24, 30, 36)}}
+    return r, c
+
+
+def test_inches_from_run_totals_and_from_six_hour_amounts():
+    r, c = reader()
+    assert r.inches("hrrr", T(25, 0), T(25, 12), [c]) == [3.0]              # 3.5" by hour 36 less 0.5" by hour 12, meters in
+    assert r.inches("nbm", T(25, 0), T(25, 12), [c]) == [4.0]
+    r.fields["rrfs", T(25, 12), 24][c] = math.nan
+    for bad in (math.nan, 3.):                                              # missing, or 118"
+        r.fields["rrfs", T(25, 12), 24][c] = bad
+        try:
+            r.inches("rrfs", T(25, 12), T(25, 12), [c])
+        except ValueError:
+            continue
+        raise AssertionError(bad)
+
+
+def test_a_changed_grid_or_another_run_stops_it():
+    import numpy as np
+
+    class Head:
+        year, month, day, hour = 2026, 12, 25, 0
+    rows, cols, a, b, c, d = FIXED["grids"]["hrrr"]
+    lat, lon = np.zeros((rows, cols)), np.zeros((rows, cols))
+    lat[0, 0], lon[0, 0], lat[-1, -1], lon[-1, -1] = a, b + 360, c, d
+    r, was = ab.Reader(FIXED), ab.am.grib
+    try:
+        ab.am.grib = lambda _: (np.ones((rows, cols)), lat, lon, Head)
+        assert set(r.decode(("hrrr", T(25, 0), 12), b"").values()) == {1.0}
+        for key, move in ((("hrrr", T(24, 18), 12), 0), (("hrrr", T(25, 0), 12), .03)):
+            lat[0, 0] = a + move
+            try:
+                r.decode(key, b"")
+            except ValueError:
+                continue
+            raise AssertionError(key)
+    finally:
+        ab.am.grib = was
+
+
+def test_the_run_total_record_is_found_by_its_hours():
+    idx = "\n".join(["1:0:d=2026122500:ASNOW:surface:35-36 hour acc fcst:", "2:100:d=2026122500:ASNOW:surface:0-36 hour acc fcst:", "3:250:d=2026122500:TMP:surface:36 hour fcst:"])
+    was = ab.am.get
+    try:
+        ab.am.get = lambda url: idx.encode()
+        assert ab.span("hrrr", T(25, 0), 36) == (100, 249)
+        ab.am.get = lambda url: idx.replace("0-36 hour", "0-1 day").encode()
+        assert ab.span("rrfs", T(25, 0), 24) == (100, 249)
+        ab.am.get = lambda url: None
+        assert ab.span("rrfs", T(25, 0), 24) is None
+    finally:
+        ab.am.get = was
+
+
+def test_lean():
+    assert ab.lean([(20, 270, 0)]) is None
+    assert ab.lean([(12, 270, 5)])["q"] == [0] * 8                          # at 12 mph and under it moves nothing
+    got = ab.lean([(30, 270, 3), (40, 292.5, 1)])                           # 40 mph counts no more than 30; 292.5 is half west, half northwest
+    assert got["q"] == [0, 0, 0, 0, 0, 0, .525, .075] and got["mph"] == 32 and 270 < got["dir"] < 292
+    assert ab.lean([(30, 350, 1), (30, 10, 1)])["dir"] in (0, 360)
+
+
+def test_summit_wind_only_when_it_holds_the_whole_morning():
+    hours = [{"t": ab.am.iso(T(25, 12) + dt.timedelta(hours=k)), "mph": 20, "dir": 270, "snow": .1} for k in range(24)]
+    storm = {"maps": {"snowbird": {"hours": hours}}}
+    assert len(ab.summit(storm, "altabird", T(25, 12))) == 24 and ab.summit(storm, "jackson", T(25, 12)) is None and ab.summit(None, "jackson", T(25, 12)) is None
+    hours[5]["snow"] = None
+    assert ab.summit(storm, "altabird", T(25, 12)) is None
+
+
+def test_ecmwf_takes_the_newest_run_that_starts_in_time():
+    def run(r, rise):
+        return r, {"frames": [{"h": h} for h in range(6, 361, 6)], "sites": {"JHRV": [[h * rise] for h in range(6, 361, 6)]}}
+    old = [run(T(25, 0), .1), run(T(24, 12), .2)]
+    jh = FIXED["maps"]["jackson"]
+    assert ab.ecmwf(None, old, T(25, 12), jh)[0] == T(25, 0)
+    r, four = ab.ecmwf(None, old, T(24, 12), jh)                            # starts with the run: hour 0 is no snow
+    assert r == T(24, 12) and [round(x, 1) for x in four] == [1.2] * 4
+    assert ab.ecmwf(None, old, T(24, 0), jh) is None
+
+
+def test_the_whole_file():
+    class Fake(ab.Reader):
+        def posted(self, model, run, start):
+            return not (model == "rrfs" and run == T(25, 0))
+
+        def load(self, keys):
+            self.fields = {k: dict.fromkeys(self.cells[k[0]], (.0254 if k[0] == "nbm" else k[2] * .00254) if k[1] == T(25, 0) else .0127) for k in keys}
+    site = pathlib.Path(tempfile.mkdtemp())
+    (site / "data").mkdir()
+    sites = [m["site"] for m in FIXED["maps"].values() if m["site"]]
+    from PIL import Image
+    Image.new("RGB", (400, 400), (0, 0, 0)).save(site / "data" / "t.png")
+    (site / "data" / "total.json").write_text(json.dumps({"run": "2026-12-25T00:00Z", "w": -115, "n": 45, "step": .05, "frames": [{"h": h, "img": "t.png"} for h in range(6, 361, 6)],
+                                                          "sites": {s: [[h / 6] for h in range(6, 361, 6)] for s in sites}}))
+    asked = []
+
+    def wind(run, h, maps):
+        asked.append((run, h))
+        return dict.fromkeys(maps, [10., 0.])                               # from the west, 22 mph
+    j = json.loads(json.dumps(ab.build(site, NOW, Fake(FIXED), wind), allow_nan=False))
+    b = j["maps"]["jackson"]
+    assert j["ends"][:2] == ["2026-12-25T12:00Z", "2026-12-26T12:00Z"] and len(j["maps"]) == 8
+    assert b["r"]["nbm"][1] == "2026-12-25T00:00Z" and b["avg"]["r"][1] == "2026-12-24T18:00Z" and b["avg"]["r"][2] is None
+    assert b["p"]["nbm"][0][3][1] == 4 and b["avg"]["k"]["1"]["nbm"][0] == 2                                                 # newest run alone; the shared run in the average
+    assert b["p"]["hrrr"][0][3][2] is None and b["s"]["hrrr"][1] == 2.4
+    assert b["p"]["ecmwf"][0][3][1] == 4 and b["p"]["ecmwf"][0][3][0] is None and b["wind"][0] is None
+    assert b["wind"][1]["dir"] == 270 and b["wind"][1]["mph"] == 22 and j["maps"]["copper"]["wind"][1]["mph"] == 13                # 600 hPa times 0.6
+    assert j["maps"]["highlands"]["stake"] is None and j["maps"]["highlands"]["wind"][1] is None                              # no snow on the map there
+    assert len(asked) == len(set(asked))
+
+
+if __name__ == "__main__":
+    for name, f in list(globals().items()):
+        if name.startswith("test_"):
+            f()
+            print("ok", name)

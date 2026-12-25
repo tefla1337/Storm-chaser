@@ -94,6 +94,13 @@ jobs:
         timeout-minutes: 3
         run: python3 main/pipeline/app_runs.py site
 
+      # Each model's snowfall around the mapped mountains, for the storm maps' Forecast snow view. Any trouble keeps the last file, whose age the maps show.
+      - name: Snow bands for the storm maps
+        id: bands
+        continue-on-error: ${{ github.event_name != 'pull_request' }}
+        timeout-minutes: 3
+        run: python3 main/pipeline/app_bands.py site
+
       # A page that can't draw is never published: the last good one stays up, and after 8 h it says it is old.
       - name: Open every tab
         timeout-minutes: 5
@@ -142,11 +149,12 @@ jobs:
           path: site
 
       - name: Say so if the maps failed
-        if: steps.maps.outcome == 'failure' || steps.storm.outcome == 'failure' || steps.runs.outcome == 'failure' || steps.drawn.outcome == 'failure'
+        if: steps.maps.outcome == 'failure' || steps.storm.outcome == 'failure' || steps.runs.outcome == 'failure' || steps.bands.outcome == 'failure' || steps.drawn.outcome == 'failure'
         run: |
           if [ "${{ steps.maps.outcome }}" = failure ]; then echo "::error::a map could not be updated; the page still shows the last good one with its run time"; fi
           if [ "${{ steps.storm.outcome }}" = failure ]; then echo "::error::the storm maps could not be copied in; the page has no links to them this hour"; fi
           if [ "${{ steps.runs.outcome }}" = failure ]; then echo "::error::the open and groomed runs could not be updated; the storm maps show older ones with their day"; fi
+          if [ "${{ steps.bands.outcome }}" = failure ]; then echo "::error::the snow bands could not be updated; the storm maps keep the last ones with their age"; fi
           if [ "${{ steps.drawn.outcome }}" = failure ]; then echo "::error::a map on the published page doesn't draw: see \"Draw every map\""; fi
           exit 1
 
