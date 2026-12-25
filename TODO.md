@@ -109,7 +109,7 @@ item when it's done (CLAUDE.md, "One home per fact").
          the scorer; tables not yet re-run, no statement uses them); GEM wet at Targhee is the model's own terrain.
 - [ ] **After the next weekly `climo` build (on Dec 24 the branch ended at Dec 20):** fill in what fell at Collins for the Dec 22 and Dec 23 report mornings in `research/backtest.md`, "Four flow
       claims", "This season so far" (`climo` branch, rows dated Dec 21 and 22). An illustration: no result changes.
-- [ ] **First GO day with the page (`#go`):** was it up when the message came, how long did `early_page.py` take, did the stake cuts show the marks, and which part went unused? `pipeline/SCAN-EARLY.md`, "The page".
+- [ ] **First GO day with the page (`#go`):** was it up when the message came, how long did `early_page.py` take, did the stake cuts show the marks, and which part went unused? `pipeline/SCAN-EARLY.md`, "The page". Then take the Dec 22 worked example out of `app/` (`go-dec22*`, `drive-dec22.json` and the code only it uses).
 - [ ] **First GO day the early check runs** (Claude; on since Dec 23 2026, 3:40 am MT daily): was the message there by 3:55, and did it say anything he used? Steps: `pipeline/SCAN-NOTES.md`, "Early check".
 - [ ] **When a stake has 10 readable mornings in `live/stakes.csv` read at the check (`writer` ending `/5am`), at least 3 of them with 3"+ reported (each stake on its own):** set `(low+high)/2` beside that morning's report in `live/reported.csv` (same marks as `research/stake_test.py`: 80% within 1", or 20% from 5" up, on all and on the snowy ones, 3"+ reported). Passes: drop "experimental" for that stake only. Fails: take its reading out.
 - [ ] **Mon Dec 28:** verify `live/jackson-2026-12-25` (Fri–Sun mornings; fallback Tue Dec 29).

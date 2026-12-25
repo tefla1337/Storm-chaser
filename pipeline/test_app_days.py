@@ -286,6 +286,9 @@ def test_the_go_page():
     assert not re.search(r"untested|never tested|our guess|reasoned guess|rough guess|how often|keep a partner|can slide|trap you|\bcare\b", page + example + text("day") + text("basin"), re.I)
     assert "You drove it: snow-covered in stretches from downtown Denver to Copper." in text("day")
     assert not any(re.search("cotrip|check the road", out[k], re.I) for k in out if isinstance(out[k], str)) and "cotrip" not in js[js.index("  function goDrive"):js.index("  /* ---- start")].lower()
+    # its styles are its own: the storm track's Play button is `btn go`, and other pages' text is `.says`
+    css = (HERE.parent / "app" / "app.css").read_text(encoding="utf-8")
+    assert not re.search(r"\.go(?![\w-])", css) and 'class="tell"' not in js[:js.index("  const goSpan =")] and "class=\"says" not in page
     ski = lambda k: " ".join(text(k).split())[" ".join(text(k).split()).index("How it'll ski"):]
     assert "Lifts not open yet lift list from Dec 23 Winter Park Panoramic, Eagle Wind, Iron Horse, Challenger Copper" in ski("day") and "Feels −20° typical hour −29° at 9 am −10° typical hour −15° at 3 pm −19° typical" in ski("day")
     assert "Could be on hold A-Basin Lenawee, Pallavicini: possible, around 3\u00a0pm Winter Park, Copper: no wind holds expected." in flat_nb("day")

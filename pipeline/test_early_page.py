@@ -108,8 +108,8 @@ def test_a_whole_page():
         main = make(d)
         from PIL import Image
         Image.new("RGB", (900, 700), "white").save(d / "shot.png")
-        page, notes = ep.build(d, main, NOW, WORDS, [f"CO070={d / 'shot.png'}@100,100,480,320", f"CABTP={d / 'shot.png'}@800,600,480,320", "nonsense"])
-    assert len(notes) == 2 and all(n.startswith("picture left out") for n in notes), notes
+        page, notes = ep.build(d, main, NOW, WORDS, [f"CO070={d / 'shot.png'}@100,100,480,320", f"CABTP={d / 'shot.png'}@800,600,480,320", "nonsense", f"CABTP={d / 'shot.png'}@0,0,900,700"])
+    assert len(notes) == 3 and all(n.startswith("picture left out") for n in notes), notes
     r = {x["site"]: x for x in page["resorts"]}
     assert [x["site"] for x in page["resorts"]] == ["CABTP", "CO070", "SCEC2"] and r["CO070"]["stake"] == {"in": [5, 6], "since": None} and r["CABTP"]["stake"] is None
     assert base64.b64decode(r["CO070"]["pic"].split(",")[1])[:2] == b"\xff\xd8" and "pic" not in r["CABTP"]
@@ -153,6 +153,33 @@ def test_the_words_are_checked_and_never_block():
     assert check(ok) == [] and "has 3 words" in check("only three words")[0]
     assert "look at the road" in check(ok + " Check COtrip first.")[0] and "generic" in check(ok, ski="Be careful out there.")[0]
     assert "nowhere on the page: 9\"" in check(ok + ' 9"')[0] and "dash" in check(ok + " snow — cold")[0]
+
+
+def test_finish_refuses_what_would_not_be_this_mornings_page():
+    """Words that can't be drawn, or an earlier morning's readings: no file and exit 1, so that the whole message goes out and not a bare link."""
+    with tempfile.TemporaryDirectory() as x:
+        d, out, run = pathlib.Path(x), pathlib.Path(x) / "out.json", ep.run
+        main = make(d)
+        ep.run = lambda *a: {}
+        try:
+            def go(words, now=NOW):
+                out.unlink(missing_ok=True)
+                ep.put(d / "words.json", words)
+                return ep.finish(d, now, False, main, [], out), out.exists()
+            assert go(WORDS) == (1, False)                                                    # no `start` known
+            ep.put(d / "morning.json", "2026-12-22")
+            assert go(WORDS) == (0, True) and go(WORDS, NOW + dt.timedelta(days=1)) == (1, False)
+            for bad in ([], {"site": "SMASS"}, WORDS | {"call": "MAYBE"}, WORDS | {"read": [1]}, WORDS | {"read": {"a": 1}}, WORDS | {"ski": ["Cold."]}):
+                assert go(bad) == (1, False), bad
+            assert go(WORDS | {"call": "go", "read": "\n\n".join(WORDS["read"])}) == (0, True)
+            page = json.loads(out.read_text(encoding="utf-8"))
+            assert page["pick"]["call"] == "GO" and page["read"] == WORDS["read"]
+            gate, ep.ec.gate = ep.ec.gate, lambda *a: ("no GO covers today", {})             # a `start` that stops at the gate still clears the folder
+            ep.start(d, NOW, True, main)
+            ep.ec.gate = gate
+            assert not any((d / f"{n}.json").exists() for n in (*ep.PARTS, "words", "morning", "drive/drive"))
+        finally:
+            ep.run = run
 
 
 def test_only_a_colorado_call_on_the_near_three_gets_a_page():

@@ -20,7 +20,7 @@ def test_what_counts_as_drawn():
     assert ao.wrong(ok, "", "wyoming") == "another tab opened in its place"
     assert ao.wrong(ok, STOPPED, "utah") == "a script stopped: Uncaught TypeError: a is not a function"
     assert ao.wrong(LOADING, "", "utah").startswith("still loading") and ao.wrong("", "cannot open display", "utah") == "no page came back: cannot open display"
-    assert ao.wrong('<main id="main"><section class="band go"><h1>x</h1></section></main>', "", ao.GO) is None and ao.wrong(DRAWN, "", ao.GO) == "the page didn't draw"
+    assert ao.wrong('<main id="main"><section class="band goday"><h1>x</h1></section></main>', "", ao.GO) is None and ao.wrong(DRAWN, "", ao.GO) == "the page didn't draw"
     assert ao.wrong(NAV.format("utah") + '<h1>Bar</h1><main id="main"></main>', "", "utah") == "no heading in it"
 
 

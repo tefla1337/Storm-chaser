@@ -1357,7 +1357,7 @@ h1.long {
   border: 0;
 }
 .radar .wide {
-  grid-column: 1 / -1;
+  grid-column: 2 / -1;
 }
 .radar p {
   margin: 0;
@@ -1861,40 +1861,40 @@ h1.long {
 }
 
 /* ---- the morning of a GO day (#go): read half awake, on a phone ---- */
-.go {
+.goday {
   max-width: 640px;
   margin: 0 auto;
   padding: 16px;
 }
-.go.panel {
+.goday.panel {
   max-width: none;
   padding: 14px max(16px, calc((100vw - 608px) / 2));
 }
-.go .stamp {
+.goday .stamp {
   margin: 0 0 6px;
   color: var(--dim);
   font-size: 15px;
 }
-.go h1 {
+.goday h1 {
   font-size: 34px;
   display: flex;
   align-items: center;
   gap: 10px;
 }
-.go h1 .sign {
+.goday h1 .sign {
   font-size: 24px;
 }
-.go .why {
+.goday .why {
   margin: 8px 0 0;
   line-height: 1.35;
 }
-.go .why b {
+.goday .why b {
   display: block;
   font-size: 26px;
   font-weight: 800;
   line-height: 1.2;
 }
-.go .rival {
+.goday .rival {
   display: flex;
   gap: 12px;
   align-items: center;
@@ -1902,24 +1902,24 @@ h1.long {
   padding-left: 12px;
   margin: 12px 0 0;
 }
-.go .rival .btn {
+.goday .rival .btn {
   flex: none;
 }
-.go .rival p {
+.goday .rival p {
   margin: 0;
   line-height: 1.4;
 }
-.go .btn {
+.goday .btn {
   display: inline-flex;
   align-items: center;
   border-color: var(--link);
   text-decoration: none;
 }
-.go h3 {
+.goday h3 {
   font-size: 15px;
   margin: 0;
 }
-.go h3 span {
+.goday h3 span {
   font-weight: 400;
   color: var(--dim);
 }
@@ -1945,18 +1945,18 @@ h1.long {
 .g3.names > .on {
   border-color: light-dark(#0b7a43, #1c9a5b);
 }
-.go .top {
+.goday .top {
   font-size: 20px;
   margin: 14px 0 0;
 }
-.go .top span {
+.goday .top span {
   font-size: 15px;
   font-weight: 400;
   color: var(--dim);
 }
-.go .where > summary em,
-.go .drove em,
-.go .top em {
+.goday .where > summary em,
+.goday .drove em,
+.goday .top em {
   display: inline-block;
   padding: 2px 7px;
   border-radius: 4px;
@@ -1973,31 +1973,31 @@ h1.long {
   font-size: 20px;
   line-height: 36px;
 }
-.go .deep + .small,
-.go .pics + .small {
+.goday .deep + .small,
+.goday .pics + .small {
   margin: 0;
 }
 /* a stake's picture: only ever on our own machine */
-.go .deep img {
+.goday .deep img {
   aspect-ratio: 3 / 2;
   object-fit: cover;
   margin-top: 6px;
   border-radius: 4px;
 }
-.go .read {
+.goday .read {
   margin: 10px 0 0;
   font-size: 16px;
 }
-.go .read p {
+.goday .read p {
   margin: 0 0 10px;
   line-height: 1.45;
 }
-.go details {
+.goday details {
   margin: 0;
   padding: 0;
   border: 0;
 }
-.go summary {
+.goday summary {
   min-height: 0;
   padding: 12px 0 8px;
   color: var(--dim);
@@ -2010,7 +2010,7 @@ h1.long {
 .g3.names.left {
   font-size: 14.5px;
 }
-.go .left h3 {
+.goday .left h3 {
   font-size: 14px;
   white-space: nowrap;
   line-height: 24px;
@@ -2050,86 +2050,86 @@ h1.long {
 .g3 .sure {
   background: var(--indigo);
 }
-.go .say {
+.goday .say {
   font-size: 19px;
   font-weight: 700;
   line-height: 1.3;
   margin: 8px 0 10px;
 }
-.go .small {
+.goday .small {
   margin: 12px 0 0;
 }
-.go .strip + .small {
+.goday .strip + .small {
   margin-top: 6px;
 }
-.go p {
+.goday p {
   line-height: 1.4;
 }
-.go .hd {
+.goday .hd {
   display: flex;
   justify-content: space-between;
   align-items: center;
 }
-.go .tell {
+.goday .tell {
   margin: 0 0 10px;
 }
-.go .chips {
+.goday .chips {
   margin: 8px 0 6px;
   padding: 0;
   border: 0;
 }
-.go .btn + p {
+.goday .btn + p {
   margin: 12px 0 0;
 }
 /* How it'll ski */
-.go.ski {
+.goday.ski {
   display: block;
 }
-.go.ski .home {
+.goday.ski .home {
   margin-top: 16px;
 }
-.go .lifts li {
+.goday .lifts li {
   display: grid;
   grid-template-columns: 96px 1fr;
   padding: 3px 0;
 }
-.go.ski small b {
+.goday.ski small b {
   font-size: inherit;
 }
-.go .wind {
+.goday .wind {
   margin-bottom: 3px;
 }
-.go .wind .may {
+.goday .wind .may {
   background: light-dark(#9fd3cd, #2c6a64);
 }
-.go .wind .sure {
+.goday .wind .sure {
   background: light-dark(#0f6b62, #4fb3a8);
 }
-.go .lifts {
+.goday .lifts {
   list-style: none;
   margin: 2px 0 0;
   padding: 0;
   font-size: 16px;
   line-height: 1.35;
 }
-.go .hold {
+.goday .hold {
   margin: 8px 0 0;
 }
-.go .where {
+.goday .where {
   margin-top: 14px;
   border-top: 1px solid var(--line);
 }
-.go .where > summary {
+.goday .where > summary {
   color: inherit;
   font-size: 20px;
 }
 /* The road now: one sensor's word a spot, in colors that are not the snowfall's */
-.go .surf {
+.goday .surf {
   list-style: none;
   margin: 4px 0 0;
   padding: 0;
 }
-.go .surf li {
+.goday .surf li {
   display: grid;
   grid-template-columns: 124px 80px 1fr;
   align-items: center;
@@ -2137,11 +2137,11 @@ h1.long {
   padding: 4px 0;
   border-bottom: 1px solid var(--line);
 }
-.go .surf h4 {
+.goday .surf h4 {
   margin: 0;
   font-size: 15px;
 }
-.go .surf b {
+.goday .surf b {
   padding: 2px 0;
   border: 1px dashed var(--dim);
   border-radius: 4px;
@@ -2149,69 +2149,69 @@ h1.long {
   font-size: 14px;
   line-height: 1.3;
 }
-.go .surf span,
-.go .surf p {
+.goday .surf span,
+.goday .surf p {
   font-size: 14px;
   line-height: 1.3;
   color: var(--dim);
 }
-.go .surf p {
+.goday .surf p {
   grid-column: 1 / -1;
   margin: 3px 0 0;
 }
-.go .exp .dry,
-.go .surf .dry {
+.goday .exp .dry,
+.goday .surf .dry {
   border: 1px solid transparent;
   background: light-dark(#e6dcc3, #574c36);
 }
-.go .exp .wet,
-.go .surf .wet {
+.goday .exp .wet,
+.goday .surf .wet {
   border: 1px solid transparent;
   background: light-dark(#0f6b62, #14766c);
   color: #fff;
 }
-.go .exp .spots,
-.go .surf .spots {
+.goday .exp .spots,
+.goday .surf .spots {
   border: 1px solid transparent;
   background: light-dark(#c9d8f5, #6f8fc4);
   color: #10131f;
 }
-.go .exp .maybe {
+.goday .exp .maybe {
   border: 1px dashed var(--ink);
 }
-.go .exp .snow,
-.go .surf .snow {
+.goday .exp .snow,
+.goday .surf .snow {
   border: 1px solid #191530;
   background: #fff;
   color: #191530;
 }
-.go .surf .ice {
+.goday .surf .ice {
   border: 1px solid transparent;
   background: #b3206f;
   color: #fff;
 }
 /* The road, top to bottom in driving order: one box an hour */
-.go .pl {
+.goday .pl {
   margin: 8px 0 0;
 }
 /* the surface expected as he passes: a tag in the sensor's colors, apart from the boxes of falling snow */
-.go .exp {
+.goday .exp {
   margin: 1px 0 4px;
   font-size: 14px;
   line-height: 1.3;
 }
-.go .exp b {
+.goday .exp b {
   display: inline-block;
   padding: 0 7px;
   border: 1px dashed var(--dim);
   border-radius: 4px;
 }
-.go .strip {
+.goday .strip {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 2px;
 }
-.go .strip > * {
+.goday .strip > * {
   min-height: 38px;
   display: grid;
   align-content: center;
@@ -2221,90 +2221,90 @@ h1.long {
   line-height: 1.15;
   background: light-dark(#e8e6f1, #2a263b);
 }
-.go .strip small {
+.goday .strip small {
   font-size: 13px;
   font-weight: 400;
   letter-spacing: -0.03em;
   white-space: nowrap;
 }
-.go .strip.hrs {
+.goday .strip.hrs {
   margin-top: 0;
 }
-.go .strip.hrs > * {
+.goday .strip.hrs > * {
   min-height: 0;
   background: none;
 }
-.go .strip .l {
+.goday .strip .l {
   background: light-dark(#d5e4ef, #263a50);
 }
-.go .strip .s {
+.goday .strip .s {
   background: light-dark(#a9cce4, #2f5d85);
 }
-.go .strip .h {
+.goday .strip .h {
   background: light-dark(#2f6fa8, #a9d4f2);
   color: light-dark(#fff, #10202e);
 }
-.go .strip .on {
+.goday .strip .on {
   outline: 2px solid var(--ink);
   outline-offset: -2px;
 }
-.go .now {
+.goday .now {
   margin: 2px 0 0;
   font-size: 14px;
   line-height: 1.3;
 }
-.go .home {
+.goday .home {
   margin: 12px 0 0;
   font-size: 18px;
 }
-.go dl {
+.goday dl {
   margin: 0;
 }
-.go dl div {
+.goday dl div {
   display: flex;
   justify-content: space-between;
   padding: 3px 0 1px;
   border-bottom: 1px solid var(--line);
 }
-.go dd {
+.goday dd {
   margin: 0;
   font-weight: 700;
 }
-.go dl + .now {
+.goday dl + .now {
   margin-top: 6px;
 }
-.go .now + details {
+.goday .now + details {
   margin-top: 6px;
 }
-.go .mh {
+.goday .mh {
   font-size: 18px;
 }
-.go .mh + p {
+.goday .mh + p {
   margin: 4px 0 10px;
 }
-.go img {
+.goday img {
   display: block;
   width: 100%;
   height: auto;
   border-radius: 6px;
 }
-.go img + .small {
+.goday img + .small {
   margin: 4px 0 0;
 }
-.go > .av {
+.goday > .av {
   margin-top: -14px;
 }
-.go .av {
+.goday .av {
   display: flex;
   gap: 12px;
   align-items: center;
   margin-bottom: 16px;
 }
-.go .av p {
+.goday .av p {
   margin: 0;
   line-height: 1.35;
 }
-.go .av + h3 + .small {
+.goday .av + h3 + .small {
   margin-top: 2px;
 }
 
@@ -2317,7 +2317,7 @@ h1.long {
   background: var(--panel);
   color: inherit;
 }
-.go .embed iframe {
+.goday .embed iframe {
   display: block;
   width: 100%;
   height: 0;

@@ -18,7 +18,7 @@ FINISH adds what a script can't: words.json {call, site, why, read [two paragrap
                  missing: nothing is said. words.json may hold "rival": null to leave it out, or a sentence of its own.
   the stakes     live/stakes.csv: this morning's rows by eye less last evening's, as "The stake" says (this low less that high, to this high less that low)
   pictures       cut out of this run's own screenshots, WIDE pixels across, and kept inside live/early.json: one file, so a picture can never belong to another morning
-It always writes the page if there is a pick: a rule broken by the words is printed, not fatal, because at 3:50 a page with a long paragraph beats none.
+It writes no page (NO PAGE, exit 1) from words that can't be drawn or from another morning's readings. Otherwise it always does: a rule broken by the words is printed, not fatal, because at 3:50 a page with a long paragraph beats none.
 --pick, on `start`, rehearses a morning with no GO. --now, on both, rehearses a past morning: NOAA's runs as posted by then; alerts and the avalanche rating can't be read back and are left out. --out: another file than live/early.json.
 Tests: test_early_page.py.
 """
@@ -43,6 +43,7 @@ import early_check as ec  # noqa: E402
 MT, UTC, ROOT = ec.MT, ec.UTC, HERE.parent
 WAIT, AGAIN = 170, 45            # seconds: for all of `start`'s readings; for the drive once more in `finish`
 CLOSE, WIDE = 1, 360
+MOST = 0.4                       # of a screenshot: a bigger cut than this is not one stake
 RUN_AGE = dt.timedelta(minutes=84)      # a rehearsal: how long after its start an HRRR run is taken as posted through 3 pm (snow_hours.py: 77 to 86)
 REPORT = {"CO070": ("Copper's report", "https://www.coppercolorado.com/the-mountain/conditions-weather/snow-report"),
           "SCEC2": ("A-Basin's report", "https://www.arapahoebasin.com/snow-report/"),
@@ -66,6 +67,11 @@ def put(path, x):
     tmp = path.with_name(path.name + ".tmp")
     tmp.write_text(json.dumps(x, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     os.replace(tmp, path)
+
+
+def paragraphs(x):
+    """words.json's `read` as the list the page draws; one string is cut at its blank lines."""
+    return [p.strip() for p in (re.split(r"\n\s*\n", x) if isinstance(x, str) else x or []) if p.strip()]
 
 
 def held(d, name):
@@ -297,6 +303,8 @@ def picture(spec):
     with Image.open(m[2]) as im:
         if w < 40 or h < 40 or x + w > im.width or y + h > im.height:
             raise ValueError(f"{m[1]}: outside the {im.width} x {im.height} screenshot, or too small")
+        if w * h > MOST * im.width * im.height:
+            raise ValueError(f"{m[1]}: a cut of {w} x {h} is too much of the screenshot for one stake")
         im = im.convert("RGB").crop((x, y, x + w, y + h))
     if w > WIDE:
         im = im.resize((WIDE, round(h * WIDE / w)))
@@ -402,14 +410,15 @@ def show(d, now):
 
 
 def start(d, now, live, main, pick=None):
+    for n in (*PARTS, "words", "morning", "drive/drive"):          # first of all: an earlier morning's readings never outlive a `start` that stops early
+        (d / f"{n}.json").unlink(missing_ok=True)
     why, calls = (None, {"colorado": {"site": pick}}) if pick else ec.gate(main, now)
     call = calls.get("colorado")
     if why or not call or call["site"] not in SLUG:
         print(f"NO PAGE: {why or 'the call names no I-70 resort first'}. The message stands alone.")
         return 0
     d.mkdir(parents=True, exist_ok=True)
-    for f in d.glob("*.json"):
-        f.unlink()
+    put(d / "morning.json", f"{now.astimezone(MT):%F}")
     t0 = time.monotonic()
     feeds(d)
     bad = run(d, PARTS, now, live, WAIT)
@@ -425,11 +434,31 @@ def start(d, now, live, main, pick=None):
     return 0
 
 
+def unusable(words):
+    """Why no page can be drawn from words.json, or None."""
+    if not isinstance(words, dict):
+        return "words.json is missing or not valid JSON"
+    if words.get("site") not in SLUG:
+        return f"words.json's site must be one of {', '.join(SLUG)}"
+    if str(words.get("call", "GO")).upper() not in ("GO", "SKIP"):
+        return "words.json's call must be GO or SKIP"
+    read = words.get("read")
+    if not (read is None or isinstance(read, str) or isinstance(read, list) and all(isinstance(p, str) for p in read)):
+        return "words.json's read must be a list of paragraphs"
+    if any(not isinstance(words.get(k), (str, type(None))) for k in ("why", "ski", "rival", "example")):
+        return "words.json's why, ski and rival must each be one piece of text"
+    return None
+
+
 def finish(d, now, live, main, pics, out):
     words = held(d, "words")
-    if not words or not words.get("site"):
-        print("NO PAGE: words.json is missing or not valid JSON. The message stands alone.")
+    why = unusable(words)
+    if not why and (of := held(d, "morning")) != f"{now.astimezone(MT):%F}":
+        why = f"the readings in {d} are {'from ' + of if of else 'of no known morning'}: run `start` first"
+    if why:
+        print(f"NO PAGE: {why}. The message stands alone.")
         return 1
+    words = words | {"call": words.get("call", "GO").upper(), "read": paragraphs(words.get("read"))}
     if live or not (d / "drive" / "drive.json").exists():
         run(d, ["drive"], now, live, AGAIN)            # the state's list and the cameras, read since `start`; a failure leaves the first one
     page, notes = build(d, main, now, words, pics)

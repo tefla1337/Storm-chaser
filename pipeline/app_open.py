@@ -50,7 +50,7 @@ def wrong(html, log, tab):
     if errors(log):
         return f"a script stopped: {errors(log)[0]}"
     if tab == GO:
-        return None if 'class="band go' in main[0] else "the page didn't draw"
+        return None if 'class="band goday' in main[0] else "the page didn't draw"
     if not re.search(rf'href="#{tab}" aria-current="page"', html):
         return "another tab opened in its place"
     return None if "<h1" in main[0] else "no heading in it"

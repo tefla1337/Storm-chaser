@@ -905,7 +905,7 @@
         if (x.plain) return `<div><span></span><div class="says wide"><p class="rest">${inline(x.plain)}</p></div></div>`;
         const [first, rest] = sentence(x.text);
         return `<div>${x.call ? `<span class="sign ${x.call}">${x.call}</span>` : `<span class="sign none">Ahead</span>`}<div class="what"><h3>${esc(x.where)}</h3><b>${esc(x.when)}</b>${x.tier ? `<small>${esc(x.tier)}</small>` : ""}</div>
-    <div class="tell"><p>${x.status ? `<strong>${esc(cap(x.status))}.</strong> ` : ""}${inline(cap(first))}</p>${rest ? `<p class="rest">${inline(rest)}</p>` : ""}${x.ask ? `<p class="rest"><a href="#questions" data-questions>Has a question for you, at the end of this page</a></p>` : ""}</div></div>`;
+    <div class="says"><p>${x.status ? `<strong>${esc(cap(x.status))}.</strong> ` : ""}${inline(cap(first))}</p>${rest ? `<p class="rest">${inline(rest)}</p>` : ""}${x.ask ? `<p class="rest"><a href="#questions" data-questions>Has a question for you, at the end of this page</a></p>` : ""}</div></div>`;
       })
       .join("")}</div>`;
   }
@@ -1315,7 +1315,7 @@
       ? list
           .map(
             (x) =>
-              `<div class="tell"><h3>${esc(x.who)}<span>${x.exact ? "" : "read "}${mt(x.posted, { weekday: "short", hour: "numeric", minute: "2-digit" })}</span></h3>${x.says.map((s) => `<p>${esc(s)}</p>`).join("")}<p><a href="${esc(x.url)}">Open the original</a></p></div>`,
+              `<div class="says"><h3>${esc(x.who)}<span>${x.exact ? "" : "read "}${mt(x.posted, { weekday: "short", hour: "numeric", minute: "2-digit" })}</span></h3>${x.says.map((s) => `<p>${esc(s)}</p>`).join("")}<p><a href="${esc(x.url)}">Open the original</a></p></div>`,
           )
           .join("")
       : `<p class="sub">Nothing logged in the last 48 hours.</p>`;
@@ -2030,6 +2030,8 @@
         const r = await fetch(u, { cache: "no-store", headers: { accept: "application/vnd.github.raw+json" }, signal: AbortSignal.timeout(5000) });
         if (!r.ok) continue;
         const e = await r.json();
+        const had = JSON.parse(store.get("go") || "null");
+        if (had && had.day === e.day && had.asof > e.asof) return had; /* the site's own copy can be a build behind what this phone already has */
         store.set("go", JSON.stringify(e));
         return !today || e.day === mtDay(Date.now()) ? e : null;
       } catch {
@@ -2136,7 +2138,7 @@
       miles = (x) => `from milepost ${x.from} to ${x.to}`,
       /* the trip's own sentence has the closures on its way; these are the rest */
       also = r?.look ? [...(r.look.closed || []).filter((x) => !up.includes(miles(x))), ...(r.look.law || [])] : [];
-    return `<section class="band panel go">
+    return `<section class="band panel goday">
       <h2>The drive</h2>
       ${r ? `<p class="say">${esc(r.denver?.says || "Snow in Denver: no reading.")}</p>` : `<p class="say">Snow on the road: not read.</p>`}
       ${(e.drive?.alerts || []).map((a) => `<p class="alert"><b>${esc(a.what)}</b>${a.more ? `, ${esc(a.more)}` : ""}. ${esc(a.where)}.</p>`).join("")}
@@ -2159,8 +2161,8 @@
       held = on.filter((r) => k.resorts[r.site].hold.word !== "none"),
       calm = on.filter((r) => !held.includes(r)).map((r) => r.name),
       late = on.filter((r) => k.resorts[r.site].slides).map((r) => r.name);
-    if (!on.length) return `<section class="band panel go"><h2>How it'll ski</h2><p class="small">Not read</p>${goWhere(e)}</section>`;
-    return `<section class="band panel go ski">
+    if (!on.length) return `<section class="band panel goday"><h2>How it'll ski</h2><p class="small">Not read</p>${goWhere(e)}</section>`;
+    return `<section class="band panel goday ski">
       <h2>How it'll ski</h2>
       ${k.say ? `<p class="tell">${esc(k.say)}</p>` : ""}
       <h3 class="home">On top <span>9 am to 3 pm</span></h3>
@@ -2203,7 +2205,7 @@
   addEventListener(
     "toggle",
     (e) => {
-      if (!e.target.open || !e.target.matches?.(".go .where")) return;
+      if (!e.target.open || !e.target.matches?.(".goday .where")) return;
       for (const box of e.target.querySelectorAll(".embed:not(.on)")) {
         const f = document.createElement("iframe"),
           say = box.querySelector("p"),
@@ -2252,7 +2254,7 @@
             : /* named as the gauge's */ `<b class="by">${r.gauge_in > 0 ? `${g(r.gauge_in)}" deeper` : "None"}</b><small>gauge, since ${esc(e.gauge[0])}</small>`,
       pic = (r) => (/^data:image\/jpeg;base64,[\w+/=]+$/.test(r.pic || "") ? `<img src="${esc(r.pic)}" alt="Snow stake at ${esc(r.name)}">` : ""),
       link = (u, t) => (/^https:\/\//.test(u || "") ? `<a class="btn" href="${esc(u)}">${esc(t)}</a>` : "");
-    return `<section class="band go">
+    return `<section class="band goday">
       ${late || e.example ? `<p class="late"><b>${late ? "Not today's." : "Not a real call."}</b> ${late ? `This is ${fmt(day(e.day), { weekday: "long", month: "short", day: "numeric" })}.` : ""}${e.example ? ` ${esc(e.example)}.` : ""}</p>` : ""}
       <p class="stamp">${wd(e.day)} ${md(e.day)}, as of ${mt(e.asof, { hour: "numeric", minute: "2-digit" }).replace(/\s?[AP]M/, (x) => " " + x.trim().toLowerCase())}</p>
       <h1>${off ? "Stay home" : `<span class="sign ${late ? "none" : "GO"}">GO</span> ${esc(e.pick.name)}`}</h1>
@@ -2272,7 +2274,7 @@
       ${row("Tapers", (r) => (r.tapers ? `<span class="t">${esc(r.tapers)}</span>` : "<small>Not read</small>"))}
     </section>
     ${off ? "" : goSki(e) + goDrive(e)}
-    <section class="band go">
+    <section class="band goday">
       ${e.avalanche ? `<div class="av"><span class="lv l${+e.avalanche.level}">${+e.avalanche.level}</span><p><b>${esc(e.avalanche.word)}, ${+e.avalanche.level} of 5</b><br>Avalanche danger, ${esc(e.avalanche.where)}</p></div>` : ""}
       ${e.unread?.length ? `<h3>Not read</h3><p class="small">${e.unread.map(esc).join(". ")}.</p>` : ""}
     </section>`;
