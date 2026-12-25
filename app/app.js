@@ -1102,8 +1102,9 @@
         })
         .join("")}</div><p class="sub">The bottom line is the snow ratio, inches of snow to one of water. Dense is 11:1 or less, light 15:1 or more. Alta's usual is about 13:1.</p>`;
     };
-    /* The three ensembles member by member on the same days: a row a member, snowiest first, under a wide row for the average; darker for more, as in the boxes.
+    /* The three ensembles member by member on the same days: a row a member, snowiest first, under a wide row for the average, in steps of color (FELL).
        Under each, how many members have 3" or more that day. Framed: the days one ensemble's average is well apart from the other two. */
+    const FELL = [1, 3, 6, 10, 15, 20]; // a color each in app.css, from s1 on; under an inch stays blank
     const grid = (t, c) => {
       const days = cutsOf(t),
         date = days.map(([from, to]) => mtDay(Date.parse(t) + ((from + to) / 2) * STEP)),
@@ -1123,16 +1124,16 @@
         months = Object.entries(date.reduce((o, d) => ({ ...o, [md(d).split(" ")[0]]: (o[md(d).split(" ")[0]] || 0) + 1 }), {})),
         dates = `<div class="d days">${date.map((d) => `<span${we(d)}>${wd(d)[0]}<s>${wd(d).slice(1)}</s><b>${num(d)}</b></span>`).join("")}</div>`,
         month = `<div class="d month">${months.map(([m, k]) => `<span style="grid-column:span ${k}">${m}</span>`).join("")}</div>`,
-        cells = (m, y, h) => m.map((v, k) => (v >= 0.5 ? `<rect x="${k + 0.03}" y="${y}" width=".94" height="${h}" style="--q:${tint(v)}%"/>` : "")).join("");
+        cells = (m, y, h) => m.map((v, k) => (v >= FELL[0] ? `<rect class="s${FELL.filter((x) => x <= v).length}" x="${k + 0.03}" y="${y}" width=".94" height="${h}"/>` : "")).join("");
       return `<div class="grid15">${month}${dates}${names
         .map((n) => {
           const H = by[n].length * 1.12;
-          return `<p class="m15"><i style="background:${COLOR[n]}"></i><b>${n}</b> ${r.members[n]} members, ${zrun(t)}</p>
+          return `<p class="m15"><i style="background:${COLOR[n]}"></i><b>${n}</b> ${r.members[n]} members, ${zrun(t)}<span>Top row: average</span></p>
   <div class="pic"><svg viewBox="0 0 16 ${H.toFixed(2)}" preserveAspectRatio="none" role="img" aria-label="Snow each day in each of the ${r.members[n]} members of the ${n} ensemble">${cells(ave[n], 0, by[n].length * 0.09)}${by[n].map((m, i) => cells(m, by[n].length * 0.12 + i, 0.86)).join("")}</svg>${apart
     .filter((x) => x.n === n)
     .map(({ k }) => `<i class="apart" style="left:${(100 * k) / 16}%"></i>`)
     .join("")}</div>
-  <div class="d n">${days
+  <p class="n15">Members with 3" or more, of ${r.members[n]}</p><div class="d n">${days
     .map((_, k) => by[n].filter((m) => m[k] >= 3).length)
     .map((v) => `<b${v ? "" : ' class="none"'}>${v}</b>`)
     .join("")}</div>`;
@@ -1223,8 +1224,8 @@
     )
     .join("")}</div>
   <h3 class="h15">Every member, every day</h3>
-  <p class="small">One row is one member, one column is one day, and a stronger color is more snow. A strong stripe down one model is a day its members agree on; down all three, the models agree too. The wide row on top of each is its average, and the numbers below count the members with 3" or more that day.</p>
-  <p class="small key15">${[1, 3, 6, 12, 20].map((v) => `<span><i style="--q:${tint(v)}%"></i>${v}"${v === 20 ? "+" : ""}</span>`).join("")}</p>
+  <p class="small">One row is one member, one column is one day. A stripe of one color down a model is a day its members agree on; down all three, the models agree too.</p>
+  <p class="small key15">${FELL.map((v, i) => `<span><i class="s${i + 1}"></i>${v}${FELL[i + 1] ? `–${FELL[i + 1]}` : ""}"${FELL[i + 1] ? "" : "+"}</span>`).join("")}</p>
   <div class="two">${Object.entries(PLACE)
     .map(([c, name]) => `<div class="far"><h3>${name}</h3>${grid(t, c)}</div>`)
     .join("")}</div>
