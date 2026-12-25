@@ -1,0 +1,109 @@
+FXUS65 KSLC 250145
+AFDSLC
+
+Area Forecast Discussion
+National Weather Service Salt Lake City UT
+645 PM MST Thu Dec 24 2026
+
+.KEY MESSAGES, Issued 1217 PM MST Thu Dec 24 2026...
+
+
+- After widespread cold temperatures this morning, temperatures
+  will rise much closer to normal by Christmas Day tomorrow.
+  Expect light snowfall accumulations across northern/central Utah
+  and southwest Wyoming Friday afternoon/night as a weak system 
+  passes through.
+
+- Another quick system is anticipated Sunday. Models support
+  potential for a more widespread system somewhere mid to late
+  next week, but confidence in regards to details is low at this
+  time.
+
+&&
+
+.DISCUSSION, Issued 1217 PM MST Thu Dec 24 2026...
+Observed temperatures this morning were quite cold,
+reaching the single digits to mid-teens across most valleys and
+even below zero in the Wasatch Back and northern mountains. A few
+cherry-picked observations in the highest peaks of northern Utah
+even observed wind chills down to -40F yesterday evening. Today,
+in contrast, brings warming in the low- to mid-levels as a brief 
+period of southwesterly flow gradually increases across Utah and 
+southwest Wyoming through Christmas morning. Valleys may be a bit
+slower to warm than higher terrain given overall stable 
+conditions and increasing high clouds this afternoon.
+
+Tomorrow, a weak, but fast-moving system will sweep through the 
+state, resulting in minor snowfall accumulations across primarily 
+northern/central Utah and southwest Wyoming during the afternoon 
+and evening. Valleys will likely see a trace to an inch of snow, 
+with the mountains seeing 1-3 inches of snow (2-6 inches in the 
+Upper Cottonwoods given modestly unstable northwest flow). 
+
+After a ridge quickly progressing through the area on Saturday,
+another weak, fast-moving storm system will bring additional
+snowfall to the area on Sunday with temperatures decreasing again.
+Similar to the last system but perhaps with a slightly more 
+organized frontal passage, expect minor snow accumulations across 
+primarily northern/central Utah and southwest Wyoming. With this 
+system however, the upper end forecast for the northern mountains 
+is a bit higher than the Friday system, upwards of 6-10 inches of 
+snow in the Upper Cottonwoods as a "worst" (best?) case scenario.
+
+More active weather will be on deck for much of the rest of the 
+week after a brief period of high pressure on Monday. Model 
+guidance almost unanimously favors a highly-amplified trough 
+deepening over the northeast Pacific early next week, which will 
+ultimately bring warmer, moist air into the southwestern US via 
+southwesterly flow ahead of this trough. Typically with this type 
+of pattern, low-level moisture is initially blocked by the Sierra
+Nevada with lower precipitation amounts here in Utah, but as this
+trough pushes eastward, this moisture could wrap around the 
+southern end of the Sierra and into Utah, resulting in heavier 
+precipitation later in the week. Additionally, atmospheric river 
+moisture tends to be associated with high snow levels, which is 
+reflected in initial ensemble guidance with valley rain and 
+mountain snow for Wednesday and beyond.
+
+In summary, expect modestly active weather through early next
+week, with gradual warming at the surface (and a bit of a
+rollercoaster at 700-mb as these weak systems move through). Later
+in the week, although there is still plenty of forecast 
+uncertainty, we can expect increasingly more active weather as 
+an atmospheric river moves into the western US.
+
+
+&&
+
+.AVIATION...
+
+KSLC...VFR conditions will prevail over the KSLC terminal through 
+the valid TAF period under increasing low and mid-level cloud cover. 
+South to southeast winds will persist through the overnight hours, 
+becoming light out of the northwest around 18Z. Light snowfall can 
+be anticipated around the terminal tomorrow afternoon, bringing 
+limited reductions to visibility.
+
+REST OF UTAH AND SOUTHWEST WYOMING...VFR conditions will prevail 
+across Utah and southwest Wyoming through the overnight hours under 
+increasing low to mid-level cloud cover. Light winds are expected 
+across a majority of airfields through the overnight hours, however, 
+south winds are expected to increase early tomorrow morning before a 
+weak cold front moves across the region through the afternoon. Areas 
+of light snow are expected to develop across northern Utah by late 
+Christmas morning.
+
+&&
+
+.SLC WATCHES/WARNINGS/ADVISORIES...
+UT...None.
+WY...None.
+&&
+
+$$
+
+PUBLIC...Cunningham
+AVIATION...Webber
+
+For more information from NOAA's National Weather Service visit...
+http://weather.gov/saltlakecity
