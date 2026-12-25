@@ -14,6 +14,7 @@ without new evidence, and name the line you're challenging when you do.
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
 ## 2026-12-25
+- PR 239 merged (decision card, "Merge once tests pass"): in the scorecard's two "two points" tables water is graded only at a gauge within 2.5 km of the point; Winter Park's resort water has none and gets no grade. → `pipeline/score_forecasts.py` header, "Water by gauge"
 - PR 238 merged (decision card, "Merge it"): Storm track and Total snow also offer the European's 06z and 18z runs, to day 6; the page still opens on the newest 15-day run. → `pipeline/app_maps.py` header
 - PR 236 merged (decision card, "Merge"): the missed-data check reads the flow logs again, and runs AIGEFS never posted no longer send an alarm. → `pipeline/check_freshness.py` header, check 4
 - PR 237 merged (decision card, "Merge once tests pass"): the Alta notes say how much snow an inch of water makes in warm, wet storms; no number changes, and the forecast check tried beside it was dropped. → `playbook/sites/alta-snowbird.md`, `research/PLAN.md` §30
