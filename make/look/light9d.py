@@ -1,10 +1,10 @@
-# an average February 1 on the bare ground, then light, photo and heights. light7.py <map> <i,j>... ; OUT=folder (tiles6), KEEP=folder whose photo pictures are reused instead of fetched again
+# an average February 1 on the bare ground, then light, photo and heights. light9d.py <map> <i,j>... ; OUT=folder (tiles6), KEEP=folder whose photo pictures are reused instead of fetched again
 import sys,json,io,os,time,math,urllib.request,concurrent.futures as cf,numpy as np,scipy.ndimage as nd,laspy,glob,rasterio
 from pyproj import Transformer
 from rasterio.warp import transform_bounds,reproject,Resampling
 from rasterio.transform import from_origin
 from scipy.interpolate import LinearNDInterpolator
-from PIL import Image
+from PIL import Image,ImageDraw
 os.environ.update(GDAL_DISABLE_READDIR_ON_OPEN='EMPTY_DIR',CURL_CA_BUNDLE='/root/.ccr/ca-bundle.crt',GDAL_HTTP_MULTIRANGE='YES',GDAL_HTTP_MAX_RETRY='6')
 R0='/root/w/';OUT=os.environ.get('OUT','tiles6');KEEP=os.environ.get('KEEP');m=sys.argv[1];jobs=[tuple(map(int,q.split(','))) for q in sys.argv[2:]];T=768;M=60
 C16='USGS_LPC_CO_Central_Western_2016_LAS_2018';DR='CO_DRCOG_3_2020'
@@ -15,14 +15,35 @@ def cut(q,x0,y0,x1,y1,k=1):return np.asarray(q[np.ix_(np.clip(np.arange(y0//k,y1
 
 # middle snow depth on February 1 (m), from the nearest SNOTEL stations' records since 2000, one number a mountain
 DEEP=dict(copper=1.0,winterpark=1.1,abasin=1.1,steamboat=1.7,snowmass=1.1,highlands=1.1,altabird=1.9,jackson=1.8)[m]
-def snow(g,D):
+NO=json.load(open(R0+f'osmb/{m}.json')) if os.path.exists(R0+f'osmb/{m}.json') else dict(b=[],s=[]) # building outlines and lift ends from OpenStreetMap (getbuilt.py)
+def built(X0,Y0,X1,Y1):
+    # within 25 m of a building or 15 m of a lift's end: retaining walls and terminals, not cliffs
+    im=Image.new('1',((X1-X0)*2,(Y1-Y0)*2));d=ImageDraw.Draw(im);t=lambda p:((p[0]-X0)*2,(p[1]-Y0)*2)
+    for b in NO['b']:
+        if len(b)>2:d.polygon([t(p) for p in b],fill=1,outline=1)
+    o=np.asarray(im);o=nd.distance_transform_edt(~o)<=50 if o.any() else np.zeros(o.shape,bool);im=Image.new('1',im.size);d=ImageDraw.Draw(im)
+    for p in NO['s']:x,y=t(p);d.ellipse((x-30,y-30,x+30,y+30),fill=1)
+    return o|np.asarray(im)
+def cliff(g,no=None):
+    # short cliffs: over 48 degrees across 2 m and dropping 3 m or more. The rule below reads steepness over 6 m and more, so it can't see them and laid snow on them, which hid most cliffs under 10 m. By eye: NASA's file can't judge cliffs
+    # The 3 m is measured straight down the fall line, so a low trail or road cut that climbs a slope doesn't count. It must also drop 1.5 m more than the wide slope (15 m) would over the same distance, or be a face over 50 degrees across 6 m: open steep slopes and trails cut into them hold snow in winter photos
+    q=nd.gaussian_filter(g,1.6);gy,gx=np.gradient(q,.5);t=np.hypot(gx,gy)+1e-6;c=t>math.tan(math.radians(48));o=np.zeros(g.shape,'f4');yy,xx=np.nonzero(c)
+    if not len(yy):return o,o
+    z0=q[yy,xx];d=e=0;H,W=g.shape;sl=lambda u:(lambda p:np.hypot(p[0],p[1]))(np.gradient(nd.gaussian_filter(g,u),.5));w=sl(30)[yy,xx]
+    for sg in(1,-1):
+        y,x=yy.astype('f4'),xx.astype('f4');on=np.ones(len(yy),bool);z=z0.copy();r=0
+        for _ in range(16):
+            a=np.clip(np.rint(y).astype(int),0,H-1);b=np.clip(np.rint(x).astype(int),0,W-1);on&=c[a,b];r=r+on*.5;z=np.where(on,q[a,b],z);y+=sg*gy[a,b]/t[a,b];x+=sg*gx[a,b]/t[a,b]
+        d=d+np.abs(z-z0);e=e+np.abs(z-z0)-w*r
+    k=np.zeros(g.shape,bool);k[yy,xx]=(d>=3)&((e>=1.5)|(sl(6)[yy,xx]>math.tan(math.radians(50))));c&=nd.binary_dilation(k,iterations=2);c&=True if no is None else ~no;return np.clip(nd.gaussian_filter(c.astype('f4'),1.2)*1.3,0,1),np.clip(nd.gaussian_filter(nd.binary_dilation(c,iterations=4).astype('f4'),2.5),0,1)
+def snow(g,D,no=None):
     # how thick the snow lies on ground g (0.5 m cells). It evens out hollows and humps narrower than about 15 m, easing toward 1.3 times its depth, and rounds corners over about 2.5 m; how much of that is done grows with the depth D (m):
     # hollows 0.5 x D, humps 0.5 x (D - 0.55), measured on NASA's 3 m snow depth of April 2019 at Highlands and Copper and checked on A-Basin (nasa-check/RULE.md). Gullies under about 6 m wide are too small for that file, so bumps and ruts narrower than about 3 m (n, a 1 m smoothing) are simply evened out in full. Aybars saw a softer one (2 m) and picked this.
     # It thins from 41 degrees and is nearly gone at 55; inside a hollow it goes by the slope of the wider ground (15 m), so a narrow gully's own steep sides don't keep it empty. That part is set by eye: the file can't judge cliffs
     e=nd.gaussian_filter(g,6);gy,gx=np.gradient(e,.5);s=np.degrees(np.arctan(np.hypot(gx,gy)));f=np.clip((55-s)/14,.06,1)
     r=nd.gaussian_filter(g,10)-g;gy,gx=np.gradient(nd.gaussian_filter(g,30),.5);sb=np.degrees(np.arctan(np.hypot(gx,gy)));k=np.clip((r-.15)/.5,0,1);k=nd.gaussian_filter(k*k*(3-2*k),1.5);f=f+(np.maximum(f,np.clip((55-sb)/14,.06,1))-f)*k
     S=np.where(r>0,1.3*D,.8*D);a=S*np.tanh(r/S);h=g+a;a=a+nd.gaussian_filter(h,5)-h
-    n=S*np.tanh((nd.gaussian_filter(g,2)-g)/S);hu=np.clip(.5*(D-.55),0,1);a=n+(a-n)*(hu+(np.clip(.5*D,.2,1.2)-hu)*np.clip(nd.uniform_filter(r,6)/.1+.5,0,1));return nd.gaussian_filter(f*(D+a),.6)
+    n=S*np.tanh((nd.gaussian_filter(g,2)-g)/S);hu=np.clip(.5*(D-.55),0,1);a=n+(a-n)*(hu+(np.clip(.5*D,.2,1.2)-hu)*np.clip(nd.uniform_filter(r,6)/.1+.5,0,1));on,by=cliff(g,no);return nd.gaussian_filter((f*(1-on)+np.minimum(f,.08)*on)*(D+a*(1-by)),.6)
 # depth by height above the sea (m: m), where stations at several heights show the base far shallower than the top. Same source: SNOTEL February 1 middles; Highlands and Snowmass' shape also from NASA's April 7 2019 flight
 BYH=dict(steamboat=([2100,2510,2860,3235],[.75,1.15,1.35,2.0]),snowmass=([2450,2800,3050,3400],[.55,.9,1.0,1.2]),highlands=([2450,2800,3050,3400],[.55,.9,1.0,1.2])).get(m)
 def deep(g):return DEEP if not BYH else nd.gaussian_filter(np.interp(g,*BYH).astype('f4'),4)
@@ -45,7 +66,7 @@ def photo(X0,Y0,X1,Y1):
     raise x
 def one(i,j):
     t0=time.time();x0,y0=i*T,j*T;x1,y1=min(W//2*2,x0+T),min(H//2*2,y0+T);X0,Y0,X1,Y1=x0-M,y0-M,x1+M,y1+M;N=R0+f'{OUT}/{m}-t{i}_{j}-';kp=KEEP and f'{KEEP}/{m}-t{i}_{j}-photo.webp';kp=kp if kp and os.path.exists(kp) else None;ph=None if kp else cf.ThreadPoolExecutor(1).submit(photo,x0,y0,x1,y1)
-    g0=np.load(R0+f'gd/{m}-{i}_{j}.npy');info=json.load(open(R0+f'gd/{m}-{i}_{j}.json'));dn=np.load(R0+f'gd/{m}-{i}_{j}-dn.npy')/255;g0,bu=debush(g0,X0,Y0,X1,Y1) if m in('highlands','snowmass','altabird') and not any(q[0]=='bushes' for q in info) else (g0,0);info.append(('bushes',round(bu,4)));SN=snow(g0,deep(g0));f=g0+SN;t1=time.time();c=(slice(M*2,-M*2),)*2
+    g0=np.load(R0+f'gd/{m}-{i}_{j}.npy');info=json.load(open(R0+f'gd/{m}-{i}_{j}.json'));dn=np.load(R0+f'gd/{m}-{i}_{j}-dn.npy')/255;g0,bu=debush(g0,X0,Y0,X1,Y1) if m in('highlands','snowmass','altabird') and not any(q[0]=='bushes' for q in info) else (g0,0);info.append(('bushes',round(bu,4)));SN=snow(g0,deep(g0),built(X0,Y0,X1,Y1));f=g0+SN;t1=time.time();c=(slice(M*2,-M*2),)*2
     # heights at the corners of a 2 m grid, both edges included, so neighbours share theirs
     k=nd.uniform_filter(f,4,origin=0);h=k[M*2:M*2+(y1-y0)*2+1:4,M*2:M*2+(x1-x0)*2+1:4];lo=math.floor(h.min());v=np.round((h-lo)/.02).astype('u2');Image.fromarray(np.dstack([v>>8,v&255,v*0]).astype('u1')).save(N+'h.png')
     up=lambda q,k,o=1:nd.zoom(q.astype('f4'),k*2,order=o,grid_mode=True,mode='nearest')
