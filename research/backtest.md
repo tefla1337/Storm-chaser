@@ -3534,3 +3534,41 @@ and item 1's ranges run 14 to 20 points either side, so a gap of that size could
 **Against earlier statements:** `pipeline/app_radar.py`'s header said measured snow came in softer than the shares at days 6 to 8 (64% when 76% said so, Alta, three winters). That stands: over six winters, at 60%+ of members, 74% said and 66% came.
 
 **Proposal to Aybars (one; drafted in the same PR, `pipeline/SCAN.md` "Next 15 days" and the chart's own line).** Take no extra off the chart for distance through day 13, quote its three-day big-storm odds (the report now prints them, on the two ensembles tested), name a day past day 8 only where one stands out and then with its record, and give nothing extra on days 14 and 15 or on the AI ensemble alone.
+
+## The 15-day chart's snow ratio at Alta (PLAN §23, Dec 24 2026)
+
+**What it changes: the chart's inches at Alta come down 10%, for every model.** Utah's formula, run on the stake's own water, made more snow than the stake measured. *Finding* under §23's rules, fixed and reviewed before the run (commit 64f4744); scored once. The formula is close on days under an inch of water (0.98 of its snow, taken together) and runs high on wetter ones, which carry the totals.
+
+| Winter | Storms | Snow at the stake | The formula's | Trim it needed | Trim from the other four | Average miss a storm: formula / trimmed / one fixed ratio |
+|---|---|---|---|---|---|---|
+| 2021-22 | 21 | 368" | 447" | 0.82 | 0.91 | 4.9 / 3.9 / 5.2" |
+| 2022-23 | 25 | 808" | 801" | **1.01** | 0.85 | 5.9 / 5.9 / 10.1" |
+| 2023-24 | 23 | 596" | 685" | 0.87 | 0.91 | 4.7 / 3.3 / 4.8" |
+| 2024-25 | 20 | 494" | 553" | 0.89 | 0.90 | 4.0 / 3.1 / 5.6" |
+| 2025-26 | 17 | 292" | 363" | 0.81 | 0.91 | 4.6 / 3.4 / 7.1" |
+| **All** | **106** | 2,558" | 2,849" | **0.90** (95% 0.86 to 0.94) | | **4.9 / 4.0 / 6.6"** |
+
+All five conditions held: 10% off is past the 5% line; the range leaves out 1; the two winters after everything the formula was fitted on say 0.86, the three before 0.92; the held-out miss fell in five winters of five (by 0.08" in 2022-23, the snowiest, which needed no trim); balloon weather says 0.92 (0.88 to 0.98; 102 storms) and the density column's water 0.92 (306 of 316 days).
+
+**Beside it (descriptions).**
+- **The formula earns its place.** One fixed ratio for every storm missed by 6.6", more than the formula with or without the trim. So nothing of our own is needed in its stead.
+- **Where it runs high:**
+
+| Water at the stake in the day | Days | The formula | The stake |
+|---|---|---|---|
+| 0.1 to 0.3" | 81 | 13.2 | 13.6 |
+| 0.3 to 0.6" | 86 | 14.2 | 13.9 |
+| 0.6 to 1" | 70 | 12.9 | 12.4 |
+| 1"+ | 79 | **11.7** | **9.7** |
+
+- **The middle storm** got 0.88 of the formula's snow; the stake beat the formula in 24% of storms and the trimmed one in 42%.
+- **This fall,** 7 storms, seen before in another form and not counted: 0.86.
+
+**What could still be wrong.** One number takes 10% off light days too, where the formula was about right, and still leaves the wettest days a little high (10.5 to 1 against 9.7). The winters moved from 0.81 to 1.01, so a single winter can miss by a tenth either way. The weather was GFS in its first hours; a model that runs cold or warm two weeks out adds its own error. The water was the stake's own, so this grades the ratio, not the chart.
+The winters were not strictly blind (§23, "Seen before these rules").
+
+**A sixth winter, after the result (a description; the balloon weather reaches back to it, GFS's does not).** 2020-21, 20 storms, needed no trim: 1.04 on balloon weather, 1.01 once put on GFS's level (the balloon's formula ran 3% lower over the five winters). There the 10% would have made the average miss worse, 2.9" to 3.9".
+All six winters say 0.91 (0.87 to 0.96), so the 10% stands, but **two winters of six, 2020-21 and 2022-23, needed none**: it is right on average, not every winter. Nobody has tested what sets those two apart.
+
+**On the 12z 12/24 run** Alta's three-ensemble average goes from 73" to 66" in 15 days (likely 57 to 89" becomes 51 to 80"), the European's January 2 from 20" to 18", and the members with 18"+ on January 2 to 4 from 64% to 57%, European and American. By 5 pm on January 2 the European is 43" (47" before) beside 24" on Utah's own page (00z 12/24). Jackson doesn't move.
+The chart's snow ratios at Alta come down with the inches, so more days read "dense": of its days with 1"+ of snow, 3 dense and 2 light become 5 and none. That fits the wet days; on a light day the ratio shown is now about a tenth low.

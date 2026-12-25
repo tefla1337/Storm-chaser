@@ -30,7 +30,7 @@ utah_fam_read.py (its header says why), into utah/<name>-fam/.
 
 Snow for the next 15 days (Dec 24 2026; Aybars, on the ensemble runs behind the app's chart: "shouldnt we save those?"). --snow15 copies every run in
 the app's `data/radar.json` (branch `site`; app_radar.py, which holds the last five) to `snow15/<model>/<YYYYMMDDHH>.json` here: every member's running
-snow total at Alta and Jackson every 6 h to hour 360, in tenths of an inch, `water`, the average member's, in hundredths, and `raised`, what the model's water was multiplied by. The European
+snow total at Alta and Jackson every 6 h to hour 360, in tenths of an inch, `water`, the average member's, in hundredths, `raised`, what the model's water was multiplied by, and `trim`, what its snow was (none before Dec 25 2026: 1). The European
 deterministic run too, one line a place, to a whole inch. Append-only: the first copy of a run stays.
 """
 import json, os, shutil, sys
@@ -165,7 +165,7 @@ def keep_snow15(radar, archive_dir):
         dst = os.path.join(archive_dir, "snow15", model.lower().replace(" ", "-"), f"{stamp}.json")
         if os.path.exists(dst):
             continue
-        text = json.dumps({"run": run, "model": model, "raised": {c: j["raised"][c][model] for c in sums}, "every_h": 6, "sum": sums} | ({"water": j["water"][model][run]} if model in j["water"] else {}), separators=(",", ":"))
+        text = json.dumps({"run": run, "model": model, "raised": {c: j["raised"][c][model] for c in sums}} | ({"trim": {c: j["trim"][c] for c in sums}} if "trim" in j else {}) | {"every_h": 6, "sum": sums} | ({"water": j["water"][model][run]} if model in j["water"] else {}), separators=(",", ":"))
         os.makedirs(os.path.dirname(dst), exist_ok=True)
         with open(dst, "w", encoding="utf-8") as fh:
             fh.write(text)
