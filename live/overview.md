@@ -42,10 +42,10 @@ Saturday is the soft morning almost everywhere: deepest in the Tetons, a few inc
 **How much weight to give it.** This is the first run without the AI ensemble's lead at Alta, and the New Year's Day lull is new, so one run is not a trend. It moves no snow number; the next run shows whether the lull holds.
 
 ## Next 15 days (2026-12-24, run 2026-12-24T12:00Z)
-**My read.** Alta is the better bet: the storm that matters peaks there Saturday, January 2, the biggest day in all three ensembles, after a milder, denser start December 30–31. The 15 days run about half above normal at Alta and a seventh at Jackson. After January 3 the snow is spread thin over many days: a wet pattern, not a storm.
+**My read.** Alta is the better bet: the storm that matters peaks there Saturday, January 2, the biggest day in all three ensembles, after a milder, denser start December 30–31. The 15 days run about a third above normal at Alta and a seventh at Jackson. After January 3 the snow is spread thin over many days: a wet pattern, not a storm.
 
 **The trend.** Weight is sliding toward January 2 at Alta: its chance of snow rose 22 points in two days, while January 1 lost 14. Jackson held steady. The chart's own totals start their trend next run.
 
-**What moves my confidence.** The day is solid, the size isn't: the European averages 20" at Alta that Saturday, the other two 12–14". Jackson leans on the European alone, 27" from December 30 to January 3 against 15–16". For Alta's December 31 and January 1 morning reports, go by our 10", not the chart's 15": its water correction is untested on mild southwest storms.
+**What moves my confidence.** The day is solid, the size isn't: the European averages 18" at Alta that Saturday, the other two 11–13". Jackson leans on the European alone, 27" from December 30 to January 3 against 15–16". For Alta's December 31 and January 1 morning reports, go by our 10", not the chart's 13": its water correction is untested on mild southwest storms.
 
-**What I'd dismiss.** The deterministic run going dry after January 2, when half its ensemble brings Alta 12" or more on January 4–8. The American's 9" on Sunday, December 27, double the others or more. The AI member with 156".
+**What I'd dismiss.** The deterministic run going dry after January 2, when half its ensemble brings Alta 11" or more on January 4–8. The American's 8" on Sunday, December 27, double the others or more. The AI member with 140".
