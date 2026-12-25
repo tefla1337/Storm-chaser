@@ -40,14 +40,26 @@ def test_the_formula_is_the_charts():
 
 def test_a_stake_day_is_4_am_to_4_am():
     # warm until 11Z on the 2nd, cold after; the hour stamped 11Z still belongs to day 1, the one stamped 12Z to day 2
-    first = dt.datetime(2024, 1, 1)
-    r = tr.day_ratios(hours(first, 96, lambda i: 0 if i <= 35 else -8, lambda i: 1))
-    assert sorted(r) == [dt.date(2024, 1, 1), dt.date(2024, 1, 2), dt.date(2024, 1, 3)], sorted(r)
-    assert r[dt.date(2024, 1, 2)] == r[dt.date(2024, 1, 3)] > r[dt.date(2024, 1, 1)] + 3
-    # all of a day's water in its one cold hour: the cold ratio, not the day's average
-    r = tr.day_ratios(hours(first, 48, lambda i: -8 if i == 20 else 0, lambda i: 5 if i == 20 else 0))
-    warm = tr.day_ratios(hours(first, 48, lambda i: 0, lambda i: 0))
-    assert r[dt.date(2024, 1, 1)] > warm[dt.date(2024, 1, 1)] + 3
+    first, one, two = dt.datetime(2024, 1, 1), dt.date(2024, 1, 1), dt.date(2024, 1, 2)
+    step = 8 * -am.UTAH[1] - 8 * am.UTAH[2]                                      # 8 degrees colder at both heights
+    base = tr.day_ratios(hours(first, 99, lambda i: 0, lambda i: 0))
+    assert sorted(base) == [one, two, dt.date(2024, 1, 3)], sorted(base)
+    wet = lambda k: tr.day_ratios(hours(first, 99, lambda i: -8 if i >= 36 else 0, lambda i: 5 if i == k else 0))  # noqa: E731  cold from 12Z on the 2nd
+    # the hour stamped 11Z on the 2nd is still day 1, and in the step 09Z to 12Z: half way to the cold. 12Z starts day 2 in the same step, 13Z is all cold
+    assert abs(wet(35)[one] - base[one] - step / 2) < 1e-9 and abs(wet(33)[one] - base[one]) < 1e-9
+    assert abs(wet(36)[two] - base[two] - step / 2) < 1e-9 and abs(wet(37)[two] - base[two] - step) < 1e-9
+
+
+def test_the_weighing_is_the_charts():
+    # weather that changes by the hour: a day's snow over its water is the chart's own
+    n, run = 408, dt.datetime(2026, 12, 24)
+    temp, rain = lambda i: -6 * np.sin(i / 7), lambda i: 1 + np.cos(i / 5)       # noqa: E731
+    rows = hours(run, n, temp, rain)
+    got = {"time": [r["time"] for r in rows]} | {k: np.tile([float(r[k]) for r in rows], (31, 1)) for k in rows[0] if k != "time"}
+    s, w = ar.snow(got, run.replace(tzinfo=am.UTC), "CLN", "American")
+    a = 24 + 12                                                                  # the hour stamped 12Z on the 25th; the chart's first hour is stamped 01Z on the 24th
+    chart = s[0, a - 1:a + 23].sum() / w[0, a - 1:a + 23].sum() / getattr(ar, "TRIM", {}).get("CLN", 1)
+    assert abs(chart - tr.day_ratios(rows)[dt.date(2026, 12, 25)]) < 1e-9
 
 
 def test_storms():
@@ -59,12 +71,12 @@ def test_storms():
     assert np.allclose(tr.table(got), [[8.4, .7, 7], [4.8, .4, 4]])
 
 
-def invented(true, seed, noise=.3, n=25, by_winter=0):
+def invented(true, seed, noise=.3, n=25):
     rng = np.random.default_rng(seed)
     out = {}
     for y in tr.WINTERS:
         w, f = rng.gamma(1.5, .8, n) + .3, rng.normal(13.5, 2, n)
-        out[y] = np.stack([w * f * true * (1 + rng.normal(0, by_winter)) * np.exp(rng.normal(-noise ** 2 / 2, noise, n)), w, w * f], 1)
+        out[y] = np.stack([w * f * true * np.exp(rng.normal(-noise ** 2 / 2, noise, n)), w, w * f], 1)
     return out
 
 
@@ -80,9 +92,9 @@ def test_verdict():
 
 def test_the_balloon_can_only_stop_a_change():
     by = invented(.85, 1, .05)
-    assert tr.verdict(by, by)[0] == "CHANGED"
-    other = {y: t * (1, 1, .8) for y, t in by.items()}      # the balloons' formula makes less snow than the stake got
-    word, *_, why = tr.verdict(by, other)
+    whole = np.concatenate(list(by.values()))
+    assert tr.verdict(by, {"with balloon weather": whole})[0] == "CHANGED"
+    word, *_, why = tr.verdict(by, {"with balloon weather": whole * (1, 1, .8)})      # the balloons' formula makes less snow than the stake got
     assert word == "CLOSED" and why == ["with balloon weather it leans the other way"], why
 
 
@@ -92,11 +104,6 @@ def test_score_waits_for_review():
 
 
 if __name__ == "__main__":
-    if sys.argv[1:] == ["tries"]:            # how often the rules say CHANGED in invented winters
-        for noise, bw in ((.25, .03), (.35, .06)):
-            for true in (1, .95, .92, .9, .85):
-                print(noise, bw, true, np.mean([tr.verdict(invented(true, s, noise, by_winter=bw))[0] == "CHANGED" for s in range(100)]))
-        sys.exit()
     for k, f in list(globals().items()):
         if k.startswith("test_"):
             f()
