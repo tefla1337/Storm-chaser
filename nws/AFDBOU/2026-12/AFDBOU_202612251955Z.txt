@@ -1,0 +1,96 @@
+FXUS65 KBOU 251955
+AFDBOU
+
+Area Forecast Discussion
+National Weather Service Denver/Boulder CO
+1255 PM MST Fri Dec 25 2026
+
+.KEY MESSAGES... 
+ 
+- Light mountain snow will develop this evening, ending tomorrow 
+  morning.
+ 
+- Breezy to windy periodically over the next week in the 
+  mountains, foothills, and portions of the plains.
+
+- Another round of light mountain snow expected Sunday.
+
+&&
+
+.DISCUSSION /Through Friday/...
+Issued at 1142 AM MST Fri Dec 25 2026
+
+The next week is going to characterized by stretches of upper 
+level ridging interrupted by brief shortwaves/disturbances in the
+flow aloft. A shortwave and weak cold front will move through the
+area this evening and early overnight. Wind gusts behind the 
+front will generally be around 15 to 30mph, but we could see a few
+gusts closer to 40mph in the northeastern plains. The shortwave 
+will produce some QG lift ahead of it, but most of the precip 
+associated with this event will be orographically forced, keeping 
+snow accumulations to the higher elevations. Accumulations will 
+generally be around 1 to 4 inches for elevations above 9000ft. We
+could see a few flurries across the plains, but accumulations are
+not expected. Impacts from this event should be pretty isolated, 
+but roads in our mountains will likely become slick this evening 
+through tomorrow morning, with periods of blowing snow. 
+
+Temperatures tomorrow will be slightly cooler behind the front. 
+Breezy mid level winds will be present behind the shortwave, 
+allowing for gusty winds across the higher elevations of the Front
+Range and portions of our northern and eastern plains. Clear 
+skies and subsidence could allow stronger winds aloft to mix down
+to the surface, with gusts around 20 to 35mph in the plains. The 
+stronger winds aloft will quickly move off to the east later 
+Saturday afternoon, causing winds to weaken. Weak ridging will 
+build over the area again before another shortwave and front move 
+through Sunday. Winds behind the front on Sunday look pretty 
+strong, with gusts generally around 30 to 40mph. Our mountains 
+will see another shot at snow with this shortwave, but once again,
+accumulations will be on the lighter side (trace to ~2inches) and
+stay primarily confined to the highest elevations.
+
+The rest of the week will remain relatively quiet weather-wise 
+with zonal flow or weak ridging prevailing for much of the 
+period. There will be a brief disturbance in the flow aloft on 
+Tuesday, but impacts will be limited to increased cloud cover and
+slightly cooler afternoon highs. Right now, the forecast for New
+Year's eve is above normal temperatures, no precipitation for the
+plains, and a low chance (~30%) for snow showers in the 
+mountains.
+
+&&
+
+.AVIATION /18Z TAFS through 18Z Saturday/...
+Issued at 1028 AM MST Fri Dec 25 2026
+
+VFR conditions will prevail for all terminals through the TAF
+period. Winds will continue to trend lighter and more VRB,
+particularly for KDEN/KAPA, through the next couple of hours. It's
+entirely possible directions remain VRB well into the afternoon
+(near 50/50 potential), but with lingering snowpack over the
+Palmer Divide, it seems reasonable to favor a weak cyclonic
+circulation and thus (light) easterly wind for KDEN by mid-
+afternoon. At KBJC, current west winds will likely experience some
+weakening by late afternoon.
+
+All terminals are slated to see a shift to NW flow with a frontal
+passage early evening. Have pushed back this shift by around an
+hour based on latest guidance. A few modest gusts could follow the
+wind shift late evening, but their persistence is rather
+uncertain, so have opted for a TEMPO at KDEN instead. Meanwhile,
+some mountain wave enhancement is anticipated for KBJC tonight
+with potential for gusts above 25-30 kts at times beginning mid-
+evening.
+
+&&
+
+.BOU WATCHES/WARNINGS/ADVISORIES...
+None.
+
+&&
+
+$$
+
+DISCUSSION...AP
+AVIATION...BRQ
