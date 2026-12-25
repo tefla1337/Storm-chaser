@@ -24,13 +24,13 @@ How it did at days 6 to 8, on the winters the factors come from (both ensembles 
   18"+ in three days at Alta      3, 16, 33, 50, 76%    it came 3, 19, 46, 49, 78% of the time (measured snow is softer: 64% at the top, 10% at 16)
   12"+ in three days at Jackson   3, 17, 32, 48, 71%    it came 7, 20, 34, 48, 84%
 USUAL is an average 15 days from December to March: Alta's stake, winters 2019-20 to 2025-26 (51"); Phillips Bench since 1995 (water at 13.5 to 1, 35").
-Beside the Utah Snow Ensemble at Alta it reads far higher for the European: by 5 pm Jan 2 2027 47" (12z 12/24), theirs 24" (00z 12/24); American 42" and 37".
+Beside the Utah Snow Ensemble at Alta it reads far higher for the European: by 5 pm Jan 2 2027 43" (12z 12/24), theirs 24" (00z 12/24); American 38" and 37".
 Why is open (IMPROVE.md): this one is set to a gauge, and which of the two is nearer has not been graded.
 
 RATIO. `water` is the average member's water, so a day's snow over its water is that day's snow ratio. The page calls 11 to 1 or less dense and 15 to 1 or
 more light: two either side of Alta's usual 13.3, the median of 2004-2020 at the Collins stake, October to March, days of 4" or more (Tekoe, University of Utah, atmos.utah.edu a_tekoe.pdf).
 No such record was found for Jackson, so it gets Alta's cut-offs.
-TRIM takes 10% off the inches at Alta, never off the water. Utah's formula is right for an average reading, but wet days pack denser: over 106 storms, 2021-22 to 2025-26,
+TRIM takes 10% off the inches at Alta, never off the water. Utah's formula is close on days under an inch of water, but wetter days pack denser: over 106 storms, 2021-22 to 2025-26,
 it made 1.11 times the snow the Collins stake measured from the stake's own water (research/PLAN.md section 23, research/backtest.md). Jackson has no such record and keeps 1.
 
 LIMITS. The European single run's amount comes from total.json (9 km, raised by ONE). A run read while Open-Meteo swaps it for the next one is

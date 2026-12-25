@@ -3537,7 +3537,7 @@ and item 1's ranges run 14 to 20 points either side, so a gap of that size could
 
 ## The 15-day chart's snow ratio at Alta (PLAN §23, Dec 24 2026)
 
-**What it changes: the chart's inches at Alta come down 10%, for every model.** Utah's formula, run on the stake's own water, made more snow than the stake measured. *Finding* under §23's rules, fixed and reviewed before the run (commit 64f4744); scored once. The formula isn't wrong about an average day: it runs high on days with an inch of water or more, and those carry the totals.
+**What it changes: the chart's inches at Alta come down 10%, for every model.** Utah's formula, run on the stake's own water, made more snow than the stake measured. *Finding* under §23's rules, fixed and reviewed before the run (commit 64f4744); scored once. The formula is close on days under an inch of water (0.98 of its snow, taken together) and runs high on wetter ones, which carry the totals.
 
 | Winter | Storms | Snow at the stake | The formula's | Trim it needed | Trim from the other four | Average miss a storm: formula / trimmed / one fixed ratio |
 |---|---|---|---|---|---|---|
@@ -3568,3 +3568,4 @@ All five conditions held: 10% off is past the 5% line; the range leaves out 1; t
 The winters were not strictly blind (§23, "Seen before these rules").
 
 **On the 12z 12/24 run** Alta's three-ensemble average goes from 73" to 66" in 15 days (likely 57 to 89" becomes 51 to 80"), the European's January 2 from 20" to 18", and the members with 18"+ on January 2 to 4 from 64% to 57%, European and American. By 5 pm on January 2 the European is 43" (47" before) beside 24" on Utah's own page (00z 12/24). Jackson doesn't move.
+The chart's snow ratios at Alta come down with the inches, so more days read "dense": of its days with 1"+ of snow, 3 dense and 2 light become 5 and none. That fits the wet days; on a light day the ratio shown is now about a tenth low.
