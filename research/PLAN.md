@@ -2351,13 +2351,13 @@ Every run was there, no member blank (`research-data` `ensembles/daily/coverage.
 
 | Bold / share of that which is real | Slope aimed at | Average slope found | No useful / no signal shown | Overstated | Not shown overstated |
 |---|---|---|---|---|---|
-| 0.35 / 0 | 0% | 1% | 90 / 3% | 7% | 0% |
-| 0.35 / 0.10 | 29% | 28% | 38 / 22% | 27% | 13% |
-| 0.35 / 0.20 | 57% | 48% | 12 / 3% | 50% | 35% |
-| 0.35 / 0.35 (honest) | 100% | 80% | 0 / 2% | 15% | 83% |
-| 0.50 / 0.35 | 70% | 63% | 0 / 2% | 52% | 47% |
+| 0.35 / 0 | 0% | 0% | 95 / 3% | 2% | 0% |
+| 0.35 / 0.10 | 29% | 26% | 38 / 32% | 18% | 12% |
+| 0.35 / 0.20 | 57% | 54% | 3 / 17% | 37% | 43% |
+| 0.35 / 0.35 (honest) | 100% | 88% | 0 / 2% | 13% | 85% |
+| 0.50 / 0.35 | 70% | 66% | 0 / 2% | 37% | 62% |
 
-So a half-real signal is found about 8 times in 10 and a weak one (30%) 4 in 10, and one that knows nothing is called a signal 7 times in 100. A perfect ensemble of 82 scores about 80%, not 100%, mostly because the average of 82 members wobbles by itself; the reader of the chart sees that wobble too, so it is left in.
+So a half-real signal is found about 8 times in 10, a weak one (30%) 3 in 10, and one that knows nothing is called a signal 2 times in 100. A perfect ensemble of 82 scores about 88%, not 100%, because the average of 82 members wobbles by itself; the reader of the chart sees that wobble too, so it is left in. Over 160 tries the 95% range held the right answer 91% of the time, so read it as a little narrow; it ran about 48 points either side.
 
 **Weak spots.** Water, not inches: the chart's snow ratio adds doubt of its own. The factors are fitted on the same winters they are tried on, which is why each era's average is taken out of question 1; in question 2 it flatters "said" a little. Alta's usual rests on six other winters. 00z runs only, the chart also shows 12z.
 The archive holds the American at 0.25 degrees; at the chart's half-degree points the two should agree closely, not checked past 240 h, where the archive's own source is half-degree. The European was coarser before Jun 2023 and changed again in May 2026. Phillips Bench is about 6 miles from the Bowl.

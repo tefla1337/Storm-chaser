@@ -30,46 +30,39 @@ def close(a, b, tol=1e-9):
 
 # ---------- invented winters ----------
 def climate(rng, winters):
-    """{date: inches} from Oct 1 to May 31: five-day spells, some stormy, most nearly dry."""
-    out = {}
-    for w in winters:
-        for i in range(49):
-            size = rng.gamma(.5, .5)
-            for j in range(5):
-                out[D(w, 10, 1) + p.D1 * (5 * i + j)] = size * rng.gamma(.7, 1)
-    return out
+    """[winter, day] of inches from Oct 1 on: 49 five-day spells, some stormy, most nearly dry."""
+    return (rng.gamma(.5, .5, (winters, 49, 1)) * rng.gamma(.7, 1, (winters, 49, 5))).reshape(winters, 245)
 
 
 def ensembles(rng, gauge, bold, true, seasons=p.OLD + p.NEW, raw=2.0):
-    """Every five-day spell has a story: another winter's same days. A member tells it with chance `bold`, else some random winter's; the truth is made to
-    follow it with chance `true`. bold == true is an honest ensemble; true 0 knows nothing. Returns (forecasts, gauge)."""
-    pool = {q: p.Gauge(climate(rng, range(1980, 2020))) for q in PLACE}
-    gauge = {q: dict(gauge[q].days) for q in PLACE}
+    """Every five-day spell has a story: one of 400 spare winters' same days. A member tells it with chance `bold`, else some random winter's; the truth is made
+    to follow it with chance `true`. bold == true is an honest ensemble; true 0 knows nothing. gauge: {place: {date: inches}}. Returns (forecasts, gauges)."""
+    pool = {q: climate(rng, 400) for q in PLACE}
     fc = {}
     for s in seasons:
         spells = 49
-        story = rng.integers(0, 40, spells)
+        story = rng.integers(0, 400, spells)
         follows = rng.random(spells) < true
         for q in PLACE:
-            at = pool[q].at
             for i in np.flatnonzero(follows):
                 for j in range(5):
-                    gauge[q][D(s, 10, 1) + p.D1 * int(5 * i + j)] = float(at[story[i], 5 * i + j])
+                    gauge[q][D(s, 10, 1) + p.D1 * int(5 * i + j)] = float(pool[q][story[i], 5 * i + j])
         for d in p.issue_days(s):
             k0 = (d - D(s, 10, 1)).days
             for f in p.PAIR:
                 n = p.MEMBERS[f]
                 k = np.arange(k0 + 1, k0 + p.DAYS + 1)
-                tells = np.where(rng.random((spells, n)) < bold, story[:, None], rng.integers(0, 40, (spells, n)))
+                tells = np.where(rng.random((spells, n)) < bold, story[:, None], rng.integers(0, 400, (spells, n)))
                 for q in PLACE:
-                    v = pool[q].at[tells[k // 5], k[:, None]] / raw
+                    v = pool[q][tells[k // 5], k[:, None]] / raw
                     fc[f, "chart", q, d] = fc[f, "gauge", q, d] = v
     return fc, {q: p.Gauge(v) for q, v in gauge.items()}
 
 
 def world(seed, bold, true):
     rng = np.random.default_rng(seed)
-    return ensembles(rng, {q: p.Gauge(climate(rng, range(2000, 2026))) for q in PLACE}, bold, true)
+    gauge = {q: {D(2000 + w, 10, 1) + p.D1 * k: float(v) for (w, k), v in np.ndenumerate(climate(rng, 26))} for q in PLACE}
+    return ensembles(rng, gauge, bold, true)
 
 
 def one_try(bold, true, n=60):
@@ -141,11 +134,13 @@ n = 600
 x, grp, day = rng.normal(0, 1, n), [("a", 1)] * 300 + [("b", 1)] * 300, [D(2020 + i // 100, 11, 14) + p.D1 * (i % 100) for i in range(n)]
 b, rr = p.held(x + 5, .4 * x + 9 * np.array([q[0] == "b" for q in grp]), grp, np.ones(n), p.Draws(day, n=500))
 check(close(b, .4) and close(rr, .4), "a steady offset in a place or era is not counted as knowledge")
-honest, blind = (p.slope(p.table_held(p.rows(*w), w[1], p.MAIN)) for w in ((fc, gg), world(2, .35, 0)))
-check(honest[1][0] > 0 and abs(honest[0] - 1) < .35, "an honest invented ensemble holds near all of its departures")
-check(abs(blind[0]) < .3 and blind[1][0] < 0, "one that knows nothing holds none")
-null = np.mean([p.slope(p.table_held(rs, gg, p.MAIN, k))[0] for k in range(1, 6)])
-check(abs(null) < .2, "against another winter's gauge even the honest one holds none")
+some = {true: [world(10 + i, .35, true) for i in range(6)] for true in (.35, 0)}
+own = {true: [p.slope(p.table_held(p.rows(*w), w[1], p.MAIN)) for w in ws] for true, ws in some.items()}
+said = {true: np.mean([v for v, _ in q]) for true, q in own.items()}                          # six worlds: give or take 0.12 (tries has 60)
+check(.5 < said[.35] < 1.4 and sum(q[0] > 0 for _, q in own[.35]) >= 5, "honest invented ensembles hold most of their departures")
+check(abs(said[0]) < .3 and sum(q[0] > 0 for _, q in own[0]) <= 1, "ones that know nothing hold next to none")
+null = np.mean([p.slope(p.table_held(p.rows(*w), w[1], p.MAIN, k))[0] for w in some[.35] for k in (1, 3, 5)])
+check(abs(null) < .12, "against another winter's gauge even the honest ones hold none")
 
 # --- storms, days and ranges ---
 odds = p.table_odds(rs, gg, p.MAIN)
