@@ -52,7 +52,9 @@ current day that are already past come from the run that started them), resample
 `fcst_point` where it has one; NBM_CELL for two), not the resampled map, and "steps" the same by 6 h period, the first starting at "from". It is the NBM, not our forecast: the page says so on the map.
 DIR/runs/<YYYYMMDDHH>/: the same files for the two runs before the newest (12 and 24 h older for ECMWF, 6 and 12 h for the NBM), kept
 when a new run replaces them, read again when one is missing. Their pictures stay in DIR/track/ and DIR/total/.
-DIR/runs.json: {"flow", "ai", "track", "total", "snow": [run, ...] newest first, "sites": [{site: {morning: inches}}, ...] for the "snow" runs}.
+The single run started at 06z or 18z ends at hour 144. The newest EARLIER of those are kept there too, for the storm track and the total snow,
+once ECMWF's 0.25 degree files are in, about 6.5 hours after the start. DIR/track.json and total.json stay the newest 00z or 12z run, which the page opens.
+DIR/runs.json: {"flow", "ai", "track", "total", "snow": [run, ...] newest first, "short": {"track", "total": [06z or 18z run, ...]}, "sites": [{site: {morning: inches}}, ...] for the "snow" runs}.
 The AI ensemble is listed only for runs whose regular ensemble is here too.
 
 Grid format: {"w","n","dx","dy","nx","ny", "frames":[{...,"b":base64}]}; row by row from the north-west. Bytes are
@@ -92,7 +94,7 @@ REGIONS = {
     "wyoming": {"w": -111.75, "e": -109.65, "s": 42.95, "n": 44.55, "nx": 120, "tile_zoom": 10},
 }
 MORNINGS = 10
-EARLIER = 2                 # runs kept before the newest
+EARLIER = 2                 # runs kept before the newest, and 06z and 18z runs of the single run
 EC = "https://storage.googleapis.com/ecmwf-open-data/{d:%Y%m%d}/{d:%H}z/ifs/0p25/enfo/{d:%Y%m%d%H}0000-{f}h-enfo-ep"
 ECAI = "https://storage.googleapis.com/ecmwf-open-data/{d:%Y%m%d}/{d:%H}z/aifs-ens/0p25/enfo/{d:%Y%m%d%H}0000-{f}h-enfo-{t}"
 AI_HOURS = list(range(0, 361, 24))
@@ -180,6 +182,16 @@ def iso(t):
 
 def when(s):
     return dt.datetime.strptime(s, "%Y-%m-%dT%H:%MZ").replace(tzinfo=UTC)
+
+
+def is_short(run):
+    """Is this one of the single run's 06z and 18z runs?"""
+    return run.hour % 12 == 6
+
+
+def reach(run, hours):
+    """Those of `hours` that ECMWF's single run gets to: 144 from 06z and 18z, 360 from 00z and 12z."""
+    return [h for h in hours if h <= (144 if is_short(run) else 360)]
 
 
 # ------------------------------------------------------------------ flow
@@ -525,7 +537,7 @@ def fast_hours(run):
                                                                                                "pressure_msl"} <= set(m.get("variables", ())):
         return None
     hours = sorted(round((when(v) - run).total_seconds() / 3600) for v in m["valid_times"])
-    return hours if {0, *RUN_HOURS} <= set(hours) else None
+    return hours if {0, *reach(run, RUN_HOURS)} <= set(hours) else None
 
 
 def water_hour(job):
@@ -551,7 +563,7 @@ def water(run):
     try:
         return read_water(run, hours)
     except Exception as e:  # noqa: BLE001  whatever went wrong there, ECMWF's own files may be in
-        if not hours or get(EC01.format(d=run, f=TRACK_HOURS[-1]) + ".index") is None:
+        if not hours or get(EC01.format(d=run, f=reach(run, TRACK_HOURS)[-1]) + ".index") is None:
             raise
         print(f"::warning::Open-Meteo's copy of {iso(run)} can't be read, so ECMWF's is: {type(e).__name__}: {e}", file=sys.stderr)
         return read_water(run, None)
@@ -559,7 +571,7 @@ def water(run):
 
 def read_water(run, hours):
     out, last = {}, 0
-    jobs = [(run, h, hours and [x for x in hours if (RUN_HOURS[k - 1] if k else 0) < x <= h]) for k, h in enumerate(RUN_HOURS)]
+    jobs = [(run, h, hours and [x for x in hours if (RUN_HOURS[k - 1] if k else 0) < x <= h]) for k, h in enumerate(reach(run, RUN_HOURS))]
     if hours:                       # worked out once, before the processes start: it takes seconds
         for box in (FINE, TRACK):
             native_cells(*(box[k] for k in ("w", "e", "s", "n", "step")))
@@ -581,15 +593,16 @@ def upper_hour(job):
 
 def has_upper(run):
     """Are ECMWF's 0.25 degree files posted to the run's last hour?"""
-    return get(EC1.format(d=run, f=TRACK_HOURS[-1]) + ".index") is not None
+    return get(EC1.format(d=run, f=reach(run, TRACK_HOURS)[-1]) + ".index") is not None
 
 
-def newest_single(now, run=None, upper=False):
-    """The newest 00z or 12z high-resolution run posted to its last hour (or the one asked for, if it is); upper: with its upper air."""
-    want = run or now.replace(minute=0, second=0, microsecond=0, hour=now.hour // 12 * 12)
+def newest_single(now, run=None, upper=False, short=False):
+    """The newest 00z or 12z high-resolution run posted to its last hour (or the one asked for, if it is); upper: with its upper air; short: 06z or 18z."""
+    at = now - dt.timedelta(hours=6 * short)
+    want = run or at.replace(minute=0, second=0, microsecond=0, hour=at.hour // 12 * 12) + dt.timedelta(hours=6 * short)
     for k in range(1 if run else 5):
         r = want - dt.timedelta(hours=12 * k)
-        if (not upper or has_upper(r)) and (fast_hours(r) or (has_upper(r) and get(EC01.format(d=r, f=TRACK_HOURS[-1]) + ".index"))):
+        if (not upper or has_upper(r)) and (fast_hours(r) or (has_upper(r) and get(EC01.format(d=r, f=reach(r, TRACK_HOURS)[-1]) + ".index"))):
             return r
     raise RuntimeError("no complete ECMWF high-resolution run " + (iso(run) if run else "in the last 60 h"))
 
@@ -615,8 +628,8 @@ def track(out, now, force, run=None):
     y, x = np.mgrid[:ny, :nx] * FINE["step"] / TRACK["step"]
     if full:
         with cf.ProcessPoolExecutor(os.cpu_count()) as ex:
-            air = dict(zip(RUN_HOURS, ex.map(upper_hour, [(run, h) for h in RUN_HOURS])))
-    for h in TRACK_HOURS:
+            air = dict(zip(reach(run, RUN_HOURS), ex.map(upper_hour, [(run, h) for h in reach(run, RUN_HOURS)])))
+    for h in reach(run, TRACK_HOURS):
         six = {k: fell[h][k] - (fell[h - 6][k] if h > 6 else 0) for k in ("tp", "sf")}
         ice = between(icy([air[q]["kind"] for q in (h - 6, h - 3, h) if q in air]).astype("f4"), x, y) > .5 if full else np.zeros((ny, nx), bool)
         p = smooth(air[h]["msl"] / 100 if full else fell[h]["msl"].astype("f8"), 4)
@@ -684,7 +697,7 @@ def total_hour(job):
 def model_ground(run):
     """The height of the model's own ground, m. It doesn't change, and its file is among the last a run posts: the newest one there is."""
     for k in range(6):
-        r = run - dt.timedelta(hours=12 * k)
+        r = run.replace(hour=run.hour // 12 * 12) - dt.timedelta(hours=12 * k)
         if get(EC01.format(d=r, f=0) + ".index"):
             return ec_fields(EC01.format(d=r, f=0), {("z", None): "z"}, r, 0, FINE)["z"] / 9.80665
     raise RuntimeError("no file with the model's ground in the last 60 h")
@@ -701,7 +714,8 @@ def total(out, now, force, run=None):
     import numpy as np
     from PIL import Image
     run, held = newest_single(now, run, upper=True), old_run(out / "total.json")
-    if held and not force and (held > iso(run) or held == iso(run) and json.loads((out / "total.json").read_text())["frames"][-1]["h"] == TOTAL_HOURS[-1]):
+    hours = reach(run, TOTAL_HOURS)
+    if held and not force and (held > iso(run) or held == iso(run) and json.loads((out / "total.json").read_text())["frames"][-1]["h"] == hours[-1]):
         print("total: already has", held)
         return
     ground, fell = model_ground(run), water(run)
@@ -709,7 +723,7 @@ def total(out, now, force, run=None):
         raise ValueError("the model's ground is out of range")
     pics, frames, sites, last = pictures(out, "total"), [], {c: [] for c in STAKE}, None
     with cf.ProcessPoolExecutor(os.cpu_count()) as ex:
-        for h, (a, s) in zip(TOTAL_HOURS, ex.map(total_hour, [(run, h, ground) for h in TOTAL_HOURS])):
+        for h, (a, s) in zip(hours, ex.map(total_hour, [(run, h, ground) for h in hours])):
             w = np.maximum(fell[h]["sf"], 0) if h else ground * 0
             a, s = np.stack([w, *a]), np.stack([[between(w, *spot(SITES[c], FINE)) for c in STAKE], *s.T])
             if last is None:
@@ -871,8 +885,15 @@ def files(d, kind):
     return [p for g in KINDS[kind][1] for p in d.glob(g)]
 
 
+SINGLE = ("track", "total")         # the kinds that ECMWF's single run makes
+
+
 def folder(out, run):
     return out / "runs" / f"{run:%Y%m%d%H}"
+
+
+def folder_run(d):
+    return dt.datetime.strptime(d.name, "%Y%m%d%H").replace(tzinfo=UTC)
 
 
 def earlier(out, now, kind, part, was):
@@ -885,7 +906,7 @@ def earlier(out, now, kind, part, was):
     newest, bad = when(newest), []
     want = [newest - dt.timedelta(hours=gap * k) for k in range(1, EARLIER + 1)]
     for d in (out / "runs").glob("*"):
-        if d.name not in {f"{r:%Y%m%d%H}" for r in want}:
+        if d.name not in {f"{r:%Y%m%d%H}" for r in want} and not (kind in SINGLE and is_short(folder_run(d))):
             for p in files(d, kind):
                 p.unlink()
             if not any(d.iterdir()):
@@ -908,6 +929,37 @@ def earlier(out, now, kind, part, was):
     return bad
 
 
+def held_short(out, kind):
+    """The 06z and 18z runs of this kind in runs/, newest first."""
+    return sorted((r for d in (out / "runs").glob("*") if is_short(r := folder_run(d)) and old_run(d / KINDS[kind][2]) == iso(r)), reverse=True)
+
+
+def short_runs(out, now, part, wanted=SINGLE):
+    """Bring runs/ to the EARLIER newest 06z and 18z runs of the single run. Returns what went wrong; a run that can't be had is left out."""
+    try:
+        newest = newest_single(now, upper=True, short=True)
+    except RuntimeError as e:                       # nothing posted, or no answer: what is here stays
+        return [f"06z and 18z: {e}"]
+    newest, bad = max([newest, *held_short(out, "total")]), []
+    for r in (newest - dt.timedelta(hours=12 * k) for k in range(EARLIER)):
+        d = folder(out, r)
+        d.mkdir(parents=True, exist_ok=True)
+        for kind in wanted:                         # both maps of a run in turn, so that its water is read once
+            if old_run(d / KINDS[kind][2]) != iso(r):
+                try:
+                    part[kind](d, now, False, r)
+                except Exception as e:  # noqa: BLE001  the other maps don't wait for it
+                    bad.append(f"{kind} {iso(r)}: {type(e).__name__}: {e}")
+    for kind in SINGLE:
+        for r in held_short(out, kind)[EARLIER:]:   # the newest that are here, so a run that can't be had costs none
+            for p in files(folder(out, r), kind):
+                p.unlink()
+    for d in (out / "runs").glob("*"):
+        if not any(d.iterdir()):
+            d.rmdir()
+    return bad
+
+
 def list_runs(out, tidy=True):
     """runs.json: what the page can offer, newest first, whole runs only. tidy: pictures of runs no longer listed go."""
     got = {"sites": []}
@@ -919,6 +971,8 @@ def list_runs(out, tidy=True):
             if old_run(folder(out, r) / last) == iso(r):
                 got[kind].append(iso(r))
     got["ai"] = [r for r in got["ai"] if r in got["flow"]]
+    # none from days ago, should ECMWF stop posting them
+    got["short"] = {k: [iso(r) for r in held_short(out, k)[:EARLIER] if got[k] and when(got[k][0]) - r < dt.timedelta(days=3)] for k in SINGLE}
     for r in got["snow"]:
         d, sites = out if r == got["snow"][0] else folder(out, when(r)), {}
         for k in REGIONS:
@@ -926,8 +980,8 @@ def list_runs(out, tidy=True):
             sites |= {c: dict(zip([f["morning"] for f in j["frames"]], v)) for c, v in j["sites"].items()}
         got["sites"].append(sites)
     (out / "runs.json").write_text(json.dumps(got, separators=(",", ":")))
-    for kind in ("track", "total") if tidy else ():
-        keep = {f"{when(r):%Y%m%d%H}" for r in got[kind]}
+    for kind in SINGLE if tidy else ():
+        keep = {f"{when(r):%Y%m%d%H}" for r in got[kind] + got["short"][kind]}
         for p in (out / kind).glob("*.webp"):
             if keep and p.name[:10] not in keep:
                 p.unlink()
@@ -951,7 +1005,10 @@ def main(argv=None):
             except Exception as e:  # noqa: BLE001  one part failing must not stop the others
                 bad.append(name)
                 print(f"::error::{name} map not updated: {type(e).__name__}: {e}", file=sys.stderr)
-    list_runs(out, tidy=False)                      # so the list is right even if the job is stopped while it reads an old run
+    list_runs(out, tidy=False)                      # so the list is right even if the job is stopped while it reads another run
+    if a.only in (None, *SINGLE):
+        for e in short_runs(out, now, part, [k for k in SINGLE if a.only in (None, k)]):
+            print(f"::warning::an 06z or 18z run is left out: {e}", file=sys.stderr)
     for kind in KINDS:                              # after all the newest ones
         if a.only in (None, kind) and kind not in bad:
             for e in earlier(out, now, kind, part[kind], was[kind]):

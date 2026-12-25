@@ -1426,10 +1426,16 @@ h1.long {
   color: var(--dim);
   font-size: 14px;
 }
-/* on a phone the three runs fit one line without the word, and the snow scale has room for every other number past 12" */
+/* on a phone three runs fit one line without the word; where some end sooner, how far each goes sits under its name. And the snow scale has room for every other number past 12" */
 @media (max-width: 620px) {
   .runs em {
     display: none;
+  }
+  .runs em.lasts {
+    display: block;
+    font-weight: 400;
+    font-size: 13px;
+    line-height: 1.2;
   }
   .snow .key,
   .key.many {

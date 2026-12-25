@@ -194,13 +194,16 @@
     return v.length < 2 ? [null] : [v.reduce((a, b) => a + b) / v.length, e.map(([n, x]) => `${esc(n)}: ${x[d]}%`).join("<br>")];
   };
 
-  /* The runs a map can show, newest first (data/runs.json); the newest sits in data/ and the ones before it in data/runs/. */
-  const runFolder = (kind, i) => (i && D.runList[kind]?.[i] ? `data/runs/${D.runList[kind][i].replace(/\D/g, "").slice(0, 10)}/` : "data/");
-  function runChips(el, list, on, pick) {
+  /* The runs a map can show, newest first (data/runs.json); the newest sits in data/, the others in data/runs/. */
+  const runFolder = (kind, t) => (t && t !== D.runList[kind]?.[0] ? `data/runs/${t.replace(/\D/g, "").slice(0, 10)}/` : "data/");
+  /* All of a flow map's runs, newest first. The single run's 06z and 18z runs stop at day 6, so the map opens on the newest that goes to day 15. */
+  const runsOf = (kind) => [...(D.runList[kind] || []), ...(D.runList.short?.[kind] || [])].sort().reverse();
+  const lasts = (kind) => (D.runList.short?.[kind]?.length ? (t) => (D.runList.short[kind].includes(t) ? "6 days" : "15 days") : null);
+  function runChips(el, list, on, pick, lasts) {
     const box = el.querySelector(".runs");
     box.hidden = !(list?.length > 1);
     if (box.hidden) return;
-    box.innerHTML = `<span>Model run</span>${list.map((t, i) => `<button class="chip" data-run="${i}" aria-pressed="${i === on}">${zrun(t)}${i ? "" : "<em> (newest)</em>"}</button>`).join("")}`;
+    box.innerHTML = `<span>Model run</span>${list.map((t, i) => `<button class="chip" data-run="${i}" aria-pressed="${i === on}">${zrun(t)}${i && !lasts ? "" : `<em${lasts ? ` class="lasts"` : ""}> (${[i ? "" : "newest", lasts?.(t)].filter(Boolean).join(", ")})</em>`}</button>`).join("")}`;
     box.querySelectorAll("button").forEach((b) => (b.onclick = () => pick(+b.dataset.run)));
   }
 
@@ -208,7 +211,7 @@
     const ai = names.includes("diff");
     let layer = names[0],
       model = "phys",
-      run = 0, // which of the runs we keep: 0 is the newest
+      run = null, // the start of the run picked; null, or one this map doesn't have: the run it opens on
       view = store.get("view") in VIEWS ? store.get("view") : "west",
       ratio = store.get("ratio") in RATIOS ? store.get("ratio") : "utah";
     const chips = (kind, all, on) =>
@@ -229,14 +232,15 @@
         jump = null; // {from, to}: the total snow map opens five days ahead, and leaving it goes back
       const single = () => layer === "track" || layer === "total", // the high-resolution run's maps
         kind = () => (single() ? layer : layer === "diff" || model === "ai" ? "ai" : "flow"),
-        from = () => runFolder(kind(), run),
-        regular = () => runFolder("flow", Math.max(0, (D.runList.flow || []).indexOf(D.runList.ai?.[run]))),
-        paint = (k, t, between) => drawTrack(cv, view, k, t, from(), between, layer === "total" ? ratio : null, D.runList.total?.[0]);
+        shown = () => (runsOf(kind()).includes(run) ? run : D.runList[kind()]?.[0]),
+        from = () => runFolder(kind(), shown()),
+        regular = () => runFolder("flow", shown()),
+        paint = (k, t, between) => drawTrack(cv, view, k, t, from(), between, layer === "total" ? ratio : null, runsOf("total")[0]);
       const tell = () => {
         const t = now.time,
           total = layer === "total",
           what = total ? `Inches of new snow since ${mt(now.since)}` : LAYERS[layer].what;
-        wh.innerHTML = `<b>${LAYERS[layer].title}${total ? `, ${RATIOS[ratio].name}` : ""}<small>${LAYERS[layer].from || MODELS[model].from}</small><small>${what}</small></b><b>${total ? "By " : ""}${mt(t, { weekday: "long", month: "short", day: "numeric" })}, ${mt(t, { hour: "numeric" })} MT<small>Hour ${now.hour} of the ${zrun(now.run)} run</small></b>`;
+        wh.innerHTML = `<b>${LAYERS[layer].title}${total ? `, ${RATIOS[ratio].name}` : ""}<small>${LAYERS[layer].from || MODELS[model].from}</small><small>${what}</small></b><b>${total ? "By " : ""}${mt(t, { weekday: "long", month: "short", day: "numeric" })}, ${mt(t, { hour: "numeric" })} MT<small>Hour ${now.hour} of the ${zrun(now.run)} run${now.hour < 360 && now.k === now.count - 1 ? ", where it ends" : ""}</small></b>`;
         if (total) el.querySelector(".stakes").innerHTML = stakes(now);
       };
       const draw = async () => {
@@ -248,7 +252,6 @@
         try {
           const track = layer === "track",
             total = layer === "total";
-          if (!D.runList[kind()]?.[run]) run = 0;
           now = await (single() ? paint(+sl.value, want) : drawFlow(cv, layer, +sl.value, want, model, from(), regular()));
           sl.min = now.first || 0;
           sl.max = now.count - 1;
@@ -260,12 +263,19 @@
             sl.value = now.k;
           }
           tell();
-          runChips(el, D.runList[kind()], run, (i) => {
-            if (timer) stop();
-            run = i;
-            want = hold;
-            draw();
-          });
+          const runs = runsOf(kind());
+          runChips(
+            el,
+            runs,
+            runs.indexOf(shown()),
+            (i) => {
+              if (timer) stop();
+              run = runs[i] === D.runList[kind()][0] ? null : runs[i];
+              want = hold;
+              draw();
+            },
+            lasts(kind()),
+          );
           const L = LAYERS[layer];
           el.querySelector(".key").innerHTML = track
             ? ""
@@ -1639,7 +1649,7 @@
             draw();
           });
           el.querySelector(".key").innerHTML = snowKey();
-          const m = (map = await drawSnow(cv, r, a, b, ours, sites, close, runFolder("snow", run))),
+          const m = (map = await drawSnow(cv, r, a, b, ours, sites, close, runFolder("snow", D.runList.snow?.[run]))),
             [left, right] = el.querySelectorAll(".when > b");
           left.lastChild.textContent = `${zrun(m.run)} run`;
           /* An earlier run can stop a morning short of the newest one. */

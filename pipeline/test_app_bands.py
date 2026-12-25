@@ -128,6 +128,15 @@ def test_ecmwf_takes_the_newest_run_that_starts_in_time():
     assert ab.ecmwf(None, old, T(24, 0), jh) is None
 
 
+def test_ecmwf_leaves_the_06z_and_18z_runs_out():
+    data = pathlib.Path(tempfile.mkdtemp())
+    for r in (T(25, 0), T(25, 6), T(24, 18), T(24, 12)):
+        d = data if r == T(25, 0) else data / "runs" / f"{r:%Y%m%d%H}"
+        d.mkdir(parents=True, exist_ok=True)
+        (d / "total.json").write_text(json.dumps({"run": ab.am.iso(r)}))
+    assert [r for r, _ in ab.totals(data)] == [T(25, 0), T(24, 12)]
+
+
 def test_the_whole_file():
     class Fake(ab.Reader):
         def posted(self, model, run, start):

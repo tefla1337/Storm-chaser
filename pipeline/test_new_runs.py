@@ -17,11 +17,11 @@ KINDS = ("light", *nr.ENSEMBLES.values())
 
 def page(**k):
     return {"kept": "2026-12-24T17:20Z", "full": True, "rrfs fetched": "2026-12-24T17:11Z", "utah fetched": "2026-12-24T17:11Z", "rrfs saved": "2026-12-24T17:13Z",
-            "utah saved": "2026-12-24T17:19Z", **{x: B for x in ("track", "total", "flow", "snow", "page rrfs", "page utah", "rrfs", "utah", "read", *KINDS)},
+            "utah saved": "2026-12-24T17:19Z", **{x: B for x in ("track", "total", "short", "flow", "snow", "page rrfs", "page utah", "rrfs", "utah", "read", *KINDS)},
             **{f"page {n}": B for n in KINDS}} | k
 
 
-NEW = {k: B for k in ("track", "upper", "flow", "snow", "rrfs", "utah", *KINDS)}
+NEW = {k: B for k in ("track", "upper", "short", "flow", "snow", "rrfs", "utah", *KINDS)}
 
 
 def test_nothing_new_or_nothing_known_starts_nothing():
@@ -40,6 +40,20 @@ def test_the_european_run_comes_in_two_steps():
     first = page(full=False, total=A)
     assert nr.due(first, NEW | {"upper": A}) == []                      # shown so, and still none
     assert [w[:2] for w in nr.due(first, NEW)] == [("app", "track's upper air"), ("app", "total")]
+
+
+def test_a_06z_or_18z_run_starts_the_page_until_both_its_maps_are_there():
+    new = NEW | {"short": "2026-12-24T18:00Z"}
+    assert nr.due(page(), new) == [("app", "short", "2026-12-24T18:00Z")]
+    assert nr.due(page(short="2026-12-24T18:00Z"), new) == []
+    was, lists = nr.stored, {}
+    nr.stored = lambda branch, path: {"track": [B], "total": [B], **lists} if path.endswith("runs.json") else 1 / 0
+    try:
+        for lists, held in (({}, ""), ({"short": {"track": [B], "total": []}}, ""), ({"short": {"track": [B, A], "total": [A]}}, A), ({"short": {"track": [B], "total": [B]}}, B)):
+            with contextlib.redirect_stdout(io.StringIO()):
+                assert nr.holds()["short"] == held
+    finally:
+        nr.stored = was
 
 
 def test_flow_first_and_then_the_page():

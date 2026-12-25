@@ -7,7 +7,7 @@ one is due, so the page no longer waits for the hour. It reads and starts jobs, 
 
 Each look compares what a source has posted, what the data branches hold and what the published page (branch `site`) shows. For each new run it
 starts the first job that has its input and hasn't brought it on:
-  European high-resolution run, its upper air, ensemble maps, NBM snowfall map (app_maps.py)     app
+  European high-resolution run, its upper air, its 06z and 18z runs (once whole), ensemble maps, NBM snowfall map (app_maps.py)     app
   Open-Meteo's five ensembles (their meta.json), HRRR to hour 48 (NOAA)                          flow, then app
   Utah's RRFS pictures (Jackson's, the last to post)                                             plumes, then rrfs_save, then app
   Utah's ensemble pictures (the same)                                                            plumes, then keep_runs, then app
@@ -97,7 +97,8 @@ def holds():
 
     def maps():
         j = stored("site", "data/runs.json")
-        return {k: (j.get(k) or [""])[0] for k in ("total", "flow", "snow")}
+        short = j.get("short", {})
+        return {k: (j.get(k) or [""])[0] for k in ("total", "flow", "snow")} | {"short": min((short.get(k) or [""])[0] for k in am.SINGLE)}
 
     def track():
         j = stored("site", "data/track.json")
@@ -157,7 +158,7 @@ def posted(now, have):
             raise OSError("no answer")
         return am.iso(t)
     looks = {"track": lambda: am.iso(am.newest_single(now)), "upper": lambda: am.iso(am.newest_single(now, upper=True)),
-             "flow": lambda: am.iso(am.newest_flow(now)[0]), "snow": lambda: am.iso(am.newest_snow(now, have.get("snow"))),
+             "short": lambda: am.iso(am.newest_single(now, upper=True, short=True)), "flow": lambda: am.iso(am.newest_flow(now)[0]), "snow": lambda: am.iso(am.newest_snow(now, have.get("snow"))),
              "light": lambda: am.iso(al.newest(now)), "rrfs": lambda: utah_newest("rrfs", now, have["rrfs"]),
              "utah": lambda: utah_newest("ens", now, have["utah"])}
     return together(looks | {n: lambda k=k: ensemble(k) for k, n in ENSEMBLES.items()}, lambda k, v: {k: v})
@@ -179,6 +180,7 @@ def due(have, new):
     if have.get("full") is False and new.get("upper") == have["track"]:
         out.append(("app", "track's upper air", new["upper"]))
     check("app", "total", new.get("upper"), have.get("total"))
+    check("app", "short", new.get("short"), have.get("short"))
     check("app", "flow", new.get("flow"), have.get("flow"))
     check("app", "snow", new.get("snow"), have.get("snow"))
     for n in ("light", *ENSEMBLES.values()):
