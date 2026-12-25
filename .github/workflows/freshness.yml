@@ -1,44 +1,42 @@
 name: Data freshness check
-
-# Fails (red X, and GitHub's failed-run email) when the outside timer stops dispatching flow and plumes, or
-# when flow, plumes, obs, experts or rules has not published within its limit, or a month's rules-run PR is
-# missing after the 12th, or an ensemble model's posted runs were not saved two days of three (one Open-Meteo never posted is only a NOTE line)
-# or the Utah RRFS charts have stopped being read or the short-range NBM and HRRR save has stopped,
-# or the snow-by-the-hour page on flow has stopped being refreshed
-# or the summit wind, lift status or HRRRCast save has stopped
-# or the SNOTEL readings are old though the fetch works, or the score ledgers are no longer copied each day
-# or (from Dec 25 2026) the 10 am or 5:15 pm update is missing
-# (pipeline/check_freshness.py).
-# The evening run also fails when a line in today's live files can't be read (pipeline/preflight.py), which the
-# scan checks itself before it pushes: evening only, so a line left unfixed is one red run a day.
-# Dispatched by cron-job.org twice a day; the cron is a fallback, since GitHub skips most crons here.
+# TEMPORARY DIAGNOSTIC (branch build/freshness-logs only): always exits 0; restored before review.
 on:
-  schedule:
-    - cron: "40 4,16 * * *"
-    - cron: "10 20 * * *"   # after 1 pm MT: the only run that can see a missed 10 am update the same day
   workflow_dispatch:
-
 permissions:
   contents: read
   actions: read
-  pull-requests: read   # the monthly rules-run PR check lists pull requests
-
+  pull-requests: read
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 8   # when a run is missing it also reads about 100 flow job logs (half a minute)
+    timeout-minutes: 6
     steps:
       - uses: actions/checkout@v5
-      - name: Tests
-        run: python3 pipeline/test_check_freshness.py
-      - name: Check the data branches
+      - name: Diagnose
+        continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 pipeline/check_freshness.py | tee -a "$GITHUB_STEP_SUMMARY"; exit ${PIPESTATUS[0]}
-      - name: Read today's live files (evening run only)
-        if: always()
         run: |
-          # 04:40 UTC is 9:40 pm here, after the day's last update. From Dec 24 2026: the Dec 23 brief has a line from before this check.
-          [ "$(TZ=America/Denver date +%-H)" -ge 18 ] || { echo "not the evening run: skipped"; exit 0; }
-          [ "$(TZ=America/Denver date +%F)" \> 2026-12-23 ] || { echo "starts with the Dec 24 update: skipped"; exit 0; }
-          python3 pipeline/preflight.py | tee -a "$GITHUB_STEP_SUMMARY"; exit ${PIPESTATUS[0]}
+          set +e +o pipefail
+          R=repos/$GITHUB_REPOSITORY
+          clean() { sed -E 's/\?[^ "<>]*/?[query removed]/g' | cut -c1-400; }
+          gh --version
+          gh api rate_limit --jq '.resources.core|{limit,remaining,used}'
+          gh api "$R/actions/workflows/flow.yml/runs?per_page=4&status=completed" --jq '.workflow_runs[].id' > ids
+          for id in $(head -3 ids); do
+            echo "=== run $id"
+            gh api $R/actions/runs/$id/jobs --jq '.jobs[]|[.id,.name,.status,.conclusion]|@tsv'; echo "jobs exit $?"
+            job=$(gh api $R/actions/runs/$id/jobs --jq '.jobs[0].id')
+            gh api $R/actions/jobs/$job/logs > out 2> err; echo "logs exit $? bytes $(wc -c < out)"
+            echo "stderr:"; head -c 1500 err | clean
+            echo "first:"; head -2 out | cat -v | clean; echo "last:"; tail -2 out | cat -v | clean
+            grep -a "latest run" out | head -3 | cat -v | clean
+            JOBTXT=out python3 -c "import sys;sys.path.insert(0,'pipeline');import check_freshness as c;t=open('out',encoding='utf-8',errors='replace').read();print('posted_in matches',len(c.posted_in(t)))"
+            U=https://api.github.com/$R/actions/jobs/$job/logs
+            curl -sSL -o c1 -w 'curl -L auth: %{http_code} redirects %{num_redirects} bytes %{size_download}\n' -H "Authorization: Bearer $GH_TOKEN" "$U" 2>&1 | clean
+            curl -sS -o c2 -w 'curl no -L: %{http_code} bytes %{size_download}\n' -H "Authorization: Bearer $GH_TOKEN" -D h "$U" 2>&1 | clean
+            grep -i '^location' h | clean
+            curl -sSL -o c3 -w 'curl -L no auth: %{http_code} bytes %{size_download}\n' "$U" 2>&1 | clean
+            head -c 300 c1 | cat -v | clean; echo
+          done
+          exit 0
