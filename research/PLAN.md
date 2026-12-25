@@ -2453,9 +2453,9 @@ A rule that uses the morning's pavement is tested with a 3 am reading; the page 
 **Result, 4 am (Dec 24 2026): nothing kept.** Five tries, five failures (the log is `climb()`'s output at the script's end). The best two gained 0.013 and 0.014 against the 0.02 needed. So the 4 am rule stays, and D was not read.
 
 ### Part 2: does a mid-morning pavement reading help? (rules fixed Dec 24 2026, after part 1 and before any mid-morning reading was set beside an afternoon)
-**Why.** The page is rebuilt every hour, and Aybars can look again before leaving the hill, but the drive-home words ignore the sensors at any hour: `road(up=False)` never sees one. Part 1 says the forecast alone has little more to give.
+**Why.** The page is rebuilt every hour, and Aybars can look again before leaving the hill, but the drive-home words ignore the sensors at any hour: `road(up=False)` never sees one. Nothing tried on the 4 am inputs passed in part 1.
 **What changes.** The rule may also use the sensor's reading as a build at 11:30 am would have it: the state most often read in the hour up to its newest reading between 9:30 and 10:30 am, and the pavement's temperature then (readings reach the archive an hour or so late). The forecast stays the 2 am runs', though the page has a newer HRRR by then. Hours with no such reading are left out, so the start's value is counted again on the hours left.
-**Everything else as above:** the score, tuning days, keep rule, five failures or 15 tries, D read once at the end if anything is kept, and the verdict. Tries are counted from one again. The first try is the drive up's own rule as it stands, with this reading.
+**Everything else as above:** the score, tuning days, keep rule, five failures or 15 tries, D read once at the end if anything is kept, and the verdict. Tries are counted from one again. The first try is the drive up's own rule as it stands, with this reading and the snow the page uses in the afternoon (HRRR's three hours).
 **Reach.** It speaks only for spots with their own sensor, and for builds from late morning on. The 4 am words don't change. A build between 4 am and 11:30 is not tested.
 
 ## Order

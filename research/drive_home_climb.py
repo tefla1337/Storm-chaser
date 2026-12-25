@@ -174,7 +174,45 @@ def blind(rule):
 
 
 # Part 2: the rule may use r["late"], the reading of about 10 am
-LATE = []
+def going_up(r):
+    """app_drive.road(up=True) with the later reading and HRRR's three hours of snow."""
+    h, n = snow(r, 3)
+    return ad.road({"last3": h, "both3": min(h, n), "most3": max(h, n), "nbm": n, "temp": air(r)}, [r["late"]], True, True)
+
+
+still = lambda r: r["late"]["state"] in SLICK  # noqa: E731
+pave = lambda r, x: r["late"]["temp"] is not None and r["late"]["temp"] <= x  # noqa: E731
+
+
+DOWN = {"snow": "maybe", "maybe": "wet"}
+
+
+def lower(test):
+    """The rule so far, one step down where the test holds: likely to possible, possible to wet."""
+    return lambda old: lambda r: DOWN.get(old(r), old(r)) if test(r) else old(r)
+
+
+LATE = [
+    ("the drive up's own rule", "it already weighs a reading, its pavement temperature and the snow to come", {"": lambda old: going_up}),
+    ("one step down where the road wasn't snowy at 10 am, unless the models average some snow", "a road still bare after a morning of snow is being kept clear; it takes much more to cover it by 3 pm",
+     {x: (lambda x: lower(lambda r: not still(r) and mean(r) < x))(x) for x in (0.5, 1, 99)}),
+    ("likely where the road was snowy at 10 am on pavement at 20 F or colder, with less new snow", "salt works poorly that cold, so what falls stays",
+     {x: (lambda x: lift(lambda r: still(r) and pave(r, 20) and mean(r) >= x, "snow"))(x) for x in (0.2, 0.3, 0.4)}),
+    ("likely where the road was snowy at 10 am and the models average enough, whatever the pavement", "a covered road with steady snow has no chance to clear",
+     {x: (lambda x: lift(lambda r: still(r) and mean(r) >= x, "snow"))(x) for x in (0.5, 0.6, 0.7)}),
+    ("possible where the road was snowy at 10 am on pavement at 25 F or colder, with a little new snow", "the snowy hours missed under wet and clear are these",
+     {x: (lambda x: lift(lambda r: still(r) and pave(r, 25) and mean(r) >= x, "maybe", ("wet", "clear", "unknown")))(x) for x in (0.02, 0.05, 0.1)}),
+    ("wet, not possible, where the pavement at 10 am was above 25 F and the models average little", "warm pavement melts light snow under the noon sun",
+     {x: (lambda x: lift(lambda r: r["late"]["temp"] is not None and not pave(r, 25) and mean(r) < x, "wet", ("maybe",)))(x) for x in (0.2, 0.3, 0.4)}),
+    ("likely where the road was snowy at 10 am: enough snow is less on colder pavement", "tries 3 and 4 as one line: the amount on pavement at 20 F or colder, 0.2\" more up to 25 F, 0.4\" more above",
+     {x: (lambda x: lift(lambda r: still(r) and mean(r) >= x + (0 if pave(r, 20) else 0.2 if pave(r, 25) else 0.4), "snow"))(x) for x in (0.3, 0.4, 0.5)}),
+    ("likely where the road was snowy at both 3 and 10 am, with enough snow", "a road snowy all morning is one the plows aren't winning",
+     {x: (lambda x: lift(lambda r: still(r) and slick(r) and pave(r, 25) and mean(r) >= x, "snow"))(x) for x in (0.3, 0.4, 0.5)}),
+    ("possible where the road was snowy at 10 am on pavement at 20 F or colder, in air that stays cold", "nothing melts it, new snow or not",
+     {x: (lambda x: lift(lambda r: still(r) and pave(r, 20) and air(r) <= x, "maybe", ("wet", "clear", "unknown")))(x) for x in (10, 15, 20)}),
+    ("possible, not likely, where the pavement at 10 am was above some F", "the sun has it by afternoon",
+     {x: (lambda x: lift(lambda r: r["late"]["temp"] is not None and not pave(r, x) and mean(r) < 1, "maybe", ("snow",)))(x) for x in (25, 28, 30)}),
+]
 
 
 def climb(rs, tries, say=print):
