@@ -41,6 +41,10 @@ Out-of-state destination (Tier 1–2 trips). About 8 hours' drive from Denver.
 - Snow-to-water at Collins by 700 mb temperature, days with 0.25"+ of water: cold about 16 to 1, cool
   about 11, mild about 8 (cold and cool don't overlap; cool and mild do). Not checked on 2025–26.
   **observed** `[backtest: n=27, 51, 23, research/backtest.md]`
+- In whole wet storms (2"+ of water) an inch of water made about 8" of snow at Collins warmer than -5 C at 700 mb, 10" from
+  -5 to -7.5, 14" colder. Same water, a third less snow: heavier skiing. Strong wind goes with denser still; a colder,
+  lighter last day came in 36 of 60 warm ones. Using it on a forecast: `model-trust.md`, "Warm, wet storm at Alta".
+  **working**, no live cell `[backtest: 126 storms, research/backtest.md "How much snow a warm, wet storm makes at Alta"]`
 - The Collins stake records more water than the Snowbird SNOTEL gauge, in each of six seasons. Check an
   Alta forecast against the stake; against the gauge a good one looks too high.
   **observed** `[backtest: n=151–153 a season, research/backtest.md]`
