@@ -8,8 +8,10 @@ Usage:
     utah_level.py trial  DATA RECIPE     how often the rules say "Raise it" on invented outcomes; opens no stake
     utah_level.py score  DATA RECIPE OUT.md --reviewed
     utah_level.py after  DATA RECIPE     descriptions written after the result: each line alone, our chart's water, and what a perfect ratio or perfect water would give
+    utah_level.py days    RUNS OUT.csv   the same lines cut into stake days, for each day's snow ratio: forecasts only
+    utah_level.py settle  DATA RECIPE DAYS BALLOON OUT.md --reviewed    the last reading: each past storm with Utah's ratio for its own weather
 
-RUNS is a runs-<season> checkout (utah/alta-fam, alta-png). DATA is a research-data checkout: ensembles/daily/ and backtest/obs/. RECIPE is recipe's file.
+RUNS is a runs-<season> checkout (utah/alta-fam, alta-png). DATA is a research-data checkout: ensembles/daily/ and backtest/obs/. RECIPE is recipe's file, DAYS is days', BALLOON is balloon_ratio.py's.
 Needs numpy; recipe also Pillow, tesseract, xarray, zarr and icechunk (reads about 0.3 GB from dynamical.org, two minutes).
 """
 import csv
@@ -35,27 +37,31 @@ DRAWS, SEED = 10_000, 20261226
 LINES = {"gefs": (128, 0, 0), "ecmwf": (255, 165, 0)}
 CHART = {"ecmwf": 2.76, "gefs": 2.35}  # after: the chart's water over the raw water, at the stake's four points (pipeline/app_radar.py, WATER)
 STAKE_RATIO = 12                       # after: inches of snow for an inch of water at the stake, December to March, six winters
+NEAR = (3, 9)                          # settle: days into a run whose snow over water sets Utah's ratio beside the formula's
+SLACK = (.95, 1, 1.05)                 # settle: Utah's level is known to about 5%, so the reading must hold at each
 STEPS = 40                             # six-hour steps in a whole chart
 
 
 # ---------- the recipe ----------
-def water_lines(picture):
-    """{family: inches of water at the chart's right edge} off the Accumulated Precipitation panel, on the scale its own labels give."""
+def water_lines(picture, hours=(6 * STEPS,)):
+    """[{family: inches of water at that hour}] off the Accumulated Precipitation panel, on the scale its own labels give; a family is left out where its line isn't whole."""
     import rrfs_save as rs
     from PIL import Image
     img = Image.open(picture).convert("RGB")
     a = np.asarray(img).astype(int)
     frame = rs.find_frames(a)[0]
-    axis, (_, y0, x1, y1), out = rs.read_y_axis(img, a, frame), frame, {}
-    for f in FAMS:
-        col = a[y0 + 2:y1 - 1, x1 - 2]
-        ys = np.flatnonzero(np.abs(col - np.array(LINES[f])).sum(1) < 60)
-        black = lambda q: len(q) and (q.sum(1) < 60).any()  # noqa: E731
-        bands = [b for b in np.split(ys, np.flatnonzero(np.diff(ys) > 1) + 1) if len(b) > 4 and black(col[max(b[0] - 3, 0):b[0]]) and black(col[b[-1] + 1:b[-1] + 4])]
-        if len(bands) != 1:                                                           # thin member lines pile up in the same color, without the black edges
-            raise ValueError(f"no single whole {f} line at the edge of its water panel")
-        best = bands[0]
-        out[f] = rs.value_at(axis, y0 + 2 + (best[0] + best[-1]) / 2)
+    axis, (x0, y0, x1, y1), out = rs.read_y_axis(img, a, frame), frame, []
+    black = lambda q: len(q) and (q.sum(1) < 60).any()  # noqa: E731
+    for h in hours:
+        x, got = min(max(round(x0 + (x1 - x0) * h / 6 / STEPS), x0 + 2), x1 - 2), {}
+        top = y0 + (80 if x < x0 + 541 else 2)                                        # below the legend, whose samples are drawn like the lines
+        col = a[top:y1 - 1, x]
+        for f in FAMS:
+            ys = np.flatnonzero(np.abs(col - np.array(LINES[f])).sum(1) < 60)
+            bands = [b for b in np.split(ys, np.flatnonzero(np.diff(ys) > 1) + 1) if len(b) > 4 and black(col[max(b[0] - 3, 0):b[0]]) and black(col[b[-1] + 1:b[-1] + 4])]
+            if len(bands) == 1:                                                       # thin member lines pile up in the same color, without the black edges
+                got[f] = rs.value_at(axis, top + (bands[0][0] + bands[0][-1]) / 2)
+        out.append(got)
     return out
 
 
@@ -69,7 +75,9 @@ def recipe(runs, out):
         try:
             if snow["status"] != "read" or len(snow["times"]) < STEPS:
                 raise ValueError("its snow lines were not read to the end")
-            water = water_lines(runs / "utah/alta-png" / f"{f.stem}.png")
+            water, = water_lines(runs / "utah/alta-png" / f"{f.stem}.png")
+            if len(water) < len(FAMS):
+                raise ValueError("no single whole line for each family at the edge of its water panel")
         except (ValueError, OSError, rs.Refused) as e:
             print(f"{f.stem} left out: {e}")
             continue
@@ -91,6 +99,41 @@ def recipe(runs, out):
         w.writerows(rows)
 
 
+def days(runs, out):
+    """A row for each family and stake day (12z to 12z) of a run whose lines can be read at both ends."""
+    def one(f):
+        snow, t = json.loads(f.read_text()), dt.datetime.strptime(f.stem, "%Y%m%d%H")
+        if snow["status"] != "read":
+            return []
+        at = range(0 if t.hour == 12 else 12, 6 * len(snow["times"]) + 1, 24)
+        water, rows = water_lines(runs / "utah/alta-png" / f"{f.stem}.png", at), []
+        for n, (h, a, b) in enumerate(zip(at, water, water[1:]), 1):
+            for k in FAMS:
+                a = a if h else dict.fromkeys(FAMS, 0.)
+                s0, s1 = snow[k][h // 6 - 1] if h else 0., snow[k][(h + 24) // 6 - 1]
+                if k in a and k in b and None not in (s0, s1) and b[k] - a[k] > 0:
+                    rows.append([f.stem, k, n, (t + dt.timedelta(hours=h)).date(), round(b[k] - a[k], 3), round(s1 - s0, 2)])
+        return rows
+    with ThreadPoolExecutor(3) as pool:
+        rows = [r for q in pool.map(one, sorted((runs / "utah/alta-fam").glob("*.json"))) for r in q]
+    with open(out, "w", newline="") as h:
+        w = csv.writer(h, lineterminator="\n")
+        w.writerow(["run", "family", "day", "date", "utah_water", "utah_snow"])
+        w.writerows(rows)
+
+
+def balloon(path):
+    with open(path) as h:
+        return {dt.date.fromisoformat(r["date"]): float(r["ratio"]) for r in csv.DictReader(h)}
+
+
+def over_formula(path, by_day):
+    """{family: Utah's snow over what its water makes at the formula's ratio for that day's real weather}, days NEAR of a run."""
+    with open(path) as h:
+        rows = [(r["family"], float(r["utah_water"]), float(r["utah_snow"]), by_day.get(dt.date.fromisoformat(r["date"]))) for r in csv.DictReader(h) if NEAR[0] <= int(r["day"]) <= NEAR[1]]
+    return {f: sum(s for k, w, s, r in rows if k == f and r) / sum(w * r for k, w, s, r in rows if k == f and r) for f in FAMS}
+
+
 def lines_from(path, first="", last="3"):
     """{family: Utah's inches of snow for an inch of raw water} = its water over the raw water (00z runs), times its snow over its water (every run)."""
     rows, out = [r for r in csv.DictReader(open(path)) if first <= r["run"][:8] <= last], {}
@@ -103,12 +146,21 @@ def lines_from(path, first="", last="3"):
 
 
 # ---------- the totals ----------
-def totals(data, utah):
-    """[(issue date, first morning, mornings, {family: Utah's inches})]. Gauge day k is on the report of morning k + 1."""
+def totals(data, utah, by_day=None):
+    """[(issue date, first morning, mornings, {family: Utah's inches})]. Gauge day k is on the report of morning k + 1.
+    by_day: {stake day: the formula's ratio}; utah's second number is then what multiplies it. A total with a day missing is left out."""
     fc = p15.load(data, p15.OLD + p15.NEW, reads=("gauge",))
     days = sorted({k[3] for k in fc if k[2] == "CLN"})
-    return [(d, m, n, {f: float(fc[f, "gauge", "CLN", d][m - 2:m - 2 + n].sum(0).mean()) * utah[f][0] * utah[f][1] for f in FAMS})
-            for d in days if all((f, "gauge", "CLN", d) in fc for f in FAMS) for n, first in WINDOWS.items() for m in first]
+    if by_day is None:
+        return [(d, m, n, {f: float(fc[f, "gauge", "CLN", d][m - 2:m - 2 + n].sum(0).mean()) * utah[f][0] * utah[f][1] for f in FAMS})
+                for d in days if all((f, "gauge", "CLN", d) in fc for f in FAMS) for n, first in WINDOWS.items() for m in first]
+    out = []
+    for d in days:
+        if all((f, "gauge", "CLN", d) in fc for f in FAMS):
+            r = [by_day.get(d + dt.timedelta(days=k)) for k in range(1, 9)]           # gauge day k is the stake's row k days after the run
+            snow = {f: fc[f, "gauge", "CLN", d][:8].mean(1) * np.array([np.nan if x is None else x for x in r]) * utah[f][0] * utah[f][1] for f in FAMS}
+            out += [(d, m, n, {f: float(snow[f][m - 2:m - 2 + n].sum()) for f in FAMS}) for n, first in WINDOWS.items() for m in first if None not in r[m - 2:m - 2 + n]]
+    return out
 
 
 def stake(data):
@@ -189,16 +241,19 @@ def trial(data, utah, tries=60, draws=400):
     dates, said = [r[0] for r in rows], np.array([middle(r[3]) for r in rows])
     _, spell = np.unique([(r[0].toordinal() + r[1]) // 5 for r in rows], return_inverse=True)
     dr = p15.Draws(dates, n=draws, seed=SEED)
-    print(f"Reports over Utah's middle at {', '.join(name(z) for z in SIZES)}; scatter; \"Raise it\" in {tries} tries; each size covered in those")
+    print(f"Reports over Utah's middle at {', '.join(name(z) for z in SIZES)}; scatter; \"Raise it\" in {tries} tries; each size covered in those; \"Raise it\" at {', '.join(map(str, SLACK))} times Utah's level alike (settle)")
     for lean in ((1, 1, 1), (1.1,) * 3, (1.2,) * 3, (1.35,) * 3, (1.35, 1.2, 1), (1.5, 1.2, .9)):
         for sigma in (.5, .7, .9):
-            hits = []
+            hits, firm = [], 0
             for k in range(tries):
                 g = np.random.default_rng(k)
                 z = .8 * g.standard_normal(spell.max() + 1)[spell] + .6 * g.standard_normal(len(said))
-                words, v = read(dates, said, said * np.select(sized(said), lean) * np.exp(sigma * z), dr)
-                hits += [v["covers"]] if words == "Raise it" else []
-            print(lean, sigma, len(hits), [sum(z in c for c in hits) for z in SIZES])
+                y = said * np.select(sized(said), lean) * np.exp(sigma * z)
+                words, v = read(dates, said, y, dr)
+                if words == "Raise it":
+                    hits.append(v["covers"])
+                    firm += all(read(dates, said * by, y, dr)[0] == words for by in SLACK if by != 1)
+            print(lean, sigma, len(hits), [sum(z in c for c in hits) for z in SIZES], firm)
 
 
 def name(size):
@@ -226,6 +281,50 @@ def score(data, utah):
     L += [line("Three mornings", three), line("Two mornings", ~three), line("Split", split), line("Not split", ~split)]
     L += ["", f"All six winters together: raise by {times(said, y):.2f}."]
     return "\n".join(L) + "\n"
+
+
+def lean(dates, said, y, draws=2000):
+    """The 95% range of times() over redrawn ten-day blocks: how far from right the start could be."""
+    dr = p15.Draws(dates, n=draws, seed=SEED)
+    o = np.argsort(y / said)
+    c = np.cumsum(dr.w[:, dr.of[o]] * said[o], axis=1)
+    return p15.span((y / said)[o][(c >= c[:, -1:] / 2).argmax(1)])
+
+
+def settle(data, utah, path, by_day):
+    """The last reading (PLAN section 22, "Settling it")."""
+    k, have = over_formula(path, by_day), stake(data)
+    real = {f: (utah[f][0], k[f]) for f in FAMS}
+    rows = [(r, middle(r[3]), y) for r in totals(data, real, by_day) if (y := fell(have, *r[:3])) is not None]
+    L = ["# Alta's start, each past storm with Utah's ratio for its own weather", "", "Rules: `research/PLAN.md` section 22, \"Settling it\". Script: `research/utah_level.py settle`. Inches at the Collins stake, totals of 2 or 3 mornings. Ranges are 95%.", "",
+         f"Utah's snow ratio over the formula's, days {NEAR[0]} to {NEAR[1]}: " + ", ".join(f"{n} {k[f]:.2f}" for f, n in FAMS.items()) + ".", "",
+         "| Utah's level | Reading | Reports above its own | Above the raised | Average miss, own / raised | Raise, all winters | Totals / blocks |", "|---|---|---|---|---|---|---|"]
+    got = []
+    for by in SLACK:
+        q = [(r[0], a * by, y) for r, a, y in rows if a * by >= STORM]
+        dates, said, y = [r[0] for r in q], np.array([r[1] for r in q]), np.array([r[2] for r in q])
+        words, v = read(dates, said, y)
+        got.append(words)
+        L.append(f"| {'as measured' if by == 1 else f'times {by}'} | {words} | {p15.pc(v['own'])}, {p15.rg(v['r_own'])} | {p15.pc(v['high'])}, {p15.rg(v['r_high'])} | {np.abs(said - y).mean():.2f}\" / {np.abs(v['up'] - y).mean():.2f}\" | "
+                 f"{times(said, y):.2f}, {p15.rg(lean(dates, said, y))} | {len(q)} / {len(p15.Draws(dates, n=1).blocks)} |")
+        if by == 1:
+            w = np.array([p15.winter(d) for d in dates])
+            table = ["", "| Winter, as measured | Raise from the others | Reports above its own / raised | Average miss, own / raised | Start over what fell, own / raised | Totals |", "|---|---|---|---|---|---|"]
+            for s, m in v["by"].items():
+                z = w == s
+                table.append(f"| {s}-{(s + 1) % 100} | {m:.2f} | {p15.pc((y > said)[z].mean())} / {p15.pc((y > v['up'])[z].mean())} | {np.abs(said - y)[z].mean():.1f}\" / {np.abs(v['up'] - y)[z].mean():.1f}\" | "
+                             f"{said[z].sum() / y[z].sum():.2f} / {v['up'][z].sum() / y[z].sum():.2f} | {z.sum()} |")
+            table += ["", "Sizes the raise brings nearer half: " + (", ".join(name(z) for z in v["covers"]) or "none") + "."]
+    L[4:4] = [f"**{settled(got)}**", ""]
+    return "\n".join(L + table) + "\n"
+
+
+def settled(got):
+    """got: the reading at each SLACK. One of two answers."""
+    if all(w == "Raise it" for w in got):
+        return "Changed: raise it."
+    own = got[SLACK.index(1)]
+    return "Closed: Utah's middle stays the start. " + (own if own != "Raise it" else "Raising holds at the measured level but not within 5% of it") + "."
 
 
 def after(data, utah):
@@ -268,6 +367,10 @@ def main(argv):
         trial(pathlib.Path(argv[1]), lines_from(argv[2]))
     elif len(argv) == 3 and argv[0] == "after":
         after(pathlib.Path(argv[1]), lines_from(argv[2]) | {"file": argv[2]})
+    elif len(argv) == 3 and argv[0] == "days":
+        days(pathlib.Path(argv[1]), argv[2])
+    elif len(argv) == 7 and argv[0] == "settle" and argv[6] == "--reviewed":
+        pathlib.Path(argv[5]).write_text(settle(pathlib.Path(argv[1]), lines_from(argv[2]), argv[3], balloon(argv[4])))
     elif len(argv) == 5 and argv[0] == "score" and argv[4] == "--reviewed":
         pathlib.Path(argv[3]).write_text(score(pathlib.Path(argv[1]), lines_from(argv[2])))
     else:
