@@ -14,8 +14,9 @@ without new evidence, and name the line you're challenging when you do.
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
 ## 2026-12-25
-- PR 229 merged (decision card, "Merge once tests pass"): Alta's snow on the 15-day chart follows temperature for a run's first 84 hours; the flat 10% stays after that. Never on top of ALTA'S START. → `pipeline/app_radar.py`, `research/PLAN.md` §24
+- PRs 230, 231 and 232 merged (decision card, "Merge all three"): two big Alta storms NBM called low and what 33 wet storms share (too little water; NBM v4, no factor for today); warmer northwest wind at Alta is no reason to raise a storm total; TODO and IMPROVE cleaned of stale lines. → `cases/utah/`, `research/backtest.md` last two sections, `research/PLAN.md` §26
 - PR 227 merged (decision card, "Merge it"): the overnight loop on the 15-day chart is filed as a record. None of 13 changes to its storm sizes or big-storm odds cleared the bar, so the chart stays as it is; the next round waits for a second winter of the AI ensemble (May 2027). → `research/PLAN.md` §25
+- PR 229 merged (decision card, "Merge once tests pass"): Alta's snow on the 15-day chart follows temperature for a run's first 84 hours; the flat 10% stays after that. Never on top of ALTA'S START. → `pipeline/app_radar.py`, `research/PLAN.md` §24
 
 ## 2026-12-24
 - Snow ratio at Alta: look for the cause and add what's missing to Utah's formula; leaving snow settling out of snowfall numbers is reasonable ("I do think it's reasonable to not include snow compaction in snowfall numbers"). → `research/PLAN.md` §24
