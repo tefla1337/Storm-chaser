@@ -2460,4 +2460,4 @@ Everything else is as above: the windows, the stake, Utah's middle at 5"+, the r
 13. Added Dec 24: §19's list of why Steamboat's summit beats our calls (design reviewed first, then the Dec 22 and 23 reading, then Test 1). Test 1 done Dec 24: not shown (`research/backtest.md`, "Does northwest flow make NBM miss low at Steamboat?"); Test 2 waits for a summit record.
 14. Done Dec 24: §20's backtest of past RRFS snow with Utah's ratio beside HRRR and NBM (`research/backtest.md`, "Past RRFS snow at Utah's ratio"); its one hint goes to the Jan 3 review.
 15. Done Dec 24: §21's test of the 15-day snow chart past day 8 (`research/backtest.md`, "The 15-day snow chart past day 8"); merged (PR 220).
-16. Done Dec 24: §22's test of where an Alta storm total starts (`research/backtest.md`, "Why our European reads twice Utah's at Alta"); it passed only just, and its question waits for Aybars.
+16. Done Dec 24: §22's two runs on where an Alta storm total starts (`research/backtest.md`, "Why our European reads twice Utah's at Alta"): the lean is shown, the rule read "closed", and a raise of a tenth is proposed to Aybars.

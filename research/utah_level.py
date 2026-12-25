@@ -10,6 +10,7 @@ Usage:
     utah_level.py after  DATA RECIPE     descriptions written after the result: each line alone, our chart's water, and what a perfect ratio or perfect water would give
     utah_level.py days    RUNS OUT.csv   the same lines cut into stake days, for each day's snow ratio: forecasts only
     utah_level.py settle  DATA RECIPE DAYS BALLOON OUT.md --reviewed    the last reading: each past storm with Utah's ratio for its own weather
+    utah_level.py steps   DATA RECIPE DAYS BALLOON    written after settle's result: fixed raises on both rebuilds
 
 RUNS is a runs-<season> checkout (utah/alta-fam, alta-png). DATA is a research-data checkout: ensembles/daily/ and backtest/obs/. RECIPE is recipe's file, DAYS is days', BALLOON is balloon_ratio.py's.
 Needs numpy; recipe also Pillow, tesseract, xarray, zarr and icechunk (reads about 0.3 GB from dynamical.org, two minutes).
@@ -328,6 +329,20 @@ def settled(got):
     return "Closed: Utah's middle stays the start. " + (own if own != "Raise it" else "Raising holds at the measured level but not within 5% of it") + "."
 
 
+def steps(data, utah, path, by_day):
+    k, have = over_formula(path, by_day), stake(data)
+    for what, rows in (("a ratio for each day", totals(data, {f: (utah[f][0], k[f]) for f in FAMS}, by_day)), ("one ratio (the first run)", totals(data, utah))):
+        q = [(r[0], middle(r[3]), y) for r in rows if middle(r[3]) >= STORM and (y := fell(have, *r[:3])) is not None]
+        dates, said, y = [r[0] for r in q], np.array([r[1] for r in q]), np.array([r[2] for r in q])
+        w, dr = np.array([p15.winter(d) for d in dates]), p15.Draws(dates, n=DRAWS, seed=SEED)
+        print(f"{what}: {len(q)} totals; the raise with the smallest average miss {times(said, y):.2f}, {p15.rg(lean(dates, said, y))}")
+        for by in (1, 1.05, 1.1, 1.15, 1.2):
+            (a, ra), (g, rg) = dr.ratio((y > by * said) * 1., np.ones(len(y))), dr.ratio(np.abs(by * said - y), np.abs(said - y))
+            print(f"  times {by}: reports above {p15.pc(a)}, {p15.rg(ra)}; average miss {np.abs(by * said - y).mean():.2f}\", smaller by {100 * (1 - g):.1f}% ({100 * (1 - rg[1]):.1f} to {100 * (1 - rg[0]):.1f}); by winter "
+                  + " ".join(f"{np.abs(by * said - y)[w == s].mean():.2f}" for s in p15.OLD + p15.NEW) + "; by size " + " ".join(f"{np.abs(by * said - y)[z].mean():.2f}" for z in sized(said))
+                  + f"; 18\"+ falls it had at 18\"+ {p15.pc((by * said >= 18)[y >= 18].mean())}, its 18\"+ that came {p15.pc((y >= 18)[by * said >= 18].mean())}")
+
+
 def after(data, utah):
     have, days = stake(data), totals(data, utah)
     with open(data / "backtest/obs/alta_collins_daily.csv") as h:
@@ -370,6 +385,8 @@ def main(argv):
         after(pathlib.Path(argv[1]), lines_from(argv[2]) | {"file": argv[2]})
     elif len(argv) == 3 and argv[0] == "days":
         days(pathlib.Path(argv[1]), argv[2])
+    elif len(argv) == 5 and argv[0] == "steps":
+        steps(pathlib.Path(argv[1]), lines_from(argv[2]), argv[3], balloon(argv[4]))
     elif len(argv) == 7 and argv[0] == "settle" and argv[6] == "--reviewed":
         pathlib.Path(argv[5]).write_text(settle(pathlib.Path(argv[1]), lines_from(argv[2]), argv[3], balloon(argv[4])))
     elif len(argv) == 5 and argv[0] == "score" and argv[4] == "--reviewed":
