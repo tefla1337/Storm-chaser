@@ -3658,8 +3658,9 @@ The chart's snow ratios at Alta come down with the inches, so more days read "de
 ## Does the water run short at Alta in northwest wind? (PLAN §26; Dec 25 2026)
 
 **For Aybars: almost nothing changes, and nothing about a big storm.** On fifteen older winters a global model did miss extra water at Alta when it forecast northwest wind warmer than -10 C: 1.16 times what other winds got for the same forecast.
-- **That is small:** about a tenth of an inch of water, or an inch of snow, a day.
-- **It sits on the light days.** Where the model had half an inch or more (half an inch of its water is about 8" of snow at the stake) nothing is seen: 1.02, and it could be anything from 0.87 to 1.17.
+- **That is small:** about a tenth of an inch of water, or an inch of snow, a day, against other winds in this model.
+- **Looked at after the result, it sits on the light days.** Where the model had half an inch or more (half an inch of its water is about 8" of snow at the stake) nothing is seen: 1.02, and it could be anything from 0.87 to 1.17. Days above an inch of its water are too few (4) to say.
+- **It is less firm than "shown" sounds:** Snowbird's gauge next door gives 1.06 (0.93 to 1.20), which could be nothing, and without winter 2018-19 it would just have missed the bar.
 - **It is shown for one day's water only.** Storm totals did not clear the bar, so it gives no reason to raise one.
 - **NBM was not tested.** Nothing here says it is low, on any northwest wind.
 - **Colder northwest days: not shown.** They had the same index, but on the biggest forecast days the lean went the other way (0.89, only 12 storms). The named reason to go above NBM on cold northwest days stands on its own test (§12), neither helped nor hurt.
@@ -3697,23 +3698,23 @@ Rules and code were reviewed by another model before any score (wording last cha
 | 0.50 to 1.00" | 1.70 (22) | 1.62 (110) | 1.38 (11) | 1.62 |
 | 1.00"+ | 1.34 (4) | 1.44 (22) | none | 1.44 |
 
-**Water or fluff (described, not tested; §24 had already seen the fluff in these winters).** The fluff went with the cold in any wind: 17.4 to 1 on cold northwest days and 16.1 on other cold ones, against 10.6 and 10.4 on warm ones. So the warm northwest miss is water alone.
+**Water or fluff (described, not tested; §24 (PR 229, not merged) had already seen the fluff in these winters).** The fluff went with the cold in any wind: 17.4 to 1 on cold northwest days and 16.1 on other cold ones, against 10.6 and 10.4 on warm ones. So the warm northwest miss reads as water, not fluff.
 
 ### Trying to break it
-After the fact: these can weaken the result, never strengthen it. Ranges are 95%, whole storms redrawn. My recount, not the scorer's page: `alta-low-flow/stress.py` and `stress.txt`; the two indexes were also rebuilt from the raw files without the scorer's code (`recount.py`: 1.156, 1.158).
+After the fact: these can weaken the result, never strengthen it. Ranges are 95%, whole storms redrawn. Not on the scorer's page; `stress.py` uses the scorer's own functions: `alta-low-flow/stress.py` and `stress.txt`; the two indexes were also rebuilt from the raw files without the scorer's code (`recount.py`: 1.156, 1.158).
 
 | Question | N1: what the days show | What it does to the reading |
 |---|---|---|
 | Does it reach days worth chasing? | 1.34 (1.10 to 1.61) at 0.10 to 0.25", 1.18 (0.96 to 1.43) to 0.5", **1.02 (0.87 to 1.17) at 0.5"+**. 95% of the extra water came on days under 0.5" | **Weakens it most.** (f) passed by 0.02 |
 | Is it only the hour the snow is booked? | No sign of it: the extra tenth of an inch is still there over the day and both neighbours (0.10"). Over that larger total it is only 1.08 (0.98 to 1.19) | Stands for the day; **too small a share of a storm to see** |
 | Do other gauges see it? | Snowbird's gauge, same days: **1.06 (0.93 to 1.20)**. Its day starts 3 hours earlier | **Weakens it.** One stake, not confirmed next door |
-| One winter? | Without 2018-19: 1.11, and the bottom is 0.999, so it would not have passed. Any other winter out: 1.14 to 1.18 | **Weakens it:** the pass leans on one winter; the lean does not |
+| One winter? | Without 2018-19: 1.11, and the bottom is 0.999, so it would have missed by a hair. Any other winter out: 1.14 to 1.18 | **Weakens it:** the pass leans on one winter; the lean does not |
 | One storm? | Any one out: 1.14 to 1.17; bottom 1.02 at worst | Stands |
 | Smaller forecasts inside a band? | Finer bands 1.16; against the 20 nearest forecasts 1.17 (1.05 to 1.31) | Stands |
 | Which other winds? | Against southwest 1.21, west 1.17, **south 1.10 (0.95 to 1.27)** | Weakens it a little: not clear of southerly days |
 | All winter? | Nov-Dec 1.36, **Jan-Feb 1.01 (0.85 to 1.20)**, Mar-Apr 1.17 | Nothing seen in midwinter; small groups, no claim |
 
-- **N2, the same look:** nearly all of its lean is under half an inch too (0.85 at 0.5"+, 11 storms). Day plus neighbours is 1.00 (0.92 to 1.08): its extra on the day is given back around it. Snowbird's gauge does lean its way (1.24, 1.04 to 1.47). None of this changes "not shown".
+- **N2, the same look:** nearly all of its lean is under half an inch too (0.85 at 0.5"+, 11 storms). Day plus neighbours is 1.00 (0.92 to 1.08): its extra on the day looks given back around it. Snowbird's gauge does lean its way (1.24, 1.04 to 1.47). None of this changes "not shown".
 - **The size is likely flattering.** §26's `power` said a true 1.10 passes about one time in ten and a true 1.25 one in two to four, so what passes tends to come out too big.
 
 ### What it can't say
@@ -3723,14 +3724,14 @@ After the fact: these can weaken the result, never strengthen it. Ranges are 95%
 - **More than one place.** Collins only. Wind off an open board could hide some of a miss, not make one.
 
 ### Against the page's earlier statements (listed for rewording, none applied)
-- "Four flow claims", "Northwest days warmer than -10 C": the water figure of 1.37 there is likely too big. On fifteen other winters, in another model, it was 1.16, and nothing at half an inch and up. Its bold line, no support for going above NBM's snow on northwest wind alone, still stands.
+- "Four flow claims", "Northwest days warmer than -10 C": the water figure of 1.37 there came from a look after the result, at NBM. Fifteen other winters of another model show a smaller lean, 1.16, not seen at half an inch of its water and up; that does not measure NBM. Its bold line, no support for going above NBM's snow on northwest wind alone, still stands.
 - Its proposal 4 kept the idea for new storms and for NBM. That NBM question is still untested.
 
 ### Proposal (one, allowed by §26; not applied)
 One sentence at the end of "Cold NW flow, Little Cottonwood" (`playbook/model-trust.md`):
-> On a day forecast northwest (280 to 340 deg) but warmer than -10 C, the wind may be named as a reason to start *Utah's one-day water* above the middle of its lines, where they are light; never a storm total, never NBM, no multiplier `[backtest: 106 storms, research/backtest.md "Does the water run short at Alta in northwest wind?"]` (a global model's day-ahead water, 2004-2019: 1.16 times, nothing seen at 0.5"+ of its water).
+> On a day forecast northwest (280 to 340 deg) but warmer than -10 C, the wind may be named as a reason to start *Utah's one-day water* above the middle of its lines, where they are light; never a storm total, never NBM, no multiplier `[backtest: 106 storms, research/backtest.md "Does the water run short at Alta in northwest wind?"]` (a global model's day-ahead water, 2004-2019: 1.16 times; looked at after the result, no lean seen at 0.5"+ of its water).
 
-**My advice: leave it out.** It would move a light day by about an inch and never a chase, and the sentence costs every reader of the card. The card's last sentence stays true as written.
+**My advice: leave it out.** Snowbird's gauge could be showing nothing (1.06), the pass leans on one winter, and Utah's lines were never tested. The inch or so a day is against other winds in this model, not a measured move on Utah's lines, and storm totals did not clear the bar. The sentence would also cost every reader of the card. The card's last sentence stays true as written.
 
 **Closed; don't retry on these winters:** other angles, temperatures, months or cutoffs for either claim; the storm-total line (it needs more storms, not another cut); N2, which comes off the list here.
 Only new storms can reopen it: Alta's forecast-wind log (§12) already keeps the days, for NBM.

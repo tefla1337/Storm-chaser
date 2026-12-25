@@ -2565,7 +2565,7 @@ Neither claim is too thin (§12's A1 had 25 storms). (f) can block both, N2 on o
 **Rejected.** Sorting by wind that happened. Other angles, temperatures or cutoffs after a look. The ensemble mean (only 5 members, and no closer to NBM). More leads: another question.
 
 **Order:** (1) these rules, pushed; (2) `pipeline/alta_low_flow_fetch.py`, about 10 GB streamed and thrown away, one small file kept on `research-data` (`alta-low-flow/`); (3) `pipeline/alta_low_flow.py counts` and `power`, which never open the stake (1 to 3 done Dec 25); (4) review of rules and code on another model (done Dec 25, before any score: wording changed, no rule that decides an outcome); (5) `score --reviewed`, once (done Dec 25 at d0753a3, rerun identical); (6) the page (done Dec 25).
-**Outcome (Dec 25):** N1 shown, on the day only (1.16); N2 not shown, on (f) (1.16; 0.89 on the biggest days). One sentence proposed, not applied, with advice to leave it out (`research/backtest.md`, "Does the water run short at Alta in northwest wind?").
+**Outcome (Dec 25):** N1 shown, on the day only (1.16); N2 not shown, on (f) (1.16; 0.89 on the biggest forecast days, only 12 storms). Looked at after the result, N1's lean is not seen at half an inch of forecast water and up; days above an inch are too few to say. One sentence proposed, not applied, with advice to leave it out (`research/backtest.md`, "Does the water run short at Alta in northwest wind?").
 
 ## Order
 1. Done Dec 15: the archive probe; the Rendezvous Bowl record; the first extraction sample (result and next
