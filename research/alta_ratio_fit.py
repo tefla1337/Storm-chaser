@@ -7,6 +7,7 @@ Usage:
     alta_ratio_fit.py loop  WORK                  every try so far, scored winter by winter with that winter left out
     alta_ratio_fit.py table WORK BOARDS... --reviewed     the set-aside winters too, into WORK/aside.csv
     alta_ratio_fit.py final WORK --reviewed       the one read
+    alta_ratio_fit.py chart WORK DATA GFS --reviewed      the main form on GFS weather, if it held (DATA and GFS: alta_trim.py's DATA and OUT)
 
 BOARDS: CLN_1999_2023_complete_v2.csv and 20250409_CLN_2023_2024_complete_Wasserstein.csv, University of Utah Hive (Alta-Collins 12-hour snow and water; a board is named by when it starts, MST).
 Balloons: Salt Lake City, 00Z and 12Z, Iowa State's archive. Gauge: Snowbird SNOTEL (766), 9,170 ft, hourly. Needs numpy. A winter is named by the year it starts in.
@@ -22,7 +23,8 @@ import urllib.request
 
 import numpy as np
 
-sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / "pipeline"))
+sys.path[:0] = [str(pathlib.Path(__file__).resolve().parent), str(pathlib.Path(__file__).resolve().parent.parent / "pipeline")]
+import alta_trim as old  # noqa: E402
 import app_maps as am  # noqa: E402
 
 ASIDE = (2005, 2007, 2009, 2011, 2013, 2015, 2017)
@@ -175,6 +177,12 @@ def one(x, scale, middle=0.):
 
 
 def settle(b, dt_s=900.):
+    if "left" not in b:
+        b["left"] = settled(b, dt_s)
+    return b["left"]
+
+
+def settled(b, dt_s):
     """Share of a board's depth left after 12 h by a standard settling law (Anderson 1976: new-snow creep plus the weight above; CLM's constants), water falling as the gauge says."""
     out = []
     n = int(12 * 3600 / dt_s)
@@ -192,12 +200,37 @@ def settle(b, dt_s=900.):
 FLAT = lambda b: np.ones((len(b["water"]), 1))  # noqa: E731
 BEND = lambda b: tent(b["t400"], [-20, -14.5, -7])  # noqa: E731
 WATER = lambda b: np.log(np.clip(b["water"], .1, 2) / .3)[:, None]  # noqa: E731
+TRIM, FIRST = "0 Utah x one trim", "1 bend with temperature at 400 m"
+
+
+def at_level(column, warmer):
+    """The bend read at another height, its knots moved by the average difference from 400 m."""
+    return lambda b: tent(b[column], [k + warmer for k in (-20, -14.5, -7)])
+
+
+def season(b):
+    return one(np.array([(t - dt.datetime(winter(t), 11, 1)).days for t in b["start"]]), 50, 93)
+
+
 # name: (the try it is set against, its terms, fixed multiplier or None). Written in the order they were made; a kept try is the next one's rival.
 TRIES = {
-    "0 Utah x one trim": (None, [FLAT], None),
-    "1 bend with temperature at 400 m": ("0 Utah x one trim", [BEND], None),
+    TRIM: (None, [FLAT], None),
+    FIRST: (TRIM, [BEND], None),
+    "2 the bend read at the stake": (FIRST, [at_level("t0", 2.7)], None),
+    "3 the bend read at 800 m": (FIRST, [at_level("t800", -2.6)], None),
+    "4 the bend read at 1,500 m": (FIRST, [at_level("t1500", -6.9)], None),
+    "5 a second bend, at 2,400 m": (FIRST, [BEND, lambda b: at_level("t2400", -12.8)(b)[:, 1:]], None),
+    "6 new weights for the two winds": (FIRST, [BEND, lambda b: one(b["w400"], 5, 11), lambda b: one(b["w2400"], 8, 18)], None),
+    "7 humidity at 400 and 2,400 m": (FIRST, [BEND, lambda b: one(np.minimum(b["h400"], 110), 15, 87), lambda b: one(np.minimum(b["h2400"], 110), 25, 75)], None),
+    "8 wind direction at 1,500 m": (FIRST, [BEND, lambda b: one(b["u1500"], 8, 10), lambda b: one(b["v1500"], 8)], None),
+    "9 how unstable the air is": (FIRST, [BEND, lambda b: one(b["t400"] - b["t2400"], 3, 12.8)], None),
+    "10 day board or night board": (FIRST, [BEND, lambda b: np.array([[float(t.hour == 4)] for t in b["start"]])], None),
+    "11 time of year": (FIRST, [BEND, lambda b: season(b), lambda b: season(b) ** 2], None),
+    "12 snow on the board before": (FIRST, [BEND, lambda b: one(np.minimum(b["before"], 12), 4, 2)], None),
+    "water line 1: the amount of water": (FIRST, [BEND, WATER], None),
+    "water line 2: a settling law, no fitting": (FIRST, [BEND], settle),
 }
-MAIN, WET = None, None      # the frozen forms: the last kept try without water, and with it
+MAIN, WET = FIRST, "water line 1: the amount of water"      # the frozen forms: the last kept try without water, and with it
 
 
 def design(b, terms):
@@ -275,20 +308,43 @@ def final(work):
     b, q = load(work / "boards.csv"), load(work / "aside.csv")
     if set(np.unique(q["winter"])) != set(ASIDE):
         sys.exit("aside.csv is not the seven set-aside winters")
-    whole, trim, first = np.ones(len(b["snow"]), bool), "0 Utah x one trim", "1 bend with temperature at 400 m"
+    whole, trim, first = np.ones(len(b["snow"]), bool), TRIM, FIRST
     made = {"Utah as published": q["water"] * q["utah"]} | {k: snow(q, t, f, fit(b, t, f, whole)) for k, (_, t, f) in TRIES.items() if k in (trim, first, MAIN, WET)}
     s = {k: by_storm(q, p) for k, p in made.items()}
     print(f"{len(q['snow'])} boards, {len(s[trim])} storms, {len(np.unique(q['winter']))} winters")
     for k, p in made.items():
         print(f"{k}: average miss a storm {miss(s[k]).mean():.2f}\", all stake snow over all made {q['snow'].sum() / p.sum():.2f}, boards of 0.75\"+ {heavy(q, p):.2f}")
-    for word, new, old, bar in (("main form", MAIN, trim, .05), ("first bend alone", first, trim, .05), ("later terms", MAIN, first, 0), ("water line", WET, MAIN, .05)):
+    for word, new, old, bar in (("main form", MAIN, trim, .05), ("first bend alone", first, trim if MAIN != first else first, .05), ("later terms", MAIN, first, 0), ("water line", WET, MAIN, .05)):
         if new and new != old:
             g = gain(s[new], s[old])
             print(f"{word}, {new} against {old}: {'HOLDS' if g[0] >= bar and g[2] > 0 and g[4] >= 5 else 'DOES NOT HOLD'}. Gain {g[0]:+.1%} (95% {g[2]:+.1%} to {g[3]:+.1%}), {g[4]} of 7 winters closer")
 
 
+def chart(work, data, gfs):
+    """The frozen main form on the chart's own weather (section 23's GFS hours and stake days): one level from 2021-22 to 2023-24, read on 2024-25 and 2025-26 beside the live 0.90."""
+    b = load(work / "boards.csv")
+    c = fit(b, [BEND], None, np.ones(len(b["snow"]), bool))
+    utah, plain = old.formula, old.load(data, gfs)
+
+    def bent(t, wind, z):
+        crest = am.at_height(t + 273.15, z, GROUND + 400) - 273.15
+        return np.clip(utah(t, wind, z) * np.exp(tent(crest, [-20, -14.5, -7]) @ c), 2, 35)
+    old.formula = bent
+    new = old.load(data, gfs)
+    old.formula = utah
+    level = old.trim(np.concatenate([old.table(new[y]) for y in (2021, 2022, 2023)]))
+    print(f"bend {np.exp(c).round(3)}, level for GFS {level:.3f}")
+    ends = []
+    for y in (2024, 2025):
+        a, p = old.table(new[y]), old.table(plain[y])
+        ends.append(np.column_stack([np.abs(level * a[:, 2] - a[:, 0]), np.abs(.9 * p[:, 2] - p[:, 0]), np.abs(p[:, 2] - p[:, 0])]))
+        print(f"{y}: {len(a)} storms, average miss {ends[-1][:, 0].mean():.2f}\" bent, {ends[-1][:, 1].mean():.2f}\" with the live 0.90, {ends[-1][:, 2].mean():.2f}\" as published; stake over bent {old.trim(a) / level:.2f}")
+    m = np.concatenate(ends).mean(0)
+    print(f"both: {m[0]:.2f}\" bent, {m[1]:.2f}\" live, {m[2]:.2f}\" as published: {'PASSES' if m[0] <= m[1] else 'DOES NOT PASS'}")
+
+
 if __name__ == "__main__":
-    if len(sys.argv) < 3 or sys.argv[1] not in ("pull", "table", "loop", "final"):
+    if len(sys.argv) < 3 or sys.argv[1] not in ("pull", "table", "loop", "final", "chart"):
         sys.exit(__doc__)
     WORK, REST = pathlib.Path(sys.argv[2]), [a for a in sys.argv[3:] if a != "--reviewed"]
     if sys.argv[1] == "pull":
@@ -297,7 +353,9 @@ if __name__ == "__main__":
         table(WORK, REST, *((ASIDE, "aside.csv") if "--reviewed" in sys.argv else (TUNE, "boards.csv")))
     elif sys.argv[1] == "loop":
         loop(WORK)
-    elif "--reviewed" in sys.argv and MAIN:
+    elif "--reviewed" in sys.argv and sys.argv[1] == "chart":
+        chart(WORK, *map(pathlib.Path, REST))
+    elif "--reviewed" in sys.argv:
         final(WORK)
     else:
-        sys.exit("the read waits for the frozen forms (MAIN, WET) and a review: PLAN section 24")
+        sys.exit("the reads wait for a review: PLAN section 24")
