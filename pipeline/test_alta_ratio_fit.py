@@ -82,6 +82,8 @@ def test_forecast_temperatures_go_to_their_own_board_and_levels_come_from_day_0(
     b |= {"t400": true[:, 0], "snow": .9 * ra.made(b, true)["bent"]}
     r = {x["ahead"]: x for x in ra.compare(b, {0: true, 3: true + 1e-9, 6: rng.permutation(true), 9: true[::-1]})}
     assert r[3]["miss"]["bent"] < .01 and ra.word(r[3]["gain"]) == "BETTER" and abs(r[3]["all"]["bent"] - 1) < 1e-6      # the right temperature: the bend and its level fit exactly
+    rows = lambda m3, m6, m9: [{"ahead": a, "gain": (0, .01 * m, 0, 0, 0, .02 * m), "miss": {"flat": 2, "bent": 2 - m}} for a, m in ((3, m3), (6, m6), (9, m9))]  # noqa: E731
+    assert [ra.outcome(rows(*m)).split(":")[0] for m in ((1, 0, 1), (1, 1, -1), (1, -1, 1), (-1, 1, 1))] == ["STANDS", "FADE", "FADE", "WITHDRAWN"] and "day 3" in ra.outcome(rows(1, -1, 1)) and "day 6" in ra.outcome(rows(1, 1, -1))
     assert r[6]["miss"]["bent"] > 1 and ra.word(r[6]["gain"]) != "BETTER", r[6]                                         # temperatures of other days: no gain left
 
 

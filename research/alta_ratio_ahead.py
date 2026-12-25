@@ -130,10 +130,27 @@ def word(g):
     return "BETTER" if g[1] > 0 else "WORSE" if g[5] < 0 else "NO DIFFERENCE SHOWN"
 
 
+def outcome(rows):
+    """PLAN section 24's three outcomes from compare()'s rows."""
+    by = {r["ahead"]: r for r in rows}
+    if word(by[3]["gain"]) != "BETTER":
+        return "WITHDRAWN: the flat 10% stays"
+    good = [by[a]["miss"]["bent"] <= by[a]["miss"]["flat"] for a in (6, 9)]
+    return "STANDS" if all(good) else f"FADE: the bend out to day {6 if good[0] else 3}, the flat 0.90 after it"
+
+
 def read(work):
     b = boards(work)
-    print(f"{len(b['snow'])} boards, winters {WINTERS[0]}-17 to {WINTERS[-1]}-22")
-    for r in compare(b, crest(work, b)):
+    with open(work / "ahead.csv") as o:
+        got = {(r["day"], int(r["ahead"]), int(r["hour"])) for r in csv.DictReader(o)}
+    if short := {(f"{day(t):%Y-%m-%d}", a, h) for t in b["start"] for a in LEADS for h in (0, 12, 24)} - got:
+        sys.exit(f"ahead.csv is not whole: {len(short)} rows missing; run pull again")
+    temps = crest(work, b)
+    lost = np.isnan(np.stack(list(temps.values()))).any((0, 2)).sum()
+    print(f"{len(b['snow'])} boards, winters {WINTERS[0]}-17 to {WINTERS[-1]}-22; {lost} left out for gaps in the archive")
+    rows = compare(b, temps)
+    print(outcome(rows))
+    for r in rows:
         g = r["gain"]
         print(f"{r['ahead']} days: {word(g)}. {r['storms']} storms, average miss flat {r['miss']['flat']:.2f}\", bent {r['miss']['bent']:.2f}\"; gain {g[0]:+.1%} (90% {g[1]:+.1%} to {g[5]:+.1%}), {g[4]} of {len(WINTERS)} winters closer; "
               f"all snow over the stake's: flat {r['all']['flat']:.2f}, bent {r['all']['bent']:.2f}; temperature off by {r['off']:.1f} C (lean {r['lean']:+.1f})")
