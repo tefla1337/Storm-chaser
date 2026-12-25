@@ -2522,6 +2522,68 @@ The formula by a day's water: wet days are expected to run highest. No trim by a
 - **Built in** `research/alta_ratio_ahead.py`, which prints the outcome itself and refuses a part download. Reviewed on another model (two fixes: this refusal, and which lead a fade ends at), then one read.
 - **Read once, Dec 24: FADE.** Day 3 BETTER (2.81" against 3.37"), days 6 and 9 no better (4.55 against 4.46", 4.35 against 4.15"). The bend is proposed for a run's first 84 hours, the flat 0.90 after (`research/backtest.md`, same section).
 
+## 25. Can the 15-day chart's storm sizes and big-storm odds be made better, one change at a time? (rules fixed Dec 24 2026, 11 pm MT; revised the same night after review, still before any change was scored)
+**Why.** Aybars, Dec 24: "Run some hill climb loops on the relevant goals and metrics in our current threads and roadmap goals, anything we've talked about wanting to improve." At 3 to 9 days the water is the larger part of the chart's miss on a storm (§22). **Gate:** the amount and the odds of a big storm the chart shows at Alta and Jackson, 3 to 11 days out, which a trip's first look starts from.
+
+**The forecast.** The chart's own recipe (§21): each member's water at the cell the chart reads, times gauge over forecast at days 6 to 8, European and American weighed alike. The factors are refit without the winter being scored; today's chart uses all of 2023-26. The AI ensemble, a third of the chart, has one winter and is not in this.
+Three-day totals of gauge days 3 to 5, 6 to 8 and 9 to 11, all issue days with a run the day before, both places, every distance counting the same. Water, not inches: the snow ratio is §23's.
+
+**Two scores, lower is better.**
+- **Size:** the average miss of the whole set of members (CRPS): how far they sit from what fell, less half of how far they sit from each other, over the place's average three days, times 100. For one number it is the plain average miss. Low numbers or a needlessly wide spread don't win it.
+- **Odds:** the squared miss of the odds of a big storm (Brier, times 100). Big is §21's: 18" in three days at Alta, 12" at Jackson, water at 13.5 to 1.
+
+**Starting values** (tuning winters, 3,333 cases, 57 ten-day blocks, `start`):
+
+| | Size | Always quoting the usual | Odds | The usual odds |
+|---|---|---|---|---|
+| All | **44.2** | 63.7 | **11.49** | 16.41 |
+| Alta / Jackson | 42.1 / 46.2 | 65.3 / 62.1 | 11.58 / 11.39 | 18.26 / 14.57 |
+| Days 3 to 5 / 6 to 8 / 9 to 11 | 34.7 / 45.0 / 52.8 | 63.6 / 63.4 / 64.0 | 8.80 / 11.72 / 13.94 | 16.40 / 16.26 / 16.56 |
+
+**The winters.** Tuning: 2020-21, 2021-22, 2023-24, 2024-25. **Set aside: 2022-23 and 2025-26,** the last winter of each of §21's two eras, a pick no result had a say in. Until `aside` runs, the script reads no gauge day of either, not even for what is usual. A tuning winter being scored is left out of what is usual too. At Alta the usual rests on 5 winters (2019-20, 2020-21, 2021-22, 2023-24, 2024-25), 4 when one of them is being scored.
+**This winter is not used at all:** its ensembles beside Alta are read once, on Apr 30 (§16 Part 2).
+**How weak the set-aside check is.** All six winters have been read here for other questions (§14, §16, §17, §21, §22), so it guards against picking by chance, not against ideas that came from those winters. Several did: a factor for each half of the season (§22, by winter, the two set aside included), four points for one cell and a factor for each distance (§21, pooled); and, less directly, the wind factor (§12, §15), European against American (§14), the spread and the odds changes (§16, §17, §21).
+The two winters are also odd ones: 2022-23 was Alta's snowiest since 2004 (903"), 2025-26 its least snowy (321") and densest. A real gain can fail there.
+
+**The changes, in this order, each on top of what was kept.** The list is closed: every one is tried once, and what isn't here is a new round with new rules. (The usual advice is to stop after about five in a row without a gain; the whole list takes seconds, and the check on invented gauges below covers all of it.)
+- **Size:** yesterday's run counted in beside today's; the water factor by each member's 500 mb wind direction (under 230 degrees, 230 to 260, 260 to 290, past 290); members pushed out from their average or pulled in; a share of what is usual mixed in; a factor for each distance; big amounts raised more or less than small ones; a factor for November and December and one for January on;
+  European and American not weighed alike; four grid points around the gauge for the one cell; each member also a day early and a day late.
+- **Odds:** pulled toward the usual ones; stretched or squeezed, and shifted; the mark for "big" moved on the chart's side.
+
+Settings are found on a grid, one a distance, always without the winter being scored. The two factors cut by wind or half season are measured against the place's level on all days, so they can't stand in for a wrong level, and are pulled toward 1 as if by 30 average cases.
+**Not tried:** a formula that blends the models (built and dropped, `DECISIONS.md`, "Replay batch 2"); anything on the snow ratio (§23, §24); a scatter put on each member's amounts (the reviewer's idea, for a next round).
+
+**Kept if all four hold:** its own score is 1% or more better; the 5th percentile of that gain is above 0 (whole 10-day blocks redrawn within each winter, both places together, 4,000 times); it is better in at least 3 of the 4 winters; the other score is at most 0.5% worse. (It was the 1st percentile until 48 sets of invented gauges, each change tried alone, gave the 5th nearly as few false keeps, 3 climbs of 24 against 2, and found the 30% fault below 4 times in 8 against 1.) Every try is logged, kept or not (`research-data` `ensembles/climb15.md`).
+
+**Tried on invented gauges** (`noise`: what "fell" is drawn from the chart's own odds, so no change is right). Their luck runs as the real gauges' does against the starting chart on the tuning winters: a case's rank among its members goes with the next day's at 0.6, three days on at 0.1, with the other place's at 0.2 to 0.5, with the same days seen from another distance at 0.8; plus a winter's own luck of 0.2. Measuring that showed two things about the starting chart before any change was scored: its spread is somewhat narrow (ranks spread 1.16 where 1 is right), and it ran a little high in 2020-22.
+
+| Invented gauges | Whole climbs | Kept something | What the right change was worth |
+|---|---|---|---|
+| Nothing wrong with the chart | 36 | **3**, each time the mark for "big" | |
+| 15% higher from January on | 12 | 2, both the right one | 0.1 to 0.3% of the size score, on average, in two sets of 8 and 12 |
+| 30% higher from January on | 12 | 3, all the right one | 0.8 to 1.3% |
+| The members' spread a quarter too narrow | 12 | 6: the right one once, a usual share 3 times, one odds change each time in the other 2 | 0.4 to 0.5% |
+
+**So this can find a big fault, not a small one, and small ones cost little:** even a 30% error in half the season moves the score by about 1%, because chance in the weather is most of the miss. A kept change is probably real, not surely; a dropped one is not disproved. The first version of these rules kept a change by luck far more often when luck ran for ten days or more (the reviewer's test, 8 climbs of 24); two of its faults did that, and are fixed. The real gauges' luck doesn't run that long.
+More members alone lower the size score, by up to about 1.3%, so for yesterday's run, the shifted days and the share of what is usual the reading says how much of a gain that could be.
+
+**Then the winters set aside, once,** with settings from the four tuning winters:
+
+| Words, for each score | When |
+|---|---|
+| **Holds** | the 95% range of the gain is above 0, and both winters are better |
+| **Same way, not shown** | better, but not that |
+| **Gone** | no better |
+| Nothing was kept | no change on either list was kept; the odds get a verdict too when only sizes were changed, because that moves them |
+
+**What it can change.** Nothing by itself. *Holds:* one proposal to Aybars with a test copy of the chart, built and reviewed on its own; the AI ensemble would take the same change untested, and the proposal says so. *Anything else:* the log and a line in `research/backtest.md`; the chart stays.
+
+**Weak spots.** Four winters set the size of every change. Water at gauges, 00z runs only, where the chart also shows 12z. The 500 mb wind is worked out from the heights across about 2.5 degrees, a day's average. European ensemble changed in June 2023, inside the tuning winters, and in May 2026, after all of them.
+
+**Built in** `research/climb15.py`, tests `pipeline/test_climb15.py`. Data: `ensembles/daily/` (§21) and the members' winds, `ensembles/flow500/` (Aybars, Dec 24: "Yes download whatever you need to"; about 5 GB read, 5 MB kept; rebuild with `flow`).
+**Order of work:** (1) these rules and the script reviewed on another model; (2) `climb`, once; (3) `aside`, once; (4) the reading, reviewed. One PR; no merge without Aybars.
+**Done Dec 24:** scored once at 7b57cda. **Nothing was kept,** so the two winters set aside were not read (`research/backtest.md`, "Can the 15-day chart's storm sizes and odds be made better?").
+
 ## Order
 1. Done Dec 15: the archive probe; the Rendezvous Bowl record; the first extraction sample (result and next
    step on `research-data`, `extraction-sample/RESULT.md`); the Hours fill, which mostly failed
@@ -2544,4 +2606,5 @@ The formula by a day's water: wet days are expected to run highest. No trim by a
 15. Done Dec 24: §21's test of the 15-day snow chart past day 8 (`research/backtest.md`, "The 15-day snow chart past day 8"); merged (PR 220).
 16. Done Dec 24: §22's two runs on where an Alta storm total starts (`research/backtest.md`, "Why our European reads twice Utah's at Alta"): the whole season read "closed"; January to April alone reads low, and Aybars took a tenth there (PR 223).
 17. Done Dec 24: §23's test of the chart's snow ratio at Alta (`research/backtest.md`, "The 15-day chart's snow ratio at Alta"); 10% off (PR 225).
-18. Done Dec 24: §24's search for what Utah's ratio misses at Alta (`research/backtest.md`, "What Utah's snow ratio misses at Alta"); the bend for a run's first 84 hours (PR 229).
+18. Done Dec 24: §25's climb on the 15-day chart's storm sizes and big-storm odds, 13 changes, none kept (`research/backtest.md`, "Can the 15-day chart's storm sizes and odds be made better?"); 2022-23 and 2025-26 are still unread for that question.
+19. Done Dec 24: §24's search for what Utah's ratio misses at Alta (`research/backtest.md`, "What Utah's snow ratio misses at Alta"); the bend for a run's first 84 hours (PR 229).
