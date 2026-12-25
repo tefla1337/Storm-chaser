@@ -267,3 +267,38 @@ if __name__ == "__main__":
 # 3. possible on a road snowy at 3 am with a little new snow, in cold air [0.1]: score 0.253, gain +0.013, above zero in 91% of redraws, A +0.001, B +0.008, C +0.023, likely right 72% of 179: no
 # 4. possible only in air at some F or colder, unless the road was snowy at 3 am [30]: score 0.238, gain -0.002, above zero in 37% of redraws, A +0.004, B -0.019, C +0.002, likely right 72% of 179: no
 # 5. one sum for snow, cold and the 3 am road: likely from 0.5, possible from 0.2 [0.05]: score 0.254, gain +0.014, above zero in 64% of redraws, A +0.010, B +0.060, C -0.005, likely right 70% of 268: no
+
+# PART 2, a second look at 11:30 am (Dec 25 2026), with the set-aside winter read once
+# 225 days, 50 with a snowy road at home time, 207 blocks
+# start: score 0.235
+#     snow    177 hours: snow 126 (71%), wet 38 (21%), dry 13 (7%); 34% of all snowy hours
+#     maybe   398 hours: snow 130 (33%), wet 151 (38%), dry 117 (29%); 35% of all snowy hours
+#     wet     718 hours: snow 72 (10%), wet 301 (42%), dry 345 (48%); 20% of all snowy hours
+#     clear  5979 hours: snow 41 (1%), wet 818 (14%), dry 5120 (86%); 11% of all snowy hours
+# 1. the drive up's own rule []: score -1.102, gain -1.337, above zero in 0% of redraws, A -1.266, B -1.021, C -1.548, likely right 35% of 921: no
+# 2. one step down where the road wasn't snowy at 10 am, unless the models average some snow [1]: score 0.345, gain +0.110, above zero in 100% of redraws, A +0.157, B +0.068, C +0.095, likely right 81% of 146: KEPT
+# 3. likely where the road was snowy at 10 am on pavement at 20 F or colder, with less new snow [0.3]: score 0.364, gain +0.019, above zero in 86% of redraws, A +0.012, B +0.043, C +0.013, likely right 79% of 207: no
+# 4. likely where the road was snowy at 10 am and the models average enough, whatever the pavement [0.5]: score 0.370, gain +0.025, above zero in 81% of redraws, A +0.071, B +0.043, C -0.019, likely right 78% of 228: no
+# 5. possible where the road was snowy at 10 am on pavement at 25 F or colder, with a little new snow [0.05]: score 0.377, gain +0.032, above zero in 98% of redraws, A +0.011, B +0.004, C +0.062, likely right 81% of 146: KEPT
+# 6. wet, not possible, where the pavement at 10 am was above 25 F and the models average little [0.3]: score 0.379, gain +0.002, above zero in 95% of redraws, A +0.003, B +0.002, C +0.001, likely right 81% of 146: no
+# 7. likely where the road was snowy at 10 am: enough snow is less on colder pavement [0.3]: score 0.397, gain +0.020, above zero in 75% of redraws, A +0.052, B +0.068, C -0.028, likely right 77% of 257: no
+# 8. likely where the road was snowy at both 3 and 10 am, with enough snow [0.5]: score 0.393, gain +0.016, above zero in 99% of redraws, A +0.008, B +0.019, C +0.021, likely right 81% of 176: no
+# 9. possible where the road was snowy at 10 am on pavement at 20 F or colder, in air that stays cold [10]: score 0.375, gain -0.002, above zero in 41% of redraws, A -0.001, B +0.016, C -0.011, likely right 81% of 146: no
+# 10. possible, not likely, where the pavement at 10 am was above some F [25]: score 0.388, gain +0.011, above zero in 98% of redraws, A +0.028, B +0.000, C +0.003, likely right 83% of 139: no
+# 5. possible where the road was snowy at 10 am on pavement at 25 F or colder, with a little new snow [0.05]: score 0.377
+#     snow    146 hours: snow 118 (81%), wet 27 (18%), dry 1 (1%); 32% of all snowy hours
+#     maybe   365 hours: snow 172 (47%), wet 150 (41%), dry 43 (12%); 47% of all snowy hours
+#     wet     783 hours: snow 39 (5%), wet 313 (40%), dry 431 (55%); 11% of all snowy hours
+#     clear  5978 hours: snow 40 (1%), wet 818 (14%), dry 5120 (86%); 11% of all snowy hours
+# SET ASIDE: 70 days, 16 with a snowy road at home time
+# start: score 0.198
+#     snow     79 hours: snow 54 (68%), wet 20 (25%), dry 5 (6%); 43% of all snowy hours
+#     maybe   106 hours: snow 27 (25%), wet 51 (48%), dry 28 (26%); 21% of all snowy hours
+#     wet     205 hours: snow 28 (14%), wet 99 (48%), dry 78 (38%); 22% of all snowy hours
+#     clear  1386 hours: snow 18 (1%), wet 358 (26%), dry 1010 (73%); 14% of all snowy hours
+# 5. possible where the road was snowy at 10 am on pavement at 25 F or colder, with a little new snow [0.05]: score 0.430
+#     snow     67 hours: snow 54 (81%), wet 10 (15%), dry 3 (4%); 43% of all snowy hours
+#     maybe    89 hours: snow 46 (52%), wet 32 (36%), dry 11 (12%); 36% of all snowy hours
+#     wet     234 hours: snow 9 (4%), wet 128 (55%), dry 97 (41%); 7% of all snowy hours
+#     clear  1386 hours: snow 18 (1%), wet 358 (26%), dry 1010 (73%); 14% of all snowy hours
+# gain +0.232, above zero in 100% of redraws, likely right 81%: PROPOSED

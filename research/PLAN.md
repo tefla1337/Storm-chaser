@@ -2458,6 +2458,11 @@ A rule that uses the morning's pavement is tested with a 3 am reading; the page 
 **Everything else as above:** the score, tuning days, keep rule, five failures or 15 tries, D read once at the end if anything is kept, and the verdict. Tries are counted from one again. The first try is the drive up's own rule as it stands, with this reading and the snow the page uses in the afternoon (HRRR's three hours).
 **Reach.** It speaks only for spots with their own sensor, and for builds from late morning on. The 4 am words don't change. A build between 4 am and 11:30 is not tested.
 
+**Result, part 2 (Dec 25 2026): PROPOSED.** Ten tries, two kept, stopped by five failures in a row. Score on the tuning days 0.235 to 0.377. On the set-aside winter, read once with the rule frozen (0ad475a): 0.198 to 0.430, above zero in all 4,000 redraws, "likely" right 81%.
+There "likely" was snowy in 54 of 67 hours (54 of 79 before), "possible" in 46 of 89 (27 of 106), and the snowy hours called neither fell from 46 to 27 of 127. 70 of its 91 days had the readings; 16 had a snowy road at home time.
+Kept: (a) one step down where the road isn't snowy at 10 am and the models average under 1" in three hours; (b) "possible" where it is snowy on pavement at 25 F or colder and they average 0.05" or more. Tried and dropped: the drive up's rule as it stands (calls every snowy morning a snowy afternoon, right 35%), and more ways to say "likely".
+In the page's code as `app_drive.again()`, which gives the same answer as the tested rule in all 6,601 tuning hours at spots the page has a sensor for.
+
 ## Order
 1. Done Dec 15: the archive probe; the Rendezvous Bowl record; the first extraction sample (result and next
    step on `research-data`, `extraction-sample/RESULT.md`); the Hours fill, which mostly failed
