@@ -91,9 +91,9 @@ def recipe(runs, out):
         w.writerows(rows)
 
 
-def lines_from(path):
+def lines_from(path, first="", last="3"):
     """{family: Utah's inches of snow for an inch of raw water} = its water over the raw water (00z runs), times its snow over its water (every run)."""
-    rows, out = list(csv.DictReader(open(path))), {}
+    rows, out = [r for r in csv.DictReader(open(path)) if first <= r["run"][:8] <= last], {}
     for k in FAMS:
         mine = [r for r in rows if r["family"] == k]
         raw = [r for r in mine if r["raw_water"]]
@@ -229,21 +229,34 @@ def score(data, utah):
 
 
 def after(data, utah):
-    have, wet = stake(data), {}
+    have, days = stake(data), totals(data, utah)
     with open(data / "backtest/obs/alta_collins_daily.csv") as h:
         wet = {dt.date.fromisoformat(r["date"]): float(r["new_water"]) for r in csv.DictReader(h) if r["new_water"] != ""}
-    rows = [(r[3], y, w) for r in totals(data, utah) if middle(r[3]) >= STORM and (y := fell(have, *r[:3])) is not None and (w := fell(wet, *r[:3])) is not None]
-    y, w = np.array([r[1] for r in rows]), np.array([r[2] for r in rows])
-    line = {f: np.array([r[0][f] for r in rows]) for f in FAMS}
+    rows = [(r[0], r[3], y, w) for r in days if middle(r[3]) >= STORM and (y := fell(have, *r[:3])) is not None and (w := fell(wet, *r[:3])) is not None]
+    dates, y, w = [r[0] for r in rows], np.array([r[2] for r in rows]), np.array([r[3] for r in rows])
+    line = {f: np.array([r[1][f] for r in rows]) for f in FAMS}
+    said, season = middle(line), np.array([p15.winter(d) for d in dates])
     ours = {f: line[f] / utah[f][0] / utah[f][1] * CHART[f] * STAKE_RATIO for f in FAMS}
+    dr, one = p15.Draws(dates, n=DRAWS, seed=SEED), np.ones(len(y))
     print(f"{len(rows)} totals of {STORM}\"+ with the stake's water too; {y.mean():.1f}\" on average")
-    for what, p in [(f"Utah's {n}", line[f]) for f, n in FAMS.items()] + [("Utah's middle", middle(line))] + [(f"the chart's water at {STAKE_RATIO} to 1, {n}", ours[f]) for f, n in FAMS.items()] + [("the chart's water, middle", middle(ours))]:
-        print(f"{what}: reports above {p15.pc((y > p).mean())}; it over what fell {p.sum() / y.sum():.2f}; average miss {np.abs(p - y).mean():.1f}\"")
+    for what, p in [(f"Utah's {n}", line[f]) for f, n in FAMS.items()] + [("Utah's middle", said)] + [(f"the chart's water at {STAKE_RATIO} to 1, {n}", ours[f]) for f, n in FAMS.items()] + [("the chart's water, middle", middle(ours))]:
+        (a, ra), (b, rb) = dr.ratio((y > p) * 1., one), dr.ratio(p, y)
+        print(f"{what}: reports above {p15.pc(a)}, {p15.rg(ra)}; it over what fell {b:.2f}, {p15.rg(rb)}, by winter " + " ".join(f"{p[season == s].sum() / y[season == s].sum():.2f}" for s in p15.OLD + p15.NEW)
+              + f"; average miss {np.abs(p - y).mean():.1f}\"")
     water = middle({f: line[f] / utah[f][1] for f in FAMS})
     real = np.where(w >= .1, y / np.maximum(w, .1), y.sum() / w.sum())
-    for what, p in (("Utah's middle", middle(line)), ("its water at each storm's measured ratio", water * real), ("the stake's own water at one ratio", w)):
+    for what, p in (("Utah's middle", said), ("its water at each storm's measured ratio", water * real), ("the stake's own water at one ratio", w)):
         ok = p > 0
         print(f"{what}, times its own best number: average miss {np.abs(times(p[ok], y[ok]) * p - y).mean():.1f}\"")
+    up = read(dates, said, y, dr)[1]["up"]
+    for what, p in (("Utah's own", said), ("raised", up)):
+        print(f"18\"+ falls the {what} start had at 18\"+: {p15.pc((p >= 18)[y >= 18].mean())}; its 18\"+ starts that came: {p15.pc((y >= 18)[p >= 18].mean())}")
+    for what, first, last in (("November's", "20261117", "20261130"), ("those since Dec 10", "20261211", "20261231")):
+        now = {f: (utah[f][0], lines_from(utah["file"], first, last)[f][1]) for f in FAMS}
+        q = [(r[0], middle(r[3]), z) for r in totals(data, now) if middle(r[3]) >= STORM and (z := fell(have, *r[:3])) is not None]
+        words, v = read([r[0] for r in q], np.array([r[1] for r in q]), np.array([r[2] for r in q]))
+        print(f"With Utah's snow ratios as {what} ({', '.join(f'{now[f][1]:.1f}' for f in FAMS)}): {words}. Reports above its own {p15.pc(v['own'])}, {p15.rg(v['r_own'])}; "
+              f"raises {min(v['by'].values()):.2f} to {max(v['by'].values()):.2f}; average miss smaller by {p15.pc(v['gain'])}")
 
 
 def main(argv):
@@ -254,7 +267,7 @@ def main(argv):
     elif len(argv) == 3 and argv[0] == "trial":
         trial(pathlib.Path(argv[1]), lines_from(argv[2]))
     elif len(argv) == 3 and argv[0] == "after":
-        after(pathlib.Path(argv[1]), lines_from(argv[2]))
+        after(pathlib.Path(argv[1]), lines_from(argv[2]) | {"file": argv[2]})
     elif len(argv) == 5 and argv[0] == "score" and argv[4] == "--reviewed":
         pathlib.Path(argv[3]).write_text(score(pathlib.Path(argv[1]), lines_from(argv[2])))
     else:

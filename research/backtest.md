@@ -3536,10 +3536,10 @@ and item 1's ranges run 14 to 20 points either side, so a gap of that size could
 **Proposal to Aybars (one; drafted in the same PR, `pipeline/SCAN.md` "Next 15 days" and the chart's own line).** Take no extra off the chart for distance through day 13, quote its three-day big-storm odds (the report now prints them, on the two ensembles tested), name a day past day 8 only where one stands out and then with its record, and give nothing extra on days 14 and 15 or on the AI ensemble alone.
 
 ## Why our European reads twice Utah's at Alta, and should an Alta total start higher? (PLAN §22; Dec 24 2026)
-**What it changes for Aybars: nothing in the numbers, if the advice below is taken. Neither chart is broken.** Utah's middle sits a little under a typical Alta storm and our chart's corrected water a little over one, and they miss by the same amount.
-**Reading: "Raise it", by the rule and only just.** Raised by about 13%, Utah's middle splits the reports evenly, but its average miss doesn't shrink. The rule makes that a question for Aybars; the advice is to leave the start alone.
+**What it changes for Aybars: nothing in the numbers, if the advice below is taken.** On these winters Utah's rebuilt middle sits a little under a typical Alta storm and our chart's water, at a flat 12 to 1, a little over, and they miss by about the same. The chart's own inches, at its own snow ratio, were not tested.
+**Reading: "Raise it", by the rule and only just.** Raised by about 13%, Utah's middle splits the reports evenly, but its average miss doesn't shrink, and the pass depends on which weeks of Utah's snow ratio go in. The rule makes it a question for Aybars; the advice is to leave the start alone.
 
-**The gap itself.** To 5 pm on January 2 our European said 47" (12z 12/24) and Utah's 24" (00z 12/24): times 1.33 for a wetter run, times 1.74 for water, times 0.87 for the snow ratio (ours was the denser).
+**The gap itself.** To 5 pm on January 2 our European said 47" (12z 12/24) and Utah's 24" (00z 12/24): times 1.33 for a wetter run, times 1.77 for water, times 0.85 for the snow ratio (ours was the denser), all at the one cell the chart reads.
 The water part is a correction we make and Utah doesn't: we multiply the raw European by about 3 at Alta to match the stake's gauge, and Utah's terrain step multiplies it by 1.66.
 
 **The test.** 4,141 storm totals (Utah's rebuilt middle at 5"+; 2 or 3 mornings, 3 to 9 out) in 80 ten-day blocks, six winters, inches at the Collins stake. Ranges are 95%. `research-data` `utah-level/score.md`.
@@ -3551,26 +3551,29 @@ The water part is a correction we make and Utah doesn't: we multiply the raw Eur
 | Nearer half, by winter | | 4 of 6, the fewest that passes |
 | The start over what fell, on average | 0.79 | 0.89 |
 
-- **The low lean is in the big storms.** On average Utah's middle holds 79% of the snow, yet it is near the middle outcome: a few huge storms carry the average.
-- **It moves with the winter.** Reports beat Utah's middle 62 to 68% of the time from 2022 to 2025, 46% in 2021-22 and 38% last winter, when raising would have made the miss 7.5" instead of 6.9". Last winter's snow was unusually dense.
+- **The result turns on Utah's ratio** (re-run after the result, `after`; found by the reviewer). With its ratios since December 10 (15.1 and 16.1) instead of the whole fall's, 52% (46 to 58) of reports beat Utah's middle, the raise is about 1.03, it misses by more, and the reading would be "Leave it: Utah's own start is not shown low". With November's (12.5 and 13.4): 63%, and about 1.24.
+- **The shortfall is mostly in how far the big falls run past the start.** Utah's middle holds 79% of the snow on average, yet only 57% of reports beat it. This is not a lean in its big forecasts: at 15"+ it held 85%, at 5 to 10" 74%.
+- **It moves with the winter.** Reports beat Utah's middle 62 to 68% of the time from 2022 to 2025, 53% in 2020-21, 46% in 2021-22 and 38% last winter, when raising would have made the miss 7.5" instead of 6.9". Last winter's snow was unusually dense.
 - **All three sizes passed the size check** (53, 62 and 58% above Utah's own; 49, 55 and 50% raised), and splits read like the rest (57%, 50% raised).
 
 **Each line alone, and our chart's water** (written after the result, no reading; `utah_level.py after`). The chart's rows are its water factors at one ratio, 12 to 1, not its own snow.
 
 | | Reports above it | It over what fell | Average miss |
 |---|---|---|---|
-| Utah's European | 65% | 0.66 | 8.2" |
-| Utah's American | 50% | 0.92 | 7.8" |
-| Utah's middle | 57% | 0.79 | 7.6" |
-| The chart's water, European | 46% | 0.97 | 7.9" |
-| The chart's water, American | 43% | 1.05 | 8.0" |
-| The chart's water, middle | 44% | 1.01 | 7.7" |
+| Utah's European | 65% (59 to 70) | 0.66 | 8.2" |
+| Utah's American | 50% (44 to 56) | 0.92 | 7.8" |
+| Utah's middle | 57% (51 to 63) | 0.79 | 7.6" |
+| The chart's water, European | 46% (40 to 53) | 0.97 | 7.9" |
+| The chart's water, American | 43% (38 to 48) | 1.05 | 8.0" |
+| The chart's water, middle | 44% (37 to 50) | 1.01 | 7.7" |
 
 - **Utah's European alone is the low one,** and its American is already at the middle: another reason to use the middle of the two and never one alone.
-- **Our chart gets the winter's total right and a typical storm a little high.** Its average is an average, not a most likely.
+- **Our chart's water, at 12 to 1, matches the stake over the six winters together** (partly by construction: its factors were set on three of them), not winter by winter (0.86 to 1.43). 44% of reports beat it, mostly for 2021-22 and last winter.
+  The chart makes its own snow ratio. Two quick looks put that formula about 10% over the stake's (the reviewer's, on three winters; and 1.10 on 12 snow days this fall), so its inches may run high; not graded yet, and a trim gets its own test.
 - **At this range the water is the problem, not the snow ratio.** Giving each storm its measured ratio takes the average miss from 7.5" to 7.2"; the stake's own water at one ratio takes it to 4.4". (Each scaled by its own best number.)
 
-**Advice to Aybars: leave the start alone.** Two inches on a 17" call, no smaller miss, a worse one last winter, and a new step in the brief. Look again when the live grades of Utah's lines are read (30 storms or April 30 2027).
-If Aybars wants it anyway, §22 says what gets built.
+**Advice to Aybars: leave the start alone.** The rule passed, so this goes against it. The pass depends on Utah running this fall's average snow ratio, and since December 10 it has run higher. Raised, the miss is no smaller on average: better in four winters, worse in two, worst last winter.
+What leaving it costs, if the rebuild is right: of 18"+ falls, Utah's own start had said 18"+ for 29% and the raised one for 39%, while the 18"+ starts came in 71% and 66% of the time.
+Look again when the live grades of Utah's lines are read (30 storms or April 30 2027), with `recipe` run on midwinter charts first. If Aybars wants the raise anyway, §22 says what gets built.
 
-**What could still be wrong.** Utah's past charts are rebuilt from two numbers measured this fall, with one snow ratio for every storm; its real ratio moves with the weather and followed the stake's from day to day this fall (a quick look at 12 snow days), so its real lines may miss by less. The five-winter raise hardly varies (1.08 to 1.18), so its size is steady; whether a winter needs it is not. 00z runs and the Collins stake only. ECMWF's ensemble changed in May 2026.
+**What could still be wrong.** Utah's past charts are rebuilt from two numbers measured this fall, with one snow ratio for every storm; its real ratio moves with the weather and rose and fell with the stake's this fall, a tenth to a quarter higher (a quick look at 12 snow days, one to three days ahead), so its real lines may miss by less. The 1.08 to 1.18 is how winters differ at one ratio, not how well the raise is known. 00z runs and the Collins stake only. ECMWF's ensemble changed in May 2026.
