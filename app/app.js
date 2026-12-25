@@ -2018,12 +2018,16 @@
        where: only in the worked example; on a real morning the storm map itself is asked (goWhere()). {general, maps {site: {map, day, wind, head, say, pic, note}}} or null: the storm map's own words, copied, never part of the pick; not its `care` (WARNINGS, above). note: only what
          is specific to this morning, such as a wind that turned after the map's
        avalanche {level, word, where} or null   unread [words] */
-  const GO_FILES = ["https://raw.githubusercontent.com/tefla1337/Storm-chaser/main/live/early.json", "data/early.json"];
+  const GO_FILES = [
+    "https://api.github.com/repos/tefla1337/Storm-chaser/contents/live/early.json" /* new within seconds of the push; 60 asks an hour */,
+    "https://raw.githubusercontent.com/tefla1337/Storm-chaser/main/live/early.json" /* can be 5 minutes old, whatever is added to the address (tried Dec 24 2026) */,
+    "data/early.json",
+  ];
   /* today: only this morning's, or null; for the line at the top of the other pages. */
   async function goFile(today) {
     for (const u of GO_FILES)
       try {
-        const r = await fetch(`${u}?at=${Math.floor(Date.now() / 6e4)}` /* GitHub keeps an address's answer for 5 minutes */, { cache: "no-store", signal: AbortSignal.timeout(6000) });
+        const r = await fetch(u, { cache: "no-store", headers: { accept: "application/vnd.github.raw+json" }, signal: AbortSignal.timeout(5000) });
         if (!r.ok) continue;
         const e = await r.json();
         store.set("go", JSON.stringify(e));
