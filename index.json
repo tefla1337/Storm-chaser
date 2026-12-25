@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T17:55+00:00",
+ "updated": "2026-12-25T18:17+00:00",
  "mb": 106.5,
  "max_mb": 800,
  "full": false,
@@ -1352,7 +1352,9 @@
    },
    "cited_missing": [
     "rrfs/2026122112/CABTP.png",
-    "rrfs/2026122112/SMASS.png"
+    "rrfs/2026122112/SMASS.png",
+    "rrfs/2026122118/CABTP.png",
+    "rrfs/2026122118/SMASS.png"
    ],
    "waiting_for_complete_run": []
   }
