@@ -1,0 +1,126 @@
+FXUS65 KSLC 251122
+AFDSLC
+
+Area Forecast Discussion
+National Weather Service Salt Lake City UT
+422 AM MST Fri Dec 25 2026
+
+.KEY MESSAGES, Issued 917 PM MST Thu Dec 24 2026...
+
+
+- Light snow is expected Christmas day across portions of central
+  and northern Utah as well as southwest Wyoming. Significant
+  impacts are not expected, but some periods of light road
+  snow/slush will be possible.
+
+- Another quick moving system will bring an additional round of
+  light snow to similar areas as the Christmas system from late
+  Saturday evening into Sunday morning.
+
+- Models continue to support potential for a wetter and more
+  widespread system from the middle to late part of next week.
+  Confidence in specific details are low, but so far it appears
+  guidance favors it to be slightly milder in nature.
+
+&&
+
+.DISCUSSION, Issued 917 PM MST Thu Dec 24 2026...
+Evening water vapor analysis shows a quick moving 
+shortwave trough pushing eastward through the Great Basin. Clouds
+associated with this approaching system increased quickly through
+the day Friday, capping afternoon high temperatures in many 
+locations. With the clouds in place, overnight lows are forecast 
+to be quite a bit higher than prior nights, likely near to a bit 
+above seasonal normal.
+
+The approaching system will push through the forecast region 
+throughout Christmas day. Overall, the forecast for this system 
+has not changed much, maybe trended slightly drier if anything. 
+Available moisture remains somewhat meager, but with 700 mb 
+temperatures around -7C to -10C, corresponding snow levels will 
+support light snow to valley floors. While some light flurries 
+(especially for the mountains) may build in overnight into 
+Christmas morning, the best period for light snow appears to be 
+roughly late morning into the evening. The system is not very 
+amplified, so the best potential for precipitation remains across 
+portions of central and northern Utah, as well as southwest 
+Wyoming. Forecast accumulations are still modest, generally around
+a trace to 1 inch for valleys, 1-2 inches for mountains, and 2-5 
+inches for orographically favored mountains/terrain such as the 
+Upper Cottonwoods. Significant impacts are not anticipated, but 
+periods of light road snow/slush may result in travel impacts, 
+especially in higher elevation passes/routes.
+
+A transient shortwave ridge will shift through overhead Saturday,
+with another quick shortwave trough following behind it. Most of 
+Saturday will see dry conditions with building clouds and 
+temperatures near to a bit above normal. Late Saturday evening 
+through Sunday morning will see the trough push through. The 
+orientation, amplitude, and moisture appear similar to the 
+Christmas storm, and in turn forecast precipitation chances favor 
+similar locations, and accumulation potential remains modest. 
+There are still some ensemble members supporting a bit more snow 
+for favored terrain though, maybe up to around 3-6 inches or so. 
+Far less certainty is noted there, however.
+
+Models support another ridge building into the Great Basin and 
+Intermountain West from the early to middle portion of next week. 
+This will generally favor dry conditions with above normal 
+temperatures. One recent development in models is a quick 
+shortwave impulse preceding the next more marked system around 
+Tuesday/Wednesday or so. If this model trend continues and the 
+ridge is nudged out quicker, may see some precip chances start to 
+creep in with subsequent forecasts.
+
+During the early portion of the week, a strong trough will 
+continue deepening through the northeast Pacific. A fair portion 
+of members deepen the corresponding surface low to around 950-960 
+mb by around Wednesday. With this, models continue to support 
+strengthening deep southwesterly flow into the Great Basin from 
+the middle to latter part of the week (upper level jet in excess 
+of 130 kts), along with increasing moisture. Given the 
+southwesterly flow, this system is favored to be more mild in 
+nature, at least through the end of the work week. As of now, 
+forecast snow levels increase to above 6000 feet or so, which 
+would lean more towards the valley rain/mountain snow type of 
+system. That said, there is still considerable uncertainty and low
+confidence in those finer details, including exact timing of 
+heavier precip periods (especially given how the Sierra-Nevada 
+Mountains can block incoming moisture), water amounts, and if/when
+colder air can push through with the core of the broader trough. 
+Still, there remains enough signal and agreement in ensemble 
+members to continue monitoring how this system ultimately trends.
+
+
+
+&&
+
+.AVIATION...
+
+KSLC...The SLC terminal will see VFR conditions through the morning 
+with increasing clouds. Snow will develop over northern Utah by 
+early afternoon, with a 30 percent chance of snow bringing IFR or 
+MVFR conditions from mid afternoon into the early evening, Southerly 
+winds are expected to shift to the northwest between 20Z and 22Z.
+
+REST OF UTAH AND SOUTHWEST WYOMING...VFR conditions are expected 
+during the morning across the airspace with increasing clouds. A 
+storm system will move across northern Utah midday through the early 
+evening, bringing 30-40 percent coverage of snow. MVFR/IFR 
+conditions are expected under any snow, with widespread mountain 
+obscurations.
+
+&&
+
+.SLC WATCHES/WARNINGS/ADVISORIES...
+UT...None.
+WY...None.
+&&
+
+$$
+
+PUBLIC...Warthen
+AVIATION...Traphagan
+
+For more information from NOAA's National Weather Service visit...
+http://weather.gov/saltlakecity
