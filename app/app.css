@@ -953,6 +953,14 @@ footer p {
 .ranges .plot:has(.up) {
   margin-top: 42px;
 }
+/* side by side, the same model in the other place moves down with it: five divs a model, its dots the third */
+@media (min-width: 861px) {
+  .two:has(.ranges > .plot:nth-of-type(3) .up) .ranges > .plot:nth-of-type(3),
+  .two:has(.ranges > .plot:nth-of-type(8) .up) .ranges > .plot:nth-of-type(8),
+  .two:has(.ranges > .plot:nth-of-type(13) .up) .ranges > .plot:nth-of-type(13) {
+    margin-top: 42px;
+  }
+}
 .ranges .plot .most b {
   color: var(--ink);
 }

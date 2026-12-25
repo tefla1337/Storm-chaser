@@ -980,9 +980,11 @@
       all = (t, c, i) => mean(names.map((n) => avg(n, t, c, i)));
     /* the ensembles' average water, in inches after i steps */
     const rain = (t, c, i) => mean(names.map((n) => r.water[n][t][c][i])) / 100;
+    /* the two places side by side, as app.css puts them: a model's charts then start and end level in both */
+    const abreast = () => innerWidth > 860;
     /* how wide one place's charts are, in pixels */
     const roomy = () => {
-      const wide = innerWidth > 860, // where app.css puts the two places side by side
+      const wide = abreast(),
         pad = getComputedStyle(el),
         room = el.clientWidth - parseFloat(pad.paddingLeft) - parseFloat(pad.paddingRight);
       return Math.max(280, (room - (wide ? 48 : 0)) / (wide ? 2 : 1));
@@ -1004,7 +1006,8 @@
         dots = (n) => {
           const m = total[n],
             all = stacks(m),
-            rows = Math.max(3, ...all.map(([, v]) => v.length)) + 1,
+            level = abreast() ? Object.keys(PLACE).flatMap((x) => stacks(r.runs[n][t][x].map((e) => e[LAST] / 10))) : all,
+            rows = Math.max(3, ...level.map(([, v]) => v.length)) + 1,
             edge = steps.map((v) => [p(v).toFixed(1), Math.min(rows, crowd(m, v) + 0.8 * (1 - Math.exp(-5 * crowd(m, v)))) / 2]),
             size = Object.fromEntries(all.map(([k, v]) => [k, v.length])),
             near = (k, by) => by.reduce((x, d) => x + (size[+k + d] || 0), 0),
@@ -1128,27 +1131,29 @@
         cells = (m, i) => m.map((v, k) => (v >= FELL[0] ? `<rect class="${step(v)}" x="${k + 0.03}" y="${i}" width=".94" height=".86"/>` : "")).join(""),
         /* the averages, each colored by the number it shows */
         row = (n) => `<div class="d avg">${ave[n].map((v) => `<b class="${step(Math.round(v))}">${Math.round(v) ? `${Math.round(v)}"` : ""}</b>`).join("")}</div>`,
-        /* how much of the width one note takes, and which line each goes on so that none covers another */
-        long = (100 * 205) / roomy(),
+        /* a note over its column, or against the right edge where it would run off, on a line of its own where two would meet */
         notes = (n) => {
           const ends = [];
-          return apart
+          const said = apart
             .filter((x) => x.n === n)
             .map(({ k, v, rest }) => {
               const left = (100 * k) / 16,
+                long = (100 * (v > rest ? 182 : 164)) / roomy(), // about what the words take, in percent
                 from = Math.min(left, 100 - long),
                 free = ends.findIndex((e) => e <= from),
                 up = free < 0 ? ends.length : free;
               ends[up] = from + long;
-              return `<p class="apart" style="--up:${up};left:${from}%">${v > rest ? "Snowier" : "Drier"} than the other models</p><i class="apart" style="left:${left}%"></i>`;
+              return `<p class="apart" style="--up:${up};${from < left ? "right:0" : `left:${left}%`}">${v > rest ? "Snowier" : "Drier"} than the other models</p><i class="apart" style="left:${left}%"></i>`;
             })
-            .concat(ends.length ? `<s style="--up:${ends.length}"></s>` : "")
             .join("");
-        };
-      return `<div class="grid15">${month}${dates}${names
+          return { said, high: ends.length };
+        },
+        note = Object.fromEntries(names.map((n) => [n, notes(n)]));
+      /* high = how many lines of notes to leave room for, a model */
+      const html = (high) => `<div class="grid15">${month}${dates}${names
         .map((n) => {
           return `<p class="m15"><i style="background:${COLOR[n]}"></i><b>${n}</b> ${r.members[n]} members, ${zrun(t)}<span>Top row: average</span></p>
-  <div class="notes">${notes(n)}</div>${row(n)}
+  <div class="notes">${note[n].said}${high[n] ? `<s style="--up:${high[n]}"></s>` : ""}</div>${row(n)}
   <svg viewBox="0 0 16 ${by[n].length}" preserveAspectRatio="none" role="img" aria-label="Snow each day in each of the ${r.members[n]} members of the ${n} ensemble">${by[n].map(cells).join("")}</svg>
   <div class="d n">${days
     .map((_, k) => by[n].filter((m) => m[k] >= 3).length)
@@ -1156,6 +1161,7 @@
     .join("")}</div><p class="n15">Members with 3" or more, of ${r.members[n]}</p>`;
         })
         .join("")}${dates}${month}</div>`;
+      return { html, high: Object.fromEntries(names.map((n) => [n, note[n].high])) };
     };
     /* running totals: thick = [{n, c, m: [[step, inches]], dash}], each named at its right end */
     const lines = (t, c, top, step, thick) => {
@@ -1193,6 +1199,8 @@
     const line = (n, t, c) => Array.from({ length: LAST + 1 }, (_, i) => [i, avg(n, t, c, i)]);
     const paint = () => {
       const t = runs[run],
+        grids = Object.keys(PLACE).map((c) => grid(t, c)),
+        level = Object.fromEntries(names.map((n) => [n, Math.max(...grids.map((g) => g.high[n]))])),
         end = (c, q) => Math.round(share(inches(t, c, LAST), q)),
         ends = Object.keys(PLACE).flatMap((c) => [...names.flatMap((n) => r.runs[n][t][c].map((m) => m[LAST] / 10)), ...lone(t, c).slice(-1).map(([, v]) => v)]),
         scale = (far, most = 6) => ((step) => [Math.max(step * 2, step * Math.ceil(far / step)), step])([2, 5, 10, 20, 50].find((v) => far / v <= most) || 100),
@@ -1243,7 +1251,7 @@
   <p class="small">One row is one member, one column is one day. A stripe of one color down a model is a day its members agree on; down all three, the models agree too.</p>
   <p class="small key15">${FELL.map((v, i) => `<span><i class="s${i + 1}"></i>${v}${FELL[i + 1] ? `–${FELL[i + 1]}` : ""}"${FELL[i + 1] ? "" : "+"}</span>`).join("")}</p>
   <div class="two">${Object.entries(PLACE)
-    .map(([c, name]) => `<div class="far"><h3>${name}</h3>${grid(t, c)}</div>`)
+    .map(([, name], i) => `<div class="far"><h3>${name}</h3>${grids[i].html(abreast() ? level : grids[i].high)}</div>`)
     .join("")}</div>
   <p class="small">${lone(t, "CLN").length ? "The European deterministic run is ECMWF's main 9 km forecast, long called HRES. Since May 2026 the same run is also the ensemble's control run. " : ""}All snow uses the Utah ratio. The models' own water is far too low for the Wasatch and a little low for the Tetons, so it is raised to what gauges at Alta and on Teton Pass caught in the last three winters.${lone(t, "CLN").length ? " The total snow map above shows the deterministic run as it comes, so its number at Alta is about half of this one." : ""}</p>`;
       runChips(el, runs, run, (i) => {

@@ -97,7 +97,7 @@ def test_the_single_run_comes_from_the_total_snow_map():
     assert ar.single(out) is None
 
 
-def page(runs, single=None, then="", water=None):
+def page(runs, single=None, then="", water=None, wide=1200):
     """app.js farOut(), run by node on a made-up radar.json: the section's HTML, or None while it stays hidden. then: script run on it first."""
     js = (ROOT / "app/app.js").read_text(encoding="utf-8")
     a = js.index("  async function farOut() {")
@@ -109,7 +109,7 @@ def page(runs, single=None, then="", water=None):
       esc = (s) => s, zrun = (t) => t, runChips = (el, list, on, pick) => (chips = { list, on, pick }),
       mtDay = (t) => new Date(t).toLocaleDateString("en-CA", { timeZone: "America/Denver" }),
       mtHour = (t) => +new Date(t).toLocaleString("en-US", { timeZone: "America/Denver", hour: "numeric", hourCycle: "h23" });
-    """ + body + f"\nfarOut().then(() => {{ {then}; console.log(JSON.stringify(el.hidden ? null : el.innerHTML)); }});"
+    """.replace("innerWidth = 1200", f"innerWidth = {wide}") + body + f"\nfarOut().then(() => {{ {then}; console.log(JSON.stringify(el.hidden ? null : el.innerHTML)); }});"
     return json.loads(subprocess.run(["node", "-e", code], input=json.dumps(j), capture_output=True, text=True, check=True).stdout)
 
 
@@ -148,6 +148,9 @@ def test_the_page():
     alone = {**runs(kept(30), None), "American": runs(kept(34), None)["American"]}
     odd = page(alone)
     assert odd.count('<i class="apart"') == 4 and odd.count(">Snowier than the other models<") == odd.count(">Drier than the other models<") == 2
+    # Alta alone has notes, two lines of them: Jackson leaves the same room beside it, and none on a phone
+    here = {n: {t: {c: (m if c == "CLN" else runs(kept(30), None)[n][t][c]) for c, m in p.items()} for t, p in alone[n].items()} for n in alone}
+    assert page(here).count('<s style="--up:2"></s>') == 2 and page(here, wide=800).count('<s style="--up:2"></s>') == 1
     # the biggest cluster is counted, and a second only across a gap: 40 members at 20", then 11 at 80"
     assert its.count('class="most"') == 6                                                  # all in one spot
     two = {n: {now: {c: [[0] * 30 + [200 if k < m - 11 else 800] * 31 for k in range(m)] for c in ar.PLACES}} for n, m in ar.MEMBERS.items()}
