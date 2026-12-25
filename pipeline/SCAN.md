@@ -93,7 +93,7 @@ Fetch the branches ~5–8 min later.
   - If `latest/alta.md` says **SKEW**, open the plume image. Name a family only from the image or `fam_total.py`.
   - Two clusters in the image: give them separately for the days they differ, never the blended P50 or P90. One: the blend stands.
   - `fam_total.py` prints **SPLIT**: the ensembles' one number is the middle it gives, by the card "ECMWF and GEFS far apart" (`playbook/model-trust.md`), unless a NW-flow card it names applies. Run it on the mornings of the total you will log. Name both families and the middle in Why.
-  - At Alta, from January to April 10, it may also print **ALTA'S START**, split or not: that replaces the SPLIT line's middle as the ensembles' one number, by the card "Alta's start, January to April" (same file), unless "Long cold NW flow at Alta" applies. Name it in Why beside the two families, which stay as drawn.
+  - At Alta, first report morning January 1 to April 10, it may also print **ALTA'S START**, split or not: that replaces the SPLIT line's middle as the ensembles' one number, by the card "Alta's start, January to April" (same file), unless "Long cold NW flow at Alta" applies. Name it in Why beside the two families, which stay as drawn.
   - The IFS · GEFS column in `flow` `trend.md` says which days the families differ on the raw grid; don't take the wetter family from it alone.
 
 ### Stale or missing branches

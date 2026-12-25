@@ -3538,7 +3538,7 @@ and item 1's ranges run 14 to 20 points either side, so a gap of that size could
 ## Why our European reads twice Utah's at Alta, and should an Alta total start higher? (PLAN §22; Dec 24 2026)
 **What it changes for Aybars: one proposal, Aybars's to take or leave. From January 1 to April 10, start an Alta storm total a tenth above the middle of Utah's two lines, 3 to 9 mornings out: 15" becomes 16.5". November and December stay as Utah draws them.**
 **The whole season is settled by the rule fixed beforehand: "Closed: Utah's middle stays the start".** The middle did read low over six rebuilt winters (62% of reports beat it, 56 to 67), but raising it brought them nearer half in 3 winters of 6, where the rule asks for 4.
-**Why it failed, found after the result: two different halves.** From January to April 65% of reports beat Utah's middle (58 to 70), and the same rule reads "Raise it" at every level tried. In November and December it was 54% (44 to 63), and raising made the miss no smaller. The months and the tenth were both chosen after looking, so a yes overrides the rule.
+**Split after the result, the two halves of the winter read differently (that they differ is not shown).** From January to April 65% of reports beat Utah's middle (58 to 70), and the same rule reads "Raise it" at all five levels tried with a ratio for each day, at four of five with one ratio. In November and December it was 54% (44 to 63), and raising made the miss no smaller. The months and the tenth were both chosen after looking, so a yes overrides the rule.
 
 **The gap itself.** To 5 pm on January 2 our European said 47" (12z 12/24) and Utah's 24" (00z 12/24): times 1.33 for a wetter run, times 1.77 for water, times 0.85 for the snow ratio (ours was the denser), all at the one cell the chart reads.
 The water part is a correction we make and Utah doesn't: we multiply the raw European by about 3 at Alta to match the stake's gauge, and Utah's terrain step multiplies it by 1.66 over the fall (1.72 on this run at that cell).
@@ -3589,6 +3589,7 @@ The water part is a correction we make and Utah doesn't: we multiply the raw Eur
 | | January to April | November and December |
 |---|---|---|
 | Totals / ten-day blocks | 2,838 / 57 | 1,012 / 29 |
+| Totals that share no morning, at most | 169 | 68 |
 | Reports above Utah's middle, each day's ratio | 65% (58 to 70) | 54% (44 to 63) |
 | The same, one ratio | 62% (55 to 68) | 45% (35 to 55) |
 | The rule's reading, each day's ratio, levels 0.91 to 1.09 | "Raise it" at all five | "Leave it" at all five |
