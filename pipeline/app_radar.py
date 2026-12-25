@@ -31,8 +31,9 @@ RATIO. `water` is the average member's water, so a day's snow over its water is 
 more light: two either side of Alta's usual 13.3, the median of 2004-2020 at the Collins stake, October to March, days of 4" or more (Tekoe, University of Utah, atmos.utah.edu a_tekoe.pdf).
 No such record was found for Jackson, so it gets Alta's cut-offs.
 BEND and TRIM fit Utah's ratio to Alta's Collins stake, inches only, never the water. The formula is a straight line with temperature and Alta's snow is not: 400 m above the stake it makes too little
-near -14.5 C and too much near -7 C and warmer, and near -20 C. BEND is that shape, from 13 winters of 12-hour boards; on seven it never saw, the average miss a storm fell from 2.83" to 2.31". TRIM is
-the level left over on GFS weather, 2021-22 to 2023-24; on the two winters after, 2.51" against 3.17" for the 10% off everywhere that it replaced (research/PLAN.md section 24, research/backtest.md).
+near -14.5 C and too much near -7 C and warmer, and near -20 C. BEND is that shape, from 13 winters of 12-hour boards; on seven it never saw, the average miss a storm fell from 2.83" to 2.31".
+It needs the right temperature. On past ECMWF runs it beat a flat trim 3 days out (2.81" against 3.37") and not at 6 or 9, so it holds for a run's first 84 hours (NEAR, with the level left over on GFS weather)
+and TRIM's flat 10% follows (106 storms, 2021-22 to 2025-26). A storm's inches can shift as it comes inside those hours, up to a quarter more near 6 F and a tenth less when mild (research/PLAN.md sections 23 and 24, research/backtest.md).
 Half days with an inch or more of water still come out about 15% too deep. Why is open: settling may be part of it, and Aybars is fine leaving settling out (Dec 24 2026). Jackson has no such record and keeps the formula as it is.
 
 LIMITS. The European single run's amount comes from total.json (9 km, raised by ONE). A run read while Open-Meteo swaps it for the next one is
@@ -56,8 +57,9 @@ PLACES = {"CLN": {"lat": 40.577, "lon": -111.638, "usual": 50},
           "JHRV": {"lat": 43.51687, "lon": -110.91258, "usual": 35}}
 WATER = {"CLN": {"European": 3.05, "European AI": 3.05, "American": 2.35}, "JHRV": {"European": 1.25, "European AI": 1.25, "American": 1.18}}
 ONE = {"CLN": 2.15, "JHRV": 1.24}  # the European single run, at the resorts' own points
-TRIM = {"CLN": .94, "JHRV": 1}      # inches only
+TRIM = {"CLN": .9, "JHRV": 1}       # inches only
 BEND = {"CLN": [[-20, -14.5, -7], [.845, 1.192, .847]]}     # C 400 m above the stake, times Utah's ratio; between them the log runs straight, as fitted; flat outside
+NEAR = {"CLN": [84, .94]}           # BEND holds for a run's first hours, with this level in place of TRIM
 FIT = (6.1, -1.27)                  # that temperature from Utah's ratio, for runs already added up
 LEVELS = (700, 600, 500, 400)
 END, STEP, EVERY = 360, 3, 6
@@ -89,6 +91,11 @@ def read(model, place):
     return {"time": h["time"]} | {n: np.array(ff.member_series(h, n, ""), dtype=float) for n in names}
 
 
+def bent():
+    """How radar.json records the bend: C, factors, hours, level."""
+    return {c: [*BEND[c], *NEAR[c]] for c in BEND}
+
+
 def bend(code, crest):
     """What Utah's ratio is multiplied by at this temperature 400 m above the stake, C."""
     import numpy as np
@@ -98,13 +105,14 @@ def bend(code, crest):
     return np.exp(np.interp(crest, at, np.log(times)))
 
 
-def bend_added_up(code, inches, water):
-    """bend() for each step of a run that is already added up, where only running totals of Utah's inches and of water are left. The ratio gives the temperature back to
+def factor_added_up(code, inches, water):
+    """What each step's Utah inches are multiplied by (BEND and its level in the first hours, TRIM after) in a run that is already added up, where only running totals of Utah's inches and of water are left. The ratio gives the temperature back to
     about 1.5 C (1,548 boards at Alta: C = FIT); a step with next to no water takes the whole run's ratio."""
     import numpy as np
     s, w = np.diff(inches), np.diff(water)
     whole = sum(s) / sum(w) if sum(w) > 0 else 13
-    return bend(code, FIT[0] + FIT[1] * np.where(w > .05, s / np.maximum(w, .05), whole))
+    hours, level = NEAR.get(code, (0, 1))
+    return np.where(np.arange(len(s)) < hours // EVERY, level * bend(code, FIT[0] + FIT[1] * np.where(w > .05, s / np.maximum(w, .05), whole)), TRIM[code])
 
 
 def snow(got, run, code, name):
@@ -118,8 +126,11 @@ def snow(got, run, code, name):
         raise ValueError(f"the run is not whole: {water.shape[0]} members, {int(np.isnan(water).any(0).sum())} hours with a gap in the water")
     ground = am.STAKE[code] * .3048
     at = [am.at_height(v, z, ground + up) for v in (t + 273.15, wind) for up in (400, 2400)]
-    ratio = np.clip(np.clip(am.UTAH[0] + sum(a * b for a, b in zip(am.UTAH[1:], at)), 2, 35) * bend(code, at[0] - 273.15), 2, 35) * TRIM[code]
-    return water * np.repeat((ratio[:, :-1] + ratio[:, 1:]) / 2, STEP, axis=1), water
+    utah = np.clip(am.UTAH[0] + sum(a * b for a, b in zip(am.UTAH[1:], at)), 2, 35)
+    hours, level = NEAR.get(code, (0, 1))
+    by_hour = lambda ratio: np.repeat((ratio[:, :-1] + ratio[:, 1:]) / 2, STEP, axis=1)  # noqa: E731
+    near, far = by_hour(np.clip(utah * bend(code, at[0] - 273.15), 2, 35) * level), by_hour(utah * TRIM[code])
+    return water * np.concatenate([near[:, :hours], far[:, hours:]], 1), water
 
 
 def reduce(fell):
@@ -149,7 +160,7 @@ def single(maps):
         out = {}
         for c in PLACES:
             utah, _, water = np.array([[0, 0, 0], *(j["sites"][c][at[h]] for h in range(EVERY, max(at) + 1, EVERY))], dtype=float).T
-            out[c] = [round(x) for x in np.append(0, np.cumsum(np.diff(utah) * bend_added_up(c, utah, water))) * ONE[c] * TRIM[c]]
+            out[c] = [round(x) for x in np.append(0, np.cumsum(np.diff(utah) * factor_added_up(c, utah, water))) * ONE[c]]
         return {"run": j["run"], "sum": out}
     except (OSError, ValueError, KeyError):
         return None
@@ -163,11 +174,11 @@ def restate(j):
     wet = lambda n, c: WATER[c][n] / j["raised"][c][n]  # noqa: E731
     snow = lambda n, c: wet(n, c) * TRIM[c] / j.get("trim", {}).get(c, 1)  # noqa: E731
     runs, water = ({n: {r: {c: by(v, k(n, c)) for c, v in at.items()} for r, at in held.items()} for n, held in j[what].items()} for what, k in (("runs", snow), ("water", wet)))
-    if j.get("bend", BEND) != BEND:
+    if j.get("bend", bent()) != bent():
         raise ValueError("held runs with another bend")
     for n, r, c in () if "bend" in j else [(n, r, c) for n in runs for r in runs[n] for c in BEND]:
         v = np.array(runs[n][r][c], dtype=float)
-        step = np.diff(v, axis=1) * bend_added_up(c, v.mean(0) / 10 / TRIM[c], np.array(water[n][r][c]) / 100)
+        step = np.diff(v, axis=1) * factor_added_up(c, v.mean(0) / 10 / TRIM[c], np.array(water[n][r][c]) / 100) / TRIM[c]
         runs[n][r][c] = np.round(np.concatenate([v[:, :1], v[:, :1] + step.cumsum(1)], 1)).astype(int).tolist()
     return runs, water
 
@@ -192,7 +203,7 @@ def radar(maps, now):
     runs = {n: {r: v for r, v in sorted(runs[n].items(), reverse=True)[:KEEP] if now - am.when(r) <= dt.timedelta(days=8)} for n in MODELS.values() if n in runs}
     water = {n: {r: water[n][r] for r in v} for n, v in runs.items()}
     f.write_text(json.dumps({"made": am.iso(now), "places": {c: {k: p[k] for k in ("usual",)} for c, p in PLACES.items()},
-                             "raised": {c: WATER[c] | {"European deterministic": ONE[c]} for c in PLACES}, "trim": TRIM, "bend": BEND, "members": MEMBERS, "runs": runs, "water": water, "single": single(maps)}, separators=(",", ":")))
+                             "raised": {c: WATER[c] | {"European deterministic": ONE[c]} for c in PLACES}, "trim": TRIM, "bend": bent(), "members": MEMBERS, "runs": runs, "water": water, "single": single(maps)}, separators=(",", ":")))
     return bad
 
 
@@ -260,7 +271,7 @@ def report(j):
         return "No run that all three ensembles share: the chart is hidden, so leave the section as it is.\n"
     t, back = runs[0], runs[:3][::-1]
     days = day_steps(t)
-    out = [f"Heading: run {t}, that is {z(t)}. Inches of snow at the Utah ratio, fitted to the stake by temperature at Alta, water raised to the gauges. Days in Mountain time."]
+    out = [f"Heading: run {t}, that is {z(t)}. Inches of snow at the Utah ratio (at Alta corrected by temperature to hour 84, less 10% after), water raised to the gauges. Days in Mountain time."]
     for c, name in (("CLN", "ALTA/SNOWBIRD"), ("JHRV", "JACKSON HOLE")):
         m = {n: np.array(j["runs"][n][t][c]) / 10 for n in names}
         out.append(f"\n{name}. A normal 15 days in winter: about {j['places'][c]['usual']}\"")

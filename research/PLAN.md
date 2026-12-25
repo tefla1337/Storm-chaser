@@ -2520,6 +2520,7 @@ The formula by a day's water: wet days are expected to run highest. No trim by a
 - **Harder than the chart's own case in its temperatures, easier in its winters** (five of the six are the bend's own tuning winters, which matters most for day 3): a single run is held to the date, so a 9-day forecast that puts the storm two days off brings the wrong day's temperature. On the chart each member's snow takes its own storm's temperature, and 133 members average out. So a loss here at day 9 wouldn't prove the chart worse, and the fade would still follow, as the cautious choice.
 - **Not covered:** past day 9.5, the American and AI ensembles, wind errors, and whether a model runs warm or cold on its own storms.
 - **Built in** `research/alta_ratio_ahead.py`, which prints the outcome itself and refuses a part download. Reviewed on another model (two fixes: this refusal, and which lead a fade ends at), then one read.
+- **Read once, Dec 24: FADE.** Day 3 BETTER (2.81" against 3.37"), days 6 and 9 no better (4.55 against 4.46", 4.35 against 4.15"). The bend is proposed for a run's first 84 hours, the flat 0.90 after (`research/backtest.md`, same section).
 
 ## Order
 1. Done Dec 15: the archive probe; the Rendezvous Bowl record; the first extraction sample (result and next
