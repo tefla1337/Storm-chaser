@@ -34,7 +34,7 @@ def test_the_formula_is_the_charts():
     s, w = ar.snow(got, dt.datetime(2026, 12, 24, tzinfo=am.UTC), "CLN", "American")
     col = lambda v: np.array(v, dtype=float)[:, None]  # noqa: E731
     mine = tr.formula(col((-8, -15, -25, -36)), col((10,) * 4), col(H))[0]
-    chart = s[0].sum() / w[0].sum() / getattr(ar, "TRIM", {}).get("CLN", 1)
+    chart = s[0, 84:].sum() / w[0, 84:].sum() / ar.TRIM["CLN"]                    # past the hours that take section 24's bend
     assert abs(chart - mine) < 1e-9 and 10 < mine < 20
 
 
@@ -56,9 +56,11 @@ def test_the_weighing_is_the_charts():
     temp, rain = lambda i: -6 * np.sin(i / 7), lambda i: 1 + np.cos(i / 5)       # noqa: E731
     rows = hours(run, n, temp, rain)
     got = {"time": [r["time"] for r in rows]} | {k: np.tile([float(r[k]) for r in rows], (31, 1)) for k in rows[0] if k != "time"}
+    was, ar.NEAR = ar.NEAR, {}                                                   # section 23 tested the formula without its later bend
     s, w = ar.snow(got, run.replace(tzinfo=am.UTC), "CLN", "American")
+    ar.NEAR = was
     a = 24 + 12                                                                  # the hour stamped 12Z on the 25th; the chart's first hour is stamped 01Z on the 24th
-    chart = s[0, a - 1:a + 23].sum() / w[0, a - 1:a + 23].sum() / getattr(ar, "TRIM", {}).get("CLN", 1)
+    chart = s[0, a - 1:a + 23].sum() / w[0, a - 1:a + 23].sum() / ar.TRIM["CLN"]
     assert abs(chart - tr.day_ratios(rows)[dt.date(2026, 12, 25)]) < 1e-9
 
 

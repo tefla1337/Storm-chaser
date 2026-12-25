@@ -2481,6 +2481,47 @@ The formula by a day's water: wet days are expected to run highest. No trim by a
 **Built in** `research/alta_trim.py`: `pull`, `counts`, `tries`, and `score`, which refuses without `--reviewed`. Tests: `pipeline/test_alta_trim.py`. **Order:** rules and script reviewed on another model; one run; the result, and the change if there is one, in the same PR.
 **Done Dec 24:** scored once at 64f4744. **CHANGED, 0.90** (95% 0.86 to 0.94): `TRIM` in `app_radar.py` (`research/backtest.md`, "The 15-day chart's snow ratio at Alta").
 
+## 24. What is missing from Utah's snow ratio formula at Alta? (rules fixed Dec 24 2026, 10:37 pm MT, reviewed and revised by 10:41, before the loop past its first try and before any set-aside winter was read)
+
+**Why.** Aybars (Dec 24): "we gotta go deeper here to get closer to both the cause and the fix to add what's missing to the simple formula. I do think it's reasonable to not include snow compaction in snowfall numbers", then for the night: "Run some hill climb loops on the relevant goals and metrics". Section 23 took 10% off everywhere; this looks for the reason. **Gate:** the inches on the 15-day chart's Alta side.
+
+**Data.** Alta's Collins stake in 12-hour boards (4 am and 4 pm MST, University of Utah Hive, to Apr 2024), Nov to Apr, boards with 0.05"+ of water. Weather: Salt Lake City's balloons (Iowa State), the average of the two nearest a board's ends, read at heights above the stake. Snowbird's hourly gauge (SNOTEL 766) for when the water fell.
+**The water is the stake's own**, so only the ratio is judged.
+
+**The score.** The average miss a storm, in inches of snow against the stake: boards no more than 24 h apart are one storm, 0.30"+ of water in all. Each winter is scored by a fit that never saw it. **Start: 3.58" for Utah's formula as published, 3.48" with one trim for all storms** (what the chart does now, fitted on these winters: 0.957 on balloon weather).
+
+**Winters.** Tuning: the 13 that start in 2004, 2006, 2008, 2010, 2012, 2014, 2016 and 2018 to 2023 (312 storms). **Set aside: 2005, 2007, 2009, 2011, 2013, 2015, 2017.** Picked before any balloon was set beside a stake; nobody here has read the formula against the stake in them. What was seen: Alta's snow over water by winter, no weather beside it. Utah's own fit used some of these boards (its files start in 2004), which could only help the formula as published.
+
+**Seen on the tuning winters before these rules** (tables by weather and about 15 quick fits; not a blind start). On boards of 0.75"+ of water the stake has 13% less snow than the formula makes. Two things go with it: **a bend with temperature** (400 m above the stake: the stake has as much as the formula near -16 C and below, 16% more at -16 to -13, 17% less at -8 to -6), where the formula is a straight line; and **water**, 7 to 10% less snow per inch of water for each doubling at the same temperature (15% on boards of 0.5"+ alone). Winters differ by no more than storms drawn by chance would (0.058 against 0.049, 18 in 100). The reviewer also ran the first bend with a settling law: 2.92" against 2.97".
+
+**The loop.** One change at a time, each set against the best kept form, all in `TRIES` of `research/alta_ratio_fit.py` in the order made, failures too. **Kept** if the miss falls by 1%+ and the gain's 5th percentile, storms redrawn, is above 0. The ten named below are all made; after them the loop stops once five in a row were not kept, or at 20. **The main form is the last kept try that uses no water.** With up to 20 tries one or two may be kept by luck, which is what the set-aside winters are for. The ten, named now: the bend at 400 m; the bend read at the stake, 800 m and 1,500 m; a bend at 2,400 m; new weights for the formula's two winds; humidity over the crest; wind direction; how unstable the air is; day board against night board; time of year; snow already falling on the board before (a member's own earlier snow would stand in for it on the chart).
+
+**The loop stopped** (Dec 24, 10:44 pm MT) after the ten named changes: only the first bend was kept. None of the eleven tries after it (the bend's three other heights counted singly) passed; wind direction came closest (3.6% better, 5th percentile -0.5%). The second bend, at 2,400 m, is a near miss that depends on where its knots sit: at the average difference between the two heights, the rule used for the other heights, it is 1.6% better (5th percentile -0.5%) and out; with them 1 or 2 C warmer it would have been kept (2.4 and 3.0%). It stays out. **Frozen main form: Utah's ratio times 0.85 at -20 C and below, 1.19 at -14.5 C, 0.85 at -7 C and above, 400 m over the stake, the log of the factor straight between.** On the water line the amount of water was kept (8% better); the settling law earned about 2 of those 8 points by itself. Frozen water line: 0.81, 1.27 and 0.92 at the same temperatures, times 0.88 to the power ln(water / 0.3"), water held between 0.1" and 2". The knot placements above are checks made after the stop, not in the script.
+
+**Snow compaction.** A board is cleared every 12 h, so its snow has already settled for up to 12 h, and no record here undoes that. Aybars is fine leaving it out. So **the main line never uses the amount of water or a settling law.** They are tried on a second line, from the best main form, and the page says what leaving them out costs. The stake's average settling stays inside every form, Utah's included; only its growth with the amount is left out. The loop can't tell settling from other reasons for heavy boards to be dense; a standard settling law with its published constants (`settle()`), and whether snow that fell early in a board is denser than snow that fell late, say how much settling could explain.
+
+**The one read, on the seven set-aside winters.** Every form is fitted on the 13 and frozen in a commit first.
+- **HOLDS** if the main form's average miss is 5%+ smaller than Utah's with one trim (fitted on the 13), the 95% range of that gain leaves out 0, and at least 5 of 7 winters are closer. Otherwise **DOES NOT HOLD**: the 10% stays and the page says so.
+- **Later terms** (if the main form is more than the first bend): confirmed only if the main form beats the first bend, the 95% range leaves out 0, 5 of 7 winters. If not, what is proposed is the first bend alone, provided it HOLDS by the first rule.
+- **The water line** the same way as the main form, set against the main form. It is reported, not proposed.
+- By how the tuning winters behave, the first try alone would HOLD in about 90 of 100 sets of seven winters like them, an optimistic figure: its bend was drawn on these winters.
+
+**Then the chart's own weather.** The formula runs a few percent higher on GFS than on balloons, so a form that HOLDS gets one level for GFS, fitted on 2021-22 to 2023-24 with section 23's data and days, and is read once on 2024-25 and 2025-26 beside the 0.90 that is live. It must not miss by more there. Those two winters were read for section 23's trim, never for a bend; 37 storms can catch a bad miss, not prove a gain.
+
+**What comes of it.** Nothing goes live. If both reads pass, the change to `app_radar.py` is proposed to Aybars, who decides. It never goes on top of ALTA'S START (section 22): that starts from Utah's own lines. **Weak spots:** a balloon some 35 km away in the valley, twice a day; one stake; the chart's models days ahead have temperature errors that a bend can magnify.
+**Order:** these rules and the script reviewed on another model; the loop; the forms frozen; the read; a second check of the numbers; the page (`research/backtest.md`).
+**Done Dec 24:** read once, the set-aside winters at the commit after fd05f32: main form **HOLDS** (18% smaller miss, 7 of 7), water line HOLDS; GFS weather **PASSES** (2.51" against 3.17"). `research/backtest.md`, "What Utah's snow ratio misses at Alta"; merged as PR 229 for the first 84 hours, after the forecast test below.
+
+**Forecast temperatures** (rules fixed Dec 24 2026, 11:04 pm MT, before any forecast temperature was set beside the stake). The chart runs the bend on temperatures up to 15 days old, and a bend in the wrong place could do more harm than a flat trim. Does it still beat the flat 10% at about 3, 6 and 9 days?
+- **Forecasts.** ECMWF's single high-resolution run, 2016 to 2022, from WeatherBench 2 (Google, open), on its 1.5 degree grid: temperature and height at 700, 600, 500 and 400 mb over Alta. For a stake day, 4 am to 4 am, the runs that began 60 to 84 h, 144 to 168 h and 204 to 228 h before its hours, and the run of that morning ("day 0"). Winters 2016-17 to 2021-22, 699 boards of section 24.
+- **What is compared.** Both forms get the same thing: the stake's own water, the balloons' wind, the forecast's temperatures 400 and 2,400 m above the stake. *Flat*: Utah's formula. *Bent*: with the shipped bend (`app_radar.bend`). Each has one level, fitted on day 0 of the other five winters and used at every lead, as the chart's 0.90 and 0.94 come from first hours.
+- **Score.** Section 24's: average miss a storm, storms redrawn. At each lead: **BETTER** if the gain's 5th percentile is above 0, **WORSE** if its 95th is below 0, else **NO DIFFERENCE SHOWN**.
+- **The outcome.** **STANDS** (the recommendation to merge stays) if day 3 is BETTER, and at days 6 and 9 the bent form's average miss is no larger than the flat one's. **FADE** if day 3 is BETTER but day 6 or 9 fails that: the bend is then proposed out to the last tested lead before the first that fails (day 3 or day 6), the flat 0.90 after it. **WITHDRAWN** if day 3 is not BETTER: the card is changed and the flat 10% stays.
+- **Harder than the chart's own case in its temperatures, easier in its winters** (five of the six are the bend's own tuning winters, which matters most for day 3): a single run is held to the date, so a 9-day forecast that puts the storm two days off brings the wrong day's temperature. On the chart each member's snow takes its own storm's temperature, and 133 members average out. So a loss here at day 9 wouldn't prove the chart worse, and the fade would still follow, as the cautious choice.
+- **Not covered:** past day 9.5, the American and AI ensembles, wind errors, and whether a model runs warm or cold on its own storms.
+- **Built in** `research/alta_ratio_ahead.py`, which prints the outcome itself and refuses a part download. Reviewed on another model (two fixes: this refusal, and which lead a fade ends at), then one read.
+- **Read once, Dec 24: FADE.** Day 3 BETTER (2.81" against 3.37"), days 6 and 9 no better (4.55 against 4.46", 4.35 against 4.15"). The bend is proposed for a run's first 84 hours, the flat 0.90 after (`research/backtest.md`, same section).
+
 ## 25. Can the 15-day chart's storm sizes and big-storm odds be made better, one change at a time? (rules fixed Dec 24 2026, 11 pm MT; revised the same night after review, still before any change was scored)
 **Why.** Aybars, Dec 24: "Run some hill climb loops on the relevant goals and metrics in our current threads and roadmap goals, anything we've talked about wanting to improve." At 3 to 9 days the water is the larger part of the chart's miss on a storm (§22). **Gate:** the amount and the odds of a big storm the chart shows at Alta and Jackson, 3 to 11 days out, which a trip's first look starts from.
 
@@ -2543,6 +2584,92 @@ More members alone lower the size score, by up to about 1.3%, so for yesterday's
 **Order of work:** (1) these rules and the script reviewed on another model; (2) `climb`, once; (3) `aside`, once; (4) the reading, reviewed. One PR; no merge without Aybars.
 **Done Dec 24:** scored once at 7b57cda. **Nothing was kept,** so the two winters set aside were not read (`research/backtest.md`, "Can the 15-day chart's storm sizes and odds be made better?").
 
+## 26. Does the water run short at Alta in northwest wind, warm or cold? Fifteen older winters (rules fixed Dec 25 2026, before any of these forecasts was set beside the stake)
+**Why (Aybars, Dec 24: "run some hill climb loops on the relevant goals").** §12 found NBM low at Alta on cold northwest days. Looking harder, it left an idea: on northwest days *warmer* than -10 C the missed **water** goes with the wind, and the extra
+**fluff** with the cold (water 1.37 times other flows, snow only 1.03). That came from winters 2021-22 to 2025-26, which `research/backtest.md` says to stop using for Alta wind claims. This asks it of 2004-05 to 2018-19.
+**Gate:** the card "Cold NW flow, Little Cottonwood" (`playbook/model-trust.md`) ends "Northwest wind warmer than -10 C gets no support for snow above NBM." A result can add to that sentence or harden it. Next use: any northwest storm at Alta this winter.
+
+**Seen before these rules.** No forecast of any kind for these winters has been set beside the stake here, a few storms in `cases/` aside. The stake itself is not unseen: §24 (PR 229) read its *snow for its water* against temperature in all 15 winters, and wind direction there too.
+So the water question is new and **the fluff is not: here it is only described, never a claim.** That northwest storms are Alta's big ones is long known; the question is what a model makes of them.
+
+**The forecast.** NOAA's GEFSv12 reforecast (public), one model version throughout, control member, 00z run, read a day ahead.
+- **Water:** its four 6 h totals from hour 12 to 36, on 0.25 degrees, from the four grid points around the Collins stake weighted by distance, as `ens_archive.py` reads GEFS (§14). The nearest single point is printed beside it.
+- **Wind and temperature: the run's own forecast** at 700 mb, hours 12, 18, 24, 30 and 36, 0.5 degrees, same four-point way; the first and last at half weight. Direction is the average wind's, as a vector. This is the forecast-wind log's own recipe (§12), and it removes §12's biggest weakness: a day is sorted by what could be known the day before.
+- Hours 12 to 36 are 5 am to 5 am MST. **The stake's day is 4 am to 4 am MST, so the two are an hour off,** in every flow alike.
+
+**The stake.** Collins daily water and snow (branch `climo`), the row dated the run's day. Nov 15 to Apr 15.
+- **A day not in the file is a day with no snow, not a missing one.** These winters list 43 to 92 fewer days than the season has; later ones list every day. Checked against Snowbird's gauge alone (SNOTEL 766): of the 1,024 absent days it caught nothing on 881 and 0.3"+ on 20 (2%). On days the complete winters since list as dry it did so as often (9 of 517, 2%; the gauge's day starts 3 hours earlier). Counted as zero. The index is also printed with those 20 left out.
+- **Same clock in all winters:** each winter's rows match the gauge's same date best (0.80 to 0.93), never the day before or after.
+
+**The days.** Forecast water of 0.10" or more. **Northwest** is from 280 up to but not including 340 deg; **cold** is -10.0 C or colder. A storm is a run of consecutive mornings with 0.10"+ forecast, drawn before the stake is opened; it brings all its days when storms are redrawn.
+**Other flow** is every other direction, warm and cold.
+
+| Claim | Days | The claim |
+|---|---|---|
+| **N1** (the question) | northwest, warmer than -10 C | more water falls per inch forecast than on other-flow days with a similar forecast |
+| **N2** (beside it) | northwest, -10 C or colder | the same |
+
+**The index** is §12's: what fell on the claim's days, over what should have fallen had they got other-flow days' inches per inch forecast, band by band (0.10 to 0.25", to 0.5", to 1", 1"+; a band under 10 days or 5 storms joins the one below). 1.00 is no difference. A raw global model is far too dry at Alta in
+any flow; that is already in the other-flow rate and is no result here.
+
+**Two claims share the 5%: 2.5% each, one-sided, whatever is too thin.** 10,000 redraws of whole storms, seed 20261225. **First match wins:**
+1. **Too thin:** under 40 days or 20 storms on the claim's side, under 20 other-flow storms, or under 8 winters that count (3+ claim storms, and 10+ other-flow days from 5+ storms).
+2. **Opposite:** the top of the range (1% beyond it) is under 1.00. Northwest days get *less* than their share. (1%, not the 2.5% first written: changed after `power`, before any score, because on invented falls with no effect 2.5% came up 4 to 6 times in 100.)
+3. **No:** the top (5% beyond it) is under 1.10. No miss worth a reason.
+4. **Shown:** all of (a) the bottom (2.5% beyond it) is over 1.00; (b) the index is 1.10 or more; (c) redrawing whole *winters* instead, the bottom (5% beyond it) is over 1.00; (d) more than half the winters that count are over 1.00, each against its own other-flow days; (e) more than half the storm votes
+   are over the median other-flow day in the same band (ties are dropped); (f) **on the biggest forecast days** (the top quarter of all days at 0.10"+, any flow, set from forecasts alone) the index is over 1.00, if 10+ storms stand on each side; (g) **against other-flow days of its own temperature class only**, the index is over 1.00, if that class has 20+ storms.
+5. **Not shown:** anything else. Never worded as "no effect". Which of (a) to (g) failed is said.
+
+**"At any temperature" may be written only if N1 and N2 are both shown.** N1 alone: "on warmer northwest days". (g) is a point check and cannot separate cold from wind (with cold alone doing it and no wind effect, N2 still read "shown" in about 42 of 100 invented tries); whatever it says, N2 is worded only as cold-and-northwest, the two not separated.
+**Any result holds only "on days the model had 0.10 in or more".** The nearest point's index, the snow index and the index without the doubtful dry days are printed beside it and never change the outcome.
+
+**Day or storm? This decides the use.** §12's miss shrank from 2.07 on the day to 1.35 over the storm: some of a day's miss is snow the model put on the day before or after. So each storm's total forecast (its mornings) is set against what fell on them plus one morning either side, and storms with a claim day are compared with storms holding no northwest day (bands
+0.10 to 0.5", to 1", to 2", 2"+). **For storm totals a claim counts only if that index's bottom (5% beyond it) is over 1.00 too.** It never lifts a claim; it limits where one may be used.
+This line has little power, so missing it is not evidence that there is no storm effect.
+
+**Water or fluff (described, not tested).** For warm and cold northwest and warm and cold other days: water per inch of water forecast, snow per inch of water, and snow per inch of water forecast. The snow index is the water index times the fluff, so the page can say which part "low" is.
+
+**What each outcome changes for Aybars.** A coarse global model is not NBM. NBM is already corrected toward what falls, so **nothing here can say NBM is low, or put a snow number above it.** The closest use is Utah's ensemble lines: they start from global-model water and a terrain step. We have never seen that step depend on the wind, but haven't tested it.
+- **N1 shown, storms too:** a proposal of one sentence on that card: warmer northwest storms may be named as a reason to start *Utah's water* above the middle of its lines. Not NBM, no multiplier. Shown on the day only: the sentence says one-day water, not storm totals.
+- **N1 no, or opposite:** the card's last sentence gets harder: tested on 15 older winters, no reason to go above on warmer northwest wind (opposite: or a reason for caution). The index against other *warm* days is printed beside a no; it decides nothing.
+- **N2 shown:** the card's evidence gains a line: it held on *forecast* wind and older winters, in a global model's water. Shown on the day only: that line says one-day water too. N2 no or opposite: a line under Against. Neither moves the card's status or adds to its lean.
+- **Any wording added after a no or an opposite, N1 or N2,** says it was tested on a global model's day-ahead water, 2004-2019, and that NBM itself was not tested. A no here says nothing about NBM.
+- **Not shown or too thin:** nothing changes; the idea comes off the list for these winters.
+
+**Counted once.** §22's tenth from January and this would both raise the same start, and §22's low middle may *be* these storms. The card there already says take the higher, never both; that stays, whatever N1 says. §24 (PR 229) changes the *snow ratio* on the chart by temperature, this the water: no overlap in water, and any fluff found here is already in §24, so none is proposed.
+
+**The counts (Dec 25, forecasts alone; the stake not opened).** 2,282 of 2,283 runs read, 10.5 GB in 6 minutes; Feb 6 2006 has no wind file at NOAA and is out. Days / storms with 0.10"+ forecast:
+
+| | N1: northwest, warm | N2: northwest, cold | Other, warm | Other, cold |
+|---|---|---|---|---|
+| 15 winters | 125 / 106 | 99 / 81 | 396 / 250 | 80 / 61 |
+| Biggest forecasts (top quarter, 0.49" and up) | 28 / 27 | 12 / 12 | 124 / 100 | 11 / 9 |
+| 0.50 to 1.00" | 22 / 22 | 11 / 11 | 100 / 84 | 10 / 8 |
+| 1.00"+ | 4 / 4 | 0 / 0 | 21 / 19 | 1 / 1 |
+| Winters that count | 15 | 14 (not 2004-05) | | |
+
+Neither claim is too thin (§12's A1 had 25 storms). (f) can block both, N2 on only 12 storms. (g) can block both. Whole storms: 106 with a warm northwest day, 81 with a cold one, 188 with none. **Above an inch of forecast water there is nothing to say about northwest days.**
+
+**How big a miss could be seen** (`power`: the rules on the real forecasts with *invented* falls, 400 tries a cell, two guesses at how scattered falls are, less / more). In 100 tries:
+
+| True index | N1 shown | N1 "no" | N1 opposite | N2 shown | N2 "no" | N2 opposite |
+|---|---|---|---|---|---|---|
+| 1.00 | 1.5 / 1.2 | 25 / 20 | 1.2 / 2.0 | 1.5 / 1.0 | 21 / 17 | 1.8 / 2.8 |
+| 1.10 | 14 / 8 | 7 / 8 | 0.5 / 0.8 | 10 / 6 | 5 / 6 | 0 / 1.2 |
+| 1.25 | 50 / 26 | 0.5 / 1 | 0 / 0.2 | 50 / 22 | 0.2 / 1 | 0 / 0 |
+| 1.50 | 94 / 70 | 0 / 0.2 | 0 / 0 | 92 / 67 | 0 / 0 | 0 / 0 |
+
+- A miss of half again would very likely be seen, a quarter about one time in two or four, a tenth hardly ever. The idea's own figure was 1.37.
+- **With no effect at all the answer is "not shown" about three times in four,** and "no" most of the rest. So "not shown" will not mean the idea is wrong.
+- The reviewer's own try: with no effect "opposite" came up 2 to 4 times in 100, and with heavier-tailed falls a true 1.25 was shown only about 8 times in 100.
+- The scatter is a guess, not measured on these winters. Whole storms (the storm-total line) were not tried this way.
+
+**Known weak spots.** One stake; one member of an old model; an hour's offset. Collins's water comes from a board in the open, and wind can take some: that would hide a northwest miss, not make one. A day's average hides a wind shift. 700 mb is well above the model's smooth ground at Alta, so the wind is the free air's.
+**Rejected.** Sorting by wind that happened. Other angles, temperatures or cutoffs after a look. The ensemble mean (only 5 members, and no closer to NBM). More leads: another question.
+
+**Order:** (1) these rules, pushed; (2) `pipeline/alta_low_flow_fetch.py`, about 10 GB streamed and thrown away, one small file kept on `research-data` (`alta-low-flow/`); (3) `pipeline/alta_low_flow.py counts` and `power`, which never open the stake (1 to 3 done Dec 25); (4) review of rules and code on another model (done Dec 25, before any score: wording changed, no rule that decides an outcome); (5) `score --reviewed`, once (done Dec 25 at d0753a3, rerun identical); (6) the page (done Dec 25).
+**Outcome (Dec 25):** N1 shown, on the day only (1.16); N2 not shown, on (f) (1.16; 0.89 on the biggest forecast days, only 12 storms). Looked at after the result, N1's lean is not seen at half an inch of forecast water and up; days above an inch are too few to say. One sentence proposed, not applied, with advice to leave it out (`research/backtest.md`, "Does the water run short at Alta in northwest wind?").
+
 ## Order
 1. Done Dec 15: the archive probe; the Rendezvous Bowl record; the first extraction sample (result and next
    step on `research-data`, `extraction-sample/RESULT.md`); the Hours fill, which mostly failed
@@ -2566,3 +2693,5 @@ More members alone lower the size score, by up to about 1.3%, so for yesterday's
 16. Done Dec 24: §22's two runs on where an Alta storm total starts (`research/backtest.md`, "Why our European reads twice Utah's at Alta"): the whole season read "closed"; January to April alone reads low, and Aybars took a tenth there (PR 223).
 17. Done Dec 24: §23's test of the chart's snow ratio at Alta (`research/backtest.md`, "The 15-day chart's snow ratio at Alta"); 10% off (PR 225).
 18. Done Dec 24: §25's climb on the 15-day chart's storm sizes and big-storm odds, 13 changes, none kept (`research/backtest.md`, "Can the 15-day chart's storm sizes and odds be made better?"); 2022-23 and 2025-26 are still unread for that question.
+19. Done Dec 25: §26's test of Alta's water in northwest wind on fifteen older winters (`research/backtest.md`, "Does the water run short at Alta in northwest wind?"); its one proposal waits for Aybars.
+20. Done Dec 24: §24's search for what Utah's ratio misses at Alta (`research/backtest.md`, "What Utah's snow ratio misses at Alta"); the bend for a run's first 84 hours (PR 229).
