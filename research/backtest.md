@@ -3976,3 +3976,52 @@ The sentence in the app (1), and dropping the "whole days only" rule (3), are in
 3. **The live 15-storm check in `IMPROVE.md` becomes a description** of NBM v5, the NWS grid and our own windows. Its "whole days only" rule goes, because 15 storms can't settle a gain this small.
 
 **Exact run.** `research/day_timing.py score --reviewed` at c82ad80, on `research-data` `blend/asnow/` (35326fe), `climo` `data/alta_collins_daily.csv` (06f67e3) and the two private resort files. Nothing else was cut after the result.
+
+## How much snow a warm, wet storm makes at Alta (PLAN §30; Dec 25 2026)
+
+**A description of what was measured; no forecast is graded.** Definitions fixed first (57187d55). Not blind: §23, §24 and §26 had read ratio against temperature in these winters. Script: `research/warm_wet_alta.py`.
+
+**For Aybars: in a warm, wet storm an inch of water makes about 8 to 10 inches of snow at Alta, not 12 to 14.** Colder than -7.5 C at 700 mb it makes about 14. Warm storms still pile up (middle storm 30"), but heavy. The February 2020 storm, 6 to 1, was near the bottom of the record, not the usual case.
+
+126 storms with 2"+ of water, 22 winters, by the average 700 mb temperature, weighed by water. Inches of snow per inch of water:
+
+| 700 mb | Storms, 2"+ | Middle (half of them) | 8 in 10 | Storms, 3"+ | Middle | Wettest 3 days: storms | Middle (8 in 10) |
+|---|---|---|---|---|---|---|---|
+| warmer than -5 C | 25 | **7.7** (6.9 to 9.8) | 6.3 to 10.3 | 13 | 8.2 | 27 | 7.4 (5.6 to 10.1) |
+| -5 to -7.5 | 36 | **9.7** (8.9 to 11.9) | 7.6 to 13.4 | 23 | 9.6 | 30 | 9.9 (6.3 to 13.1) |
+| -7.5 to -10 | 42 | 13.9 (12.1 to 15.0) | 10.5 to 17.1 | 22 | 13.4 | 30 | 13.1 (9.4 to 17.2) |
+| -10 and colder | 23 | 14.0 (13.3 to 16.4) | 12.5 to 18.7 | 12 | 13.6 | 18 | 13.6 (11.0 to 16.5) |
+| **Warm (above -7.5)** | 61 | **9.3** (7.6 to 10.8) | 6.5 to 13.1 | 36 | 9.3 | 57 | 8.3 (6.1 to 11.9) |
+| Warm, northwest wind | 13 | 7.9 (6.5 to 9.3) | 6.1 to 9.5 | 7, thin | 8.3 | 11 | 7.5 (5.9 to 9.3) |
+| Warm, southwest and west | 45 | 9.6 (7.7 to 11.4) | 6.8 to 13.2 | 27 | 9.3 | 44 | 8.6 (6.4 to 12.5) |
+
+**By §30's rules**
+- **(1) A ratio line: yes.** Warm storms make 34% less snow per inch of water than colder wet ones (90% range 29 to 41%); 52 of 61 were under 12 to 1. The season check passes: 12 winters count, all 12 the same way. By report day (0.25"+) it is 7.8 and 10.2 for the two warm bands.
+- **(2) A northwest card: no, and close.** 18% denser than southwest and west, but the range runs from -29 to +1%. *After the look:* with temperature and wind speed fitted beside it, northwest is 15% denser (8 to 21%). A lean for new storms to settle. **(3) A lower number for 3"+: no** (no difference; -14 to +26%).
+- **(4) Layers: no line.** 36 of 60 finished colder and lighter, 4 upside-down. The colder finish brought 4"+ on the last day in 28 of 61, so a soft top is about a coin flip. The coldest third of the water held 41% of the snow, the warmest 27%; colder storms much the same.
+
+**February 2020** (33" from 5.52", -6.0 C, northwest, 37 kt): the fourth densest of the 61, the densest with 3"+ of water, and one of the 4 upside-down. **It has company:** January 16 2011 (21.5" from 3.32") and December 19 2014 (31.5" from 4.81"), both 6.5 to 1, both northwest at 32 and 39 kt. December 27 to 29 2024 was southwest to west, so not one. **Wind goes with it too:** the windier half of the warm storms (over 24 kt) made 8.3, the calmer 10.6, only 0.7 C apart.
+
+**What the tools would have made of the same water**
+
+| 54 warm wet storms, their own water | Average miss | All snow, over what fell |
+|---|---|---|
+| 12 to 1 | 11.9" | 1.29 |
+| Utah's published formula | 6.7" | 1.15 |
+| 8, 10, 13 and 16 to 1 by band, each half day (set on these storms) | 6.0" | 1.06 |
+| Our chart's bend (§24; most of these winters tuned it) | **4.4"** | 1.06 |
+
+So **the chart's first 84 hours already hold this**; it matters for water taken from anywhere else. **NBM (v4): not always too fluffy.** On the 17 warm storms of the 33 above its middle ratio was 11.1 against 7.7, but it was the fluffier in only 10.
+
+**What could still be wrong**
+- **The water is the stake's own, on storms picked by it.** A storm called for 2" that brings 1 to 2" runs fluffier (11.2 warm).
+- **The temperature is what happened.** At 3 days a forecast is off by about 1 C (§24), and a degree is worth about 11% here. Balloons and GFS put 3 of 25 storms on different sides of -7.5 (my recount, 2021 to 2024).
+- **A middle is not a promise:** only 20 of the 61 fell between 8 and 10 to 1. Over 12: none of 25 above -5 C, but 9 of 36 from -5 to -7.5 (my recounts).
+- One stake, half-day settling. Eight wet storms have no balloon and are left out (5.5 to 16.5 to 1). Three storms near freezing made 3.5, 4.3 and 6.7: too few for a line of their own.
+
+**What is done with it:** the ratios, with one sentence on how the snow will ski, in `sites/alta-snowbird.md`, and a tag on `patterns.md` P1. No number is made from it, so the method version stays.
+**Tried and dropped, Dec 25: a trial card in `model-trust.md`** that checked a forecast's snow against its own water. In a dry run it moved no number, and it would not have started on February 2020, the storm that prompted it (the one water forecast for Alta was 1.5", under its 2"). It would likely have ended with too few storms to judge.
+**Set aside before that: a card multiplying forecast water by 8 or 10.** Forecast water often runs short at Alta (NBM v5 past 36 h, 0.65 of the gauge; Utah's RRFS chart too, PLAN §27), and a truer ratio on short water lands too low.
+**What would reopen either:** a grade on *forecast* water with NBM v5 among the sources: 10 storms forecast warm and wet, where water times 8 or 10, with the shortfall mended in the same step, misses by less than the source's own snow. The record holds about three a winter, so not by spring.
+
+**Earlier on this page:** "Ratio at Alta-Collins by temperature" gives 11.3 for all of -5 to -10 C; in wet storms that hides a step near -7.5 (days 10.2 and 13.3). **A question it opens:** "Alta's start" adds a tenth to Utah's inches from January, but on warm, wet storms Utah's formula already makes 15% too much snow of the right water. The tenth was not tested on such storms alone.

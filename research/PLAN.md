@@ -2830,6 +2830,30 @@ So a gain of 3 points (0.3" of a 10" storm) would probably be seen and one of 5 
 
 **Order:** (1) these rules and `research/day_timing.py` with `counts` and `power`, which read no amount (done Dec 25); (2) review on another model; (3) `score --reviewed`, once; (4) the page (`research/backtest.md`), reviewed. Tests: `pipeline/test_day_timing.py`.
 
+## 30. How much snow does a warm, wet storm make at Alta? (definitions fixed Dec 25 2026, before the storms were drawn up)
+
+**A description of the measured record. No forecast is graded and nothing is "held out".** **Why.** One storm (`utah-2020-02-05`: 33" from 5.52" of water, 6 to 1, forecasts implied 12 to 14) left `IMPROVE.md` asking for a card. **Gate:** turning a storm's forecast water into inches at Alta, next on any mild, wet storm there.
+
+**Already seen, so this is not blind.** §24 read snow for water against temperature on half-day boards in 13 winters (2004 and on, tuning) and 7 set aside: 11.7 to 1 near -9 C at 400 m over the stake, 9.0 near -7, 7.9 near -5. §23 read storms' snow and water with GFS temperature in 2021-22 to 2025-26, §26 the fluff of northwest and other days in 2004-05 to 2018-19 (10.6 and 10.4 to 1 when warm), and "Ratio at Alta-Collins by temperature" gives 11.3 for days at -5 to -10 C and 8.1 above. So about 8 to 10 to 1 is expected. New here: whole wet storms, the spread between them, wetness, flow, layering.
+
+**Data.** Collins daily record (branch `climo`; report day 4 am to 4 am), winters 2004-05 to 2025-26. Nothing new is pulled. Temperature and wind at 700 mb: to spring 2024, Salt Lake City's balloons on §24's half-day boards, read on the line between the stake (2,945 m) and 400 m over it at 3,000 m, the middle height of 700 mb on such days; then GFS's first hours (`research-data` `backtest/l0_700`). The two were set beside each other with no snow in view: 0.6 C apart on a typical board, balloons 0.3 C colder.
+
+**Fixed:**
+- **Storm:** report days in a row with 0.10"+ of water each (§23's), the first from Nov 15 to Apr 15. **Wet:** 2"+ of water in all; **very wet:** 3"+, a part of it. 1 to 2" is printed beside it.
+- **Temperature:** the average over the storm, weighed by the stake's water. A storm whose boards with a balloon hold under 80% of its water is left out and counted.
+- **Bands:** warmer than -5 C; -5 to -7.5; -7.5 to -10; -10 and colder. **"Warm" is warmer than -7.5 C.** Reasons, not results: -5 and -10 are the lines our cards and tables use; at -7.5 the crest is near -10 C, too warm for the big-flake zone (-12 to -18 C) unless cloud is deep, and rime and wind do the work; Feb 2020 (about -6) is what prompted it, so it falls inside by design.
+- **Flow:** direction of the water-weighted average wind, as a vector. Northwest 280 up to 340 deg; southwest and west 200 up to 280; the rest is other.
+- **Ratio:** a storm's snow over its water. For each group: storms, winters, median, middle half, the range of 8 in 10, and all snow over all water. **A group under 10 storms is printed and not read.**
+- **Layers:** (a) the storm's half-day boards put in order of temperature and cut into thirds of the *water*: the share of snow in the warmest and the coldest third (winters with boards); (b) **colder finish:** the last report day at least 1 C colder than the rest and its ratio at least 10% higher; upside-down is both the other way. One-day storms are left out.
+- **By day, for the part of a storm:** every report day of 0.25"+ in a wet storm, by the same bands.
+
+**Beside them, never deciding:** the storm's wettest three days in a row, for our 2 and 3 morning totals and so that a long run of light days can't pass for a wet storm; warm storms cut in half by wind speed and by water a day; what Utah's published formula and the chart's bend (§24) make of the same storms' water, board by board; NBM's snow over NBM's water on the 33 storms of `research/pick_alta_low.py`, by band.
+
+**What would lead to what.** (1) **A ratio line** for warm wet storms: 10+ storms in 3+ winters; the median at least 20% under the colder wet storms' with a 90% range (storms redrawn) that leaves out 0; three in four of the warm storms under 12 to 1; and `ROADMAP.md`'s season check, on the season's warm median against all colder wet storms' median. (2) **Its own northwest card** only if warm northwest storms number 10+ and their median is 15%+ away from the warm southwest and west storms', the 90% range leaving out 0. If not, one line for any wind. (3) **A lower number for 3"+** only with 10+ storms on each side, 10%+ and the range leaving out 0. (4) Layers: a line only if a colder finish came in under a third or over two thirds of 10+ warm wet storms. Anything else: no line, and the page says so. At most *working* by the ladder.
+
+**Weak spots, known now.** One stake; boards settle up to 12 h. Picked by what fell, not by a forecast, and an error in a storm's measured water moves both its wetness and its ratio. The temperature is what happened; a forecast's holds to about 3 days (§24). **Built in** `research/warm_wet_alta.py`.
+**Done Dec 25:** (1) yes, 9.3 to 1 against 14.0; (2) no, close; (3) no; (4) no line. The ratios are in `playbook/sites/alta-snowbird.md`, never as a multiplier: forecast water often runs short at Alta. A trial card checking a forecast's snow against its own water was tried in a dry run and dropped: it moved no number and would not have started on February 2020 (`research/backtest.md`, "How much snow a warm, wet storm makes at Alta", with what would reopen it). Added after the look, and marked so there: a fit with wind, the finish's size, and the average miss by tool.
+
 ## Order
 1. Done Dec 15: the archive probe; the Rendezvous Bowl record; the first extraction sample (result and next
    step on `research-data`, `extraction-sample/RESULT.md`); the Hours fill, which mostly failed
@@ -2857,3 +2881,4 @@ So a gain of 3 points (0.3" of a 10" storm) would probably be seen and one of 5 
 20. Done Dec 24: §24's search for what Utah's ratio misses at Alta (`research/backtest.md`, "What Utah's snow ratio misses at Alta"); the bend for a run's first 84 hours (PR 229).
 21. Done Dec 25: §27 Part 1, the RRFS chart's ratio against ours at Alta (`research/backtest.md`, "The snow ratio inside Utah's RRFS chart, at Alta"); Part 2 is read Apr 30 2027 at the latest.
 22. Done Dec 25: §29's test of which day NBM puts a storm's snow on (`research/backtest.md`, "Does NBM put a storm's snow on the right day?"); the boxes stay, with their record in the app's note (PR 234).
+23. Done Dec 25: §30's measure of how much snow a warm, wet storm makes at Alta (`research/backtest.md`, "How much snow a warm, wet storm makes at Alta"); a note for the Alta site file, a trial card tried in a dry run and dropped (PR 237).

@@ -17,7 +17,7 @@ pattern comes in cold enough and calm enough to ski well. Windows inside it
 (cold morning before the warm front, day after a cold front, sheltered terrain under a wind hold)
 can ski well even when the week doesn't; on a trip already in the pattern, plan around them
 (audit Dec 11: three of four "bad week" verdicts had missed one).
-**Evidence:** `[case:7 jackson-2025-02-01, jackson-2025-12-17, jackson-2025-12-24, utah-2025-12-24, utah-2017-02-06, utah-2025-12-05, jackson-2017-02-06]` `[yours]`
+**Evidence:** `[case:7 jackson-2025-02-01, jackson-2025-12-17, jackson-2025-12-24, utah-2025-12-24, utah-2017-02-06, utah-2025-12-05, jackson-2017-02-06]` `[yours]` `[backtest: 25 storms, research/backtest.md "How much snow a warm, wet storm makes at Alta"]` (the page's "warmer than -5 C" row: the snow ratio only, at Alta, any wind)
 **Against:** `[contradicted: 0]`  **Reviewed:** 2026-12-11 (windows line)
 
 ## P2 — Upside-down storm
@@ -69,7 +69,7 @@ for a full day; from Victor/Driggs that's a lost day. Target the reopening day.
 **Check the other destination:** the same week can be too big (and warm) in one and right-sized and cold
 in the other `[case:1 jackson-2024-01-09]`.
 **Thin base:** a thin-base season doesn't change it; the front half or the tail can still be the season's best `[case:1 utah-2021-02-11]`.
-**Evidence:** `[case:6 utah-2024-01-12, jackson-2024-03-01, utah-2023-04-03, utah-2023-02-26, jackson-2017-02-06, utah-2021-02-11]` `[yours]` `[prior]`  **Open:** SWE/danger thresholds.  **Reviewed:** 2026-12-13
+**Evidence:** `[case:7 utah-2024-01-12, jackson-2024-03-01, utah-2023-04-03, utah-2023-02-26, jackson-2017-02-06, utah-2021-02-11, utah-2020-02-05]` `[yours]` `[prior]`  **Open:** SWE/danger thresholds.  **Reviewed:** 2026-12-13
 
 ## P6 — Wind board
 **Rule:** strong ridge-top wind during the heaviest snow turns a good total into wind board or holds.
