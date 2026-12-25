@@ -3914,3 +3914,50 @@ By the rule set first: **HOLDS.** Ours takes away 68% of the chart's miss (95% r
 - **Right ratio, wrong water?** The three-model average also depends on the water. In January 2024 HRRR ran 3.8" low at Alta, §20's stand-in for the chart only 0.5" low and NBM even (RRFS's water at 16.3 to 1, or its own snow in a warm window; there were no charts then), so a truer and denser ratio could have made that month's average worse. This fall the stand-in ran 2.9" high. That is why the forecast test decides.
 
 **Next.** Part 2, once, on Apr 30 2027, or the 10th of an earlier month if this winter has 18 Alta storms by then: about 32 storms with the 12 old ones, enough to see a gain of the size this ratio should bring 75 to 99 times in 100, if the forecast errors are like the invented ones. Files: `research/rrfs_chart_ratio.py`; the boards are §24's.
+
+## Does NBM put a storm's snow on the right day? (PLAN §29; Dec 25 2026)
+
+**For Aybars: yes, a little better than spreading it evenly, for storms that start up to 4 days out.** The day boxes in the app can stay.
+- **Trust the biggest day more than the inches in each box.** NBM's biggest day was right 6 to 7 times in 10; guessing gets 4.3 to 5.4 in 10.
+- **The inches are only a bit better than even.** Of a 10" storm, NBM put 2.1 to 2.6" on the wrong day; an even split put 2.7 to 3.0".
+- **So the biggest day is wrong 3 or 4 times in 10.** Good for leaning toward a day, not for ruling the next one out.
+- **Not tested:** the split the app shows. This is the older NBM (version 4) alone; the boxes average today's NBM (version 5) with the NWS grid. Also untested: storms that start 5 or more days out, storms of 3 or more mornings from 4 days out, and the day and night halves of a box.
+
+**What was asked.** Six winters (2020-21 to 2025-26) of NBM's 06z snowfall against the morning reports at Alta's Collins stake, Jackson, Steamboat, Arapahoe Basin and Copper. Storms were picked by the forecast alone, and overlapping ones count once. Rules and code were reviewed by another model before any score. Scored once and rerun, identical.
+
+| Rule (§29); storm starts | Today or tomorrow | 2 to 3 days out | 4 days out |
+|---|---|---|---|
+| First report, mornings ahead | 1 to 2 | 3 to 4 | 5 |
+| Cases / storms (left out: under 2" fell) | 1,348 / 100 (40) | 839 / 116 (46) | 393 / 147 (55) |
+| On the wrong day: NBM / even / usual shape | 21% / 27% / 26% | 26% / 30% / 30% | 25% / 29% / 29% |
+| **NBM's gain over even, points** | **+5.7** | **+4.4** | **+3.8** |
+| Worse? 2.5% beyond the top under 0 | +7.6: no | +6.1: no | +5.7: no |
+| No gain worth showing? 5% beyond the top under 2 | +7.3: no | +5.9: no | +5.4: no |
+| (a) 2.5% beyond the bottom over 0 | +3.8: yes | +2.6: yes | +1.9: yes |
+| (b) Winters that lean NBM's way (range) | 6 of 6 (+1.6 to +8.9): yes | 6 of 6 (+2.3 to +7.0): yes | 6 of 6 (+0.7 to +6.4): yes |
+| (c) Since the July 2022 patch | +6.0: yes | +4.5: yes | +3.6: yes |
+| (d) Beats the usual shape | yes | yes | yes |
+| (e) **Biggest day right, by chance** | **73%, 45%**: yes | **63%, 43%**: yes | **69%, 54%**: yes |
+| **Outcome (first match)** | **Shown** | **Shown** | **Shown** |
+| Gain beside it: Alta / Jackson / Colorado / without Copper | +6.0 / +6.7 / +4.9 / +5.6 | +6.1 / +3.4 / +3.4 / +4.5 | +5.4 / +2.5 / +3.1 / +4.2 |
+| Biggest day, storms of 2 mornings (chance) / 3 or more | 80% (55%) / 62% (30%) | 77% (56%) / 57% (35%) | 69% (54%) / none |
+
+- **4 days out is not better than 2 to 3.** Its 69% is on two-morning storms only, where a guess is already right 54% of the time. On two-morning storms alone it goes 80%, 77%, 69%.
+- **NBM is neither early nor late.** What fell came within 0.05 of a morning of NBM's timing on average.
+- **The gain is modest.** It takes away 13 to 21% of the even split's error (my arithmetic, from the unrounded gain over even's rounded share).
+- **Beside it means beside it:** mountains and storm lengths were not put to the rules, and the differences between them are not findings. The three distances share many of the same storms, so they are not three separate proofs.
+
+### What it can't say
+- **Today's NBM.** Every winter here is version 4; version 5 has been live since May 2026.
+- **The app's own split.** The app averages NBM with the NWS grid, which isn't in the archive. Whether that helps or hurts is unknown.
+- **Our own windows.** These are NBM's own storm windows, inside its first six mornings. Snow that fell outside one isn't graded, which flatters both splits, and windows with a nearly dry day in the middle are left out. From 4 days out only a storm's first two mornings are seen.
+- **Busts:** cases where under 2" fell are left out, 3% of them close in and 12% at 4 days out (my arithmetic). "Right 7 of 10" is for storms that came.
+- **The day and night halves, or amounts.** A morning report can't see the halves.
+
+### Proposals (Aybars decides)
+The sentence in the app (1), and dropping the "whole days only" rule (3), are in this section's pull request (234) and take effect only if Aybars says yes to merging it.
+1. **Keep the day boxes** for storms that start up to 4 days out, with one line about whole days: "for storms starting today or tomorrow, the biggest day was right 7 of 10, 4.5 by guessing". At 2 to 3 days out it reads 6 of 10 and 4.3; at 4 days out, 7 of 10 and 5.4, on two-morning storms only. Storms of 3 or more mornings closer in read 62% (today or tomorrow) and 57% (2 to 3 days out).
+2. **Storms that start 5 or more days out:** keep the boxes and say "timing this far out is untested". Say the same of the day and night halves wherever they show.
+3. **The live 15-storm check in `IMPROVE.md` becomes a description** of NBM v5, the NWS grid and our own windows. Its "whole days only" rule goes, because 15 storms can't settle a gain this small.
+
+**Exact run.** `research/day_timing.py score --reviewed` at c82ad80, on `research-data` `blend/asnow/` (35326fe), `climo` `data/alta_collins_daily.csv` (06f67e3) and the two private resort files. Nothing else was cut after the result.

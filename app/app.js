@@ -1555,7 +1555,7 @@
               return `<h2 class="storm">${esc(k.head)} <small>${esc(k.dates)}${old}</small></h2><div class="rows">${list.map(([x, y]) => row(x, y, max, cards.map(([, z]) => z))).join("")}</div>`;
             })
             .join("") +
-          `<p class="small" style="margin-top:12px">Our forecast, from the ${paper()} of ${wd(D.issued)} ${md(D.issued)} unless the heading names an earlier day. Pink line: most likely. Solid bar: likely. Faint bar: possible. Green line: reported so far. Each storm has its own scale. Odds are estimates.${cards.some(([, k]) => k.split) ? " Boxes: our total, split by when NBM and the NWS have it falling. Day is " + dayHours(cards[0][1].first) + "." : ""}</p>`
+          `<p class="small" style="margin-top:12px">Our forecast, from the ${paper()} of ${wd(D.issued)} ${md(D.issued)} unless the heading names an earlier day. Pink line: most likely. Solid bar: likely. Faint bar: possible. Green line: reported so far. Each storm has its own scale. Odds are estimates.${cards.some(([, k]) => k.split) ? " Boxes: our total, split by when NBM and the NWS have it falling. Day is " + dayHours(cards[0][1].first) + ". On six past winters, an older NBM had a storm's snowiest day (day and night together) right 6 or 7 times in 10, up to 4 days out; guessing gets about 5. Longer storms are harder, and farther out is untested." : ""}</p>`
         : `<p style="margin-top:18px">The ${paper()} has no snow range open for ${esc(R.name)} right now. The models are below.</p>`
     }</section>
   ${shortRange(sites)}
