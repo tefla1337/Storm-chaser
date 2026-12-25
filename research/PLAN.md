@@ -2438,8 +2438,48 @@ Everything else is as above: the windows, the stake, Utah's middle at 5"+, the r
 
 **Seen already:** the first run and its re-runs; the formula against the stake's own ratio on the stake's water, by winter (0.89 to 1.25, all together 1.06). **Not seen:** any total rebuilt this way.
 **Tried on invented outcomes** (`trial`, last column; 60 tries, scatter 0.5, 0.7 and 0.9): with no lean, "changed" 0 times; reports 10% higher, 3 to 8; 20%, 21 to 54; 35%, 55 to 60. A lean of 10% will mostly read "closed" (under 2" on a 17" start), and a 20% lean (3.4") reads "closed" in 6 to 39 tries of 60. "Closed" means not shown, not disproved; the raise's range says what is left.
-**Done Dec 24:** run once at 31a0fc1: *Closed*. **Proposed after the result, against this rule:** a tenth from January to April 10, where the same rule reads "Raise it" (`research/backtest.md`, same section). Aybars decides.
+**Done Dec 24:** run once at 31a0fc1: *Closed*. **Proposed after the result, against this rule:** a tenth from January to April 10, where the same rule reads "Raise it" (`research/backtest.md`, same section). Aybars took it on a decision card, Dec 24.
 **Weak spots.** The weather is what came, not what each run forecast, so the rebuilt lines know a little more than Utah's did. The soundings are 25 miles from Alta. This fall's two factors stand for six winters.
+
+## 23. Does the 15-day chart make too much snow of its water at Alta? (rules fixed Dec 24 2026, before the test was run; revised the same evening after review, still before)
+
+**Why.** Aybars asked (Dec 24): "Either prove it and then we make an update or disprove it and let's settle it". The chart turns each member's water into inches with Utah's published formula (Veals et al. 2025, `app_maps.UTAH`). That formula was fitted so the
+average reading comes out right, each reading counting the same. A storm's inches add up readings by their water, and wet readings pack denser, so the sum can run high while the formula is right. **Gate:** the inches on the chart's Alta side, which the "Next 15 days" read and a trip's first look start from.
+
+**Seen before these rules** (quick, unreviewed). (1) 132 and 131 Collins readings of 2018 to 2024 that Utah's authors held out of two fits, in their own public files: average ratio 14.0 formula, 14.0 stake; the formula's snow in all 1.12 and 1.06 times the stake's; with 1"+ of water in 12 h, 11.8 against 9.2.
+(2) 12 days of Nov 17 to Dec 14 2026 on what was taken for GFS weather and was mostly HRRR: 1.10 times. So a trim near 0.9 is expected, and winters 2021-22 to 2023-24 overlap (1). **Winters 2024-25 and 2025-26 have not been set beside the formula here**, by anyone in this thread; the thread on section 22 has seen a balloon version winter by winter and kept it to itself.
+The stake alone was seen for every winter (snow over water, 8.9 to 1 in 2025-26, the lowest since 2004). After the first draft, a dry run on invented snow printed the formula's totals by winter on HRRR weather, with the stake's real water. With the line above, each winter's trim was a division away. Nobody made it, but these winters are not strictly blind. The reviewer then found that GFS's own weather makes the formula run about 4% higher than HRRR's, so the author also knew which way that fix moves the trim (down). It was made because the chart runs global models.
+
+**Data.**
+- **Stake.** Collins, Alta's daily record: day D is two boards, 4 am to 4 pm and 4 pm to 4 am MST, added. Its snow and water, both as recorded.
+- **Weather.** The global GFS over the stake (Open-Meteo `gfs_global`, hourly, the first hours of each run; never `gfs_seamless`, which is HRRR here), put through the chart's own code: temperature and wind 400 and 2,400 m above the stake, read every 3 h, the average of a step's two ends for its hours.
+  A day's ratio is its hours' ratios weighed by GFS's own water, as the chart weighs them; a plain average if GFS was dry or its water is missing (Nov 29 to Dec 14 2022).
+- **Balloon, a second opinion.** The same formula on Salt Lake City's soundings (section 22's file).
+- **Winters.** Nov 1 to Apr 30, 2021-22 to 2025-26. Open-Meteo has no GFS levels before 2021. This fall is printed, not counted: already seen.
+- **Storms.** Days in a row with 0.10"+ of water at the stake, 0.30"+ in all: 106. No formula picks them. Rain counts, since the chart turns that water into inches too.
+
+**The number.** F = a storm's stake water times the formula, day by day. S = its stake snow. **The trim = all S over all F.** Only the ratio is tested: the water is the stake's own, so the chart's water factors are neither used nor judged.
+
+**The outcome, one of two.** **CHANGED** if all of these hold, with the five winters' trim, rounded to 0.01, going into the chart at Alta:
+1. The trim is 5% or more away from 1 (section 21's line for leaving a factor alone).
+2. Its 95% range, storms redrawn, leaves out 1.
+3. Winters 2021-22 to 2023-24 and winters 2024-25 to 2025-26 lean the same way by themselves. The second pair is after everything the formula was fitted on.
+4. Each winter trimmed by the other four's number: the average miss a storm is smaller than untrimmed, over all storms and in at least 4 of the 5 winters.
+5. The trim falls on the same side of 1 with balloon weather, and with the water that the record's density column gives (it no longer equals the water column since 2024-25, and nothing says which is right).
+
+**CLOSED** if any fails: the chart stays as it is, `IMPROVE.md` says why, and the question is not reopened before a new full winter or a new formula. The page gives the range either way, so "closed" says how large an error is still possible.
+
+**Beside it, never the outcome.** One fixed ratio for all storms, held out the same way: does the formula earn its place? If the fixed number misses less, the page says so and that is a new question. The middle storm.
+The formula by a day's water: wet days are expected to run highest. No trim by amount is offered: it would need the forecast's own water to be right on the day, and Utah's authors found that a fit on measured water does poorly on forecast water.
+
+**What it can see** (`alta_trim.py tries`: the real storms' water and formula snow, invented stake snow, 200 tries a line; storms scatter 25% and winters 3%, or 35% and 6%). A true trim of 1.00 is called CHANGED 5 or 7 times in 100; 0.95, 32 or 26; 0.92, 58 or 42; 0.90, 75 or 54; 0.85, 92 or 82. So a wrong change is unlikely, but a real 8 to 10% error is missed about as often as it is found: read "closed" by its range, not as proof that the formula is right.
+
+**Where it goes.** `app_radar.py`: `TRIM = {"CLN": the number, "JHRV": 1}`, on every member and on the European single run, inches only; `radar.json` records it, so held runs are restated and it can't look like a trend. **Jackson stays:** no record there pairs measured snow with its water. The storm maps' total snow keeps the formula as published: it shows one run as it comes.
+
+**Weak spots.** The trim comes from GFS's first hours; the chart runs it on other models up to 15 days out, whose cold or warm bias would add to it. One factor lowers light, dry storms as much as wet ones, and those already read a little low. Storms next to each other share a pattern, so the range is somewhat narrow.
+
+**Built in** `research/alta_trim.py`: `pull`, `counts`, `tries`, and `score`, which refuses without `--reviewed`. Tests: `pipeline/test_alta_trim.py`. **Order:** rules and script reviewed on another model; one run; the result, and the change if there is one, in the same PR.
+**Done Dec 24:** scored once at 64f4744. **CHANGED, 0.90** (95% 0.86 to 0.94): `TRIM` in `app_radar.py` (`research/backtest.md`, "The 15-day chart's snow ratio at Alta").
 
 ## Order
 1. Done Dec 15: the archive probe; the Rendezvous Bowl record; the first extraction sample (result and next
@@ -2461,4 +2501,5 @@ Everything else is as above: the windows, the stake, Utah's middle at 5"+, the r
 13. Added Dec 24: §19's list of why Steamboat's summit beats our calls (design reviewed first, then the Dec 22 and 23 reading, then Test 1). Test 1 done Dec 24: not shown (`research/backtest.md`, "Does northwest flow make NBM miss low at Steamboat?"); Test 2 waits for a summit record.
 14. Done Dec 24: §20's backtest of past RRFS snow with Utah's ratio beside HRRR and NBM (`research/backtest.md`, "Past RRFS snow at Utah's ratio"); its one hint goes to the Jan 3 review.
 15. Done Dec 24: §21's test of the 15-day snow chart past day 8 (`research/backtest.md`, "The 15-day snow chart past day 8"); merged (PR 220).
-16. Done Dec 24: §22's two runs on where an Alta storm total starts (`research/backtest.md`, "Why our European reads twice Utah's at Alta"): the whole season read "closed"; January to April alone reads low, and a tenth there is proposed to Aybars.
+16. Done Dec 24: §22's two runs on where an Alta storm total starts (`research/backtest.md`, "Why our European reads twice Utah's at Alta"): the whole season read "closed"; January to April alone reads low, and Aybars took a tenth there (PR 223).
+17. Done Dec 24: §23's test of the chart's snow ratio at Alta (`research/backtest.md`, "The 15-day chart's snow ratio at Alta"); 10% off (PR 225).
