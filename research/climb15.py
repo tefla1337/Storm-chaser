@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Can the 15-day chart's storm sizes and big-storm odds be made better, one change at a time? Rules, scores and the winters set aside: research/PLAN.md section 24. One-off.
+"""Can the 15-day chart's storm sizes and big-storm odds be made better, one change at a time? Rules, scores and the winters set aside: research/PLAN.md section 25. One-off.
 
 Usage:
     climb15.py flow   OUT              each member's 500 mb wind over the two places, by gauge day -> OUT/<season>-<family>.csv.gz (forecasts only)
     climb15.py start  DATA             the starting scores, tuning winters
-    climb15.py noise  DATA TRIES       the whole climb on invented gauges: how often it keeps a change when none is right, and when one is
+    climb15.py noise  DATA TRIES       the whole climb on invented gauges: how often it keeps a change when none is right, and when one is (TRIES a planted fault, three times that with none)
     climb15.py climb  DATA LOG.md --reviewed
     climb15.py aside  DATA LOG.md --reviewed     the winters set aside, once, with whatever the climb kept
 
@@ -20,6 +20,7 @@ import sys
 import time
 import urllib.request
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
+from statistics import NormalDist
 
 import numpy as np
 
@@ -91,16 +92,17 @@ def flow(out):
 TUNE, ASIDE = (2020, 2021, 2023, 2024), (2022, 2025)                              # set aside: the last winter of each of section 21's eras
 WIN = ((3, 5), (6, 8), (9, 11))
 QS = (np.arange(21) + .5) / 21                                                    # what is usual, as 21 equal parts
+PARTS = {"now": (0, 0), "before": (1, 1), "early": (0, -1), "late": (0, 1)}      # (runs back, days on): yesterday's run counts the same days one further out
 TURN = (230, 260, 290)                                                            # 500 mb wind from: under 230, 230 to 260, 260 to 290, past 290 degrees
 SOFT = 30                                                                         # a cut of the factor is pulled to 1 as if by this many average cases
-GAIN, WINTERS, SPARE, LOW = .01, 3, .005, 1                                       # keep: 1%+ better, in 3+ of 4 winters, the other score at most 0.5% worse, the 1st percentile of the redrawn gain above 0
+GAIN, WINTERS, SPARE, LOW = .01, 3, .005, 5                                       # keep: 1%+ better, in 3+ of 4 winters, the other score at most 0.5% worse, the 5th percentile of the redrawn gain above 0
 
 
 class Cases:
-    """One row a place, run and three-day window: what the gauge got, each member's water (two reads, a day early, a day late, yesterday's run) and wind, what is usual."""
+    """One row a place, run and three-day window: what the gauge got, each member's water (two reads, each also a day early, a day late and from yesterday's run) and wind, what is usual."""
 
     def __init__(self, data, seasons, gauge, known):
-        """gauge: what fell. known: the gauge without the winters set aside, for what is usual."""
+        """gauge: what fell. known: {winter left out, or None: the gauge without it and without the winters set aside}, for what is usual."""
         fc = p15.load(data, seasons, reads=("chart", "gauge"))
         air = {}
         for f in p15.PAIR:
@@ -110,34 +112,36 @@ class Cases:
                     next(rd)
                     for issue, place, k, part, *v in rd:
                         air.setdefault((f, place, dt.date.fromisoformat(issue)), {})[part, int(k)] = np.array(v, float)
-        keys, raw, turn = [], {(f, n): [] for f in p15.PAIR for n in ("chart", "gauge", "early", "late", "before")}, {f: [] for f in p15.PAIR}
+        keys, raw, turn = [], {(f, r, n): [] for f in p15.PAIR for r in ("chart", "gauge") for n in PARTS}, {(f, n): [] for f in p15.PAIR for n in PARTS}
+        self.usual, self.odds = {n: [] for n in known}, {n: [] for n in known}
         for p, place in enumerate(p15.PLACES):
             for d in sorted({k[3] for k in fc if k[2] == place}):
-                old = d - p15.D1
-                if any((f, "chart", place, e) not in fc for f in p15.PAIR for e in (d, old)):
+                if any((f, "chart", place, e) not in fc for f in p15.PAIR for e in (d, d - p15.D1)):
                     continue                                                      # the first run of a winter has no yesterday
                 for w, (a, b) in enumerate(WIN):
                     y = gauge[place].total(d, a, b)
                     if np.isnan(y):
                         continue
-                    around = known[place].around(d, a, b, 3)
-                    late = (d + a * p15.D1).month < 7
-                    keys.append((d, p, w, p15.winter(d), int(late), y, *np.quantile(around, QS), (around >= p15.BIG[place]).mean()))
+                    keys.append((d, p, w, p15.winter(d), int((d + a * p15.D1).month < 7), y))
+                    for n, g in known.items():
+                        around = g[place].around(d, a, b, 3)
+                        self.usual[n].append(np.quantile(around, QS)), self.odds[n].append((around >= p15.BIG[place]).mean())
                     for f in p15.PAIR:
-                        x, uv = fc[f, "chart", place, d], air[f, place, d]
-                        for name, v in (("chart", x[a - 1:b]), ("gauge", fc[f, "gauge", place, d][a - 1:b]), ("early", x[a - 2:b - 1]), ("late", x[a:b + 1]), ("before", fc[f, "chart", place, old][a:b + 1])):
-                            raw[f, name].append(v.sum(0))
-                        wet = x[a - 1:b] + 1e-4
-                        u, v = (sum(wet[j] * uv[part, a + j] for j in range(3)) / wet.sum(0) for part in "uv")
-                        turn[f].append(np.degrees(np.arctan2(-u, -v)) % 360)
+                        for n, (back, on) in PARTS.items():
+                            run, days = d - back * p15.D1, range(a + on, b + on + 1)
+                            for r in ("chart", "gauge"):
+                                raw[f, r, n].append(fc[f, r, place, run][days[0] - 1:days[-1]].sum(0))
+                            wet = fc[f, "chart", place, run][days[0] - 1:days[-1]] + 1e-4
+                            u, v = (sum(x * air[f, place, run][part, min(k, 11)] for x, k in zip(wet, days)) / wet.sum(0) for part in "uv")
+                            turn[f, n].append(np.degrees(np.arctan2(-u, -v)) % 360)
         self.day = [k[0] for k in keys]
         self.place, self.win, self.season, self.late = (np.array([k[i] for k in keys]) for i in (1, 2, 3, 4))
         self.y = np.array([k[5] for k in keys])
-        self.usual, self.odds = np.array([k[6:-1] for k in keys]), np.array([k[-1] for k in keys])
+        self.usual, self.odds = {n: np.array(v) for n, v in self.usual.items()}, {n: np.array(v) for n, v in self.odds.items()}
         self.big = np.array([p15.BIG[p] for p in p15.PLACES])[self.place]
         self.raw = {k: np.array(v) for k, v in raw.items()}
-        self.turn = {f: np.searchsorted(TURN, np.array(v), side="right") for f, v in turn.items()}
-        self.size = np.array([1.] * len(keys))                                    # the average total at each place, set by scale()
+        self.turn = {k: np.searchsorted(TURN, np.array(v), side="right") for k, v in turn.items()}
+        self.size = np.ones(len(keys))                                            # the average total at each place, set by scale()
 
     def scale(self, by):
         self.size = by[self.place]
@@ -158,31 +162,28 @@ ODDS = {"pull": "The odds pulled toward the usual ones", "stretch": "The odds st
 def calibrate(c, P, tr):
     """The water factors, from the rows tr alone: the chart's recipe (gauge over forecast, days 6 to 8) and whatever cuts P asks for."""
     read = "gauge" if P.get("gauge") else "chart"
-    b = P["power"][c.win][:, None]
     f = {k: np.zeros((2, 3)) for k in p15.PAIR}
     for k in p15.PAIR:
-        got = (c.raw[k, read] ** b).mean(1)
-        for p in (0, 1):
-            for w in range(3):
+        for w in range(3):
+            got = (c.raw[k, read, "now"] ** P["power"][w]).mean(1)                # each distance's own power, so a power alone doesn't move the level
+            for p in (0, 1):
                 q = tr & (c.place == p) & (c.win == (w if P.get("distance") else 1))
                 f[k][p, w] = c.y[q].sum() / got[q].sum()
     cut = {"half": np.ones((2, 2)), "wind": np.ones((2, 4))}
-    bold = {k: c.raw[k, read] ** b * f[k][c.place, c.win][:, None] for k in p15.PAIR}
+    bold = {k: c.raw[k, read, "now"] ** P["power"][c.win][:, None] * f[k][c.place, c.win][:, None] for k in p15.PAIR}
     both = sum(v.mean(1) for v in bold.values()) / 2
-    soft = [SOFT * c.y[tr & (c.place == p)].mean() for p in (0, 1)]
-    if P.get("half"):
-        for p in (0, 1):
-            for h in (0, 1):
-                q = tr & (c.place == p) & (c.late == h)
-                cut["half"][p, h] = (c.y[q].sum() + soft[p]) / (both[q].sum() + soft[p])
-        both = both * cut["half"][c.place, c.late]
+
+    def part(which, n, p):
+        """A cut's factor: gauge over forecast in it, over the same at this place on all days (the level is not the cut's to move), pulled toward 1."""
+        here = tr & (c.place == p)
+        q, level, soft = here & (which == n), c.y[here].sum() / both[here].sum(), SOFT * c.y[here].mean()
+        return (c.y[q].sum() + soft) / (level * both[q].sum() + soft)
     if P.get("wind"):
-        # a case belongs to the wind most of its water came on
-        by = np.array([sum((v * (c.turn[k] == t)).mean(1) for k, v in bold.items()) for t in range(4)]).argmax(0)
-        for p in (0, 1):
-            for t in range(4):
-                q = tr & (c.place == p) & (by == t)
-                cut["wind"][p, t] = (c.y[q].sum() + soft[p]) / (both[q].sum() + soft[p])
+        by = np.array([sum((v * (c.turn[k, "now"] == t)).mean(1) for k, v in bold.items()) for t in range(4)]).argmax(0)       # the wind most of a case's water came on
+        cut["wind"] = np.array([[part(by, t, p) for t in range(4)] for p in (0, 1)])
+        both = both * cut["wind"][c.place, by]
+    if P.get("half"):
+        cut["half"] = np.array([[part(c.late, h, p) for h in (0, 1)] for p in (0, 1)])
     return f, cut
 
 
@@ -191,19 +192,18 @@ def forecast(c, P, tr):
     f, cut = calibrate(c, P, tr)
     b, at = P["power"][c.win][:, None], c.win
     parts = []
-    share = P["yesterday"][at], P["shift"][at]
+    old, off = P["yesterday"][at], P["shift"][at]
     for k, w in zip(p15.PAIR, (P["lean"][at], 1 - P["lean"][at])):
-        by = (f[k][c.place, at] * cut["half"][c.place, c.late])[:, None] * cut["wind"][c.place[:, None], c.turn[k]]
-        now = "gauge" if P.get("gauge") else "chart"
-        for name, s in ((now, (1 - share[0]) * (1 - share[1])), ("before", share[0]), ("early", (1 - share[0]) * share[1] / 2), ("late", (1 - share[0]) * share[1] / 2)):
+        by = (f[k][c.place, at] * cut["half"][c.place, c.late])[:, None]
+        for n, s in (("now", (1 - old) * (1 - off)), ("before", old), ("early", (1 - old) * off / 2), ("late", (1 - old) * off / 2)):
             if s.any():
-                x = c.raw[k, name] ** b * by
+                x = c.raw[k, "gauge" if P.get("gauge") else "chart", n] ** b * by * cut["wind"][c.place[:, None], c.turn[k, n]]
                 parts.append((x, np.repeat((w * s / x.shape[1])[:, None], x.shape[1], 1)))
     x, w = (np.concatenate(v, 1) for v in zip(*parts))
     m = (x * w).sum(1, keepdims=True)
     x = np.maximum(m + P["spread"][at][:, None] * (x - m), 0)
     u = P["usual"][at][:, None]
-    return (np.concatenate([x, c.usual], 1), np.concatenate([w * (1 - u), np.repeat(u / len(QS), len(QS), 1)], 1)) if u.any() else (x, w)
+    return (np.concatenate([x, c.usual[P["out"]]], 1), np.concatenate([w * (1 - u), np.repeat(u / len(QS), len(QS), 1)], 1)) if u.any() else (x, w)
 
 
 def miss(x, w, y):
@@ -222,7 +222,7 @@ def chance(c, P, x, w):
         q = np.clip(p, .005, .995)
         p = 1 / (1 + np.exp(-(a + b * np.log(q / (1 - q)))))
     k = P["pull"][c.win]
-    return (1 - k) * p + k * c.odds
+    return (1 - k) * p + k * c.odds[P["out"]]
 
 
 def scores(c, P, tr):
@@ -232,9 +232,9 @@ def scores(c, P, tr):
 
 
 # ---------- the climb ----------
-def fit(c, chain, tr):
-    """The settings of a chain of changes, from the rows tr alone: each found in turn on its grid, one value a distance, for the score it aims at."""
-    P = {k: np.array([v] * 3, float) for k, v in NONE.items()} | {k: True for k in chain if k not in NONE}
+def fit(c, chain, tr, out=None):
+    """The settings of a chain of changes, from the rows tr alone: each found in turn on its grid, one value a distance, for the score it aims at. out: the winter left out, of what is usual too."""
+    P = {k: np.array([v] * 3, float) for k, v in NONE.items()} | {k: True for k in chain if k not in NONE} | {"out": out}
     for k in chain:
         if k in NONE:
             tried = []
@@ -250,7 +250,7 @@ def held_out(c, chain):
     out, sets = np.zeros((2, len(c.y))), {}
     for s in sorted(set(c.season)):
         tr = c.season != s
-        sets[int(s)] = fit(c, chain, tr)
+        sets[int(s)] = fit(c, chain, tr, int(s))
         out[:, ~tr] = np.array(scores(c, sets[int(s)], tr))[:, ~tr]
     return out, sets
 
@@ -273,7 +273,9 @@ def climb(c, say=print):
             new, sets = held_out(c, chain + [k])
             keep, did = judge(c, best, new, aim, dr)
             found = "; ".join(" ".join(np.array2string(np.round(v, 2), separator=" ").replace("\n", "").split()) for v in ([s[k] for s in sets.values()] if k in NONE else []))
-            say(f"| {'odds' if aim else 'size'} | {words} | {'**kept**' if keep else 'dropped'} | {100 * did['gain']:+.1f}% ({100 * did['wide'][0]:+.1f} to {100 * did['wide'][1]:+.1f}; 1st percentile {100 * did['low']:+.1f}) | "
+            if k in NONE and any(tuple(np.atleast_1d(v)) in {tuple(np.atleast_1d(e)) for e in (GRID[k][0], GRID[k][-1])} and not np.allclose(v, NONE[k]) for s in sets.values() for v in s[k]):
+                found += " (one or more on the end of its grid)"
+            say(f"| {'odds' if aim else 'size'} | {words} | {'**kept**' if keep else 'dropped'} | {100 * did['gain']:+.1f}% ({100 * did['wide'][0]:+.1f} to {100 * did['wide'][1]:+.1f}; 5th percentile {100 * did['low']:+.1f}) | "
                 f"{', '.join(f'{100 * v:+.1f}' for v in did['won'])} | {100 * did['other']:+.1f}% | {found} |")
             chain, best = (chain + [k], new) if keep else (chain, best)
     return chain, best
@@ -283,15 +285,15 @@ def climb(c, say=print):
 def read(data, seasons):
     """The cases of these winters. Until `aside`, no gauge day of a winter set aside is read at all."""
     full = {p: v for p, v in p15.es.gauge_days(data / "backtest/obs").items() if p in p15.PLACES}
-    known = {p: p15.Gauge({d: x for d, x in v.items() if p15.winter(d) not in ASIDE}) for p, v in full.items()}
-    c = Cases(data, seasons, {p: p15.Gauge(v) for p, v in full.items()} if set(seasons) & set(ASIDE) else known, known)
+    known = {n: {p: p15.Gauge({d: x for d, x in v.items() if p15.winter(d) not in (*ASIDE, n)}) for p, v in full.items()} for n in (None, *TUNE)}
+    c = Cases(data, seasons, {p: p15.Gauge(v) for p, v in full.items()} if set(seasons) & set(ASIDE) else known[None], known)
     tune = np.isin(c.season, TUNE)
     return c.scale(np.array([c.y[tune & (c.place == p)].mean() for p in (0, 1)]))
 
 
 def plain(c, s, q=slice(None)):
     """One line: both scores beside always quoting the usual."""
-    u = np.array([miss(c.usual, np.full(c.usual.shape, 1 / len(QS)), c.y) / c.size, (c.odds - (c.y >= c.big)) ** 2])
+    u = np.array([miss(c.usual[None], np.full(c.usual[None].shape, 1 / len(QS)), c.y) / c.size, (c.odds[None] - (c.y >= c.big)) ** 2])
     return (f"size {100 * s[0][q].mean():.1f} (the usual scores {100 * u[0][q].mean():.1f}), odds {100 * s[1][q].mean():.2f} (the usual {100 * u[1][q].mean():.2f})")
 
 
@@ -304,24 +306,35 @@ def start(c):
             print(f"  {name} {what[k] if what else k}:", plain(c, s, v == k))
 
 
-def invent(c, seed, flaw):
-    """The same forecasts, with gauges drawn from the chart's own odds, so that no change is right: every case of the same five days, place and distance lands on the same rank among its members.
-    flaw: what the gauges get from January on, times."""
-    rng, every = np.random.default_rng(seed), c.season > 0
+def ranks(c, rng, swing=.2):
+    """Where each case lands among its members, as a normal score that knows nothing: made of valid days, so windows sharing days share luck (0.67 a day apart, 0.33 two), 0.83 across distances, 0.4 across places,
+    plus a winter's own luck. The four numbers are the starting chart's own on the tuning winters (section 25)."""
+    first = np.array([d.toordinal() + WIN[w][0] for d, w in zip(c.day, c.win)])
+    n, base = first.max() - first.min() + 4, first - first.min()
+    three = lambda e: (e[..., base] + e[..., base + 1] + e[..., base + 2]) / 3 ** .5  # noqa: E731
+    row = np.arange(len(base))
+    both, own, far = three(rng.normal(size=n)), three(rng.normal(size=(2, n)))[c.place, row], three(rng.normal(size=(6, n)))[c.place * 3 + c.win, row]
+    luck = rng.normal(size=c.season.max() + 1)[c.season]
+    return ((.83 * .4) ** .5 * both + (.83 * .6) ** .5 * own + .17 ** .5 * far + swing * luck) / (1 + swing ** 2) ** .5
+
+
+def invent(c, seed, late=1., wide=1.):
+    """The same forecasts, with gauges drawn from the chart's own odds, so that no change is right on average. Planted faults: late, what the gauges get from January on, times; wide, how much further out they land than the members say."""
+    every = c.season > 0
     x, w = forecast(c, fit(c, [], every), every)
     o = np.argsort(x, 1)
-    spell = np.array([(d - dt.date(2020, 1, 1)).days // 5 for d in c.day])
-    _, at = np.unique(np.stack([spell, c.place, c.win]), axis=1, return_inverse=True)
-    rank = rng.random(at.max() + 1)[at.ravel()]
+    rank = np.array([NormalDist().cdf(z) for z in wide * ranks(c, np.random.default_rng(seed))])
     k = (np.cumsum(np.take_along_axis(w, o, 1), 1) >= rank[:, None]).argmax(1)
-    c.y = np.take_along_axis(x, o, 1)[np.arange(len(k)), k] * np.where(c.late == 1, flaw, 1)
+    c.y = np.take_along_axis(x, o, 1)[np.arange(len(k)), k] * np.where(c.late == 1, late, 1)
     return c
 
 
+WORLDS = {"nothing wrong": {}, "gauges 15% higher from January": {"late": 1.15}, "gauges 30% higher from January": {"late": 1.3}, "the members' spread a quarter too narrow": {"wide": 1.25}}
+
+
 def one_noise(job):
-    data, seed, flaw = job
-    kept, _ = climb(invent(read(data, TUNE), seed, flaw), say=lambda *_: None)
-    return flaw, kept
+    data, world, seed = job
+    return world, climb(invent(read(data, TUNE), seed, **WORLDS[world]), say=lambda *_: None)[0]
 
 
 def main(argv):
@@ -331,9 +344,10 @@ def main(argv):
     if what == "start":
         return start(read(data, TUNE))
     if what == "noise":
+        tries = int(argv[2])
         with ProcessPoolExecutor(4) as ex:
-            for flaw, kept in ex.map(one_noise, [(data, seed, flaw) for flaw in (1, 1.15, 1.3) for seed in range(int(argv[2]))]):
-                print(f"gauges times {flaw} from January: kept {kept or 'nothing'}", flush=True)
+            for world, kept in ex.map(one_noise, [(data, w, seed) for w in WORLDS for seed in range(tries * (1 if WORLDS[w] else 3))]):
+                print(f"{world}: kept {', '.join(kept) or 'nothing'}", flush=True)
         return None
     if what not in ("climb", "aside") or argv[3:] != ["--reviewed"]:
         sys.exit(__doc__)
@@ -342,7 +356,7 @@ def main(argv):
         c, L = read(data, TUNE), []
         first, _ = held_out(c, [])
         chain, best = climb(c, L.append)
-        log.write_text("\n".join(["# The climb: 15-day chart, storm sizes and big-storm odds", "", "Rules: `research/PLAN.md` section 24. Script: `research/climb15.py`. Tuning winters only, each scored with settings from the other three.", "",
+        log.write_text("\n".join(["# The climb: 15-day chart, storm sizes and big-storm odds", "", "Rules: `research/PLAN.md` section 25. Script: `research/climb15.py`. Tuning winters only, each scored with settings from the other three.", "",
                                   f"Start: {plain(c, first)}.", "", f"End: {plain(c, best)}.", "", "Kept: " + (", ".join(chain) or "nothing") + ".", "",
                                   "| Score | The change | | Better by (95% range) | By winter, 2020-21, 2021-22, 2023-24, 2024-25 | The other score | Settings found, a list a winter left out, a number a distance |", "|---|---|---|---|---|---|---|", *L]) + "\n")
         return None
