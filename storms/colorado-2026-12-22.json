@@ -255,7 +255,10 @@
   "rrfs/2026122406/SMASS.png": "cycle",
   "rrfs/2026122406/STORM.png": "cycle"
  },
- "cited_missing": [],
+ "cited_missing": [
+  "rrfs/2026122112/CABTP.png",
+  "rrfs/2026122112/SMASS.png"
+ ],
  "waiting_for_complete_run": [],
  "rule": {
   "cited": "runs named on a `runs:` line in the live file",
