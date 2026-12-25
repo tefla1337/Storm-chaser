@@ -680,4 +680,72 @@ with tempfile.TemporaryDirectory() as tmp:
     check(sf.near_gauges(here, [{"name": "a", "triplet": "a", "lat": 40.0 + km / 111.195, "lon": -106.0} for km in (2.49, 2.51)]
                          + [{"name": "nowhere", "triplet": "n"}])[1] == ["a"] and sf.near_gauges(None, [{"name": "a", "triplet": "a", "lat": 40, "lon": -106}])
           == ("not measured", []), "near means within 2.5 km; an unknown position is never near")
+
+# Observer in town (header). Invented readings and runs; town_store: one 12z run a day whose water is fc(morning) from 13Z to 13Z.
+TOWN_HEAD = "date,water_in,water_hour,snow_in,snow_hour\n"
+with tempfile.TemporaryDirectory() as tmp:
+    m = pathlib.Path(tmp)
+    write(m / "t.csv", TOWN_HEAD + "2026-12-12,0.08,8,1,8\n2026-12-13,T,7,T,7\n2026-12-14,M,-1,M,-1\n2026-12-15,0.40A,8,4A,8\n2026-12-16,0.10,17,1,17\n"
+          "2026-12-17,0.00,9,0,9\n2026-12-18,0.2,,1,\n2026-12-19,S,8,S,8\n2026-12-20,1.25,6,9,6\n")
+    check(sf.town_readings(m / "t.csv") == {"2026-12-12": 0.08, "2026-12-13": 0.0, "2026-12-17": 0.0, "2026-12-20": 1.25} and sf.town_readings(m / "no.csv") == {},
+          "town readings: T is 0; M, a several-day total, an evening reading and one with no hour are dropped, never filled")
+check(sf.rank_corr([1, 2, 3], [1, 5, 90]) == 1 and abs(sf.rank_corr([0, 0, 1, 2], [0, 1, 1, 3]) - 0.8333) < 1e-3
+      and sf.rank_corr([0, 0, 0], [1, 2, 3]) is None, "rank correlation: ranks only, ties at their mean, none where one side never changes")
+
+
+def town_store(names, fc, days, skip=()):
+    a = {}
+    for i, day in enumerate(days):
+        run_ = f"{day - dt.timedelta(1):%Y%m%d}12"
+        for name in names if day not in skip else names[1:]:
+            a[(run_, "CABTP-resort", name, "apcp")] = {1: 0.3, 20: 5.0, 25: 0.3 + fc(i)}
+    return {"a": a, "members": {k[0]: list(names) for k in a}, "runs": {k[0] for k in a}, "points": {"CABTP-resort": ("39.8843", "-105.7771", "1.5")}}
+
+
+with tempfile.TemporaryDirectory() as tmp:
+    m = pathlib.Path(tmp)
+    write(m / "pipeline/obs.json", (HERE / "obs.json").read_text())
+    days = [dt.date(2026, 12, 11) + dt.timedelta(n) for n in range(22)]   # Dec 11 is a run from before RESORT_FIRST_RUN
+    lost = days[5]
+    rr = ([], [], [], {}, town_store(("control", "m001"), lambda i: i / 50, days, {lost}), {})
+    hh = {"store": town_store(("hrrr",), lambda i: 0.0 if i % 2 else 0.5, days)}
+
+    def table(n):
+        write(m / "latest/town-observer.csv", TOWN_HEAD + "".join(f"{z},{i / 100:.2f},8,0,8\n" for i, z in enumerate(days[:n])))
+        return [[c.strip() for c in z.split("|")[1:-1]] for z in sf.town_lines(rr, hh, m, m) if z.startswith(("| RRFS", "| HRRR"))]
+    check(table(21) == [[k, "1.4 km", "19 (under 20: no statistic)", "11", "—", "—"] for k in ("RRFS", "HRRR")],
+          "observer in town: a morning before the first run, or missing one member of one model, leaves both lines; under 20 mornings counts only")
+    got = table(22)
+    check(got[0] == ["RRFS", "1.4 km", "20", "12", "1.00", "12 / 4 / 0"] and got[1][:4] == ["HRRR", "1.4 km", "20", "12"] and got[1][5] == "6 / 4 / 6",
+          "at 20 mornings: rank correlation, and 0.1\"+ as both / forecast only / town only; the water is 13Z to 13Z of the 12z run")
+    text = "\n".join(sf.town_lines(rr, hh, m, m))
+    check("about 1,200 ft below" in text and "never says whether an amount is right" in text and "abs err" not in text and "Bias" not in text,
+          "the table says it can't judge amounts and gives no error")
+    check(not sf.town_lines(rr, None, m, m) and not sf.town_lines(None, hh, m, m) and not sf.town_lines(rr, hh, m, none), "nothing without both models or a reading")
+
+# It is one block and nothing else: with readings on file, every score file and every other line of the scorecard is the same.
+with tempfile.TemporaryDirectory() as tmp:
+    a, b = pathlib.Path(tmp) / "a", pathlib.Path(tmp) / "b"
+    orig = sf.town_pairs
+    for t in (a, b):
+        two_points(t)
+    for t in (a, b):
+        cfg = json.loads((t / "main/pipeline/obs.json").read_text())
+        cfg["town_observer"] = json.loads((HERE / "obs.json").read_text())["town_observer"]
+        cfg.setdefault("reports", {}).setdefault("CABTP", [{}])[0].update(primary=True, stake_ft=10350)
+        write(t / "main/pipeline/obs.json", json.dumps(cfg))
+    write(b / "obs/latest/town-observer.csv", TOWN_HEAD + "2026-12-15,0.30,8,3,8\n")
+    sf.town_pairs = lambda stores, site, readings: [(z, o, {k: 0.2 for k in stores}) for z, o in readings.items()]
+    ca, cb = run(a), run(b)
+    sf.town_pairs = orig
+    i = cb.index("\nWinter Park's water against the observer in town")
+    j = cb.index("\n### Storms with no forecast logged")
+    check("observer in town" not in ca and cb[:i] + cb[j:] == ca and all(
+        (a / "obs/scores" / p.name).read_bytes() == p.read_bytes() for p in (b / "obs/scores").iterdir()),
+        "the observer adds one block; every other line and every score file is byte for byte the same")
+    sf.town_pairs = lambda *z: 1 / 0
+    check(run(b) == ca, "if it breaks, the rest of the scorecard is published as it was")
+    sf.town_pairs = orig
+check(json.loads((HERE / "obs.json").read_text())["town_observer"]["sid"] not in json.dumps(json.loads((HERE / "obs.json").read_text())["sites"]),
+      "the observer is not among the gauges any site mean or pooled number reads")
 print("all checks passed")

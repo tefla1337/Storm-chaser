@@ -19,7 +19,13 @@ request finally fails, or its answer holds no reading (no daily PREC, no hourly 
 fills its own half of the page and snapshot, and a missing half would replace good numbers with blanks (Dec 20 2026
 22:05Z). The station list only gives each station's UTC
 offset, -8 at all 11 stations (checked Dec 21 2026) and the default without it, so it is asked for last and may fail.
+
+Observer in town (Dec 25 2026): latest/town-observer.csv, one co-op observer's daily water and snow for Winter Park (obs.json
+"town_observer"; what it is for: score_forecasts.py's header, "Observer in town"), from ACIS (data.rcc-acis.org, public, no key).
+ACIS keeps every day, so each run asks once for the whole season so far and rewrites the file: a late or corrected reading comes in
+by itself and there is no ledger to keep. One try of TOWN_S. Any failure is a warning: the file stays as it was and the rest runs.
 """
+import csv
 import datetime as dt
 import json
 import pathlib
@@ -38,6 +44,9 @@ ELEMENTS = ("SNWD", "WTEQ", "PREC", "TOBS")
 REQUEST_S = 90   # one try, from connecting to the last byte (a whole fetch normally takes 5-50 s)
 BUDGET_S = 360   # all tries of all requests and the waits between them; obs.yml's job limit is 600 s
 RETRY_WAIT_S = 15
+ACIS = "https://data.rcc-acis.org/StnData"
+TOWN_S = 30      # the observer's one try, before BUDGET_S starts
+TOWN_FILE = "latest/town-observer.csv"
 
 
 def within(seconds, fn):
@@ -146,12 +155,50 @@ def daily_water(d_prec):
             and dt.date.fromisoformat(d) - dt.date.fromisoformat(p) == dt.timedelta(days=1)}
 
 
+def town_rows(payload):
+    """[(date, water, water hour, snow, snow hour)] from an ACIS StnData answer, values as ACIS writes them ("0.15", "T", "M", "0.40A")."""
+    return [(day, *(str(x).strip() for x in water), *(str(x).strip() for x in snow)) for day, water, snow in payload["data"]]
+
+
+def town_observer(cfg, root, today):
+    """Rewrite TOWN_FILE from ACIS (header, "Observer in town"). Never raises; never replaces a file with one of fewer readings."""
+    t = cfg.get("town_observer")
+    if not t:
+        return
+    try:
+        body = {"sid": t["sid"], "sdate": t["first_day"], "edate": str(today), "meta": [],
+                "elems": [{"name": "pcpn", "add": "t"}, {"name": "snow", "add": "t"}]}
+        req = urllib.request.Request(ACIS, data=json.dumps(body).encode(),
+                                     headers={"User-Agent": "snow-observations", "Content-Type": "application/json"})
+
+        def fetch():
+            with urllib.request.urlopen(req, timeout=TOWN_S) as r:
+                return json.load(r)
+
+        rows = town_rows(within(TOWN_S, fetch))
+        p = root / TOWN_FILE
+
+        def readings(rs):
+            return sum(1 for r in rs if r[1] not in ("", "M"))
+
+        had = list(csv.reader(p.read_text().splitlines()))[1:] if p.exists() else []
+        if not readings(rows) or readings(rows) < readings(had):
+            raise ValueError(f"{readings(rows)} readings, {readings(had)} on file")
+        p.parent.mkdir(parents=True, exist_ok=True)
+        with p.open("w", newline="") as f:
+            csv.writer(f, lineterminator="\n").writerows([("date", "water_in", "water_hour", "snow_in", "snow_hour"), *rows])
+        print(f"town observer: {readings(rows)} readings to {rows[-1][0]}", flush=True)
+    except Exception as e:
+        print(f"::warning::fetch_obs: no town observer this run ({type(e).__name__}: {e}); its file stays as it was", flush=True)
+
+
 def main():
     cfg = json.loads(pathlib.Path(sys.argv[1]).read_text())
     root = pathlib.Path(sys.argv[2])
     now = dt.datetime.now(dt.timezone.utc)
     triplets = [s["triplet"] for site in cfg["sites"] for s in site["stations"]]
 
+    town_observer(cfg, root, now.astimezone(MT).date())
     end = time.monotonic() + BUDGET_S
     today = now.astimezone(dt.timezone(dt.timedelta(hours=-8))).date()
     common = {"stationTriplets": ",".join(triplets), "elements": ",".join(ELEMENTS),

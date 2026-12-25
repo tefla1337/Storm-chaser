@@ -3556,6 +3556,79 @@ def resort_point_lines(rrfs, hrrr, main_dir):
             "Mean abs err | Bias |", "|---|---|---|---|---|---|---|"] + body
 
 
+TOWN_END_H = 13                              # UTC: the saved hour nearest the observer's reading (header, "Observer in town")
+TOWN_HOURS = (6, 9)                          # a reading outside 6 to 9 am is not the morning's
+
+
+def town_readings(path):
+    """{date ISO: inches} from fetch_obs.py's town-observer.csv, usable readings only (header, "Observer in town")."""
+    out = {}
+    try:
+        with path.open() as f:
+            for r in csv.DictReader(f):
+                v, hour = r["water_in"].strip(), r["water_hour"].strip()
+                if re.fullmatch(r"T|\d*\.?\d+", v) and hour.isdigit() and TOWN_HOURS[0] <= int(hour) <= TOWN_HOURS[1]:
+                    out[d(r["date"]).isoformat()] = 0.0 if v == "T" else float(v)
+    except (OSError, KeyError, AttributeError, ValueError):
+        return out
+    return out
+
+
+def rank_corr(a, b):
+    """Spearman's rank correlation, ties at their mean rank; None where either side never changes."""
+    def ranks(v):
+        s = sorted(v)
+        return [s.index(x) + (s.count(x) - 1) / 2 for x in v]
+    x, y = ranks(a), ranks(b)
+    return None if len(set(x)) < 2 or len(set(y)) < 2 else st.correlation(x, y)
+
+
+def town_pairs(stores, site, readings):
+    """[(morning ISO, town water, {model: forecast})]: mornings with a reading and every model in stores {name: store}."""
+    out = []
+    for m in sorted(readings):
+        e = dt.datetime.combine(d(m), dt.time(TOWN_END_H), UTC)
+        s = e - dt.timedelta(1)
+        run = rrfs_run_id(pick_run(s, e, e))
+        fc = {name: member_mean(store, run, site + RESORT, "apcp", s, e)[0] for name, store in stores.items()} if run >= RESORT_FIRST_RUN else {}
+        if fc and None not in fc.values():
+            out.append((m, readings[m], fc))
+    return out
+
+
+def town_lines(rrfs, hrrr, main_dir, obs_dir):
+    """RRFS and HRRR water at Winter Park against the observer in town (header, "Observer in town"). Nothing without both or a reading."""
+    try:
+        cfg = json.loads((main_dir / "pipeline" / "obs.json").read_text())
+        town = cfg["town_observer"]
+        stake = next(r["stake_ft"] for r in cfg["reports"][town["site"]] if r.get("primary"))
+    except Exception:
+        return []
+    stores = {"RRFS": rrfs[4], "HRRR": hrrr["store"]} if rrfs and hrrr else {}
+    pairs = town_pairs(stores, town["site"], town_readings(obs_dir / "latest" / "town-observer.csv")) if stores else []
+    if not pairs:
+        return []
+    obs, n = [o for _, o, _ in pairs], len(pairs)
+    out = ["", "Winter Park's water against the observer in town, a description and not a test: does the model's water go up and down with "
+           f"what fell? The observer reads at {town['elev_ft']:,} ft, about {round(stake - town['elev_ft'], -2):,} ft below the resort's stake, where less "
+           "falls, so this never says whether an amount is right, and no error is given. Forecast: the resort point, 6 am to 6 am MST; reading: about 8 am "
+           "to 8 am. Both models on the same mornings. Weak on few storms: at 20 mornings a true correlation of 0.7 can come out "
+           "anywhere from about 0.4 to 0.9. In no pooled number and no review's reading.", "",
+           f"| Winter Park resort water | Observer from the model's point | Mornings | Town had {WET_DAY:g}\"+ | Rank correlation | {WET_DAY:g}\"+: both / "
+           "forecast only / town only |", "|---|---|---|---|---|---|"]
+    for name, store in stores.items():
+        fc, p = [f[name] for _, _, f in pairs], store["points"].get(town["site"] + RESORT)
+        km = f"{rrfs_km(float(p[0]), float(p[1]), town['lat'], town['lon']):.1f} km" if p else "not measured"
+        count, corr, hits = f"{n} (under {RRFS_THIN}: no statistic)", "—", "—"
+        if n >= RRFS_THIN:
+            r = rank_corr(obs, fc)
+            wet = [(o >= WET_DAY, f >= WET_DAY) for o, f in zip(obs, fc)]
+            count, corr = str(n), "—" if r is None else f"{r:.2f}"
+            hits = " / ".join(str(wet.count(k)) for k in ((True, True), (False, True), (True, False)))
+        out.append(f"| {name} | {km} | {count} | {sum(o >= WET_DAY for o in obs)} | {corr} | {hits} |")
+    return out
+
+
 def system_day_calls(rows):
     """{(site, day ISO, "night-before"): water_ml} from the system's single-day rows issued before the day (header)."""
     out = {}
@@ -5238,6 +5311,10 @@ def main():
     if hrrr:
         out += hrrr_notes(hrrr, rrfs, [r for r in rows if in_updates(r["issued"]) == started(now)])
     out += resort_point_lines(rrfs, hrrr, main_dir)
+    try:
+        out += town_lines(rrfs, hrrr, main_dir, obs_dir)
+    except Exception as e:  # a description never takes the scores down
+        print(f"town observer table failed: {e!r}")
     out += ["", f"### Storms with no forecast logged (>= {MIN_STORM}\" water, last 30 days, since logging began)"]
     out += [f"- {s}: {a}..{b}, {t}\"" for s, a, b, t in missed] or ["- none"]
     try:
