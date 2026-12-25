@@ -1,0 +1,4 @@
+run_utc,site,part,status,detail
+2026122500,*,A,members,n=5 listed besides the control: m001 m002 m003 m004 m005
+2026122500,*,A,fetch,requests=308 MB=113.2
+2026122500,*,A,done,"requests=308 MB=113.2 fetches=1 leads=6,7,8,11,12,13,30,31,32,35,36,37,54,55,56,59,60"
