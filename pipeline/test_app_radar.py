@@ -105,7 +105,7 @@ def page(runs, single=None, then="", water=None):
     j = {"places": {c: {"usual": p["usual"]} for c, p in ar.PLACES.items()}, "members": ar.MEMBERS, "runs": runs, "single": single}
     j["water"] = water or {n: {t: {c: [10 * i for i in range(61)] for c in ar.PLACES} for t in held} for n, held in runs.items()}
     code = """let chips; const D = { overview: {} }, draws = [], innerWidth = 1200, mt = (d) => d.toISOString(), getComputedStyle = () => ({ paddingLeft: "16px", paddingRight: "16px" }), el = { hidden: true, innerHTML: "", clientWidth: 1100, isConnected: true, querySelectorAll: () => [] }, $ = () => el,
-      getJSON = async () => JSON.parse(require("fs").readFileSync(0)), day = (s) => new Date(s + "T12:00Z"), wd = (s) => "Day", md = (s) => s.slice(5), num = (s) => String(+s.slice(8)),
+      getJSON = async () => JSON.parse(require("fs").readFileSync(0)), day = (s) => new Date(s + "T12:00Z"), wd = (s) => "Day", md = (s) => s.slice(5), num = (s) => String(+s.slice(8)), g = (x) => String(+(+x).toFixed(1)),
       esc = (s) => s, zrun = (t) => t, runChips = (el, list, on, pick) => (chips = { list, on, pick }),
       mtDay = (t) => new Date(t).toLocaleDateString("en-CA", { timeZone: "America/Denver" }),
       mtHour = (t) => +new Date(t).toLocaleString("en-US", { timeZone: "America/Denver", hour: "numeric", hourCycle: "h23" });
@@ -137,8 +137,20 @@ def test_the_page():
     for x in (0, 1, -1):
         its = page(thin, water=wet(x))
         assert its.count("<em><span>") + its.count("dense <") + its.count("light <") == 0 and "Infinity" not in its and "NaN" not in its, x
-    # a drop-down an ensemble, closed, with every member's line at both places
-    assert got.count("<details") == 3 and " open>" not in got and got.count("<path") == 2 * sum(ar.MEMBERS.values()) + 2 * (3 + 3) * 2 + 3   # and 3 in the sample bar
+    # a dot a member at both places, and every member's snow by day in a table an ensemble: one day of it here, under the average's
+    assert got.split('class="two"')[1].count('<i class="dot') == 2 * sum(ar.MEMBERS.values())
+    assert got.count('class="pic"') == 6 and got.count("<rect x=\"7.03\"") == 2 * sum(ar.MEMBERS.values()) + 6
+    assert got.count("<b>51</b>") == 4 and got.count("<b>31</b>") == 2 + 4                # all of them have 3" or more that day; Dec 31 is in the dates four times
+    # the same day in all three: none stands apart. All of one ensemble's members a day later: framed on both days, that ensemble only
+    assert got.count("No day where one model") == 2 and 'class="apart"' not in got
+    alone = {**runs(kept(30), None), "American": runs(kept(34), None)["American"]}
+    odd = page(alone)
+    assert odd.count('class="apart"') == 4 and odd.count("American 0\" on average, the other two 30\"") == 2 and odd.count("American 29\" on average, the other two 0\"") == 2
+    # the biggest cluster is counted, and a second only across a gap: 40 members at 20", then 11 at 80"
+    assert its.count('class="most"') == 6                                                  # all in one spot
+    two = {n: {now: {c: [[0] * 30 + [200 if k < m - 11 else 800] * 31 for k in range(m)] for c in ar.PLACES}} for n, m in ar.MEMBERS.items()}
+    split = page(two)
+    assert split.count('class="most"') == 12 and split.count("<b>40 of 51</b>") == split.count("<b>11 of 51</b>") == 4 and split.count("<b>11 of 31</b>") == 2
     # snow in every step: the boxes add up to the total, the first and last hours included, in winter and in summer time
     steady = {n: {c: [[round(i * (5 + k % 7)) for i in range(61)] for k in range(m)] for c in ar.PLACES} for n, m in ar.MEMBERS.items()}
     for run in ("2026-12-24T00:00Z", "2026-12-24T12:00Z", "2027-03-05T12:00Z", "2027-03-14T12:00Z", "2027-03-20T00:00Z", "2027-04-10T12:00Z"):
@@ -167,6 +179,15 @@ def test_the_page():
     far = one("2026-12-22T12:00Z")                                                         # too old to set beside it
     assert "total snow map" in one(now) and "control run" in one(now) and "total snow map" not in far and "eterministic" not in far
     assert note(one(now, 41)) == [f"{now}, through Day 01-03"] * 2                        # it stops early
+
+
+def test_two_camps_need_more_than_a_dip():
+    rng = np.random.default_rng(7)
+    two, chance = ar.camps(np.concatenate([rng.normal(30, 4, 26), rng.normal(70, 4, 25)]))
+    assert chance < 5 and abs(two[0] - 30) < 4 and abs(two[1] - 70) < 4 and two[2:] == (26, 25), (two, chance)
+    # one bell of 51 members, forty times: rarely called a split
+    assert sum(ar.camps(rng.normal(60, 20, 51))[1] < 5 for _ in range(40)) <= 4
+    assert ar.camps([0] * 51) == (None, 100)
 
 
 def test_the_report_has_the_charts_numbers():

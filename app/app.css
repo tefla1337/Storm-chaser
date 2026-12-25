@@ -913,35 +913,195 @@ footer p {
 .ranges dt.b::before {
   background: var(--indigo);
 }
-.ranges dt.w::before {
-  background: var(--soft);
-}
 .ranges .plot {
+  --s: min(13px, 156px / var(--rows)); /* one dot's room; smaller when nearly every member lands in one step */
   grid-column: 1 / -1;
-  height: 40px;
-  margin: 0 10px 8px;
+  height: calc(var(--rows) * var(--s));
+  margin: 26px 10px 0;
 }
 .ranges .plot .tick {
-  height: 40px;
+  height: 100%;
 }
-.ranges .plot .w {
-  top: 17px;
+.ranges .plot svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }
-.ranges .plot .b {
-  top: 12px;
+.ranges .plot path {
+  stroke: none;
+  fill: color-mix(in oklab, var(--soft) 32%, var(--bg));
 }
-.ranges .plot .m {
-  top: 8px;
+.dot {
+  --shade: color-mix(in oklab, light-dark(#2a1a78, #a497ff) var(--q), light-dark(#d5cef0, #37324d));
+  fill: var(--shade);
+  background: var(--shade);
 }
-.every {
-  margin-top: 26px;
-}
-.every details {
+/* the biggest cluster: how many members, and a bracket over them */
+.ranges .plot .most {
+  position: absolute;
+  top: -20px;
   margin: 0;
-  border-top: 1px solid var(--line);
+  font-size: 12px;
+  line-height: 16px;
+  white-space: nowrap;
+  color: var(--dim);
 }
-.every .cap {
-  margin-top: 4px;
+.ranges .plot .most b {
+  color: var(--ink);
+}
+.ranges .plot .span {
+  top: -3px;
+  height: 6px;
+  border: 1.5px solid var(--dim);
+  border-bottom: 0;
+  border-radius: 2px 2px 0 0;
+  box-sizing: border-box;
+}
+/* the range under the dots, on the same scale */
+.ranges .plot.strip {
+  height: 22px;
+  margin: 0 10px;
+}
+.ranges .strip .w {
+  top: 7px;
+  height: 8px;
+  background: light-dark(#bdb3e6, #57507a);
+}
+.ranges .strip .b {
+  top: 4px;
+  height: 14px;
+}
+.ranges .strip .m,
+.ranges .strip .r {
+  top: 0;
+  width: 4px;
+  height: 22px;
+  margin-left: -2px;
+}
+.ranges .plot .dot {
+  top: calc(50% + (var(--k) - 0.46) * var(--s));
+  width: calc(var(--s) * 0.92);
+  height: calc(var(--s) * 0.92);
+  margin-left: calc(var(--s) * -0.46);
+  border-radius: 50%;
+}
+.ranges dt.w::before {
+  background: light-dark(#bdb3e6, #57507a);
+}
+.howto rect.w {
+  fill: light-dark(#bdb3e6, #57507a);
+}
+.howto rect.b {
+  fill: var(--indigo);
+}
+.howto path.shape {
+  stroke: none;
+  fill: color-mix(in oklab, var(--soft) 55%, var(--panel));
+}
+/* an ensemble member by member, day by day */
+.h15 {
+  margin: 34px 0 4px;
+}
+.grid15 .pic {
+  position: relative;
+}
+.grid15 svg {
+  display: block;
+  width: 100%;
+  height: 190px;
+  background: var(--panel);
+  border-radius: 4px;
+}
+.grid15 rect,
+.key15 i {
+  fill: color-mix(in oklab, light-dark(#3b2a8c, #a497ff) var(--q), var(--panel));
+  background: color-mix(in oklab, light-dark(#3b2a8c, #a497ff) var(--q), var(--panel));
+}
+.grid15 .apart {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  width: 6.25%;
+  box-sizing: border-box;
+  border: 2.5px solid var(--hot);
+  border-radius: 4px;
+}
+.grid15 .m15 {
+  margin: 14px 0 6px;
+  font-size: 13px;
+  color: var(--dim);
+}
+.grid15 .m15 b {
+  font-size: 14px;
+  color: var(--ink);
+}
+.grid15 .m15 i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 6px;
+  border-radius: 2px;
+}
+.grid15 .d {
+  display: grid;
+  grid-template-columns: repeat(16, 1fr);
+  text-align: center;
+  font-size: 12px;
+}
+.grid15 .month span {
+  margin: 0 2px;
+  border-bottom: 2px solid var(--line);
+  font-weight: 700;
+}
+.grid15 .d + .month span {
+  border: 0;
+  border-top: 2px solid var(--line);
+}
+.grid15 .days span {
+  padding: 4px 0;
+  line-height: 1.2;
+  color: var(--dim);
+}
+.grid15 .days s {
+  text-decoration: none;
+}
+@media (max-width: 560px) {
+  .grid15 .days s {
+    display: none;
+  }
+}
+.grid15 .days b {
+  display: block;
+  font-size: 16px;
+  color: var(--ink);
+}
+.grid15 .days .we {
+  background: var(--panel);
+  color: var(--ink);
+  font-weight: 700;
+}
+.grid15 .n {
+  margin-top: 5px;
+}
+.grid15 .n .none {
+  font-weight: 400;
+  color: var(--dim);
+}
+.grid15 .n + .days {
+  margin-top: 10px;
+}
+.key15 span {
+  margin-right: 12px;
+  white-space: nowrap;
+}
+.key15 i {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  margin-right: 5px;
+  border-radius: 2px;
+  vertical-align: -2px;
 }
 /* the deterministic run: an upright line, in the European ensemble's key and through its bar */
 .ranges .facts .r::before {
@@ -951,10 +1111,6 @@ footer p {
   background: var(--ink);
 }
 .ranges .plot .r {
-  top: 2px;
-  width: 4px;
-  height: 36px;
-  margin-left: -2px;
   background: var(--ink);
   box-shadow: 0 0 0 2px var(--bg);
 }
@@ -968,7 +1124,7 @@ footer p {
 .ranges .axis {
   position: relative;
   grid-column: 1 / -1;
-  margin: -4px 10px 0;
+  margin: 0 10px 12px;
   height: 18px;
   font-size: 12px;
   color: var(--dim);
