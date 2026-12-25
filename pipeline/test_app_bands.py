@@ -161,13 +161,14 @@ def test_the_whole_file():
 
 def test_a_silent_model_keeps_the_last_file_for_a_while():
     def made(at, **runs):
-        return {"made": ab.am.iso(at), "maps": {"copper": {"r": {k: runs.get(k, ["2026-12-25T00:00Z"]) for k in ab.LAST}}}}
+        return {"made": ab.am.iso(at), "maps": {"copper": {"r": {k: runs.get(k, ["2026-12-25T00:00Z"]) for k in (*ab.LAST, "ecmwf")}}}}
     f = pathlib.Path(tempfile.mkdtemp()) / "bands.json"
     read = lambda: json.loads(f.read_text())["made"]  # noqa: E731
     assert ab.save(f, made(T(25, 0)), T(25, 0)) == [] and read() == "2026-12-25T00:00Z"
     assert ab.save(f, made(T(25, 1), rrfs=[None]), T(25, 1)) == ["rrfs"] and read() == "2026-12-25T00:00Z"
     assert ab.save(f, made(T(25, 13), rrfs=[None]), T(25, 13)) == ["rrfs"] and read() == "2026-12-25T13:00Z"      # too old: the others go on
     assert ab.save(f, made(T(25, 14), rrfs=[None]), T(25, 14)) == ["rrfs"] and read() == "2026-12-25T14:00Z"
+    assert ab.save(f, made(T(25, 15), rrfs=[None], ecmwf=[None]), T(25, 15)) == ["rrfs", "ecmwf"] and read() == "2026-12-25T14:00Z"             # a second one goes
     assert len(ab.save(f, made(T(27, 0), nbm=[None], hrrr=[None], rrfs=[None]), T(27, 0))) == 3 and read() == "2026-12-25T14:00Z"
 
 

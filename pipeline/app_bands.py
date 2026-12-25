@@ -266,15 +266,15 @@ def build(site, now, reader=None, winds=upper):
 def silent(j):
     """Models without a single morning."""
     m = next(iter(j["maps"].values()))
-    return [k for k in LAST if not any(m["r"][k])]
+    return [k for k in (*LAST, "ecmwf") if not any(m["r"][k])]
 
 
 def save(f, j, now):
-    """Write the file, unless a model is silent and the last file is still fresh. Returns the silent models."""
+    """Write the file, unless a model has just gone silent and the last file, which had it, is still fresh. Returns the silent models."""
     gone = silent(j)
     if gone and f.exists():
         old = json.loads(f.read_text())
-        if len(gone) == len(LAST) or not silent(old) and now - am.when(old["made"]) < dt.timedelta(hours=KEEP_H):
+        if set(LAST) <= set(gone) or not set(gone) <= set(silent(old)) and now - am.when(old["made"]) < dt.timedelta(hours=KEEP_H):
             return gone
     f.with_suffix(".tmp").write_text(json.dumps(j, separators=(",", ":"), allow_nan=False))
     f.with_suffix(".tmp").replace(f)
