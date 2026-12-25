@@ -2512,6 +2512,15 @@ The formula by a day's water: wet days are expected to run highest. No trim by a
 **Order:** these rules and the script reviewed on another model; the loop; the forms frozen; the read; a second check of the numbers; the page (`research/backtest.md`).
 **Done Dec 24:** read once, the set-aside winters at the commit after fd05f32: main form **HOLDS** (18% smaller miss, 7 of 7), water line HOLDS; GFS weather **PASSES** (2.51" against 3.17"). `research/backtest.md`, "What Utah's snow ratio misses at Alta"; the change waits for Aybars.
 
+**Forecast temperatures** (rules fixed Dec 24 2026, 11:20 pm MT, before any forecast temperature was set beside the stake). The chart runs the bend on temperatures up to 15 days old, and a bend in the wrong place could do more harm than a flat trim. Does it still beat the flat 10% at about 3, 6 and 9 days?
+- **Forecasts.** ECMWF's single high-resolution run, 2016 to 2022, from WeatherBench 2 (Google, open), on its 1.5 degree grid: temperature and height at 700, 600, 500 and 400 mb over Alta. For a stake day, 4 am to 4 am, the runs that began 60 to 84 h, 144 to 168 h and 204 to 228 h before its hours, and the run of that morning ("day 0"). Winters 2016-17 to 2021-22, 699 boards of section 24.
+- **What is compared.** Both forms get the same thing: the stake's own water, the balloons' wind, the forecast's temperatures 400 and 2,400 m above the stake. *Flat*: Utah's formula. *Bent*: with the shipped bend (`app_radar.bend`). Each has one level, fitted on day 0 of the other five winters and used at every lead, as the chart's 0.90 and 0.94 come from first hours.
+- **Score.** Section 24's: average miss a storm, storms redrawn. At each lead: **BETTER** if the gain's 5th percentile is above 0, **WORSE** if its 95th is below 0, else **NO DIFFERENCE SHOWN**.
+- **The outcome.** **STANDS** (the recommendation to merge stays) if day 3 is BETTER, and at days 6 and 9 the bent form's average miss is no larger than the flat one's. **FADE** if day 3 is BETTER but day 6 or 9 fails that: the bend is then proposed only out to the last lead that passes, the flat number after it. **WITHDRAWN** if day 3 is not BETTER: the card is changed and the flat 10% stays.
+- **Harder than the chart's own case,** for both forms: a single run is held to the date, so a 9-day forecast that puts the storm two days off brings the wrong day's temperature. On the chart each member's snow takes its own storm's temperature, and 133 members average out. So a loss here at day 9 wouldn't prove the chart worse, and the fade would still follow, as the cautious choice.
+- **Not covered:** past day 9.5, the American and AI ensembles, wind errors, and whether a model runs warm or cold on its own storms. The bend's 13 tuning winters include five of these six; the seven set-aside ones, 2017-18.
+- **Built in** `research/alta_ratio_ahead.py`. Reviewed on another model, then one read.
+
 ## Order
 1. Done Dec 15: the archive probe; the Rendezvous Bowl record; the first extraction sample (result and next
    step on `research-data`, `extraction-sample/RESULT.md`); the Hours fill, which mostly failed

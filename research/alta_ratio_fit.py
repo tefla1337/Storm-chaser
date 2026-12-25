@@ -274,11 +274,11 @@ def miss(s):
 
 
 def gain(new, old, n=4000):
-    """Share of the old average miss taken away, its 5th, 2.5th and 97.5th percentiles with storms redrawn, and winters closer."""
+    """Share of the old average miss taken away, its 5th, 2.5th and 97.5th percentiles with storms redrawn, winters closer, and the 95th percentile."""
     a, b = miss(new), miss(old)
     i = np.random.default_rng(24).integers(0, len(a), (n, len(a)))
     g = 1 - a[i].mean(1) / b[i].mean(1)
-    return 1 - a.mean() / b.mean(), *np.percentile(g, [5, 2.5, 97.5]), sum(a[old[:, 3] == y].mean() < b[old[:, 3] == y].mean() for y in np.unique(old[:, 3]))
+    return 1 - a.mean() / b.mean(), *np.percentile(g, [5, 2.5, 97.5]), sum(a[old[:, 3] == y].mean() < b[old[:, 3] == y].mean() for y in np.unique(old[:, 3])), np.percentile(g, 95)
 
 
 def heavy(b, made, least=.75):

@@ -10,6 +10,7 @@ import numpy as np
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "pipeline"), str(ROOT / "research")]
+import alta_ratio_ahead as ra  # noqa: E402
 import alta_ratio_fit as rf  # noqa: E402
 import app_radar as ar  # noqa: E402
 
@@ -64,6 +65,24 @@ def test_a_storm_needs_its_water_and_the_settling_law_presses_more_on_more():
     q = {"water": np.array([.1, 2.]), "t0": np.array([-5., -5]), "utah": np.array([12., 12])} | {f"part{k}": np.array([np.nan, .5]) for k in (1, 2, 3)}
     light, heavy = rf.settle(q)
     assert .8 < heavy < light < 1
+
+
+def test_forecast_temperatures_go_to_their_own_board_and_levels_come_from_day_0():
+    assert ra.day(dt.datetime(2020, 1, 5, 4)) == ra.day(dt.datetime(2020, 1, 5, 16)) == dt.datetime(2020, 1, 5, 12)       # both boards of a stake day
+    work, start = pathlib.Path(tempfile.mkdtemp()), [dt.datetime(2020, 1, 5, 4), dt.datetime(2020, 1, 5, 16)]
+    with open(work / "ahead.csv", "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["day", "ahead", "hour", *(f"{v}{p}" for v in "tz" for p in ra.LEVEL)])
+        w.writerows(["2020-01-05", a, h, *[-h / 2 - a] * 4, 3000, 4200, 5600, 7200] for a in ra.LEADS for h in (0, 12, 24))
+    t = ra.crest(work, {"start": start})
+    assert t[0].tolist() == [[-3, -3], [-9, -9]] and t[9][1, 0] == -18
+    rng, n = np.random.default_rng(5), 600
+    b = {"winter": np.repeat([2016., 2017, 2018], 200), "storm": np.arange(n) // 2, "water": rng.uniform(.2, 1, n), "w400": np.full(n, 10.), "w2400": np.full(n, 18.)}
+    true = np.column_stack([rng.uniform(-18, -5, n), rng.uniform(-30, -18, n)])
+    b |= {"t400": true[:, 0], "snow": .9 * ra.made(b, true)["bent"]}
+    r = {x["ahead"]: x for x in ra.compare(b, {0: true, 3: true + 1e-9, 6: rng.permutation(true), 9: true[::-1]})}
+    assert r[3]["miss"]["bent"] < .01 and ra.word(r[3]["gain"]) == "BETTER" and abs(r[3]["all"]["bent"] - 1) < 1e-6      # the right temperature: the bend and its level fit exactly
+    assert r[6]["miss"]["bent"] > 1 and ra.word(r[6]["gain"]) != "BETTER", r[6]                                         # temperatures of other days: no gain left
 
 
 def test_the_page_uses_the_bend_that_was_frozen_and_the_reads_wait_for_a_review():
