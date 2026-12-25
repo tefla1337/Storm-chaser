@@ -3655,6 +3655,49 @@ All six winters say 0.91 (0.87 to 0.96), so the 10% stands, but **two winters of
 **On the 12z 12/24 run** Alta's three-ensemble average goes from 73" to 66" in 15 days (likely 57 to 89" becomes 51 to 80"), the European's January 2 from 20" to 18", and the members with 18"+ on January 2 to 4 from 64% to 57%, European and American. By 5 pm on January 2 the European is 43" (47" before) beside 24" on Utah's own page (00z 12/24). Jackson doesn't move.
 The chart's snow ratios at Alta come down with the inches, so more days read "dense": of its days with 1"+ of snow, 3 dense and 2 light become 5 and none. That fits the wet days; on a light day the ratio shown is now about a tenth low.
 
+## Can the 15-day chart's storm sizes and odds be made better? (PLAN §25, Dec 24 2026)
+
+**What it changes: nothing on the chart, and it says where not to spend time.** Thirteen changes to how the chart turns the European and American ensembles into amounts and odds were tried one at a time on four winters, by rules fixed and reviewed first (scored once, commit 7b57cda). None was kept. For storms 3 to 11 days out none of them made it better by the 1% the rules asked (the nearest, counting the European more, gave 0.7%), and its miss is about what an honest chart would get by luck (below), so most of it looks to be the forecast itself.
+
+| | The chart | Always quoting the usual | A chart whose odds were exactly right (invented gauges, 24 sets) |
+|---|---|---|---|
+| Size score, lower is better | 44.2 | 63.7 | 41.6, most sets between 38 and 45 |
+| Big-storm odds score | 11.49 | 16.41 | 10.6, most between 9.6 and 11.7 |
+
+The last column was worked out after the result, as a description: the chart sits inside what luck alone would do to an honest one.
+
+**The tries** (gain over the chart, 95% range; winters better of 4):
+
+| Change | Size | Winters | The odds' own change |
+|---|---|---|---|
+| **European counted more than American (0.7 to 0.3)** | **+0.7%** (0.1 to 1.4) | **4** | +1.7% |
+| Four grid points for the one cell | +0.3% (-0.3 to 0.9) | 3 | 0 |
+| Each member also a day early and late | +0.3% (0 to 0.6) | 3 | +0.5% |
+| Members pushed apart by a tenth | +0.1% (-0.1 to 0.4) | 3 | +0.3% |
+| A factor for each distance | 0 (-0.2 to 0.2) | 2 | +0.2% |
+| Big amounts raised more | 0 (-0.5 to 0.4) | 3 | +0.1% |
+| Yesterday's run counted in | -0.1% (-0.2 to 0.1) | 1 | -0.2% |
+| A share of the usual mixed in | -0.2% (-0.4 to 0.1) | 0 | -0.3% |
+| One factor to December, one from January | -0.2% (-0.7 to 0.2) | 0 | -0.3% |
+| A factor by 500 mb wind direction | -0.5% (-1.5 to 0.4) | 0 | -1.4% |
+
+More members alone lower the size score by up to about 1.3% (§25), so all of the shifted days' +0.3% could be that; yesterday's run and the share of the usual lost even with it.
+
+| Change to the odds only | Odds | Winters |
+|---|---|---|
+| The mark for "big" moved | -0.2% (-1.8 to 1.1) | 2 |
+| Pulled toward the usual | -0.3% (-0.7 to 0) | 0 |
+| Stretched and shifted | -1.6% (-3.4 to -0.1) | 2 |
+
+**The one near miss is the European.** Better in all four winters, and it missed the 1% bar. It is worth about 0.03" of the 2.7" size miss at Jackson over three days and 0.01" of 4.3" at Alta (water at 13.5 to 1). By the rules it is dropped, and it isn't worth a change on its own: today's chart also has the AI ensemble as a third, and nothing here says how much that should count.
+
+**What it suggests for now.** Three things that looked worth building from earlier reads showed no gain for the amounts here: a factor by wind direction, one for each half of the season, one for each distance. Fitted on three winters, none of them made the fourth reliably better.
+**It bears a little on Alta's tenth from January 1 (section above, §22).** In the ensembles' own water at Alta, after the chart's factors, what fell over what was forecast is 0.99 from January on and 1.00 before (a description, worked out after the result; by winter 0.81 to 1.11 and 0.56 to 1.38). So these four winters show no drying after New Year, but they could not see one of a tenth: January on over before is 0.99, 95% range about 0.75 to 1.37. The tenth rests on how Utah's own page reads, which this didn't test, and its Jan 23 and Apr 30 checks stand.
+
+**The two winters set aside, 2022-23 and 2025-26, were not read.** With nothing kept there was nothing to check, so they stay as fresh as they were for the next round. This is the one step not done as §25 lists it.
+
+**What it can't say.** The loop finds big faults only: on invented gauges a 30% error in half the season was found in 3 climbs of 12, and was worth about 1%. So small gains may be there, and would be small. Water at gauges, not inches; four winters; not the AI ensemble; two ideas untried (a scatter on each member's amounts, weights for three ensembles). Log, with each try's settings: `research-data` `ensembles/climb15.md`.
+
 ## Why big Alta storms look under-called: 33 wet storms against NBM (Dec 25 2026)
 
 **A description, not a finding: the storms were picked by what fell, and no brief or rule changes.**
