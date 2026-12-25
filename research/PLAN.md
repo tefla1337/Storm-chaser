@@ -2432,16 +2432,16 @@ Only what the 4 am check has may go into a rule. Nothing is used that the page d
 So "likely" pays only where it is right more than two times in three, and "possible" where it is right more than one in four. Aybars set neither number; they follow what they have said (three false in ten is "a little higher than I'd like") and what the levels now mean.
 
 **Days.** *Tuning:* A, Dec 1 2025 to Mar 7 2026; B, Nov 10 to Dec 23 2026; C, Dec 5 2024 to Feb 28 2025. The rule in use was set on A and B and read on C, so C is no longer unseen. *Set aside:* D, Dec 1 2023 to Feb 29 2024, never pulled or read before tonight. Nine of the eleven sensors reported then (not Denver, not Fraser), and NBM was an older version.
-**Starting value** (tuning days): 0.262: "likely" right in 75% of 169 hours, "possible" snowy in 33% of 402, the two together 70% of the snowy hours.
+**Starting value** (tuning days): 0.240: "likely" right in 72% of 179 hours, "possible" snowy in 33% of 399. The review found that the draft (0.262, and `drive_check.py` before it) hadn't rounded the forecast to whole degrees and hundredths as the page does.
 
 **The climb.** One change at a time to `app_drive.road(up=False)`, each with its reason written beside it before it is run. A change is kept if all hold, against the best rule so far:
 1. The score rises by 0.02 or more.
 2. It rises in 95% or more of 4,000 redraws of the days in blocks. A block is a run of days in a row with a snowy road at home time; every other day is its own.
 3. It rises in at least two of A, B and C, and falls by more than 0.02 in none.
 4. "Likely" stays right in at least 70% of its hours.
-5. The drive up is untouched: the code for it doesn't change, and `drive_check.py` prints the same counts.
+5. The drive up is untouched: the code for it doesn't change, so `drive_check.py`'s counts for it stay the same; the numbers the two rules share are not edited.
 
-Every try is logged, failures too. It stops after five in a row without a gain, or at 15 in all. A number inside a rule is tried on a coarse grid of at most three values, counted as one try; the best counts.
+Every try is logged, failures too. The script keeps, drops and stops by itself: after five in a row without a gain, or at 15 in all. A number inside a rule is tried on a coarse grid of at most three values, counted as one try; the best counts.
 
 **The outcome.** D is read once, start against the rule kept at the end. **PROPOSED** if the score rises there, in 90% or more of the redraws, and "likely" is right in at least 65% of its hours. Otherwise **NOT SHOWN**, and the rule stays as it is. Nothing merges without Aybars's yes.
 
