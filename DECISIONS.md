@@ -13,8 +13,12 @@ without new evidence, and name the line you're challenging when you do.
 
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
+## 2026-12-25
+- PR 229 merged (decision card, "Merge once tests pass"): Alta's snow on the 15-day chart follows temperature for a run's first 84 hours; the flat 10% stays after that. Never on top of ALTA'S START. → `pipeline/app_radar.py`, `research/PLAN.md` §24
+
 ## 2026-12-24
 - Snow ratio at Alta: look for the cause and add what's missing to Utah's formula; leaving snow settling out of snowfall numbers is reasonable ("I do think it's reasonable to not include snow compaction in snowfall numbers"). → `research/PLAN.md` §24
+- The storm maps' gullies fill the way NASA's April 2019 snow depths show, less than drawn before, on six mountains; Aybars tried a softer one and went back ("Let's go back to the new rule original version before my suggested edit and roll with that"). → `storm-maps` branch, `make/look/RULE-gullies.md`
 - The storm maps get a Forecast snow view, marked experimental: colored bands from each model's own points, spread by height and wind ("colored band overlays that are based on reasonable approximations"), updated with each run ("Yes ready this for the live storm maps and updated with each run"). → `pipeline/app_bands.py`. Live tonight, marked experimental, once the last checks pass ("Yes", project chat)
 - PR 223 merged (decision card, "Raise it from January 1"): from January 1 to April 10, an Alta storm total 3 to 9 mornings out starts a tenth above the middle of Utah's two lines, though the whole-season test read "closed" and the months and the tenth were picked after it. Checked on January's charts Jan 23, kept or dropped Apr 30. Never stacked on a snow ratio of our own ("Make sure this stays coordinated with the other Utah ratio thread"). → `playbook/model-trust.md` "Alta's start, January to April", `pipeline/fam_total.py`, `research/PLAN.md` §22
 - Overnight improvement loops, ended by one summary in the morning ("Run some hill climb loops on the relevant goals and metrics in our current threads and roadmap goals, anything we've talked about wanting to improve"); they may download what they need. Nothing from them merges without a yes. → 15-day chart: `research/PLAN.md` §24

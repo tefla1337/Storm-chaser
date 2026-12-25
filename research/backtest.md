@@ -3657,7 +3657,7 @@ The chart's snow ratios at Alta come down with the inches, so more days read "de
 
 ## What Utah's snow ratio misses at Alta: a bend with temperature (PLAN §24, Dec 24 2026)
 
-**What it changes (proposed, not live; it reopens the 10% of PR 225 hours after it merged, on Aybars's "we gotta go deeper here"): the chart's flat 10% off at Alta gives way to a correction by temperature for a run's first 84 hours.** Utah's ratio falls in a straight line as it warms. Alta's snow doesn't: it is fluffiest with about -18 to -14 C (0 to 7 F) 400 m above the stake, beats the line by most near -14.5 C (6 F), and by -7 C (19 F) is denser than the line says. *Finding*: one shape, picked on 13 winters, held on seven winters set aside and on the chart's own weather in two more. Rules fixed and reviewed first (9fb3f67, cd3f840), forms frozen in fd05f32, each read made once.
+**What it changes (live since Dec 25, PR 229; it reopens the 10% of PR 225 hours after it merged, on Aybars's "we gotta go deeper here"): the chart's flat 10% off at Alta gives way to a correction by temperature for a run's first 84 hours.** Utah's ratio falls in a straight line as it warms. Alta's snow doesn't: it is fluffiest with about -18 to -14 C (0 to 7 F) 400 m above the stake, beats the line by most near -14.5 C (6 F), and by -7 C (19 F) is denser than the line says. *Finding*: one shape, picked on 13 winters, held on seven winters set aside and on the chart's own weather in two more. Rules fixed and reviewed first (9fb3f67, cd3f840), forms frozen in fd05f32, each read made once.
 
 | 400 m above the stake | Boards | The stake | Utah's formula | With the bend |
 |---|---|---|---|---|
