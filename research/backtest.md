@@ -3485,7 +3485,7 @@ Separate storms at 25%+ (5 days apart): Alta 71, Jackson 55, in both late window
 | Days 11 to 13 | 31 / 28% (228, 71) | 47 / 49% (85, 38) | 68 / **47%** (17, 8) |
 | Days 6 to 8, to compare | 31 / 30% (103, 53) | 50 / 48% (96, 51) | 74 / 66% (99, 35) |
 
-**One-day odds of 0.22" of water, about 3" of snow, days 9 to 13 (after the result):** said and came close up to 40% of members (Alta 32 / 33%, Jackson 32 / 29%), then high: 48 / 51% and 69 / 63% at Alta, 47 / 41% and 67 / 51% at Jackson (80 place-days).
+**One-day odds of 0.22" of water, about 3" of snow, days 9 to 13 (after the result):** said and came close up to 60% of members at Alta (32 / 33%, 48 / 51%), then a little high (69 / 63%); close up to 40% at Jackson (32 / 29%), then high (47 / 41%, and 67 / 51% on 80 place-days).
 
 **3. The day (a supporting reading; its table is a description): the day means something, but not much more than a lean.** Where one day of 9 to 13 stood out (1.5 times the average of the five or more; 555 of 1,677 runs, 85 blocks), it got 1.59 times an average day's water (1.40 to 1.78), so it passes §21's line of 1.5 only just.
 
