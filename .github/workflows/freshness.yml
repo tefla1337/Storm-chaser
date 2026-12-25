@@ -2,11 +2,12 @@ name: Data freshness check
 
 # Fails (red X, and GitHub's failed-run email) when the outside timer stops dispatching flow and plumes, or
 # when flow, plumes, obs, experts or rules has not published within its limit, or a month's rules-run PR is
-# missing after the 12th, or an ensemble model saved fewer runs than its cadence two days running
+# missing after the 12th, or an ensemble model's posted runs were not saved two days of three (one Open-Meteo never posted is only a NOTE line)
 # or the Utah RRFS charts have stopped being read or the short-range NBM and HRRR save has stopped,
 # or the snow-by-the-hour page on flow has stopped being refreshed
 # or the summit wind, lift status or HRRRCast save has stopped
-# or (once the app is written twice a day) the 10 am or 5:15 pm update is missing
+# or the SNOTEL readings are old though the fetch works, or the score ledgers are no longer copied each day
+# or (from Dec 25 2026) the 10 am or 5:15 pm update is missing
 # (pipeline/check_freshness.py).
 # The evening run also fails when a line in today's live files can't be read (pipeline/preflight.py), which the
 # scan checks itself before it pushes: evening only, so a line left unfixed is one red run a day.
@@ -25,7 +26,7 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8   # when a run is missing it also reads about 100 flow job logs (half a minute)
     steps:
       - uses: actions/checkout@v5
       - name: Tests

@@ -84,23 +84,129 @@ def test_storm_track_picture_holds_amount_and_kind():
     kind = np.zeros((n, n))
     kind[:, 6:12], kind[:, 12:18], kind[:, 18:] = 5, 1, 3
     tp[0, 20], tp[1, 20], tp[2, 20], tp[3, 20] = 9, -.01, .01, 2
-    a = am.water_picture(tp, sf, [kind, kind]).astype(int)
+    a = am.water_picture(tp, sf, am.icy([kind, kind])).astype(int)
     inches = (a[..., 0] / 100) ** 2
     assert abs(inches[12, 6:] - .25).max() < 1e-9 and inches[12, :6].max() == 0
     assert abs(inches[0, 20] - 6.5) < .01 and inches[1, 20] == 0 and abs(inches[2, 20] - .01) < 1e-9 and abs(inches[3, 20] - 2) < .02
     snow, ice = a[12, :, 1] > 127, a[12, :, 2] > 127
     assert list(snow) == [False] * 3 + [True] * 9 + [False] * 12          # dry cells next to snow lean snow, so its edge isn't drawn as rain
     assert list(ice) == [False] * 18 + [True] * 6
-    half = am.water_picture(tp, sf, [kind, np.where(kind == 3, 1, kind), np.where(kind == 3, 1, kind)])
+    half = am.water_picture(tp, sf, am.icy([kind, np.where(kind == 3, 1, kind), np.where(kind == 3, 1, kind)]))
     assert (half[12, 20:, 2] < 128).all()                                 # icy one time in three: not shown as ice
     kind[:], kind[12, 9], kind[4:20, 15] = 1, 3, 3                        # one icy cell, and a band one cell wide: both kept
-    thin = am.water_picture(tp, sf, [kind, kind])[..., 2] > 127
+    thin = am.water_picture(tp, sf, am.icy([kind, kind]))[..., 2] > 127
     assert thin.sum() == 17 and thin[12, 9] and thin[4:20, 15].all()
 
 
 def test_every_storm_track_hour_has_the_hour_six_before():
     h = am.TRACK_HOURS
     assert h == sorted(set(h)) and h[0] == 6 and h[-1] == 360 and all(x - 6 in h for x in h if x > 9)
+
+
+def test_the_models_own_grid_lands_in_the_right_place():
+    lat, count, first = am.native_rows()
+    assert lat[0] > 89.9 and 0 < lat[-1] < .04 and (np.diff(lat) < 0).all() and count[0] == 20 and first[-1] + count[-1] == 6599680 // 2
+    lo, hi, ids, ws = am.native_cells(*(am.FINE[k] for k in ("w", "e", "s", "n", "step")))
+    rows = np.repeat(np.arange(1280), count)
+    at = np.arange(first[-1] + count[-1]) - first[rows]
+    y, x = lat[rows][lo:hi], (at / count[rows] * 360)[lo:hi] - 360
+    f = lambda v: (v[ids] * ws).sum(0)
+    want_y, want_x = np.arange(57, 25 - 1e-6, -.1), np.arange(-152, -92 + 1e-6, .1)
+    assert ids.min() >= 0 and ids.max() < hi - lo and np.allclose(ws.sum(0), 1) and (ws > -1e-9).all()
+    assert abs(f(y) - want_y[:, None]).max() < 1e-6 and abs(f(x) - want_x).max() < 1e-6
+
+
+def test_a_fast_run_counts_only_when_all_of_it_is_there():
+    run, was = utc(24, 12), am.get
+    m = {"completed": True, "reference_time": "2026-12-24T12:00:00Z", "variables": ["precipitation", "snowfall_water_equivalent", "pressure_msl"],
+         "valid_times": [am.iso(run + dt.timedelta(hours=h)) for h in [*range(91), *range(93, 145, 3), *range(150, 361, 6)]]}
+    try:
+        am.get = lambda url, **_: json.dumps(m).encode()
+        assert am.fast_hours(run)[-1] == 360 and am.fast_hours(utc(24, 0)) is None
+        for k, v in (("completed", False), ("variables", ["precipitation"]), ("valid_times", m["valid_times"][:-1])):
+            am.get = lambda url, k=k, v=v, **_: json.dumps(m | {k: v}).encode()
+            assert am.fast_hours(run) is None
+        am.get = lambda url, **_: None
+        assert am.fast_hours(run) is None
+
+        def down(url, **_):
+            raise RuntimeError("503")
+        am.get = down
+        with contextlib.redirect_stderr(io.StringIO()) as said:
+            assert am.fast_hours(run) is None and "503" in said.getvalue()
+    finally:
+        am.get = was
+
+
+def test_water_adds_up_from_either_source():
+    """Open-Meteo gives what fell since the file before, ECMWF what fell since the start: the same totals come out."""
+    run, was = utc(24, 12), (am.fast_hours, am.native, am.ec_fields, am.cf.ProcessPoolExecutor, am.native_cells)
+    hours = [*range(91), *range(93, 145, 3), *range(150, 361, 6)]
+    gap = {f"{run + dt.timedelta(hours=b):%Y-%m-%dT%H%M}.om": b - a for a, b in zip(hours, hours[1:])}
+    grid = np.ones((2, 2))
+    am.native = lambda url, want: {k: grid * (101300 if k == "pressure_msl" else gap[url.split("/")[-1]] * 2.54) for k in want}
+    am.ec_fields = lambda base, want, r, h, box: {"tp": grid * h * .00254, "sf": grid * h * .00254}
+    am.cf.ProcessPoolExecutor, am.native_cells = am.cf.ThreadPoolExecutor, lambda *a: None
+    try:
+        for fast in (hours, None):
+            am.fast_hours = lambda r: fast
+            am.water.cache_clear()
+            with contextlib.redirect_stdout(io.StringIO()):
+                w = am.water(run)
+            assert sorted(w) == am.RUN_HOURS and all(np.allclose(w[h]["sf"], h * .1, rtol=1e-4) and np.allclose(w[h]["tp"], h * .1, rtol=1e-4) for h in w)
+            assert (abs(w[6]["msl"] - 1013).max() < .01) if fast else "msl" not in w[6]
+    finally:
+        am.fast_hours, am.native, am.ec_fields, am.cf.ProcessPoolExecutor, am.native_cells = was
+        am.water.cache_clear()
+
+
+def test_ecmwfs_own_files_step_in_when_the_fast_ones_fail():
+    run, was, asked = utc(24, 12), (am.fast_hours, am.read_water, am.get), []
+
+    def read(r, hours):
+        asked.append(hours)
+        if hours:
+            raise ValueError("cut short")
+        return {}
+    try:
+        am.fast_hours, am.read_water = lambda r: [0, 360], read
+        for theirs in (b"{}", None):
+            am.water.cache_clear()
+            asked.clear()
+            am.get = lambda url: theirs
+            with contextlib.redirect_stderr(io.StringIO()):
+                assert raises(am.water, run) if theirs is None else am.water(run) == {}
+            assert asked == ([[0, 360]] if theirs is None else [[0, 360], None])
+    finally:
+        am.fast_hours, am.read_water, am.get = was
+        am.water.cache_clear()
+
+
+def test_an_older_run_never_replaces_a_newer_one():
+    """Open-Meteo goes down after a run was drawn from it, before ECMWF's own files: the newest whole run is then the one before."""
+    out, was = pathlib.Path(tempfile.mkdtemp()), (am.newest_single, am.has_upper, am.water)
+    am.newest_single, am.has_upper, am.water = lambda now, run=None, upper=False: utc(24, 0), lambda r: True, lambda r: 1 / 0
+    try:
+        for k, f in (("track", am.track), ("total", am.total)):
+            (out / f"{k}.json").write_text(json.dumps({"run": am.iso(utc(24, 12)), "full": False, "frames": [{"h": 360}]}))
+            with contextlib.redirect_stdout(io.StringIO()):
+                f(out, utc(24, 20), False)
+    finally:
+        am.newest_single, am.has_upper, am.water = was
+
+
+def test_the_storm_track_is_drawn_again_when_its_upper_air_is_in():
+    out, was, drew = pathlib.Path(tempfile.mkdtemp()), (am.newest_single, am.has_upper, am.water), []
+    am.newest_single, am.water = lambda now, run=None: utc(24, 12), lambda run: drew.append(run) or 1 / 0
+    try:
+        for held, upper, again in ((False, False, False), (False, True, True), (True, True, False), (None, True, False)):
+            (out / "track.json").write_text(json.dumps({"run": am.iso(utc(24, 12))} | ({} if held is None else {"full": held})))
+            am.has_upper, drew[:] = lambda run: upper, []
+            with contextlib.redirect_stdout(io.StringIO()), contextlib.suppress(ZeroDivisionError):
+                am.track(out, utc(24, 20), False)
+            assert bool(drew) == again
+    finally:
+        am.newest_single, am.has_upper, am.water = was
 
 
 def test_pressure_centers_are_found_once_and_not_at_the_edge():
@@ -158,7 +264,7 @@ def test_a_replaced_run_is_kept_a_missing_one_read_again_and_an_old_one_dropped(
     assert read == [run(24)] and len(bad) == 1 and "gone" in bad[0]          # the replaced run was kept, not read
     assert got == [am.iso(run(0)), am.iso(run(12))] and not stale.exists()
     assert sorted(p.name[:10] for p in (out / "track").glob("*")) == ["2026122200", "2026122212"]
-    real, am.get = am.get, lambda *a: 1 / 0
+    real, am.get = am.get, lambda *a, **k: 1 / 0
     old = am.track
     try:
         with contextlib.redirect_stdout(io.StringIO()):

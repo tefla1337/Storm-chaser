@@ -2,6 +2,7 @@
 """Copy the flow lane's reduced run files into a season archive that is never pruned.
 
 Usage: keep_runs.py <flow checkout> <archive checkout> [<plumes checkout>]
+       keep_runs.py --snow15 <radar.json> <archive checkout>
 
 The `flow` branch keeps `runs/<model>/<stamp>.json` for 7 days (fetch_flow.py, fetch_nbm.py). Nobody else
 archives ensemble forecasts for our points (archive probe, Dec 15 2026), so each run that ages out is gone.
@@ -26,6 +27,11 @@ kept is never rewritten; a picture that does not open is counted "unreadable" an
 pictures on hand (Dec 12-18 2026): 0.17-0.20 MB a picture by site, 0.18 MB on average; 7 sites x 2 runs a day:
 ~2.6 MB a day, ~390 MB over a 150-day season. A record for eyes: the family means are read from the original on plumes by
 utah_fam_read.py (its header says why), into utah/<name>-fam/.
+
+Snow for the next 15 days (Dec 24 2026; Aybars, on the ensemble runs behind the app's chart: "shouldnt we save those?"). --snow15 copies every run in
+the app's `data/radar.json` (branch `site`; app_radar.py, which holds the last five) to `snow15/<model>/<YYYYMMDDHH>.json` here: every member's running
+snow total at Alta and Jackson every 6 h to hour 360, in tenths of an inch, `water`, the average member's, in hundredths, `raised`, what the model's water was multiplied by, and `trim`, what its snow was (none before Dec 25 2026: 1). The European
+deterministic run too, one line a place, to a whole inch. Append-only: the first copy of a run stays.
 """
 import json, os, shutil, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -146,7 +152,31 @@ def keep_png(plumes_dir, archive_dir):
     return {"seen": seen, "added": added, "kept": kept, "unreadable": bad}
 
 
+def keep_snow15(radar, archive_dir):
+    """Every run in the app's radar.json -> snow15/<model>/<YYYYMMDDHH>.json, once; the number of new ones."""
+    with open(radar, encoding="utf-8") as fh:
+        j = json.load(fh)
+    runs = [(m, run, sums) for m, held in j["runs"].items() for run, sums in held.items()]
+    if j.get("single"):
+        runs.append(("European deterministic", j["single"]["run"], {c: [[10 * x for x in v]] for c, v in j["single"]["sum"].items()}))
+    added = 0
+    for model, run, sums in runs:
+        stamp = "".join(ch for ch in run if ch.isdigit())[:10]
+        dst = os.path.join(archive_dir, "snow15", model.lower().replace(" ", "-"), f"{stamp}.json")
+        if os.path.exists(dst):
+            continue
+        text = json.dumps({"run": run, "model": model, "raised": {c: j["raised"][c][model] for c in sums}} | ({"trim": {c: j["trim"][c] for c in sums}} if "trim" in j else {}) | {"every_h": 6, "sum": sums} | ({"water": j["water"][model][run]} if model in j["water"] else {}), separators=(",", ":"))
+        os.makedirs(os.path.dirname(dst), exist_ok=True)
+        with open(dst, "w", encoding="utf-8") as fh:
+            fh.write(text)
+        added += 1
+    return added
+
+
 if __name__ == "__main__":
+    if len(sys.argv) == 4 and sys.argv[1] == "--snow15":
+        print(json.dumps({"snow15": keep_snow15(*sys.argv[2:])}))
+        sys.exit()
     if len(sys.argv) not in (3, 4):
         sys.exit(__doc__)
     out = keep(sys.argv[1], sys.argv[2])

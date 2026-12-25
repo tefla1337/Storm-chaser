@@ -71,6 +71,11 @@ def test_a_lane_is_not_a_road():
                                               "Eastbound closed.", "Safety closure.", "Road closed due to a one vehicle crash."))
     assert not any(rn.closure(x) for x in ("Right lane closed.", "Express lane closed.", "Left lane closure.", "Seasonal closure.", "Exit ramp closed.", "Icy spots.", "Traffic impacts."))
     assert rn.read(PAGE.replace("I-70 westbound", "I-70 Westbound"), {}, ad.when("2026-12-24T19:15Z"))["closed"][0]["way"] == "westbound"
+    for name, way in (("", None), (" in both directions", None), (" Both Directions", None), (" Eastbound", "eastbound"), (" Northbound", None)):
+        got = rn.read(PAGE.replace("I-70 westbound:", f"I-70{name}:"), {}, ad.when("2026-12-24T19:15Z"))
+        assert got["closed"][0]["way"] == way and ad.checked(got) == got
+    for name in ("Frontage Road", "Business", "Eastbound Ramp"):
+        assert not rn.read(PAGE.replace("I-70 westbound:", f"I-70 {name}:"), {}, ad.when("2026-12-24T19:15Z"))["closed"], "not our road"
 
 
 def test_every_spot_has_a_place():
@@ -91,6 +96,23 @@ def test_the_command():
             except SystemExit as e:
                 assert e.code == 2
         assert rn.held(out)["cameras"] and rn.held(pathlib.Path(d) / "none") is None
+
+
+def test_the_steps_read_the_roads_for_him():
+    """Aybars, Dec 24 2026: "check it yourself" removes the purpose of the section."""
+    here = pathlib.Path(rn.__file__).parent
+    early, scan = ((here / f).read_text(encoding="utf-8") for f in ("SCAN-EARLY.md", "SCAN.md"))
+    for x in ('"READING COTRIP" in the header of `pipeline/road_now.py`', "python3 pipeline/app_drive.py --out", "never tell him to look", "never guess a level", "`live/road-now.json` if step 4 wrote it",
+              "Closures not known", "[warning](SCAN.md#warnings)"):
+        assert x in early, x
+    assert "READING COTRIP" in rn.__doc__
+    assert "only if its `day` is today" in early
+    page = (here.parent / "app" / "app.js").read_text(encoding="utf-8").lower()
+    assert "check the road" not in page and "before you leave" not in page
+    for s in (early, scan):
+        assert "cotrip.org" not in s and "to open before" not in s and "No program can read" not in s
+    for x in ("never tell him to check a road", "#### Warnings\n", "specific to this situation", "days 4 to 7 included", "Each CHECK BY HAND is fixed the same way, or answered in Data gaps, before the push"):
+        assert x in scan, x
 
 
 if __name__ == "__main__":

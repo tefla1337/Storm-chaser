@@ -1,0 +1,125 @@
+"""python3 pipeline/test_new_runs.py: which jobs new_runs.py starts, and how often. No network."""
+import contextlib
+import datetime as dt
+import io
+import pathlib
+import sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import new_runs as nr  # noqa: E402
+
+A, B = "2026-12-24T00:00Z", "2026-12-24T12:00Z"
+NOW = dt.datetime(2026, 12, 24, 18, 30, tzinfo=dt.timezone.utc)
+
+
+KINDS = ("light", *nr.ENSEMBLES.values())
+
+
+def page(**k):
+    return {"kept": "2026-12-24T17:20Z", "full": True, "rrfs fetched": "2026-12-24T17:11Z", "utah fetched": "2026-12-24T17:11Z", "rrfs saved": "2026-12-24T17:13Z",
+            "utah saved": "2026-12-24T17:19Z", **{x: B for x in ("track", "total", "flow", "snow", "page rrfs", "page utah", "rrfs", "utah", "read", *KINDS)},
+            **{f"page {n}": B for n in KINDS}} | k
+
+
+NEW = {k: B for k in ("track", "upper", "flow", "snow", "rrfs", "utah", *KINDS)}
+
+
+def test_nothing_new_or_nothing_known_starts_nothing():
+    assert nr.due(page(), NEW) == []
+    assert nr.due(page(), {}) == []                                     # no source answered
+    assert nr.due({}, NEW) == []                                        # GitHub didn't
+    assert nr.due(page(snow="2026-12-24T18:00Z"), NEW) == []            # the page is ahead of what a source says
+    for k in page():                                                    # any one part missing, with everything old: no crash
+        nr.due({x: v for x, v in page(**{y: A for y in NEW}, **{"page rrfs": A, "page utah": A}).items() if x != k}, NEW)
+        assert nr.due({x: v for x, v in page().items() if x != k}, NEW) == []
+
+
+def test_the_european_run_comes_in_two_steps():
+    old = page(track=A, total=A)
+    assert nr.due(old, NEW | {"upper": A}) == [("app", "track", B)]     # just in, no upper air yet
+    first = page(full=False, total=A)
+    assert nr.due(first, NEW | {"upper": A}) == []                      # shown so, and still none
+    assert [w[:2] for w in nr.due(first, NEW)] == [("app", "track's upper air"), ("app", "total")]
+
+
+def test_flow_first_and_then_the_page():
+    for n in KINDS:
+        assert nr.due(page(**{n: A, f"page {n}": A}), NEW) == [("flow", n, B)]
+        assert nr.due(page(**{f"page {n}": A}), NEW) == [("app", n, B)]
+
+
+def test_utah_pictures_go_through_three_jobs():
+    old = {"utah": A, "read": A, "page utah": A}
+    assert nr.due(page(**old), NEW) == [("plumes", "utah", B)]
+    assert nr.due(page(**old | {"utah": B}), NEW) == [("keep_runs", "utah", B)]
+    held = old | {"utah": B, "read": B}
+    assert nr.due(page(**held), NEW) == []                              # the page had that save, and couldn't use it
+    assert nr.due(page(**held | {"utah saved": "2026-12-24T18:25Z"}), NEW) == [("app", "utah", B)]
+    old = {"rrfs": A, "page rrfs": A}
+    assert nr.due(page(**old), NEW) == [("plumes", "rrfs", B)]
+    held = {"page rrfs": A, "rrfs fetched": "2026-12-24T18:22Z"}
+    assert nr.due(page(**held), NEW) == [("rrfs_save", "rrfs", B)]
+    assert nr.due(page(**held | {"rrfs saved": "2026-12-24T18:25Z"}), NEW) == [("app", "rrfs", B)]
+    assert nr.due(page(**held | {"rrfs saved": "2026-12-24T18:25Z", "kept": "2026-12-24T18:25Z"}), NEW) == []
+
+
+def test_a_run_is_asked_for_twice_at_most():
+    asked, w, at = {}, [("app", "track", B), ("app", "total", B), ("flow", "light", B)], lambda m: NOW + dt.timedelta(minutes=m)
+    assert nr.pick(w, asked, at(0)) == {"app": [f"track {B}", f"total {B}"], "flow": [f"light {B}"]}       # one start a job
+    assert nr.pick(w, asked, at(4)) == {}
+    assert nr.pick(w + [("app", "snow", B)], asked, at(8)) == {"app": [f"snow {B}"]}
+    assert list(nr.pick(w, asked, at(30))) == ["app", "flow"]
+    assert nr.pick(w, asked, at(90)) == {}
+
+
+def test_utah_is_asked_only_for_runs_newer_than_ours():
+    asked, was = [], nr.utah_posted
+    nr.utah_posted = lambda p, r: asked.append(f"{r:%d%H}") or f"{r:%d%H}" != "2412"
+    try:
+        now = dt.datetime(2026, 12, 24, 17, 30, tzinfo=dt.timezone.utc)
+        assert nr.utah_newest("rrfs", now, "2026-12-24T00:00Z") == "2026-12-24T06:00Z" and asked == ["2412", "2406"]
+        assert nr.utah_newest("rrfs", now, "2026-12-24T06:00Z") == "2026-12-24T06:00Z"
+        asked.clear()
+        assert nr.utah_newest("ens", now, "2026-12-24T00:00Z") == "2026-12-24T00:00Z" and asked == []       # 12z can't be up yet
+    finally:
+        nr.utah_posted = was
+
+
+def test_a_source_that_fails_is_left_out():
+    real = nr.am.newest_single, nr.am.newest_flow, nr.am.newest_snow, nr.al.newest, nr.utah_newest, nr.ff.model_run
+    boom = lambda *a, **k: 1 / 0
+    try:
+        nr.am.newest_single = nr.am.newest_flow = nr.am.newest_snow = nr.al.newest = nr.utah_newest = boom
+        nr.ff.model_run = lambda k: NOW if k == "ncep_gefs05" else None
+        with contextlib.redirect_stdout(io.StringIO()) as said:
+            assert nr.posted(NOW, page()) == {"American": "2026-12-24T18:30Z"}
+        assert "track: ZeroDivisionError" in said.getvalue() and "European: OSError" in said.getvalue()
+    finally:
+        nr.am.newest_single, nr.am.newest_flow, nr.am.newest_snow, nr.al.newest, nr.utah_newest, nr.ff.model_run = real
+
+
+def test_a_job_already_going_is_not_started_again():
+    real, state, asked = (nr.api, nr.holds, nr.posted), {}, []
+
+    def api(path, data=None, raw=False):
+        asked.append(path)
+        return {"workflow_runs": [{"status": "completed", "event": "push"}, {"status": "in_progress", "event": "pull_request"}, *state.get(path.split("/")[2], [])]}
+    nr.api, nr.holds, nr.posted = api, lambda: page(track=A, light=A), lambda now, have: NEW
+    try:
+        def look():
+            with contextlib.redirect_stdout(io.StringIO()) as said:
+                nr.main(["--once"])
+            return said.getvalue()
+        assert "would start app: track" in look() and "would start flow: light" in look()
+        state["app.yml"] = [{"status": "queued", "event": "workflow_run"}]
+        assert "start app" not in look() and "would start flow: light" in look()
+        assert not any("dispatches" in x for x in asked)
+    finally:
+        nr.api, nr.holds, nr.posted = real
+
+
+if __name__ == "__main__":
+    for name, f in list(globals().items()):
+        if name.startswith("test_"):
+            f()
+            print("ok", name)

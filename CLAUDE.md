@@ -8,7 +8,7 @@ destinations: Alta/Snowbird and Jackson Hole (Targhee only once a Jackson trip i
 ## Before any forecast or chase discussion (tiered read; Aybars, Dec 17 2026)
 Read what the question needs, not everything. The scheduled scan keeps its own list (`pipeline/SCAN.md` §1).
 0. **Always:** `playbook/decide.md` (the one-page front door); `DECISIONS.md` (the two newest dates; search
-   the rest for the topic before proposing anything); the newest brief in `live/briefs/`; `live/season-*.md`;
+   the rest for the topic before proposing anything); `live/overview.md` and `live/states.md`; `live/season-*.md`;
    the current call in any open (unverified) `live/` file for the region asked about.
 1. **A storm call or a brief:** add `playbook/method.md` (follow it), `playbook/chase-rules.md`, the
    region's `playbook/sites/` file, `playbook/patterns.md` and `playbook/model-trust.md` (the lead-time table
@@ -105,7 +105,7 @@ second copy, delete it rather than update it.
 | Tiers, bars, notice, rule ladder, size limits | `ROADMAP.md` (`decide.md` keeps its one-page table for the call) |
 | What Aybars decided | `DECISIONS.md` |
 | Clock times, schedules, what each run reads and writes | `pipeline/SCAN.md`, `pipeline/SCAN-EARLY.md`, `pipeline/REVIEW.md` |
-| Each state's current reasoning, ski quality and sources (our amounts: `live/forecasts.csv`) | `live/states.md` (through Jan 2 2027 the brief is assembled from it) |
+| Each state's current reasoning, ski quality and sources (our amounts: `live/forecasts.csv`) | `live/states.md` |
 | Why a scan step exists, past incidents, the method-version log | `pipeline/SCAN-NOTES.md` (not part of the scan's read) |
 | What's built and how it's triggered | `pipeline/README.md` |
 | Open problems and proposals | `IMPROVE.md` |
@@ -131,4 +131,4 @@ Project's chats to it, over any older text pasted into the Project. Don't ask Ay
   `live/_template.md`, and verified after. Verified logs feed lessons back into the playbook.
 - Past storm cycles go in `cases/<region>/` using `cases/_template.md`; follow `cases/HOW-TO-HARVEST.md`.
 - Store rules and short paraphrased notes from OpenSnow and blog posts, never copies of posts.
-- Lead briefs with GO / WATCH / SKIP; length is whatever the day needs, quiet days included (`pipeline/SCAN.md` §3.1).
+- Lead messages with GO / WATCH / SKIP; length is whatever the day needs, quiet days included (`pipeline/SCAN.md` §3.1).

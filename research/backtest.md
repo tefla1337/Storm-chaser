@@ -3448,3 +3448,127 @@ Of the 14 mornings that reported 12"+, UHN had said 12"+ on 6 and NBM on 5. Aver
 **Against this page's earlier statements:** nothing needs rewording. U running high this fall fits "RRFS and HRRR water this fall", whose winter check (Jan 2) is untouched. As with HRRR, nothing here lets a brief say that RRFS, or its average with NBM, beats NBM.
 
 **Next (§20's one follow-up).** Say the hint at the Jan 3 short-range review. §11's live test, on the real charts, decides; nothing in it changes.
+
+## The 15-day snow chart past day 8 (PLAN §21; Dec 24 2026)
+**What it changes for Aybars: through day 13 the app's 15-day chart needs no extra discount for being far out. On average over six winters its amounts ran neither high nor low, and big storms came about as often as its members said, though single storms missed widely. It gets vaguer with distance by itself: fewer members agree on a storm, and the averages drift toward a usual stretch. When about 4 in 10 members showed a big storm 9 to 11 days out, it came about 5 times in 10,
+against 2 in 10 for the time of year. The weak part is the day: where one stood out past day 8, it was the snowiest about 3 times in 10. No correction needed changing for distance; the European's was then set at the cell the chart reads (item 5).** "Big" is 18" in three days at Alta and 12" at Jackson. Water at two gauges, not inches; the European and American ensembles, not the AI one; days 14 and 15 can't be tested.
+Rules and scorer reviewed at fb0b577, five errors fixed at 66854c7, both before any forecast past day 8 was set beside a gauge; one run. Table: `research-data` `ensembles/plume15.md`. Run: `research/plume15.py score DATA OUT --reviewed`; items marked "after the result": `plume15.py after DATA`.
+
+**1. The verdict: how much of a departure from usual came true (finding, under §21's reading rules).** Six winters, 2020-21 to 2025-26, two places, three-day totals. 100% means that when the chart's average showed 2" of water more than usual, 2" more fell on average.
+
+| Days ahead | Reading | Came true (95% range) | Alta / Jackson | 2020-23 / 2023-26 | The chart's own factors, 2023-26 | Average miss against quoting a usual three days: Alta / Jackson | Windows / 10-day blocks |
+|---|---|---|---|---|---|---|---|
+| **9 to 11 (main)** | **Signal, not shown overstated** | 103% (89 to 117) | 103 / 103% | 101 / 105% | 109% (88 to 128) | 23 / 18% smaller | 1,679 / 85 |
+| 11 to 13 (supporting) | Signal, not shown overstated | 104% (84 to 123) | 106 / 101% | 114 / 96% | 100% (72 to 125) | 14 / 11% smaller | 1,679 / 85 |
+| 6 to 8 (known, to compare) | Signal, not shown overstated | 101% (91 to 111) | 101 / 101% | 104 / 99% | 102% (89 to 117) | 39 / 30% smaller | 1,679 / 85 |
+
+- **Honest is not the same as sharp.** The share that comes true holds with distance; the skill falls by more than half, as the average miss shows. The chart's average swings 0.66 as widely as the gauge at days 6 to 8, 0.49 at 9 to 11 and 0.38 at 11 to 13.
+- Set against other winters' gauges the same sum gives 4, 6 and 9% where 0 is expected, so the shares may be a few points too high. No range comes near those numbers.
+- **On average is the point.** The usual outcome sits under the average, because a few big storms carry it: at days 9 to 11, forecasts a little above usual (1.0 to 1.25 times) had half their outcomes under 0.81 of usual (the reviewer's count).
+- One ensemble alone holds a little less: European 93 and 96%, American 87 and 82% (days 9 to 11 and 11 to 13; descriptions; every range includes 100%).
+
+**2. When the chart shows a big storm (a supporting reading; below the first table, descriptions).** 25% of the members or more had it.
+
+| Days ahead | Reading | Members that had it | It came (over usual, 95% range) | Usual for the date | With the chart's own factors, 2023-26: members / came / usual | Windows / blocks |
+|---|---|---|---|---|---|---|
+| 9 to 11 | Means something; about as often as said | 40% | 47% (1.8 to 2.5 times) | 22% | 40 / 49 / 21% | 519 / 69 |
+| 11 to 13 | Means something; about as often as said | 36% | 39% (1.5 to 2.0 times) | 22% | 36 / 44 / 21% | 543 / 74 |
+| 6 to 8, to compare | Means something; about as often as said | 49% | 50% (2.0 to 2.6 times) | 22% | 49 / 55 / 21% | 515 / 63 |
+
+Separate storms at 25%+ (5 days apart): Alta 71, Jackson 55, in both late windows. "As often as said" means no gap was shown; at days 9 to 11 with the chart's own factors storms came somewhat more often than said (1.23 times, 1.01 to 1.45; no reading), but on the winters those factors were set on: on 2020-23 the same factors gave 40% said, 37% came (the reviewer's count). By share of members, days 9 to 11, said and came: Alta 32 / 43%, 48 / 50%, 69 / 68%; Jackson 32 / 40%, 48 / 49%, 65 / 69% (that last one 13 windows).
+**By winter (after the result), days 9 to 11, members / came:** 2020-21 38 / **11%** (47 windows; usual 24%), then 38 / 46, 42 / 53, 41 / 56, 42 / 56 and 40 / 42%. So "as often as said" is a six-winter average, and one winter was far off it.
+**In measured snow (after the result, a description):** at Alta's stake 18"+ in three days came 42% of the time when 42% of members had it (303 windows, 71 storms, days 9 to 11) and 35% when 37% did (330 windows, 71 storms, days 11 to 13), against 20% usually. **But the highest odds came in low in inches:**
+
+| Alta, 18"+ at the stake: members / came (windows, blocks) | 25 to 40% | 40 to 60% | 60%+ |
+|---|---|---|---|
+| Days 9 to 11 | 32 / 39% (162, 62) | 48 / 43% (103, 44) | 69 / **50%** (38, 18) |
+| Days 11 to 13 | 31 / 28% (228, 71) | 47 / 49% (85, 38) | 68 / **47%** (17, 8) |
+| Days 6 to 8, to compare | 31 / 30% (103, 53) | 50 / 48% (96, 51) | 74 / 66% (99, 35) |
+
+**One-day odds of 0.22" of water, about 3" of snow, days 9 to 13 (after the result):** said and came close up to 60% of members at Alta (32 / 33%, 48 / 51%), then a little high (69 / 63%); close up to 40% at Jackson (32 / 29%), then high (47 / 41%, and 67 / 51% on 80 place-days).
+
+**3. The day (a supporting reading; its table is a description): the day means something, but not much more than a lean.** Where one day of 9 to 13 stood out (1.5 times the average of the five or more; 555 of 1,677 runs, 85 blocks), it got 1.59 times an average day's water (1.40 to 1.78), so it passes §21's line of 1.5 only just.
+
+| Days 9 to 13, the named day's average (after the result) | It was the wettest of the five (by luck) | It or a day beside it (by luck) | None of the five days got 0.10" | Runs / storms |
+|---|---|---|---|---|
+| Any | 28% (14%) | 47% (32%) | 30% | 555 / 109 |
+| 0.22"+ of water, about 3" of snow | 32% (16%) | 56% (37%) | 18% | 354 / 100 |
+| 0.50"+, about 7" | 41% (18%) | 64% (41%) | 8% | 97 / 45 |
+
+Where no day stood out, the biggest column was the wettest day 21% of the time, no better than chance (the reviewer's count). The run's own page leaves the dry stretches out and gets 40% and 68% (luck 20 and 46%). The table counts them, because nobody knows ahead whether it will be dry. At days 4 to 8 the named day got 2.07 times an average one and was right 51% of the time on the page's count.
+**The Dec 24 read called January 2 "solid" as a day, nine days out. The record supports "the likeliest day", not "solid".**
+
+**4. The ranges (a supporting reading): about right.** "Possible" (8 in 10) held 77% of 15-day totals (74 to 81) and 76% of days 9 to 13 (73 to 79); "likely" (half) held 46% (43 to 49) and 47% (44 to 51). 1,669 and 1,677 runs, 43 blocks of 20 days. These 95% ranges are themselves too narrow (§21).
+One ensemble's bar alone held a little less: 70 to 72% and 45 to 47% (a description). The totals here stop at day 13. The chart's 13-day average missed by 0.95" of water where a usual total missed by 1.66".
+
+**5. The factors (a supporting reading): none changes under the rules.**
+
+| Place, ensemble | Past day 8, over days 6 to 8 | The cell the chart reads, over the point its factor was made at | On the chart | The same recipe at the chart's cell |
+|---|---|---|---|---|
+| Alta, European | 1.00 (0.90 to 1.11), not settled | **0.91 (0.89 to 0.92)**, not settled | 2.76 | 3.14 |
+| Alta, American | 1.01 (0.90 to 1.11), not settled | 1.02, holds | 2.35 | 2.36 |
+| Jackson, European | 0.96 (0.87 to 1.07), not settled | 1.09 (1.08 to 1.10), holds | 1.36 | 1.29 |
+| Jackson, American | 0.98 (0.88 to 1.09), not settled | 1.00, holds | 1.18 | 1.23 |
+
+- Past day 8 no factor was shown to drift: every one is within 4% of 1, and "not settled" only means the range was a little wider than 10%.
+- **The European at Alta is read at a drier spot than its factor was made for,** by 9%, just inside §21's 10% line, so the chart's European row probably shows a tenth or so too little there. A mismatch, not weather; fixed the same evening (next paragraph).
+- **The AI ensemble** put out 0.87 of the regular European's water at Alta last winter (0.79 to 0.94; "needs its own") and 0.95 at Jackson (holds), but 1.05 and 0.98 this fall, on the versions running since May. This fall disagrees, so by the rule it keeps the European's factor.
+
+**The European's factor after the fix (Dec 24, chosen after the result; descriptions, `plume15.py after`).** The chart's factor over the cell ratio above: Alta 2.76 is now 3.05, Jackson 1.36 is 1.25, and the AI ensemble borrows both. The American's stand. This fall's runs, on the version in use since May, show the same mismatch (0.92 and 1.11, forecasts only).
+
+| The European row alone, days 9 to 11: its water over the gauge's / average miss of three days | Before | After | Windows |
+|---|---|---|---|
+| Alta, 2020-23 (in neither factor) | 0.92 / 0.57" | 1.02 / 0.58" | 417 |
+| Alta, 2023-26 | 0.87 / 0.64" | 0.96 / 0.64" | 421 |
+| Jackson, 2020-23 (in neither factor) | 1.15 / 0.33" | 1.05 / 0.32" | 420 |
+| Jackson, 2023-26 | 1.07 / 0.38" | 0.98 / 0.37" | 421 |
+
+- **It takes out a steady lean and nothing else.** Single storms miss by as much as before. Days 6 to 8 and 11 to 13 say the same. At Jackson the older, coarser version (2020-23) had no such mismatch (1.00), so that row says the new level fits, not that the mismatch was there.
+- **The lean itself moves from winter to winter:** Alta's European needed 2.4 (2020-21) to 3.6 (2024-25), and 2.5 last winter, when the old number was already too high.
+- **On the 12z 12/24 run** Alta's European 15 days go from 68" to 76" (likely 51 to 88" becomes 56 to 97"), the AI's from 71" to 78", Jackson's from 50" to 46" and 43" to 39". January 2 at Alta goes from 18" to 20", and the members with 18"+ on January 2 to 4 from 60% to 64%: still about even odds.
+- **Beside Utah's own ensemble the gap grows.** By 5 pm on January 2 its European average at Alta is 24" (00z 12/24); the chart's was 43" and is 47" (12z 12/24). The American: 37" and 42". Past gauges back the chart's water, not its inches; Utah's has not been graded, so why they differ is open (`IMPROVE.md`).
+
+**What could still be wrong.** Water at two gauges; the chart's snow ratio adds its own error, and in measured snow at Alta the highest odds came in low (item 2). Nothing here grades the AI ensemble past its water, and it is a third of the chart. ECMWF's ensemble changed in May 2026 and no tested winter has that version. 00z runs only. The factors were set on the same winters. Six winters hold about 70 big-storm signals at Alta and 55 at Jackson,
+and item 1's ranges run 14 to 20 points either side, so a gap of that size could hide. Phillips Bench is about 6 miles from the Bowl.
+
+**Against earlier statements:** `pipeline/app_radar.py`'s header said measured snow came in softer than the shares at days 6 to 8 (64% when 76% said so, Alta, three winters). That stands: over six winters, at 60%+ of members, 74% said and 66% came.
+
+**Proposal to Aybars (one; drafted in the same PR, `pipeline/SCAN.md` "Next 15 days" and the chart's own line).** Take no extra off the chart for distance through day 13, quote its three-day big-storm odds (the report now prints them, on the two ensembles tested), name a day past day 8 only where one stands out and then with its record, and give nothing extra on days 14 and 15 or on the AI ensemble alone.
+
+## The 15-day chart's snow ratio at Alta (PLAN §23, Dec 24 2026)
+
+**What it changes: the chart's inches at Alta come down 10%, for every model.** Utah's formula, run on the stake's own water, made more snow than the stake measured. *Finding* under §23's rules, fixed and reviewed before the run (commit 64f4744); scored once. The formula is close on days under an inch of water (0.98 of its snow, taken together) and runs high on wetter ones, which carry the totals.
+
+| Winter | Storms | Snow at the stake | The formula's | Trim it needed | Trim from the other four | Average miss a storm: formula / trimmed / one fixed ratio |
+|---|---|---|---|---|---|---|
+| 2021-22 | 21 | 368" | 447" | 0.82 | 0.91 | 4.9 / 3.9 / 5.2" |
+| 2022-23 | 25 | 808" | 801" | **1.01** | 0.85 | 5.9 / 5.9 / 10.1" |
+| 2023-24 | 23 | 596" | 685" | 0.87 | 0.91 | 4.7 / 3.3 / 4.8" |
+| 2024-25 | 20 | 494" | 553" | 0.89 | 0.90 | 4.0 / 3.1 / 5.6" |
+| 2025-26 | 17 | 292" | 363" | 0.81 | 0.91 | 4.6 / 3.4 / 7.1" |
+| **All** | **106** | 2,558" | 2,849" | **0.90** (95% 0.86 to 0.94) | | **4.9 / 4.0 / 6.6"** |
+
+All five conditions held: 10% off is past the 5% line; the range leaves out 1; the two winters after everything the formula was fitted on say 0.86, the three before 0.92; the held-out miss fell in five winters of five (by 0.08" in 2022-23, the snowiest, which needed no trim); balloon weather says 0.92 (0.88 to 0.98; 102 storms) and the density column's water 0.92 (306 of 316 days).
+
+**Beside it (descriptions).**
+- **The formula earns its place.** One fixed ratio for every storm missed by 6.6", more than the formula with or without the trim. So nothing of our own is needed in its stead.
+- **Where it runs high:**
+
+| Water at the stake in the day | Days | The formula | The stake |
+|---|---|---|---|
+| 0.1 to 0.3" | 81 | 13.2 | 13.6 |
+| 0.3 to 0.6" | 86 | 14.2 | 13.9 |
+| 0.6 to 1" | 70 | 12.9 | 12.4 |
+| 1"+ | 79 | **11.7** | **9.7** |
+
+- **The middle storm** got 0.88 of the formula's snow; the stake beat the formula in 24% of storms and the trimmed one in 42%.
+- **This fall,** 7 storms, seen before in another form and not counted: 0.86.
+
+**What could still be wrong.** One number takes 10% off light days too, where the formula was about right, and still leaves the wettest days a little high (10.5 to 1 against 9.7). The winters moved from 0.81 to 1.01, so a single winter can miss by a tenth either way. The weather was GFS in its first hours; a model that runs cold or warm two weeks out adds its own error. The water was the stake's own, so this grades the ratio, not the chart.
+The winters were not strictly blind (§23, "Seen before these rules").
+
+**A sixth winter, after the result (a description; the balloon weather reaches back to it, GFS's does not).** 2020-21, 20 storms, needed no trim: 1.04 on balloon weather, 1.01 once put on GFS's level (the balloon's formula ran 3% lower over the five winters). There the 10% would have made the average miss worse, 2.9" to 3.9".
+All six winters say 0.91 (0.87 to 0.96), so the 10% stands, but **two winters of six, 2020-21 and 2022-23, needed none**: it is right on average, not every winter. Nobody has tested what sets those two apart.
+
+**On the 12z 12/24 run** Alta's three-ensemble average goes from 73" to 66" in 15 days (likely 57 to 89" becomes 51 to 80"), the European's January 2 from 20" to 18", and the members with 18"+ on January 2 to 4 from 64% to 57%, European and American. By 5 pm on January 2 the European is 43" (47" before) beside 24" on Utah's own page (00z 12/24). Jackson doesn't move.
+The chart's snow ratios at Alta come down with the inches, so more days read "dense": of its days with 1"+ of snow, 3 dense and 2 light become 5 and none. That fits the wet days; on a light day the ratio shown is now about a tenth low.

@@ -384,9 +384,7 @@ with tempfile.TemporaryDirectory() as tmp:
 utc = lambda s: REAL.fromisoformat(s + "+00:00")   # noqa: E731
 mark = lambda day, more="": f"# Overview\n\n## Overall ({day}{more})\nSnow.\n\n## AI and regular European (2027-01-09, run x)\n"   # noqa: E731
 PMARK = ", afternoon"
-check(cf.check_updates(None, utc("2027-01-05T04:40:00")) == ([], []), "alert: silent while the start is unset")
-sf.STANDING_START = START
-check(cf.check_updates(None, utc("2027-01-03T16:40:00")) == ([], []), "alert: silent before the first update is due")
+check(sf.STANDING_START is None and cf.check_updates(None, utc("2026-12-25T19:59:00")) == ([], []), "alert: silent before the first update is due; it does not wait for the start")
 for when, text, bad in (("2027-01-03T20:10:00", mark("2027-01-02", PMARK), True), ("2027-01-03T20:10:00", mark("2027-01-03"), False),           # 1:10 pm MST: the 10 am one
                         ("2027-01-04T04:40:00", mark("2027-01-03"), True), ("2027-01-04T04:40:00", mark("2027-01-03", PMARK), False),           # 9:40 pm: the 5:15 pm one
                         ("2027-01-04T16:40:00", mark("2027-01-03"), True), ("2027-01-04T16:40:00", mark("2027-01-03", PMARK), False),           # 9:40 am the next day
@@ -394,5 +392,4 @@ for when, text, bad in (("2027-01-03T20:10:00", mark("2027-01-02", PMARK), True)
                         ("2027-01-04T04:40:00", None, True), ("2027-01-04T04:40:00", "# Overview\n", True)):
     check(cf.check_updates(text, utc(when))[1] == (["written update"] if bad else []), f"alert at {when}Z: {'fails' if bad else 'ok'}")
 check("none for 2027-01-03 5:15 pm; the newest is 2027-01-03 10 am" in cf.check_updates(mark("2027-01-03"), utc("2027-01-04T04:40:00"))[0][0], "it names the missing update")
-sf.STANDING_START = None
 print("standing forecast: all checks passed")

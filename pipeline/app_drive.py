@@ -14,7 +14,7 @@ MEASURED  Colorado DOT's own pavement sensors, through Iowa State's public archi
           The archive's names for the sensors numbered 069 to 191 are out of date; the places here are by their coordinates, which match the National Weather
           Service's current list. No sensor sits on Berthoud Pass, Loveland Pass, at Floyd Hill, the Eisenhower Tunnel itself, Winter Park, Keystone or A-Basin. Those are ESTIMATED from the
           two sensors either side ("beside") and the spot's own forecast, and marked "estimated"; "now" is then the first of the two that reads.
-LOOKED AT Colorado's road reports and road cameras, from live/road-now.json (road_now.py: read in the browser on Aybars's PC; SCAN-EARLY.md gets that step with the GO-day page). Where
+LOOKED AT Colorado's road reports and road cameras, from live/road-now.json (road_now.py: read in the browser on Aybars's PC; SCAN-EARLY.md step 4). Where
           there is one it stands in for the sensors ("look"; of several, the worst), and the forecast is laid on top: more snow on the way still raises it. A sensor there or beside it that has
           turned snowy since is believed over it. Snow or icy spots the state still lists count for LISTED hours after its time stamp, wet and dry for CARRY; none once the list itself is CARRY old.
 SNOWING   Whether snow is falling now at the seven airports around Denver, as they report it ("air").
@@ -122,7 +122,7 @@ TRIPS = {
     "SCEC2-tunnel": ("A-Basin", "through the tunnel and Keystone, when Loveland Pass is closed", WEST + [("tunnel", 60), ("silverthorne", 67), ("keystone", 80), ("abasin", 92)])}
 # the roads each trip uses, by the state's miles, and which way is up
 LEGS = {"CABTP": [("I-70", 231, 275, "westbound"), ("US 40", 231, 259, "westbound")], "CO070": [("I-70", 194, 275, "westbound")],
-        "SCEC2": [("I-70", 213, 275, "westbound"), ("US 6", 222, 230, "westbound")], "SCEC2-tunnel": [("I-70", 204, 275, "westbound"), ("US 6", 208, 219, "eastbound")]}
+        "SCEC2": [("I-70", 213, 275, "westbound"), ("US 6", 222, 230, "westbound")], "SCEC2-tunnel": [("I-70", 204, 275, "westbound"), ("US 6", 208, 222, "eastbound")]}
 FIELDS = {"snow": ("ASNOW", "surface", "total"), "temp": ("TMP", "2 m above ground"), "gust": ("GUST", "surface"), "vis": ("VIS", "surface")}
 # "road": app_light.py remembers a point's grid cell by its name, and app_wind.py has a "copper" on the summit
 POINTS = {"road " + k: {"lat": v[2], "lon": v[3]} for k, v in SPOTS.items()}
@@ -354,14 +354,28 @@ def expect(k, x, sensors, looked, air, passed, up):
     return level
 
 
-def shut(got, code, leave, up):
-    """A sentence on each closure along a trip, in its direction, from a list read on the day of the drive. "Was" when the list is over CARRY hours old by then."""
+def checked(got):
+    """A COtrip reading whose closures can be used, as it came; raises for any other."""
+    when(got["read"])
+    if not isinstance(got["closed"], list):
+        raise ValueError("closures aren't a list")
+    for x in got["closed"]:
+        when(x["at"])
+        if not (isinstance(x["road"], str) and x["way"] in (None, "eastbound", "westbound") and x["from"] <= x["to"] + 0.0):
+            raise ValueError(f"a closure that can't be read: {x}")
+    return got
+
+
+def shut(got, code, leave, up, now):
+    """A sentence on each closure along a trip, in its direction, from a list read on the day of the drive. "Was" when the list is over CARRY hours old by then, or by now."""
     out = []
     for x in got["closed"] if got and when(got["read"]).astimezone(MT).date() == leave.date() else ():
         for name, low, high, way in LEGS[code]:
             against = {"westbound": "eastbound", "eastbound": "westbound"}[way] if up else way
+            if code == "SCEC2-tunnel" and name == "US 6" and x["from"] >= 219 and x["to"] > 224:
+                continue                         # Loveland Pass's own row, from below A-Basin over the top: this is the way around it
             if x["road"] == name and x["from"] < high and x["to"] > low and x["way"] != against:
-                old = leave - when(got["read"]) > CARRY * H
+                old = max(leave, now) - when(got["read"]) > CARRY * H
                 out.append(f"{name} {'was' if old else 'is'} closed{' ' + x['way'] if x['way'] else ''} from milepost {x['from']:g} to {x['to']:g}, as of {stamp(when(got['read'] if old else x['at']), leave)}. ")
     return "".join(out)
 
@@ -384,9 +398,9 @@ def clock(t):
 
 
 def stamp(t, day):
-    """A clock time with am or pm, and "yesterday" when it isn't the day of `day`."""
-    x = t.astimezone(MT)
-    return f"{clock(t)} {'am' if x.hour < 12 else 'pm'}" + ("" if x.date() == day.astimezone(MT).date() else " yesterday")
+    """A clock time with am or pm, and its day when it isn't the day of `day`."""
+    x, ago = t.astimezone(MT), (day.astimezone(MT).date() - t.astimezone(MT).date()).days
+    return f"{clock(t)} {'am' if x.hour < 12 else 'pm'}" + {0: "", 1: " yesterday"}.get(ago, f" on {x:%b} {x.day}")
 
 
 def spread(names, places):
@@ -443,7 +457,7 @@ def trip(code, route, leave, up, hours, sensors, now, looked=None, air=None, loo
         spots.append({"spot": k, "name": SPOTS[k][0], "at": am.iso(t), "clock": clock(t), "snow": x and x["snow"], "last3": x and x["last3"], "hi": x and x["hi"], "temp": x and x["temp"], "gust": x and x["gust"],
                       "vis": x and x["vis"], "falling": x and falling(x["snow"]), "road": expect(k, x, sensors, looked, air, t, up),
                       "look": look and look["level"], "looked": look and look["at"], "own": k in OWN, "estimated": up and k not in OWN and not look, "fresh": bool(read or look)})
-    return {"leave": am.iso(leave), "leaveClock": clock(leave), "arrive": am.iso(leave + dt.timedelta(minutes=total)), "spots": spots, "says": shut(look_all, code, leave, up) + says(spots, [SPOTS[k][0] for k, _ in route], up, leave - now > (CARRY - 1) * H, leave)}
+    return {"leave": am.iso(leave), "leaveClock": clock(leave), "arrive": am.iso(leave + dt.timedelta(minutes=total)), "spots": spots, "says": shut(look_all, code, leave, up, now) + says(spots, [SPOTS[k][0] for k, _ in route], up, leave - now > (CARRY - 1) * H, leave)}
 
 
 def denver(hours, day, air=None):
@@ -516,7 +530,7 @@ def drive(out, now, sensors=ask, wait=0, sky=None, seen=None):
         problems.append(f"airports not read: {type(e).__name__}: {e}"[:200])
     try:
         listed = (seen or rn.held)()
-        listed = listed if listed and when(listed["read"]) <= now and isinstance(listed["closed"], list) else None    # its closures stand all day, as "was closed"
+        listed = listed if listed and when(checked(listed)["read"]) <= now else None    # its closures stand all day, as "was closed"
         got = listed if listed and now - when(listed["read"]) <= CARRY * H else None
         looked, state = rn.looks(got), got and {k: got[k] for k in ("read", "source", "closed", "law")}
     except Exception as e:  # noqa: BLE001

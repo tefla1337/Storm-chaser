@@ -19,7 +19,7 @@ Rules:
 - Counts in `cases/INDEX.md` are generated; never type one into prose.
 - Run `python3 cases/lint_cases.py`; it must exit 0.
 - Commit on the branch the brief names. The coordinator spot-checks (1 case in 5 in full) and lands it on
-  `main` after the day's brief is there. Never push `main` yourself.
+  `main` after the day's 10 am update is there. Never push `main` yourself.
 
 Final report: the case file path; sources read; what you could not find; lint exit code; proposed
 playbook changes with their evidence tags.

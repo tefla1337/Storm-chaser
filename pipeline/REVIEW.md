@@ -13,16 +13,16 @@ to be Aybars's advocate and the system's critic, not its defender.
    ChatGPT also reviews the project (Dec 13, CLAUDE.md "Working with ChatGPT"): read open
    `(ChatGPT, …)` items in `IMPROVE.md` and build on them or disagree with evidence; don't file duplicates.
 2. Everything changed since the last review: `git log --since` the date in the last `## Review` entry
-   of `IMPROVE.md` (or 4 days), the briefs and radar lines in that window, any `live/` calls opened,
+   of `IMPROVE.md` (or 4 days), the saved updates in that window (`live/updates/`; through Dec 24 2026 the briefs), any `live/` calls opened,
    updated or verified, and playbook diffs.
 3. The scorecard (obs branch, `latest/scorecard.md`): range hit rate vs ~80%, bias, us vs NBM,
    storms with no forecast logged. This is the main accuracy evidence.
-4. Scheduled-run health: did the daily brief appear every day? Any data gaps repeated two days running?
+4. Scheduled-run health: did both updates come in every day (`live/updates/`)? Any data gaps repeated two days running?
    Generated branches fresh (`flow`, `plumes`, `obs`, `climo`)?
 
 ## Judge
 Check the work against what Aybars asked for, and say plainly where it falls short:
-- **The decision first.** Did every brief lead with GO/WATCH/SKIP and the best window? Was any storm
+- **The decision first.** Did every update put a GO or new WATCH first, with the best window? Was any storm
   filtered out by a rule when its own evidence was strong (a missed WATCH is worse than a cancelled one)?
 - **Lead time.** Did Tier 1–2 candidates surface at 5–7 / 4–5 days?
 - **Accuracy.** Verified calls this period: range hit, confidence calibration, who was right. Which
@@ -82,7 +82,7 @@ The author proposes the level in the PR body (`Review: full` or `Review: light`,
 reviewer checks that line first and moves a light PR to full if any line of the diff qualifies. When in doubt, full.
 - **Full review (Mode B, ChatGPT; Mode C with a Claude reviewer on a different model where Aybars asks for it):**
   anything that touches a rule card or `playbook/`; a definition (what is scored, against what, at which point,
-  on which clock, from which run); a scorer's design; a findings page; a number Aybars acts on in a brief;
+  on which clock, from which run); a scorer's design; a findings page; a number Aybars acts on in an update;
   `ROADMAP.md`, `pipeline/SCAN.md`, this file, `CLAUDE.md`, `research/PLAN.md`; `pipeline/obs.json`,
   `flow.json`, `plumes.json` or any other file that sets points, stakes, runs or clocks. Title
   `[SC review] ChatGPT: …` (or `Self:` under Mode C). Two Claude revisions at most.
@@ -94,7 +94,7 @@ reviewer checks that line first and moves a light PR to full if any line of the 
   `tests` workflow runs on PRs (`TODO.md` A), the reviewer runs `pipeline/test_*.py` at the head and posts the
   exit codes.
 - **Dry run first, both levels (Aybars, Dec 21 2026):** before he is asked to merge, the change is run on a real recent case
-  and the PR says what happened; for a change to the scan or the brief, that is a full dry run of the latest brief.
+  and the PR says what happened; for a change to the updates, that is a full dry run of the latest one.
 - **Bundle:** a run, its reading and the `TODO.md`/`IMPROVE.md` update go in one PR, not three.
 - **Author checklist for findings wording (before asking for review).** Cuts most second rounds:
   1. Every number has its n beside it (site-days and independent storms where they differ).
@@ -106,7 +106,7 @@ reviewer checks that line first and moves a light PR to full if any line of the 
 ## Mode A: `[SC review] Claude: …` (ChatGPT's work, Claude reviews)
 - Skip if a comment beginning `[Claude review]` already names the current full head SHA.
 - Review the diff, or the main commit it refers to, independently. Read recent main, `ROADMAP.md`,
-  `DECISIONS.md`, `TODO.md`, `IMPROVE.md`, the current `live/season-*.md`, the briefs and verification logs
+  `DECISIONS.md`, `TODO.md`, `IMPROVE.md`, the current `live/season-*.md`, the saved updates and verification logs
   that bear on it, and the `obs` scorecard. Judge on primary evidence: decision quality (ski quality, missed
   windows, wasted travel), scoring integrity, reliability. Check it against `DECISIONS.md`. Don't run the code
   under review; don't change files or branches.
@@ -161,7 +161,7 @@ reviewer checks that line first and moves a light PR to full if any line of the 
     review that claims a new error gets one `Claude:` reply and no push.
   - **Closing comment,** headed `## Ready for Aybars`, under 200 words, written for him, not for the
     reviewer. **Open with why it matters to him:** what this changes about a forecast number, a trip
-    decision, what he will see in a brief, or how far the system can be trusted, in plain words (as
+    decision, what he will see in the app, or how far the system can be trusted, in plain words (as
     technical as the point needs, no file names in that first paragraph). Then: what the PR now does;
     what was fixed; anything that reverses a decision of his; the Deferred list; any error the two reviews
     still disagree on, each side in a line, with Claude's recommendation. Whoever merges copies Deferred items
@@ -277,7 +277,8 @@ description** candidate. With no comparable slice the card stays `working` and t
   nor `[no change: …]`. The PR files it (edits a card, adds an id, or adds a `cases/` lesson) and marks the item.
 - An item open over 60 days is flagged at the top of the next run.
 - *Inputs that moved the call* (Aybars, Dec 17: every input stays; what matters is when each one moved a call):
-  the run tallies, per month, the inputs named on each brief's "Moved the call" line (`live/briefs/`, the
+  the run tallies, per month, the inputs named on each "Moved the call" line (`live/briefs/` through Dec 24 2026; since
+  then the day's saved updates in `live/updates/` together, one count a day, days with no line named; the
   script's fixed list of input names; other names are not counted, and each line is kept whole in
   `candidates.json`) and days when nothing moved. A
   description beside the forecaster and model-trust cards, never a candidate.

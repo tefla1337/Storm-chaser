@@ -12,6 +12,8 @@
     md = (s) => fmt(day(s), { month: "short", day: "numeric" }),
     num = (s) => String(day(s).getDate());
   const mt = (t, o = { weekday: "short", hour: "numeric" }) => new Date(t).toLocaleString("en-US", { timeZone: "America/Denver", ...o });
+  /* A model run by its start in UTC, as every weather site names it: "12z 12/24". Times a forecast is for stay in Mountain time. */
+  const zrun = (t) => ((d) => `${String(d.getUTCHours()).padStart(2, "0")}z ${d.getUTCMonth() + 1}/${d.getUTCDate()}`)(new Date(t));
   const mtDay = (t) => new Date(t).toLocaleDateString("en-CA", { timeZone: "America/Denver" }),
     mtHour = (t) => +new Date(t).toLocaleString("en-US", { timeZone: "America/Denver", hour: "numeric", hourCycle: "h23" });
   const plus = (s, n) => {
@@ -193,13 +195,12 @@
   };
 
   /* The runs a map can show, newest first (data/runs.json); the newest sits in data/ and the ones before it in data/runs/. */
-  const runFolder = (kind, i) => (i && D.runList[kind]?.[i] ? `data/runs/${D.runList[kind][i].replace(/\D/g, "").slice(0, 10)}/` : "data/"),
-    runName = (t) => mt(t, { weekday: "short", hour: "numeric" });
+  const runFolder = (kind, i) => (i && D.runList[kind]?.[i] ? `data/runs/${D.runList[kind][i].replace(/\D/g, "").slice(0, 10)}/` : "data/");
   function runChips(el, list, on, pick) {
     const box = el.querySelector(".runs");
     box.hidden = !(list?.length > 1);
     if (box.hidden) return;
-    box.innerHTML = `<span>Model run</span>${list.map((t, i) => `<button class="chip" data-run="${i}" aria-pressed="${i === on}">${runName(t)}${i ? "" : "<em> (newest)</em>"}</button>`).join("")}`;
+    box.innerHTML = `<span>Model run</span>${list.map((t, i) => `<button class="chip" data-run="${i}" aria-pressed="${i === on}">${zrun(t)}${i ? "" : "<em> (newest)</em>"}</button>`).join("")}`;
     box.querySelectorAll("button").forEach((b) => (b.onclick = () => pick(+b.dataset.run)));
   }
 
@@ -235,7 +236,7 @@
         const t = now.time,
           total = layer === "total",
           what = total ? `Inches of new snow since ${mt(now.since)}` : LAYERS[layer].what;
-        wh.innerHTML = `<b>${LAYERS[layer].title}${total ? `, ${RATIOS[ratio].name}` : ""}<small>${LAYERS[layer].from || MODELS[model].from}</small><small>${what}</small></b><b>${total ? "By " : ""}${mt(t, { weekday: "long", month: "short", day: "numeric" })}, ${mt(t, { hour: "numeric" })} MT<small>Hour ${now.hour} of the ${mt(now.run, { weekday: "short", hour: "numeric" })} run</small></b>`;
+        wh.innerHTML = `<b>${LAYERS[layer].title}${total ? `, ${RATIOS[ratio].name}` : ""}<small>${LAYERS[layer].from || MODELS[model].from}</small><small>${what}</small></b><b>${total ? "By " : ""}${mt(t, { weekday: "long", month: "short", day: "numeric" })}, ${mt(t, { hour: "numeric" })} MT<small>Hour ${now.hour} of the ${zrun(now.run)} run</small></b>`;
         if (total) el.querySelector(".stakes").innerHTML = stakes(now);
       };
       const draw = async () => {
@@ -279,7 +280,8 @@
           el.querySelector(".views").hidden = !single();
           el.querySelector(".ratios").hidden = !total;
           el.querySelector(".models").hidden = !ai || single() || layer === "diff";
-          el.querySelector(".says").textContent = L.says;
+          el.querySelector(".says").textContent =
+            L.says + (now.partial ? " This run is still coming in: sleet, freezing rain and the thickness lines are added about an hour after the rest." : "");
           sl.setAttribute("aria-valuetext", wh.textContent);
           if (!again) cv.dataset.drawn = layer; // pipeline/app_open.py --maps waits for it
         } catch (e) {
@@ -529,7 +531,7 @@
       })
       .join("");
     const R = D.next.runs,
-      runs = [R.hrrr && `HRRR ${mt(R.hrrr)}`, R.nbm && `NBM ${mt(R.nbm)}`].filter(Boolean).join(" and ");
+      runs = [R.hrrr && `HRRR ${zrun(R.hrrr)}`, R.nbm && `NBM ${zrun(R.nbm)}`].filter(Boolean).join(" and ");
     return `<section class="band" id="next"><h2>${esc(dayName(d))}</h2>${say}${wet ? "" : `<p class="sub">Dry everywhere: no new snow in the forecast.</p>`}
     <div class="nexts${wet ? "" : " nosnow"}"><div class="nx head"><span></span>${wet ? "<span>New since lifts closed</span><span>While lifts run</span>" : ""}<span>What it's like outside</span><span>Sun by the hour, 9 am to 3 pm</span></div>${rows}</div>
     ${list.some((c) => (D.sites[c].days || []).find((x) => x.d === d)?.light) ? `<p class="small suns-key"><span class="suns"><i class="good"></i></span> sun <span class="suns"><i class="soft"></i></span> some shadow <span class="suns"><i class="flat"></i></span> flat light</p>` : ""}<details class="how"><summary>How to read this</summary><p class="small">${
@@ -537,7 +539,7 @@
         ? `Snow ranges run from the lower to the higher of two short-range models (${runs}). New since lifts closed runs from 4 pm ${wd(plus(d, -1))} to first chair, about 9 am ${wd(d)}; the 24-hour number stops at the morning report, about 5 am. Lifts run 9 am to 4 pm. TR is a trace, under a quarter inch. Only NBM gives the 24-hour number, from another part of that model, so the two can differ a little.`
         : "The short-range models aren't in right now, so there is no split of the snow by time of day."
     }</p>
-    ${list.some((c) => (D.sites[c].days || []).find((x) => x.d === d)?.light) ? `<p class="small">The sun dots are direct sun in the HRRR model (${mt(D.runs.light)} run). Trust an empty dot more than a sunny one: at two mountain weather stations, Nov 15 to Dec 21, hours it called flat were flat about 5 times in 6, but hours it gave sun were still flat about 1 time in 3.</p>` : ""}</details></section>`;
+    ${list.some((c) => (D.sites[c].days || []).find((x) => x.d === d)?.light) ? `<p class="small">The sun dots are direct sun in the HRRR model (${zrun(D.runs.light)} run). Trust an empty dot more than a sunny one: at two mountain weather stations, Nov 15 to Dec 21, hours it called flat were flat about 5 times in 6, but hours it gave sun were still flat about 1 time in 3.</p>` : ""}</details></section>`;
   }
   /* Seven small suns, 9 am to 3 pm: full for good light, half for some shadow, empty for flat (app_light.py). */
   const lightHours = (h) =>
@@ -600,7 +602,7 @@
       .join("")}</ul><p class="small">Alerts are the National Weather Service's, for ${Object.values(D.routes || {})
       .flatMap((v) => v.places)
       .filter((x) => x !== "the canyon")
-      .join(", ")}, Little Cottonwood and the resorts. This page can't see closures, so check the road link before you leave.</p>`;
+      .join(", ")}, Little Cottonwood and the resorts. This list is weather alerts only, not closures.</p>`;
   }
   /* Resorts across, days down on a phone; the other way round on a wide screen (.week). */
   function week(list) {
@@ -661,7 +663,9 @@
           )
           .join("")}</div>`
       : "";
-  const thatBrief = () => `<p><a href="${esc(D.brief.url)}">Read the ${md(D.brief.day)} brief</a></p>`;
+  /* Words newer than the last brief have no brief of their own: app_data.py words() then leaves its link and text out. */
+  const thatBrief = () => (D.brief.url ? `<p><a href="${esc(D.brief.url)}">Read the ${md(D.brief.day)} brief</a></p>` : `<p>This update has no words here.</p>`),
+    paper = () => (D.brief.url ? "brief" : "update");
   const oldNote = () =>
     OLD
       ? `<div class="band old"><p class="late" role="status"><b>You're reading the update from ${mt(OLD.at, { weekday: "long", hour: "numeric", minute: "2-digit" })}.</b> Its words, snow numbers and calls are old. Everything else here is current: maps, model tables, weather, snow reports and forecasters' notes. <button type="button" class="btn" data-update="-1">Back to the newest</button></p></div>`
@@ -740,7 +744,7 @@
         }),
       )
       .join("");
-    return `<section class="band panel hero"><div><h1 class="long">${inline(O.headline || opening(O.overall || b.picture))}</h1>${oldWords()}${newerRuns(Object.keys(D.sites))}<p class="sub">${cap(written())}; the maps and tables are newer. <a href="${esc(b.url)}">Read the full brief</a>.</p>${picker()}${changed()}<div class="lead">${markdown(O.overall || b.picture)}</div><div class="calls">${R}</div></div>
+    return `<section class="band panel hero"><div><h1 class="long">${inline(O.headline || opening(O.overall || b.picture))}</h1>${oldWords()}${newerRuns(Object.keys(D.sites))}<p class="sub">${cap(written())}; the maps and tables are newer.${b.url ? ` <a href="${esc(b.url)}">Read the full brief</a>.` : ""}</p>${picker()}${changed()}<div class="lead">${markdown(O.overall || b.picture) || thatBrief()}</div><div class="calls">${R}</div></div>
     <div>${flowMap("flow-s", ["track", "total", "shape"])}</div></section>
   <section class="band"><h2>On the radar</h2>${radar(b)}</section>
   <section class="band panel"><h2>Which days have snow in the models</h2><p class="sub">Average share of members, across five ensembles, with 0.04" or more of water that day (1 mm). It is about timing. It does not say how much. Days here run midnight to midnight, so snow under Friday can land in Friday's or Saturday's morning report.</p>${wetGrid(["CLN", "JHRV", "CABTP", "SMASS", "STORM"].map((c) => [D.sites[c].name, siteWet(c)]))}</section>${questions()}`;
@@ -887,7 +891,7 @@
     }
     const said = b.parentElement.querySelector("[role=status]");
     try {
-      await navigator.clipboard.writeText(`About the ${md(D.brief.day)} brief, ${x.where}, ${x.when}: ${x.ask.replace(/\*\*/g, "")}\n\nMy answer: `);
+      await navigator.clipboard.writeText(`About the ${md(D.brief.day)} ${paper()}, ${x.where}, ${x.when}: ${x.ask.replace(/\*\*/g, "")}\n\nMy answer: `);
       said.textContent = "Copied. Paste it in your forecast chat and finish the last line.";
     } catch {
       said.textContent = "Your browser blocked copying. Select the question above instead.";
@@ -895,7 +899,7 @@
   });
   /* What is coming, one row each: the call, the days and place in larger type, the point first, the rest smaller, a question to answer set apart. */
   function radar(b) {
-    if (!b.rows) return "<br>" + markdown(b.radar);
+    if (!b.rows?.length) return "<br>" + (markdown(b.radar) || thatBrief());
     return `<div class="radar">${b.rows
       .map((x) => {
         if (x.plain) return `<div><span></span><div class="says wide"><p class="rest">${inline(x.plain)}</p></div></div>`;
@@ -908,6 +912,7 @@
   function outlook() {
     draws.push(versus);
     setTimeout(versus);
+    setTimeout(farOut);
     const E = D.experts.big || [];
     const say = D.overview.long;
     return `<section class="band${say ? " take" : ""}"><h1>The next 15 days</h1>${
@@ -916,7 +921,8 @@
   <section class="band panel"><h2>The pattern on the map</h2>`
         : ""
     }<p class="sub">European model. The storm track and total snow are one high-resolution run; the other maps are the average or spread of its 51-member ensembles: the regular one, and the one run by its AI model (AIFS).</p>${flowMap("flow-b", ["track", "total", "shape", "diff", "wet", "jet", "spread"])}</section>
-  <section class="band panel two"><div class="md"><h2>Where the AI and the regular European differ</h2>${D.overview.ai ? `<p class="sub">Written ${wd(D.overview.aiDay)} ${md(D.overview.aiDay)}${D.overview.aiRun ? ` from the ${mt(D.overview.aiRun, { weekday: "short", hour: "numeric" })} run` : ""}.</p>${markdown(D.overview.ai)}` : `<p class="sub">No written comparison in the last two days. The chart is current.</p>`}</div>
+  <section class="band" id="farout" hidden></section>
+  <section class="band panel two"><div class="md"><h2>Where the AI and the regular European differ</h2>${D.overview.ai ? `<p class="sub">Written ${wd(D.overview.aiDay)} ${md(D.overview.aiDay)}${D.overview.aiRun ? ` from the ${zrun(D.overview.aiRun)} run` : ""}.</p>${markdown(D.overview.ai)}` : `<p class="sub">No written comparison in the last two days. The chart is current.</p>`}</div>
   <div><h3>Upper-level heights over the West, compared with normal</h3><p class="small">Below the line is a trough: storms and colder air. Above it is a ridge: dry and milder. "Match" is how alike the two maps are from Hawaii to the Plains; 100 is the same pattern.</p><p class="unit">Height of the 500 mb level, meters above or below normal</p><svg id="versus" height="300" role="img" aria-label="Height over the West in both ensembles, day by day"></svg><p class="small" id="versusRun"></p></div></section>
   <section class="band"><h2>Snow days, model by model</h2><p class="unit">Percent of each model's runs with snow or rain that day</p><p class="sub">Share of each ensemble's members with 0.04" or more of water that day. When all five are dark, the day is likely to have snow. Past day 7, look for a run of shaded days, not a single one. Days run midnight to midnight here, not 5 am to 5 am as in the morning reports.</p>
     ${[
@@ -929,7 +935,334 @@
           `<div class="block"><h3>${n}</h3>${wetGrid(Object.entries(D.sites[c].wet || {}).map(([m, v]) => [m, (d) => (v[d] == null ? [null] : [v[d], `${v[d]}% of members`])]))}</div>`,
       )
       .join("")}</section>
-  <section class="band two"><div class="md"><h2>What our brief says</h2><br>${OLD ? thatBrief() : markdown(D.brief.picture)}</div><div><h2>What the national centers say</h2><br>${says(E)}</div></section>`;
+  <section class="band${D.brief.url ? ` two"><div class="md"><h2>What our brief says</h2><br>${OLD ? thatBrief() : markdown(D.brief.picture)}</div>` : `">`}<div><h2>What the national centers say</h2><br>${says(E)}</div></section>`;
+  }
+  /* Snow for the next 15 days at Alta/Snowbird and Jackson, model by model (radar.json; how the snow is worked out: pipeline/app_radar.py): each
+     ensemble's members as dots with their range under them, snow by day in boxes, one line a model for when it adds up, and every member's snow day by day. Averages, not middles, so that the
+     days add up to the total. It shows the newest run all three ensembles have, so that none is
+     newer than another. Both places share one scale. The three ensembles weigh alike, though the American has fewer members.
+     The deterministic run (once HRES) has been the ensemble's control run too since ECMWF's May 2026 upgrade, so it is one of the 51, at 9 km. */
+  async function farOut() {
+    const el = $("#farout");
+    let r;
+    try {
+      r = await getJSON("data/radar.json");
+    } catch (e) {
+      return;
+    }
+    const names = Object.keys(r.members),
+      runs = Object.keys(r.runs[names[0]] || {}).filter((t) => names.every((n) => r.runs[n]?.[t]));
+    if (!el || !runs.length) return;
+    const COLOR = { European: "var(--ecmwf)", "European AI": "var(--nws)", American: "var(--gefs)" },
+      PLACE = { CLN: "Alta/Snowbird", JHRV: "Jackson Hole" },
+      STEP = 6 * 36e5,
+      LAST = 60,
+      DET = "European deterministic";
+    const mean = (v) => v.reduce((a, b) => a + b, 0) / v.length;
+    let run = 0;
+    /* the value a share q of all runs stay under: values is one list a model */
+    const share = (values, q) => {
+      const all = values.flatMap((v) => v.map((x) => [x, 1 / v.length / values.length])).sort((a, b) => a[0] - b[0]);
+      let sum = 0;
+      return all.find(([, w]) => (sum += w) >= q - 1e-9)[0];
+    };
+    const inches = (t, c, i, from = 0) => names.map((n) => r.runs[n][t][c].map((m) => (m[i] - (from == null ? 0 : m[from])) / 10));
+    const range = (q, unit = '"') => `${Math.round(q[0])}–${Math.round(q[1])}${unit}`;
+    /* the newest deterministic run, beside an ensemble run within 12 hours of it (older ones start too far back), counted from that run's start */
+    const lone = (t, c) => {
+      const off = r.single ? (Date.parse(t) - Date.parse(r.single.run)) / STEP : 9,
+        sum = r.single?.sum[c];
+      if (Math.abs(off) > 2 || !sum) return [];
+      return Array.from({ length: LAST + 1 }, (_, i) => [i, sum[i + off] - (off > 0 ? sum[off] : 0)]).filter(([, v]) => !isNaN(v));
+    };
+    /* the average of one ensemble, or of the three, in inches after i steps */
+    const avg = (n, t, c, i) => mean(r.runs[n][t][c].map((m) => m[i])) / 10,
+      all = (t, c, i) => mean(names.map((n) => avg(n, t, c, i)));
+    /* the ensembles' average water, in inches after i steps */
+    const rain = (t, c, i) => mean(names.map((n) => r.water[n][t][c][i])) / 100;
+    /* the two places side by side, as app.css puts them: a model's charts then start and end level in both */
+    const abreast = () => innerWidth > 860;
+    /* how wide one place's charts are, in pixels */
+    const roomy = () => {
+      const wide = abreast(),
+        pad = getComputedStyle(el),
+        room = el.clientWidth - parseFloat(pad.paddingLeft) - parseFloat(pad.paddingRight);
+      return Math.max(280, (room - (wide ? 48 : 0)) / (wide ? 2 : 1));
+    };
+    const bars = (t, c, low, top, step) => {
+      const p = (v) => Math.max(0, Math.min(100, (100 * (v - low)) / (top - low))),
+        one = lone(t, c),
+        total = Object.fromEntries(names.map((n) => [n, r.runs[n][t][c].map((m) => m[LAST] / 10)])),
+        /* Every member is a dot, stacked with the others in its step of a quarter of a tick, on a pale violin: the same members smoothed over that step. */
+        bin = step / 4,
+        steps = Array.from({ length: 141 }, (_, i) => low + ((top - low) * i) / 140),
+        crowd = (m, v) => m.reduce((s, x) => s + Math.exp(-0.5 * ((v - x) / bin) ** 2), 0) / Math.sqrt(2 * Math.PI),
+        stacks = (m) => {
+          const at = {};
+          for (const v of [...m].sort((x, y) => x - y)) (at[Math.min(Math.floor((v - low) / bin), Math.round((top - low) / bin) - 1)] ??= []).push(v);
+          return Object.entries(at);
+        },
+        /* How crowded it is around each dot sets its shade, on one scale for all models. The most members within half a tick are bracketed and counted. */
+        dots = (n) => {
+          const m = total[n],
+            all = stacks(m),
+            level = abreast() ? Object.keys(PLACE).flatMap((x) => stacks(r.runs[n][t][x].map((e) => e[LAST] / 10))) : all,
+            rows = Math.max(3, ...level.map(([, v]) => v.length)) + 1,
+            edge = steps.map((v) => [p(v).toFixed(1), Math.min(rows, crowd(m, v) + 0.8 * (1 - Math.exp(-5 * crowd(m, v)))) / 2]),
+            size = Object.fromEntries(all.map(([k, v]) => [k, v.length])),
+            near = (k, by) => by.reduce((x, d) => x + (size[+k + d] || 0), 0),
+            /* a second bracket only where the members between the two are at most a third of the smaller one */
+            pairs = steps.slice(0, Math.round((top - low) / bin) - 1).map((_, k) => [k, near(k, [0, 1])]),
+            more = (x, y) => (y[1] > x[1] ? y : x),
+            first = pairs.reduce(more),
+            second = pairs
+              .filter(([k, v]) => Math.abs(k - first[0]) > 2 && v >= Math.max(5, m.length / 10))
+              .filter(([k, v]) => pairs.some(([j, w]) => j > Math.min(k, first[0]) && j < Math.max(k, first[0]) && w <= v / 3))
+              .reduce((x, y) => (x ? more(x, y) : y), null),
+            groups = [first, second].filter(Boolean).sort((x, y) => x[0] - y[0]),
+            /* a count reads away from the other cluster, or toward it where the plot ends; two that would meet go one above the other */
+            long = (100 * 122) / (roomy() - 20),
+            spots = groups.map(([k, v], i) => {
+              const [x0, x1] = [low + k * bin, low + (k + 2) * bin],
+                left = groups[1] && !i ? p(x1) < long : p(x0) + long <= 100;
+              return { v, x0, x1, left, from: left ? p(x0) : p(x1) - long };
+            }),
+            meet = spots[1] && spots[0].from + long > spots[1].from,
+            most = spots
+              .map(
+                ({ v, x0, x1, left }, i) =>
+                  `<p class="most${meet && !i ? " up" : ""}" style="${left ? `left:${p(x0)}%` : `right:${100 - p(x1)}%`}"><b>${v} of ${m.length}</b> at ${g(x0)}–${g(x1)}"</p><i class="span" style="left:${p(x0)}%;width:${p(x1) - p(x0)}%"></i>`,
+              )
+              .join(""),
+            shade = (k) => Math.round(18 + 82 * Math.min(1, near(k, [-1, 0, 1]) / m.length / 0.45));
+          return [
+            rows,
+            `<svg viewBox="0 0 100 ${rows}" preserveAspectRatio="none" aria-hidden="true"><path d="M${edge.map(([x, h]) => `${x} ${(rows / 2 - h).toFixed(2)}`).join("L")}L${edge
+              .reverse()
+              .map(([x, h]) => `${x} ${(rows / 2 + h).toFixed(2)}`)
+              .join("L")}Z"/></svg>${most}`,
+            all
+              .flatMap(([k, v]) => v.map((_, i) => `<i class="dot" style="left:${p(low + (+k + 0.5) * bin).toFixed(1)}%;--k:${i - (v.length - 1) / 2};--q:${shade(k)}%"></i>`))
+              .join(""),
+          ];
+        },
+        ticks = Array.from({ length: Math.round((top - low) / step) + 1 }, (_, i) => low + i * step),
+        /* the deterministic run is the European ensemble's control member: a third line in that ensemble's key, and a black mark on its range */
+        single = () => {
+          const [end, v] = one.at(-1),
+            when = (ms, o) => `${wd(mtDay(ms))}${o ? ` ${mt(new Date(ms), o)}` : ` ${md(mtDay(ms))}`}`,
+            /* the hours before it began, or after it stops, are missing */
+            gap = Date.parse(r.single.run) > Date.parse(t) ? `, from ${when(Date.parse(r.single.run), { hour: "numeric" })}` : end < LAST ? `, through ${when(Date.parse(t) + end * STEP)}` : "";
+          return [
+            `<div><dt class="r">Deterministic</dt><dd>${Math.round(v)}"</dd></div>`,
+            `<i class="r" style="left:${p(v)}%"></i>`,
+            gap || r.single.run !== t ? `<small>Deterministic: ${zrun(r.single.run)}${gap}</small>` : "",
+          ];
+        };
+      return `<div class="ranges">${names
+        .map((n) => {
+          const [a, b, d, e] = [0.1, 0.25, 0.75, 0.9].map((q) => share([total[n]], q)),
+            mid = avg(n, t, c, LAST),
+            [rows, violin, members] = dots(n),
+            [line, mark, note] = n === "European" && one.length ? single() : ["", "", ""];
+          return `<div class="who"><h4><i style="background:${COLOR[n]}"></i>${n}</h4><small>${r.members[n]} members, ${zrun(t).replace(" ", "&nbsp;")}</small>${note}</div><div class="mid"><b>${Math.round(mid)}"</b><small>average</small></div>
+  <dl class="facts"><div><dt class="b">Likely</dt><dd>${range([b, d])}</dd></div><div><dt class="w">Possible</dt><dd>${range([a, e])}</dd></div>${line}</dl>
+  <div class="plot" style="--rows:${rows}">${ticks.map((v) => `<i class="tick" style="left:${p(v)}%"></i>`).join("")}${violin}${members}</div>
+  <div class="plot strip">${ticks.map((v) => `<i class="tick" style="left:${p(v)}%"></i>`).join("")}<i class="w" style="left:${p(a)}%;width:${p(e) - p(a)}%"></i><i class="b" style="left:${p(b)}%;width:${p(d) - p(b)}%"></i>${mark}<i class="m" style="left:${p(mid)}%"></i></div>
+  <div class="axis">${ticks.map((v) => `<em style="left:${p(v)}%">${v}"</em>`).join("")}</div>`;
+        })
+        .join("")}</div>`;
+    };
+    /* the days of a run: four 6 h steps each from the one that ends at midnight in the mountains, or an hour before it in winter time */
+    const daysOf = (t) => {
+      const at = Date.parse(t),
+        first = [0, 1, 2, 3].find((i) => [23, 0].includes(mtHour(at + i * STEP))),
+        out = [];
+      for (let i = first; i + 4 <= LAST; i += 4) out.push([i, mtDay(at + i * STEP + 12 * 36e5)]);
+      return out;
+    };
+    /* the same days with the run's first and last hours, as [first step, last step] */
+    const cutsOf = (t) => {
+      const cuts = daysOf(t).map(([i]) => i),
+        ends = [0, ...cuts, cuts.at(-1) + 4, LAST];
+      return ends.slice(1).map((to, k) => [ends[k], to]);
+    };
+    /* how dark a day's snow is drawn, in percent */
+    const tint = (v) => Math.round(v > 8 ? Math.min(100, 34 + v * 4) : 8 + v * 5.5);
+    /* The run's first and last hours get a box too, and the rounding is carried along, so that the boxes add up to the 15-day average. */
+    const boxes = (t, c) => {
+      return `<div class="boxes" style="--n:8">${cutsOf(t)
+        .map(([from, to]) => {
+          const d = mtDay(Date.parse(t) + ((from + to) / 2) * STEP),
+            snow = Math.round(all(t, c, to)) - Math.round(all(t, c, from)),
+            [lo, hi] = [0.1, 0.9].map((q) => share(inches(t, c, to, from), q)),
+            wet = snow > 0 || Math.round(hi) >= 1,
+            /* inches of snow to one of water, and a word when it is well off Alta's usual 13 */
+            fell = all(t, c, to) - all(t, c, from),
+            water = rain(t, c, to) - rain(t, c, from),
+            slr = snow > 0 && fell >= 0.5 && water > 0 ? Math.round(fell / water) : 0;
+          return `<div${wet ? ` class="wet${snow > 8 ? " deep" : ""}" style="--q:${tint(snow)}%"` : ""}>${wd(d)} ${num(d)}<b>${wet ? `${snow}"` : "–"}</b>${wet ? `<small>${range([lo, hi])}</small>` : ""}${slr ? `<em>${slr <= 11 ? "dense " : slr >= 15 ? "light " : ""}<span>${slr}:1</span></em>` : ""}</div>`;
+        })
+        .join("")}</div><p class="sub">The bottom line is the snow ratio, inches of snow to one of water. Dense is 11:1 or less, light 15:1 or more. Alta's usual is about 13:1.</p>`;
+    };
+    /* The three ensembles member by member on the same days: a row a member, snowiest first, under a row of averages, in steps of color (FELL).
+       Under each, how many members have 3" or more that day. Bracketed and said on the spot: the days one ensemble's average is well apart from the other two. */
+    const FELL = [1, 3, 6, 10, 15, 20]; // a color each in app.css, from s1 on; under an inch stays blank
+    const grid = (t, c) => {
+      const days = cutsOf(t),
+        date = days.map(([from, to]) => mtDay(Date.parse(t) + ((from + to) / 2) * STEP)),
+        fell = (m) => days.map(([from, to]) => (m[to] - m[from]) / 10), // whole tenths until here, so that 3.0" counts as 3"
+        by = Object.fromEntries(names.map((n) => [n, [...r.runs[n][t][c]].sort((x, y) => y[LAST] - x[LAST]).map(fell)])),
+        ave = Object.fromEntries(names.map((n) => [n, days.map((_, k) => +mean(by[n].map((m) => m[k])).toFixed(3))])),
+        apart = days
+          .map((_, k) => {
+            const all = names.map((n) => ({ n, k, v: ave[n][k], rest: mean(names.filter((o) => o !== n).map((o) => ave[o][k])) }));
+            return all.sort((x, y) => Math.abs(y.v - y.rest) - Math.abs(x.v - x.rest))[0];
+          })
+          .filter(({ v, rest }) => Math.abs(v - rest) >= Math.max(4, 0.4 * Math.max(v, rest)))
+          .sort((x, y) => Math.abs(y.v - y.rest) - Math.abs(x.v - x.rest))
+          .slice(0, 3)
+          .sort((x, y) => x.k - y.k),
+        we = (d) => ([0, 6].includes(day(d).getDay()) ? ' class="we"' : ""),
+        months = Object.entries(date.reduce((o, d) => ({ ...o, [md(d).split(" ")[0]]: (o[md(d).split(" ")[0]] || 0) + 1 }), {})),
+        dates = `<div class="d days">${date.map((d) => `<span${we(d)}>${wd(d)[0]}<s>${wd(d).slice(1)}</s><b>${num(d)}</b></span>`).join("")}</div>`,
+        month = `<div class="d month">${months.map(([m, k]) => `<span style="grid-column:span ${k}">${m}</span>`).join("")}</div>`,
+        step = (v) => `s${FELL.filter((x) => x <= v).length}`,
+        cells = (m, i) => m.map((v, k) => (v >= FELL[0] ? `<rect class="${step(v)}" x="${k + 0.03}" y="${i}" width=".94" height=".86"/>` : "")).join(""),
+        /* the averages, each colored by the number it shows */
+        row = (n) => `<div class="d avg">${ave[n].map((v) => `<b class="${step(Math.round(v))}">${Math.round(v) ? `${Math.round(v)}"` : ""}</b>`).join("")}</div>`,
+        /* a note over its column, or against the right edge where it would run off, on a line of its own where two would meet */
+        notes = (n) => {
+          const ends = [];
+          const said = apart
+            .filter((x) => x.n === n)
+            .map(({ k, v, rest }) => {
+              const left = (100 * k) / 16,
+                long = (100 * (v > rest ? 182 : 164)) / roomy(), // about what the words take, in percent
+                from = Math.min(left, 100 - long),
+                free = ends.findIndex((e) => e <= from),
+                up = free < 0 ? ends.length : free;
+              ends[up] = from + long;
+              return `<p class="apart" style="--up:${up};${from < left ? "right:0" : `left:${left}%`}">${v > rest ? "Snowier" : "Drier"} than the other models</p><i class="apart" style="left:${left}%"></i>`;
+            })
+            .join("");
+          return { said, high: ends.length };
+        },
+        note = Object.fromEntries(names.map((n) => [n, notes(n)]));
+      /* high = how many lines of notes to leave room for, a model */
+      const html = (high) => `<div class="grid15">${month}${dates}${names
+        .map((n) => {
+          return `<p class="m15"><i style="background:${COLOR[n]}"></i><b>${n}</b> ${r.members[n]} members, ${zrun(t)}<span>Top row: average</span></p>
+  <div class="notes">${note[n].said}${high[n] ? `<s style="--up:${high[n]}"></s>` : ""}</div>${row(n)}
+  <svg viewBox="0 0 16 ${by[n].length}" preserveAspectRatio="none" role="img" aria-label="Snow each day in each of the ${r.members[n]} members of the ${n} ensemble">${by[n].map(cells).join("")}</svg>
+  <div class="d n">${days
+    .map((_, k) => by[n].filter((m) => m[k] >= 3).length)
+    .map((v) => `<b${v ? "" : ' class="none"'}>${v}</b>`)
+    .join("")}</div><p class="n15">Members with 3" or more, of ${r.members[n]}</p>`;
+        })
+        .join("")}${dates}${month}</div>`;
+      return { html, high: Object.fromEntries(names.map((n) => [n, note[n].high])) };
+    };
+    /* running totals: thick = [{n, c, m: [[step, inches]], dash}], each named at its right end */
+    const lines = (t, c, top, step, thick) => {
+      const W = roomy(),
+        L = 34,
+        R = 114,
+        H = 210,
+        x = (i) => L + ((W - L - R) * i) / LAST,
+        y = (v) => 10 + (H - 10) * (1 - v / top),
+        path = (m) => m.map(([i, v], k) => `${k ? "L" : "M"}${x(i).toFixed(1)} ${y(v).toFixed(1)}`).join(""),
+        ends = thick.map((e) => ({ ...e, v: e.m.at(-1)[1] }));
+      ends.sort((p, q) => q.v - p.v).forEach((e, i, a) => (e.y = i ? Math.max(y(e.v), a[i - 1].y + 27) : y(e.v)));
+      const over = Math.max(0, ends.at(-1).y + 13 - H);
+      return `<svg width="${W}" height="${H + 44}" role="img" aria-label="Running snow total for 15 days, one line a model">
+  ${Array.from({ length: Math.floor(top / step) + 1 }, (_, k) => k * step)
+    .map((v) => `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${v}"</text>`)
+    .join("")}
+  ${thick.map((e) => `<path d="${path(e.m)}" fill="none" stroke="var(--bg)" stroke-width="6" stroke-linejoin="round"/><path d="${path(e.m)}" fill="none" stroke="${e.c}" stroke-width="${e.dash ? 2 : 3}"${e.dash ? ' stroke-dasharray="5 4"' : ""} stroke-linejoin="round"/>`).join("")}
+  ${ends.map((e) => `<g transform="translate(${W - R + 4} ${e.y - over})"><line x2="10" y1="0" y2="0" stroke="${e.c}" stroke-width="3"${e.dash ? ' stroke-dasharray="4 2"' : ""}/><text x="14" y="4" class="v" style="font-size:12px">${e.short || e.n}</text><text x="14" y="16" style="font-size:11px">${zrun(e.run)}</text></g>`).join("")}
+  ${daysOf(t)
+    .map(([i, d], k) => {
+      const w = x(4) - x(0),
+        named = w > 19 || k % 2 === 0, // every other day on a phone
+        mid = x(i) + w / 2,
+        bold = [0, 6].includes(day(d).getDay()) ? ' class="v"' : "";
+      return `${named ? `<text x="${mid}" y="${H + 20}" text-anchor="middle"${bold}>${wd(d)[0]}</text><text x="${mid}" y="${H + 35}" text-anchor="middle"${bold}>${num(d)}</text>` : ""}
+  <rect x="${x(i)}" width="${w}" y="0" height="${H + 40}" fill="transparent" data-tip="${esc(
+    `<b>Total by the end of ${wd(d)} ${md(d)}</b>${thick
+      .flatMap((e) => e.m.filter(([j]) => j === i + 4).map(([, v]) => `${e.n}: ${Math.round(v)}"`))
+      .join("<br>")}`,
+  )}"/>`;
+    })
+    .join("")}</svg>`;
+    };
+    const line = (n, t, c) => Array.from({ length: LAST + 1 }, (_, i) => [i, avg(n, t, c, i)]);
+    const paint = () => {
+      const t = runs[run],
+        grids = Object.keys(PLACE).map((c) => grid(t, c)),
+        level = Object.fromEntries(names.map((n) => [n, Math.max(...grids.map((g) => g.high[n]))])),
+        end = (c, q) => Math.round(share(inches(t, c, LAST), q)),
+        ends = Object.keys(PLACE).flatMap((c) => [...names.flatMap((n) => r.runs[n][t][c].map((m) => m[LAST] / 10)), ...lone(t, c).slice(-1).map(([, v]) => v)]),
+        scale = (far, most = 6) => ((step) => [Math.max(step * 2, step * Math.ceil(far / step)), step])([2, 5, 10, 20, 50].find((v) => far / v <= most) || 100),
+        [top, step] = scale(Math.max(...ends), 8), // every member fits, the wildest too
+        low = Math.min(step * Math.floor(Math.min(...ends) / step), top - 2 * step), // the curves start at the lowest one, not at 0
+        last = mtDay(Date.parse(t) + LAST * STEP);
+      /* each ensemble's average for the same days in this run and the two before it: from this run's start to the last hour the oldest of them reaches */
+      const trends = (c) => {
+        const back = runs.slice(run, run + 3).reverse();
+        if (back.length < 2) return `<p class="cap">Trend</p><p class="small" style="margin:0">${runs.length > 1 ? "This is the oldest run kept." : "Starts with the next run."}</p>`;
+        const until = Date.parse(back[0]) + LAST * STEP,
+          from = Date.parse(t),
+          total = (n, b) => Math.round(avg(n, b, c, (until - Date.parse(b)) / STEP) - avg(n, b, c, (from - Date.parse(b)) / STEP));
+        return `<p class="cap">Trend: the same days in the last ${back.length} runs, through ${wd(mtDay(until))} ${md(mtDay(until))}</p>
+  <table class="tbl trends"><thead><tr><th></th>${back.map((b) => `<th class="n">${zrun(b)}</th>`).join("")}<th class="n">Change</th></tr></thead><tbody>${names
+    .map((n) => {
+      const v = back.map((b) => total(n, b)),
+        by = v.at(-1) - v[0],
+        least = Math.max(2, 0.1 * Math.max(...v)), // under a tenth is no trend
+        still = Math.max(...v) - Math.min(...v) < least ? "Steady" : Math.abs(by) < least ? "Up and down" : "";
+      return `<tr><td><i style="background:${COLOR[n]}"></i>${n}</td>${v.map((x) => `<td class="n">${x}"</td>`).join("")}<td class="n"><b>${still || `${by > 0 ? "↑ Up" : "↓ Down"} ${Math.abs(by)}"`}</b></td></tr>`;
+    })
+    .join("")}</tbody></table>`;
+      };
+      const read = D.overview.plume;
+      el.innerHTML = `<h2>Snow for the next 15 days</h2>${
+        read ? `<div class="md read">${markdown(read)}</div><p class="small">Our read, written ${wd(D.overview.plumeDay)} ${md(D.overview.plumeDay)}${D.overview.plumeRun ? ` from the ${zrun(D.overview.plumeRun)} runs${D.overview.plumeRun === runs[0] ? "" : "; the chart has a newer one"}` : ""}.</p>` : ""
+      }<p class="sub">What each model brings to Alta/Snowbird and Jackson Hole. Tested on six past winters, the chart ran neither high nor low through day 13 on average, though single storms missed widely. When about 4 in 10 members had a big storm 9 to 11 days out (18" in three days at Alta, 12" at Jackson), one came about half the time, against 2 in 10 usually. A day that stood out past day 8 was the snowiest only 3 times in 10.</p>
+  <div class="howto"><div><h3>How to read the dots</h3><p>Each model is run many times, from slightly different starts. Every one of those runs is a member, and every member is a dot.</p><p><b>Bold dots, piled up:</b> many members agree on that amount. The bracket counts the biggest cluster, and a second one marks a separate group. <b>Faint dots, spread out:</b> they don't agree. <b>Clusters in line:</b> the models agree with each other.</p></div>
+  <svg viewBox="0 0 440 206" role="img" aria-label="A sample: each dot is a member, bolder where more of them land. On the bar below, the pink mark is the average, the solid part holds half of the members, the whole bar eight in ten"><text class="v" x="160" y="13" text-anchor="middle">Biggest cluster</text><path d="M141 26v-6h38v6"/><path class="shape" d="M60 75L70 73L80 65L90 62L100 59L110 55L120 51L130 48L140 44L150 41L160 40L170 40L180 43L190 46L200 50L210 54L220 57L230 59L240 60L250 60L260 59L270 58L280 58L290 60L300 62L310 64L320 65L330 66L340 67L350 74L360 75L360 77L350 78L340 85L330 86L320 87L310 88L300 90L290 92L280 94L270 94L260 93L250 92L240 92L230 93L220 95L210 98L200 102L190 106L180 109L170 112L160 112L150 111L140 108L130 104L120 101L110 97L100 93L90 90L80 87L70 79L60 77Z"/><circle class="dot" cx="90" cy="76" r="6.5" style="--q:38%"/><circle class="dot" cx="110" cy="68.5" r="6.5" style="--q:58%"/><circle class="dot" cx="110" cy="83.5" r="6.5" style="--q:58%"/><circle class="dot" cx="130" cy="61" r="6.5" style="--q:79%"/><circle class="dot" cx="130" cy="76" r="6.5" style="--q:79%"/><circle class="dot" cx="130" cy="91" r="6.5" style="--q:79%"/><circle class="dot" cx="150" cy="53.5" r="6.5" style="--q:99%"/><circle class="dot" cx="150" cy="68.5" r="6.5" style="--q:99%"/><circle class="dot" cx="150" cy="83.5" r="6.5" style="--q:99%"/><circle class="dot" cx="150" cy="98.5" r="6.5" style="--q:99%"/><circle class="dot" cx="170" cy="46" r="6.5" style="--q:99%"/><circle class="dot" cx="170" cy="61" r="6.5" style="--q:99%"/><circle class="dot" cx="170" cy="76" r="6.5" style="--q:99%"/><circle class="dot" cx="170" cy="91" r="6.5" style="--q:99%"/><circle class="dot" cx="170" cy="106" r="6.5" style="--q:99%"/><circle class="dot" cx="190" cy="61" r="6.5" style="--q:85%"/><circle class="dot" cx="190" cy="76" r="6.5" style="--q:85%"/><circle class="dot" cx="190" cy="91" r="6.5" style="--q:85%"/><circle class="dot" cx="210" cy="68.5" r="6.5" style="--q:58%"/><circle class="dot" cx="210" cy="83.5" r="6.5" style="--q:58%"/><circle class="dot" cx="230" cy="76" r="6.5" style="--q:45%"/><circle class="dot" cx="250" cy="76" r="6.5" style="--q:45%"/><circle class="dot" cx="270" cy="68.5" r="6.5" style="--q:52%"/><circle class="dot" cx="270" cy="83.5" r="6.5" style="--q:52%"/><circle class="dot" cx="290" cy="68.5" r="6.5" style="--q:45%"/><circle class="dot" cx="290" cy="83.5" r="6.5" style="--q:45%"/><circle class="dot" cx="330" cy="76" r="6.5" style="--q:25%"/>
+  <rect class="w" x="100" y="133" width="200" height="8" rx="3"/><rect class="b" x="140" y="130" width="100" height="14" rx="3"/><rect x="184" y="125" width="8" height="24" fill="var(--panel)"/><rect x="186" y="126" width="4" height="22" rx="2" fill="var(--hot)"/><text class="v" x="308" y="142">Average, in pink</text>
+  <path d="M140 152v6H240v-6"/><text x="190" y="172" text-anchor="middle"><tspan class="v">Likely:</tspan> half of them</text><path d="M100 150v30H300v-30"/><text x="200" y="197" text-anchor="middle"><tspan class="v">Possible:</tspan> 8 in 10 of them</text></svg></div>
+  <div class="runs"></div>
+  <div class="two" style="margin-top:18px">${Object.entries(PLACE)
+    .map(
+      ([c, name]) =>
+        `<div class="far"><h3>${name}</h3><p>Likely <b>${end(c, 0.25)} to ${end(c, 0.75)}"</b> by ${wd(last)} ${md(last)}, average ${Math.round(all(t, c, LAST))}". A normal 15 days in winter brings about ${r.places[c].usual}".</p>
+  <p class="cap">15-day total, model by model</p>${bars(t, c, low, top, step)}
+  <p class="cap">Snow each day, average of the three ensembles, ${zrun(t)}, possible range below. Adds up to ${Math.round(all(t, c, LAST))}"</p>${boxes(t, c)}
+  <p class="cap">When it adds up, average of each ensemble</p>${lines(t, c, top, step, [
+    ...names.map((n) => ({ n, run: t, c: COLOR[n], m: line(n, t, c) })),
+    ...(lone(t, c).length ? [{ n: DET, short: "Deterministic", run: r.single.run, c: "var(--ink)", m: lone(t, c), dash: true }] : []),
+  ])}
+  ${trends(c)}</div>`,
+    )
+    .join("")}</div>
+  <h3 class="h15">Every member, every day</h3>
+  <p class="small">One row is one member, one column is one day. A stripe of one color down a model is a day its members agree on; down all three, the models agree too.</p>
+  <p class="small key15">${FELL.map((v, i) => `<span><i class="s${i + 1}"></i>${v}${FELL[i + 1] ? `–${FELL[i + 1]}` : ""}"${FELL[i + 1] ? "" : "+"}</span>`).join("")}</p>
+  <div class="two">${Object.entries(PLACE)
+    .map(([, name], i) => `<div class="far"><h3>${name}</h3>${grids[i].html(abreast() ? level : grids[i].high)}</div>`)
+    .join("")}</div>
+  <p class="small">${lone(t, "CLN").length ? "The European deterministic run is ECMWF's main 9 km forecast, long called HRES. Since May 2026 the same run is also the ensemble's control run. " : ""}All snow uses the Utah ratio, less 10% at Alta, where it made too much snow of the wettest days. The models' own water is far too low for the Wasatch and a little low for the Tetons, so it is raised to what gauges at Alta and on Teton Pass caught in the last three winters. The test covers the European and American ensembles; the AI one is too new, and days 14 and 15 are out of reach.${lone(t, "CLN").length ? " The total snow map above shows the deterministic run as it comes, so its number at Alta is about half of this one." : ""}</p>`;
+      runChips(el, runs, run, (i) => {
+        run = i;
+        paint();
+      });
+      el.hidden = false;
+    };
+    el.hidden = false;
+    paint();
+    draws.push(() => el.isConnected && paint());
   }
   /* The two European ensembles over the West, day by day (compare.json). Solid is the regular one and dashed the AI, as on the map. */
   async function versus() {
@@ -975,7 +1308,7 @@
     <text x="${L - 6}" y="256" text-anchor="end">Match</text>
     <g transform="translate(${L} 286)"><line x1="0" x2="28" y1="-4" y2="-4" stroke="var(--indigo)" stroke-width="3"/><text x="36" y="0">Regular ensemble</text><line x1="166" x2="194" y1="-4" y2="-4" stroke="var(--hot)" stroke-width="3" stroke-dasharray="7 5"/><text x="202" y="0">AI ensemble</text></g>`;
     $("#versusRun").textContent =
-      `Averages of 51 members each, ${mt(c.run, { weekday: "short", hour: "numeric" })} run. A shaded bar marks a real gap, larger than the spread of the members explains.${D.overview.aiRun && D.overview.aiRun !== c.run ? " The notes were written from an earlier run." : ""}`;
+      `Averages of 51 members each, ${zrun(c.run)} run. A shaded bar marks a real gap, larger than the spread of the members explains.${D.overview.aiRun && D.overview.aiRun !== c.run ? " The notes were written from an earlier run." : ""}`;
   }
   const says = (list) =>
     list.length
@@ -1011,8 +1344,29 @@
   /* A round top for a group's scale, so its biggest range nearly fills the line. */
   const topOf = (x) => [4, 6, 8, 10, 12, 16, 20, 24, 30, 36, 48, 60, 80].find((v) => v >= x) || Math.ceil(x / 20) * 20,
     stepOf = (m) => (m <= 6 ? 1 : m <= 12 ? 2 : m <= 24 ? 4 : m <= 36 ? 6 : 12);
-  /* One resort's line in a storm group. max: the group's shared scale. */
-  function row(c, k, max) {
+  /* The 12 h "day" of the boxes in clock time: 5 AM to 5 PM, an hour later in summer time. */
+  const dayHours = (d) => [12, 24].map((h) => mt(new Date(Date.parse(`${d}T00:00Z`) + h * 36e5), { hour: "numeric" })).join(" to ");
+  /* When our total falls: one box per day and night (whole days for a long or distant storm), darker for more, from day_split.py. all: every number on the page,
+     so storms that share days line up under each other. Days dry at every resort are cut from both ends. */
+  function whenItFalls(k, all) {
+    if (!k.split) return "";
+    const near = all.filter(
+        (y) => y.split && y.split[0].steps === k.split[0].steps && y.split[0].at <= k.split.at(-1).at && y.split.at(-1).at >= k.split[0].at,
+      ),
+      wet = near.flatMap((y) => y.split.filter((x) => x.in).map((x) => x.at)).sort(),
+      cols = [...new Map(near.flatMap((y) => y.split).map((x) => [x.at, x.label]))]
+        .filter(([at]) => at >= wet[0] && at <= wet.at(-1))
+        .sort((p, q) => (p[0] < q[0] ? -1 : 1));
+    if (cols.length > 8 && all.length > 1) return whenItFalls(k, [k]); // too many to read: this storm's own days only
+    return `<p class="cap when">When that ${g(k.ml)}" falls</p><div class="boxes" style="--n:${cols.length}">${cols
+      .map(([at, label]) => {
+        const x = k.split.find((y) => y.at === at);
+        return x ? `<div${x.in ? ` class="wet" style="--q:${Math.min(100, Math.round(18 + x.in * 23))}%"` : ""}><b>${x.in ? g(x.in) + '"' : "–"}</b>${label}</div>` : '<div class="out"></div>';
+      })
+      .join("")}</div>`;
+  }
+  /* One resort's line in a storm group. max: the group's shared scale. all: every number on the page. */
+  function row(c, k, max, all) {
     const s = D.sites[c],
       p = (v) => Math.max(0, Math.min(100, (100 * v) / max)),
       n = (day(k.last) - day(k.first)) / 864e5 + 1,
@@ -1045,14 +1399,16 @@
               : t.report === 0
                 ? ` None of it falls between 4 pm ${wd(plus(t.day, -1))}, when the lifts close, and the ${wd(t.day)} morning report.`
                 : ` ${all != null && t.report >= all ? "Nearly all" : `About ${g(t.report)}"`} of ${all == null ? "it" : `the ${g(all)}" on ${wd(t.day)}'s report`} falls after the lifts close at 4 pm ${wd(plus(t.day, -1))}.`;
-        return `<div class="wide"><p class="small">When it falls, ${wd(t.day)} ${md(t.day)} (rough, about 9 am to 4 pm for the lifts).${since}</p><div class="odds falls">${part.join("")}</div></div>`;
+        return `<div class="wide"><p class="small">Hour by hour, ${wd(t.day)} ${md(t.day)} (rough, about 9 am to 4 pm for the lifts).${since}</p><div class="odds falls">${part.join("")}</div></div>`;
       })
       .join("");
     return `<article class="sr"><div class="who"><h3>${esc(both(s))}</h3><small>${esc(s.fell.stake)}, ${s.fell.about ? "about " : ""}${s.fell.ft.toLocaleString("en-US")} ft</small></div>
     <div class="num"><b>${g(k.ml)}"</b>${trend(k)}</div>
-    <div class="plot" role="img" aria-label="Range ${g(k.lo)} to ${g(k.hi)} inches, most likely ${g(k.ml)}, on a scale of 0 to ${max}">${ticks.map((t) => `<i class="tick" style="left:${p(t)}%"></i><em style="left:${p(t)}%">${t}"</em>`).join("")}<i class="w" style="left:${p(k.lo)}%;width:${p(k.hi) - p(k.lo)}%"></i>${k.band ? `<i class="b" style="left:${p(k.band[0])}%;width:${p(k.band[1]) - p(k.band[0])}%"></i>` : ""}<i class="m" style="left:${p(k.ml)}%"></i>${got.length ? `<i class="got" style="width:${p(sum)}%"></i>` : ""}</div>
+    <p class="cap total">Storm total, ${esc(k.head)}</p>
+    <div class="plot" role="img" aria-label="Storm total, range ${g(k.lo)} to ${g(k.hi)} inches, most likely ${g(k.ml)}, on a scale of 0 to ${max}">${ticks.map((t) => `<i class="tick" style="left:${p(t)}%"></i><em style="left:${p(t)}%">${t}"</em>`).join("")}<i class="w" style="left:${p(k.lo)}%;width:${p(k.hi) - p(k.lo)}%"></i>${k.band ? `<i class="b" style="left:${p(k.band[0])}%;width:${p(k.band[1]) - p(k.band[0])}%"></i>` : ""}<i class="m" style="left:${p(k.ml)}%"></i>${got.length ? `<i class="got" style="width:${p(sum)}%"></i>` : ""}</div>
     <dl class="facts"><div><dt>Likely</dt><dd>${k.band ? `${g(k.band[0])}–${g(k.band[1])}"` : "–"}</dd></div><div><dt>Possible</dt><dd>${g(k.lo)}–${g(k.hi)}"</dd></div>${got.length ? `<div class="so"><dt>So far</dt><dd>${g(sum)}" <small>${got.length} of ${n} reports</small></dd></div>` : ""}</dl>
     <div class="odds">${k.odds.map(([t, q]) => `<div style="--p:${q * 100}%"><b>${t}"+</b>${Math.round(q * 100)}%</div>`).join("")}</div>
+    ${whenItFalls(k, all)}
     ${falls}${notes.length ? `<p class="wide small">${esc(notes.join(". "))}.</p>` : ""}</article>`;
   }
   const regionOf = (c) => Object.keys(D.regions).find((r) => D.regions[r].sites.includes(c));
@@ -1080,8 +1436,8 @@
       starts = [...new Set(utah.map((c) => D.runs.rrfs[c]))].sort().reverse(),
       far = utah.filter((c) => D.sites[c].proxy),
       newest = [
-        has("hrrr") ? `HRRR ${mt(D.short.hrrr)}` : "",
-        has("rrfs") ? `Utah RRFS ${starts.map((t, i) => mt(t) + (i ? ` (${names(utah.filter((c) => D.runs.rrfs[c] === t))})` : "")).join(", ")}` : "",
+        has("hrrr") ? `HRRR ${zrun(D.short.hrrr)}` : "",
+        has("rrfs") ? `Utah RRFS ${starts.map((t, i) => zrun(t) + (i ? ` (${names(utah.filter((c) => D.runs.rrfs[c] === t))})` : "")).join(", ")}` : "",
       ].filter(Boolean),
       line = [two ? "Neither has proven better." : "", has("rrfs") ? "Small numbers: the lowest and highest of Utah's six members." : ""]
         .filter(Boolean)
@@ -1173,7 +1529,7 @@
     }
     /* Once an update has written this state's page, it stands right under our numbers; the old brief's long text stays near the end. */
     const ours = Boolean(P.skiing || P.why || P.days),
-      words = `<section class="band panel two"><div class="md">${ours ? ourWords(P) : `<h2>What our brief says</h2><p class="sub">Written from the model runs it names. The tables and maps above move on to newer ones, so the amounts can differ.</p>${!w ? thatBrief() : w.pm ? `<h3>Afternoon update</h3>${markdown(w.pm)}<details><summary>This morning's section</summary>${markdown(w.am)}</details>` : markdown(w.am)}`}</div><div><h2>What the forecasters say</h2><p class="sub">Our short notes, newest first. The full posts are theirs.</p>${says(D.experts[r] || [])}</div></section>`;
+      words = `<section class="band panel two"><div class="md">${ours ? ourWords(P) : !D.brief.url ? `<h2>How it should ski</h2>${thatBrief()}` : `<h2>What our brief says</h2><p class="sub">Written from the model runs it names. The tables and maps above move on to newer ones, so the amounts can differ.</p>${!w ? thatBrief() : w.pm ? `<h3>Afternoon update</h3>${markdown(w.pm)}<details><summary>This morning's section</summary>${markdown(w.am)}</details>` : markdown(w.am)}`}</div><div><h2>What the forecasters say</h2><p class="sub">Our short notes, newest first. The full posts are theirs.</p>${says(D.experts[r] || [])}</div></section>`;
     setTimeout(() => {
       snowMap(r);
       resort(r, sites.includes(store.get(r)) ? store.get(r) : c?.site || sites[0]);
@@ -1196,11 +1552,11 @@
             .map(({ k, list }) => {
               const max = topOf(Math.max(...list.map(([x, y]) => y.hi)));
               const old = list.every(([, y]) => y.issued !== D.issued) ? `, ${wd(k.issued)}'s call, storm under way` : "";
-              return `<h2 class="storm">${esc(k.head)} <small>${esc(k.dates)}${old}</small></h2><div class="rows">${list.map(([x, y]) => row(x, y, max)).join("")}</div>`;
+              return `<h2 class="storm">${esc(k.head)} <small>${esc(k.dates)}${old}</small></h2><div class="rows">${list.map(([x, y]) => row(x, y, max, cards.map(([, z]) => z))).join("")}</div>`;
             })
             .join("") +
-          `<p class="small" style="margin-top:12px">Our forecast, from the brief of ${wd(D.issued)} ${md(D.issued)} unless the heading names an earlier day. Pink line: most likely. Dark bar: likely. Pale bar: possible. Green line: reported so far. Each storm has its own scale. Odds are estimates.</p>`
-        : `<p style="margin-top:18px">The brief has no snow range open for ${esc(R.name)} right now. The models are below.</p>`
+          `<p class="small" style="margin-top:12px">Our forecast, from the ${paper()} of ${wd(D.issued)} ${md(D.issued)} unless the heading names an earlier day. Pink line: most likely. Solid bar: likely. Faint bar: possible. Green line: reported so far. Each storm has its own scale. Odds are estimates.${cards.some(([, k]) => k.split) ? " Boxes: our total, split by when NBM and the NWS have it falling. Day is " + dayHours(cards[0][1].first) + "." : ""}</p>`
+        : `<p style="margin-top:18px">The ${paper()} has no snow range open for ${esc(R.name)} right now. The models are below.</p>`
     }</section>
   ${shortRange(sites)}
   ${ours ? words : ""}
@@ -1272,7 +1628,7 @@
         const n = (day(b) - day(a)) / 864e5 + 1;
         const list = D.runList.snow || [D.snow[r].run];
         el.querySelector(".when").innerHTML =
-          `<b>New snow, in inches<small>NBM (National Blend of Models)</small><small>${runName(list[run])} run</small></b><b>${n > 1 ? `${wd(a)} to ${wd(b)} morning reports` : `${wd(a)} morning report`}<small>5 am ${md(plus(a, -1))} to 5 am ${md(b)}</small></b>`;
+          `<b>New snow, in inches<small>NBM (National Blend of Models)</small><small>${zrun(list[run])} run</small></b><b>${n > 1 ? `${wd(a)} to ${wd(b)} morning reports` : `${wd(a)} morning report`}<small>5 am ${md(plus(a, -1))} to 5 am ${md(b)}</small></b>`;
         const ours = Object.fromEntries(sites.flatMap((s) => s.calls.filter((k) => k.first === a && k.last === b).map((k) => [s.code, k])));
         /* The tables don't wait for the map, so a browser that can't draw it still has them. */
         el.querySelector("#same").innerHTML = sameMornings(sites, ours, a, b, run);
@@ -1285,7 +1641,7 @@
           el.querySelector(".key").innerHTML = snowKey();
           const m = (map = await drawSnow(cv, r, a, b, ours, sites, close, runFolder("snow", run))),
             [left, right] = el.querySelectorAll(".when > b");
-          left.lastChild.textContent = `${runName(m.run)} run`;
+          left.lastChild.textContent = `${zrun(m.run)} run`;
           /* An earlier run can stop a morning short of the newest one. */
           if (m.until < a) right.innerHTML = `Nothing on the map<small>This run stops at the ${wd(m.until)} ${md(m.until)} report</small>`;
           else if (m.until < b)
@@ -1400,7 +1756,7 @@
     const days = [];
     for (let d = a; d <= b; d = plus(d, 1)) days.push(d);
     const sum = (i, c) => days.reduce((t, d) => t + (at[i][c]?.[d] ?? NaN), 0);
-    return `<h3>NBM, run by run</h3><div class="scroll"><table class="tbl"><thead><tr><th></th>${runs.map((t, i) => `<th class="n">${runName(t)}${i ? "" : "<br>newest"}</th>`).join("")}</tr></thead><tbody>${[
+    return `<h3>NBM, run by run</h3><div class="scroll"><table class="tbl"><thead><tr><th></th>${runs.map((t, i) => `<th class="n">${zrun(t)}${i ? "" : "<br>newest"}</th>`).join("")}</tr></thead><tbody>${[
       ...sites,
     ]
       .sort((p, q) => sum(0, q.code) - sum(0, p.code))
@@ -1447,8 +1803,8 @@
     const F = s.fell,
       total = F.days.reduce((a, x) => a + (x.in || 0), 0);
     el.innerHTML = `${stormMaps(c)}<div class="two"><div><h3>Models by morning report</h3><p class="small">New snow in the 24 hours to each morning. A wide gap between marks means the models disagree.${D.runs.utah?.[c] && M.some((m) => m.one) ? " Where the European and American lines overlap on the Utah chart, one triangle stands for both." : ""}${s.proxy ? ` The Utah chart is for ${esc(s.proxy)}, a few miles away.` : ""}</p><div class="legend">${used.map(([k, n]) => `<span><svg viewBox="0 0 14 14">${mark(k, 7, 7)}</svg>${n}</span>`).join("")}</div>${M.length ? `<p class="unit">Inches of new snow, 24 hours to 5 am</p><svg id="models" height="250"></svg>` : "<p>No current model numbers.</p>"}
-      <details><summary>Show the numbers</summary><div class="scroll"><table class="tbl"><thead><tr><th>Morning</th>${used.map(([, n]) => `<th class="n">${n.replace(/ \(.+| forecast grid| members/g, "")}</th>`).join("")}<th class="n">Low / high</th><th class="n">Gust</th></tr></thead><tbody>${M.map((m) => `<tr><td>${wd(m.d)} ${md(m.d)}</td>${used.map(([k]) => `<td class="n">${m[k] == null ? "–" : (m.about && (k === "gefs" || k === "ecmwf") ? "≈" : "") + m[k].toFixed(1) + '"'}</td>`).join("")}<td class="n">${m.lo ?? "–"} / ${m.hi ?? "–"}°</td><td class="n">${m.gust ?? "–"} mph</td></tr>`).join("")}</tbody></table></div><p class="small">Low, high and gust are the NBM's for 6 am to 6 am, from its run of ${D.runs.nbm_temps ? mt(D.runs.nbm_temps) : "the last day"}; its snow is from the run of ${D.runs.nbm ? mt(D.runs.nbm.run) : "the last day"}.</p></details></div>
-    <div><h3>Hour by hour, short range</h3>${s.hourly?.length ? `<p class="small">Average of the short-range (RRFS) ensemble, run of ${mt(D.runs.rrfs[c], { weekday: "short", hour: "numeric" })}. Shaded: lifts running, about 9 am to 4 pm.${s.proxy ? ` Read at ${esc(s.proxy)}, a few miles away.` : ""}</p><p class="unit">Inches of new snow each hour</p><svg id="hours" height="250"></svg><p id="split" class="small"></p>` : `<p class="small">${c === "GTFM" ? "We don't fetch the short-range ensemble for Targhee." : "No checked run in the last 36 hours."}</p>`}</div></div>
+      <details><summary>Show the numbers</summary><div class="scroll"><table class="tbl"><thead><tr><th>Morning</th>${used.map(([, n]) => `<th class="n">${n.replace(/ \(.+| forecast grid| members/g, "")}</th>`).join("")}<th class="n">Low / high</th><th class="n">Gust</th></tr></thead><tbody>${M.map((m) => `<tr><td>${wd(m.d)} ${md(m.d)}</td>${used.map(([k]) => `<td class="n">${m[k] == null ? "–" : (m.about && (k === "gefs" || k === "ecmwf") ? "≈" : "") + m[k].toFixed(1) + '"'}</td>`).join("")}<td class="n">${m.lo ?? "–"} / ${m.hi ?? "–"}°</td><td class="n">${m.gust ?? "–"} mph</td></tr>`).join("")}</tbody></table></div><p class="small">Low, high and gust are the NBM's for 6 am to 6 am, from its run of ${D.runs.nbm_temps ? zrun(D.runs.nbm_temps) : "the last day"}; its snow is from the run of ${D.runs.nbm ? zrun(D.runs.nbm.run) : "the last day"}.</p></details></div>
+    <div><h3>Hour by hour, short range</h3>${s.hourly?.length ? `<p class="small">Average of the short-range (RRFS) ensemble, run of ${zrun(D.runs.rrfs[c])}. Shaded: lifts running, about 9 am to 4 pm.${s.proxy ? ` Read at ${esc(s.proxy)}, a few miles away.` : ""}</p><p class="unit">Inches of new snow each hour</p><svg id="hours" height="250"></svg><div id="split"></div>` : `<p class="small">${c === "GTFM" ? "We don't fetch the short-range ensemble for Targhee." : "No checked run in the last 36 hours."}</p>`}</div></div>
   <div class="block"><h3>Weather on the mountain</h3><p class="small">NWS ${esc(D.runs.nws?.[c]?.office)} forecast grid${D.runs.nws?.[c]?.ft ? `, at ${D.runs.nws[c].ft.toLocaleString("en-US")} ft` : ""}. Each column is the 6 hours from the time shown.</p>${
     steps.length
       ? `<div class="scroll"><div class="grid" style="grid-template-columns:72px repeat(${steps.length},minmax(70px,1fr));min-width:${72 + 73 * steps.length}px"><span class="r"></span>${steps.map((x) => `<span class="d ${mtHour(x.t) === 5 ? "we" : ""}">${mt(x.t, { weekday: "short" })}<br>${mt(x.t, { hour: "numeric" })}</span>`).join("")}
@@ -1481,7 +1837,7 @@
   <ul class="links">${D.runs.utah?.[c] ? `<li><a href="${esc(utahChart(c))}">${esc(s.name)} on the Utah Snow Ensemble</a></li>` : ""}<li><a href="https://opensnow.com/location/${{ SCEC2: "arapahoebasin", CABTP: "winterpark", CO070: "copper", SMASS: "snowmass", STORM: "steamboat", CLN: "alta", JHRV: "jacksonhole", GTFM: "grandtarghee" }[c]}/snow-summary">${esc(s.name)} on OpenSnow</a></li><li><a href="https://forecast.weather.gov/MapClick.php?lat=${s.lat}&amp;lon=${s.lon}">${esc(s.name)} on weather.gov</a></li></ul>`;
     const charts = () => {
       models(M, used);
-      if (s.hourly?.length) hours(s.hourly);
+      if (s.hourly?.length) hours(s.hourly, D.runs.rrfs[c]);
       fell(F.days);
     };
     el.draw = charts;
@@ -1554,12 +1910,44 @@
         if (Math.min(...s) === most.mph) return `${when}: about ${most.mph} mph throughout`;
         return `${when}: ${Math.min(...s)} to ${most.mph} mph, strongest around ${mt(most.t, { hour: "numeric" }).toLowerCase()}`;
       });
-    return `<div class="block"><h3>Wind on top, hour by hour</h3><p class="small">HRRR, run of ${mt(D.runs.wind, { weekday: "short", hour: "numeric" })}, at ${esc(w.at)} (${w.ft.toLocaleString("en-US")} ft). Steady wind, not gusts. In a December test it was off by about ${w.miss} mph on average. Shaded: lifts running.</p>${says.length ? `<p><b>${says.join(". ")}.</b></p>` : ""}
+    return `<div class="block"><h3>Wind on top, hour by hour</h3><p class="small">HRRR, run of ${zrun(D.runs.wind)}, at ${esc(w.at)} (${w.ft.toLocaleString("en-US")} ft). Steady wind, not gusts. In a December test it was off by about ${w.miss} mph on average. Shaded: lifts running.</p>${says.length ? `<p><b>${says.join(". ")}.</b></p>` : ""}
     <div class="scroll"><div class="grid" style="grid-template-columns:84px repeat(${h.length},minmax(44px,1fr));min-width:${84 + 47 * h.length}px"><span class="r"></span>${h.map((x, i) => `<span class="d">${i && mtHour(x.t) ? "" : mt(x.t, { weekday: "short" })}<br>${mt(x.t, { hour: "numeric" })}</span>`).join("")}
     <span class="r">Wind, mph</span>${h.map((x) => `<span style="${mtHour(x.t) >= 9 && mtHour(x.t) <= 16 ? "background:var(--panel);" : ""}${x.mph >= 30 ? "font-weight:800;color:var(--hot)" : ""}">${arrow(x.dir)}<br>${x.mph}</span>`).join("")}</div></div></div>`;
   }
-  function hours(h) {
+  /* The words under "Hour by hour, short range": why the bars past `day` are fainter, then the snow up to the next morning's report and in each night and ski day, in time order, each with its hours. */
+  function underHours(h, day, report) {
+    const parts = {},
+      near = h.filter((x) => Date.parse(x.t) <= report && Date.parse(x.t) > report - 864e5);
+    for (const x of h) {
+      const b = Date.parse(x.t),
+        a = b - 36e5,
+        q = mtHour(a),
+        lift = q >= 9 && q < 16;
+      (parts[(q >= 16 ? plus(mtDay(a), 1) : mtDay(a)) + lift] ||= { name: lift ? "lifts running" : "before lifts", lift, a, hs: [] }).hs.push(x);
+    }
+    /* only up to a real report, first chair or last chair, and with no hour missing; one the run starts inside says from when */
+    const sum = (p) => p.hs.reduce((t, x) => t + x.in, 0),
+      whole = (p) => p.b - p.a === p.hs.length * 36e5,
+      days = Object.values(parts)
+        .map((p) => ({ ...p, b: Date.parse(p.hs.at(-1).t) }))
+        .filter((p) => sum(p) >= 0.3 && whole(p) && (p.lift ? p.hs.length === 7 : mtHour(p.b) === 9 && p.hs.length >= 6)),
+      upTo = near.length ? [{ name: "up to the report", a: Date.parse(near[0].t) - 36e5, b: report, hs: near }].filter(whole) : [],
+      line = (p) =>
+        `${mt(p.a)} to ${mt(p.b, mtDay(p.a) === mtDay(p.b) ? { hour: "numeric" } : undefined)}, ${p.name}: ${sum(p).toFixed(1)}"${p.b <= day ? "" : p.a < day ? " (partly fainter)" : " (fainter)"}`;
+    return [
+      Date.parse(h.at(-1).t) > day ? `Fainter after ${mt(day)}, a day after the run began: we trust this model less that far out.` : "",
+      [...upTo, ...days].sort((p, q) => p.a - q.a || p.b - q.b).map(line).join("<br>"),
+      days.length ? "" : 'Under 0.3" in any full night or ski day this run covers.',
+    ]
+      .filter(Boolean)
+      .map((t) => `<p class="small">${t}</p>`)
+      .join("");
+  }
+  function hours(h, run) {
     const el = $("#hours"),
+      /* the first bar more than a day after the run began (playbook/model-trust.md, "Inside 60 hours"), -1 if none: fainter from there */
+      day = Date.parse(run) + 864e5,
+      late = h.findIndex((x) => Date.parse(x.t) > day),
       W = el.clientWidth,
       H = 200,
       top = 12,
@@ -1577,29 +1965,10 @@
         sum += x.in;
         const y = (H * x.in) / sc[0],
           q = mtHour(x.t);
-        return `<g data-tip="${esc(`<b>${mt(+new Date(x.t) - 36e5)} to ${mt(x.t, { hour: "numeric" })}</b>${x.in.toFixed(2)}" this hour<br>${sum.toFixed(1)}" since the run started`)}"><rect x="${x0 + w * i}" y="0" width="${w}" height="${H}" fill="transparent"/><rect x="${x0 + w * i + 0.75}" y="${H - y}" width="${Math.max(1, w - 1.5)}" height="${y}" rx="1.5" fill="var(--indigo)"/></g>${q === 0 || q === 12 ? `<text x="${x0 + w * (i + 1)}" y="${H + 18}" text-anchor="middle">${q ? "noon" : "12 am"}</text>${q ? `<text class="v" x="${x0 + w * (i + 1)}" y="${H + 34}" text-anchor="middle">${mt(x.t, { weekday: "short" })}</text>` : ""}` : ""}`;
+        return `<g data-tip="${esc(`<b>${mt(+new Date(x.t) - 36e5)} to ${mt(x.t, { hour: "numeric" })}</b>${x.in.toFixed(2)}" this hour<br>${sum.toFixed(1)}" since the run started`)}"><rect x="${x0 + w * i}" y="0" width="${w}" height="${H}" fill="transparent"/><rect x="${x0 + w * i + 0.75}" y="${H - y}" width="${Math.max(1, w - 1.5)}" height="${y}" rx="1.5" fill="var(--indigo)"${late >= 0 && i >= late ? ' class="late"' : ""}/></g>${q === 0 || q === 12 ? `<text x="${x0 + w * (i + 1)}" y="${H + 18}" text-anchor="middle">${q ? "noon" : "12 am"}</text>${q ? `<text class="v" x="${x0 + w * (i + 1)}" y="${H + 34}" text-anchor="middle">${mt(x.t, { weekday: "short" })}</text>` : ""}` : ""}`;
       })
-      .join("")}</g>`;
-    const parts = {};
-    for (const x of h) {
-      const e = +new Date(x.t) - 1,
-        q = mtHour(e),
-        d = mtDay(e),
-        k = q >= 9 && q < 16 ? [d, 1] : [q >= 16 ? plus(d, 1) : d, 0];
-      const id = k.join("|");
-      (parts[id] ||= { d: k[0], lift: k[1], v: 0, n: 0, from: mt(e + 1 - 36e5, { hour: "numeric" }).toLowerCase() }).v += x.in;
-      parts[id].last = mtHour(+new Date(x.t));
-      parts[id].n++;
-    }
-    $("#split").textContent =
-      Object.values(parts)
-        /* only up to a real first chair or last chair; a night the run starts inside says from when */
-        .filter((p) => p.v >= 0.3 && (p.lift ? p.n === 7 : p.last === 9 && p.n >= 6))
-        .map((p) =>
-          p.lift ? `${wd(p.d)} with lifts running: ${p.v.toFixed(1)}"` : `Before ${wd(p.d)}'s first chair (from ${p.from}): ${p.v.toFixed(1)}"`,
-        )
-        .join(". ") + ".";
-    if ($("#split").textContent === ".") $("#split").textContent = 'Under 0.3" in any night or ski day this run covers.';
+      .join("")}${late < 0 ? "" : `<line class="day" x1="${x0 + w * late}" x2="${x0 + w * late}" y1="${-top}" y2="${H}"/>`}</g>`;
+    $("#split").innerHTML = underHours(h, day, Date.parse(`${D.short.d}T12:00Z`));
   }
   function fell(d) {
     const el = $("#fell");
@@ -1913,6 +2282,7 @@
         "flow",
         "runs",
         "compare",
+        "radar",
         "track",
         "total",
         ...FLOW.flatMap((x) => ["flow-" + x, "flow-ai-" + x]),
@@ -1976,6 +2346,7 @@
       if (ours(u, r)) await c.put(u, r);
     }
   }
+  const WORDS = "https://github.com/tefla1337/Storm-chaser/blob/main/live/overview.md"; // every update writes it, with a brief or without
   /* A page opened from the saved copy: when the signal turns out to be only slow, fetch the newer build whole, then offer it. */
   async function catchUp() {
     const now = await (await fetch("data/app.json", { cache: "no-cache" })).json();
@@ -1997,13 +2368,13 @@
         const from = mt(D.made, { weekday: "long", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
         $("#stale").hidden = false;
         $("#stale").innerHTML =
-          `${SET ? `${location.search === "?saved=new" ? "The signal is slow" : "Little or no signal"}, so this is the saved forecast from ${from}.` : `This page was last updated ${ago(D.made)}.`}${old > 8 ? " Check the brief before you drive." : ""}${SET ? ` <a href="./">Try again</a>` : ""}`;
+          `${SET ? `${location.search === "?saved=new" ? "The signal is slow" : "Little or no signal"}, so this is the saved forecast from ${from}.` : `This page was last updated ${ago(D.made)}.`}${old > 8 ? (D.brief.url ? " Check the brief before you drive." : ` Check <a href="${WORDS}">our newest words</a> before you drive.`) : ""}${SET ? ` <a href="./">Try again</a>` : ""}`;
       }
-      const run = (n, t) => (t ? `${n} ${mt(t, { weekday: "short", hour: "numeric" })}` : null),
+      const run = (n, t) => (t ? `${n} ${zrun(t)}` : null),
         R = D.runs;
       $("#foot").innerHTML =
-        `<p>Runs shown (start time, Mountain): ${[run("European ensemble", R.ens?.European), run("flow maps", f?.run), run("storm track", D.track), run("NBM", R.nbm?.run), run("Utah Snow Ensemble", R.utah?.JHRV || R.utah?.CLN), run("short-range ensemble", R.rrfs?.JHRV || R.rrfs?.CLN)].filter(Boolean).join(", ")}.${D.problems.length ? ` Missing right now: ${D.problems.map((p) => esc(p.what)).join(", ")}.` : ""}</p>
-      <p>Storm track, total snow and flow maps: ECMWF open data (CC BY 4.0), changed by us: averaged, smoothed or turned into snow, cropped and drawn. Utah snow ratio: <a href="https://doi.org/10.1175/WAF-D-24-0233.1">Veals and others, 2025</a>. The AI ensemble is ECMWF's AIFS. Normals: NOAA PSL. Snow map: NOAA National Blend of Models. Ensembles: Open-Meteo (CC BY 4.0). Utah Snow Ensemble and the hourly chart: University of Utah. Ski-day weather and alerts: National Weather Service. Avalanche danger: avalanche.org. Terrain: AWS Terrain Tiles. Lines: Natural Earth. Resort boundaries: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, via OpenSkiMap.</p>${D.states?.notes ? `<details><summary>System notes, for debugging</summary>${markdown(D.states.notes)}</details>` : ""}<p>A personal forecast, not an avalanche or road-safety product.</p>`;
+        `<p>Model runs shown: ${[run("European ensemble", R.ens?.European), run("flow maps", f?.run), run("storm track", D.track), run("total snow", D.runList.total?.[0]), run("NBM", R.nbm?.run), run("Utah Snow Ensemble", R.utah?.JHRV || R.utah?.CLN), run("short-range ensemble", R.rrfs?.JHRV || R.rrfs?.CLN)].filter(Boolean).join(", ")}.${D.problems.length ? ` Missing right now: ${D.problems.map((p) => esc(p.what)).join(", ")}.` : ""}</p>
+      <p>Storm track, total snow and flow maps: ECMWF open data (CC BY 4.0), the 9 km fields by way of <a href="https://open-meteo.com/">Open-Meteo</a>, changed by us: averaged, smoothed or turned into snow, cropped and drawn. Utah snow ratio: <a href="https://doi.org/10.1175/WAF-D-24-0233.1">Veals and others, 2025</a>. The AI ensemble is ECMWF's AIFS. Normals: NOAA PSL. Snow map: NOAA National Blend of Models. Ensembles: Open-Meteo (CC BY 4.0). Utah Snow Ensemble and the hourly chart: University of Utah. Ski-day weather and alerts: National Weather Service. Avalanche danger: avalanche.org. Terrain: AWS Terrain Tiles. Lines: Natural Earth. Resort boundaries: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, via OpenSkiMap.</p>${D.states?.notes ? `<details><summary>System notes, for debugging</summary>${markdown(D.states.notes)}</details>` : ""}<p>A personal forecast, not an avalanche or road-safety product.</p>`;
       addEventListener("hashchange", route);
       const newer = async () => {
         if (document.hidden || (!SET && Date.now() - Date.parse(D.made) < 36e5)) return;
@@ -2022,7 +2393,7 @@
       console.error(e);
       if (!SET && !location.search && navigator.serviceWorker?.controller) return location.replace("?saved" + location.hash);
       $("#main").innerHTML =
-        `<p class="loading">The forecast didn't load. <a href="https://github.com/tefla1337/Storm-chaser/tree/main/live/briefs">Read the brief on GitHub</a>.</p>`;
+        `<p class="loading">The forecast didn't load. <a href="${WORDS}">Read our newest words on GitHub</a>.</p>`;
     }
   })();
 }

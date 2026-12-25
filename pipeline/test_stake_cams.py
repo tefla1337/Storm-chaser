@@ -91,7 +91,7 @@ def test_the_steps_keep_the_limits():
         assert x in s, x
     urls = [u for u in s.split("`") if "opensnow.com" in u]
     assert urls == ["https://opensnow.com/user/favorites/cams"], urls
-    assert "no browser but the one page `SCAN-EARLY.md` names" in (here / "SCAN-NOTES.md").read_text(encoding="utf-8")
+    assert "no browser but the pages `SCAN-EARLY.md` names" in (here / "SCAN-NOTES.md").read_text(encoding="utf-8")
     assert "stake-shots/" in (here.parent / ".gitignore").read_text(encoding="utf-8").splitlines()
 
 

@@ -8,6 +8,8 @@ name: Keep model runs (season archive of flow/runs)
 # Since Dec 18 2026 also the plume pictures of the seven sites in utah_fam_read.SITES (64-colour copies,
 # utah/<name>-png/) and the two family means read from the originals by pixel (utah/<name>-fam/,
 # pipeline/utah_fam_read.py), both append-only.
+# Since Dec 24 2026 also, once a day, the score ledgers and Aspen tables from obs (obs/, pipeline/keep_scores.py): obs is one
+# force-pushed commit, so this branch's commits are their only history.
 on:
   workflow_run:
     workflows: ["700 hPa flow table (lane B)"]
@@ -64,6 +66,13 @@ jobs:
       - name: Copy run files (never deletes)
         run: python3 main/pipeline/keep_runs.py flow keep plumes
 
+      # A failure never stops the publish: the app holds the ensembles' last five runs (two days) and the newest deterministic run (12 h), so a later run catches up.
+      - name: Copy the ensemble runs behind the app's 15-day snow (append-only)
+        run: |
+          { git clone -q --depth 1 --filter=blob:none --no-checkout --branch site "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" site \
+            && git -C site show HEAD:data/radar.json > radar.json && python3 main/pipeline/keep_runs.py --snow15 radar.json keep; } \
+            || echo "::warning::the 15-day snow runs were not copied; the next run retries"
+
       # Tesseract is installed only when a picture waits for its reading (about twice a day). A failure here
       # never stops the publish: the picture stays on plumes for 7 days and the next run reads it.
       - name: Read the family means from new plume pictures (append-only)
@@ -80,6 +89,15 @@ jobs:
       # COVERED LINES). No tesseract; about a second a picture. A failure never stops the publish.
       - name: Read the covered lines (append-only)
         run: python3 main/pipeline/utah_fam_read.py keep plumes --lines || echo "::warning::covered lines failed; the next run retries"
+
+      # A failure never stops the publish; the next run retries, and check_freshness.py fails after three days without a copy.
+      - name: Copy the score ledgers from obs (once a day)
+        run: |
+          python3 main/pipeline/keep_scores.py due keep || { echo "today's copy is made"; exit 0; }
+          { git clone -q --depth 1 --filter=blob:none --sparse --branch obs "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" obs \
+            && git -C obs sparse-checkout set --no-cone '/scores/*' '/aspen/*.csv' \
+            && python3 main/pipeline/keep_scores.py copy obs keep; } \
+            || echo "::warning::score ledgers not copied; the next run retries"
 
       # Adds a commit on top; no force push, so a bad run cannot remove what is already kept.
       - name: Publish
@@ -102,6 +120,10 @@ jobs:
           `utah/<name>-fam/<run>.json`: its GEFS and ECMWF family means read by pixel from the original picture,
           first reading kept, a refused one tried again by a newer reader, unverified (`pipeline/utah_fam_read.py`).
           `utah/<name>-lines/<run>.json`: the steps where those two lines cover each other, read a second time; not scored.
+          `snow15/<model>/<run>.json`: every ensemble member's running snow total for 15 days at Alta and Jackson, as in the app's
+          chart, and the European deterministic run's, first copy kept (`pipeline/keep_runs.py`). Source: Open-Meteo (CC BY 4.0).
+          `obs/`: the score ledgers and Aspen station tables of the `obs` branch, copied at most once a day; older copies are in
+          this branch's history (`pipeline/keep_scores.py`; restoring: `pipeline/README.md`, "Data-branch guard").
           Kept so stated ranges can be checked against what fell; nothing else archives these.
           TXT
           git config user.name "keep-runs"

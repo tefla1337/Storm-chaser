@@ -176,6 +176,9 @@ def test_the_brief_is_checked_until_it_stops():
     same, later = with_states(STATES, lead, odd), with_states(STATES.replace("2026-12-23", "2026-12-24"), lead, odd, now=NOW + dt.timedelta(days=1))
     assert len([x for x in same if x.startswith(BRIEF)]) == 2, same
     assert later == [], later
+    # an update that dated only the overview: the states are named, and no brief, least of all one of today that nobody wrote
+    half = with_states(STATES, lead, odd, (O, "## Overall (2026-12-23)", "## Overall (2026-12-24)"), now=NOW + dt.timedelta(days=1))
+    assert any(x.startswith("live/states.md") for x in half) and not any("live/briefs/" in x for x in half), half
 
 
 def test_forecasts():
@@ -192,6 +195,31 @@ def test_forecasts():
     one("the header must be exactly", (F, ",method,writer", ",writer,method"))
     one("no longer matches its own note", (F, "; steps ", "; steps 9.9 "))
     one("no longer pair up", (F, "; rebuilt ", "; re-built "))
+
+
+def test_a_label_the_scorer_refuses_is_named_the_day_it_is_written():
+    n, row = last(F)
+    put = lambda run: (F, None, row.rpartition("/")[0] + f"/{run}\n") if "/" in row.rpartition(",")[2] else (F, None, row.rpartition(",")[0] + f",opus-5.6/{run}\n")  # noqa: E731
+
+    def says(run_, start=None, now=NOW):
+        with mock.patch.object(pf.sf, "STANDING_START", start):
+            return [x for x in run(put(run_), now=now) if "never grade" in x]
+    day = dt.date(2026, 12, 23)
+    assert row.startswith("2026-12-23,")
+    for label, end in (("am@10:02", "end it /scan "), ("pm@17:21", "end it /afternoon "), ("am", "end it /scan ")):
+        out = says(label)
+        assert len(out) == 1 and f"{F} line {n + 1}:" in out[0] and end in out[0] and f"ends /{label} and STANDING_START" in out[0] and "is not set" in out[0], out
+        assert "is 2026-12-24" in says(label, day + dt.timedelta(1))[0], "dated before the start"
+        assert says(label, day) == [], "graded from the start on"
+    for good in ("scan", "afternoon", "chat@12:00"):
+        assert says(good) == [], good
+    for start in (None, day):
+        assert "take the row out" in says("5am@03:50", start)[0], "no amount from the early check is ever graded"
+    # still this update after midnight; from the next day on it is the scorecard's to list, and no later run turns red over it
+    assert says("pm@17:21", now=pf.ad.when("2026-12-24T09:30Z")) and says("pm@17:21", now=pf.ad.when("2026-12-24T04:40Z"))
+    assert says("pm@17:21", now=pf.ad.when("2026-12-24T17:00Z")) == []
+    with mock.patch.object(pf.sf, "split_slips", lambda rows: (rows, [])):
+        assert says("am@10:02") == [], "the scorer's own rule decides"
 
 
 def test_decisions():
@@ -383,11 +411,11 @@ def test_the_pull_request_check():
 def test_every_run_has_it_last_before_the_push():
     scan, five = ((HERE / f).read_text(encoding="utf-8") for f in ("SCAN.md", "SCAN-EARLY.md"))
     finish = scan.split("### Write step 7")[1].split("\n### ")[0]
-    at = [finish.find(x) for x in ("brief_check.py", "`python3 pipeline/save_update.py`", "`python3 pipeline/preflight.py`", "One commit", "Push to `main`")]
+    at = [finish.find(x) for x in ("`python3 pipeline/save_update.py`", "`python3 pipeline/brief_check.py --issued", "`python3 pipeline/preflight.py`", "One commit", "Push to `main`")]
     assert -1 not in at and at == sorted(at), at
     assert "push all the same" in finish and "the script stopping" in finish and "doesn't exist" not in finish
     morning = re.search(r"^14\. .*", scan.split("## Run order")[1], re.M)[0]
-    assert re.search("save, pre-push check, commit", morning), morning
+    assert re.search("save, check, pre-push check, commit", morning), morning
     link = "(#write-step-7-check-save-then-commit)"
     afternoon = scan.split("## The 5:15 pm update")[1].split("\n## ")[0]
     assert link in morning and link in afternoon and "pre-push check](#write-step-7" in scan.split("| Push refused |")[1].split("\n")[0]

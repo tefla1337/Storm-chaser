@@ -9,7 +9,8 @@ Where each number comes from, so the page can never disagree with the brief:
 - Our forecast: live/forecasts.csv through brief_visual.calls(); band and odds by band_score.py. The newest issue day's
   calls with a report morning still to come (Mountain Time), the afternoon update included.
 - GO / WATCH: live/decisions.csv, each day's newest call for its region by its `issued` and `time` (stamp()), until the last ski day is over.
-- Words: the newest live/briefs/<day>.md, split at its own headings. Nothing is rewritten.
+- Words: live/overview.md and live/states.md, and the newest live/briefs/<day>.md, split at its own headings. Nothing is rewritten. Once either is of a later
+  day than the newest brief, the briefs have stopped: its text and link are left out (words()). Read off the dates, so no switch day is set here.
 - Forecasters: live/experts.csv, our short summary and the link of each forecaster's newest post, 48 h back.
 - Models by report morning, all 5 am to 5 am MST: NBM (app_maps.py's "sites", the same numbers as the snowfall map's labels), the
   NWS grid (nws_rows.pick) and the Utah Snow Ensemble's two family means (runs-<season> utah/<site>-fam, only steps that pass
@@ -20,7 +21,7 @@ Where each number comes from, so the page can never disagree with the brief:
 - Wind, temperature: the NWS grid's 6 h steps. 700 hPa flow: IFS ensemble (flow runs/), hidden where it is under the model's ground.
 - Days with snow in the models: share of members with 1 mm+ of water per day (flow runs/), five ensembles, raw grid: timing, not amounts.
 - What fell: live/reported.csv, the newest row per morning at each site's scored stake; base and open terrain from the resort headline.
-- Single ski days (weather tags, the next day's snow by part of the day, avalanche danger, NWS alerts on the drives): app_days.py; flat light: app_light.py; wind on top of Copper and Winter Park: app_wind.py; the drive from Denver: app_drive.py (drive.json).
+- Single ski days (weather tags, the next day's snow by part of the day, avalanche danger, NWS alerts on the drives): app_days.py; flat light: app_light.py; wind on top of Copper and Winter Park: app_wind.py; the drive from Denver: app_drive.py (drive.json); snow for the next 15 days: app_radar.py (radar.json).
 - "Did you ski": score_forecasts.score_decisions()'s own list of asked-about days with no answer, 7 days back, and 6"+ Colorado
   mornings with no call and no answer. A day leaves the list once live/decisions.csv holds its `did` row (log_answer.py files them).
 - How unusual: the published marks on research-data rarity/resort_windows.json.
@@ -43,6 +44,7 @@ sys.path.insert(0, str(HERE))
 import app_days as days  # noqa: E402
 import band_score as bs  # noqa: E402
 import brief_visual as bv  # noqa: E402
+import day_split  # noqa: E402
 import nws_rows as nr  # noqa: E402
 import save_update as su  # noqa: E402
 import score_forecasts as sf  # noqa: E402
@@ -82,6 +84,11 @@ class Git:
 
     def read(self, branch, path):
         return subprocess.run(["git", "-C", str(ROOT), "show", f"origin/{branch}:{path}"], capture_output=True, check=True).stdout.decode("utf-8")
+
+    def tip(self, branch):
+        """When the newest commit we hold of a branch was made; None if we hold none."""
+        r = subprocess.run(["git", "-C", str(ROOT), "log", "-1", "--format=%cI", f"origin/{branch}"], capture_output=True, text=True)
+        return iso(when(r.stdout.strip())) if r.returncode == 0 else None
 
     def newest(self, branch, folder, n=1, pat=r"\d+\.json$"):
         return [p for p in self.ls(branch, folder) if re.search(pat, p)][-n:]
@@ -157,13 +164,18 @@ def brief(main):
             "fell": pick("What fell"), "regions": {k: {"am": pick(r["heading"]), "pm": region_part(pm, r["heading"])} for k, r in REGIONS.items()}}
 
 
-WORDS = {"Headline": "headline", "What changed": "changed", "Overall": "overall", "Long range": "long", "Colorado": "colorado", "Utah": "utah", "Wyoming": "wyoming", "AI and regular European": "ai"}
+WORDS = {"Headline": "headline", "What changed": "changed", "Overall": "overall", "Long range": "long", "Colorado": "colorado", "Utah": "utah", "Wyoming": "wyoming", "AI and regular European": "ai", "Next 15 days": "plume"}
+
+
+def dated(main):
+    """[(day, "am" | "pm")] of every dated section of live/overview.md and live/states.md: an update that dated only one of them still wrote words."""
+    files = [p.read_text(encoding="utf-8") for p in (main / "live" / "overview.md", main / "live" / "states.md") if p.exists()]
+    return [(d, "pm" if pm else "am") for t in files for d, pm in re.findall(r"^## [^(\n]+\((\d{4}-\d\d-\d\d)(, afternoon|, evening)?[,)]", t, re.M)]
 
 
 def written_day(main, today):
-    """The day of the newest words: the newest brief's, or the newest section date in live/overview.md where that is later. None if nothing is."""
-    days, p = [p.stem for p in main.glob("live/briefs/????-??-??.md")], main / "live" / "overview.md"
-    days += re.findall(r"^## [^(\n]+\((\d{4}-\d\d-\d\d)[,)]", p.read_text(encoding="utf-8"), re.M) if p.exists() else []
+    """The day of the newest words: the newest brief's, or the newest section date (dated()) where that is later. None if nothing is."""
+    days = [p.stem for p in main.glob("live/briefs/????-??-??.md")] + [d for d, _ in dated(main)]
     return max((d for d in days if d <= today.isoformat()), default=None)
 
 
@@ -211,11 +223,15 @@ def states(main, today, day):
 
 def words(main, today, b):
     """Everything written, as the page shows it and save_update.py keeps it: (overview, states, headings not understood). b: brief(main), changed in place. The states'
-    "Ahead" lists are the page's "On the radar" rows, GO and WATCH first, once live/states.md has every state; until then a brief of the same day keeps its own list."""
+    "Ahead" lists are the page's "On the radar" rows, GO and WATCH first, once live/states.md has every state; until then a brief of the same day keeps its own list.
+    Words of a later day than the newest brief have none: b then keeps nothing of it, its url is None and its day is theirs."""
     day = written_day(main, today)
     o, s = overview(main, today, day), states(main, today, day)
     odd = [*o.pop("odd", ()), *s.pop("odd", ())]
-    if b and any("ahead" in s.get(k, {}) for k in REGIONS) and (all(k in s for k in REGIONS) or b["day"] < day):
+    late = b and b["day"] < (day or "")
+    if late:
+        b |= {"day": day, "issued": None, "url": None, "regions": {}} | dict.fromkeys(("lead", "pmLead", "picture", "radar", "fell"), "")
+    if late or b and any("ahead" in s.get(k, {}) for k in REGIONS) and all(k in s for k in REGIONS):
         b["rows"] = sorted((x for k in REGIONS for x in ahead(s.get(k, {}).get("ahead"))), key=lambda x: ("GO", "WATCH").index(x["call"]) if x.get("call") in ("GO", "WATCH") else 2)
     return o, s, odd
 
@@ -226,8 +242,8 @@ def ahead(text):
 
 def overview(main, today, day):
     """live/overview.md, by section: {"overall", "ai"} always (None where there is nothing current); "headline", "long", "colorado", "utah", "wyoming", "pm"
-    (Overall rewritten after the morning), "aiDay", "aiRun" where there is one; "odd", headings it doesn't know. Every section shows only on the day of
-    the brief it restates (day: written_day()), but the notes on the two European ensembles for two days (the page dates them)."""
+    (Overall rewritten after the morning), "aiDay", "aiRun" where there is one; "plume", "plumeDay", "plumeRun", the read above the 15-day snow chart, where there is one; "odd", headings it doesn't know. Every section shows only on the day of
+    the brief it restates (day: written_day()), but the notes on the two European ensembles and the 15-day read for two days (the page dates them)."""
     p = main / "live" / "overview.md"
     out = {"overall": None, "ai": None}
     for h, text in sections(p.read_text(encoding="utf-8")).items() if p.exists() else ():
@@ -238,9 +254,10 @@ def overview(main, today, day):
             m = on = None
         if h and not m:
             out.setdefault("odd", []).append(h)
-        elif m and m[1] == "AI and regular European":
-            if 0 <= (today - on).days <= 2:
-                out |= {"ai": text, "aiDay": m[2], "aiRun": m[4]}
+        elif m and m[1] in ("AI and regular European", "Next 15 days"):
+            if 0 <= (today - on).days <= 2 and text.strip():
+                k = WORDS[m[1]]
+                out |= {k: text, f"{k}Day": m[2], f"{k}Run": m[4]}
         elif m and m[2] == day and text.strip():
             out |= {WORDS[m[1]]: text} | ({"pm": bool(m[3])} if m[1] == "Overall" else {})
     return out
@@ -496,6 +513,8 @@ def models(git, runs, now, problems, maps):
                 for f, x in zip(j["frames"], v):
                     if f["morning"] > today.isoformat():
                         put(c, f["morning"], nbm=x)
+            for c, v in j.get("steps", {}).items():         # not in a file made before Dec 24 2026
+                out[c]["nbm6"] = {"from": j["from"], "in": v}
 
     def nbm_temps():
         j = json.loads(git.read("flow", git.newest("flow", "runs/nbm")[-1]))
@@ -667,6 +686,11 @@ def read_drive(maps, now):
     return app_drive.drive(maps, now)["problems"]
 
 
+def read_radar(maps, now):
+    import app_radar                        # as read_drive
+    return app_radar.radar(maps, now)
+
+
 def updates(main, now, today, data, calls, m):
     """The written updates kept in live/updates/ (save_update.py): when the words on the page were saved, what changed since the update before, storms the models
     have moved a lot on since, and the earlier ones for the page's picker. None before the first is saved. Words that were never saved have no time ("at" None),
@@ -699,10 +723,12 @@ def build(main, git, now, maps, online=True):
     data["written"] = written_day(main, today)
     for h in odd:
         problems.append({"what": f"the section \u201c{h[:60]}\u201d of the write-up", "why": "heading not understood"})
-    # The first graded day of the two updates and the newest one written, for the page's own "no update" note (app.js oldWords); None while off
-    marker = main / "live" / "overview.md"
-    data["twice"] = sf.STANDING_START and {"start": sf.STANDING_START.isoformat(),
-                                           "last": sf.update_written(marker.read_text(encoding="utf-8")) if marker.exists() else None}
+    # The first graded day of the two updates and the newest one written, for the page's own "no update" note (app.js oldWords); None while off. Words with
+    # no brief of their own turn it on too: from then on the two updates are all there is, graded by the 7 pm rule or not. "last" goes by any section, so
+    # an update that left one out is not called missing over its own words
+    no_brief = data["brief"] and not data["brief"]["url"]
+    start = min(filter(None, (sf.STANDING_START and sf.STANDING_START.isoformat(), no_brief and data["written"])), default=None)
+    data["twice"] = start and {"start": start, "last": max((u for u in dated(main) if u[0] <= today.isoformat()), default=None)}
     part("calls", lambda: our_calls(main, today), (None, {}, []))
     part("decisions", lambda: decisions(main, today), {})
     part("experts", lambda: experts(main, now), {})
@@ -729,6 +755,8 @@ def build(main, git, now, maps, online=True):
             problems.append({"what": what, "why": str(e)[:200]})
     m, data["runs"] = models(git, runs, now, problems, maps)
     issued, calls, data["timing"] = data.pop("calls")
+    part("split", lambda: day_split.add(calls, m, today, now, su.load(main, day_split.KEPT), keep=True), None)      # onto each of our calls: which day it snows
+    del data["split"]
     part("updates", lambda: updates(main, now, today, data | {"problems": problems}, calls, m), None)
     nxt = days.next_day(now)
     data["next"] = {"day": nxt.isoformat(), "snow": {}, "runs": {}}
@@ -737,7 +765,7 @@ def build(main, git, now, maps, online=True):
              "HRRR snow by the next report": lambda: days.report_snow(git, now, next_report(now)),
              "NWS weather alerts": lambda: days.alerts({k: {c: point(c) for c in v["sites"] if c != "GTFM"} for k, v in REGIONS.items()}, now),
              "direct sun (HRRR)": lambda: read_light(maps, now), "the hours on top of the mountains (HRRR)": lambda: read_wind(maps, now),
-             "snow along the drive from Denver": lambda: read_drive(maps, now)}
+             "snow along the drive from Denver": lambda: read_drive(maps, now), "the storm radar": lambda: read_radar(maps, now)}
     got = dict.fromkeys(asked)
     with cf.ThreadPoolExecutor(4) as pool:
         for what, job in {w: pool.submit(f) for w, f in asked.items() if online}.items():
@@ -745,8 +773,9 @@ def build(main, git, now, maps, online=True):
                 got[what] = job.result()
             except Exception as e:  # noqa: BLE001
                 problems.append({"what": what, "why": f"{type(e).__name__}: {e}"[:200]})
-    snow, data["avalanche"], hrrr, alerts, light, wind, road = got.values()          # None: not read, which the page says; never "no danger" or "no alerts"
+    snow, data["avalanche"], hrrr, alerts, light, wind, road, radar = got.values()          # None: not read, which the page says; never "no danger" or "no alerts"
     problems += [{"what": "some of the snow along the drive from Denver", "why": x} for x in road or []]
+    problems += [{"what": "the newest run on the storm radar", "why": x} for x in radar or []]
     data["alerts"], data["alertsMissed"] = alerts or (None, {})
     if data["alertsMissed"]:
         problems.append({"what": "some NWS weather alerts", "why": "no answer for " + ", ".join(n for r, v in data["alertsMissed"].items() for n in ([r] if v is True else v))})
@@ -782,11 +811,13 @@ def main(argv=None):
     ap.add_argument("--now", help="UTC, for a rerun of a past hour")
     a = ap.parse_args(argv)
     now = when(a.now) if a.now else dt.datetime.now(UTC)
-    data = build(pathlib.Path(a.main), Git(), now, pathlib.Path(a.out))
+    git = Git()
+    data = build(pathlib.Path(a.main), git, now, pathlib.Path(a.out))
     for p in data["problems"]:
         print(f"::{'error' if p['what'] in OURS else 'warning'}::{p['what']}: {p['why']}", file=sys.stderr)
     if any(p["what"] in OURS for p in data["problems"]):
         return 1
+    data["kept"] = git.tip(season_branch(now.astimezone(MT).date()).replace("storms-", "runs-", 1))      # new_runs.py: a chart saved since isn't on this page
     out = pathlib.Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     data["maps"] = (out.parent / "maps" / "index.html").exists()           # the storm maps' own page, copied in by app.yml: no page, no link

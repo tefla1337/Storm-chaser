@@ -484,6 +484,67 @@ main {
 .trend.s3 svg {
   stroke: var(--hot);
 }
+.sr .cap {
+  margin: 0 12px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.boxes {
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  gap: 3px;
+  margin: 0 12px 6px;
+}
+.boxes div {
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 5px 2px 3px;
+  font-size: 13px;
+  line-height: 1.2;
+  text-align: center;
+  color: var(--dim);
+}
+.boxes b {
+  display: block;
+  font-size: 17px;
+  font-weight: 400;
+}
+.boxes .wet {
+  border-color: transparent;
+  background: color-mix(in oklab, var(--soft) var(--q), var(--panel));
+  color: var(--ink);
+}
+.boxes .wet b {
+  font-weight: 700;
+}
+.boxes .out {
+  border-color: transparent;
+}
+@media (min-width: 1061px) {
+  .sr .who,
+  .sr .num {
+    grid-row: 1 / span 4;
+  }
+  .sr .cap,
+  .sr .plot,
+  .sr .boxes {
+    grid-column: 3;
+  }
+  .sr .total {
+    grid-row: 1;
+  }
+  .sr .plot,
+  .sr .facts,
+  .sr .facts + .odds {
+    grid-row: 2;
+  }
+  .sr .cap.when {
+    grid-row: 3;
+  }
+  .sr .boxes {
+    grid-row: 4;
+  }
+}
 .plot {
   position: relative;
   height: 58px;
@@ -575,8 +636,14 @@ main {
   .sr .num {
     justify-self: end;
   }
-  .sr .plot {
+  .sr .cap,
+  .sr .plot,
+  .sr .boxes {
     grid-column: 1 / -1;
+  }
+  .sr .cap,
+  .sr .boxes {
+    margin-inline: 0;
   }
 }
 .stakes:not(:empty) {
@@ -634,6 +701,16 @@ svg text {
 svg .v {
   fill: var(--ink);
   font-weight: 700;
+}
+/* Hour by hour, short range: the hours more than a day after the run began, hollow as well as fainter, and the line where they start */
+#hours .late {
+  fill-opacity: 0.15;
+  stroke: var(--indigo);
+  stroke-opacity: 0.65;
+}
+#hours .day {
+  stroke: var(--dim);
+  stroke-dasharray: 4 3;
 }
 .legend {
   display: flex;
@@ -760,12 +837,437 @@ footer a {
 footer p {
   max-width: 90ch;
 }
+.far .cap {
+  margin: 22px 0 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.howto {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 440px);
+  gap: 12px 48px;
+  align-items: center;
+  margin: 18px 0;
+  padding: 16px 20px;
+  border-radius: 8px;
+  background: var(--panel);
+}
+.howto h3,
+.howto p {
+  margin: 0 0 6px;
+}
+.howto svg {
+  width: 100%;
+  max-width: 440px;
+}
+.howto path {
+  fill: none;
+  stroke: var(--dim);
+}
+.ranges {
+  display: grid;
+  grid-template-columns: 1fr auto 164px;
+  column-gap: 14px;
+  align-items: center;
+}
+.ranges h4 {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.2;
+}
+.ranges h4 i,
+.trends i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 6px;
+  border-radius: 2px;
+}
+.ranges small {
+  font-size: 12px;
+  color: var(--dim);
+}
+.ranges .mid {
+  text-align: right;
+  line-height: 1.2;
+}
+.ranges .mid b {
+  display: block;
+  font-size: 20px;
+}
+.ranges .mid small {
+  display: inline-block;
+  border-bottom: 3px solid var(--hot);
+}
+.ranges .facts div {
+  grid-template-columns: 102px 1fr;
+}
+.ranges dt[class]::before {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 5px;
+  border-radius: 2px;
+}
+.ranges dt.b::before {
+  background: var(--indigo);
+}
+.ranges .plot {
+  --s: min(13px, 156px / var(--rows)); /* one dot's room; smaller when nearly every member lands in one step */
+  grid-column: 1 / -1;
+  height: calc(var(--rows) * var(--s));
+  margin: 26px 10px 0;
+}
+.ranges .plot .tick {
+  height: 100%;
+}
+.ranges .plot svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.ranges .plot path {
+  stroke: none;
+  fill: color-mix(in oklab, var(--soft) 32%, var(--bg));
+}
+.dot {
+  --shade: color-mix(in oklab, light-dark(#2a1a78, #a497ff) var(--q), light-dark(#d5cef0, #37324d));
+  fill: var(--shade);
+  background: var(--shade);
+}
+/* the biggest cluster: how many members, and a bracket over them */
+.ranges .plot .most {
+  position: absolute;
+  top: -20px;
+  margin: 0;
+  font-size: 12px;
+  line-height: 16px;
+  white-space: nowrap;
+  color: var(--dim);
+}
+.ranges .plot .most.up {
+  top: -36px;
+}
+.ranges .plot:has(.up) {
+  margin-top: 42px;
+}
+/* side by side, the same model in the other place moves down with it: five divs a model, its dots the third */
+@media (min-width: 861px) {
+  .two:has(.ranges > .plot:nth-of-type(3) .up) .ranges > .plot:nth-of-type(3),
+  .two:has(.ranges > .plot:nth-of-type(8) .up) .ranges > .plot:nth-of-type(8),
+  .two:has(.ranges > .plot:nth-of-type(13) .up) .ranges > .plot:nth-of-type(13) {
+    margin-top: 42px;
+  }
+}
+.ranges .plot .most b {
+  color: var(--ink);
+}
+.ranges .plot .span {
+  top: -3px;
+  height: 6px;
+  border: 1.5px solid var(--dim);
+  border-bottom: 0;
+  border-radius: 2px 2px 0 0;
+  box-sizing: border-box;
+}
+/* the range under the dots, on the same scale */
+.ranges .plot.strip {
+  height: 22px;
+  margin: 0 10px;
+}
+.ranges .strip .w {
+  top: 7px;
+  height: 8px;
+  background: light-dark(#bdb3e6, #57507a);
+}
+.ranges .strip .b {
+  top: 4px;
+  height: 14px;
+}
+.ranges .strip .m,
+.ranges .strip .r {
+  top: 0;
+  width: 4px;
+  height: 22px;
+  margin-left: -2px;
+}
+.ranges .plot .dot {
+  top: calc(50% + (var(--k) - 0.46) * var(--s));
+  width: calc(var(--s) * 0.92);
+  height: calc(var(--s) * 0.92);
+  margin-left: calc(var(--s) * -0.46);
+  border-radius: 50%;
+}
+.ranges dt.w::before {
+  background: light-dark(#bdb3e6, #57507a);
+}
+.howto rect.w {
+  fill: light-dark(#bdb3e6, #57507a);
+}
+.howto rect.b {
+  fill: var(--indigo);
+}
+.howto path.shape {
+  stroke: none;
+  fill: color-mix(in oklab, var(--soft) 55%, var(--panel));
+}
+/* an ensemble member by member, day by day */
+.h15 {
+  margin: 34px 0 4px;
+}
+.grid15 svg {
+  display: block;
+  width: 100%;
+  height: 190px;
+  background: var(--panel);
+  border-radius: 4px;
+}
+/* a day's snow, a color a step, any two apart for color-blind eyes too */
+.s1 {
+  --c: light-dark(#d9ebf8, #23405f);
+}
+.s2 {
+  --c: light-dark(#84c1f0, #2a6cab);
+}
+.s3 {
+  --c: light-dark(#3a8ae0, #5cb6fa);
+}
+.s4 {
+  --c: light-dark(#14215e, #e2ecff);
+}
+.s5 {
+  --c: light-dark(#861a9c, #c04be0);
+}
+.s6 {
+  --c: light-dark(#ff5a92, #ff8a6a);
+}
+.grid15 rect,
+.key15 i {
+  fill: var(--c);
+  background: var(--c);
+}
+/* where one model stands apart: said over its column */
+.grid15 .notes {
+  position: relative;
+}
+.grid15 .notes s {
+  display: block;
+  height: calc(var(--up) * 17px + 9px);
+}
+.grid15 .notes p {
+  position: absolute;
+  bottom: calc(var(--up) * 17px + 8px);
+  margin: 0;
+  font-size: 13px;
+  line-height: 17px;
+  white-space: nowrap;
+}
+.grid15 .notes i {
+  position: absolute;
+  bottom: 0;
+  width: 6.25%;
+  height: 7px;
+  box-sizing: border-box;
+  border: 2px solid var(--ink);
+  border-bottom: 0;
+  border-radius: 2px 2px 0 0;
+}
+.grid15 .avg {
+  gap: 2px;
+  margin: 2px 0 4px;
+}
+.grid15 .avg b {
+  min-height: 22px;
+  font-size: 13px;
+  line-height: 22px;
+  border-radius: 3px;
+  background: var(--c, var(--panel));
+}
+.grid15 .avg .s0 {
+  color: var(--dim);
+}
+.grid15 .avg :is(.s1, .s2) {
+  color: light-dark(#13111c, #fff);
+}
+.grid15 .avg :is(.s3, .s6) {
+  color: #13111c;
+}
+.grid15 .avg :is(.s4, .s5) {
+  color: light-dark(#fff, #13111c);
+}
+.grid15 .m15 {
+  margin: 14px 0 6px;
+  font-size: 13px;
+  color: var(--dim);
+}
+.grid15 .m15 {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+}
+.grid15 .m15 span {
+  margin-left: auto;
+}
+.grid15 .n15 {
+  margin: 0;
+  font-size: 12px;
+  text-align: center;
+  color: var(--dim);
+}
+.grid15 .m15 b {
+  flex: none;
+  font-size: 14px;
+  color: var(--ink);
+}
+.grid15 .m15 i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 6px;
+  border-radius: 2px;
+}
+.grid15 .d {
+  display: grid;
+  grid-template-columns: repeat(16, 1fr);
+  text-align: center;
+  font-size: 12px;
+}
+.grid15 .month span {
+  margin: 0 2px;
+  border-bottom: 2px solid var(--line);
+  font-weight: 700;
+}
+.grid15 .d + .month span {
+  border: 0;
+  border-top: 2px solid var(--line);
+}
+.grid15 .days span {
+  padding: 4px 0;
+  line-height: 1.2;
+  color: var(--dim);
+}
+.grid15 .days s {
+  text-decoration: none;
+}
+@media (max-width: 560px) {
+  .grid15 .days s {
+    display: none;
+  }
+  .grid15 .avg b {
+    font-size: 11.5px;
+  }
+}
+.grid15 .days b {
+  display: block;
+  font-size: 16px;
+  color: var(--ink);
+}
+.grid15 .days .we {
+  background: var(--panel);
+  color: var(--ink);
+  font-weight: 700;
+}
+.grid15 .n {
+  margin-top: 5px;
+}
+.grid15 .n .none {
+  font-weight: 400;
+  color: var(--dim);
+}
+.grid15 .n15 + .days {
+  margin-top: 10px;
+}
+.key15 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+.key15 span {
+  white-space: nowrap;
+}
+.key15 i {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  margin-right: 5px;
+  border-radius: 2px;
+  vertical-align: -2px;
+}
+/* the deterministic run: an upright line, in the European ensemble's key and through its bar */
+.ranges .facts .r::before {
+  width: 4px;
+  height: 14px;
+  margin: 0 8px -2px 3px;
+  background: var(--ink);
+}
+.ranges .plot .r {
+  background: var(--ink);
+  box-shadow: 0 0 0 2px var(--bg);
+}
+.ranges .who small {
+  display: block;
+}
+.read {
+  max-width: 78ch;
+  margin-top: 12px;
+}
+.ranges .axis {
+  position: relative;
+  grid-column: 1 / -1;
+  margin: 0 10px 12px;
+  height: 18px;
+  font-size: 12px;
+  color: var(--dim);
+}
+.ranges .axis em {
+  position: absolute;
+  transform: translateX(-50%);
+  font-style: normal;
+}
+.far .boxes {
+  margin: 0;
+}
+.far .boxes div {
+  font-size: 12px;
+  white-space: nowrap;
+}
+.far .boxes .wet {
+  background: color-mix(in oklab, light-dark(#3b2a8c, #6a5bd0) var(--q), var(--panel));
+}
+.far .boxes .deep {
+  color: light-dark(#fff, var(--ink));
+}
+.far .boxes b {
+  margin: 2px 0;
+}
+.far .boxes small {
+  font-size: 12px;
+}
+.far .boxes em {
+  display: block;
+  font-style: normal;
+  font-weight: 700;
+  white-space: normal;
+}
+.far .boxes em span {
+  white-space: nowrap;
+}
+.far .boxes + .sub {
+  margin: 6px 0 0;
+  font-size: 13px;
+}
+.trends {
+  width: 100%;
+}
 @media (max-width: 1120px) {
   .snow {
     grid-template-columns: minmax(0, 1fr);
   }
 }
 @media (max-width: 860px) {
+  .howto,
   .hero,
   .two {
     grid-template-columns: minmax(0, 1fr);
@@ -775,6 +1277,17 @@ footer p {
   }
 }
 @media (max-width: 560px) {
+  .far .trends th,
+  .far .trends td {
+    padding-left: 2px;
+    padding-right: 2px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  .far .boxes div,
+  .far .boxes small {
+    font-size: 11px;
+  }
   .key {
     font-size: 11px;
   }

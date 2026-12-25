@@ -18,7 +18,7 @@ Readings, for the resorts the call names and, for a Colorado call, the three tha
   alerts  the NWS's, on the drive and at the resorts (app_days.py), with the office's own amounts and road impacts. For a Snowmass or Highlands
           call also ASPEN_DRIVE, asked here only, so the app's own list of places stays as it is. "None" names every place that was asked.
   leave   when to be out of his door (LEAVE; the same table with its reasons: SCAN-EARLY.md, "When to leave"), or "now" once that is too close.
-Not here: hourly snow still to come (flow latest/hours.md), avalanche.py, and any road status: no source for Colorado is open without a key.
+Not here: hourly snow still to come (flow latest/hours.md), avalanche.py, and the roads (road_now.py and app_drive.py: SCAN-EARLY.md step 4).
 A reading that fails says so in its own line and stops nothing. Standard library only; writes nothing. --now rehearses the gate and the gauges
 for a past morning, from what those stations show now; the rest can't be read back. Tests: test_early_check.py."""
 import argparse

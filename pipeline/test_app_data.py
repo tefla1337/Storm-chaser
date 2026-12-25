@@ -232,6 +232,10 @@ def test_overview_drops_off_when_it_is_old():
     assert ad.overview(d, dt.date(2026, 12, 24), "2026-12-24") == {"overall": None, "ai": None}
     (d / "live" / "overview.md").write_text("## AI and regular European (2026-12-22, afternoon, run 2026-12-22T12:00Z)\nApart.\n")         # as the first 5:15 pm update wrote it
     assert ad.overview(d, day, "2026-12-22") == {"overall": None, "ai": "Apart.", "aiDay": "2026-12-22", "aiRun": "2026-12-22T12:00Z"}
+    # the read above the 15-day snow chart stays two days, like the AI one, and names its run
+    (d / "live" / "overview.md").write_text("## Next 15 days (2026-12-20, run 2026-12-20T12:00Z)\n**My read.** Snow.\n")
+    assert ad.overview(d, day, "2026-12-22") == {"overall": None, "ai": None, "plume": "**My read.** Snow.", "plumeDay": "2026-12-20", "plumeRun": "2026-12-20T12:00Z"}
+    assert ad.overview(d, dt.date(2026, 12, 23), "2026-12-23") == {"overall": None, "ai": None}
     assert ad.overview(ROOT / "nowhere", day, "2026-12-22") == {"overall": None, "ai": None}
 
 
@@ -257,6 +261,104 @@ def test_the_newest_update_reaches_the_page():
             assert ad.build(d, NoGit(), dt.datetime(2027, 1, 4, 3, tzinfo=dt.timezone.utc), d, online=False)["twice"] == want
     finally:
         ad.sf.STANDING_START = keep
+
+
+def test_words_after_the_last_brief_take_nothing_from_it():
+    """The briefs stop (Jan 3 2027): their last text, link and question day must not stand on the page as today's, nor in a saved update."""
+    d, read = temp_main(), lambda: ad.build(d, NoGit(), dt.datetime(2027, 1, 4, 3, tzinfo=dt.timezone.utc), d, online=False)
+    for name in ("forecasts", "decisions", "timing", "reported", "experts"):
+        shutil.copy(DAY / "live" / f"{name}.csv", d / "live")
+    (d / "live/briefs/2027-01-02.md").write_text(BRIEF + "\n## On the radar\n- **Fri 1/8 · Alta:** old. **Question:** free?\n", encoding="utf-8")
+    over, states = d / "live" / "overview.md", d / "live" / "states.md"
+    over.write_text("## Overall (2027-01-02, afternoon)\nFine.\n", encoding="utf-8")
+    page = read()                                                               # the last brief's own day, and the night after it: as ever
+    assert page["brief"]["day"] == "2027-01-02" and page["brief"]["url"] and page["brief"]["picture"] == "Trough." and page["twice"] is None
+    over.write_text("## Long range (2027-01-03)\nWet.\n", encoding="utf-8")       # the next update left Overall out
+    states.write_text("## Utah (2027-01-03)\n### Ahead\n- **Fri 1/8 · Alta:** new. **Question:** still free?\n", encoding="utf-8")
+    page = read()
+    b = page["brief"]
+    assert (b["day"], b["url"], b["issued"], b["regions"]) == ("2027-01-03", None, None, {}) and not any(b[k] for k in ("lead", "pmLead", "picture", "radar", "fell"))
+    assert [x["ask"] for x in b["rows"]] == ["still free?"] and "Trough" not in json.dumps(page) and page["overview"]["overall"] is None
+    assert page["twice"] == {"start": "2027-01-03", "last": ("2027-01-03", "am")}, "on with the 7 pm grading off too; an update without Overall still came in"
+    states.write_text("", encoding="utf-8")
+    assert read()["brief"]["rows"] == []
+    kept = ad.su.snapshot(d, dt.datetime(2027, 1, 4, 3, tzinfo=dt.timezone.utc), None)
+    assert (kept["written"], kept["brief"]["day"], kept["brief"]["url"], kept["brief"]["lead"]) == ("2027-01-03", "2027-01-03", None, "")
+    (d / "live/briefs/2027-01-03.md").write_text(BRIEF, encoding="utf-8")       # a brief again: read as ever
+    assert read()["brief"]["url"].endswith("2027-01-03.md") and read()["twice"] is None
+
+
+def test_an_update_that_dated_only_the_states_ends_the_brief_too():
+    d, now = temp_main(), dt.datetime(2027, 1, 4, 3, tzinfo=dt.timezone.utc)
+    (d / "live/briefs/2027-01-02.md").write_text(BRIEF, encoding="utf-8")
+    (d / "live/overview.md").write_text("## Overall (2027-01-02, afternoon)\nLast week's.\n", encoding="utf-8")
+    states = d / "live/states.md"
+    states.write_text("## Utah (2027-01-03, afternoon)\n### Why\nNew.\n\n## Notes (2027-01-04)\nA day too far.\n", encoding="utf-8")
+    page = ad.build(d, NoGit(), now, d, online=False)
+    assert (page["written"], page["brief"]["day"], page["brief"]["url"], page["overview"]["overall"]) == ("2027-01-03", "2027-01-03", None, None)
+    assert page["states"]["utah"]["why"] == "New." and "Trough" not in json.dumps(page) and "Last week" not in json.dumps(page)
+    assert page["twice"] == {"start": "2027-01-03", "last": ("2027-01-03", "pm")}, "a date still to come is no update"
+    states.write_text("## Utah (2027-01-02, afternoon)\n### Why\nSame day.\n", encoding="utf-8")
+    assert ad.build(d, NoGit(), now, d, online=False)["brief"]["url"], "the brief's own day: it stands"
+
+
+def test_the_page_names_no_brief_where_there_is_none():
+    if not shutil.which("node"):
+        return
+    js = (ROOT / "app" / "app.js").read_text(encoding="utf-8")
+    pick = lambda a, b: js[js.index(a):js.index(b, js.index(a))]
+    code = pick("  const thatBrief =", "  const oldNote =") + pick("  const askKey =", "    /* \"Did you ski\"").rstrip().rstrip(",") + ";" + pick("  function radar(b)", "  function outlook") + """
+      const esc = (x) => x, md = (x) => x, markdown = (x) => x || "";
+      let D;
+      const at = (brief) => { D = { brief }; return [thatBrief(), paper(), askKey({ when: "Fri 1/8" }), radar({ rows: [], radar: "" })]; };
+      console.log(JSON.stringify([at({ day: "2027-01-02", url: "u" }), at({ day: "2027-01-03", url: null })]));"""
+    had, none = json.loads(subprocess.run(["node", "-e", code], capture_output=True, text=True, check=True).stdout)
+    assert had[:3] == ['<p><a href="u">Read the 2027-01-02 brief</a></p>', "brief", "asked-2027-01-02-Fri 1/8"], had
+    assert none == ["<p>This update has no words here.</p>", "update", "asked-2027-01-03-Fri 1/8", "<br><p>This update has no words here.</p>"], none
+
+
+def test_short_range_hours_past_the_first_day():
+    """app.js hours(), run by node: the short-range chart is drawn fainter from 24 h after the run began, whatever the next report; each total under it names its hours and says if it reaches past that."""
+    if not shutil.which("node"):
+        return
+    js = (ROOT / "app" / "app.js").read_text(encoding="utf-8")
+    pick = lambda a, b: js[js.index(a):js.index(b, js.index(a))]
+    code = pick("  const day =", "  const inch =") + pick("  function underHours(", "  function fell(d)") + pick("  function axis(", "  function models(") + """
+      const [h, run, d] = JSON.parse(process.argv[1]), D = { short: { d } }, chart = { clientWidth: 358 }, words = {}, esc = (x) => x, $ = (id) => (id === "#hours" ? chart : words);
+      hours(h, run);
+      console.log(JSON.stringify([chart.innerHTML, words.innerHTML]));"""
+
+    def under(run, report, inches=0.1, hours=range(1, 61)):
+        t0 = dt.datetime.fromisoformat(run + ":00+00:00")
+        h = [{"t": (t0 + dt.timedelta(hours=k)).strftime("%Y-%m-%dT%H:%MZ"), "in": inches(k) if callable(inches) else inches} for k in hours]
+        svg, html = json.loads(subprocess.run(["node", "-e", code, json.dumps([h, run + "Z", report])], capture_output=True, text=True, check=True).stdout)
+        bars = re.findall(r'fill="var\(--indigo\)"( class="late")?/>', svg)
+        assert [bool(x) for x in bars] == [k > 24 for k in hours] and svg.count('class="day"') == (max(hours) > 24)
+        return [x.split("<br>") for x in re.findall(r'<p class="small">(.*?)</p>', html)]
+
+    why = lambda t: [f"Fainter after {t}, a day after the run began: we trust this model less that far out."]
+    # Loaded in the afternoon, the 12z run: the first day ends at the report.
+    assert under("2026-12-24T12:00", "2026-12-25") == [why("Fri 5 AM"), [
+        'Thu 5 AM to Fri 5 AM, up to the report: 2.4"', 'Thu 9 AM to 4 PM, lifts running: 0.7"', 'Thu 4 PM to Fri 9 AM, before lifts: 1.7" (partly fainter)',
+        'Fri 9 AM to 4 PM, lifts running: 0.7" (fainter)', 'Fri 4 PM to Sat 9 AM, before lifts: 1.7" (fainter)', 'Sat 9 AM to 4 PM, lifts running: 0.7" (fainter)']]
+    # Late in the evening, the 00z run: solid for 24 hours, not the 12 to the report, whose total says where it starts.
+    said = under("2026-12-25T00:00", "2026-12-25")
+    assert said[0] == why("Fri 5 PM") and said[1][:4] == [
+        'Thu 5 PM to Fri 5 AM, up to the report: 1.2"', 'Thu 5 PM to Fri 9 AM, before lifts: 1.6"', 'Fri 9 AM to 4 PM, lifts running: 0.7"', 'Fri 4 PM to Sat 9 AM, before lifts: 1.7" (partly fainter)'], said
+    # At 4:30 am, the 06z run: that day's lifts are inside the first day.
+    said = under("2026-12-24T06:00", "2026-12-24")
+    assert said[0] == why("Thu 11 PM") and said[1][:3] == ['Wed 11 PM to Thu 5 AM, up to the report: 0.6"', 'Wed 11 PM to Thu 9 AM, before lifts: 1.0"', 'Thu 9 AM to 4 PM, lifts running: 0.7"'], said
+    # The oldest run the page takes, 36 hours: everything still to come is fainter, the next report's total too.
+    said = under("2026-12-24T00:00", "2026-12-26")
+    assert said[0] == why("Thu 5 PM") and 'Fri 5 AM to Sat 5 AM, up to the report: 2.4" (fainter)' in said[1], said
+    # A run that stops at 24 hours has nothing fainter; next to no snow; an hour missing in a total's middle or at its end takes that total out.
+    assert under("2026-12-24T12:00", "2026-12-25", hours=range(1, 25)) == [['Thu 5 AM to Fri 5 AM, up to the report: 2.4"', 'Thu 9 AM to 4 PM, lifts running: 0.7"']]
+    assert under("2026-12-24T12:00", "2026-12-25", 0.005)[1:] == [['Thu 5 AM to Fri 5 AM, up to the report: 0.1"'], ['Under 0.3" in any full night or ski day this run covers.']]
+    # Dry until the part-night the run ends in, which holds 3.9": the words speak of full ones only.
+    assert under("2026-12-24T00:00", "2026-12-25", lambda k: 0.3 if k >= 48 else 0)[1:] == [['Thu 5 AM to Fri 5 AM, up to the report: 0.0" (partly fainter)'], ['Under 0.3" in any full night or ski day this run covers.']]
+    for gone in (15, 24):
+        said = under("2026-12-24T12:00", "2026-12-25", hours=[k for k in range(1, 61) if k != gone])
+        assert said[1][0] == 'Thu 9 AM to 4 PM, lifts running: 0.7"' and said[1][1].startswith("Fri 9 AM"), said
 
 
 def test_the_title_when_none_was_written():
@@ -308,13 +410,13 @@ def test_the_old_words_note():
                    words.format("5:15 pm", "the 10 am update on 2027-01-03, about 22 hours ago"), "", words.format("10 am", "the 5:15 pm update on 2027-01-03, about 20 hours ago"),
                    "", words.format("5:15 pm", "the 10 am update on 2027-07-01, about 10 hours ago")], got
     import check_freshness as cf
-    keep, cf.sf.STANDING_START = cf.sf.STANDING_START, dt.date(2027, 1, 3)
+    keep, cf.NO_BRIEF_FROM = cf.NO_BRIEF_FROM, "2027-01-03"
     try:
         for (when, last), note in zip(cases, got):
             text = f"## Overall ({last[0]}{', afternoon' if last[1] == 'pm' else ''})\n" if last else "intro\n"
             assert bool(cf.check_updates(text, dt.datetime.fromisoformat(when.replace("Z", "+00:00")))[1]) == bool(note), (when, last)
     finally:
-        cf.sf.STANDING_START = keep
+        cf.NO_BRIEF_FROM = keep
 
 
 def test_old_model_runs_are_named_not_shown():
