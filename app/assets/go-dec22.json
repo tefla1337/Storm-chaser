@@ -1,0 +1,249 @@
+{
+ "v": 1,
+ "day": "2026-12-22",
+ "asof": "2026-12-22T10:55Z",
+ "example": "A rehearsal with real readings, made afterwards",
+ "pick": {
+  "call": "GO",
+  "name": "Winter Park",
+  "site": "CABTP",
+  "leave": "5:15"
+ },
+ "rival": {
+  "name": "Copper",
+  "say": "Copper is just as good. Its 5:00 report decides, before Empire.",
+  "button": "Copper's report",
+  "url": "https://www.coppercolorado.com/the-mountain/conditions-weather/snow-report",
+  "site": "CO070"
+ },
+ "stakes": {
+  "at": "3:45 am",
+  "example": true
+ },
+ "read": [
+  "Winter Park still gets the nod, but it's close. Copper did about an inch better overnight, and both should see around 3\" more by 4. The difference is the afternoon: Copper shuts off around 4, Winter Park keeps going into evening. A-Basin only managed 2\" overnight on the gauge. It might get the most today, but it's starting from behind.",
+  "The models split on timing: HRRR holds most of Winter Park's snow until afternoon, NBM has it falling all morning. It'll ski soft and very cold in flat light. Snow the whole drive, likely sticking from Floyd Hill up, maybe right from Denver. Don't sleep through this one."
+ ],
+ "gauge": [
+  "4 pm",
+  "3 am"
+ ],
+ "from": "3 am",
+ "resorts": [
+  {
+   "site": "CABTP",
+   "name": "Winter Park",
+   "gauge_in": 4,
+   "more": {
+    "9": [
+     0.5,
+     1.5
+    ],
+    "12": [
+     1,
+     2.5
+    ],
+    "16": [
+     3,
+     3.5
+    ]
+   },
+   "tapers": "about 9 pm",
+   "stake": {
+    "in": [
+     4,
+     5
+    ],
+    "since": "5:20 pm"
+   }
+  },
+  {
+   "site": "CO070",
+   "name": "Copper",
+   "gauge_in": 5,
+   "more": {
+    "9": [
+     0.5,
+     1
+    ],
+    "12": [
+     2,
+     2
+    ],
+    "16": [
+     2.5,
+     3
+    ]
+   },
+   "tapers": "about 4 pm",
+   "stake": {
+    "in": [
+     5,
+     6
+    ],
+    "since": "5:20 pm"
+   }
+  },
+  {
+   "site": "SCEC2",
+   "name": "A-Basin",
+   "gauge_in": 2,
+   "more": {
+    "9": [
+     1,
+     1.5
+    ],
+    "12": [
+     2,
+     2.5
+    ],
+    "16": [
+     3,
+     4
+    ]
+   },
+   "tapers": "about 5 pm",
+   "stake": null
+  }
+ ],
+ "ski": {
+  "say": "Flat light all day and bitter cold. Winter Park's −29° hangs on HRRR's 20 mph up top at 9 am; at half that it's about −22°. Copper hardly gets any wind. A-Basin's is the shakiest: its summit station has been down since about Dec 12.",
+  "run": "2026-12-22T09:00Z",
+  "lists": "2026-12-23",
+  "resorts": {
+   "CABTP": {
+    "temp": [
+     -5,
+     0
+    ],
+    "feels": -29,
+    "feels_at": "9 am",
+    "mostly": -20,
+    "mph": [
+     7,
+     20
+    ],
+    "peak": "9 am",
+    "from": "southeast, then north",
+    "rough": false,
+    "light": "Flat all day",
+    "shut": [
+     "Panoramic",
+     "Eagle Wind",
+     "Iron Horse",
+     "Challenger"
+    ],
+    "hold": {
+     "word": "none",
+     "lifts": []
+    },
+    "slides": true
+   },
+   "CO070": {
+    "temp": [
+     1,
+     3
+    ],
+    "feels": -15,
+    "feels_at": "3 pm",
+    "mostly": -10,
+    "mph": [
+     5,
+     10
+    ],
+    "peak": "3 pm",
+    "from": "northeast",
+    "rough": false,
+    "light": "Flat all day",
+    "shut": [
+     "Three Bears",
+     "Mountain Chief",
+     "Celebrity Ridge",
+     "Resolution",
+     "Black Jack"
+    ],
+    "hold": {
+     "word": "none",
+     "lifts": []
+    },
+    "slides": true
+   },
+   "SCEC2": {
+    "temp": [
+     -5,
+     -2
+    ],
+    "feels": -28,
+    "feels_at": "3 pm",
+    "mostly": -19,
+    "mph": [
+     4,
+     21
+    ],
+    "peak": "3 pm",
+    "from": "southeast, then north",
+    "rough": true,
+    "light": "Flat all day",
+    "shut": [
+     "Zuma",
+     "Beavers"
+    ],
+    "hold": {
+     "word": "possible",
+     "lifts": [
+      "Lenawee",
+      "Pallavicini"
+     ]
+    },
+    "slides": false
+   }
+  }
+ },
+ "drive": {
+  "alerts": [
+   {
+    "what": "Winter weather advisory until 5 pm",
+    "where": "I-70 from Georgetown to Vail Pass, and Berthoud Pass",
+    "more": "3–6\" more"
+   }
+  ],
+  "drove": {
+   "when": "Added after",
+   "say": "You drove it: snow-covered in stretches from downtown Denver to Copper. No camera reading exists for that morning."
+  }
+ },
+ "avalanche": {
+  "level": 3,
+  "word": "Considerable",
+  "where": "backcountry near Winter Park"
+ },
+ "unread": [
+  "A-Basin's stake",
+  "Any resort's morning report",
+  "Road cameras and closures"
+ ],
+ "drive_file": "assets/drive-dec22.json",
+ "where": {
+  "general": "Snow until at least 4 pm at all three, more of it after 9 am than before.",
+  "maps": {
+   "CABTP": {
+    "map": "winterpark",
+    "day": 0,
+    "wind": 5,
+    "head": "Winter Park: where to ski while it snows",
+    "say": "Start at Mary Jane front bumps. It’s partly out of the southwest wind, so it may collect a little extra snow. Only Sober Englishman is open at Mary Jane front bumps today.",
+    "pic": "assets/go-dec22-winterpark.webp",
+    "note": "This map uses last evening's southwest wind. It went light and northerly before the heaviest snow, so there may be less extra here than it shows. Open runs are from Dec 23's list."
+   },
+   "CO070": {
+    "map": "copper",
+    "day": 0,
+    "wind": 4,
+    "head": "Copper: where to ski while it snows",
+    "say": "Start at Upper Enchanted Forest. It’s partly out of the south wind, so it may collect a little extra snow. If you can’t see, try the trees at the east side of Super Bee. The resort lists only Hallelujah Ridge as open at Upper Enchanted Forest today.",
+    "pic": "assets/go-dec22-copper.webp",
+    "note": "This map uses last evening's south wind, which died off about 11 pm. Open runs are from Dec 23's list."
+   }
+  }
+ }
+}
