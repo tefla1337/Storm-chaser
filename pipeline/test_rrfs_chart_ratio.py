@@ -90,9 +90,32 @@ def test_storms_keep_their_boards_when_the_rainy_ones_go():
     assert list(got["storm"]) == [0, 1] and list(got["snow"]) == [0, 3]
 
 
+def test_k_is_all_water_over_all_water_by_spells():
+    d = [dt.date(2026, 11, 1) + dt.timedelta(i) for i in range(6)]
+    caught, said = dict(zip(d, (.02, .5, .05, .02, .2, .02))), dict(zip(d, (.01, .2, .3, .01, .02, .01)))
+    assert list(rc.spells(d, caught, said)) == [0, 1, 1, 2, 3, 4]
+    k, lo, hi, n, a, b = rc.factor(caught, {**said, dt.date(2027, 1, 1): 9})
+    assert abs(k - .81 / .55) < 1e-9 and n == 6 and lo <= k <= hi
+
+
+def test_a_day_needs_every_run_and_both_hours():
+    w = pathlib.Path(tempfile.mkdtemp())
+    (w / "rrfs").mkdir()
+    (w / "snotel").mkdir()
+    head = "run_utc,site,part,member,var,lead_h,status,value_in\n"
+    row = lambda day, m, h, v, z="06": f"202611{day:02}{z},CLN,A,{m},apcp,{h},ok,{v}\n"                  # noqa: E731
+    text = "".join(row(2, m, 2, .1) + row(2, m, 26, .1 + i) + row(3, m, 2, 0) + row(2, m, 26, 99, "12") for i, m in enumerate(rc.rs.FALL_MEMBERS))
+    (w / "rrfs/20261102.csv").write_text(head + text)
+    assert rc.rrfs_days(w, dt.date(2026, 11, 1)) == {dt.date(2026, 11, 2): 2.5}
+    (w / "snotel/2026.csv").write_text("mst,PREC,TOBS\n2026-11-02 00:00,1,0\n2026-11-02 01:00,1.1,0\n2026-11-03 01:00,1.6,0\n2026-11-04 01:00,1.5,0\n2026-11-05 01:00,,0\n")
+    got = rc.gauge_days(w, dt.date(2026, 11, 1))
+    assert list(got) == [dt.date(2026, 11, 2), dt.date(2026, 11, 3)] and abs(got[dt.date(2026, 11, 2)] - .5) < 1e-9 and got[dt.date(2026, 11, 3)] == 0
+
+
 def test_no_read_before_the_review():
-    got = subprocess.run([sys.executable, str(ROOT / "research/rrfs_chart_ratio.py"), "water", "nowhere"], capture_output=True, text=True)
-    assert got.returncode and "--reviewed" in got.stderr
+    for args in (["water", "nowhere"], ["short", "a", "b", "c", "d"]):
+        got = subprocess.run([sys.executable, str(ROOT / "research/rrfs_chart_ratio.py"), *args], capture_output=True, text=True)
+        assert got.returncode and "--reviewed" in got.stderr
 
 
 if __name__ == "__main__":
