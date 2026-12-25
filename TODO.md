@@ -12,14 +12,7 @@ item when it's done (CLAUDE.md, "One home per fact").
       here by Claude on that basis; `IMPROVE.md`, "[accuracy] The three biggest days so far were all called at about half
       of what fell"). Design written: `research/PLAN.md` §9 (condition on the forecast, not on what fell; a counts-only
       shape check, then a diagnosis with outcomes named in advance; a correction only if a site-specific under-call
-      shows). **Design and code merged (PRs 90, 91); the run is done (`replay-data` `bigday/`, 0c3cf00) and named
-      §9's outcome 2 ("A site-specific under-call": two cells low, Jackson Hole lead 2 and Grand Targhee lead 2; lead 2
-      is not shown clean elsewhere, see the page's weakness 9); that reading is merged (PR 92).** §9 step 2 (S1, PR 93) has
-      run (`bigday/`, cbe0906): **Jackson Hole lead 2 passed (A) on the resort headline; Grand Targhee lead 2 failed
-      (B) and is closed, its evidence going to the odds decision.** The reading (`research/backtest.md`, "Step 2: the
-      correction test (S1)") is merged (PR 94). Aybars chose the shadow number first (Dec 21, `DECISIONS.md`): the
-      shadow row (`SCAN.md` Write step 1, `pipeline/jackson_shadow.py`, the scorer's "Jackson Hole headline shadow")
-      is merged (PR 95, Dec 21). No card, no method-version bump. What remains: the Alta and Steamboat summit days are still
+      shows). Run, read and merged (`IMPROVE.md` has the outcome). What remains: the Alta and Steamboat summit days are still
       unexplained (`IMPROVE.md`). Steamboat's causes, reading sheet and two tests: `research/PLAN.md` §19. The Dec 22 and 23 columns
       are filled and read (Dec 24: the models were low at mid-mountain too, water or ratio can't be told; it closes nothing). Test 1 ran Dec 24:
       northwest flow is not shown to make NBM miss low at mid-mountain (`research/backtest.md`, "Does northwest flow make NBM miss low at Steamboat?"). Left: Test 2, the summit itself, on Apr 30 (below), or sooner if the locked 2024-25 record is shared.
@@ -77,36 +70,22 @@ item when it's done (CLAUDE.md, "One home per fact").
          **Status (Dec 21):** design merged (PR 97), rows start with the next brief; grading code built (branch
          `build/decision-log-grading`, full review): the scorecard's "Decision log" section (definitions in
          `pipeline/score_forecasts.py`'s header, "Decision log", and `pipeline/SCAN.md` Write step 3).
-      F. **Blind replay of the forecaster** (`research/PLAN.md` §7, Aybars Dec 17): batch 1 (36 + 12) run, scored
-         and read (`research/backtest.md`, "Replay"; PR 63): a description, no test. Rescored (d423dcb) and read. Batch 2's test,
-         its leak check and the combining formula are designed in `research/PLAN.md` §7 "Batch 2" and §8 (branch
-         `research/formula-design`, full review, no fit run). **Done Dec 20:** §8 steps 1 to 5 (formula-v1 frozen at replay-data 90379ed;
-         draw 64da468; packets c829977), steps 6 and 7 (forecasts 0dc4344, leak forms 403298b, score 87c4f41) and step 8, the
-         reading (`research/backtest.md`, "Replay (blind, batch 2)"; full review): result 2, "no better than NBM", so the
-         formula's number is dropped and no table range is taken. Aybars, Dec 20 (`DECISIONS.md`): no shadow row.
+      F. **Blind replay of the forecaster** (`research/PLAN.md` §7, Aybars Dec 17): batches 1 and 2 run, scored
+         and read (`research/backtest.md`, "Replay" and "Replay (blind, batch 2)"); no shadow row (Aybars, Dec 20, `DECISIONS.md`).
          **Trigger, before any future replay batch:** run the leak form on 10 packets first and stop if more than a
-         quarter are recognized or in-sample. **Open:** the coordinator's line on the leak sessions' start time (its
+         quarter are recognized or in-sample. **Open:** the coordinator's line on the leak sessions' start time (batch 2's
          proposal 7).
       2. ~~HRRR rows and the same-day baseline~~ merged Dec 16 (PR 32); backfill from Nov 25 ran Dec 16 (Actions
          run 49916854232, success).
-      3. **Short-range scorer:** first run published Dec 16 (`research-data` `hrrr-score/`, a52dbdc) and read
-         (`research/backtest.md`, "Short range"); merged Dec 17 (PR 35). Aybars decided Dec 17 (`DECISIONS.md`): 18z fetch merged (PR 42), full six-season 18z pull dispatched Dec 17 (Actions
-         run 49964615648); night-before window merged (PR 46); its matching-hours pull dispatched Dec 17 (Actions run
-         49974587669); first night-before reading merged Dec 17 (PR 48): 11 am run not shown better than the 5 am run;
-         closer than the day-before runs at the Colorado resorts and Jackson (small edge). Report times: only Targhee states one (07:00, merged PR 39); the other four stay
+      3. **Short-range scorer:** run and read (`research/backtest.md`, "Short range" and "Night-before").
+         Report times: only Targhee states one (07:00, merged PR 39); the other four stay
          description only. Also open: the scorer rule fixes and the Collins Oct 11–14 2026 rows
          (`IMPROVE.md`, short-range first run). Retest the Colorado snowfall description when 2026–27 is in the
          archive (April 2027).
-      5. ~~Question 4 (lead time) scorer~~ merged Dec 17 (PR 38), first run and reading merged Dec 17 (PR 41;
-         `research-data` `leadtime-score/`): description only; re-read season by season under item C above (one comparison
-         passes: recall fell from three days to seven; the share cells wait on §3's wording).
       6. Harvest, 4 cases a day, one at a time, after the day's 10 am update is on main (Dec 16: four filed;
          Nov 2020 Utah filed Dec 24; on hold until Aybars settles the roadmap order (Dec 24); first after that: Dec 27–29 2024 Utah (warm, wet; may be the second storm `IMPROVE.md` asks for); candidate list is on
          `research-data` `harvest/candidates.md`, rebuilt from `climo` if lost); 1 in 5 spot-checked.
          Extraction spec v2 on 30 fresh discussions (Sonnet and Haiku against a Fable reference).
-      7. ~~Avalanche-center email~~ sent Dec 20 (Aybars); reply awaited ("Waiting on Aybars").
-      8. ~~Two suspected archive faults~~ merged Dec 17 (PR 44): IFS doubled at leads 4–6 through Feb 26 2024 (dropped in
-         the scorer; tables not yet re-run, no statement uses them); GEM wet at Targhee is the model's own terrain.
 - [ ] **After the next weekly `climo` build (on Dec 24 the branch ended at Dec 20):** fill in what fell at Collins for the Dec 22 and Dec 23 report mornings in `research/backtest.md`, "Four flow
       claims", "This season so far" (`climo` branch, rows dated Dec 21 and 22). An illustration: no result changes.
 - [ ] **First GO day the early check runs** (Claude; on since Dec 23 2026, 3:40 am MT daily): was the message there by 3:55, and did it say anything he used? Steps: `pipeline/SCAN-NOTES.md`, "Early check".
@@ -142,8 +121,6 @@ item when it's done (CLAUDE.md, "One home per fact").
 - [ ] **Open from PR 50's review (rarity):** the resort-window labels reuse the climo tiers' percentiles on a different
       population (6"+ resort windows vs SNOTEL/Collins events), so check that "rare" means the same in both. Until then
       the scan takes "how rare" from the resort table and only "what kind" from climo (`pipeline/SCAN.md` Think, "Rarity").
-- [ ] **Next PR that edits `pipeline/REVIEW.md` (full review):** its weekly step 2 still says keep IMPROVE at "≤ ~15"
-      open; change it to "drop what's stale (no fixed cap, Aybars Dec 19)".
 - [ ] **January, after the build hold:** lane C (CAIC 2 km points).
 - [ ] **Dec 12 2027:** renew the cron-job.org token (`pipeline/README.md`).
 
@@ -168,12 +145,10 @@ item when it's done (CLAUDE.md, "One home per fact").
       Highland Bowl stays shut after big storms; whether Alta's new Wyssen towers speed Castle openings.
 - [ ] NBM: check its snow against the NWS point forecast on the first storms; model-trust research pass
       (NBM, PEAKS, AI vs physics ensembles).
-- [ ] WeatherBell lane E: first real use on the Dec 18–23 signal.
 - [ ] Rarity: Jackson inches from BTAC (built-in browser one window at a time, or ask for a CSV); optional:
       ask Jim about pre-2004 Alta-Collins data.
 - [ ] Back burner (Aybars, Dec 22): ask Jim Steenburgh's group for Alta-Collins 4 am board snow, 2024-25 and 2025-26. Our forecasts for
       both winters are already stored. Worth sending if the Alta shadow line goes ahead, or with the pre-2004 question above.
-- [ ] Hours backfill for Utah NW-flow index rows (`IMPROVE.md`), from sources already read.
 
 ## Waiting on Aybars
 - Email to the avalanche center asking for Rendezvous Bowl water, the 24-hour clock and whether the archive
