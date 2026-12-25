@@ -3540,7 +3540,7 @@ and item 1's ranges run 14 to 20 points either side, so a gap of that size could
 **Reading: "Raise it", by the rule and only just.** Raised by about 13%, Utah's middle splits the reports evenly, but its average miss doesn't shrink, and the pass depends on which weeks of Utah's snow ratio go in. The rule makes it a question for Aybars; the advice is to leave the start alone.
 
 **The gap itself.** To 5 pm on January 2 our European said 47" (12z 12/24) and Utah's 24" (00z 12/24): times 1.33 for a wetter run, times 1.77 for water, times 0.85 for the snow ratio (ours was the denser), all at the one cell the chart reads.
-The water part is a correction we make and Utah doesn't: we multiply the raw European by about 3 at Alta to match the stake's gauge, and Utah's terrain step multiplies it by 1.66.
+The water part is a correction we make and Utah doesn't: we multiply the raw European by about 3 at Alta to match the stake's gauge, and Utah's terrain step multiplies it by 1.66 over the fall (1.72 on this run at that cell).
 
 **The test.** 4,141 storm totals (Utah's rebuilt middle at 5"+; 2 or 3 mornings, 3 to 9 out) in 80 ten-day blocks, six winters, inches at the Collins stake. Ranges are 95%. `research-data` `utah-level/score.md`.
 
@@ -3551,7 +3551,7 @@ The water part is a correction we make and Utah doesn't: we multiply the raw Eur
 | Nearer half, by winter | | 4 of 6, the fewest that passes |
 | The start over what fell, on average | 0.79 | 0.89 |
 
-- **The result turns on Utah's ratio** (re-run after the result, `after`; found by the reviewer). With its ratios since December 10 (15.1 and 16.1) instead of the whole fall's, 52% (46 to 58) of reports beat Utah's middle, the raise is about 1.03, it misses by more, and the reading would be "Leave it: Utah's own start is not shown low". With November's (12.5 and 13.4): 63%, and about 1.24.
+- **The result turns on Utah's ratio** (re-run after the result, `after`; found by the reviewer). With its ratios since December 10 (15.1 and 16.1) instead of the whole fall's, 52% (46 to 58) of reports beat Utah's middle, the raises are 0.98 to 1.08 by winter, it misses by more, and the reading would be "Leave it: Utah's own start is not shown low". With November's (12.5 and 13.4): 63%, and 1.19 to 1.30.
 - **The shortfall is mostly in how far the big falls run past the start.** Utah's middle holds 79% of the snow on average, yet only 57% of reports beat it. This is not a lean in its big forecasts: at 15"+ it held 85%, at 5 to 10" 74%.
 - **It moves with the winter.** Reports beat Utah's middle 62 to 68% of the time from 2022 to 2025, 53% in 2020-21, 46% in 2021-22 and 38% last winter, when raising would have made the miss 7.5" instead of 6.9". Last winter's snow was unusually dense.
 - **All three sizes passed the size check** (53, 62 and 58% above Utah's own; 49, 55 and 50% raised), and splits read like the rest (57%, 50% raised).
