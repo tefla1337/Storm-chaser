@@ -2413,6 +2413,43 @@ The formula by a day's water: wet days are expected to run highest. No trim by a
 **Built in** `research/alta_trim.py`: `pull`, `counts`, `tries`, and `score`, which refuses without `--reviewed`. Tests: `pipeline/test_alta_trim.py`. **Order:** rules and script reviewed on another model; one run; the result, and the change if there is one, in the same PR.
 **Done Dec 24:** scored once at 64f4744. **CHANGED, 0.90** (95% 0.86 to 0.94): `TRIM` in `app_radar.py` (`research/backtest.md`, "The 15-day chart's snow ratio at Alta").
 
+## 24. Can the 4 am check say more about the drive home? (rules fixed Dec 24 2026, before any change was tried)
+
+**Why.** Aybars asked (Dec 24) for hill-climb loops overnight on what we want to improve. Snow on the road from noon to 3 pm is the weak half of the road forecast: "likely" and "possible" together caught 55% of the snowy hours in the winter it was tested on, against 98% going up (`IMPROVE.md`, `research/drive_check.py`).
+**Gate:** the drive-home words on the GO-day page, read at 4 am: leave the hill early, take the slower car, or stay.
+
+**Truth and forecast** as `research/drive_check.py` has them: the state's pavement sensors, an hour snowy when half its readings say snow, ice or frost; the 2 am runs of HRRR and NBM; hours ending 1, 2 and 3 pm; sensors with a reading of about 3 am.
+Only what the 4 am check has may go into a rule. Nothing is used that the page doesn't already fetch.
+
+**The one score.** Points an hour, over the number of snowy hours, so 1.00 is every snowy hour called "likely" and nothing else called:
+
+| | snowy pavement | wet or dry |
+|---|---|---|
+| "likely" | +1 | -7/6 |
+| "possible" | +1/2 | -1/6 |
+| wet, clear or not known | 0 | 0 |
+
+So "likely" pays only where it is right more than two times in three, and "possible" where it is right more than one in four. Aybars set neither number; they follow what they have said (three false in ten is "a little higher than I'd like") and what the levels now mean.
+
+**Days.** *Tuning:* A, Dec 1 2025 to Mar 7 2026; B, Nov 10 to Dec 23 2026; C, Dec 5 2024 to Feb 28 2025. The rule in use was set on A and B and read on C, so C is no longer unseen. *Set aside:* D, Dec 1 2023 to Feb 29 2024, never pulled or read before tonight. Nine of the eleven sensors reported then (not Denver, not Fraser), and NBM was an older version.
+**Starting value** (tuning days): 0.262: "likely" right in 75% of 169 hours, "possible" snowy in 33% of 402, the two together 70% of the snowy hours.
+
+**The climb.** One change at a time to `app_drive.road(up=False)`, each with its reason written beside it before it is run. A change is kept if all hold, against the best rule so far:
+1. The score rises by 0.02 or more.
+2. It rises in 95% or more of 4,000 redraws of the days in blocks. A block is a run of days in a row with a snowy road at home time; every other day is its own.
+3. It rises in at least two of A, B and C, and falls by more than 0.02 in none.
+4. "Likely" stays right in at least 70% of its hours.
+5. The drive up is untouched: the code for it doesn't change, and `drive_check.py` prints the same counts.
+
+Every try is logged, failures too. It stops after five in a row without a gain, or at 15 in all. A number inside a rule is tried on a coarse grid of at most three values, counted as one try; the best counts.
+
+**The outcome.** D is read once, start against the rule kept at the end. **PROPOSED** if the score rises there, in 90% or more of the redraws, and "likely" is right in at least 65% of its hours. Otherwise **NOT SHOWN**, and the rule stays as it is. Nothing merges without Aybars's yes.
+
+**Weak spots.** Hours in a row and sensors side by side go together, so this is dozens of storms. Up to 15 tries on the same tuning days will find something by luck now and then; D is there for that. Spots without a sensor (the passes, Floyd Hill, Winter Park, A-Basin) are scored nowhere here.
+A rule that uses the morning's pavement is tested with a 3 am reading; the page is also rebuilt later in the morning with newer ones. The 2 am runs only: later ones are not tested.
+
+**Built in** `research/drive_home_climb.py`. **Order:** rules and script reviewed on another model; the climb; D once; the log and result below this line and at the script's end.
+
 ## Order
 1. Done Dec 15: the archive probe; the Rendezvous Bowl record; the first extraction sample (result and next
    step on `research-data`, `extraction-sample/RESULT.md`); the Hours fill, which mostly failed
