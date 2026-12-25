@@ -13,6 +13,9 @@ without new evidence, and name the line you're challenging when you do.
 
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
+## 2026-12-25
+- PR 228 merged (decision card, "Turn it on once tests pass"): on a GO morning for Winter Park, Copper or A-Basin the 4 am message is the call, the leave time, the reason and a link to the GO-day page; if the page fails, the full message as before. → `pipeline/SCAN-EARLY.md` "The page"
+
 ## 2026-12-24
 - The GO-day page's ninth picture is good to build ("Sure"), as a test copy first; which lifts go on hold first is left for later ("Punting this"), so our own rule stands. Small stake pictures are on the page, open to anyone "for now", the public address known. → `pipeline/early_page.py`, `pipeline/SCAN-EARLY.md` "The page"
 - The storm maps' gullies fill the way NASA's April 2019 snow depths show, less than drawn before, on six mountains; Aybars tried a softer one and went back ("Let's go back to the new rule original version before my suggested edit and roll with that"). → `storm-maps` branch, `make/look/RULE-gullies.md`
