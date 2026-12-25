@@ -2411,6 +2411,7 @@ The formula by a day's water: wet days are expected to run highest. No trim by a
 **Weak spots.** The trim comes from GFS's first hours; the chart runs it on other models up to 15 days out, whose cold or warm bias would add to it. One factor lowers light, dry storms as much as wet ones, and those already read a little low. Storms next to each other share a pattern, so the range is somewhat narrow.
 
 **Built in** `research/alta_trim.py`: `pull`, `counts`, `tries`, and `score`, which refuses without `--reviewed`. Tests: `pipeline/test_alta_trim.py`. **Order:** rules and script reviewed on another model; one run; the result, and the change if there is one, in the same PR.
+**Done Dec 24:** scored once at 64f4744. **CHANGED, 0.90** (95% 0.86 to 0.94): `TRIM` in `app_radar.py` (`research/backtest.md`, "The 15-day chart's snow ratio at Alta").
 
 ## Order
 1. Done Dec 15: the archive probe; the Rendezvous Bowl record; the first extraction sample (result and next
@@ -2432,3 +2433,4 @@ The formula by a day's water: wet days are expected to run highest. No trim by a
 13. Added Dec 24: §19's list of why Steamboat's summit beats our calls (design reviewed first, then the Dec 22 and 23 reading, then Test 1). Test 1 done Dec 24: not shown (`research/backtest.md`, "Does northwest flow make NBM miss low at Steamboat?"); Test 2 waits for a summit record.
 14. Done Dec 24: §20's backtest of past RRFS snow with Utah's ratio beside HRRR and NBM (`research/backtest.md`, "Past RRFS snow at Utah's ratio"); its one hint goes to the Jan 3 review.
 15. Done Dec 24: §21's test of the 15-day snow chart past day 8 (`research/backtest.md`, "The 15-day snow chart past day 8"); its proposal waits for Aybars.
+17. Done Dec 24: §23's test of the chart's snow ratio at Alta (`research/backtest.md`, "The 15-day chart's snow ratio at Alta"); 10% off, waits for Aybars.

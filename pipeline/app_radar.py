@@ -5,7 +5,7 @@ page can show whether a storm holds from run to run. A run already held is not r
 `python3 pipeline/app_radar.py radar.json` prints its numbers in words and tables, for the read written above the chart (SCAN.md, "Next 15 days").
 
 THE SNOW. Every member of the regular European, the European AI and the American ensemble gets its own, hour by hour: its water, times WATER,
-times Utah's snow ratio (app_maps.UTAH) from its own temperature and wind above the resort's stake.
+times Utah's snow ratio (app_maps.UTAH) from its own temperature and wind above the resort's stake, times TRIM.
 
 WATER. The ensembles' 25 km cells smooth the mountains out and hold too little water. WATER is what the gauge caught divided by what the ensemble
 gave there, days 6 to 8, winters 2023-24 to 2025-26 (research-data `ensembles/` and `backtest/obs/`, read with ens_score.py; 451 issue days a place).
@@ -30,6 +30,8 @@ Why is open (IMPROVE.md): this one is set to a gauge, and which of the two is ne
 RATIO. `water` is the average member's water, so a day's snow over its water is that day's snow ratio. The page calls 11 to 1 or less dense and 15 to 1 or
 more light: two either side of Alta's usual 13.3, the median of 2004-2020 at the Collins stake, October to March, days of 4" or more (Tekoe, University of Utah, atmos.utah.edu a_tekoe.pdf).
 No such record was found for Jackson, so it gets Alta's cut-offs.
+TRIM takes 10% off the inches at Alta, never off the water. Utah's formula is right for an average reading, but wet days pack denser: over 106 storms, 2021-22 to 2025-26,
+it made 1.11 times the snow the Collins stake measured from the stake's own water (research/PLAN.md section 23, research/backtest.md). Jackson has no such record and keeps 1.
 
 LIMITS. The European single run's amount comes from total.json (9 km, raised by ONE). A run read while Open-Meteo swaps it for the next one is
 dropped and read at the next build. 06z and 18z runs are skipped: the regular European ends at hour 144 there.
@@ -52,6 +54,7 @@ PLACES = {"CLN": {"lat": 40.577, "lon": -111.638, "usual": 50},
           "JHRV": {"lat": 43.51687, "lon": -110.91258, "usual": 35}}
 WATER = {"CLN": {"European": 3.05, "European AI": 3.05, "American": 2.35}, "JHRV": {"European": 1.25, "European AI": 1.25, "American": 1.18}}
 ONE = {"CLN": 2.15, "JHRV": 1.24}  # the European single run, at the resorts' own points
+TRIM = {"CLN": .9, "JHRV": 1}       # inches only
 LEVELS = (700, 600, 500, 400)
 END, STEP, EVERY = 360, 3, 6
 KEEP = 5                            # runs a model: the newest and two days of older ones
@@ -93,7 +96,7 @@ def snow(got, run, code, name):
         raise ValueError(f"the run is not whole: {water.shape[0]} members, {int(np.isnan(water).any(0).sum())} hours with a gap in the water")
     ground = am.STAKE[code] * .3048
     at = [am.at_height(v, z, ground + up) for v in (t + 273.15, wind) for up in (400, 2400)]
-    ratio = np.clip(am.UTAH[0] + sum(a * b for a, b in zip(am.UTAH[1:], at)), 2, 35)
+    ratio = np.clip(am.UTAH[0] + sum(a * b for a, b in zip(am.UTAH[1:], at)), 2, 35) * TRIM[code]
     return water * np.repeat((ratio[:, :-1] + ratio[:, 1:]) / 2, STEP, axis=1), water
 
 
@@ -120,17 +123,18 @@ def single(maps):
     try:
         j = json.loads((maps / "total.json").read_text())
         at = {f["h"]: i for i, f in enumerate(j["frames"])}
-        return {"run": j["run"], "sum": {c: [round(j["sites"][c][at[h]][0] * ONE[c]) if h else 0 for h in range(0, max(at) + 1, EVERY)] for c in PLACES}}
+        return {"run": j["run"], "sum": {c: [round(j["sites"][c][at[h]][0] * ONE[c] * TRIM[c]) if h else 0 for h in range(0, max(at) + 1, EVERY)] for c in PLACES}}
     except (OSError, ValueError, KeyError):
         return None
 
 
 def restate(j):
-    """A held file's runs and water at today's WATER, so a changed factor can't look like a trend. Its own factors are its "raised", which the next save replaces."""
-    def by(name, c, v):
-        k = WATER[c][name] / j["raised"][c][name]
-        return v if k == 1 else [by(name, c, x) if isinstance(x, list) else round(x * k) for x in v]
-    return tuple({n: {r: {c: by(n, c, v) for c, v in at.items()} for r, at in held.items()} for n, held in j[what].items()} for what in ("runs", "water"))
+    """A held file's runs and water at today's WATER and TRIM, so a changed factor can't look like a trend. Its own are its "raised" and "trim" (none before Dec 25 2026), which the next save replaces."""
+    def by(v, k):
+        return v if k == 1 else [by(x, k) if isinstance(x, list) else round(x * k) for x in v]
+    wet = lambda n, c: WATER[c][n] / j["raised"][c][n]  # noqa: E731
+    snow = lambda n, c: wet(n, c) * TRIM[c] / j.get("trim", {}).get(c, 1)  # noqa: E731
+    return tuple({n: {r: {c: by(v, k(n, c)) for c, v in at.items()} for r, at in held.items()} for n, held in j[what].items()} for what, k in (("runs", snow), ("water", wet)))
 
 
 def radar(maps, now):
@@ -153,7 +157,7 @@ def radar(maps, now):
     runs = {n: {r: v for r, v in sorted(runs[n].items(), reverse=True)[:KEEP] if now - am.when(r) <= dt.timedelta(days=8)} for n in MODELS.values() if n in runs}
     water = {n: {r: water[n][r] for r in v} for n, v in runs.items()}
     f.write_text(json.dumps({"made": am.iso(now), "places": {c: {k: p[k] for k in ("usual",)} for c, p in PLACES.items()},
-                             "raised": {c: WATER[c] | {"European deterministic": ONE[c]} for c in PLACES}, "members": MEMBERS, "runs": runs, "water": water, "single": single(maps)}, separators=(",", ":")))
+                             "raised": {c: WATER[c] | {"European deterministic": ONE[c]} for c in PLACES}, "trim": TRIM, "members": MEMBERS, "runs": runs, "water": water, "single": single(maps)}, separators=(",", ":")))
     return bad
 
 
@@ -221,7 +225,7 @@ def report(j):
         return "No run that all three ensembles share: the chart is hidden, so leave the section as it is.\n"
     t, back = runs[0], runs[:3][::-1]
     days = day_steps(t)
-    out = [f"Heading: run {t}, that is {z(t)}. Inches of snow at the Utah ratio, water raised to the gauges. Days in Mountain time."]
+    out = [f"Heading: run {t}, that is {z(t)}. Inches of snow at the Utah ratio, less 10% at Alta, water raised to the gauges. Days in Mountain time."]
     for c, name in (("CLN", "ALTA/SNOWBIRD"), ("JHRV", "JACKSON HOLE")):
         m = {n: np.array(j["runs"][n][t][c]) / 10 for n in names}
         out.append(f"\n{name}. A normal 15 days in winter: about {j['places'][c]['usual']}\"")
