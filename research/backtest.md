@@ -3697,3 +3697,54 @@ More members alone lower the size score by up to about 1.3% (§25), so all of th
 **The two winters set aside, 2022-23 and 2025-26, were not read.** With nothing kept there was nothing to check, so they stay as fresh as they were for the next round. This is the one step not done as §25 lists it.
 
 **What it can't say.** The loop finds big faults only: on invented gauges a 30% error in half the season was found in 3 climbs of 12, and was worth about 1%. So small gains may be there, and would be small. Water at gauges, not inches; four winters; not the AI ensemble; two ideas untried (a scatter on each member's amounts, weights for three ensembles). Log, with each try's settings: `research-data` `ensembles/climb15.md`.
+
+## Why big Alta storms look under-called: 33 wet storms against NBM (Dec 25 2026)
+
+**A description, not a finding: the storms were picked by what fell, and no brief or rule changes.**
+
+**For Aybars.** The storms NBM under-called share one thing: **it had too little water.** In all 14 the stake got at least a quarter more water than NBM said, typically about twice. In 11 of 14 the snow was also fluffier than NBM's, so both errors pushed the same way.
+That shortfall is NBM v4's, on storms picked by what fell, so it must not be used as a factor on today's NBM (v5 since May 2026).
+The six storms it called well lack that: their water was within about a fifth of NBM's. Ten other storms were also short on water by a quarter or more, but their snow fell denser than NBM had it, and that hid the miss.
+**Warm northwest flow is not the usual case:** 2 of the 11 low storms with wind on file, against 1 of the 6 called well. The other nine came from the south-southwest to west.
+
+| NBM's snow was | Storms | Snow, fell over NBM | Water, fell over NBM | Ratio, fell over NBM | Ratio at the stake | Water short by a quarter or more | Fluffier than NBM's | 700 mb wind, middle (range) | Temperature | Northwest |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Low (1.5 times or more fell) | 14 | 2.25 | **1.94** | 1.30 | 12.2 | 14 | 11 | 20 kt (16 to 25) | -7.5 C | 2 of 11 |
+| Between | 8 | 1.34 | 1.52 | 0.88 | 10.2 | 6 | 2 | 25 kt (19 to 31) | -8.2 C | 1 of 8 |
+| Called well (0.8 to 1.25), the controls | 6 | 1.08 | **1.04** | 0.97 | 9.7 | 0 | 2 | 19 kt (16 to 32) | -5.5 C | 1 of 6 |
+| High (under 0.8) | 5 | 0.74 | 1.45 | **0.54** | 6.5 | 4 | 0 | 28 kt (24 to 31) | -5.7 C | 1 of 5 |
+
+Middle storm of each class. Source: `research/pick_alta_low.py`, which prints every storm; the wind ranges and the counts its summary lacks are recounts from that table. Rule, fixed before any storm was looked at: `cases/BACKLOG.md`, "Alta storms the forecasts under-called". Collins, three days, 2.2"+ of water, six winters. Northwest is a mean of 280 to 340 degrees. NBM's snow is hours 30 to 102 of the run dated the day before.
+
+**What the table shows**
+- **NBM's water was short in 29 of 33 storms** (middle storm 1.5 times), but not in every class alike: 14 of 14 low, 8 of 8 between, 4 of 5 high, and only 3 of the 6 called well.
+- **Water separates low from called well; the snow ratio does not, though among storms short on water it mostly splits low from the rest.** Of the 24 storms short on water by a quarter or more, 14 look low and 10 don't. In the 10, every one fell denser than NBM had it; in the 14, 11 fell fluffier.
+  Part of this is arithmetic, since snow is water times ratio.
+- **A perfect ratio would not cure it.** With the stake's own ratio on NBM's water, 18 of 33 storms would still be low, against 14 now: the wrong ratio was hiding misses more often than making them.
+- **Direction and temperature don't separate low from called well.** The low storms ran from 209 to 289 degrees and -2.8 to -12.6 C, the called-well from 230 to 285 and -3.5 to -10.5: the called-well lie inside the low on both.
+
+**What the cases add**
+- **In both new cases much of the missed snow came in light, moist northwest flow behind the front or low.** `utah-2024-03-23`: one Sunday of showers, wind about 17 kt, held 72% of NBM's shortfall. `utah-2025-03-03`: about 16" of storm 1's 25" fell after Monday afternoon in 13 to 19 kt, though Monday's daytime snow was missed too.
+- **It was mostly upper Little Cottonwood's snow.** That Sunday by day Collins got 12.5", Solitude 4" and Spruces 3"; in storm 1 of 2025, 25" against 10" and 9". The NWS ranges held, or nearly did, at most places outside the canyon.
+- **Two older cases, outside the pool, say it takes neither light wind nor northwest flow.** `utah-2020-02-05`: northwest at 41 kt, and Collins got 3.7 times the ensemble mean's water. `utah-2020-11-07`: light south-southwest wind, Collins 27" by 4 pm Sunday (21" of it in eight hours), three times the middle of Jim's 6–12". NBM was not checked for either.
+
+**Does light wind explain it? No, not on this table.**
+- **Against the controls it fails:** 20 kt in the low storms, 19 kt in the called-well. Of the 11 storms at about 20 kt or less, 6 were low, 3 called well and 2 between.
+- **Speed doesn't go with the water miss at all** (rank correlation 0.02 over 30 storms). It goes with the ratio (-0.51): the windier the storm, the denser its snow against NBM's. So all five storms called high blew 24 kt or more. Seen after looking, and wind or warmth on its day could each be behind it.
+- **Light *northwest* wind is not tested.** Seven storms averaged 270 degrees or more: the three at 16 to 19 kt were all low, the four at 24 to 32 kt were not. But all three are filed cases, two of them picked for being low; no called-well storm had light northwest wind to set beside them, and their water miss overlaps that of the four stronger ones (1.3 to 2.2 times against 1.0 to 2.0).
+- **The table holds three-day means only.** The light flow in the new cases lasted a night or a day, and a mean can hide it: 2025's window averages 276 degrees across two storms.
+
+**Built-in biases**
+- **Picking storms because 2.2"+ of water fell makes any forecast look short.** Picked the other way, by what NBM called, Alta's days with 1"+ called, outside cold northwest flow, got 0.85" of snow for each inch called ("Four flow claims"). So this is no sign that NBM runs low at Alta in general.
+- **"Low" guarantees a shortfall,** and the two new cases were chosen from it. They show how a miss happens, not how often.
+- **33 windows are not 33 storms.** Six pairs sit one or two days apart, and a window can join two storms (2025-03-03 does: storm 1 was under-called, storm 2 was not).
+- **One stake, one lead** (snow hours 30 to 102, water an hour earlier). On the run a day later 13 are low, but only 10 of the same 14, and 11 are called well.
+- **Six winters of changing NBM versions,** none of them today's v5. The water shortfall is NBM v4's, measured on storms picked by what fell: don't use it as a factor on today's NBM (v5 since May 5 2026), whose six-hour water runs lower against its own hourly water than v4.3's did (`IMPROVE.md`, "Our NBM water changes meaning at 36 hours"). Low storms run from 5 of 10 in 2022-23 to none of 4 in 2025-26, and all 3 in 2020-21, which has no wind on file.
+- **Six controls and 11 low storms with wind are few.** "Doesn't separate" means nothing large enough to see here.
+
+**What would test it.** Storms picked by the *forecast*, then graded on what fell. One such test, of Alta's water in northwest wind on the winters 2004-05 to 2018-19 with an older American model, has since been scored on its own branch (PLAN §26, PR 231, under its own review); read it there. NBM's winters of 2022-23 to 2025-26 stay closed to new Alta wind claims ("Two more Alta flow claims").
+
+**How it fits the snow-ratio work.** The 10-to-1 item in `IMPROVE.md` and PR 229 (Alta's ratio by temperature) both fix the *ratio*, checked with the storm's own water. Neither touches a water miss.
+Both are about our own numbers, not NBM's. They matter most for the "high" kind of storm, dense snow, where NBM's ratio was far too fluffy (12.5 against 6.5). On a storm where the water is short, a denser and truer ratio puts the total further under. The 15-day chart sets its water to the gauge on average, so this warning is for a number started from NBM's water.
+
+**Proposal (nothing edited): one.** When the 10-to-1 item gets its rule, grade it twice on storms picked by the forecast: on the stake's water and on the forecast's. If it helps only on the first, it isn't ready for our calls, however right the ratio.
