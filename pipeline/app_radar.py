@@ -10,8 +10,9 @@ times Utah's snow ratio (app_maps.UTAH) from its own temperature and wind above 
 WATER. The ensembles' 25 km cells smooth the mountains out and hold too little water. WATER is what the gauge caught divided by what the ensemble
 gave there, days 6 to 8, winters 2023-24 to 2025-26 (research-data `ensembles/` and `backtest/obs/`, read with ens_score.py; 451 issue days a place).
 Alta: the Collins stake. Jackson: Phillips Bench on Teton Pass, the nearest gauge with a record, so the water is read at its cell. Days 1 to 2 and
-3 to 5 give nearly the same factors (within 7%), so one is used for all 15 days; nothing past day 8 was checked. The AI ensemble has no such
-record here and takes the regular European's.
+3 to 5 give nearly the same factors (within 7%), and so do days 9 to 13 (within 4%), so one is used for all 15 days. The AI ensemble has too short a
+record and takes the regular European's: it put out 0.87 (Alta) and 0.95 (Jackson) of that one's water in 2025-26, 1.05 and 0.98 this fall.
+PAST DAY 8, six winters (research/backtest.md, "The 15-day snow chart past day 8"): averages and shares held as shown to day 13; the day was a lean.
 ONE is the same for the European single run's 9 km grid at the resorts' points: gauge over model, December to March of those three winters, from
 Open-Meteo's stitched record of it (the first hours of each run; by winter 2.22, 2.16, 2.04 at Alta, 1.21, 1.21, 1.31 at Jackson). Longer leads were not
 checked. The total snow map shows that run as it comes, so the two differ.
@@ -151,6 +152,17 @@ def day_steps(run):
     return [((local[a] + (local[b] - local[a]) / 2).date(), a, b) for a, b in zip(cuts, cuts[1:])]
 
 
+FAR, STANDS = (9, 13), 1.5           # the days tested past day 8, and how many times their average a day must bring to be named (research/PLAN.md section 21)
+
+
+def standout(run, average):
+    """The day of FAR that stands out: (day, its snow over the average of the five), or None. average(first step, last step): inches."""
+    far = [(d, average(a, b)) for d, a, b in day_steps(run) if FAR[0] <= (d - am.when(run).date()).days <= FAR[1]]
+    each = sum(v for _, v in far) / len(far)
+    day, most = max(far, key=lambda x: x[1])
+    return (day, most / each) if each > 0 and most >= STANDS * each else None
+
+
 def camps(v):
     """Do an ensemble's members fall in two camps, or is the dip chance? Silverman's test (1981): the least smoothing that leaves one hump, and how often as many
     members drawn from that one hump would need as much. ((average of the low camp, of the high one, members in each), chance in percent); a camp has at least 5 members and a tenth of them all; the draws are fixed, so a run reads the same twice."""
@@ -214,6 +226,8 @@ def report(j):
             fell, rain = (sum(x) for x in zip(*(((m[n][:, b] - m[n][:, a]).mean(), (j["water"][n][t][c][b] - j["water"][n][t][c][a]) / 100) for n in names)))
             row.append(f"{fell / rain:.0f}:1" if fell >= 1.5 and rain > 0 else "-")
             out.append(f"    {d:%a} {d.month}/{d.day:<3} " + "  ".join(row) + (f"  {its(a, b)}" if at else ""))
+        top = standout(t, lambda a, b: float(np.mean([(m[n][:, b] - m[n][:, a]).mean() for n in names])))
+        out.append("  Past day 8 (days 9 to 13), " + (f"{top[0]:%a} {top[0].month}/{top[0].day} stands out: {top[1]:.1f} times their average day" if top else "no day stands out"))
         out.append(f"  Trend, the same days in the last {len(back)} runs, average:" if len(back) > 1 else "  Trend: only one run held yet.")
         for n in names if len(back) > 1 else ():
             until = am.when(back[0]) + dt.timedelta(hours=END)

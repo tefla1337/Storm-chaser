@@ -5,6 +5,7 @@ Usage:
     plume15.py pull   OUT              past forecasts, day by day -> OUT/<season>-<family>.csv.gz and OUT/coverage.md (counts, never an amount)
     plume15.py counts DATA             rows, gaps and how often the forecasts alone meet each rule; reads no gauge beside a forecast
     plume15.py score  DATA OUT.md --reviewed
+    plume15.py after  DATA             looked at after the result: measured snow at Alta, and the named days cut by size
 
 DATA is a research-data checkout: ensembles/daily/ (from pull) and backtest/obs/. Needs numpy; pull also xarray, zarr and icechunk.
 
@@ -499,11 +500,43 @@ def score(data):
     return "\n".join(L) + "\n"
 
 
+def after(data):
+    """Chosen after the result was seen; descriptions only."""
+    gauge = {p: Gauge(v) for p, v in es.gauge_days(data / "backtest/obs").items() if p in PLACES}
+    with open(data / "backtest/obs/alta_collins_daily.csv") as f:
+        stake = Gauge({dt.date.fromisoformat(r["date"]): float(r["new_snow"]) for r in csv.DictReader(f) if r["new_snow"] != ""})
+    rs = rows(load(data, OLD + NEW), gauge)
+    print('Alta, 25%+ of members with 18" in three days: said, came in water, 18"+ measured at the stake, usual for that (windows, blocks, storms 5 days apart)')
+    for win, (a, b) in WINDOWS.items():
+        k = [(r, share_over(r, a, b, BIG["CLN"])) for r in rs if r.place == "CLN"]
+        k = [(r, s) for r, s in k if s >= SHOWN and not np.isnan(stake.total(r.day, a, b) + gauge["CLN"].total(r.day, a, b))]
+        print(f"  days {win}: {pc(np.mean([s for _, s in k]))}, {pc(np.mean([gauge['CLN'].total(r.day, a, b) >= BIG['CLN'] for r, _ in k]))}, "
+              f"{pc(np.mean([stake.total(r.day, a, b) >= 18 for r, _ in k]))}, {pc(np.mean([stake.usual_share(r.day, a, b, 18) for r, _ in k]))} "
+              f"({len(k)}, {len(Draws([r.day for r, _ in k], n=1).blocks)}, {len(es.one_vote({r.day: s for r, s in k}))})")
+    print("Named days of 9 to 13, by the average water on that day: over an average day; wettest / within a day, all runs (by luck); no day of the five with 0.10\" (runs, blocks, storms)")
+    for name, places in [("both", PLACES)] + [(n, (p,)) for p, n in PLACES.items()]:
+        for size in (0, .22, .5):
+            t = []
+            for r in rs:
+                k = named_day(r, 9, 13) if r.place in places else None
+                y = np.array([gauge[r.place].total(r.day, j, j) for j in range(9, 14)])
+                if k is not None and mean(r, 9 + k, 9 + k) >= size and not np.isnan(y).any():
+                    t.append((r.day, k, y))
+            wet = np.array([y.max() >= WET for *_, y in t])
+            far = np.array([abs(int(y.argmax()) - k) for _, k, y in t])
+            luck = np.array([(2 if k in (0, 4) else 3) / 5 for _, k, _ in t])
+            v, r95 = Draws([o[0] for o in t]).ratio([y[k] for _, k, y in t], [y.mean() for *_, y in t])
+            print(f"  {name}, {size}\"+: {v:.2f}, {rg(r95)}; {pc((wet & (far == 0)).mean())} ({pc(.2 * wet.mean())}) / {pc((wet & (far <= 1)).mean())} ({pc((wet * luck).mean())}); {pc(1 - wet.mean())} "
+                  f"({len(t)}, {len(Draws([o[0] for o in t], n=1).blocks)}, {len(es.one_vote(dict.fromkeys([o[0] for o in t], 1.)))})")
+
+
 def main(argv):
     if len(argv) == 2 and argv[0] == "pull":
         pull(pathlib.Path(argv[1]))
     elif len(argv) == 2 and argv[0] == "counts":
         counts(pathlib.Path(argv[1]))
+    elif len(argv) == 2 and argv[0] == "after":
+        after(pathlib.Path(argv[1]))
     elif len(argv) == 4 and argv[0] == "score" and argv[3] == "--reviewed":
         pathlib.Path(argv[2]).write_text(score(pathlib.Path(argv[1])))
     else:

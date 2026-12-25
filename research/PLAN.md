@@ -2369,6 +2369,7 @@ The archive holds the American at 0.25 degrees; at the chart's half-degree point
 
 **Built in** `research/plume15.py`: `pull`; `counts` (sets no forecast beside its own days' gauge); `score`, which refuses without `--reviewed`. Tests: `pipeline/test_plume15.py`, invented data.
 **Order of work:** (1) these rules and the code reviewed; (2) one run; (3) the reading, `research/backtest.md`, "The 15-day snow chart past day 8", reviewed. One PR, one builder and one reviewer on different models.
+**Done Dec 24:** scored once at 66854c7. Past day 8 the chart's amounts and big-storm odds hold as shown to day 13; a named day is a lean; ranges about right; no factor changes (`research/backtest.md`, "The 15-day snow chart past day 8").
 
 ## Order
 1. Done Dec 15: the archive probe; the Rendezvous Bowl record; the first extraction sample (result and next
@@ -2389,3 +2390,4 @@ The archive holds the American at 0.25 degrees; at the chart's half-degree point
 12. Done Dec 23: §18's fall reading of RRFS and HRRR water (`research/backtest.md`, "RRFS and HRRR water this fall"); its winter check is due Jan 2 (`TODO.md`).
 13. Added Dec 24: §19's list of why Steamboat's summit beats our calls (design reviewed first, then the Dec 22 and 23 reading, then Test 1). Test 1 done Dec 24: not shown (`research/backtest.md`, "Does northwest flow make NBM miss low at Steamboat?"); Test 2 waits for a summit record.
 14. Done Dec 24: §20's backtest of past RRFS snow with Utah's ratio beside HRRR and NBM (`research/backtest.md`, "Past RRFS snow at Utah's ratio"); its one hint goes to the Jan 3 review.
+15. Done Dec 24: §21's test of the 15-day snow chart past day 8 (`research/backtest.md`, "The 15-day snow chart past day 8"); its proposal waits for Aybars.

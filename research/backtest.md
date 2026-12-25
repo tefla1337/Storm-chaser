@@ -3448,3 +3448,65 @@ Of the 14 mornings that reported 12"+, UHN had said 12"+ on 6 and NBM on 5. Aver
 **Against this page's earlier statements:** nothing needs rewording. U running high this fall fits "RRFS and HRRR water this fall", whose winter check (Jan 2) is untouched. As with HRRR, nothing here lets a brief say that RRFS, or its average with NBM, beats NBM.
 
 **Next (§20's one follow-up).** Say the hint at the Jan 3 short-range review. §11's live test, on the real charts, decides; nothing in it changes.
+
+## The 15-day snow chart past day 8 (PLAN §21; Dec 24 2026)
+**What it changes for Aybars: the app's 15-day chart can be read as it stands through day 13, amounts and odds both, with no extra discount for being far out. It gets vaguer with distance by itself: fewer members agree on a storm, and the averages drift toward a usual stretch. When about 4 in 10 members showed a big storm 9 to 11 days out, it came about 5 times in 10,
+against 2 in 10 for the time of year. The weak part is the day: the snowiest day it picks out past day 8 was the right one about 3 times in 10. No correction behind its inches changes.** "Big" is 18" in three days at Alta and 12" at Jackson. Water at two gauges, not inches; the European and American ensembles, not the AI one; days 14 and 15 can't be tested.
+Rules and scorer reviewed at fb0b577, five errors fixed at 66854c7, both before any forecast past day 8 was set beside a gauge; one run. Table: `research-data` `ensembles/plume15.md`. Run: `research/plume15.py score DATA OUT --reviewed`; items marked "after the result": `plume15.py after DATA`.
+
+**1. The verdict: how much of a departure from usual came true (finding, under §21's reading rules).** Six winters, 2020-21 to 2025-26, two places, three-day totals. 100% means that when the chart's average showed 2" of water more than usual, 2" more fell on average.
+
+| Days ahead | Reading | Came true (95% range) | Alta / Jackson | 2020-23 / 2023-26 | The chart's own factors, 2023-26 | Average miss against quoting a usual three days: Alta / Jackson | Windows / 10-day blocks |
+|---|---|---|---|---|---|---|---|
+| **9 to 11 (main)** | **Signal, not shown overstated** | 103% (89 to 117) | 103 / 103% | 101 / 105% | 109% (88 to 128) | 23 / 18% smaller | 1,679 / 85 |
+| 11 to 13 (supporting) | Signal, not shown overstated | 104% (84 to 123) | 106 / 101% | 114 / 96% | 100% (72 to 125) | 14 / 11% smaller | 1,679 / 85 |
+| 6 to 8 (known, to compare) | Signal, not shown overstated | 101% (91 to 111) | 101 / 101% | 104 / 99% | 102% (89 to 117) | 39 / 30% smaller | 1,679 / 85 |
+
+- **Honest is not the same as sharp.** The share that comes true holds with distance; the skill falls by more than half, as the average miss shows. The chart's average swings 0.66 as widely as the gauge at days 6 to 8, 0.49 at 9 to 11 and 0.38 at 11 to 13.
+- Set against other winters' gauges the same sum gives 4, 6 and 9% where 0 is expected, so the shares may be a few points too high. No range comes near those numbers.
+- One ensemble alone holds a little less: European 93 and 96%, American 87 and 82% (days 9 to 11 and 11 to 13; descriptions; every range includes 100%). The average of the two is the better read.
+
+**2. When the chart shows a big storm (supporting).** 25% of the members or more had it.
+
+| Days ahead | Reading | Members that had it | It came (over usual, 95% range) | Usual for the date | With the chart's own factors, 2023-26: members / came / usual | Windows / blocks |
+|---|---|---|---|---|---|---|
+| 9 to 11 | Means something; about as often as said | 40% | 47% (1.8 to 2.5 times) | 22% | 40 / 49 / 21% | 519 / 69 |
+| 11 to 13 | Means something; about as often as said | 36% | 39% (1.5 to 2.0 times) | 22% | 36 / 44 / 21% | 543 / 74 |
+| 6 to 8, to compare | Means something; about as often as said | 49% | 50% (2.0 to 2.6 times) | 22% | 49 / 55 / 21% | 515 / 63 |
+
+"As often as said" means no gap was shown; at days 9 to 11 with the chart's own factors storms came somewhat more often than said (1.23 times, 1.01 to 1.45; no reading). By share of members, days 9 to 11, said and came: Alta 32 / 43%, 48 / 50%, 69 / 68%; Jackson 32 / 40%, 48 / 49%, 65 / 69% (that last one 13 windows).
+**In measured snow (after the result, a description):** at Alta's stake 18"+ in three days came 42% of the time when 42% of members had it (303 windows, 71 storms, days 9 to 11) and 35% when 37% did (330 windows, days 11 to 13), against 20% usually.
+
+**3. The day (supporting): the day means something, but not much more than a lean.** Where one day of 9 to 13 stood out (1.5 times the average of the five or more; 555 of 1,669 runs, 85 blocks), it got 1.59 times an average day's water (1.40 to 1.78), so it passes §21's line of 1.5 only just.
+
+| Days 9 to 13, the named day's average (after the result) | It was the wettest of the five (by luck) | It or a day beside it (by luck) | None of the five days got 0.10" | Runs / storms |
+|---|---|---|---|---|
+| Any | 28% (14%) | 47% (32%) | 30% | 555 / 109 |
+| 0.22"+ of water, about 3" of snow | 32% (16%) | 56% (37%) | 18% | 354 / 100 |
+| 0.50"+, about 7" | 41% (18%) | 64% (41%) | 8% | 97 / 45 |
+
+The run's own page leaves the dry stretches out and gets 40% and 68% (luck 20 and 46%). The table counts them, because nobody knows ahead whether it will be dry. At days 4 to 8 the named day got 2.07 times an average one and was right 51% of the time on the page's count.
+**The Dec 24 read called January 2 "solid" as a day, nine days out. The record supports "the likeliest day", not "solid".**
+
+**4. The ranges (supporting): about right.** "Possible" (8 in 10) held 77% of 15-day totals (74 to 81) and 76% of days 9 to 13 (73 to 79); "likely" (half) held 46% (43 to 49) and 47% (44 to 51). 1,669 and 1,677 runs, 43 blocks of 20 days. These 95% ranges are themselves too narrow (§21).
+One ensemble's bar alone held a little less: 70 to 72% and 45 to 47% (a description). The totals here stop at day 13. The chart's 13-day average missed by 0.95" of water where a usual total missed by 1.66".
+
+**5. The factors (supporting): none changes under the rules.**
+
+| Place, ensemble | Past day 8, over days 6 to 8 | The cell the chart reads, over the point its factor was made at | On the chart | The same recipe at the chart's cell |
+|---|---|---|---|---|
+| Alta, European | 1.00 (0.90 to 1.11), not settled | **0.91 (0.89 to 0.92)**, not settled | 2.76 | 3.14 |
+| Alta, American | 1.01 (0.90 to 1.11), not settled | 1.02, holds | 2.35 | 2.36 |
+| Jackson, European | 0.96 (0.87 to 1.07), not settled | 1.09 (1.08 to 1.10), holds | 1.36 | 1.29 |
+| Jackson, American | 0.98 (0.88 to 1.09), not settled | 1.00, holds | 1.18 | 1.23 |
+
+- Past day 8 no factor was shown to drift: every one is within 4% of 1, and "not settled" only means the range was a little wider than 10%.
+- **The European at Alta is read at a drier spot than its factor was made for,** by 9%, just inside §21's 10% line, so the chart probably shows a tenth or so too little there. A mismatch, not weather; it is in `IMPROVE.md` with a fix to choose.
+- **The AI ensemble** put out 0.87 of the regular European's water at Alta last winter (0.79 to 0.94; "needs its own") and 0.95 at Jackson (holds), but 1.05 and 0.98 this fall, on the versions running since May. This fall disagrees, so by the rule it keeps the European's factor.
+
+**What could still be wrong.** Water at two gauges; the chart's snow ratio adds its own error, though the stake's measured snow told the same story at Alta. Nothing here grades the AI ensemble past its water, and it is a third of the chart. ECMWF's ensemble changed in May 2026 and no tested winter has that version. 00z runs only. The factors were set on the same winters. Six winters hold about 70 big-storm signals at Alta and 55 at Jackson,
+so a gap of 15 to 20 points in item 1 could hide. Phillips Bench is about 6 miles from the Bowl.
+
+**Against earlier statements:** `pipeline/app_radar.py`'s header said measured snow came in softer than the shares at days 6 to 8 (64% when 76% said so, Alta, three winters). Across six winters and all storms shown by 25%+ of members it was 48% against 51%.
+
+**Proposal to Aybars (one; drafted in the same PR, `pipeline/SCAN.md` "Next 15 days" and the chart's own line).** Read the chart as shown through day 13, quote its big-storm odds, name a day past day 8 only where one stands out and then with its record, and give nothing extra on days 14 and 15 or on the AI ensemble alone.

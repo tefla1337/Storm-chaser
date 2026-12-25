@@ -361,6 +361,9 @@ The page lists each day's weather by code. Say only what it can't, in two or thr
 - **What moves my confidence.** Only what is particular to this setup: ensembles apart on a day, members split into two camps (only where the command says "a split"), the deterministic run away from its own ensemble, mild air that makes the ratio matter.
 - **What I'd dismiss.** What the chart shows and we don't believe, and why: one wild member, one model alone on a day, a dry deterministic run after a day most members have snow.
 
+**Past day 8** (six winters; `research/backtest.md`, "The 15-day snow chart past day 8"): take the averages and the shares of members as they stand through day 13, with no extra discount for distance; the members already spread out by themselves. A big storm (18"+ in three days at Alta, 12"+ at Jackson) that 25% or more of them have came about as often as they said, twice the usual rate.
+Name a day only where the command says it stands out, and as the likeliest day, never "solid": it was the snowiest of days 9 to 13 about 3 times in 10, it or a day beside it about half the time (4 in 10 and 6 in 10 when that day averages 7"+). Otherwise give a stretch ("around New Year's"). Days 14 and 15, and the AI ensemble alone that far out, are untested: rest nothing on either.
+
 It makes no call and moves no logged number: where it differs from our own number for the same mornings, say which one he should go by and why. It may name models, their runs ("12z 12/24") and a few amounts. Long range points to it rather than say the same. If `radar.json` is missing or the command fails or says no run is shared (name that in Data gaps), or the run is the one the section already names and nothing else moved, leave the section as it is and don't redate it: the page dates it and drops it after two days. The early check never touches it.
 
 **Rules** (every section but the AI and 15-day ones; What changed may name a call)
