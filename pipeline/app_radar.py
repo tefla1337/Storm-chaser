@@ -9,6 +9,9 @@ times Utah's snow ratio (app_maps.UTAH) from its own temperature and wind above 
 
 WATER. The ensembles' 25 km cells smooth the mountains out and hold too little water. WATER is what the gauge caught divided by what the ensemble
 gave there, days 6 to 8, winters 2023-24 to 2025-26 (research-data `ensembles/` and `backtest/obs/`, read with ens_score.py; 451 issue days a place).
+"There" was the four points around the gauge, but the page gets the one nearest cell. The European's cell is drier than those points at Alta (0.91) and
+wetter at Jackson (1.09), so since Dec 24 2026 its factors are divided by that: 2.76 is 3.05 and 1.36 is 1.25. The American's two agree within 2% and stand.
+It is an average: by winter Alta's European needed 2.4 to 3.6. Held runs are restated when a factor changes (restate), so a trend is never a change of factor.
 Alta: the Collins stake. Jackson: Phillips Bench on Teton Pass, the nearest gauge with a record, so the water is read at its cell. Days 1 to 2 and
 3 to 5 give nearly the same factors (within 7%), and so do days 9 to 13 (within 4%), so one is used for all 15 days. The AI ensemble has too short a
 record and takes the regular European's: it put out 0.87 (Alta) and 0.95 (Jackson) of that one's water in 2025-26, 1.05 and 0.98 this fall.
@@ -21,7 +24,8 @@ How it did at days 6 to 8, on the winters the factors come from (both ensembles 
   18"+ in three days at Alta      3, 16, 33, 50, 76%    it came 3, 19, 46, 49, 78% of the time (measured snow is softer: 64% at the top, 10% at 16)
   12"+ in three days at Jackson   3, 17, 32, 48, 71%    it came 7, 20, 34, 48, 84%
 USUAL is an average 15 days from December to March: Alta's stake, winters 2019-20 to 2025-26 (51"); Phillips Bench since 1995 (water at 13.5 to 1, 35").
-Beside the Utah Snow Ensemble at Alta it reads higher for the European (Dec 24 2026: 32" by Jan 2, theirs 24" from an earlier run; American 40" and 37").
+Beside the Utah Snow Ensemble at Alta it reads far higher for the European: by 5 pm Jan 2 2027 47" (12z 12/24), theirs 24" (00z 12/24); American 42" and 37".
+Why is open (IMPROVE.md): this one is set to a gauge, and which of the two is nearer has not been graded.
 
 RATIO. `water` is the average member's water, so a day's snow over its water is that day's snow ratio. The page calls 11 to 1 or less dense and 15 to 1 or
 more light: two either side of Alta's usual 13.3, the median of 2004-2020 at the Collins stake, October to March, days of 4" or more (Tekoe, University of Utah, atmos.utah.edu a_tekoe.pdf).
@@ -46,7 +50,7 @@ MODELS = {"ecmwf_ifs025_ensemble": "European", "ecmwf_aifs025_ensemble": "Europe
 MEMBERS = {"European": 51, "European AI": 51, "American": 31}
 PLACES = {"CLN": {"lat": 40.577, "lon": -111.638, "usual": 50},
           "JHRV": {"lat": 43.51687, "lon": -110.91258, "usual": 35}}
-WATER = {"CLN": {"European": 2.76, "European AI": 2.76, "American": 2.35}, "JHRV": {"European": 1.36, "European AI": 1.36, "American": 1.18}}
+WATER = {"CLN": {"European": 3.05, "European AI": 3.05, "American": 2.35}, "JHRV": {"European": 1.25, "European AI": 1.25, "American": 1.18}}
 ONE = {"CLN": 2.15, "JHRV": 1.24}  # the European single run, at the resorts' own points
 LEVELS = (700, 600, 500, 400)
 END, STEP, EVERY = 360, 3, 6
@@ -121,12 +125,20 @@ def single(maps):
         return None
 
 
+def restate(j):
+    """A held file's runs and water at today's WATER, so a changed factor can't look like a trend. Its own factors are its "raised", which the next save replaces."""
+    def by(name, c, v):
+        k = WATER[c][name] / j["raised"][c][name]
+        return v if k == 1 else [by(name, c, x) if isinstance(x, list) else round(x * k) for x in v]
+    return tuple({n: {r: {c: by(n, c, v) for c, v in at.items()} for r, at in held.items()} for n, held in j[what].items()} for what in ("runs", "water"))
+
+
 def radar(maps, now):
     """Reads what is new and writes radar.json. Returns what went wrong, for the page's list."""
     f = maps / "radar.json"
     try:
         j = json.loads(f.read_text())
-        runs, water = j["runs"], j["water"]
+        runs, water = restate(j)
     except (OSError, ValueError, KeyError):
         runs, water = {}, {}
     bad = []

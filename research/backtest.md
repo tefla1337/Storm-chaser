@@ -3451,7 +3451,7 @@ Of the 14 mornings that reported 12"+, UHN had said 12"+ on 6 and NBM on 5. Aver
 
 ## The 15-day snow chart past day 8 (PLAN §21; Dec 24 2026)
 **What it changes for Aybars: through day 13 the app's 15-day chart needs no extra discount for being far out. On average over six winters its amounts ran neither high nor low, and big storms came about as often as its members said, though single storms missed widely. It gets vaguer with distance by itself: fewer members agree on a storm, and the averages drift toward a usual stretch. When about 4 in 10 members showed a big storm 9 to 11 days out, it came about 5 times in 10,
-against 2 in 10 for the time of year. The weak part is the day: where one stood out past day 8, it was the snowiest about 3 times in 10. No correction behind its inches changes.** "Big" is 18" in three days at Alta and 12" at Jackson. Water at two gauges, not inches; the European and American ensembles, not the AI one; days 14 and 15 can't be tested.
+against 2 in 10 for the time of year. The weak part is the day: where one stood out past day 8, it was the snowiest about 3 times in 10. No correction needed changing for distance; the European's was then set at the cell the chart reads (item 5).** "Big" is 18" in three days at Alta and 12" at Jackson. Water at two gauges, not inches; the European and American ensembles, not the AI one; days 14 and 15 can't be tested.
 Rules and scorer reviewed at fb0b577, five errors fixed at 66854c7, both before any forecast past day 8 was set beside a gauge; one run. Table: `research-data` `ensembles/plume15.md`. Run: `research/plume15.py score DATA OUT --reviewed`; items marked "after the result": `plume15.py after DATA`.
 
 **1. The verdict: how much of a departure from usual came true (finding, under §21's reading rules).** Six winters, 2020-21 to 2025-26, two places, three-day totals. 100% means that when the chart's average showed 2" of water more than usual, 2" more fell on average.
@@ -3511,8 +3511,22 @@ One ensemble's bar alone held a little less: 70 to 72% and 45 to 47% (a descript
 | Jackson, American | 0.98 (0.88 to 1.09), not settled | 1.00, holds | 1.18 | 1.23 |
 
 - Past day 8 no factor was shown to drift: every one is within 4% of 1, and "not settled" only means the range was a little wider than 10%.
-- **The European at Alta is read at a drier spot than its factor was made for,** by 9%, just inside §21's 10% line, so the chart's European row probably shows a tenth or so too little there. A mismatch, not weather; it is in `IMPROVE.md` with a fix to choose.
+- **The European at Alta is read at a drier spot than its factor was made for,** by 9%, just inside §21's 10% line, so the chart's European row probably shows a tenth or so too little there. A mismatch, not weather; fixed the same evening (next paragraph).
 - **The AI ensemble** put out 0.87 of the regular European's water at Alta last winter (0.79 to 0.94; "needs its own") and 0.95 at Jackson (holds), but 1.05 and 0.98 this fall, on the versions running since May. This fall disagrees, so by the rule it keeps the European's factor.
+
+**The European's factor after the fix (Dec 24, chosen after the result; descriptions, `plume15.py after`).** The chart's factor over the cell ratio above: Alta 2.76 is now 3.05, Jackson 1.36 is 1.25, and the AI ensemble borrows both. The American's stand. This fall's runs, on the version in use since May, show the same mismatch (0.92 and 1.11, forecasts only).
+
+| The European row alone, days 9 to 11: its water over the gauge's / average miss of three days | Before | After | Windows |
+|---|---|---|---|
+| Alta, 2020-23 (in neither factor) | 0.92 / 0.57" | 1.02 / 0.58" | 417 |
+| Alta, 2023-26 | 0.87 / 0.64" | 0.96 / 0.64" | 421 |
+| Jackson, 2020-23 (in neither factor) | 1.15 / 0.33" | 1.05 / 0.32" | 420 |
+| Jackson, 2023-26 | 1.07 / 0.38" | 0.98 / 0.37" | 421 |
+
+- **It takes out a steady lean and nothing else.** Single storms miss by as much as before. Days 6 to 8 and 11 to 13 say the same. At Jackson the older, coarser version (2020-23) had no such mismatch (1.00), so that row says the new level fits, not that the mismatch was there.
+- **The lean itself moves from winter to winter:** Alta's European needed 2.4 (2020-21) to 3.6 (2024-25), and 2.5 last winter, when the old number was already too high.
+- **On the 12z 12/24 run** Alta's European 15 days go from 68" to 76" (likely 51 to 88" becomes 56 to 97"), the AI's from 71" to 78", Jackson's from 50" to 46" and 43" to 39". January 2 at Alta goes from 18" to 20", and the members with 18"+ on January 2 to 4 from 60% to 64%: still about even odds.
+- **Beside Utah's own ensemble the gap grows.** By 5 pm on January 2 its European average at Alta is 24" (00z 12/24); the chart's was 43" and is 47" (12z 12/24). The American: 37" and 42". Past gauges back the chart's water, not its inches; Utah's has not been graded, so why they differ is open (`IMPROVE.md`).
 
 **What could still be wrong.** Water at two gauges; the chart's snow ratio adds its own error, and in measured snow at Alta the highest odds came in low (item 2). Nothing here grades the AI ensemble past its water, and it is a third of the chart. ECMWF's ensemble changed in May 2026 and no tested winter has that version. 00z runs only. The factors were set on the same winters. Six winters hold about 70 big-storm signals at Alta and 55 at Jackson,
 and item 1's ranges run 14 to 20 points either side, so a gap of that size could hide. Phillips Bench is about 6 miles from the Bowl.
