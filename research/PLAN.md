@@ -2541,6 +2541,7 @@ More members alone lower the size score, by up to about 1.3%, so for yesterday's
 
 **Built in** `research/climb15.py`, tests `pipeline/test_climb15.py`. Data: `ensembles/daily/` (§21) and the members' winds, `ensembles/flow500/` (Aybars, Dec 24: "Yes download whatever you need to"; about 5 GB read, 5 MB kept; rebuild with `flow`).
 **Order of work:** (1) these rules and the script reviewed on another model; (2) `climb`, once; (3) `aside`, once; (4) the reading, reviewed. One PR; no merge without Aybars.
+**Done Dec 24:** scored once at 7b57cda. **Nothing was kept,** so the two winters set aside were not read (`research/backtest.md`, "Can the 15-day chart's storm sizes and odds be made better?").
 
 ## Order
 1. Done Dec 15: the archive probe; the Rendezvous Bowl record; the first extraction sample (result and next
@@ -2564,3 +2565,4 @@ More members alone lower the size score, by up to about 1.3%, so for yesterday's
 15. Done Dec 24: §21's test of the 15-day snow chart past day 8 (`research/backtest.md`, "The 15-day snow chart past day 8"); merged (PR 220).
 16. Done Dec 24: §22's two runs on where an Alta storm total starts (`research/backtest.md`, "Why our European reads twice Utah's at Alta"): the whole season read "closed"; January to April alone reads low, and Aybars took a tenth there (PR 223).
 17. Done Dec 24: §23's test of the chart's snow ratio at Alta (`research/backtest.md`, "The 15-day chart's snow ratio at Alta"); 10% off (PR 225).
+18. Done Dec 24: §25's climb on the 15-day chart's storm sizes and big-storm odds, 13 changes, none kept (`research/backtest.md`, "Can the 15-day chart's storm sizes and odds be made better?"); 2022-23 and 2025-26 are still unread for that question.
