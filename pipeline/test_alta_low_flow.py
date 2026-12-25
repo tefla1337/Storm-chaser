@@ -129,6 +129,7 @@ with tempfile.TemporaryDirectory() as tmp:
     check("reviewed" in run(["score", f, stake, gauge, page])[1] and not page.exists(), "score refuses without --reviewed")
     text, no = run(["score", f, stake, gauge, page, "--reviewed"])
     check(not no and "## N1" in page.read_text() and "## N2" in page.read_text() and "At any temperature" in text, "score writes both claims")
+    check(all(lf.sha8(p) in text for p in (f, stake, gauge)) and len(lf.sha8(f).split()[1]) == 8, "score prints its inputs' sha256")
     short = tmp / "short.csv"
     short.write_text("".join(f.open().readlines()[:-12]))
     check("missing" in run(["score", short, stake, gauge, page, "--reviewed"])[1], "score refuses a short download")

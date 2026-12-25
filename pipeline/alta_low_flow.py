@@ -14,11 +14,13 @@ Definitions (section 26):
   Day     the 00z run's date D, Nov 15 to Apr 15. n = water forecast for hours 12 to 36, inches; R = the Collins water of row D, snow beside it; no row = none fell.
   Flow    direction of the vector-mean 700 mb wind and mean temperature of the run's hours 12 to 36, ends at half weight.
   Storm   a run of consecutive days with n >= CUT. A drier day, or one without a forecast, ends it. Drawn from forecasts alone.
+  Vote    one a storm, against the median comparison day in the band; ties are dropped.
   Index   sum(R) on the claim's days / sum(n x k), k = sum(R) / sum(n) of the comparison days in the same band of n.
 """
 import argparse
 import csv
 import datetime as dt
+import hashlib
 import math
 import pathlib
 import statistics
@@ -319,9 +321,10 @@ def f2(x):
     return "none" if x is None else f"{x:.2f}"
 
 
-def score_lines(rows, near_rows, stake, gauge, n=BOOT_N):
+def score_lines(rows, near_rows, stake, gauge, n=BOOT_N, inputs=()):
     full, res = add_fallen(rows, stake), {}
-    out = ["# Alta's water in northwest wind: result", "", "Rules and definitions: `research/PLAN.md` section 26. The index is water that fell over what other-flow days' rates say should have; 1.00 = no different.", ""]
+    out = ["# Alta's water in northwest wind: result", "", "Rules and definitions: `research/PLAN.md` section 26. The index is water that fell over what other-flow days' rates say should have; 1.00 = no different.",
+           f'Days the model had {CUT:.2f}" or more. Lines marked "beside it" decide nothing.', *([f"Inputs (sha256, first 8): {', '.join(inputs)}."] if inputs else []), ""]
     for c in CLAIMS:
         r = res[c] = evaluate(full, c, n)
         out += [f"## {c}, {NAME[c]}: {r['outcome']}", "", f"- Days / storms: {r['days']} / {r['storms']}."]
@@ -336,11 +339,12 @@ def score_lines(rows, near_rows, stake, gauge, n=BOOT_N):
         nr = add_fallen(near_rows, stake)
         out += [f"- Index {r['index']:.2f}; storms redrawn, 2.5% beyond the bottom {r['low']:.2f}, 1% beyond the top {r['top']:.2f}, 5% beyond the top {r['top5']:.2f}; winters redrawn, 5% beyond the bottom {r['winter_low']:.2f}.",
                 "- By winter: " + ", ".join(f"{y}-{(y + 1) % 100:02d} {f2(v)}" for y, v in r["winters"].items()) + ".",
-                f"- Storm votes: {k[0]:.1f} of {k[1]}. Biggest forecast days: {f2(r['big'])}. Against its own temperature class: {f2(r['twin'])}.",
+                f"- Storm votes (ties dropped): {k[0]:.1f} of {k[1]}. Biggest forecast days: {f2(r['big'])}. Against its own temperature class: {f2(r['twin'])}.",
                 "- Checks: " + ", ".join(f"{a} {'yes' if v else 'no'}" for a, v in r["checks"].items()) + ".",
                 f"- Whole storms: index {f2(s['index'])}, 5% beyond the bottom {s['low']:.2f} ({s['storms']} storms against {s['other']} with no northwest day): "
                 f"{'counts for storm totals too' if r['outcome'] == 'shown' and s['low'] > 1 else 'nothing for storm totals'}.",
                 f"- Beside it: snow index {f2(index(cl, o, 'S'))}; nearest grid point {f2(index(pick(nr, CLAIMS[c]), pick(nr, *OTHERS)))}; without {len(drop)} doubtful dry days {f2(index(pick(kept, CLAIMS[c]), pick(kept, *OTHERS)))}.",
+                *([f"- Beside this {r['outcome']}: against other-flow days warmer than -10 C alone {f2(r['twin'])}; it decides nothing."] if c == "N1" and r["outcome"] in ("no", "opposite") else []),
                 "", '| Forecast | days | fell per inch forecast: here | other flow |', "|---|---|---|---|"]
         for lo, hi in groups(o):
             a, b = ([x for x in rs if lo <= x["n"] < hi] for rs in (cl, o))
@@ -366,6 +370,10 @@ def load_gauge(path):
     return {d: round(v - acc[d - D1], 2) for d, v in acc.items() if d - D1 in acc}
 
 
+def sha8(path):
+    return f"{path.name} {hashlib.sha256(path.read_bytes()).hexdigest()[:8]}"
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("mode", choices=("counts", "power", "score"))
@@ -387,7 +395,8 @@ def main(argv=None):
     else:
         if len(gaps) > MAX_GAPS:
             sys.exit(f"refused: {len(gaps)} forecast days are missing; run the fetch again")
-        a.rest[2].write_text("\n".join(score_lines(rows, build_days(load_forecasts(a.forecasts, near=True)), load_stake(a.rest[0]), load_gauge(a.rest[1]))) + "\n")
+        a.rest[2].write_text("\n".join(score_lines(rows, build_days(load_forecasts(a.forecasts, near=True)), load_stake(a.rest[0]), load_gauge(a.rest[1]),
+                                                 inputs=[sha8(p) for p in (a.forecasts, *a.rest[:2])])) + "\n")
         print(a.rest[2].read_text())
 
 

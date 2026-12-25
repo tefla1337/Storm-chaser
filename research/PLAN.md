@@ -2495,7 +2495,7 @@ So the water question is new and **the fluff is not: here it is only described, 
 - Hours 12 to 36 are 5 am to 5 am MST. **The stake's day is 4 am to 4 am MST, so the two are an hour off,** in every flow alike.
 
 **The stake.** Collins daily water and snow (branch `climo`), the row dated the run's day. Nov 15 to Apr 15.
-- **A day not in the file is a day with no snow, not a missing one.** These winters list 43 to 92 fewer days than the season has; later ones list every day. Checked against Snowbird's gauge alone (SNOTEL 766): of the 1,024 absent days it caught nothing on 881 and 0.3"+ on 20 (2%). On days the complete winters since list as dry it did so as often (9 of 518, 2%; the gauge's day starts 3 hours earlier). Counted as zero. The index is also printed with those 20 left out.
+- **A day not in the file is a day with no snow, not a missing one.** These winters list 43 to 92 fewer days than the season has; later ones list every day. Checked against Snowbird's gauge alone (SNOTEL 766): of the 1,024 absent days it caught nothing on 881 and 0.3"+ on 20 (2%). On days the complete winters since list as dry it did so as often (9 of 517, 2%; the gauge's day starts 3 hours earlier). Counted as zero. The index is also printed with those 20 left out.
 - **Same clock in all winters:** each winter's rows match the gauge's same date best (0.80 to 0.93), never the day before or after.
 
 **The days.** Forecast water of 0.10" or more. **Northwest** is from 280 up to but not including 340 deg; **cold** is -10.0 C or colder. A storm is a run of consecutive mornings with 0.10"+ forecast, drawn before the stake is opened; it brings all its days when storms are redrawn.
@@ -2514,20 +2514,23 @@ any flow; that is already in the other-flow rate and is no result here.
 2. **Opposite:** the top of the range (1% beyond it) is under 1.00. Northwest days get *less* than their share. (1%, not the 2.5% first written: changed after `power`, before any score, because on invented falls with no effect 2.5% came up 4 to 6 times in 100.)
 3. **No:** the top (5% beyond it) is under 1.10. No miss worth a reason.
 4. **Shown:** all of (a) the bottom (2.5% beyond it) is over 1.00; (b) the index is 1.10 or more; (c) redrawing whole *winters* instead, the bottom (5% beyond it) is over 1.00; (d) more than half the winters that count are over 1.00, each against its own other-flow days; (e) more than half the storm votes
-   are over the median other-flow day in the same band; (f) **on the biggest forecast days** (the top quarter of all days at 0.10"+, any flow, set from forecasts alone) the index is over 1.00, if 10+ storms stand on each side; (g) **against other-flow days of its own temperature class only**, the index is over 1.00, if that class has 20+ storms.
+   are over the median other-flow day in the same band (ties are dropped); (f) **on the biggest forecast days** (the top quarter of all days at 0.10"+, any flow, set from forecasts alone) the index is over 1.00, if 10+ storms stand on each side; (g) **against other-flow days of its own temperature class only**, the index is over 1.00, if that class has 20+ storms.
 5. **Not shown:** anything else. Never worded as "no effect". Which of (a) to (g) failed is said.
 
-**"At any temperature" may be written only if N1 and N2 are both shown.** N1 alone: "on warmer northwest days". N2 alone is the package §12 already has, and (g) says whether cold does it.
+**"At any temperature" may be written only if N1 and N2 are both shown.** N1 alone: "on warmer northwest days". (g) is a point check and cannot separate cold from wind (with cold alone doing it and no wind effect, N2 still read "shown" in about 42 of 100 invented tries); whatever it says, N2 is worded only as cold-and-northwest, the two not separated.
+**Any result holds only "on days the model had 0.10 in or more".** The nearest point's index, the snow index and the index without the doubtful dry days are printed beside it and never change the outcome.
 
 **Day or storm? This decides the use.** §12's miss shrank from 2.07 on the day to 1.35 over the storm: some of a day's miss is snow the model put on the day before or after. So each storm's total forecast (its mornings) is set against what fell on them plus one morning either side, and storms with a claim day are compared with storms holding no northwest day (bands
 0.10 to 0.5", to 1", to 2", 2"+). **For storm totals a claim counts only if that index's bottom (5% beyond it) is over 1.00 too.** It never lifts a claim; it limits where one may be used.
+This line has little power, so missing it is not evidence that there is no storm effect.
 
 **Water or fluff (described, not tested).** For warm and cold northwest and warm and cold other days: water per inch of water forecast, snow per inch of water, and snow per inch of water forecast. The snow index is the water index times the fluff, so the page can say which part "low" is.
 
 **What each outcome changes for Aybars.** A coarse global model is not NBM. NBM is already corrected toward what falls, so **nothing here can say NBM is low, or put a snow number above it.** The closest use is Utah's ensemble lines: they start from global-model water and a terrain step. We have never seen that step depend on the wind, but haven't tested it.
 - **N1 shown, storms too:** a proposal of one sentence on that card: warmer northwest storms may be named as a reason to start *Utah's water* above the middle of its lines. Not NBM, no multiplier. Shown on the day only: the sentence says one-day water, not storm totals.
-- **N1 no, or opposite:** the card's last sentence gets harder: tested on 15 older winters, no reason to go above on warmer northwest wind (opposite: or a reason for caution).
-- **N2 shown:** the card's evidence gains a line: it held on *forecast* wind and older winters, in a global model's water. N2 no or opposite: a line under Against. Neither moves the card's status or adds to its lean.
+- **N1 no, or opposite:** the card's last sentence gets harder: tested on 15 older winters, no reason to go above on warmer northwest wind (opposite: or a reason for caution). The index against other *warm* days is printed beside a no; it decides nothing.
+- **N2 shown:** the card's evidence gains a line: it held on *forecast* wind and older winters, in a global model's water. Shown on the day only: that line says one-day water too. N2 no or opposite: a line under Against. Neither moves the card's status or adds to its lean.
+- **Any wording added after a no or an opposite, N1 or N2,** says it was tested on a global model's day-ahead water, 2004-2019, and that NBM itself was not tested. A no here says nothing about NBM.
 - **Not shown or too thin:** nothing changes; the idea comes off the list for these winters.
 
 **Counted once.** §22's tenth from January and this would both raise the same start, and §22's low middle may *be* these storms. The card there already says take the higher, never both; that stays, whatever N1 says. §24 (PR 229) changes the *snow ratio* on the chart by temperature, this the water: no overlap in water, and any fluff found here is already in §24, so none is proposed.
@@ -2555,12 +2558,13 @@ Neither claim is too thin (§12's A1 had 25 storms). (f) can block both, N2 on o
 
 - A miss of half again would very likely be seen, a quarter about one time in two or four, a tenth hardly ever. The idea's own figure was 1.37.
 - **With no effect at all the answer is "not shown" about three times in four,** and "no" most of the rest. So "not shown" will not mean the idea is wrong.
+- The reviewer's own try: with no effect "opposite" came up 2 to 4 times in 100, and with heavier-tailed falls a true 1.25 was shown only about 8 times in 100.
 - The scatter is a guess, not measured on these winters. Whole storms (the storm-total line) were not tried this way.
 
 **Known weak spots.** One stake; one member of an old model; an hour's offset. Collins's water comes from a board in the open, and wind can take some: that would hide a northwest miss, not make one. A day's average hides a wind shift. 700 mb is well above the model's smooth ground at Alta, so the wind is the free air's.
 **Rejected.** Sorting by wind that happened. Other angles, temperatures or cutoffs after a look. The ensemble mean (only 5 members, and no closer to NBM). More leads: another question.
 
-**Order:** (1) these rules, pushed; (2) `pipeline/alta_low_flow_fetch.py`, about 10 GB streamed and thrown away, one small file kept on `research-data` (`alta-low-flow/`); (3) `pipeline/alta_low_flow.py counts` and `power`, which never open the stake (1 to 3 done Dec 25); (4) review of rules and code on another model; (5) `score --reviewed`, once; (6) the page.
+**Order:** (1) these rules, pushed; (2) `pipeline/alta_low_flow_fetch.py`, about 10 GB streamed and thrown away, one small file kept on `research-data` (`alta-low-flow/`); (3) `pipeline/alta_low_flow.py counts` and `power`, which never open the stake (1 to 3 done Dec 25); (4) review of rules and code on another model (done Dec 25, before any score: wording changed, no rule that decides an outcome); (5) `score --reviewed`, once; (6) the page.
 
 ## Order
 1. Done Dec 15: the archive probe; the Rendezvous Bowl record; the first extraction sample (result and next
