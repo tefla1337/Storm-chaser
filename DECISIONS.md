@@ -14,6 +14,7 @@ without new evidence, and name the line you're challenging when you do.
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
 ## 2026-12-24
+- PR 220 merged (decision card, "Merge it"): the 15-day chart says how it did on six past winters in place of "low confidence past a week", and the updates name a day past day 8 only as the likeliest, never solid. → `research/backtest.md`, `pipeline/SCAN.md` "Next 15 days"
 - Six winters of past ensembles downloaded to test the 15-day chart past day 8 (decision card, "Download six winters"); what a test pulls is kept small, with a way to rebuild it ("lets make sure we're not making things overly bloated"). → `research/PLAN.md` §21, `research-data` `ensembles/daily/`
 - PR 219 merged (decision card, "Merge"): November 2020 in Utah joins the case library. → `cases/utah/`
 - PR 218 merged (decision card, "Merge"): Thanksgiving 2019 at Jackson and February 2020 in Utah join the case library. → `cases/`
