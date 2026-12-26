@@ -2013,8 +2013,7 @@ function goRoad(e, r) {
     rows = goRows(e),
     /* the file's times are for its own start; another one: no time, and no surface expected */
     timed = trip?.up?.leaveClock === e.pick.leave;
-  return `${goNow(e, r)}
-    <h3 class="home">Going up <span>snow falling in the hour from</span></h3>
+  return `<h3 class="home">Going up <span>snow falling in the hour from</span></h3>
     <div class="strip hrs">${GO_HOURS.map((h) => `<span>${h} am</span>`).join("")}</div>
     ${rows
       .map(([k, name, to]) => {
@@ -2057,13 +2056,13 @@ function goDrive(e) {
     /* the trip's own sentence has the closures on its way; these are the rest */
     also = r?.look ? [...(r.look.closed || []).filter((x) => !up.includes(miles(x))), ...(r.look.law || [])] : [];
   return `<section class="band panel goday">
-    <h2>The drive</h2>
+    <div class="go2"><div class="a"><h2>The drive</h2>
     ${r ? `<p class="say">${esc(r.denver?.says || "Snow in Denver: no reading.")}</p>` : `<p class="say">Snow on the road: not read.</p>`}
     ${(e.drive?.alerts || []).map((a) => `<p class="alert"><b>${esc(a.what)}</b>${a.more ? `, ${esc(a.more)}` : ""}. ${esc(a.where)}.</p>`).join("")}
     ${also.map((x) => `<p class="alert"><b>${esc(x.road)}${x.way ? ` ${esc(x.way)}` : ""}</b>: ${esc(x.says)} From ${miles(x).slice(5)}.</p>`).join("")}
     ${up ? `<p class="tell">${esc(up)}</p>` : ""}
     ${drove ? `<p class="drove"><em>${esc(drove.when)}</em> ${esc(drove.say)}</p>` : ""}
-    ${r ? goRoad(e, r) : ""}
+    ${r ? `${goNow(e, r)}</div><div class="b">${goRoad(e, r)}` : ""}</div></div>
   </section>`;
 }
 /* How it'll ski: ski_day.py's numbers. The lifts are two lists, never mixed: not open yet (the resort's list), and could be on hold (our estimate). */
@@ -2080,8 +2079,8 @@ function goSki(e) {
     calm = on.filter((r) => !held.includes(r)).map((r) => r.name),
     late = on.filter((r) => k.resorts[r.site].slides).map((r) => r.name);
   if (!on.length) return `<section class="band panel goday"><h2>How it'll ski</h2><p class="small">Not read</p>${goWhere(e)}</section>`;
-  return `<section class="band panel goday ski">
-    <h2>How it'll ski</h2>
+  return `<section class="band goday ski">
+    <div class="go2"><div class="a"><h2>How it'll ski</h2>
     ${k.say ? `<p class="tell">${esc(k.say)}</p>` : ""}
     <h3 class="home">On top <span>9 am to 3 pm</span></h3>
     <div class="g3 names left"><span></span>${e.resorts.map((r) => `<div${r.site === e.pick.site ? ' class="on"' : ""}>${esc(r.name)}</div>`).join("")}</div>
@@ -2089,12 +2088,13 @@ function goSki(e) {
     ${row("Air", (x) => `<span class="t">${span(x.temp, deg)}</span>`)}
     ${row("Wind", (x) => `<b>${span(x.mph, String)}</b> mph<i class="bar wind"><i class="may" style="width:${((100 * x.mph[1]) / top).toFixed(1)}%"></i><i class="sure" style="width:${((100 * x.mph[0]) / top).toFixed(1)}%"></i></i><small>most at ${esc(x.peak)}</small><small>${esc(x.from.replace(/(north|south)?(east|west)?/g, (_, a, b) => (a ? a[0].toUpperCase() : "") + (b ? b[0].toUpperCase() : "")))}</small>`)}
     ${row("Light", (x) => `<span class="t">${esc(x.light)}</span>`)}
-    <h3 class="home">Lifts not open yet <span>lift list from ${md(k.lists)}</span></h3>
+    </div><div class="b"><h3 class="home">Lifts not open yet <span>lift list from ${md(k.lists)}</span></h3>
     ${list(on.map((r) => [r.name, k.resorts[r.site].shut === null ? "Not read" : k.resorts[r.site].shut.join(", ") || "None"]))}
     <h3 class="home">Could be on hold</h3>
     ${list(held.map((r) => ((x) => [r.name, `${x.hold.lifts.join(", ")}: ${x.hold.word}, around ${x.peak.replace(" ", "\u00a0")}`])(k.resorts[r.site])))}
     ${calm.length ? `<p class="hold">${held.length ? `${esc(calm.join(", "))}: no wind holds expected.` : "No wind holds expected."}</p>` : ""}
     ${late.length ? `<p class="hold">6"+ new by 9 am, so upper lifts at ${esc(late.join(" and "))} may open late.</p>` : ""}
+    </div></div>
     ${goWhere(e)}
   </section>`;
 }
@@ -2174,25 +2174,27 @@ function goPage(e) {
     link = (u, t) => (/^https:\/\//.test(u || "") ? `<a class="btn" href="${esc(u)}">${esc(t)}</a>` : "");
   return `<section class="band goday">
     ${late || e.example ? `<p class="late"><b>${late ? "Not today's." : "Not a real call."}</b> ${late ? `This is ${fmt(day(e.day), { weekday: "long", month: "short", day: "numeric" })}.` : ""}${e.example ? ` ${esc(e.example)}.` : ""}</p>` : ""}
-    <p class="stamp">${wd(e.day)} ${md(e.day)}, as of ${mt(e.asof, { hour: "numeric", minute: "2-digit" }).replace(/\s?[AP]M/, (x) => " " + x.trim().toLowerCase())}</p>
+    <div class="go2"><div class="a"><p class="stamp">${wd(e.day)} ${md(e.day)}, as of ${mt(e.asof, { hour: "numeric", minute: "2-digit" }).replace(/\s?[AP]M/, (x) => " " + x.trim().toLowerCase())}</p>
     <h1>${off ? "Stay home" : `<span class="sign ${late ? "none" : "GO"}">GO</span> ${esc(e.pick.name)}`}</h1>
     <p class="why">${off ? "" : `<b>${e.pick.leave === "now" ? "Leave now" : `Leave by ${esc(e.pick.leave)}`}</b> `}${esc(e.pick.why || "")}</p>
     ${e.rival ? `<div class="rival"><p>${esc(e.rival.say)}</p>${link(e.rival.url, e.rival.button)}</div>` : ""}
+    ${e.read?.length ? `<div class="read">${e.read.map((x) => `<p>${esc(x)}</p>`).join("")}</div>` : ""}
+    </div><div class="b">
     <h2 class="top">${e.resorts.some((r) => r.stake) ? "On the stakes" : "Overnight, at the gauges"} ${e.stakes?.at ? `<span>at ${esc(e.stakes.at)}</span>` : ""}${e.stakes?.example ? " <em>Example stakes</em>" : ""}</h2>
     ${names("")}
     <div class="g3 deep">${e.resorts.map((r) => `<div>${stake(r)}${pic(r)}</div>`).join("")}</div>
     ${e.stakes?.pics && e.resorts.some(pic) ? `<p class="small pics">${esc(e.stakes.pics)}</p>` : ""}
     ${e.resorts.some((r) => r.stake) ? `<p class="small">${e.gauge[1] ? `Gauges nearby, ${esc(e.gauge[0])} to ${esc(e.gauge[1])}: ${e.resorts.map((r) => deep(r.gauge_in)).join(", ")} deeper` : "Gauges nearby: not read"}</p>` : ""}
-    ${e.read?.length ? `<div class="read">${e.read.map((x) => `<p>${esc(x)}</p>`).join("")}</div>` : ""}
     <h2 class="top">Still to come <span>running total from ${esc(e.from || "now")}</span></h2>
     ${names("<span></span>")}
     ${row("By 9 am", more("9"))}
     ${row("By noon", more("12"))}
     ${row("By 4 pm", more("16"))}
     ${row("Tapers", (r) => (r.tapers ? `<span class="t">${esc(r.tapers)}</span>` : "<small>Not read</small>"))}
+    </div></div>
   </section>
-  ${off ? "" : goSki(e) + goDrive(e)}
-  <section class="band goday">
+  ${off ? "" : goDrive(e) + goSki(e)}
+  <section class="band panel goday">
     ${e.avalanche ? `<div class="av"><span class="lv l${+e.avalanche.level}">${+e.avalanche.level}</span><p><b>${esc(e.avalanche.word)}, ${+e.avalanche.level} of 5</b><br>Avalanche danger, ${esc(e.avalanche.where)}</p></div>` : ""}
     ${e.unread?.length ? `<h3>Not read</h3><p class="small">${e.unread.map(esc).join(". ")}.</p>` : ""}
   </section>`;

@@ -19,7 +19,7 @@ out.mkdir(parents=True)
 for f in HERE.iterdir():
     if f.suffix in {".js", ".css", ".html", ".json"}:
         shutil.copy(f, out / f.name)
-shutil.copytree(site / "assets", out / "assets", ignore=lambda d, n: [x for x in n if re.match(r"go-|drive-|fonts?$", x)])
+shutil.copytree(site / "assets", out / "assets", ignore=lambda d, n: [x for x in n if re.match(r"fonts?$", x)])
 for f in (HERE / "assets").iterdir():
     shutil.copy(f, out / "assets" / f.name)
 (out / "data").mkdir()
