@@ -21,7 +21,7 @@ DAY = HERE / "fixtures" / "day"     # live/ as saved on Dec 23 2026 (test_prefli
 def test_the_note_answers_the_prompt():
     assert "Afternoon look: yes" in bp.TEXT and "pipeline/SCAN.md" in bp.TEXT and "\n## " not in bp.TEXT
     scan = (HERE / "SCAN.md").read_text(encoding="utf-8")
-    assert "\n## The 5:15 pm update" in scan and "\n**Morning** (" in scan, "the note sends the run to these two by name"
+    assert "\n## The afternoon update" in scan and "\n**Morning** (" in scan, "the note sends the run to these two by name"
     assert not re.search(r"\b(GO|WATCH|SKIP)\b|Moved the call", bp.TEXT)
 
 

@@ -1,5 +1,5 @@
 # Overview for the web app
-Shown by the app (`app/`, read by `pipeline/app_data.py`). Written by the 10 am and 5:15 pm updates (`pipeline/SCAN.md`,
+Shown by the app (`app/`, read by `pipeline/app_data.py`). Written by the morning and afternoon updates (`pipeline/SCAN.md`,
 "The web app's overview"), after `live/states.md`: it restates that file in plain words and makes no call or snow number of its own. Both updates date
 every section, so an old one drops off the page by itself.
 
