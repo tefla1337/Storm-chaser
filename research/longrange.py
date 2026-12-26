@@ -654,7 +654,7 @@ def now(src):
         left = np.array(left)
         print(f"{p}: a big storm wholly inside " + ", ".join(cells) + f"; from Jan 1 to Apr 15 {left.mean():.1f} a winter, two or more in {100 * (left > 1).mean():.0f}% of {len(left)} winters, none in {(left == 0).sum()}")
         H, r = windows(a, MODERN, big)[1][:, :62], np.array([S[w][0] for w in MODERN])
-        print(f"{p}: big-storm odds, windows starting Dec 16 to Feb 15: all winters {100 * np.nanmean(H):.0f}%, El Nino (RONI 0.5 or more, {(r >= 0.5).sum()}) {100 * np.nanmean(H[r >= 0.5]):.0f}%, La Nina ({(r <= -0.5).sum()}) {100 * np.nanmean(H[r <= -0.5]):.0f}%")
+        print(f"{p}: big-storm odds, windows starting Dec 16 to Feb 15: all winters {100 * np.nanmean(H):.0f}%, El Nino (RONI 0.5 or more, {(r >= 0.5).sum()}) {100 * np.nanmean(H[r >= 0.5]):.0f}%, La Nina ({(r <= -0.5).sum()}) {100 * np.nanmean(H[r <= -0.5]):.0f}%, in between {100 * np.nanmean(H[np.abs(r) < 0.5]):.0f}%")
 
 
 def read(src, out):
