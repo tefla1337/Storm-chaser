@@ -1,0 +1,8 @@
+# Trees read again over all of Alta/Snowbird (Dec 26). NOT LIVE, card out to Aybars
+Test copy: https://claude.ai/artifact/SfGjF2Bn9VbC6MaQHcvrfF (live trees left of a line, new ones right).
+- RESULT: 211,801 trees to 356,123 (over 13 ft: 180k to 264k). trees.tar.gz holds altabird-trees.bin, altabird-tr.bin, local.json (18 names, The Wave added) and the candidates (allO.npz: O and k; last0-2.npy).
+- TO GO LIVE (only after Aybars's yes, pushed by "Get sharper terrain for storm maps"): run moretrees.py on the branch's page, put the three files in maps/, run pack steps that read trees if any. Undo is one revert. Before that: one read by a different model of what changed after REVIEW.md (trim.py, samp2.py, final.py).
+- MADE BY: all.py (candidates per 256 m block, 2018 scan), keep rule in place-spots/scripts/findtrees.py, all2.py (old trees full of returns stay), samp2.py (every live tree over 33 ft the new list dropped, looked at in the points: 1,386 of 2,529 were real, 777 not already covered), trim.py (tall firs with a bare lower trunk, x limit, parked cars, 3 false trees at Snowbird Center), final.py <out/>.
+- PHONES: moretrees.py leaves out trees under 20 ft near a taller one, so a phone draws about as many as today.
+- TEST COPY: compare6.py (needs altabird-tr-live.bin = the live altabird-tr.bin) with views6.json.
+- LIMITS: scan from 2018; low dense bushes 6 to 10 ft high are mostly missed (Mineral Basin near 2850,4105); near buildings 12 to 50% of new trees unconfirmed in the 2023 scan, elsewhere 1 to 3% (17% at Sunnyside). Painted tree shade and the far woods picture still come from the old list. The last 106 m on the east edge hold no trees (16 bit limit); the live list draws those at the west edge by mistake.
