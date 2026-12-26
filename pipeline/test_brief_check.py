@@ -916,6 +916,20 @@ def test_no_brief_go_lines():
         lone("WATCH 3 days out or less in Jackson: no avalanche line", *close, files=q, pm=pm)
 
 
+def test_what_would_make_it_a_go_is_no_go():
+    """A bullet of "Ahead" is a GO by its bold head alone: "It flips to GO if ..." in its words asks for no avalanche or road line, and is no second call."""
+    flip, head = "It flips to GO if the colder air comes a day early at Alta, or in Colorado.", "**Jan 2–3 · Jackson (Tier 2): WATCH.**"
+    for files, pm in ((Q, False), (QPM, True)):
+        ask = lambda *edits: nobrief(files, *edits, pm=pm)  # noqa: E731
+        for old, new in ((BOTH_CASES, f"{BOTH_CASES} **In your shoes:** wait. {flip}"), (BOTH_CASES, f" **In your shoes:** {flip}{BOTH_CASES}"), (head, f"{head} {flip}"),
+                         ("Cold.", f"Cold. {flip}"), ("Warm.", f"Warm. {flip}"), (BOTH_CASES, f"{BOTH_CASES} **In your shoes:** wait. GO if the colder air comes early.")):
+            assert ask((S, old, new)) == [], new
+        out = ask((S, head, head.replace("WATCH", "GO")))      # a GO in the head, before its row is there
+        assert sum("GO in Jackson: no" in x for x in out) == 2 and any("says GO for Jackson" in x for x in out), out
+        out = ask((S, head, f"{head} This one is a GO."))                                                        # said outright in the words: a second call, by hand, and no line asked for
+        assert len(out) == 1 and "CHECK BY HAND" in out[0] and "needs one call" in out[0], out
+
+
 def test_no_brief_after_the_lifts_close():
     line = "- Winter Park: 7\" on Tuesday's report, about 4.5\" of it after the lifts close.\n"
     lone('Winter Park: "Next ski day" has no line', (S, line, ""), files=QPM, pm=True)

@@ -51,6 +51,7 @@ SECTIONS = ("The big picture", "What fell", "Colorado", "Utah", "Jackson", "On t
 REGIONS = ("Colorado", "Utah", "Jackson")
 FOOTER = ("Afternoon look:", "Short-range check:", "Data gaps", "Read today:", "Moved the call:", "Inputs as issued:")
 CALL = re.compile(r"\b(GO|WATCH|SKIP)\b")
+FLIP = re.compile(r"\b(?i:flips?)\b|\b(?:GO|WATCH|SKIP) (?:if|once|unless)\b")      # a sentence that says what would change the call
 MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 MON = "(" + "|".join(MONTHS) + r")[a-z]*\.? "
 DATES = re.compile(rf"(?:{MON}(\d+)|(\d+)/(\d+))(?:\s*[–-]\s*(?:(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun) )?(?:(?:{MON})?(\d+)(?![\d/])|(\d+)/(\d+)))?")
@@ -368,6 +369,8 @@ class Check:
                 continue
             head = re.search(r"\*\*(.+?)\*\*", b, re.S)
             head = head.group(1) if head else ""
+            if len(set(CALL.findall(head))) == 1:               # "It flips to GO if ..." beside the bullet's one call is what would change it, not a second call
+                words = set(CALL.findall(head + " " + " ".join(x for x in re.split(r"(?<=[.!?*])\s+", self.cases(b)[0]) if not FLIP.search(x))))
             label, said, reg, days = norm(b)[:60].strip(), set(CALL.findall(head)), regions_in(head), days_of(head, self.issued)
             if len(said) == 1 and len(reg) > 1 and days and words == said and re.search(TRIP, head):
                 self.two_states(label, said.pop(), reg, days)
@@ -618,7 +621,8 @@ class Check:
             near = {r for r in REGIONS for c in self.ahead(r, int(self.pm)) if c["call"] == "WATCH" and c["tier"] in ("1", "2")
                     and (dt.date.fromisoformat(c["ski_from"]) - self.issued).days <= 3} - gos
             for b in blocks(self.radar):
-                gos |= set(regions_in(b.split("\n")[0])) if re.search(r"\bGO\b", b) else set()
+                head = re.search(r"\*\*(.+?)\*\*", b, re.S)      # its own call, in the bold: the words may say what would make it a GO
+                gos |= set(regions_in(head[1]) or regions_in(b.split("\n")[0])) if head and re.search(r"\bGO\b", head[1]) else set()
         rated = self.avalanche_lines(self.rated)
         for region in sorted(gos | near):
             what, center = f"{'GO' if region in gos else 'WATCH 3 days out or less'} in {region}", CENTER[region].split("|")[0]
