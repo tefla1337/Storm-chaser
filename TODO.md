@@ -135,8 +135,8 @@ item when it's done (CLAUDE.md, "One home per fact").
 - [ ] **Fri Apr 16 2027:** read Alta's forecast-wind log for the season (`flow_claims.py log` on `runs-2026-27`) by the rule in
       `research/PLAN.md` §12, "Forecast-wind log"; a description only. The reading's code and this winter's archived 700 mb wind come first.
 
-- [ ] **Put Aybars's "hold out for" sentence in the updates** (`DECISIONS.md`, Dec 25): `pipeline/SCAN.md`, "Rarity", one line at WATCH or higher for Utah or Jackson that runs `pipeline/hold_out.py`, which prints the sentence with its caveat. The app's trip block after that.
-- [ ] **Ask Aybars one thing about the "hold out for" sentence:** whether, at Alta/Snowbird, it may also say that storms looking cold and calm 4 or 5 days out are worth waiting for early in the winter (`research/backtest.md`, "Does holding out for a bigger storm get better skiing?", part 4). If yes: `pipeline/hold_out.py`, once the flag is made from today's runs (the line above on its rule card).
+- [ ] **Show the "hold out for" sentence in the app's trip block** (`pipeline/hold_out.py`; the updates run it already): the thread redesigning the app has it.
+- [ ] **Next chase question: do Alta's early-winter storms really ski worse?** 20"+ trips before Jan 10 skied well 32% of the time (of 28), 48 to 67% later (`research/backtest.md`, "Does holding out for a bigger storm get better skiing?", part 4). Seen after the look, so test it on winters before 2004-05, rules first: NOAA's Alta observer has snow and water (`USC00420072.csv`, keyed as in `chase_bar.observer`), Salt Lake City's balloon the wind and warmth. No forecast flag there.
 
 ## After each verification
 - [ ] Dispatch `archive700` so the verified call gets the 700 mb column
