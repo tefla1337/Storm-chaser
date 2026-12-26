@@ -3847,6 +3847,57 @@ The plan Aybars approved said to drop it if the rules "don't beat going at the f
 
 **It can't see** a change every gauge made together (all neighbors are of one network), a fault only in big storms, a fault of one to four winters, slow weather drift (it can pass for a small step, since the shuffle takes winters as independent), or anything in the resorts' six winters that began before them.
 **Built in** `research/record_steady.py`, tests `pipeline/test_record_steady.py`. Rules and script were reviewed on another model before `read` ran; it planted faults at both ends of invented records and they were found and levelled the right way, and its six errors (the resorts' levelling and missing "matters" line, the known fault not enforced, winters left uncorrected, a day's slip, small steps mixed with off ones) were fixed first. Private daily snow is read in place; only winter ratios and marks are printed.
+## 52. How much of a falling storm is still to come? (rules fixed Dec 26 2026, revised the same day after review, before any of these numbers was set beside a report)
+**Why.** Our storm total is fixed once the storm begins, and the app shows as "left" that total less what is reported. On Dec 26 Jackson had reported 14" against our 10", so nothing was left, while the newest runs had 1 to 3" more for the last morning. **The question:** once a storm is falling, is what is left better read off the newest run, or off our call less the reports?
+**Gate:** the number each update starts from for the mornings left, and its range (`pipeline/rest_of_storm.py`, built beside this test), shown on the storm's card in the app. The call made before the storm stays the graded one either way.
+
+**Seen before the rules were fixed.** That Jackson storm, less its last report. §29 read these same winters, forecasts and reports for how NBM shares a storm over its days, never for amounts or for a storm under way. No number here had been set beside a report.
+
+**The storms.** Data, five mountains, reports and clock as in §29: NBM's 06z snowfall, six winters, version 4.
+- **The call** is NBM's own total the day before the first report: 2 or more mornings of 1"+ in a row starting with the next one, 3"+ together. The run before must have had that day under an inch, so the storm was not already falling. We have no record of what we would have called in those winters.
+- **A case** is each report morning of that storm with mornings left after it. Known then: what is reported so far, and that morning's 06z run, which starts before the mornings left do.
+- Only the call's own mornings are graded, all of them reported. A storm that grew past them is not credited to anyone.
+- **One vote a storm,** as in §29: overlapping storms at any of the mountains are one, voting with the plain average of its cases.
+
+**Five ways to say what is left,** none of them fitted:
+1. **Call less reports:** the call less what is reported, never under nothing. What the app does now.
+2. **Fresh:** the newest run's own amount for the mornings left.
+3. **Half and half:** the plain average of the two.
+4. **Leaned:** fresh, times the root of (reported + 2") over (called so far + 2"), held between two thirds and one and a half. It asks whether a storm running over its call goes on doing so.
+5. **The call's own mornings:** what the call itself had on the mornings left, whatever fell before. It tells a newer run apart from merely not subtracting: a call less the reports carries every inch missed so far onto the rest, so fresh could beat it knowing nothing new.
+
+**The reading: the average miss in inches, a vote a storm.** Storms redrawn 10,000 times, seed 20261226. **Closer** if the whole 95% range is on that side and at most one winter that counts (10+ cases, 3+ storms) goes the other way; **Farther** the same the other way round; **Too thin** under 20 storms or 4 such winters; else **Not settled.**
+- **Fresh against call less reports** is the one main question.
+
+| Fresh is | The rest starts from |
+|---|---|
+| **Closer** | Fresh. Then half and half, leaned, and the call's own mornings are each tried against it, with 0.83% beyond each end since there are three; one that reads Closer takes its place (more than one: the largest gain) |
+| **Farther** | Call less reports. The app's number stands, and only its wording is up for change |
+| **Not settled**, or **Too thin** | Half and half, said to be a middle and not a finding |
+
+**The range.** Low and high are the start, in whole inches, less and plus a width times the root of (start + 1). Each width is the smallest, in steps of 0.1, that leaves a tenth or less of what fell outside on its side. **It works** if widths made without each winter and tried on it leave 5 to 15% over the top and 15% or less under the bottom (whole inches and a floor at zero make a bottom easy to hold). If not, or if a width would pass 4, the range is set by judgment, as now.
+
+**What Aybars is told.** The start by the table, as a change for his yes, with Jackson's Dec 25 to 27 before and after. "Closer" says the number of storms and inches, not that a storm's end can be known. **Whether the newest run knows more** is said only from fresh against the call's own mornings (the third try, turned round: how far fresh is ahead); otherwise the gain may be only from no longer subtracting.
+A change would apply to every resort we call; Winter Park, Snowmass and Targhee are untested, and the page says so. "Fresh" there means the newest NBM, and for tomorrow's report at the five resorts of "Tomorrow morning's number", its three-model average.
+**Beside, deciding nothing:** each way's lean; storms whose call is reached (1" or less of it left) and the rest; storms running half again over their call or a third under (an inch added to both); one morning left and more; each mountain; from 2022-23 on; the range in three sizes, by mornings left and by mountain. This winter's own calls, where NBM version 5, our real numbers and the stakes we score can be seen, are listed by hand after the run (a handful of storms, no part of `score`).
+
+**The counts (Dec 26, forecasts and which mornings were reported; no amount read).** 1,053 cases in 133 storms; 930 in 119 with every report, 18 to 22 storms a winter. One morning is left in 441 cases (119 storms), two or more in 489. The middle amount left is 6.9" by the newest run and 5.9" by the call's own days; the two are 3" or more apart in 35%.
+
+**What it can see** (`trial`: invented reports on the real forecasts, 200 tries a row, luck shared through a storm). Times in 100 each way was put forward:
+| What the rest of the storm really follows | Fresh | Half and half | Leaned | Call's own mornings | Call less reports |
+|---|---|---|---|---|---|
+| the newest run | 100 | 0 | 0 | 0 | 0 |
+| the newest run, and early luck lasts | 4 | 0 | 96 | 0 | 0 |
+| the average of fresh and call less reports | 0 | 96 | 0 | 0 | 4 |
+| the call: what fell early comes off the rest | 0 | 0 | 0 | 0 | 100 |
+| the call's own mornings, whatever fell early | 0 | 79 | 0 | 21 | 0 |
+
+In the last row the newest run knows less than the old one, and the rules still mostly stop at the middle.
+
+**Weak spots.** The call is NBM's, not ours, so an edge for fresh is a newer NBM against an older one; ours also weighs the NWS, ensembles and experts, before and during. NBM is version 5 now. At 10 am our updates have a newer run than the 06z graded here, and for the next morning at five resorts an average of three models. Jackson and Steamboat are graded on the headline stake, not the Bowl or the summit. Long stormy spells chain into one vote. Storms are picked by the call's own amounts, so on them the call runs a little high against a run that didn't pick them, which helps fresh a little.
+**Rejected.** Fitting a lean or a mix to these winters; grading the whole storm's total (reported plus left has the same miss); other storm sizes or cut-offs after a look.
+
+**Built in** `research/storm_left.py`: `counts`, `trial` (no amount opened), `score`, which refuses without `--reviewed`. Tests: `pipeline/test_storm_left.py`. **Order of work:** rules and code reviewed on a different model, one run, the reading in `research/backtest.md` checked by the reviewer.
 
 ## Order
 1. Done Dec 15: the archive probe; the Rendezvous Bowl record; the first extraction sample (result and next
@@ -3894,3 +3945,4 @@ The plan Aybars approved said to drop it if the rules "don't beat going at the f
 39. Done Dec 26: §46's check of our odds of a big storm (`research/backtest.md`, "Do our odds of a big storm run short?"): more than luck at Alta, though only with the points five members hide put back; "Not settled" at Jackson. Put forward by the rules, for Aybars's yes: the 15-day chart's start at Alta, a lean with temperature at Jackson.
 40. Done Dec 26: §48's replay of 21 winters chase by chase (`research/backtest.md`, "Past winters played chase by chase"): holding out for cold and calm "Not shown" to ski better (+0.38 good days a winter at Alta), but over the line for offering it as a trial; our totals start closer than the plain ensemble average at both places; Claude placed two of ten unnamed storms, none with confidence.
 41. Done Dec 26: §49's check of the records behind the rarity tables (`research/backtest.md`, "Is a rarity number skewed by winters when the record was measured differently?"): no reason found to change a mark; short records not cleared.
+43. Added Dec 26: §52's test of what is left of a falling storm (rules reviewed first, then one run).
