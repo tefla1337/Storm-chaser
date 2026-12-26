@@ -26,3 +26,8 @@ Do our odds of a big storm run short? `big-odds.md`: the one run, Dec 26 2026. `
   They go with the water in `chase-bar/reforecast/`. 2000-01 to 2018-19 less 2003-04; one run missing (Feb 27 2002). Forecasts only.
 
 Rebuild: `python3 research/big_odds.py pull chase-bar/reforecast OUT` (reads some 55 GB, stores 0.5 MB).
+
+## regrade.md (PLAN section 51)
+The same past storms on every version of our computed storm total. `regrade.md`: the one run, Dec 26 2026, at main-repo commit a697e8f. Reading: `research/backtest.md` "Past storms on each version of our method". This winter's rows here aren't used.
+
+Rebuild: `python3 research/regrade.py run DATA OUT.md --reviewed` (DATA: a checkout of this branch).
