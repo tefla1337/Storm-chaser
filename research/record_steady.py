@@ -239,6 +239,11 @@ def moved(daily, key, floor, other):
     return out
 
 
+def every(days, by):
+    """`by` with a season it leaves out (too few neighbors that winter) given the nearest compared season's value."""
+    return {y: by[min(by, key=lambda q: (abs(q - y), -q))] for y in {bc.season_of(d) for d in days}}
+
+
 def smooth(x, half=4):
     return np.array([np.median(x[max(0, i - half):i + half + 1]) for i in range(len(x))])
 
@@ -260,7 +265,8 @@ def load(data):
 
 
 def records(src):
-    """(name, days, measure, neighbors' measure, floor, the gauge its neighbors are found from)."""
+    """(name, days, measure, neighbors' measure, floor, the gauge its neighbors are found from). The known fault comes first."""
+    yield "CONTROL Alta's NOAA observer", src["observer"], "water", "water", 0.2, "766:UT:SNTL"
     for t, name in targets().items():
         if t in src["days"]:
             for key, floor in MEASURES.items():
@@ -268,7 +274,6 @@ def records(src):
                     yield name, src["days"][t], key, key, floor, t
     for key, (other, floor) in COLLINS.items():
         yield "Alta-Collins stake", src["collins"], key, other, floor, "766:UT:SNTL"
-    yield "CONTROL Alta's NOAA observer", src["observer"], "water", "water", 0.2, "766:UT:SNTL"
 
 
 def setup(src, r):
@@ -312,7 +317,7 @@ def warmth(src, data, say):
         say(f"  {name:28} {ys[0]}-{ys[-1] + 1}, {len(ys)} winters, power {power:.0%}: {label}. " + "; ".join(f"{ys[a]}-{ys[b - 1] + 1} {s:+.1f} F, p {p:.4f}" for a, b, s, p, *_ in steps) + "  5-winter means " + " ".join(f"{ys[i]}:{x[i:i + 5].mean():+.1f}" for i in range(0, len(x), 5)))
         off = [s for s in steps if s[5] == "off"]
         if off:
-            add = dict(zip(ys, today(off, len(ys))))
+            add = every(days, dict(zip(ys, today(off, len(ys)))))
             fixes[t] = add
             other = {}
             for d, v in days.items():
@@ -340,17 +345,21 @@ def read(data, private=None, say=print):
         say(f"  {name:30} {key:10} {ys[0]}-{ys[-1] + 1}, {len(ys)} winters, {len(near)} neighbors, wiggle {np.std(x):.0%}, power {power:.0%}: {label.upper()}. " + "; ".join(f"{ys[a]}-{ys[b - 1] + 1} {math.exp(s) - 1:+.0%}, p {p:.4f}, {g:.0%} agree ({l})" for a, b, s, p, g, l in steps)
             + "  5-winter means " + " ".join(f"{ys[i]}:{math.exp(x[i:i + 5].mean()):.2f}" for i in range(0, len(x), 5)))
         if name.startswith("CONTROL"):
+            if not any(l == "off" and s < 0 and abs(ys[a] - 1986) <= 2 and abs(ys[b - 1] - 2006) <= 2 for a, b, s, _, _, l in steps):
+                raise SystemExit("the known fault was not found: the check does not work, nothing more is read")
             continue
         if label == "can't tell":
             size, sure = enough(days, key, floor, x)
             say("      no step up to 50% would matter here" if size is None else f"      a step big enough to matter ({size:.0%} for a third of the winters) would be found {sure:.0%} of the time" + (": NO FAULT THAT MATTERS" if sure >= 0.8 else ""))
-        if steps:
-            show(moved(days, key, floor, scaled(days, key, dict(zip(ys, np.exp(today(steps, len(ys))))))), say, "stretches at today's level")
+        for some, what in ((["off"], "off winters at today's level"), (["off", "small or not agreed"], "every step at today's level")):
+            use = [q for q in steps if q[5] in some]
+            if use and (len(some) == 1 or label != "off" or len(use) > sum(q[5] == "off" for q in steps)):
+                show(moved(days, key, floor, scaled(days, key, every(days, dict(zip(ys, np.exp(today(use, len(ys)))))))), say, what)
         drift = smooth(x)
-        show(moved(days, key, floor, scaled(days, key, dict(zip(ys, np.exp(drift[-1] - drift))))), say, "every slow wiggle taken out (no label)")
+        show(moved(days, key, floor, scaled(days, key, every(days, dict(zip(ys, np.exp(drift[-1] - drift)))))), say, "every slow wiggle taken out (no label)")
     c = src["collins"]
     say("\nCOLLINS: days a neighbor gauge (Snowbird) had 0.5\"+ of water and the stake has no snow and no water, by winter: " + " ".join(
-        f"{y}:{sum(1 for d in bc.ski_days(y) if (src['days']['766:UT:SNTL'].get(d + dt.timedelta(1)) or {}).get('water', 0) >= 0.5 and c.get(d, {}).get('snow', 0) == 0 and c.get(d, {}).get('water', 0) == 0)}" for y in range(2004, LAST + 1)))
+        f"{y}:{sum(1 for d in bc.ski_days(y) if (src['days']['766:UT:SNTL'].get(d) or {}).get('water', 0) >= 0.5 and c.get(d, {}).get('snow', 0) == 0 and c.get(d, {}).get('water', 0) == 0)}" for y in range(2004, LAST + 1)))
     say("COLLINS: inches of snow to one of water, by winter: " + " ".join(f"{y}:{winters(c, 'snow')[y] / winters(c, 'water')[y]:.1f}" for y in sorted(winters(c, "snow"))))
     warmth(src, data, say)
     if private:
@@ -361,22 +370,31 @@ def resorts(src, private, say):
     """Each resort's reported snow beside the settled-depth gain (and water) of the gauges near it, over its report mornings only: winter ratios, no daily value."""
     rows, _ = rc.read_rows(sorted(pathlib.Path(private).glob("resort_daily_snow*.csv")))
     days = rc.build_days(rows)[0]
+    seasons = list(range(2020, LAST + 1))
     say("\nRESORT REPORTS, a winter's ratio over the middle of its other winters; off = 25% and 75% of neighbors")
     for name, at in RESORTS.items():
         d0 = days.get(name) or {}
         kind = {d: v for d, (k, v) in d0.items() if k == rc.REPORT}
         near = [k for k, _ in sorted(src["dist"][at].items(), key=lambda q: q[1]) if k in src["days"] and abs(src["stations"][k]["elevation"] - src["stations"][at]["elevation"]) <= FEET]
-        out = {}
+        lag = {}                # which of the gauge's days a report morning belongs to: the one its water follows best
+        for back in (-1, 0, 1):
+            q = [(v, (src["days"][at].get(d - dt.timedelta(back)) or {}).get("water")) for d, v in kind.items() if bc.in_ski(d)]
+            q = np.array([x for x in q if x[1] is not None])
+            lag[back] = np.corrcoef(q.T)[0, 1] if len(q) > 50 else 0
+        back = max(lag, key=lag.get)
+        gauge = lambda k, d: src["days"][k].get(d - dt.timedelta(back)) or {}
+        have = {y: [d for d in bc.ski_days(y) if d in kind] for y in seasons}
+        ys = [y for y in seasons if len(have[y]) >= 60]
+        off = level_ = None
         for key in ("gain", "water"):
             each = []
             for k in near:
                 got = []
-                for y in range(2020, LAST + 1):
-                    m = [d for d in bc.ski_days(y) if d in kind and (src["days"][k].get(d) or {}).get(key) is not None]
-                    have = sum(d in kind for d in bc.ski_days(y))
-                    q = sum(src["days"][k][d][key] for d in m)
-                    got.append(math.log(sum(kind[d] for d in m) / q) if have >= 60 and len(m) >= 0.9 * have and q > 0 else np.nan)
-                if np.isfinite(got).sum() == 6:
+                for y in ys:
+                    m = [d for d in have[y] if gauge(k, d).get(key) is not None]
+                    q = sum(gauge(k, d)[key] for d in m)
+                    got.append(math.log(sum(kind[d] for d in m) / q) if len(m) >= 0.9 * len(have[y]) and q > 0 else np.nan)
+                if len(got) >= 4 and np.isfinite(got).all():
                     each.append(got)
                 if len(each) == NEIGHBORS:
                     break
@@ -384,21 +402,25 @@ def resorts(src, private, say):
             if len(e) < FEWEST:
                 say(f"  {name}, {key}: too few neighbors ({len(e)})")
                 continue
-            rel = np.array([[r[i] - np.median(np.delete(r, i)) for i in range(6)] for r in e])
+            rel = np.array([[r[i] - np.median(np.delete(r, i)) for i in range(len(ys))] for r in e])
             mid = np.median(rel, 0)
-            off = [abs(mid[i]) >= math.log(1.25) and np.mean(rel[:, i] * np.sign(mid[i]) >= math.log(1.25) / 2) >= AGREE for i in range(6)]
-            out[key] = mid, off
-            say(f"  {name:16} beside {'settled snow' if key == 'gain' else 'water':12} {len(e)} neighbors: " + "  ".join(f"{2020 + i}-{(21 + i)}: {math.exp(mid[i]):.2f}{' OFF' if off[i] else ''}" for i in range(6)))
-        if "gain" in out and any(out["gain"][1]):
-            mid, off = out["gain"]
-            fix = {2020 + i: math.exp(-mid[i]) for i in range(6) if off[i]}
+            odd = [abs(mid[i]) >= math.log(1.25) and np.mean(rel[:, i] * np.sign(mid[i]) >= math.log(1.25) / 2) >= AGREE for i in range(len(ys))]
+            if key == "gain":
+                off, level_ = odd, np.median(e - np.median(e, 1, keepdims=True), 0)
+            say(f"  {name:16} beside {'settled snow' if key == 'gain' else 'water':12} {len(e)} neighbors, day shift {back}: " + "  ".join(f"{y}-{y - 1999}: {math.exp(mid[i]):.2f}{' OFF' if odd[i] and key == 'gain' else ''}" for i, y in enumerate(ys)))
+        if off and any(off):
+            fine = [v for v, o in zip(level_, off) if not o]
+            to = np.median(fine) if len(fine) >= 4 else np.mean(level_[-2:])          # no level most winters share: the newest two stand for today
+            fix = {y: math.exp(to - level_[i]) for i, y in enumerate(ys) if len(fine) < 4 or off[i]}
             other = {d: (k, v * fix.get(rc.season_of(d), 1) if k == rc.REPORT else v) for d, (k, v) in d0.items()}
             for W in (3, 5, 7):
-                full = list(range(2020, LAST + 1))
-                a, b = ([w for w in rc.ranked(rc.windows_for(q, W), full)] for q in (d0, other))
-                ta, tb = ([w["total"] if isinstance(w, dict) else w[1] for w in q] for q in (a, b))
-                cut = rc.cut_for(90, ta)
-                say(f"      with that winter levelled, {W} days: rare cut {cut} -> {rc.cut_for(90, tb):.0f}; storms at today's rare cut {sum(v >= cut for v in ta)} -> {sum(v >= cut for v in tb)}")
+                a, b = (rc.summarise(rc.windows_for(q, W), set(seasons)) for q in (d0, other))
+                ta, tb = ([w["total"] for w in rc.ranked(rc.windows_for(q, W), set(seasons))] for q in (d0, other))
+                cut = a["cuts"]["rare"]
+                n = [sum(v >= cut - 1e-9 for v in t) for t in (ta, tb)]
+                best = [np.median([max((v["total"] for v in rc.ranked(rc.windows_for(q, W), {y})), default=0) for y in ys]) for q in (d0, other)]
+                m = abs(n[1] / n[0] - 1) >= MATTERS or abs(best[1] / best[0] - 1) >= BEST
+                say(f"      off winters levelled, {W} days: rare cut {cut:.0f} -> {b['cuts']['rare']:.0f}; storms at today's rare cut {n[0]} -> {n[1]}; median best {best[0]:.0f} -> {best[1]:.0f}{'  MATTERS' if m else ''}")
 
 
 def main(argv):

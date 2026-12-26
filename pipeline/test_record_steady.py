@@ -73,6 +73,42 @@ def test_a_winter_with_gaps_is_not_counted():
     assert list(rs.winters(d, "water")) == [2000]
 
 
+def test_a_winter_with_too_few_neighbors_takes_the_nearest_correction():
+    days = daily({y: 1.0 for y in range(1978, 1983)})
+    assert rs.every(days, {1980: 1.3, 1981: 1.0, 1982: 1.0})[1978] == 1.3
+
+
+def resort(tmp, odd):
+    """Six invented winters at one resort and five gauges; `odd` multiplies the resort's reports in those seasons."""
+    r = np.random.default_rng(5)
+    keys = ["766:UT:SNTL", *"abcde"]
+    src = {"stations": {k: {"elevation": 9000} for k in keys}, "dist": {"766:UT:SNTL": {k: i for i, k in enumerate(keys)}}, "days": {k: {} for k in keys}}
+    with open(tmp / "resort_daily_snow.csv", "w") as f:
+        f.write("resort,date,snow_in,estimated\n")
+        for y in range(2020, 2026):
+            for d in rs.bc.ski_days(y):
+                q = float(r.exponential(1.0)) * (r.random() < 0.5) * 4
+                f.write(f"Alta,{d},{round(q * odd.get(y, 1))},no\n")
+                for k in keys:
+                    g = q * r.uniform(0.9, 1.1)
+                    src["days"][k][d] = {"gain": g / 2, "water": g / 12}
+    out = []
+    rs.resorts(src, tmp, out.append)
+    return "\n".join(x for x in out if "Alta" in x or "levelled" in x or "beside" in x)
+
+
+def test_resorts(tmp_path=None):
+    import tempfile
+    with tempfile.TemporaryDirectory() as t:
+        t = pathlib.Path(t)
+        assert "OFF" not in resort(t, {}) and "day shift 0" in resort(t, {})
+        one = resort(t, {2022: 1.6})
+        assert one.count("OFF") == 1 and "2022-23: 1.6" in one and "MATTERS" in one
+        half = resort(t, {2023: 1.6, 2024: 1.6, 2025: 1.6})
+        up = [float(x.split("rare cut ")[1].split(";")[0].split(" -> ")[1]) / float(x.split("rare cut ")[1].split(" ->")[0]) for x in half.splitlines() if "levelled" in x]
+        assert half.count("OFF") >= 3 and all(u >= 1 for u in up)          # the older half is raised to the newest winters' level
+
+
 if __name__ == "__main__":
     for k, f in list(globals().items()):
         if k.startswith("test_"):
