@@ -12592,3 +12592,248 @@ snowmass,2026,12/26,01:00,unstated,Timbline Snow,Dens 12hr,%,,2026-12-26T08:12Z
 snowmass,2026,12/26,01:00,unstated,Timbline Snow,HN 24hr,in,,2026-12-26T08:12Z
 snowmass,2026,12/26,01:00,unstated,Timbline Snow,SWE 24hr,in,,2026-12-26T08:12Z
 snowmass,2026,12/26,01:00,unstated,Timbline Snow,Dens 24hr,%,,2026-12-26T08:12Z
+snowmass,2026,12/26,02:00,unstated,Timbline,Tot Snow,in,34,2026-12-26T13:12Z
+snowmass,2026,12/26,02:00,unstated,Timbline,New Snow,in,2.6,2026-12-26T13:12Z
+snowmass,2026,12/26,02:00,unstated,Timbline,Temp,°F,8,2026-12-26T13:12Z
+snowmass,2026,12/26,02:00,unstated,Timbline,Rel Hum,%,86,2026-12-26T13:12Z
+snowmass,2026,12/26,02:00,unstated,Timbline,Baro,inHg,30.35,2026-12-26T13:12Z
+snowmass,2026,12/26,02:00,unstated,Timbline,T20,°C,-8.8,2026-12-26T13:12Z
+snowmass,2026,12/26,02:00,unstated,Timbline,T Surface,°C,-14.0,2026-12-26T13:12Z
+snowmass,2026,12/26,02:00,unstated,Timbline,Net Total,W/m²,1,2026-12-26T13:12Z
+snowmass,2026,12/26,02:00,unstated,Timbline,Albedo,,0.34,2026-12-26T13:12Z
+snowmass,2026,12/26,02:00,unstated,Mid Alt,Tot Snow,in,21,2026-12-26T13:12Z
+snowmass,2026,12/26,02:00,unstated,Mid Alt,New Snow,in,1.8,2026-12-26T13:12Z
+snowmass,2026,12/26,02:00,unstated,Mid Alt,Temp,°F,13,2026-12-26T13:12Z
+snowmass,2026,12/26,02:00,unstated,Mid Alt,Rel Hum,%,80,2026-12-26T13:12Z
+snowmass,2026,12/26,02:00,unstated,Mid Alt,Batt,V,13.93,2026-12-26T13:12Z
+snowmass,2026,12/26,02:00,unstated,Burn,Temp,°F,6,2026-12-26T13:12Z
+snowmass,2026,12/26,02:00,unstated,Burn,Rel Hum,%,92,2026-12-26T13:12Z
+snowmass,2026,12/26,02:00,unstated,Burn,Baro,inHg,29.51,2026-12-26T13:12Z
+snowmass,2026,12/26,02:00,unstated,Burn,Wind,mph,7,2026-12-26T13:12Z
+snowmass,2026,12/26,02:00,unstated,Burn,Wind Dir,deg,292,2026-12-26T13:12Z
+snowmass,2026,12/26,02:00,unstated,Burn,Max Gust,mph,14,2026-12-26T13:12Z
+snowmass,2026,12/26,02:00,unstated,Burn,Batt,V,11.57,2026-12-26T13:12Z
+snowmass,2026,12/26,02:00,unstated,Alpine,Temp,°F,6,2026-12-26T13:12Z
+snowmass,2026,12/26,02:00,unstated,Alpine,Rel Hum,%,91,2026-12-26T13:12Z
+snowmass,2026,12/26,02:00,unstated,Alpine,Wind,mph,10,2026-12-26T13:12Z
+snowmass,2026,12/26,02:00,unstated,Alpine,Wind Dir,deg,314,2026-12-26T13:12Z
+snowmass,2026,12/26,02:00,unstated,Alpine,Max Gust,mph,21,2026-12-26T13:12Z
+snowmass,2026,12/26,02:00,unstated,Alpine,Batt,V,11.81,2026-12-26T13:12Z
+snowmass,2026,12/26,02:00,unstated,ElkCamp,Temp,°F,8,2026-12-26T13:12Z
+snowmass,2026,12/26,02:00,unstated,ElkCamp,Rel Hum,%,90,2026-12-26T13:12Z
+snowmass,2026,12/26,02:00,unstated,ElkCamp,Wind,mph,12,2026-12-26T13:12Z
+snowmass,2026,12/26,02:00,unstated,ElkCamp,Wind Dir,deg,327,2026-12-26T13:12Z
+snowmass,2026,12/26,02:00,unstated,ElkCamp,Max Gust,mph,24,2026-12-26T13:12Z
+snowmass,2026,12/26,02:00,unstated,ElkCamp,Batt,V,12.28,2026-12-26T13:12Z
+snowmass,2026,12/26,02:00,unstated,Baldy,Temp,°F,3,2026-12-26T13:12Z
+snowmass,2026,12/26,02:00,unstated,Baldy,Wind,mph,20,2026-12-26T13:12Z
+snowmass,2026,12/26,02:00,unstated,Baldy,Max Gust,mph,33,2026-12-26T13:12Z
+snowmass,2026,12/26,02:00,unstated,Baldy,Wind Dir,deg,263,2026-12-26T13:12Z
+snowmass,2026,12/26,02:00,unstated,Baldy,Baro,inHg,28.90,2026-12-26T13:12Z
+snowmass,2026,12/26,02:00,unstated,Baldy,Rel Hum,%,92,2026-12-26T13:12Z
+snowmass,2026,12/26,02:00,unstated,Baldy,Batt,V,12.63,2026-12-26T13:12Z
+snowmass,2026,12/26,02:00,unstated,Timbline Snow,HN 1hr,in,0.6,2026-12-26T13:12Z
+snowmass,2026,12/26,02:00,unstated,Timbline Snow,SWE 1hr,in,0.02,2026-12-26T13:12Z
+snowmass,2026,12/26,02:00,unstated,Timbline Snow,Dens 1hr,%,2,2026-12-26T13:12Z
+snowmass,2026,12/26,02:00,unstated,Timbline Snow,HN 12hr,in,,2026-12-26T13:12Z
+snowmass,2026,12/26,02:00,unstated,Timbline Snow,SWE 12hr,in,,2026-12-26T13:12Z
+snowmass,2026,12/26,02:00,unstated,Timbline Snow,Dens 12hr,%,,2026-12-26T13:12Z
+snowmass,2026,12/26,02:00,unstated,Timbline Snow,HN 24hr,in,,2026-12-26T13:12Z
+snowmass,2026,12/26,02:00,unstated,Timbline Snow,SWE 24hr,in,,2026-12-26T13:12Z
+snowmass,2026,12/26,02:00,unstated,Timbline Snow,Dens 24hr,%,,2026-12-26T13:12Z
+snowmass,2026,12/26,03:00,unstated,Timbline,Tot Snow,in,34,2026-12-26T13:12Z
+snowmass,2026,12/26,03:00,unstated,Timbline,New Snow,in,2.9,2026-12-26T13:12Z
+snowmass,2026,12/26,03:00,unstated,Timbline,Temp,°F,8,2026-12-26T13:12Z
+snowmass,2026,12/26,03:00,unstated,Timbline,Rel Hum,%,86,2026-12-26T13:12Z
+snowmass,2026,12/26,03:00,unstated,Timbline,Baro,inHg,30.38,2026-12-26T13:12Z
+snowmass,2026,12/26,03:00,unstated,Timbline,T20,°C,-8.7,2026-12-26T13:12Z
+snowmass,2026,12/26,03:00,unstated,Timbline,T Surface,°C,-14.0,2026-12-26T13:12Z
+snowmass,2026,12/26,03:00,unstated,Timbline,Net Total,W/m²,2,2026-12-26T13:12Z
+snowmass,2026,12/26,03:00,unstated,Timbline,Albedo,,-1.70,2026-12-26T13:12Z
+snowmass,2026,12/26,03:00,unstated,Mid Alt,Tot Snow,in,21,2026-12-26T13:12Z
+snowmass,2026,12/26,03:00,unstated,Mid Alt,New Snow,in,1.8,2026-12-26T13:12Z
+snowmass,2026,12/26,03:00,unstated,Mid Alt,Temp,°F,13,2026-12-26T13:12Z
+snowmass,2026,12/26,03:00,unstated,Mid Alt,Rel Hum,%,80,2026-12-26T13:12Z
+snowmass,2026,12/26,03:00,unstated,Mid Alt,Batt,V,13.93,2026-12-26T13:12Z
+snowmass,2026,12/26,03:00,unstated,Burn,Temp,°F,6,2026-12-26T13:12Z
+snowmass,2026,12/26,03:00,unstated,Burn,Rel Hum,%,92,2026-12-26T13:12Z
+snowmass,2026,12/26,03:00,unstated,Burn,Baro,inHg,29.53,2026-12-26T13:12Z
+snowmass,2026,12/26,03:00,unstated,Burn,Wind,mph,8,2026-12-26T13:12Z
+snowmass,2026,12/26,03:00,unstated,Burn,Wind Dir,deg,277,2026-12-26T13:12Z
+snowmass,2026,12/26,03:00,unstated,Burn,Max Gust,mph,17,2026-12-26T13:12Z
+snowmass,2026,12/26,03:00,unstated,Burn,Batt,V,11.54,2026-12-26T13:12Z
+snowmass,2026,12/26,03:00,unstated,Alpine,Temp,°F,6,2026-12-26T13:12Z
+snowmass,2026,12/26,03:00,unstated,Alpine,Rel Hum,%,90,2026-12-26T13:12Z
+snowmass,2026,12/26,03:00,unstated,Alpine,Wind,mph,13,2026-12-26T13:12Z
+snowmass,2026,12/26,03:00,unstated,Alpine,Wind Dir,deg,306,2026-12-26T13:12Z
+snowmass,2026,12/26,03:00,unstated,Alpine,Max Gust,mph,24,2026-12-26T13:12Z
+snowmass,2026,12/26,03:00,unstated,Alpine,Batt,V,11.80,2026-12-26T13:12Z
+snowmass,2026,12/26,03:00,unstated,ElkCamp,Temp,°F,8,2026-12-26T13:12Z
+snowmass,2026,12/26,03:00,unstated,ElkCamp,Rel Hum,%,90,2026-12-26T13:12Z
+snowmass,2026,12/26,03:00,unstated,ElkCamp,Wind,mph,12,2026-12-26T13:12Z
+snowmass,2026,12/26,03:00,unstated,ElkCamp,Wind Dir,deg,323,2026-12-26T13:12Z
+snowmass,2026,12/26,03:00,unstated,ElkCamp,Max Gust,mph,24,2026-12-26T13:12Z
+snowmass,2026,12/26,03:00,unstated,ElkCamp,Batt,V,12.26,2026-12-26T13:12Z
+snowmass,2026,12/26,03:00,unstated,Baldy,Temp,°F,3,2026-12-26T13:12Z
+snowmass,2026,12/26,03:00,unstated,Baldy,Wind,mph,22,2026-12-26T13:12Z
+snowmass,2026,12/26,03:00,unstated,Baldy,Max Gust,mph,33,2026-12-26T13:12Z
+snowmass,2026,12/26,03:00,unstated,Baldy,Wind Dir,deg,242,2026-12-26T13:12Z
+snowmass,2026,12/26,03:00,unstated,Baldy,Baro,inHg,28.92,2026-12-26T13:12Z
+snowmass,2026,12/26,03:00,unstated,Baldy,Rel Hum,%,92,2026-12-26T13:12Z
+snowmass,2026,12/26,03:00,unstated,Baldy,Batt,V,12.61,2026-12-26T13:12Z
+snowmass,2026,12/26,03:00,unstated,Timbline Snow,HN 1hr,in,0.3,2026-12-26T13:12Z
+snowmass,2026,12/26,03:00,unstated,Timbline Snow,SWE 1hr,in,0.02,2026-12-26T13:12Z
+snowmass,2026,12/26,03:00,unstated,Timbline Snow,Dens 1hr,%,5,2026-12-26T13:12Z
+snowmass,2026,12/26,03:00,unstated,Timbline Snow,HN 12hr,in,,2026-12-26T13:12Z
+snowmass,2026,12/26,03:00,unstated,Timbline Snow,SWE 12hr,in,,2026-12-26T13:12Z
+snowmass,2026,12/26,03:00,unstated,Timbline Snow,Dens 12hr,%,,2026-12-26T13:12Z
+snowmass,2026,12/26,03:00,unstated,Timbline Snow,HN 24hr,in,,2026-12-26T13:12Z
+snowmass,2026,12/26,03:00,unstated,Timbline Snow,SWE 24hr,in,,2026-12-26T13:12Z
+snowmass,2026,12/26,03:00,unstated,Timbline Snow,Dens 24hr,%,,2026-12-26T13:12Z
+snowmass,2026,12/26,04:00,unstated,Timbline,Tot Snow,in,34,2026-12-26T13:12Z
+snowmass,2026,12/26,04:00,unstated,Timbline,New Snow,in,3.1,2026-12-26T13:12Z
+snowmass,2026,12/26,04:00,unstated,Timbline,Temp,°F,7,2026-12-26T13:12Z
+snowmass,2026,12/26,04:00,unstated,Timbline,Rel Hum,%,86,2026-12-26T13:12Z
+snowmass,2026,12/26,04:00,unstated,Timbline,Baro,inHg,30.42,2026-12-26T13:12Z
+snowmass,2026,12/26,04:00,unstated,Timbline,T20,°C,-8.6,2026-12-26T13:12Z
+snowmass,2026,12/26,04:00,unstated,Timbline,T Surface,°C,-14.4,2026-12-26T13:12Z
+snowmass,2026,12/26,04:00,unstated,Timbline,Net Total,W/m²,1,2026-12-26T13:12Z
+snowmass,2026,12/26,04:00,unstated,Timbline,Albedo,,-0.72,2026-12-26T13:12Z
+snowmass,2026,12/26,04:00,unstated,Mid Alt,Tot Snow,in,21,2026-12-26T13:12Z
+snowmass,2026,12/26,04:00,unstated,Mid Alt,New Snow,in,1.9,2026-12-26T13:12Z
+snowmass,2026,12/26,04:00,unstated,Mid Alt,Temp,°F,12,2026-12-26T13:12Z
+snowmass,2026,12/26,04:00,unstated,Mid Alt,Rel Hum,%,80,2026-12-26T13:12Z
+snowmass,2026,12/26,04:00,unstated,Mid Alt,Batt,V,13.94,2026-12-26T13:12Z
+snowmass,2026,12/26,04:00,unstated,Burn,Temp,°F,5,2026-12-26T13:12Z
+snowmass,2026,12/26,04:00,unstated,Burn,Rel Hum,%,92,2026-12-26T13:12Z
+snowmass,2026,12/26,04:00,unstated,Burn,Baro,inHg,29.55,2026-12-26T13:12Z
+snowmass,2026,12/26,04:00,unstated,Burn,Wind,mph,13,2026-12-26T13:12Z
+snowmass,2026,12/26,04:00,unstated,Burn,Wind Dir,deg,285,2026-12-26T13:12Z
+snowmass,2026,12/26,04:00,unstated,Burn,Max Gust,mph,29,2026-12-26T13:12Z
+snowmass,2026,12/26,04:00,unstated,Burn,Batt,V,11.50,2026-12-26T13:12Z
+snowmass,2026,12/26,04:00,unstated,Alpine,Temp,°F,5,2026-12-26T13:12Z
+snowmass,2026,12/26,04:00,unstated,Alpine,Rel Hum,%,90,2026-12-26T13:12Z
+snowmass,2026,12/26,04:00,unstated,Alpine,Wind,mph,16,2026-12-26T13:12Z
+snowmass,2026,12/26,04:00,unstated,Alpine,Wind Dir,deg,316,2026-12-26T13:12Z
+snowmass,2026,12/26,04:00,unstated,Alpine,Max Gust,mph,30,2026-12-26T13:12Z
+snowmass,2026,12/26,04:00,unstated,Alpine,Batt,V,11.79,2026-12-26T13:12Z
+snowmass,2026,12/26,04:00,unstated,ElkCamp,Temp,°F,7,2026-12-26T13:12Z
+snowmass,2026,12/26,04:00,unstated,ElkCamp,Rel Hum,%,90,2026-12-26T13:12Z
+snowmass,2026,12/26,04:00,unstated,ElkCamp,Wind,mph,13,2026-12-26T13:12Z
+snowmass,2026,12/26,04:00,unstated,ElkCamp,Wind Dir,deg,331,2026-12-26T13:12Z
+snowmass,2026,12/26,04:00,unstated,ElkCamp,Max Gust,mph,29,2026-12-26T13:12Z
+snowmass,2026,12/26,04:00,unstated,ElkCamp,Batt,V,12.22,2026-12-26T13:12Z
+snowmass,2026,12/26,04:00,unstated,Baldy,Temp,°F,2,2026-12-26T13:12Z
+snowmass,2026,12/26,04:00,unstated,Baldy,Wind,mph,,2026-12-26T13:12Z
+snowmass,2026,12/26,04:00,unstated,Baldy,Max Gust,mph,,2026-12-26T13:12Z
+snowmass,2026,12/26,04:00,unstated,Baldy,Wind Dir,deg,259,2026-12-26T13:12Z
+snowmass,2026,12/26,04:00,unstated,Baldy,Baro,inHg,28.93,2026-12-26T13:12Z
+snowmass,2026,12/26,04:00,unstated,Baldy,Rel Hum,%,92,2026-12-26T13:12Z
+snowmass,2026,12/26,04:00,unstated,Baldy,Batt,V,12.57,2026-12-26T13:12Z
+snowmass,2026,12/26,04:00,unstated,Timbline Snow,HN 1hr,in,0.2,2026-12-26T13:12Z
+snowmass,2026,12/26,04:00,unstated,Timbline Snow,SWE 1hr,in,0.01,2026-12-26T13:12Z
+snowmass,2026,12/26,04:00,unstated,Timbline Snow,Dens 1hr,%,4,2026-12-26T13:12Z
+snowmass,2026,12/26,04:00,unstated,Timbline Snow,HN 12hr,in,,2026-12-26T13:12Z
+snowmass,2026,12/26,04:00,unstated,Timbline Snow,SWE 12hr,in,,2026-12-26T13:12Z
+snowmass,2026,12/26,04:00,unstated,Timbline Snow,Dens 12hr,%,,2026-12-26T13:12Z
+snowmass,2026,12/26,04:00,unstated,Timbline Snow,HN 24hr,in,,2026-12-26T13:12Z
+snowmass,2026,12/26,04:00,unstated,Timbline Snow,SWE 24hr,in,,2026-12-26T13:12Z
+snowmass,2026,12/26,04:00,unstated,Timbline Snow,Dens 24hr,%,,2026-12-26T13:12Z
+snowmass,2026,12/26,05:00,unstated,Timbline,Tot Snow,in,34,2026-12-26T13:12Z
+snowmass,2026,12/26,05:00,unstated,Timbline,New Snow,in,2.5,2026-12-26T13:12Z
+snowmass,2026,12/26,05:00,unstated,Timbline,Temp,°F,6,2026-12-26T13:12Z
+snowmass,2026,12/26,05:00,unstated,Timbline,Rel Hum,%,86,2026-12-26T13:12Z
+snowmass,2026,12/26,05:00,unstated,Timbline,Baro,inHg,30.47,2026-12-26T13:12Z
+snowmass,2026,12/26,05:00,unstated,Timbline,T20,°C,-8.6,2026-12-26T13:12Z
+snowmass,2026,12/26,05:00,unstated,Timbline,T Surface,°C,-15.1,2026-12-26T13:12Z
+snowmass,2026,12/26,05:00,unstated,Timbline,Net Total,W/m²,4,2026-12-26T13:12Z
+snowmass,2026,12/26,05:00,unstated,Timbline,Albedo,,-0.38,2026-12-26T13:12Z
+snowmass,2026,12/26,05:00,unstated,Mid Alt,Tot Snow,in,21,2026-12-26T13:12Z
+snowmass,2026,12/26,05:00,unstated,Mid Alt,New Snow,in,1.8,2026-12-26T13:12Z
+snowmass,2026,12/26,05:00,unstated,Mid Alt,Temp,°F,11,2026-12-26T13:12Z
+snowmass,2026,12/26,05:00,unstated,Mid Alt,Rel Hum,%,80,2026-12-26T13:12Z
+snowmass,2026,12/26,05:00,unstated,Mid Alt,Batt,V,13.96,2026-12-26T13:12Z
+snowmass,2026,12/26,05:00,unstated,Burn,Temp,°F,5,2026-12-26T13:12Z
+snowmass,2026,12/26,05:00,unstated,Burn,Rel Hum,%,91,2026-12-26T13:12Z
+snowmass,2026,12/26,05:00,unstated,Burn,Baro,inHg,29.57,2026-12-26T13:12Z
+snowmass,2026,12/26,05:00,unstated,Burn,Wind,mph,14,2026-12-26T13:12Z
+snowmass,2026,12/26,05:00,unstated,Burn,Wind Dir,deg,290,2026-12-26T13:12Z
+snowmass,2026,12/26,05:00,unstated,Burn,Max Gust,mph,32,2026-12-26T13:12Z
+snowmass,2026,12/26,05:00,unstated,Burn,Batt,V,11.47,2026-12-26T13:12Z
+snowmass,2026,12/26,05:00,unstated,Alpine,Temp,°F,5,2026-12-26T13:12Z
+snowmass,2026,12/26,05:00,unstated,Alpine,Rel Hum,%,90,2026-12-26T13:12Z
+snowmass,2026,12/26,05:00,unstated,Alpine,Wind,mph,18,2026-12-26T13:12Z
+snowmass,2026,12/26,05:00,unstated,Alpine,Wind Dir,deg,317,2026-12-26T13:12Z
+snowmass,2026,12/26,05:00,unstated,Alpine,Max Gust,mph,31,2026-12-26T13:12Z
+snowmass,2026,12/26,05:00,unstated,Alpine,Batt,V,11.77,2026-12-26T13:12Z
+snowmass,2026,12/26,05:00,unstated,ElkCamp,Temp,°F,7,2026-12-26T13:12Z
+snowmass,2026,12/26,05:00,unstated,ElkCamp,Rel Hum,%,90,2026-12-26T13:12Z
+snowmass,2026,12/26,05:00,unstated,ElkCamp,Wind,mph,13,2026-12-26T13:12Z
+snowmass,2026,12/26,05:00,unstated,ElkCamp,Wind Dir,deg,325,2026-12-26T13:12Z
+snowmass,2026,12/26,05:00,unstated,ElkCamp,Max Gust,mph,32,2026-12-26T13:12Z
+snowmass,2026,12/26,05:00,unstated,ElkCamp,Batt,V,12.21,2026-12-26T13:12Z
+snowmass,2026,12/26,05:00,unstated,Baldy,Temp,°F,1,2026-12-26T13:12Z
+snowmass,2026,12/26,05:00,unstated,Baldy,Wind,mph,,2026-12-26T13:12Z
+snowmass,2026,12/26,05:00,unstated,Baldy,Max Gust,mph,,2026-12-26T13:12Z
+snowmass,2026,12/26,05:00,unstated,Baldy,Wind Dir,deg,279,2026-12-26T13:12Z
+snowmass,2026,12/26,05:00,unstated,Baldy,Baro,inHg,28.93,2026-12-26T13:12Z
+snowmass,2026,12/26,05:00,unstated,Baldy,Rel Hum,%,91,2026-12-26T13:12Z
+snowmass,2026,12/26,05:00,unstated,Baldy,Batt,V,12.56,2026-12-26T13:12Z
+snowmass,2026,12/26,05:00,unstated,Timbline Snow,HN 1hr,in,-0.6,2026-12-26T13:12Z
+snowmass,2026,12/26,05:00,unstated,Timbline Snow,SWE 1hr,in,0.00,2026-12-26T13:12Z
+snowmass,2026,12/26,05:00,unstated,Timbline Snow,Dens 1hr,%,,2026-12-26T13:12Z
+snowmass,2026,12/26,05:00,unstated,Timbline Snow,HN 12hr,in,,2026-12-26T13:12Z
+snowmass,2026,12/26,05:00,unstated,Timbline Snow,SWE 12hr,in,,2026-12-26T13:12Z
+snowmass,2026,12/26,05:00,unstated,Timbline Snow,Dens 12hr,%,,2026-12-26T13:12Z
+snowmass,2026,12/26,05:00,unstated,Timbline Snow,HN 24hr,in,,2026-12-26T13:12Z
+snowmass,2026,12/26,05:00,unstated,Timbline Snow,SWE 24hr,in,,2026-12-26T13:12Z
+snowmass,2026,12/26,05:00,unstated,Timbline Snow,Dens 24hr,%,,2026-12-26T13:12Z
+snowmass,2026,12/26,06:00,unstated,Timbline,Tot Snow,in,34,2026-12-26T13:12Z
+snowmass,2026,12/26,06:00,unstated,Timbline,New Snow,in,1.3,2026-12-26T13:12Z
+snowmass,2026,12/26,06:00,unstated,Timbline,Temp,°F,6,2026-12-26T13:12Z
+snowmass,2026,12/26,06:00,unstated,Timbline,Rel Hum,%,85,2026-12-26T13:12Z
+snowmass,2026,12/26,06:00,unstated,Timbline,Baro,inHg,30.52,2026-12-26T13:12Z
+snowmass,2026,12/26,06:00,unstated,Timbline,T20,°C,-8.5,2026-12-26T13:12Z
+snowmass,2026,12/26,06:00,unstated,Timbline,T Surface,°C,-16.3,2026-12-26T13:12Z
+snowmass,2026,12/26,06:00,unstated,Timbline,Net Total,W/m²,5,2026-12-26T13:12Z
+snowmass,2026,12/26,06:00,unstated,Timbline,Albedo,,-0.65,2026-12-26T13:12Z
+snowmass,2026,12/26,06:00,unstated,Mid Alt,Tot Snow,in,21,2026-12-26T13:12Z
+snowmass,2026,12/26,06:00,unstated,Mid Alt,New Snow,in,1.8,2026-12-26T13:12Z
+snowmass,2026,12/26,06:00,unstated,Mid Alt,Temp,°F,11,2026-12-26T13:12Z
+snowmass,2026,12/26,06:00,unstated,Mid Alt,Rel Hum,%,79,2026-12-26T13:12Z
+snowmass,2026,12/26,06:00,unstated,Mid Alt,Batt,V,13.95,2026-12-26T13:12Z
+snowmass,2026,12/26,06:00,unstated,Burn,Temp,°F,4,2026-12-26T13:12Z
+snowmass,2026,12/26,06:00,unstated,Burn,Rel Hum,%,91,2026-12-26T13:12Z
+snowmass,2026,12/26,06:00,unstated,Burn,Baro,inHg,29.59,2026-12-26T13:12Z
+snowmass,2026,12/26,06:00,unstated,Burn,Wind,mph,10,2026-12-26T13:12Z
+snowmass,2026,12/26,06:00,unstated,Burn,Wind Dir,deg,286,2026-12-26T13:12Z
+snowmass,2026,12/26,06:00,unstated,Burn,Max Gust,mph,22,2026-12-26T13:12Z
+snowmass,2026,12/26,06:00,unstated,Burn,Batt,V,11.41,2026-12-26T13:12Z
+snowmass,2026,12/26,06:00,unstated,Alpine,Temp,°F,5,2026-12-26T13:12Z
+snowmass,2026,12/26,06:00,unstated,Alpine,Rel Hum,%,90,2026-12-26T13:12Z
+snowmass,2026,12/26,06:00,unstated,Alpine,Wind,mph,13,2026-12-26T13:12Z
+snowmass,2026,12/26,06:00,unstated,Alpine,Wind Dir,deg,313,2026-12-26T13:12Z
+snowmass,2026,12/26,06:00,unstated,Alpine,Max Gust,mph,24,2026-12-26T13:12Z
+snowmass,2026,12/26,06:00,unstated,Alpine,Batt,V,11.77,2026-12-26T13:12Z
+snowmass,2026,12/26,06:00,unstated,ElkCamp,Temp,°F,7,2026-12-26T13:12Z
+snowmass,2026,12/26,06:00,unstated,ElkCamp,Rel Hum,%,90,2026-12-26T13:12Z
+snowmass,2026,12/26,06:00,unstated,ElkCamp,Wind,mph,12,2026-12-26T13:12Z
+snowmass,2026,12/26,06:00,unstated,ElkCamp,Wind Dir,deg,335,2026-12-26T13:12Z
+snowmass,2026,12/26,06:00,unstated,ElkCamp,Max Gust,mph,27,2026-12-26T13:12Z
+snowmass,2026,12/26,06:00,unstated,ElkCamp,Batt,V,12.18,2026-12-26T13:12Z
+snowmass,2026,12/26,06:00,unstated,Baldy,Temp,°F,1,2026-12-26T13:12Z
+snowmass,2026,12/26,06:00,unstated,Baldy,Wind,mph,,2026-12-26T13:12Z
+snowmass,2026,12/26,06:00,unstated,Baldy,Max Gust,mph,,2026-12-26T13:12Z
+snowmass,2026,12/26,06:00,unstated,Baldy,Wind Dir,deg,279,2026-12-26T13:12Z
+snowmass,2026,12/26,06:00,unstated,Baldy,Baro,inHg,28.96,2026-12-26T13:12Z
+snowmass,2026,12/26,06:00,unstated,Baldy,Rel Hum,%,91,2026-12-26T13:12Z
+snowmass,2026,12/26,06:00,unstated,Baldy,Batt,V,12.55,2026-12-26T13:12Z
+snowmass,2026,12/26,06:00,unstated,Timbline Snow,HN 1hr,in,-1.2,2026-12-26T13:12Z
+snowmass,2026,12/26,06:00,unstated,Timbline Snow,SWE 1hr,in,0.00,2026-12-26T13:12Z
+snowmass,2026,12/26,06:00,unstated,Timbline Snow,Dens 1hr,%,,2026-12-26T13:12Z
+snowmass,2026,12/26,06:00,unstated,Timbline Snow,HN 12hr,in,1.2,2026-12-26T13:12Z
+snowmass,2026,12/26,06:00,unstated,Timbline Snow,SWE 12hr,in,0.14,2026-12-26T13:12Z
+snowmass,2026,12/26,06:00,unstated,Timbline Snow,Dens 12hr,%,12,2026-12-26T13:12Z
+snowmass,2026,12/26,06:00,unstated,Timbline Snow,HN 24hr,in,1.1,2026-12-26T13:12Z
+snowmass,2026,12/26,06:00,unstated,Timbline Snow,SWE 24hr,in,0.14,2026-12-26T13:12Z
+snowmass,2026,12/26,06:00,unstated,Timbline Snow,Dens 24hr,%,12,2026-12-26T13:12Z
