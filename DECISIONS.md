@@ -14,6 +14,7 @@ without new evidence, and name the line you're challenging when you do.
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
 ## 2026-12-26
+- "Cold and calm" may break a tie between two Alta storms of about the same size when one chase will be spent: a trial, said as unproven; GO rules and amounts don't change, and it never sets Alta against Jackson (decision card, "Yes, as a trial tie-breaker"). It ends after April 30 unless he renews it (Claude's default). → `playbook/chase-rules.md`, "Cold and calm as a tie-breaker between Alta chases"; `pipeline/SCAN.md`, "Cold and calm"
 - Utah parking: Alta over Snowbird on most days (the connection is usually open and Alta is "a little bit more chill"); at Snowbird he uses the free lots and gets there as early as possible, so no push to pay unless we have a reason for that day; the flag covers Brighton and Solitude too. → `playbook/chase-rules.md`, "Utah parking"
 - Run the small replay of past winters (decision card, "Yes, the small version"): the written rules play 21 past winters, and a 10-storm check shows whether Claude recognizes past storms. About 200 blind storm ratings by Claude would need a second yes. → `research/PLAN.md` §48
 - Any Alta or Snowbird trip being planned gets a flag for when to grab parking, as early as possible, because it refunds; his fallback is refreshing the night before ("you need to flag when I should try to get parking passes when they get released"). → `playbook/chase-rules.md`, "Utah parking"; `pipeline/SCAN.md`, "The case for and against"
