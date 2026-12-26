@@ -3823,6 +3823,31 @@ The plan Aybars approved said to drop it if the rules "don't beat going at the f
 **Weak spots.** The picks are rules, not our briefs, which also weigh the experts, wind forecasts and closed terrain. Older calls come from five members of one model, newer ones from two whole ensembles. Every third run can miss the day a storm first stood out. One line a place corrects the calls of both groups. A good day is §34's, stricter than Aybars's own. Jackson's temperature, wind and density come from the model.
 **Built in** `research/winter_replay.py`: `counts`, `tries`, `score`, `start`, `packets`; the two that read a result refuse without `--reviewed`. Tests: `pipeline/test_winter_replay.py`, invented data. **Order of work:** rules and code reviewed on a different model; one run; the reading in `research/backtest.md`, checked. One PR.
 
+## 49. Is a rarity number skewed by winters when the record was measured differently? (rules fixed Dec 26 2026, before any record was set beside its neighbors here)
+
+**Why.** Alta's NOAA observer caught about a third less water for 21 winters, and nobody noticed until it made a test pass (§36). Aybars then asked for the spare Claude time to go to open jobs; this is the one `IMPROVE.md` names first: "the records behind the rarity tables".
+**The question for Aybars:** when an update says a storm is notable, rare or very rare, or how many like it a winter brings, is that number wrong because part of the record was measured differently?
+
+**Seen before the rules were fixed.** Which gauges have which winters (`coverage`), the published tables, and §36's result for four of these gauges' water on other neighbors (none 15% off for ten winters; Phillips Bench 11% high to 1986). Nothing else was compared.
+
+**The records (30), all that `latest/climo.md` prints:** nine mountain gauges, each for water, cold water (days at 28 F or below) and cold new snow (settled-depth gain on those days); Alta's Collins stake for water, all new snow and light snow. Then nine thermometers, since two of the three gauge measures turn on 28 F. Then the ten resorts' own reports behind `rarity/resort_windows.md`. Alta's NOAA observer runs through the same check as a known fault: if it isn't found, the check doesn't work and nothing is read.
+
+**The measure.** A winter's total, Nov 15 to Apr 15, for winters the climate table counts (90% of days). Beside it, the same total at the nearest eight gauges within 80 km and 2,500 ft of height that have at least 80% of its winters; four at least. Each neighbor's own usual ratio to the record is taken out; the winter's number is the middle one. The Collins stake's snow stands beside all settled-depth gain, its light snow beside cold new snow.
+**The stretch.** Every run of five winters or more, with five or more left outside it, is tried; the one furthest from the rest counts. Its p is how often shuffled winters give one as far. A second is looked for once the first is levelled.
+
+**What counts as off:** the stretch stands **15% or more** from the rest, **p under 0.01**, and **three quarters of the neighbors each show at least half of it**. Under 15%, or not agreed: "small step". No stretch: "steady" if a 15% step over a third of the record would be found 80% of the time. Else it is "can't tell", with the step that *would* matter to a rarity number (below) worked out for that record: if one that big would be found 80% of the time, "no fault that matters". With 39 looks, luck alone gives p under 0.01 about 0.4 times.
+**Thermometers** are set beside MERRA-2, NASA's rebuilt weather from 1981, not beside each other: the whole network changed sensors around the same years, so neighbors would hide it. Off = 1.5 F.
+**Resort reports** hold six winters, too few for a stretch: each winter's reported snow over the neighbors' settled gain on the same report mornings, against the middle of the other five. Off = 25% and three quarters of the neighbors. No p; a description. Water beside it, no label, since a warm winter has fewer inches to the inch.
+
+**What counts as mattering to a rarity number.** The climate table is built again with the off winters brought to today's level, because a forecast is set beside today's gauge. It matters if storms at or above today's printed rare mark come **a quarter more or less often**, or the median winter's best moves **10%** (a tenth on the inches is worth about a quarter on how often). Small steps get the same rebuild. Beside it, no label: every slow wiggle taken out (nine-winter running middle), the most a drift could do.
+
+**What a result can do.** Off and mattering: a proposal to Aybars to level or leave out those winters, with the old and new marks; nothing he sees changes before his yes. Off, not mattering: a line in `pipeline/RARITY.md` §1 so nobody uses those winters for something else. Steady: the `IMPROVE.md` item is closed for these records.
+
+**Tried on shuffled winters** (`trial`, which shows nothing of where a record stands): a 15% step is found 82% to 100% of the time in the water records of 34 winters or more, 87% in the stake's water, and only 12% to 80% in cold new snow, whose records are 16 to 24 winters. That is why the second line above was added, still before reading.
+
+**It can't see** a change every gauge made together (all neighbors are of one network), a fault only in big storms, a fault of one or two winters, or anything in the resorts' six winters that began before them.
+**Built in** `research/record_steady.py`, tests `pipeline/test_record_steady.py`. Rules and script are reviewed on another model before `read` runs. Private daily snow is read in place; only winter ratios and marks are printed.
+
 ## Order
 1. Done Dec 15: the archive probe; the Rendezvous Bowl record; the first extraction sample (result and next
    step on `research-data`, `extraction-sample/RESULT.md`); the Hours fill, which mostly failed
