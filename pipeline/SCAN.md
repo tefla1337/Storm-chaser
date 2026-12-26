@@ -467,7 +467,7 @@ A source that keeps failing, a useless input, an inconsistency, a missing verifi
 
 ### Write step 7: check, save, then commit
 With every row and word written, in this order:
-1. `python3 pipeline/day_split.py`: the days and nights each of our totals falls in, as the app's boxes will show them. Make every share of a storm total in both word files ("about half", "most of it", an amount for one day) agree with it, and name that share by when the snow falls ("Sunday during the day"); report mornings stay the way to name a window. A reason to expect other timing goes in Why. The first chair and lift-hours blocks stay with [When it falls](#when-it-falls).
+1. `python3 pipeline/day_split.py`: the days and nights each of our totals falls in, as the app's boxes will show them. Make every share of a storm total in both word files ("about half", "most of it", an amount for one day) agree with it, and name that share by when the snow falls ("Sunday during the day"); report mornings stay the way to name a window. For a storm under way the line below it gives what is left of our total, as the app boxes it: words about what is still to fall agree with that. A reason to expect other timing goes in Why. The first chair and lift-hours blocks stay with [When it falls](#when-it-falls).
 2. Look yourself: every section dated for this update; every state has Why, Skiing, Days and Sources.
 3. `python3 pipeline/save_update.py`, then `python3 pipeline/brief_check.py --issued <today>` (5:15 pm: add `--afternoon`). After a fix or any later edit, both again, in that order.
    - The save prints the split it kept: where a line differs from item 1's, fix the words.

@@ -758,6 +758,9 @@ def build(main, git, now, maps, online=True):
     issued, calls, data["timing"] = data.pop("calls")
     part("split", lambda: day_split.add(calls, m, today, now, su.load(main, day_split.KEPT), keep=True), None)      # onto each of our calls: which day it snows
     del data["split"]
+    for c, v in (calls or {}).items():       # a storm under way: what of our number the reports don't hold yet
+        for k in v:
+            k["left"] = day_split.left(k, (data["fell"].get(c) or {}).get("days", []))
     part("updates", lambda: updates(main, now, today, data | {"problems": problems}, calls, m), None)
     nxt = days.next_day(now)
     data["next"] = {"day": nxt.isoformat(), "snow": {}, "runs": {}}

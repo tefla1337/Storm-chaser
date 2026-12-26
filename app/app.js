@@ -1360,18 +1360,27 @@
   /* When our total falls: one box per day and night (whole days for a long or distant storm), darker for more, from day_split.py. all: every number on the page,
      so storms that share days line up under each other. Days dry at every resort are cut from both ends. */
   function whenItFalls(k, all) {
-    if (!k.split) return "";
-    const near = all.filter(
-        (y) => y.split && y.split[0].steps === k.split[0].steps && y.split[0].at <= k.split.at(-1).at && y.split.at(-1).at >= k.split[0].at,
-      ),
-      wet = near.flatMap((y) => y.split.filter((x) => x.in).map((x) => x.at)).sort(),
-      cols = [...new Map(near.flatMap((y) => y.split).map((x) => [x.at, x.label]))]
+    /* Once mornings are reported, only what is left of our total is boxed (k.left, day_split.left()). */
+    const shown = (y) => (y.left ? y.left.split : y.split),
+      l = k.left,
+      mine = shown(k);
+    if (l && l.over) return `<p class="cap when">Every morning of this storm is reported: ${g(l.got)}" against our ${g(k.ml)}"</p>`;
+    if (l && l.gap) return `<p class="cap when">A morning's report is missing, so how much of the ${g(k.ml)}" is left isn't known</p>`;
+    if (l && !l.in) return `<p class="cap when">The ${g(l.got)}" reported has reached our ${g(k.ml)}". We have no separate number for more</p>`;
+    const so = l && l.got ? `${g(l.got)}" of our ${g(k.ml)}" is reported. ` : "";
+    if (!mine) return so ? `<p class="cap when">${so}The other ${g(l.in)}" is still to come</p>` : "";
+    const near = all.filter((y) => {
+        const s = shown(y);
+        return s && s[0].steps === mine[0].steps && s[0].at <= mine.at(-1).at && s.at(-1).at >= mine[0].at;
+      }),
+      wet = near.flatMap((y) => shown(y).filter((x) => x.in).map((x) => x.at)).sort(),
+      cols = [...new Map(near.flatMap(shown).map((x) => [x.at, x.label]))]
         .filter(([at]) => at >= wet[0] && at <= wet.at(-1))
         .sort((p, q) => (p[0] < q[0] ? -1 : 1));
     if (cols.length > 8 && all.length > 1) return whenItFalls(k, [k]); // too many to read: this storm's own days only
-    return `<p class="cap when">When that ${g(k.ml)}" falls</p><div class="boxes" style="--n:${cols.length}">${cols
+    return `<p class="cap when">${so ? `${so}When the other ${g(l.in)}" falls` : `When that ${g(k.ml)}" falls`}</p><div class="boxes" style="--n:${cols.length}">${cols
       .map(([at, label]) => {
-        const x = k.split.find((y) => y.at === at);
+        const x = mine.find((y) => y.at === at);
         return x ? `<div${x.in ? ` class="wet" style="--q:${Math.min(100, Math.round(18 + x.in * 23))}%"` : ""}><b>${x.in ? g(x.in) + '"' : "–"}</b>${label}</div>` : '<div class="out"></div>';
       })
       .join("")}</div>`;
@@ -1566,7 +1575,7 @@
               return `<h2 class="storm">${esc(k.head)} <small>${esc(k.dates)}${old}</small></h2><div class="rows">${list.map(([x, y]) => row(x, y, max, cards.map(([, z]) => z))).join("")}</div>`;
             })
             .join("") +
-          `<p class="small" style="margin-top:12px">Our forecast, from the ${paper()} of ${wd(D.issued)} ${md(D.issued)} unless the heading names an earlier day. Pink line: most likely. Solid bar: likely. Faint bar: possible. Green line: reported so far. Each storm has its own scale. Odds are estimates.${cards.some(([, k]) => k.split) ? " Boxes: our total, split by when NBM and the NWS have it falling. Day is " + dayHours(cards[0][1].first) + ". On six past winters, an older NBM had a storm's snowiest day (day and night together) right 6 or 7 times in 10, up to 4 days out; guessing gets about 5. Longer storms are harder, and farther out is untested." : ""}</p>`
+          `<p class="small" style="margin-top:12px">Our forecast, from the ${paper()} of ${wd(D.issued)} ${md(D.issued)} unless the heading names an earlier day. Pink line: most likely. Solid bar: likely. Faint bar: possible. Green line: reported so far. Each storm has its own scale. Odds are estimates.${cards.some(([, k]) => k.split) ? " Boxes: our total, split by when NBM and the NWS have it falling. Day is " + dayHours(cards[0][1].first) + ". On six past winters, an older NBM had a storm's snowiest day (day and night together) right 6 or 7 times in 10, up to 4 days out; guessing gets about 5. Longer storms are harder, and farther out is untested. Once a storm has started, the boxes show only what the reports don't hold yet." : ""}</p>`
         : `<p style="margin-top:18px">The ${paper()} has no snow range open for ${esc(R.name)} right now. The models are below.</p>`
     }</section>
   ${shortRange(sites)}

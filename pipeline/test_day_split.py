@@ -76,6 +76,30 @@ def test_the_page_shows_the_updates_own_split_until_the_next():
     assert run(4, during, False) == [0, 4] and run(6, during, False) == [0, 6] and run(6, during, True) == [0, 6], "under way: its last shares"
 
 
+def test_a_storm_partly_on_the_ground_boxes_only_what_is_left():
+    """Jackson's Dec 25-27 call as the app held it on the evening of Dec 25: 10", 2" of it on that morning's report."""
+    at = ["2026-12-24T12:00Z", "2026-12-25T00:00Z", "2026-12-25T12:00Z", "2026-12-26T00:00Z", "2026-12-26T12:00Z", "2026-12-27T00:00Z"]
+    split = [{"at": a, "steps": 2, "label": a, "in": x, "share": s} for a, x, s in zip(at, [0, 0, 4, 2, 0, 4], [0, 0, .4, .2, 0, .4])]
+    k = {**num("2026-12-25", "2026-12-27", 10), "split": split}
+    day = lambda d, x: {"d": d, "in": x}  # noqa: E731
+    got = ds.left(k, [day("2026-12-24", 0), day("2026-12-25", 2)])
+    assert (got["got"], got["in"], got["gap"], got["over"]) == (2, 8, False, False)
+    assert [(x["at"], x["in"]) for x in got["split"]] == list(zip(at[2:], [3.5, 1.5, 0, 3]))
+    assert k["split"] == split, "the split itself is kept for the next update"
+    assert ds.left(k, [day("2026-12-24", 0)]) is None and ds.left(k, [day("2026-12-25", None)]) is None
+    assert ds.left(k, [day("2026-12-25", 0)])["in"] == 10
+    over = ds.left(k, [day("2026-12-25", 2), day("2026-12-26", 9)])
+    assert (over["in"], over["split"]) == (0, None)
+    done = ds.left(k, [day("2026-12-25", 2), day("2026-12-26", 3), day("2026-12-27", 4)])
+    assert done["over"] and done["got"] == 9
+    hole = ds.left(k, [day("2026-12-26", 3)])
+    assert hole["gap"] and hole["in"] is None and hole["split"] is None
+    dry = ds.left({**k, "split": [{**x, "share": 0} for x in split]}, [day("2026-12-25", 2)])
+    assert dry["in"] == 8 and dry["split"] is None
+    assert ds.left({**k, "split": None}, [day("2026-12-25", 2)])["in"] == 8
+    assert ds.lines({"JHRV": [{**k, "left": got}]})[1].startswith('  under way, what the app shows: 2" reported, 8" not yet: ')
+
+
 if __name__ == "__main__":
     for name, f in list(globals().items()):
         if name.startswith("test_"):
