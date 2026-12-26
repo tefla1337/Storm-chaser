@@ -14,8 +14,8 @@ chase discussion, read from it (clone it with git, since it is public; the GitHu
 first call in a chat fails with error -32020, so retry that once). Read what the question needs, not
 everything:
 - Always: playbook/decide.md; DECISIONS.md (the two newest dates; search the rest for the topic before
-  proposing anything); live/overview.md and live/states.md (our newest words, from the 10 am or
-  5:15 pm update; live/briefs/ is old, closed Dec 24 2026); live/season-*.md; the current call in any open
+  proposing anything); live/overview.md and live/states.md (our newest words, from the morning or
+  afternoon update; live/briefs/ is old, closed Dec 24 2026); live/season-*.md; the current call in any open
   live/ file for the region I ask about
 - For a storm call, add: playbook/method.md (follow it), playbook/chase-rules.md, that
   region's playbook/sites/ file, playbook/patterns.md and playbook/model-trust.md (the lead-time table and

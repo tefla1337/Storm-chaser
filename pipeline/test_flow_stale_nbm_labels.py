@@ -2,7 +2,7 @@
 """Checks for the NBM column labels and the flow stale-run flag (Dec 21 2026). No network, no pytest needed.
 Run from anywhere: python3 pipeline/test_flow_stale_nbm_labels.py   (exits 1 on the first failure)
 
-1. latest/nbm.md says that Lo/Hi, Max gust (and water, snow, frz lvl) are the 24 h ending 6 am, not the named day.
+1. latest/nbm.md prints Lo/Hi, frz lvl and Max gust on the day they happen; water and snow stay the 24 h ending 6 am, and so does the stored run.
 2. fetch_flow asks for past data when a run started before 00 UTC today (AIGEFS stuck Dec 19-21 2026), and
    flags a model whose newest stored run is too old, in the manifest and on summary.md / trend.md.
 3. A run whose numbers may belong to another run waits (ensembles) or is marked (NBM), never without saying so.
@@ -50,11 +50,14 @@ red = fn.reduce(d, nbm_now, 2, now + dt.timedelta(days=9))
 check(red["days"][0]["gust_max_mph"] == 60, "NBM the first morning's gust is the 24 h before it (period unchanged)")
 page = fn.render(CFG["nbm"], [site], {site["code"]: red}, now, now)
 header = next(x for x in page.splitlines() if x.startswith("| Morning"))
-check("Max gust mph (prev 6a→6a)" in header and "Lo/Hi °F (prev 6a→6a)" in header,
-      "NBM gust and Lo/Hi headers name the 24 h ending 6 am")
+check("Max gust mph (that day 6a→6a)" in header and "Lo/Hi °F (that day 6a→6a)" in header and "Snow (prev 6a→6a)" in header,
+      "NBM gust and Lo/Hi headers name that day, snow the 24 h before")
+table = [x for x in page.splitlines() if x.startswith("| ")][1:]
+check(f"{first - dt.timedelta(days=1):%a %m/%d} itself (6a→6a): Lo/Hi 20/20 °F, max gust 60 mph" in page and table[0].endswith("| 10 |") and table[1].endswith("| – |"),
+      "NBM the 60 mph is on the day it blows, the next day has its own 10, and a day past the last has none")
+check([x["gust_max_mph"] for x in red["days"]] == [60, 10], "NBM the stored rows keep the 24 h before (the app and the archive read those)")
 check("Lift-hrs snow (6a-4p)" in header, "NBM lift-hours column names its own window")
-check("Only Lift-hrs snow is the named day" in page and "Max gust cover the 24 h *before* that morning" in page,
-      "NBM page header says which columns are the day before")
+check("Never shift them" in page, "NBM page header says the shift is done")
 
 # ---------- 2a. past_days for a run that started before 00 UTC today ----------
 fixed = dt.datetime(2030, 2, 3, 4, 30, tzinfo=dt.timezone.utc)

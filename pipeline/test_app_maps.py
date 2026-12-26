@@ -412,6 +412,11 @@ def test_two_ensembles_compared():
     assert not near["clear"] and near["low"] == [None, None]
 
 
+def test_the_day_a_writer_reads_is_the_mountain_one():
+    at = lambda *a: am.mountain(dt.datetime(*a, tzinfo=am.UTC))  # noqa: E731
+    assert at(2027, 1, 1, 0) == "Thu Dec 31, 5 PM" and at(2027, 1, 1, 12) == "Fri Jan 1, 5 AM" and at(2027, 4, 2, 0) == "Thu Apr 1, 6 PM"
+
+
 def test_a_run_still_arriving_is_left_for_the_next_hour():
     """NOAA had posted the 20z run's last hour before f190 (Dec 23 2026): the run before, already held, stays, and nothing fails."""
     full, late, was, asked = utc(23, 18), utc(23, 20), (am.posted, am.old_run), []

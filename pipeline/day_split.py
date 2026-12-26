@@ -14,6 +14,8 @@ The total is our call and is never changed here. Only its timing comes from mode
   tidy   pieces under MIN_IN are dropped and the rest scaled back up, then rounded to 0.5", or to 1" from WHOLE_IN up, so they add to our total exactly.
 A storm under way keeps its last shares once the models no longer hold its first hours (5 am on its second day). If our total has changed since, the same
 shares are used on it.
+A storm under way whose update logged a row for the mornings left (app_data.rests()) has that number as "rest", and the boxes are its own: the rest's most likely
+shared out over the mornings left, by the newest models, like any other total. The next paragraph is for a storm without one.
 Once some of its mornings are reported (the call's own stake, live/reported.csv), the split above is left as it is and left() adds what to show instead:
 the pieces of the mornings not yet reported, scaled down where they add to more than our total less what is reported (to the nearest half inch). They are
 never scaled up: a storm that has come in short so far does not move its shortfall onto the days ahead. A morning missing from the reports before a later one leaves that part unknown, and no amounts are shown.
@@ -90,7 +92,7 @@ def fresh(k, site, today):
 def kept(k, site, updates, same=False):
     """The split of the same mornings in the newest kept update that has one, on our total now. same: only if the total was the same too."""
     for u in updates:
-        for old in u["calls"].get(site, []):
+        for old in (y for x in u["calls"].get(site, []) for y in (x.get("rest"), x) if y):
             if old.get("split") and (old["first"], old["last"]) == (k["first"], k["last"]) and (old["ml"] == k["ml"] or not same):
                 if old["ml"] == k["ml"]:
                     return old["split"]
@@ -107,11 +109,11 @@ def morning(x):
 
 def left(k, reported):
     """What is still to come of one of our numbers. reported: [{"d": morning, "in": inches or None}] at its stake. None while no morning of the storm
-    is reported, or with no number of ours. Else {"got": reported so far, "gap": a morning is missing before a later one, "over": every morning is in,
+    is reported, with no number of ours, or where a row of ours says what is left ("rest"). Else {"got": reported so far, "gap": a morning is missing before a later one, "over": every morning is in,
     "in": our total less got, "split": the pieces to come, never more than "in" nor than the split had them, or None, "dry": the split had nothing on those pieces}. "split" is also
     None when too little is left to place. On a gap "in" and "split" are None and "over" is False."""
     got = {x["d"]: x["in"] for x in reported if x["in"] is not None and k["first"] <= x["d"] <= k["last"]}
-    if not got or k["ml"] is None:
+    if not got or k["ml"] is None or k.get("rest"):
         return None
     last = max(got)
     day = dt.date.fromisoformat
@@ -130,9 +132,9 @@ def left(k, reported):
 
 
 def add(calls, sites, today, now, updates, keep=False):
-    """Puts "split" (or None) on every number of ours. keep: the newest update's own split first, while our total stands (the app, and a save with no new words)."""
+    """Puts "split" (or None) on every number of ours, and on its "rest". keep: the newest update's own split first, while our total stands (the app, and a save with no new words)."""
     for c, v in calls.items():
-        for k in v:
+        for k in (y for x in v for y in (x, x.get("rest")) if y):
             begun = now >= pieces(dt.date.fromisoformat(k["first"]), dt.date.fromisoformat(k["last"]), today)[0][0]
             k["split"] = (kept(k, c, updates[:1], same=True) if keep else None) or fresh(k, sites.get(c) or {}, today) or (kept(k, c, updates) if begun else None)
 
@@ -165,7 +167,11 @@ def lines(calls):
     out = []
     for c, v in calls.items():
         for k in v:
-            said = ", ".join(f"{x['label']} {x['in']:g}\"" for x in k["split"] if x["in"]) if k["split"] else "no split (the models don't cover it, or have no snow)"
+            r = k.get("rest") or k
+            said = ", ".join(f"{x['label']} {x['in']:g}\"" for x in r["split"] if x["in"]) if r["split"] else "no split (the models don't cover it, or have no snow)"
+            if r is not k:
+                out.append(f"{c} {k['first']} to {k['last']}, under way, {k['ml']:g}\" called before it began. Still to come, {r['first']} to {r['last']}, {r['ml']:g}\": {said}")
+                continue
             out.append(f"{c} {k['first']} to {k['last']}, {k['ml']:g}\": {said}")
             if k.get("left"):
                 out.append(f"  under way, what the app shows: {under_way(k['left'])}")
