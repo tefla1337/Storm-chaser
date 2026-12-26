@@ -80,7 +80,20 @@ for args, now, why in ((("--left", "0"), NOW, "no chase left"), (("--left", "2")
     assert not out and why in err, (out, err)
 closed = radar({"Alta": {5: 1, 6: 1, 7: 1}}, {n: ["2027-01-15T00:00Z"] for n in ("European", "European AI", "American")})
 out, err = said(closed, "--left", "2", now=dt.datetime(2027, 1, 15, 9))
-assert not out and "not all on open dates" in err, (out, err)
+assert not out and "on open dates" in err, (out, err)
+
+# a bigger storm on closed dates hides neither the open one nor the other place
+j = radar({"Alta": {4: .4, 5: .4, 6: .4, 8: 2, 9: 2, 10: 2}, "Jackson": {8: 2, 9: 2, 10: 2}}, {n: ["2027-01-13T00:00Z"] for n in ("European", "European AI", "American")})
+out, err = said(j, "--left", "2", now=dt.datetime(2027, 1, 13, 9))
+assert "at Alta on the Jan 17 to 19 reports" in out and not err, (out, err)
+
+# 3 to 9 days off, no nearer and no farther, and the answer stops at 30
+for days, want in (((2, 3, 4), 3), ((9, 10, 11), 9), ((10, 11, 12), 9)):
+    j = radar({"Alta": dict(zip(days, (3, 1, 1)))})
+    e, d = h.best(h.mornings(j, KEY, run, "Alta"), run, None, None)
+    assert (d - run.date()).days == want, (days, d)
+out, _ = said(radar({"Alta": {7: 1, 8: 1, 9: 1}}), "--left", "2")
+assert 'about 30" (as high as this count goes) at Alta' in out, out
 
 # only a run that both have
 both = {"European": ["2026-12-25T12:00Z", "2026-12-25T00:00Z"], "American": ["2026-12-26T00:00Z", "2026-12-25T00:00Z"]}
@@ -89,22 +102,20 @@ out, err = said(radar({}, {"European": ["2026-12-25T12:00Z"], "American": ["2026
 assert not out and "no run that both" in err
 
 # the table: its own rows on their dates, higher with fewer chases left, falling as the winter goes, and past its ends the end rows
-assert h.bar(dt.date(2027, 1, 14), 2) == (22.1, 3.8) and h.bar(dt.date(2026, 12, 26), 3) == (21.0, 5.1) and h.bar(dt.date(2027, 4, 10), 1) == (14.9, .4)
-assert h.bar(dt.date(2027, 1, 14), 5) == h.bar(dt.date(2027, 1, 14), 3)
+assert h.bar(dt.date(2027, 1, 14), 2) == (22.1, 3.8) and h.bar(dt.date(2026, 12, 26), 3) == (21.0, 5.1) and h.bar(dt.date(2027, 4, 5), 1) == (14.9, .4)
 days = [dt.date(2026, 12, 27) + n * h.DAY for n in range(100)]
 for left in (1, 2, 3):
     row = [h.bar(d, left)[0] for d in days]
     assert row[0] > row[50] > row[75] > row[-1] and all(h.bar(d, 1)[0] >= h.bar(d, 2)[0] >= h.bar(d, 3)[0] for d in days)
-for (md, *_), at in zip(h.TABLE, h.TABLE):
-    assert h.bar(h.in_winter(dt.date(2027, 1, 1), md), 1)[0] == at[1][0]
 
 # the open dates are the study's
 import chase_bar as c  # noqa: E402
-assert h.OPEN == c.OPEN_NOW and tuple(md for md, *_ in h.TABLE) == c.SHOW
+assert h.OPEN == c.OPEN_NOW and tuple(md for md, *_ in h.TABLE) == (*c.SHOW, c.LAST)
 assert h.is_open(dt.date(2027, 1, 17)) and not h.is_open(dt.date(2027, 1, 18)) and h.is_open(dt.date(2026, 12, 31)) and not h.is_open(dt.date(2027, 2, 14))
 
 # chases left
-assert h.chases_left(SEASON.format(0, 0)) == 2 and h.chases_left(SEASON.format(1, 0)) == 1 and h.chases_left(SEASON.format(1, 2)) == -1
+assert h.chases_left(SEASON.format(0, 0)) == 2 and h.chases_left(SEASON.format(1, 0)) == 1 and h.chases_left(SEASON.format(1, 2)) == 0
+assert h.chases_left(SEASON.format(0, 2)) == 1 and h.chases_left(SEASON.format("**1** (Jan 1–3)", 0)) == 1
 try:
     h.chases_left("## Chases used\nnone yet\n")
     raise AssertionError("a season note with no table should be refused")

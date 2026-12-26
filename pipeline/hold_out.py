@@ -3,10 +3,10 @@
 
 After fetching branch `site`:  git show origin/site:data/radar.json > /tmp/radar.json
   python3 pipeline/hold_out.py /tmp/radar.json [--place Alta|Jackson] [--from DATE --to DATE] [--left N]
-Prints the finished sentence and its caveat, or nothing with the reason on stderr (exit 0 either way; a broken file is exit 1).
+Prints the finished sentence and its caveat, or nothing with the reason on stderr (exit 0 either way; a broken file is exit 1, a wrong argument 2).
   --place       where the trip would go; left out, the place expected to bring more
   --from, --to  the trip's first and last report mornings (at least three); left out, the best three starting 3 to 9 days off
-  --left N      chases left; left out, read from the newest live/season-*.md, "Chases used": the low ends of the Tier 1 and 2 budgets less what is used
+  --left N      chases left, 0 to 3; left out, read from the newest live/season-*.md, "Chases used": the low ends of the Tier 1 and 2 budgets less what is used, each tier on its own
 
 It is a number to talk with, never a pass mark, and not our forecast: it changes no GO, WATCH, SKIP or row in live/forecasts.csv.
 
@@ -18,6 +18,7 @@ WHERE THE NUMBERS COME FROM: research/backtest.md, "When is a storm good enough 
   three mornings, times FACTOR (stake inches per inch of that water, winters 2023-24 to 2025-26), the two averaged, then LINE, because a trip picked for
   its forecast usually brings a little less. FACTOR and LINE: `chase_bar.py live`. LINE was fitted three days ahead; fitted at
   each of 4 to 9 days, it gives an answer within about an inch and a half for calls up to 30".
+  Above that it runs high: trips called 30" and up (37" on average) brought 28 to 30" on average in the six winters, so the answer stops at TOP.
 - FACTOR is an average storm's, so a warm storm reads too high here. The update says so when our own number is lower.
 - radar.json's water has been raised for the app (its "raised"), which is taken back out first. Only the European and the American, never the AI, and
   only a run that both have."""
@@ -33,11 +34,12 @@ CODE = {"Alta": "CLN", "Jackson": "JHRV"}
 ENDS = {"Alta": 11, "Jackson": 8}                                       # the hour, UTC, a morning's 24 hours end in the study (the Bowl's own report ends later, about 11 am)
 FACTOR = {"Alta": {"European": 34.9, "American": 25.2}, "Jackson": {"European": 19.5, "American": 18.2}}
 LINE = (2.2, .84)
+TOP = 30
 AHEAD = (3, 9)                                                          # days from the run's date to the first morning
 OLD = 36                                                                # hours after which a pair of runs is too old to talk from
 OPEN = (((12, 26), (1, 19)), ((2, 3), (2, 11)), ((2, 22), (4, 12)))     # chase_bar.OPEN_NOW
 TABLE = (((12, 27), (29.0, 23.9, 21.0), 5.1), ((1, 5), (28.1, 22.7, 19.5), 4.5), ((1, 14), (27.5, 22.1, 19.0), 3.8), ((2, 3), (26.7, 21.8, 18.6), 3.5),
-         ((2, 22), (25.3, 20.3, 17.2), 3.0), ((3, 8), (22.9, 17.3, 14.1), 2.0), ((3, 22), (21.0, 16.5, 15.3), 1.3), ((4, 5), (14.9, 14.2, 14.2), .4))
+         ((2, 22), (25.3, 20.3, 17.2), 3.0), ((3, 8), (22.9, 17.3, 14.1), 2.0), ((3, 22), (21.0, 16.5, 15.3), 1.3), ((4, 5), (14.9, 14.2, 14.2), .4), ((4, 10), (12.0, 12.0, 12.0), .1))
 DAY = dt.timedelta(days=1)
 
 
@@ -73,10 +75,10 @@ def is_open(first):
 
 def chases_left(text):
     """The low ends of the Tier 1 and Tier 2 budgets less what is used, from the season note's "Chases used" table."""
-    rows = re.findall(r"^\|\s*([12])\b[^|]*\|\s*(\d+)[^|]*\|\s*(\d+)\s*\|", text.partition("## Chases used")[2].partition("\n## ")[0], re.M)
+    rows = re.findall(r"^\|[\s*]*([12])\b[^|]*\|[^|\d]*(\d+)[^|]*\|[^|\d]*(\d+)[^|]*\|", text.partition("## Chases used")[2].partition("\n## ")[0], re.M)
     if sorted(t for t, _, _ in rows) != ["1", "2"]:
         raise ValueError('the season note\'s "Chases used" table has no plain Tier 1 and Tier 2 rows: give --left')
-    return sum(int(budget) - int(used) for _, budget, used in rows)
+    return sum(max(int(budget) - int(used), 0) for _, budget, used in rows)
 
 
 def pair(j, now):
@@ -108,17 +110,19 @@ def mornings(j, key, run, place):
 
 
 def best(fell, run, start, stop):
-    """(expected inches, first morning) of the best three report mornings in a row that the trip could have; None when there are none."""
-    got = [(sum(fell[d + n * DAY] for n in range(3)), d) for d in fell
+    """(expected inches, first morning) of the best three report mornings in a row, all on open dates, that the trip could have."""
+    reach = [(sum(fell[d + n * DAY] for n in range(3)), d) for d in fell
            if AHEAD[0] <= (d - run.date()).days <= AHEAD[1] and all(d + n * DAY in fell for n in range(3)) and (not start or start <= d and d + 2 * DAY <= stop)]
-    if not got:
-        return None
+    if not reach:
+        raise Nothing(f"no three mornings in a row that start {AHEAD[0]} to {AHEAD[1]} days after the newest run, {run:%H}z {run:%-m/%-d}")
+    if not (got := [g for g in reach if is_open(g[1])]):
+        raise Nothing("no three mornings in a row on open dates")
     called, d = max(got, key=lambda g: (g[0], -g[1].toordinal()))
-    return LINE[0] + LINE[1] * called, d
+    return min(LINE[0] + LINE[1] * called, TOP), d
 
 
 def number(n):
-    return ("no", "one", "two", "three", "four", "five", "six")[n]
+    return ("no", "one", "two", "three", "four", "five")[n]
 
 
 def sentence(expected, first, place, left, run):
@@ -127,8 +131,8 @@ def sentence(expected, first, place, left, run):
     days = f"{first:%b} {first.day} to {last.day if last.month == first.month else f'{last:%b} {last.day}'}"
     still = "fewer than one trip" if more < .75 else f"about {number(round(more))} trip{'s' * (round(more) != 1)}"
     return (f"With {number(left)} chase{'s' * (left != 1)} left, the number to hold out for at this point in the winter is about {round(mark)}\" in three mornings; "
-            f"the European and American ensembles expect about {round(expected)}\" at {place} on the {days} reports ({run:%H}z {run:%-m/%-d}, trimmed by what such forecasts usually fall short), "
-            f"and a winter usually brings {still} of 20\"+ from then on, on your open dates. On real forecasts, "
+            f"the European and American ensembles expect about {round(expected)}\"{' (as high as this count goes)' if expected == TOP else ''} at {place} on the {days} reports ({run:%H}z {run:%-m/%-d}, trimmed because the biggest forecasts usually come in lower), "
+            f"and a winter usually brings {still} of 20\"+ between Alta and Jackson from then on, on your open dates. On real forecasts, "
             + ("holding out with one chase left did no better than going at the first 20\"." if left == 1 else "holding out isn't shown to beat going at the first 20\"."))
 
 
@@ -138,7 +142,7 @@ def main(argv=None, now=None):
     ap.add_argument("--place", choices=CODE)
     ap.add_argument("--from", dest="start", type=dt.date.fromisoformat)
     ap.add_argument("--to", dest="stop", type=dt.date.fromisoformat)
-    ap.add_argument("--left", type=int)
+    ap.add_argument("--left", type=int, choices=range(4))
     a = ap.parse_args(argv)
     if bool(a.start) != bool(a.stop) or a.start and a.stop < a.start + 2 * DAY:
         ap.error("--from and --to go together and hold at least three mornings")
@@ -148,12 +152,7 @@ def main(argv=None, now=None):
         if left < 1:
             raise Nothing("no chase left")
         key, run = pair(j, now or dt.datetime.now(dt.timezone.utc).replace(tzinfo=None))
-        got = [(*b, p) for p in ([a.place] if a.place else CODE) if (b := best(mornings(j, key, run, p), run, a.start, a.stop))]
-        if not got:
-            raise Nothing(f"no three mornings in a row that start {AHEAD[0]} to {AHEAD[1]} days after the newest run, {run:%H}z {run:%-m/%-d}")
-        expected, first, place = max(got)
-        if not is_open(first):
-            raise Nothing(f"the mornings from {first:%b} {first.day} are not all on open dates")
+        expected, first, place = max((*best(mornings(j, key, run, p), run, a.start, a.stop), p) for p in ([a.place] if a.place else CODE))
     except Nothing as why:
         print(f"No \"hold out for\" sentence: {why}.", file=sys.stderr)
         return
