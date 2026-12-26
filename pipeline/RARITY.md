@@ -26,7 +26,7 @@ The research below led to it.
 | Colorado plot data | — | — | None found like BTAC's | SNOTEL only |
 
 Facts worth keeping (season context, not rules):
-- Were these records measured the same way all along (checked Dec 26 2026, `research/backtest.md`, "Is a rarity number skewed by winters when the record was measured differently?")? No mark needs changing. Berthoud's water reads 9% low before 2005-06, Independence Pass's thermometer 2 F cold before 1990-91; whether Alta's stake reads 16% more snow since 2019-20 is not settled.
+- Were these records measured the same way all along (checked Dec 26 2026, `research/backtest.md`, "Is a rarity number skewed by winters when the record was measured differently?")? Nothing found is a reason to change a mark; the short cold-snow records and the resorts' six winters could not be cleared. Berthoud's water reads 9% low before 2005-06, Independence Pass's thermometer 2 F cold before 1990-91; whether Alta's stake reads 16% more snow since 2019-20 is not settled.
 - Alta averages 548" at Collins (44 years) with mean density 8.36%. 2025–26 was the least snowy season
   on record (321") but water was 80% of average: a warm season looks far worse in inches than in water.
 - Wasserstein & Steenburgh (2024): Alta's top-5% 12-h events are ≥12" or ≥1.1" water. Water

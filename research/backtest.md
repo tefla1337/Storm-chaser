@@ -4949,9 +4949,9 @@ Rating 200 storms this way would take about 200 times 43,500 tokens, a few secon
 
 ## Is a rarity number skewed by winters when the record was measured differently? (PLAN §49; Dec 26 2026)
 
-**For Aybars: no rare, notable or very rare mark needs changing.** None of the long records behind the climate table has a fault like the one in Alta's NOAA observer, which caught a third less water for about 20 winters. That observer is not used for any rarity number. The marks he sees most, from the resorts' own six winters, have a different limit: six winters is few, not that they were measured badly.
+**For Aybars: nothing found is a reason to change a rare, notable or very rare mark, though not every record could be cleared.** None of the long records behind the climate table has a fault like the one in Alta's NOAA observer, which caught a third less water for about 20 winters. That observer is not used for any rarity number. The marks he sees most come from the resorts' own six winters. Those are too few to tell a fault from weather, so they are not cleared either; at Jackson and Alta, where a second stake could be checked, the reports hold up.
 
-The rules were fixed and reviewed on another model before anything was read. The check found the known fault first, as it had to: 1986-87 to 2006-07, 36% low, all eight neighbors agreeing.
+The rules were fixed and reviewed on another model before anything was read. The check found the known fault first, as it had to: 1986-87 to 2005-06, 36% low, all eight neighbors agreeing.
 
 | Record (winters) | Against the gauges around it |
 |---|---|
@@ -4960,18 +4960,18 @@ The rules were fixed and reviewed on another model before anything was read. The
 | Cold water and cold new snow (16 to 40) | none off. Three steady, 14 too short or too uneven to show a 15% step; in 5 of those 14, one big enough to matter would have shown |
 | Alta's Collins stake, 22 winters | water steady; snow and light snow not off, but see below |
 
-So the honest gap is cold new snow, the climate table's ski measure outside Alta: 7 of its 9 records (all but Berthoud's and Grizzly's) can't rule out a fault that matters, though none shows one. The same goes for Targhee's water and cold water and Independence Pass's cold water.
+So the honest gap is cold new snow, the climate table's ski measure outside Alta: 7 of its 9 records (all but Berthoud's and Grizzly's) can't rule out a fault that matters, though none shows one. The same goes for Targhee's water and cold water, Independence Pass's cold water and, just short of the 80% line, the Alta stake's light snow.
 
-**Berthoud (Winter Park).** Levelled to today, the rare mark for a week's cold water goes from 2.6" to 2.9", and storms at today's mark come 1.3 times a winter, not 1.0. Under the rules a small step decides nothing. That mark only says what kind of storm it is, after the resort's own snow has said how rare.
+**Berthoud (Winter Park).** Levelled to today, the rare mark for a week's cold water goes from 2.6" to 2.9" (very rare 3.5" to 4.0"), and storms at today's mark come 1.3 times a winter, not 1.0: enough to matter, had the step been large enough to count. Under the rules a small step decides nothing. That mark only says what kind of storm it is, after the resort's own snow has said how rare.
 
-**Alta's stake since 2019-20.** That is when Alta's file began listing every day. Beside the eight gauges the stake has read 16% more snow and 10% more water since; the fixed scan put p at 0.023, short of its 0.01. *After the look:* against the only other hand-measured snow in the same town, the NOAA observer, nothing moved (1.24 before, 1.24 since); against Brighton's observer it rose 12%. **Not settled, so nothing is changed.** If it were real, the old winters would be low and the climate table's rare marks a little low with them: a week of light snow 60" for 56", of all snow 73" for 68". The resort table (rare week 75") starts in 2020 and would not move.
+**Alta's stake since 2019-20.** That is when Alta's file began listing every day. Beside the eight gauges the stake has read 16% more snow and 10% more water since; the fixed scan put p at 0.023, short of its 0.01. *After the look:* against the only other hand-measured snow in the same town, the NOAA observer, nothing moved (1.24 before, 1.24 since); against Brighton's observer it rose 12%. **Not settled, so nothing is changed.** If it were real, the old winters would be low and the climate table's marks low with them: rare is 60" for 56" in a week of light snow, 73" for 68" of all snow, 42" for 37" in three days of all snow; very rare in a week of all snow 97" for 87". Storms at today's three-day mark would come 2.5 times a winter, not 2.0. The resort table (rare week 75") starts in 2020 and would not move.
 
-**Thermometers.** Two read off beside NASA's rebuilt weather (MERRA-2). Raising them moved no rare mark by more than an inch, but the median winter's biggest week went from 20" to 22" at Grizzly Peak and 19" to 21" at Independence Pass, which meets the rule's "matters".
+**Thermometers.** Two read off beside NASA's rebuilt weather (MERRA-2). Counting cold days again with the odd winters brought down to the newest ones' level (1.7 F and 2.7 F lower; at Independence Pass that level is the 2025-26 winter alone) moved no rare mark by more than an inch and Grizzly's very rare week by 1.6", but the median winter's biggest week went from 20" to 22" at Grizzly Peak and 19" to 21" at Independence Pass, which meets the rule's "matters".
 *After the look, neither is a reason to change a mark:* Grizzly stands within 1 F of its neighbors, and the "off" comes from a drop beside MERRA-2 in the last few winters that all eight gauges with a 2025-26 winter share, and NOAA's observers at Climax, Brighton and Alta partly do. Independence Pass really read 2 F cold, but in 1985-86 to 1989-90, before its cold-snow record starts; mended, its cold-water marks stay put.
-**If the gauges are what dropped** (about 2 F since 2023-24), a few more days count as cold now than used to. No rare mark would move by more than about an inch. Watch it.
+**If the gauges are what dropped** (about 2 F since 2023-24), a few more days count as cold now than used to. No rare cold-snow mark would move by more than about an inch, and cold water's by 0.3" at most; Snowbird's three-day cold water would come nearest to mattering (2.2" to 2.4", its median best up 10%). Watch it.
 
 **The resorts' own reports, 2020-21 to 2025-26** (*description; six winters can't tell a fault from weather*). Nine of the 60 resort winters stand 25% or more from that resort's others: Alta 2021-22 (0.79), Jackson and Targhee 2020-21 (both 1.34), Winter Park 2020-21 (0.75) and 2022-23 (1.29), A-Basin 2021-22 (0.79), Steamboat 2025-26 (0.79), and Aspen Highlands 2020-21 (0.64) and 2025-26 (0.78).
-Where a second stake stands at the same resort it follows the report: Jackson's 2020-21 report was 1.13 times Rendezvous Bowl's and 1.07 times Raymer's, in line with its other winters (1.00 to 1.17 and 0.97 to 1.13); Alta's 2021-22 was 0.91 of Collins (others 0.86 to 1.02). So those were the weather, or the gauges around, not the report. The other resorts have no second stake.
+Where a second stake stands at the same resort it follows the report: Jackson's 2020-21 report was 1.13 times Rendezvous Bowl's and 1.07 times Raymer's, in line with its other winters (1.00 to 1.17 and 0.97 to 1.13); Alta's 2021-22 was 0.91 of Collins (others 0.86 to 1.02). So those two look like the weather, or the gauges around, not the report. The other resorts have no second stake, so theirs stay open.
 
 Rare marks if those winters were levelled anyway, where the rules' "matters" was met:
 
@@ -4982,9 +4982,9 @@ Rare marks if those winters were levelled anyway, where the rules' "matters" was
 | Winter Park | 20" to 19" | 28" to 26" | 36" to 33" |
 | A-Basin | 18" to 18" | 23" to 23" | 26" to 28" |
 
-"A quarter more or less often" is one storm in four here, so the flag is easily tripped. **Recommendation: change none.** Read these marks as good to a few inches, Winter Park's most of all.
+"A quarter more or less often" is one storm in four here, so the flag is easily tripped. **Recommendation: change none.** Read the three- and five-day marks as good to about 3", the week's to as much as 7".
 
-**What could still be wrong.** All neighbors are of one network, so a change they all made together is invisible. A fault only in big storms, or of one to four winters, would be missed. A drift too slow for the scan could move a rare mark by about a tenth (the "slow wiggle" lines), and can't be told from weather.
+**What could still be wrong.** All neighbors are of one network, so a change they all made together is invisible. A fault only in big storms, or of one to four winters, would be missed. A drift too slow for the scan could move a rare mark by up to about a fifth (the "slow wiggle" lines), and can't be told from weather.
 **Deviations.** The rules send an "off" that "matters" to Aybars as a proposal to change the marks; the checks after the look took the reason away, so it goes to him as "leave them". The reading ran before one test on invented resorts passed (the test's own setup was at fault); rerun after, it is identical.
 
 Rebuild: `research/record_steady.py fetch`, then `read`. The full reading and the after-the-look script and output: project files, `record-steady/`.
