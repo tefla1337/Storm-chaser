@@ -1,6 +1,6 @@
 # What the written updates would have to say for v2
 
-A proposal. Nothing here is in force: `pipeline/SCAN.md` is the rule until v2 goes live and Aybars has said yes to the change. `v2/sample-words.md` is December 26's
+Items 1, 4, 7 and 8 are in force since December 26 (PR 283). The rest is a proposal: `pipeline/SCAN.md` is the rule until v2 goes live and Aybars has said yes to the change. `v2/sample-words.md` is December 26's
 morning update rewritten this way, and `pipeline/storms.py` and `pipeline/app_data.py` (this branch) already read it.
 
 ## `live/overview.md`

@@ -278,18 +278,24 @@ def side_parts(text):
     return SIDES.split(re.sub(r"\*\*((?:(?:the )?case (?:for|against)|in your shoes):)\s+([^*]+)\*\*", r"**\1** \2", text, flags=re.I))
 
 
+def decided(text):
+    """(text without the first sentence that gives the day we decide, [that sentence] or [])."""
+    first, *when = re.split(DECIDE % DAY, text, maxsplit=1)
+    if not when:
+        return text, []
+    said, *after = re.split(r"(?<=[.!?*])\s+(?=[^a-z\s])", when[0], maxsplit=1)
+    return " ".join([first, *after]), [said]
+
+
 def sides(row):
-    """A row with the labels SCAN.md "The case for and against" asks for taken out of its words into fields of their own, in whatever order they stand, before a question or
+    """A row with the labels an open trip had through Dec 26 2026 (its words are paragraphs since: told()) taken out of its words into fields of their own, in whatever order they stand, before a question or
     after it: "for", "against", "shoes", each only where something is said, and "decide", the sentence with the day we decide (before the first label, or closing the last
     part). A "Decide" inside a case stays there. Changes the row and returns it; a second time changes nothing."""
     text, ask = side_parts(row.get("text", "")), side_parts(row.get("ask", ""))
     parts = [(SIDE[k.lower()], said) for p in (text, ask) for k, said in zip(p[1::2], p[2::2])]
     if not parts:
         return row
-    first, *when = re.split(DECIDE % DAY, text[0], maxsplit=1)
-    if when:
-        said, *after = re.split(r"(?<=[.!?*])\s+(?=[^a-z\s])", when[0], maxsplit=1)
-        first, when = " ".join([first, *after]), [said]
+    first, when = decided(text[0])
     k, last = parts[-1]
     last, *end = re.split(DECIDE % ("" if k == "shoes" else DAY + "[^*]*$"), last, maxsplit=1)
     parts[-1] = k, last
@@ -304,24 +310,39 @@ def sides(row):
     return row
 
 
+def paragraphs(words):
+    """The words of one "Ahead" bullet: [its own line, the first paragraph under it, ...], each on one line."""
+    words = re.sub(r"\*\*((?:Question|Still open)[^*:]*:)\s+([^*]+)\*\*", r"**\1** \2", re.sub(r"(\n[ \t]*)[-*]\s+", r"\1", words))
+    return [re.sub(r"\s+", " ", x).strip() for x in re.split(r"\n\s*\n", words) if x.strip()]
+
+
 def told(words):
-    """The words of one "Ahead" bullet, nested bullets and all, as fields: "text", "ask" (its question) and what sides() finds."""
-    words = re.sub(r"\s+", " ", re.sub(r"\n\s*[-*]\s+", " ", words))
-    words = re.sub(r"\*\*((?:Question|Still open)[^*:]*:)\s+([^*]+)\*\*", r"**\1** \2", words)
-    text, _, ask = QUESTION.sub("\0", words, count=1).partition("\0")
-    return sides({"text": text.strip(" ,"), "ask": ask.strip()})
+    """The words of one "Ahead" bullet, nested bullets and all, as fields: "text", "ask" (its question) and, for an open trip told in paragraphs under its line
+    (SCAN.md, "An open trip, told in paragraphs"), "take", the list of them, and "decide", the sentence with the day we decide: on its line, or a paragraph of its
+    own at the end. One with the older labels, or no paragraphs, is read as before: sides()."""
+    line, *under = paragraphs(words) or [""]
+    if not under or side_parts(" ".join([line, *under]))[1:]:
+        text, _, ask = QUESTION.sub("\0", " ".join([line, *under]), count=1).partition("\0")
+        return sides({"text": text.strip(" ,"), "ask": ask.strip()})
+    cut = [QUESTION.sub("\0", x, count=1).partition("\0") for x in (line, *under)]
+    (line, *take), ask = [x[0].strip(" ,") for x in cut], " ".join(x[2].strip() for x in cut if x[2])
+    text, when = decided(line)
+    take = [x for x in take if x]
+    if take and not when and re.match(DECIDE % DAY, take[-1]):
+        when = [take.pop()]
+    return {"text": text.strip(" ,"), "ask": ask} | ({"take": take} if take else {}) | ({"decide": when[0].strip()} if when else {})
 
 
 def radar(text):
     """The brief's "On the radar" bullets, `**when · where (Tier n): status** the rest`, taken apart so the page can set them as rows.
     A bullet written another way becomes {"plain": its text}. None if no bullet can be read, or if there is text outside them: the page then shows
-    the section as it stands. The two cases and "In your shoes" become fields of their own (told())."""
+    the section as it stands. An open trip's paragraphs, indented under its bullet, become a field of their own (told())."""
     out = []
     first, *bullets = re.split(r"^- ", text, flags=re.M)
     if first.strip():
         return None
     for b in bullets:
-        if re.search(r"\n\s*\n\s*\S", b):           # a paragraph after the list
+        if re.search(r"\n[ \t]*\n\S", b):           # a paragraph after the list; an indented one is the bullet's own
             return None
         b = b.strip()
         m = re.match(r"\*\*([^*]+?) · ([^*]+?)\*\*(.*)", b, re.S)

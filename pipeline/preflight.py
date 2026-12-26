@@ -172,12 +172,12 @@ def bullets(at, text):
     for b in bullets:
         said = " ".join(b.split())[:70]
         rows = ad.radar("- " + b)
-        if re.search(r"\n\s*\n\s*\S", b):
-            out.append(f"{at}: a paragraph after the bullet \"{said}...\", so the app can't make rows; put it in a bullet or another section")
+        if re.search(r"\n[ \t]*\n\S", b):
+            out.append(f"{at}: a paragraph after the bullet \"{said}...\", so the app can't make rows; indent it two spaces if it is the bullet's own, or put it in a bullet or another section")
         elif not rows:
             out.append(f"{at}: the bullet \"{said}...\" is no row in the app; {RADAR}. A note that is no date to watch (a tool that failed) goes in the footer's Data gaps")
         else:
-            lost = words(" ".join(ad.side_parts(ad.QUESTION.sub("", b))[::2])) - words(" ".join(v for r in rows for v in r.values()))
+            lost = words(" ".join(ad.side_parts(ad.QUESTION.sub("", b))[::2])) - words(" ".join(x for r in rows for v in r.values() for x in ([v] if isinstance(v, str) else v)))
             if lost:
                 out.append(f"{at}: the app would lose {', '.join(sorted(lost))} from \"{said}...\"; {RADAR}")
     if not out and not ad.radar(text):

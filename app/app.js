@@ -907,9 +907,9 @@
       said.textContent = "Your browser blocked copying. Select the question above instead.";
     }
   });
-  /* What is coming, one row each: the call, the days and place in larger type, the point first, the rest smaller, a question to answer set apart. A trip still open has the
-     case for it, the case against it, what we would do and when we decide (SCAN.md, "The case for and against"); a row written before that has only the last two. A point
-     that opens in bold starts its own paragraph. */
+  /* What is coming, one row each: the call, the days and place in larger type, the point first, the rest smaller, a question to answer set apart. A trip still open is
+     told in plain paragraphs, then when we decide (SCAN.md, "An open trip, told in paragraphs"). A row saved through Dec 26 2026 has the case for it, the case against it and
+     what we would do under headings instead; there a point that opens in bold starts its own paragraph. */
   function radar(b) {
     const side = (name, s) =>
       s
@@ -925,7 +925,14 @@
         if (x.plain) return `<div><span></span><div class="says wide"><p class="rest">${inline(x.plain)}</p></div></div>`;
         const [first, rest] = sentence(x.text);
         return `<div>${x.call ? `<span class="sign ${x.call}">${x.call}</span>` : `<span class="sign none">Ahead</span>`}<div class="what"><h3>${esc(x.where)}</h3><b>${esc(x.when)}</b>${x.tier ? `<small>${esc(x.tier)}</small>` : ""}</div>
-    <div class="says"><p>${x.status ? `<strong>${esc(cap(x.status))}.</strong> ` : ""}${inline(cap(first))}</p>${rest ? `<p class="rest">${inline(rest)}</p>` : ""}${side("The case for", x.for)}${side("The case against", x.against)}${side("In your shoes", x.shoes)}${side("", x.decide)}${x.ask ? `<p class="rest"><a href="#questions" data-questions>Has a question for you, at the end of this page</a></p>` : ""}</div></div>`;
+    <div class="says"><p>${x.status ? `<strong>${esc(cap(x.status))}.</strong> ` : ""}${inline(cap(first))}</p>${rest ? `<p class="rest">${inline(rest)}</p>` : ""}${
+      x.take
+        ? `<div class="lead">${[...x.take, x.decide]
+            .filter(Boolean)
+            .map((p) => `<p>${inline(cap(p))}</p>`)
+            .join("")}</div>`
+        : side("The case for", x.for) + side("The case against", x.against) + side("In your shoes", x.shoes) + side("", x.decide)
+    }${x.ask ? `<p class="rest"><a href="#questions" data-questions>Has a question for you, at the end of this page</a></p>` : ""}</div></div>`;
       })
       .join("")}</div>`;
   }
