@@ -1,6 +1,6 @@
 # The early check
 
-One scheduled run a day, in the cloud, starting about 3:40 am MT, so its message is on his phone by 3:55. It is silent, with no commit, unless a GO covers today, in any region. The call was made the evening before: this confirms it and, in Colorado, helps him choose between Winter Park, Copper and A-Basin. The two written updates: `pipeline/SCAN.md`. Its prompt, and why the times and sources are these: `pipeline/SCAN-NOTES.md`, "Early check" (not part of the run's read).
+One scheduled run a day, in the cloud, starting about 3:40 am MT, so its message is on his phone by 3:55. It is silent, with no commit, unless a GO covers today, in any region. The call was made the evening before: this confirms it and, in Colorado, helps him choose between Winter Park, Copper and A-Basin. The day's written updates: `pipeline/SCAN.md`. Its prompt, and why the times and sources are these: `pipeline/SCAN-NOTES.md`, "Early check" (not part of the run's read).
 
 ## Gate, before anything else
 On a fresh copy of `main`, from its root: `python3 pipeline/early_check.py`. Its first line decides:

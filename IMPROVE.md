@@ -10,6 +10,10 @@ process, advocate.
 
 ## Open
 
+- [weight] **Every written update reads all of `SCAN.md`, most of it for the other two (critic note, Claude, Dec 26 2026).** *Evidence:* the file is about 100 KB. Two rehearsals on Dec 26, one overnight and one morning, read far more than its targets: roughly 150,000 to 200,000 tokens overnight against 45,000 to 65,000. *Proposal:* one short file per update plus a shared part, split with no change to a step and rehearsed before it goes live. Look at the January 3 review, with the usage. (Claude, Dec 26)
+  (addition) The app's list of what changed compares with the update just before, so in the morning it reads "since 4:35 am", an update Aybars got no message about; it could go back to the last one that sent one (`app_data.py`, `updates()`). (PR 293's review, Dec 26)
+  (addition) A morning number with a changed window counts beside the overnight one, as an afternoon's always has (`score_forecasts.py` header, "Limit"): two votes for one storm. Until the new grading starts, count how often it happens. (PR 293's review, Dec 26)
+
 - [accuracy] **Our calls are weighed against sources before a storm and hardly at all during one (critic note, Claude, Dec 26 2026).** *Evidence:* on 119 past storms the newest run beat the old call less the reports by 2" a storm (`research/backtest.md`, "What is left of a falling storm"), and nobody had asked before a 14" storm sat beside a 10" call. That test used NBM alone; whether the gauges' last hours, HRRR or the American and European runs say more once snow is falling is not known, and the usual miss is still 3.5".
   *Proposal:* the rows for what is left are now logged and scored. At the April review compare them with NBM alone; if ours don't win, give NBM's number plainly. (Claude, Dec 26)
 

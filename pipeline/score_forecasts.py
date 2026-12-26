@@ -103,8 +103,8 @@ Same-day revisions (Dec 22 2026). Fixed before any such row could be graded; no 
     our rows are counted: water, snow, plot water, confidence, lead, site and version tables, slices, storm counts,
     waiting and unscorable, and band_score.py's live grade.
   Which one (Dec 26 2026, before any overnight or morning row existed): the last row whose writer's run is `morning`, if there is one, else the
-    first row in the file, as before. So the number graded stays where it was before the overnight update (about 4:35 am) began: made about 10 am, after
-    the forecasters' posts and the resorts' reports. The lead shifts by the 5 hours between the two at most. A morning update that moved nothing logs no
+    first row in the file, as before. So for one window the number graded is made when it was before the overnight update (about 4:35 am) began: about 10 am, after
+    the forecasters' posts and the resorts' reports. Not where the morning changed the window: then both rows count ("Limit" below). The lead shifts by the 5 hours between the two at most. A morning update that moved nothing logs no
     row: the overnight row stays the counted one. From STANDING_START the morning's rows end /mid, not /morning, so there it is the first row again
     ("Standing forecast" says what still reads this).
   Why never an afternoon's or a chat's row after it: a revision exists only when something moved, so letting it replace the
@@ -138,7 +138,8 @@ Same-day revisions (Dec 22 2026). Fixed before any such row could be graded; no 
   Expert and model rows keep their own rule ("Expert and outside-model rows"): the first scorable row with a key is
     scored, a repeat is listed unscorable. Shadow rows: one per issue day, the first.
   Limit: a revision that also changes the window or the report mornings has a different key and stays a separate,
-    counted row, so that storm day still counts twice in our tallies.
+    counted row, so that storm day still counts twice in our tallies: an afternoon's always did, and a morning's now does too, beside an overnight
+    row made before the day's posts and reports.
 
 Standing forecast (Dec 23 2026; DECISIONS.md Dec 23: the app's words, numbers and calls are written each morning and afternoon; from Dec 26 three times a
 day: overnight about 5 am MT, morning about 10 am, afternoon about 5 pm). Which of our snow numbers is graded once there is more than one update a day. Off: STANDING_START is None, and nothing here changes a number until it is set. Written, shortened and

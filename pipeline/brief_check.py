@@ -15,7 +15,7 @@ a number of ours for every resort live/owed.json says is owed one (owed.py; ever
 line; inputs.json; at a GO, an avalanche and a road line for each region (--afternoon: only for a GO with a day after today); an avalanche line for a Tier 1-2 WATCH 0 to 3 days out; a Colorado line per resort on a day its pages showed snow;
 "Blend" where NBM is meant; yesterday's afternoon update (through PRACTICE_END, the last brief's day); no `call` row of the overnight update for a day that
 has begun (graded_early). From MORNING_FROM the overnight update has no browser and is written before the resorts' reports, the posts and Utah's and Bridger-Teton's
-avalanche ratings, so what needs those is asked of the morning one instead: the OpenSnow page or number per Colorado resort (colorado_lines), and those two centers' rating
+avalanche ratings, so what needs those is asked of the morning one instead: the OpenSnow page or number per Colorado resort (colorado_lines), any OpenSnow row and any post logged (morning_reads: by hand), and those two centers' rating
 (not_out_yet: the words that say it is still to come are enough). On a day with a GO it keeps last evening's words about today: those were checked then, and
 are left out of the checks on amounts and calls (kept). --morning and --afternoon check the day's later updates: what they log is only what moved, so only the rows they made are held to
 this update's rules, and what the first one does once a day isn't asked again. The morning one is about today onward, as the first is; the afternoon's day is over.
@@ -842,6 +842,9 @@ class Check:
     def ours(self):
         """Without a brief only (Updates.ours)."""
 
+    def morning_reads(self):
+        """Without a brief only (Updates.morning_reads)."""
+
     def files(self):
         n = len(re.findall(r"\bBlend\b", self.text))
         if n:
@@ -857,7 +860,7 @@ class Check:
             self.miss(f"yesterday's brief ({y}) has no afternoon update")
 
     def run(self):
-        for f in (self.layout, self.opening, self.method, self.amounts, self.decisions, self.times, self.graded_early, self.single_morning, self.timing, self.nws, self.three_way, self.owed, self.rest, self.windows, self.dropped, self.open_calls, self.go_lines, self.colorado_lines,
+        for f in (self.layout, self.opening, self.method, self.amounts, self.decisions, self.times, self.graded_early, self.single_morning, self.timing, self.nws, self.three_way, self.owed, self.rest, self.windows, self.dropped, self.open_calls, self.go_lines, self.colorado_lines, self.morning_reads,
                   self.weekdays, self.deepest, self.ours, self.files):
             try:
                 f()
@@ -875,8 +878,8 @@ PARTS = ("Why", "Skiing", "Days", "Sources")                                 # i
 BAR = re.compile(rf'{NUM}\s*[–-]\s*{NUM}"\s+(?:that\s+)?(?:a|the|this)\s+(?:[\w-]+\s+){{0,2}}trip\s+(?:needs|takes|wants)\b')     # what a trip needs, no forecast
 # Whose amount is it, in words nobody checks by eye first? THEIRS: a source or an old report, before the amount in its own clause. BOTH: we are in that clause
 # too. SAID: how our own forecast is put. MAYBE: a condition or a depth. DEPTH: a base, before or after its amount. In doubt it is asked about, by hand.
-THEIRS = re.compile(r"\b(?:NWS|NBM|grids?|ensembles?|models?|OpenSnow|Joel|Sam|Evan|Alan|Seth|Jim|HRRR|RRFS|NAM|GFS|ECMWF|Euro|European|American|Canadian|famil(?:y|ies)|\d+z|"
-                    r"got|fell|fallen|reported|bar (?:is|stays))\b", re.I)
+THEIRS = re.compile(rf"\b(?:NWS|NBM|grids?|ensembles?|models?|OpenSnow|Joel|Sam|Evan|Alan|Seth|Jim|HRRR|RRFS|NAM|GFS|ECMWF|Euro|European|American|Canadian|famil(?:y|ies)|\d+z|"
+                    rf"got|fell|fallen|reported|bar (?:is|stays)|(?:{'|'.join(NAMES.values())}|Snowbird|Highlands|Bowl|summit|stake|resort) reports)\b", re.I)
 BOTH = re.compile(r"\b(?:I|me|my|we|our|ours|with|as|since|after|now|agrees?|backs?|supports?)\b", re.I)
 SAID = re.compile(r"\bI['’]m (?:still )?(?:at|holding)\b|\bgets?\b|\breports?\b|~", re.I)
 MAYBE = re.compile(r"\b(?:if|unless|could|might|may|would|up to|season|depth|base|snowpack|stake|ground|behind)\b", re.I)
@@ -1197,6 +1200,25 @@ class Updates(Check):
             self.miss(f'{name}: "Next ski day" has no line with its snow after the lifts close, or "timing not read"')
         elif not any(d["site"] == site and d["day"] == day for d in days(read_timing(self.main), self.day, self.later)):
             self.miss(f'{name}: no live/timing.csv row for {day}, and Data gaps has no "{name}: timing not read"')
+
+    def said_not_read(self, words):
+        """Does an item of Data gaps, cut as in excuses(), say these weren't read, for Colorado or for no one place? One resort's page or one person's post is no answer for all."""
+        cut = re.split(r"[,;]|\.\s+(?=[A-Z])", PLACES.sub(lambda m: m[0].replace(",", " and"), self.gaps))
+        one = re.compile(rf"\b(?:{'|'.join(NAMES.values())}|Seth|Jim|Evan|Alan|Joel|Sam)\b")
+        return any(re.search(words, x) and re.search(NOT_READ, x, re.I) and not one.search(x) for x in cut)
+
+    def morning_reads(self):
+        """The morning update is the one that opens OpenSnow's pages and the posts. Neither left a row: skipped, or an honest quiet morning (dry Colorado: SCAN.md,
+        "Colorado by resort"; no post newer than the overnight read)? The files can't tell, so by hand, and Data gaps answers it. Rows of only some resorts: colorado_lines()."""
+        if self.slot != "mid":
+            return
+        if not any(sf.source_of(r) == "opensnow-model" for r in self.all_rows) and not self.said_not_read(r"OpenSnow['’]?s? pages?\b|Colorado pages\b"):
+            self.hand('no opensnow-model row today: add them, or write "Colorado: OpenSnow pages not read" and why (dry, or it failed) in Data gaps')
+        log = self.main / "live" / "experts.csv"
+        rows = csv.DictReader(x for x in log.read_text(encoding="utf-8").split("\n") if x.strip() and not x.startswith("#")) if log.exists() else []
+        if not any(r["scan"] == sf.SLOTS["mid"] and re.match(r"\d{4}-\d\d-\d\dT\d\d:\d\dZ$", r["read_utc"] or "") and dt.datetime.strptime(
+                r["read_utc"], "%Y-%m-%dT%H:%MZ").replace(tzinfo=dt.timezone.utc).astimezone(sf.MT).date() == self.issued for r in rows) and not self.said_not_read(r"\b[Pp]osts?\b"):
+            self.hand('no row of this update in live/experts.csv: log the posts it read, or write "no new posts" or "posts not read" in Data gaps')
 
     def colorado_lines(self):
         """The app lists each resort from its rows: on a day the resort pages showed snow, one with neither our number nor OpenSnow's shows a dash. Asked of the

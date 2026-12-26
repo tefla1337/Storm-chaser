@@ -237,6 +237,7 @@ Rewritten Dec 23 2026 on his notes about the app; no method bump (it logs no amo
 - **His to change, all Claude's choice:** the word limits, the standings and their tests. 6", 3" and 1" are there to stop loose use; they were not fitted to anything.
 - **Long range's sources reach different distances:** `trend.md` stops at day 10; CPC's text and `compare.json` cover the second week.
 - **The headings are read by code** (`pipeline/app_data.py`): it skips a heading it doesn't know and lists it as a problem on the page, so change it there first. On Dec 23 the AI section's heading said "afternoon" as well as its run, and the page left it out.
+- **Next 15 days,** what he asked for (Dec 24): "What's your read? What are the trends? Things that impact your confidence? What you might dismiss?"
 - **For later, `brief_check.py`:** the seven headings with their dates, words per section, GO/WATCH/SKIP outside the 5 am sentence, "today" or "tomorrow", a standing from the list (its last line takes what is left, so one always fits), the same sentence in two sections. The afternoon update: one bold sentence, one bullet per region.
 
 ### Write step 3: open calls and the decision log
@@ -299,7 +300,8 @@ A link in the message: Aybars, Dec 14 (then the brief's; the app's since the bri
   goes back to `(date)` and `/scan`.
 - **Cutoff 5:15 am:** Utah's overnight charts were on time on 8 of 9 nights (Dec 18 to 26), the latest of those posted at 5:01 am.
 - **No `call` row for today:** Colorado's graded call is the last one before 5:00 am, so a 4:45 row would take the place of the evening's, on which he decided.
-- **What is graded until the 7 pm rule starts:** the number after the posts and reports, as before: a `/morning` row counts in place of the overnight one (`score_forecasts.py` header, "Same-day revisions").
+- **What is graded until the 7 pm rule starts:** the number after the posts and reports, as before: a `/morning` row counts in place of the overnight one for the same window (`score_forecasts.py` header, "Same-day revisions"). A window the morning changes
+  makes a second counted row beside the overnight one, as an afternoon's already did.
 - **The task's prompt,** kept here word for word; change it with the task: "Storm Chaser overnight update for Aybars. 1. Attach the GitHub repo tefla1337/Storm-chaser with push access (add_repo) and clone it. Read CLAUDE.md.
   2. Open pipeline/SCAN.md, read it from the top, and do its section "The overnight update", whole. Today's date is the current date in America/Denver. 3. Commit and push to main. Send no notification and no message to
   anyone: end with one line saying what changed."
@@ -307,7 +309,7 @@ A link in the message: Aybars, Dec 14 (then the brief's; the app's since the bri
 
 ## The afternoon update
 - **Starts when the runs are in (Aybars, Dec 26 2026):** it was 5:17 pm by the clock, the morning one 10:07 am. Measured Dec 18 to 26 (MST): the European ensemble is parsed about 4:10 to 4:22, Utah's
-  chart readings about 4:32 when the charts post on time. Of 28 changes to Alta and Jackson numbers since mid-December, "Moved the call" named NBM in 18, an ensemble in 17, NWS in 14, a forecaster in 8.
+  chart readings about 4:32 when the charts post on time (3 of 8 afternoons, Dec 18 to 25; some never). Of 28 changes to Alta and Jackson numbers since mid-December, "Moved the call" named NBM in 18, an ensemble in 17, NWS in 14, a forecaster in 8.
   The prompt can't be edited, so the task opens at 4:05 pm and step 1 waits (`wait_runs.py`). What it gives up: Boulder's late discussion (4:34 to 5:24 pm) is often not out yet. The morning's 9:35 is
   when the forecasters' posts are up (6:20 to 9:30); the 12z `three_way.py` chart (about 10:15) then waits for the afternoon.
 - Moved from 3:15 pm with Aybars, Dec 13: the 12z IFS ENS reaches Open-Meteo ~4 pm MT and the 12z Utah plumes post ~4–4:15 pm MT (`plumes`

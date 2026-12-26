@@ -846,8 +846,10 @@ QPM = {**Q, S: later(WORDS).replace("I'm at 9", "I'm at 10"), V: later(TOLD), F:
 
 # the morning update of a day whose overnight one ran at 4:50 am: one number moved, no "Next ski day"
 EARLY = {F: Q[F].replace("m/am@10:14", "m/am@04:50"), D: Q[D].replace("m/am@10:14", "m/am@04:50").replace(",10:30,", ",04:50,")}
-QMID = {**Q, **{x: Q[x].replace("(2026-12-28)", "(2026-12-28, morning)").replace("I'm at 9", "I'm at 10") for x in (S, V)}, D: EARLY[D],
-        F: EARLY[F].replace("10:12 MT", "10:31 MT") + PMROW.replace("m/afternoon", "m/mid@10:44")}
+PAGE = "2026-12-28,CABTP,2026-12-29,2027-01-02,0,opensnow-model,,,,2026-12-29,2027-01-02,,\n"        # what it read: a resort page, a post
+POSTS = "# a comment, with a comma\nissued_utc,read_utc,scan,source,quote\n,2026-12-28T17:20Z,morning,opensnow,\n"
+QMID = {**Q, "live/experts.csv": POSTS, **{x: Q[x].replace("(2026-12-28)", "(2026-12-28, morning)").replace("I'm at 9", "I'm at 10") for x in (S, V)}, D: EARLY[D],
+        F: EARLY[F].replace("10:12 MT", "10:31 MT") + PMROW.replace("m/afternoon", "m/mid@10:44") + PAGE}
 
 
 @mock.patch.object(bc.sys.modules["rules_check"], "NO_BRIEF_FROM", "2026-12-28")       # the Dec 27 brief in FILES is the last one
@@ -949,7 +951,7 @@ def test_the_morning_update():
 
 def test_a_missed_overnight_update():
     """The morning one does the first update's whole list under its own headings and labels; nothing it is asked for needs the missed one."""
-    alone = {**QMID, F: Q[F].replace("m/am@10:14", "m/mid@10:44").replace("10:12 MT", "10:31 MT"), D: Q[D].replace("m/am@10:14", "m/mid@10:44"),
+    alone = {**QMID, F: Q[F].replace("m/am@10:14", "m/mid@10:44").replace("10:12 MT", "10:31 MT") + PAGE, D: Q[D].replace("m/am@10:14", "m/mid@10:44"),
              "live/timing.csv": FILES["live/timing.csv"].replace("m/scan", "m/mid@10:44"), S: QMID[S].replace("I'm at 10", "I'm at 9")}
     assert nobrief(alone, mid=True, first=False) == []
     assert nobrief({k: v.replace("m/mid@10:44", "m/morning") for k, v in alone.items()}, mid=True, first=False) == []
@@ -1108,6 +1110,11 @@ def test_no_brief_whose_amount():
         lone('BY HAND: Colorado, "Why"\'s ', say(x))
     for x in ("NBM has Winter Park at 11\".", "Alta's snow depth is 63\".", "Alta now has a 63\" base."):
         assert nobrief(Q, say(x)) == [], x
+    # what a resort reports is no forecast of ours; what lands on a report is
+    for x in ("Winter Park reports 11\" this morning.", "Winter Park reported 11\".", "At Winter Park the stake reports 11\"."):
+        assert nobrief(Q, say(x)) == [], x
+    lone('Colorado, "Why"', say("Winter Park has 11\" on Tuesday's and Wednesday's reports."))
+    lone('Colorado, "Why"', say("Winter Park, on Tuesday's and Wednesday's reports 11\"."))
     for x in ("I'm at 11\" for Winter Park.", "Winter Park gets 11\" on Tuesday."):
         lone('MISS: Colorado, "Why" says 11" for Winter Park', say(x))
 
@@ -1173,6 +1180,25 @@ def test_no_brief_colorado_resorts():
     with mock.patch.object(bc, "MORNING_FROM", "2026-12-29"):
         lone("MISS: Snowmass: no opensnow-model row", files={**Q, F: Q[F] + four})
         assert nobrief({**QMID, F: QMID[F] + four}, mid=True) == []
+
+
+def test_a_morning_that_read_no_page_or_no_post():
+    """By hand, since a quiet morning can honestly have neither; Data gaps answers it. Never asked of the other two updates."""
+    no_page, no_post = (F, PAGE, ""), ("live/experts.csv", ",2026-12-28T17:20Z,morning,opensnow,\n", "")
+    says = lambda *e, gaps="none": nobrief(QMID, *e, (S, "Data gaps: none", f"Data gaps: {gaps}"), mid=True)  # noqa: E731
+    lone("BY HAND: no opensnow-model row today", no_page, files=QMID, mid=True)
+    lone("BY HAND: no row of this update in live/experts.csv", no_post, files=QMID, mid=True)
+    lone("BY HAND: no row of this update in live/experts.csv", ("live/experts.csv", None, None), files=QMID, mid=True)
+    for old in ("2026-12-28T17:20Z,overnight", "2026-12-28T06:20Z,morning", "2026-12-27T17:20Z,morning"):                     # the overnight's; 11:20 pm the day before; yesterday's
+        lone("live/experts.csv", ("live/experts.csv", "2026-12-28T17:20Z,morning", old), files=QMID, mid=True)
+    for x in ("Colorado: OpenSnow pages not read, dry", "OpenSnow's pages weren't read", "Seth unread; OpenSnow pages not read (no browser)"):
+        assert says(no_page, gaps=x) == [], x
+    for x in ("no new posts", "Seth's page not read; posts not read", "No new post since the overnight update"):
+        assert says(no_post, gaps=x) == [], x
+    assert says(no_page, no_post, gaps="OpenSnow pages not read; no new posts") == []
+    for e, x in ((no_page, "Copper: OpenSnow page not read"), (no_page, "OpenSnow pages read late"), (no_post, "Seth's posts not read"), (no_post, "OpenSnow pages not read")):
+        assert len(says(e, gaps=x)) == 1, x
+    assert nobrief(Q) == [] == nobrief(QPM, pm=True)                                                               # neither row in either
 
 
 def test_overnight_a_rating_that_is_not_out_yet():
