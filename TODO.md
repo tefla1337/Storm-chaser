@@ -5,7 +5,7 @@ proposals in `IMPROVE.md`, what's built in `pipeline/README.md`, history in the 
 item when it's done (CLAUDE.md, "One home per fact").
 
 ## Next working session (raise first)
-- [ ] **First snowy morning with the early check's COtrip reading** (`SCAN-EARLY.md` step 4): could the cameras be read in time, and did Aybars's word on the drive agree? (Two test nights could read seven of the spots in the dark: `pipeline/road_now.py`'s header.)
+- [ ] **First snowy morning with the early check's COtrip reading** (`SCAN-EARLY.md` step 4): could the cameras be read in time, and did Aybars's word on the drive agree? (Two test nights could read eight of the spots in the dark: `pipeline/road_now.py`'s header.)
       Real rows of COtrip's Closures list have not been seen yet for I-70.
 - [ ] **Apr 30 2027, or at 20 warned rows: score the Alta big day watch** (`bigday_flag.py score` on a `runs-2026-27` checkout).
 - [ ] **Correct the big-day under-call** (Aybars, Dec 21: a priority, "let's not bury that one too far"; placed first

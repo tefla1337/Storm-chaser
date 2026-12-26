@@ -15,9 +15,10 @@ READING COTRIP (two to four minutes; tried at noon Dec 24 2026 and before dawn D
      lists US 40 over Berthoud Pass and US 6 over Loveland Pass, which name I-70. Then the Closures button, the same way.
   2. The Cameras button, then collapse the left panel: 24 pictures fit one screenshot. In the dark use these; each showed the road on both nights. Search:
        "I-70 MP 27"  denver 274.10, or 274.75         "I-70 MP 26"  golden 263.50, or 265.70          "I-70 MP 24"  floyd 247.10
-       "I-70 MP 23"  empire 233.30                    "I-70 MP 21"  herman 217.85, eisenhower 213.45  "I-70 MP 20"  silverthorne 205.75
+       "I-70 MP 23"  empire 233.30                    "I-70 MP 21"  herman 217.85, eisenhower 213.45  "I-70 MP 20"  silverthorne 205.75, tunnel 209.85
      Lane lines showing: bare road, clear. A white road with wheel tracks and no lines: snow. Damp and black ice can't be told apart from dry; where the state's words are worse, they stand.
-     Too dark or unclear at 4 am, so left out until daylight: Idaho Springs, Georgetown, the climb west of the tunnel, Frisco, Copper, Winter Park, Loveland Pass. Most have a pavement sensor,
+     Silverthorne's camera turns: without lane lines or a white road in view, leave it out. A bare road doesn't last: at 209.85 it went from bare at 3:20 am to covered at 3:51 on Dec 26.
+     Too dark or unclear at 4 am, so left out until daylight: Idaho Springs, Georgetown, Frisco, Copper, Winter Park, Loveland Pass. Most have a pavement sensor,
      and the state's list covers them all. No camera at all: the top of Berthoud Pass, Keystone, A-Basin. In daylight also search "I-70 MP 22", "I-70 MP 19", "US 40 MP 2" and "US 6 MP 226".
   3. The list of pictures gives no times. Open the tunnel's, or another that decides the drive, to see that it is from this hour: open it from the list, not by its link, and no more than two in one browser call (three ran past its 50 seconds).
 HOW THE DARK PICTURES DID  Dec 26 2026, 3:20 am, light snow: "snow" at Herman Gulch and the tunnel, where the state's list, three minutes old, said wet with icy spots. The pavement sensors an hour
