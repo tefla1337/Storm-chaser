@@ -18,8 +18,9 @@ record and takes the regular European's: it put out 0.87 (Alta) and 0.95 (Jackso
 PAST DAY 8, six winters (research/backtest.md, "The 15-day snow chart past day 8"): to day 13 the averages were neither high nor low, big three-day storms came about
 as often as their share of members, and a day that stood out was a lean. TESTED is the two ensembles that was tried on; its lines in the report use only them.
 ONE is the same for the European single run's 9 km grid at the resorts' points: gauge over model, December to March of those three winters, from
-Open-Meteo's stitched record of it (the first hours of each run; by winter 2.22, 2.16, 2.04 at Alta, 1.21, 1.21, 1.31 at Jackson). Longer leads were not
-checked. The total snow map shows that run as it comes, so the two differ.
+Open-Meteo's stitched record of it (the first hours of each run; by winter 2.22, 2.16, 2.04 at Alta, 1.21, 1.21, 1.31 at Jackson). At longer
+leads, two winters (2024-25, 2025-26) of whole runs at the gauges gave 1.87, 2.09 and 2.33 at Alta and 1.28, 1.30 and 1.43 at Jackson for days 1 to 2, 3 to 4 and 6 to 8 (research/backtest.md, "Is the newest
+European run closer"); by winter Alta ran 1.67 to 2.73. The total snow map's colors show that run as it comes; its table gives this number beside, for every run it keeps (raise_map).
 How it did at days 6 to 8, on the winters the factors come from (both ensembles averaged, gauge water at 13.5 to 1): when this many members had
   18"+ in three days at Alta      3, 16, 33, 50, 76%    it came 3, 19, 46, 49, 78% of the time (measured snow is softer: 64% at the top, 10% at 16)
   12"+ in three days at Jackson   3, 17, 32, 48, 71%    it came 7, 20, 34, 48, 84%
@@ -151,19 +152,36 @@ def one(model, name, held):
     return am.iso(run), {c: reduce(s) for c, (s, _) in got.items()}, {c: reduce(10 * w.mean(0, keepdims=True))[0] for c, (_, w) in got.items()}
 
 
+def raised(j, code):
+    """A total snow file's running total at a resort as this page works snow out, inches, every EVERY hours from the run's start."""
+    import numpy as np
+    at = {f["h"]: i for i, f in enumerate(j["frames"])}
+    utah, _, water = np.array([[0, 0, 0], *(j["sites"][code][at[h]][:3] for h in range(EVERY, max(at) + 1, EVERY))], dtype=float).T
+    return np.append(0, np.cumsum(np.diff(utah) * factor_added_up(code, utah, water))) * ONE[code]
+
+
 def single(maps):
     """The European single run's running total every EVERY hours from its start, from the total snow map's file, or None."""
-    import numpy as np
     try:
         j = json.loads((maps / "total.json").read_text())
-        at = {f["h"]: i for i, f in enumerate(j["frames"])}
-        out = {}
-        for c in PLACES:
-            utah, _, water = np.array([[0, 0, 0], *(j["sites"][c][at[h]] for h in range(EVERY, max(at) + 1, EVERY))], dtype=float).T
-            out[c] = [round(x) for x in np.append(0, np.cumsum(np.diff(utah) * factor_added_up(c, utah, water))) * ONE[c]]
-        return {"run": j["run"], "sum": out}
+        return {"run": j["run"], "sum": {c: [round(x) for x in raised(j, c)] for c in PLACES}}
     except (OSError, ValueError, KeyError):
         return None
+
+
+def raise_map(maps):
+    """Puts raised() into every total snow file the page keeps, fourth in each of a resort's rows [Utah, Kuchera, water], for the map's table.
+    Every build works it out again, so a changed factor never splits the runs."""
+    for f in [maps / "total.json", *(maps / "runs").glob("*/total.json")]:
+        try:
+            j = json.loads(f.read_text())
+            for c in PLACES:
+                up = raised(j, c)
+                j["sites"][c] = [[*row[:3], round(float(up[x["h"] // EVERY]), 2)] for row, x in zip(j["sites"][c], j["frames"], strict=True)]
+        except (OSError, ValueError, KeyError) as e:           # the map still has its own numbers
+            print(f"::warning::{f.name} of {f.parent.name} was not raised: {type(e).__name__}: {e}")
+            continue
+        f.write_text(json.dumps(j, separators=(",", ":")))
 
 
 def restate(j):
@@ -207,6 +225,7 @@ def radar(maps, now):
     water = {n: {r: water[n][r] for r in v} for n, v in runs.items()}
     f.write_text(json.dumps({"made": am.iso(now), "places": {c: {k: p[k] for k in ("usual",)} for c, p in PLACES.items()},
                              "raised": {c: WATER[c] | {"European deterministic": ONE[c]} for c in PLACES}, "trim": TRIM, "bend": bent(), "members": MEMBERS, "runs": runs, "water": water, "single": single(maps)}, separators=(",", ":")))
+    raise_map(maps)
     return bad
 
 
