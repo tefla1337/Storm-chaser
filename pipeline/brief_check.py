@@ -75,6 +75,7 @@ NOT_SNOW = (r"\bwater(?:\s+(?:of|is|at|near|about))?[:\s(~]*$",
 MOVED_FROM = (r"\bfrom\s+(?:about\s+)?~?$", r"\s*(?:→|->)")
 # The amounts of hold_out.py's own sentence (before, after), as it prints them or as SCAN.md words them for a case: known by the words, never by the inches
 HOLD_OUT = ((r"\bpast winters say (?:to )?hold out for a trip expected to bring (?:about )?~?$", r"\s+in three mornings\b"),
+            (r"\bpast winters say to wait for a forecast of (?:about )?~?$", r"\s+in three mornings\b"),
             (r"\bholding out\b[^.]*\bgoing at the first $", r""))
 # and what makes one unclear, so never a MISS: words in its sentence for someone else's number, or not this forecast
 OTHERS = re.compile(r"\b(?:NWS|NBM|Blend|grids?|ensembles?|models?|OpenSnow|Joel|Sam|Evan|Alan|Seth|Jim|yesterday|reported|got|fell|fallen|bar|"

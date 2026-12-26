@@ -4,6 +4,7 @@ import contextlib
 import datetime as dt
 import io
 import pathlib
+import re
 import sys
 import tempfile
 from unittest import mock
@@ -1201,8 +1202,9 @@ def test_an_open_trip_window_has_both_cases():
 
 def test_the_hold_out_sentence_is_not_a_stray_amount():
     import hold_out as ho
-    scan = ('Past winters say hold out for a trip expected to bring about {}" in three mornings with two trips left, and counting from here about five of 20"+ usually come '
-            "at Alta or Jackson, though on real forecasts that patience hasn't clearly paid off.")                                              # SCAN.md, "Hold out for"
+    said = [x.group(0) for x in re.finditer(r'With two trips left, past winters say [^.]+\.', (bc.HERE / "SCAN.md").read_text(encoding="utf-8"))]
+    assert len(said) == 2 and said[0] == said[1], said                                                 # Rarity's wording and the model trip's (SCAN.md, "The voice")
+    scan = said[0].replace('23"', '{}"')
     says = [scan.format(n) for n in (23, 14)] + [ho.sentence(bc.dt.date(2027, 1, 2), left) for left in (1, 2, 3)]
     for files, pm in ((Q, False), (QPM, True)):
         for say in says:

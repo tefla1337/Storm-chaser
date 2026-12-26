@@ -14,6 +14,7 @@ without new evidence, and name the line you're challenging when you do.
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
 ## 2026-12-26
+- The writing of the redesign's v2 summary is the model for Overall and an open trip's words, taught by two sample texts rather than by rules on tone ("I still liked the version that you wrote in V2 more … V2 was just better overall"). The hold-out sentence stays, shorter, in the same talk. → `pipeline/SCAN.md`, "The voice"
 - Snowmass stays the mountain we grade in the Aspen area, because its report is steadier and easier to forecast; for skiing the app and our words name Aspen Highlands, where Aybars skis most times ("for skiing purposes, highlands is what matters more to me"). Checked Dec 26: on 64 mornings with 6"+ at both since Dec 2020 they averaged 8.9" (Highlands) and 9.1". → `v2/` (branch `redesign-v2`), `v2/UPDATES.md`
 - The app's Overall reads as one plain, conversational story: what has happened, what is happening, what's going to happen; longer than two paragraphs is fine, and no bold sentence opening each part. The cap of 350 words (aim for 250 to 300) and the three to five paragraphs are Claude's defaults. → `pipeline/SCAN.md`, "Overall, its shape"
 - Each open trip's cases come with our general take on where things stand now, given what he wants from a chase. → `pipeline/SCAN.md`, "The case for and against" (In your shoes)
