@@ -4094,3 +4094,168 @@ The two mistakes cancel: a rise overshoots, and the grid runs dry at these gauge
 **What would reopen it:** a winter of 50r1 runs on this page's rules, or a map that corrects the grid for its dryness, since then a rise would overshoot.
 
 Tables, the runs' hourly water, coverage and the check against ECMWF's own files: `research-data`, `newest-run/`. Scripts: `pipeline/run_archive.py`, `pipeline/run_score.py`.
+
+## When is a storm good enough to spend a chase on? (PLAN §35; Dec 25 2026)
+
+**For Aybars: start picky and loosen up.** With two chases left, hold out for about 24 inches expected in the best three mornings around New Year's, 22 in early February, 20 in late February and 17 by the second week of March. One chase left, ask for more; three, for less (table below).
+On your open dates every one of the last 22 winters still had at least two trips of 20"+ to come in mid-January and in early February, so a decent storm passed up that early was never the last chance. How snowy the winter has been so far showed no help; go by the date and the chases left.
+**How sure:** when a storm's size is known, this clearly beat taking the first 20" trip, on 21 older winters that had no part in making it (its bars then sit higher, 32" at New Year's). When the size is only a forecast, how much of that is left isn't settled: little or none in simulations, depending on how the forecast misses are made up, and a lead in six winters of real forecasts that comes from three of them. No single number to go at came out of this either.
+**Nothing changes by itself.** One proposal, at the end.
+
+Rules were fixed before any result (0ed2a85, revised after review in 33ca344; the older winters' part in 51c57c8, after the first result and before the second). Snow at Alta's Collins stake and Jackson's Rendezvous Bowl. A trip is three report mornings in a row. Its worth is the inches above 12, so a 30" trip counts 18, and the tables add up all the chases of a winter.
+**Expected** means the average of the European and American ensembles three days ahead, at the place's own snow factor, trimmed for how far such calls ran high (about 2" + 0.84 × the call).
+
+**1. Does being picky pay?** *Two chases, worth a winter:*
+
+| Way of choosing | 22 newer winters (2004-05 on), sizes known | 21 older winters, bars from the newer ones, sizes known | Newer / older in a simulation, sizes only forecast (*description*) |
+|---|---|---|---|
+| Best in hindsight | 58 | 70 | |
+| Falling bar (high early, lower as the winter and the chases run out) | 48 | 62 | 36.5 / 44.1 |
+| One fixed bar | 46 | 57 | 34.2 / 41.3 |
+| First good one, 20"+ | 40 | 48 | 35.7 / 44.3 |
+| **Falling bar over the first good one** | +8.1 (99%: -0.1 to +15.8) | **+14.3 (95%: +8.1 to +20.5)** | +0.8 (99%: -2.8 to +4.7) / -0.2 (95%: -3.6 to +3.1) |
+| **Reading** | **Not shown**, by a tenth of an inch | **The falling bar is better than both simple ways** | none |
+
+- *Finding:* **with sizes known, holding out early pays:** in the older winters about 14 inches of worth over going at the first 20, and about 5 over one fixed bar (+1.2 to +8.8). Those winters set none of the bars, and their reading stands in for the first, as §35 fixed beforehand. With one chase they read the same; with three, better than the first good one only.
+- *Description:* **with sizes only forecast, in the simulation, most of that gain disappears.** Real forecasts exist for six winters, so the other 37 got misses drawn from those six. Another fair way of drawing them, the reviewer's, left the falling bar about 5 ahead in the older winters (4.7 to 5.8 over four tries). So this column rests on how the misses are drawn.
+- *Description, after the look:* **the six winters on their real forecasts,** played day by day with nothing known ahead. The falling bar matched or beat every single number, but thinly: against going at 20 it was ahead in three winters, level in two and behind in one, and its lead over 22, the best single number, came from one winter. Six winters can't settle it:
+
+| Worth a winter, 2 chases | Falling bar | Go at 14" | 16" | 18" | 20" | 22" | 24" | 26" | 28" | 30" | 34" |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Six winters, real forecasts | **35** | 22 | 19 | 20 | 23 | 32 | 28 | 30 | 24 | 30 | 18 |
+| All 43 winters, simulation | **40** | 35 | 37 | 39 | 40 | 40 | 37 | 33 | 26 | 23 | 12 |
+
+  With one chase the falling bar got 20 on real forecasts (single numbers 15 to 20), with three 50 (18 to 50).
+
+**2. Does the winter so far say what is ahead?** *Not shown.* Snow to Feb 1 against the two best trips still ahead: rank correlation +0.24 (-0.19 to +0.60) over 22 winters, +0.29 (-0.04 to +0.58) at the Bowl alone over 41. To Jan 1: about 0 in both. A mild link could be hiding there, since the test misses one two times in three. Moving the bar by it showed no gain (-0.6, 99%: -5.1 to +3.5).
+**Even being told on Dec 15 how snowy the whole winter would be showed no gain at two chases** (-0.1, 99%: -5.0 to +4.6; +2.8 at three, -1.5 to +6.8). *Description:* rich winters had bigger storms, but by less than their totals suggest:
+
+| Winters by their whole total | Total over usual | Biggest trip (range) | Second | Third |
+|---|---|---|---|---|
+| Seven leanest | 0.73 | 40" (30 to 50) | 32" | 29" |
+| Eight in the middle | 1.00 | 47" (30 to 67) | 38" | 33" |
+| Seven snowiest | 1.29 | 49" (36 to 64) | 41" | 38" |
+
+So a lean winter lowers what "one of the best" means by about 9 inches, and its best is still a big storm. In 2025-26, the lean one, the best was 47" from Feb 17.
+
+**3. A decent storm close by, a bigger one behind it.** *Counts only:* it came up 17 times in six winters, under the 20 the rules asked for, so what happened was not read. NOAA's older reforecasts (2000 to 2019) could settle it.
+
+**4. How good the size forecast is, 3 days out** (*description;* six winters, 670 days). On the 124 days that expected 20"+, 27" fell on average, 20"+ on 69% of them and under a foot on 9%. Of the falling bar's 12 chases on real forecasts, 8 brought 24" or more and three flopped (16, 10 and 4.5").
+In two of those the water came, 2.2" and 1.5", but in little snow (16" and 4.5"): warm, dense storms. These forecasts carry no temperature. Ours do.
+With two chases, not knowing a storm's size three days out cost about as much as not knowing the rest of the winter, or more: 58 in hindsight, 48 with sizes known, 36 with sizes forecast (older winters 70, 62, 44; simulated misses).
+
+**5. The smaller storms** (*description*). Judged only by how light the snow was, a smaller storm was rarely the winter's best: Alta's best light-snow trip was outside its three biggest in 2 of 22 winters. But light snow (10% density or less) is a stand-in. It says nothing on wind, warmth on the ski day or what was open, which is what Aybars described. The measure in §34 will be run here when its storm list exists.
+Trips of 20"+ came about six times a winter counting both places, so with two or three chases there is room to turn one down for its quality.
+
+**6. Aybars's three out-of-state chases on file** (*description*).
+
+| Chase | Best three mornings | How it ranked that winter | Bar that day, two chases left (for the forecast) | |
+|---|---|---|---|---|
+| Utah, Jan 2024 | 47" from Jan 13 | The biggest | 24" | The size was right; wind, roads and closed terrain were the trouble |
+| Jackson, Feb 2025 | 19" from Feb 2 (one morning of the week missing) | Ten were bigger. One was the same storm caught a day sooner (28" from Feb 1); another, 41" at Jackson, began Feb 16 | 23" | Short on size alone |
+| Utah, Apr 2026 | 28" from Apr 1 | Fourth | 14" | A good one, taken late, when little was left to wait for |
+
+**7. What a trip has to be expected to bring, and what is usually still to come,** on this winter's open dates (22 newer winters; sizes counted after the fact):
+
+| First morning | 1 chase left | 2 left | 3 left | 20"+ trips still to come, average | Winters with two or more | Winters with a 30"+ |
+|---|---|---|---|---|---|---|
+| Dec 27 | 29" | **24"** | 21" | 5.1 | 22 of 22 | 20 of 22 |
+| Jan 14 | 28" | **22"** | 19" | 3.8 | 22 | 19 |
+| Feb 3 | 27" | **22"** | 19" | 3.5 | 22 | 19 |
+| Feb 22 | 25" | **20"** | 17" | 3.0 | 20 | 18 |
+| Mar 8 | 23" | **17"** | 14" | 2.0 | 14 | 14 |
+| Mar 22 | 21" | **16"** | 15" | 1.3 | 9 | 9 |
+| Apr 5 | 15" | **14"** | 14" | 0.4 | 0 | 4 |
+
+The older winters had as many trips to come: with every date open, 4.7 of 20"+ from Jan 14 against 5.0, two or more in all of them.
+
+**What could still be wrong**
+- **Inches only.** Nothing here says a 20" storm skied well.
+- **Every way but the day-by-day run is told two things** a skier isn't: which of the two places got more, and that nothing bigger starts in the next four days.
+- **The bars are for the two ensembles' average,** not our own number. A sharper forecast three days out would push them up: with sizes known, the two-chase bar at New Year's is 32".
+- **The older winters' Alta** is another observer, 950 feet lower, times 1.22. With no factor the falling bar still beats the first good one (+10.1, +3.4 to +16.8) but not one fixed bar (+1.1, -4.2 to +6.7).
+- That observer read in the evening from 1986-87 on, so those days belong to the next morning's report. The first run had them a day early; the reviewer caught it, and the rerun (these numbers) reads the same.
+- December's thin base and April's sun are not in it. The Bowl's day ends about 11 am, Alta's at 4 am.
+
+**A count from another thread, checked:** Alta did not get 24" in four days "about 8 times a winter". As separate storms (the best four mornings, nothing bigger within six days) it was 4 to 8 a winter over the last seven, 5.4 on average; the reviewer's ways of separating storms gave 4.9 to 7.3. That each of those winters had two or more at 12 to 1 or lighter after Jan 3 holds.
+
+**Proposal (Aybars's yes needed).** At WATCH or higher for a Tier 1 or 2 trip to Utah or Jackson, the rarity talk gains one sentence from the table in part 7: what a trip has had to be expected to bring from that date with the chases left, beside what the two ensembles' trimmed average expects (that is what the table was made from, not our own number), and how many 20"+ trips are usually still to come.
+It is a number to talk with, never a pass mark (`DECISIONS.md`, Dec 17), said with the note that on forecasts its edge isn't settled. The rarity marks stay, and a smaller storm that looks better on quality, timing or open terrain can still be the one.
+
+Tables and the script of the closer look: `research-data`, `chase-bar/`. Scripts: `research/chase_bar.py`, `pipeline/test_chase_bar.py`.
+
+## What very long range signals say about our storms (PLAN §36; Dec 26 2026)
+
+**For Aybars: one signal leans, and it's El Niño, against Colorado's I-70 divide and Steamboat, before March.** They have caught less water from mid-December to the end of February the stronger the El Niño, in both halves of the last 47 winters and again in 28 and 29 older ones. It shows more in the total than in the odds of a big storm: on the divide 35% in any two weeks in El Niño winters against 40% in all winters, at Steamboat 44% against 45%.
+**Nothing else passed or leaned.** Of the other 42 tests (PDO, NAO, PNA, MJO, polar vortex, stratospheric warmings, the winter so far, the last two weeks' water, and El Niño elsewhere) 15 rule a useful gap out and 27 can't tell.
+**What to use instead when the question is "take it or wait":** the usual odds. A big storm (about 20" at Alta) lands in 4 of 10 two-week windows. A wet or dry fortnight before moves that a little at most: 7 points between the two, the four places averaged (1 to 12).
+
+Ten signals and how warm it snows, at four places: 44 tests. 47 winters (1979-80 to 2025-26), water at mountain gauges. Rules fixed at d6f10db, reviewed twice and changed at 1db12dd and 4bba9e5, all before any result; Alta's gauge corrected at f98722e, after a first reading (below).
+**The number is a gap:** points of big-storm odds in a two-week window, the signal's high third of winters or days less its low third, with its 95% range. 15 was set as enough to matter to a plan.
+
+| Signal, and what it is asked about | Alta | Jackson | I-70 divide | Steamboat |
+|---|---|---|---|---|
+| **El Niño, Dec 15 to end of Feb** | -2 (-17 to +13) | -16 (-32 to -1) | **-12 (-27 to +3), a lean** | **-11 (-27 to +6), a lean** |
+| El Niño, Mar 1 to Apr 15 | -10 (-32 to +13) | -9 (-28 to +10) | +1 (-17 to +19) | -9 (-29 to +13) |
+| PDO, what it adds to El Niño | -6 (-20 to +8) | +7 (-4 to +19) | 0 (-12 to +12) * | -6 (-20 to +7) |
+| Winter so far (Nov 1 to Dec 14) | +4 (-11 to +19) | -2 (-12 to +10) * | +10 (-1 to +20) | -7 (-20 to +7) |
+| MJO, days 15 to 28 | -2 (-19 to +8) | -3 (-20 to +11) | +8 (-5 to +18) | +11 (-2 to +21) |
+| NAO, days 15 to 28 | -10 (-20 to +1) | +4 (-6 to +12) * | -1 (-11 to +9) * | +1 (-10 to +11) * |
+| PNA, days 15 to 28 | -2 (-12 to +9) * | +3 (-6 to +11) * | -4 (-14 to +6) * | -7 (-18 to +5) |
+| Polar vortex strength, days 15 to 28 | 0 (-12 to +11) * | +4 (-6 to +14) * | 0 (-11 to +11) * | -3 (-16 to +9) |
+| Last 14 days' water, days 15 to 28 | +6 (-2 to +15) * | +5 (-5 to +14) * | +6 (-4 to +16) | +10 (0 to +19) |
+| Stratospheric warming, days 15 to 42 (28 events) | 0 (-16 to +16) | +6 (-7 to +18) | -1 (-16 to +16) | -1 (-15 to +13) |
+| El Niño and storm-day temperature, °F (3 matters) | +0.6 (-1.0 to +2.0) * | +2.0 (-0.1 to +4.3) | -0.8 (-2.1 to +0.6) * | +1.4 (-0.7 to +3.4) |
+
+\* *No useful help:* the whole range is inside 15 points (3°F). No mark: *not decided*, a range too wide to rule a useful gap in or out. For El Niño, the PDO and the winter so far that was the likely answer from the start, since each winter counts once. Nothing passed the line that counts all 44 tests; the nearest was the NAO at Alta (0.19).
+
+**El Niño** (*finding* that it leans, by the rule set before; the sizes are *description*)
+- Water from Dec 15 to end of February goes down as El Niño goes up: correlation -0.33 on the divide (p 0.022 alone) and -0.30 at Steamboat (0.045). In the older winters, from 1950-51: -0.32 (0.09; 28 winters) and -0.39 (0.034; 29). Published work expected both. Leaving out any one winter keeps the direction; the worst case is p 0.05 on the divide (1991-92 left out) and 0.08 at Steamboat (1982-83 left out). Counting all 44 tests, neither passes (0.52 and 0.77), and luck gives a lean in about one reading of five.
+- **The big-storm odds** before March, by RONI at 0.5 either side: divide 35% in El Niño (14 winters), 39% in between, 44% in La Niña (17); Steamboat 44, 38 and 52%. So at Steamboat the gap is La Niña's gain more than El Niño's loss.
+- **March to mid-April doesn't share it** on the divide: a gap of +1, correlation +0.25 (p 0.094).
+- **Jackson** is "not decided" on the main reading. On all 76 winters it is drier in El Niño in both halves of the season (-13 points, -25 to -1; then -16, -30 to -2), a *description* that doesn't overrule the label.
+- **Alta** shows least: -3 points (-14 to +9) on 76 winters before March. Its storms weren't warmer either (+0.1°F, -1.3 to +1.4).
+
+**The five strong El Niños** (autumn RONI 1.5 or more: 1965-66, 1972-73, 1982-83, 1997-98, 2015-16; *description*, five winters):
+
+| Share of the gauge's usual water | Alta | Jackson | I-70 divide | Steamboat |
+|---|---|---|---|---|
+| Dec 15 to end of Feb, each | 91, 87, 105, 129, 97% | 79, 75, 106, 117, 90% | 60, 55, 86, 83, 85% | 46, 72, 67, 112, 102% |
+| average | 102% | 94% | **74%** | 80% |
+| Mar 1 to Apr 15, each | 22, 113, 179, 87, 81% | 65, 61, 123, 76, 101% | 51, 83, 139, 106, 140% | 40, 71, 119, 121, 131% |
+| average | 96% | 85% | 104% | 96% |
+| Big storms Jan 1 to Apr 15, average (usual) | 3.0 (3.5) | 2.8 (3.4) | 2.6 (3.7) | 2.8 (3.4) |
+
+Of all those averages only the divide's 74% is far out: 3% of random sets of five winters land as far from usual. Eight moderate El Niños averaged 77 to 79% before March at all four places.
+
+**Why forecasters talk about the PNA, and why it doesn't help here** (*description*). If the window's own PNA had been known, it would be the best thing on the page: a ridge over the West (positive) cut the odds by 26 points at Jackson, 16 at Alta and Steamboat, 11 on the divide. But last week's PNA says almost nothing about the one 15 to 28 days on (correlation 0.09; the NAO 0.21, and knowing the NAO wouldn't have helped).
+
+**The usual odds of a big storm wholly inside a two-week window** (*description*):
+
+| Place, 3-day water of a big storm | Window starts Dec 16 to 31 | January | February | March to Apr 2 |
+|---|---|---|---|---|
+| Alta, 2.1" | 44% | 38% | 41% | 41% |
+| Jackson, 1.3" | 51% | 47% | 40% | 35% |
+| I-70 divide, 0.8" | 39% | 40% | 39% | 44% |
+| Steamboat, 1.7" | 43% | 41% | 46% | 31% |
+
+From Jan 1 to Apr 15 Alta had 3.5 of them a winter on average; 77% of winters had two or more, 4% none.
+
+**The pass that wasn't, and a fault worth knowing about.** The first reading had one signal past every line: after a wet fortnight at Alta, big-storm odds 15 to 28 days on were 49% against 31%, a gap of 19 (9 to 28), and it held in the older winters. It was wrong.
+**Alta's observer (NOAA station USC00420072) caught about a third less water from 1986-87 to 2006-07.** Beside five mountain gauges nearby its winter water stands at 1.22 before, 0.74 during and 1.11 after. The new snow it reported stays level all along (0.94 to 1.08), as does Brighton's observer, so its snow over water reads 16.8 to 1 in those winters and 10.4 and 10.3 either side. Twenty-one low winters in a row look like a memory. With them raised to the neighbors' level (times 1.53) the gap is 6 (-2 to +15): no useful help. The same fix took "winter so far" at Alta from +21 to +4.
+A small true memory may be left: with the five mountain gauges in place of Alta's observer the gap is +10 (2 to 18), +13 (4 to 21) by the reviewer's way of averaging them, both *not decided* (*after the look*).
+Of the other labels at Alta, the polar vortex went from "not decided" to "no useful help", and on all 76 winters El Niño before March and the winter so far did too. No other place changed.
+**Don't take Alta's water or snow ratio from that record for those 21 winters.** Its snow inches are fine. Nothing on main reads the record apart from this test.
+
+**What could still be wrong**
+- "Not decided" is not "no effect". A true gap of 17 points from a daily signal was found at a single place 58% of the time in trials, and of 19 from El Niño 43%.
+- One or two gauges a place, and only three strong El Niños in the 47 winters. None had a PDO as negative as this autumn's.
+- The gauge fix came after a result was seen. It is one number, set from gauges alone, and it took a pass away.
+- It tests signals, not NOAA's outlooks or the models' weeks 3 and 4, and says nothing of wind.
+
+**This winter, as of Dec 26** (*description*). Autumn RONI +2.15, beside 1997's 2.22 and the 2.03 of 1982 and 2015; NOAA has it strong to very strong through March. The PDO was -1.8 over the same months; of the 13 El Niños at 1.0 or more since 1950 only 2023-24's was that low (-2.3), and that winter ran 1 to 25% above usual at the four places from mid-December to the end of February (Jackson the 1%). Through Dec 23 the divide has 74% of its usual water since Oct 1, Steamboat's Tower 78%, Jackson 103%; Alta has 133% through Dec 19 (113% since Nov 1). Much of that is autumn, before the Dec 15 start of the El Niño test.
+NOAA's January to March outlook (Dec 17) tilts the other way on the divide, 40% odds of a wet third against the usual 33%, with a bare tilt at Alta and Steamboat and none at Jackson. In the five strong El Niños the divide's January to March came to 50, 60, 109, 95 and 104% of usual, with January and February averaging 71% each and March 107%.
+
+**What is done with it:** nothing in the updates, the playbook or the app changes by this page. One line is offered to the updates' "Long range": in an El Niño this strong the I-70 divide and Steamboat lean dry through February, and on the divide the lean is gone by March. The other signals are worth a mention only when they explain a pattern the models already show.
+
+Rebuild: `research/longrange.py` (`now` prints this winter's shares, the strong El Niños by month and the odds by El Niño and La Niña). Both readings, the data and the rebuild note: `research-data`, `longrange/`.

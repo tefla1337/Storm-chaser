@@ -10,6 +10,12 @@ process, advocate.
 
 ## Open
 
+- [accuracy] **For choosing chases, the bigger lever is a storm's size and warmth three days out, more than a cleverer rule for when to wait (critic note, Claude, Dec 25 2026).** *Evidence:* PLAN §35: with sizes known, being picky early beat going at the first 20" by about 14 inches of worth a winter (21 older winters); with sizes only forecast three days ahead, most of that went in a simulation, and six winters of real calls can't settle it.
+  In those six, two of the three flops had the water and lost it to warmth. *Proposal:* on the scorecard, set our own three-morning totals at Alta and Rendezvous Bowl, called three days ahead, beside the same two ensembles' plain average, rules first, counts only until 20 storms. If ours is no closer, the brief's chase talk leans on more than it knows. (Claude, Dec 25)
+
+- [accuracy] **A long snow or water record can change how it measures, and nothing here checks for it (critic note, Claude, Dec 26 2026).** *Evidence:* Alta's NOAA observer caught about a third less water from 1986-87 to 2006-07 than five mountain gauges around it say it should; it made a long-range signal pass every line of a test reviewed twice, in the older winters too (`research/backtest.md`, "What very long range signals say about our storms"). The check that found it takes a minute.
+  *Proposal:* before any record of ten winters or more is read for a claim, set its winters beside three or more neighbors and print the ratio by decade (`cover` in `research/longrange.py` does it); a stretch 15% off is fixed or left out, before results. First to check: the records behind the rarity tables. (Claude, Dec 26)
+
 - [process] **`brief_check.py` asks for avalanche and road lines on a trip GO 6 days out, and for a place we just dropped (critic note, Claude, Dec 25 2026).** *Evidence:* the review rehearsal of PR 243: a Tier 1 GO six days ahead, and a GO bullet that still names the other state after its SKIP row, both drew the ask; SCAN.md wants those lines at 2 to 3 days. "Hold off on booking" also reads as a hold.
   *Proposal:* tie the ask to the live-trip rule (3 days or less) and to states whose call stands, in the next `brief_check.py` pull request. (Claude, Dec 25)
 
