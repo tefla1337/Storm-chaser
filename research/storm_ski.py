@@ -680,6 +680,11 @@ def lead(work, name="rest_"):
         print("   20 kt less forecast snow: {:+.0%} (90% {:+.0%} to {:+.0%})".format(*paired(main, score, w, g, deep)))
         for era, i in (("to 2018-19", w <= 2018), ("since", w > 2018), ("not next to a day already read", apart)):
             print(f"   {era}: {paired(main[i], score[i], w[i], g, n=1)[0]:.0%} ({main[i].sum()} against {(~main[i]).sum()})")
+        won = [(np.sign(score[i][:, None] - score[~i])) for i in (main, deep)]
+        print("   the pairs one by one, higher / level / lower: " + "; ".join(f"{label} {(z > 0).mean():.0%} / {(z == 0).mean():.0%} / {(z < 0).mean():.0%}" for label, z in zip(("cold and calm", "more forecast snow"), won)))
+        days = [key[i] for i in rate[0] if cold_calm(A, key[i], pair)]
+        print("   by winter, share (rated days, runs of days five or more apart): " + ", ".join(f"{y}-{(y + 1) % 100:02d} {paired(main[k], score[k], w[k], g, n=1)[0]:.0%} ({len(z)}, {1 + sum(b - a >= 5 * D1 for a, b in zip(z, z[1:]))})"
+              for y in sorted(set(w)) for k in [w == y] for z in [sorted(d for d in days if winter(d) == y)]))
         month = np.array([key[i].month for i in rate[0] if cold_calm(A, key[i], pair)])          # after the look: more than the calendar?
         got = [(score[i] > score[j]) + (score[i] == score[j]) / 2 for i in np.flatnonzero(main) for j in np.flatnonzero(~main) if month[i] == month[j]]
         print(f"   pairs in the same calendar month: {np.mean(got):.0%} of {len(got)}; called cold and calm by month " + str({int(m): pct(int(main[month == m].sum()), int((month == m).sum())) for m in (11, 12, 1, 2, 3, 4)}))

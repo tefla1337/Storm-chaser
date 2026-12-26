@@ -4313,22 +4313,24 @@ Tables, the runs' snow water and ratios, the check against the map's own code: `
 
 ## Which past storms skied best, and could we have known? (PLAN §34; Dec 26 2026)
 
-**For Aybars: past 20 inches, a storm's size was a weak guide to how well it skied. Whether it looks cold and calm 4 or 5 days out says more, and that held at Alta on days nobody had scored before.** At Alta 53% of the 20 to 30" storms skied well and 74% of the 40"+ ones; by the forecast, 75% of those that looked cold and calm and 38% of the rest. Of all 146 Alta storms of 20"+ in three mornings since 2004-05, 59% skied well (two or more good days of four), 23% were mixed and 18% never gave a good day: dense snow was a reason in 23 of those 26, wind in 15. The snowiest storm of the winter had the most good days in only 7 winters of 20, about what luck gives.
+**For Aybars: past 20 inches, a storm's size was a weak guide to how well it skied. Whether it looks cold and calm 4 or 5 days out says more, and that held at Alta on days whose words nobody had read.** At Alta 53% of the 20 to 30" storms skied well and 74% of the 40"+ ones; by the forecast 4 or 5 days out, 75% of those with two or more cold and calm days and 46% of the rest. Of all 146 Alta storms of 20"+ in three mornings since 2004-05, 59% skied well (two or more good days of four), 23% were mixed and 18% never gave a good day: dense snow was a reason in 23 of those 26, wind in 15. The snowiest storm of the winter had the most good days in only 7 winters of 20, about what luck gives.
 **What it changes:** nothing until Aybars says a brief may use it (`TODO.md`). The two uses written down beforehand fell short of their bars. The cold-and-calm split was found after the look, then given one test on unread days, which it passed.
 
 **The one test: does "cold and calm" 4 or 5 days out pick the better-riding days? Yes, at Alta (finding).** Rules, code and lines were fixed and reviewed before any of these words were read (95413da, d7f7d93; PLAN §34, "The lead's one test"), and the result was read once. Of the 409 fresh days left, 361 had words, 236 of those said how the snow rode, and 215 of those had a past forecast. **Cold:** the snow of the 48 hours to that morning falls at -7.5 C or colder at 700 mb. **Calm:** 700 mb wind under 20 kt from 5 pm the day before to 5 pm.
 
-| Two fresh days, 4 or 5 days out: which rode better? | Right | 90% range | Bar |
+| Two fresh days, 4 or 5 days out: which rode better? | Right, a tie counting half | 90% range | Bar |
 |---|---|---|---|
 | **The cold and calm one** (76 days against 139) | **70%** | 65 to 75% | 60%, range over 50% |
-| The one with more snow in the forecast | 47% | 39 to 54% | beside |
+| The one with more snow in the forecast (that day and the day before) | 47% | 39 to 54% | beside |
 | Cold and calm less more snow | +23 points | +14 to +33 | range over 0 |
 | To 2018-19 / since | 70 / 71% | | both over 50% |
 | The 141 days not next to one already read | 69% | | over 50% |
 
-Of the days called cold and calm, 86% were rated good or better (65 of 76), and 61% of the rest (85 of 139). The two readers were within a point on all 37 days both rated (rank 0.95).
+Without the halves: the cold and calm day was rated higher in 57% of the pairs, level in 27% and lower in 17%; the day with more forecast snow higher in 33%, level in 28%, lower in 39%. Of the days called cold and calm, 86% were rated good or better (65 of 76), and 61% of the rest (85 of 139). The two readers were within a point on all 37 days both rated (rank 0.95).
 - **Beside it** (descriptions): 69% at 2 or 3 days, 66% at 6 or 7. It isn't just the time of year: pairs within one calendar month still read 69% (after the look). Cold alone gets 69%, calm alone 59%, so most of it is the cold. With 25 kt it is 75%, though 20 did better on the 104 days the line was picked on: where the wind line sits isn't settled.
 - **The storms again, with these lines** (description: the same storms the lead came from). At 4 or 5 days, Alta's storms with two or more of their four days called cold and calm skied well 75% of the time (of 65; 90% 67 to 83), the rest 46% (of 74; 37 to 55), and both kinds dropped 32" on average. With three or four such days it was 30 of 36. Jackson 78% of 74 against 49% of 47.
+- **Winter by winter** (`ROADMAP.md` §3): over 50% in all 12 winters with 10 or more rated days, from 57 to 88%; 2020-21 had 7 days and read 42%.
+- **Not all new:** 112 of the 215 days were judged days of a storm on the list the lead came from. On the 103 that weren't, it reads 68% (62 to 74; the reviewer's count).
 - **What it can't say:** all of these days did turn out fresh, so it reads "if it snows". One older American model, the same 13 winters, Alta only: Jackson's snow was never set against anyone's words. A "no" is weak: 61% of the other days rode well too.
 
 **The measure holds (finding).** A good day has fresh snow (6" that morning, or 10" in two), a top layer of 11:1 or lighter that isn't upside down, 700 mb wind under 25 kt, and -3 C or colder up there at 5 pm. Rules and code were committed before results (91963b5, 99faedf; this test was read before any storm, ddb3b64). A blind reader rated the Utah Avalanche Center's words on 150 random fresh days; 104 said something about the ride:
@@ -4391,7 +4393,7 @@ Warm just misses. Windy was up for 11 storms, and 7 of them had the wind problem
 | Third | 7 of 15 | 9 | 5 |
 | Fourth | 10 of 14 | 13 | 1 |
 
-On any posted day of the winters 2018-19 and 2019-20 it was open by 11 am 76% of the time (145 of 192). So "Mineral Basin opens after I leave" is the usual run of things for a trip that starts with the storm. A three-day trip that starts a day after the first big morning gets as many good days (question 3) and had it open by 1 pm on 30 of 45 days, against 23 of 47.
+On any posted day of the winters 2018-19 and 2019-20 it was open by 11 am 76% of the time (145 of 192, Nov 15 to Apr 15). So "Mineral Basin opens after I leave" is the usual run of things for a trip that starts with the storm. A three-day trip that starts a day after the first big morning gets as many good days (question 3) and had it open by 1 pm on 30 of 45 days, against 23 of 47.
 **January 2024:** last open Thu Jan 11 at 2:23 pm, then no opening posted until all lifts were open on Sat Jan 20 at 10:48 am.
 From fall 2020 the account posts mostly when something is late, so a quiet day is likely a normal one and the count can't be made; over all nine winters the first big morning reads 5 of 40 by 11 am. A 9 am opening taken back by a hold before 11 counts as the later opening. Alta's own terrain and Jackson's were not read. Our hourly lift log has all of it from Dec 23 2026 (`summit-wind`, `lifts/`).
 **Colorado** has no public daily snow and water at the resorts, so no storm there was scored. In 15 rated case days, the five rated 4 or 5 were all clearing days or cold air behind a front, and of the three rated 1 or 2 one was windy, one warm and dense, one hardly snowed.
