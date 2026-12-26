@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Checks for the test of Jackson's factor at Rendezvous Bowl (research/PLAN.md section 43). Invented data only; no network, no pytest.
+"""Checks for the test of Jackson's factor at Rendezvous Bowl (research/PLAN.md section 45). Invented data only; no network, no pytest.
 Run: python3 pipeline/test_jackson_bowl.py        (exits 1 on the first failure)"""
 import csv
 import datetime as dt

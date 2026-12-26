@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """Would the 15-day chart read right at Jackson if its water were raised to Rendezvous Bowl instead of the gauge on Teton Pass?
-Rules, readings and limits: research/PLAN.md section 43. One-off, on the code of sections 41 and 42 (our_start.py, chart_level.py).
+Rules, readings and limits: research/PLAN.md section 45. One-off, on the code of sections 41 and 42 (our_start.py, chart_level.py).
 
 Usage:
     jackson_bowl.py step   DATA                 the Bowl's snow for each inch of the gauge's water, winter by winter, and the step up it makes: reports and gauge, then forecasts, never one beside the other
     jackson_bowl.py counts DATA RUNS            windows, and how far apart the levels are: opens no report beside a forecast
     jackson_bowl.py trial  DATA RUNS            how often each reading comes up on invented reports
     jackson_bowl.py score  DATA RUNS OUT.md --reviewed
+    jackson_bowl.py after  DATA RUNS OUT.md --reviewed     written after the result, no reading: storm totals by temperature
     jackson_bowl.py headline DATA RUNS REPORTS OUT.md --reviewed     the same ranges beside the resort's own headline; REPORTS: private/resort_daily_snow_wy_ut.csv, read where it is; writes shares and counts only
 
 DATA is a research-data checkout with our-start/, our-start/far/, backtest/obs/, rendezvous-bowl/, ensembles/daily/, blend/asnow/, west-snow/. RUNS is a runs-<season> checkout with utah/<name>-fam.
@@ -422,7 +423,7 @@ def score(data, runs_):
     rows, five, have, steps, fits, bent, worse, new = chosen(data, runs_)
     words, got, utah = judge(rows, have, new)
     start, reads = call(rows, five, data, runs_, have, new)
-    L = ["# The 15-day chart at Jackson, raised to Rendezvous Bowl", "", "Rules: `research/PLAN.md` section 43. Script: `research/jackson_bowl.py`. European and American, six winters, each scored with a step made without it. In brackets: 95%.", "",
+    L = ["# The 15-day chart at Jackson, raised to Rendezvous Bowl", "", "Rules: `research/PLAN.md` section 45. Script: `research/jackson_bowl.py`. European and American, six winters, each scored with a step made without it. In brackets: 95%.", "",
          f"The step up: {steps[None]:.2f} from all winters; without each of the six in turn " + ", ".join(f"{steps[w]:.2f}" for w in WINTERS) + ".",
          f"The tilt: {'kept' if new == 'tilt' else 'not kept'}. {100 * (1 - math.exp(fits[None][0])):.1f}% less snow a degree C warmer (by winter left out " + ", ".join(f"{100 * (1 - math.exp(fits[w][0])):.1f}" for w in WINTERS) + f"); storm totals miss by {bent['miss'][0]:.2f}\" plain and {bent['miss'][1]:.2f}\" tilted, "
          f"{100 * bent['gain']:.1f}% less ({100 * bent['r_gain'][0]:.1f} to {100 * bent['r_gain'][1]:.1f}), closer in {bent['closer']} of 6 winters" + (f"; its ranges read worse on {', '.join(worse)}" if worse else "") + ".", "",
@@ -442,6 +443,21 @@ def score(data, runs_):
     a, b, n = single(data, have, steps[None])
     L += [f"**The European single run,** first hours, two winters, {n} days: {a:.2f} of what fell at today's factor, {b:.2f} with the step. NCAR's copy of the run, 1 to 12% wetter than the map's, so it leans high.", "", "**The page's note on big storms,** at the new level:", "", *odds(rows, have, new), ""]
     return "\n".join(L)
+
+
+def after(data, runs_):
+    """Storm totals (section 41's) by the forecast temperature 400 m above the stake, beside what fell. Every level's totals are the same ones: all four average 5"+."""
+    rows, _, have, *_ = chosen(data, runs_)
+    each = {k: starts(rows, data, runs_, k) for k in ("gauge", "bowl", "tilt")}
+    q = [(t, o.today(t), *map(o.corrected, x), y) for t, *x in zip(each["gauge"], *each.values()) if (y := o.fell(have, t)) is not None and np.mean([o.today(t), *map(o.corrected, x)]) >= o.STORM]
+    temp, v = np.array([x[0].warm for x in q]), np.array([x[1:] for x in q])
+    L = ["# Jackson by the storm's temperature (written after the result, no reading)", "", f"{', '.join(['our start today (Utah)', *(NAMES[k] for k in each)])}, in that order.", "",
+         "| 400 m above the stake | Totals / blocks | Start over what fell | Reports above it | Average miss |", "|---|---|---|---|---|"]
+    for a, b, name in ((-99, -13, "Under -13 C"), (-13, -11, "-13 to -11 C"), (-11, -9, "-11 to -9 C"), (-9, -7, "-9 to -7 C"), (-7, 99, "-7 C and warmer")):
+        k = (temp >= a) & (temp < b)
+        s, y = v[k, :-1], v[k, -1:]
+        L.append(f"| {name} | {k.sum()} / {len(p15.Draws([x[0].day for x, z in zip(q, k) if z], n=1).blocks)} | {' / '.join(f'{x:.2f}' for x in s.sum(0) / y.sum())} | {' / '.join(map(pct, (y > s).mean(0)))} | {' / '.join(f'{x:.2f}' for x in np.abs(s - y).mean(0))}\" |")
+    return "\n".join(L) + "\n"
 
 
 def headline(data, runs_, reports):
@@ -467,8 +483,8 @@ if __name__ == "__main__":
         show_step(pathlib.Path(a[1]))
     elif len(a) == 3 and a[0] in ("counts", "trial"):
         globals()[a[0]](*map(pathlib.Path, a[1:]))
-    elif len(a) == 5 and a[0] == "score" and a[4] == "--reviewed":
-        pathlib.Path(a[3]).write_text(score(*map(pathlib.Path, a[1:3])))
+    elif len(a) == 5 and a[0] in ("score", "after") and a[4] == "--reviewed":
+        pathlib.Path(a[3]).write_text(globals()[a[0]](*map(pathlib.Path, a[1:3])))
     elif len(a) == 6 and a[0] == "headline" and a[5] == "--reviewed":
         pathlib.Path(a[4]).write_text(headline(*map(pathlib.Path, a[1:4])))
     else:
