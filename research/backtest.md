@@ -4474,7 +4474,7 @@ Tables, the cut-down forecasts and the closer look: `research-data`, `chase-bar/
 ## Does holding out for a bigger storm get better skiing? (PLAN §40; Dec 26 2026)
 
 **For Aybars: no sign that it does, though this test was too weak to settle it. Knowing which storms would ski well did far better than holding out for size, and at Alta, as late as Jan 14, 21 winters of 22 still had a storm ahead that skied well.** Over 22 winters at Alta, spending two chases on the first two storms of 20"+ gave 2.3 good ski days of a possible 6. Holding out for bigger ones gave 2.1. Knowing ahead how each storm would ski would have given 4.2.
-**Added the same night: early in the winter, waiting for a storm that looks cold and calm 4 or 5 days out did better than going at the first 20"+ at Alta (3.1 good days against 2.2). But so did simply waiting, looks aside: 2.8 to 3.0 when nothing was taken before early or mid January, 3.3 when nothing was taken before mid February.** So all of that gain may be the calendar's. At Jackson the looks made no clear difference, and waiting until mid February did worse (2.4 against 3.1). The waiting was seen after the reading and has had no test of its own (part 4).
+**Added the same night: early in the winter, waiting for a storm that looks cold and calm 4 or 5 days out did better than going at the first 20"+ at Alta (3.1 good days against 2.2). But so did simply waiting, looks aside: 2.8 to 3.0 when nothing was taken before early or mid January, 3.3 when nothing was taken before mid February.** So all of that gain may be the calendar's. At Jackson the looks made no clear difference, and waiting until mid February did worse (2.4 against 3.1). The waiting was seen after the reading (part 4); tested the same night on older winters, it did not hold ("Do Alta's early-winter storms ski worse?", below).
 **It changes nothing today.** The "hold out for" number stays a number about snow.
 
 A good day is §34's: fresh, light, calm and cold. A chase is three set mornings at one place. Rules and code were fixed before the run (b0d61fd). Good days a winter, every date from Dec 15 to Apr 10:
@@ -4665,7 +4665,39 @@ The redesign proposed showing the European and American at the level of Utah's c
 
 Tables and the cut-down forecasts: `research-data`, `our-start/chart-level.md` and `our-start/far/`. Scripts: `research/chart_level.py`, `pipeline/test_chart_level.py`.
 
-## Our own ranges at Alta and Jackson (PLAN §43; Dec 26 2026)
+## Do Alta's early-winter storms ski worse, and does waiting for later ones pay? (PLAN §43; Dec 26 2026)
+
+**For Aybars: this gives no reason to save an Alta chase for later in the winter, or to hurry one. On 44 winters from 1957-58 to 2003-04, not scored before, 50% of the 20"+ storms before Jan 10 skied well against 53% of later ones: too close to call (later storms from 9 points worse to 14 better). Taking no chase before Feb 15 didn't pay: 2.7 good ski days of a possible 6, against 3.0 for the first two 20"+ storms (33 winters).** So the lead from the winters since 2004-05 (part 4 of "Does holding out for a bigger storm get better skiing?") did not carry over to older ones. This can't tell those winters' luck from a change since then. No rule card, and nothing here for or against any one storm.
+**What did repeat is the wind:** days of early-winter storms were too windy about twice as often as later ones, in both sets of winters. Later storms had heavy snow more often in the older winters, which evened it out.
+
+Rules and code were fixed before any older storm was scored (d0c00df, revised after review in 6f0cf89). A storm here is §40's trip: three set mornings at Alta that brought 20" or more. Skied well means two or more of them were good days: fresh, light, calm and cold.
+
+| First morning | Storms | Skied well | Good days of 3 | Days not fresh | Heavy snow | Too windy | Too warm |
+|---|---|---|---|---|---|---|---|
+| **Dec 15 to Jan 9** | 42 | 50% | 1.50 | 12% | 29% | 27% | 3% |
+| **Jan 10 to Apr 10** | 179 | 53% | 1.53 | 15% | 37% | 14% | 7% |
+| Jan 10 to Feb 2 | 44 | 48% | 1.57 | 13% | 32% | 22% | 4% |
+| Feb 3 to Mar 6 | 73 | 53% | 1.53 | 16% | 34% | 16% | 10% |
+| Mar 7 to Apr 10 | 62 | 55% | 1.50 | 13% | 43% | 7% | 6% |
+
+- **1. Do early storms ski worse? "Not decided."** Later storms skied well 3 points more often (90% range -9 to +14). A gap of 10 points or a little more can't be ruled out; the 25 points of the newer winters can.
+- **2. Does waiting until Feb 15 pay? "Not there."** 0.30 fewer good days a winter over 33 winters with full records (-0.76 to +0.18): ahead in 8, level in 9, behind in 16. The newer winters' gain was 0.73 scored this way.
+- **Would the test have seen it?** Had the pattern been as strong as in the newer winters, 1 would have said "Holds" 86% of the time and 2 48%; neither ever said "Not there" then.
+- **A stricter count** (the reviewer's: only storms with every balloon reading) gives 43 against 51%, 8 points (-4 to +21), and the same two answers.
+- **By the rules:** neither holds, so no card, and the lead leaves `TODO.md`.
+
+**After the reading** (descriptions)
+- *Wind and weight trade places.* Early days were too windy 27% of the time against 14% later (13 points apart, 90% range 5 to 22); in the newer winters 41 against 20%. Later days had heavy snow more often, 37 against 29% (8 points, 1 to 15), and that evened it out. In the newer winters heavy snow was level, 35 and 36%.
+- *No other date is shown to help.* Taking nothing before Jan 1, Jan 10, Jan 14 or Feb 1 gave 3.27, 3.12, 3.12 and 2.91 against 3.00, none clear of 0; nothing before Mar 1 gave 2.36, clearly worse.
+- *The two clocks agree.* Early and later storms skied well 50 and 50% of the time while the observer read in the morning (to 1985-86), 50 and 56% since.
+- *All 66 winters together,* the ones the idea came from included: 42% of 73 early storms and 54% of 281 later ones. With them the gap is 12 points (90% range 1 to 22), without them 3.
+- *What it does to the cold-and-calm plan of §40's part 4:* part of its gain may be the calendar's, and that part didn't show up here. The flag itself wasn't tested on these winters (no past forecasts). A judgment, not a test: expect less than the 0.90 in other winters.
+
+**What could still be wrong.** Those winters were colder and snowier than today's, so a change since then would look like this too. **Light** is judged from the temperature aloft, not measured. From 1986-87 the observer's day ends in the afternoon, so that night's snow misses Fresh. 12 storms with a missing number are out, and so are 1970-71 to 1972-73, whose balloons have little or no wind. Closures, thin early cover, crowds and light are unseen. Alta only: Jackson has no record that old.
+
+Script: `research/early_winter.py`, `pipeline/test_early_winter.py`. Tables and the old balloons: `research-data`, `chase-bar/`.
+
+## Our own ranges at Alta and Jackson (PLAN §44; Dec 26 2026)
 
 **For Aybars: the wider ranges in use since December 22 mostly cover what broke the 15-day chart's, so no change is proposed. 4 to 8 mornings out, 11% of storms beat the top at Jackson, where 10% is right, and 14% at Alta: maybe a little low there, not settled. At our old widths it would have been 22% and 24%.**
 Two things beside that, seen after the result, which decide nothing yet: our odds of a big storm run short (12"+ came 54% of the time at Alta where a brief would have said 44%, and 43% against 36% at Jackson), and cold storms at Alta beat the top 20% of the time (14 to 27).
@@ -4680,7 +4712,7 @@ Six winters of past forecasts, totals of 2 or 3 mornings first due 4 to 8 mornin
 | Jackson, the same | 22% (17 to 27) | – | 18% (14 to 22) | the same | |
 
 - **"Not settled" at Alta misses "Too low" by a point:** 15% was the line, and the other two marks were met. One winter decides much of it: 25% in 2022-23, 7% to 15% in the other five. The test finds a top that is a fifth too low only about one time in three, so this doesn't clear it.
-- **A higher top would be right more often and no better on balance.** A raise of 15% brings Alta to 10% over, but the extra width costs what it saves (score 2.96 against 2.97, lower is better), and the odds barely move: one point for 12"+, two for 18"+, three for 24"+. A most likely a tenth higher does as much for the top and about as well by the score (2.93); §43 proposes neither.
+- **A higher top would be right more often and no better on balance.** A raise of 15% brings Alta to 10% over, but the extra width costs what it saves (score 2.96 against 2.97, lower is better), and the odds barely move: one point for 12"+, two for 18"+, three for 24"+. A most likely a tenth higher does as much for the top and about as well by the score (2.93); §44 proposes neither.
 - **Why these hold where the chart's range at the same level broke** (24% over the top): the rule's range is wider than the ensembles' own.
 
 **The odds run short** (`our_range.py after`, written after the result, so a lead and not a finding). They are made from the same range and most likely.

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Do our own snow ranges at Alta and Jackson leave the top too low, starting where our call starts?
-Rules, readings and limits: research/PLAN.md section 43. One-off, on section 41's code and data (our_start.py).
+Rules, readings and limits: research/PLAN.md section 44. One-off, on section 41's code and data (our_start.py).
 
 Usage:
     our_range.py counts DATA RUNS            how many calls, how wide the ranges, and what we logged beside the rule: opens no report
@@ -195,7 +195,7 @@ def score(data, runs):
     have, pc = o.reports(data), p15.pc
     rg = lambda v: f"{pc(v[0])} ({100 * v[1][0]:.0f} to {100 * v[1][1]:.0f})"  # noqa: E731
     yr = lambda s: f"{s}-{(s + 1) % 100}"  # noqa: E731
-    L = ["# Our own ranges at Alta and Jackson", "", "Rules: `research/PLAN.md` section 43. Script: `research/our_range.py`. Brackets are 95% intervals. Right is 10% over the top, about 10% under the bottom (less, with low ends near 0), half over the most likely.", ""]
+    L = ["# Our own ranges at Alta and Jackson", "", "Rules: `research/PLAN.md` section 44. Script: `research/our_range.py`. Brackets are 95% intervals. Right is 10% over the top, about 10% under the bottom (less, with low ends near 0), half over the most likely.", ""]
     for c, ts in rows(data, runs).items():
         cs = calls(ts, have[c])
         L += [f"## {o.PLACES[c]}", "", "| | Over the top | Under the bottom | Over the most likely | Average range | Calls / blocks |", "|---|---|---|---|---|---|"]
@@ -228,7 +228,7 @@ def score(data, runs):
 
 def after(data, runs):
     have, pc = o.reports(data), p15.pc
-    L = ["# Our odds, said and came", "", "Script: `research/our_range.py after`, written after section 43's result; it carries no reading. The rule's range, first due 4 to 8 mornings out. Brackets are 95% intervals.", "",
+    L = ["# Our odds, said and came", "", "Script: `research/our_range.py after`, written after section 44's result; it carries no reading. The rule's range, first due 4 to 8 mornings out. Brackets are 95% intervals.", "",
          "| | Calls / blocks | Most likely over what fell | 12\"+, said / came | Came less said | 18\"+ | Came less said |", "|---|---|---|---|---|---|---|"]
     for c, ts in rows(data, runs).items():
         cs = calls(ts, have[c])
