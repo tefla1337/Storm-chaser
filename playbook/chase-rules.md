@@ -56,22 +56,27 @@ day trip, "not worth the drive unless its going to be *really* good". Below that
 **Do:** the storm that has the look gets the lean, said as a tie-breaker and as unproven. If both have it, or neither, there is none. If the other storm has no answer yet, a near storm with the look still gets the lean, worded as such, and one without it loses nothing. Size, wind closures, terrain, the road and his dates come first. It never makes or blocks a GO, and moves no amount.
 **Evidence:** `[backtest: 21 winters, 35 of 139 forecast 20"+ trips with the look, research/backtest.md "Past winters played chase by chase"; live: none]`: at Alta, two chases a winter, holding out for the look gave 2.67 good ski days against 2.29 for going at the first good storms (99% -0.24 to +1.00 on the difference), ahead in 8 winters, level in 10, behind in 3.  **Against:** it could be luck: without its two best winters the lead is +0.16, and the look's cutoffs were chosen on these winters. The test took storms as they came, up to 3 to 5 days off; it never set two storms side by side. Taking only storms with the look did worse (2.00).  **Reviewed:** 2026-12-26
 
-## Little Cottonwood parking (Utah trips) `[yours]`
-Aybars, Dec 26 2026: flag when to try for parking on any Utah trip being planned, since it refunds and he wants it as early as possible. His fallback, refreshing the
-night before, typically works. Read on the resorts' own pages Dec 26 2026 ([Alta](https://www.alta.com/getting-here/parking-info), [Snowbird](https://www.snowbird.com/the-mountain/parking/parking-faq/)); read them again each October.
+## Utah parking `[yours]`
+Aybars, Dec 26 2026: flag when to try for parking on any Utah trip being planned, since it refunds and he wants it as early as possible; refreshing the night before
+typically works too. **Alta is his pick over Snowbird on most days:** the connection between them is usually open, and Alta stays calmer. **At Snowbird he parks free,**
+which means getting there as early as possible, and doesn't pay unless we give a reason for that day.
+Read on the resorts' own pages Dec 26 2026; read them again each October. "Holidays" are the dates each resort names, every day of them.
 
-| | Alta | Snowbird |
-|---|---|---|
-| Needed | 8 am – 1 pm on every Fri, Sat and Sun until Apr 4, every day Dec 18 – Jan 3, and Jan 18, Feb 15 and Apr 25. To park before 8 am: every day until Apr 4, its own reservation. Otherwise not Mon–Thu, and never after 1 pm | Never: most lots are free, first come. A paid spot is held 8 am – 1 pm any day |
-| On sale | A part in October, then more every **Sunday at 3 pm MT** for the coming weekend or holiday period; canceled spots come back daily | Most of the season since Nov 11, then more every **Sunday at 3 pm** for the coming week; canceled spots come back too |
-| Price, refund | $25 (before 8 am, Mon–Thu: $15), back if canceled before 8 am on the day parked | From $30 ($40 on weekends and holidays, by the booking page), back if canceled before 7 am on the day parked |
-| Catch | Four held at once per account; not showing up is a warning, then $100 each time; parking without one, $150 | Not showing up loses the money |
-| Book | [reserve.altaparking.com](https://reserve.altaparking.com) | [snowbird.wasatchparking.com](https://snowbird.wasatchparking.com) |
+| | Reservation needed | More go on sale (MT) | Cost, and cancel by | Catch |
+|---|---|---|---|---|
+| [Alta](https://www.alta.com/getting-here/parking-info), [book](https://reserve.altaparking.com) | 8 am – 1 pm, Fri–Sun to Apr 4 and Apr 25; Dec 18 – Jan 3, Jan 18, Feb 15. Before 8 am: every day to Apr 4, its own reservation | **Sun 3 pm** for the coming weekend or holiday; part since October | $25 (before 8 am, Mon–Thu: $15); 8 am that day | Four held at once; a no-show is a warning, then $100; none when needed, $150 |
+| [Solitude](https://www.solitudemountain.com/discover-solitude/getting-here-parking), [book](https://www.parksolitude.com) | Before 11 am, Fri–Sun to Mar 28; Dec 25 – Jan 3, Jan 18, Feb 15 | **Sun 6 pm** for the coming weekend, a few at 6 am that day; part since October | $35, free with 4 or more people; 6 am that day | Three held at once; a no-show costs a fee |
+| [Brighton](https://www.brightonresort.com/getting-here-and-parking/winter-parking-and-reservations/winter-parking-guide), [book](https://reserve.inflowparking.com/qr/ParkBrightonResort/welcome) | Before noon, Fri–Sun to Apr 18; Dec 18 – Jan 3 (not Christmas), Jan 16–19, Feb 13–16 | **Mon 6 pm** for the coming weekend, then 8 am and 2 pm the day before | $25, $10 with 4 or more people; 8 am that day | Five held at once; a no-show can cost a penalty |
+| [Snowbird](https://www.snowbird.com/the-mountain/parking/parking-faq/), [book](https://snowbird.wasatchparking.com) | Never: most lots are free, first come. Its page says not to drive up once they are full | Paid spots: Sun 3 pm for the coming week; most of the season is on sale | From $30, $40 on weekends and holidays; 7 am that day | A paid spot is held until 1 pm; not showing up loses the money |
 
-- **When to say it:** from the first update that lists the trip, a heads-up with no call included, never waiting for a GO. Look now for what is already on sale, then on
-  the Sunday whose 3 pm release covers his days: the last Sunday before each run of days that need one. Jan 18 and Feb 15 go with the weekend before them, so Jan 10 and Feb 7.
-- **Alta days that need none** (most Mondays to Thursdays): say so in a few words, and that parking before 8 am still does.
-- **The trip is dropped, its days move, or Jackson wins:** cancel what he holds before 8 am (Snowbird 7 am) on each day parked; an Alta no-show can cost $100.
+- **When to say it:** from the first update that lists the trip, a heads-up with no call included, never waiting for a GO. Look now for what is already on sale, then at the
+  release that covers his days: the last one before the first day he'd ski, then one for each later weekend. A holiday Monday goes with the weekend before it (Alta: Jan 10 for Jan 18, Feb 7 for Feb 15).
+- **Alta by default.** Solitude or Brighton when the trip names one as a ski day, or as the fallback because Little Cottonwood may not open. Brighton's day-before releases suit
+  a fallback: by then the canyon's outlook is clearer.
+- **Snowbird as the pick:** no booking, only that the free lots go to whoever is there first, so go up as early as he can. Suggest paying only when
+  that day has its own reason, such as Snowbird clearly better than Alta on a holiday powder morning; a weekend alone isn't one. (What counts is Claude's default, not his words.)
+- **Days that need none** (most Mondays to Thursdays): say so in a few words, and that Alta before 8 am still does.
+- **The trip is dropped, its days move, or we pick another resort, in Utah too:** cancel what he holds by the time in the table.
 - He books it himself. Whether spots are left is only said if the booking page was read that day.
 
 ## Known failure modes `[yours]`

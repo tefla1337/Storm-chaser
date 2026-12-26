@@ -97,6 +97,8 @@ item when it's done (CLAUDE.md, "One home per fact").
 - [ ] **First GO day the early check runs** (Claude; on since Dec 23 2026, 3:40 am MT daily): was the message there by 3:55, and did it say anything he used? Steps: `pipeline/SCAN-NOTES.md`, "Early check".
 - [ ] **When a stake has 10 readable mornings in `live/stakes.csv` read at the check (`writer` ending `/5am`), at least 3 of them with 3"+ reported (each stake on its own):** set `(low+high)/2` beside that morning's report in `live/reported.csv` (same marks as `research/stake_test.py`: 80% within 1", or 20% from 5" up, on all and on the snowy ones, 3"+ reported). Passes: drop "experimental" for that stake only. Fails: take its reading out.
 - [ ] **Mon Dec 28:** verify `live/jackson-2026-12-25` (Fri–Sun mornings; fallback Tue Dec 29).
+- [ ] **Mon Jan 4:** verify `live/utah-2026-12-31` (Dec 31 – Jan 3 mornings; fallback Tue Jan 5).
+- [ ] **Mon Jan 4:** verify `live/jackson-2026-12-31` (Dec 31 – Jan 3 mornings; fallback Tue Jan 5).
 - [ ] **First monthly review (~the 10th) with 20 storms that have a winner on the scorecard's "three-model average against NBM alone", or Fri Apr 30 2027 if that comes first:** read it once (bar fixed Dec 24 2026, `pipeline/score_forecasts.py` header, "Three-model start"). The average closer in more storms than NBM: it stays the start.
       Otherwise, a tie included: back to NBM, the card and `SCAN.md`'s step come out, and the method version is bumped. Before then nobody acts on the tally. If `research/PLAN.md` §11 gives its own outcome first, that proposal goes to Aybars beside it.
 - [ ] **Mon Mar 15 2027 (first weekday of daylight time):** check the Aspen pages' clock in `obs` `aspen/log.csv`: "Last
