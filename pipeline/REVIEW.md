@@ -99,7 +99,7 @@ reviewer checks that line first and moves a light PR to full if any line of the 
   over, so there are fewer of them. He can override any of this.
   - **Grading:** after the Jan 4 switch (its own yes, Jan 3), how a call is graded doesn't change until May 1 2027.
   - **Method:** anything that bumps the method version (`pipeline/SCAN.md`, "Method version") waits and lands together with the rest, once a
-    month, after the monthly review (~10th). The Alta warm-storm change is the last before this starts.
+    month, after the monthly review (~10th).
   - **A mistake** (code or data wrong, not a better idea) is fixed the same day.
 - **Regrade on change (Aybars, Dec 26 2026; applies once `research/regrade.py` is merged).** No change to a number the code computes (a start, a
   range, odds) goes live before that tool has run it on the same saved past storms as the version before it, and the PR shows the table by
