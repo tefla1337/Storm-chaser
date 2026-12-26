@@ -103,6 +103,16 @@ reviewer checks that line first and moves a light PR to full if any line of the 
     a grade means, a new lane or scheduled run, `ROADMAP.md`, `CLAUDE.md`, priorities, and reversing a decision of his.
   - **In doubt, ask him.** "I'm not a fan of super strict and arbitrary rules. Everything should be interpreted with nuance and in
     context." The level of review doesn't settle it: a full-review PR can be small stuff, a light one can need his yes.
+- **Telling Aybars what a merge means (Aybars, Dec 26 2026).** He can't read every thread, so each merge stands on its own. The ask for
+  a yes, and the note after a merge Claude made itself, answer four things in plain words, no file names, a sentence or two each:
+  1. **What it means for you:** why he'd want it, and what he'll notice in the app, a forecast or a trip decision. If nothing, say so.
+  2. **What could go wrong:** the risk of this change, not a generic caution. "None" is an answer when it's true.
+  3. **Undoing it:** how easy, and what stays behind (forecasts already logged, say).
+  4. **What we don't know yet,** and what would settle it, if anything is open.
+  A decision card is too short for all four: the first goes in the question or its reason, the rest in the message beside it.
+- **The shared record** is "Decided lately" on Aybars's roadmap page. The thread that merges adds the entry then (`decisions/<id>`; fields in the
+  project files, `roadmap/refresh.md` step 7). A question waiting on him goes in the page's "Needs you" with its risk and undo, and comes
+  off when he answers. The morning refresh fills gaps and answers notes he leaves there. A session that can't reach the page leaves it to the refresh.
 - **Bundle:** a run, its reading and the `TODO.md`/`IMPROVE.md` update go in one PR, not three.
 - **Author checklist for findings wording (before asking for review).** Cuts most second rounds:
   1. Every number has its n beside it (site-days and independent storms where they differ).
@@ -172,7 +182,8 @@ reviewer checks that line first and moves a light PR to full if any line of the 
     decision, what he will see in the app, or how far the system can be trusted, in plain words (as
     technical as the point needs, no file names in that first paragraph). Then: what the PR now does;
     what was fixed; anything that reverses a decision of his; the Deferred list; any error the two reviews
-    still disagree on, each side in a line, with Claude's recommendation. Whoever merges copies Deferred items
+    still disagree on, each side in a line, with Claude's recommendation. Cover the four points in "Telling Aybars what
+    a merge means" above. Whoever merges copies Deferred items
     still worth doing to `IMPROVE.md`.
 
 ## Mode C: `[SC review] Self: …` (Claude's work, Claude reviews; Aybars, Dec 15 2026)
