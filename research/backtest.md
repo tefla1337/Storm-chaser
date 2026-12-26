@@ -4497,7 +4497,7 @@ Six winters of past forecasts, storm totals of 2 or 3 mornings, first due 3 to 8
 
 **Alta**
 - **A near tie by the miss, not a proven one.** The range had to stay above -5% to count as "as close"; it reaches -7.4%. It reads "not settled" with Utah's level 5% lower or higher too.
-- **On average the corrected inches are right** (0.97 of what fell, where Utah's middle holds 0.80), but a most likely number has to sit in the middle, and there the two are about equally off, on opposite sides.
+- **On average the corrected inches are right** (0.97 of what fell, where today's start holds 0.80), but a most likely number has to sit in the middle, and there the two are about equally off, on opposite sides.
 - **Warm storms are where it fails.** At -7 C or warmer 400 m above the stake (620 totals, 37 blocks), 26% of reports beat the corrected start (16 to 38), it held 1.44 times what fell, and it missed by 25% more than today's (4 to 45). Today's start ran 1.11 times what fell there.
 - **Without the warm storms** the reading would have been "Switch: as close" (+1.0%, -4.2 to 5.3). The rules don't allow that road: the main reading had to pass first. It is a lead, on winters now read.
 - **Averaged with NBM's own snow** (to 6 mornings out) the corrected start is a little closer, 3.6% (0.3 to 6.5), because NBM runs low at Alta and pulls both down: 64% and 57% of reports beat the two mixes. That was version 4 of NBM; today's is 5.
@@ -4505,23 +4505,24 @@ Six winters of past forecasts, storm totals of 2 or 3 mornings, first due 3 to 8
 - 2021-22 and last winter count most against the corrected start; 2022-23 to 2024-25 lean its way.
 
 **Jackson**
-- **The corrected start is the lower of the two there, and today's already runs a little short.** 60% of reports beat it (the range starts at 54), and more for bigger storms: 70% at 15" and up (62 to 79). It is worse at every level of Utah's lines, on the 5 am clock, and with NBM weighed in.
-- This fits what §39 saw on the chart's European single run. The factor behind both comes from a gauge on Teton Pass, not from the Bowl. The gap is small in inches (0.15" on a 5.5" miss).
+- **The corrected start is the lower of the two there, and today's already runs a little short.** 60% of reports beat the corrected one (the range starts at 54), and more for bigger storms: 70% at 15" and up (62 to 79). It is worse at every level of Utah's lines, on the 5 am clock, and with NBM weighed in.
+- This fits what §39 saw on the chart's European single run. The factor behind both comes from a gauge on Teton Pass, not from the Bowl. The gap is small in inches (0.15" on a 5.5" miss). It also fails §41's own check for a start that reads low there, so this isn't asked again before that factor has had a test at the Bowl.
 
 **What makes warm storms read high at Alta** (after the result, no reading; `our_start.py after`; storms where the stake also has water)
 
-| Forecast temperature, 400 m above the stake | Totals / blocks | Reports above the corrected start | Corrected over what fell | Today's over what fell | The chart's water over the stake's | Snow ratio, the chart's / the stake's |
-|---|---|---|---|---|---|---|
-| Under -13 C | 814 / 46 | 54% (44 to 63) | 0.82 | 0.69 | 0.88 | 14.4 / 15.5 |
-| -13 to -11 C | 809 / 66 | 52% (44 to 59) | 0.91 | 0.76 | 1.04 | 12.7 / 14.6 |
-| -11 to -9 C | 1,175 / 72 | 51% (42 to 60) | 0.94 | 0.78 | 1.02 | 11.7 / 12.7 |
-| -9 to -7 C | 981 / 60 | 40% (32 to 49) | 1.04 | 0.85 | 0.94 | 10.5 / 9.5 |
-| -7 to -5 C | 424 / 37 | 28% (18 to 39) | 1.32 | 1.04 | 1.19 | 9.2 / 8.3 |
-| -5 C and warmer | 196 / 14 | 21% (7 to 43) | 1.98 | 1.40 | 1.56 | 7.7 / 6.1 |
+| Forecast temperature, 400 m above the stake | Totals / blocks | Reports above today's start | Above the corrected | Today's over what fell | The corrected | The chart's water over the stake's | Snow ratio, the chart's / the stake's |
+|---|---|---|---|---|---|---|---|
+| Under -13 C | 814 / 46 | 64% (55 to 73) | 54% (44 to 63) | 0.69 | 0.82 | 0.88 | 14.4 / 15.5 |
+| -13 to -11 C | 809 / 66 | 59% (51 to 66) | 52% (44 to 59) | 0.76 | 0.91 | 1.04 | 12.7 / 14.6 |
+| -11 to -9 C | 1,175 / 72 | 60% (51 to 68) | 51% (42 to 60) | 0.78 | 0.94 | 1.02 | 11.7 / 12.7 |
+| -9 to -7 C | 981 / 60 | 55% (47 to 63) | 40% (32 to 49) | 0.85 | 1.04 | 0.94 | 10.5 / 9.5 |
+| -7 to -5 C | 424 / 37 | 41% (29 to 55) | 28% (18 to 39) | 1.04 | 1.32 | 1.19 | 9.2 / 8.3 |
+| -5 C and warmer | 196 / 14 | 32% (12 to 60) | 21% (7 to 43) | 1.40 | 1.98 | 1.56 | 7.7 / 6.1 |
 
-- **Both halves run high in warm storms:** too much water, and too fluffy a snow ratio. Past a run's first 84 hours the chart takes a flat 10% off instead of the bend with temperature, and the ratio column shows the bend it is missing: too dense below about -9 C, too fluffy above.
+- **Our own start leans the same way:** low in cold storms (it holds 0.69 of what falls under -13 C) and high from about -5 C, though that last row is only 14 blocks.
+- **Both halves run high in warm storms:** too much water, and too fluffy a snow ratio. Past a run's first 84 hours the chart takes a flat 10% off instead of the bend with temperature, and the ratio column has the shape of that bend: too dense below about -9 C, too fluffy above. Putting the bend back would mend only part of it, about 1.44 down to 1.27 by arithmetic, since the water is the larger half; and §24 found the bend no help at 6 and 9 days on another model.
 - Part of the water excess may be rain or wet snow the stake's gauge caught badly, or simply that the biggest warm forecasts tend to shrink; this can't tell them apart.
-- **For New Year's** (12z 12/25 runs, forecasts only): the December 31 to January 1 wave at Alta is about -7 C by this measure, right at that line, so the chart's 12" for it leans high. January 2 and 3 are colder, near -8 C. The logged calls (10" and 14") already start from Utah's lines and stay as they are.
+- **For New Year's** (12z 12/25 runs, forecasts only): the December 31 to January 1 wave at Alta is about -7 C by this measure, right at that line, so the chart's 12" for it leans high. January 2 and 3 are near -8 C, a kind where the chart leaned a little high too (40% of reports above it, 32 to 49). The logged calls (10" and 14") already start from Utah's lines and stay as they are.
 
 **What could still be wrong.** Utah's past charts are rebuilt from this fall's, and none from January to April has been seen. All six winters were read before for near relatives of this question. 00z runs only; the chart's AI ensemble, a third of what it draws, is not in this. The Bowl's day is inferred, though both clocks read the same.
 
