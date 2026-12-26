@@ -1,6 +1,6 @@
 # Our odds, said and came
 
-Script: `research/our_range.py after`, written after section 43's result; it carries no reading. The rule's range, first due 4 to 8 mornings out. Brackets are 95% intervals.
+Script: `research/our_range.py after`, written after section 44's result; it carries no reading. The rule's range, first due 4 to 8 mornings out. Brackets are 95% intervals.
 
 | | Calls / blocks | Most likely over what fell | 12"+, said / came | Came less said | 18"+ | Came less said |
 |---|---|---|---|---|---|---|

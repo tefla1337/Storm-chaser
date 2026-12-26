@@ -1,6 +1,6 @@
 # Our own ranges at Alta and Jackson
 
-Rules: `research/PLAN.md` section 43. Script: `research/our_range.py`. Brackets are 95% intervals. Right is 10% over the top, about 10% under the bottom (less, with low ends near 0), half over the most likely.
+Rules: `research/PLAN.md` section 44. Script: `research/our_range.py`. Brackets are 95% intervals. Right is 10% over the top, about 10% under the bottom (less, with low ends near 0), half over the most likely.
 
 ## Alta
 
