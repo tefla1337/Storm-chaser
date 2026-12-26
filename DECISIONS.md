@@ -14,6 +14,7 @@ without new evidence, and name the line you're challenging when you do.
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
 ## 2026-12-26
+- Merged PR 269: the 15-day snow chart's Jackson numbers stand for Rendezvous Bowl's stake, every model up 23% and a normal 15 days 41", not 35" (decision card, "Raise it"). Alta and our own calls don't move; our Jackson call keeps its start (PLAN §46). → `pipeline/app_radar.py` header, `research/backtest.md`, "The 15-day chart at Jackson, raised to Rendezvous Bowl"
 - PR 259 merged (decision card, "Yes, one plain Kuchera map"): the Total snow map is one plain map of the European run at Kuchera's ratio, with no ratio switch and no resort table. He accepts that it shows about half of what Alta reports and that the 15-day chart stays higher there; before this he turned down a corrected number under a raw map ("but check this table!"). → `app/maps.js`; `research/PLAN.md` §39
 - At WATCH or higher for an Alta/Snowbird storm, updates say from 5 days out which days look cold and calm, beside the inches (decision card, "Yes, show it"). It sits beside the inches and changes no call by itself. → `pipeline/cold_calm.py` makes it once a day; `research/backtest.md`, "Which past storms skied best", is why; the rule card and the wording in the updates are the job in `TODO.md`
 

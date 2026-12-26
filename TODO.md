@@ -131,6 +131,7 @@ item when it's done (CLAUDE.md, "One home per fact").
 - [ ] **Fri Apr 30 2027, or the 10th of an earlier month if this winter has 18 Alta storms by then:** the one read of Alta's next-morning number with the chart's water, raised by K, at our corrected ratio (`research/PLAN.md` §27 Parts 2 and 3). Write its code on invented data and have it reviewed by Mar 1, since the count could reach 18 by Mar 10; no read before that review. Counts only before then.
 - [ ] **Sat May 15 2027:** the standing notes that keep the 5:15 pm task from stopping end May 31. If the two updates run on into June, set a later `LAST` in `pipeline/brief_pointer.py`,
       run it and commit; if not, leave them.
+- [ ] **Fri Apr 30 2027:** grade the 15-day chart's raised Jackson numbers at Rendezvous Bowl on this winter's saved runs (`snow15/` on `runs-2026-27`, read back at one factor): share of what fell and reports over "possible", cold and mild storms apart, the Bowl's own water beside. Rules first (`IMPROVE.md`, "Raised to Rendezvous Bowl"). No read before then.
 - [ ] **Fri Apr 30 2027:** where Steamboat's summit landed when NBM called 3"+ (`research/PLAN.md` §19 Test 2, this winter's log from Dec 24).
 - [ ] **Fri Apr 30 2027:** the one read of this winter's Utah ranges at Alta (`range_width.py utah`, `research/PLAN.md` §16 Part 2), with the raw-ensemble counts beside it. Counts only before then.
 - [ ] **Fri Apr 16 2027:** read Alta's forecast-wind log for the season (`flow_claims.py log` on `runs-2026-27`) by the rule in
@@ -157,7 +158,5 @@ item when it's done (CLAUDE.md, "One home per fact").
 - Email to the avalanche center asking for Rendezvous Bowl water, the 24-hour clock and whether the archive
   and the 5AM sheet are one series: sent by Aybars the evening of Dec 20 MT; waiting on the center's reply. When
   it comes, file the answers where they belong (`playbook/sites/`, `research/PLAN.md` §2) and delete this line.
-- The 15-day chart's Jackson factor, 1.23 times today's, and whether our Jackson call starts from the same numbers outside warm
-  storms (`research/backtest.md`, "The 15-day chart at Jackson, raised to Rendezvous Bowl"): his card, Dec 26. The change has its own pull request.
 - Long range (weeks 2–4): low priority, after the build hold; lightest version first, a "Beyond 10 days"
   section in the weekly season note.

@@ -12,11 +12,15 @@ gave there, days 6 to 8, winters 2023-24 to 2025-26 (research-data `ensembles/` 
 "There" was the four points around the gauge, but the page gets the one nearest cell. The European's cell is drier than those points at Alta (0.91) and
 wetter at Jackson (1.09), so since Dec 24 2026 its factors are divided by that: 2.76 is 3.05 and 1.36 is 1.25. The American's two agree within 2% and stand.
 It is an average: by winter Alta's European needed 2.4 to 3.6. Held runs are restated when a factor changes (restate), so a trend is never a change of factor.
-Alta: the Collins stake. Jackson: Phillips Bench on Teton Pass, the nearest gauge with a record, so the water is read at its cell. Days 1 to 2 and
+Alta: the Collins stake. Jackson: Phillips Bench on Teton Pass, the nearest gauge with a record, so the water is read at its cell.
+JACKSON'S STEP UP (Dec 2026). That gauge is 1,400 ft under Rendezvous Bowl's stake, the one our calls are scored on, and in 31 winters the Bowl got 15.85" of snow for each inch of its water, where Utah's ratio makes 12.9". So every
+Jackson factor, ONE's too, is the gauge's (1.25 and 1.18; 1.24) times 1.226. On six past winters that took whole runs from 0.78 to 0.95 of what fell and the reports over the "possible" top from 30% to 15% (research/PLAN.md section 45,
+research/backtest.md, "The 15-day chart at Jackson, raised to Rendezvous Bowl"). It still runs about a fifth low in storms under -11 C 400 m above the stake, and a fifth high from -9 C up. It is in the water so that the snow ratio stays Utah's: which of the two was short isn't known.
+The gauge factors: days 1 to 2 and
 3 to 5 give nearly the same factors (within 7%), and so do days 9 to 13 (within 4%), so one is used for all 15 days. The AI ensemble has too short a
 record and takes the regular European's: it put out 0.87 (Alta) and 0.95 (Jackson) of that one's water in 2025-26, 1.05 and 0.98 this fall.
 PAST DAY 8, six winters (research/backtest.md, "The 15-day snow chart past day 8"): to day 13 the averages were neither high nor low, big three-day storms came about
-as often as their share of members, and a day that stood out was a lean. TESTED is the two ensembles that was tried on; its lines in the report use only them.
+as often as their share of members (at Jackson's raised level too: 36% at 32, 44% at 48, 71% at 65), and a day that stood out was a lean. TESTED is the two ensembles that was tried on; its lines in the report use only them.
 ONE is the same for the European single run's 9 km grid at the resorts' points: gauge over model, December to March of those three winters, from
 Open-Meteo's stitched record of it (the first hours of each run; by winter 2.22, 2.16, 2.04 at Alta, 1.21, 1.21, 1.31 at Jackson). At longer
 leads, two winters (2024-25, 2025-26) of whole runs at the gauges gave 1.87, 2.09 and 2.33 at Alta and 1.28, 1.30 and 1.43 at Jackson for days 1 to 2, 3 to 4 and 6 to 8 (research/backtest.md, "Is the newest
@@ -24,7 +28,7 @@ European run closer"); by winter Alta ran 1.67 to 2.73. The total snow map shows
 How it did at days 6 to 8, on the winters the factors come from (both ensembles averaged, gauge water at 13.5 to 1): when this many members had
   18"+ in three days at Alta      3, 16, 33, 50, 76%    it came 3, 19, 46, 49, 78% of the time (measured snow is softer: 64% at the top, 10% at 16)
   12"+ in three days at Jackson   3, 17, 32, 48, 71%    it came 7, 20, 34, 48, 84%
-USUAL is an average 15 days from December to March: Alta's stake, winters 2019-20 to 2025-26 (51"); Phillips Bench since 1995 (water at 13.5 to 1, 35").
+USUAL is an average 15 days from December to March: Alta's stake, winters 2019-20 to 2025-26 (51"); Rendezvous Bowl's since 1995 (41").
 Beside the Utah Snow Ensemble at Alta it reads far higher for the European: by 5 pm Jan 2 2027 43" (12z 12/24), theirs 24" (00z 12/24); American 38" and 37".
 Why: a wetter run, and water set to a gauge here and not there (research/backtest.md, "Why our European reads twice Utah's at Alta"). Its inches days ahead have not been graded.
 
@@ -55,9 +59,9 @@ import fetch_flow as ff  # noqa: E402
 MODELS = {"ecmwf_ifs025_ensemble": "European", "ecmwf_aifs025_ensemble": "European AI", "ncep_gefs05": "American"}
 MEMBERS = {"European": 51, "European AI": 51, "American": 31}
 PLACES = {"CLN": {"lat": 40.577, "lon": -111.638, "usual": 50},
-          "JHRV": {"lat": 43.51687, "lon": -110.91258, "usual": 35}}
-WATER = {"CLN": {"European": 3.05, "European AI": 3.05, "American": 2.35}, "JHRV": {"European": 1.25, "European AI": 1.25, "American": 1.18}}
-ONE = {"CLN": 2.15, "JHRV": 1.24}  # the European single run, at the resorts' own points
+          "JHRV": {"lat": 43.51687, "lon": -110.91258, "usual": 41}}
+WATER = {"CLN": {"European": 3.05, "European AI": 3.05, "American": 2.35}, "JHRV": {"European": 1.53, "European AI": 1.53, "American": 1.45}}
+ONE = {"CLN": 2.15, "JHRV": 1.52}  # the European single run, at the resorts' own points
 TRIM = {"CLN": .9, "JHRV": 1}       # inches only
 BEND = {"CLN": [[-20, -14.5, -7], [.845, 1.192, .847]]}     # C 400 m above the stake, times Utah's ratio; between them the log runs straight, as fitted; flat outside
 NEAR = {"CLN": [84, .94]}           # BEND holds for a run's first hours, with this level in place of TRIM
@@ -277,7 +281,7 @@ def report(j):
         return "No run that all three ensembles share: the chart is hidden, so leave the section as it is.\n"
     t, back = runs[0], runs[:3][::-1]
     days = day_steps(t)
-    out = [f"Heading: run {t}, that is {z(t)}. Inches of snow at the Utah ratio (at Alta corrected by temperature to hour 84, less 10% after, so a storm can shift as it comes inside that), water raised to the gauges. Days in Mountain time."]
+    out = [f"Heading: run {t}, that is {z(t)}. Inches of snow at the Utah ratio (at Alta corrected by temperature to hour 84, less 10% after, so a storm can shift as it comes inside that), water raised, at Alta to its gauge, at Jackson to Rendezvous Bowl's snow. Days in Mountain time."]
     for c, name in (("CLN", "ALTA/SNOWBIRD"), ("JHRV", "JACKSON HOLE")):
         m = {n: np.array(j["runs"][n][t][c]) / 10 for n in names}
         out.append(f"\n{name}. A normal 15 days in winter: about {j['places'][c]['usual']}\"")
