@@ -433,3 +433,10 @@ fetched_utc,resort,status,detail
 2026-12-26T11:18Z,Copper,ok,sensors=0 lifts=24 changed=0
 2026-12-26T11:18Z,Snowbird,ok,sensors=0 lifts=14 changed=0
 2026-12-26T11:18Z,Alta,ok,sensors=0 lifts=5 changed=0
+2026-12-26T12:18Z,Winter Park,ok,sensors=7 lifts=26 changed=0
+2026-12-26T12:18Z,Steamboat,ok,sensors=4 lifts=24 changed=0
+2026-12-26T12:18Z,A-Basin,ok,sensors=1 lifts=9 changed=0
+2026-12-26T12:18Z,Jackson,ok,sensors=4 lifts=13 changed=0
+2026-12-26T12:18Z,Copper,ok,sensors=0 lifts=24 changed=3
+2026-12-26T12:18Z,Snowbird,ok,sensors=0 lifts=14 changed=0
+2026-12-26T12:18Z,Alta,ok,sensors=0 lifts=5 changed=0
