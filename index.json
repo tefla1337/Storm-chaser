@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-26T21:11+00:00",
- "mb": 112.7,
+ "updated": "2026-12-26T23:04+00:00",
+ "mb": 113.2,
  "max_mb": 800,
  "full": false,
  "files": {
@@ -203,6 +203,7 @@
   "flow/google_weathernext2_ensemble/2026122500.json": "a3ee4133479e5829",
   "flow/google_weathernext2_ensemble/2026122512.json": "1116f8f4928ff43c",
   "flow/google_weathernext2_ensemble/2026122600.json": "ef5463384caa1bbb",
+  "flow/google_weathernext2_ensemble/2026122612.json": "32e0585dab0f8472",
   "flow/ncep_aigefs025/2026121200.json": "d96b0e250de3c7b3",
   "flow/ncep_aigefs025/2026121212.json": "4ce2e69a1b90a88f",
   "flow/ncep_aigefs025/2026121300.json": "5849702e84df197d",
@@ -345,6 +346,7 @@
   "rrfs/2026122506/JHRV.png": "9ec2f8c0f5906815",
   "rrfs/2026122518/JHRV.png": "51b50613f022145b",
   "rrfs/2026122606/JHRV.png": "1d5becc3132e605f",
+  "rrfs/2026122618/JHRV.png": "10dacd7292222e02",
   "text/alta/2026121100.json": "f2d1bfc7f6143e21",
   "text/alta/2026121112.json": "7b4602fb0d400e18",
   "text/alta/2026121200.json": "9edd3a72747d5587",
@@ -976,6 +978,7 @@
     "flow/google_weathernext2_ensemble/2026122500.json",
     "flow/google_weathernext2_ensemble/2026122512.json",
     "flow/google_weathernext2_ensemble/2026122600.json",
+    "flow/google_weathernext2_ensemble/2026122612.json",
     "flow/ncep_aigefs025/2026122006.json",
     "flow/ncep_aigefs025/2026122012.json",
     "flow/ncep_aigefs025/2026122100.json",
@@ -1031,7 +1034,8 @@
     "rrfs/2026122418/JHRV.png",
     "rrfs/2026122506/JHRV.png",
     "rrfs/2026122518/JHRV.png",
-    "rrfs/2026122606/JHRV.png"
+    "rrfs/2026122606/JHRV.png",
+    "rrfs/2026122618/JHRV.png"
    ],
    "why": {
     "ens/2026122000/GTFM.png": "issued",
@@ -1112,6 +1116,7 @@
     "flow/google_weathernext2_ensemble/2026122500.json": "cycle",
     "flow/google_weathernext2_ensemble/2026122512.json": "cycle",
     "flow/google_weathernext2_ensemble/2026122600.json": "cycle",
+    "flow/google_weathernext2_ensemble/2026122612.json": "cycle",
     "flow/ncep_aigefs025/2026122006.json": "issued",
     "flow/ncep_aigefs025/2026122012.json": "cycle",
     "flow/ncep_aigefs025/2026122100.json": "cycle",
@@ -1167,7 +1172,8 @@
     "rrfs/2026122418/JHRV.png": "cycle",
     "rrfs/2026122506/JHRV.png": "cycle",
     "rrfs/2026122518/JHRV.png": "cycle",
-    "rrfs/2026122606/JHRV.png": "cycle"
+    "rrfs/2026122606/JHRV.png": "cycle",
+    "rrfs/2026122618/JHRV.png": "cycle"
    },
    "cited_missing": [],
    "waiting_for_complete_run": []
@@ -1458,6 +1464,7 @@
     "flow/ecmwf_ifs025_ensemble/2026122600.json",
     "flow/ecmwf_ifs025_ensemble/2026122606.json",
     "flow/google_weathernext2_ensemble/2026122600.json",
+    "flow/google_weathernext2_ensemble/2026122612.json",
     "flow/ncep_aigefs025/2026122606.json",
     "flow/ncep_gefs05/2026122600.json",
     "flow/ncep_gefs05/2026122606.json",
@@ -1476,6 +1483,7 @@
     "flow/ecmwf_ifs025_ensemble/2026122600.json": "cycle",
     "flow/ecmwf_ifs025_ensemble/2026122606.json": "issued",
     "flow/google_weathernext2_ensemble/2026122600.json": "issued",
+    "flow/google_weathernext2_ensemble/2026122612.json": "cycle",
     "flow/ncep_aigefs025/2026122606.json": "issued",
     "flow/ncep_gefs05/2026122600.json": "cycle",
     "flow/ncep_gefs05/2026122606.json": "issued",
@@ -1509,6 +1517,7 @@
     "flow/ecmwf_ifs025_ensemble/2026122600.json",
     "flow/ecmwf_ifs025_ensemble/2026122606.json",
     "flow/google_weathernext2_ensemble/2026122600.json",
+    "flow/google_weathernext2_ensemble/2026122612.json",
     "flow/ncep_aigefs025/2026122606.json",
     "flow/ncep_gefs05/2026122600.json",
     "flow/ncep_gefs05/2026122606.json",
@@ -1529,6 +1538,7 @@
     "flow/ecmwf_ifs025_ensemble/2026122600.json": "cycle",
     "flow/ecmwf_ifs025_ensemble/2026122606.json": "issued",
     "flow/google_weathernext2_ensemble/2026122600.json": "issued",
+    "flow/google_weathernext2_ensemble/2026122612.json": "cycle",
     "flow/ncep_aigefs025/2026122606.json": "issued",
     "flow/ncep_gefs05/2026122600.json": "cycle",
     "flow/ncep_gefs05/2026122606.json": "issued",
