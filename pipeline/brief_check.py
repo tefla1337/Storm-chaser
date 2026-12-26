@@ -21,6 +21,8 @@ missing brief is a MISS as ever; from it on the file of that name is a standing 
 draws band, odds, picture and resort lines from the rows, so those checks ask for the rows; every check on rows, calls, files and roads stays.
 Run it after save_update.py: it also asks whether this update was saved, as the files now stand; after a fix run both again.
 From CASES_FROM an open Tier 1-2 window of "Ahead" carries the case for it and the case against it (cases); an amount in either is only ever by hand.
+At both updates: a weekday that disagrees with its date (weekdays), and "deepest base of the winter" against live/reported.csv (deepest). Without a brief,
+an "our N"" in the overview's European and 15-day sections must be a row of ours (ours).
 A Tier 1-2 window of "Ahead" with a bed or dates to hold or a decide-by day, 6 days away or less, needs a call (near_windows);
 a state left out of a two-state trip needs its own row (left_open).
 In doubt whose amount or whose call words are, it says CHECK BY HAND. Once a later update has written the files, it says so and checks only that this one was saved.
@@ -87,6 +89,11 @@ DECIDE = re.compile(r"\bdecide\b" + A_DAY, re.I)
 SOFT = re.compile(r"\bdecide (?:by|before)\b|\b(?:decision|make the call)\b" + A_DAY + r"|\bkeep\b[^.;]{0,30}\b(?:dates|nights|days|weekend|calendar)\b[^.;]{0,20}\b(?:free|open|clear)\b", re.I)
 LET_GO = re.compile(r"\b(?:cancel|release)\s+(?:the|your|that|any|both|it)\b|\bwere holding\b", re.I)
 DOUBT = re.compile(r"\b(?:no|not|never|nothing|without|if|unless|once|too early)\b|n['’]t\b", re.I)
+# A weekday, or a list or range of them ("Tue-Wed 12/22-23"), and the date it stands in front of; a year after it is that year's
+WEEKDAY = r"(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)(?:[a-z]*day|s|rs|nes)?\b"
+WEEKDATE = re.compile(rf"\b((?:{WEEKDAY}(?:\s*[-–+/&,]\s*|\s+(?:and|to|or|through)\s+))*{WEEKDAY})(?:\s+(?:morning|afternoon|evening))?,?\s+"
+                      rf"(?:{MON}(\d{{1,2}})(?:st|nd|rd|th)?|(\d{{1,2}})/(\d{{1,2}})(?![\d\"]|\s+(?:of|chance|members)\b))\b(?:(?:,?\s+|/)(20\d\d)\b)?")
+DEEPEST = re.compile(r"\bdeepest (?:base|snowpack)\s+(?:(?:yet|so far)\s+)?(?:(?:of the|of this|this|all) (?:winter|season|year)\b|so far\b)", re.I)
 CENTER = {"Colorado": "CAIC|Colorado Avalanche", "Utah": "UAC|Utah Avalanche", "Jackson": "Bridger-Teton|BTAC"}
 CENTERS = re.compile("|".join(CENTER.values()))
 # The road-line check: what makes a line one, and whose roads it names (I-80 is Utah's and Wyoming's, so nobody's). A place alone never makes a road line:
@@ -163,6 +170,22 @@ def days_of(text, issued):
     return [a + dt.timedelta(n) for n in range((b - a).days + 1)] or None
 
 
+def weekday_slips(text, issued):
+    """['"Monday, January 3" is a Sunday'] for each weekday that isn't its date's. After a list or range of weekdays the date may be any one's; "Sun night 12/21"
+    is left alone, since a night has two dates."""
+    out = []
+    for m in (m for b in blocks(text) for m in WEEKDATE.finditer(norm(b))):
+        _, mon, d1, mm, d2, year = m.groups()
+        month = MONTHS.index(mon) + 1 if mon else int(mm)
+        try:
+            day = dt.date(int(year or issued.year + (month < issued.month - 6) - (month > issued.month + 6)), month, int(d1 or d2))
+        except ValueError:
+            continue
+        if f"{day:%a}" not in re.findall(r"\b(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)", m[1]):
+            out.append(f'"{m[0]}" is a {day:%A}')
+    return list(dict.fromkeys(out))
+
+
 def span(a, b):
     """The days from a to b, both in."""
     return {a + dt.timedelta(n) for n in range((b - a).days + 1)}
@@ -191,7 +214,7 @@ class Check:
         if text is None:
             raise FileNotFoundError(f"live/briefs/{self.day}.md")
         self.morning, _, self.update = text.partition("\n## Afternoon update")
-        self.text = self.update if self.pm else self.morning
+        self.text = self.dated = self.update if self.pm else self.morning
         self.secs = sections(self.morning.split("\n---")[0])
         self.gaps = next((x for x in self.morning.split("·") if "Data gaps" in x), "")
         self.radar = body(self.secs, "On the radar") or ""
@@ -737,6 +760,34 @@ class Check:
             else:
                 self.miss(f"{name}: no line of its own in the Colorado section (its amount, or a dash)")
 
+    def weekdays(self):
+        for x in weekday_slips(self.dated, self.issued):
+            self.miss(f"the words say {x}")
+
+    def deepest(self):
+        """"Deepest base of the winter" is false when live/reported.csv has a deeper one on an earlier morning (it starts Dec 12 2026, so it can't prove one true)."""
+        import app_data as ad
+        slugs = {n: [x["slug"] for x in ad.REPORTS[s] if x["slug"] not in ("snowbird", "aspenhighlands")] for s, n in NAMES.items()} | {
+            "Snowbird": ["snowbird"], "Highlands": ["aspenhighlands"]}
+        said = [(s, m) for s in dict.fromkeys(re.split(r"(?<=[.!?;])\s+", norm(self.text))) for m in [DEEPEST.search(s)] if m]
+        if not said:
+            return
+        with (self.main / "live" / "reported.csv").open(encoding="utf-8") as fh:
+            rows = {(r["resort"], r["morning"]): sf.num(r["base"]) for r in csv.DictReader(x for x in fh if x.strip() and not x.startswith("#"))}
+        for s, m in said:
+            name = (re.findall(rf"\b(?:{'|'.join(slugs)})\b", s[:m.start()]) or [None])[-1]
+            seen = [sorted((day, b) for (slug, day), b in rows.items() if slug == x and b is not None and day <= self.day) for x in slugs.get(name, ())]
+            deeper = [(max(b for _, b in x), x) for x in seen if x and x[-1][1] < max(b for _, b in x)]
+            if not any(seen) or DOUBT.search(s) or re.search(r"\b(?:was|were|below|under|down|short of|close to)\b", s, re.I) \
+                    or any(f'{top:g}"' in s for top, _ in deeper):
+                self.hand(f'"{m[0]}" ({name or "no resort named before it"}): is it, in live/reported.csv?')
+            elif len(deeper) == len(list(filter(None, seen))):
+                top, x = deeper[0]
+                self.miss(f'"{m[0]}" for {name}: live/reported.csv has {x[-1][1]:g}" on {x[-1][0]} and {top:g}" on {max(d for d, b in x if b == top)}')
+
+    def ours(self):
+        """Without a brief only (Updates.ours)."""
+
     def files(self):
         n = len(re.findall(r"\bBlend\b", self.text))
         if n:
@@ -753,7 +804,7 @@ class Check:
 
     def run(self):
         for f in (self.layout, self.opening, self.method, self.amounts, self.decisions, self.times, self.single_morning, self.timing, self.nws, self.three_way, self.owed, self.windows, self.dropped, self.open_calls, self.go_lines, self.colorado_lines,
-                  self.files):
+                  self.weekdays, self.deepest, self.ours, self.files):
             try:
                 f()
             except Exception as e:  # noqa: BLE001  a check that breaks is not a pass
@@ -764,6 +815,8 @@ class Check:
 STATES = {"Colorado": "Colorado", "Utah": "Utah", "Wyoming": "Jackson"}      # a state's heading in both files: its name in decisions.csv
 AFTER = r"after (?:the )?lifts close\b|timing not read"
 OVERVIEW = ("What changed", "Headline", "Overall", "Long range", *STATES)    # the AI and 15-day sections may be left out, and carry no label
+MODEL_PARTS = ("AI and regular European", "Next 15 days")                    # headed "(day, run ...)"; mostly the models' amounts, so only "our N"" is read
+OUR = re.compile(rf'\b[Oo]ur\b([^.;:"()]{{0,50}}?)((?:(?:\s*,|\s+and|\s+then|\s+plus)*\s+(?:about\s+|~\s*)?{AMOUNT.pattern})+)(?!\s+(?:[\w-]+\s+){{0,2}}(?:bar|mark|line|threshold|base|stake)\b)')     # "our 12" bar for a trip" is no forecast
 PARTS = ("Why", "Skiing", "Days", "Sources")                                 # in every state, at both updates
 BAR = re.compile(rf'{NUM}\s*[–-]\s*{NUM}"\s+(?:that\s+)?(?:a|the|this)\s+(?:[\w-]+\s+){{0,2}}trip\s+(?:needs|takes|wants)\b')     # what a trip needs, no forecast
 # Whose amount is it, in words nobody checks by eye first? THEIRS: a source or an old report, before the amount in its own clause. BOTH: we are in that clause
@@ -790,10 +843,12 @@ class Updates(Check):
     def read_words(self):
         self.stamp = f"({self.day}, afternoon)" if self.pm else f"({self.day})"
         self.states, self.over = self.current("states.md"), self.current("overview.md")     # an older section is no word of this update
+        self.models = {h.split(" (")[0]: b for h, b in sections(self.file("overview.md")).items() if h.startswith(tuple(f"{n} ({self.day}" for n in MODEL_PARTS))}
         self.notes = self.states.get("Notes", "")
         self.gaps = next((x for x in self.notes.split("\n") if norm(x).lstrip("- ").startswith("Data gaps:")), "")
         self.update = ""
         self.text = "\n".join([*self.states.values(), *self.over.values()])
+        self.dated = "\n\n".join([self.text, *self.models.values()])
         part = lambda name: "\n".join(f"## {r}\n{self.part(s, name)}" for s, r in STATES.items())  # noqa: E731
         self.ahead_words = "\n\n".join(self.part(s, "Ahead") for s in STATES)
         self.radar = self.settled(self.ahead_words)
@@ -892,6 +947,34 @@ class Updates(Check):
             rest, said = self.cases(b)
             for t, soft in (rest, False), *((said[k], True) for k in ("for", "against") if k in said):
                 self.against_rows(f'"Ahead", {norm(head[1] if head else b)[:40].strip(" .")}', plain(t), rows, named if len(named) == 1 else (), True, soft)
+
+    def ours(self):
+        """Each "our N"" of the sections about the models: a most likely or range of our newest rows, or several windows of one resort added up."""
+        rows = sorted(self.standing_rows(), key=lambda r: sf.snow_window(r)[0])
+        near, name = lambda a, b: abs(a - b) <= 0.5, re.compile(rf"\b(?:{'|'.join(NAMES.values())})\b")  # noqa: E731
+        for h, text in self.models.items():
+            for s in re.split(r"(?<=[.!?])\s+", norm(text)):
+                for m in OUR.finditer(s):
+                    if THEIRS.search(m[1]):
+                        continue
+                    at = re.match(rf"\s+(?:at|for|in)\s+({name.pattern})", s[m.end():])
+                    who = at[1] if at else (name.findall(s[:m.start(2)]) or [None])[-1]
+                    for a, b in ((float(x[1]), x[2] and float(x[2])) for x in AMOUNT.finditer(m[2])):
+                        hit = False
+                        for site in {r["site"].strip() for r in rows if who in (None, NAMES[r["site"].strip()])}:
+                            got = [(r, [sf.num(r[k]) for k in ("snow_lo", "snow_ml", "snow_hi")]) for r in rows if r["site"].strip() == site]
+                            mls = [x[1] for r, x in got if not sf.is_day(r)]
+                            sums = [sum(mls[i:j]) for i in range(len(mls)) for j in range(i + 2, len(mls) + 1)]
+                            ends = [x for r, x in got if not sf.is_day(r) and None not in x]
+                            both = [[sum(x[k] for x in ends[i:j]) for k in (0, 1, 2)] for i in range(len(ends)) for j in range(i + 2, len(ends) + 1)]
+                            hit |= any(near(a, x[0]) and near(b, x[2]) for x in [*(x for _, x in got), *both]) if b else any(near(a, x) for x in [*(x[1] for _, x in got), *sums])
+                        if hit:
+                            continue
+                        what = f'overview, "{h}": "{m[0].strip()}"' + (f" ({who})" if who else "")
+                        if DOUBT.search(m[1]) or re.search(r"\b(?:yesterday|morning|earlier|was|were|had|from|bar)\b", m[1], re.I):
+                            self.hand(f"{what}: not in our newest rows; an earlier number of ours, or no amount of ours?")
+                        else:
+                            self.miss(f"{what}: none of our newest rows has it")
 
     def amounts(self):
         for r in self.rows:
