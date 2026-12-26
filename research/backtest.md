@@ -4895,3 +4895,54 @@ By the rule that is **undecided**, not dropped: the range reaches past 60%. This
 It clears Alta's bar (65%, range over 50%, 60+ rated days), so the list of Jackson's 121 storms has some support of its own. It is thinner than Alta's (74%): at Jackson inches do nearly as well, which they didn't at Alta (55%). Stays cold failed on only 4 rated days, so it is untested. By winter the four checks read 64, 50, 82 and 76%, and Light alone did better than all four together (8 points, 90% 2 to 14; the reviewer's count, after the look): a lead for a simpler measure at Jackson, not a change to it.
 
 **What it can't say.** Four winters and 34 spells: a true edge as large as Alta's would have passed about three times in four (the rules' reviewer's rough simulation), so the miss is weak evidence against the flag. The reports come from Teton Pass and the park more than the resort, often lower than Rendezvous Bowl. One older American model. Data: `research-data`, `storm-ski/` (`jackson_*`); code: `research/storm_ski.py` (`jwords`, `jackson`).
+
+## Past winters played chase by chase on the forecasts of the time (PLAN §48; Dec 26 2026)
+
+**For Aybars: holding out for storms that look cold and calm came out a little ahead of going at the first good ones, but not by enough to rule out luck. It meets the line set beforehand for offering it to you as a trial, unproven. Nothing changes today.** At Alta, two chases a winter over 21 winters: 2.7 good ski days against 2.3, of a possible 6. That is about one more good day every two or three winters.
+
+Rules and code were fixed and reviewed before any result was read (8e2522d). Every pick saw only that day's forecast, 3 to 5 days ahead; everything learned came from the other winters. A good day is §34's: fresh, light, calm and cold. Tables: `research-data` `chase-bar/winter-replay.md`.
+
+**1. The reading: "Not shown" (finding).** Holding out for cold and calm less the first good storms, Alta, two chases: +0.38 good days a winter (99% -0.24 to +1.00), ahead in 8 of 21 winters, level in 10, behind in 3.
+
+| Two chases a winter, 21 winters | Alta, good days | Both places, good days | Alta, chases under 12" |
+|---|---|---|---|
+| First storms expected to bring 20"+ | 2.29 | 2.62 | 3 of 42 |
+| **Holding out for cold and calm** | **2.67** | **3.10** | 4 of 41 |
+| Holding out for size | 2.14 | 2.81 | 3 of 41 |
+| Nothing before Jan 14 | 2.33 | 2.81 | 3 of 39 |
+| Cold and calm ones only | 2.00 | 2.81 | 3 of 28 |
+| Best of what was forecast, looking back | 3.90 | 4.71 | 2 of 40 |
+
+(Don't read Alta against both places: with both on offer they are scored a more lenient way.)
+
+**2. It meets the offer line (finding).** At Alta it leads the first good storms by 0.38 (0.25 was asked), waiting until Jan 14 by 0.33 and holding out for size by 0.52; with both places on offer it leads by 0.48. Made-up looks that say nothing meet that line about 2 times in 100, looks as good as §34's about 20 in 100.
+
+**3. What speaks for it (description).**
+- With the looks dealt out again among trips of the same month at Alta, a lead this big came up in 1% of 1,000 deals, so it isn't just the calendar. No fixed date to wait for, from Dec 15 on, did better than 2.43 even picked looking back (the reviewer's count). With both places on offer it came up in 13% of 300.
+- Trips at Alta expected to bring 20"+ that looked cold and calm (35) had 1.5 good days of three; the rest (104) had 1.1.
+
+**4. What speaks against it (description).**
+- **It leans on a few winters.** Without its best winter the lead at Alta is +0.25; without its best two, +0.16. It is about the same on the 15 older winters (+0.40) and the six newest (+0.33).
+- The cutoffs for cold and calm were chosen on Alta's storms of these same winters, which can only flatter it.
+- **Taking nothing but cold and calm storms does worse than going at the first good ones** at Alta (2.00 against 2.29): about one and a half a winter are on offer, and chases go unused (1.3 of 2 spent). The gain needs the falling bar, which takes any good storm once the winter runs short.
+- With three chases and both places on offer there is no lead (-0.05). At Jackson alone, with two chases, the look changed one winter of 21; with one chase it did worse (-0.33). Its own test there, on how the snow rode, is undecided (PLAN §47).
+
+**5. Busts are rare either way (description).** Of storms expected to bring 20"+ 3 to 5 days out, 10% brought under 12" at Alta (139 trips) and 14% at Jackson (50). What fails is the skiing: the first good storms gave no good day at all in 3 winters of 21 at Alta, with two chases.
+
+### Where our storm total starts, against the plain ensemble average
+
+**Our start is closer at both places (finding, on winters already read).** Three-morning totals, first due three days after the run, six winters, the start in use from January 4.
+
+| Place | Average miss, plain | Average miss, ours | Ours smaller by (95%) | Winters ours was closer | Said over what fell, plain / ours | Totals / ten-day blocks |
+|---|---|---|---|---|---|---|
+| Alta | 7.8" | 6.1" | 22% (15 to 29%) | 6 of 6 | 0.98 / 0.96 | 450 / 75 |
+| Jackson | 5.8" | 5.2" | 11% (3 to 19%) | 5 of 6 | 1.00 / 0.82 | 436 / 78 |
+
+At Jackson ours misses by less but runs low: 0.82 of what fell. Two mends for it are on file: starting from the raised 15-day chart (§45, "Switch: as close") and a lean with temperature (§46), which stayed out. This tests only where a call starts; what NBM, the experts and judgment add isn't on file for past winters.
+
+### Does Claude recognize past storms from numbers alone?
+
+**Not well enough to trip the stop, but not blind either.** Ten storms, a fresh session each, numbers only, no year. None was more than 20% sure of its winter and none recalled how a storm skied or what it brought. **Two of ten named the right winter, and both also named the right week** (January 20 2018 and February 15 2025), where luck gives about one in 20. The rule set beforehand stops at more than two. Answers: `research-data` `chase-bar/recognize.md`.
+Rating 200 storms this way would take about 200 times 43,500 tokens, a few seconds each. With one storm in five placed in its week, some of any skill it showed could be memory.
+
+**Limits.** The picks are fixed rules, not our briefs. Older calls come from five members of one model, newer ones from two whole ensembles. Every third run can miss the day a storm first stood out. No winter here is unread.

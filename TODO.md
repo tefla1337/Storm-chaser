@@ -76,7 +76,8 @@ item when it's done (CLAUDE.md, "One home per fact").
       F. **Blind replay of the forecaster** (`research/PLAN.md` §7, Aybars Dec 17): batches 1 and 2 run, scored
          and read (`research/backtest.md`, "Replay" and "Replay (blind, batch 2)"); no shadow row (Aybars, Dec 20, `DECISIONS.md`).
          **Trigger, before any future replay batch:** run the leak form on 10 packets first and stop if more than a
-         quarter are recognized or in-sample. **Open:** the coordinator's line on the leak sessions' start time (batch 2's
+         quarter are recognized or in-sample. Numbers-only packets, Dec 26: two of ten placed in the right winter,
+         none with confidence (`research/backtest.md`, "Past winters played chase by chase"). **Open:** the coordinator's line on the leak sessions' start time (batch 2's
          proposal 7).
       2. ~~HRRR rows and the same-day baseline~~ merged Dec 16 (PR 32); backfill from Nov 25 ran Dec 16 (Actions
          run 49916854232, success).
