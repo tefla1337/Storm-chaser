@@ -4029,7 +4029,7 @@ So **the chart's first 84 hours already hold this**; it matters for water taken 
 ## Is the newest European run closer than the average of the last three? (PLAN §32; Dec 26 2026)
 
 **For Aybars: no. A new European run is one more vote, not better news than the last two.** The average of the last three runs was a little closer than the newest at every range tested: 3 to 4% inside 4 days, 8% at 6 to 8 days. The ensemble's average did better than both at 6 to 8 days, so it stays the first thing to read there.
-**No new rule comes out of it.** Those numbers have each gauge's own correction. On the grid's raw water, which the app's Total snow map is built on, the lead is 1, 2 and 5%, and after a big jump the newest run and the average come out about level.
+**No new rule comes out of it.** Those numbers have each gauge's own correction. On the grid's raw water, which the app's Total snow map is built on, the lead is only 1 to 2% inside 4 days and 5% at 6 to 8, and after a big jump the newest run and the average come out about level.
 
 Two winters (2024-25, 2025-26), all 1,224 runs, none missing, water at six gauges. Below 0, the average was closer.
 
