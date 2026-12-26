@@ -3823,6 +3823,66 @@ The plan Aybars approved said to drop it if the rules "don't beat going at the f
 **Weak spots.** The picks are rules, not our briefs, which also weigh the experts, wind forecasts and closed terrain. Older calls come from five members of one model, newer ones from two whole ensembles. Every third run can miss the day a storm first stood out. One line a place corrects the calls of both groups. A good day is §34's, stricter than Aybars's own. Jackson's temperature, wind and density come from the model.
 **Built in** `research/winter_replay.py`: `counts`, `tries`, `score`, `start`, `packets`; the two that read a result refuse without `--reviewed`. Tests: `pipeline/test_winter_replay.py`, invented data. **Order of work:** rules and code reviewed on a different model; one run; the reading in `research/backtest.md`, checked. One PR.
 
+## 49. The same past storms on every version of our method (rules fixed Dec 26 2026, before any version was set beside a report here)
+**Why (Aybars, Dec 26):** "I want to make sure that when we make changes to our forecast method, we can go back and regrade what past storms look like on the current method." The live grades mix fourteen versions in ten days (`pipeline/SCAN-NOTES.md`, "Method version"), a few storms each.
+Here one set of past storms goes through each version's *computed* number, as if that version had been in force on every date.
+**Gate:** what the ask says when a change to a computed number is put to Aybars. **Next use:** the warm-storm change below (`m15`), then every later one. It changes no number by itself.
+
+**What this can't say, whatever it shows**
+- **The computed part only, never our call.** A real call moves off this number for NBM, the NWS, the experts and the flow, by Claude's judgment. That can't be rerun: Claude recognized 40 of 60 past storms in the blind replay (§7, batch 2).
+- **The newest version is flattered.** The January tenth, the chart's start and the warm-storm line were all chosen on these same six winters. Closer here is not proof; worse here, on the winters a rule was picked on, is a real warning.
+- **Rebuilt charts, not the pictures.** Utah's lines are §41's rebuild, and nobody kept the real ones.
+- **No logged call is replaced or regraded.** `live/` and the scorecard stand as made.
+
+**The versions.** Each is one small function of the same inputs, with its own numbers written in it, so a later change to the live rule can't move an old version. The date a rule went live is ignored (`CHART_FROM`); its months are not.
+
+| Version | Alta | Jackson |
+|---|---|---|
+| **plain** | the middle of Utah's two rebuilt lines. **A stand-in for everything up to `m12`:** before `m7` no rule gave a number, and `m7` to `m12` gave this middle only when the two lines split | the same middle |
+| **`m13`** | that; first morning January 1 to April 10, a tenth more where it is 5"+ | as plain |
+| **`m14`** | first morning November 18 to April 10, the middle of the 15-day chart's European and American averages. In a warm storm (-7 C or warmer 400 m above the stake), with the chart under 5", or with no chart: as `m13` | as plain |
+| **`m15`** | as `m14`, but in a warm storm Utah's middle without the tenth. The chart under 5" is looked at first, as `fam_total.py` does, and keeps the tenth | as plain |
+
+- Versions between these changed no computed storm total (`m8`, `m10`, `m11`: what is read or logged). `m15` is written from its proposal, on another PR; if that lands differently, its function here is mended before the run. A test plays the live command, `fam_total.py`, against the version `pipeline/SCAN.md` names.
+- **Jackson has one number in all of them.** It is printed once, with no comparison.
+- **The storm's temperature,** where `m14` and `m15` need it, is read back from the chart's own snow ratio by the live command's own function (`warmth`), a morning at a time where the live one has 6-hour steps. The model's own temperature is not used for the rule: live, half as many storms count as warm (§46), and this regrades what runs.
+- **The chart's water factors and its 10% leave out the winter being read,** as §41 has them. The live factors were made on three of these winters, so using them would flatter `m14` more. Alta's bend and level are as live.
+- **The range** is one rule for all (`m9`'s, `band_score.py --range`) around each version's own number, and the odds are the brief's from that range. Before `m9` there was no computed range, so plain's stands for `m9` to `m12`. Under 6" the rule gives none; §46's way is used, the shares for 6", so every version has a range on every row. The rule starts at 4 mornings out: rows first due 3 out have no range and no odds here, and the table gives both counts.
+
+**The storms.** Data and code of §41 (`research-data` `our-start/`): every member of the 00z European and American ensembles, six winters, 2020-21 to 2025-26, runs from November 14 to April 2.
+- **Totals** of 2 or 3 report mornings, first due 3 to 8 mornings after the run (three-morning ones to 7: the data end at morning 9), the live rule's own windows. A total with a missing report goes, for every version.
+- **Which totals: the average of the two raw forecasts, Utah's middle and the chart's middle, is 6"+.** That is the size a brief puts a range on, and it's one fixed set for every version, now and later.
+  - *Not "any version or the report at 6"+".* The report's side would bring in the storms every version missed and leave out the small ones all got right, so all would look too low. "Any version" picks a storm just when one version is at its highest, which counts against the wetter one, and adding a version would change the rows of the old ones.
+  - *What this leaves out:* a storm neither forecast saw. So the same miss is printed over **every total, with no floor,** beside it, deciding nothing.
+- **Independent storms,** beside the number of totals: the most that can be picked with first mornings at least five days apart. And the ten-day blocks of issue dates the intervals redraw (§41).
+- What fell: the Collins stake and Rendezvous Bowl on their own clocks, §41.
+
+**What is printed,** a place and a version at a time: average miss; forecast over what fell; reports inside the range and over its top; 12"+ odds said and came. Then the same for:
+- **warm storms and the rest,** by the *model's* own temperature, -7 C, so the groups are the same for every version, and storms the live reading fails to call warm are seen;
+- **big ones called:** the same average of the two at 12"+.
+
+**Each version against the one before,** and the newest against plain, since steps too small to show can add up. The newer one's average miss less the older one's, in inches, on all the totals; 95% interval from ten-day blocks of issue dates redrawn within each winter, 10,000 times, seed 20261227. Above 0 is worse. A total where the two give the same number counts as 0, so a rule that touches few storms is judged by those, and their number is printed.
+
+| Words | When | What follows |
+|---|---|---|
+| **Worse on past storms** | the whole interval is above 0 | it doesn't go live without Aybars being told so in the ask; if it is live already, he is told |
+| **Closer on past storms** | the whole interval is below 0 | said in the ask, with "not proof: the rule was chosen on these winters" |
+| **No clear difference** | anything else | said in the ask |
+
+The words go with all the totals only. The groups get their difference and interval and no words. Beside each: in how many of the six winters the newer one was closer. No version is taken out, put in or tuned on this table.
+
+**This winter's storms are locked.** `regrade.py` refuses any forecast, morning or report from November 1 2026 on, until the dated reads are done on Apr 30 2027 (§§27 and 46, and the Jackson chart). Unlocking is a deliberate later edit with its own line in `DECISIONS.md`. Utah's levels, measured on this fall's charts (§41, forecasts only), are written in as numbers, so nothing of this winter is opened at all.
+
+**Not covered yet**
+- **Colorado.** The saved members hold Alta and Jackson only. It would take another pull at the five Colorado points and Utah's levels there; the resort reports are private, so the run would be local.
+- **The next morning's number (`m12`, NBM, HRRR and the Utah RRFS chart averaged),** looked at without scoring:
+  - *NBM and HRRR are there:* hourly NBM snow from its 12z run for four winters, 2022-23 on, and HRRR snow for six, both at `m12`'s five resorts (`research-data` `blend/asnow1h/`, `hrrr/`).
+  - *The third isn't:* past RRFS exists only for Jan 8 to Feb 8 2024 and this fall (`rrfs_det/`, `rrfs_snow/`), as water times one fixed ratio, not Utah's chart, and §20 has read it. The rule never averages two, so four winters of NBM and HRRR can't stand in for it.
+  - *What it would take:* a run over §20's 2024 month as a description (too few storms to say more), or, better, this winter's own `three-way` and `nbm-alone` rows, graded after the lock.
+
+**Built in** `research/regrade.py`: `counts` and `trial` (no report opened), `run`, which refuses without `--reviewed`. A later version is one function and one line in `VERSIONS`. Tests: `pipeline/test_regrade.py`, invented data.
+**Order of work:** (1) these rules, committed alone; (2) code and tests; (3) both reviewed on a different model; (4) one run, `our-start/regrade.md` on `research-data`; (5) the reading in `research/backtest.md`. After that a new version is added and the table rerun with its proposal.
+
 ## Order
 1. Done Dec 15: the archive probe; the Rendezvous Bowl record; the first extraction sample (result and next
    step on `research-data`, `extraction-sample/RESULT.md`); the Hours fill, which mostly failed
@@ -3868,3 +3928,4 @@ The plan Aybars approved said to drop it if the rules "don't beat going at the f
 38. Done Dec 26: §45's test of the 15-day chart at Jackson raised to Rendezvous Bowl (`research/backtest.md`, "The 15-day chart at Jackson, raised to Rendezvous Bowl"): use it; our call could start from it too, but for warm storms. The change to the chart waits for Aybars; the call's start is with the thread that owns §§41 and 44.
 39. Done Dec 26: §46's check of our odds of a big storm (`research/backtest.md`, "Do our odds of a big storm run short?"): more than luck at Alta, though only with the points five members hide put back; "Not settled" at Jackson. Put forward by the rules, for Aybars's yes: the 15-day chart's start at Alta, a lean with temperature at Jackson.
 40. Done Dec 26: §48's replay of 21 winters chase by chase (`research/backtest.md`, "Past winters played chase by chase"): holding out for cold and calm "Not shown" to ski better (+0.38 good days a winter at Alta), but over the line for offering it as a trial; our totals start closer than the plain ensemble average at both places; Claude placed two of ten unnamed storms, none with confidence.
+41. Added Dec 26: §49's regrade of past storms on each version of our method; rules and code reviewed first, then one run.
