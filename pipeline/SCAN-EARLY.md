@@ -85,7 +85,7 @@ From his door in Denver. The check prints the time, or `now`. The 5:15 is his (D
 | Steamboat | 4:15 | 7:15 to 7:45 |
 | Snowmass, Aspen Highlands | 4:15, or before this message if the evening's roads look bad | 7:45 to 8:15 |
 
-The Aspen drive has the least to spare, so [the afternoon update](SCAN.md#the-afternoon-update) settles that day and its leave time the evening before; this check can only confirm it or call it off. A trip where he is already there (Utah, Jackson): no leave time, only the road to the lifts.
+The Aspen drive has the least to spare, so [the afternoon update](scan/afternoon.md#the-afternoon-update) settles that day and its leave time the evening before; this check can only confirm it or call it off. A trip where he is already there (Utah, Jackson): no leave time, only the road to the lifts.
 
 ## If something is missing
 

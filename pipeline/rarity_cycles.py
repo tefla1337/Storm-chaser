@@ -23,7 +23,7 @@ category counts to stdout, stops (nonzero, nothing written) when a file has no r
 writes resort_windows.md and resort_windows.json to --out, which may not sit inside any directory named "private".
 --today YYYY-MM-DD sets the run date (tests).
 rank(total, totals), label(total, totals) and window_for(days) mirror the rules; no code calls them. The scan reads
-the published table by hand (pipeline/SCAN.md Think, "Rarity").
+the published table by hand (pipeline/scan/watch.md "Rarity").
 The script keeps its old name (rarity_cycles.py) so the run steps on Aybars's PC do not change.
 """
 import argparse

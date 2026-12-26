@@ -9,6 +9,7 @@ import tempfile
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import app_drive as ad  # noqa: E402
 import road_now as rn  # noqa: E402
+from scan_text import scan_text  # noqa: E402
 
 # as COtrip's list read on Dec 24 2026, cut short; the closure is made up
 PAGE = """Road Conditions
@@ -101,7 +102,7 @@ def test_the_command():
 def test_the_steps_read_the_roads_for_him():
     """Aybars, Dec 24 2026: "check it yourself" removes the purpose of the section."""
     here = pathlib.Path(rn.__file__).parent
-    early, scan = ((here / f).read_text(encoding="utf-8") for f in ("SCAN-EARLY.md", "SCAN.md"))
+    early, scan = (here / "SCAN-EARLY.md").read_text(encoding="utf-8"), scan_text()
     for x in ('"READING COTRIP" in the header of `pipeline/road_now.py`', "python3 pipeline/app_drive.py --out", "never tell him to look", "never guess a level", "`live/road-now.json` if step 4 wrote it",
               "Closures not known", "[warning](SCAN.md#warnings)"):
         assert x in early, x

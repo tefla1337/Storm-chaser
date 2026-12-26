@@ -20,6 +20,7 @@ import tempfile
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import score_forecasts as sf  # noqa: E402
+from scan_text import files as scan_files, scan_text  # noqa: E402
 
 
 def check(cond, what):
@@ -147,7 +148,7 @@ check(sf.shifted_lines([{"pw_ml": "", "pw_lo": None}, {"pw_ml": "0.4", "pw_lo": 
 import datetime as dt  # noqa: E402
 import re  # noqa: E402
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-scan = (ROOT / "pipeline" / "SCAN.md").read_text(encoding="utf-8")
+scan = scan_text()
 win = next(ln for ln in scan.splitlines() if ln.startswith("- **Window** (`start`..`end`)"))
 day = r"(\d{4}-\d\d-\d\d)"
 a, b, c, e = re.search(rf"`end` {day}\.\.{day}, `snow_from`\.\.`snow_to` {day}\.\.{day}", win).groups()
@@ -185,4 +186,26 @@ check(at[0] < at[1] == at[2] < at[3], "SCAN.md: the draft call comes before the 
 heads = {re.sub(r"[^\w\- ]", "", h.lower()).replace(" ", "-") for h in re.findall(r"(?m)^#+ (.+)$", scan)}
 lost = {x for x in re.findall(r"\]\(#([^)]+)\)", scan) if x not in heads}
 check(not lost, f"every link to a SCAN.md heading has one: {sorted(lost)}")
+
+
+def anchors(p):
+    return [re.sub(r"[^\w\- ]", "", h.lower()).replace(" ", "-") for h in re.findall(r"(?m)^#+ (.+)$", re.sub(r"(?ms)^```.*?^```$", "", p.read_text(encoding="utf-8")))]
+
+
+parts = scan_files()[1:]
+docs = [*scan_files(), ROOT / "README.md", *(ROOT / "pipeline" / f for f in ("README.md", "REVIEW.md", "SCAN-EARLY.md", "SCAN-NOTES.md", "RARITY.md"))]
+off = []
+for p in docs:     # each file as it stands, so a link to a section that sits in another file is caught
+    for to, a in re.findall(r"\]\((?!http)([^)#\s]*)#([^)\s]+)\)", p.read_text(encoding="utf-8")):
+        q = (p.parent / to).resolve() if to else p
+        if "playbook" not in q.parts and not (q.suffix == ".md" and q.is_file() and a in anchors(q)):
+            off.append(f"{p.name}: {to}#{a}")
+check(not off, f"every link into SCAN.md, its parts or another page lands on a heading there: {off}")
+every = [a for p in scan_files() for a in anchors(p)]
+check(len(every) == len(set(every)), "no section stands in two of the files")
+entry = scan_files()[0].read_text(encoding="utf-8")
+table = re.findall(r"(?m)^\| \[`scan/([\w-]+\.md)`\]\(scan/\1\) \| .", entry)
+check(parts and sorted(table) == [p.name for p in parts], "the run order's table says once when to open each file in scan/")
+steps = entry.split("\n### Late")[0].rsplit("|\n", 1)[1]
+check(not [f for f in table if not re.search(rf"opens? \[`scan/{f}`", steps)], "and a step of the run order opens each")
 print("all forecast-label checks passed")

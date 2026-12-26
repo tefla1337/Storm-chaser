@@ -221,7 +221,7 @@ def stale_note(run, now, failed=False):
             f"{'no newer run archived (our fetch failed, so whether one posted is unknown)' if failed else 'no newer run has posted'}"
             f". Runs normally post 11-16 h after "
             f"their start, so the newest should be under ~28 h old. Treat these numbers as a stale anchor "
-            f"(SCAN.md, Weighing it).**")
+            f"(scan/short-range.md, Weighing it).**")
 
 
 def prune(folder, suffix, now):

@@ -24,6 +24,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import preflight as pf  # noqa: E402
 import save_update as su  # noqa: E402
+from scan_text import scan_text  # noqa: E402
 
 DAY = HERE / "fixtures" / "day"
 NOW = dt.datetime(2026, 12, 23, 18, tzinfo=dt.timezone.utc)
@@ -440,7 +441,7 @@ def test_the_pull_request_check():
 
 
 def test_every_run_has_it_last_before_the_push():
-    scan, five = ((HERE / f).read_text(encoding="utf-8") for f in ("SCAN.md", "SCAN-EARLY.md"))
+    scan, five = scan_text(), (HERE / "SCAN-EARLY.md").read_text(encoding="utf-8")
     finish = scan.split("### Write step 7")[1].split("\n### ")[0]
     at = [finish.find(x) for x in ("`python3 pipeline/save_update.py`", "`python3 pipeline/brief_check.py --issued", "`python3 pipeline/preflight.py`", "One commit", "Push to `main`")]
     assert -1 not in at and at == sorted(at), at

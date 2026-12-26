@@ -12,6 +12,7 @@ from unittest import mock
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import brief_check as bc  # noqa: E402
+from scan_text import scan_text  # noqa: E402
 
 DAY = HERE / "fixtures" / "day"     # live/ as saved on Dec 23 2026 (test_preflight.py)
 LINK = "https://github.com/tefla1337/Storm-chaser/blob/main/live/briefs/2026-12-28.md"
@@ -1215,7 +1216,7 @@ def test_an_open_trip_is_told_in_paragraphs():
 
 def test_the_model_trip_passes_its_own_check():
     """SCAN.md's sample trip, under a bullet with a bed and parking: no label, nothing in bold, two to five paragraphs."""
-    scan = (bc.HERE / "SCAN.md").read_text(encoding="utf-8")
+    scan = scan_text()
     model = re.findall(r"(?m)^> (.+)", scan[scan.index("\n**A trip**"):scan.index("### Write step 1:")])
     park = re.search(r'For Jan 15–18: "(Alta needs .+?)" A second', scan)[1]
     bullet = "- **Thu 12/31 – Sun 1/3 · Alta (Tier 1): WATCH.** Snow. Decide Monday 12/28." + "".join(f"\n\n  {x}" for x in [*model, park]) + "\n"
@@ -1224,7 +1225,7 @@ def test_the_model_trip_passes_its_own_check():
 
 def test_the_long_range_and_model_sections_are_told_without_labels():
     """SCAN.md asks for the voice in each, and hands the writer no bold opener to copy."""
-    scan = (bc.HERE / "SCAN.md").read_text(encoding="utf-8")
+    scan = scan_text()
     for a, b in (("**Long range, its shape.**", "**Past day 15,**"), ("**AI and regular European:**", "**Next 15 days**"), ("**Next 15 days**", "**Past day 8**")):
         part = scan[scan.index("\n" + a) + 1 + len(a):scan.index("\n" + b)]
         assert "[the voice](#the-voice)" in part and "**" not in part, a

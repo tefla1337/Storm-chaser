@@ -2864,7 +2864,7 @@ So a gain of 3 points (0.3" of a 10" storm) would probably be seen and one of 5 
 
 ## 31. The January 3 short-range review: what it reads, and what would change (rules fixed Dec 25 2026, revised Dec 26 after review, before any result was read)
 
-**Why.** On Sun Jan 3 2027 Aybars renews, narrows or drops the short-range trial (`pipeline/SCAN.md`, "Short-range guidance trial"). **These rules give a recommendation; the choice is his.** Thin evidence means keep: "Why drop the short range trial? That may matter for my tier 3 day trips" (Aybars, Dec 21).
+**Why.** On Sun Jan 3 2027 Aybars renews, narrows or drops the short-range trial (`pipeline/scan/short-range.md`, "Short-range guidance trial"). **These rules give a recommendation; the choice is his.** Thin evidence means keep: "Why drop the short range trial? That may matter for my tier 3 day trips" (Aybars, Dec 21).
 
 **Three weeks can't say which model is closer.** That takes three seasons and 20+ storms that aren't ties (`ROADMAP.md` §3; §6). **No resort's winner is named from fewer than 20 snowy mornings (1"+ reported), so none is on Jan 3** (20 mornings at most, dry ones included); from 20 it is a description.
 

@@ -70,7 +70,7 @@ snowfall but cannot resolve wind at a 09:00 Wednesday opening. Compare only the 
 covers, then reassess the open questions against newer runs and observations.
 
 The [Utah storm log](live/utah-2026-12-12.md) includes HRRR and the RRFS ensemble. The
-[short-range trial](pipeline/SCAN.md#short-range-guidance-trial), through the January 3, 2027 review,
+[short-range trial](pipeline/scan/short-range.md#short-range-guidance-trial), through the January 3, 2027 review,
 specifies when to repeat those checks, and [model trust](playbook/model-trust.md) says how to weigh
 them: RRFS and HRRR lead on timing, while the Utah Snow Ensemble keeps the range for amounts. For Colorado, it compares the leading sites the day before skiing at the morning
 scan and again in the afternoon update, when destination and timing can still change.

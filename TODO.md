@@ -110,7 +110,7 @@ item when it's done (CLAUDE.md, "One home per fact").
       `pipeline/aspen_stations.py`'s header ("Station facts") before any row after Mar 14 is scored (`IMPROVE.md`, Aspen item).
 - [ ] **Sun Jan 3 2027:** Short-range trial ends: review it by `research/PLAN.md` §31 (what is read, what each answer needs, the questions for Aybars; `pipeline/REVIEW.md` for the counts), look again at `model-trust.md` "Inside 60 hours", and ask him to renew, narrow or drop.
       Too thin: count again at each monthly review, Apr 30 at the latest (§31).
-      Then cut the trial section of `SCAN.md` down to what survives. Two offers from the past winters are still open for him: a scored shadow line on storm nights, and one for the HRRR and NBM average at Alta and Steamboat only (`research/backtest.md`, "…, storm nights" and "…, same time", proposals).
+      Then cut the trial section (`pipeline/scan/short-range.md`) down to what survives. Two offers from the past winters are still open for him: a scored shadow line on storm nights, and one for the HRRR and NBM average at Alta and Steamboat only (`research/backtest.md`, "…, storm nights" and "…, same time", proposals).
 - [ ] **Sun Jan 3 2027: are threads logging their own merges?** Of the merges since Dec 26, count the entries on the roadmap page marked `filled` (added by the refresh, not the thread). More than a quarter: build the check in `IMPROVE.md`, "A record that one morning run fills in".
 - [ ] **Sun Jan 3 2027: ask Aybars to start the new grading** (each storm by the number standing at 7:00 pm MT; the brief already stopped, Dec 24). On his yes set `STANDING_START` to Jan 4 (`pipeline/score_forecasts.py`), after the Jan 3 afternoon update; the run steps then log `/am@HH:MM` and `/pm@HH:MM`. First check: `pipeline/SCAN-NOTES.md` "The grading start" matches the "Standing forecast" definition (`pipeline/score_forecasts.py` header), reviewed before any result is read.
 - [ ] **Sun Jan 3 2027: look back at the updates that start when the runs are in** (`DECISIONS.md`, Dec 26): how often each waited, what it went without, what moved a call, and the usage. Keep them as they are or drop one, with Aybars.
@@ -125,7 +125,7 @@ item when it's done (CLAUDE.md, "One home per fact").
       "Experts and outside models").
 - [ ] **Open from PR 50's review (rarity):** the resort-window labels reuse the climo tiers' percentiles on a different
       population (6"+ resort windows vs SNOTEL/Collins events), so check that "rare" means the same in both. Until then
-      the scan takes "how rare" from the resort table and only "what kind" from climo (`pipeline/SCAN.md` Think, "Rarity").
+      the scan takes "how rare" from the resort table and only "what kind" from climo (`pipeline/scan/watch.md` "Rarity").
 - [ ] **January, after the build hold:** lane C (CAIC 2 km points).
 - [ ] **Dec 12 2027:** renew the cron-job.org token (`pipeline/README.md`).
 

@@ -9,6 +9,7 @@ import sys
 import tempfile
 
 import numpy as np
+from scan_text import scan_text  # noqa: E402
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent / "research")]
@@ -76,7 +77,7 @@ def command(first, lead, n, utah, chart=None, read=0., files=None, site="CLN"):
     return said.group(1) if said else f"{utah:.0f}"
 
 
-label = int(re.search(r"\*\*`method`: current `m(\d+)`", (HERE / "SCAN.md").read_text()).group(1))
+label = int(re.search(r"\*\*`method`: current `m(\d+)`", scan_text()).group(1))
 now = [v for v in g.VERSIONS if v.name != "plain" and int(v.name[1:]) <= label][-1]
 cases = [(day, lead, n, utah, chart, read) for day in (D(2027, 11, 17), D(2027, 11, 18), D(2027, 12, 31), D(2028, 1, 1), D(2028, 4, 10), D(2028, 4, 11)) for lead, n in ((3, 2), (4, 3), (8, 2))
          for utah in (4.8, 5.2, 14.) for chart, read in ((22., -10.), (22., -7.), (22., -7.1), (4.9, -10.), (4.9, -5.), (5., -10.), (None, 0.))]

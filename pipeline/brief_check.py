@@ -47,6 +47,7 @@ import score_forecasts as sf  # noqa: E402
 import three_way as tw  # noqa: E402
 from brief_visual import NAMES, days, is_pm, read_timing  # noqa: E402
 from rules_check import NO_BRIEF_FROM  # noqa: E402
+from scan_text import scan_text  # noqa: E402
 
 OWED_FROM = "2026-12-24"        # the day of the decision (owed.py); older updates had no such step
 REST_FROM = "2026-12-27"        # updates from here log what is left of a storm already falling (rest_of_storm.py)
@@ -137,7 +138,7 @@ def body(secs, name):
 
 def current_method():
     """The method version SCAN.md calls current (its "Method version")."""
-    return re.search(r"`method`: current `(m\d+)`", (HERE / "SCAN.md").read_text(encoding="utf-8")).group(1)
+    return re.search(r"`method`: current `(m\d+)`", scan_text()).group(1)
 
 
 def opening(text):
@@ -1059,7 +1060,7 @@ class Updates(Check):
                 if LABEL.search(x) or not n and re.search(r"\n[ \t]*\n(?s:.*\n)?[ \t]+[-*+] ", b):
                     self.miss(f'{self.listed} "{head}": a label, a list or bold in its paragraphs ("{norm(x)[:40].strip()}..."); write plain sentences {where}')
                 if HOLD_OUT.search(x):
-                    self.miss(f'{self.listed} "{head}": what past winters say to hold out for is weighed, not printed (SCAN.md, "Rarity")')
+                    self.miss(f'{self.listed} "{head}": what past winters say to hold out for is weighed, not printed (scan/watch.md, "Rarity")')
             if under and self.day >= HOME_FROM and days and {"Utah", "Jackson"} & set(regions_in(head)):
                 self.home_storm(head, " ".join(under), days)
 

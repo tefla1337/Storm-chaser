@@ -37,6 +37,7 @@ from unittest import mock
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+from scan_text import scan_text  # noqa: E402
 
 
 def cut(x):
@@ -442,7 +443,7 @@ def app(main, now):
 
 def live_trip(main):
     """The line of inches that SCAN.md's live-trip test sends the run to."""
-    name = re.search(r'`chase-rules\.md`, "([^"]+)"', (HERE / "SCAN.md").read_text(encoding="utf-8"))[1]
+    name = re.search(r'`chase-rules\.md`, "([^"]+)"', scan_text())[1]
     if re.search(rf'\*\*{re.escape(name)}:\*\* \d+–\d+"', (main / "playbook" / "chase-rules.md").read_text(encoding="utf-8")):
         return []
     return [f"playbook/chase-rules.md: no line `**{name}:** 20–40\"`, which SCAN.md's live-trip test reads; put it back, or change both"]
