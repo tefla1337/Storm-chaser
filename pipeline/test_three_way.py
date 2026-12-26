@@ -117,7 +117,7 @@ check([(r["source"], r["snow_ml"]) for r in one] == [("three-way", "2.50"), ("nb
 check(tw.rows_for([got(2.0, 2.9, 2.5)], EVE, []) == [], "nothing at 3\": no row")
 check(tw.rows_for([got(2.0, 3.0, 2.5)], EVE, one) == [], "the same run is not logged twice")
 am = tw.rows_for([got(2.0, 3.0, 2.5, run="2027011106")], NOON, [])
-check(len(tw.rows_for([got(0.5, 0.2, 0.1)], EVE, am)) == 2, "logged at 10 am and gone by 5:15 pm: the evening's numbers are logged too")
+check(len(tw.rows_for([got(0.5, 0.2, 0.1)], EVE, am)) == 2, "logged in the morning and gone by the afternoon: the evening's numbers are logged too")
 check([r["source"] for r in tw.rows_for([got(4.0, 3.0, None)], EVE, am)] == ["nbm-alone"], "no average: NBM is logged alone")
 check(tw.rows_for([got(4.0, 3.0, 3.0)], utc("2027-01-12 08:00"), []) == [], "after midnight that report's rows are not written")
 check(tw.rows_for([got(None, 5.0, 5.0)], EVE, []) == [], "no NBM: nothing to compare, no row")
@@ -191,7 +191,7 @@ def setup(t, rows, reports):
 
 
 NOW = utc("2027-01-30 18:00")
-ROWS = (pair("2027-01-12", "CO070", 9, 4, run="06") + pair("2027-01-12", "CO070", 4, 9)      # the 5:15 pm run is the one graded: average closer
+ROWS = (pair("2027-01-12", "CO070", 9, 4, run="06") + pair("2027-01-12", "CO070", 4, 9)      # the afternoon run is the one graded: average closer
         + pair("2027-01-12", "SCEC2", 5, 6)                                                   # tie, 5.5 reported
         + pair("2027-01-13", "CO070", None, 5)                                                # no average: a gap, and it joins the days round it
         + pair("2027-01-14", "CO070", 6, 5) + pair("2027-01-14", "SCEC2", 6, 5)               # NBM closer twice
