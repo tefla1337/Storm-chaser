@@ -35,7 +35,8 @@ replaced (~6 h later), and GitHub drops most scheduled checks. The 06z/18z IFS E
 +144 h; Open-Meteo fills the rest with the previous run. The run's own horizon (meta.json
 data_end_time) is stored as "own_until" and shown in the headers, so a 06z table reads "06z, older
 run after <time>". AIFS ENS and GEFS run to ~15 days at every cycle. If a run changes while the data
-is being fetched, the model is dropped and picked up on the next check. If some sites fail, the run
+is being fetched, the model is dropped and picked up on the next check. A run older than the newest stored one is
+not fetched, and one whose water repeats the stored run's waits up to REPEAT_WAIT_H (repeats()). If some sites fail, the run
 is stored with a "missing" list and those sites are fetched again on later checks until they work or
 a newer run replaces it (audit F-06); the pages say which model has no data for a site.
 """
@@ -473,7 +474,7 @@ def family_cell(latest, code, d):
     v = []
     for mid in FAMILIES:
         x = latest.get(mid, {}).get("sites", {}).get(code, {}).get("days", {}).get(d)
-        if not x or x["hours"] < 18 or not x.get("water_in"):
+        if not x or x["hours"] < 23 or not x.get("water_in"):   # a whole day (23 h in March), as app_data.py: a 12z run's today is 19 h
             return "–"
         v.append(x["water_in"])
     (i10, i50, i90), (g10, g50, g90) = v
@@ -511,7 +512,7 @@ def render_trend(cfg, hist, stale=()):
              "typical move >30; (n) = models counted. Calibrate it in `live/`. "
              "**IFS · GEFS** = each family's own daily water (p50/p90, raw grid) and, in bold, which family is "
              "wetter that day (p50s ≥2× apart with one ≥0.05\", or a wet tail: p90s ≥2× apart with one ≥0.15\"). "
-             "Per day, unlike the Alta plume SKEW flag, which is cumulative and carries an early flag to every "
+             "\"–\" = one of them holds only part of that day. Per day, unlike the Alta plume SKEW flag, which is cumulative and carries an early flag to every "
              "later day: use this column to see which days the families disagree on. Raw grid amounts are far too "
              "low, and GEFS sits on a coarser 0.5° grid, so it may read drier than IFS in mountain flow: trust "
              "the days flagged more than the direction, and check the direction on the plume image.", ""]
@@ -619,6 +620,29 @@ def stale_line(stale):
             "its numbers here are old.**")
 
 
+REPEAT_WAIT_H = 2       # Open-Meteo replaces a run after ~6 h, so a longer wait could lose it
+REPEAT_MIN_DAYS = 10    # wet site-days needed to call it a repeat: fewer is a dry pattern, where equal numbers mean nothing
+
+
+def repeats(new, old):
+    """How many wet site-days the two runs share if the water is the same on every one, else 0. Open-Meteo can name
+    a new run while still serving the last one's precipitation (AIGEFS 06z Dec 16 and 12z Dec 21 2026: wind new, water old)."""
+    end = min([dt.datetime.fromisoformat(r["own_until"]).astimezone(MT).date().isoformat()
+               for r in (new, old) if r.get("own_until")] + ["9999"])   # from there on a short run is the older run by design
+    n = 0
+    for code, s in new["sites"].items():
+        was = old["sites"].get(code, {}).get("days", {})
+        for d, x in s.get("days", {}).items():
+            y = was.get(d)
+            if d >= end or not y or x["hours"] != y["hours"] or not x["water_in"] or not y["water_in"] \
+                    or not max(x["water_in"] + y["water_in"]):
+                continue
+            if (x["water_in"], x["p_wet"]) != (y["water_in"], y["p_wet"]):
+                return 0
+            n += 1
+    return n if n >= REPEAT_MIN_DAYS else 0
+
+
 def load_latest(root, model_id):
     files = sorted((root / "runs" / model_id).glob("*.json"))
     return json.loads(files[-1].read_text()) if files else None
@@ -647,6 +671,12 @@ def main():
         print(f"{m['label']}: latest run {rc}; ends {end:%m-%d %HZ}{' (short run)' if short else ''}; archived={have}"
               f"{'; missing ' + ','.join(missing) if missing else ''}"
               if end else f"{m['label']}: latest run {rc}; archived={have}")
+        newest = max((f.stem for f in (root / "runs" / m["id"]).glob("*.json") if f.stem <= f"{now:%Y%m%d%H}"), default="")
+        if rc and rc < newest:
+            # Open-Meteo serves only its newest run, so an older name is a wrong label, never a missed run to fill in
+            # (GEFS "00z" of Dec 22 2026 was the 18z); the same goes for that older run's missing sites.
+            print(f"{m['label']}: not fetched, Open-Meteo names {rc} but {newest} is already stored; retry next check")
+            continue
         if run and run.hour in cfg["run_hours_utc"] and (not have or missing):
             todo[m["id"]] = run
             need[m["id"]] = set(missing) if have else set(codes)
@@ -684,6 +714,7 @@ def main():
     # 3. Keep a model only if its run didn't change mid-fetch and at least one site worked; a run with
     #    failed sites is stored with "missing" and those sites are retried on later checks.
     meta_of = {m["id"]: m.get("meta", m["id"]) for m in models}
+    waiting = {k: v for k, v in (manifest.get("flow_waiting") or {}).items() if k not in todo}     # a check that skipped a model leaves its clock running
     for mid, run in todo.items():
         after = model_run(meta_of[mid])
         sites = new[mid]["sites"]
@@ -691,6 +722,18 @@ def main():
         if after != run or ok == 0:
             print(f"{mid}: dropped (run now {after}, {ok} site(s) ok); retry next check")
             continue
+        last = None if mid in prev else load_latest(root, mid)
+        same = repeats(new[mid], last) if last else 0
+        if same:
+            w = (manifest.get("flow_waiting") or {}).get(mid) or {}
+            since = w["since"] if w.get("run") == new[mid]["run"] else now.isoformat(timespec="minutes")
+            why = f"water is the same as {last['run']}'s on all {same} wet site-days, first seen {since}"
+            if now - dt.datetime.fromisoformat(since) < dt.timedelta(hours=REPEAT_WAIT_H):
+                waiting[mid] = {"run": new[mid]["run"], "since": since}
+                print(f"{mid}: {new[mid]['run']} not stored yet: {why}; retry next check, stored anyway after {REPEAT_WAIT_H} h")
+                continue
+            new[mid]["water_repeats"] = last["run"]
+            print(f"{mid}: storing {new[mid]['run']} though its {why}: waited {REPEAT_WAIT_H} h")
         missing = [c for c in codes if not sites.get(c, {}).get("steps")]
         if missing:
             new[mid]["missing"] = missing
@@ -745,6 +788,7 @@ def main():
         "flow_status": {m["id"]: {"run": r["run"], "fetched": r.get("fetched"), "patched": r.get("patched"),
                                   "own_until": r.get("own_until"), "sites_missing": r.get("missing", [])}
                         for m in models if (r := allruns[m["id"]])},
+        "flow_waiting": waiting,
         "stale_runs": [{k: x[k] for k in ("model", "run", "age_h", "limit_h")} for x in stale],
         "stored_this_check": sorted(k for k in todo if (root / "runs" / k / f"{new[k]['run']}.json").exists()),
         "sites": [s["code"] for s in cfg["sites"]],
