@@ -1,0 +1,97 @@
+FXUS65 KBOU 262342
+AFDBOU
+
+Area Forecast Discussion
+National Weather Service Denver/Boulder CO
+442 PM MST Sat Dec 26 2026
+
+.KEY MESSAGES... 
+ 
+- Breezy to windy periodically over the next week in the 
+  mountains, foothills, and portions of the plains.
+
+- Another round of light mountain snow expected Sunday with
+  generally T-2" of accumulation. 
+
+- Mostly dry and mild from Monday through New Year's Day. The 
+  next system arrives January 2-4. 
+
+&&
+
+.DISCUSSION /Through Saturday/...
+Issued at 132 PM MST Sat Dec 26 2026
+
+The low level moisture has dried out in the mountains of Grand
+County and the snow showers have come to an end. Observations show
+there are some gusty winds in the mountains but with flow aloft
+weakening, the surface gusts will decrease this evening as well.
+Otherwise, temperatures are near normal today with mostly sunny
+skies. 
+
+Tonight, a ridge aloft will quickly move over Colorado. This will
+bring low level warm air advection that leads to mild low
+temperatures. 
+
+During the day on Sunday, a shortwave trough will move into
+Colorado from the west. The trend with the trough over the past
+few model cycles has been towards a weaker trough that is
+positioned farther north than previous runs. Therefore, the snow
+amount forecast for Sunday afternoon and evening has decreased to
+a trace to 2 inches in the mountains with the Park Range
+potentially seeing higher amounts. The other result of a weaker
+trough has been a decreasing trend in wind gusts. While there will
+still be gusts around 65 mph in the Front Range mountains and
+foothills, they are expected to be short-lived. Some strong winds
+are also likely on the south side of the city of Boulder and the 
+usually windy spots like the intersection of Highway 72 and 93.
+It's possible the plains see a few snowflakes Sunday evening but
+no accumulation will occur. 
+
+With the exception of a very weak trough moving across Colorado
+Tuesday night, Monday through New Year's Day will see ridging
+aloft with dry conditions and mild temperatures. Highs in the 60s
+are possible Thursday, Friday, and Saturday across the plains due
+to dry low level air and downslope flow. No hazardous weather is
+expected during this period as winds will not be particularly
+strong. 
+
+Ensemble guidance continues to point to a system that will move
+over or near Colorado January 2-4 as one to watch. There is still
+significant uncertainty with this system as the spread in forecast
+outcomes is particularly large. The scenarios remain that this
+system stays well south of Colorado and produces light mountain
+snow in Colorado with no precipitation for the plains. Another
+scenario is a moderately strong system that moves over southern
+Colorado which produces moderate snow amounts for the mountains
+and light snow amounts for the plains. But there is also a slight
+chance that a cut-off trough intensifies and stalls over 
+southeast Colorado resulting in a significant snowstorm for our 
+forecast area. As of now, I would certainly keep an eye on this 
+system but I would also take the last scenario with a grain of 
+salt since climatology favors a more southerly route and the 
+current drought conditions only seem to make each system arrive 
+with less moisture than previously forecast. 
+
+&&
+
+.AVIATION /00Z TAFS through 00Z Monday/...
+Issued at 438 PM MST Sat Dec 26 2026
+
+VFR conditions are expected through the TAF period. Light and
+variable winds should quickly turn back to typical drainage flow
+this evening and continue through the overnight hours. Expect a
+turn back to the northwest Sunday morning with an increase in
+speeds after 18z. A few gusts of 20-25kt are possible at DEN/APA
+with slightly stronger gusts at BJC.  
+
+&&
+
+.BOU WATCHES/WARNINGS/ADVISORIES...
+None.
+
+&&
+
+$$
+
+DISCUSSION...Danielson
+AVIATION...Hiris
