@@ -58,9 +58,8 @@ odd = [c._replace(y=c.ml * 6.) if c.season == 2022 and i % 2 else c for i, c in 
 check(k.left_out(odd)[1][2022] == ks[2022], "a winter's own reports never reach its own raise")
 right = [c._replace(y=c.ml) for c in cs]
 check(k.fit(right) == 1 and k.left_out(right)[0] == right, "a top nobody beats isn't raised")
-check(not k.works([k.raised(c, 2) for c in right], right) and k.cost([c._replace(ml=10, lo=4, hi=20, y=22)])[0] == (16 + 20) / 10, "a wider range pays for its width")
-wide = [k.raised(c, 1.6) for c in low]
-check(k.cost(wide).mean() > 0 and k.raised(low[0], 1) == low[0], "no raise leaves the range as it is")
+check(not k.works([k.raised(c, 2) for c in right], right) and k.cost([c._replace(ml=20, lo=4, hi=20, y=22)], [c._replace(ml=10)])[0] == (16 + 20) / 10, "a wider range pays for its width, over the rule's most likely whatever its own")
+check(k.raised(low[0], 1) == low[0], "no raise leaves the range as it is")
 
 # ---------- a most likely that runs low ----------
 short = [c._replace(y=(c.ml * (k.by_rule(c.ml, c.first)[1] ** x if x > 0 else k.by_rule(c.ml, c.first)[0] ** -x)) * 1.35) for c, x in zip(cs, z)]

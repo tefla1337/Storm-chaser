@@ -93,9 +93,9 @@ def draws(cs, n=o.DRAWS):
     return p15.Draws([c.day for c in cs], n=n, seed=o.SEED)
 
 
-def cost(cs):
-    """The interval score over the most likely, one a call: the width, plus ten times any miss past an end (section 16). Lower is better."""
-    return np.array([(c.hi - c.lo + 10 * max(c.lo - c.y, c.y - c.hi, 0)) / c.ml for c in cs])
+def cost(cs, base):
+    """The interval score, one a call: the width, plus ten times any miss past an end (section 16), over the most likely of the same call in `base`, so every set of ranges compared shares one divisor. Lower is better."""
+    return np.array([(c.hi - c.lo + 10 * max(c.lo - c.y, c.y - c.hi, 0)) / b.ml for c, b in zip(cs, base, strict=True)])
 
 
 HOW = {"top": (raised, lambda cs: past(cs)[0].mean() <= AIM), "middle": (moved, lambda cs: above(cs).mean() <= .5)}      # what is raised, and when it is enough
@@ -116,7 +116,7 @@ def left_out(cs, what="top"):
 def works(new, cs):
     """Does the raise hold on winters it was not made on? Its share over the top within 5 points of the aim, and a score no worse than the rule's."""
     over = past(new)[0].mean()
-    return NEAR[0] <= over <= NEAR[1] and cost(new).mean() <= cost(cs).mean()
+    return NEAR[0] <= over <= NEAR[1] and cost(new, cs).mean() <= cost(cs, cs).mean()
 
 
 def odds(cs, others):
@@ -218,7 +218,7 @@ def score(data, runs):
               f"The raise of the top: {fit(cs):.2f} on all six winters; made without a winter, " + ", ".join(f"{yr(s)} {k:.2f}" for s, k in ks.items()) + ". " + ("**It works.**" if works(top, cs) else "**It does not work.**") + ("" if word == "Too low" else " Not asked for: the top doesn't read too low."), "",
               f"The raise of the most likely that puts half over it: {fit(cs, 'middle'):.2f}; made without a winter, " + ", ".join(f"{yr(s)} {k:.2f}" for s, k in ms.items()) + ".", "",
               "| | Score, lower is better | Average miss of the most likely | Over the likely band (25% is right) |", "|---|---|---|---|"]
-        L += [f"| {n} | {cost(q).mean():.2f} | {np.mean([abs(x.y - x.ml) for x in q]):.2f}\" | {pc(np.mean([x.y > bs.band(x.lo, x.ml, x.hi)[1] for x in q if x.lo]))} |" for n, q in (("The rule", cs), ("Our old habit", old), ("Top raised", top), ("Most likely raised", mid))]
+        L += [f"| {n} | {cost(q, cs).mean():.2f} | {np.mean([abs(x.y - x.ml) for x in q]):.2f}\" | {pc(np.mean([x.y > bs.band(x.lo, x.ml, x.hi)[1] for x in q if x.lo]))} |" for n, q in (("The rule", cs), ("Our old habit", old), ("Top raised", top), ("Most likely raised", mid))]
         L += ["", "Odds as a brief states them:", "", "| Line | Calls | Came | Said, the rule | Said, top raised |", "|---|---|---|---|---|"]
         L += [f"| {k:g}\"+{'' if np.isfinite(a) else ', only shown once the top is raised'} | {n} | {pc(came)} | {pc(a)} | {pc(b)} |" for k, n, came, a, b in odds(cs, top)]
         L += [""]

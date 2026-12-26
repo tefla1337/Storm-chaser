@@ -3563,19 +3563,19 @@ The bottom is printed without a reading: many low ends are 1 to 3", reports are 
 
 **Is it the top, or the most likely?** Either can put reports over the top. The most likely **reads low** if the whole 95% range of reports above it is over half. On invented reports an honest one shows 47%, one 1.35 times too low 62%.
 
-**If the top is too low at a place: one raise, for that place.** The top's share times the smallest number, in steps of 0.05, that leaves 10% or less over it. Made on five winters and tried on the sixth, each in turn. **It works** if the six tries together leave 5 to 15% over the top and the interval score (§16: the width, plus ten times any miss past an end, over the most likely) is no worse than the rule's.
+**If the top is too low at a place: one raise, for that place.** The top's share times the smallest number, in steps of 0.05 up to 2.5, that leaves 10% or less over it. Made on five winters and tried on the sixth, each in turn. **It works** if the six tries together leave 5 to 15% over the top and the interval score (§16: the width, plus ten times any miss past an end, over the rule's most likely, the same for every range compared) is no worse than the rule's.
 Passing is no separate proof: a top that reads too low nearly always has a raise that works.
 
 **What Aybars is told**
-- **The top too low, the most likely not shown low:** one proposal, the raise made on all six winters: what it does to the range and the odds, and a dry run on the newest calls.
-- **Both low:** the same proposal, and it says first, in plain words, that the most likely runs low too and the raise stands in for part of that. It shows 6", 12" and 18"+ said against came *after* the raise, since raising the top alone barely moves the odds near the most likely.
+- **The top too low, its raise works, the most likely not shown low:** one proposal, the raise made on all six winters: what it does to the range and the odds, and a dry run on the newest calls.
+- **The top too low, its raise works, and the most likely reads low:** the same proposal, and it says first, in plain words, that the most likely runs low too and the raise stands in for part of that. It shows 6", 12" and 18"+ said against came *after* the raise, since raising the top alone barely moves the odds near the most likely.
   Beside it, what moving the most likely instead would do (the smallest move that leaves half above it, made and tried the same way, with the rule's range around it). That move is **never proposed from here.** §41 compared today's start at Alta with one about a fifth higher and got "not settled": 56% of reports beat today's, and the higher one missed by 1.8% more. If this makes a case for a smaller move, it gets its own test, and a raise of the top would come off again with it.
 - **Any group below with 10% or less over the top already** is named, since the raise widens it for nothing.
-- **Not too low, or a raise that doesn't work:** no change. "No change" doesn't clear the top: one that is 1.2 times too low gets a proposal only about one time in three (the reviewer's tries, winters swinging by 0.2). An honest top gets one 1 to 4 times in 100.
+- **The top not too low, or a raise that doesn't work:** no change. A most likely that reads low is still told, with no proposal. "No change" doesn't clear the top: one that is 1.2 times too low gets a proposal only about one time in three (the reviewer's tries, winters swinging by 0.2). An honest top gets one about 1 time in 100, 2 to 4 with winters swinging by 0.4.
 
 **Beside, deciding nothing:** first due 4 to 6 and 7 or 8; most likely 6 to 11" and 12"+; two and three mornings; before and from January 1; three bands of temperature; each winter; the same calls at our habit before the rule (0.50 to 1.70 times); how often 6", 12", 18" and 24" came against the odds a brief would have stated, the rule and the raise on the same calls; the likely band. A raise only for some storms would need its own test.
 
-**What it can see** (`trial`: invented reports on the real calls, 100 tries a cell, spells of five days hanging together; then the same with whole winters swinging too). Times it said Too low / About right / Not settled / Too high:
+**What it can see** (`trial`: invented reports on the real calls, 100 tries a cell, spells of five days hanging together; then the same with whole winters swinging too, by 0.4). Times it said Too low / About right / Not settled / Too high:
 
 | Really over the top | Alta | Alta, winters swing | Jackson | Jackson, winters swing |
 |---|---|---|---|---|
@@ -3585,7 +3585,7 @@ Passing is no separate proof: a top that reads too low nearly always has a raise
 | 20% | 99 / 0 / 1 / 0 | 81 / 8 / 11 / 0 | 97 / 0 / 3 / 0 | 77 / 6 / 17 / 0 |
 | 25% | 100 / 0 / 0 / 0 | 90 / 2 / 8 / 0 | 100 / 0 / 0 / 0 | 89 / 1 / 10 / 0 |
 
-So a top that is beaten twice as often as it should be is found about four times in five, and an honest one is called too low about one time in twelve if winters swing.
+So a top that is beaten twice as often as it should be is found about four times in five, and an honest one is called too low about one time in twelve if winters swing that much.
 
 **Weak spots.** The start is rebuilt, not Utah's own past charts, and a real call's most likely moves off it for NBM, the experts and the flow; this grades the start and its range, not those steps. The six winters are not fresh, and three of them helped set the shares. First due 9 is not in the data, and calls 1 to 3 mornings out are ranged by judgment and not read here. 00z runs only.
 
