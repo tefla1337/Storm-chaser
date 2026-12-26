@@ -5063,7 +5063,7 @@ It isn't even (description): over the top 18% of the time at Jackson and 17% at 
 
 ## Is HRRR's wind on top right for the storm maps? (PLAN §53; Dec 26 2026)
 
-**What it changes for Aybars: nothing until he says yes.** On six winters of past storms the maps' wind strength was right at Winter Park, Copper, Steamboat and Snowmass, a third too strong at A-Basin and 30% too strong at Highlands. Its direction was right at five of the six, but for one wind: when HRRR says southwest, Copper's and Steamboat's stations mostly have south. **It grades the wind at one station on top. Where that wind puts the snow is the terrain rule's claim, and is not tested here.**
+**What it changes for Aybars: where the maps send him first** (his yes, Dec 26). On six winters of past storms the maps' wind strength was right at Winter Park, Copper, Steamboat and Snowmass, a third too strong at A-Basin and 30% too strong at Highlands. Its direction was right at five of the six, but for one wind: when HRRR says southwest, Copper's and Steamboat's stations mostly have south. **It grades the wind at one station on top. Where that wind puts the snow is the terrain rule's claim, and is not tested here.**
 
 Rules reviewed first (d110e9aa, then the reviewer's five errors fixed), read once. Storms are days with 1"+ in HRRR's own snow, December to March, 2020-21 to 2025-26, at the hours it had 0.02" or more. Forecast: HRRR's evening run, hours to 4 pm the next day.
 
@@ -5086,9 +5086,9 @@ Dropping every calm hour as iced changes no verdict. Factors for day and night a
 | Steamboat | 55 | 29 | 39 | 36 | 91% of redraws |
 | Copper | 60 | 14 | 52 | 51 | 100% |
 
-So 45 is put forward at both, **in hours with snow only**. The reviewer looked at dry hours too: on Copper's, outside 10 am to 4 pm, the side was right in 1,138 of 1,666 as it is and 994 turned. With the turn, HRRR's side in storm hours is right about 93% of the time at Copper and 92% at Steamboat (the winters the lead came from).
+So 45 is put forward at both, **in hours with snow only**. The reviewer looked at dry hours too: on Copper's, outside 10 am to 4 pm, the side was right in 1,138 of 1,667 as it is and 995 turned. With the turn, HRRR's side in storm hours is right about 93% of the time at Copper and 92% at Steamboat (the winters the lead came from).
 
-**By the rules, for Aybars's yes** (`pipeline/app_wind.py`): A-Basin's factor to 0.87 and Highlands' to 0.60; the 45-degree turn at Copper and Steamboat. Trust words: strength "good" at A-Basin and Highlands (both rough) and Copper (fair); direction "good" at A-Basin and Steamboat (both fair). Highlands' direction stays rough. The maps then give a wind in mph at A-Basin and Highlands, where they gave none. The same file feeds the lean of the snow bands on the maps page (`pipeline/app_bands.py`) and Copper's "Wind on top" arrows. On the 4 am page only one thing changes: it stops calling A-Basin's wind poorly known.
+**By the rules, live since Aybars's yes, Dec 26** (`pipeline/app_wind.py`): A-Basin's factor to 0.87 and Highlands' to 0.60; the 45-degree turn at Copper and Steamboat. Trust words: strength "good" at A-Basin and Highlands (both rough) and Copper (fair); direction "good" at A-Basin and Steamboat (both fair). Highlands' direction stays rough. The maps then give a wind in mph at A-Basin and Highlands, where they gave none. The same file feeds the lean of the snow bands on the maps page (`pipeline/app_bands.py`) and Copper's "Wind on top" arrows. On the 4 am page only one thing changes: it stops calling A-Basin's wind poorly known.
 
 **The cost, at Highlands.** 16 of its storm days were measured strong. The page says so on 12 today and would on 3 with the new factor (6 with 0.60 learned on all winters, those days among them). Days that were windy or strong and get "light" go from 3 to 10. In return the days it calls strong and that were not go from 33 to 8. Its station also ran stronger beside Snowmass's last winter, and November 2026 gave 0.78, so 0.60 may turn out low.
 
