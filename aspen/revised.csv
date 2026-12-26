@@ -1,0 +1,191 @@
+page,year,date,time,tz,group,column,unit,stored_value,page_value,kind,fetched_utc
+highlands,2026,12/19,11:00,unstated,Loge,Temp,°F,,27,filled,2026-12-20T00:25Z
+highlands,2026,12/19,11:00,unstated,Loge,Wind Spd,mph,,9,filled,2026-12-20T00:25Z
+highlands,2026,12/19,11:00,unstated,Loge,Wind Dir,deg,,331,filled,2026-12-20T00:25Z
+highlands,2026,12/19,11:00,unstated,Loge,Max Gust,mph,,24,filled,2026-12-20T00:25Z
+highlands,2026,12/19,11:00,unstated,Loge,Net Rad,W/m²,,0,filled,2026-12-20T00:25Z
+highlands,2026,12/19,11:00,unstated,Loge,Batt,V,,14.02,filled,2026-12-20T00:25Z
+highlands,2026,12/19,12:00,unstated,Loge,Temp,°F,,30,filled,2026-12-20T00:25Z
+highlands,2026,12/19,12:00,unstated,Loge,Wind Spd,mph,,5,filled,2026-12-20T00:25Z
+highlands,2026,12/19,12:00,unstated,Loge,Wind Dir,deg,,351,filled,2026-12-20T00:25Z
+highlands,2026,12/19,12:00,unstated,Loge,Max Gust,mph,,14,filled,2026-12-20T00:25Z
+highlands,2026,12/19,12:00,unstated,Loge,Net Rad,W/m²,,0,filled,2026-12-20T00:25Z
+highlands,2026,12/19,12:00,unstated,Loge,Batt,V,,13.95,filled,2026-12-20T00:25Z
+highlands,2026,12/20,10:00,unstated,Loge,Temp,°F,,32,filled,2026-12-20T22:47Z
+highlands,2026,12/20,10:00,unstated,Loge,Wind Spd,mph,,19,filled,2026-12-20T22:47Z
+highlands,2026,12/20,10:00,unstated,Loge,Wind Dir,deg,,238,filled,2026-12-20T22:47Z
+highlands,2026,12/20,10:00,unstated,Loge,Max Gust,mph,,25,filled,2026-12-20T22:47Z
+highlands,2026,12/20,10:00,unstated,Loge,Net Rad,W/m²,,0,filled,2026-12-20T22:47Z
+highlands,2026,12/20,10:00,unstated,Loge,Batt,V,,13.99,filled,2026-12-20T22:47Z
+snowmass,2026,12/21,12:00,unstated,Alpine,Temp,°F,,22,filled,2026-12-22T00:12Z
+snowmass,2026,12/21,12:00,unstated,Alpine,Rel Hum,%,,89,filled,2026-12-22T00:12Z
+snowmass,2026,12/21,12:00,unstated,Alpine,Wind,mph,,30,filled,2026-12-22T00:12Z
+snowmass,2026,12/21,12:00,unstated,Alpine,Wind Dir,deg,,225,filled,2026-12-22T00:12Z
+snowmass,2026,12/21,12:00,unstated,Alpine,Max Gust,mph,,54,filled,2026-12-22T00:12Z
+snowmass,2026,12/21,12:00,unstated,Alpine,Batt,V,,12.51,filled,2026-12-22T00:12Z
+highlands,2026,12/21,17:00,unstated,Loge,Temp,°F,,18,filled,2026-12-22T05:12Z
+highlands,2026,12/21,17:00,unstated,Loge,Wind Spd,mph,,14,filled,2026-12-22T05:12Z
+highlands,2026,12/21,17:00,unstated,Loge,Wind Dir,deg,,224,filled,2026-12-22T05:12Z
+highlands,2026,12/21,17:00,unstated,Loge,Max Gust,mph,,30,filled,2026-12-22T05:12Z
+highlands,2026,12/21,17:00,unstated,Loge,Net Rad,W/m²,,0,filled,2026-12-22T05:12Z
+highlands,2026,12/21,17:00,unstated,Loge,Batt,V,,12.93,filled,2026-12-22T05:12Z
+highlands,2026,12/22,13:00,unstated,Loge,Temp,°F,,5,filled,2026-12-23T01:12Z
+highlands,2026,12/22,13:00,unstated,Loge,Wind Spd,mph,,8,filled,2026-12-23T01:12Z
+highlands,2026,12/22,13:00,unstated,Loge,Wind Dir,deg,,345,filled,2026-12-23T01:12Z
+highlands,2026,12/22,13:00,unstated,Loge,Max Gust,mph,,12,filled,2026-12-23T01:12Z
+highlands,2026,12/22,13:00,unstated,Loge,Net Rad,W/m²,,0,filled,2026-12-23T01:12Z
+highlands,2026,12/22,13:00,unstated,Loge,Batt,V,,12.53,filled,2026-12-23T01:12Z
+highlands,2026,12/24,13:00,unstated,Loge,Temp,°F,,8,filled,2026-12-25T02:11Z
+highlands,2026,12/24,13:00,unstated,Loge,Wind Spd,mph,,17,filled,2026-12-25T02:11Z
+highlands,2026,12/24,13:00,unstated,Loge,Wind Dir,deg,,331,filled,2026-12-25T02:11Z
+highlands,2026,12/24,13:00,unstated,Loge,Max Gust,mph,,23,filled,2026-12-25T02:11Z
+highlands,2026,12/24,13:00,unstated,Loge,Net Rad,W/m²,,0,filled,2026-12-25T02:11Z
+highlands,2026,12/24,13:00,unstated,Loge,Batt,V,,13.02,filled,2026-12-25T02:11Z
+snowmass,2026,12/24,07:00,unstated,Alpine,Temp,°F,,-2,filled,2026-12-25T07:12Z
+snowmass,2026,12/24,07:00,unstated,Alpine,Rel Hum,%,,88,filled,2026-12-25T07:12Z
+snowmass,2026,12/24,07:00,unstated,Alpine,Wind,mph,,17,filled,2026-12-25T07:12Z
+snowmass,2026,12/24,07:00,unstated,Alpine,Wind Dir,deg,,302,filled,2026-12-25T07:12Z
+snowmass,2026,12/24,07:00,unstated,Alpine,Max Gust,mph,,31,filled,2026-12-25T07:12Z
+snowmass,2026,12/24,07:00,unstated,Alpine,Batt,V,,9.92,filled,2026-12-25T07:12Z
+snowmass,2026,12/24,08:00,unstated,Alpine,Temp,°F,,-1,filled,2026-12-25T07:12Z
+snowmass,2026,12/24,08:00,unstated,Alpine,Rel Hum,%,,88,filled,2026-12-25T07:12Z
+snowmass,2026,12/24,08:00,unstated,Alpine,Wind,mph,,19,filled,2026-12-25T07:12Z
+snowmass,2026,12/24,08:00,unstated,Alpine,Wind Dir,deg,,293,filled,2026-12-25T07:12Z
+snowmass,2026,12/24,08:00,unstated,Alpine,Max Gust,mph,,30,filled,2026-12-25T07:12Z
+snowmass,2026,12/24,08:00,unstated,Alpine,Batt,V,,9.85,filled,2026-12-25T07:12Z
+snowmass,2026,12/24,09:00,unstated,Alpine,Temp,°F,,2,filled,2026-12-25T07:12Z
+snowmass,2026,12/24,09:00,unstated,Alpine,Rel Hum,%,,89,filled,2026-12-25T07:12Z
+snowmass,2026,12/24,09:00,unstated,Alpine,Wind,mph,,23,filled,2026-12-25T07:12Z
+snowmass,2026,12/24,09:00,unstated,Alpine,Wind Dir,deg,,294,filled,2026-12-25T07:12Z
+snowmass,2026,12/24,09:00,unstated,Alpine,Max Gust,mph,,23,filled,2026-12-25T07:12Z
+snowmass,2026,12/24,09:00,unstated,Alpine,Batt,V,,9.66,filled,2026-12-25T07:12Z
+snowmass,2026,12/24,10:00,unstated,Alpine,Temp,°F,,3,filled,2026-12-25T07:12Z
+snowmass,2026,12/24,10:00,unstated,Alpine,Rel Hum,%,,89,filled,2026-12-25T07:12Z
+snowmass,2026,12/24,10:00,unstated,Alpine,Wind,mph,,17,filled,2026-12-25T07:12Z
+snowmass,2026,12/24,10:00,unstated,Alpine,Wind Dir,deg,,301,filled,2026-12-25T07:12Z
+snowmass,2026,12/24,10:00,unstated,Alpine,Max Gust,mph,,29,filled,2026-12-25T07:12Z
+snowmass,2026,12/24,10:00,unstated,Alpine,Batt,V,,9.41,filled,2026-12-25T07:12Z
+snowmass,2026,12/24,11:00,unstated,Alpine,Temp,°F,,6,filled,2026-12-25T07:12Z
+snowmass,2026,12/24,11:00,unstated,Alpine,Rel Hum,%,,90,filled,2026-12-25T07:12Z
+snowmass,2026,12/24,11:00,unstated,Alpine,Wind,mph,,19,filled,2026-12-25T07:12Z
+snowmass,2026,12/24,11:00,unstated,Alpine,Wind Dir,deg,,298,filled,2026-12-25T07:12Z
+snowmass,2026,12/24,11:00,unstated,Alpine,Max Gust,mph,,32,filled,2026-12-25T07:12Z
+snowmass,2026,12/24,11:00,unstated,Alpine,Batt,V,,9.98,filled,2026-12-25T07:12Z
+snowmass,2026,12/24,12:00,unstated,Alpine,Temp,°F,,7,filled,2026-12-25T07:12Z
+snowmass,2026,12/24,12:00,unstated,Alpine,Rel Hum,%,,90,filled,2026-12-25T07:12Z
+snowmass,2026,12/24,12:00,unstated,Alpine,Wind,mph,,18,filled,2026-12-25T07:12Z
+snowmass,2026,12/24,12:00,unstated,Alpine,Wind Dir,deg,,297,filled,2026-12-25T07:12Z
+snowmass,2026,12/24,12:00,unstated,Alpine,Max Gust,mph,,32,filled,2026-12-25T07:12Z
+snowmass,2026,12/24,12:00,unstated,Alpine,Batt,V,,11.79,filled,2026-12-25T07:12Z
+snowmass,2026,12/24,13:00,unstated,Alpine,Temp,°F,,7,filled,2026-12-25T07:12Z
+snowmass,2026,12/24,13:00,unstated,Alpine,Rel Hum,%,,90,filled,2026-12-25T07:12Z
+snowmass,2026,12/24,13:00,unstated,Alpine,Wind,mph,,16,filled,2026-12-25T07:12Z
+snowmass,2026,12/24,13:00,unstated,Alpine,Wind Dir,deg,,301,filled,2026-12-25T07:12Z
+snowmass,2026,12/24,13:00,unstated,Alpine,Max Gust,mph,,28,filled,2026-12-25T07:12Z
+snowmass,2026,12/24,13:00,unstated,Alpine,Batt,V,,11.75,filled,2026-12-25T07:12Z
+snowmass,2026,12/24,14:00,unstated,Alpine,Temp,°F,,7,filled,2026-12-25T07:12Z
+snowmass,2026,12/24,14:00,unstated,Alpine,Rel Hum,%,,90,filled,2026-12-25T07:12Z
+snowmass,2026,12/24,14:00,unstated,Alpine,Wind,mph,,15,filled,2026-12-25T07:12Z
+snowmass,2026,12/24,14:00,unstated,Alpine,Wind Dir,deg,,305,filled,2026-12-25T07:12Z
+snowmass,2026,12/24,14:00,unstated,Alpine,Max Gust,mph,,27,filled,2026-12-25T07:12Z
+snowmass,2026,12/24,14:00,unstated,Alpine,Batt,V,,11.80,filled,2026-12-25T07:12Z
+snowmass,2026,12/24,15:00,unstated,Alpine,Temp,°F,,7,filled,2026-12-25T07:12Z
+snowmass,2026,12/24,15:00,unstated,Alpine,Rel Hum,%,,90,filled,2026-12-25T07:12Z
+snowmass,2026,12/24,15:00,unstated,Alpine,Wind,mph,,16,filled,2026-12-25T07:12Z
+snowmass,2026,12/24,15:00,unstated,Alpine,Wind Dir,deg,,301,filled,2026-12-25T07:12Z
+snowmass,2026,12/24,15:00,unstated,Alpine,Max Gust,mph,,28,filled,2026-12-25T07:12Z
+snowmass,2026,12/24,15:00,unstated,Alpine,Batt,V,,12.70,filled,2026-12-25T07:12Z
+snowmass,2026,12/24,16:00,unstated,Alpine,Temp,°F,,9,filled,2026-12-25T07:12Z
+snowmass,2026,12/24,16:00,unstated,Alpine,Rel Hum,%,,75,filled,2026-12-25T07:12Z
+snowmass,2026,12/24,16:00,unstated,Alpine,Wind,mph,,18,filled,2026-12-25T07:12Z
+snowmass,2026,12/24,16:00,unstated,Alpine,Wind Dir,deg,,297,filled,2026-12-25T07:12Z
+snowmass,2026,12/24,16:00,unstated,Alpine,Max Gust,mph,,32,filled,2026-12-25T07:12Z
+snowmass,2026,12/24,16:00,unstated,Alpine,Batt,V,,12.29,filled,2026-12-25T07:12Z
+snowmass,2026,12/24,17:00,unstated,Alpine,Temp,°F,,10,filled,2026-12-25T07:12Z
+snowmass,2026,12/24,17:00,unstated,Alpine,Rel Hum,%,,73,filled,2026-12-25T07:12Z
+snowmass,2026,12/24,17:00,unstated,Alpine,Wind,mph,,18,filled,2026-12-25T07:12Z
+snowmass,2026,12/24,17:00,unstated,Alpine,Wind Dir,deg,,299,filled,2026-12-25T07:12Z
+snowmass,2026,12/24,17:00,unstated,Alpine,Max Gust,mph,,32,filled,2026-12-25T07:12Z
+snowmass,2026,12/24,17:00,unstated,Alpine,Batt,V,,12.04,filled,2026-12-25T07:12Z
+snowmass,2026,12/24,18:00,unstated,Alpine,Temp,°F,,10,filled,2026-12-25T07:12Z
+snowmass,2026,12/24,18:00,unstated,Alpine,Rel Hum,%,,73,filled,2026-12-25T07:12Z
+snowmass,2026,12/24,18:00,unstated,Alpine,Wind,mph,,18,filled,2026-12-25T07:12Z
+snowmass,2026,12/24,18:00,unstated,Alpine,Wind Dir,deg,,296,filled,2026-12-25T07:12Z
+snowmass,2026,12/24,18:00,unstated,Alpine,Max Gust,mph,,29,filled,2026-12-25T07:12Z
+snowmass,2026,12/24,18:00,unstated,Alpine,Batt,V,,11.97,filled,2026-12-25T07:12Z
+snowmass,2026,12/24,19:00,unstated,Alpine,Temp,°F,,10,filled,2026-12-25T07:12Z
+snowmass,2026,12/24,19:00,unstated,Alpine,Rel Hum,%,,70,filled,2026-12-25T07:12Z
+snowmass,2026,12/24,19:00,unstated,Alpine,Wind,mph,,17,filled,2026-12-25T07:12Z
+snowmass,2026,12/24,19:00,unstated,Alpine,Wind Dir,deg,,295,filled,2026-12-25T07:12Z
+snowmass,2026,12/24,19:00,unstated,Alpine,Max Gust,mph,,26,filled,2026-12-25T07:12Z
+snowmass,2026,12/24,19:00,unstated,Alpine,Batt,V,,11.90,filled,2026-12-25T07:12Z
+snowmass,2026,12/25,11:00,unstated,Burn,Temp,°F,,19,filled,2026-12-26T08:12Z
+snowmass,2026,12/25,11:00,unstated,Burn,Rel Hum,%,,79,filled,2026-12-26T08:12Z
+snowmass,2026,12/25,11:00,unstated,Burn,Baro,inHg,,29.52,filled,2026-12-26T08:12Z
+snowmass,2026,12/25,11:00,unstated,Burn,Wind,mph,,7,filled,2026-12-26T08:12Z
+snowmass,2026,12/25,11:00,unstated,Burn,Wind Dir,deg,,232,filled,2026-12-26T08:12Z
+snowmass,2026,12/25,11:00,unstated,Burn,Max Gust,mph,,26,filled,2026-12-26T08:12Z
+snowmass,2026,12/25,11:00,unstated,Burn,Batt,V,,9.56,filled,2026-12-26T08:12Z
+snowmass,2026,12/25,12:00,unstated,Burn,Temp,°F,,19,filled,2026-12-26T08:12Z
+snowmass,2026,12/25,12:00,unstated,Burn,Rel Hum,%,,76,filled,2026-12-26T08:12Z
+snowmass,2026,12/25,12:00,unstated,Burn,Baro,inHg,,29.50,filled,2026-12-26T08:12Z
+snowmass,2026,12/25,12:00,unstated,Burn,Wind,mph,,12,filled,2026-12-26T08:12Z
+snowmass,2026,12/25,12:00,unstated,Burn,Wind Dir,deg,,234,filled,2026-12-26T08:12Z
+snowmass,2026,12/25,12:00,unstated,Burn,Max Gust,mph,,46,filled,2026-12-26T08:12Z
+snowmass,2026,12/25,12:00,unstated,Burn,Batt,V,,11.15,filled,2026-12-26T08:12Z
+snowmass,2026,12/25,13:00,unstated,Burn,Temp,°F,,19,filled,2026-12-26T08:12Z
+snowmass,2026,12/25,13:00,unstated,Burn,Rel Hum,%,,55,filled,2026-12-26T08:12Z
+snowmass,2026,12/25,13:00,unstated,Burn,Baro,inHg,,29.47,filled,2026-12-26T08:12Z
+snowmass,2026,12/25,13:00,unstated,Burn,Wind,mph,,19,filled,2026-12-26T08:12Z
+snowmass,2026,12/25,13:00,unstated,Burn,Wind Dir,deg,,223,filled,2026-12-26T08:12Z
+snowmass,2026,12/25,13:00,unstated,Burn,Max Gust,mph,,58,filled,2026-12-26T08:12Z
+snowmass,2026,12/25,13:00,unstated,Burn,Batt,V,,12.54,filled,2026-12-26T08:12Z
+snowmass,2026,12/25,14:00,unstated,Burn,Temp,°F,,19,filled,2026-12-26T08:12Z
+snowmass,2026,12/25,14:00,unstated,Burn,Rel Hum,%,,49,filled,2026-12-26T08:12Z
+snowmass,2026,12/25,14:00,unstated,Burn,Baro,inHg,,29.46,filled,2026-12-26T08:12Z
+snowmass,2026,12/25,14:00,unstated,Burn,Wind,mph,,16,filled,2026-12-26T08:12Z
+snowmass,2026,12/25,14:00,unstated,Burn,Wind Dir,deg,,227,filled,2026-12-26T08:12Z
+snowmass,2026,12/25,14:00,unstated,Burn,Max Gust,mph,,48,filled,2026-12-26T08:12Z
+snowmass,2026,12/25,14:00,unstated,Burn,Batt,V,,12.54,filled,2026-12-26T08:12Z
+snowmass,2026,12/25,15:00,unstated,Burn,Temp,°F,,17,filled,2026-12-26T08:12Z
+snowmass,2026,12/25,15:00,unstated,Burn,Rel Hum,%,,48,filled,2026-12-26T08:12Z
+snowmass,2026,12/25,15:00,unstated,Burn,Baro,inHg,,29.45,filled,2026-12-26T08:12Z
+snowmass,2026,12/25,15:00,unstated,Burn,Wind,mph,,17,filled,2026-12-26T08:12Z
+snowmass,2026,12/25,15:00,unstated,Burn,Wind Dir,deg,,200,filled,2026-12-26T08:12Z
+snowmass,2026,12/25,15:00,unstated,Burn,Max Gust,mph,,50,filled,2026-12-26T08:12Z
+snowmass,2026,12/25,15:00,unstated,Burn,Batt,V,,12.16,filled,2026-12-26T08:12Z
+snowmass,2026,12/25,16:00,unstated,Burn,Temp,°F,,15,filled,2026-12-26T08:12Z
+snowmass,2026,12/25,16:00,unstated,Burn,Rel Hum,%,,50,filled,2026-12-26T08:12Z
+snowmass,2026,12/25,16:00,unstated,Burn,Baro,inHg,,29.45,filled,2026-12-26T08:12Z
+snowmass,2026,12/25,16:00,unstated,Burn,Wind,mph,,20,filled,2026-12-26T08:12Z
+snowmass,2026,12/25,16:00,unstated,Burn,Wind Dir,deg,,192,filled,2026-12-26T08:12Z
+snowmass,2026,12/25,16:00,unstated,Burn,Max Gust,mph,,43,filled,2026-12-26T08:12Z
+snowmass,2026,12/25,16:00,unstated,Burn,Batt,V,,11.92,filled,2026-12-26T08:12Z
+snowmass,2026,12/25,17:00,unstated,Burn,Temp,°F,,14,filled,2026-12-26T08:12Z
+snowmass,2026,12/25,17:00,unstated,Burn,Rel Hum,%,,51,filled,2026-12-26T08:12Z
+snowmass,2026,12/25,17:00,unstated,Burn,Baro,inHg,,29.46,filled,2026-12-26T08:12Z
+snowmass,2026,12/25,17:00,unstated,Burn,Wind,mph,,15,filled,2026-12-26T08:12Z
+snowmass,2026,12/25,17:00,unstated,Burn,Wind Dir,deg,,195,filled,2026-12-26T08:12Z
+snowmass,2026,12/25,17:00,unstated,Burn,Max Gust,mph,,40,filled,2026-12-26T08:12Z
+snowmass,2026,12/25,17:00,unstated,Burn,Batt,V,,11.83,filled,2026-12-26T08:12Z
+snowmass,2026,12/25,18:00,unstated,Burn,Temp,°F,,14,filled,2026-12-26T08:12Z
+snowmass,2026,12/25,18:00,unstated,Burn,Rel Hum,%,,48,filled,2026-12-26T08:12Z
+snowmass,2026,12/25,18:00,unstated,Burn,Baro,inHg,,29.46,filled,2026-12-26T08:12Z
+snowmass,2026,12/25,18:00,unstated,Burn,Wind,mph,,13,filled,2026-12-26T08:12Z
+snowmass,2026,12/25,18:00,unstated,Burn,Wind Dir,deg,,218,filled,2026-12-26T08:12Z
+snowmass,2026,12/25,18:00,unstated,Burn,Max Gust,mph,,38,filled,2026-12-26T08:12Z
+snowmass,2026,12/25,18:00,unstated,Burn,Batt,V,,11.79,filled,2026-12-26T08:12Z
+snowmass,2026,12/25,19:00,unstated,Burn,Temp,°F,,13,filled,2026-12-26T08:12Z
+snowmass,2026,12/25,19:00,unstated,Burn,Rel Hum,%,,49,filled,2026-12-26T08:12Z
+snowmass,2026,12/25,19:00,unstated,Burn,Baro,inHg,,29.46,filled,2026-12-26T08:12Z
+snowmass,2026,12/25,19:00,unstated,Burn,Wind,mph,,12,filled,2026-12-26T08:12Z
+snowmass,2026,12/25,19:00,unstated,Burn,Wind Dir,deg,,205,filled,2026-12-26T08:12Z
+snowmass,2026,12/25,19:00,unstated,Burn,Max Gust,mph,,32,filled,2026-12-26T08:12Z
+snowmass,2026,12/25,19:00,unstated,Burn,Batt,V,,11.76,filled,2026-12-26T08:12Z
+snowmass,2026,12/25,20:00,unstated,Burn,Temp,°F,,12,filled,2026-12-26T08:12Z
+snowmass,2026,12/25,20:00,unstated,Burn,Rel Hum,%,,64,filled,2026-12-26T08:12Z
+snowmass,2026,12/25,20:00,unstated,Burn,Baro,inHg,,29.47,filled,2026-12-26T08:12Z
+snowmass,2026,12/25,20:00,unstated,Burn,Wind,mph,,11,filled,2026-12-26T08:12Z
+snowmass,2026,12/25,20:00,unstated,Burn,Wind Dir,deg,,224,filled,2026-12-26T08:12Z
+snowmass,2026,12/25,20:00,unstated,Burn,Max Gust,mph,,29,filled,2026-12-26T08:12Z
+snowmass,2026,12/25,20:00,unstated,Burn,Batt,V,,11.73,filled,2026-12-26T08:12Z

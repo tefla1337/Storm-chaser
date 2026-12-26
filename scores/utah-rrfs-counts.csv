@@ -1,0 +1,194 @@
+measure,scope,count
+mornings,Alta,12
+"mornings with U, N, H and report",Alta,9
+rows,Alta,3
+"rows at 6""+",Alta,2
+rows U selects,Alta,3
+rows N selects,Alta,2
+rows H selects,Alta,2
+wet mornings lost: chart,Alta,0
+mornings lost: chart,Alta,2
+wet mornings lost: chart-none,Alta,0
+mornings lost: chart-none,Alta,0
+wet mornings lost: nbm,Alta,0
+mornings lost: nbm,Alta,0
+wet mornings lost: hrrr,Alta,0
+mornings lost: hrrr,Alta,0
+wet mornings lost: report-wait,Alta,1
+mornings lost: report-wait,Alta,1
+wet mornings lost: report-none,Alta,0
+mornings lost: report-none,Alta,0
+wet mornings lost: report-uncounted,Alta,0
+mornings lost: report-uncounted,Alta,0
+mornings,Jackson,12
+"mornings with U, N, H and report",Jackson,10
+rows,Jackson,3
+"rows at 6""+",Jackson,2
+rows U selects,Jackson,3
+rows N selects,Jackson,2
+rows H selects,Jackson,3
+wet mornings lost: chart,Jackson,1
+mornings lost: chart,Jackson,1
+wet mornings lost: chart-none,Jackson,0
+mornings lost: chart-none,Jackson,0
+wet mornings lost: nbm,Jackson,0
+mornings lost: nbm,Jackson,0
+wet mornings lost: hrrr,Jackson,0
+mornings lost: hrrr,Jackson,0
+wet mornings lost: report-wait,Jackson,1
+mornings lost: report-wait,Jackson,1
+wet mornings lost: report-none,Jackson,0
+mornings lost: report-none,Jackson,0
+wet mornings lost: report-uncounted,Jackson,0
+mornings lost: report-uncounted,Jackson,0
+mornings,Steamboat,12
+"mornings with U, N, H and report",Steamboat,11
+rows,Steamboat,2
+"rows at 6""+",Steamboat,1
+rows U selects,Steamboat,2
+rows N selects,Steamboat,2
+rows H selects,Steamboat,2
+wet mornings lost: chart,Steamboat,0
+mornings lost: chart,Steamboat,0
+wet mornings lost: chart-none,Steamboat,0
+mornings lost: chart-none,Steamboat,0
+wet mornings lost: nbm,Steamboat,0
+mornings lost: nbm,Steamboat,0
+wet mornings lost: hrrr,Steamboat,0
+mornings lost: hrrr,Steamboat,0
+wet mornings lost: report-wait,Steamboat,1
+mornings lost: report-wait,Steamboat,1
+wet mornings lost: report-none,Steamboat,0
+mornings lost: report-none,Steamboat,0
+wet mornings lost: report-uncounted,Steamboat,0
+mornings lost: report-uncounted,Steamboat,0
+mornings,Arapahoe Basin,12
+"mornings with U, N, H and report",Arapahoe Basin,11
+rows,Arapahoe Basin,2
+"rows at 6""+",Arapahoe Basin,0
+rows U selects,Arapahoe Basin,1
+rows N selects,Arapahoe Basin,0
+rows H selects,Arapahoe Basin,2
+wet mornings lost: chart,Arapahoe Basin,0
+mornings lost: chart,Arapahoe Basin,0
+wet mornings lost: chart-none,Arapahoe Basin,0
+mornings lost: chart-none,Arapahoe Basin,0
+wet mornings lost: nbm,Arapahoe Basin,0
+mornings lost: nbm,Arapahoe Basin,0
+wet mornings lost: hrrr,Arapahoe Basin,0
+mornings lost: hrrr,Arapahoe Basin,0
+wet mornings lost: report-wait,Arapahoe Basin,0
+mornings lost: report-wait,Arapahoe Basin,1
+wet mornings lost: report-none,Arapahoe Basin,0
+mornings lost: report-none,Arapahoe Basin,0
+wet mornings lost: report-uncounted,Arapahoe Basin,0
+mornings lost: report-uncounted,Arapahoe Basin,0
+mornings,Copper,12
+"mornings with U, N, H and report",Copper,11
+rows,Copper,2
+"rows at 6""+",Copper,0
+rows U selects,Copper,2
+rows N selects,Copper,1
+rows H selects,Copper,2
+wet mornings lost: chart,Copper,0
+mornings lost: chart,Copper,0
+wet mornings lost: chart-none,Copper,0
+mornings lost: chart-none,Copper,0
+wet mornings lost: nbm,Copper,0
+mornings lost: nbm,Copper,0
+wet mornings lost: hrrr,Copper,0
+mornings lost: hrrr,Copper,0
+wet mornings lost: report-wait,Copper,0
+mornings lost: report-wait,Copper,1
+wet mornings lost: report-none,Copper,0
+mornings lost: report-none,Copper,0
+wet mornings lost: report-uncounted,Copper,0
+mornings lost: report-uncounted,Copper,0
+mornings,Utah (region),12
+"mornings with U, N, H and report",Utah (region),9
+rows,Utah (region),3
+"rows at 6""+",Utah (region),2
+rows U selects,Utah (region),3
+rows N selects,Utah (region),2
+rows H selects,Utah (region),2
+storms,Utah (region),2
+wet mornings lost: chart,Utah (region),0
+mornings lost: chart,Utah (region),2
+wet mornings lost: chart-none,Utah (region),0
+mornings lost: chart-none,Utah (region),0
+wet mornings lost: nbm,Utah (region),0
+mornings lost: nbm,Utah (region),0
+wet mornings lost: hrrr,Utah (region),0
+mornings lost: hrrr,Utah (region),0
+wet mornings lost: report-wait,Utah (region),1
+mornings lost: report-wait,Utah (region),1
+wet mornings lost: report-none,Utah (region),0
+mornings lost: report-none,Utah (region),0
+wet mornings lost: report-uncounted,Utah (region),0
+mornings lost: report-uncounted,Utah (region),0
+mornings,Jackson (region),12
+"mornings with U, N, H and report",Jackson (region),10
+rows,Jackson (region),3
+"rows at 6""+",Jackson (region),2
+rows U selects,Jackson (region),3
+rows N selects,Jackson (region),2
+rows H selects,Jackson (region),3
+storms,Jackson (region),3
+wet mornings lost: chart,Jackson (region),1
+mornings lost: chart,Jackson (region),1
+wet mornings lost: chart-none,Jackson (region),0
+mornings lost: chart-none,Jackson (region),0
+wet mornings lost: nbm,Jackson (region),0
+mornings lost: nbm,Jackson (region),0
+wet mornings lost: hrrr,Jackson (region),0
+mornings lost: hrrr,Jackson (region),0
+wet mornings lost: report-wait,Jackson (region),1
+mornings lost: report-wait,Jackson (region),1
+wet mornings lost: report-none,Jackson (region),0
+mornings lost: report-none,Jackson (region),0
+wet mornings lost: report-uncounted,Jackson (region),0
+mornings lost: report-uncounted,Jackson (region),0
+mornings,Colorado (region),36
+"mornings with U, N, H and report",Colorado (region),33
+rows,Colorado (region),6
+"rows at 6""+",Colorado (region),1
+rows U selects,Colorado (region),5
+rows N selects,Colorado (region),3
+rows H selects,Colorado (region),6
+storms,Colorado (region),2
+wet mornings lost: chart,Colorado (region),0
+mornings lost: chart,Colorado (region),0
+wet mornings lost: chart-none,Colorado (region),0
+mornings lost: chart-none,Colorado (region),0
+wet mornings lost: nbm,Colorado (region),0
+mornings lost: nbm,Colorado (region),0
+wet mornings lost: hrrr,Colorado (region),0
+mornings lost: hrrr,Colorado (region),0
+wet mornings lost: report-wait,Colorado (region),1
+mornings lost: report-wait,Colorado (region),3
+wet mornings lost: report-none,Colorado (region),0
+mornings lost: report-none,Colorado (region),0
+wet mornings lost: report-uncounted,Colorado (region),0
+mornings lost: report-uncounted,Colorado (region),0
+mornings,All,60
+"mornings with U, N, H and report",All,52
+rows,All,12
+"rows at 6""+",All,5
+rows U selects,All,11
+rows N selects,All,7
+rows H selects,All,11
+storms,All,7
+wet mornings lost: chart,All,1
+mornings lost: chart,All,3
+wet mornings lost: chart-none,All,0
+mornings lost: chart-none,All,0
+wet mornings lost: nbm,All,0
+mornings lost: nbm,All,0
+wet mornings lost: hrrr,All,0
+mornings lost: hrrr,All,0
+wet mornings lost: report-wait,All,3
+mornings lost: report-wait,All,5
+wet mornings lost: report-none,All,0
+mornings lost: report-none,All,0
+wet mornings lost: report-uncounted,All,0
+mornings lost: report-uncounted,All,0
