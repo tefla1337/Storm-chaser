@@ -6,7 +6,7 @@ Usage:
     winter_replay.py tries   DATA                       invented ski scores on the real forecasts: what the reading can see
     winter_replay.py score   DATA OUT.md --reviewed     the replay
     winter_replay.py start   DATA RUNS OUT.md --reviewed    where our storm total starts, three days out, against the plain ensemble average
-    winter_replay.py packets DATA OUT                   ten storms as numbers only, for the recognition check, and their key (OUT/key.csv)
+    winter_replay.py packets DATA OUT                   ten storms as numbers only, for the recognition check, and their key (OUT-key.csv, beside the folder)
 
 DATA is a research-data checkout (chase-bar/, storm-ski/, rendezvous-bowl/, ensembles/daily/, our-start/, backtest/obs/) with alta_collins_daily.csv (branch climo) and USC00420072.csv (its address: chase-bar/README.md)
 beside them. RUNS is a runs-<season> checkout with utah/<name>-fam."""
@@ -30,7 +30,8 @@ WINTERS = tuple(w for w in range(2004, 2026) if w != 2019)      # no past foreca
 GOOD_SIZE, CALM, GAP = c.OKAY, 20, 5                            # inches a trip must be expected to bring; kt at 700 mb (section 34's tested line); days between two trips' first mornings
 WAIT, OFFER, BUST = (1, 14), .25, c.FLOOR                       # the waiting plan's first morning; good days a winter; inches
 DEALS, SEED = 1000, 20261228
-PLANS = ("First good storms", "Our rules", "Holding out for size", "Nothing before Jan 14", "Cold and calm ones only", "Best of what was forecast")
+LOOK = "Holding out for cold and calm"
+PLANS = ("First good storms", LOOK, "Holding out for size", "Nothing before Jan 14", "Cold and calm ones only", "Best of what was forecast")
 Option = collections.namedtuple("Option", "winter issue first place called look good fell")      # called: inches, before the past record of such calls is allowed for; good: good ski days of three
 
 
@@ -85,7 +86,7 @@ def options(said, sky, scored, snow, windows=None):
 
 
 def load(data):
-    """(said, sky, {how scored: scored}, snow). 'own': each place by section 34's own measure; 'alike': Alta scored Jackson's way too, so the two can stand side by side."""
+    """(said, sky, {how scored: scored}, snow). 'own': each place by section 34's own measure; 'alike': Alta scored Jackson's way too, temperature for density and the model's air for the balloon's, so the two can stand side by side."""
     work = data / "ski" / "storm-ski" if (data / "ski").exists() else data / "storm-ski"
     snow, fc, trim, _ = po.load_all(data)
     said = {k: v for k, v in po.said_by(fc, snow, trim).items() if k[0] in WINTERS}
@@ -161,7 +162,7 @@ def play(opts, k, looks=None):
         b_look = c.bars([{i: x for i, x in stream(v, by_look).items() if x > 0} for v in others], k, floor=0, last=last)
         enough = lambda i, left: GOOD_SIZE  # noqa: E731
         out["First good storms"][w] = pick(by[w], k, size, enough)
-        out["Our rules"][w] = pick(by[w], k, by_look, lambda i, left: b_look[left - 1, i - FIRST_AT])  # noqa: B023
+        out[LOOK][w] = pick(by[w], k, by_look, lambda i, left: b_look[left - 1, i - FIRST_AT])  # noqa: B023
         out["Holding out for size"][w] = pick(by[w], k, size, lambda i, left: b_size[left - 1, i - FIRST_AT], c.FLOOR)  # noqa: B023
         out["Nothing before Jan 14"][w] = pick([x for x in by[w] if x[0].first >= c.date(w, WAIT)], k, size, enough)
         out["Cold and calm ones only"][w] = pick([x for x in by[w] if x[0].look], k, size, enough)
@@ -181,20 +182,20 @@ def lead(a, b):
 
 
 def say(r):
-    return "Our rules got better skiing than going at the first good storms" if r[1] > 0 else "Our rules got worse skiing than going at the first good storms" if r[2] < 0 else "Not shown"
+    return f"{LOOK} got better skiing than going at the first good storms" if r[1] > 0 else f"{LOOK} got worse skiing than going at the first good storms" if r[2] < 0 else "Not shown"
 
 
-def offered(alta_first, alta_wait, both_first):
-    """Is the look put to Aybars as a way to choose chases? Average leads of our rules, two chases, every date."""
-    return alta_first >= OFFER and alta_wait >= 0 and both_first >= 0
+def offered(alta_first, alta_wait, alta_size, both_first):
+    """Is the look put to Aybars as a way to choose chases? Average leads of holding out for the look, two chases, every date."""
+    return alta_first >= OFFER and min(alta_wait, alta_size, both_first) >= 0
 
 
 def leads(plans):
-    return [lead(plans["Our rules"], plans[x])[0] for x in ("First good storms", "Nothing before Jan 14")]
+    return [lead(plans[LOOK], plans[x])[0] for x in ("First good storms", "Nothing before Jan 14", "Holding out for size")]
 
 
 def dealt(opts, k, n=DEALS):
-    """Leads of our rules over the first good storms when the looks are dealt out again among the same place's trips of the same month: what the look adds beyond luck and the calendar."""
+    """Leads of holding out for the look over the first good storms when the looks are dealt out again among the same place's trips of the same month: what the look adds beyond luck and the calendar."""
     rng, keys = np.random.default_rng(SEED), np.array([PLACES.index(o.place) * 100 + o.first.month for o in opts])
     looks, out = np.array([o.look for o in opts]), []
     for _ in range(n):
@@ -202,18 +203,18 @@ def dealt(opts, k, n=DEALS):
         for q in np.unique(keys):
             z[keys == q] = rng.permutation(z[keys == q])
         p = play(opts, k, [bool(x) for x in z])
-        out.append(lead(p["Our rules"], p["First good storms"])[0])
+        out.append(lead(p[LOOK], p["First good storms"])[0])
     return np.array(out)
 
 
 # ---------- the page ----------
 def table(plans):
-    yield "| Plan | Good days a winter | Chases used | Inches a chase | Under 12\" | Winters with no good day | Our rules ahead by (99%) | Ahead / level / behind |"
+    yield "| Plan | Good days a winter | Chases used | Inches a chase | Under 12\" | Winters with no good day | Cold and calm ahead by (99%) | Ahead / level / behind |"
     yield "|---|---|---|---|---|---|---|---|"
     for name, p in plans.items():
         got = [o for v in p.values() for o in v]
-        r = lead(plans["Our rules"], p)
-        beside = " | " if name == "Our rules" else f"{r[0]:+.2f} ({r[1]:+.2f} to {r[2]:+.2f}) | {r[3]} / {r[4]} / {r[5]}"
+        r = lead(plans[LOOK], p)
+        beside = " | " if name == LOOK else f"{r[0]:+.2f} ({r[1]:+.2f} to {r[2]:+.2f}) | {r[3]} / {r[4]} / {r[5]}"
         yield f"| {name} | {days(p).mean():.2f} | {len(got) / len(p):.1f} | {np.mean([o.fell for o in got]) if got else 0:.0f} | {sum(o.fell < BUST for o in got)} of {len(got)} | {int((days(p) == 0).sum())} | {beside} |"
 
 
@@ -222,10 +223,10 @@ def one(o):
 
 
 def story(plans, opts):
-    yield "| Winter | Our rules | The first good storms | Best one our rules passed up |"
+    yield "| Winter | Holding out for cold and calm | The first good storms | Best one it passed up |"
     yield "|---|---|---|---|"
-    for w in sorted(plans["Our rules"]):
-        ours = plans["Our rules"][w]
+    for w in sorted(plans[LOOK]):
+        ours = plans[LOOK][w]
         left = [o for o, e in zip(opts, expected(opts, w)) if o.winter == w and e >= GOOD_SIZE and all(abs((o.first - x.first).days) >= GAP for x in ours)]
         best = max(left, key=lambda o: (o.good, o.fell), default=None)
         yield f"| {w}-{(w + 1) % 100:02d} | " + " | ".join("; ".join(map(one, v)) or "none" for v in (ours, plans["First good storms"][w], [best] if best else [])) + " |"
@@ -264,20 +265,20 @@ def counts(data):
               f"({sum(o.look for o in f if o.first < c.date(o.winter, WAIT))} of {sum(o.first < c.date(o.winter, WAIT) for o in f)} before Jan 14); left out: " + (", ".join(f"{p} {why} {v}" for (p, why), v in gaps.items()) or "none"))
 
 
-def tries(data, n=300):
+def tries(data, n=200):
     """Three ski days, each good with a chance that depends on the look, or on the date alone; snow as it fell."""
     rng, got = np.random.default_rng(47), sets(data)
     alta, both = got["Alta, every date"][0], got["Both places, every date"][0]
     early = lambda o: o.first < c.date(o.winter, WAIT)  # noqa: E731
     truths = {"the look is worthless (47% of days good)": lambda o: .47, "only the date counts (33% before Jan 14, 53% after)": lambda o: .33 if early(o) else .53,
               "about what section 34 saw (56 against 40%)": lambda o: .56 if o.look else .40, "stronger (65 against 33%)": lambda o: .65 if o.look else .33}
-    print("| Made-up truth | Our rules over the first good storms, Alta | Its spread | Clear of 0 | Offered |\n|---|---|---|---|---|")
+    print("| Made-up truth | Holding out for cold and calm over the first good storms, Alta | Its spread | Clear of 0 | Offered |\n|---|---|---|---|---|")
     for name, chance in truths.items():
         r, ok = [], 0
         for _ in range(n):
             a, b = ([o._replace(good=int(rng.binomial(3, chance(o)))) for o in x] for x in (alta, both))
             p, q = play(a, 2), play(b, 2)
-            r.append(lead(p["Our rules"], p["First good storms"]))
+            r.append(lead(p[LOOK], p["First good storms"]))
             ok += offered(*leads(p), leads(q)[0])
         r = np.array([x[:3] for x in r])
         print(f"| {name} | {r[:, 0].mean():+.2f} | {r[:, 0].std():.2f} | {np.mean(r[:, 1] > 0):.0%} | {ok / n:.0%} |", flush=True)
@@ -287,11 +288,11 @@ def score(data):
     got = sets(data)
     plans = {name: {k: play(o, k) for k in (1, 2, 3)} for name, (o, _) in got.items()}
     a, b = plans["Alta, every date"][2], plans["Both places, every date"][2]
-    r, ok = lead(a["Our rules"], a["First good storms"]), offered(*leads(a), leads(b)[0])
+    r, ok = lead(a[LOOK], a["First good storms"]), offered(*leads(a), leads(b)[0])
     luck = dealt(got["Alta, every date"][0], 2)
     L = ["# Past winters played on the forecasts of the time", "", "Rules: `research/PLAN.md` section 47. Script: `research/winter_replay.py`. Good ski days a winter; a chase is three set mornings.", "",
-         f"**Alta, two chases, every date: {say(r)}.** Our rules over the first good storms: {r[0]:+.2f} good days a winter (99% {r[1]:+.2f} to {r[2]:+.2f}), ahead in {r[3]}, level in {r[4]}, behind in {r[5]}.",
-         f"Over waiting until Jan 14: {leads(a)[1]:+.2f}. Both places on one yardstick, over the first good storms: {leads(b)[0]:+.2f}. **{'Offered' if ok else 'Not offered'}** as a way to choose chases.",
+         f"**Alta, two chases, every date: {say(r)}.** Its lead over the first good storms: {r[0]:+.2f} good days a winter (99% {r[1]:+.2f} to {r[2]:+.2f}), ahead in {r[3]}, level in {r[4]}, behind in {r[5]}.",
+         f"Over waiting until Jan 14: {leads(a)[1]:+.2f}. Over holding out for size: {leads(a)[2]:+.2f}. Both places on one yardstick, over the first good storms: {leads(b)[0]:+.2f}. **{'Offered' if ok else 'Not offered'}** as a way to choose chases.",
          f"The looks dealt out again within place and month, {DEALS} times: {luck.mean():+.2f} on average, a lead as big as the real one in {np.mean(luck >= r[0] - 1e-9):.1%}.", ""]
     for name, (opts, gaps) in got.items():
         f = fine(opts)
@@ -346,6 +347,15 @@ def start(data, runs):
 
 
 # ---------- the recognition check ----------
+def drawn(opts, n):
+    """n of them in an order drawn by a fixed seed, no two within GAP days at either place: each a storm of its own."""
+    out = []
+    for i in np.random.default_rng(SEED).permutation(len(opts)):
+        if len(out) < n and all(abs((opts[i].first - x.first).days) >= GAP for x in out):
+            out.append(opts[i])
+    return out
+
+
 def packets(data, out, n=10):
     """Storms expected to bring 20"+ as numbers only: place, part of the month, and by half day from the run the temperature and wind at 700 mb and the water. No year, no date, no words from a forecaster."""
     said, sky, scored, snow = load(data)
@@ -353,8 +363,8 @@ def packets(data, out, n=10):
     work = data / "ski" / "storm-ski" if (data / "ski").exists() else data / "storm-ski"
     A = {p: s.Ahead(s.Place(work, code)) for p, code in CODE.items()}
     out.mkdir(parents=True, exist_ok=True)
-    pick_ = [f[i] for i in sorted(np.random.default_rng(SEED).choice(len(f), n, replace=False), key=lambda i: (f[i].first.toordinal() * 7919) % 101)]
-    with open(out / "key.csv", "w", newline="") as h:
+    pick_ = drawn(f, n)
+    with open(out.with_name(out.name + "-key.csv"), "w", newline="") as h:
         w = csv.writer(h, lineterminator="\n")
         w.writerow(["id", "winter", "issue", "first_ski_day", "place"])
         for i, o in enumerate(pick_, 1):

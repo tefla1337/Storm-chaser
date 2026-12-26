@@ -53,10 +53,10 @@ have = [x for w in YEARS for x in (o(w, (12, 20), 25, False, 0), o(w, (1, 20), 2
 two, one = r.play(have, 2), r.play(have, 1)
 first = lambda p, w=2004: [(x.first.month, x.first.day) for x in p[w]]  # noqa: E731
 assert first(two["First good storms"]) == [(12, 20), (1, 20)] and first(one["First good storms"]) == [(12, 20)]
-assert first(two["Our rules"]) == [(1, 20), (3, 10)] and first(one["Our rules"]) == [(1, 20)]                          # 15" is too small for either
+assert first(two[r.LOOK]) == [(1, 20), (3, 10)] and first(one[r.LOOK]) == [(1, 20)]                          # 15" is too small for either
 assert first(one["Holding out for size"]) == [(3, 10)] and first(two["Nothing before Jan 14"]) == [(1, 20), (3, 10)] and first(two["Cold and calm ones only"]) == [(1, 20), (3, 10)]
 assert first(two["Best of what was forecast"]) == [(1, 20), (3, 10)] and r.days(two["Best of what was forecast"]).tolist() == [4.] * 6
-assert r.lead(two["Our rules"], two["First good storms"])[0] == 1 and r.lead(two["Our rules"], two["First good storms"])[3:] == (6, 0, 0)
+assert r.lead(two[r.LOOK], two["First good storms"])[0] == 1 and r.lead(two[r.LOOK], two["First good storms"])[3:] == (6, 0, 0)
 
 # nothing seen after a pick can change it: cut a winter short on any day and the chases already made stay
 for plan, by in two.items():
@@ -77,8 +77,8 @@ assert [(x.first.day, x.place) for x in r.play(near, 2)["First good storms"][200
 assert r.play(near, 3)["Best of what was forecast"][2004][0].first.day == 10 and r.days(r.play(near, 1)["Best of what was forecast"])[0] == 3
 
 # the words, and what is offered
-assert r.say((1, .1, 2)).startswith("Our rules got better") and r.say((-1, -2, -.1)).startswith("Our rules got worse") and r.say((.5, -.1, 1)) == "Not shown"
-assert r.offered(.25, 0, 0) and not r.offered(.24, 1, 1) and not r.offered(1, -.01, 1) and not r.offered(1, 1, -.01)
+assert r.say((1, .1, 2)).startswith("Holding out for cold and calm got better") and r.say((-1, -2, -.1)).startswith("Holding out for cold and calm got worse") and r.say((.5, -.1, 1)) == "Not shown"
+assert r.offered(.25, 0, 0, 0) and not any(r.offered(*x) for x in ((.24, 1, 1, 1), (1, -.01, 1, 1), (1, 1, -.01, 1), (1, 1, 1, -.01)))
 assert r.dealt(have, 2, 5).shape == (5,) and (r.dealt([x._replace(look=True) for x in have], 2, 3) == 0).all()              # nothing to deal: level every time
 assert len(list(r.table(two))) == 2 + len(r.PLANS) and len(list(r.story(two, have))) == 2 + 6
 assert "Mar 10 Alta (cold and calm): 40" in list(r.story(one, have))[2] and "Dec 20 Alta: 25\", 0 good" in list(r.story(one, have))[2]
@@ -96,6 +96,28 @@ class Start:
 
 
 assert [r.our_number(T(*x), Start, 5) for x in (("CLN", -9), ("CLN", -7), ("CLN", -25), ("JHRV", -9))] == [20, 11, 11, 11]
+
+# the page is written from the sets, with the reading on Alta's two chases
+r.sets, r.DEALS = lambda data: {f"{p}, {when}": (have, {("Alta", "a day that can't be scored"): 2}) for p in ("Alta", "Jackson", "Both places") for when in ("every date", "this winter's open dates")}, 3
+page = "\n".join(r.score(None))
+assert "better skiing than going at the first good storms.**" in page and ": +1.00 good days a winter (99% +1.00 to +1.00), ahead in 6, level in 0, behind in 0." in page and "Left out: Alta a day that can't be scored 2." in page
+assert page.count("### 2 chases") == 6 and "**Offered**" in page and page.count("| 2004-05 |") == 1 and r.leads(two) == [1., 0., 3.], r.leads(two)
+# the ten storms are ten storms, and a packet gives away neither the year nor the date
+ten = r.drawn(near * 3, 6)
+assert len(ten) == 6 and all(abs((a.first - b.first).days) >= 5 for i, a in enumerate(ten) for b in ten[:i]) and r.drawn(near * 3, 6) == ten
+
+# part 2's page: ours lands on what fell and the plain average, whose water says nothing of the storm, doesn't. A total due on another morning, or two mornings long, stays out
+import our_start as start  # noqa: E402
+
+days = [D(w, 12, 1) + r.D1 * (12 * i) for w in c.SIX for i in range(10)]
+T3 = collections.namedtuple("T3", "place day first n season warm utah chart middle")
+fall = {d: 8. + 3 * (i % 5) for i, d in enumerate(days)}
+start.utah_level, start.water_factors, start.reports = lambda *a: ({}, []), lambda *a: {}, lambda *a: {"CLN": 0, "JHRV": 0}
+start.load = lambda *a: {(f, p, d): {"water": r.np.full((8, 2), 1 / 3)} for f in start.FAMS for p in start.PLACES for d in days}
+start.totals = lambda fc, level, factors, p: [T3(p, d, m, n, start.p15.winter(d), -9., {"e": fall[d], "g": fall[d]}, {"e": fall[d], "g": fall[d]}, 0.) for d in days for m, n in ((3, 3), (3, 2), (4, 3))]
+start.fell, start.today = lambda have, t: fall[t.day], lambda t: fall[t.day]
+rows = r.start(None, None)[-2:]
+assert all("**Ours is closer**" in x and "0.00\" | 100.0% (100.0% to 100.0%) | 6 of 6" in x and x.endswith("| 60 / 60 |") for x in rows), rows
 
 # a score isn't printed before the rules are reviewed
 for a in (["score", "x", "y"], ["start", "x", "y", "z"]):

@@ -3759,38 +3759,40 @@ Without "More than luck" at a place, no raise goes on there, and at Alta not the
 **Part 1, the replay**
 - **Winters:** 21. 2004-05 to 2018-19 on the older American rerun and 2020-21 to 2025-26 on both ensembles, every third run from December 11 in all of them. No forecasts exist for 2019-20.
 - **What a plan sees on a run's day:** at each place, the biggest three mornings starting 3 to 5 days off (§37's call), unless a bigger one there is called within four days behind it. First mornings December 15 to April 10.
-- **Inches expected:** the call times the snow ratio its own forecast gives (§34's 8, 10 or 14, by water), through a straight line, what fell on what was called, made for the place from the other winters.
+- **Inches expected:** the call times the snow ratio its own forecast gives (§34's 8, 10 or 14, by water), through a straight line, what fell on what was called, made for the place from the other winters. The ratio leans every plan a little toward cold storms: with it 139 Alta trips are expected to bring 20"+, 35 of them cold and calm; without it 130 and 22.
 - **The look:** cold and calm on two of the three days or more, §34's flag, from the control run of the same day, or of the day before where that day has none. Never a later run; §40 could use one.
-- **A trip with a day that can't be scored, or with no run for its look, goes for every plan** and is counted. A plan that saw only the forecast couldn't know, so this can't favor one. Two chases start at least five days apart.
+- **A trip with a day that can't be scored, or with no run for its look, goes for every plan** and is counted. A plan that saw only the forecast couldn't know. Seven or so at Alta were called big enough to count. Two chases start at least five days apart.
 - **The score:** §34's good ski days, of three, on the mornings the plan went for. No moving a trip once picked.
 
 | Plan | Rule |
 |---|---|
 | **First good storms** | the first ones expected to bring 20"+ |
-| **Our rules** | of those expected to bring 20"+, a trip is worth the good days that trips with its look brought there in the other winters; go when that beats what the chases left are worth on that date, §35's falling bar, made on the other winters |
+| **Holding out for cold and calm** | of those expected to bring 20"+, a trip is worth the good days that trips with its look brought there in the other winters; go when that beats what the chases left are worth on that date, §35's falling bar, made on the other winters. Size above 20" counts only between two trips on one day |
 | Holding out for size | the same bar on inches expected, 12" the least |
 | Nothing before Jan 14 | the first ones expected to bring 20"+ from then on |
 | Cold and calm ones only | the first ones expected to bring 20"+ that have the look |
-| Best of what was forecast | the best trips expected to bring 20"+, chosen knowing how they skied: a ceiling, not a plan |
+| Best of what was forecast | the best trips expected to bring 20"+, chosen knowing how they skied: a ceiling for the plans that ask for 20", not a plan |
 
-**The reading: Alta alone, two chases, every date,** our rules less the first good storms, good days a winter, 99% range as §35. Alta because the look was tested only there. Above 0 throughout: **"Our rules got better skiing than going at the first good storms"**; below 0 throughout: **"worse"**; anything else: **"Not shown"**.
+**The reading: Alta alone, two chases, every date,** holding out for cold and calm less the first good storms, good days a winter, 99% range as §35. Alta because the look was tested only there. Above 0 throughout: **"Holding out for cold and calm got better skiing than going at the first good storms"**; below 0 throughout: **"worse"**; anything else: **"Not shown"**.
 
-**What each answer does.** The look is offered to Aybars as a way to choose chases, a trial marked unproven, if our rules lead the first good storms by 0.25 good days a winter or more at Alta, are not behind "Nothing before Jan 14" there, and are not behind the first good storms with both places on offer. The words above go with the offer either way. Otherwise the idea of choosing chases by the look is dropped, and it stays what it is now, a note beside the inches.
-The plan Aybars approved said to drop it if our rules "don't beat going at the first good storm on average". 0.25 is §40's line, and asks for a little more: under it is about one good day in four winters.
+**This plan is not a rule in use.** It is §40's "holding out by the flag", with both the size and the look as forecasts. The card "Cold and calm days at Alta" moves no call.
 
-**Beside it, as description:** one and three chases; Jackson alone; both places on one yardstick (Alta scored Jackson's way, temperature in place of measured density, since the two places' own measures differ); this winter's open dates; inches a chase, trips under 12", chases used, winters with no good day; one line a winter with the best storm our rules passed up. And our rules with the looks dealt out again 1,000 times within place and month: how often luck and the calendar do as well.
+**What each answer does.** The look is offered to Aybars as a way to choose chases, a trial marked unproven, if holding out for it leads the first good storms by 0.25 good days a winter or more at Alta, is not behind "Nothing before Jan 14" or "Holding out for size" there, and is not behind the first good storms with both places on offer. The words above go with the offer either way. Otherwise the idea of choosing chases by the look is dropped, and it stays what it is now, a note beside the inches.
+The plan Aybars approved said to drop it if the rules "don't beat going at the first good storm on average". 0.25 is §40's line, and asks for a little more: under it is about one good day in four winters.
+
+**Beside it, as description:** one and three chases; Jackson alone; both places on one yardstick (Alta scored Jackson's way: temperature in place of measured density, and the model's air, not the balloon's. That air is from the same model as the look, so this leans toward the look, and its condition above is the easy one); this winter's open dates; inches a chase, trips under 12", chases used, winters with no good day; one line a winter with the best storm it passed up. And the same plan with the looks dealt out again 1,000 times within place and month: how often luck and the calendar do as well.
 
 **What it can see** (`tries`: made-up ski scores on the real forecasts, 200 tries a row; Alta, two chases)
 
 | Made-up truth | Lead | Its spread | Clear of 0 | Offered |
 |---|---|---|---|---|
 | the look is worthless | -0.02 | 0.17 | 0% | 2% |
-| only the date counts, 33% of days good before Jan 14, 53% after | +0.14 | 0.21 | 6% | 2% |
-| about what §34 saw, 56 against 40% | +0.11 | 0.25 | 2% | 24% |
-| stronger, 65 against 33% | +0.30 | 0.29 | 6% | 50% |
+| only the date counts, 33% of days good before Jan 14, 53% after | +0.14 | 0.21 | 6% | 1% |
+| about what §34 saw, 56 against 40% | +0.11 | 0.25 | 2% | 20% |
+| stronger, 65 against 33% | +0.30 | 0.29 | 6% | 49% |
 
 - **It rarely offers a look that is worthless, and mostly misses one that works.** "Not shown" is the likely answer whatever is true, so it would not mean the look is empty.
-- The forecasts alone say why. At Alta 139 looks in 21 winters are expected to bring 20"+, 35 of them cold and calm, and one storm can be looked at twice: between one and two a winter to hold out for.
+- The forecasts alone say why. At Alta 139 looks in 21 winters are expected to bring 20"+, 35 of them cold and calm, from about 30 storms: between one and two a winter to hold out for.
 
 **Part 2, where our storm total starts, against the plain ensemble average.** Three mornings, the first due three days after the run, six recent winters, Alta and Jackson, a place each.
 - **Ours:** the start in use from January 4 (`pipeline/fam_total.py`): at Alta the middle of the 15-day chart's two averages, or Utah's middle in a warm storm or under 5"; at Jackson Utah's middle. §41's rebuild of both.
@@ -3799,11 +3801,11 @@ The plan Aybars approved said to drop it if our rules "don't beat going at the f
 - It is a check on record. If the plain average is closer at a place, that goes to `IMPROVE.md` as a lead with a proposal; no number moves on it. It tests only the start: what a brief adds after it (NBM, the experts, judgment) isn't on file for past winters and is graded this winter.
 - §41 read our start on these winters and §46 tried it, so this isn't a fresh test of it; the plain average has not been set beside it.
 
-**Part 3, does Claude recognize past storms?** Ten of part 1's trips expected to bring 20"+, drawn by a fixed seed, as numbers only (`packets`): the place, early, mid or late in the month, and by half day the control run's water, temperature and wind. No year, no date, no forecaster's words. One fresh session each, with no access to the repo or the web, says which winter it was, how sure it is, and anything it recalls of that storm, before it rates the skiing from 1 to 5.
+**Part 3, does Claude recognize past storms?** Ten of part 1's trips expected to bring 20"+, drawn by a fixed seed at least five days apart, as numbers only (`packets`): the place, early, mid or late in the month, and by half day the control run's water, temperature and wind. No year, no date, no forecaster's words. One fresh session each, with no access to the repo or the web, says which winter it was, how sure it is, and anything it recalls of that storm, before it rates the skiing from 1 to 5.
 - **Recognized:** it names the right winter while calling itself more than 50% sure, or recalls something true of that storm that the numbers don't show. **More than two of ten, and the 200 blind ratings are off.** Two or fewer, and Aybars is asked, with the usage these ten took.
 - Chance alone names the right winter about once in 20, so right guesses called unsure are counted and shown but don't count as recognized. The ratings are kept and not read as evidence: ten are too few.
 
-**Weak spots.** The picks are rules, not our briefs, which also weigh the experts, wind forecasts and closed terrain. Older calls come from five members of one model, newer ones from two whole ensembles. Every third run can miss the day a storm first stood out. One line a place corrects the calls of both groups. A good day is §34's, stricter than Aybars's own. Jackson's temperature and density come from the model.
+**Weak spots.** The picks are rules, not our briefs, which also weigh the experts, wind forecasts and closed terrain. Older calls come from five members of one model, newer ones from two whole ensembles. Every third run can miss the day a storm first stood out. One line a place corrects the calls of both groups. A good day is §34's, stricter than Aybars's own. Jackson's temperature, wind and density come from the model.
 **Built in** `research/winter_replay.py`: `counts`, `tries`, `score`, `start`, `packets`; the two that read a result refuse without `--reviewed`. Tests: `pipeline/test_winter_replay.py`, invented data. **Order of work:** rules and code reviewed on a different model; one run; the reading in `research/backtest.md`, checked. One PR.
 
 ## Order
