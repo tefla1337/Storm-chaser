@@ -10,12 +10,20 @@ CAMERAS   SPOT is a name in app_drive.SPOTS; LEVEL is what the pavement looks li
 LEVELS    snow: the state's words say snow packed, icy or snow on the road without "spots". spots: icy, slushy or snow-packed spots. wet, clear: "Wet", "Dry". A road the list doesn't
           name is not known, not clear: the state lists only stretches with something to say, and Denver itself is rarely among them. That is what its cameras are for.
 
-READING COTRIP (about a minute; tried Dec 24 2026 at noon)
-  1. Browser at 1200 x 1600. Open https://www.cotrip.org/?layers=road_conditions&view=list , close the welcome box, type "I-70" in "Search List...", wait 3 s, read the page's text. That also
+READING COTRIP (two to four minutes; tried at noon Dec 24 2026 and before dawn Dec 25, dry, and Dec 26, snowing)
+  1. Browser at 1200 x 1600. Open https://www.cotrip.org/?layers=road_conditions&view=list , close the welcome box if it shows, click Road Conditions (it can open on Closures), type "I-70" in "Search List...", wait 3 s, read the page's text. That also
      lists US 40 over Berthoud Pass and US 6 over Loveland Pass, which name I-70. Then the Closures button, the same way.
-  2. The Cameras button, then collapse the left panel: 24 pictures fit one screenshot. Search in turn "I-70 MP 27" (Denver), "I-70 MP 26" (Golden), "I-70 MP 24" (Floyd Hill, Idaho Springs),
-     "I-70 MP 22" (Georgetown), "I-70 MP 21" (the tunnel), "I-70 MP 20" and "I-70 MP 19" (Silverthorne to Copper), "US 40 MP 2" (Berthoud Falls, Winter Park) and "US 6 MP 226" (Loveland Pass).
-     Berthoud Pass's top has no camera. At 4 am look for lane lines: hidden ones mean snow on the road.
+  2. The Cameras button, then collapse the left panel: 24 pictures fit one screenshot. In the dark use these; each showed the road on both nights. Search:
+       "I-70 MP 27"  denver 274.10, or 274.75         "I-70 MP 26"  golden 263.50, or 265.70          "I-70 MP 24"  floyd 247.10
+       "I-70 MP 23"  empire 233.30                    "I-70 MP 21"  herman 217.85, eisenhower 213.45  "I-70 MP 20"  silverthorne 205.75, tunnel 209.85
+     Lane lines showing: bare road, clear. A white road with wheel tracks and no lines: snow. Damp and black ice can't be told apart from dry; where the state's words are worse, they stand.
+     209.85 is 1.7 miles below the spot "tunnel" (the climb west): give it for snow or spots only. Bare there doesn't clear the climb: on Dec 26 the climb's sensor read snow as that picture showed bare road.
+     Silverthorne's camera turns: without lane lines or a white road in view, leave it out. A bare road doesn't last: at 209.85 it went from bare at 3:20 am to covered at 3:51 on Dec 26.
+     Too dark or unclear at 4 am, so left out until daylight: Idaho Springs, Georgetown, Frisco, Copper, Winter Park, Loveland Pass. Most have a pavement sensor,
+     and the state's list covers them all. No camera at all: the top of Berthoud Pass, Keystone, A-Basin. In daylight also search "I-70 MP 22", "I-70 MP 19", "US 40 MP 2" and "US 6 MP 226".
+  3. The list of pictures gives no times. Open Eisenhower Tunnel's (213.45), or another that decides the drive, to see that it is from this hour: open it from the list, not by its link, and no more than two in one browser call (three ran past its 50 seconds).
+HOW THE DARK PICTURES DID  Dec 26 2026, 3:20 am, light snow: "snow" at Herman Gulch and Eisenhower Tunnel, where the state's list, three minutes old, said wet with icy spots. The pavement sensors an hour
+  before said Snow at Herman Gulch and Ice on the climb west of the tunnel; of the five spots called bare (209.85 aside) they said Dry at Denver, Golden and Empire and Moist at Silverthorne; Floyd Hill has none. One night, light snow, small pictures: a start, not a record.
 """
 import argparse
 import datetime as dt
