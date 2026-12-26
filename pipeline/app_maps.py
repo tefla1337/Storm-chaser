@@ -16,6 +16,7 @@ DIR/flow-ai-<layer>.json: the same four layers from ECMWF's AI ensemble (AIFS EN
 always the same run as flow.json so the two can be compared. ECMWF posts no 500 hPa mean for it: mean and spread are ours, from
 the 51 members (about 0.75 GB read a run, nothing kept).
 DIR/compare.json: AI minus physics for each of those days ("days"), for the page and for the scan's commentary:
+  day     `t` in Mountain time, for the words: a 00Z hour is 5 pm the day before, and was written as the UTC day (Dec 26 2026)
   match   how alike the two patterns are, 0-100: correlation of their departures from normal, 170 W-100 W, 25-60 N, area weighted
   west    average 500 hPa height over the West (125-104 W, 36-49 N) against normal, m: [physics, AI]
   clear   true where the West's gap is more than twice its sampling error (each spread / sqrt 51, both ensembles)
@@ -74,6 +75,7 @@ import sys
 import time
 import urllib.error
 import urllib.request
+import zoneinfo
 
 FLOW = {"w": -200, "e": -70, "s": 15, "n": 75, "step": 1.0}
 FLOW_HOURS = list(range(0, 361, 12))
@@ -103,6 +105,7 @@ EC01 = "https://storage.googleapis.com/ecmwf-open-data/{d:%Y%m%d}/{d:%H}z/ifs/0p
 FAST = "https://openmeteo.s3.amazonaws.com/data_spatial/ecmwf_ifs/{d:%Y/%m/%d/%H}00Z/"
 NBM = "https://noaa-nbm-grib2-pds.s3.amazonaws.com/blend.{d:%Y%m%d}/{d:%H}/core/blend.t{d:%H}z.core.f{f:03d}.co.grib2"
 UTC = dt.timezone.utc
+MT = zoneinfo.ZoneInfo("America/Denver")
 SNOW_SCALE = 0.2
 NORMAL = pathlib.Path(__file__).resolve().parents[1] / "app" / "assets" / "normal500.json"
 SITES = {s["code"]: s.get("fcst_point") or s for s in json.loads(pathlib.Path(__file__).with_name("flow.json").read_text(encoding="utf-8"))["sites"]}
@@ -361,6 +364,12 @@ def compare(phys, ai, sp, sa, norm):
     return {"match": max(0, round(100 * r)), "west": [round(x) for x in west], "clear": abs(west[1] - west[0]) > max(15, 2 * err), "low": low}
 
 
+def mountain(t):
+    """A UTC time as the scan writes it: 'Thu Dec 31, 5 PM'."""
+    t = t.astimezone(MT)
+    return f"{t:%a %b} {t.day}, {t.hour % 12 or 12} {t:%p}"
+
+
 def flow_ai(out, now, force, run=None):
     phys = {k: json.loads((out / f"flow-{k}.json").read_text()) for k in ("height", "spread", "wet")}
     run = dt.datetime.strptime(phys["height"]["run"], "%Y-%m-%dT%H:%MZ").replace(tzinfo=UTC)
@@ -382,7 +391,7 @@ def flow_ai(out, now, force, run=None):
         t = run + dt.timedelta(hours=h)
         if h:
             k = next(i for i, f in enumerate(phys["wet"]["frames"]) if f["h"] == h)
-            days.append({"h": h, "t": iso(t), **compare(unpack(phys["height"], at[h]), z, unpack(phys["spread"], at[h]), s, usual(t)),
+            days.append({"h": h, "t": iso(t), "day": mountain(t), **compare(unpack(phys["height"], at[h]), z, unpack(phys["spread"], at[h]), s, usual(t)),
                          "wet": {c: [round(float(g[cell(SITES[c])])) for g in (unpack(phys["wet"], k), wet)] for c in ("CLN", "JHRV", "CABTP")}})
     head = {k: phys["height"][k] for k in ("run", "w", "n", "dx", "dy", "nx", "ny")} | {"made": iso(now)}
     for k, f in frames.items():
