@@ -20,8 +20,9 @@ live/overview.md and the newest file in live/updates/ instead (class Updates), a
 missing brief is a MISS as ever; from it on the file of that name is a standing note (brief_pointer.py), and only words written in it are a MISS. The last line printed names the edition. The app
 draws band, odds, picture and resort lines from the rows, so those checks ask for the rows; every check on rows, calls, files and roads stays.
 Run it after save_update.py: it also asks whether this update was saved, as the files now stand; after a fix run both again.
-From CASES_FROM an open Tier 1-2 window of "Ahead" carries the case for it and the case against it (cases); an amount in either is only ever by hand,
-and the ones hold_out.py's sentence prints, known by its words (HOLD_OUT), aren't asked about.
+From TAKE_FROM an open Tier 1-2 window of "Ahead" is told in paragraphs under its bullet (open_trips). On any day, one that has paragraphs has them plain (LABEL) and
+without hold_out.py's sentence (HOLD_OUT); an amount in them is only ever by hand.
+From HOME_FROM one in Utah or Jackson names Colorado in them when our own number there, on mornings it shares, is a real storm (home_storm).
 At both updates: a weekday that disagrees with its date (weekdays), and "deepest base of the winter" against live/reported.csv (deepest). Without a brief,
 an "our N"" in the overview's European and 15-day sections must be a row of ours (ours).
 A Tier 1-2 window of "Ahead" with a bed or dates to hold or a decide-by day, 6 days away or less, needs a call (near_windows);
@@ -50,7 +51,9 @@ from rules_check import NO_BRIEF_FROM  # noqa: E402
 OWED_FROM = "2026-12-24"        # the day of the decision (owed.py); older updates had no such step
 REST_FROM = "2026-12-27"        # updates from here log what is left of a storm already falling (rest_of_storm.py)
 THREE_FROM = "2026-12-25"       # the first day after three_way.py began to leave its line (three_way.py, "THE LINE")
-CASES_FROM = "2026-12-26"       # the first day whose updates write both cases (SCAN.md, "The case for and against")
+TAKE_FROM = "2026-12-27"        # the first day whose open trips must be told in paragraphs (SCAN.md, "An open trip, told in paragraphs")
+HOME_FROM = "2026-12-27"        # the first day whose paragraphs must name a storm in Colorado on the trip's mornings (the same place)
+HOME_BAR = {"SMASS": 10}        # inches, most likely; 6 at every other Colorado resort
 PRACTICE_END = dt.date.fromisoformat(NO_BRIEF_FROM) - dt.timedelta(1)     # the last brief's day
 SECTIONS = ("The big picture", "What fell", "Colorado", "Utah", "Jackson", "On the radar")
 REGIONS = ("Colorado", "Utah", "Jackson")
@@ -70,9 +73,9 @@ CHANGE = (r"\b(?:up|down|by|another|add(?:s|ed)?)\s+(?:about\s+|~)?$", r"\s*(?:(
 NOT_SNOW = (r"\bwater(?:\s+(?:of|is|at|near|about))?[:\s(~]*$",
             r"\s*(?:of\s+)?(?:liquid|water|SWE)\b(?!-|[\s:~]*(?:(?:of|is|at|near|about)\s+)?~?\d)|\s*(?:/|per\s|an?\s)\s*(?:hour|hr|h)\b")
 MOVED_FROM = (r"\bfrom\s+(?:about\s+)?~?$", r"\s*(?:→|->)")
-# The amounts of hold_out.py's own sentence (before, after), as it prints them or as SCAN.md words them for a case: known by the words, never by the inches
-HOLD_OUT = ((r"\bpast winters say (?:to )?hold out for a trip expected to bring (?:about )?~?$", r"\s+in three mornings\b"),
-            (r"\bholding out\b[^.]*\bgoing at the first $", r""))
+# What an open trip's paragraphs leave out: bold, a list, a heading or a label with a colon ("In your shoes:"); and hold_out.py's sentence, as it prints it or reworded
+LABEL = re.compile(r"\*\*|__|^(?:[#>]|(?:\w+ ){0,3}\w+:(?:\s|$))|\b(?:the case (?:for|against)|in your shoes|my take)(?: right now)?:", re.I)
+HOLD_OUT = re.compile(r"\bpast winters\b[^.]*\b(?:hold(?:ing)? out|wait) for\b|\bholding out\b[^.]*\bgoing at\b", re.I)
 # and what makes one unclear, so never a MISS: words in its sentence for someone else's number, or not this forecast
 OTHERS = re.compile(r"\b(?:NWS|NBM|Blend|grids?|ensembles?|models?|OpenSnow|Joel|Sam|Evan|Alan|Seth|Jim|yesterday|reported|got|fell|fallen|bar|"
                     r"mark|base|short-range|HRRR|RRFS|NAM|GFS|ECMWF|Euro|European|American|Canadian|famil(?:y|ies)|(?<!lifts )runs?|\d+z|"
@@ -150,14 +153,15 @@ def days_text(text):
 
 
 def blocks(text):
-    """Paragraphs and top-level bullets, each with its nested lines, without the "Did you ski" question."""
-    return [ASK.sub("", b) for b in re.split(r"\n\s*\n|\n(?=- )", text) if b.strip()]
+    """Paragraphs and top-level bullets, each with its nested lines and indented paragraphs, without the "Did you ski" question."""
+    return [ASK.sub("", b) for b in re.split(r"\n\s*\n(?=\S)|\n(?=- )", text) if b.strip()]
 
 
 def regions_in(text):
     names = {r: [r] for r in REGIONS}
     for site, name in NAMES.items():
         names[sf.SLICE_REGION[site]].append(name)
+    names["Utah"] += ["Snowbird", "Brighton", "Solitude"]       # no rows of their own
     return [r for r in REGIONS if any(re.search(rf"\b{re.escape(n)}\b", text) for n in names[r])]
 
 
@@ -290,7 +294,7 @@ class Check:
         self.against_rows("the opening", opening(self.text), self.all_rows)
 
     def against_rows(self, where, text, logged, home=(), sourced=False, soft=False):
-        """soft: never a MISS (a case for or against names other storms' amounts). home: the one resort a bullet is about, for a sentence that names none. sourced (no brief): an amount its own clause gives to a source first
+        """soft: never a MISS (an open trip's paragraphs name other storms' amounts). home: the one resort a bullet is about, for a sentence that names none. sourced (no brief): an amount its own clause gives to a source first
         ("NBM has 8"") is not ours and not asked about; a MISS needs words that plainly give our forecast; the rest is by hand."""
         by, sites = {}, {n: s for s, n in NAMES.items()} | {"Rendezvous Bowl": "JHRV", "Mary Jane": "CABTP"}
         for r in bs.system_ranged(logged, ("system", sf.DAY_SOURCE)):
@@ -305,8 +309,6 @@ class Check:
                     continue
                 if re.search(NOT_SNOW[0], before, re.I) or re.match(NOT_SNOW[1], after, re.I) or (
                         b is None and (re.search(MOVED_FROM[0], before, re.I) or re.match(MOVED_FROM[1], after))):
-                    continue
-                if b is None and any(re.search(x, before, re.I) and re.match(y, after, re.I) for x, y in HOLD_OUT):
                     continue
                 at = re.match(rf"\s+(?:at|for|in)\s+(?:the\s+)?({name.pattern})", after)
                 named = [at.group(1)] if at else name.findall(before)[-1:] or list(home)
@@ -387,21 +389,27 @@ class Check:
             return self.calls_named([(b, regions_in(b.split("\n")[0]) or regions_in(b)) for b in blocks(self.update)])
         self.radar_calls()
 
-    def cases(self, b):
-        """(a bullet of "Ahead" without its case for and case against, the fields the app reads from it (app_data.told))."""
+    def trip(self, b):
+        """(a bullet of "Ahead" without the words that weigh a trip, which may name another storm's call, its paragraphs or the two cases of an older one; the fields
+        the app reads from it (app_data.told))."""
         import app_data as ad
         said = ad.told(b)
         return " ".join(filter(None, (said.get(k) for k in ("text", "shoes", "decide", "ask")))), said
 
+    def verdict(self, b):
+        """trip(b)'s words, with the first sentence of its paragraphs: where we stand on this trip, so a call word there is its own."""
+        rest, said = self.trip(b)
+        return " ".join([rest, *re.split(r"(?<=[.!?])\s+", said["take"][0])[:1]]) if "take" in said else rest
+
     def radar_calls(self):
         for b in blocks(self.radar):
-            words = set(CALL.findall(self.cases(b)[0]))         # a case may name another storm's call
+            words = set(CALL.findall(self.verdict(b)))          # the rest of its paragraphs may name another storm's call
             if not words:
                 continue
             head = re.search(r"\*\*(.+?)\*\*", b, re.S)
             head = head.group(1) if head else ""
             if len(set(CALL.findall(head))) == 1:               # "It flips to GO if ..." beside the bullet's one call is what would change it, not a second call
-                words = set(CALL.findall(head + " " + " ".join(x for x in re.split(r"(?<=[.!?*])\s+", self.cases(b)[0]) if not FLIP.search(x))))
+                words = set(CALL.findall(head + " " + " ".join(x for x in re.split(r"(?<=[.!?*])\s+", self.verdict(b)) if not FLIP.search(x))))
             label, said, reg, days = norm(b)[:60].strip(), set(CALL.findall(head)), regions_in(head), days_of(head, self.issued)
             if len(said) == 1 and len(reg) > 1 and days and words == said and re.search(TRIP, head):
                 self.two_states(label, said.pop(), reg, days)
@@ -974,8 +982,8 @@ class Updates(Check):
         for b in blocks(self.ahead_words):
             head = re.search(r"\*\*(.+?)\*\*", b, re.S)
             named = {n for n in NAMES.values() if head and re.search(rf"\b{re.escape(n)}\b", head[1])}
-            rest, said = self.cases(b)
-            for t, soft in (rest, False), *((said[k], True) for k in ("for", "against") if k in said):
+            rest, said = self.trip(b)
+            for t, soft in (rest, False), *((x, True) for x in (said.get("for"), said.get("against"), *said.get("take", ())) if x):
                 self.against_rows(f'"Ahead", {norm(head[1] if head else b)[:40].strip(" .")}', plain(t), rows, named if len(named) == 1 else (), True, soft)
 
     def ours(self):
@@ -1029,31 +1037,57 @@ class Updates(Check):
             got = "ask"
         return got
 
-    def both_sides(self):
-        """SCAN.md, "The case for and against": both, in every Tier 1-2 window still open. Its own call, in the bold, is SKIP, or it is ruled out or over: not asked."""
-        for b in blocks(self.radar) if self.day >= CASES_FROM else ():
+    def open_trips(self):
+        """SCAN.md, "An open trip, told in paragraphs": every Tier 1-2 window still open. Its own call, in the bold, is SKIP, or it is ruled out or over: not asked."""
+        import app_data as ad
+        where = '(SCAN.md, "An open trip, told in paragraphs")'
+        for b in blocks(self.radar):
             head = re.search(r"\*\*(.+?)\*\*", b, re.S)
             head = norm(head[1]).strip(" .") if head else ""
-            (rest, said), days = self.cases(b), days_of(head, self.issued)
+            rest, days = self.trip(b)[0], days_of(head, self.issued)
             out = self.ruled_out(head, rest)
             if not TRIP.search(head) or set(CALL.findall(head)) == {"SKIP"} or out == "yes" or days and days[-1] < self.issued + dt.timedelta(self.pm):
                 continue
-            gone = [f'"**The case {k}:**"' for k in ("for", "against") if k not in said]
-            if gone:
-                what = f'{self.listed} "{head}": an open Tier 1-2 window with no {" and no ".join(gone)}, or nothing after it (SCAN.md, "The case for and against")'
+            under = [x for x in (ad.QUESTION.split(x)[0].strip() for x in ad.paragraphs(b)[1:]) if x]
+            if not 2 <= len(under) <= 5 and (under or self.day >= TAKE_FROM):
+                what = f'{self.listed} "{head}": an open Tier 1-2 window with {len(under) or "no"} paragraph{"s" * (len(under) != 1)} under its bullet, not two to five, each indented two spaces after an empty line {where}'
                 if out == "ask" or not CALL.search(head) and set(CALL.findall(rest)) == {"SKIP"}:
                     self.hand(what + "; or is the whole window a SKIP, or ruled out?")
                 else:
                     self.miss(what)
+            for n, x in enumerate(under):
+                if LABEL.search(x) or not n and re.search(r"\n[ \t]*\n(?s:.*\n)?[ \t]+[-*+] ", b):
+                    self.miss(f'{self.listed} "{head}": a label, a list or bold in its paragraphs ("{norm(x)[:40].strip()}..."); write plain sentences {where}')
+                if HOLD_OUT.search(x):
+                    self.miss(f'{self.listed} "{head}": what past winters say to hold out for is weighed, not printed (SCAN.md, "Rarity")')
+            if under and self.day >= HOME_FROM and days and {"Utah", "Jackson"} & set(regions_in(head)):
+                self.home_storm(head, " ".join(under), days)
+
+    def home_storm(self, head, said, days):
+        """SCAN.md, "An open trip, told in paragraphs": a real storm in Colorado on the trip's mornings still ahead is named in them."""
+        home = {s: n for s, n in NAMES.items() if sf.SLICE_REGION[s] == "Colorado"}
+        if re.search(rf"\b(?:Colorado|{'|'.join(home.values())})\b", said):
+            return
+        ahead = (max(days[0], self.issued + dt.timedelta(self.pm)), days[-1])
+        rows, got = [(sf.num(r["snow_ml"]) or 0, r["site"].strip(), sf.snow_window(r)[:2]) for r in self.standing_rows()], {s: [] for s in home}
+        for ml, site, w in sorted(rows, reverse=True):              # a storm split over several rows counts by their sum, each morning once
+            if site in home and sf.share_morning(w, ahead) and not any(sf.share_morning(w, x) for _, x in got[site]):
+                got[site].append((ml, w))
+        for site, x in got.items():
+            ml = sum(m for m, _ in x)
+            if ml >= HOME_BAR.get(site, 6):
+                return self.miss(f'{self.listed} "{head}": its paragraphs never name Colorado, where we have {bs.inch(ml)}" at {home[site]} on the {min(w[0] for _, w in x)}..{max(w[1] for _, w in x)} reports, some of them this trip\'s mornings '
+                                 '(SCAN.md, "An open trip, told in paragraphs")')
 
     def near_windows(self):
         """SCAN.md Write step 3, "A near trip window needs a call". A MISS only when the words plainly say hold or decide by; a bare "heads-up", a doubtful
         phrase or "ruled out" is by hand. A window under way counts until its last ski day is over; a call word outside the bold is radar_calls()'s."""
         for b in blocks(self.radar):
             head = re.search(r"\*\*(.+?)\*\*", b, re.S)
-            head, b = norm(head[1]) if head else "", self.cases(b)[0]        # a case may name another storm's call, or a lift on hold
-            if not TRIP.search(head) or CALL.search(b):
+            head, own, (b, said) = norm(head[1]) if head else "", self.verdict(b), self.trip(b)
+            if not TRIP.search(head) or CALL.search(own):       # the rest of its paragraphs may name another storm's call
                 continue
+            b = " ".join([b, *said.get("take", ())])
             sure, maybe = [], ["heads-up"] if re.search(r"\bheads[- ]up\b", b, re.I) else []
             for s in re.split(r"(?<=[.!?])\s+", norm(b)):
                 for m in filter(None, (HOLD.search(s), DECIDE.search(s))):
@@ -1096,7 +1130,7 @@ class Updates(Check):
     def decisions(self):
         self.radar_calls()
         self.near_windows()
-        self.both_sides()
+        self.open_trips()
         self.left_open()
         found = []
         for where, r, t in self.loud():
