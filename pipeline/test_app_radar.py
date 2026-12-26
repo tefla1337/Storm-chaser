@@ -138,6 +138,19 @@ def test_a_changed_factor_restates_the_runs_already_held_once():
         ar.newest = was
 
 
+def test_a_storms_temperature_is_read_back_at_alta():
+    run = am.iso(RUN)
+    for c in (-5, -9, -13):                                                               # one steady temperature, in the bend's hours and after them
+        utah = (c - ar.FIT[0]) / ar.FIT[1]
+        times = np.where(np.arange(1, 61) * ar.EVERY <= ar.NEAR["CLN"][0], ar.NEAR["CLN"][1] * float(ar.bend("CLN", c)), ar.TRIM["CLN"])
+        water = np.arange(61) * 10                                                          # hundredths: a tenth of an inch a step
+        inches = np.concatenate([[0], np.cumsum(times * utah * .1)]) * 10
+        at = {"CLN": [inches.tolist()] * 3, "JHRV": [inches.tolist()] * 3}
+        got = ar.warm({n: {run: at} for n in ar.MODELS.values()}, {n: {run: {k: water.tolist() for k in at}} for n in ar.MODELS.values()})
+        assert set(got) == set(ar.TESTED) and set(got["European"][run]) == {"CLN"} and len(got["American"][run]["CLN"]) == 60
+        assert all(abs(x - c) < .3 for x in got["European"][run]["CLN"]), (c, got["European"][run]["CLN"])
+
+
 def test_the_single_run_comes_from_the_total_snow_map():
     out = pathlib.Path(tempfile.mkdtemp())
     assert ar.single(out) is None

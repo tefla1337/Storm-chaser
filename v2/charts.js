@@ -159,7 +159,7 @@ function callText(r, c) {
     ? s.find((k) => (!c.site || k.x === c.site) && k.last >= c.from && k.first <= plus(c.to || c.from, 1))
     : s.find((k) => k.last > asOf());
   const amt = top
-    ? `${code(top.x)}: most likely ${g(top.ml)}", ${g(top.lo)}–${g(top.hi)}" for the ${top.dates}${top.issued !== D.issued ? ` (${wd(top.issued)}'s call)` : ""}`
+    ? `${code(top.x)}: ${top.before ? "still to come, " : ""}most likely ${g(top.ml)}", ${g(top.lo)}–${g(top.hi)}" for the ${top.dates}${top.issued !== D.issued ? ` (${wd(top.issued)}'s call)` : ""}`
     : "No snow range logged";
   return c
     ? [
@@ -615,6 +615,9 @@ const written = () => {
   return at && (OLD || mtDay(at) === from) ? `written ${mt(at)}` : `written ${wd(from)} ${md(from)}`;
 };
 /* ---- the written updates kept in live/updates/ (pipeline/save_update.py) ---- */
+/* A storm under way whose newest number is for the mornings left (app_data.py, rests()): that number everywhere, and the one from before it began kept as `before`. */
+const toCome = (k) => (k.rest ? { ...k, ...k.rest, rest: null, left: null, change: null, before: { first: k.first, last: k.last, ml: k.ml } } : k);
+const falling = (sites) => Object.values(sites).forEach((s) => (s.calls = s.calls.map(toCome)));
 /* An earlier one is the same page with that update's words, snow numbers and calls put in; everything a machine makes stays current. */
 function openUpdate(i) {
   const u = D.updates.earlier[i];
@@ -629,7 +632,7 @@ function openUpdate(i) {
         issued: u.issued,
         timing: u.timing,
         decisions: u.decisions,
-        sites: Object.fromEntries(Object.entries(LIVE.sites).map(([c, s]) => [c, { ...s, calls: u.calls[c] || [] }])),
+        sites: Object.fromEntries(Object.entries(LIVE.sites).map(([c, s]) => [c, { ...s, calls: (u.calls[c] || []).map(toCome) }])),
       }
     : LIVE;
   route();
@@ -1258,6 +1261,24 @@ ${ticks.map((v) => `<text x="${x(v)}" y="${base + 22}" text-anchor="${v ? (v ===
       win = [a, b];
       return true;
     },
+    /* C 400 m above the stake over these mornings, averaged by water over the two ensembles, or null: only where radar.json has a temperature (app_radar.py, WARM_AT). */
+    heat(t, c, first, last) {
+      const step = (d) => Math.round((Date.parse(`${d}T12:00Z`) - Date.parse(t)) / STEP),
+        [a, b] = [Math.max(0, step(plus(first, -1))), step(last)];
+      let wet = 0,
+        sum = 0;
+      if (b > LAST || b <= a) return null;
+      for (const n of MIX) {
+        const at = r.warm?.[n]?.[t]?.[c],
+          water = r.water[n][t][c];
+        if (!at) return null;
+        for (let i = a; i < b; i++) {
+          wet += water[i + 1] - water[i];
+          sum += (water[i + 1] - water[i]) * at[i];
+        }
+      }
+      return wet ? sum / wet : null;
+    },
     inside: (x) => (el = x),
     /* one model's average for the window, in inches */
     mid: (n, t, c) => mean(r.runs[n][t][c].map(within)),
@@ -1387,13 +1408,30 @@ function whenItFalls(k, all) {
 }
 /* One resort's line in a storm group. max: the group's shared scale. all: every number on the page. */
 /* v2: lite, the number and its range only, for the front page. */
+/* A storm under way, beside what is still to come: what the reports hold, and where that leaves the number we gave before it began. */
+function soFar(k, got, sum) {
+  const b = k.before,
+    out = Array.from({ length: (day(k.first) - day(b.first)) / 864e5 }, (_, i) => plus(b.first, i)).filter((d) => !got.some((x) => x.d === d)),
+    gone = out.filter((d) => d < asOf()),
+    late = out.length > gone.length ? fullDay(asOf()) : "", // today's, not in yet
+    near = Math.round(sum + k.ml),
+    grew = k.last > b.last ? ` for ${days2(b.first, b.last)}` : "",
+    called = `We called ${g(b.ml)}"${grew} before it started.`,
+    why = [gone.length && `${gone.map((d) => `${fullDay(d)}'s`).join(" and ")} report${gone.length > 1 ? "s are" : " is"} missing`, late && `${late}'s ${gone.length ? "" : "report "}isn't in yet`].filter(Boolean);
+  if (why.length) return `${sum ? `${g(sum)}" reported so far, but ` : "No snow is reported so far: "}${why.join(" and ")}${gone.length || sum ? ", so the storm's total isn't known" : ""}. ${called}`;
+  if (!sum) return `No snow is reported so far. ${called}`;
+  return `${g(sum)}" reported so far. That would put the storm near ${near}"${k.last < b.last ? " by then" : ""}, ${Math.abs(near - b.ml) < 1 ? "about what" : `against the ${g(b.ml)}"`} we called${grew} before it started.`;
+}
 function row(c, k, max, all, lite) {
   const s = D.sites[c],
     p = (v) => Math.max(0, Math.min(100, (100 * v) / max)),
     n = (day(k.last) - day(k.first)) / 864e5 + 1,
     span = n <= 3 ? 3 : n <= 5 ? 5 : 7,
     mark = s.rarity[`${span}-day`],
-    got = s.fell.days.filter((x) => x.in != null && x.d >= k.first && x.d <= k.last),
+    b = k.before,
+    title = b ? "Still to come" : k.part ? "The last part of a storm" : "Storm total",
+    got = s.fell.days.filter((x) => x.in != null && (b ? x.d >= b.first && x.d < k.first : x.d >= k.first && x.d <= k.last)),
+    move = b ? '<span class="more">more</span>' : k.part ? "" : trend(k),
     sum = got.reduce((t, x) => t + x.in, 0),
     ticks = Array.from({ length: Math.floor(max / stepOf(max)) + 1 }, (_, i) => i * stepOf(max)),
     notes = [];
@@ -1401,6 +1439,7 @@ function row(c, k, max, all, lite) {
     notes.push(
       `${x.first === x.last ? md(x.first) : `${md(x.first)}–${num(x.last)}`}, the added part: most likely ${g(x.ml)}", ${g(x.lo)}–${g(x.hi)}"`,
     );
+  if (k.part) notes.push(`We called ${g(k.part.ml)}" for ${days2(k.part.first, k.part.last)} before the storm started`);
   if (k.alone) notes.push(`${wd(k.alone.day)}'s report alone: most likely ${g(k.alone.ml)}", ${g(k.alone.lo)}–${g(k.alone.hi)}"`);
   if (s.fell.also) {
     const own = s.fell.also.days.filter((x) => x.in != null && x.d >= k.first && x.d <= k.last);
@@ -1408,7 +1447,7 @@ function row(c, k, max, all, lite) {
       `One forecast for both. ${own.length ? `Snowbird has reported ${g(own.reduce((t, x) => t + x.in, 0))}" so far. ` : ""}The two usually end within an inch or so of each other; about one 6" morning in five they differ by 3" or more, either way`,
     );
   }
-  if (mark && (k.band || [0, k.hi])[1] >= mark.notable) notes.push(`${g(mark.notable)}" or more would be a notable ${span}-day storm here`);
+  if (mark && (k.band || [0, k.hi])[1] + (b ? sum : 0) >= mark.notable) notes.push(`${g(mark.notable)}" or more would be a notable ${span}-day storm here`);
   const falls = D.timing
     .filter((t) => t.site === c && t.day >= k.first && t.day <= k.last)
     .map((t) => {
@@ -1424,14 +1463,14 @@ function row(c, k, max, all, lite) {
     })
     .join("");
   if (lite)
-    return `<article class="sr lite"><div class="who"><h3><a href="#${MTN[c].slug}">${esc(both(s).replace(" and ", "/"))}</a></h3></div><div class="num"><b>${g(k.ml)}"</b>${trend(k)}</div>
+    return `<article class="sr lite"><div class="who"><h3><a href="#${MTN[c].slug}">${esc(both(s).replace(" and ", "/"))}</a></h3></div><div class="num"><b>${g(k.ml)}"</b>${move}</div>
   <div class="plot" role="img" aria-label="${esc(s.name)}: most likely ${g(k.ml)} inches, likely ${k.band ? `${g(k.band[0])} to ${g(k.band[1])}` : "not given"}, possible ${g(k.lo)} to ${g(k.hi)}">${ticks.map((t) => `<i class="tick" style="left:${p(t)}%"></i>`).join("")}<i class="w" style="left:${p(k.lo)}%;width:${p(k.hi) - p(k.lo)}%"></i>${k.band ? `<i class="b" style="left:${p(k.band[0])}%;width:${p(k.band[1]) - p(k.band[0])}%"></i>` : ""}<i class="m" style="left:${p(k.ml)}%"></i></div>
   <p class="said">${k.band ? `<b>Likely ${g(k.band[0])}–${g(k.band[1])}"</b><span>, possible ${g(k.lo)}–${g(k.hi)}"</span>` : `Possible ${g(k.lo)}–${g(k.hi)}"`}${got.length ? `. ${g(sum)}" so far` : ""}</p></article>`;
   return `<article class="sr"><div class="who"><h3>${esc(both(s))}</h3><small>${esc(s.fell.stake)}, ${s.fell.about ? "about " : ""}${s.fell.ft.toLocaleString("en-US")} ft</small></div>
-  <div class="num"><b>${g(k.ml)}"</b>${trend(k)}</div>
-  <p class="cap total">Storm total, ${esc(k.head)}</p>
-  <div class="plot" role="img" aria-label="Storm total, range ${g(k.lo)} to ${g(k.hi)} inches, most likely ${g(k.ml)}, on a scale of 0 to ${max}">${ticks.map((t) => `<i class="tick" style="left:${p(t)}%"></i><em style="left:${p(t)}%">${t}"</em>`).join("")}<i class="w" style="left:${p(k.lo)}%;width:${p(k.hi) - p(k.lo)}%"></i>${k.band ? `<i class="b" style="left:${p(k.band[0])}%;width:${p(k.band[1]) - p(k.band[0])}%"></i>` : ""}<i class="m" style="left:${p(k.ml)}%"></i>${got.length ? `<i class="got" style="width:${p(sum)}%"></i>` : ""}</div>
-  <dl class="facts"><div><dt>Likely</dt><dd>${k.band ? `${g(k.band[0])}–${g(k.band[1])}"` : "–"}</dd></div><div><dt>Possible</dt><dd>${g(k.lo)}–${g(k.hi)}"</dd></div>${got.length ? `<div class="so"><dt>So far</dt><dd>${g(sum)}" <small>${got.length} of ${n} reports</small></dd></div>` : ""}</dl>
+  <div class="num"><b>${g(k.ml)}"</b>${move}</div>
+  <p class="cap total">${b ? `Still to come, through ${fullDay(k.last)} morning's report<small>${soFar(k, got, sum)}</small>` : `${title}, ${esc(k.head)}`}</p>
+  <div class="plot" role="img" aria-label="${title}, range ${g(k.lo)} to ${g(k.hi)} inches, most likely ${g(k.ml)}, on a scale of 0 to ${max}">${ticks.map((t) => `<i class="tick" style="left:${p(t)}%"></i><em style="left:${p(t)}%">${t}"</em>`).join("")}<i class="w" style="left:${p(k.lo)}%;width:${p(k.hi) - p(k.lo)}%"></i>${k.band ? `<i class="b" style="left:${p(k.band[0])}%;width:${p(k.band[1]) - p(k.band[0])}%"></i>` : ""}<i class="m" style="left:${p(k.ml)}%"></i>${got.length && !b ? `<i class="got" style="width:${p(sum)}%"></i>` : ""}</div>
+  <dl class="facts"><div><dt>Likely</dt><dd>${k.band ? `${g(k.band[0])}–${g(k.band[1])}"` : "–"}</dd></div><div><dt>Possible</dt><dd>${g(k.lo)}–${g(k.hi)}"</dd></div>${got.length && !b ? `<div class="so"><dt>So far</dt><dd>${g(sum)}" <small>${got.length} of ${n} reports</small></dd></div>` : ""}</dl>
   <div class="odds">${k.odds.map(([t, q]) => `<div style="--p:${q * 100}%"><b>${t}"+</b>${Math.round(q * 100)}%</div>`).join("")}</div>
   ${whenItFalls(k, all)}
   ${falls}${notes.length ? `<p class="wide small">${esc(notes.join(". "))}.</p>` : ""}</article>`;

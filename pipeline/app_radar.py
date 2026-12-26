@@ -66,6 +66,7 @@ TRIM = {"CLN": .9, "JHRV": 1}       # inches only
 BEND = {"CLN": [[-20, -14.5, -7], [.845, 1.192, .847]]}     # C 400 m above the stake, times Utah's ratio; between them the log runs straight, as fitted; flat outside
 NEAR = {"CLN": [84, .94]}           # BEND holds for a run's first hours, with this level in place of TRIM
 FIT = (6.1, -1.27)                  # that temperature from Utah's ratio, for runs already added up
+WARM_AT = ("CLN",)                  # where a storm's temperature is written beside its snow: read back and tried on past storms only at Alta
 LEVELS = (700, 600, 500, 400)
 END, STEP, EVERY = 360, 3, 6
 KEEP = 5                            # runs a model: the newest and two days of older ones
@@ -193,6 +194,15 @@ def restate(j):
     return runs, water
 
 
+def warm(runs, water):
+    """{ensemble: {run: {place: C 400 m above the stake, a number each EVERY hours}}} for TESTED, read back from the average member's snow over its water (fam_total.warmth(), good to about 1.5 C), so a page can say
+    when a storm at WARM_AT is a warm one, where this chart ran high on past winters. A step with next to no water means nothing: average by water."""
+    import fam_total as ft
+    import numpy as np
+    bends = bent()
+    return {n: {r: {c: [round(float(x), 1) for x in ft.warmth(np.mean(at[c], 0) / 10, np.array(water[n][r][c]) / 100, TRIM[c], bends[c], EVERY)] for c in WARM_AT if c in at} for r, at in runs[n].items()} for n in TESTED if n in runs}
+
+
 def radar(maps, now):
     """Reads what is new and writes radar.json. Returns what went wrong, for the page's list."""
     f = maps / "radar.json"
@@ -213,7 +223,7 @@ def radar(maps, now):
     runs = {n: {r: v for r, v in sorted(runs[n].items(), reverse=True)[:KEEP] if now - am.when(r) <= dt.timedelta(days=8)} for n in MODELS.values() if n in runs}
     water = {n: {r: water[n][r] for r in v} for n, v in runs.items()}
     f.write_text(json.dumps({"made": am.iso(now), "places": {c: {k: p[k] for k in ("usual",)} for c, p in PLACES.items()},
-                             "raised": {c: WATER[c] | {"European deterministic": ONE[c]} for c in PLACES}, "trim": TRIM, "bend": bent(), "members": MEMBERS, "runs": runs, "water": water, "single": single(maps)}, separators=(",", ":")))
+                             "raised": {c: WATER[c] | {"European deterministic": ONE[c]} for c in PLACES}, "trim": TRIM, "bend": bent(), "members": MEMBERS, "runs": runs, "water": water, "warm": warm(runs, water), "single": single(maps)}, separators=(",", ":")))
     return bad
 
 
