@@ -144,8 +144,8 @@ w, v = o.compare(days, now, now * 1.001, now * rng.lognormal(0, .5, len(days)), 
 check(w == "Switch: as close" and v["n"] == 780, "two starts that are the same read as close")
 
 # ---------- the page, start to finish, on invented forecasts and reports ----------
-def page(utah, bowl=1., nbm=1., warm=1.):
-    """Reports scatter around the corrected start, spell by spell. utah: Utah's lines over it; bowl: Jackson's reports over it; nbm: NBM over it; warm: what fell in warm spells over it."""
+def page(utah, bowl=1., nbm=1., warm=1., five=1.):
+    """Reports scatter around the corrected start, spell by spell. utah: Utah's lines over it; bowl: Jackson's reports over it; nbm: NBM over it; warm: what fell in warm spells over it; five: the chart on Jackson's 5 am clock over it."""
     g = np.random.default_rng(3)
     fc, rep, blend = {}, {"CLN": {}, "JHRV": {}}, {}
     for s in range(2020, 2026):
@@ -158,7 +158,7 @@ def page(utah, bowl=1., nbm=1., warm=1.):
             d, ms = D(s, 11, 14) + dt.timedelta(days=i), slice(i + 2, i + 10)
             two = lambda x: np.repeat(np.asarray(x, float)[:, None], 2, 1)  # noqa: E731
             for f in F:
-                fc |= {(f, clock, d): {"utah": two(z[ms] * utah), "chart": two(z[ms]), "warm": two(np.where(hot[ms], -4, -13)), "water": np.ones((8, 2))} for clock in o.START}
+                fc |= {(f, clock, d): {"utah": two(z[ms] * utah), "chart": two(z[ms] * (five if clock == "JHRV5" else 1)), "warm": two(np.where(hot[ms], -4, -13)), "water": np.ones((8, 2))} for clock in o.START}
             blend |= {(c, d): {m: z[i + m] * nbm for m in range(3, 7)} for c in o.PLACES}
     held = {k: getattr(o, k) for k in ("utah_level", "water_factors", "load", "reports", "nbm", "DRAWS", "TRIM_LEFT_OUT")}
     o.utah_level, o.water_factors, o.load = lambda *_: ({(c, f): 1. for c in o.PLACES for f in F}, []), lambda _: {(c, f, s): 1. for c in o.PLACES for f in F for s in range(2020, 2026)}, lambda *_: fc
@@ -175,10 +175,13 @@ nums = lambda text, row: [float(x) for x in next(x for x in text.splitlines() if
 check(nums(said["Alta"], "averaged with NBM")[1] < nums(said["Alta"], "averaged with NBM")[0] < nums(said["Alta"], "(the reading)")[0], "NBM is weighed into both starts")
 said = page(1.4)
 check(all("**Switch: closer.**" in said[c] for c in o.PLACES.values()), "and 40% over it")
-said = page(.98, bowl=1.25)
-check("Switch" in said["Alta"].split("\n")[2] and "Keep today's start" in said["Jackson"].split("\n")[2], "Jackson alone keeps today's start when both run short there")
+check(nums(said["Alta"], "level times 0.95")[0] < nums(said["Alta"], "(the reading)")[0] < nums(said["Alta"], "level times 1.05")[0], "today's start moves with Utah's level")
+said = page(.7, bowl=1.1)
+check("Switch" in said["Alta"].split("\n")[2] and "reads low" in said["Jackson"].split("\n")[2], "Jackson alone keeps today's start when the corrected one runs short there")
+said = page(.7, five=2.)
+check("Switch" in said["Alta"].split("\n")[2] and "5 am clock" in said["Jackson"].split("\n")[2], "and when a switch doesn't hold on the 5 am clock")
 said = page(.8, nbm=1.6)
 check("with NBM weighed in" in said["Alta"].split("\n")[2], "a start that is only better before NBM is weighed in is not taken")
 said = page(.55, warm=.65)
-check("not for warm storms" in said["Alta"].split("\n")[2] and "Without the storms it reads high on" in said["Alta"], "warm storms that fall short are left out, and the rest is read again")
+check("not for warm storms" in said["Alta"].split("\n")[2] and int(next(x for x in said["Alta"].splitlines() if "Without the storms" in x).split("|")[9].split("/")[0]) < int(next(x for x in said["Alta"].splitlines() if "(the reading)" in x).split("|")[9].split("/")[0]), "warm storms that fall short are left out, and the rest is read again")
 print("all ok")
