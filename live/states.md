@@ -1,5 +1,5 @@
 # State detail
-Written by the 10 am and 5:15 pm updates (pipeline/SCAN.md, Write step 1). Reasoning lives here; amounts come from live/forecasts.csv.
+Written by the morning and afternoon updates (pipeline/SCAN.md, Write step 1). Reasoning lives here; amounts come from live/forecasts.csv.
 
 ## Colorado (2026-12-26)
 ### Ahead

@@ -20,13 +20,13 @@ DEFINITIONS (fixed Dec 24 2026, before any of these averages was set beside a re
   A later run starts inside the 24 hours, so it can't give them. Runs are never mixed: the backtest did not test a mix, and HRRR and NBM's 12z
   beside the chart's 06z would let two fresh models hide an old third.
 - When they are in (runs-2026-27's own save times, Dec 22 and 23 2026): 06z HRRR and NBM about 2:15 am MST, chart about 4:15 am; 12z about
-  8:15 and 10:15 am. So the 10 am update may get either run, the 5:15 pm one the 12z, the run the backtest's one-day figures rest on.
+  8:15 and 10:15 am. So the morning update may get either run, the afternoon one the 12z, the run the backtest's one-day figures rest on.
 - A member missing from both runs: NO AVERAGE, and the start is NBM. A two-model average is never made. N is then the newest run's
   that has it; none either: latest/nbm.md.
 
 ROWS (--write). Source `three-way` (the average) and `nbm-alone` (N, same run and hours), all four dates = the report's morning.
 Note: run, top (the largest member), each member, and when it was read (MT). Logged where a member says 3"+ (score_forecasts.START_IN,
-the backtest's own cut) or the site already has a row today, so a storm that faded by 5:15 pm is not left on its 10 am numbers. With no average,
+the backtest's own cut) or the site already has a row today, so a storm that faded by the afternoon is not left on its morning numbers. With no average,
 the nbm-alone row is logged by itself, so the storm stays whole and the gap is counted. A run already logged today is not repeated.
 Refused with --now, and for a morning that is the day it runs (after midnight that report's rows are the evening's).
 

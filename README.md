@@ -73,7 +73,7 @@ The [Utah storm log](live/utah-2026-12-12.md) includes HRRR and the RRFS ensembl
 [short-range trial](pipeline/SCAN.md#short-range-guidance-trial), through the January 3, 2027 review,
 specifies when to repeat those checks, and [model trust](playbook/model-trust.md) says how to weigh
 them: RRFS and HRRR lead on timing, while the Utah Snow Ensemble keeps the range for amounts. For Colorado, it compares the leading sites the day before skiing at the morning
-scan and again at 17:17 MT, when destination and timing can still change.
+scan and again in the afternoon update, when destination and timing can still change.
 
 The [trip tiers](playbook/chase-rules.md) set separate notice windows and thresholds. WATCH keeps
 a plan open. GO recommends committing the days. SKIP preserves them for a better window.
@@ -240,7 +240,7 @@ Junction, WPC and CPC outlooks, OpenSnow and Jim Steenburgh’s posts. [Addition
 depend on the storm, including WeatherBell multi-run charts and Seth Linden’s Colorado reports.
 The update’s **Moved the call** line identifies inputs that changed an amount, date or decision.
 
-**Afternoon update.** A second run at 17:17 MT, daily, writes the next ski day first, then whatever the
+**Afternoon update.** A second run, daily, starts writing once the 12 UTC ensembles are in (about 4:35 to 4:45 pm MT). It writes the next ski day first, then whatever the
 12 UTC runs changed. It lists which 12 UTC products arrived. The December 13 update still had the 00 UTC Utah plume.
 The [weekly season note](live/season-2026-27.md) tracks base, open terrain, availability and
 the remaining trips against which the next storm is judged.
