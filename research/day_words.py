@@ -6,12 +6,15 @@ STORM_SKI_DIR: a checkout of research-data's storm-ski/ (with rendezvous-bowl/ a
 pull reads the forecasts and prints counts, never a rating. score prints the reading.
 
 What each day is built from, as close to the live page as the archives allow:
-  snow      Alta: the Collins stake. Jackson: Rendezvous Bowl. Elsewhere: the morning report the case gives, else research-data stakes/ (6"+ only), else under 6".
+  snow      Alta: the Collins stake. Jackson: Rendezvous Bowl. Elsewhere: the morning report the case gives, else research-data stakes/ (6"+ only), else 0", so the
+            10"-in-two-mornings line and a dusting on yesterday's snow are mostly out of reach there. A day Alta's or the Bowl's record misses is left out.
   more      NBM's snow from 5 to 11 am, for the NWS grid's.
-  weather   NBM's 06z run of the day (11 pm the evening before), for the NWS grid, which is not archived: gust the most of 8 am, 11 am and 2 pm; cloud their mean;
+  weather   NBM's 06z run of the day (11 pm the evening before), for the NWS grid, which is not archived: gust the most of 8 am, 11 am and 2 pm (the live page
+            takes the most of two whole 6 h blocks, so this reads calmer); cloud their mean;
             temperature and wind the mean of 11 am and 2 pm; the snow falling from 5 am to 5 pm. No rain reading: nothing here is called ROUGH for rain.
   light     HRRR's direct sun by app_light.py's rule, from that 06z run, on the days with an account. The snow-words days use the cloud.
-  the air   HRRR's 700 mb temperature 6 h into the four runs before the morning, each weighted by its water in those hours (1 mm or more counts whole), and at 11 am.
+  the air   HRRR's 700 mb temperature 6 h into the four runs before the morning, each weighted by its water in those hours (1 mm or more counts whole), and at 11 am. Under 3" new,
+            the four runs before the morning before. The live page uses the European ensemble, and the report's own water where it gives one; neither is on file here.
 """
 import collections
 import concurrent.futures as cf
@@ -79,6 +82,27 @@ def six(url, run, f, var):
     return {c: float(v.flat[al.cell(lat, lon, c, p)]) for c, p in POINTS.items()}
 
 
+def falling_air(day):
+    """{time: {site: [700 mb C, weight]}} for the 24 h to the morning of `day`, and at 11 am."""
+    out, z = {}, lambda h, d: dt.datetime.combine(d, dt.time(h), UTC)
+    for run in (z(12, day - D1), z(18, day - D1), z(0, day), z(6, day), z(12, day)):
+        got = one(al.HRRR, run, 6, {"t": ("TMP", "700 mb")})
+        try:
+            wet = six(al.HRRR, run, 6, "APCP")
+        except Exception:  # noqa: BLE001
+            wet = {}
+        out[f"{run + 6 * H:%Y-%m-%dT%H:%MZ}"] = {c: [got["t"][c] - 273.15, min(1, wet[c])] for c in POINTS} if got and wet else {}
+    return out
+
+
+def fetch_before(job):
+    """The same air a day earlier, for a day that skis the snow of the report before."""
+    day, cache = job
+    path = cache / f"{day}.before.json"
+    if not path.exists():
+        path.write_text(json.dumps(falling_air(day - D1)))
+
+
 def fetch(job):
     """One day's forecasts at every site, kept in the cache."""
     day, sun, cache = job
@@ -101,14 +125,7 @@ def fetch(job):
                 out["snow"][str(f)] = six(NBM, z(6), f, "ASNOW")
             except Exception as e:  # noqa: BLE001
                 print(day, f, "NBM snow", e, file=sys.stderr)
-        out["air"] = {}
-        for run in (z(12, day - D1), z(18, day - D1), z(0), z(6), z(12)):
-            got = one(al.HRRR, run, 6, {"t": ("TMP", "700 mb")})
-            try:
-                wet = six(al.HRRR, run, 6, "APCP")
-            except Exception:  # noqa: BLE001
-                wet = {}
-            out["air"][f"{run + 6 * H:%Y-%m-%dT%H:%MZ}"] = {c: [got["t"][c] - 273.15, min(1, wet[c])] for c in POINTS} if got and wet else {}
+        out["air"] = falling_air(day)
     if sun:
         hours = [dt.datetime(day.year, day.month, day.day, h, tzinfo=al.MT).astimezone(UTC) for h in al.HOURS]
         got = [one(al.HRRR, z(6), (t - z(6)) // H, al.FIELDS) for t in hours]
@@ -123,8 +140,24 @@ def pull(work, cache):
     print(f"{len(accounts())} days with an account ({len(told)} dates), {len(snow_words(work))} days with snow words, {len(days)} dates to read")
     with cf.ProcessPoolExecutor(4) as pool:
         list(pool.map(fetch, [(d, d in told, cache) for d in days]))
-    held = [json.loads(p.read_text()) for p in cache.glob("*.json")]
+        look = inches(work)
+        old = {r["day"] for r in accounts() if yesterdays(look, r["site"], r["day"], r["snow_report_in"])} | {d for c, d in snow_words(work) if yesterdays(look, c, d)}
+        list(pool.map(fetch_before, [(d, cache) for d in sorted(old)]))
+    held = [json.loads(p.read_text()) for p in cache.glob("????-??-??.json")]
     print(f"{len(held)} dates held; whole weather on {sum(all(x['nbm'].values()) and len(x['snow']) == 2 and all(x['snow'].values()) for x in held)}, whole air on {sum(all(x['air'].values()) for x in held)}")
+
+
+def inches(work):
+    """f(site, day, the case's own number or None): the morning report, None where Alta's or the Bowl's record misses the day."""
+    import storm_ski as ss
+    snow = {c: {d: v[0] for d, v in days.items()} for c, days in ss.load_snow(work).items()}
+    stakes = {(r["resort"], r["date"]): float(r["reported_snow_in"]) for r in rows(work.resolve().parent / "stakes" / "resort_days_6in.csv")}
+    return lambda site, day, said=None: snow[site].get(day) if site in snow else float(said) if said else stakes.get((STAKES[site], day.isoformat()), 0)
+
+
+def yesterdays(look, site, day, said=None):
+    """Is the snow skied that day the report before's? (app_data.new_snow())"""
+    return (look(site, day, said) or 0) < 3 and bool(look(site, day - D1))
 
 
 def words_of(site, day, snow, cache, account):
@@ -143,8 +176,13 @@ def words_of(site, day, snow, cache, account):
     light = light and {"kind": light[0], "says": light[1]}
     a, b = snow
     air = {t: c[site] for t, c in x["air"].items() if c}
-    top = day if (a or 0) >= 3 or not b else day - D1
-    s = {"in": a, "before": b, "more": am, "heavy": ad.heavy(top, air, None, day) if top == day else None}
+    if a is None or b is None:
+        return None
+    top = day if a >= 3 or not b else day - D1
+    if top != day:
+        before = cache / f"{day}.before.json"
+        air = {t: c[site] for t, c in json.loads(before.read_text()).items() if c} | {t: c for t, c in air.items() if t[11:13] == "18" and t[:10] == str(day)}
+    s = {"in": a, "before": b, "more": am, "heavy": ad.heavy(top, air, None, day)}
     return {"new": ad.tag(sky, gust, feel, am + pm, False, light, s), "old": ad.tag(sky, gust, feel, am + pm, False, light), "in": ad.powder(s)[0], "gust": gust, "feel": feel, "snow": s}
 
 
@@ -175,22 +213,15 @@ def spread(got, *keys):
 
 
 def score(work, cache):
-    import storm_ski as ss
-    snow = {c: {d: v[0] for d, v in days.items()} for c, days in ss.load_snow(work).items()}
-    stakes = {(r["resort"], r["date"]): float(r["reported_snow_in"]) for r in rows(work.resolve().parent / "stakes" / "resort_days_6in.csv")}
-
-    def inches(site, day, said=None):
-        if site in snow:
-            return snow[site].get(day)
-        return float(said) if said else stakes.get((STAKES.get(site), day.isoformat()), 0)
+    look = inches(work)
 
     def table(title, days, account):
         got, holes = [], 0
         for r in days:
-            w = words_of(r["site"], r["day"], (inches(r["site"], r["day"], r.get("snow_report_in")), inches(r["site"], r["day"] - D1)), cache, account)
+            w = words_of(r["site"], r["day"], (look(r["site"], r["day"], r.get("snow_report_in")), look(r["site"], r["day"] - D1)), cache, account)
             holes += w is None
             got += [r | w] if w else []
-        print(f"\n{title}: {len(got)} days ({holes} left out for a hole in the archives)")
+        print(f"\n{title}: {len(got)} days ({holes} left out for a hole in the records)")
         for which in ("new", "old"):
             by = {k: [g["rating"] for g in got if g[which][0] == k] for k in RANK}
             print(f"  {which}: " + "; ".join(f"{k} {len(v)} days, average {sum(v) / len(v):.1f}" if v else f"{k} none" for k, v in reversed(by.items())))

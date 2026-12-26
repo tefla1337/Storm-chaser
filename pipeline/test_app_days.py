@@ -65,6 +65,14 @@ def test_new_snow_is_weighed_against_the_weather():
     assert word(10, sky=100) == word(10, sky=100, gust=35) == "good" and word(10, sky=100, gust=35, feel=0) == "ok"                   # deep gives one back, never "great"
     assert word(6, gust=45) == word(6, feel=-18) == word(20, gust=45) == word(20, gust=45, sky=100) == "ok"                           # lifts on hold: OK at best
     assert word(6, gust=45, sky=100) == word(20, gust=45, sky=100, heavy=True) == word(30, rain=True) == "rough"
+    assert word(20, gust=45, sky=100, feel=-20) == word(10, sky=100, heavy=True) == "ok" and word(20, heavy=True) == "good" and word(10, sky=100, heavy=True, gust=35) == "rough"  # deep and dry is never rough; deep and heavy earns nothing
+    good = {w: i for i, w in enumerate(ad.WORDS)}
+    for sky in (20, 60, 100):                                                                                                       # more snow never makes a day worse, nor does new snow at all
+        for gust in (10, 32, 35, 45):
+            for feel in (20, 2, 0, -18):
+                for heavy in (True, False):
+                    got = [good[word(n, sky=sky, gust=gust, feel=feel, heavy=heavy)] for n in (0, 5, 6, 10, 20)]
+                    assert got == sorted(got, reverse=True), (sky, gust, feel, heavy, got)
     assert word(5, sky=100, gust=35) == word(3, sky=100, gust=35) == "rough" and word(5) == "good" and word(5, heavy=True) == "good"   # under 6" the old rule
     assert word(5.4) == "good" and word(5.5) == word(4, more=1.6) == "great" and t(4, more=1.6)[1][0] == '4" new, 2" more by 11 am'
     assert t(1, before=9) == ("great", ['1" new on 9" the day before', "dry snow", "sunny"]) and word(1, before=8) == "good"
@@ -77,7 +85,7 @@ def test_what_to_ski_only_on_powder_days_that_need_it():
     s = lambda n: {"in": n, "before": 0, "more": 0}
     assert ad.where("CLN", 10, ["flat light likely"], s(8)).startswith("Flat light: ski the trees off Gad 2")
     assert ad.where("JHRV", 36, ["flat light likely"], s(8)).startswith("Flat light and wind: ski the Alta Chutes")
-    assert "Saratoga" in ad.where("JHRV", 50, ["sunny"], s(8)) and ad.where("JHRV", 36, ["sunny"], s(8)).startswith("Wind: ")
+    assert "Saratoga" in ad.where("JHRV", 50, ["sunny"], s(8)) and "Gad" not in ad.where("CLN", 50, ["sunny"], s(8)) and "If wind holds" in ad.where("JHRV", 36, ["sunny"], s(8)) and ad.where("JHRV", 36, ["sunny"], s(8)).startswith("Wind: ")
     assert ad.where("CLN", 10, ["sunny"], s(8)) is ad.where("CLN", 50, ["cloudy"], s(3)) is ad.where("CLN", 50, ["rain"], s(8)) is ad.where("CLN", 9, ["flat light after about noon"], s(8)) is None
     assert set(ad.TREES) == {s["code"] for s in json.loads((HERE / "flow.json").read_text())["sites"]}
 

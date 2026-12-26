@@ -561,6 +561,8 @@ def models(git, runs, now, problems, maps):
                 for f, x in zip(j["frames"], v):
                     if f["morning"] > today.isoformat():
                         put(c, f["morning"], nbm=x)
+                    elif f["morning"] == today.isoformat():
+                        out[c]["this_morning"] = x          # for new_snow() until the report is in
             for c, v in j.get("steps", {}).items():         # not in a file made before Dec 24 2026
                 out[c]["nbm6"] = {"from": j["from"], "in": v}
 
@@ -669,13 +671,12 @@ AIR_RUNS = 6                            # European runs read back for the air wh
 
 
 def air(git, sites):
-    """{site: {time (Z): (700 mb C, share of members with 1 mm+)}}, each time from the newest European ensemble run that has it, where 700 mb is over the model's ground."""
+    """{site: {time (Z): (700 mb C, share of members with 1 mm+)}}, each time from the newest European ensemble run that has it. Also where 700 mb is under the model's ground: app_days.py says why."""
     out = {c: {} for c in sites}
     for p in git.newest("flow", "runs/ecmwf_ifs025_ensemble", AIR_RUNS):
         for c, s in json.loads(git.read("flow", p))["sites"].items():
             if c in out:
-                out[c].update({x["valid"]: (x["temp"][1], x["wet"]) for x in s["steps"] if x["temp"][1] is not None and x["wet"] is not None
-                               and (x.get("z700") or 0) >= SITES[c]["grid_m"]["ecmwf_ifs025_ensemble"]})
+                out[c].update({x["valid"]: (x["temp"][1], x["wet"]) for x in s["steps"] if x["temp"][1] is not None and x["wet"] is not None})
     return out
 
 
@@ -872,7 +873,7 @@ def build(main, git, now, maps, online=True):
         problems.append({"what": "some NWS weather alerts", "why": "no answer for " + ", ".join(n for r, v in data["alertsMissed"].items() for n in ([r] if v is True else v))})
     part("the air the snow falls through", lambda: air(git, m), {})
     skies = data.pop("the air the snow falls through")
-    part("new snow by day", lambda: {c: new_snow((data["fell"].get(c) or {}).get("days", []), calls.get(c, []), x["mornings"], skies.get(c, {})) for c, x in m.items()}, {})
+    part("new snow by day", lambda: {c: new_snow((data["fell"].get(c) or {}).get("days", []), calls.get(c, []), [{"d": today.isoformat(), "nbm": x.pop("this_morning", None)}] + x["mornings"], skies.get(c, {})) for c, x in m.items()}, {})
     fresh_snow = data.pop("new snow by day")
     for c, x in m.items():
         x["days"] = days.weather(x.get("steps") or [], nxt, light and light["days"].get(c), fresh_snow.get(c), c)

@@ -3,7 +3,7 @@ weather alerts on the way. Used by app_data.py; standard library only (snow_by_p
 
 A SKI-DAY READ, NOT A CHASE CALL. A day's word says how good the skiing should be for someone already there. Our GO / WATCH / SKIP comes only from
 live/decisions.csv. New snow counts since Dec 26 2026 (Aybars: calling 12" on a cold morning "only okay because of patchy light is crazy"; with 2 or 3
-inches he does mind flat light); before that the word was about the weather alone. The rule for new snow, why, and how it did: research/PLAN.md section 51.
+inches he does mind flat light); before that the word was about the weather alone. The rule for new snow, why, and how it did: research/PLAN.md section 53.
 
 THE WEATHER. From the NWS forecast grid at the resort's forecast point, the two 6 h steps that start at 12Z and 18Z (5 am to 5 pm MST, 6 to 6 in summer time):
   sky     mean cloud cover of the last three of the four 3 h blocks (8 am to 5 pm MST), in the NWS's own words for it: sunny up to 3/8
@@ -15,13 +15,14 @@ THE WEATHER. From the NWS forecast grid at the resort's forecast point, the two 
           Where app_light.py has a reading of HRRR's direct sun for the day (today and usually the next one or two), that decides both this
           and "enough sun" for a quiet day's GOOD, and its words stand in for the sky's: it sees thin cloud from thick, which cloud cover can't.
 
-THE SNOW. new = the morning report's inches, plus what the NWS grid adds from 5 to 11 am. The report's inches are the resort's once it is in, else our own
-number's part for that morning (day_split.by_morning()), else NBM's. Both in whole inches when added.
+THE SNOW. new = the morning report's inches plus what the NWS grid adds from 5 to 11 am, the sum to the nearest inch. The report's inches are the resort's
+once it is in, else our own number's part for that morning (day_split.by_morning()), else NBM's.
   powder  6"+ new (Aybars's bar for a drive), or 10"+ on the last two reports together: a clearing day after a storm.
   deep    10"+ new.
   heavy   on a powder day only: under 11 inches of snow per inch of water where the report gives the water; else the snow of the 24 h to that morning falls
           with the air at 700 mb (about 10,000 ft) warmer than -7.5 C (European ensemble, each 6 h counted by its share of wet members); or that air is
-          -3 C or warmer at 11 am. Not known, not counted.
+          -3 C or warmer at 11 am. With under 3" on the report it is the snow of the report before that is judged. Not known, not counted. In Colorado
+          700 mb lies near or under the model's smoothed ground, so its temperature there is partly worked out by the model, not forecast.
 
 A QUIET DAY, under 6 inches (fixed Dec 22 2026; the word GOOD was "nice" until Dec 26, nothing else changed):
   ROUGH   gusts of 45 mph or more (about where the NWS issues a wind advisory, and where exposed lifts start to go on hold); or feels
@@ -30,8 +31,9 @@ A QUIET DAY, under 6 inches (fixed Dec 22 2026; the word GOOD was "nice" until D
   GOOD    sunny or partly sunny up to half cloud (50%), or a "good light" reading; gusts under 30, feels 5 F or warmer.
   OK      everything else. Reasons are listed for every word.
 A POWDER DAY starts at GREAT and each trouble takes a step off: flat light (here also when only the morning is flat, since he skis about 9 to 1), gusts of
-35+, feels 0 F or colder, heavy snow. Gusts of 45+ and -18 F or colder take two each, and leave OK at best. Deep snow gives one step back, but GREAT needs a
-day with no trouble at all. GREAT, GOOD, OK, then ROUGH. Rain is ROUGH whatever fell.
+35+, feels 0 F or colder, heavy snow. Gusts of 45+ and -18 F or colder take two each, and leave OK at best. Deep snow that isn't heavy gives one step back and
+is never under OK, but GREAT needs a day with no trouble at all. GREAT, GOOD, OK, then ROUGH. Rain is ROUGH whatever fell. No powder day gets a worse word
+than its weather alone would.
 WHAT TO SKI: on a powder day with flat light or gusts of 35+, one line that names the resort's trees (TREES).
 A day missing any of the weather's numbers has no word. The flat-light line
 was checked against measured sunshine and kept: research/cloud_line_check.py.
@@ -63,12 +65,12 @@ SWITCH_H, AHEAD = 11, 7
 POWDER, DEEP, TWO_DAYS = 6, 10, 10       # inches
 HEAVY_RATIO, HEAVY_C, WARM_C = 11, -7.5, -3
 WORDS = ("great", "good", "ok", "rough")
-# where the trees are, by resort: Aybars's own (Snowbird, Jackson's Alta Chutes, Wildcat: playbook/sites/), else trip reports and guides read Dec 26 2026 (PLAN section 51)
+# where the trees are, by resort: Aybars's own (Snowbird, Jackson's Alta Chutes, Wildcat: playbook/sites/), else trip reports and guides read Dec 26 2026 (PLAN section 53). None of it knows what is open
 TREES = {
     "CLN": "the trees off Gad 2 at Snowbird (S.T.H.), or Wildcat at Alta", "JHRV": "the Alta Chutes off Sublette, with trees on both sides",
     "GTFM": "the trees", "STORM": "Shadows and Closet, the trees off Sundown", "CABTP": "the trees on the Mary Jane side", "CO070": "17 Glade and the trees lower down",
-    "SCEC2": "the trees off the Beavers lift, since most of A-Basin is open", "SMASS": "the trees; at Highlands, Hyde Park and Canopy Cruiser"}
-LOW = {"JHRV": "Saratoga Bowl and the trees off Apres Vous"}       # where the usual trees hang off a lift that wind holds
+    "SCEC2": "the trees off the Beavers lift (most of A-Basin is above the trees)", "SMASS": "the trees; at Highlands, Hyde Park and Canopy Cruiser"}
+LOW = {"JHRV": "Saratoga Bowl and the trees off Apres Vous"}       # less exposed to wind holds than the usual trees; no other resort has one we could check
 ROUTES = {
     "colorado": {"name": "I-70 and US-40 from Denver", "status": ["COtrip", "https://www.cotrip.org"],
                  "points": {"Floyd Hill": (39.72, -105.43), "Eisenhower Tunnel": (39.68, -105.92), "Vail Pass": (39.53, -106.22),
@@ -103,7 +105,8 @@ def tag(sky, gust, feel, falling, rain, light=None, snow=None):
     snow = snow or {}
     new, pow_day, deep = powder(snow)
     word = "sunny" if sky <= SUNNY else "partly sunny" if sky <= PARTLY else "mostly cloudy" if sky <= MOSTLY else "cloudy"
-    flat = light["kind"] in (("flat", "am") if pow_day else ("flat",)) if light else word == "cloudy" or word == "mostly cloudy" and falling >= FALLING
+    flat_day = light["kind"] == "flat" if light else word == "cloudy" or word == "mostly cloudy" and falling >= FALLING
+    flat = flat_day or pow_day and bool(light) and light["kind"] == "am"
     sunny = light["kind"] == "good" if light else sky <= NICE_SKY
     why = []
     if pow_day:
@@ -118,15 +121,14 @@ def tag(sky, gust, feel, falling, rain, light=None, snow=None):
     if feel < NICE_FEEL:
         why.append("bitter cold" if feel <= BITTER else "very cold" if feel <= COLD else "cold")
     why.append(light["says"] if light else "flat light likely" if flat else word)
-    if pow_day:
+    alone = ("rough" if rain or gust >= VERY_WINDY or feel <= BITTER or flat_day and (gust >= WINDY or feel <= COLD)
+             else "good" if sunny and gust < NICE_GUST and feel >= NICE_FEEL else "ok")
+    if pow_day and not rain:
+        fluff = deep and not snow.get("heavy")
         off = [flat, 2 if gust >= VERY_WINDY else gust >= WINDY, 2 if feel <= BITTER else feel <= COLD, bool(snow.get("heavy"))]
-        steps = max(sum(off) - deep, min(1, sum(off)), 2 if 2 in off[1:3] else 0)
-        return "rough" if rain else WORDS[min(3, steps)], why
-    if rain or gust >= VERY_WINDY or feel <= BITTER or flat and (gust >= WINDY or feel <= COLD):
-        return "rough", why
-    if sunny and gust < NICE_GUST and feel >= NICE_FEEL:
-        return "good", why
-    return "ok", why
+        steps = max(sum(off) - fluff, min(1, sum(off)), 2 if 2 in off[1:3] else 0)
+        return WORDS[min(steps, 2 if fluff else 3, WORDS.index(alone))], why
+    return alone, why
 
 
 def where(code, gust, why, snow):
@@ -135,8 +137,9 @@ def where(code, gust, why, snow):
     if not powder(snow or {})[1] or "rain" in why or not (flat or gust >= WINDY):
         return None
     if gust >= VERY_WINDY:
-        return f"Upper lifts may be on hold, so plan on staying low: {LOW.get(code) or TREES[code]}."
-    return f"{'Flat light and wind' if flat and gust >= WINDY else 'Flat light' if flat else 'Wind'}: ski {TREES[code]}."
+        return f"Upper lifts may be on hold. Plan on {LOW.get(code) or 'the lower lifts and the trees'}, if open."
+    back = f". If wind holds that lift: {LOW[code]}" if gust >= WINDY and code in LOW else ""
+    return f"{'Flat light and wind' if flat and gust >= WINDY else 'Flat light' if flat else 'Wind'}: ski {TREES[code]}, once open{back}."
 
 
 def heavy(day, steps, ratio=None, ski=None):
