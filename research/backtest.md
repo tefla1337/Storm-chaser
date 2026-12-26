@@ -564,7 +564,7 @@ stake: said 6"+ at day 1, 86% reached 6" (n=102) against 90% (n=108).
    short range]`. The advantage isn't established on 3"+ days or at the Collins stake." By the ladder this could support `working` for that narrow sentence only; the
    "much less reliable", RRFS and total-water halves stay as they are.
 2. **No card on HRRR's snowfall number at the Colorado resorts.** It is the result most likely to matter for a day trip and it
-   is a description: 2025–26 is thin in every 6"+ cell. The April retest was dropped Dec 26 2026 (PLAN §6); a brief may
+   is a description: 2025–26 is thin in every 6"+ cell. Retest when 2026–27 is in the archive (April); until then a brief may
    say "HRRR's snowfall ran high at A-Basin and Copper in five earlier seasons", never apply a correction.
 3. **Pull the 18z runs** so the night-before window exists: it is the question the section was added for, and nothing here
    answers it. Cost not measured.
@@ -4601,7 +4601,7 @@ Six winters of past forecasts, storm totals of 2 or 3 mornings, first due 3 to 8
 **Alta**
 - **A near tie by the miss, not a proven one.** The range had to stay above -5% to count as "as close"; it reaches -7.4%. It reads "not settled" with Utah's level 5% lower or higher too.
 - **On average the corrected inches are right** (0.97 of what fell, where today's start holds 0.80), but a most likely number has to sit in the middle, and there the two are about equally off, on opposite sides.
-- **Warm storms are where it fails.** At -7 C or warmer 400 m above the stake (620 totals, 37 blocks), 26% of reports beat the corrected start (16 to 38), it held 1.44 times what fell, and it missed by 25% more than today's (4 to 45). Today's start ran 1.11 times what fell there. That mixes in November and December, which never get the tenth (worked out after the result): from January to April 10 today's start ran 1.03 with the tenth and 0.94 without, the corrected one 1.29 (380 totals, 26 blocks); in November and December, 1.24 and 1.74 (240, 17).
+- **Warm storms are where it fails.** At -7 C or warmer 400 m above the stake (620 totals, 37 blocks), 26% of reports beat the corrected start (16 to 38), it held 1.44 times what fell, and it missed by 25% more than today's (4 to 45). Today's start ran 1.11 times what fell there. That mixes in November and December, which never get the tenth (worked out after the result): from January to April 10 today's start ran 1.03 with the tenth and 0.94 without, the corrected one 1.29 (380 totals, 23 blocks); in November and December, 1.24 and 1.74 (240, 16).
 - **Without the warm storms** the reading would have been "Switch: as close" (+1.0%, -4.2 to 5.3). The rules don't allow that road: the main reading had to pass first. It is a lead, on winters now read.
 - **Averaged with NBM's own snow** (to 6 mornings out) the corrected start is a little closer, 3.6% (0.3 to 6.5), because NBM runs low at Alta and pulls both down: 64% and 57% of reports beat the two mixes. That was version 4 of NBM; today's is 5.
 - **It is the American that the correction hurts** (6.2% more miss, 0.8 to 12.2); the European alone gains by it (7.5%, 0.6 to 13.2), as its raw water runs far short.
