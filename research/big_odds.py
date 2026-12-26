@@ -7,6 +7,7 @@ Usage:
     big_odds.py counts DATA RUNS OLDER                 how many calls, and the five-member start beside the whole one on the six recent winters; opens no older report
     big_odds.py trial  DATA RUNS OLDER                 how often each answer comes up on invented reports: opens no report
     big_odds.py score  DATA RUNS OLDER OUT.md --reviewed
+    big_odds.py after  DATA RUNS OLDER OUT.md --reviewed      written after the result, no reading: what was put forward, at the size it would go live, on every winter read the same way
 
 DATA is a research-data checkout: our-start/, ensembles/daily/, backtest/obs/, rendezvous-bowl/, chase-bar/reforecast/ (REFORECAST). RUNS is a runs-<season> checkout with utah/<name>-fam. OLDER is what pull wrote.
 pull needs requests and eccodes; it reads about 55 GB from NOAA's public bucket and keeps 0.5 MB.
@@ -555,13 +556,54 @@ def score(data, runs, folder):
     return "\n".join(L)
 
 
+def after(data, runs, folder):
+    """What score put forward, at the numbers that would go live, on all winters read from five members alike. The older winters have no chart: today's start times what the chart's is of it on the recent ones, by storm temperature."""
+    levels, have = old_levels(data, runs), o.reports(data)
+    raw = {"older": older(data, folder, levels), "recent": recent(data, runs, levels), "recent, the whole start": recent(data, runs)}
+    kept = {g: Set({c: reported(asked(v), have[c]) for c, v in calls.items()}, 1) for g, calls in raw.items()}
+    whole = kept["recent, the whole start"]
+    ups = [(f, float(whole.chart["CLN"][q].sum() / whole.now["CLN"][q].sum())) for f in BANDS.values() for q in (f(whole.warm["CLN"]),)]
+    kinds = {"CLN": ("the chart", lambda s: s.now["CLN"] * sum(f(s.warm["CLN"]) * u for f, u in ups)), "JHRV": ("a lean of 3%, times 1.10", lambda s: 1.10 * s.middle["JHRV"] * lean(s.warm["JHRV"], -.03))}
+    L = ["# What was put forward, on every winter", "", "Script: `research/big_odds.py after`, written after section 46's result; it carries no reading. Winters weigh alike and are redrawn whole. At Alta the chart is a stand-in: today's start times " + ", ".join(f"{u:.2f} ({k})" for k, (_, u) in zip(BANDS, ups)) + ".", "",
+         "| | Winters | Odds score against today's | Better in | 12\"+: today said / it would say / came | 18\"+ | Average miss, today's / it | Over the top / under the bottom, today's | it |", "|" + "---|" * 9]
+    for c, name in o.PLACES.items():
+        for what, groups in (("older", ["older"]), ("recent, five members", ["recent"]), ("all, five members", ["older", "recent"]), ("recent, the whole start", ["recent, the whole start"])):
+            sets = [kept[g] for g in groups]
+            col = lambda f: np.concatenate([f(s) for s in sets])  # noqa: E731,B023
+            season, first, now, new, y = col(lambda s: s.season[c]), col(lambda s: s.first[c]), col(lambda s: s.now[c]), col(kinds[c][1]), col(lambda s: np.array([x.y for x in s.calls[c]]))
+            came = (y[:, None] >= LINES).astype(np.float32)
+            p, q = chances(new, first), chances(now, first)
+            weight = 1 / np.array([(season == s).sum() for s in season])
+            mean = lambda v: 100 * np.average(v, weights=weight)  # noqa: E731,B023
+            a, b = wrong(p, came) * weight, wrong(q, came) * weight
+            g, span = Whole(season, o.DRAWS).ratio(a, b)
+            better = sum(a[season == s].sum() < b[season == s].sum() for s in set(season))
+            miss = [mean(np.abs(np.floor(x + .5) - y)) / 100 for x in (now, new)]
+            ends = [f"{mean(y > hi):.0f}% / {mean(y < lo):.0f}%" for lo, _, hi in (spread(x, first) for x in (now, new))]
+            L.append(f"| {name}, {kinds[c][0]}: {what} | {len(set(season))} | {100 * (1 - g):+.1f}% ({100 * (1 - span[1]):.1f} to {100 * (1 - span[0]):.1f}) | {better} | " + " | ".join(f"{mean(q[:, i]):.0f}% / {mean(p[:, i]):.0f}% / {mean(came[:, i]):.0f}%" for i in (0, 1)) + f" | {miss[0]:.2f}\" / {miss[1]:.2f}\" | {ends[0]} | {ends[1]} |")
+    L += ["", "## Every window, big or small: the start over what fell", "", "Utah's middle, no January tenth, from five members.", "", "| | All | " + " | ".join(BANDS) + " | Lowest, middle, highest winter |", "|" + "---|" * 6]
+    for c, name in o.PLACES.items():
+        for g in ("older", "recent"):
+            v = reported(raw[g][c], have[c])
+            m, y, w, season = (np.array([getattr(x, k) for x in v]) for k in ("middle", "y", "warm", "season"))
+            by = [m[season == s].sum() / y[season == s].sum() for s in set(season)]
+            L.append(f"| {name}, {g} | {m.sum() / y.sum():.2f} | " + " | ".join(f"{m[f(w)].sum() / y[f(w)].sum():.2f}" for f in BANDS.values()) + " | " + ", ".join(f"{x:.2f}" for x in np.percentile(by, [0, 50, 100])) + " |")
+    L += ["", "## Winter by winter: 12\"+ said and came, today's start", "", "| Winter | " + " | ".join(o.PLACES.values()) + " |", "|---|---|---|"]
+    for g in ("older", "recent, the whole start"):
+        s = kept[g]
+        for w in sorted(set(s.season["JHRV"])):
+            cells = [(s.today[c][q, 0].mean(), np.mean([x.y >= LINES[0] for x, z in zip(s.calls[c], q) if z])) if (q := s.season[c] == w).any() else None for c in o.PLACES]
+            L.append(f"| {w}-{(w + 1) % 100:02d} | " + " | ".join(f"{100 * v[0]:.0f}% / {100 * v[1]:.0f}%" if v else "" for v in cells) + " |")
+    return "\n".join(L) + "\n"
+
+
 if __name__ == "__main__":
     a = sys.argv[1:]
     if len(a) >= 3 and a[0] == "pull":
         pull(pathlib.Path(a[1]), pathlib.Path(a[2]), [int(w) for w in a[3:]])
     elif len(a) == 4 and a[0] in ("counts", "trial"):
         globals()[a[0]](*map(pathlib.Path, a[1:]))
-    elif len(a) == 6 and a[0] == "score" and a[5] == "--reviewed":
-        pathlib.Path(a[4]).write_text(score(*map(pathlib.Path, a[1:4])))
+    elif len(a) == 6 and a[0] in ("score", "after") and a[5] == "--reviewed":
+        pathlib.Path(a[4]).write_text(globals()[a[0]](*map(pathlib.Path, a[1:4])))
     else:
         sys.exit(__doc__)
