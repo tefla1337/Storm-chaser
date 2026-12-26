@@ -1167,12 +1167,12 @@ ${daysOf(t)
     },
     /* v2: puts every member at the level of Utah's charts, where our own call starts, morning by morning: a member's snow times Utah's average for that model over
        this chart's. Mornings Utah's chart doesn't reach, or with next to nothing on them, take the ratio of the two totals. The AI ensemble has no line
-       there and takes the European's, as the deterministic run does. The older runs take the newest one's. sites: app.json's. */
-    level(sites) {
+       there and takes the European's, as the deterministic run does. The older runs take the newest one's. sites: app.json's. at: the places it is for. */
+    level(sites, at) {
       const t = runs[0],
         key = { European: "ecmwf", "European AI": "ecmwf", American: "gefs" },
         stepOf = (d) => Math.round((Date.parse(`${d}T12:00Z`) - Date.parse(t)) / STEP);
-      for (const c of Object.keys(PLACE)) {
+      for (const c of at) {
         const by = {};
         for (const n of ["European", "American"]) {
           const line = sites[c].cum?.[key[n]] || {},
@@ -1182,8 +1182,8 @@ ${daysOf(t)
               .map(([d, before, i]) => [d, Math.max(0, line[d][0] - before[0]), avg(n, t, c, i) - avg(n, t, c, i - 4)]),
             [u, w] = [1, 2].map((j) => both.reduce((s, x) => s + x[j], 0)),
             whole = w > 1 && u > 0 ? u / w : 1;
-          const at = Object.fromEntries(both.filter((x) => x[2] >= 0.5 && x[1] / x[2] > 0.4 && x[1] / x[2] < 2).map((x) => [x[0], x[1] / x[2]]));
-          by[key[n]] = (d) => at[d] ?? whole;
+          const each = Object.fromEntries(both.filter((x) => x[2] >= 0.5 && x[1] / x[2] > 0.4 && x[1] / x[2] < 2).map((x) => [x[0], x[1] / x[2]]));
+          by[key[n]] = (d) => each[d] ?? whole;
         }
         /* a running total, each 6 hours of it times its morning's factor */
         const scaled = (m, k, start) => {

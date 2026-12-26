@@ -83,8 +83,11 @@ function line(c) {
 }
 /* One morning of that line: the number every other place on the page shows for it. */
 const coming = (c, d) => line(c).find((x) => x.d === d && x.v != null);
-/* One number for one model at one place. Alta and Jackson have the 15-day ensembles member by member, set to the level of Utah's charts (PLUME.level); their
-   averages stand in every table and chart, so all of them say what the violins say, past the last morning Utah's chart was read for too. */
+/* Where the 15-day ensembles are set to the level of Utah's charts, which our own number starts from. On six winters their ranges held up better that way at Jackson.
+   At Alta they didn't (one storm in four beat the top of the possible range), so its water stays set to what falls there. */
+const LEVELED = ["JHRV"];
+/* One number for one model at one place. Alta and Jackson have the 15-day ensembles member by member; their averages stand in every table and chart, so all of
+   them say what the violins say. */
 function oneNumber() {
   if (!PLUME) return;
   const t = PLUME.runs[0],
@@ -269,7 +272,7 @@ function storm(id) {
       el.innerHTML = `<div class="two">${Object.entries(PLUME.PLACE)
         .map(([c, name]) => {
           const k = s.calls.find((x) => x.site === c)?.call;
-          return `<div class="far"><h3>${name}</h3><p>${k ? `Our number: <b>${g(k.ml)}"</b>, likely ${k.band ? `${g(k.band[0])}–${g(k.band[1])}"` : "not given"}.` : "We have no number here for this storm."} The models: likely <b>${PLUME.end(t, c, 0.25)}–${PLUME.end(t, c, 0.75)}"</b>.</p>${PLUME.bars(t, c, low, top, step)}${PLUME.trends(t, c)}</div>`;
+          return `<div class="far"><h3>${name}</h3><p>${k ? `Our number: <b>${g(k.ml)}"</b>, likely ${k.band ? `${g(k.band[0])}–${g(k.band[1])}"` : "not given"}.` : "We have no number here for this storm."} The models: likely <b>${PLUME.end(t, c, 0.25)}–${PLUME.end(t, c, 0.75)}"</b>.${c === "CLN" && k ? " Ours can sit lower: it starts from Utah's charts, which count less snow at Alta than these do." : ""}</p>${PLUME.bars(t, c, low, top, step)}${PLUME.trends(t, c)}</div>`;
         })
         .join("")}</div>`;
     };
@@ -426,7 +429,7 @@ function ens(id) {
         read = D.overview.plume;
       el.innerHTML = `<div class="runs"></div><div class="two">${Object.entries(P.PLACE)
         .map(
-          ([c, name]) => `<div class="far"><h3>${name}</h3><p>Likely <b>${P.end(t, c, 0.25)} to ${P.end(t, c, 0.75)}"</b> by ${wd(last)} ${md(last)}, average ${Math.round(P.all(t, c, P.LAST))}".</p>
+          ([c, name]) => `<div class="far"><h3>${name}</h3><p>Likely <b>${P.end(t, c, 0.25)} to ${P.end(t, c, 0.75)}"</b> by ${wd(last)} ${md(last)}, average ${Math.round(P.all(t, c, P.LAST))}".${LEVELED.includes(c) ? "" : ` A normal 15 days in winter brings about ${P.r.places[c].usual}".`}</p>
   <p class="cap">15-day total, model by model</p>${P.bars(t, c, low, top, step)}
   <p class="cap">New snow on each morning's report, average of the three ensembles, possible range below. Adds up to ${Math.round(P.all(t, c, P.LAST))}"</p>${P.boxes(t, c)}
   <p class="cap">When it adds up, average of each ensemble</p>${P.adding(t, c, top, step)}${P.trends(t, c)}</div>`,
@@ -634,16 +637,16 @@ const NUMBERS = [
   ["Our call", "Written twice a day, split over its mornings by when NBM and the NWS have the snow falling", "Yes, by us", "First on every page. Where we have none, the page says none."],
   ["NBM", "Its own snow, from its own ratio", "No", "Kept. It stands in only where we have no number, always outlined. The second NBM amount from another run, under the next ski day, is gone."],
   ["NWS", "The forecast office's own snow", "By the office", "Kept, in the model tables and on each mountain's page."],
-  ["European and American averages from Utah's charts", "Utah's snow ratio on the model's water", "No", "The one level for both models, at every mountain, and the one our own number starts from."],
-  ["European, European AI and American, 15 days", "Utah's snow ratio, member by member", "In the live app, up to what falls at the gauges", "Kept, every member a dot, but set to the level of Utah's charts, so the average is the same number everywhere."],
-  ["European high-resolution run on the violins", "Same as the members", "The same way", "Kept, inside the European's own row, at the same level."],
+  ["European and American averages from Utah's charts", "Utah's snow ratio on the model's water", "No", "Everywhere but Alta. Our own number starts from them."],
+  ["European, European AI and American, 15 days", "Utah's snow ratio, member by member", "In the live app, up to what falls at the gauges", "Kept, every member a dot. At Jackson they are set to the level of Utah's charts, which held up better there over six winters. At Alta the corrected ones did."],
+  ["European high-resolution run on the violins", "Same as the members", "The same way", "Kept, inside the European's own row."],
   ["Total snow map and the table under it", "Utah's ratio and Kuchera's, side by side, with a corrected line under each", "Both at once", "The table and Kuchera are gone. The map is in Explore only, marked as the raw model."],
   ["HRRR and Utah's RRFS", "HRRR's own snow; Utah's ratio for RRFS", "No", "Next 24 hours only."],
   ["Model amounts quoted in our written words", "Whatever run we read that day", "No", "Left out. They were out of step with the charts within hours."],
 ];
 const thinking = () => `<section class="band head"><h1>What changed in this round</h1><div class="lead"><p>One model, one number. At any mountain, for the same mornings, each model says the same thing on every page. When two models differ now, it is nearly always the weather they disagree on.</p></div></section>
   <section class="band tight"><h2>Every snow number, and what became of it</h2><div class="scroll"><table class="tbl nums"><thead><tr><th>Number in the live app</th><th>How it becomes inches</th><th>Corrected?</th><th>Here</th></tr></thead><tbody>${NUMBERS.map(([a, b, c, d]) => `<tr><td><b>${a}</b></td><td>${b}</td><td>${c}</td><td>${d}</td></tr>`).join("")}</tbody></table></div></section>
-  <section class="band panel two"><div class="md"><h2>What still doesn't line up</h2><ul><li><strong>These models run about a fifth low on average.</strong> The corrected numbers were right on average at Alta but no closer storm by storm, and far too high in warm storms, so the models here match our call instead. Read them against each other, not against a normal winter's snow.</li><li><strong>NBM and the NWS bring their own inches.</strong> We can't redo them with the same ratio, so a small part of any gap with them is how they count snow.</li></ul></div>
+  <section class="band panel two"><div class="md"><h2>What still doesn't line up</h2><ul><li><strong>Our call and the European can sit far apart at Alta.</strong> Ours starts from Utah's charts and the European's dots are set to what falls there. For January 2–3 that is 14" against 24". We tested moving either one to match the other. Our call got no closer, and the dots' ranges got worse.</li><li><strong>NBM and the NWS bring their own inches.</strong> We can't redo them with the same ratio, so a small part of any gap with them is how they count snow.</li><li><strong>Jackson's models run a little low on average,</strong> and Colorado's haven't been checked. Read them against each other, not against a normal winter.</li></ul></div>
   <div class="md"><h2>Smaller things</h2><ul><li><strong>One clock.</strong> The 15-day charts used to count midnight to midnight. They now count to the 5 am report, like the rest.</li><li><strong>New snow on the week's grid</strong> is our number when we have one. It used to be NBM's.</li><li><strong>A storm already under way</strong> counts what has been reported. Jackson's 10" has 2" on the ground and 8" to come. The live app does this now too.</li><li><strong>One color a model.</strong> The NWS and the European AI shared one.</li></ul><h3>Not live yet</h3><p>This is a snapshot of one evening. The short words for each storm were cut by hand from the update. If you like this, the written update would have to make them.</p></div></section>`;
 
 /* ---- start ---- */
@@ -706,7 +709,7 @@ new MutationObserver(redraw).observe(document.documentElement, { attributeFilter
     SEASON = season;
     ALTA = alta;
     PLUME = plume;
-    PLUME?.level(D.sites);
+    PLUME?.level(D.sites, LEVELED);
     oneNumber();
     $("#asof").textContent = `Snapshot from ${mt(D.made, { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })}`;
     $("#foot").innerHTML = `<p>An experiment, not the live app: a snapshot from ${mt(D.made, { weekday: "long", month: "long", day: "numeric", hour: "numeric", minute: "2-digit" })} that doesn't update. <a href="#thinking">What changed in this round</a></p>
