@@ -58,6 +58,8 @@ check(list(s.storms(a)) == [True, False], "a storm run is 3 inches by the run in
 gone = np.zeros((2, 10))
 gone[0, 0] = np.nan
 check(list(s.side(None, a, gone)[3]) == [True, False] and s.side(None, a, gone)[1][0, 0] == 0, "a storm run stays one when its big morning has no report, and that morning counts for neither side")
+gone[0, :5] = np.nan
+check(not s.side(None, a, gone)[3].any(), "a storm run with no report in five mornings is not counted as a perfect forecast")
 
 
 # --- whole readings, invented

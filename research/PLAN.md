@@ -2982,7 +2982,7 @@ That was water at gauges, two of them well off the resort, and never inches of s
 - **Which mornings are missing matters.** If big ones go missing more often, R comes out too low; small ones, too high (the reviewer's trial: 0.84 to 0.88 and 1.02 to 1.07 where it should be 1). `counts` prints the share without a report by the map's own snow that morning. Where the 3"+ share differs from the under-1" share by 15 points or more in the same direction in both winters, the reading says which way R leans. It changes no label.
 
 **What is compared.** Morning k is the 24 h ending 5 am MST, k days after the run's date. **R = reported inches over the map's inches,** both only on mornings with a report. Over 1, the map reads low.
-- **Storm R (the main number):** all runs whose own first five mornings come to 3"+, counted before any morning is blanked for want of a report. That is when anyone reads the table, and the run picks them, never the report. Mornings 1 to 5 together.
+- **Storm R (the main number):** all runs whose own first five mornings come to 3"+, counted before any morning is blanked for want of a report. That is when anyone reads the table, and the run picks them, never the report. Mornings 1 to 5 together. A run in the season's last five days is picked on the mornings up to the last report; a storm run with no report at all is out.
 - **Whole-season R:** every run, dry ones too. It says if the run is short of snow at all; Storm R can be lower, because a forecast of a storm is sometimes wrong.
 - Both winters count half each (the geometric mean). Range: 95%, whole 10-day blocks of runs redrawn within each winter, 10,000 times, seed 20261227.
 
@@ -3003,7 +3003,7 @@ The plain average miss favors low numbers, since big days are rare: on invented 
 | Reads low, and the factor helps | "About X\"" under that resort, as Alta and Jackson have. At Steamboat it says "mid-mountain; the top usually gets more" |
 | Reads low, factor doesn't help | No number; the words say it reads low and that a single factor didn't fix it |
 | Reads high (not Steamboat) | No number is lowered here; the words say so, about storms |
-| Not decided, too thin, dates | No number; the words say it isn't settled there. "Colorado runs low too" stays only where this supports it |
+| Not decided, too thin, dates, or Steamboat reading high | No number; the words say it isn't settled there. "Colorado runs low too" stays only where this supports it |
 
 **Printed beside, no verdict:** R for each of mornings 1 to 5; next-morning totals; Kuchera's ratio; the average Utah ratio; December to March alone; runs of 6"+; and this fall's reports (Nov 14 to Dec 15 2026), the only ones on the model version now live (50r1).
 **That last one can neither give nor take away a raise:** it is a month. If a raise is live, it is read again on this winter's 50r1 runs by these rules after Apr 15 2027, and comes off any resort that no longer reads low over the season.
@@ -3018,9 +3018,9 @@ Nearly-right temperatures make the ratio here a little better than the map's own
 |---|---|---|---|
 | 0.8 | 0 | 50 to 79 | |
 | 1.0 | 0 | 6 to 14 | |
-| 1.1 | 0 to 1 | 1 to 5 | |
+| 1.1 | 0 to 1 | 0 to 5 | |
 | 1.25 | 5 to 15 | 0 | 1.30 to 1.45 |
-| 1.5 | 34 to 60 | 0 | 1.45 to 1.50 |
+| 1.5 | 34 to 60 | 0 | 1.45 to 1.52 |
 | 1.8 | 71 to 88 | 0 | 1.60 to 1.75 |
 | 1.6 one winter, 1.0 the other | 1 to 6 | 0 | 1.40 to 1.60 |
 

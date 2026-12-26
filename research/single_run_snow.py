@@ -280,9 +280,9 @@ def date_check(run, rep, runs):
 
 
 def side(runs, run, rep):
-    """What read() takes of one winter."""
-    x, y, _ = paired(run, rep)
-    return runs, x, y, storms(run)
+    """What read() takes of one winter. A storm run with no report at all in its first five mornings has nothing to miss, so it is out."""
+    x, y, ok = paired(run, rep)
+    return runs, x, y, storms(run) & ok[:, :5].any(1)
 
 
 def gate(run, rep, runs):
@@ -411,7 +411,8 @@ def score(data, path):
             L.append(f"| {SITES[c]} | **{stop[c]}** | | | | | | | |")
             continue
         o = read(sides, LATE[c])
-        L.append(f"| {SITES[c]} | **{o['label']}** | {o['storm'][a]:.2f} / {o['storm'][b]:.2f} | {o['storm']['both']:.2f}, {o['storm']['range'][0]:.2f} to {o['storm']['range'][1]:.2f} | "
+        name = "Not settled (reads high at mid-mountain)" if (c, o["label"]) == ("STORM", "Reads high") else o["label"]
+        L.append(f"| {SITES[c]} | **{name}** | {o['storm'][a]:.2f} / {o['storm'][b]:.2f} | {o['storm']['both']:.2f}, {o['storm']['range'][0]:.2f} to {o['storm']['range'][1]:.2f} | "
                  f"{o['all'][a]:.2f} / {o['all'][b]:.2f}, {o['all']['both']:.2f} ({o['all']['range'][0]:.2f} to {o['all']['range'][1]:.2f}) | {o['factor']:.2f} | "
                  + "; ".join(f"{np.sqrt(o['square'][s][0]):.1f}\" to {np.sqrt(o['square'][s][1]):.1f}\" ({o['miss'][s][0]:.1f}\" to {o['miss'][s][1]:.1f}\")" for s in WINTERS) + f" **{'helps' if o['helps'] else 'does not help'}** | {o['far'][a][1] / o['far'][a][0]:.2f} / {o['far'][b][1] / o['far'][b][0]:.2f} | {'yes' if o['far_ok'] else 'no'} |")
         for s in WINTERS:
@@ -425,6 +426,9 @@ def score(data, path):
     L += ["", "## Beside, no verdict", "", "| Resort | Winter | Runs of 3\"+ | Next-morning totals: map / reported | R by morning, 1 to 5 | Storm R by Kuchera's ratio | Utah's ratio, average | R, December to March | R, runs of 6\"+ |", "|---|---|---|---|---|---|---|---|---|", *more]
     L += ["", "**This fall, on the model version now live** (reports of Nov 14 to Dec 15 2026; one month, no verdict)", "", "| Resort | Mornings with a report | R, mornings 1 to 5 | Runs of 3\"+ | Storm R |", "|---|---|---|---|---|"]
     for c in SITES:
+        if stop[c] == "Dates do not match":
+            L.append(f"| {SITES[c]} | {stop[c]} | | | |")
+            continue
         runs, m, rep = got[c, FALL]
         x, y, ok = paired(m[:, :, 0], rep)
         n = len({d + (k + 1) * DAY for i, d in enumerate(runs) for k in range(5) if ok[i, k]})
