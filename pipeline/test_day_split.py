@@ -92,12 +92,16 @@ def test_a_storm_partly_on_the_ground_boxes_only_what_is_left():
     assert (over["in"], over["split"]) == (0, None)
     done = ds.left(k, [day("2026-12-25", 2), day("2026-12-26", 3), day("2026-12-27", 4)])
     assert done["over"] and done["got"] == 9
-    hole = ds.left(k, [day("2026-12-26", 3)])
-    assert hole["gap"] and hole["in"] is None and hole["split"] is None
+    for reports in ([day("2026-12-26", 3)], [day("2026-12-26", 3), day("2026-12-27", 1)]):     # Dec 25's report is missing
+        hole = ds.left(k, reports)
+        assert hole["gap"] and not hole["over"] and hole["in"] is None and hole["split"] is None
+    short = ds.left({**k, "split": [{**x, "in": i, "share": i / 10} for x, i in zip(split, [1, 8, 1, 0, 0, 0])]}, [day("2026-12-25", 4)])
+    assert short["in"] == 6 and [x["in"] for x in short["split"]] == [1, 0, 0, 0], "a short start is not moved onto the days ahead"
+    assert ds.left({**k, "ml": None}, [day("2026-12-25", 2)]) is None
     dry = ds.left({**k, "split": [{**x, "share": 0} for x in split]}, [day("2026-12-25", 2)])
     assert dry["in"] == 8 and dry["split"] is None
     assert ds.left({**k, "split": None}, [day("2026-12-25", 2)])["in"] == 8
-    assert ds.lines({"JHRV": [{**k, "left": got}]})[1].startswith('  under way, what the app shows: 2" reported, 8" not yet: ')
+    assert ds.lines({"JHRV": [{**k, "left": got}]})[1].startswith('  under way, what the app shows: 2" reported, 8" of our total not yet; still ahead in the split: ')
 
 
 if __name__ == "__main__":
