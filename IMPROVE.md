@@ -10,6 +10,9 @@ process, advocate.
 
 ## Open
 
+- [process] **`brief_check.py` asks for avalanche and road lines on a trip GO 6 days out, and for a place we just dropped (critic note, Claude, Dec 25 2026).** *Evidence:* the review rehearsal of PR 243: a Tier 1 GO six days ahead, and a GO bullet that still names the other state after its SKIP row, both drew the ask; SCAN.md wants those lines at 2 to 3 days. "Hold off on booking" also reads as a hold.
+  *Proposal:* tie the ask to the live-trip rule (3 days or less) and to states whose call stands, in the next `brief_check.py` pull request. (Claude, Dec 25)
+
 - [process] **We ended the brief without trying the scheduled task's own words (critic note, Claude, Dec 25 2026).** *Evidence:* PR 222 was rehearsed with redated files, not with the 5:15 pm prompt, which says to stop when there is no brief; the first run after it stopped in 20 seconds and its phone message blamed the morning run. A fresh worker given the prompt word for word showed the fix works in under a minute (PR 242). *Proposal:* any change to what a scheduled run reads or writes gets that rehearsal, the prompt alone and no hints, before its merge card; one line in `pipeline/REVIEW.md`. (Claude, Dec 25)
 
 - [build] **The written update is cut by state, so no page can tell one storm's whole story (critic note, Claude, Dec 25 2026).** *Evidence:* on Dec 25 the New Year's storm was told in about six places in the app (headline, overall, on the radar, long range, next 15 days, Utah), and the seven tabs ran to about 70 phone screens. The v2 test copy (branch `redesign-v2`) tells it once, but its words (`v2/story.json`) were cut by hand from the 10 am update.
