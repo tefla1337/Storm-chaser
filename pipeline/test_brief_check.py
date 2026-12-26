@@ -751,6 +751,7 @@ def test_real_dec_21():
 
 # ------------------------------------------------------------------ an update with no brief (brief_check.py, "WITHOUT A BRIEF")
 S, V, G = "live/states.md", "live/overview.md", "live/updates/"
+BOTH_CASES = " **The case for:** Cold. **The case against:** Warm."
 WORDS = f"""# State detail
 ## Colorado (2026-12-28)
 ### Next ski day (Tue 12/29)
@@ -782,7 +783,7 @@ NBM.
 
 ## Wyoming (2026-12-28)
 ### Ahead
-- **Jan 2–3 · Jackson (Tier 2): WATCH.** Well under the 18–20" a trip needs so far.
+- **Jan 2–3 · Jackson (Tier 2): WATCH.** Well under the 18–20" a trip needs so far.{BOTH_CASES}
 ### Why
 - **Still open.**
 ### Skiing
@@ -915,6 +916,20 @@ def test_no_brief_go_lines():
         lone("WATCH 3 days out or less in Jackson: no avalanche line", *close, files=q, pm=pm)
 
 
+def test_what_would_make_it_a_go_is_no_go():
+    """A bullet of "Ahead" is a GO by its bold head alone: "It flips to GO if ..." in its words asks for no avalanche or road line, and is no second call."""
+    flip, head = "It flips to GO if the colder air comes a day early at Alta, or in Colorado.", "**Jan 2–3 · Jackson (Tier 2): WATCH.**"
+    for files, pm in ((Q, False), (QPM, True)):
+        ask = lambda *edits: nobrief(files, *edits, pm=pm)  # noqa: E731
+        for old, new in ((BOTH_CASES, f"{BOTH_CASES} **In your shoes:** wait. {flip}"), (BOTH_CASES, f" **In your shoes:** {flip}{BOTH_CASES}"), (head, f"{head} {flip}"),
+                         ("Cold.", f"Cold. {flip}"), ("Warm.", f"Warm. {flip}"), (BOTH_CASES, f"{BOTH_CASES} **In your shoes:** wait. GO if the colder air comes early.")):
+            assert ask((S, old, new)) == [], new
+        out = ask((S, head, head.replace("WATCH", "GO")))      # a GO in the head, before its row is there
+        assert sum("GO in Jackson: no" in x for x in out) == 2 and any("says GO for Jackson" in x for x in out), out
+        out = ask((S, head, f"{head} This one is a GO."))                                                        # said outright in the words: a second call, by hand, and no line asked for
+        assert len(out) == 1 and "CHECK BY HAND" in out[0] and "needs one call" in out[0], out
+
+
 def test_no_brief_after_the_lifts_close():
     line = "- Winter Park: 7\" on Tuesday's report, about 4.5\" of it after the lifts close.\n"
     lone('Winter Park: "Next ski day" has no line', (S, line, ""), files=QPM, pm=True)
@@ -1029,7 +1044,7 @@ NEW_YEAR = ("- **Dec 31 – Jan 3 · Alta, or Jackson (Tier 1 heads-up).** Mild 
             "I'm treating it as the Tier 1 trip unless you say otherwise. Decide Sunday 12/27.\n")
 
 
-def near(bullet, day="2026-12-25", pm=False, log=""):
+def near(bullet, day="2026-12-25", pm=False, log="", cases=False):
     """What the call checks alone say of one "Ahead" bullet on a day, with these decisions.csv rows."""
     stamp = f"({day}, afternoon)" if pm else f"({day})"
     with tempfile.TemporaryDirectory() as t:
@@ -1040,6 +1055,7 @@ def near(bullet, day="2026-12-25", pm=False, log=""):
         c = bc.Updates(t, day, pm, now=mt(day, "18:00"))
         c.radar_calls()
         c.near_windows()
+        c.both_sides() if cases else None
         c.left_open()
         return c.out
 
@@ -1075,6 +1091,43 @@ def test_near_trip_window_whose_words():
     for x in ("Quiet so far.", "I'm holding 10\" over the four mornings.", "The deep snow comes last.", "The models decide little.", "Keep the soft snow in mind."):
         assert near(head + x) == [], x
     assert "no one date or range" in near(head.replace("Dec 31 – Jan 3", "New Year's") + "Decide Sunday.")[0]
+
+
+def test_an_open_trip_window_has_both_cases():
+    for_, against = "**The case for:** Deep. ", "**The case against:** Warm, and Steamboat is a GO that holds two nights. "
+    head = "- **Jan 9–11 · Alta (Tier 2){}.** ~5\" at Alta. {}**In your shoes:** wait.\n"
+    ask = lambda call, said, day="2026-12-26", **k: [x for x in near(head.format(call, said), day, cases=True, **k) if "open Tier 1-2 window" in x]  # noqa: E731
+    log = call_row(a="2027-01-09", b="2027-01-11")
+    for call in ("", ": WATCH", ": GO"):
+        out = ask(call, "")
+        assert len(out) == 1 and out[0].startswith('MISS: "Ahead" "Jan 9–11 · Alta (Tier 2)') and "for:**\" and no \"**The case against" in out[0], out
+        assert ask(call, for_ + against) == ask(call, against + for_, pm=True) == []
+        assert "no \"**The case against:**\"" in ask(call, for_)[0] and "for:**" not in ask(call, for_)[0]
+        assert "no \"**The case for:**\"," in ask(call, "**The case for:** " + against)[0]                 # its label, and nothing after it
+    assert ask("", "", "2026-12-25") == []                                                             # the day before the rule
+    assert ask(": SKIP", "") == ask("", "Ruled out. ") == ask("", "", "2027-01-12") == [], "a SKIP, one he ruled out, one that is over"
+    assert near(head.replace("Tier 2", "Tier 3").format("", ""), "2026-12-26", cases=True) == []
+    # its own call, in the bold, is what closes it: another window's call in the words changes nothing, a SKIP said only there is by hand
+    assert ask(": SKIP", "New Year's stays a WATCH. ") == []
+    assert ask(": WATCH", "Christmas was a SKIP. ")[0].startswith("MISS") and ask("", "SKIP for now. ")[0].startswith("CHECK BY HAND")
+    two = lambda said: [x[:4] for x in near(NEW_YEAR.replace("**In your", said + "**In your"), "2026-12-26", cases=True) if "open Tier 1-2 window" in x]  # noqa: E731
+    assert two("I've ruled out Jackson. ") == two("You ruled Jackson out. ") == two("Ruled out Utah. ") == ["MISS"]
+    assert two("Ruled out Alta and Jackson. ") == [] and ask("", "Snow is late, you've ruled it out. ") == ask("", "You ruled out Alta. ") == []
+    for x in ("Not ruled out. ", "You ruled out Friday. ", "If you ruled it out, say so. "):
+        assert [y[:5] for y in ask("", x)] == ["CHECK"], x
+    assert ask("", "**The case for:** Better than a SKIP, never ruled out. ")                            # another storm's call or words in a case close nothing
+    # nor do they stand for this trip's: a GO there is no call here, a lift that holds two nights no bed to hold
+    named = NEW_YEAR.replace("**In your", for_ + against + "**In your")
+    assert any(x.startswith("MISS") and "no GO, WATCH or SKIP" in x for x in near(named)), near(named)
+    assert not any("no GO, WATCH or SKIP" in x for x in near(head.format("", for_ + against.replace(" is a GO that", "")), "2027-01-04"))
+    assert near(head.format(": WATCH", for_), "2026-12-26", log=log) == []
+    other = near(head.format(": WATCH", for_ + against.replace("GO", "SKIP")), "2026-12-26")             # the calls check reads this trip's call alone
+    assert len(other) == 1 and other[0].startswith("MISS") and "no live/decisions.csv row says so" in other[0], other
+    # in the whole check, both updates: another storm's inches in a case are asked about, never a MISS; the same words outside one are
+    for files, pm in ((Q, False), (QPM, True)):
+        lone('no "**The case for:**" and no "**The case against:**"', (S, BOTH_CASES, ""), files=files, pm=pm)
+        lone('CHECK BY HAND: "Ahead", Jan 2–3 · Jackson (Tier 2): WATCH\'s 3" (Winter Park)', (S, "Warm.", 'Warm. Winter Park gets 3".'), files=files, pm=pm)
+        lone('MISS: "Ahead", Jan 2–3 · Jackson (Tier 2): WATCH says 3" for Winter Park', (S, BOTH_CASES, ' Winter Park gets 3".' + BOTH_CASES), files=files, pm=pm)
 
 
 def test_a_state_left_out_of_a_two_state_trip():

@@ -264,10 +264,57 @@ def overview(main, today, day):
     return out
 
 
+SIDES = re.compile(r"\*\*(?:the\s+)?(case for|case against|in your shoes)\s*(?:[:.]\s*\*\*|\*\*\s*:)\s*", re.I)
+SIDE = {"case for": "for", "case against": "against", "in your shoes": "shoes"}
+QUESTION = re.compile(r"\*\*(?:Question|Still open)[^*]*(?::\s*\*\*|\*\*\s*:)")
+DECIDE = r"(?:^|(?<=[.!?)\"”*])\s+)(?=\**Decide\b%s)"             # a sentence of its own; with DAY, one that gives the day
+DAY = r"[^.;]{0,40}?\b(?:(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun|Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*|\d+/\d+|today|tonight|tomorrow)\b"
+
+
+def side_parts(text):
+    """[words before the first of those labels, a label, its words, a label, its words, ...]. A label with its words in the same bold ("**In your shoes: I'd go.**") counts;
+    any other bold words, a point's lead among them, are words."""
+    return SIDES.split(re.sub(r"\*\*((?:(?:the )?case (?:for|against)|in your shoes):)\s+([^*]+)\*\*", r"**\1** \2", text, flags=re.I))
+
+
+def sides(row):
+    """A row with the labels SCAN.md "The case for and against" asks for taken out of its words into fields of their own, in whatever order they stand, before a question or
+    after it: "for", "against", "shoes", each only where something is said, and "decide", the sentence with the day we decide (before the first label, or closing the last
+    part). A "Decide" inside a case stays there. Changes the row and returns it; a second time changes nothing."""
+    text, ask = side_parts(row.get("text", "")), side_parts(row.get("ask", ""))
+    parts = [(SIDE[k.lower()], said) for p in (text, ask) for k, said in zip(p[1::2], p[2::2])]
+    if not parts:
+        return row
+    first, *when = re.split(DECIDE % DAY, text[0], maxsplit=1)
+    if when:
+        said, *after = re.split(r"(?<=[.!?*])\s+(?=[^a-z\s])", when[0], maxsplit=1)
+        first, when = " ".join([first, *after]), [said]
+    k, last = parts[-1]
+    last, *end = re.split(DECIDE % ("" if k == "shoes" else DAY + "[^*]*$"), last, maxsplit=1)
+    parts[-1] = k, last
+    for k, said in parts:
+        if re.search(r"\w", said):
+            row[k] = " ".join(filter(None, (row.get(k), said.strip())))
+    if when + end:
+        row["decide"] = " ".join(x.strip() for x in when + end)
+    row["text"] = first.strip(" ,")
+    if ask[1:]:
+        row["ask"] = ask[0].strip()
+    return row
+
+
+def told(words):
+    """The words of one "Ahead" bullet, nested bullets and all, as fields: "text", "ask" (its question) and what sides() finds."""
+    words = re.sub(r"\s+", " ", re.sub(r"\n\s*[-*]\s+", " ", words))
+    words = re.sub(r"\*\*((?:Question|Still open)[^*:]*:)\s+([^*]+)\*\*", r"**\1** \2", words)
+    text, _, ask = QUESTION.sub("\0", words, count=1).partition("\0")
+    return sides({"text": text.strip(" ,"), "ask": ask.strip()})
+
+
 def radar(text):
     """The brief's "On the radar" bullets, `**when · where (Tier n): status** the rest`, taken apart so the page can set them as rows.
     A bullet written another way becomes {"plain": its text}. None if no bullet can be read, or if there is text outside them: the page then shows
-    the section as it stands."""
+    the section as it stands. The two cases and "In your shoes" become fields of their own (told())."""
     out = []
     first, *bullets = re.split(r"^- ", text, flags=re.M)
     if first.strip():
@@ -275,18 +322,18 @@ def radar(text):
     for b in bullets:
         if re.search(r"\n\s*\n\s*\S", b):           # a paragraph after the list
             return None
-        b = re.sub(r"\s+", " ", b).strip()
-        m = re.match(r"\*\*([^*]+?) · ([^*]+?)\*\*(.*)", b)
+        b = b.strip()
+        m = re.match(r"\*\*([^*]+?) · ([^*]+?)\*\*(.*)", b, re.S)
         if not m:
-            out.append({"plain": b})
+            out.append({"plain": re.sub(r"\s+", " ", b)})
             continue
-        where, _, status = m[2].partition(":")
+        when, head = (re.sub(r"\s+", " ", x) for x in m.groups()[:2])
+        where, _, status = head.partition(":")
         where = where.rstrip(" .")
         t = re.fullmatch(r"(.+?)(?:, (Tier \d.*)| \((Tier \d[^)]*)\))", where)
         call = re.match(r"(?:still )?(GO|WATCH|SKIP)\b[ ,.]*(.*)", status.strip())
-        rest, _, ask = re.sub(r"\*\*((?:Question|Still open)[^*]*?):?\*\*:?", "\0", m[3], count=1).partition("\0")
-        out.append({"when": m[1], "where": t[1] if t else where, "tier": (t[2] or t[3]) if t else "", "call": call[1] if call else "",
-                    "status": (call[2] if call else status.strip()).rstrip("."), "text": rest.strip(" ,"), "ask": ask.strip()})
+        out.append({"when": when, "where": t[1] if t else where, "tier": (t[2] or t[3]) if t else "", "call": call[1] if call else "",
+                    "status": (call[2] if call else status.strip()).rstrip("."), **told(m[3])})
     return out if any("when" in r for r in out) else None
 
 
@@ -701,6 +748,8 @@ def updates(main, now, today, data, calls, m):
     data["problems"] += [{"what": f"the kept update {x}", "why": "can't be read"} for x in bad]
     if not got or not data["brief"]:
         return None
+    for r in (r for u in got for r in u["brief"].get("rows") or []):       # one saved before sides(): as the newest words are read
+        sides(r)
     here = su.same_words(got[0], data["overview"], data["states"], data["brief"])
     past = got[1:] if here else got[:EARLIER]
     return {"at": got[0]["at"] if here else None, "changed": past and {"since": past[0]["at"], **su.changes(past[0], calls, data["decisions"], today)} or None,
@@ -758,6 +807,12 @@ def build(main, git, now, maps, online=True):
     issued, calls, data["timing"] = data.pop("calls")
     part("split", lambda: day_split.add(calls, m, today, now, su.load(main, day_split.KEPT), keep=True), None)      # onto each of our calls: which day it snows
     del data["split"]
+    def lefts():                             # a storm under way: what of our number the reports don't hold yet
+        for c, v in calls.items():
+            for k in v:
+                k["left"] = day_split.left(k, (data["fell"].get(c) or {}).get("days", []))
+    part("left", lefts, None)
+    del data["left"]
     part("updates", lambda: updates(main, now, today, data | {"problems": problems}, calls, m), None)
     nxt = days.next_day(now)
     data["next"] = {"day": nxt.isoformat(), "snow": {}, "runs": {}}

@@ -3232,6 +3232,101 @@ A two-week memory would fade with distance; this did not. The cause found: **Alt
 
 **Built in** `research/longrange.py`, tests `pipeline/test_longrange.py`. Data and rebuild note: `research-data`, `longrange/`. **Order:** (1) rules and script reviewed on another model (done; it found the odds' direction missing from the labels, ties at the storm mark, the MJO's range too narrow, and Alta's snow ratio too noisy to test, replaced by temperature); (2) `read`, once; (3) the write-up, reviewed. One PR.
 
+## 37. The good storm passed over for a bigger one behind it, and does holding out survive real forecasts? (rules fixed Dec 26 2026, revised the same night after review and a count of cases, before any of these past forecasts was set beside snow)
+
+**Why.** Aybars, Dec 25: some of the best conditions came in another cycle "that looked good, but I just had prioritized the bigger, flashier one". §35 asked it (question 3) and stopped at 17 cases, under the 20 its rules wanted. §35 also left its main result open: holding out early pays when a storm's size is known,
+and six winters couldn't say whether it still does when the size is only a forecast. NOAA reran one frozen model, the American ensemble as it has been since Sep 2020, for every day of 2000 to 2019. That gives **18 more winters of real forecasts**.
+**Gate:** what an update or a chat says when a decent storm is close and a bigger one shows behind it; and whether §35's "hold out for" number, if Aybars takes it, keeps its caveat, loses it, or goes. The next is the next such pair. No storm now in the forecast is looked at here.
+
+**Seen before the rules were fixed.** Everything in §35's reading, on these same winters' snow: sizes known, holding out beat going at the first 20"; with simulated forecasts little or none of that was left; in six winters of real ones it was ahead, from three of them. Of the past forecasts used here: one run (Jan 15 2015) and part of another (Jan 10 2005), read to
+check the files, not set beside snow. §35's 17 cases were counted and never read. Of the cases below, only their number, places and sizes called.
+
+**Data**
+- **Forecasts:** NOAA's GEFS version 12 reforecast, 00z, five members, water every 6 hours to day 15 at the cells the 15-day chart reads. **Every third run** from Dec 11 to Apr 7: first mornings 3, 4 and 5 days off then cover every date once, and the read is about 40 GB instead of 125. A run counts only with all five members.
+- **Winters:** 2000-01 to 2002-03 and 2004-05 to 2018-19, the ones with snow at both places. Snow as in §35, with NOAA's Alta observer times its factor for the first three.
+- **From water to inches:** snow that fell over water forecast, by place and by stretch of days (2 to 6, 7 and 8, 9 to 13; the model's grid gets coarser in day 9), from the *other* 17 winters.
+- **Trimmed to the full ensembles.** Aybars looks at 82 members, not five, and an average of five swings more, most of all far out, so it would show too many big storms behind. So each call becomes the best guess of what the two full ensembles' average would say when five American members say that much: one straight line for each number of days ahead,
+  fitted on §21's six winters, **forecasts against forecasts**; snow enters only as the factor that turns water to inches. A best guess swings less than the real thing (at Alta 0.88 of it 8 days off, 0.77 at 12, the reviewer's check), so these 18 winters show fewer big storms far out than Aybars would have seen.
+- **Question 1 also reads §21's six winters,** 2020-21 to 2025-26, from the two full ensembles themselves, every day's run, with §35's calls. Nothing is trimmed there.
+
+**Terms** are §35's: a trip is three report mornings, a call is the inches forecast for them, worth is the inches above 12, first mornings run Dec 15 to Apr 10.
+
+**1. The near one or the bigger one behind it?** A case: the best trip called for 3 to 5 days off is 12"+, and the best called for 8 to 12 days off, at least five days behind it, is **bigger**. The first such run counts; the next can come ten days later. What fell: the best three mornings at the named place starting within a day of the named one, both read alike.
+Which brought more (ties half), all 24 winters together, 95% range, whole winters redrawn: above half, **"The later, bigger one usually won"**; below, **"The nearer one usually won"**; else **"Not decided"**. Under 20 cases, counts only.
+**Changed after counting, before reading:** §35 wanted the later one a quarter bigger, which here gave 14 cases in 18 winters. "Bigger" gives 34, and the six winters 26 more: **60 cases**, 24 of them a quarter bigger or more (a slice of these cases, not §35's 17: the first run with any bigger storm now takes the ten days). The later storm was at Alta in 56 of the 60, so this is about Alta's storms behind a nearer one at either place.
+Beside it, no verdict: the two sets of winters apart, and a quarter bigger or more against less; inches called and fell for both, and what the same dates bring in other winters; how often both, one or neither brought 20"; and what the later one was called for once it was 3 to 5 days off itself.
+**And how they skied,** which is Aybars's point: for cases of Alta behind Alta since 2004-05, how often both, one or neither was a storm of 20"+ that skied well on §34's list (merged while these rules were in review; its verdicts were not looked up for any case). Alta only, because that list judges Jackson more kindly.
+
+**2. Does holding out survive real forecasts?** Each winter is played run by run. At each run the best trip 3 to 5 days off is looked at, unless a bigger one is called within four days behind it. Expected inches: the call through one straight line, what fell on what was called, from the other test winters. Nothing about the winter ahead is known.
+- **Falling bar:** §35's, but built only from the 25 winters *outside* this test, their sizes seen through calls that miss the way the other test winters' calls did. **First 20":** go at the first trip expected to bring 20"+. Beside them one fixed bar, picked the same way, and every flat number from 12 to 30.
+- **Reading:** the falling bar's lead over the first 20" in worth a winter, **2 chases**; 1 and 3 beside it. 95% range, whole winters redrawn: above 0, **"On real forecasts, holding out beats going at the first 20 inches"**; below 0, **"On real forecasts, holding out does worse than going at the first 20 inches"**; else **"Not shown"**, said with the range.
+  95% and not §35's 99%, because these bars come from winters outside the test. On invented winters that range held the true lead about nine times in ten, so where the 99% range doesn't clear 0 as well, the reading ends **", but thinly"**.
+
+**3. Did the winter's best stand out while it was still ahead?** (description) For each winter's three biggest trips, at the run that had it 3 to 5 days off and the first that had it 8 to 12: what was called for it, and whether anything else in view, more than two days away, looked bigger. And, for every size of call, near and far, what it brought.
+
+**What a result can do**
+- **Question 1:** a reading other than "Not decided" or "Counts only" may be offered to Aybars as one sentence for such a pair at WATCH or higher, with its count, and only for places that were the later storm in ten cases or more: "at that place, within a day of that date". If the 18 winters and the six point opposite ways, the sentence says so. Else the counts go on the page only.
+- **Question 2,** on §35's "hold out for" number, which Aybars took on Dec 25 as one sentence at WATCH or higher: *beats* takes away "its edge on forecasts isn't settled" and puts the result there; *beats, but thinly* and *not shown* keep the caveat, with this result in it; *does worse*, thinly or not, withdraws the number, leaves the still-to-come counts, and Aybars is told.
+- **Question 3:** no change by itself; it goes to the threads that own the update's words and the app as background. No storm gets a "chance it's the season's best" (Dec 11), and no number becomes a pass mark (Dec 17).
+
+**What it can see** (`tries`: 60 sets of 18 invented winters a line, calls trimmed like the real ones).
+
+| Invented forecasts | Cases a set | Later one brought more | Reads: later / nearer / not decided / counts only | Holding out over the first 20": average lead, its spread by winter | Reads: beats / beats, thinly / worse, either way / not shown | 95% range holds the average lead |
+|---|---|---|---|---|---|---|
+| Good near and far | 43 | 82% | 98% / 0% / 2% / 0% | +12.1, 17 | 75% / 13% / 0% / 12% | 87% |
+| As today, about | 44 | 39% | 0% / 35% / 65% / 0% | +11.5, 18 | 67% / 12% / 0% / 22% | 93% |
+| Far part worthless | 56 | 19% | 0% / 100% / 0% / 0% | +11.1, 18 | 58% / 22% / 0% / 20% | 92% |
+| No skill at all | 55 | 50% | 3% / 0% / 97% / 0% | +0.0, 0 | 0% / 0% / 0% / 100% | 100% |
+
+So with 45 to 60 cases question 1 is sure to see a lopsided answer (80 or 20 in 100), and sees one of 39 in 100 about one time in three. The real 60 cases should do a little better than these lines, which leave the six winters out. Question 2 shows a true lead of about 11 inches of worth a winter two times in three, or four in five counting "thinly"; one half that size it would mostly miss. With forecasts that know nothing no way ever differs, so that line can't show how often a lead of nothing would read as one; from the ranges' record, about one time in twenty, and rarely past "thinly".
+
+**Weak spots**
+- **Inches only,** again: a passed-over storm may have been better for its wind, warmth or open terrain, which is Aybars's own point. §34's list says so for storms of 20"+ only.
+- **The nearer call is the sharper one by nature,** so a later storm that only looks a little bigger starts behind. That is part of the answer, not a flaw: it is what Aybars faces too.
+- One ensemble of five members, one frozen model. Two ensembles of 82 know a little more than these five, far out most of all. Which way that and the trim lean question 1, if at all, isn't known; the six winters read apart are the check.
+- Runs come every third day, so a call here is 3 to 5 days ahead where §35's was 3, and Aybars would look every day.
+- Snow of 15 of these winters helped make §35's printed table. The bars here are built without them, so this tests the way of choosing, not that table's every number.
+- The trim is learned on 2020 to 2026, when the European ensemble changed once (§14).
+
+**Built in** `research/passed_over.py` (`pull`, `counts`, `tries`, `score`, which refuses without `--reviewed`), on §35's functions. Tests: `pipeline/test_passed_over.py`, invented data: true calls make the later, bigger one win; five scattered members are trimmed; no winter sets its own factor or bar; a later run never changes an earlier look.
+**Order of work:** (1) these rules and the code reviewed by a second model; (2) one run; (3) the reading, `research/backtest.md`, "The good storm passed over for a bigger one", checked by the reviewer. One PR. The cut-down forecasts go to `research-data`, `chase-bar/reforecast/`.
+
+## 40. Does holding out for a bigger storm get better skiing? (rules fixed Dec 26 2026, revised the same night after review, before any chase plan was scored in good days)
+
+**Why.** §35 and §37 count inches. Aybars's trips have not failed on inches but on dense snow, wind and closed terrain, and on the better-skiing storm being the one passed over. §35's question 5 promised this rerun on §34's measure. **Gate:** the "hold out for" sentence at the next Utah or Jackson WATCH (`pipeline/hold_out.py`): whether its caveat should also speak of skiing.
+
+**Already seen, so not blind.** All of §34's results: 59% of Alta's 20"+ storms skied well, size helps a little (53% at 20 to 30", 74% at 40"+), the snowiest storm had the most good days in 7 of 20 winters. All of §35's and §37's. Not seen: any chase plan, one after another through a winter, scored in good days. (Numbers 38 and 39 are kept for other work.)
+
+**Terms.** *Trip:* §35's, at one place at a time, never the better of two (§34 scores Jackson more leniently). *Good days:* §34's four checks on the trip's three ski days, 0 to 3; the first ski day is the first of the three mornings. A trip with a day that can't be scored is left out for every plan alike, and counted. An unused chase is worth 0. A plan sees each trip's size, and where said its good days, when the trip comes up, and never what comes after. Winters 2004-05 to 2025-26, first mornings Dec 15 to Apr 10; Jackson without 2019-20. **Alta is the reading; Jackson can support it, not make it. Two chases is the reading;** one and three, and this winter's open dates, are beside it.
+
+| Plan | Takes |
+|---|---|
+| First good ones | The first trips of 20"+ |
+| Holding out for size | §35's falling bar in inches, from the other winters |
+| Holding out for skiing | Among 20"+ trips, a falling bar in good days, from the other winters: knows how each will ski |
+| First that will ski well | The first 20"+ trips with two or more good days |
+| Best in hindsight | The 20"+ trips with the most good days (the size plan may also take 12 to 19" ones) |
+
+**1. Does holding out for size get better skiing? (the only verdict)** Good days a winter, holding out for size less the first good ones; 99% range, whole winters redrawn (§35's reason). Clear above 0: **"Holding out for size gets better skiing too"**. Clear below: **"Holding out for size costs good days"**. Else **"Not shown"**, said with the average and the range. Alta, two chases, every date gets the words; everything else is printed without them.
+**2. What is knowing how it will ski worth?** (description) The third and fourth plans, each less the first good ones: what a perfect forecast of ski quality would add, used these two ways.
+**3. What is usually still to come?** (description) From each of §35's eight dates, the 20"+ trips that skied well, a winter: the average, and winters with one or more and two or more, beside all 20"+ trips.
+**Not asked here:** whether a forecast that looks cold and calm 4 or 5 days out would have helped. That lead is being tested in the work that follows §34; if it passes, its rules are written then, on the flag as tested.
+
+**What it can see** (`tries`: 100 deals of made-up scores to Alta's real trips, two chases, a day good 45% of the time at 20")
+
+| Made-up truth | Average lead of holding out | Said |
+|---|---|---|
+| Size says nothing of skiing | -0.45 good days a winter | "Costs" 11%, "Not shown" 89% |
+| A day's chance up 5 points for every 10" past 20" (about what §34 saw) | -0.38 | 8%, 92% |
+| Up 10 points | -0.24 | 1%, 99% |
+| Up 20 points | -0.07 | "Not shown" 100% |
+
+So 1 can hardly settle anything: "gets better skiing too" never came up, even where size mattered a great deal, because holding out leaves chases unused, and "costs" came up one time in ten at best. Expect "Not shown". The run is still worth making for its averages, for what knowing the skiing would add, and for 3's counts, all said as descriptions.
+
+**What would lead to what.** 1 reading "costs": a card asking Aybars whether the "hold out for" sentence should say so or go. "Gets better skiing too": its caveat may say that, on a card. "Not shown": the sentence stays as it is, and the page says that its number is about snow only. 3 may be offered to him as one clause in that sentence; 2 says how much a forecast of ski quality could be worth and changes nothing alone. No forecast, call or bar moves here.
+
+**Weak spots, known now.** The day measure is stricter than Aybars (it fails Apr 3 2026, their favorite day); it knows nothing of terrain openings, crowds or light. Trips are three set mornings, though the day after a storm is often good. One place at a time, while the sentence names the better of two. Sizes are known, not forecast (§37: with real forecasts holding out loses most of its edge in inches). **Built in** `research/chase_quality.py`, on §34's and §35's own code.
+
 ## Order
 1. Done Dec 15: the archive probe; the Rendezvous Bowl record; the first extraction sample (result and next
    step on `research-data`, `extraction-sample/RESULT.md`); the Hours fill, which mostly failed
@@ -3266,3 +3361,5 @@ A two-week memory would fade with distance; this did not. The cause found: **Alt
 27. Done Dec 26: §36's test of El Niño, the PDO, the NAO, the PNA, the MJO, the polar vortex and the winter so far against storms past two weeks (`research/backtest.md`, "What very long range signals say about our storms"): El Niño leans dry before March on the I-70 divide and at Steamboat, nothing else passed or leaned; Alta's gauge read a third low from 1986-87 to 2006-07.
 28. Done Dec 26: §33's test of the Total snow map's inches at four Colorado resorts (`research/backtest.md`, "Does the Total snow map read low at the Colorado resorts?"); its proposal waits for Aybars.
 29. Done Dec 26: §34's measure of a good ski day and which past storms skied best (`research/backtest.md`, "Which past storms skied best, and could we have known?"): the measure holds and the two forecast uses fell short of their bars. The one lead, cold and calm at 4 or 5 days, then passed its test on unread Alta days; a rule card waits for Aybars (`TODO.md`).
+30. Done Dec 26: §37's two questions on NOAA's 2000 to 2019 forecasts (`research/backtest.md`, "The good storm passed over for a bigger one"): the near storm or the bigger one behind it "Not decided", holding out on real forecasts "Not shown"; only the caveat on §35's number changes.
+31. Done Dec 26: §40's run of §35's chase plans in good ski days (`research/backtest.md`, "Does holding out for a bigger storm get better skiing?"): "Not shown"; knowing how a storm will ski would be worth far more than holding out for size (clearly at Alta, not at Jackson). Whether a forecast can say so waits for the test of §34's lead.
