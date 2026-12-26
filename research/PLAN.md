@@ -3082,4 +3082,4 @@ Winters nobody has read for this question can settle it, and that also tests exa
 23. Done Dec 25: §30's measure of how much snow a warm, wet storm makes at Alta (`research/backtest.md`, "How much snow a warm, wet storm makes at Alta"); a note for the Alta site file, a trial card tried in a dry run and dropped (PR 237).
 24. Added Dec 25: §31's rules for the Jan 3 short-range review; read that day (`TODO.md`).
 25. Done Dec 26: §32's test of the newest European run against the average of the last three (`research/backtest.md`, "Is the newest European run closer than the average of the last three?"); no rule came of it.
-26. Added Dec 25: §35's test of when a storm is good enough to spend a chase on (rules and code reviewed first, then one run).
+26. Done Dec 25: §35's test of when a storm is good enough to spend a chase on (`research/backtest.md`, "When is a storm good enough to spend a chase on?"); its one proposal waits for Aybars, and question 5 is run again on §34's list.
