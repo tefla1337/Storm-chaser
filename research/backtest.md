@@ -5154,3 +5154,29 @@ Six winters, 2020-21 to 2025-26: totals of 2 or 3 mornings, first due 3 to 8 day
 - Utah's past lines are rebuilt, not the real ones. Colorado and the next morning's number aren't covered. This winter's storms are locked until the Apr 30 reads are done.
 
 Table: `research-data`, `our-start/regrade.md`. Scripts: `research/regrade.py`, `pipeline/test_regrade.py`.
+
+## The app's word for a ski day, once new snow counts (read Dec 26 2026; rules in `PLAN.md` §54)
+
+**Verdict: a matter of taste.** The new words order past days better than the old ones, but among days with an account the gain is 6 points with a range that just touches zero, so by the rules the record can't tell the two apart there. Everything else asked for held. It went to Aybars as his choice, not as a proven gain, and he took it (Dec 26).
+
+| How often the better day of two had the better word (same word counts half; 90%) | Days with an account (95, 40 storms) | Fresh days at Alta and Jackson, avalanche centers' words (231) |
+|---|---|---|
+| New words | **60%** (53 to 67; the bar was 60) | **64%** (60 to 68) |
+| Old words, weather alone | 54% (49 to 60) | 53% (48 to 58) |
+| Inches alone | 62% (54 to 70) | 50% (46 to 54) |
+| New less old | +6 points (0 to +12; the low end is -0.05) | +11 (+7 to +14) |
+| New less inches | -2 (-11 to +9) | +14 (+8 to +20) |
+| "Great" but rated 2 or less (bar 1 in 5) | 1 of 18 | 6 of 63 |
+| Average rating under great, good, OK, rough | 4.1, 3.1, 3.1, 3.1 | 4.0, 3.7, 3.1, 2.9 |
+
+**What it says**
+- **"Great" earns its name.** The other three words don't separate the days with an account: each averages 3.1. On how the snow itself rode, all four fall in order.
+- **On those accounts inches alone do as well.** Counting the snow is most of the gain; the troubles add order only in how the snow rode, and the line for heavy snow was tested on those same words.
+
+**Looked at afterwards, so descriptions**
+- **Flat light took something off dry powder days, but didn't spoil them,** which leans Aybars's way. Dry powder days averaged 3.2 in flat light (26 days) and 4.0 in good light (16). Heavy powder days: 3.1 (25) and 3.5, on only 4 days. Most of these ratings are Claude's reading of what others wrote, and no test was run.
+- **Still too harsh on the stormiest days.** Of six powder days called "rough" (strong wind, plus cold, heavy snow or flat light), three were rated 4 or 5: Alta on Feb 22 and 23 2023 and Mar 6 2025.
+- **On his own 11 days the old words did a little better** (62% against 52%): two of his 5s, Winter Park Feb 21 2025 and Copper Mar 23 2025, are called heavy and stay "OK", Jackson's Feb 2 2025, his 2, goes up to "good", and Feb 8 there, his 3, to "great". Eleven days can't settle it, but they are his.
+- **"Heavy" may misfire in Colorado:** the six powder days it caught were rated 1, 2, 3, 3, 5, 5. The 700 mb air there is close to the ground. A report with its water, where there is one, is used first in the app; the past days had none.
+
+Nothing was changed after the reading. **Limits:** `PLAN.md` §54, "Weak spots". Rebuild: `research/day_words.py pull`, then `score`, on a `research-data` checkout.

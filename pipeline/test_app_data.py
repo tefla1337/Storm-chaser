@@ -552,6 +552,17 @@ def test_old_model_runs_are_named_not_shown():
     assert "2026-12-20" in why["NBM by resort"] and "a flow map from the last 36 hours" in why and "a storm track map from the last 36 hours" in why and data["sites"]["CLN"]["mornings"] == []
 
 
+def test_new_snow_by_day_is_the_report_then_ours_then_nbm():
+    box = lambda at, x: {"at": f"{at}Z", "steps": 4, "in": x, "share": 0}
+    call = {"first": "2026-12-28", "last": "2026-12-29", "ml": 9, "split": [box("2026-12-27T12:00", 6.5), box("2026-12-28T12:00", 2.5)]}
+    nbm = [{"d": f"2026-12-{d}", "nbm": x} for d, x in ((26, 1.0), (27, 2.0), (28, 4.0), (29, 4.0), (30, 0.4))] + [{"d": "2026-12-31", "nws": 3}]
+    air = {f"2026-12-{d}T{h}:00Z": (t, 1) for d, h, t in ((25, 18, -9), (26, 12, -9), (28, 12, -5), (30, 18, -2))}
+    got = ad.new_snow([{"d": "2026-12-25", "in": None}, {"d": "2026-12-26", "in": 12.0, "water": 0.9}], [call], nbm, air)
+    assert {d: (x["in"], x["from"], x["before"], x["heavy"]) for d, x in got.items()} == {
+        "2026-12-26": (12, "report", None, False), "2026-12-27": (2, "nbm", 12, False),          # 13:1; the day after skis that same snow
+        "2026-12-28": (7, "ours", 2, True), "2026-12-29": (2, "ours", 7, True), "2026-12-30": (.4, "nbm", 2, True)}
+
+
 def test_a_stalled_nws_read_gives_no_day_a_tag():
     row = {"t_lo_f": 10, "t_hi_f": 20, "wind_mph": 5, "wind_dir": "W", "gust_mph": 9, "snow_in": 0.0, "sky": [10, 10], "wx": "", "pop": 0}
     site = lambda read: {"wfo": "BOU", "update": "2026-12-22T00:00:00+00:00", "fetched": read, "rows": [row | {"t": f"2026-12-22T{h}:00Z"} for h in (12, 18)]}
@@ -565,7 +576,7 @@ def test_a_stalled_nws_read_gives_no_day_a_tag():
         def read(self, *a):
             return json.dumps({"sites": {"CABTP": site("2026-12-22T14:00+00:00"), "STORM": site("2026-12-21T20:00+00:00")}})
     data = ad.build(DAY, Nws(), NOW, pathlib.Path(tempfile.mkdtemp()), online=False)
-    assert [x["tag"] for x in data["sites"]["CABTP"]["days"]] == ["nice"] and data["sites"]["STORM"]["days"] == []
+    assert [(x["tag"], x["new"]) for x in data["sites"]["CABTP"]["days"]] == [("great", {"in": 6.0, "from": "report"})] and data["sites"]["STORM"]["days"] == []
     assert "not read for over 18 h: Steamboat" in next(p["why"] for p in data["problems"] if p["what"] == "NWS grid")
 
 
