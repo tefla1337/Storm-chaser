@@ -3638,7 +3638,7 @@ So a top that is beaten twice as often as it should be is found about four times
 **The calls, the range and the odds** are §44's: 6"+ most likely, first due 4 to 8 mornings out, 2 or 3 mornings, the rule's range, and `band_score.chance` for 12", 18" and 24"+, all three for every call. Every start is graded on the same calls, the ones a brief makes today.
 **The odds score:** the squared gap between the chance and what came (1 or 0), averaged over the three lines. Lower is better. 95% ranges, 10,000 redraws, seed 20261227: *whole winters* wherever the older ones are in it (15 at Alta, 18 at Jackson), since with blocks inside winters honest odds read "More than luck" 18 times in 100 when winters swing; ten-day blocks of issue dates within winters on the six recent ones alone, too few to redraw whole.
 
-**Question 1: is it more than luck?** 12"+, came less said, on the older winters, with the points five members hide put back, a reading for each place. First that fits.
+**Question 1: is it more than luck?** 12"+, came less said, on the older winters, with the points five members hide put back, a reading for each place. The gap without those points is given beside it, and the write-up says so if they decide the reading. First that fits.
 
 | Words | When |
 |---|---|
@@ -3660,16 +3660,16 @@ Without "More than luck" at a place, no raise goes on there, and at Alta not the
 4. no more than 15% of reports over the top of its range, or under the bottom.
 
 **A lean must also be real:** on the older winters, each left out of its own fit, its odds score beats a raise's with the 95% range clear of 0.
-**Which one is put forward.** A lean stands only if it passes and beats a raise with the range clear of 0, or the raise fails. The chart's start, if it passes, unless a lean stands and beats it the same way. Else a lean that stands. Else a raise. Else nothing.
+**Which one is put forward.** A lean stands only if it passes and beats a raise with the range clear of 0, or the raise fails or is barred by question 1. The chart's start, if it passes, unless a lean stands and beats it the same way. Else a lean that stands. Else a raise. Else nothing.
 
 **What each answer does,** at each place, first that fits
 - **A start is put forward:** one card for Aybars with why, what it does to the odds, the most likely and the range, and a dry run on the newest calls. It is a **trial**: these winters are read, so it is graded on this winter's saved runs after April 30 and stays only if it holds. If it's the chart's start, the proposal says which storms would keep two sets of numbers (the warm ones), and passes on §45's caution that the chart runs about a fifth high in dense storms at Jackson and a fifth low in light ones.
-- **More than luck, but nothing passes:** no change to a number. Aybars is asked whether a brief should say it in words ("our odds of 12"+ here have run about N points short").
+- **More than luck, but nothing passes:** no change to a number. Aybars is asked whether a brief should say it in words ("our odds of 12"+ here have run about N points short", N from the recent winters, whose start is the one we use).
 - **"Not settled":** no change, and the lead stays open in IMPROVE.md until this winter's saved runs can be read.
 - **"No shortfall worth acting on":** the lead is closed, with both groups' numbers beside each other.
 - The card "Alta's start, January to April" goes if a start here replaces it. Nothing here goes on top of it.
 
-**What it can see** (`trial`: invented reports on the real calls of both groups, 60 tries a row, storm scatter 0.6 on the log scale, mostly shared within five days, winters swinging by 0 or 0.2; the ranges on 300 redraws). Question 1's three answers in the order of its table; then what is put forward.
+**What it can see** (`trial`: invented reports on the real calls of both groups, 60 tries a row, storm scatter 0.6 on the log scale, mostly shared within five days, winters swinging by 0 or 0.2; older calls get the scatter between five members and the whole start on top, 0.33 at Alta and 0.26 at Jackson; the ranges on 300 redraws). Question 1's three answers in the order of its table; then what is put forward.
 
 | What is true | Winters swing by | Alta: points short | luck / not settled / none | put forward: raise / lean / chart / nothing | Jackson: points short | the first | the second |
 |---|---|---|---|---|---|---|---|
