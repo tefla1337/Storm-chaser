@@ -829,7 +829,7 @@
     say.innerHTML = `Press Create on the GitHub page that opened. The question goes away here once it's filed, within the hour. ${f.dataset.day ? `<button type="button" class="btn" data-skied="${d}">Hide it now</button>` : ""}`;
   });
   /* Say plainly when the written part is behind: before 1 pm Mountain yesterday's is normal, after that today's should be in. Once there are two
-     updates a day (D.twice, set by the scorer's STANDING_START; the same hours as its UPDATE_DUE), the 5:15 pm one should be in by 8 pm. */
+     updates a day (D.twice, set by the scorer's STANDING_START; the same hours as its UPDATE_DUE), the afternoon one should be in by 8 pm. */
   function oldWords() {
     if (OLD) return "";
     const now = new Date().toISOString(),
@@ -843,7 +843,7 @@
     const want = hour >= 20 ? [today, "pm"] : hour >= 13 ? [today, "am"] : [plus(today, -1), "pm"];
     if (U && want[0] >= U.start) {
       if (U.last && U.last.join() >= want.join()) return "";
-      const name = (s) => (s === "am" ? "10 am" : "5:15 pm"),
+      const name = (s) => (s === "am" ? "morning" : "afternoon"),
         old = U.last && Math.round(((day(today) - day(U.last[0])) / 864e5) * 24 + hour - (U.last[1] === "am" ? 10 : 17));
       return `<p class="late"><b>The ${name(want[1])} update hasn't come in.</b> Our words, snow numbers and calls below are from ${U.last ? `the ${name(U.last[1])} update on ${dayName(U.last[0])}, about ${old} hours ago` : `${wd(from)} ${md(from)}`}.</p>`;
     }

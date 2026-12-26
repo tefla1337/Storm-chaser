@@ -88,7 +88,7 @@ item when it's done (CLAUDE.md, "One home per fact").
          description only. Also open: the scorer rule fixes and the Collins Oct 11–14 2026 rows
          (`IMPROVE.md`, short-range first run). Retest the Colorado snowfall description when 2026–27 is in the
          archive (April 2027).
-      6. Harvest, 4 cases a day, one at a time, after the day's 10 am update is on main (Dec 16: four filed;
+      6. Harvest, 4 cases a day, one at a time, after the day's morning update is on main (Dec 16: four filed;
          Nov 2020 Utah filed Dec 24; filed Dec 25 in the overnight loops (`DECISIONS.md`, Dec 24): utah-2024-03-23 and
          utah-2025-03-03 (the fill). Other past storms stay on hold until Aybars settles the roadmap order (Dec 24); first after that: Dec 27–29 2024 Utah (warm, wet); candidate list is on
          `research-data` `harvest/candidates.md`, rebuilt from `climo` if lost); 1 in 5 spot-checked.
@@ -110,7 +110,9 @@ item when it's done (CLAUDE.md, "One home per fact").
       Too thin: count again at each monthly review, Apr 30 at the latest (§31).
       Then cut the trial section of `SCAN.md` down to what survives. Two offers from the past winters are still open for him: a scored shadow line on storm nights, and one for the HRRR and NBM average at Alta and Steamboat only (`research/backtest.md`, "…, storm nights" and "…, same time", proposals).
 - [ ] **Sun Jan 3 2027: are threads logging their own merges?** Of the merges since Dec 26, count the entries on the roadmap page marked `filled` (added by the refresh, not the thread). More than a quarter: build the check in `IMPROVE.md`, "A record that one morning run fills in".
-- [ ] **Sun Jan 3 2027: ask Aybars to start the new grading** (each storm by the number standing at 7:00 pm MT; the brief already stopped, Dec 24). On his yes set `STANDING_START` to Jan 4 (`pipeline/score_forecasts.py`), after the Jan 3 5:15 pm update; the run steps then log `/am@HH:MM` and `/pm@HH:MM`. First check: `pipeline/SCAN-NOTES.md` "The grading start" matches the "Standing forecast" definition (`pipeline/score_forecasts.py` header), reviewed before any result is read.
+- [ ] **Sun Jan 3 2027: ask Aybars to start the new grading** (each storm by the number standing at 7:00 pm MT; the brief already stopped, Dec 24). On his yes set `STANDING_START` to Jan 4 (`pipeline/score_forecasts.py`), after the Jan 3 afternoon update; the run steps then log `/am@HH:MM` and `/pm@HH:MM`. First check: `pipeline/SCAN-NOTES.md` "The grading start" matches the "Standing forecast" definition (`pipeline/score_forecasts.py` header), reviewed before any result is read.
+- [ ] **Sun Jan 3 2027: look back at the updates that start when the runs are in** (`DECISIONS.md`, Dec 26): how often each waited, what it went without, what moved a call, and the usage. Keep them as they are or drop one, with Aybars.
+- [ ] **Sun Mar 14 2027 (clocks change):** move the afternoon task to 5:05 pm MT (`pipeline/SCAN.md`, "Wait for the runs").
 - [ ] **Sun Jan 10 2027 (monthly review):** read the scorecard's "Moved away from NBM" counts (rule:
       `pipeline/score_forecasts.py` header, same name).
 - [ ] **Sun Jan 10 2027 (monthly review):** Jackson headline shadow (scorecard, "Jackson Hole headline shadow"): read
@@ -136,7 +138,7 @@ item when it's done (CLAUDE.md, "One home per fact").
 - [ ] **Fri Apr 30 2027:** grade §46's two starts against today's on this winter's saved runs, calls of 6"+ first due 4 to 8 mornings out: at Alta the middle of the 15-day chart's two lines, today's start at -7 C and warmer and under 5", as `fam_total.py` does it (temperature read back from the snow ratio), at Jackson Utah's middle times 1.10, 3% less a degree C warmer than -11 C (more when colder), flat past -20 and -4. Odds at 12"+ and 18"+, average miss, both ends (`research/PLAN.md` §46's marks). No other number is tried.
 - [ ] **Fri Apr 30 2027:** read the tenth in "Alta's start" (`playbook/model-trust.md`), used since January 4 only where the 15-day chart isn't (warm storms, mostly), against this winter's Alta reports: the two family rows' middle, and the middle plus a tenth, on all storms and on the warm ones, storms with a day of 1"+ of water apart from the rest (Utah's formula runs high on those, PLAN §23). Keep or drop it. The chart's start is graded by the line above, whose "today's" at Alta is Utah's middle with this tenth.
 - [ ] **Fri Apr 30 2027, or the 10th of an earlier month if this winter has 18 Alta storms by then:** the one read of Alta's next-morning number with the chart's water, raised by K, at our corrected ratio (`research/PLAN.md` §27 Parts 2 and 3). Write its code on invented data and have it reviewed by Mar 1, since the count could reach 18 by Mar 10; no read before that review. Counts only before then.
-- [ ] **Sat May 15 2027:** the standing notes that keep the 5:15 pm task from stopping end May 31. If the two updates run on into June, set a later `LAST` in `pipeline/brief_pointer.py`,
+- [ ] **Sat May 15 2027:** the standing notes that keep the afternoon task from stopping end May 31. If the two updates run on into June, set a later `LAST` in `pipeline/brief_pointer.py`,
       run it and commit; if not, leave them.
 - [ ] **Fri Apr 30 2027:** grade the 15-day chart's raised Jackson numbers at Rendezvous Bowl on this winter's saved runs (`snow15/` on `runs-2026-27`, read back at one factor): share of what fell and reports over "possible", cold and mild storms apart, the Bowl's own water beside. Rules first (`IMPROVE.md`, "Raised to Rendezvous Bowl"). No read before then.
 - [ ] **Fri Apr 30 2027:** where Steamboat's summit landed when NBM called 3"+ (`research/PLAN.md` §19 Test 2, this winter's log from Dec 24).
