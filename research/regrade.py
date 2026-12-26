@@ -31,6 +31,7 @@ LEVEL = {("CLN", "ecmwf"): 1.799, ("CLN", "gefs"): 1.738, ("JHRV", "ecmwf"): 1.2
 SAVED = ([-20, -14.5, -7], [.845, 1.192, .847]), 84, .94, .9                      # the bend, its hours, its level and the 10% the saved chart rows were made with at Alta (app_radar.BEND, NEAR, TRIM)
 FLOOR, BIG, WARM = 6, 12, -7                                                      # inches the two raw forecasts average; the same for "big"; C 400 m above the stake, the model's own, for the groups
 RANGED = 4                                                                        # the range rule starts at this many mornings out
+AGREE, NONE = 5, "No clear difference"                                            # of the six winters, how many have to go the same way before a word is said
 APART = 5                                                                         # days between first mornings: storms of their own
 
 Row = collections.namedtuple("Row", "place day first n season utah chart read warm y")
@@ -68,16 +69,11 @@ def m14(r):
     return m13(r) if x is None or isinstance(x, str) else x
 
 
-def m15(r):
-    return r.utah if chart_or_why(r) == "warm" else m14(r)
-
-
 Version = collections.namedtuple("Version", "name number what")
 VERSIONS = [
     Version("plain", plain, "the middle of Utah's two lines, standing in for everything up to m12"),
     Version("m13", m13, "at Alta a tenth more from January 1 to April 10"),
     Version("m14", m14, "at Alta the 15-day chart's middle, but in warm storms"),
-    Version("m15", m15, "the same, without the tenth in warm storms"),
 ]
 
 
@@ -125,7 +121,14 @@ def stormy(rows):
     return [r for r in rows if size(r) >= FLOOR]
 
 
-GROUPS = {"All": lambda r: True, "Warm storms": lambda r: r.warm >= WARM, "The rest": lambda r: not r.warm >= WARM, f"{BIG}\"+ called": lambda r: size(r) >= BIG}
+def alta_warm(r, tenth):
+    """Warm storms at Alta in the tenth's months (first morning January 1 to April 10) or before them: pooled, one hides the other."""
+    return r.place == "CLN" and r.warm >= WARM and ((1, 1) <= due(r) <= (4, 10)) == tenth
+
+
+GROUPS = {"All": lambda r: True, "Warm storms": lambda r: r.warm >= WARM,
+          "Warm, January 1 to April 10": lambda r: alta_warm(r, True), "Warm, November and December": lambda r: alta_warm(r, False),
+          "The rest": lambda r: not r.warm >= WARM, f"{BIG}\"+ called": lambda r: size(r) >= BIG}
 
 
 def separate(rows):
@@ -157,9 +160,9 @@ def grade(rows, x):
     return out
 
 
-def words(r):
-    """r: the 95% range of the newer version's average miss less the older one's, inches."""
-    return "Worse on past storms" if r[0] > 0 else "Closer on past storms" if r[1] < 0 else "No clear difference"
+def words(r, by):
+    """r: the 95% range of the newer version's average miss less the older one's, inches; by: that difference in each winter it changed. The range redraws blocks inside the winters, so alone it lets one odd winter make a word."""
+    return "Worse on past storms" if r[0] > 0 and sum(v > 0 for v in by) >= AGREE else "Closer on past storms" if r[1] < 0 and sum(v < 0 for v in by) >= AGREE else NONE
 
 
 def against(rows, old, new, y=None, dr=None):
@@ -167,7 +170,7 @@ def against(rows, old, new, y=None, dr=None):
     d, season = np.abs(new - y) - np.abs(old - y), np.array([r.season for r in rows])
     gap, r = (dr or draws(rows)).ratio(d, np.ones(len(d)))
     by = {int(s): d[season == s].mean() for s in sorted(set(season[new != old]))}          # a winter it never touched is neither closer nor worse
-    return dict(gap=gap, range=r, closer=sum(v < 0 for v in by.values()), winters=len(by), changed=int((new != old).sum()), storms=separate([r for r, k in zip(rows, new != old) if k]), words=words(r))
+    return dict(gap=gap, range=r, closer=sum(v < 0 for v in by.values()), winters=len(by), changed=int((new != old).sum()), storms=separate([r for r, k in zip(rows, new != old) if k]), words=words(r, by.values()))
 
 
 def pairs(got):
@@ -184,6 +187,7 @@ def counts(data):
         got = numbers(ts)
         print(f"{o.PLACES[c]}: {len(rows)} totals, {len(ts)} at {FLOOR}\"+, {separate(ts)} storms, {len(draws(ts, 1).blocks)} ten-day blocks, {len({r.season for r in ts})} winters, {sum(r.first >= RANGED for r in ts)} with a range; "
               + ", ".join(f"{k}: {len(q)} of {separate(q)} storms" for k, f in GROUPS.items() if (q := [r for r in ts if f(r)])))
+        print(f"  every total: the chart's middle averages {np.mean([r.chart for r in rows]) / np.mean([r.utah for r in rows]):.2f} times Utah's; {FLOOR}\"+ by the chart {sum(r.chart >= FLOOR for r in rows)}, by Utah {sum(r.utah >= FLOOR for r in rows)}")
         why = collections.Counter(x if isinstance(x := chart_or_why(r), str) else "outside its months or place" if x is None else "used" for r in ts)
         print(f"  the chart's middle: {dict(why)}; of the warm ones by the model, read as warm: {sum(chart_or_why(r) == 'warm' for r in ts if r.warm >= WARM)}")
         for a, b in pairs(got) or [(VERSIONS[0].name, VERSIONS[-1].name)]:
@@ -191,28 +195,48 @@ def counts(data):
             print(f"  {b} against {a}: another number on {d.sum()} totals of {separate([r for r, k in zip(ts, d) if k])} storms, {got[b].mean():.2f}\" on average for {got[a].mean():.2f}\"")
 
 
-def trial(data, tries=200, n=1000):
-    """Invented reports around the older or the newer version's number, storm scatter 0.6 on the log scale, most of it shared by totals due within five days, whole winters swinging by 0 or 0.2 besides."""
+def inventor(rows):
+    """make(center, k, swing): the k-th set of invented reports around `center`: storm scatter 0.6 on the log scale, most of it shared by totals due within five days, whole winters swinging by `swing` besides."""
+    spell, winter = (np.unique(v, return_inverse=True)[1] for v in ([(r.day.toordinal() + r.first) // 5 for r in rows], [r.season for r in rows]))
+
+    def make(center, k, swing):
+        g = np.random.default_rng(k)
+        return np.floor(center * np.exp(.6 * (.8 * g.standard_normal(spell.max() + 1)[spell] + .6 * g.standard_normal(len(rows))) + swing * g.standard_normal(winter.max() + 1)[winter]) + .5)
+    return make
+
+
+def tied(old, new, make, swing, tries=400):
+    """A center between the two versions' numbers around which neither is closer on average, over invented sets of its own."""
+    lo, hi = 0, 1
+    for _ in range(10):
+        t = (lo + hi) / 2
+        center = old ** (1 - t) * new ** t
+        further = np.mean([(np.abs(new - y) - np.abs(old - y)).mean() for y in (make(center, 10 ** 6 + k, swing) for k in range(tries))])
+        lo, hi = (t, hi) if further > 0 else (lo, t)
+    return center
+
+
+def trial(data, tries=2000, n=1000):
+    """How often each word comes up on invented reports when the older version is right, when the newer one is, and when neither is closer; beside it, what the interval alone would have said."""
     for c, rows in gather(data).items():
         ts = stormy(rows)
-        got, dr = numbers(ts), draws(ts, n)
-        spell, winter = (np.unique(v, return_inverse=True)[1] for v in ([(r.day.toordinal() + r.first) // 5 for r in ts], [r.season for r in ts]))
+        got, dr, make = numbers(ts), draws(ts, n), inventor(ts)
         for a, b in pairs(got):
-            for truth in (a, b):
-                for swing in (0, .2):
-                    seen = collections.Counter()
-                    for k in range(tries):
-                        g = np.random.default_rng(k)
-                        y = got[truth] * np.exp(.6 * (.8 * g.standard_normal(spell.max() + 1)[spell] + .6 * g.standard_normal(len(ts))) + swing * g.standard_normal(winter.max() + 1)[winter])
-                        seen[against(ts, got[a], got[b], np.floor(y + .5), dr)["words"]] += 1
-                    print(f"{o.PLACES[c]}, {b} against {a}, reports around {truth}, winters swing {swing}: " + ", ".join(f"{w} {m}" for w, m in seen.most_common()), flush=True)
+            for swing in (0, .2):
+                for truth, center in ((f"{a} right", got[a]), (f"{b} right", got[b]), ("neither closer", tied(got[a], got[b], make, swing))):
+                    seen = [against(ts, got[a], got[b], make(center, k, swing), dr) for k in range(tries)]
+                    worse, closer = (sum(v["words"].startswith(w) for v in seen) / tries for w in ("Worse", "Closer"))
+                    above, below = (np.mean([f(v["range"]) for v in seen]) for f in (lambda r: r[0] > 0, lambda r: r[1] < 0))
+                    print(f"{o.PLACES[c]}, {b} against {a}, {truth}, winters swing {swing}: Worse {worse:.1%}, Closer {closer:.1%}, neither word {1 - worse - closer:.1%}; the interval alone {above:.1%}, {below:.1%}", flush=True)
 
 
 def page(got_rows):
     pc, inch = p15.pc, lambda g, r: f"{g:+.2f}\" ({r[0]:+.2f} to {r[1]:+.2f})"
     L = ["# Past storms on each version of our method", "",
-         "Rules: `research/PLAN.md` section 51. Script: `research/regrade.py`. Totals of 2 or 3 mornings first due 3 to 8 days out, winters 2020-21 to 2025-26, inches at the Collins stake and Rendezvous Bowl. The same storms for every version. Brackets are 95% intervals.", "",
-         "**The computed number only, not our calls:** what Claude's judgment adds can't be rerun. Utah's lines are rebuilt. The rules were chosen on these winters, so the newest version is flattered. No logged call is changed, and this winter's storms aren't in it.", "",
+         "Rules: `research/PLAN.md` section 51. Script: `research/regrade.py`. Totals of 2 or 3 mornings first due 3 to 8 days out, winters 2020-21 to 2025-26, inches at the Collins stake and Rendezvous Bowl. The same storms for every version. Brackets are 95% intervals, for these winters: too narrow for the next one.", "",
+         "**The computed number only, not our calls:** what Claude's judgment adds can't be rerun. Utah's lines are rebuilt. The rules were chosen on these winters, so the newest version is flattered; the range widths and Alta's bend were fitted on some of them too. No logged call is changed, and this winter's storms aren't in it.", "",
+         f"**\"{NONE}\" is the usual answer and clears nothing:** on invented reports a change the size of the tenth gets it 4 times in 5. \"Worse\" and \"Closer\" need the interval clear of 0 and at least {AGREE} of the six winters the same way. Even so one of them comes up about 1 time in 6 when neither version is closer and winters swing.", "",
+         "**The floor leans on the chart at Alta,** which runs higher than Utah there, so it picks more of the chart's highs and tilts against `m14`. \"Every total\" has no floor.", "",
          *(f"- **{v.name}:** {v.what}." for v in VERSIONS), ""]
     for c, rows in got_rows.items():
         ts, name = stormy(rows), o.PLACES[c]
@@ -230,9 +254,13 @@ def page(got_rows):
             for v in shown if q else ():
                 g = grade(q, got[v][k])
                 L.append(f"| {group} | {v if ps else 'all versions'} | {g['n']} / {g['storms']} | {g['miss']:.2f}\" | {g['over']:.2f} | {pc(g['inside'])} | {pc(g['top'])} | {pc(g['said'])} / {pc(g['came'])} | {g['ranged']} |")
+        for v, x in numbers(rows).items():
+            if v in shown:
+                g = grade(rows, x)
+                L.append(f"| Every total | {v if ps else 'all versions'} | {g['n']} / {g['storms']} | {g['miss']:.2f}\" | {g['over']:.2f} | | | | |")
         L.append("")
         if ps:
-            L += ["Average miss, newer less older, by kind of storm (no words read from these; the last column has no floor on size and decides nothing):", "", "| | " + " | ".join([*list(GROUPS)[1:], f"Every total, big or small ({len(rows)})"]) + " |", "|" + "---|" * (len(GROUPS) + 1)]
+            L += ["Average miss, newer less older, by kind of storm (no words read from these; the last column has no floor on size and decides nothing):", "", "| | " + " | ".join([*list(GROUPS)[1:], "Every total"]) + " |", "|" + "---|" * (len(GROUPS) + 1)]
             for a, b in ps:
                 cells = []
                 for q in [[r for r in ts if f(r)] for f in list(GROUPS.values())[1:]] + [rows]:

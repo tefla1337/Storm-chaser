@@ -3848,14 +3848,20 @@ The plan Aybars approved said to drop it if the rules "don't beat going at the f
 **It can't see** a change every gauge made together (all neighbors are of one network), a fault only in big storms, a fault of one to four winters, slow weather drift (it can pass for a small step, since the shuffle takes winters as independent), or anything in the resorts' six winters that began before them.
 **Built in** `research/record_steady.py`, tests `pipeline/test_record_steady.py`. Rules and script were reviewed on another model before `read` ran; it planted faults at both ends of invented records and they were found and levelled the right way, and its six errors (the resorts' levelling and missing "matters" line, the known fault not enforced, winters left uncorrected, a day's slip, small steps mixed with off ones) were fixed first. Private daily snow is read in place; only winter ratios and marks are printed.
 
-## 51. The same past storms on every version of our method (rules fixed Dec 26 2026, before any version was set beside a report here)
+## 51. The same past storms on every version of our method (rules fixed Dec 26 2026, revised the same day after review, before any version was set beside a report here; §49 in commits up to c16fd9f)
+**Changed after review, before any result (Dec 26).** The review ran the trial on a case the author hadn't: neither version closer. With winters swinging, "Worse" or "Closer" then came up 1 time in 3. No version had been set beside a report, and none has been since.
+- **The words:** the interval clear of 0 was enough; now five of the six winters must go the same way too.
+- **`m15` is out.** The warm-storm change it stood for was closed unmerged (PR 284): its evidence had pooled November and December, which never had the tenth, with the months that do. The live method stays `m14`.
+- **Two rows more** for warm storms at Alta, so those months are never read as one again; and every total, with no floor, gets a row of its own for each version.
+- **Said more plainly:** what "No clear difference" means, what the 6"+ floor leans on, which rules were fitted on winters read here, and what the test of the live command covers.
 **Why (Aybars, Dec 26):** "I want to make sure that when we make changes to our forecast method, we can go back and regrade what past storms look like on the current method." The live grades mix fourteen versions in ten days (`pipeline/SCAN-NOTES.md`, "Method version"), a few storms each.
 Here one set of past storms goes through each version's *computed* number, as if that version had been in force on every date.
-**Gate:** what the ask says when a change to a computed number is put to Aybars. **Next use:** the warm-storm change below (`m15`), then every later one. It changes no number by itself.
+**Gate:** what the ask says when a change to a computed number is put to Aybars. **Next use:** the next one put forward. It changes no number by itself.
 
 **What this can't say, whatever it shows**
-- **The computed part only, never our call.** A real call moves off this number for NBM, the NWS, the experts and the flow, by Claude's judgment. That can't be rerun: in the blind replay Claude recalled how 40 of 60 past storms went (§7, batch 2).
-- **The newest version is flattered.** The January tenth, the chart's start and the warm-storm line were all chosen on these same six winters. Closer here is not proof; worse here, on the winters a rule was picked on, is a real warning.
+- **The computed part only, never our call.** A real call moves off this number for NBM, the NWS, the experts and the flow, by Claude's judgment. That can't be rerun: in batch 2 of the blind replays (§7; `research/backtest.md`) Claude recalled the character of the scored days in 40 of 60 replays, though no daily amounts, and some replays share a storm.
+- **The newest version is flattered.** The January tenth, the chart's start and the warm-storm line were all chosen on these same six winters. Closer here is not proof; worse here, on the winters a rule was picked on, is a warning.
+- **Two parts were fitted on some of them and stay as live:** the range's widths (`m9`) on 2023-24 to 2025-26, which flatters the inside-the-range and odds columns, for every version alike; and Alta's bend on 2020-21 to 2023-24 among others (§24), which reaches only totals first due 3 mornings out. The words rest on the average miss, which the widths don't touch.
 - **Rebuilt charts, not the pictures.** Utah's lines are §41's rebuild, and nobody kept the real ones.
 - **No logged call is replaced or regraded.** `live/` and the scorecard stand as made.
 
@@ -3866,11 +3872,12 @@ Here one set of past storms goes through each version's *computed* number, as if
 | **plain** | the middle of Utah's two rebuilt lines. **A stand-in for everything up to `m12`:** before `m7` no rule gave a number, and `m7` to `m12` gave this middle only when the two lines split | the same middle |
 | **`m13`** | that; first morning January 1 to April 10, a tenth more where it is 5"+ | as plain |
 | **`m14`** | first morning November 18 to April 10, the middle of the 15-day chart's European and American averages. In a warm storm (-7 C or warmer 400 m above the stake), with the chart under 5", or with no chart: as `m13` | as plain |
-| **`m15`** | as `m14`, but in a warm storm Utah's middle without the tenth, whatever its size: warm is looked at before the chart being under 5" | as plain |
 
-- Versions between these changed no computed storm total (`m8`, `m10`, `m11`: what is read or logged). `m15` is written from its branch, not yet merged (Dec 26); if it lands differently, its function here is mended before the run. A test plays the live command, `fam_total.py`, against the version `pipeline/SCAN.md` names.
+- Versions between these changed no computed storm total (`m8`, `m10`, `m11`: what is read or logged).
+- **What the test ties to the live command:** `fam_total.py` is played against the version `pipeline/SCAN.md` names on 378 cases at the rules' edges with the chart's answer given, and on one invented forecast saved both ways, as the live 15-day chart saves it and as the past ones are kept, where the inches, the temperature and the start must agree. So a change to how the live rule adds up the chart, or to its lines, turns the test red until a version here follows. At Jackson it is played where Utah's two lines split, the only time the command gives a middle there.
+- **What it can't tie:** the past forecasts themselves. They come from another archive, with the temperature worked out from what that holds (§41), and mornings start an hour earlier than the command's at Alta and six hours later at Jackson.
 - **Jackson has one number in all of them.** It is printed once, with no comparison.
-- **The storm's temperature,** where `m14` and `m15` need it, is read back from the chart's own snow ratio by the live command's own function (`warmth`), a morning at a time where the live one has 6-hour steps. The model's own temperature is not used for the rule: live, half as many storms counted as warm in §46's reading (which undid the flat 10% in the first hours too), and this regrades what runs.
+- **The storm's temperature,** where `m14` needs it, is read back from the chart's own snow ratio by the live command's own function (`warmth`), a morning at a time where the live one has 6-hour steps. The model's own temperature is not used for the rule: live, half as many storms counted as warm in §46's reading (which undid the flat 10% in the first hours too), and this regrades what runs.
 - **The chart's water factors and its 10% leave out the winter being read,** as §41 has them. The live factors were made on three of these winters, so using them would flatter `m14` more. Alta's bend and level are as live.
 - **The range** is one rule for all (`m9`'s, `band_score.py --range`) around each version's own number, and the odds are the brief's from that range. Before `m9` there was no computed range, so plain's stands for `m9` to `m12`. Under 6" the rule gives none; §46's way is used, the shares for 6", so every version has a range on every row. The rule starts at 4 mornings out: rows first due 3 out have no range and no odds here, and the table gives both counts.
 
@@ -3878,44 +3885,55 @@ Here one set of past storms goes through each version's *computed* number, as if
 - **Totals** of 2 or 3 report mornings, first due 3 to 8 mornings after the run (three-morning ones to 7: the data end at morning 9), the live rule's own windows. A total with a missing report goes, for every version.
 - **Which totals: the average of the two raw forecasts, Utah's middle and the chart's middle, is 6"+.** That is the size a brief puts a range on, and it's one fixed set for every version, now and later.
   - *Not "any version or the report at 6"+".* The report's side would bring in the storms every version missed and leave out the small ones all got right, so all would look too low. "Any version" picks a storm just when one version is at its highest, which counts against the wetter one, and adding a version would change the rows of the old ones.
-  - *What this leaves out:* a storm neither forecast saw. So the same miss is printed over **every total, with no floor,** beside it, deciding nothing.
+  - *What this leaves out:* a storm neither forecast saw.
+  - *At Alta it leans on the chart.* Over all 9,119 totals the chart's middle averages 1.30 times Utah's and spreads wider, and 4,264 have the chart at 6"+ against 3,593 for Utah. So the average picks more on the chart's highs, and a forecast picked for being high tends to be too high: that tilts against `m14`.
+  - So each version's miss, and the difference, are printed over **every total, with no floor,** beside these, deciding nothing. If the two disagree about `m14`, both are said.
 - **Independent storms,** beside the number of totals: the most that can be picked with first mornings at least five days apart. And the ten-day blocks of issue dates the intervals redraw (§41).
 - What fell: the Collins stake and Rendezvous Bowl on their own clocks, §41.
 
 **What is printed,** a place and a version at a time: average miss; forecast over what fell; reports inside the range and over its top; 12"+ odds said and came. Then the same for:
 - **warm storms and the rest,** by the *model's* own temperature, -7 C, so the groups are the same for every version, and storms the live reading fails to call warm are seen;
+- **warm storms at Alta in two halves:** first morning January 1 to April 10, and November and December. The tenth applies only in the first;
 - **big ones called:** the same average of the two at 12"+.
 
-**Each version against the one before,** and the newest against plain, since steps too small to show can add up. The newer one's average miss less the older one's, in inches, on all the totals; 95% interval from ten-day blocks of issue dates redrawn within each winter, 10,000 times, seed 20261227. Above 0 is worse. A total where the two give the same number counts as 0, so a rule that touches few storms is judged by those, and their number is printed.
+**Each version against the one before,** and the newest against plain, since small steps can add up. The newer one's average miss less the older one's, in inches, on all the totals; 95% interval from ten-day blocks of issue dates redrawn within each winter, 10,000 times, seed 20261227. Above 0 is worse. A total where the two give the same number counts as 0, so a rule that touches few storms is judged by those, and their number is printed.
 
 | Words | When | What follows |
 |---|---|---|
-| **Worse on past storms** | the whole interval is above 0 | it doesn't go live without Aybars being told so in the ask; if it is live already, he is told |
-| **Closer on past storms** | the whole interval is below 0 | said in the ask, with "not proof: the rule was chosen on these winters" |
-| **No clear difference** | anything else | said in the ask |
+| **Worse on past storms** | the whole interval is above 0, **and** the newer one was further off in at least five of the six winters | it doesn't go live without Aybars being told so in the ask; if it is live already, he is told |
+| **Closer on past storms** | the whole interval is below 0, **and** the newer one was closer in at least five of the six winters | said in the ask, with "not proof: the rule was chosen on these winters" |
+| **No clear difference** | anything else, the usual answer | said in the ask, with "that doesn't clear it": a change as big as the tenth gets this 4 times in 5 |
+
+A winter the newer version never changed counts for neither side, so a rule that touches fewer than five winters can't get a word.
+**Why the winters are counted too:** the interval redraws blocks inside winters, so it asks what these winters would say again, not what another would. One or two odd winters can put it clear of 0; they can't make five.
 
 The words go with all the totals only. The groups get their difference and interval and no words. Beside each: in how many of the winters it changed the newer one was closer, six at most, and how many storms it changed. No version is taken out, put in or tuned on this table.
 
 **How many, and what it can see** (forecasts only; no report opened)
 
-| At 6"+ | Totals / storms / blocks | Warm | The rest | 12"+ called |
-|---|---|---|---|---|
-| Alta | 3,965 / 131 / 79 | 555 / 41 | 3,410 / 122 | 1,947 / 98 |
-| Jackson | 3,339 / 128 / 79 | 230 / 23 | 3,109 / 125 | 791 / 64 |
+| At 6"+ | Totals / storms / blocks | Warm | Of those, Jan 1 to Apr 10 | Nov and Dec | The rest | 12"+ called |
+|---|---|---|---|---|---|---|
+| Alta | 3,965 / 131 / 79 | 555 / 41 | 346 / 26 | 209 / 16 | 3,410 / 122 | 1,947 / 98 |
+| Jackson | 3,339 / 128 / 79 | 230 / 23 | not split | not split | 3,109 / 125 | 791 / 64 |
 
 Less the reports' gaps. Totals with a range: 3,248 and 2,730. The live reading calls 307 of Alta's 555 warm totals warm, and 17 of the rest.
 
-`trial`: invented reports around the older or the newer number at Alta, storm scatter 0.6 on the log scale, 200 tries a cell. Times out of 200 it said Worse / No clear difference / Closer:
+`trial`: invented reports at Alta, storm scatter 0.6 on the log scale, 2,000 tries a cell, whole winters swinging by 0 or by 0.2 besides. **Neither closer** is a true tie: reports around a number between the two, placed so that neither has the smaller miss on average. How often it said Worse / Closer; the rest is "No clear difference":
 
-| | Totals / storms given another number | Older one true | The same, winters swing by 0.2 | Newer one true | Winters swing |
-|---|---|---|---|---|---|
-| `m13` against plain | 2,927 / 92 | 43 / 156 / 1 | 59 / 130 / 11 | 3 / 153 / 44 | 10 / 132 / 58 |
-| `m14` against `m13` | 3,637 / 126 | 119 / 81 / 0 | 114 / 83 / 3 | 0 / 78 / 122 | 1 / 89 / 110 |
-| `m15` against `m14` | 157 / 13 | 15 / 180 / 5 | 23 / 162 / 15 | 4 / 184 / 12 | 9 / 167 / 24 |
-| `m15` against plain | 3,637 / 126 | 161 / 39 / 0 | 139 / 60 / 1 | 0 / 48 / 152 | 0 / 73 / 126 |
+| | Totals / storms given another number | Winters swing | Older one right | Newer one right | **Neither closer** | Neither closer, by the first rule (interval alone) |
+|---|---|---|---|---|---|---|
+| `m13` against plain (the tenth) | 2,927 / 92 | 0 | 14% / 1% | 1% / 14% | **3% / 4%** | 5% / 5% |
+| | | 0.2 | 16% / 3% | 4% / 16% | **7% / 9%** | 15% / 17% |
+| `m14` against `m13` | 3,637 / 126 | 0 | 55% / 0% | 0% / 50% | **4% / 5%** | 5% / 7% |
+| | | 0.2 | 34% / 1% | 1% / 33% | **7% / 9%** | 15% / 19% |
+| `m14` against plain | 3,794 / 128 | 0 | 73% / 0% | 0% / 66% | **3% / 5%** | 5% / 6% |
+| | | 0.2 | 45% / 0% | 0% / 42% | **7% / 10%** | 15% / 19% |
 
-- **A step as small as the tenth is mostly missed, and `m15`'s, on 13 storms, nearly always.** For those "No clear difference" is the likely answer whichever is right, and it doesn't clear a rule.
-- **The wrong word comes up to 15 times in 200** when winters swing, most for the smallest step: the intervals redraw blocks inside winters, not winters.
+- **A word with nothing behind it:** about 1 time in 12 if winters don't swing, 1 in 6 if they swing by 0.2, 1 in 5 at 0.3 (a side run). How much real winters swing isn't known, so take 1 in 6.
+- **A real change the size of the tenth is caught about 1 time in 7.** With winters swinging, a word on so small a step comes up nearly as often when there is nothing to find (16%) as when there is (19%): it is a lean, not a finding.
+- **A step as big as the chart's start is caught 1 time in 3 to 1 in 2.**
+- **So "No clear difference" is the usual answer for a small change, whichever is right, and a common one for a big change. It clears no rule.**
+- **Other guards tried on the same invented reports,** before any result. Redrawing whole winters: as many empty words when winters swing, twice as many when they don't. A t interval on the six winters' averages: 1 empty word in 20 whatever the swing, but it catches less than half as much with winters swinging, and widened to the same rate of empty words it catches no more. All six winters: 2 to 4% empty words, and the tenth caught 2 to 5% of the time. Five of six is kept because none did better for the same rate and the count is in the table to be checked by eye.
 
 **This winter's storms are locked.** `regrade.py` refuses any forecast, morning or report from November 1 2026 on, until the dated reads are done on Apr 30 2027 (§§27 and 46, and the Jackson chart). Unlocking is a deliberate later edit with its own line in `DECISIONS.md`. Utah's levels, measured on this fall's charts (§41, forecasts only), are written in as numbers, so nothing of this winter is opened at all.
 
@@ -3927,7 +3945,7 @@ Less the reports' gaps. Totals with a range: 3,248 and 2,730. The live reading c
   - *What it would take:* a run over §20's 2024 month as a description (too few storms to say more), or, better, this winter's own `three-way` and `nbm-alone` rows, graded after the lock.
 
 **Built in** `research/regrade.py`: `counts` and `trial` (no report opened), `run`, which refuses without `--reviewed`. A later version is one function and one line in `VERSIONS`. Tests: `pipeline/test_regrade.py`, invented data.
-**Order of work:** (1) these rules, committed alone; (2) code and tests; (3) both reviewed on a different model; (4) one run, `our-start/regrade.md` on `research-data`; (5) the reading in `research/backtest.md`. After that a new version is added and the table rerun with its proposal.
+**Order of work:** (1) these rules, committed alone; (2) code and tests; (3) both reviewed on a different model, then revised (above) and looked at again; (4) one run, `our-start/regrade.md` on `research-data`; (5) the reading in `research/backtest.md`. After that a new version is added and the table rerun with its proposal.
 
 ## Order
 1. Done Dec 15: the archive probe; the Rendezvous Bowl record; the first extraction sample (result and next
