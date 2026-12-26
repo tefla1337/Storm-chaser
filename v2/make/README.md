@@ -1,8 +1,9 @@
-# Redrawing the mountain pictures
+# Retaking the mountain pictures
 
-`scene.py` draws `assets/scene-*.webp` (and the 5:6 crops `card-*.webp` are cut from them) from the storm maps' own files (heights `-h.bin`, light `-lit-*.webp`, trees `-tr.bin`),
-which live on branch `storm-maps`. Fetch them with `gh api .../contents/<path> -H 'Accept: application/vnd.github.raw'`:
-the public site doesn't serve the `.bin` files. Views: Alta from the south, Jackson from the west, Steamboat from the east, the rest from the south.
+The pictures are taken from our own 3D storm maps (branch `storm-maps`, folder `maps/`): real terrain, single trees, no run lines or lifts.
+1. Put `maps/` from that branch in an empty folder and serve that folder on port 8151 (`python3 -m http.server 8151`).
+2. `node v2/make/views.js OUT [name ...]` takes them at 2400 by 1000, about 30 seconds each without a graphics card. Every camera is in the list at the top.
+3. `python3 v2/make/views.py OUT v2/assets` brightens them, gives them a deeper sky and cuts `view-*.webp`, `view-*-s.webp` (phones) and `card-*.webp`.
 
 # The other data files
 

@@ -152,7 +152,7 @@ main {
   margin: auto;
 }
 .band {
-  padding: clamp(26px, 3.6vw, 48px) max(16px, calc((100vw - 1208px) / 2));
+  padding: clamp(26px, 3.6vw, 48px) max(16px, calc((100vw - var(--w)) / 2));
 }
 .band.panel {
   background: var(--panel);
@@ -829,7 +829,7 @@ footer {
   background: var(--head);
   color: #fff;
   font-size: 14px;
-  padding: 28px max(16px, calc((100vw - 1208px) / 2));
+  padding: 28px max(16px, calc((100vw - var(--w)) / 2));
 }
 footer a {
   color: #fff;
@@ -2319,7 +2319,7 @@ h1.long {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 10px max(16px, calc((100vw - 1208px) / 2));
+  padding: 10px max(16px, calc((100vw - var(--w)) / 2));
   background: var(--panel);
   color: inherit;
 }
