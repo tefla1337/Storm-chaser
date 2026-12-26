@@ -4443,9 +4443,10 @@ What a call brought, every look:
 
 Tables, the cut-down forecasts and the closer look: `research-data`, `chase-bar/`. Scripts: `research/passed_over.py`, `pipeline/test_passed_over.py`.
 
+<<<<<<< HEAD
 ## Can the Total snow map itself be corrected across the West? (PLAN §39; Dec 26 2026)
 
-**For Aybars: no, not to the standard set beforehand, so by the rules there is no corrected map and no second try. Plain Kuchera is the better plain map: it missed the resorts' reports by 39% less than Utah's ratio does on this model.** The corrected map met 17 of 18 marks and beat Kuchera at the gauges and, by a little, at the resorts. It missed the one that matters most for reading a number off it: on forecasts one to five days ahead it still came up short by about a quarter at Copper, A-Basin and Winter Park.
+**For Aybars: no, not to the standard set beforehand, so by the rules there is no corrected map and no second try. Plain Kuchera is the better plain map: on this model its squared miss against the resorts' reports was 39% less than Utah's (27% less on forecasts one to five days ahead, four Colorado resorts).** The corrected map met 17 of 18 marks and beat Kuchera at the gauges and, by a little, at the resorts. It missed the one that matters most for reading a number off it: on forecasts one to five days ahead it still came up short by about a quarter at Copper, A-Basin and Winter Park.
 
 **The mark it missed.** Section 33's 306 whole runs, mornings 1 to 5, reported for each 10" shown:
 | Resort | Plain, Utah | Plain, Kuchera | Corrected | Needed |
@@ -4459,7 +4460,7 @@ Three of four had to be inside; one was. On those runs the correction barely bea
 
 **What it did do**
 - **The water can be fixed.** Winter water at 821 gauges on two winters it was not built on: the middle gauge caught 1.12 (Colorado), 1.28 (Utah) and 1.07 (Wyoming) times the plain map's, and 0.99, 1.01 and 1.04 times the corrected one's; the typical gap fell from 1.20 to 1.31 down to 1.06 to 1.07. It holds this winter too, on the model version now live (1.02, 1.00, 0.99). But PRISM read most of these gauges in the building winters, so this shows steadiness.
-- **With gauges hidden** and guessed from their neighbors, the gap was 1.14 to 1.19: better than either plain map, short of what PRISM gives. At six gauges PRISM never used: 1.26, against 1.37 plain and 1.24 at Kuchera.
+- **With gauges hidden** and guessed from their neighbors, the gap was 1.14 to 1.19: better than either plain map, short of what PRISM gives. This winter so far they do no better than Kuchera in Utah and Colorado. At six gauges PRISM never used: 1.26, against 1.37 plain and 1.24 at Kuchera.
 - **At the resorts** (first hours of each run, test winters), squared miss against plain Kuchera's: 0.87 (range 0.72 to 1.05) with the resort left out, 0.79 (0.70 to 0.92) with its own factor. Against plain Utah's: 0.53 and 0.48.
 - **Water isn't the whole story.** What was left to the inches (k) ran from 1.05 at Snowbird to 1.54 at Highlands, so one number for the whole map was a poor fit, worst at Highlands (0.79 of the plain map's water, and it needed more).
 
@@ -4469,17 +4470,58 @@ Three of four had to be inside; one was. On those runs the correction barely bea
 | Utah | 21" | 20.9" | 17.1" | 14.5" | 14" | 16" | 12.4" | 16.1" | 13.7" | 13.2" |
 | Kuchera | 16.3" | 16.1" | 11.9" | 10.8" | 11.6" | 12.7" | 9" | 12.1" | 10.7" | 9.5" |
 
-Kuchera missed by less than Utah at all ten (all together 0.61 of Utah's squared miss, range 0.53 to 0.72), so the choice between them isn't close. It isn't a better ratio: it makes more snow of each inch of water, and this model is short of water. A fix to one would undo the other.
+Kuchera missed by less than Utah at all ten (all together 0.61 of Utah's squared miss, range 0.53 to 0.72), so the choice between them isn't close. That says nothing about which formula is better where the water is right: Kuchera makes more snow of each inch, and this model is short of water, so the two errors offset.
 
 **What it means for the map's colors.** They use the ratio at the model's own ground, which is lower than the stakes. On the five runs the app held on Dec 25, Kuchera's color at the pin was 0.82 of its number at Alta's stake, 0.81 at Jackson's and at Steamboat's summit, and 0.90 to 1.02 at the others. So at Alta the plain Kuchera map shows about half of what gets reported.
 
-**A lead: the 15-day chart's European line reads low against Jackson's own reports.** Jackson reported 13.8" for each 10" of it on the test winters (same water, first hours), and it missed by more than plain Kuchera (0.169 against 0.120). At Alta it holds (10.8 to 10.9", miss 0.07 to 0.08 against Kuchera's 0.20). Jackson's factor comes from a gauge on Teton Pass, and the resort's headline is the higher of two stakes, so part of this may be the yardstick. Nothing changes on it here; it goes to `IMPROVE.md`.
+**A lead: the 15-day chart's European line reads low against Jackson's own reports.** Jackson reported 13.8" for each 10" of it on the test winters (same water, first hours), and it missed by more than plain Kuchera (0.169 against 0.120). At Alta it holds (10.8 to 10.9", miss 0.07 to 0.08 against Kuchera's 0.20). Jackson's factor comes from a gauge on Teton Pass, and the resort's headline looks to be the higher of two stakes (three days checked), so part of this may be the yardstick. Nothing changes on it here; it goes to `IMPROVE.md`.
 
 **What could still be wrong**
-- The mark was missed narrowly (12.8 to 13.0" against 12.5"). The rules said what a miss means before any number was seen, so it stands.
-- NCAR's copy of the runs holds 1 to 12% more water at these four resorts than the copy the map and section 33's runs come from. The correction was built on NCAR's, so some of the shortfall on whole runs is that, not the forecasts' lead. It was known and written down before the score.
+- **The missed mark is about the size of a known mismatch.** NCAR's copy of the runs, which the correction was built on, holds 1 to 12% more water at these four resorts than the copy the map and section 33's whole runs come from (5 to 8% by the reviewer's count). Without it the four averages would come to about 12.4, 12.1, 11.9 and 10.2" for each 10", all inside. It was written down before the score and not allowed for, so the miss stands; setting it right now and calling it a pass would be tuning to the answer.
+- **What could reopen it:** the same rules with the correction built on the map's own copy, read once on runs nobody has scored, this winter's, after April 30 2027.
 - Ten resorts, two test winters, last season's model version; resorts' headline numbers, one stake each.
 
 **What follows (a proposal; how the app looks is Aybars's call):** the Total snow map shows one plain map, at Kuchera's ratio, labeled as the model as it comes, with no resort table and no ratio switch.
 
 Tables: `research-data`, `west-snow/`. Script: `research/west_correction.py`.
+=======
+## Does holding out for a bigger storm get better skiing? (PLAN §40; Dec 26 2026)
+
+**For Aybars: no sign that it does, though this test was too weak to settle it. Knowing which storms would ski well did far better than holding out for size, and at Alta, as late as Jan 14, 21 winters of 22 still had a storm ahead that skied well.** Over 22 winters at Alta, spending two chases on the first two storms of 20"+ gave 2.3 good ski days of a possible 6. Holding out for bigger ones gave 2.1. Knowing ahead how each storm would ski would have given 4.2.
+**It changes nothing today.** The "hold out for" number stays a number about snow. Whether a forecast can pick the better-skiing storms is what the cold-and-calm test is for; if it passes, these chase plans are scored on it (`TODO.md`).
+
+A good day is §34's: fresh, light, calm and cold. A chase is three set mornings at one place. Rules and code were fixed before the run (b0d61fd). Good days a winter, every date from Dec 15 to Apr 10:
+
+| Two chases, spent on | Alta (22 winters) | Jackson (21, the weaker record) |
+|---|---|---|
+| The first two storms of 20"+ | 2.3 | 3.1 |
+| Holding out for size (§35's falling bar) | 2.1 | 3.1 |
+| The first two of 20"+ that will ski well (two or more good days) | 4.2 | 3.9 |
+| The best two, looking back | 4.6 | 4.3 |
+
+(Don't read Alta against Jackson: Jackson is scored more leniently.)
+
+**1. Holding out for size: "Not shown".** At Alta it came out 0.23 good days a winter behind (99% -1.05 to +0.59), ahead in 7 winters, level in 5, behind in 10. With one chase it was 0.14 ahead, with three 0.36 behind, neither clear of 0; at Jackson the most it moved was 0.24. On this winter's open dates, Alta, two chases: 0.32 behind (99% -1.09 to +0.50). Two reasons: size says little about skiing (1.4 good days a trip at 20 to 30", 1.5 at 30" and up; between two storms of one winter the bigger skied better 53% of the time, §34), and holding out left 0.4 of the two chases unused.
+**2. Knowing how it will ski: worth 1.9 good days a winter at Alta** with two chases (99% +1.1 to +2.7), 0.7 to 0.8 at Jackson (-0.1 to +1.6), 1.3 to 1.5 at Alta on this winter's open dates and next to nothing at Jackson on them. This is a perfect forecast, so a real one adds less. A good part of it would show up even if good days fell at random, since anyone told outcomes ahead does better: with good days shuffled among the same storms, the reviewer still got about 1.1 of the 1.9.
+**3. Still to come.** Half of the 20"+ trips skied well (50% at Alta, 54% at Jackson). A winter, on average, from each date on (this winter's open dates in brackets; the winters are counted on every date):
+
+| From | Alta, 20"+ that skied well | Winters of 22 with one or more / two or more | Jackson, same | Winters of 21 |
+|---|---|---|---|---|
+| Dec 27 | 2.7 (2.4) | 21 / 18 | 2.1 (1.2) | 19 / 13 |
+| Jan 14 | 2.4 (2.0) | 21 / 16 | 1.8 (0.9) | 18 / 11 |
+| Feb 3 | 2.0 (1.9) | 20 / 13 | 1.3 (0.9) | 14 / 9 |
+| Feb 22 | 1.7 (1.7) | 19 / 12 | 0.8 (0.8) | 11 / 5 |
+| Mar 8 | 1.1 (1.1) | 17 / 8 | 0.5 (0.5) | 8 / 2 |
+| Mar 22 | 0.7 (0.7) | 12 / 3 | 0.3 (0.3) | 6 / 1 |
+
+At Alta, from Jan 14, 21 of 22 winters still had a 20"+ storm that skied well and 16 had two or more (19 and 13 on this winter's open dates); from Mar 22, 12 and 3. Jackson runs thinner: 18 of 21 from Jan 14, 13 on open dates. These are hindsight counts, from that morning on: they assume you can go and can tell which storm will ski well. Whether a warm or windy forecast can tell that isn't tested here.
+
+**What could still be wrong**
+- Winters differ so much that 22 of them could hardly have shown a gain or a cost here (made-up scores, §40): "Not shown" was the likely answer before the run. The averages are descriptions.
+- The day measure is stricter than Aybars and fails their favorite day (Apr 3 2026, 10:1). It knows nothing of terrain openings, crowds or light.
+- Sizes are taken as known. With real forecasts holding out loses most of its edge in inches too (§37).
+- Three set mornings. The day after a storm, often good, isn't counted.
+- Three Alta trips of 20"+ are out because a day couldn't be scored (Jan 5 2008, Feb 17 2009, Dec 21 2015), and Jackson's 2019-20.
+
+Script: `research/chase_quality.py`, `pipeline/test_chase_quality.py`. Inputs: `research-data`, `storm-ski/` and `rendezvous-bowl/`, and `data/alta_collins_daily.csv` on `climo`.
+>>>>>>> origin/main
