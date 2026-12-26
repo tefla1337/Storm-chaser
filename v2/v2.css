@@ -471,3 +471,8 @@ nav.steps { border: 0; padding: 0; }
 @media (max-width: 400px) { .trip .q b { font-size: 14px; } }
 .chips.only { flex-wrap: wrap; overflow: visible; }
 @media (max-width: 620px) { .leg .look.figs { margin-top: -4px; } .steps { margin-inline: 0; } }
+
+/* ---- After the three reviews ---- */
+.mc.fell { background: color-mix(in srgb, var(--ink) 15%, var(--bg)); color: var(--ink); font-weight: 500; }
+.boxes .part { display: block; font: 500 13px/1.2 var(--face); font-style: normal; }
+.todo .lean { display: block; margin-top: 4px; }

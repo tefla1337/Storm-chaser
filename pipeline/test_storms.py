@@ -44,6 +44,12 @@ def test_words_find_their_storm_by_date():
 def test_words_that_match_nothing_are_named():
     got, odd = st.build(CALLS, "### 1/9 – 1/10 · Alta · Later storm\nWords.\n### New Year\nWords.\n### 2/30 · Alta · None\nx\n", DAY)
     assert odd == ["Storms, Later storm", "Storms, New Year", "Storms, 2/30 · Alta · None"] and not any("name" in s for s in got)
+    assert st.build(CALLS, "### 12/20 – 12/21 · Alta · Old storm\nWords.\n", DAY)[1] == []      # through already: old, not lost
+
+
+def test_leap_day_only_in_its_years():
+    assert st.near(2, 29, dt.date(2028, 2, 25)) == dt.date(2028, 2, 29)
+    assert st.build(CALLS, "### 2/29 · Alta · Leap\nx\n", dt.date(2026, 12, 26))[1]              # 2027 has none: named, no crash
 
 
 def test_the_printed_heading_reads_back():

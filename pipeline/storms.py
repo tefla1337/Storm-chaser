@@ -60,7 +60,14 @@ def written(text, day):
 
 
 def near(month, day, today):
-    return min((dt.date(today.year + n, month, day) for n in (-1, 0, 1)), key=lambda d: abs(d - today))
+    """That month and day in the year closest to today; 2/29 only in the years that have it."""
+    got = []
+    for n in range(-1, 2):
+        try:
+            got.append(dt.date(today.year + n, month, day))
+        except ValueError:
+            continue
+    return min(got, key=lambda d: abs(d - today))      # none: ValueError, as for any day that isn't one
 
 
 def build(calls, text, day):
@@ -70,7 +77,7 @@ def build(calls, text, day):
         best = max(out, key=lambda s: share(w["first"], w["last"], s["first"], s["last"]), default=None) if "bad" not in w else None
         if best and share(w["first"], w["last"], best["first"], best["last"]) and "name" not in best:
             best |= {k: v for k, v in w.items() if k not in ("first", "last") and v} | {"name": w["name"]}
-        else:
+        elif "bad" in w or w["last"] >= day.isoformat():     # words left over from a storm that is through are only old
             odd.append(f"Storms, {w.get('bad') or w['name'] or w['first']}")
     return out, odd
 

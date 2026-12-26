@@ -359,7 +359,7 @@ def our_calls(main, today):
     for k, _ in newest:
         if not any(k[:2] == h[:2] and sf.share_morning(k[2:], h[2:]) for h in held):
             held.append(k)
-    began = {k[1:]: m[1] for k, r in ours if (m := START.search(r.get("note") or ""))}      # the last look that says it
+    began = {k[1:]: m[1] for k, r in sorted(ours, key=lambda x: (x[0][0], clock(x[1]))) if (m := START.search(r.get("note") or ""))}      # the last look that says it
     looks = sorted({k[0] for k, _ in ours}, reverse=True)
     issued = looks[0] if looks else None
     out, lost = {}, {id(r): k[0] for k, r in ours if k not in held}   # a lost window still counts in an earlier day's trend

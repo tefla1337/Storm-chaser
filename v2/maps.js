@@ -570,6 +570,7 @@ const rainPicture = (g, k) =>
   (cache["r" + g.frames[k].img] ||= file("data/" + g.frames[k].img)
     .then((r) => r.blob())
     .then((b) => createImageBitmap(b, { premultiplyAlpha: "none", colorSpaceConversion: "none" }))
+    .then((b) => Object.assign(b, { name: g.frames[k].img }))
     .catch((e) => {
       delete cache["r" + g.frames[k].img];
       throw e;
@@ -577,7 +578,7 @@ const rainPicture = (g, k) =>
 /* One total out of a total snow picture, square root of inches, less what had fallen by picture b. from: 0 Utah, 1 Kuchera, 2 water. */
 const MOST = [150, 150, 15];
 function sinceThen(pic, b, from) {
-  const id = [from, b?.width].join();
+  const id = [from, b?.name].join();
   if (pic.since?.id !== id) {
     pixel(pic, 0, 0);
     if (b) pixel(b, 0, 0);

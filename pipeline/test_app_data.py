@@ -139,6 +139,13 @@ def test_a_storm_the_afternoon_moved_shows_its_new_mornings():
     assert [(c["first"], c["last"], c["ml"]) for c in got] == [("2026-12-26", "2026-12-27", 7)]
 
 
+def test_the_last_look_of_the_newest_day_says_where_the_number_starts():
+    cols = "issued,site,start,end,snow_from,snow_to,snow_lo,snow_ml,snow_hi,source,note,writer\n"
+    line = lambda day, said, who: f"{day},CLN,2026-12-25,2026-12-26,2026-12-25,2026-12-26,5,10,20,system,{said},m/{who}\n"  # noqa: E731
+    d = temp_main(forecasts=cols + line("2026-12-21", "start=utah", "afternoon") + line("2026-12-22", "start=chart", "scan"))      # the older day's look is the later one on the clock
+    assert [c["start"] for c in ad.our_calls(d, NOW.date())[1]["CLN"]] == ["chart"]
+
+
 def test_experts_keep_the_newest_post_of_48_hours():
     head = "read_utc,issued_utc,author,region,url,summary\n"
     d = temp_main(experts=head

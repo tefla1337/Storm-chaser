@@ -48,13 +48,15 @@ if len(sys.argv) > 1:
 nws = {(r["site"], r["issued"], r["snow_from"], r["snow_to"]): number(r["snow_ml"]) for r in rows("forecasts") if r["source"] == "nws" and r["snow_ml"] and r["note"].startswith("grid")}
 
 
-def beside(c, d, g, note):
-    """What the others had that day for the same mornings."""
+def beside(c, d, g, note, again):
+    """What the others had that day for the same mornings. again: a later look that day, whose NBM is the one its note names (the scorer keeps the morning's)."""
     k = (c, d, g["first"], g["last"])
     said = {"nbm": nbm.get(k), "nws": nws.get(k)}
     for name, code in (("euro", "ENS"), ("amer", "GEFS")):
         m = re.search(rf"\b{code} ~?(\d+(?:\.\d+)?)", note)
         said[name] = number(m[1]) if m else None
+    if again and (m := re.search(r"\b(?:Blend|NBM) (?:\d+z )?(?:[\d.+]+=)?(\d+(?:\.\d+)?)in", note)):
+        said["nbm"] = number(m[1])
     if old.get(k):
         said["far"] = True  # NBM still read a few miles from the resort: shown, never averaged
     return {n: v for n, v in said.items() if v is not None}
@@ -79,7 +81,7 @@ for c in SITES:
             continue
         # the file is in the order it was written, so the last row of a day is that day's latest
         by_day = {r["issued"]: r for r in whole}
-        calls = [{"day": d, "ml": float(r["snow_ml"]), "lo": float(r["snow_lo"]), "hi": float(r["snow_hi"]), **beside(c, d, g, r["note"])} for d, r in sorted(by_day.items())]
+        calls = [{"day": d, "ml": float(r["snow_ml"]), "lo": float(r["snow_lo"]), "hi": float(r["snow_hi"]), **beside(c, d, g, r["note"], sum(x["issued"] == d for x in whole) > 1)} for d, r in sorted(by_day.items())]
         storms.append({"site": c, "first": g["first"], "last": g["last"], "calls": calls, "got": round(sum(got), 1), "days": dict(zip(days, got))})
 
 skied = [
@@ -89,6 +91,6 @@ skied = [
 ]
 # Aspen Highlands, where Aybars skis: its own report beside Snowmass's, which stays the one we grade (Aybars, Dec 26 2026)
 high = {r["morning"]: r for r in rows("reported") if r["resort"] == "aspenhighlands" and r["kind"] == "reported" and r["snow_24h"] != ""}
-newest = high[max(high)]
-highlands = {"days": {d: float(r["snow_24h"]) for d, r in sorted(high.items())}, "base": number(newest["base"]), "open": number(newest["pct_open"])}
+newest = high[max(high)] if high else {"base": "", "pct_open": ""}
+highlands = high and {"days": {d: float(r["snow_24h"]) for d, r in sorted(high.items())}, "base": number(newest["base"]), "open": number(newest["pct_open"])}
 print(json.dumps({"storms": storms, "fell": fell, "highlands": highlands, "skied": skied}, indent=1))
