@@ -4631,7 +4631,41 @@ Six winters of past forecasts, storm totals of 2 or 3 mornings, first due 3 to 8
 
 Tables and the cut-down forecasts: `research-data`, `our-start/`. Scripts: `research/our_start.py`, `pipeline/test_our_start.py`.
 
-## Do Alta's early-winter storms ski worse, and does waiting for later ones pay? (PLAN §42; Dec 26 2026)
+## The 15-day chart's ranges at Utah's level (PLAN §42; Dec 26 2026)
+
+**For Aybars: at Alta the 15-day chart's ranges are about right as they are, and showing its models at Utah's level would break them: over the whole run 28% of reports would top the "possible" range instead of 11%, where 10% is right. At Jackson Utah's level is the better of the two, and both run low.**
+So one level for both places has a price at Alta. The average miss there is about as good either way, but Utah's level runs a quarter low, and its ranges and chance of a big storm run low with it.
+
+The redesign proposed showing the European and American at the level of Utah's charts, so that they match where our call starts. Each member's snow was moved to that level as it would do it, on six winters of past runs, both models together. Rules and code were reviewed twice and fixed before the run (63494d8). In brackets: 95%.
+
+| Reports over the top of the possible range (10% is right) | Gauge's level (the chart now) | Utah's level | Reading |
+|---|---|---|---|
+| **Alta, whole run (mornings 2 to 14)** | 11% (7 to 16) | 28% (21 to 34) | **Worse** |
+| **Alta, three mornings first due 10 to 12** | 11% (9 to 14) | 21% (17 to 25) | **Worse** |
+| Alta, three mornings first due 3 to 7 | 12% (8 to 16) | 24% (19 to 29) | Worse |
+| **Jackson, whole run** | 30% (22 to 39) | 20% (14 to 27) | **Better** |
+| **Jackson, three mornings first due 10 to 12** | 20% (16 to 25) | 17% (12 to 21) | **No difference shown** |
+| Jackson, three mornings first due 3 to 7 | 28% (22 to 33) | 21% (17 to 26) | Better |
+
+**Alta**
+- **As it stands the chart holds up to day 14.** Its possible range held 81% of whole runs and 81 to 85% of three-morning totals, its likely range 50 to 55% (half is right), and its average came to 0.96 to 0.98 of what fell. This is the first grade of those ranges in inches.
+- **That is six winters together; one winter swings a lot.** Over the whole run the gauge's level ran from 0.76 of what fell in 2022-23 (31% over the top) to 1.57 last winter (none). Utah's level sat nearer 10% in 2021-22 and last winter, the gauge's in the other four.
+- **At Utah's level it runs low and too narrow:** 69% of whole runs inside, the average at 0.75 of what fell. Snow of 12"+ in three mornings first due 3 to 7 came 59% of the time in these windows; 54% of members had it at the gauge's level, 42% at Utah's.
+- **The averages don't settle it.** Utah's level misses by a little less past day 9 and on single mornings, a little more on nearer storms and a tenth more on the whole run.
+- §41 still stands beside this: in warm storms the gauge's level averaged 1.44 times what fell, and our own call would do no better starting from it.
+
+**Jackson**
+- **The chart runs low at both levels.** At its own, only 60% of whole runs landed inside the possible range, and the average was 0.78 of what fell; at Utah's 69% and 0.84. Utah's level is a small step the right way, not a fix. That needs new factors (`IMPROVE.md`).
+- **Its chance of a big storm runs low too:** 12"+ in three mornings first due 3 to 7 came 48% of the time in these windows, where 31% of members had it at the gauge's level and 35% at Utah's.
+
+**Each model alone** holds less than the two together: at the gauge's level 72 and 74% at Alta and 59 and 63% at Jackson, on three mornings first due 3 to 7. The app shows those ranges too.
+**One ratio for the whole run** in place of one a morning changes nothing: 27 and 20% over the top.
+
+**What could still be wrong.** §41's limits. The rebuilt Utah level stands on this fall's charts. The European AI, a third of the chart, has no Utah line and one past winter, so nothing here covers it. The windows share the same storms. Three mornings count only where the two levels averaged 5"+.
+
+Tables and the cut-down forecasts: `research-data`, `our-start/chart-level.md` and `our-start/far/`. Scripts: `research/chart_level.py`, `pipeline/test_chart_level.py`.
+
+## Do Alta's early-winter storms ski worse, and does waiting for later ones pay? (PLAN §43; Dec 26 2026)
 
 **For Aybars: this gives no reason to save an Alta chase for later in the winter, or to hurry one. On 44 winters from 1957-58 to 2003-04, not scored before, 50% of the 20"+ storms before Jan 10 skied well against 53% of later ones: too close to call (later storms from 9 points worse to 14 better). Taking no chase before Feb 15 didn't pay: 2.7 good ski days of a possible 6, against 3.0 for the first two 20"+ storms (33 winters).** So the lead from the winters since 2004-05 (part 4 of "Does holding out for a bigger storm get better skiing?") did not carry over to older ones. This can't tell those winters' luck from a change since then. No rule card, and nothing here for or against any one storm.
 **What did repeat is the wind:** days of early-winter storms were too windy about twice as often as later ones, in both sets of winters. Later storms had heavy snow more often in the older winters, which evened it out.

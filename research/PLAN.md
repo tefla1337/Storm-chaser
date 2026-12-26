@@ -3492,7 +3492,49 @@ So at Alta the test can tell the two apart, with about one wrong "Switch" in eig
 **Built in** `research/our_start.py`: `pull`, `recipe`, `counts`, `trial` (none sets a forecast beside a report), `score`, which refuses without `--reviewed`. Tests: `pipeline/test_our_start.py`, invented data.
 **Order of work:** (1) these rules and the code reviewed on a different model; (2) one run; (3) the reading in `research/backtest.md`, "Where our snow number starts", checked by the reviewer; (4) a dry run on the newest calls. One PR. The cut-down forecasts go to `research-data`, `our-start/`.
 
-## 42. Do Alta's early-winter storms ski worse, and does waiting for later ones pay? (rules fixed Dec 26 2026, revised the same night after review, before any older storm was scored)
+## 42. Do the 15-day chart's ranges hold at Utah's level? (rules fixed Dec 26 2026, revised the same night after review, before any of these ranges was set beside a report)
+**Why.** Aybars wants one number a model. §41 kept our call on Utah's lines, so the redesign thread proposes to show the chart's European and American at Utah's level too, at Alta and Jackson, and put that to Aybars on a card. §21 read the chart's ranges and its days past 8 at the gauge's level only.
+**Gate:** that card, and what the redesign may say about a range or a day past Utah's last morning.
+
+**The move, as the redesign would do it.** Each morning, every member's snow times Utah's average for that model over the chart's average for that model. Past the last morning Utah's chart reaches (9 here), and on a morning where the chart averages under 0.05", the ratio of the two totals over mornings 2 to 9. Members keep their spread around the average, so a lower level also means a narrower range.
+Printed beside: one ratio for the whole run.
+
+**Seen before.** All of §41's results: on storm totals 3 to 9 mornings out Utah's lines held about 0.8 of what fell at both places and the chart's 0.97 and 0.76. §21: on water, at the gauge's level, the possible range held about what it says. So at Alta Utah's level should lose reports over the top of the range, and at Jackson, where Utah's level is the higher of the two, it should gain a few, if anything changes. How many is the question.
+
+**Data and terms.** §41's: 00z European and American, six winters, its rebuilt Utah lines, factors made without the winter being read, the Collins stake and Rendezvous Bowl, its blocks and seed. New: the same pull for mornings 10 to 14 (`chart_level.py pull`). Morning 14 is the last whole one in a 15-day run.
+- **Possible:** from the 10% to the 90% member, meant to have 1 report in 10 over its top. **Likely:** 25% to 75%, 1 in 4 over its top. Read as `app/app.js` reads them for all its ensembles together: each weighs alike, an end is a member's, rounded to whole inches as shown, and counts as inside.
+- **Windows:** the whole run, mornings 2 to 14 together (every run); three mornings first due 10 to 12, and first due 3 to 7 (where the two levels average 5"+); one morning, 10 to 14 and 2 to 9 (1"+).
+
+**One reading a place, on reports over the top of the possible range, for the whole run and for three mornings first due 10 to 12**
+
+| Words | When |
+|---|---|
+| **Worse** | at Utah's level the share over the top is 5+ points further from 10% than at the gauge's, and the 95% range of that difference is above 0 |
+| **Better** | the same the other way |
+| **No difference shown** | anything else |
+
+Only the top is read. On three mornings the bottom often sits at 0", where a dry report counts as inside, and whole-inch ends that count as inside widen every range a little, so the share held runs over 80% even for a perfect chart (about 84% on the whole run, 89% on three mornings) and a level that loses big reports could pass for closer to it. The first draft read the share held; invented reports showed this, and it was changed before any real one was opened. A level too high can be at most 10 points off by this measure, one too low far more, so the two shares themselves are read too.
+Read the same way but marked supporting: the top of the likely range (aim 25%), and the other windows. Printed beside: reports under and inside each range, its width, the average over what fell, the average's miss, members with 12"+ in three mornings beside how often 12" came, and what each model's own range holds, which the app also shows and which gets no reading.
+The whole run's 13 mornings reach past a 10-day block, so it is redrawn in 20-day ones, as §21 did for its totals.
+
+**What it does.** Nothing by itself. The shares go to the redesign thread and to Aybars, whatever the card says. *Worse* means a page at Utah's level says so beside the range, or takes its ranges from the gauge's level; that is theirs to pick.
+
+**What it can see.** From forecasts alone (`counts`), Utah's level is 0.76 times the gauge's at Alta and 1.09 times at Jackson. About 830 whole runs a place in 43 twenty-day blocks, before the reports' gaps; 1,848 and 1,743 windows of three mornings first due 10 to 12, in 84 ten-day ones.
+On invented reports that behave like one more member of one level (`trial`, 60 tries, spells of five days hanging together), worse / better / no difference:
+
+| | Reports like the gauge's level | Reports like Utah's level |
+|---|---|---|
+| Alta, whole run | 59 / 0 / 1 | 0 / 51 / 9 |
+| Alta, three mornings first due 10 to 12 | 46 / 0 / 14 | 0 / 27 / 33 |
+| Jackson, whole run | 2 / 0 / 58 | 0 / 35 / 25 |
+| Jackson, three mornings first due 10 to 12 | 0 / 0 / 60 | 0 / 3 / 57 |
+
+So if reports are like the gauge's level, Alta's answer should show; if they are like Utah's, on the whole run mostly and on three mornings under half the time. Jackson's two levels mostly can't be told apart. "No difference shown" means neither level's top sits clearly further from its aim, not that both are right: the shares themselves say that.
+
+**Weak spots.** §41's. The American's snow ratio at Alta steps down by about 5% after hour 240 (11.9 to 11.2), most likely because the archive's ground is coarser there than the one its temperature is worked from; it lowers both levels alike, by 1% on the whole run and 3% on mornings 10 to 12. Three mornings, the whole run and single mornings share the same storms, so they are not five separate answers. The chart's European AI has no Utah line and no past winters, so its borrowed factor is not tested. Runs of 12z reach a different last morning.
+**Built in** `research/chart_level.py`: `pull`, `counts`, `trial` (no forecast beside a report), `score`, which refuses without `--reviewed`. Tests: `pipeline/test_chart_level.py`, invented data. **Order of work:** rules and code reviewed on a different model; one run; the reading in `research/backtest.md`, checked; one PR.
+
+## 43. Do Alta's early-winter storms ski worse, and does waiting for later ones pay? (rules fixed Dec 26 2026, revised the same night after review, before any older storm was scored)
 
 **Why.** §40's part 4 found, after its reading, that at Alta simply taking no chase before mid February gave 3.3 good ski days a winter against 2.2 for the first two 20"+ storms, and that 20"+ trips before Jan 10 skied well 32% of the time against 48 to 67% later. Picked looking back, so it proves nothing yet. If real, it says when in the winter a chase to Alta is best spent. **Gate:** whether Aybars is asked for a rule card on it, before next winter's first chase; a storm this winter is not judged by it unless they say yes to the card.
 
@@ -3557,5 +3599,6 @@ The deals draw from the observer's 23-point gap, each trip from newer trips with
 31. Done Dec 26: §40's run of §35's chase plans in good ski days (`research/backtest.md`, "Does holding out for a bigger storm get better skiing?"): "Not shown"; knowing how a storm will ski would be worth far more than holding out for size (clearly at Alta, not at Jackson). Whether a forecast can say so waits for the test of §34's lead.
 32. Done Dec 26: §39's one try at correcting the Total snow map itself across the West (`research/backtest.md`, "Can the Total snow map itself be corrected across the West?"): missed one mark of 18, so no; plain Kuchera beats plain Utah on this model at all ten resorts. Its proposal waits for Aybars.
 33. Done Dec 26: §41's test of where our snow number starts at Alta and Jackson (`research/backtest.md`, "Where our snow number starts"): "Keep today's start" at both; the chart's corrected inches run high in warm storms at Alta (`IMPROVE.md`).
-34. Done Dec 26: §40's question 4, the chase plans on the cold-and-calm flag (`research/backtest.md`, "Does holding out for a bigger storm get better skiing?", part 4): ahead at Alta, level at Jackson, on the winters the flag came from. It met the line, so it is offered (part 4, "The offer"); the advice is to leave the sentence as it is, on a check made after the reading: waiting alone, flag ignored, did as well at Alta. That lead was tested next (line 35).
-35. Done Dec 26: §42's test of whether Alta's early-winter storms ski worse and waiting pays, on 44 winters before 2004-05 (`research/backtest.md`, "Do Alta's early-winter storms ski worse"): "Not decided" (3 points) and "Not there" (waiting until Feb 15 brought 0.3 fewer good days, not clear of 0). No card; the lead is closed.
+34. Done Dec 26: §40's question 4, the chase plans on the cold-and-calm flag (`research/backtest.md`, "Does holding out for a bigger storm get better skiing?", part 4): ahead at Alta, level at Jackson, on the winters the flag came from. It met the line, so it is offered (part 4, "The offer"); the advice is to leave the sentence as it is, on a check made after the reading: waiting alone, flag ignored, did as well at Alta. That lead was tested next (line 36).
+35. Done Dec 26: §42's check of the 15-day chart's ranges at Utah's level (`research/backtest.md`, "The 15-day chart's ranges at Utah's level"): worse at Alta, where they hold as they are; a little better at Jackson, where they run low either way.
+36. Done Dec 26: §43's test of whether Alta's early-winter storms ski worse and waiting pays, on 44 winters before 2004-05 (`research/backtest.md`, "Do Alta's early-winter storms ski worse"): "Not decided" (3 points) and "Not there" (waiting until Feb 15 brought 0.3 fewer good days, not clear of 0). No card; the lead is closed.

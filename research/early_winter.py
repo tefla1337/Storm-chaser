@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Do Alta's early-winter storms ski worse, and does waiting for later ones pay? Tested on winters before 2004-05. Rules: research/PLAN.md section 42. One-off.
+"""Do Alta's early-winter storms ski worse, and does waiting for later ones pay? Tested on winters before 2004-05. Rules: research/PLAN.md section 43. One-off.
 
 Usage:
     early_winter.py pull   DATA              Salt Lake City's balloons, winters 1957-58 to 2003-04, into DATA/old-raob/ (Iowa State, about 60 MB read, 6 MB kept)
