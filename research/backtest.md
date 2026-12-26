@@ -4946,3 +4946,39 @@ At Jackson ours misses by less but runs low: 0.82 of what fell. Two mends for it
 Rating 200 storms this way would take about 200 times 43,500 tokens, a few seconds each. With one storm in five placed in its week, some of any skill it showed could be memory.
 
 **Limits.** The picks are fixed rules, not our briefs. Older calls come from five members of one model, newer ones from two whole ensembles. Every third run can miss the day a storm first stood out. No winter here is unread.
+
+## Is HRRR's wind on top right on past powder mornings, for the GO-day page? (PLAN §50; Dec 26 2026)
+
+**What it changes for Aybars: nothing until he says yes.** On 105 past powder mornings the 4 am page's wind was right for Winter Park, about a sixth too strong for Copper and 40% too strong for A-Basin. Both have the same simple mend. The cold words were right at all three once Copper's thermometer, which read about 8 F warm, is set aside. **It grades wind and cold at one station a mountain. Nobody records which lifts stopped, so the lift words are graded only on the gusts behind them.**
+
+Rules fixed and reviewed first (3af16fc, then 4ccf5a1 with the reviewer's ten points), code before any reading (836ea76), read once. Powder mornings are 6"+ reported at Winter Park, Copper or A-Basin, December to March, 2020-21 to 2025-26. Forecast: HRRR's 2 am run, as the page reads it; hours 9 am to 3 pm.
+
+| | Winter Park (0CO, above Berthoud Pass) | Copper (CCU, a mile from Storm King) | A-Basin (its own summit) |
+|---|---|---|---|
+| Mornings / storm spells | 82 / 65 | 90 / 62 | 103 / 77 |
+| Page over measured (90%) | 1.02 (0.96 to 1.06) **About right** | 1.17 (1.12 to 1.22) **Runs high** | 1.40 (1.34 to 1.45) **Runs high** |
+| Average miss an hour, against the station's usual for the month | 5.5 mph, 37% less | 4.7 mph, 20% less | 8.4 mph, 26% **more** |
+| Said "none": 45+ mph gusts came on | 1 of 17 | 0 of 43 | 0 of 20 |
+| Said "likely": 45+ came on (bar 60%) | 42 of 51 | 12 of 20 (just on the bar) | 26 of 65 |
+| Hold words | **Hold up** | **Hold up** | **Don't hold up:** "likely" too often |
+| "Mostly" feels-like, average miss | 2.9 F **Holds up** | 8.4 F **Doesn't hold up** (the thermometer, below) | 3.6 F **Holds up** |
+| A factor learned on the other winters | 0.95 for 0.92: no help | 0.72 for 0.81: **helps**, miss 4.1 | 0.97 for 1.16: **helps**, miss 5.4 |
+| The station's 3 am wind | no help | no help | helps, but the factor beats it by a quarter |
+
+Dropping every calm hour as iced changes no verdict.
+
+**By the rules, for Aybars's yes**
+- **Winter Park:** the page stays as it is, and the wait for ten GO mornings ends.
+- **Copper:** the page's factor goes to 0.72. "Likely" then came on 10 mornings, 8 with 45+ gusts; "none" on 54, none with 45+.
+- **A-Basin:** the factor goes to 0.97. "Likely" is still wrong too often (25 of 46 with 45+), so the rules ask for the word to go, or for "windy on top" with no lifts named.
+- **The backlog's own idea, starting from the station's present wind, isn't worth building.** By 9 am the 3 am reading says little that the run doesn't.
+
+**Looked at afterwards, so descriptions (`research/top_wind_after.py`)**
+- **Copper's thermometer was wrong, not the page.** Until last winter it read 7.7 to 8.5 F warmer than each of four neighbors brought to its height; since then, 1.0 to 1.8 F (about 175 hours). On the neighbors' air the page's feels-like at Copper misses by 2.8 F, inside the bar (3.3 F with the new factor).
+- **Why A-Basin's factor was so far off:** it was learned on all hours of November. Measured over raw HRRR on that summit is 1.20 from 3 to 8 am and 0.96 from 9 to 3, over six winters. This November and December say the same (1.70 by night and 1.02 by day in November). Copper leans the same way, 0.86 and 0.72; Winter Park hardly (0.95 both).
+- **At A-Basin "possible" would have been true where "likely" wasn't:** with the new factor, 41 of the 46 "likely" mornings had gusts of 35+.
+- **A Dec 22 is rare.** The page said 20 mph or more with every measured hour under 10 on one of Winter Park's 82 mornings (Mar 17 2022), and on none at the other two.
+- **One station says little about another.** Two stations' daily errors go together weakly (0.19 to 0.58 on powder mornings), even for Berthoud Pass's two, about a mile and 600 ft apart (0.50). So Winter Park's result stands for its lifts only as far as the page already assumed.
+- The strongest gust was 1.52 to 1.62 times the strongest hour where the page uses 1.72. On HRRR's own wind the lines still sort the mornings, so it was left alone.
+
+**Limits.** Berthoud Pass lost 23 of its 105 mornings, and the page had more wind on those (30 mph against 25), so its stormiest are missing. Copper has almost nothing from last winter. The hold lines are one Oregon resort's. HRRR's strong hours are called too strong and its calm ones too calm at all three, which one factor can't mend. The storm maps and the app's other pages use the same factors at all hours; they were not tested here.
