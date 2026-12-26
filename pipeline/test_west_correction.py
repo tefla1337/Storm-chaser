@@ -3,6 +3,7 @@
 import datetime as dt
 import pathlib
 import sys
+import tempfile
 
 import numpy as np
 
@@ -42,6 +43,13 @@ def test_pixels_average_nine_cells():
     lat, lon = 49.9375 - st * (np.arange(2273) + .5), -125.0208333 + st * (np.arange(2763) + .5)
     la, lo, v = wc.pixels(lat, lon, np.broadcast_to(lon, (2273, 2763)).astype("f8"))
     assert np.isclose(np.diff(la), -wc.PIXEL).all() and np.abs(v[100, 1:-1] - lo[1:-1]).max() < st
+
+
+def test_only_a_morning_marked_no_counts():
+    with tempfile.TemporaryDirectory() as d:
+        f = pathlib.Path(d) / "r.csv"
+        f.write_text("resort,date,snow_in,estimated\nAlta,2024-12-01,5,no\nAlta,2024-12-02,6,yes\nAlta,2024-12-03,7,unknown\nAlta,2024-12-04,8,\nAlta,2024-12-05,,no\nVail,2024-12-01,5,no\n")
+        assert wc.read_reports([f]) == {("Alta", D(2024, 12, 1)): 5}
 
 
 def world(true, seed=1):

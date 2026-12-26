@@ -218,8 +218,8 @@ def shown(data, season, level=True):
         out[r] = {"water": half.sum(1), "half": half} | {k: (half * v).sum(1) for k, v in by.items()}
         if r in CHART:      # the 15-day chart's line for the same water: in a run's first 84 hours, and after them
             c = CHART[r]
-            level = ar.NEAR.get(c, (0, ar.TRIM[c]))[1]
-            out[r] |= {"chart": (half * by["utah"] * ar.bend(c, ar.FIT[0] + ar.FIT[1] * by["utah"])).sum(1) * level * ar.ONE[c], "chart, later": out[r]["utah"] * ar.TRIM[c] * ar.ONE[c]}
+            near = ar.NEAR.get(c, (0, ar.TRIM[c]))[1]
+            out[r] |= {"chart": (half * by["utah"] * ar.bend(c, ar.FIT[0] + ar.FIT[1] * by["utah"])).sum(1) * near * ar.ONE[c], "chart, later": out[r]["utah"] * ar.TRIM[c] * ar.ONE[c]}
     if season in BUILD and level:
         for r, by in levels(data).items():
             for k, x in by.items():
@@ -242,12 +242,12 @@ def levels(data):
 
 
 def read_reports(paths):
-    """{(resort, date): inches}, estimated mornings out."""
+    """{(resort, date): inches}, only mornings whose `estimated` is "no" (replay.py's rule)."""
     out = {}
     for p in paths:
         with open(p, newline="") as f:
             for r in csv.DictReader(f):
-                if r["resort"] in RESORTS and r["snow_in"] not in ("", None) and str(r.get("estimated", "")).strip().lower() not in ("1", "true", "yes", "y"):
+                if r["resort"] in RESORTS and r["snow_in"] not in ("", None) and str(r.get("estimated", "")).strip().lower() == "no":
                     out[r["resort"], dt.date.fromisoformat(r["date"])] = float(r["snow_in"])
     return out
 
@@ -513,7 +513,7 @@ def score(data, runs, paths):
     gauge_table((NOW,), "This winter so far, the version now live")
     now = {n: float(out[k].split("|")[4]) for n in OURS for k in range(len(out)) if out[k].startswith(f"| {n} |")}      # the last table's
     held = [n for n, v in now.items() if not 1 / HOLD <= v <= HOLD]
-    out += ["## Marks", ""] + [f"- {'met' if v else 'NOT MET'}: {k}" for k, v in met.items()] + ["", f"**{verdict(met)}{', but HOLD: this winter is off in ' + ', '.join(held) if held else ''}**", ""]
+    out += ["## Marks", ""] + [f"- {'met' if v else 'NOT MET'}: {k}" for k, v in met.items()] + ["", f"**{verdict(met)}{', and HOLD: this winter is off in ' + ', '.join(held) if held else ''}**", ""]
     (data / "results.md").write_text("\n".join(out))
     print("\n".join(out))
 
