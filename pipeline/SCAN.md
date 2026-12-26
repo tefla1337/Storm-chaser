@@ -304,8 +304,9 @@ He tracks a storm for days, then wonders if it is good or if he has talked himse
   3. **The days:** is it better a day later, or on the clearing day?
   4. **The other storm:** the best other window in the next 15 days, smaller and quieter ones and Colorado included, and what a trip used now costs later (`chase-rules.md`, season-level bar).
   5. **If it were new today, would we list it?** Today's evidence against its first numbers (`live/updates/`): stronger or weaker, not just watched longer.
-- **At most four points a side,** each one or two short sentences opening with a bold lead of one to four words: `**The snow.** …` `**The other storm.** …`. Leave out a point that wouldn't change the decision, even if true, and [generic warnings](#warnings); invent none for balance, and call a thin case thin. Two possible places: a sentence about only one begins with its name.
-- **In your shoes:** opens "I'd go", "I'd save the trip" or, too early for either, "Keep it penciled in"; then why, and what would flip it. At most three sentences, plus any bed to hold.
+- **Sound like a friend who knows snow, talking to him** (Aybars, Dec 26 2026: openers like "The finish." read "fairly unnaturally"; he'd rather it be written "more conversationally and normally"). One short paragraph a side, three to five sentences that follow from each other, under about 90 words. No labels or bold inside a side, no list, no headline fragments: the lists above are what to look at, not how to write it. "The first two days probably ski heavy. It comes in warm, and if the cold shows up a day late, that's half your trip."
+- **Only what matters:** the three or four points that could change the decision, not every true one, and no [generic warnings](#warnings). Invent none for balance; call a thin case thin. Two possible places: name the place in any sentence about only one.
+- **In your shoes:** says early on whether I'd go, save the trip or, too early for either, keep it penciled in; then why, and what would flip it. Same voice, at most three sentences, plus any bed to hold.
 
 #### Why: plain words, few numbers
 The page already draws every model's amounts.
