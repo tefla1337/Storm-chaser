@@ -3118,6 +3118,60 @@ A two-week memory would fade with distance; this did not. The cause found: **Alt
 
 **Built in** `research/longrange.py`, tests `pipeline/test_longrange.py`. Data and rebuild note: `research-data`, `longrange/`. **Order:** (1) rules and script reviewed on another model (done; it found the odds' direction missing from the labels, ties at the storm mark, the MJO's range too narrow, and Alta's snow ratio too noisy to test, replaced by temperature); (2) `read`, once; (3) the write-up, reviewed. One PR.
 
+## 37. The good storm passed over for a bigger one behind it, and does holding out survive real forecasts? (rules fixed Dec 26 2026, before any of these past forecasts was set beside snow)
+
+**Why.** Aybars, Dec 25: some of the best conditions came in another cycle "that looked good, but I just had prioritized the bigger, flashier one". §35 asked it (question 3) and stopped at 17 cases, under the 20 its rules wanted. §35 also left its main result open: holding out early pays when a storm's size is known,
+and six winters couldn't say whether it still does when the size is only a forecast. NOAA reran one frozen model, the American ensemble as it has been since Sep 2020, for every day of 2000 to 2019. That gives **18 more winters of real forecasts**.
+**Gate:** what an update or a chat says when a decent storm is close and a bigger one shows behind it; and whether §35's "hold out for" number, if Aybars takes it, keeps its caveat, loses it, or goes. The next is the next such pair. No storm now in the forecast is looked at here.
+
+**Seen before the rules were fixed.** Everything in §35's reading, on these same winters' snow: sizes known, holding out beat going at the first 20"; with simulated forecasts little or none of that was left; in six winters of real ones it was ahead, from three of them. Of the past forecasts used here: one run (Jan 15 2015) and part of another (Jan 10 2005), read to
+check the files, not set beside snow. §35's 17 cases stay unread.
+
+**Data**
+- **Forecasts:** NOAA's GEFS version 12 reforecast, 00z, five members, water every 6 hours to day 15 at the cells the 15-day chart reads. **Every third run** from Dec 11 to Apr 7: first mornings 3, 4 and 5 days off then cover every date once, and the read is about 40 GB instead of 125. A run counts only with all five members.
+- **Winters:** 2000-01 to 2002-03 and 2004-05 to 2018-19, the ones with snow at both places. Snow as in §35, with NOAA's Alta observer times its factor for the first three.
+- **From water to inches:** snow that fell over water forecast, by place and by stretch of days (2 to 6, 7 and 8, 9 to 13; the model's grid gets coarser in day 9), from the *other* 17 winters.
+- **Trimmed to the full ensembles.** Aybars looks at 82 members, not five, and an average of five swings more, most of all far out, so it would show too many big storms behind. So each call is brought to what the two full ensembles' average says, on average, when five American members say that much: one straight line for each number of days ahead,
+  fitted on §21's six winters, **forecasts against forecasts**; snow enters only as the factor that turns water to inches.
+
+**Terms** are §35's: a trip is three report mornings, a call is the inches forecast for them, worth is the inches above 12, first mornings run Dec 15 to Apr 10.
+
+**1. The near one or the bigger one behind it?** §35's question 3, word for word where it can be. A case: the best trip called for 3 to 5 days off is 12"+, and the best called for 8 to 12 days off, at least five days behind it, is a quarter bigger or more. The first such run counts; the next can come ten days later. What fell: the best three mornings at the
+named place starting within a day of the named one, both read alike. Which brought more (ties half), 95% range, whole winters redrawn: above half, **"The later, bigger one usually won"**; below, **"The nearer one usually won"**; else **"Not decided"**. Under 20 cases, counts only.
+Beside it, no verdict: inches called and fell for both; how often both, one or neither brought 20"; the later one if place and two days could still change.
+
+**2. Does holding out survive real forecasts?** Each winter is played run by run. At each run the best trip 3 to 5 days off is looked at, unless a bigger one is called within four days behind it. Expected inches: the call through one straight line, what fell on what was called, from the other test winters. Nothing about the winter ahead is known.
+- **Falling bar:** §35's, but built only from the 25 winters *outside* this test, their sizes seen through calls that miss the way the other test winters' calls did. **First 20":** go at the first trip expected to bring 20"+. Beside them one fixed bar, picked the same way, and every flat number from 12 to 30.
+- **Reading:** the falling bar's lead over the first 20" in worth a winter, **2 chases**; 1 and 3 beside it. 95% range, whole winters redrawn: above 0, **"On real forecasts, holding out beats going at the first 20 inches"**; below 0, **"On real forecasts, holding out does worse than going at the first 20 inches"**; else **"Not shown"**, said with the range.
+  95% and not §35's 99%, because these bars come from winters outside the test.
+
+**3. Did the winter's best stand out while it was still ahead?** (description) For each winter's three biggest trips, at the run that had it 3 to 5 days off and the first that had it 8 to 12: what was called for it, and whether anything else in view, more than two days away, looked bigger. And, for every size of call, near and far, what it brought.
+
+**What a result can do**
+- **Question 1:** a reading other than "Not decided" or "Counts only" may be offered to Aybars as one sentence for such a pair at WATCH or higher, with its count. Else the counts go on the page only.
+- **Question 2,** on §35's "hold out for" number: *beats* takes away "its edge on forecasts isn't settled" and puts the result there; *does worse* withdraws the number and leaves the still-to-come counts; *not shown* keeps the caveat, with both results in it. If Aybars has turned the number down, nothing.
+- **Question 3:** no change by itself; it goes to the threads that own the update's words and the app as background. No storm gets a "chance it's the season's best" (Dec 11), and no number becomes a pass mark (Dec 17).
+
+**What it can see** (`tries`: 60 sets of 18 invented winters a line).
+
+| Invented forecasts | Cases a set | Later one brought more | Reads: later / nearer / not decided / counts only | Holding out over the first 20": average lead, its spread by winter | Reads: beats / worse / not shown | 95% range holds the average lead |
+|---|---|---|---|---|---|---|
+| Good near and far | 45 | 83% | 100% / 0% / 0% / 0% | +11.9, 17 | 82% / 0% / 18% | 88% |
+| As today, about | 47 | 38% | 0% / 45% / 55% / 0% | +11.0, 18 | 75% / 0% / 25% | 92% |
+| Far part worthless | 60 | 19% | 0% / 100% / 0% / 0% | +10.4, 18 | 75% / 0% / 25% | 87% |
+
+So with about 45 cases question 1 is sure to see a lopsided answer (80 or 20 in 100) and sees one of 38 in 100 about half the time. Question 2 shows a true lead of about 11 inches of worth a winter three times in four; one half that size it would mostly miss, and its 95% range held the true lead 87 to 92 times in 100, so a range that only just clears 0 is said as thin.
+
+**Weak spots**
+- **Inches only,** again: a passed-over storm may have been better for its wind, warmth or open terrain, which is Aybars's own point. That waits for §34's list.
+- One ensemble of five members, one frozen model. The trim gives its calls the full set's size, not its skill: far out, two ensembles of 82 know a little more than these five. So question 1 leans, if anything, toward the nearer one.
+- Runs come every third day, so a call here is 3 to 5 days ahead where §35's was 3, and Aybars would look every day.
+- Snow of 15 of these winters helped make §35's printed table. The bars here are built without them, so this tests the way of choosing, not that table's every number.
+- The trim is learned on 2020 to 2026, when the European ensemble changed once (§14).
+
+**Built in** `research/passed_over.py` (`pull`, `counts`, `tries`, `score`, which refuses without `--reviewed`), on §35's functions. Tests: `pipeline/test_passed_over.py`, invented data: true calls make the later, bigger one win; five scattered members are trimmed; no winter sets its own factor or bar; a later run never changes an earlier look.
+**Order of work:** (1) these rules and the code reviewed by a second model; (2) one run; (3) the reading, `research/backtest.md`, "The good storm passed over for a bigger one", checked by the reviewer. One PR. The cut-down forecasts go to `research-data`, `chase-bar/reforecast/`.
+
 ## Order
 1. Done Dec 15: the archive probe; the Rendezvous Bowl record; the first extraction sample (result and next
    step on `research-data`, `extraction-sample/RESULT.md`); the Hours fill, which mostly failed
@@ -3150,3 +3204,4 @@ A two-week memory would fade with distance; this did not. The cause found: **Alt
 25. Done Dec 26: §32's test of the newest European run against the average of the last three (`research/backtest.md`, "Is the newest European run closer than the average of the last three?"); no rule came of it.
 26. Done Dec 25: §35's test of when a storm is good enough to spend a chase on (`research/backtest.md`, "When is a storm good enough to spend a chase on?"); its one proposal waits for Aybars, and question 5 is run again on §34's list.
 27. Done Dec 26: §36's test of El Niño, the PDO, the NAO, the PNA, the MJO, the polar vortex and the winter so far against storms past two weeks (`research/backtest.md`, "What very long range signals say about our storms"): El Niño leans dry before March on the I-70 divide and at Steamboat, nothing else passed or leaned; Alta's gauge read a third low from 1986-87 to 2006-07.
+28. Added Dec 26: §37's two questions on NOAA's 2000 to 2019 forecasts: the good storm passed over for a bigger one behind it, and whether holding out survives real forecasts (rules reviewed first, then one run).
