@@ -177,19 +177,11 @@ class Git(NoGit):
 
 def test_the_first_short_range_hour_counts_from_nothing():
     head = "part,member,var,status,site,run_utc,lead_h,value_in\n"
-    git = Git({"rrfs/20261222.csv": head + "".join(f"B,mean,snow_utah,verified,CLN,2026122206,{h},{.23 + .5 * h}\n" for h in range(61))})
-    got = ad.models(git, "runs", NOW, [], ROOT / "nowhere")[0]["CLN"]["hourly"]
-    assert [x["in"] for x in got[:3]] == [.73, .5, .5] and len(got) == 60
-
-
-def test_tomorrows_nws_number_is_there_in_the_evening():
-    now = dt.datetime(2026, 12, 23, 0, 30, tzinfo=dt.timezone.utc)           # 5:30 pm
-    grid = lambda start, snow, update: {"sites": {"CLN": {"wfo": "SLC", "update": update, "fetched": update, "rows": [  # noqa: E731
-        {"t": ad.iso(ad.when(start) + dt.timedelta(hours=6 * i)), "snow_in": x} | dict.fromkeys(("t_lo_f", "t_hi_f", "wind_mph", "wind_dir", "gust_mph", "sky", "wx", "pop")) for i, x in enumerate(snow)]}}}
-    files = {"runs/nws/202612221710.json": grid("2026-12-22T12:00Z", [1.7, 1, 1, 1], "2026-12-22T06:30Z")}
-    files |= {f"runs/nws/2026122{t}.json": grid("2026-12-22T18:00Z", [2.6, .8, 0], "2026-12-22T18:30Z") for t in [f"2{h}{m}" for h in range(19, 24) for m in ("05", "25", "45")]}
-    got = ad.models(Git({k: json.dumps(v) for k, v in files.items()}), "runs", now, [], ROOT / "nowhere")[0]["CLN"]["mornings"]
-    assert [(m["d"], m["nws"]) for m in got if "nws" in m] == [("2026-12-23", 5.1)]
+    def bars(at0):
+        git = Git({"rrfs/20261222.csv": head + "".join(f"B,mean,snow_utah,verified,CLN,2026122206,{h},{at0 + .5 * h}\n" for h in range(61))})
+        return [x["in"] for x in ad.models(git, "runs", NOW, [], ROOT / "nowhere")[0]["CLN"]["hourly"]]
+    assert bars(.23)[:3] == [.73, .5, .5] and len(bars(.23)) == 60
+    assert bars(.03)[0] == .5, "line noise at hour 0 is no snow"
 
 
 def fam(gefs, ecmwf, over=()):

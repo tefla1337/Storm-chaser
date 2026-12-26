@@ -135,7 +135,6 @@ def snow(got, run, code, name):
     hours, level = NEAR.get(code, (0, 1))
     by_hour = lambda ratio: np.repeat((ratio[:, :-1] + ratio[:, 1:]) / 2, STEP, axis=1)  # noqa: E731
     near, far = by_hour(np.clip(utah * bend(code, at[0] - 273.15), 2, 35) * level), by_hour(utah * TRIM[code])
-    water = np.maximum(water, 0)            # the European has hours a little under none
     return water * np.concatenate([near[:, :hours], far[:, hours:]], 1), water
 
 

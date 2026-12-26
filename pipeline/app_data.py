@@ -586,7 +586,7 @@ def models(git, runs, now, problems, maps):
                     put(c, d["morning"], lo=d["t_lo_f"], hi=d["t_hi_f"], gust=d["gust_max_mph"])
 
     def nws():
-        paths = git.newest("flow", "runs/nws", 30)          # hourly on some days, and pieced() needs one from before 11 am until midnight
+        paths = git.newest("flow", "runs/nws", 12)
         snaps = [(pathlib.PurePosixPath(p).stem, json.loads(git.read("flow", p))) for p in paths]
         head["nws"], old = {}, []
         for c in SITES:
@@ -604,10 +604,7 @@ def models(git, runs, now, problems, maps):
                 try:
                     _, _, xs = nr.pick(snaps, c, d, d, now)
                 except ValueError:
-                    try:
-                        xs = [x for _, _, x in nr.pieced(snaps, c, d, d, now)]
-                    except ValueError:
-                        continue
+                    continue
                 put(c, d.isoformat(), nws=r1(sum(xs)))
         if old:
             raise ValueError(f"not read for over 18 h: {', '.join(old)}")
@@ -657,7 +654,7 @@ def models(git, runs, now, problems, maps):
             if got:
                 out[c]["short"] = {"rrfs": got[0], "range": got[1]}
             hs = [h for h in range(1, 61) if h in v and (h - 1 in v or h == 1)]
-            out[c]["hourly"] = [{"t": iso(t0 + dt.timedelta(hours=h)), "in": round(max(0, v[h] - (v.get(h - 1, 0) if h > 1 else 0)), 4)} for h in hs]      # the chart's reading at hour 0 is the line already climbing
+            out[c]["hourly"] = [{"t": iso(t0 + dt.timedelta(hours=h)), "in": round(max(0, v[h] - (v.get(h - 1, 0) if h > 1 or v.get(0, 0) < .05 else 0)), 4)} for h in hs]      # more than line noise at hour 0 is the line already climbing
 
     def ensembles():
         head["ens"] = {}
