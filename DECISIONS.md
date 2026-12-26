@@ -14,6 +14,7 @@ without new evidence, and name the line you're challenging when you do.
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
 ## 2026-12-26
+- "Cold and calm" may break a tie between two Alta storms of about the same size when one chase will be spent: a trial, said as unproven; GO rules and amounts don't change, and it never sets Alta against Jackson (decision card, "Yes, as a trial tie-breaker"). Graded after April 30. → `playbook/chase-rules.md`, "Cold and calm as a tie-breaker between Alta chases"; `pipeline/SCAN.md`, "Cold and calm"
 - Run the small replay of past winters (decision card, "Yes, the small version"): the written rules play 21 past winters, and a 10-storm check shows whether Claude recognizes past storms. About 200 blind storm ratings by Claude would need a second yes. → `research/PLAN.md` §48
 - Any Alta or Snowbird trip being planned gets a flag for when to grab parking, as early as possible, because it refunds; his fallback is refreshing the night before ("you need to flag when I should try to get parking passes when they get released"). → `playbook/chase-rules.md`, "Little Cottonwood parking"; `pipeline/SCAN.md`, "The case for and against"
 - Merged PR 269: the 15-day snow chart's Jackson numbers stand for Rendezvous Bowl's stake, every model up 23% and a normal 15 days 41", not 35" (decision card, "Raise it"). Alta and our own calls don't move; our Jackson call keeps its start (PLAN §46). → `pipeline/app_radar.py` header, `research/backtest.md`, "The 15-day chart at Jackson, raised to Rendezvous Bowl"
