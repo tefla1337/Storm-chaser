@@ -56,15 +56,16 @@ night before, typically works. Read on the resorts' own pages Dec 26 2026 ([Alta
 
 | | Alta | Snowbird |
 |---|---|---|
-| Needed | Fri–Sun, Dec 18 – Jan 3, Jan 18 and Feb 15, 8 am – 1 pm, until Apr 4; also Apr 25. Not Mon–Thu otherwise, nor after 1 pm | Never: most lots are free, first come. A paid spot is held 8 am – 1 pm any day |
+| Needed | 8 am – 1 pm on every Fri, Sat and Sun until Apr 4, every day Dec 18 – Jan 3, and Jan 18, Feb 15 and Apr 25. To park before 8 am: every day until Apr 4, its own reservation. Otherwise not Mon–Thu, and never after 1 pm | Never: most lots are free, first come. A paid spot is held 8 am – 1 pm any day |
 | On sale | A part in October, then more every **Sunday at 3 pm MT** for the coming weekend or holiday period; canceled spots come back daily | Most of the season since Nov 11, then more every **Sunday at 3 pm** for the coming week; canceled spots come back too |
-| Price, refund | $25, back in full if canceled before 8 am that day | From $30 ($40 on busy days), back if canceled before 7 am that day |
+| Price, refund | $25 (before 8 am, Mon–Thu: $15), back if canceled before 8 am on the day parked | From $30 ($40 on weekends and holidays, by the booking page), back if canceled before 7 am on the day parked |
 | Catch | Four held at once per account; not showing up is a warning, then $100 each time; parking without one, $150 | Not showing up loses the money |
 | Book | [reserve.altaparking.com](https://reserve.altaparking.com) | [snowbird.wasatchparking.com](https://snowbird.wasatchparking.com) |
 
-- **When to say it:** from the first update that lists the trip, a heads-up with no call included, never waiting for a GO. Say to look now for what is already on sale, and name
-  the Sunday whose 3 pm release covers his days: the last one before each weekend he would ski. Nothing to say for Alta days that need no reservation.
-- **When a trip is dropped or its days move:** say to cancel what he holds, and by when.
+- **When to say it:** from the first update that lists the trip, a heads-up with no call included, never waiting for a GO. Look now for what is already on sale, then on
+  the Sunday whose 3 pm release covers his days: the last Sunday before each run of days that need one. Jan 18 and Feb 15 go with the weekend before them, so Jan 10 and Feb 7.
+- **Alta days that need none** (most Mondays to Thursdays): say so in a few words, and that parking before 8 am still does.
+- **The trip is dropped, its days move, or Jackson wins:** cancel what he holds before 8 am (Snowbird 7 am) on each day parked; an Alta no-show can cost $100.
 - He books it himself. Whether spots are left is only said if the booking page was read that day.
 
 ## Known failure modes `[yours]`
