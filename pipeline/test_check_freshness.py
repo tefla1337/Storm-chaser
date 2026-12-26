@@ -8,7 +8,7 @@ from check_freshness import (check, check_timer, check_rules_pr, check_cadence, 
                              shortrange_wanted, parse, LIMITS_H, AUTHORS, MIN_DISPATCHES,
                              NOT_STARTED, CADENCE)
 
-# the written updates: silent through 12:59 pm MT on Dec 25 2026, whatever is missing; then the 10 am one is due at 1 pm, the 5:15 pm one at 8 pm, grading start or not
+# the written updates: silent through 12:59 pm MT on Dec 25 2026, whatever is missing; then the morning one is due at 1 pm, the afternoon one at 8 pm, grading start or not
 for start in (None, datetime(2027, 1, 4).date()):
     cf.sf.STANDING_START = start
     for clock, text, bad in (("25T19:59", None, 0), ("25T20:10", None, 1), ("25T20:10", "## Overall (2026-12-24, afternoon)\n", 1), ("25T20:10", "## Overall (2026-12-25)\n", 0),

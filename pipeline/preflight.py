@@ -142,7 +142,7 @@ def radar(main):
 
 
 STATES = ["Colorado", "Utah", "Wyoming", "Notes"]
-STATE = "write `## Colorado (YYYY-MM-DD)` at 10 am, `## Colorado (YYYY-MM-DD, afternoon)` at 5:15 pm"
+STATE = "write `## Colorado (YYYY-MM-DD)` in the morning, `## Colorado (YYYY-MM-DD, afternoon)` in the afternoon"
 
 
 def read_states(main, now):
