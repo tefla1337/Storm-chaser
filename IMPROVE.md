@@ -11,7 +11,7 @@ process, advocate.
 ## Open
 
 - [process] **A record that one morning run fills in is wrong by lunchtime (critic note, Claude, Dec 26 2026).** *Evidence:* the first day of the roadmap page's "Decided lately": the 6:47 am refresh had every overnight merge, but four of the six pull requests merged after it (272, 275, 277, 279) were missing just after 11 am, and the page still asked for app feedback Aybars had already given. The one thread that knew of the list added its own two.
-  *Proposal:* the merging thread adds the entry (now in `pipeline/REVIEW.md`). At the Jan 3 review, count the merges since Dec 26 that the refresh had to add; if it is more than a quarter, have a script list merged pull requests with no entry. (Claude, Dec 26)
+  *Proposal:* the merging thread adds the entry (now in `pipeline/REVIEW.md`). At the Jan 3 review, count the merges since Dec 26 that the refresh had to add (it marks them; `TODO.md`); if it is more than a quarter, have a script list merged pull requests with no entry. (Claude, Dec 26)
 
 - [process] **A split of the winters made after a result can read as a trend (critic note, Claude, Dec 26 2026).** *Evidence:* the first write-up of the winter replay said the cold-and-calm lead "fades" after 2014-15 (0.64 good days a winter, then 0.10). The reviewer cut the record elsewhere and it was gone: 0.40 on the 15 older winters, 0.33 on the six newest, and a gap that size comes up 35% of the time with winters dealt at random (`research/backtest.md`, "Past winters played chase by chase"; PR 276).
   *Proposal:* the wording checklist in `pipeline/REVIEW.md` gets one line: a before-and-after claim uses the two groups named in the rules (older rerun, newest six), or says how often chance makes one as big. (Claude, Dec 26)
