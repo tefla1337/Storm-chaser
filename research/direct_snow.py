@@ -87,11 +87,21 @@ def spells(wet):
     return [tuple(x) for x in out]
 
 
-def windows(middle, start):
-    """[(length, first morning, mornings)] of one run. middle: {morning: the middle of Utah's two families, or None}."""
+def bridged(wet):
+    """True, False or None (no reading) for mornings in a row: the gaps between two wet ones made wet. Written after the reading: the rules' own way, everywhere else here, takes a gap as dry."""
+    out = list(wet)
+    for i, w in enumerate(out):
+        if w is None and i and out[i - 1] and next((x for x in out[i:] if x is not None), False):
+            out[i] = True
+    return out
+
+
+def windows(middle, start, join=False):
+    """[(length, first morning, mornings)] of one run. middle: {morning: the middle of Utah's two families, or None}. join: see bridged()."""
     days = range(start, LAST + 1)
     out = [("24 h", m, 1) for m in days] + [("72 h", m, 3) for m in days if m + 2 <= LAST]
-    return out + [("storm", start + i, n) for i, n in spells([(middle.get(m) or 0) >= WET for m in days])]
+    wet = [None if middle.get(m) is None else middle[m] >= WET for m in days]
+    return out + [("storm", start + i, n) for i, n in spells(bridged(wet) if join else wet)]
 
 
 def both(got):
@@ -99,7 +109,7 @@ def both(got):
     return None if None in v else sum(v) / 2
 
 
-def rows(runs, ours, start):
+def rows(runs, ours, start, join=False):
     """(every Row, {(place, family): totals dropped for a wide range or no reading}, {(place, calendar morning): [middles]})."""
     out, lost, by_day = [], collections.Counter(), collections.defaultdict(list)
     for place, folder in (("CLN", "alta-fam"), ("JHRV", "jhrv-fam")):
@@ -112,7 +122,7 @@ def rows(runs, ours, start):
             for m, v in middle.items():
                 if v is not None:
                     by_day[place, morning(run, m).date()].append(v)
-            for length, first, n in windows(middle, start):
+            for length, first, n in windows(middle, start, join):
                 ends = [morning(run, first - 1), morning(run, first - 1 + n)]
                 chart, older = utah(runs, place, run, ends), utah(runs, place, run - dt.timedelta(hours=12), ends)
                 for f, v in mine.items():
@@ -125,14 +135,14 @@ def rows(runs, ours, start):
     return out, lost, by_day
 
 
-def storms(by_day, place):
+def storms(by_day, place, join=False):
     """{calendar morning: which storm}: mornings in a row where the middle, averaged over the runs that hold them, is WET or more."""
     days = sorted(d for p, d in by_day if p == place)
     if not days:
         return {}
     every = [days[0] + dt.timedelta(days=i) for i in range((days[-1] - days[0]).days + 1)]
-    wet = [np.mean(by_day.get((place, d), [0])) >= WET for d in every]
-    return {every[i + k]: s for s, (i, n) in enumerate(spells(wet)) for k in range(n)}
+    wet = [np.mean(by_day[place, d]) >= WET if (place, d) in by_day else None for d in every]
+    return {every[i + k]: s for s, (i, n) in enumerate(spells(bridged(wet) if join else wet)) for k in range(n)}
 
 
 def held(r, storm):
@@ -171,6 +181,16 @@ def after(got, storm):
                       f"{np.median([x[0] for x in pair]):.1f}\" / {np.median([x[1] for x in pair]):.1f}\" ({len(pair)} totals)")
 
 
+def carried(kept, was):
+    """Also after the reading: the fall's number, made on four cells, put on the live sample's snow, which is one cell's."""
+    print("\nWritten after the reading. 72 h totals: the number the fall gives and the one the live runs give; the fall's on the live runs, less Utah's, and typical")
+    for place in PLACES:
+        for f in FAMS:
+            (u, raw), (v, one_cell) = (np.array([(r.utah, r.raw) for r in got if r[:3] == (place, f, "72 h")]).T for got in (was, kept))
+            k = u.sum() / raw.sum()
+            print(f"{PLACES[place]}, {FAMS[f]}: {k:.2f}, {v.sum() / one_cell.sum():.2f}; {(one_cell * k - v).mean():+.2f}\" on {v.mean():.1f}\", {typical(one_cell * k, v):.2f}\" ({len(v)} totals)")
+
+
 def reading(n_runs, n_storms, pairs):
     """pairs: [(typical difference of raw times its number, of the older chart)] at 72 h and storm."""
     if n_runs < RUNS or n_storms < STORMS or any(None in p for p in pairs):
@@ -204,23 +224,33 @@ def table(got, storm, pick=lambda r: True):
     return out
 
 
+def verdicts(out):
+    for p in PLACES:
+        for f in FAMS:
+            q = [out[p, f, k] for k in ("72 h", "storm") if (p, f, k) in out]
+            print(f"{PLACES[p]}, {FAMS[f]}: **{reading(min(x[0] for x in q), min(x[1] for x in q), [x[2] for x in q])}**" if len(q) == 2 else f"{PLACES[p]}, {FAMS[f]}: **Too few**")
+
+
 def main(argv):
     data, runs = map(pathlib.Path, argv)
+    kept = {}
     fc = os_.load(data, (2026,), ("chart", "utah", "warm", "water"))
     for name, ours, start in (("Live", lambda *a: live(runs, *a), 1), ("Fall", lambda *a: fall(fc, *a), 2)):
         got, lost, by_day = rows(runs, ours, start)
+        kept[name] = got
         storm = {p: storms(by_day, p) for p in PLACES}
         print(f"\n## {name}: runs {min(r.run for r in got):%b %d %Hz} to {max(r.run for r in got):%b %d %Hz}; totals dropped, no reading or too wide a range: " + ", ".join(f"{PLACES[p]} {FAMS[f]} {n}" for (p, f), n in sorted(lost.items())))
         for title, pick in (("Mornings to 7", lambda r: True), ("Ending by morning 3", lambda r: r.first + r.n - 1 <= 3), ("Starting at morning 4 or later", lambda r: r.first >= 4)):
             print(f"\n**{title}**")
             out = table(got, storm, pick)
             if name == "Fall" and title == "Mornings to 7":
-                for p in PLACES:
-                    for f in FAMS:
-                        q = [out[p, f, k] for k in ("72 h", "storm") if (p, f, k) in out]
-                        print(f"{PLACES[p]}, {FAMS[f]}: **{reading(min(x[0] for x in q), min(x[1] for x in q), [x[2] for x in q])}**" if len(q) == 2 else f"{PLACES[p]}, {FAMS[f]}: **Too few**")
+                verdicts(out)
         if name == "Fall":
             after(got, storm)
+            carried(kept["Live"], got)
+            print("\nWritten after the reading. The same table with a morning that has no reading, between two wet ones, joining them instead of ending the storm")
+            got, _, by_day = rows(runs, ours, start, join=True)
+            verdicts(table(got, {p: storms(by_day, p, join=True) for p in PLACES}))
 
 
 if __name__ == "__main__":
