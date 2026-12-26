@@ -10,3 +10,8 @@
 - `reforecast/`: inches of water every 6 hours (54 to 360 h) at six cells (Alta, Jackson, Steamboat, Winter Park, Copper, Snowmass) from NOAA's GEFS version 12 reforecast, 00z, five members, every third run from Dec 11 to Apr 7, 18 winters (2003-04 left out: no Alta snow).
   To rebuild: `python3 research/passed_over.py pull OUT` reads about 41 GB in 25 minutes and keeps 0.9 MB. Needs numpy, requests, eccodes.
 - To rerun, the DATA folder above plus `reforecast/` and `storm-ski/storms.csv` (this branch): `python3 research/passed_over.py score DATA OUT.md --reviewed`, half a minute.
+
+# Chase plans counted in good ski days (research/PLAN.md section 40)
+- `good-day-plans.txt` (questions 1 to 3, run at b0d61fd) and `cold-calm-plans.txt` (question 4, run at 5a87682; the first run, at 83e8164, had a slip that left "holding out by the flag" empty). Reading: `research/backtest.md`, "Does holding out for a bigger storm get better skiing?".
+- `after-cold-calm.py`, `.txt`: written after it; descriptions only: how 20"+ trips skied by stretch of the winter, and waiting until a date with the flag ignored. Run: `python3 after-cold-calm.py REPO/research DATA`.
+- To rerun, the DATA folder above with this branch's `storm-ski/` and `rendezvous-bowl/` in `ski/`: `python3 research/chase_quality.py score|flag DATA --reviewed`, seconds.

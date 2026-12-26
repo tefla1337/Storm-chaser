@@ -1,0 +1,108 @@
+
+### Alta, every date: 130 trips of 20"+ in 22 winters, 21 trips left out for a missing day (3 of them 20"+)
+good days of three, average: 20 to 30" 1.38 (68), 30"+ 1.48 (62); two or more: 50%
+| First good ones | 0.91 (1.0 used, 9 with none) | 2.27 (2.0 used, 3 with none) | 3.59 (3.0 used, 1 with none) |
+| Holding out for size | 1.05 (0.8 used, 8 with none) | 2.05 (1.6 used, 3 with none) | 3.23 (2.6 used, 1 with none) |
+| Holding out for skiing | 2.32 (1.0 used, 1 with none) | 4.18 (1.9 used, 0 with none) | 5.50 (2.6 used, 0 with none) |
+| First that will ski well | 2.14 (1.0 used, 0 with none) | 4.18 (1.9 used, 0 with none) | 5.36 (2.4 used, 0 with none) |
+| Best in hindsight | 2.55 (1.0 used, 0 with none) | 4.59 (2.0 used, 0 with none) | 6.05 (3.0 used, 0 with none) |
+1 chases, holding out for size over the first good ones: +0.14 (99% -0.45 to +0.77; ahead 7, level 10, behind 5)
+1 chases, holding out for skiing over the first good ones: +1.41 (99% +0.73 to +2.00; ahead 19, level 2, behind 1)
+1 chases, first that will ski well over the first good ones: +1.23 (99% +0.73 to +1.77; ahead 16, level 6, behind 0)
+2 chases, holding out for size over the first good ones: -0.23 (99% -1.05 to +0.59; ahead 7, level 5, behind 10): Not shown
+2 chases, holding out for skiing over the first good ones: +1.91 (99% +1.09 to +2.73; ahead 17, level 4, behind 1)
+2 chases, first that will ski well over the first good ones: +1.91 (99% +1.09 to +2.73; ahead 17, level 4, behind 1)
+3 chases, holding out for size over the first good ones: -0.36 (99% -1.36 to +0.59; ahead 7, level 6, behind 9)
+3 chases, holding out for skiing over the first good ones: +1.91 (99% +0.91 to +3.00; ahead 15, level 5, behind 2)
+3 chases, first that will ski well over the first good ones: +1.77 (99% +0.64 to +2.95; ahead 15, level 4, behind 3)
+still to come, 20"+ that skied well (average; winters with one or more / two or more):
+  Dec 27: 2.7 (21 / 18) of 5.3
+  Jan 5: 2.6 (21 / 17) of 4.8
+  Jan 14: 2.4 (21 / 16) of 4.2
+  Feb 3: 2.0 (20 / 13) of 3.4
+  Feb 22: 1.7 (19 / 12) of 2.5
+  Mar 8: 1.1 (17 / 8) of 1.7
+  Mar 22: 0.7 (12 / 3) of 1.1
+  Apr 5: 0.2 (4 / 0) of 0.3
+
+### Jackson, every date: 93 trips of 20"+ in 21 winters, 14 trips left out for a missing day (6 of them 20"+)
+good days of three, average: 20 to 30" 1.55 (62), 30"+ 1.61 (31); two or more: 54%
+| First good ones | 1.67 (1.0 used, 3 with none) | 3.14 (1.9 used, 1 with none) | 4.57 (2.7 used, 0 with none) |
+| Holding out for size | 1.43 (0.9 used, 6 with none) | 3.10 (1.8 used, 2 with none) | 4.52 (2.6 used, 1 with none) |
+| Holding out for skiing | 2.38 (0.9 used, 2 with none) | 3.90 (1.6 used, 1 with none) | 5.10 (2.3 used, 0 with none) |
+| First that will ski well | 2.24 (1.0 used, 1 with none) | 3.86 (1.6 used, 1 with none) | 4.86 (2.0 used, 1 with none) |
+| Best in hindsight | 2.62 (1.0 used, 0 with none) | 4.33 (1.9 used, 0 with none) | 5.67 (2.7 used, 0 with none) |
+1 chases, holding out for size over the first good ones: -0.24 (99% -0.90 to +0.38; ahead 5, level 9, behind 7)
+1 chases, holding out for skiing over the first good ones: +0.71 (99% +0.10 to +1.38; ahead 12, level 7, behind 2)
+1 chases, first that will ski well over the first good ones: +0.57 (99% +0.10 to +1.14; ahead 8, level 12, behind 1)
+2 chases, holding out for size over the first good ones: -0.05 (99% -0.90 to +0.90; ahead 5, level 9, behind 7)
+2 chases, holding out for skiing over the first good ones: +0.76 (99% -0.05 to +1.62; ahead 8, level 9, behind 4)
+2 chases, first that will ski well over the first good ones: +0.71 (99% -0.05 to +1.52; ahead 8, level 9, behind 4)
+3 chases, holding out for size over the first good ones: -0.05 (99% -0.90 to +0.90; ahead 4, level 10, behind 7)
+3 chases, holding out for skiing over the first good ones: +0.52 (99% -0.14 to +1.33; ahead 6, level 12, behind 3)
+3 chases, first that will ski well over the first good ones: +0.29 (99% -0.48 to +1.10; ahead 7, level 9, behind 5)
+still to come, 20"+ that skied well (average; winters with one or more / two or more):
+  Dec 27: 2.1 (19 / 13) of 4.0
+  Jan 5: 1.9 (18 / 12) of 3.6
+  Jan 14: 1.8 (18 / 11) of 3.1
+  Feb 3: 1.3 (14 / 9) of 2.4
+  Feb 22: 0.8 (11 / 5) of 1.5
+  Mar 8: 0.5 (8 / 2) of 1.0
+  Mar 22: 0.3 (6 / 1) of 0.7
+  Apr 5: 0.1 (2 / 0) of 0.1
+
+### Alta, this winter's open dates: 96 trips of 20"+ in 22 winters, 19 trips left out for a missing day (1 of them 20"+)
+good days of three, average: 20 to 30" 1.48 (48), 30"+ 1.54 (48); two or more: 54%
+| First good ones | 1.05 (1.0 used, 8 with none) | 2.41 (2.0 used, 3 with none) | 3.64 (2.7 used, 1 with none) |
+| Holding out for size | 1.09 (0.8 used, 8 with none) | 2.09 (1.6 used, 3 with none) | 3.32 (2.5 used, 0 with none) |
+| Holding out for skiing | 2.05 (1.0 used, 1 with none) | 3.86 (1.8 used, 0 with none) | 4.77 (2.4 used, 0 with none) |
+| First that will ski well | 2.05 (0.9 used, 2 with none) | 3.73 (1.6 used, 2 with none) | 4.41 (2.0 used, 2 with none) |
+| Best in hindsight | 2.36 (1.0 used, 0 with none) | 4.23 (2.0 used, 0 with none) | 5.23 (2.7 used, 0 with none) |
+1 chases, holding out for size over the first good ones: +0.05 (99% -0.68 to +0.77; ahead 8, level 8, behind 6)
+1 chases, holding out for skiing over the first good ones: +1.00 (99% +0.36 to +1.68; ahead 13, level 7, behind 2)
+1 chases, first that will ski well over the first good ones: +1.00 (99% +0.36 to +1.68; ahead 13, level 7, behind 2)
+2 chases, holding out for size over the first good ones: -0.32 (99% -1.09 to +0.50; ahead 4, level 9, behind 9)
+2 chases, holding out for skiing over the first good ones: +1.45 (99% +0.59 to +2.32; ahead 14, level 5, behind 3)
+2 chases, first that will ski well over the first good ones: +1.32 (99% +0.32 to +2.27; ahead 14, level 4, behind 4)
+3 chases, holding out for size over the first good ones: -0.32 (99% -1.09 to +0.50; ahead 3, level 12, behind 7)
+3 chases, holding out for skiing over the first good ones: +1.14 (99% +0.32 to +2.09; ahead 11, level 8, behind 3)
+3 chases, first that will ski well over the first good ones: +0.77 (99% -0.23 to +1.82; ahead 11, level 5, behind 6)
+still to come, 20"+ that skied well (average; winters with one or more / two or more):
+  Dec 27: 2.4 (20 / 16) of 4.3
+  Jan 5: 2.2 (19 / 14) of 3.7
+  Jan 14: 2.0 (19 / 13) of 3.2
+  Feb 3: 1.9 (19 / 13) of 3.0
+  Feb 22: 1.7 (19 / 12) of 2.5
+  Mar 8: 1.1 (17 / 8) of 1.7
+  Mar 22: 0.7 (12 / 3) of 1.1
+  Apr 5: 0.2 (4 / 0) of 0.3
+
+### Jackson, this winter's open dates: 60 trips of 20"+ in 21 winters, 11 trips left out for a missing day (4 of them 20"+)
+good days of three, average: 20 to 30" 1.39 (44), 30"+ 1.31 (16); two or more: 43%
+| First good ones | 1.29 (1.0 used, 6 with none) | 2.86 (1.9 used, 2 with none) | 3.24 (2.3 used, 2 with none) |
+| Holding out for size | 1.52 (1.0 used, 4 with none) | 2.71 (1.8 used, 3 with none) | 3.38 (2.5 used, 0 with none) |
+| Holding out for skiing | 1.81 (0.8 used, 4 with none) | 2.90 (1.4 used, 1 with none) | 3.43 (1.8 used, 1 with none) |
+| First that will ski well | 1.76 (0.8 used, 5 with none) | 2.81 (1.1 used, 5 with none) | 2.95 (1.2 used, 5 with none) |
+| Best in hindsight | 2.14 (1.0 used, 1 with none) | 3.29 (1.9 used, 1 with none) | 3.62 (2.3 used, 1 with none) |
+1 chases, holding out for size over the first good ones: +0.24 (99% -0.43 to +0.86; ahead 7, level 11, behind 3)
+1 chases, holding out for skiing over the first good ones: +0.52 (99% -0.10 to +1.24; ahead 8, level 10, behind 3)
+1 chases, first that will ski well over the first good ones: +0.48 (99% -0.14 to +1.19; ahead 7, level 11, behind 3)
+2 chases, holding out for size over the first good ones: -0.14 (99% -0.76 to +0.48; ahead 2, level 15, behind 4)
+2 chases, holding out for skiing over the first good ones: +0.05 (99% -0.43 to +0.62; ahead 3, level 13, behind 5)
+2 chases, first that will ski well over the first good ones: -0.05 (99% -0.71 to +0.71; ahead 4, level 9, behind 8)
+3 chases, holding out for size over the first good ones: +0.14 (99% +0.00 to +0.48; ahead 2, level 19, behind 0)
+3 chases, holding out for skiing over the first good ones: +0.19 (99% -0.14 to +0.71; ahead 2, level 18, behind 1)
+3 chases, first that will ski well over the first good ones: -0.29 (99% -1.00 to +0.43; ahead 3, level 9, behind 9)
+still to come, 20"+ that skied well (average; winters with one or more / two or more):
+  Dec 27: 1.2 (16 / 8) of 2.8
+  Jan 5: 1.0 (14 / 6) of 2.4
+  Jan 14: 0.9 (13 / 5) of 2.0
+  Feb 3: 0.9 (12 / 5) of 1.9
+  Feb 22: 0.8 (11 / 5) of 1.6
+  Mar 8: 0.5 (8 / 2) of 1.0
+  Mar 22: 0.3 (6 / 1) of 0.7
+  Apr 5: 0.1 (2 / 0) of 0.1
+
+real	0m4.599s
+user	0m4.904s
+sys	0m0.068s

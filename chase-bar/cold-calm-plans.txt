@@ -1,0 +1,78 @@
+
+### Alta, every date: 125 trips of 20"+ with a run, 21 winters
+cold and calm: 36 trips, 1.81 good days of three, two or more 72%
+the rest: 89 trips, 1.30 good days of three, two or more 42%
+1 chases, first good ones: 0.90 good days, 1.0 used, 9 winters with none
+1 chases, holding out for size: 1.00 good days, 0.8 used, 8 winters with none; over the first good ones +0.10 (99% -0.52 to +0.76; ahead 6, level 10, behind 5)
+1 chases, first that will ski well: 2.14 good days, 1.0 used, 0 winters with none; over the first good ones +1.24 (99% +0.71 to +1.81; ahead 15, level 6, behind 0)
+1 chases, first cold and calm ones: 1.33 good days, 0.9 used, 7 winters with none; over the first good ones +0.43 (99% -0.05 to +1.00; ahead 7, level 12, behind 2)
+1 chases, holding out by the flag: 1.57 good days, 1.0 used, 4 winters with none; over the first good ones +0.67 (99% +0.19 to +1.19; ahead 10, level 10, behind 1)
+2 chases, first good ones: 2.24 good days, 2.0 used, 3 winters with none
+2 chases, holding out for size: 2.10 good days, 1.7 used, 3 winters with none; over the first good ones -0.14 (99% -1.00 to +0.76; ahead 8, level 4, behind 9)
+2 chases, first that will ski well: 4.19 good days, 1.9 used, 0 winters with none; over the first good ones +1.95 (99% +1.10 to +2.81; ahead 16, level 4, behind 1)
+2 chases, first cold and calm ones: 2.43 good days, 1.4 used, 5 winters with none; over the first good ones +0.19 (99% -0.86 to +1.19; ahead 9, level 5, behind 7)
+2 chases, holding out by the flag: 3.14 good days, 2.0 used, 1 winters with none; over the first good ones +0.90 (99% +0.24 to +1.62; ahead 11, level 8, behind 2)
+3 chases, first good ones: 3.62 good days, 3.0 used, 1 winters with none
+3 chases, holding out for size: 3.29 good days, 2.6 used, 1 winters with none; over the first good ones -0.33 (99% -1.29 to +0.67; ahead 7, level 6, behind 8)
+3 chases, first that will ski well: 5.43 good days, 2.4 used, 0 winters with none; over the first good ones +1.81 (99% +0.62 to +3.10; ahead 14, level 4, behind 3)
+3 chases, first cold and calm ones: 2.90 good days, 1.6 used, 4 winters with none; over the first good ones -0.71 (99% -2.05 to +0.71; ahead 7, level 3, behind 11)
+3 chases, holding out by the flag: 4.10 good days, 2.9 used, 0 winters with none; over the first good ones +0.48 (99% -0.14 to +1.14; ahead 8, level 9, behind 4)
+
+### Jackson, every date: 93 trips of 20"+ with a run, 21 winters
+cold and calm: 42 trips, 2.21 good days of three, two or more 79%
+the rest: 51 trips, 1.04 good days of three, two or more 33%
+1 chases, first good ones: 1.67 good days, 1.0 used, 3 winters with none
+1 chases, holding out for size: 1.43 good days, 0.9 used, 6 winters with none; over the first good ones -0.24 (99% -0.90 to +0.38; ahead 5, level 9, behind 7)
+1 chases, first that will ski well: 2.24 good days, 1.0 used, 1 winters with none; over the first good ones +0.57 (99% +0.10 to +1.14; ahead 8, level 12, behind 1)
+1 chases, first cold and calm ones: 1.81 good days, 0.8 used, 4 winters with none; over the first good ones +0.14 (99% -0.48 to +0.76; ahead 5, level 13, behind 3)
+1 chases, holding out by the flag: 1.90 good days, 0.9 used, 2 winters with none; over the first good ones +0.24 (99% -0.29 to +0.86; ahead 6, level 12, behind 3)
+2 chases, first good ones: 3.14 good days, 1.9 used, 1 winters with none
+2 chases, holding out for size: 3.10 good days, 1.8 used, 2 winters with none; over the first good ones -0.05 (99% -0.90 to +0.90; ahead 5, level 9, behind 7)
+2 chases, first that will ski well: 3.86 good days, 1.6 used, 1 winters with none; over the first good ones +0.71 (99% -0.05 to +1.52; ahead 8, level 9, behind 4)
+2 chases, first cold and calm ones: 3.14 good days, 1.4 used, 4 winters with none; over the first good ones +0.00 (99% -1.14 to +0.95; ahead 7, level 8, behind 6)
+2 chases, holding out by the flag: 3.24 good days, 1.6 used, 2 winters with none; over the first good ones +0.10 (99% -1.00 to +1.05; ahead 8, level 6, behind 7)
+3 chases, first good ones: 4.57 good days, 2.7 used, 0 winters with none
+3 chases, holding out for size: 4.52 good days, 2.6 used, 1 winters with none; over the first good ones -0.05 (99% -0.90 to +0.90; ahead 4, level 10, behind 7)
+3 chases, first that will ski well: 4.86 good days, 2.0 used, 1 winters with none; over the first good ones +0.29 (99% -0.48 to +1.10; ahead 7, level 9, behind 5)
+3 chases, first cold and calm ones: 4.05 good days, 1.8 used, 4 winters with none; over the first good ones -0.52 (99% -1.95 to +0.71; ahead 5, level 7, behind 9)
+3 chases, holding out by the flag: 4.48 good days, 2.5 used, 1 winters with none; over the first good ones -0.10 (99% -1.14 to +0.76; ahead 4, level 14, behind 3)
+
+### Alta, this winter's open dates: 92 trips of 20"+ with a run, 21 winters
+cold and calm: 24 trips, 2.12 good days of three, two or more 83%
+the rest: 68 trips, 1.31 good days of three, two or more 44%
+1 chases, first good ones: 1.05 good days, 1.0 used, 8 winters with none
+1 chases, holding out for size: 1.05 good days, 0.8 used, 8 winters with none; over the first good ones +0.00 (99% -0.76 to +0.76; ahead 7, level 8, behind 6)
+1 chases, first that will ski well: 2.05 good days, 0.9 used, 2 winters with none; over the first good ones +1.00 (99% +0.33 to +1.71; ahead 12, level 7, behind 2)
+1 chases, first cold and calm ones: 1.57 good days, 0.8 used, 6 winters with none; over the first good ones +0.52 (99% -0.14 to +1.29; ahead 7, level 11, behind 3)
+1 chases, holding out by the flag: 2.05 good days, 1.0 used, 1 winters with none; over the first good ones +1.00 (99% +0.38 to +1.67; ahead 11, level 10, behind 0)
+2 chases, first good ones: 2.38 good days, 2.0 used, 3 winters with none
+2 chases, holding out for size: 2.05 good days, 1.7 used, 3 winters with none; over the first good ones -0.33 (99% -1.14 to +0.52; ahead 4, level 8, behind 9)
+2 chases, first that will ski well: 3.71 good days, 1.6 used, 2 winters with none; over the first good ones +1.33 (99% +0.29 to +2.33; ahead 13, level 4, behind 4)
+2 chases, first cold and calm ones: 2.29 good days, 1.1 used, 6 winters with none; over the first good ones -0.10 (99% -1.33 to +1.24; ahead 8, level 5, behind 8)
+2 chases, holding out by the flag: 3.19 good days, 2.0 used, 0 winters with none; over the first good ones +0.81 (99% +0.24 to +1.48; ahead 10, level 10, behind 1)
+3 chases, first good ones: 3.67 good days, 2.7 used, 1 winters with none
+3 chases, holding out for size: 3.38 good days, 2.5 used, 0 winters with none; over the first good ones -0.29 (99% -1.10 to +0.57; ahead 3, level 12, behind 6)
+3 chases, first that will ski well: 4.43 good days, 2.0 used, 2 winters with none; over the first good ones +0.76 (99% -0.29 to +1.86; ahead 10, level 5, behind 6)
+3 chases, first cold and calm ones: 2.43 good days, 1.1 used, 6 winters with none; over the first good ones -1.24 (99% -2.33 to +0.24; ahead 2, level 4, behind 15)
+3 chases, holding out by the flag: 3.90 good days, 2.7 used, 0 winters with none; over the first good ones +0.24 (99% -0.14 to +0.76; ahead 3, level 17, behind 1)
+
+### Jackson, this winter's open dates: 60 trips of 20"+ with a run, 21 winters
+cold and calm: 21 trips, 2.24 good days of three, two or more 81%
+the rest: 39 trips, 0.90 good days of three, two or more 23%
+1 chases, first good ones: 1.29 good days, 1.0 used, 6 winters with none
+1 chases, holding out for size: 1.52 good days, 1.0 used, 4 winters with none; over the first good ones +0.24 (99% -0.43 to +0.86; ahead 7, level 11, behind 3)
+1 chases, first that will ski well: 1.76 good days, 0.8 used, 5 winters with none; over the first good ones +0.48 (99% -0.14 to +1.19; ahead 7, level 11, behind 3)
+1 chases, first cold and calm ones: 1.48 good days, 0.6 used, 8 winters with none; over the first good ones +0.19 (99% -0.48 to +0.95; ahead 7, level 9, behind 5)
+1 chases, holding out by the flag: 1.52 good days, 0.8 used, 6 winters with none; over the first good ones +0.24 (99% -0.38 to +0.95; ahead 7, level 9, behind 5)
+2 chases, first good ones: 2.86 good days, 1.9 used, 2 winters with none
+2 chases, holding out for size: 2.71 good days, 1.8 used, 3 winters with none; over the first good ones -0.14 (99% -0.76 to +0.48; ahead 2, level 15, behind 4)
+2 chases, first that will ski well: 2.81 good days, 1.1 used, 5 winters with none; over the first good ones -0.05 (99% -0.71 to +0.71; ahead 4, level 9, behind 8)
+2 chases, first cold and calm ones: 2.00 good days, 0.9 used, 8 winters with none; over the first good ones -0.86 (99% -1.76 to +0.10; ahead 3, level 6, behind 12)
+2 chases, holding out by the flag: 2.48 good days, 1.5 used, 3 winters with none; over the first good ones -0.38 (99% -0.86 to +0.00; ahead 1, level 14, behind 6)
+3 chases, first good ones: 3.24 good days, 2.3 used, 2 winters with none
+3 chases, holding out for size: 3.38 good days, 2.5 used, 0 winters with none; over the first good ones +0.14 (99% +0.00 to +0.48; ahead 2, level 19, behind 0)
+3 chases, first that will ski well: 2.95 good days, 1.2 used, 5 winters with none; over the first good ones -0.29 (99% -1.00 to +0.43; ahead 3, level 9, behind 9)
+3 chases, first cold and calm ones: 2.14 good days, 0.9 used, 8 winters with none; over the first good ones -1.10 (99% -1.95 to -0.19; ahead 2, level 6, behind 13)
+3 chases, holding out by the flag: 3.14 good days, 2.2 used, 3 winters with none; over the first good ones -0.10 (99% -0.43 to +0.14; ahead 1, level 18, behind 2)
+
+The reading: +0.905 at Alta, +0.095 at Jackson: offered
