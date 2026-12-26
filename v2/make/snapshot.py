@@ -15,9 +15,15 @@ f = pathlib.Path(sys.argv[1]) / "app.json"
 D = json.loads(f.read_text(encoding="utf-8"))
 calls = {c: s["calls"] for c, s in D["sites"].items() if s["calls"]}
 for h, text in ad.sections((ROOT / "v2" / "sample-words.md").read_text(encoding="utf-8")).items():
-    m = re.fullmatch(r"(\w+) \((\d{4}-\d\d-\d\d)\)", h)
+    m = re.fullmatch(r"([\w ]+) \((\d{4}-\d\d-\d\d)\)", h)
     if m and m[2] == D["written"]:
-        D["overview"][ad.WORDS[m[1]]] = text
+        if m[1] == "Take":              # the open trip's words, in place of the cases for and against
+            row = next(x for x in D["brief"]["rows"] if x.get("call") == "WATCH")
+            row["take"] = re.split(r"\n\s*\n", text.strip())
+            for k in ("for", "against", "shoes"):
+                row.pop(k, None)
+        else:
+            D["overview"][ad.WORDS[m[1]]] = text
         D["sample"] = True          # the page says that these words are a sample
 D["storms"], odd = storms.build(calls, D["overview"].get("storms"), dt.date.fromisoformat(D["today"]))
 for u in (D.get("updates") or {}).get("earlier", []):

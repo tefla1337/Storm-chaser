@@ -265,10 +265,6 @@ select { font: 600 17px/1.2 var(--face); color: inherit; background: var(--bg); 
 .sorts span { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; }
 .sorts b { min-width: 72px; }
 .sorts .q { padding: 3px 9px; border-radius: 3px; font-size: 15px; background: color-mix(in srgb, var(--ink) 6%, transparent); }
-.cases { display: grid; gap: 14px; }
-.cases h4 { font: 700 19px/1.2 var(--face); margin: 0 0 4px; }
-.cases ul { margin: 0; padding-left: 18px; }
-.cases li { margin: 0 0 7px; line-height: 1.45; }
 .winters { border-top: 3px solid var(--ink); margin-top: 34px; padding-top: 14px; }
 .winters > h3 { font-size: 25px; font-weight: 700; }
 .winters > p { max-width: 68ch; }
@@ -348,11 +344,8 @@ select { font: 600 17px/1.2 var(--face); color: inherit; background: var(--bg); 
 /* the chase */
 .trips > .on { display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: start; }
 .trips > .on p { margin: 6px 0 0; max-width: 76ch; }
-.take { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 20px 56px; margin: 24px 0 6px; }
-.take h3 { font-size: 23px; font-weight: 700; margin-bottom: 6px; }
-.mine { background: var(--panel); padding: 18px 22px 10px; align-self: start; }
-.mine p { font-size: 18px; line-height: 1.5; }
-.take .cases { grid-template-columns: 1fr 1fr; gap: 20px 40px; }
+.take { margin: 22px 0 6px; }
+.take p { font-size: 18px; line-height: 1.55; margin: 0 0 14px; }
 .big3 { font-size: 25px; font-weight: 700; }
 .why h4 { font: 700 20px/1.2 var(--face); margin: 0 0 6px; }
 .pick2.why { margin-top: 12px; }
@@ -364,7 +357,7 @@ select { font: 600 17px/1.2 var(--face); color: inherit; background: var(--bg); 
 .trip .l b { display: block; font: 600 16px/1.15 var(--face); color: var(--ink); }
 .matrix.co { max-width: 760px; }
 .trips .block { border-top: 3px solid var(--ink); padding-top: 14px; margin-top: 30px; }
-@media (max-width: 1000px) { .take, .take .cases { grid-template-columns: minmax(0, 1fr); } }
+
 @media (max-width: 860px) { .trip { grid-template-columns: 88px repeat(var(--n), minmax(0, 1fr)); } .trip .l b { font-size: 14px; } }
 @media (max-width: 560px) { .trips > .on { grid-template-columns: 1fr; gap: 10px; } .trips > .on .sign { justify-self: start; } }
 .mc.odd i[style] { height: calc(var(--h) * .55); }
@@ -671,3 +664,6 @@ h4 { font: 600 18px/1.25 var(--face); margin: 0 0 4px; }
 .trees { margin: 18px 0; }
 .trees h3 { font-size: 22px; margin: 0 0 6px; }
 .trees ul { margin: 0; padding-left: 18px; max-width: 80ch; line-height: 1.5; }
+.sr.lite .num .more { order: -1; margin: 0; }
+h2 + .cols { margin-top: 12px; }
+.cols + .row { margin-top: 14px; }

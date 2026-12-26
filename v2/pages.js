@@ -184,7 +184,7 @@ function ahead() {
     .filter((x) => x.when)
     .map((x) => {
       const days = [...x.when.matchAll(/(\d{1,2})\/(\d{1,2})/g)].map(near);
-      return { ...x, first: days[0], last: days.at(-1), sites: Object.keys(WHEREIS).filter((c) => WHEREIS[c].test(x.where)), open: !!(x.for || x.against || x.shoes) && x.call !== "SKIP" };
+      return { ...x, first: days[0], last: days.at(-1), sites: Object.keys(WHEREIS).filter((c) => WHEREIS[c].test(x.where)), take: x.take || [x.shoes, x.for, x.against].filter(Boolean), open: !!(x.take?.length || x.for || x.against || x.shoes) && x.call !== "SKIP" };
     })
     .filter((x) => x.first);
 }
@@ -199,7 +199,7 @@ function home() {
           .map((x) => {
             const [first] = sentence(tidy(x.text)),
               ask = x.decide || (x.text.match(/[^.;]*\b(?:decide|Decide)\b[^.;]*(?=[.;]|$)/) || [""])[0].trim();
-            return `<a href="#${to(x)}">${x.call ? `<span class="sign ${x.call}">${x.call}</span>` : `<span class="sign none">Later</span>`}<span><small>${esc(x.when)}${x.tier ? `, ${esc(x.tier)}` : ""}</small><b>${esc(x.where)}</b><span>${inline(cap(x.call === "SKIP" || !ask ? first : ask.replace(/^.*?(?=\bI decide\b|\bDecide\b)/, "").replace(/, beside.*$/, "") + (/[.]$/.test(ask) ? "" : ".")))}</span>${x.shoes ? `<span class="lean">${inline(sentence(x.shoes)[0])}</span>` : ""}</span></a>`;
+            return `<a href="#${to(x)}">${x.call ? `<span class="sign ${x.call}">${x.call}</span>` : `<span class="sign none">Later</span>`}<span><small>${esc(x.when)}${x.tier ? `, ${esc(x.tier)}` : ""}</small><b>${esc(x.where)}</b><span>${inline(cap(x.call === "SKIP" || !ask ? first : ask.replace(/^.*?(?=\bI decide\b|\bDecide\b)/, "").replace(/, beside.*$/, "") + (/[.]$/.test(ask) ? "" : ".")))}</span>${x.take.length ? `<span class="lean">${inline(sentence(x.take[0])[0])}</span>` : ""}</span></a>`;
           })
           .join("")}</div>`
       : `<div class="calls">${Object.keys(D.regions)
@@ -213,7 +213,7 @@ function home() {
         big = most.length ? most : s.calls.slice(0, 1),
         rest = s.calls.filter((k) => !big.includes(k));
       return `<article class="st" id="at-${s.id}"><div class="words"><h3><a href="#${s.id}">${esc(s.name)}</a></h3><p class="when">Falls ${wd(s.starts)} to ${wd(plus(s.to, -1))} night. On the ${days2(s.from, s.to)} reports.</p>
-      ${s.say ? `<p>${inline(s.say)}</p>` : ""}${s.sure ? `<p><b>How sure?</b> ${inline(s.sure)}</p>` : ""}${kinds(s)}
+      ${markdown(s.say || "")}${kinds(s)}
       <a class="btn" href="#${s.id}">Models, map and skiing</a></div>
       <div class="rows">${big.map((k) => row(k.site, k.call, top, [], true)).join("")}${rest.length ? `<p class="small open"><b>Less than 3":</b> ${rest.map((k) => `${esc(D.sites[k.site].name)} ${g(k.call.ml)}"${k.call.left?.got > k.call.ml ? ` (${g(k.call.left.got)}" already reported${k.site === "SMASS" ? " at Snowmass" : ""})` : ""}`).join(", ")}.</p>` : ""}${open.length ? `<p class="small open"><b>No number from us yet:</b> ${esc(open.join(", "))}. NBM has 3" or more there.</p>` : ""}</div></article>`;
     }).join("");
@@ -311,9 +311,8 @@ function trip(x, i) {
     away = x.sites.filter((c) => MTN[c].region !== "colorado"),
     side = (c) => `<div class="side"><h3><a href="#${MTN[c].slug}">${c === "CLN" ? "Alta/Snowbird" : esc(D.sites[c].full || D.sites[c].name)}</a></h3>
       <p class="big"><b>${g(ours(c, from, x.last))}"</b> <span>our number for ${days2(from, x.last)}</span></p>${tripGrid(c, from, x.last)}${WIND_AT[c] ? `<p class="feel"><b>Where you'd feel the wind.</b> ${WIND_AT[c][1]}</p>` : ""}</div>`;
-  return `<section class="band trips"${i ? "" : ' id="choice"'}><div class="on">${x.call ? `<span class="sign ${x.call}">${x.call}</span>` : `<span class="sign none">Open</span>`}<div><h2>The chase on the table: ${esc(x.where)}</h2><p>${esc(x.when)}${x.tier ? `, ${esc(x.tier)}` : ""}. ${inline(tidy(x.text))}</p></div></div>
-  <div class="take">${x.shoes ? `<div class="mine"><h3>My take right now</h3><p>${inline(x.shoes)}</p>${x.decide ? `<p><b>${inline(x.decide)}</b></p>` : ""}</div>` : ""}
-  <div class="cases"><div><h3>The case for</h3><p>${inline(x.for || "Nothing written.")}</p></div><div><h3>The case against</h3><p>${inline(x.against || "Nothing written.")}</p></div></div></div>
+  return `<section class="band trips"${i ? "" : ' id="choice"'}><div class="on">${x.call ? `<span class="sign ${x.call}">${x.call}</span>` : `<span class="sign none">Open</span>`}<div><h2>The chase on the table: ${esc(x.where)}</h2><p>${esc(x.when)}${x.tier ? `, ${esc(x.tier)}` : ""}</p></div></div>
+  <div class="take cols">${x.take.map((p) => `<p>${inline(p)}</p>`).join("")}${x.decide ? `<p><b>${inline(x.decide)}</b></p>` : ""}</div>
   <div class="pick2">${x.sites.map(side).join("")}</div><p class="small">The last day is the one after the trip, in case the good one is then. ${GRIDKEY}</p>
   ${away.length ? `<div class="block"><h3 class="big3">Where our number comes from</h3><div class="pick2 why">${away.map((c) => gap(c, parts, from, x.last)).join("")}</div></div>` : ""}
   ${away.length ? colorado(from, x.last) : ""}
@@ -420,6 +419,7 @@ function storm(id) {
   const max = topOf(Math.max(...s.calls.map((k) => k.call.hi))),
     all = s.calls.map((k) => k.call),
     para = (t) => markdown(t || ""),
+    [says1, ...more] = (s.say || "").split(/\n\s*\n/), // the first paragraph opens the page, the rest stand by the map
     big = s.calls[0],
     R = D.sites[big.site].rarity || {},
     n = (day(big.call.last) - day(big.call.first)) / 864e5 + 1,
@@ -453,7 +453,7 @@ function storm(id) {
     draw();
   });
   return `<section class="band head"><nav class="subnav" aria-label="Storms">${STORMS.map((x) => `<a href="#${x.id}"${x === s ? ' aria-current="page"' : ""}><b>${esc(x.name)}</b><small>${days2(x.first, x.last)}</small></a>`).join("")}</nav>
-    <h1>${esc(s.name)}</h1><p class="lead">${inline(s.say || "")}</p><p class="small">Falls ${wd(s.starts)} ${md(s.starts)} to ${wd(plus(s.to, -1))} night, ${md(plus(s.to, -1))}. On the ${days2(s.from, s.to)} morning reports.</p></section>
+    <h1>${esc(s.name)}</h1><p class="lead">${inline(says1)}</p><p class="small">Falls ${wd(s.starts)} ${md(s.starts)} to ${wd(plus(s.to, -1))} night, ${md(plus(s.to, -1))}. On the ${days2(s.from, s.to)} morning reports.</p></section>
   <section class="band tight"><h2>How much</h2>${newerRuns(s.calls.map((k) => k.site))}<div class="rows">${s.calls.map((k) => row(k.site, k.call, max, all)).join("")}</div>
     <p class="small" style="margin-top:12px">Orange line: most likely. Solid bar: likely. Faint bar: possible. Boxes: our total, split by when NBM and the NWS have it falling. Odds are estimates.</p>
     ${unsaid(s).length ? `<p><b>No number from us yet for ${esc(unsaid(s).map((c) => D.sites[c].name).join(", "))}.</b> The models for them are in the table further down.</p>` : ""}
@@ -464,7 +464,7 @@ function storm(id) {
       .map((c) => `<div><h3>${c === "CLN" ? "Alta/Snowbird" : "Jackson Hole"}</h3>${tripGrid(c, s.from < firstMorning() ? firstMorning() : s.from, s.to)}</div>`)
       .join("")
   }</div><p class="small">${GRIDKEY}</p></section>
-  <section class="band hero2 st2"><div class="a"><h2>What kind of storm</h2>${regions.map((r) => (D.overview[r] ? `<h3>${esc(D.regions[r].name)}</h3>${para(D.overview[r])}` : "")).join("") || `<p>${inline(s.say || "No words for this storm yet.")}</p>`}${s.sure ? `<h3>How sure</h3>${para(s.sure)}` : fromWhy("Confidence", "How sure")}${s.change ? `<h3>What would change it</h3>${para(s.change)}` : fromWhy("What would change it", "What would change it")}</div><div class="b">${flowMap("flow-t", ["track", "shape", "wet", "spread"], `${s.starts}T18:00Z`)}</div></section>
+  <section class="band hero2 st2"><div class="a"><h2>What kind of storm</h2>${more.length ? para(more.join("\n\n")) : ""}${regions.map((r) => (D.overview[r] ? `<h3>${esc(D.regions[r].name)}</h3>${para(D.overview[r].replace(/^\s*\*\*[^*]{1,40}\*\*\s*/, ""))}` : "")).join("") || (s.say ? "" : "<p>No words for this storm yet.</p>")}${s.say ? "" : fromWhy("Confidence", "How sure") + fromWhy("What would change it", "What would change it")}</div><div class="b">${flowMap("flow-t", ["track", "shape", "wet", "spread"], `${s.starts}T18:00Z`)}</div></section>
   <section class="band panel"><h2>How far apart the models are</h2><p class="sub">Every dot is one member's snow for this storm's mornings only. The three ensembles, Alta and Jackson on one scale.</p><div id="violins"><p class="small">Loading the members</p></div>
     <details><summary>How to read the dots</summary>${HOWTO}</details></section>
   <section class="band"><h2>Where it falls</h2><p class="sub">Colors are NBM, not our forecast. A number beside a resort is ours. Under the map: the same mornings in every model.</p><div class="chips" role="group" aria-label="State">${Object.entries(D.regions)
@@ -1134,7 +1134,7 @@ const NUMBERS = [
 ];
 const thinking = () => `<section class="band head"><h1>What changed in this round</h1></section>
   <section class="band panel two"><div class="md"><h2>From your second notes of December 26</h2><ul><li><strong>Home</strong> shows the next 15 mornings first and what changed under it. Every number has its inch mark, the arrows are big and colored (blue is more, brown is less), and a note says why Colorado's inches stop sooner.</li><li><strong>The trip</strong> says where on each mountain you'd feel the wind, and the box under "Where our number comes from" opens to the full reason ours is lower.</li><li><strong>Mountains</strong> has new pictures, taken from our own 3D maps. Our call is at the top of each page, and the models by morning are now a table of boxes in place of the chart.</li></ul></div>
-  <div class="md"><h2>&nbsp;</h2><ul><li><strong>15 days of snow</strong> opens with our read, titles every chart with its place, and has a curve of where the members stand on any morning you slide to.</li><li><strong>Every member, every day</strong> lines up across both places, and the days one model stands apart are a small table.</li><li><strong>Compare two runs</strong> can put both maps next to each other, and the snowfall map's table no longer scrolls in a small box.</li><li><strong>Wide windows</strong> are used in full in Explore, and section titles are always larger than the names under them.</li><li><strong>Good and bad days</strong> now start from the new snow. Jackson's 12" Saturday went from OK to Great, and a powder day with flat light says which trees to ski. This rule isn't in the live app yet.</li><li><strong>Warm storms at Alta</strong> are marked on the 15-day chart, because it ran high in them in past winters.</li></ul></div></section>
+  <div class="md"><h2>&nbsp;</h2><ul><li><strong>15 days of snow</strong> opens with our read, titles every chart with its place, and has a curve of where the members stand on any morning you slide to.</li><li><strong>Every member, every day</strong> lines up across both places, and the days one model stands apart are a small table.</li><li><strong>Compare two runs</strong> can put both maps next to each other, and the snowfall map's table no longer scrolls in a small box.</li><li><strong>Wide windows</strong> are used in full in Explore, and section titles are always larger than the names under them.</li><li><strong>Good and bad days</strong> now start from the new snow. Jackson's 12" Saturday went from OK to Great, and a powder day with flat light says which trees to ski. This rule isn't in the live app yet.</li><li><strong>The writing</strong> for a trip, a storm and the longer range is plain paragraphs now, with no labels like "the case for" or "how sure".</li><li><strong>Warm storms at Alta</strong> are marked on the 15-day chart, because it ran high in them in past winters.</li></ul></div></section>
   <section class="band head"><h2>One model, one number</h2><div class="lead"><p> At any mountain, for the same mornings, each model says the same thing on every page. When two models differ now, it is nearly always the weather they disagree on.</p></div></section>
   <section class="band tight"><h2>Every snow number, and what became of it</h2><div class="scroll"><table class="tbl nums"><thead><tr><th>Number in the live app</th><th>How it becomes inches</th><th>Corrected?</th><th>Here</th></tr></thead><tbody>${NUMBERS.map(([a, b, c, d]) => `<tr><td><b>${a}</b></td><td>${b}</td><td>${c}</td><td>${d}</td></tr>`).join("")}</tbody></table></div></section>
   <section class="band panel two"><div class="md"><h2>What still doesn't line up</h2><ul><li><strong>Our call can sit under the models at Alta and Jackson.</strong> Ours starts from Utah's charts, and the dots are set to what falls at the stakes. For January 2–3 at Alta that is 16" against the European's 26". For storms due from January 4, Alta's call will start from the dots' own averages, except in warm storms, where they ran far too high in past winters.</li><li><strong>Jackson's dots are now set to Rendezvous Bowl,</strong> not to a gauge on Teton Pass, which left them too low. Cold storms there still read about a fifth low, and mild ones about a fifth high.</li><li><strong>NBM and the NWS bring their own inches.</strong> We can't redo them with the same ratio, so a small part of any gap with them is how they count snow.</li><li><strong>Colorado isn't corrected.</strong> We haven't worked out by how much, so its European and American are as Utah's charts have them.</li></ul></div>

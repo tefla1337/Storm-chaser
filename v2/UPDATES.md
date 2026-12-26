@@ -7,12 +7,15 @@ morning update rewritten this way, and `pipeline/storms.py` and `pipeline/app_da
 1. **Overall: 250 to 300 words, told in order.** What just fell, the quiet days, the next storm, the one that matters, what to watch. Paragraphs, the way you'd tell a friend
    who skis. No bold openers, no list, no single dramatic sentence. "I" for our view. Our own numbers only: model amounts are on the page already and go stale within hours.
 2. **`## Storms` (after v2 is live).** One block a storm, for each one where our most likely is 3" or more somewhere. `python3 pipeline/storms.py` prints the headings;
-   add a name after the last dot. Under it one or two sentences on what kind of storm it is, then `**How sure.**` and `**What would change it.**`. About 50 words, 80 at most.
+   add a name after the last dot. Under it one or two plain paragraphs, no labels: what kind of storm it is, then how sure we are and what we're waiting to see. About 50 words, 80 at most.
    Words are matched to our numbers by date, so one that matches nothing is named as a problem on the page and never dropped in silence.
 3. **What changed: one or two sentences on why.** The table under it already lists which numbers moved and by how much, so don't repeat them.
 
+   **Long range** the same way: plain paragraphs, no bold leads such as "Where the snow goes." or "How sure."
+
 ## `live/states.md`, a trip's row
-4. **`for`, `against`, `shoes`, `decide`** as they are now. `shoes` is the take on the whole trip, and its first sentence stands alone on the front page, so the answer goes there.
+4. **`take`, in place of `for`, `against` and `shoes`** (Aybars, Dec 26: "just write like a normal ... human"): three to five plain paragraphs, no labels and no bold. Its first sentence stands
+   alone on the front page, so the answer goes there. What to book or reserve now goes in the last one. `decide` stays.
 5. **Why and the cases hold no model amounts.** They may say "the European is the snowy one"; the page has the inches.
 
 ## `live/forecasts.csv`

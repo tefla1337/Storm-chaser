@@ -10,9 +10,7 @@ WORDS = """
 ### 12/31 – 1/1 · Jackson, Alta, Steamboat · New Year's Eve storm
 Mild and dense.
 
-**How sure.** Not very.
-
-**What would change it.** The Sierra.
+I'm not sure how much.
 
 ### 1/2 – 1/3 · Alta, Steamboat, Jackson · January 2 storm
 The colder one.
@@ -35,7 +33,7 @@ def test_overlapping_windows_do_not_chain_into_one_storm():
 def test_words_find_their_storm_by_date():
     got, odd = st.build(CALLS, WORDS, DAY)
     assert not odd and [s["name"] for s in got] == ["New Year's Eve storm", "January 2 storm"]
-    assert (got[0]["say"], got[0]["sure"], got[0]["change"]) == ("Mild and dense.", "Not very.", "The Sierra.") and "sure" not in got[1]
+    assert [s["say"] for s in got] == ["Mild and dense.\n\nI'm not sure how much.", "The colder one."]
     moved, odd = st.build({"CLN": [k("2027-01-01", "2027-01-02", 9)]}, WORDS.partition("### 1/2")[0], DAY)
     assert not odd and moved[0]["name"] == "New Year's Eve storm"           # the window slid a day
     assert st.build(CALLS, None, DAY)[0] == st.group(CALLS) and st.build(CALLS, "", DAY)[1] == []

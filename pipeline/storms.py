@@ -17,7 +17,6 @@ import re
 import sys
 
 WORTH = 3.0
-LABELS = {"how sure": "sure", "what would change it": "change"}
 HEAD = re.compile(r"(\d{1,2})/(\d{1,2})(?:\s*[–-]\s*(\d{1,2})/(\d{1,2}))?\s*·\s*(.*)")
 
 
@@ -42,7 +41,7 @@ def group(calls):
 
 
 def written(text, day):
-    """[{first, last, name, say, sure, change}] from the section's words. day: the date they were written, for the year."""
+    """[{first, last, name, say}] from the section's words, plain paragraphs. day: the date they were written, for the year."""
     out = []
     for block in re.split(r"^###[ \t]*", text or "", flags=re.M)[1:]:
         head, _, body = block.partition("\n")
@@ -53,9 +52,7 @@ def written(text, day):
         except (TypeError, ValueError):
             out.append({"bad": head.strip()})
             continue
-        parts = re.split(r"\*\*(how sure|what would change it)[^*\w]*\*\*[:.]?\s*", body, flags=re.I)
-        got = {"say": parts[0].strip()} | {LABELS[k.lower()]: said.strip() for k, said in zip(parts[1::2], parts[2::2])}
-        out.append({"first": a.isoformat(), "last": b.isoformat(), "name": m[5].rpartition("·")[2].strip(), **{k: v for k, v in got.items() if v}})
+        out.append({"first": a.isoformat(), "last": b.isoformat(), "name": m[5].rpartition("·")[2].strip()} | ({"say": body.strip()} if body.strip() else {}))
     return out
 
 
