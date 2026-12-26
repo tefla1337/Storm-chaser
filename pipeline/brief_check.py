@@ -550,7 +550,7 @@ class Check:
 
     def rest(self):
         """A storm already falling has a row of today's for the mornings left (rest_of_storm.py's header); without one the app shows its old total."""
-        if self.day < REST_FROM:
+        if self.day < REST_FROM or self.late():
             return
         today, log = self.issued, [r for r in bs.read_forecasts(self.main) if r["issued"].strip() <= self.day]
         for s in rs.falling(rs.ad.our_calls(self.main, today)[1], {c: [] for c in NAMES}, bs.system_ranged(log), today):

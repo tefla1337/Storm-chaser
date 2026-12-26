@@ -286,6 +286,7 @@ def test_rest_of_a_falling_storm():
     with mock.patch.object(bc, "REST_FROM", "2026-12-28"):
         assert len(told(fell)) == 1 and want in told(fell)[0]
         assert told({**fell, F: fell[F] + row("2026-12-28", 29, 4)}) == [], "today's row for the mornings left"
+        assert len(told(fell, pm=True)) == 1 and told(fell, pm=True, now=mt("2026-12-28", "21:10")) == [], "started after 9 pm: it writes no rows"
         assert told({**FILES, F: FILES[F] + row("2026-12-26", 29, 9)}) == [], "a storm not begun"
     with mock.patch.object(bc, "REST_FROM", "2026-12-29"):
         assert told(fell) == [], "an update from before the step"
