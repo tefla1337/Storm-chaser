@@ -148,6 +148,7 @@ def regions_in(text):
     names = {r: [r] for r in REGIONS}
     for site, name in NAMES.items():
         names[sf.SLICE_REGION[site]].append(name)
+    names["Utah"] += ["Snowbird", "Brighton", "Solitude"]       # no rows of their own
     return [r for r in REGIONS if any(re.search(rf"\b{re.escape(n)}\b", text) for n in names[r])]
 
 
@@ -944,10 +945,14 @@ class Updates(Check):
         if re.search(rf"\b(?:Colorado|{'|'.join(home.values())})\b", cases):
             return
         ahead = (max(days[0], self.issued + dt.timedelta(self.pm)), days[-1])
-        for r in self.standing_rows():
-            site, w, ml = r["site"].strip(), sf.snow_window(r)[:2], sf.num(r["snow_ml"])
-            if site in home and ml is not None and ml >= HOME_BAR.get(site, 6) and sf.share_morning(w, ahead):
-                return self.miss(f'{self.listed} "{head}": neither case names Colorado, where we have {bs.inch(ml)}" at {home[site]} on the {w[0]}..{w[1]} reports, some of them this trip\'s mornings '
+        rows, got = [(sf.num(r["snow_ml"]) or 0, r["site"].strip(), sf.snow_window(r)[:2]) for r in self.standing_rows()], {s: [] for s in home}
+        for ml, site, w in sorted(rows, reverse=True):              # a storm split over several rows counts by their sum, each morning once
+            if site in home and sf.share_morning(w, ahead) and not any(sf.share_morning(w, x) for _, x in got[site]):
+                got[site].append((ml, w))
+        for site, x in got.items():
+            ml = sum(m for m, _ in x)
+            if ml >= HOME_BAR.get(site, 6):
+                return self.miss(f'{self.listed} "{head}": neither case names Colorado, where we have {bs.inch(ml)}" at {home[site]} on the {min(w[0] for _, w in x)}..{max(w[1] for _, w in x)} reports, some of them this trip\'s mornings '
                                  '(SCAN.md, "The case for and against")')
 
     def near_windows(self):

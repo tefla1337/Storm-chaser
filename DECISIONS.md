@@ -14,7 +14,7 @@ without new evidence, and name the line you're challenging when you do.
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
 ## 2026-12-26
-- The app's Overall reads as one plain, conversational story: what has happened, what is happening, what's going to happen; longer than two paragraphs is fine, and no bold sentence opening each part. → `pipeline/SCAN.md`, "Overall, its shape"
+- The app's Overall reads as one plain, conversational story: what has happened, what is happening, what's going to happen; longer than two paragraphs is fine, and no bold sentence opening each part. The cap of 300 words (aim for 250) and the three to five paragraphs are Claude's defaults. → `pipeline/SCAN.md`, "Overall, its shape"
 - Each open trip's cases come with our general take on where things stand now, given what he wants from a chase. → `pipeline/SCAN.md`, "The case for and against" (In your shoes)
 - Snow in Colorado counts when a Utah or Jackson trip is weighed: a big cycle at home on the same days makes him less inclined to drive out. It is rare, since they usually get more, and it is something to consider, not a veto. The inches that require a mention, 6" (Snowmass 10"), are Claude's default. → `pipeline/SCAN.md`, "The case for and against"; `pipeline/brief_check.py`
 - Every merge ask, and every note after a small merge, says what it means for him, what could go wrong and how to undo it; the roadmap page's "Decided lately" lists them, newest first ("Okay, I like this. I think I am approved on it"). The page is "our shared document. It's not just for me. It's for you as well". → `pipeline/REVIEW.md`, "Telling Aybars what a merge means"

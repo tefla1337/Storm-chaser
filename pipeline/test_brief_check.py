@@ -1109,6 +1109,12 @@ def test_a_colorado_storm_on_the_trips_mornings_is_named():
     assert ask(row(ml=5.5)) == ask(row("SMASS", 9)) == ask(row(a="2027-01-12")) == ask(row("JHRV", 20)) == ask(row(source="nbm-alone")) == ask("") == []
     assert ask(row(), where="Snowmass") == ask(row(), call="SKIP") == ask(row(issued="2026-12-26"), day="2026-12-26") == []
     assert ask(row() + row(ml=3, issued="2026-12-28"), day="2026-12-28") == [], "our newest number counts, not an older one"
+    halves = row(ml=4, a="2027-01-09", b="2027-01-10") + row(ml=4)
+    out = ask(halves)
+    assert len(out) == 1 and '8" at Steamboat on the 2027-01-09..2027-01-12 reports' in out[0], f"a storm split over two rows counts by their sum: {out}"
+    assert ask(row(ml=4) + row("CABTP", 4, "2027-01-09", "2027-01-10")) == ask(row(ml=4) + row(ml=4, a="2027-01-13", b="2027-01-14")) == [], "two resorts, or a row after the trip"
+    assert ask(row(ml=4) + row(ml=3, a="2027-01-11", b="2027-01-11", source="system-day")) == [], "one morning, two rows of ours: counted once"
+    assert [len(ask(row(), where=x)) for x in ("Snowbird", "Brighton", "Solitude")] == [1, 1, 1], "Utah too"
     gone = row(a="2027-01-08", b="2027-01-09")
     assert len(ask(gone, day="2027-01-09")) == 1 and ask(gone, day="2027-01-09", pm=True) == [], "that morning is over by 5:15 pm"
 
