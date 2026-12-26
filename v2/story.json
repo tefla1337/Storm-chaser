@@ -1,109 +1,145 @@
 {
-  "from": "2026-12-25T17:25Z",
-  "headline": "California gets soaked. The Rockies get two storms for New Year's.",
-  "decision": {
-    "title": "Next decision, Sunday: Alta or Jackson for New Year's?",
-    "say": "Lean Alta, Thursday, December 31 to Sunday, January 3. Keep it penciled in and don't commit yet: about 27\" is middle of the pack for an Alta storm, and the first half is dense. The colder second half is what would make the longer trip worth it.",
-    "more": "A dog-friendly bed that cancels free through Sunday is still worth holding, since it's New Year's.",
-    "storms": [
-      "2026-12-31",
-      "2027-01-02"
+ "from": "2026-12-26T01:01Z",
+ "storms": [
+  {
+   "first": "2026-12-25",
+   "last": "2026-12-28",
+   "name": "Christmas weekend refresh",
+   "say": "Two light rounds in cold air: Friday night, then Saturday night into Sunday. Saturday is the soft morning, deepest in the Tetons.",
+   "best": "Best morning: Saturday",
+   "why": "Two weak waves brush by in northwest flow, with cold air and light wind, so what falls is light and fluffy. Friday night's reaches the Tetons and Steamboat first. The Saturday night round favors the Tetons again and turns windy on the Divide.\n\nThe Christmas wave got going later than expected in the Tetons, and it is short on moisture everywhere.",
+   "sure": "High that it snows, since every tool has it in the same hours. Medium on how much.",
+   "change": "Saturday's 5 am reports. If Steamboat's summit shows 6\" or more, the storm beat its forecast, though by then it is too late to drive there for first chair.",
+   "ski": "- **Jackson:** the best of it. Light wind and cold air should leave Saturday morning soft and deep on a 50\" summit base. The upper mountain was wind-worked before this snow.\n- **Alta and Snowbird:** a few soft inches on a deep, settled base. Saturday sits between the waves, with gusts under 30 mph.\n- **Steamboat:** 3 to 4\" of very light snow on a thin base, with about a third of the terrain open. A nice morning, not a three-hour drive.\n- **I-70:** an inch or less, very cold, gusts near 40 mph at Copper and A-Basin. Sunday is the day to avoid.",
+   "notes": [
+    [
+     "Alan Smith",
+     "Above the models for the Tetons, where cold air and light wind make the snow stack up. 4–10\" more in the second round."
     ],
-    "from": "2026-12-31",
-    "to": "2027-01-03",
-    "short": "Lean Alta, December 31 to January 3, and don't commit yet.",
-    "sites": [
-      "CLN",
-      "JHRV"
+    [
+     "Joel Gratz",
+     "2–8\" Friday night across northern Colorado, lower than Thursday's models, with flake-friendly cold as the upside."
     ],
-    "why": "**Why Alta:** it catches both storms. Jackson matches it on New Year's Eve, with colder, lighter snow, but the models have much less there on January 2."
+    [
+     "Evan Thayer",
+     "A weak brush on Christmas afternoon, trending weaker, and a similar one Sunday."
+    ]
+   ],
+   "short": "Weekend"
   },
-  "storms": [
-    {
-      "first": "2026-12-25",
-      "last": "2026-12-28",
-      "name": "Christmas weekend refresh",
-      "say": "Two light rounds, Friday night and again Saturday night into Sunday. Saturday is the soft morning, deepest in the Tetons.",
-      "best": "Best morning: Saturday",
-      "why": "Two weak waves brush by in northwest flow. The Christmas one reaches the Tetons around midday and Steamboat overnight, in cold air and light wind, so the snow is light and fluffy. It has been arriving drier than forecast in the west, and the Colorado numbers came down with it.\n\nThe Saturday night round favors the Tetons and turns windy on the Divide.",
-      "sure": "High that it snows: every tool has it on the same hours. Medium on how much, since the storm keeps coming in a little dry.",
-      "change": "Saturday's 5 am reports. If Steamboat's summit shows 6\" or more, the storm beat its forecast, though by then it is too late to drive there for first chair.",
-      "ski": "- **Jackson:** the best of it. Light wind and cold air should leave Saturday morning soft and deep on a 50\" summit base. The upper mountain was wind-worked before this snow.\n- **Alta and Snowbird:** a few soft inches on a deep, settled base. Saturday sits between the waves, with gusts under 30 mph.\n- **Steamboat:** 3 to 4\" of very light snow on a thin base, with about a third of the terrain open. A nice morning, not a three-hour drive.\n- **I-70:** an inch or less, very cold, gusts near 40 mph at Copper and A-Basin. Sunday is the day to avoid.",
-      "notes": [
-        [
-          "Alan Smith",
-          "Above the models for the Tetons, where cold air and light wind make the snow stack up. 4–10\" more in the second round."
-        ],
-        [
-          "Joel Gratz",
-          "2–8\" Friday night across northern Colorado, lower than Thursday's models, with flake-friendly cold as the upside."
-        ],
-        [
-          "Evan Thayer",
-          "A weak brush on Christmas afternoon, trending weaker, and a similar one Sunday."
-        ]
-      ]
-    },
-    {
-      "first": "2026-12-31",
-      "last": "2027-01-01",
-      "name": "New Year's Eve storm",
-      "say": "The first big one, and a mild one. Dense snow for Utah and the Tetons from Wednesday, with scraps for Colorado.",
-      "best": "Best morning: Friday, January 1",
-      "why": "A deep trough, the dip in the jet stream that carries storms, parks off the West Coast under a block over eastern Canada. Storm after storm comes in from the southwest full of subtropical moisture, hitting California hardest.\n\nThat southwest feed is why this one is mild. Snow levels start near 6,000 ft in Utah, and the snow runs about 8 to 10 inches for each inch of water, against Alta's usual 13. Jackson's version stays colder.",
-      "sure": "Sure that it comes: every family of models has had it since six days out. Not sure of the size. The European models run snowier than the American, and Evan sees the storm trending later and maybe smaller. That is why our number leans to the low side of the pack.\n\nEvan calls this one the bigger of the two. We have January 2 a little ahead, on colder air.",
-      "change": "**Temperature.** Past warm southwest storms at Alta split two ways: two came in low when the air ran near freezing, two met or beat the forecast when it ran colder.\n\n**The Sierra.** If the trough is slow to send its energy inland, more of the moisture stays in California.",
-      "ski": "- **Alta and Snowbird:** a dense refill that skis heavy on top at first. Strong wind Thursday, so the exposed terrain is the part to avoid.\n- **Jackson:** colder, so lighter snow than Utah's from the same storm.\n- **Colorado:** 2 to 3\" at Snowmass and Steamboat, spread over two mornings.",
-      "notes": [
-        [
-          "Evan Thayer",
-          "The biggest producer of the stretch, trending a bit later and maybe not as big. Snow levels near 6,000 ft, medium-density snow."
-        ],
-        [
-          "NWS Salt Lake City",
-          "Deep southwest flow and moisture, mild, snow levels above about 6,000 ft. Low confidence on details."
-        ],
-        [
-          "WPC",
-          "A series of atmospheric rivers into the West Coast from Tuesday. Good model agreement."
-        ]
-      ]
-    },
-    {
-      "first": "2027-01-02",
-      "last": "2027-01-03",
-      "name": "January 2 storm",
-      "say": "The colder one, and the prize. It should finish Utah's stretch with lighter snow and give Colorado its first real storm of the year.",
-      "best": "Best morning: Sunday, January 3",
-      "why": "The core of the trough finally moves inland, and brings its cold air with it. Snow that starts dense on New Year's Eve should end light on top, the right way up.\n\nColorado gets its turn as the trough crosses, with Sunday the likeliest powder morning on I-70 and at Steamboat.",
-      "sure": "Fairly sure of a storm: nearly nine in ten model runs have snow at Alta that Saturday, and it is the biggest day of the next 15 in all three sets of runs. The amount is wide open, and the European runs carry the high end.\n\nThe AI version of the European is drier here than the regular one, a reason not to chase the biggest numbers.",
-      "change": "**How fast the trough comes inland.** Faster brings the cold wave a day sooner. Slower keeps more of it in California.\n\n**Whether the models meet.** The European and American runs have been split at Alta. The next two days of runs should settle it.",
-      "ski": "- **Alta and Snowbird:** colder snow on top of the dense layer, the best skiing of the stretch if the cold arrives on time.\n- **Colorado:** no number from us yet. I look again Monday, December 28, and decide around Thursday, December 31.\n- **Jackson:** no number from us yet. The models have less here than at Alta.",
-      "notes": [
-        [
-          "Joel Gratz",
-          "A stronger storm January 2–3, with powder likely for all Colorado mountains."
-        ],
-        [
-          "Sam Collentine",
-          "Rising confidence in significant snow for Aspen January 2–3."
-        ],
-        [
-          "Evan Thayer",
-          "After a break, another storm Saturday into Sunday."
-        ]
-      ],
-      "open": [
-        "CABTP",
-        "CO070",
-        "SCEC2",
-        "STORM"
-      ]
-    }
-  ],
-  "morning": {
-    "call": "SKIP",
-    "when": "Saturday morning",
-    "say": "Three to four inches at Steamboat, an inch or less on I-70. Pretty, but not worth the drive."
+  {
+   "first": "2026-12-31",
+   "last": "2027-01-01",
+   "name": "New Year's Eve storm",
+   "say": "The first big one, and a mild one. Dense snow for Utah and the Tetons from Wednesday, with scraps for Colorado.",
+   "best": "Best morning: Friday, January 1",
+   "why": "A deep trough, the dip in the jet stream that carries storms, parks off the West Coast under a block over eastern Canada. Storm after storm comes in from the southwest full of subtropical moisture, hitting California hardest.\n\nThat southwest feed is why this one is mild. Snow levels start near 6,000 ft in Utah, and the snow runs about 8 to 10 inches for each inch of water, against Alta's usual 13. Jackson's version stays colder.",
+   "sure": "Sure that it comes: every family of models has had it since six days out. Not sure of the size, or of which day carries the most. Friday afternoon's runs trimmed Alta and left Jackson alone. The AI version of the European now brings it in sooner and wetter at Alta than the regular one, but that is one run old.",
+   "change": "**Temperature.** Past warm southwest storms at Alta split two ways: two came in low when the air ran near freezing, two met or beat the forecast when it ran colder.\n\n**The Sierra.** If the trough is slow to send its energy inland, more of the moisture stays in California.",
+   "ski": "- **Alta and Snowbird:** a dense refill that skis heavy on top at first. Strong wind Thursday, so the exposed terrain is the part to avoid.\n- **Jackson:** colder, so lighter snow than Utah's from the same storm.\n- **Colorado:** a few inches at Snowmass and Steamboat, spread over two mornings.",
+   "notes": [
+    [
+     "Evan Thayer",
+     "The biggest producer of the stretch, trending a bit later and maybe not as big. Snow levels near 6,000 ft, medium-density snow."
+    ],
+    [
+     "NWS Salt Lake City",
+     "Deep southwest flow and moisture, mild, snow levels above about 6,000 ft. Low confidence on details."
+    ],
+    [
+     "WPC",
+     "A series of atmospheric rivers into the West Coast from Tuesday. Good model agreement."
+    ]
+   ],
+   "short": "New Year"
+  },
+  {
+   "first": "2027-01-02",
+   "last": "2027-01-03",
+   "name": "January 2 storm",
+   "say": "The colder one, and the prize. It should finish Utah's stretch with lighter snow and give Colorado its first real storm of the year.",
+   "best": "Best morning: Sunday, January 3",
+   "why": "The core of the trough finally moves inland, and brings its cold air with it. Snow that starts dense on New Year's Eve should end light on top, the right way up.\n\nColorado gets its turn as the trough crosses, with Sunday the likeliest powder morning on I-70 and at Steamboat.",
+   "sure": "Fairly sure of a storm: nearly nine in ten model runs have snow at Alta that Saturday, and it is Alta's biggest day of the next 15 on two of the three ensembles. The amount is wide open.\n\nThe AI version of the European is weaker here than the regular one, mostly at Jackson. That held for a second run, and it is one reason not to chase the biggest numbers.",
+   "change": "**How fast the trough comes inland.** Faster brings the cold wave a day sooner. Slower keeps more of it in California. The weekend's runs should settle it.",
+   "ski": "- **Alta and Snowbird:** colder snow on top of the dense layer, the best skiing of the stretch if the cold arrives on time.\n- **Colorado:** no number from us yet. I look again Monday, December 28, and decide around Thursday, December 31.\n- **Jackson:** no number from us yet. The models have less here than at Alta.",
+   "notes": [
+    [
+     "Joel Gratz",
+     "A stronger storm January 2–3, with powder likely for all Colorado mountains."
+    ],
+    [
+     "Sam Collentine",
+     "Rising confidence in significant snow for Aspen January 2–3."
+    ],
+    [
+     "Evan Thayer",
+     "After a break, another storm Saturday into Sunday."
+    ]
+   ],
+   "open": [
+    "CABTP",
+    "CO070",
+    "SCEC2",
+    "STORM"
+   ],
+   "short": "Jan 2"
   }
+ ],
+ "decisions": [
+  {
+   "call": "SKIP",
+   "when": "Saturday, December 26",
+   "say": "Steamboat gets 3 to 4 inches and I-70 under an inch. A soft morning, not a three-hour drive.",
+   "site": "STORM"
+  },
+  {
+   "call": "",
+   "when": "Sunday, December 27",
+   "title": "Decide New Year's: Alta or Jackson",
+   "say": "Keep December 31 to January 3 penciled in and don't commit yet. Alta has more snow on paper, but it slipped on Friday afternoon while Jackson held.",
+   "jump": "choice"
+  },
+  {
+   "call": "",
+   "when": "Monday, December 28",
+   "title": "First look at Colorado for January 2–3",
+   "say": "The first real storm of the new year here. No number yet; the decision comes around Thursday.",
+   "site": "CABTP",
+   "sign": "Look"
+  }
+ ],
+ "choice": {
+  "first": "2026-12-31",
+  "last": "2027-01-03",
+  "sites": [
+   "CLN",
+   "JHRV"
+  ],
+  "title": "Alta or Jackson for New Year's",
+  "lead": "Alta gets both storms and the most snow, but the first one is warm, heavy and windy. Jackson gets less, a little lighter and calmer.",
+  "for": {
+   "CLN": [
+    "The most snow: two storms in four days. Nearly nine in ten model runs have snow on January 2.",
+    "It ends better than it starts. Sunday's report has the most snow and the lightest of the trip, with the wind down."
+   ],
+   "JHRV": [
+    "The gentler first storm: colder than Alta's, with Thursday's wind near 25 mph against 40. It held on Friday afternoon while Alta's shrank.",
+    "What follows is colder and fluffier, 12 to 14 to 1."
+   ]
+  },
+  "tip": "**What would settle it:** whether Alta's January 2–3 half holds in the weekend's runs, and whether the colder air arrives with it. If it fades, Jackson is the better trip. A dog-friendly bed that cancels free until Sunday is still worth holding.",
+  "days": 5,
+  "against": {
+   "CLN": [
+    "The first 10\" is heavy, about 8 to 1, and Thursday's wind is near 40 mph. Deep, warm and windy opens slowly, and Mineral Basin opens last.",
+    "Size alone doesn't make it special: Alta gets several this big most winters."
+   ],
+   "JHRV": [
+    "Half the snow, and most of it comes in the first two days. We have no number after January 1, and the AI model is much drier than the others on January 2.",
+    "Flat light is likely on New Year's Eve and New Year's Day."
+   ]
+  }
+ },
+ "picture": "We're fairly sure of three storms in the next nine days, since the European, American and Canadian ensembles agree closely. We're much less sure how much each one brings."
 }
