@@ -60,17 +60,17 @@ Read on the resorts' own pages Dec 26 2026; read them again each October. "Holid
 |---|---|---|---|---|
 | [Alta](https://www.alta.com/getting-here/parking-info), [book](https://reserve.altaparking.com) | 8 am – 1 pm, Fri–Sun to Apr 4 and Apr 25; Dec 18 – Jan 3, Jan 18, Feb 15. Before 8 am: every day to Apr 4, its own reservation | **Sun 3 pm** for the coming weekend or holiday; part since October | $25 (before 8 am, Mon–Thu: $15); 8 am that day | Four held at once; a no-show is a warning, then $100; none when needed, $150 |
 | [Solitude](https://www.solitudemountain.com/discover-solitude/getting-here-parking), [book](https://www.parksolitude.com) | Before 11 am, Fri–Sun to Mar 28; Dec 25 – Jan 3, Jan 18, Feb 15 | **Sun 6 pm** for the coming weekend, a few at 6 am that day; part since October | $35, free with 4 or more people; 6 am that day | Three held at once; a no-show costs a fee |
-| [Brighton](https://www.brightonresort.com/getting-here-and-parking/winter-parking-and-reservations/winter-parking-guide), [book](https://reserve.inflowparking.com/qr/ParkBrightonResort/welcome) | Before noon, Fri–Sun to Apr 18; Dec 18 – Jan 3 (not Christmas), Jan 16–19, Feb 13–16 | **Mon 6 pm** for the coming weekend, then 8 am and 2 pm the day before | $25, $10 with 4 or more people; 8 am that day | Five held at once; a no-show costs a fee |
-| [Snowbird](https://www.snowbird.com/the-mountain/parking/parking-faq/), [book](https://snowbird.wasatchparking.com) | Never: most lots are free, first come. Its page says they open at 8 am and not to drive up once they are full | Paid spots: Sun 3 pm for the coming week; most of the season is on sale | From $30, $40 on weekends and holidays; 7 am that day | A paid spot is held until 1 pm; not showing up loses the money |
+| [Brighton](https://www.brightonresort.com/getting-here-and-parking/winter-parking-and-reservations/winter-parking-guide), [book](https://reserve.inflowparking.com/qr/ParkBrightonResort/welcome) | Before noon, Fri–Sun to Apr 18; Dec 18 – Jan 3 (not Christmas), Jan 16–19, Feb 13–16 | **Mon 6 pm** for the coming weekend, then 8 am and 2 pm the day before | $25, $10 with 4 or more people; 8 am that day | Five held at once; a no-show can cost a penalty |
+| [Snowbird](https://www.snowbird.com/the-mountain/parking/parking-faq/), [book](https://snowbird.wasatchparking.com) | Never: most lots are free, first come. Its page says not to drive up once they are full | Paid spots: Sun 3 pm for the coming week; most of the season is on sale | From $30, $40 on weekends and holidays; 7 am that day | A paid spot is held until 1 pm; not showing up loses the money |
 
 - **When to say it:** from the first update that lists the trip, a heads-up with no call included, never waiting for a GO. Look now for what is already on sale, then at the
-  release that covers his days: the last one before each run of days that need one. A holiday Monday goes with the weekend before it (Alta: Jan 10 for Jan 18, Feb 7 for Feb 15).
+  release that covers his days: the last one before the first day he'd ski, then one for each later weekend. A holiday Monday goes with the weekend before it (Alta: Jan 10 for Jan 18, Feb 7 for Feb 15).
 - **Alta by default.** Solitude or Brighton when the trip names one as a ski day, or as the fallback because Little Cottonwood may not open. Brighton's day-before releases suit
   a fallback: by then the canyon's outlook is clearer.
-- **Snowbird as the pick:** no booking, only that the free lots go to whoever is there first, so go up as early as he can. Suggest paying only when we can say why that day: we'd
-  pick Snowbird over Alta for its terrain or snow, and the free lots should fill early (a weekend, holiday or powder morning). (When it's worth it is Claude's default, not his words.)
+- **Snowbird as the pick:** no booking, only that the free lots go to whoever is there first, so go up as early as he can. Suggest paying only when
+  that day has its own reason, such as Snowbird clearly better than Alta on a holiday powder morning; a weekend alone isn't one. (What counts is Claude's default, not his words.)
 - **Days that need none** (most Mondays to Thursdays): say so in a few words, and that Alta before 8 am still does.
-- **The trip is dropped, its days move, or another place wins:** cancel what he holds by the time in the table.
+- **The trip is dropped, its days move, or we pick another resort, in Utah too:** cancel what he holds by the time in the table.
 - He books it himself. Whether spots are left is only said if the booking page was read that day.
 
 ## Known failure modes `[yours]`
