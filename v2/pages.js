@@ -77,6 +77,43 @@ function line(c) {
     return ours[d] ? { d, v: ours[d].v, src: "ours", call: ours[d].k, wet } : { d, v: nbm ?? ens, src: nbm != null ? "nbm" : ens != null ? "ens" : null, wet };
   });
 }
+/* One morning of that line: the number every other place on the page shows for it. */
+const coming = (c, d) => line(c).find((x) => x.d === d && x.v != null);
+/* One number for one model at one place. Alta and Jackson have the 15-day ensembles, member by member, with their water set to what falls there; their
+   averages take the place of the ones read off Utah's chart, which counts snow another way, so every table and chart says what the violins say. */
+function oneNumber() {
+  if (!PLUME) return;
+  const t = PLUME.runs[0],
+    names = { ecmwf: "European", ai: "European AI", gefs: "American" };
+  for (const c of Object.keys(PLUME.PLACE)) {
+    const s = D.sites[c],
+      by = Object.fromEntries(s.mornings.map((m) => [m.d, m]));
+    for (let i = 0, d = mtDay(Date.parse(t)); i < 17; i++, d = plus(d, 1)) {
+      const whole = Date.parse(`${plus(d, -1)}T12:00Z`) >= Date.parse(t) && PLUME.over(t, d, d);
+      if (!whole && !by[d]) continue;
+      const m = (by[d] ??= { d });
+      for (const [k, n] of Object.entries(names)) m[k] = whole ? PLUME.mid(n, t, c) : null;
+      m.one = m.about = false;
+    }
+    s.mornings = Object.values(by).sort((a, b) => (a.d < b.d ? -1 : 1));
+  }
+}
+/* A call that is partly on the ground: the mornings reported so far count as reported, and only what is left of our total is still to fall. */
+function restOfCalls() {
+  for (const s of SITES.map((c) => D.sites[c]))
+    for (const k of s.calls) {
+      const got = Object.fromEntries(s.fell.days.filter((x) => x.in != null && x.d >= k.first && x.d <= k.last).map((x) => [x.d, x.in])),
+        on = (x) => plus(mtDay(x.at), 1),
+        ahead = (k.split || []).filter((x) => got[on(x)] == null),
+        all = ahead.reduce((t, x) => t + x.share, 0);
+      if (!Object.keys(got).length || !ahead.length || !all) continue;
+      const left = Math.max(0, k.ml - Object.values(got).reduce((a, b) => a + b, 0));
+      for (const x of k.split) if (got[on(x)] != null) x.in = 0;
+      for (const [d, v] of Object.entries(got)) (k.split.findLast((x) => on(x) === d) || {}).in = v;
+      let halves = Math.round(left * 2) - ahead.reduce((t, x) => t + (x.in = Math.floor((left * 2 * x.share) / all) / 2) * 2, 0);
+      for (const x of [...ahead].sort((p, q) => (left * q.share) / all - q.in - ((left * p.share) / all - p.in))) if (halves-- > 0) x.in += 0.5;
+    }
+}
 /* Every mountain down, every morning across. On a phone the name stands over its own row, so that all 15 fit without scrolling. */
 function matrix() {
   const start = firstMorning(),
@@ -135,7 +172,7 @@ function home() {
       <div class="rows">${big.map((k) => row(k.site, k.call, top, [], true)).join("")}${rest.length ? `<p class="small open"><b>Less than 3":</b> ${rest.map((k) => `${esc(D.sites[k.site].name)} ${g(k.call.ml)}"`).join(", ")}.</p>` : ""}${open.length ? `<p class="small open"><b>No number yet:</b> ${esc(open.join(", "))}.</p>` : ""}</div></article>`;
     }).join("");
   return `<section class="band hero2 top"><h1>${inline((O.headline || opening(O.overall)).replace(/\.\s+(?=[A-Z])/, ".\n")).replace("\n", " ")}</h1><div class="a">${oldWords()}${newerRuns(SITES)}${dec}${changed()}</div>
-    <div class="b">${flowMap("flow-s", ["track", "total", "shape"])}</div><div class="c lead">${markdown(O.overall)}<p class="small">${cap(written())}. The maps and tables are newer.</p></div></section>
+    <div class="b">${flowMap("flow-s", ["track", "shape"])}</div><div class="c lead">${markdown(O.overall)}<p class="small">${cap(written())}. The maps and tables are newer.</p></div></section>
   <section class="band panel" id="days15"><h2>The next 15 mornings</h2>${OLD || !STORY.picture ? "" : `<p class="lead">${esc(STORY.picture)}</p>`}<p class="sub">Inches of new snow on each morning's 5 am report, so Saturday's column is what falls from Friday morning on. Tap a storm or a mountain to go further in.</p>${matrix()}</section>
   ${OLD || !STORY.choice ? "" : choice()}
   <section class="band"><h2>Storm by storm</h2><p class="sub">Our numbers for each storm, all on one scale. <span class="k m"></span> Most likely <span class="k b"></span> Likely <span class="k w"></span> Possible</p>${storms || "<p>No storm with a number of ours right now.</p>"}</section>
@@ -263,7 +300,7 @@ function storm(id) {
       .map((c) => `<div><h3>${c === "CLN" ? "Alta/Snowbird" : "Jackson Hole"}</h3>${tripGrid(c, s.first, s.last)}</div>`)
       .join("")
   }</div><div class="md">${para(W.ski)}</div><p class="small">${GRIDKEY}</p></section>
-  <section class="band hero2 st2"><div class="a"><h2>Why it's coming</h2>${para(W.why)}<h3>How sure</h3>${para(W.sure)}<h3>What would change it</h3>${para(W.change)}</div><div class="b">${flowMap("flow-t", ["track", "total", "shape", "wet", "spread"], `${s.from}T18:00Z`)}</div></section>
+  <section class="band hero2 st2"><div class="a"><h2>Why it's coming</h2>${para(W.why)}<h3>How sure</h3>${para(W.sure)}<h3>What would change it</h3>${para(W.change)}</div><div class="b">${flowMap("flow-t", ["track", "shape", "wet", "spread"], `${s.from}T18:00Z`)}</div></section>
   <section class="band panel"><h2>How far apart the models are</h2><p class="sub">Every dot is one member's snow for this storm's mornings only. The three ensembles, Alta and Jackson on one scale.</p><div id="violins"><p class="small">Loading the members</p></div>
     <details><summary>How to read the dots</summary>${HOWTO}</details></section>
   <section class="band"><h2>Where it falls</h2><p class="sub">Colors are NBM, not our forecast. A number beside a resort is ours. Under the map: the same mornings in every model.</p><div class="chips" role="group" aria-label="State">${Object.entries(D.regions)
@@ -343,13 +380,13 @@ function mountain(c) {
 
 /* ---- Explore: each tool open on its own page, the whole list in sight ---- */
 const TOOLS = {
-  "x-maps": ["Maps", "Watch the pattern move. Pick a layer, a run and how close to look."],
+  "x-maps": ["Maps", "Watch the pattern move. These are raw models, for where and when. Pick a layer, a run and how close to look."],
   "x-compare": ["Compare two runs", "The same hour in two runs of the European model. Drag the line to wipe from one to the other."],
   "x-snow": ["15 days of snow", "What three ensembles bring to Alta/Snowbird and Jackson Hole, every member a dot."],
-  "x-members": ["Every member, every day", "One row is one member, one column is one day. A stripe of one color down a model is a day its members agree on."],
+  "x-members": ["Every member, every day", "One row is one member, one column is one morning's report. A stripe of one color down a model is a morning its members agree on."],
   "x-days": ["Which days have snow", "Share of each ensemble's members with snow or rain that day. It is about timing. It does not say how much."],
   "x-ai": ["AI against regular", "Where ECMWF's AI ensemble and its regular one part ways, in words and in heights."],
-  "x-snowmap": ["Snowfall map", "NBM's snow for any mornings you pick, with every model's number for the same mornings under it."],
+  "x-snowmap": ["Snowfall map", "NBM's snow for any mornings you pick, with our number and every model's for the same mornings under it."],
   "x-short": ["Next 24 hours", "The short-range models for the next morning report only."],
   "x-talk": ["Forecasters", "Our short notes on what each one says, newest first. The full posts are theirs."],
 };
@@ -403,7 +440,7 @@ function ens(id) {
         .map(
           ([c, name]) => `<div class="far"><h3>${name}</h3><p>Likely <b>${P.end(t, c, 0.25)} to ${P.end(t, c, 0.75)}"</b> by ${wd(last)} ${md(last)}, average ${Math.round(P.all(t, c, P.LAST))}". A normal 15 days in winter brings about ${P.r.places[c].usual}".</p>
   <p class="cap">15-day total, model by model</p>${P.bars(t, c, low, top, step)}
-  <p class="cap">Snow each day, average of the three ensembles, possible range below. Adds up to ${Math.round(P.all(t, c, P.LAST))}"</p>${P.boxes(t, c)}
+  <p class="cap">New snow on each morning's report, average of the three ensembles, possible range below. Adds up to ${Math.round(P.all(t, c, P.LAST))}"</p>${P.boxes(t, c)}
   <p class="cap">When it adds up, average of each ensemble</p>${P.adding(t, c, top, step)}${P.trends(t, c)}</div>`,
         )
         .join("")}</div>${read ? `<div class="block"><h3>Our read</h3><div class="cols">${markdown(read)}</div></div>` : ""}<div class="block">${HOWTO}</div>`;
@@ -455,19 +492,12 @@ function compare() {
         const go = (cv, t) => drawTrack(cv, view, null, at, runFolder(layer, t), 0, layer === "total" ? "utah" : null, newest()),
           A = await go(under, a),
           B = await go(over, b);
-        el.querySelector(".when").innerHTML = `<b>${layer === "total" ? "Total snow, Utah ratio" : "Rain, snow and ice"}<small>European model, high-resolution run</small></b><b>${layer === "total" ? "By " : ""}${mt(A.time, { weekday: "long", month: "short", day: "numeric" })}, ${mt(A.time, { hour: "numeric" })} MT</b>`;
+        el.querySelector(".when").innerHTML = `<b>${layer === "total" ? "Total snow, raw model" : "Rain, snow and ice"}<small>European model, high-resolution run</small></b><b>${layer === "total" ? "By " : ""}${mt(A.time, { weekday: "long", month: "short", day: "numeric" })}, ${mt(A.time, { hour: "numeric" })} MT</b>`;
         el.querySelector(".la").textContent = zrun(a);
         el.querySelector(".lb").textContent = zrun(b);
         el.querySelector(".tab").innerHTML =
           layer === "total"
-            ? `<table class="tbl short"><thead><tr><th>New snow by then</th><th class="n">${zrun(a)}</th><th class="n">${zrun(b)}</th><th class="n">Change</th></tr></thead><tbody>${SITES.filter((c) => A.sites[c] && B.sites[c])
-                .map((c) => {
-                  const pick = (m) => (m[c][3] >= 1 ? m[c][3] : m[c][0]),
-                    [x, y] = [pick(A.sites), pick(B.sites)],
-                    d = Math.round(y) - Math.round(x);
-                  return `<tr><td>${esc(D.sites[c].name)}</td><td class="n">${amount(x)}</td><td class="n">${amount(y)}</td><td class="n"><b>${d ? `${d > 0 ? "↑" : "↓"} ${Math.abs(d)}"` : "Same"}</b></td></tr>`;
-                })
-                .join("")}</tbody></table><p class="small">Alta's and Jackson's numbers are corrected for the water this model misses there. The map's colors are the runs as they come.</p>`
+            ? `<p class="small">Both runs exactly as they come, which is too little snow for the mountains. Look at what moved, not at the inches. How each model's amount has changed run by run is under <a href="#x-snow">15 days of snow</a>.</p>`
             : "";
         el.querySelector(".key").innerHTML = layer === "total" ? snowKey() : "";
         el.querySelector(".key").classList.toggle("many", layer === "total");
@@ -611,9 +641,22 @@ function lookBack() {
 }
 
 /* ---- the design, in words ---- */
-const thinking = () => `<section class="band head"><h1>What changed in this round</h1><div class="lead"><p>One path: the West, then a storm, then a mountain, then the models. What changes a decision is open on the page. The evidence is one step down, never in a popup.</p></div></section>
-  <section class="band tight two"><div class="md"><h2>From your notes</h2><ul><li><strong>The snow stake is gone.</strong> One table shows every mountain and every morning at once.</li><li><strong>No popups.</strong> Each storm's numbers, how sure we are and what would change it are on the first page.</li><li><strong>Your charts are back as they were:</strong> the violins, every member every day, the range bars, the daily boxes, the maps. Only the colors changed.</li><li><strong>Mountains, Explore and Look back are real pages</strong> with today's data.</li></ul></div>
-  <div class="md"><h2>New in it</h2><ul><li><strong>How a trip should ski, day by day:</strong> snow, how dense it is and wind in one small table, for Alta and Jackson, with the day after the trip in it.</li><li><strong>The case for and the case against,</strong> side by side, so a trip has to survive both.</li><li><strong>Is this the one?</strong> Every storm this size at Alta in the last seven winters, by date and by how light its snow was.</li><li><strong>The violins for one storm.</strong> The live app only has them for all 15 days.</li><li><strong>Two runs with a line to drag</strong> between them.</li><li><strong>How our number moved</strong> as each storm got closer, against what fell.</li></ul><h3>Still to come</h3><p>Three pieces of research will fill in the second opinion: which past storms skied best, how good a storm has to be to spend a trip on, and whether long-range signals such as El Niño say anything useful here.</p><h3>Not live yet</h3><p>This is a snapshot of one evening. The short words for each storm were cut by hand from the update. If you like this, the written update would have to make them.</p></div></section>`;
+/* Every snow number the live app shows, and what became of it here. */
+const NUMBERS = [
+  ["Our call", "Written twice a day, split over its mornings by when NBM and the NWS have the snow falling", "Yes, by us", "First on every page. Where we have none, the page says none."],
+  ["NBM", "Its own snow, from its own ratio", "No", "Kept. It stands in only where we have no number, always outlined. The second NBM amount from another run, under the next ski day, is gone."],
+  ["NWS", "The forecast office's own snow", "By the office", "Kept, in the model tables and on each mountain's page."],
+  ["European and American averages from Utah's charts", "Utah's snow ratio on the model's water", "No", "Colorado only. At Alta and Jackson they gave a second European and a second American."],
+  ["European, European AI and American, 15 days", "Utah's snow ratio, member by member", "Yes, the water is set to what falls at the gauges", "The one number for each of them at Alta and Jackson: table, violins, trip and charts."],
+  ["European high-resolution run on the violins", "Same as the members", "Yes, the same way", "Kept, inside the European's own row."],
+  ["Total snow map and the table under it", "Utah's ratio and Kuchera's, side by side, with a corrected line under each", "Both at once", "The table and Kuchera are gone. The map is in Explore only, marked as the raw model."],
+  ["HRRR and Utah's RRFS", "HRRR's own snow; Utah's ratio for RRFS", "No", "Next 24 hours only."],
+  ["Model amounts quoted in our written words", "Whatever run we read that day", "No", "Left out. They were out of step with the charts within hours."],
+];
+const thinking = () => `<section class="band head"><h1>What changed in this round</h1><div class="lead"><p>One model, one number. At any mountain, for the same mornings, each model says the same thing on every page. When two models differ now, it is nearly always the weather they disagree on.</p></div></section>
+  <section class="band tight"><h2>Every snow number, and what became of it</h2><div class="scroll"><table class="tbl nums"><thead><tr><th>Number in the live app</th><th>How it becomes inches</th><th>Corrected?</th><th>Here</th></tr></thead><tbody>${NUMBERS.map(([a, b, c, d]) => `<tr><td><b>${a}</b></td><td>${b}</td><td>${c}</td><td>${d}</td></tr>`).join("")}</tbody></table></div></section>
+  <section class="band panel two"><div class="md"><h2>What still doesn't line up</h2><ul><li><strong>Our call and the European start from different places.</strong> Our number is built from Utah's charts, which run low for the European at Alta. The violins are set to what falls there. So on January 2–3 we say 14" and the European says 24", while Utah's chart has that same European at 15". Most of that gap is the method, not the storm.</li><li><strong>NBM and the NWS bring their own inches.</strong> We can't redo them with the same ratio, so a small part of any gap with them is how they count snow.</li><li><strong>Colorado isn't corrected.</strong> We haven't worked out by how much, so its European and American are as Utah's charts have them.</li></ul></div>
+  <div class="md"><h2>Smaller things</h2><ul><li><strong>One clock.</strong> The 15-day charts used to count midnight to midnight. They now count to the 5 am report, like the rest.</li><li><strong>New snow on the week's grid</strong> is our number when we have one. It used to be NBM's.</li><li><strong>A storm already under way</strong> counts what has been reported. Jackson's 10" has 2" on the ground and 8" to come; the live app spreads all 10" over the days ahead.</li><li><strong>One color a model.</strong> The NWS and the European AI shared one.</li></ul><h3>Not live yet</h3><p>This is a snapshot of one evening. The short words for each storm were cut by hand from the update. If you like this, the written update would have to make them.</p></div></section>`;
 
 /* ---- start ---- */
 const bySlug = (p) => SITES.find((c) => MTN[c].slug === p);
@@ -675,6 +718,8 @@ new MutationObserver(redraw).observe(document.documentElement, { attributeFilter
     SEASON = season;
     ALTA = alta;
     PLUME = plume;
+    oneNumber();
+    restOfCalls();
     $("#asof").textContent = `Snapshot from ${mt(D.made, { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })}`;
     $("#foot").innerHTML = `<p>An experiment, not the live app: a snapshot from ${mt(D.made, { weekday: "long", month: "long", day: "numeric", hour: "numeric", minute: "2-digit" })} that doesn't update. <a href="#thinking">What changed in this round</a></p>
     <p>Storm track, total snow and flow maps: ECMWF open data (CC BY 4.0), the 9 km fields by way of <a href="https://open-meteo.com/">Open-Meteo</a>, changed by us: averaged, smoothed or turned into snow, cropped and drawn. Utah snow ratio: <a href="https://doi.org/10.1175/WAF-D-24-0233.1">Veals and others, 2025</a>. The AI ensemble is ECMWF's AIFS. Normals: NOAA PSL. Snow map: NOAA National Blend of Models. Ensembles: Open-Meteo (CC BY 4.0). Utah Snow Ensemble and the hourly chart: University of Utah. Ski-day weather and alerts: National Weather Service. Avalanche danger: avalanche.org. Terrain: AWS Terrain Tiles. Mountain pictures: drawn by us from USGS 3DEP terrain. Lines: Natural Earth. Resort boundaries: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, via OpenSkiMap.</p><p>A personal forecast, not an avalanche or road-safety product.</p>`;

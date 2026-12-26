@@ -13,3 +13,9 @@ the public site doesn't serve the `.bin` files. Views: Alta from the south, Jack
 # Putting it in the artifact
 
 `python3 v2/make/pack.py SITE OUT`, with SITE a checkout of branch `site`. To try it, serve OUT and open `index.html`.
+
+# One number per model (Dec 26 2026)
+
+`oneNumber()` in `pages.js` puts the 15-day ensembles' averages (`radar.json`) in place of the European and American read off Utah's charts at Alta
+and Jackson, so tables, charts and violins agree. `restOfCalls()` takes what is already reported out of a call's days ahead. `maps.js` differs from the
+live app's in the total snow map only: one ratio, marked as the raw model. The list of every number and what became of it: `#thinking`.

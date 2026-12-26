@@ -314,3 +314,9 @@ select { font: 600 17px/1.2 var(--face); color: inherit; background: var(--bg); 
 .kinds b, .kinds span, .trend small, .plot em, .axis em, .ranges small, .ranges .most, .ranges .most b, .ranges ~ table :is(th, td, td b), .tbl .n small, dd small { font-size: 13px; }
 @media (max-width: 420px) { .pickers select { max-width: 190px; } .pair + *, #cmp table { max-width: 100%; } }
 #cmp .chips, #cmp .row, #cmp .seg { flex-wrap: wrap; }
+
+/* One color a model on every page. The NWS is people's forecast, not a model run, so it wears the ink's gray. */
+:root { --ai: light-dark(#b87a00, #c79414); --nws: light-dark(#5b6b6e, #a3b6b7); }
+.grid15 .d { grid-template-columns: repeat(var(--k, 16), 1fr); }
+.tbl.us td span + small { white-space: normal; }
+.tbl.nums td { vertical-align: top; min-width: 150px; }
