@@ -4099,7 +4099,7 @@ Tables, the runs' hourly water, coverage and the check against ECMWF's own files
 
 **For Aybars: start picky and loosen up.** With two chases left, hold out for about 24 inches expected in the best three mornings around New Year's, 22 in early February, 20 in late February and 17 by the second week of March. One chase left, ask for more; three, for less (table below).
 On your open dates every one of the last 22 winters still had at least two trips of 20"+ to come in mid-January and in early February, so a decent storm passed up that early was never the last chance. How snowy the winter has been so far showed no help; go by the date and the chases left.
-**How sure:** when a storm's size is known, this clearly beat taking the first 20" trip, on 21 older winters that had no part in making it. When the size is only a forecast, how much of that is left isn't settled: none in a simulation, and a lead in six winters of real forecasts that comes from three of them. No single number to go at came out of this either.
+**How sure:** when a storm's size is known, this clearly beat taking the first 20" trip, on 21 older winters that had no part in making it (its bars then sit higher, 32" at New Year's). When the size is only a forecast, how much of that is left isn't settled: little or none in simulations, depending on how the forecast misses are made up, and a lead in six winters of real forecasts that comes from three of them. No single number to go at came out of this either.
 **Nothing changes by itself.** One proposal, at the end.
 
 Rules were fixed before any result (0ed2a85, revised after review in 33ca344; the older winters' part in 51c57c8, after the first result and before the second). Snow at Alta's Collins stake and Jackson's Rendezvous Bowl. A trip is three report mornings in a row. Its worth is the inches above 12, so a 30" trip counts 18, and the tables add up all the chases of a winter.
@@ -4117,7 +4117,7 @@ Rules were fixed before any result (0ed2a85, revised after review in 33ca344; th
 | **Reading** | **Not shown**, by a tenth of an inch | **The falling bar is better than both simple ways** | none |
 
 - *Finding:* **with sizes known, holding out early pays:** in the older winters about 14 inches of worth over going at the first 20, and about 5 over one fixed bar (+1.2 to +8.8). Those winters set none of the bars, and their reading stands in for the first, as §35 fixed beforehand. With one chase they read the same; with three, better than the first good one only.
-- *Description:* **with sizes only forecast, in the simulation, most of that gain disappears.** Real forecasts exist for six winters, so the other 37 got misses drawn from those six. Another fair way of drawing them, the reviewer's, left the falling bar 4 ahead in the older winters (+0.3 to +8.2). So this column rests on how the misses are drawn.
+- *Description:* **with sizes only forecast, in the simulation, most of that gain disappears.** Real forecasts exist for six winters, so the other 37 got misses drawn from those six. Another fair way of drawing them, the reviewer's, left the falling bar about 5 ahead in the older winters (4.7 to 5.8 over four tries). So this column rests on how the misses are drawn.
 - *Description, after the look:* **the six winters on their real forecasts,** played day by day with nothing known ahead. The falling bar matched or beat every single number, but thinly: against going at 20 it was ahead in three winters, level in two and behind in one, and its lead over 22, the best single number, came from one winter. Six winters can't settle it:
 
 | Worth a winter, 2 chases | Falling bar | Go at 14" | 16" | 18" | 20" | 22" | 24" | 26" | 28" | 30" | 34" |
@@ -4140,7 +4140,7 @@ So a lean winter lowers what "one of the best" means by about 9 inches, and its 
 
 **3. A decent storm close by, a bigger one behind it.** *Counts only:* it came up 17 times in six winters, under the 20 the rules asked for, so what happened was not read. NOAA's older reforecasts (2000 to 2019) could settle it.
 
-**4. How good the size forecast is, 3 days out** (*description;* six winters, 670 days). On the 124 days that expected 20"+, 27" fell on average, 20"+ on 69% of them and under a foot on 9%. Of the falling bar's 12 chases on real forecasts, 8 brought 24" or more and three flopped (16, 10 and 4").
+**4. How good the size forecast is, 3 days out** (*description;* six winters, 670 days). On the 124 days that expected 20"+, 27" fell on average, 20"+ on 69% of them and under a foot on 9%. Of the falling bar's 12 chases on real forecasts, 8 brought 24" or more and three flopped (16, 10 and 4.5").
 In two of those the water came, 2.2" and 1.5", but in little snow (16" and 4.5"): warm, dense storms. These forecasts carry no temperature. Ours do.
 With two chases, not knowing a storm's size three days out cost about as much as not knowing the rest of the winter, or more: 58 in hindsight, 48 with sizes known, 36 with sizes forecast (older winters 70, 62, 44; simulated misses).
 
@@ -4179,7 +4179,7 @@ The older winters had as many trips to come: with every date open, 4.7 of 20"+ f
 
 **A count from another thread, checked:** Alta did not get 24" in four days "about 8 times a winter". As separate storms (the best four mornings, nothing bigger within six days) it was 4 to 8 a winter over the last seven, 5.4 on average; the reviewer's ways of separating storms gave 4.9 to 7.3. That each of those winters had two or more at 12 to 1 or lighter after Jan 3 holds.
 
-**Proposal (Aybars's yes needed).** At WATCH or higher for a Tier 1 or 2 trip to Utah or Jackson, the rarity talk gains one sentence from the table in part 7: what a trip has had to be expected to bring from that date with the chases left, beside what we expect, and how many 20"+ trips are usually still to come.
+**Proposal (Aybars's yes needed).** At WATCH or higher for a Tier 1 or 2 trip to Utah or Jackson, the rarity talk gains one sentence from the table in part 7: what a trip has had to be expected to bring from that date with the chases left, beside what the two ensembles' trimmed average expects (that is what the table was made from, not our own number), and how many 20"+ trips are usually still to come.
 It is a number to talk with, never a pass mark (`DECISIONS.md`, Dec 17), said with the note that on forecasts its edge isn't settled. The rarity marks stay, and a smaller storm that looks better on quality, timing or open terrain can still be the one.
 
 Tables and the script of the closer look: `research-data`, `chase-bar/`. Scripts: `research/chase_bar.py`, `pipeline/test_chase_bar.py`.
