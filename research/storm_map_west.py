@@ -5,6 +5,7 @@
                                                            half an hour in all, goes on where it stopped. DIR/west/YYYYMMDDHH.json. Needs netCDF4 and DIR/hrrr_00z.csv.gz (hrrr_storm_pull.py)
   python3 research/storm_map_west.py utah DIR              the University of Utah's 00z forecasts for Mt Baldy, January to March 2026: DIR/utah_00z.json
   python3 research/storm_map_west.py read DIR
+  python3 research/storm_map_west.py turn DIR HILL SIDE ANGLE   question 8's one try of a lead, as SW -45, on November and April (hrrr_storm_pull.py DIR --fresh first); fetches what it needs
 """
 import concurrent.futures as cf
 import datetime as dt
@@ -17,6 +18,7 @@ import storm_map_wind as s
 from top_wind_winters import MT, redraws, size, weeks, winter
 
 STATIONS = ("AMB", "HDP", "JHS", "ALT", "JHR")
+LEAD, SIDES = 0.6, "N NE E SE S SW W NW".split()
 HILLS = {"alta": "AMB", "snowbird": "HDP", "jackson": "JHS"}
 
 
@@ -41,9 +43,12 @@ def one(t):
 
 
 def fetch(folder, seconds=540):
-    out, end = folder / "west", time.time() + seconds
+    save(folder / "west", hours_wanted(s.forecasts(folder / "hrrr_00z.csv.gz")), seconds)
+
+
+def save(out, want, seconds):
+    end = time.time() + seconds
     out.mkdir(exist_ok=True)
-    want = hours_wanted(s.forecasts(folder / "hrrr_00z.csv.gz"))
     todo = [t for t in want if not (out / f"{t:%Y%m%d%H}.json").exists()]
     print(f"{len(want)} hours wanted, {len(todo)} to read", flush=True)
     with cf.ProcessPoolExecutor(4) as pool:
@@ -68,10 +73,10 @@ def utah(folder):
     print(f"{sum(x is not None for x in got.values())} of {len(got)} runs")
 
 
-def readings(folder):
+def readings(folder, name="west"):
     """{station: {hour: {"mph", "dir"}}} of the files read: the mean from the hour to 30 minutes after."""
     out = {k: {} for k in STATIONS}
-    for path in sorted((folder / "west").glob("*.json")):
+    for path in sorted((folder / name).glob("*.json")):
         t, x = dt.datetime.strptime(path.stem, "%Y%m%d%H").replace(tzinfo=dt.timezone.utc), {}
         for k, at, mph, _, way, _, flag in json.loads(path.read_text())["rows"]:
             late = (dt.datetime.fromisoformat(at.replace("Z", "+00:00")) - t).total_seconds()
@@ -120,12 +125,12 @@ def days(k, hours, fc, cell=None):
 def sides(storm, show=print):
     """Question 8: {HRRR's side: turn} of the leads."""
     x, leads = [q for xs in storm.values() for q in xs if q["mph"] >= 10 and q["side"] is not None], {}
-    for i, name in enumerate("N NE E SE S SW W NW".split()):
+    for i, name in enumerate(SIDES):
         v = [q for q in x if round(q["way"] / 45) % 8 == i]
         if len(v) >= 60:
             good, gap = s.right(v)[0] / len(v), s.st.median((q["side"] - q["way"] + 180) % 360 - 180 for q in v)
             show(f"     {name}: {len(v)} hours, right {good:.0%}, the station stands {gap:+.0f} from it")
-            if good < 0.6:
+            if good < LEAD:
                 leads[name] = 15 * round(gap / 15)
     show(f"  leads for a turn: {leads or 'none'}")
     return leads
@@ -166,6 +171,27 @@ def utah_or_not(storm, hours, fc, folder, show=print):
     return stands, size(r), beats
 
 
+def tried(storm, side, angle, show=print):
+    """Question 8's try: does turning HRRR's wind on this side by the lead put it right more often?"""
+    on = {d: [x for x in xs if round(x["way"] / 45) % 8 == SIDES.index(side)] for d, xs in storm.items()}
+    was, new = ({d: s.right([x | {"way": (x["way"] + a) % 360} for x in xs]) for d, xs in on.items()} for a in (0, angle))
+    n, groups = sum(b for _, b in was.values()), s.spells(storm)
+    a, b = (sum(g for g, _ in v.values()) for v in (was, new))
+    p = sum(x > 0 for x in redraws(groups, lambda g: s.rate(new, g) - s.rate(was, g))) / 1000 if n else 0
+    yes = n >= 40 and b >= a + 0.1 * n and p >= 0.9
+    show(f"{side}: {len(storm)} storm days, {len(groups)} spells, {n} hours; right as it is {a}, turned {angle:+d} {b}, more in {p:.0%} of redraws: {'TURN IT' if yes else 'leave it'}")
+    return yes
+
+
+def turn(folder, k, side, angle, cell=None):
+    fc = s.forecasts(folder / "hrrr_00z_fresh.csv.gz")
+    want = sorted({t for d, x in fc[k + "-top"].items() if len(x) >= 19 and sum(v[2] for v in x.values()) >= 1 for t, v in x.items() if t.hour % 2 == 0 and v[2] >= 0.02})
+    save(folder / "west_fresh", want, 3300)
+    hours = readings(folder, "west_fresh")[HILLS[k]]
+    for every_zero in (False, True):
+        tried(days(k, clean(hours, every_zero), fc, cell)[0], side, int(angle))
+
+
 def read(folder):
     fc, rows = s.forecasts(folder / "hrrr_00z.csv.gz"), readings(folder)
     for k, station in HILLS.items():
@@ -184,5 +210,7 @@ if __name__ == "__main__":
     folder = pathlib.Path(sys.argv[2])
     if sys.argv[1] == "fetch":
         fetch(folder, *map(int, sys.argv[3:]))
+    elif sys.argv[1] == "turn":
+        turn(folder, *sys.argv[3:])
     else:
         {"utah": utah, "read": read}[sys.argv[1]](folder)

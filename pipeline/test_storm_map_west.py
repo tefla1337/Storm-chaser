@@ -27,6 +27,7 @@ assert got["HDP"][T]["mph"] == 15 and round(got["HDP"][T]["dir"]) == 10 and got[
 x = lambda *v: {T + 2 * i * H: {"mph": m, "dir": d} for i, (m, d) in enumerate(v)}  # noqa: E731
 assert len(t.clean(x((5, 1), (0, None), (0, 90), (6, 1)))) == 2 and len(t.clean(x((5, 1), (0, None), (6, 1)))) == 3 and len(t.clean(x((5, 1), (0, None), (6, 1)), True)) == 2
 assert len(t.clean(x((5, 1), (5, 1), (6, 1)))) == 3 and t.clean(x((5, 1), (5, 1), (5, 1))) == {} and len(t.clean(x((5, 1), (5, 2), (5, 1)))) == 3
+assert len(t.clean({T + h * H: {"mph": m, "dir": 9} for h, m in ((0, 5.2), (4, 5.4), (8, 4.9))})) == 0 and len(t.clean({T + h * H: {"mph": 5, "dir": 9} for h in (0, 6, 12)})) == 3
 assert len(t.clean({T: {"mph": 0, "dir": None}, T + 6 * H: {"mph": 0, "dir": None}})) == 2
 
 # a storm day: even hours only, 3 of them and half of the even snowy ones
@@ -73,10 +74,17 @@ part = lambda n, ok: {i: [{"way": 90, "side": 90 if i < ok else 180, "mph": 10}]
 assert t.sides(part(60, 35), quiet) == {"E": 0} and t.sides(part(60, 36), quiet) == t.sides(part(59, 0), quiet) == {}, t.sides(part(60, 35), quiet)
 
 
-def winter26(his, ours=1.0, days=60):
+assert t.sides({i: [{"way": 90, "side": 180, "mph": 9.9}] for i in range(80)}, quiet) == {}
+# its one try: 40 hours, 10 points, most redraws; other sides are left out
+sw = lambda n, off: {dt.date(2024, 4, 1) + dt.timedelta(days=4 * i): [{"way": 225, "side": 225 - off(i), "mph": 10}, {"way": 0, "side": 180, "mph": 10}] for i in range(n)}  # noqa: E731
+assert t.tried(sw(40, lambda i: 60), "SW", -60, quiet) and not t.tried(sw(39, lambda i: 60), "SW", -60, quiet) and not t.tried(sw(40, lambda i: 60), "SW", 60, quiet)
+assert not t.tried(sw(100, lambda i: 60 if i < 9 else 30), "SW", -45, quiet) and t.tried(sw(100, lambda i: 60 if i < 11 else 30), "SW", -45, quiet)
+
+
+def winter26(his, ours=1.0, days=60, on=lambda i: True):
     """January to March 2026 at Alta, lift hours of `days` days: Utah's file off by his(i) mph, HRRR's raw wind by `ours` times the station's over 0.8."""
     r, fc, hours, file = random.Random(2), {}, {}, {}
-    for i in range(days):
+    for i in filter(on, range(days)):
         d = dt.date(2026, 1, 1) + dt.timedelta(days=i)
         base = r.uniform(8, 40)
         for h in range(1, 24):
@@ -103,8 +111,32 @@ with tempfile.TemporaryDirectory() as tmp:
     b = {"alta-wind": {d: {q: (v[0] + 3.9 / .8 * (-1) ** d.toordinal(), 270., 0.) for q, v in x.items()} for d, x in b["alta-wind"].items()}}
     assert ask(a, b, c, past)[0] is True
     assert ask(*winter26(lambda i: 0, days=39), past) == ("Too few",) and ask(a, b, {}, past) == ("Too few",)
+    # each bar alone: 39 days over 13 weeks, 45 days in 7 weeks; 40 days over 13
+    assert ask(*winter26(lambda i: 0, days=87, on=lambda i: i % 9 in (0, 2, 4, 6)), past) == ("Too few",) and "39 days, 1" in said[0], said
+    assert ask(*winter26(lambda i: 0, days=45), past) == ("Too few",) and "45 days, 7" in said[0], said
+    assert ask(*winter26(lambda i: 0, days=90, on=lambda i: i % 9 in (0, 2, 4, 6)), past)[0] is True and " 40 days" in said[0], said
+    # a day needs three hours; storm hours at night count beside the lift hours
+    a, b, c = winter26(lambda i: 0)
+    assert ask({k: v for k, v in a.items() if k.hour != 18}, b, c, past) == ("Too few",)
+    night = {d: [{"t": dt.datetime(2026, d.month, d.day, h, tzinfo=U), "raw": 1., "mph": .8} for h in (2, 4, 20)] for d in list(b["alta-wind"])[:10]}
+    ask(a, b, c, past | night)
+    assert " 200 hours" in said[0] and "30 storm hours" in said[1], said
+    # skill: 10% under the usual, and in most redraws; the usual is learned on the other weeks
+    a, b, c = winter26(lambda i: 0)
+    flat = {k: v | {"mph": 20 + 4 * (-1) ** k.day} for k, v in a.items()}
+    near = lambda e: {d: {q: 20 + e for q in v} for d, v in c.items()}  # noqa: E731
+    assert ask(flat, b, near(0), past)[2] == "Doesn't beat the usual"
+    weekly = {k: v | {"mph": 10 + 20 * (k.toordinal() // 7 % 2)} for k, v in a.items()}
+    good = lambda e: {d: {q: 10 + 20 * (dt.date.fromisoformat(d).toordinal() // 7 % 2) + e for q in v} for d, v in c.items()}  # noqa: E731
+    assert ask(weekly, b, good(9.5), past)[2] == "Beats the usual" and ask(weekly, b, good(10.5), past)[2] == "Doesn't beat the usual"
     # better on the whole, but by one stormy week: not in 90% of redraws
     assert ask(*winter26(lambda i: 60 if 14 <= i < 21 else 0, 1.2), past)[0] is True
+    WEEK = dt.date(2026, 1, 11).toordinal() // 7
+    # nor by two, which one redraw in eight leaves out; and the same for Utah against the usual
+    assert ask(*winter26(lambda i: 60 if 10 <= i < 17 or 31 <= i < 38 else 0, 1.2), past)[0] is True
+    big = lambda k: k.date().toordinal() // 7 in (WEEK, WEEK + 3)  # noqa: E731
+    gusty = {k: v | {"mph": 60 if big(k) else 20} for k, v in a.items()}
+    assert ask(gusty, b, {d: {q: 60 if big(dt.datetime.fromisoformat(q.replace("Z", "+00:00"))) else 32 for q in v} for d, v in c.items()}, past)[2] == "Doesn't beat the usual"
     # the factor comes from the other winters only: 2026's own share of HRRR's wind is not learned
     odd = made(0, lambda y: .8 if y < 2026 else .2)[0]
     ask(*winter26(lambda i: 0, days=60), odd)
