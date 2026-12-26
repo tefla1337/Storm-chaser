@@ -37,9 +37,13 @@ same = q.by_look(flagged, 2, {k: True for k in look})
 assert same["Holding out by the flag"][2004] == same["First cold and calm ones"][2004] == [(5, 25.0, 0), (20, 25.0, 3)]     # nothing to tell them apart: the first two
 rough = q.by_look(flagged, 2, {k: False for k in look})
 assert rough["First cold and calm ones"][2004] == [] and rough["Holding out by the flag"][2004] == [(5, 25.0, 0), (20, 25.0, 3)]
-# a winter's own scores don't set what its flags are worth: here only 2005's rough trip skied well, and 2005 can't know it
-own = {w: {5: (25.0, 3 if w == 2005 else 0), 20: (25.0, 0 if w == 2005 else 3)} for w in range(2004, 2010)}
+# a winter's own scores set neither what its flags are worth nor its bars. 2005's rough trip skied well, but it can only know 2004's, which didn't
+own = {2004: {5: (25.0, 0), 20: (25.0, 3)}, 2005: {5: (25.0, 3), 20: (25.0, 0)}}
 assert q.by_look(own, 1, {(w, i): i != 5 for w in own for i in own[w]})["Holding out by the flag"][2005] == [(20, 25.0, 0)]
+# 2005 alone has a calm trip after its rough one; no other winter does, so it takes the rough one
+bars = {**{w: {5: (25.0, 1)} for w in (2004, 2006)}, 2005: {5: (25.0, 1), 20: (25.0, 3)}, 2007: {1: (25.0, 3)}, 2008: {1: (25.0, 3)}}
+assert q.by_look(bars, 1, {(w, i): i in (1, 20) for w in bars for i in bars[w]})["Holding out by the flag"][2005] == [(5, 25.0, 1)]
+assert q.offered(.25, 0) and not q.offered(.24, 1) and not q.offered(1, -.001)
 
 
 class Runs:

@@ -3,7 +3,7 @@
 
 Usage:
     chase_quality.py counts DATA              trips with a full score, by winter; never a score
-    chase_quality.py tries  DATA              invented scores on the real sizes: what question 1 can see
+    chase_quality.py tries  DATA              invented scores on the real sizes: what questions 1 and 4 can see
     chase_quality.py score  DATA --reviewed   questions 1 to 3
     chase_quality.py flag   DATA --reviewed   question 4: choosing by "cold and calm" 4 or 5 days out
 
@@ -19,7 +19,7 @@ import storm_ski as s
 
 D1 = c.D1
 CODE = {"Alta": "CLN", "Jackson": "JHRV"}
-CALM = 20                                          # kt at 700 mb: the line that was tested
+CALM, OFFER = 20, .25                              # kt at 700 mb: the line that was tested; good days a winter
 BIG, SMALLEST, WELL = 30, 20, 2                    # inches that split the two sizes printed, inches a trip must bring to count, good days of three that make it a trip that skied well
 WAYS = ("First good ones", "Holding out for size", "Holding out for skiing", "First that will ski well", "Best in hindsight")
 SHOW = c.SHOW
@@ -82,8 +82,13 @@ def left_after(have, md, need):
     return float(np.mean(n)), sum(x >= 1 for x in n), sum(x >= 2 for x in n)
 
 
+def offered(alta, jackson):
+    """Is the flag offered to Aybars as a way to choose between storms? From holding out by the flag's average leads over the first good ones: two chases, every date, unrounded."""
+    return alta >= OFFER and jackson >= 0
+
+
 def looks(a, A, d):
-    """Do two or more of a trip's three days look cold and calm (section 34's tested flag, 20 kt) in one run, 4 days before its first morning or else 5? None without a run."""
+    """Do two or more of a trip's three days look cold and calm (the lines section 34 tested, 20 kt) in one run, 4 days before its first morning or else 5? None without a run."""
     r = s.run_for(a.runs, d, s.LEADS[1])
     v = [s.cold_calm(A, d + D1 * i, ((d - r).days + i,)) for i in range(3)] if r else [None]
     return None if None in v else sum(t <= s.WARM and kt < CALM for t, kt, _ in v) >= 2
@@ -128,6 +133,17 @@ def tries(data, n=100):
             leads.append(r[0])
             said[say_size(r)] = said.get(say_size(r), 0) + 1
         print(f"{up:.2f} more a day for every 10 inches: lead {np.mean(leads):+.2f} good days a winter, " + ", ".join(f"{k} {v / n:.0%}" for k, v in sorted(said.items())))
+    trips = {place: {w: t for w, t in record(data, place)[1].items() if w != 2019} for place in CODE}
+    for calm, rough in ((.47, .47), (.56, .40), (.65, .33)):                    # 47% of trips look cold and calm; the middle line is about what section 34 saw
+        got = {place: [] for place in CODE}
+        for _ in range(n):
+            for place, t in trips.items():
+                look = {(w, i): bool(rng.random() < .47) for w in t for i in t[w]}
+                x = {w: {i: (v, int(rng.binomial(3, calm if look[w, i] else rough))) for i, (v, _) in t[w].items()} for w in t}
+                got[place].append([lead(days_of(plan), days_of(play(x, 2)["First good ones"])) for plan in by_look(x, 2, look).values()])
+        a = got["Alta"]
+        print(f"flag, {calm:.0%} of days good against {rough:.0%}: Alta, holding out by it {np.mean([r[1][0] for r in a]):+.2f}, clear of 0 in {np.mean([r[1][1] > 0 for r in a]):.0%}; "
+              f"first cold and calm ones {np.mean([r[0][0] for r in a]):+.2f}; offered in {np.mean([offered(x[1][0], y[1][0]) for x, y in zip(a, got['Jackson'])]):.0%}")
 
 
 def report(data):
@@ -153,6 +169,7 @@ def report(data):
 
 
 def flag(data):
+    read = {}
     for windows, label in ((None, "every date"), (c.OPEN_NOW, "this winter's open dates")):
         for place in CODE:
             a, have, _ = record(data, place, windows)
@@ -166,13 +183,16 @@ def flag(data):
                 print(f"{name}: {len(g)} trips, {np.mean(g):.2f} good days of three, two or more {np.mean([x >= WELL for x in g]):.0%}")
             for k in (1, 2, 3):
                 plans = play(have, k)
-                plans = {way: plans[way] for way in ("First good ones", "First that will ski well")} | by_look(have, k, look)
+                plans = {way: plans[way] for way in ("First good ones", "Holding out for size", "First that will ski well")} | by_look(have, k, look)
                 first = days_of(plans["First good ones"])
                 for way, got in plans.items():
                     d, used = days_of(got), sum(len(x) for x in got.values()) / len(got)
                     r = lead(d, first)
+                    if (windows, k, way) == (None, 2, "Holding out by the flag"):
+                        read[place] = r[0]
                     print(f"{k} chases, {way.lower()}: {np.mean(list(d.values())):.2f} good days, {used:.1f} used, {sum(v == 0 for v in d.values())} winters with none"
                           + ("" if way == "First good ones" else f"; over the first good ones {r[0]:+.2f} (99% {r[1]:+.2f} to {r[2]:+.2f}; ahead {r[3]}, level {r[4]}, behind {r[5]})"))
+    print(f"\nThe reading: {read['Alta']:+.3f} at Alta, {read['Jackson']:+.3f} at Jackson: " + ("offered" if offered(read["Alta"], read["Jackson"]) else "not offered"))
 
 
 def main(argv):

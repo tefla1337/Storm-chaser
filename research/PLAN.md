@@ -3327,20 +3327,28 @@ So 1 can hardly settle anything: "gets better skiing too" never came up, even wh
 
 **Weak spots, known now.** The day measure is stricter than Aybars (it fails Apr 3 2026, their favorite day); it knows nothing of terrain openings, crowds or light. Trips are three set mornings, though the day after a storm is often good. One place at a time, while the sentence names the better of two. Sizes are known, not forecast (§37: with real forecasts holding out loses most of its edge in inches). **Built in** `research/chase_quality.py`, on §34's and §35's own code.
 
-### 4. Would choosing by "cold and calm" have made better chases? (rules fixed Dec 26 2026, after §34's test of that flag passed at Alta and before any chase plan was scored on it)
+### 4. Would choosing by "cold and calm" have made better chases? (rules fixed Dec 26 2026, after §34's test of that flag passed at Alta, revised after review, before any chase plan was scored on it)
 
-**Already seen.** On these same storms: 75% of Alta's with two or more of four days called cold and calm skied well, 46% of the rest; and questions 1 to 3 above. So this can't test the flag. It says what the flag would have been worth in a season's chases, and how sure 21 winters can be of that. **Gate:** what is proposed to Aybars for the "hold out for" sentence.
+**Already seen.** In these same winters, 75% of Alta's storms with two or more of four days called cold and calm skied well, 46% of the rest; and questions 1 to 3 above. So this can't test the flag. It says what the flag would have been worth in a season's chases, and how unsure 21 winters leave that. **Gate:** what is proposed to Aybars for the "hold out for" sentence.
 
-**The flag, as tested.** Per ski day: the 48 hours' water to that morning falls at -7.5 C or colder on average at 700 mb, and the wind there averages under 20 kt over 5 pm the day before, 5 am and 5 pm. One run for the whole trip, 4 days before its first morning, else 5. A trip **looks cold and calm** with two or more of its three days so called. Trips without a run are out for every plan, and so is 2019-20.
+**The flag.** §34's tested lines, per ski day: the 48 hours' water to that morning falls at -7.5 C or colder on average at 700 mb, and the wind there averages under 20 kt over 5 pm the day before, 5 am and 5 pm. The test took each day's own run, 4 or 5 days before it. Here, as in §34's storm split, one run covers the trip, 4 days before its first morning or else 5, so its second and third days are a day or two further out. A trip **looks cold and calm** with two or more of its three days so called. Trips without a run are out for every plan, and so is 2019-20.
 
 | Plan | Takes, among trips of 20"+ |
 |---|---|
 | First cold and calm ones | The first trips that look cold and calm, no others |
 | Holding out by the flag | Each trip is worth the good days that trips looking the same brought in the other winters; a falling bar on that |
 
-Each less the first good ones, in good days a winter, 99% range; beside them, the first that will ski well. Alta, two chases, every date is the reading, everything else beside it. **All of it is description:** at the strength §34 saw (about 56% of days good against 40%), made-up scores put the second plan 0.29 good days ahead on average, clear of 0 only 8% of the time, and the first plan level (+0.04), since it leaves chases unused. With a worthless flag they came out -0.05 and -0.38.
+Each less the first good ones, in good days a winter, 99% range; beside them, on the same trips, holding out for size and the first that will ski well. Alta, two chases, every date is the reading, everything else beside it. **All of it is description.**
 
-**What would lead to what.** The flag is offered to Aybars as a way to choose between storms only if holding out by the flag is ahead on average at Alta and not behind on average at Jackson, both with two chases, and then with its range. Otherwise the proposal stays with question 3's counts. Either way he gets one proposal, and nothing changes without his yes. Sizes are taken as known, and Jackson's flag was never tested against anyone's words.
+**What would lead to what.** The flag is offered to Aybars as a way to choose between storms if holding out by the flag leads the first good ones by 0.25 good days a winter or more on average at Alta and by 0 or more at Jackson (two chases, every date, unrounded), and then with its range. Otherwise the proposal stays with question 3's counts. Either way he gets one proposal, and nothing changes without his yes. Sizes are taken as known, and Jackson's flag was never tested against anyone's words.
+
+| Made-up truth (`tries`: 100 deals, 47% of trips look cold and calm) | Holding out by the flag, Alta | Clear of 0 | First cold and calm ones | Offered |
+|---|---|---|---|---|
+| The flag is worthless (47% of days good either way) | +0.03 | 2% | -0.39 | 3% |
+| 56% of days good against 40% (about §34's 75 and 46% of storms, turned into days) | +0.25 | 11% | +0.02 | 30% |
+| 65% against 33% | +0.62 | 32% | +0.45 | 85% |
+
+So "not offered" is the likelier answer even if the flag is as good as §34 saw, and it won't mean the flag is worthless.
 
 ## 39. Can the Total snow map itself be corrected across the West? (rules fixed Dec 26 2026, revised the same night after review, before any corrected number was set beside a report or a test winter's gauge)
 **Done Dec 26: no** (scored once at 5bc346d; 17 of 18 marks met, `research/backtest.md`, "Can the Total snow map itself be corrected across the West?"). The rules below are as they stood before the score.
