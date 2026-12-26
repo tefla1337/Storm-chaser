@@ -8,7 +8,7 @@ the public site doesn't serve the `.bin` files. Views: Alta from the south, Jack
 # The other data files
 
 - `season.json`: `python3 v2/make/season.py`, from `live/*.csv`. Its totals must match the generated scorecard.
-- `alta.json`: `python3 v2/make/alta_storms.py alta_collins_daily.csv > v2/alta.json`, from branch `climo`. A first count, not reviewed.
+- `alta.json`: `python3 v2/make/alta_storms.py alta_collins_daily.csv > v2/alta.json`, from branch `climo`.
 
 # Putting it in the artifact
 

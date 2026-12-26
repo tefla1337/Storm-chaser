@@ -212,10 +212,10 @@ function seasons(C) {
     size = (v) => Math.round(9 + (v - k) * 0.38),
     q = quality("CLN", C.first, C.last),
     months = ["Dec", "Jan", "Feb", "Mar", "Apr"].map((m, i) => `<span style="left:${[0, 31, 62, 90, 121][i] / 1.51}%">${m}</span>`).join("");
-  return `<div class="winters"><h3>Is this the one to spend a trip on?</h3><p>Every four days at Alta with ${g(k)}" or more, winter by winter. That came between ${Math.min(...n)} and ${Math.max(...n)} times a winter, and every one, the poor ones too, had at least <b>${Math.min(...later)} more with lighter snow</b> after ${md(C.last)}.</p>
+  return `<div class="winters"><h3>Is this the one to spend a trip on?</h3><p>Every storm at Alta that brought ${g(k)}" or more in four days, winter by winter. That is ${Math.min(...n)} to ${Math.max(...n)} a winter, about ${Math.round(mean(n))} on average. Every winter, the poor ones too, had at least <b>${Math.min(...later)} more with lighter snow</b> after ${md(C.last)}.</p>
   <div class="wt"><span></span><span class="wm">${months}</span>${W.map((w) => `<span class="wy"><b>${w.y.replace("-", "–")}</b><small>${Math.round(w.total)}"</small></span><span class="wl"><i class="now" style="left:${x(C.first)}%"></i>${w.s.map((z) => `<i class="ws${z.ratio >= 12 ? " li" : ""}" style="left:${x(plus(z.from, 1.5 | 0))}%;--s:${size(z.in)}px" data-tip="${esc(`<b>${md(z.from)}–${md(plus(z.from, 3))}, ${day(z.from).getFullYear()}</b>${g(z.in)}" in four days, ${z.ratio} to 1`)}"></i>`).join("")}</span>`).join("")}</div>
   <p class="mkey"><span><i class="ws li"></i>Snow at 12 to 1 or lighter</span><span><i class="ws"></i>Denser than that</span><span>A bigger dot is a bigger storm</span><span><i class="nowk"></i>This trip${q.slr ? `, about ${q.slr} to 1` : ""}</span></p>
-  <p class="small">From Alta's own daily record, December to April; the inches beside each winter are its snow in those months. A first count: how these storms skied, and which could be seen coming, is being worked out separately.</p></div>`;
+  <p class="small">From Alta's own daily record, December to April; the inches beside each winter are its snow in those months. It counts inches and how light the snow was, not how the storms skied or whether they could be seen coming.</p></div>`;
 }
 
 /* ---- one storm ---- */
