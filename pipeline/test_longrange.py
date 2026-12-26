@@ -55,6 +55,14 @@ z = np.zeros((1, 220))
 z[0, i:i + 3] = 0.1, 0.2, 0.5
 assert L.windows(z, [1999], 0.8)[1][0, 0] == 1 and L.windows(z[:, ::-1][:, ::-1], [1999], 0.81)[1][0, 0] == 0
 
+# a gauge that caught a third less in some winters is brought back level with its neighbors, in those winters only
+g, days = "USC00420072", [D(1978, 10, 1) + DAY * i for i in range((D(2026, 7, 1) - D(1978, 10, 1)).days)]
+true = {d: (0.2 + 0.1 * (d.year % 3), 3.0, 20.0) for d in days}
+low = {g: {d: (v[0] * (0.67 if 1987 <= d.year + (d.month > 9) <= 2007 else 1), *v[1:]) for d, v in true.items()}}
+assert abs(L.even(low, {(n, w): L.winter_water(true, w) * 0.6 for n in L.NEAR["Alta"] for w in L.MODERN})[g] - 1 / 0.67) < 0.02
+assert all(abs(low[g][d][0] / true[d][0] - 1) < 0.02 for d in days) and low[g][D(1986, 9, 30)] == true[D(1986, 9, 30)]
+assert np.isnan(L.winter_water({d: v for d, v in true.items() if d.month != 12}, 1999))
+
 # the big-storm mark: five storms a winter, each at least five days from a bigger one
 y = np.zeros((2, 220))
 for n, (size, day) in enumerate(((5, 60), (4, 62), (3, 80), (2.5, 100), (2, 120), (1.5, 140), (1, 160))):

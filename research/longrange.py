@@ -2,8 +2,8 @@
 """Do El Nino, the PDO, the NAO, the PNA, the MJO, the polar vortex or the winter so far say anything about storms past two weeks? Rules: research/PLAN.md section 36. One-off.
 
 Usage:
-    longrange.py fetch  DATA            gauges and signals from their official pages -> DATA/water.csv.gz, seasonal.csv, daily.csv.gz, warmings.csv
-    longrange.py cover  DATA            coverage, the big-storm marks, valley gauge against mountain gauge; no signal is set beside water
+    longrange.py fetch  DATA            gauges and signals from their official pages -> DATA/water.csv.gz, near.csv, seasonal.csv, daily.csv.gz, warmings.csv
+    longrange.py cover  DATA            coverage, the big-storm marks, each gauge against its neighbors; no signal is set beside water
     longrange.py trial  DATA TRIES      the whole reading on scrambled winters: how often it calls something that isn't there, and finds something planted
     longrange.py read   DATA OUT.md --reviewed      the reading, once
 
@@ -31,6 +31,9 @@ NEW = {"Alta": ["USC00420072"], "Jackson": ["689:WY"], "I-70 divide": ["335:CO",
 OLD = {"Alta": ["USC00420072"], "Jackson": ["USC00486440"], "I-70 divide": ["USC00051660", "USC00059175"], "Steamboat": ["USC00057936"]}
 FILL = {"USC00420072": "USC00427846"}           # a day Alta's observer missed: Brighton's, 5 km off, times what the two gauges' shared days say
 MODERN, OLDER = range(1980, 2027), range(1951, 1980)
+# mountain gauges around each place that run since 1978 to 1980: is its own gauge steady? (PLAN section 36, "Amended")
+NEAR = {"Alta": ["684:UT", "820:UT", "763:UT", "828:UT", "332:UT"], "Jackson": ["577:WY", "822:WY", "314:WY", "499:WY"], "I-70 divide": ["485:CO", "531:CO", "505:CO", "564:CO", "802:CO", "565:CO", "838:CO"], "Steamboat": ["457:CO", "408:CO", "467:CO", "607:CO"]}
+UNEVEN = {"USC00420072": ("Alta", 1987, 2007)}        # Alta's observer caught about a third less water in these winters than in those before and after
 STORMS = 5                      # the big-storm mark: the 3-day water a place gets in this many separate storms a winter, Nov 15 to Apr 15
 A, B = 15, 28                   # the window: days 15 to 28 after the last day known
 THERMO = {"Alta": "USC00420072", "Jackson": "USC00486440", "I-70 divide": "USC00051660", "Steamboat": "USC00057936"}         # observers with a thermometer all along, for how warm it snowed
@@ -78,6 +81,11 @@ def fetch(out):
         wind = list(pool.map(lambda y: get(f"https://acd-ext.gsfc.nasa.gov/Data_services/met/metdata/annual/merra2/wind/u60n_10_{y}_merra2.txt").decode(), range(1979, 2027)))
         teles = list(pool.map(lambda n: get(f"https://ftp.cpc.ncep.noaa.gov/cwlinks/norm.daily.{n}.cdas.z500.19500101_current.csv").decode(), ("nao", "pna")))
         rmm = list(pool.map(lambda n: get(f"https://iridl.ldeo.columbia.edu/SOURCES/.BoM/.MJO/.RMM/.{n}/%5BT%5Ddata.tsv").decode().split(), ("RMM1", "RMM2")))
+        around = list(pool.map(snotel, NEAR["Alta"] + NEAR["Jackson"] + NEAR["I-70 divide"] + NEAR["Steamboat"]))
+    with open(out / "near.csv", "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["gauge", "winter", "water_nov1_apr15"])
+        w.writerows([g, y, round(x, 2)] for g, v in zip(sum(NEAR.values(), []), around) for y in MODERN if np.isfinite(x := winter_water(v, y)))
     with gzip.open(out / "water.csv.gz", "wt", newline="") as f:
         w = csv.writer(f)
         w.writerow(["gauge", "date", "water_in", "snow_in", "mean_f"])
@@ -119,6 +127,34 @@ def fetch(out):
 
 
 # ---------- what is read ----------
+def winter_water(series, w):
+    """Nov 1 to Apr 15 water of a daily series, scaled up for at most 16 missing days; nan if more miss."""
+    v = [series.get(D(w - 1, 11, 1) + DAY * k, (None,))[0] for k in range((D(w, 4, 16) - D(w - 1, 11, 1)).days)]
+    x = [q for q in v if q is not None]
+    return sum(x) * len(v) / len(x) if len(x) >= len(v) - 16 else np.nan
+
+
+def beside(series, near, place):
+    """{winter: a gauge's winter water over its neighbors'}, each as a share of its own average, the neighbors' middle one."""
+    own, sh = np.array([winter_water(series, w) for w in MODERN]), []
+    for g in NEAR[place]:
+        v = np.array([near.get((g, w), np.nan) for w in MODERN])
+        sh.append(v / np.nanmean(v))
+    return dict(zip(MODERN, own / np.nanmean(own) / np.nanmedian(sh, 0)))
+
+
+def even(water, near):
+    """A gauge that caught less for a run of winters: those winters' water times what brings it back level with its neighbors."""
+    by = {}
+    for g, (place, a, b) in UNEVEN.items():
+        r = beside(water[g], near, place)
+        k = by[g] = np.nanmean([v for w, v in r.items() if not a <= w <= b]) / np.nanmean([v for w, v in r.items() if a <= w <= b])
+        for d, v in water[g].items():
+            if a <= d.year + (d.month > 9) <= b and v[0] is not None:
+                water[g][d] = (v[0] * k, *v[1:])
+    return by
+
+
 def load(data):
     water = {}
     for r in csv.DictReader(gzip.open(data / "water.csv.gz", "rt")):
@@ -128,6 +164,9 @@ def load(data):
         for k in daily:
             if r[k]:
                 daily[k][D.fromisoformat(r["date"])] = float(r[k])
+    near = {(r["gauge"], int(r["winter"])): float(r["water_nov1_apr15"]) for r in csv.DictReader(open(data / "near.csv"))}
+    as_read = {g: dict(water[g]) for g in UNEVEN}
+    by = even(water, near)
     for g, h in FILL.items():
         both = [d for d in water[g] if water[g][d][0] is not None and water[h].get(d, (None,))[0] is not None and (d.month > 10 or d.month < 5)]
         k = sum(water[g][d][0] for d in both) / sum(water[h][d][0] for d in both)
@@ -135,7 +174,7 @@ def load(data):
             if v[0] is not None and water[g].get(d, (None,))[0] is None:
                 water[g][d] = (v[0] * k, None, None)
     seasonal = {int(r["autumn"]) + 1: (float(r["roni_son"]), float(r["pdo_son"])) for r in csv.DictReader(open(data / "seasonal.csv"))}
-    return {"water": water, "daily": daily, "seasonal": seasonal, "warmings": [D.fromisoformat(r["date"]) for r in csv.DictReader(open(data / "warmings.csv"))]}
+    return {"near": near, "as_read": as_read, "by": by, "water": water, "daily": daily, "seasonal": seasonal, "warmings": [D.fromisoformat(r["date"]) for r in csv.DictReader(open(data / "warmings.csv"))]}
 
 
 def first(w):
@@ -404,6 +443,14 @@ def cover(src):
         a, b = (share(windows(line(src, s[p], w), w, 9)[0]).ravel() for s in (NEW, OLD))
         k = np.isfinite(a) & np.isfinite(b)
         print(f"{p}: older observer against mountain gauge, two-week water, winters 1981 to 2026: correlation {np.corrcoef(a[k], b[k])[0, 1]:.2f}")
+    eras = ((1980, 1986), (1987, 1996), (1997, 2007), (2008, 2016), (2017, 2026))
+    print(f"\nAlta's water, winters 1987 to 2007, is raised by {src['by']['USC00420072']:.2f}. Is a gauge steady? Its winter water beside its neighbors', winters " + ", ".join(f"{a}-{b}" for a, b in eras))
+    for name, v, p in [("Alta as it was read", src["as_read"]["USC00420072"], "Alta"), ("Brighton's observer", src["water"]["USC00427846"], "Alta")] + [(g, src["water"][g], p) for p in PLACES for g in dict.fromkeys(NEW[p] + OLD[p])]:
+        r = beside(v, src["near"], p)
+        print(f"  {p:12} {name:20} " + "  ".join(f"{np.nanmean([x for w, x in r.items() if a <= w <= b]):.2f}" for a, b in eras))
+    g = src["as_read"]["USC00420072"]
+    dense = [[v for d, v in g.items() if a <= d.year + (d.month > 9) <= b and (d.month > 10 or d.month < 5) and v[0] and v[1] and v[1] >= 1] for a, b in eras]
+    print("  Alta's new snow over its water, days of 1\" or more: " + "  ".join(f"{sum(v[1] for v in q) / sum(v[0] for v in q):.1f}" for q in dense) + "\n")
     t, _ = tests(src, NEW, MODERN)
     for q in t:
         if q["place"] == "Alta":
