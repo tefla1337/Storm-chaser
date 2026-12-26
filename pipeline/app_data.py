@@ -447,7 +447,7 @@ def amount(r):
     a, b = re.escape(lo or ""), re.escape(hi or "")
     if re.search(rf"(?<![\d.]){a}(-|–| to ){b}(?![\d.]\d|\d)" if lo and hi else rf"(under|up to|below|less than|at most) {b}(?!\d)|(?<![\d.-]){b} in" if hi else rf"(?<![\d.-]){a}(\+| in)", said):
         return None
-    inches = f'{lo}–{hi}"' if lo and hi and lo != hi else f'{hi}"' if lo else f'up to {hi}"' if hi else f'{lo}" or more'
+    inches = f'{lo}–{hi}"' if lo and hi and lo != hi else f'{hi}"' if lo and hi else f'up to {hi}"' if hi else f'{lo}" or more'
     where = r.get("stake") or r.get("site") or "snow"
     return f"{where[0].upper()}{where[1:]}: {inches}" + (f", {r['window_stated']}" if r.get("window_stated") else "")
 

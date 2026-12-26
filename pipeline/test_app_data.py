@@ -158,6 +158,7 @@ def test_a_forecasters_inches_are_said_when_the_summary_leaves_them_out():
     d = temp_main(experts="read_utc,issued_utc,author,region,url,summary,stake,window_stated,snow_lo,snow_hi\n"
                   + row("Another round.", 4, 8) + row("Same round.", 1, 3, "surrounding mountains") + row("Same round.", "", 2, "valleys"))
     assert ad.experts(d, NOW)["wyoming"][0]["says"] == ["Another round.", 'Tetons: 4–8", tonight', "Same round.", 'Surrounding mountains: 1–3", tonight', 'Valleys: up to 2", tonight']
+    assert ad.amount({"summary": "Snow.", "snow_lo": "6", "snow_hi": "", "stake": "x"}) == 'X: 6" or more'
     said = lambda text, lo, hi: ad.amount({"summary": text, "snow_lo": lo, "snow_hi": hi, "stake": "x"}) is None  # noqa: E731
     assert said("Dec 2-6: 4-8 in", "4", "8") and said("4 to 8 inches", "4", "8") and said("Valleys under 2.", "", "2") and said("Dry.", "", "")
     assert not said("14-8 mph, water 1-2 in", "4", "8") and not said("Until Jan 2.", "", "2") and not said("1-2 in", "", "2")
