@@ -73,9 +73,9 @@ const LAYERS = {
   },
   total: {
     name: "Total snow",
-    title: "Total snow",
-    from: "European model (ECMWF), high-resolution run",
-    says: "All the snow one run of the European model makes up to the time shown. Every run is counted from the same moment, the start of the newest one, so you can compare them. It is that run's answer, not our forecast. The model gives water; a snow ratio turns it into inches. The Utah ratio is the University of Utah's 2025 formula, built from measured snow at western mountains, Alta among them: it uses the temperature and wind above the ground. Kuchera uses only the warmest air in the column; in Utah's tests at those mountains it ran high and missed by more. Utah fitted it to American model forecasts; we use it on the European. Neither takes anything off for snow that settles, blows away or melts after it lands. The table reads each resort at its snow stake's height, so it can differ a little from the color there.",
+    title: "Total snow, Kuchera ratio",
+    from: "European model (ECMWF), high-resolution run, as the model has it",
+    says: "All the snow one run of the European model makes up to the time shown. Every run is counted from the start of the newest one, so you can compare them. It is the model's own answer, not our forecast. Its mountains are lower and smoother than the real ones, so high ground usually gets more than this, Alta most of all; the 15-day chart allows for that, and reads higher. Kuchera's ratio turns the model's water into inches by the warmest air in the column. Nothing is taken off for snow that settles, blows away or melts.",
   },
   shape: {
     name: "Troughs and ridges",
@@ -183,11 +183,6 @@ const MODELS = {
   ai: { name: "European AI ensemble (AIFS)", from: "European AI ensemble (AIFS), 51 forecasts", file: "flow-ai-" },
 };
 
-/* The two ways the total snow map turns water into snow. from: which color of its pictures holds the total. */
-const RATIOS = {
-  utah: { name: "Utah ratio", from: 0 },
-  kuchera: { name: "Kuchera ratio", from: 1 },
-};
 /* One file of the site. SET: the page itself came from the phone's saved copy (sw.js), so everything else does too. Otherwise the copy app.js saved of this
    very build comes first (file.set, once the build is known), then the network. A storm-track or total-snow picture is kept once seen: its name holds its run. */
 const SET = document.documentElement.dataset.set,
@@ -577,8 +572,10 @@ const rainPicture = (g, k) =>
       delete cache["r" + g.frames[k].img];
       throw e;
     }));
-/* One total out of a total snow picture, square root of inches, less what had fallen by picture b. from: 0 Utah, 1 Kuchera, 2 water. */
-const MOST = [150, 150, 15];
+/* One total out of a total snow picture, square root of inches, less what had fallen by picture b. from: 0 Utah, 1 Kuchera, 2 water. The map draws Kuchera's: with this
+   model it came closer to ten resorts' reports than Utah's at every one (research/backtest.md, "Can the Total snow map itself be corrected across the West?"). */
+const MOST = [150, 150, 15],
+  KUCHERA = 1;
 function sinceThen(pic, b, from) {
   const id = [from, b?.width].join();
   if (pic.since?.id !== id) {
@@ -592,12 +589,12 @@ function sinceThen(pic, b, from) {
   return pic.since;
 }
 /* ECMWF's single run: rain, snow and ice, pressure and thickness. k: the hour's number in the list, or t: the time to show.
-   between: 0 to 1, how far on the way to the next hour, for play. ratio: draw that run's total snow instead, by this RATIOS name,
+   between: 0 to 1, how far on the way to the next hour, for play. total: draw that run's total snow instead,
    counted from the time `since` (the newest run's start), so that an older run isn't ahead only because it began earlier. */
-async function drawTrack(cv, view, k, t, dir = "data/", between = 0, ratio = null, since = null) {
-  const [g, lines] = await Promise.all([getJSON(dir + (ratio ? "total.json" : "track.json")), getJSON("assets/outline.json")]);
+async function drawTrack(cv, view, k, t, dir = "data/", between = 0, total = false, since = null) {
+  const [g, lines] = await Promise.all([getJSON(dir + (total ? "total.json" : "track.json")), getJSON("assets/outline.json")]);
   /* where the count starts in this run, and so its first hour with anything to show */
-  const start = ratio ? g.frames.findIndex((f) => Date.parse(g.run) + f.h * 36e5 === Date.parse(since)) : -1;
+  const start = total ? g.frames.findIndex((f) => Date.parse(g.run) + f.h * 36e5 === Date.parse(since)) : -1;
   k = Math.max(pickFrame(g, k, t), start + 1);
   const next = between && k + 1 < g.frames.length ? k + 1 : k,
     on = next === k ? 0 : between,
@@ -640,8 +637,8 @@ async function drawTrack(cv, view, k, t, dir = "data/", between = 0, ratio = nul
   ctx.drawImage(
     bands({
       ...{ W, H, pos, f: on, shade, light: 0.6 },
-      ...(ratio
-        ? { ...totals(RATIOS[ratio].from), steps: L.snow.map(([v, c]) => [Math.sqrt(v), c]) }
+      ...(total
+        ? { ...totals(KUCHERA), steps: L.snow.map(([v, c]) => [Math.sqrt(v), c]) }
         : { a: rain, b: rain2, scale: 255 / 100, steps: WATER.map(([v, ...c]) => [Math.sqrt(v), ...c]) }),
     }),
     0,
@@ -661,11 +658,10 @@ async function drawTrack(cv, view, k, t, dir = "data/", between = 0, ratio = nul
     first: start + 1,
     count: g.frames.length,
   };
-  if (ratio) {
+  if (total) {
     places(ctx, to, w, true, L);
     return {
       ...shown,
-      sites: Object.fromEntries(Object.entries(g.sites).map(([c, v]) => [c, v[shown.k].map((x, i) => Math.max(0, x - (v[start]?.[i] ?? 0)))])),
       since: start < 0 ? g.run : since,
       read: (x, y) => {
         const [lo, la] = lonlat(x, y),
@@ -675,10 +671,8 @@ async function drawTrack(cv, view, k, t, dir = "data/", between = 0, ratio = nul
           then = before ? pixel(before, i, j) : [0, 0, 0],
           inches = MOST.map((most, c) => (Math.max(0, now[c] ** 2 - then[c] ** 2) * most) / 65025),
           water = inches[2],
-          say = (v) => (v < 0.15 ? "0" : v < 1 ? v.toFixed(1) : Math.round(v)) + '"',
-          own = RATIOS[ratio],
-          other = Object.values(RATIOS).find((r) => r !== own);
-        return `<b>${say(inches[own.from])} of snow</b>${own.name}. ${other.name}: ${say(inches[other.from])}. Water: ${water.toFixed(water < 1 ? 2 : 1)}"${water >= 0.05 ? `, so about ${Math.round(inches[own.from] / water)} to 1` : ""}`;
+          snow = inches[KUCHERA];
+        return `<b>${snow < 0.15 ? "0" : snow < 1 ? snow.toFixed(1) : Math.round(snow)}" of snow</b>Water: ${water.toFixed(water < 1 ? 2 : 1)}"${water >= 0.05 ? `, so about ${Math.round(snow / water)} to 1` : ""}`;
       },
     };
   }
