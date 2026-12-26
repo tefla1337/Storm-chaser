@@ -44,6 +44,10 @@ warm = e.trips(days, lambda t: (-5., 10.), [2000])[0][2000][i((1, 20))]
 assert warm[1] == 0 and all(z["Light"] is False and z["Stays cold"] for z in warm[2]), "Light comes from the temperature, not the water"
 have, out = e.trips(days, lambda t: e.MISSING, [2000])
 assert not e.big(have) and out == [start]
+no_wind = lambda t: (-1., np.nan)  # noqa: E731
+assert e.trips(days, no_wind, [2000])[1] == [start], "a trip without wind is out even when another check has failed"
+assert e.airy(calm, [2000]) == [2000] and e.airy(no_wind, [2000]) == [], "and so is a winter without wind"
+assert list(e.gaps({2000: {i((12, 20)): (25, 0, [dict.fromkeys(e.s.CHECKS, True) | {"Calm": False}]), i((2, 1)): (25, 3, [dict.fromkeys(e.s.CHECKS, True)])}}))[0] == "Calm"
 part = dict(days)
 del part[start - D1]
 assert e.trips(part, calm, [2000])[1] == [start], "the morning before is needed for Fresh"

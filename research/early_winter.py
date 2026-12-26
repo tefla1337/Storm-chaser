@@ -26,6 +26,7 @@ OLD, NEW = tuple(range(1957, 2004)), c.WINTERS
 EVENING = 1986                                     # from this winter on the observer read in the evening
 EARLY, WAIT = (1, 10), (2, 15)                     # the first morning that is no longer early; the date section 40 found worth waiting for
 DROP, GAIN = .10, .25                              # share of trips; good days a winter
+AIRY = .85                                         # share of a winter's soundings that must hold both temperature and wind
 STRETCHES = (((12, 15), (1, 10)), ((1, 10), (2, 3)), ((2, 3), (3, 7)), ((3, 7), (4, 11)))
 MISSING = (np.nan, np.nan)
 
@@ -67,7 +68,7 @@ def trips(days, air, winters):
         for d, (v, _) in c.trips(c.on_offer({"Alta": days}, w, 3, None, ("Alta",))).items():
             near = {d + D1 * i: (days[d + D1 * i], np.nan) for i in range(-2, 3) if d + D1 * i in days}
             x = [s.checks(near, air, d + D1 * i, True) for i in range(3)]
-            if any(y is None or y["good"] is None for y in x):
+            if any(y is None or y[k] is None for y in x for k in s.CHECKS):      # any check, or bad trips would stay where good ones drop
                 out += [d] * (v >= q.SMALLEST)
             else:
                 have[w][c.at(w, d)] = (v, sum(y["good"] for y in x), x)
@@ -111,6 +112,16 @@ def whole(days, winters):
     return [w for w in winters if c.long_enough(days, w, .90)]
 
 
+def airy(air, winters):
+    """The winters whose balloon has temperature and wind at 700 mb often enough, Dec 15 to Apr 10, 5 am and 5 pm."""
+    out = []
+    for w in winters:
+        a, n = c.date(w, c.FIRST), (c.date(w, c.LAST) - c.date(w, c.FIRST)).days + 1
+        v = [air(s.utc(a + D1 * i, h)) for i in range(n) for h in (0, 12)]
+        out += [w] * bool(np.mean([not np.isnan(x).any() for x in v]) >= AIRY)
+    return out
+
+
 def load(data):
     snow, _ = c.load(data)
     old, _, k = c.old_snow(data, snow)
@@ -128,6 +139,13 @@ def table(have):
     return out
 
 
+def gaps(have):
+    """{check: points more often failed on the days of early trips than of later ones}, largest first."""
+    e, l = ([y for *_, z in big(have, *k) for y in z] for k in ((c.FIRST, EARLY), (EARLY, (4, 11))))
+    x = {k: round(100 * float(np.mean([not y[k] for y in e]) - np.mean([not y[k] for y in l]))) for k in s.CHECKS}
+    return dict(sorted(x.items(), key=lambda z: -z[1]))
+
+
 def show(name, have, full):
     d, w = drop(have), waited({y: have[y] for y in full})
     pct = " to ".join(f"{100 * x:+.0f}" for x in d[1:])
@@ -141,7 +159,8 @@ def show(name, have, full):
 def tries(data, n=400):
     """Older winters' real trips with scores drawn from the newer winters' trips: within 20 days of the same date (the pattern is real), or from any date (it is not)."""
     _, old, _, air = load(data)
-    have, full = trips(old, air, OLD)[0], whole(old, OLD)
+    ws = airy(air, OLD)
+    have, full = trips(old, air, ws)[0], whole(old, ws)
     pool = [(i, t[1]) for x in trips(old, air, NEW)[0].values() for i, t in x.items() if t[0] >= q.SMALLEST]
     rng = np.random.default_rng(42)
     for name, near in (("the pattern is as strong as in the newer winters", 20), ("no pattern", 999)):
@@ -163,19 +182,21 @@ def main(argv):
     if argv[0] == "tries":
         return tries(data)
     stake, old, k, air = load(data)
+    ws = airy(air, OLD)
     if argv[0] == "check":
         for name, days in (("Newer winters, the stake's snow", stake), ("Newer winters, the observer's snow", old)):
             have, out = trips(days, air, NEW)
             show(f"{name} ({len(out)} trips left out)", have, whole(days, NEW))
-        have, out = trips(old, air, OLD)
+        have, out = trips(old, air, ws)
         n = [len(big(have, *x)) for x in ((c.FIRST, EARLY), (EARLY, (4, 11)))]
         print(f"\nOlder winters: factor {k:.2f}; trips of 20\"+ that can be scored: {n[0]} early, {n[1]} later; left out {len(out)}; "
-              f"winters with 90% of their days: {len(whole(old, OLD))} of {len(OLD)}")
+              f"winters with 90% of their days: {len(whole(old, ws))} of {len(ws)}; no wind in {', '.join(str(w) for w in OLD if w not in ws)}")
         return None
-    have, _ = trips(old, air, OLD)
-    show("The test: winters 1957-58 to 2003-04", have, whole(old, OLD))
-    for name, ws in (("Morning readings, to 1985-86 (description)", [w for w in OLD if w < EVENING]), ("Evening readings, from 1986-87 (description)", [w for w in OLD if w >= EVENING])):
-        show(name, {w: have[w] for w in ws}, whole(old, ws))
+    have, _ = trips(old, air, ws)
+    show("The test: winters 1957-58 to 2003-04", have, whole(old, ws))
+    print(f"- What fails more often early, points: {gaps(have)}")
+    for name, some in (("Morning readings, to 1985-86 (description)", [w for w in ws if w < EVENING]), ("Evening readings, from 1986-87 (description)", [w for w in ws if w >= EVENING])):
+        show(name, {w: have[w] for w in some}, whole(old, some))
     return None
 
 
