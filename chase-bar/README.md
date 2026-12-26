@@ -22,6 +22,6 @@
 - `raob-1957-2003.csv.gz`: Salt Lake City's balloon (KSLC, Iowa State), 600 to 760 mb, Dec 10 to Apr 17 of 47 winters; hardly any wind in 1970-71 to 1972-73.
 - To rerun, the DATA folder above plus the balloons: unpack that file into `DATA/old-raob/` as one csv, or `python3 research/early_winter.py pull DATA` (five minutes). Then `python3 research/early_winter.py score DATA --reviewed`, seconds.
 
-# Past winters played chase by chase (research/PLAN.md section 47)
+# Past winters played chase by chase (research/PLAN.md section 48; section 47 in commits up to 8eaaf02)
 - `winter-replay.md` and `our-start-vs-plain.md`: one run each at Storm-chaser 8e2522d. `recognize.md`: ten unnamed storms put to ten fresh Claude sessions. Reading: `research/backtest.md`, "Past winters played chase by chase". `after-winter-replay.py`, `.txt`: written after it; descriptions only.
 - To rerun, the DATA folder above with this branch's `chase-bar/reforecast` as `reforecast/`, `storm-ski/` and `rendezvous-bowl/`: `python3 research/winter_replay.py score DATA OUT.md --reviewed`, half a minute. For `start`, add `our-start/` and `backtest/obs/` (this branch) and RUNS, a checkout of `runs-2026-27`; seconds.

@@ -1,6 +1,6 @@
 # Past winters played on the forecasts of the time
 
-Rules: `research/PLAN.md` section 47. Script: `research/winter_replay.py`. Good ski days a winter; a chase is three set mornings.
+Rules: `research/PLAN.md` section 48. Script: `research/winter_replay.py`. Good ski days a winter; a chase is three set mornings.
 
 **Alta, two chases, every date: Not shown.** Its lead over the first good storms: +0.38 good days a winter (99% -0.24 to +1.00), ahead in 8, level in 10, behind in 3.
 Over waiting until Jan 14: +0.33. Over holding out for size: +0.52. Both places on one yardstick, over the first good storms: +0.48. **Offered** as a way to choose chases.

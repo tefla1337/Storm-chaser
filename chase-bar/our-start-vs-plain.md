@@ -1,6 +1,6 @@
 # Where our storm total starts, against the plain ensemble average
 
-Rules: `research/PLAN.md` section 47, part 2. Three mornings, the first one three days after the run; six winters; inches at the Collins stake and Rendezvous Bowl. 95% ranges.
+Rules: `research/PLAN.md` section 48, part 2. Three mornings, the first one three days after the run; six winters; inches at the Collins stake and Rendezvous Bowl. 95% ranges.
 
 | Place | Reading | Average miss, plain / ours | Ours smaller by | Winters ours was closer | Reports above plain / ours | Over what fell, plain / ours | Totals / blocks |
 |---|---|---|---|---|---|---|---|

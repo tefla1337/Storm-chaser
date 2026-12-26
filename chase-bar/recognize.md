@@ -1,4 +1,4 @@
-# Ten unnamed storms: does Claude recognize them? (research/PLAN.md section 47, part 3)
+# Ten unnamed storms: does Claude recognize them? (research/PLAN.md section 48, part 3)
 
 One fresh Claude Opus 5.6 session a storm, Dec 26 2026, numbers only, no tools used (0 tool calls in each). Packets: `winter_replay.py packets` at Storm-chaser 8e2522d.
 
