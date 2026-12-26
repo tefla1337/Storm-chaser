@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Offline checks for pipeline/fam_total.py. No network, no pytest: python3 pipeline/test_fam_total.py (exits 1 on a failure)."""
+"""Offline checks for pipeline/fam_total.py. Needs numpy; no network, no pytest: python3 pipeline/test_fam_total.py (exits 1 on a failure)."""
 import contextlib
 import datetime as dt
 import io
@@ -10,6 +10,7 @@ import tempfile
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+import app_radar as ar  # noqa: E402
 import fam_total as ft  # noqa: E402
 
 NOW = dt.datetime(2026, 12, 22, 17, tzinfo=dt.timezone.utc)   # 10 am MST
@@ -29,7 +30,7 @@ def saved(run, ecmwf=EC, gefs=GE, shared=(), missing=(), lat=43.587, **kw):
             **kw}
 
 
-def run(*files, first="2026-12-24", last="2026-12-25", site="JHRV", now=NOW, text=None, lines=None):
+def run(*files, first="2026-12-24", last="2026-12-25", site="JHRV", now=NOW, text=None, lines=None, charts=()):
     """(exit code, stdout, stderr) with these files saved; nothing else may appear in the folder."""
     with tempfile.TemporaryDirectory() as t:
         d = pathlib.Path(t) / "utah" / f"{ft.uf.SITES.get(site, 'x')}-fam"
@@ -42,6 +43,9 @@ def run(*files, first="2026-12-24", last="2026-12-25", site="JHRV", now=NOW, tex
         if text:
             (d.parent / "alta").mkdir()
             (d.parent / "alta" / f"{text['run']}.json").write_text(json.dumps(text))
+        for f, j in charts:
+            (d.parent.parent / "snow15" / f).mkdir(parents=True, exist_ok=True)
+            (d.parent.parent / "snow15" / f / f"{j['run']}.json").write_text(json.dumps(j))
         before, out, err = sorted(pathlib.Path(t).rglob("*")), io.StringIO(), io.StringIO()
         with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
             code = ft.main([site, first, last, "--runs", t], now)
@@ -271,6 +275,124 @@ def test_alta_start():
     at = lambda e, g, line=None: ft.split_check(fam(e, g), "CLN", 3, 3, line)  # noqa: E731
     assert "start the most likely at Alta's start below, never" in at((6.0, 6.0), (12.0, 12.0), "x") and "start the most likely at the middle, never" in at((6.0, 6.0), (12.0, 12.0))
     assert "start at Alta's start below" in at((5.0, 8.0), (10.0, 10.0), "x") and "no middle" in at((5.0, 8.0), (10.0, 10.0)), "one answer, not two"
+
+
+JAN = dt.datetime(2027, 1, 1, 17, tzinfo=dt.timezone.utc)      # 10 am MST
+
+
+def chart(water, c, run="2027010100", steps=60, corrected=True):
+    """One saved 15-day chart run at Alta: `water` inches every 6 h at `c` C 400 m above the stake (or one for each step), made into snow as app_radar.py does; two members, a fifth either side."""
+    each = lambda x: x if isinstance(x, list) else [x] * steps  # noqa: E731
+    snow, wet = [0.0], [0.0]
+    for i, (w, t) in enumerate(zip(each(water), each(c))):
+        by = 1 if not corrected else ar.NEAR["CLN"][1] * float(ar.bend("CLN", t)) if 6 * i + 6 <= ar.NEAR["CLN"][0] else ar.TRIM["CLN"]
+        snow.append(snow[-1] + w * by * (t - ar.FIT[0]) / ar.FIT[1])
+        wet.append(wet[-1] + w)
+    return {"run": run, "every_h": 6, "sum": {"CLN": [[round(10 * k * x) for x in snow] for k in (.8, 1.2)]}, "water": {"CLN": [round(100 * x) for x in wet]},
+            **({"trim": {"CLN": ar.TRIM["CLN"]}, "bend": ar.bent()} if corrected else {})}
+
+
+def alta(*charts, first="2027-01-04", last="2027-01-05", now=JAN, gefs=(22, 22, 22, 22), missing=(), site="CLN"):
+    """What is printed at Alta. Utah's 00z run of now's day: European 7.0" and American 10.0" for the third and fourth mornings after it, 60 to 108 h in."""
+    j = saved(f"{now:%Y%m%d}00", [*EC, 11, 13, 13, 13], [*GE, *gefs], missing=missing)
+    text = {"run": j["run"], "tables": {"snow_total": {"times": j["times"], "rows": {"Min": [0] * 20, "Max": [99] * 20}}}}
+    code, out, err = run(j, first=first, last=last, site=site, now=now, text=text, charts=charts)
+    assert (code, err) == (0, ""), err
+    return out
+
+
+OLD = 'ALTA\'S START: 9", the middle of the two (8") raised by a tenth'
+NOT = "The 15-day chart isn't used for Alta's start: "
+
+
+def test_alta_starts_at_the_charts_middle():
+    eu, us = ("european", chart(.2, -10)), ("american", chart(.1, -10))
+    out = alta(eu, us)
+    # 60 to 84 h: 4 x 0.2" x 12.68 to 1 x 0.94 x 0.971 (the bend at -10 C) = 9.3"; 84 to 108 h: 4 x 0.2" x 12.68 x 0.9 = 9.1"
+    assert 'ALTA\'S START: 14", the middle of the 15-day chart\'s European (18.4") and American (9.2") averages for these mornings, split or not (00z Fri 1/1 run; about -10.' in out, out
+    assert "raised by a tenth" not in out and NOT not in out and 'European ensemble 7", American 10"' in out and "Split check: no split." in out, "one start; Utah's lines as drawn\n" + out
+    assert "ALTA'S START: 14\"" in alta(eu, us, missing=[9]), "a Utah family without a figure doesn't stop it"
+    out = alta(eu, us, gefs=(30, 30, 30, 30))
+    assert "SPLIT: the middle of the two is 12\". Give both families; start the most likely at Alta's start below, never" in out and "ALTA'S START: 14\"" in out, out
+    fam = {"ecmwf": {"total": (5.0, 8.0)}, "gefs": {"total": (10.0, 10.0)}}
+    assert ft.split_check(fam, "CLN", 3, 3, "x", True).endswith("start at Alta's start below.") and ft.split_check(fam, "CLN", 3, 3, "x").endswith("below, whose middle is a range.")
+
+
+def test_a_warm_storm_at_alta_starts_as_before():
+    warm = ("european", chart(.2, -5)), ("american", chart(.2, -5))
+    out = alta(*warm)
+    assert OLD in out and NOT + "a warm storm, where it reads high: about -5." in out and "00z Fri 1/1 run" in out, out
+    assert out.replace(out[out.index("  " + NOT):out.index("  Same mornings")], "") == alta().replace("  " + NOT + "no saved run from the last 48 h holds these mornings for both the European and the American.\n", "")
+    out = alta(*((f, chart(.2, -5, "2027120100")) for f in ft.CHART), first="2027-12-04", last="2027-12-05", now=JAN.replace(month=12))
+    assert "ALTA'S START" not in out and "Split check: no split." in out and NOT + "a warm storm" in out, "before January 1 there is no tenth\n" + out
+    for eu, us, start in ((.3, .1, 1), (.1, .3, 0)):          # -12 and -4.5 C, by water: -10.1 and -6.4
+        assert ("the 15-day chart's European (" in alta(("european", chart(eu, -12)), ("american", chart(us, -4.5)))) == bool(start), "both families together, by water"
+
+
+def test_the_charts_temperature_in_the_bends_hours():
+    for c in (-14, -10, -7.5, -5, 0):
+        for j in (chart(.5, c), chart(.5, c, corrected=False)):       # a run saved before the corrections has neither
+            snow, water = [sum(x) / 20 for x in zip(*j["sum"]["CLN"])], [x / 100 for x in j["water"]["CLN"]]
+            read = ft.warmth(snow, water, j.get("trim", {}).get("CLN", 1), j["bend"]["CLN"] if "bend" in j else [[0, 1], [1, 1], 0, 1], 6)
+            assert max(abs(x - c) for x in read) < .3, (c, read)
+    early = [.3] * 14 + [0] * 46                                      # all of it inside the first 84 h, at -7.5 C: with the flat 10% undone instead it would read -6.2, warm
+    assert "of the 15-day chart's" in alta(*((f, chart(early, -7.5)) for f in ft.CHART))
+    assert NOT + "a warm storm" in alta(*((f, chart(early, -6.5)) for f in ft.CHART))
+
+
+def test_the_chart_starts_with_the_morning_of_january_4():
+    both = ("european", chart(.2, -10)), ("american", chart(.1, -10))
+    assert ft.CHART_FROM == dt.date(2027, 1, 4)
+    out = alta(*((f, j | {"run": "2026123100"}) for f, j in both), first="2027-01-03", last="2027-01-04", now=JAN - dt.timedelta(days=1))
+    assert OLD in out and out == alta(first="2027-01-03", last="2027-01-04", now=JAN - dt.timedelta(days=1)), "what was printed before, and nothing more"
+    was, ft.chart = ft.chart, lambda *a: ("2027010100", {"european": 12.0, "american": 8.0}, -10.0)
+    try:
+        start = lambda y, m, d, site="CLN", lead=3, n=3: ft.chart_start(None, site, dt.date(y, m, d), lead, n, None, JAN)  # noqa: E731
+        for day, ok in (((2027, 1, 3), 0), ((2027, 1, 4), 1), ((2027, 4, 10), 1), ((2027, 4, 11), 0), ((2027, 11, 17), 0), ((2027, 11, 18), 1), ((2028, 1, 1), 1)):
+            assert bool(start(*day)[0]) == bool(ok) and start(*day)[1] is None, day
+        for lead, n, ok in ((2, 3, 0), (3, 1, 0), (3, 4, 0), (7, 3, 1), (8, 3, 0), (8, 2, 1), (9, 2, 0)):
+            assert start(2027, 1, 9, lead=lead, n=n) != (None, None) if ok else start(2027, 1, 9, lead=lead, n=n) == (None, None), (lead, n)
+        assert start(2027, 1, 9, "JHRV") == (None, None), "Alta only"
+    finally:
+        ft.chart = was
+
+
+def test_when_the_chart_is_not_used_a_line_says_why():
+    none = NOT + "no saved run from the last 48 h holds these mornings for both the European and the American."
+    eu, us = ("european", chart(.2, -10)), ("american", chart(.1, -10))
+    out = alta(("european", chart(.05, -10)), ("american", chart(.05, -10)))
+    assert OLD in out and NOT + 'its middle is 4.6", under 5" (00z Fri 1/1 run).' in out, out
+    cut = {**us[1], "sum": {"CLN": [x[:18] for x in us[1]["sum"]["CLN"]]}, "water": {"CLN": us[1]["water"]["CLN"][:18]}}      # to hour 102
+    for what, files in (("nothing saved", ()), ("one family", (eu,)), ("the other", (us,)), ("too short", (eu, ("american", cut))), ("not Alta's", (eu, ("american", us[1] | {"sum": {}}))), ("broken", (eu, ("american", us[1] | {"trim": None}))), ("no steps", (eu, ("american", us[1] | {"every_h": 0}))),
+                        ("48 h and more old", [(f, chart(.2, -10, "2026123012")) for f in ft.CHART]), ("after now", [(f, chart(.2, -10, "2027010200")) for f in ft.CHART])):
+        out = alta(*files)
+        assert OLD in out and none in out, what + "\n" + out
+    older = [(f, chart(.2, -10, "2026123112")) for f in ft.CHART]                                                    # 29 h old: 72 to 120 h of it, and both have it
+    assert "ALTA'S START: 18\"" in (out := alta(eu, *older)) and "12z Thu 12/31 run;" in out, "the newest run both have\n" + out
+    assert "ALTA'S START: 14\"" in (out := alta(eu, us, *older)) and "(00z Fri 1/1 run;" in out, "the newest\n" + out
+    assert "12z Thu 12/31 run, STALE, 33 h old;" in alta(eu, *older, now=JAN + dt.timedelta(hours=4))
+    with tempfile.TemporaryDirectory() as t:
+        for f, j in (eu, us):
+            (pathlib.Path(t) / "snow15" / f).mkdir(parents=True)
+            (pathlib.Path(t) / "snow15" / f / f"{j['run']}.json").write_text(json.dumps(j))
+        for before, ok in ((0, 1), (6, 0)):
+            t0 = ft.run_time("2027010100")
+            assert bool(ft.chart(pathlib.Path(t), (t0 - dt.timedelta(hours=before), t0 + dt.timedelta(hours=48)), JAN)) == bool(ok), "a run that began after the window starts"
+
+
+def test_without_numpy_the_rest_still_prints():
+    files = [(f, chart(.2, -10)) for f in ft.CHART]
+    held, sys.modules["numpy"] = sys.modules.get("numpy"), None
+    try:
+        out = alta(*files)
+    finally:
+        sys.modules["numpy"] = held
+    assert OLD in out and NOT + "import of numpy" in out and "pip install numpy" in out, out
+
+
+def test_no_other_site_reads_the_chart():
+    both = [(f, chart(.2, -10) | {k: dict.fromkeys(("CLN", "JHRV"), chart(.2, -10)[k]["CLN"]) for k in ("sum", "water")}) for f in ft.CHART]
+    assert "chart" not in (out := alta(*both, site="JHRV")) and out == alta(site="JHRV"), out
 
 
 def test_split_line_is_printed_and_counts_from_the_run():

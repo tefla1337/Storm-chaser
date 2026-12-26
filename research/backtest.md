@@ -4094,3 +4094,855 @@ The two mistakes cancel: a rise overshoots, and the grid runs dry at these gauge
 **What would reopen it:** a winter of 50r1 runs on this page's rules, or a map that corrects the grid for its dryness, since then a rise would overshoot.
 
 Tables, the runs' hourly water, coverage and the check against ECMWF's own files: `research-data`, `newest-run/`. Scripts: `pipeline/run_archive.py`, `pipeline/run_score.py`.
+
+## When is a storm good enough to spend a chase on? (PLAN §35; Dec 25 2026)
+
+**For Aybars: start picky and loosen up.** With two chases left, hold out for about 24 inches expected in the best three mornings around New Year's, 22 in early February, 20 in late February and 17 by the second week of March. One chase left, ask for more; three, for less (table below).
+On your open dates every one of the last 22 winters still had at least two trips of 20"+ to come in mid-January and in early February, so a decent storm passed up that early was never the last chance. How snowy the winter has been so far showed no help; go by the date and the chases left.
+**How sure:** when a storm's size is known, this clearly beat taking the first 20" trip, on 21 older winters that had no part in making it (its bars then sit higher, 32" at New Year's). When the size is only a forecast, how much of that is left isn't settled: little or none in simulations, depending on how the forecast misses are made up, and a lead in six winters of real forecasts that comes from three of them. No single number to go at came out of this either.
+**Tested since on 18 more winters of real forecasts** (last section, PLAN §37): with two chases 2.8 inches of worth a winter ahead of going at the first 20", not shown.
+**Nothing changes by itself.** One proposal, at the end; Aybars took it on Dec 25.
+
+Rules were fixed before any result (0ed2a85, revised after review in 33ca344; the older winters' part in 51c57c8, after the first result and before the second). Snow at Alta's Collins stake and Jackson's Rendezvous Bowl. A trip is three report mornings in a row. Its worth is the inches above 12, so a 30" trip counts 18, and the tables add up all the chases of a winter.
+**Expected** means the average of the European and American ensembles three days ahead, at the place's own snow factor, trimmed for how far such calls ran high (about 2" + 0.84 × the call).
+
+**1. Does being picky pay?** *Two chases, worth a winter:*
+
+| Way of choosing | 22 newer winters (2004-05 on), sizes known | 21 older winters, bars from the newer ones, sizes known | Newer / older in a simulation, sizes only forecast (*description*) |
+|---|---|---|---|
+| Best in hindsight | 58 | 70 | |
+| Falling bar (the number to hold out for: it drops as the winter runs out, and is higher with fewer chases left) | 48 | 62 | 36.5 / 44.1 |
+| One fixed bar | 46 | 57 | 34.2 / 41.3 |
+| First good one, 20"+ | 40 | 48 | 35.7 / 44.3 |
+| **Falling bar over the first good one** | +8.1 (99%: -0.1 to +15.8) | **+14.3 (95%: +8.1 to +20.5)** | +0.8 (99%: -2.8 to +4.7) / -0.2 (95%: -3.6 to +3.1) |
+| **Reading** | **Not shown**, by a tenth of an inch | **The falling bar is better than both simple ways** | none |
+
+- *Finding:* **with sizes known, holding out early pays:** in the older winters about 14 inches of worth over going at the first 20, and about 5 over one fixed bar (+1.2 to +8.8). Those winters set none of the bars, and their reading stands in for the first, as §35 fixed beforehand. With one chase they read the same; with three, better than the first good one only.
+- *Description:* **with sizes only forecast, in the simulation, most of that gain disappears.** Real forecasts exist for six winters, so the other 37 got misses drawn from those six. Another fair way of drawing them, the reviewer's, left the falling bar about 5 ahead in the older winters (4.7 to 5.8 over four tries). So this column rests on how the misses are drawn.
+- *Description, after the look:* **the six winters on their real forecasts,** played day by day with nothing known ahead. The falling bar matched or beat every single number, but thinly: against going at 20 it was ahead in three winters, level in two and behind in one, and its lead over 22, the best single number, came from one winter. Six winters can't settle it:
+
+| Worth a winter, 2 chases | Falling bar | Go at 14" | 16" | 18" | 20" | 22" | 24" | 26" | 28" | 30" | 34" |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Six winters, real forecasts | **35** | 22 | 19 | 20 | 23 | 32 | 28 | 30 | 24 | 30 | 18 |
+| All 43 winters, simulation | **40** | 35 | 37 | 39 | 40 | 40 | 37 | 33 | 26 | 23 | 12 |
+
+  With one chase the falling bar got 20 on real forecasts (single numbers 15 to 20), with three 50 (18 to 50).
+
+**2. Does the winter so far say what is ahead?** *Not shown.* Snow to Feb 1 against the two best trips still ahead: rank correlation +0.24 (-0.19 to +0.60) over 22 winters, +0.29 (-0.04 to +0.58) at the Bowl alone over 41. To Jan 1: about 0 in both. A mild link could be hiding there, since the test misses one two times in three. Moving the bar by it showed no gain (-0.6, 99%: -5.1 to +3.5).
+**Even being told on Dec 15 how snowy the whole winter would be showed no gain at two chases** (-0.1, 99%: -5.0 to +4.6; +2.8 at three, -1.5 to +6.8). *Description:* rich winters had bigger storms, but by less than their totals suggest:
+
+| Winters by their whole total | Total over usual | Biggest trip (range) | Second | Third |
+|---|---|---|---|---|
+| Seven leanest | 0.73 | 40" (30 to 50) | 32" | 29" |
+| Eight in the middle | 1.00 | 47" (30 to 67) | 38" | 33" |
+| Seven snowiest | 1.29 | 49" (36 to 64) | 41" | 38" |
+
+So a lean winter lowers what "one of the best" means by about 9 inches, and its best is still a big storm. In 2025-26, the lean one, the best was 47" from Feb 17.
+
+**3. A decent storm close by, a bigger one behind it.** *Counts only:* it came up 17 times in six winters, under the 20 the rules asked for, so what happened was not read. NOAA's older reforecasts (2000 to 2019) could settle it.
+
+**4. How good the size forecast is, 3 days out** (*description;* six winters, 670 days). On the 124 days that expected 20"+, 27" fell on average, 20"+ on 69% of them and under a foot on 9%. Of the falling bar's 12 chases on real forecasts, 8 brought 24" or more and three flopped (16, 10 and 4.5").
+In two of those the water came, 2.2" and 1.5", but in little snow (16" and 4.5"): warm, dense storms. These forecasts carry no temperature. Ours do.
+With two chases, not knowing a storm's size three days out cost about as much as not knowing the rest of the winter, or more: 58 in hindsight, 48 with sizes known, 36 with sizes forecast (older winters 70, 62, 44; simulated misses).
+
+**5. The smaller storms** (*description*). Judged only by how light the snow was, a smaller storm was rarely the winter's best: Alta's best light-snow trip was outside its three biggest in 2 of 22 winters. But light snow (10% density or less) is a stand-in. It says nothing on wind, warmth on the ski day or what was open, which is what Aybars described. The measure in §34 will be run here when its storm list exists.
+Trips of 20"+ came about six times a winter counting both places, so with two or three chases there is room to turn one down for its quality.
+
+**6. Aybars's three out-of-state chases on file** (*description*).
+
+| Chase | Best three mornings | How it ranked that winter | Bar that day, two chases left (for the forecast) | |
+|---|---|---|---|---|
+| Utah, Jan 2024 | 47" from Jan 13 | The biggest | 24" | The size was right; wind, roads and closed terrain were the trouble |
+| Jackson, Feb 2025 | 19" from Feb 2 (one morning of the week missing) | Ten were bigger. One was the same storm caught a day sooner (28" from Feb 1); another, 41" at Jackson, began Feb 16 | 23" | Short on size alone |
+| Utah, Apr 2026 | 28" from Apr 1 | Fourth | 14" | A good one, taken late, when little was left to wait for |
+
+**7. What a trip has to be expected to bring, and what is usually still to come,** on this winter's open dates (22 newer winters; sizes counted after the fact):
+
+| First morning | 1 chase left | 2 left | 3 left | 20"+ trips still to come, average | Winters with two or more | Winters with a 30"+ |
+|---|---|---|---|---|---|---|
+| Dec 27 | 29" | **24"** | 21" | 5.1 | 22 of 22 | 20 of 22 |
+| Jan 14 | 28" | **22"** | 19" | 3.8 | 22 | 19 |
+| Feb 3 | 27" | **22"** | 19" | 3.5 | 22 | 19 |
+| Feb 22 | 25" | **20"** | 17" | 3.0 | 20 | 18 |
+| Mar 8 | 23" | **17"** | 14" | 2.0 | 14 | 14 |
+| Mar 22 | 21" | **16"** | 15" | 1.3 | 9 | 9 |
+| Apr 5 | 15" | **14"** | 14" | 0.4 | 0 | 4 |
+
+The older winters had as many trips to come: with every date open, 4.7 of 20"+ from Jan 14 against 5.0, two or more in all of them.
+
+**What could still be wrong**
+- **Inches only.** Nothing here says a 20" storm skied well.
+- **Every way but the day-by-day run is told two things** a skier isn't: which of the two places got more, and that nothing bigger starts in the next four days.
+- **The bars are for the two ensembles' average,** not our own number. A sharper forecast three days out would push them up: with sizes known, the two-chase bar at New Year's is 32".
+- **The older winters' Alta** is another observer, 950 feet lower, times 1.22. With no factor the falling bar still beats the first good one (+10.1, +3.4 to +16.8) but not one fixed bar (+1.1, -4.2 to +6.7).
+- That observer read in the evening from 1986-87 on, so those days belong to the next morning's report. The first run had them a day early; the reviewer caught it, and the rerun (these numbers) reads the same.
+- December's thin base and April's sun are not in it. The Bowl's day ends about 11 am, Alta's at 4 am.
+
+**A count from another thread, checked:** Alta did not get 24" in four days "about 8 times a winter". As separate storms (the best four mornings, nothing bigger within six days) it was 4 to 8 a winter over the last seven, 5.4 on average; the reviewer's ways of separating storms gave 4.9 to 7.3. That each of those winters had two or more at 12 to 1 or lighter after Jan 3 holds.
+
+**Proposal (Aybars: yes, as one sentence, Dec 25).** At WATCH or higher for a Tier 1 or 2 trip to Utah or Jackson, the rarity talk gains one sentence from the table in part 7: what a trip has had to be expected to bring from that date with the chases left, beside what the two ensembles' trimmed average expects (that is what the table was made from, not our own number), and how many 20"+ trips are usually still to come.
+It is a number to talk with, never a pass mark (`DECISIONS.md`, Dec 17), said with the note that on forecasts its edge isn't settled (18 more winters: 2.8 inches of worth a winter ahead, not shown). The rarity marks stay, and a smaller storm that looks better on quality, timing or open terrain can still be the one.
+`pipeline/hold_out.py` prints it, without the ensembles' amount for the trip: that would be one more snow total beside our own and the chart's, all different (Dec 26). The table is in the two ensembles' trimmed average, not our own number, so ours beside it is only a rough guide. How a trip is measured the table's way, for a check: the trim was fitted three days ahead; looked at afterward for each of 4 to 9 days, it gives an answer within about an inch and a half for calls up to 30" (`chase_bar.py live`). Above that a straight trim runs high: trips called 30" and up, 37" on average, brought 28 to 30" on average. Its snow per inch of water is an average storm's: a warm storm reads too high in it.
+
+Tables and the script of the closer look: `research-data`, `chase-bar/`. Scripts: `research/chase_bar.py`, `pipeline/test_chase_bar.py`.
+
+## What very long range signals say about our storms (PLAN §36; Dec 26 2026)
+
+**For Aybars: one signal leans, and it's El Niño, against Colorado's I-70 divide and Steamboat, before March.** They have caught less water from mid-December to the end of February the stronger the El Niño, in both halves of the last 47 winters and again in 28 and 29 older ones. It shows more in the total than in the odds of a big storm: on the divide 35% in any two weeks in El Niño winters against 40% in all winters, at Steamboat 44% against 45%.
+**Nothing else passed or leaned.** Of the other 42 tests (PDO, NAO, PNA, MJO, polar vortex, stratospheric warmings, the winter so far, the last two weeks' water, and El Niño elsewhere) 15 rule a useful gap out and 27 can't tell.
+**What to use instead when the question is "take it or wait":** the usual odds. A big storm (about 20" at Alta) lands in 4 of 10 two-week windows. A wet or dry fortnight before moves that a little at most: 7 points between the two, the four places averaged (1 to 12).
+
+Ten signals and how warm it snows, at four places: 44 tests. 47 winters (1979-80 to 2025-26), water at mountain gauges. Rules fixed at d6f10db, reviewed twice and changed at 1db12dd and 4bba9e5, all before any result; Alta's gauge corrected at f98722e, after a first reading (below).
+**The number is a gap:** points of big-storm odds in a two-week window, the signal's high third of winters or days less its low third, with its 95% range. 15 was set as enough to matter to a plan.
+
+| Signal, and what it is asked about | Alta | Jackson | I-70 divide | Steamboat |
+|---|---|---|---|---|
+| **El Niño, Dec 15 to end of Feb** | -2 (-17 to +13) | -16 (-32 to -1) | **-12 (-27 to +3), a lean** | **-11 (-27 to +6), a lean** |
+| El Niño, Mar 1 to Apr 15 | -10 (-32 to +13) | -9 (-28 to +10) | +1 (-17 to +19) | -9 (-29 to +13) |
+| PDO, what it adds to El Niño | -6 (-20 to +8) | +7 (-4 to +19) | 0 (-12 to +12) * | -6 (-20 to +7) |
+| Winter so far (Nov 1 to Dec 14) | +4 (-11 to +19) | -2 (-12 to +10) * | +10 (-1 to +20) | -7 (-20 to +7) |
+| MJO, days 15 to 28 | -2 (-19 to +8) | -3 (-20 to +11) | +8 (-5 to +18) | +11 (-2 to +21) |
+| NAO, days 15 to 28 | -10 (-20 to +1) | +4 (-6 to +12) * | -1 (-11 to +9) * | +1 (-10 to +11) * |
+| PNA, days 15 to 28 | -2 (-12 to +9) * | +3 (-6 to +11) * | -4 (-14 to +6) * | -7 (-18 to +5) |
+| Polar vortex strength, days 15 to 28 | 0 (-12 to +11) * | +4 (-6 to +14) * | 0 (-11 to +11) * | -3 (-16 to +9) |
+| Last 14 days' water, days 15 to 28 | +6 (-2 to +15) * | +5 (-5 to +14) * | +6 (-4 to +16) | +10 (0 to +19) |
+| Stratospheric warming, days 15 to 42 (28 events) | 0 (-16 to +16) | +6 (-7 to +18) | -1 (-16 to +16) | -1 (-15 to +13) |
+| El Niño and storm-day temperature, °F (3 matters) | +0.6 (-1.0 to +2.0) * | +2.0 (-0.1 to +4.3) | -0.8 (-2.1 to +0.6) * | +1.4 (-0.7 to +3.4) |
+
+\* *No useful help:* the whole range is inside 15 points (3°F). No mark: *not decided*, a range too wide to rule a useful gap in or out. For El Niño, the PDO and the winter so far that was the likely answer from the start, since each winter counts once. Nothing passed the line that counts all 44 tests; the nearest was the NAO at Alta (0.19).
+
+**El Niño** (*finding* that it leans, by the rule set before; the sizes are *description*)
+- Water from Dec 15 to end of February goes down as El Niño goes up: correlation -0.33 on the divide (p 0.022 alone) and -0.30 at Steamboat (0.045). In the older winters, from 1950-51: -0.32 (0.09; 28 winters) and -0.39 (0.034; 29). Published work expected both. Leaving out any one winter keeps the direction; the worst case is p 0.05 on the divide (1991-92 left out) and 0.08 at Steamboat (1982-83 left out). Counting all 44 tests, neither passes (0.52 and 0.77), and luck gives a lean in about one reading of five.
+- **The big-storm odds** before March, by RONI at 0.5 either side: divide 35% in El Niño (14 winters), 39% in between, 44% in La Niña (17); Steamboat 44, 38 and 52%. So at Steamboat the gap is La Niña's gain more than El Niño's loss.
+- **March to mid-April doesn't share it** on the divide: a gap of +1, correlation +0.25 (p 0.094).
+- **Jackson** is "not decided" on the main reading. On all 76 winters it is drier in El Niño in both halves of the season (-13 points, -25 to -1; then -16, -30 to -2), a *description* that doesn't overrule the label.
+- **Alta** shows least: -3 points (-14 to +9) on 76 winters before March. Its storms weren't warmer either (+0.1°F, -1.3 to +1.4).
+
+**The five strong El Niños** (autumn RONI 1.5 or more: 1965-66, 1972-73, 1982-83, 1997-98, 2015-16; *description*, five winters):
+
+| Share of the gauge's usual water | Alta | Jackson | I-70 divide | Steamboat |
+|---|---|---|---|---|
+| Dec 15 to end of Feb, each | 91, 87, 105, 129, 97% | 79, 75, 106, 117, 90% | 60, 55, 86, 83, 85% | 46, 72, 67, 112, 102% |
+| average | 102% | 94% | **74%** | 80% |
+| Mar 1 to Apr 15, each | 22, 113, 179, 87, 81% | 65, 61, 123, 76, 101% | 51, 83, 139, 106, 140% | 40, 71, 119, 121, 131% |
+| average | 96% | 85% | 104% | 96% |
+| Big storms Jan 1 to Apr 15, average (usual) | 3.0 (3.5) | 2.8 (3.4) | 2.6 (3.7) | 2.8 (3.4) |
+
+Of all those averages only the divide's 74% is far out: 3% of random sets of five winters land as far from usual. Eight moderate El Niños averaged 77 to 79% before March at all four places.
+
+**Why forecasters talk about the PNA, and why it doesn't help here** (*description*). If the window's own PNA had been known, it would be the best thing on the page: a ridge over the West (positive) cut the odds by 26 points at Jackson, 16 at Alta and Steamboat, 11 on the divide. But last week's PNA says almost nothing about the one 15 to 28 days on (correlation 0.09; the NAO 0.21, and knowing the NAO wouldn't have helped).
+
+**The usual odds of a big storm wholly inside a two-week window** (*description*):
+
+| Place, 3-day water of a big storm | Window starts Dec 16 to 31 | January | February | March to Apr 2 |
+|---|---|---|---|---|
+| Alta, 2.1" | 44% | 38% | 41% | 41% |
+| Jackson, 1.3" | 51% | 47% | 40% | 35% |
+| I-70 divide, 0.8" | 39% | 40% | 39% | 44% |
+| Steamboat, 1.7" | 43% | 41% | 46% | 31% |
+
+From Jan 1 to Apr 15 Alta had 3.5 of them a winter on average; 77% of winters had two or more, 4% none.
+
+**The pass that wasn't, and a fault worth knowing about.** The first reading had one signal past every line: after a wet fortnight at Alta, big-storm odds 15 to 28 days on were 49% against 31%, a gap of 19 (9 to 28), and it held in the older winters. It was wrong.
+**Alta's observer (NOAA station USC00420072) caught about a third less water from 1986-87 to 2006-07.** Beside five mountain gauges nearby its winter water stands at 1.22 before, 0.74 during and 1.11 after. The new snow it reported stays level all along (0.94 to 1.08), as does Brighton's observer, so its snow over water reads 16.8 to 1 in those winters and 10.4 and 10.3 either side. Twenty-one low winters in a row look like a memory. With them raised to the neighbors' level (times 1.53) the gap is 6 (-2 to +15): no useful help. The same fix took "winter so far" at Alta from +21 to +4.
+A small true memory may be left: with the five mountain gauges in place of Alta's observer the gap is +10 (2 to 18), +13 (4 to 21) by the reviewer's way of averaging them, both *not decided* (*after the look*).
+Of the other labels at Alta, the polar vortex went from "not decided" to "no useful help", and on all 76 winters El Niño before March and the winter so far did too. No other place changed.
+**Don't take Alta's water or snow ratio from that record for those 21 winters.** Its snow inches are fine. Nothing on main reads the record apart from this test.
+
+**What could still be wrong**
+- "Not decided" is not "no effect". A true gap of 17 points from a daily signal was found at a single place 58% of the time in trials, and of 19 from El Niño 43%.
+- One or two gauges a place, and only three strong El Niños in the 47 winters. None had a PDO as negative as this autumn's.
+- The gauge fix came after a result was seen. It is one number, set from gauges alone, and it took a pass away.
+- It tests signals, not NOAA's outlooks or the models' weeks 3 and 4, and says nothing of wind.
+
+**This winter, as of Dec 26** (*description*). Autumn RONI +2.15, beside 1997's 2.22 and the 2.03 of 1982 and 2015; NOAA has it strong to very strong through March. The PDO was -1.8 over the same months; of the 13 El Niños at 1.0 or more since 1950 only 2023-24's was that low (-2.3), and that winter ran 1 to 25% above usual at the four places from mid-December to the end of February (Jackson the 1%). Through Dec 23 the divide has 74% of its usual water since Oct 1, Steamboat's Tower 78%, Jackson 103%; Alta has 133% through Dec 19 (113% since Nov 1). Much of that is autumn, before the Dec 15 start of the El Niño test.
+NOAA's January to March outlook (Dec 17) tilts the other way on the divide, 40% odds of a wet third against the usual 33%, with a bare tilt at Alta and Steamboat and none at Jackson. In the five strong El Niños the divide's January to March came to 50, 60, 109, 95 and 104% of usual, with January and February averaging 71% each and March 107%.
+
+**What is done with it:** nothing in the updates, the playbook or the app changes by this page. One line is offered to the updates' "Long range": in an El Niño this strong the I-70 divide and Steamboat lean dry through February, and on the divide the lean is gone by March. The other signals are worth a mention only when they explain a pattern the models already show.
+
+Rebuild: `research/longrange.py` (`now` prints this winter's shares, the strong El Niños by month and the odds by El Niño and La Niña). Both readings, the data and the rebuild note: `research-data`, `longrange/`.
+
+## Does the Total snow map read low at the Colorado resorts? (PLAN §33; Dec 26 2026)
+
+**For Aybars: yes, at all four, in both winters.** When the European run on that map showed a storm (3"+ in five days), this is what the resorts went on to report, against the map's inches at Utah's ratio:
+
+| Resort | Reported, for each 10" on the map | 95% range | 2024-25 / 2025-26 | Label |
+|---|---|---|---|---|
+| **Winter Park** | **17.5"** | 15 to 20 | 19 / 16 | Reads low |
+| **Copper** | **16"** | 14 to 18 | 19 / 14 | Reads low |
+| **Steamboat, mid-mountain** | **13.5"** | 12 to 15 | 14 / 13 | Reads low |
+| **A-Basin** | **13"** | 10.5 to 15 | 14 / 12 | Reads low |
+
+Each passed the line for a raise: with the factor from the other winter, the squared miss fell. So the factors are 1.75, 1.60, 1.35 and 1.30. Over the two winters together a raise puts the average right; a single winter's can still be up to 15% off. **It doesn't make one storm much surer:** a five-day total still missed by about 3.5 to 5.5" on average once corrected.
+
+**Detail** (306 runs, 00z; map and reports on the same mornings)
+
+| Resort | Storm R: each winter, both | Whole-season R: each winter, both (95%) | Squared miss as it is, then with the other winter's factor: 2024-25; 2025-26 | Average miss, the same | Mornings 6 to 10: R each winter |
+|---|---|---|---|---|---|
+| Copper | 1.89 / 1.39, 1.62 | 1.88 / 1.67, 1.77 (1.55 to 1.98) | 9.3" to 7.2"; 5.3" to **6.2"** | 6.9" to 5.3"; 3.7" to **4.8"** | 1.64 / 1.50 |
+| A-Basin | 1.43 / 1.16, 1.28 | 1.45 / 1.44, 1.45 (1.22 to 1.65) | 6.3" to 5.6"; 4.6" to **4.9"** | 4.6" to 4.1"; 3.5" to **4.1"** | 1.32 / 1.27 |
+| Winter Park | 1.91 / 1.61, 1.75 | 2.00 / 1.95, 1.97 (1.72 to 2.22) | 10.9" to 8.2"; 5.2" to 4.6" | 7.6" to 5.4"; 4.1" to 3.7" | 1.73 / 1.67 |
+| Steamboat | 1.39 / 1.30, 1.35 | 1.46 / 1.35, 1.41 (1.26 to 1.55) | 6.8" to 5.6"; 5.1" to 4.7" | 4.7" to 3.9"; 4.2" to 3.6" | 1.28 / 1.17 |
+
+- **The bold misses are the weak spot.** At Copper and A-Basin the first winter's factor was too big for the second, and made that winter worse. The line in §33 adds both winters up, and there the raise still wins.
+- **Past five days** the factor also lands nearer at Winter Park, Copper and A-Basin (mornings 6 to 10). At Steamboat it overshot in 2025-26 (1.35 against 1.17), just enough to fail, so there it stops at hour 132.
+- **The dates hold.** The run matched the reports best on their own date in every winter (0.74 to 0.86, against 0.31 or less a day off). That settles, for these four, that a report's date is the morning it was posted.
+- **Missing mornings are no worry:** none at Copper and Winter Park, 1 to 3 a winter at A-Basin, 7 and 15 of 153 at Steamboat. §33 expected a third.
+
+**Beside, no verdict**
+- **This fall, on the model version now live** (50r1, reports to Dec 15): Storm R 1.31 at Copper, 1.32 at A-Basin, 1.54 at Winter Park, 1.61 at Steamboat. Low at all four again; one month.
+- **Kuchera's ratio, the map's other button, runs closer here:** Storm R 1.39 / 1.03 at Copper, 1.02 / 0.81 at A-Basin, 1.45 / 1.26 at Winter Park, 1.00 / 0.93 at Steamboat. It makes more snow of each inch of water, which hides the short water. It isn't a better ratio for that.
+- R changes little with the day ahead, 1 to 5 (day 5 a bit higher), or from December to March alone. On runs of 6"+ it is about the same as on all storm runs (1.90 / 1.32, 1.44 / 1.18, 1.84 / 1.45, 1.40 / 1.27).
+
+*After the look, a description only:*
+- **By size** (both winters; the factors come from these same storms, so this flatters them). Five-day totals the corrected table would have called 3 to 6", 6 to 12", 12 to 20" and 20"+, as corrected / as reported: Copper 4.5/4.5", 8.5/9.2", 15.5/15.8", 23.8/27.0"; A-Basin 4.4/4.7", 8.5/8.6", 15.1/16.2", 24.6/23.5"; Winter Park 4.3/6.2", 8.8/9.6", 15.2/14.5", 25.8/27.2"; Steamboat 4.4/4.5", 9.0/10.0", 15.4/15.4", 24.2/22.7". So one factor does about as well for big storms as for small ones, except at Winter Park, where the smallest still came in low.
+- **Where the shortfall comes from,** at the two resorts with a gauge close by. The gauge caught 1.32 and 1.28 times the map's snow water at Copper, 1.47 and 1.17 times at A-Basin. The reports made 19.5 and 17.0" of each inch of gauge water at Copper, 13.0 and 14.1" at A-Basin; the map makes 12 to 14". So at A-Basin it is nearly all water. At Copper about half is water; the other half is more inches from each inch of it, likely because the stake sits 750 ft above that gauge.
+- **This fall, corrected with these factors,** storm runs averaged 9.1" at Copper (7.5" reported), 8.8" at A-Basin (8.9"), 12.1" at Winter Park (10.7") and 8.5" at Steamboat (10.1"). As drawn: 5.7", 6.8", 6.9" and 6.3". The averages came closer at all four; the average miss of a single run changed little (2.2" to 2.5", 3.6" to 3.7", 3.9" to 3.8", 4.7" to 3.9").
+
+**What could still be wrong**
+- **"In both winters" is each winter's best number, not proof of each.** A-Basin's 2025-26 alone is 1.16, with a range of about 0.84 to 1.47 (the reviewer's figure).
+- **Two winters, on last season's model version.** Copper's two differ most (1.89 and 1.39), so its 1.60 could be a fifth off either way in a given winter.
+- **Steamboat is its mid-mountain number;** the map's row is the summit stake, which usually gets more. So 1.35 is a floor there.
+- The factor is for these four stakes, not for the map's colors around them, and not for Vail, Loveland or anywhere else. Days past 10 weren't tested.
+- The runs' temperatures here are nearly right, where the map's are a forecast. On five runs of this fall that made no difference to five days (within 3%), and the map ran 5 to 14% higher after that, which the test allows for.
+
+**What follows (a proposal; how the app looks is Aybars's call):** the table under the Total snow map gives "About X" at Copper, A-Basin and Winter Park through the run, and at Steamboat to hour 132 as a mid-mountain number, beside the numbers as they come. The words "Colorado runs low too, by a fifth to a half at the four gauges" give way to these.
+**What would take it off again:** the same reading on this winter's 50r1 runs after Apr 15 2027, at any resort that no longer reads low over the season.
+
+Tables, the runs' snow water and ratios, the check against the map's own code: `research-data`, `single-run-snow/`. Script: `research/single_run_snow.py`.
+
+## Which past storms skied best, and could we have known? (PLAN §34; Dec 26 2026)
+
+**For Aybars: past 20 inches, a storm's size was a weak guide to how well it skied. Whether it looks cold and calm 4 or 5 days out says more, and that held at Alta on days whose words nobody had read.** At Alta 53% of the 20 to 30" storms skied well and 74% of the 40"+ ones; by the forecast 4 or 5 days out, 75% of those with two or more cold and calm days and 46% of the rest. Of all 146 Alta storms of 20"+ in three mornings since 2004-05, 59% skied well (two or more good days of four), 23% were mixed and 18% never gave a good day: dense snow was a reason in 23 of those 26, wind in 15. The snowiest storm of the winter had the most good days in only 7 winters of 20, about what luck gives.
+**What it changes:** nothing until Aybars says a brief may use it (`TODO.md`). The two uses written down beforehand fell short of their bars. The cold-and-calm split was found after the look, then given one test on unread days, which it passed.
+
+**The one test: does "cold and calm" 4 or 5 days out pick the better-riding days? Yes, at Alta (finding).** Rules, code and lines were fixed and reviewed before any of these words were read (95413da, d7f7d93; PLAN §34, "The lead's one test"), and the result was read once. Of the 409 fresh days left, 361 had words, 236 of those said how the snow rode, and 215 of those had a past forecast. **Cold:** the snow of the 48 hours to that morning falls at -7.5 C or colder at 700 mb. **Calm:** 700 mb wind under 20 kt from 5 pm the day before to 5 pm.
+
+| Two fresh days, 4 or 5 days out: which rode better? | Right, a tie counting half | 90% range | Bar |
+|---|---|---|---|
+| **The cold and calm one** (76 days against 139) | **70%** | 65 to 75% | 60%, range over 50% |
+| The one with more snow in the forecast (that day and the day before) | 47% | 39 to 54% | beside |
+| Cold and calm less more snow | +23 points | +14 to +33 | range over 0 |
+| To 2018-19 / since | 70 / 71% | | both over 50% |
+| The 141 days not next to one already read | 69% | | over 50% |
+
+Without the halves: the cold and calm day was rated higher in 57% of the pairs, level in 27% and lower in 17%; the day with more forecast snow higher in 33%, level in 28%, lower in 39%. Of the days called cold and calm, 86% were rated good or better (65 of 76), and 61% of the rest (85 of 139). The two readers were within a point on all 37 days both rated (rank 0.95).
+- **Beside it** (descriptions): 69% at 2 or 3 days, 66% at 6 or 7. It isn't just the time of year: pairs within one calendar month still read 69% (after the look). Cold alone gets 69%, calm alone 59%, so most of it is the cold. With 25 kt it is 75%, though 20 did better on the 104 days the line was picked on: where the wind line sits isn't settled.
+- **The storms again, with these lines** (description: the same storms the lead came from). At 4 or 5 days, Alta's storms with two or more of their four days called cold and calm skied well 75% of the time (of 65; 90% 67 to 83), the rest 46% (of 74; 37 to 55), and both kinds dropped 32" on average. With three or four such days it was 30 of 36. Jackson 78% of 74 against 49% of 47.
+- **Winter by winter** (`ROADMAP.md` §3): over 50% in all 12 winters with 10 or more rated days, from 57 to 88%; 2020-21 had 7 days and read 42%.
+- **Not all new:** 112 of the 215 days were judged days of a storm on the list the lead came from. On the 103 that weren't, it reads 68% (62 to 74; the reviewer's count).
+- **What it can't say:** all of these days did turn out fresh, so it reads "if it snows". One older American model, the same 13 winters, Alta only (Jackson's test, later the same day, didn't settle it: "Does 'cold and calm' pick the better-riding days at Jackson too?"). A "no" is weak: 61% of the other days rode well too.
+
+**The measure holds (finding).** A good day has fresh snow (6" that morning, or 10" in two), a top layer of 11:1 or lighter that isn't upside down, 700 mb wind under 25 kt, and -3 C or colder up there at 5 pm. Rules and code were committed before results (91963b5, 99faedf; this test was read before any storm, ddb3b64). A blind reader rated the Utah Avalanche Center's words on 150 random fresh days; 104 said something about the ride:
+
+| Two fresh days, which rode better? | Right | 90% range |
+|---|---|---|
+| **The four checks** (60 good days against 44) | **74%** | 66 to 81% |
+| Inches in two mornings, above or below the middle | 55% | 46 to 64% |
+| Light alone / Calm alone / Stays cold alone | 68 / 76 / 76% | 60 to 76 / 66 to 86 / 60 to 91% |
+
+A second model agreed within a point on 97% of 31 days (rank 0.88). On the 39 days whose words say nothing of weight or wetness, the four checks still get 72% (60 to 84%; after the look, the reviewer's check). With the wind window §34 prints beside, from 4 am the day before, Calm alone gets 81% (69 to 91%). The code fills three gaps in §34: a missing 5 pm balloon takes the 5 am readings either side, Calm needs two of its three winds, and question 5 needs four of the five starts.
+
+**1 and 2. Is the biggest the best, and why do big ones disappoint?** (description)
+
+| | Alta, 146 storms | Jackson, 121 storms (weaker record) |
+|---|---|---|
+| Skied well / mixed / disappointed | 59 / 23 / 18% | 67 / 21 / 12% |
+| Skied well: 20 to 30", 30 to 40", 40"+ | 41 of 77, 25 of 42, 20 of 27 | 58 of 86, 18 of 28, 5 of 7 |
+| 40"+ less 20 to 30", 90% range | +21 points (+1 to +38) | +4 (-20 to +33) |
+| Reasons, disappointed (a storm can have two) | dense 23, wind 15, warm afternoons 6, of 26 | dense 12, wind 10, warm afternoons 3, of 14 |
+| Snowiest storm had the most good days | 7 of 20 winters (dealt at random: 6.6) | 8 of 21 (6.7) |
+| Storms that skied well, a winter | middle 4, from 0 to 10 | middle 4, from 1 to 8 |
+
+Counting the known closures moves three Alta storms from well to mixed and nothing else. Moving the lines (10 or 12:1, 22 or 30 kt) puts Alta's share that skied well at 51 to 65%; dense snow stays the first reason and the snowiest storm still wins 6 to 8 winters. One winter is out of that count: 2004-05, whose biggest storm (Mar 29 2005) has a missing day. Best at Alta, four good days of four: Mar 8 and 19 2006, Apr 8 2008, Dec 25 2012, Mar 21 2013, Mar 31 2014, Dec 12 2022, Feb 22 2023, Apr 2 2025 (first ski day). Never good at 35" or more: Jan 1 2006, Dec 12 2009, Dec 31 2022, Jan 10 2023, Dec 2 2023, Jan 13 2024.
+
+**3. Which days?** (description) At Alta a three-day trip got 1.4 good days if it started on the storm's first big morning or the day after, 1.0 a day before or two days after it, 0.7 two days before (Jackson: 1.6, 1.1 and 1.3, 0.7). The second and third mornings were good most often (53 and 54%), the first and the day after the storm less (37 and 32%).
+
+**4. Seen ahead?** (description: under the bar) Share of storms with the flag up, 4 or 5 days out, at Alta:
+
+| Flag | Had the problem | Didn't | To 2014-15 | Since | Bar |
+|---|---|---|---|---|---|
+| Warm (water falling above -7.5 C) | 58% of 62 | 21% of 77 | 68 / 17% | 52 / 25% | 60 / 30%, both halves |
+| Windy (25 kt or more on average) | 23% of 30 | 4% of 109 | 21 / 4% | 25 / 3% | the same |
+
+Warm just misses. Windy was up for 11 storms, and 7 of them had the wind problem, against 30 of all 139. At Jackson warm would have cleared the bar (69 and 15%), but §34 lets Jackson only support a reading made at Alta. A perfect forecast would do no better on warm (48 and 16%), so the flag, one average over four days, is the blunt part more than the model.
+
+**5. Would it have moved the trip?** (description: under the bar) Picking dates by forecast good days instead of forecast snow added 0.09 good days a trip at 2 or 3 days' notice (90% +0.02 to +0.15; the bar was 0.3), on 126 Alta storms; Jackson +0.17 on 120. Picking by snow already gets 1.38 of the 1.79 on offer. Shifting the trip two days later on purpose cost 0.25.
+
+**6. Which place?** (description) On the 225 dates a storm began at either place, going where the forecast showed more good days beat always choosing Alta by 0.32 good days a trip 2 or 3 days out (90% +0.24 to +0.40) and 0.18 at 4 or 5 (+0.09 to +0.27). Always choosing Jackson did as well at 4 or 5 days (1.35 a trip against the pick's 1.32 and Alta's 1.14; at 2 or 3 the pick got 1.46), but part of Jackson's lead is its more lenient scoring. *After the look,* both scored Jackson's way: the places tie (Alta 1.38, Jackson 1.35), and the pick gains 0.24 over always Alta (+0.18 to +0.31) and 0.10 (+0.03 to +0.17). Most of it is snow: picking the place with more forecast snow gets 1.56 of the 1.62.
+
+**After the look, leads only** (the first one then passed the test above)
+
+| At 4 or 5 days | Alta: skied well | Disappointed | Jackson: skied well | Disappointed |
+|---|---|---|---|---|
+| **Neither flag up** | **75%** of 83 (90% 68 to 81) | 11 | **80%** of 79 (74 to 86) | 3 |
+| Warm or windy | 38% of 56 (28 to 46) | 13 | 43% of 42 (30 to 57) | 11 |
+
+- The gap shows in both halves of the winters at both places, is wider at Alta 2 or 3 days out (79 and 34%) and narrower at 6 or 7 (68 and 49%).
+- **Between two storms of one winter,** the one that dropped more snow skied better 53% of the time at Alta (48 to 57%), the one with more snow in the forecast 45% (38 to 52), the one with fewer flags 63% (56 to 69). Jackson 54, 42 and 69%.
+- **Wind goes with dense snow, not only warmth.** On Alta's 915 fresh days, at -7.5 to -12 C the top layer was under 11:1 on 9% of calm days and 40% of windy ones; colder and calm 3%; warmer 50% calm, 71% windy.
+
+**Aybars's own trips.** The measure passes none of their judged days. That fits Jan 13 2024 at Alta (47", dense and windy) and most of the first days of Feb 2025 at Jackson (dense, windy, warm); Jackson's next storm, Feb 16 2025, had four good days of four. It is stricter than they are, though: it also fails Apr 3 2026, their favorite day (12" that morning at 10:1, just short of the line), Apr 2 ("good but stormy"), and Feb 1, 5, 8 and 9 2025, which our case file calls good at least in places. The flags would have helped with one of the three: wind on Jan 13 2024, and only at 2 or 3 days. For Feb 1 2025 this model had cold air in by Feb 3 that never came; the case file has the American model as the cold outlier that week, so today's mix of models would likely have said warm. For Apr 1 2026 they said warm at every lead, and Apr 3 was a great day anyway.
+
+**When does Mineral Basin open?** (description; added later on Dec 26) Aybars let us read Snowbird's alert posts on X, which give each opening to the minute. From Jan 15 2018 to Mar 14 2020 the account posted nearly every day the lifts ran, so that stretch is the fair count: 20 storms, four of them before that winter's first post.
+
+| Day of the storm | Open by 11 am | By 1 pm | No opening posted, or shut all day |
+|---|---|---|---|
+| First big morning | 1 of 16 | 6 | 9 |
+| Second | 7 of 16 | 8 | 7 |
+| Third | 7 of 15 | 9 | 5 |
+| Fourth | 10 of 14 | 13 | 1 |
+
+On any posted day of the winters 2018-19 and 2019-20 it was open by 11 am 76% of the time (145 of 192, Nov 15 to Apr 15). So "Mineral Basin opens after I leave" is the usual run of things for a trip that starts with the storm. A three-day trip that starts a day after the first big morning gets as many good days (question 3) and had it open by 1 pm on 30 of 45 days, against 23 of 47.
+**January 2024:** last open Thu Jan 11 at 2:23 pm, then no opening posted until all lifts were open on Sat Jan 20 at 10:48 am.
+From fall 2020 the account posts mostly when something is late, so a quiet day is likely a normal one and the count can't be made; over all nine winters the first big morning reads 5 of 40 by 11 am. A 9 am opening taken back by a hold before 11 counts as the later opening. Alta's own terrain and Jackson's were not read. Our hourly lift log has all of it from Dec 23 2026 (`summit-wind`, `lifts/`).
+**Colorado** has no public daily snow and water at the resorts, so no storm there was scored. In 15 rated case days, the five rated 4 or 5 were all clearing days or cold air behind a front, and of the three rated 1 or 2 one was windy, one warm and dense, one hardly snowed.
+
+**What could still be wrong**
+- The avalanche forecasters read Alta's own snow report, so Light is partly tested on itself.
+- Jackson has no daily water: Light there is a temperature and the model's wind runs 4 kt slow. Tried on Alta's 869 fresh days, its way gives the same good-day answer as Alta's on 73%. Its flags and its scores come from the same model.
+- 21 Alta storms of 20"+ can't be scored (a day missing). Storms were picked by what fell, so false alarms for snow aren't in it.
+- One run of an older American model. The measure says nothing on trees, crowds, base depth, light or lines.
+- Six questions, two places, three leads: well over 50 cells were read, and the leads are the best-looking of them.
+
+**What is done with it:** the storm list and the flag by date (`cold_calm.csv`) go to the work on which storms deserve a chase, and Aybars is asked for a rule card, *working* at most, for storms at Alta.
+
+The list, inputs and rebuild note: `research-data`, `storm-ski/`. Script: `research/storm_ski.py`.
+
+## The good storm passed over for a bigger one, and holding out on real forecasts (PLAN §37; Dec 26 2026)
+
+**For Aybars: when a bigger storm showed 8 to 12 days out behind a decent one 3 to 5 days out, we can't say which usually brought more snow.** In 60 such pairs, from 21 of the 24 winters looked at, the bigger one won 44% of the time (32 to 55%). It was called for 4" more and brought 1.6" more on average. The older winters leaned to the near one, the six newest a little to the later one. Snow only, not how it skied.
+*Description, not tested:* a winter's best storms often looked smaller than something else while they were 8 to 12 days off (69% of them; 17% at 3 to 5 days). One looking smaller that early is no reason to write it off.
+**Holding out for a bigger storm, on real forecasts: not shown.** With two chases it was 2.8 inches of worth a winter ahead of going at the first 20" expected, but the range runs from 1.8 behind to 7.1 ahead. With one chase it was 2.4 behind. Going at 12 to 18" expected did about as well.
+**What changes:** only the caveat on that number. No sentence is proposed from question 1.
+
+Rules were fixed before any result (028e551), then revised after review and a count of cases (302f941), still before anything was read; one run, at db0a333. Forecasts: NOAA's rerun of today's American ensemble for 2000 to 2019, five members, every third run, trimmed to what the full ensembles would say; for question 1 also the two full ensembles of 2020-21 to 2025-26.
+**The words here.** A trip is three report mornings at Alta's stake or Rendezvous Bowl. *Called:* the inches a run gave for it. *In view:* any trip the same run called for 3 to 12 days off, at either place. *Fell:* the best three mornings starting within a day either side in part 1, so it runs higher than the call by design. *Worth:* the inches above 12, added over a winter's chases. *Falling bar:* the number to hold out for. It drops as the winter runs out, and it is higher with fewer chases left. Part 3 counts only what is more than two days from the storm.
+
+**1. A decent trip 3 to 5 days off, a bigger one 8 to 12 days off: Not decided.** 60 cases, from 21 of 24 winters. The later storm was at Alta in 56 of them.
+
+| | Called | Fell | Same dates in other winters | Under 12" fell |
+|---|---|---|---|---|
+| The near one | 14.9" | 18.5" | 12.4" | 25% |
+| The bigger one behind it | 18.8" | 20.1" | 14.0" | 25% |
+
+- *Finding:* **not decided.** The bigger one brought more in 44% (32 to 55%). *Description:* the range runs from the later one winning 1 time in 3 to a bit over half.
+- *Description:* later less near +1.6" (-2.3 to +5.1). 20"+ fell from both in 14 cases, only the near one in 12, only the later one in 14, neither in 20.
+- *Description:* being called much bigger didn't help. A quarter bigger or more won 40% of 24, less than that 47% of 36. The 18 older winters gave 37% of 34 and the six newer ones 54% of 26, so the two sets lean opposite ways.
+- *Description:* the later storm mostly didn't vanish. Once it was 3 to 5 days off itself it was still called for 12"+ in 75% of the cases, and for as much as the near one had been in 69%.
+- *How they skied* (*description;* Alta behind Alta since 2004-05, 34 cases, §34's list): the near one alone was a storm that skied well in 4, the later one alone in 6, both in none. Too few to lean on, and it moves with how the dates are matched: 32 of the 68 storms brought 20"+, and 18 of them match a storm on that list within a day (within two days 27 match, and the counts become 5 and 9).
+
+**2. Holding out, on real forecasts: Not shown.** *18 winters, worth a winter:*
+
+| Chases | Falling bar | One fixed bar | First 20" | Falling bar over the first 20" | Go at 12" | 16" | 18" | 22" | 24" | 28" |
+|---|---|---|---|---|---|---|---|---|---|---|
+| **2 (main)** | 26.3 | 20.5 | 23.5 | **+2.8 (-1.8 to +7.1)**, ahead in 8, level in 6, behind in 4 | 25.6 | 26.0 | 28.5 | 20.9 | 19.1 | 10.1 |
+| 1 | 13.4 | 15.6 | 15.8 | -2.4 (-5.9 to +0.8), ahead in 3, level in 7, behind in 8 | 11.6 | 13.2 | 16.6 | 16.5 | 15.5 | 8.8 |
+| 3 | 36.9 | 34.0 | 29.4 | +7.5 (-0.4 to +14.6), ahead in 10, level in 6, behind in 2 | 32.7 | 34.2 | 34.7 | 27.2 | 22.9 | 10.1 |
+
+- *Description:* with the six newer winters of PR 248 beside these (24 winters in all, two chases) the lead is +5.2 (95% +0.2 to +10.2; 99% -1.2 to +11.7). They were read before, so this is no verdict. With three chases it is +7.5 (+0.5 to +14.5), with one -0.6 (-5.1 to +4.3).
+- *Description, after the look:* **waiting for a very big forecast cost the most.** Going only at 28" expected gave 10 against the falling bar's 26: such a forecast came on 19 of 400 looks, about once a winter. Going at 12 to 18" did as well as the falling bar.
+- The falling bar's 34 trips were expected to bring 25" and brought 25"; 71% brought 20"+ and 18% under 12".
+
+**3. Did the winter's best stand out while it was still ahead?** *Description;* each winter's three biggest trips, 18 winters.
+
+| Days off | Trips | Called for it: middle (1 in 10 under, 1 in 10 over) | Called 12"+ | Called 20"+ | Something else in view looked bigger | The same for any date (*after the look*) |
+|---|---|---|---|---|---|---|
+| 3 to 5 | 54 | 22" (11 to 35) | 87% | 57% | 17% (7 to 26%) | 68% |
+| 8 to 12 | 51 | 12" (8 to 15) | 49% | 6% | 69% (56 to 81%) | 77% |
+
+For the winter's biggest alone: 6% and 72%. At 8 to 12 days out something else looked bigger than a top trip nearly as often as for any date. They were still called higher than most dates (about 3 in 4), so they stood out somewhat, not clearly; at 3 to 5 days they did.
+
+What a call brought, every look:
+
+| Called | 3 to 5 days off: brought, 20"+ | 8 to 12 days off: brought, 20"+ |
+|---|---|---|
+| 12 to 16" | 13", 23% of 115 | 12", 23% of 186 |
+| 16 to 20" | 17", 32% of 99 | 14", 29% of 85 |
+| 20 to 26" | 22", 57% of 90 | 19", 40% of 35 |
+| 26"+ | 26", 73% of 60 | 22", 54% of 13 |
+
+**What could still be wrong**
+- **This tests the way of choosing, not the numbers in the "hold out for" table.** "Expected" here is made from a weaker forecast, so these inches can't be set beside that table's: 28" here is a rarer thing than 28" there.
+- **Five members of one frozen model, every third day.** Aybars sees 82 members and looks daily, so a real choice is a little better informed than this one. The six newer winters, on the full ensembles, leaned the other way on question 1.
+- **Inches only** in questions 2 and 3. Which of two storms skis better is a separate question, and §34 finds inches a weak guide to it.
+- The trim swings less than the full ensembles do, so big storms far out are rarer here than on Aybars's screen.
+- In question 2 a trip's expected inches lean hard toward the average (5" + 0.61 × the call), which is why few looks reach 24". On a sharper forecast the higher bars would be met more often.
+
+Tables, the cut-down forecasts and the closer look: `research-data`, `chase-bar/`. Scripts: `research/passed_over.py`, `pipeline/test_passed_over.py`.
+
+## Does holding out for a bigger storm get better skiing? (PLAN §40; Dec 26 2026)
+
+**For Aybars: no sign that it does, though this test was too weak to settle it. Knowing which storms would ski well did far better than holding out for size, and at Alta, as late as Jan 14, 21 winters of 22 still had a storm ahead that skied well.** Over 22 winters at Alta, spending two chases on the first two storms of 20"+ gave 2.3 good ski days of a possible 6. Holding out for bigger ones gave 2.1. Knowing ahead how each storm would ski would have given 4.2.
+**Added the same night: early in the winter, waiting for a storm that looks cold and calm 4 or 5 days out did better than going at the first 20"+ at Alta (3.1 good days against 2.2). But so did simply waiting, looks aside: 2.8 to 3.0 when nothing was taken before early or mid January, 3.3 when nothing was taken before mid February.** So all of that gain may be the calendar's. At Jackson the looks made no clear difference, and waiting until mid February did worse (2.4 against 3.1). The waiting was seen after the reading (part 4); tested the same night on older winters, it did not hold ("Do Alta's early-winter storms ski worse?", below).
+**It changes nothing today.** The "hold out for" number stays a number about snow.
+
+A good day is §34's: fresh, light, calm and cold. A chase is three set mornings at one place. Rules and code were fixed before the run (b0d61fd). Good days a winter, every date from Dec 15 to Apr 10:
+
+| Two chases, spent on | Alta (22 winters) | Jackson (21, the weaker record) |
+|---|---|---|
+| The first two storms of 20"+ | 2.3 | 3.1 |
+| Holding out for size (§35's falling bar) | 2.1 | 3.1 |
+| The first two of 20"+ that will ski well (two or more good days) | 4.2 | 3.9 |
+| The best two, looking back | 4.6 | 4.3 |
+
+(Don't read Alta against Jackson: Jackson is scored more leniently.)
+
+**1. Holding out for size: "Not shown".** At Alta it came out 0.23 good days a winter behind (99% -1.05 to +0.59), ahead in 7 winters, level in 5, behind in 10. With one chase it was 0.14 ahead, with three 0.36 behind, neither clear of 0; at Jackson the most it moved was 0.24. On this winter's open dates, Alta, two chases: 0.32 behind (99% -1.09 to +0.50). Two reasons: size says little about skiing (1.4 good days a trip at 20 to 30", 1.5 at 30" and up; between two storms of one winter the bigger skied better 53% of the time, §34), and holding out left 0.4 of the two chases unused.
+**2. Knowing how it will ski: worth 1.9 good days a winter at Alta** with two chases (99% +1.1 to +2.7), 0.7 to 0.8 at Jackson (-0.1 to +1.6), 1.3 to 1.5 at Alta on this winter's open dates and next to nothing at Jackson on them. This is a perfect forecast, so a real one adds less. A good part of it would show up even if good days fell at random, since anyone told outcomes ahead does better: with good days shuffled among the same storms, the reviewer still got about 1.1 of the 1.9.
+**3. Still to come.** Half of the 20"+ trips skied well (50% at Alta, 54% at Jackson). A winter, on average, from each date on (this winter's open dates in brackets; the winters are counted on every date):
+
+| From | Alta, 20"+ that skied well | Winters of 22 with one or more / two or more | Jackson, same | Winters of 21 |
+|---|---|---|---|---|
+| Dec 27 | 2.7 (2.4) | 21 / 18 | 2.1 (1.2) | 19 / 13 |
+| Jan 14 | 2.4 (2.0) | 21 / 16 | 1.8 (0.9) | 18 / 11 |
+| Feb 3 | 2.0 (1.9) | 20 / 13 | 1.3 (0.9) | 14 / 9 |
+| Feb 22 | 1.7 (1.7) | 19 / 12 | 0.8 (0.8) | 11 / 5 |
+| Mar 8 | 1.1 (1.1) | 17 / 8 | 0.5 (0.5) | 8 / 2 |
+| Mar 22 | 0.7 (0.7) | 12 / 3 | 0.3 (0.3) | 6 / 1 |
+
+At Alta, from Jan 14, 21 of 22 winters still had a 20"+ storm that skied well and 16 had two or more (19 and 13 on this winter's open dates); from Mar 22, 12 and 3. Jackson runs thinner: 18 of 21 from Jan 14, 13 on open dates. These are hindsight counts, from that morning on: they assume you can go and can tell which storm will ski well. What a cold-and-calm forecast adds is part 4.
+
+**4. Choosing by "cold and calm" 4 or 5 days out: ahead at Alta, level at Jackson (description).** §34's flag passed its own test at Alta that night, so the plans were scored on it, rules first (83e8164). Winter 2019-20 has no past forecast. Good days a winter, two chases, every date:
+
+| Two chases, spent on | Alta (21 winters) | Jackson (21) |
+|---|---|---|
+| The first two storms of 20"+ | 2.24 | 3.14 |
+| Holding out for size | 2.10 | 3.10 |
+| The first two that look cold and calm, no others | 2.43 | 3.14 |
+| **Holding out by the flag:** pass on the rest early, take any 20"+ later | **3.14** | 3.24 |
+| Knowing which will ski well | 4.19 | 3.86 |
+
+- **Holding out by the flag led the first good ones by 0.90 good days a winter at Alta** (99% +0.24 to +1.62; ahead in 11 winters, level in 8, behind in 2), by 0.10 at Jackson (-1.00 to +1.05). That meets the line set beforehand for offering it to Aybars (0.25 at Alta, not behind at Jackson).
+- With one chase it led by 0.67 at Alta (+0.19 to +1.19), with three by 0.48 (-0.14 to +1.14). On this winter's open dates, two chases: 0.81 ahead at Alta (+0.24 to +1.48), **0.38 behind at Jackson** (-0.86 to 0.00).
+- At Alta, 36 of 125 trips looked cold and calm: 72% of those skied well, 42% of the rest. At Jackson 42 of 93: 79% and 33%.
+- *After the reading,* what the plan does at Alta: with two chases left it passes on a 20"+ storm that doesn't look cold and calm until about Jan 9, then takes any; with one left, until about Mar 1; with three it never passes. It gave up no size on average: its chases brought 33", the first good ones 31".
+- Taking only cold and calm storms is a different thing, and not clearly better than going first (2.43 against 2.24): it left 0.6 of the two chases unused and 5 winters of 21 with no good day.
+
+**All of the gain may be waiting alone** (the reviewer's find, after the reading). With the flag ignored, skipping every trip before a set date and then taking the first two of 20"+ gave 2.8 to 3.0 at Alta for dates from Jan 5 to 14, and 3.3 for Feb 15, more than the flag's 3.1. Picking each winter's date from the other winters gave Feb 15 or 16 every time, and 3.3 again (1.10 over the first good ones, 99% +0.05 to +2.24). The flag led a Jan 11 wait by 0.14 and trailed the Feb 15 one by 0.19, neither clear of 0, so it may add nothing to waiting. At Jackson waiting didn't help: 3.2 for Jan 11, 2.4 for Feb 15, 2.7 with the date picked from the other winters, against 3.1.
+
+Alta's early 20"+ trips skied worse; within each stretch, those that looked cold and calm still did better:
+
+| Alta, 20"+ trips that skied well | All | Looked cold and calm | The rest |
+|---|---|---|---|
+| Dec 15 to Jan 9 | 32% of 28 | 45% of 11 | 24% of 17 |
+| Jan 10 to Feb 2 | 48% of 25 | 83% of 6 | 37% of 19 |
+| Feb 3 to Mar 6 | 48% of 33 | 90% of 10 | 30% of 23 |
+| Mar 7 to Apr 10 | 67% of 39 | 78% of 9 | 63% of 30 |
+
+At Jackson the same four stretches gave 46, 67, 57 and 48%.
+
+**The offer.** The flag met the line fixed beforehand, so it is offered to Aybars as a way to choose between storms: +0.90 good days a winter at Alta (99% +0.24 to +1.62), no clear difference at Jackson. The advice is to leave the "hold out for" sentence as it is, because of the waiting check above, which was made after the reading.
+
+**Why to believe less than the 0.90.** Dealing the same flags out at random among Alta's trips gave a lead that big 0.6% of the time and 0.15 on average (the reviewer's 10,801 deals), so it isn't all chance; it met the line for offering it 20% of the time, not the 3% §40's made-up scores said. The flag's lines were picked on storms of these same winters, so this isn't a fresh test, and it came out far above the 0.25 to expect from a flag as good as §34 saw. Its own test, on days nobody had read, supports the flag at Alta and says nothing of how much a season gains. The flag was tested a day at a time, 4 or 5 days ahead; here one run covers the trip. Sizes are taken as known. **Deviation:** the first run had a slip in the code that left "holding out by the flag" empty (it said "not offered") and showed the other plans; it was fixed (5a87682) and run again with the rules unchanged.
+
+**What could still be wrong**
+- Winters differ so much that 22 of them could hardly have shown a gain or a cost here (made-up scores, §40): "Not shown" was the likely answer before the run. The averages are descriptions.
+- The day measure is stricter than Aybars and fails their favorite day (Apr 3 2026, 10:1). It knows nothing of terrain openings, crowds or light.
+- Sizes are taken as known. With real forecasts holding out loses most of its edge in inches too (§37).
+- Three set mornings. The day after a storm, often good, isn't counted.
+- Three Alta trips of 20"+ are out because a day couldn't be scored (Jan 5 2008, Feb 17 2009, Dec 21 2015), and Jackson's 2019-20.
+
+Script: `research/chase_quality.py`, `pipeline/test_chase_quality.py`. Inputs: `research-data`, `storm-ski/` and `rendezvous-bowl/`, and `data/alta_collins_daily.csv` on `climo`.
+
+## Can the Total snow map itself be corrected across the West? (PLAN §39; Dec 26 2026)
+
+**For Aybars: no, not to the standard set beforehand, so by the rules there is no corrected map and no second try. Plain Kuchera is the better plain map: on this model its squared miss against the resorts' reports was 39% less than Utah's (27% less on forecasts one to five days ahead, four Colorado resorts).** The corrected map met 17 of 18 marks and beat Kuchera at the gauges and, by a little, at the resorts. It missed the one that matters most for reading a number off it: on forecasts one to five days ahead it still came up short by about a quarter at Copper, A-Basin and Winter Park.
+
+**The mark it missed.** Section 33's 306 whole runs, mornings 1 to 5, reported for each 10" shown:
+| Resort | Plain, Utah | Plain, Kuchera | Corrected | Needed |
+|---|---|---|---|---|
+| Copper | 17.9" | 13.3" | 13.0" | 8 to 12.5" |
+| A-Basin | 14.5" | 10.3" | 12.8" | the same |
+| Winter Park | 19.8" | 15.2" | 12.8" | the same |
+| Steamboat, mid-mountain | 15.4" | 12.5" | 10.7" | the same |
+
+Three of four had to be inside; one was. On those runs the correction barely beat Kuchera in squared miss either (0.84 against 0.88, the four added up; Utah's 1.20). The Kuchera column of this table was worked out after the score, as a description.
+
+**What it did do**
+- **The water can be fixed.** Winter water at 821 gauges on two winters it was not built on: the middle gauge caught 1.12 (Colorado), 1.28 (Utah) and 1.07 (Wyoming) times the plain map's, and 0.99, 1.01 and 1.04 times the corrected one's; the typical gap fell from 1.20 to 1.31 down to 1.06 to 1.07. It holds this winter too, on the model version now live (1.02, 1.00, 0.99). But PRISM read most of these gauges in the building winters, so this shows steadiness.
+- **With gauges hidden** and guessed from their neighbors, the gap was 1.14 to 1.19: better than either plain map, short of what PRISM gives. This winter so far they do no better than Kuchera in Utah and Colorado. At six gauges PRISM never used: 1.26, against 1.37 plain and 1.24 at Kuchera.
+- **At the resorts** (first hours of each run, test winters), squared miss against plain Kuchera's: 0.87 (range 0.72 to 1.05) with the resort left out, 0.79 (0.70 to 0.92) with its own factor. Against plain Utah's: 0.53 and 0.48.
+- **Water isn't the whole story.** What was left to the inches (k) ran from 1.05 at Snowbird to 1.54 at Highlands, so one number for the whole map was a poor fit, worst at Highlands (0.79 of the plain map's water, and it needed more).
+
+**Reported for each 10" on the plain map** (first hours of each run, two winters; the ratio at the stake's height)
+| | Alta | Snowbird | Jackson | Targhee | Steamboat | Winter Park | A-Basin | Copper | Snowmass | Highlands |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Utah | 21" | 20.9" | 17.1" | 14.5" | 14" | 16" | 12.4" | 16.1" | 13.7" | 13.2" |
+| Kuchera | 16.3" | 16.1" | 11.9" | 10.8" | 11.6" | 12.7" | 9" | 12.1" | 10.7" | 9.5" |
+
+Kuchera missed by less than Utah at all ten (all together 0.61 of Utah's squared miss, range 0.53 to 0.72), so the choice between them isn't close. That says nothing about which formula is better where the water is right: Kuchera makes more snow of each inch, and this model is short of water, so the two errors offset.
+
+**What it means for the map's colors.** They use the ratio at the model's own ground, which is lower than the stakes. On the five runs the app held on Dec 25, Kuchera's color at the pin was 0.82 of its number at Alta's stake, 0.81 at Jackson's and at Steamboat's summit, and 0.90 to 1.02 at the others. So at Alta the plain Kuchera map shows about half of what gets reported.
+
+**A lead: the 15-day chart's European line reads low against Jackson's own reports.** Jackson reported 13.8" for each 10" of it on the test winters (same water, first hours), and it missed by more than plain Kuchera (0.169 against 0.120). At Alta it holds (10.8 to 10.9", miss 0.07 to 0.08 against Kuchera's 0.20). Jackson's factor comes from a gauge on Teton Pass, and the resort's headline looks to be the higher of two stakes (three days checked), so part of this may be the yardstick. Nothing changes on it here; it goes to `IMPROVE.md`.
+
+**What could still be wrong**
+- **The missed mark is about the size of a known mismatch.** NCAR's copy of the runs, which the correction was built on, holds 1 to 12% more water at these four resorts than the copy the map and section 33's whole runs come from (5 to 8% by the reviewer's count). Without it the four averages would come to about 12.4, 12.1, 11.9 and 10.2" for each 10", all inside. It was written down before the score and not allowed for, so the miss stands; setting it right now and calling it a pass would be tuning to the answer.
+- **What could reopen it:** the same rules with the correction built on the map's own copy, read once on runs nobody has scored, this winter's, after April 30 2027.
+- Ten resorts, two test winters, last season's model version; resorts' headline numbers, one stake each.
+
+**What follows (a proposal; how the app looks is Aybars's call):** the Total snow map shows one plain map, at Kuchera's ratio, labeled as the model as it comes, with no resort table and no ratio switch.
+
+Tables: `research-data`, `west-snow/`. Script: `research/west_correction.py`.
+
+## Where our snow number starts (PLAN §41; Dec 26 2026)
+
+**For Aybars: no, our call should not start from the 15-day chart's corrected numbers. At Jackson they miss by more. At Alta neither start is shown better overall, and in warm storms the corrected numbers run far too high: on average 1.4 times what fell.** Nothing in how a call is made changes.
+So the two sets of numbers can't be merged by moving our call. What the app shows beside the call is a design choice, and this page only says what each set is worth.
+
+Six winters of past forecasts, storm totals of 2 or 3 mornings, first due 3 to 8 mornings out, inches at the Collins stake and Rendezvous Bowl. "Today's start" is the middle of Utah's two lines, a tenth higher at Alta from January. "Corrected" is the middle of the chart's European and American. Rules and code were reviewed twice and fixed before the run (b7cb9c3). Ranges are 95%.
+
+| | Reading | Reports above today's start (half is right) | Above the corrected | Average miss, today's / corrected | Corrected misses by less | Winters closer | Start over what fell, today's / corrected |
+|---|---|---|---|---|---|---|---|
+| **Alta** | **Keep today's start: not settled** | 56% (51 to 62) | 46% (40 to 51) | 6.95" / 7.08" | -1.8% (-7.4 to 3.1) | 3 of 6 | 0.80 / 0.97 |
+| **Jackson** | **Keep today's start: the other is worse** | 54% (49 to 60) | 60% (54 to 65) | 5.45" / 5.60" | -2.8% (-4.3 to -1.1) | 1 of 6 | 0.82 / 0.76 |
+
+**Alta**
+- **A near tie by the miss, not a proven one.** The range had to stay above -5% to count as "as close"; it reaches -7.4%. It reads "not settled" with Utah's level 5% lower or higher too.
+- **On average the corrected inches are right** (0.97 of what fell, where today's start holds 0.80), but a most likely number has to sit in the middle, and there the two are about equally off, on opposite sides.
+- **Warm storms are where it fails.** At -7 C or warmer 400 m above the stake (620 totals, 37 blocks), 26% of reports beat the corrected start (16 to 38), it held 1.44 times what fell, and it missed by 25% more than today's (4 to 45). Today's start ran 1.11 times what fell there.
+- **Without the warm storms** the reading would have been "Switch: as close" (+1.0%, -4.2 to 5.3). The rules don't allow that road: the main reading had to pass first. It is a lead, on winters now read.
+- **Averaged with NBM's own snow** (to 6 mornings out) the corrected start is a little closer, 3.6% (0.3 to 6.5), because NBM runs low at Alta and pulls both down: 64% and 57% of reports beat the two mixes. That was version 4 of NBM; today's is 5.
+- **It is the American that the correction hurts** (6.2% more miss, 0.8 to 12.2); the European alone gains by it (7.5%, 0.6 to 13.2), as its raw water runs far short.
+- 2021-22 and last winter count most against the corrected start; 2022-23 to 2024-25 lean its way.
+
+**Jackson**
+- **The corrected start is the lower of the two there, and today's already runs a little short.** 60% of reports beat the corrected one (the range starts at 54), and more for bigger storms: 70% at 15" and up (62 to 79). It is worse at every level of Utah's lines, on the 5 am clock, and with NBM weighed in.
+- This fits what §39 saw on the chart's European single run. The factor behind both comes from a gauge on Teton Pass, not from the Bowl. The gap is small in inches (0.15" on a 5.5" miss). It also fails §41's own check for a start that reads low there, so this isn't asked again before that factor has had a test at the Bowl.
+
+**What makes warm storms read high at Alta** (after the result, no reading; `our_start.py after`; storms where the stake also has water)
+
+| Forecast temperature, 400 m above the stake | Totals / blocks | Reports above today's start | Above the corrected | Today's over what fell | The corrected | The chart's water over the stake's | Snow ratio, the chart's / the stake's |
+|---|---|---|---|---|---|---|---|
+| Under -13 C | 814 / 46 | 64% (55 to 73) | 54% (44 to 63) | 0.69 | 0.82 | 0.88 | 14.4 / 15.5 |
+| -13 to -11 C | 809 / 66 | 59% (51 to 66) | 52% (44 to 59) | 0.76 | 0.91 | 1.04 | 12.7 / 14.6 |
+| -11 to -9 C | 1,175 / 72 | 60% (51 to 68) | 51% (42 to 60) | 0.78 | 0.94 | 1.02 | 11.7 / 12.7 |
+| -9 to -7 C | 981 / 60 | 55% (47 to 63) | 40% (32 to 49) | 0.85 | 1.04 | 0.94 | 10.5 / 9.5 |
+| -7 to -5 C | 424 / 37 | 41% (29 to 55) | 28% (18 to 39) | 1.04 | 1.32 | 1.19 | 9.2 / 8.3 |
+| -5 C and warmer | 196 / 14 | 32% (12 to 60) | 21% (7 to 43) | 1.40 | 1.98 | 1.56 | 7.7 / 6.1 |
+
+- **Our own start leans the same way:** low in cold storms (it holds 0.69 of what falls under -13 C) and high from about -5 C, though that last row is only 14 blocks.
+- **Both halves run high in warm storms:** too much water, and too fluffy a snow ratio. Past a run's first 84 hours the chart takes a flat 10% off instead of the bend with temperature, and the ratio column has the shape of that bend: too dense below about -9 C, too fluffy above. Putting the bend back would mend only part of it, about 1.44 down to 1.27 by arithmetic, since the water is the larger half; and §24 found the bend no help at 6 and 9 days on another model.
+- Part of the water excess may be rain or wet snow the stake's gauge caught badly, or simply that the biggest warm forecasts tend to shrink; this can't tell them apart.
+- **For New Year's** (12z 12/25 runs, forecasts only): the December 31 to January 1 wave at Alta is about -7 C by this measure, right at that line, so the chart's 12" for it leans high. January 2 and 3 are near -8 C, a kind where the chart leaned a little high too (40% of reports above it, 32 to 49). The logged calls (10" and 14") already start from Utah's lines and stay as they are.
+
+**What could still be wrong.** Utah's past charts are rebuilt from this fall's, and none from January to April has been seen. All six winters were read before for near relatives of this question. 00z runs only; the chart's AI ensemble, a third of what it draws, is not in this. The Bowl's day is inferred, though both clocks read the same.
+
+Tables and the cut-down forecasts: `research-data`, `our-start/`. Scripts: `research/our_start.py`, `pipeline/test_our_start.py`.
+
+## The 15-day chart's ranges at Utah's level (PLAN §42; Dec 26 2026)
+
+**For Aybars: at Alta the 15-day chart's ranges are about right as they are, and showing its models at Utah's level would break them: over the whole run 28% of reports would top the "possible" range instead of 11%, where 10% is right. At Jackson Utah's level is the better of the two, and both run low.**
+So one level for both places has a price at Alta. The average miss there is about as good either way, but Utah's level runs a quarter low, and its ranges and chance of a big storm run low with it.
+
+The redesign proposed showing the European and American at the level of Utah's charts, so that they match where our call starts. Each member's snow was moved to that level as it would do it, on six winters of past runs, both models together. Rules and code were reviewed twice and fixed before the run (63494d8). In brackets: 95%.
+
+| Reports over the top of the possible range (10% is right) | Gauge's level (the chart now) | Utah's level | Reading |
+|---|---|---|---|
+| **Alta, whole run (mornings 2 to 14)** | 11% (7 to 16) | 28% (21 to 34) | **Worse** |
+| **Alta, three mornings first due 10 to 12** | 11% (9 to 14) | 21% (17 to 25) | **Worse** |
+| Alta, three mornings first due 3 to 7 | 12% (8 to 16) | 24% (19 to 29) | Worse |
+| **Jackson, whole run** | 30% (22 to 39) | 20% (14 to 27) | **Better** |
+| **Jackson, three mornings first due 10 to 12** | 20% (16 to 25) | 17% (12 to 21) | **No difference shown** |
+| Jackson, three mornings first due 3 to 7 | 28% (22 to 33) | 21% (17 to 26) | Better |
+
+**Alta**
+- **As it stands the chart holds up to day 14.** Its possible range held 81% of whole runs and 81 to 85% of three-morning totals, its likely range 50 to 55% (half is right), and its average came to 0.96 to 0.98 of what fell. This is the first grade of those ranges in inches.
+- **That is six winters together; one winter swings a lot.** Over the whole run the gauge's level ran from 0.76 of what fell in 2022-23 (31% over the top) to 1.57 last winter (none). Utah's level sat nearer 10% in 2021-22 and last winter, the gauge's in the other four.
+- **At Utah's level it runs low and too narrow:** 69% of whole runs inside, the average at 0.75 of what fell. Snow of 12"+ in three mornings first due 3 to 7 came 59% of the time in these windows; 54% of members had it at the gauge's level, 42% at Utah's.
+- **The averages don't settle it.** Utah's level misses by a little less past day 9 and on single mornings, a little more on nearer storms and a tenth more on the whole run.
+- §41 still stands beside this: in warm storms the gauge's level averaged 1.44 times what fell, and our own call would do no better starting from it.
+
+**Jackson**
+- **The chart runs low at both levels.** At its own, only 60% of whole runs landed inside the possible range, and the average was 0.78 of what fell; at Utah's 69% and 0.84. Utah's level is a small step the right way, not a fix. That needs new factors (`IMPROVE.md`).
+- **Its chance of a big storm runs low too:** 12"+ in three mornings first due 3 to 7 came 48% of the time in these windows, where 31% of members had it at the gauge's level and 35% at Utah's.
+
+**Each model alone** holds less than the two together: at the gauge's level 72 and 74% at Alta and 59 and 63% at Jackson, on three mornings first due 3 to 7. The app shows those ranges too.
+**One ratio for the whole run** in place of one a morning changes nothing: 27 and 20% over the top.
+
+**What could still be wrong.** §41's limits. The rebuilt Utah level stands on this fall's charts. The European AI, a third of the chart, has no Utah line and one past winter, so nothing here covers it. The windows share the same storms. Three mornings count only where the two levels averaged 5"+.
+
+Tables and the cut-down forecasts: `research-data`, `our-start/chart-level.md` and `our-start/far/`. Scripts: `research/chart_level.py`, `pipeline/test_chart_level.py`.
+
+## Do Alta's early-winter storms ski worse, and does waiting for later ones pay? (PLAN §43; Dec 26 2026)
+
+**For Aybars: this gives no reason to save an Alta chase for later in the winter, or to hurry one. On 44 winters from 1957-58 to 2003-04, not scored before, 50% of the 20"+ storms before Jan 10 skied well against 53% of later ones: too close to call (later storms from 9 points worse to 14 better). Taking no chase before Feb 15 didn't pay: 2.7 good ski days of a possible 6, against 3.0 for the first two 20"+ storms (33 winters).** So the lead from the winters since 2004-05 (part 4 of "Does holding out for a bigger storm get better skiing?") did not carry over to older ones. This can't tell those winters' luck from a change since then. No rule card, and nothing here for or against any one storm.
+**What did repeat is the wind:** days of early-winter storms were too windy about twice as often as later ones, in both sets of winters. Later storms had heavy snow more often in the older winters, which evened it out.
+
+Rules and code were fixed before any older storm was scored (d0c00df, revised after review in 6f0cf89). A storm here is §40's trip: three set mornings at Alta that brought 20" or more. Skied well means two or more of them were good days: fresh, light, calm and cold.
+
+| First morning | Storms | Skied well | Good days of 3 | Days not fresh | Heavy snow | Too windy | Too warm |
+|---|---|---|---|---|---|---|---|
+| **Dec 15 to Jan 9** | 42 | 50% | 1.50 | 12% | 29% | 27% | 3% |
+| **Jan 10 to Apr 10** | 179 | 53% | 1.53 | 15% | 37% | 14% | 7% |
+| Jan 10 to Feb 2 | 44 | 48% | 1.57 | 13% | 32% | 22% | 4% |
+| Feb 3 to Mar 6 | 73 | 53% | 1.53 | 16% | 34% | 16% | 10% |
+| Mar 7 to Apr 10 | 62 | 55% | 1.50 | 13% | 43% | 7% | 6% |
+
+- **1. Do early storms ski worse? "Not decided."** Later storms skied well 3 points more often (90% range -9 to +14). A gap of 10 points or a little more can't be ruled out; the 25 points of the newer winters can.
+- **2. Does waiting until Feb 15 pay? "Not there."** 0.30 fewer good days a winter over 33 winters with full records (-0.76 to +0.18): ahead in 8, level in 9, behind in 16. The newer winters' gain was 0.73 scored this way.
+- **Would the test have seen it?** Had the pattern been as strong as in the newer winters, 1 would have said "Holds" 86% of the time and 2 48%; neither ever said "Not there" then.
+- **A stricter count** (the reviewer's: only storms with every balloon reading) gives 43 against 51%, 8 points (-4 to +21), and the same two answers.
+- **By the rules:** neither holds, so no card, and the lead leaves `TODO.md`.
+
+**After the reading** (descriptions)
+- *Wind and weight trade places.* Early days were too windy 27% of the time against 14% later (13 points apart, 90% range 5 to 22); in the newer winters 41 against 20%. Later days had heavy snow more often, 37 against 29% (8 points, 1 to 15), and that evened it out. In the newer winters heavy snow was level, 35 and 36%.
+- *No other date is shown to help.* Taking nothing before Jan 1, Jan 10, Jan 14 or Feb 1 gave 3.27, 3.12, 3.12 and 2.91 against 3.00, none clear of 0; nothing before Mar 1 gave 2.36, clearly worse.
+- *The two clocks agree.* Early and later storms skied well 50 and 50% of the time while the observer read in the morning (to 1985-86), 50 and 56% since.
+- *All 66 winters together,* the ones the idea came from included: 42% of 73 early storms and 54% of 281 later ones. With them the gap is 12 points (90% range 1 to 22), without them 3.
+- *What it does to the cold-and-calm plan of §40's part 4:* part of its gain may be the calendar's, and that part didn't show up here. The flag itself wasn't tested on these winters (no past forecasts). A judgment, not a test: expect less than the 0.90 in other winters.
+
+**What could still be wrong.** Those winters were colder and snowier than today's, so a change since then would look like this too. **Light** is judged from the temperature aloft, not measured. From 1986-87 the observer's day ends in the afternoon, so that night's snow misses Fresh. 12 storms with a missing number are out, and so are 1970-71 to 1972-73, whose balloons have little or no wind. Closures, thin early cover, crowds and light are unseen. Alta only: Jackson has no record that old.
+
+Script: `research/early_winter.py`, `pipeline/test_early_winter.py`. Tables and the old balloons: `research-data`, `chase-bar/`.
+
+## Our own ranges at Alta and Jackson (PLAN §44; Dec 26 2026)
+
+**For Aybars: the wider ranges in use since December 22 mostly cover what broke the 15-day chart's, so no change is proposed. 4 to 8 mornings out, 11% of storms beat the top at Jackson, where 10% is right, and 14% at Alta: maybe a little low there, not settled. At our old widths it would have been 22% and 24%.**
+Two things beside that, seen after the result, which decide nothing yet: our odds of a big storm run short (12"+ came 54% of the time at Alta where a brief would have said 44%, and 43% against 36% at Jackson), and cold storms at Alta beat the top 20% of the time (14 to 27).
+
+Six winters of past forecasts, totals of 2 or 3 mornings first due 4 to 8 mornings out, 6"+ most likely, inches at the Collins stake and Rendezvous Bowl. The most likely is where our calls start (the middle of Utah's two lines, a tenth more at Alta from January 1), with the rule's range around it. Rules and code were reviewed twice and fixed before the run (3eda737). In brackets: 95%.
+
+| | Over the top (10% is right) | Reading | Under the bottom | Over the most likely (half is right) | Calls / ten-day blocks |
+|---|---|---|---|---|---|
+| **Alta** | 14% (10 to 19) | **Not settled** | 11% (8 to 14) | 56% (49 to 62), not shown low | 3,274 / 80 |
+| **Jackson** | 11% (8 to 14) | **About right** | 7% (5 to 9) | 52% (46 to 57), not shown low | 3,071 / 80 |
+| Alta at our habit before the rule (0.50 to 1.70 times) | 24% (20 to 30) | – | 20% (16 to 24) | the same | |
+| Jackson, the same | 22% (17 to 27) | – | 18% (14 to 22) | the same | |
+
+- **"Not settled" at Alta misses "Too low" by a point:** 15% was the line, and the other two marks were met. One winter decides much of it: 25% in 2022-23, 7% to 15% in the other five. The test finds a top that is a fifth too low only about one time in three, so this doesn't clear it.
+- **A higher top would be right more often and no better on balance.** A raise of 15% brings Alta to 10% over, but the extra width costs what it saves (score 2.96 against 2.97, lower is better), and the odds barely move: one point for 12"+, two for 18"+, three for 24"+. A most likely a tenth higher does as much for the top and about as well by the score (2.93); §44 proposes neither.
+- **Why these hold where the chart's range at the same level broke** (24% over the top): the rule's range is wider than the ensembles' own.
+
+**The odds run short** (`our_range.py after`, written after the result, so a lead and not a finding). They are made from the same range and most likely.
+
+| | Most likely over what fell | 12"+, said / came | 18"+, said / came |
+|---|---|---|---|
+| **Alta, all** | 0.80 | 44% / 54%, +10 points (5 to 15) | 26% / 36%, +9 (4 to 15) |
+| Alta, colder than -11 C 400 m above the stake | 0.74 | 44% / 57%, +13 (7 to 19) | 27% / 39%, +12 (5 to 19) |
+| Alta, -7 C and warmer | 1.12 | 39% / 33%, -6 (-17 to 8) | 21% / 16%, -5 (-13 to 5) |
+| **Jackson, all** | 0.83 | 36% / 43%, +7 (2 to 12) | 17% / 20%, +3 (-1 to 8) |
+| Jackson, colder than -11 C | 0.73 | 36% / 51%, +15 (9 to 21) | 17% / 27%, +10 (4 to 15) |
+| Jackson, -7 C and warmer | 1.09 | 38% / 29%, -9 (-19 to -3) | 19% / 8%, -11 (-15 to -5) |
+
+- **At Alta everything colder than -7 C runs short** (from -11 to -7 C: 46% said, 58% came for 12"+); **at Jackson only storms colder than -11 C do.** Our start holds about three quarters of what falls in the coldest, and a tenth too much in warm ones. The top is beaten by 20% and 15% of cold storms, and by 5% and none of the warm.
+- **The snow ratio is the likeliest cause (the reviewer's check).** Snow on the board per inch in the gauge fell from 17.4 in cold storms to 6.5 in warm ones at Alta, where Utah's ratio only goes from 15.9 to 9.9; the models' water kept about the same share of the gauge's in all three groups. Jackson has the same shape, on a gauge at Teton Pass. The January tenth and the 6" cut don't explain it.
+- A start that follows the storm's temperature better might mend the odds and the ends together. It needs its own test (`IMPROVE.md`).
+
+**What could still be wrong.** The start is rebuilt from this fall's charts, and a real call moves off it for NBM, the experts and the flow; those steps aren't graded here. All six winters were read before, and three helped set the shares. First due 9 isn't in the data, and calls 1 to 3 mornings out are ranged by judgment and weren't read. 00z runs only.
+
+It bears on the card "Ranges widen with distance", whose evidence so far is water at gauges. Tables: `research-data`, `our-start/our-range.md` and `our-range-after.md`. Scripts: `research/our_range.py`, `pipeline/test_our_range.py`.
+
+## The 15-day chart at Jackson, raised to Rendezvous Bowl (PLAN §45; Dec 26 2026)
+
+**For Aybars: yes, a better factor mends most of it. The chart's Jackson snow should be 1.23 times what it shows now. On six past winters it then held 0.95 of what fell instead of 0.78, and 15% of reports beat the top of its "possible" range instead of 30%, where 10% is right.** That is clearly better than today's numbers, and by a narrow margin better than Utah's, the other set on his card.
+Our Jackson call could start from the same numbers with nothing lost, except in warm storms, where the raised chart reads too high. So Jackson can go from two sets of numbers to one, near enough. Nothing is live: it changes forecast numbers, so it waits for his yes.
+
+**Why it read low.** The chart's water is set to a gauge on Teton Pass, 8.5 km from Rendezvous Bowl and 1,400 ft lower. Over 31 winters the Bowl's stake got 15.9" of snow for each inch of water in that gauge; the chart makes 12.9". The step between them, 1.23, belongs to the place, so it goes on every model alike. Each winter below was scored with a step and factors made without it. Rules and code were reviewed and fixed before the run (4bc1152). In brackets: 95%.
+
+**The chart shows the Bowl's stake,** the one our calls are scored on. The resort's own headline is judged apart, below.
+
+| | Aim | The chart now | Utah's level | Raised to the Bowl |
+|---|---|---|---|---|
+| **Reports over the top of "possible", whole run (mornings 2 to 14)** | 10% | 30% (22 to 39) | 20% (14 to 27) | **15% (9 to 22)** |
+| Three mornings, first due 3 to 7 | 10% | 27% (22 to 33) | 21% (16 to 26) | 16% (12 to 20) |
+| Three mornings, first due 10 to 12 | 10% | 20% (15 to 25) | 16% (12 to 21) | 13% (10 to 17) |
+| Reports over the top of "likely", whole run | 25% | 46% (37 to 55) | 38% (30 to 47) | 30% (22 to 37) |
+| Whole-run average over what fell | 1.00 | 0.78 | 0.84 | 0.95 |
+| Whole-run average miss | | 13.5" | 12.7" | 12.6" |
+| 12"+ in three mornings, first due 3 to 7: share of members (it came 47% of the time) | 47% | 30% | 34% | 42% |
+
+742 whole runs in 43 blocks; 2,214 and 1,767 three-morning windows in 82 and 84.
+
+**Reading 1, the chart: "Use the Bowl's factor."** Against today's it reads Better in all three windows. Against Utah's it reads Better on the whole run (-7 to -3 points); on three mornings it is ahead by 3 to 5 points, short of the 5 that count.
+- **Over Utah's level it is a narrow win.** The top is 5.3 points nearer, where 5 count, and both ends together are 10.2 points off against 10.7: Utah's has the right 10% of reports under the range, the raised chart 15%. Without 2022-23, without 2024-25, or on the 5 am clock the words would be "not shown better than Utah's level" (the reviewer's check, after the result). What it has over Utah's is the level: averages and big-storm odds closer to what came. Over today's level it wins without any one winter but last, which ran high.
+- **The ranges are still a little narrow.** 70% of whole runs land inside "possible", where 80% should, and as many now fall under it as over it (15% each). A factor moves a range; it can't mend its width.
+- **One winter still swings a lot:** 0.79 of what fell in 2022-23, 0.80 in 2020-21, 1.29 last winter, when nothing beat the top.
+- **Single mornings and storms past day 9 miss by 1 to 4% more** than now (single mornings 1 to 3% more than at Utah's level too). The gain is in the ranges, the totals and the odds, not in calling a given morning.
+
+**Reading 2, our call: "Switch: as close; not for warm storms."** The same question as §41, at Jackson only (4,242 storm totals, 82 blocks).
+
+| Storm totals | Reports above our start today / the raised chart | Average miss | Start over what fell | Reading |
+|---|---|---|---|---|
+| **All** | 54% / 47% | 5.37" / 5.37" | 0.82 / 0.93 | Switch: as close (-0.1%, -3.2 to 2.6) |
+| Averaged with NBM, to 6 mornings out (1,778, 78 blocks) | 69% / 64% | 5.25" / 5.05" | 0.69 / 0.74 | Switch: closer (3.8%, 2.3 to 5.0) |
+| Warm storms, -7 C or warmer 400 m above the stake (277, 26 blocks) | 44% / 32% | 3.07" / 3.42" | 1.10 / 1.23 | Reads high: left out |
+| All but the warm ones (3,965, 81 blocks) | 55% / 48% | 5.53" / 5.51" | 0.81 / 0.91 | Switch: as close (0.4%, -2.8 to 2.9) |
+
+It holds with Utah's level 5% either way and on the 5 am clock. "As close" is not "better": the case for it is one set of numbers.
+
+**A tilt with temperature was tried once and not kept.** Fitted on the other five winters it came out steady, 5.2 to 6.3% less snow a degree C warmer, but storm totals missed by no less (0.1%, -3.4 to 3.4). Written after the result, no reading:
+
+| Forecast temperature, 400 m above the stake | Totals / blocks | Over what fell: our start today / the chart now / raised / raised and tilted | Average miss, same order |
+|---|---|---|---|
+| Under -13 C | 1,011 / 52 | 0.71 / 0.66 / 0.80 / 1.01 | 6.3 / 6.6 / 6.1 / 6.6" |
+| -13 to -11 C | 1,051 / 72 | 0.72 / 0.66 / 0.81 / 0.84 | 6.2 / 6.5 / 5.9 / 5.9" |
+| -11 to -9 C | 1,198 / 72 | 0.87 / 0.81 / 0.99 / 0.93 | 5.2 / 5.2 / 5.3 / 5.2" |
+| -9 to -7 C | 695 / 53 | 1.04 / 0.96 / 1.17 / 0.98 | 4.0 / 3.9 / 4.3 / 4.0" |
+| -7 C and warmer | 249 / 26 | 1.09 / 1.00 / 1.23 / 0.89 | 3.1 / 3.0 / 3.5 / 3.3" |
+
+So even raised, the chart runs a fifth low in cold storms and about a fifth high from -9 C up. The tilt evens that out on average and costs as much in single cold storms as it saves elsewhere. The same lean shows in our own calls' start.
+
+**Its odds now read true** (also after the result): when the members' share with 3"+ on a single morning, 10 to 14 mornings out (4,118 of them), averaged 18, 32, 48 and 67%, it came 19, 35, 50 and 64% of the time (now: 18, 32, 47 and 65% said, 22, 41, 54 and 66% came). For 12"+ in three mornings first due 10 to 12 (2,433): said 17, 32, 48 and 65%, came 21, 36, 44 and 71%.
+
+**The resort's own headline, judged apart.** It adds up to 1.08 times the Bowl's stake on the 831 mornings both reported. So a chart that is right at the Bowl sits under it, as it should: 8 to 15% here. Raised, the chart still comes closest of the three (reported mornings only, 5 am clock; the private file was read where it is):
+
+| Against the headline | Reports over the top of "possible", the chart now / Utah's / raised (10% is right) | Average over the headline |
+|---|---|---|
+| One morning, 2 to 9 | 22% / 19% / 15% | 0.71 / 0.77 / 0.86 |
+| One morning, 10 to 14 | 15% / 14% / 11% | 0.75 / 0.82 / 0.92 |
+| Three mornings, first due 3 to 7 | 32% / 26% / 20% | 0.69 / 0.75 / 0.85 |
+| Three mornings, first due 10 to 12 | 23% / 19% / 16% | 0.73 / 0.80 / 0.89 |
+
+
+**What could still be wrong.** All six winters were read twice before for near relatives of this question. The Bowl and the gauge drift: 15.0" an inch in the first ten winters, 17.5 in the last six, and this December's 12 mornings sit at 11.6. The European AI takes the step on trust: it has one past winter. The single run holds 0.91 of what fell with the step over 300 days of first hours in two winters (0.74 now), on a copy that runs 1 to 12% wet. Utah's past lines are rebuilt from this fall's charts. 00z runs only.
+
+Tables: `research-data`, `our-start/jackson-bowl.md`, `jackson-by-temperature.md`. Scripts: `research/jackson_bowl.py`, `pipeline/test_jackson_bowl.py`.
+
+## Do our odds of a big storm run short? (PLAN §46; Dec 26 2026)
+
+**For Aybars: at Alta, yes, a little. On 15 winters nobody had read for this, 12"+ came about 5 points more often than a brief would have said, against 10 points on the six recent ones that raised the question. At Jackson the older winters don't show it.**
+**Starting our Alta call at the middle of the 15-day chart's two lines, except in warm storms, would give one set of numbers there, and that is its case. It is about as good as today's start, not sharper: on the six recent winters it says 53% for 12"+ where 56% came (today 46%), on the older ones about 3 points too much, with a somewhat larger miss. It's offered as a trial; nothing changes without your yes.**
+
+Calls of 6"+ first due 4 to 8 mornings out, 2 or 3 mornings, with the rule's own range and odds. Rules and code were reviewed twice and fixed before the run (b16d95ac). In brackets: 95%.
+
+**1. Is it more than luck?** Older winters, 2000-01 to 2018-19 less 2003-04, from five members of the American ensemble (Alta from 2004-05).
+
+| | Calls / winters | 12"+, said / came | Shortfall as read | With what five members hide put back | Reading |
+|---|---|---|---|---|---|
+| **Alta** | 2,459 / 15 | 46% / 48% | +2 points (-2 to 6) | +5 (1 to 9) | **More than luck** |
+| **Jackson** | 2,908 / 18 | 38% / 34% | -4 (-9 to 1) | +1 (-4 to 6) | **Not settled** |
+
+- **The points put back decide Alta's reading;** without them it's "Not settled". Five members say a little too much, by 3 points at Alta and 5 at Jackson on the recent winters. That was set before the run, and forecasts alone gave about the same.
+- **It comes and goes by winter.** Alta ran short by 16 to 18 points in 2022-23, 2023-24 and 2024-25 and by 2 or less in the other three recent winters; 7 of the 15 older ones ran short.
+
+**2. What mends it?** The six recent winters, each start made without the winter it is tried on.
+
+| | Odds score against today's | Better in | 12"+, said / came | 18"+, said / came | Average miss | Over the top / under the bottom | Passes? |
+|---|---|---|---|---|---|---|---|
+| **Alta** today | | | 46% / 56% | 26% / 36% | 7.32" | 14% / 11% | |
+| A raise (1.32 on Utah's middle) | 3.1% lower (-1.7 to 7.2) | 3 of 6 | 54% / 56% | 34% / 36% | 7.33" | 9% / 15% | No, the odds score |
+| A lean (3% a degree, times 1.38) | 4.7% (-1.1 to 9.8) | 3 of 6 | 55% / 56% | 35% / 36% | 7.29" | 8% / 15% | No, the odds score |
+| **The 15-day chart's start** | 3.5% (-1.0 to 7.4) | 3 of 6 | 53% / 56% | 33% / 36% | 7.29" | 10% / 14% | **Yes** |
+| **Jackson** today | | | 36% / 43% | 17% / 20% | 5.58" | 11% / 7% | |
+| A raise (1.14) | 0.4% (-2.7 to 2.8) | 4 of 6 | 42% / 43% | 22% / 20% | 5.62" | 7% / 9% | No, the odds score |
+| **A lean (3% a degree, times 1.10)** | 2.5% (-0.3 to 4.8) | 5 of 6 | 41% / 43% | 21% / 20% | 5.50" | 7% / 9% | **Yes** |
+| The 15-day chart's start, raised as in §45 | 1.0% (-2.2 to 3.5) | 4 of 6 | 41% / 43% | 21% / 20% | 5.58" | 8% / 9% | No: its far end is -2.2%, the limit -2% |
+
+- **The chart's mark was "does no worse", not "is sharper":** its case is one set of numbers. The raise and the lean had to be sharper on the older and recent winters together, and only Jackson's lean was (2.5%, 0.5 to 4.3).
+- **The lean with temperature is real at Jackson on the older winters** (1.8%, 0.1 to 3.7), not shown at Alta (0.9%, -1.2 to 2.7). It came out at 3% less snow a degree C warmer whichever winter was left out, but for one (4% without 2005-06).
+- **By the rules, two starts are put forward: the chart's at Alta, the lean at Jackson.**
+
+**3. A gap in the rules, seen after the result.** The lean's size was tried on the older winters with a level made for them, never with the level that would go live. So both starts were tried as they would go live on every winter, all read from five members (`after`; no reading; winters weigh alike). Five members say about 3 points more at Alta and 5 at Jackson than the start we use.
+
+| | Odds score against today's | Better in | 12"+: today said / it would say / came | Average miss, today's / it |
+|---|---|---|---|---|
+| Alta, the chart (a stand-in: today's start times 1.17 cold, 1.21 in between, 1 warm), 15 older winters | 2.3% higher (5.7 higher to 0.8 lower) | 4 of 15 | 45% / 53% / 47% | 7.18" / 7.62" |
+| The same, all 21 | 1.0% higher (4.1 higher to 1.8 lower) | 7 of 21 | 46% / 53% / 49% | 7.43" / 7.77" |
+| Jackson, the lean times 1.10, 18 older winters | 3.4% higher (0.5 to 6.9) | 5 of 18 | 38% / 42% / 33% | 5.53" / 5.73" |
+| The same, all 24 | 2.4% higher (0.2 to 4.9) | 8 of 24 | 38% / 43% / 35% | 5.64" / 5.79" |
+
+- **Five members flatter a lower start.** On the recent winters they cost the two starts 3.2 and 2.7 points of score against the whole start. Put back, with section 1's points: over all winters **Alta's chart start says 53% where about 52% would come, and scores about 2% better than today's (not clear of 0); Jackson's lean says 43% where about 40% would, today's 38%, and scores level.** That correction is itself made after the result, from six winters, with no range.
+- **So on winters nobody had read, Alta's chart start is about as good as today's, not better:** it overshoots by about 3 points at 12"+ and 18"+, more reports fall under its bottom (20% against 16%), and it misses by 6% more, about half of that from the five members. Jackson's looks like a wash.
+- **Why the groups differ:** mostly not the forecasts: per inch of water in the nearest gauge they hold nearly the same snow at Alta in both, and 5% less in the recent winters at Jackson. The stakes caught 7% and 8% more snow per inch of gauge water in the recent winters. That can be the stakes, or the winters.
+
+**What is offered.** *Alta: yes, as a trial, for the sake of one set of numbers.* Our number and the chart become one outside warm storms (13% of calls), where the chart reads too high and today's start stays. On the recent winters, the only ones with the chart itself, its odds are closer and its miss no larger; the older ones say it costs a little. It would start with the first storm after New Year's. *Jackson: not yet.* The lean passed its marks, but the wider check takes most of its gain away, and it would add a third way of making a number there. It is graded with Alta's on this winter's saved runs after April 30.
+
+**On the newest runs** (12z 12/25, forecasts only; the logged New Year's calls stay):
+
+| | Today: most likely, range, odds of 12 / 18 / 24"+ | Changed |
+|---|---|---|
+| Alta, reports Dec 31 and Jan 1 (warm, -5 C) | 9", 3 to 20", 30 / 15 / 5% | The same |
+| Alta, Jan 2 and 3 (-9 C) | 14", 4 to 31", 55 / 35 / 20% | 19", 6 to 38", 70 / 50 / 35% |
+| Jackson, Dec 31 and Jan 1 (-7 C), the lean | 13", 5 to 25", 55 / 25 / 10% | 12", 4 to 24", 50 / 25 / 10% |
+| Jackson, Jan 2 and 3 (-10 C), the lean | 7", 1 to 18", 25 / 10 / 5% | The same |
+
+Over the six recent winters the usual step at Alta was 2" up, 0 to 4" in most calls. Jan 2 and 3 is one of the larger ones, because the chart's European is far wetter than Utah's.
+
+**How it would run live** (`big_odds.py live`, after the result). The chart's saved runs hold no temperature, so it is read back from their snow ratio (here by morning; `fam_total.py` does it by 6 hours). That way half as many storms count as warm (7% of calls against 13%) and the marks hold: odds score 3.3% lower (-1.4 to 7.3), average miss 7.33" against 7.32", 10% over the top, 14% under the bottom. **A storm near -7 C can change sides from one run to the next:** 3% of runs a day apart do, and then our number moves 4" at the median (one in ten by 9" or more) where today's moves 2". On all runs it moves 2" either way.
+
+**What could still be wrong.** The recent winters have been read several times. The older ones stand on one model's five members and one level set on other winters, and the check in part 3 uses a stand-in for the chart at Alta, as no older chart exists. The storm's temperature comes from the model in the test; live it has to be read from the chart's runs. A real call moves off its start for NBM and the experts, and that isn't graded here.
+
+It bears on the card "Alta's start, January to April", which the chart's start would replace except in warm storms. Tables: `research-data`, `our-start/big-odds.md` and `big-odds-after.md`; the older winters' temperatures are in `our-start/older/`. Scripts: `research/big_odds.py`, `pipeline/test_big_odds.py`.
+
+## Does "cold and calm" pick the better-riding days at Jackson too? (PLAN §47; Dec 26 2026)
+
+**For Aybars: not shown. Changes nothing today.** At Jackson, a powder day called cold and calm 4 or 5 days out rode better than one not called so 43% of the time, the same 29% and worse 28%. That leans the way Alta's did (57, 27, 17%), but the first two winters show nothing, and it did no clearer job than the forecast's inches. The flag stays an Alta line. The test compares Jackson's powder days with each other, so it says nothing about Jackson against Alta.
+
+**How.** Rules, cutoffs and code were reviewed and committed before any fresh day's words were read (be0b4bc, c0cc7bc), and the result was read once. The record is the Bridger-Teton Avalanche Center's dated field reports from people who were out in the Tetons that day, with its bulletins: public only since November 2022, so four winters. Of 153 fresh days at Rendezvous Bowl, 142 had words and 106 said how the snow rode, in 34 spells. The cutoffs are Alta's, unchanged. The two blind readers were within a point on all 31 days both rated (rank 0.91).
+
+| Two fresh days, 4 or 5 days out: which rode better? | Right, a tie counting half | 90% range | Bar |
+|---|---|---|---|
+| **The cold and calm one** (54 days against 52) | **58%** | 48 to 67% | 60%, range over 50%: **missed** |
+| The one with more snow in the forecast | 52% | 44 to 60% | beside |
+| Cold and calm less more snow | +6 points | -8 to +20 | range over 0: **missed** |
+| 2022-23 and 2023-24 / 2024-25 and 2025-26 | 49 / 70% | | both over 50%: **missed** |
+
+By the rule that is **undecided**, not dropped: the range reaches past 60%. This winter's days join it in spring (`TODO.md`).
+- **By winter** (description): 57, 37, 73 and 86%, on 39, 21, 24 and 22 rated days; the last winter had only two flagged days. Within one winter 58%, within one calendar month 57%, on the 100 days with a field report 59% (50 to 69).
+- **Rated good or better** (description): 31 of the 54 days called cold and calm, 21 of the 52 others.
+- **Other lines** (descriptions, not to be picked from): 16 kt 62% (51 to 73), 25 kt 56%, cold alone 63%, calm alone 62%. At 2 or 3 days 59%, at 6 or 7 days 68% (61 to 75). A forecast that reads better a week out than two days out is a sign of how much these numbers move by chance, not a reason to use the longer one.
+
+**Jackson's day measure holds (finding).** §34 scored Jackson's storms with the four checks but never set them against words. On the same 106 days:
+
+| Two fresh days, which rode better? | Right | 90% range |
+|---|---|---|
+| **The four checks** (69 good days against 37) | **67%** | 57 to 76% |
+| More inches in two mornings than the middle day | 63% | 54 to 73% |
+| Light alone / Calm alone | 75 / 66% | 67 to 82 / 52 to 77% |
+
+It clears Alta's bar (65%, range over 50%, 60+ rated days), so the list of Jackson's 121 storms has some support of its own. It is thinner than Alta's (74%): at Jackson inches do nearly as well, which they didn't at Alta (55%). Stays cold failed on only 4 rated days, so it is untested. By winter the four checks read 64, 50, 82 and 76%, and Light alone did better than all four together (8 points, 90% 2 to 14; the reviewer's count, after the look): a lead for a simpler measure at Jackson, not a change to it.
+
+**What it can't say.** Four winters and 34 spells: a true edge as large as Alta's would have passed about three times in four (the rules' reviewer's rough simulation), so the miss is weak evidence against the flag. The reports come from Teton Pass and the park more than the resort, often lower than Rendezvous Bowl. One older American model. Data: `research-data`, `storm-ski/` (`jackson_*`); code: `research/storm_ski.py` (`jwords`, `jackson`).
+
+## Past winters played chase by chase on the forecasts of the time (PLAN §48; Dec 26 2026)
+
+**For Aybars: holding out for storms that look cold and calm came out a little ahead of going at the first good ones, but not by enough to rule out luck. It meets the line set beforehand for offering it to you as a trial, unproven. Nothing changes today.** At Alta, two chases a winter over 21 winters: 2.7 good ski days against 2.3, of a possible 6. That is about one more good day every two or three winters.
+
+Rules and code were fixed and reviewed before any result was read (8e2522d). Every pick saw only that day's forecast, 3 to 5 days ahead; everything learned came from the other winters. A good day is §34's: fresh, light, calm and cold. Tables: `research-data` `chase-bar/winter-replay.md`.
+
+**1. The reading: "Not shown" (finding).** Holding out for cold and calm less the first good storms, Alta, two chases: +0.38 good days a winter (99% -0.24 to +1.00), ahead in 8 of 21 winters, level in 10, behind in 3.
+
+| Two chases a winter, 21 winters | Alta, good days | Both places, good days | Alta, chases under 12" |
+|---|---|---|---|
+| First storms expected to bring 20"+ | 2.29 | 2.62 | 3 of 42 |
+| **Holding out for cold and calm** | **2.67** | **3.10** | 4 of 41 |
+| Holding out for size | 2.14 | 2.81 | 3 of 41 |
+| Nothing before Jan 14 | 2.33 | 2.81 | 3 of 39 |
+| Cold and calm ones only | 2.00 | 2.81 | 3 of 28 |
+| Best of what was forecast, looking back | 3.90 | 4.71 | 2 of 40 |
+
+(Don't read Alta against both places: with both on offer they are scored a more lenient way.)
+
+**2. It meets the offer line (finding).** At Alta it leads the first good storms by 0.38 (0.25 was asked), waiting until Jan 14 by 0.33 and holding out for size by 0.52; with both places on offer it leads by 0.48. Made-up looks that say nothing meet that line about 2 times in 100, looks as good as §34's about 20 in 100.
+
+**3. What speaks for it (description).**
+- With the looks dealt out again among trips of the same month at Alta, a lead this big came up in 1% of 1,000 deals, so it isn't just the calendar. No fixed date to wait for, from Dec 15 on, did better than 2.43 even picked looking back (the reviewer's count). With both places on offer it came up in 13% of 300.
+- Trips at Alta expected to bring 20"+ that looked cold and calm (35) had 1.5 good days of three; the rest (104) had 1.1.
+
+**4. What speaks against it (description).**
+- **It leans on a few winters.** Without its best winter the lead at Alta is +0.25; without its best two, +0.16. It is about the same on the 15 older winters (+0.40) and the six newest (+0.33).
+- The cutoffs for cold and calm were chosen on Alta's storms of these same winters, which can only flatter it.
+- **Taking nothing but cold and calm storms does worse than going at the first good ones** at Alta (2.00 against 2.29): about one and a half a winter are on offer, and chases go unused (1.3 of 2 spent). The gain needs the falling bar, which takes any good storm once the winter runs short.
+- With three chases and both places on offer there is no lead (-0.05). At Jackson alone, with two chases, the look changed one winter of 21; with one chase it did worse (-0.33). Its own test there, on how the snow rode, is undecided (PLAN §47).
+
+**5. Busts are rare either way (description).** Of storms expected to bring 20"+ 3 to 5 days out, 10% brought under 12" at Alta (139 trips) and 14% at Jackson (50). What fails is the skiing: the first good storms gave no good day at all in 3 winters of 21 at Alta, with two chases.
+
+### Where our storm total starts, against the plain ensemble average
+
+**Our start is closer at both places (finding, on winters already read).** Three-morning totals, first due three days after the run, six winters, the start in use from January 4.
+
+| Place | Average miss, plain | Average miss, ours | Ours smaller by (95%) | Winters ours was closer | Said over what fell, plain / ours | Totals / ten-day blocks |
+|---|---|---|---|---|---|---|
+| Alta | 7.8" | 6.1" | 22% (15 to 29%) | 6 of 6 | 0.98 / 0.96 | 450 / 75 |
+| Jackson | 5.8" | 5.2" | 11% (3 to 19%) | 5 of 6 | 1.00 / 0.82 | 436 / 78 |
+
+At Jackson ours misses by less but runs low: 0.82 of what fell. Two mends for it are on file: starting from the raised 15-day chart (§45, "Switch: as close") and a lean with temperature (§46), which stayed out. This tests only where a call starts; what NBM, the experts and judgment add isn't on file for past winters.
+
+### Does Claude recognize past storms from numbers alone?
+
+**Not well enough to trip the stop, but not blind either.** Ten storms, a fresh session each, numbers only, no year. None was more than 20% sure of its winter and none recalled how a storm skied or what it brought. **Two of ten named the right winter, and both also named the right week** (January 20 2018 and February 15 2025), where luck gives about one in 20. The rule set beforehand stops at more than two. Answers: `research-data` `chase-bar/recognize.md`.
+Rating 200 storms this way would take about 200 times 43,500 tokens, a few seconds each. With one storm in five placed in its week, some of any skill it showed could be memory.
+
+**Limits.** The picks are fixed rules, not our briefs. Older calls come from five members of one model, newer ones from two whole ensembles. Every third run can miss the day a storm first stood out. No winter here is unread.

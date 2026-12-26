@@ -28,7 +28,7 @@ in older text means Alta/Snowbird and Jackson.
 A day-trip GO may rest on snow that falls while the lifts run (Aybars, Dec 22 2026). Timing decides it:
 - Call it a **storm day** and say the morning report will read low.
 - Say when it falls, with the hourly source and run: how much by first chair, from first chair to noon and after noon,
-  and when it snows hardest. He often leaves around noon on a weekday, so snow after noon counts there only if he plans to stay.
+  and when it snows hardest. His usual day is about 9 am to 1 pm; bell to bell only when it's truly exceptional (Dec 25 2026). So snow, sun or wind after 1 pm counts there only if he plans to stay.
 - No hourly read, or the hourly sources split on whether it comes before he'd leave: WATCH, and name what would settle it
   (Claude's default, not his words).
 - The grade is unchanged: the morning report first, the in-day snow beside it.
@@ -43,6 +43,41 @@ day trip, "not worth the drive unless its going to be *really* good". Below that
 **When:** a Tier 3 day with a lift at the pick on hold for avalanche work; not a wind hold or a closure for the day, which can be a reason to go elsewhere.
 **Do:** keep the pick and name a time to wait until.
 **Evidence:** `[prior]`; seen once, in a log not yet verified (`live/colorado-2026-12-22.md`).  **Against:** none yet.  **Reviewed:** 2026-12-22
+
+## Cold and calm days at Alta
+**Rule:** if it snows, an Alta day forecast cold and calm 4 or 5 days out is likelier to ride well than one that isn't; more forecast snow doesn't tell you which day rides better.  **Status:** working
+**When:** an Alta/Snowbird storm at WATCH or higher with ski days 5 days away or less, and `flow` `latest/cold_calm.md` gives those days a yes or a no. Not Jackson (tested on four winters, not settled) or Colorado (never tested).
+**Do:** beside the storm's inches, say which of its days look cold and calm. It changes no call, amount or row by itself. A no is not a point against a day, since most of those rode well too, and between two storms it is only the next card's tie-breaker.
+**Evidence:** `[backtest: 215 fresh days in 13 winters, research/backtest.md "Which past storms skied best"; live: none]`: against a day not called so it rode better in 57% of pairs, the same in 27%, worse in 17%, and better more often than worse in all 12 winters with 10+ rated days. That is 4 or 5 days out; 2 or 3 days out reads the same (56, 27, 17%). One American model, judged by avalanche forecasters' words.  **Against:** none on how a day rides; on which chase to spend, see the next card.  **Reviewed:** 2026-12-26
+
+## Cold and calm as a tie-breaker between Alta chases (trial)
+**Rule:** when two Alta storms are about as big and only one trip will be spent, lean to the one that looks cold and calm.  **Status:** prior (trial, unproven; Aybars took it Dec 26 2026; graded after April 30 2027)
+**When:** the *near storm* is a Tier 1–2 Alta/Snowbird storm at WATCH or GO, its first ski day 5 days away or less. The *other storm* is any other Alta/Snowbird storm in the forecast he could go for instead, whatever its call. We expect 20"+ in three mornings from each, and the ranges overlap; where we have no number of our own for the other, use the middle of the 15-day chart for its best three mornings, and 20"+ there is enough. *Looks cold and calm:* a yes on two or more of its first three ski days in `flow` `latest/cold_calm.md`, days 6 and 7 included; with a day not covered yet, two yeses are enough, and otherwise it has no answer yet. Never Alta against Jackson or Colorado, and never against a storm that isn't in the forecast yet.
+**Do:** the storm that has the look gets the lean, said as a tie-breaker and as unproven. If both have it, or neither, there is none. If the other storm has no answer yet, a near storm with the look still gets the lean, worded as such, and one without it loses nothing. Size, wind closures, terrain, the road and his dates come first. It never makes or blocks a GO, and moves no amount.
+**Evidence:** `[backtest: 21 winters, 35 of 139 forecast 20"+ trips with the look, research/backtest.md "Past winters played chase by chase"; live: none]`: at Alta, two chases a winter, holding out for the look gave 2.67 good ski days against 2.29 for going at the first good storms (99% -0.24 to +1.00 on the difference), ahead in 8 winters, level in 10, behind in 3.  **Against:** it could be luck: without its two best winters the lead is +0.16, and the look's cutoffs were chosen on these winters. The test took storms as they came, up to 3 to 5 days off; it never set two storms side by side. Taking only storms with the look did worse (2.00).  **Reviewed:** 2026-12-26
+
+## Utah parking `[yours]`
+Aybars, Dec 26 2026: flag when to try for parking on any Utah trip being planned, since it refunds and he wants it as early as possible; refreshing the night before
+typically works too. **Alta is his pick over Snowbird on most days:** the connection between them is usually open, and Alta stays calmer. **At Snowbird he parks free,**
+which means getting there as early as possible, and doesn't pay unless we give a reason for that day.
+Read on the resorts' own pages Dec 26 2026; read them again each October. "Holidays" are the dates each resort names, every day of them.
+
+| | Reservation needed | More go on sale (MT) | Cost, and cancel by | Catch |
+|---|---|---|---|---|
+| [Alta](https://www.alta.com/getting-here/parking-info), [book](https://reserve.altaparking.com) | 8 am – 1 pm, Fri–Sun to Apr 4 and Apr 25; Dec 18 – Jan 3, Jan 18, Feb 15. Before 8 am: every day to Apr 4, its own reservation | **Sun 3 pm** for the coming weekend or holiday; part since October | $25 (before 8 am, Mon–Thu: $15); 8 am that day | Four held at once; a no-show is a warning, then $100; none when needed, $150 |
+| [Solitude](https://www.solitudemountain.com/discover-solitude/getting-here-parking), [book](https://www.parksolitude.com) | Before 11 am, Fri–Sun to Mar 28; Dec 25 – Jan 3, Jan 18, Feb 15 | **Sun 6 pm** for the coming weekend, a few at 6 am that day; part since October | $35, free with 4 or more people; 6 am that day | Three held at once; a no-show costs a fee |
+| [Brighton](https://www.brightonresort.com/getting-here-and-parking/winter-parking-and-reservations/winter-parking-guide), [book](https://reserve.inflowparking.com/qr/ParkBrightonResort/welcome) | Before noon, Fri–Sun to Apr 18; Dec 18 – Jan 3 (not Christmas), Jan 16–19, Feb 13–16 | **Mon 6 pm** for the coming weekend, then 8 am and 2 pm the day before | $25, $10 with 4 or more people; 8 am that day | Five held at once; a no-show can cost a penalty |
+| [Snowbird](https://www.snowbird.com/the-mountain/parking/parking-faq/), [book](https://snowbird.wasatchparking.com) | Never: most lots are free, first come. Its page says not to drive up once they are full | Paid spots: Sun 3 pm for the coming week; most of the season is on sale | From $30, $40 on weekends and holidays; 7 am that day | A paid spot is held until 1 pm; not showing up loses the money |
+
+- **When to say it:** from the first update that lists the trip, a heads-up with no call included, never waiting for a GO. Look now for what is already on sale, then at the
+  release that covers his days: the last one before the first day he'd ski, then one for each later weekend. A holiday Monday goes with the weekend before it (Alta: Jan 10 for Jan 18, Feb 7 for Feb 15).
+- **Alta by default.** Solitude or Brighton when the trip names one as a ski day, or as the fallback because Little Cottonwood may not open. Brighton's day-before releases suit
+  a fallback: by then the canyon's outlook is clearer.
+- **Snowbird as the pick:** no booking, only that the free lots go to whoever is there first, so go up as early as he can. Suggest paying only when
+  that day has its own reason, such as Snowbird clearly better than Alta on a holiday powder morning; a weekend alone isn't one. (What counts is Claude's default, not his words.)
+- **Days that need none** (most Mondays to Thursdays): say so in a few words, and that Alta before 8 am still does.
+- **The trip is dropped, its days move, or we pick another resort, in Utah too:** cancel what he holds by the time in the table.
+- He books it himself. Whether spots are left is only said if the booking page was read that day.
 
 ## Known failure modes `[yours]`
 1. **Marginal temps:** lots of moisture, but warm, dense snow or rain at the base or mid-mountain.

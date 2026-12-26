@@ -14,6 +14,9 @@ The total is our call and is never changed here. Only its timing comes from mode
   tidy   pieces under MIN_IN are dropped and the rest scaled back up, then rounded to 0.5", or to 1" from WHOLE_IN up, so they add to our total exactly.
 A storm under way keeps its last shares once the models no longer hold its first hours (5 am on its second day). If our total has changed since, the same
 shares are used on it.
+Once some of its mornings are reported (the call's own stake, live/reported.csv), the split above is left as it is and left() adds what to show instead:
+the pieces of the mornings not yet reported, scaled down where they add to more than our total less what is reported (to the nearest half inch). They are
+never scaled up: a storm that has come in short so far does not move its shortfall onto the days ahead. A morning missing from the reports before a later one leaves that part unknown, and no amounts are shown.
 This is a display. Tested on six past winters for storms starting up to 4 days out, whole days only: NBM (version 4) had the biggest day right 6 to 7 times
 in 10, guessing 4.3 to 5.4, and its inches a little closer than an even split. 4 days out that is two-morning storms only. Farther out, the day and night
 halves, NBM v5 and the average with the NWS grid are untested (research/backtest.md, "Does NBM put a storm's snow on the right day?").
@@ -96,6 +99,36 @@ def kept(k, site, updates, same=False):
     return None
 
 
+def morning(x):
+    """The report morning a piece of a split falls on: 5 am Mountain standard time closes it (a whole day or a night ends on the next date)."""
+    at = dt.datetime.strptime(x["at"], "%Y-%m-%dT%H:%MZ") - dt.timedelta(hours=7)
+    return (at.date() + dt.timedelta(1)).isoformat()
+
+
+def left(k, reported):
+    """What is still to come of one of our numbers. reported: [{"d": morning, "in": inches or None}] at its stake. None while no morning of the storm
+    is reported, or with no number of ours. Else {"got": reported so far, "gap": a morning is missing before a later one, "over": every morning is in,
+    "in": our total less got, "split": the pieces to come, never more than "in" nor than the split had them, or None, "dry": the split had nothing on those pieces}. "split" is also
+    None when too little is left to place. On a gap "in" and "split" are None and "over" is False."""
+    got = {x["d"]: x["in"] for x in reported if x["in"] is not None and k["first"] <= x["d"] <= k["last"]}
+    if not got or k["ml"] is None:
+        return None
+    last = max(got)
+    day = dt.date.fromisoformat
+    gap = len(got) < (day(last) - day(k["first"])).days + 1
+    out = {"got": sum(got.values()), "gap": gap, "over": not gap and last >= k["last"], "in": None, "split": None, "dry": False}
+    if gap:
+        return out
+    out["in"] = max(0, int((k["ml"] - out["got"]) * 2 + 0.5) / 2)
+    ahead = [x for x in k.get("split") or [] if morning(x) > last]
+    share, had = sum(x["share"] for x in ahead), sum(x["in"] for x in ahead)
+    out["dry"] = bool(k.get("split")) and not had
+    amounts = [x["in"] for x in ahead] if had <= out["in"] else share and rounded(out["in"], [x["share"] / share for x in ahead])
+    if share and amounts and sum(amounts):
+        out["split"] = [{**x, "in": a, "share": round(x["share"] / share, 3)} for x, a in zip(ahead, amounts)]
+    return out
+
+
 def add(calls, sites, today, now, updates, keep=False):
     """Puts "split" (or None) on every number of ours. keep: the newest update's own split first, while our total stands (the app, and a save with no new words)."""
     for c, v in calls.items():
@@ -120,6 +153,10 @@ def main():
     today = now.astimezone(ad.MT).date()
     calls = ad.our_calls(root, today)[1]
     add(calls, page["sites"], today, now, su.load(root, KEPT))
+    fell = ad.fell(root, today)
+    for c, v in calls.items():
+        for k in v:
+            k["left"] = left(k, fell[c]["days"])
     print("\n".join(lines(calls)))
     return 0
 
@@ -130,7 +167,16 @@ def lines(calls):
         for k in v:
             said = ", ".join(f"{x['label']} {x['in']:g}\"" for x in k["split"] if x["in"]) if k["split"] else "no split (the models don't cover it, or have no snow)"
             out.append(f"{c} {k['first']} to {k['last']}, {k['ml']:g}\": {said}")
+            if k.get("left"):
+                out.append(f"  under way, what the app shows: {under_way(k['left'])}")
     return out
+
+
+def under_way(x):
+    if x["gap"]:
+        return f"{x['got']:g}\" reported, but a morning is missing, so what is left isn't known"
+    said = ", ".join(f"{y['label']} {y['in']:g}\"" for y in x["split"] or [] if y["in"])
+    return f"{x['got']:g}\" reported, {x['in']:g}\" of our total not yet" + (f"; the split has on mornings not yet reported: {said}" if said else "; the split puts none of it on mornings not yet reported" if x["dry"] else "")
 
 
 if __name__ == "__main__":

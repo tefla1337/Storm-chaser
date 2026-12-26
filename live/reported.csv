@@ -228,3 +228,17 @@ morning,resort,snow_24h,kind,base,pct_open,report_time,captured,note,window,swe_
 2026-12-25,jacksonhole-raymer,1.0,reported,50,,5:00am,2026-12-25,BTAC 5AM-5AM sheet Raymer 9360 (1.0 on 0.075 water),report,0.075,
 2026-12-25,steamboat-summit,0,reported,34.5,31,5:00am,2026-12-25,Steamboat Daily Message (no new-snow line; summit base 34.5),report,,
 2026-12-25,steamboat-mid,0,reported,21,31,5:00am,2026-12-25,Steamboat Daily Message (no new-snow line; mid base 21),report,,
+2026-12-26,alta,4,reported,61,82,9:00am,2026-12-26,OpenSnow snow-report,report,,
+2026-12-26,snowbird,3,reported,62,91,5:14am,2026-12-26,OpenSnow snow-report,report,,
+2026-12-26,jacksonhole,12,reported,61,77,7:03am,2026-12-26,OpenSnow snow-report; snow_since_close from jacksonhole.com mountain report (updated 12/26/26 7:03 AM) OVERNIGHT Summit 6,report,,6
+2026-12-26,grandtarghee,8,reported,54,95,7:30am,2026-12-26,OpenSnow snow-report,report,,
+2026-12-26,steamboat,3,reported,24,46,5:46am,2026-12-26,OpenSnow snow-report (mid-mountain),report,,
+2026-12-26,winterpark,2,reported,26,44,5:07am,2026-12-26,OpenSnow snow-report,report,,
+2026-12-26,arapahoebasin,1,reported,26,11,5:31am,2026-12-26,OpenSnow snow-report,report,,
+2026-12-26,copper,2,reported,28,75,5:00am,2026-12-26,OpenSnow snow-report; snow_since_close from Copper's own report (Overnight 2 and 24 Hour 2 dated Dec 26 5:00 am),report,,2
+2026-12-26,snowmass,3,reported,34,67,8:25am,2026-12-26,OpenSnow snow-report,report,,
+2026-12-26,aspenhighlands,2,reported,39,90,9:29am,2026-12-26,OpenSnow snow-report,report,,
+2026-12-26,jacksonhole-rendezvous-bowl,12.0,reported,58,,5:00am,2026-12-26,"BTAC 5AM-5AM sheet RBowl 9580 (12.0 on 0.9 water, 7.5%)",report,0.9,
+2026-12-26,jacksonhole-raymer,11.0,reported,61,,5:00am,2026-12-26,"BTAC 5AM-5AM sheet Raymer 9360 (11.0 on 0.8 water, 7.3%)",report,0.8,
+2026-12-26,steamboat-summit,3,reported,36,,5:00am,2026-12-26,"Steamboat Daily Message 5am (3 new in 24 h, 3 since close; summit base 36)",report,,3
+2026-12-26,steamboat-mid,3,reported,24,,5:00am,2026-12-26,"Steamboat Daily Message 5am (3 new in 24 h, 3 since close; mid base 24)",report,,3

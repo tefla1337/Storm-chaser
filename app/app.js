@@ -212,8 +212,7 @@
     let layer = names[0],
       model = "phys",
       run = null, // the start of the run picked; null, or one this map doesn't have: the run it opens on
-      view = store.get("view") in VIEWS ? store.get("view") : "west",
-      ratio = store.get("ratio") in RATIOS ? store.get("ratio") : "utah";
+      view = store.get("view") in VIEWS ? store.get("view") : "west";
     const chips = (kind, all, on) =>
       all.map(([k, l]) => `<button class="chip" data-${kind}="${k}" aria-pressed="${k === on}">${l.name}</button>`).join("");
     setTimeout(() => {
@@ -235,13 +234,12 @@
         shown = () => (runsOf(kind()).includes(run) ? run : D.runList[kind()]?.[0]),
         from = () => runFolder(kind(), shown()),
         regular = () => runFolder("flow", shown()),
-        paint = (k, t, between) => drawTrack(cv, view, k, t, from(), between, layer === "total" ? ratio : null, runsOf("total")[0]);
+        paint = (k, t, between) => drawTrack(cv, view, k, t, from(), between, layer === "total", runsOf("total")[0]);
       const tell = () => {
         const t = now.time,
           total = layer === "total",
           what = total ? `Inches of new snow since ${mt(now.since)}` : LAYERS[layer].what;
-        wh.innerHTML = `<b>${LAYERS[layer].title}${total ? `, ${RATIOS[ratio].name}` : ""}<small>${LAYERS[layer].from || MODELS[model].from}</small><small>${what}</small></b><b>${total ? "By " : ""}${mt(t, { weekday: "long", month: "short", day: "numeric" })}, ${mt(t, { hour: "numeric" })} MT<small>Hour ${now.hour} of the ${zrun(now.run)} run${now.hour < 360 && now.k === now.count - 1 ? ", where it ends" : ""}</small></b>`;
-        if (total) el.querySelector(".stakes").innerHTML = stakes(now);
+        wh.innerHTML = `<b>${LAYERS[layer].title}<small>${LAYERS[layer].from || MODELS[model].from}</small><small>${what}</small></b><b>${total ? "By " : ""}${mt(t, { weekday: "long", month: "short", day: "numeric" })}, ${mt(t, { hour: "numeric" })} MT<small>Hour ${now.hour} of the ${zrun(now.run)} run${now.hour < 360 && now.k === now.count - 1 ? ", where it ends" : ""}</small></b>`;
       };
       const draw = async () => {
         if (busy) {
@@ -286,9 +284,7 @@
           el.querySelector(".kinds").innerHTML = track
             ? `${["Rain", "Snow", "Sleet, freezing rain"].map((n, k) => `<b>${n}</b>${WATER.map((x) => `<i style="background:${x[k + 1]}"></i>`).join("")}`).join("")}<b></b>${WATER.map(([v]) => `<span>${String(v < 0.02 ? 0.02 : v).replace(/^0/, "")}</span>`).join("")}`
             : "";
-          if (!total) el.querySelector(".stakes").innerHTML = "";
           el.querySelector(".views").hidden = !single();
-          el.querySelector(".ratios").hidden = !total;
           el.querySelector(".models").hidden = !ai || single() || layer === "diff";
           el.querySelector(".says").textContent =
             L.says + (now.partial ? " This run is still coming in: sleet, freezing rain and the thickness lines are added about an hour after the rest." : "");
@@ -398,14 +394,6 @@
             draw();
           }),
       );
-      el.querySelectorAll("[data-ratio]").forEach(
-        (b) =>
-          (b.onclick = () => {
-            store.set("ratio", (ratio = b.dataset.ratio));
-            el.querySelectorAll("[data-ratio]").forEach((x) => x.setAttribute("aria-pressed", x === b));
-            draw();
-          }),
-      );
       cv.onpointermove = (e) => {
         const r = cv.getBoundingClientRect(),
           q = now?.read(e.clientX - r.left, e.clientY - r.top);
@@ -421,25 +409,11 @@
       names.map((k) => [k, LAYERS[k]]),
       layer,
     )}</div><div class="map"><div class="when"></div><canvas role="img" aria-label="Weather map from the European model; the words below it say what it shows"></canvas></div>
-    <div class="chips scroll ratios" hidden>${chips("ratio", Object.entries(RATIOS), ratio)}</div><div class="play"><button class="btn go">Play</button><input type="range" min="0" max="30" value="0" disabled aria-label="Forecast time"></div><div class="chips scroll runs"></div><div class="chips scroll models" hidden>${chips("model", Object.entries(MODELS), model)}</div><div class="chips scroll views" hidden>${chips("view", Object.entries(VIEWS), view)}</div><div class="kinds"></div><div class="key"></div><div class="stakes"></div><p class="small says" style="border:0;padding:8px 0 0"></p></div>`;
+    <div class="play"><button class="btn go">Play</button><input type="range" min="0" max="30" value="0" disabled aria-label="Forecast time"></div><div class="chips scroll runs"></div><div class="chips scroll models" hidden>${chips("model", Object.entries(MODELS), model)}</div><div class="chips scroll views" hidden>${chips("view", Object.entries(VIEWS), view)}</div><div class="kinds"></div><div class="key"></div><p class="small says" style="border:0;padding:8px 0 0"></p></div>`;
   }
 
   const snowKey = () =>
     LOOK.snow.map(([v, c]) => `<span><i style="background:${c}"></i>${v % 1 && v > 1 ? "" : v < 1 ? "TR" : v + '"'}</span>`).join("");
-  /* That run's total at each resort, at the time on the map, both ways. Alta and Jackson also get it with the run's water raised to their
-     gauges, the number the 15-day chart draws (app_radar.py raise_map). */
-  const stakes = (m) =>
-    `<div class="scroll"><table class="tbl"><thead><tr><th>New snow by then</th>${Object.values(RATIOS)
-      .map((r) => `<th class="n">${r.name}</th>`)
-      .join("")}<th class="n">Water</th></tr></thead><tbody>${Object.entries(D.regions)
-      .flatMap(([, r]) => r.sites)
-      .filter((c) => m.sites[c])
-      .map(
-        (c) =>
-          `<tr><td>${esc(both(D.sites[c]))}${m.sites[c][3] >= 1 ? `<small><b>About ${Math.round(m.sites[c][3])}"</b> once corrected: the water is raised to what falls here</small>` : ""}</td><td class="n">${amount(m.sites[c][0])}</td><td class="n">${amount(m.sites[c][1])}</td><td class="n">${m.sites[c][2].toFixed(2)}"</td></tr>`,
-      )
-      .join("")}</tbody></table></div><p class="small">The map's colors are this run as it comes, and it holds too little water for the mountains: about half of what falls at Alta, three quarters at Jackson. Colorado runs low too, by a fifth to a half at the four gauges we checked. Colorado's and Targhee's numbers aren't raised: we haven't worked out by how much there.</p>`;
-
   /* ---- pages ---- */
   /* ---- the next ski day and the week (app_days.py) ---- */
   const minus = (x) => String(x).replace("-", "−"),
@@ -908,15 +882,25 @@
       said.textContent = "Your browser blocked copying. Select the question above instead.";
     }
   });
-  /* What is coming, one row each: the call, the days and place in larger type, the point first, the rest smaller, a question to answer set apart. */
+  /* What is coming, one row each: the call, the days and place in larger type, the point first, the rest smaller, a question to answer set apart. A trip still open has the
+     case for it, the case against it, what we would do and when we decide (SCAN.md, "The case for and against"); a row written before that has only the last two. A point
+     that opens in bold starts its own paragraph. */
   function radar(b) {
+    const side = (name, s) =>
+      s
+        ? `<div class="side">${name && `<h4>${name}</h4>`}${s
+            .replace(/([.!?)"”])\s+(?=\*\*)/g, "$1\n")
+            .split("\n")
+            .map((p) => `<p>${inline(cap(p))}</p>`)
+            .join("")}</div>`
+        : "";
     if (!b.rows?.length) return "<br>" + (markdown(b.radar) || thatBrief());
     return `<div class="radar">${b.rows
       .map((x) => {
         if (x.plain) return `<div><span></span><div class="says wide"><p class="rest">${inline(x.plain)}</p></div></div>`;
         const [first, rest] = sentence(x.text);
         return `<div>${x.call ? `<span class="sign ${x.call}">${x.call}</span>` : `<span class="sign none">Ahead</span>`}<div class="what"><h3>${esc(x.where)}</h3><b>${esc(x.when)}</b>${x.tier ? `<small>${esc(x.tier)}</small>` : ""}</div>
-    <div class="says"><p>${x.status ? `<strong>${esc(cap(x.status))}.</strong> ` : ""}${inline(cap(first))}</p>${rest ? `<p class="rest">${inline(rest)}</p>` : ""}${x.ask ? `<p class="rest"><a href="#questions" data-questions>Has a question for you, at the end of this page</a></p>` : ""}</div></div>`;
+    <div class="says"><p>${x.status ? `<strong>${esc(cap(x.status))}.</strong> ` : ""}${inline(cap(first))}</p>${rest ? `<p class="rest">${inline(rest)}</p>` : ""}${side("The case for", x.for)}${side("The case against", x.against)}${side("In your shoes", x.shoes)}${side("", x.decide)}${x.ask ? `<p class="rest"><a href="#questions" data-questions>Has a question for you, at the end of this page</a></p>` : ""}</div></div>`;
       })
       .join("")}</div>`;
   }
@@ -1239,7 +1223,7 @@
       const read = D.overview.plume;
       el.innerHTML = `<h2>Snow for the next 15 days</h2>${
         read ? `<div class="md read">${markdown(read)}</div><p class="small">Our read, written ${wd(D.overview.plumeDay)} ${md(D.overview.plumeDay)}${D.overview.plumeRun ? ` from the ${zrun(D.overview.plumeRun)} runs${D.overview.plumeRun === runs[0] ? "" : "; the chart has a newer one"}` : ""}.</p>` : ""
-      }<p class="sub">What each model brings to Alta/Snowbird and Jackson Hole. Tested on six past winters, the chart ran neither high nor low through day 13 on average, though single storms missed widely. When about 4 in 10 members had a big storm 9 to 11 days out (18" in three days at Alta, 12" at Jackson), one came about half the time, against 2 in 10 usually. A day that stood out past day 8 was the snowiest only 3 times in 10.</p>
+      }<p class="sub">What each model brings to Alta/Snowbird and Jackson Hole. Tested on six past winters, the chart ran neither high nor low through day 13 on average, though single storms missed widely. When about 4 in 10 members had 18" in three days at Alta 9 to 11 days out, it came about half the time, against 2 in 10 usually. At Jackson 12" in three days came about as often as its share of members, against 3 in 10 usually. A day that stood out past day 8 was the snowiest only 3 times in 10.</p>
   <div class="howto"><div><h3>How to read the dots</h3><p>Each model is run many times, from slightly different starts. Every one of those runs is a member, and every member is a dot.</p><p><b>Bold dots, piled up:</b> many members agree on that amount. The bracket counts the biggest cluster, and a second one marks a separate group. <b>Faint dots, spread out:</b> they don't agree. <b>Clusters in line:</b> the models agree with each other.</p></div>
   <svg viewBox="0 0 440 206" role="img" aria-label="A sample: each dot is a member, bolder where more of them land. On the bar below, the pink mark is the average, the solid part holds half of the members, the whole bar eight in ten"><text class="v" x="160" y="13" text-anchor="middle">Biggest cluster</text><path d="M141 26v-6h38v6"/><path class="shape" d="M60 75L70 73L80 65L90 62L100 59L110 55L120 51L130 48L140 44L150 41L160 40L170 40L180 43L190 46L200 50L210 54L220 57L230 59L240 60L250 60L260 59L270 58L280 58L290 60L300 62L310 64L320 65L330 66L340 67L350 74L360 75L360 77L350 78L340 85L330 86L320 87L310 88L300 90L290 92L280 94L270 94L260 93L250 92L240 92L230 93L220 95L210 98L200 102L190 106L180 109L170 112L160 112L150 111L140 108L130 104L120 101L110 97L100 93L90 90L80 87L70 79L60 77Z"/><circle class="dot" cx="90" cy="76" r="6.5" style="--q:38%"/><circle class="dot" cx="110" cy="68.5" r="6.5" style="--q:58%"/><circle class="dot" cx="110" cy="83.5" r="6.5" style="--q:58%"/><circle class="dot" cx="130" cy="61" r="6.5" style="--q:79%"/><circle class="dot" cx="130" cy="76" r="6.5" style="--q:79%"/><circle class="dot" cx="130" cy="91" r="6.5" style="--q:79%"/><circle class="dot" cx="150" cy="53.5" r="6.5" style="--q:99%"/><circle class="dot" cx="150" cy="68.5" r="6.5" style="--q:99%"/><circle class="dot" cx="150" cy="83.5" r="6.5" style="--q:99%"/><circle class="dot" cx="150" cy="98.5" r="6.5" style="--q:99%"/><circle class="dot" cx="170" cy="46" r="6.5" style="--q:99%"/><circle class="dot" cx="170" cy="61" r="6.5" style="--q:99%"/><circle class="dot" cx="170" cy="76" r="6.5" style="--q:99%"/><circle class="dot" cx="170" cy="91" r="6.5" style="--q:99%"/><circle class="dot" cx="170" cy="106" r="6.5" style="--q:99%"/><circle class="dot" cx="190" cy="61" r="6.5" style="--q:85%"/><circle class="dot" cx="190" cy="76" r="6.5" style="--q:85%"/><circle class="dot" cx="190" cy="91" r="6.5" style="--q:85%"/><circle class="dot" cx="210" cy="68.5" r="6.5" style="--q:58%"/><circle class="dot" cx="210" cy="83.5" r="6.5" style="--q:58%"/><circle class="dot" cx="230" cy="76" r="6.5" style="--q:45%"/><circle class="dot" cx="250" cy="76" r="6.5" style="--q:45%"/><circle class="dot" cx="270" cy="68.5" r="6.5" style="--q:52%"/><circle class="dot" cx="270" cy="83.5" r="6.5" style="--q:52%"/><circle class="dot" cx="290" cy="68.5" r="6.5" style="--q:45%"/><circle class="dot" cx="290" cy="83.5" r="6.5" style="--q:45%"/><circle class="dot" cx="330" cy="76" r="6.5" style="--q:25%"/>
   <rect class="w" x="100" y="133" width="200" height="8" rx="3"/><rect class="b" x="140" y="130" width="100" height="14" rx="3"/><rect x="184" y="125" width="8" height="24" fill="var(--panel)"/><rect x="186" y="126" width="4" height="22" rx="2" fill="var(--hot)"/><text class="v" x="308" y="142">Average, in pink</text>
@@ -1264,7 +1248,7 @@
   <div class="two">${Object.entries(PLACE)
     .map(([, name], i) => `<div class="far"><h3>${name}</h3>${grids[i].html(abreast() ? level : grids[i].high)}</div>`)
     .join("")}</div>
-  <p class="small">${lone(t, "CLN").length ? "The European deterministic run is ECMWF's main 9 km forecast, long called HRES. Since May 2026 the same run is also the ensemble's control run. " : ""}All snow uses the Utah ratio. At Alta a run's first three and a half days are corrected by temperature: the stake's snow is fluffier than the formula says near 6°F (about 1,300 feet above the stake) and denser from the mid teens up. Later days, where the temperature itself is less sure, take a flat 10% off, so a storm's number can shift as it comes inside that window. The models' own water is far too low for the Wasatch and a little low for the Tetons, so it is raised to what gauges at Alta and on Teton Pass caught in the last three winters. The test covers the European and American ensembles; the AI one is too new, and days 14 and 15 are out of reach.${lone(t, "CLN").length ? " The total snow map above shows the deterministic run as it comes, so its colors at Alta are about half of this; the table under it gives this number too." : ""}</p>`;
+  <p class="small">${lone(t, "CLN").length ? "The European deterministic run is ECMWF's main 9 km forecast, long called HRES. Since May 2026 the same run is also the ensemble's control run. " : ""}All snow uses the Utah ratio. At Alta a run's first three and a half days are corrected by temperature: the stake's snow is fluffier than the formula says near 6°F (about 1,300 feet above the stake) and denser from the mid teens up. Later days, where the temperature itself is less sure, take a flat 10% off, so a storm's number can shift as it comes inside that window. The models' own water is far too low for the Wasatch and about a third low for the snow at Jackson, so it is raised: at Alta to what its gauge caught in the last three winters, at Jackson to what falls at Rendezvous Bowl's stake, the one our calls are scored on. At Jackson that still leaves cold storms about a fifth low and mild ones about a fifth high. The test covers the European and American ensembles; the AI one is too new, and days 14 and 15 are out of reach.${lone(t, "CLN").length ? " The total snow map above shows the deterministic run as the model has it, so its colors at Alta come to a little over half of this." : ""}</p>`;
       runChips(el, runs, run, (i) => {
         run = i;
         paint();
@@ -1360,18 +1344,30 @@
   /* When our total falls: one box per day and night (whole days for a long or distant storm), darker for more, from day_split.py. all: every number on the page,
      so storms that share days line up under each other. Days dry at every resort are cut from both ends. */
   function whenItFalls(k, all) {
-    if (!k.split) return "";
-    const near = all.filter(
-        (y) => y.split && y.split[0].steps === k.split[0].steps && y.split[0].at <= k.split.at(-1).at && y.split.at(-1).at >= k.split[0].at,
-      ),
-      wet = near.flatMap((y) => y.split.filter((x) => x.in).map((x) => x.at)).sort(),
-      cols = [...new Map(near.flatMap((y) => y.split).map((x) => [x.at, x.label]))]
+    /* Once mornings are reported, only what is left of our total is boxed (k.left, day_split.left()). */
+    const shown = (y) => (y.left ? y.left.split : y.split),
+      l = k.left,
+      mine = shown(k);
+    if (!k.ml) return "";
+    if (l && l.gap) return `<p class="cap when">A morning's report is missing, so how much of the ${g(k.ml)}" is left isn't known</p>`;
+    if (l && l.over) return `<p class="cap when">Every morning of this storm is reported: ${g(l.got)}" against our ${g(k.ml)}"</p>`;
+    if (l && !l.in) return `<p class="cap when">The ${g(l.got)}" reported ${l.got >= k.ml ? "has reached" : "is about all of"} our ${g(k.ml)}"</p>`;
+    const so = l ? `${g(l.got)}" of our ${g(k.ml)}" is reported. ` : "";
+    if (!mine) return l ? `<p class="cap when">${so}${l.dry ? "Our day-by-day split puts none of the rest on mornings not yet reported" : `The other ${g(l.in)}" is not in a report yet`}</p>` : "";
+    const ahead = mine.reduce((t, x) => t + x.in, 0),
+      head = !l || (!l.got && ahead >= l.in) ? `When that ${g(k.ml)}" falls` : ahead < l.in ? `${so}Our day-by-day split has only ${g(ahead)}" on mornings not yet reported` : `${so}The other ${g(l.in)}", not in a report yet`;
+    const near = all.filter((y) => {
+        const s = shown(y);
+        return s && s[0].steps === mine[0].steps && s[0].at <= mine.at(-1).at && s.at(-1).at >= mine[0].at;
+      }),
+      wet = near.flatMap((y) => shown(y).filter((x) => x.in).map((x) => x.at)).sort(),
+      cols = [...new Map(near.flatMap(shown).map((x) => [x.at, x.label]))]
         .filter(([at]) => at >= wet[0] && at <= wet.at(-1))
         .sort((p, q) => (p[0] < q[0] ? -1 : 1));
     if (cols.length > 8 && all.length > 1) return whenItFalls(k, [k]); // too many to read: this storm's own days only
-    return `<p class="cap when">When that ${g(k.ml)}" falls</p><div class="boxes" style="--n:${cols.length}">${cols
+    return `<p class="cap when">${head}</p><div class="boxes" style="--n:${cols.length}">${cols
       .map(([at, label]) => {
-        const x = k.split.find((y) => y.at === at);
+        const x = mine.find((y) => y.at === at);
         return x ? `<div${x.in ? ` class="wet" style="--q:${Math.min(100, Math.round(18 + x.in * 23))}%"` : ""}><b>${x.in ? g(x.in) + '"' : "–"}</b>${label}</div>` : '<div class="out"></div>';
       })
       .join("")}</div>`;
@@ -1566,7 +1562,7 @@
               return `<h2 class="storm">${esc(k.head)} <small>${esc(k.dates)}${old}</small></h2><div class="rows">${list.map(([x, y]) => row(x, y, max, cards.map(([, z]) => z))).join("")}</div>`;
             })
             .join("") +
-          `<p class="small" style="margin-top:12px">Our forecast, from the ${paper()} of ${wd(D.issued)} ${md(D.issued)} unless the heading names an earlier day. Pink line: most likely. Solid bar: likely. Faint bar: possible. Green line: reported so far. Each storm has its own scale. Odds are estimates.${cards.some(([, k]) => k.split) ? " Boxes: our total, split by when NBM and the NWS have it falling. Day is " + dayHours(cards[0][1].first) + ". On six past winters, an older NBM had a storm's snowiest day (day and night together) right 6 or 7 times in 10, up to 4 days out; guessing gets about 5. Longer storms are harder, and farther out is untested." : ""}</p>`
+          `<p class="small" style="margin-top:12px">Our forecast, from the ${paper()} of ${wd(D.issued)} ${md(D.issued)} unless the heading names an earlier day. Pink line: most likely. Solid bar: likely. Faint bar: possible. Green line: reported so far. Each storm has its own scale. Odds are estimates.${cards.some(([, k]) => k.split) ? " Boxes: our total, split by when NBM and the NWS have it falling. Day is " + dayHours(cards[0][1].first) + ". On six past winters, an older NBM had a storm's snowiest day (day and night together) right 6 or 7 times in 10, up to 4 days out; guessing gets about 5. Longer storms are harder, and farther out is untested. Once a storm has started, the boxes show only what the reports don't hold yet." : ""}</p>`
         : `<p style="margin-top:18px">The ${paper()} has no snow range open for ${esc(R.name)} right now. The models are below.</p>`
     }</section>
   ${shortRange(sites)}
