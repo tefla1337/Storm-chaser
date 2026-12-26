@@ -560,6 +560,81 @@ def test_page_scripts_parse_and_generated_data_stays_out_of_main():
         assert not subprocess.run(["git", "-C", str(ROOT), "ls-files", "app/data"], capture_output=True, text=True).stdout
 
 
+def in_node(parts, script):
+    """app.js pieces, each from one text up to the next, run by node with its small shared helpers; what the script logs as JSON."""
+    js = (ROOT / "app" / "app.js").read_text(encoding="utf-8")
+    code = "".join(js[js.index(a):js.index(b, js.index(a))] for a, b in [("  const day = (s)", "  const store ="), *parts])
+    pre = 'const esc = (x) => String(x ?? ""), code = (c) => c, cap = (s) => s, markdown = (x) => x; let D, SET = null, OLD = null;\n'
+    return json.loads(subprocess.run(["node", "-e", pre + code + script], capture_output=True, text=True, check=True).stdout)
+
+
+def test_the_inches_beside_a_call_are_for_its_best_day():
+    """The Dec 26 2026 update: a call over two storms, its best day in the second."""
+    if not shutil.which("node"):
+        return
+    got = in_node([("  const range = (a, b)", "  const code ="), ("  function callText(", "  const ramp =")], """
+      const asOf = () => "2026-12-26", k = (first, last, ml) => ({ first, last, ml, lo: 1, hi: 40, dates: first, issued: "x" });
+      D = { issued: "x", regions: { utah: { sites: ["CLN"] } }, sites: { CLN: { calls: [k("2026-12-31", "2027-01-01", 9), k("2027-01-02", "2027-01-03", 16)] } } };
+      const c = (best) => callText("utah", { site: "CLN", from: "2026-12-31", to: "2027-01-03", best, conf: "low" })[1].match(/likely (\\d+)/)[1];
+      console.log(JSON.stringify([c("2027-01-03"), c("2026-12-31"), c("")]));""")
+    assert got == ["16", "9", "9"], got
+
+
+def test_no_arrow_between_different_mornings():
+    """The Dec 26 2026 update: 10" for three mornings, then 3" for the last one, with 2" and 12" reported between."""
+    if not shutil.which("node"):
+        return
+    got = in_node([("  function changed()", "  /* Storms where newer")], """
+      const k = (a, b, ml) => ({ first: `2026-12-${a}`, last: `2026-12-${b}`, dates: a === b ? `Dec ${a} morning report` : `Dec ${a}-${b} morning reports`, ml, band: [1, 2] });
+      const say = (now, was, ...snow) => {
+        D = { overview: {}, sites: { JHRV: { fell: { days: snow.map(([d, x]) => ({ d: `2026-12-${d}`, in: x })) } } }, updates: { changed: { since: "2026-12-26T01:00Z", calls: [], numbers: [{ site: "JHRV", now: [now], was: [was] }] } } };
+        const h = changed();
+        return [h.includes("<svg"), h.match(/<li>(.*)<[/]li>/)[1].replace(/<[^>]+>/g, "").trim()];
+      };
+      console.log(JSON.stringify([say(k(27, 27, 3), k(25, 27, 10), [24, 1], [25, 2], [26, 12]), say(k(27, 27, 3), k(25, 27, 10), [25, 2], [26, null]),
+        say(k(27, 28, 3), k(25, 27, 10), [25, 2], [26, 12]), say(k(25, 27, 8), k(25, 27, 10))]));""")
+    assert got == [[False, 'JHRV, Dec 27: 3" more after 14" reported, was 10" for Dec 25-27'], [False, 'JHRV, Dec 27: 3" was 10" for Dec 25-27'],
+                   [False, 'JHRV, Dec 27-28: 3" was 10" for Dec 25-27'], [True, 'JHRV, Dec 25-27: 8" was 10"']], got
+
+
+def test_a_page_brought_back_with_no_signal_says_how_old_it_is():
+    if not shutil.which("node"):
+        return
+    got = in_node([("  function ageNote()", "  (async () =>"), ("      const newer = async", "      document.addEventListener(\"visib")], """
+      const el = { hidden: true, innerHTML: "" }, WORDS = "w", document = { hidden: false }, Now = Date.now;
+      let loads = 0, waits = false, offer = null;
+      const location = { search: "", reload: () => loads++ }, $ = (s) => (s === "#stale" ? el : offer);
+      AbortSignal.timeout = () => ((waits = true), new AbortController().signal);
+      D = { made: new Date(Now() - 6e5).toISOString(), brief: {} };
+      const back = async (hours, answer) => {
+        Date.now = () => Now() + hours * 36e5;
+        globalThis.fetch = () => (answer ? Promise.resolve({ json: () => answer }) : Promise.reject(Error("no signal")));
+        await newer();
+        return [el.hidden, el.innerHTML.slice(0, 40), loads];
+      };
+      (async () => {
+        ageNote();
+        const out = [el.hidden, await back(3), await back(19), await back(30, { made: D.made })];
+        offer = {};
+        out.push(await back(35), await back(35, { made: "x" }), waits);
+        console.log(JSON.stringify(out));
+      })();""")
+    assert got == [True, [True, "", 0], [False, "This page was last updated 19 h ago. Che", 0], [False, "This page was last updated 30 h ago. Che", 0],
+                   [False, "This page was last updated 30 h ago. Che", 0], [False, "This page was last updated 30 h ago. Che", 1], True], got
+
+
+def test_the_two_ensembles_chart_is_in_mountain_time():
+    """compare.json's times are UTC: a 00z run's days are 5 pm the day before."""
+    if not shutil.which("node"):
+        return
+    got = in_node([("  async function versus()", "  const says =")], """
+      const el = { clientWidth: 1200 }, $ = (s) => (s === "#versus" ? el : {});
+      D = { overview: {}, sites: {} };
+      const getJSON = async () => ({ run: "2026-12-26T00:00Z", days: ["2027-01-01T00:00Z", "2027-01-01T12:00Z"].map((t) => ({ t, west: [1, 2], match: 9 })) });
+      versus().then(() => console.log(JSON.stringify([[...el.innerHTML.matchAll(/y="232"[^>]*>([^<]+)/g)].map((x) => x[1]), [...el.innerHTML.matchAll(/<b>([^<]+)/g)].map((x) => x[1].replace(/\\s/g, " "))])));""")
+    assert got == [["Dec 31", "Jan 1"], ["Thu Dec 31, 5 PM", "Fri Jan 1, 5 AM"]], got
+
+
 if __name__ == "__main__":
     for name, f in list(globals().items()):
         if name.startswith("test_"):
