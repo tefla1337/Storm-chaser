@@ -1,9 +1,9 @@
-Alta, every date lead by winter: {2004: 3, 2006: 1, 2007: -1, 2008: 1, 2010: 2, 2014: 1, 2016: -2, 2018: 1, 2020: -1, 2021: 2, 2023: 1} | 2004-2014 0.64 | 2015-2025 0.1 | without its best winter 0.25 | without its best two 0.16
+Alta, every date lead by winter: {2004: 3, 2006: 1, 2007: -1, 2008: 1, 2010: 2, 2014: 1, 2016: -2, 2018: 1, 2020: -1, 2021: 2, 2023: 1} | rerun winters, 2004-2018 0.4 | six newest 0.33 | without its best winter 0.25 | without its best two 0.16
   chases the same storm in both plans: 22 of 41
   mean first morning, days after Dec 15: {'Holding out for cold and calm': 48, 'First good storms': 24}
    before Jan 14 {True: (12, np.float64(1.25)), False: (32, np.float64(0.78))}
    later {True: (23, np.float64(1.65)), False: (72, np.float64(1.19))}
-Both places, every date lead by winter: {2004: 1, 2005: 2, 2006: 1, 2007: 1, 2009: 3, 2010: 1, 2011: 1, 2012: -1, 2016: -1, 2018: -4, 2020: 1, 2021: 2, 2023: 1, 2024: -1, 2025: 3} | 2004-2014 0.82 | 2015-2025 0.1 | without its best winter 0.35 | without its best two 0.21
+Both places, every date lead by winter: {2004: 1, 2005: 2, 2006: 1, 2007: 1, 2009: 3, 2010: 1, 2011: 1, 2012: -1, 2016: -1, 2018: -4, 2020: 1, 2021: 2, 2023: 1, 2024: -1, 2025: 3} | rerun winters, 2004-2018 0.27 | six newest 1.0 | without its best winter 0.35 | without its best two 0.21
   chases the same storm in both plans: 12 of 39
   mean first morning, days after Dec 15: {'Holding out for cold and calm': 52, 'First good storms': 22}
    before Jan 14 {True: (20, np.float64(2.0)), False: (47, np.float64(1.04))}
