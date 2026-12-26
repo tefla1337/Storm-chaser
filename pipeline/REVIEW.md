@@ -113,10 +113,10 @@ reviewer checks that line first and moves a light PR to full if any line of the 
   the rest goes in the message or closing comment beside it.
 - **The list he reads** is "Decided lately" on his private roadmap page, newest first. It is a copy for reading: `DECISIONS.md` and the PR stay
   the record, and `IMPROVE.md` keeps the open questions. Page, fields and steps are outside this repo, in the build project's shared files:
-  `/mnt/project-files/roadmap/refresh.md` (step 7: one database entry per change). The thread that merges adds the entry then. A question waiting
-  on him also goes in the page's "Needs you", and comes off once answered. A daily refresh (about 6:47 am MT, writes only the page) fills gaps, marks
-  the ones it filled, and answers notes he leaves there; a yes or a change of mind in a note goes to the thread that owns the PR, which logs it and
-  acts. A session that can't open that file skips all this.
+  `/mnt/project-files/roadmap/refresh.md` (steps 7 and 8; related changes on one day share an entry). The thread that merges adds the entry then. A question waiting
+  on him also goes in the page's "Needs you" with its risk and undo, and comes off once answered. A daily refresh (about 6:47 am MT, writes only the page) fills gaps, marks
+  the ones it filled, and answers notes he leaves there; a yes or a change of mind in a note goes to the coordinator, for the thread that
+  owns the PR, which reads the note on the page, logs it and acts. A session that can't open that file skips all this.
 - **Bundle:** a run, its reading and the `TODO.md`/`IMPROVE.md` update go in one PR, not three.
 - **Author checklist for findings wording (before asking for review).** Cuts most second rounds:
   1. Every number has its n beside it (site-days and independent storms where they differ).
