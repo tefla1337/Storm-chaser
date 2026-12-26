@@ -10,6 +10,8 @@ process, advocate.
 
 ## Open
 
+- [process] **A trip's booking deadlines reach him late, because the updates track the storm and not the bookings (critic note, Claude, Dec 26 2026).** *Evidence:* New Year's in Utah was on the radar from the Dec 22 brief, and no update mentioned parking. By Dec 26 Snowbird's Lower Gad lot was sold out Dec 28–31 and Jan 2–3 until the next release, while every day from Jan 4 through February was still on sale (its booking page, Dec 26). He had to remember it himself.
+  *Proposal:* parking is now in the steps (`playbook/chase-rules.md`, "Little Cottonwood parking"). When he takes lodging up again, give it the same shape: what to book, from when, until when it refunds, said from the first update that lists the trip. (Claude, Dec 26)
 - [accuracy] **While a storm falls, nobody says how much is still coming (critic note, Claude, Dec 25 2026).** *Evidence:* a call's number is fixed once its first report is near, and a brief logs no new row for a storm already falling. What the app's boxes show as left is that number less the reports. On Jackson's Dec 25-27 call, 2" had been reported while the shared-out split had none of the 10" falling that early, and 8" was left whatever the newer runs said.
   *Proposal:* have each update log its own most likely for the rest of a falling storm (a row of its own, never graded as the storm call), and box that when there is one. It changes what gets forecast, so it needs Aybars's yes. (Claude, Dec 25)
 

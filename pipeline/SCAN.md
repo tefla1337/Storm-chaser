@@ -320,7 +320,8 @@ He tracks a storm for days, then wonders if it is good or if he has talked himse
   5. **If it were new today, would we list it?** Today's evidence against its first numbers (`live/updates/`): stronger or weaker, not just watched longer.
 - **Sound like a friend who knows snow, talking to him** (Aybars, Dec 26 2026: openers like "The finish." read "fairly unnaturally"; he'd rather it be written "more conversationally and normally"). One short paragraph a side, three to five sentences that follow from each other, under about 90 words. No labels or bold inside a side, no list, no headline fragments: the lists above are what to look at, not how to write it. "The first two days probably ski heavy. It comes in warm, and if the cold shows up a day late, that's half your trip."
 - **Only what matters:** the three or four points that could change the decision, not every true one, and no [generic warnings](#warnings). Invent none for balance; call a thin case thin. Two possible places: name the place in any sentence about only one.
-- **In your shoes:** says early on whether I'd go, save the trip or, too early for either, keep it penciled in; then why, and what would flip it. Same voice, at most three sentences, plus any bed to hold.
+- **In your shoes:** says early on whether I'd go, save the trip or, too early for either, keep it penciled in; then why, and what would flip it. Same voice, at most three sentences, plus any bed to hold and, for Alta or Snowbird, parking.
+- **Parking, for every open Alta or Snowbird window** (Aybars, Dec 26 2026), a heads-up included: one plain sentence at the end of In your shoes, no label or bold, by `playbook/chase-rules.md`, "Little Cottonwood parking": what to look for now, and the Sunday 3 pm release that covers his days. "Alta needs a parking reservation all four days; look now, and again when more go on sale Sunday, January 10, at 3 pm, since you get the money back if you cancel before 8 am that day." Once he says he has it, only say when to cancel by. The window becomes a SKIP or is ruled out: one sentence, in that update only, to cancel any parking he holds.
 
 #### Why: plain words, few numbers
 The page already draws every model's amounts.
@@ -509,7 +510,7 @@ With every row and word written, in this order:
 His phone shows the first line. In this order:
 1. A GO or a new WATCH, if there is one: call, place, day. Then the What changed sentence.
 2. The Headline (5:15 pm: the Next ski day's first sentence for each state that has one).
-3. Any question and the "Did you ski" line. With a Tier 1 or 2 trip in play, here and under Ahead, say whether now is a sensible time to hold a bed that cancels free, how he travels (`chase-rules.md`), and what the cancellation deadline would force.
+3. Any question and the "Did you ski" line. With a Tier 1 or 2 trip in play, here and under Ahead, say whether now is a sensible time to hold a bed that cancels free, how he travels (`chase-rules.md`), and what the cancellation deadline would force. At 10 am on a Sunday whose 3 pm parking release covers an open Alta or Snowbird window, the parking sentence goes right after item 1 instead.
 4. The app: `https://tefla1337.github.io/Storm-chaser/`.
 
 ## The 5:15 pm update (17:17 MT)
