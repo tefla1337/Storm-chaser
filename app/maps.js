@@ -75,7 +75,7 @@ const LAYERS = {
     name: "Total snow",
     title: "Total snow, Kuchera ratio",
     from: "European model (ECMWF), high-resolution run, as the model has it",
-    says: "All the snow one run of the European model makes up to the time shown. Every run is counted from the start of the newest one, so you can compare them. It is the model's own answer, not our forecast. Its mountains are lower and smoother than the real ones, so high ground usually gets more than this, Alta most of all; the 15-day chart allows for that, and reads higher. Kuchera's ratio turns the model's water into inches by the warmest air in the column. Nothing is taken off for snow that settles, blows away or melts.",
+    says: "All the snow one run of the European model makes up to the time shown. Every run is counted from the start of the newest one, so you can compare them. It is the model's own answer, not our forecast. Its mountains are lower and smoother than the real ones, so high ground usually gets more than this, Alta most of all. The 15-day chart allows for that at Alta and Jackson. Kuchera's ratio turns the model's water into inches by the warmest air in the column. Nothing is taken off for snow that settles, blows away or melts.",
   },
   shape: {
     name: "Troughs and ridges",
