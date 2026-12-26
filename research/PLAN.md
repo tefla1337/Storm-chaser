@@ -3000,6 +3000,71 @@ The Utah Avalanche Center's morning forecasts say how the snow rode. For 150 fre
 
 **Weak spots, known now.** Storms are picked by what fell, so a forecast that missed the storm altogether still counts its flags; the free-air wind is not the wind on a run; one stake; the reader's words are about the backcountry; 4 and 5 try several cells, all printed. **Built in** `research/storm_ski.py`.
 
+## 36. Do El Niño, the PDO, the NAO, a stratospheric warming and the like say anything about storms past two weeks? (rules fixed Dec 26 2026, revised the same night after review, before any signal was set beside snow, water or temperature)
+
+**Why (Aybars, Dec 25).** "I think the one thing we haven't talked about is sort of the really long range aspect of this, the teleconnections, the various other broader scale weather patterns that are at play, the PDO, the NAO, El Nino, La Nina, sudden stratospheric warming events, all of that stuff. And granted, all of that stuff is also not super predictable, or at least I don't think so, but I don't know."
+**Gate:** whether a trip talk or the updates' "Long range" may lean on one of these when the question is "take this storm or wait for a better one", past the 15 days the models cover. Next use: New Year's (decided about Dec 27), then February. A signal with no help here gets said once and then left out.
+
+**Seen before the rules were fixed.** Gauge coverage and the autumn El Niño numbers by year. The state of each signal now, and NOAA's outlooks of Dec 10 to 25. What others published (below). Season totals quoted in the press for a few El Niño winters (Alta 2015-16: 438", 86% of usual; 2023-24: about 600"; Steamboat 2015-16: 110%; Jackson 2023-24: 447"). No signal was set beside a gauge here. The script was tried only on winters dealt at random and on invented weather.
+
+**The closed list: ten signals and how warm it snows, each at four places. 44 tests, all counted.**
+
+| Signal | What is known, and when | What it is asked about | Published expectation here |
+|---|---|---|---|
+| El Niño to La Niña, first half | Sep to Nov sea temperature (RONI, NOAA's official index), out about Dec 10 | water, Dec 15 to end of Feb | El Niño: drier at Jackson, the I-70 divide and Steamboat; none at Alta |
+| The same, second half | same | water, Mar 1 to Apr 15 | El Niño: wetter on the I-70 divide |
+| PDO, what it adds to El Niño | Sep to Nov mean, out about Dec 5 | water, Dec 15 to Apr 15 | positive PDO: drier at Jackson |
+| The winter so far | the place's own water, Nov 1 to Dec 14 | same | none |
+| MJO (tropical thunderstorm pulse, 30 to 60 days) | its two daily numbers (RMM) | water, days 15 to 28 | none agreed |
+| NAO | last 7 days' mean | same | none |
+| PNA | last 7 days' mean | same | positive (western ridge): drier everywhere |
+| Polar vortex strength | last 7 days' mean wind, 10 hPa at 60°N | same | none |
+| The last 14 days' water at the place | that day | same | none |
+| Sudden stratospheric warming | the date it happens (NOAA's list) | water, days 15 to 42 | none |
+| El Niño and how warm it snows | as the first row | temperature of days with 0.1"+ of water, each counted by its water, Dec 15 to Apr 15 | El Niño: warmer at Jackson |
+
+Sources for the last column: the West's split, La Niña wet in the north and dry in the south and El Niño the reverse, with its hinge at 40 to 42°N, right at Alta (Wise 2010, *Geophys. Res. Lett.* 37; Brown and Comrie 2004); El Niño's dry midwinters and wet springs in Colorado's mountains (NOAA/NIDIS, "El Niño Impacts for Colorado", 2015-16);
+the PDO as strengthening or weakening that split (McCabe and Dettinger 1999) and, in neutral years, a warm PDO looking like El Niño (a 1925-98 study in USGS's catalog); low April snowpacks across the West with a positive PNA (Cayan, in McCabe 2002), and higher freezing levels with it (Abatzoglou 2011). Read as abstracts or summaries, not in full. For the central Wasatch, Steenburgh says there is "very little correlation between El Niño and snowfall" (Utah Avalanche Center).
+Not tested, so nothing is said of them: the QBO, the AO on its own (the NAO and the vortex stand in), solar cycle, Siberian snow, combinations of signals.
+
+**What fell.** Water, not inches: it is what long records hold. Winters 1979-80 to 2025-26 (47; Jackson 46) at mountain gauges: Alta's observer (8,700 ft; gaps from Brighton, 5 km off, scaled), Phillips Bench for Jackson, Berthoud Summit and Copper averaged for the I-70 divide, Tower for Steamboat. Temperature is the mean of the day's high and low at observers with a thermometer all along: Alta, Moran (for Jackson), Climax, Steamboat Springs.
+**Set aside: winters 1950-51 to 1978-79,** at older observers (Alta; Moran; Climax and Winter Park averaged; Steamboat Springs), read once, only for a test that passed or leaned. In the shared winters their two-week water follows the mountain gauges' at 0.75 to 0.87.
+**A big storm:** the 3-day water a place gets in five separate storms a winter: 1.85" at Alta (roughly 20"), 1.3" at Phillips Bench, 0.8" on the divide, 1.7" at Tower. One falls in 40 to 42% of two-week windows.
+
+**The measure.** For signals that change within the winter: every start day from Dec 1 to Mar 18, water over days 15 to 28 after it, as a share of what those dates usually bring (its square root, so one huge storm doesn't decide). For autumn signals: one number a winter. The test is the correlation; the size, in his terms, is **the gap: the odds of a big storm in a two-week window when the signal is in its high third, less its low third** (a warming: after it, less usual on those dates). Warmings count from Dec 1 to Mar 11, 28 of the 32 since 1980, so that the weeks after them fall inside the season.
+- **Chance:** whole winters of signals are dealt to other winters' water 20,000 times, all 44 tests with the same deal. That gives each test its own p, and a p that counts all 44 (how often the best of 44 by luck does as well). Overlapping days need no other care, since a winter stays whole.
+- **Range:** 95%, whole winters redrawn 4,000 times. The MJO's two numbers are made one by a fit on the other winters, refitted in every redraw.
+- **Useful:** a gap of 15 points or more, such as 32% against 47%. For temperature, 3°F, about what one winter usually differs from the next; a winter needs 12 such days.
+
+**Labels, first that fits.**
+- **Helps:** p with all tests counted under 0.05, gap 15+ points and going the same way as the water, the same direction in both halves of the record, and still p under 0.05 alone with a straight line through the years taken out.
+- **Real but small or uneven:** p with all tests counted under 0.05, but not the rest.
+- **A lean:** p alone under 0.05, both halves and the gap the same way, and the direction the table above expected. Ten tests have an expected direction, so luck alone gives a lean in about one reading of five.
+- **No useful help:** the whole 95% range of the gap inside 15 points.
+- **Not decided:** anything else. Never worded as "no effect".
+
+The first three are read once more on the older winters where the signal exists then: **held** if the direction is the same and p alone is under 0.20, else **not confirmed**, and a lean not confirmed is dropped.
+**The autumn signals get a last look on all 76 winters,** each beside its own gauge's usual, because 47 are too few for them: "no useful help" if the whole range is inside the bar, else "a useful gap is not ruled out". It never overrules the label or the older winters' check.
+
+**Printed beside, no label:** each signal's gap averaged over the four places. The PNA and NAO *over the window itself*, as if known in advance, and how well last week's value matches it: why forecasters talk about them, and why that doesn't help at this range. The usual odds of a big storm in two weeks, by month.
+**Strong El Niños one by one,** since this one is among the strongest on record (autumn RONI 2.15; 1965, 1972, 1982, 1997 and 2015 are the only others at 1.5+): five winters, a description, with the eight at 1.0 to 1.5 beside them.
+
+**Tried on scrambled winters** (`trial`; two runs of 40 with nothing planted, 40 with each fault; the reviewer's 600 more with nothing planted, on the first version, agree). With nothing there, something passed the all-tests line in 4 to 10% of readings; a place read "no useful help" 38% of the time, "not decided" 61%, a lean 0.5%.
+With a true gap of 17 points from the PNA, some place passed in 82% of tries, a single place in 58%; with 19 points from El Niño, 72% and 43%; from 32 points up, always. The reviewer found the same power for warmings (17 points: 35%, 22 points: 76%).
+**So "not decided" is what to expect for El Niño, the PDO and the winter so far even if they do nothing:** their ranges run about 17 to 20 points either side, wider than the bar, and a true 20-point gap would still read "not decided" about half the time. For the daily signals it can hide 10 points or so, and the MJO, whose range runs about 15 either side, will mostly read "not decided" too. The write-up says this beside the table.
+
+**What a result can do.** *Helps* and *held*, or a lean that held: one proposal to Aybars on how the updates and the trip talk use it, sent to the threads that own `pipeline/SCAN.md` and the "take it or wait" rules. Anything else: one line in "Long range" at most, and a write-up of this winter that says which signals carry no weight. Nothing in `playbook/` or the app changes here.
+**It can't say** anything about days 1 to 14, snow quality beyond how warm it was, or wind (no long record). It tests the signals alone, not NOAA's outlooks or the models' weeks 3 and 4.
+
+**Weak spots.** 47 winters, and only three of the strong El Niños among them. One or two gauges a place. The indices are today's revised versions, slightly better than what was known then. Observers changed the hour they read the thermometer, which moves a day's mean by a degree or two. The older gauges sit in valleys, Climax aside.
+**Amended Dec 26, after the first reading: Alta's gauge was not steady.** The first reading (at commit 4bba9e5) had one pass: a wet fortnight at Alta, big-storm odds 15 to 28 days on up 19 points. It showed at no other place, so it was looked at again beside two gauges nearby (winters 1990 to 2026: +16 at Snowbird, +9 at Brighton) and at other distances (the same 14 to 20 points from the first two weeks to the tenth).
+A two-week memory would fade with distance; this did not. The cause found: **Alta's observer caught about a third less water in the 21 winters from 1986-87 to 2006-07.** Beside five mountain gauges that run since 1978, its winter water reads 1.22, then 0.74, then 1.11; the snow it reported stands at 16.8 times its water in those winters and 10 to 11 times before and after. Brighton's observer, 5 km off, stays level (1.00 to 1.08). A gauge that reads low for 21 winters makes any one of them look like its own past.
+- **The fix, set before it is read:** those winters' water at Alta times 1.53, which brings the gauge level with the five; Brighton's fill is worked out again after it. The big-storm mark at Alta becomes 2.1". Nothing else changes: same 44 tests, labels, bars and seeds, read once more.
+- **Which gauges it applies to:** any that stand 15% or more off their neighbors for ten winters. Checked for every gauge here; only Alta's did. Next worst: Phillips Bench, 11% high to 1986, and Winter Park's observer, 19% low in 2008 to 2016, which is used only before 1980. Before 1979 there are no mountain gauges to check against.
+- **What is reported:** the second reading, with the first beside it wherever the two differ in label. The El Niño winters at Alta change too, since four of the eight moderate ones and 1997-98 fall in the low stretch.
+
+**Built in** `research/longrange.py`, tests `pipeline/test_longrange.py`. Data and rebuild note: `research-data`, `longrange/`. **Order:** (1) rules and script reviewed on another model (done; it found the odds' direction missing from the labels, ties at the storm mark, the MJO's range too narrow, and Alta's snow ratio too noisy to test, replaced by temperature); (2) `read`, once; (3) the write-up, reviewed. One PR.
+
 ## Order
 1. Done Dec 15: the archive probe; the Rendezvous Bowl record; the first extraction sample (result and next
    step on `research-data`, `extraction-sample/RESULT.md`); the Hours fill, which mostly failed
@@ -3030,3 +3095,4 @@ The Utah Avalanche Center's morning forecasts say how the snow rode. For 150 fre
 23. Done Dec 25: §30's measure of how much snow a warm, wet storm makes at Alta (`research/backtest.md`, "How much snow a warm, wet storm makes at Alta"); a note for the Alta site file, a trial card tried in a dry run and dropped (PR 237).
 24. Added Dec 25: §31's rules for the Jan 3 short-range review; read that day (`TODO.md`).
 25. Done Dec 26: §32's test of the newest European run against the average of the last three (`research/backtest.md`, "Is the newest European run closer than the average of the last three?"); no rule came of it.
+26. Done Dec 26: §36's test of El Niño, the PDO, the NAO, the PNA, the MJO, the polar vortex and the winter so far against storms past two weeks (`research/backtest.md`, "What very long range signals say about our storms"): El Niño leans dry before March on the I-70 divide and at Steamboat, nothing else passed or leaned; Alta's gauge read a third low from 1986-87 to 2006-07.
