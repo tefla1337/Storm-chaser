@@ -134,7 +134,7 @@ item when it's done (CLAUDE.md, "One home per fact").
 - [ ] **Fri Apr 16 2027:** read Alta's forecast-wind log for the season (`flow_claims.py log` on `runs-2026-27`) by the rule in
       `research/PLAN.md` §12, "Forecast-wind log"; a description only. The reading's code and this winter's archived 700 mb wind come first.
 - [ ] **Fri Apr 30 2027: check the Total snow map's Colorado corrections on this winter** (`research/PLAN.md` §33, `research/single_run_snow.py`; factors `REPORTED` in `pipeline/app_radar.py`).
-      All came from winters before the October 2026 model upgrade. Drop a resort's correction if this winter's storms no longer read low there. Needs `private/`.
+      They come from two winters before ECMWF's May 12 2026 upgrade (50r1). Drop a resort's correction if this winter's storms no longer read low there. Needs `private/`.
 
 - [ ] **When §34's list of how past storms skied exists:** run the chase question on it, rules first (`research/PLAN.md` §35, question 5): among trips of 20"+, how often was a smaller one the better ski trip, and what does turning one down for quality cost? (`research/chase_bar.py`)
 - [ ] **Next after §35: a decent storm close by, a bigger one behind it,** on NOAA's 2000 to 2019 reforecasts (free). Only 17 cases in six winters, under the 20 the rules asked for, and they are unread. Rules first; Aybars named this one himself ("prioritized the bigger, flashier one").
