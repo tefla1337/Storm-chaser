@@ -241,9 +241,9 @@ An NWS total over several periods comes only from the grid's 6 h steps, never fr
 ### Rarity
 At WATCH or higher only: how rare the cycle is in an average season, ski quality first, by the steps in [`RARITY.md` §6](RARITY.md#6-reading-it-for-a-forecast). How rare comes from the resort-window table, what kind from `climo` ("rare ski storm", "rare wet storm"); say which is which. Neither is a trip threshold.
 
-**Hold out for** (Aybars, Dec 25 2026: "Yes, as one sentence"): a Tier 1–2 trip to Utah or Jackson at WATCH or GO. After `git fetch --depth 1 origin site`: `git show FETCH_HEAD:data/radar.json > /tmp/radar.json`, then `python3 pipeline/hold_out.py /tmp/radar.json --from <first report morning> --to <last>` (at least three mornings; `--place Alta` or `Jackson` once one is picked). Two homes:
-- **In `### Why`, "How rare":** the sentences it prints, as printed (the three-number limit doesn't count them). When our own number is lower because the storm is warm, add that ours is the forecast: the script assumes an average storm's snow.
-- **In [the case for or against](#the-case-for-and-against),** whichever it supports, and only if it is one of the points that matter: the same in a few words of your own, such as "Past winters say hold out for about 23" in three mornings with two trips left, and the models expect a bit more than that."
+**Hold out for** (Aybars, Dec 25 2026: "Yes, as one sentence"): a Tier 1–2 trip to Utah or Jackson at WATCH or GO. After `git fetch --depth 1 origin site`: `git show FETCH_HEAD:data/radar.json > /tmp/radar.json`, then `python3 pipeline/hold_out.py /tmp/radar.json --from <first report morning> --to <last>` (at least three mornings; `--place Alta` or `Jackson` once one is picked).
+- **Its one home is [the case for or against](#the-case-for-and-against),** in that voice: what past winters held out for at this point with the trips left, and how many 20"+ trips usually still come. "Past winters say hold out for about 23" in three mornings with two trips left, and about five more like that usually come." The edge isn't shown on real forecasts, so never lean on it alone.
+- **No amount for this trip beside it:** ours is the only one there. He doesn't want several conflicting numbers for one storm (Dec 25 2026).
 - **Prints nothing:** no sentence; its reason goes in Data gaps only if a file was missing or old. It is a number to talk with, never a pass mark: it moves no call, amount or row, and a smaller storm that is better on quality, timing or open terrain can still be the one.
 
 ### Lookalikes
