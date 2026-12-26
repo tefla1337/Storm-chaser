@@ -135,6 +135,7 @@ item when it's done (CLAUDE.md, "One home per fact").
 - [ ] **Fri Apr 16 2027:** read Alta's forecast-wind log for the season (`flow_claims.py log` on `runs-2026-27`) by the rule in
       `research/PLAN.md` §12, "Forecast-wind log"; a description only. The reading's code and this winter's archived 700 mb wind come first.
 
+- [ ] **Show the "hold out for" sentence in the app's trip block** (`pipeline/hold_out.py`; the updates run it already): the thread redesigning the app has it.
 - [ ] **Next: the chase question on §34's list of how past storms skied** (`research-data`, `storm-ski/`), rules first (`research/PLAN.md` §35, question 5): among trips of 20"+, how often was a smaller one the better ski trip, and what does turning one down for quality cost? (`research/chase_bar.py`)
 
 ## After each verification
