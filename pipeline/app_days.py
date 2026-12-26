@@ -3,7 +3,7 @@ weather alerts on the way. Used by app_data.py; standard library only (snow_by_p
 
 A SKI-DAY READ, NOT A CHASE CALL. A day's word says how good the skiing should be for someone already there. Our GO / WATCH / SKIP comes only from
 live/decisions.csv. New snow counts since Dec 26 2026 (Aybars: calling 12" on a cold morning "only okay because of patchy light is crazy"; with 2 or 3
-inches he does mind flat light); before that the word was about the weather alone. The rule for new snow, why, and how it did: research/PLAN.md section 53.
+inches he does mind flat light); before that the word was about the weather alone. The rule for new snow, why, and how it did: research/PLAN.md section 54.
 
 THE WEATHER. From the NWS forecast grid at the resort's forecast point, the two 6 h steps that start at 12Z and 18Z (5 am to 5 pm MST, 6 to 6 in summer time):
   sky     mean cloud cover of the last three of the four 3 h blocks (8 am to 5 pm MST), in the NWS's own words for it: sunny up to 3/8
@@ -65,7 +65,7 @@ SWITCH_H, AHEAD = 11, 7
 POWDER, DEEP, TWO_DAYS = 6, 10, 10       # inches
 HEAVY_RATIO, HEAVY_C, WARM_C = 11, -7.5, -3
 WORDS = ("great", "good", "ok", "rough")
-# where the trees are, by resort: Aybars's own (Snowbird, Jackson's Alta Chutes, Wildcat: playbook/sites/), else trip reports and guides read Dec 26 2026 (PLAN section 53). None of it knows what is open
+# where the trees are, by resort: Aybars's own (Snowbird, Jackson's Alta Chutes, Wildcat: playbook/sites/), else trip reports and guides read Dec 26 2026 (PLAN section 54). None of it knows what is open
 TREES = {
     "CLN": "the trees off Gad 2 at Snowbird (S.T.H.), or Wildcat at Alta", "JHRV": "the Alta Chutes off Sublette, with trees on both sides",
     "GTFM": "the trees", "STORM": "Shadows and Closet, the trees off Sundown", "CABTP": "the trees on the Mary Jane side", "CO070": "17 Glade and the trees lower down",
@@ -73,7 +73,7 @@ TREES = {
 LOW = {"JHRV": "Saratoga Bowl and the trees off Apres Vous"}       # less exposed to wind holds than the usual trees; no other resort has one we could check
 ROUTES = {
     "colorado": {"name": "I-70 and US-40 from Denver", "status": ["COtrip", "https://www.cotrip.org"],
-                 "points": {"Floyd Hill": (39.72, -105.43), "Eisenhower Tunnel": (39.68, -105.92), "Vail Pass": (39.53, -106.22),
+                 "points": {"Floyd Hill": (39.7209, -105.4101), "Eisenhower Tunnel": (39.68, -105.92), "Vail Pass": (39.53, -106.22),
                             "Berthoud Pass": (39.80, -105.78), "Rabbit Ears Pass": (40.38, -106.61)}},
     "utah": {"name": "Little Cottonwood Canyon (SR-210)", "status": ["UDOT Cottonwood Canyons", "https://cottonwoodcanyons.udot.utah.gov/road-information/#traffic-info"],
              "points": {"the canyon": (40.57, -111.71)}},

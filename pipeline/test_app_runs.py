@@ -19,9 +19,9 @@ def jackson(*rows, others="CLOSED"):
     return json.dumps({"trails": {"x": {"name": "a lift"}, **{str(i): {"name": n, "openingStatus": o, "groomingStatus": g, "trailLevel": "BLUE_SQUARE"} for i, (n, o, g) in enumerate(rows)}}})
 
 
-def powder(*rows, updated="2026-12-23T05:10:00"):
+def powder(*rows, updated="2026-12-23T05:10:00", changed="2026-12-20T05:10:00"):
     rows = [*rows, *((n, "closed", "No") for n in FILL)]
-    return json.dumps({"MountainAreas": [{"Trails": [{"Name": n, "StatusEnglish": o, "Grooming": g, "UpdateDate": updated} for n, o, g in rows]}]}, separators=(",", ":"))
+    return json.dumps({"LastUpdate": "2026-12-23T09:00:00", "SnowReport": {"LastUpdate": updated}, "MountainAreas": [{"Trails": [{"Name": n, "StatusEnglish": o, "Grooming": g, "UpdateDate": changed} for n, o, g in rows]}]}, separators=(",", ":"))
 
 
 def site(*names, mountain="jackson"):
@@ -103,6 +103,16 @@ def test_a_list_from_yesterday_says_so_and_is_not_todays_grooming():
     d = site("Mary Jane", mountain="winterpark")
     assert ar.main(d, MORNING, lambda k: powder(("Mary Jane", "open", "Yes"), updated="2026-12-22T05:10:00")) == 0
     assert load(d, "maps/status.json") == {"winterpark": {"d": "2026-12-22", "r": {"Mary Jane": "g"}}} and load(d, "data/groomed.json") == {}
+
+
+def test_a_day_with_no_run_changed_is_still_today():
+    d = site("Mary Jane", mountain="winterpark")
+    ar.main(d, MORNING, lambda k: powder(("Mary Jane", "open", "Yes")))
+    d2 = site("49er", mountain="copper")
+    old = int(dt.datetime(2026, 12, 20, 12, tzinfo=UTC).timestamp())
+    ar.main(d2, MORNING, lambda k: json.dumps([{"name": n, "type": "alpine_trail", "status": "open", "groom_status": "groomed", "updated": old, "updated_at": "2026-12-20"} for n in ["49er", *FILL]], separators=(",", ":")))
+    assert load(d, "maps/status.json")["winterpark"]["d"] == load(d2, "maps/status.json")["copper"]["d"] == "2026-12-23"
+    assert list(load(d, "data/groomed.json")["winterpark"]["days"]) == list(load(d2, "data/groomed.json")["copper"]["days"]) == ["2026-12-23"]
 
 
 def test_one_resorts_error_page_does_not_hide_behind_its_neighbor():

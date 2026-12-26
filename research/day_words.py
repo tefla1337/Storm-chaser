@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Do the app's words for a ski day (great, good, ok, rough: pipeline/app_days.py) match how past days skied? Rules: research/PLAN.md section 53.
+"""Do the app's words for a ski day (great, good, ok, rough: pipeline/app_days.py) match how past days skied? Rules: research/PLAN.md section 54.
 
 Usage: python3 research/day_words.py pull|score STORM_SKI_DIR CACHE_DIR     (needs numpy and pygrib)
 STORM_SKI_DIR: a checkout of research-data's storm-ski/ (with rendezvous-bowl/ and stakes/ beside it). research/day_words_days.csv: the days with a written account.
