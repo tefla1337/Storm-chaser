@@ -69,14 +69,26 @@ def test_k_is_the_reports_over_the_corrected_model():
     assert all(abs(x - 1.25) < .08 for x in k.values()) and abs(wc.middle(k.values()) - 1.25) < .03
 
 
+def test_a_hidden_gauge_is_guessed_from_its_neighbors_and_its_height():
+    rng = np.random.default_rng(3)
+    la, lo, above = rng.uniform(37, 41, 300), rng.uniform(-109, -105, 300), rng.uniform(-.3, .9, 300)
+    true = np.exp(.1 + .5 * above + .05 * (la - 39))
+    factor = true * rng.lognormal(0, .05, 300)
+    factor[7] = np.nan
+    got = wc.from_neighbors(la, lo, above, factor)
+    assert np.isfinite(got).all() and wc.typical(got / true) < 1.05 < wc.typical(true)
+    factor[8] = 50.                                            # a hidden gauge's own value can't reach its guess
+    assert np.isclose(wc.from_neighbors(la, lo, above, factor)[8], got[8], rtol=.02)
+
+
 def test_gauge_marks():
     n = len(wc.STATES)
     state = np.repeat([v.split()[0] for v in wc.STATES.values()], 9)
     raw, true = np.full(9 * n, 20.), np.tile(np.linspace(1.2, 1.8, 9), n)
     got, hidden = raw * true, np.arange(9 * n) % 9 == 4
-    rows, met = wc.gauge_marks(state, got, raw, raw * true * 1.05, raw * .85, hidden)
-    assert wc.verdict(met) == "PASS" and rows[0][1]["n"] == 9 and rows[-1][1]["n"] == n, met
-    _, met = wc.gauge_marks(state, got, raw, raw * true * 1.25, raw * .85, hidden)      # closer than plain, but a quarter too high
+    rows, met = wc.gauge_marks(state, got, raw, raw * true * 1.05, raw * .85, hidden, raw * true * 1.02)
+    assert wc.verdict(met) == "PASS" and rows[0][1]["n"] == 9 and rows[len(wc.STATES)][1]["n"] == n, met
+    _, met = wc.gauge_marks(state, got, raw, raw * true * 1.25, raw * .85, hidden, raw * true * 1.02)      # closer than plain, but a quarter too high
     assert not met["gauges, Utah"] and met["gauges, Arizona and New Mexico"]
 
 

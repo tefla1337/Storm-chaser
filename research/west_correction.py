@@ -40,6 +40,9 @@ LEAST_W, MOST_W = 0.4, 4.0
 FADE = 15.0                         # km
 NEIGHBORS = 25.0                    # km: a resort is judged with itself and any resort this close left out of k
 WINDOW = 5                          # days
+LEAST_MORNINGS = 60                 # reported, a resort a winter
+HOLD = 1.33
+HEIGHT = 0.20                       # how much Utah's ratio grows with height, the log of it a km (checks); for the map's colors only
 DRAWS, SEED = 10_000, 20261226
 NEAR_ONE, GOOD_AVERAGE, FAIR_AVERAGE, LEVEL = 1.15, 1.25, 1.33, 1.25
 STATES = {"Utah": "UT", "Colorado": "CO", "Wyoming": "WY", "Idaho and Montana": "ID MT SD", "Washington and Oregon": "WA OR", "California and Nevada": "CA NV", "Arizona and New Mexico": "AZ NM"}
@@ -48,7 +51,7 @@ OURS = ("Utah", "Colorado", "Wyoming")
 RESORTS = {"Alta": (40.577, -111.638, 9662, "Utah"), "Snowbird": (40.567, -111.655, 9840, "Utah"), "Jackson Hole": (43.595, -110.87, 9580, "Wyoming"), "Grand Targhee": (43.787, -110.934, 8800, "Wyoming"),
            "Steamboat": (40.4595, -106.7745, 9080, "Colorado"), "Winter Park": (39.87293, -105.786, 10350, "Colorado"), "Arapahoe Basin": (39.6287, -105.87581, 11500, "Colorado"),
            "Copper Mountain": (39.47859, -106.16511, 11250, "Colorado"), "Aspen Snowmass": (39.19, -106.95, 10610, "Colorado"), "Aspen Highlands": (39.17, -106.86, 11600, "Colorado")}
-CHART = {"Alta": ar.ONE["CLN"] * ar.TRIM["CLN"], "Jackson Hole": ar.ONE["JHRV"] * ar.TRIM["JHRV"]}      # what the 15-day chart multiplies the same run's Utah inches by
+CHART = {"Alta": "CLN", "Jackson Hole": "JHRV"}      # the two with a line on the 15-day chart (app_radar.raised)
 
 
 # ---------- grids ----------
@@ -128,7 +131,7 @@ def gauges(data):
 
 
 def fell(prec, start, days):
-    """[station, day]: the water of each day; a reading of day d is taken at that day's first midnight, so day d's 24 h end nearest its reading (checks). A station with 5% or more of its readings missing is empty.
+    """[station, day]: the water of each day; a reading dated d is taken at d's first midnight, seven hours before the model's day d ends, so day d is the change up to it (checks). A station with 5% or more of its readings missing is empty.
     The readings may not fall: a dip is a sensor's wobble, so each is held at the highest before it."""
     at = [(d - start).days for d in [days[0] - DAY, *days]]
     v = prec[:, at].astype("f8")
@@ -157,6 +160,20 @@ def unseen(data, stations):
                     names.add(plain(r[1])[:8])
     used = np.array(used)
     return np.array([km(used[:, 0], used[:, 1], s["latitude"], s["longitude"]).min() > 2.5 and plain(s["name"])[:8] not in names for s in stations])
+
+
+def from_neighbors(la, lo, above, factor, folds=10, reach=75.0):
+    """[station]: a gauge's factor (its water over the model's) guessed from the others with a tenth of the gauges hidden at a time: the nearby ones' average, each moved to its height above the
+    model's ground by one slope for the whole West. No PRISM in it: it asks if the shortfall can be known where nothing measures it."""
+    ok, out = np.isfinite(factor) & (factor > 0), np.full(len(factor), np.nan)
+    fold = np.random.default_rng(SEED).integers(0, folds, len(factor))
+    for k in range(folds):
+        use, y = np.flatnonzero(ok & (fold != k)), np.log(np.where(ok, factor, 1))
+        slope = np.polyfit(above[use], y[use], 1)[0]
+        for i in np.flatnonzero(fold == k):
+            w = np.exp(-km(la[use], lo[use], la[i], lo[i]) / reach)
+            out[i] = np.exp((w * (y[use] - slope * above[use])).sum() / w.sum() + slope * above[i])
+    return out
 
 
 # ---------- resorts ----------
@@ -197,7 +214,12 @@ def shown(data, season, level=True):
         p, q = x - i, y - j
         w = four @ [(1 - p) * (1 - q), p * (1 - q), (1 - p) * q, p * q] / 25.4        # [day, run]
         half = np.stack([w[:-1, 1], w[1:, 0]], 1)
-        out[r] = {"water": half.sum(1), "half": half} | {k: (half * day_ratio(ratio, r, days, n)).sum(1) for n, k in enumerate(("utah", "kuchera"))}
+        by = {k: day_ratio(ratio, r, days, n) for n, k in enumerate(("utah", "kuchera"))}
+        out[r] = {"water": half.sum(1), "half": half} | {k: (half * v).sum(1) for k, v in by.items()}
+        if r in CHART:      # the 15-day chart's line for the same water: in a run's first 84 hours, and after them
+            c = CHART[r]
+            level = ar.NEAR.get(c, (0, ar.TRIM[c]))[1]
+            out[r] |= {"chart": (half * by["utah"] * ar.bend(c, ar.FIT[0] + ar.FIT[1] * by["utah"])).sum(1) * level * ar.ONE[c], "chart, later": out[r]["utah"] * ar.TRIM[c] * ar.ONE[c]}
     if season in BUILD and level:
         for r, by in levels(data).items():
             for k, x in by.items():
@@ -236,7 +258,9 @@ def pairs(reports, snow, season):
     for r in RESORTS:
         said = np.array([reports.get((r, d), np.nan) for d in days])
         ok = np.isfinite(said) & np.isfinite(snow[r]["utah"])
-        out[r] = {"said": np.where(ok, said, 0)} | {k: np.where(ok, snow[r][k], 0) for k in ("utah", "kuchera", "water")}
+        out[r] = {"said": np.where(ok, said, 0)} | {k: np.where(ok, snow[r][k], 0) for k in ("utah", "kuchera", "water", "chart", "chart, later") if k in snow[r]} | {"mornings": int(ok.sum())}
+        if out[r]["mornings"] < LEAST_MORNINGS:
+            raise ValueError(f"{r}, {season}: {out[r]['mornings']} mornings with a report")
     return out
 
 
@@ -281,8 +305,8 @@ def typical(x):
     return float(np.exp(np.nanmedian(np.abs(np.log(x)))))
 
 
-def gauge_marks(state, got, raw, corrected, kuchera, hidden):
-    """Rows for the table, and which marks were met. got and the rest: [station] winter water, test winters added up; kuchera: the model's as Kuchera's inches come out at Utah's ratio."""
+def gauge_marks(state, got, raw, corrected, kuchera, hidden, guessed):
+    """Rows for the table, and which marks were met (none for the few PRISM never used). A mark that can't be worked out isn't met. got and the rest: [station] winter water, test winters added up; kuchera: the model's as Kuchera's inches come out at Utah's ratio."""
     rows, met = [], {}
     ok = np.isfinite(got) & (got > 5) & (raw > 0) & np.isfinite(corrected)
     for name, codes in STATES.items():
@@ -294,8 +318,12 @@ def gauge_marks(state, got, raw, corrected, kuchera, hidden):
     i = ok & hidden
     r = {"n": int(i.sum()), "raw": typical(got[i] / raw[i]), "kuchera": typical(got[i] / kuchera[i]), "corrected": typical(got[i] / corrected[i]),
          "raw_mid": float(np.median(got[i] / raw[i])), "mid": float(np.median(got[i] / corrected[i]))}
-    rows.append(("never seen by PRISM", r))
-    met["gauges never seen"] = r["corrected"] < min(r["raw"], r["kuchera"])
+    rows.append(("never used by PRISM", r))
+    for name in OURS:
+        i = ok & np.isfinite(guessed) & np.isin(state, STATES[name].split())
+        r = {"n": int(i.sum()), "raw": typical(got[i] / raw[i]), "kuchera": typical(got[i] / kuchera[i]), "corrected": typical(got[i] / guessed[i]), "raw_mid": float(np.median(got[i] / raw[i])), "mid": float(np.median(got[i] / guessed[i]))}
+        rows.append((f"{name}, guessed from the others", r))
+        met[f"gauges hidden, {name}"] = r["corrected"] < min(r["raw"], r["kuchera"])
     return rows, met
 
 
@@ -321,30 +349,37 @@ def verdict(met):
     return "PASS" if all(v for k, v in met.items() if k not in {f"gauges, {n}" for n in STATES if n not in OURS}) else "FAIL"
 
 
-def tries(data, n=200, seed=SEED):
-    """How often the resorts' marks pass on the test winters' real model snow with invented reports: a true factor a resort, a winter's luck, a storm's luck, a sixth of mornings missing. No report is read."""
-    snow, rng, out = [shown(data, s) for s in TEST], np.random.default_rng(seed), []
-    scenes = {"W x k right, resorts 10% apart": (1.5, .10), "W x k right, resorts 20% apart": (1.5, .20), "the same, a bigger shortfall": (1.7, .20), "resorts 40% apart": (1.5, .40), "the plain Utah map right": (1.0, .10), "Kuchera's level right": (None, .10)}
-    for name, (level, apart) in scenes.items():
-        won = {"left out": 0, "own": 0}
+def tries(data, n=400, seed=SEED):
+    """How often the resorts' marks pass when k is worked out from invented reports of the building winters and judged on invented reports of the test winters, both on the model's real snow:
+    a true factor a resort, a winter's luck, a storm's luck, a day's luck, a sixth of mornings missing. W is taken as the scene's level. No report is read."""
+    snow, rng, out = {s: shown(data, s) for s in (*BUILD, *TEST)}, np.random.default_rng(seed), []
+    lean = middle(sum(np.nansum(snow[s][r]["kuchera"]) for s in TEST) / sum(np.nansum(snow[s][r]["utah"]) for s in TEST) for r in RESORTS)
+    def invent(s, true):
+        t = {}
+        for r in RESORTS:
+            u, k = (np.nan_to_num(snow[s][r][x]) for x in ("utah", "kuchera"))
+            luck = np.repeat(rng.lognormal(-.03, .25, len(u) // 3 + 1), 3)[:len(u)] * rng.lognormal(-.03, .25, len(u)) * rng.lognormal(0, .08)
+            ok = rng.random(len(u)) > 1 / 6
+            said = {"utah": u * true[r], "kuchera": k * true[r] / lean}[like] * luck
+            t[r] = {"said": np.where(ok, np.round(said), 0), "utah": np.where(ok, u, 0), "kuchera": np.where(ok, k, 0)}
+        return t
+    for name, like, level, apart in (("short by a third at Utah's ratio, resorts 10% apart", "utah", 1.5, .10), ("the same, 20% apart", "utah", 1.5, .20), ("the same, 40% apart", "utah", 1.5, .40),
+                                     ("short by two fifths, 20% apart", "utah", 1.7, .20), ("the plain Utah map right, 10% apart", "utah", 1.0, .10), ("the plain Kuchera map right, 10% apart", "kuchera", lean, .10)):
+        won = np.zeros(3, int)
         for _ in range(n):
-            true = {r: (level or np.nansum(snow[0][r]["kuchera"]) / np.nansum(snow[0][r]["utah"])) * rng.lognormal(0, apart) for r in RESORTS}
-            tested = []
-            for s in snow:
-                t = {}
-                for r in RESORTS:
-                    u, k = (np.nan_to_num(s[r][x]) for x in ("utah", "kuchera"))
-                    luck = np.repeat(rng.lognormal(-.03, .25, len(u) // 3 + 1), 3)[:len(u)] * rng.lognormal(-.03, .25, len(u)) * rng.lognormal(0, .08)
-                    ok = rng.random(len(u)) > 1 / 6
-                    t[r] = {"said": np.where(ok, np.round(u * true[r] * luck), 0), "utah": np.where(ok, u, 0), "kuchera": np.where(ok, k, 0)}
-                tested.append(t)
-            guess = 1.7 if level == 1.7 else 1.5
-            _, met = resort_marks(tested, dict.fromkeys(RESORTS, guess), {r: x * rng.lognormal(0, .06) for r, x in true.items()})
-            won["left out"] += all(v for k, v in met.items() if k.startswith("away"))
-            won["own"] += all(v for k, v in met.items() if k.startswith("own"))
-        out.append(f"| {name} | {100 * won['left out'] / n:.0f} | {100 * won['own'] / n:.0f} |")
+            true = {r: level * rng.lognormal(0, apart) for r in RESORTS}
+            ks = own_k([invent(s, true) for s in BUILD], dict.fromkeys(RESORTS, 1))
+            _, met = resort_marks([invent(s, true) for s in TEST], {r: middle(ks[q] for q in others(r)) for r in RESORTS}, ks)
+            away, own = (all(v for k, v in met.items() if k.startswith(w)) for w in ("away", "own"))
+            won += away, own, away and own
+        out.append(f"| {name} | " + " | ".join(f"{100 * x / n:.0f}" for x in won) + " |")
         print(out[-1], flush=True)
     return out
+
+
+def others(resort):
+    """The resorts k is taken from when this one is left out: none within NEIGHBORS of it."""
+    return [q for q in RESORTS if km(*RESORTS[resort][:2], *RESORTS[q][:2]) > NEIGHBORS]
 
 
 # ---------- the runs ----------
@@ -417,13 +452,23 @@ def score(data, runs, paths):
     snow, reports = {s: shown(data, s) for s in (*BUILD, *TEST)}, read_reports(paths)
     built, tested = ([pairs(reports, snow[s], s) for s in ss] for ss in (BUILD, TEST))
     ks = own_k(built, at)
-    far = {r: [q for q in RESORTS if km(*RESORTS[r][:2], *RESORTS[q][:2]) > NEIGHBORS] for r in RESORTS}
-    away = {r: at[r] * middle(ks[q] for q in far[r]) for r in RESORTS}
+    away = {r: at[r] * middle(ks[q] for q in others(r)) for r in RESORTS}
     own = {r: at[r] * ks[r] for r in RESORTS}
+    if not all(np.isfinite(v) and v > 0 for f in (at, ks, away) for v in f.values()):
+        raise ValueError(f"a factor can't be worked out: W {at}, k {ks}")
     # Kuchera's inches as water at Utah's ratio: what a plain Kuchera map says of a gauge
     lean = {r: sum(np.nansum(snow[s][r]["kuchera"]) for s in BUILD) / sum(np.nansum(snow[s][r]["utah"]) for s in BUILD) for r in RESORTS}
     by = {STATES[g]: middle(lean[r] for r in RESORTS if RESORTS[r][3] == g) for g in OURS}
     times = np.array([by.get(s, middle(lean.values())) for s in state])
+    g = np.load(data / "grid.npz")
+    above = np.array([x["elevation"] * .0003048 for x in stations]) - cells(np.load(data / "model_z.npy"), g["lat"][567:840], (g["lon"][3336:3671] + 180) % 360 - 180, sla, slo) / 1000
+    old = 0, 0
+    for s in BUILD:
+        a, b, v = model(data, s, "TP")
+        x, y = fell(prec, start, winter(s)).sum(1), cells(v.sum(0), a, b, sla, slo)
+        have = np.isfinite(x)
+        old = old[0] + np.where(have, x, 0), old[1] + np.where(have, y, 0)
+    guess = from_neighbors(sla, slo, above, np.where(old[0] > 5, old[0] / np.maximum(old[1], .01), np.nan))
     out = ["# The Total snow map corrected across the West: the reading (rules: research/PLAN.md section 39)", ""]
     met = {}
     def gauge_table(seasons, head):
@@ -432,7 +477,7 @@ def score(data, runs, paths):
             a, b, v = model(data, s, "TP")
             days = winter(s)[:len(v)]
             got, raw = got + fell(prec, start, days).sum(1), raw + cells(v.sum(0), a, b, sla, slo)
-        rows, marks = gauge_marks(state, got, raw, raw * cells(w, la, lo, sla, slo), raw * times, hidden)
+        rows, marks = gauge_marks(state, got, raw, raw * cells(w, la, lo, sla, slo), raw * times, hidden, raw * guess)
         out.extend([f"## {head}", "Gauge over map, winter water. Typical gap: 1.20 is a fifth off either way.", "",
                     "| Gauges | Count | Middle, plain | Middle, corrected | Typical gap, plain | at Kuchera | corrected |", "|---|---|---|---|---|---|---|"])
         out.extend(f"| {n} | {r['n']} | {r['raw_mid']:.2f} | {r['mid']:.2f} | {r['raw']:.2f} | {r['kuchera']:.2f} | {r['corrected']:.2f} |" for n, r in rows)
@@ -455,13 +500,20 @@ def score(data, runs, paths):
     met |= marks
     out += ["## Whole runs, mornings 1 to 5, four Colorado resorts", "", "| Resort | Runs | Average: plain | left out | own | Miss: Utah | Kuchera | left out | own |", "|---|---|---|---|---|---|---|---|---|"]
     out += [f"| {r} | {v['n']} | {v['raw average']:.2f} | {v['away average']:.2f} | {v['own average']:.2f} | {v['utah']:.3f} | {v['kuchera']:.3f} | {v['away']:.3f} | {v['own']:.3f} |" for r, v in runs_.items()]
-    out += ["", "## Against the 15-day chart", "Times the same run's Utah inches: the map's, the chart's, and each one's miss on the test winters.", ""]
-    for r, c in CHART.items():
-        a, b = (miss(tested, {q: f for q in RESORTS}, "utah")[r].sum() for f in (own[r], c))
-        out.append(f"- {r}: map {own[r]:.2f}, chart {c:.2f}, gap {100 * (own[r] / c - 1):+.0f}%. Miss {a:.3f} and {b:.3f}")
+    out += ["", "## Against the 15-day chart", "The chart's line for the same water, as it is worked out in a run's first 84 hours and after them. Miss and average as above, test winters.", "",
+            "| Resort | Miss: map's own | chart | chart, later | Kuchera | Average: map's own | chart | chart, later | The number both give |", "|---|---|---|---|---|---|---|---|---|"]
+    for r in CHART:
+        said, *got = (np.concatenate([windows(t[r][k]) for t in tested]) for k in ("said", "utah", "chart", "chart, later", "kuchera"))
+        got[0] = got[0] * own[r]
+        m = [((said - x) ** 2).sum() / (said ** 2).sum() for x in got]
+        plain = min(res["plain"][k]["miss"][r] for k in ("utah", "kuchera"))
+        keeps = max(m[1:3]) < plain and max(m[1:3]) <= LEVEL * m[0]
+        out.append(f"| {r} | " + " | ".join(f"{x:.3f}" for x in m) + " | " + " | ".join(f"{said.sum() / x.sum():.2f}" for x in got[:3]) + f" | {'the chart, as it is' if keeps else 'the map, and the chart changes'} |")
     out.append("")
-    gauge_table((NOW,), "This winter so far (the run now live), no verdict but the hold in section 39")
-    out += ["## Marks", ""] + [f"- {'met' if v else 'NOT MET'}: {k}" for k, v in met.items()] + ["", f"**{verdict(met)}**", ""]
+    gauge_table((NOW,), "This winter so far, the version now live")
+    now = {n: float(out[k].split("|")[4]) for n in OURS for k in range(len(out)) if out[k].startswith(f"| {n} |")}      # the last table's
+    held = [n for n, v in now.items() if not 1 / HOLD <= v <= HOLD]
+    out += ["## Marks", ""] + [f"- {'met' if v else 'NOT MET'}: {k}" for k, v in met.items()] + ["", f"**{verdict(met)}{', but HOLD: this winter is off in ' + ', '.join(held) if held else ''}**", ""]
     (data / "results.md").write_text("\n".join(out))
     print("\n".join(out))
 
