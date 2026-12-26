@@ -429,6 +429,7 @@ where they belong: memory, a site file, ROADMAP).
 
 ## Done
 History is in the git log; older entries were pruned on Dec 21.
+- Dec 26: [accuracy] Did "rare" mean the same in the resort and gauge rarity tables (PR 50's review)? → about the same number of storms a winter reach it in both (`pipeline/RARITY.md` §6)
 - Dec 26: [accuracy] The app's day boxes are untested on NBM v5, the NWS grid and our own windows → the check after 15 storms was dropped (Aybars): that few can't settle a gain this small. The past-winters result stands (`research/backtest.md`, "Does NBM put a storm's snow on the right day?")
 - Dec 26: [accuracy] The Alta forecast-wind log grades an older wind than a brief uses → its April reading was dropped (Aybars), so nothing is graded; the log can still be rebuilt from the saved runs (`research/PLAN.md` §12)
 - Dec 26: [accuracy] HRRR day 1 over day 2 on "Inside 60 hours" was to be retested in April → dropped (Aybars); the card keeps its evidence and its status (`research/PLAN.md` §6)

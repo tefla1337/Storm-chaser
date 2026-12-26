@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Does "rare" mean the same in our two rarity tables? (TODO.md, "Open from PR 50's review")
+"""Does "rare" mean the same in our two rarity tables? (asked in PR 50's review)
 
   python3 research/rarity_same_word.py        needs origin/climo and origin/research-data fetched; prints the table, writes nothing
 
