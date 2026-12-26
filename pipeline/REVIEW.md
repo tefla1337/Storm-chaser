@@ -103,6 +103,20 @@ reviewer checks that line first and moves a light PR to full if any line of the 
     a grade means, a new lane or scheduled run, `ROADMAP.md`, `CLAUDE.md`, priorities, and reversing a decision of his.
   - **In doubt, ask him.** "I'm not a fan of super strict and arbitrary rules. Everything should be interpreted with nuance and in
     context." The level of review doesn't settle it: a full-review PR can be small stuff, a light one can need his yes.
+- **Telling Aybars what a merge means (Aybars, Dec 26 2026).** He can't read every thread, so each merge stands on its own. The ask for
+  a yes, and the note after a merge Claude made itself, answer four things in plain words, no file names, a sentence or two each:
+  1. **What it means for you:** why he'd want it, and what he'll notice in the app, a forecast or a trip decision. If nothing, say so.
+  2. **What could go wrong:** the risk of this change, not a generic caution. "None" is an answer when it's true.
+  3. **Undoing it:** how easy, and what stays behind (forecasts already logged, say).
+  4. **What we don't know yet,** and what would settle it, if anything is open.
+  Where space is short (a decision card, the phone message under "Either mode"), give the first, and a risk that could mislead a ski decision;
+  the rest goes in the message or closing comment beside it.
+- **The list he reads** is "Decided lately" on his private roadmap page, newest first. It is a copy for reading: `DECISIONS.md` and the PR stay
+  the record, and `IMPROVE.md` keeps the open questions. Page, fields and steps are outside this repo, in the build project's shared files:
+  `/mnt/project-files/roadmap/refresh.md` (steps 7 and 8; related changes on one day share an entry). The thread that merges adds the entry then. A question waiting
+  on him also goes in the page's "Needs you" with its risk and undo, and comes off once answered. A daily refresh (about 6:47 am MT, writes only the page) fills gaps, marks
+  the ones it filled, and answers notes he leaves there; a yes or a change of mind in a note goes to the coordinator, for the thread that
+  owns the PR, which reads the note on the page, logs it and acts. A session that can't open that file skips all this.
 - **Bundle:** a run, its reading and the `TODO.md`/`IMPROVE.md` update go in one PR, not three.
 - **Author checklist for findings wording (before asking for review).** Cuts most second rounds:
   1. Every number has its n beside it (site-days and independent storms where they differ).
@@ -172,7 +186,8 @@ reviewer checks that line first and moves a light PR to full if any line of the 
     decision, what he will see in the app, or how far the system can be trusted, in plain words (as
     technical as the point needs, no file names in that first paragraph). Then: what the PR now does;
     what was fixed; anything that reverses a decision of his; the Deferred list; any error the two reviews
-    still disagree on, each side in a line, with Claude's recommendation. Whoever merges copies Deferred items
+    still disagree on, each side in a line, with Claude's recommendation. The opening is point 1 of
+    "Telling Aybars what a merge means" above; add its other points where they aren't covered. Whoever merges copies Deferred items
     still worth doing to `IMPROVE.md`.
 
 ## Mode C: `[SC review] Self: …` (Claude's work, Claude reviews; Aybars, Dec 15 2026)
