@@ -24,7 +24,7 @@ import plume15 as p15  # noqa: E402
 
 NEAR, FAR = range(2, 10), range(10, 15)                                           # report mornings; Utah's chart ends inside morning 10
 AIMS = {"possible": (.1, .9, .8), "likely": (.25, .75, .5)}                       # app/app.js: the members' 10 to 90% and 25 to 75%
-OFF, BIG = .05, 12                                                                # how much further from its aim a range must be to count, 5 points; inches in three mornings
+OFF, BIG = .05, 12                                                                # how much further from its aim the share over the top must be to count, 5 points; inches in three mornings
 BARE = .05                                                                        # inches: under this the chart's average morning can't set its own ratio
 VIEWS = {"the whole run, mornings 2 to 14": (range(2, 3), 13, 0), "three mornings, first due 10 to 12": (range(10, 13), 3, 5), "three mornings, first due 3 to 7": (range(3, 8), 3, 5),
          "one morning, 10 to 14": (range(10, 15), 1, 1), "one morning, 2 to 9": (range(2, 10), 1, 1)}                  # first mornings, how many, least inches (the two levels' averages averaged)
@@ -93,27 +93,33 @@ def windows(rows, have, place, view):
 
 
 def verdict(change, r):
-    """change: how much further from its aim the held share is at Utah's level, r its 95% range."""
-    return "Holds worse" if change >= OFF and r[0] > 0 else "Holds better" if change <= -OFF and r[1] < 0 else "No difference shown"
+    """change: how much further from its aim the share over the top is at Utah's level, r its 95% range."""
+    return "Worse" if change >= OFF and r[0] > 0 else "Better" if change <= -OFF and r[1] < 0 else "No difference shown"
 
 
-def read(ws, level, fams=tuple(o.FAMS), dr=None):
+def read(ws, level, fams=tuple(o.FAMS)):
     """How one level did on some windows: the share of reports inside each range, under and over it, and beside the average."""
     y, sets = np.array([w[1] for w in ws]), [[w[2][level][f] for f in fams] for w in ws]
     avg = np.array([np.mean([x.mean() for x in s]) for s in sets])
     out = dict(avg=avg, y=y, miss=np.abs(avg - y).mean(), over=(y > avg).mean(), total=avg.sum() / y.sum())
     for name, (lo, hi, _) in AIMS.items():
-        ends = np.array([quantiles(s, (lo, hi)) for s in sets])
+        ends = np.floor(np.array([quantiles(s, (lo, hi)) for s in sets]) + .5)    # whole inches, as the page shows them
         out[name] = (y >= ends[:, 0]) & (y <= ends[:, 1])
+        out[name + " over"] = y > ends[:, 1]
         out[name + " ends"] = (y < ends[:, 0]).mean(), (y > ends[:, 1]).mean(), (ends[:, 1] - ends[:, 0]).mean()
     out["said"] = np.array([np.mean([(x >= BIG).mean() for x in s]) for s in sets])
     return out
 
 
+def redraws(ws, view, n):
+    """Whole 10-day blocks of issue dates; 20 for the whole run, whose 13 mornings reach past one (as section 21 does for its totals)."""
+    return p15.Draws([w[0] for w in ws], length=20 if VIEWS[view][1] > 10 else 10, n=n, seed=o.SEED)
+
+
 def change(a, b, name, dr):
-    """(held at the gauge's level, its range, held at Utah's, its range, how much further from the aim, its range)"""
-    aim, one = AIMS[name][2], np.ones(len(a["y"]))
-    (n, nn), (p, pp), (q, qq) = dr.sums(one, a[name] * 1., b[name] * 1.)
+    """Reports over the top of a range: (their share at the gauge's level, its range, at Utah's, its range, how much further from the aim, its range). The bottom end isn't read: it often sits at 0", and a dry report there counts as inside."""
+    aim, one = 1 - AIMS[name][1], np.ones(len(a["y"]))
+    (n, nn), (p, pp), (q, qq) = dr.sums(one, a[name + " over"] * 1., b[name + " over"] * 1.)
     return p / n, p15.span(pp / nn), q / n, p15.span(qq / nn), abs(q / n - aim) - abs(p / n - aim), p15.span(np.abs(qq / nn - aim) - np.abs(pp / nn - aim))
 
 
@@ -123,7 +129,7 @@ def counts(data, runs_):
         for view in VIEWS:
             ws = windows(rows, None, c, view)
             a, b = (np.array([np.mean([x.mean() for x in w[2][k].values()]) for w in ws]) for k in ("gauge", "utah"))
-            print(f"{name}, {view}: {len(ws)} windows, {len(p15.Draws([w[0] for w in ws], n=1).blocks)} blocks, Utah's level over the gauge's {b.sum() / a.sum():.2f}, average {a.mean():.1f}\" and {b.mean():.1f}\"")
+            print(f"{name}, {view}: {len(ws)} windows, {len(redraws(ws, view, 1).blocks)} blocks, Utah's level over the gauge's {b.sum() / a.sum():.2f}, average {a.mean():.1f}\" and {b.mean():.1f}\"")
 
 
 def trial(data, runs_, tries=60, draws=400):
@@ -132,7 +138,7 @@ def trial(data, runs_, tries=60, draws=400):
     for c, name in o.PLACES.items():
         for view in MAIN:
             ws = windows(rows, None, c, view)
-            dr = p15.Draws([w[0] for w in ws], n=draws, seed=o.SEED)
+            dr = redraws(ws, view, draws)
             _, spell = np.unique([w[0].toordinal() // 5 for w in ws], return_inverse=True)
             for truth in ("gauge", "utah"):
                 got = collections.Counter()
@@ -152,21 +158,22 @@ def score(data, runs_, n=o.DRAWS):
     rg = lambda r: f"{100 * r[0]:.0f} to {100 * r[1]:.0f}"  # noqa: E731
     L = ["# The 15-day chart at the gauge's level and at Utah's", "", "Rules: `research/PLAN.md` section 42. Script: `research/chart_level.py`. European and American together unless said. Ranges are 95%.", ""]
     for c, name in o.PLACES.items():
-        L += [f"## {name}", "", "| | Range (aim) | Held, gauge's level | Held, Utah's level | Further from the aim by | Reading | Reports under / over the range, gauge's | Utah's | Its width, both | Windows / blocks |", "|---|---|---|---|---|---|---|---|---|---|"]
+        L += [f"## {name}", "", "| | Range | Reports over its top (aim), gauge's level | Utah's level | Further from the aim by | Reading | Under it, gauge's / Utah's | Inside it | Its width | Windows / blocks |", "|---|---|---|---|---|---|---|---|---|---|"]
         more = []
         for view in VIEWS:
             ws = windows(rows, have[c], c, view)
-            dr = p15.Draws([w[0] for w in ws], n=n, seed=o.SEED)
+            dr = redraws(ws, view, n)
             a, b, one = (read(ws, k) for k in ("gauge", "utah", "one"))
-            for kind, (_, _, aim) in AIMS.items():
+            for kind, (_, top, _) in AIMS.items():
                 h0, r0, h1, r1, d, r = change(a, b, kind, dr)
-                (u0, v0, w0), (u1, v1, w1) = a[kind + " ends"], b[kind + " ends"]
-                L.append(f"| {'**' * (view in MAIN and kind == 'possible')}{view[0].upper() + view[1:]}{'**' * (view in MAIN and kind == 'possible')} | {kind} ({100 * aim:.0f}%) | {pc(h0)} ({rg(r0)}) | {pc(h1)} ({rg(r1)}) | {100 * d:+.0f} points ({rg(r)}) | "
-                         f"{verdict(d, r)} | {pc(u0)} / {pc(v0)} | {pc(u1)} / {pc(v1)} | {w0:.1f}\" / {w1:.1f}\" | {len(ws)} / {len(dr.blocks)} |")
-            alone = [f"{o.FAMS[f]} {pc(read(ws, 'gauge', (f,))['possible'].mean())} / {pc(read(ws, 'utah', (f,))['possible'].mean())}" for f in o.FAMS]
+                (u0, _, w0), (u1, _, w1) = a[kind + " ends"], b[kind + " ends"]
+                bold = "**" * (view in MAIN and kind == "possible")
+                L.append(f"| {bold}{view[0].upper() + view[1:]}{bold} | {kind} | {pc(h0)} ({rg(r0)}) of {100 * (1 - top):.0f}% | {pc(h1)} ({rg(r1)}) | {100 * d:+.0f} points ({rg(r)}) | {verdict(d, r)} | "
+                         f"{pc(u0)} / {pc(u1)} | {pc(a[kind].mean())} / {pc(b[kind].mean())} | {w0:.1f}\" / {w1:.1f}\" | {len(ws)} / {len(dr.blocks)} |")
+            alone = [f"{o.FAMS[f]} " + ", ".join(f"{k} {pc(g[k].mean())} / {pc(u[k].mean())}" for k in AIMS) for f in o.FAMS for g, u in [[read(ws, x, (f,)) for x in ("gauge", "utah")]]]
             came = (a["y"] >= BIG).mean()
             more.append(f"| {view[0].upper() + view[1:]} | {a['total']:.2f} / {b['total']:.2f} | {pc(a['over'])} / {pc(b['over'])} | {a['miss']:.2f}\" / {b['miss']:.2f}\" | {pc(a['said'].mean())} / {pc(b['said'].mean())}, came {pc(came)} | {'; '.join(alone)} | {pc(one['possible'].mean())} |")
-        L += ["", "Gauge's level / Utah's:", "", f"| | The average over what fell | Reports above the average | Average miss | Members with {BIG}\"+ | Possible range held, each model alone | One ratio for the whole run, possible |", "|---|---|---|---|---|---|---|", *more, ""]
+        L += ["", "Gauge's level / Utah's:", "", f"| | The average over what fell | Reports above the average | Average miss | Members with {BIG}\"+ | Range held, each model alone | One ratio for the whole run, possible |", "|---|---|---|---|---|---|---|", *more, ""]
     return "\n".join(L)
 
 
