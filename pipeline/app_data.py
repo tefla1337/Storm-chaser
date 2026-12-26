@@ -264,10 +264,35 @@ def overview(main, today, day):
     return out
 
 
+SIDES = re.compile(r"\*\*\s*(?:the\s+)?(case for|case against|in your shoes)\s*(?::\s*\*\*|\*\*\s*:?)\s*", re.I)
+SIDE = {"case for": "for", "case against": "against", "in your shoes": "shoes"}
+
+
+def side_parts(text):
+    """[words before the first of those labels, a label, its words, a label, its words, ...]. A label with its words in the same bold ("**In your shoes: I'd go.**") counts."""
+    return SIDES.split(re.sub(r"\*\*((?:(?:the )?case (?:for|against)|in your shoes):)\s+([^*]+)\*\*", r"**\1** \2", text, flags=re.I))
+
+
+def sides(row):
+    """A row with the labels SCAN.md "The case for and against" asks for taken out of its text into fields of their own, in whatever order they stand: "for", "against",
+    "shoes", each only where something is said. "Decide ..." and what follows it stay in the text. Changes the row and returns it; a second time changes nothing."""
+    first, *parts = side_parts(row.get("text", ""))
+    left = [first]
+    for label, said in zip(parts[::2], parts[1::2]):
+        said, *after = re.split(r"(?:^|(?<=[.!?)\"”])\s+)(?=\**Decide\b)", said, maxsplit=1)
+        left += after
+        if re.search(r"\w", said):
+            k = SIDE[label.lower()]
+            row[k] = " ".join(filter(None, (row.get(k), said.strip())))
+    if parts:
+        row["text"] = " ".join(x.strip(" ,") for x in left if x.strip(" ,"))
+    return row
+
+
 def radar(text):
     """The brief's "On the radar" bullets, `**when · where (Tier n): status** the rest`, taken apart so the page can set them as rows.
     A bullet written another way becomes {"plain": its text}. None if no bullet can be read, or if there is text outside them: the page then shows
-    the section as it stands."""
+    the section as it stands. The two cases and "In your shoes" become fields of their own (sides())."""
     out = []
     first, *bullets = re.split(r"^- ", text, flags=re.M)
     if first.strip():
@@ -285,8 +310,8 @@ def radar(text):
         t = re.fullmatch(r"(.+?)(?:, (Tier \d.*)| \((Tier \d[^)]*)\))", where)
         call = re.match(r"(?:still )?(GO|WATCH|SKIP)\b[ ,.]*(.*)", status.strip())
         rest, _, ask = re.sub(r"\*\*((?:Question|Still open)[^*]*?):?\*\*:?", "\0", m[3], count=1).partition("\0")
-        out.append({"when": m[1], "where": t[1] if t else where, "tier": (t[2] or t[3]) if t else "", "call": call[1] if call else "",
-                    "status": (call[2] if call else status.strip()).rstrip("."), "text": rest.strip(" ,"), "ask": ask.strip()})
+        out.append(sides({"when": m[1], "where": t[1] if t else where, "tier": (t[2] or t[3]) if t else "", "call": call[1] if call else "",
+                    "status": (call[2] if call else status.strip()).rstrip("."), "text": rest.strip(" ,"), "ask": ask.strip()}))
     return out if any("when" in r for r in out) else None
 
 
@@ -701,6 +726,8 @@ def updates(main, now, today, data, calls, m):
     data["problems"] += [{"what": f"the kept update {x}", "why": "can't be read"} for x in bad]
     if not got or not data["brief"]:
         return None
+    for r in (r for u in got for r in u["brief"].get("rows") or []):       # one saved before sides(): as the newest words are read
+        sides(r)
     here = su.same_words(got[0], data["overview"], data["states"], data["brief"])
     past = got[1:] if here else got[:EARLIER]
     return {"at": got[0]["at"] if here else None, "changed": past and {"since": past[0]["at"], **su.changes(past[0], calls, data["decisions"], today)} or None,

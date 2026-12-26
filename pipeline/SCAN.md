@@ -284,7 +284,7 @@ Written by the 10 am and 5:15 pm updates (pipeline/SCAN.md, Write step 1). Reaso
 | Under a state | When | What |
 |---|---|---|
 | Next ski day | 5:15 pm only | [Its section](#the-515-pm-update-1717-mt) |
-| Ahead | A call or a date to plan for | One bullet each, in exactly this shape: `- **Sat 12/26 · Steamboat (Tier 3): WATCH.** ~5" on the summit. Decide Friday.` Dates, a middle dot, place, tier; the call only if there is one (a near Tier 1–2 window [must have one](#write-step-3-open-calls-and-the-decision-log)). After it: why it matters in a few words, when we decide, for a trip "In your shoes: …", then any `**Question:** …` a [public page](#nothing-personal) can hold. A window that spans two states stands once, under the likelier one, naming both |
+| Ahead | A call or a date to plan for | One bullet each, in exactly this shape: `- **Sat 12/26 · Steamboat (Tier 3): WATCH.** ~5" on the summit. Decide Friday.` Dates, a middle dot, place, tier; the call only if there is one (a near Tier 1–2 window [must have one](#write-step-3-open-calls-and-the-decision-log)). After it: why it matters in a few words; for a Tier 1–2 window still open, [the case for and against](#the-case-for-and-against); when we decide; then any `**Question:** …` a [public page](#nothing-personal) can hold. A window that spans two states stands once, under the likelier one, naming both |
 | Avalanche and roads | A Tier 3 GO, or a [live trip](#draft-call-and-live-trips) | The `avalanche.py` line as printed; `Roads:` with the time checked ([rules](#at-watch-or-higher)) |
 | Why | Always; sits behind a tap | In [its shape](#why-plain-words-few-numbers): what's coming, my call and the reasoning; where I agree or disagree with the experts; confidence, with [what is uncertain in this setup](#warnings); what would change it. Per resort where they differ |
 | Skiing | Always | Density, wind, light, terrain open, base; one line on the season so far |
@@ -293,6 +293,19 @@ Written by the 10 am and 5:15 pm updates (pipeline/SCAN.md, Write step 1). Reaso
 
 **`## Notes`:** one line each, none left out: `Short-range check:` · `Data gaps:` · `Moved the call:` (input → what moved, or "nothing new") · `Did you ski` when due (step 3) · `Inputs as issued:`.
 **Data gaps:** from `flow` `manifest.json` (`flow_status` sites_missing; `nbm` status and fetch time), the plume manifest's newest complete run, and any stale notice at the top of `alta.md`. For any input older than ~12 h or missing for a site, give its age and the decision it holds back.
+
+#### The case for and against
+He tracks a storm for days, then wonders if it is good or if he has talked himself into it. So, at both updates, every Tier 1–2 window still open (GO, WATCH, or a heads-up with no call yet; not SKIP or ruled out) has in its bullet, after the amounts and in this order: `**The case for:** …` `**The case against:** …` `**In your shoes:** …`, then `Decide …`.
+- **For:** what makes it worth a trip, and how it stands against this season so far and an ordinary year (the [rarity](#rarity) read, when there is one).
+- **Against:** argue it as someone who wants him to stay home, strongest point first. Go through all five every time:
+  1. **The snow:** warm, dense, upside down or rained on, and on which days.
+  2. **Wind and terrain:** wind while it snows, what would likely stay shut, and which day it would open.
+  3. **The days:** are these the storm's best, or is it better a day later or on the clearing day?
+  4. **The storm being passed over:** the best other window in the next 15 days at any of our places, a smaller or quieter one included, or Colorado on the same days. Say why this one beats it, or doesn't, and what a trip used now costs later (`chase-rules.md`, season-level bar).
+  5. **If it had first shown up today, would we list it?** Set today's evidence against the day it was first listed (its `live/` log, or the earliest file in `live/updates/` that has it): stronger or weaker, not just watched for longer.
+- **Write only the points that hold for this storm,** from the inputs read, the playbook and `research/` findings. One that can't be read yet (wind a week out) is named only if it could change the decision, with when it can be read. No point invented for balance, [no generic warning](#warnings). A thin case against is called thin.
+- **In your shoes:** which side is winning, and the one thing that would flip it; then any bed to hold. The call and amounts are [Think's](#draft-call-and-live-trips), unchanged. If writing the case against changes your mind, redo the draft call first: never leave a call its own text argues against.
+- **Length:** three or four short sentences a side, plain words, about three numbers a side at most.
 
 #### Why: plain words, few numbers
 The page already draws every model's amounts.
@@ -326,7 +339,7 @@ For the state detail; the overview has its own rules below.
 - **Our number above NBM the day before:** name the evidence for it (`model-trust.md`, "NBM calling 6""). At the five resorts of [Tomorrow morning's start](#tomorrow-mornings-start), our number off the average, up or down: name it.
 - **Length:** whatever the day needs. **A quiet day is not a short one:** the setup, the long range and every state's parts are still written.
 - **Questions:** at most one or two a day. One about company says "with company", never a name. One asked on two days with no answer is not asked again: state the default you assume, in the place the question went. **Asked before?** `grep -rlsi "<its key words>" live/updates live/briefs`. One date, one ask. "Did you ski" keeps its own rule (step 3).
-- **Tier 1–2 items: my own call before any question:** "In your shoes: I'd go / I'd save the trip", with the reason, including what spending one of the season's few trips costs now (`chase-rules.md`, season-level bar). Say "this is the trip" only when the setup earns it.
+- **Tier 1–2 items: my own call before any question** ([In your shoes](#the-case-for-and-against)). Say "this is the trip" only when the setup earns it.
 - **How rare** (a storm worth talking about): the marks it reaches ([Rarity](#rarity)), then what that means for this season so far and what is left of it.
 
 #### Days
@@ -512,7 +525,7 @@ The prompt's "Afternoon second look". Every day. Steps as above, but:
    - Lift-hours snow behind the call: the ["Storm days"](../playbook/chase-rules.md#storm-days-tier-3-yours) rule, by name. Wind, temperature and light while the lifts run.
    - On a day we send him somewhere: when to leave, in one clause ([times](SCAN-EARLY.md#when-to-leave)). For Snowmass, Aspen Highlands or Steamboat settle it here: the early check comes too late to change that drive.
    - What would change it overnight, and where he can look before leaving (the resort's own report). The plan has to stand on its own: never promise the early check, which can fail. Don't write "GO or WATCH" here; `brief_check.py` reads it as a call.
-6. **Then re-read every section of `live/states.md` and `live/overview.md`** and ask: did a number, a call, a day or the reason in it move? Yes: write it anew. No: the words stay. [Date them all](#the-web-apps-overview) either way, but the 15-day section only when you write it anew. Always written: `## What changed`, `## Overall` (its first paragraph is now the next ski day) and `## Notes`, which keeps the 10 am `Inputs as issued:` line and says which 12z runs were in. The 10 am [shadow](#jackson-headline-shadow) line, if any, stays last in Wyoming's Why.
+6. **Then re-read every section of `live/states.md` and `live/overview.md`** and ask: did a number, a call, a day or the reason in it move? Yes: write it anew. No: the words stay. Each trip's [case for and case against](#the-case-for-and-against) is read against the new runs too, and only what changed is rewritten. [Date them all](#the-web-apps-overview) either way, but the 15-day section only when you write it anew. Always written: `## What changed`, `## Overall` (its first paragraph is now the next ski day) and `## Notes`, which keeps the 10 am `Inputs as issued:` line and says which 12z runs were in. The 10 am [shadow](#jackson-headline-shadow) line, if any, stays last in Wyoming's Why.
 7. [Finish](#write-step-7-check-save-then-commit). Later that night nothing is rerun: a chat that changes a call logs its own row.
 
 ## Blind second forecast (Tier 1–2 at COMMIT only)

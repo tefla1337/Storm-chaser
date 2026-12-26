@@ -20,6 +20,7 @@ live/overview.md and the newest file in live/updates/ instead (class Updates), a
 missing brief is a MISS as ever; from it on the file of that name is a standing note (brief_pointer.py), and only words written in it are a MISS. The last line printed names the edition. The app
 draws band, odds, picture and resort lines from the rows, so those checks ask for the rows; every check on rows, calls, files and roads stays.
 Run it after save_update.py: it also asks whether this update was saved, as the files now stand; after a fix run both again.
+From CASES_FROM an open Tier 1-2 window of "Ahead" carries the case for it and the case against it (cases); an amount in either is only ever by hand.
 A Tier 1-2 window of "Ahead" with a bed or dates to hold or a decide-by day, 6 days away or less, needs a call (near_windows);
 a state left out of a two-state trip needs its own row (left_open).
 In doubt whose amount or whose call words are, it says CHECK BY HAND. Once a later update has written the files, it says so and checks only that this one was saved.
@@ -44,6 +45,7 @@ from rules_check import NO_BRIEF_FROM  # noqa: E402
 
 OWED_FROM = "2026-12-24"        # the day of the decision (owed.py); older updates had no such step
 THREE_FROM = "2026-12-25"       # the first day after three_way.py began to leave its line (three_way.py, "THE LINE")
+CASES_FROM = "2026-12-26"       # the first day whose updates write both cases (SCAN.md, "The case for and against")
 PRACTICE_END = dt.date.fromisoformat(NO_BRIEF_FROM) - dt.timedelta(1)     # the last brief's day
 SECTIONS = ("The big picture", "What fell", "Colorado", "Utah", "Jackson", "On the radar")
 REGIONS = ("Colorado", "Utah", "Jackson")
@@ -257,8 +259,8 @@ class Check:
         """The bold opening's amounts, each against the rows of the resort it stands beside."""
         self.against_rows("the opening", opening(self.text), self.all_rows)
 
-    def against_rows(self, where, text, logged, home=(), sourced=False):
-        """home: the one resort a bullet is about, for a sentence that names none. sourced (no brief): an amount its own clause gives to a source first
+    def against_rows(self, where, text, logged, home=(), sourced=False, soft=False):
+        """soft: never a MISS (a case for or against names other storms' amounts). home: the one resort a bullet is about, for a sentence that names none. sourced (no brief): an amount its own clause gives to a source first
         ("NBM has 8"") is not ours and not asked about; a MISS needs words that plainly give our forecast; the rest is by hand."""
         by, sites = {}, {n: s for s, n in NAMES.items()} | {"Rendezvous Bowl": "JHRV", "Mary Jane": "CABTP"}
         for r in bs.system_ranged(logged, ("system", sf.DAY_SOURCE)):
@@ -295,7 +297,7 @@ class Check:
                     if re.search(DEPTH[0], before, re.I) or re.match(DEPTH[1], after) or (THEIRS.search(lead) and not BOTH.search(lead) and not re.search(rf"(?:{name.pattern})['’]s\W+$", lead)):
                         continue
                     unclear = unclear or MAYBE.search(s) or not SAID.search(lead + m.group(0) + clause)
-                if named and rows and not unclear:
+                if named and rows and not unclear and not soft:
                     self.miss(f'{where} says {m.group(0)} for {named[0]}, no row logged today has it')
                 else:
                     unsure.append(m.group(0) + (f" ({named[0]})" if named else ""))
@@ -877,7 +879,9 @@ class Updates(Check):
         for b in blocks(self.ahead_words):
             head = re.search(r"\*\*(.+?)\*\*", b, re.S)
             named = {n for n in NAMES.values() if head and re.search(rf"\b{re.escape(n)}\b", head[1])}
-            self.against_rows(f'"Ahead", {norm(head[1] if head else b)[:40].strip(" .")}', plain(b), rows, named if len(named) == 1 else (), True)
+            rest, said = self.cases(b)
+            for t, soft in (rest, False), *((said[k], True) for k in ("for", "against") if k in said):
+                self.against_rows(f'"Ahead", {norm(head[1] if head else b)[:40].strip(" .")}', plain(t), rows, named if len(named) == 1 else (), True, soft)
 
     def amounts(self):
         for r in self.rows:
@@ -885,12 +889,31 @@ class Updates(Check):
                 self.miss(f"{NAMES[r['site'].strip()]} {r['snow_from']}..{r['snow_to']}: the row has an incomplete range")
         self.unlogged(self.text, {tuple(sf.num(r[k]) for k in ("snow_lo", "snow_hi", "snow_ml")) for r in self.standing_rows()})
 
+    def cases(self, b):
+        """(a bullet of "Ahead" without its case for and case against, {"for": ..., "against": ..., "shoes": ...}), as the app reads them (app_data.sides)."""
+        import app_data as ad
+        said = ad.sides({"text": re.sub(r"\s+", " ", b)})
+        return " ".join(filter(None, (said["text"], said.get("shoes")))), said
+
+    def both_sides(self):
+        """SCAN.md, "The case for and against": both, in every Tier 1-2 window still open. SKIP, ruled out or over: not asked."""
+        for b in blocks(self.radar) if self.day >= CASES_FROM else ():
+            head = re.search(r"\*\*(.+?)\*\*", b, re.S)
+            head = norm(head[1]).strip(" .") if head else ""
+            (rest, said), days = self.cases(b), days_of(head, self.issued)
+            if (not TRIP.search(head) or set(CALL.findall(rest)) == {"SKIP"} or re.search(r"\bruled (?:it |this |that )?out\b", rest, re.I)
+                    or days and days[-1] < self.issued + dt.timedelta(self.pm)):
+                continue
+            gone = [f'"**The case {k}:**"' for k in ("for", "against") if k not in said]
+            if gone:
+                self.miss(f'{self.listed} "{head}": an open Tier 1-2 window with no {" and no ".join(gone)}, or nothing after it (SCAN.md, "The case for and against")')
+
     def near_windows(self):
         """SCAN.md Write step 3, "A near trip window needs a call". A MISS only when the words plainly say hold or decide by; a bare "heads-up", a doubtful
         phrase or "ruled out" is by hand. A window under way counts until its last ski day is over; a call word outside the bold is radar_calls()'s."""
         for b in blocks(self.radar):
             head = re.search(r"\*\*(.+?)\*\*", b, re.S)
-            head = norm(head[1]) if head else ""
+            head, b = norm(head[1]) if head else "", self.cases(b)[0]        # a case may name another storm's call, or a lift on hold
             if not TRIP.search(head) or CALL.search(b):
                 continue
             sure, maybe = [], ["heads-up"] if re.search(r"\bheads[- ]up\b", b, re.I) else []
@@ -935,6 +958,7 @@ class Updates(Check):
     def decisions(self):
         self.radar_calls()
         self.near_windows()
+        self.both_sides()
         self.left_open()
         found = []
         for where, r, t in self.loud():

@@ -1367,6 +1367,16 @@ h1.long {
   font-size: 14px;
   color: var(--dim);
 }
+.radar .side {
+  margin-top: 12px;
+  font-size: 15px;
+}
+.radar .side h4 {
+  margin: 0;
+  color: var(--dim);
+  font-size: 14px;
+  font-weight: 700;
+}
 .ask {
   max-width: 760px;
   margin-top: 14px;
