@@ -2962,6 +2962,69 @@ The guard's line is fitted by squares and scored by plain miss, the usual shortc
 **Order of work.** (1) `run_archive.py`: the pull and a coverage page, counts only, with the check against ECMWF's files. (2) `run_score.py`, tested on invented data: a planted better newest run is found, a planted better average is found, runs that are
 all alike read "about the same", swapping sides flips the sign, a factor never uses its own winter, a storm's vote never looks ahead. (3) These rules and both scripts reviewed; then one run and one reading in `research/backtest.md`. One PR.
 
+## 33. Does the Total snow map read low at Copper, A-Basin, Winter Park and Steamboat? (rules fixed Dec 26 2026, before any of these snow amounts was set beside a resort's report)
+
+**Why.** The app's Total snow map draws the European (ECMWF) single run as it comes. Its table gives Alta and Jackson a corrected number too; its words say Colorado runs low by a fifth to a half "at the four gauges we checked" and that nothing is raised there.
+That was water at gauges, two of them well off the resort, and never inches of snow. **Gate:** whether a Colorado row of that table gets a corrected number, and what the words under it say. It is read for Colorado day trips.
+
+**Seen before the rules were fixed.** §32's result (the run held 45 to 84% of the water at four Colorado gauges, two winters); NBM's and HRRR's snow against these resorts' reports in older sections; how many mornings lack a report. Nothing on this run's inches against a report.
+
+**The map's number, rebuilt for past runs.** Every 00z run, for report mornings Nov 14 to Apr 15 of 2024-25 and 2025-26 (one model version, 49r1).
+- *Snow water* from Open-Meteo's Single Runs API, from the model's own 9 km points that the map blends into each resort's number, by the map's own weights (points under 4% left out).
+- *Snow ratio*: the map's own code (`app_maps.ratios`, Utah's 2025 formula) at the stake height the map uses. Past runs' own upper air would be some 60 GB, so it comes from Open-Meteo's joined-up record of each run's first hours. So temperatures here are nearly right, where the map's are a forecast.
+- **First, against the map itself, no report read** (`check`): the five wettest 00z runs of this fall by the run's own water, 5+ days apart, rebuilt with `app_maps.total`. Each resort's five runs together must be within 10% of the map's inches for hours 12 to 132. If not, stop until the reason is found.
+  *Run Dec 26:* 1.03, 1.01, 1.00 and 1.00 of the map's inches at Copper, A-Basin, Winter Park and Steamboat. For hours 132 to 252 it is 0.95, 0.93, 0.91 and 0.88, nearly all of it from the ratio: those runs forecast colder air than came. So past five days the map's own inches run a little higher than ours here.
+
+**The reports.** The resort's own morning number (private file, estimated mornings out, both sides then blank), counted from 5 am to 5 am MST.
+- Copper's 5 am clock is stated but unconfirmed, Winter Park's isn't stated, and that a date means the morning of the report was checked only at Alta. **So dates come first:** in both winters the run's next-morning snow must match the report best on its own date, not a day either side. A resort that fails is not read.
+- **Steamboat's number is its mid-mountain headline** (about 9,080 ft); the map's row is for the summit stake (10,580 ft), which usually gets more. So "reads low" there is a floor, and any other label says nothing about the summit.
+
+**What is compared.** Morning k is the 24 h ending 5 am MST, k days after the run's date. **R = reported inches over the map's inches,** both only on mornings with a report. Over 1, the map reads low.
+- **Storm R (the main number):** all runs whose own first five mornings come to 3"+. That is when anyone reads the table, and the run picks them, never the report. Mornings 1 to 5 together.
+- **Whole-season R:** every run, dry ones too. It says if the run is short of snow at all; Storm R can be lower, because a forecast of a storm is sometimes wrong.
+- Both winters count half each (the geometric mean). Range: 95%, whole 10-day blocks of runs redrawn within each winter, 10,000 times, seed 20261227.
+
+**Label, first that fits, each resort alone.**
+1. **Dates do not match,** or **Too thin:** under 60 reported mornings, or storm runs in under six 10-day blocks, in either winter.
+2. **Reads low:** whole-season R is 1.10+ in both winters; Storm R is over 1 in both and 1.10+ together; both ranges are clear of 1.
+3. **Reads high:** the mirror (1.10 becomes 0.91).
+4. **Not decided:** anything else. Never worded as "fine".
+
+**Only "Reads low" can lead to a raise,** and only if it helps: on storm runs' five-morning totals, with the factor from the *other* winter, the squared miss must be smaller than with none, both winters added up. Squared, because the factor aims at being right on average.
+The plain average miss favors low numbers, since big days are rare: on invented reports it turned down most raises that were right. It is printed beside.
+- **The factor** is Storm R of both winters together, to the nearest 0.05, times Utah's total. It is one number for snow, so it takes in the short water, the ratio and where the stake sits, and says nothing about which is to blame.
+- **Beyond five days:** the raised number shows past hour 132 only if it also lands nearer the reported total over mornings 6 to 10 in both winters. Past hour 252 nothing was tested, and the table would say so.
+
+**What each outcome changes.** Every change is a proposal Aybars decides.
+| Label | The table under the map |
+|---|---|
+| Reads low, and the factor helps | "About X\"" under that resort, as Alta and Jackson have. At Steamboat it says "mid-mountain; the top usually gets more" |
+| Reads low, factor doesn't help | No number; the words say it reads low and that a single factor didn't fix it |
+| Reads high | No number is lowered here; the words say so |
+| Not decided, too thin, dates | No number; the words say it isn't settled there. "Colorado runs low too" stays only where this supports it |
+
+**Printed beside, no verdict:** R for each of mornings 1 to 5; next-morning totals; Kuchera's ratio; the average Utah ratio; December to March alone; runs of 6"+; and this fall's reports (Nov 14 to Dec 15 2026), the only ones on the model version now live (50r1).
+
+**It can't say** anything about other resorts, single storms, days past 10, the map's colors away from these four points, or which part of a miss is the stake.
+
+**Weak spots.** Two winters, and last season's model version. Runs a day apart hold the same storms; the 10-day blocks are the guard, about 16 a winter. About a third of mornings have no report, maybe not at random. A report is one stake, read by hand, and settles or drifts.
+Nearly-right temperatures make the ratio here a little better than the map's own.
+
+**What the labels do on invented reports** (`power`, 100 tries each: the real runs, with a storm's luck, a day's luck, a tenth of the snow unforecast and three mornings in ten missing. The invented snow follows the run about as closely as the gauges' water did in §32's data: 0.61 to 0.75 against 0.56 to 0.82 for five-day totals).
+| True whole-season R | Reads low, and the factor helps | Reads high | The factor given, middle |
+|---|---|---|---|
+| 0.8 | 0 | 54 to 79 | |
+| 1.0 | 0 | 4 to 14 | |
+| 1.1 | 0 to 4 | 0 to 5 | 1.35 to 1.40 |
+| 1.25 | 5 to 11 | 0 | 1.30 to 1.45 |
+| 1.5 | 33 to 53 | 0 | 1.45 to 1.55 |
+| 1.8 | 73 to 83 | 0 | 1.55 to 1.70 |
+
+So a wrong raise is rare, and a true shortfall of a third or less will mostly read "not decided". A modest shortfall that does pass has been helped by luck, and its factor is then too big. "Reads high" can come out at a true R of 1, because a forecast of a storm tends to be too high; so it is worded about storms only.
+A first set of lines (plain average miss, a wider bar, an "about right" label) was changed after this trial and before any report was read.
+
+**Order of work.** (1) `research/single_run_snow.py`: the pull, `check`, `counts` and `power`, none of which reads an amount of reported snow; tests on invented data in `pipeline/test_single_run_snow.py`. (2) These rules and the script reviewed on another model. (3) `score --reviewed`, once, where the private file is; one reading in `research/backtest.md`, reviewed. One PR.
+
 ## Order
 1. Done Dec 15: the archive probe; the Rendezvous Bowl record; the first extraction sample (result and next
    step on `research-data`, `extraction-sample/RESULT.md`); the Hours fill, which mostly failed
@@ -2992,3 +3055,4 @@ all alike read "about the same", swapping sides flips the sign, a factor never u
 23. Done Dec 25: §30's measure of how much snow a warm, wet storm makes at Alta (`research/backtest.md`, "How much snow a warm, wet storm makes at Alta"); a note for the Alta site file, a trial card tried in a dry run and dropped (PR 237).
 24. Added Dec 25: §31's rules for the Jan 3 short-range review; read that day (`TODO.md`).
 25. Done Dec 26: §32's test of the newest European run against the average of the last three (`research/backtest.md`, "Is the newest European run closer than the average of the last three?"); no rule came of it.
+26. Added Dec 26: §33's test of the Total snow map's inches at four Colorado resorts (rules reviewed first, then the reading).
