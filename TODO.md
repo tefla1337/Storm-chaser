@@ -15,7 +15,7 @@ item when it's done (CLAUDE.md, "One home per fact").
       shows). Run, read and merged (`IMPROVE.md` has the outcome). What remains: the Alta and Steamboat summit days are still
       unexplained (`IMPROVE.md`). Steamboat's causes, reading sheet and two tests: `research/PLAN.md` §19. The Dec 22 and 23 columns
       are filled and read (Dec 24: the models were low at mid-mountain too, water or ratio can't be told; it closes nothing). Test 1 ran Dec 24:
-      northwest flow is not shown to make NBM miss low at mid-mountain (`research/backtest.md`, "Does northwest flow make NBM miss low at Steamboat?"). Left: Test 2, the summit itself, on Apr 30 (below), or sooner if the locked 2024-25 record is shared.
+      northwest flow is not shown to make NBM miss low at mid-mountain (`research/backtest.md`, "Does northwest flow make NBM miss low at Steamboat?"). Test 2, the summit itself, was dropped Dec 26, so no job is open here for Steamboat.
 - [ ] **Read the Utah RRFS test** (`research/PLAN.md` §11, page `latest/utah-rrfs.md` on `obs`): the first 10th of a month with
       30+ storms (likely Mar 10 or Apr 10), and Apr 30. Counts only before then.
       **After look 2 is settled (from Apr 30, by May 14 2027):** switch `.github/workflows/shortrange_save.yml` off. The
@@ -56,7 +56,9 @@ item when it's done (CLAUDE.md, "One home per fact").
          "First reading"). **Sun Jan 10 2027 (monthly playbook review):** read the slice counts only (rows,
          independent storms), no rate or error. **First reading:** at the first monthly review after the 6"+
          slice is marked "reading size" on the scorecard; if it is not by Apr 30 2027, on that date, as a
-         description. Its questions and minimum count: the header; every answer is a description, no finding (PR 51 review). **No hit rate is read before then.**
+         description. Its questions and minimum count: the header; every answer is a description, no finding (PR 51 review).
+         **No hit rate is read before Feb 10. Wed Feb 10 and Wed Mar 10 2027 are looks:** our miss, over or under, and how often the range held, told to
+         Aybars with rows and storms beside each, and nothing changes because of them (the header, "Early looks").
          The backtest beside it (six seasons of the Blend, the model, not our calls) is in research-data
          `blend/score/results/beside.md` and read in `research/backtest.md`, "Backtest beside the live card": at the
          first reading, set its Q1–Q2 lines beside the live ones, populations kept apart (that section's proposal 2).
@@ -115,9 +117,6 @@ item when it's done (CLAUDE.md, "One home per fact").
 - [ ] **Sun Mar 14 2027 (clocks change):** move the afternoon task to 5:05 pm MT (`pipeline/SCAN.md`, "Wait for the runs").
 - [ ] **Sun Jan 10 2027 (monthly review):** read the scorecard's "Moved away from NBM" counts (rule:
       `pipeline/score_forecasts.py` header, same name).
-- [ ] **Sun Jan 10 2027 (monthly review):** Jackson headline shadow (scorecard, "Jackson Hole headline shadow"): read
-      counts only (rows, units). Each later monthly review, until it has 20 counted rows: counts only; the first with
-      20+ reads T once by the rule in `pipeline/score_forecasts.py`'s header; Apr 30 2027 at the latest, as a description.
 - [ ] **~Jan 10 2027 (scheduled):** monthly playbook review, run as the first monthly rules run (`pipeline/REVIEW.md`,
       "Monthly rules run"; the 8th's `rules` output, then its PR on the 10th): promote / demote / prune per the ladder, size
       limits, `decide.md` one page. Candidates: "Split or northern-track troughs" (3 seasons) → trusted?;
@@ -141,11 +140,14 @@ item when it's done (CLAUDE.md, "One home per fact").
 - [ ] **Sat May 15 2027:** the standing notes that keep the afternoon task from stopping end May 31. If the two updates run on into June, set a later `LAST` in `pipeline/brief_pointer.py`,
       run it and commit; if not, leave them.
 - [ ] **Fri Apr 30 2027:** grade the 15-day chart's raised Jackson numbers at Rendezvous Bowl on this winter's saved runs (`snow15/` on `runs-2026-27`, read back at one factor): share of what fell and reports over "possible", cold and mild storms apart, the Bowl's own water beside. Rules first (`IMPROVE.md`, "Raised to Rendezvous Bowl"). No read before then.
-- [ ] **First monthly review after the Apr 30 2027 reads are done (about May 10):** let this winter's storms into the regrade of past storms and rerun it (`research/PLAN.md` §51). A deliberate edit: move `LOCK` in `research/regrade.py`, with its own line in `DECISIONS.md`. First: pull the rest of the winter (`our_start.py pull`; the saved rows end Dec 26), add 2026-27 to the seasons, and fix how many of seven winters must agree for a word (it is five of six now). Not before every Apr 30 read is done.
+<<<<<<< HEAD
+- [ ] **First monthly review after the Apr 30 2027 reads are done (about May 10):** let this winter's storms into the regrade of past storms and rerun it (`research/PLAN.md` §51). A deliberate edit: move `LOCK` in `research/regrade.py`, with its own line in `DECISIONS.md`. First: pull the rest of the winter's forecasts (`our_start.py pull`; the saved rows end Dec 26) and bring both report files past mid-December, or later totals drop out without a word. Then add 2026-27 to the seasons with `LOCK` after Jun 30 2027, make its chart water factor (the run stops without one), and fix how many of seven winters must agree for a word (it is five of six now). Not before every Apr 30 read is done.
 - [ ] **Fri Apr 30 2027:** where Steamboat's summit landed when NBM called 3"+ (`research/PLAN.md` §19 Test 2, this winter's log from Dec 24).
 - [ ] **Fri Apr 30 2027:** the one read of this winter's Utah ranges at Alta (`range_width.py utah`, `research/PLAN.md` §16 Part 2), with the raw-ensemble counts beside it. Counts only before then.
 - [ ] **Fri Apr 16 2027:** read Alta's forecast-wind log for the season (`flow_claims.py log` on `runs-2026-27`) by the rule in
       `research/PLAN.md` §12, "Forecast-wind log"; a description only. The reading's code and this winter's archived 700 mb wind come first.
+=======
+>>>>>>> origin/main
 
 - [ ] **Show the "hold out for" sentence in the app's trip block** (`pipeline/hold_out.py`; the updates run it already): the thread redesigning the app has it.
 
