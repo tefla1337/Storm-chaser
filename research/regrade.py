@@ -236,7 +236,7 @@ def page(got_rows):
          "Rules: `research/PLAN.md` section 51. Script: `research/regrade.py`. Totals of 2 or 3 mornings first due 3 to 8 days out, winters 2020-21 to 2025-26, inches at the Collins stake and Rendezvous Bowl. The same storms for every version. Brackets are 95% intervals, for these winters: too narrow for the next one.", "",
          "**The computed number only, not our calls:** what Claude's judgment adds can't be rerun. Utah's lines are rebuilt. The rules were chosen on these winters, so the newest version is flattered; the range widths and Alta's bend were fitted on some of them too. No logged call is changed, and this winter's storms aren't in it.", "",
          f"**\"{NONE}\" is the usual answer and clears nothing:** on invented reports a change the size of the tenth gets it 4 times in 5. \"Worse\" and \"Closer\" need the interval clear of 0 and at least {AGREE} of the six winters the same way. Even so one of them comes up about 1 time in 6 when neither version is closer and winters swing.", "",
-         "**The floor leans on the chart at Alta,** which runs higher than Utah there, so it picks more of the chart's highs and tilts against `m14`. \"Every total\" has no floor.", "",
+         f"**The floor:** a total counts when its two raw forecasts, the middle of Utah's two lines and the middle of the 15-day chart's two averages, average {FLOOR}\"+. It leans on the chart at Alta, which runs higher than Utah there, so it picks more of the chart's highs and tilts against `m14`. \"Every total\" has no floor.", "",
          *(f"- **{v.name}:** {v.what}." for v in VERSIONS), ""]
     for c, rows in got_rows.items():
         ts, name = stormy(rows), o.PLACES[c]
@@ -260,13 +260,14 @@ def page(got_rows):
                 L.append(f"| Every total | {v if ps else 'all versions'} | {g['n']} / {g['storms']} | {g['miss']:.2f}\" | {g['over']:.2f} | | | | |")
         L.append("")
         if ps:
-            L += ["Average miss, newer less older, by kind of storm (no words read from these; the last column has no floor on size and decides nothing):", "", "| | " + " | ".join([*list(GROUPS)[1:], "Every total"]) + " |", "|" + "---|" * (len(GROUPS) + 1)]
+            L += ["Average miss, newer less older, by kind of storm. After each interval: in how many of the winters it changed the newer one was closer, and how many storms it changed.", "",
+                  f"These lines carry no word, and nothing here checks that at least {AGREE} of the six winters agree, so an interval clear of 0 isn't a finding. The last column has no floor on size and decides nothing.", "", "| | " + " | ".join([*list(GROUPS)[1:], "Every total"]) + " |", "|" + "---|" * (len(GROUPS) + 1)]
             for a, b in ps:
                 cells = []
                 for q in [[r for r in ts if f(r)] for f in list(GROUPS.values())[1:]] + [rows]:
                     x = numbers(q)
                     v = against(q, x[a], x[b]) if q else None
-                    cells.append("none" if not v else "the same number" if not v["changed"] else inch(v["gap"], v["range"]))
+                    cells.append("none" if not v else "the same number" if not v["changed"] else f"{inch(v['gap'], v['range'])}; closer in {v['closer']} of {v['winters']} winters; {v['storms']} storm{'s' * (v['storms'] != 1)}")
                 L.append(f"| {b} against {a} | " + " | ".join(cells) + " |")
             L.append("")
     return "\n".join(L)

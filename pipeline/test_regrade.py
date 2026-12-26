@@ -230,4 +230,12 @@ alta, jackson = page.split("## Jackson")
 check(all(f"- **{b} against {a}: " in alta for a, b in (("plain", "m13"), ("m13", "m14"), ("plain", "m14"))), "Alta: each version against the one before, and the newest against plain")
 check("against" not in jackson and "printed once" in jackson and jackson.count("| All | all versions |") == 1, "Jackson: one number, printed once")
 check(all((f"| {k} | m14 | " in alta) == (k != "Warm, November and December") for k in [*g.GROUPS, "Every total"]) and "clears nothing" in page and "The computed number only, not our calls" in page and "flattered" in page, "every kind of storm there is, the totals without a floor, and the limits, on the page")
+cells = {k.strip("| "): [c.strip() for c in rest.strip("| ").split("|")] for line in alta.split("by kind of storm")[-1].splitlines() if re.match(r"\| m\d+ against", line) for k, rest in [line[1:].split("|", 1)]}
+check(len(cells) == 3 and all(len(cs) == len(g.GROUPS) and all(c in ("none", "the same number") or re.search(r"\); closer in \d of \d winters; \d+ storms?$", c) for c in cs) for cs in cells.values()), "every kind's difference has its winters closer and storms changed beside it")
+for i, q in ((3, [r for r in ts if g.GROUPS["The rest"](r)]), (-1, rows["CLN"])):
+    x = g.numbers(q)
+    v = g.against(q, x["m13"], x["m14"])
+    check(v["changed"] and f"closer in {v['closer']} of {v['winters']} winters; {v['storms']} storm" in cells["m14 against m13"][i], "and they are that kind's own counts")
+check("These lines carry no word" in alta and "isn't a finding" in alta, "and the page says those lines have no word and no five-of-six guard")
+check("average 6\"+" in page.split("## ")[0], "the page says what the floor is")
 check("--reviewed" in refused(g.main, ["run", "nowhere", "out.md"]) and refused(g.main, ["run"]) == g.__doc__, "no result before the review")
