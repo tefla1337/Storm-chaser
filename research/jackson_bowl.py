@@ -26,7 +26,6 @@ import numpy as np
 
 HOME = pathlib.Path(__file__).resolve().parent
 sys.path[:0] = [str(HOME), str(HOME.parent / "pipeline")]
-import app_radar as ar  # noqa: E402
 import chart_level as cl  # noqa: E402
 import ens_score as es  # noqa: E402
 import our_start as o  # noqa: E402
@@ -42,6 +41,8 @@ VIEWS = ("the whole run, mornings 2 to 14", "three mornings, first due 3 to 7", 
 WHOLE = VIEWS[0]
 SINGLE = (2024, 2025)                                                             # the winters whose snow ratios are whole for the single run's first hours
 MISS = .05                                                                        # how much larger the average miss may be
+TODAY = {"European": 1.25, "European AI": 1.25, "American": 1.18, "European deterministic": 1.24}      # the chart's factors there on the day of the test, and its "normal 15 days", inches
+USUAL = 35
 NAMES = {"gauge": "today's (the gauge)", "utah": "Utah's", "bowl": "the Bowl's", "tilt": "the Bowl's, tilted"}
 
 
@@ -273,9 +274,9 @@ def show_step(data):
     old = [w for w in links if w < WINTERS[0]]
     print(f"all {len(v)} winters {sum(x[1] for x in links.values()) / sum(x[2] for x in links.values()):.2f}, one winter's spread {v.std(ddof=1):.1f}; the {len(old)} before the six {sum(links[w][1] for w in old) / sum(links[w][2] for w in old):.2f}")
     print("the step up: all winters " + f"{all_[None]:.3f}; " + ", ".join(f"without {w}: {all_[w]:.3f}" for w in WINTERS) + f"; from the winters before the six alone {all_[None] * (sum(links[w][1] for w in old) / sum(links[w][2] for w in old)) / (sum(x[1] for x in links.values()) / sum(x[2] for x in links.values())):.3f}")
-    print("factors with it: " + ", ".join(f"{n} {v * all_[None]:.2f} for {v}" for n, v in (ar.WATER[HERE] | {"European deterministic": ar.ONE[HERE]}).items()))
+    print("factors with it: " + ", ".join(f"{n} {v * all_[None]:.2f} for {v}" for n, v in TODAY.items()))
     have = {d: y for d, y in o.reports(data)[HERE].items() if d.month in (12, 1, 2, 3) and FIRST <= p15.winter(d) < p15.NOW}
-    print(f"an average 15 days, December to March: {15 * np.mean(list(have.values())):.0f}\" at the Bowl ({len(have)} days), {ar.PLACES[HERE]['usual']}\" on the page now")
+    print(f"an average 15 days, December to March: {15 * np.mean(list(have.values())):.0f}\" at the Bowl ({len(have)} days), {USUAL}\" on the page then")
 
 
 def counts(data, runs_):
@@ -346,7 +347,8 @@ def single(data, have, up):
                     continue
                 snow += float(r[2]) * np.mean(at[2:]) + float(r[3]) * np.mean(at[:3])
                 fell, n = fell + have[d], n + 1
-    return snow * ar.ONE[HERE] / fell, snow * ar.ONE[HERE] * up / fell, n
+    one = TODAY["European deterministic"]
+    return snow * one / fell, snow * one * up / fell, n
 
 
 def pct(v):

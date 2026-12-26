@@ -127,7 +127,7 @@ with tempfile.TemporaryDirectory() as t:
         csv.writer(h).writerows([("Jackson Hole", (dt.datetime(2025, 1, 4, 12) + dt.timedelta(hours=6 * i)).isoformat(), "nan" if i == 13 else 10 + 10 * (i % 4 == 0)) for i in range(17)])
     with gzip.open(t / "west-snow/resort_water.csv.gz", "wt") as h:
         csv.writer(h).writerows([("resort", "day", "a", "b"), *(("Jackson Hole", d, .3, .6) for d in days), ("Alta", days[0], 9, 9)])
-    want = (.3 * 40 / 3 + .6 * 40 / 3) * j.ar.ONE["JHRV"] / 6
+    want = (.3 * 40 / 3 + .6 * 40 / 3) * j.TODAY["European deterministic"] / 6
     a, b, n = j.single(t, dict.fromkeys(days, 6.), 1.2)
     check(n == 3 and np.isclose(a, want) and np.isclose(b, 1.2 * want), "the single run: its two half days at their own ratios; a day with a ratio missing is out")
     truth = {d + p15.D1 * i: y for i in (0, 1) for d, y in j.invent(rows, "bowl", 3 + i, 0).items()}
