@@ -3829,7 +3829,7 @@ Here one set of past storms goes through each version's *computed* number, as if
 **Gate:** what the ask says when a change to a computed number is put to Aybars. **Next use:** the warm-storm change below (`m15`), then every later one. It changes no number by itself.
 
 **What this can't say, whatever it shows**
-- **The computed part only, never our call.** A real call moves off this number for NBM, the NWS, the experts and the flow, by Claude's judgment. That can't be rerun: Claude recognized 40 of 60 past storms in the blind replay (§7, batch 2).
+- **The computed part only, never our call.** A real call moves off this number for NBM, the NWS, the experts and the flow, by Claude's judgment. That can't be rerun: in the blind replay Claude recalled how 40 of 60 past storms went (§7, batch 2).
 - **The newest version is flattered.** The January tenth, the chart's start and the warm-storm line were all chosen on these same six winters. Closer here is not proof; worse here, on the winters a rule was picked on, is a real warning.
 - **Rebuilt charts, not the pictures.** Utah's lines are §41's rebuild, and nobody kept the real ones.
 - **No logged call is replaced or regraded.** `live/` and the scorecard stand as made.
@@ -3841,11 +3841,11 @@ Here one set of past storms goes through each version's *computed* number, as if
 | **plain** | the middle of Utah's two rebuilt lines. **A stand-in for everything up to `m12`:** before `m7` no rule gave a number, and `m7` to `m12` gave this middle only when the two lines split | the same middle |
 | **`m13`** | that; first morning January 1 to April 10, a tenth more where it is 5"+ | as plain |
 | **`m14`** | first morning November 18 to April 10, the middle of the 15-day chart's European and American averages. In a warm storm (-7 C or warmer 400 m above the stake), with the chart under 5", or with no chart: as `m13` | as plain |
-| **`m15`** | as `m14`, but in a warm storm Utah's middle without the tenth. The chart under 5" is looked at first, as `fam_total.py` does, and keeps the tenth | as plain |
+| **`m15`** | as `m14`, but in a warm storm Utah's middle without the tenth, whatever its size: warm is looked at before the chart being under 5" | as plain |
 
-- Versions between these changed no computed storm total (`m8`, `m10`, `m11`: what is read or logged). `m15` is written from its proposal, on another PR; if that lands differently, its function here is mended before the run. A test plays the live command, `fam_total.py`, against the version `pipeline/SCAN.md` names.
+- Versions between these changed no computed storm total (`m8`, `m10`, `m11`: what is read or logged). `m15` is written from its branch, not yet merged (Dec 26); if it lands differently, its function here is mended before the run. A test plays the live command, `fam_total.py`, against the version `pipeline/SCAN.md` names.
 - **Jackson has one number in all of them.** It is printed once, with no comparison.
-- **The storm's temperature,** where `m14` and `m15` need it, is read back from the chart's own snow ratio by the live command's own function (`warmth`), a morning at a time where the live one has 6-hour steps. The model's own temperature is not used for the rule: live, half as many storms count as warm (§46), and this regrades what runs.
+- **The storm's temperature,** where `m14` and `m15` need it, is read back from the chart's own snow ratio by the live command's own function (`warmth`), a morning at a time where the live one has 6-hour steps. The model's own temperature is not used for the rule: live, half as many storms counted as warm in §46's reading (which undid the flat 10% in the first hours too), and this regrades what runs.
 - **The chart's water factors and its 10% leave out the winter being read,** as §41 has them. The live factors were made on three of these winters, so using them would flatter `m14` more. Alta's bend and level are as live.
 - **The range** is one rule for all (`m9`'s, `band_score.py --range`) around each version's own number, and the odds are the brief's from that range. Before `m9` there was no computed range, so plain's stands for `m9` to `m12`. Under 6" the rule gives none; §46's way is used, the shares for 6", so every version has a range on every row. The rule starts at 4 mornings out: rows first due 3 out have no range and no odds here, and the table gives both counts.
 
@@ -3869,7 +3869,28 @@ Here one set of past storms goes through each version's *computed* number, as if
 | **Closer on past storms** | the whole interval is below 0 | said in the ask, with "not proof: the rule was chosen on these winters" |
 | **No clear difference** | anything else | said in the ask |
 
-The words go with all the totals only. The groups get their difference and interval and no words. Beside each: in how many of the six winters the newer one was closer. No version is taken out, put in or tuned on this table.
+The words go with all the totals only. The groups get their difference and interval and no words. Beside each: in how many of the winters it changed the newer one was closer, six at most, and how many storms it changed. No version is taken out, put in or tuned on this table.
+
+**How many, and what it can see** (forecasts only; no report opened)
+
+| At 6"+ | Totals / storms / blocks | Warm | The rest | 12"+ called |
+|---|---|---|---|---|
+| Alta | 3,965 / 131 / 79 | 555 / 41 | 3,410 / 122 | 1,947 / 98 |
+| Jackson | 3,339 / 128 / 79 | 230 / 23 | 3,109 / 125 | 791 / 64 |
+
+Less the reports' gaps. Totals with a range: 3,248 and 2,730. The live reading calls 307 of Alta's 555 warm totals warm, and 17 of the rest.
+
+`trial`: invented reports around the older or the newer number at Alta, storm scatter 0.6 on the log scale, 200 tries a cell. Times out of 200 it said Worse / No clear difference / Closer:
+
+| | Totals / storms given another number | Older one true | The same, winters swing by 0.2 | Newer one true | Winters swing |
+|---|---|---|---|---|---|
+| `m13` against plain | 2,927 / 92 | 43 / 156 / 1 | 59 / 130 / 11 | 3 / 153 / 44 | 10 / 132 / 58 |
+| `m14` against `m13` | 3,637 / 126 | 119 / 81 / 0 | 114 / 83 / 3 | 0 / 78 / 122 | 1 / 89 / 110 |
+| `m15` against `m14` | 157 / 13 | 15 / 180 / 5 | 23 / 162 / 15 | 4 / 184 / 12 | 9 / 167 / 24 |
+| `m15` against plain | 3,637 / 126 | 161 / 39 / 0 | 139 / 60 / 1 | 0 / 48 / 152 | 0 / 73 / 126 |
+
+- **A step as small as the tenth is mostly missed, and `m15`'s, on 13 storms, nearly always.** For those "No clear difference" is the likely answer whichever is right, and it doesn't clear a rule.
+- **The wrong word comes up to 15 times in 200** when winters swing, most for the smallest step: the intervals redraw blocks inside winters, not winters.
 
 **This winter's storms are locked.** `regrade.py` refuses any forecast, morning or report from November 1 2026 on, until the dated reads are done on Apr 30 2027 (§§27 and 46, and the Jackson chart). Unlocking is a deliberate later edit with its own line in `DECISIONS.md`. Utah's levels, measured on this fall's charts (§41, forecasts only), are written in as numbers, so nothing of this winter is opened at all.
 
@@ -3877,7 +3898,7 @@ The words go with all the totals only. The groups get their difference and inter
 - **Colorado.** The saved members hold Alta and Jackson only. It would take another pull at the five Colorado points and Utah's levels there; the resort reports are private, so the run would be local.
 - **The next morning's number (`m12`, NBM, HRRR and the Utah RRFS chart averaged),** looked at without scoring:
   - *NBM and HRRR are there:* hourly NBM snow from its 12z run for four winters, 2022-23 on, and HRRR snow for six, both at `m12`'s five resorts (`research-data` `blend/asnow1h/`, `hrrr/`).
-  - *The third isn't:* past RRFS exists only for Jan 8 to Feb 8 2024 and this fall (`rrfs_det/`, `rrfs_snow/`), as water times one fixed ratio, not Utah's chart, and §20 has read it. The rule never averages two, so four winters of NBM and HRRR can't stand in for it.
+  - *The third isn't:* past RRFS exists only for Jan 8 to Feb 8 2024 and this fall (`rrfs_det/`, `rrfs_snow/`), as water times one fixed ratio a hill, not Utah's chart, and §20 has read it. The rule never averages two, so four winters of NBM and HRRR can't stand in for it.
   - *What it would take:* a run over §20's 2024 month as a description (too few storms to say more), or, better, this winter's own `three-way` and `nbm-alone` rows, graded after the lock.
 
 **Built in** `research/regrade.py`: `counts` and `trial` (no report opened), `run`, which refuses without `--reviewed`. A later version is one function and one line in `VERSIONS`. Tests: `pipeline/test_regrade.py`, invented data.
