@@ -214,7 +214,7 @@ def render(cfg, sites, results, run, fetched, doubt=""):
         "there NBM's water comes in longer totals that run low, so a storm would seem to grow as it got closer. Read later days "
         "by snow here, and take their water from the ensembles.",
         "**Read across as a ski day:** Water and Snow are what fell in the 24 h *before* that morning's report; Lift-hrs snow, Lo/Hi, "
-        "frz lvl and Max gust are the named day itself (the last three from its 6 am to the next). Never shift them: Tue's gust is Tuesday's.",
+        "frz lvl and Max gust are the named day itself (the last three from its 6 am to the next). Never shift them: Tue's gust is Tuesday's, and the snow that falls in it is in Wed's row.",
         "",
     ]
     for s in sites:
