@@ -5063,7 +5063,7 @@ It isn't even (description): over the top 18% of the time at Jackson and 17% at 
 
 ## The app's word for a ski day, once new snow counts (read Dec 26 2026; rules in `PLAN.md` §53)
 
-**Verdict: a matter of taste.** The new words order past days better than the old ones, but among days with an account the gain is 6 points with a range that just touches zero, so by the rules the record can't tell the two apart there. Everything else asked for held. It goes to Aybars as his choice, not as a proven gain.
+**Verdict: a matter of taste.** The new words order past days better than the old ones, but among days with an account the gain is 6 points with a range that just touches zero, so by the rules the record can't tell the two apart there. Everything else asked for held. It went to Aybars as his choice, not as a proven gain, and he took it (Dec 26).
 
 | How often the better day of two had the better word (same word counts half; 90%) | Days with an account (95, 40 storms) | Fresh days at Alta and Jackson, avalanche centers' words (231) |
 |---|---|---|
