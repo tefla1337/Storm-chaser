@@ -4028,8 +4028,9 @@ So **the chart's first 84 hours already hold this**; it matters for water taken 
 
 ## Is the newest European run closer than the average of the last three? (PLAN §32; Dec 26 2026)
 
-**For Aybars: no. When a new European single run jumps, don't go with the new number by itself.** The average of the last three runs was closer at every range tested, and it matters most 6 to 8 days out: 8% closer overall, and 28% closer right after a big jump (8% on the grid's own numbers, which is what the app shows).
-At 1 to 4 days the average is still ahead, but by 3 to 4%, too little to change a reading. The ensemble's average does at least as well as the three-run one, so for a trip 6 to 8 days out it stays the first thing to read.
+**For Aybars: no, and it matters when a run 6 to 8 days out suddenly gets bigger. Don't raise your hopes on that one run.** The average of the last three runs was closer at every range tested: 8% closer 6 to 8 days out, 3 to 4% inside 4 days, which is too little to change a reading.
+After a big jump 6 to 8 days out the average is the better number to go by. That comes from the jumps up. When the newest run dropped, it was the closer one more often than not.
+All of this is with each gauge's own correction. On the grid's raw numbers, which the app shows, the average still leads, by less (5% at 6 to 8 days, 1 to 2% nearer in).
 
 Two winters (2024-25, 2025-26), all 1,224 runs, none missing, water at six gauges. Below 0, the average was closer.
 
@@ -4047,32 +4048,40 @@ Two winters (2024-25, 2025-26), all 1,224 runs, none missing, water at six gauge
 | 1 to 2 | Not decided | 76 | 0.39" / 0.36" / 0.39" | -0.02 to +0.10" |
 | 6 to 8 | **Use the average** | 128 | 0.65" / 0.47" / 0.53" | +0.08 to +0.27" |
 
-At 6 to 8 days it holds in both winters. With no factor the average is still ahead, but by less (0.45" against 0.49"). It wins as the better number to go by; the jump was not always wrong.
+At 6 to 8 days the average is 27% closer, in both winters. With no factor the average is still ahead, but by less (0.45" against 0.49"). Some of the gap is size alone: with each side put through the guard's straight line it halves, 0.18" to 0.08" (the reviewer's check).
 
-**Jumps up and jumps down are not alike.** *After the look, so a lead and not a finding:* how much of a jump was there when the storm came, on the same storms.
+**Jumps up and jumps down go opposite ways.** §32 prints them apart with no label, so this describes and decides nothing. Average miss, newest / average of three:
 
-| Days out | Jumps up: the two before, then the newest, then what fell | Share of the rise that held (95%) | Jumps down | Share of the drop that held |
+| Days out | Jumps up | Jumps down |
+|---|---|---|
+| 6 to 8 | 0.76" / **0.44"** (85 storms) | **0.44"** / 0.54" (43) |
+| 3 to 4 | 0.47" / **0.36"** (60) | **0.34"** / 0.43" (42) |
+| 1 to 2 | 0.45" / **0.32"** (50) | **0.30"** / 0.42" (26) |
+
+*After the look, a lead only:* how much of a jump was there when the storm came, on the same storms.
+
+| Days out | Up: the two before, the newest, what fell | Share of the rise that held (95%) | Down: the two before, the newest, what fell | Share of the drop that held (95%) |
 |---|---|---|---|---|
-| 6 to 8 | 0.37", 1.15", **0.60"** (85 storms) | **30%** (11 to 50) | 1.11", 0.37", **0.71"** (43) | 55% (26 to 79) |
-| 3 to 4 | 0.42", 0.91", **0.62"** (60) | 42% (13 to 73) | 0.91", 0.40", **0.51"** (42) | 79% (45 to 112) |
-| 1 to 2 | 0.44", 0.90", **0.58"** (50) | 31% (5 to 58) | 0.98", 0.47", **0.53"** (26) | 87% (53 to 110) |
+| 6 to 8 | 0.37", 1.15", **0.60"** | **30%** (11 to 50) | 1.11", 0.37", **0.71"** | 55% (26 to 79) |
+| 3 to 4 | 0.42", 0.91", **0.62"** | 42% (13 to 73) | 0.91", 0.40", **0.51"** | 79% (45 to 112) |
+| 1 to 2 | 0.44", 0.90", **0.58"** | 31% (5 to 58) | 0.98", 0.47", **0.53"** | 87% (53 to 110) |
 
-So a run that suddenly gets excited has kept about a third of the rise, and a run that suddenly drops a storm inside four days has mostly been right. The rules printed the two directions apart with no label, so neither is shown.
+So 6 to 8 days out a sudden rise has kept under half of itself. The other rows are wide: at 3 to 4 days both could be half. Big forecasts of any kind tend to run high, which lowers a rise's share and lifts a drop's; with the guard's line the shares move closer, 52 and 71% at 3 to 4 days, 36 and 49% at 6 to 8 (the reviewer's check).
 
 **Beside, no verdict**
-- **Which start hour adds the most: 12z.** Against the one run before it, a new 12z run was 6% closer at 3 to 4 days (1 to 10%) and 9% at 6 to 8 (2 to 16%). For 00z, 06z and 18z the gain was -2 to +3%, every range across 0. The 06z and 18z runs are worth having as votes in an average, not as news.
-- **The ensemble's average** (00z, each with its own factor): 19% closer than the newest run at 6 to 8 days (10 to 25%), and 9% closer than the three-run average (-1 to +16%). At 1 to 2 days 10% and 5%.
+- **By start hour,** against the one run before it: a new 12z run was 6% closer at 3 to 4 days (1 to 10%) and 9% at 6 to 8 (2 to 16%). For 00z, 06z and 18z the gain was -2 to +3%, every range across 0, so what they add is not decided. No start hour was tested against another.
+- **The ensemble's average** (00z, each with its own factor): 19% closer than the newest run at 6 to 8 days (10 to 25%), and 9% closer than the three-run average (-1 to +16%). At 1 to 2 days 10% and 5%. After a jump first seen at 00z, 6 to 8 days out, it missed by 0.37" against the three-run average's 0.44" on rises (41 storms), 0.43" against 0.45" on drops (25): the reviewer's check, no range.
 - Two runs averaged gave most of it (3%, 2% and 6%); four gave 5% and 4%. Every region leaned to the average in every window: Jackson 8% at 3 to 4 days, 10% at 6 to 8. On wetter windows (0.50"+): 7%, 4% and 15%.
 
 **What could still be wrong**
 - **Two winters, on last season's model.** ECMWF changed versions on May 12 2026 (50r1). A model that jumps less would shrink this.
 - Water at gauges, on the 9 km grid, with a factor for each gauge. The Total snow map carries no such factor, and its snow ratio is untested here.
-- A miss counted in inches favors lower numbers a little, because big days are rare. That helps a jump down look good and a jump up look bad; the "share that held" columns don't have that slant, but they were drawn up after the result.
+- A miss counted in inches favors lower numbers a little, because big days are rare. That helps a drop look good and a rise look bad.
 - Days 5 and 9 to 15 were not asked. Nor was where a storm goes: this is no reading on the Storm track map.
 
-**What it says about our own rules.** `playbook/model-trust.md` says of 4 to 6 days that "agreement and trend matter more than any number". Agreement: supported, since the average wins. A trend, in the sense of following the newest move: not supported here, as in Hamill (2003).
+**What it says about our own rules.** `playbook/model-trust.md` says of 4 to 6 days that "agreement and trend matter more than any number". This test doesn't settle that: days 5 and 6 were mostly outside its windows, and whether agreeing runs verify better was not asked.
 
-**Proposed to Aybars, one card for `playbook/model-trust.md`,** `[testing]`: *A jump in the European single run, 6 to 8 days out. Go by the ensemble's average, or the average of the last three 00z and 12z runs; never raise a storm on one run. Inside 5 days: not decided, and the average leads by a little.*
-With it, one line under the app's Total snow map saying the same. No call made so far changes.
+**Proposed to Aybars, one card for `playbook/model-trust.md`,** status `observed` (trial; two winters can't make it `working`): *The European single run jumps up 6 to 8 days out. Don't raise a storm on that run alone: go by the ensemble's average, or the average of the last three 00z and 12z runs. A drop: not settled, and the newest run has more often been right. Days 1 to 4: no rule; a jump there is not decided.*
+With it, one line under the app's Total snow map saying the same. It would have to earn its place on this winter's runs, since ECMWF's version is new.
 
 Tables, the runs' hourly water, coverage and the check against ECMWF's own files: `research-data`, `newest-run/`. Scripts: `pipeline/run_archive.py`, `pipeline/run_score.py`.
