@@ -426,7 +426,8 @@
 
   const snowKey = () =>
     LOOK.snow.map(([v, c]) => `<span><i style="background:${c}"></i>${v % 1 && v > 1 ? "" : v < 1 ? "TR" : v + '"'}</span>`).join("");
-  /* That run's total at each resort, at the time on the map, both ways. */
+  /* That run's total at each resort, at the time on the map, both ways. Alta and Jackson also get it with the run's water raised to their
+     gauges, the number the 15-day chart draws (app_radar.py raise_map). */
   const stakes = (m) =>
     `<div class="scroll"><table class="tbl"><thead><tr><th>New snow by then</th>${Object.values(RATIOS)
       .map((r) => `<th class="n">${r.name}</th>`)
@@ -435,9 +436,9 @@
       .filter((c) => m.sites[c])
       .map(
         (c) =>
-          `<tr><td>${esc(both(D.sites[c]))}</td><td class="n">${amount(m.sites[c][0])}</td><td class="n">${amount(m.sites[c][1])}</td><td class="n">${m.sites[c][2].toFixed(2)}"</td></tr>`,
+          `<tr><td>${esc(both(D.sites[c]))}${m.sites[c][3] >= 1 ? `<small><b>About ${Math.round(m.sites[c][3])}"</b> with the water raised to what falls here</small>` : ""}</td><td class="n">${amount(m.sites[c][0])}</td><td class="n">${amount(m.sites[c][1])}</td><td class="n">${m.sites[c][2].toFixed(2)}"</td></tr>`,
       )
-      .join("")}</tbody></table></div>`;
+      .join("")}</tbody></table></div><p class="small">The map's colors are this run as it comes, and it holds too little water for the mountains: about half of what falls at Alta, three quarters at Jackson. Colorado runs low too, by a fifth to a half at the four gauges we checked. Those numbers aren't raised, because we haven't tested that against reported snow.</p>`;
 
   /* ---- pages ---- */
   /* ---- the next ski day and the week (app_days.py) ---- */
@@ -1263,7 +1264,7 @@
   <div class="two">${Object.entries(PLACE)
     .map(([, name], i) => `<div class="far"><h3>${name}</h3>${grids[i].html(abreast() ? level : grids[i].high)}</div>`)
     .join("")}</div>
-  <p class="small">${lone(t, "CLN").length ? "The European deterministic run is ECMWF's main 9 km forecast, long called HRES. Since May 2026 the same run is also the ensemble's control run. " : ""}All snow uses the Utah ratio. At Alta a run's first three and a half days are corrected by temperature: the stake's snow is fluffier than the formula says near 6°F (about 1,300 feet above the stake) and denser from the mid teens up. Later days, where the temperature itself is less sure, take a flat 10% off, so a storm's number can shift as it comes inside that window. The models' own water is far too low for the Wasatch and a little low for the Tetons, so it is raised to what gauges at Alta and on Teton Pass caught in the last three winters. The test covers the European and American ensembles; the AI one is too new, and days 14 and 15 are out of reach.${lone(t, "CLN").length ? " The total snow map above shows the deterministic run as it comes, so its number at Alta is about half of this one." : ""}</p>`;
+  <p class="small">${lone(t, "CLN").length ? "The European deterministic run is ECMWF's main 9 km forecast, long called HRES. Since May 2026 the same run is also the ensemble's control run. " : ""}All snow uses the Utah ratio. At Alta a run's first three and a half days are corrected by temperature: the stake's snow is fluffier than the formula says near 6°F (about 1,300 feet above the stake) and denser from the mid teens up. Later days, where the temperature itself is less sure, take a flat 10% off, so a storm's number can shift as it comes inside that window. The models' own water is far too low for the Wasatch and a little low for the Tetons, so it is raised to what gauges at Alta and on Teton Pass caught in the last three winters. The test covers the European and American ensembles; the AI one is too new, and days 14 and 15 are out of reach.${lone(t, "CLN").length ? " The total snow map above shows the deterministic run as it comes, so its colors at Alta are about half of this; the table under it gives this number too." : ""}</p>`;
       runChips(el, runs, run, (i) => {
         run = i;
         paint();
