@@ -3,6 +3,7 @@
 Run: python3 pipeline/test_jackson_bowl.py        (exits 1 on the first failure)"""
 import csv
 import datetime as dt
+import gzip
 import pathlib
 import sys
 import tempfile
@@ -102,7 +103,8 @@ check(not j.beats(only | {j.VIEWS[1]: "Worse"}, (.2, .1), [0]) and not j.beats(g
 check([j.chart_words(*x)[:12] for x in ((False, True), (True, False), (True, True))] == ["Not shown to", "Better than ", "Use the Bowl"], "the three answers for the chart")
 check(np.isclose(j.ends_off({"possible ends": (.16, .07, 30)}), .09), "both ends count")
 check(j.keep_tilt({"r_gain": (.01, .1), "closer": 4}) and not j.keep_tilt({"r_gain": (-.01, .1), "closer": 6}) and not j.keep_tilt({"r_gain": (.01, .1), "closer": 3}), "the tilt has to earn its place")
-check("One set" in j.ask("Use the Bowl's factor", "Switch: closer") and "one line" in j.ask("Use the Bowl's factor", "Keep today's start: not settled") and "Utah's level" in j.ask("Not shown to be better than today's", "Switch: closer"), "what the two answers ask for")
+check("not for warm storms: two sets" in j.ask("Use the Bowl's factor", "Switch: as close; not for warm storms"), "a storm kind left out of a switch is said")
+check("One set" in j.ask("Use the Bowl's factor", "Switch: closer") and "two sets" not in j.ask("Use the Bowl's factor", "Switch: closer") and "one line" in j.ask("Use the Bowl's factor", "Keep today's start: not settled") and "Utah's level" in j.ask("Not shown to be better than today's", "Switch: closer"), "what the two answers ask for")
 
 # ---------- too low a chart is seen, a right one is left alone ----------
 bowls = {}
@@ -111,7 +113,36 @@ for k, (_, d, got, _) in enumerate(rows):
 made = j.invent(rows, "bowl", 1, 0)
 check(set(made) == set(bowls) and all(y >= 0 for y in made.values()) and made == j.invent(rows, "bowl", 1, 0), "invented reports: one a date, the same twice")
 low = {d: 1.1 * y for d, y in have.items()}
-_, res = j.judge(rows, low, "bowl", 200)
+_, res, _ = j.judge(rows, low, "bowl", 200)
 (g0, _, b0, *_), word, *_ = res[j.WHOLE][1]["gauge"]
 check(b0 < g0 and word == "Better", "reports far over a low chart: the higher level reads better")
+
+# ---------- the whole page, on invented forecasts and reports ----------
+with tempfile.TemporaryDirectory() as t:
+    t = pathlib.Path(t)
+    (t / "west-snow").mkdir()
+    (t / "rendezvous-bowl").mkdir()
+    days = [dt.date(2025, 1, 5) + p15.D1 * i for i in range(4)]
+    with gzip.open(t / "west-snow/ec_ratio.csv.gz", "wt") as h:
+        csv.writer(h).writerows([("Jackson Hole", (dt.datetime(2025, 1, 4, 12) + dt.timedelta(hours=6 * i)).isoformat(), "nan" if i == 13 else 10 + 10 * (i % 4 == 0)) for i in range(17)])
+    with gzip.open(t / "west-snow/resort_water.csv.gz", "wt") as h:
+        csv.writer(h).writerows([("resort", "day", "a", "b"), *(("Jackson Hole", d, .3, .6) for d in days), ("Alta", days[0], 9, 9)])
+    want = (.3 * 40 / 3 + .6 * 40 / 3) * j.ar.ONE["JHRV"] / 6
+    a, b, n = j.single(t, dict.fromkeys(days, 6.), 1.2)
+    check(n == 3 and np.isclose(a, want) and np.isclose(b, 1.2 * want), "the single run: its two half days at their own ratios; a day with a ratio missing is out")
+    truth = {d + p15.D1 * i: y for i in (0, 1) for d, y in j.invent(rows, "bowl", 3 + i, 0).items()}
+    with open(t / "rendezvous-bowl/rb_daily.csv", "w", newline="") as h:
+        csv.writer(h).writerows([("date", "bowl_in", "raymer_in"), *((d, f"{y:.1f}", f"{1.1 * y:.1f}") for d, y in truth.items())])
+    with open(t / "private.csv", "w", newline="") as h:
+        csv.writer(h).writerows([("resort", "date", "snow_in", "estimated"), *(("Jackson Hole", d, 77777 if d.day == 9 else f"{y:.0f}", "yes" if d.day == 9 else "no") for d, y in truth.items()), ("Alta", dt.date(2022, 12, 20), 88888, "no")])
+    near = {(f, c, d): {"utah": got["utah"][f][:8], "water": got["gauge"][f][:8] / 13, "warm": got["gauge"][f][:8] / 13 * temp[f][:8]} for _, d, got, temp in rows for f in j.FAMS for c in ("JHRV", "JHRV5")}
+    was = {(m, x): getattr(m, x) for m, x in ((j, "runs"), (j, "made"), (j, "forecasts"), (j, "utah_level"), (o, "reports"), (o, "nbm"), (o, "DRAWS"))}
+    j.runs, j.made = lambda *_, **__: [(c, d, {k: dict(v) for k, v in got.items() if k != "tilt"}, temp) for c, d, got, temp in rows], lambda _: dict.fromkeys((*j.WINTERS, None), 1.25)
+    j.forecasts, j.utah_level = lambda _: (near, None), lambda *_: {("JHRV", f): 1. for f in j.FAMS}
+    o.reports, o.nbm, o.DRAWS = lambda _: {"JHRV": truth}, lambda _: {("JHRV", d): dict.fromkeys(range(3, 7), 1.) for _, d, *_ in rows}, 200
+    page, top = j.score(t, None), j.headline(t, None, t / "private.csv")
+    for (m, x), v in was.items():
+        setattr(m, x, v)
+check(all(w in page for w in ("**The chart:", "**Our call:", "**So:", "## The ranges", "Raymer", "single run", "Beside: Utah's level")) and "nan" not in page, "the whole page is written, with nothing missing in it")
+check("nan" not in top and "77777" not in top and "88888" not in top and "one morning" in top.lower(), "the headline page: reported mornings of Jackson only")
 print("All checks passed.")

@@ -3534,21 +3534,22 @@ So if reports are like the gauge's level, Alta's answer should show; if they are
 **Weak spots.** §41's. The American's snow ratio at Alta steps down by about 5% after hour 240 (11.9 to 11.2), most likely because the archive's ground is coarser there than the one its temperature is worked from; it lowers both levels alike, by 1% on the whole run and 3% on mornings 10 to 12. Three mornings, the whole run and single mornings share the same storms, so they are not five separate answers. The chart's European AI has no Utah line and no past winters, so its borrowed factor is not tested. Runs of 12z reach a different last morning.
 **Built in** `research/chart_level.py`: `pull`, `counts`, `trial` (no forecast beside a report), `score`, which refuses without `--reviewed`. Tests: `pipeline/test_chart_level.py`, invented data. **Order of work:** rules and code reviewed on a different model; one run; the reading in `research/backtest.md`, checked; one PR.
 
-## 43. Would the 15-day chart read right at Jackson if its water were raised to Rendezvous Bowl? (rules fixed Dec 26 2026, before any forecast at the new level was set beside a report)
+## 43. Would the 15-day chart read right at Jackson if its water were raised to Rendezvous Bowl? (rules fixed Dec 26 2026, revised the same night after review, before any forecast at the new level was set beside a report)
 **Why.** §§41 and 42 found the chart low at Jackson: over whole runs it holds 0.78 of what falls, and 30% of reports beat the top of its "possible" range, where 10% should. Its water is set to a gauge on Teton Pass (Phillips Bench, 8,200 ft, 9 km off), not to the Bowl (9,580 ft).
 Aybars wants fewer numbers that disagree, so this is about replacing Jackson's numbers, never adding a set. **Gate:** which level the chart's European and American show at Jackson (his open card says Utah's), and whether our call there can start from the same numbers.
 
 **Which snow the chart is meant to show: Rendezvous Bowl's stake,** which our Jackson calls forecast and are scored on (`DECISIONS.md`, Dec 14; `pipeline/obs.json`). The resort's headline has been the higher of the Bowl and Raymer on the days checked, so a chart right at the Bowl should sit under it. The headline is printed beside and decides nothing.
 
-**The new factor: one step up for every model.** The Bowl's inches for each inch of water at the gauge, over the inches the chart makes of an inch there. Today's factors stay underneath, since they turn each model's water into the gauge's.
+**The new factor: one step up for every model.** The Bowl's inches for each inch of water at the gauge, over the inches the chart makes of an inch there. Today's factors stay underneath, since they turn each model's water into the gauge's (over these six winters the gauge caught 0.96 of it).
 - **From reports and the gauge alone:** 31 winters, 1995-96 to 2025-26, November 15 to April 15, 15.85" an inch; one winter's spread is 2.4 (12.2 to 23.1).
 - **From forecasts alone:** the chart makes 12.9 to 1 there, both models, six winters.
 - **The step is 1.23.** A winter being scored is left out of it (1.21 to 1.23), as it already is of the factor under it (§41). From the 25 winters before the six it is 1.20.
-- With it the European and its AI go from 1.25 to 1.53, the American from 1.18 to 1.45, the single run from 1.24 to 1.52. "A normal 15 days in winter" would go from 35" to the Bowl's own 41".
-- It is one number because it belongs to the place, not to a model, and so it can go on the AI, which has no past winters to test. It goes on the water, so the page's snow ratio and its "dense" and "light" don't move. Whether water or ratio is short can't be told: the Bowl's own water has been read only since this December (12 mornings: 1.10 times the gauge's, at 10.6 to 1).
+- With it the European and its AI go from 1.25 to 1.53, the American from 1.18 to 1.45. "A normal 15 days in winter", now the gauge's 35", would become the Bowl's own average, 41".
+- **The single run** (1.24 to 1.52) moves with them or not at all, because it is drawn on the same chart and must be on the same yardstick. If its two winters of first hours come to over 1.15 times what fell at the new factor, the proposal says so beside it. That line is read on NCAR's copy, 1 to 12% wetter than the map's (§39), so it leans high.
+- It is one number because it belongs to the place, not to a model, and so it can go on the AI, which has one past winter, too few to test. It goes on the water, so the page's snow ratio and its "dense" and "light" don't move. Whether water or ratio is short can't be told: the Bowl's own water has been read only since this December (12 mornings: 1.10 times the gauge's, at 10.6 to 1, so 11.6" of snow for an inch at the gauge, less than the chart makes; 29" of snow in all).
 
 **One change to its shape is tried, once: a tilt with temperature.** More snow in the cold and less in the mild, e to the b for each degree from -11 C (400 m above the stake), flat past -20 and -4, the total left as it was. b is fitted on the other five winters' reports, mornings 2 to 14. Seen before: today's chart held 0.65 of what fell under -12 C and 1.00 at -7 C or warmer.
-It is **kept** only if storm totals (§41's: 2 or 3 mornings, first due 3 to 8, both averaging 5"+) miss by less with the whole 95% range above 0, in 4 or more of 6 winters, and no window below reads "Worse" with it than without. If kept it is the "Bowl's level" in both readings. Nothing else is tried: no factor for each model, half season or wind (§25 found none that helped).
+It is **kept** only if storm totals (§41's: 2 or 3 mornings, first due 3 to 8, both averaging 5"+) miss by less with the whole 95% range above 0, in 4 or more of 6 winters, and no window below reads "Worse" with it than without. If kept it is the "Bowl's level" in both readings and in `headline`, and the app would carry it as Alta's bend is carried: on the snow ratio, never the water, at the b fitted on all six winters, for the whole 15 days. Nothing else is tried: no factor for each model, half season or wind (§25 found none that helped).
 
 **Seen before the rules were fixed.** Everything in §§41 and 42, on these same reports: whole runs 0.78 of what fell and 30% over the top at today's level, 0.84 and 20% at Utah's; each model alone 0.73 (European) and 0.79 (American) on storm totals. So a step near 1.28 was known to make the average right, and 1.23 was not picked for that: it comes from the longer record. How the ranges, the miss and the call do at it was not looked at. The gauge's factors by winter run 1.04 to 1.46 (European) and 0.89 to 1.33 (American), rising from the first three winters to the last three.
 
@@ -3567,13 +3568,13 @@ The Bowl's level **beats** another if it reads Better on the whole run and Worse
 
 | The chart | Our call | Asked of Aybars |
 |---|---|---|
-| Use the Bowl's factor | Switch | **One set at Jackson:** the chart at the Bowl's level, and our call starts from it in place of Utah's lines |
-| Use the Bowl's factor | Keep | The chart at the Bowl's level, the call where it is, one line on why the two differ, as at Alta; Utah's level beside it as the other choice, never both |
+| Use the Bowl's factor | Switch | **One set at Jackson:** the chart at the Bowl's level, and our call starts from it in place of Utah's lines. If a storm kind is left out of the switch, the proposal says those storms would keep two sets of numbers |
+| Use the Bowl's factor | Keep | A choice, said plainly: the chart at the Bowl's level, truer but about a tenth above where our call starts, with one line on why, as at Alta; or Utah's level, which matches the call. Never both |
 | Either other answer | any | Nothing new: Utah's level at Jackson, as on his card |
 
 The redesign thread gets the answer whichever it is. A change to the call's start is a new method version and belongs to `pipeline/SCAN.md`'s owner thread.
 
-**Printed beside, deciding nothing:** the likely range (aim 25%); single mornings; each winter; each model alone; Raymer, and the higher of the two stakes; the members with 12"+ in three mornings beside how often it came, for the page's note, which was read at the gauge's inches; the single run's first hours over two winters; and the resort's headline (`headline`, run where the private file is, shares and counts only).
+**Printed beside, deciding nothing:** whether Utah's level beats today's by the same rule; the likely range (aim 25%); single mornings; each winter; each model alone; Raymer, and the higher of the two stakes; the members with 12"+ in three mornings beside how often it came, for the page's note, which was read at the gauge's inches; the single run's first hours over two winters; and the resort's headline (`headline`, run where the private file is, shares and counts only).
 
 **What it can see.** 830 whole runs in 43 blocks, 2,272 and 1,799 three-morning windows in 82 and 84, before the reports' gaps; 4,342 storm totals. The new start is 1.13 times today's. On invented reports (`trial`, 30 tries; one more member of a level, spells of five days hanging together, winters swinging by 0.15), use it / better than today's only / not shown:
 
@@ -3585,9 +3586,9 @@ The redesign thread gets the answer whichever it is. A change to the call's star
 | the Bowl's, no swing between winters | 13 / 9 / 8 | 2 / 15 / 13 |
 | 1.12 times the Bowl's | 16 / 12 / 2 | 20 / 9 / 1 |
 
-So it won't say "use it" when it shouldn't, and will often miss it when it should. A tilt was never kept by chance (0 of 150). The first draft capped reports under the bottom at 20%; invented reports went over that even when the level was right, so it became the rule on both ends, before any real one was read.
+So it said "use it" in none of 60 tries when it shouldn't have, and often missed it when it should. A tilt was never kept by chance (0 of 150); how often a real one would be kept was not tried. The first draft capped reports under the bottom at 20%; invented reports went over that even when the level was right, so it became the rule on both ends, before any real one was read.
 
-**Weak spots.** §§41 and 42's. The six winters have now been read three times. A winter's own step runs from about 0.95 to 1.8, so one winter can sit far off a right factor. The step mends the level, not the spread. The Bowl and the gauge drift apart over the years: 15.0" an inch in the first ten winters, 17.4 in the last six. The AI's factor stays borrowed.
+**Weak spots.** §§41 and 42's. The six winters have now been read three times. A winter's own step runs from about 0.95 to 1.8, so one winter can sit far off a right factor. The step mends the level, not the spread. The Bowl and the gauge drift apart over the years: 15.0" an inch in the first ten winters, 17.5 in the last six, and this December's few mornings point below the chart's own level. The AI's factor stays borrowed.
 **Built in** `research/jackson_bowl.py`: `step`, `counts`, `trial` (no forecast beside a report), `score` and `headline`, which refuse without `--reviewed`. Tests: `pipeline/test_jackson_bowl.py`, invented data. **Order of work:** rules and code reviewed on a different model; one run; the reading in `research/backtest.md`, checked; one PR.
 
 ## Order

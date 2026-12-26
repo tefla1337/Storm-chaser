@@ -39,6 +39,7 @@ MID = -11                                                                       
 COLD, MILD = -20, -4                                                              # the tilt is flat past these
 VIEWS = ("the whole run, mornings 2 to 14", "three mornings, first due 3 to 7", "three mornings, first due 10 to 12")
 WHOLE = VIEWS[0]
+SINGLE = (2024, 2025)                                                             # the winters whose snow ratios are whole for the single run's first hours
 MISS = .05                                                                        # how much larger the average miss may be
 NAMES = {"gauge": "today's (the gauge)", "utah": "Utah's", "bowl": "the Bowl's", "tilt": "the Bowl's, tilted"}
 
@@ -213,14 +214,16 @@ def both(ws, view, new, old, kind="possible", n=o.DRAWS, dr=None):
 
 
 def judge(rows, have, new, n=o.DRAWS):
-    """(words, {view: (windows, {old level: both()})})"""
+    """(words, {view: (windows, {old level: both()}, draws)}, whether Utah's level beats today's)"""
     got = {}
     for view in VIEWS:
         ws = windows(rows, have, view)
         dr = cl.redraws(ws, view, n)
         got[view] = ws, {old: both(ws, view, new, old, dr=dr) for old in ("gauge", "utah")}, dr
     ok = [beats({v: g[1][old][1] for v, g in got.items()}, [ends_off(x) for x in got[WHOLE][1][old][2:]], [b["miss"] / a["miss"] - 1 for g in got.values() for a, b in [g[1][old][2:]]]) for old in ("gauge", "utah")]
-    return chart_words(*ok), got
+    utah = {v: both(ws, v, "utah", "gauge", dr=dr) for v, (ws, _, dr) in got.items()}
+    ok.append(beats({v: x[1] for v, x in utah.items()}, [ends_off(x) for x in utah[WHOLE][2:]], [x[3]["miss"] / x[2]["miss"] - 1 for x in utah.values()]))
+    return chart_words(*ok[:2]), got, ok[2]
 
 
 def call(rows, five, data, runs_, have, level):
@@ -252,9 +255,12 @@ def call(rows, five, data, runs_, have, level):
 
 def ask(chart, start):
     """What the two readings together put to Aybars."""
-    if chart == "Use the Bowl's factor":
-        return "One set at Jackson: the chart at the Bowl's level, and our call starts from it." if start.startswith("Switch") else "The chart at the Bowl's level, our call where it is, one line on why the two differ."
-    return "Utah's level for the chart at Jackson, as already on Aybars's card."
+    if chart != "Use the Bowl's factor":
+        return "Utah's level for the chart at Jackson, as already on Aybars's card."
+    if not start.startswith("Switch"):
+        return "The chart at the Bowl's level with our call left where it is, about a tenth lower, and one line on why; or Utah's level, which matches the call. Never both."
+    _, _, out = start.partition("; not for ")
+    return "One set at Jackson: the chart at the Bowl's level, and our call starts from it" + (f", but not for {out}: two sets of numbers there." if out else ".")
 
 
 # ---------- the commands ----------
@@ -335,7 +341,7 @@ def single(data, have, up):
                 d = dt.date.fromisoformat(r[1])
                 noon = dt.datetime.combine(d, dt.time(12))                         # the half days run from noon to noon, UTC: 5 am to 5 am there
                 at = [ratio.get(noon - dt.timedelta(hours=6 * k)) for k in range(5)]
-                if None in at or d not in have or not in_season(d) or p15.winter(d) not in WINTERS:
+                if None in at or np.isnan(at).any() or d not in have or not in_season(d) or p15.winter(d) not in SINGLE:
                     continue
                 snow += float(r[2]) * np.mean(at[2:]) + float(r[3]) * np.mean(at[:3])
                 fell, n = fell + have[d], n + 1
@@ -399,7 +405,8 @@ def all_windows(rows, have, view):
         cl.VIEWS[view] = held
 
 
-def score(data, runs_):
+def chosen(data, runs_):
+    """(rows on the Bowl's clock, on the 5 am one, the Bowl's reports, steps, tilts, plain against tilted, windows the tilt reads worse on, the level both readings use)."""
     steps, have = made(data), o.reports(data)[HERE]
     rows, five = (runs(data, runs_, clock=c, steps=steps) for c in (HERE, "JHRV5"))
     fits = add_tilt(rows, have)
@@ -408,14 +415,18 @@ def score(data, runs_):
         got["tilt"] = {f: k * tilted(got["bowl"][f], temp[f], b) for f in FAMS}
     bent = against([(a, b, y) for a, b in zip(starts(rows, data, runs_, "bowl"), starts(rows, data, runs_, "tilt")) if (y := o.fell(have, a)) is not None])
     worse = [v for v in VIEWS for ws in [windows(rows, have, v)] if both(ws, v, "tilt", "bowl")[1] == "Worse"]
-    new = "tilt" if keep_tilt(bent) and not worse else "bowl"
-    words, got = judge(rows, have, new)
+    return rows, five, have, steps, fits, bent, worse, "tilt" if keep_tilt(bent) and not worse else "bowl"
+
+
+def score(data, runs_):
+    rows, five, have, steps, fits, bent, worse, new = chosen(data, runs_)
+    words, got, utah = judge(rows, have, new)
     start, reads = call(rows, five, data, runs_, have, new)
     L = ["# The 15-day chart at Jackson, raised to Rendezvous Bowl", "", "Rules: `research/PLAN.md` section 43. Script: `research/jackson_bowl.py`. European and American, six winters, each scored with a step made without it. In brackets: 95%.", "",
          f"The step up: {steps[None]:.2f} from all winters; without each of the six in turn " + ", ".join(f"{steps[w]:.2f}" for w in WINTERS) + ".",
          f"The tilt: {'kept' if new == 'tilt' else 'not kept'}. {100 * (1 - math.exp(fits[None][0])):.1f}% less snow a degree C warmer (by winter left out " + ", ".join(f"{100 * (1 - math.exp(fits[w][0])):.1f}" for w in WINTERS) + f"); storm totals miss by {bent['miss'][0]:.2f}\" plain and {bent['miss'][1]:.2f}\" tilted, "
          f"{100 * bent['gain']:.1f}% less ({100 * bent['r_gain'][0]:.1f} to {100 * bent['r_gain'][1]:.1f}), closer in {bent['closer']} of 6 winters" + (f"; its ranges read worse on {', '.join(worse)}" if worse else "") + ".", "",
-         f"**The chart: {words}.** **Our call: {start}.** **So: {ask(words, start)}**", "", "## The ranges", "", *HEAD, *range_rows(got, new), "", "## The averages", "", *average_rows(rows, have, ("gauge", "utah", "bowl", "tilt")), "",
+         f"**The chart: {words}.** **Our call: {start}.** **So: {ask(words, start)}**", "", f"Beside: Utah's level {'beats' if utah else 'is not shown to beat'} today's by the same rule.", "", "## The ranges", "", *HEAD, *range_rows(got, new), "", "## The averages", "", *average_rows(rows, have, ("gauge", "utah", "bowl", "tilt")), "",
          "Whole runs by winter, reports over the top of the possible range and the average over what fell, " + " / ".join(NAMES[k] for k in ("gauge", "utah", new)) + ":", "", "| Winter | Over the top | Average over what fell |", "|---|---|---|"]
     for w in WINTERS:
         ws = windows([r for r in rows if p15.winter(r[1]) == w], have, WHOLE)
@@ -429,7 +440,7 @@ def score(data, runs_):
     for name, y in (("Raymer", ray), ("The higher of the Bowl and Raymer, which the resort's headline has matched", top)):
         L += [f"**{name}:**", "", *HEAD, *range_rows(judge(rows, y, new)[1], new, ("possible",)), "", *average_rows(rows, y, ("gauge", "utah", new)), ""]
     a, b, n = single(data, have, steps[None])
-    L += [f"**The European single run,** first hours, two winters, {n} days: {a:.2f} of what fell at today's factor, {b:.2f} with the step.", "", "**The page's note on big storms,** at the new level:", "", *odds(rows, have, new), ""]
+    L += [f"**The European single run,** first hours, two winters, {n} days: {a:.2f} of what fell at today's factor, {b:.2f} with the step. NCAR's copy of the run, 1 to 12% wetter than the map's, so it leans high.", "", "**The page's note on big storms,** at the new level:", "", *odds(rows, have, new), ""]
     return "\n".join(L)
 
 
@@ -437,16 +448,16 @@ def headline(data, runs_, reports):
     """Section 43's ranges beside the resort's own number: shares and counts only, never a day's. Mornings the file marks as estimated are left out."""
     with open(reports) as h:
         have = {dt.date.fromisoformat(r["date"]): float(r["snow_in"]) for r in csv.DictReader(h) if r["resort"] == "Jackson Hole" and r["snow_in"] not in ("", None) and str(r.get("estimated", "")).strip().lower() == "no"}
-    rows, bowl = runs(data, runs_, clock="JHRV5"), o.reports(data)[HERE]
+    _, rows, bowl, *_, new = chosen(data, runs_)
     both_ = [d for d in have if d in bowl and in_season(d) and p15.winter(d) in WINTERS]
-    L = ["# The same beside the resort's headline", "", f"Reported mornings only. On the {len(both_)} mornings both have, the headline adds up to {sum(have[d] for d in both_) / sum(bowl[d] for d in both_):.2f} times the Bowl.", "", *HEAD]
+    L = ["# The same beside the resort's headline", "", f"The new level is {NAMES[new]}. Reported mornings only. On the {len(both_)} mornings both have, the headline adds up to {sum(have[d] for d in both_) / sum(bowl[d] for d in both_):.2f} times the Bowl.", "", *HEAD]
     got = {}
     for view in ("one morning, 2 to 9", "one morning, 10 to 14", "three mornings, first due 3 to 7", "three mornings, first due 10 to 12"):
         ws = windows(rows, have, view)
         dr = cl.redraws(ws, view, o.DRAWS)
-        got[view] = ws, {old: both(ws, view, "bowl", old, dr=dr) for old in ("gauge", "utah")}, dr
-    L += range_rows(got, "bowl", ("possible",)) + ["", "| Mornings | Average over the headline, today's / Utah's / the Bowl's |", "|---|---|"]
-    L += [f"| {view[0].upper() + view[1:]} | " + " / ".join(f"{cl.read(g[0], k)['total']:.2f}" for k in ("gauge", "utah", "bowl")) + " |" for view, g in got.items()]
+        got[view] = ws, {old: both(ws, view, new, old, dr=dr) for old in ("gauge", "utah")}, dr
+    L += range_rows(got, new, ("possible",)) + ["", "| Mornings | Average over the headline, today's / Utah's / the Bowl's |", "|---|---|"]
+    L += [f"| {view[0].upper() + view[1:]} | " + " / ".join(f"{cl.read(g[0], k)['total']:.2f}" for k in ("gauge", "utah", new)) + " |" for view, g in got.items()]
     return "\n".join(L) + "\n"
 
 
