@@ -95,6 +95,18 @@ reviewer checks that line first and moves a light PR to full if any line of the 
   exit codes.
 - **Dry run first, both levels (Aybars, Dec 21 2026):** before it merges, asked or not, the change is run on a real recent case
   and the PR says what happened; for a change to the updates, that is a full dry run of the latest one.
+- **When a change to the method or the grading lands (Aybars, Dec 26 2026; from Jan 4 2027).** Each new version starts our live record
+  over, so there are fewer of them. He can override any of this.
+  - **Grading:** after the Jan 4 switch (its own yes, Jan 3), how a call is graded doesn't change until May 1 2027.
+  - **Method:** anything that bumps the method version (`pipeline/SCAN.md`, "Method version") waits and lands together with the rest, once a
+    month, after the monthly review (~10th).
+  - **A mistake** (code or data wrong, not a better idea) is fixed the same day.
+- **Regrade on change (Aybars, Dec 26 2026; applies once `research/regrade.py` is merged).** No change to a number the code computes (a start, a
+  range, odds) goes live before that tool has run it on the same saved past storms as the version before it, and the PR shows the table by
+  method version. Its rules: its own section of `research/PLAN.md`. A source with no saved past data: the PR says so.
+  - Computed numbers only, never Claude's judgment: it recognized the scored days in 40 of 60 past replays (`research/backtest.md`, "Replay (blind, batch 2)").
+  - A comparison and a safety check, not proof: the rules were chosen on those winters. Calls already logged stay as made. This winter's storms join
+    only when their own dated reads happen.
 - **Who says yes to the merge (Aybars, Dec 25 2026: "You can merge the small stuff").** Either level.
   - **Claude merges, then tells him:** a small change that touches no forecast, no GO/WATCH/SKIP call and not how the app looks: a
     fix, a note, a test, a record. His conditions: it was reviewed (no error open, tests green), it is documented, and it
@@ -251,8 +263,9 @@ costs no Claude usage. The snapshot carries two separate flags, and the task act
 2. *Backtest cells* (`research-data` `findings/cells.csv`, written by the scorers; format below). At most `working`.
 3. *Live scorecard slices* (`obs` `latest/scorecard.md`, "Slices"). Read only under the first-reading rule in
    `score_forecasts.py`'s header (PR 51), not restated here: the 6"+ slice alone triggers it, January's run reads
-   counts only, it happens once, as its own findings PR. The Apr 30 2027 fallback (still thin: read as a
-   description) is `TODO.md` item B's dated action, done that day by hand under the same PR title, not by the 8th's snapshot. No slice
+   counts only, it happens once, as its own findings PR. The Feb 10 and Mar 10
+   looks (same header, "Early looks") are done by hand from `TODO.md` item B and told to Aybars, no PR. The Apr 30 2027
+   fallback (still thin: read as a description) is `TODO.md` item B's dated action, done that day by hand under the same PR title, not by the 8th's snapshot. No slice
    changes a card directly.
 4. *Blind replay* (`research-data` `replay/`): description only until `research/PLAN.md` §7 fixes a test;
    counted and listed, never a candidate.

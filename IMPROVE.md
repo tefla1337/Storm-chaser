@@ -14,9 +14,11 @@ process, advocate.
   (addition) The app's list of what changed compares with the update just before, so in the morning it reads "since 4:35 am", an update Aybars got no message about; it could go back to the last one that sent one (`app_data.py`, `updates()`). (PR 293's review, Dec 26)
   (addition) A morning number with a changed window counts beside the overnight one, as an afternoon's always has (`score_forecasts.py` header, "Limit"): two votes for one storm. Until the new grading starts, count how often it happens. (PR 293's review, Dec 26)
 
+- [process] **We changed the method faster than we could grade it (critic note, Claude, Dec 26 2026).** *Evidence:* fifteen new versions in the nine days since `m1` on Dec 17, `m2` to `m16` (`pipeline/SCAN-NOTES.md`, "Method version"). Our 77 storm rows to Dec 26, 11 am, sit under six labels, 40 of them `m1` and at most 12 under any later one, and rows of one storm aren't independent. No version has a record long enough to say if it helped.
+  *Proposal:* the two rules now in `pipeline/REVIEW.md`: method changes land together once a month, and a changed start, range or odds is first run on the same saved past storms as the one before it. That table is quick but limited: it grades the computed numbers and not our judgment, on winters the rules were chosen on, so it can stop a bad change and can't prove a good one. The need showed the same day: I got Aybars's yes to take Alta's extra tenth off warm storms on a figure that mixed in months that never had it, and only the review caught it (PR 284, closed; the card "Alta's start").
+  *What would show it isn't working:* more than one new version in a month that wasn't fixing a mistake; "mistake" used for better ideas; or, at the Mar 10 look, no version with 20 graded rows of its own. (Claude, Dec 26)
 - [accuracy] **Our calls are weighed against sources before a storm and hardly at all during one (critic note, Claude, Dec 26 2026).** *Evidence:* on 119 past storms the newest run beat the old call less the reports by 2" a storm (`research/backtest.md`, "What is left of a falling storm"), and nobody had asked before a 14" storm sat beside a 10" call. That test used NBM alone; whether the gauges' last hours, HRRR or the American and European runs say more once snow is falling is not known, and the usual miss is still 3.5".
   *Proposal:* the rows for what is left are now logged and scored. At the April review compare them with NBM alone; if ours don't win, give NBM's number plainly. (Claude, Dec 26)
-
 - [process] **Our words are checked against our numbers, but rarely against the calendar or the clock behind a number (critic note, Claude, Dec 26 2026).** *Evidence:* a bug hunt over ten areas found the scores, joins and totals right, and the live mistakes nearly all of one kind: a right number on the wrong day. An Alta gust of 30 mph on New Year's Day was written as 40s (the row belonged to the day before); the European chart's labels ran 12 hours late on every 00z run; the inches beside a best day were another storm's.
   *Done Dec 26:* `nbm.md` prints each gust and temperature on its own day and `compare.json` carries a Mountain day. *Proposal:* at the Jan 3 review, check every gust in the updates since against the stored NBM rows; one on the wrong day means a check in `brief_check.py` that reads them. (Claude, Dec 26)
 - [accuracy] **The app has no NWS number for tomorrow on many evenings.** *Evidence:* no single stored grid holds all four 6-hour steps once a new one is out: Dec 18-25 at 5:30 pm, 5 of 8 evenings at Alta, and by 10:30 pm nearly all sites. A fix that takes each step from the newest grid holding it was built and left out: a grid issued partway through a step holds only what is left, so it read Alta's Dec 26 report as 2.7" at 5:30 pm and 1.2" at 9:30 pm (4" fell).
@@ -84,8 +86,6 @@ process, advocate.
 - [accuracy] **The storm maps' picture is now ahead of their advice (critic note, Claude, Dec 24 2026).** *Evidence:* the maps draw measured trees, but the Sun view and the flat-light plans still use the old tree maps, though trees take 17 to 25% of direct sun on Copper's open runs. The light is Dec 24's sun all season. A fuller 3D wind simulation was checked at three Jackson stations and not used: it missed the wind's side by 85 degrees, the live wind by 92, a straight wind by 83 (`storm-maps` branch, `make/RULE-11.md`), so below the top we don't know which way the wind goes, and half of each slope's score still rests on that wind.
   *Tried Dec 24, rule first* (`make/RULE-12.md`): tree shade is now in the Sun colors. Not in the ski plans, whose first picks move with the guessed light through the crowns (steady at 7 of 9 maps, 8 needed), and not in the flat-light advice, where Parsenn Bowl read 63% tree-lined against a 60% limit.
   *Proposal:* (1) before a new try at flat light, get a few places judged by someone who has skied them; (2) redo the light by late January; (3) after the next windy storm, name two open areas before Aybars skis and ask which had more snow, which is the only check on lower slopes we can get this winter. (Claude, Dec 24)
-- [accuracy] **The app's day boxes are tested on past NBM only, not on the split we show (critic note, Claude, Dec 24 2026; rewritten Dec 25).** *Evidence:* six winters of NBM v4 put a storm's snow on the right day a little better than an even split, up to 4 days out (`research/backtest.md`, "Does NBM put a storm's snow on the right day?"). NBM v5, the average with the NWS grid (`pipeline/day_split.py`), our own windows, 5 or more days out and the day and night halves are untested.
-  *Proposal:* after 15 finished storms of 3" or more, add the kept splits (`live/updates/`) up by report morning and count how often the biggest morning was right, beside an even split. A description only: 15 storms can't settle a gain this small, so it changes nothing by itself.
 - [build] **The score guard lets a ledger's last column be renamed by adding letters (second review of PR 207, Claude, Dec 24 2026).** *Evidence:* `keep_scores.py`'s fast path compares only how the header starts, so `v` to `v2` passes. No code renames one today. *Proposal:* compare the whole header, or the header plus a comma, with the next edit to that file.
 - [accuracy] **The drive home is the weak half of the road forecast, and the passes are estimates (critic note, Claude, Dec 24 2026).** *Evidence:* `research/drive_check.py`, Dec 2024 to Feb 2025: at 4 am the levels "likely" and "possible" caught only 54% of the snowy hours from noon to 3 pm, against 98% going up. Berthoud and Loveland Pass have no pavement sensor; estimates of hidden high sensors were right on snow 72% of the time, but only 40% at Vail Pass. *Proposal:* read COtrip's road reports and cameras again about 11:30 on days Aybars skis; after about ten ski days, set their own word on the drive beside it. Dec 22 was the first such check, and it was wrong in Denver. *Dec 25:* the sensors at about 10 am help a lot (`research/PLAN.md` section 28): in a winter not seen before, "likely" and "possible" caught 79% of the snowy afternoon hours instead of 64%, and "possible" was snowy 52% of the time instead of 25%. Nothing tried at 4 am helped. The passes and other spots without a sensor still go by the forecast alone going home.
 - [accuracy] **The live Utah RRFS test could credit the Utah chart with what any average would do (critic note, Claude, Dec 24 2026).** *Evidence:* in the backtest of past RRFS snow, averaging it with NBM was closer than NBM one day out (23 storms to 8), but by 0.1" of median miss, while Utah's ratio was not shown closer than RRFS's own snow (11 to 16). No other average was in the plan, so the reading can't say whether RRFS mattered; looked at afterwards, HRRR and NBM went 23 to 11 and all three 24 to 5 (`research/backtest.md`, "Past RRFS snow at Utah's ratio"). `research/PLAN.md` §11 has part of the same gap where it counts. Its pair 3 sets UHN against HN, so the chart is tested on top of an average, and outcome 1 takes UHN if that passes. If it doesn't, UN can still be the outcome for beating N, and UN is never set against HN.
@@ -148,9 +148,6 @@ process, advocate.
   Jackson at 3 days: a SKIP, so it waits on (6) above (a Tier 1-2 WATCH that close is checked); (c) no Colorado plume montage: same as (a). *Proposal:* have the footer say
   "Alta plume: two clusters / one / not opened, why" and `issue_record.py` keep the SKEW flag, then check it; settle (6); and watch the first week
   under the Run order. (Claude, Dec 22; updated Dec 23)
-- [accuracy] **The Alta forecast-wind log grades an older wind than the brief will use (Claude, Dec 22 2026).** *Evidence:* ECMWF's 00Z run has been saved 17 to 31 minutes after the log's 4 am MST cutoff
-  every day so far, so the log reads a run 17 or 23 h old, while a 10 am brief reads a newer one after the stake's day has begun. *Proposal:* keep the cutoff (it is what makes the log honest); at the April review, say
-  that the log's hit rate is for what was known when the stake's day began, not for a later brief.
 - [process] **Seth's Facebook went unread on Dec 22: Claude in Chrome did not answer.** *Evidence:* the Dec 22 brief's data gaps; his site's
   newest post is Dec 18. *Proposal:* retry at the next scan; if it fails again, ask Aybars to check the extension. (Claude, Dec 22)
   Dec 23: failed again (the extension's tab lookup did not answer in 8 s); asked Aybars in the brief to check that Chrome is open with the extension. (Claude, Dec 23)
@@ -230,14 +227,14 @@ process, advocate.
   mid-mountain headline at lead 1 rules a shortfall out when NBM calls 6" to under 12", and the summit stake has no
   archive history; two of the three were calls under 6". Selection on what fell and the upper tail stay hypotheses.
   §9's correction test (S1) ran Dec 21 on those two cells only (same page, "Step 2"; merged, PR 94): Jackson Hole lead 2
-  passed on the headline (T −1.28" [−2.23, −0.30], 83 rows, 32 blocks; logged as a shadow number first, no card: PR 95, Aybars Dec 21) and
+  passed on the headline (T −1.28" [−2.23, −0.30], 83 rows, 32 blocks; logged as a shadow number first, no card: PR 95, Aybars Dec 21; closed unread Dec 26) and
   Grand Targhee lead 2 failed (−0.08" [−0.59, 0.44], 77 rows, 30 blocks; closed). It tested no Alta or Steamboat cell,
   so the three days here are still unexplained.
   n=3, a pattern,
   not a rule; a low bias on big days is the costly direction. Aybars (Dec 21): a priority, not to be buried; first place
   in `TODO.md` is Claude's placement on that basis.
   What a 6"+ call says meanwhile: `pipeline/SCAN.md` Write, rules for the writing.
-  Steamboat's candidate causes, reading sheet and tests, fixed before results: `research/PLAN.md` §19 (Dec 24).
+  Steamboat's candidate causes, reading sheet and tests, fixed before results: `research/PLAN.md` §19 (Dec 24; its summit test was dropped Dec 26).
   Fourth case, Dec 22–23, read Dec 24 by §19's fixed rules: summit 7" (mid 6") on NBM's 4.6" and our 6": the models were low at mid-mountain too;
   water or ratio can't be told (Tower read 0.0"). One inch less at either stake changes that: still unexplained. Aybars did not ski Dec 16.
   Northwest flow as the reason: not shown at mid-mountain, unknown at the summit (`research/backtest.md`, "Does northwest flow make NBM miss low at Steamboat?"). (Claude, Dec 20; updated Dec 24)
@@ -395,9 +392,6 @@ process, advocate.
   zero-quartile cells; the pair rule ignores whole-inch reports; the said-6"+ shares have no reading rule; sections (b) and
   (e) still print "reading:" from the old two-span bar (build §3's season check in); check the Collins Oct 11–14 2026 rows.
   Definitions reviewed before any rerun. (Claude, Dec 16–17)
-- [accuracy] **HRRR day 1 over day 2 is evidence on "Inside 60 hours", not yet something to lean on.** Propose `working`
-  only if day 1 passes on 3"+ days after the scorer fix, 2026–27 does not contradict (April 2027), and a "says less" check
-  passes. Look again at the Jan 3 reweigh. (Claude, Dec 17)
 - [build] **NWS point page (PR 43), deferred:** a JHRV override to RIW's Rendezvous Mountain cell; method step 2's "~1 h
   old" trigger to ~3 h; step 1's `sed` drops the legend. Take together if the page is used. (Claude, Dec 17)
 - [build] **Deferred from PRs 39/40:** a 7 am Targhee archive window (Aybars's call); whether Targhee's headline is the
@@ -434,11 +428,12 @@ process, advocate.
 ## Questions for Aybars
 Ask 2–3 per session at most, the most decision-relevant first. Remove when answered (answers go
 where they belong: memory, a site file, ROADMAP).
-- Will you ask for Steamboat's daily summit snow history? A 2024-25 record exists but is locked to a research team (`research/PLAN.md` §19); the resort or the dataset's
-  author (through datahelp@eol.ucar.edu) could say yes. It is the only past record that can say whether the summit runs over NBM. (Claude, Dec 24)
 
 ## Done
 History is in the git log; older entries were pruned on Dec 21.
+- Dec 26: [accuracy] The app's day boxes are untested on NBM v5, the NWS grid and our own windows → the check after 15 storms was dropped (Aybars): that few can't settle a gain this small. The past-winters result stands (`research/backtest.md`, "Does NBM put a storm's snow on the right day?")
+- Dec 26: [accuracy] The Alta forecast-wind log grades an older wind than a brief uses → its April reading was dropped (Aybars), so nothing is graded; the log can still be rebuilt from the saved runs (`research/PLAN.md` §12)
+- Dec 26: [accuracy] HRRR day 1 over day 2 on "Inside 60 hours" was to be retested in April → dropped (Aybars); the card keeps its evidence and its status (`research/PLAN.md` §6)
 - Dec 26: [accuracy] The Total snow map reads low on high ground, and its table mixed corrected and plain numbers → a correction of the whole map missed one mark of 18 (`research/PLAN.md` §39), so one plain Kuchera map and no table (PR 259). Only this winter's unscored runs, after April 30 2027, could reopen the correction
 - Dec 26: [accuracy] The 15-day chart ran low at Jackson because its water is set to a gauge on Teton Pass → 1.23 times today's factors, tested on six winters at Rendezvous Bowl: 0.95 of what fell for 0.78, 15% over the top for 30% (`research/backtest.md`; the change itself waits for Aybars)
 - Dec 26: [accuracy] The 15-day chart's inches at Alta had never been graded days ahead, and our call and the chart start from different numbers → graded on six winters: our call keeps its start at Alta and Jackson (`research/backtest.md`, "Where our snow number starts")

@@ -574,6 +574,10 @@ check("tested against 80%" not in doc and "Questions 1 to 5 are all DESCRIPTIONS
 check("FINDING" not in doc and "in our favour" not in doc and "binomial" not in doc and "tilt the vote either way" in doc
       and "scores under 80%" not in doc and "Selection can therefore change a slice's coverage" in doc,
       "first-reading rule: question 3 is a description in both directions, and selection can change coverage (PR 51, second review)")
+look = " ".join(doc[doc.index("  Early looks (Dec 26 2026"):doc.index("  Questions, read in this order")].split())
+check("Wed Feb 10 and Wed Mar 10 2027" in look and "DESCRIPTION only" in look and "Nothing changes because of a look" in look
+      and "nothing changes because of them" in twenty and "30+ rows and 30+ independent storms" in twenty,
+      "early looks: two dates, a description, nothing changes on them; the scorecard says so and keeps the first reading's minimum")
 # the review's example: 5" falls, two equally skilled forecasts say 6" and 3". Ours at 6" is in the 6"+ slice and closer; ours at 3" is in no 6"+ slice
 check(sf.in_amount_slice(srow("a", "STORM", 6, 5, "2026-12-20", err=1.0, nbm_err=-2.0), sf.SLICE_BIG)
       and not sf.in_amount_slice(srow("b", "STORM", 3, 5, "2026-12-20", err=-2.0, nbm_err=1.0), sf.SLICE_BIG),
