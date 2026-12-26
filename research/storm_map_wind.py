@@ -25,7 +25,8 @@ from top_wind_winters import MT, redraws, size, spells, weeks, winter
 HILLS = {"winterpark": ("0CO", None), "copper": ("CCU", None), "abasin": ("CAABT", None), "steamboat": ("STORM", "STORM"), "snowmass": ("CAALP", "CAALP"), "highlands": ("CAHPK", "CAHPK")}
 # the page's speed factor and trust words (speed, side) when this was read, Dec 26 2026; app_wind.py has moved on since
 WAS = {"winterpark": (0.92, "good", "good"), "copper": (0.81, "fair", "good"), "abasin": (1.16, "rough", "fair"), "steamboat": (0.70, "good", "fair"),
-       "snowmass": (0.45, "good", "good"), "highlands": (0.78, "rough", "rough")}
+       "snowmass": (0.45, "good", "good"), "highlands": (0.78, "rough", "rough"),
+       "alta": (0.92, "rough", "good"), "snowbird": (1.06, "good", "good"), "jackson": (0.91, "rough", "good")}          # these three: storm_map_west.py
 LIFT = range(10, 17)                                  # the stamps of the hours that start 9 am to 3 pm
 
 

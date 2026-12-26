@@ -57,7 +57,7 @@ def test_every_hour_at_every_mountain():
     got, asked, out = read()
     assert sorted(asked) == list(range(1, 49)) and got["gaps"] == 0 and got["run"] == "2026-12-23T12:00Z" and set(got["maps"]) == set(aw.TOPS)
     cu, ab = got["maps"]["copper"], got["maps"]["abasin"]
-    assert [k for k, m in got["maps"].items() if not m["tested"]] == ["alta", "jackson"]
+    assert [k for k, m in got["maps"].items() if not m["tested"] or m["speed"] != "good"] == []
     assert [(k, m["side"]) for k, m in got["maps"].items() if m["side"] != "good"] == [("highlands", "rough")] and len(cu["hours"]) == 48
     assert cu["hours"][0]["t"] == "2026-12-23T13:00Z" and cu["hours"][-1]["t"] == "2026-12-25T12:00Z"
     assert cu["hours"][0]["mph"] == round(22.3694 * 0.81) and ab["hours"][0]["mph"] == round(22.3694 * 0.87)
@@ -91,7 +91,7 @@ def test_altas_speed_is_utahs_where_it_has_one():
     want = {am.iso(RUN + dt.timedelta(hours=f)): 60 + f for f in range(1, 48)}                                   # its last hour is missing
     plain, whole = read()[0], read(utah=want)[0]
     a, was = whole["maps"]["alta"], plain["maps"]["alta"]
-    assert (a["source"], a["speed"], a["side"], a["tested"]) == ("University of Utah", "fair", "good", True) and (was["source"], was["speed"]) == ("HRRR", "rough")
+    assert (a["source"], a["speed"], a["side"], a["tested"]) == ("University of Utah", "good", "good", True) and (was["source"], was["speed"]) == ("HRRR", "good")
     assert [h["mph"] for h in a["hours"]] == [*range(61, 108), was["hours"][-1]["mph"]]
     assert [h | {"mph": 0} for h in a["hours"]] == [h | {"mph": 0} for h in was["hours"]]                        # its side, snow, sun and temperature stay HRRR's
     assert {k: m for k, m in whole["maps"].items() if k != "alta"} == {k: m for k, m in plain["maps"].items() if k != "alta"}
