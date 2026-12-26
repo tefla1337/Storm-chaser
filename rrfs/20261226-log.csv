@@ -12,5 +12,12 @@ run_utc,site,part,status,detail
 2026122606,*,A,members,n=5 listed besides the control: m001 m002 m003 m004 m005
 2026122606,*,A,fetch,requests=326 MB=84.7
 2026122606,*,A,done,"requests=326 MB=84.7 fetches=1 leads=1,2,5,6,7,24,25,26,29,30,31,48,49,50,53,54,55,60"
+2026122606,CABTP,B,verified,"18 hours, worst 0.0077 in, tolerance 0.0151 in (2.5 px)"
+2026122606,CLN,B,verified,"18 hours, worst 0.0082 in, tolerance 0.0151 in (2.5 px)"
+2026122606,CO070,B,verified,"18 hours, worst 0.0055 in, tolerance 0.0151 in (2.5 px)"
+2026122606,JHRV,B,verified,"18 hours, worst 0.0061 in, tolerance 0.0151 in (2.5 px)"
+2026122606,SCEC2,B,verified,"18 hours, worst 0.0042 in, tolerance 0.0151 in (2.5 px)"
+2026122606,SMASS,B,verified,"18 hours, worst 0.0038 in, tolerance 0.0151 in (2.5 px)"
+2026122606,STORM,B,verified,"18 hours, worst 0.0075 in, tolerance 0.0151 in (2.5 px)"
 2026122606,*,H,fetch,requests=24 MB=6.9
 2026122606,*,H,done,"requests=24 MB=6.9 fetches=1 leads=1,2,5,24,25,26,29,30"
