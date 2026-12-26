@@ -100,8 +100,8 @@ def test_a_storm_across_the_seven_day_edge_counts_only_its_mornings_inside():
 
 
 def test_each_family_on_its_own_from_the_saved_chart():
-    f = find(charts=[("CLN", chart())])                       # Alta's reading needs its text page: none here
-    assert [u["source"] for u in f["unread"] if u["site"] == "CLN" and "text run" in u["why"]] == ["European", "American"]
+    f = find(charts=[("CLN", chart(2))])                      # Alta before its text page is in: read with the chart's own check
+    assert not [u for u in f["unread"] if u["site"] == "CLN" and u["source"] in ("European", "American")]
     f = find(charts=[("JHRV", chart(2, ecmwf=[0, 0, 1, 1.5, 0, 0, 0], gefs=[0, 0, 2, 5, 0, 0, 0]))])
     assert got(f, "JHRV") == [("American", 25, 26, (7, 7))]
     assert not [u for u in f["unread"] if u["site"] == "JHRV" and u["source"] in ("European", "American")]
