@@ -28,6 +28,33 @@ assert q.play(alone, 1)["Holding out for skiing"] == {2004: [(5, 30.0, 1)], 2005
 small = {w: {5: (15.0, 3), 20: (21.0, 1)} for w in range(2004, 2008)}
 assert q.play(small, 1)["First good ones"][2004] == [(20, 21.0, 1)]
 
+# by the flag: rough trips brought nothing and calm ones three good days, so the rough one is passed though it comes first and is as big
+flagged = {w: {5: (25.0, 0), 20: (25.0, 3), 40: (18.0, 3), 60: (25.0, 3)} for w in range(2004, 2010)}
+look = {(w, i): i != 5 for w in flagged for i in flagged[w]}
+for plan in q.by_look(flagged, 2, look).values():
+    assert plan[2004] == [(20, 25.0, 3), (60, 25.0, 3)]                                        # and the 18" one is too small for either
+same = q.by_look(flagged, 2, {k: True for k in look})
+assert same["Holding out by the flag"][2004] == same["First cold and calm ones"][2004] == [(5, 25.0, 0), (20, 25.0, 3)]     # nothing to tell them apart: the first two
+rough = q.by_look(flagged, 2, {k: False for k in look})
+assert rough["First cold and calm ones"][2004] == [] and rough["Holding out by the flag"][2004] == [(5, 25.0, 0), (20, 25.0, 3)]
+# a winter's own scores don't set what its flags are worth: here only 2005's rough trip skied well, and 2005 can't know it
+own = {w: {5: (25.0, 3 if w == 2005 else 0), 20: (25.0, 0 if w == 2005 else 3)} for w in range(2004, 2010)}
+assert q.by_look(own, 1, {(w, i): i != 5 for w in own for i in own[w]})["Holding out by the flag"][2005] == [(20, 25.0, 0)]
+
+
+class Runs:
+    runs = {c.dt.date(2010, 1, 6): 0, c.dt.date(2010, 1, 5): 0, c.dt.date(2010, 1, 15): 0}
+
+
+seen, days3 = [], {}
+q.s.cold_calm = lambda A, d, pair: seen.append((d.day, pair)) or days3[d.day]
+days3.update({10: (-8, 19, 0), 11: (-8, 20, 0), 12: (-7.5, 10, 0)})
+assert q.looks(Runs, None, c.dt.date(2010, 1, 10)) is True and seen == [(10, (4,)), (11, (5,)), (12, (6,))]     # the run 4 days before, for all three days; 20 kt is not calm
+days3[12] = (-7.4, 10, 0)
+assert q.looks(Runs, None, c.dt.date(2010, 1, 10)) is False
+days3.update({20: (-9, 5, 0), 21: (-9, 5, 0), 22: None})
+assert q.looks(Runs, None, c.dt.date(2010, 1, 20)) is None and seen[-1] == (22, (7,)) and q.looks(Runs, None, c.dt.date(2010, 2, 20)) is None      # else 5 days before; no run, no flag
+
 # leads and words
 r = q.lead({1: 3, 2: 2, 3: 4}, {1: 1, 2: 0, 3: 2})
 assert r[0] == 2 and r[3:] == (3, 0, 0) and q.say_size(r) == "Holding out for size gets better skiing too"
