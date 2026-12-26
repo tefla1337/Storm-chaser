@@ -11,6 +11,7 @@ Usage (WORK holds what `pull` saved, or a checkout of research-data's storm-ski/
     storm_ski.py both   WORK --reviewed    Jackson's way of making the checks against Alta's, on Alta's days
     storm_ski.py storms WORK --reviewed    questions 1 to 3
     storm_ski.py ahead  WORK --reviewed    questions 4 to 6
+    storm_ski.py flag   WORK               that test's flag for every ski day, in WORK/cold_calm.csv, and the storms split by it
     storm_ski.py openings WORK             when Mineral Basin opened on the storm days, from Snowbird's alert posts
     storm_ski.py after  WORK --reviewed    asked after the look, leads only: other lines, chance, flags against how the storm skied, bigger or better
 
@@ -679,7 +680,41 @@ def lead(work, name="rest_"):
         print("   20 kt less forecast snow: {:+.0%} (90% {:+.0%} to {:+.0%})".format(*paired(main, score, w, g, deep)))
         for era, i in (("to 2018-19", w <= 2018), ("since", w > 2018), ("not next to a day already read", apart)):
             print(f"   {era}: {paired(main[i], score[i], w[i], g, n=1)[0]:.0%} ({main[i].sum()} against {(~main[i]).sum()})")
+        month = np.array([key[i].month for i in rate[0] if cold_calm(A, key[i], pair)])          # after the look: more than the calendar?
+        got = [(score[i] > score[j]) + (score[i] == score[j]) / 2 for i in np.flatnonzero(main) for j in np.flatnonzero(~main) if month[i] == month[j]]
+        print(f"   pairs in the same calendar month: {np.mean(got):.0%} of {len(got)}; called cold and calm by month " + str({int(m): pct(int(main[month == m].sum()), int((month == m).sum())) for m in (11, 12, 1, 2, 3, 4)}))
         print(f"   rated 4 or 5: {pct(int((score[main] >= 4).sum()), int(main.sum()))} of cold and calm, {pct(int((score[~main] >= 4).sum()), int((~main).sum()))} of the rest")
+
+
+def flag(work):
+    """The tested flag for every ski day, in WORK/cold_calm.csv, and Alta's storms by how many of their four judged days one run called cold and calm."""
+    with open(work / "cold_calm.csv", "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow("place,ski_day,lead,run,water_temp_c,wind_kt,forecast_snow_in,cold_calm_20kt,cold_calm_25kt".split(","))
+        for place in PLACES:
+            a = Place(work, place)
+            A = Ahead(a)
+            for d in sorted({r + L * D1 for r in a.runs for L in range(2, 8)}):
+                for lo, hi in LEADS if season(d) else ():
+                    if x := cold_calm(A, d, (lo, hi)):
+                        t, kt, snow = x
+                        w.writerow([place, d, f"{lo}-{hi}", run_for(a.runs, d, (lo, hi)), f"{t:.1f}", f"{kt:.0f}", f"{snow:.1f}", int(t <= WARM and kt < 20), int(t <= WARM and kt < WIND)])
+    g = np.random.default_rng(34)
+    for place in PLACES:
+        a, S, _ = table(work, place, set())
+        A = Ahead(a)
+        for pair in LEADS[:2]:
+            for line in (20, WIND):
+                q = []
+                for s in S:
+                    r = run_for(a.runs, s["d"], pair)
+                    v = [cold_calm(A, s["d"] + k * D1, ((s["d"] - r).days + k,)) for k in range(4)] if r else [None]
+                    if None not in v:
+                        q.append((s, sum(t <= WARM and kt < line for t, kt, _ in v)))
+                print(f"{place} {pair[0]} or {pair[1]} days, {line} kt, {len(q)} storms: skied well, by days called cold and calm: " + ", ".join(f"{n}: {pct(sum(s['good'] >= 2 for s, k in q if k == n), sum(k == n for _, k in q))}" for n in range(5)))
+                for label, test in ("2 or more", lambda k: k >= 2), ("fewer", lambda k: k < 2):
+                    z = [s for s, k in q if test(k)]
+                    print(f"   {label}: skied well {share([s['good'] >= 2 for s in z], [s['winter'] for s in z], g)}, disappointed {sum(s['good'] == 0 for s in z)}, {np.mean([s['good'] for s in z]):.2f} good days, {np.mean([s['snow'] for s in z]):.0f} inches")
 
 
 # ---- after the look ----
@@ -820,6 +855,8 @@ if __name__ == "__main__":
         sample(work, pathlib.Path(sys.argv[3]))
     elif cmd == "rest":
         sample(work, pathlib.Path(sys.argv[3]), True)
+    elif cmd == "flag":
+        flag(work)
     elif cmd == "openings":
         openings(work)
     elif "--reviewed" not in sys.argv:
