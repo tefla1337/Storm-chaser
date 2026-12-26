@@ -714,7 +714,7 @@ def main():
     # 3. Keep a model only if its run didn't change mid-fetch and at least one site worked; a run with
     #    failed sites is stored with "missing" and those sites are retried on later checks.
     meta_of = {m["id"]: m.get("meta", m["id"]) for m in models}
-    waiting = {}
+    waiting = {k: v for k, v in (manifest.get("flow_waiting") or {}).items() if k not in todo}     # a check that skipped a model leaves its clock running
     for mid, run in todo.items():
         after = model_run(meta_of[mid])
         sites = new[mid]["sites"]
