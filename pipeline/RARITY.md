@@ -328,9 +328,12 @@ For anything at WATCH or higher: a simple read of how rare the cycle is in an av
 | rare | 1.6 | 1.8 | 0.9 | 0.9 |
 | very rare | 0.5 | 0.6 | 0.2 | 0.3 |
 
-So a word means about the same in both tables, though they rank different sets of storms: the resorts' marks are reached 0.79 to 0.92 times as often, inside the 2/3 to 3/2 set beforehand. Of the 60 pairs in the table one differs by more than chance (5%),
-which luck alone would give: Copper, 3-day notable. "Rare" is no once-a-decade word: a rare 3-day storm comes once or twice a winter, a rare 7-day stretch about once. This compares how often each word is used, not whether one storm
-gets the same word from both, so the split below (how rare from the resort, what kind from the gauges) stays.
+So for 3- and 7-day storms (the gauges have no 5-day) a word comes round about as often in both tables: the middle resort reaches the six marks 0.79 to 0.92 times as often as its gauge, inside the 2/3 to 3/2 set beforehand.
+"Rare" is no once-a-decade word: a rare 3-day storm comes once or twice a winter, a rare 7-day stretch about once. Limits:
+- Both tables cut at the top 25, 10 and 3% of their own list, so this mostly says the two lists hold about as many storms a winter. The three words agreeing is one result, not three.
+- Single resorts run from 0.34 to 1.21 times, 6 of 60 under 2/3; one (Copper, 3-day notable) is beyond chance (5%). Very rare rests on one to three storms a resort, too few to show a difference.
+- Without the allowance for gaps the six run 0.61 to 0.80, and 7-day very rare falls outside the range.
+- It doesn't say one storm gets the same word from both, so the split below (how rare from the resort, what kind from the gauges) stays.
 
 **What kind of rare, and sites not in that table:** from `latest/climo.md`.
 - Put the forecast in the same units (Alta: light snow, i.e. snow at ≤10% density, over 3 or 7 days; other targets: cold new snow, i.e. settled-depth gain at the SNOTEL on days averaging ≤28 °F, roughly half the forecast upper-mountain inches in a cold storm). Tier both the ski measure and water, and give one two-part label, how rare and what kind of rare: "rare ski storm", "notable ski storm (water rare)", "very rare wet storm (ski quality common)".
