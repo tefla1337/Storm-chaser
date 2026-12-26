@@ -90,11 +90,19 @@ reviewer checks that line first and moves a light PR to full if any line of the 
   save jobs that keep their points, runs and clocks; test pulls; workflow fixes; status lines in `TODO.md` and
   `IMPROVE.md`. Title `[SC review] Light: …`. One reviewer agent on a different model from the author
   (`sc-reviewer` for Opus work, `sc-reviewer-opus` for Fable work) posts `[Claude independent review] <head SHA>`;
-  the author fixes errors once; the coordinator merges when the tests pass and no error is open. Until a
+  the author fixes errors once; it merges when the tests pass and no error is open ("Who says yes to the merge" below). Until a
   `tests` workflow runs on PRs (`TODO.md` A), the reviewer runs `pipeline/test_*.py` at the head and posts the
   exit codes.
-- **Dry run first, both levels (Aybars, Dec 21 2026):** before he is asked to merge, the change is run on a real recent case
+- **Dry run first, both levels (Aybars, Dec 21 2026):** before it merges, asked or not, the change is run on a real recent case
   and the PR says what happened; for a change to the updates, that is a full dry run of the latest one.
+- **Who says yes to the merge (Aybars, Dec 25 2026: "You can merge the small stuff").** Either level.
+  - **Claude merges, then tells him:** a small change that touches no forecast, no GO/WATCH/SKIP call and not how the app looks: a
+    fix, a note, a test, a record. His conditions: it was reviewed (no error open, tests green), it is documented, and it
+    serves the project's stated goals. The thread that opened the PR merges it.
+  - **His yes first:** anything that changes a forecast number, a call, or how the app looks. Claude's reading adds rule cards, what
+    a grade means, a new lane or scheduled run, `ROADMAP.md`, `CLAUDE.md`, priorities, and reversing a decision of his.
+  - **In doubt, ask him.** "I'm not a fan of super strict and arbitrary rules. Everything should be interpreted with nuance and in
+    context." The level of review doesn't settle it: a full-review PR can be small stuff, a light one can need his yes.
 - **Bundle:** a run, its reading and the `TODO.md`/`IMPROVE.md` update go in one PR, not three.
 - **Author checklist for findings wording (before asking for review).** Cuts most second rounds:
   1. Every number has its n beside it (site-days and independent storms where they differ).
@@ -190,7 +198,7 @@ light-review PRs follow "Which review a PR gets" above instead. A same-system re
 ## Either mode
 Never merge, approve, close or open a pull request, push to `main`, force-push, edit anyone's comment, or
 change scheduled tasks. **Aybars hears about a PR only when it needs him** (Dec 15 2026): a merge that is
-ready (the closing comment is posted, or a Mode A review is in), a blocked handoff, or an error the two
+ready and needs his yes ("Who says yes to the merge" above; the closing comment is posted, or a Mode A review is in), a blocked handoff, or an error the two
 reviews still disagree on after the last revision. Then finish with a message under 100 words for his
 phone: which PR, what it now does, what needs his decision. In every other case, including a round where
 you posted or pushed, finish with the single line `Nothing to do.`
