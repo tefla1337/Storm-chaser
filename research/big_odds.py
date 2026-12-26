@@ -8,6 +8,7 @@ Usage:
     big_odds.py trial  DATA RUNS OLDER                 how often each answer comes up on invented reports: opens no report
     big_odds.py score  DATA RUNS OLDER OUT.md --reviewed
     big_odds.py after  DATA RUNS OLDER OUT.md --reviewed      written after the result, no reading: what was put forward, at the size it would go live, on every winter read the same way
+    big_odds.py live   DATA RUNS --reviewed                   the chart's start at Alta with the storm's temperature read back from its snow ratio, as fam_total.py does it, and how often the warm line makes the number jump
 
 DATA is a research-data checkout: our-start/, ensembles/daily/, backtest/obs/, rendezvous-bowl/, chase-bar/reforecast/ (REFORECAST). RUNS is a runs-<season> checkout with utah/<name>-fam. OLDER is what pull wrote.
 pull needs requests and eccodes; it reads about 55 GB from NOAA's public bucket and keeps 0.5 MB.
@@ -613,12 +614,41 @@ def after(data, runs, folder):
     return "\n".join(L) + "\n"
 
 
+def live(data, runs):
+    level, _ = o.utah_level(data, runs)
+    fc, have, rows = o.load(data, RECENT), o.reports(data)["CLN"], {}
+    for t in o.totals(fc, level, o.water_factors(data), "CLN"):
+        if t.first < MORNINGS[0]:
+            continue
+        k = slice(t.first - o.MORNINGS[0], t.first - o.MORNINGS[0] + t.n)
+        s, w = (np.array([fc[f, "CLN", t.day][q][k].mean(1) * ar.WATER["CLN"][n] for f, n in o.FAMS.items()]) for q in ("chart", "water"))
+        c = ar.FIT[0] + ar.FIT[1] * s / np.maximum(w, 1e-6) / ar.TRIM["CLN"]                  # a family and morning; fam_total.py goes by 6 hours
+        rows[t.day, t.first, t.n] = t.season, t.warm, float((c * w).sum() / w.sum()) if w.sum() > 0 else 0., o.today(t), o.corrected(t), o.fell(have, t)
+    keep = [(d, m, *v) for (d, m, n), v in rows.items() if v[-1] is not None and bs.half_up(v[3]) >= bs.START_MIN]
+    day, first, _, warm, read, now, chart, y = (np.array(x) for x in zip(*keep))
+    came, dr = (y[:, None] >= LINES).astype(np.float32), p15.Draws(list(day), n=o.DRAWS, seed=o.SEED)
+    for what, t in (("the model's temperature", warm), ("read back from the ratio", read)):
+        start = np.where(t >= o.WARM, now, chart)
+        p, (lo, ml, hi) = chances(start, first), spread(start, first)
+        g, (a, b) = gain(p, chances(now, first), came, dr)
+        print(f"{what}: warm {100 * (t >= o.WARM).mean():.0f}% of {len(y)}; odds score {100 * g:.1f}% lower ({100 * a:.1f} to {100 * b:.1f}); 12/18/24\"+ said {np.round(100 * p.mean(0))} came {np.round(100 * came.mean(0))}; "
+              f"miss {np.abs(ml - y).mean():.2f}\", today's {np.abs(np.floor(now + .5) - y).mean():.2f}\"; over the top {100 * (y > hi).mean():.0f}%, under the bottom {100 * (y < lo).mean():.0f}%")
+    inch = lambda v: np.floor((v[3] if v[2] >= o.WARM else v[4]) + .5)  # noqa: E731
+    pairs = [(v, rows[d + dt.timedelta(days=1), m - 1, n]) for (d, m, n), v in rows.items() if bs.half_up(v[3]) >= bs.START_MIN and (d + dt.timedelta(days=1), m - 1, n) in rows]
+    flip = np.array([(a[2] >= o.WARM) != (b[2] >= o.WARM) for a, b in pairs])
+    new, old = np.array([abs(inch(a) - inch(b)) for a, b in pairs]), np.array([abs(np.floor(a[3] + .5) - np.floor(b[3] + .5)) for a, b in pairs])
+    print(f"a day later: {100 * flip.mean():.1f}% of {len(pairs)} cross the warm line; the number moves {np.median(new):.0f}\" at the median (nine in ten under {np.percentile(new, 90):.0f}\"), today's {np.median(old):.0f} ({np.percentile(old, 90):.0f}); "
+          f"when it crosses {np.median(new[flip]):.0f} ({np.percentile(new[flip], 90):.0f}), today's {np.median(old[flip]):.0f} ({np.percentile(old[flip], 90):.0f})")
+
+
 if __name__ == "__main__":
     a = sys.argv[1:]
     if len(a) >= 3 and a[0] == "pull":
         pull(pathlib.Path(a[1]), pathlib.Path(a[2]), [int(w) for w in a[3:]])
     elif len(a) == 4 and a[0] in ("counts", "trial"):
         globals()[a[0]](*map(pathlib.Path, a[1:]))
+    elif len(a) == 4 and a[0] == "live" and a[3] == "--reviewed":
+        live(*map(pathlib.Path, a[1:3]))
     elif len(a) == 6 and a[0] in ("score", "after") and a[5] == "--reviewed":
         pathlib.Path(a[4]).write_text(globals()[a[0]](*map(pathlib.Path, a[1:4])))
     else:
