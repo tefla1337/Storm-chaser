@@ -49,6 +49,7 @@ if __name__ == "__main__":          # set before our own modules load, so one th
                                                "Name it in Data gaps and push all the same.")
 import app_data as ad  # noqa: E402
 import band_score as bs  # noqa: E402
+import brief_pointer  # noqa: E402
 import brief_visual as bv  # noqa: E402
 import log_answer  # noqa: E402
 import nws_rows  # noqa: E402
@@ -120,14 +121,14 @@ def headings(main):
 
 def brief_done(main):
     """live/states.md or live/overview.md has a section dated after the newest brief: the brief has stopped (after Dec 24 2026), so its old lines are nobody's to fix."""
-    day = max((p.stem for p in main.glob("live/briefs/????-??-??.md")), default="")
+    day = max((p.stem for p in rules_check.brief_files(main)), default="")
     return any(d > day for d, _ in ad.dated(main))
 
 
 def radar(main):
     if brief_done(main):
         return []
-    path = max(main.glob("live/briefs/????-??-??.md"), default=None)
+    path = max(rules_check.brief_files(main), default=None)
     if not path:
         return ["live/briefs: no brief to read"]
     at = f"live/briefs/{path.name}, \"On the radar\""
@@ -449,7 +450,7 @@ def rules(main):
 def problems(main, now=None):
     """Every problem, in the order of the files, named by its path in the repo. A check that stops is a problem of its own, never a pass."""
     main, now, out = pathlib.Path(main).resolve(), now or dt.datetime.now(dt.timezone.utc), []
-    for name, f in (("the radar bullets", radar), ("live/states.md", lambda m: states(m, now)), ("live/forecasts.csv", forecasts), ("live/forecasts.csv", lambda m: labels(m, now)), ("live/decisions.csv", decisions), ("live/timing.csv", timing),
+    for name, f in (("the radar bullets", radar), ("live/briefs/", brief_pointer.problems), ("live/states.md", lambda m: states(m, now)), ("live/forecasts.csv", forecasts), ("live/forecasts.csv", lambda m: labels(m, now)), ("live/decisions.csv", decisions), ("live/timing.csv", timing),
                     ("live/reported.csv", reported), ("live/experts.csv", experts), ("live/updates/", kept), ("the picture", picture), ("the app's data", lambda m: app(m, now)),
                     ("playbook/chase-rules.md", live_trip), ("the scorer", scorer), ("the monthly rules check", rules)):
         try:

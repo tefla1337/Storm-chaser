@@ -15,9 +15,9 @@ a number of ours for every resort live/owed.json says is owed one (owed.py; both
 line; inputs.json; at a GO, an avalanche and a road line for each region (--afternoon: only for a GO with a day after today); an avalanche line for a Tier 1-2 WATCH 0 to 3 days out; a Colorado line per resort on a day its pages showed snow;
 "Blend" where NBM is meant; yesterday's afternoon update (through PRACTICE_END, the last brief's day). --afternoon checks the update.
 
-WITHOUT A BRIEF. From NO_BRIEF_FROM (rules_check.py: Dec 25 2026, one date for both scripts) a day with no live/briefs/<day>.md is read from live/states.md,
-live/overview.md and the newest file in live/updates/ instead (class Updates), at both updates. By date, not by whether a brief was made: before
-it a missing brief is a MISS as ever, and from it on a brief that is there is still checked as one. The last line printed names the edition. The app
+WITHOUT A BRIEF. From NO_BRIEF_FROM (rules_check.py: Dec 25 2026, one date for both scripts) a day is read from live/states.md,
+live/overview.md and the newest file in live/updates/ instead (class Updates), at both updates. By date alone: before it a
+missing brief is a MISS as ever; from it on the file of that name is a standing note (brief_pointer.py), and only words written in it are a MISS. The last line printed names the edition. The app
 draws band, odds, picture and resort lines from the rows, so those checks ask for the rows; every check on rows, calls, files and roads stays.
 Run it after save_update.py: it also asks whether this update was saved, as the files now stand; after a fix run both again.
 In doubt whose amount or whose call words are, it says CHECK BY HAND. Once a later update has written the files, it says so and checks only that this one was saved.
@@ -33,6 +33,7 @@ from collections import Counter
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import band_score as bs  # noqa: E402
+import brief_pointer as bp  # noqa: E402
 import owed as ow  # noqa: E402
 import score_forecasts as sf  # noqa: E402
 import three_way as tw  # noqa: E402
@@ -917,6 +918,9 @@ class Updates(Check):
             self.miss(f'"Blend" {n} time(s): the words say NBM')
         if not self.late() and not (self.main / "live" / "briefs" / f"{self.day}.inputs.json").exists():
             self.miss("no .inputs.json (issue_record.py)")
+        note = self.main / "live" / "briefs" / f"{self.day}.md"
+        if bp.written_in(note):
+            self.miss(bp.changed(note))
         import save_update as su
         y = self.issued - dt.timedelta(1)
         if not self.pm and not any(u["written"] == f"{y}" and u["overview"].get("pm") for u in su.load(self.main, 12)):
@@ -952,7 +956,7 @@ def main(argv=None, now=None):
     a = ap.parse_args(argv)
     no_brief = False
     try:
-        no_brief = a.issued >= NO_BRIEF_FROM and not (pathlib.Path(a.main) / "live" / "briefs" / f"{a.issued}.md").exists()
+        no_brief = a.issued >= NO_BRIEF_FROM
         out = (Updates if no_brief else Check)(a.main, a.issued, a.afternoon, now).run()
     except Exception as e:  # noqa: BLE001
         out = [f"MISS: can't read the files: {e!r}"]
