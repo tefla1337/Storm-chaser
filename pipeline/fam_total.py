@@ -30,8 +30,13 @@ clone of only those files into a temporary folder (as obs.yml does), or a checko
   ensembles' one number (playbook/model-trust.md, "ECMWF and GEFS far apart"; 4" stands for the test's 0.30" of water at about
   13:1). Where a total is a range, a split needs both ends to pass; if only some do, it says so and gives no middle.
   At the five Colorado sites the middle is rounded to a whole inch on the European side.
-- Alta's start (Dec 24 2026): in the same windows, split or not, first morning January 1 to April 10, a middle of 5" or more is printed a tenth higher as the ensembles' one number: on rebuilt past charts
-  those months' reports beat Utah's middle 6 to 6.5 times in 10 (research/backtest.md, "Why our European reads twice Utah's at Alta"; card "Alta's start, January to April"). The families stay as drawn.
+- Alta's start (card "Alta's start: the 15-day chart's middle, but in warm storms"): the ensembles' one number there, in the same windows, split or not. The families stay as drawn. Two ways:
+  - The 15-day chart's, first morning November 18 to April 10, from CHART_FROM on: the middle of its European and American averages, from the newest run both have in snow15/ (keep_runs.py --snow15; app_radar.py made it), at
+    most MAX_AGE_H old. Not used under 5", without such a run, or in a warm storm, where it reads high; a line then says which (research/backtest.md, "Do our odds of a big storm run short?").
+    Warm: WARM or more 400 m above the stake, both families together, averaged by water. The files hold no temperature, so it is read back from each 6 h of the average member's snow over its water: `trim` undone, then
+    app_radar.FIT; in a run's first hours `bend` and its level instead. One ratio there fits two temperatures, and the one at the bend's top (-14.5 C) or warmer is taken: a colder storm isn't warm either way.
+  - Utah's (Dec 24 2026), wherever the chart's isn't used: first morning January 1 to April 10, a middle of 5" or more a tenth higher: on rebuilt past charts
+    those months' reports beat Utah's middle 6 to 6.5 times in 10 (research/backtest.md, "Why our European reads twice Utah's at Alta").
 - A refusal prints its reason on stderr and exits 1: then there is no figure.
 """
 import argparse
@@ -53,7 +58,10 @@ STALE_H = 30      # a daily 00z run is 17 h old at the morning scan and 24 h at 
 MAX_AGE_H = 48
 POST_H = 11       # a run's pictures normally post 11-12 h after its start, sometimes 16 (plumes publish-times.csv, Dec 2026)
 SPLIT_TIMES, SPLIT_IN, SPLIT_DAYS, SPLIT_MORNINGS, SPLIT_END = 1.5, 4.0, (3, 8), (2, 3), 9   # model-trust.md, "ECMWF and GEFS far apart"
-ALTA, RAISE, RAISE_FROM = "CLN", 1.1, 5.0   # model-trust.md, "Alta's start, January to April"
+ALTA, RAISE, RAISE_FROM = "CLN", 1.1, 5.0   # model-trust.md, "Alta's start"; RAISE_FROM is the chart's floor too
+CHART_FROM = dt.date(2027, 1, 4)            # first report morning that can start from the 15-day chart: the New Year's calls before it stay as they were made
+CHART = {"european": "European", "american": "American"}   # snow15/ folders
+WARM = -7.0                                 # C 400 m above the stake
 COLORADO = ("STORM", "CABTP", "SCEC2", "CO070", "SMASS")
 MST = dt.timezone(dt.timedelta(hours=-7))
 CONTRADICTED = ("overlap value above a later own", "falls below an earlier")   # plausible()'s reasons for "not this family's line"
@@ -68,12 +76,13 @@ def run_time(run):
 
 
 def fetch(name, day, into):
-    """Only this site's readings (and Alta's text runs) of day's season branch, checked out in `into`."""
+    """Only this site's readings (at Alta its text runs and the 15-day chart's last days too) of day's season branch, checked out in `into`."""
     branch = nr.season_branch(day).replace("storms-", "runs-", 1)
     url = (nr.js.git("remote", "get-url", "origin") or "").strip()
+    chart = [f"/snow15/{f}/{day + dt.timedelta(days=n):%Y%m%d}*.json" for f in CHART for n in range(-2, 2)] if name == uf.SITES[ALTA] else []
     for cmd in (["clone", "-q", "--depth", "1", "--filter=blob:none", "--no-checkout", "-b", branch, url, str(into)],
                 ["-C", str(into), "sparse-checkout", "set", "--no-cone", f"/utah/{name}-fam/*.json",
-                 f"/utah/{name}-lines/*.json", "/utah/alta/*.json"],
+                 f"/utah/{name}-lines/*.json", "/utah/alta/*.json", *chart],
                 ["-C", str(into), "checkout", "-q"]):
         r = subprocess.run(["git", *cmd], capture_output=True, text=True)
         if r.returncode:
@@ -219,7 +228,7 @@ def middle(r):
 
 
 def alta_start(r, site, first, lead, mornings):
-    """Alta's number to start from (header, Alta's start), or None. first: the date of the first morning."""
+    """Alta's number to start from by Utah's lines (header, Alta's start), or None. first: the date of the first morning."""
     mid = middle(r) if site == ALTA and (1, 1) <= (first.month, first.day) <= (4, 10) and covered_window(lead, mornings) else None
     if not mid or mid[0] < RAISE_FROM:
         return None
@@ -229,8 +238,61 @@ def alta_start(r, site, first, lead, mornings):
             "Quote the families as they are; \"Long cold NW flow at Alta\" still goes first.")
 
 
-def split_check(r, site, lead, mornings, start=None):
-    """The line that says whether the families split, and the middle when they do. lead: days from the run's date to the first morning. start: alta_start()'s line, printed under this one."""
+def warmth(snow, water, trim, bend, every):
+    """C 400 m above the stake for each step of a chart run from the average member's running inches and water (header, Alta's start); a step without water means nothing."""
+    import app_radar as ar      # here and in chart(), so only Alta needs numpy
+    import numpy as np
+    at, times, hours, level = bend
+    ratio = np.diff(snow) / np.maximum(np.diff(water), .001)
+    c = np.linspace(at[times.index(max(times))], ar.FIT[0], 500)          # from the bend's top up to where the ratio runs out: here a warmer step always has a lower ratio
+    made = level * np.exp(np.interp(c, at, np.log(times))) * (c - ar.FIT[0]) / ar.FIT[1]
+    return np.where(np.arange(1, len(snow)) * every <= hours, np.interp(ratio, made[::-1], c[::-1]), ar.FIT[0] + ar.FIT[1] * ratio / trim)
+
+
+def chart(runs, ends, now):
+    """(run, {family: inches}, C 400 m above the stake) between ends in the newest chart run both families have, or None (header, Alta's start)."""
+    import numpy as np
+    for run in sorted((p.stem for p in (runs / "snow15" / "european").glob("*.json")), reverse=True):
+        t0, inches, wet, heat = run_time(run), {}, 0, 0
+        if not 0 <= (now - t0).total_seconds() / 3600 <= MAX_AGE_H:
+            continue
+        try:
+            for f in CHART:
+                j = json.loads((runs / "snow15" / f / f"{run}.json").read_text())
+                snow, water, every = np.mean(j["sum"][ALTA], 0) / 10, np.array(j["water"][ALTA]) / 100, j["every_h"]
+                a, b = (int((t - t0).total_seconds() // 3600 // every) for t in ends)
+                if a < 0:
+                    raise ValueError("it began after the window starts")
+                inches[f], fell = snow[b] - snow[a], np.diff(water)[a:b]
+                wet += fell.sum()
+                heat += (fell * warmth(snow, water, j.get("trim", {}).get(ALTA, 1), j.get("bend", {}).get(ALTA, ([0, 1], [1, 1], 0, 1)), every)[a:b]).sum()
+        except (OSError, ValueError, KeyError, TypeError, IndexError):
+            continue
+        return run, inches, heat / wet if wet > 0 else 0.0
+    return None
+
+
+def chart_start(runs, site, first, lead, mornings, ends, now):
+    """Alta's number to start from by the 15-day chart (header, Alta's start), as (its line, None), or (None, the line that says why not). Neither where the rule doesn't reach."""
+    if site != ALTA or first < CHART_FROM or (4, 10) < (first.month, first.day) < (11, 18) or not covered_window(lead, mornings):
+        return None, None
+    no, got = "The 15-day chart isn't used for Alta's start: ", chart(runs, ends, now)
+    if not got:
+        return None, no + f"no saved run from the last {MAX_AGE_H} h holds these mornings for both the European and the American."
+    run, inches, warm = got[0], got[1], round(got[2], 1)
+    mid, age = round(sum(inches.values()) / 2, 1), (now - run_time(run)).total_seconds() / 3600
+    label = f"{run[8:]}z {run_time(run):%a %-m/%-d} run" + f", STALE, {age:.0f} h old" * (age > STALE_H)
+    if mid < RAISE_FROM:
+        return None, no + f'its middle is {mid:.1f}", under {RAISE_FROM:.0f}" ({label}).'
+    if warm >= WARM:
+        return None, no + f"a warm storm, where it reads high: about {warm:.1f} C 400 m above the stake, and {WARM:.0f} C or warmer counts ({label})."
+    each = " and ".join(f'{n} ({inches[f]:.1f}")' for f, n in CHART.items())
+    return (f"ALTA'S START: {mid:.0f}\", the middle of the 15-day chart's {each} averages for these mornings, split or not ({label}; about {warm:.1f} C 400 m above the stake, not a warm storm). "
+            "Quote Utah's families as they are; \"Long cold NW flow at Alta\" still goes first."), None
+
+
+def split_check(r, site, lead, mornings, start=None, charted=False):
+    """The line that says whether the families split, and the middle when they do. lead: days from the run's date to the first morning. start: Alta's start, printed under this one; charted: it comes from the 15-day chart."""
     e, g = (r[f].get("total") for f in NAMES)
     if not e or not g:
         return "Split check: can't be made, a family has no figure."
@@ -247,7 +309,7 @@ def split_check(r, site, lead, mornings, start=None):
     if lead + mornings - 1 > SPLIT_END:
         return f"Split check: far apart, but the rule stops at the morning {SPLIT_END} days after the run's date. No middle."
     if not all(hits):
-        return "Split check: may be a split, but a range leaves it open. Give both families; " + ("start at Alta's start below, whose middle is a range." if start else "no middle.")
+        return "Split check: may be a split, but a range leaves it open. Give both families; " + ("no middle." if not start else "start at Alta's start below." if charted else "start at Alta's start below, whose middle is a range.")
     lo, hi = ((a + b) / 2 for a, b in zip(e, g))
     if site in COLORADO:
         mid = f'{math.ceil(round(hi, 2)) if e[0] > g[1] else math.floor(round(lo, 2))}" (rounded to the European side, the Colorado lean)'
@@ -311,8 +373,9 @@ def report(runs, site, first, last, now):
                                  + (f"\n    NOTE {r[f]['note']}" if r[f]["note"] else ""))
                 lines.append(f"  For the brief: {brief(r)} ({label} run{', STALE' if age > STALE_H else ''}).")
                 window = (first - t_used.date()).days, (last - first).days + 1
-                start = alta_start(r, site, first, *window)
-                lines += ["  " + x for x in (split_check(r, site, *window, start), start) if x]
+                charted, why = chart_start(runs, site, first, *window, (ends[0], ends[-1]), now)
+                start = charted or alta_start(r, site, first, *window)
+                lines += ["  " + x for x in (split_check(r, site, *window, start, bool(charted)), start, why) if x]
                 lines.append("  Same mornings, earlier runs:")
                 continue
             lines.append(f"    {label}: " + ", ".join(f"{n} {versus(r[f], used[f])}" for f, n in NAMES.items())
