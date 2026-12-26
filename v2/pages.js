@@ -161,8 +161,8 @@ function quality(c, first, last = first) {
     fell = ok ? mean(PLUME.names.map((n) => PLUME.mid(n, t, c))) : 0,
     water = ok ? PLUME.wet(t, c) : 0,
     slr = fell >= 0.5 && water > 0 ? Math.round(fell / water) : 0,
-    noons = {}; // a day's 11 AM and 5 PM steps, averaged
-  for (const f of s.flow || []) if (mtDay(f.t) >= first && mtDay(f.t) <= last && mtHour(f.t) >= 9 && mtHour(f.t) <= 17) (noons[mtDay(f.t)] ??= []).push(f.kt[1]);
+    noons = {}; // a day's 11 AM step: a ski day is about 9 to 1
+  for (const f of s.flow || []) if (mtDay(f.t) >= first && mtDay(f.t) <= last && mtHour(f.t) >= 9 && mtHour(f.t) <= 13) (noons[mtDay(f.t)] ??= []).push(f.kt[1]);
   const v = Object.values(noons).map(mean),
     wind = v.length ? Math.round((Math.max(...v) * 1.151) / 5) * 5 : null;
   return { slr, word: !slr ? "" : slr <= 11 ? "dense" : slr >= 15 ? "light" : "medium", wind };
@@ -176,7 +176,7 @@ function tripGrid(c, first, last) {
   ${Q.some((q) => q.slr) ? `<span class="l">What kind</span>${Q.map((q) => `<span class="q ${q.word}">${q.slr ? `<b>${q.slr}:1</b>${q.word}` : "–"}</span>`).join("")}` : ""}
   <span class="l">Wind that day</span>${Q.map((q) => `<span class="q w${q.wind >= 35 ? " strong" : ""}">${q.wind == null ? "–" : `<b>${q.wind}</b>mph`}</span>`).join("")}</div>`;
 }
-const GRIDKEY = `Filled boxes are our number; outlined boxes are models only. "What kind" is inches of snow to one of water: 11 or less is dense, 15 or more is light, and Alta's usual is 13. Wind is near 10,000 ft; gusts on the ridges run higher.`;
+const GRIDKEY = `Filled boxes are our number; outlined boxes are models only. "What kind" is inches of snow to one of water: 11 or less is dense, 15 or more is light, and Alta's usual is 13. Wind is around 11 AM near 10,000 ft; gusts on the ridges run higher.`;
 /* The one decision that is open: each place's days, what kind of snow and wind they bring, and the case both ways. The words come from the
    update's own trip row (for, against, shoes) once it has them. */
 function choice() {
