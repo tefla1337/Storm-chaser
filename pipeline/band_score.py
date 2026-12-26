@@ -15,7 +15,7 @@ Definitions and reading rules: research/backtest.md, "Likely band and odds, grad
 committed (acb2778) before this script or any result. In short:
 - Pools never pooled: live (from the two updates on, two pools: score_forecasts.py header, "Standing forecast"; `live/forecasts.csv`, source system, ranged rows, verified reports at the primary
   resort), batch 1 (main set only; surprise counted beside) and batch 2 (all 60).
-- A same-day revision (score_forecasts.py header, "Same-day revisions") is not a second live row: the first is graded.
+- A same-day revision (score_forecasts.py header, "Same-day revisions") is not a second live row: the counted one is graded.
 - The shape applies only when 0 < lo < ml < hi; other rows are "n/a" by reason and never graded.
 - Band = ml * (end / ml) ** 0.53, rounded half up; a hit is band low <= report <= band high.
 - Lines 6/12/18 (+24 when hi >= 24), dropped under ml / 2 or over 1.5 * hi; chance = 1 - Phi(z) by side, rounded
@@ -248,7 +248,7 @@ def issued_lines(rows, issued, primary):
     out = []
     today = system_ranged((r for r in rows if (r.get("issued") or "").strip() == issued), ("system", sf.DAY_SOURCE))
     revs = sf.same_day_revisions(today)
-    last_of = {first: i for i, first in revs.items()}   # each revised call's first row -> its last row
+    last_of = {f: max(i, f) for i, f in revs.items()}   # each revised call's counted row -> its last row, which may be the counted one
     for i, r in enumerate(today):
         site = r["site"].strip()
         first, last, _ = sf.snow_window(r)

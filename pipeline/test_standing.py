@@ -348,6 +348,8 @@ with tempfile.TemporaryDirectory() as tmp:
     card = score(t, "extra", OLD + [first, am, pm] + extra, records=[("2027-01-04", "202701041650")])["latest/scorecard.md"]
     check("| Single morning: standing at 7 pm the evening before | 1 |" in card and "| Single morning: issued before 2027-01-03 | 0 |" in card, "single mornings: one a day, the standing one")
     check("n=1: 2.0 vs ours 1.0" in card and "n=1: 2.0 vs NBM 410.0" in card, "an expert row pairs with that day's first row, and the issue record's NBM")
+    card = score(t, "extra_mid", OLD + [first, am, line(4, "mid@10:05", 5, 9), pm] + extra, records=[("2027-01-04", "202701041650")])["latest/scorecard.md"]
+    check("n=1: 2.0 vs ours 1.0" in card, "from the start a /mid row is no /morning row: the day's first row still pairs")
     check("| Snow: blind second forecaster | 1 |" in card, "a blind row counts as before")
 
     # ---- the other readers of the log

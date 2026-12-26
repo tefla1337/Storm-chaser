@@ -99,24 +99,31 @@ rows a group; under that, counts only. A group is a description, never a finding
 season stage and storms.
 
 Same-day revisions (Dec 22 2026). Fixed before any such row could be graded; no real pair was scored to choose it.
-  Key: same issued date, site, source, start, end, snow_from and snow_to. The FIRST row in the file with a key (the
-    morning call, or whichever was logged first) is the one that counts everywhere our rows are counted: water, snow,
-    plot water, confidence, lead, site and version tables, slices, storm counts, waiting and unscorable, and
-    band_score.py's live grade. Why the first: a revision exists only when something moved, so letting it replace the
+  Key: same issued date, site, source, start, end, snow_from and snow_to. One row with a key, the COUNTED row, counts everywhere
+    our rows are counted: water, snow, plot water, confidence, lead, site and version tables, slices, storm counts,
+    waiting and unscorable, and band_score.py's live grade.
+  Which one (Dec 26 2026, before any overnight or morning row existed): the last row whose writer's run is `morning`, if there is one, else the
+    first row in the file, as before. So the number graded stays where it was before the overnight update (about 4:35 am) began: made about 10 am, after
+    the forecasters' posts and the resorts' reports. The lead shifts by the 5 hours between the two at most. A morning update that moved nothing logs no
+    row: the overnight row stays the counted one. From STANDING_START the morning's rows end /mid, not /morning, so there it is the first row again
+    ("Standing forecast" says what still reads this).
+  Why never an afternoon's or a chat's row after it: a revision exists only when something moved, so letting it replace the
     morning row would mix ~24 h and ~12 h leads selectively inside one lead slice.
-  Every later row with the key is a "same-day revision": in none of those counts (scored.csv and scored_snow.csv mark
-    it same_day_revision; the newest-10 tables say "revision"). A first row with a missing number is not replaced by
-    its revision: that call simply has no score. Blind rows: the same rule, but no table.
-  Shown on their own, system snow rows only: one pair per key, the first row against the LAST revision, both with a
-    snow range and scored on the same verified report; absolute errors compared (revision closer, first closer, tie, mean
-    change = revision minus first, below 0 = the revision was closer). Independent storms as in "Slices" below (a pair
-    whose first row is under 3" both ways is in none). Under SLICE_THIN pairs: pairs and storms only. A description at
+  Every other row with the key, the overnight one a morning row replaced included, is a "same-day revision": in none of those counts (scored.csv and
+    scored_snow.csv mark it same_day_revision; the newest-10 tables say "revision"). A counted row with a missing number is not replaced by
+    another: that call simply has no score. Blind rows: the same rule, but no table.
+  Shown on their own, system snow rows only: one pair per key, the counted row against the LAST revision logged after it, both with a
+    snow range and scored on the same verified report; absolute errors compared (revision closer, counted closer, tie, mean
+    change = revision minus counted, below 0 = the revision was closer). An overnight row that a morning one replaced is in no pair. Independent
+    storms as in "Slices" below (a pair whose counted row is under 3" both ways is in none). Under SLICE_THIN pairs: pairs and storms only. A description at
     any count, never a finding: the look revises only when something moved, so the pairs are not a sample of all days.
-  Expert and model pairs: an expert or model row is paired with our FIRST row for the day, site and report mornings
-    ("Pairing" below), for the same reason: a morning expert number is not held against an afternoon number of ours
-    that saw later data. A definition, set without looking at how any pair scores. Limit: an expert row first logged by
-    a later update (from the third update on, most forecasters' posts: the morning one reads them) is also compared with our first number, so there the
-    later data is on the expert's side.
+  Expert and model pairs: an expert or model row is paired with our counted row for the day, site and report mornings (the same choice, whatever
+    its start and end: "Pairing" below), for the same reason: a morning expert number is not held against an afternoon number of ours
+    that saw later data. A definition, set without looking at how any pair scores. Limits, once there are three updates:
+    - Where the morning update logged a row, ours and the posts it read are of the same hour, as before. Where it moved nothing, the pair is with our
+      overnight number: we had read the post and kept ours, but the forecaster had up to 5 hours more of data. The same for a post first read in the afternoon.
+    - `nws` rows are made once a day, by the overnight update, and pair with the same counted row: the morning's where there is one. There up to
+      5 hours more of data is on our side. The rule is one for every source; a pair needs a row of ours that counts.
   Not changed, since each takes one row and counts nothing twice: a storm's final call and system_day_calls (the
     night-before pairing) use the LATEST row. One tie-break did change, in the storm's snow final call: of rows issued the
     same day for the same mornings, the later line now wins for every row. Before, only rows sharing a ledger key did
@@ -178,8 +185,8 @@ revised after review, all before any real row was scored under it. It replaces t
     One still standing at a graded cutoff is graded here too. A storm whose first morning is after the start day has no final call in the old tables.
   First reading: taken on these slices, counted from the start; its questions, their order, 30 rows and 30 storms, and the Apr 30 2027 fallback stay. One row
     a storm and site is few, so it will likely be read on Apr 30, as a description.
-  Elsewhere: band_score.py grades the likely band and 6"+ odds on the same rows, as their own pool. Expert and model rows still pair with our FIRST row
-    of the same issue day, site and mornings; their tables are split at the start too. The same-day pairing (RRFS, HRRR, Blend, ours) counts our
+  Elsewhere: band_score.py grades the likely band and 6"+ odds on the same rows, as their own pool. Expert and model rows still pair with our first row
+    of the same issue day, site and mornings (the counted one of "Same-day revisions"); their tables are split at the start too. The same-day pairing (RRFS, HRRR, Blend, ours) counts our
     rows from the start on only.
   Decision log: not changed by this. The graded call is the last one before the region's cutoff (5:00 am in Colorado), whoever made it. A /5am row is
     never graded, whatever its clock says; the call's line shows that check (kept, switched, cancelled, or a changed word) against the graded call, even
@@ -193,8 +200,9 @@ revised after review, all before any real row was scored under it. It replaces t
 Moved away from NBM (Aybars, Dec 22 2026: DECISIONS.md; fixed before any real row was split by it). Does moving our most
 likely off the NBM's land closer to the report? Snow only.
   Rows: the snow table's "Us vs NBM" pairs on "every row", nothing else: counted system rows (own range and mornings, every
-    morning a verified report, a call's first same-day row; never blind, expert, model or shadow rows) with a frozen NBM
-    snow value. Every issue date, so not the Slices' population.
+    morning a verified report, a call's counted row of "Same-day revisions"; never blind, expert, model or shadow rows) with a frozen NBM
+    snow value. Every issue date, so not the Slices' population. The issue record is made once a day, with the first update: a counted morning row is
+    set against an NBM up to 5 hours older than itself, which leans for us.
     After the standing forecast starts, still these rows by issue date, not the graded ones, and the NBM of that day's issue record, not the 7 pm one.
     From then on only rows of the day's first update count: the record was made for that one.
   Moved: |snow_ml - NBM| is 1" or more AND 20% or more of the NBM's value; else stayed. The two numbers are compared
@@ -728,8 +736,8 @@ steenburgh, linden) or MODEL_SOURCES (opensnow-model) are snow-only:
     and every other row keeps scoring. test_forecast_labels.py's real-log check fails on one.
   - Labels (method, writer) are optional on these rows: blank prints nothing; a given label is checked as usual.
   - Pairing: each expert or model row is paired with the system row with the same issued, site and report
-    mornings (several: the first in file order, since Dec 22 2026; "Same-day revisions" above has why and the
-    limit). The pair counts only when both rows count and both have snow_ml; no later row stands in for the first.
+    mornings (several: the last a `morning` update logged, else the first in file order; "Same-day revisions" above has why and the
+    limits). The pair counts only when both rows count and both have snow_ml; no other row stands in for that one.
     It is not an independent comparison: our same-day brief has usually read the expert's post before it issues
     (SCAN.md Write step 4, "Feedback"), so "we're closer" compares a call made after seeing theirs. The scorecard
     says so.
@@ -823,7 +831,7 @@ inside our `system` window: counting both would count one storm twice.
   Row: start = end = snow_from = snow_to = D, 1 to DAY_MAX_LEAD (3) days after issue; snow_ml, snow_lo and snow_hi set by
     judgment as any amount; water blank; method and writer as ours. A row that breaks this is listed, not scored.
   Scored by score_snow, exactly as a system snow row: stake, verified report, range hit, width, interval score, error,
-    NBM snow, waiting and grace. The first row of a day counts ("Same-day revisions").
+    NBM snow, waiting and grace. One row of a day counts, by the same rule ("Same-day revisions").
   Kept apart: main() takes these rows out before anything else reads the log, and they keep their own files (scores/
     snow_day_ledger.csv, nbm_snow_day_frozen.json, scored_snow_day.csv). So they are in no water score, system tally, slice,
     storm, final call, version line, expert pair, same-day pairing or "no forecast logged" list. band_score.py grades
@@ -1368,18 +1376,21 @@ def call_key(r):
     return (source_of(r),) + tuple((r.get(k) or "").strip() for k in ("issued", "site", "start", "end", "snow_from", "snow_to"))
 
 
-def same_day_revisions(rows):
-    """{index of a later row: index of the first row with its key}, for our rows (system, blind, system-day) only."""
-    first, out = {}, {}
+def counted_rows(rows, key):
+    """{key(row): index of the row that counts}: the last one a `morning` update logged, else the first (header, "Same-day revisions"). A row whose key is None is left out."""
+    out = {}
     for i, r in enumerate(rows):
-        if source_of(r) not in ("system", "blind", DAY_SOURCE):
-            continue
-        k = call_key(r)
-        if k in first:
-            out[i] = first[k]
-        else:
-            first[k] = i
+        k = key(r)
+        if k is not None and (k not in out or run_of(r) == "morning"):
+            out[k] = i
     return out
+
+
+def same_day_revisions(rows):
+    """{index of a row that doesn't count: index of the counted row with its key, before or after it}, for our rows (system, blind, system-day) only."""
+    key = lambda r: call_key(r) if source_of(r) in ("system", "blind", DAY_SOURCE) else None   # noqa: E731
+    counted = counted_rows(rows, key)
+    return {i: counted[k] for i, k in enumerate(map(key, rows)) if k is not None and counted[k] != i}
 
 
 def load_obs(obs_dir):
@@ -1819,7 +1830,7 @@ def score_snow(rows, main_dir, obs_dir, flow_dir, now, water_by_i, tag=""):
         base = {"key": key, "recorded_utc": now.isoformat(timespec="minutes"), "scorer": SCORER,
                 "issued": r["issued"], "site": r["site"], "resort": resort,
                 "snow_from": first.isoformat(), "snow_to": last.isoformat(), "window": how,
-                "source": r.get("source") or "system", **labels(r)}
+                "source": r.get("source") or "system", **labels(rows[revs.get(i, i)])}   # the counted row's, whichever of its call comes first
         daily_s = json.dumps(daily, separators=(",", ":"), sort_keys=True)
         prov_s = json.dumps(prov, separators=(",", ":"), sort_keys=True)
         pw, pw_daily = plot_water(resort, reported, first, last) if obs is not None and resort in water_ok else (None, {})
@@ -1844,7 +1855,7 @@ def score_snow(rows, main_dir, obs_dir, flow_dir, now, water_by_i, tag=""):
             latest[key] = prev = entry
             live = False
         if not live:
-            if i in revs:   # its first row is the one listed
+            if i in revs:   # the counted row is the one listed
                 continue
             if last > today or (today - last).days <= SNOW_GRACE:
                 waiting.append((r, resort, first, last, reason))
@@ -1913,15 +1924,13 @@ def score_snow(rows, main_dir, obs_dir, flow_dir, now, water_by_i, tag=""):
 
 def pair_rows(rows, scored):
     """Pair each expert or model row with the system row for the same issued day, site and report mornings (several:
-    the first in file order). x["pair_err"] = that system row's error, only when both rows count and both have one."""
-    ours = {}
-    for i, r in enumerate(rows):
-        if source_of(r) == "system":
-            try:
-                a, b, _ = snow_window(r)
-            except Exception:
-                continue
-            ours.setdefault((r["issued"], r["site"], a, b), i)
+    the one counted_rows() picks). x["pair_err"] = that system row's error, only when both rows count and both have one."""
+    def key(r):
+        try:
+            return (r["issued"], r["site"], *snow_window(r)[:2]) if source_of(r) == "system" else None
+        except Exception:
+            return None
+    ours = counted_rows(rows, key)
     by_i = {x["_i"]: x for x in scored if source_of(x) == "system"}
     for x in scored:
         if not is_compare(x):
@@ -2088,13 +2097,11 @@ def beside_lines():
 
 def revision_lines(scored, revs, rows):
     """Same-day revisions of our system rows, shown apart from every count (header, "Same-day revisions")."""
-    last = {}   # first row's index -> its last revision's index (file order)
-    for i, f in revs.items():
-        if source_of(rows[i]) == "system":
-            last[f] = i
+    after = {i: f for i, f in revs.items() if i > f and source_of(rows[i]) == "system"}   # not an overnight row that a morning one replaced
+    last = {f: i for i, f in after.items()}   # counted row's index -> its last revision's index (file order)
     if not last:
         return []
-    n = sum(1 for i in revs if source_of(rows[i]) == "system")
+    n = len(after)
     by_i = {x["_i"]: x for x in scored if x["eligible"]}
     pairs = [(by_i[f], by_i[i]) for f, i in last.items() if f in by_i and i in by_i]
     storms = storm_ids([x for x in scored if x["counted"] and source_of(x) == "system"])
@@ -2107,10 +2114,10 @@ def revision_lines(scored, revs, rows):
                  f"{st.mean(ch):+.1f}"]
     return ["", "### Same-day revisions (system rows, snow)",
             f"{n} revised row(s) logged on {len(last)} call(s): same issue day, site, window and report mornings as an earlier "
-            "row. The first row is the one every count here uses; only a storm's final call takes the latest. Each pair "
-            "= the first row and the last revision against the same report. A description, never a finding: a call is revised "
+            "row that counts: the last the morning update logged, else the day's first. Only a storm's final call takes the latest. Each pair "
+            "= the counted row and the last revision against the same report. A description, never a finding: a call is revised "
             f"only when something moved. Under {SLICE_THIN} pairs: counts only.",
-            "| Pairs | Independent storms | Status | Revision closer | First closer | Tie | Mean change in abs err (revision minus first) |",
+            "| Pairs | Independent storms | Status | Revision closer | Counted closer | Tie | Mean change in abs err (revision minus counted) |",
             "|---|---|---|---|---|---|---|",
             f"| {len(pairs)} | {k} | {'thin: counts only' if thin else 'description'} | " + " | ".join(cells) + " |"]
 
@@ -2157,7 +2164,7 @@ def on_average(x):
     return isinstance(x.get("start_mark"), float) and not moved_off(num(x["snow_ml"]), x["start_mark"])
 
 
-def moved_lines(sysrows, rows_in='the rows behind "Us vs NBM snow" on "every row" above (our counted rows, a call\'s first same-day row, with '
+def moved_lines(sysrows, rows_in='the rows behind "Us vs NBM snow" on "every row" above (our counted rows, one a call and issue day, with '
                 "an NBM snow number)"):
     """Did moving off the NBM's snow land closer? Counted system rows in, counts out (header, "Moved away from NBM")."""
     paired = [x for x in sysrows if x["nbm_err"] is not None]
@@ -2390,7 +2397,7 @@ def compare_lines(scored, waiting, unscorable):
            "only; never in our tallies, slices, storms, version lines or the \"no forecast logged\" list. Range hit, width and "
            "interval score use rows with both ends given; \"One end held\" counts rows with one end only (\"6+\": "
            "reported >= 6; \"up to 6\": reported <= 6); error, bias and the pairs use rows with a most likely. "
-           "\"Ours\" = our system row for the same issue day, site and mornings (several: the first logged), when it "
+           "\"Ours\" = our system row for the same issue day, site and mornings (several: the last the morning update logged, else the first), when it "
            "counts. Not an independent comparison: our same-day brief has usually read the expert's post before it "
            "issues, so \"we're closer\" compares a call made after seeing theirs. "
            "NBM = the NBM snow from the snapshot that day's brief read, same mornings (approx.). "
@@ -5127,7 +5134,7 @@ def main():
         latest[e["key"]] = e
     new_entries, points, plumes = [], fcst_points(main_dir), plume_points(main_dir)
 
-    revs = same_day_revisions(rows)   # later rows for one call: scored, never counted (header, "Same-day revisions")
+    revs = same_day_revisions(rows)   # the other rows of one call: scored, never counted (header, "Same-day revisions")
     scored, pending, unscorable, bad_revs = [], 0, [b for b in broken if not is_compare(b[0])], []
     for i, r in enumerate(rows):
         if is_compare(r):   # snow only: no water ledger, frozen NBM water or water score (header)
@@ -5157,7 +5164,7 @@ def main():
                                 or prev["stations"] != " ".join(stations)):
             entry = {"key": key, "revision": 0 if prev is None else int(prev["revision"]) + 1,
                      "recorded_utc": now.isoformat(timespec="minutes"), "scorer": SCORER,
-                     **{k: r[k] for k in ("issued", "site", "start", "end", "source")}, **labels(r),
+                     **{k: r[k] for k in ("issued", "site", "start", "end", "source")}, **labels(rows[revs.get(i, i)]),
                      "obs_water": obs, "stations": " ".join(stations),
                      "daily": json.dumps(daily, separators=(",", ":"), sort_keys=True),
                      "snapshots": f"{snaps[0]}..{snaps[-1]}" if snaps else "",
@@ -5166,7 +5173,7 @@ def main():
             new_entries.append(entry)
             latest[key] = prev = entry
         if prev is None:
-            if i in revs:   # its first row is the one counted
+            if i in revs:   # the counted row is the one listed
                 continue
             if last_day is None or end > last_day:
                 pending += 1

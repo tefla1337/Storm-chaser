@@ -138,7 +138,7 @@ def test_same_day_revision():
     out = b.issued_lines(rows, "2026-12-21", {})
     assert [("[current number" in x) for x in out] == [False, False, False, True], out
     assert [("[replaced later today" in x) for x in out] == [True, False, True, False], out
-    # the live grade reads the first row of the call only
+    # the live grade reads one row of the call only, the first where no morning update logged one
     import json
     import tempfile
     with tempfile.TemporaryDirectory() as t:
@@ -149,6 +149,14 @@ def test_same_day_revision():
         (t / "live" / "reported.csv").write_text("morning,resort,snow_24h,kind,window\n", encoding="utf-8")
         (t / "pipeline" / "obs.json").write_text(json.dumps({"sites": [], "reports": {}}), encoding="utf-8")
         assert [(r["site"], r["ml"]) for r in b.load_live(t)] == [("SMASS", 11.0), ("STORM", 6.0)]
+        # an overnight row, then the morning's: that one is graded, and the newest line is the current number even when it is the graded one
+        by = lambda *runs: [f"{x},opus-5.6/{r}" for x, r in zip([raw[0], raw[2], raw[3]], runs)]
+        for runs, graded in ((("scan", "morning"), 9.0), (("scan", "morning", "afternoon"), 9.0), (("scan", "afternoon"), 11.0)):
+            (t / "live" / "forecasts.csv").write_text("\n".join([",".join(head + ["writer"])] + by(*runs)) + "\n", encoding="utf-8")
+            assert [r["ml"] for r in b.load_live(t)] == [graded], runs
+            out = b.issued_lines(b.read_forecasts(t), "2026-12-21", {})
+            assert ["[current number" in x for x in out] == [False] * (len(runs) - 1) + [True], out
+            assert ["[replaced later today" in x for x in out] == [True] * (len(runs) - 1) + [False], out
 
 
 def test_start_range():
