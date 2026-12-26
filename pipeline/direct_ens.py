@@ -1,19 +1,22 @@
 #!/usr/bin/env python3
 """One ensemble run's water and snow at our sites, member by member, straight from where the run is posted, hours before Open-Meteo or Utah's charts have it.
 
-  python3 pipeline/direct_ens.py 2026122612 OUT.json [--hours 24,30,36] [--from google|aws] [--model ecmwf|gefs]      (needs numpy and pygrib)
+  python3 pipeline/direct_ens.py 2026122612 OUT.json [--hours 24,30,36] [--from google|ecmwf|aws] [--model ecmwf|gefs]      (needs numpy and pygrib)
 A trial (Dec 26 2026): nothing runs it and no number of ours uses it. What it is for, and how its snow compares with Utah's charts: research/PLAN.md section 56.
 
 READ. Every EVERY hours to END (day 10).
 - ECMWF: 50 members from the ensemble file, the 51st, the control, from the single run's (ECMWF posts it there; checked against Open-Meteo's member 0). By byte range, and only the first CUT of each message:
   its rows run from the north pole down and are packed in order, so the start holds our latitudes. cut() rewrites the header for those rows. decode() unpacks twice with different filler after the bytes;
   if any value differs the start was too short, and the whole message is read.
-- American: NOMADS's own box filter, 31 members, a few KB a file. It asks for at most 120 requests a minute, so a run takes ten minutes; Open-Meteo has the 12z American by about 11:45 am MT, so this is a spare.
+- American: NOMADS's own box filter, 31 members, a few KB a file. Its limit was 120 requests a minute when set (NWS Service Change Notice 21-32, 2021), or ten minutes a run, and gefs() keeps no count, so a whole run needs a pause added.
+  A spare: our lanes had each 12z American from Open-Meteo by 12:17 pm MT on Dec 17 to 25 2026.
+- Where from: Google had the 12z to day 10 between 1:13 and 1:21 pm MT on Dec 17 to 26 2026. ECMWF's own server dates it 12:40 pm, but gave 1.3 MB a second. AWS has it at 12:44 and refused nearly every request (SlowDown), one a second too.
 
 FIELDS, the fewest that will do: each member's water and its 700 mb temperature. Utah's ratio (app_maps.UTAH) wants temperature and wind 400 and 2,400 m above the stake: the control's column gives the wind, and how much colder it is
 up there than at 700 mb. Tried on the 06z European and 12z American of Dec 26 2026, ten days, eight sites, against every member's own four levels (Open-Meteo's copy): the average's snow is within 5%, 2.7% at Alta and Jackson, a member's
 usually within 5%, 3% there. Each member's own 700 mb wind too would be 2.5 times the download for a point or two. One run each: past day 7 a control unlike the rest can cost more.
-Size: about 41 MB a step for ECMWF, 1.6 GB a run; with the cut and the lists of messages about 0.7 GB.
+Size: 20 to 21 MB a step for ECMWF, so about 0.85 GB for a run's 41 steps, where whole messages would be about 1.9. Google gave 7 MB a second or more, about two minutes a run, here; not tried on a GitHub runner, and no whole run was read.
+Checked on 7 steps of the 06z of Dec 26 2026 against Open-Meteo's copy, all 51 members at eight sites: water within 0.011" for every member over 24 h, 0.45" the wettest average; snow against the full four levels within about 4% at Alta, Jackson and Targhee. American: one step, the same.
 
 SNOW. {"utah": water times Utah's ratio, "raised": app_radar's water factors and its bend or trim on top}, inches each 6 hours. "raised" is for Alta and Jackson only, the two places that have factors.
 """
@@ -32,7 +35,7 @@ sys.path.insert(0, str(HERE))
 import app_maps as am  # noqa: E402
 import app_radar as ar  # noqa: E402
 
-BASE = {"google": "https://storage.googleapis.com/ecmwf-open-data", "aws": "https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com"}
+BASE = {"ecmwf": "https://data.ecmwf.int/forecasts", "google": "https://storage.googleapis.com/ecmwf-open-data", "aws": "https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com"}
 FILE = "/{d:%Y%m%d}/{d:%H}z/ifs/0p25/{s}/{d:%Y%m%d%H}0000-{h}h-{s}-{t}"
 NOMADS = "https://nomads.ncep.noaa.gov/cgi-bin/filter_gefs_atmos_0p50a.pl"
 END, EVERY = 240, 6
@@ -41,7 +44,7 @@ STEP = {"ecmwf": .25, "gefs": .5}   # degrees
 LEVELS = {"ecmwf": (700, 600, 500, 400), "gefs": (700, 500)}         # the control's column; the American's small files have no 600 or 400
 POINTS = {**am.SITES, **ar.PLACES}  # Alta and Jackson at the 15-day chart's own points, where its water factors belong
 ROWS = int((90 - min(p["lat"] for p in POINTS.values())) / .25) + 2
-WORKERS = {"google": 24, "aws": 6}  # AWS answers SlowDown when asked fast
+WORKERS = {"ecmwf": 8, "google": 24, "aws": 6}  # AWS answers SlowDown when asked fast
 READ = [0]                          # bytes
 
 

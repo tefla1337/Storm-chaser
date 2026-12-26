@@ -4160,6 +4160,7 @@ Utah's amounts come through `fam_total.read_run`, checks and covered lines inclu
 | **No better than the older chart** | anything else |
 
 *Can stand in* only means a trial could be put to Aybars. The live sample gets no reading: it is a handful of runs. Totals overlap and storms are few, so there are no ranges to trust; the counts are the caveat. November and December only. **Built in** `research/direct_snow.py`.
+**Done Dec 26:** read once, "Can stand in for Utah's chart" for both families at both places (`research/backtest.md`, "Our own snow from the model's files, beside Utah's charts"). Changes nothing by itself.
 
 ## Order
 1. Done Dec 15: the archive probe; the Rendezvous Bowl record; the first extraction sample (result and next
@@ -4213,3 +4214,4 @@ Utah's amounts come through `fam_total.read_run`, checks and covered lines inclu
 45. Done Dec 26: §51's regrade of past storms on each version of our method (`research/backtest.md`, "Past storms on each version of our method"): at Alta the tenth from January "Closer on past storms", the 15-day chart's start "No clear difference"; one number for Jackson in all of them. No change; this winter's storms join after the Apr 30 reads (`TODO.md`).
 46. Done Dec 26: §54's test of the app's word for a ski day with new snow counted (`research/backtest.md`, "The app's word for a ski day, once new snow counts"): "a matter of taste", with "great" the one word past accounts bear out; Aybars took it.
 47. Done Dec 26: §55's test of the storm maps' wind at Alta, Snowbird and Jackson on six winters of storms (`research/backtest.md`, "The same at Alta, Snowbird and Jackson"): it stands at all three, and strength goes to "good" at Alta and Jackson.
+48. Done Dec 26: §56's comparison of our own snow, from the model's files, with Utah's charts (`research/backtest.md`, "Our own snow from the model's files, beside Utah's charts"): "Can stand in for Utah's chart" at Alta and Jackson, on 7 to 10 storms of one fall. A trial at an update near 1:20 pm waits for Aybars.
