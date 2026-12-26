@@ -6,9 +6,13 @@ Usage (WORK holds what `pull` saved, or a checkout of research-data's storm-ski/
     storm_ski.py audit  WORK               clocks, gaps, the model against the balloon: no storm, no day score
     storm_ski.py sample WORK UAC_DIR       the 150 days' words, no numbers, in WORK/words.csv
     storm_ski.py words  WORK --reviewed    does the day measure match how it rode? read before anything below
+    storm_ski.py rest   WORK UAC_DIR       the same for every fresh day the sample left, in WORK/rest_words.csv
+    storm_ski.py lead   WORK --reviewed    "cold and calm" 4 or 5 days out against rest_ratings.csv
     storm_ski.py both   WORK --reviewed    Jackson's way of making the checks against Alta's, on Alta's days
     storm_ski.py storms WORK --reviewed    questions 1 to 3
     storm_ski.py ahead  WORK --reviewed    questions 4 to 6
+    storm_ski.py flag   WORK               that test's flag for every ski day, in WORK/cold_calm.csv, and the storms split by it
+    storm_ski.py openings WORK             when Mineral Basin opened on the storm days, from Snowbird's alert posts
     storm_ski.py after  WORK --reviewed    asked after the look, leads only: other lines, chance, flags against how the storm skied, bigger or better
 
 WORK files (raob and gefs as folders of `pull`'s small files, or packed as raob.csv.gz and gefs.csv.gz): alta.csv (branch climo, Collins, 4 am to 4 am, named by its first day), rb_daily.csv (Rendezvous Bowl; else the one in ../rendezvous-bowl), snotel.json (766 and 689, daily), raob/, gefs/, closed.csv.
@@ -321,11 +325,12 @@ def riding(text):
     return [x for x in dict.fromkeys(out) if 15 < len(x) < 500 and SURFACE.search(x) and not NOT.search(x)]
 
 
-def sample(work, uac):
+def sample(work, uac, rest=False):
     days, _ = fresh_days(work)
-    days, order = days[:150], list(range(150))
+    days, name = (days[150:], "rest_words") if rest else (days[:150], "words")
+    order, told = list(range(len(days))), []
     random.Random(3434).shuffle(order)
-    with open(work / "words.csv", "w", newline="") as f, open(work / "words_key.csv", "w", newline="") as k:
+    with open(work / f"{name}.csv", "w", newline="") as f, open(work / f"{name}_key.csv", "w", newline="") as k:
         w, z, n = csv.writer(f), csv.writer(k), 0
         w.writerow(["id", "that_morning", "next_morning"])
         z.writerow(["id", "day"])
@@ -334,7 +339,14 @@ def sample(work, uac):
             n += any(q)
             w.writerow([i, " / ".join(q[0]), " / ".join(q[1])])
             z.writerow([i, days[j]])
-    print(f"150 days, {days and min(days)} to {max(days)}; {n} with any words")
+            if any(q):
+                told.append([i, " / ".join(q[0]), " / ".join(q[1])])
+    if rest:
+        for to, rows in (("rest_read1", told), ("rest_read2", sorted(random.Random(340).sample(told, 60)))):          # one folder a reader, nothing else in it
+            (work / to).mkdir(exist_ok=True)
+            with open(work / to / "words.csv", "w", newline="") as f:
+                csv.writer(f).writerows([["id", "that_morning", "next_morning"], *rows])
+    print(f"{len(days)} days, {min(days)} to {max(days)}; {n} with any words")
 
 
 def outranks(good, score, g):
@@ -346,17 +358,23 @@ def outranks(good, score, g):
     return f"{one(x, y):.0%} (90% {np.nanpercentile(z, 5):.0%} to {np.nanpercentile(z, 95):.0%}; {len(x)} against {len(y)})"
 
 
-def words(work):
-    _, a = fresh_days(work)
-    with open(work / "words_key.csv") as f:
+def ratings(work, name=""):
+    """({row id: ski day}, {row id: the first reader's rating}); prints how the two readers agree."""
+    with open(work / f"{name}words_key.csv") as f:
         key = {r["id"]: dt.date.fromisoformat(r["day"]) for r in csv.DictReader(f)}
     rate = []
     for n in ("ratings.csv", "ratings2.csv"):
-        with open(work / n) as f:
+        with open(work / (name + n)) as f:
             rate.append({r["id"]: float(r["rating"]) for r in csv.DictReader(f) if r["rating"] not in ("", "-")})
     both = [i for i in rate[1] if i in rate[0]]
     x, y = (np.array([r[i] for i in both]) for r in rate)
     print(f"two readers, {len(both)} days: within a point {np.mean(np.abs(x - y) <= 1):.0%}, rank agreement {rank(x, y):.2f}")
+    return key, rate
+
+
+def words(work):
+    _, a = fresh_days(work)
+    key, rate = ratings(work)
     days, score, g = [a.day(key[i]) for i in rate[0]], np.array(list(rate[0].values())), np.random.default_rng(34)
     print(f"{len(score)} rated days: {collections.Counter(score)}")
     print("a good day outranks another fresh day:", outranks(np.array([d["good"] for d in days]), score, g))
@@ -623,6 +641,87 @@ def ahead(work):
         print(f"     {pair[0]} or {pair[1]} days, {len(x)} start dates from either list: Alta {x[:, 1].mean():.2f}, Jackson {x[:, 2].mean():.2f}, the forecast's pick {x[:, 3].mean():.2f}, the better {x[:, 4].mean():.2f}; pick over always Alta {m:+.2f} (90% {lo:+.2f} to {hi:+.2f}); chose Jackson {x[:, 5].mean():.0%}")
 
 
+# ---- the lead's one test ----
+def cold_calm(A, d, pair):
+    """(warmth of the water in the 48 hours to the morning of d, wind that day, snow on the two mornings) as the run `pair` days before saw them."""
+    r = run_for(A.runs, d, pair)
+    if r is None:
+        return None
+    f, h = [x for x in (A.fall(r, d - k * D1) for k in range(2)) if x and x[0] > 0], (d - r).days * 24
+    t = np.average([x[1] for x in f], weights=[x[0] for x in f]) if f else A.air(r, h)[0]
+    return t, np.mean([A.air(r, q)[1] for q in (h, h + 12, h + 24)]), sum(x[0] * x[2] for x in f) / 25.4
+
+
+def paired(flag, score, w, g, other=None, n=2000):
+    """Share of pairs in which the flagged day rates higher (less the same for `other`) and its 90% range with whole winters redrawn."""
+    def one(i, k):
+        a, b = score[i][k[i]], score[i][~k[i]]
+        return ((a[:, None] > b).mean() + (a[:, None] == b).mean() / 2) if len(a) and len(b) else np.nan
+    f = (lambda i: one(i, flag)) if other is None else (lambda i: one(i, flag) - one(i, other))
+    ys = np.unique(w)
+    z = [f(np.concatenate([np.flatnonzero(w == y) for y in g.choice(ys, len(ys))])) for _ in range(n)]
+    return f(np.arange(len(w))), np.nanpercentile(z, 5), np.nanpercentile(z, 95)
+
+
+def lead(work, name="rest_"):
+    key, rate = ratings(work, name)
+    a = Place(work, "CLN")
+    A, g = Ahead(a), np.random.default_rng(34)
+    seen = {d + k * D1 for d in fresh_days(work)[0][:150] for k in (-1, 0, 1)} if name else set()
+    for pair in LEADS[1:2] + LEADS[:1] + LEADS[2:]:
+        q = [(c, s, winter(key[i]), key[i] not in seen) for i, s in rate[0].items() if (c := cold_calm(A, key[i], pair))]
+        (t, kt, snow), score, w = np.array([x[0] for x in q]).T, np.array([x[1] for x in q]), np.array([x[2] for x in q])
+        apart = np.array([x[3] for x in q])
+        deep = snow > np.median(snow)
+        print(f"{pair[0]} or {pair[1]} days, {len(q)} rated days, {len(set(w))} winters" + (" (the test)" if pair == LEADS[1] else ""))
+        main = (t <= WARM) & (kt < 20)
+        for label, k in (("cold and calm, 20 kt", main), ("cold and calm, 25 kt", (t <= WARM) & (kt < WIND)), ("cold alone", t <= WARM), ("under 20 kt alone", kt < 20), ("more forecast snow than the middle day", deep)):
+            print(f"   {label} ({k.sum()} against {(~k).sum()}): " + "{:.0%} (90% {:.0%} to {:.0%})".format(*paired(k, score, w, g)))
+        print("   20 kt less forecast snow: {:+.0%} (90% {:+.0%} to {:+.0%})".format(*paired(main, score, w, g, deep)))
+        for era, i in (("to 2018-19", w <= 2018), ("since", w > 2018), ("not next to a day already read", apart)):
+            print(f"   {era}: {paired(main[i], score[i], w[i], g, n=1)[0]:.0%} ({main[i].sum()} against {(~main[i]).sum()})")
+        won = [(np.sign(score[i][:, None] - score[~i])) for i in (main, deep)]
+        print("   the pairs one by one, higher / level / lower: " + "; ".join(f"{label} {(z > 0).mean():.0%} / {(z == 0).mean():.0%} / {(z < 0).mean():.0%}" for label, z in zip(("cold and calm", "more forecast snow"), won)))
+        days = [key[i] for i in rate[0] if cold_calm(A, key[i], pair)]
+        print("   by winter, share (rated days, runs of days five or more apart): " + ", ".join(f"{y}-{(y + 1) % 100:02d} {paired(main[k], score[k], w[k], g, n=1)[0]:.0%} ({len(z)}, {1 + sum(b - a >= 5 * D1 for a, b in zip(z, z[1:]))})"
+              for y in sorted(set(w)) for k in [w == y] for z in [sorted(d for d in days if winter(d) == y)]))
+        month = np.array([key[i].month for i in rate[0] if cold_calm(A, key[i], pair)])          # after the look: more than the calendar?
+        got = [(score[i] > score[j]) + (score[i] == score[j]) / 2 for i in np.flatnonzero(main) for j in np.flatnonzero(~main) if month[i] == month[j]]
+        print(f"   pairs in the same calendar month: {np.mean(got):.0%} of {len(got)}; called cold and calm by month " + str({int(m): pct(int(main[month == m].sum()), int((month == m).sum())) for m in (11, 12, 1, 2, 3, 4)}))
+        print(f"   rated 4 or 5: {pct(int((score[main] >= 4).sum()), int(main.sum()))} of cold and calm, {pct(int((score[~main] >= 4).sum()), int((~main).sum()))} of the rest")
+
+
+def flag(work):
+    """The tested flag for every ski day, in WORK/cold_calm.csv, and Alta's storms by how many of their four judged days one run called cold and calm."""
+    with open(work / "cold_calm.csv", "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow("place,ski_day,lead,run,water_temp_c,wind_kt,forecast_snow_in,cold_calm_20kt,cold_calm_25kt".split(","))
+        for place in PLACES:
+            a = Place(work, place)
+            A = Ahead(a)
+            for d in sorted({r + L * D1 for r in a.runs for L in range(2, 8)}):
+                for lo, hi in LEADS if season(d) else ():
+                    if x := cold_calm(A, d, (lo, hi)):
+                        t, kt, snow = x
+                        w.writerow([place, d, f"{lo}-{hi}", run_for(a.runs, d, (lo, hi)), f"{t:.1f}", f"{kt:.0f}", f"{snow:.1f}", int(t <= WARM and kt < 20), int(t <= WARM and kt < WIND)])
+    g = np.random.default_rng(34)
+    for place in PLACES:
+        a, S, _ = table(work, place, set())
+        A = Ahead(a)
+        for pair in LEADS[:2]:
+            for line in (20, WIND):
+                q = []
+                for s in S:
+                    r = run_for(a.runs, s["d"], pair)
+                    v = [cold_calm(A, s["d"] + k * D1, ((s["d"] - r).days + k,)) for k in range(4)] if r else [None]
+                    if None not in v:
+                        q.append((s, sum(t <= WARM and kt < line for t, kt, _ in v)))
+                print(f"{place} {pair[0]} or {pair[1]} days, {line} kt, {len(q)} storms: skied well, by days called cold and calm: " + ", ".join(f"{n}: {pct(sum(s['good'] >= 2 for s, k in q if k == n), sum(k == n for _, k in q))}" for n in range(5)))
+                for label, test in ("2 or more", lambda k: k >= 2), ("fewer", lambda k: k < 2):
+                    z = [s for s, k in q if test(k)]
+                    print(f"   {label}: skied well {share([s['good'] >= 2 for s in z], [s['winter'] for s in z], g)}, disappointed {sum(s['good'] == 0 for s in z)}, {np.mean([s['good'] for s in z]):.2f} good days, {np.mean([s['snow'] for s in z]):.0f} inches")
+
+
 # ---- after the look ----
 def share(ok, w, g):
     m, lo, hi = by_winter(ok, w, g)
@@ -726,6 +825,29 @@ def after(work):
               + "the first pick over always Alta {:+.2f} (90% {:+.2f} to {:+.2f})".format(*by_winter(q[:, 3] - q[:, 1], q[:, 0], g)) + ", over always Jackson {:+.2f} ({:+.2f} to {:+.2f})".format(*by_winter(q[:, 3] - q[:, 2], q[:, 0], g)) + ", over more snow {:+.2f} ({:+.2f} to {:+.2f})".format(*by_winter(q[:, 3] - q[:, 6], q[:, 0], g)))
 
 
+# ---- openings ----
+def openings(work):
+    """When Snowbird's alert posts had Mineral Basin open on each judged day of Alta's storms from 2017-18 (mineral.csv; a day not in it had no post)."""
+    post = {r["date"]: r for r in csv.DictReader(open(work / "mineral.csv"))}
+    span = ("by 11 am", "11 am to 1 pm", "after 1 pm", "open, hour not posted", "delayed or on hold, no opening posted", "shut all day")
+
+    def when(d):
+        r = post.get(d.isoformat())
+        if r is None:
+            return "no post"
+        if r["status"] != "open":
+            return {"held": span[4], "shut": span[5]}.get(r["status"], r["status"])
+        return span[3] if not r["open_mt"] else span[0] if r["open_mt"] <= "11:00" else span[1] if r["open_mt"] <= "13:00" else span[2]
+
+    storms = [r for r in csv.DictReader(open(work / "storms.csv")) if r["place"] == "CLN" and r["first_ski_day"] > "2017-07"]
+    for name, S in ("all", storms), ("posted nearly every day, Jan 15 2018 to Mar 14 2020", [r for r in storms if "2018-01-15" <= r["first_ski_day"] <= "2020-03-11"]):
+        rows = [(k + 1, r["days"][k], when(dt.date.fromisoformat(r["first_ski_day"]) + k * D1)) for r in S for k in range(4)]
+        print(f"{name}: {len(S)} storms, {len(rows)} judged days: {dict(collections.Counter(r[2] for r in rows))}")
+        for label, pick in [(f"day {k}", lambda r, k=k: r[0] == k) for k in (1, 2, 3, 4)] + [("good days", lambda r: r[1] == "g"), ("other judged days", lambda r: r[1] != "g"), ("all", lambda r: True)]:
+            c = collections.Counter(r[2] for r in rows if pick(r))
+            print(f"   {label}, {sum(c[x] for x in span)} with a post ({c['no post']} without): " + ", ".join(f"{x} {c[x]}" for x in span if c[x]))
+
+
 PLACES = ("CLN", "JHRV")
 
 if __name__ == "__main__":
@@ -736,7 +858,13 @@ if __name__ == "__main__":
         audit(work)
     elif cmd == "sample":
         sample(work, pathlib.Path(sys.argv[3]))
+    elif cmd == "rest":
+        sample(work, pathlib.Path(sys.argv[3]), True)
+    elif cmd == "flag":
+        flag(work)
+    elif cmd == "openings":
+        openings(work)
     elif "--reviewed" not in sys.argv:
         sys.exit("the rules are read first: add --reviewed once section 34 is reviewed and, for all but words, the words test is in")
     else:
-        {"words": words, "both": both, "storms": report, "ahead": ahead, "after": after}[cmd](work)
+        {"words": words, "both": both, "storms": report, "ahead": ahead, "after": after, "lead": lead}[cmd](work)
