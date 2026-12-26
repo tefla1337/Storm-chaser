@@ -52,6 +52,7 @@ RESORTS = {"Alta": (40.577, -111.638, 9662, "Utah"), "Snowbird": (40.567, -111.6
            "Steamboat": (40.4595, -106.7745, 9080, "Colorado"), "Winter Park": (39.87293, -105.786, 10350, "Colorado"), "Arapahoe Basin": (39.6287, -105.87581, 11500, "Colorado"),
            "Copper Mountain": (39.47859, -106.16511, 11250, "Colorado"), "Aspen Snowmass": (39.19, -106.95, 10610, "Colorado"), "Aspen Highlands": (39.17, -106.86, 11600, "Colorado")}
 CHART = {"Alta": "CLN", "Jackson Hole": "JHRV"}      # the two with a line on the 15-day chart (app_radar.raised)
+ONE = {"CLN": 2.15, "JHRV": 1.24}  # app_radar.ONE when this was read (Dec 26 2026); Jackson's has been raised since
 
 
 # ---------- grids ----------
@@ -219,7 +220,7 @@ def shown(data, season, level=True):
         if r in CHART:      # the 15-day chart's line for the same water: in a run's first 84 hours, and after them
             c = CHART[r]
             near = ar.NEAR.get(c, (0, ar.TRIM[c]))[1]
-            out[r] |= {"chart": (half * by["utah"] * ar.bend(c, ar.FIT[0] + ar.FIT[1] * by["utah"])).sum(1) * near * ar.ONE[c], "chart, later": out[r]["utah"] * ar.TRIM[c] * ar.ONE[c]}
+            out[r] |= {"chart": (half * by["utah"] * ar.bend(c, ar.FIT[0] + ar.FIT[1] * by["utah"])).sum(1) * near * ONE[c], "chart, later": out[r]["utah"] * ar.TRIM[c] * ONE[c]}
     if season in BUILD and level:
         for r, by in levels(data).items():
             for k, x in by.items():
