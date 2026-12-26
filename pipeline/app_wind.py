@@ -118,12 +118,12 @@ def tried(run, f, failed):
         return None
 
 
-def hour(k, t, x, before):
-    """One hour at one mountain. before: the hour before it, None when that could not be read (then the snow isn't known), {} for the run's first."""
+def hour(k, t, x, before, by=None):
+    """One hour at one mountain. by: a factor other than its own. before: the hour before it, None when that could not be read (then the snow isn't known), {} for the run's first."""
     p = TOPS[k]
     mph, way = wind(x["u"][k + WIND], x["v"][k + WIND], POINTS[k + WIND]["lon"])
     snow = None if before is None else max(0.0, x["snow"][k] - (before["snow"][k] if before else 0)) * 39.3701
-    return {"t": am.iso(t), "dir": round(way) % 360, "mph": round(mph * p["by"]), "snow": None if snow is None else round(snow, 2),
+    return {"t": am.iso(t), "dir": round(way) % 360, "mph": round(mph * (by or p["by"])), "snow": None if snow is None else round(snow, 2),
             "sun": round(x["sun"][k]), "temp": round((x["temp"][k] - 273.15) * 1.8 + 32 - 3.6 * (p["ft"] - p["ground"]) / 1000)}
 
 
