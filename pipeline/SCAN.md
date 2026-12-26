@@ -401,7 +401,7 @@ Take the first line whose whole test the state's detail meets, from the top; the
 **A near trip window needs a call (Tier 1–2).** At both updates: a Tier 1 or 2 window that we tell him to hold a bed or dates for, or that has a decide-by date, always carries GO, WATCH or SKIP once its first ski day is 6 days away or less, counted from today. With the call come its `call` row, its `live/` log (WATCH or higher) and its verify line, as below. This rule says a call must be stated, never which one.
 - **More than 6 days away:** a heads-up needs no call.
 - **"(Tier 1 heads-up)"** is a label, not a call. It may stay; the call goes after the colon.
-- **Two states:** one bullet with one call, and a `call` row, log and verify line for each state it names.
+- **Two states:** one bullet with one call, and a `call` row, log and verify line for each state it names. When he or we pick one, or drop one, the same commit gives the state left out its own `call` row for the same days, the note naming the pick: SKIP at the same tier, unless its own call still stands (then it gets its own bullet). Its log records that and closes at its verification, on its verify line, as after any SKIP.
 - **A window he has ruled out** needs none. If it is still listed, say "ruled out", with no bed to hold and no decide-by date.
 
 **A storm reaching WATCH, or a change to an open call:** open or update its `live/<region>-<date>.md` from `live/_template.md` before the storm.

@@ -20,7 +20,8 @@ live/overview.md and the newest file in live/updates/ instead (class Updates), a
 missing brief is a MISS as ever; from it on the file of that name is a standing note (brief_pointer.py), and only words written in it are a MISS. The last line printed names the edition. The app
 draws band, odds, picture and resort lines from the rows, so those checks ask for the rows; every check on rows, calls, files and roads stays.
 Run it after save_update.py: it also asks whether this update was saved, as the files now stand; after a fix run both again.
-A Tier 1-2 window of "Ahead" with a bed or dates to hold or a decide-by day, 6 days away or less, needs a call (near_windows).
+A Tier 1-2 window of "Ahead" with a bed or dates to hold or a decide-by day, 6 days away or less, needs a call (near_windows);
+a state left out of a two-state trip needs its own row (left_open).
 In doubt whose amount or whose call words are, it says CHECK BY HAND. Once a later update has written the files, it says so and checks only that this one was saved.
 """
 import argparse
@@ -73,11 +74,15 @@ PLAIN = re.compile(r"(?:Mon|Tues?|Wed(?:nes)?|Thu(?:rs)?|Fri|Sat(?:ur)?|Sun)(?:d
                    r"The|It|About|Most|MT|Hole|Springs")
 # The near-trip-window check (Updates.near_windows): a Tier 1 or 2 label, however it is put ("Tier 2 (or Tier 1)", "Tier 1 or 2 heads-up"); a bed or dates to
 # hold; a decide-by day; and what, in front of either in its clause or inside it, leaves it in doubt
-TRIP = re.compile(r"\bTier\s*(?:3\s*(?:or|/|–|-)\s*)?[12]\b", re.I)
+TRIP = re.compile(r"\bTiers?[\s-]*(?:3\s*(?:or|/|–|-)\s*)?[12]\b", re.I)
 NEAR_DAYS = 6
 BED = r"\b(?:beds?|rooms?|lodging|cabin|nights|dates)\b"
 HOLD = re.compile(rf'\b(?:hold|holding|book|booking|reserve|reserving)\b[^.;"]{{0,60}}?{BED}|{BED}[^.;"]{{0,120}}?\b(?:hold|holding|book|booking|reserve|reserving)\b', re.I)
-DECIDE = re.compile(r"\bdecide\b[^.;]{0,40}?\b(?:(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)[a-z]*|(?:" + "|".join(MONTHS) + r")[a-z]*|\d+/\d+|today|tonight|tomorrow)\b", re.I)
+A_DAY = r"[^.;]{0,40}?\b(?:(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)[a-z]*|(?:" + "|".join(MONTHS) + r")[a-z]*|\d+/\d+|today|tonight|tomorrow)\b"
+DECIDE = re.compile(r"\bdecide\b" + A_DAY, re.I)
+# ... the same said more loosely, so only ever by hand; and a bed or dates to let go of, anywhere in the sentence
+SOFT = re.compile(r"\bdecide (?:by|before)\b|\b(?:decision|make the call)\b" + A_DAY + r"|\bkeep\b[^.;]{0,30}\b(?:dates|nights|days|weekend|calendar)\b[^.;]{0,20}\b(?:free|open|clear)\b", re.I)
+LET_GO = re.compile(r"\b(?:cancel|release)\s+(?:the|your|that|any|both|it)\b|\bwere holding\b", re.I)
 DOUBT = re.compile(r"\b(?:no|not|never|nothing|without|if|unless|once|too early)\b|n['’]t\b", re.I)
 CENTER = {"Colorado": "CAIC|Colorado Avalanche", "Utah": "UAC|Utah Avalanche", "Jackson": "Bridger-Teton|BTAC"}
 CENTERS = re.compile("|".join(CENTER.values()))
@@ -142,7 +147,7 @@ def regions_in(text):
 
 def days_of(text, issued):
     """The days named by the one date or date range in text, or None when there isn't exactly one."""
-    found = list(DATES.finditer(text))
+    found = list(DATES.finditer(re.sub(r"\bTiers?[\s-]*\d\s*/\s*\d\b", "", text)))      # "Tier 1/2" is no date
     if len(found) != 1:
         return None
     m1, d1, mm1, dd1, m2, d2, mm2, dd2 = found[0].groups()
@@ -891,7 +896,8 @@ class Updates(Check):
             sure, maybe = [], ["heads-up"] if re.search(r"\bheads[- ]up\b", b, re.I) else []
             for s in re.split(r"(?<=[.!?])\s+", norm(b)):
                 for m in filter(None, (HOLD.search(s), DECIDE.search(s))):
-                    (maybe if DOUBT.search(re.split(r"[,;:—]", s[:m.start()])[-1] + m[0]) else sure).append(m[0])
+                    (maybe if LET_GO.search(s) or DOUBT.search(re.split(r"[,;:—]", s[:m.start()])[-1] + m[0]) else sure).append(m[0])
+                maybe += [m[0] for m in [SOFT.search(s)] if m]
             if not sure and not maybe:
                 continue
             label, days = f'{self.listed} "{head.strip(" .")}"', days_of(head, self.issued)
@@ -913,9 +919,23 @@ class Updates(Check):
             else:
                 self.hand(f'{label}: {when}, {need}, if we ask him to hold a bed or dates, or give a decide-by date (read: "{maybe[-1]}")')
 
+    def left_open(self):
+        """SCAN.md Write step 3, "Two states": "Ahead" lists a trip window, and another state's Tier 1-2 GO or WATCH row still holds the same days with no
+        bullet there for it. A bullet whose dates can't be read counts as listing its state."""
+        heads = [norm(m[1]) for m in (re.search(r"\*\*(.+?)\*\*", b, re.S) for b in blocks(self.radar)) if m]
+        listed = [(h, regions_in(h), days_of(h, self.issued)) for h in heads]
+        for h, reg, ds in listed:
+            ds = [x for x in ds or [] if x >= self.issued + dt.timedelta(self.pm)]
+            for r in REGIONS if ds and reg and TRIP.search(h) else ():
+                c = next((c for c in (self.standing(r, x) for x in ds) if c and c["tier"] in ("1", "2") and c["call"] != "SKIP"), None)
+                if c and not any(r in reg2 and (not d2 or set(d2) & set(ds)) for _, reg2, d2 in listed):
+                    self.hand(f'{self.listed} "{h.strip(" .")}": live/decisions.csv still has {c["call"]} for {r} {c["ski_from"]}..{c["ski_to"]}, and no bullet lists it. '
+                              "Dropped? Then it needs its own row, SKIP at the same tier (SCAN.md Write step 3)")
+
     def decisions(self):
         self.radar_calls()
         self.near_windows()
+        self.left_open()
         found = []
         for where, r, t in self.loud():
             for b in blocks(self.settled(t)):

@@ -1040,6 +1040,7 @@ def near(bullet, day="2026-12-25", pm=False, log=""):
         c = bc.Updates(t, day, pm, now=mt(day, "18:00"))
         c.radar_calls()
         c.near_windows()
+        c.left_open()
         return c.out
 
 
@@ -1061,17 +1062,33 @@ def test_near_trip_window_needs_a_call():
 
 def test_near_trip_window_whose_words():
     head = "- **Dec 31 – Jan 3 · Alta (Tier 2 (or Tier 1)).** "
-    for tier in ("Tier 2 (or Tier 1)", "Tier 1 or 2 heads-up", "Tier 2", "Tier 3 or 2"):
+    for tier in ("Tier 2 (or Tier 1)", "Tier 1 or 2 heads-up", "Tier 2", "Tier 3 or 2", "Tier 1/2", "Tiers 1–2", "Tier-1"):
         assert near(NEW_YEAR.replace("Tier 1 heads-up", tier))[0].startswith("MISS"), tier
     assert near(NEW_YEAR.replace("Tier 1 heads-up", "Tier 3")) == []
     for x in ("Decide around Thursday.", "Hold a bed that cancels free.", "No number yet, and I decide by 12/27.", "Worth holding the dates."):
         assert near(head + x)[0].startswith("MISS"), x
-    for x in ("A heads-up only.", "No need to hold a bed yet.", "If the runs hold a bed is worth booking.", "Too early to decide by Sunday.", "Decide Sunday. You ruled it out."):
+    for x in ("A heads-up only.", "No need to hold a bed yet.", "If the runs hold a bed is worth booking.", "Too early to decide by Sunday.", "Decide Sunday. You ruled it out.",
+              "Decide by the 27th.", "Decide by the weekend.", "Decision Sunday 12/27.", "Make the call Sunday.", "Keep the dates free.",
+              "Cancel the bed you were holding.", "Release the dates you hold.", "You are holding a bed: cancel it now.", "The dates you were holding are free again."):
         out = near(head + x)
         assert len(out) == 1 and out[0].startswith("CHECK BY HAND"), (x, out)
-    for x in ("Quiet so far.", "I'm holding 10\" over the four mornings.", "The deep snow comes last."):
+    for x in ("Quiet so far.", "I'm holding 10\" over the four mornings.", "The deep snow comes last.", "The models decide little.", "Keep the soft snow in mind."):
         assert near(head + x) == [], x
     assert "no one date or range" in near(head.replace("Dec 31 – Jan 3", "New Year's") + "Decide Sunday.")[0]
+
+
+def test_a_state_left_out_of_a_two_state_trip():
+    alta = NEW_YEAR.replace("Alta, or Jackson (Tier 1 heads-up).", "Alta (Tier 1): GO.")
+    was = call_row() + call_row("Jackson", "JHRV")
+    go = was + call_row(call="GO")
+    out = near(alta, log=go)
+    assert len(out) == 1 and out[0].startswith("CHECK BY HAND") and "still has WATCH for Jackson 2026-12-31..2027-01-03" in out[0], out
+    assert near(alta, log=go + call_row("Jackson", "JHRV", "SKIP")) == []                               # closed
+    assert len(near(alta, log=go + call_row("Jackson", "JHRV", "SKIP", b="2027-01-02"))) == 1           # one day left over
+    assert near(alta + "- **Jan 1–3 · Jackson (Tier 1): WATCH.** Its own trip.\n", log=go) == []         # listed in its own right
+    assert near(alta, log=call_row(call="GO") + call_row("Jackson", "JHRV", a="2027-01-05", b="2027-01-06")) == []      # another window
+    assert near(alta, log=call_row(call="GO") + call_row("Colorado", "STORM", tier=3)) == []            # a day trip
+    assert sum("still has WATCH for Jackson" in x for x in near(alta.replace("GO", "SKIP"), log=was)) == 1
 
 
 def test_near_trip_window_with_a_call():
