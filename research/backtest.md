@@ -5103,3 +5103,54 @@ They were the storm with the most snow at Copper in mostly southwest wind, and t
 - **From mid-morning to 4 pm the maps still blow too hard at Copper** (1.18 on all days, 1.26 in storms). A separate daytime factor cut the storm miss by 8%, under the bar.
 
 **Limits.** HRRR chose the storm hours, so storms it missed aren't here. Berthoud Pass lost 39 storm days, windier ones by the page (32 mph against 25), Highlands 62 and Snowmass 37. A-Basin's and Highlands' stations are the ones the new factors are for, so a good score says the wind is right at the station. The turn has hard edges: a wind that swings from 247 to 248 degrees jumps 46 on the page. Alta, Snowbird and Jackson were not read. After the change, hours an earlier run already gave keep the old wind until the evening.
+
+## Past storms on each version of our method (PLAN §51; Dec 26 2026)
+
+**For Aybars: nothing changes in a forecast today.** You asked to be able to go back and regrade past storms when the method changes. This is that table, for our computed storm total at Alta and Jackson. The next time a change to that number is put to you, the ask can say how past storms came out on it.
+**At Alta, the tenth we added from January reads "Closer on past storms". Starting from the 15-day chart reads "No clear difference".** Jackson's number has been the same in every version.
+
+Six winters, 2020-21 to 2025-26: totals of 2 or 3 mornings, first due 3 to 8 days out, inches at the Collins stake and Rendezvous Bowl. A total counts when its two raw forecasts average 6"+, so every version is graded on the same ones. "Storms" are the most that can be picked at least five days apart; many totals share one. Rules and code were reviewed and fixed before the one run (a697e8f). In brackets: 95%, for these winters only.
+- **plain:** the middle of Utah's two lines, standing in for everything up to `m12`.
+- **`m13`:** at Alta a tenth more from January 1 to April 10.
+- **`m14`,** the newest: at Alta the middle of the 15-day chart's two averages, but in warm storms.
+
+**The three readings, Alta** (3,962 totals, 131 storms)
+
+| | Reading | Average miss, newer less older | Winters closer | Another number on |
+|---|---|---|---|---|
+| **`m13` against plain** | **Closer on past storms** | -0.26" (-0.40 to -0.12) | 5 of 6 | 2,924 totals, 92 storms |
+| **`m14` against `m13`** | **No clear difference** | -0.04" (-0.36 to +0.30) | 3 of 6 | 3,634, 126 |
+| **`m14` against plain** | **No clear difference** | -0.30" (-0.73 to +0.14) | 4 of 6 | 3,791, 128 |
+
+- **"Closer" is not proof: the rule was chosen on these winters.** It is a quarter of an inch on a 7" miss. On invented reports a word came up about 1 time in 6 with nothing behind it, and a real change the size of the tenth got its word about 1 time in 7. So it is a lean, not a finding, and lifts no rule card.
+- **"No clear difference" doesn't clear the chart's start:** on invented reports a change as big as the tenth gets this 4 times in 5, and one as big as the chart's start about half the time or more.
+
+**All storms, by version** (everything from here on is a description)
+
+| | Totals / storms | Average miss | Forecast over what fell | Over the top of the range | 12"+, said / came | Totals with a range |
+|---|---|---|---|---|---|---|
+| **Alta**, plain | 3,962 / 131 | 7.37" | 0.75 | 17% | 43% / 57% | 3,245 |
+| **Alta**, `m13` | 3,962 / 131 | 7.11" | 0.81 | 15% | 46% / 57% | 3,245 |
+| **Alta**, `m14` | 3,962 / 131 | 7.07" | 0.96 | 10% | 54% / 57% | 3,245 |
+| **Jackson**, all versions | 3,262 / 125 | 5.65" | 0.82 | 10% | 38% / 46% | 2,669 |
+
+- **At Alta the two changes mostly moved the level, not the miss.** Together they took the forecast from 0.75 to 0.96 of what fell, and the odds of 12"+ from 43% to 54%, where 57% came. The average miss barely moved, 7.37" to 7.07". So the number is nearer to right on average, and about as far off as before on a typical storm.
+- **With no floor on size it looks the same** (9,092 totals, 175 storms): 0.75, 0.80 and 0.93 of what fell; miss 4.40", 4.29" and 4.28". `m13` against plain is -0.11" (-0.18 to -0.05), `m14` against `m13` -0.01" (-0.15 to +0.15).
+- **Storms called at 12"+** (1,947, 98): 0.76, 0.82 and 0.97 of what fell; miss 8.46", 8.02" and 7.94". `m14` against `m13` is -0.08" (-0.63 to +0.52).
+- **In warm storms at Alta neither change made the miss smaller** (-7 C or warmer 400 m above the stake by the model's own temperature; 555, 41). Plain ran 1.04 times what fell, `m13` 1.10, `m14` 1.22, and the miss went 5.46", 5.49", 5.77". `m14` is meant to go back to `m13` in them, but it reads the temperature back from the chart, and that calls only 307 of the 555 warm. `m14` against `m13` is +0.28" (-0.12 to +0.68), not clear of 0.
+  - *January 1 to April 10* (346, 26): 0.94, 1.03 and 1.16 times what fell; `m14` against `m13` +0.15" (-0.35 to +0.57). The tenth didn't shrink the miss here (+0.05", -0.35 to +0.39).
+  - *November and December* (209, 16): already 1.24 on plain and `m13`, 1.34 on `m14`; +0.48" (-0.03 to +1.26), closer in 1 of the 4 winters it changed, on 11 storms. Few storms.
+- **The rest at Alta** (3,407, 122): 0.72, 0.78 and 0.93 of what fell; miss 7.69", 7.38" and 7.29".
+- **Jackson is unchanged and holds 0.82 of what fell:** 0.81 outside warm storms (3,057, 123), 1.06 in them (205, 23), 0.85 at 12"+ called (767, 63).
+
+**No change is proposed.** What looks off is already on a list:
+- *Warm storms at Alta:* the chart's start is graded on this winter's own runs from Apr 30 2027 (`TODO.md`; PLAN §46), and the chart's warm-storm inches after that (`IMPROVE.md`, "The 15-day chart's inches at Alta run high in warm storms"). Neither looks at November and December apart, and no check does. In a call, the chart's start can't touch those months before next November: it begins with storms due January 4.
+- *Jackson's low level:* the same Apr 30 line grades a start there that is a tenth higher and leans with temperature. §46 tried it on older winters, and most of its gain went away.
+
+**What this can't say**
+- **The newest version is flattered.** The tenth, the chart's start and the warm-storm line were all chosen on these six winters, and the range widths and Alta's bend were fitted on some of them.
+- **The computed number only, not our calls.** What Claude's judgment adds can't be rerun, and no logged call is regraded.
+- **Which totals count leans on the chart at Alta,** which runs higher than Utah there. That tilts against `m14`, and a storm neither forecast saw is left out.
+- Utah's past lines are rebuilt, not the real ones. Colorado and the next morning's number aren't covered. This winter's storms are locked until the Apr 30 reads are done.
+
+Table: `research-data`, `our-start/regrade.md`. Scripts: `research/regrade.py`, `pipeline/test_regrade.py`.
