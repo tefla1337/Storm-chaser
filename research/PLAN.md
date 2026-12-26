@@ -3030,6 +3030,162 @@ A first set of lines (plain average miss, a wider bar, an "about right" label) w
 
 **Order of work.** (1) `research/single_run_snow.py`: the pull, `check`, `counts` and `power`, none of which reads an amount of reported snow; tests on invented data in `pipeline/test_single_run_snow.py`. (2) These rules and the script reviewed on another model. (3) `score --reviewed`, once, where the private file is; one reading in `research/backtest.md`, reviewed. One PR.
 
+## 35. When is a storm good enough to spend a chase on, and when is it better to wait? (rules fixed Dec 25 2026, evening MT; revised the same evening after review, still before any trip was ranked or any bar computed)
+
+**Why.** Aybars, Dec 25: 2 to 3 chases a season, some dates gone for other reasons; what is worth chasing in a record Alta year differs from a lean one like 2025-26, "and obviously we can't know that until we get to the end of the season"; and the best conditions
+sometimes came in another cycle "that looked good, but I just had prioritized the bigger, flashier one". **Gate:** what an update or a chat says about spending or saving a chase on any Tier 1 or Tier 2 candidate; the next is always the next WATCH. It makes no call on a storm now in the forecast.
+**Two standing lines this touches** (`DECISIONS.md`): no "chance it's the season's best" (Dec 11), so none is computed; and no fixed trip bar, "contextually, in a conversational way" (Dec 17), so whatever comes out is a number to talk with, never a pass mark.
+
+**Seen before the rules were fixed.** The climatology page and the resort rarity table (`RARITY.md` §5), whose Alta 3-day cuts are 30, 41 and 52"; the case files, Aybars's own chases among them; §14's and §21's results on the same forecasts (past day 8 the averages held up); and a first count from another thread, unchecked: Alta
+got 24" in four days about 8 times a winter in the last seven, each with two or more lighter storms after Jan 3. From the records themselves, only days on file and how many trips a winter there are (8 to 14).
+
+**Data: 22 winters at both places, not six.** The rarity table's six winters come from the resorts' private record. Two public records are far longer: Alta's Collins stake by day since 2004-05 (`climo`), and Rendezvous Bowl since 1975 (`research-data`). So the winters are **2004-05 to 2025-26**, `private/` is not used, and inches are
+the stake's and the Bowl's, not the resorts' headlines. Alta's row is the day the snow fell, so its report is the next morning's (`clocks/CLOCKS.md`); before 2019-20 it lists snowy days only and an unlisted day counts as 0, as the climatology lane does. Past forecasts: §21's daily ensembles, six winters.
+
+**Terms**
+- **Trip:** three report mornings in a row at one place, the 3-day window of `RARITY.md` §5; its **size** is their snow. Each morning from Dec 15 to Apr 10 offers the better of Alta and Jackson. The winter's trips are the mornings with nothing bigger within four days either side, taken in date order, an equal one that close behind counting as the same trip; so two trips start five or more days apart.
+  (The rarity table ranks the whole winter at once; this looks only four days each way, because a chase is called before the winter is over.) **So every way is told that nothing bigger starts in the next four days.** Questions 1 and 2 are about choosing between storm cycles, not within one.
+- **Worth:** inches above 12. A foot in three days is about what he can find on day trips in Colorado, and an unspent chase is worth nothing. Counted other ways beside it: every inch, only inches above 20, nothing more past 40 (his range is 20 to 40"), each place alone, this winter's open dates, one trip of five mornings.
+- **Bar:** the size at which taking this trip and saving the chase came out even, on average, in the *other* winters: the best average from the next morning on with the chase kept, less the best average with one fewer. It depends on the date and the chases left, and never on what comes later that winter. No winter ever sets its own bar, by its snow or its forecasts.
+
+**1. Which way of choosing gets the most? (the verdict; 2 chases is the main reading, 1 and 3 beside it)**
+Sizes are taken as known when a trip comes up, which flatters every way alike. Question 4 takes away knowing the size, but not the place or the morning; only its six-winter rehearsal takes away all three.
+
+| Way | Rule |
+|---|---|
+| Falling bar | The bar above |
+| One fixed bar | The one size, in whole inches, that earned most in the other winters |
+| First good one | The first trips of 20"+. Counted other ways: the same pace over five mornings (33"), and never less than 8" above the floor in use (28" where only inches above 20 count) |
+| Beat the winter so far | Bigger than anything since Nov 15 at either place; from Mar 16, any good one |
+| Falling bar, moved by the winter so far | From Jan 1, times half of (1 + snow since Nov 1 over usual), kept within 0.75 and 1.25 |
+| Falling bar, told the winter's total | The same, but told on Dec 15 how the winter ends: what a perfect outlook of the winter's size would add, used this way |
+| Beside | The best in hindsight, and dates picked blind |
+
+Words, by the falling bar's lead in worth a winter (**99%** ranges, whole winters redrawn, 10,000 times): clear of 0 over both the first good one and one fixed bar, **"The falling bar is better than both simple ways"**; over the first good one only, **"Waiting is better than taking the first good one; a bar that falls is not shown better than one fixed bar"**; else **"Not shown"**.
+Why 99%: the bars of different winters share winters, which redrawing can't see. In the reviewer's 300 invented sets the 95% range held the true lead over one fixed bar only 80 to 81 times in 100 (91 to 93 over the first good one), the 99% one 88 to 91. Every range of one way against another here is a 99% one.
+
+**2. Does the winter so far say what is still ahead?** Rank correlation of snow since Nov 1 (over usual) with the worth of the two best trips still ahead, on Feb 1 (main), Jan 1 and Mar 1. Range above 0: **"Tells something"**; below: **"Points the other way"**; else **"Not shown"**, said with the top of the range. Beside it, Rendezvous Bowl alone over
+every winter with 95% of its days since 1975, snow since Dec 1. **It is worth using only if** the moved bar also beats the plain one at 2 chases, its 99% range clear of 0. A table of the leanest, middle and snowiest winters says how much a winter's size mattered in hindsight.
+
+**3. A decent storm close by, a bigger one behind it.** Six winters of 00z runs, both ensembles weighed alike, in inches: the water times stake inches over forecast water, by place, ensemble and stretch of days (days 2 to 6 for the near one, 7 to 13 for the later), from the era's other two winters. An episode: the best trip starting 3 to 5 days off, Dec 15 or later, is 12"+, and the best starting 8 to 12 days off and at least five days after it is a quarter bigger or
+more. The first such day counts, and the next can come ten days later. What fell: the best three mornings at the named place starting within a day of the named one, both read alike. Which brought more (ties half; 95%, episodes redrawn): range above half, **"The later, bigger one usually won"**; below, **"The nearer one usually won"**; else **"Not decided"**.
+Under 20 episodes, counts only. Beside it, the later one if he may still change place and move two days, since he would have the time.
+
+**4. When the size is only a forecast** (description). How calls 3 days before the first morning turned out, by size. Then the 22 winters again with each trip's size known only through a call, drawn from the 40 past days that turned out most like it (20 copies a winter), read as the snow such a call brought on average, and paid in what fell. **Those bars are the ones to
+use**, because a forecast is all he has. (They value the average snow, not the average worth: about an inch or less on invented forecasts, more in April.) And the six winters day by day as they would have gone, two chases, beside what each winter's best trips were.
+
+**5. The smaller storms** (description). How often the winter's best light-snow trip at Alta was outside its three biggest, and how small a trip has to be before it can be left out of sight. "Light" is the climatology lane's measure, a stand-in: **§34 owns the measure of how a storm skied**, and this question is run again on its list when it exists.
+
+**6. His three out-of-state chases on file** (description): each trip's best three mornings, how many of that winter's trips were as big, and the bar that day, sizes forecast, with the sizes-known one in brackets. Aspen, Feb 2026, has no public record.
+
+**7. This winter's table:** the bar by date and chases left, from all 22 winters on his open dates (`live/season-2026-27.md`; the February SLC trip is not a chase and its dates are out), and how many trips of each size were still to come. No storm now in the forecast is set beside it here.
+
+**What a result can do.** One proposal to Aybars: a line in the words at WATCH or higher on a Tier 1 or 2 trip, saying what a trip has had to beat from that date. The 2-chase reading of question 1 decides, for any number of chases left:
+- **Either "better" reading:** the line may give question 4's falling bar for the chases left. If the falling bar's average lead over one fixed bar is not above 0, it gives the one fixed bar from all 22 winters instead.
+- **"Not shown":** no bar. The still-to-come counts may be offered as context, whatever the reading.
+- **Questions 2 and 3** add a sentence each only on a reading other than "Not shown", "Not decided" or "Counts only".  `pipeline/SCAN.md` and `app/` belong to other threads, which get the finding, not an edit.
+
+**What it can see** (`tries`: 60 sets of 22 invented winters a line, storms about every six days; after the revision).
+
+| Spread of a winter-long factor on storm size | "Tells something" on Feb 1 | Moving the bar by the winter so far: gain, range clear of 0 | Told the total: gain | Falling bar called better than the first good one / than both |
+|---|---|---|---|---|
+| None | 3% | -0.6, 2% | +0.7 | 100% / 32% |
+| 15% | 33% | +0.3, 2% | +1.8 | 95% / 48% |
+| 30% | 93% | +1.9, 12% | +3.3 | 75% / 38% |
+| 50% | 100% | +2.8, 25% | +4.7 | 42% / 22% |
+
+So 22 winters can usually show that waiting pays, and that a strong winter-long factor exists. They miss a mild one two times in three, and mostly can't tell a falling bar from one fixed bar, or show that moving it by the winter so far helps, even when it does. "Not shown" there means just that.
+
+**Weak spots.**
+- Snow only. Wind, warmth, closed terrain and roads, his actual complaints, are not here; the bar is for a storm that has already passed those checks.
+- An inch at Alta counts as an inch at Jackson, and December's thin base and April's sun are ignored. The Bowl's day ends about 11 am and Alta's at 4 am (§12), so the two are not the same 24 hours.
+- Trips run one after another here. In life two storms can stand in the forecast at once (question 3), and a chase can be stretched.
+- The forecasts are ensemble averages three days out, not our own number. In question 4 the misses of neighboring trips are drawn apart from each other.
+- Question 2 counts trips after a date and snow before it, so one storm across the date touches both; the three days between a call and its first morning keep most of that out.
+- The bars rest on 22 winters that all count alike, 2004-05 as much as last year.
+- The bar's "wait" counts mornings one to four days after a trip, when no other can start; bars that leave them out were about an inch higher in midwinter and earned the same (the reviewer's check).
+
+**Built in** `research/chase_bar.py`: `counts` (never an amount), `tries`, `score`, `bars` and `older`, which refuse without `--reviewed`. Tests: `pipeline/test_chase_bar.py`, invented data: a known best rule is found, later snow never changes an earlier choice, a winter never sets its own bar, forecasts land on the right mornings.
+**Order of work:** (1) these rules and the code reviewed by a second model; (2) one run; (3) the reading, `research/backtest.md`, "When is a storm good enough to spend a chase on?", checked by the reviewer. One PR.
+
+### The same bars on 21 older winters (rules fixed Dec 25 2026, evening MT, after the first run and before any older trip was ranked)
+**Why.** The first run's main reading was **"Not shown"** by a hair: at 2 chases the falling bar led the first good one by 8.1 inches of worth a winter, 99% range -0.1 to +15.8 (95%: +1.9 to +14.2), ahead in 18 of 22 winters. At 3 chases it read "better than both simple ways". The line isn't moved.
+Winters nobody has read for this question can settle it, and that also tests exactly what would be handed to Aybars: a table made from these 22 winters, used on others.
+
+- **Winters:** those before 2004-05 with 90% of days from Dec 1 to Apr 12 at both places: 21, from 1976-77 to 2002-03. **Snow:** Rendezvous Bowl as before; Alta from NOAA's observer (USC00420072, 8,710 ft, days flagged or blank left out), times one factor, the stake's total over the observer's
+  on the newer winters' shared days. The long-range thread found that observer's *water* reading low from 1986-87 to 2006-07; only its snow is used here, which shows no such break.
+- **Bars:** the falling bar and the one fixed bar come from the 22 newer winters alone. The older winters only spend. So no two of them share anything, and the plain **95%** range is fair.
+- **Reading:** question 1's words on the 2-chase lead; 1 and 3 beside it. **This reading takes the first one's place in "What a result can do"**, whichever way it falls, and the question is then closed until §34's list gives storms a better measure than inches. The two are never pooled into a verdict.
+- **Beside it, no verdict:** all three ways with sizes known only through a call three days ahead, question 4's way.
+- **What it can see:** if the true lead is the 8.1 of the first run, a sample this size shows it about 3 times in 4; if it is half that, about 1 time in 4.
+- **Weak spots:** the observer sits about 950 feet below the stake and reads at another hour; one factor can't mend a storm that split by height. Older winters may differ from today's.
+- **Corrected after the reading (Dec 26):** the observer read at 6 or 6:30 am until August 1986 and at 4 or 6 pm since, and an evening's snow belongs to the next morning's report. The first run kept every reading on its own date, a day early for 13 of the 21 winters. The reviewer found it; the rerun gives the same reading.
+
+## 36. Do El Niño, the PDO, the NAO, a stratospheric warming and the like say anything about storms past two weeks? (rules fixed Dec 26 2026, revised the same night after review, before any signal was set beside snow, water or temperature)
+
+**Why (Aybars, Dec 25).** "I think the one thing we haven't talked about is sort of the really long range aspect of this, the teleconnections, the various other broader scale weather patterns that are at play, the PDO, the NAO, El Nino, La Nina, sudden stratospheric warming events, all of that stuff. And granted, all of that stuff is also not super predictable, or at least I don't think so, but I don't know."
+**Gate:** whether a trip talk or the updates' "Long range" may lean on one of these when the question is "take this storm or wait for a better one", past the 15 days the models cover. Next use: New Year's (decided about Dec 27), then February. A signal with no help here gets said once and then left out.
+
+**Seen before the rules were fixed.** Gauge coverage and the autumn El Niño numbers by year. The state of each signal now, and NOAA's outlooks of Dec 10 to 25. What others published (below). Season totals quoted in the press for a few El Niño winters (Alta 2015-16: 438", 86% of usual; 2023-24: about 600"; Steamboat 2015-16: 110%; Jackson 2023-24: 447"). No signal was set beside a gauge here. The script was tried only on winters dealt at random and on invented weather.
+
+**The closed list: ten signals and how warm it snows, each at four places. 44 tests, all counted.**
+
+| Signal | What is known, and when | What it is asked about | Published expectation here |
+|---|---|---|---|
+| El Niño to La Niña, first half | Sep to Nov sea temperature (RONI, NOAA's official index), out about Dec 10 | water, Dec 15 to end of Feb | El Niño: drier at Jackson, the I-70 divide and Steamboat; none at Alta |
+| The same, second half | same | water, Mar 1 to Apr 15 | El Niño: wetter on the I-70 divide |
+| PDO, what it adds to El Niño | Sep to Nov mean, out about Dec 5 | water, Dec 15 to Apr 15 | positive PDO: drier at Jackson |
+| The winter so far | the place's own water, Nov 1 to Dec 14 | same | none |
+| MJO (tropical thunderstorm pulse, 30 to 60 days) | its two daily numbers (RMM) | water, days 15 to 28 | none agreed |
+| NAO | last 7 days' mean | same | none |
+| PNA | last 7 days' mean | same | positive (western ridge): drier everywhere |
+| Polar vortex strength | last 7 days' mean wind, 10 hPa at 60°N | same | none |
+| The last 14 days' water at the place | that day | same | none |
+| Sudden stratospheric warming | the date it happens (NOAA's list) | water, days 15 to 42 | none |
+| El Niño and how warm it snows | as the first row | temperature of days with 0.1"+ of water, each counted by its water, Dec 15 to Apr 15 | El Niño: warmer at Jackson |
+
+Sources for the last column: the West's split, La Niña wet in the north and dry in the south and El Niño the reverse, with its hinge at 40 to 42°N, right at Alta (Wise 2010, *Geophys. Res. Lett.* 37; Brown and Comrie 2004); El Niño's dry midwinters and wet springs in Colorado's mountains (NOAA/NIDIS, "El Niño Impacts for Colorado", 2015-16);
+the PDO as strengthening or weakening that split (McCabe and Dettinger 1999) and, in neutral years, a warm PDO looking like El Niño (a 1925-98 study in USGS's catalog); low April snowpacks across the West with a positive PNA (Cayan, in McCabe 2002), and higher freezing levels with it (Abatzoglou 2011). Read as abstracts or summaries, not in full. For the central Wasatch, Steenburgh says there is "very little correlation between El Niño and snowfall" (Utah Avalanche Center).
+Not tested, so nothing is said of them: the QBO, the AO on its own (the NAO and the vortex stand in), solar cycle, Siberian snow, combinations of signals.
+
+**What fell.** Water, not inches: it is what long records hold. Winters 1979-80 to 2025-26 (47; Jackson 46) at mountain gauges: Alta's observer (8,700 ft; gaps from Brighton, 5 km off, scaled), Phillips Bench for Jackson, Berthoud Summit and Copper averaged for the I-70 divide, Tower for Steamboat. Temperature is the mean of the day's high and low at observers with a thermometer all along: Alta, Moran (for Jackson), Climax, Steamboat Springs.
+**Set aside: winters 1950-51 to 1978-79,** at older observers (Alta; Moran; Climax and Winter Park averaged; Steamboat Springs), read once, only for a test that passed or leaned. In the shared winters their two-week water follows the mountain gauges' at 0.75 to 0.87.
+**A big storm:** the 3-day water a place gets in five separate storms a winter: 1.85" at Alta (roughly 20"), 1.3" at Phillips Bench, 0.8" on the divide, 1.7" at Tower. One falls in 40 to 42% of two-week windows.
+
+**The measure.** For signals that change within the winter: every start day from Dec 1 to Mar 18, water over days 15 to 28 after it, as a share of what those dates usually bring (its square root, so one huge storm doesn't decide). For autumn signals: one number a winter. The test is the correlation; the size, in his terms, is **the gap: the odds of a big storm in a two-week window when the signal is in its high third, less its low third** (a warming: after it, less usual on those dates). Warmings count from Dec 1 to Mar 11, 28 of the 32 since 1980, so that the weeks after them fall inside the season.
+- **Chance:** whole winters of signals are dealt to other winters' water 20,000 times, all 44 tests with the same deal. That gives each test its own p, and a p that counts all 44 (how often the best of 44 by luck does as well). Overlapping days need no other care, since a winter stays whole.
+- **Range:** 95%, whole winters redrawn 4,000 times. The MJO's two numbers are made one by a fit on the other winters, refitted in every redraw.
+- **Useful:** a gap of 15 points or more, such as 32% against 47%. For temperature, 3°F, about what one winter usually differs from the next; a winter needs 12 such days.
+
+**Labels, first that fits.**
+- **Helps:** p with all tests counted under 0.05, gap 15+ points and going the same way as the water, the same direction in both halves of the record, and still p under 0.05 alone with a straight line through the years taken out.
+- **Real but small or uneven:** p with all tests counted under 0.05, but not the rest.
+- **A lean:** p alone under 0.05, both halves and the gap the same way, and the direction the table above expected. Ten tests have an expected direction, so luck alone gives a lean in about one reading of five.
+- **No useful help:** the whole 95% range of the gap inside 15 points.
+- **Not decided:** anything else. Never worded as "no effect".
+
+The first three are read once more on the older winters where the signal exists then: **held** if the direction is the same and p alone is under 0.20, else **not confirmed**, and a lean not confirmed is dropped.
+**The autumn signals get a last look on all 76 winters,** each beside its own gauge's usual, because 47 are too few for them: "no useful help" if the whole range is inside the bar, else "a useful gap is not ruled out". It never overrules the label or the older winters' check.
+
+**Printed beside, no label:** each signal's gap averaged over the four places. The PNA and NAO *over the window itself*, as if known in advance, and how well last week's value matches it: why forecasters talk about them, and why that doesn't help at this range. The usual odds of a big storm in two weeks, by month.
+**Strong El Niños one by one,** since this one is among the strongest on record (autumn RONI 2.15; 1965, 1972, 1982, 1997 and 2015 are the only others at 1.5+): five winters, a description, with the eight at 1.0 to 1.5 beside them.
+
+**Tried on scrambled winters** (`trial`; two runs of 40 with nothing planted, 40 with each fault; the reviewer's 600 more with nothing planted, on the first version, agree). With nothing there, something passed the all-tests line in 4 to 10% of readings; a place read "no useful help" 38% of the time, "not decided" 61%, a lean 0.5%.
+With a true gap of 17 points from the PNA, some place passed in 82% of tries, a single place in 58%; with 19 points from El Niño, 72% and 43%; from 32 points up, always. The reviewer found the same power for warmings (17 points: 35%, 22 points: 76%).
+**So "not decided" is what to expect for El Niño, the PDO and the winter so far even if they do nothing:** their ranges run about 17 to 20 points either side, wider than the bar, and a true 20-point gap would still read "not decided" about half the time. For the daily signals it can hide 10 points or so, and the MJO, whose range runs about 15 either side, will mostly read "not decided" too. The write-up says this beside the table.
+
+**What a result can do.** *Helps* and *held*, or a lean that held: one proposal to Aybars on how the updates and the trip talk use it, sent to the threads that own `pipeline/SCAN.md` and the "take it or wait" rules. Anything else: one line in "Long range" at most, and a write-up of this winter that says which signals carry no weight. Nothing in `playbook/` or the app changes here.
+**It can't say** anything about days 1 to 14, snow quality beyond how warm it was, or wind (no long record). It tests the signals alone, not NOAA's outlooks or the models' weeks 3 and 4.
+
+**Weak spots.** 47 winters, and only three of the strong El Niños among them. One or two gauges a place. The indices are today's revised versions, slightly better than what was known then. Observers changed the hour they read the thermometer, which moves a day's mean by a degree or two. The older gauges sit in valleys, Climax aside.
+**Amended Dec 26, after the first reading: Alta's gauge was not steady.** The first reading (at commit 4bba9e5) had one pass: a wet fortnight at Alta, big-storm odds 15 to 28 days on up 19 points. It showed at no other place, so it was looked at again beside two gauges nearby (winters 1990 to 2026: +16 at Snowbird, +9 at Brighton) and at other distances (the same 14 to 20 points from the first two weeks to the tenth).
+A two-week memory would fade with distance; this did not. The cause found: **Alta's observer caught about a third less water in the 21 winters from 1986-87 to 2006-07.** Beside five mountain gauges that run since 1978, its winter water reads 1.22, then 0.74, then 1.11; the snow it reported stands at 16.8 times its water in those winters and 10 to 11 times before and after. Brighton's observer, 5 km off, stays level (1.00 to 1.08). A gauge that reads low for 21 winters makes any one of them look like its own past.
+- **The fix, set before it is read:** those winters' water at Alta times 1.53, which brings the gauge level with the five; Brighton's fill is worked out again after it. The big-storm mark at Alta becomes 2.1". Nothing else changes: same 44 tests, labels, bars and seeds, read once more.
+- **Which gauges it applies to:** any that stand 15% or more off their neighbors for ten winters. Checked for every gauge here; only Alta's did. Next worst: Phillips Bench, 11% high to 1986, and Winter Park's observer, 19% low in 2008 to 2016, which is used only before 1980. Before 1979 there are no mountain gauges to check against.
+- **What is reported:** the second reading, with the first beside it wherever the two differ in label. The El Niño winters at Alta change too, since four of the eight moderate ones and 1997-98 fall in the low stretch.
+
+**Built in** `research/longrange.py`, tests `pipeline/test_longrange.py`. Data and rebuild note: `research-data`, `longrange/`. **Order:** (1) rules and script reviewed on another model (done; it found the odds' direction missing from the labels, ties at the storm mark, the MJO's range too narrow, and Alta's snow ratio too noisy to test, replaced by temperature); (2) `read`, once; (3) the write-up, reviewed. One PR.
+
 ## Order
 1. Done Dec 15: the archive probe; the Rendezvous Bowl record; the first extraction sample (result and next
    step on `research-data`, `extraction-sample/RESULT.md`); the Hours fill, which mostly failed
@@ -3060,4 +3216,6 @@ A first set of lines (plain average miss, a wider bar, an "about right" label) w
 23. Done Dec 25: §30's measure of how much snow a warm, wet storm makes at Alta (`research/backtest.md`, "How much snow a warm, wet storm makes at Alta"); a note for the Alta site file, a trial card tried in a dry run and dropped (PR 237).
 24. Added Dec 25: §31's rules for the Jan 3 short-range review; read that day (`TODO.md`).
 25. Done Dec 26: §32's test of the newest European run against the average of the last three (`research/backtest.md`, "Is the newest European run closer than the average of the last three?"); no rule came of it.
-26. Done Dec 26: §33's test of the Total snow map's inches at four Colorado resorts (`research/backtest.md`, "Does the Total snow map read low at the Colorado resorts?"); its proposal waits for Aybars.
+26. Done Dec 25: §35's test of when a storm is good enough to spend a chase on (`research/backtest.md`, "When is a storm good enough to spend a chase on?"); its one proposal waits for Aybars, and question 5 is run again on §34's list.
+27. Done Dec 26: §36's test of El Niño, the PDO, the NAO, the PNA, the MJO, the polar vortex and the winter so far against storms past two weeks (`research/backtest.md`, "What very long range signals say about our storms"): El Niño leans dry before March on the I-70 divide and at Steamboat, nothing else passed or leaned; Alta's gauge read a third low from 1986-87 to 2006-07.
+28. Done Dec 26: §33's test of the Total snow map's inches at four Colorado resorts (`research/backtest.md`, "Does the Total snow map read low at the Colorado resorts?"); its proposal waits for Aybars.
