@@ -1,0 +1,1 @@
+cd /root/w/site2; rm -f *cliff.bin; cp ../out/p4.html index.html; ln -sf /root/w/cb2/*.bin . ; python3 -c "import os,re,json,collections as c;d=c.defaultdict(list);[d[m[1]].append(m[2]) for m in(re.match(r'(\w+)-t(\d+_\d+)-cliff.bin',f) for f in sorted(os.listdir('.'))) if m];json.dump(d,open('cliffs.json','w'),separators=(',',':'))"

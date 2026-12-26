@@ -18,6 +18,9 @@ Aybars asked for sharper terrain and views, liked the Copper test copy, and chos
 - With Trees on Flat, and with no 3D, the same trees are painted as flat marks.
 - On phones a map draws at most as many trees as Copper's, the only one tried on a real phone.
 
+**Real 3D cliff faces, computers only (Dec 25 2026)**
+Jackson and Alta/Snowbird draw bare rock from the raw laser points under the snow surface (`maps/cliffs.json`, `maps/<map>-t<i>_<j>-cliff.bin`). How, checks and traps: `cliffs/README.md`. One file a square serves every snow depth; rebuild it only when the bare ground changes.
+
 **Finer ground in squares, drawn as midwinter (Dec 24 2026)**
 Aybars wanted every mountain at the finest its scan allows, with summer gullies filled the way they are in winter ("mid-winter avg year"), and one-off fixes where a mountain needs them. Zooming in loads 768 m squares: half-meter light, photo and rock, heights every 2 m. Looks only: plans, scores, the Steepness colors and the tapped steepness still use the 5 m ground.
 - Bare ground: `ground5.py` from every laser point, 0.5 m cells. Each map's best survey comes first, a second one fills its holes. On treeless cliffs the unclassified last returns go back in, because the surveys' own ground filters drop them. Kept apart from the snow, in project files `sharper-terrain/bare-ground/`, so another snowpack needs no new download.

@@ -1,0 +1,11 @@
+# b2.py <map> <i,j> [holdout] : the closed surface (screened Poisson), cut to the zone and the square, then thinned
+import sys,os,json,time,numpy as np,scipy.ndimage as nd,pymeshlab as ml,fast_simplification as fs
+from scipy.sparse import coo_matrix;from scipy.sparse.csgraph import connected_components
+m,(I_,J_)=sys.argv[1],map(int,sys.argv[2].split(','));D=int(os.environ.get('DEPTH','12'));tag=f'{m}-{I_}_{J_}'+('-h' if 'holdout' in sys.argv else '')+os.environ.get('TAG','');TH=int(os.environ.get('TH','4'))
+t0=time.time();z=np.load(f'raw/{tag}-in.npz');ins,g=z['inside'],z['g'];s=ml.MeshSet();s.add_mesh(ml.Mesh(vertex_matrix=z['A'],v_normals_matrix=z['B']));s.generate_surface_reconstruction_screened_poisson(depth=D,samplespernode=1.5,pointweight=6,iters=8,threads=TH,preclean=False);c=s.current_mesh();V=c.vertex_matrix();F=c.face_matrix();t1=time.time()
+c=V[F].mean(1);j=np.clip((c[:,1]*2).astype(int),0,g.shape[0]-1);i=np.clip((c[:,0]*2).astype(int),0,g.shape[1]-1);W,H=g.shape[1]/2-120,g.shape[0]/2-120
+lo_,hi_=nd.minimum_filter(g,17),nd.maximum_filter(g,17);F=F[ins[j,i]&(c[:,2]>lo_[j,i]-6)&(c[:,2]<hi_[j,i]+6)&(c[:,0]>59.7)&(c[:,1]>59.7)&(c[:,0]<60.3+W)&(c[:,1]<60.3+H)]
+G=coo_matrix((np.ones(len(F)*2),(np.r_[F[:,0],F[:,1]],np.r_[F[:,1],F[:,2]])),shape=(len(V),)*2);nc,l=connected_components(G,directed=False);ed=nd.distance_transform_edt(ins)*.5;e=ed[np.clip((V[:,1]*2).astype(int),0,g.shape[0]-1),np.clip((V[:,0]*2).astype(int),0,g.shape[1]-1)];t=np.zeros(nc,bool);t[l[(e>0)&((e<.9)|(V[:,0]<60.5)|(V[:,1]<60.5)|(V[:,0]>59.5+W)|(V[:,1]>59.5+H))]]=1;sz=np.bincount(l,minlength=nc);F=F[(t&(sz>60))[l[F[:,0]]]]
+u=np.unique(F);q=np.full(len(V),-1);q[u]=np.arange(len(u));V=V[u];F=q[F];x=np.cross(V[F[:,2]]-V[F[:,0]],V[F[:,1]]-V[F[:,0]]);ar=np.linalg.norm(x,axis=1).sum()/2
+if x[:,2].sum()<0:F=F[:,::-1]
+n=int(ar*float(os.environ.get('PER','4.0')));t2=time.time();c=V.mean(0);v,f=fs.simplify((V-c).astype('f4'),F,target_count=min(n,len(F)-1),agg=7);v=v.astype('f8')+c;np.savez(f'raw/{tag}-full.npz',V=V.astype('f4'),F=F.astype('i4'));np.savez(f'raw/{tag}-mesh.npz',V=v,F=f);json.dump(dict(area=ar,full=len(F),tris=len(f)),open(f'q/{tag}.json','w'));print(tag,'poisson %.0fs cut %.0fs thin %.0fs'%(t1-t0,t2-t1,time.time()-t2),'face m2 %.0f full %d drawn %d'%(ar,len(F),len(f)),flush=True)
