@@ -22,7 +22,7 @@
 # method version that made the row (m1 m2 ...); writer = model/run (e.g. fable-5.2/scan). Both are the last
 # two fields: a row with no plot water still writes its three empty pw fields first (...,2026-12-23,,,,m1,fable-5.2/scan).
 # Rows before Dec 17 2026 have neither and score as "before versioning"; a blank label later prints "unlabelled".
-# three_way.py --write last ran 2026-12-25 10:14 MT: logged 6 rows: CLN three-way 4.48, CLN nbm-alone 3.86, JHRV three-way 4.13, JHRV nbm-alone 2.36, STORM three-way 3.42, STORM nbm-alone 3.58.
+# three_way.py --write last ran 2026-12-25 17:53 MT: logged 0 rows: no resort has 3"+ in a model, or this run is logged already.
 issued,site,start,end,water_ml,water_lo,water_hi,snow_ml,conf,source,note,snow_lo,snow_hi,snow_from,snow_to,pw_ml,pw_lo,pw_hi,method,writer
 2026-12-13,CLN,2026-12-14,2026-12-16,0.30,0.12,0.55,4,medium,system,Mon AM tail + Tue night wave
 2026-12-13,JHRV,2026-12-14,2026-12-15,0.45,0.20,0.80,9,medium,system,Sun night tail + Tue front
@@ -245,3 +245,6 @@ issued,site,start,end,water_ml,water_lo,water_hi,snow_ml,conf,source,note,snow_l
 2026-12-25,CABTP,2026-12-26,2026-12-27,,,,1.2,,nws,grid-steps NWS BOU grid issued Thu 12/24 23:45 MT; cell 10102 ft; point 39.87293 -105.786; fetch 202612251711Z; steps 0 0 0.2 0.7 0.3 0 0 0,,,2026-12-26,2026-12-27,,,,,
 2026-12-25,SMASS,2026-12-26,2026-12-28,,,,2.7,,nws,grid-steps NWS GJT grid issued Fri 12/25 02:41 MT; cell 9836 ft; point 39.19 -106.95; fetch 202612251711Z; steps 0 0 0.5 0.7 0.2 0 0 0 0.3 0.8 0.2 0,,,2026-12-26,2026-12-28,,,,,
 2026-12-25,SMASS,2026-12-31,2027-01-01,,,,0.3,,nws,grid-steps NWS GJT grid issued Fri 12/25 02:41 MT; cell 9836 ft; point 39.19 -106.95; fetch 202612251711Z; steps 0 0 0 0 0 0 0.1 0.2,,,2026-12-31,2027-01-01,,,,,
+2026-12-25,CLN,2026-12-30,2026-12-31,1.0,0.35,2.2,10,low,system,"New Year D-6; down from 12 (10 am); NBM 23z 5.9+8.3=14.2in (16z 17.8); NWS SLC grid 13.2in (11:31 MT Dec 25; was 17.7); Utah ens 12z ENS 10.5 GEFS 7.8 no split (00z 12.7/8.9); AI ensemble now wetter Thu than regular, drier Sat 1/2; range from band_score 3-21",3,21,2026-12-31,2027-01-01,,,,m13,opus-5.5/afternoon
+2026-12-25,CLN,2027-01-01,2027-01-02,1.2,0.4,2.9,14,low,system,"Jan 2-3 wave D-8; down from 15 (10 am); Utah ens 12z ENS 15.1 GEFS 11.2 no split, ALTA START 14 (card); NBM 23z 5.3+7.8=13.1in; range from band_score 4-31",4,31,2027-01-02,2027-01-03,,,,m13,opus-5.5/afternoon
+2026-12-25,STORM,2026-12-30,2026-12-31,0.2,0.05,0.5,2,low,system,New Year; down from 2.5 (10 am); no longer owed; Utah ens 12z ENS 1.9 GEFS 2.0 (00z ENS 4.1); NBM 23z 0.6+1.6=2.2in (16z 2.8); window kept,0.5,5,2026-12-31,2027-01-01,,,,m13,opus-5.5/afternoon
