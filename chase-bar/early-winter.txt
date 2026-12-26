@@ -1,0 +1,40 @@
+
+### The test: winters 1957-58 to 2003-04: 44 winters
+
+| First morning | Trips of 20"+ | Skied well | Good days of 3 | Not fresh | Heavy | Windy | Too warm |
+|---|---|---|---|---|---|---|---|
+| Dec 15 to Jan 9 | 42 | 50% | 1.50 | 12% | 29% | 27% | 3% |
+| Jan 10 to Apr 10 | 179 | 53% | 1.53 | 15% | 37% | 14% | 7% |
+| Jan 10 to Feb 2 | 44 | 48% | 1.57 | 13% | 32% | 22% | 4% |
+| Feb 3 to Mar 6 | 73 | 53% | 1.53 | 16% | 34% | 16% | 10% |
+| Mar 7 to Apr 10 | 62 | 55% | 1.50 | 13% | 43% | 7% | 6% |
+
+- Early against later: later trips skied well +3 points more often (90% -9 to +14). **Not decided**
+- Two chases, 33 winters with 90% of their days: the first two 3.00 good days, the first two from Feb 15 2.70: -0.30 (-0.76 to +0.18), ahead in 8, level in 9, behind in 16. **Not there**
+- What fails more often early, points: {'Calm': 13, 'Fresh': -3, 'Stays cold': -4, 'Light': -8}
+
+### Morning readings, to 1985-86 (description): 26 winters
+
+| First morning | Trips of 20"+ | Skied well | Good days of 3 | Not fresh | Heavy | Windy | Too warm |
+|---|---|---|---|---|---|---|---|
+| Dec 15 to Jan 9 | 24 | 50% | 1.46 | 11% | 35% | 28% | 1% |
+| Jan 10 to Apr 10 | 111 | 50% | 1.48 | 13% | 39% | 17% | 7% |
+| Jan 10 to Feb 2 | 27 | 44% | 1.44 | 15% | 35% | 28% | 5% |
+| Feb 3 to Mar 6 | 44 | 50% | 1.45 | 14% | 38% | 19% | 10% |
+| Mar 7 to Apr 10 | 40 | 55% | 1.52 | 9% | 44% | 6% | 4% |
+
+- Early against later: later trips skied well +0 points more often (90% -13 to +14). **Not decided**
+- Two chases, 18 winters with 90% of their days: the first two 2.89 good days, the first two from Feb 15 2.72: -0.17 (-0.72 to +0.44), ahead in 4, level in 5, behind in 9. **Not decided**
+
+### Evening readings, from 1986-87 (description): 18 winters
+
+| First morning | Trips of 20"+ | Skied well | Good days of 3 | Not fresh | Heavy | Windy | Too warm |
+|---|---|---|---|---|---|---|---|
+| Dec 15 to Jan 9 | 18 | 50% | 1.56 | 13% | 20% | 26% | 6% |
+| Jan 10 to Apr 10 | 68 | 56% | 1.62 | 18% | 32% | 11% | 8% |
+| Jan 10 to Feb 2 | 17 | 53% | 1.76 | 10% | 27% | 12% | 2% |
+| Feb 3 to Mar 6 | 29 | 59% | 1.66 | 20% | 29% | 11% | 10% |
+| Mar 7 to Apr 10 | 22 | 55% | 1.45 | 21% | 41% | 9% | 9% |
+
+- Early against later: later trips skied well +6 points more often (90% -15 to +27). **Not decided**
+- Two chases, 15 winters with 90% of their days: the first two 3.13 good days, the first two from Feb 15 2.67: -0.47 (-1.13 to +0.27), ahead in 4, level in 4, behind in 7. **Not decided**

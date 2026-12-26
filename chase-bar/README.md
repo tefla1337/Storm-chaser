@@ -16,3 +16,8 @@
 - `after-cold-calm.py`, `.txt`: written after it; descriptions only: how 20"+ trips skied by stretch of the winter, and waiting until a date with the flag ignored. Run: `python3 after-cold-calm.py REPO/research DATA`.
 - `waiting-alone.py`, `.txt`: the same, for every waiting date from Dec 15 to Mar 24 and the date picked from the other winters. Same arguments.
 - To rerun, the DATA folder above with this branch's `storm-ski/` and `rendezvous-bowl/` in `ski/`: `python3 research/chase_quality.py score|flag DATA --reviewed`, seconds.
+
+# Do Alta's early-winter storms ski worse? (research/PLAN.md section 42)
+- `early-winter.txt`: one run at Storm-chaser 6f0cf89. Reading: `research/backtest.md`, "Do Alta's early-winter storms ski worse". `after-early-winter.py`, `.txt`: written after it; descriptions only. Run: `python3 after-early-winter.py REPO/research DATA`.
+- `raob-1957-2003.csv.gz`: Salt Lake City's balloon (KSLC, Iowa State), 600 to 760 mb, Dec 10 to Apr 17 of 47 winters; hardly any wind in 1970-71 to 1972-73.
+- To rerun, the DATA folder above plus the balloons: unpack that file into `DATA/old-raob/` as one csv, or `python3 research/early_winter.py pull DATA` (five minutes). Then `python3 research/early_winter.py score DATA --reviewed`, seconds.
