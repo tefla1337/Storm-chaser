@@ -96,11 +96,11 @@ reviewer checks that line first and moves a light PR to full if any line of the 
 - **Dry run first, both levels (Aybars, Dec 21 2026):** before it merges, asked or not, the change is run on a real recent case
   and the PR says what happened; for a change to the updates, that is a full dry run of the latest one.
 - **Who says yes to the merge (Aybars, Dec 25 2026: "You can merge the small stuff").** Either level.
-  - **Claude merges, then tells him:** what changes no forecast, no GO/WATCH/SKIP call and not how the app looks: a fix, a note, a
-    test, a record. His conditions: it was reviewed (no error open, tests green), it is written down (a `DECISIONS.md` line), and it
-    serves the project's stated goals.
-  - **His yes first:** anything that changes a forecast number, a call, or how the app looks. We count rule cards, what a grade
-    means and reversing a decision of his among these (Claude's reading).
+  - **Claude merges, then tells him:** a small change that touches no forecast, no GO/WATCH/SKIP call and not how the app looks: a
+    fix, a note, a test, a record. His conditions: it was reviewed (no error open, tests green), it is documented, and it
+    serves the project's stated goals. The thread that opened the PR merges it.
+  - **His yes first:** anything that changes a forecast number, a call, or how the app looks. Claude's reading adds rule cards, what
+    a grade means, a new lane or scheduled run, `ROADMAP.md`, `CLAUDE.md`, priorities, and reversing a decision of his.
   - **In doubt, ask him.** "I'm not a fan of super strict and arbitrary rules. Everything should be interpreted with nuance and in
     context." The level of review doesn't settle it: a full-review PR can be small stuff, a light one can need his yes.
 - **Bundle:** a run, its reading and the `TODO.md`/`IMPROVE.md` update go in one PR, not three.
