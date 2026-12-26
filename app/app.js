@@ -670,7 +670,7 @@
       /* The snow already reported from a storm we now give only the rest of; null unless every one of those mornings is in. */
       fallen = (site, n, w) => {
         const days = D.sites[site].fell.days.filter((x) => x.in != null && x.d >= w.first && x.d < n.first);
-        return n.last === w.last && days.length && plus(w.first, days.length) === n.first ? days.reduce((t, x) => t + x.in, 0) : null;
+        return n.last === w.last && days.length && plus(w.first, days.length) === n.first ? days.reduce((t, x) => t + x.in, 0) || null : null;
       },
       said = (c?.calls || []).map(({ region, now, was }) => {
         const x = now || was,
