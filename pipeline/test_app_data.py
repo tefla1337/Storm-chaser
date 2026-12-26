@@ -153,6 +153,45 @@ def test_experts_keep_the_newest_post_of_48_hours():
     assert got["big"][0]["exact"] is False and got["big"][0]["posted"] == "2026-12-22T14:00Z"
 
 
+def test_a_forecasters_inches_are_said_when_the_summary_leaves_them_out():
+    row = lambda said, lo, hi, stake="Tetons": f"2026-12-22T14:00Z,2026-12-22T12:00Z,NWS,jackson,https://c,{said},{stake},tonight,{lo},{hi}\n"  # noqa: E731
+    d = temp_main(experts="read_utc,issued_utc,author,region,url,summary,stake,window_stated,snow_lo,snow_hi\n"
+                  + row("Another round.", 4, 8) + row("Same round.", 1, 3, "surrounding mountains") + row("Same round.", "", 2, "valleys"))
+    assert ad.experts(d, NOW)["wyoming"][0]["says"] == ["Another round.", 'Tetons: 4–8", tonight', "Same round.", 'Surrounding mountains: 1–3", tonight', 'Valleys: up to 2", tonight']
+    said = lambda text, lo, hi: ad.amount({"summary": text, "snow_lo": lo, "snow_hi": hi, "stake": "x"}) is None  # noqa: E731
+    assert said("Dec 2-6: 4-8 in", "4", "8") and said("4 to 8 inches", "4", "8") and said("Valleys under 2.", "", "2") and said("Dry.", "", "")
+    assert not said("14-8 mph, water 1-2 in", "4", "8") and not said("Until Jan 2.", "", "2") and not said("1-2 in", "", "2")
+
+
+class Git(NoGit):
+    """The files given, {path: text}, on any branch."""
+    def __init__(self, files):
+        self.files = files
+
+    def newest(self, branch, folder, n=1, pat=""):
+        return sorted(p for p in self.files if p.startswith(folder + "/"))[-n:]
+
+    def read(self, branch, path):
+        return self.files[path]
+
+
+def test_the_first_short_range_hour_counts_from_nothing():
+    head = "part,member,var,status,site,run_utc,lead_h,value_in\n"
+    git = Git({"rrfs/20261222.csv": head + "".join(f"B,mean,snow_utah,verified,CLN,2026122206,{h},{.23 + .5 * h}\n" for h in range(61))})
+    got = ad.models(git, "runs", NOW, [], ROOT / "nowhere")[0]["CLN"]["hourly"]
+    assert [x["in"] for x in got[:3]] == [.73, .5, .5] and len(got) == 60
+
+
+def test_tomorrows_nws_number_is_there_in_the_evening():
+    now = dt.datetime(2026, 12, 23, 0, 30, tzinfo=dt.timezone.utc)           # 5:30 pm
+    grid = lambda start, snow, update: {"sites": {"CLN": {"wfo": "SLC", "update": update, "fetched": update, "rows": [  # noqa: E731
+        {"t": ad.iso(ad.when(start) + dt.timedelta(hours=6 * i)), "snow_in": x} | dict.fromkeys(("t_lo_f", "t_hi_f", "wind_mph", "wind_dir", "gust_mph", "sky", "wx", "pop")) for i, x in enumerate(snow)]}}}
+    files = {"runs/nws/202612221710.json": grid("2026-12-22T12:00Z", [1.7, 1, 1, 1], "2026-12-22T06:30Z")}
+    files |= {f"runs/nws/2026122{t}.json": grid("2026-12-22T18:00Z", [2.6, .8, 0], "2026-12-22T18:30Z") for t in [f"2{h}{m}" for h in range(19, 24) for m in ("05", "25", "45")]}
+    got = ad.models(Git({k: json.dumps(v) for k, v in files.items()}), "runs", now, [], ROOT / "nowhere")[0]["CLN"]["mornings"]
+    assert [(m["d"], m["nws"]) for m in got if "nws" in m] == [("2026-12-23", 5.1)]
+
+
 def fam(gefs, ecmwf, over=()):
     t = [ad.iso(dt.datetime(2026, 12, 22, 0, tzinfo=ad.UTC) + dt.timedelta(hours=12 * k)) for k in range(len(gefs))]
     flags = ["overlap" if k in over else "" for k in range(len(gefs))]
@@ -175,6 +214,12 @@ def test_utah_mornings_leave_out_what_the_scorer_would_refuse():
 def test_overlapping_lines_are_one_number_marked_as_such():
     got = ad.fam_mornings(fam([0, 1, 2, 4, 5, 6], [0, 1, 2, 4, 4.5, 5], over=(1, 2, 3)))
     assert got == {"2026-12-23": {"gefs": 3, "ecmwf": 3, "about": True, "one": True}, "2026-12-24": {"gefs": 2, "ecmwf": 1, "about": True}}
+
+
+def test_lines_read_as_two_numbers_are_two_marks():
+    # The European's overlap value at 12Z Dec 24 is over a later step of its own, so it is refused and the middle of its steps stands in
+    got = ad.fam_mornings({"gefs": {"2026-12-23": [1, True], "2026-12-24": [3.8, True]}, "ecmwf": {"2026-12-23": [1, True], "2026-12-24": [1.7, True]}})
+    assert got["2026-12-24"] == {"gefs": 2.8, "ecmwf": .7, "about": True}
 
 
 def test_short_range_covers_the_next_report_only():

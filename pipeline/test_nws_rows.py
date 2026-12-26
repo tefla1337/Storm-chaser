@@ -168,6 +168,28 @@ def test_total_says_when_a_newer_grid_is_partial():
     assert o.getvalue().startswith('CLN report mornings 2026-12-22..2026-12-23: 13.1" (') and "PARTIAL" in o.getvalue().split("\n")[1]
 
 
+def test_an_evening_total_is_pieced_and_never_a_row():
+    evening = NOW.replace(hour=23, minute=30)
+    old = snap("202612211711", grid("2026-12-21T12:00", ALTA, update="2026-12-21T06:30:00+00:00"))       # 17 h old by then
+    new = snap("202612212221", grid("2026-12-21T18:00", [3.0, 1.0, 0.5, 2.0, 2.0, 1.0, 0.5, 0.0], update="2026-12-21T18:30:00+00:00"))
+    assert "holds every step" in refused([old, new], b=D22, now=evening)
+    assert [(s, x) for s, _, x in n.pieced([old, new], "CLN", D22, D22, evening)] == [(old[0], 3.8), (new[0], 3.0), (new[0], 1.0), (new[0], 0.5)]
+    ml, note = n.pieced_line([old, new], "CLN", D22, D22, evening)
+    assert ml == "8.3" and note.startswith("PIECED") and "fetch 202612211711Z: steps 3.8;" in note and not note.startswith(sf.GRID_STEPS)
+    assert n.rows(log(line(b="2026-12-22")), [old, new], evening)[0] == [], "a logged row keeps to one grid"
+
+    def no(*snaps, a=D22, b=D22):
+        try:
+            n.pieced(list(snaps), "CLN", a, b, evening)
+        except ValueError as e:
+            return str(e)
+    assert "STALE" in no(old), "the newest grid is over the limit"
+    moved = (old[0], {"sites": {"CLN": old[1]["sites"]["CLN"] | {"point": {"lat": 40.0, "lon": -111.0}}}})
+    assert "every step" in no(moved, new) and "every step" in no(new), "another point, or nothing before it"
+    longer = snap("202612211711", grid("2026-12-21T12:00", ALTA * 2, update="2026-12-21T06:30:00+00:00"))
+    assert "every step" in no(longer, new, b=dt.date(2026, 12, 24)), "an old grid never fills a step still to come"
+
+
 def test_refuses_stale_and_missing():
     old = snap("202612211621", grid("2026-12-21T12:00", ALTA, update="2026-12-21T02:00:00+00:00"))
     assert refused([old]) == "grid is STALE (15 h old)"                    # 15 h 28 min: over the 15 h limit

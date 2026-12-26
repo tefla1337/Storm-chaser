@@ -55,6 +55,13 @@ def test_a_members_snow_adds_up_at_the_right_hours():
     assert (got[0][50], got[0][52], got[0][54], got[0][60]) == (0, round(want * 5), round(want * 10), round(want * 10))
 
 
+def test_water_under_none_takes_no_snow_away():
+    got = answer()
+    got["precipitation"][0, 24 + 100:24 + 110] = -.5
+    fell, rain = ar.snow(got, RUN, "CLN", "European")
+    assert fell.min() == 0 == rain.min() and abs(fell[0].sum() - fell[1].sum()) < 1e-9
+
+
 def test_a_run_with_a_gap_is_refused():
     for harm in ("member", "hour"):
         got = answer(members=50) if harm == "member" else answer()

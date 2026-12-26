@@ -10,8 +10,9 @@ WHAT IS REFUSED, so a changed list can't pass as "all closed" or "nothing groome
 its runs, with fewer than 80 runs, with fewer than half of the map's runs in it, or with nothing open (before the lifts start; a whole mountain on hold
 looks the same). Up to five runs with such a word get no code, and a warning names them (Dec 24 2026: Copper's new "expected" on three runs had held back
 the other 159); Alta and Aspen send true or false, where anything else refuses the list. A refused mountain
-keeps its last reading with that day on it. The day is the list's own newest one where it has any; Jackson and Aspen's two give none, so a list that
-stopped being updated there would pass as today's.
+keeps its last reading with that day on it. The day is the list's own where it gives one (DATED: the snow report's; at Alta the newest run's, as nearly all are
+stamped each morning). Copper and Snowbird stamp a run only when it changes, so a quiet day looked like an old list (Dec 26 2026); Jackson and Aspen's two
+give nothing. A list that stopped being updated at one of those five would pass as today's.
 Writes, and app.yml publishes:
   data/run-status.json {mountain: {"at": when it was read, "d": its day, "r": {run on our map: code}}}, copied to maps/status.json, where the maps read it.
                        Codes: g open and groomed, p partly groomed, o open and not groomed, h partly open, c closed. A run the list lacks is left out.
@@ -50,7 +51,7 @@ OPEN = {"open": True, "OPEN": True, "closed": False, "CLOSED": False, "lower_ope
         "open_ski_school_only": False, "hold": False, "on_hold": False, "expected": False}      # expected to open, not open yet
 GROOMED = {"Yes": True, "No": False, "groomed": True, "not_groomed": False, "": False, "Groomed AM": True, "Groomed PM": True}
 YES = {"true": True, "false": False, True: True, False: False}
-STAMP = re.compile(r'"(?:UpdateDate|updated_at|updated)":"?(\d{4}-\d\d-\d\d|\d{10}\b)')
+DATED = {**dict.fromkeys(("winterpark", "steamboat", "abasin"), re.compile(r'"SnowReport":\{"LastUpdate":"(\d{4}-\d\d-\d\d)')), "alta": re.compile(r'"updated_at":"(\d{4}-\d\d-\d\d)')}
 
 
 class NothingOpen(Exception):
@@ -101,7 +102,7 @@ def listed(mountain, get):
             raise ValueError(f"only {len(rows)} runs in {k}'s list")
         if not any(on for _, on, _ in rows):
             raise NothingOpen(k)
-        stamps = [x if "-" in x else dt.datetime.fromtimestamp(int(x), MT).date().isoformat() for x in STAMP.findall(s)]
+        stamps = DATED[k].findall(s) if k in DATED else []
         out += rows
         days += [max(stamps)] if stamps else []
     return out, min(days, default=None)

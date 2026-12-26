@@ -14,6 +14,7 @@ prints the same number and note by the same rules, reads no forecast log and wri
 on stderr and exits 1. When a newer grid is stored but does not hold the whole window (its first steps are over), a second line says so and
 gives that grid's total for the steps still to come, marked PARTIAL,
 and says when it was issued inside the first of them. No row is ever made from it.
+Where no one grid gives the total (most evenings, for a window that starts with tomorrow's report), it prints pieced()'s, marked PIECED: also never a row.
 
 Rebuild of the text-period rows (once, by hand; never by the scan):
   python3 pipeline/nws_rows.py --rebuild DAY [DAY ...] [--write]
@@ -131,6 +132,41 @@ def pick(snaps, site, first, last, now):
         if None not in xs:
             return stem, g, xs
     raise ValueError(why)
+
+
+def pieced(snaps, site, first, last, now):
+    """[(fetch stem, grid, value)] for each step, where pick() has none: the newest grid's, and for the steps over or under way
+    before it begins, the newest older grid's that holds them. For the app and --total, never a row (header, "One grid per row").
+    ValueError with the reason if the newest is stale, was read at another point than the one that fills in, or a step is missing."""
+    if last < first:
+        raise ValueError("the last morning is before the first")
+    mine = [(s, d["sites"][site]) for s, d in sorted(snaps, key=lambda s: s[0], reverse=True)
+            if (d.get("sites") or {}).get(site) and fetched_by(s, now)]
+    if not mine:
+        raise ValueError("no stored grid for this site")
+    new = mine[0][1]
+    age = fn.age_hours(now, new.get("update"))
+    if age > CFG["stale_hours"]:
+        raise ValueError(f"grid is STALE ({age:.0f} h old)")
+    held = [(s, g, {fn.parse_time(r["t"]): r["snow_in"] for r in g["rows"]}) for s, g in mine if read_at(g, site) == read_at(new, site)]
+    out = []
+    for t in needed(first, last):
+        s, g, have = next((x for x in held if t in x[2]), held[0]) if t < min(held[0][2], default=t) else held[0]
+        if have.get(t) is None:
+            raise ValueError("no stored grid holds every step of these mornings")
+        out.append((s, g, have[t]))
+    return out
+
+
+def pieced_line(snaps, site, first, last, now):
+    """(total, note) of pieced(), for --total."""
+    got = pieced(snaps, site, first, last, now)
+    parts, starts = [], needed(first, last)
+    for s in dict.fromkeys(s for s, _, _ in got):
+        xs = [(g, x) for q, g, x in got if q == s]
+        mark = f" ({IN_STEP}, so that step may hold only what is left)" if fn.parse_time(xs[0][0]["update"]) >= starts[[q for q, _, _ in got].index(s)] else ""
+        parts.append(f"{xs[0][0]['wfo']} grid issued {fn.mt(xs[0][0]['update'])}{mark}, fetch {s}Z: steps " + " ".join(f"{x:g}" for _, x in xs))
+    return f"{sum(x for _, _, x in got):.1f}", "PIECED, each step from the newest NWS grid that holds it, never a row; " + "; ".join(parts)
 
 
 def window(snaps, site, first, last, now):
@@ -266,8 +302,13 @@ def main(argv=None, now=None):
         try:
             ml, note = window(snaps, a.total[0], first, last, now)
         except ValueError as e:
-            print(f"no NWS total, {what}: {e}", file=sys.stderr)
-            return 1
+            try:
+                ml, note = pieced_line(snaps, a.total[0], first, last, now)
+            except ValueError:
+                print(f"no NWS total, {what}: {e}", file=sys.stderr)
+                return 1
+            print(f'{what}: {ml}" ({note})')
+            return 0
         print(f'{what}: {ml}" ({note})')
         newer = newer_line(snaps, a.total[0], first, last, now)
         if newer:
