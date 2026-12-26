@@ -1,0 +1,94 @@
+FXUS65 KBOU 252349
+AFDBOU
+
+Area Forecast Discussion
+National Weather Service Denver/Boulder CO
+449 PM MST Fri Dec 25 2026
+
+.KEY MESSAGES... 
+ 
+- Light mountain snow will develop this evening, ending tomorrow 
+  morning.
+ 
+- Breezy to windy periodically over the next week in the 
+  mountains, foothills, and portions of the plains.
+
+- Another round of light mountain snow expected Sunday.
+
+&&
+
+.DISCUSSION /Through Friday/...
+Issued at 1142 AM MST Fri Dec 25 2026
+
+The next week is going to characterized by stretches of upper 
+level ridging interrupted by brief shortwaves/disturbances in the
+flow aloft. A shortwave and weak cold front will move through the
+area this evening and early overnight. Wind gusts behind the 
+front will generally be around 15 to 30mph, but we could see a few
+gusts closer to 40mph in the northeastern plains. The shortwave 
+will produce some QG lift ahead of it, but most of the precip 
+associated with this event will be orographically forced, keeping 
+snow accumulations to the higher elevations. Accumulations will 
+generally be around 1 to 4 inches for elevations above 9000ft. We
+could see a few flurries across the plains, but accumulations are
+not expected. Impacts from this event should be pretty isolated, 
+but roads in our mountains will likely become slick this evening 
+through tomorrow morning, with periods of blowing snow. 
+
+Temperatures tomorrow will be slightly cooler behind the front. 
+Breezy mid level winds will be present behind the shortwave, 
+allowing for gusty winds across the higher elevations of the Front
+Range and portions of our northern and eastern plains. Clear 
+skies and subsidence could allow stronger winds aloft to mix down
+to the surface, with gusts around 20 to 35mph in the plains. The 
+stronger winds aloft will quickly move off to the east later 
+Saturday afternoon, causing winds to weaken. Weak ridging will 
+build over the area again before another shortwave and front move 
+through Sunday. Winds behind the front on Sunday look pretty 
+strong, with gusts generally around 30 to 40mph. Our mountains 
+will see another shot at snow with this shortwave, but once again,
+accumulations will be on the lighter side (trace to ~2inches) and
+stay primarily confined to the highest elevations.
+
+The rest of the week will remain relatively quiet weather-wise 
+with zonal flow or weak ridging prevailing for much of the 
+period. There will be a brief disturbance in the flow aloft on 
+Tuesday, but impacts will be limited to increased cloud cover and
+slightly cooler afternoon highs. Right now, the forecast for New
+Year's eve is above normal temperatures, no precipitation for the
+plains, and a low chance (~30%) for snow showers in the 
+mountains.
+
+&&
+
+.AVIATION /00Z TAFS through 00Z Sunday/...
+Issued at 442 PM MST Fri Dec 25 2026
+
+VFR conditions will prevail through the TAF period. Weak cyclone
+appears to have developed near BKF, which has led to winds
+gradually turning to the NE (though with speeds <6kt) at DEN.
+Expect winds to continue to slowly turn counter-clockwise this
+evening, eventually settling on a fairly light WNW for most of the
+overnight hours. Ended up removing the gusts at BJC and DEN but
+there could briefly be a channel of stronger WNW winds overnight
+with some mountain wave amplification... but it was difficult to
+try to time that. 
+
+Forecast for Saturday is relatively complicated, especially with
+rather large differences between statistical and deterministic
+guidance this afternoon. GFS MOS would suggest a continued WNW
+through most of the day, while the HRRR/RRFS slowly develop more
+of an anticyclonic flow by mid/late afternoon. Have not made any
+significant changes to the previous TAF in that time period. 
+
+&&
+
+.BOU WATCHES/WARNINGS/ADVISORIES...
+None.
+
+&&
+
+$$
+
+DISCUSSION...AP
+AVIATION...Hiris
