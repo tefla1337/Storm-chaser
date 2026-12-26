@@ -243,6 +243,9 @@ function seasons(C) {
   <p class="small">From Alta's own daily record, December to April; the inches beside each winter are its snow in those months. It counts inches and how light the snow was, not how the storms skied or whether they could be seen coming.</p></div>`;
 }
 
+/* Which of our numbers start from Utah's charts instead of these ensembles: all of Jackson's, and Alta's for storms first due before January 4 (Aybars, Dec 26).
+   Later ones at Alta still do in a warm storm, which app.json doesn't say yet. */
+const utahStart = (c, k) => c !== "CLN" || k.first < "2027-01-04";
 /* ---- one storm ---- */
 function storm(id) {
   const s = STORMS.find((x) => x.id === id) || STORMS[0];
@@ -269,7 +272,7 @@ function storm(id) {
       el.innerHTML = `<div class="two">${Object.entries(PLUME.PLACE)
         .map(([c, name]) => {
           const k = s.calls.find((x) => x.site === c)?.call;
-          return `<div class="far"><h3>${name}</h3><p>${k ? `Our number: <b>${g(k.ml)}"</b>, likely ${k.band ? `${g(k.band[0])}–${g(k.band[1])}"` : "not given"}.` : "We have no number here for this storm."} The models: likely <b>${PLUME.end(t, c, 0.25)}–${PLUME.end(t, c, 0.75)}"</b>.${k ? ` Ours can sit lower: it starts from Utah's charts, which count less snow at ${c === "CLN" ? "Alta" : "Jackson"} than these do.` : ""}</p>${PLUME.bars(t, c, low, top, step)}${PLUME.trends(t, c)}</div>`;
+          return `<div class="far"><h3>${name}</h3><p>${k ? `Our number: <b>${g(k.ml)}"</b>, likely ${k.band ? `${g(k.band[0])}–${g(k.band[1])}"` : "not given"}.` : "We have no number here for this storm."} The models: likely <b>${PLUME.end(t, c, 0.25)}–${PLUME.end(t, c, 0.75)}"</b>.${k && utahStart(c, k) ? ` Ours can sit lower: it starts from Utah's charts, which count less snow at ${c === "CLN" ? "Alta" : "Jackson"} than these do.` : ""}</p>${PLUME.bars(t, c, low, top, step)}${PLUME.trends(t, c)}</div>`;
         })
         .join("")}</div>`;
     };
@@ -643,7 +646,7 @@ const NUMBERS = [
 ];
 const thinking = () => `<section class="band head"><h1>What changed in this round</h1><div class="lead"><p>One model, one number. At any mountain, for the same mornings, each model says the same thing on every page. When two models differ now, it is nearly always the weather they disagree on.</p></div></section>
   <section class="band tight"><h2>Every snow number, and what became of it</h2><div class="scroll"><table class="tbl nums"><thead><tr><th>Number in the live app</th><th>How it becomes inches</th><th>Corrected?</th><th>Here</th></tr></thead><tbody>${NUMBERS.map(([a, b, c, d]) => `<tr><td><b>${a}</b></td><td>${b}</td><td>${c}</td><td>${d}</td></tr>`).join("")}</tbody></table></div></section>
-  <section class="band panel two"><div class="md"><h2>What still doesn't line up</h2><ul><li><strong>Our call can sit under the models at Alta and Jackson.</strong> Ours starts from Utah's charts, and the dots are set to what falls at the stakes. For January 2–3 at Alta that is 14" against the European's 24". We tested moving Alta's call or dots to match the other on six past winters. The call got no closer overall, and the dots' ranges got worse.</li><li><strong>Jackson's dots are now set to Rendezvous Bowl,</strong> not to a gauge on Teton Pass, which left them too low. Cold storms there still read about a fifth low, and mild ones about a fifth high.</li><li><strong>NBM and the NWS bring their own inches.</strong> We can't redo them with the same ratio, so a small part of any gap with them is how they count snow.</li><li><strong>Colorado isn't corrected.</strong> We haven't worked out by how much, so its European and American are as Utah's charts have them.</li></ul></div>
+  <section class="band panel two"><div class="md"><h2>What still doesn't line up</h2><ul><li><strong>Our call can sit under the models at Alta and Jackson.</strong> Ours starts from Utah's charts, and the dots are set to what falls at the stakes. For January 2–3 at Alta that is 14" against the European's 24". For storms due from January 4, Alta's call will start from the dots' own averages, except in warm storms, where they ran far too high in past winters.</li><li><strong>Jackson's dots are now set to Rendezvous Bowl,</strong> not to a gauge on Teton Pass, which left them too low. Cold storms there still read about a fifth low, and mild ones about a fifth high.</li><li><strong>NBM and the NWS bring their own inches.</strong> We can't redo them with the same ratio, so a small part of any gap with them is how they count snow.</li><li><strong>Colorado isn't corrected.</strong> We haven't worked out by how much, so its European and American are as Utah's charts have them.</li></ul></div>
   <div class="md"><h2>Smaller things</h2><ul><li><strong>One clock.</strong> The 15-day charts used to count midnight to midnight. They now count to the 5 am report, like the rest.</li><li><strong>New snow on the week's grid</strong> is our number when we have one. It used to be NBM's.</li><li><strong>A storm already under way</strong> counts what has been reported. Jackson's 10" has 2" on the ground and 8" to come. The live app does this now too.</li><li><strong>One color a model.</strong> The NWS and the European AI shared one.</li></ul><h3>Not live yet</h3><p>This is a snapshot of one evening. The short words for each storm were cut by hand from the update. If you like this, the written update would have to make them.</p></div></section>`;
 
 /* ---- start ---- */
