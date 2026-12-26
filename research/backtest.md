@@ -4170,3 +4170,73 @@ NOAA's January to March outlook (Dec 17) tilts the other way on the divide, 40% 
 **What is done with it:** nothing in the updates, the playbook or the app changes by this page. One line is offered to the updates' "Long range": in an El Niño this strong the I-70 divide and Steamboat lean dry through February, and on the divide the lean is gone by March. The other signals are worth a mention only when they explain a pattern the models already show.
 
 Rebuild: `research/longrange.py` (`now` prints this winter's shares, the strong El Niños by month and the odds by El Niño and La Niña). Both readings, the data and the rebuild note: `research-data`, `longrange/`.
+
+## Which past storms skied best, and could we have known? (PLAN §34; Dec 26 2026)
+
+**For Aybars: past 20 inches, a storm's size was a weak guide to how well it skied. Whether it looked cold and calm 4 or 5 days out was a better one.** At Alta 53% of the 20 to 30" storms skied well and 74% of the 40"+ ones; by the forecast, 75% of those that looked cold and calm and 38% of the rest. Of all 146 Alta storms of 20"+ in three mornings since 2004-05, 59% skied well (two or more good days of four), 23% were mixed and 18% never gave a good day: dense snow was a reason in 23 of those 26, wind in 15. The snowiest storm of the winter had the most good days in only 8 winters of 21, about what luck gives.
+**It changes nothing today.** The two uses written down beforehand both fell short of their bars. The cold-and-calm split was found after the look, so it is a lead with one more test to pass before it reaches a brief (`TODO.md`).
+
+**The measure holds (finding).** A good day has fresh snow (6" that morning, or 10" in two), a top layer of 11:1 or lighter that isn't upside down, 700 mb wind under 25 kt, and -3 C or colder up there at 5 pm. Rules and code were committed before results (91963b5, 99faedf; this test was read before any storm, ddb3b64). A blind reader rated the Utah Avalanche Center's words on 150 random fresh days; 104 said something about the ride:
+
+| Two fresh days, which rode better? | Right | 90% range |
+|---|---|---|
+| **The four checks** (60 good days against 44) | **74%** | 66 to 81% |
+| Inches in two mornings, above or below the middle | 55% | 46 to 64% |
+| Light alone / Calm alone / Stays cold alone | 68 / 76 / 76% | 60 to 76 / 66 to 86 / 60 to 91% |
+
+A second model agreed within a point on 97% of 31 days (rank 0.88). On the 49 days whose words never mention density, the four checks still get 74% (63 to 84%; after the look).
+
+**1 and 2. Is the biggest the best, and why do big ones disappoint?** (description)
+
+| | Alta, 146 storms | Jackson, 121 storms (weaker record) |
+|---|---|---|
+| Skied well / mixed / disappointed | 59 / 23 / 18% | 67 / 21 / 12% |
+| Skied well: 20 to 30", 30 to 40", 40"+ | 41 of 77, 25 of 42, 20 of 27 | 58 of 86, 18 of 28, 5 of 7 |
+| 40"+ less 20 to 30", 90% range | +21 points (+1 to +38) | +4 (-20 to +33) |
+| Reasons, disappointed (a storm can have two) | dense 23, wind 15, warm afternoons 6, of 26 | dense 12, wind 10, warm afternoons 3, of 14 |
+| Snowiest storm had the most good days | 8 of 21 winters (dealt at random: 7.6) | 8 of 21 (6.7) |
+| Storms that skied well, a winter | middle 4, from 0 to 10 | middle 4, from 1 to 8 |
+
+Counting the known closures moves three Alta storms from well to mixed and nothing else. Moving the lines (10 or 12:1, 22 or 30 kt) puts Alta's share that skied well at 51 to 65%; dense snow stays the first reason and the snowiest storm still wins 7 or 8 winters. Best at Alta, four good days of four: Mar 8 and 19 2006, Apr 8 2008, Dec 25 2012, Mar 21 2013, Mar 31 2014, Dec 12 2022, Feb 22 2023, Apr 2 2025 (first ski day). Never good at 35" or more: Jan 1 2006, Dec 12 2009, Dec 31 2022, Jan 10 2023, Dec 2 2023, Jan 13 2024.
+
+**3. Which days?** (description) At Alta a three-day trip got 1.4 good days if it started on the storm's first big morning or the day after, 1.0 a day before or two days after it, 0.7 two days before (Jackson: 1.6, 1.1 and 1.3, 0.7). The second and third mornings were good most often (53 and 54%), the first and the day after the storm less (37 and 32%).
+
+**4. Seen ahead?** (description: under the bar) Share of storms with the flag up, 4 or 5 days out, at Alta:
+
+| Flag | Had the problem | Didn't | To 2014-15 | Since | Bar |
+|---|---|---|---|---|---|
+| Warm (water falling above -7.5 C) | 58% of 62 | 21% of 77 | 68 / 17% | 52 / 25% | 60 / 30%, both halves |
+| Windy (25 kt or more on average) | 23% of 30 | 4% of 109 | 21 / 4% | 25 / 3% | the same |
+
+Warm just misses. Windy is rarely up but seldom wrong: 7 of its 11 storms had the wind problem. A perfect forecast would do no better on warm (48 and 16%), so the flag, one average over four days, is the blunt part more than the model.
+
+**5. Would it have moved the trip?** (description: under the bar) Picking dates by forecast good days instead of forecast snow added 0.09 good days a trip at 2 or 3 days' notice (90% +0.02 to +0.15; the bar was 0.3), on 126 Alta storms; Jackson +0.17 on 120. Picking by snow already gets 1.38 of the 1.79 on offer. Shifting the trip two days later on purpose cost 0.25.
+
+**6. Which place?** (description) As §34 scored them Jackson had more good days on the same dates (1.41 against 1.13 a trip), but its way of scoring is more lenient. Scored the same way they tie (1.41 and 1.38, 251 storms). Going where the forecast pointed 2 or 3 days out got 1.64, against 1.57 by snow alone and 1.82 for always being right; at 4 or 5 days the gain over staying with one place was within the noise.
+
+**After the look, leads only**
+
+| At 4 or 5 days | Alta: skied well | Disappointed | Jackson: skied well | Disappointed |
+|---|---|---|---|---|
+| **Neither flag up** | **75%** of 83 (90% 68 to 81) | 11 | **80%** of 79 (74 to 86) | 3 |
+| Warm or windy | 38% of 56 (28 to 46) | 13 | 43% of 42 (30 to 58) | 11 |
+
+- The gap shows in both halves of the winters at both places, is wider at Alta 2 or 3 days out (79 and 34%) and narrower at 6 or 7 (68 and 49%).
+- **Between two storms of one winter,** the one with more snow on the ground skied better 53% of the time at Alta (48 to 57%), the one with more snow in the forecast 45% (38 to 52), the one with fewer flags 63% (56 to 69). Jackson 54, 42 and 69%.
+- **Wind goes with dense snow, not only warmth.** On Alta's 915 fresh days, at -7.5 to -12 C the top layer was under 11:1 on 9% of calm days and 40% of windy ones; colder and calm 3%; warmer 50% calm, 71% windy.
+
+**Aybars's own trips.** The measure gives none of their judged days a pass. Jan 13 2024 at Alta (47", dense and windy) and Feb 1 2025 at Jackson (dense, windy, warm) fit what they said of them, and Jackson's next storm, Feb 16 2025, had four good days of four. It is wrong on Apr 3 2026, their favorite day: 12" that morning at 10:1, just over the line. The flags would have helped with one of the three: wind on Jan 13 2024, and only at 2 or 3 days. For Feb 1 2025 this model had cold air in by Feb 3 that never came. For Apr 1 2026 they said warm at every lead, and Apr 3 was a great day anyway.
+
+**Terrain openings can't be judged from past data yet.** No archive was found for Mineral Basin, the Alta or Jackson terrain. Snowbird's and Alta's alert accounts on X post each opening to the minute since late 2017 and need a signed-in reader. From Dec 23 2026 our own hourly lift log has it (`summit-wind`, `lifts/`).
+**Colorado** has no public daily snow and water at the resorts, so no storm there was scored. In 15 rated case days, the five rated 4 or 5 were all clearing days or cold air behind a front, and of the three rated 1 or 2 one was windy, one warm and dense, one hardly snowed.
+
+**What could still be wrong**
+- The avalanche forecasters read Alta's own snow report, so Light is partly tested on itself.
+- Jackson has no daily water: Light there is a temperature, right on 73% of Alta's fresh days when tried there, and the model's wind runs 4 kt slow. Its flags and its scores come from the same model.
+- 21 Alta storms of 20"+ can't be scored (a day missing). Storms were picked by what fell, so false alarms for snow aren't in it.
+- One run of an older American model. The measure says nothing on trees, crowds, base depth, light or lines.
+- Six questions, two places, three leads: well over 50 cells were read, and the leads are the best-looking of them.
+
+**What is done with it:** the storm list goes to the work on which storms deserve a chase. One test is left before a brief may say "cold and calm" of a storm 4 or 5 days out: whether the same forecast checks pick the better-riding days among the 409 fresh days whose words nobody has read.
+
+The list, inputs and rebuild note: `research-data`, `storm-ski/`. Script: `research/storm_ski.py`.

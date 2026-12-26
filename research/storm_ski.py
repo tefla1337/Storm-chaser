@@ -635,6 +635,11 @@ def after(work):
         top = [max(range(len(w)), key=lambda i: (w[i]["snow"], w[i]["d"])) for w in by]
         luck = [sum(q[t] >= max(q) for t, q in zip(top, [g.permutation([s["good"] for s in w]) for w in by])) for _ in range(4000)]
         print(f"   snowiest had the most good days: {sum(w[t]['good'] >= max(s['good'] for s in w) for t, w in zip(top, by))} of {len(by)}; with good days dealt at random within a winter {np.mean(luck):.1f} (90% {np.percentile(luck, 5):.0f} to {np.percentile(luck, 95):.0f})")
+        w, inch, ok = (np.array([f(s) for s in Z], float) for f in (lambda s: s["winter"], lambda s: s["snow"], lambda s: s["good"] >= 2))
+        own = np.random.default_rng(34)
+        gap = lambda i: ok[i][inch[i] >= 40].mean() - ok[i][inch[i] < 30].mean() if (inch[i] >= 40).any() else np.nan
+        z = [gap(np.concatenate([np.flatnonzero(w == y) for y in own.choice(np.unique(w), len(np.unique(w)))])) for _ in range(2000)]
+        print(f"   skied well, 40\"+ less 20 to 30\": {gap(np.arange(len(w))):+.0%} (90% {np.nanpercentile(z, 5):+.0%} to {np.nanpercentile(z, 95):+.0%})")
     print("Alta with other lines:")
     base = RATIO, WIND
     for r, w in ((11, 25), (10, 25), (12, 25), (11, 22), (11, 30)):
