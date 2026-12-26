@@ -5025,3 +5025,79 @@ Dropping every calm hour as iced changes no verdict.
 - The strongest gust was 1.52 to 1.62 times the strongest hour where the page uses 1.72. On HRRR's own wind the lines still sort the mornings, so it was left alone.
 
 **Limits.** Berthoud Pass lost 23 of its 105 mornings, and the page had more wind on those (30 mph against 25), so its stormiest are missing. Copper has almost nothing from last winter. The hold lines are one Oregon resort's. One factor can't mend everything: where the page said under 10 mph, more was measured at all three (page over measured 0.67 to 0.85), and where it said 30 or more, less was at Copper and A-Basin (1.28, 1.49; Winter Park 1.03). The storm maps and the app's other pages use the same factors at all hours; they were not tested here.
+
+## What is left of a falling storm (PLAN §52; Dec 26 2026)
+**Once a storm is falling, the newest run says what is left better than our call less what is reported.** 930 mornings in 119 storms, six winters, Alta, Jackson, Steamboat, A-Basin and Copper. The rules and the code (commit `7b5bba6`) were reviewed on another model before the one run.
+
+**1. The reading: Fresh is closer.** By the table set beforehand, the mornings left start from the newest NBM.
+
+| Way | Usual miss | Said less fell |
+|---|---|---|
+| Call less reports (what the app did) | 5.5" | -0.9" |
+| **Fresh: the newest run** | **3.5"** | -0.9" |
+| Half and half | 4.2" | -0.9" |
+| Leaned by how the storm has run | 3.4" | -1.0" |
+| The call's own mornings | 4.0" | -1.6" |
+
+- **Fresh against call less reports: Closer,** by 2.0" (95% range 1.6 to 2.5). It won 96 storms and lost 23, and all six winters went its way.
+- **Half and half: Farther** than fresh, by 0.7". **Leaned: Not settled** (0.1" ahead; -0.1 to 0.3, with 0.83% beyond each end as for all three of these): a storm running over or under its call isn't shown to go on that way.
+- **The newest run does know more,** and doesn't only gain from no longer subtracting: the call's own mornings missed by 0.5" more (0.1 to 0.9), and lost in 77 storms of 119. That is about a quarter of the gain; the rest is from not subtracting. All five mountains together: at A-Basin and Copper the newest run was no closer than the call's own mornings (the reviewer's count).
+
+**2. A storm that has reached its call is not over (description).** In 198 cases (70 storms) an inch or less of the call was left. Another 6.1" fell on average. The newest run said 4.2" (3.3" of it was in the call's own mornings all along); the app would have said 0.1".
+A storm running a third or more under its call (237 cases, 81 storms) doesn't owe the rest either: call less reports said 13.7", 9.7" fell, the newest run said 10.0".
+
+**3. By mornings left and by mountain (description).** Inches off, call less reports then fresh: one morning left 4.2 and 2.2, two or more 8.8 and 6.0; Alta 7.9 and 5.4, Jackson 7.9 and 4.9, Steamboat 5.3 and 3.3, A-Basin 2.9 and 1.8, Copper 3.4 and 2.2. Fresh ran low at Alta (10.3" said, 11.8" fell) and Jackson (7.7", 11.2"; its headline stake) and high at Steamboat (8.2", 6.8") and A-Basin (4.5", 3.8").
+
+**4. The range works.** From the most likely in whole inches: down 1.2 and up 2.5 times the root of (most likely + 1). Made without each winter and tried on it, 9% fell under and 11% over.
+
+| Most likely | 0 | 1 | 2 | 3 | 4 | 6 | 8 | 10 | 14 |
+|---|---|---|---|---|---|---|---|---|---|
+| Range | 0–3 | 0–5 | 0–6 | 1–8 | 1–10 | 3–13 | 4–16 | 6–18 | 9–24 |
+
+It isn't even (description): over the top 18% of the time at Jackson and 17% at Alta, 3% at Steamboat, 1% at Copper and none at A-Basin; under the bottom 21% at Steamboat, and 20% where the most likely was 6" or more.
+
+**This winter's own calls, listed and not read.** Ten finished cases, all from one storm (Dec 19 to 23): call less reports missed by 2.3", the newest NBM by 1.9", closer in 6 of 10. One storm says nothing yet.
+
+**Limits.** The call here is NBM's, not ours. Version 4, its 06z run; today's is version 5, and our updates have a newer run or, for tomorrow's report, an average of three models. Six winters read before, for other questions. Winter Park, Snowmass and Targhee untested. Storms that grew past the call's mornings were graded on those mornings alone.
+**Use:** the card "The rest of a falling storm" in `playbook/model-trust.md` (a trial), printed by `pipeline/rest_of_storm.py`.
+
+## Is HRRR's wind on top right for the storm maps? (PLAN §53; Dec 26 2026)
+
+**What it changes for Aybars: nothing until he says yes.** On six winters of past storms the maps' wind strength was right at Winter Park, Copper, Steamboat and Snowmass, a third too strong at A-Basin and 30% too strong at Highlands. Its direction was right at five of the six, but for one wind: when HRRR says southwest, Copper's and Steamboat's stations mostly have south. **It grades the wind at one station on top. Where that wind puts the snow is the terrain rule's claim, and is not tested here.**
+
+Rules reviewed first (d110e9aa, then the reviewer's five errors fixed), read once. Storms are days with 1"+ in HRRR's own snow, December to March, 2020-21 to 2025-26, at the hours it had 0.02" or more. Forecast: HRRR's evening run, hours to 4 pm the next day.
+
+| | Winter Park | Copper | A-Basin | Steamboat | Snowmass | Highlands |
+|---|---|---|---|---|---|---|
+| Storm days / spells | 195 / 82 | 176 / 80 | 220 / 98 | 221 / 84 | 197 / 73 | 153 / 61 |
+| Page over measured (90%) | 1.07 (1.04 to 1.10) | 1.11 (1.07 to 1.14) | **1.33** (1.29 to 1.38) | 1.02 (0.99 to 1.03) | 0.91 (0.88 to 0.94) | **1.30** (1.21 to 1.39) |
+| Miss an hour, against the station's usual | 5.9 mph, 32% less | 5.4, 12% less | 8.3, 20% **more** | 3.8, 26% less | 4.9, 29% less | 7.5, 1% **more** |
+| The storm's word right (light, windy, strong) | 139 | 131 | 130 | 185 | 152 | 84 |
+| A factor from the other winters' storms | no help | no help | **helps:** 0.87 for 1.16, miss 5.4, words 154 | no help | no help | **helps:** 0.60 for 0.78, miss 5.9, words 102 |
+| Side right within 45 degrees (90%) | 91% (90 to 92) | 85% (82 to 88) | 86% (83 to 88) | 88% (86 to 90) | 97% (96 to 98) | 73% (63 to 83) **Not settled** |
+| Storms with the side 90 or more off | 1 | 2 | 1 | 4 | 1 | 11 of 153 |
+
+Dropping every calm hour as iced changes no verdict. Factors for day and night apart helped at A-Basin and Highlands, but less than one factor. Reading Steamboat, Snowmass and Highlands on the high ground nearby stands: at Snowmass the station's own cell had less miss (4.6 against 4.9), but its side was right in 1 point fewer of the hours, which the rule doesn't allow.
+
+**Southwest wind.** At Steamboat, turning HRRR's 203 to 247 degrees 60 toward south passed (right in 50% of 292 hours, then 77%). A look afterwards found 45 better there, and Copper's station standing about 45 south of HRRR too, right in only about 4 hours of 10. Both were then tried once on Novembers and Aprils not read before, by a rule pushed first (PLAN §53, the added part):
+
+| Hours right, November and April | hours | as it is | turned 45 | turned 60 | 45 beats no turn in |
+|---|---|---|---|---|---|
+| Steamboat | 55 | 29 | 39 | 36 | 91% of redraws |
+| Copper | 60 | 14 | 52 | 51 | 100% |
+
+So 45 is put forward at both. About one storm hour in ten at Steamboat has this wind.
+
+**By the rules, for Aybars's yes** (`pipeline/app_wind.py`): A-Basin's factor to 0.87 and Highlands' to 0.60; the 45-degree turn at Copper and Steamboat. Trust words: strength "good" at A-Basin and Highlands (both rough) and Copper (fair); direction "good" at A-Basin and Steamboat (both fair). Highlands' direction stays rough. The maps then give a wind in mph at A-Basin and Highlands, where they gave none.
+
+**Two past storms on the maps page, old wind and new** (real HRRR wind and snow; sun and temperature made up):
+- *Copper, Feb 23 2022, 8":* HRRR said southwest, the station had 169 degrees. "Start at Spaulding Bowl" becomes "Start at Tucker Mountain", and the easier runs change from Union Bowl to Upper Enchanted Forest.
+- *A-Basin, Jan 14 2024, 16":* strong wind (28 mph) becomes windy (21; the station had 21). The warning that wind can pack open snow stiff goes, and West Wall stays the first pick.
+They were the storm with the most snow at Copper in mostly southwest wind, and the second at A-Basin where the word changes.
+
+**Looked at afterwards, so descriptions (`storm_map_wind.py after`)**
+- **Highlands' vane was off, not HRRR.** In five of the 18 months both report it stood 55 to 132 degrees from Snowmass's (Dec 2022, Dec 2023 to Feb 2024, Feb 2025), and within 22 in the rest. Without those months HRRR's side was right in 1,020 of 1,189 hours (86%), and the factor 0.57. The months were picked after the reading, so the maps keep calling this side rough.
+- **The strong hours are undersold at Snowmass:** the page has 12 of the 290 hours measured at 25+ mph, so it almost never says strong there, and one factor can't mend that. Elsewhere it has 65 to 91% of them at the page's factors; A-Basin and Highlands fall to 71% and 28% with the new ones, the price of far fewer false ones (1,475 and 736 hours said 25+, then 778 and 244).
+- **From mid-morning to 4 pm the maps still blow too hard at Copper** (1.18 on all days, 1.26 in storms). A separate daytime factor cut the storm miss by 8%, under the bar.
+
+**Limits.** HRRR chose the storm hours, so storms it missed aren't here. Berthoud Pass lost 39 storm days, windier ones by the page (32 mph against 25), Highlands 62 and Snowmass 37. A-Basin's and Highlands' stations are the ones the new factors are for, so a good score says the wind is right at the station. The turn has hard edges: a wind that swings from 247 to 248 degrees jumps 46 on the page. Alta, Snowbird and Jackson were not read.

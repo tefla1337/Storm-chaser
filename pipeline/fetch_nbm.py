@@ -213,8 +213,8 @@ def render(cfg, sites, results, run, fetched, doubt=""):
         f"**Water is given only for mornings within {cfg['hourly_water_h']} h of the run; \"–\" after that is not a dry day.** Past "
         "there NBM's water comes in longer totals that run low, so a storm would seem to grow as it got closer. Read later days "
         "by snow here, and take their water from the ensembles.",
-        "**Only Lift-hrs snow is the named day.** Water, Snow, Lo/Hi, frz lvl and Max gust cover the 24 h "
-        "*before* that morning (6 am the previous day to 6 am): Tue's gust is Monday's day and Monday night.",
+        "**Read across as a ski day:** Water and Snow are what fell in the 24 h *before* that morning's report; Lift-hrs snow, Lo/Hi, "
+        "frz lvl and Max gust are the named day itself (the last three from its 6 am to the next). Never shift them: Tue's gust is Tuesday's, and the snow that falls in it is in Wed's row.",
         "",
     ]
     for s in sites:
@@ -231,11 +231,15 @@ def render(cfg, sites, results, run, fetched, doubt=""):
             f"Cell {r['grid_elev_ft']:,} ft, {read_at(s)} · next 5 mornings: "
             f"{tot('snow_in', 5, '.0f')}\" snow · {len(days)} mornings: "
             f"{tot('snow_in', len(days), '.0f')}\" snow (– = a gap in the hours)")
-        # Every column but Lift-hrs snow is the 24 h ending 6 am (reduce()); the headers say so, because a
-        # gust or high read as the named day's was quoted a day late (Dec 19 2026 brief).
+        # In the stored rows every value but Lift-hrs snow is the 24 h ending 6 am (reduce()), and readers of runs/nbm rely on that. Here the
+        # weather of the day is printed on its own day, off the next row: with only a label, gusts were quoted a day late on Dec 19 and 26 2026.
+        weather = ("t_lo_f", "t_hi_f", "fzl_min_ft", "gust_max_mph")
+        today = dt.date.fromisoformat(days[0]["morning"]) - dt.timedelta(days=1)
+        lines.append(f"{today:%a %m/%d} itself (6a→6a): Lo/Hi {fmt(days[0]['t_lo_f'])}/{fmt(days[0]['t_hi_f'])} °F, max gust {fmt(days[0]['gust_max_mph'])} mph")
+        days = [x | {k: y.get(k) for k in weather} for x, y in zip(days, [*days[1:], {}])]
         cols = [("Morning", None, None), ("Water (prev 6a→6a)", "water_in", 2), ("Snow (prev 6a→6a)", "snow_in", 1),
-                ("Lift-hrs snow (6a-4p)", "snow_day_in", 1), ("Lo/Hi °F (prev 6a→6a)", "temps", None),
-                ("Min frz lvl ft (prev 6a→6a)", "fzl_min_ft", 0), ("Max gust mph (prev 6a→6a)", "gust_max_mph", 0)]
+                ("Lift-hrs snow (6a-4p)", "snow_day_in", 1), ("Lo/Hi °F (that day 6a→6a)", "temps", None),
+                ("Min frz lvl ft (that day 6a→6a)", "fzl_min_ft", 0), ("Max gust mph (that day 6a→6a)", "gust_max_mph", 0)]
         keep = [c for c in cols if c[1] in (None, "temps") or any(x[c[1]] is not None for x in days)]
         lines.append("| " + " | ".join(c[0] for c in keep) + " |")
         lines.append("|" + "---|" * len(keep))
