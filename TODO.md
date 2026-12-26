@@ -23,7 +23,6 @@ item when it's done (CLAUDE.md, "One home per fact").
 - [ ] First scorecard read (`obs` branch `latest/scorecard.md`): are rows written every storm day, range hit rate.
 
 ## Dated
-- [ ] **"Cold and calm" beside Alta storms (Aybars's yes, Dec 26):** the rule card in `playbook/chase-rules.md`, then its line in `pipeline/SCAN.md` (that thread's owner). `pipeline/cold_calm.py` makes and logs the flag every day.
 - [ ] **In spring, grade "cold and calm"** by the test's own rule (one flag a ski day: the run 4 days before, else 5; fresh days only) and by how the avalanche forecasters say the snow rode: the live check a *working* card needs. Before Dec 1 2027, check NOAA hasn't changed the GEFS version: the built-in usual error is this version's.
 - [ ] **Mon Mar 1 2027: did the one long-range lean hold?** Water at Berthoud Summit, Copper and Tower from Dec 15 to Feb 28 as a share of usual (El Niño leans dry: `research/backtest.md`, "What very long range signals say about our storms"). One winter can't prove it; say in "Long range" which way it went, and whether March is turning.
 - [ ] **After any 6"+ windy storm Aybars skis at Jackson, Alta, Snowbird or Steamboat:** ask which of the two areas named in `make/RULE-13.md` (`storm-maps` branch) had more snow, and log the answer there.
