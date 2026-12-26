@@ -1,0 +1,57 @@
+{
+ "id": "jackson-2026-12-31",
+ "meta": {
+  "region": "jackson",
+  "codes": [
+   "JHRV"
+  ],
+  "logged": "2026-12-26",
+  "window": [
+   "2026-12-30",
+   "2027-01-03"
+  ]
+ },
+ "files": [
+  "ens/2026122600/JHRV.png",
+  "flow/bigday/2026122600.json",
+  "flow/coldcalm/2026122600.json",
+  "flow/ecmwf_aifs025_ensemble/2026122600.json",
+  "flow/ecmwf_aifs025_ensemble/2026122606.json",
+  "flow/ecmwf_ifs025_ensemble/2026122600.json",
+  "flow/ecmwf_ifs025_ensemble/2026122606.json",
+  "flow/google_weathernext2_ensemble/2026122600.json",
+  "flow/ncep_aigefs025/2026122606.json",
+  "flow/ncep_gefs05/2026122600.json",
+  "flow/ncep_gefs05/2026122606.json",
+  "flow/nws/202612260017.json",
+  "flow/nws/202612261217.json",
+  "flow/nws/202612261247.json"
+ ],
+ "why": {
+  "ens/2026122600/JHRV.png": "issued",
+  "flow/bigday/2026122600.json": "cycle",
+  "flow/coldcalm/2026122600.json": "cycle",
+  "flow/ecmwf_aifs025_ensemble/2026122600.json": "cycle",
+  "flow/ecmwf_aifs025_ensemble/2026122606.json": "issued",
+  "flow/ecmwf_ifs025_ensemble/2026122600.json": "cycle",
+  "flow/ecmwf_ifs025_ensemble/2026122606.json": "issued",
+  "flow/google_weathernext2_ensemble/2026122600.json": "issued",
+  "flow/ncep_aigefs025/2026122606.json": "issued",
+  "flow/ncep_gefs05/2026122600.json": "cycle",
+  "flow/ncep_gefs05/2026122606.json": "issued",
+  "flow/nws/202612260017.json": "cycle",
+  "flow/nws/202612261217.json": "cycle",
+  "flow/nws/202612261247.json": "cycle"
+ },
+ "cited_missing": [],
+ "waiting_for_complete_run": [],
+ "rule": {
+  "cited": "runs named on a `runs:` line in the live file",
+  "issued": "runs named in a brief's issue record",
+  "cycle": {
+   "ens": "00z daily; 12z from 72 h before the window",
+   "rrfs": "[6, 18]z from 60 h before the window",
+   "flow": "[0, 12]z cycles, all models, all sites"
+  }
+ }
+}
