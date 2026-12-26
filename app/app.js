@@ -1368,10 +1368,10 @@
     if (l && l.gap) return `<p class="cap when">A morning's report is missing, so how much of the ${g(k.ml)}" is left isn't known</p>`;
     if (l && l.over) return `<p class="cap when">Every morning of this storm is reported: ${g(l.got)}" against our ${g(k.ml)}"</p>`;
     if (l && !l.in) return `<p class="cap when">The ${g(l.got)}" reported ${l.got >= k.ml ? "has reached" : "is about all of"} our ${g(k.ml)}"</p>`;
-    const so = l && l.got ? `${g(l.got)}" of our ${g(k.ml)}" is reported. ` : "";
-    if (!mine) return so ? `<p class="cap when">${so}${k.split ? `Our day-by-day split puts none of the rest ahead` : `The other ${g(l.in)}" is not in a report yet`}</p>` : "";
+    const so = l ? `${g(l.got)}" of our ${g(k.ml)}" is reported. ` : "";
+    if (!mine) return l ? `<p class="cap when">${so}${l.dry ? "Our day-by-day split puts none of the rest on mornings not yet reported" : `The other ${g(l.in)}" is not in a report yet`}</p>` : "";
     const ahead = mine.reduce((t, x) => t + x.in, 0),
-      head = !so ? `When that ${g(k.ml)}" falls` : ahead < l.in ? `${so}Our day-by-day split has only ${g(ahead)}" more ahead` : `${so}The other ${g(l.in)}", not in a report yet`;
+      head = !l || (!l.got && ahead >= l.in) ? `When that ${g(k.ml)}" falls` : ahead < l.in ? `${so}Our day-by-day split has only ${g(ahead)}" on mornings not yet reported` : `${so}The other ${g(l.in)}", not in a report yet`;
     const near = all.filter((y) => {
         const s = shown(y);
         return s && s[0].steps === mine[0].steps && s[0].at <= mine.at(-1).at && s.at(-1).at >= mine[0].at;

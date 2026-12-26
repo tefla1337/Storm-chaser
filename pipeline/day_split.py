@@ -108,20 +108,21 @@ def morning(x):
 def left(k, reported):
     """What is still to come of one of our numbers. reported: [{"d": morning, "in": inches or None}] at its stake. None while no morning of the storm
     is reported, or with no number of ours. Else {"got": reported so far, "gap": a morning is missing before a later one, "over": every morning is in,
-    "in": our total less got, "split": the pieces to come, never more than "in" nor than the split had them, or None if they hold nothing}.
-    On a gap "in" and "split" are None and "over" is False."""
+    "in": our total less got, "split": the pieces to come, never more than "in" nor than the split had them, or None, "dry": the split had nothing on those pieces}. "split" is also
+    None when too little is left to place. On a gap "in" and "split" are None and "over" is False."""
     got = {x["d"]: x["in"] for x in reported if x["in"] is not None and k["first"] <= x["d"] <= k["last"]}
     if not got or k["ml"] is None:
         return None
     last = max(got)
     day = dt.date.fromisoformat
     gap = len(got) < (day(last) - day(k["first"])).days + 1
-    out = {"got": sum(got.values()), "gap": gap, "over": not gap and last >= k["last"], "in": None, "split": None}
+    out = {"got": sum(got.values()), "gap": gap, "over": not gap and last >= k["last"], "in": None, "split": None, "dry": False}
     if gap:
         return out
     out["in"] = max(0, int((k["ml"] - out["got"]) * 2 + 0.5) / 2)
     ahead = [x for x in k.get("split") or [] if morning(x) > last]
     share, had = sum(x["share"] for x in ahead), sum(x["in"] for x in ahead)
+    out["dry"] = bool(k.get("split")) and not had
     amounts = [x["in"] for x in ahead] if had <= out["in"] else share and rounded(out["in"], [x["share"] / share for x in ahead])
     if share and amounts and sum(amounts):
         out["split"] = [{**x, "in": a, "share": round(x["share"] / share, 3)} for x, a in zip(ahead, amounts)]
@@ -175,7 +176,7 @@ def under_way(x):
     if x["gap"]:
         return f"{x['got']:g}\" reported, but a morning is missing, so what is left isn't known"
     said = ", ".join(f"{y['label']} {y['in']:g}\"" for y in x["split"] or [] if y["in"])
-    return f"{x['got']:g}\" reported, {x['in']:g}\" of our total not yet" + (f"; still ahead in the split: {said}" if said else "; the split puts none of it ahead")
+    return f"{x['got']:g}\" reported, {x['in']:g}\" of our total not yet" + (f"; the split has on mornings not yet reported: {said}" if said else "; the split puts none of it on mornings not yet reported" if x["dry"] else "")
 
 
 if __name__ == "__main__":

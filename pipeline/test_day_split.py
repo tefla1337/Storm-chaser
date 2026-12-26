@@ -97,11 +97,14 @@ def test_a_storm_partly_on_the_ground_boxes_only_what_is_left():
         assert hole["gap"] and not hole["over"] and hole["in"] is None and hole["split"] is None
     short = ds.left({**k, "split": [{**x, "in": i, "share": i / 10} for x, i in zip(split, [1, 8, 1, 0, 0, 0])]}, [day("2026-12-25", 4)])
     assert short["in"] == 6 and [x["in"] for x in short["split"]] == [1, 0, 0, 0], "a short start is not moved onto the days ahead"
+    assert not short["dry"]
+    little = ds.left({**k, "split": [{**x, "in": i, "share": i / 10} for x, i in zip(split, [0, 0, 2, 2, 2, 2])]}, [day("2026-12-25", 9.5)])
+    assert little["in"] == 0.5 and little["split"] is None and not little["dry"], "too little left to place is not an empty split"
     assert ds.left({**k, "ml": None}, [day("2026-12-25", 2)]) is None
-    dry = ds.left({**k, "split": [{**x, "share": 0} for x in split]}, [day("2026-12-25", 2)])
-    assert dry["in"] == 8 and dry["split"] is None
+    dry = ds.left({**k, "split": [{**x, "in": 0, "share": 0} for x in split]}, [day("2026-12-25", 2)])
+    assert dry["in"] == 8 and dry["split"] is None and dry["dry"]
     assert ds.left({**k, "split": None}, [day("2026-12-25", 2)])["in"] == 8
-    assert ds.lines({"JHRV": [{**k, "left": got}]})[1].startswith('  under way, what the app shows: 2" reported, 8" of our total not yet; still ahead in the split: ')
+    assert ds.lines({"JHRV": [{**k, "left": got}]})[1].startswith('  under way, what the app shows: 2" reported, 8" of our total not yet; the split has on mornings not yet reported: ')
 
 
 if __name__ == "__main__":
