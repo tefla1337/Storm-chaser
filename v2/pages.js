@@ -54,13 +54,17 @@ function line(c) {
   for (const k of s.calls) {
     const mine = {};
     for (let d = k.first; d <= k.last; d = plus(d, 1)) mine[d] = { in: 0, k };
-    for (const x of k.split || []) {
+    /* A storm partly on the ground: only what day_split.left() still has to come. With a report missing it can't say, so the mornings are left to the models. */
+    if (k.left?.gap) continue;
+    const pieces = k.left ? k.left.split || [] : k.split || [],
+      total = k.left ? pieces.reduce((t, x) => t + x.in, 0) : k.ml;
+    for (const x of pieces) {
       const o = mine[plus(mtDay(x.at), 1)];
       if (o) o.in += x.in;
     }
     const v = Object.values(mine),
-      unit = k.ml % 1 ? 0.5 : 1;
-    let left = Math.round((k.ml - v.reduce((t, o) => t + (o.v = Math.floor(o.in / unit) * unit), 0)) / unit);
+      unit = total % 1 ? 0.5 : 1;
+    let left = Math.round((total - v.reduce((t, o) => t + (o.v = Math.floor(o.in / unit) * unit), 0)) / unit);
     for (const o of [...v].sort((a, b) => b.in - b.v - (a.in - a.v))) if (left-- > 0) o.v += unit;
     for (const [d, o] of Object.entries(mine)) ours[d] ??= o;
   }
@@ -97,22 +101,6 @@ function oneNumber() {
     }
     s.mornings = Object.values(by).sort((a, b) => (a.d < b.d ? -1 : 1));
   }
-}
-/* A call that is partly on the ground: the mornings reported so far count as reported, and only what is left of our total is still to fall. */
-function restOfCalls() {
-  for (const s of SITES.map((c) => D.sites[c]))
-    for (const k of s.calls) {
-      const got = Object.fromEntries(s.fell.days.filter((x) => x.in != null && x.d >= k.first && x.d <= k.last).map((x) => [x.d, x.in])),
-        on = (x) => plus(mtDay(x.at), 1),
-        ahead = (k.split || []).filter((x) => got[on(x)] == null),
-        all = ahead.reduce((t, x) => t + x.share, 0);
-      if (!Object.keys(got).length || !ahead.length || !all) continue;
-      const left = Math.max(0, k.ml - Object.values(got).reduce((a, b) => a + b, 0));
-      for (const x of k.split) if (got[on(x)] != null) x.in = 0;
-      for (const [d, v] of Object.entries(got)) (k.split.findLast((x) => on(x) === d) || {}).in = v;
-      let halves = Math.round(left * 2) - ahead.reduce((t, x) => t + (x.in = Math.floor((left * 2 * x.share) / all) / 2) * 2, 0);
-      for (const x of [...ahead].sort((p, q) => (left * q.share) / all - q.in - ((left * p.share) / all - p.in))) if (halves-- > 0) x.in += 0.5;
-    }
 }
 /* Every mountain down, every morning across. On a phone the name stands over its own row, so that all 15 fit without scrolling. */
 function matrix() {
@@ -656,7 +644,7 @@ const NUMBERS = [
 const thinking = () => `<section class="band head"><h1>What changed in this round</h1><div class="lead"><p>One model, one number. At any mountain, for the same mornings, each model says the same thing on every page. When two models differ now, it is nearly always the weather they disagree on.</p></div></section>
   <section class="band tight"><h2>Every snow number, and what became of it</h2><div class="scroll"><table class="tbl nums"><thead><tr><th>Number in the live app</th><th>How it becomes inches</th><th>Corrected?</th><th>Here</th></tr></thead><tbody>${NUMBERS.map(([a, b, c, d]) => `<tr><td><b>${a}</b></td><td>${b}</td><td>${c}</td><td>${d}</td></tr>`).join("")}</tbody></table></div></section>
   <section class="band panel two"><div class="md"><h2>What still doesn't line up</h2><ul><li><strong>Our call and the European start from different places.</strong> Our number is built from Utah's charts, which run low for the European at Alta. The violins are set to what falls there. So on January 2–3 we say 14" and the European says 24", while Utah's chart has that same European at 15". Most of that gap is the method, not the storm.</li><li><strong>NBM and the NWS bring their own inches.</strong> We can't redo them with the same ratio, so a small part of any gap with them is how they count snow.</li><li><strong>Colorado isn't corrected.</strong> We haven't worked out by how much, so its European and American are as Utah's charts have them.</li></ul></div>
-  <div class="md"><h2>Smaller things</h2><ul><li><strong>One clock.</strong> The 15-day charts used to count midnight to midnight. They now count to the 5 am report, like the rest.</li><li><strong>New snow on the week's grid</strong> is our number when we have one. It used to be NBM's.</li><li><strong>A storm already under way</strong> counts what has been reported. Jackson's 10" has 2" on the ground and 8" to come; the live app spreads all 10" over the days ahead.</li><li><strong>One color a model.</strong> The NWS and the European AI shared one.</li></ul><h3>Not live yet</h3><p>This is a snapshot of one evening. The short words for each storm were cut by hand from the update. If you like this, the written update would have to make them.</p></div></section>`;
+  <div class="md"><h2>Smaller things</h2><ul><li><strong>One clock.</strong> The 15-day charts used to count midnight to midnight. They now count to the 5 am report, like the rest.</li><li><strong>New snow on the week's grid</strong> is our number when we have one. It used to be NBM's.</li><li><strong>A storm already under way</strong> counts what has been reported. Jackson's 10" has 2" on the ground and 8" to come. The live app does this now too.</li><li><strong>One color a model.</strong> The NWS and the European AI shared one.</li></ul><h3>Not live yet</h3><p>This is a snapshot of one evening. The short words for each storm were cut by hand from the update. If you like this, the written update would have to make them.</p></div></section>`;
 
 /* ---- start ---- */
 const bySlug = (p) => SITES.find((c) => MTN[c].slug === p);
@@ -719,7 +707,6 @@ new MutationObserver(redraw).observe(document.documentElement, { attributeFilter
     ALTA = alta;
     PLUME = plume;
     oneNumber();
-    restOfCalls();
     $("#asof").textContent = `Snapshot from ${mt(D.made, { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })}`;
     $("#foot").innerHTML = `<p>An experiment, not the live app: a snapshot from ${mt(D.made, { weekday: "long", month: "long", day: "numeric", hour: "numeric", minute: "2-digit" })} that doesn't update. <a href="#thinking">What changed in this round</a></p>
     <p>Storm track, total snow and flow maps: ECMWF open data (CC BY 4.0), the 9 km fields by way of <a href="https://open-meteo.com/">Open-Meteo</a>, changed by us: averaged, smoothed or turned into snow, cropped and drawn. Utah snow ratio: <a href="https://doi.org/10.1175/WAF-D-24-0233.1">Veals and others, 2025</a>. The AI ensemble is ECMWF's AIFS. Normals: NOAA PSL. Snow map: NOAA National Blend of Models. Ensembles: Open-Meteo (CC BY 4.0). Utah Snow Ensemble and the hourly chart: University of Utah. Ski-day weather and alerts: National Weather Service. Avalanche danger: avalanche.org. Terrain: AWS Terrain Tiles. Mountain pictures: drawn by us from USGS 3DEP terrain. Lines: Natural Earth. Resort boundaries: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, via OpenSkiMap.</p><p>A personal forecast, not an avalanche or road-safety product.</p>`;

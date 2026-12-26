@@ -1261,18 +1261,30 @@ const dayHours = (d) => [12, 24].map((h) => mt(new Date(Date.parse(`${d}T00:00Z`
 /* When our total falls: one box per day and night (whole days for a long or distant storm), darker for more, from day_split.py. all: every number on the page,
    so storms that share days line up under each other. Days dry at every resort are cut from both ends. */
 function whenItFalls(k, all) {
-  if (!k.split) return "";
-  const near = all.filter(
-      (y) => y.split && y.split[0].steps === k.split[0].steps && y.split[0].at <= k.split.at(-1).at && y.split.at(-1).at >= k.split[0].at,
-    ),
-    wet = near.flatMap((y) => y.split.filter((x) => x.in).map((x) => x.at)).sort(),
-    cols = [...new Map(near.flatMap((y) => y.split).map((x) => [x.at, x.label]))]
+  /* Once mornings are reported, only what is left of our total is boxed (k.left, day_split.left()). */
+  const shown = (y) => (y.left ? y.left.split : y.split),
+    l = k.left,
+    mine = shown(k);
+  if (!k.ml) return "";
+  if (l && l.gap) return `<p class="cap when">A morning's report is missing, so how much of the ${g(k.ml)}" is left isn't known</p>`;
+  if (l && l.over) return `<p class="cap when">Every morning of this storm is reported: ${g(l.got)}" against our ${g(k.ml)}"</p>`;
+  if (l && !l.in) return `<p class="cap when">The ${g(l.got)}" reported ${l.got >= k.ml ? "has reached" : "is about all of"} our ${g(k.ml)}"</p>`;
+  const so = l ? `${g(l.got)}" of our ${g(k.ml)}" is reported. ` : "";
+  if (!mine) return l ? `<p class="cap when">${so}${l.dry ? "Our day-by-day split puts none of the rest on mornings not yet reported" : `The other ${g(l.in)}" is not in a report yet`}</p>` : "";
+  const ahead = mine.reduce((t, x) => t + x.in, 0),
+    head = !l || (!l.got && ahead >= l.in) ? `When that ${g(k.ml)}" falls` : ahead < l.in ? `${so}Our day-by-day split has only ${g(ahead)}" on mornings not yet reported` : `${so}The other ${g(l.in)}", not in a report yet`;
+  const near = all.filter((y) => {
+      const s = shown(y);
+      return s && s[0].steps === mine[0].steps && s[0].at <= mine.at(-1).at && s.at(-1).at >= mine[0].at;
+    }),
+    wet = near.flatMap((y) => shown(y).filter((x) => x.in).map((x) => x.at)).sort(),
+    cols = [...new Map(near.flatMap(shown).map((x) => [x.at, x.label]))]
       .filter(([at]) => at >= wet[0] && at <= wet.at(-1))
       .sort((p, q) => (p[0] < q[0] ? -1 : 1));
   if (cols.length > 8 && all.length > 1) return whenItFalls(k, [k]); // too many to read: this storm's own days only
-  return `<p class="cap when">When that ${g(k.ml)}" falls</p><div class="boxes" style="--n:${cols.length}">${cols
+  return `<p class="cap when">${head}</p><div class="boxes" style="--n:${cols.length}">${cols
     .map(([at, label]) => {
-      const x = k.split.find((y) => y.at === at);
+      const x = mine.find((y) => y.at === at);
       return x ? `<div${x.in ? ` class="wet" style="--q:${Math.min(100, Math.round(18 + x.in * 23))}%"` : ""}><b>${x.in ? g(x.in) + '"' : "–"}</b>${label}</div>` : '<div class="out"></div>';
     })
     .join("")}</div>`;
