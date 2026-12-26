@@ -41,7 +41,7 @@ c = k.Call(day, 5, 2, 2022, -9., 10, 4, 21, 0)
 over, under = k.past([c._replace(y=y) for y in (3.5, 4, 21, 21.5)])
 check(over.tolist() == [0, 0, 0, 1] and under.tolist() == [1, 0, 0, 0], "a report on an end is inside")
 six = [.2] * 4 + [.05] * 2
-check(k.verdict(.18, (.12, .25), six) == "Too low" and k.verdict(.18, (.12, .25), six, "bottom") == "Too high", "too many past an end: the top is too low, the bottom too high")
+check(k.verdict(.18, (.12, .25), six) == "Too low", "too many over the top: too low")
 check([k.verdict(*v) for v in ((.14, (.11, .18), six), (.18, (.09, .25), six), (.18, (.12, .25), [.2] * 3 + [.05] * 3))] == ["Not settled"] * 3, "that takes 15%, a range clear of 10%, and four winters")
 check(k.verdict(.04, (.02, .08), [.04] * 6) == "Too high" and k.verdict(.04, (.02, .08), [.04] * 3 + [.2] * 3) == "Not settled", "too few over the top: too high")
 check(k.verdict(.10, (.05, .15), six) == "About right" and k.verdict(.10, (.04, .15), six) == "Not settled", "about right needs the whole range inside 5 to 15%")
@@ -62,9 +62,18 @@ check(not k.works([k.raised(c, 2) for c in right], right) and k.cost([c._replace
 wide = [k.raised(c, 1.6) for c in low]
 check(k.cost(wide).mean() > 0 and k.raised(low[0], 1) == low[0], "no raise leaves the range as it is")
 
+# ---------- a most likely that runs low ----------
+short = [c._replace(y=(c.ml * (k.by_rule(c.ml, c.first)[1] ** x if x > 0 else k.by_rule(c.ml, c.first)[0] ** -x)) * 1.35) for c, x in zip(cs, z)]
+check(k.above(low).mean() < .53 and k.above(short).mean() > .55 and k.past(short)[0].mean() > .13, "a low top alone leaves half over the most likely; a low most likely doesn't, and beats the top too")
+mid, ms = k.left_out(short, "middle")
+check(all(1.2 <= v <= 1.45 for v in ms.values()) and .45 < k.above(mid).mean() < .53 and k.past(mid)[0].mean() < .13, "moving the most likely mends both")
+check(k.moved(c._replace(ml=10), 1.1)[5:8] == (11, 4, 23), "a moved call carries the rule's range for its new size")
+
 # ---------- beside ----------
-said = k.odds([c._replace(ml=10, lo=4, hi=20, y=y) for y in (5, 13)])
-check(said[12.0][0] == 2 and said[12.0][2] == .5 and abs(said[12.0][1] - k.bs.chance(12, 4, 10, 20)) < 1e-9, "the odds are the brief's own, and how often they came")
+a = [c._replace(ml=10, lo=4, hi=15, y=y) for y in (5, 13)]
+said = {v[0]: v[1:] for v in k.odds(a, [x._replace(hi=26) for x in a])}
+check(said[12.0][:2] == (2, .5) and np.allclose(said[12.0][2:], [k.bs.chance(12, 4, 10, h) for h in (15, 26)]), "the odds are the brief's own, both ranges on the same calls, and how often they came")
+check(said[24.0][0] == 2 and np.isnan(said[24.0][2]) and np.isfinite(said[24.0][3]), "a line only the raised range shows is kept apart")
 v = k.views(k.calls([total(dt.date(2022, 12, 27), m, 9) for m in (4, 5)], None))
 check(v["from January 1"].tolist() == [False, True], "a call belongs to January by its first report")
 with tempfile.TemporaryDirectory() as tmp:

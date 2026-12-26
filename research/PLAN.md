@@ -3534,7 +3534,7 @@ So if reports are like the gauge's level, Alta's answer should show; if they are
 **Weak spots.** §41's. The American's snow ratio at Alta steps down by about 5% after hour 240 (11.9 to 11.2), most likely because the archive's ground is coarser there than the one its temperature is worked from; it lowers both levels alike, by 1% on the whole run and 3% on mornings 10 to 12. Three mornings, the whole run and single mornings share the same storms, so they are not five separate answers. The chart's European AI has no Utah line and no past winters, so its borrowed factor is not tested. Runs of 12z reach a different last morning.
 **Built in** `research/chart_level.py`: `pull`, `counts`, `trial` (no forecast beside a report), `score`, which refuses without `--reviewed`. Tests: `pipeline/test_chart_level.py`, invented data. **Order of work:** rules and code reviewed on a different model; one run; the reading in `research/backtest.md`, checked; one PR.
 
-## 43. Do our own ranges at Alta and Jackson leave the top too low? (rules fixed Dec 26 2026, before any of these ranges was set beside a report)
+## 43. Do our own ranges at Alta and Jackson leave the top too low? (rules fixed Dec 26 2026, revised the same night after review, before any of these ranges was set beside a report)
 **Why.** §42 found that the 15-day chart's "possible" range, moved to the level our call starts from, is beaten by 24% of Alta's storms where 10% should beat it. Our own ranges start from that level too. Since Dec 22 a total of 6"+ first due 4 to 9 mornings out starts at set shares of its most likely
 (`band_score.py --range`, card "Ranges widen with distance"), wider than those members. Those shares were set on *water at gauges around a corrected middle* (§16), so they say nothing yet about inches, or about a middle that runs low. The odds of 12", 18" and 24" in every brief are made from the same range.
 **Gate:** the top of the range, and the odds of a big storm, in a call at Alta or Jackson 4 to 9 mornings out. **Next use:** January 2 and 3. Nothing changes without Aybars's yes, and the logged New Year's calls stay.
@@ -3542,11 +3542,12 @@ So if reports are like the gauge's level, Alta's answer should show; if they are
 **Seen before the rules were fixed.** The six winters are read (§§41, 42), and their results lean on this answer:
 - Today's start held 0.80 of what fell at Alta and 0.82 at Jackson; 56% and 54% of reports beat it. By temperature at Alta: 0.69 of what fell under -13 C, 1.04 to 1.40 from -7 C up.
 - The members at the same level: 24% of reports over their 90% line at Alta, 21% at Jackson.
+- 12"+ in three mornings first due 3 to 7 came 59% of the time in §42's windows at Alta, where 42% of members at Utah's level had it; 48% against 35% at Jackson.
 - §16's shares held 79 to 82% of these winters' water, both places and Colorado together, around a middle corrected for each place.
 - **Not seen:** any report beside one of our ranges, or beside a rebuilt one. So "Too low" would be no surprise at Alta; how much, and whether a raise holds on another winter, is open.
 
 **The ranges.** §41's rebuilt start for each total (the middle of Utah's two lines, a tenth more at Alta from January 1 to April 10), rounded to whole inches as the most likely. Kept where that is 6"+ and the first report is due 4 to 8 mornings out (the rule goes to 9, the data to 8). Low and high are `band_score.start_shares`, rounded the way the brief does it.
-Totals of 2 or 3 mornings, reports and clocks as in §41. 3,278 calls at Alta and 3,142 at Jackson, 80 ten-day blocks each, less the reports' gaps. All nine rows logged at these places on Dec 23 to 25 that the rule covers carry the rule's own ends, so this is the range Aybars is shown.
+Totals of 2 or 3 mornings (three-morning ones first due 7 at the latest, so the calls first due 8 are all of two), reports and clocks as in §41. 3,278 calls at Alta and 3,142 at Jackson, 80 ten-day blocks each, less the reports' gaps. All nine rows logged at these places on Dec 23 to 25 that the rule covers carry the rule's own ends, so this is the range Aybars is shown.
 95% ranges: whole 10-day blocks of issue dates redrawn within each winter, 10,000 times, seed 20261227.
 
 **The reading, one for each place: reports over the top of the range, where 10% is right. First that fits.**
@@ -3558,12 +3559,21 @@ Totals of 2 or 3 mornings, reports and clocks as in §41. 3,278 calls at Alta an
 | **About right** | the whole 95% range lies in 5 to 15% |
 | **Not settled** | anything else |
 
-The bottom is read in the same words, beside it (there "Too high" means too many reports fall under it).
+The bottom is printed without a reading: many low ends are 1 to 3", reports are whole inches and an end counts as inside, so even an honest bottom shows only 6 or 7% under it (the reviewer's tries).
+
+**Is it the top, or the most likely?** Either can put reports over the top. The most likely **reads low** if the whole 95% range of reports above it is over half. On invented reports an honest one shows 47%, one 1.35 times too low 62%.
 
 **If the top is too low at a place: one raise, for that place.** The top's share times the smallest number, in steps of 0.05, that leaves 10% or less over it. Made on five winters and tried on the sixth, each in turn. **It works** if the six tries together leave 5 to 15% over the top and the interval score (§16: the width, plus ten times any miss past an end, over the most likely) is no worse than the rule's.
-Then one proposal to Aybars, with the raise made on all six winters: what it does to the range and the odds, and a dry run on the newest calls. If it doesn't work, no change, and the finding is told as it is. The most likely number and the bottom aren't touched: §41 settled the start, and a raise found here is no reason to reopen it.
+Passing is no separate proof: a top that reads too low nearly always has a raise that works.
 
-**Beside, deciding nothing:** first due 4 to 6 and 7 or 8; most likely 6 to 11" and 12"+; two and three mornings; before and from January 1; three bands of temperature; each winter; the same calls at our habit before the rule (0.50 to 1.70 times); how often 6", 12", 18" and 24" came against the odds a brief would have stated; the likely band. A raise only for some storms would need its own test.
+**What Aybars is told**
+- **The top too low, the most likely not shown low:** one proposal, the raise made on all six winters: what it does to the range and the odds, and a dry run on the newest calls.
+- **Both low:** the same proposal, and it says first, in plain words, that the most likely runs low too and the raise stands in for part of that. It shows 6", 12" and 18"+ said against came *after* the raise, since raising the top alone barely moves the odds near the most likely.
+  Beside it, what moving the most likely instead would do (the smallest move that leaves half above it, made and tried the same way, with the rule's range around it). That move is **never proposed from here.** §41 compared today's start at Alta with one about a fifth higher and got "not settled": 56% of reports beat today's, and the higher one missed by 1.8% more. If this makes a case for a smaller move, it gets its own test, and a raise of the top would come off again with it.
+- **Any group below with 10% or less over the top already** is named, since the raise widens it for nothing.
+- **Not too low, or a raise that doesn't work:** no change. "No change" doesn't clear the top: one that is 1.2 times too low gets a proposal only about one time in three (the reviewer's tries, winters swinging by 0.2). An honest top gets one 1 to 4 times in 100.
+
+**Beside, deciding nothing:** first due 4 to 6 and 7 or 8; most likely 6 to 11" and 12"+; two and three mornings; before and from January 1; three bands of temperature; each winter; the same calls at our habit before the rule (0.50 to 1.70 times); how often 6", 12", 18" and 24" came against the odds a brief would have stated, the rule and the raise on the same calls; the likely band. A raise only for some storms would need its own test.
 
 **What it can see** (`trial`: invented reports on the real calls, 100 tries a cell, spells of five days hanging together; then the same with whole winters swinging too). Times it said Too low / About right / Not settled / Too high:
 

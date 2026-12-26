@@ -57,29 +57,36 @@ def raised(c, k):
     return c._replace(hi=bs.half_up(c.ml * by_rule(c.ml, c.first)[1] * k))
 
 
+def moved(c, k):
+    """The same call with its most likely k times as high, and the range the rule gives that."""
+    ml = bs.half_up(c.ml * k)
+    lo, hi = by_rule(ml, c.first)
+    return c._replace(ml=ml, lo=bs.half_up(ml * lo), hi=bs.half_up(ml * hi))
+
+
 def past(cs):
     """(over the top, under the bottom), one flag a call. A report on an end is inside."""
     return np.array([c.y > c.hi for c in cs], float), np.array([c.y < c.lo for c in cs], float)
 
 
-def verdict(share, r, winters, end="top"):
-    """share: reports past an end, r its 95% range, winters: each winter's share."""
-    far, short = ("Too low", "Too high") if end == "top" else ("Too high", "Too low")
+def verdict(share, r, winters):
+    """The top. share: reports over it, r its 95% range, winters: each winter's share."""
     if share >= NEAR[1] and r[0] > AIM and sum(w > AIM for w in winters) >= WINTERS:
-        return far
+        return "Too low"
     if share <= NEAR[0] and r[1] < AIM and sum(w < AIM for w in winters) >= WINTERS:
-        return short
+        return "Too high"
     return "About right" if NEAR[0] <= r[0] and r[1] <= NEAR[1] else "Not settled"
 
 
+def above(cs):
+    """Reports over the most likely, one flag a call; half is right, a little less with ties."""
+    return np.array([c.y > c.ml for c in cs], float)
+
+
 def read(cs, dr):
-    """{end: (share, 95% range, reading, {winter: share})}"""
-    out, one, s = {}, np.ones(len(cs)), np.array([c.season for c in cs])
-    for end, v in zip(("top", "bottom"), past(cs)):
-        by = {int(w): v[s == w].mean() for w in sorted(set(s))}
-        share, r = dr.ratio(v, one)
-        out[end] = share, r, verdict(share, r, by.values(), end), by
-    return out
+    """{"top", "bottom", "middle": (share past it, 95% range, {winter: share})}"""
+    s = np.array([c.season for c in cs])
+    return {k: (*dr.ratio(v, np.ones(len(cs))), {int(w): v[s == w].mean() for w in sorted(set(s))}) for k, v in zip(("top", "bottom", "middle"), (*past(cs), above(cs)))}
 
 
 def draws(cs, n=o.DRAWS):
@@ -91,15 +98,19 @@ def cost(cs):
     return np.array([(c.hi - c.lo + 10 * max(c.lo - c.y, c.y - c.hi, 0)) / c.ml for c in cs])
 
 
-def fit(cs):
-    """The smallest raise of the top that leaves a tenth or less of these reports over it."""
-    return next((float(k) for k in RAISES if past([raised(c, k) for c in cs])[0].mean() <= AIM), float(RAISES[-1]))
+HOW = {"top": (raised, lambda cs: past(cs)[0].mean() <= AIM), "middle": (moved, lambda cs: above(cs).mean() <= .5)}      # what is raised, and when it is enough
 
 
-def left_out(cs):
+def fit(cs, what="top"):
+    """The smallest raise that leaves a tenth or less of these reports over the top, or half or less over the most likely; 2.5 if none does."""
+    by, enough = HOW[what]
+    return next((float(k) for k in RAISES if enough([by(c, k) for c in cs])), float(RAISES[-1]))
+
+
+def left_out(cs, what="top"):
     """(each call with the raise made on the other winters, {winter: that raise})"""
-    ks = {s: fit([c for c in cs if c.season != s]) for s in sorted({c.season for c in cs})}
-    return [raised(c, ks[c.season]) for c in cs], ks
+    ks = {s: fit([c for c in cs if c.season != s], what) for s in sorted({c.season for c in cs})}
+    return [HOW[what][0](c, ks[c.season]) for c in cs], ks
 
 
 def works(new, cs):
@@ -108,14 +119,17 @@ def works(new, cs):
     return NEAR[0] <= over <= NEAR[1] and cost(new).mean() <= cost(cs).mean()
 
 
-def odds(cs):
-    """{line: (calls that show it, the average chance they state, how often it came)}: playbook/method.md section 4's odds, made from the range."""
+def odds(cs, others):
+    """[(line, calls, how often it came, the average chance stated by cs, by others)] on the same calls, the lines a brief shows for cs; then the lines only `others` show, with no chance for cs.
+    playbook/method.md section 4's odds, made from the range."""
     got = collections.defaultdict(list)
-    for c in cs:
-        if bs.na_reason(c.lo, c.ml, c.hi) is None:
-            for line, p in bs.lines(c.lo, c.ml, c.hi):
-                got[line].append((p, c.y >= line))
-    return {k: (len(v), *np.mean(v, axis=0)) for k, v in sorted(got.items())}
+    for a, b in zip(cs, others):
+        if bs.na_reason(a.lo, a.ml, a.hi) or bs.na_reason(b.lo, b.ml, b.hi):
+            continue
+        now = dict(bs.lines(a.lo, a.ml, a.hi))
+        for line in sorted({*now, *dict(bs.lines(b.lo, b.ml, b.hi))}):
+            got[line not in now, line].append((a.y >= line, now.get(line, np.nan), bs.chance(line, b.lo, b.ml, b.hi)))
+    return [(line, len(v), *np.mean(v, axis=0)) for (_, line), v in sorted(got.items())]
 
 
 def views(cs):
@@ -178,34 +192,36 @@ def trial(data, runs, tries=100, n=400):
 
 def score(data, runs):
     have, pc = o.reports(data), p15.pc
-    rg = lambda r: f"{100 * r[0]:.0f} to {100 * r[1]:.0f}"  # noqa: E731
-    L = ["# Our own ranges at Alta and Jackson", "", "Rules: `research/PLAN.md` section 43. Script: `research/our_range.py`. Bold is the reading for a place, the rest is beside it. Brackets are 95% intervals. The aim is 10% past each end.", ""]
+    rg = lambda v: f"{pc(v[0])} ({100 * v[1][0]:.0f} to {100 * v[1][1]:.0f})"  # noqa: E731
+    yr = lambda s: f"{s}-{(s + 1) % 100}"  # noqa: E731
+    L = ["# Our own ranges at Alta and Jackson", "", "Rules: `research/PLAN.md` section 43. Script: `research/our_range.py`. Brackets are 95% intervals. Right is 10% over the top, about 10% under the bottom (less, with low ends near 0), half over the most likely.", ""]
     for c, ts in rows(data, runs).items():
         cs = calls(ts, have[c])
-        L += [f"## {o.PLACES[c]}", "", "| | Reports over the top | Reading | Under the bottom | Reading | Inside | Above the most likely | Average range | Calls / blocks |", "|---|---|---|---|---|---|---|---|---|"]
+        L += [f"## {o.PLACES[c]}", "", "| | Over the top | Under the bottom | Over the most likely | Average range | Calls / blocks |", "|---|---|---|---|---|---|"]
 
-        def line(name, q, bold=""):
+        def line(name, q):
             dr = draws(q)
-            v, y = read(q, dr), np.array([x.y for x in q])
-            t, b = v["top"], v["bottom"]
-            L.append(f"| {bold}{name}{bold} | {pc(t[0])} ({rg(t[1])}) | {bold}{t[2]}{bold} | {pc(b[0])} ({rg(b[1])}) | {b[2]} | {pc(1 - t[0] - b[0])} | {pc((y > np.array([x.ml for x in q])).mean())} | "
-                     f"{np.mean([x.lo for x in q]):.1f} to {np.mean([x.hi for x in q]):.1f}\", {np.mean([x.ml for x in q]):.1f}\" most likely | {len(q)} / {len(dr.blocks)} |")
+            v = read(q, dr)
+            L.append(f"| {name} | {rg(v['top'])} | {rg(v['bottom'])} | {rg(v['middle'])} | {np.mean([x.lo for x in q]):.1f} to {np.mean([x.hi for x in q]):.1f}\", {np.mean([x.ml for x in q]):.1f}\" most likely | {len(q)} / {len(dr.blocks)} |")
             return v
-        main = line("The rule's range, first due 4 to 8 mornings out", cs, "**")
+        main = line("**The rule's range, first due 4 to 8 mornings out**", cs)
         for name, q in views(cs).items():
             if q.any():
                 line(name[0].upper() + name[1:], [x for x, k in zip(cs, q) if k])
-        old = calls(ts, have[c], flat)
+        old, (top, ks), (mid, ms) = calls(ts, have[c], flat), left_out(cs), left_out(cs, "middle")
         line(f"The same calls at our habit before the rule, {FLAT[0]:g} to {FLAT[1]:g} times", old)
-        new, ks = left_out(cs)
-        line("The top raised, each winter's raise made on the other five", new)
-        L += ["", "By winter, over the top / under the bottom: " + "; ".join(f"{s}-{(s + 1) % 100} {pc(main['top'][3][s])} / {pc(main['bottom'][3][s])}" for s in main["top"][3]) + ".", "",
-              f"The raise: {fit(cs):.2f} on all six winters; made without a winter, " + ", ".join(f"{s}-{(s + 1) % 100} {k:.2f}" for s, k in ks.items()) + f". Score (lower is better): the rule {cost(cs).mean():.2f}, raised {cost(new).mean():.2f}, our old habit {cost(old).mean():.2f}. "
-              + ("**It works.**" if works(new, cs) else "**It does not work.**") + ("" if main["top"][2] == "Too low" else " Not asked for: the top doesn't read too low."), "",
-              "Odds as a brief states them, said / came:", "", "| Line | The rule's range | Raised |", "|---|---|---|"]
-        a, b = odds(cs), odds(new)
-        L += [f"| {k:g}\"+ | " + " | ".join(f"{pc(x[k][1])} / {pc(x[k][2])} ({x[k][0]} calls)" if k in x else "–" for x in (a, b)) + " |" for k in sorted({*a, *b})]
-        L += ["", "Likely band (the aim is 25% over it): " + pc(np.mean([x.y > bs.band(x.lo, x.ml, x.hi)[1] for x in cs if x.lo])) + " over; raised " + pc(np.mean([x.y > bs.band(x.lo, x.ml, x.hi)[1] for x in new if x.lo])) + ".", ""]
+        line("The top raised, each winter's raise made on the other five", top)
+        line("The most likely raised instead, the same way, with the rule's range around it", mid)
+        t, m = main["top"], main["middle"]
+        word = verdict(t[0], t[1], t[2].values())
+        L += ["", f"**The top: {word}. The most likely: {'reads low' if m[1][0] > .5 else 'not shown low'}.**", "", "By winter, over the top / over the most likely: " + "; ".join(f"{yr(s)} {pc(t[2][s])} / {pc(m[2][s])}" for s in t[2]) + ".", "",
+              f"The raise of the top: {fit(cs):.2f} on all six winters; made without a winter, " + ", ".join(f"{yr(s)} {k:.2f}" for s, k in ks.items()) + ". " + ("**It works.**" if works(top, cs) else "**It does not work.**") + ("" if word == "Too low" else " Not asked for: the top doesn't read too low."), "",
+              f"The raise of the most likely that puts half over it: {fit(cs, 'middle'):.2f}; made without a winter, " + ", ".join(f"{yr(s)} {k:.2f}" for s, k in ms.items()) + ".", "",
+              "| | Score, lower is better | Average miss of the most likely | Over the likely band (25% is right) |", "|---|---|---|---|"]
+        L += [f"| {n} | {cost(q).mean():.2f} | {np.mean([abs(x.y - x.ml) for x in q]):.2f}\" | {pc(np.mean([x.y > bs.band(x.lo, x.ml, x.hi)[1] for x in q if x.lo]))} |" for n, q in (("The rule", cs), ("Our old habit", old), ("Top raised", top), ("Most likely raised", mid))]
+        L += ["", "Odds as a brief states them:", "", "| Line | Calls | Came | Said, the rule | Said, top raised |", "|---|---|---|---|---|"]
+        L += [f"| {k:g}\"+{'' if np.isfinite(a) else ', only shown once the top is raised'} | {n} | {pc(came)} | {pc(a)} | {pc(b)} |" for k, n, came, a, b in odds(cs, top)]
+        L += [""]
     return "\n".join(L)
 
 
