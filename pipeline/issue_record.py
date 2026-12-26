@@ -11,9 +11,10 @@ saw (newest fetch before 18:30 UTC, which can be after the brief). This pins bot
 the scorer uses `nbm_snapshot` as the baseline and `snotel` as the fixed station set for each row.
 So a committed record is never replaced (exit 1, nothing written) without --replace: that day's rows are held against it, and a
 later snapshot would change what they are compared with. A run may still redo its own before it commits. --replace is for a
-test run in its own copy of the repo. From two written updates a day on, the day's first one runs this, once (score_forecasts.py header, "Standing forecast").
+test run in its own copy of the repo. Any other argument is refused with a usage line (exit 2) and --help only prints: neither writes. From two written updates a day on, the day's first one runs this, once (score_forecasts.py header, "Standing forecast").
 Read-only on the generated branches: it only fetches them.
 """
+import argparse
 import csv
 import datetime as dt
 import json
@@ -64,11 +65,14 @@ def short_run(rc):
 
 
 def main():
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0], allow_abbrev=False)
+    ap.add_argument("date", nargs="?", type=dt.date.fromisoformat, metavar="YYYY-MM-DD", help="default: today in MT")
+    ap.add_argument("--replace", action="store_true", help="only for a test run in its own copy of the repo")
+    a = ap.parse_args()
     now = dt.datetime.now(dt.timezone.utc)
-    args = [a for a in sys.argv[1:] if a != "--replace"]
-    date = args[0] if args else now.astimezone(MT).date().isoformat()
+    date = (a.date or now.astimezone(MT).date()).isoformat()
     name = f"live/briefs/{date}.inputs.json"
-    if "--replace" not in sys.argv and (ROOT / name).exists() and git("cat-file", "-e", f"HEAD:./{name}") is not None:
+    if not a.replace and (ROOT / name).exists() and git("cat-file", "-e", f"HEAD:./{name}") is not None:
         sys.exit(f"STOP: {name} is already committed by an earlier run, and that day's rows are held against it. Nothing written. "
                  "A second update that day does not run this; only a test run in its own copy may add --replace.")
     for b in BRANCHES:

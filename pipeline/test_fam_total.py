@@ -30,8 +30,8 @@ def saved(run, ecmwf=EC, gefs=GE, shared=(), missing=(), lat=43.587, **kw):
             **kw}
 
 
-def run(*files, first="2026-12-24", last="2026-12-25", site="JHRV", now=NOW, text=None, lines=None, charts=()):
-    """(exit code, stdout, stderr) with these files saved; nothing else may appear in the folder."""
+def run(*files, first="2026-12-24", last="2026-12-25", site="JHRV", now=NOW, text=None, lines=None, charts=(), name=None):
+    """(exit code, stdout, stderr) with these files saved (name: the text file's, if not its run); nothing else may appear in the folder."""
     with tempfile.TemporaryDirectory() as t:
         d = pathlib.Path(t) / "utah" / f"{ft.uf.SITES.get(site, 'x')}-fam"
         d.mkdir(parents=True)
@@ -42,7 +42,7 @@ def run(*files, first="2026-12-24", last="2026-12-25", site="JHRV", now=NOW, tex
             (d.parent / d.name.replace("-fam", "-lines") / f"{lines['run']}.json").write_text(json.dumps(lines))
         if text:
             (d.parent / "alta").mkdir()
-            (d.parent / "alta" / f"{text['run']}.json").write_text(json.dumps(text))
+            (d.parent / "alta" / f"{name or text['run']}.json").write_text(text if isinstance(text, str) else json.dumps(text))
         for f, j in charts:
             (d.parent.parent / "snow15" / f).mkdir(parents=True, exist_ok=True)
             (d.parent.parent / "snow15" / f / f"{j['run']}.json").write_text(json.dumps(j))
@@ -229,13 +229,34 @@ def test_stale_marked_then_refused():
     assert run(j, now=NOW - dt.timedelta(hours=18))[0] == 1, "a run from after `now` is not read"
 
 
-def test_alta_needs_its_text_run():
+NO_TEXT = "NOTE Alta's check against Utah's text page wasn't in yet for run 00z Tue 12/22: these amounts are read with the chart's own check only."
+
+
+def test_alta_is_checked_against_its_text_run():
     ts = saved("2026122200")["times"]
     text = {"run": "2026122200", "tables": {"snow_total": {"times": ts, "rows": {"Min": [0] * 16, "Max": [19] * 16}}}}
-    code, _, err = run(saved("2026122200"), site="CLN")
-    assert code == 1 and "no text run for the pooled Min-Max check" in err, err
     code, out, _ = run(saved("2026122200"), site="CLN", text=text)
-    assert code == 0 and 'European: 7.0"' in out and "American: NO FIGURE, no reading at Fri 12/25 5 am (outside the pooled" in out, out
+    assert code == 0 and 'European: 7.0"' in out and "American: NO FIGURE, no reading at Fri 12/25 5 am (outside the pooled" in out and "text page" not in out, out
+    # there but broken: refused, never the weaker check
+    for bad in ("{", "[]", {"run": "2026122200"}, {"run": "2026122200", "tables": {}}, {"tables": text["tables"]}):
+        code, out, err = run(saved("2026122200"), site="CLN", text=bad, name="2026122200")
+        assert (code, out) == (1, "") and "unreadable file" in err, (bad, err)
+
+
+def test_alta_before_its_text_run_has_the_charts_own_check():
+    j = saved("2026122200")
+    other = {"run": "2026122112", "tables": {"snow_total": {"times": j["times"], "rows": {"Min": [0] * 16, "Max": [1] * 16}}}}
+    for kw in ({}, {"text": other, "name": "2026122200"}):                   # no file, or one that holds another run
+        code, out, err = run(j, site="CLN", **kw)
+        assert (code, err) == (0, "") and NO_TEXT in out and 'For the brief: European ensemble 7", American 11" (00z Tue 12/22 run).' in out, (out, err)
+    low = {**j, "y_range": [0.0, 15.0]}                                      # the axis still bounds it
+    assert "American: NO FIGURE, no reading at Fri 12/25 5 am (outside the chart's snow axis (0-15))" in run(low, site="CLN")[1]
+    del j["y_range"]                                                         # the first reader's files: no upper bound
+    assert 'American 11"' in run(j, site="CLN")[1] and "unreadable file" in run(j)[2]
+    old = saved("2026122100", ecmwf=[*EC, 11, 11], gefs=[*GE, 22, 22])       # an earlier run without one says so on its own line
+    out = run(saved("2026122200"), old, site="CLN")[1]
+    assert out.count("the chart's own check only") == 2 and out.rstrip().endswith("; no text page, the chart's own check only"), out
+    assert "text page" not in run(saved("2026122200"), old)[1], "no other site has one"
 
 
 def test_split_check():
