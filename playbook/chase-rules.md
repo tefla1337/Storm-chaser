@@ -44,6 +44,12 @@ day trip, "not worth the drive unless its going to be *really* good". Below that
 **Do:** keep the pick and name a time to wait until.
 **Evidence:** `[prior]`; seen once, in a log not yet verified (`live/colorado-2026-12-22.md`).  **Against:** none yet.  **Reviewed:** 2026-12-22
 
+## Cold and calm days at Alta
+**Rule:** if it snows, an Alta day forecast cold and calm 4 or 5 days out is likelier to ride well than one that isn't; more forecast snow doesn't tell you which day rides better.  **Status:** working
+**When:** an Alta/Snowbird storm at WATCH or higher with ski days 5 days away or less, and `flow` `latest/cold_calm.md` gives those days a yes or a no. Not Jackson or Colorado: never tested there.
+**Do:** beside the storm's inches, say which of its days look cold and calm. It changes no call, amount or row by itself. A no is not a point against a day, since most of those rode well too, and it hasn't been shown to pick which storm to spend a chase on.
+**Evidence:** `[backtest: 215 fresh days in 13 winters, research/backtest.md "Which past storms skied best"]`: rode better in 57% of pairs, the same in 27%, worse in 17%; over half in all 12 winters with 10+ days. One American model; read from avalanche forecasters' words; no live check yet.  **Against:** none on how a day rides; on which chase to spend, not shown (same file, "Does holding out for a bigger storm get better skiing?", part 4).  **Reviewed:** 2026-12-26
+
 ## Known failure modes `[yours]`
 1. **Marginal temps:** lots of moisture, but warm, dense snow or rain at the base or mid-mountain.
 2. **Too big:** so much snow and wind that terrain or roads stay closed while there.
