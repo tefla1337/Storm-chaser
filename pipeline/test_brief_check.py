@@ -1185,6 +1185,37 @@ def test_near_trip_window_with_a_call():
     lone('MISS: "Ahead" "Jan 2–3 · Jackson (Tier 2)"', (S, "(Tier 2): WATCH.** Well", "(Tier 2).** Decide Thursday. Well"), files=QPM, pm=True)
 
 
+def test_a_weekday_that_is_not_its_dates():
+    slips = lambda t: bc.weekday_slips(t, dt.date(2026, 12, 26))  # noqa: E731
+    assert slips("Best on Monday, January 3. And **Sat 1/3**, Sat, January 3rd") == ['"Monday, January 3" is a Sunday', '"Sat 1/3" is a Sunday', '"Sat, January 3rd" is a Sunday']
+    for fine in ("Tue-Wed 12/22-23", "Tue + Wed 12/22", "Saturday and Sunday, January 2 and 3", "Thu 12/31 – Sun 1/3", "Sun night 12/21", "It snows Friday. Dec 30 is dry",
+                 "best on Friday\n\nDec 30 is dry", "Sat Dec 19, 2020", "Sun 2/3 of members", 'Wed 1/2" of water', "by Sat, 3/4 of the runs", "Sun 2/3 chance"):
+        assert slips(fine) == [], fine
+    lone('MISS: the words say "Monday, December 30" is a Wednesday', (S, "Wednesday is sunny, Saturday cloudy", "Monday, December 30 is sunny, Saturday cloudy"))
+    lone('MISS: the words say "Saturday, January 3" is a Sunday', (V, "# Overview\n", "# Overview\n## AI and regular European (2026-12-28, run 2026-12-28T00:00Z)\nTo Saturday, January 3.\n"))
+
+
+def test_deepest_base_of_the_winter():
+    base = lambda *b: ("live/reported.csv", "since_close\n", "since_close\n" + "".join(f"2026-12-{27 + n},alta,0,reported,{x},,,,,,,\n" for n, x in enumerate(b)))  # noqa: E731
+    said = (S, "Firm.", "Season: Alta's deepest base of the winter so far.")
+    lone('MISS: "deepest base of the winter" for Alta: live/reported.csv has 61" on 2026-12-28 and 66" on 2026-12-27', said, base(66, 61))
+    assert nobrief(Q, said, base(61, 66)) == [] == nobrief(Q, (S, "Firm.", "Alta has the deepest base around."), base(66, 61))
+    lone("CHECK BY HAND", (S, "Firm.", "No longer Alta's deepest base of the winter."), base(66, 61))
+    lone("CHECK BY HAND", (S, "Firm.", "Alta's 66\" is still its deepest base of the winter."), base(66, 61))
+    lone("no resort named", (S, "Firm.", "The deepest base of the winter."), base(66, 61))
+
+
+def test_our_amounts_beside_the_models():
+    def told(text):
+        return V, "# Overview\n", f"# Overview\n## Next 15 days (2026-12-28, run 2026-12-28T00:00Z)\nThe European has 14\" at Winter Park. {text}\n"
+    assert nobrief(Q, told('Go by our 9" at Winter Park, not the chart\'s 14". One reason our number stays below the European\'s 14".')) == []
+    assert nobrief(Q, told('It is under our 12" bar for a trip, and past our 30" mark.')) == []
+    lone("none of our newest rows has it", told('Go by our 9" and 26" at Winter Park.'))
+    lone("none of our newest rows has it", told('Our 40" at Winter Park stands.'))
+    lone("none of our newest rows has it", told('One reason our first half stays at 14".'))
+    lone("CHECK BY HAND", told('Down from our earlier 14" at Winter Park.'))
+
+
 if __name__ == "__main__":
     fails = 0
     for name, f in sorted(globals().items()):
