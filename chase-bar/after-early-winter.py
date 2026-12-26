@@ -1,4 +1,4 @@
-"""After the reading of PLAN section 42; descriptions only. python3 early_after.py REPO/research DATA"""
+"""After the reading of PLAN section 43; descriptions only. python3 early_after.py REPO/research DATA"""
 import sys; sys.path.insert(0,sys.argv[1])
 import numpy as np, pathlib, early_winter as e, chase_bar as c
 D=pathlib.Path(sys.argv[2]); stake,old,k,air=e.load(D); ws=e.airy(air,e.OLD); O=e.trips(old,air,ws)[0]; N=e.trips(stake,air,e.NEW)[0]
