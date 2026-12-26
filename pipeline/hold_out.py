@@ -3,7 +3,7 @@
 
   python3 pipeline/hold_out.py 2027-01-01 [--left N]
 The date is the first report morning of the trip's storm. Prints the finished sentence and its caveat, or nothing with the reason on stderr (exit 0 either
-way; a wrong argument is exit 2).
+way; a season note that can't be read is exit 1, a wrong argument 2).
   --left N   chases left, 0 to 3; left out, read from the newest live/season-*.md, "Chases used": the low ends of the Tier 1 and 2 budgets less what is
              used, each tier on its own
 
@@ -51,8 +51,8 @@ def bar(first, left):
 
 
 def is_open(first):
-    """All three mornings on open dates, the first no later than the table's last row."""
-    return first <= in_winter(first, TABLE[-1][0]) and any(in_winter(first, a) <= first and first + 2 * DAY <= in_winter(first, b) for a, b in OPEN)
+    """All three mornings on open dates."""
+    return any(in_winter(first, a) <= first and first + 2 * DAY <= in_winter(first, b) for a, b in OPEN)
 
 
 def chases_left(text):
@@ -66,8 +66,9 @@ def chases_left(text):
 def sentence(first, left):
     mark, more = bar(first, left)
     n = round(more)
-    still = f"about {WORDS[n]} trip{'s' * (n != 1)} of 20\"+ at Alta or Jackson usually still come{'s' * (n == 1)}" if more >= .75 else "fewer than one trip of 20\"+ at Alta or Jackson usually still comes"
-    return (f"With {WORDS[left]} chase{'s' * (left != 1)} left on {first:%b} {first.day}, past winters say to hold out for about {round(mark)}\" in three mornings, and {still} on your open dates. On real forecasts, "
+    come = f"about {WORDS[n]} trip{'s' * (n != 1)} of 20\"+ usually come{'s' * (n == 1)}" if more >= .75 else "fewer than one trip of 20\"+ usually comes"
+    return (f"With {WORDS[left]} chase{'s' * (left != 1)} left on {first:%b} {first.day}, past winters say to hold out for a trip expected to bring about {round(mark)}\" in three mornings. "
+            f"Counting from that day, {come} at Alta or Jackson on your open dates. On real forecasts, "
             + ("holding out with one chase left did no better than going at the first 20\"." if left == 1 else "holding out isn't shown to beat going at the first 20\"."))
 
 

@@ -31,11 +31,12 @@ def said(*args, text=None):
 
 # the sentence: the two things Aybars said yes to and the caveat, with no amount for the trip
 out, err = said("2027-01-01")
-assert out == ('With two chases left on Jan 1, past winters say to hold out for about 23" in three mornings, and about five trips of 20"+ at Alta or Jackson usually still come on your open dates. '
+assert out == ('With two chases left on Jan 1, past winters say to hold out for a trip expected to bring about 23" in three mornings. '
+               'Counting from that day, about five trips of 20"+ usually come at Alta or Jackson on your open dates. '
                'On real forecasts, holding out isn\'t shown to beat going at the first 20".\n') and not err, out
 out, _ = said("2027-03-22", text=note(one=1))
-assert out.startswith('With one chase left on Mar 22, past winters say to hold out for about 21" in three mornings, and about one trip of 20"+ at Alta or Jackson usually still comes on') and "did no better" in out, out
-assert "fewer than one trip" in said("2027-04-05")[0]
+assert out.startswith('With one chase left on Mar 22, past winters say to hold out for a trip expected to bring about 21" in three mornings. Counting from that day, about one trip of 20"+ usually comes at Alta') and "did no better" in out, out
+assert "fewer than one trip of 20\"+ usually comes" in said("2027-04-05")[0]
 assert "With three chases left" in said("2027-02-03", "--left", "3")[0] and 'about 19"' in said("2027-02-03", "--left", "3")[0]
 assert "With three chases left" in said("2027-02-03", text=note(budget=("2", "2")))[0]            # a bigger budget is read as three
 
