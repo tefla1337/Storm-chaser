@@ -1023,6 +1023,89 @@ def test_no_brief_a_late_update_owes_no_rows():
     assert nobrief({k: v for k, v in late.items() if "inputs" not in k}, pm=True, now=mt("2026-12-28", "21:30")) == []
 
 
+# the real New Year's bullet of the Dec 25 2026 5:15 pm update, cut to what matters
+NEW_YEAR = ("- **Dec 31 – Jan 3 · Alta, or Jackson (Tier 1 heads-up).** Mild and dense on arrival, colder by the end. **In your shoes:** keep it penciled in, don't commit yet. "
+            "A dog-friendly bed for Dec 31 – Jan 3 that cancels free until at least Sunday 12/27 is still worth holding, since it's New Year's. "
+            "I'm treating it as the Tier 1 trip unless you say otherwise. Decide Sunday 12/27.\n")
+
+
+def near(bullet, day="2026-12-25", pm=False, log=""):
+    """What the call checks alone say of one "Ahead" bullet on a day, with these decisions.csv rows."""
+    stamp = f"({day}, afternoon)" if pm else f"({day})"
+    with tempfile.TemporaryDirectory() as t:
+        p = pathlib.Path(t) / "live"
+        p.mkdir()
+        for name, text in {"states.md": f"## Utah {stamp}\n### Ahead\n{bullet}", "overview.md": "", "forecasts.csv": FHEAD, "decisions.csv": DHEAD + log}.items():
+            (p / name).write_text(text, encoding="utf-8")
+        c = bc.Updates(t, day, pm, now=mt(day, "18:00"))
+        c.radar_calls()
+        c.near_windows()
+        c.left_open()
+        return c.out
+
+
+def call_row(region="Utah", site="CLN", call="WATCH", a="2026-12-31", b="2027-01-03", tier=1):
+    return f"call,2026-12-25,10:30,{region},{site},,{a},{b},,{call},low,{tier},{M},m/scan,,,,\n"
+
+
+def test_near_trip_window_needs_a_call():
+    for pm in (False, True):
+        out = near(NEW_YEAR, pm=pm)
+        assert len(out) == 1 and out[0].startswith('MISS: "Ahead" "Dec 31 – Jan 3 · Alta, or Jackson (Tier 1 heads-up)": first ski day 2026-12-31, 6 day(s) away'), out
+        assert "no GO, WATCH or SKIP after the colon (live/decisions.csv has no row for it either)" in out[0]
+        assert near(NEW_YEAR, "2026-12-24", pm) == []                                                  # 7 days out: a heads-up needs none
+    assert near(NEW_YEAR, "2026-12-31", True)[0].startswith("MISS") and near(NEW_YEAR, "2027-01-02")[0].startswith("MISS")    # under way, over the year's end
+    assert near(NEW_YEAR, "2027-01-03")[0].startswith("MISS") and near(NEW_YEAR, "2027-01-03", True) == []                      # over by its last evening
+    assert near(NEW_YEAR.replace("Dec 31 – Jan 3 ·", "Jan 3–5 ·"), "2026-12-28")[0].startswith("MISS") and near(NEW_YEAR.replace("Dec 31 – Jan 3 ·", "Jan 3–5 ·"), "2026-12-27") == []
+    assert "live/decisions.csv has WATCH for Utah" in near(NEW_YEAR, log=call_row())[0]                # logged, and not said
+
+
+def test_near_trip_window_whose_words():
+    head = "- **Dec 31 – Jan 3 · Alta (Tier 2 (or Tier 1)).** "
+    for tier in ("Tier 2 (or Tier 1)", "Tier 1 or 2 heads-up", "Tier 2", "Tier 3 or 2", "Tier 1/2", "Tiers 1–2", "Tier-1"):
+        assert near(NEW_YEAR.replace("Tier 1 heads-up", tier))[0].startswith("MISS"), tier
+    assert near(NEW_YEAR.replace("Tier 1 heads-up", "Tier 3")) == []
+    for x in ("Decide around Thursday.", "Hold a bed that cancels free.", "No number yet, and I decide by 12/27.", "Worth holding the dates."):
+        assert near(head + x)[0].startswith("MISS"), x
+    for x in ("A heads-up only.", "No need to hold a bed yet.", "If the runs hold a bed is worth booking.", "Too early to decide by Sunday.", "Decide Sunday. You ruled it out.",
+              "Decide by the 27th.", "Decide by the weekend.", "Decision Sunday 12/27.", "Make the call Sunday.", "Keep the dates free.",
+              "Cancel the bed you were holding.", "Release the dates you hold.", "You are holding a bed: cancel it now.", "The dates you were holding are free again."):
+        out = near(head + x)
+        assert len(out) == 1 and out[0].startswith("CHECK BY HAND"), (x, out)
+    for x in ("Quiet so far.", "I'm holding 10\" over the four mornings.", "The deep snow comes last.", "The models decide little.", "Keep the soft snow in mind."):
+        assert near(head + x) == [], x
+    assert "no one date or range" in near(head.replace("Dec 31 – Jan 3", "New Year's") + "Decide Sunday.")[0]
+
+
+def test_a_state_left_out_of_a_two_state_trip():
+    alta = NEW_YEAR.replace("Alta, or Jackson (Tier 1 heads-up).", "Alta (Tier 1): GO.")
+    was = call_row() + call_row("Jackson", "JHRV")
+    go = was + call_row(call="GO")
+    out = near(alta, log=go)
+    assert len(out) == 1 and out[0].startswith("CHECK BY HAND") and "still has WATCH for Jackson 2026-12-31..2027-01-03" in out[0], out
+    assert near(alta, log=go + call_row("Jackson", "JHRV", "SKIP")) == []                               # closed
+    assert len(near(alta, log=go + call_row("Jackson", "JHRV", "SKIP", b="2027-01-02"))) == 1           # one day left over
+    assert near(alta + "- **Jan 1–3 · Jackson (Tier 1): WATCH.** Its own trip.\n", log=go) == []         # listed in its own right
+    assert near(alta, log=call_row(call="GO") + call_row("Jackson", "JHRV", a="2027-01-05", b="2027-01-06")) == []      # another window
+    assert near(alta, log=call_row(call="GO") + call_row("Colorado", "STORM", tier=3)) == []            # a day trip
+    assert sum("still has WATCH for Jackson" in x for x in near(alta.replace("GO", "SKIP"), log=was)) == 1
+
+
+def test_near_trip_window_with_a_call():
+    said, one_state = NEW_YEAR.replace("heads-up).", "heads-up): WATCH."), NEW_YEAR.replace("Alta, or Jackson (Tier 1 heads-up).", "Alta (Tier 1): WATCH.")
+    both = call_row() + call_row("Jackson", "JHRV")
+    assert near(one_state, log=call_row()) == near(said, log=both) == []
+    assert "says WATCH for Utah 2026-12-31..2027-01-03, no live/decisions.csv row says so" in near(one_state)[0]
+    assert near(said)[0].startswith('MISS: "Ahead" says WATCH for Utah and Jackson') and len(near(said)) == 1
+    out = near(said, log=call_row())
+    assert len(out) == 1 and out[0].startswith("CHECK BY HAND") and "has no WATCH row for Jackson" in out[0], out
+    out = near(said, log=call_row() + call_row("Jackson", "JHRV", b="2027-01-02"))
+    assert len(out) == 1 and "for Jackson 2026-12-31..2027-01-03, live/decisions.csv holds only some" in out[0], out
+    # and in the whole check, both updates
+    lone('MISS: "Ahead" "Jan 2–3 · Jackson (Tier 2)": first ski day 2027-01-02, 5 day(s) away', (S, "(Tier 2): WATCH.** Well", "(Tier 2).** Decide Thursday. Well"))
+    lone('MISS: "Ahead" "Jan 2–3 · Jackson (Tier 2)"', (S, "(Tier 2): WATCH.** Well", "(Tier 2).** Decide Thursday. Well"), files=QPM, pm=True)
+
+
 if __name__ == "__main__":
     fails = 0
     for name, f in sorted(globals().items()):
