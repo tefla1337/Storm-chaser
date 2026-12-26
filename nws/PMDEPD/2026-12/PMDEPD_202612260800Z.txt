@@ -1,0 +1,99 @@
+FXUS02 KWBC 260800
+PMDEPD
+
+Extended Forecast Discussion
+NWS Weather Prediction Center College Park MD
+300 AM EST Sat Dec 26 2026
+
+Valid 12Z Tue Dec 29 2026 - 12Z Sat Jan 02 2027
+
+
+...Significant mountain snow and coastal rain for the West Coast 
+next week...
+
+
+...Overview...
+
+A deep Northeast Pacific trough will amplify along the West Coast
+next week, and generate significant winter weather along the
+Western mountain ranges and heavy rainfall for lower elevations of
+California.
+
+
+...Guidance/Predictability Assessment...
+
+Parts of the GFS suite is favored throughout the medium range 
+period, which is a departure from recent issuances. The ECAIFS and 
+AIGFS cluster well with the GFS early in the period. The 
+deterministic Canadian is incorporated into the blend to account 
+for lake effect snow potential, which is not captured by the NBM.
+The NAEFS and AIGEFS are useful in mitigating some of the pattern
+uncertainty beyond day 4, when smaller scale discrepancies arise
+in the East.
+
+
+...Weather/Hazards Highlights...
+
+A fast moving system will shift from the New England Coast on
+Tuesday morning into the Canadian Maritime by Wednesday. In
+the meantime, snow showers will linger in the interior Northeast.
+Northwest flow on the backside of this system will support lake
+effect snow over the Lower Great Lakes and some potential upslope
+snow showers over the Central Appalachians Tuesday night into
+Wednesday. Winds will gust between 10-25 kts over much of the
+Northeast and Central Appalachians on Tuesday. Another, weaker
+system may develop along the Mid-Atlantic Coast Tuesday and track 
+northward where it could produce some additional coastal rain
+showers.
+
+
+Kebede
+
+
+Additional 3-7 Day Hazard information can be found on the WPC 
+medium range hazards outlook chart at: 
+https://www.wpc.ncep.noaa.gov/threats/threats.php
+
+WPC medium range 500mb heights, surface systems, weather grids, 
+quantitative precipitation forecast, excessive rainfall outlook, 
+winter weather outlook probabilities, heat indices and Key Messages
+are at:
+
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst500_wbg.gif 
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst_wbg_conus.gif 
+https://www.wpc.ncep.noaa.gov/5km_grids/5km_gridsbody.html 
+https://www.wpc.ncep.noaa.gov/qpf/day4-7.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ero 
+https://www.wpc.ncep.noaa.gov/wwd/pwpf_d47/pwpf_medr.php?day=4 
+https://www.wpc.ncep.noaa.gov/heat_index.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ovw
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+$$
