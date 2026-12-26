@@ -50,6 +50,24 @@ day trip, "not worth the drive unless its going to be *really* good". Below that
 **Do:** beside the storm's inches, say which of its days look cold and calm. It changes no call, amount or row by itself. A no is not a point against a day, since most of those rode well too, and it hasn't been shown to pick which storm to spend a chase on.
 **Evidence:** `[backtest: 215 fresh days in 13 winters, research/backtest.md "Which past storms skied best"; live: none]`: against a day not called so it rode better in 57% of pairs, the same in 27%, worse in 17%, and better more often than worse in all 12 winters with 10+ rated days. That is 4 or 5 days out; 2 or 3 days out reads the same (56, 27, 17%). One American model, judged by avalanche forecasters' words.  **Against:** none on how a day rides; on which chase to spend, not shown (same file, "Does holding out for a bigger storm get better skiing?", part 4).  **Reviewed:** 2026-12-26
 
+## Little Cottonwood parking (Utah trips) `[yours]`
+Aybars, Dec 26 2026: flag when to try for parking on any Utah trip being planned, since it refunds and he wants it as early as possible. His fallback, refreshing the
+night before, typically works. Read on the resorts' own pages Dec 26 2026 ([Alta](https://www.alta.com/getting-here/parking-info), [Snowbird](https://www.snowbird.com/the-mountain/parking/parking-faq/)); read them again each October.
+
+| | Alta | Snowbird |
+|---|---|---|
+| Needed | 8 am – 1 pm on every Fri, Sat and Sun until Apr 4, every day Dec 18 – Jan 3, and Jan 18, Feb 15 and Apr 25. To park before 8 am: every day until Apr 4, its own reservation. Otherwise not Mon–Thu, and never after 1 pm | Never: most lots are free, first come. A paid spot is held 8 am – 1 pm any day |
+| On sale | A part in October, then more every **Sunday at 3 pm MT** for the coming weekend or holiday period; canceled spots come back daily | Most of the season since Nov 11, then more every **Sunday at 3 pm** for the coming week; canceled spots come back too |
+| Price, refund | $25 (before 8 am, Mon–Thu: $15), back if canceled before 8 am on the day parked | From $30 ($40 on weekends and holidays, by the booking page), back if canceled before 7 am on the day parked |
+| Catch | Four held at once per account; not showing up is a warning, then $100 each time; parking without one, $150 | Not showing up loses the money |
+| Book | [reserve.altaparking.com](https://reserve.altaparking.com) | [snowbird.wasatchparking.com](https://snowbird.wasatchparking.com) |
+
+- **When to say it:** from the first update that lists the trip, a heads-up with no call included, never waiting for a GO. Look now for what is already on sale, then on
+  the Sunday whose 3 pm release covers his days: the last Sunday before each run of days that need one. Jan 18 and Feb 15 go with the weekend before them, so Jan 10 and Feb 7.
+- **Alta days that need none** (most Mondays to Thursdays): say so in a few words, and that parking before 8 am still does.
+- **The trip is dropped, its days move, or Jackson wins:** cancel what he holds before 8 am (Snowbird 7 am) on each day parked; an Alta no-show can cost $100.
+- He books it himself. Whether spots are left is only said if the booking page was read that day.
+
 ## Known failure modes `[yours]`
 1. **Marginal temps:** lots of moisture, but warm, dense snow or rain at the base or mid-mountain.
 2. **Too big:** so much snow and wind that terrain or roads stay closed while there.
