@@ -9,8 +9,8 @@ themselves live only in `SCAN.md`, under the same headings. Split out Dec 22 202
 ## The grading start
 What is left of the switch to two updates: grading by the number standing at 7:00 pm MT. The separate brief stopped after Dec 24 2026 (`DECISIONS.md`); this is asked on its own, Sun Jan 3 (`TODO.md`). No task's clock time changes. Until his yes every row keeps its ending, `/scan`, `/afternoon` or `/5am`, and is graded as before.
 - [ ] **Rows, with `STANDING_START = dt.date(2027, 1, 4)` in the same PR** (rule: `score_forecasts.py` header, "Standing forecast"), never one without the other: `/am@`, `/pm@` and `/5am@` rows with it unset are scored nowhere, and untimed rows after it can leave an older number graded. **If his yes comes late: merge after an afternoon update and before the next morning one, with `STANDING_START` that next day.** **Merge it after the Jan 3 afternoon update and before 9 am on Jan 4.** Not Jan 3: that morning's rows end `/scan` with no time, count as logged at 23:59, miss that day's 7 pm cutoff, and an older number would be graded in their place. Through Jan 3 the endings stay `/scan`, `/afternoon` and `/5am`, graded as now (an `/am` or `/pm` row dated before the start isn't scored). In `SCAN.md` "Method version", Write step 4, 5:15 pm item 4, the "Morning missed" row of "Late, missed, twice or refused" (rows `/pm@HH:MM`), and `SCAN-EARLY.md` step 7:
-  - `writer` ends `/am@HH:MM`, `/pm@HH:MM`, `/5am@HH:MM`, or in a chat `/chat@HH:MM` (`PROJECT_INSTRUCTIONS.md` too): MT from `date`, one time per update for all its rows, taken once, before `save_update.py` runs.
-  - The morning logs a row for every number the page shows, changed or not. The afternoon logs only what changed, report mornings included.
+  - `writer` ends `/am@HH:MM` (overnight), `/mid@HH:MM` (morning), `/pm@HH:MM`, `/5am@HH:MM`, or in a chat `/chat@HH:MM` (`PROJECT_INSTRUCTIONS.md` too): MT from `date`, one time per update for all its rows, taken once, before `save_update.py` runs.
+  - The overnight update logs a row for every number the page shows, changed or not. The morning and the afternoon log only what changed, report mornings included.
   - A new row replaces an older one only if it starts on the same report morning, not every row it overlaps. A storm that moves or is dropped gets a 0" row for each report morning it leaves (or the amount you still expect there), or the old number is graded. One that grows after its first 7 pm gets its own row for the added mornings. This takes the place of the two "moved" points under the afternoon update's item 4, which fit only the grading through Jan 3.
   - `SCAN.md` Write step 4, "A window can grow, never shrink", and the line under "Owed a number" that repeats it: a storm that moved or shrank may leave a morning still ahead if that morning gets its own row, 0" or what you still expect there; never the whole old window logged again beside the new one. One with neither is still wrong. `brief_check.py` changes to this by itself for rows issued from `STANDING_START` on.
   - A chat that logs a snow number also runs `save_update.py` and commits its file (`PROJECT_INSTRUCTIONS.md` too), or the number is flagged when graded.
@@ -293,6 +293,14 @@ Aybars, Dec 21.
 ### Write step 8: final message
 A link in the message: Aybars, Dec 14 (then the brief's; the app's since the brief stopped).
 
+## The overnight update
+- Aybars, Dec 26 2026, by decision card ("Yes, three updates a day", tried through Jan 3): about 4:35 am on the 00z ensembles, nothing to his phone, and a shorter one about 9:35 for posts and reports.
+- **Labels:** the overnight one took the day's first label (`(date)`, `/scan`) because the code gives that one the full check and `issue_record.py`; the morning one got new ones. If the overnight one is dropped, the morning
+  goes back to `(date)` and `/scan`.
+- **Cutoff 5:15 am:** Utah's overnight charts were on time on 8 of 9 nights (Dec 18 to 26), the latest of those posted at 5:01 am.
+- **No `call` row for today:** Colorado's graded call is the last one before 5:00 am, so a 4:45 row would take the place of the evening's, on which he decided.
+- **It runs in the cloud:** nothing it reads needs his PC. OpenSnow, WeatherBell, the stakes and the reports do, or aren't up yet.
+
 ## The afternoon update
 - **Starts when the runs are in (Aybars, Dec 26 2026):** it was 5:17 pm by the clock, the morning one 10:07 am. Measured Dec 18 to 26 (MST): the European ensemble is parsed about 4:10 to 4:22, Utah's
   chart readings about 4:32 when the charts post on time. Of 28 changes to Alta and Jackson numbers since mid-December, "Moved the call" named NBM in 18, an ensemble in 17, NWS in 14, a forecaster in 8.
@@ -397,5 +405,7 @@ The prompt (this is the copy; the live scheduled message is updated to match it 
     days out, start at the middle of the 15-day chart's European and American averages; in a warm storm, under 5" or without a saved run as in `m13` (§1; the card "Alta's start, January to April" is now "Alta's start: the 15-day chart's middle, but in warm storms", `model-trust.md`).
   - `m15`, from 2026-12-26 (the merge commit of the PR that made the updates start when the runs are in; correct the date if it merges later): the same sources and rules, read at another hour. The morning's at 9:35, not 10:07;
     the afternoon's once the 12z ensembles are in (about 4:32 to 4:45 pm, not 5:17), so often before Boulder's late discussion (§1).
+  - `m16`, from 2026-12-26 (the merge commit of the PR that added the overnight update; correct the date if it merges later): the day's numbers are made about 4:35 am from the 00z ensembles and the overnight discussions,
+    before the forecasters' posts and the resort reports; the 9:35 update moves only what those change (§1).
 - Not `research/PLAN.md` §7's replay `method` (`pb-<main SHA>+<model ID>`): that labels replay rows by playbook
   copy; here `m…` maps to its `main` SHA in this log, and `writer`'s model is the same model ID shortened.
