@@ -26,3 +26,5 @@ Deep cold, Dec 23, written after the first real file read badly ("once the sun h
 Six winters of storms, Dec 26 2026 (repo main, `research/PLAN.md` section 53, `research/backtest.md`): the file's speeds are lower at A-Basin and Highlands, and at Copper and Steamboat it turns HRRR's southwest wind
 (203 to 247 degrees) 45 degrees toward south in hours with snow. So at Steamboat the southwest note above now speaks only for dry days, whose wind is not turned. Highlands' side stays rough because the station's
 vane was off for months. The page's words follow (trust section and the Highlands note).
+The same at Alta, Snowbird and Jackson, Dec 26 2026 (`research/PLAN.md` section 55): nothing about the wind moved; the file now calls the strength "good" at Alta and Jackson, so Jackson's plans give mph and the rough-guess note goes. Instead, when a day's lift hours average 25 mph or more
+there, the note says the tram's station usually has about a fifth less: on 103 such storm days in six winters it said 31 and the station had 25, less in every winter (0.73 to 0.84). It shows on dry windy days too, which were not read.
