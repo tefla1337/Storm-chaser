@@ -2,7 +2,7 @@
 """Wait until the model runs an update is written from are in and read, so it starts on new numbers and not at a clock time.
 
   python3 pipeline/wait_runs.py --until HH:MM [--minutes 8]       (standard library and git; no token; starts no job, writes nothing)
-Run as the first step of a scheduled update, which is to start a little before its run is due (planned: about 4:05 am and 4:05 pm MT). new_runs.py is what
+Run near the start of a scheduled update (SCAN.md, "Wait for the runs"), which starts a little before its run is due (planned: about 4:05 am and 4:05 pm MT). new_runs.py is what
 starts the jobs that fetch and read the runs, within minutes of their posting; this only looks for what they saved.
 
 Exit codes. 3: not all in yet, run the same command again. ANY OTHER CODE MEANS GO ON WITH THE UPDATE:

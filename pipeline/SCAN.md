@@ -41,7 +41,7 @@ First `git pull`, the clock (MT) and the dates in `live/states.md`:
 | What | Do |
 |---|---|
 | Run twice: this update's sections are already on `main` | Stop: `Already written.` |
-| Morning late | Started 9 am to 3 pm: the morning update, all of it. Any other hour: stop, `Morning update missed.` |
+| Morning late | Started 9 am to 2:30 pm: the morning update, all of it. Any other hour: stop, `Morning update missed.` |
 | Morning missed (in the afternoon no section of `live/states.md` or `live/overview.md` has today's date) | The morning list in full, `issue_record.py` included, with the afternoon's start and sources and Next ski day. Headings `, afternoon`, rows `/afternoon` |
 | Afternoon late | Started before 9 pm: all of it, [the wait](#wait-for-the-runs) included (past its cutoff it takes one look). To midnight, morning missed or not: words and a `call` row, no other row, no `issue_record.py`; our numbers named by the day logged. After midnight: stop |
 | Push refused | Fetch, rebase (keep both runs' rows), the [pre-push check](#write-step-7-check-save-then-commit) again, push; no second `save_update.py` unless words or rows changed. Never force. Another run has written this update: push nothing. No network: every 5 minutes, 6 times, then the message, `Not saved to GitHub` first |
@@ -68,8 +68,8 @@ Fetch the branches ~5–8 min later. The afternoon update doesn't start this way
 ### Wait for the runs
 The afternoon update only. Hourly jobs and a watcher (`pipeline/new_runs.py`) fetch and read each run within minutes of its posting, so wait for what they save, don't start them:
 1. `gh api -X POST repos/tefla1337/Storm-chaser/actions/workflows/obs.yml/dispatches -f ref=main`.
-2. `python3 pipeline/wait_runs.py --until 16:45`, **with the command's time limit set to 10 minutes** (it waits up to 8 a call). Exit 3: the same command again, at once. **Any other exit: go on**, at 0 because both are in, at 4 because the cutoff came; paste its last line in Data gaps.
-3. Fetch the branches. Only if it said the European ensemble isn't in, or couldn't look: [dispatch](#dispatch-first) all three once, fetch 5–8 min later, and go on with what is there.
+2. `python3 pipeline/wait_runs.py --until 16:45`, **with the command's time limit set to 10 minutes** (it waits up to 8 a call). Exit 3: the same command again, at once. **Any other exit: go on.** 0: both are in, and its last line names the run (00z: you started too early in the day for the 12z; say so in Data gaps). 4: the cutoff came; paste its last line in Data gaps. Anything else: "couldn't check which runs are in".
+3. `git pull`, then fetch the branches (`obs` takes two minutes from its dispatch). Only if it said the European ensemble isn't in, or couldn't look: [dispatch](#dispatch-first) all three once, fetch 5–8 min later, and go on with what is there.
 
 A run that lands after the cutoff is the next update's; nothing is rerun for it. In daylight time (from Mar 14 2027) runs land an hour later on the clock: `--until 17:45`, and the task opens at 5:05 pm.
 
@@ -469,7 +469,7 @@ After appending today's `live/reported.csv` rows, run `python3 pipeline/score_fo
 - **Water** in inches at the site's SNOTEL over `start`..`end` (low–high ≈ 10th–90th percentile), the second measure; `conf` = the confidence you stated.
 - **Snow (the primary score):** `snow_ml` and `snow_lo`–`snow_hi` (≈10th–90th) are inches in the resort's own report at the site's primary resort (`pipeline/obs.json` "reports"), summed over the report mornings `snow_from`..`snow_to`: the same number and mornings the words give him ("Wednesday morning, Steamboat 3–8, most likely 5" → 5, 3, 8, Wed, Wed). Forecast that stake (Jackson: Rendezvous Bowl; Steamboat: the summit stake), not a summit grid point. A 6"+ total whose first report morning is 4 to 9 days after today starts its range at `python3 pipeline/band_score.py --range <most likely> <days to snow_from>` (`playbook/model-trust.md`, "Ranges widen with distance"); say so in `note` if you move an end.
 - **Water at the stake:** where the scored stake has `"water": true` in `obs.json` "reports" (Jackson's Rendezvous Bowl), also give `pw_ml` and `pw_lo`–`pw_hi`: the water at that stake for the same report mornings, i.e. the water the snow number was built from. On the scorecard's water error and snow ratios alone, never say which of the two caused a miss.
-- **Labels:** end every row with `method` = the current version in [Method version](#method-version) and `writer` = `<model>/<run>` (same section), e.g. `…,2026-12-22,2026-12-23,,,,m14,fable-5.2/scan`: a row with no plot water keeps its three empty `pw` fields so the labels land in the last two columns.
+- **Labels:** end every row with `method` = the current version in [Method version](#method-version) and `writer` = `<model>/<run>` (same section), e.g. `…,2026-12-22,2026-12-23,,,,m15,fable-5.2/scan`: a row with no plot water keeps its three empty `pw` fields so the labels land in the last two columns.
 
 #### Owed a number
 3"+ for a storm in NBM, the NWS or either ensemble family: that resort gets our own number and a row, a SKIP or a brush-by too. What counts: `pipeline/owed.py`, header.
@@ -526,16 +526,16 @@ His phone shows the first line. In this order:
 ## The afternoon update
 The prompt's "Afternoon second look". Every day. Steps as above, but:
 
-1. **Read, then wait, then write:** `git pull` and what doesn't come from the runs (his decisions, the season note, `PMDEPD` and `PMDMRD`, Salt Lake's and Riverton's discussions); [wait for the runs](#wait-for-the-runs); then the rest of the table and the [trial check](#short-range-guidance-trial), new candidates since the morning included. A trip now a [live trip](#draft-call-and-live-trips) for the first time gets what it would in the morning.
-2. Read, text first. **Every source is quoted with its time.**
+1. **Read, then wait, then write:** `git pull` and what doesn't come from the runs (his decisions, the season note, `PMDEPD` and `PMDMRD`, Salt Lake's and Riverton's discussions, the playbook, our last words and open calls); [wait for the runs](#wait-for-the-runs); then the rest of the table, a newer discussion from those two if there is one, and the [trial check](#short-range-guidance-trial), new candidates since the morning included. A trip now a [live trip](#draft-call-and-live-trips) for the first time gets what it would in the morning.
+2. Read, text first. **Every source is quoted with its time.** What [Always](#always) has and this table doesn't (plume pictures, Colorado's `snow-summary` pages) stays as the morning read it, unless a window is flagged.
 
 | Source | In the afternoon |
 |---|---|
 | `DECISIONS.md`, the season note's availability lines, `live/decisions.csv` | Again: he may have ruled on a window since |
-| NWS discussions | The afternoon issue (Salt Lake about noon to 1 pm, Riverton 1:30 to 4, Grand Junction about 4:20, Boulder 4:30 to 5:15), in place of the morning's; its parts can be a day apart, so each by its own "Issued" line. **Grand Junction and Boulder last,** right before Colorado's call; not out yet: use the newest there is, name its time in Data gaps, and never wait for it |
+| NWS discussions | The afternoon issue (Salt Lake about noon to 1 pm, Riverton 1:30 to 4, Grand Junction 4:20 to 5:10, Boulder 4:35 to 5:25), in place of the morning's; its parts can be a day apart, so each by its own "Issued" line. **Grand Junction and Boulder last,** right before Colorado's call; not out yet: use the newest there is, name its time in Data gaps, and never wait for it |
 | `PMDEPD`, `PMDMRD` | The early-afternoon issue |
 | `flow`: `trend.md`, `nbm.md`, `nws.md`; `plumes`: `alta.md` | 12z IFS, AIFS, GEFS; the newest NBM; each NWS grid's own issue time. Name a 12z run that isn't in; don't wait |
-| `flow` `latest/hours.md` | **Every day**, from a page whose first line names HRRR 18z (older: dispatch `flow` once and fetch again in 5 minutes): when the next ski day's snow falls. Its first line under the title sets HRRR against NBM. "Big gap": one bullet under Colorado's Next ski day (none there: its Why), the resort and both numbers. "Can't compare", or a line not naming that day, is not "no gap". It says neither model is right and moves no number of ours |
+| `flow` `latest/hours.md` | **Every day**, from a page whose first line names HRRR 18z (older: dispatch `flow` once, unless the wait just did, and fetch again in 5 minutes; still older: use it and name its run in Data gaps): when the next ski day's snow falls. Its first line under the title sets HRRR against NBM. "Big gap": one bullet under Colorado's Next ski day (none there: its Why), the resort and both numbers. "Can't compare", or a line not naming that day, is not "no gap". It says neither model is right and moves no number of ours |
 | [`three_way.py --write`](#tomorrow-mornings-start) | **Every day:** where tomorrow morning's number starts at five resorts, and the rows that compare it with NBM |
 | [`fam_total.py`](#always) | After the wait. Utah posted its 12z charts on time on only 3 of 8 afternoons (Dec 18 to 25 2026) and some never: past the cutoff it reads the newest run there is; say which |
 | Resort reports | From `live/reported.csv`; reopen a page only for a resort logged `estimated` |
@@ -578,7 +578,7 @@ The first time a trip to Utah or Jackson is a [live trip](#draft-call-and-live-t
 
 ## Method version
 Every row in `live/forecasts.csv` says which method made it and who wrote it.
-- **`method`: current `m14`.** Versions are `m1`, `m2`, … in order, never reused. Bump to the next number in the commit that reaches `main` with a change to how a logged amount is made:
+- **`method`: current `m15`.** Versions are `m1`, `m2`, … in order, never reused. Bump to the next number in the commit that reaches `main` with a change to how a logged amount is made:
   - a rule card's Rule, When or Do line, or its Status, in `playbook/method.md`, `patterns.md`, `model-trust.md`, `sites/` or `forecasters/`; or
   - this file's §1 Read (what a forecast reads), §2 Think, or Write step 4 (what a row means).
   - Not a bump: evidence tags, Reviewed dates, cases, research, wording that changes nothing done, the words' format, `chase-rules.md` and `decide.md` (they move the call, not the amount), pipeline code. When unsure, bump.

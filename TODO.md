@@ -112,8 +112,6 @@ item when it's done (CLAUDE.md, "One home per fact").
 - [ ] **Sun Mar 14 2027 (clocks change):** move the afternoon task to 5:05 pm MT (`pipeline/SCAN.md`, "Wait for the runs").
 - [ ] **Sun Jan 10 2027 (monthly review):** read the scorecard's "Moved away from NBM" counts (rule:
       `pipeline/score_forecasts.py` header, same name).
-- [ ] **Sun Jan 3 2027: look back at the updates that start when the runs are in** (`DECISIONS.md`, Dec 26): how often each waited, what it went without, what moved a call, and the usage. Keep them as they are or drop one, with Aybars.
-- [ ] **Sun Mar 14 2027 (clocks change):** move the afternoon task to 5:05 pm MT (`pipeline/SCAN.md`, "Wait for the runs").
 - [ ] **Sun Jan 10 2027 (monthly review):** Jackson headline shadow (scorecard, "Jackson Hole headline shadow"): read
       counts only (rows, units). Each later monthly review, until it has 20 counted rows: counts only; the first with
       20+ reads T once by the rule in `pipeline/score_forecasts.py`'s header; Apr 30 2027 at the latest, as a description.
