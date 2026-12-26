@@ -14,6 +14,7 @@ without new evidence, and name the line you're challenging when you do.
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
 ## 2026-12-25
+- The storm maps get new winter trees and load and move faster, on all eight mountains (decision card, "Yes, put both live"). → `storm-maps` branch, `make/trees2/`, `make/phone-speed/`
 - PR 240 merged (decision card, "Merge"): Winter Park resort's RRFS and HRRR water is also set beside the observer in town, to show which model follows the ups and downs, never whether amounts are right; numbers from 20 mornings. → `pipeline/score_forecasts.py` header, "Observer in town"
 - PR 239 merged (decision card, "Merge once tests pass"): in the scorecard's two "two points" tables water is graded only at a gauge within 2.5 km of the point; Winter Park's resort water has none and gets no grade. → `pipeline/score_forecasts.py` header, "Water by gauge"
 - PR 238 merged (decision card, "Merge it"): Storm track and Total snow also offer the European's 06z and 18z runs, to day 6; the page still opens on the newest 15-day run. → `pipeline/app_maps.py` header
