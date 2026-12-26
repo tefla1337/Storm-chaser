@@ -121,8 +121,8 @@ def test_a_storm_under_way_keeps_its_call():
     d = temp_main(forecasts=cols + "\n"
                   + line("2026-12-20", "CLN", "2026-12-22", "2026-12-23", 14)
                   + line("2026-12-21", "CLN", "2026-12-22", "2026-12-23", 16)          # under way, not in today's brief: stays
-                  + line("2026-12-21", "STORM", "2026-12-22", "2026-12-23", 6)         # replaced by a newer window that overlaps
-                  + line("2026-12-22", "STORM", "2026-12-23", "2026-12-24", 5)
+                  + line("2026-12-21", "STORM", "2026-12-23", "2026-12-24", 6)         # replaced by a newer window that overlaps
+                  + line("2026-12-22", "STORM", "2026-12-24", "2026-12-25", 5)
                   + line("2026-12-21", "SMASS", "2026-12-26", "2026-12-27", 4)         # not started and not in today's brief: gone
                   + line("2026-12-19", "CABTP", "2026-12-20", "2026-12-21", 9))        # all reported
     issued, got, _ = ad.our_calls(d, NOW.date())

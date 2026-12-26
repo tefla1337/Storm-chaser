@@ -899,6 +899,34 @@ def test_no_brief_yesterdays_number_still_stands():
     lone('Utah, "Why" says 1" for Alta', files={**Q, F: both})
 
 
+def test_no_brief_a_falling_storms_call_stands_beside_the_row_for_what_is_left():
+    head, row = Q[F][:Q[F].index("\n2026-") + 1], lambda issued, a, ml, run="am@10:14": f"{issued},JHRV,{a},2026-12-29,{ml},system,,1,20,{a},2026-12-30,{M},m/{run}\n"  # noqa: E731
+    with tempfile.TemporaryDirectory() as t:
+        (pathlib.Path(t) / "live").mkdir()
+        me = bc.Updates.__new__(bc.Updates)
+        me.main, me.day, me.issued, me.pm = pathlib.Path(t), "2026-12-28", dt.date(2026, 12, 28), False
+
+        def got(*rows):
+            (pathlib.Path(t) / F).write_text(head + "".join(rows), encoding="utf-8")
+            return sorted(r["snow_ml"] for r in me.standing_rows())
+        call, left = row("2026-12-26", "2026-12-28", 14), row("2026-12-28", "2026-12-29", 3)
+        assert got(call, left) == ["14", "3"], "the call made before the storm, and what is left"
+        assert got(row("2026-12-25", "2026-12-28", 9), call, left) == ["14", "3"], "not the call's older versions"
+        rows = lambda *v: got(*(row(f"2026-12-{i}", f"2026-12-{a}", ml) for i, a, ml in v))  # noqa: E731
+        me.day, me.issued = "2026-12-27", dt.date(2026, 12, 27)
+        assert rows((25, 26, 14), (26, 27, 9), (27, 28, 3)) == ["14", "3"], "nor yesterday's row for what was left then"
+        me.day, me.issued = "2026-12-29", dt.date(2026, 12, 29)
+        assert rows((25, 26, 14), (26, 27, 9), (27, 28, 3), (28, 29, 2), (29, 30, 1)) == ["1", "14"]
+        me.day, me.issued = "2026-12-27", dt.date(2026, 12, 27)
+        first = row("2026-12-27", "2026-12-28", 3).replace(f"2026-12-30,{M}", f"2026-12-28,{M}")
+        assert rows((25, 26, 14), (27, 29, 7)) == ["7"], "a row that leaves out the next morning takes the storm's card in the app"
+        assert got(row("2026-12-25", "2026-12-26", 14), first, row("2026-12-27", "2026-12-29", 7)) == ["14", "3", "7"], "what is left, in two rows"
+        me.day, me.issued = "2026-12-29", dt.date(2026, 12, 29)
+        assert got(row("2026-12-25", "2026-12-26", 14), first, row("2026-12-27", "2026-12-29", 7), row("2026-12-29", "2026-12-30", 2)) == ["14", "2"]
+        me.day, me.issued = "2026-12-28", dt.date(2026, 12, 28)
+        assert got(call, row("2026-12-28", "2026-12-28", 5)) == ["5"] and got(row("2026-12-27", "2026-12-29", 14), left) == ["3"], "a storm still ahead has one number"
+
+
 def test_no_brief_calls():
     lone('"Ahead" says WATCH for Colorado', (S, "(Tier 3): GO.**", "(Tier 3): WATCH.**"))
     lone('"Ahead" says SKIP for Jackson', (S, "(Tier 2): WATCH.**", "(Tier 2): SKIP.**"))

@@ -895,13 +895,26 @@ class Updates(Check):
         return next((x for x in re.split(r";\s*|\.\s+(?=[A-Z])", self.gaps) if name in x and re.search(words, x, re.I)), None)
 
     def standing_rows(self):
-        """Our newest number for each storm still ahead: a row of an earlier update goes once a newer one of the same kind shares a morning with it."""
+        """Our newest number for each storm still ahead: a row of an earlier update goes once a newer one of the same kind shares a morning with it. A falling
+        storm's call stays beside the row for what is left of it (score_forecasts.py, "What is left of a storm"), as on the app's card: the words give both.
+        An older row for what was left goes like any other."""
         out, when = [], lambda r: (r["issued"].strip(), is_pm(r))  # noqa: E731
-        for r in reversed(bs.system_ranged(bs.read_forecasts(self.main), ("system", sf.DAY_SOURCE))):
+        rows = [r for r in bs.system_ranged(bs.read_forecasts(self.main), ("system", sf.DAY_SOURCE)) if when(r) <= (self.day, self.pm)]
+
+        def left(x, y):
+            """Is x for some of what was left of y's storm, logged while it fell? (app_data.rests())"""
+            a, b = sf.snow_window(y)[:2]
+            return x["site"] == y["site"] and sf.is_day(x) == sf.is_day(y) and sf.d(y["issued"]) < a <= sf.d(x["issued"]) and a < sf.snow_window(x)[0] <= b
+
+        def quoted(r, x):
+            """Is r the call the app still gives beside x? Only if x's day has a row for the next morning on."""
+            return left(x, r) and any(z["issued"] == x["issued"] and left(z, r) and sf.snow_window(z)[0] <= sf.d(z["issued"]) + dt.timedelta(1) for z in rows)
+        for r in reversed(rows):
             w = sf.snow_window(r)[:2]
-            if when(r) <= (self.day, self.pm) and w[1] >= self.issued and not any(
+            call = not any(left(r, y) for y in rows)
+            if w[1] >= self.issued and not any(
                     x["site"] == r["site"] and sf.is_day(x) == sf.is_day(r) and sf.share_morning(w, sf.snow_window(x)[:2])
-                    and (when(x) > when(r) or sf.call_key(x) == sf.call_key(r)) for x in out):
+                    and (when(x) > when(r) or sf.call_key(x) == sf.call_key(r)) and not (call and quoted(r, x)) for x in out):
                 out.append(r)
         return out
 

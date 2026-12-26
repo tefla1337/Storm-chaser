@@ -283,6 +283,20 @@ with tempfile.TemporaryDirectory() as tmp:
           and flags == {(6, 7, "4"): "", (8, 10, "9"): ""}, "added mornings: beside their storm in the app, graded on their own row, no flag")
     _, flags, cards = day_after_day("added-late", (5, "10:15", [line(5, "am@10:15", 6, 4, b=7)]), (5, "19:20", [line(5, "pm@19:20", 6, 15, b=10), line(5, "pm@19:20", 8, 9, b=10)]))
     check([len(c.get("added", [])) for c in cards] == [1] and flags == {(6, 7, "4"): "", (8, 10, "9"): ""}, "the same from an update after 7 pm the evening before")
+    # what is left of a falling storm, logged by every update while it falls (header, "What is left of a storm")
+    falls = [(5, "17:34", [line(5, "pm@17:34", 6, 10, b=9)]), (6, "10:15", [line(6, "am@10:15", 7, 9, b=9)]), (6, "17:34", [line(6, "pm@17:34", 7, 8, b=9)]), (7, "10:15", [line(7, "am@10:15", 8, 5, b=9)]),
+             (7, "17:34", [line(7, "pm@17:34", 8, 6, b=9)]), (8, "10:15", [line(8, "am@10:15", 9, 2)])]
+    f, flags, cards = day_after_day("falls", *falls)
+    check(flags == {(6, 9, "10"): ""} and view(f)[0][:3] == ("pm@17:34", 6, 10.0) and len(view(f)) == 1, "a storm's call stays graded, alone and unflagged, through five updates on what was left")
+    what = TABLE(f)
+    check(len(what) == 6 and all(v.startswith("shares a morning with a graded row") for k, v in what.items() if k[1] > 6) and "though we gave" not in f["latest/scorecard.md"], "each of the five is listed as that")
+    check([(c["ml"], c["rest"]["first"][-2:], c["rest"]["last"][-2:], c["rest"]["ml"]) for c in cards] == [(10, "09", "09", 2)], "and the app shows the newest one on the storm's card")
+    _, flags, cards = day_after_day("falls-grew", falls[0], (6, "10:15", [line(6, "am@10:15", 7, 12, b=10), line(6, "am@10:15", 10, 3)]))
+    check(flags == {(6, 9, "10"): "", (10, 10, "3"): ""} and [len(c["added"]) for c in cards] == [1], "one that grew: the added morning on its own row is graded, and still shown")
+    old = [line(1, "scan", 3, 10, b=5), line(2, "scan", 3, 11, b=5), line(3, "scan", 4, 6, b=5), line(3, "afternoon", 4, 7, b=5), line(4, "scan", 5, 3)]
+    f = score(t, "falls-old", old, None)
+    check("Storms: 1 (every issued row" in f["latest/scorecard.md"] and " 1 have a final call:" in f["latest/scorecard.md"] and "| Snow: storms (final call each) | 1 |" in f["latest/scorecard.md"]
+          and "| Snow: every row | 4 |" in f["latest/scorecard.md"], "before the start: one storm, one final call; the later rows count under every row only, a same-day revision nowhere")
     _, _, cards = day_after_day("widened", (4, "10:15", [line(4, "am@10:15", 7, 9, b=8)]), (4, "17:34", [line(4, "pm@17:34", 6, 14, b=8)]))
     check([(c["ml"], "added" in c) for c in cards] == [(14, False)], "a number replaced before it was fixed is no added part")
     _, _, cards = day_after_day("widened-old", (3, "17:34", [line(3, "scan", 6, 9, b=7), line(3, "afternoon", 4, 14, b=7)]))
