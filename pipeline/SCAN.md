@@ -322,7 +322,7 @@ He tracks a storm for days, then wonders if it is good or if he has talked himse
 - **Only what matters:** the three or four points that could change the decision, not every true one, and no [generic warnings](#warnings). Invent none for balance; call a thin case thin. Two possible places: name the place in any sentence about only one.
 - **In your shoes:** says early on whether I'd go, save the trip or, too early for either, keep it penciled in; then why, and what would flip it. Same voice, at most three sentences, plus any bed to hold and, for Alta or Snowbird, parking.
 - **Parking, for every open Alta or Snowbird window** (Aybars, Dec 26 2026), a heads-up included: one plain sentence, no label or bold, after In your shoes and any bed, by `playbook/chase-rules.md`, "Little Cottonwood parking". For Jan 15–18: "Alta needs a [parking reservation](https://reserve.altaparking.com) all four days, so look now and again when more go on sale Sunday, January 10, at 3 pm; you get the money back if you cancel before 8 am on the day you'd park." Once he says he has it, only when to cancel by.
-  - **The window becomes a SKIP, is ruled out, moves, or goes to Jackson:** in that update, the bullet's last sentence and one in the message: "If you booked Alta parking for those days, cancel it before 8 am on each one, since a no-show can cost $100."
+  - **The window becomes a SKIP, is ruled out, moves, or goes to Jackson:** in that update, the bullet's last sentence and one in the message: "If you booked Alta parking for those days, cancel it before 8 am on each one, since a no-show can cost $100." Snowbird: before 7 am, or the money is lost.
 
 #### Why: plain words, few numbers
 The page already draws every model's amounts.
