@@ -32,7 +32,9 @@ rather than summing what's there (audit F-11, Dec 13 2026). Run status goes into
 manifest.json ("nbm"), and a failed fetch leaves the previous page in place with its own fetch time.
 
 Columns whose values are all missing (e.g. freezing level, if Open-Meteo doesn't carry it for NBM)
-are dropped from the table. Runs every time the workflow runs; NBM updates hourly.
+are dropped from the table. Runs every time the workflow runs; NBM updates hourly. A check that lands within SETTLE_MIN of
+a new run, or while one comes in, is stored with "run_doubt" and says so on the page: its numbers could be the run before's. It never
+waits, since a run is the newest for only about an hour and the big day watch needs the 06z one.
 """
 import datetime as dt
 import json
@@ -68,10 +70,25 @@ def get_json(url, tries=3, timeout=120):
     return None
 
 
+# "To ensure all API calls use the most recent data, please wait 10 minutes after the availability time"
+# (open-meteo.com/en/docs/model-updates)
+SETTLE_MIN = 10
+
+
 def model_run(model):
-    meta = get_json(f"{API}/data/{model}/static/meta.json", tries=1)
-    t = (meta or {}).get("last_run_initialisation_time")
-    return dt.datetime.fromtimestamp(t, dt.timezone.utc) if t else None
+    """(run, when Open-Meteo made it available), each None if unknown."""
+    meta = get_json(f"{API}/data/{model}/static/meta.json", tries=1) or {}
+    return tuple(dt.datetime.fromtimestamp(t, dt.timezone.utc) if t else None
+                 for t in (meta.get("last_run_initialisation_time"), meta.get("last_run_availability_time")))
+
+
+def unsettled(run, ready, now, before=None):
+    """Why the numbers may not be this run's, or "" if they should be."""
+    if run and before and run != before:
+        return f"the run changed from {before:%d %HZ} to {run:%d %HZ} during the fetch"
+    if run and ready and now - ready < dt.timedelta(minutes=SETTLE_MIN):
+        return f"the {run:%d %HZ} run was made available at {ready:%H:%MZ}, under {SETTLE_MIN} min before"
+    return ""
 
 
 def point_of(site):
@@ -182,21 +199,22 @@ def gauge_line(site, r):
     return f"{head} ({site['lat']}, {site['lon']}; cell {g['grid_elev_ft']:,} ft), 24 h to 6 am, water/snow in: " + " · ".join(cells)
 
 
-def render(cfg, sites, results, run, fetched):
+def render(cfg, sites, results, run, fetched, doubt=""):
     lines = [
         "# NBM by site (generated)",
         "",
         f"National Blend of Models via Open-Meteo (`{cfg['model']}`), 2.5 km, deterministic. "
         f"Run: {run.strftime('%Y-%m-%d %H:%MZ') if run else 'unknown'}; fetched "
         f"{fetched.astimezone(MT).strftime('%a %m/%d %H:%M MT')}.",
+        *([f"**The numbers may be from the run before or after the one named: {doubt}.**"] if doubt else []),
         "Rows are ski mornings: **24 h to 6 am MT** (overnight + previous day), then **lift hours** "
         "(6 am-4 pm). Snow uses the NBM's own snow ratio; water and snow are separate fields. "
         "No spread: this is the baseline, not the range.",
         f"**Water is given only for mornings within {cfg['hourly_water_h']} h of the run; \"–\" after that is not a dry day.** Past "
         "there NBM's water comes in longer totals that run low, so a storm would seem to grow as it got closer. Read later days "
         "by snow here, and take their water from the ensembles.",
-        "**Only Lift-hrs snow is the named day.** Water, Snow, Lo/Hi, frz lvl and Max gust cover the 24 h "
-        "*before* that morning (6 am the previous day to 6 am): Tue's gust is Monday's day and Monday night.",
+        "**Read across as a ski day:** Water and Snow are what fell in the 24 h *before* that morning's report; Lift-hrs snow, Lo/Hi, "
+        "frz lvl and Max gust are the named day itself (the last three from its 6 am to the next). Never shift them: Tue's gust is Tuesday's, and the snow that falls in it is in Wed's row.",
         "",
     ]
     for s in sites:
@@ -213,11 +231,15 @@ def render(cfg, sites, results, run, fetched):
             f"Cell {r['grid_elev_ft']:,} ft, {read_at(s)} · next 5 mornings: "
             f"{tot('snow_in', 5, '.0f')}\" snow · {len(days)} mornings: "
             f"{tot('snow_in', len(days), '.0f')}\" snow (– = a gap in the hours)")
-        # Every column but Lift-hrs snow is the 24 h ending 6 am (reduce()); the headers say so, because a
-        # gust or high read as the named day's was quoted a day late (Dec 19 2026 brief).
+        # In the stored rows every value but Lift-hrs snow is the 24 h ending 6 am (reduce()), and readers of runs/nbm rely on that. Here the
+        # weather of the day is printed on its own day, off the next row: with only a label, gusts were quoted a day late on Dec 19 and 26 2026.
+        weather = ("t_lo_f", "t_hi_f", "fzl_min_ft", "gust_max_mph")
+        today = dt.date.fromisoformat(days[0]["morning"]) - dt.timedelta(days=1)
+        lines.append(f"{today:%a %m/%d} itself (6a→6a): Lo/Hi {fmt(days[0]['t_lo_f'])}/{fmt(days[0]['t_hi_f'])} °F, max gust {fmt(days[0]['gust_max_mph'])} mph")
+        days = [x | {k: y.get(k) for k in weather} for x, y in zip(days, [*days[1:], {}])]
         cols = [("Morning", None, None), ("Water (prev 6a→6a)", "water_in", 2), ("Snow (prev 6a→6a)", "snow_in", 1),
-                ("Lift-hrs snow (6a-4p)", "snow_day_in", 1), ("Lo/Hi °F (prev 6a→6a)", "temps", None),
-                ("Min frz lvl ft (prev 6a→6a)", "fzl_min_ft", 0), ("Max gust mph (prev 6a→6a)", "gust_max_mph", 0)]
+                ("Lift-hrs snow (6a-4p)", "snow_day_in", 1), ("Lo/Hi °F (that day 6a→6a)", "temps", None),
+                ("Min frz lvl ft (that day 6a→6a)", "fzl_min_ft", 0), ("Max gust mph (that day 6a→6a)", "gust_max_mph", 0)]
         keep = [c for c in cols if c[1] in (None, "temps") or any(x[c[1]] is not None for x in days)]
         lines.append("| " + " | ".join(c[0] for c in keep) + " |")
         lines.append("|" + "---|" * len(keep))
@@ -267,7 +289,8 @@ def main():
     cfg = cfg_all["nbm"]
     sites = cfg_all["sites"]
     now = dt.datetime.now(dt.timezone.utc)
-    run = model_run(cfg["model"])
+    run, ready = model_run(cfg["model"])
+    doubt = unsettled(run, ready, now)
     results = {}
     for s in sites:
         d = fetch(s, cfg)
@@ -282,6 +305,11 @@ def main():
             d = fetch(s, cfg, plume_point(s), tries=1, timeout=20)
             results[s["code"]]["gauge_check"] = stored(d, now, cfg, plume_point(s), run) if d else None
             print(f"  NBM {s['code']} gauge check at {s['name']}: {'ok' if d else 'no data'}")
+    # Again after the fetch: the run may have turned over on the way. An unanswered second look leaves the first one's.
+    after, ready = model_run(cfg["model"]) if results else (None, None)
+    doubt = unsettled(after, ready, now, run) or doubt
+    if doubt:
+        print(f"NBM: the numbers may not be the named run's: {doubt}")
     missing = [s["code"] for s in sites if s["code"] not in results]
     set_status(root, {"status": "ok" if results else "failed", "run": run.isoformat() if run else None,
                       "attempted": now.isoformat(timespec="minutes"),
@@ -291,12 +319,12 @@ def main():
         print("NBM: nothing fetched; leaving the previous latest/nbm.md in place")
         return
     (root / "latest").mkdir(parents=True, exist_ok=True)
-    (root / "latest" / "nbm.md").write_text(render(cfg, sites, results, run, now))  # render ignores hourly_water
+    (root / "latest" / "nbm.md").write_text(render(cfg, sites, results, run, now, doubt))  # render ignores hourly_water
     rdir = root / "runs" / "nbm"
     rdir.mkdir(parents=True, exist_ok=True)
     stamp = now.strftime("%Y%m%d%H%M")
     (rdir / f"{stamp}.json").write_text(json.dumps(
-        {"run": run.isoformat() if run else None, "fetched": now.isoformat(), "sites": results},
+        {"run": run.isoformat() if run else None, "fetched": now.isoformat(), **({"run_doubt": doubt} if doubt else {}), "sites": results},
         separators=(",", ":")))
     cutoff = (now - dt.timedelta(days=cfg_all.get("keep_days", 7))).strftime("%Y%m%d%H%M")
     for f in rdir.glob("*.json"):

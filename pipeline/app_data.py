@@ -345,7 +345,8 @@ def our_calls(main, today):
     """{site: [card, ...]} of the newest issue day, windows not yet fully reported. A brief logs no new row for a storm already
     falling, so an earlier day's call also stays until its last report, if its first report is in and no newer call covers those mornings.
     Two windows of one day that share a morning: the one logged later is the call, as it is the one graded (score_forecasts.py header, "Standing
-    forecast"). A row for the mornings a storm gained after its number was fixed is no second call: it is on the storm's card, as `added`."""
+    forecast"). A row for the mornings a storm gained after its number was fixed is no second call: it is on the storm's card, as `added`.
+    Nor is one for the mornings left of a storm already falling: the storm keeps its card and last number before it began, with that row as `rest` (rests())."""
     log, pm, late = bs.read_forecasts(main), set(), set()
     for r in log:   # late: an afternoon row, and any row (a chat's) below one of its site and day
         k = r["issued"].strip(), r["site"].strip()
@@ -362,21 +363,37 @@ def our_calls(main, today):
     began = {k[1:]: m[1] for k, r in sorted(ours, key=lambda x: (x[0][0], clock(x[1]))) if (m := START.search(r.get("note") or ""))}      # the last look that says it
     looks = sorted({k[0] for k, _ in ours}, reverse=True)
     issued = looks[0] if looks else None
-    out, lost = {}, {id(r): k[0] for k, r in ours if k not in held}   # a lost window still counts in an earlier day's trend
+    rest, inside, tail = rests(main, today, dict(ours), [k for k, _ in newest], held, looks[:7])
+    number = lambda k: {"issued": k[0], "first": k[2].isoformat(), "last": k[3].isoformat(), **{x: sf.num(dict(ours)[k][f"snow_{x}"]) for x in ("lo", "ml", "hi")}}   # noqa: E731
+    out, left, lost = {}, {}, {id(r): k[0] for k, r in ours if k not in held and k not in rest or k in inside}   # a lost window still counts in an earlier day's trend
     for look, c in [(d, c) for d in looks[:7] for c in bv.calls([r for r in log if lost.get(id(r)) != d], d, afternoon=True)]:
-        if c["last"] < today or any(k["first"] <= c["last"].isoformat() and c["first"].isoformat() <= k["last"] for k in out.get(c["site"], [])):
+        key = look, c["site"], c["first"], c["last"]
+        end = left[key]["last"] if key in left else c["last"].isoformat()
+        if key not in rest and (end < today.isoformat() or any(k["first"] <= end and c["first"].isoformat() <= (k.get("rest") or k)["last"] for k in out.get(c["site"], []))):
             continue
-        if look != issued and c["first"] > today:
+        if key not in rest and key not in tail and look != issued and c["first"] > today:
             continue
         b = bs.band(c["lo"], c["ml"], c["hi"]) if c["ok"] else None
-        head, dates = bv.window_text(c["first"], c["last"])
+        head, dates = bv.window_text(c["first"], max(c["last"], dt.date.fromisoformat(end)))      # a storm that grew: all its mornings
         ch = bv.change(c, dt.date.fromisoformat(look))
         al = c["alone"]
-        out.setdefault(c["site"], []).append({
+        card = {
             "issued": look, "first": c["first"].isoformat(), "last": c["last"].isoformat(), "head": head, "dates": dates,
             "lo": c["lo"], "ml": c["ml"], "hi": c["hi"], "band": b, "odds": bv.odds(c),
             "change": ch and {"by": ch[0], "since": ch[1]}, "trend": [{"day": d, "pm": pm, "ml": v} for d, pm, v in c["trend"]],
-            "alone": al and {"day": al["day"].isoformat(), "lo": al["lo"], "ml": al["ml"], "hi": al["hi"]}, "start": began.get((c["site"], c["first"], c["last"]))})
+            "alone": al and {"day": al["day"].isoformat(), "lo": al["lo"], "ml": al["ml"], "hi": al["hi"]}, "start": began.get((c["site"], c["first"], c["last"]))}
+        if key in tail:
+            card["part"] = number(tail[key])
+        if key in rest:                      # its storm's own card comes later: that number is older
+            left[rest[key]] = {x: card[x] for x in ("issued", "first", "last", "dates", "lo", "ml", "hi", "band", "odds", "alone")}
+            continue
+        if key in left:
+            card["rest"] = left[key]
+            grown = [{"first": a.isoformat(), "last": b.isoformat(), **{x: sf.num(r[f"snow_{x}"]) for x in ("lo", "ml", "hi")}}
+                     for (d, site, a, b), r in dict(ours).items() if (d, site) == (left[key]["issued"], c["site"]) and (d, site, a, b) in inside and a > c["last"]]
+            if grown:
+                card["added"] = sorted(grown, key=lambda x: x["first"])
+        out.setdefault(c["site"], []).append(card)
     for (look, site, a, b), r in reversed(ours):   # newest first
         for k in out.get(site, []) if look == issued else []:
             first, new = dt.date.fromisoformat(k["first"]), {"first": a.isoformat(), "last": b.isoformat(), **{x: sf.num(r[f"snow_{x}"]) for x in ("lo", "ml", "hi")}}
@@ -388,6 +405,49 @@ def our_calls(main, today):
         v.sort(key=lambda k: k["first"])
     timing = bv.days(bv.read_timing(main), issued, afternoon=True) if issued else []
     return issued, out, [{"site": d["site"], "day": d["day"].isoformat(), "inches": d["inches"], "report": d["report"]} for d in timing]
+
+
+def rests(main, today, rows, newest, held, looks):
+    """({the row for what is left of a falling storm: that storm's call}, the other rows it stands in for, {a row for a later part of one, on its own card: that call}),
+    all as our_calls()'s keys (issue day, site, first, last).
+    The convention: while a storm falls, each update logs a row from the first morning not yet reported to the storm's last. It is known by its dates: issued once
+    the call's first morning has come, starting inside the call's mornings and no later than the next one. It may run past the call's last morning (the storm
+    grew), and the next day's row then starts inside that. The newest one counts, until its own first morning is reported or past: what is left of it then
+    isn't known, and the storm goes back to its card without one (day_split.left() says what it can). If the storm grew, that card would lose its new
+    mornings, so the row stays up on a card of its own, which names the call it belongs to (`part`).
+    An update may split what is left into rows side by side (the 27th alone, then the 28th to 29th). The first still ahead is the `rest`, each later one a card
+    with its `part`. Any other row that starts inside the mornings of a storm already falling is no new storm, so it is never taken for a call from before one."""
+    storms, reported, one = [], sf.load_reported(main), dt.timedelta(1)
+    far = lambda k: k[2] > dt.date.fromisoformat(k[0]) + one   # noqa: E731   leaves out the next morning
+    for k in sorted(reversed(newest), key=lambda k: (k[0], far(k), k[2] if far(k) else dt.date.min)):      # a day's row for the next morning before those after it
+        look, site, a, b = k
+        day = dt.date.fromisoformat(look)
+        s = next((s for s in reversed(storms) if s["call"][1] == site and s["call"][2] <= day and s["call"][2] < a <= s["end"]), None)
+        if s and far(k):
+            if k in held:
+                s["rows"] += [k] if s["rows"] and s["rows"][-1][0] == look and s["rows"][-1][3] + one == a else []
+                s["end"] = max(s["end"], b)
+        elif s and None not in (sf.num(rows[k][f"snow_{x}"]) for x in ("lo", "ml", "hi")) and not any(
+                h[:2] == k[:2] and sf.share_morning(h[2:], k[2:]) and not a <= h[2] <= h[3] <= b for h in held):      # a later row of that day has other mornings
+            s["rows"], s["end"] = [k], max(s["end"], b)
+        elif k in held and day < a:
+            storms.append({"call": k, "end": b, "rows": []})
+    out, inside, tail = {}, set(), {}
+    for s in storms:
+        call, had = s["call"], s["rows"]
+        if not had or call[0] not in looks:
+            continue
+        slug = next(x["slug"] for x in REPORTS[call[1]] if x["primary"])
+        ahead = [k for k in had if k[2] > today or k[2] == today and (reported.get((slug, k[2].isoformat())) or {}).get("snow") is None]
+        if not ahead and had[-1][3] > call[3]:
+            tail[had[-1]] = call
+            continue
+        out |= {k: call for k in ahead[:1]}
+        tail |= {k: call for k in ahead[1:]}
+        alone = {x for x in held if x[0] == looks[0] and not (ahead and sf.share_morning(x[2:], ahead[0][2:]))}      # a newest number for other mornings keeps its card
+        inside |= {x for x in newest if x[1] == call[1] and dt.date.fromisoformat(x[0]) >= call[2] and call[2] <= x[2] and x[3] <= s["end"] and x not in out and x not in tail
+                   and not (x in alone and far(x))}
+    return out, inside, tail
 
 
 def stamp(r):

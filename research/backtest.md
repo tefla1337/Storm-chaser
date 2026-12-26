@@ -4946,3 +4946,117 @@ At Jackson ours misses by less but runs low: 0.82 of what fell. Two mends for it
 Rating 200 storms this way would take about 200 times 43,500 tokens, a few seconds each. With one storm in five placed in its week, some of any skill it showed could be memory.
 
 **Limits.** The picks are fixed rules, not our briefs. Older calls come from five members of one model, newer ones from two whole ensembles. Every third run can miss the day a storm first stood out. No winter here is unread.
+
+## Is a rarity number skewed by winters when the record was measured differently? (PLAN §49; Dec 26 2026)
+
+**For Aybars: nothing found is a reason to change a rare, notable or very rare mark, though not every record could be cleared.** None of the long records behind the climate table has a fault like the one in Alta's NOAA observer, which caught a third less water for about 20 winters. That observer is not used for any rarity number. The marks he sees most come from the resorts' own six winters. Those are too few to tell a fault from weather, so they are not cleared either; at Jackson and Alta, where a second stake could be checked, the reports hold up.
+
+The rules were fixed and reviewed on another model before anything was read. The check found the known fault first, as it had to: 1986-87 to 2005-06, 36% low, all eight neighbors agreeing.
+
+| Record (winters) | Against the gauges around it |
+|---|---|
+| Water at the nine gauges (19 to 48) | none off. Seven steady; Targhee's 19 winters can't tell |
+| Berthoud Summit, water and cold water (48, 38) | the older winters read 9% and 13% low: a small step, under the 15% line |
+| Cold water and cold new snow (16 to 40) | none off. Three steady, 14 too short or too uneven to show a 15% step; in 5 of those 14, one big enough to matter would have shown |
+| Alta's Collins stake, 22 winters | water steady; snow and light snow not off, but see below |
+
+So the honest gap is cold new snow, the climate table's ski measure outside Alta: 7 of its 9 records (all but Berthoud's and Grizzly's) can't rule out a fault that matters, though none shows one. The same goes for Targhee's water and cold water, Independence Pass's cold water and, just short of the 80% line, the Alta stake's light snow.
+
+**Berthoud (Winter Park).** Levelled to today, the rare mark for a week's cold water goes from 2.6" to 2.9" (very rare 3.5" to 4.0"), and storms at today's mark come 1.3 times a winter, not 1.0: enough to matter, had the step been large enough to count. Under the rules a small step decides nothing. That mark only says what kind of storm it is, after the resort's own snow has said how rare.
+
+**Alta's stake since 2019-20.** That is when Alta's file began listing every day. Beside the eight gauges the stake has read 16% more snow and 10% more water since; the fixed scan put p at 0.023, short of its 0.01. *After the look:* against the only other hand-measured snow in the same town, the NOAA observer, nothing moved (1.24 before, 1.24 since); against Brighton's observer it rose 12%. **Not settled, so nothing is changed.** If it were real, the old winters would be low and the climate table's marks low with them: rare is 60" for 56" in a week of light snow, 73" for 68" of all snow, 42" for 37" in three days of all snow; very rare in a week of all snow 97" for 87". Storms at today's three-day mark would come 2.5 times a winter, not 2.0. The resort table (rare week 75") starts in 2020 and would not move.
+
+**Thermometers.** Two read off beside NASA's rebuilt weather (MERRA-2). Counting cold days again with the odd winters brought down to the newest ones' level (1.7 F and 2.7 F lower; at Independence Pass that level is the 2025-26 winter alone) moved no rare mark by more than an inch and Grizzly's very rare week by 1.6", but the median winter's biggest week went from 20" to 22" at Grizzly Peak and 19" to 21" at Independence Pass, which meets the rule's "matters".
+*After the look, neither is a reason to change a mark:* Grizzly stands within 1 F of its neighbors, and the "off" comes from a drop beside MERRA-2 in the last few winters that all eight gauges with a 2025-26 winter share, and NOAA's observers at Climax, Brighton and Alta partly do. Independence Pass really read 2 F cold, but in 1985-86 to 1989-90, before its cold-snow record starts; mended, its cold-water marks stay put.
+**If the gauges are what dropped** (about 2 F since 2023-24), a few more days count as cold now than used to. No rare cold-snow mark would move by more than about an inch, and cold water's by 0.3" at most; Snowbird's three-day cold water would come nearest to mattering (2.2" to 2.4", its median best up 10%). Watch it.
+
+**The resorts' own reports, 2020-21 to 2025-26** (*description; six winters can't tell a fault from weather*). Nine of the 60 resort winters stand 25% or more from that resort's others: Alta 2021-22 (0.79), Jackson and Targhee 2020-21 (both 1.34), Winter Park 2020-21 (0.75) and 2022-23 (1.29), A-Basin 2021-22 (0.79), Steamboat 2025-26 (0.79), and Aspen Highlands 2020-21 (0.64) and 2025-26 (0.78).
+Where a second stake stands at the same resort it follows the report: Jackson's 2020-21 report was 1.13 times Rendezvous Bowl's and 1.07 times Raymer's, in line with its other winters (1.00 to 1.17 and 0.97 to 1.13); Alta's 2021-22 was 0.91 of Collins (others 0.86 to 1.02). So those two look like the weather, or the gauges around, not the report. The other resorts have no second stake, so theirs stay open.
+
+Rare marks if those winters were levelled anyway, where the rules' "matters" was met:
+
+| Resort | 3 days | 5 days | 7 days |
+|---|---|---|---|
+| Jackson | 35" to 34" | 50" to 49" | 69" to 62" |
+| Targhee | 31" to 28" | 43" to 43" | 56" to 52" |
+| Winter Park | 20" to 19" | 28" to 26" | 36" to 33" |
+| A-Basin | 18" to 18" | 23" to 23" | 26" to 28" |
+
+"A quarter more or less often" is one storm in four here, so the flag is easily tripped. **Recommendation: change none.** Read the three- and five-day marks as good to about 3", the week's to as much as 7".
+
+**What could still be wrong.** All neighbors are of one network, so a change they all made together is invisible. A fault only in big storms, or of one to four winters, would be missed. A drift too slow for the scan could move a rare mark by up to about a fifth (the "slow wiggle" lines), and can't be told from weather.
+**Deviations.** The rules send an "off" that "matters" to Aybars as a proposal to change the marks; the checks after the look took the reason away, so it goes to him as "leave them". The reading ran before one test on invented resorts passed (the test's own setup was at fault); rerun after, it is identical.
+
+Rebuild: `research/record_steady.py fetch`, then `read`. The full reading and the after-the-look script and output: project files, `record-steady/`.
+
+## Is HRRR's wind on top right on past powder mornings, for the GO-day page? (PLAN §50; Dec 26 2026)
+
+**What it changes for Aybars: nothing until he says yes.** On 105 past powder mornings the 4 am page's wind was right for Winter Park, about a sixth too strong for Copper and 40% too strong for A-Basin. A factor for ski hours mends the wind at both, though A-Basin's lift words still fail. The cold words held at Winter Park and A-Basin. At Copper they failed the test, and a look afterwards says its thermometer read about 8 F warm. **It grades wind and cold at one station a mountain. Nobody records which lifts stopped, so the lift words are graded only on the gusts behind them.**
+
+Rules fixed and reviewed first (3af16fc, then 4ccf5a1 with the reviewer's ten points), code before any reading (836ea76), read once (6683f8c only regrouped the "all mornings" descriptions afterwards). Powder mornings are 6"+ reported at Winter Park, Copper or A-Basin, December to March, 2020-21 to 2025-26. Forecast: HRRR's 2 am run, as the page reads it; hours 9 am to 3 pm.
+
+| | Winter Park (0CO, above Berthoud Pass) | Copper (CCU, a mile from Storm King) | A-Basin (its own summit) |
+|---|---|---|---|
+| Mornings / storm spells | 82 / 65 | 90 / 62 | 103 / 77 |
+| Page over measured (90%) | 1.02 (0.96 to 1.06) **About right** | 1.17 (1.12 to 1.22) **Runs high** | 1.40 (1.34 to 1.45) **Runs high** |
+| Average miss an hour, against the station's usual for the month | 5.5 mph, 37% less | 4.7 mph, 20% less | 8.4 mph, 26% **more** |
+| Said "none": 45+ mph gusts came on | 1 of 17 | 0 of 43 | 0 of 20 |
+| Said "likely": 45+ came on (bar 60%) | 42 of 51 | 12 of 20 (just on the bar) | 26 of 65 |
+| Hold words | **Hold up** | **Hold up** | **Don't hold up:** "likely" too often |
+| "Mostly" feels-like, average miss | 2.9 F **Holds up** | 8.4 F **Doesn't hold up** (the thermometer, below) | 3.6 F **Holds up** |
+| A factor learned on the other winters | 0.95 for 0.92: no help | 0.72 for 0.81: **helps**, miss 4.1 | 0.97 for 1.16: **helps**, miss 5.4 |
+| The station's 3 am wind | no help | no help | helps, but the factor beats it by a quarter |
+
+Dropping every calm hour as iced changes no verdict.
+
+**By the rules, for Aybars's yes**
+- **Winter Park:** the page stays as it is, and the wait for ten GO mornings ends.
+- **Copper, wind:** the page's factor goes to 0.72. "Likely" would have come on 11 mornings, 7 with 45+ gusts (64%, bar 60%); "none" on 54, none with 45+.
+- **Copper, cold:** "Doesn't hold up", and the new factor doesn't mend it. The rule then asks which half is at fault: with the air measured and only the wind forecast the miss is 1.9 F, the other way round 7.2 F, so it is the temperature. No change is proposed, because the thermometer is the likelier culprit (below).
+- **A-Basin:** the factor goes to 0.97. As it stands the page misses there by more than the station's usual would; with 0.97, by 18% less. "Likely" is still wrong too often (26 of 47 with 45+), so the rules ask for the word to go, or for "windy on top" with no lifts named.
+- **The backlog's own idea, starting from the station's present wind:** no gain at Winter Park or Copper. At A-Basin it helps (8.4 to 7.0 mph), but less than the factor alone (5.4), so it isn't put forward.
+
+**Looked at afterwards, so descriptions (`research/top_wind_after.py`)**
+- **Copper's thermometer was most likely wrong, not the page.** Until last winter it read 7.7 to 8.5 F warmer than each of four neighbors brought to its height; since then, 1.0 to 1.8 F (about 175 hours). On the neighbors' air the page's feels-like at Copper misses by 2.8 F, inside the bar (3.3 F with the new factor).
+- **Why A-Basin's factor was so far off:** it was learned on all hours of November. Measured over raw HRRR on that summit is 1.20 from 3 to 8 am and 0.96 from 9 to 3, over six winters. Copper leans the same way, 0.86 and 0.72; Winter Park hardly (0.95 both).
+- **At A-Basin "possible" would have been true where "likely" wasn't:** with 0.97, 42 of the 47 "likely" mornings had gusts of 35+.
+- **A Dec 22 is rare.** The page said 20 mph or more with every measured hour under 10 on one of Winter Park's 82 mornings (Mar 17 2022), and on none at the other two.
+- **One station says little about another.** Two stations' daily errors go together weakly (0.19 to 0.58 on powder mornings), even for Berthoud Pass's two, about a mile and 600 ft apart (0.50). So Winter Park's result stands for its lifts only as far as the page already assumed.
+- The strongest gust was 1.52 to 1.62 times the strongest hour where the page uses 1.72. On HRRR's own wind the lines still sort the mornings, so it was left alone.
+
+**Limits.** Berthoud Pass lost 23 of its 105 mornings, and the page had more wind on those (30 mph against 25), so its stormiest are missing. Copper has almost nothing from last winter. The hold lines are one Oregon resort's. One factor can't mend everything: where the page said under 10 mph, more was measured at all three (page over measured 0.67 to 0.85), and where it said 30 or more, less was at Copper and A-Basin (1.28, 1.49; Winter Park 1.03). The storm maps and the app's other pages use the same factors at all hours; they were not tested here.
+
+## What is left of a falling storm (PLAN §52; Dec 26 2026)
+**Once a storm is falling, the newest run says what is left better than our call less what is reported.** 930 mornings in 119 storms, six winters, Alta, Jackson, Steamboat, A-Basin and Copper. The rules and the code (commit `7b5bba6`) were reviewed on another model before the one run.
+
+**1. The reading: Fresh is closer.** By the table set beforehand, the mornings left start from the newest NBM.
+
+| Way | Usual miss | Said less fell |
+|---|---|---|
+| Call less reports (what the app did) | 5.5" | -0.9" |
+| **Fresh: the newest run** | **3.5"** | -0.9" |
+| Half and half | 4.2" | -0.9" |
+| Leaned by how the storm has run | 3.4" | -1.0" |
+| The call's own mornings | 4.0" | -1.6" |
+
+- **Fresh against call less reports: Closer,** by 2.0" (95% range 1.6 to 2.5). It won 96 storms and lost 23, and all six winters went its way.
+- **Half and half: Farther** than fresh, by 0.7". **Leaned: Not settled** (0.1" ahead; -0.1 to 0.3, with 0.83% beyond each end as for all three of these): a storm running over or under its call isn't shown to go on that way.
+- **The newest run does know more,** and doesn't only gain from no longer subtracting: the call's own mornings missed by 0.5" more (0.1 to 0.9), and lost in 77 storms of 119. That is about a quarter of the gain; the rest is from not subtracting. All five mountains together: at A-Basin and Copper the newest run was no closer than the call's own mornings (the reviewer's count).
+
+**2. A storm that has reached its call is not over (description).** In 198 cases (70 storms) an inch or less of the call was left. Another 6.1" fell on average. The newest run said 4.2" (3.3" of it was in the call's own mornings all along); the app would have said 0.1".
+A storm running a third or more under its call (237 cases, 81 storms) doesn't owe the rest either: call less reports said 13.7", 9.7" fell, the newest run said 10.0".
+
+**3. By mornings left and by mountain (description).** Inches off, call less reports then fresh: one morning left 4.2 and 2.2, two or more 8.8 and 6.0; Alta 7.9 and 5.4, Jackson 7.9 and 4.9, Steamboat 5.3 and 3.3, A-Basin 2.9 and 1.8, Copper 3.4 and 2.2. Fresh ran low at Alta (10.3" said, 11.8" fell) and Jackson (7.7", 11.2"; its headline stake) and high at Steamboat (8.2", 6.8") and A-Basin (4.5", 3.8").
+
+**4. The range works.** From the most likely in whole inches: down 1.2 and up 2.5 times the root of (most likely + 1). Made without each winter and tried on it, 9% fell under and 11% over.
+
+| Most likely | 0 | 1 | 2 | 3 | 4 | 6 | 8 | 10 | 14 |
+|---|---|---|---|---|---|---|---|---|---|
+| Range | 0–3 | 0–5 | 0–6 | 1–8 | 1–10 | 3–13 | 4–16 | 6–18 | 9–24 |
+
+It isn't even (description): over the top 18% of the time at Jackson and 17% at Alta, 3% at Steamboat, 1% at Copper and none at A-Basin; under the bottom 21% at Steamboat, and 20% where the most likely was 6" or more.
+
+**This winter's own calls, listed and not read.** Ten finished cases, all from one storm (Dec 19 to 23): call less reports missed by 2.3", the newest NBM by 1.9", closer in 6 of 10. One storm says nothing yet.
+
+**Limits.** The call here is NBM's, not ours. Version 4, its 06z run; today's is version 5, and our updates have a newer run or, for tomorrow's report, an average of three models. Six winters read before, for other questions. Winter Park, Snowmass and Targhee untested. Storms that grew past the call's mornings were graded on those mornings alone.
+**Use:** the card "The rest of a falling storm" in `playbook/model-trust.md` (a trial), printed by `pipeline/rest_of_storm.py`.

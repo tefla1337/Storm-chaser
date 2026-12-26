@@ -262,7 +262,7 @@ def test_three_way_left_its_line():
     want = "MISS: live/forecasts.csv has no line from three_way.py for this update"
     one(want, (F, RAN, ""))
     one(want, (F, "28 10:12", "27 10:12"))                                              # yesterday's
-    one(want, (F, "17:24", "10:12"), files=PM, pm=True)                                 # the morning's, at 5:15 pm
+    one(want, (F, "17:24", "10:12"), files=PM, pm=True)                                 # the morning's, in the afternoon
     one(want, (F, "17:24", "15:59"), files=PM, pm=True)
     assert run(PM, (F, "17:24", "16:00"), pm=True) == []
     none = (F, "logged 0 rows.", f"{bc.tw.NO_DATA}, the season archive could not be fetched.")
@@ -278,6 +278,20 @@ def test_three_way_left_its_line():
         bc.THREE_FROM = keep
 
 
+def test_rest_of_a_falling_storm():
+    row = lambda issued, a, n: f"{issued},JHRV,2026-12-{a - 1},2026-12-29,{n},system,,1,9,2026-12-{a},2026-12-30,{M},m/scan\n"  # noqa: E731
+    fell = {**FILES, F: FILES[F] + row("2026-12-26", 28, 9)}
+    want = "Jackson: its storm is falling and no row of today's says what is left, report mornings 2026-12-29 to 2026-12-30"
+    told = lambda files, **k: [x for x in run(files, **k) if "is falling" in x]  # noqa: E731
+    with mock.patch.object(bc, "REST_FROM", "2026-12-28"):
+        assert len(told(fell)) == 1 and want in told(fell)[0]
+        assert told({**fell, F: fell[F] + row("2026-12-28", 29, 4)}) == [], "today's row for the mornings left"
+        assert len(told(fell, pm=True)) == 1 and told(fell, pm=True, now=mt("2026-12-28", "21:10")) == [], "started after 9 pm: it writes no rows"
+        assert told({**FILES, F: FILES[F] + row("2026-12-26", 29, 9)}) == [], "a storm not begun"
+    with mock.patch.object(bc, "REST_FROM", "2026-12-29"):
+        assert told(fell) == [], "an update from before the step"
+
+
 def test_owed_number():
     due = dict(storms=[("SMASS", "NWS", 30, 31, (3.4, 3.4)), ("CABTP", "NBM", 29, 30, (9.0, 9.0))])
     want = 'MISS: Snowmass: owed a number, no row of ours holds NWS 3.4" Wed 12/30 to Thu 12/31'
@@ -289,7 +303,7 @@ def test_owed_number():
     one("CHECK BY HAND: 3\"+ can't be ruled out: Copper, can't tell: American Wed 12/30 to Thu 12/31 (run is 13 h old)",
         files={**FILES, O: owed_file(unsure=[("CO070", "American", 30, 31, (3.4, 3.4)), ("CABTP", "NBM", 29, 30, (3.4, 3.4))])})      # Winter Park's row holds it
     assert run({**FILES, O: owed_file(unread=[("CO070", "American", 31)])}) == []       # a gap that can't hide 3"
-    # a 10 am update that ran late made its file after 4 pm: checked, until the evening's update is in the brief
+    # a morning update that ran late made its file after 4 pm: checked, until the evening's update is in the brief
     one(want, files={**FILES, O: owed_file("2026-12-28T23:05", **due)})
     assert run({**FILES, B: BRIEF + UPDATE, O: owed_file("2026-12-28T23:05", **due)}) == []
     assert run({**PM, O: owed_file("2026-12-28T23:00")}, pm=True) == []                 # 4:00 pm is the evening's, 3:59 isn't
@@ -297,7 +311,7 @@ def test_owed_number():
     not_run = "MISS: live/owed.json is not from this update"
     one(not_run, (O, None, None))
     one(not_run, files={**FILES, O: owed_file("2026-12-27T17:10")})
-    one(not_run, files={**PM, O: FILES[O]}, pm=True)                                  # the morning's file at 5:15 pm
+    one(not_run, files={**PM, O: FILES[O]}, pm=True)                                  # the morning's file in the afternoon
     assert run({**PM, O: FILES[O]}, pm=True, now=mt("2026-12-28", "21:10")) == []     # started after 9 pm: it writes no rows
     one("the owed check failed", files={**FILES, O: "{"})
 
@@ -343,14 +357,14 @@ def test_a_storm_dropped_whole_is_named():
     row = lambda issued, ml, run="am@10:14", site="STORM", a="2027-01-01", b="2027-01-02": f"{issued},{site},{a},{b},{ml},system,,{ml / 2},{ml * 2},{a},{b},{M},m/{run}\n"  # noqa: E731
     had = '### Ahead\n- **Fri 1/1 – Sat 1/2 · Steamboat (Tier 3).** Colder.\n'
 
-    def says(files, *rows, pm=False, start=start, am='', now='', at="17:40"):
-        """am, now: what the 10 am and the 5:15 pm words have under Colorado's "Ahead" for it."""
+    def says(files, *rows, pm=False, start=start, am='', now='', at="17:40", kept=()):
+        """am, now: what the morning and the afternoon words have under Colorado's "Ahead" for it. kept: updates saved since."""
         import save_update as su
         words = lambda t, x: t.replace("### Ahead\n", x or "### Ahead\n", 1)  # noqa: E731
         keep, bc.sf.STANDING_START = bc.sf.STANDING_START, start
         load = su.load
         u = dict.fromkeys(su.PARTS, {}) | {"written": "2026-12-28", "at": "2026-12-28T17:18Z", "states": {"colorado": {"ahead": (am or "").replace("### Ahead\n", "")}}}
-        su.load = lambda main, n, bad=None: ([u] if am is not None else [])
+        su.load = lambda main, n, bad=None: [*({**u, **x} for x in kept), *([u] if am is not None else [])]
         try:
             ran = nobrief if S in files else run
             out = ran({**files, F: files[F] + "".join(rows), **({S: words(files[S], now)} if S in files else {})}, pm=pm, now=mt("2026-12-28", at if pm else "10:40"))
@@ -371,15 +385,16 @@ def test_a_storm_dropped_whole_is_named():
         assert says(files, row("2026-12-27", 4, "scan", a="2026-12-28", b="2026-12-30"), pm=pm) == []     # already falling: its number is fixed
         for off in (None, dt.date(2026, 12, 29)):
             assert says(files, old, pm=pm, start=off) == [], "silent before the start"
-    assert says(Q, old, noon) == says(Q, old) != []                                     # the 10 am check doesn't count the evening's row
+    assert says(Q, old, noon) == says(Q, old) != []                                     # the morning check doesn't count the evening's row
     assert says(QPM, old, pm=True, at="21:10") == []                                    # started after 9 pm: it writes no rows
-    # 5:15 pm, after a 10 am row: only what moved is logged, so silence is normal
+    # the afternoon, after a morning row: only what moved is logged, so silence is normal
     for files in (PM, QPM):
-        assert says(files, today, pm=True) == []                                        # the 10 am words never listed it
+        assert says(files, today, pm=True) == []                                        # the morning's words never listed it
     for same in (had, had.replace("Fri 1/1 – Sat 1/2", "Sat 1/2"), had.replace("Steamboat", "Colorado")):
         assert says(QPM, today, pm=True, am=had, now=same) == [], same
     gone = says(QPM, today, pm=True, am=had)
-    assert len(gone) == 1 and gone[0].startswith('CHECK BY HAND: Steamboat 2027-01-01..2027-01-02: it was under "Ahead" at 10 am'), gone
+    assert len(gone) == 1 and gone[0].startswith('CHECK BY HAND: Steamboat 2027-01-01..2027-01-02: it was under "Ahead" this morning'), gone
+    assert says(QPM, today, pm=True, am=had, at="16:55", kept=[{"at": "2026-12-28T23:50Z", "states": {"colorado": {"ahead": ""}}}]) == gone     # this update, saved 4:50 pm, isn't the morning's
     assert says(QPM, today, pm=True, am=had, now=had.replace("Fri 1/1 – Sat 1/2", "Tue 1/5")) == gone     # another storm's dates
     assert says(QPM, today, pm=True, am=had, now=had.replace("Steamboat", "Copper")) == gone               # another resort's bullet
     assert says(QPM, today, row("2026-12-28", 0, "pm@17:31"), pm=True, am=had) == [] == says(QPM, today, noon, pm=True, am=had)
@@ -388,7 +403,7 @@ def test_a_storm_dropped_whole_is_named():
     assert len(says(QPM, tomorrow, pm=True, am=near)) == 1
     assert says(QPM, tomorrow, pm=True, am=near, now="- Steamboat: 4\" on Tuesday's report, timing not read.\n### Ahead\n") == []       # it is under "Next ski day"
     lost = says(QPM, today, pm=True, am=None)
-    assert len(lost) == 1 and "CHECK BY HAND" in lost[0] and "no saved 10 am words" in lost[0], lost
+    assert len(lost) == 1 and "CHECK BY HAND" in lost[0] and "no saved morning words" in lost[0], lost
 
 
 def test_open_calls():
@@ -869,7 +884,7 @@ def test_no_brief_sections():
     assert out[0].startswith("MISS: live/overview.md: no words of this update under What changed, Headline, Overall, Long range, Colorado, Utah, Wyoming"), out
     lone("live/overview.md: no words of this update under Utah", (V, "## Utah (2026-12-28)", "## Utah (2026-12-27)"))
     assert any("live/states.md: no words of this update under Colorado, Utah, Wyoming, Notes" in x for x in nobrief(Q, (S, *y)))
-    out = nobrief(Q, pm=True)                                                # the 5:15 pm update wrote nothing
+    out = nobrief(Q, pm=True)                                                # the afternoon update wrote nothing
     assert any("each heading ends (2026-12-28, afternoon)" in x for x in out) and any('no state has a "### Next ski day"' in x for x in out), out
     lone('Utah: nothing under "### Days"', (S, "### Days\nWednesday is sunny, Saturday cloudy.\n### Sources\nNBM.\n\n## Wyoming", "### Days\n### Sources\nNBM.\n\n## Wyoming"))
     out = nobrief(Q, (S, "### Why\n- **I'm at", "### Reasons\n- **I'm at"))
@@ -884,7 +899,7 @@ def test_no_brief_amounts():
     lone('"Ahead", Tue 12/29 · Winter Park (Tier 3): GO says 3" for Winter Park', (S, '~7" on Tuesday\'s report;', '~3" on Tuesday\'s report. But'))            # the bullet's place, not in its sentence
     lone('Colorado, "Why" says 11" for Winter Park', (S, "I'm at 9", "I'm at 11"))
     lone('overview, "Overall" says 4" for Alta', (V, "## Overall (2026-12-28)\nWords.", '## Overall (2026-12-28)\nAlta gets 4" on Wednesday.'))
-    lone('Colorado, "Why" says 9" for Winter Park', (S, "I'm at 10", "I'm at 9"), files=QPM, pm=True)                   # the 10 am row, replaced since
+    lone('Colorado, "Why" says 9" for Winter Park', (S, "I'm at 10", "I'm at 9"), files=QPM, pm=True)                   # the morning's row, replaced since
     assert nobrief(Q, (S, "NBM has 8\" and Joel", "NBM has 13\" and Joel")) == []                                         # a source's number behind the point
     lone("BY HAND: \"Ahead\", Tue 12/29 · Winter Park (Tier 3): GO's 12\" (Winter Park)", (S, 'NBM has 8".', 'it may be a settled 12" by Yule, on NBM\'s 8".'))
     lone('BY HAND: "2–6", most likely 4""', (S, "Firm.\n### Days\nWednesday is sunny, Saturday cloudy.\n### Sources\nNBM.\n\n## Wyoming",
@@ -897,6 +912,34 @@ def test_no_brief_yesterdays_number_still_stands():
     assert nobrief({**Q, F: older}) == []
     both = older + f"2026-12-28,CLN,2026-12-29,2026-12-30,3,system,,2,6,2026-12-29,2026-12-30,{M},m/am@10:14\n"
     lone('Utah, "Why" says 1" for Alta', files={**Q, F: both})
+
+
+def test_no_brief_a_falling_storms_call_stands_beside_the_row_for_what_is_left():
+    head, row = Q[F][:Q[F].index("\n2026-") + 1], lambda issued, a, ml, run="am@10:14": f"{issued},JHRV,{a},2026-12-29,{ml},system,,1,20,{a},2026-12-30,{M},m/{run}\n"  # noqa: E731
+    with tempfile.TemporaryDirectory() as t:
+        (pathlib.Path(t) / "live").mkdir()
+        me = bc.Updates.__new__(bc.Updates)
+        me.main, me.day, me.issued, me.pm = pathlib.Path(t), "2026-12-28", dt.date(2026, 12, 28), False
+
+        def got(*rows):
+            (pathlib.Path(t) / F).write_text(head + "".join(rows), encoding="utf-8")
+            return sorted(r["snow_ml"] for r in me.standing_rows())
+        call, left = row("2026-12-26", "2026-12-28", 14), row("2026-12-28", "2026-12-29", 3)
+        assert got(call, left) == ["14", "3"], "the call made before the storm, and what is left"
+        assert got(row("2026-12-25", "2026-12-28", 9), call, left) == ["14", "3"], "not the call's older versions"
+        rows = lambda *v: got(*(row(f"2026-12-{i}", f"2026-12-{a}", ml) for i, a, ml in v))  # noqa: E731
+        me.day, me.issued = "2026-12-27", dt.date(2026, 12, 27)
+        assert rows((25, 26, 14), (26, 27, 9), (27, 28, 3)) == ["14", "3"], "nor yesterday's row for what was left then"
+        me.day, me.issued = "2026-12-29", dt.date(2026, 12, 29)
+        assert rows((25, 26, 14), (26, 27, 9), (27, 28, 3), (28, 29, 2), (29, 30, 1)) == ["1", "14"]
+        me.day, me.issued = "2026-12-27", dt.date(2026, 12, 27)
+        first = row("2026-12-27", "2026-12-28", 3).replace(f"2026-12-30,{M}", f"2026-12-28,{M}")
+        assert rows((25, 26, 14), (27, 29, 7)) == ["7"], "a row that leaves out the next morning takes the storm's card in the app"
+        assert got(row("2026-12-25", "2026-12-26", 14), first, row("2026-12-27", "2026-12-29", 7)) == ["14", "3", "7"], "what is left, in two rows"
+        me.day, me.issued = "2026-12-29", dt.date(2026, 12, 29)
+        assert got(row("2026-12-25", "2026-12-26", 14), first, row("2026-12-27", "2026-12-29", 7), row("2026-12-29", "2026-12-30", 2)) == ["14", "2"]
+        me.day, me.issued = "2026-12-28", dt.date(2026, 12, 28)
+        assert got(call, row("2026-12-28", "2026-12-28", 5)) == ["5"] and got(row("2026-12-27", "2026-12-29", 14), left) == ["3"], "a storm still ahead has one number"
 
 
 def test_no_brief_calls():
@@ -984,12 +1027,12 @@ def test_no_brief_a_go_nobody_logged():
 
 
 def test_no_brief_a_later_updates_words():
-    lone("already holds a later update's words (2026-12-28 5:15 pm)", files={**Q, S: later(Q[S]), V: later(TOLD)})
-    lone("already holds a later update's words (2026-12-29 10 am)", files=QPM, late=[(S, "(2026-12-28, afternoon)", "(2026-12-29)")], pm=True)
+    lone("already holds a later update's words (2026-12-28 afternoon)", files={**Q, S: later(Q[S]), V: later(TOLD)})
+    lone("already holds a later update's words (2026-12-29 morning)", files=QPM, late=[(S, "(2026-12-28, afternoon)", "(2026-12-29)")], pm=True)
     out = nobrief({**Q, S: later(Q[S]), V: later(TOLD)}, saved=False)                                              # skipped, or never saved
-    assert len(out) == 2 and out[0].startswith("MISS: live/updates/ has no file from the 10 am update of 2026-12-28"), out
-    out = nobrief(QPM, late=[(S, "(2026-12-28, afternoon)", "(2026-12-29)")], pm=True, saved=False)                # only the 10 am one is saved
-    assert len(out) == 2 and out[0].startswith("MISS: live/updates/ has no file from the 5:15 pm update"), out
+    assert len(out) == 2 and out[0].startswith("MISS: live/updates/ has no file from the morning update of 2026-12-28"), out
+    out = nobrief(QPM, late=[(S, "(2026-12-28, afternoon)", "(2026-12-29)")], pm=True, saved=False)                # only the morning one is saved
+    assert len(out) == 2 and out[0].startswith("MISS: live/updates/ has no file from the afternoon update"), out
 
 
 def test_no_brief_saved_past_midnight():
@@ -1019,11 +1062,11 @@ def test_no_brief_colorado_resorts():
 
 def test_no_brief_saved_update_and_files():
     lone("live/updates/ has no file from this update", saved=False)
-    lone("live/updates/ has no file from this update", files=QPM, pm=True, saved=False)                 # only the 10 am one
+    lone("live/updates/ has no file from this update", files=QPM, pm=True, saved=False)                 # only the morning one
     lone("the saved update is older than the files (states changed since)", late=[(S, "Soft.", "Softer.")])
     lone("calls changed since", late=[(F, ",1,system,,0,3,", ",1,system,,0,4,")])
     assert nobrief(late=[(S, "Soft.", "Softer.")], now=mt("2026-12-30", "09:00")) == []                      # a rerun for a past day
-    lone("yesterday's 5:15 pm update (2026-12-27) is not in live/updates/", (G + "2026-12-27-1730.json", "true", "false"))
+    lone("yesterday's afternoon update (2026-12-27) is not in live/updates/", (G + "2026-12-27-1730.json", "true", "false"))
     lone("no .inputs.json", ("live/briefs/2026-12-28.inputs.json", None, None))
     lone('"Blend" 1 time(s)', (S, "Soft.", "The Blend is soft."))
     lone("TODO.md has no verify line for live/colorado-2026-12-29.md", ("TODO.md", "verify `live/colorado", "check `live/colorado"))      # the checks both editions share
@@ -1038,7 +1081,7 @@ def test_no_brief_a_late_update_owes_no_rows():
     assert nobrief({k: v for k, v in late.items() if "inputs" not in k}, pm=True, now=mt("2026-12-28", "21:30")) == []
 
 
-# the real New Year's bullet of the Dec 25 2026 5:15 pm update, cut to what matters
+# the real New Year's bullet of the Dec 25 2026 afternoon update, cut to what matters
 NEW_YEAR = ("- **Dec 31 – Jan 3 · Alta, or Jackson (Tier 1 heads-up).** Mild and dense on arrival, colder by the end. **In your shoes:** keep it penciled in, don't commit yet. "
             "A dog-friendly bed for Dec 31 – Jan 3 that cancels free until at least Sunday 12/27 is still worth holding, since it's New Year's. "
             "I'm treating it as the Tier 1 trip unless you say otherwise. Decide Sunday 12/27.\n")
@@ -1157,6 +1200,37 @@ def test_near_trip_window_with_a_call():
     # and in the whole check, both updates
     lone('MISS: "Ahead" "Jan 2–3 · Jackson (Tier 2)": first ski day 2027-01-02, 5 day(s) away', (S, "(Tier 2): WATCH.** Well", "(Tier 2).** Decide Thursday. Well"))
     lone('MISS: "Ahead" "Jan 2–3 · Jackson (Tier 2)"', (S, "(Tier 2): WATCH.** Well", "(Tier 2).** Decide Thursday. Well"), files=QPM, pm=True)
+
+
+def test_a_weekday_that_is_not_its_dates():
+    slips = lambda t: bc.weekday_slips(t, dt.date(2026, 12, 26))  # noqa: E731
+    assert slips("Best on Monday, January 3. And **Sat 1/3**, Sat, January 3rd") == ['"Monday, January 3" is a Sunday', '"Sat 1/3" is a Sunday', '"Sat, January 3rd" is a Sunday']
+    for fine in ("Tue-Wed 12/22-23", "Tue + Wed 12/22", "Saturday and Sunday, January 2 and 3", "Thu 12/31 – Sun 1/3", "Sun night 12/21", "It snows Friday. Dec 30 is dry",
+                 "best on Friday\n\nDec 30 is dry", "Sat Dec 19, 2020", "Sun 2/3 of members", 'Wed 1/2" of water', "by Sat, 3/4 of the runs", "Sun 2/3 chance"):
+        assert slips(fine) == [], fine
+    lone('MISS: the words say "Monday, December 30" is a Wednesday', (S, "Wednesday is sunny, Saturday cloudy", "Monday, December 30 is sunny, Saturday cloudy"))
+    lone('MISS: the words say "Saturday, January 3" is a Sunday', (V, "# Overview\n", "# Overview\n## AI and regular European (2026-12-28, run 2026-12-28T00:00Z)\nTo Saturday, January 3.\n"))
+
+
+def test_deepest_base_of_the_winter():
+    base = lambda *b: ("live/reported.csv", "since_close\n", "since_close\n" + "".join(f"2026-12-{27 + n},alta,0,reported,{x},,,,,,,\n" for n, x in enumerate(b)))  # noqa: E731
+    said = (S, "Firm.", "Season: Alta's deepest base of the winter so far.")
+    lone('MISS: "deepest base of the winter" for Alta: live/reported.csv has 61" on 2026-12-28 and 66" on 2026-12-27', said, base(66, 61))
+    assert nobrief(Q, said, base(61, 66)) == [] == nobrief(Q, (S, "Firm.", "Alta has the deepest base around."), base(66, 61))
+    lone("CHECK BY HAND", (S, "Firm.", "No longer Alta's deepest base of the winter."), base(66, 61))
+    lone("CHECK BY HAND", (S, "Firm.", "Alta's 66\" is still its deepest base of the winter."), base(66, 61))
+    lone("no resort named", (S, "Firm.", "The deepest base of the winter."), base(66, 61))
+
+
+def test_our_amounts_beside_the_models():
+    def told(text):
+        return V, "# Overview\n", f"# Overview\n## Next 15 days (2026-12-28, run 2026-12-28T00:00Z)\nThe European has 14\" at Winter Park. {text}\n"
+    assert nobrief(Q, told('Go by our 9" at Winter Park, not the chart\'s 14". One reason our number stays below the European\'s 14".')) == []
+    assert nobrief(Q, told('It is under our 12" bar for a trip, and past our 30" mark.')) == []
+    lone("none of our newest rows has it", told('Go by our 9" and 26" at Winter Park.'))
+    lone("none of our newest rows has it", told('Our 40" at Winter Park stands.'))
+    lone("none of our newest rows has it", told('One reason our first half stays at 14".'))
+    lone("CHECK BY HAND", told('Down from our earlier 14" at Winter Park.'))
 
 
 if __name__ == "__main__":

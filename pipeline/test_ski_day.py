@@ -36,6 +36,24 @@ def test_a_hold_needs_the_wind_and_names_only_upper_lifts_that_run():
     assert sd.hold(hours([26] * 7), up)["word"] == "possible" and sd.hold(hours([27] * 7), up)["word"] == "likely"
 
 
+def test_a_basin_never_says_likely():
+    up = [("Zuma", 12470)]
+    assert sd.hold(hours([40] * 7), up)["word"] == "likely" and sd.hold(hours([40] * 7), up, True) == {"word": "possible", "lifts": ["Zuma"]} and sd.hold(hours([20] * 7), up, True)["word"] == "none"
+    rows_ = rows(("A-Basin", "Zuma Lift", "open"), ("Copper", "Storm King", "open"))
+    assert [sd.resort(s, hours([40] * 7), ["flat"] * 7, rows_, {})["hold"]["word"] for s in ("SCEC2", "CO070")] == ["possible", "likely"]
+
+
+def test_ski_hours_have_their_own_factor():
+    """Copper and A-Basin only, and only on this page: app_wind.py's own numbers stay."""
+    import datetime as dt
+    x = {"u": {}, "v": {}, "temp": {}, "sun": {}}
+    for k in sd.aw.POINTS:
+        x["u"][k], x["v"][k], x["temp"][k], x["sun"][k] = 0, -20 / sd.aw.MPH, 270, 0
+    t = dt.datetime(2026, 12, 22, 16, tzinfo=dt.timezone.utc)
+    assert [sd.aw.hour(k, t, x, None, sd.BY.get(k))["mph"] for k in ("winterpark", "copper", "abasin")] == [18, 14, 19]
+    assert [sd.aw.hour(k, t, x, None)["mph"] for k in ("winterpark", "copper", "abasin")] == [18, 16, 23]
+
+
 def test_one_resort():
     page = {"stake": {"in": [4, 5], "since": "5:20 pm"}, "gauge_in": 4, "more": {"9": [0.5, 1.5]}}
     got = sd.resort("CABTP", hours([20, 17, 12, 7, 7, 10, 12], temp=-5), ["flat"] * 7, LIST, page)

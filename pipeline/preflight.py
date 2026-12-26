@@ -15,6 +15,7 @@ wrote it, and not as a red X on somebody's code:
   as in the brief;
 - live/forecasts.csv, decisions.csv, timing.csv, reported.csv, reported_check.csv, experts.csv: columns, dates, numbers, labels, and
   each reader's own refusals; no forecast row of today with a label the scorer won't grade; no value with a space around it, no log that lost its rows;
+  no base of today that rose far more than its new snow (base_jumps);
 - live/updates/: every kept update opens;
 - the picture draws and the app's data builds from our files (a missing model source is not our line, so it is not named);
 - the scorer and the monthly rules check run through; the inches SCAN.md's live-trip test points at are in playbook/chase-rules.md.
@@ -141,7 +142,7 @@ def radar(main):
 
 
 STATES = ["Colorado", "Utah", "Wyoming", "Notes"]
-STATE = "write `## Colorado (YYYY-MM-DD)` at 10 am, `## Colorado (YYYY-MM-DD, afternoon)` at 5:15 pm"
+STATE = "write `## Colorado (YYYY-MM-DD)` in the morning, `## Colorado (YYYY-MM-DD, afternoon)` in the afternoon"
 
 
 def read_states(main, now):
@@ -299,6 +300,24 @@ def reported(main):
                         for n, r in checks if r["result"].lower() not in sf.DLOG_CHECK] + stakes(main)
 
 
+BASE_JUMP = 6          # inches a base may rise in a day beyond the new snow. In the 172 day-to-day pairs of Dec 12-26 2026 the most was 3, but for two wrong readings at 14
+
+
+def base_jumps(main, now, since=None):
+    """Bases that rose far more than the new snow of that morning can explain. Only rows of the current update's day, as in labels(); since: an earlier first morning."""
+    since, last, out = since or (now.astimezone(sf.MT) - dt.timedelta(hours=3)).date().isoformat(), {}, []
+    for n, r in table(main, "reported")[0]:
+        if is_day(r["morning"]):
+            last[r["resort"], r["morning"]] = n, r          # the last row wins, so an appended correction clears it
+    for (resort, day), (n, r) in last.items():
+        old = last.get((resort, (dt.date.fromisoformat(day) - dt.timedelta(1)).isoformat()), (0, {"base": ""}))[1]["base"]
+        a, b, new = sf.num(old), sf.num(r["base"]), sf.num(r["snow_24h"])
+        if day >= since and None not in (a, b, new) and b - a - new > BASE_JUMP and "base confirmed" not in r["note"].lower():
+            out.append(f"live/reported.csv line {n}: {resort}'s base went from {a:g} to {b:g} on {new:g}\" of new snow; read the report again and append a corrected row "
+                       "for that morning, base blank if you can't tell. If the resort does say so, append the same row with \"base confirmed\" in its note")
+    return out
+
+
 def stakes(main):
     """live/stakes.csv: readings off a webcam (SCAN-EARLY.md, "The stake"), kept apart from the reports."""
     rows, out = table(main, "stakes")
@@ -451,7 +470,7 @@ def problems(main, now=None):
     """Every problem, in the order of the files, named by its path in the repo. A check that stops is a problem of its own, never a pass."""
     main, now, out = pathlib.Path(main).resolve(), now or dt.datetime.now(dt.timezone.utc), []
     for name, f in (("the radar bullets", radar), ("live/briefs/", brief_pointer.problems), ("live/states.md", lambda m: states(m, now)), ("live/forecasts.csv", forecasts), ("live/forecasts.csv", lambda m: labels(m, now)), ("live/decisions.csv", decisions), ("live/timing.csv", timing),
-                    ("live/reported.csv", reported), ("live/experts.csv", experts), ("live/updates/", kept), ("the picture", picture), ("the app's data", lambda m: app(m, now)),
+                    ("live/reported.csv", reported), ("live/reported.csv", lambda m: base_jumps(m, now)), ("live/experts.csv", experts), ("live/updates/", kept), ("the picture", picture), ("the app's data", lambda m: app(m, now)),
                     ("playbook/chase-rules.md", live_trip), ("the scorer", scorer), ("the monthly rules check", rules)):
         try:
             out += f(main)
