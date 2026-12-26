@@ -140,14 +140,7 @@ item when it's done (CLAUDE.md, "One home per fact").
 - [ ] **Sat May 15 2027:** the standing notes that keep the afternoon task from stopping end May 31. If the two updates run on into June, set a later `LAST` in `pipeline/brief_pointer.py`,
       run it and commit; if not, leave them.
 - [ ] **Fri Apr 30 2027:** grade the 15-day chart's raised Jackson numbers at Rendezvous Bowl on this winter's saved runs (`snow15/` on `runs-2026-27`, read back at one factor): share of what fell and reports over "possible", cold and mild storms apart, the Bowl's own water beside. Rules first (`IMPROVE.md`, "Raised to Rendezvous Bowl"). No read before then.
-<<<<<<< HEAD
 - [ ] **First monthly review after the Apr 30 2027 reads are done (about May 10):** let this winter's storms into the regrade of past storms and rerun it (`research/PLAN.md` §51). A deliberate edit: move `LOCK` in `research/regrade.py`, with its own line in `DECISIONS.md`. First: pull the rest of the winter's forecasts (`our_start.py pull`; the saved rows end Dec 26) and bring both report files past mid-December, or later totals drop out without a word. Then add 2026-27 to the seasons with `LOCK` after Jun 30 2027, make its chart water factor (the run stops without one), and fix how many of seven winters must agree for a word (it is five of six now). Not before every Apr 30 read is done.
-- [ ] **Fri Apr 30 2027:** where Steamboat's summit landed when NBM called 3"+ (`research/PLAN.md` §19 Test 2, this winter's log from Dec 24).
-- [ ] **Fri Apr 30 2027:** the one read of this winter's Utah ranges at Alta (`range_width.py utah`, `research/PLAN.md` §16 Part 2), with the raw-ensemble counts beside it. Counts only before then.
-- [ ] **Fri Apr 16 2027:** read Alta's forecast-wind log for the season (`flow_claims.py log` on `runs-2026-27`) by the rule in
-      `research/PLAN.md` §12, "Forecast-wind log"; a description only. The reading's code and this winter's archived 700 mb wind come first.
-=======
->>>>>>> origin/main
 
 - [ ] **Show the "hold out for" sentence in the app's trip block** (`pipeline/hold_out.py`; the updates run it already): the thread redesigning the app has it.
 
