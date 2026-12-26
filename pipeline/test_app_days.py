@@ -132,6 +132,11 @@ def test_avalanche_keeps_the_higher_rating_and_says_when_there_is_none():
     assert none["why"] == "no rating posted" and "level" not in none
 
 
+def test_the_floyd_hill_alert_point_is_where_the_road_is():
+    import app_drive
+    assert ad.ROUTES["colorado"]["points"]["Floyd Hill"] == app_drive.SPOTS["floyd"][2:4], "a mile west is the mountains' forecast zone"
+
+
 def test_alerts_are_grouped_by_drive_and_past_ones_dropped():
     a = {"event": "Winter Storm Warning", "status": "Actual", "messageType": "Alert", "onset": "2026-12-22T17:00:00-07:00", "ends": "2026-12-23T17:00:00-07:00"}
     over, test, gone = a | {"event": "Old", "ends": "2026-12-22T19:00:00-07:00"}, a | {"event": "Test", "status": "Test"}, a | {"event": "Gone", "messageType": "Cancel"}

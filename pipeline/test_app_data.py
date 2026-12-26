@@ -153,6 +153,38 @@ def test_experts_keep_the_newest_post_of_48_hours():
     assert got["big"][0]["exact"] is False and got["big"][0]["posted"] == "2026-12-22T14:00Z"
 
 
+def test_a_forecasters_inches_are_said_when_the_summary_leaves_them_out():
+    row = lambda said, lo, hi, stake="Tetons": f"2026-12-22T14:00Z,2026-12-22T12:00Z,NWS,jackson,https://c,{said},{stake},tonight,{lo},{hi}\n"  # noqa: E731
+    d = temp_main(experts="read_utc,issued_utc,author,region,url,summary,stake,window_stated,snow_lo,snow_hi\n"
+                  + row("Another round.", 4, 8) + row("Same round.", 1, 3, "surrounding mountains") + row("Same round.", "", 2, "valleys"))
+    assert ad.experts(d, NOW)["wyoming"][0]["says"] == ["Another round.", 'Tetons: 4–8", tonight', "Same round.", 'Surrounding mountains: 1–3", tonight', 'Valleys: up to 2", tonight']
+    assert ad.amount({"summary": "Snow.", "snow_lo": "6", "snow_hi": "", "stake": "x"}) == 'X: 6" or more'
+    said = lambda text, lo, hi: ad.amount({"summary": text, "snow_lo": lo, "snow_hi": hi, "stake": "x"}) is None  # noqa: E731
+    assert said("Dec 2-6: 4-8 in", "4", "8") and said("4 to 8 inches", "4", "8") and said("Valleys under 2.", "", "2") and said("Dry.", "", "")
+    assert not said("14-8 mph, water 1-2 in", "4", "8") and not said("Until Jan 2.", "", "2") and not said("1-2 in", "", "2")
+
+
+class Git(NoGit):
+    """The files given, {path: text}, on any branch."""
+    def __init__(self, files):
+        self.files = files
+
+    def newest(self, branch, folder, n=1, pat=""):
+        return sorted(p for p in self.files if p.startswith(folder + "/"))[-n:]
+
+    def read(self, branch, path):
+        return self.files[path]
+
+
+def test_the_first_short_range_hour_counts_from_nothing():
+    head = "part,member,var,status,site,run_utc,lead_h,value_in\n"
+    def bars(at0):
+        git = Git({"rrfs/20261222.csv": head + "".join(f"B,mean,snow_utah,verified,CLN,2026122206,{h},{at0 + .5 * h}\n" for h in range(61))})
+        return [x["in"] for x in ad.models(git, "runs", NOW, [], ROOT / "nowhere")[0]["CLN"]["hourly"]]
+    assert bars(.23)[:3] == [.73, .5, .5] and len(bars(.23)) == 60
+    assert bars(.03)[0] == .5, "line noise at hour 0 is no snow"
+
+
 def fam(gefs, ecmwf, over=()):
     t = [ad.iso(dt.datetime(2026, 12, 22, 0, tzinfo=ad.UTC) + dt.timedelta(hours=12 * k)) for k in range(len(gefs))]
     flags = ["overlap" if k in over else "" for k in range(len(gefs))]
@@ -175,6 +207,12 @@ def test_utah_mornings_leave_out_what_the_scorer_would_refuse():
 def test_overlapping_lines_are_one_number_marked_as_such():
     got = ad.fam_mornings(fam([0, 1, 2, 4, 5, 6], [0, 1, 2, 4, 4.5, 5], over=(1, 2, 3)))
     assert got == {"2026-12-23": {"gefs": 3, "ecmwf": 3, "about": True, "one": True}, "2026-12-24": {"gefs": 2, "ecmwf": 1, "about": True}}
+
+
+def test_lines_read_as_two_numbers_are_two_marks():
+    # The European's overlap value at 12Z Dec 24 is over a later step of its own, so it is refused and the middle of its steps stands in
+    got = ad.fam_mornings({"gefs": {"2026-12-23": [1, True], "2026-12-24": [3.8, True]}, "ecmwf": {"2026-12-23": [1, True], "2026-12-24": [1.7, True]}})
+    assert got["2026-12-24"] == {"gefs": 2.8, "ecmwf": .7, "about": True}
 
 
 def test_short_range_covers_the_next_report_only():
@@ -558,6 +596,85 @@ def test_page_scripts_parse_and_generated_data_stays_out_of_main():
             subprocess.run(["node", "--check", str(ROOT / "app" / f)], check=True)
     if (ROOT / ".git").exists():
         assert not subprocess.run(["git", "-C", str(ROOT), "ls-files", "app/data"], capture_output=True, text=True).stdout
+
+
+def in_node(parts, script):
+    """app.js pieces, each from one text up to the next, run by node with its small shared helpers; what the script logs as JSON."""
+    js = (ROOT / "app" / "app.js").read_text(encoding="utf-8")
+    code = "".join(js[js.index(a):js.index(b, js.index(a))] for a, b in [("  const day = (s)", "  const store ="), *parts])
+    pre = 'const esc = (x) => String(x ?? ""), code = (c) => c, cap = (s) => s, markdown = (x) => x; let D, SET = null, OLD = null;\n'
+    return json.loads(subprocess.run(["node", "-e", pre + code + script], capture_output=True, text=True, check=True).stdout)
+
+
+def test_the_inches_beside_a_call_are_for_its_best_day():
+    """The Dec 26 2026 update: a call over two storms, its best day in the second."""
+    if not shutil.which("node"):
+        return
+    got = in_node([("  const range = (a, b)", "  const code ="), ("  function callText(", "  const ramp =")], """
+      const asOf = () => "2026-12-26", k = (first, last, ml) => ({ first, last, ml, lo: 1, hi: 40, dates: first, issued: "x" });
+      D = { issued: "x", regions: { utah: { sites: ["CLN"] } }, sites: { CLN: { calls: [k("2026-12-31", "2027-01-01", 9), k("2027-01-02", "2027-01-03", 16)] } } };
+      const c = (best) => callText("utah", { site: "CLN", from: "2026-12-31", to: "2027-01-03", best, conf: "low" })[1].match(/likely (\\d+)/)[1];
+      console.log(JSON.stringify([c("2027-01-03"), c("2026-12-31"), c("")]));""")
+    assert got == ["16", "9", "9"], got
+
+
+def test_no_arrow_between_different_mornings():
+    """The Dec 26 2026 update: 10" for three mornings, then 3" for the last one, with 2" and 12" reported between."""
+    if not shutil.which("node"):
+        return
+    got = in_node([("  function changed()", "  /* Storms where newer")], """
+      const k = (a, b, ml) => ({ first: `2026-12-${a}`, last: `2026-12-${b}`, dates: a === b ? `Dec ${a} morning report` : `Dec ${a}-${b} morning reports`, ml, band: [1, 2] });
+      const say = (now, was, ...snow) => {
+        D = { overview: {}, sites: { JHRV: { fell: { days: snow.map(([d, x]) => ({ d: `2026-12-${d}`, in: x })) } } }, updates: { changed: { since: "2026-12-26T01:00Z", calls: [], numbers: [{ site: "JHRV", now: [now], was: [was] }] } } };
+        const h = changed();
+        return [h.includes("<svg"), h.match(/<li>(.*)<[/]li>/)[1].replace(/<[^>]+>/g, "").trim()];
+      };
+      console.log(JSON.stringify([say(k(27, 27, 3), k(25, 27, 10), [24, 1], [25, 2], [26, 12]), say(k(27, 27, 3), k(25, 27, 10), [25, 2], [26, null]),
+        say(k(27, 28, 3), k(25, 27, 10), [25, 2], [26, 12]), say(k(25, 27, 8), k(25, 27, 10)),
+        say({ ...k(27, 27, 3), rest: true }, { ...k(26, 27, 9), rest: true }, [26, 6]), say({ ...k(26, 27, 8), rest: true }, { ...k(26, 27, 9), rest: true }),
+        say({ ...k(26, 27, 9), rest: true }, k(25, 27, 10), [25, 2])]));""")
+    assert got == [[False, 'JHRV, Dec 27: 3" more after 14" reported, was 10" for Dec 25-27'], [False, 'JHRV, Dec 27: 3" was 10" for Dec 25-27'],
+                   [False, 'JHRV, Dec 27-28: 3" was 10" for Dec 25-27'], [True, 'JHRV, Dec 25-27: 8" was 10"'],
+                   [False, 'JHRV, Dec 27: 3" still to come after 6" reported, was 9" still to come for Dec 26-27'], [True, 'JHRV, Dec 26-27: 8" still to come was 9"'],
+                   [False, 'JHRV, storm under way: 9" still to come for Dec 26-27 our storm total was 10" for Dec 25-27']], got
+
+
+def test_a_page_brought_back_with_no_signal_says_how_old_it_is():
+    if not shutil.which("node"):
+        return
+    got = in_node([("  function ageNote()", "  (async () =>"), ("      const newer = async", "      document.addEventListener(\"visib")], """
+      const el = { hidden: true, innerHTML: "" }, WORDS = "w", document = { hidden: false }, Now = Date.now;
+      let loads = 0, waits = false, offer = null;
+      const location = { search: "", reload: () => loads++ }, $ = (s) => (s === "#stale" ? el : offer);
+      AbortSignal.timeout = () => ((waits = true), new AbortController().signal);
+      D = { made: new Date(Now() - 6e5).toISOString(), brief: {} };
+      const back = async (hours, answer) => {
+        Date.now = () => Now() + hours * 36e5;
+        globalThis.fetch = () => (answer ? Promise.resolve({ json: () => answer }) : Promise.reject(Error("no signal")));
+        await newer();
+        return [el.hidden, el.innerHTML.slice(0, 40), loads];
+      };
+      (async () => {
+        ageNote();
+        const out = [el.hidden, await back(3), await back(19), await back(30, { made: D.made })];
+        offer = {};
+        out.push(await back(35), await back(35, { made: "x" }), waits);
+        console.log(JSON.stringify(out));
+      })();""")
+    assert got == [True, [True, "", 0], [False, "This page was last updated 19 h ago. Che", 0], [False, "This page was last updated 30 h ago. Che", 0],
+                   [False, "This page was last updated 30 h ago. Che", 0], [False, "This page was last updated 30 h ago. Che", 1], True], got
+
+
+def test_the_two_ensembles_chart_is_in_mountain_time():
+    """compare.json's times are UTC: a 00z run's days are 5 pm the day before."""
+    if not shutil.which("node"):
+        return
+    got = in_node([("  async function versus()", "  const says =")], """
+      const el = { clientWidth: 1200 }, $ = (s) => (s === "#versus" ? el : {});
+      D = { overview: {}, sites: {} };
+      const getJSON = async () => ({ run: "2026-12-26T00:00Z", days: ["2027-01-01T00:00Z", "2027-01-01T12:00Z"].map((t) => ({ t, west: [1, 2], match: 9 })) });
+      versus().then(() => console.log(JSON.stringify([[...el.innerHTML.matchAll(/y="232"[^>]*>([^<]+)/g)].map((x) => x[1]), [...el.innerHTML.matchAll(/<b>([^<]+)/g)].map((x) => x[1].replace(/\\s/g, " "))])));""")
+    assert got == [["Dec 31", "Jan 1"], ["Thu Dec 31, 5 PM", "Fri Jan 1, 5 AM"]], got
 
 
 if __name__ == "__main__":
