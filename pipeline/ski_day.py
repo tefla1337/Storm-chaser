@@ -7,7 +7,8 @@ the `summit-wind` branch. Without --run: the newest HRRR run that reaches 3 pm. 
 
 WIND, COLD, LIGHT. All HRRR, through app_wind.py (its factors, and how far each mountain is trusted) and app_light.py (its rule for flat light). Copper and A-Basin have
 factors of their own for ski hours (BY), since app_wind.py's were learned day and night together and ran too strong here: research/backtest.md, "Is HRRR's wind on top right on
-past powder mornings". Beside the station on 82 to 103 such mornings the wind misses by 4 to 5.5 mph an hour and "mostly" by about 3 F. The wind is an average, not a
+past powder mornings". Beside the station on 82 to 103 such mornings the wind misses by 4 to 5.5 mph an hour, and "mostly" by about 3 F at Winter Park and
+A-Basin. At Copper that can't be said from its own station (7.5 F), whose thermometer seems to have read about 8 F warm; on its neighbors' air it is about 3 F too. The wind is an average, not a
 gust. "Feels like" is the NWS wind chill (weather.gov/safety/cold-wind-chill-chart: at or under 50 F and over 3 mph; else the air's own): the coldest hour with its
 time, and "mostly", the middle of the seven hours, since one windy hour can make the coldest. Both are for the top, not the trees.
 
