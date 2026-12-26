@@ -3283,6 +3283,44 @@ So with 45 to 60 cases question 1 is sure to see a lopsided answer (80 or 20 in 
 **Built in** `research/passed_over.py` (`pull`, `counts`, `tries`, `score`, which refuses without `--reviewed`), on §35's functions. Tests: `pipeline/test_passed_over.py`, invented data: true calls make the later, bigger one win; five scattered members are trimmed; no winter sets its own factor or bar; a later run never changes an earlier look.
 **Order of work:** (1) these rules and the code reviewed by a second model; (2) one run; (3) the reading, `research/backtest.md`, "The good storm passed over for a bigger one", checked by the reviewer. One PR. The cut-down forecasts go to `research-data`, `chase-bar/reforecast/`.
 
+## 40. Does holding out for a bigger storm get better skiing? (rules fixed Dec 26 2026, before any chase plan was scored in good days)
+
+**Why.** §35 and §37 count inches. Aybars's trips have not failed on inches but on dense snow, wind and closed terrain, and on the better-skiing storm being the one passed over. §35's question 5 promised this rerun on §34's measure. **Gate:** the "hold out for" sentence at the next Utah or Jackson WATCH (`pipeline/hold_out.py`): whether its caveat should also speak of skiing.
+
+**Already seen, so not blind.** All of §34's results: 59% of Alta's 20"+ storms skied well, size helps a little (53% at 20 to 30", 74% at 40"+), the snowiest storm had the most good days in 7 of 20 winters. All of §35's and §37's. Not seen: any chase plan, one after another through a winter, scored in good days. (Sections 38 and 39 belong to other work.)
+
+**Terms.** *Trip:* §35's, at one place at a time, never the better of two (§34 scores Jackson more leniently). *Good days:* §34's four checks on the trip's three ski days, 0 to 3; the first ski day is the first of the three mornings. A trip with a day that can't be scored is left out for every plan alike, and counted. An unused chase is worth 0. A plan sees each trip's size, and where said its good days, when the trip comes up, and never what comes after. Winters 2004-05 to 2025-26, first mornings Dec 15 to Apr 10; Jackson without 2019-20. **Alta is the reading; Jackson can support it, not make it. Two chases is the reading;** one and three, and this winter's open dates, are beside it.
+
+| Plan | Takes |
+|---|---|
+| First good ones | The first trips of 20"+ |
+| Holding out for size | §35's falling bar in inches, from the other winters |
+| Holding out for skiing | Among 20"+ trips, a falling bar in good days, from the other winters: knows how each will ski |
+| First that will ski well | The first 20"+ trips with two or more good days |
+| Best in hindsight | The 20"+ trips with the most good days |
+
+**1. Does holding out for size get better skiing? (the only verdict)** Good days a winter, holding out for size less the first good ones; 99% range, whole winters redrawn (§35's reason). Clear above 0: **"Holding out for size gets better skiing too"**. Clear below: **"Holding out for size costs good days"**. Else **"Not shown"**, said with the average and the range.
+**2. What is knowing how it will ski worth?** (description) The third and fourth plans less the first good ones: the most any forecast of ski quality could add.
+**3. What is usually still to come?** (description) From each of §35's eight dates, the 20"+ trips that skied well, a winter: the average, and winters with one or more and two or more, beside all 20"+ trips.
+**4. Would cold and calm 4 or 5 days out have helped?** (description, **and run only if §38's test of that lead passes**) A trip is worth what trips of its size (under 30", or 30" and up) and flag brought in the other winters; a falling bar on that, less the first good ones and less holding out for size. Trips without a run 4 or 5 days ahead are out for every plan. The lead was found on these same storms and sizes are taken as known, so it flatters the flag, and the page says so.
+
+**What it can see** (`tries`: 100 deals of made-up scores to Alta's real trips, two chases)
+
+| Made-up truth | Average lead over the first good ones | Said |
+|---|---|---|
+| Size says nothing of skiing | -0.40 good days a winter | "Costs" 12%, "Not shown" 88% |
+| A day's chance of being good up 5 points for every 10" past 20" (about what §34 saw) | -0.34 | 3%, 97% |
+| Up 10 points | -0.17 | 2%, 98% |
+| Up 20 points | +0.03 | "Not shown" 100% |
+| Question 4: a day good 55% without a flag, 33% with (about what §34 saw) | +0.39 | clear of 0 in 21% |
+| 60% and 25% | +0.61 | 38% |
+
+So the likely answer to 1 is "Not shown", with an average a little below 0, because holding out leaves some chases unused; 22 winters can only settle a large effect. The averages and question 3's counts are what a reader gets, not a proof.
+
+**What would lead to what.** 1 reading "costs": a card asking Aybars whether the "hold out for" sentence should say so or go. "Gets better skiing too": its caveat may say that, on a card. "Not shown": the sentence stays as it is, and the page says that its number is about snow only. 3 may be offered to him as one clause in that sentence; 2 and 4 say how much §38's lead could be worth and change nothing alone. No forecast, call or bar moves here.
+
+**Weak spots, known now.** The day measure is stricter than Aybars (it fails Apr 3 2026, their favorite day); it knows nothing of terrain openings, crowds or light. Trips are three set mornings, though the day after a storm is often good. Sizes are known, not forecast (§37: with real forecasts holding out loses most of its edge in inches). **Built in** `research/chase_quality.py`, on §34's and §35's own code.
+
 ## Order
 1. Done Dec 15: the archive probe; the Rendezvous Bowl record; the first extraction sample (result and next
    step on `research-data`, `extraction-sample/RESULT.md`); the Hours fill, which mostly failed
