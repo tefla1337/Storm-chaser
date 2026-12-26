@@ -70,8 +70,9 @@ near = lambda a, b: a is not None and abs(a - b) < 1e-6  # noqa: E731
 clock = sf.report_clocks(HERE.parent)
 check(all(clock[s] for s in tw.SITES) and "CABTP" not in tw.SITES and "SMASS" not in tw.SITES and len(tw.SITES) == 5,
       "five sites, each with a report clock in obs.json; not Winter Park or Snowmass")
-check([tw.next_report(utc(t), "05:00")[0] for t in ("2027-01-11 17:00", "2027-01-12 00:15", "2027-01-12 11:59", "2027-01-12 12:00")]
-      == [D(2027, 1, 12)] * 3 + [D(2027, 1, 13)], "10 am, 5:15 pm and 4:59 am MST all read the same next report; at 5:00 am it is the day after's")
+check([tw.next_report(utc(t), "05:00")[0] for t in ("2027-01-11 17:00", "2027-01-12 00:15", "2027-01-12 10:59", "2027-01-12 11:05", "2027-01-12 12:00")]
+      == [D(2027, 1, 12)] * 3 + [D(2027, 1, 13)] * 2, "10 am, 5:15 pm and 3:59 am MST all read the same next report; at 4:05 am, the overnight update's start, it is tomorrow's")
+check(built({("2027011206", "CO070"): ALL}, "2027-01-12 11:40")["average"] is not None, "4:40 am: tomorrow's report from the 06z run, all three members")
 check(tw.next_report(utc("2027-01-12 11:30"), "04:00 MST")[0] == D(2027, 1, 13), "Alta's report ends at 4 am MST")
 both = {("2027011106", "CO070"): ALL, ("2027011112", "CO070"): {"U": 0.6, "N": 0.2, "H": 0.4}}
 x = built(both, "2027-01-12 00:15")

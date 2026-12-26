@@ -46,10 +46,12 @@ check(all(lt({"method": v}, "method").endswith("(malformed)") for v in ("m0", "1
 check(lt({"writer": "fable-5.2/scan", "source": "system"}, "writer") == "fable-5.2/scan"
       and lt({"writer": "opus-5.5/chat"}, "writer") == "opus-5.5/chat"
       and lt({"writer": "unknown/afternoon", "source": "system"}, "writer") == "unknown/afternoon"
+      and lt({"writer": "opus-5.6/morning", "source": "system"}, "writer") == "opus-5.6/morning"
+      and lt({"writer": "opus-5.6/mid@10:05", "source": "system", "issued": "2027-01-04"}, "writer") == "opus-5.6/mid"
       and lt({"writer": "sonnet-5.5/blind", "source": "blind"}, "writer") == "sonnet-5.5/blind",
       "model/run writers print as logged, for every run type")
 check(all(lt({"writer": v, "source": "system"}, "writer").endswith("(malformed)")
-          for v in ("fable-5.2", "claude-fable-5-2/scan", "fable-5.2/morning", "Fable-5.2/scan", "fable-5.2/scan/x")),
+          for v in ("fable-5.2", "claude-fable-5-2/scan", "fable-5.2/evening", "Fable-5.2/scan", "fable-5.2/scan/x")),
       "a writer without a run, with the claude- prefix, an unknown run or capitals is malformed")
 check(lt({"writer": "fable-5.2/blind", "source": "system"}, "writer").endswith("(malformed)")
       and lt({"writer": "fable-5.2/scan", "source": "blind"}, "writer").endswith("(malformed)"),

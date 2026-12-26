@@ -39,6 +39,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import app_data as ad  # noqa: E402
 import early_check as ec  # noqa: E402
+import score_forecasts as sf  # noqa: E402
 
 MT, UTC, ROOT = ec.MT, ec.UTC, HERE.parent
 WAIT, AGAIN = 170, 45            # seconds: for all of `start`'s readings; for the drive once more in `finish`
@@ -280,9 +281,9 @@ def stakes(rows, day):
     last, out, at = {}, {}, None
     for r in rows:
         if r["morning"] == day:
-            last[r["resort"], (r["writer"] or "").split("@")[0].rsplit("/", 1)[-1]] = r
+            last[r["resort"], "5am" if sf.run_of(r) == "5am" else sf.slot(r)] = r
     for c, name in SLUG.items():
-        new, old = (next((r for (slug, by), r in last.items() if by == run and slug.replace("-", "").replace(" ", "").lower() == name.replace("-", "").replace(" ", "").lower()), None) for run in ("5am", "afternoon"))
+        new, old = (next((r for (slug, by), r in last.items() if by == run and slug.replace("-", "").replace(" ", "").lower() == name.replace("-", "").replace(" ", "").lower()), None) for run in ("5am", "pm"))          # last evening's: only the afternoon update reads them
         if not new or not new["low"] or not new["high"]:
             continue
         lo, hi, at = int(new["low"]), int(new["high"]), max(at or "", new["read_at"])
