@@ -1,0 +1,9 @@
+3-4 all rows, raw gain -0.7% 95%: -1.7 to 0.2 model over gauge, by region: Utah 0.47 Jackson 0.77 Colorado 0.61
+1-2 all rows, raw gain -1.8% 95%: -2.8 to -1.0 model over gauge, by region: Utah 0.53 Jackson 0.78 Colorado 0.65
+6-8 all rows, raw gain -4.8% 95%: -7.1 to -2.8 model over gauge, by region: Utah 0.44 Jackson 0.69 Colorado 0.64
+3-4 up 61 raw: before 0.24 newest 0.51 fell 0.62; miss newest 0.35 average 0.38 difference 95%: -0.07 to +0.02
+3-4 down 41 raw: before 0.51 newest 0.22 fell 0.51; miss newest 0.35 average 0.32 difference 95%: -0.03 to +0.10
+1-2 up 50 raw: before 0.26 newest 0.54 fell 0.58; miss newest 0.37 average 0.36 difference 95%: -0.06 to +0.07
+1-2 down 26 raw: before 0.54 newest 0.26 fell 0.53; miss newest 0.35 average 0.32 difference 95%: -0.03 to +0.09
+6-8 up 85 raw: before 0.19 newest 0.61 fell 0.60; miss newest 0.46 average 0.43 difference 95%: -0.03 to +0.09
+6-8 down 43 raw: before 0.58 newest 0.19 fell 0.71; miss newest 0.55 average 0.49 difference 95%: -0.02 to +0.14
