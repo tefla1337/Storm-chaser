@@ -4111,7 +4111,7 @@ Rules were fixed before any result (0ed2a85, revised after review in 33ca344; th
 | Way of choosing | 22 newer winters (2004-05 on), sizes known | 21 older winters, bars from the newer ones, sizes known | Newer / older in a simulation, sizes only forecast (*description*) |
 |---|---|---|---|
 | Best in hindsight | 58 | 70 | |
-| Falling bar (high early, lower as the winter and the chases run out) | 48 | 62 | 36.5 / 44.1 |
+| Falling bar (the number to hold out for: it drops as the winter runs out, and is higher with fewer chases left) | 48 | 62 | 36.5 / 44.1 |
 | One fixed bar | 46 | 57 | 34.2 / 41.3 |
 | First good one, 20"+ | 40 | 48 | 35.7 / 44.3 |
 | **Falling bar over the first good one** | +8.1 (99%: -0.1 to +15.8) | **+14.3 (95%: +8.1 to +20.5)** | +0.8 (99%: -2.8 to +4.7) / -0.2 (95%: -3.6 to +3.1) |
@@ -4388,7 +4388,7 @@ The list, inputs and rebuild note: `research-data`, `storm-ski/`. Script: `resea
 **What changes:** only the caveat on that number. No sentence is proposed from question 1.
 
 Rules were fixed before any result (028e551), then revised after review and a count of cases (302f941), still before anything was read; one run, at db0a333. Forecasts: NOAA's rerun of today's American ensemble for 2000 to 2019, five members, every third run, trimmed to what the full ensembles would say; for question 1 also the two full ensembles of 2020-21 to 2025-26.
-**The words here.** A trip is three report mornings at Alta's stake or Rendezvous Bowl. *Called:* the inches a run gave for it. *In view:* any trip the same run called for 3 to 12 days off, at either place. *Fell:* the best three mornings starting within a day either side in part 1, so it runs higher than the call by design. *Worth:* the inches above 12, added over a winter's chases. *Falling bar:* ask for a lot early, less as the dates and the chases run out.
+**The words here.** A trip is three report mornings at Alta's stake or Rendezvous Bowl. *Called:* the inches a run gave for it. *In view:* any trip the same run called for 3 to 12 days off, at either place. *Fell:* the best three mornings starting within a day either side in part 1, so it runs higher than the call by design. *Worth:* the inches above 12, added over a winter's chases. *Falling bar:* the number to hold out for. It drops as the winter runs out, and it is higher with fewer chases left. Part 3 counts only what is more than two days from the storm.
 
 **1. A decent trip 3 to 5 days off, a bigger one 8 to 12 days off: Not decided.** 60 cases, from 21 of 24 winters. The later storm was at Alta in 56 of them.
 
