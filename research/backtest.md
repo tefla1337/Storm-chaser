@@ -4596,3 +4596,35 @@ Six winters of past forecasts, storm totals of 2 or 3 mornings, first due 3 to 8
 **What could still be wrong.** Utah's past charts are rebuilt from this fall's, and none from January to April has been seen. All six winters were read before for near relatives of this question. 00z runs only; the chart's AI ensemble, a third of what it draws, is not in this. The Bowl's day is inferred, though both clocks read the same.
 
 Tables and the cut-down forecasts: `research-data`, `our-start/`. Scripts: `research/our_start.py`, `pipeline/test_our_start.py`.
+
+## The 15-day chart's ranges at Utah's level (PLAN §42; Dec 26 2026)
+
+**For Aybars: at Alta the 15-day chart's ranges are about right as they are, and showing its models at Utah's level would break them: over the whole run 28% of reports would top the "possible" range instead of 11%, where 10% is right. At Jackson Utah's level is the better of the two, and both run low.**
+So one level for both places has a price at Alta. The averages there are about as good either way; the ranges and the chance of a big storm are not.
+
+The redesign proposed showing the European and American at the level of Utah's charts, so that they match where our call starts. Each member's snow was moved to that level as it would do it, on six winters of past runs, both models together. Rules and code were reviewed twice and fixed before the run (63494d8). In brackets: 95%.
+
+| Reports over the top of the possible range (10% is right) | Gauge's level (the chart now) | Utah's level | Reading |
+|---|---|---|---|
+| **Alta, whole run (mornings 2 to 14)** | 11% (7 to 16) | 28% (21 to 34) | **Worse** |
+| **Alta, three mornings first due 10 to 12** | 11% (9 to 14) | 21% (17 to 25) | **Worse** |
+| Alta, three mornings first due 3 to 7 | 12% (8 to 16) | 24% (19 to 29) | Worse |
+| **Jackson, whole run** | 30% (22 to 39) | 20% (14 to 27) | **Better** |
+| **Jackson, three mornings first due 10 to 12** | 20% (16 to 25) | 17% (12 to 21) | **No difference shown** |
+| Jackson, three mornings first due 3 to 7 | 28% (22 to 33) | 21% (17 to 26) | Better |
+
+**Alta**
+- **As it stands the chart holds up to day 14.** Its possible range held 81% of whole runs and 81 to 85% of three-morning totals, its likely range 50 to 55% (half is right), and its average came to 0.96 to 0.98 of what fell. With §41, this is the first grade of its *inches*, days ahead.
+- **At Utah's level it runs low and too narrow:** 69% of whole runs inside, the average at 0.75 of what fell. Snow of 12"+ in three mornings first due 3 to 7 came 59% of the time in these windows; 54% of members had it at the gauge's level, 42% at Utah's.
+- **The averages don't settle it.** Utah's level misses by a little less past day 9 and on single mornings, a little more on nearer storms and a tenth more on the whole run.
+- §41 still stands beside this: in warm storms the gauge's level averaged 1.44 times what fell, and our own call would do no better starting from it.
+
+**Jackson**
+- **The chart runs low at both levels.** At its own, only 60% of whole runs landed inside the possible range, and the average was 0.78 of what fell; at Utah's 69% and 0.84. Utah's level is a small step the right way, not a fix. That needs new factors (`IMPROVE.md`).
+
+**Each model alone** holds less than the two together: at the gauge's level 72 and 74% at Alta and 59 and 63% at Jackson, on three mornings first due 3 to 7. The app shows those ranges too.
+**One ratio for the whole run** in place of one a morning changes nothing: 27 and 20% over the top.
+
+**What could still be wrong.** §41's limits. The rebuilt Utah level stands on this fall's charts. The European AI, a third of the chart, has no Utah line and one past winter, so nothing here covers it. The windows share the same storms. Three mornings count only where the two levels averaged 5"+.
+
+Tables and the cut-down forecasts: `research-data`, `our-start/chart-level.md` and `our-start/far/`. Scripts: `research/chart_level.py`, `pipeline/test_chart_level.py`.
