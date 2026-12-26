@@ -665,6 +665,39 @@ def models(git, runs, now, problems, maps):
 
 
 # ------------------------------------------------------------------ what fell
+AIR_RUNS = 6                            # European runs read back for the air while snow already on the ground was falling
+
+
+def air(git, sites):
+    """{site: {time (Z): (700 mb C, share of members with 1 mm+)}}, each time from the newest European ensemble run that has it, where 700 mb is over the model's ground."""
+    out = {c: {} for c in sites}
+    for p in git.newest("flow", "runs/ecmwf_ifs025_ensemble", AIR_RUNS):
+        for c, s in json.loads(git.read("flow", p))["sites"].items():
+            if c in out:
+                out[c].update({x["valid"]: (x["temp"][1], x["wet"]) for x in s["steps"] if x["temp"][1] is not None and x["wet"] is not None
+                               and (x.get("z700") or 0) >= SITES[c]["grid_m"]["ecmwf_ifs025_ensemble"]})
+    return out
+
+
+def new_snow(reports, calls, mornings, air):
+    """{day: app_days.tag()'s snow} at one resort: the report's inches once it is in, else our number's part for that morning, else NBM's.
+    reports: fell()'s days, with the report's own water where it has any."""
+    got = {m["d"]: (m["nbm"], "nbm", None) for m in mornings if m.get("nbm") is not None}
+    ours = {}
+    for k in calls:
+        for d, v in day_split.by_morning(k).items():
+            ours.setdefault(d, (v, "ours", None))
+    got |= ours | {x["d"]: (x["in"], "report", x.get("water")) for x in reports if x["in"] is not None}
+    out = {}
+    for d, (v, src, _) in got.items():
+        y = (dt.date.fromisoformat(d) - dt.timedelta(1)).isoformat()
+        prior = got.get(y, (None, None, None))[0]
+        top = d if v >= 3 or not prior else y                  # the snow being skied: this report's, or the one before under a dusting
+        inches, _, water = got[top]
+        out[d] = {"in": v, "from": src, "before": prior, "heavy": days.heavy(dt.date.fromisoformat(top), air, inches / water if water and inches else None, dt.date.fromisoformat(d))}
+    return out
+
+
 def fell(main, today):
     last, out, also = {}, {}, {"CLN": ("Snowbird", "snowbird")}       # the forecast made at Alta is for both; each reports its own snow
     for r in rows(main / "live" / "reported.csv"):
@@ -681,6 +714,8 @@ def fell(main, today):
                 since = num(r.get("snow_since_close"))      # the resort's own number, where it gives one; never larger than its 24 h
                 if since is not None and x["in"] is not None and since <= x["in"]:
                     x["since"] = since
+                if num(r.get("swe_24h")):
+                    x["water"] = num(r["swe_24h"])
                 got.append(x)
         # base at the stake itself where the report gives one, else the resort's headline; terrain open is on the headline row
         base, pct = (next((last[k, d] for k in slugs for d in reversed(days) if (k, d) in last and last[k, d][col]), None)
@@ -835,8 +870,12 @@ def build(main, git, now, maps, online=True):
     data["alerts"], data["alertsMissed"] = alerts or (None, {})
     if data["alertsMissed"]:
         problems.append({"what": "some NWS weather alerts", "why": "no answer for " + ", ".join(n for r, v in data["alertsMissed"].items() for n in ([r] if v is True else v))})
+    part("the air the snow falls through", lambda: air(git, m), {})
+    skies = data.pop("the air the snow falls through")
+    part("new snow by day", lambda: {c: new_snow((data["fell"].get(c) or {}).get("days", []), calls.get(c, []), x["mornings"], skies.get(c, {})) for c, x in m.items()}, {})
+    fresh_snow = data.pop("new snow by day")
     for c, x in m.items():
-        x["days"] = days.weather(x.get("steps") or [], nxt, light and light["days"].get(c))
+        x["days"] = days.weather(x.get("steps") or [], nxt, light and light["days"].get(c), fresh_snow.get(c), c)
     data["runs"]["light"] = light and min((x[nxt.isoformat()].get("run", light["run"]) for x in light["days"].values() if nxt.isoformat() in x), default=None)
     if wind and now - when(wind[0]["run"]) <= dt.timedelta(hours=14):
         data["runs"]["wind"] = wind[0]["run"]

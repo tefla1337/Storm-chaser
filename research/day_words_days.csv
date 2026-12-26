@@ -1,0 +1,105 @@
+# Past ski days with a written account and a 1-5 rating, dated from cases/, live/ and playbook/chase-rules.md by a reader who had not seen the rule (Dec 26 2026).
+# research/day_words.py reads it (PLAN section 53). sure: no = the day was inferred. aybars 1 = he skied it.
+case,ski_day,site,rating,aybars,sure,snow_report_in,words
+utah-2021-02-11,2021-02-13,CLN,4,0,yes,,relentless storm skiing until the 2 pm canyon closure
+utah-2021-02-11,2021-02-14,CLN,5,0,yes,19,best day of season; deep and fluffy
+utah-2021-02-11,2021-02-16,CLN,1,0,yes,20,closed: SR-210 and resorts; interlodge
+utah-2021-02-11,2021-02-17,CLN,1,0,yes,30,closed: SR-210 and resorts; interlodge
+utah-2021-02-11,2021-02-18,CLN,4,0,yes,14,about 5 ft untouched a bit settled; only people already in canyon
+utah-2021-12-14,2021-12-15,CLN,4,0,yes,19,19in overnight then sun; 9-10% snow
+utah-2021-12-14,2021-12-17,CLN,4,0,yes,,excellent riding on low-angle and southerly terrain
+utah-2021-12-14,2021-12-18,CLN,4,0,yes,,cold smoke on top; clear and light wind
+utah-2022-11-28,2022-11-29,CLN,3,0,yes,14,cold light powder; good local day
+jackson-2023-01-26,2023-01-27,JHRV,5,0,yes,,epic deep storm day with light wind
+jackson-2023-01-26,2023-01-28,JHRV,5,0,yes,,deep with lighter wind
+utah-2023-02-21,2023-02-21,CLN,2,0,yes,,blustery and not worth it until late
+utah-2023-02-21,2023-02-22,CLN,5,0,yes,19,very deep cold powder
+utah-2023-02-21,2023-02-23,CLN,5,0,yes,,second deep day; colder with terrain openings
+utah-2023-02-26,2023-03-02,CLN,5,0,yes,,cold light wind terrain opening
+jackson-2024-01-09,2024-01-10,JHRV,4,0,yes,,best of the season so far
+utah-2024-01-12,2024-01-11,CLN,2,0,no,,inferred Thursday from avalanche center note: light but heavily wind-affected
+jackson-2024-01-09,2024-01-11,JHRV,4,0,yes,,Thursday morning best conditions of the season so far
+jackson-2024-01-09,2024-01-12,JHRV,3,0,yes,,deep but windy; wind-affected in spots
+utah-2024-01-12,2024-01-13,CLN,2,0,no,,inferred Saturday from phase date: dense layer with strong wind
+jackson-2024-01-09,2024-01-13,JHRV,5,0,yes,,outstanding: clear frigid about 3 ft fresh; light wind by afternoon
+utah-2024-01-12,2024-01-14,CLN,1,0,yes,,closed: SR-210 all day; interlodge; Extreme danger
+utah-2024-02-15,2024-02-15,CLN,4,0,yes,,excellent storm day
+jackson-2024-03-01,2024-03-01,JHRV,2,0,yes,,deep but dense and windy with holds
+jackson-2024-03-01,2024-03-02,JHRV,1,0,yes,30,closed all day: JHMR Targhee and Teton Pass
+jackson-2024-03-01,2024-03-03,JHRV,5,0,yes,,bonkers reopening on 2-3.5 ft; crowded
+utah-2024-03-23,2024-03-23,CLN,2,0,yes,,wild wind wet snow and poor visibility
+utah-2024-03-23,2024-03-24,CLN,4,0,yes,,foot of soft snow; poor visibility; road shut from 1 pm
+utah-2024-03-23,2024-03-25,CLN,4,0,yes,,sunny knee-deep start then heavy bursts and chop
+utah-2024-03-23,2024-03-27,CLN,4,0,yes,,cold and soft up high; stayed good
+colorado-2024-04-27,2024-04-26,CABTP,3,0,yes,6,surprise good Fri morning on snow from Thursday night
+colorado-2024-04-27,2024-04-27,CABTP,1,0,yes,2,dud at Winter Park
+colorado-2024-04-27,2024-04-28,CABTP,3,0,yes,,fun first runs on a few inches of cold snow before the April sun
+utah-2024-12-13,2024-12-13,CLN,4,0,yes,5,surprise fluffy powder morning on thin base
+utah-2024-12-13,2024-12-14,CLN,2,0,yes,,very gusty in Little Cottonwood
+utah-2024-12-13,2024-12-15,CLN,3,0,yes,,soft and fun but never deep
+jackson-2024-12-26,2024-12-27,JHRV,3,0,yes,10,good with 10in medium density
+colorado-2024-12-27,2024-12-29,CABTP,2,0,no,4,inferred Sunday after Saturday night snow: dense surfy
+jackson-2024-12-26,2024-12-29,JHRV,1,0,yes,,dense upside down and very windy
+colorado-2024-12-27,2024-12-30,CABTP,3,0,yes,4,AM dense and wind-affected; PM better as colder snow fell
+jackson-2024-12-26,2024-12-30,GTFM,4,0,yes,,deep better-quality powder; Targhee best
+colorado-2024-12-27,2024-12-31,CABTP,4,0,yes,,cold sunny soft refreshed snow
+jackson-2025-01-01,2025-01-01,JHRV,4,0,yes,,deep cold light storm skiing in the afternoon
+jackson-2025-01-01,2025-01-02,JHRV,2,0,yes,,good early then upside down
+jackson-2025-01-01,2025-01-03,JHRV,2,0,yes,,warm and dense
+jackson-2025-01-01,2025-01-04,JHRV,3,0,yes,,improving
+jackson-2025-01-10,2025-01-11,JHRV,4,0,yes,,deep light powder day with refills
+jackson-2025-01-10,2025-01-12,GTFM,3,0,yes,6,Targhee freshies; cold and flat light
+jackson-2025-02-01,2025-02-01,JHRV,3,1,yes,,good as forecast; denser and slightly upside down
+jackson-2025-02-01,2025-02-02,JHRV,2,1,no,,inferred Sunday at AR peak: deep but Sierra cement with wind
+jackson-2025-02-01,2025-02-04,JHRV,1,1,yes,,sloppy mild wet windy
+jackson-2025-02-01,2025-02-07,JHRV,3,1,no,,inferred Friday cold end: deep cold windy and skied better
+jackson-2025-02-01,2025-02-08,JHRV,3,1,no,,inferred Saturday of Sat-Sun: few inches low-density powder; best of trip
+jackson-2025-02-13,2025-02-18,JHRV,5,0,no,,inferred Tuesday in heaviest stretch: legendary daily refreshes cold moderate wind
+utah-2025-02-13,2025-02-20,CLN,3,0,yes,,modest powder day; last refresh before a ridge
+colorado-2025-02-21,2025-02-21,CABTP,5,1,yes,11,all-time day: cold light snow on a deep base with a final overnight refresh
+utah-2025-03-03,2025-03-04,CLN,4,0,yes,18,bottomless by morning; road shut midday
+utah-2025-03-03,2025-03-06,CLN,4,0,yes,,deep and denser powder day once road opened
+utah-2025-03-03,2025-03-07,CLN,4,0,yes,16,deep and lighter; road open in the morning
+colorado-2025-03-13,2025-03-14,CABTP,3,0,yes,,Friday afternoon soft
+jackson-2025-03-13,2025-03-14,JHRV,3,0,yes,,morning powder over a crust
+colorado-2025-03-13,2025-03-15,CABTP,3,0,yes,9,soft Saturday morning
+utah-2025-03-17,2025-03-15,CLN,4,0,yes,,surprise deep day
+jackson-2025-03-13,2025-03-15,JHRV,4,0,yes,,light deep powder before the afternoon wind
+jackson-2025-03-13,2025-03-16,JHRV,1,0,yes,,deep but dense and wind-hammered; holds
+jackson-2025-03-13,2025-03-17,JHRV,2,0,yes,,dense and windy
+utah-2025-03-17,2025-03-18,CLN,4,0,yes,10,heavy snow all day; road delayed in the morning
+jackson-2025-03-13,2025-03-18,GTFM,4,0,yes,14,powder day best at Targhee 14in right side up
+utah-2025-03-17,2025-03-19,CLN,5,0,yes,,30in of 18:1 snow; cold and calm
+colorado-2025-03-23,2025-03-23,SCEC2,5,1,yes,8,amazing morning on a soft base; sun made snow heavy by late morning
+jackson-2025-12-04,2025-12-06,JHRV,2,0,no,,inferred Saturday after Friday night warm front: dense upside down
+utah-2025-12-05,2025-12-07,CLN,2,0,no,,inferred Alta opening Sunday: dense wind-carved snow on very limited terrain
+utah-2025-12-05,2025-12-08,CLN,3,0,yes,,surprise bluebird powder day on limited terrain
+jackson-2025-12-17,2025-12-17,JHRV,2,0,yes,,dense wind-affected; 90 mph at the tram
+jackson-2025-12-17,2025-12-18,JHRV,2,0,yes,,coldest calmest window; better than nothing
+jackson-2025-12-17,2025-12-19,JHRV,1,0,no,,inferred Friday of Thu night-Fri warm sector: heavy dense top; 82 mph gusts
+jackson-2025-12-17,2025-12-20,JHRV,2,0,yes,,Saturday colder with lighter wind; still not powder
+utah-2025-12-24,2025-12-25,CLN,1,0,no,,inferred Thursday of Wed-Thu: rain to top of Collins then little wet snow
+jackson-2025-12-24,2025-12-25,JHRV,1,0,yes,,rain near summits then a few inches of wet snow
+utah-2025-12-24,2025-12-27,CLN,3,0,yes,3,light cold smoke on rain crust; limited terrain and crowds
+jackson-2025-12-27,2025-12-27,JHRV,2,0,yes,,good snow; upper mountain on wind hold; trees off open lifts
+utah-2025-12-24,2025-12-28,CLN,4,0,yes,,excellent; some wind-blown snow
+jackson-2025-12-27,2025-12-28,JHRV,4,0,yes,,best day of the season so far; sun light wind cold
+utah-2026-01-02,2026-01-02,CLN,2,0,no,,inferred Friday after storm snow: dense; sloppy below 9000 ft
+jackson-2026-01-03,2026-01-02,JHRV,3,0,yes,,Friday morning dense
+utah-2026-01-02,2026-01-05,CLN,3,0,no,,inferred Monday at heaviest: deep dense graupel windy storm skiing
+jackson-2026-01-03,2026-01-05,JHRV,4,0,yes,,Monday deepest and a bit lighter
+utah-2026-01-02,2026-01-08,CLN,5,0,yes,,best skiing of season: cold smoke on dense deep base
+jackson-2026-01-03,2026-01-08,GTFM,4,0,yes,,Targhee cold with 15:1 snow
+utah-2026-01-02,2026-01-09,CLN,5,0,yes,,primo bluebird powder day
+colorado-2026-02-18,2026-02-17,SMASS,2,0,yes,5,windy storm skiing
+colorado-2026-02-18,2026-02-18,SMASS,3,1,no,10,his chase was about Feb 18: deep snow on record-thin base; fun
+colorado-2026-02-18,2026-02-19,SMASS,3,0,yes,,softest day and coldest
+colorado-2026-03-06,2026-03-07,CABTP,4,0,yes,,14in cold bluebird soft snow
+colorado-2026-03-06,2026-03-11,CABTP,3,0,yes,7,6-9in of fluff over a crunchy base with some wind effect
+jackson-2026-03-10,2026-03-11,JHRV,3,0,yes,,8-9in at 14:1 over crusts; wind-affected
+jackson-2026-03-10,2026-03-12,JHRV,1,0,no,,inferred Thursday of Thu-Fri: wind holds; lower mountain only
+jackson-2026-03-10,2026-03-15,JHRV,2,0,yes,,Sunday cold and variable
+utah-2026-04-02,2026-04-02,CLN,3,1,yes,,good but stormy with lightning holds
+utah-2026-04-02,2026-04-03,CLN,4,1,yes,,his favorite day: cool clearing leftover powder
+colorado-2026-12-22,2026-12-22,CO070,3,1,yes,7,very light snow; very cold; light wind; moderate crowds
+decisions.csv,2026-12-25,CABTP,4,1,yes,,really great; very sunny until flurries near 1 pm; fairly soft

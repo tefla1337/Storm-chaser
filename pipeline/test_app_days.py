@@ -45,7 +45,7 @@ def test_wind_chill_matches_the_nws_chart():
 
 def test_tags_follow_the_written_rule_at_its_edges():
     t = lambda sky=20, gust=10, feel=20, snow=0.0, rain=False: ad.tag(sky, gust, feel, snow, rain)[0]
-    assert t() == t(sky=50) == t(gust=29) == t(feel=5) == "nice"
+    assert t() == t(sky=50) == t(gust=29) == t(feel=5) == "good"
     assert t(sky=51) == t(gust=30) == t(feel=4) == t(gust=44) == t(feel=-17) == "ok"
     assert t(gust=45) == t(feel=-18) == t(rain=True) == "rough"
     assert t(sky=88) == t(sky=70, snow=0.1) == "ok"                      # flat light alone
@@ -53,6 +53,40 @@ def test_tags_follow_the_written_rule_at_its_edges():
     assert t(sky=70, gust=35) == "ok"                                    # cloud without snow isn't called flat
     assert ad.tag(70, 36, -20, 0.3, False)[1] == ["windy", "bitter cold", "flat light likely"]
     assert ad.tag(40, 10, 20, 0, False)[1] == ["partly sunny"]
+
+
+def test_new_snow_is_weighed_against_the_weather():
+    def t(new, sky=20, gust=10, feel=20, heavy=False, rain=False, before=0, more=0, light=None):
+        return ad.tag(sky, gust, feel, 0, rain, light, {"in": new, "before": before, "more": more, "heavy": heavy})
+    word = lambda *a, **k: t(*a, **k)[0]
+    assert word(12, sky=70) == "great" and t(12, light={"kind": "soft", "says": "patchy light"}) == ("great", ['12" new', "dry snow", "patchy light"])   # Jackson, Dec 26 2026
+    assert word(6, sky=100) == word(6, gust=35) == word(6, feel=0) == word(6, heavy=True) == "good"                                   # one trouble
+    assert word(6, sky=100, gust=35) == "ok" and word(6, sky=100, gust=35, feel=0) == "rough"                                        # they add up
+    assert word(10, sky=100) == word(10, sky=100, gust=35) == "good" and word(10, sky=100, gust=35, feel=0) == "ok"                   # deep gives one back, never "great"
+    assert word(6, gust=45) == word(6, feel=-18) == word(20, gust=45) == word(20, gust=45, sky=100) == "ok"                           # lifts on hold: OK at best
+    assert word(6, gust=45, sky=100) == word(20, gust=45, sky=100, heavy=True) == word(30, rain=True) == "rough"
+    assert word(5, sky=100, gust=35) == word(3, sky=100, gust=35) == "rough" and word(5) == "good" and word(5, heavy=True) == "good"   # under 6" the old rule
+    assert word(5.4) == "good" and word(5.5) == word(4, more=1.6) == "great" and t(4, more=1.6)[1][0] == '4" new, 2" more by 11 am'
+    assert t(1, before=9) == ("great", ['1" new on 9" the day before', "dry snow", "sunny"]) and word(1, before=8) == "good"
+    morning = {"kind": "am", "says": "flat light until about noon"}                                                                  # he skis about 9 to 1
+    assert word(8, light=morning) == "good" and word(8, light=morning | {"kind": "pm"}) == "great" and word(2, light=morning) == "ok"
+    assert t(8, heavy=None)[1] == ['8" new', "sunny"]
+
+
+def test_what_to_ski_only_on_powder_days_that_need_it():
+    s = lambda n: {"in": n, "before": 0, "more": 0}
+    assert ad.where("CLN", 10, ["flat light likely"], s(8)).startswith("Flat light: ski the trees off Gad 2")
+    assert ad.where("JHRV", 36, ["flat light likely"], s(8)).startswith("Flat light and wind: ski the Alta Chutes")
+    assert "Saratoga" in ad.where("JHRV", 50, ["sunny"], s(8)) and ad.where("JHRV", 36, ["sunny"], s(8)).startswith("Wind: ")
+    assert ad.where("CLN", 10, ["sunny"], s(8)) is ad.where("CLN", 50, ["cloudy"], s(3)) is ad.where("CLN", 50, ["rain"], s(8)) is ad.where("CLN", 9, ["flat light after about noon"], s(8)) is None
+    assert set(ad.TREES) == {s["code"] for s in json.loads((HERE / "flow.json").read_text())["sites"]}
+
+
+def test_heavy_snow_comes_from_the_water_or_the_air():
+    d, at = dt.date(2026, 12, 26), lambda *c: {f"2026-12-{x}Z": (t, w) for x, t, w in zip(("25T18:00", "26T00:00", "26T06:00", "26T12:00", "26T18:00"), c, (0, 0, .5, 1, 0))}
+    assert ad.heavy(d, at(0, 0, -7, -7, -6)) is True and ad.heavy(d, at(0, 0, -9, -8, -6)) is False                    # only the wet hours count
+    assert ad.heavy(d, at(0, 0, -9, -8, -3)) is True and ad.heavy(d, {}, 13.3) is False and ad.heavy(d, {}, 9) is True  # warm by 11; the report's own water
+    assert ad.heavy(d, {}) is None and ad.heavy(d - dt.timedelta(1), at(0, 0, -9, -8, -2), 14, d) is True              # yesterday's snow, warmed today
 
 
 def step(t, **kv):
@@ -63,7 +97,7 @@ def test_a_day_needs_both_steps_and_every_number():
     a, b = step("2026-12-23T12:00Z", lo=4, gust=33), step("2026-12-23T18:00Z", sky=[10, 40], snow=0.2)
     d, = ad.weather([a, b, step("2026-12-24T12:00Z")], dt.date(2026, 12, 23))
     assert (d["d"], d["lo"], d["hi"], d["gust"], d["sky"], d["snow"]) == ("2026-12-23", 4, 20, 33, 20, 0.2)     # the 5 to 8 am block is left out
-    assert (d["tag"], d["why"]) == ("ok", ["breezy", "sunny"])
+    assert (d["tag"], d["why"], d["new"], d["ski"]) == ("ok", ["breezy", "sunny"], None, None)
     for k in ("gust", "wind", "snow", "hi"):
         assert ad.weather([a, b | {k: None}], dt.date(2026, 12, 23)) == []
     assert ad.weather([a, b | {"sky": [10, None]}], dt.date(2026, 12, 23)) == []

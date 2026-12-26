@@ -105,6 +105,31 @@ def morning(x):
     return (at.date() + dt.timedelta(1)).isoformat()
 
 
+def by_morning(k):
+    """{report morning: inches} of one of our numbers, whole inches (halves if the total has one) that add up to it. A storm under way gives only what left()
+    still has to come, and a morning missing from the reports gives nothing: {}. The same sums as the page's table of the next 15 mornings."""
+    part, got = k.get("left"), {}
+    if part and part["gap"] or k["ml"] is None:
+        return {}
+    boxes = (part["split"] if part else k.get("split")) or []
+    total = sum(x["in"] for x in boxes) if part else k["ml"]
+    if not boxes:
+        return {}
+    day = dt.date.fromisoformat(k["first"])
+    while day.isoformat() <= k["last"]:
+        got[day.isoformat()] = 0
+        day += dt.timedelta(1)
+    for x in boxes:
+        if morning(x) in got:
+            got[morning(x)] += x["in"]
+    unit = 1 if total == int(total) else 0.5
+    out = {d: int(v / unit) * unit for d, v in got.items()}
+    short = round((total - sum(out.values())) / unit)
+    for d in sorted(got, key=lambda d: (out[d] - got[d], d))[:max(0, short)]:
+        out[d] += unit
+    return out
+
+
 def left(k, reported):
     """What is still to come of one of our numbers. reported: [{"d": morning, "in": inches or None}] at its stake. None while no morning of the storm
     is reported, or with no number of ours. Else {"got": reported so far, "gap": a morning is missing before a later one, "over": every morning is in,

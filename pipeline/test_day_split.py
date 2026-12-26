@@ -107,6 +107,16 @@ def test_a_storm_partly_on_the_ground_boxes_only_what_is_left():
     assert ds.lines({"JHRV": [{**k, "left": got}]})[1].startswith('  under way, what the app shows: 2" reported, 8" of our total not yet; the split has on mornings not yet reported: ')
 
 
+def test_each_morning_gets_its_part_and_they_add_up():
+    box = lambda at, x: {"at": f"{at}Z", "steps": 2, "in": x, "share": 0}
+    b = [box("2026-12-26T12:00", 1.5), box("2026-12-27T00:00", 2), box("2026-12-27T12:00", 3), box("2026-12-28T00:00", 2.5)]
+    assert ds.by_morning(num("2026-12-27", "2026-12-28", 9, split=b)) == {"2026-12-27": 4, "2026-12-28": 5}
+    assert ds.by_morning(num("2026-12-27", "2026-12-28", 8.5, split=b[1:] + [box("2026-12-26T12:00", 1)])) == {"2026-12-27": 3, "2026-12-28": 5.5}
+    under = {"got": 4, "gap": False, "split": b[2:]}
+    assert ds.by_morning(num("2026-12-27", "2026-12-28", 9, split=b, left=under)) == {"2026-12-27": 0, "2026-12-28": 5.5}
+    assert ds.by_morning(num("2026-12-27", "2026-12-28", 9, split=b, left={**under, "gap": True})) == ds.by_morning(num("2026-12-27", "2026-12-28", 9, split=None)) == {}
+
+
 if __name__ == "__main__":
     for name, f in list(globals().items()):
         if name.startswith("test_"):
