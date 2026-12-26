@@ -10,13 +10,14 @@ high_cell.py (the others). In Colorado they were then checked on six winters of 
 research/backtest.md, "Is HRRR's wind on top right for the storm maps"): A-Basin and Highlands took new factors, the other four stood, and the trust words follow it.
 At Copper and Steamboat, when HRRR says southwest (203 to 247 degrees) the station mostly has south, so those hours are turned 45 degrees toward south, only with 0.02"+ of snow
 in them: that is what was tested, and on dry nights at Copper the turn does harm.
+Alta, Snowbird and Jackson had the same check (research/storm_map_west.py): factors, cells and directions stood, and strength went from rough to good at Alta and Jackson.
 Highlands' direction stays rough: its station's vane was off for months at a time. Read at the station's own cell at Copper, Winter Park, Alta, Jackson and A-Basin, and on the highest model ground within 6 miles at
 Steamboat, Snowbird, Snowmass and Highlands. That rule passed for six stations together, Highlands not among them. Leaving Jackson and A-Basin out was decided after seeing that it did worse there.
 Alta's speed is the University of Utah's (Steenburgh group, experimental: an hourly text for Mt Baldy made from the same HRRR run), which missed by 6.4 mph
-against 9.1 (research/utah_wind_product.py). Its direction stays HRRR's. Without a file for the run HRRR's speed stands in (at the station's own cell, missing
+against 9.1 (research/utah_wind_product.py), and by 5.1 against 6.8 on January to March 2026. Its direction stays HRRR's. Without a file for the run HRRR's speed stands in (at the station's own cell, missing
 by 9.1; the high one missed by 8.1), "source" says so, and the file is asked for again hourly.
   "speed", "side"  how far to trust the strength and the direction: good, fair or rough. Judgments made after seeing the results: roughly, passed clearly, passed thinly or
-                   just missed, failed; in Colorado by the fixed rule of research/PLAN.md, section 53. "tested" is whether the speed is better than rough.
+                   just missed, failed; since Dec 26 by the fixed rules of research/PLAN.md, sections 53 and 55. "tested" is whether the speed is better than rough.
 HRRR's strong hours are under-called at most places and called too often at Jackson. The wind at the summit's pressure level ran 12 to 17 mph too
 strong in Colorado. No gusts: HRRR's failed and Utah's have not been tested. The page shows the wind of Copper and Winter Park only; the maps, marked
 experimental, use all of them.
@@ -55,11 +56,11 @@ TOPS = {"copper": {"lat": 39.47523, "lon": -106.15228, "ft": 12030, "ground": 10
         "highlands": {"lat": 39.1291, "lon": -106.8769, "ft": 12383, "ground": 10942,
                       "at": (39.1169, -106.9804), "by": 0.60, "speed": "good", "side": "rough"},
         "alta": {"lat": 40.5520, "lon": -111.6567, "ft": 11481, "ground": 9986,
-                 "at": (40.5677, -111.6374), "by": 0.92, "speed": "rough", "side": "good"},
+                 "at": (40.5677, -111.6374), "by": 0.92, "speed": "good", "side": "good"},
         "snowbird": {"lat": 40.5520, "lon": -111.6567, "ft": 11481, "ground": 9986,
                      "at": (40.5274, -111.6798), "by": 1.06, "speed": "good", "side": "good"},
         "jackson": {"lat": 43.5973, "lon": -110.8713, "ft": 10444, "ground": 8921,
-                    "at": (43.5965, -110.8691), "by": 0.91, "speed": "rough", "side": "good"}}
+                    "at": (43.5965, -110.8691), "by": 0.91, "speed": "good", "side": "good"}}
 BIG = 3
 # the two whose wind the page shows: the average miss in the test, mph
 HILLS = {"CO070": {"top": "copper", "miss": 4, "at": "the weather station on top of Copper", "note": "In hours with snow, HRRR's southwest wind is drawn 45 degrees nearer south, where the station mostly had it."},
@@ -101,7 +102,7 @@ def with_utah(new, path):
     if m and m["source"] == "HRRR" and (mph := utah(dt.datetime.fromisoformat(new["run"].replace("Z", "+00:00")))):
         for h in m["hours"]:
             h["mph"] = mph.get(h["t"], h["mph"])
-        m |= {"source": "University of Utah", "speed": "fair", "tested": True}
+        m |= {"source": "University of Utah", "speed": "good", "tested": True}
     path.write_text(json.dumps(new, separators=(",", ":")), encoding="utf-8")
     return new
 

@@ -2523,7 +2523,7 @@ counts only.
      gives the Dec 21 16z NBM as Fri 3.1" + Sat 5.6" at the JHRV cell (10,247 ft), 8.7" together (mine, the sum; the
      Dec 21 brief prints only the three-morning 10.5"), so a row is possible. That is a 16z run at the Bowl's cell,
      not the 06z run the row needs. Whether the archive's NBM point is that cell was not checked.
-2. **My recommendation: log it as a shadow number first; do not adopt the card now.** Bears on the headline number
+2. **(Logged from Dec 22; closed Dec 26 2026, unread.) My recommendation: log it as a shadow number first; do not adopt the card now.** Bears on the headline number
    Aybars sees two to three days before a Jackson trip, which is when he commits. Reasons to hold the card: the brief's
    Jackson call is for the Bowl, so the card has no logged amount to move and its only effect today would be the
    version bump; the test leans toward a pass and one of two cells failed; at the Bowl the live sign has been the other
@@ -2857,7 +2857,7 @@ morning's 1 to 3" sooner. On Dec 16 it would have stayed silent and missed 7". *
 1. **Let a cold northwest day at Alta count as a named reason to go above NBM:** forecast 700 mb wind from 280 to 340 deg and -10 C or colder over the report's 24 h. No multiplier. One
    line of evidence on the existing card ("Cold NW flow, Little Cottonwood"), which stays `trusted` on its cases; this pass cannot raise any card.
 2. **Log it before the snow falls, from now on:** on each Alta morning with NBM at 1"+, the forecast wind and temperature beside NBM's call. That tests the forecast wind and v5
-   together, the two things this could not. Read at the April review, as a description.
+   together, the two things this could not. ~~Read at the April review, as a description.~~ (Reading dropped Dec 26 2026; the log goes on.)
 3. **No change for A3 or J1; W1 waits.** Neither "not shown" is evidence against a card, and neither is a reason to leave NBM.
 4. **For the next round of claims:** "NBM misses water at Alta in northwest wind at any temperature" goes on the list, judged on storms after today only.
 
@@ -2899,7 +2899,7 @@ Descriptions, written after the result; run by hand, not in the repo. They can w
 
 ### Proposals
 1. **No card and no number changes for A2 or A4.**
-2. **Look at A4 again in April:** Alta's forecast-wind log already lists NBM's call and the forecast wind direction each morning, so south-southwest mornings can be added when that reading's code is written (not built yet).
+2. **(Dropped Dec 26 2026 with the log's reading, PLAN §12.) Look at A4 again in April:** Alta's forecast-wind log already lists NBM's call and the forecast wind direction each morning, so south-southwest mornings can be added when that reading's code is written (not built yet).
    Those are storms this test never saw. As a description. A2 can't be read there: the log does not count northwest hours.
 3. **Stop drawing Alta wind claims from these winters.** What is left in them is too small to show (`IMPROVE.md`).
 
@@ -3117,7 +3117,7 @@ The flat range was tried around the ensemble's middle, not around ours, so 54 an
 **What could still be wrong.** Water only: the snow ratio adds doubt of its own, so for snow these are nearer a floor. The widths are around the ensemble's middle after a correction; if our most likely number is better than that, ours could be narrower, and nothing here shows either way. The replay is no support: its ranges held 63% a day out and 79%
 two to three days out (3"+), with a most likely that ran low. The windows are 2, 3 and 3 days long, so part of the step from days 1 to 2 to days 3 to 5 may be length; single mornings are untested. Three winters; ECMWF changed again in May 2026; 00z runs only; gauges have errors of their own.
 
-**This winter's Utah ranges** are counted, not read, until Apr 30 2027 (§16 Part 2): 4, 11 and 14 wet runs so far through mornings 2, 5 and 8, which make 2, 3 and 2 separate windows. By spring that may still be too few to say more than "grossly off".
+**This winter's Utah ranges** won't be read (§16 Part 2, dropped Dec 26 2026). Counted on Dec 22: 4, 11 and 14 wet runs so far through mornings 2, 5 and 8, which make 2, 3 and 2 separate windows. By spring that may still be too few to say more than "grossly off".
 
 **Proposal to Aybars (one; drafted Dec 22 on his "Merge and draft the rule", home now `playbook/model-trust.md` "Ranges widen with distance").** Change the range only where it was out of line: 6"+ totals first due 4 to 9 mornings out start from item 6's rule; everything else stays by judgment. Item 5 favours following the day's own spread a week out,
 but no saved product gives the spread of a total between two mornings, so the draft uses set shares; they scored worse than the day's spread there and still much better than a flat 0.50 to 1.70. **It cuts against his Dec 18 complaint that the ranges are too wide,** so the brief never quotes those ranges without the likely band and the odds.
@@ -3328,7 +3328,7 @@ reading was written. The **index** is what fell on northwest days, divided by wh
 - **The wind is what happened.** A forecaster has only a forecast, which will put some days in the wrong group.
 - **NBM was v4 in these winters.** It is v5 now.
 
-**Next.** These winters are not run again for this question. What is left is §19's Test 2, the summit itself: this winter's log on Apr 30, or sooner if the locked 2024-25 record is shared. Even there, wind direction is a description beside the result, with no verdict of its own.
+**Next.** These winters are not run again for this question. §19's Test 2, the summit itself, was dropped Dec 26 2026 (Aybars).
 
 By size of call, as printed (a description):
 
@@ -3973,7 +3973,7 @@ So the spring test's one candidate now mends both. The ratio alone is printed be
 The sentence in the app (1), and dropping the "whole days only" rule (3), are in this section's pull request (234) and take effect only if Aybars says yes to merging it.
 1. **Keep the day boxes** for storms that start up to 4 days out, with one line about whole days: "for storms starting today or tomorrow, the biggest day was right 7 of 10, 4.5 by guessing". At 2 to 3 days out it reads 6 of 10 and 4.3; at 4 days out, 7 of 10 and 5.4, on two-morning storms only. Storms of 3 or more mornings closer in read 62% (today or tomorrow) and 57% (2 to 3 days out).
 2. **Storms that start 5 or more days out:** keep the boxes and say "timing this far out is untested". Say the same of the day and night halves wherever they show.
-3. **The live 15-storm check in `IMPROVE.md` becomes a description** of NBM v5, the NWS grid and our own windows. Its "whole days only" rule goes, because 15 storms can't settle a gain this small.
+3. **(Dropped Dec 26 2026.) The live 15-storm check in `IMPROVE.md` becomes a description** of NBM v5, the NWS grid and our own windows. Its "whole days only" rule goes, because 15 storms can't settle a gain this small.
 
 **Exact run.** `research/day_timing.py score --reviewed` at c82ad80, on `research-data` `blend/asnow/` (35326fe), `climo` `data/alta_collins_daily.csv` (06f67e3) and the two private resort files. Nothing else was cut after the result.
 
@@ -4601,7 +4601,7 @@ Six winters of past forecasts, storm totals of 2 or 3 mornings, first due 3 to 8
 **Alta**
 - **A near tie by the miss, not a proven one.** The range had to stay above -5% to count as "as close"; it reaches -7.4%. It reads "not settled" with Utah's level 5% lower or higher too.
 - **On average the corrected inches are right** (0.97 of what fell, where today's start holds 0.80), but a most likely number has to sit in the middle, and there the two are about equally off, on opposite sides.
-- **Warm storms are where it fails.** At -7 C or warmer 400 m above the stake (620 totals, 37 blocks), 26% of reports beat the corrected start (16 to 38), it held 1.44 times what fell, and it missed by 25% more than today's (4 to 45). Today's start ran 1.11 times what fell there.
+- **Warm storms are where it fails.** At -7 C or warmer 400 m above the stake (620 totals, 37 blocks), 26% of reports beat the corrected start (16 to 38), it held 1.44 times what fell, and it missed by 25% more than today's (4 to 45). Today's start ran 1.11 times what fell there. That mixes in November and December, which never get the tenth (worked out after the result): from January to April 10 today's start ran 1.03 with the tenth and 0.94 without, the corrected one 1.29 (380 totals, 23 blocks); in November and December, 1.24 and 1.74 (240, 16).
 - **Without the warm storms** the reading would have been "Switch: as close" (+1.0%, -4.2 to 5.3). The rules don't allow that road: the main reading had to pass first. It is a lead, on winters now read.
 - **Averaged with NBM's own snow** (to 6 mornings out) the corrected start is a little closer, 3.6% (0.3 to 6.5), because NBM runs low at Alta and pulls both down: 64% and 57% of reports beat the two mixes. That was version 4 of NBM; today's is 5.
 - **It is the American that the correction hurts** (6.2% more miss, 0.8 to 12.2); the European alone gains by it (7.5%, 0.6 to 13.2), as its raw water runs far short.
@@ -5102,4 +5102,83 @@ They were the storm with the most snow at Copper in mostly southwest wind, and t
 - **The strong hours are undersold at Snowmass:** the page has 12 of the 290 hours measured at 25+ mph, so it almost never says strong there, and one factor can't mend that. Elsewhere it has 65 to 91% of them at the page's factors; A-Basin and Highlands fall to 71% and 28% with the new ones, the price of far fewer false ones (1,475 and 736 hours said 25+, then 778 and 244).
 - **From mid-morning to 4 pm the maps still blow too hard at Copper** (1.18 on all days, 1.26 in storms). A separate daytime factor cut the storm miss by 8%, under the bar.
 
-**Limits.** HRRR chose the storm hours, so storms it missed aren't here. Berthoud Pass lost 39 storm days, windier ones by the page (32 mph against 25), Highlands 62 and Snowmass 37. A-Basin's and Highlands' stations are the ones the new factors are for, so a good score says the wind is right at the station. The turn has hard edges: a wind that swings from 247 to 248 degrees jumps 46 on the page. Alta, Snowbird and Jackson were not read. After the change, hours an earlier run already gave keep the old wind until the evening.
+**Limits.** HRRR chose the storm hours, so storms it missed aren't here. Berthoud Pass lost 39 storm days, windier ones by the page (32 mph against 25), Highlands 62 and Snowmass 37. A-Basin's and Highlands' stations are the ones the new factors are for, so a good score says the wind is right at the station. The turn has hard edges: a wind that swings from 247 to 248 degrees jumps 46 on the page. Alta, Snowbird and Jackson: the next section. After the change, hours an earlier run already gave keep the old wind until the evening.
+
+## The same at Alta, Snowbird and Jackson (PLAN §55; Dec 26 2026)
+
+**What it changes for Aybars.** The maps' wind held up at all three on six winters of past storms, so nothing about where they send him changes. How hard it blows on top was called a rough guess at Jackson, and at Alta on days without the University of Utah's forecast. That caution can go, and the maps can then give mph there. **It grades the wind at one station on top, not where the snow lands.**
+
+Rules and code reviewed twice before anything was read (c5cb03c3 to 1cb1aa95), read once. Measured: Mt Baldy, Hidden Peak and the top of the tram, every second hour, from NOAA's archive (2,949 of its hourly files; 27 were missing). Storms, forecast and bars as in the section above.
+
+| | Alta (HRRR, the stand-in) | Snowbird | Jackson |
+|---|---|---|---|
+| Storm days / spells | 213 / 80 | 218 / 80 | 251 / 80 |
+| Page over measured (90%) | 1.05 (1.02 to 1.08) | 0.94 (0.91 to 0.97) | 1.10 (1.07 to 1.12) |
+| Miss an hour, against the station's usual | 6.8 mph, 13% less | 8.1, 27% less | 5.7, 11% less |
+| The storm's word right (light, windy, strong) | 123 | 158 | 178 |
+| A factor from the other winters' storms | no help (2% less miss) | no help (1%) | no help (8%, the bar is 10%) |
+| Side right within 45 degrees (90%) | 97% (96 to 98) | 90% (88 to 92) | 96% (95 to 97) |
+| Storms with the side 90 or more off | 1 | 3 | 1 |
+
+Dropping every calm hour as iced changes no verdict. Snowbird read at Hidden Peak's own cell is worse (9.7 mph against 8.1), so the high cell stands. No side of the wind is wrong often enough to be turned: the lowest is Snowbird's southwest, right in 77% of 315 hours.
+
+**Utah's own forecast at Mt Baldy,** which the maps use for Alta's strength when it is there: 367 hours on 89 days of January to March 2026, size 0.98 (0.94 to 1.04), miss 5.1 mph. HRRR with a factor from the other winters misses by 6.8, the station's usual by 7.2. It stays. It was trained on this station, perhaps on these months too, so part of that lead may be memory.
+
+**By the rules** (`pipeline/app_wind.py`): strength "good" at Jackson and for Alta's stand-in (both rough), and with Utah's forecast (fair). Snowbird keeps good, and direction stays good at all three.
+
+**Weak spots, printed and deciding nothing**
+- **Strong hours are still undersold in Utah.** Of the hours measured at 25+ mph the page has 257 of 415 at Alta (Utah's own forecast 38 of 88) and 539 of 730 at Snowbird; Jackson 373 of 486. When the maps say "windy" for a storm at Alta or Snowbird it was strong in 27 of 124 and 20 of 92.
+- **Jackson runs a little strong,** most of all while lifts run on storm days: 17% over. It called 107 storms strong and 57 of those were. A factor of 0.83 would have been right on 191 storms' words against 178. It fell short of the 10% bar, so 0.91 stays; a case for it needs new days, not a second reading of these.
+
+**Limits.** HRRR chose the storm hours. 13, 8 and 12 storm days were lost for want of readings. Every second hour only, and lift hours of storm days only (at Alta also every day of January to March 2026). Mt Baldy reports once an hour and the tram four times, so their misses are not to be ranked. Alta and Snowbird share their storms.
+
+## Past storms on each version of our method (PLAN §51; Dec 26 2026)
+
+**For Aybars: nothing changes in a forecast today.** You asked to be able to go back and regrade past storms when the method changes. This is that table, for our computed storm total at Alta and Jackson. The next time a change to that number is put to you, the ask can say how past storms came out on it.
+**At Alta, the tenth we added from January reads "Closer on past storms". Starting from the 15-day chart reads "No clear difference".** Jackson's number has been the same in every version.
+
+Six winters, 2020-21 to 2025-26: totals of 2 or 3 mornings, first due 3 to 8 days out, inches at the Collins stake and Rendezvous Bowl. A total counts when its two raw forecasts average 6"+, so every version is graded on the same ones. "Storms" are the most that can be picked at least five days apart; many totals share one. Rules and code were reviewed and fixed before the one run (a697e8f). In brackets: 95%, for these winters only.
+- **plain:** the middle of Utah's two lines, standing in for everything up to `m12`.
+- **`m13`:** at Alta a tenth more from January 1 to April 10.
+- **`m14`,** the newest: at Alta the middle of the 15-day chart's two averages, but in warm storms.
+
+**The three readings, Alta** (3,962 totals, 131 storms)
+
+| | Reading | Average miss, newer less older | Winters closer | Another number on |
+|---|---|---|---|---|
+| **`m13` against plain** | **Closer on past storms** | -0.26" (-0.40 to -0.12) | 5 of 6 | 2,924 totals, 92 storms |
+| **`m14` against `m13`** | **No clear difference** | -0.04" (-0.36 to +0.30) | 3 of 6 | 3,634, 126 |
+| **`m14` against plain** | **No clear difference** | -0.30" (-0.73 to +0.14) | 4 of 6 | 3,791, 128 |
+
+- **"Closer" is not proof: the rule was chosen on these winters.** It is a quarter of an inch on a 7" miss. On invented reports a word came up about 1 time in 6 with nothing behind it, and a real change the size of the tenth got its word about 1 time in 7. So it is a lean, not a finding, and lifts no rule card.
+- **"No clear difference" doesn't clear the chart's start:** on invented reports a change as big as the tenth gets this 4 times in 5, and one as big as the chart's start about half the time or more.
+
+**All storms, by version** (everything from here on is a description)
+
+| | Totals / storms | Average miss | Forecast over what fell | Inside the range | Over the top | 12"+, said / came | Totals with a range |
+|---|---|---|---|---|---|---|---|
+| **Alta**, plain | 3,962 / 131 | 7.37" | 0.75 | 73% | 17% | 43% / 57% | 3,245 |
+| **Alta**, `m13` | 3,962 / 131 | 7.11" | 0.81 | 74% | 15% | 46% / 57% | 3,245 |
+| **Alta**, `m14` | 3,962 / 131 | 7.07" | 0.96 | 76% | 10% | 54% / 57% | 3,245 |
+| **Jackson**, all versions | 3,262 / 125 | 5.65" | 0.82 | 84% | 10% | 38% / 46% | 2,669 |
+
+- **At Alta the two changes mostly moved the level, not the miss.** Together they took the forecast from 0.75 to 0.96 of what fell, and the odds of 12"+ from 43% to 54%, where 57% came. The average miss barely moved, 7.37" to 7.07". So the number is nearer to right on average, and about as far off as before on a typical storm. The range follows it up: fewer reports over the top (17% to 10%), more under the bottom (10% to 14%), and 73% to 76% inside.
+- **With no floor on size it looks the same** (9,092 totals, 175 storms): 0.75, 0.80 and 0.93 of what fell; miss 4.40", 4.29" and 4.28". `m13` against plain is -0.11" (-0.18 to -0.05), `m14` against `m13` -0.01" (-0.15 to +0.15).
+- **Storms called at 12"+** (1,947, 98): 0.76, 0.82 and 0.97 of what fell; miss 8.46", 8.02" and 7.94". `m14` against `m13` is -0.08" (-0.63 to +0.52).
+- **In warm storms at Alta neither change made the miss smaller** (-7 C or warmer 400 m above the stake by the model's own temperature; 555, 41). Plain ran 1.04 times what fell, `m13` 1.10, `m14` 1.22, and the miss went 5.46", 5.49", 5.77". `m14` is meant to go back to `m13` in them, but it reads the temperature back from the chart, and that calls only 307 of the 555 warm. `m14` against `m13` is +0.28" (-0.12 to +0.68), not clear of 0.
+  - *January 1 to April 10* (346, 26): 0.94, 1.03 and 1.16 times what fell; `m14` against `m13` +0.15" (-0.35 to +0.57). The tenth didn't shrink the miss here (+0.05", -0.35 to +0.39).
+  - *November and December* (209, 16): already 1.24 on plain and `m13`, 1.34 on `m14`; +0.48" (-0.03 to +1.26), closer in 1 of the 4 winters it changed, on 11 storms. Few storms.
+- **The rest at Alta** (3,407, 122): 0.72, 0.78 and 0.93 of what fell; miss 7.69", 7.38" and 7.29".
+- **Jackson is unchanged and holds 0.82 of what fell:** 0.81 outside warm storms (3,057, 123), 1.06 in them (205, 23), 0.85 at 12"+ called (767, 63).
+
+**No change is proposed.** What looks off is already on a list:
+- *Warm storms at Alta:* the chart's start is graded on this winter's own runs from Apr 30 2027 (`TODO.md`; PLAN §46), and the chart's warm-storm inches after that (`IMPROVE.md`, "The 15-day chart's inches at Alta run high in warm storms"). Neither looks at November and December apart, and no check does. In a call, the chart's start can't touch those months before next November: it begins with storms due January 4.
+- *Jackson's low level:* the same Apr 30 line grades a start there that is a tenth higher and leans with temperature. §46 tried it on older winters, and most of its gain went away.
+
+**What this can't say**
+- **The newest version is flattered.** The tenth, the chart's start and the warm-storm line were all chosen on these six winters, and the range widths and Alta's bend were fitted on some of them.
+- **The computed number only, not our calls.** What Claude's judgment adds can't be rerun, and no logged call is regraded.
+- **Which totals count leans on the chart at Alta,** which runs higher than Utah there. That tilts against `m14`, and a storm neither forecast saw is left out.
+- Utah's past lines are rebuilt, not the real ones. Colorado and the next morning's number aren't covered. This winter's storms are locked until the Apr 30 reads are done.
+
+Table: `research-data`, `our-start/regrade.md`. Scripts: `research/regrade.py`, `pipeline/test_regrade.py`.
