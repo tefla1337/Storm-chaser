@@ -185,6 +185,17 @@ revised after review, all before any real row was scored under it. It replaces t
   Missed update: check_freshness.py and the page's note read the date in live/overview.md's "## Overall" heading. The morning one is due by 1 pm MT, the
     afternoon one ("(date, afternoon)") by 8 pm. The scorecard lists each one missed, or later than 11:30 am or 7:00 pm.
 
+What is left of a storm (Dec 26 2026). While a storm falls and mornings of its call are left, each update logs an ordinary system row for those alone:
+snow_from = the first morning not yet reported, snow_to = the call's last. The app shows it as what is still to come (app_data.rests()). It never takes the
+place of the call made before the storm:
+  - Final call: only a row issued before the storm's first morning that covers all of it can be one, so the call stays. If the storm grew and the later row
+    runs past the call's last morning, that row is left out of the grouping, also when it starts on the call's own first morning. Without that it would widen
+    the storm and leave it with no final call at all. Rows issued from REST_FROM only, so no final call already printed changed.
+    Water windows go the same way, unless the call's water days start on its issue day: then it is no final call for water with or without a later row.
+  - Standing forecast: it shares its mornings with the graded call, so it is listed as that and not graded. The mornings a storm gained still need a row of
+    their own. Only where the call was logged after its cutoff, and so has no grade, is the later row graded, on its own mornings.
+  - Rows issued before STANDING_START also count one by one under "every row", the call and each later row on its own mornings, as they always have.
+
 Moved away from NBM (Aybars, Dec 22 2026: DECISIONS.md; fixed before any real row was split by it). Does moving our most
 likely off the NBM's land closer to the report? Snow only.
   Rows: the snow table's "Us vs NBM" pairs on "every row", nothing else: counted system rows (own range and mornings, every
@@ -1018,6 +1029,7 @@ SHADOW_ROWS = 20                         # no value under it (the reading rule)
 SHADOW_LAST_READ = dt.date(2027, 4, 30)
 SHADOW_SEED, SHADOW_BOOT = 20261221, 10000
 # Decision log (header, "Decision log"): what he decided, never an amount.
+REST_FROM = dt.date(2026, 12, 26)         # rows issued from here that outlast the storm they fell in don't widen it (header, "What is left of a storm")
 STANDING_START = None                    # MT day of the first graded 7 pm cutoff, or None: off (header, "Standing forecast")
 UPDATE_RUNS = ("am", "pm", "5am")        # writer runs of the two updates and the early check
 FIVE_RUN = "5am"
@@ -1690,9 +1702,12 @@ def final_calls(xs, a, b, until=None):
     that covers the whole storm. A storm with only narrower or mid-storm updates has none and is left
     out of the final-call rate (ChatGPT review of PR 6: a Dec 14 update for Dec 15-16 must not stand in
     for a Dec 14-16 storm). A row with "usable" False still belongs to its storm but can't be the final call (header,
-    "Water final call"). until: leave out storms whose first day is later (header, "Standing forecast", Start)."""
+    "Water final call"). A row for what is left of a falling storm that also runs past its end neither widens it nor joins it to the next (header,
+    "What is left of a storm"). until: leave out storms whose first day is later (header, "Standing forecast", Start)."""
     storms, finals = [], []
-    for s in storms_of(xs, a, b):
+    same = lambda x, y: (x["site"], x.get("source") or "system") == (y["site"], y.get("source") or "system")   # noqa: E731
+    grew = lambda x: d(x["issued"]) >= REST_FROM and any(same(x, y) and d(y["issued"]) < y[a] <= d(x["issued"]) and y[a] <= x[a] <= y[b] < x[b] for y in xs)   # noqa: E731
+    for s in storms_of([x for x in xs if not grew(x)], a, b):
         lo, hi = min(x[a] for x in s), max(x[b] for x in s)
         whole = [x for x in s if x[a] == lo and x[b] == hi and d(x["issued"]) < lo]
         ok = [x for x in whole if x.get("usable", True)]
@@ -2546,9 +2561,9 @@ def no_grade(rows, now):
 
 
 def shown(u, r):
-    """(the numbers a saved update shows for exactly a row's mornings, the cards that share one), added mornings (app_data.our_calls) included."""
+    """(the numbers a saved update shows for exactly a row's mornings, the cards that share one), added mornings and what is left of a storm (app_data.our_calls) included."""
     w = tuple(x.isoformat() for x in snow_window(r)[:2])
-    cards = [c for k in (u.get("calls") or {}).get(r["site"], []) for c in (k, *k.get("added", []))]
+    cards = [c for k in (u.get("calls") or {}).get(r["site"], []) for c in (k, *k.get("added", []), k.get("rest")) if c]
     return [c["ml"] for c in cards if (c["first"], c["last"]) == w], [c for c in cards if share_morning((c["first"], c["last"]), w)]
 
 
