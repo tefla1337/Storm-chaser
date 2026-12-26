@@ -246,7 +246,7 @@ def tests(src, sets, winters, lines=None, deal=None):
         whole = lambda y: from_mean(y / np.nanmean(y))[:, None]  # noqa: E731
         early, late, rest, so_far = season(a, dec15, mar1), season(a, mar1, apr16), season(a, dec15, apr16), season(known[p], at(winters, 11, 1), dec15)
         inside = {k: np.array([np.nanmean(v) if np.isfinite(v).any() else np.nan for v in H[:, s]])[:, None] for k, s in (("early", slice(0, 62)), ("late", slice(75, 108)), ("rest", slice(0, 108)))}
-        for name, x, y, h in (("El Nino, Dec 15 to Feb", enso, early, "early"), ("El Nino, Mar to Apr 15", enso, late, "late"), ("PDO beyond El Nino", less(S[:, 1]), less(rest / np.nanmean(rest)), "rest"), ("Winter so far", from_mean(so_far), rest, "rest")):
+        for name, x, y, h in (("El Nino, Dec 15 to Feb", enso, early, "early"), ("El Nino, Mar to Apr 15", enso, late, "late"), ("PDO beyond El Nino", less(S[:, 1]), less(rest / np.nanmean(rest)), "rest"), ("Winter so far", from_mean(so_far / np.nanmean(so_far)), rest, "rest")):
             out.append(dict(signal=name, place=p, x=[x[:, None]], y=y[:, None] if name.startswith("PDO") else whole(y), H=inside[h]))
         y = share(W)
         out.append(dict(signal="MJO", place=p, x=[from_mean(tele["rmm1"]), from_mean(tele["rmm2"])], y=y, H=H))
@@ -475,7 +475,7 @@ def together(ts, say):
 
 def longer(new, old, say):
     """The autumn signals on all 76 winters, each set beside its own gauge's usual: the most the record can say about them. Read after, and never instead of, the check on the older winters alone."""
-    say("\n## The autumn signals on all 76 winters, 1950-51 to 2025-26\n\n| Signal | Place | Correlation | p alone | Odds, high / low third | Gap (95% range) | Reads |\n|---|---|---|---|---|---|---|")
+    say("\n## The autumn signals on all 76 winters, 1950-51 to 2025-26\n\n| Signal | Place | Correlation | p alone | High / low third (odds, or F) | Gap (95% range) | Reads |\n|---|---|---|---|---|---|---|")
     ts = []
     for a in new:
         if a["y"].shape[1] == 1:
