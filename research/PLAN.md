@@ -2962,6 +2962,78 @@ The guard's line is fitted by squares and scored by plain miss, the usual shortc
 **Order of work.** (1) `run_archive.py`: the pull and a coverage page, counts only, with the check against ECMWF's files. (2) `run_score.py`, tested on invented data: a planted better newest run is found, a planted better average is found, runs that are
 all alike read "about the same", swapping sides flips the sign, a factor never uses its own winter, a storm's vote never looks ahead. (3) These rules and both scripts reviewed; then one run and one reading in `research/backtest.md`. One PR.
 
+## 35. When is a storm good enough to spend a chase on, and when is it better to wait? (rules fixed Dec 25 2026, evening MT, before any trip was ranked or any bar computed)
+
+**Why.** Aybars, Dec 25: 2 to 3 chases a season, some dates gone for other reasons; what is worth chasing in a record Alta year differs from a lean one like 2025-26, "and obviously we can't know that until we get to the end of the season"; and the best conditions
+sometimes came in another cycle "that looked good, but I just had prioritized the bigger, flashier one". **Gate:** what an update or a chat says about spending or saving a chase on any Tier 1 or Tier 2 candidate; the next is always the next WATCH. It makes no call on a storm now in the forecast.
+**Two standing lines this touches** (`DECISIONS.md`): no "chance it's the season's best" (Dec 11), so none is computed; and no fixed trip bar, "contextually, in a conversational way" (Dec 17), so whatever comes out is a number to talk with, never a pass mark.
+
+**Seen before the rules were fixed.** The climatology page and the resort rarity table (`RARITY.md` §5), whose Alta 3-day cuts are 30, 41 and 52"; the case files, Aybars's own chases among them; §14's and §21's results on the same forecasts (past day 8 the averages held up); and a first count from another thread, unchecked: Alta
+got 24" in four days about 8 times a winter in the last seven, each with two or more lighter storms after Jan 3. From the records themselves, only days on file and how many trips a winter there are (8 to 14).
+
+**Data: 22 winters at both places, not six.** The rarity table's six winters come from the resorts' private record. Two public records are far longer: Alta's Collins stake by day since 2004-05 (`climo`), and Rendezvous Bowl since 1975 (`research-data`). So the winters are **2004-05 to 2025-26**, `private/` is not used, and inches are
+the stake's and the Bowl's, not the resorts' headlines. Alta's row is the day the snow fell, so its report is the next morning's (`clocks/CLOCKS.md`); before 2019-20 it lists snowy days only and an unlisted day counts as 0, as the climatology lane does. Past forecasts: §21's daily ensembles, six winters.
+
+**Terms**
+- **Trip:** three report mornings in a row at one place, the 3-day window of `RARITY.md` §5; its **size** is their snow. Each morning from Dec 15 to Apr 10 offers the better of Alta and Jackson. The winter's trips are the mornings with nothing bigger within four days either side, so two trips start five or more days apart.
+  (The rarity table ranks the whole winter at once; this looks only four days each way, because a chase is called before the winter is over.)
+- **Worth:** inches above 12. A foot in three days is about what he can find on day trips in Colorado, and an unspent chase is worth nothing. Counted other ways beside it: every inch, only inches above 20, nothing more past 40 (his range is 20 to 40"), each place alone, this winter's open dates, one trip of five mornings.
+- **Bar:** the size at which taking this trip and saving the chase came out even, on average, in the *other* winters: the best average from the next morning on with the chase kept, less the best average with one fewer. It depends on the date and the chases left, and on nothing that hasn't happened yet. No winter ever sets its own bar.
+
+**1. Which way of choosing gets the most? (the verdict; 2 chases is the main reading, 1 and 3 beside it)**
+Sizes are taken as known when a trip comes up, which flatters every way alike; question 4 takes that away.
+
+| Way | Rule |
+|---|---|
+| Falling bar | The bar above |
+| One fixed bar | The one size, in whole inches, that earned most in the other winters |
+| First good one | The first trips of 20"+ |
+| Beat the winter so far | Bigger than anything since Nov 15 at either place; from Mar 16, any 20"+ |
+| Falling bar, moved by the winter so far | From Jan 1, times half of (1 + snow since Nov 1 over usual), kept within 0.75 and 1.25 |
+| Falling bar, told the winter's total | The same, but told on Dec 15 how the winter ends: **the most any long-range outlook of the winter's size could add, used this way** |
+| Beside | The best in hindsight, and dates picked blind |
+
+Words, by the falling bar's lead in worth a winter (95%, whole winters redrawn, 10,000 times): clear of 0 over both the first good one and one fixed bar, **"The falling bar is better"**; over the first good one only, **"Waiting is better than taking the first good one; a bar that falls is not shown better than one fixed bar"**; else **"Not shown"**.
+
+**2. Does the winter so far say what is still ahead?** Rank correlation of snow since Nov 1 (over usual) with the worth of the two best trips still ahead, on Feb 1 (main), Jan 1 and Mar 1. Range above 0: **"Tells something"**; below: **"Points the other way"**; else **"Not shown"**, said with the top of the range. Beside it, Rendezvous Bowl alone over
+every winter with 95% of its days since 1975, snow since Dec 1. **It is worth using only if** the moved bar also beats the plain one with its range clear of 0. A table of the leanest, middle and snowiest winters says how much a winter's size mattered in hindsight.
+
+**3. A decent storm close by, a bigger one behind it.** Six winters of 00z runs, both ensembles weighed alike, in inches: the water times stake inches over forecast water, by place, ensemble and stretch of days, from the era's other two winters. An episode: the best trip starting 3 to 5 days off is 12"+ and the best starting 8 to 12 days off is a quarter bigger or
+more. The first such day counts, then ten days are skipped. What fell: the best three mornings at the named place starting within a day of the named one, both read alike. Which brought more (ties half; 95%, episodes redrawn): range above half, **"The later, bigger one usually won"**; below, **"The nearer one usually won"**; else **"Not decided"**.
+Under 20 episodes, counts only. Beside it, the later one if he may still change place and move two days, since he would have the time.
+
+**4. When the size is only a forecast** (description). How calls 3 days before the first morning turned out, by size. Then the 22 winters again with each trip's size known only through a call, drawn from the 40 past days that turned out most like it (20 copies a winter), read as the snow such a call brought on average, and paid in what fell. **Those bars are the ones to
+use**, because a forecast is all he has. And the six winters day by day as they would have gone, two chases, beside what each winter's best trips were.
+
+**5. The smaller storms** (description). How often the winter's best light-snow trip at Alta was outside its three biggest, and how small a trip has to be before it can be left out of sight. "Light" is the climatology lane's measure, a stand-in: **§34 owns the measure of how a storm skied**, and this question is run again on its list when it exists.
+
+**6. His three out-of-state chases on file** (description): each trip's best three mornings, how many of that winter's trips were as big, and the bar that day. Aspen, Feb 2026, has no public record.
+
+**7. This winter's table:** the bar by date and chases left, from all 22 winters on his open dates (`live/season-2026-27.md`; the February SLC trip is not a chase and its dates are out), and how many trips of each size were still to come. No storm now in the forecast is set beside it here.
+
+**What a result can do.** One proposal to Aybars: a line in the words at WATCH or higher on a Tier 1 or 2 trip, saying what a saved chase has been worth from that date. On "Not shown" the still-to-come counts may be offered as context, and no bar. `pipeline/SCAN.md` and `app/` belong to other threads, which get the finding, not an edit.
+
+**What it can see** (`tries`: 60 sets of 22 invented winters a line, storms about every six days).
+
+| Spread of a winter-long factor on storm size | "Tells something" on Feb 1 | Moving the bar by the winter so far: gain, range clear of 0 | Told the total: gain | Falling bar called better than the first good one / than both |
+|---|---|---|---|---|
+| None | 3% | -0.6, 3% | +0.7 | 100% / 47% |
+| 15% | 33% | +0.3, 2% | +1.8 | 100% / 63% |
+| 30% | 93% | +1.9, 27% | +3.3 | 83% / 53% |
+
+So 22 winters can show that waiting pays and that a strong winter-long factor exists. They miss a mild one two times in three, and often can't tell a falling bar from one fixed bar, or show that moving it helps, when it does. "Not shown" there means just that.
+
+**Weak spots.**
+- Snow only. Wind, warmth, closed terrain and roads, his actual complaints, are not here; the bar is for a storm that has already passed those checks.
+- An inch at Alta counts as an inch at Jackson, and December's thin base and April's sun are ignored. The Bowl's day ends about 11 am and Alta's at 4 am (§12), so the two are not the same 24 hours.
+- Trips run one after another here. In life two storms can stand in the forecast at once (question 3), and a chase can be stretched.
+- The forecasts are ensemble averages three days out, not our own number. In question 4 the misses of neighboring trips are drawn apart from each other.
+- Question 2 counts trips after a date and snow before it, so one storm across the date touches both; the three days between a call and its first morning keep most of that out.
+- The bars rest on 22 winters that all count alike, 2004-05 as much as last year.
+
+**Built in** `research/chase_bar.py`: `counts` (never an amount), `tries`, `score` and `bars`, which refuse without `--reviewed`. Tests: `pipeline/test_chase_bar.py`, invented data: a known best rule is found, later snow never changes an earlier choice, a winter never sets its own bar, forecasts land on the right mornings.
+**Order of work:** (1) these rules and the code reviewed by a second model; (2) one run; (3) the reading, `research/backtest.md`, "When is a storm good enough to spend a chase on?", checked by the reviewer. One PR.
+
 ## Order
 1. Done Dec 15: the archive probe; the Rendezvous Bowl record; the first extraction sample (result and next
    step on `research-data`, `extraction-sample/RESULT.md`); the Hours fill, which mostly failed
@@ -2992,3 +3064,4 @@ all alike read "about the same", swapping sides flips the sign, a factor never u
 23. Done Dec 25: §30's measure of how much snow a warm, wet storm makes at Alta (`research/backtest.md`, "How much snow a warm, wet storm makes at Alta"); a note for the Alta site file, a trial card tried in a dry run and dropped (PR 237).
 24. Added Dec 25: §31's rules for the Jan 3 short-range review; read that day (`TODO.md`).
 25. Done Dec 26: §32's test of the newest European run against the average of the last three (`research/backtest.md`, "Is the newest European run closer than the average of the last three?"); no rule came of it.
+26. Added Dec 25: §35's test of when a storm is good enough to spend a chase on (rules and code reviewed first, then one run).
