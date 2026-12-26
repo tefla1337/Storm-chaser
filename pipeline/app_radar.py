@@ -20,7 +20,7 @@ as often as their share of members, and a day that stood out was a lean. TESTED 
 ONE is the same for the European single run's 9 km grid at the resorts' points: gauge over model, December to March of those three winters, from
 Open-Meteo's stitched record of it (the first hours of each run; by winter 2.22, 2.16, 2.04 at Alta, 1.21, 1.21, 1.31 at Jackson). At longer
 leads, two winters (2024-25, 2025-26) of whole runs at the gauges gave 1.87, 2.09 and 2.33 at Alta and 1.28, 1.30 and 1.43 at Jackson for days 1 to 2, 3 to 4 and 6 to 8 (research/backtest.md, "Is the newest
-European run closer"); by winter Alta ran 1.67 to 2.73. The total snow map's colors show that run as it comes; its table gives this number beside, for every run it keeps (raise_map).
+European run closer"); by winter Alta ran 1.67 to 2.73. The total snow map shows that run as it comes, at Kuchera's ratio and with no resort numbers (research/PLAN.md section 39).
 How it did at days 6 to 8, on the winters the factors come from (both ensembles averaged, gauge water at 13.5 to 1): when this many members had
   18"+ in three days at Alta      3, 16, 33, 50, 76%    it came 3, 19, 46, 49, 78% of the time (measured snow is softer: 64% at the top, 10% at 16)
   12"+ in three days at Jackson   3, 17, 32, 48, 71%    it came 7, 20, 34, 48, 84%
@@ -169,21 +169,6 @@ def single(maps):
         return None
 
 
-def raise_map(maps):
-    """Puts raised() into every total snow file the page keeps, fourth in each of a resort's rows [Utah, Kuchera, water], for the map's table.
-    Every build works it out again, so a changed factor never splits the runs."""
-    for f in [maps / "total.json", *(maps / "runs").glob("*/total.json")]:
-        try:
-            j = json.loads(f.read_text())
-            for c in PLACES:
-                up = raised(j, c)
-                j["sites"][c] = [[*row[:3], round(float(up[x["h"] // EVERY]), 2)] for row, x in zip(j["sites"][c], j["frames"], strict=True)]
-        except (OSError, ValueError, KeyError) as e:           # the map still has its own numbers
-            print(f"::warning::{f.name} of {f.parent.name} was not raised: {type(e).__name__}: {e}")
-            continue
-        f.write_text(json.dumps(j, separators=(",", ":")))
-
-
 def restate(j):
     """A held file's runs and water at today's WATER, TRIM and BEND, so a changed factor can't look like a trend. Its own are its "raised", "trim" and "bend" (none before Dec 25 2026), which the next save replaces."""
     import numpy as np
@@ -225,7 +210,6 @@ def radar(maps, now):
     water = {n: {r: water[n][r] for r in v} for n, v in runs.items()}
     f.write_text(json.dumps({"made": am.iso(now), "places": {c: {k: p[k] for k in ("usual",)} for c, p in PLACES.items()},
                              "raised": {c: WATER[c] | {"European deterministic": ONE[c]} for c in PLACES}, "trim": TRIM, "bend": bent(), "members": MEMBERS, "runs": runs, "water": water, "single": single(maps)}, separators=(",", ":")))
-    raise_map(maps)
     return bad
 
 
