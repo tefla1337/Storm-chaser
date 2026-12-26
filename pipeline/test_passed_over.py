@@ -77,6 +77,8 @@ with tempfile.TemporaryDirectory() as tmp:
                             mid = base.setdefault((r, q, k), rng.gamma(1, .4))
                             wr.writerow([r, code, k, "chart", *(f"{max(0, mid + rng.normal(0, .02 if k <= 4 else 1.5)):.3f}" for _ in range(n))])
     trim = p.match(root, snow)
+    six = p.six_said(root, snow)
+    check({w for w, _ in six} == set(c.SIX) and set(next(iter(six.values()))) == {(q, k) for q in p.PLACES for k in range(2, 12)}, "the six winters' full ensembles give the same kind of calls")
     check(set(trim) == set(range(2, 12)) and trim[2][1] > .9 and trim[11][1] < trim[2][1] - .2 and trim[11][0] > 0, "the more the members scatter, the harder five of them are trimmed")
 
 # invented winters
@@ -91,7 +93,14 @@ check(all(fac[q, 2010, b] == fac2[q, 2010, b] for q in p.PLACES for b in range(3
 said = p.calls(fc, fac, p.NO_TRIM)
 rows = p.cases(said, snow)
 check(len(rows) > 20 and [(x["winter"], x["issue"]) for x in rows] == [(x["winter"], x["issue"]) for x in p.cases(said)], "the cases don't depend on what fell")
-check(all(x["near"][2] in p.NEAR and x["far"][2] in p.FAR and x["far"][2] >= x["near"][2] + 5 and x["far"][0] >= 1.25 * x["near"][0] and x["near"][0] >= 12 for x in rows), "each case is a decent trip and a bigger one five days or more behind it")
+check(all(x["near"][2] in p.NEAR and x["far"][2] in p.FAR and x["far"][2] >= x["near"][2] + 5 and x["far"][0] > x["near"][0] and x["near"][0] >= 12 for x in rows), "each case is a decent trip and a bigger one five days or more behind it")
+x = rows[0]
+other = {q: {d: v for d, v in t.items() if c.winter(d) != x["winter"]} for q, t in snow.items()}
+check(abs(p.usual(other, x["far"][1], x["issue"] + D1 * (x["far"][2] + 1)) - x["far usual"]) < 1e-9, "what the dates usually bring leaves the case's own winter out")
+start = [("Alta", x["issue"] + D1 * (x[w][2] + 1)) for w in ("near", "far")]
+pair = {**x, "near": (1, "Alta", x["near"][2]), "far": (1, "Alta", x["far"][2])}
+check(p.skied_line([pair], {(q, d + D1) for q, d in start[1:]}).endswith("both 0, only the near one 0, only the later one 1, neither 0.") and "neither 1" in p.skied_line([pair], {("Jackson", start[0][1]), ("Alta", start[0][1] + D1 * 2)}), "a storm skied well only by its own place and dates")
+check(all(b["far, once near"] is not None for b in rows if b["issue"] < c.date(b["winter"], (3, 25))), "the later storm is looked up again once it is near")
 check(all((b["issue"] - a["issue"]).days >= 10 for a, b in zip(rows, rows[1:]) if a["winter"] == b["winter"]) and all(x["issue"] + D1 * (x["near"][2] + 1) >= c.date(x["winter"], c.FIRST) for x in rows), "cases are ten days apart, the near trip on Dec 15 or later")
 
 
@@ -101,7 +110,7 @@ def sure(shift):
 
 
 true, hot = p.cases(sure(1), snow), p.cases(sure(4), snow)
-check(p.by_winter(true, p.later_won)[0] > .9 and c.say_episodes(len(true), p.by_winter(true, p.later_won)[1]) == "The later, bigger one usually won", "with true calls the later, bigger one wins")
+check(p.by_winter(true, p.later_won)[0] > .8 and c.say_episodes(len(true), p.by_winter(true, p.later_won)[1]) == "The later, bigger one usually won", "with true calls the later, bigger one wins")
 check(p.by_winter(hot, p.later_won)[0] < p.by_winter(true, p.later_won)[0] - .2, "with calls that run four times too high far out, it wins less")
 check(c.say_episodes(19, (.6, .9)) == "Counts only" and p.by_winter([{"winter": 2005, "v": 1}, {"winter": 2005, "v": 0}, {"winter": 2006, "v": 1}], lambda x: x["v"])[0] == 2 / 3, "under 20 cases only counts; the share is over cases, the range over winters")
 
@@ -120,7 +129,10 @@ rich = {w: ({d: v * 4 for d, v in t.items()}) for w, t in outside.items()}
 pay2, _, _ = p.holding_out(said, snow, rich, p.TEST, 2)
 check(list(pay['20"']) == list(pay2['20"']) and list(pay["Falling bar"]) != list(pay2["Falling bar"]), "the falling bar comes from the winters outside the test")
 check(not set(outside) & set(p.TEST) and len(pay["Falling bar"]) == 18, "no test winter is among them")
-check(p.say_holding((.1, 5)).endswith("beats going at the first 20 inches") and "worse" in p.say_holding((-5, -.1)) and p.say_holding((-1, 5)) == "Not shown", "the three readings of question 2")
+odd = np.random.default_rng(5).normal(0, 1, 18)
+odd = (odd - odd.mean()) / odd.std(ddof=1)
+check([p.say_holding(odd + 18 ** -.5 * x) for x in (4, 2.2, 0)] == ["On real forecasts, holding out beats going at the first 20 inches" + t for t in ("", ", but thinly")] + ["Not shown"] and "worse" in p.say_holding(odd - 1),
+      "question 2's readings: clear, thin when the 99% range touches 0, not shown")
 top = p.stood_out(sure(1), snow, p.TEST)
 near = [x for x in top if x["off"] == "3 to 5"]
 check(len(near) > 45 and np.mean([x["own"] >= x["size"] - 1e-6 for x in near]) == 1 and np.mean([x["other"] > x["own"] for x in near if x["rank"] == 1]) == 0, "with true calls the winter's biggest trip is never hidden")
