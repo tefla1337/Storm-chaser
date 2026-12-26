@@ -23,6 +23,7 @@ item when it's done (CLAUDE.md, "One home per fact").
 - [ ] First scorecard read (`obs` branch `latest/scorecard.md`): are rows written every storm day, range hit rate.
 
 ## Dated
+- [ ] **Mon Mar 1 2027: did the one long-range lean hold?** Water at Berthoud Summit, Copper and Tower from Dec 15 to Feb 28 as a share of usual (El Niño leans dry: `research/backtest.md`, "What very long range signals say about our storms"). One winter can't prove it; say in "Long range" which way it went, and whether March is turning.
 - [ ] **After any 6"+ windy storm Aybars skis at Jackson, Alta, Snowbird or Steamboat:** ask which of the two areas named in `make/RULE-13.md` (`storm-maps` branch) had more snow, and log the answer there.
 - [ ] **By Mon Jan 25: the light on the storm maps' snow.** It is Dec 24's sun all season. Redo the light pictures and the sun table for late January, and change the page's "sun of December 24" (`storm-maps` branch, `make/look/README.md`). The finer squares need it too: `lit2.py`, `farr.py`, then the light script at every snow depth (`make/look/depths/`, `light11.py` for Alta/Snowbird, `light12.py` for the rest). Decide then whether the "Dec 24" button gets a new date.
 - [ ] **Storm maps: other snowpacks (Aybars's idea, Dec 24; a larger project).** Draw this season's snow so far, an early or lean season, and a record year that shrinks cliffs. The bare ground is saved, so only the snow step and the light are redone. How full gullies are at each depth is measured (storm-maps `make/look/RULE-gullies.md`); check it on a midwinter flight first.
@@ -132,6 +133,9 @@ item when it's done (CLAUDE.md, "One home per fact").
 - [ ] **Fri Apr 30 2027:** the one read of this winter's Utah ranges at Alta (`range_width.py utah`, `research/PLAN.md` §16 Part 2), with the raw-ensemble counts beside it. Counts only before then.
 - [ ] **Fri Apr 16 2027:** read Alta's forecast-wind log for the season (`flow_claims.py log` on `runs-2026-27`) by the rule in
       `research/PLAN.md` §12, "Forecast-wind log"; a description only. The reading's code and this winter's archived 700 mb wind come first.
+
+- [ ] **When §34's list of how past storms skied exists:** run the chase question on it, rules first (`research/PLAN.md` §35, question 5): among trips of 20"+, how often was a smaller one the better ski trip, and what does turning one down for quality cost? (`research/chase_bar.py`)
+- [ ] **Next after §35: a decent storm close by, a bigger one behind it,** on NOAA's 2000 to 2019 reforecasts (free). Only 17 cases in six winters, under the 20 the rules asked for, and they are unread. Rules first; Aybars named this one himself ("prioritized the bigger, flashier one").
 
 ## After each verification
 - [ ] Dispatch `archive700` so the verified call gets the 700 mb column
