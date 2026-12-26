@@ -418,7 +418,7 @@ def score(data):
         out += [f"- The later one brought more in {share:.0%} of them ({r[0]:.0%} to {r[1]:.0%}).",
                 f"- Called / fell: the near one {f1(mean(lambda x: x['near'][0]))}\" / {f1(mean(lambda x: x['near fell']))}\"; the later one {f1(mean(lambda x: x['far'][0]))}\" / {f1(mean(lambda x: x['far fell']))}\". Later less near: {gain:+.1f} ({rng_text(g)}).",
                 f"- The same dates and places in other winters brought {f1(mean(lambda x: x['near usual']))}\" and {f1(mean(lambda x: x['far usual']))}\".",
-                f"- Once the later one was 3 to 5 days off it was still called for 12\"+ in {np.mean([x['far, once near'] >= 12 for x in still]):.0%}, and for as much as the near one had been in {np.mean([x['far, once near'] >= x['near'][0] for x in still]):.0%} (of {len(still)}).",
+                f"- Once the later one was 3 to 5 days off it was still called for 12\"+, at that place within a day of that date, in {np.mean([x['far, once near'] >= 12 for x in still]):.0%}, and for as much as the near one had been in {np.mean([x['far, once near'] >= x['near'][0] for x in still]):.0%} (of {len(still)}).",
                 "- Fell 20\"+: " + ", ".join(f"{name} {sum((x['near fell'] >= 20, x['far fell'] >= 20) == want for x in rows)}" for name, want in (("both", (True, True)), ("only the near one", (True, False)), ("only the later one", (False, True)), ("neither", (False, False)))) + ".",
                 "- The same share, by itself (description): " + "; ".join(f"{name} {np.mean([later_won(x) for x in v]):.0%} of {len(v)}" for name, v in (
                     ("the 18 winters", [x for x in rows if x["winter"] in TEST]), ("the six", [x for x in rows if x["winter"] in c.SIX]),
