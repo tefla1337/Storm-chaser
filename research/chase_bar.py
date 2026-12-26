@@ -16,6 +16,7 @@ import collections
 import csv
 import datetime as dt
 import gzip
+import multiprocessing
 import pathlib
 import sys
 
@@ -54,7 +55,7 @@ def at(w, d):
 # ---------- the records ----------
 def load(data):
     """{place: {report morning: inches}}. Alta's rows carry the day the snow fell, so the report is the next morning's (clocks/CLOCKS.md);
-    before 2019-20 its file lists snowy days only, and a day it leaves out had no new snow (pipeline/build_climo.py)."""
+    before 2019-20 its file lists snowy days only, and a day it leaves out had no new snow (pipeline/build_climo.py). Also Alta's light snow, by the same mornings."""
     alta, light, bowl = {}, {}, {}
     with open(data / "alta_collins_daily.csv") as h:
         for r in csv.DictReader(h):
@@ -62,7 +63,8 @@ def load(data):
             alta[d], light[d] = snow, snow if snow and 0 < water / snow <= .10 else 0.0
     for w in WINTERS:
         for i in range((dt.date(w + 1, 4, 30) - dt.date(w, 11, 1)).days + 1):
-            alta.setdefault(dt.date(w, 11, 1) + D1 * i, 0.0)
+            for v in (alta, light):
+                v.setdefault(dt.date(w, 11, 1) + D1 * i, 0.0)
     with open(data / "rb_daily.csv") as h:
         for r in csv.DictReader(h):
             if r["bowl_in"]:
@@ -160,14 +162,19 @@ def nudge(r):
 
 
 # ---------- redraws ----------
-def span(x, stat=np.mean, seed=SEED):
+def span(x, stat=np.mean, seed=SEED, q=(2.5, 97.5)):
     """95% range of stat over whole rows redrawn (a row is a winter, or an episode)."""
     x = np.asarray(x, float)
     rng = np.random.default_rng(seed)
     pick = rng.integers(0, len(x), (DRAWS, len(x)))
     got = x[pick].mean(1) if stat is np.mean else np.array([stat(x[p]) for p in pick])
     got = got[np.isfinite(got)]
-    return tuple(float(q) for q in np.percentile(got, (2.5, 97.5)))
+    return tuple(float(q) for q in np.percentile(got, q))
+
+
+def wide(x):
+    """99% range, for one way against another: their bars share winters, so the 95% one held the true lead only 80 to 93 times in 100 on invented winters (99%: 88 to 91 over one fixed bar)."""
+    return span(x, q=(.5, 99.5))
 
 
 def ranks(v):
@@ -186,12 +193,17 @@ WAYS = ("Best in hindsight", "Falling bar", "One fixed bar", "First good one, 20
         "Falling bar, told the winter's total", "Dates picked blind")
 
 
+def good_one(n, floor):
+    """What "a good one" is: 20" in three mornings, the same pace over five, and never less than 8" above the floor in use."""
+    return max(OKAY * n / 3, floor + OKAY - FLOOR)
+
+
 def choose(snow, k, n=3, windows=None, floor=FLOOR, cap=None, winters=WINTERS, places=PLACES):
     """{way: {winter: [(morning, inches)]}}; "Dates picked blind" holds the average worth of an open date instead. Every bar comes from the other winters."""
     offers = {w: on_offer(snow, w, n, windows, places) for w in winters}
     have = {w: {at(w, d): v for d, (v, _) in trips(offers[w], n).items()} for w in winters}
     last = max(max(t) for t in have.values())
-    okay = OKAY * floor / FLOOR if n != 3 else OKAY
+    okay = good_one(n, floor)
     out = {way: {} for way in WAYS}
     for w in winters:
         t, train = have[w], [have[y] for y in winters if y != w]
@@ -216,9 +228,9 @@ def earned(got, floor=FLOOR, cap=None):
 
 
 def say_way(over_first, over_fixed):
-    """95% ranges of the falling bar's lead over the two simple ways."""
+    """99% ranges of the falling bar's lead over the two simple ways."""
     if over_first[0] > 0 and over_fixed[0] > 0:
-        return "The falling bar is better"
+        return "The falling bar is better than both simple ways"
     if over_first[0] > 0:
         return "Waiting is better than taking the first good one; a bar that falls is not shown better than one fixed bar"
     return "Not shown"
@@ -303,20 +315,22 @@ def fell(snow, p, d, slack=1):
 
 
 def episodes(fc, fac, snow, bigger=1.25):
-    """A decent trip 3 to 5 days off while a bigger one shows 8 to 12 days off. First such day counts, then 10 days are skipped."""
+    """A decent trip 3 to 5 days off while a bigger one shows 8 to 12 days off. They start 5 days apart or more, so the mornings read
+    for one, a day either side, are never the other's. The first such day counts; the next can come 10 days later."""
     out = []
     for w in SIX:
         skip = None
         for issue in issues(fc, w):
             if skip and issue < skip:
                 continue
-            a, b = best_call(fc, fac, w, issue, (2, 3, 4)), best_call(fc, fac, w, issue, range(7, 12))
+            a = best_call(fc, fac, w, issue, (2, 3, 4))
+            b = a and best_call(fc, fac, w, issue, range(max(7, a[2] + 5), 12))
             if not a or not b or a[0] < FLOOR or b[0] < bigger * a[0] or issue + D1 * (a[2] + 1) < date(w, FIRST):
                 continue
             x, y = fell(snow, a[1], issue + D1 * (a[2] + 1)), fell(snow, b[1], issue + D1 * (b[2] + 1))
             if x is None or y is None:
                 continue
-            anywhere = [t for p in PLACES if (t := fell(snow, p, issue + D1 * (b[2] + 1), 2)) is not None]
+            anywhere = [t for p in PLACES for j in range(-2, 3) if a[2] + 4 <= b[2] + j and (t := total(snow[p], issue + D1 * (b[2] + 1 + j))) is not None]
             out.append({"winter": w, "issue": issue, "near": a, "far": b, "near fell": x, "far fell": y, "far, free to re-aim": max(anywhere)})
             skip = issue + D1 * 10
     return out
@@ -361,14 +375,19 @@ def as_called(have, ps, seed=SEED):
     return out
 
 
-def with_forecasts(have, copies, k, n=3):
-    """{winter: average worth over the copies}, called on the forecast, paid in what fell; and the average inches and trips taken."""
-    last = max(max(t) for t in have.values())
+def called_bars(have, ps, k, w=None, n=3):
+    """The bars when sizes are only forecast, and winter w's own copies. With w, neither its snow nor its forecasts are in its bars."""
+    copies = as_called(have, [p for p in ps if p[0] != w])
+    return bars([c for y in have if y != w for c in copies[y]], k, n, last=max(max(t) for t in have.values())), copies.get(w)
+
+
+def with_forecasts(have, ps, k):
+    """{winter: average worth over the copies}, called on the forecast, paid in what fell; and the (forecast, fell) of every trip taken and the chases used."""
     pay, got, used = {}, [], []
     for w, t in have.items():
-        b = bars([c for y in have if y != w for c in copies[y]], k, n, last=last)
+        b, mine = called_bars(have, ps, k, w)
         each = []
-        for c in copies[w]:
+        for c in mine:
             took = walk(c, k, lambda i, left: b[left - 1, i])
             each.append(sum(worth(t[i]) for i, _ in took))
             got += [(v, t[i]) for i, v in took]
@@ -381,10 +400,8 @@ def rehearsal(fc, fac, snow, have, ps, k=2):
     """The six winters as they would have gone: each day the trip COMMIT days on is called, if no better one shows in the next four days, against the bar from the other winters."""
     out = {}
     for w in SIX:
-        others = [p for p in ps if p[0] != w]
-        a, b = line(others)
-        copies = as_called({y: t for y, t in have.items() if y != w}, others)
-        need = bars([c for y in copies for c in copies[y]], k, last=max(max(t) for t in have.values()))
+        a, b = line([p for p in ps if p[0] != w])
+        need, _ = called_bars(have, ps, k, w)
         took, skip = [], None
         for issue in issues(fc, w):
             d = issue + D1 * COMMIT
@@ -428,8 +445,8 @@ def table_ways(snow, k, **kw):
         three = sum(any(v >= ranked[w][min(2, len(ranked[w]) - 1)] for _, v in out[way][w]) for w in have) if x else None
         rows.append((way, pay[way].mean(), pay[way].mean() / top, np.mean(x) if x else np.nan, len(x) / len(have) if x else np.nan, best, three))
     d = pay["Falling bar"]
-    lead = {way: (float((d - pay[way]).mean()), span(d - pay[way])) for way in ("First good one, 20\"+", "One fixed bar", "Beat the winter so far")}
-    helps = {way: (float((pay[way] - d).mean()), span(pay[way] - d)) for way in ("Falling bar, moved by the winter so far", "Falling bar, told the winter's total")}
+    lead = {way: (float((d - pay[way]).mean()), wide(d - pay[way])) for way in ("First good one, 20\"+", "One fixed bar", "Beat the winter so far")}
+    helps = {way: (float((pay[way] - d).mean()), wide(pay[way] - d)) for way in ("Falling bar, moved by the winter so far", "Falling bar, told the winter's total")}
     return rows, lead, helps, out, have
 
 
@@ -443,11 +460,8 @@ def print_ways(rows, n):
 def bar_tables(snow, ps, windows):
     """This winter's bars from all 22 winters, sizes known and sizes only forecast."""
     have = {w: {at(w, d): v for d, (v, _) in trips(on_offer(snow, w, 3, windows)).items()} for w in WINTERS}
-    last = max(max(t) for t in have.values())
-    known = bars(list(have.values()), 3, last=last)
-    copies = as_called(have, ps)
-    called = bars([c for w in copies for c in copies[w]], 3, last=last)
-    return have, known, called
+    known = bars(list(have.values()), 3, last=max(max(t) for t in have.values()))
+    return have, known, called_bars(have, ps, 3)[0]
 
 
 def still_to_come(have, md, size):
@@ -481,7 +495,7 @@ def score(data):
     snow, light = load(data)
     n = len(WINTERS)
     out = ["# When is a storm good enough to spend a chase on?", "", "Rules: `research/PLAN.md` section 35. Script: `research/chase_bar.py`. Inches of snow at the Collins stake and Rendezvous Bowl. "
-           f"Winters 2004-05 to 2025-26 ({n}). Worth: inches above {FLOOR:.0f} in a trip's three mornings, added over the winter's chases. Ranges are 95%, winters redrawn."]
+           f"Winters 2004-05 to 2025-26 ({n}). Worth: inches above {FLOOR:.0f} in a trip's three mornings, added over the winter's chases. Whole winters redrawn: 99% ranges for one way against another, 95% elsewhere."]
     # 1
     out += ["", "## 1. Which way of choosing gets the most"]
     for k in (2, 1, 3):
@@ -490,7 +504,7 @@ def score(data):
         out += ["", f"### {k} chase{'s' * (k > 1)}{' (main)' if k == 2 else ''}: **{say_way(r1[1], r2[1])}**", ""] + list(print_ways(rows, n)) + [""]
         out += [f"- Falling bar over {way.lower()}: {v:+.1f} ({rng_text(r)})" for way, (v, r) in lead.items()]
         out += [f"- {way} over the falling bar: {v:+.1f} ({rng_text(r)})" for way, (v, r) in helps.items()]
-    out += ["", "### Other ways of counting, 2 chases", "", "| Counted as | Falling bar's share of the best possible | Over the first good one | Over one fixed bar |", "|---|---|---|---|"]
+    out += ["", "### Other ways of counting, 2 chases (99% ranges)", "", "| Counted as | Falling bar's share of the best possible | Over the first good one | Over one fixed bar |", "|---|---|---|---|"]
     for label, kw in (("Every inch counts (no floor)", {"floor": 0.0}), ("Only inches above 20", {"floor": 20.0}), ("Nothing more above 40 inches", {"cap": 40.0}), ("Alta alone", {"places": ("Alta",)}),
                       ("Jackson alone", {"places": ("Jackson",)}), ("This winter's open dates", {"windows": OPEN_NOW})):
         rows, lead, _, _, _ = table_ways(snow, 2, **kw)
@@ -534,11 +548,10 @@ def score(data):
         y = [p[3] for p in ps if lo <= p[2] < hi]
         if y:
             out.append(f"| {lo} to {hi}\" | {len(y)} | {np.mean(y):.0f}\" | {np.percentile(y, 10):.0f}\" | {np.percentile(y, 90):.0f}\" |" if hi < 99 else f"| {lo}\"+ | {len(y)} | {np.mean(y):.0f}\" | {np.percentile(y, 10):.0f}\" | {np.percentile(y, 90):.0f}\" |")
-    copies = as_called(have, ps)
     out += ["", "| Chases | Best in hindsight | Falling bar, sizes known | Falling bar, sizes forecast | Chases used |", "|---|---|---|---|---|"]
     for k in (1, 2, 3):
         rows, _, _, _, h = table_ways(snow, k)
-        pay, got, used = with_forecasts(h, copies, k)
+        pay, got, used = with_forecasts(h, ps, k)
         out.append(f"| {k} | {f1(rows[0][1])} | {f1(rows[1][1])} | {f1(np.mean(list(pay.values())))} ({np.mean(list(pay.values())) / rows[0][1]:.0%} of the best possible) | {used:.1f} |")
     out += ["", "**The six winters as they would have gone** (2 chases; a description, six winters settle nothing):", "", "| Winter | Went for (first morning, place: expected, bar, fell) | The winter's three biggest trips |", "|---|---|---|"]
     offers = {w: trips(on_offer(snow, w)) for w in SIX}
@@ -553,7 +566,7 @@ def score(data):
     first, second, out3 = [], [], 0
     for w in WINTERS:
         a2 = sorted(lt[w].items(), key=lambda x: -x[1][0])[:2]
-        sizes = [fell(snow, "Alta", d) for d, _ in a2]
+        sizes = [total(snow["Alta"], d) for d, _ in a2]
         third = sorted((v for v, _ in al[w].values()), reverse=True)[2]
         first.append(sizes[0]), second.append(sizes[1])
         out3 += sizes[0] < third
@@ -561,13 +574,14 @@ def score(data):
             f"- Its total snow: median {np.median(first):.0f}\", smallest {min(first):.0f}\", and 9 in 10 were {np.percentile(first, 10):.0f}\" or more. The second best: median {np.median(second):.0f}\", 9 in 10 were {np.percentile(second, 10):.0f}\" or more.",
             "- Trips a winter to keep an eye on, Alta alone, by size: " + ", ".join(f"{s}\"+ {np.mean([sum(v >= s for v, _ in al[w].values()) for w in WINTERS]):.1f}" for s in (12, 15, 18, 20, 25, 30)) + "."]
     # 6
-    out += ["", "## 6. Aybars's three out-of-state chases on file", "", "| Chase | Best three mornings of the trip | That winter's trips as big or bigger | The bar that day, 1 / 2 / 3 left |", "|---|---|---|---|"]
+    out += ["", "## 6. Aybars's three out-of-state chases on file", "", "| Chase | Best three mornings of the trip | That winter's trips as big or bigger | The bar that day, 1 / 2 / 3 chases left: sizes forecast (sizes known) |", "|---|---|---|---|"]
     for label, p, a0, b0 in PAST:
         w = winter(a0)
         got = [(total(snow[p], a0 + D1 * i), a0 + D1 * i) for i in range((b0 - a0).days - 1)]
         v, d = max((g for g in got if g[0] is not None), key=lambda g: g[0])
-        need = bars([have[y] for y in WINTERS if y != w], 3, last=max(max(t) for t in have.values()))
-        out.append(f"| {label} | {v:.0f}\" from {d:%b %-d} | {sum(x >= v for x in have[w].values())} | " + " / ".join(f"{need[j, at(w, d)]:.0f}\"" for j in range(3)) + " |")
+        known = bars([have[y] for y in WINTERS if y != w], 3, last=max(max(t) for t in have.values()))
+        need, _ = called_bars(have, ps, 3, w)
+        out.append(f"| {label} | {v:.0f}\" from {d:%b %-d} | {sum(x >= v for x in have[w].values())} | " + " / ".join(f"{need[j, at(w, d)]:.0f}\" ({known[j, at(w, d)]:.0f})" for j in range(3)) + " |")
     out += ["", "## 7. What a trip has to beat"] + bars_page(snow, ps)
     return out
 
@@ -608,24 +622,30 @@ def invent(rng, lasting=0.0, winters=WINTERS):
     return snow
 
 
+def one_try(job):
+    lasting, n = job
+    rng, says, r, g, clear, h, first, both = np.random.default_rng(1), 0, [], [], 0, [], 0, 0
+    for _ in range(n):
+        snow = invent(rng, lasting)
+        a = np.array(ahead(snow, (2, 1), WINTERS))[:, 1:]
+        says += say_ahead(span(a, together)) == "Tells something"
+        r.append(together(a))
+        _, lead, helps, _, _ = table_ways(snow, 2)
+        v, q = helps["Falling bar, moved by the winter so far"]
+        g.append(v)
+        clear += q[0] > 0
+        h.append(helps["Falling bar, told the winter's total"][0])
+        word = say_way(lead["First good one, 20\"+"][1], lead["One fixed bar"][1])
+        first, both = first + (word != "Not shown"), both + word.startswith("The falling bar")
+    return (f"| {lasting:.0%} | {says / n:.0%} | {np.mean(r):+.2f} | {np.mean(g):+.1f} | {clear / n:.0%} | {np.mean(h):+.1f} | {first / n:.0%} / {both / n:.0%} |")
+
+
 def tries(n=60):
-    print("| A winter-long factor on storm size, spread | Winter so far: tells something, Feb 1 | Average correlation | Moving the bar by it: average gain | ... with a range clear of 0 | Told the total: average gain | Falling bar called better than the first good one / than both |")
+    print("| Spread of a winter-long factor on storm size | Winter so far: tells something, Feb 1 | Average correlation | Moving the bar by it: average gain | ... with a range clear of 0 | Told the total: average gain | Falling bar called better than the first good one / than both |")
     print("|---|---|---|---|---|---|---|")
-    for lasting in (0.0, .15, .30, .50):
-        rng, says, r, g, clear, h, first, both = np.random.default_rng(1), 0, [], [], 0, [], 0, 0
-        for _ in range(n):
-            snow = invent(rng, lasting)
-            a = np.array(ahead(snow, (2, 1), WINTERS))[:, 1:]
-            says += say_ahead(span(a, together)) == "Tells something"
-            r.append(together(a))
-            _, lead, helps, _, _ = table_ways(snow, 2)
-            v, q = helps["Falling bar, moved by the winter so far"]
-            g.append(v)
-            clear += q[0] > 0
-            h.append(helps["Falling bar, told the winter's total"][0])
-            word = say_way(lead["First good one, 20\"+"][1], lead["One fixed bar"][1])
-            first, both = first + (word != "Not shown"), both + (word == "The falling bar is better")
-        print(f"| {lasting:.2f} | {says / n:.0%} | {np.mean(r):+.2f} | {np.mean(g):+.1f} | {clear / n:.0%} | {np.mean(h):+.1f} | {first / n:.0%} / {both / n:.0%} |", flush=True)
+    with multiprocessing.Pool() as pool:
+        for text in pool.imap(one_try, [(x, n) for x in (0.0, .15, .30, .50)]):
+            print(text, flush=True)
 
 
 def main(argv):

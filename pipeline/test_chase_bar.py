@@ -42,6 +42,17 @@ hole = dict(days)
 del hole[D(2021, 1, 13)]
 check(D(2021, 1, 12) in c.on_offer({"Alta": dry, "Jackson": hole}, 2020) and c.total(hole, D(2021, 1, 12)) is None, "a missing morning drops that place, not the day")
 
+# the records
+with tempfile.TemporaryDirectory() as tmp:
+    root = pathlib.Path(tmp)
+    (root / "alta_collins_daily.csv").write_text("date,new_snow,new_water,density\n2010-01-05,10,0.8,8\n2010-01-07,6,0.9,15\n2010-01-08,0,0,0\n")
+    (root / "rb_daily.csv").write_text("date,bowl_in,raymer_in\n2010-01-06,7.0,\n2010-01-07,,4\n")
+    two, soft = c.load(root)
+    check(c.total(two["Alta"], D(2010, 1, 6)) == 16 and D(2010, 1, 5) in two["Alta"] and two["Alta"][D(2010, 1, 6)] == 10, "Alta's row is in the next morning's report, and a day not listed had no snow")
+    check(c.total(soft, D(2010, 1, 6)) == 10, "light snow: only days of 10% density or less, unlisted days count as none")
+    check(two["Jackson"] == {D(2010, 1, 6): 7.0}, "a blank Bowl morning stays missing")
+check(c.good_one(3, 12) == 20 and c.good_one(3, 0) == 20 and c.good_one(3, 20) == 28 and abs(c.good_one(5, 20) - 100 / 3) < 1e-9, "what a good one is when trips are counted another way")
+
 # the bar: k = 1, a trip every fifth morning, sizes even between 0 and 1 (floor 0): the known answer is V = (1 + V^2) / 2
 rng = np.random.default_rng(0)
 train = [{i: float(x) for i, x in zip(range(0, 50, 5), row)} for row in rng.random((40000, 10))]
@@ -82,7 +93,7 @@ top = base["Best in hindsight"]
 check(all(c.earned(top[w]) >= c.earned(base[way][w]) - 1e-9 for way in c.WAYS[1:-1] for w in c.WINTERS), "no way beats hindsight in any winter")
 
 # readings
-check(c.say_way((.1, 2), (.1, 2)).startswith("The falling") and c.say_way((.1, 2), (-1, 2)).startswith("Waiting") and c.say_way((-1, 2), (.1, 2)) == "Not shown", "words for the first question")
+check(c.say_way((.1, 2), (.1, 2)).startswith("The falling bar is better than both") and c.say_way((.1, 2), (-1, 2)).startswith("Waiting") and c.say_way((-1, 2), (.1, 2)) == "Not shown", "words for the first question")
 check(c.say_ahead((.01, .5)) == "Tells something" and c.say_ahead((-.2, .5)) == "Not shown", "words for the second")
 check(c.say_episodes(19, (.6, .9)) == "Counts only" and c.say_episodes(20, (.6, .9)).startswith("The later") and c.say_episodes(20, (.1, .4)).startswith("The nearer") and c.say_episodes(20, (.4, .7)) == "Not decided", "words for the third")
 same = np.array([(x, x) for x in range(22)], float)
@@ -118,11 +129,14 @@ with tempfile.TemporaryDirectory() as tmp:
     check(ep and all((b["issue"] - a["issue"]).days >= 10 for a, b in zip(ep, ep[1:])) and all(e["far"][0] >= 1.25 * e["near"][0] >= 1.25 * c.FLOOR for e in ep), "episodes are ten days apart and meet the rule")
     check(all(e["near fell"] >= e["near"][0] - 1e-6 and e["far fell"] >= e["far"][0] - 1e-6 for e in ep), "what fell is read on the named mornings, a day either side")
     have6 = {w: {c.at(w, d): v for d, (v, _) in c.trips(c.on_offer(fall, w)).items()} for w in c.SIX}
+    check(all(e["far"][2] >= e["near"][2] + 5 for e in ep), "the later storm starts five days after the near one or more, so no morning is read for both")
     copies = c.as_called(have6, ps)
     check(all(len(v) == c.COPIES for v in copies.values()) and max(abs(x[i] - have6[w][i]) for w in have6 for x in copies[w] for i in have6[w] if have6[w][i] < 15) < 3, "a past call is drawn from days that turned out alike")
-    pay, got, used = c.with_forecasts(have6, copies, 2)
+    pay, got, used = c.with_forecasts(have6, ps, 2)
     check(set(pay) == set(c.SIX) and 0 < used <= 2 and all(any(abs(v - x) < 1e-9 for t in have6.values() for x in t.values()) for _, v in got), "called on the forecast, paid in what fell")
 
+    odd = [(w, i, x * (3 if w == 2022 else 1), v) for w, i, x, v in ps]
+    check((c.called_bars(have6, ps, 2, 2022)[0] == c.called_bars(have6, odd, 2, 2022)[0]).all() and (c.called_bars(have6, ps, 2, 2023)[0] != c.called_bars(have6, odd, 2, 2023)[0]).any(), "a winter's own forecasts are never in its bars")
     went = c.rehearsal(fc, fac, fall, have6, ps)
     check(all(abs(h - g) < 1e-6 and h >= need and p in c.PLACES for t in went.values() for _, p, h, need, g in t) and all((b[0] - a[0]).days >= 5 for t in went.values() for a, b in zip(t, t[1:])) and any(went.values()),
           "the six-winter rehearsal takes trips over the bar, five days apart")
