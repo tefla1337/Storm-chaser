@@ -1,8 +1,15 @@
+"""Draws the mountain pictures (assets/scene-*.webp) from the storm maps' own heights and trees, painted like a trail map: sun from the upper left of
+the view on every mountain, blue shade, green trees, bare rock where it is too steep to hold snow, haze with distance, and a sky.
+Run in a folder that has maps/ (see README.md):  python3 scene.py highlands jackson ...  -> scene-<name>.webp, 1600 wide"""
 import sys,json,numpy as np
 from PIL import Image, ImageFilter
 from numba import njit
 D=json.load(open('maps/data.json'))
-VIEW={'altabird':('S','14'),'jackson':('W','10'),'steamboat':('E','14'),'winterpark':('S','14'),'copper':('S','14'),'abasin':('S','12'),'snowmass':('S','14'),'highlands':('S','10')}
+# where we look (S: standing north of it, looking south), the height angle, how much of the width to keep, and the part of the height, from the top of the ridge
+VIEW={'altabird':('S',17,(.30,1),.83),'jackson':('W',17,(0,1),.9),'steamboat':('E',17,(.05,1),.86),'winterpark':('S',17,(0,1),.88),
+      'copper':('S',17,(.02,1),.9),'abasin':('S',17,(.04,.9),.8),'snowmass':('S',17,(0,1),.9),'highlands':('W',17,(0,.72),.93)}
+SKY=((46,116,190),(196,224,244))
+SUN,SHADE,ROCK=(255,250,240),(112,146,196),(122,112,108)
 def heights(m,nx,ny):
     q=np.fromfile(f'maps/{m}-h.bin',np.uint8);n=nx*ny
     c=q[:n].astype(np.int32)|(q[n:2*n].astype(np.int32)<<8); s=(c>>1)^-(c&1)
@@ -12,6 +19,18 @@ def trees(m):
     z=lambda k:(Q[k*n:(k+1)*n].astype(np.int32)|(Q[(k+1)*n:(k+2)*n].astype(np.int32)<<8))
     u=lambda a:np.cumsum((a>>1)^-(a&1))&0xffff
     return u(z(0))/10,u(z(2))/10,z(4)/10
+def paint(H):
+    """The ground's own color at each 5 m cell, light from the upper left and a little toward us."""
+    gy,gx=np.gradient(H,5.0)            # row 0 is far, so +y comes toward us
+    n=np.stack([-gx,-gy,np.ones_like(H)],-1); n/=np.linalg.norm(n,axis=-1,keepdims=True)
+    L=np.array([-.62,.30,.72]); L/=np.linalg.norm(L)
+    lit=np.clip((n@L-.18)/.72,0,1)[...,None]
+    lit=lit*lit*(3-2*lit)
+    c=np.array(SHADE)*(1-lit)+np.array(SUN)*lit
+    steep=np.degrees(np.arccos(np.clip(n[...,2],0,1)))
+    rock=np.clip((steep-47)/9,0,1)[...,None]*.75
+    c=c*(1-rock)+np.array(ROCK)*(.55+.75*lit)*rock
+    return np.clip(c,0,255).astype(np.uint8)
 @njit
 def ground(H,C,W,Hh,st,ct,x0,base,s,img,dep):
     ny,nx=H.shape
@@ -55,25 +74,22 @@ def plant(tx,tz,th,H,W,Hh,st,ct,base,s,img,dep,xs):
             for px in range(int(x-ww),int(x+ww)+1):
                 if px<0 or px>=W: continue
                 if img[y,px,3]>0 and dep[y,px]<k-3: continue
-                lit=1.35 if px<x else .8
                 a=.82
                 for c in range(3):
-                    v=(38,62,66)[c]*shade*lit
+                    v=((104,148,104) if px<x-ww*.15 else (30,74,72))[c]*shade
                     img[y,px,c]=int(img[y,px,c]*(1-a)+min(255,v)*a) if img[y,px,3]>0 else int(min(255,v))
                 img[y,px,3]=255
                 dep[y,px]=min(dep[y,px],k)
-def make(m,el=17,ex=1.25,W=3200):
-    R=D[m];nx,ny=R['nx'],R['ny'];v,t=VIEW[m]
+def make(m,ex=1.25,W=3200):
+    R=D[m];nx,ny=R['nx'],R['ny'];v,el,(x0,x1),keep=VIEW[m]
     H=heights(m,nx,ny).astype(np.float64)*R['q']*1.0
-    C=np.asarray(Image.open(f'maps/{m}-lit-{t}.webp').convert('RGB'))
     tx,tz,th=trees(m); w,h=R['w'],R['h']
     # rotate so row 0 is far, last row near, col 0 left
-    if v=='S': H=H[::-1,::-1];C=C[::-1,::-1];tx,tz=w-tx,h-tz
-    elif v=='W': H=np.rot90(H,-1);C=np.rot90(C,-1);tx,tz=h-tz,tx   # looking west: right is north
-    elif v=='E': H=np.rot90(H,1);C=np.rot90(C,1);tx,tz=tz,w-tx
-    H=np.ascontiguousarray(H);C=np.ascontiguousarray(C)
-    ny,nx=H.shape
-    print('tr',tx.min(),tx.max(),tz.min(),tz.max(),np.percentile(th,[5,50,95]));print(m,'elev range',H.min(),H.max(),R['lo'],'width km',nx*5/1000, 'trees',len(tx))
+    if v=='S': H=H[::-1,::-1];tx,tz=w-tx,h-tz
+    elif v=='W': H=np.rot90(H,-1);tx,tz=h-tz,tx   # looking west: right is north
+    elif v=='E': H=np.rot90(H,1);tx,tz=tz,w-tx
+    a,b=int(x0*H.shape[1]),int(x1*H.shape[1]); H=np.ascontiguousarray(H[:,a:b]); on=(tx>a*5)&(tx<b*5); tx,tz,th=tx[on]-a*5,tz[on],th[on]
+    C=np.ascontiguousarray(paint(H)); ny,nx=H.shape
     st,ct=np.sin(np.radians(el)),np.cos(np.radians(el))*ex
     s=W/(nx*5)
     kk=(ny-1-np.arange(ny))[:,None]
@@ -82,6 +98,13 @@ def make(m,el=17,ex=1.25,W=3200):
     ground(H,C,W,Hh,st,ct,0,base,s,img,dep)
     o=np.argsort(tz)       # far first
     plant(tx[o],tz[o],th[o],H,W,Hh,st,ct,base,s,img,dep,0)
-    im=Image.fromarray(img,'RGBA').resize((W//2,Hh//2),Image.LANCZOS)
-    im.save(f'scene-{m}.png'); print(im.size)
+    # haze with distance, then the sky behind
+    far=np.clip(dep/ny,0,1)[...,None]; on=img[...,3:]/255.
+    rgb=img[...,:3]*(1-.30*far**1.4)+np.array(SKY[1])*.30*far**1.4
+    H2=int(Hh*keep); air=int(W*.05)
+    out=np.zeros((H2+air,W,3)); f=np.linspace(0,1,H2+air)[:,None,None]
+    sky=np.array(SKY[0])*(1-np.clip(f*2.2,0,1))+np.array(SKY[1])*np.clip(f*2.2,0,1)
+    out[:]=sky; out[air:]=out[air:]*(1-on[:H2])+rgb[:H2]*on[:H2]
+    im=Image.fromarray(np.clip(out,0,255).astype(np.uint8)).resize((W//2,(H2+air)//2),Image.LANCZOS)
+    im.save(f'scene-{m}.webp',quality=82,method=6); print(m,im.size)
 for m in sys.argv[1:]: make(m)

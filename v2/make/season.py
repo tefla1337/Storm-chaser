@@ -1,5 +1,10 @@
 """The season so far, for v2's Look back page: every finished storm we gave a number for, how that number moved, what the stakes
-reported, and the ski days logged. Read from live/*.csv and written to season.json. Run: python3 v2/make/season.py [scorecard.md from branch obs] > v2/season.json
+reported, and the ski days logged. Read from live/*.csv and written to season.json. Run: python3 v2/make/season.py scored_snow.csv > v2/season.json
+(scored_snow.csv is scores/scored_snow.csv on branch obs; without it the NBM column stays empty.)
+
+Beside each of our numbers sits what the models had for the same mornings when we wrote it: NBM from scored_snow.csv, the Weather Service from its own rows in
+forecasts.csv (its grid, the last one that day), and the European and American ensembles from the row's note, where the update wrote down Utah's chart
+("ENS ~11 GEFS ~27"). A number the update didn't write down stays out.
 
 Same rules as pipeline/score_forecasts.py: rows of one site whose mornings overlap or touch are one storm, and its final call is the
 last row written before the storm's first morning that covers all of it. A same-day revision replaces the row before it."""
@@ -29,6 +34,32 @@ for r in rows("reported"):
         if r["resort"] == slug and r["kind"] == "reported" and (r["window"] or "report") == "report" and r["snow_24h"] != "":
             fell.setdefault(c, {})[r["morning"]] = float(r["snow_24h"])
 
+def number(x):
+    return round(float(x), 1) if x not in ("", None) else None
+
+
+nbm, old = {}, {}
+if len(sys.argv) > 1:
+    with open(sys.argv[1], newline="") as f:
+        for r in csv.DictReader(f):
+            if r["source"] == "system" and r["nbm_snow"]:
+                k = (r["site"], r["issued"], r["snow_from"], r["snow_to"])
+                nbm[k], old[k] = number(r["nbm_snow"]), r["nbm_old_point"] == "True"
+nws = {(r["site"], r["issued"], r["snow_from"], r["snow_to"]): number(r["snow_ml"]) for r in rows("forecasts") if r["source"] == "nws" and r["snow_ml"] and r["note"].startswith("grid")}
+
+
+def beside(c, d, g, note):
+    """What the others had that day for the same mornings."""
+    k = (c, d, g["first"], g["last"])
+    said = {"nbm": nbm.get(k), "nws": nws.get(k)}
+    for name, code in (("euro", "ENS"), ("amer", "GEFS")):
+        m = re.search(rf"\b{code} ~?(\d+(?:\.\d+)?)", note)
+        said[name] = number(m[1]) if m else None
+    if old.get(k):
+        said["far"] = True  # NBM still read a few miles from the resort: shown, never averaged
+    return {n: v for n, v in said.items() if v is not None}
+
+
 storms = []
 for c in SITES:
     mine = [r for r in rows("forecasts") if r["site"] == c and (r["source"] or "system") == "system" and r["snow_lo"] and r["snow_from"] and r["snow_ml"]]
@@ -48,7 +79,7 @@ for c in SITES:
             continue
         # the file is in the order it was written, so the last row of a day is that day's latest
         by_day = {r["issued"]: r for r in whole}
-        calls = [{"day": d, "ml": float(r["snow_ml"]), "lo": float(r["snow_lo"]), "hi": float(r["snow_hi"])} for d, r in sorted(by_day.items())]
+        calls = [{"day": d, "ml": float(r["snow_ml"]), "lo": float(r["snow_lo"]), "hi": float(r["snow_hi"]), **beside(c, d, g, r["note"])} for d, r in sorted(by_day.items())]
         storms.append({"site": c, "first": g["first"], "last": g["last"], "calls": calls, "got": round(sum(got), 1), "days": dict(zip(days, got))})
 
 skied = [
@@ -56,11 +87,8 @@ skied = [
     for r in rows("decisions")
     if r["kind"] == "did"
 ]
-# "2.2 vs NBM 4.2 (n=6, we're closer in 6); at the old NBM point: 1.7 vs NBM 1.4 (n=6, we're closer in 2)"
-nbm = []
-if len(sys.argv) > 1:
-    card = next(x for x in open(sys.argv[1]) if x.startswith("| Snow: storms (final call each)"))
-    m = re.findall(r"([\d.]+) vs NBM ([\d.]+) \(n=(\d+), we're closer in (\d+)", card)
-    at = ["Where NBM is read at the resort itself", "Where NBM was still read a few miles from the resort (Winter Park, Copper, A-Basin)"]
-    nbm = [f'{a}, ours was off by {us}" and NBM\'s by {them}", closer in {k} of {n} storms.' for a, (us, them, n, k) in zip(at, m)]
-print(json.dumps({"storms": storms, "fell": fell, "skied": skied, "nbm": nbm}, indent=1))
+# Aspen Highlands, where Aybars skis: its own report beside Snowmass's, which stays the one we grade (Aybars, Dec 26 2026)
+high = {r["morning"]: r for r in rows("reported") if r["resort"] == "aspenhighlands" and r["kind"] == "reported" and r["snow_24h"] != ""}
+newest = high[max(high)]
+highlands = {"days": {d: float(r["snow_24h"]) for d, r in sorted(high.items())}, "base": number(newest["base"]), "open": number(newest["pct_open"])}
+print(json.dumps({"storms": storms, "fell": fell, "highlands": highlands, "skied": skied}, indent=1))

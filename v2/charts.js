@@ -288,7 +288,7 @@ function flowMap(id, names, at = null) {
         el.querySelector(".views").hidden = !single();
         el.querySelector(".models").hidden = !ai || single() || layer === "diff";
         el.querySelector(".says").textContent =
-          L.says + (now.partial ? " This run is still coming in: sleet, freezing rain and the thickness lines are added about an hour after the rest." : "");
+          (shown() !== runsOf(kind())[0] ? `This is an older run, ${olderBy(shown(), runsOf(kind())[0])} behind the newest. ` : "") + L.says + (now.partial ? " This run is still coming in: sleet, freezing rain and the thickness lines are added about an hour after the rest." : "");
         sl.setAttribute("aria-valuetext", wh.textContent);
         if (!again) cv.dataset.drawn = layer; // pipeline/app_open.py --maps waits for it
       } catch (e) {
@@ -876,6 +876,8 @@ async function farOut() {
     PLACE = { CLN: "Alta/Snowbird", JHRV: "Jackson Hole" },
     STEP = 6 * 36e5,
     LAST = 60,
+    /* what one number for "the models" is made of. Our tests on past winters cover these two; the AI ensemble is too new to have been in them, so it is shown beside, not averaged in. */
+    MIX = ["European", "American"],
     DET = "European deterministic";
   const mean = (v) => v.reduce((a, b) => a + b, 0) / v.length;
   /* one member's snow in the window, in inches */
@@ -886,7 +888,7 @@ async function farOut() {
     let sum = 0;
     return all.find(([, w]) => (sum += w) >= q - 1e-9)[0];
   };
-  const inches = (t, c, i, from = 0) => names.map((n) => r.runs[n][t][c].map((m) => (m[i] - (from == null ? 0 : m[from])) / 10));
+  const inches = (t, c, i, from = 0) => MIX.map((n) => r.runs[n][t][c].map((m) => (m[i] - (from == null ? 0 : m[from])) / 10));
   const range = (q, unit = '"') => `${Math.round(q[0])}–${Math.round(q[1])}${unit}`;
   /* the newest deterministic run, beside an ensemble run within 12 hours of it (older ones start too far back), counted from that run's start */
   const lone = (t, c) => {
@@ -897,9 +899,9 @@ async function farOut() {
   };
   /* the average of one ensemble, or of the three, in inches after i steps */
   const avg = (n, t, c, i) => mean(r.runs[n][t][c].map((m) => m[i])) / 10,
-    all = (t, c, i) => mean(names.map((n) => avg(n, t, c, i)));
+    all = (t, c, i) => mean(MIX.map((n) => avg(n, t, c, i)));
   /* the ensembles' average water, in inches after i steps */
-  const rain = (t, c, i) => mean(names.map((n) => r.water[n][t][c][i])) / 100;
+  const rain = (t, c, i) => mean(MIX.map((n) => r.water[n][t][c][i])) / 100;
   /* the two places side by side, as app.css puts them: a model's charts then start and end level in both */
   const abreast = () => innerWidth > 860;
   /* how wide one place's charts are, in pixels */
@@ -908,6 +910,40 @@ async function farOut() {
       pad = getComputedStyle(el),
       room = el.clientWidth - parseFloat(pad.paddingLeft) - parseFloat(pad.paddingRight);
     return Math.max(280, (room - (wide ? 48 : 0)) / (wide ? 2 : 1));
+  };
+  /* The most members within half a tick of the scale (two bins), as [[bin, members]], and a second such group only where the members between the two are at
+     most a third of the smaller one: then the model holds two different forecasts. */
+  const clusters = (m, low, top, bin) => {
+    const size = {},
+      count = Math.round((top - low) / bin);
+    for (const v of m) {
+      const k = Math.min(Math.floor((v - low) / bin), count - 1);
+      size[k] = (size[k] || 0) + 1;
+    }
+    const pairs = Array.from({ length: count - 1 }, (_, k) => [k, (size[k] || 0) + (size[k + 1] || 0)]),
+      more = (x, y) => (y[1] > x[1] ? y : x),
+      first = pairs.reduce(more),
+      second = pairs
+        .filter(([k, v]) => Math.abs(k - first[0]) > 2 && v >= Math.max(5, m.length / 10))
+        .filter(([k, v]) => pairs.some(([j, w]) => j > Math.min(k, first[0]) && j < Math.max(k, first[0]) && w <= v / 3))
+        .reduce((x, y) => (x ? more(x, y) : y), null);
+    return [first, second].filter(Boolean).sort((x, y) => x[0] - y[0]);
+  };
+  /* What the dots show, in a sentence: each model's groups in a place. */
+  const notice = (t, c, [low, top, step]) => {
+    const bin = step / 4,
+      G = names.map((n) => [n, clusters(r.runs[n][t][c].map(within), low, top, bin), r.members[n]]),
+      at = ([k, v]) => `${v} members near ${g(low + k * bin)} to ${g(low + (k + 2) * bin)}"`,
+      two = G.filter(([, x]) => x.length > 1),
+      mids = names.map((n) => mean(r.runs[n][t][c].map(within))),
+      far = Math.max(...mids) - Math.min(...mids),
+      hi = names[mids.indexOf(Math.max(...mids))],
+      lo = names[mids.indexOf(Math.min(...mids))];
+    return `${far >= Math.max(5, 0.2 * mean(mids)) ? `The ${hi} is the snowiest and the ${lo} the driest, ${Math.round(far)}" apart on average.` : `The three averages are within ${Math.max(1, Math.round(far))}" of each other.`} ${
+      two.length
+        ? two.map(([n, x]) => `The ${n} holds two different forecasts, ${at(x[0])} and ${at(x[1])}, so its average falls where few of its members do.`).join(" ")
+        : "None of the three splits into two separate groups, so the averages are fair to use."
+    }`;
   };
   const bars = (t, c, low, top, step) => {
     const p = (v) => Math.max(0, Math.min(100, (100 * (v - low)) / (top - low))),
@@ -932,15 +968,7 @@ async function farOut() {
           edge = steps.map((v) => [p(v).toFixed(1), Math.min(rows, crowd(m, v) + 0.8 * (1 - Math.exp(-5 * crowd(m, v)))) / 2]),
           size = Object.fromEntries(all.map(([k, v]) => [k, v.length])),
           near = (k, by) => by.reduce((x, d) => x + (size[+k + d] || 0), 0),
-          /* a second bracket only where the members between the two are at most a third of the smaller one */
-          pairs = steps.slice(0, Math.round((top - low) / bin) - 1).map((_, k) => [k, near(k, [0, 1])]),
-          more = (x, y) => (y[1] > x[1] ? y : x),
-          first = pairs.reduce(more),
-          second = pairs
-            .filter(([k, v]) => Math.abs(k - first[0]) > 2 && v >= Math.max(5, m.length / 10))
-            .filter(([k, v]) => pairs.some(([j, w]) => j > Math.min(k, first[0]) && j < Math.max(k, first[0]) && w <= v / 3))
-            .reduce((x, y) => (x ? more(x, y) : y), null),
-          groups = [first, second].filter(Boolean).sort((x, y) => x[0] - y[0]),
+          groups = clusters(m, low, top, bin),
           /* a count reads away from the other cluster, or toward it where the plot ends; two that would meet go one above the other */
           long = (100 * 122) / (roomy() - 20),
           spots = groups.map(([k, v], i) => {
@@ -1053,30 +1081,15 @@ async function farOut() {
       step = (v) => `s${FELL.filter((x) => x <= v).length}`,
       cells = (m, i) => m.map((v, k) => (v >= FELL[0] ? `<rect class="${step(v)}" x="${k + 0.03}" y="${i}" width=".94" height=".86"/>` : "")).join(""),
       /* the averages, each colored by the number it shows */
-      row = (n) => `<div class="d avg">${ave[n].map((v) => `<b class="${step(Math.round(v))}">${Math.round(v) ? `${Math.round(v)}"` : ""}</b>`).join("")}</div>`,
-      /* a note over its column, or against the right edge where it would run off, on a line of its own where two would meet */
-      notes = (n) => {
-        const ends = [];
-        const said = apart
-          .filter((x) => x.n === n)
-          .map(({ k, v, rest }) => {
-            const left = (100 * k) / days.length,
-              long = (100 * (v > rest ? 182 : 164)) / roomy(), // about what the words take, in percent
-              from = Math.min(left, 100 - long),
-              free = ends.findIndex((e) => e <= from),
-              up = free < 0 ? ends.length : free;
-            ends[up] = from + long;
-            return `<p class="apart" style="--up:${up};${from < left ? "right:0" : `left:${left}%`}">${v > rest ? "Snowier" : "Drier"} than the other models</p><i class="apart" style="left:${left}%"></i>`;
-          })
-          .join("");
-        return { said, high: ends.length };
-      },
-      note = Object.fromEntries(names.map((n) => [n, notes(n)]));
-    /* high = how many lines of notes to leave room for, a model */
-    const html = (high) => `<div class="grid15" style="--k:${days.length}">${month}${dates}${names
+      row = (n) => `<div class="d avg">${ave[n].map((v, k) => `<b class="${step(Math.round(v))}${apart.some((x) => x.n === n && x.k === k) ? " apart" : ""}">${Math.round(v) ? `${Math.round(v)}"` : ""}</b>`).join("")}</div>`,
+      /* v2: only an outline sits in the column; the words for all of them are one sentence over the chart, so that two days side by side can't collide */
+      say = apart.length
+        ? `Outlined where one model stands well apart from the other two: ${apart.map(({ n, k, v, rest }) => `the ${n} is ${v > rest ? "snowier" : "drier"} on ${wd(date[k])} ${md(date[k])} (${Math.round(v)}" against ${Math.round(rest)}")`).join("; ")}.`
+        : "No model stands well apart from the other two on any one day.";
+    const html = `<div class="grid15" style="--k:${days.length}">${month}${dates}${names
       .map((n) => {
         return `<p class="m15"><i style="background:${COLOR[n]}"></i><b>${n}</b> ${r.members[n]} members, ${zrun(t)}<span>Top row: average</span></p>
-<div class="notes">${note[n].said}${high[n] ? `<s style="--up:${high[n]}"></s>` : ""}</div>${row(n)}
+${row(n)}
 <svg viewBox="0 0 ${days.length} ${by[n].length}" preserveAspectRatio="none" role="img" aria-label="Snow each day in each of the ${r.members[n]} members of the ${n} ensemble">${by[n].map(cells).join("")}</svg>
 <div class="d n">${days
   .map((_, k) => by[n].filter((m) => m[k] >= 3).length)
@@ -1084,10 +1097,15 @@ async function farOut() {
   .join("")}</div><p class="n15">Members with 3" or more, of ${r.members[n]}</p>`;
       })
       .join("")}${dates}${month}</div>`;
-    return { html, high: Object.fromEntries(names.map((n) => [n, note[n].high])) };
+    return { html, say };
   };
   /* running totals: thick = [{n, c, m: [[step, inches]], dash}], each named at its right end */
-  const lines = (t, c, top, step, thick) => {
+  /* thin, v2: one model's members, drawn faint under its average. The scale fits what is drawn, whole ticks up to just past the highest line. */
+  const scale = (most) => {
+    const step = [1, 2, 5, 10, 20, 50].find((v) => most / v <= 6) || 100;
+    return [Math.max(step * 2, step * Math.ceil((most * 1.02) / step)), step];
+  };
+  const lines = (t, c, [top, step], thick, thin = []) => {
     const W = roomy(),
       L = 34,
       R = 114,
@@ -1102,6 +1120,7 @@ async function farOut() {
 ${Array.from({ length: Math.floor(top / step) + 1 }, (_, k) => k * step)
   .map((v) => `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${v}"</text>`)
   .join("")}
+${thin.map((m) => `<path d="${path(m.map((v, i) => [i, v / 10]))}" fill="none" stroke="${thick[0].c}" stroke-width="1" opacity=".38"/>`).join("")}
 ${thick.map((e) => `<path d="${path(e.m)}" fill="none" stroke="var(--bg)" stroke-width="6" stroke-linejoin="round"/><path d="${path(e.m)}" fill="none" stroke="${e.c}" stroke-width="${e.dash ? 2 : 3}"${e.dash ? ' stroke-dasharray="5 4"' : ""} stroke-linejoin="round"/>`).join("")}
 ${ends.map((e) => `<g transform="translate(${W - R + 4} ${e.y - over})"><line x2="10" y1="0" y2="0" stroke="${e.c}" stroke-width="3"${e.dash ? ' stroke-dasharray="4 2"' : ""}/><text x="14" y="4" class="v" style="font-size:12px">${e.short || e.n}</text><text x="14" y="16" style="font-size:11px">${zrun(e.run)}</text></g>`).join("")}
 ${daysOf(t)
@@ -1114,7 +1133,7 @@ ${daysOf(t)
 <rect x="${x(i)}" width="${w}" y="0" height="${H + 40}" fill="transparent" data-tip="${esc(
   `<b>Total by ${wd(d)} ${md(d)}'s report</b>${thick
     .flatMap((e) => e.m.filter(([j]) => j === i + 4).map(([, v]) => `${e.n}: ${Math.round(v)}"`))
-    .join("<br>")}`,
+    .join("<br>")}${thin.length ? `<br>Members: ${((v) => `${v[Math.floor(v.length * 0.1)]} to ${v[Math.ceil(v.length * 0.9) - 1]}" for 8 in 10`)(thin.map((m) => Math.round(m[i + 4] / 10)).sort((a, b) => a - b))}` : ""}`,
 )}"/>`;
   })
   .join("")}</svg>`;
@@ -1148,14 +1167,37 @@ ${daysOf(t)
         })
         .join("")}</tbody></table>`;
     },
-    end = (t, c, q) => Math.round(share(names.map((n) => r.runs[n][t][c].map(within)), q));
+    end = (t, c, q) => Math.round(share(MIX.map((n) => r.runs[n][t][c].map(within)), q));
   return {
-    r, runs, names, PLACE, COLOR, FELL, LAST, bars, boxes, grid, trends, reach, end, lone, all, abreast,
-    adding: (t, c, top, step) =>
-      lines(t, c, top, step, [
-        ...names.map((n) => ({ n, run: t, c: COLOR[n], m: line(n, t, c) })),
-        ...(lone(t, c).length ? [{ n: DET, short: "Deterministic", run: r.single.run, c: "var(--ink)", m: lone(t, c), dash: true }] : []),
-      ]),
+    r, runs, names, MIX, PLACE, COLOR, FELL, LAST, bars, boxes, grid, trends, reach, end, lone, all, abreast,
+    /* only: one model, with its members; without it, the average of each. Both places share the scale. */
+    adding: (t, c, only = "") => {
+      const places = Object.keys(PLACE),
+        beside = (x) => (!only || only === "European" ? lone(t, x) : []),
+        most = Math.max(...places.flatMap((x) => [...(only ? r.runs[only][t][x].map((m) => m[LAST] / 10) : names.map((n) => avg(n, t, x, LAST))), ...beside(x).map(([, v]) => v)]));
+      return lines(
+        t,
+        c,
+        scale(most),
+        [
+          ...names.filter((n) => !only || n === only).map((n) => ({ n: only ? `${n} average` : n, short: only ? "Average" : n, run: t, c: COLOR[n], m: line(n, t, c) })),
+          ...(beside(c).length ? [{ n: DET, short: "Deterministic", run: r.single.run, c: "var(--ink)", m: beside(c), dash: true }] : []),
+        ],
+        only ? r.runs[only][t][c] : [],
+      );
+    },
+    notice,
+    /* this run against the newest (or, for the newest, against the one before): the same mornings, European and American averaged, as
+       {than, last, was, is, days: [[morning, inches here less inches there]]} */
+    against(t, c) {
+      const than = t === runs[0] ? runs[1] : runs[0];
+      if (!than) return null;
+      const mine = Object.fromEntries(daysOf(t).map(([i, d]) => [d, all(t, c, i + 4) - all(t, c, i)])),
+        its = Object.fromEntries(daysOf(than).map(([i, d]) => [d, all(than, c, i + 4) - all(than, c, i)])),
+        both = Object.keys(mine).filter((d) => d in its),
+        sum = (o) => both.reduce((x, d) => x + o[d], 0);
+      return { than, first: both[0], last: both.at(-1), here: sum(mine), there: sum(its), days: both.map((d) => [d, mine[d], its[d]]).sort((x, y) => Math.abs(y[1] - y[2]) - Math.abs(x[1] - x[2])) };
+    },
     /* count only these morning reports, 5 am to 5 am; false when this run doesn't reach them. No mornings: all 15 days. */
     over(t, first, last) {
       if (!first) return (win = [0, LAST]) && true;

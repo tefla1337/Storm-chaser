@@ -437,7 +437,7 @@ const PLACES = [
     ["Winter Park", -105.786, 39.873],
     ["A-Basin", -105.876, 39.629],
     ["Copper", -106.165, 39.479],
-    ["Snowmass", -106.95, 39.19],
+    ["Highlands", -106.867, 39.151],
   ];
 
 /* each: name every Colorado resort, or only mark them and write "Colorado resorts" once. Returns the space the names take. */
@@ -588,10 +588,34 @@ function sinceThen(pic, b, from) {
   }
   return pic.since;
 }
+/* v2, run against run: snow in one run less the snow in an older one, both up to the same hour and counted from the same start. In inches: brown less, blue more. */
+const CHANGE = [
+  [-1e9, "#ffe3b0"],
+  [-12, "#ffb45c"],
+  [-8, "#df8433"],
+  [-4, "#a8623a"],
+  [-2, "#7a5644"],
+  [-1, ["#303132", 0]],
+  [1, "#4a677f"],
+  [2, "#3f86c0"],
+  [4, "#46aaf2"],
+  [8, "#93d3ff"],
+  [12, "#e2f4ff"],
+];
+const changeKey = () =>
+  ["-12", "-8", "-4", "-2", "-1", "same", "+1", "+2", "+4", "+8", "+12"].map((n, i) => `<span><i style="background:${i === 5 ? "#303132" : CHANGE[i][1]}"></i>${n.replace("-", "\u2212")}</span>`).join("");
+/* The run's own picture for one hour, and what had fallen by `since`. */
+async function totalAt(g, t, since) {
+  const start = g.frames.findIndex((f) => Date.parse(g.run) + f.h * 36e5 === Date.parse(since)),
+    k = g.frames.findIndex((f) => Date.parse(g.run) + f.h * 36e5 === t);
+  if (k < 0) throw Error("that run doesn't reach this hour");
+  const [pic, before] = await Promise.all([rainPicture(g, k), start < 0 ? null : rainPicture(g, start)]);
+  return { v: sinceThen(pic, before, RATIOS.kuchera.from).v, sites: Object.fromEntries(Object.entries(g.sites).map(([c, v]) => [c, v[k][1] - (v[start]?.[1] ?? 0)])) };
+}
 /* ECMWF's single run: rain, snow and ice, pressure and thickness. k: the hour's number in the list, or t: the time to show.
    between: 0 to 1, how far on the way to the next hour, for play. ratio: draw that run's total snow instead, by this RATIOS name,
    counted from the time `since` (the newest run's start), so that an older run isn't ahead only because it began earlier. */
-async function drawTrack(cv, view, k, t, dir = "data/", between = 0, ratio = null, since = null) {
+async function drawTrack(cv, view, k, t, dir = "data/", between = 0, ratio = null, since = null, less = null) {
   const [g, lines] = await Promise.all([getJSON(dir + (ratio ? "total.json" : "track.json")), getJSON("assets/outline.json")]);
   /* where the count starts in this run, and so its first hour with anything to show */
   const start = ratio ? g.frames.findIndex((f) => Date.parse(g.run) + f.h * 36e5 === Date.parse(since)) : -1;
@@ -634,7 +658,19 @@ async function drawTrack(cv, view, k, t, dir = "data/", between = 0, ratio = nul
   ctx.drawImage(ground, 0, 0, w, h);
   const totals = (from) => ({ a: sinceThen(rain, before, from), b: sinceThen(rain2, before, from) });
   ctx.globalAlpha = RAIN;
+  /* against an older run (its folder): the difference at each point, in inches */
+  let moved = null;
+  if (less) {
+    const old = await getJSON(less + "total.json"),
+      time = Date.parse(g.run) + F.h * 36e5,
+      A = await totalAt(g, time, since),
+      B = await totalAt(old, time, since),
+      id = [g.run, old.run, time].join();
+    if (cv.moved?.id !== id) cv.moved = { id, v: A.v.map((x, i) => x * x - B.v[i] * B.v[i]), nx: g.nx, ny: g.ny, sites: Object.fromEntries(Object.keys(A.sites).map((c) => [c, [B.sites[c], A.sites[c]]])) };
+    moved = cv.moved;
+  }
   ctx.drawImage(
+    moved ? bands({ W, H, pos, shade, light: 0.6, a: moved, steps: CHANGE }) :
     bands({
       ...{ W, H, pos, f: on, shade, light: 0.6 },
       ...(ratio
@@ -664,10 +700,15 @@ async function drawTrack(cv, view, k, t, dir = "data/", between = 0, ratio = nul
       ...shown,
       sites: Object.fromEntries(Object.entries(g.sites).map(([c, v]) => [c, v[shown.k].map((x, i) => Math.max(0, x - (v[start]?.[i] ?? 0)))])),
       since: start < 0 ? g.run : since,
+      moved: moved?.sites,
       read: (x, y) => {
         const [lo, la] = lonlat(x, y),
           [i, j] = [(lo - g.w) / g.step, (g.n - la) / g.step];
         if (i < -0.5 || j < -0.5 || i > g.nx - 0.5 || j > g.ny - 0.5) return null;
+        if (moved) {
+          const d = at(moved.v, g.nx, g.ny, i, j);
+          return `<b>${Math.abs(d) < 0.5 ? "About the same" : `${Math.round(Math.abs(d))}" ${d < 0 ? "less" : "more"} snow`}</b>than the older run`;
+        }
         const now = pixel(on < 0.5 ? rain : rain2, i, j),
           then = before ? pixel(before, i, j) : [0, 0, 0],
           inches = MOST.map((most, c) => (Math.max(0, now[c] ** 2 - then[c] ** 2) * most) / 65025),
@@ -772,13 +813,14 @@ async function drawTrack(cv, view, k, t, dir = "data/", between = 0, ratio = nul
 
 /* The flow map: canvas, layer name, frame number (or the time to show) -> draws it. Returns read(x, y), the pointer's text. */
 /* dir: the folder of the run shown; regular: the folder with the regular ensemble of that run, for the AI against physics map. */
-async function drawFlow(cv, layer, k, at0, model = "phys", dir = "data/", regular = dir) {
+/* older, v2: the folder of an older run, whose heights this one is then held against */
+async function drawFlow(cv, layer, k, at0, model = "phys", dir = "data/", regular = dir, older = null) {
   const L = LAYERS[layer],
     base = dir + MODELS[model].file,
     [g, extra, other, normal, lines] = await Promise.all([
       getJSON(layer === "diff" ? dir + "flow-ai-height.json" : base + "height.json"),
       L.file ? getJSON(`${base}${L.file}.json`) : null,
-      layer === "diff" ? getJSON(regular + "flow-height.json") : null,
+      older ? getJSON(older + "flow-height.json") : layer === "diff" ? getJSON(regular + "flow-height.json") : null,
       getJSON("assets/normal500.json"),
       getJSON("assets/outline.json"),
     ]);
@@ -823,8 +865,12 @@ async function drawFlow(cv, layer, k, at0, model = "phys", dir = "data/", regula
   /* AI against physics: g is the AI ensemble, z2 the regular one at the same hour of the same run */
   let z2 = null;
   if (other) {
-    const q = other.run === g.run ? other.frames.find((f) => f.h === hour) : null;
-    if (!q) throw Error("the two ensembles are from different runs");
+    const q = older
+      ? other.frames.find((f) => Date.parse(other.run) + f.h * 36e5 === Date.parse(g.run) + hour * 36e5)
+      : other.run === g.run
+        ? other.frames.find((f) => f.h === hour)
+        : null;
+    if (!q) throw Error(older ? "the older run doesn't reach this hour" : "the two ensembles are from different runs");
     z2 = q.fine ||= finer(decode(other, other.frames.indexOf(q)), other.nx, other.ny);
   }
   const physAt = (x, y) => at(z2.v, z2.nx, z2.ny, 2 * x, 2 * y);
@@ -835,14 +881,14 @@ async function drawFlow(cv, layer, k, at0, model = "phys", dir = "data/", regula
       : (x, y) => heightAt(x, y) - usualAt(x, y);
   ctx.fillStyle = isDark() ? "#c9c6d4" : "#f3f2f7";
   ctx.fillRect(0, 0, w, h);
-  paint(ctx, w, h, W, H, L.stops, (p) => val(G.gx[p], G.gy[p]));
+  paint(ctx, w, h, W, H, older ? LAYERS.diff.stops : L.stops, (p) => val(G.gx[p], G.gy[p]));
   polylines(ctx, lines.flowStates, to, "#5d587580", 0.7);
   polylines(ctx, lines.flow, to, "#2a2540", 1);
   const px = (gx, gy) => to(g.w + gx / 2, g.n - gy / 2);
   for (const [q, color, dash] of z2
     ? [
-        [z2, "#17132b", []],
-        [z, "#c81673", [7, 5]],
+        [older ? z : z2, "#17132b", []],
+        [older ? z2 : z, "#c81673", [7, 5]],
       ]
     : [[z, "#17132bd9", []]]) {
     ctx.setLineDash(dash);
@@ -855,7 +901,7 @@ async function drawFlow(cv, layer, k, at0, model = "phys", dir = "data/", regula
     }
   }
   ctx.setLineDash([]);
-  const zl = z2 || z;
+  const zl = older ? z : z2 || z;
   const seen = [];
   for (const lon of [-150, -132, -98])
     for (let j = 0; j < z.ny - 1; j++) {
@@ -885,6 +931,7 @@ async function drawFlow(cv, layer, k, at0, model = "phys", dir = "data/", regula
         H = heightAt(a, b),
         v = val(a, b),
         off = Math.round(H - usualAt(a, b));
+      if (older && H === H) return `<b>${Math.abs(Math.round(v)) < 5 ? "About the same" : `${Math.abs(Math.round(v))} m ${v < 0 ? "lower, so more trough" : "higher, so more ridge"}`}</b>${Math.round(H / 10)} dam now, ${Math.round(physAt(a, b) / 10)} in the older run`;
       if (z2 && H === H)
         return `<b>AI ${Math.abs(Math.round(v))} m ${v < 0 ? "lower" : "higher"}</b>AI ${Math.round(H / 10)} dam, regular ensemble ${Math.round(physAt(a, b) / 10)}`;
       return H !== H
