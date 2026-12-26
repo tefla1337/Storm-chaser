@@ -386,6 +386,8 @@ read by nothing. (The "no forecast logged" check used to count a row of any sour
 Dec 15 it counts the system's own rows only, `pipeline/score_forecasts.py`.)
 
 ## 6. Short range: an HRRR backtest and an RRFS side-by-side (added Dec 15, Aybars)
+**Dropped Dec 26 2026 (Aybars):** the April retests of HRRR day 1 against day 2 and of HRRR's snowfall at the Colorado resorts. One more winter is unlikely to change how we use either.
+
 **Why:** the Blend backtest stops a day before the snow and tests no short-range model, and Colorado day
 trips are decided the night before from HRRR, the RRFS ensemble and the Blend.
 
@@ -1665,6 +1667,8 @@ and while a wind file is missing or short (under 95% of the season's hours, the 
 Dec 22 (above); (4) `score --reviewed`, done Dec 22 at 4b522dd: A1 pass, A3 and J1 not shown, W1 too thin; (5) the reading, done Dec 22: `research/backtest.md`, "Four flow claims".
 
 ### Forecast-wind log (rules fixed Dec 22 2026, before the log was built or run)
+**The April reading was dropped Dec 26 2026 (Aybars):** its code was never built, and one winter of flagged storms would likely give counts only. The log can still be rebuilt; the named reason in `model-trust.md` stays.
+
 **Why (Aybars, Dec 22, decision card "Merge, use it, and log it").** A1 was sorted by the wind that *happened*, on NBM v4. In use we have a wind *forecast* and NBM v5.
 This log puts the two beside each other as they stood before the snow fell. **No new save:** `runs-2026-27` already keeps every NBM pull and every ECMWF ensemble (IFS ENS) run the
 flow job caught, with the time each was fetched. `flow_claims.py log` only reads them, so the table can be rebuilt any day. It comes out the same unless
@@ -1915,6 +1919,8 @@ Before the factor the real count is 374 windows at days 3 to 5, 239 and 275 in t
 **"Follow the day's spread" can also be won by differences between places,** not only between days.
 
 ### Part 2: this winter's Utah ranges (read once, on or after Apr 30 2027)
+**Dropped Dec 26 2026 (Aybars), unread:** one winter could show only a gross fault. The runs are still saved.
+
 - **What there is:** Alta's text page only, 10th/50th/90th of all 82 members, water and snow, saved from the Dec 11 12z run on (18 runs by Dec 22; not every run is posted). The other sites are pictures without those percentiles. **The university keeps about five weeks of old pictures**
   (back to Nov 17 when checked on Dec 22) and no old text pages, so past winters cannot be had from it.
 - **Which totals:** percentiles of a running total are true ranges only from the run's own start; differences between two times are not (`pipeline/score_forecasts.py` header, "Most likely, and no range"). So: totals **through mornings 2, 5 and 8** after the start. A 12z run starts at 5 am MST, an hour after
@@ -2228,6 +2234,8 @@ After review only these changed: which NBM, the "can't say" answers, and who own
 Enough to run. A storm with both flows counts in both rows. **Even a yes would not explain Dec 12 or 16:** those winds averaged west. **Likely result,** given §9's 0.75: "different, no use" or "no".
 
 ### Test 2: where does the summit land when NBM calls 3"+? (needs a summit record)
+**Dropped Dec 26 2026 (Aybars), unread:** this winter is likely too thin for a verdict ("Counts" below), and one winter can't make a rule card.
+
 The question we really have. **It can't be run today.** Two ways, never pooled: (i) the 2024-25 record, if its author or the resort says yes; (ii) this winter's log, from Dec 24 to Apr 15, read once on Apr 30 2027. Dec 12 to 23 is left out: it raised the question.
 - **Rows:** NBM 3"+ for the next report. (i): the 06z run the day before. (ii): the newest run saved before the morning brief. **Number:** the median of summit ÷ NBM, 90% range as in Test 1, with mid ÷ NBM and total summit ÷ total mid on the same days beside it.
 - **Outcomes.** *Too thin:* under 40 days or 20 storms; counts and the days listed, no verdict. *Low at the summit:* range wholly above 1.10. *Not low:* range tops out at 1.10 or under. *Not decided:* the rest.
@@ -2541,7 +2549,7 @@ Three-day totals of gauge days 3 to 5, 6 to 8 and 9 to 11, all issue days with a
 | Days 3 to 5 / 6 to 8 / 9 to 11 | 34.7 / 45.0 / 52.8 | 63.6 / 63.4 / 64.0 | 8.80 / 11.72 / 13.94 | 16.40 / 16.26 / 16.56 |
 
 **The winters.** Tuning: 2020-21, 2021-22, 2023-24, 2024-25. **Set aside: 2022-23 and 2025-26,** the last winter of each of §21's two eras, a pick no result had a say in. Until `aside` runs, the script reads no gauge day of either, not even for what is usual. A tuning winter being scored is left out of what is usual too. At Alta the usual rests on 5 winters (2019-20, 2020-21, 2021-22, 2023-24, 2024-25), 4 when one of them is being scored.
-**This winter is not used at all:** its ensembles beside Alta are read once, on Apr 30 (§16 Part 2).
+**This winter is not used at all:** its ensembles beside Alta were kept for §16 Part 2 (dropped Dec 26).
 **How weak the set-aside check is.** All six winters have been read here for other questions (§14, §16, §17, §21, §22), so it guards against picking by chance, not against ideas that came from those winters. Several did: a factor for each half of the season (§22, by winter, the two set aside included), four points for one cell and a factor for each distance (§21, pooled); and, less directly, the wind factor (§12, §15), European against American (§14), the spread and the odds changes (§16, §17, §21).
 The two winters are also odd ones: 2022-23 was Alta's snowiest since 2004 (903"), 2025-26 its least snowy (321") and densest. A real gain can fail there.
 
@@ -2803,7 +2811,7 @@ The app's words: "starts today or tomorrow" is 1 to 2 in the tables here, "2 to 
 - Storms starting 5 or more days out (first report 6 or more ahead) can't be tested here. They take the 4-days-out outcome if that is worse or no gain; otherwise they say untested.
 - The day and night halves of a box, shown on short storms that start within 4 days, are untested at every distance: a morning report can't see them.
 - The app quotes the three distances' own figures. Single days are printed beside them and are not quoted: each has its own luck.
-- **Proposed: the live 15-storm check in `IMPROVE.md` stays, but as a description** (that page is not edited here). It alone sees NBM v5, the NWS grid and our own windows. Fifteen storms can't settle a gain this small, so its "if no better than even, whole days only" would go, and this table decides instead.
+- **Proposed: the live 15-storm check in `IMPROVE.md` stays, but as a description** (that page is not edited here). It alone sees NBM v5, the NWS grid and our own windows. Fifteen storms can't settle a gain this small, so its "if no better than even, whole days only" would go, and this table decides instead. **Dropped Dec 26 2026 (Aybars):** too few storms to settle anything.
 
 **The counts (Dec 25, forecasts and which mornings were reported; no amount read).** 90 of 5,425 site-runs lack a step and are out.
 | Days ahead | Cases / storms | With every report | Storms a winter, fewest to most | Mornings: 2 / 3 / 4 / 5+ | Middle storm by NBM |
@@ -3840,7 +3848,7 @@ The plan Aybars approved said to drop it if the rules "don't beat going at the f
 10. Done Dec 22: §15's two more Alta flow claims (`research/backtest.md`, "Two more Alta flow claims").
 11. Done Dec 22: §17's test of whether the ensembles warn of big days (`research/backtest.md`, "Do the ensembles warn of big days?"); its proposal waits for Aybars.
 12. Done Dec 23: §18's fall reading of RRFS and HRRR water (`research/backtest.md`, "RRFS and HRRR water this fall"); its winter check is due Jan 2 (`TODO.md`).
-13. Added Dec 24: §19's list of why Steamboat's summit beats our calls (design reviewed first, then the Dec 22 and 23 reading, then Test 1). Test 1 done Dec 24: not shown (`research/backtest.md`, "Does northwest flow make NBM miss low at Steamboat?"); Test 2 waits for a summit record.
+13. Added Dec 24: §19's list of why Steamboat's summit beats our calls (design reviewed first, then the Dec 22 and 23 reading, then Test 1). Test 1 done Dec 24: not shown (`research/backtest.md`, "Does northwest flow make NBM miss low at Steamboat?"); Test 2 dropped Dec 26 (Aybars).
 14. Done Dec 24: §20's backtest of past RRFS snow with Utah's ratio beside HRRR and NBM (`research/backtest.md`, "Past RRFS snow at Utah's ratio"); its one hint goes to the Jan 3 review.
 15. Done Dec 24: §21's test of the 15-day snow chart past day 8 (`research/backtest.md`, "The 15-day snow chart past day 8"); merged (PR 220).
 16. Done Dec 24: §22's two runs on where an Alta storm total starts (`research/backtest.md`, "Why our European reads twice Utah's at Alta"): the whole season read "closed"; January to April alone reads low, and Aybars took a tenth there (PR 223).

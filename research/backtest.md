@@ -564,7 +564,7 @@ stake: said 6"+ at day 1, 86% reached 6" (n=102) against 90% (n=108).
    short range]`. The advantage isn't established on 3"+ days or at the Collins stake." By the ladder this could support `working` for that narrow sentence only; the
    "much less reliable", RRFS and total-water halves stay as they are.
 2. **No card on HRRR's snowfall number at the Colorado resorts.** It is the result most likely to matter for a day trip and it
-   is a description: 2025–26 is thin in every 6"+ cell. Retest when 2026–27 is in the archive (April); until then a brief may
+   is a description: 2025–26 is thin in every 6"+ cell. The April retest was dropped Dec 26 2026 (PLAN §6); a brief may
    say "HRRR's snowfall ran high at A-Basin and Copper in five earlier seasons", never apply a correction.
 3. **Pull the 18z runs** so the night-before window exists: it is the question the section was added for, and nothing here
    answers it. Cost not measured.
@@ -2523,7 +2523,7 @@ counts only.
      gives the Dec 21 16z NBM as Fri 3.1" + Sat 5.6" at the JHRV cell (10,247 ft), 8.7" together (mine, the sum; the
      Dec 21 brief prints only the three-morning 10.5"), so a row is possible. That is a 16z run at the Bowl's cell,
      not the 06z run the row needs. Whether the archive's NBM point is that cell was not checked.
-2. **My recommendation: log it as a shadow number first; do not adopt the card now.** Bears on the headline number
+2. **(Logged from Dec 22; closed Dec 26 2026, unread.) My recommendation: log it as a shadow number first; do not adopt the card now.** Bears on the headline number
    Aybars sees two to three days before a Jackson trip, which is when he commits. Reasons to hold the card: the brief's
    Jackson call is for the Bowl, so the card has no logged amount to move and its only effect today would be the
    version bump; the test leans toward a pass and one of two cells failed; at the Bowl the live sign has been the other
@@ -2899,7 +2899,7 @@ Descriptions, written after the result; run by hand, not in the repo. They can w
 
 ### Proposals
 1. **No card and no number changes for A2 or A4.**
-2. **Look at A4 again in April:** Alta's forecast-wind log already lists NBM's call and the forecast wind direction each morning, so south-southwest mornings can be added when that reading's code is written (not built yet).
+2. **(Dropped Dec 26 2026 with the log's reading, PLAN §12.) Look at A4 again in April:** Alta's forecast-wind log already lists NBM's call and the forecast wind direction each morning, so south-southwest mornings can be added when that reading's code is written (not built yet).
    Those are storms this test never saw. As a description. A2 can't be read there: the log does not count northwest hours.
 3. **Stop drawing Alta wind claims from these winters.** What is left in them is too small to show (`IMPROVE.md`).
 
@@ -3117,7 +3117,7 @@ The flat range was tried around the ensemble's middle, not around ours, so 54 an
 **What could still be wrong.** Water only: the snow ratio adds doubt of its own, so for snow these are nearer a floor. The widths are around the ensemble's middle after a correction; if our most likely number is better than that, ours could be narrower, and nothing here shows either way. The replay is no support: its ranges held 63% a day out and 79%
 two to three days out (3"+), with a most likely that ran low. The windows are 2, 3 and 3 days long, so part of the step from days 1 to 2 to days 3 to 5 may be length; single mornings are untested. Three winters; ECMWF changed again in May 2026; 00z runs only; gauges have errors of their own.
 
-**This winter's Utah ranges** are counted, not read, until Apr 30 2027 (§16 Part 2): 4, 11 and 14 wet runs so far through mornings 2, 5 and 8, which make 2, 3 and 2 separate windows. By spring that may still be too few to say more than "grossly off".
+**This winter's Utah ranges** won't be read (§16 Part 2, dropped Dec 26 2026). Counted on Dec 22: 4, 11 and 14 wet runs so far through mornings 2, 5 and 8, which make 2, 3 and 2 separate windows. By spring that may still be too few to say more than "grossly off".
 
 **Proposal to Aybars (one; drafted Dec 22 on his "Merge and draft the rule", home now `playbook/model-trust.md` "Ranges widen with distance").** Change the range only where it was out of line: 6"+ totals first due 4 to 9 mornings out start from item 6's rule; everything else stays by judgment. Item 5 favours following the day's own spread a week out,
 but no saved product gives the spread of a total between two mornings, so the draft uses set shares; they scored worse than the day's spread there and still much better than a flat 0.50 to 1.70. **It cuts against his Dec 18 complaint that the ranges are too wide,** so the brief never quotes those ranges without the likely band and the odds.
@@ -3328,7 +3328,7 @@ reading was written. The **index** is what fell on northwest days, divided by wh
 - **The wind is what happened.** A forecaster has only a forecast, which will put some days in the wrong group.
 - **NBM was v4 in these winters.** It is v5 now.
 
-**Next.** These winters are not run again for this question. What is left is §19's Test 2, the summit itself: this winter's log on Apr 30, or sooner if the locked 2024-25 record is shared. Even there, wind direction is a description beside the result, with no verdict of its own.
+**Next.** These winters are not run again for this question. §19's Test 2, the summit itself, was dropped Dec 26 2026 (Aybars).
 
 By size of call, as printed (a description):
 
@@ -3973,7 +3973,7 @@ So the spring test's one candidate now mends both. The ratio alone is printed be
 The sentence in the app (1), and dropping the "whole days only" rule (3), are in this section's pull request (234) and take effect only if Aybars says yes to merging it.
 1. **Keep the day boxes** for storms that start up to 4 days out, with one line about whole days: "for storms starting today or tomorrow, the biggest day was right 7 of 10, 4.5 by guessing". At 2 to 3 days out it reads 6 of 10 and 4.3; at 4 days out, 7 of 10 and 5.4, on two-morning storms only. Storms of 3 or more mornings closer in read 62% (today or tomorrow) and 57% (2 to 3 days out).
 2. **Storms that start 5 or more days out:** keep the boxes and say "timing this far out is untested". Say the same of the day and night halves wherever they show.
-3. **The live 15-storm check in `IMPROVE.md` becomes a description** of NBM v5, the NWS grid and our own windows. Its "whole days only" rule goes, because 15 storms can't settle a gain this small.
+3. **(Dropped Dec 26 2026.) The live 15-storm check in `IMPROVE.md` becomes a description** of NBM v5, the NWS grid and our own windows. Its "whole days only" rule goes, because 15 storms can't settle a gain this small.
 
 **Exact run.** `research/day_timing.py score --reviewed` at c82ad80, on `research-data` `blend/asnow/` (35326fe), `climo` `data/alta_collins_daily.csv` (06f67e3) and the two private resort files. Nothing else was cut after the result.
 

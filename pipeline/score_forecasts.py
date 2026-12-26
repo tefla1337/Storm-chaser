@@ -284,6 +284,15 @@ forecasts' slices: "Standing forecast"). Fixed before any real slice was read.
   Date: at the first monthly playbook review (about the 10th of the month) after the 6"+ slice reaches reading
     size (30+ rows and 30+ independent storms); if it has not by Apr 30 2027 (season's end), on that date, as a
     description. The Jan 10 2027 review reads the slice counts (rows, storms) only, no rate or error.
+  Early looks (Dec 26 2026; Aybars, DECISIONS.md), fixed before either look: on Wed Feb 10 and Wed Mar 10 2027 our own record is
+    looked at, as a DESCRIPTION only.
+    What: the slice table and membership lines as the scorecard prints them, each line on its own: our miss (mean abs err), over or under
+      (bias), and how often the range held, with rows and independent storms beside every number. Under SLICE_THIN rows: counts only, as
+      ever. The decision log: counts only. Experts, outside models and single-morning calls wait for the first reading.
+    Nothing changes because of a look: no forecast rule, no range, no grade, whatever it shows; no change that lands that month may give it as
+      a reason. The looks are extra peeks at the rows the first reading is made on, so they make that reading a little less clean, and
+      acting on them would make it worse. A mistake one turns up (code or data wrong, not a better idea) is still fixed.
+    The first reading keeps its date, minimum and questions. If it falls due on Feb 10 or Mar 10, it takes that look's place.
   Questions, read in this order, each on its own slice; leads are never pooled:
     1. 6"+: does the range hold on the days he'd drive for? Range hit rate, shown beside the stated ~80%.
     2. 6"+: which way do the misses go? Mean bias (forecast minus reported), the over and under counts, and
@@ -748,7 +757,9 @@ steenburgh, linden) or MODEL_SOURCES (opensnow-model) are snow-only:
     (source system only, as for blind rows).
 
 Jackson Hole headline shadow (Aybars, Dec 21 2026, "I pick this one, agree with rec": research/backtest.md, "Big-day
-under-call", step 2, proposal 2; DECISIONS.md). Written before any shadow row existed. It tests S1's Jackson scale live
+under-call", step 2, proposal 2; DECISIONS.md). **Closed Dec 26 2026 (Aybars), unread, too few cases by April (needs 20, about 15
+likely).** No new rows; the old ones are still listed and counted, and no value is printed. The rest is as it stood.
+Written before any shadow row existed. It tests S1's Jackson scale live
 and is never a call: it changes no number, range or odds in a brief and no system row, and adopts no rule card.
   Row: source SHADOW_SOURCE ("shadow-jh155"), site JHRV, at most one per issue day D, written only by code
     (pipeline/jackson_shadow.py --write, run by the morning scan, SCAN.md Write step 1; it writes only for today's MT
@@ -793,7 +804,7 @@ and is never a call: it changes no number, range or odds in a brief and no syste
     cases"): no value is read before 20 counted rows. It is read once, at the first monthly playbook review (about
     the 10th) with 20+ counted rows: T at or below 0, reported with its interval, "holds" and supports proposing the
     card (research/backtest.md, step 2, proposal 1) to Aybars; T above 0 closes the shadow (rows stop). The Jan 10 2027
-    review reads counts only. On SHADOW_LAST_READ (Apr 30 2027) it is read as a description whatever the count.
+    review reads counts only. (A description on Apr 30 2027, whatever the count, went with the closing.)
 
 Three-model start (Aybars, Dec 23 2026: DECISIONS.md). Fixed Dec 24 2026, before any such row existed. Which was closer to the
 resort's report, the plain average of NBM, HRRR and the Utah RRFS chart that tomorrow morning's number starts from, or NBM alone?
@@ -900,7 +911,7 @@ definition above and no forecasts.csv row.
   Reading rule (the scorecard's, "Slices" and "First reading" above): groups are tier 3 GO, tier 3 SKIP, final WATCH,
     skied-no-call, missed days, worth by call. Under SLICE_THIN (20) rows a group prints counts only; from 20,
     shares as a description; reading size at READING_ROWS and READING_STORMS (30 rows, 30 units). The Jan 10 2027
-    review reads counts only. First read at the scorecard's first reading (the first monthly review after the 6"+
+    review and the two early looks ("Early looks" above) read counts only. First read at the scorecard's first reading (the first monthly review after the 6"+
     slice reaches reading size; else Apr 30 2027 as a description), in this order: (1) tier 3 GO, share that made
     6"+; (2) tier 3 SKIP, share wrong; (3) missed days, count per state; (4) worth by call, and GO made / not made
     against worth 4-5; (5) answers asked and missing. Every 6" line gives the headline count and the all-resorts
@@ -1015,7 +1026,6 @@ SHADOW_RUN_HOUR = 6                      # UTC cycle of the issue date; never an
 SHADOW_MORNINGS = (2, 3)                 # report mornings D+2 and D+3
 SHADOW_START = dt.date(2026, 12, 22)     # rows issued from the day after the decision count
 SHADOW_ROWS = 20                         # no value under it (the reading rule)
-SHADOW_LAST_READ = dt.date(2027, 4, 30)
 SHADOW_SEED, SHADOW_BOOT = 20261221, 10000
 # Decision log (header, "Decision log"): what he decided, never an amount.
 STANDING_START = None                    # MT day of the first graded 7 pm cutoff, or None: off (header, "Standing forecast")
@@ -1922,6 +1932,8 @@ SLICE_WET = 3.0                      # the 3"+ slice, and a storm morning (Aybar
 SLICE_HUGE = 12.0                    # the 12"+ slice: description only, never graded (header, "Slices")
 SLICE_LEADS = (("lead 1", 1, 1), ("lead 2-3", 2, 3), ("lead 4-7", 4, 7))
 SLICE_THIN = 20                      # ROADMAP §3 thin line (as RRFS_THIN): under it a slice prints counts only
+SLICE_LOOKS = ("Every slice is a description until the first reading (`TODO.md`); the looks on Feb 10 and Mar 10 2027 are "
+               "descriptions too, and nothing changes because of them.")   # header, "Early looks"
 READING_ROWS = 30                    # the first reading's minimum (header, "First reading")
 READING_STORMS = 30
 SLICE_REGION = {"CLN": "Utah", "JHRV": "Jackson", "GTFM": "Jackson", "STORM": "Colorado", "CABTP": "Colorado",
@@ -2029,12 +2041,12 @@ def slice_section(sysrows, far=None):
     new, old = slice_population(sysrows)
     out = ["", "### Slices (the standing forecasts; definitions and the reading rule: `pipeline/score_forecasts.py` header, \"Standing forecast\" and \"Slices\")",
            "One forecast a storm and site. Leads 2-3 and 4-7 are what stood at 7 pm three and five evenings before, each with its own storms, "
-           f"never added to another line. Under {SLICE_THIN} rows: counts only. Every slice is a description until the first reading (`TODO.md`)."] if far else [
+           f"never added to another line. Under {SLICE_THIN} rows: counts only. {SLICE_LOOKS}"] if far else [
            "", f"### Slices (rows issued from {SLICE_FROM}; definitions and the reading rule: `pipeline/score_forecasts.py` header, \"Slices\")",
            f"Rows issued before {SLICE_FROM} were logged under the old rule (only most likely water 0.15\"+ or WATCH; "
            f"from Dec 16 the home mountains too) and are in no slice: {len(old)} such rows, still in the tables above. "
-           f"A slice under {SLICE_THIN} rows prints counts only. Every slice is a description until the first reading "
-           f"(`TODO.md`), and is read there only at {READING_ROWS}+ rows and {READING_STORMS}+ independent storms. "
+           f"A slice under {SLICE_THIN} rows prints counts only. {SLICE_LOOKS} The first reading reads a slice "
+           f"only at {READING_ROWS}+ rows and {READING_STORMS}+ independent storms. "
            f"A slice takes rows on forecast or reported, and that selection can change its range hit against the stated ~80%. "
            f"The {SLICE_HUGE:g}\"+ slice is never graded: counts and membership only."]
     if not new:
@@ -4403,7 +4415,7 @@ def score_shadow(rows, main_dir, now):
     for x in counted:
         groups.setdefault(unit[id(x)], []).append(x["d"])
     out = {"counted": counted, "waiting": waiting, "not_counted": bad, "units": len(groups), "t": None, "ci": None}
-    if len(counted) >= SHADOW_ROWS or (counted and today >= SHADOW_LAST_READ):
+    if len(counted) >= SHADOW_ROWS:   # out of reach since it closed: no new rows
         import band_score as bsc
         mean = lambda gs: math.fsum(math.fsum(g) / len(g) for g in gs) / len(gs)  # noqa: E731
         out["t"] = mean(list(groups.values()))
@@ -4421,14 +4433,11 @@ def shadow_section(res, today):
          f"Counted rows: {n}; units (overlapping or touching mornings): {u}; waiting: {len(res['waiting'])}; "
          f"not counted: {len(res['not_counted'])}."]
     if res["t"] is None:
-        L.append(f"Counts only: no value is printed or read under {SHADOW_ROWS} counted rows (until {SHADOW_LAST_READ}).")
+        L.append(f"Closed Dec 26 2026, unread: too few cases by April (needs {SHADOW_ROWS}). No new rows. Counts only.")
     else:
         ci = f"[{res['ci'][0]:+.2f}, {res['ci'][1]:+.2f}]" if res["ci"] else "[no interval: under two units]"
-        if n >= SHADOW_ROWS:
-            word = (f"by the rule fixed Dec 21 2026 this reads \"{'holds' if res['t'] <= 0 else 'closes the shadow'}\", "
-                    f"read once at the first monthly review with {SHADOW_ROWS}+ counted rows")
-        else:
-            word = f"a description only (under {SHADOW_ROWS} rows, read on {SHADOW_LAST_READ} whatever the count)"
+        word = (f"by the rule fixed Dec 21 2026 this reads \"{'holds' if res['t'] <= 0 else 'closes the shadow'}\", "
+                f"read once at the first monthly review with {SHADOW_ROWS}+ counted rows")
         L.append(f"T = {res['t']:+.2f}\" {ci}, 90% (mean over units of |R - shadow| - |R - NBM|; below 0 = shadow "
                  f"closer): {word}.")
     L += [f"- not counted: {r['issued']} {r['site']}: {why}" for r, why in res["not_counted"]]

@@ -41,7 +41,7 @@ Dec 23 2026, for the two updates. **Cut** = done in this file's PR. The rest wai
 | Each day's weather by hand (Days) | **Cut** | The app's Ski days tab has it by code. Best day, day to avoid and why stay, in a sentence or two |
 | Picture by code | **Cut** from the steps | The app draws the numbers |
 | Band and odds pasted into words | **Cut** | The app shows them from the row |
-| Jackson shadow: row / line | Keep | The row is scored. That the line shows was his pick (`DECISIONS.md`, Dec 21): dropping it needs his yes |
+| Jackson shadow: row / line | **Cut** Dec 26, on his yes | Closed unread: too few cases by April |
 | Inputs as issued, forecast, decision, expert rows, verify line | Keep | Scoring |
 | "Did you ski" line | Keep; drop once the app's own question has been answered there | The app asks it already |
 | Radar line (`live/radar.md`) | **Cut** with the brief, Dec 24 | Only the check of a brief read it; saved updates hold the same |
@@ -204,7 +204,7 @@ Claude's proposal, Aybars's to accept by merging its PR (Dec 23).
 Audit F-06.
 
 #### Jackson headline shadow
-Aybars, Dec 21 2026. What it computes and how it is scored: `pipeline/score_forecasts.py` header, "Jackson Hole headline shadow". He picked a labelled line he can read; Notes sit folded under the app's system notes, so it stands in Wyoming's Why (Dec 24).
+**Step removed Dec 26 2026 (Aybars).** Aybars, Dec 21 2026. What it computed and how it was scored: `pipeline/score_forecasts.py` header, "Jackson Hole headline shadow". He picked a labelled line he can read; Notes sit folded under the app's system notes, so it stands in Wyoming's Why (Dec 24).
 
 #### Band and odds by code
 Aybars, Dec 21 2026. `band_score.py` prints the report mornings each line covers and marks a "single morning".
@@ -354,6 +354,7 @@ The prompt (this is the copy; the live scheduled message is updated to match it 
 - Why `url` comes from IEM: its time follows the local issue line and can differ from the path's.
 
 ## Method version
+- When a change may land: `pipeline/REVIEW.md`, "When a change to the method or the grading lands".
 - Aybars, Dec 17 2026. Labels are there so a change of method or model splits the scores instead of mixing into them. The scorer prints counted rows by both.
 - Why bump when unsure: a needless bump splits a group, a missed one mixes two. The exact files behind any brief are in its footer's `main` commit.
 - **Log** (one line per version, newest last):
