@@ -278,18 +278,24 @@ def side_parts(text):
     return SIDES.split(re.sub(r"\*\*((?:(?:the )?case (?:for|against)|in your shoes):)\s+([^*]+)\*\*", r"**\1** \2", text, flags=re.I))
 
 
+def decided(text):
+    """(text without the first sentence that gives the day we decide, [that sentence] or [])."""
+    first, *when = re.split(DECIDE % DAY, text, maxsplit=1)
+    if not when:
+        return text, []
+    said, *after = re.split(r"(?<=[.!?*])\s+(?=[^a-z\s])", when[0], maxsplit=1)
+    return " ".join([first, *after]), [said]
+
+
 def sides(row):
-    """A row with the labels SCAN.md "The case for and against" asks for taken out of its words into fields of their own, in whatever order they stand, before a question or
+    """A row with the labels an open trip had through Dec 26 2026 (its words are paragraphs since: told()) taken out of its words into fields of their own, in whatever order they stand, before a question or
     after it: "for", "against", "shoes", each only where something is said, and "decide", the sentence with the day we decide (before the first label, or closing the last
     part). A "Decide" inside a case stays there. Changes the row and returns it; a second time changes nothing."""
     text, ask = side_parts(row.get("text", "")), side_parts(row.get("ask", ""))
     parts = [(SIDE[k.lower()], said) for p in (text, ask) for k, said in zip(p[1::2], p[2::2])]
     if not parts:
         return row
-    first, *when = re.split(DECIDE % DAY, text[0], maxsplit=1)
-    if when:
-        said, *after = re.split(r"(?<=[.!?*])\s+(?=[^a-z\s])", when[0], maxsplit=1)
-        first, when = " ".join([first, *after]), [said]
+    first, when = decided(text[0])
     k, last = parts[-1]
     last, *end = re.split(DECIDE % ("" if k == "shoes" else DAY + "[^*]*$"), last, maxsplit=1)
     parts[-1] = k, last
@@ -304,24 +310,39 @@ def sides(row):
     return row
 
 
+def paragraphs(words):
+    """The words of one "Ahead" bullet: [its own line, the first paragraph under it, ...], each on one line."""
+    words = re.sub(r"\*\*((?:Question|Still open)[^*:]*:)\s+([^*]+)\*\*", r"**\1** \2", re.sub(r"(\n[ \t]*)[-*]\s+", r"\1", words))
+    return [re.sub(r"\s+", " ", x).strip() for x in re.split(r"\n\s*\n", words) if x.strip()]
+
+
 def told(words):
-    """The words of one "Ahead" bullet, nested bullets and all, as fields: "text", "ask" (its question) and what sides() finds."""
-    words = re.sub(r"\s+", " ", re.sub(r"\n\s*[-*]\s+", " ", words))
-    words = re.sub(r"\*\*((?:Question|Still open)[^*:]*:)\s+([^*]+)\*\*", r"**\1** \2", words)
-    text, _, ask = QUESTION.sub("\0", words, count=1).partition("\0")
-    return sides({"text": text.strip(" ,"), "ask": ask.strip()})
+    """The words of one "Ahead" bullet, nested bullets and all, as fields: "text", "ask" (its question) and, for an open trip told in paragraphs under its line
+    (SCAN.md, "An open trip, told in paragraphs"), "take", the list of them, and "decide", the sentence with the day we decide: on its line, or a paragraph of its
+    own at the end. One with the older labels, or no paragraphs, is read as before: sides()."""
+    line, *under = paragraphs(words) or [""]
+    if not under or side_parts(" ".join([line, *under]))[1:]:
+        text, _, ask = QUESTION.sub("\0", " ".join([line, *under]), count=1).partition("\0")
+        return sides({"text": text.strip(" ,"), "ask": ask.strip()})
+    cut = [QUESTION.sub("\0", x, count=1).partition("\0") for x in (line, *under)]
+    (line, *take), ask = [x[0].strip(" ,") for x in cut], " ".join(x[2].strip() for x in cut if x[2])
+    text, when = decided(line)
+    take = [x for x in take if x]
+    if take and not when and re.match(DECIDE % DAY, take[-1]):
+        when = [take.pop()]
+    return {"text": text.strip(" ,"), "ask": ask} | ({"take": take} if take else {}) | ({"decide": when[0].strip()} if when else {})
 
 
 def radar(text):
     """The brief's "On the radar" bullets, `**when · where (Tier n): status** the rest`, taken apart so the page can set them as rows.
     A bullet written another way becomes {"plain": its text}. None if no bullet can be read, or if there is text outside them: the page then shows
-    the section as it stands. The two cases and "In your shoes" become fields of their own (told())."""
+    the section as it stands. An open trip's paragraphs, indented under its bullet, become a field of their own (told())."""
     out = []
     first, *bullets = re.split(r"^- ", text, flags=re.M)
     if first.strip():
         return None
     for b in bullets:
-        if re.search(r"\n\s*\n\s*\S", b):           # a paragraph after the list
+        if re.search(r"\n[ \t]*\n\S", b):           # a paragraph after the list; an indented one is the bullet's own
             return None
         b = b.strip()
         m = re.match(r"\*\*([^*]+?) · ([^*]+?)\*\*(.*)", b, re.S)
@@ -634,6 +655,8 @@ def models(git, runs, now, problems, maps):
                 for f, x in zip(j["frames"], v):
                     if f["morning"] > today.isoformat():
                         put(c, f["morning"], nbm=x)
+                    elif f["morning"] == today.isoformat():
+                        out[c]["this_morning"] = x          # for new_snow() until the report is in
             for c, v in j.get("steps", {}).items():         # not in a file made before Dec 24 2026
                 out[c]["nbm6"] = {"from": j["from"], "in": v}
 
@@ -738,6 +761,38 @@ def models(git, runs, now, problems, maps):
 
 
 # ------------------------------------------------------------------ what fell
+AIR_RUNS = 6                            # European runs read back for the air while snow already on the ground was falling
+
+
+def air(git, sites):
+    """{site: {time (Z): (700 mb C, share of members with 1 mm+)}}, each time from the newest European ensemble run that has it. Also where 700 mb is under the model's ground: app_days.py says why."""
+    out = {c: {} for c in sites}
+    for p in git.newest("flow", "runs/ecmwf_ifs025_ensemble", AIR_RUNS):
+        for c, s in json.loads(git.read("flow", p))["sites"].items():
+            if c in out:
+                out[c].update({x["valid"]: (x["temp"][1], x["wet"]) for x in s["steps"] if x["temp"][1] is not None and x["wet"] is not None})
+    return out
+
+
+def new_snow(reports, calls, mornings, air):
+    """{day: app_days.tag()'s snow} at one resort: the report's inches once it is in, else our number's part for that morning, else NBM's.
+    reports: fell()'s days, with the report's own water where it has any."""
+    got = {m["d"]: (m["nbm"], "nbm", None) for m in mornings if m.get("nbm") is not None}
+    ours = {}
+    for k in calls:
+        for d, v in day_split.by_morning(k).items():
+            ours.setdefault(d, (v, "ours", None))
+    got |= ours | {x["d"]: (x["in"], "report", x.get("water")) for x in reports if x["in"] is not None}
+    out = {}
+    for d, (v, src, _) in got.items():
+        y = (dt.date.fromisoformat(d) - dt.timedelta(1)).isoformat()
+        prior = got.get(y, (None, None, None))[0]
+        top = d if v >= 3 or not prior else y                  # the snow being skied: this report's, or the one before under a dusting
+        inches, _, water = got[top]
+        out[d] = {"in": v, "from": src, "before": prior, "heavy": days.heavy(dt.date.fromisoformat(top), air, inches / water if water and inches else None, dt.date.fromisoformat(d))}
+    return out
+
+
 def fell(main, today):
     last, out, also = {}, {}, {"CLN": ("Snowbird", "snowbird")}       # the forecast made at Alta is for both; each reports its own snow
     for r in rows(main / "live" / "reported.csv"):
@@ -754,6 +809,8 @@ def fell(main, today):
                 since = num(r.get("snow_since_close"))      # the resort's own number, where it gives one; never larger than its 24 h
                 if since is not None and x["in"] is not None and since <= x["in"]:
                     x["since"] = since
+                if num(r.get("swe_24h")):
+                    x["water"] = num(r["swe_24h"])
                 got.append(x)
         # base at the stake itself where the report gives one, else the resort's headline; terrain open is on the headline row
         base, pct = (next((last[k, d] for k in slugs for d in reversed(days) if (k, d) in last and last[k, d][col]), None)
@@ -908,8 +965,12 @@ def build(main, git, now, maps, online=True):
     data["alerts"], data["alertsMissed"] = alerts or (None, {})
     if data["alertsMissed"]:
         problems.append({"what": "some NWS weather alerts", "why": "no answer for " + ", ".join(n for r, v in data["alertsMissed"].items() for n in ([r] if v is True else v))})
+    part("the air the snow falls through", lambda: air(git, m), {})
+    skies = data.pop("the air the snow falls through")
+    part("new snow by day", lambda: {c: new_snow((data["fell"].get(c) or {}).get("days", []), calls.get(c, []), [{"d": today.isoformat(), "nbm": x.pop("this_morning", None)}] + x["mornings"], skies.get(c, {})) for c, x in m.items()}, {})
+    fresh_snow = data.pop("new snow by day")
     for c, x in m.items():
-        x["days"] = days.weather(x.get("steps") or [], nxt, light and light["days"].get(c))
+        x["days"] = days.weather(x.get("steps") or [], nxt, light and light["days"].get(c), fresh_snow.get(c), c)
     data["runs"]["light"] = light and min((x[nxt.isoformat()].get("run", light["run"]) for x in light["days"].values() if nxt.isoformat() in x), default=None)
     if wind and now - when(wind[0]["run"]) <= dt.timedelta(hours=14):
         data["runs"]["wind"] = wind[0]["run"]

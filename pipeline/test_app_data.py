@@ -301,6 +301,50 @@ def test_the_two_cases_become_fields():
     assert ad.sides({"plain": "x"}) == {"plain": "x"}
 
 
+TRIP = """- **Dec 31 – Jan 3 · Alta (Tier 1): WATCH.** ~10" at Alta. Decide Sunday 12/27 for all four days, or Monday 12/28.
+
+  I'd keep it, short. Deep
+  & cold.
+
+  Home gets 6". Decide on the tram Sunday.
+
+  Alta needs a [parking reservation](https://reserve.altaparking.com).
+"""
+
+
+def test_an_open_trips_paragraphs_become_take():
+    take = ["I'd keep it, short. Deep & cold.", 'Home gets 6". Decide on the tram Sunday.', "Alta needs a [parking reservation](https://reserve.altaparking.com)."]
+    decide = "Decide Sunday 12/27 for all four days, or Monday 12/28."
+    want = {"when": "Dec 31 – Jan 3", "where": "Alta", "tier": "Tier 1", "call": "WATCH", "status": "", "text": '~10" at Alta.', "ask": "", "take": take, "decide": decide}
+    other = "- **Sat · Steamboat (Tier 3).** Snow.\n"
+    assert ad.radar(TRIP) == [want] and ad.radar(other + TRIP + other)[1] == want and len(ad.radar(TRIP + "\n" + other)) == 2
+    assert ad.sides(dict(want)) == want, "a second time changes nothing"
+    for t in (TRIP.replace("12/28.", "12/28. **Question:** is it free?"), TRIP + "\n  **Question: is it free?**\n"):         # on its line or last
+        assert ad.radar(t) == [want | {"ask": "is it free?"}], ad.radar(t)
+    assert ad.radar(TRIP.replace(" " + decide, "") + f"\n  {decide}\n") == [want], "the day we decide, a paragraph of its own at the end"
+    assert "decide" not in ad.radar(TRIP.replace(" " + decide, ""))[0], "one inside the talk stays there"
+    assert ad.radar(TRIP + "\nNot the bullet's.\n") is None
+    old = ad.radar(TRIP.replace("I'd keep", "**In your shoes:** I'd keep"))[0]
+    assert "take" not in old and old["shoes"].startswith("I'd keep it") and "parking" in old["decide"], "a labeled one is read as before, no word lost"
+
+
+def test_a_saved_update_keeps_the_paragraphs():
+    for end in ("", ", morning", ", afternoon"):
+        d, now = temp_main(), dt.datetime(2027, 1, 4, 3, tzinfo=dt.timezone.utc)
+        for name in ("forecasts", "decisions", "timing", "reported", "experts"):
+            shutil.copy(DAY / "live" / f"{name}.csv", d / "live")
+        (d / "live/briefs/2026-12-24.md").write_text(BRIEF, encoding="utf-8")
+        (d / "live/states.md").write_text("".join(f"## {n} (2027-01-03{end})\n### Ahead\n{TRIP}\n### Why\nA storm.\n" for n in ("Colorado", "Utah", "Wyoming")), encoding="utf-8")
+        u = json.loads(json.dumps(ad.su.snapshot(d, now, None)))
+        assert [len(r["take"]) for r in u["brief"]["rows"]] == [3, 3, 3], u["brief"]
+        for p in (d / "live/updates").glob("*.json"):
+            p.unlink()
+        (d / "live/updates").mkdir(exist_ok=True)
+        (d / "live/updates/2027-01-03-2000.json").write_text(json.dumps(u), encoding="utf-8")
+        page = ad.build(d, NoGit(), now, d, online=False)
+        assert page["updates"]["at"] == u["at"] and page["brief"]["rows"] == u["brief"]["rows"], "the same words, read again"
+
+
 def test_a_case_keeps_its_points_whole():
     """Bold leads, a "Decide" inside a case, a question before the cases and nested bullets: no word lost, no case hidden."""
     head, one = '- **Dec 31 – Jan 3 · Alta (Tier 1): WATCH.** ~10" at Alta. ', lambda x: ad.radar(x)[0]  # noqa: E731
@@ -341,14 +385,19 @@ def test_an_update_saved_before_the_cases_is_still_this_one():
     assert page["updates"]["at"] == u["at"] and page["brief"]["rows"][0]["shoes"] == "wait.", page["updates"]
 
 
-def test_the_page_shows_both_cases_open_and_escaped():
+def test_the_page_tells_a_trip_in_paragraphs_and_still_shows_an_old_one():
     if not shutil.which("node"):
         return
     js = (ROOT / "app" / "app.js").read_text(encoding="utf-8")
     pick = lambda a, b: js[js.index(a):js.index(b, js.index(a))]
     code = "const " + re.search(r"\besc = \(s\) =>.*", js)[0] + "\n" + pick("  const inline =", "  function markdown(") + pick("  const sentence =", "  /* ---- shared") + """
       const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);""" + pick("  function radar(b)", "  function outlook") + "console.log(radar({ rows: JSON.parse(process.argv[1]) }));"
-    show = lambda *x: subprocess.run(["node", "-e", code, json.dumps(ad.radar(CASES.format(" ".join(x))))], capture_output=True, text=True, check=True).stdout  # noqa: E731
+    draw = lambda t: subprocess.run(["node", "-e", code, json.dumps(ad.radar(t))], capture_output=True, text=True, check=True).stdout  # noqa: E731
+    show = lambda *x: draw(CASES.format(" ".join(x)))  # noqa: E731
+    new = draw(TRIP)
+    assert ("<div class=\"lead\"><p>I&#39;d keep it, short. Deep &#38; cold.</p><p>Home gets 6&#34;. Decide on the tram Sunday.</p><p>Alta needs a "
+            '<a href="https://reserve.altaparking.com">parking reservation</a>.</p><p>Decide Sunday 12/27 for all four days, or Monday 12/28.</p></div>') in new, new
+    assert "<h4>" not in new and "side" not in new and "undefined" not in new and new.count("Decide Sunday") == 1, new
     page = show(AGAINST + " **The days.** Two **good** ones.", FOR, SHOES + " <b>no</b>.")
     at = [page.index(x) for x in ("<h4>The case for</h4><p>Deep &#38; cold.</p></div>", "<h4>The case against</h4><p>Dense",
                                   "lighter.</p><p><strong>The days.</strong> Two <strong>good</strong> ones.</p></div>", "<h4>In your shoes</h4><p>Wait. &#60;b&#62;no",
@@ -594,6 +643,17 @@ def test_old_model_runs_are_named_not_shown():
     assert "2026-12-20" in why["NBM by resort"] and "a flow map from the last 36 hours" in why and "a storm track map from the last 36 hours" in why and data["sites"]["CLN"]["mornings"] == []
 
 
+def test_new_snow_by_day_is_the_report_then_ours_then_nbm():
+    box = lambda at, x: {"at": f"{at}Z", "steps": 4, "in": x, "share": 0}
+    call = {"first": "2026-12-28", "last": "2026-12-29", "ml": 9, "split": [box("2026-12-27T12:00", 6.5), box("2026-12-28T12:00", 2.5)]}
+    nbm = [{"d": f"2026-12-{d}", "nbm": x} for d, x in ((26, 1.0), (27, 2.0), (28, 4.0), (29, 4.0), (30, 0.4))] + [{"d": "2026-12-31", "nws": 3}]
+    air = {f"2026-12-{d}T{h}:00Z": (t, 1) for d, h, t in ((25, 18, -9), (26, 12, -9), (28, 12, -5), (30, 18, -2))}
+    got = ad.new_snow([{"d": "2026-12-25", "in": None}, {"d": "2026-12-26", "in": 12.0, "water": 0.9}], [call], nbm, air)
+    assert {d: (x["in"], x["from"], x["before"], x["heavy"]) for d, x in got.items()} == {
+        "2026-12-26": (12, "report", None, False), "2026-12-27": (2, "nbm", 12, False),          # 13:1; the day after skis that same snow
+        "2026-12-28": (7, "ours", 2, True), "2026-12-29": (2, "ours", 7, True), "2026-12-30": (.4, "nbm", 2, True)}
+
+
 def test_a_stalled_nws_read_gives_no_day_a_tag():
     row = {"t_lo_f": 10, "t_hi_f": 20, "wind_mph": 5, "wind_dir": "W", "gust_mph": 9, "snow_in": 0.0, "sky": [10, 10], "wx": "", "pop": 0}
     site = lambda read: {"wfo": "BOU", "update": "2026-12-22T00:00:00+00:00", "fetched": read, "rows": [row | {"t": f"2026-12-22T{h}:00Z"} for h in (12, 18)]}
@@ -607,7 +667,7 @@ def test_a_stalled_nws_read_gives_no_day_a_tag():
         def read(self, *a):
             return json.dumps({"sites": {"CABTP": site("2026-12-22T14:00+00:00"), "STORM": site("2026-12-21T20:00+00:00")}})
     data = ad.build(DAY, Nws(), NOW, pathlib.Path(tempfile.mkdtemp()), online=False)
-    assert [x["tag"] for x in data["sites"]["CABTP"]["days"]] == ["nice"] and data["sites"]["STORM"]["days"] == []
+    assert [(x["tag"], x["new"]) for x in data["sites"]["CABTP"]["days"]] == [("great", {"in": 6.0, "from": "report"})] and data["sites"]["STORM"]["days"] == []
     assert "not read for over 18 h: Steamboat" in next(p["why"] for p in data["problems"] if p["what"] == "NWS grid")
 
 

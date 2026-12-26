@@ -145,6 +145,10 @@ def test_states():
     assert with_states(STATES.replace("(2026-12-23)", "(2026-12-23, afternoon)")) == [] == with_states(STATES.replace("(2026-12-23)", "(2026-12-23, morning)"))
     for words in ("**The case for:** Cold. **The case against:** Windy. **In your shoes:** wait. Decide Friday.", "**In your shoes: I'd wait.** Decide Friday."):
         assert with_states(STATES.replace("A refresh.", words)) == [], "the labels are drawn as headings, not lost"
+    trip = "A refresh. Decide Friday.\n\n  I'd go. Cold.\n\n  Windy at home. Look again Sunday."
+    assert with_states(STATES.replace("A refresh.", trip)) == [], "paragraphs indented under a bullet are the bullet's"
+    out = with_states(STATES.replace("A refresh.", trip.replace("  Windy", "Windy")))
+    assert len(out) == 1 and "indent it two spaces" in out[0], out
     bad = lambda old, new: [x for x in with_states(STATES.replace(old, new, 1)) if x.startswith("live/states.md")]  # noqa: E731
     for old, new, words in (("- **Sat 12/26 · Steamboat (Tier 3): WATCH.**", "- **Chrome check:**", "Colorado, \"Ahead\": the bullet"),
                             ("- **Fri 12/25 to", "**Fri 12/25 to", "Wyoming, \"Ahead\": words before the first bullet"),
