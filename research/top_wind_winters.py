@@ -254,9 +254,17 @@ def usual(got):
     return {d: st.mean(v for (w, mo), vs in x.items() if mo == d.month and w != winter(d) for v in vs) for d in got}
 
 
-def judge(station, got, days, show=print):
+def weeks(days):
+    """For all mornings, where the two-day rule would chain a winter into one spell."""
+    out = {}
+    for d in days:
+        out.setdefault(d.toordinal() // 7, []).append(d)
+    return list(out.values())
+
+
+def judge(station, got, days, show=print, group=spells):
     """The verdicts of one station on these days."""
-    groups = spells(days)
+    groups = group(days)
     if len(days) < 40 or len(groups) < 25:
         show(f"  Too few: {len(days)} mornings, {len(groups)} spells")
         return ("Too few",)
@@ -322,7 +330,7 @@ def read(folder, stakes):
                 said = lambda ds: st.mean(fc[d, h, s][0] * aw.TOPS[HILLS[s]]["by"] for d in ds for h in SKI if (d, h, s) in fc)  # noqa: E731
                 print(f"  lost {len(gone)} powder mornings" + (f": the page's wind on them {said(gone):.1f}, on the rest {said(days):.1f}" if gone else ""))
                 print(" All mornings (a description)")
-                judge(s, got, list(got))
+                judge(s, got, list(got), group=weeks)
                 own = [d for d in days if RESORT[s] in powder[d]]
                 print(f" Its own {len(own)} powder mornings (a description)")
                 x = [day(got[d], page(got[d], s)) for d in own]
