@@ -426,19 +426,18 @@
 
   const snowKey = () =>
     LOOK.snow.map(([v, c]) => `<span><i style="background:${c}"></i>${v % 1 && v > 1 ? "" : v < 1 ? "TR" : v + '"'}</span>`).join("");
-  /* That run's total at each resort, at the time on the map, both ways. Alta and Jackson also get it with the run's water raised to their
-     gauges, the number the 15-day chart draws, and four Colorado resorts with the run's inches raised to what they reported in two winters (app_radar.py raise_map). */
-  const stakes = (m) =>
-    `<div class="scroll"><table class="tbl"><thead><tr><th>New snow by then</th>${Object.values(RATIOS)
-      .map((r) => `<th class="n">${r.name}</th>`)
-      .join("")}<th class="n">Water</th></tr></thead><tbody>${Object.entries(D.regions)
-      .flatMap(([, r]) => r.sites)
-      .filter((c) => m.sites[c])
-      .map(
-        (c) =>
-          `<tr><td>${esc(both(D.sites[c]))}${m.sites[c][3] >= 1 ? `<small><b>About ${Math.round(m.sites[c][3])}"</b> ${c === "STORM" ? "at mid-mountain, " : ""}once corrected</small>` : ""}</td><td class="n">${amount(m.sites[c][0])}</td><td class="n">${amount(m.sites[c][1])}</td><td class="n">${m.sites[c][2].toFixed(2)}"</td></tr>`,
-      )
-      .join("")}</tbody></table></div><p class="small">The map's colors are this run as it comes, and it shows too little for the mountains. Corrected, Alta and Jackson get the water that really falls there: the run holds about half of it at Alta, three quarters at Jackson. At four Colorado resorts we use what they reported in storms of 2024-25 and 2025-26: each 10" at Utah's ratio became 17.5" at Winter Park, 16" at Copper, 13.5" at mid-mountain Steamboat and 13" at A-Basin. Even so, one storm's 5-day total missed by about 4" on average, and now and then by 10" or more. Steamboat's correction stops after day 5, because later it came out too high. The others weren't checked past day 10. Snowmass and Targhee aren't corrected: we haven't checked them.</p>`;
+  /* What that run gives each resort by the time on the map: one number, corrected for what the run usually leaves out there (app_radar.py raise_map).
+     A resort without a tested correction stands under the table, not in it. */
+  const stakes = (m) => {
+    const all = Object.values(D.regions)
+        .flatMap((r) => r.sites)
+        .filter((c) => m.sites[c]),
+      raw = all.filter((c) => m.sites[c].length < 4);
+    return `<div class="scroll"><table class="tbl"><thead><tr><th>New snow by then, if this run is right</th><th class="n">Inches</th></tr></thead><tbody>${all
+      .filter((c) => !raw.includes(c))
+      .map((c) => `<tr><td>${esc(both(D.sites[c]))}${c === "STORM" ? "<small>at mid-mountain</small>" : ""}</td><td class="n"><b>${amount(m.sites[c][3])}</b></td></tr>`)
+      .join("")}</tbody></table></div>${raw.length ? `<p class="small" style="padding-top:8px">Not corrected yet, so probably too low: ${raw.map((c) => `${esc(both(D.sites[c]))} ${amount(m.sites[c][0])}`).join(", ")}.</p>` : ""}<p class="small">Go by the table, not the colors. The colors are the run as it comes, and at the Utah ratio it shows only half to four fifths of what these resorts get. The table corrects for that, from the gauges at Alta and Jackson and from two winters of resort reports in Colorado. In Colorado one storm's 5-day total still missed by about 4" on average.</p>`;
+  };
 
   /* ---- pages ---- */
   /* ---- the next ski day and the week (app_days.py) ---- */
