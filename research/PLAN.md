@@ -3469,6 +3469,46 @@ So at Alta the test can tell the two apart, with about one wrong "Switch" in eig
 **Built in** `research/our_start.py`: `pull`, `recipe`, `counts`, `trial` (none sets a forecast beside a report), `score`, which refuses without `--reviewed`. Tests: `pipeline/test_our_start.py`, invented data.
 **Order of work:** (1) these rules and the code reviewed on a different model; (2) one run; (3) the reading in `research/backtest.md`, "Where our snow number starts", checked by the reviewer; (4) a dry run on the newest calls. One PR. The cut-down forecasts go to `research-data`, `our-start/`.
 
+## 42. Do the 15-day chart's ranges hold at Utah's level? (rules fixed Dec 26 2026, before any of these ranges was set beside a report)
+**Why.** Aybars wants one number a model. §41 kept our call on Utah's lines, so the redesign thread proposes to show the chart's European and American at Utah's level too, at Alta and Jackson, and put that to Aybars on a card. §21 read the chart's ranges and its days past 8 at the gauge's level only.
+**Gate:** that card, and what the redesign may say about a range or a day past Utah's last morning.
+
+**The move, as the redesign would do it.** Each morning, every member's snow times Utah's average for that model over the chart's average for that model. Past the last morning Utah's chart reaches (9 here), and on a morning where the chart averages under 0.05", the ratio of the two totals over mornings 2 to 9. Members keep their spread around the average, so a lower level also means a narrower range.
+Printed beside: one ratio for the whole run.
+
+**Seen before.** All of §41's results: on storm totals 3 to 9 mornings out Utah's lines held about 0.8 of what fell at both places and the chart's 0.97 and 0.76. §21: on water, at the gauge's level, the possible range held about what it says. So at Alta Utah's level should lose reports over the top of the range, and at Jackson, where Utah's level is the higher of the two, it should gain a few, if anything changes. How many is the question.
+
+**Data and terms.** §41's: 00z European and American, six winters, its rebuilt Utah lines, factors made without the winter being read, the Collins stake and Rendezvous Bowl, its blocks and seed. New: the same pull for mornings 10 to 14 (`chart_level.py pull`). Morning 14 is the last whole one in a 15-day run.
+- **Possible:** from the 10% to the 90% member, meant to hold 80% of reports. **Likely:** 25% to 75%, 50%. Read as `app/app.js` reads them: the ensembles weigh alike and an end is a member's. Ends count as inside.
+- **Windows:** the whole run, mornings 2 to 14 together (every run); three mornings first due 10 to 12, and first due 3 to 7 (where the two levels average 5"+); one morning, 10 to 14 and 2 to 9 (1"+).
+
+**One reading a place, on the possible range, for the whole run and for three mornings first due 10 to 12**
+
+| Words | When |
+|---|---|
+| **Holds worse** | at Utah's level the share held is 5+ points further from 80% than at the gauge's, and the 95% range of that difference is above 0 |
+| **Holds better** | the same the other way |
+| **No difference shown** | anything else |
+
+Read the same way but marked supporting: the likely range and the other windows. Printed beside: reports under and over each range, its width, the average over what fell, the average's miss, members with 12"+ in three mornings beside how often 12" came, each ensemble alone.
+
+**What it does.** Nothing by itself. The held shares go to the redesign thread and to Aybars, whatever the card says. *Holds worse* means a page at Utah's level says so beside the range, or takes its ranges from the gauge's level; that is theirs to pick.
+
+**What it can see.** From forecasts alone (`counts`), Utah's level is 0.76 times the gauge's at Alta and 1.09 times at Jackson. About 830 whole runs a place, 85 ten-day blocks, before the reports' gaps; 1,848 and 1,743 windows of three mornings first due 10 to 12.
+On invented reports that behave like one more member of one level (`trial`, 60 tries, spells of five days hanging together):
+
+| | Reports like the gauge's level: worse / better / no difference | Reports like Utah's level |
+|---|---|---|
+| Alta, whole run | 47 / 0 / 13 | 0 / 7 / 53 |
+| Alta, three mornings first due 10 to 12 | 1 / 7 / 52 | 0 / 3 / 57 |
+| Jackson, whole run | 0 / 0 / 60 | 1 / 8 / 51 |
+| Jackson, three mornings first due 10 to 12 | 0 / 0 / 60 | 0 / 0 / 60 |
+
+So only Alta's whole run can show a loss, and then four times in five. Three mornings past day 9 spread so wide that a level a quarter lower hardly moves what the range holds, and at Jackson the two levels are too close. "No difference shown" there means the choice matters little to the range, not that both are right: the held shares say that.
+
+**Weak spots.** §41's. Three mornings, the whole run and single mornings share the same storms, so they are not five separate answers. The chart's European AI has no Utah line and no past winters, so its borrowed factor is not tested. Runs of 12z reach a different last morning.
+**Built in** `research/chart_level.py`: `pull`, `counts`, `trial` (no forecast beside a report), `score`, which refuses without `--reviewed`. Tests: `pipeline/test_chart_level.py`, invented data. **Order of work:** rules and code reviewed on a different model; one run; the reading in `research/backtest.md`, checked; one PR.
+
 ## Order
 1. Done Dec 15: the archive probe; the Rendezvous Bowl record; the first extraction sample (result and next
    step on `research-data`, `extraction-sample/RESULT.md`); the Hours fill, which mostly failed

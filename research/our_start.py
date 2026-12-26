@@ -165,18 +165,18 @@ DRAWS, SEED = 10_000, 20261227
 REST = "without the storms it reads high on, a switch does not hold"
 
 
-def load(data, seasons, whats=("chart", "utah", "warm", "water")):
-    """{(family, place, issue date): {what: [morning 2 to 9, member]}}"""
+def load(data, seasons, whats=("chart", "utah", "warm", "water"), folder="our-start", mornings=MORNINGS):
+    """{(family, place, issue date): {what: [morning 2 to 9, member]}}; section 42 reads mornings 10 to 14 from its own folder."""
     part = collections.defaultdict(lambda: collections.defaultdict(dict))
     for f in FAMS:
         for s in seasons:
-            with gzip.open(data / f"our-start/{s}-{f}.csv.gz", "rt") as h:
+            with gzip.open(data / folder / f"{s}-{f}.csv.gz", "rt") as h:
                 rd = csv.reader(h)
                 next(rd)
                 for issue, place, m, what, *v in rd:
                     if what in whats and "" not in v:
                         part[f, place, dt.date.fromisoformat(issue)][what][int(m)] = np.array(v, float)
-    return {k: {w: np.array([r[m] for m in MORNINGS]) for w, r in v.items()} for k, v in part.items() if all(len(r) == len(MORNINGS) for r in v.values()) and len(v) == len(whats)}
+    return {k: {w: np.array([r[m] for m in mornings]) for w, r in v.items()} for k, v in part.items() if all(len(r) == len(mornings) for r in v.values()) and len(v) == len(whats)}
 
 
 def utah_level(data, runs):
