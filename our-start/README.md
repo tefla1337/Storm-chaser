@@ -16,3 +16,6 @@ Rebuild: `python3 research/our_start.py pull OUT` (about 10 minutes, reads some 
 
 Rebuild: `python3 research/chart_level.py pull OUT/far` (about 10 minutes).
 - `our-range.md`, `our-range-after.md`: PLAN section 44, our own ranges and odds on the same past forecasts (`research/our_range.py score` and `after`).
+
+## jackson-*.md (PLAN section 45)
+The 15-day chart's Jackson water raised from the Teton Pass gauge to Rendezvous Bowl, on the rows above. `jackson-bowl.md`: the one run, Dec 26 2026. `jackson-by-temperature.md`: written after it. `jackson-headline.md`: beside the resort's own number, shares only. Code: `research/jackson_bowl.py` on main.
