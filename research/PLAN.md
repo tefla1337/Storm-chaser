@@ -3618,6 +3618,77 @@ So a top that is beaten twice as often as it should be is found about four times
 
 **Built in** `research/our_range.py`: `counts`, `trial` (no report opened), `score`, which refuses without `--reviewed`. Tests: `pipeline/test_our_range.py`, invented data. **Order of work:** as §41: rules and code reviewed on a different model, one run, the reading in `research/backtest.md` checked by the reviewer, a dry run if anything is proposed.
 
+## 46. Do our odds of a big storm at Alta and Jackson really run short, and what mends them? (rules fixed Dec 26 2026, before any older winter's odds were set beside a report)
+**Why.** §44 found, after its result, that where a brief would have said 44% for 12"+ at Alta it came 54% of the time (Jackson: 36% and 43%), in all but warm storms at Alta and in the coldest at Jackson. Aybars, Dec 20: the under-call on big days is a priority. That lead was found by looking, on six winters read many times, so it could be luck.
+**Gate:** the chance of 12", 18" and 24"+ in a call at Alta or Jackson 4 to 8 mornings out, and the most likely it is made from. **Next use:** any storm after New Year's. Nothing changes without Aybars's yes, and the logged New Year's calls stay.
+
+**Seen before the rules were fixed**
+- Everything in §§41, 42 and 44 on the six recent winters, 2020-21 to 2025-26. From §44: a tenth on the most likely puts half of Alta's reports over it; cold storms held 0.74 and 0.73 of what fell, warm ones 1.12 and 1.09.
+- §45 (another thread, on Jackson's chart): one step of 1.23 on the chart's water makes "Switch: as close" for our start there, outside warm storms. **A lean with temperature on that chart was tried on these winters and not kept:** 5.7% less snow a degree warmer, steady from winter to winter, but no smaller miss on storm totals (0.1%, -3.4 to 3.4). Its 12"+ odds at days 10 to 12 have been read and were honest.
+- §24: at Alta, Utah's snow ratio is too flat with temperature on 20 winters of the stake's own water, and mending it helped 3 days out, not at 6 or 9, on a single run.
+- **Not seen:** any forecast total for the older winters beside what fell, but for 20"+ storms in §37.
+
+**Two groups of winters**
+- **Older, for luck and for the lean:** 2000-01 to 2018-19 less 2003-04 (Alta from 2004-05, when the Collins file starts). NOAA's reforecast of the same American model we use now, five members, every third run from December 11 to April 7: §37's saved water, and heights read for this (`pull`) for each member's own temperature and wind.
+  Utah's ratio is made from them by §41's recipe for that layer. One level a place, 1.53 at Alta and 1.27 at Jackson, brings that to where our calls start, set on the recent winters' forecasts alone.
+  A day Alta's older file doesn't list counts as no snow (§26 checked that against Snowbird's gauge: wrong on about 2%).
+- **Recent, to try a change on:** §41's six winters, with the start our calls really use.
+- **Five members read the odds as a little better than they are.** On the recent winters, made from the American's first five members, the gap at 12"+ is 7 points at Alta where the whole start has 10, and 2 at Jackson where it has 7. So the older winters lean against finding a shortfall.
+
+**The calls, the range and the odds** are §44's: 6"+ most likely, first due 4 to 8 mornings out, 2 or 3 mornings, the rule's range, and `band_score.chance` for 12", 18" and 24"+, all three for every call. Every start is graded on the same calls, the ones a brief makes today.
+**The odds score:** the squared gap between the chance and what came (1 or 0), averaged over the three lines. Lower is better. 95% ranges: ten-day blocks of issue dates redrawn within each winter, 10,000 times, seed 20261227.
+
+**Question 1: is it more than luck?** 12"+, came less said, on the older winters, a reading for each place. The 95% range here redraws *whole winters* (18 at Jackson, 15 at Alta): with blocks inside winters, honest odds read "More than luck" 18 times in 100 when winters swing. First that fits.
+
+| Words | When |
+|---|---|
+| **More than luck** | 3 points or more, and the 95% range all above 0 |
+| **No shortfall worth acting on** | the range all under 5 points |
+| **Not settled** | anything else |
+
+Without "More than luck" at a place, no raise goes on there, and at Alta not the chart's start either (§41 left it "not settled"). A lean can, since it has to be real on the older winters by itself. So can the chart's start at Jackson, where §45 already read "Switch: as close" on the miss.
+
+**Question 2: what mends it?** Three starts in place of today's. No other is tried.
+- **A raise:** Utah's middle times one number for the place, in place of the January tenth. Made on five recent winters, tried on the sixth.
+- **A lean:** the same, times e^(b × degrees from -11 C), 400 m above the stake, flat past -20 and -4 (§45's shape). **b is made on the older winters alone,** one for both places; the number beside it as for the raise. Both are the values with the lowest odds score.
+- **The chart's start:** the middle of the 15-day chart's European and American, as §41 has it, with §45's step at Jackson; in a warm storm (-7 C or warmer) today's start stays, as §§41 and 45 found it reads high there. Nothing is fitted here. It's in because it would give Aybars one set of numbers outside warm storms, which is what he asked for.
+
+**A start passes at a place** if, on the six recent winters, all of these hold:
+1. *a raise or a lean:* its odds score is lower than today's, with the 95% range clear of 0 on the older and recent winters together (each winter scored by a fit made without it), and lower in 4 or more of the 6 recent ones. *The chart's start:* no more than 2% higher at the far end of the range, on the recent winters alone, as there is no older chart: its case is one set of numbers, not sharper odds;
+2. said and came are within 5 points at 12"+ and at 18"+;
+3. its most likely misses by no more than 2% more than today's;
+4. no more than 15% of reports over the top of its range, or under the bottom.
+
+**A lean must also be real:** on the older winters, each left out of its own fit, its odds score beats a raise's with the 95% range clear of 0.
+**Which one is put forward.** The chart's start, if it passes, unless a lean passes and beats it with the range clear of 0. Else a lean, if it passes and beats a raise the same way or the raise fails. Else a raise. Else nothing.
+
+**What each answer does**
+- **A start is put forward:** one card for Aybars with why, what it does to the odds, the most likely and the range, and a dry run on the newest calls. It is a **trial**: these winters are read, so it is graded on this winter's saved runs after April 30 and stays only if it holds. If it's the chart's start, the proposal says which storms would keep two sets of numbers (the warm ones), and passes on §45's caution that the chart runs about a fifth high in dense storms at Jackson and a fifth low in light ones.
+- **More than luck, but nothing passes:** no change to a number. Aybars is asked whether a brief should say it in words ("our odds of 12"+ here have run about N points short").
+- **Not more than luck:** the lead is closed, with both groups' numbers beside each other.
+- The card "Alta's start, January to April" goes if a start here replaces it. Nothing here goes on top of it.
+
+**What it can see** (`trial`: invented reports on the real calls of both groups, 60 tries a row, storm scatter 0.6 on the log scale, mostly shared within five days, winters swinging by 0 or 0.2; the ranges on 300 redraws). Question 1's three answers in the order of its table; then what is put forward.
+
+| What is true | Winters swing by | Alta: luck / not settled / none | Alta, put forward: raise / lean / chart / nothing | Jackson: the first | Jackson: the second |
+|---|---|---|---|---|---|
+| Today's start is right | 0 | 2 / 12 / 46 | 0 / 0 / 0 / 60 | 0 / 1 / 59 | 0 / 1 / 1 / 58 |
+| Today's start is right | 0.2 | 4 / 31 / 25 | 0 / 0 / 0 / 60 | 2 / 32 / 26 | 1 / 0 / 7 / 52 |
+| It should be a fifth higher | 0 | 60 / 0 / 0 | 20 / 0 / 34 / 6 | 60 / 0 / 0 | 17 / 0 / 31 / 12 |
+| It should be a fifth higher | 0.2 | 50 / 10 / 0 | 22 / 1 / 13 / 24 | 51 / 9 / 0 | 9 / 0 / 23 / 28 |
+| 3% less a degree warmer | 0 | 2 / 15 / 43 | 0 / 4 / 0 / 56 | 46 / 9 / 5 | 1 / 2 / 17 / 40 |
+| 3% less a degree warmer | 0.2 | 4 / 31 / 25 | 0 / 2 / 0 / 58 | 25 / 34 / 1 | 2 / 2 / 18 / 38 |
+| 6% less a degree warmer | 0 | 1 / 8 / 51 | 0 / 40 / 0 / 20 | 49 / 9 / 2 | 2 / 33 / 16 / 9 |
+| 6% less a degree warmer | 0.2 | 4 / 28 / 28 | 0 / 22 / 0 / 38 | 28 / 31 / 1 | 2 / 15 / 19 / 24 |
+
+- **With today's start right, nothing is changed at Alta in 120 tries;** at Jackson the chart's start slips through 8 times in 120 and a raise once.
+- **A start a fifth too low** is seen as more than luck in 221 of 240, and something is put forward in 170 of them.
+- **A lean of 6% a degree** is put forward about half the time, one of 3% hardly ever. The size fitted is right within about 1.5%. So "no lean" would not mean there is none.
+- A lean makes the odds at Jackson run short too, since more of its storms are cold: question 1 can't tell a raise from a lean, question 2 can.
+
+**Weak spots.** The older winters stand on five members of one model, every third run, and one level set on other winters; the European isn't in them. Both groups' snow ratio is §41's stand-in. The lean's shape is §45's, seen on the recent winters. The calls are picked by today's start, which leans a little against any other. A real call moves off its start for NBM and the experts. Collins and the Bowl changed how they measure over 20 years in ways nobody has checked here.
+**Built in** `research/big_odds.py`: `pull`, `counts`, `trial` (no older report opened), `score`, which refuses without `--reviewed`. Tests: `pipeline/test_big_odds.py`, invented data. **Order of work:** rules and code reviewed on a different model; one run; the reading in `research/backtest.md`, checked; a dry run and a card if a start is put forward. One PR.
+
 ## Order
 1. Done Dec 15: the archive probe; the Rendezvous Bowl record; the first extraction sample (result and next
    step on `research-data`, `extraction-sample/RESULT.md`); the Hours fill, which mostly failed
