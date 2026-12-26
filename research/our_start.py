@@ -8,6 +8,7 @@ Usage:
     our_start.py counts DATA RUNS            totals, blocks, how far apart the two starts are, warm storms: sets no forecast beside a report
     our_start.py trial  DATA RUNS            how often each reading comes up on invented reports: opens no report
     our_start.py score  DATA RUNS OUT.md --reviewed
+    our_start.py after  DATA RUNS OUT.md --reviewed   written after the result, no reading: Alta by the storm's temperature, the chart's water and snow ratio beside the stake's
 
 DATA is a research-data checkout: our-start/ (from pull), ensembles/daily/, backtest/obs/, rendezvous-bowl/, blend/asnow/. RUNS is a runs-<season> checkout: utah/<name>-fam, snow15.
 Needs numpy; pull also xarray, zarr and icechunk (reads about 20 GB from dynamical.org, a few minutes; nothing big is stored).
@@ -465,13 +466,34 @@ def read_alone(ts, have, f):
     return compare([t.day for t, _ in q], [t.utah[f] for t, _ in q], [t.chart[f] for t, _ in q], [y for _, y in q])[1]
 
 
+def after(data, runs):
+    """Alta only: each start by how warm the storm was forecast, and the chart's snow split into its water and its snow ratio beside what the stake caught."""
+    level, _ = utah_level(data, runs)
+    factors, fc, have = water_factors(data), load(data, p15.OLD + p15.NEW), reports(data)["CLN"]
+    with open(data / "backtest/obs/alta_collins_daily.csv") as h:
+        caught = {dt.date.fromisoformat(r["date"]) + p15.D1: float(r["new_water"]) for r in csv.DictReader(h) if r["new_water"] != ""}
+    L = ["# After the result: Alta by the storm's temperature", "", "`research/our_start.py after`. No reading. Temperature: forecast, 400 m above the stake, weighed by the chart's water. Storm totals as in the score, where the stake also has water. Ranges are 95%.", "",
+         "| Temperature | Totals / blocks | Reports above today's start | Above the corrected | Today's start over what fell | The corrected | The chart's water over the stake's | Snow ratio, chart's / stake's |", "|---|---|---|---|---|---|---|---|"]
+    q = [(t, y, w) for t in storms(totals(fc, level, factors, "CLN")) if (y := fell(have, t)) is not None and (w := fell(caught, t)) is not None]
+    edges = (-99, -13, -11, -9, -7, -5, 99)
+    for lo, hi in [*zip(edges, edges[1:]), (-99, 99)]:
+        part = [x for x in q if lo <= x[0].warm < hi]
+        v = compare([t.day for t, *_ in part], [today(t) for t, *_ in part], [corrected(t) for t, *_ in part], [y for _, y, _ in part])[1]
+        water = np.mean([np.mean([np.sum(fc[f, "CLN", t.day]["water"][t.first - 2:t.first - 2 + t.n].mean(1)) * factors["CLN", f, t.season] for f in FAMS]) for t, *_ in part])
+        fallen, melted = np.mean([y for _, y, _ in part]), np.mean([w for *_, w in part])
+        name = "All" if (lo, hi) == (-99, 99) else f"under {hi} C" if lo == -99 else f"{lo} C and warmer" if hi == 99 else f"{lo} to {hi} C"
+        rg = lambda r: f"{100 * r[0]:.0f} to {100 * r[1]:.0f}"  # noqa: E731
+        L.append(f"| {name} | {v['n']} / {v['blocks']} | {p15.pc(v['now'])} ({rg(v['r_now'])}) | {p15.pc(v['new'])} ({rg(v['r_new'])}) | {v['level'][0]:.2f} | {v['level'][1]:.2f} | {water / melted:.2f} | {v['level'][1] * fallen / water:.1f} / {fallen / melted:.1f} |")
+    return "\n".join(L) + "\n"
+
+
 def main(argv):
     if len(argv) >= 2 and argv[0] == "pull":
         pull(pathlib.Path(argv[1]), [int(s) for s in argv[2:]])
     elif len(argv) == 3 and argv[0] in ("recipe", "counts", "trial"):
         globals()[argv[0]](*map(pathlib.Path, argv[1:]))
-    elif len(argv) == 5 and argv[0] == "score" and argv[4] == "--reviewed":
-        pathlib.Path(argv[3]).write_text(score(pathlib.Path(argv[1]), pathlib.Path(argv[2])))
+    elif len(argv) == 5 and argv[0] in ("score", "after") and argv[4] == "--reviewed":
+        pathlib.Path(argv[3]).write_text(globals()[argv[0]](pathlib.Path(argv[1]), pathlib.Path(argv[2])))
     else:
         sys.exit(__doc__)
 

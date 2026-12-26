@@ -4482,3 +4482,47 @@ At Alta, from Jan 14, 21 of 22 winters still had a 20"+ storm that skied well an
 - Three Alta trips of 20"+ are out because a day couldn't be scored (Jan 5 2008, Feb 17 2009, Dec 21 2015), and Jackson's 2019-20.
 
 Script: `research/chase_quality.py`, `pipeline/test_chase_quality.py`. Inputs: `research-data`, `storm-ski/` and `rendezvous-bowl/`, and `data/alta_collins_daily.csv` on `climo`.
+
+## Where our snow number starts (PLAN §41; Dec 26 2026)
+
+**For Aybars: no, our call should not start from the 15-day chart's corrected numbers. At Jackson they miss by more. At Alta neither start is shown better overall, and in warm storms the corrected numbers run far too high: on average 1.4 times what fell.** Nothing in how a call is made changes.
+So the two sets of numbers can't be merged by moving our call. What the app shows beside the call is a design choice, and this page only says what each set is worth.
+
+Six winters of past forecasts, storm totals of 2 or 3 mornings, first due 3 to 8 mornings out, inches at the Collins stake and Rendezvous Bowl. "Today's start" is the middle of Utah's two lines, a tenth higher at Alta from January. "Corrected" is the middle of the chart's European and American. Rules and code were reviewed twice and fixed before the run (b7cb9c3). Ranges are 95%.
+
+| | Reading | Reports above today's start (half is right) | Above the corrected | Average miss, today's / corrected | Corrected misses by less | Winters closer | Start over what fell, today's / corrected |
+|---|---|---|---|---|---|---|---|
+| **Alta** | **Keep today's start: not settled** | 56% (51 to 62) | 46% (40 to 51) | 6.95" / 7.08" | -1.8% (-7.4 to 3.1) | 3 of 6 | 0.80 / 0.97 |
+| **Jackson** | **Keep today's start: the other is worse** | 54% (49 to 60) | 60% (54 to 65) | 5.45" / 5.60" | -2.8% (-4.3 to -1.1) | 1 of 6 | 0.82 / 0.76 |
+
+**Alta**
+- **A near tie by the miss, not a proven one.** The range had to stay above -5% to count as "as close"; it reaches -7.4%. It reads "not settled" with Utah's level 5% lower or higher too.
+- **On average the corrected inches are right** (0.97 of what fell, where Utah's middle holds 0.80), but a most likely number has to sit in the middle, and there the two are about equally off, on opposite sides.
+- **Warm storms are where it fails.** At -7 C or warmer 400 m above the stake (620 totals, 37 blocks), 26% of reports beat the corrected start (16 to 38), it held 1.44 times what fell, and it missed by 25% more than today's (4 to 45). Today's start ran 1.11 times what fell there.
+- **Without the warm storms** the reading would have been "Switch: as close" (+1.0%, -4.2 to 5.3). The rules don't allow that road: the main reading had to pass first. It is a lead, on winters now read.
+- **Averaged with NBM's own snow** (to 6 mornings out) the corrected start is a little closer, 3.6% (0.3 to 6.5), because NBM runs low at Alta and pulls both down: 64% and 57% of reports beat the two mixes. That was version 4 of NBM; today's is 5.
+- **It is the American that the correction hurts** (6.2% more miss, 0.8 to 12.2); the European alone gains by it (7.5%, 0.6 to 13.2), as its raw water runs far short.
+- 2021-22 and last winter count most against the corrected start; 2022-23 to 2024-25 lean its way.
+
+**Jackson**
+- **The corrected start is the lower of the two there, and today's already runs a little short.** 60% of reports beat it (the range starts at 54), and more for bigger storms: 70% at 15" and up (62 to 79). It is worse at every level of Utah's lines, on the 5 am clock, and with NBM weighed in.
+- This fits what §39 saw on the chart's European single run. The factor behind both comes from a gauge on Teton Pass, not from the Bowl. The gap is small in inches (0.15" on a 5.5" miss).
+
+**What makes warm storms read high at Alta** (after the result, no reading; `our_start.py after`; storms where the stake also has water)
+
+| Forecast temperature, 400 m above the stake | Totals / blocks | Reports above the corrected start | Corrected over what fell | Today's over what fell | The chart's water over the stake's | Snow ratio, the chart's / the stake's |
+|---|---|---|---|---|---|---|
+| Under -13 C | 814 / 46 | 54% (44 to 63) | 0.82 | 0.69 | 0.88 | 14.4 / 15.5 |
+| -13 to -11 C | 809 / 66 | 52% (44 to 59) | 0.91 | 0.76 | 1.04 | 12.7 / 14.6 |
+| -11 to -9 C | 1,175 / 72 | 51% (42 to 60) | 0.94 | 0.78 | 1.02 | 11.7 / 12.7 |
+| -9 to -7 C | 981 / 60 | 40% (32 to 49) | 1.04 | 0.85 | 0.94 | 10.5 / 9.5 |
+| -7 to -5 C | 424 / 37 | 28% (18 to 39) | 1.32 | 1.04 | 1.19 | 9.2 / 8.3 |
+| -5 C and warmer | 196 / 14 | 21% (7 to 43) | 1.98 | 1.40 | 1.56 | 7.7 / 6.1 |
+
+- **Both halves run high in warm storms:** too much water, and too fluffy a snow ratio. Past a run's first 84 hours the chart takes a flat 10% off instead of the bend with temperature, and the ratio column shows the bend it is missing: too dense below about -9 C, too fluffy above.
+- Part of the water excess may be rain or wet snow the stake's gauge caught badly, or simply that the biggest warm forecasts tend to shrink; this can't tell them apart.
+- **For New Year's** (12z 12/25 runs, forecasts only): the December 31 to January 1 wave at Alta is about -7 C by this measure, right at that line, so the chart's 12" for it leans high. January 2 and 3 are colder, near -8 C. The logged calls (10" and 14") already start from Utah's lines and stay as they are.
+
+**What could still be wrong.** Utah's past charts are rebuilt from this fall's, and none from January to April has been seen. All six winters were read before for near relatives of this question. 00z runs only; the chart's AI ensemble, a third of what it draws, is not in this. The Bowl's day is inferred, though both clocks read the same.
+
+Tables and the cut-down forecasts: `research-data`, `our-start/`. Scripts: `research/our_start.py`, `pipeline/test_our_start.py`.
