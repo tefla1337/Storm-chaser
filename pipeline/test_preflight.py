@@ -444,7 +444,7 @@ def test_every_run_has_it_last_before_the_push():
     morning = re.search(r"^14\. .*", scan.split("## Run order")[1], re.M)[0]
     assert re.search("save, check, pre-push check, commit", morning), morning
     link = "(#write-step-7-check-save-then-commit)"
-    afternoon = scan.split("## The 5:15 pm update")[1].split("\n## ")[0]
+    afternoon = scan.split("## The afternoon update")[1].split("\n## ")[0]
     assert link in morning and link in afternoon and "pre-push check](#write-step-7" in scan.split("| Push refused |")[1].split("\n")[0]
     last = re.search(r"^9\. .*", five, re.M)[0]
     assert 0 < last.find("[pre-push check](SCAN.md#write-step-7") < last.find("push; ["), last
