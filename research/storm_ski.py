@@ -756,7 +756,7 @@ def jwords(work, reports, bulletins):
     random.Random(4747).shuffle(order)
     rows = [[i, *cut[j]] for i, j in enumerate(order) if any(cut[j])]
     with open(work / "jackson_words_key.csv", "w", newline="") as f:
-        csv.writer(f).writerows([["id", "day"], *([i, days[j]] for i, j in enumerate(order))])
+        csv.writer(f).writerows([["id", "day", "field_report"], *([i, days[j], int(bool(cut[j][0]))] for i, j in enumerate(order))])
     for to, q in (("jackson_read1", rows), ("jackson_read2", sorted(random.Random(470).sample(rows, 40)))):
         (work / to).mkdir(exist_ok=True)
         with open(work / to / "words.csv", "w", newline="") as f:
@@ -772,6 +772,8 @@ def jackson(work):
     days, score = [key[i] for i in ids], np.array([rate[0][i] for i in ids])
     spell = np.cumsum([k > 0 and (d - days[k - 1]).days >= 5 for k, d in enumerate(days)])
     late = np.array([winter(d) >= 2024 for d in days])
+    with open(work / "jackson_words_key.csv") as f:
+        told = {dt.date.fromisoformat(r["day"]) for r in csv.DictReader(f) if r["field_report"] == "1"}
     say = "{:.0%} (90% {:.0%} to {:.0%})"
     print(f"{len(days)} rated days {dict(sorted(collections.Counter(score.tolist()).items()))}, {spell[-1] + 1} spells, by winter {dict(collections.Counter(map(winter, days)))}")
     for pair in LEADS[1:2] + LEADS[:1] + LEADS[2:]:
@@ -787,6 +789,12 @@ def jackson(work):
         for label, i in (("2022-23 and 2023-24", ~l8), ("2024-25 and 2025-26", l8)):
             print(f"   {label}: {paired(main[i], s[i], w[i], g, n=1)[0]:.0%} ({main[i].sum()} against {(~main[i]).sum()})")
         z = np.sign(s[main][:, None] - s[~main])
+        ds = [d for d, c in zip(days, x) if c]
+        for label, of in ("winter", winter), ("calendar month", lambda d: d.month):
+            same = np.array([of(d) for d, k in zip(ds, main) if k])[:, None] == np.array([of(d) for d, k in zip(ds, main) if not k])
+            print(f"   pairs within one {label}: {((z[same] + 1) / 2).mean():.0%} of {same.sum()}")
+        i = np.array([d in told for d in ds])
+        print("   days with a field report: " + say.format(*paired(main[i], s[i], w[i], g)) + f" ({main[i].sum()} against {(~main[i]).sum()})")
         print(f"   the pairs one by one, higher / level / lower: {(z > 0).mean():.0%} / {(z == 0).mean():.0%} / {(z < 0).mean():.0%}; rated 4 or 5: {pct(int((s[main] >= 4).sum()), int(main.sum()))} of cold and calm, {pct(int((s[~main] >= 4).sum()), int((~main).sum()))} of the rest")
     q = [a.day(d) for d in days]
     ok = np.array([c["good"] is not None for c in q])
