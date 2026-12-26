@@ -221,8 +221,83 @@ def test_radar_bullets_become_rows_or_stay_as_they_are():
         text = ad.sections(p.read_text(encoding="utf-8")).get("On the radar", "")
         rows = ad.radar(text)
         words = lambda t: set(re.findall(r"[\w'’~–/°]+", t))
-        text = re.sub(r"\*\*(Question|Still open)[^*]*\*\*", "", text)      # the label only; the question itself is kept
+        text = " ".join(ad.side_parts(ad.QUESTION.sub("", text))[::2])      # the labels only; what they say is kept
         assert rows and words(text) <= words(" ".join(v for r in rows for v in r.values())), p
+
+
+CASES = ('- **Dec 31 – Jan 3 · Alta (Tier 1 heads-up).** ~10" at Alta. {} Decide Sunday 12/27. **Question:** is it free?')
+FOR, AGAINST, SHOES = "**The case for:** Deep & cold.", '**The case against:** Dense; 6" at Steamboat is lighter.', "**In your shoes:** wait."
+
+
+def test_the_two_cases_become_fields():
+    want = {"text": '~10" at Alta.', "decide": "Decide Sunday 12/27.", "for": "Deep & cold.", "against": 'Dense; 6" at Steamboat is lighter.', "shoes": "wait.", "ask": "is it free?"}
+    got = lambda *x: {k: v for k, v in ad.radar(CASES.format(" ".join(x)))[0].items() if k in (*want, "plain")}  # noqa: E731
+    assert got(FOR, AGAINST, SHOES) == want == got(AGAINST, FOR, SHOES) == got(SHOES, AGAINST, FOR), got(FOR, AGAINST, SHOES)
+    assert got(FOR.replace("The case for:**", "Case for**:"), AGAINST.replace("The case", "The Case"), SHOES) == want
+    # the older bullets: no label at all, "In your shoes" alone or with its words in the bold, and nothing after a label
+    assert got() == {"text": '~10" at Alta. Decide Sunday 12/27.', "ask": want["ask"]}
+    assert got(SHOES) == got("**In your shoes: wait.**") == {k: want[k] for k in ("text", "shoes", "decide", "ask")}
+    assert "for" not in got("**The case for:**", AGAINST, SHOES) and "against" not in got(FOR, "**The case against:** ")
+    again = ad.radar(CASES.format(" ".join((FOR, AGAINST, SHOES))))[0]
+    assert ad.sides(dict(again)) == again, "a second time changes nothing"
+    assert ad.sides({"plain": "x"}) == {"plain": "x"}
+
+
+def test_a_case_keeps_its_points_whole():
+    """Bold leads, a "Decide" inside a case, a question before the cases and nested bullets: no word lost, no case hidden."""
+    head, one = '- **Dec 31 – Jan 3 · Alta (Tier 1): WATCH.** ~10" at Alta. ', lambda x: ad.radar(x)[0]  # noqa: E731
+    for_ = "**The snow.** Cold. **In your shoes too.** Fine. **Still open terrain.** Most of it. Decide on the tram each morning. **The days.** Two."
+    against = "**Case against Alta.** Warm. **The other storm.** Decide Sunday and it is gone. **If it were new today.** No."
+    want = {"text": '~10" at Alta.', "for": for_, "against": against, "shoes": "I'd wait.", "decide": "Decide Sunday 12/27. Verify Jan 4.", "ask": "is it free?"}
+    cases, shoes, last, ask = f"**The case for:** {for_} **The case against:** {against} ", "**In your shoes:** I'd wait. ", "Decide Sunday 12/27. Verify Jan 4. ", "**Question:** is it free? "
+    for words in (cases + shoes + last + ask, ask + cases + shoes + last, cases + ask + shoes + last):
+        got = one(head + words)
+        assert {k: got.get(k) for k in want} == want, (words, got)
+    early = one(head + "Decide Sunday 12/27. Mild. " + cases + shoes)
+    assert (early["text"], early["decide"], early["for"]) == ('~10" at Alta. Mild.', "Decide Sunday 12/27.", for_), early
+    assert one(head + shoes + cases + last)["decide"] == last.strip() and "decide" not in one(head + cases), "closing a case it is the day we decide only with nothing bold after it"
+    nested = head + "\n  - **The case for:**\n    - " + for_.replace(" **", "\n    - **") + "\n  - **The case against:** " + against + "\n  - **In your shoes:** I'd wait.\n  - " + last
+    got = one(nested)
+    assert {k: got[k] for k in want if k != "ask"} == {k: v for k, v in want.items() if k != "ask"}, got
+    assert one(head + "**Question: is it free?**")["ask"] == "is it free?"
+
+
+def test_an_update_saved_before_the_cases_is_still_this_one():
+    """A row saved with its labels inside the text is the row the page reads from the same words now: the update keeps its time."""
+    d, now = temp_main(), dt.datetime(2027, 1, 4, 3, tzinfo=dt.timezone.utc)
+    for name in ("forecasts", "decisions", "timing", "reported", "experts"):
+        shutil.copy(DAY / "live" / f"{name}.csv", d / "live")
+    part = "### Why\nA storm.\n"
+    (d / "live/briefs/2026-12-24.md").write_text(BRIEF, encoding="utf-8")
+    (d / "live/states.md").write_text("".join(f"## {n} (2027-01-03, afternoon)\n{part}" for n in ("Colorado", "Wyoming")) + "## Utah (2027-01-03, afternoon)\n### Ahead\n"
+                                      + CASES.format(SHOES) + "\n", encoding="utf-8")
+    u = ad.su.snapshot(d, now, None)
+    row = u["brief"]["rows"][0]
+    row["text"] = f'~10" at Alta. {SHOES} Decide Sunday 12/27.'
+    del row["shoes"]
+    (d / "live/updates").mkdir(exist_ok=True)
+    for p in (d / "live/updates").glob("*.json"):
+        p.unlink()
+    (d / "live/updates/2027-01-03-1755.json").write_text(json.dumps(u), encoding="utf-8")
+    page = ad.build(d, NoGit(), now, d, online=False)
+    assert page["updates"]["at"] == u["at"] and page["brief"]["rows"][0]["shoes"] == "wait.", page["updates"]
+
+
+def test_the_page_shows_both_cases_open_and_escaped():
+    if not shutil.which("node"):
+        return
+    js = (ROOT / "app" / "app.js").read_text(encoding="utf-8")
+    pick = lambda a, b: js[js.index(a):js.index(b, js.index(a))]
+    code = "const " + re.search(r"\besc = \(s\) =>.*", js)[0] + "\n" + pick("  const inline =", "  function markdown(") + pick("  const sentence =", "  /* ---- shared") + """
+      const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);""" + pick("  function radar(b)", "  function outlook") + "console.log(radar({ rows: JSON.parse(process.argv[1]) }));"
+    show = lambda *x: subprocess.run(["node", "-e", code, json.dumps(ad.radar(CASES.format(" ".join(x))))], capture_output=True, text=True, check=True).stdout  # noqa: E731
+    page = show(AGAINST + " **The days.** Two **good** ones.", FOR, SHOES + " <b>no</b>.")
+    at = [page.index(x) for x in ("<h4>The case for</h4><p>Deep &#38; cold.</p></div>", "<h4>The case against</h4><p>Dense",
+                                  "lighter.</p><p><strong>The days.</strong> Two <strong>good</strong> ones.</p></div>", "<h4>In your shoes</h4><p>Wait. &#60;b&#62;no",
+                                  '<div class="side"><p>Decide Sunday 12/27.</p></div>')]
+    assert at == sorted(at) and "<details" not in page, page
+    old = show(SHOES)
+    assert old.count("<h4>") == 1 and "Decide Sunday" in old and "undefined" not in old + show(), old
 
 
 def test_overview_drops_off_when_it_is_old():

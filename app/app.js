@@ -908,15 +908,25 @@
       said.textContent = "Your browser blocked copying. Select the question above instead.";
     }
   });
-  /* What is coming, one row each: the call, the days and place in larger type, the point first, the rest smaller, a question to answer set apart. */
+  /* What is coming, one row each: the call, the days and place in larger type, the point first, the rest smaller, a question to answer set apart. A trip still open has the
+     case for it, the case against it, what we would do and when we decide (SCAN.md, "The case for and against"); a row written before that has only the last two. A point
+     that opens in bold starts its own paragraph. */
   function radar(b) {
+    const side = (name, s) =>
+      s
+        ? `<div class="side">${name && `<h4>${name}</h4>`}${s
+            .replace(/([.!?)"”])\s+(?=\*\*)/g, "$1\n")
+            .split("\n")
+            .map((p) => `<p>${inline(cap(p))}</p>`)
+            .join("")}</div>`
+        : "";
     if (!b.rows?.length) return "<br>" + (markdown(b.radar) || thatBrief());
     return `<div class="radar">${b.rows
       .map((x) => {
         if (x.plain) return `<div><span></span><div class="says wide"><p class="rest">${inline(x.plain)}</p></div></div>`;
         const [first, rest] = sentence(x.text);
         return `<div>${x.call ? `<span class="sign ${x.call}">${x.call}</span>` : `<span class="sign none">Ahead</span>`}<div class="what"><h3>${esc(x.where)}</h3><b>${esc(x.when)}</b>${x.tier ? `<small>${esc(x.tier)}</small>` : ""}</div>
-    <div class="says"><p>${x.status ? `<strong>${esc(cap(x.status))}.</strong> ` : ""}${inline(cap(first))}</p>${rest ? `<p class="rest">${inline(rest)}</p>` : ""}${x.ask ? `<p class="rest"><a href="#questions" data-questions>Has a question for you, at the end of this page</a></p>` : ""}</div></div>`;
+    <div class="says"><p>${x.status ? `<strong>${esc(cap(x.status))}.</strong> ` : ""}${inline(cap(first))}</p>${rest ? `<p class="rest">${inline(rest)}</p>` : ""}${side("The case for", x.for)}${side("The case against", x.against)}${side("In your shoes", x.shoes)}${side("", x.decide)}${x.ask ? `<p class="rest"><a href="#questions" data-questions>Has a question for you, at the end of this page</a></p>` : ""}</div></div>`;
       })
       .join("")}</div>`;
   }
