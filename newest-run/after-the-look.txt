@@ -1,2 +1,6 @@
 3-4 up 60 newest 0.91 earlier 0.42 fell 0.62 share of jump that held 0.42 [0.13 0.73]
 3-4 down 42 newest 0.40 earlier 0.91 fell 0.51 share of jump that held 0.79 [0.45 1.12]
+1-2 up 50 newest 0.90 earlier 0.44 fell 0.58 share of jump that held 0.31 [0.05 0.58]
+1-2 down 26 newest 0.47 earlier 0.98 fell 0.53 share of jump that held 0.87 [0.53 1.1 ]
+6-8 up 85 newest 1.15 earlier 0.37 fell 0.60 share of jump that held 0.30 [0.11 0.5 ]
+6-8 down 43 newest 0.37 earlier 1.11 fell 0.71 share of jump that held 0.55 [0.26 0.79]
