@@ -37,6 +37,7 @@ def sample(t):
     """A copy of the sample to change, with one kept update."""
     main = pathlib.Path(t) / "main"
     shutil.copytree(DAY, main)
+    pf.brief_pointer.write(main)
     (main / KEPT).parent.mkdir()
     (main / KEPT).write_text(json.dumps({k: {} for k in su.PARTS} | {"at": "2026-12-23T17:34Z"}), encoding="utf-8")
     return main
@@ -179,6 +180,17 @@ def test_the_brief_is_checked_until_it_stops():
     # an update that dated only the overview: the states are named, and no brief, least of all one of today that nobody wrote
     half = with_states(STATES, lead, odd, (O, "## Overall (2026-12-23)", "## Overall (2026-12-24)"), now=NOW + dt.timedelta(days=1))
     assert any(x.startswith("live/states.md") for x in half) and not any("live/briefs/" in x for x in half), half
+
+
+def test_a_standing_note_that_was_written_in_or_is_gone_is_named():
+    note = "live/briefs/2026-12-29.md"
+    out = one("words were written in the standing note", (note, None, "\n## Afternoon update\n**GO.** Copper.\n"))
+    assert len(out) == 1, out
+    with tempfile.TemporaryDirectory() as t:
+        main = sample(t)
+        (main / note).unlink()
+        out = pf.problems(main, NOW)
+    assert len(out) == 1 and "1 standing note(s) missing, the first 2026-12-29.md" in out[0], out
 
 
 def test_forecasts():

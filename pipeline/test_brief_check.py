@@ -6,6 +6,7 @@ import io
 import pathlib
 import sys
 import tempfile
+from unittest import mock
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -136,7 +137,7 @@ def run(files=FILES, *edits, pm=False, day="2026-12-28", now=NOW):
             p.parent.mkdir(parents=True, exist_ok=True)
             p.write_text(text, encoding="utf-8")
         buf = io.StringIO()
-        with contextlib.redirect_stdout(buf):
+        with contextlib.redirect_stdout(buf), mock.patch.object(bc, "NO_BRIEF_FROM", "2026-12-29"):       # these days still have a brief
             code = bc.main(["--issued", day, "--main", t] + (["--afternoon"] if pm else []), now=now)
         out = buf.getvalue().strip().split("\n")
         assert code == (0 if out[0].endswith("all checks passed") else 1), out
@@ -807,6 +808,7 @@ QPM = {**Q, S: later(WORDS).replace("I'm at 9", "I'm at 10"), V: later(TOLD), F:
        "live/timing.csv": FILES["live/timing.csv"] + f"2026-12-28,CABTP,2026-12-29,4.5,5,2,1,RRFS 18z,{M},m/pm@17:31\n"}
 
 
+@mock.patch.object(bc.sys.modules["rules_check"], "NO_BRIEF_FROM", "2026-12-28")       # the Dec 27 brief in FILES is the last one
 def nobrief(files=Q, *edits, pm=False, saved=True, late=(), start="2026-12-28", now=None, day="2026-12-28", at=None):
     """run() with the switch on: save_update.py runs after `edits`, unless saved is False; `late` are edits made after it. at: it ran the next day at this time."""
     import save_update as su
@@ -855,9 +857,9 @@ def test_no_brief_a_complete_update_passes():
 def test_no_brief_before_the_switch_is_a_miss():
     lone("can't read the files: FileNotFoundError('live/briefs/2026-12-28.md')", start="2026-12-29")
     assert bc.NO_BRIEF_FROM == bc.sys.modules["rules_check"].NO_BRIEF_FROM == "2026-12-25" and str(bc.PRACTICE_END) == "2026-12-24"
-    # a day from the switch on that has a brief is checked as a brief, whole
-    out = nobrief({**Q, B: BRIEF.replace("## The big picture", "## The picture")})
-    assert 'MISS: no "## The big picture" section' in out, out
+    # from the switch on the file of that name is a standing note: the update is read from the states as ever, and words written in the note are a miss
+    assert nobrief({**Q, B: bc.bp.TEXT}) == [] and nobrief({**QPM, B: bc.bp.TEXT}, pm=True) == []
+    lone("2026-12-28.md: words were written in the standing note", files={**QPM, B: bc.bp.TEXT + "\n## Afternoon update\nGO.\n"}, pm=True)
 
 
 def test_no_brief_sections():

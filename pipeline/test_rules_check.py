@@ -234,7 +234,7 @@ def moved_the_call_from_saved_updates_once_the_brief_stops():
     save("2026-12-29-1020", "2026-12-29", None)                                                      # nothing on the 28th
     save("2026-12-30-1020", "2026-12-30", "Moved the call: Joel.")
     with open(os.path.join(main, "live", "briefs", "2026-12-30.md"), "w", encoding="utf-8") as fh:
-        fh.write("Moved the call: the Canadian.\n")                                                 # a brief that day: its line, not both
+        fh.write("Moved the call: the Canadian.\n")                                                 # a standing note's day: never read as a brief
     before = run(main=main, today="2026-12-24")["moved_the_call"]["months"]
     assert [d for m in before for d in m["days"] if d["date"] < "2026-12-25"] == [d for m in run(today="2026-12-24")["moved_the_call"]["months"] for d in m["days"]]    # the days of briefs, unchanged
     for f in os.listdir(os.path.join(main, "live", "briefs")):
@@ -242,9 +242,9 @@ def moved_the_call_from_saved_updates_once_the_brief_stops():
             os.unlink(os.path.join(main, "live", "briefs", f))                                      # the counts below are of the days since the switch alone
     r = run(main=main, today="2027-01-01")
     dec = r["moved_the_call"]["months"][-1]
-    assert dec["inputs"] == {"NBM": 1, "HRRR": 1, "GEM/Canadian": 1, "Evan": 1}, dec
+    assert dec["inputs"] == {"NBM": 1, "HRRR": 1, "Evan": 1, "Joel": 1}, dec
     assert [d["state"] for d in dec["days"]] == ["moved", "nothing moved", "no line", "no saved update", "no line", "moved", "no saved update"], dec
-    assert (dec["briefs"], dec["update_days"], dec["nothing_moved"], dec["no_line"], dec["no_update"]) == (1, 4, 1, 2, 2)
+    assert (dec["briefs"], dec["update_days"], dec["nothing_moved"], dec["no_line"], dec["no_update"]) == (0, 5, 1, 2, 2)
     assert "4 day(s) can't be counted, no line to read:** 12-27, 12-28, 12-29, 12-31." in r["_md"], r["_md"]
     for f in os.listdir(folder):
         os.unlink(os.path.join(folder, f))
