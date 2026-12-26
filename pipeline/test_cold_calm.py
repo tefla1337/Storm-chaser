@@ -160,7 +160,7 @@ check([(r["ski_day"], r["days_out"]) for r in rec["rows"]] == [(f"{D + n * c.D1}
 table = [ln for ln in text(root).splitlines() if ln.startswith("| ") and "/" in ln]
 check(table[2] == '| Wed 12/30 | 4, the tested lead | 0.00" | - | - | no snow forecast |' and table[4] == '| Fri 1/1 | 6, beside | 0.63" | yes | yes | yes |'
       and ["tested" in ln for ln in table] == [False, False, True, True, False, False], "days 4 and 5 are marked as tested, and a dry day has no flag")
-check("57% of pairs and worse in 17%, Alta only, 13 past winters" in text(root) and "On trial" in text(root), "what it means, and that it is on trial")
+check("a powder day not called so in 57% of pairs, the same in 27% and worse in 17%, Alta only, 13 past winters" in text(root) and "On trial" in text(root), "what it means, and that it is on trial")
 (root / "latest/cold_calm.md").unlink()
 before = json.dumps(rec)
 check(json.dumps(c.run(root, D, read)) == before and calls == [D] and "00z 12/26" in text(root), "the next check reads nothing and writes the page back")

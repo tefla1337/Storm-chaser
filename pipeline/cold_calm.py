@@ -103,7 +103,7 @@ def page(rec):
         "| Ski day | Days out | Water, 48 h to that morning | Cold | Calm | Cold and calm |", "|---|---|---|---|---|---|",
         *(f"| {d:%a %-m/%-d} | {r['days_out']}, {'the tested lead' if r['days_out'] in TESTED else 'beside'} | {r['water_in']:.2f}\" | {say[r['cold']]} | {say[r['calm']]} | "
           f"{'no snow forecast' if r['cold_calm'] is None else say[r['cold_calm']]} |" for d, r in rows), "",
-        "What it means: if it snows, a cold and calm day rode better than another powder day in 57% of pairs and worse in 17%, Alta only, 13 past winters. A no says little: most other powder days rode well too.", ""])
+        "What it means: if it snows, a day called cold and calm rode better than a powder day not called so in 57% of pairs, the same in 27% and worse in 17%, Alta only, 13 past winters. A no says little: most other powder days rode well too.", ""])
 
 
 def run(flow, today, reader=read):
