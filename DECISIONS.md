@@ -14,6 +14,7 @@ without new evidence, and name the line you're challenging when you do.
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
 ## 2026-12-26
+- The Alta/Snowbird storm map gets its trees read again from the laser scans (about 212,000 to 355,000) and The Wave as a tappable jump (decision card, "Yes, put them live"). → `storm-maps` branch, `make/look/looks/whole-map-trees/`
 - Four jumps at Copper (Bush jump, Upper bush hit, Onion Roll, Contest rock) and about 1,700 more trees go on the live storm map (decision card, "Yes, put them live"). → `storm-maps` branch, `maps/local.json`, `make/look/looks/place-spots/`
 - The new look (rock, snow, live light, haze; computers only) goes live on all eight storm maps, with names of Snowbird and Alta lines, cliffs and jumps on phones too (decision card, "Both, on all eight maps"). → `storm-maps` branch, `make/look/looks/`
 - The writing of the redesign's v2 summary is the model for Overall, an open trip, Long range, AI and regular European, and Next 15 days, taught by two sample texts rather than by rules on tone. A trip is told in flowing paragraphs, no "case for", "case against" or "my take", with where things stand now, given what he wants from a chase ("I like that the v2 is just kind of flowing paragraphs"). The last three sections by decision card ("Yes, same way"); putting where things stand in a trip's first sentence is Claude's default. → `pipeline/SCAN.md`, "The voice", "An open trip, told in paragraphs" and "The web app's overview"
