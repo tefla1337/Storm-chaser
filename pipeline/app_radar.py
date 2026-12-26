@@ -58,6 +58,11 @@ PLACES = {"CLN": {"lat": 40.577, "lon": -111.638, "usual": 50},
           "JHRV": {"lat": 43.51687, "lon": -110.91258, "usual": 35}}
 WATER = {"CLN": {"European": 3.05, "European AI": 3.05, "American": 2.35}, "JHRV": {"European": 1.25, "European AI": 1.25, "American": 1.18}}
 ONE = {"CLN": 2.15, "JHRV": 1.24}  # the European single run, at the resorts' own points
+# The same run's inches at Utah's ratio, for the total snow map's table only: what these resorts reported in storms over what the run showed, two winters
+# (research/PLAN.md section 33; research/backtest.md, "Does the Total snow map read low at the Colorado resorts?"). With the run's last hour it is shown for: Steamboat's was
+# too high past day 5, and none was tested past hour 252, which the page says.
+# One number for the short water, the ratio and the stake together, so never on top of another correction. Steamboat's is its mid-mountain report.
+REPORTED = {"CABTP": (1.75, 360), "CO070": (1.6, 360), "SCEC2": (1.3, 360), "STORM": (1.35, 132)}
 TRIM = {"CLN": .9, "JHRV": 1}       # inches only
 BEND = {"CLN": [[-20, -14.5, -7], [.845, 1.192, .847]]}     # C 400 m above the stake, times Utah's ratio; between them the log runs straight, as fitted; flat outside
 NEAR = {"CLN": [84, .94]}           # BEND holds for a run's first hours, with this level in place of TRIM
@@ -170,7 +175,7 @@ def single(maps):
 
 
 def raise_map(maps):
-    """Puts raised() into every total snow file the page keeps, fourth in each of a resort's rows [Utah, Kuchera, water], for the map's table.
+    """Puts raised() into every total snow file the page keeps, fourth in each of a resort's rows [Utah, Kuchera, water], for the map's table; at four of Colorado's resorts the Utah total times REPORTED, to its last hour.
     Every build works it out again, so a changed factor never splits the runs."""
     for f in [maps / "total.json", *(maps / "runs").glob("*/total.json")]:
         try:
@@ -178,6 +183,9 @@ def raise_map(maps):
             for c in PLACES:
                 up = raised(j, c)
                 j["sites"][c] = [[*row[:3], round(float(up[x["h"] // EVERY]), 2)] for row, x in zip(j["sites"][c], j["frames"], strict=True)]
+            for c in REPORTED.keys() & j["sites"].keys():
+                k, last = REPORTED[c]
+                j["sites"][c] = [[*row[:3], *([round(row[0] * k, 2)] if x["h"] <= last else [])] for row, x in zip(j["sites"][c], j["frames"], strict=True)]
         except (OSError, ValueError, KeyError) as e:           # the map still has its own numbers
             print(f"::warning::{f.name} of {f.parent.name} was not raised: {type(e).__name__}: {e}")
             continue

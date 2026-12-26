@@ -132,6 +132,8 @@ item when it's done (CLAUDE.md, "One home per fact").
 - [ ] **Fri Apr 30 2027:** the one read of this winter's Utah ranges at Alta (`range_width.py utah`, `research/PLAN.md` §16 Part 2), with the raw-ensemble counts beside it. Counts only before then.
 - [ ] **Fri Apr 16 2027:** read Alta's forecast-wind log for the season (`flow_claims.py log` on `runs-2026-27`) by the rule in
       `research/PLAN.md` §12, "Forecast-wind log"; a description only. The reading's code and this winter's archived 700 mb wind come first.
+- [ ] **Fri Apr 30 2027: check the Total snow map's Colorado corrections on this winter** (`research/PLAN.md` §33, `research/single_run_snow.py`; factors `REPORTED` in `pipeline/app_radar.py`).
+      All came from winters before the October 2026 model upgrade. Drop a resort's correction if this winter's storms no longer read low there. Needs `private/`.
 
 ## After each verification
 - [ ] Dispatch `archive700` so the verified call gets the 700 mb column

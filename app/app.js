@@ -427,7 +427,7 @@
   const snowKey = () =>
     LOOK.snow.map(([v, c]) => `<span><i style="background:${c}"></i>${v % 1 && v > 1 ? "" : v < 1 ? "TR" : v + '"'}</span>`).join("");
   /* That run's total at each resort, at the time on the map, both ways. Alta and Jackson also get it with the run's water raised to their
-     gauges, the number the 15-day chart draws (app_radar.py raise_map). */
+     gauges, the number the 15-day chart draws, and four Colorado resorts with the run's inches raised to what they reported in two winters (app_radar.py raise_map). */
   const stakes = (m) =>
     `<div class="scroll"><table class="tbl"><thead><tr><th>New snow by then</th>${Object.values(RATIOS)
       .map((r) => `<th class="n">${r.name}</th>`)
@@ -436,9 +436,9 @@
       .filter((c) => m.sites[c])
       .map(
         (c) =>
-          `<tr><td>${esc(both(D.sites[c]))}${m.sites[c][3] >= 1 ? `<small><b>About ${Math.round(m.sites[c][3])}"</b> once corrected: the water is raised to what falls here</small>` : ""}</td><td class="n">${amount(m.sites[c][0])}</td><td class="n">${amount(m.sites[c][1])}</td><td class="n">${m.sites[c][2].toFixed(2)}"</td></tr>`,
+          `<tr><td>${esc(both(D.sites[c]))}${m.sites[c][3] >= 1 ? `<small><b>About ${Math.round(m.sites[c][3])}"</b> ${c === "STORM" ? "at mid-mountain, " : ""}once corrected</small>` : ""}</td><td class="n">${amount(m.sites[c][0])}</td><td class="n">${amount(m.sites[c][1])}</td><td class="n">${m.sites[c][2].toFixed(2)}"</td></tr>`,
       )
-      .join("")}</tbody></table></div><p class="small">The map's colors are this run as it comes, and it holds too little water for the mountains: about half of what falls at Alta, three quarters at Jackson. Colorado runs low too, by a fifth to a half at the four gauges we checked. Colorado's and Targhee's numbers aren't raised: we haven't worked out by how much there.</p>`;
+      .join("")}</tbody></table></div><p class="small">The map's colors are this run as it comes, and it shows too little for the mountains. Corrected, Alta and Jackson get the water that really falls there: the run holds about half of it at Alta, three quarters at Jackson. Colorado gets what its resorts reported: in storms of the last two winters, 10" here became 17.5" at Winter Park, 16" at Copper, 13.5" at mid-mountain Steamboat and 13" at A-Basin. That is an average; one storm can still miss by 4 or 5". Steamboat's stops after day 5, where it ran too high. Colorado's weren't checked past day 10, nor Snowmass and Targhee at all.</p>`;
 
   /* ---- pages ---- */
   /* ---- the next ski day and the week (app_days.py) ---- */

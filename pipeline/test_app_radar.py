@@ -146,13 +146,14 @@ def test_the_single_run_comes_from_the_total_snow_map():
     got = ar.single(out)
     assert got["run"] == j["run"] and all(len(x) == 61 and x[0] == 0 and x[40] == round(ar.ONE[c] * (.6 * 14 * .94 * ar.bend(c, np.array(ar.FIT[0] + ar.FIT[1] * 13)) + .6 * 26 * .9 if c == "CLN" else 24)) for c, x in got["sum"].items())
     (out / "runs/2026122418").mkdir(parents=True)
-    short = {"run": "2026-12-24T18:00Z", "frames": j["frames"][:24], "sites": {c: v[:24] for c, v in j["sites"].items()} | {"STORM": [[1, 1, .1]] * 24}}
+    short = {"run": "2026-12-24T18:00Z", "frames": j["frames"][:24], "sites": {c: v[:24] for c, v in j["sites"].items()} | {"STORM": [[1, 1, .1]] * 24, "CO070": [[2, 3, .2]] * 24, "GTFM": [[1, 1, .1]] * 24}}
     (out / "runs/2026122418/total.json").write_text(json.dumps(short))
     for _ in range(2):                      # every build does it again: nothing is raised twice
         ar.raise_map(out)
         a, b = (json.loads((out / f / "total.json").read_text()) for f in (".", "runs/2026122418"))
         assert all(np.allclose([r[3] for r in a["sites"][c]], got["sum"][c][1:], atol=.51) and [r[:3] for r in a["sites"][c]] == j["sites"][c] for c in ar.PLACES)
-        assert b["sites"]["STORM"] == short["sites"]["STORM"] and all([len(r) for r in b["sites"][c]] == [4] * 24 for c in ar.PLACES) and ar.single(out) == got
+        assert [r[:3] for r in b["sites"]["STORM"]] == short["sites"]["STORM"] and [r[3:] for r in b["sites"]["STORM"]] == [[1.35]] * 22 + [[]] * 2       # hours 6 to 132, then as it comes
+        assert b["sites"]["CO070"] == [[2, 3, .2, 3.2]] * 24 and b["sites"]["GTFM"] == short["sites"]["GTFM"] and all([len(r) for r in b["sites"][c]] == [4] * 24 for c in ar.PLACES) and ar.single(out) == got
     j["frames"] = []
     (out / "total.json").write_text(json.dumps(j))
     assert ar.single(out) is None
