@@ -1,0 +1,1184 @@
+{
+ "action_needed": true,
+ "action_reason": "4 passing candidate(s); 3 case lesson(s) in the queue; 16 open live lesson(s)",
+ "generated": "2026-12-26T11:44Z",
+ "today": "2026-12-26",
+ "read": {
+  "main": "8e062fb4ee2461e57271c4d5b3e6f3948a5b766f",
+  "scorecard": "obs @ c5367cbe3ab1e0f748b85c376dd52b50d5688123",
+  "cells": "research-data @ 7ee6415a6e126509a58f116ce95140953adf5306",
+  "replay": "research-data @ 7ee6415a6e126509a58f116ce95140953adf5306",
+  "pull requests": "GitHub, latest 100 (any state)"
+ },
+ "spec": "pipeline/REVIEW.md, Monthly rules run: findings to rules",
+ "top": {
+  "lessons_open_over_60_days": [],
+  "later_checks_due": []
+ },
+ "candidates": [
+  {
+   "card": "model-trust#tetons/wind",
+   "heading": "Wind (Tetons)",
+   "file": "playbook/model-trust.md",
+   "stated": "working",
+   "earned": "trusted",
+   "for": [
+    "jackson-2025-12-17",
+    "jackson-2026-03-10",
+    "jackson-2026-12-16",
+    "utah-2017-02-06"
+   ],
+   "against": [],
+   "seasons": [
+    "2016-17",
+    "2025-26",
+    "2026-27"
+   ],
+   "fingerprint": "for4-against0-seasons3",
+   "kind": "promote",
+   "key": "promote:model-trust#tetons/wind",
+   "to": "trusted"
+  },
+  {
+   "card": "model-trust#both-regions/split-or-northern-track-troughs",
+   "heading": "Split or northern-track troughs (Both regions)",
+   "file": "playbook/model-trust.md",
+   "stated": "working",
+   "earned": "trusted",
+   "for": [
+    "jackson-2025-12-24",
+    "utah-2025-12-24",
+    "utah-2024-12-13",
+    "jackson-2024-01-09",
+    "utah-2024-01-12",
+    "utah-2025-12-05",
+    "jackson-2017-02-06"
+   ],
+   "against": [],
+   "seasons": [
+    "2016-17",
+    "2023-24",
+    "2024-25",
+    "2025-26"
+   ],
+   "fingerprint": "for7-against0-seasons4",
+   "kind": "promote",
+   "key": "promote:model-trust#both-regions/split-or-northern-track-troughs",
+   "to": "trusted"
+  },
+  {
+   "card": "model-trust#both-regions/warm-vs-cold-solutions-at-d-3",
+   "heading": "Warm vs cold solutions at D-3 (Both regions)",
+   "file": "playbook/model-trust.md",
+   "stated": "observed",
+   "earned": "working",
+   "for": [
+    "jackson-2025-02-01",
+    "utah-2021-02-11"
+   ],
+   "against": [],
+   "seasons": [
+    "2020-21",
+    "2024-25"
+   ],
+   "fingerprint": "for2-against0-seasons2",
+   "kind": "promote",
+   "key": "promote:model-trust#both-regions/warm-vs-cold-solutions-at-d-3",
+   "to": "working"
+  },
+  {
+   "card": "model-trust#both-regions/trends",
+   "heading": "Trends (Both regions)",
+   "file": "playbook/model-trust.md",
+   "stated": "observed",
+   "earned": "working",
+   "for": [
+    "jackson-2025-12-17",
+    "jackson-2017-12-27"
+   ],
+   "against": [],
+   "seasons": [
+    "2017-18",
+    "2025-26"
+   ],
+   "fingerprint": "for2-against0-seasons2",
+   "kind": "promote",
+   "key": "promote:model-trust#both-regions/trends",
+   "to": "working"
+  }
+ ],
+ "tag_errors": [],
+ "by_eye": [
+  {
+   "card": "model-trust#wasatch/frontal-passage",
+   "heading": "Frontal passage (Wasatch)",
+   "file": "playbook/model-trust.md",
+   "status": "expert",
+   "why": "case tags only outside **Evidence:** (not counted until they move there)"
+  },
+  {
+   "card": "model-trust#both-regions/global-models-at-any-mountain-site",
+   "heading": "Global models at any mountain site (Both regions)",
+   "file": "playbook/model-trust.md",
+   "status": "working at Alta, prior elsewhere",
+   "why": "two statuses"
+  },
+  {
+   "card": "patterns#P4",
+   "heading": "P4 — Weak front with post-frontal northwest flow (Wasatch)",
+   "file": "playbook/patterns.md",
+   "status": "observed",
+   "why": "case tags only outside **Evidence:** (not counted until they move there)"
+  }
+ ],
+ "size_limits": [
+  {
+   "what": "playbook/model-trust.md \"Inside 60 hours\"",
+   "lines": 12,
+   "limit": 4
+  },
+  {
+   "what": "playbook/model-trust.md \"Cold NW flow, Little Cottonwood (orographic) (Wasatch)\"",
+   "lines": 9,
+   "limit": 4
+  },
+  {
+   "what": "playbook/model-trust.md \"Lake-effect bands (Wasatch)\"",
+   "lines": 7,
+   "limit": 4
+  },
+  {
+   "what": "playbook/model-trust.md \"Frontal passage (Wasatch)\"",
+   "lines": 5,
+   "limit": 4
+  },
+  {
+   "what": "playbook/model-trust.md \"Warm SW flow / AR (Wasatch)\"",
+   "lines": 5,
+   "limit": 4
+  },
+  {
+   "what": "playbook/model-trust.md \"Orographic forcing vs warm-front waves (Tetons)\"",
+   "lines": 6,
+   "limit": 4
+  }
+ ],
+ "lesson_queue": {
+  "case_lessons": [
+   {
+    "case": "utah-2018-02-18",
+    "verb": "CONFIRMS",
+    "anchor": "patterns#P4",
+    "card": "patterns#P4",
+    "card_heading": "P4 — Weak front with post-frontal northwest flow (Wasatch)"
+   },
+   {
+    "case": "utah-2020-01-08",
+    "verb": "CONFIRMS",
+    "anchor": "patterns#P6",
+    "card": "patterns#P6",
+    "card_heading": "P6 — Wind board"
+   },
+   {
+    "case": "utah-2022-11-28",
+    "verb": "CONFIRMS",
+    "anchor": "patterns#P4",
+    "card": "patterns#P4",
+    "card_heading": "P4 — Weak front with post-frontal northwest flow (Wasatch)"
+   }
+  ],
+  "unresolved_anchors": [
+   {
+    "case": "jackson-2017-12-27",
+    "verb": "CONTRADICTS",
+    "anchor": "model-trust#Tetons orographic",
+    "why": "no card has this heading"
+   },
+   {
+    "case": "jackson-2024-01-09",
+    "verb": "CONFIRMS",
+    "anchor": "model-trust#Tetons orographic",
+    "why": "no card has this heading"
+   },
+   {
+    "case": "jackson-2025-01-10",
+    "verb": "CONFIRMS",
+    "anchor": "model-trust#Tetons orographic",
+    "why": "no card has this heading"
+   },
+   {
+    "case": "jackson-2025-12-24",
+    "verb": "CONFIRMS",
+    "anchor": "model-trust#Cold orographic setups vs warm-front waves",
+    "why": "no card has this heading"
+   },
+   {
+    "case": "utah-2018-02-18",
+    "verb": "CONFIRMS",
+    "anchor": "model-trust#Cold NW flow, Little Cottonwood",
+    "why": "no card has this heading"
+   },
+   {
+    "case": "utah-2022-11-28",
+    "verb": "CONTRADICTS",
+    "anchor": "model-trust#Cold NW flow, Little Cottonwood",
+    "why": "no card has this heading"
+   },
+   {
+    "case": "utah-2023-02-26",
+    "verb": "CONFIRMS",
+    "anchor": "model-trust#Westerly orographic storms",
+    "why": "no card has this heading"
+   },
+   {
+    "case": "utah-2023-04-03",
+    "verb": "CONFIRMS",
+    "anchor": "model-trust#Cold NW flow, Little Cottonwood",
+    "why": "no card has this heading"
+   },
+   {
+    "case": "utah-2024-12-13",
+    "verb": "CONFIRMS",
+    "anchor": "model-trust#Cold NW flow, LCC",
+    "why": "no card has this heading"
+   },
+   {
+    "case": "utah-2025-03-17",
+    "verb": "CONFIRMS",
+    "anchor": "model-trust#Cold NW flow, LCC",
+    "why": "no card has this heading"
+   }
+  ],
+  "file_targets": [
+   {
+    "case": "colorado-2024-04-27",
+    "verb": "CONFIRMS",
+    "target": "forecasters/nws-offices"
+   },
+   {
+    "case": "colorado-2025-02-21",
+    "verb": "CONFIRMS",
+    "target": "forecasters/joel-gratz"
+   },
+   {
+    "case": "colorado-2025-02-21",
+    "verb": "CONFIRMS",
+    "target": "sites/colorado-local"
+   },
+   {
+    "case": "colorado-2025-03-23",
+    "verb": "CONFIRMS",
+    "target": "forecasters/joel-gratz"
+   },
+   {
+    "case": "colorado-2026-02-18",
+    "verb": "CONFIRMS",
+    "target": "forecasters/nws-offices"
+   },
+   {
+    "case": "jackson-2023-01-26",
+    "verb": "CONFIRMS",
+    "target": "sites/jackson"
+   },
+   {
+    "case": "jackson-2024-12-26",
+    "verb": "CONFIRMS",
+    "target": "sites/jackson"
+   },
+   {
+    "case": "jackson-2024-12-26",
+    "verb": "CONFIRMS",
+    "target": "forecasters/alan-smith"
+   },
+   {
+    "case": "jackson-2025-01-01",
+    "verb": "CONTRADICTS",
+    "target": "forecasters/alan-smith"
+   },
+   {
+    "case": "jackson-2025-01-01",
+    "verb": "CONFIRMS",
+    "target": "forecasters/alan-smith"
+   },
+   {
+    "case": "jackson-2025-01-10",
+    "verb": "CONFIRMS",
+    "target": "sites/jackson"
+   },
+   {
+    "case": "jackson-2025-02-01",
+    "verb": "CONFIRMS",
+    "target": "forecasters/alan-smith"
+   },
+   {
+    "case": "jackson-2025-02-01",
+    "verb": "CONFIRMS",
+    "target": "forecasters/nws-offices"
+   },
+   {
+    "case": "jackson-2025-03-13",
+    "verb": "CONFIRMS",
+    "target": "forecasters/alan-smith"
+   },
+   {
+    "case": "jackson-2025-03-13",
+    "verb": "CONFIRMS",
+    "target": "forecasters/nws-offices"
+   },
+   {
+    "case": "jackson-2025-12-27",
+    "verb": "CONFIRMS",
+    "target": "forecasters/alan-smith"
+   },
+   {
+    "case": "jackson-2026-01-03",
+    "verb": "CONFIRMS",
+    "target": "sites/jackson"
+   },
+   {
+    "case": "jackson-2026-01-03",
+    "verb": "CONFIRMS",
+    "target": "forecasters/nws-offices"
+   },
+   {
+    "case": "jackson-2026-01-03",
+    "verb": "CONFIRMS",
+    "target": "forecasters/alan-smith"
+   },
+   {
+    "case": "utah-2018-02-18",
+    "verb": "CONFIRMS",
+    "target": "forecasters/nws-offices"
+   },
+   {
+    "case": "utah-2020-01-08",
+    "verb": "CONFIRMS",
+    "target": "forecasters/nws-offices"
+   },
+   {
+    "case": "utah-2021-12-14",
+    "verb": "CONFIRMS",
+    "target": "forecasters/nws-offices"
+   },
+   {
+    "case": "utah-2023-02-21",
+    "verb": "CONFIRMS",
+    "target": "forecasters/nws-offices"
+   },
+   {
+    "case": "utah-2023-02-21",
+    "verb": "CONFIRMS",
+    "target": "forecasters/evan-thayer"
+   },
+   {
+    "case": "utah-2023-02-26",
+    "verb": "CONFIRMS",
+    "target": "forecasters/nws-offices"
+   },
+   {
+    "case": "utah-2024-12-13",
+    "verb": "CONFIRMS",
+    "target": "forecasters/evan-thayer"
+   },
+   {
+    "case": "utah-2024-12-13",
+    "verb": "CONFIRMS",
+    "target": "forecasters/nws-offices"
+   },
+   {
+    "case": "utah-2025-12-24",
+    "verb": "CONFIRMS",
+    "target": "sites/alta-snowbird"
+   },
+   {
+    "case": "utah-2026-01-02",
+    "verb": "CONFIRMS",
+    "target": "sites/alta-snowbird"
+   }
+  ],
+  "live_lessons_open": [
+   {
+    "log": "colorado-2026-12-12",
+    "item": "start the Colorado section of `model-trust.md` with one observed card (family split by side of the Divide on a fast NW-flow front)",
+    "open": true,
+    "storm_end": "2026-12-12",
+    "age_days": 14,
+    "over_60": false
+   },
+   {
+    "log": "colorado-2026-12-12",
+    "item": "add this storm to the NW-flow over-delivery note in `colorado-local.md`",
+    "open": true,
+    "storm_end": "2026-12-12",
+    "age_days": 14,
+    "over_60": false
+   },
+   {
+    "log": "colorado-2026-12-12",
+    "item": "forecaster rows for Joel, Sam, Seth and NWS BOU/GJT.",
+    "open": true,
+    "storm_end": "2026-12-12",
+    "age_days": 14,
+    "over_60": false
+   },
+   {
+    "log": "colorado-2026-12-22",
+    "item": "when two day-trip resorts' most likely numbers are 2\" apart or less, call them \"about even\" and pick on open terrain, the drive and the morning reports. The 2\" is a starting guess from one storm, where our average miss was 1.8\". Here it would have called A-Basin (7\") even with both Copper (6\") and Winter Park (9\"), and still put Winter Park ahead of Copper, which tied.",
+    "open": true,
+    "storm_end": "2026-12-23",
+    "age_days": 3,
+    "over_60": false
+   },
+   {
+    "log": "jackson-2026-12-16",
+    "item": "P6 + an observed cold-front threshold line and +1 case",
+    "open": true,
+    "storm_end": "2026-12-16",
+    "age_days": 10,
+    "over_60": false
+   },
+   {
+    "log": "jackson-2026-12-16",
+    "item": "Teton orographic card [contradicted] +1 at the bowl (WNW: lean high at Targhee and Raymer, not the bowl)",
+    "open": true,
+    "storm_end": "2026-12-16",
+    "age_days": 10,
+    "over_60": false
+   },
+   {
+    "log": "jackson-2026-12-16",
+    "item": "`sites/jackson.md` WNW → Targhee +1 case and a terrain open question",
+    "open": true,
+    "storm_end": "2026-12-16",
+    "age_days": 10,
+    "over_60": false
+   },
+   {
+    "log": "jackson-2026-12-16",
+    "item": "Teton wind card +1 (Alan's gusts untrimmed)",
+    "open": true,
+    "storm_end": "2026-12-16",
+    "age_days": 10,
+    "over_60": false
+   },
+   {
+    "log": "jackson-2026-12-16",
+    "item": "Alan and NWS scorecard rows",
+    "open": true,
+    "storm_end": "2026-12-16",
+    "age_days": 10,
+    "over_60": false
+   },
+   {
+    "log": "jackson-2026-12-16",
+    "item": "IMPROVE Tuesday-hold item closed. Not changed: P2 (Mon's 10% layer under Tue's 8.8% is too thin to call upside down), P7 (Wed not skied, no verdict).",
+    "open": true,
+    "storm_end": "2026-12-16",
+    "age_days": 10,
+    "over_60": false
+   },
+   {
+    "log": "utah-2026-12-12",
+    "item": "cold NW-flow LCC card +1 case (`model-trust.md`)",
+    "open": true,
+    "storm_end": "2026-12-14",
+    "age_days": 12,
+    "over_60": false
+   },
+   {
+    "log": "utah-2026-12-12",
+    "item": "lake-effect card +1 (band formed where placed, added little in LCC)",
+    "open": true,
+    "storm_end": "2026-12-14",
+    "age_days": 12,
+    "over_60": false
+   },
+   {
+    "log": "utah-2026-12-12",
+    "item": "P4 evidence (band half a lottery, orographic half the real snow; SKIP right)",
+    "open": true,
+    "storm_end": "2026-12-14",
+    "age_days": 12,
+    "over_60": false
+   },
+   {
+    "log": "utah-2026-12-12",
+    "item": "Evan's \"runs low in cold NW-flow orographics\" now two cases",
+    "open": true,
+    "storm_end": "2026-12-14",
+    "age_days": 12,
+    "over_60": false
+   },
+   {
+    "log": "utah-2026-12-12",
+    "item": "NWS SLC headline under-signaled again (Dec 11)",
+    "open": true,
+    "storm_end": "2026-12-14",
+    "age_days": 12,
+    "over_60": false
+   },
+   {
+    "log": "utah-2026-12-12",
+    "item": "\"To track\" GEFS vs ENS: a draw. Process: mid-storm Alta reads must come from the manual plot (`IMPROVE.md`).",
+    "open": true,
+    "storm_end": "2026-12-14",
+    "age_days": 12,
+    "over_60": false
+   }
+  ],
+  "live_lessons_closed": []
+ },
+ "later_checks": [],
+ "backtest": {
+  "cells_csv": "not there yet",
+  "cells": [],
+  "cited_but_unread": [
+   {
+    "card": "chase-rules#cold-and-calm-days-at-alta",
+    "heading": "Cold and calm days at Alta",
+    "tag": "[backtest: 215 fresh days in 13 winters, research/backtest.md \"Which past storms skied best\"; live: none]",
+    "cell": null
+   },
+   {
+    "card": "model-trust#inside-60-hours",
+    "heading": "Inside 60 hours",
+    "tag": "[backtest: 163–189 non-tied blocks a series, 2025–26 agrees, research/backtest.md short range]",
+    "cell": null
+   },
+   {
+    "card": "model-trust#wasatch/cold-nw-flow-little-cottonwood-orographic",
+    "heading": "Cold NW flow, Little Cottonwood (orographic) (Wasatch)",
+    "tag": "[backtest: 25 storms, research/backtest.md \"Four flow claims\"]",
+    "cell": null
+   },
+   {
+    "card": "model-trust#both-regions/tomorrow-morning-s-number-start-from-three-models-trial",
+    "heading": "Tomorrow morning's number: start from three models (trial) (Both regions)",
+    "tag": "[backtest: 94 resort mornings in 36 storms, research/backtest.md \"Past RRFS snow at Utah's ratio\", table 5]",
+    "cell": null
+   },
+   {
+    "card": "model-trust#both-regions/nbm-calling-6-to-under-12-the-day-before",
+    "heading": "NBM calling 6\" to under 12\" the day before (Both regions)",
+    "tag": "[backtest: median report ÷ NBM 0.87 (90% interval 0.83–0.96), n=335 rows in 155 storm blocks, eight sites pooled, research/backtest.md \"Big-day under-call\"]",
+    "cell": null
+   },
+   {
+    "card": "model-trust#both-regions/ecmwf-and-gefs-far-apart-3-to-8-days-out",
+    "heading": "ECMWF and GEFS far apart, 3 to 8 days out (Both regions)",
+    "tag": "[backtest: 88 and 102 split storms, three winters, research/backtest.md \"ECMWF against GEFS\"]",
+    "cell": null
+   },
+   {
+    "card": "model-trust#both-regions/alta-s-start-the-15-day-chart-s-middle-but-in-warm-storms",
+    "heading": "Alta's start: the 15-day chart's middle, but in warm storms (Both regions)",
+    "tag": "[backtest: calls of 6\"+ in six recent winters, research/backtest.md \"Do our odds of a big storm run short?\"]",
+    "cell": null
+   },
+   {
+    "card": "model-trust#both-regions/alta-s-start-the-15-day-chart-s-middle-but-in-warm-storms",
+    "heading": "Alta's start: the 15-day chart's middle, but in warm storms (Both regions)",
+    "tag": "[backtest: 2,838 rebuilt totals in 57 ten-day blocks, six winters, research/backtest.md \"Why our European reads twice Utah's at Alta\"]",
+    "cell": null
+   },
+   {
+    "card": "model-trust#both-regions/ranges-widen-with-distance",
+    "heading": "Ranges widen with distance (Both regions)",
+    "tag": "[backtest: 1,558 windows, 3 winters, research/backtest.md \"How wide should a range be\"]",
+    "cell": null
+   },
+   {
+    "card": "model-trust#both-regions/global-models-at-any-mountain-site",
+    "heading": "Global models at any mountain site (Both regions)",
+    "tag": "[backtest: n=71–152 a season, 3 seasons, research/backtest.md]",
+    "cell": null
+   },
+   {
+    "card": "patterns#P1",
+    "heading": "P1 — Warm southwest flow / atmospheric river under a central Rockies ridge",
+    "tag": "[backtest: 25 storms, research/backtest.md \"How much snow a warm, wet storm makes at Alta\"]",
+    "cell": null
+   }
+  ],
+  "live_recheck": [],
+  "live_recheck_due": []
+ },
+ "slices": {
+  "table": "read",
+  "rows": [
+   {
+    "slice": "Snow: forecast or reported 6\"+",
+    "rows": 34,
+    "storms": 3,
+    "status": "description"
+   },
+   {
+    "slice": "Snow: forecast or reported 12\"+",
+    "rows": 6,
+    "storms": 2,
+    "status": "description only (never graded)"
+   },
+   {
+    "slice": "Snow: forecast or reported 3\"+",
+    "rows": 35,
+    "storms": 3,
+    "status": "description"
+   },
+   {
+    "slice": "Snow 3\"+: lead 1",
+    "rows": 10,
+    "storms": 3,
+    "status": "thin: counts only"
+   },
+   {
+    "slice": "Snow 3\"+: lead 2-3",
+    "rows": 13,
+    "storms": 3,
+    "status": "thin: counts only"
+   },
+   {
+    "slice": "Snow 3\"+: lead 4-7",
+    "rows": 12,
+    "storms": 2,
+    "status": "thin: counts only"
+   }
+  ]
+ },
+ "first_reading": "not due",
+ "first_reading_why": "Snow: forecast or reported 6\"+: 34 rows, 3 storms, description",
+ "replay": {
+  "listing": "not there yet",
+  "count": 0,
+  "entries": [],
+  "note": "description only until research/PLAN.md §7 fixes a test"
+ },
+ "moved_the_call": {
+  "note": "description only, never a candidate; inputs from the script's fixed list (MOVED_INPUTS); a name not on it is not counted",
+  "months": [
+   {
+    "month": "2026-12",
+    "briefs": 14,
+    "inputs": {
+     "NBM": 12,
+     "Utah ensemble": 7,
+     "RRFS": 3,
+     "NWS": 10,
+     "ECMWF": 3,
+     "GEFS/GFS": 2,
+     "Evan": 2,
+     "Joel": 2,
+     "Sam": 1,
+     "Alan": 5,
+     "OpenSnow": 1,
+     "WeatherBell": 1
+    },
+    "nothing_moved": 0,
+    "no_line": 3,
+    "no_listed_input": 0,
+    "days": [
+     {
+      "date": "2026-12-11",
+      "line": null,
+      "state": "no line"
+     },
+     {
+      "date": "2026-12-12",
+      "line": null,
+      "state": "no line"
+     },
+     {
+      "date": "2026-12-13",
+      "line": null,
+      "state": "no line"
+     },
+     {
+      "date": "2026-12-14",
+      "line": "RRFS 12z + Blend for the same night → Steamboat Wed ~6\" → ~5\", Snowmass ~3\" → ~2\". The Blend (1.3\" water), ECMWF multi-run growth and Riverton → Jackson Dec 19–22 from 14–19\" to 15–30\" (~20\"). Evan's \"one-off\" + the Blend → Utah Dec 21–22 from the ensemble's 10–15\" (Dec 13) to ~6\".",
+      "inputs": [
+       "NBM",
+       "RRFS",
+       "NWS",
+       "ECMWF",
+       "Evan"
+      ],
+      "state": "moved"
+     },
+     {
+      "date": "2026-12-15",
+      "line": "Utah ensemble back (12z Dec 14: ENS ~14\", GEFS ~19\") + Blend ~10\" → ~17\" + NWS Salt Lake → Alta Dec 21–23 from 4–10\" (~6\") to 9–24\" (~15\"). Nothing else moved: Steamboat and Snowmass held on RRFS 12z; Jackson Dec 19–22 held.",
+      "inputs": [
+       "NBM",
+       "Utah ensemble",
+       "RRFS",
+       "NWS",
+       "ECMWF",
+       "GEFS/GFS"
+      ],
+      "state": "moved"
+     },
+     {
+      "date": "2026-12-16",
+      "line": "Blend ~24\" → ~15\" + Utah ensemble families splitting again at Rendezvous Bowl (ENS ~13\", GEFS ~19\") → Jackson Dec 19–22 from 15–30\" (~20\") to 9–26\" (~15\"). New: first Divide numbers for Tue–Wed 12/22–23 (4–12\", ~7\"). Alta, Steamboat and Snowmass held.",
+      "inputs": [
+       "NBM",
+       "Utah ensemble",
+       "ECMWF",
+       "GEFS/GFS"
+      ],
+      "state": "moved"
+     },
+     {
+      "date": "2026-12-17",
+      "line": "Alan 4–8\" → 2–6\" and NWS Riverton's northward shift + both plume families down ~2\" → Jackson Dec 19–23 from 9–26\" (~15\") to 6–20\" (~11\"). Utah ensemble up ~3\" in both families → Alta Tue–Wed from 9–24\" (~15\") to 10–26\" (~16\"). NWS point + summit-stake record → Steamboat summit ~8\" → ~9\"; Vail Pass driest in every tool → Copper ~7\" → ~6\". The Blend's 20–35% cut in Colorado did not move the other calls (ensemble families converged, NWS and Joel unchanged).",
+      "inputs": [
+       "NBM",
+       "Utah ensemble",
+       "NWS",
+       "Joel",
+       "Alan"
+      ],
+      "state": "moved"
+     },
+     {
+      "date": "2026-12-18",
+      "line": "Blend down again in Colorado + NWS Boulder's \"disorganized, generally light\" → Steamboat summit ~9\" → ~8\", A-Basin ~7\" → ~6\", lower ends trimmed on the Divide. Blend up 13 → 15.3\" + NWS Salt Lake 11–23\" → Alta ~16\" → ~18\". Alan 2–6\" → 3–8\" for Fri–Sat + Blend up to 18\" → Jackson ~11\" → ~12\". New radar item: Jackson Dec 24–26 (Alan's ceiling comment + growing WeatherBell totals + both plume families).",
+      "inputs": [
+       "NBM",
+       "Utah ensemble",
+       "NWS",
+       "Alan",
+       "WeatherBell"
+      ],
+      "state": "moved"
+     },
+     {
+      "date": "2026-12-19",
+      "line": "NWS grids up (Steamboat 8–15 → 10–21\", Berthoud 7–15 → 9–18\") + European family up → Steamboat summit ~8\" → ~9\", Winter Park ~7\" → ~8\", A-Basin ~6\" → ~7\". European family down (14 → 12\") + Evan's drier runs + NWS grid 11–23 → 9–17\" → Alta ~18\" → ~16\". Saturday's 2\" at the bowl under the Blend → Jackson held at ~13\" Sat–Wed (not last night's ~14\"). New: Jackson Christmas back up (Blend 4.7 → 11.3\"), first logged call ~9\"; CPC flip to wet West Dec 27 – Jan 2 → new radar line.",
+      "inputs": [
+       "NBM",
+       "NWS",
+       "Evan"
+      ],
+      "state": "moved"
+     },
+     {
+      "date": "2026-12-20",
+      "line": "NWS Riverton grid doubled + Alan bullish + Blend 11.3 → 12.5\" → Jackson Christmas ~9\" → ~12\" and WATCH (low). Alan's Monday 2–6 → 2–4\" + the bowl's weekend under-run → Jackson Mon–Wed ~5\" (was ~10\" implied). NWS GJT grid and the European family down at Storm Peak → Steamboat summit ~9\" → ~8\"; the Blend up to 14.7\" + NWS up + OpenSnow 13\" → Snowmass ~9\" → ~10\".",
+      "inputs": [
+       "NBM",
+       "NWS",
+       "Alan",
+       "OpenSnow"
+      ],
+      "state": "moved"
+     },
+     {
+      "date": "2026-12-21",
+      "line": "NWS Riverton text 10–20\" → 4–9\" + Blend 12.5 → 10.5\" (against ensembles up) → Jackson Christmas 12\" → 11\". Boulder \"Park Range 2–4\"\" + Grand Junction's split-system note + Blend 6.4 → 4.6\" → Steamboat summit 8\" → 6\". Sam up to 6–12\" (10–14\" in play) + ensemble families together at ~11–12\" → Snowmass 10\" → 11\". NWS grid ~8.5\" + ensemble ~13\" → Winter Park 8\" → 9\" (the RRFS's ~5.8\" didn't move it back: closer look, Divide lookalikes). RRFS timing → Winter Park's best window moves from first chair to late morning – afternoon.",
+      "inputs": [
+       "NBM",
+       "RRFS",
+       "NWS",
+       "Sam"
+      ],
+      "state": "moved"
+     },
+     {
+      "date": "2026-12-22",
+      "line": "Jackson Christmas WATCH (low) → SKIP: the third look below the go bar (~15\" Dec 25–28 vs 18–20\"), Riverton's grid down to 6.4\", and Alan's Mon–Tue warm-up removes a finale day. The number held at 12\" (NBM 11.8\", ensembles steady). New: Sat + Sun refresh rows for Steamboat summit (5\") and Winter Park (2\") from Joel's Fri-night 1–6\" and the raw-grid jump at Steamboat.",
+      "inputs": [
+       "NBM",
+       "NWS",
+       "Joel",
+       "Alan"
+      ],
+      "state": "moved"
+     },
+     {
+      "date": "2026-12-23",
+      "line": "Jackson Christmas 12\" → 10\" (NBM, both ensemble families, Alan and Riverton's grid all down; SKIP unchanged). New: first rows for New Year's, Alta 13\" and the bowl 11\" (Dec 31 + Jan 1 reports), from the Utah ensemble's split middles, with the NBM agreeing and the raw-grid signal up 13 points to high confidence.",
+      "inputs": [
+       "NBM",
+       "Utah ensemble",
+       "NWS",
+       "Alan"
+      ],
+      "state": "moved"
+     },
+     {
+      "date": "2026-12-24",
+      "line": "Utah ensemble 00z Dec 24 (both families down, the American by about 6\" at Alta) → Alta New Year's 13\" → 10\", Jackson New Year's 11\" → 10\"; `owed.py` → Steamboat's window widened to Monday's report (6\"), and Christmas-weekend numbers added for Alta (6\") and Snowmass (2\"); NBM and the ensembles → Winter Park 2\" → 1.5\"; Christmas at the bowl held at 10\".",
+      "inputs": [
+       "NBM",
+       "Utah ensemble"
+      ],
+      "state": "moved"
+     },
+     {
+      "date": "2026-12-25",
+      "line": "NBM 16z (8.7\" → 6.2\") and Grand Junction's grid (6.8\" → 5.0\") → Steamboat summit 7\" → 6\", Saturday SKIP; NBM down at Winter Park and Snowmass → 1.5\" → 1\" and 2\" → 1.5\"; Utah ensemble European family up 5\", NBM and Salt Lake's grid near 18\" → Alta New Year's 10\" → 12\"; both families near 13\" and NBM 16.6\" → Jackson New Year's 10\" → 12\"; Jan 2–3 at Alta first logged at 15\" (Alta's start). | Utah ensemble 12z (European 12.7\" → 10.5\", American 8.9\" → 7.8\"), NBM 23z (17.8\" → 14.2\") and Salt Lake's grid (17.7\" → 13.2\") → Alta New Year's 12\" → 10\"; European 16.9\" → 15.1\", American 10.1\" → 11.2\", Alta's start 15\" → 14\" → Alta Jan 2–3 15\" → 14\"; European family at Steamboat 4.1\" → 1.9\" → Steamboat New Year's 2.5\" → 2\"; no call changed.",
+      "inputs": [
+       "NBM",
+       "Utah ensemble",
+       "NWS"
+      ],
+      "state": "moved"
+     }
+    ],
+    "update_days": 1
+   }
+  ]
+ },
+ "tried_not_passing": [
+  {
+   "card": "chase-rules#avalanche-holds-on-a-storm-morning-tier-3",
+   "heading": "Avalanche holds on a storm morning (Tier 3)",
+   "file": "playbook/chase-rules.md",
+   "stated": "prior",
+   "earned": "prior",
+   "for": [],
+   "against": [],
+   "seasons": [],
+   "fingerprint": "for0-against0-seasons0",
+   "kind": "promote",
+   "key": "promote:chase-rules#avalanche-holds-on-a-storm-morning-tier-3",
+   "to": "observed",
+   "lacks": "needs 1 counted case or verified live log"
+  },
+  {
+   "card": "chase-rules#cold-and-calm-days-at-alta",
+   "heading": "Cold and calm days at Alta",
+   "file": "playbook/chase-rules.md",
+   "stated": "working",
+   "earned": "prior",
+   "for": [],
+   "against": [],
+   "seasons": [],
+   "fingerprint": "for0-against0-seasons0",
+   "kind": "demote",
+   "key": "demote:chase-rules#cold-and-calm-days-at-alta",
+   "to": "prior",
+   "lacks": "cited cell(s) unknown ([backtest: 215 fresh days in 13 winters, research/backtest.md \"Which past storms skied best\"; live: none]): no demote until a cell is read and fails"
+  },
+  {
+   "card": "model-trust#inside-60-hours",
+   "heading": "Inside 60 hours",
+   "file": "playbook/model-trust.md",
+   "stated": "prior",
+   "earned": "prior",
+   "for": [],
+   "against": [],
+   "seasons": [],
+   "fingerprint": "for0-against0-seasons0",
+   "kind": "promote",
+   "key": "promote:model-trust#inside-60-hours",
+   "to": "observed",
+   "lacks": "needs 1 counted case or verified live log"
+  },
+  {
+   "card": "model-trust#wasatch/long-cold-nw-flow-at-alta-lean-on-the-rrfs-mean-trial",
+   "heading": "Long cold NW flow at Alta: lean on the RRFS mean (trial) (Wasatch)",
+   "file": "playbook/model-trust.md",
+   "stated": "observed",
+   "earned": "observed",
+   "for": [
+    "utah-2026-12-12"
+   ],
+   "against": [],
+   "seasons": [
+    "2026-27"
+   ],
+   "fingerprint": "for1-against0-seasons1",
+   "kind": "promote",
+   "key": "promote:model-trust#wasatch/long-cold-nw-flow-at-alta-lean-on-the-rrfs-mean-trial",
+   "to": "working",
+   "lacks": "needs 1 more case(s)"
+  },
+  {
+   "card": "model-trust#wasatch/westerly-orographic-storms-weak-dynamics",
+   "heading": "Westerly orographic storms (weak dynamics) (Wasatch)",
+   "file": "playbook/model-trust.md",
+   "stated": "working",
+   "earned": "working",
+   "for": [
+    "utah-2024-02-15",
+    "utah-2023-02-26"
+   ],
+   "against": [],
+   "seasons": [
+    "2022-23",
+    "2023-24"
+   ],
+   "fingerprint": "for2-against0-seasons2",
+   "kind": "promote",
+   "key": "promote:model-trust#wasatch/westerly-orographic-storms-weak-dynamics",
+   "to": "trusted",
+   "lacks": "needs 2 more case(s)"
+  },
+  {
+   "card": "model-trust#wasatch/lake-effect-bands",
+   "heading": "Lake-effect bands (Wasatch)",
+   "file": "playbook/model-trust.md",
+   "stated": "working",
+   "earned": "working",
+   "for": [
+    "utah-2026-12-12",
+    "utah-2022-11-28",
+    "utah-2018-02-18"
+   ],
+   "against": [],
+   "seasons": [
+    "2017-18",
+    "2022-23",
+    "2026-27"
+   ],
+   "fingerprint": "for3-against0-seasons3",
+   "kind": "promote",
+   "key": "promote:model-trust#wasatch/lake-effect-bands",
+   "to": "trusted",
+   "lacks": "needs 1 more case(s)"
+  },
+  {
+   "card": "model-trust#wasatch/warm-sw-flow-ar",
+   "heading": "Warm SW flow / AR (Wasatch)",
+   "file": "playbook/model-trust.md",
+   "stated": "working",
+   "earned": "observed",
+   "for": [
+    "utah-2025-12-24",
+    "utah-2026-01-02",
+    "utah-2025-12-05",
+    "utah-2019-02-02"
+   ],
+   "against": [
+    "utah-2017-02-06"
+   ],
+   "seasons": [
+    "2018-19",
+    "2025-26"
+   ],
+   "fingerprint": "for4-against1-seasons2",
+   "kind": "promote",
+   "key": "promote:model-trust#wasatch/warm-sw-flow-ar",
+   "to": "trusted",
+   "lacks": "against 1 is not under a quarter of for 4"
+  },
+  {
+   "card": "model-trust#wasatch/dense-layers-inside-multi-day-cycles",
+   "heading": "Dense layers inside multi-day cycles (Wasatch)",
+   "file": "playbook/model-trust.md",
+   "stated": "observed",
+   "earned": "observed",
+   "for": [
+    "utah-2024-01-12"
+   ],
+   "against": [],
+   "seasons": [
+    "2023-24"
+   ],
+   "fingerprint": "for1-against0-seasons1",
+   "kind": "promote",
+   "key": "promote:model-trust#wasatch/dense-layers-inside-multi-day-cycles",
+   "to": "working",
+   "lacks": "needs 1 more case(s)"
+  },
+  {
+   "card": "model-trust#wasatch/utah-snow-ensemble-at-5-7-days",
+   "heading": "Utah Snow Ensemble at 5–7 days (Wasatch)",
+   "file": "playbook/model-trust.md",
+   "stated": "observed",
+   "earned": "observed",
+   "for": [
+    "utah-2026-01-02"
+   ],
+   "against": [],
+   "seasons": [
+    "2025-26"
+   ],
+   "fingerprint": "for1-against0-seasons1",
+   "kind": "promote",
+   "key": "promote:model-trust#wasatch/utah-snow-ensemble-at-5-7-days",
+   "to": "working",
+   "lacks": "needs 1 more case(s)"
+  },
+  {
+   "card": "model-trust#tetons/ridge-topping-jet-mild-nw-wsw-flow",
+   "heading": "Ridge-topping jet (mild NW–WSW flow) (Tetons)",
+   "file": "playbook/model-trust.md",
+   "stated": "observed",
+   "earned": "observed",
+   "for": [
+    "jackson-2017-12-27"
+   ],
+   "against": [],
+   "seasons": [
+    "2017-18"
+   ],
+   "fingerprint": "for1-against0-seasons1",
+   "kind": "promote",
+   "key": "promote:model-trust#tetons/ridge-topping-jet-mild-nw-wsw-flow",
+   "to": "working",
+   "lacks": "needs 1 more case(s)"
+  },
+  {
+   "card": "model-trust#tetons/warm-sw-flow-ar",
+   "heading": "Warm SW flow / AR (Tetons)",
+   "file": "playbook/model-trust.md",
+   "stated": "working",
+   "earned": "working",
+   "for": [
+    "jackson-2025-12-24",
+    "jackson-2025-02-01",
+    "jackson-2024-03-01"
+   ],
+   "against": [],
+   "seasons": [
+    "2023-24",
+    "2024-25",
+    "2025-26"
+   ],
+   "fingerprint": "for3-against0-seasons3",
+   "kind": "promote",
+   "key": "promote:model-trust#tetons/warm-sw-flow-ar",
+   "to": "trusted",
+   "lacks": "needs 1 more case(s)"
+  },
+  {
+   "card": "model-trust#tetons/jet-streak-bands-marginal-moisture",
+   "heading": "Jet-streak bands (marginal moisture) (Tetons)",
+   "file": "playbook/model-trust.md",
+   "stated": "working",
+   "earned": "working",
+   "for": [
+    "jackson-2026-03-10",
+    "colorado-2026-03-06"
+   ],
+   "against": [],
+   "seasons": [
+    "2025-26"
+   ],
+   "fingerprint": "for2-against0-seasons1",
+   "kind": "promote",
+   "key": "promote:model-trust#tetons/jet-streak-bands-marginal-moisture",
+   "to": "trusted",
+   "lacks": "needs 2 more case(s); needs 1 more season(s)"
+  },
+  {
+   "card": "model-trust#colorado/fast-nw-flow-front-families-split-by-side-of-the-divide",
+   "heading": "Fast NW-flow front: families split by side of the Divide (Colorado)",
+   "file": "playbook/model-trust.md",
+   "stated": "observed",
+   "earned": "observed",
+   "for": [
+    "colorado-2026-12-12"
+   ],
+   "against": [],
+   "seasons": [
+    "2026-27"
+   ],
+   "fingerprint": "for1-against0-seasons1",
+   "kind": "promote",
+   "key": "promote:model-trust#colorado/fast-nw-flow-front-families-split-by-side-of-the-divide",
+   "to": "working",
+   "lacks": "needs 1 more case(s)"
+  },
+  {
+   "card": "model-trust#both-regions/tomorrow-morning-s-number-start-from-three-models-trial",
+   "heading": "Tomorrow morning's number: start from three models (trial) (Both regions)",
+   "file": "playbook/model-trust.md",
+   "stated": "prior",
+   "earned": "prior",
+   "for": [],
+   "against": [],
+   "seasons": [],
+   "fingerprint": "for0-against0-seasons0",
+   "kind": "promote",
+   "key": "promote:model-trust#both-regions/tomorrow-morning-s-number-start-from-three-models-trial",
+   "to": "observed",
+   "lacks": "needs 1 counted case or verified live log"
+  },
+  {
+   "card": "model-trust#both-regions/nbm-calling-6-to-under-12-the-day-before",
+   "heading": "NBM calling 6\" to under 12\" the day before (Both regions)",
+   "file": "playbook/model-trust.md",
+   "stated": "prior",
+   "earned": "prior",
+   "for": [],
+   "against": [],
+   "seasons": [],
+   "fingerprint": "for0-against0-seasons0",
+   "kind": "promote",
+   "key": "promote:model-trust#both-regions/nbm-calling-6-to-under-12-the-day-before",
+   "to": "observed",
+   "lacks": "needs 1 counted case or verified live log"
+  },
+  {
+   "card": "model-trust#both-regions/ecmwf-and-gefs-far-apart-3-to-8-days-out",
+   "heading": "ECMWF and GEFS far apart, 3 to 8 days out (Both regions)",
+   "file": "playbook/model-trust.md",
+   "stated": "prior",
+   "earned": "prior",
+   "for": [],
+   "against": [],
+   "seasons": [],
+   "fingerprint": "for0-against0-seasons0",
+   "kind": "promote",
+   "key": "promote:model-trust#both-regions/ecmwf-and-gefs-far-apart-3-to-8-days-out",
+   "to": "observed",
+   "lacks": "needs 1 counted case or verified live log"
+  },
+  {
+   "card": "model-trust#both-regions/alta-s-start-the-15-day-chart-s-middle-but-in-warm-storms",
+   "heading": "Alta's start: the 15-day chart's middle, but in warm storms (Both regions)",
+   "file": "playbook/model-trust.md",
+   "stated": "prior",
+   "earned": "prior",
+   "for": [],
+   "against": [],
+   "seasons": [],
+   "fingerprint": "for0-against0-seasons0",
+   "kind": "promote",
+   "key": "promote:model-trust#both-regions/alta-s-start-the-15-day-chart-s-middle-but-in-warm-storms",
+   "to": "observed",
+   "lacks": "needs 1 counted case or verified live log"
+  },
+  {
+   "card": "model-trust#both-regions/ranges-widen-with-distance",
+   "heading": "Ranges widen with distance (Both regions)",
+   "file": "playbook/model-trust.md",
+   "stated": "prior",
+   "earned": "prior",
+   "for": [],
+   "against": [],
+   "seasons": [],
+   "fingerprint": "for0-against0-seasons0",
+   "kind": "promote",
+   "key": "promote:model-trust#both-regions/ranges-widen-with-distance",
+   "to": "observed",
+   "lacks": "needs 1 counted case or verified live log"
+  },
+  {
+   "card": "patterns#P8",
+   "heading": "P8 — Warm cycle, then a cold pattern change",
+   "file": "playbook/patterns.md",
+   "stated": "working",
+   "earned": "working",
+   "for": [
+    "jackson-2025-02-01",
+    "jackson-2025-02-13",
+    "jackson-2025-12-24"
+   ],
+   "against": [],
+   "seasons": [
+    "2024-25",
+    "2025-26"
+   ],
+   "fingerprint": "for3-against0-seasons2",
+   "kind": "promote",
+   "key": "promote:patterns#P8",
+   "to": "trusted",
+   "lacks": "needs 1 more case(s)"
+  }
+ ],
+ "declined_skipped": []
+}
