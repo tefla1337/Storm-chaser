@@ -436,9 +436,9 @@
       .filter((c) => m.sites[c])
       .map(
         (c) =>
-          `<tr><td>${esc(both(D.sites[c]))}${m.sites[c][3] >= 1 ? `<small><b>About ${Math.round(m.sites[c][3])}"</b> with the water raised to what falls here</small>` : ""}</td><td class="n">${amount(m.sites[c][0])}</td><td class="n">${amount(m.sites[c][1])}</td><td class="n">${m.sites[c][2].toFixed(2)}"</td></tr>`,
+          `<tr><td>${esc(both(D.sites[c]))}${m.sites[c][3] >= 1 ? `<small><b>About ${Math.round(m.sites[c][3])}"</b> once corrected: the water is raised to what falls here</small>` : ""}</td><td class="n">${amount(m.sites[c][0])}</td><td class="n">${amount(m.sites[c][1])}</td><td class="n">${m.sites[c][2].toFixed(2)}"</td></tr>`,
       )
-      .join("")}</tbody></table></div><p class="small">The map's colors are this run as it comes, and it holds too little water for the mountains: about half of what falls at Alta, three quarters at Jackson. Colorado runs low too, by a fifth to a half at the four gauges we checked. Those numbers aren't raised, because we haven't tested that against reported snow.</p>`;
+      .join("")}</tbody></table></div><p class="small">The map's colors are this run as it comes, and it holds too little water for the mountains: about half of what falls at Alta, three quarters at Jackson. Colorado runs low too, by a fifth to a half at the four gauges we checked. Colorado's and Targhee's numbers aren't raised: we haven't worked out by how much there.</p>`;
 
   /* ---- pages ---- */
   /* ---- the next ski day and the week (app_days.py) ---- */
