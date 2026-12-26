@@ -3492,6 +3492,31 @@ So at Alta the test can tell the two apart, with about one wrong "Switch" in eig
 **Built in** `research/our_start.py`: `pull`, `recipe`, `counts`, `trial` (none sets a forecast beside a report), `score`, which refuses without `--reviewed`. Tests: `pipeline/test_our_start.py`, invented data.
 **Order of work:** (1) these rules and the code reviewed on a different model; (2) one run; (3) the reading in `research/backtest.md`, "Where our snow number starts", checked by the reviewer; (4) a dry run on the newest calls. One PR. The cut-down forecasts go to `research-data`, `our-start/`.
 
+## 42. Do Alta's early-winter storms ski worse, and does waiting for later ones pay? (rules fixed Dec 26 2026, before any older storm was scored)
+
+**Why.** §40's part 4 found, after its reading, that at Alta simply taking no chase before mid February gave 3.3 good ski days a winter against 2.2 for the first two 20"+ storms, and that 20"+ trips before Jan 10 skied well 32% of the time against 48 to 67% later. Picked looking back, so it proves nothing yet. If real, it says when in the winter a chase to Alta is best spent. **Gate:** whether Aybars is asked for a rule card on it, before next winter's first chase; a storm this winter is not judged by it unless they say yes to the card.
+
+**Already seen, so not blind.** Every winter from 2004-05 on. For the older winters: the observer's snow totals by trip (§35's part 8, inches only) and how much of the water it caught by era (§36). Not seen: any older storm's wind, warmth or good days, or any older count by time of winter.
+
+**Data.** Winters 1957-58 to 2003-04, Alta only (no daily snow for Rendezvous Bowl that old with water or a balloon near it). *Snow:* NOAA's Alta observer, times §35's one factor, 1.22; read at 6 am to 1985-86, in the late afternoon since, an evening's reading going to the next morning. *Air:* Salt Lake City's balloon at 5 am and 5 pm MST, 700 mb. *Trips:* §35's three mornings, 20"+, first mornings Dec 15 to Apr 10. *Good days:* §34's four checks, except that **Light** is the 700 mb temperature over the top layer's 24 hours, -7.5 C or colder (Jackson's way), in every winter: the observer caught about a third too little water from 1986-87 on. A trip with a day that can't be scored is left out and counted.
+
+**Can this scoring see the pattern at all?** Checked first on the newer winters (`check`): later trips skied well 25 points more often than early ones with the stake's snow, 22 with the observer's. So yes. There the difference is mostly wind: 41% of early days were too windy against 20% later (26 and 16% with the observer's trips); too little snow or dense snow differ little.
+
+**1. Do early storms ski worse? (the reading)** Trips of 20"+ that skied well (two or more good days of three): the share for first mornings from Jan 10 on less the share for Dec 15 to Jan 9, all older winters together, 90% range with whole winters redrawn. **"Holds"** if it is 10 points or more and the range is above 0. **"Not there"** if the whole range is under 10 points. Else **"Not decided"**.
+**2. Does waiting pay? (the second reading)** Two chases: good days a winter from the first two 20"+ trips on or after Feb 15, less those from the first two of the winter; older winters with 90% of their days; 90% range. **"Holds"** at 0.25 or more with the range above 0, **"Not there"** if the whole range is under 0.25, else **"Not decided"**.
+Beside them, as descriptions: the four stretches of §40's table, which check fails, and the two clocks apart (to 1985-86, and since).
+
+**What it can see** (`tries`: 400 deals of the newer winters' scores to the older winters' real trips, 44 early and 186 later)
+
+| Made-up truth | 1: Holds / Not decided / Not there | 2: Holds / Not decided / Not there |
+|---|---|---|
+| As strong as in the newer winters | 80% / 20% / 0% | 44% / 55% / 0% |
+| No pattern | 4% / 58% / 38% | 1% / 60% / 39% |
+
+**What would lead to what.** Both hold: Aybars is asked for one rule card, Alta only, at most *working*: early-winter storms there ski worse, mostly for wind, so an early chase needs a calm forecast. Only 1 holds: the same card is asked for without a word on waiting. 1 not decided or not there: no card, the lead leaves `TODO.md`, and the page says so. Nothing here speaks of Jackson, where waiting did worse in the newer winters, and nothing changes without their yes.
+
+**Weak spots, known now.** Colder, snowier winters than today's. From 1986-87 the observer's day ends 12 hours before the lifts open. The factor comes from newer winters. The balloon is 25 miles away and above the ridge, not on a run. The measure knows nothing of closures, base depth, crowds or light, and early in the winter thin cover counts against a trip too, unseen here. The deals treat trips as independent. **Built in** `research/early_winter.py`.
+
 ## Order
 1. Done Dec 15: the archive probe; the Rendezvous Bowl record; the first extraction sample (result and next
    step on `research-data`, `extraction-sample/RESULT.md`); the Hours fill, which mostly failed
