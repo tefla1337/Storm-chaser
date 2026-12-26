@@ -1,0 +1,23 @@
+Storm runs' five-morning totals: average by the map / corrected with the table's factor / reported; average miss as it is / corrected; share of runs the corrected one was nearer (this fall is not in the factor)
+Copper Mountain 2024 x1.60 runs 84: 7.2 / 11.5 / 13.6; 6.9 / 4.8; 74%
+Copper Mountain 2025 x1.60 runs 64: 6.1 / 9.8 / 8.5; 3.7 / 4.1; 47%
+Copper Mountain 2026 x1.60 runs 19: 5.7 / 9.1 / 7.5; 2.2 / 2.5; 53%
+Arapahoe Basin 2024 x1.30 runs 91: 7.5 / 9.7 / 10.6; 4.6 / 3.9; 62%
+Arapahoe Basin 2025 x1.30 runs 67: 6.1 / 7.9 / 7.0; 3.5 / 3.8; 42%
+Arapahoe Basin 2026 x1.30 runs 17: 6.8 / 8.8 / 8.9; 3.6 / 3.7; 53%
+Winter Park 2024 x1.75 runs 86: 8.0 / 13.9 / 15.2; 7.6 / 5.4; 69%
+Winter Park 2025 x1.75 runs 62: 6.0 / 10.5 / 9.7; 4.1 / 3.4; 58%
+Winter Park 2026 x1.75 runs 16: 6.9 / 12.1 / 10.7; 3.9 / 3.8; 56%
+Steamboat 2024 x1.35 runs 93: 9.8 / 13.2 / 13.6; 4.7 / 4.0; 56%
+Steamboat 2025 x1.35 runs 74: 8.0 / 10.8 / 10.4; 4.2 / 3.5; 61%
+Steamboat 2026 x1.35 runs 19: 6.3 / 8.5 / 10.1; 4.7 / 3.9; 63%
+By what the corrected table says for five mornings, both winters: corrected average / reported average (runs, 10-day blocks)
+Copper Mountain 3-6": 4.5/4.5 (61, 24); 6-12": 8.5/9.2 (72, 25); 12-20": 15.5/15.8 (44, 18); 20-99": 23.8/27.0 (7, 5)
+Arapahoe Basin 3-6": 4.4/4.7 (67, 28); 6-12": 8.5/8.6 (78, 26); 12-20": 15.1/16.2 (31, 13); 20-99": 24.6/23.5 (2, 2)
+Winter Park 3-6": 4.3/6.2 (49, 22); 6-12": 8.8/9.6 (77, 27); 12-20": 15.2/14.5 (49, 19); 20-99": 25.8/27.2 (15, 7)
+Steamboat 3-6": 4.4/4.5 (47, 19); 6-12": 9.0/10.0 (66, 26); 12-20": 15.4/15.4 (48, 18); 20-99": 24.2/22.7 (23, 10)
+Where it comes from, next morning over the season: water at the gauge beside the resort over the map's snow water; reported inches per inch of gauge water; the map's inches per inch of its own water
+Copper Mountain 2024 gauge 12.9" map 9.8" (1.32); reported 19.5 to 1; map 13.9 to 1; days without a gauge reading 0
+Copper Mountain 2025 gauge 9.4" map 7.3" (1.28); reported 17.0 to 1; map 12.9 to 1; days without a gauge reading 0
+Arapahoe Basin 2024 gauge 16.5" map 11.2" (1.47); reported 13.0 to 1; map 14.0 to 1; days without a gauge reading 3
+Arapahoe Basin 2025 gauge 10.3" map 8.8" (1.17); reported 14.1 to 1; map 12.4 to 1; days without a gauge reading 1
