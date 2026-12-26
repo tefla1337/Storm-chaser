@@ -4733,3 +4733,132 @@ Six winters of past forecasts, totals of 2 or 3 mornings first due 4 to 8 mornin
 **What could still be wrong.** The start is rebuilt from this fall's charts, and a real call moves off it for NBM, the experts and the flow; those steps aren't graded here. All six winters were read before, and three helped set the shares. First due 9 isn't in the data, and calls 1 to 3 mornings out are ranged by judgment and weren't read. 00z runs only.
 
 It bears on the card "Ranges widen with distance", whose evidence so far is water at gauges. Tables: `research-data`, `our-start/our-range.md` and `our-range-after.md`. Scripts: `research/our_range.py`, `pipeline/test_our_range.py`.
+
+## The 15-day chart at Jackson, raised to Rendezvous Bowl (PLAN §45; Dec 26 2026)
+
+**For Aybars: yes, a better factor mends most of it. The chart's Jackson snow should be 1.23 times what it shows now. On six past winters it then held 0.95 of what fell instead of 0.78, and 15% of reports beat the top of its "possible" range instead of 30%, where 10% is right.** That is clearly better than today's numbers, and by a narrow margin better than Utah's, the other set on his card.
+Our Jackson call could start from the same numbers with nothing lost, except in warm storms, where the raised chart reads too high. So Jackson can go from two sets of numbers to one, near enough. Nothing is live: it changes forecast numbers, so it waits for his yes.
+
+**Why it read low.** The chart's water is set to a gauge on Teton Pass, 8.5 km from Rendezvous Bowl and 1,400 ft lower. Over 31 winters the Bowl's stake got 15.9" of snow for each inch of water in that gauge; the chart makes 12.9". The step between them, 1.23, belongs to the place, so it goes on every model alike. Each winter below was scored with a step and factors made without it. Rules and code were reviewed and fixed before the run (4bc1152). In brackets: 95%.
+
+**The chart shows the Bowl's stake,** the one our calls are scored on. The resort's own headline is judged apart, below.
+
+| | Aim | The chart now | Utah's level | Raised to the Bowl |
+|---|---|---|---|---|
+| **Reports over the top of "possible", whole run (mornings 2 to 14)** | 10% | 30% (22 to 39) | 20% (14 to 27) | **15% (9 to 22)** |
+| Three mornings, first due 3 to 7 | 10% | 27% (22 to 33) | 21% (16 to 26) | 16% (12 to 20) |
+| Three mornings, first due 10 to 12 | 10% | 20% (15 to 25) | 16% (12 to 21) | 13% (10 to 17) |
+| Reports over the top of "likely", whole run | 25% | 46% (37 to 55) | 38% (30 to 47) | 30% (22 to 37) |
+| Whole-run average over what fell | 1.00 | 0.78 | 0.84 | 0.95 |
+| Whole-run average miss | | 13.5" | 12.7" | 12.6" |
+| 12"+ in three mornings, first due 3 to 7: share of members (it came 47% of the time) | 47% | 30% | 34% | 42% |
+
+742 whole runs in 43 blocks; 2,214 and 1,767 three-morning windows in 82 and 84.
+
+**Reading 1, the chart: "Use the Bowl's factor."** Against today's it reads Better in all three windows. Against Utah's it reads Better on the whole run (-7 to -3 points); on three mornings it is ahead by 3 to 5 points, short of the 5 that count.
+- **Over Utah's level it is a narrow win.** The top is 5.3 points nearer, where 5 count, and both ends together are 10.2 points off against 10.7: Utah's has the right 10% of reports under the range, the raised chart 15%. Without 2022-23, without 2024-25, or on the 5 am clock the words would be "not shown better than Utah's level" (the reviewer's check, after the result). What it has over Utah's is the level: averages and big-storm odds closer to what came. Over today's level it wins without any one winter but last, which ran high.
+- **The ranges are still a little narrow.** 70% of whole runs land inside "possible", where 80% should, and as many now fall under it as over it (15% each). A factor moves a range; it can't mend its width.
+- **One winter still swings a lot:** 0.79 of what fell in 2022-23, 0.80 in 2020-21, 1.29 last winter, when nothing beat the top.
+- **Single mornings and storms past day 9 miss by 1 to 4% more** than now (single mornings 1 to 3% more than at Utah's level too). The gain is in the ranges, the totals and the odds, not in calling a given morning.
+
+**Reading 2, our call: "Switch: as close; not for warm storms."** The same question as §41, at Jackson only (4,242 storm totals, 82 blocks).
+
+| Storm totals | Reports above our start today / the raised chart | Average miss | Start over what fell | Reading |
+|---|---|---|---|---|
+| **All** | 54% / 47% | 5.37" / 5.37" | 0.82 / 0.93 | Switch: as close (-0.1%, -3.2 to 2.6) |
+| Averaged with NBM, to 6 mornings out (1,778, 78 blocks) | 69% / 64% | 5.25" / 5.05" | 0.69 / 0.74 | Switch: closer (3.8%, 2.3 to 5.0) |
+| Warm storms, -7 C or warmer 400 m above the stake (277, 26 blocks) | 44% / 32% | 3.07" / 3.42" | 1.10 / 1.23 | Reads high: left out |
+| All but the warm ones (3,965, 81 blocks) | 55% / 48% | 5.53" / 5.51" | 0.81 / 0.91 | Switch: as close (0.4%, -2.8 to 2.9) |
+
+It holds with Utah's level 5% either way and on the 5 am clock. "As close" is not "better": the case for it is one set of numbers.
+
+**A tilt with temperature was tried once and not kept.** Fitted on the other five winters it came out steady, 5.2 to 6.3% less snow a degree C warmer, but storm totals missed by no less (0.1%, -3.4 to 3.4). Written after the result, no reading:
+
+| Forecast temperature, 400 m above the stake | Totals / blocks | Over what fell: our start today / the chart now / raised / raised and tilted | Average miss, same order |
+|---|---|---|---|
+| Under -13 C | 1,011 / 52 | 0.71 / 0.66 / 0.80 / 1.01 | 6.3 / 6.6 / 6.1 / 6.6" |
+| -13 to -11 C | 1,051 / 72 | 0.72 / 0.66 / 0.81 / 0.84 | 6.2 / 6.5 / 5.9 / 5.9" |
+| -11 to -9 C | 1,198 / 72 | 0.87 / 0.81 / 0.99 / 0.93 | 5.2 / 5.2 / 5.3 / 5.2" |
+| -9 to -7 C | 695 / 53 | 1.04 / 0.96 / 1.17 / 0.98 | 4.0 / 3.9 / 4.3 / 4.0" |
+| -7 C and warmer | 249 / 26 | 1.09 / 1.00 / 1.23 / 0.89 | 3.1 / 3.0 / 3.5 / 3.3" |
+
+So even raised, the chart runs a fifth low in cold storms and about a fifth high from -9 C up. The tilt evens that out on average and costs as much in single cold storms as it saves elsewhere. The same lean shows in our own calls' start.
+
+**Its odds now read true** (also after the result): when the members' share with 3"+ on a single morning, 10 to 14 mornings out (4,118 of them), averaged 18, 32, 48 and 67%, it came 19, 35, 50 and 64% of the time (now: 18, 32, 47 and 65% said, 22, 41, 54 and 66% came). For 12"+ in three mornings first due 10 to 12 (2,433): said 17, 32, 48 and 65%, came 21, 36, 44 and 71%.
+
+**The resort's own headline, judged apart.** It adds up to 1.08 times the Bowl's stake on the 831 mornings both reported. So a chart that is right at the Bowl sits under it, as it should: 8 to 15% here. Raised, the chart still comes closest of the three (reported mornings only, 5 am clock; the private file was read where it is):
+
+| Against the headline | Reports over the top of "possible", the chart now / Utah's / raised (10% is right) | Average over the headline |
+|---|---|---|
+| One morning, 2 to 9 | 22% / 19% / 15% | 0.71 / 0.77 / 0.86 |
+| One morning, 10 to 14 | 15% / 14% / 11% | 0.75 / 0.82 / 0.92 |
+| Three mornings, first due 3 to 7 | 32% / 26% / 20% | 0.69 / 0.75 / 0.85 |
+| Three mornings, first due 10 to 12 | 23% / 19% / 16% | 0.73 / 0.80 / 0.89 |
+
+
+**What could still be wrong.** All six winters were read twice before for near relatives of this question. The Bowl and the gauge drift: 15.0" an inch in the first ten winters, 17.5 in the last six, and this December's 12 mornings sit at 11.6. The European AI takes the step on trust: it has one past winter. The single run holds 0.91 of what fell with the step over 300 days of first hours in two winters (0.74 now), on a copy that runs 1 to 12% wet. Utah's past lines are rebuilt from this fall's charts. 00z runs only.
+
+Tables: `research-data`, `our-start/jackson-bowl.md`, `jackson-by-temperature.md`. Scripts: `research/jackson_bowl.py`, `pipeline/test_jackson_bowl.py`.
+
+## Do our odds of a big storm run short? (PLAN §46; Dec 26 2026)
+
+**For Aybars: at Alta, yes, a little. On 15 winters nobody had read for this, 12"+ came about 5 points more often than a brief would have said, against 10 points on the six recent ones that raised the question. At Jackson the older winters don't show it.**
+**Starting our Alta call at the middle of the 15-day chart's two lines, except in warm storms, would mend most of it: 12"+ said 53% of the time and came 56%, where today it's 46%. It is no sharper storm by storm. Its other gain is one set of numbers at Alta. It's offered as a trial; nothing changes without your yes.**
+
+Calls of 6"+ first due 4 to 8 mornings out, 2 or 3 mornings, with the rule's own range and odds. Rules and code were reviewed twice and fixed before the run (b16d95ac). In brackets: 95%.
+
+**1. Is it more than luck?** Older winters, 2000-01 to 2018-19 less 2003-04, from five members of the American ensemble (Alta from 2004-05).
+
+| | Calls / winters | 12"+, said / came | Shortfall as read | With what five members hide put back | Reading |
+|---|---|---|---|---|---|
+| **Alta** | 2,459 / 15 | 46% / 48% | +2 points (-2 to 6) | +5 (1 to 9) | **More than luck** |
+| **Jackson** | 2,908 / 18 | 38% / 34% | -4 (-9 to 1) | +1 (-4 to 6) | **Not settled** |
+
+- **The points put back decide Alta's reading;** without them it's "Not settled". Five members say a little too much, by 3 points at Alta and 5 at Jackson on the recent winters. That was set before the run, and forecasts alone gave about the same.
+- **It comes and goes by winter.** Alta ran short by 16 to 18 points in 2022-23, 2023-24 and 2024-25 and by 2 or less in the other three recent winters; 7 of the 15 older ones ran short.
+
+**2. What mends it?** The six recent winters, each start made without the winter it is tried on.
+
+| | Odds score against today's | Better in | 12"+, said / came | 18"+, said / came | Average miss | Over the top / under the bottom | Passes? |
+|---|---|---|---|---|---|---|---|
+| **Alta** today | | | 46% / 56% | 26% / 36% | 7.32" | 14% / 11% | |
+| A raise (1.32 on Utah's middle) | 3.1% lower (-1.7 to 7.2) | 3 of 6 | 54% / 56% | 34% / 36% | 7.33" | 9% / 15% | No, the odds score |
+| A lean (3% a degree, times 1.38) | 4.7% (-1.1 to 9.8) | 3 of 6 | 55% / 56% | 35% / 36% | 7.29" | 8% / 15% | No, the odds score |
+| **The 15-day chart's start** | 3.5% (-1.0 to 7.4) | 3 of 6 | 53% / 56% | 33% / 36% | 7.29" | 10% / 14% | **Yes** |
+| **Jackson** today | | | 36% / 43% | 17% / 20% | 5.58" | 11% / 7% | |
+| A raise (1.14) | 0.4% (-2.7 to 2.8) | 4 of 6 | 42% / 43% | 22% / 20% | 5.62" | 7% / 9% | No, the odds score |
+| **A lean (3% a degree, times 1.10)** | 2.5% (-0.3 to 4.8) | 5 of 6 | 41% / 43% | 21% / 20% | 5.50" | 7% / 9% | **Yes** |
+| The 15-day chart's start, raised as in §45 | 1.0% (-2.2 to 3.5) | 4 of 6 | 41% / 43% | 21% / 20% | 5.58" | 8% / 9% | No: its far end is -2.2%, the limit -2% |
+
+- **The chart's mark was "does no worse", not "is sharper":** its case is one set of numbers. The raise and the lean had to be sharper on the older and recent winters together, and only Jackson's lean was (2.5%, 0.5 to 4.3).
+- **The lean with temperature is real at Jackson on the older winters** (1.8%, 0.1 to 3.7), not shown at Alta (0.9%, -1.2 to 2.7). It came out at 3% less snow a degree C warmer whichever winter was left out.
+- **By the rules, two starts are put forward: the chart's at Alta, the lean at Jackson.**
+
+**3. A gap in the rules, seen after the result.** The lean's size was tried on the older winters with a level made for them, never with the level that would go live. So both starts were tried as they would go live on every winter, all read from five members (`after`; no reading; winters weigh alike).
+
+| | Odds score against today's | Better in | 12"+: today said / it would say / came |
+|---|---|---|---|
+| Alta, the chart (a stand-in: today's start times 1.17 cold, 1.21 in between, 1 warm), 15 older winters | 2.3% higher (5.7 higher to 0.8 lower) | 4 of 15 | 45% / 53% / 47% |
+| The same, all 21 | 1.0% higher (4.1 higher to 1.8 lower) | 7 of 21 | 46% / 53% / 49% |
+| Jackson, the lean times 1.10, 18 older winters | 3.4% higher (0.5 to 6.9) | 5 of 18 | 38% / 42% / 33% |
+| The same, all 24 | 2.4% higher (0.2 to 4.9) | 8 of 24 | 38% / 43% / 35% |
+
+- **Five members flatter a lower start.** On the recent winters they cost the two starts 3.2 and 2.7 points of score against the whole start. Put back, with section 1's points: over all winters **Alta's chart start says 53% where about 52% would come, and scores about 2% better than today's (not clear of 0); Jackson's lean says 43% where about 40% would, today's 38%, and scores level.** So Alta's change holds up, and Jackson's looks like a wash.
+- **Why the groups differ:** not the forecasts, which hold the same snow per inch of water in the nearest gauge within 1% at Alta and 5% at Jackson. The stakes caught 7% and 8% more snow per inch of gauge water in the recent winters. That can be the stakes, or the winters.
+
+**What is offered.** *Alta: yes, as a trial.* The odds come out about right on both groups, the miss is no larger on the recent winters, and our number and the chart become one outside warm storms (13% of calls), where the chart reads too high and today's start stays. *Jackson: not yet.* The lean passed its marks, but the wider check takes most of its gain away, and it would add a third way of making a number there. It is graded with Alta's on this winter's saved runs after April 30.
+
+**On the newest runs** (12z 12/25, forecasts only; the logged New Year's calls stay):
+
+| | Today: most likely, range, odds of 12 / 18 / 24"+ | Changed |
+|---|---|---|
+| Alta, reports Dec 31 and Jan 1 (warm, -5 C) | 9", 3 to 20", 30 / 15 / 5% | The same |
+| Alta, Jan 2 and 3 (-9 C) | 14", 4 to 31", 55 / 35 / 20% | 19", 6 to 38", 70 / 50 / 35% |
+| Jackson, Dec 31 and Jan 1 (-7 C), the lean | 13", 5 to 25", 55 / 25 / 10% | 12", 4 to 24", 50 / 25 / 10% |
+| Jackson, Jan 2 and 3 (-10 C), the lean | 7", 1 to 18", 25 / 10 / 5% | The same |
+
+The usual step at Alta is 2" up (0 to 4 in most calls); Jan 2 and 3 is one of the larger ones, because the chart's European is far wetter than Utah's.
+
+**What could still be wrong.** The recent winters have been read several times. The older ones stand on one model's five members and one level set on other winters, and the check in part 3 uses a stand-in for the chart at Alta, as no older chart exists. The storm's temperature comes from the model in the test; live it has to be read from the chart's runs. A real call moves off its start for NBM and the experts, and that isn't graded here.
+
+It bears on the card "Alta's start, January to April", which the chart's start would replace. Tables: `research-data`, `our-start/big-odds.md` and `big-odds-after.md`; the older winters' temperatures are in `our-start/older/`. Scripts: `research/big_odds.py`, `pipeline/test_big_odds.py`.

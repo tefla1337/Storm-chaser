@@ -3618,6 +3618,63 @@ So a top that is beaten twice as often as it should be is found about four times
 
 **Built in** `research/our_range.py`: `counts`, `trial` (no report opened), `score`, which refuses without `--reviewed`. Tests: `pipeline/test_our_range.py`, invented data. **Order of work:** as §41: rules and code reviewed on a different model, one run, the reading in `research/backtest.md` checked by the reviewer, a dry run if anything is proposed.
 
+## 45. Would the 15-day chart read right at Jackson if its water were raised to Rendezvous Bowl? (rules fixed Dec 26 2026, revised the same night after review, before any forecast at the new level was set beside a report)
+**Why.** §§41 and 42 found the chart low at Jackson: over whole runs it holds 0.78 of what falls, and 30% of reports beat the top of its "possible" range, where 10% should. Its water is set to a gauge on Teton Pass (Phillips Bench, 8,170 ft, 8.5 km off), not to the Bowl (9,580 ft).
+Aybars wants fewer numbers that disagree, so this is about replacing Jackson's numbers, never adding a set. **Gate:** which level the chart's European and American show at Jackson (his open card says Utah's), and whether our call there can start from the same numbers.
+
+**Which snow the chart is meant to show: Rendezvous Bowl's stake,** which our Jackson calls forecast and are scored on (`DECISIONS.md`, Dec 14; `pipeline/obs.json`). The resort's headline has been the higher of the Bowl and Raymer on the days checked, so a chart right at the Bowl should sit under it. The headline is printed beside and decides nothing.
+
+**The new factor: one step up for every model.** The Bowl's inches for each inch of water at the gauge, over the inches the chart makes of an inch there. Today's factors stay underneath, since they turn each model's water into the gauge's (over these six winters the gauge caught 0.96 of it).
+- **From reports and the gauge alone:** 31 winters, 1995-96 to 2025-26, November 15 to April 15, 15.85" an inch; one winter's spread is 2.4 (12.2 to 23.1).
+- **From forecasts alone:** the chart makes 12.9 to 1 there, both models, six winters.
+- **The step is 1.23.** A winter being scored is left out of it (1.21 to 1.23), as it already is of the factor under it (§41). From the 25 winters before the six it is 1.20.
+- With it the European and its AI go from 1.25 to 1.53, the American from 1.18 to 1.45. "A normal 15 days in winter", now the gauge's 35", would become the Bowl's own average, 41".
+- **The single run** (1.24 to 1.52) moves with them or not at all, because it is drawn on the same chart and must be on the same yardstick. If its two winters of first hours come to over 1.15 times what fell at the new factor, the proposal says so beside it. That line is read on NCAR's copy, 1 to 12% wetter than the map's (§39), so it leans high.
+- It is one number because it belongs to the place, not to a model, and so it can go on the AI, which has one past winter, too few to test. It goes on the water, so the page's snow ratio and its "dense" and "light" don't move. Whether water or ratio is short can't be told: the Bowl's own water has been read only since this December (12 mornings: 1.10 times the gauge's, at 10.6 to 1, so 11.6" of snow for an inch at the gauge, less than the chart makes; 29" of snow in all).
+
+**One change to its shape is tried, once: a tilt with temperature.** More snow in the cold and less in the mild, e to the b for each degree from -11 C (400 m above the stake), flat past -20 and -4, the total left as it was. b is fitted on the other five winters' reports, mornings 2 to 14. Seen before: today's chart held 0.65 of what fell under -12 C and 1.00 at -7 C or warmer.
+It is **kept** only if storm totals (§41's: 2 or 3 mornings, first due 3 to 8, both averaging 5"+) miss by less with the whole 95% range above 0, in 4 or more of 6 winters, and no window below reads "Worse" with it than without. If kept it is the "Bowl's level" in both readings and in `headline`, and the app would carry it as Alta's bend is carried: on the snow ratio, never the water, at the b fitted on all six winters, for the whole 15 days. Nothing else is tried: no factor for each model, half season or wind (§25 found none that helped).
+
+**Seen before the rules were fixed.** Everything in §§41 and 42, on these same reports: whole runs 0.78 of what fell and 30% over the top at today's level, 0.84 and 20% at Utah's; each model alone 0.73 (European) and 0.79 (American) on storm totals. So a step near 1.28 was known to make the average right, and 1.23 was not picked for that: it comes from the longer record. How the ranges, the miss and the call do at it was not looked at. The gauge's factors by winter run 1.04 to 1.46 (European) and 0.89 to 1.33 (American), rising from the first three winters to the last three.
+
+**Reading 1, the chart.** §42's data, terms and measure (reports over the top of "possible", aim 10%; Better or Worse from 5 points with the 95% range on one side of 0). Windows: the whole run, mornings 2 to 14; three mornings first due 3 to 7 and 10 to 12, where the three levels average 5"+.
+The Bowl's level **beats** another if it reads Better on the whole run and Worse on neither three-morning window; the shares over the top and under the bottom, on the whole run, are together closer to 10% each; and its average miss is no more than 5% larger on any of the three.
+
+| Words | When |
+|---|---|
+| **Use the Bowl's factor** | it beats today's level and Utah's |
+| **Better than today's, not shown better than Utah's level** | it beats today's only |
+| **Not shown to be better than today's** | anything else |
+
+**Reading 2, our call's start.** §41's question again, at Jackson only, with the chart's numbers at the Bowl's level: §41 said it wouldn't be asked again before this factor had its test. Its table, its windows and every check stand as written: Utah's level 5% either way, NBM weighed in, not low, the 5 am clock, the storm kinds it reads high on.
+
+**What the two do.** One proposal to Aybars, on a card, with a dry run on the newest saved runs.
+
+| The chart | Our call | Asked of Aybars |
+|---|---|---|
+| Use the Bowl's factor | Switch | **One set at Jackson:** the chart at the Bowl's level, and our call starts from it in place of Utah's lines. If a storm kind is left out of the switch, the proposal says those storms would keep two sets of numbers |
+| Use the Bowl's factor | Keep | A choice, said plainly: the chart at the Bowl's level, truer but about a tenth above where our call starts, with one line on why, as at Alta; or Utah's level, which matches the call. Never both |
+| Either other answer | any | Nothing new: Utah's level at Jackson, as on his card |
+
+The redesign thread gets the answer whichever it is. A change to the call's start is a new method version and belongs to `pipeline/SCAN.md`'s owner thread.
+
+**Printed beside, deciding nothing:** whether Utah's level beats today's by the same rule; the likely range (aim 25%); single mornings; each winter; each model alone; Raymer, and the higher of the two stakes; the members with 12"+ in three mornings beside how often it came, for the page's note, which was read at the gauge's inches; the single run's first hours over two winters; and the resort's headline (`headline`, run where the private file is, shares and counts only).
+
+**What it can see.** 830 whole runs in 43 blocks, 2,272 and 1,799 three-morning windows in 82 and 84, before the reports' gaps; 4,342 storm totals. The new start is 1.13 times today's. On invented reports (`trial`, 30 tries; one more member of a level, spells of five days hanging together, winters swinging by 0.15), use it / better than today's only / not shown:
+
+| Reports like | The chart | Our call, main reading alone: switch / not settled / worse |
+|---|---|---|
+| today's level | 0 / 0 / 30 | 0 / 0 / 30 |
+| Utah's level | 0 / 5 / 25 | 0 / 1 / 29 |
+| the Bowl's | 8 / 12 / 10 | 6 / 8 / 16 |
+| the Bowl's, no swing between winters | 13 / 9 / 8 | 2 / 15 / 13 |
+| 1.12 times the Bowl's | 16 / 12 / 2 | 20 / 9 / 1 |
+
+So it said "use it" in none of 60 tries when it shouldn't have, and often missed it when it should. A tilt was never kept by chance (0 of 150); how often a real one would be kept was not tried. The first draft capped reports under the bottom at 20%; invented reports went over that even when the level was right, so it became the rule on both ends, before any real one was read.
+
+**Weak spots.** §§41 and 42's. The six winters have now been read three times. A winter's own step runs from about 0.95 to 1.8, so one winter can sit far off a right factor. The step mends the level, not the spread. The Bowl and the gauge drift apart over the years: 15.0" an inch in the first ten winters, 17.5 in the last six, and this December's few mornings point below the chart's own level. The AI's factor stays borrowed.
+**Built in** `research/jackson_bowl.py`: `step`, `counts`, `trial` (no forecast beside a report), `score` and `headline`, which refuse without `--reviewed`. Tests: `pipeline/test_jackson_bowl.py`, invented data. **Order of work:** rules and code reviewed on a different model; one run; the reading in `research/backtest.md`, checked; one PR.
+
 ## 46. Do our odds of a big storm at Alta and Jackson really run short, and what mends them? (rules fixed Dec 26 2026, before any older winter's odds were set beside a report)
 **Why.** §44 found, after its result, that where a brief would have said 44% for 12"+ at Alta it came 54% of the time (Jackson: 36% and 43%), in all but warm storms at Alta and in the coldest at Jackson. Aybars, Dec 20: the under-call on big days is a priority. That lead was found by looking, on six winters read many times, so it could be luck.
 **Gate:** the chance of 12", 18" and 24"+ in a call at Alta or Jackson 4 to 8 mornings out, and the most likely it is made from. **Next use:** any storm after New Year's. Nothing changes without Aybars's yes, and the logged New Year's calls stay.
@@ -3732,3 +3789,5 @@ Without "More than luck" at a place, no raise goes on there, and at Alta not the
 35. Done Dec 26: §42's check of the 15-day chart's ranges at Utah's level (`research/backtest.md`, "The 15-day chart's ranges at Utah's level"): worse at Alta, where they hold as they are; a little better at Jackson, where they run low either way.
 36. Done Dec 26: §43's test of whether Alta's early-winter storms ski worse and waiting pays, on 44 winters before 2004-05 (`research/backtest.md`, "Do Alta's early-winter storms ski worse"): "Not decided" (3 points) and "Not there" (waiting until Feb 15 brought 0.3 fewer good days, not clear of 0). No card; the lead is closed.
 37. Done Dec 26: §44's check of our own ranges (`research/backtest.md`, "Our own ranges at Alta and Jackson"): about right at Jackson, "Not settled" at Alta (14% over the top), no change; beside it, the odds of a big storm run short except in warm storms (`IMPROVE.md`).
+38. Done Dec 26: §45's test of the 15-day chart at Jackson raised to Rendezvous Bowl (`research/backtest.md`, "The 15-day chart at Jackson, raised to Rendezvous Bowl"): use it; our call could start from it too, but for warm storms. The change to the chart waits for Aybars; the call's start is with the thread that owns §§41 and 44.
+39. Done Dec 26: §46's check of our odds of a big storm (`research/backtest.md`, "Do our odds of a big storm run short?"): more than luck at Alta, though only with the points five members hide put back; "Not settled" at Jackson. Put forward by the rules, for Aybars's yes: the 15-day chart's start at Alta, a lean with temperature at Jackson.

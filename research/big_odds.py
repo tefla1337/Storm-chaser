@@ -588,6 +588,22 @@ def after(data, runs, folder):
             m, y, w, season = (np.array([getattr(x, k) for x in v]) for k in ("middle", "y", "warm", "season"))
             by = [m[season == s].sum() / y[season == s].sum() for s in set(season)]
             L.append(f"| {name}, {g} | {m.sum() / y.sum():.2f} | " + " | ".join(f"{m[f(w)].sum() / y[f(w)].sum():.2f}" for f in BANDS.values()) + " | " + ", ".join(f"{x:.2f}" for x in np.percentile(by, [0, 50, 100])) + " |")
+    total = collections.defaultdict(dict)                                         # SNOTEL's water year to date, inches: Snowbird and Phillips Bench
+    with open(data / "backtest/obs/snotel_daily.csv") as h:
+        for x in csv.DictReader(h):
+            if x["prec"]:
+                total[x["triplet"]][dt.date.fromisoformat(x["date"])] = float(x["prec"])
+    L += ["", "## Did the forecasts or the stakes change? The same windows, inches of snow per inch of water in the gauge nearby", "", "| | The start | The stake | The stake, lowest and highest winter |", "|---|---|---|---|"]
+    for (c, name), site in zip(o.PLACES.items(), ("766:UT:SNTL", "689:WY:SNTL")):
+        for g in ("older", "recent"):
+            sums = collections.defaultdict(lambda: np.zeros(3))
+            for x in reported(raw[g][c], have[c]):
+                a, b = (total[site].get(x.day + dt.timedelta(days=x.first - 1 + k)) for k in (0, x.n))
+                if None not in (a, b) and b >= a:
+                    sums[x.season] += x.middle, x.y, b - a
+            m, y, w = sum(sums.values())
+            by = [v[1] / v[2] for v in sums.values()]
+            L.append(f"| {name}, {g} | {m / w:.1f} | {y / w:.1f} | {min(by):.1f} and {max(by):.1f} |")
     L += ["", "## Winter by winter: 12\"+ said and came, today's start", "", "| Winter | " + " | ".join(o.PLACES.values()) + " |", "|---|---|---|"]
     for g in ("older", "recent, the whole start"):
         s = kept[g]
