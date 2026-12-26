@@ -28,6 +28,42 @@ assert q.play(alone, 1)["Holding out for skiing"] == {2004: [(5, 30.0, 1)], 2005
 small = {w: {5: (15.0, 3), 20: (21.0, 1)} for w in range(2004, 2008)}
 assert q.play(small, 1)["First good ones"][2004] == [(20, 21.0, 1)]
 
+# by the flag: rough trips brought nothing and calm ones three good days, so the rough one is passed though it comes first and is as big
+flagged = {w: {5: (25.0, 0), 20: (25.0, 3), 40: (18.0, 3), 60: (25.0, 3)} for w in range(2004, 2010)}
+look = {(w, i): i != 5 for w in flagged for i in flagged[w]}
+for plan in q.by_look(flagged, 2, look).values():
+    assert plan[2004] == [(20, 25.0, 3), (60, 25.0, 3)]                                        # and the 18" one is too small for either
+same = q.by_look(flagged, 2, {k: True for k in look})
+assert same["Holding out by the flag"][2004] == same["First cold and calm ones"][2004] == [(5, 25.0, 0), (20, 25.0, 3)]     # nothing to tell them apart: the first two
+rough = q.by_look(flagged, 2, {k: False for k in look})
+assert rough["First cold and calm ones"][2004] == [] and rough["Holding out by the flag"][2004] == [(5, 25.0, 0), (20, 25.0, 3)]
+# a winter's own scores set neither what its flags are worth nor its bars. 2005's rough trip skied well, but it can only know 2004's, which didn't
+own = {2004: {5: (25.0, 0), 20: (25.0, 3)}, 2005: {5: (25.0, 3), 20: (25.0, 0)}}
+assert q.by_look(own, 1, {(w, i): i != 5 for w in own for i in own[w]})["Holding out by the flag"][2005] == [(20, 25.0, 0)]
+# 2005 alone has a calm trip after its rough one; no other winter does, so it takes the rough one
+bars = {**{w: {5: (25.0, 1)} for w in (2004, 2006)}, 2005: {5: (25.0, 1), 20: (25.0, 3)}, 2007: {1: (25.0, 3)}, 2008: {1: (25.0, 3)}}
+assert q.by_look(bars, 1, {(w, i): i in (1, 20) for w in bars for i in bars[w]})["Holding out by the flag"][2005] == [(5, 25.0, 1)]
+early = {w: {5: (25.0, 0), 20: (25.0, 3)} for w in range(2004, 2010)}
+assert q.passes_until(early, {(w, i): i == 20 for w in early for i in early[w]}, 2) == [19, 19]      # until the last calm one, on morning 20; a second chase started within five days of it is no use either
+assert q.passes_until(early, {(w, i): False for w in early for i in early[w]} | {(2004, 20): True}, 1) == [19]
+assert q.offered(.25, 0) and not q.offered(.24, 1) and not q.offered(1, -.001)
+
+
+class Runs:
+    runs = {c.dt.date(2010, 1, 6): 0, c.dt.date(2010, 1, 5): 0, c.dt.date(2010, 1, 15): 0}
+
+
+seen, days3 = [], {}
+q.s.cold_calm = lambda A, d, pair: seen.append((d.day, pair)) or days3[d.day]
+days3.update({10: (-8, 19, 0), 11: (-8, 20, 0), 12: (-7.5, 10, 0)})
+assert q.looks(Runs, None, c.dt.date(2010, 1, 10)) is True and seen == [(10, (4,)), (11, (5,)), (12, (6,))]     # the run 4 days before, for all three days; 20 kt is not calm
+days3.update({n: tuple(q.np.float64(x) for x in days3[n]) for n in (10, 11, 12)})
+assert q.looks(Runs, None, c.dt.date(2010, 1, 10)) is True                                       # a plain True, also from numpy's numbers: by_look asks "is"
+days3[12] = (-7.4, 10, 0)
+assert q.looks(Runs, None, c.dt.date(2010, 1, 10)) is False
+days3.update({20: (-9, 5, 0), 21: (-9, 5, 0), 22: None})
+assert q.looks(Runs, None, c.dt.date(2010, 1, 20)) is None and seen[-1] == (22, (7,)) and q.looks(Runs, None, c.dt.date(2010, 2, 20)) is None      # else 5 days before; no run, no flag
+
 # leads and words
 r = q.lead({1: 3, 2: 2, 3: 4}, {1: 1, 2: 0, 3: 2})
 assert r[0] == 2 and r[3:] == (3, 0, 0) and q.say_size(r) == "Holding out for size gets better skiing too"
