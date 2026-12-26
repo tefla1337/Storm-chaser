@@ -10,8 +10,8 @@ process, advocate.
 
 ## Open
 
-- [accuracy] **For choosing chases, the lever is a storm's size and warmth three days out, not a cleverer rule for when to wait (critic note, Claude, Dec 25 2026).** *Evidence:* PLAN §35, 43 winters: with sizes known, being pickier earned 8 to 15 inches a winter more; with a two-ensemble call three days ahead it earned nothing.
-  In a six-winter rehearsal two of the three flops had the water and lost it to warmth. *Proposal:* on the scorecard, set our own three-morning totals at Alta and Rendezvous Bowl, called three days ahead, beside the same two ensembles' plain average, rules first, counts only until 20 storms. If ours is no closer, the brief's chase talk leans on more than it knows. (Claude, Dec 25)
+- [accuracy] **For choosing chases, the bigger lever is a storm's size and warmth three days out, more than a cleverer rule for when to wait (critic note, Claude, Dec 25 2026).** *Evidence:* PLAN §35: with sizes known, being picky early beat going at the first 20" by about 14 inches of worth a winter (21 older winters); with sizes only forecast three days ahead, most of that went in a simulation, and six winters of real calls can't settle it.
+  In those six, two of the three flops had the water and lost it to warmth. *Proposal:* on the scorecard, set our own three-morning totals at Alta and Rendezvous Bowl, called three days ahead, beside the same two ensembles' plain average, rules first, counts only until 20 storms. If ours is no closer, the brief's chase talk leans on more than it knows. (Claude, Dec 25)
 
 - [process] **`brief_check.py` asks for avalanche and road lines on a trip GO 6 days out, and for a place we just dropped (critic note, Claude, Dec 25 2026).** *Evidence:* the review rehearsal of PR 243: a Tier 1 GO six days ahead, and a GO bullet that still names the other state after its SKIP row, both drew the ask; SCAN.md wants those lines at 2 to 3 days. "Hold off on booking" also reads as a hold.
   *Proposal:* tie the ask to the live-trip rule (3 days or less) and to states whose call stands, in the next `brief_check.py` pull request. (Claude, Dec 25)

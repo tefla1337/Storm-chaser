@@ -149,9 +149,16 @@ with tempfile.TemporaryDirectory() as tmp:
         a = [(d, v) for d, v in sorted(sky["Alta"].items()) if c.winter(d) >= 2004]
         (root / "alta_collins_daily.csv").write_text("date,new_snow,new_water,density\n" + "".join(f"{d - D1},{v},{v / 12},8\n" for d, v in a))
         (root / "rb_daily.csv").write_text("date,bowl_in,raymer_in\n" + "".join(f"{d},{v * (boost if c.winter(d) < 2004 else 1)},\n" for d, v in sorted(sky["Jackson"].items()) if c.winter(d) != 1980))
-        (root / "USC00420072.csv").write_text("DATE,SNOW,SNOW_ATTRIBUTES\n" + "".join(f'"{d - D1}","{v * 25.4 / 2:.3f}",",{"I" if c.winter(d) == 1990 else ""},7"\n' for d, v in sorted(sky["Alta"].items())))
+        seen = []                                                        # read in the morning to 1985-86, in the evening since; the hour is given in each November
+        for d, v in sorted(sky["Alta"].items()):
+            late = c.winter(d) >= 1986
+            hour = "" if d.month != 11 or c.winter(d) < 1979 else "1600" if late else "0630"
+            seen.append(f'"{d - D1 * late}",",,0,{hour}","{v * 25.4 / 2:.3f}",",{"I" if c.winter(d) == 1990 else ""},7"\n')
+        (root / "USC00420072.csv").write_text("DATE,PRCP_ATTRIBUTES,SNOW,SNOW_ATTRIBUTES\n" + "".join(seen))
     write()
     winters, scale, have, pay, one = c.older(root)
+    seen = c.observer(root)
+    check(all(abs(seen[d] * 2 - v) < .01 for d, v in sky["Alta"].items() if c.winter(d) in (1977, 1984, 1987, 2003)), "older winters: a morning reading keeps its date, an evening one goes to the next morning's report")
     check(abs(scale - 2) < .001 and 1980 not in winters and 1990 not in winters and len(winters) == 27, "older winters: the observer is brought to the stake's size; winters with holes or flagged days are out")
     write(3.0)
     _, _, more, _, same = c.older(root)

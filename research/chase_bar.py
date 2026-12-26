@@ -589,12 +589,15 @@ def score(data):
 
 
 def observer(data):
-    """{date: inches} of NOAA's Alta observer; blank or quality-flagged days are missing."""
-    out = {}
+    """{report morning: inches} of NOAA's Alta observer; blank or quality-flagged days are missing. The reading was at 6 or 6:30 am until Aug 1986 and at
+    4 or 6 pm since; an evening's belongs to the next morning's report. The hour stands with the water; a row without one keeps the last (none before 1979: morning)."""
+    out, late = {}, False
     with open(data / "USC00420072.csv") as h:
         for r in csv.DictReader(h):
+            hour = r["PRCP_ATTRIBUTES"].split(",")[3:]
+            late = int(hour[0]) >= 1200 if hour and hour[0].strip() else late
             if r["SNOW"].strip() and not r["SNOW_ATTRIBUTES"].split(",")[1].strip():
-                out[dt.date.fromisoformat(r["DATE"])] = float(r["SNOW"]) / 25.4
+                out[dt.date.fromisoformat(r["DATE"]) + D1 * late] = float(r["SNOW"]) / 25.4
     return out
 
 
@@ -602,8 +605,8 @@ def old_snow(data, snow):
     """({place: days} before 2004-05 at the stake's size, the winters with 90% of days at both places, the size factor).
     One factor: the stake's total over the observer's, Dec 1 to Apr 12 of the newer winters, on days the observer reported."""
     seen = observer(data)
-    both = [d for d in seen if winter(d) in WINTERS and date(winter(d), (12, 1)) <= d <= date(winter(d), (4, 12)) and d + D1 in snow["Alta"]]
-    k = sum(snow["Alta"][d + D1] for d in both) / sum(seen[d] for d in both)
+    both = [d for d in seen if winter(d) in WINTERS and date(winter(d), (12, 1)) <= d <= date(winter(d), (4, 12)) and d in snow["Alta"]]
+    k = sum(snow["Alta"][d] for d in both) / sum(seen[d] for d in both)
     old = {"Alta": {d: v * k for d, v in seen.items()}, "Jackson": snow["Jackson"]}
     return old, [w for w in range(1975, WINTERS[0]) if all(long_enough(old[p], w, .90) for p in PLACES)], k
 

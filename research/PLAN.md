@@ -3051,6 +3051,7 @@ Winters nobody has read for this question can settle it, and that also tests exa
 - **Beside it, no verdict:** all three ways with sizes known only through a call three days ahead, question 4's way.
 - **What it can see:** if the true lead is the 8.1 of the first run, a sample this size shows it about 3 times in 4; if it is half that, about 1 time in 4.
 - **Weak spots:** the observer sits about 950 feet below the stake and reads at another hour; one factor can't mend a storm that split by height. Older winters may differ from today's.
+- **Corrected after the reading (Dec 26):** the observer read at 6 or 6:30 am until August 1986 and at 4 or 6 pm since, and an evening's snow belongs to the next morning's report. The first run kept every reading on its own date, a day early for 13 of the 21 winters. The reviewer found it; the rerun gives the same reading.
 
 ## Order
 1. Done Dec 15: the archive probe; the Rendezvous Bowl record; the first extraction sample (result and next
