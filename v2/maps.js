@@ -72,10 +72,10 @@ const LAYERS = {
     says: "One run of the European model, the high-resolution one. Color is the water that falls in the 6 hours ending at the time shown: blue to purple as snow, green as rain (pale yellow when heavy), orange to dark red as sleet or freezing rain. Each place gets the kind most of it falls as. Solid lines are sea-level pressure, lightly smoothed; L and H mark the centers, which can read a few millibars milder than the raw model. Dashed lines are thickness, a stand-in for how cold the air is: blue is 540 and colder, red is warmer.",
   },
   total: {
-    name: "Total snow, raw",
-    title: "Total snow, raw model",
-    from: "European model (ECMWF), high-resolution run",
-    says: "One run of the European model exactly as it comes. It holds too little snow for the mountains: about half of what falls at Alta, three quarters at Jackson. Use it for where the snow goes and when, and to compare runs. For how much, use 15 days of snow. Every run is counted from the start of the newest one.",
+    name: "Total snow",
+    title: "Total snow, Kuchera ratio",
+    from: "European model (ECMWF), high-resolution run, as the model has it",
+    says: "All the snow one run of the European model makes up to the time shown. Every run is counted from the start of the newest one, so you can compare them. It is the model's own answer, not our forecast. Its mountains are lower and smoother than the real ones, so high ground usually gets more than this, Alta most of all. The 15-day chart allows for that at Alta and Jackson. Kuchera's ratio turns the model's water into inches by the warmest air in the column. Nothing is taken off for snow that settles, blows away or melts.",
   },
   shape: {
     name: "Troughs and ridges",
@@ -183,9 +183,8 @@ const MODELS = {
   ai: { name: "European AI ensemble (AIFS)", from: "European AI ensemble (AIFS), 51 forecasts", file: "flow-ai-" },
 };
 
-/* How the total snow map turns water into snow. from: which color of its pictures holds the total. v2 shows one ratio; the pictures still hold
-   Kuchera's too (from: 1). */
-const RATIOS = { utah: { name: "Utah ratio", from: 0 } };
+/* How the total snow map turns water into snow: one ratio (Aybars, Dec 26). from: which color of its pictures holds the total. */
+const RATIOS = { kuchera: { name: "Kuchera ratio", from: 1 } };
 /* One file of the site. SET: the page itself came from the phone's saved copy (sw.js), so everything else does too. Otherwise the copy app.js saved of this
    very build comes first (file.set, once the build is known), then the network. A storm-track or total-snow picture is kept once seen: its name holds its run. */
 const SET = document.documentElement.dataset.set,
@@ -675,7 +674,7 @@ async function drawTrack(cv, view, k, t, dir = "data/", between = 0, ratio = nul
           water = inches[2],
           say = (v) => (v < 0.15 ? "0" : v < 1 ? v.toFixed(1) : Math.round(v)) + '"',
           own = RATIOS[ratio];
-        return `<b>${say(inches[own.from])} of snow in the raw model</b>${water >= 0.05 ? `About ${Math.round(inches[own.from] / water)} to 1` : ""}`;
+        return `<b>${say(inches[own.from])} of snow in the model</b>${water >= 0.05 ? `About ${Math.round(inches[own.from] / water)} to 1` : ""}`;
       },
     };
   }

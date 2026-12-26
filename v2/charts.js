@@ -235,7 +235,7 @@ function flowMap(id, names, at = null) {
       shown = () => (runsOf(kind()).includes(run) ? run : D.runList[kind()]?.[0]),
       from = () => runFolder(kind(), shown()),
       regular = () => runFolder("flow", shown()),
-      paint = (k, t, between) => drawTrack(cv, view, k, t, from(), between, layer === "total" ? "utah" : null, runsOf("total")[0]);
+      paint = (k, t, between) => drawTrack(cv, view, k, t, from(), between, layer === "total" ? "kuchera" : null, runsOf("total")[0]);
     const tell = () => {
       const t = now.time,
         total = layer === "total",

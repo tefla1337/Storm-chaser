@@ -18,4 +18,4 @@ the public site doesn't serve the `.bin` files. Views: Alta from the south, Jack
 
 `oneNumber()` in `pages.js` puts the 15-day ensembles' averages (`radar.json`) in place of the European and American read off Utah's charts at Alta
 and Jackson, so tables, charts and violins agree. A storm partly on the ground uses `left` on its call (`pipeline/day_split.py`), as the live app does. `maps.js` differs from the
-live app's in the total snow map only: one ratio, marked as the raw model. The list of every number and what became of it: `#thinking`.
+live app's a little; its total snow map is the same one, by Kuchera's ratio. The list of every number and what became of it: `#thinking`.

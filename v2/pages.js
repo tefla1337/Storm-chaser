@@ -368,7 +368,7 @@ function mountain(c) {
 
 /* ---- Explore: each tool open on its own page, the whole list in sight ---- */
 const TOOLS = {
-  "x-maps": ["Maps", "Watch the pattern move. These are raw models, for where and when. Pick a layer, a run and how close to look."],
+  "x-maps": ["Maps", "Watch the pattern move. These are the models as they come, for where and when. Pick a layer, a run and how close to look."],
   "x-compare": ["Compare two runs", "The same hour in two runs of the European model. Drag the line to wipe from one to the other."],
   "x-snow": ["15 days of snow", "What three ensembles bring to Alta/Snowbird and Jackson Hole, every member a dot."],
   "x-members": ["Every member, every day", "One row is one member, one column is one morning's report. A stripe of one color down a model is a morning its members agree on."],
@@ -477,10 +477,10 @@ function compare() {
       if (busy) return void (again = true);
       busy = true;
       try {
-        const go = (cv, t) => drawTrack(cv, view, null, at, runFolder(layer, t), 0, layer === "total" ? "utah" : null, newest()),
+        const go = (cv, t) => drawTrack(cv, view, null, at, runFolder(layer, t), 0, layer === "total" ? "kuchera" : null, newest()),
           A = await go(under, a),
           B = await go(over, b);
-        el.querySelector(".when").innerHTML = `<b>${layer === "total" ? "Total snow, raw model" : "Rain, snow and ice"}<small>European model, high-resolution run</small></b><b>${layer === "total" ? "By " : ""}${mt(A.time, { weekday: "long", month: "short", day: "numeric" })}, ${mt(A.time, { hour: "numeric" })} MT</b>`;
+        el.querySelector(".when").innerHTML = `<b>${layer === "total" ? "Total snow, Kuchera ratio" : "Rain, snow and ice"}<small>European model, high-resolution run</small></b><b>${layer === "total" ? "By " : ""}${mt(A.time, { weekday: "long", month: "short", day: "numeric" })}, ${mt(A.time, { hour: "numeric" })} MT</b>`;
         el.querySelector(".la").textContent = zrun(a);
         el.querySelector(".lb").textContent = zrun(b);
         el.querySelector(".tab").innerHTML =
@@ -637,7 +637,7 @@ const NUMBERS = [
   ["European and American averages from Utah's charts", "Utah's snow ratio on the model's water", "No", "Colorado only. At Alta and Jackson they gave a second European and a second American."],
   ["European, European AI and American, 15 days", "Utah's snow ratio, member by member", "Yes, the water is set to what falls at the gauges", "The one number for each of them at Alta and Jackson: table, violins, trip and charts."],
   ["European high-resolution run on the violins", "Same as the members", "Yes, the same way", "Kept, inside the European's own row."],
-  ["Total snow map and the table under it", "Utah's ratio and Kuchera's, side by side, with a corrected line under each", "Both at once", "The table and Kuchera are gone. The map is in Explore only, marked as the raw model."],
+  ["Total snow map and the table under it", "Utah's ratio and Kuchera's, side by side, with a corrected line under each", "Both at once", "One plain Kuchera map, as the model has it, in Explore only. The table is gone."],
   ["HRRR and Utah's RRFS", "HRRR's own snow; Utah's ratio for RRFS", "No", "Next 24 hours only."],
   ["Model amounts quoted in our written words", "Whatever run we read that day", "No", "Left out. They were out of step with the charts within hours."],
 ];
