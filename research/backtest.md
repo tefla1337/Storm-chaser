@@ -4445,8 +4445,8 @@ Tables, the cut-down forecasts and the closer look: `research-data`, `chase-bar/
 
 ## Does holding out for a bigger storm get better skiing? (PLAN §40; Dec 26 2026)
 
-**For Aybars: no sign that it does. How a storm skis matters more to a chase than whether it is 25 or 40 inches, and a winter usually brings another that skis well.** Over 22 winters at Alta, spending two chases on the first two storms of 20"+ gave 2.3 good ski days of a possible 6. Holding out for bigger ones gave 2.1. Knowing ahead how each storm would ski would have given 4.2.
-**It changes nothing today.** The "hold out for" number stays a number about snow. How much of that gap a forecast can close is what the cold-and-calm test is for (`TODO.md`).
+**For Aybars: no sign that it does, though this test was too weak to settle it. Knowing which storms would ski well did far better than holding out for size, and at Alta, as late as Jan 14, 21 winters of 22 still had a storm ahead that skied well.** Over 22 winters at Alta, spending two chases on the first two storms of 20"+ gave 2.3 good ski days of a possible 6. Holding out for bigger ones gave 2.1. Knowing ahead how each storm would ski would have given 4.2.
+**It changes nothing today.** The "hold out for" number stays a number about snow. Whether a forecast can pick the better-skiing storms is what the cold-and-calm test is for; if it passes, these chase plans are scored on it (`TODO.md`).
 
 A good day is §34's: fresh, light, calm and cold. A chase is three set mornings at one place. Rules and code were fixed before the run (b0d61fd). Good days a winter, every date from Dec 15 to Apr 10:
 
@@ -4459,9 +4459,9 @@ A good day is §34's: fresh, light, calm and cold. A chase is three set mornings
 
 (Don't read Alta against Jackson: Jackson is scored more leniently.)
 
-**1. Holding out for size: "Not shown".** At Alta it came out 0.23 good days a winter behind (99% -1.05 to +0.59), ahead in 7 winters, level in 5, behind in 10. With one chase it was 0.14 ahead, with three 0.36 behind, neither clear of 0; at Jackson the most it moved was 0.24. Two reasons: size says little about skiing (1.4 good days a trip at 20 to 30", 1.5 at 30" and up), and holding out left 0.4 of the two chases unused.
-**2. Knowing how it will ski: worth 1.9 good days a winter at Alta** with two chases (99% +1.1 to +2.7), 0.7 to 0.8 at Jackson (-0.1 to +1.6), 1.3 to 1.5 at Alta on this winter's open dates and next to nothing at Jackson on them. This is a perfect forecast, so a real one adds less. Part of it is plain luck of the draw: anyone told the outcomes ahead does better.
-**3. Still to come.** Half of the 20"+ trips skied well (50% at Alta, 54% at Jackson). A winter, on average, from each date on (this winter's open dates in brackets):
+**1. Holding out for size: "Not shown".** At Alta it came out 0.23 good days a winter behind (99% -1.05 to +0.59), ahead in 7 winters, level in 5, behind in 10. With one chase it was 0.14 ahead, with three 0.36 behind, neither clear of 0; at Jackson the most it moved was 0.24. On this winter's open dates, Alta, two chases: 0.32 behind (99% -1.09 to +0.50). Two reasons: size says little about skiing (1.4 good days a trip at 20 to 30", 1.5 at 30" and up; between two storms of one winter the bigger skied better 53% of the time, §34), and holding out left 0.4 of the two chases unused.
+**2. Knowing how it will ski: worth 1.9 good days a winter at Alta** with two chases (99% +1.1 to +2.7), 0.7 to 0.8 at Jackson (-0.1 to +1.6), 1.3 to 1.5 at Alta on this winter's open dates and next to nothing at Jackson on them. This is a perfect forecast, so a real one adds less. A good part of it would show up even if good days fell at random, since anyone told outcomes ahead does better: with good days shuffled among the same storms, the reviewer still got about 1.1 of the 1.9.
+**3. Still to come.** Half of the 20"+ trips skied well (50% at Alta, 54% at Jackson). A winter, on average, from each date on (this winter's open dates in brackets; the winters are counted on every date):
 
 | From | Alta, 20"+ that skied well | Winters of 22 with one or more / two or more | Jackson, same | Winters of 21 |
 |---|---|---|---|---|
@@ -4472,7 +4472,7 @@ A good day is §34's: fresh, light, calm and cold. A chase is three set mornings
 | Mar 8 | 1.1 (1.1) | 17 / 8 | 0.5 (0.5) | 8 / 2 |
 | Mar 22 | 0.7 (0.7) | 12 / 3 | 0.3 (0.3) | 6 / 1 |
 
-So letting a storm go in January because it looks warm or windy is a small risk at Alta: from Jan 14, 21 of 22 winters still had one that skied well. By mid-March it is a real one.
+At Alta, from Jan 14, 21 of 22 winters still had a 20"+ storm that skied well and 16 had two or more (19 and 13 on this winter's open dates); from Mar 22, 12 and 3. Jackson runs thinner: 18 of 21 from Jan 14, 13 on open dates. These are hindsight counts, from that morning on: they assume you can go and can tell which storm will ski well. Whether a warm or windy forecast can tell that isn't tested here.
 
 **What could still be wrong**
 - Winters differ so much that 22 of them could hardly have shown a gain or a cost here (made-up scores, §40): "Not shown" was the likely answer before the run. The averages are descriptions.

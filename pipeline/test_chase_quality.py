@@ -24,6 +24,10 @@ alone = {2004: {5: (30.0, 1), 20: (50.0, 3)}, 2005: {5: (30.0, 1)}}       # 2005
 assert q.play(alone, 1)["Holding out for size"] == {2004: [(5, 30.0, 1)], 2005: []}
 assert q.play(alone, 1)["Holding out for skiing"] == {2004: [(5, 30.0, 1)], 2005: []}
 
+# the first good ones start at 20", whatever smaller trips did
+small = {w: {5: (15.0, 3), 20: (21.0, 1)} for w in range(2004, 2008)}
+assert q.play(small, 1)["First good ones"][2004] == [(20, 21.0, 1)]
+
 # leads and words
 r = q.lead({1: 3, 2: 2, 3: 4}, {1: 1, 2: 0, 3: 2})
 assert r[0] == 2 and r[3:] == (3, 0, 0) and q.say_size(r) == "Holding out for size gets better skiing too"
