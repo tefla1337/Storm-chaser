@@ -283,13 +283,34 @@ def test_rest_of_a_falling_storm():
     fell = {**FILES, F: FILES[F] + row("2026-12-26", 28, 9)}
     want = "Jackson: its storm is falling and no row of today's says what is left, report mornings 2026-12-29 to 2026-12-30"
     told = lambda files, **k: [x for x in run(files, **k) if "is falling" in x]  # noqa: E731
-    with mock.patch.object(bc, "REST_FROM", "2026-12-28"):
+    with mock.patch.object(bc, "REST_FROM", "2026-12-28"), mock.patch.object(bc, "MORNING_FROM", "2026-12-29"):
         assert len(told(fell)) == 1 and want in told(fell)[0]
         assert told({**fell, F: fell[F] + row("2026-12-28", 29, 4)}) == [], "today's row for the mornings left"
         assert len(told(fell, pm=True)) == 1 and told(fell, pm=True, now=mt("2026-12-28", "21:10")) == [], "started after 9 pm: it writes no rows"
         assert told({**FILES, F: FILES[F] + row("2026-12-26", 29, 9)}) == [], "a storm not begun"
     with mock.patch.object(bc, "REST_FROM", "2026-12-29"):
         assert told(fell) == [], "an update from before the step"
+
+
+def test_what_is_left_of_a_storm_is_asked_of_the_updates_with_reports():
+    """The overnight one logs other storms and leaves a falling one on yesterday afternoon's row; the morning one owes the new row."""
+    row = lambda issued, a, ml, run, b=30: f"2026-12-{issued},JHRV,2026-12-{a - 1},2026-12-{b - 1},{ml},system,,1,20,2026-12-{a},2026-12-{b},{M},m/{run}\n"  # noqa: E731
+    was = row(25, 27, 14, "am@04:50") + row(27, 28, 6, "mid@09:50") + row(27, 28, 8, "pm@17:20")
+    want = "Jackson: its storm is falling and no row of today's says what is left, report mornings 2026-12-29 to 2026-12-30"
+    with mock.patch.object(bc, "REST_FROM", "2026-12-28"):
+        assert nobrief({**Q, F: Q[F] + was}) == []
+        lone(want, files={**QMID, F: QMID[F] + was}, mid=True)
+        assert nobrief({**QMID, F: QMID[F] + was + row(28, 29, 5, "mid@10:44")}, mid=True) == []
+        lone(want, files={**QPM, F: QPM[F] + was}, pm=True)
+        with mock.patch.object(bc, "MORNING_FROM", "2026-12-29"):
+            lone(want, files={**Q, F: Q[F] + was})                                      # a day whose first update reads the reports
+        # from the grading start: a morning that storm gained yesterday, on its own row, waits for the morning update too; another storm doesn't
+        grew = row(25, 27, 14, "am@04:50", 29) + row(27, 28, 8, "pm@17:20") + row(27, 30, 3, "pm@17:20")
+        dropped = lambda q, *rows, **k: [x for x in nobrief({**q, F: q[F] + "".join(rows)}, **k) if "is still ahead and no row of today covers it" in x]  # noqa: E731
+        with mock.patch.object(bc.sf, "STANDING_START", dt.date(2026, 12, 25)):
+            assert dropped(Q, grew) == [] and len(dropped(QMID, grew, mid=True)) == 1
+            assert len(dropped(Q, grew, row(27, 30, 3, "pm@17:20").replace("JHRV", "STORM"))) == 1
+            assert dropped(QMID, grew, row(28, 29, 5, "mid@10:44"), mid=True) == []
 
 
 def test_owed_number():

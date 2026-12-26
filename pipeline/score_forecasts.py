@@ -197,7 +197,8 @@ revised after review, all before any real row was scored under it. It replaces t
     morning one ("(date, morning)") by 1 pm, the afternoon one ("(date, afternoon)") by 8 pm. The scorecard lists each one missed, or later than 7:00 am,
     11:30 am or 7:00 pm.
 
-What is left of a storm (Dec 26 2026). While a storm falls and mornings of its call are left, each update logs an ordinary system row for those alone:
+What is left of a storm (Dec 26 2026). While a storm falls and mornings of its call are left, the morning and afternoon updates log an ordinary system row for those alone
+(the overnight one has no reports yet, so yesterday's row stands):
 snow_from = the first morning not yet reported, snow_to = the call's last. The app shows it as what is still to come (app_data.rests()). It never takes the
 place of the call made before the storm:
   - Final call: only a row issued before the storm's first morning that covers all of it can be one, so the call stays. If the storm grew and the later row

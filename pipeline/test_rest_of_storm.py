@@ -139,6 +139,26 @@ def test_yesterdays_row_is_never_what_is_still_to_come():
     assert short(cards(CALL + REST, {**FELL, 27: 4}, 27)) == [(25, 27, 10, None)], "over"
 
 
+def test_the_overnight_update_keeps_yesterday_afternoons_number():
+    """It logs new rows for other storms, none for this one, and this morning's report isn't in: what is left stands as yesterday afternoon had it."""
+    call, was = row(23, 25, 29, 12), row(26, 27, 29, 6, at="morning") + row(26, 27, 29, 8, at="afternoon")
+    new = row(27, 31, 32, 4) + row(27, 29, 30, 5, site="CLN")
+    for at in ("", "@"):                                                             # before the grading start, and from it, when rows have a time
+        t = lambda rows: rows if not at else rows.replace("/scan", "/am@04:55").replace("/morning", "/mid@09:50").replace("/afternoon", "/pm@17:20")  # noqa: E731
+        old, k = cards(t(call + was), FELL, 26), cards(t(call + was + new), FELL, 27)
+        assert short(old) == [(25, 29, 12, (27, 29, 8))] and short(k) == short(old) + [(31, 1, 4, None)], short(k)
+        assert k[0]["rest"]["issued"] == "2026-12-26" and sum(x["in"] for x in k[0]["rest"]["split"]) == 8 and k[0]["left"] is None
+        assert [x["site"] for x in su.changes({"calls": {"JHRV": old}, "decisions": {}}, {"JHRV": k[:1]}, {}, D(27))["numbers"]] == [], "and nothing is said to have moved"
+        two = row(26, 27, 27, 3, at="afternoon") + row(26, 28, 29, 7, at="afternoon")
+        assert short(cards(t(call + two + new), FELL, 27)) == [(25, 29, 12, (27, 27, 3)), (28, 29, 7, None), (31, 1, 4, None)], "the same in two rows"
+        grew = row(26, 27, 30, 9, at="afternoon") + row(26, 30, 30, 2, at="afternoon")
+        k = cards(t(call + grew + new), FELL, 27)
+        assert short(k) == [(25, 29, 12, (27, 30, 9)), (31, 1, 4, None)] and [x["ml"] for x in k[0]["added"]] == [2], "one that grew, its added part too"
+        k = cards(t(call + was + new + row(27, 28, 29, 5, at="morning") + row(27, 28, 29, 4, at="afternoon")), {**FELL, 27: 3}, 27)
+        assert short(k) == [(25, 29, 12, (28, 29, 4)), (31, 1, 4, None)], "then the morning's, then the afternoon's"
+    assert short(cards(call + was + new + row(27, 28, 29, 5, at="morning"), {**FELL, 27: 3}, 27)) == [(25, 29, 12, (28, 29, 5)), (31, 1, 4, None)]
+
+
 def test_a_split_under_way_keeps_its_shares():
     """Once the models have dropped the first hours of the mornings left, the boxes are the last update's, on the new number."""
     was = {"calls": {"JHRV": cards(CALL + REST, FELL, 26)}}

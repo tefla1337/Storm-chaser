@@ -405,7 +405,7 @@ def our_calls(main, today):
 def rests(main, today, rows, newest, held, looks):
     """({the row for what is left of a falling storm: that storm's call}, the other rows it stands in for, {a row for a later part of one, on its own card: that call}),
     all as our_calls()'s keys (issue day, site, first, last).
-    The convention: while a storm falls, each update logs a row from the first morning not yet reported to the storm's last. It is known by its dates: issued once
+    The convention: while a storm falls, each update that has the reports (not the overnight one) logs a row from the first morning not yet reported to the storm's last. It is known by its dates: issued once
     the call's first morning has come, starting inside the call's mornings and no later than the next one. It may run past the call's last morning (the storm
     grew), and the next day's row then starts inside that. The newest one counts, until its own first morning is reported or past: what is left of it then
     isn't known, and the storm goes back to its card without one (day_split.left() says what it can). If the storm grew, that card would lose its new

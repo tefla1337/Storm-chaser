@@ -11,7 +11,7 @@ clearly our call for a named resort); each amount's band and odds as
 band_score.py makes them ("report alone" beside a single morning's), and no ranged amount without a row; the current method label; a decisions.csv
 call behind each GO, WATCH or SKIP in "On the radar"; no decisions.csv row of today timed later than now (MT); a system-day row where Write step 4 asks for one,
 and inside 60 h a line naming the resort with "after the lifts close" (that it is there, not its number); no refused live/timing.csv row; `nws` rows;
-a number of ours for every resort live/owed.json says is owed one (owed.py; every update), and for what is left of every storm already falling (rest_of_storm.py; every update); the line three_way.py leaves in live/forecasts.csv (every update); a window that dropped a morning still ahead, or a storm dropped whole; TODO's verify line and a live/ file for open calls; the radar.md
+a number of ours for every resort live/owed.json says is owed one (owed.py; every update), and for what is left of every storm already falling (rest_of_storm.py; the morning and afternoon updates: the overnight one has no reports yet and keeps yesterday's number); the line three_way.py leaves in live/forecasts.csv (every update); a window that dropped a morning still ahead, or a storm dropped whole; TODO's verify line and a live/ file for open calls; the radar.md
 line; inputs.json; at a GO, an avalanche and a road line for each region (--afternoon: only for a GO with a day after today); an avalanche line for a Tier 1-2 WATCH 0 to 3 days out; a Colorado line per resort on a day its pages showed snow;
 "Blend" where NBM is meant; yesterday's afternoon update (through PRACTICE_END, the last brief's day); no `call` row of the overnight update for a day that
 has begun (graded_early). From MORNING_FROM the overnight update has no browser and is written before the resorts' reports, the posts and Utah's and Bridger-Teton's
@@ -578,12 +578,17 @@ class Check:
         if unknown:
             self.hand('3"+ can\'t be ruled out: ' + "; ".join(unknown))
 
-    def rest(self):
-        """A storm already falling has a row of today's for the mornings left (rest_of_storm.py's header); without one the app shows its old total."""
-        if self.day < REST_FROM or self.late():
-            return
+    def falling(self):
+        """Our storms already falling with mornings left (rest_of_storm.falling())."""
         today, log = self.issued, [r for r in bs.read_forecasts(self.main) if r["issued"].strip() <= self.day]
-        for s in rs.falling(rs.ad.our_calls(self.main, today)[1], {c: [] for c in NAMES}, bs.system_ranged(log), today):
+        return rs.falling(rs.ad.our_calls(self.main, today)[1], {c: [] for c in NAMES}, bs.system_ranged(log), today)
+
+    def rest(self):
+        """A storm already falling has a row of today's for the mornings left (rest_of_storm.py's header); without one the app shows its old total once today's
+        report is in. Not asked overnight: until that report the app keeps yesterday's row up."""
+        if self.day < REST_FROM or self.early or self.late():
+            return
+        for s in self.falling():
             if not any(r["issued"] == self.day for r in s["rest"]):
                 self.miss(f"{NAMES[s['site']]}: its storm is falling and no row of today's says what is left, report mornings {s['first']} to {s['last']}: run python3 pipeline/rest_of_storm.py and log it")
 
@@ -619,9 +624,11 @@ class Check:
         """From sf.STANDING_START: a storm of ours still ahead that this update left out whole. Its old number is graded unless a newer row starts on the same
         morning, 0" included (score_forecasts.py, "Standing forecast"); a storm with some row now is windows()'s. The day's first update logs every number, so one
         from an earlier day with no row since is a MISS. Later that day only what moved is logged, so no row usually means unchanged: by hand, and only when
-        "Ahead" held the storm in the saved words of the day's update before and neither it nor "Next ski day" does now. One those words never listed isn't seen."""
+        "Ahead" held the storm in the saved words of the day's update before and neither it nor "Next ski day" does now. One those words never listed isn't seen.
+        Overnight, a row for mornings a falling storm gained stays as it is, like the rest of that storm (rest())."""
         if not sf.in_updates(self.day) or self.late():
             return
+        kept = [(s["site"], s["first"], s["last"]) for s in self.falling()] if self.early else []
         import app_data as ad
         import save_update as su
         rows = [r for r in sf.split_slips(bs.read_forecasts(self.main))[0] if r["issued"].strip() <= self.day and self.by_now(r)]
@@ -633,6 +640,8 @@ class Check:
             today = r["issued"].strip() == self.day
             if w[0] <= self.issued or not sf.num(r["snow_ml"]) or today and self.mine(r) or any(
                     x["site"] == r["site"] and x["issued"].strip() == self.day and (not today or sf.slot(x) > sf.slot(r)) and sf.share_morning(w, y) for x, y in ours):
+                continue
+            if any(r["site"] == c and a <= w[0] and w[1] <= b for c, a, b in kept):
                 continue
             storm, old = f"{NAMES[r['site']]} {w[0]}..{w[1]}", f'{sf.num(r["snow_ml"]):g}"'
             if not today:
