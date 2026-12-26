@@ -4,3 +4,9 @@
 - **To rebuild,** a folder DATA with: `alta_collins_daily.csv` (`climo` branch, `data/`), `rb_daily.csv` (this branch, `rendezvous-bowl/`), `ensembles/daily/` (this branch), and `USC00420072.csv`, NOAA's Alta observer, 5 MB:
   https://www.ncei.noaa.gov/data/global-historical-climatology-network-daily/access/USC00420072.csv (read Dec 26 2026, not kept here).
   Then `python3 research/chase_bar.py score DATA OUT.md --reviewed` and `python3 research/chase_bar.py older DATA --reviewed`. Under a minute.
+
+# The good storm passed over for a bigger one (research/PLAN.md section 37)
+- `passed-over.md`: one run at Storm-chaser db0a333. Reading: `research/backtest.md`, "The good storm passed over for a bigger one". `after-passed-over.py`, `.txt`: written after it; descriptions only.
+- `reforecast/`: inches of water every 6 hours (54 to 360 h) at six cells (Alta, Jackson, Steamboat, Winter Park, Copper, Snowmass) from NOAA's GEFS version 12 reforecast, 00z, five members, every third run from Dec 11 to Apr 7, 18 winters (2003-04 left out: no Alta snow).
+  To rebuild: `python3 research/passed_over.py pull OUT` reads about 41 GB in 25 minutes and keeps 0.9 MB. Needs numpy, requests, eccodes.
+- To rerun, the DATA folder above plus `reforecast/` and `storm-ski/storms.csv` (this branch): `python3 research/passed_over.py score DATA OUT.md --reviewed`, half a minute.

@@ -1,0 +1,29 @@
+## Why so few cases count as skied well: Alta behind Alta since 2004-05
+near fell 20"+ within a day: 14 | on the list within 1, 2, 3 days (of which skied well): {1: (9, 4), 2: (10, 5), 3: (15, 8)}
+far fell 20"+ within a day: 18 | on the list within 1, 2, 3 days (of which skied well): {1: (9, 6), 2: (17, 9), 3: (21, 13)}
+Alta's list: {'disappointed': 26, 'mixed': 34, 'skied well': 86}
+within 2 days: (near skied well, later skied well): {(False, False): 20, (False, True): 9, (True, False): 5}
+
+## Something else in view looked bigger: the winter's top three against any date in the same runs
+3 to 5 top three 17% (n 54); any place and date 68%; dates that brought under 12" 80%
+   something else bigger by 25% or more: 7% | middle rank of the trip's own call among all dates that far off: 0.91
+   range for the top three, winters redrawn: [0.07 0.26]
+8 to 12 top three 69% (n 51); any place and date 77%; dates that brought under 12" 79%
+   something else bigger by 25% or more: 53% | middle rank of the trip's own call among all dates that far off: 0.77
+   range for the top three, winters redrawn: [0.56 0.81]
+
+## Question 1, the later one's own size: later won by how much it was called over the near one
+1 to 1.1: 20 cases, later won 50%
+1.1 to 1.25: 16 cases, later won 44%
+1.25 to 1.5: 15 cases, later won 37%
+1.5 to 9: 9 cases, later won 44%
+called once near over called at first: middle 1.09 | under half: 19%
+
+## Question 2 with the six winters of real calls beside it (2 chases, falling bar over the first 20")
+1 chases: 18 winters -2.4 | six 4.8 | all 24 -0.6 95% [-5.1  4.3] 99% [-6.4  6.1]
+   18 winters, falling bar over each flat number: {'12"': (np.float64(1.8), np.float64(-3.4), np.float64(7.4)), '16"': (np.float64(0.2), np.float64(-5.0), np.float64(5.4)), '18"': (np.float64(-3.2), np.float64(-6.6), np.float64(0.2)), '22"': (np.float64(-3.1), np.float64(-8.9), np.float64(2.2)), '24"': (np.float64(-2.1), np.float64(-7.9), np.float64(3.1)), '28"': (np.float64(4.6), np.float64(0.8), np.float64(9.3))}
+2 chases: 18 winters 2.8 | six 12.5 | all 24 5.2 95% [ 0.2 10.2] 99% [-1.2 11.7]
+   18 winters, falling bar over each flat number: {'12"': (np.float64(0.7), np.float64(-5.4), np.float64(6.9)), '16"': (np.float64(0.3), np.float64(-5.2), np.float64(6.2)), '18"': (np.float64(-2.2), np.float64(-9.6), np.float64(4.4)), '22"': (np.float64(5.4), np.float64(1.9), np.float64(9.5)), '24"': (np.float64(7.2), np.float64(2.9), np.float64(11.8)), '28"': (np.float64(16.2), np.float64(9.4), np.float64(23.5))}
+3 chases: 18 winters 7.5 | six 7.7 | all 24 7.5 95% [ 0.5 14.5] 99% [-1.8 16.7]
+   18 winters, falling bar over each flat number: {'12"': (np.float64(4.2), np.float64(-2.8), np.float64(10.8)), '16"': (np.float64(2.6), np.float64(-3.3), np.float64(8.6)), '18"': (np.float64(2.1), np.float64(-2.6), np.float64(7.0)), '22"': (np.float64(9.7), np.float64(-0.4), np.float64(19.8)), '24"': (np.float64(14.0), np.float64(3.4), np.float64(23.9)), '28"': (np.float64(26.8), np.float64(17.0), np.float64(36.3))}
+honest line: [5.17 0.61] | looks expected 20+: 72 24+: 37 28+: 19 of 400 in 18 winters
