@@ -91,7 +91,7 @@ def looks(a, A, d):
     """Do two or more of a trip's three days look cold and calm (the lines section 34 tested, 20 kt) in one run, 4 days before its first morning or else 5? None without a run."""
     r = s.run_for(a.runs, d, s.LEADS[1])
     v = [s.cold_calm(A, d + D1 * i, ((d - r).days + i,)) for i in range(3)] if r else [None]
-    return None if None in v else sum(t <= s.WARM and kt < CALM for t, kt, _ in v) >= 2
+    return None if None in v else bool(sum(t <= s.WARM and kt < CALM for t, kt, _ in v) >= 2)
 
 
 def by_look(have, k, look):

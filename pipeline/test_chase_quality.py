@@ -54,6 +54,8 @@ seen, days3 = [], {}
 q.s.cold_calm = lambda A, d, pair: seen.append((d.day, pair)) or days3[d.day]
 days3.update({10: (-8, 19, 0), 11: (-8, 20, 0), 12: (-7.5, 10, 0)})
 assert q.looks(Runs, None, c.dt.date(2010, 1, 10)) is True and seen == [(10, (4,)), (11, (5,)), (12, (6,))]     # the run 4 days before, for all three days; 20 kt is not calm
+days3.update({n: tuple(q.np.float64(x) for x in days3[n]) for n in (10, 11, 12)})
+assert q.looks(Runs, None, c.dt.date(2010, 1, 10)) is True                                       # a plain True, also from numpy's numbers: by_look asks "is"
 days3[12] = (-7.4, 10, 0)
 assert q.looks(Runs, None, c.dt.date(2010, 1, 10)) is False
 days3.update({20: (-9, 5, 0), 21: (-9, 5, 0), 22: None})
