@@ -250,9 +250,9 @@ At WATCH or higher only: how rare the cycle is in an average season, ski quality
 
 ### Cold and calm
 Aybars, Dec 26 2026 ("Yes, show it"); the rule card is "Cold and calm days at Alta" in `playbook/chase-rules.md`. For an Alta/Snowbird storm at WATCH or GO, never Jackson or Colorado: read `flow` `latest/cold_calm.md` for the storm's ski days 5 days away or less that have a yes or a no under cold and calm together.
-- **One plain sentence right after the storm's inches in its "Ahead" bullet, before the cases.** Some do: "Saturday and Sunday look cold and calm, which is when Alta has skied best." None do: "None of its days look cold and calm yet, though most of those still ski well." Some days of the storm not covered yet: name the ones you speak of.
-- **Say nothing** for "no snow forecast", MISSING, or a run older than yesterday's.
-- **If it disagrees with the snow or wind in our own words** for the same day, don't print both: say which one he should go by, and why in `### Why`. No percentages, no degrees or knots from the file.
+- **One plain sentence right after the storm's inches in its "Ahead" bullet, before the cases.** Some do: "If the snow shows up, Saturday and Sunday look cold and calm, and days like that have tended to ski better at Alta." None do: "None of Alta's days look cold and calm yet, though most of those still ski well." Some days of the storm not covered yet: name the ones you speak of. Never "best", and never more sure for a day 2 or 3 days out: the test was at 4 and 5.
+- **Say nothing** for "no snow forecast", MISSING, no file, or a run older than yesterday's.
+- **If it disagrees with the snow or wind in our own words** for the same day (we say warm or windy, it says yes), leave its sentence out of the bullet and say in `### Why` which one to go by and why. No percentages, no degrees or knots from the file.
 - It moves no call, amount or row. A no is never a point in the case against, and a yes is no reason to spend a chase on this storm over another: that wasn't shown.
 
 ### Lookalikes
