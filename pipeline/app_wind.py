@@ -10,12 +10,13 @@ high_cell.py (the others). In Colorado they were then checked on six winters of 
 research/backtest.md, "Is HRRR's wind on top right for the storm maps"): A-Basin and Highlands took new factors, the other four stood, and the trust words follow it.
 At Copper and Steamboat, when HRRR says southwest (203 to 247 degrees) the station mostly has south, so those hours are turned 45 degrees toward south, only with 0.02"+ of snow
 in them: that is what was tested, and on dry nights at Copper the turn does harm.
-Alta, Snowbird and Jackson had the same check (research/storm_map_west.py): factors, cells and directions stood, and strength went from rough to good at Alta and Jackson.
+Alta, Snowbird and Jackson had the same check (research/storm_map_west.py): factors, cells and directions stood, and strength went from rough to good at Alta and Jackson, though
+Jackson's runs 17% strong while lifts run on storm days, which the maps say.
 Highlands' direction stays rough: its station's vane was off for months at a time. Read at the station's own cell at Copper, Winter Park, Alta, Jackson and A-Basin, and on the highest model ground within 6 miles at
 Steamboat, Snowbird, Snowmass and Highlands. That rule passed for six stations together, Highlands not among them. Leaving Jackson and A-Basin out was decided after seeing that it did worse there.
 Alta's speed is the University of Utah's (Steenburgh group, experimental: an hourly text for Mt Baldy made from the same HRRR run), which missed by 6.4 mph
 against 9.1 (research/utah_wind_product.py), and by 5.1 against 6.8 on January to March 2026. Its direction stays HRRR's. Without a file for the run HRRR's speed stands in (at the station's own cell, missing
-by 9.1; the high one missed by 8.1), "source" says so, and the file is asked for again hourly.
+by 6.8 in storms over six winters), "source" says so, and the file is asked for again hourly.
   "speed", "side"  how far to trust the strength and the direction: good, fair or rough. Judgments made after seeing the results: roughly, passed clearly, passed thinly or
                    just missed, failed; since Dec 26 by the fixed rules of research/PLAN.md, sections 53 and 55. "tested" is whether the speed is better than rough.
 HRRR's strong hours are under-called at most places and called too often at Jackson. The wind at the summit's pressure level ran 12 to 17 mph too
