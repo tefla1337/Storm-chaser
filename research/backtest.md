@@ -4094,3 +4094,77 @@ The two mistakes cancel: a rise overshoots, and the grid runs dry at these gauge
 **What would reopen it:** a winter of 50r1 runs on this page's rules, or a map that corrects the grid for its dryness, since then a rise would overshoot.
 
 Tables, the runs' hourly water, coverage and the check against ECMWF's own files: `research-data`, `newest-run/`. Scripts: `pipeline/run_archive.py`, `pipeline/run_score.py`.
+
+## What very long range signals say about our storms (PLAN §36; Dec 26 2026)
+
+**For Aybars: one signal leans, and it's El Niño, against Colorado.** In El Niño winters the I-70 divide and Steamboat have run drier from mid-December to the end of February, in both halves of the last 47 winters and again in 29 older ones. A big storm there in any two weeks came 35% of the time on the divide in the most El Niño-like third of winters against 47% in the most La Niña-like third, and 44% against 54% at Steamboat.
+**Nothing tested moves the odds of a big storm at Alta or Jackson enough to plan on.** Nor do the PDO, the NAO, the PNA, the MJO, the polar vortex, a stratospheric warming, the winter so far or the last two weeks' snow, anywhere, on what is known more than two weeks ahead.
+**What to use instead when the question is "take it or wait":** the usual odds. A big storm (about 20" at Alta) lands in 4 of 10 two-week windows, whatever came before.
+
+Ten signals and how warm it snows, at four places: 44 tests. 47 winters (1979-80 to 2025-26), water at mountain gauges. Rules fixed at d6f10db, reviewed twice and changed at 1db12dd and 4bba9e5, all before any result; Alta's gauge corrected at f98722e, after a first reading (below).
+**The number is a gap:** points of big-storm odds in a two-week window, the signal's high third of winters or days less its low third, with its 95% range. 15 was set as enough to matter to a plan.
+
+| Signal, and what it is asked about | Alta | Jackson | I-70 divide | Steamboat |
+|---|---|---|---|---|
+| **El Niño, Dec 15 to end of Feb** | -2 (-17 to +13) | -16 (-32 to -1) | **-12 (-27 to +3), a lean** | **-11 (-27 to +6), a lean** |
+| El Niño, Mar 1 to Apr 15 | -10 (-32 to +13) | -9 (-28 to +10) | +1 (-17 to +19) | -9 (-29 to +13) |
+| PDO, what it adds to El Niño | -6 (-20 to +8) | +7 (-4 to +19) | 0 (-12 to +12) * | -6 (-20 to +7) |
+| Winter so far (Nov 1 to Dec 14) | +4 (-11 to +19) | -2 (-12 to +10) * | +10 (-1 to +20) | -7 (-20 to +7) |
+| MJO, days 15 to 28 | -2 (-19 to +8) | -3 (-20 to +11) | +8 (-5 to +18) | +11 (-2 to +21) |
+| NAO, days 15 to 28 | -10 (-20 to +1) | +4 (-6 to +12) * | -1 (-11 to +9) * | +1 (-10 to +11) * |
+| PNA, days 15 to 28 | -2 (-12 to +9) * | +3 (-6 to +11) * | -4 (-14 to +6) * | -7 (-18 to +5) |
+| Polar vortex strength, days 15 to 28 | 0 (-12 to +11) * | +4 (-6 to +14) * | 0 (-11 to +11) * | -3 (-16 to +9) |
+| Last 14 days' water, days 15 to 28 | +6 (-2 to +15) * | +5 (-5 to +14) * | +6 (-4 to +16) | +10 (0 to +19) |
+| Stratospheric warming, days 15 to 42 (28 events) | 0 (-16 to +16) | +6 (-7 to +18) | -1 (-16 to +16) | -1 (-15 to +13) |
+| El Niño and storm-day temperature, °F (3 matters) | +0.6 (-1.0 to +2.0) * | +2.0 (-0.1 to +4.3) | -0.8 (-2.1 to +0.6) * | +1.4 (-0.7 to +3.4) |
+
+\* *No useful help:* the whole range is inside 15 points (3°F). No mark: *not decided*, a range too wide to rule a useful gap in or out. For El Niño, the PDO and the winter so far that was the likely answer from the start, since each winter counts once. Nothing passed the line that counts all 44 tests; the nearest was the NAO at Alta (0.19).
+
+**El Niño** (*finding* that it leans, by the rule set before; the sizes are *description*)
+- Water from Dec 15 to end of February goes down as El Niño goes up: correlation -0.33 on the divide (p 0.022 alone) and -0.30 at Steamboat (0.045). In the 29 winters from 1950-51: -0.32 (0.09) and -0.39 (0.034). Published work expected both. Counting all 44 tests, neither passes (0.52 and 0.77), and luck gives a lean in about one reading of five.
+- **March to mid-April doesn't share it** on the divide: a gap of +1, correlation +0.25 (p 0.094).
+- **Jackson** is "not decided" on the main reading. On all 76 winters it is drier in El Niño in both halves of the season (-13 points, -25 to -1; then -16, -30 to -2), a *description* that doesn't overrule the label.
+- **Alta** shows least: -3 points (-14 to +9) on 76 winters before March. Its storms weren't warmer either (+0.1°F, -1.3 to +1.4).
+
+**The five strong El Niños** (autumn RONI 1.5 or more: 1965-66, 1972-73, 1982-83, 1997-98, 2015-16; *description*, five winters):
+
+| Share of the gauge's usual water | Alta | Jackson | I-70 divide | Steamboat |
+|---|---|---|---|---|
+| Dec 15 to end of Feb, each | 91, 87, 105, 129, 97% | 79, 75, 106, 117, 90% | 60, 55, 86, 83, 85% | 46, 72, 67, 112, 102% |
+| average | 102% | 94% | **74%** | 80% |
+| Mar 1 to Apr 15, each | 22, 113, 179, 87, 81% | 65, 61, 123, 76, 101% | 51, 83, 139, 106, 140% | 40, 71, 119, 121, 131% |
+| average | 96% | 85% | 104% | 96% |
+| Big storms Jan 1 to Apr 15, average (usual) | 3.0 (3.5) | 2.8 (3.4) | 2.6 (3.7) | 2.8 (3.4) |
+
+Of all those averages only the divide's 74% is far out: 3% of random sets of five winters land as far from usual. Eight moderate El Niños averaged 77 to 79% before March at all four places.
+
+**Why forecasters talk about the PNA, and why it doesn't help here** (*description*). If the window's own PNA had been known, it would be the best thing on the page: a ridge over the West (positive) cut the odds by 26 points at Jackson, 16 at Alta and Steamboat, 11 on the divide. But last week's PNA says almost nothing about the one 15 to 28 days on (correlation 0.09; the NAO 0.21, and knowing the NAO wouldn't have helped).
+
+**The usual odds of a big storm wholly inside a two-week window** (*description*):
+
+| Place, 3-day water of a big storm | Window starts Dec 16 to 31 | January | February | March to Apr 2 |
+|---|---|---|---|---|
+| Alta, 2.1" | 44% | 38% | 41% | 41% |
+| Jackson, 1.3" | 51% | 47% | 40% | 35% |
+| I-70 divide, 0.8" | 39% | 40% | 39% | 44% |
+| Steamboat, 1.7" | 43% | 41% | 46% | 31% |
+
+From Jan 1 to Apr 15 Alta had 3.5 of them a winter on average; 77% of winters had two or more, 4% none.
+
+**The pass that wasn't, and a fault worth knowing about.** The first reading had one signal past every line: after a wet fortnight at Alta, big-storm odds 15 to 28 days on were 49% against 31%, a gap of 19 (9 to 28), and it held in the older winters. It was wrong.
+**Alta's observer (NOAA station USC00420072) caught about a third less water from 1986-87 to 2006-07.** Beside five mountain gauges nearby its winter water stands at 1.22 before, 0.74 during and 1.11 after. The new snow it reported stays level all along (0.94 to 1.08), as does Brighton's observer, so its snow over water reads 16.8 to 1 in those winters and 10.4 and 10.3 either side. Twenty-one low winters in a row look like a memory. With them raised to the neighbors' level (times 1.53) the gap is 6 (-2 to +15): no useful help. The same fix took "winter so far" at Alta from +21 to +4.
+No other label changed but one: the polar vortex at Alta went from "not decided" to "no useful help".
+**Don't take Alta's water or snow ratio from that record for those 21 winters.** Its snow inches are fine. Nothing on main reads the record apart from this test.
+
+**What could still be wrong**
+- "Not decided" is not "no effect". A true gap of 17 points from a daily signal was found at a single place 58% of the time in trials, and of 19 from El Niño 43%.
+- One or two gauges a place, and only three strong El Niños in the 47 winters. None had a PDO as negative as this autumn's.
+- The gauge fix came after a result was seen. It is one number, set from gauges alone, and it took a pass away.
+- It tests signals, not NOAA's outlooks or the models' weeks 3 and 4, and says nothing of wind.
+
+**This winter, as of Dec 26** (*description*). Autumn RONI +2.15, beside 1997's 2.22 and the 2.03 of 1982 and 2015; NOAA has it strong to very strong through March. The PDO was -1.8 over the same months; of the 13 El Niños at 1.0 or more since 1950 only 2023-24's was that low (-2.3), and that winter was wet at all four places. The divide stands at 74% of its usual water since Oct 1 and Steamboat's Tower at 78% (through Dec 23), Jackson at 103%, Snowbird's gauge at 169% (108% since Nov 1).
+NOAA's January to March outlook (Dec 17) tilts the other way on the divide, 40% odds of a wet third against the usual 33%, with a bare tilt at Alta and Steamboat and none at Jackson. In the five strong El Niños the divide's January to March came to 51, 61, 109, 95 and 104% of usual, with January and February averaging 71% each and March 107%.
+
+**What is done with it:** nothing in the updates, the playbook or the app changes by this page. One line is offered to the updates' "Long range": in an El Niño this strong, don't count on January and February to rescue Colorado; look to March. The other signals are worth a mention only when they explain a pattern the models already show.
+
+Rebuild: `research/longrange.py`. Both readings, the data and the rebuild note: `research-data`, `longrange/`.
