@@ -6,7 +6,7 @@ Usage:
     chase_bar.py tries                        invented winters: how often each reading would come out right
     chase_bar.py score  DATA OUT.md --reviewed
     chase_bar.py bars   DATA --reviewed       this winter's table alone: what a trip has to beat, by date and chases left
-    chase_bar.py live   DATA --reviewed       what pipeline/hold_out.py measures this winter's trips with: factors, and the line at each distance
+    chase_bar.py live   DATA --reviewed       how to measure a trip of this winter the way the table was: factors, and the line at each distance
     chase_bar.py older  DATA [--reviewed]     the newer winters' bars tried on winters before 2004-05; without --reviewed, counts only
 
 DATA holds alta_collins_daily.csv (climo branch, data/), rb_daily.csv (research-data, rendezvous-bowl/) and ensembles/daily/ (research-data); for `older` also
@@ -491,7 +491,7 @@ def bars_page(snow, ps):
 
 
 def live_page(fc, fac, snow):
-    """What pipeline/hold_out.py runs on: the newest three winters' factors, and the line of what fell on what was called at each distance."""
+    """How to measure a trip of this winter the way the bars were: the newest three winters' factors, and the line of what fell on what was called at each distance."""
     fell, under = {}, {}
     for (p, w, issue), x in fc.items():
         for b, (lo, hi) in BLOCKS.items():

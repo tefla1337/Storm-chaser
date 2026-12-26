@@ -3068,6 +3068,14 @@ The Utah Avalanche Center's morning forecasts say how the snow rode. For 150 fre
 
 **Weak spots, known now.** Storms are picked by what fell, so a forecast that missed the storm altogether still counts its flags; the free-air wind is not the wind on a run; one stake; the reader's words are about the backcountry; 4 and 5 try several cells, all printed. **Built in** `research/storm_ski.py`.
 
+### The lead's one test: does "cold and calm" 4 or 5 days out pick the better-riding days? (rules fixed Dec 26 2026, revised the same night after review, before any of these days' words were read)
+**Why.** The one useful thing in the reading came after the look: storms forecast cold and calm skied well about twice as often. It may go in a brief only if it also picks days nobody has scored or read. **Gate:** whether Aybars is asked for a rule card, before the next Utah WATCH.
+- **Days:** the Alta fresh days of 2012-13 to 2025-26 left after the words test's 150 (409; 378 with a run 4 or 5 days before). Their words are cut by the same script, numbers out, and rated by the same instructions (`research-data`, `storm-ski/RATE.md`): Sonnet 5.6 every day with words, Opus 5.6 sixty of those (seed 340, picked by `rest`), each in a folder that holds nothing else. 113 of the 378 sit next to a day already read and share a bulletin with it, so the other 265 are also read alone.
+- **Forecast:** the run 4 days before the ski day, else 5. **Cold:** the water of the 48 hours to that morning falls at -7.5 C or colder on average. **Calm:** 700 mb wind under 20 kt on average over 5 pm the day before, 5 am and 5 pm. Offsets out by lead from the other winters. Cold and calm = both.
+- **Why 20 and not 25:** tried on the 104 days already read, 20 kt named the better-riding day 68% of the time and 25 kt 59%; a forecast that far out seldom reaches the full wind. 25 kt is printed beside, as is each half alone and the 2 or 3 and 6 or 7 day leads: descriptions.
+- **It passes** if a cold-and-calm day outranks another in the ratings 60% of the time or more (ties half), the 90% range (whole winters redrawn) is over 50%, on 150+ rated days; both halves (to 2018-19, since) are over 50%; the 265 alone are over 50%; and it beats forecast snow (two mornings of model water times §34's 8, 10 or 14, over or under the middle rated day) by a margin whose range is wholly above 0. **No test,** and the lead stays a lead, if under 150 days are rated or the two readers miss the first test's bars (within a point on 80%, rank 0.5).
+- **Pass:** Aybars is asked for a card, at most *working*, worded "if it snows, a cold and calm forecast rode better", since only days that turned out fresh are tested and nobody knows that 4 or 5 days out; the storm split is printed again with these lines. **Fail,** any other miss: the lead is dropped from `TODO.md` and `IMPROVE.md`, and the page says so. It is read once. A pass supports the lead for Alta only: same winters, one older model, and it says nothing of Jackson.
+
 ## 35. When is a storm good enough to spend a chase on, and when is it better to wait? (rules fixed Dec 25 2026, evening MT; revised the same evening after review, still before any trip was ranked or any bar computed)
 
 **Why.** Aybars, Dec 25: 2 to 3 chases a season, some dates gone for other reasons; what is worth chasing in a record Alta year differs from a lean one like 2025-26, "and obviously we can't know that until we get to the end of the season"; and the best conditions
@@ -3319,6 +3327,73 @@ So 1 can hardly settle anything: "gets better skiing too" never came up, even wh
 
 **Weak spots, known now.** The day measure is stricter than Aybars (it fails Apr 3 2026, their favorite day); it knows nothing of terrain openings, crowds or light. Trips are three set mornings, though the day after a storm is often good. One place at a time, while the sentence names the better of two. Sizes are known, not forecast (§37: with real forecasts holding out loses most of its edge in inches). **Built in** `research/chase_quality.py`, on §34's and §35's own code.
 
+## 39. Can the Total snow map itself be corrected across the West? (rules fixed Dec 26 2026, revised the same night after review, before any corrected number was set beside a report or a test winter's gauge)
+**Done Dec 26: no** (scored once at 5bc346d; 17 of 18 marks met, `research/backtest.md`, "Can the Total snow map itself be corrected across the West?"). The rules below are as they stood before the score.
+
+**Why (Aybars, Dec 25 and 26).** On a corrected number in a table under a raw map: "this is getting fairly confusing with us displaying a map thats half to four fifths right and then being like 'but check this table!' but also we havent tested snowmass and targhee so that table's not correct either". On whether to bother: "Should we just use the kuchera ratio or is this worth the effort?" And: "i want to avoid having so many sources of information displayed that are all conflicting, and conflicting within themselves".
+So one try at correcting the map, so that colors, every resort and the 15-day chart say one thing. **Plain Kuchera is the bar to beat.** **Gate:** which Total snow map the app draws. It is read for how much a storm brings and where.
+
+**The idea.** The European run's ground is too smooth, so it puts too little water on high ground. How much too little hardly changes from winter to winter, so a map of it can be made once and laid over every run.
+- **W, the water:** PRISM (Oregon State, 800 m, monthly; it blends some 13,000 gauges with the shape of the ground) over the run's own water, November to April added up. The run's water is its first 12 hours, twice a day (NCAR d113001, 9 km). One number a 1.7 mile pixel, kept between 0.4 and 4.
+- **k, the inches:** one number for the whole map, what the resorts report over W times the run's inches at Utah's ratio. It takes in what gauges miss, what the ratio gets wrong and how stakes settle.
+- **H, the height,** for colors only: the ratio is worked out at the run's ground, so it is moved to the real ground by the average change of Utah's ratio with height (`HEIGHT`, 20% a km; 14 to 28% by resort). A resort's number uses each run's own ratio at the stake's height.
+- **A, each resort's own.** A resort's number is W times its own k times that run's inches at its stake (at Alta and Jackson see part 4). In every frame the colors are then pulled to that number at the stake, and the pull fades out over about 15 miles. So a color and its number can't differ, whatever H leaves over that day.
+- *Built on winters 2021-22 to 2023-24, tested on 2024-25 and 2025-26.* If it passes, the map that ships is built the same way on all five.
+
+**Seen before the rules were fixed.** Section 33, so the four Colorado resorts' shortfall on both test winters (map times 1.75, 1.60, 1.35, 1.30). The chart's factors at Alta and Jackson by winter. The three building winters' gauges beside the run. That the run lacks water on high ground nearly everywhere is no surprise, then. New are the size of it from W alone, six more resorts, some 800 gauges, and Kuchera beside it on all of them.
+
+**The data's own limits.** ECMWF's upper air isn't held for the building winters, so their snow ratios come from GFS, brought to ECMWF's level by what the two gave on the test winters' snow. That uses no report and no gauge. NCAR's copy of the run holds 1 to 12% more water at four Colorado points than the copy the map reads, so the plain map is really a little lower than it looks here. NCAR's files from Feb 25 to Apr 30 2024 hold a few dozen to 376 lone cells a day of exactly 2 m of water, of 183,000; each took the middle of the cells around it. That is in the building winters.
+
+**1. Gauges** (snow-water stations, November to April, the two test winters added up). A gauge has no inches, so all three maps are set beside its water: the plain one, the corrected one (W), and Kuchera's inches turned back to water at Utah's ratio. That leans to Utah's side; the inches are judged in 2.
+- *Time held out:* in Utah, Colorado and Wyoming the middle gauge over the corrected map is between 0.87 and 1.15, and the typical gap is smaller than both plain maps'. The other four regions need only the second; one that fails is left undrawn, not patched.
+- *Place held out, without PRISM:* a tenth of the gauges hidden at a time, each one's shortfall guessed from the others' building winters (the neighbors' average within some 50 miles, moved to its height above the run's ground), then set beside its own test winters. In Utah, Colorado and Wyoming the typical gap is smaller than both plain maps'. It says whether the shortfall can be known where nothing measures it; PRISM, with far more gauges, should do at least as well.
+- *Place held out, with PRISM:* the corrected map at the gauges PRISM never used. Only six ran through both test winters, too few to decide anything, so it is printed with no verdict.
+
+**2. The resorts' own reports** (ten resorts, inches, private files, estimated mornings out on both sides). Plain Utah and plain Kuchera are taken at the stake's height, as the table has them, which is kinder to both than the map's colors. Miss = squared, five mornings at a time, over the resort's own squared reports, so each resort counts the same. Its range redraws whole five-day windows for all resorts together.
+| Mark | Left out: W x k, with the resort and any within 25 km kept out of k | Own: W x its own k |
+|---|---|---|
+| Miss, all resorts together | below plain Utah's and plain Kuchera's | the same, with the range clear of 1 |
+| Resort by resort, no worse: miss at most 1.25 times the better plain map's | 7 of 10 | 9 of 10, Alta and Jackson among them |
+| Reported over shown, the two winters added up | 0.75 to 1.33 at 8 of 10 | 0.80 to 1.25 at 9 of 10 |
+
+"Left out" says whether the colors can be trusted where nobody reports; "own" is the number shown at a resort. Printed beside: each resort's numbers, and plain Kuchera against plain Utah.
+
+**3. Whole runs.** The above is on each run's first hours. Section 33's 306 whole runs, mornings 1 to 5, four Colorado resorts: miss below both plain maps for "left out" and "own", all four together (Steamboat's water there is read 1.6 miles from the mid-mountain stake, at the summit's point), and "own" right on average (0.80 to 1.25) at three of four.
+
+**4. One number a place, on every page** (Aybars's point above). For the same run and hours, the map's number at Alta and Jackson and the 15-day chart's European line are the same number.
+- The chart's line there isn't one factor: at Alta it bends with temperature for a run's first 84 hours and takes a flat tenth off after. So it is judged as it is worked out, both ways, on the same test winters.
+- **The chart stays, and the map takes its number at both places,** if both ways miss less than both plain maps and no more than 1.25 times what the map's own factor misses. Each place is judged alone. The chart was fitted partly on the test winters, which helps it; it is also what is live, so it gets the benefit.
+- **Otherwise the chart takes the map's factor,** and that change to a forecast number is part of what Aybars is asked.
+- Checked on every run the app holds, at each frame: number, chart line and the color at the pin agree to the rounding. A resort's number is never shown beside a plain one.
+- This covers one model, the European single run. Ensembles and NBM will still say other things, as other models do.
+
+**5. A hold.** The live run is a newer version (May 12 2026) than any tested. This winter's gauges to December 22 are printed; if the middle corrected gauge in Utah, Colorado or Wyoming is outside 0.75 to 1.33, the script says HOLD and nothing ships until it is understood.
+
+**What each outcome changes.** Every change is a proposal Aybars decides, with the new map beside today's.
+| Outcome | The app |
+|---|---|
+| 1 to 3 pass, 4 can be met | One corrected map of the western United States, colors and numbers from the same place, no second table and no line about a correction in its way. Canada and the plains, which PRISM or the gauges don't cover, are left undrawn |
+| Any of 1 to 3 fails | **No second try.** The plain map, labeled as the European model as it comes, with no resort numbers under it. Its ratio is whichever missed less at the resorts in 2; if the two can't be told apart, Kuchera, the one Aybars can hold beside other sites |
+
+**What the marks do on invented reports** (`tries`, 400 tries each: k worked out from invented building winters, judged on invented test winters, both on the run's real snow; a storm's luck, a day's luck, a winter's luck, a sixth of mornings missing).
+| What is true | "Left out" passes, % | "Own" passes, % | Both, % |
+|---|---|---|---|
+| short by a third at Utah's ratio, resorts 10% apart | 90 | 68 | 63 |
+| the same, 20% apart | 37 | 72 | 29 |
+| the same, 40% apart | 1 | 80 | 1 |
+| short by two fifths, 20% apart | 55 | 87 | 50 |
+| the plain Utah map right, 10% apart | 27 | 33 | 11 |
+| the plain Kuchera map right, 10% apart | 2 | 1 | 0 |
+
+So it almost never passes where Kuchera was right all along. Where the plain Utah map was right it passes 1 time in 9, with factors near 1, which harms nobody. A true correction fails more often than it passes once resorts differ by a fifth among themselves: Kuchera then lands about as near as one shared number does. So a fail means "no better than Kuchera for the whole map", not "the map is right as it comes".
+The marks in part 2 were eased twice after trials like this one (first: no resort worse than either plain map, and a range clear of 1 for "left out" too, which failed a right correction three times in four), before any report was read.
+
+**It can't say** anything about single storms, rain turning to snow on ground the run has too low (a fixed map can't fix that; it matters most near the Pacific), wind, or days past 5 beyond section 33's look at Colorado.
+
+**Weak spots.** W leans on PRISM, which used nearly all of these gauges: "time held out" is a fair test of steadiness, not of ground without a gauge. Ten resorts, all snowy and high, stand for all high ground. k is an average: a resort's stake can sit in a pocket or a scoured spot. Two test winters.
+
+**Order of work.** (1) `research/west_correction.py`: `checks` and `tries`, no report read; tests on invented data in `pipeline/test_west_correction.py`. (2) Rules and script reviewed on another model. (3) `score --reviewed`, once, where the private files are. (4) Reading in `research/backtest.md`; the map or its fallback as a proposal.
+
 ## 41. Should our snow number at Alta and Jackson start from the 15-day chart's corrected numbers instead of Utah's lines? (rules fixed Dec 26 2026, revised the same night after review, before any of these forecasts was set beside a snow report)
 **Why (Aybars, Dec 26, on corrected and uncorrected numbers side by side: it "gets to the point of everything becoming a little silly").** For January 2 and 3 at Alta, from the 12z 12/25 runs, the app's 15-day chart says 24.3" (European) and 12.8" (American), and the Utah Snow Ensemble 15.1" and 11.3". Our own call of 14" starts from the second pair.
 Both pairs come from the same two models. The chart multiplies their water up to what the gauges measure; Utah's charts don't. If our call can start from the chart's pair without losing anything, the app and the brief can carry one set of numbers for those two models. **Gate:** the number a storm total at Alta or Jackson starts from, 3 to 9 mornings out.
@@ -3427,7 +3502,8 @@ So at Alta the test can tell the two apart, with about one wrong "Switch" in eig
 26. Done Dec 25: §35's test of when a storm is good enough to spend a chase on (`research/backtest.md`, "When is a storm good enough to spend a chase on?"); its one proposal waits for Aybars, and question 5 is run again on §34's list.
 27. Done Dec 26: §36's test of El Niño, the PDO, the NAO, the PNA, the MJO, the polar vortex and the winter so far against storms past two weeks (`research/backtest.md`, "What very long range signals say about our storms"): El Niño leans dry before March on the I-70 divide and at Steamboat, nothing else passed or leaned; Alta's gauge read a third low from 1986-87 to 2006-07.
 28. Done Dec 26: §33's test of the Total snow map's inches at four Colorado resorts (`research/backtest.md`, "Does the Total snow map read low at the Colorado resorts?"); its proposal waits for Aybars.
-29. Done Dec 26: §34's measure of a good ski day and which past storms skied best (`research/backtest.md`, "Which past storms skied best, and could we have known?"): the measure holds, the two forecast uses fell short of their bars, and one lead (cold and calm at 4 or 5 days) waits for a test on unread days (`TODO.md`).
+29. Done Dec 26: §34's measure of a good ski day and which past storms skied best (`research/backtest.md`, "Which past storms skied best, and could we have known?"): the measure holds and the two forecast uses fell short of their bars. The one lead, cold and calm at 4 or 5 days, then passed its test on unread Alta days; a rule card waits for Aybars (`TODO.md`).
 30. Done Dec 26: §37's two questions on NOAA's 2000 to 2019 forecasts (`research/backtest.md`, "The good storm passed over for a bigger one"): the near storm or the bigger one behind it "Not decided", holding out on real forecasts "Not shown"; only the caveat on §35's number changes.
 31. Done Dec 26: §40's run of §35's chase plans in good ski days (`research/backtest.md`, "Does holding out for a bigger storm get better skiing?"): "Not shown"; knowing how a storm will ski would be worth far more than holding out for size (clearly at Alta, not at Jackson). Whether a forecast can say so waits for the test of §34's lead.
-32. Done Dec 26: §41's test of where our snow number starts at Alta and Jackson (`research/backtest.md`, "Where our snow number starts"): "Keep today's start" at both; the chart's corrected inches run high in warm storms at Alta (`IMPROVE.md`).
+32. Done Dec 26: §39's one try at correcting the Total snow map itself across the West (`research/backtest.md`, "Can the Total snow map itself be corrected across the West?"): missed one mark of 18, so no; plain Kuchera beats plain Utah on this model at all ten resorts. Its proposal waits for Aybars.
+33. Done Dec 26: §41's test of where our snow number starts at Alta and Jackson (`research/backtest.md`, "Where our snow number starts"): "Keep today's start" at both; the chart's corrected inches run high in warm storms at Alta (`IMPROVE.md`).

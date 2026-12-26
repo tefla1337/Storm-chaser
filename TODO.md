@@ -23,7 +23,7 @@ item when it's done (CLAUDE.md, "One home per fact").
 - [ ] First scorecard read (`obs` branch `latest/scorecard.md`): are rows written every storm day, range hit rate.
 
 ## Dated
-- [ ] **Next in the storm-quality work (from Dec 26): does the forecast's "cold and calm" pick the better-riding days?** Rules first, in `research/PLAN.md` §34, then a blind reader on the 378 fresh days left with a past forecast and avalanche-forecast words nobody has read (`storm_ski.py`; about 90 minutes of pages at the site's pace). It decides whether a brief may say it (`IMPROVE.md`).
+- [ ] **"Cold and calm" passed its test at Alta (Dec 26): ask Aybars for the rule card,** then send its words to the owner of `pipeline/SCAN.md` (`research/backtest.md`, "Which past storms skied best"). First fix how the flag is made from today's runs (which model, its usual error, the 20 kt line). From then on, log it from 5 days out for each Alta/Snowbird storm at WATCH or higher and grade it by how the avalanche forecasters say the snow rode: the live check a *working* card needs.
 - [ ] **Mon Mar 1 2027: did the one long-range lean hold?** Water at Berthoud Summit, Copper and Tower from Dec 15 to Feb 28 as a share of usual (El Niño leans dry: `research/backtest.md`, "What very long range signals say about our storms"). One winter can't prove it; say in "Long range" which way it went, and whether March is turning.
 - [ ] **After any 6"+ windy storm Aybars skis at Jackson, Alta, Snowbird or Steamboat:** ask which of the two areas named in `make/RULE-13.md` (`storm-maps` branch) had more snow, and log the answer there.
 - [ ] **By Mon Jan 25: the light on the storm maps' snow.** It is Dec 24's sun all season. Redo the light pictures and the sun table for late January, and change the page's "sun of December 24" (`storm-maps` branch, `make/look/README.md`). The finer squares need it too: `lit2.py`, `farr.py`, then the light script at every snow depth (`make/look/depths/`, `light11.py` for Alta/Snowbird, `light12.py` for the rest). Decide then whether the "Dec 24" button gets a new date.
@@ -135,7 +135,7 @@ item when it's done (CLAUDE.md, "One home per fact").
 - [ ] **Fri Apr 16 2027:** read Alta's forecast-wind log for the season (`flow_claims.py log` on `runs-2026-27`) by the rule in
       `research/PLAN.md` §12, "Forecast-wind log"; a description only. The reading's code and this winter's archived 700 mb wind come first.
 
-- [ ] **Put Aybars's "hold out for" sentence in the updates** (`DECISIONS.md`, Dec 25): `pipeline/SCAN.md`, "Rarity", one line at WATCH or higher for Utah or Jackson that runs `pipeline/hold_out.py`, which prints the sentence with its caveat. The app's trip block after that.
+- [ ] **Show the "hold out for" sentence in the app's trip block** (`pipeline/hold_out.py`; the updates run it already): the thread redesigning the app has it.
 - [ ] **When §34's cold-and-calm test is in:** if it passes, score §40's chase plans on that flag, rules first (`research/chase_quality.py`). Either way, bring Aybars one proposal for the "hold out for" sentence: about half of the 20"+ storms skied well, and how many of those usually still come (`research/backtest.md`, "Does holding out for a bigger storm get better skiing?").
 
 ## After each verification
