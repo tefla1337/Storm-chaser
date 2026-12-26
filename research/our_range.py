@@ -6,6 +6,7 @@ Usage:
     our_range.py counts DATA RUNS            how many calls, how wide the ranges, and what we logged beside the rule: opens no report
     our_range.py trial  DATA RUNS            how often each reading comes up on invented reports: opens no report
     our_range.py score  DATA RUNS OUT.md --reviewed
+    our_range.py after  DATA RUNS OUT.md --reviewed   written after the result, no reading: how far the odds run short, and by the storm's temperature
 
 DATA is a research-data checkout: our-start/, ensembles/daily/, backtest/obs/, rendezvous-bowl/. RUNS is a runs-<season> checkout with utah/<name>-fam.
 """
@@ -225,11 +226,31 @@ def score(data, runs):
     return "\n".join(L)
 
 
+def after(data, runs):
+    have, pc = o.reports(data), p15.pc
+    L = ["# Our odds, said and came", "", "Script: `research/our_range.py after`, written after section 43's result; it carries no reading. The rule's range, first due 4 to 8 mornings out. Brackets are 95% intervals.", "",
+         "| | Calls / blocks | Most likely over what fell | 12\"+, said / came | Came less said | 18\"+ | Came less said |", "|---|---|---|---|---|---|---|"]
+    for c, ts in rows(data, runs).items():
+        cs = calls(ts, have[c])
+        part = views(cs)
+        for name in ("all", *list(part)[-3:]):
+            q = cs if name == "all" else [x for x, k in zip(cs, part[name]) if k]
+            dr, cells = draws(q), []
+            for line in bs.LINES[1:]:
+                p = np.array([dict(bs.lines(x.lo, x.ml, x.hi)).get(line, np.nan) for x in q])
+                on, came = np.isfinite(p) * 1., np.array([x.y >= line for x in q], float)
+                (n, _), (said, _), (did, _) = dr.sums(on, np.nan_to_num(p), came * on)
+                gap, r = dr.ratio(came * on - np.nan_to_num(p), on)
+                cells += [f"{pc(said / n)} / {pc(did / n)}", f"{100 * gap:+.0f} points ({100 * r[0]:.0f} to {100 * r[1]:.0f})"]
+            L.append(f"| {o.PLACES[c]}, {name} | {len(q)} / {len(dr.blocks)} | {sum(x.ml for x in q) / sum(x.y for x in q):.2f} | " + " | ".join(cells) + " |")
+    return "\n".join(L) + "\n"
+
+
 if __name__ == "__main__":
     a = sys.argv[1:]
     if len(a) == 3 and a[0] in ("counts", "trial"):
         globals()[a[0]](*map(pathlib.Path, a[1:]))
-    elif len(a) == 5 and a[0] == "score" and a[4] == "--reviewed":
-        pathlib.Path(a[3]).write_text(score(*map(pathlib.Path, a[1:3])))
+    elif len(a) == 5 and a[0] in ("score", "after") and a[4] == "--reviewed":
+        pathlib.Path(a[3]).write_text(globals()[a[0]](*map(pathlib.Path, a[1:3])))
     else:
         sys.exit(__doc__)

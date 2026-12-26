@@ -4664,3 +4664,40 @@ The redesign proposed showing the European and American at the level of Utah's c
 **What could still be wrong.** §41's limits. The rebuilt Utah level stands on this fall's charts. The European AI, a third of the chart, has no Utah line and one past winter, so nothing here covers it. The windows share the same storms. Three mornings count only where the two levels averaged 5"+.
 
 Tables and the cut-down forecasts: `research-data`, `our-start/chart-level.md` and `our-start/far/`. Scripts: `research/chart_level.py`, `pipeline/test_chart_level.py`.
+
+## Our own ranges at Alta and Jackson (PLAN §43; Dec 26 2026)
+
+**For Aybars: the ranges we give 4 to 9 mornings out don't have the 15-day chart's problem, so no change is proposed. At Jackson 11% of storms beat the top, where 10% is right. At Alta it is 14%: maybe a little low, not shown. The wider ranges in use since December 22 did that; at our old widths 24% and 22% would have beaten it.**
+**What does run low is the chance of a big storm at Alta.** When a brief would have said 44% for 12"+, it came 54% of the time.
+
+Six winters of past forecasts, totals of 2 or 3 mornings first due 4 to 8 mornings out, 6"+ most likely, inches at the Collins stake and Rendezvous Bowl. The most likely is where our calls start (the middle of Utah's two lines, a tenth more at Alta from January 1), with the rule's range around it. Rules and code were reviewed twice and fixed before the run (3eda737). In brackets: 95%.
+
+| | Over the top (10% is right) | Reading | Under the bottom | Over the most likely (half is right) | Calls / ten-day blocks |
+|---|---|---|---|---|---|
+| **Alta** | 14% (10 to 19) | **Not settled** | 11% (8 to 14) | 56% (49 to 62), not shown low | 3,274 / 80 |
+| **Jackson** | 11% (8 to 14) | **About right** | 7% (5 to 9) | 52% (46 to 57), not shown low | 3,071 / 80 |
+| Alta at our habit before the rule (0.50 to 1.70 times) | 24% (20 to 30) | – | 20% (16 to 24) | the same | |
+| Jackson, the same | 22% (17 to 27) | – | 18% (14 to 22) | the same | |
+
+- **"Not settled" at Alta misses "Too low" by a point:** 15% was the line. One winter decides much of it: 25% in 2022-23, 7% to 15% in the other five. The test finds a top that is a little low only about one time in three, so this doesn't clear it.
+- **A higher top would gain nothing we can measure.** A raise of 15% brings Alta to 10% over, but the extra width costs what it saves (score 2.96 against 2.97, lower is better), and the odds of 12"+ move by one point.
+- **Why these hold where the chart's range at the same level broke** (24% over the top): the rule's range is wider than the ensembles' own.
+
+**The odds run short** (`our_range.py after`, written after the result, so a lead and not a finding). They are made from the same range and most likely.
+
+| | Most likely over what fell | 12"+, said / came | 18"+, said / came |
+|---|---|---|---|
+| **Alta, all** | 0.80 | 44% / 54%, +10 points (5 to 15) | 26% / 36%, +9 (4 to 15) |
+| Alta, colder than -11 C 400 m above the stake | 0.74 | 44% / 57%, +13 (7 to 19) | 27% / 39%, +12 (5 to 19) |
+| Alta, -7 C and warmer | 1.12 | 39% / 33%, -6 (-17 to 8) | 21% / 16%, -5 (-13 to 5) |
+| **Jackson, all** | 0.83 | 36% / 43%, +7 (2 to 12) | 17% / 20%, +3 (-1 to 8) |
+| Jackson, colder than -11 C | 0.73 | 36% / 51%, +15 (9 to 21) | 17% / 27%, +10 (4 to 15) |
+| Jackson, -7 C and warmer | 1.09 | 38% / 29%, -9 (-19 to -3) | 19% / 8%, -11 (-15 to -5) |
+
+- **Cold storms carry it, at both places.** Our start holds about three quarters of what falls in them, and a tenth too much in warm ones. §41 saw the same at Alta. The top is beaten by 20% and 15% of cold storms, and by 5% and none of the warm.
+- Alta's storms from -11 to -7 C run short as well (46% said, 58% came); Jackson's don't.
+- A start that leans with the storm's temperature would mend the odds and the ends together, where a wider range would not. It needs its own test (`IMPROVE.md`).
+
+**What could still be wrong.** The start is rebuilt from this fall's charts, and a real call moves off it for NBM, the experts and the flow; those steps aren't graded here. All six winters were read before, and three helped set the shares. First due 9 isn't in the data, and calls 1 to 3 mornings out are ranged by judgment and weren't read. 00z runs only.
+
+It bears on the card "Ranges widen with distance", whose evidence so far is water at gauges. Tables: `research-data`, `our-start/our-range.md` and `our-range-after.md`. Scripts: `research/our_range.py`, `pipeline/test_our_range.py`.
