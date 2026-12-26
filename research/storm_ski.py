@@ -6,6 +6,8 @@ Usage (WORK holds what `pull` saved, or a checkout of research-data's storm-ski/
     storm_ski.py audit  WORK               clocks, gaps, the model against the balloon: no storm, no day score
     storm_ski.py sample WORK UAC_DIR       the 150 days' words, no numbers, in WORK/words.csv
     storm_ski.py words  WORK --reviewed    does the day measure match how it rode? read before anything below
+    storm_ski.py rest   WORK UAC_DIR       the same for every fresh day the sample left, in WORK/rest_words.csv
+    storm_ski.py lead   WORK --reviewed    "cold and calm" 4 or 5 days out against rest_ratings.csv
     storm_ski.py both   WORK --reviewed    Jackson's way of making the checks against Alta's, on Alta's days
     storm_ski.py storms WORK --reviewed    questions 1 to 3
     storm_ski.py ahead  WORK --reviewed    questions 4 to 6
@@ -321,11 +323,12 @@ def riding(text):
     return [x for x in dict.fromkeys(out) if 15 < len(x) < 500 and SURFACE.search(x) and not NOT.search(x)]
 
 
-def sample(work, uac):
+def sample(work, uac, rest=False):
     days, _ = fresh_days(work)
-    days, order = days[:150], list(range(150))
+    days, name = (days[150:], "rest_words") if rest else (days[:150], "words")
+    order = list(range(len(days)))
     random.Random(3434).shuffle(order)
-    with open(work / "words.csv", "w", newline="") as f, open(work / "words_key.csv", "w", newline="") as k:
+    with open(work / f"{name}.csv", "w", newline="") as f, open(work / f"{name}_key.csv", "w", newline="") as k:
         w, z, n = csv.writer(f), csv.writer(k), 0
         w.writerow(["id", "that_morning", "next_morning"])
         z.writerow(["id", "day"])
@@ -334,7 +337,7 @@ def sample(work, uac):
             n += any(q)
             w.writerow([i, " / ".join(q[0]), " / ".join(q[1])])
             z.writerow([i, days[j]])
-    print(f"150 days, {days and min(days)} to {max(days)}; {n} with any words")
+    print(f"{len(days)} days, {min(days)} to {max(days)}; {n} with any words")
 
 
 def outranks(good, score, g):
@@ -346,17 +349,23 @@ def outranks(good, score, g):
     return f"{one(x, y):.0%} (90% {np.nanpercentile(z, 5):.0%} to {np.nanpercentile(z, 95):.0%}; {len(x)} against {len(y)})"
 
 
-def words(work):
-    _, a = fresh_days(work)
-    with open(work / "words_key.csv") as f:
+def ratings(work, name=""):
+    """({row id: ski day}, {row id: the first reader's rating}); prints how the two readers agree."""
+    with open(work / f"{name}words_key.csv") as f:
         key = {r["id"]: dt.date.fromisoformat(r["day"]) for r in csv.DictReader(f)}
     rate = []
     for n in ("ratings.csv", "ratings2.csv"):
-        with open(work / n) as f:
+        with open(work / (name + n)) as f:
             rate.append({r["id"]: float(r["rating"]) for r in csv.DictReader(f) if r["rating"] not in ("", "-")})
     both = [i for i in rate[1] if i in rate[0]]
     x, y = (np.array([r[i] for i in both]) for r in rate)
     print(f"two readers, {len(both)} days: within a point {np.mean(np.abs(x - y) <= 1):.0%}, rank agreement {rank(x, y):.2f}")
+    return key, rate
+
+
+def words(work):
+    _, a = fresh_days(work)
+    key, rate = ratings(work)
     days, score, g = [a.day(key[i]) for i in rate[0]], np.array(list(rate[0].values())), np.random.default_rng(34)
     print(f"{len(score)} rated days: {collections.Counter(score)}")
     print("a good day outranks another fresh day:", outranks(np.array([d["good"] for d in days]), score, g))
@@ -623,6 +632,46 @@ def ahead(work):
         print(f"     {pair[0]} or {pair[1]} days, {len(x)} start dates from either list: Alta {x[:, 1].mean():.2f}, Jackson {x[:, 2].mean():.2f}, the forecast's pick {x[:, 3].mean():.2f}, the better {x[:, 4].mean():.2f}; pick over always Alta {m:+.2f} (90% {lo:+.2f} to {hi:+.2f}); chose Jackson {x[:, 5].mean():.0%}")
 
 
+# ---- the lead's one test ----
+def cold_calm(A, d, pair):
+    """(warmth of the water in the 48 hours to the morning of d, wind that day, snow on the two mornings) as the run `pair` days before saw them."""
+    r = run_for(A.runs, d, pair)
+    if r is None:
+        return None
+    f, h = [x for x in (A.fall(r, d - k * D1) for k in range(2)) if x and x[0] > 0], (d - r).days * 24
+    t = np.average([x[1] for x in f], weights=[x[0] for x in f]) if f else A.air(r, h)[0]
+    return t, np.mean([A.air(r, q)[1] for q in (h, h + 12, h + 24)]), sum(x[0] * x[2] for x in f) / 25.4
+
+
+def paired(flag, score, w, g, other=None, n=2000):
+    """Share of pairs in which the flagged day rates higher (less the same for `other`) and its 90% range with whole winters redrawn."""
+    def one(i, k):
+        a, b = score[i][k[i]], score[i][~k[i]]
+        return ((a[:, None] > b).mean() + (a[:, None] == b).mean() / 2) if len(a) and len(b) else np.nan
+    f = (lambda i: one(i, flag)) if other is None else (lambda i: one(i, flag) - one(i, other))
+    ys = np.unique(w)
+    z = [f(np.concatenate([np.flatnonzero(w == y) for y in g.choice(ys, len(ys))])) for _ in range(n)]
+    return f(np.arange(len(w))), np.nanpercentile(z, 5), np.nanpercentile(z, 95)
+
+
+def lead(work, name="rest_"):
+    key, rate = ratings(work, name)
+    a = Place(work, "CLN")
+    A, g = Ahead(a), np.random.default_rng(34)
+    for pair in LEADS[1:2] + LEADS[:1] + LEADS[2:]:
+        q = [(c, s, winter(key[i])) for i, s in rate[0].items() if (c := cold_calm(A, key[i], pair))]
+        (t, kt, snow), score, w = np.array([x[0] for x in q]).T, np.array([x[1] for x in q]), np.array([x[2] for x in q])
+        deep = snow > np.median(snow)
+        print(f"{pair[0]} or {pair[1]} days, {len(q)} rated days, {len(set(w))} winters" + (" (the test)" if pair == LEADS[1] else ""))
+        main = (t <= WARM) & (kt < 20)
+        for label, k in (("cold and calm, 20 kt", main), ("cold and calm, 25 kt", (t <= WARM) & (kt < WIND)), ("cold alone", t <= WARM), ("under 20 kt alone", kt < 20), ("more forecast snow than the middle day", deep)):
+            print(f"   {label} ({k.sum()} against {(~k).sum()}): " + "{:.0%} (90% {:.0%} to {:.0%})".format(*paired(k, score, w, g)))
+        print("   20 kt less forecast snow: {:+.0%} (90% {:+.0%} to {:+.0%})".format(*paired(main, score, w, g, deep)))
+        for era, i in (("to 2018-19", w <= 2018), ("since", w > 2018)):
+            print(f"   {era}: {paired(main[i], score[i], w[i], g, n=1)[0]:.0%} ({main[i].sum()} against {(~main[i]).sum()})")
+        print(f"   rated 4 or 5: {pct(int((score[main] >= 4).sum()), int(main.sum()))} of cold and calm, {pct(int((score[~main] >= 4).sum()), int((~main).sum()))} of the rest")
+
+
 # ---- after the look ----
 def share(ok, w, g):
     m, lo, hi = by_winter(ok, w, g)
@@ -736,7 +785,9 @@ if __name__ == "__main__":
         audit(work)
     elif cmd == "sample":
         sample(work, pathlib.Path(sys.argv[3]))
+    elif cmd == "rest":
+        sample(work, pathlib.Path(sys.argv[3]), True)
     elif "--reviewed" not in sys.argv:
         sys.exit("the rules are read first: add --reviewed once section 34 is reviewed and, for all but words, the words test is in")
     else:
-        {"words": words, "both": both, "storms": report, "ahead": ahead, "after": after}[cmd](work)
+        {"words": words, "both": both, "storms": report, "ahead": ahead, "after": after, "lead": lead}[cmd](work)

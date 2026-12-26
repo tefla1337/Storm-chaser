@@ -3068,6 +3068,14 @@ The Utah Avalanche Center's morning forecasts say how the snow rode. For 150 fre
 
 **Weak spots, known now.** Storms are picked by what fell, so a forecast that missed the storm altogether still counts its flags; the free-air wind is not the wind on a run; one stake; the reader's words are about the backcountry; 4 and 5 try several cells, all printed. **Built in** `research/storm_ski.py`.
 
+### The lead's one test: does "cold and calm" 4 or 5 days out pick the better-riding days? (rules fixed Dec 26 2026, before any of these days' words were read)
+**Why.** The one useful thing in the reading came after the look: storms forecast cold and calm skied well about twice as often. It may go in a brief only if it also picks days nobody has scored or read. **Gate:** whether Aybars is asked for a rule card, before the next Utah WATCH.
+- **Days:** the Alta fresh days of 2012-13 to 2025-26 left after the words test's 150 (409; 378 with a run 4 or 5 days before). Their words are cut by the same script, numbers out, and rated by the same instructions: Sonnet 5.6 all of them, Opus 5.6 sixty, seed 340, neither knowing dates, checks or forecasts. The readers must agree as in the first test.
+- **Forecast:** the run 4 days before the ski day, else 5. **Cold:** the water of the 48 hours to that morning falls at -7.5 C or colder on average. **Calm:** 700 mb wind under 20 kt on average over 5 pm the day before, 5 am and 5 pm. Offsets out by lead from the other winters. Cold and calm = both.
+- **Why 20 and not 25:** tried on the 104 days already read, 20 kt named the better-riding day 68% of the time and 25 kt 59%; a forecast that far out seldom reaches the full wind. 25 kt is printed beside, as is each half alone and the 2 or 3 and 6 or 7 day leads: descriptions.
+- **It passes** if a cold-and-calm day outranks another in the ratings 60% of the time or more (ties half), the 90% range (whole winters redrawn) is over 50%, on 150+ rated days; both halves (to 2018-19, since) are over 50%; and it beats more-or-less-forecast-snow-than-the-middle-day by a margin whose range leaves out 0.
+- **Pass:** Aybars is asked for a card, at most *working*, and the storm split is printed again with these lines. **Fail:** the lead is dropped from `TODO.md` and `IMPROVE.md`, and the page says so. It is read once. A pass supports the lead for Alta only: same winters, one older model, and it says nothing of Jackson.
+
 ## 35. When is a storm good enough to spend a chase on, and when is it better to wait? (rules fixed Dec 25 2026, evening MT; revised the same evening after review, still before any trip was ranked or any bar computed)
 
 **Why.** Aybars, Dec 25: 2 to 3 chases a season, some dates gone for other reasons; what is worth chasing in a record Alta year differs from a lean one like 2025-26, "and obviously we can't know that until we get to the end of the season"; and the best conditions
