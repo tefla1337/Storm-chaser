@@ -2962,6 +2962,112 @@ The guard's line is fitted by squares and scored by plain miss, the usual shortc
 **Order of work.** (1) `run_archive.py`: the pull and a coverage page, counts only, with the check against ECMWF's files. (2) `run_score.py`, tested on invented data: a planted better newest run is found, a planted better average is found, runs that are
 all alike read "about the same", swapping sides flips the sign, a factor never uses its own winter, a storm's vote never looks ahead. (3) These rules and both scripts reviewed; then one run and one reading in `research/backtest.md`. One PR.
 
+## 33. Does the Total snow map read low at Copper, A-Basin, Winter Park and Steamboat? (rules fixed Dec 26 2026, revised the same day after review, before any of these snow amounts was set beside a resort's report)
+**Done Dec 26: reads low at all four, and the factor helps at all four** (scored once at 90598cc; `research/backtest.md`, "Does the Total snow map read low at the Colorado resorts?"). The rules below are as they stood before the score.
+
+**Why.** The app's Total snow map draws the European (ECMWF) single run as it comes. Its table gives Alta and Jackson a corrected number too; its words say Colorado runs low by a fifth to a half "at the four gauges we checked" and that nothing is raised there.
+That was water at gauges, two of them well off the resort, and never inches of snow. **Gate:** whether a Colorado row of that table gets a corrected number, and what the words under it say. It is read for Colorado day trips.
+
+**Seen before the rules were fixed.** §32's result (the run held 45 to 84% of the water at four Colorado gauges, two winters); NBM's and HRRR's snow against these resorts' reports in older sections; how many mornings lack a report. Nothing on this run's inches against a report.
+
+**The map's number, rebuilt for past runs.** Every 00z run, for report mornings Nov 14 to Apr 15 of 2024-25 and 2025-26 (one model version, 49r1).
+- *Snow water* from Open-Meteo's Single Runs API, from the model's own 9 km points that the map blends into each resort's number, by the map's own weights (points under 4% left out).
+- *Snow ratio*: the map's own code (`app_maps.ratios`, Utah's 2025 formula) at the stake height the map uses. Past runs' own upper air would be some 60 GB, so it comes from Open-Meteo's joined-up record of each run's first hours. So temperatures here are nearly right, where the map's are a forecast.
+- **First, against the map itself, no report read** (`check`): the five wettest 00z runs of this fall by the run's own water, 5+ days apart, rebuilt with `app_maps.total`. Each resort's five runs together must be within 10% of the map's inches for hours 12 to 132. If not, stop until the reason is found.
+  *Run Dec 26:* 1.03, 1.01, 1.00 and 1.00 of the map's inches at Copper, A-Basin, Winter Park and Steamboat. For hours 132 to 252 it is 0.95, 0.93, 0.91 and 0.88, nearly all of it from the ratio: those runs forecast colder air than came. So past five days the map's own inches run a little higher than ours here.
+
+**The reports.** The resort's own morning number (private file, estimated mornings out, both sides then blank), counted from 5 am to 5 am MST.
+- Copper's 5 am clock is stated but unconfirmed, Winter Park's isn't stated, and that a date means the morning of the report was checked only at Alta. **So dates come first:** in both winters the run's next-morning snow must match the report best on its own date, not a day either side. A resort that fails is not read.
+  This catches a date that is off by a day, not a clock that is off by hours: in the reviewer's trial a report clock 6 h off passed 9 times in 10, one 12 h off about 1 in 4 to 1 in 2. Over a winter's total a few hours matter little.
+- **Steamboat's number is its mid-mountain headline** (about 9,080 ft); the map's row is for the summit stake (10,580 ft), which usually gets more. So "reads low" there is a floor, and anything else, "reads high" included, is "not settled" for that row.
+- **Which mornings are missing matters.** If big ones go missing more often, R comes out too low; small ones, too high (the reviewer's trial: 0.84 to 0.88 and 1.02 to 1.07 where it should be 1). `counts` prints the share without a report by the map's own snow that morning. Where the 3"+ share differs from the under-1" share by 15 points or more in the same direction in both winters, the reading says which way R leans. It changes no label.
+
+**What is compared.** Morning k is the 24 h ending 5 am MST, k days after the run's date. **R = reported inches over the map's inches,** both only on mornings with a report. Over 1, the map reads low.
+- **Storm R (the main number):** all runs whose own first five mornings come to 3"+, counted before any morning is blanked for want of a report. That is when anyone reads the table, and the run picks them, never the report. Mornings 1 to 5 together. A run in the season's last five days is picked on the mornings up to the last report; a storm run with no report at all is out.
+- **Whole-season R:** every run, dry ones too. It says if the run is short of snow at all; Storm R can be lower, because a forecast of a storm is sometimes wrong.
+- Both winters count half each (the geometric mean). Range: 95%, whole 10-day blocks of runs redrawn within each winter, 10,000 times, seed 20261227.
+
+**Label, first that fits, each resort alone.**
+1. **Dates do not match,** or **Too thin:** under 60 reported mornings, or storm runs in under six 10-day blocks, in either winter.
+2. **Reads low:** whole-season R is 1.10+ in both winters; Storm R is over 1 in both and 1.10+ together; both ranges are clear of 1.
+3. **Reads high:** the mirror (1.10 becomes 0.91).
+4. **Not decided:** anything else. Never worded as "fine".
+
+**Only "Reads low" can lead to a raise,** and only if it helps: on storm runs' five-morning totals, with the factor from the *other* winter, the squared miss must be smaller than with none, both winters added up. (Asking for it in each winter was tried on invented reports: a true 1.8 then passed only half the time.) Squared, because the factor aims at being right on average.
+The plain average miss favors low numbers, since big days are rare: on invented reports it turned down most raises that were right. It is printed beside.
+- **The factor** is Storm R of both winters together, to the nearest 0.05, times Utah's total. It is one number for snow, so it takes in the short water, the ratio and where the stake sits, and says nothing about which is to blame.
+- **Beyond five days:** the raised number shows past hour 132 only if it also lands nearer, in inches, to the reported total over mornings 6 to 10 in both winters, with our inches there first brought up to the map's by `check`'s ratios. Past hour 252 nothing was tested, and the table would say so.
+
+**What each outcome changes.** Every change is a proposal Aybars decides.
+| Label | The table under the map |
+|---|---|
+| Reads low, and the factor helps | "About X\"" under that resort, as Alta and Jackson have. At Steamboat it says "mid-mountain; the top usually gets more" |
+| Reads low, factor doesn't help | No number; the words say it reads low and that a single factor didn't fix it |
+| Reads high (not Steamboat) | No number is lowered here; the words say so, about storms |
+| Not decided, too thin, dates, or Steamboat reading high | No number; the words say it isn't settled there. "Colorado runs low too" stays only where this supports it |
+
+**Printed beside, no verdict:** R for each of mornings 1 to 5; next-morning totals; Kuchera's ratio; the average Utah ratio; December to March alone; runs of 6"+; and this fall's reports (Nov 14 to Dec 15 2026), the only ones on the model version now live (50r1).
+**That last one can neither give nor take away a raise:** it is a month. If a raise is live, it is read again on this winter's 50r1 runs by these rules after Apr 15 2027, and comes off any resort that no longer reads low over the season.
+
+**It can't say** anything about other resorts, single storms, days past 10, the map's colors away from these four points, or which part of a miss is the stake.
+
+**Weak spots.** Two winters, and last season's model version. Runs a day apart hold the same storms; the 10-day blocks are the guard, about 16 a winter. About a third of mornings have no report, maybe not at random. A report is one stake, read by hand, and settles or drifts.
+Nearly-right temperatures make the ratio here a little better than the map's own.
+
+**What the labels do on invented reports** (`power`, 100 tries each: the real next-morning snow, with a storm's luck, a day's luck, a tenth of the snow unforecast and three mornings in ten missing. The invented snow follows the run about as closely as the gauges' water did in §32's data: 0.61 to 0.75 against 0.56 to 0.82 for five-day totals).
+| True whole-season R | Reads low, and the factor helps | Reads high | The factor given, middle |
+|---|---|---|---|
+| 0.8 | 0 | 50 to 79 | |
+| 1.0 | 0 | 6 to 14 | |
+| 1.1 | 0 to 1 | 0 to 5 | |
+| 1.25 | 5 to 15 | 0 | 1.30 to 1.45 |
+| 1.5 | 34 to 60 | 0 | 1.45 to 1.52 |
+| 1.8 | 71 to 88 | 0 | 1.60 to 1.75 |
+| 1.6 one winter, 1.0 the other | 1 to 6 | 0 | 1.40 to 1.60 |
+
+So a wrong raise is rare, and a true shortfall of a third or less will mostly read "not decided". A modest shortfall that does pass has been helped by luck, and its factor is then too big. "Reads high" can come out at a true R of 1, because a forecast of a storm tends to be too high; so it is worded about storms only.
+A first set of lines (plain average miss, a wider bar, an "about right" label) was changed after this trial and before any report was read.
+
+**Order of work.** (1) `research/single_run_snow.py`: the pull, `check`, `counts` and `power`, none of which reads an amount of reported snow; tests on invented data in `pipeline/test_single_run_snow.py`. (2) These rules and the script reviewed on another model. (3) `score --reviewed`, once, where the private file is; one reading in `research/backtest.md`, reviewed. One PR.
+
+## 34. Which past storms skied best, and could we have known? (rules fixed Dec 25 2026, revised the same evening after review, before any storm was scored)
+
+**Why.** Aybars, Dec 25: no chase of theirs has been a snowfall bust. What went wrong was warm or dense snow, wind, terrain that stayed closed (Mineral Basin opening after they left), and the season's best days falling in a storm they passed over for a bigger one. Our tests so far grade inches. **Gate:** a Tier 1 or 2 trip's dates and place, next at the first Utah or Jackson WATCH; "Decide which storms deserve a chase" uses the day measure below.
+
+**Already seen, so not blind.** The `Skied` column of `cases/INDEX.md` with the 700 mb wind and temperature beside it (the 25 kt line below was picked with it in view, so the cases can't test it); §30's ratios by temperature; how many fresh days each winter has. No storm list, day score or forecast has been looked at.
+
+### The day measure
+A **ski day** D is the day the lifts run. N1 is the snow in the 24 hours to that morning's report, N2 the 24 hours before those. Four checks, each yes or no:
+1. **Fresh:** N1 is 6" or more (Aybars's own bar for a drive), or N1 and N2 together 10" or more, so that a clearing day after a storm counts.
+2. **Light:** the top layer (N1 if 3" or more, else N2) holds at least 11" of snow per inch of water, and is not over a quarter denser than the layer under it when both are 3" or more. 11 sits between §30's warm storms (10 and under) and cold ones (14); Aybars's "not some 9:1 slop".
+3. **Calm enough:** the 700 mb wind averages under 25 kt over 5 pm the day before, 5 am and 5 pm that day (a window from 4 am the day before is printed beside it). On a ridge that is about 26 mph, where avalanche observers' "strong" starts.
+4. **Stays cold:** -3 C or colder at 700 mb at 5 pm that day. Warmer than that, Alta's base and Jackson's mid-mountain are above freezing.
+
+**Good day:** all four. **Closures** (the canyon or the resort shut past 10:30 am) come only from `cases/`, which know mostly the big storms and Aybars's trips; so questions 1 and 2 are printed with and without them, the count without them is the reading, and 4 to 6 never use them. The measure undercounts storm days whose snow falls while the lifts run, and says nothing about trees, crowds, base depth or flat light.
+
+### Data
+- **Alta/Snowbird:** the Collins stake (`climo`; row D-1 is the 24 hours to 4 am on D), winters 2004-05 to 2025-26, Nov 15 to Apr 15; a date with no row is dry if Snowbird's gauge (SNOTEL 766) gained under 0.1" that day, else unknown, and no day or storm that needs it is scored; Salt Lake City's balloons at 5 am and 5 pm MST for wind and temperature.
+- **Jackson:** Rendezvous Bowl's daily snow (`research-data` `rendezvous-bowl/`); which 24 hours a row covers is settled first, by lag against Phillips Bench's water. There is no daily water in the Bowl, so **Light** is the 700 mb temperature over the top layer's 24 hours, colder than -7.5 C (§30's line), with no test against the layer under it. Wind and temperature, each hour from the latest run before it: the first 48 hours of NOAA's GEFS control runs (one model version, reforecast then live; none for 2019-20, left out). At Alta both versions of the checks are run and their agreement is printed before Jackson is read. **Jackson is the weaker record: it can support a reading made at Alta, not make one.**
+- **Colorado:** no public daily snow and water at the resorts, and those trips are decided the night before. The case ratings are listed, nothing more.
+- **Forecasts:** the same GEFS control runs, 00z, every other day, 700 mb wind and temperature and 6 h water to day 10. So a storm's leads are 2 or 3, 4 or 5, and 6 or 7 days before its first ski day. An older American model: today's European should do at least as well, and that is not shown here.
+- **Openings:** no archive of terrain openings was found (Alta, Snowbird, Jackson, UDOT, the web archive is out of reach). Snowbird Alerts and Alta Alerts on X post them to the minute, since November 2017; they need a signed-in reader. If read: for each storm from 2017-18, whether Mineral Basin was posted open by 11 am, later, or not at all on each of its days; a day with no post is unknown. Description only.
+
+### First, does the measure match how it skied? (read before anything else)
+The Utah Avalanche Center's morning forecasts say how the snow rode. For 150 fresh days drawn at random (seed 34) from 2012-13 to 2025-26, a script first keeps only the sentences of that morning's and the next morning's text that speak of riding or the snow surface (a fixed word list in the code) and removes every number; a reader who does not know the checks rates what is left 1 to 5, else "no statement". A second model rates 40 of them again. **It holds** if a good day outranks another fresh day at least 65% of the time (ties half) with the 90% range over 50%, on 60+ rated days, and the two readers are within a point on 80% and agree in rank at 0.5 or better. How well the inches alone (N1 plus N2) rank the same days is printed beside it: if the checks do no better, the page says so. This tests Light, Calm and Stays cold, not Fresh or closures. If it fails, the storms are listed as a description, no forecast question is read, and the page says the measure failed. Each check is also printed alone, so a useless one shows.
+
+### Storms and questions
+**A storm** is the three ski days in a row with the most snow on their morning reports, 20" or more (the low end of Aybars's target), taken from the largest down, first days at least five apart; ties go to the later window. It is **judged** on those three days and the next one, since the clearing day is often the best. **Skied well:** two or more good days (their "2-3 good days"); **mixed:** one; **disappointed:** none. Its **reasons** are every check failed on two or more judged days, else "mixed causes".
+1. **Is the biggest the best?** For each winter: did the snowiest storm have the most good days (a tie counts), and how many storms had strictly more?
+2. **Why do big ones disappoint?** Share that skied well, mixed, disappointed, and the reasons.
+3. **Which days?** Good days for a three-day trip that starts 2 days before to 4 days after the storm's first ski day.
+4. **Seen ahead?** For each lead, two flags on the forecast for the storm's own days: *warm* (its water falls warmer than -7.5 C on average) and *windy* (25 kt or more on average), both from 4 am before the first judged day to 5 pm on the last. A storm had the **warm problem** if Light or Stays cold failed on two or more judged days, the **wind problem** if Calm did. Model offsets from the measured values are taken out by lead, from the other winters. **Seen in time** if, at 4 or 5 days, at Alta, the flag was up in 60% or more of the storms with its problem and 30% or fewer of the rest, in both halves of the winters (2004-05 to 2014-15, and since), with 10+ storms on each side in each half; under that it is a description. The other leads are descriptions.
+5. **Would it have moved the trip?** Trips start 2 days before to 2 days after the storm's first ski day, picked at 2 or 3 and at 4 or 5 days' notice by (a) the most forecast snow on its three mornings; (b1) one day after (a), (b2) two days after; (c) the most forecast good days. Forecast snow is water times 8 (700 mb warmer than -5 C), 10 (-5 to -7.5) or 14 (colder), scaled to the stake on the other winters; ties go to more snow, then to the earlier start; no trip starts sooner than the day after the run. Scored in measured good days a trip, beside the best possible. **Worth using** if (c) at 2 or 3 days adds 0.3 or more good days a trip over (a), the 90% range (winters redrawn) leaves out 0, and three in four winters with 3+ storms do not point the other way. Everything else in 5 is a description.
+6. **Which place?** On the same dates, the good days at Alta against Jackson, and whether the forecast's pick beat always choosing Alta. Description.
+
+**What would lead to what.** 4 or 5 passing: a rule card for picking a trip's dates, at most *working* (`ROADMAP.md` §3), and its words sent to the owner of `pipeline/SCAN.md`. The storm list goes to "Decide which storms deserve a chase" either way. Anything else changes nothing, and the page says so.
+
+**Weak spots, known now.** Storms are picked by what fell, so a forecast that missed the storm altogether still counts its flags; the free-air wind is not the wind on a run; one stake; the reader's words are about the backcountry; 4 and 5 try several cells, all printed. **Built in** `research/storm_ski.py`.
+
 ## 35. When is a storm good enough to spend a chase on, and when is it better to wait? (rules fixed Dec 25 2026, evening MT; revised the same evening after review, still before any trip was ranked or any bar computed)
 
 **Why.** Aybars, Dec 25: 2 to 3 chases a season, some dates gone for other reasons; what is worth chasing in a record Alta year differs from a lean one like 2025-26, "and obviously we can't know that until we get to the end of the season"; and the best conditions
@@ -3150,3 +3256,5 @@ A two-week memory would fade with distance; this did not. The cause found: **Alt
 25. Done Dec 26: §32's test of the newest European run against the average of the last three (`research/backtest.md`, "Is the newest European run closer than the average of the last three?"); no rule came of it.
 26. Done Dec 25: §35's test of when a storm is good enough to spend a chase on (`research/backtest.md`, "When is a storm good enough to spend a chase on?"); its one proposal waits for Aybars, and question 5 is run again on §34's list.
 27. Done Dec 26: §36's test of El Niño, the PDO, the NAO, the PNA, the MJO, the polar vortex and the winter so far against storms past two weeks (`research/backtest.md`, "What very long range signals say about our storms"): El Niño leans dry before March on the I-70 divide and at Steamboat, nothing else passed or leaned; Alta's gauge read a third low from 1986-87 to 2006-07.
+28. Done Dec 26: §33's test of the Total snow map's inches at four Colorado resorts (`research/backtest.md`, "Does the Total snow map read low at the Colorado resorts?"); its proposal waits for Aybars.
+29. Done Dec 26: §34's measure of a good ski day and which past storms skied best (`research/backtest.md`, "Which past storms skied best, and could we have known?"): the measure holds, the two forecast uses fell short of their bars, and one lead (cold and calm at 4 or 5 days) waits for a test on unread days (`TODO.md`).
