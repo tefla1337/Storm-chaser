@@ -6,6 +6,7 @@ Usage:
     chase_bar.py tries                        invented winters: how often each reading would come out right
     chase_bar.py score  DATA OUT.md --reviewed
     chase_bar.py bars   DATA --reviewed       this winter's table alone: what a trip has to beat, by date and chases left
+    chase_bar.py live   DATA --reviewed       what pipeline/hold_out.py measures this winter's trips with: factors, and the line at each distance
     chase_bar.py older  DATA [--reviewed]     the newer winters' bars tried on winters before 2004-05; without --reviewed, counts only
 
 DATA holds alta_collins_daily.csv (climo branch, data/), rb_daily.csv (research-data, rendezvous-bowl/) and ensembles/daily/ (research-data); for `older` also
@@ -489,6 +490,30 @@ def bars_page(snow, ps):
     return out
 
 
+def live_page(fc, fac, snow):
+    """What pipeline/hold_out.py runs on: the newest three winters' factors, and the line of what fell on what was called at each distance."""
+    fell, under = {}, {}
+    for (p, w, issue), x in fc.items():
+        for b, (lo, hi) in BLOCKS.items():
+            for k in range(lo, hi + 1) if w in ERAS[1] else ():
+                g = snow[p].get(issue + D1 * (k + 1))
+                if g is not None and np.isfinite(x[:, k]).all():
+                    fell[p, b], under[p, b] = fell.get((p, b), 0) + g, under.get((p, b), np.zeros(2)) + x[:, k]
+    out = ["Stake inches per inch of water, 2023-24 to 2025-26 (European, American):"] + [f"- {p}, {b}: " + ", ".join(f"{v:.1f}" for v in fell[p, b] / under[p, b]) for p, b in fell]
+    out += ["", "| Days to the first morning | Trips | Line | Called 15, 20, 25, 30: expected |", "|---|---|---|---|"]
+    for k in range(COMMIT - 1, 12):
+        ps = []
+        for w in SIX:
+            for i in issues(fc, w):
+                g, d = best_call(fc, fac, w, i, (k,)), i + D1 * (k + 1)
+                v = total(snow[g[1]], d) if g else None
+                if v is not None and date(w, FIRST) <= d <= date(w, LAST):
+                    ps.append((w, i, g[0], v))
+        a, b = line(ps)
+        out.append(f"| {k + 1} | {len(ps)} | {a:.1f} + {b:.2f} x | " + ", ".join(f"{a + b * x:.1f}" for x in (15, 20, 25, 30)) + " |")
+    return out
+
+
 PAST = (("Utah, Jan 2024", "Alta", dt.date(2024, 1, 13), dt.date(2024, 1, 15)), ("Jackson, Feb 2025", "Jackson", dt.date(2025, 2, 2), dt.date(2025, 2, 8)),
         ("Utah, Apr 2026", "Alta", dt.date(2026, 4, 1), dt.date(2026, 4, 3)))
 
@@ -724,7 +749,7 @@ def tries(n=60):
 def main(argv):
     if argv[1:] == ["tries"]:
         return tries()
-    if len(argv) < 3 or argv[1] not in ("counts", "score", "bars", "older"):
+    if len(argv) < 3 or argv[1] not in ("counts", "score", "bars", "live", "older"):
         sys.exit(__doc__)
     data = pathlib.Path(argv[2])
     if argv[1] == "counts":
@@ -741,7 +766,8 @@ def main(argv):
     else:
         snow, _ = load(data)
         fc = forecasts(data)
-        print("\n".join(bars_page(snow, pairs(fc, factors(fc, snow), snow))))
+        fac = factors(fc, snow)
+        print("\n".join(live_page(fc, fac, snow) if argv[1] == "live" else bars_page(snow, pairs(fc, fac, snow))))
 
 
 if __name__ == "__main__":

@@ -135,7 +135,7 @@ item when it's done (CLAUDE.md, "One home per fact").
 - [ ] **Fri Apr 16 2027:** read Alta's forecast-wind log for the season (`flow_claims.py log` on `runs-2026-27`) by the rule in
       `research/PLAN.md` §12, "Forecast-wind log"; a description only. The reading's code and this winter's archived 700 mb wind come first.
 
-- [ ] **Put Aybars's "hold out for" sentence in the updates** (`DECISIONS.md`, Dec 25): `pipeline/SCAN.md`, "Rarity", one sentence at WATCH or higher for Utah or Jackson, from part 7 of `research/backtest.md`, "When is a storm good enough to spend a chase on?", with its caveat. The app's trip block after that.
+- [ ] **Put Aybars's "hold out for" sentence in the updates** (`DECISIONS.md`, Dec 25): `pipeline/SCAN.md`, "Rarity", one line at WATCH or higher for Utah or Jackson that runs `pipeline/hold_out.py`, which prints the sentence with its caveat. The app's trip block after that.
 - [ ] **Next: the chase question on §34's list of how past storms skied** (`research-data`, `storm-ski/`), rules first (`research/PLAN.md` §35, question 5): among trips of 20"+, how often was a smaller one the better ski trip, and what does turning one down for quality cost? (`research/chase_bar.py`)
 
 ## After each verification
