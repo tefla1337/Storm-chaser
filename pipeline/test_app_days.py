@@ -75,6 +75,8 @@ def test_new_snow_is_weighed_against_the_weather():
                     assert got == sorted(got, reverse=True), (sky, gust, feel, heavy, got)
     assert word(5, sky=100, gust=35) == word(3, sky=100, gust=35) == "rough" and word(5) == "good" and word(5, heavy=True) == "good"   # under 6" the old rule
     assert word(5.4) == "good" and word(5.5) == word(4, more=1.6) == "great" and t(4, more=1.6)[1][0] == '4" new, 2" more by 11 am'
+    said = lambda **s: ad.tag(20, 10, 20, 0, False, None, s)[1][0]
+    assert said(more=7) == said(**{"in": 0, "more": 7}) == '7" new by 11 am' and said(**{"in": 6.1, "from": "nbm"}) == '6" new' and said(**{"in": 9.5, "from": "report"}) == '9.5" new'
     assert t(1, before=9) == ("great", ['1" new on 9" the day before', "dry snow", "sunny"]) and word(1, before=8) == "good"
     morning = {"kind": "am", "says": "flat light until about noon"}                                                                  # he skis about 9 to 1
     assert word(8, light=morning) == "good" and word(8, light=morning | {"kind": "pm"}) == "great" and word(2, light=morning) == "ok"

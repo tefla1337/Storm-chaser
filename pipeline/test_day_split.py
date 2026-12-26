@@ -115,6 +115,8 @@ def test_each_morning_gets_its_part_and_they_add_up():
     under = {"got": 4, "gap": False, "split": b[2:]}
     assert ds.by_morning(num("2026-12-27", "2026-12-28", 9, split=b, left=under)) == {"2026-12-27": 0, "2026-12-28": 5.5}
     assert ds.by_morning(num("2026-12-27", "2026-12-28", 9, split=b, left={**under, "gap": True})) == ds.by_morning(num("2026-12-27", "2026-12-28", 9, split=None)) == {}
+    # a row of ours for the mornings left of a falling storm (PLAN section 52) wins over the total called before it began
+    assert ds.by_morning(num("2026-12-27", "2026-12-28", 9, split=b, rest=num("2026-12-28", "2026-12-28", 10, split=[box("2026-12-27T12:00", 6), box("2026-12-28T00:00", 4)]))) == {"2026-12-28": 10}
 
 
 if __name__ == "__main__":

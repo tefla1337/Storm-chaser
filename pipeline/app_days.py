@@ -110,8 +110,10 @@ def tag(sky, gust, feel, falling, rain, light=None, snow=None):
     sunny = light["kind"] == "good" if light else sky <= NICE_SKY
     why = []
     if pow_day:
-        had, more = snow.get("in") or 0, new - math.floor((snow.get("in") or 0) + 0.5)
-        why.append(f'{had:g}" new' + (f', {more}" more by 11 am' if more > 0 else "") if new >= POWDER else f'{had:g}" new on {snow["before"]:g}" the day before')
+        had = snow.get("in") or 0
+        more = new - math.floor(had + 0.5)
+        had = had if snow.get("from") != "nbm" else math.floor(had + 0.5)      # NBM's tenths say more than it knows
+        why.append((f'{had:g}" new' + (f', {more}" more by 11 am' if more > 0 else "") if had else f'{new}" new by 11 am') if new >= POWDER else f'{had:g}" new on {snow["before"]:g}" the day before')
         if snow.get("heavy") is not None:
             why.append("heavy snow" if snow["heavy"] else "dry snow")
     if rain:

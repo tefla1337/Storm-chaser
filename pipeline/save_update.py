@@ -147,20 +147,21 @@ def changes(old, calls, decided, today):
     """What is different now from the update `old`, for days not over yet: {"calls": [...], "numbers": [...]}.
     calls: {region, now, was}, each a call with the days it is about, or None (new, or no longer standing).
     numbers: {site, now, was}, each a list of the CARD parts of app_data.our_calls(). Windows that overlap are one storm, so a window that moved its ends,
-    split or merged is one line; an empty list is a first number, or one no longer given."""
+    split or merged is one line; an empty list is a first number, or one no longer given. A storm under way is compared on what is left of it, marked "rest"."""
     out, day = {"calls": [], "numbers": []}, today.isoformat()
+    bare = lambda v: [{x: k[x] for x in CARD} for k in v]  # noqa: E731
     for region in sorted({*old["decisions"], *decided}):
         out["calls"] += [{"region": region, "now": b, "was": a} for a, b in runs_of_days(old["decisions"].get(region, []), decided.get(region, []), today)]
     for site in sorted({*old["calls"], *calls}):
-        cards = sorted((k["first"], i, {x: list(k[x]) if x == "band" and k[x] else k[x] for x in CARD})
-                       for i, v in enumerate((old["calls"], calls)) for k in v.get(site, []) if k["last"] >= day)
+        cards = sorted(((k["first"], i, {x: list(k[x]) if x == "band" and k[x] else k[x] for x in CARD} | ({"rest": True} if k is not c else {}))
+                        for i, v in enumerate((old["calls"], calls)) for c in v.get(site, []) for k in [c.get("rest") or c] if k["last"] >= day), key=lambda x: x[:2])
         storms, end = [], ""
-        for first, i, k in sorted(cards, key=lambda x: x[:2]):
+        for first, i, k in cards:
             if first > end:
                 storms.append(([], []))
             storms[-1][i].append(k)
             end = max(end, k["last"])
-        out["numbers"] += [{"site": site, "now": b, "was": a} for a, b in storms if a != b and any(k["last"] > day for k in a + b)]
+        out["numbers"] += [{"site": site, "now": b, "was": a} for a, b in storms if bare(a) != bare(b) and any(k["last"] > day for k in a + b)]
     total = lambda v: sum(k["ml"] for k in v)
     out["numbers"].sort(key=lambda x: ((x["now"] or x["was"])[0]["first"], -abs(total(x["now"]) - total(x["was"]))))
     return out
@@ -172,7 +173,7 @@ def moved(update, sites, today):
     for c, cards in update["calls"].items():
         then, new = ({m["d"]: m for m in x} for x in (update["models"].get(c, []), sites[c]["mornings"]))
         for k in cards:
-            a, b = max(k["first"], (today + dt.timedelta(1)).isoformat()), k["last"]
+            a, b = max(k["first"], (today + dt.timedelta(1)).isoformat()), (k.get("rest") or k)["last"]
             days = [(dt.date.fromisoformat(a) + dt.timedelta(i)).isoformat() for i in range((dt.date.fromisoformat(b) - dt.date.fromisoformat(a)).days + 1)]
             both = [x.get(d) or {} for d in days for x in (then, new)]
             sums = [[sum(x[d][m] for d in days) for x in (then, new)] for m in MODELS

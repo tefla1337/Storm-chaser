@@ -5026,13 +5026,48 @@ Dropping every calm hour as iced changes no verdict.
 
 **Limits.** Berthoud Pass lost 23 of its 105 mornings, and the page had more wind on those (30 mph against 25), so its stormiest are missing. Copper has almost nothing from last winter. The hold lines are one Oregon resort's. One factor can't mend everything: where the page said under 10 mph, more was measured at all three (page over measured 0.67 to 0.85), and where it said 30 or more, less was at Copper and A-Basin (1.28, 1.49; Winter Park 1.03). The storm maps and the app's other pages use the same factors at all hours; they were not tested here.
 
+## What is left of a falling storm (PLAN §52; Dec 26 2026)
+**Once a storm is falling, the newest run says what is left better than our call less what is reported.** 930 mornings in 119 storms, six winters, Alta, Jackson, Steamboat, A-Basin and Copper. The rules and the code (commit `7b5bba6`) were reviewed on another model before the one run.
+
+**1. The reading: Fresh is closer.** By the table set beforehand, the mornings left start from the newest NBM.
+
+| Way | Usual miss | Said less fell |
+|---|---|---|
+| Call less reports (what the app did) | 5.5" | -0.9" |
+| **Fresh: the newest run** | **3.5"** | -0.9" |
+| Half and half | 4.2" | -0.9" |
+| Leaned by how the storm has run | 3.4" | -1.0" |
+| The call's own mornings | 4.0" | -1.6" |
+
+- **Fresh against call less reports: Closer,** by 2.0" (95% range 1.6 to 2.5). It won 96 storms and lost 23, and all six winters went its way.
+- **Half and half: Farther** than fresh, by 0.7". **Leaned: Not settled** (0.1" ahead; -0.1 to 0.3, with 0.83% beyond each end as for all three of these): a storm running over or under its call isn't shown to go on that way.
+- **The newest run does know more,** and doesn't only gain from no longer subtracting: the call's own mornings missed by 0.5" more (0.1 to 0.9), and lost in 77 storms of 119. That is about a quarter of the gain; the rest is from not subtracting. All five mountains together: at A-Basin and Copper the newest run was no closer than the call's own mornings (the reviewer's count).
+
+**2. A storm that has reached its call is not over (description).** In 198 cases (70 storms) an inch or less of the call was left. Another 6.1" fell on average. The newest run said 4.2" (3.3" of it was in the call's own mornings all along); the app would have said 0.1".
+A storm running a third or more under its call (237 cases, 81 storms) doesn't owe the rest either: call less reports said 13.7", 9.7" fell, the newest run said 10.0".
+
+**3. By mornings left and by mountain (description).** Inches off, call less reports then fresh: one morning left 4.2 and 2.2, two or more 8.8 and 6.0; Alta 7.9 and 5.4, Jackson 7.9 and 4.9, Steamboat 5.3 and 3.3, A-Basin 2.9 and 1.8, Copper 3.4 and 2.2. Fresh ran low at Alta (10.3" said, 11.8" fell) and Jackson (7.7", 11.2"; its headline stake) and high at Steamboat (8.2", 6.8") and A-Basin (4.5", 3.8").
+
+**4. The range works.** From the most likely in whole inches: down 1.2 and up 2.5 times the root of (most likely + 1). Made without each winter and tried on it, 9% fell under and 11% over.
+
+| Most likely | 0 | 1 | 2 | 3 | 4 | 6 | 8 | 10 | 14 |
+|---|---|---|---|---|---|---|---|---|---|
+| Range | 0–3 | 0–5 | 0–6 | 1–8 | 1–10 | 3–13 | 4–16 | 6–18 | 9–24 |
+
+It isn't even (description): over the top 18% of the time at Jackson and 17% at Alta, 3% at Steamboat, 1% at Copper and none at A-Basin; under the bottom 21% at Steamboat, and 20% where the most likely was 6" or more.
+
+**This winter's own calls, listed and not read.** Ten finished cases, all from one storm (Dec 19 to 23): call less reports missed by 2.3", the newest NBM by 1.9", closer in 6 of 10. One storm says nothing yet.
+
+**Limits.** The call here is NBM's, not ours. Version 4, its 06z run; today's is version 5, and our updates have a newer run or, for tomorrow's report, an average of three models. Six winters read before, for other questions. Winter Park, Snowmass and Targhee untested. Storms that grew past the call's mornings were graded on those mornings alone.
+**Use:** the card "The rest of a falling storm" in `playbook/model-trust.md` (a trial), printed by `pipeline/rest_of_storm.py`.
+
 ## The app's word for a ski day, once new snow counts (read Dec 26 2026; rules in `PLAN.md` §53)
 
 **Verdict: a matter of taste.** The new words order past days better than the old ones, but among days with an account the gain is 6 points with a range that just touches zero, so by the rules the record can't tell the two apart there. Everything else asked for held. It goes to Aybars as his choice, not as a proven gain.
 
 | How often the better day of two had the better word (same word counts half; 90%) | Days with an account (95, 40 storms) | Fresh days at Alta and Jackson, avalanche centers' words (231) |
 |---|---|---|
-| New words | **60%** (53 to 67) | **64%** (60 to 68) |
+| New words | **60%** (53 to 67; the bar was 60) | **64%** (60 to 68) |
 | Old words, weather alone | 54% (49 to 60) | 53% (48 to 58) |
 | Inches alone | 62% (54 to 70) | 50% (46 to 54) |
 | New less old | +6 points (0 to +12; the low end is -0.05) | +11 (+7 to +14) |
@@ -5045,9 +5080,9 @@ Dropping every calm hour as iced changes no verdict.
 - **On those accounts inches alone do as well.** Counting the snow is most of the gain; the troubles add order only in how the snow rode, and the line for heavy snow was tested on those same words.
 
 **Looked at afterwards, so descriptions**
-- **Aybars has it about right on flat light.** Light, dry powder days averaged 3.2 in flat light (27 days) and 4.0 in good light (21): still good, not as good. Heavy powder days averaged 3.0 and 3.2.
+- **Flat light took something off dry powder days, but didn't spoil them,** which leans Aybars's way. Dry powder days averaged 3.2 in flat light (26 days) and 4.0 in good light (16). Heavy powder days: 3.1 (25) and 3.5, on only 4 days. Most of these ratings are Claude's reading of what others wrote, and no test was run.
 - **Still too harsh on the stormiest days.** Of six powder days called "rough" (strong wind, plus cold, heavy snow or flat light), three were rated 4 or 5: Alta on Feb 22 and 23 2023 and Mar 6 2025.
-- **On his own 11 days the old words did a little better** (62% against 52%): two of his 5s, Winter Park Feb 21 2025 and Copper Mar 23 2025, are called heavy and stay "OK", and Jackson's Feb 2 2025, his 2, goes up to "good". Eleven days can't settle it, but they are his.
+- **On his own 11 days the old words did a little better** (62% against 52%): two of his 5s, Winter Park Feb 21 2025 and Copper Mar 23 2025, are called heavy and stay "OK", Jackson's Feb 2 2025, his 2, goes up to "good", and Feb 8 there, his 3, to "great". Eleven days can't settle it, but they are his.
 - **"Heavy" may misfire in Colorado:** the six powder days it caught were rated 1, 2, 3, 3, 5, 5. The 700 mb air there is close to the ground. A report with its water, where there is one, is used first in the app; the past days had none.
 
 Nothing was changed after the reading. **Limits:** `PLAN.md` §53, "Weak spots". Rebuild: `research/day_words.py pull`, then `score`, on a `research-data` checkout.

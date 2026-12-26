@@ -9,6 +9,7 @@
   };
   const fmt = (d, o) => d.toLocaleDateString("en-US", o),
     wd = (s) => fmt(day(s), { weekday: "short" }),
+    longDay = (s) => fmt(day(s), { weekday: "long" }),
     md = (s) => fmt(day(s), { month: "short", day: "numeric" }),
     num = (s) => String(day(s).getDate());
   const mt = (t, o = { weekday: "short", hour: "numeric" }) => new Date(t).toLocaleString("en-US", { timeZone: "America/Denver", ...o });
@@ -148,18 +149,20 @@
   const sign = (c) => `<span class="sign ${c ? esc(c.call) : "none"}">${c ? esc(c.call) : "No call"}</span>`;
   const range = (a, b) =>
     a === b ? `${wd(a)} ${md(a)}` : `${wd(a)} to ${wd(b)}, ${md(a)}–${day(a).getMonth() === day(b).getMonth() ? num(b) : md(b)}`;
+  /* A storm under way whose newest number is for the mornings left (app_data.rests()): that number, in place of the one from before it began. */
+  const toCome = (k) => (k.rest ? { ...k, ...k.rest, left: null } : k);
   const code = (c) => D.sites[c]?.name || c,
     asOf = () => (OLD ? mtDay(OLD.at) : D.today); // the day the words and numbers on the page were current
   function callText(r, c) {
     const s = D.regions[r].sites
-      .flatMap((x) => D.sites[x].calls.map((k) => ({ x, ...k })))
+      .flatMap((x) => D.sites[x].calls.map((k) => ({ x, ...toCome(k) })))
       .sort((a, b) => (a.first < b.first ? -1 : a.first > b.first ? 1 : b.ml - a.ml));
     /* An amount goes beside a call only if it is for the same days (reports run to the morning after), and the same resort if one is named. */
     const top = c
       ? s.find((k) => (!c.site || k.x === c.site) && k.last >= c.from && k.first <= plus(c.to || c.from, 1))
       : s.find((k) => k.last > asOf());
     const amt = top
-      ? `${code(top.x)}: most likely ${g(top.ml)}", ${g(top.lo)}–${g(top.hi)}" for the ${top.dates}${top.issued !== D.issued ? ` (${wd(top.issued)}'s call)` : ""}`
+      ? `${code(top.x)}: ${top.rest ? "still to come, " : ""}most likely ${g(top.ml)}", ${g(top.lo)}–${g(top.hi)}" for the ${top.dates}${top.issued !== D.issued ? ` (${wd(top.issued)}'s call)` : ""}`
       : "No snow range logged";
     return c
       ? [
@@ -483,7 +486,8 @@
       .map((c) => {
         const s = D.sites[c],
           w = (s.days || []).find((x) => x.d === d),
-          own = s.calls.find((k) => k.first === d && k.last === d) || s.calls.map((k) => k.alone).find((k) => k?.day === d),
+          mine = s.calls.map(toCome),
+          own = mine.find((k) => k.first === d && k.last === d) || mine.map((k) => k.alone).find((k) => k?.day === d),
           t = D.timing.find((x) => x.site === c && x.day === d),
           m = s.mornings.find((x) => x.d === d),
           got = s.fell.days.find((x) => x.d === d && x.in != null),
@@ -693,18 +697,24 @@
       });
     const first = {}, // a storm's first numbers go on one line
       nums = [],
-      list = (v) => v.map((k) => `<b>${g(k.ml)}"</b> for ${mornings(k)}`).join(" and ");
+      list = (v) => v.map((k) => `<b>${g(k.ml)}"</b> ${k.rest ? "still to come " : ""}for ${mornings(k)}`).join(" and ");
     for (const { site, now, was } of c?.numbers || []) {
       const name = esc(code(site)),
         [n, w] = [now[0], was[0]];
       if (!w) for (const k of now) (first[mornings(k)] ||= []).push(`${name} <b>${g(k.ml)}"</b>`);
       else if (!n) nums.push(`${name}: no number now <small>was ${list(was).replace(/<\/?b>/g, "")}</small>`);
+      else if (n.rest && !w.rest && w.first < n.first && now.length + was.length === 2)
+        nums.push(`${name}, storm under way: <b>${g(n.ml)}"</b> still to come for ${mornings(n)} <small>our storm total was ${g(w.ml)}" for ${mornings(w)}</small>`);
+      else if (w.rest && !n.rest && n.first < w.first && now.length + was.length === 2)
+        nums.push(
+          `${name}: no new number for what is left, so our storm total stands, <b>${g(n.ml)}"</b> for ${mornings(n)} <small>was ${g(w.ml)}" still to come for ${mornings(w)}</small>`,
+        );
       else if (now.length > 1 || was.length > 1) nums.push(`${name}: ${list(now)} <small>was ${list(was).replace(/<\/?b>/g, "")}</small>`);
       else if (mornings(n) === mornings(w) && n.ml === w.ml)
         nums.push(`${name}, ${mornings(n)}: still <b>${g(n.ml)}"</b> <small>likely ${likely(n)}, was ${likely(w)}</small>`);
       else
         nums.push(
-          `${name}, ${mornings(n)}: ${n.ml === w.ml ? "" : arrow(n.ml - w.ml)}<b>${g(n.ml)}"</b> <small>was ${g(w.ml)}"${mornings(n) === mornings(w) ? "" : ` for ${mornings(w)}`}</small>`,
+          `${name}, ${mornings(n)}: ${n.ml === w.ml || (n.rest && n.first !== w.first) ? "" : arrow(n.ml - w.ml)}<b>${g(n.ml)}"</b> ${n.rest ? "still to come " : ""}<small>was ${g(w.ml)}"${mornings(n) === mornings(w) ? "" : ` for ${mornings(w)}`}</small>`,
         );
     }
     nums.push(...Object.entries(first).map(([k, v]) => `First numbers for ${k}: ${v.join(", ")}`));
@@ -1378,14 +1388,35 @@
       })
       .join("")}</div>`;
   }
+  /* A storm under way, beside what is still to come: what the reports hold, and where that leaves the number we gave before it began. */
+  function soFar(k, got, sum) {
+    const n = (day(k.rest.first) - day(k.first)) / 864e5,
+      out = Array.from({ length: n }, (_, i) => plus(k.first, i)).filter((d) => !got.some((x) => x.d === d)),
+      gone = out.filter((d) => d < asOf()),
+      late = out.length > gone.length ? longDay(asOf()) : "", // today's, not in yet
+      near = Math.round(sum + k.rest.ml),
+      grew = k.rest.last > k.last ? ` for ${md(k.first)}–${num(k.last)}` : "",
+      called = `We called ${g(k.ml)}"${grew} before it started.`;
+    const why = [
+      gone.length && `${gone.map((d) => `${longDay(d)}'s`).join(" and ")} report${gone.length > 1 ? "s are" : " is"} missing`,
+      late && `${late}'s ${gone.length ? "" : "report "}isn't in yet`,
+    ].filter(Boolean);
+    if (why.length)
+      return `${sum ? `${g(sum)}" reported so far, but ` : "No snow is reported so far: "}${why.join(" and ")}${gone.length || sum ? ", so the storm's total isn't known" : ""}. ${called}`;
+    if (!sum) return `No snow is reported so far. ${called}`;
+    return `${g(sum)}" reported so far. That would put the storm near ${near}"${k.rest.last < k.last ? " by then" : ""}, ${Math.abs(near - k.ml) < 1 ? "about what" : `against the ${g(k.ml)}"`} we called${grew} before it started.`;
+  }
   /* One resort's line in a storm group. max: the group's shared scale. all: every number on the page. */
   function row(c, k, max, all) {
     const s = D.sites[c],
+      r = k.rest,
+      v = toCome(k),
+      title = k.part ? "The last part of a storm" : "Storm total",
       p = (v) => Math.max(0, Math.min(100, (100 * v) / max)),
       n = (day(k.last) - day(k.first)) / 864e5 + 1,
       span = n <= 3 ? 3 : n <= 5 ? 5 : 7,
       mark = s.rarity[`${span}-day`],
-      got = s.fell.days.filter((x) => x.in != null && x.d >= k.first && x.d <= k.last),
+      got = s.fell.days.filter((x) => x.in != null && x.d >= k.first && (r ? x.d < r.first : x.d <= k.last)),
       sum = got.reduce((t, x) => t + x.in, 0),
       ticks = Array.from({ length: Math.floor(max / stepOf(max)) + 1 }, (_, i) => i * stepOf(max)),
       notes = [];
@@ -1393,19 +1424,20 @@
       notes.push(
         `${x.first === x.last ? md(x.first) : `${md(x.first)}–${num(x.last)}`}, the added part: most likely ${g(x.ml)}", ${g(x.lo)}–${g(x.hi)}"`,
       );
-    if (k.alone) notes.push(`${wd(k.alone.day)}'s report alone: most likely ${g(k.alone.ml)}", ${g(k.alone.lo)}–${g(k.alone.hi)}"`);
+    if (k.part) notes.push(`We called ${g(k.part.ml)}" for ${md(k.part.first)}–${num(k.part.last)} before the storm started`);
+    if (v.alone) notes.push(`${wd(v.alone.day)}'s report alone: most likely ${g(v.alone.ml)}", ${g(v.alone.lo)}–${g(v.alone.hi)}"`);
     if (s.fell.also) {
       const own = s.fell.also.days.filter((x) => x.in != null && x.d >= k.first && x.d <= k.last);
       notes.push(
         `One forecast for both. ${own.length ? `Snowbird has reported ${g(own.reduce((t, x) => t + x.in, 0))}" so far. ` : ""}The two usually end within an inch or so of each other; about one 6" morning in five they differ by 3" or more, either way`,
       );
     }
-    if (mark && (k.band || [0, k.hi])[1] >= mark.notable) notes.push(`${g(mark.notable)}" or more would be a notable ${span}-day storm here`);
+    if (mark && (v.band || [0, v.hi])[1] + (r ? sum : 0) >= mark.notable) notes.push(`${g(mark.notable)}" or more would be a notable ${span}-day storm here`);
     const falls = D.timing
-      .filter((t) => t.site === c && t.day >= k.first && t.day <= k.last)
+      .filter((t) => t.site === c && t.day >= v.first && t.day <= v.last)
       .map((t) => {
         const part = ["before first chair", "lifts running", "after close"].map((n, i) => `<div><b>${g(t.inches[i])}"</b>${n}</div>`);
-        const all = k.first === k.last ? k.ml : k.alone?.day === t.day ? k.alone.ml : null,
+        const all = v.first === v.last ? v.ml : v.alone?.day === t.day ? v.alone.ml : null,
           since =
             t.report == null
               ? ""
@@ -1416,12 +1448,12 @@
       })
       .join("");
     return `<article class="sr"><div class="who"><h3>${esc(both(s))}</h3><small>${esc(s.fell.stake)}, ${s.fell.about ? "about " : ""}${s.fell.ft.toLocaleString("en-US")} ft</small></div>
-    <div class="num"><b>${g(k.ml)}"</b>${trend(k)}</div>
-    <p class="cap total">Storm total, ${esc(k.head)}</p>
-    <div class="plot" role="img" aria-label="Storm total, range ${g(k.lo)} to ${g(k.hi)} inches, most likely ${g(k.ml)}, on a scale of 0 to ${max}">${ticks.map((t) => `<i class="tick" style="left:${p(t)}%"></i><em style="left:${p(t)}%">${t}"</em>`).join("")}<i class="w" style="left:${p(k.lo)}%;width:${p(k.hi) - p(k.lo)}%"></i>${k.band ? `<i class="b" style="left:${p(k.band[0])}%;width:${p(k.band[1]) - p(k.band[0])}%"></i>` : ""}<i class="m" style="left:${p(k.ml)}%"></i>${got.length ? `<i class="got" style="width:${p(sum)}%"></i>` : ""}</div>
-    <dl class="facts"><div><dt>Likely</dt><dd>${k.band ? `${g(k.band[0])}–${g(k.band[1])}"` : "–"}</dd></div><div><dt>Possible</dt><dd>${g(k.lo)}–${g(k.hi)}"</dd></div>${got.length ? `<div class="so"><dt>So far</dt><dd>${g(sum)}" <small>${got.length} of ${n} reports</small></dd></div>` : ""}</dl>
-    <div class="odds">${k.odds.map(([t, q]) => `<div style="--p:${q * 100}%"><b>${t}"+</b>${Math.round(q * 100)}%</div>`).join("")}</div>
-    ${whenItFalls(k, all)}
+    <div class="num"><b>${g(v.ml)}"</b>${r ? `<span class="more">more</span>` : k.part ? "" : trend(k)}</div>
+    <p class="cap total">${r ? `Still to come, through ${longDay(r.last)} morning's report<small>${soFar(k, got, sum)}</small>` : `${title}, ${esc(k.head)}`}</p>
+    <div class="plot" role="img" aria-label="${r ? "Still to come" : title}, range ${g(v.lo)} to ${g(v.hi)} inches, most likely ${g(v.ml)}, on a scale of 0 to ${max}">${ticks.map((t) => `<i class="tick" style="left:${p(t)}%"></i><em style="left:${p(t)}%">${t}"</em>`).join("")}<i class="w" style="left:${p(v.lo)}%;width:${p(v.hi) - p(v.lo)}%"></i>${v.band ? `<i class="b" style="left:${p(v.band[0])}%;width:${p(v.band[1]) - p(v.band[0])}%"></i>` : ""}<i class="m" style="left:${p(v.ml)}%"></i>${got.length && !r ? `<i class="got" style="width:${p(sum)}%"></i>` : ""}</div>
+    <dl class="facts"><div><dt>Likely</dt><dd>${v.band ? `${g(v.band[0])}–${g(v.band[1])}"` : "–"}</dd></div><div><dt>Possible</dt><dd>${g(v.lo)}–${g(v.hi)}"</dd></div>${got.length && !r ? `<div class="so"><dt>So far</dt><dd>${g(sum)}" <small>${got.length} of ${n} reports</small></dd></div>` : ""}</dl>
+    <div class="odds">${v.odds.map(([t, q]) => `<div style="--p:${q * 100}%"><b>${t}"+</b>${Math.round(q * 100)}%</div>`).join("")}</div>
+    ${whenItFalls(v, all)}
     ${falls}${notes.length ? `<p class="wide small">${esc(notes.join(". "))}.</p>` : ""}</article>`;
   }
   const regionOf = (c) => Object.keys(D.regions).find((r) => D.regions[r].sites.includes(c));
@@ -1529,6 +1561,7 @@
       sites = R.sites.filter((x) => x !== "GTFM");
     /* A storm with every report in moves down to "How our last calls did". */
     const over = (x, k) =>
+      !k.rest &&
       k.last <= asOf() &&
       D.sites[x].fell.days.filter((y) => y.in != null && y.d >= k.first && y.d <= k.last).length > (day(k.last) - day(k.first)) / 864e5;
     const cards = sites
@@ -1537,7 +1570,7 @@
     /* One group per storm window, biggest first, all on one scale so their lengths compare. */
     const storms = [];
     for (const [x, k] of cards) {
-      const id = k.first + k.last;
+      const id = k.first + k.last + (k.rest ? k.rest.first + k.rest.last : "");
       (storms.find((q) => q.id === id) || storms[storms.push({ id, k, list: [] }) - 1]).list.push([x, k]);
     }
     /* Once an update has written this state's page, it stands right under our numbers; the old brief's long text stays near the end. */
@@ -1563,9 +1596,10 @@
       cards.length
         ? storms
             .map(({ k, list }) => {
-              const max = topOf(Math.max(...list.map(([x, y]) => y.hi)));
-              const old = list.every(([, y]) => y.issued !== D.issued) ? `, ${wd(k.issued)}'s call, storm under way` : "";
-              return `<h2 class="storm">${esc(k.head)} <small>${esc(k.dates)}${old}</small></h2><div class="rows">${list.map(([x, y]) => row(x, y, max, cards.map(([, z]) => z))).join("")}</div>`;
+              const max = topOf(Math.max(...list.map(([x, y]) => toCome(y).hi)));
+              const of = list.every(([, y]) => toCome(y).issued !== D.issued) ? `, ${wd(toCome(k).issued)}'s call` : "",
+                old = of || k.rest ? `${of}, storm under way` : "";
+              return `<h2 class="storm">${esc(k.head)} <small>${esc(k.dates)}${old}</small></h2><div class="rows">${list.map(([x, y]) => row(x, y, max, cards.map(([, z]) => toCome(z)))).join("")}</div>`;
             })
             .join("") +
           `<p class="small" style="margin-top:12px">Our forecast, from the ${paper()} of ${wd(D.issued)} ${md(D.issued)} unless the heading names an earlier day. Pink line: most likely. Solid bar: likely. Faint bar: possible. Green line: reported so far. Each storm has its own scale. Odds are estimates.${cards.some(([, k]) => k.split) ? " Boxes: our total, split by when NBM and the NWS have it falling. Day is " + dayHours(cards[0][1].first) + ". On six past winters, an older NBM had a storm's snowiest day (day and night together) right 6 or 7 times in 10, up to 4 days out; guessing gets about 5. Longer storms are harder, and farther out is untested. Once a storm has started, the boxes show only what the reports don't hold yet." : ""}</p>`
@@ -1621,7 +1655,7 @@
     const wins = [
       ...new Map(
         sites
-          .flatMap((s) => s.calls)
+          .flatMap((s) => s.calls.map(toCome))
           .filter((k) => k.first >= f[0] && k.last <= f.at(-1))
           .map((k) => [k.first + k.last, k]),
       ).values(),
@@ -1642,7 +1676,7 @@
         const list = D.runList.snow || [D.snow[r].run];
         el.querySelector(".when").innerHTML =
           `<b>New snow, in inches<small>NBM (National Blend of Models)</small><small>${zrun(list[run])} run</small></b><b>${n > 1 ? `${wd(a)} to ${wd(b)} morning reports` : `${wd(a)} morning report`}<small>5 am ${md(plus(a, -1))} to 5 am ${md(b)}</small></b>`;
-        const ours = Object.fromEntries(sites.flatMap((s) => s.calls.filter((k) => k.first === a && k.last === b).map((k) => [s.code, k])));
+        const ours = Object.fromEntries(sites.flatMap((s) => s.calls.map(toCome).filter((k) => k.first === a && k.last === b).map((k) => [s.code, k])));
         /* The tables don't wait for the map, so a browser that can't draw it still has them. */
         el.querySelector("#same").innerHTML = sameMornings(sites, ours, a, b, run);
         el.querySelector("#byrun").innerHTML = byRun(sites, a, b);
@@ -1731,7 +1765,7 @@
     /* Our number for these mornings. Whole calls inside them count as written. Mornings we wrote nothing for get the middle of the
        models (the first one here, normally NBM, if fewer than three have the day), marked as such, so the column is never blank and never passes a model off as our call. */
     const mine = (s) => {
-      const calls = s.calls.filter((k) => k.first >= a && k.last <= b),
+      const calls = s.calls.map(toCome).filter((k) => k.first >= a && k.last <= b),
         rest = s.mornings.filter((m) => m.d >= a && m.d <= b && !calls.some((k) => k.first <= m.d && m.d <= k.last)),
         fill = rest
           .map((m) =>
@@ -1754,6 +1788,7 @@
         .sort((p, q) => q.nbm - p.nbm),
       split = sites.flatMap((s) =>
         s.calls
+          .map(toCome)
           .filter((k) => k.first <= b && k.last >= a && (k.first < a || k.last > b))
           .map((k) => `Our ${g(k.ml)}" for ${both(s)} is for ${md(k.first)}–${num(k.last)}`),
       ),
