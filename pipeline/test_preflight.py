@@ -266,6 +266,19 @@ def test_reported():
     one("result 'ok'", ("live/reported_check.csv", None, "2026-12-23,2026-12-23,copper,7,x,7,ok,m/scan,\n"))
 
 
+def test_a_base_that_jumped():
+    n, _ = last(R)
+    rows = "2026-12-22,winterpark,0,reported,36,20,05:30,2026-12-22,,report,,\n2026-12-23,winterpark,{},reported,{},20,05:30,2026-12-23,,report,,\n"
+    one("base went from 36 to 50", (R, None, rows.format(0, 50)), n=n + 2)
+    for snow, base in ((0, 42), (14, 50), (0, ""), ("", 50), (0, 20)):
+        assert run((R, None, rows.format(snow, base))) == [], (snow, base)
+    fixed = rows.format(0, 50) + rows.format(0, "").split("\n")[1] + "\n"
+    assert run((R, None, fixed)) == []                                                                  # an appended correction clears it
+    sure = rows.format(0, 50) + "2026-12-23,winterpark,0,reported,50,20,05:30,2026-12-23,base confirmed on the resort's page,report,,\n"
+    assert run((R, None, sure)) == []                                                                   # and so does one that says the base is right
+    assert run((R, None, rows.format(0, 50)), now=NOW + dt.timedelta(1)) == []                          # and no later run is red over it
+
+
 def test_experts_and_overview():
     n, row = last(X)
     one("fields, want 24", (X, None, row + ",x\n"), n=n + 1)            # the row rules themselves: test_experts_log.py

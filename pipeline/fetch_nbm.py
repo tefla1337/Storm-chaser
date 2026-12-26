@@ -32,7 +32,9 @@ rather than summing what's there (audit F-11, Dec 13 2026). Run status goes into
 manifest.json ("nbm"), and a failed fetch leaves the previous page in place with its own fetch time.
 
 Columns whose values are all missing (e.g. freezing level, if Open-Meteo doesn't carry it for NBM)
-are dropped from the table. Runs every time the workflow runs; NBM updates hourly.
+are dropped from the table. Runs every time the workflow runs; NBM updates hourly. A check that lands within SETTLE_MIN of
+a new run, or while one comes in, is stored with "run_doubt" and says so on the page: its numbers could be the run before's. It never
+waits, since a run is the newest for only about an hour and the big day watch needs the 06z one.
 """
 import datetime as dt
 import json
@@ -68,10 +70,25 @@ def get_json(url, tries=3, timeout=120):
     return None
 
 
+# "To ensure all API calls use the most recent data, please wait 10 minutes after the availability time"
+# (open-meteo.com/en/docs/model-updates)
+SETTLE_MIN = 10
+
+
 def model_run(model):
-    meta = get_json(f"{API}/data/{model}/static/meta.json", tries=1)
-    t = (meta or {}).get("last_run_initialisation_time")
-    return dt.datetime.fromtimestamp(t, dt.timezone.utc) if t else None
+    """(run, when Open-Meteo made it available), each None if unknown."""
+    meta = get_json(f"{API}/data/{model}/static/meta.json", tries=1) or {}
+    return tuple(dt.datetime.fromtimestamp(t, dt.timezone.utc) if t else None
+                 for t in (meta.get("last_run_initialisation_time"), meta.get("last_run_availability_time")))
+
+
+def unsettled(run, ready, now, before=None):
+    """Why the numbers may not be this run's, or "" if they should be."""
+    if run and before and run != before:
+        return f"the run changed from {before:%d %HZ} to {run:%d %HZ} during the fetch"
+    if run and ready and now - ready < dt.timedelta(minutes=SETTLE_MIN):
+        return f"the {run:%d %HZ} run was made available at {ready:%H:%MZ}, under {SETTLE_MIN} min before"
+    return ""
 
 
 def point_of(site):
@@ -182,13 +199,14 @@ def gauge_line(site, r):
     return f"{head} ({site['lat']}, {site['lon']}; cell {g['grid_elev_ft']:,} ft), 24 h to 6 am, water/snow in: " + " · ".join(cells)
 
 
-def render(cfg, sites, results, run, fetched):
+def render(cfg, sites, results, run, fetched, doubt=""):
     lines = [
         "# NBM by site (generated)",
         "",
         f"National Blend of Models via Open-Meteo (`{cfg['model']}`), 2.5 km, deterministic. "
         f"Run: {run.strftime('%Y-%m-%d %H:%MZ') if run else 'unknown'}; fetched "
         f"{fetched.astimezone(MT).strftime('%a %m/%d %H:%M MT')}.",
+        *([f"**The numbers may be from the run before or after the one named: {doubt}.**"] if doubt else []),
         "Rows are ski mornings: **24 h to 6 am MT** (overnight + previous day), then **lift hours** "
         "(6 am-4 pm). Snow uses the NBM's own snow ratio; water and snow are separate fields. "
         "No spread: this is the baseline, not the range.",
@@ -267,7 +285,8 @@ def main():
     cfg = cfg_all["nbm"]
     sites = cfg_all["sites"]
     now = dt.datetime.now(dt.timezone.utc)
-    run = model_run(cfg["model"])
+    run, ready = model_run(cfg["model"])
+    doubt = unsettled(run, ready, now)
     results = {}
     for s in sites:
         d = fetch(s, cfg)
@@ -282,6 +301,11 @@ def main():
             d = fetch(s, cfg, plume_point(s), tries=1, timeout=20)
             results[s["code"]]["gauge_check"] = stored(d, now, cfg, plume_point(s), run) if d else None
             print(f"  NBM {s['code']} gauge check at {s['name']}: {'ok' if d else 'no data'}")
+    # Again after the fetch: the run may have turned over on the way. An unanswered second look leaves the first one's.
+    after, ready = model_run(cfg["model"]) if results else (None, None)
+    doubt = unsettled(after, ready, now, run) or doubt
+    if doubt:
+        print(f"NBM: the numbers may not be the named run's: {doubt}")
     missing = [s["code"] for s in sites if s["code"] not in results]
     set_status(root, {"status": "ok" if results else "failed", "run": run.isoformat() if run else None,
                       "attempted": now.isoformat(timespec="minutes"),
@@ -291,12 +315,12 @@ def main():
         print("NBM: nothing fetched; leaving the previous latest/nbm.md in place")
         return
     (root / "latest").mkdir(parents=True, exist_ok=True)
-    (root / "latest" / "nbm.md").write_text(render(cfg, sites, results, run, now))  # render ignores hourly_water
+    (root / "latest" / "nbm.md").write_text(render(cfg, sites, results, run, now, doubt))  # render ignores hourly_water
     rdir = root / "runs" / "nbm"
     rdir.mkdir(parents=True, exist_ok=True)
     stamp = now.strftime("%Y%m%d%H%M")
     (rdir / f"{stamp}.json").write_text(json.dumps(
-        {"run": run.isoformat() if run else None, "fetched": now.isoformat(), "sites": results},
+        {"run": run.isoformat() if run else None, "fetched": now.isoformat(), **({"run_doubt": doubt} if doubt else {}), "sites": results},
         separators=(",", ":")))
     cutoff = (now - dt.timedelta(days=cfg_all.get("keep_days", 7))).strftime("%Y%m%d%H%M")
     for f in rdir.glob("*.json"):
