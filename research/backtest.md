@@ -4028,9 +4028,8 @@ So **the chart's first 84 hours already hold this**; it matters for water taken 
 
 ## Is the newest European run closer than the average of the last three? (PLAN §32; Dec 26 2026)
 
-**For Aybars: no, and it matters when a run 6 to 8 days out suddenly gets bigger. Don't raise your hopes on that one run.** The average of the last three runs was closer at every range tested: 8% closer 6 to 8 days out, 3 to 4% inside 4 days, which is too little to change a reading.
-After a big jump 6 to 8 days out the average is the better number to go by. That comes from the jumps up. When the newest run dropped, it was the closer one more often than not.
-All of this is with each gauge's own correction. On the grid's raw numbers, which the app shows, the average still leads, by less (5% at 6 to 8 days, 1 to 2% nearer in).
+**For Aybars: no. A new European run is one more vote, not better news than the last two.** The average of the last three runs was a little closer than the newest at every range tested: 3 to 4% inside 4 days, 8% at 6 to 8 days. The ensemble's average did better than both at 6 to 8 days, so it stays the first thing to read there.
+**No new rule comes out of it.** Those numbers have each gauge's own correction. On the grid's raw water, which the app's Total snow map is built on, the lead is 1, 2 and 5%, and after a big jump the newest run and the average come out about level.
 
 Two winters (2024-25, 2025-26), all 1,224 runs, none missing, water at six gauges. Below 0, the average was closer.
 
@@ -4066,7 +4065,7 @@ At 6 to 8 days the average is 27% closer, in both winters. With no factor the av
 | 3 to 4 | 0.42", 0.91", **0.62"** | 42% (13 to 73) | 0.91", 0.40", **0.51"** | 79% (45 to 112) |
 | 1 to 2 | 0.44", 0.90", **0.58"** | 31% (5 to 58) | 0.98", 0.47", **0.53"** | 87% (53 to 110) |
 
-So 6 to 8 days out a sudden rise has kept under half of itself. The other rows are wide: at 3 to 4 days both could be half. Big forecasts of any kind tend to run high, which lowers a rise's share and lifts a drop's; with the guard's line the shares move closer, 52 and 71% at 3 to 4 days, 36 and 49% at 6 to 8 (the reviewer's check).
+So 6 to 8 days out, with the correction, a sudden rise has kept under half of itself. The other rows are wide: at 3 to 4 days both could be half. Big forecasts of any kind tend to run high, which lowers a rise's share and lifts a drop's; with the guard's line the shares move closer, 52 and 71% at 3 to 4 days, 36 and 49% at 6 to 8 (the reviewer's check).
 
 **Beside, no verdict**
 - **By start hour,** against the one run before it: a new 12z run was 6% closer at 3 to 4 days (1 to 10%) and 9% at 6 to 8 (2 to 16%). For 00z, 06z and 18z the gain was -2 to +3%, every range across 0, so what they add is not decided. No start hour was tested against another.
@@ -4081,7 +4080,17 @@ So 6 to 8 days out a sudden rise has kept under half of itself. The other rows a
 
 **What it says about our own rules.** `playbook/model-trust.md` says of 4 to 6 days that "agreement and trend matter more than any number". This test doesn't settle that: days 5 and 6 were mostly outside its windows, and whether agreeing runs verify better was not asked.
 
-**Proposed to Aybars, one card for `playbook/model-trust.md`,** status `observed` (trial; two winters can't make it `working`): *The European single run jumps up 6 to 8 days out. Don't raise a storm on that run alone: go by the ensemble's average, or the average of the last three 00z and 12z runs. A drop: not settled, and the newest run has more often been right. Days 1 to 4: no rule; a jump there is not decided.*
-With it, one line under the app's Total snow map saying the same. It would have to earn its place on this winter's runs, since ECMWF's version is new.
+**The same jumps on the grid's raw water, which carries no correction** (*after the look;* same storms):
+
+| Days out | Rises: the two before, the newest, what fell | Miss, newest / average of three (difference, 95%) | Drops: the same | Miss |
+|---|---|---|---|---|
+| 6 to 8 | 0.19", 0.61", 0.60" | 0.46" / 0.43" (-0.03 to +0.09) | 0.58", 0.19", 0.71" | 0.55" / 0.49" (-0.02 to +0.14) |
+| 3 to 4 | 0.24", 0.51", 0.62" | 0.35" / 0.38" (-0.07 to +0.02) | 0.51", 0.22", 0.51" | 0.35" / 0.32" (-0.03 to +0.10) |
+| 1 to 2 | 0.26", 0.54", 0.58" | 0.37" / 0.36" (-0.06 to +0.07) | 0.54", 0.26", 0.53" | 0.35" / 0.32" (-0.03 to +0.09) |
+
+The two mistakes cancel: a rise overshoots, and the grid runs dry at these gauges. It held 44 to 53% of the gauge's water in Utah, 69 to 78% at Jackson, 61 to 65% in Colorado. So a rise on the map was, on average, about the right amount, for the wrong reason.
+
+**What is done with it: nothing changes.** A card ("don't raise a storm on one run that jumps up 6 to 8 days out") and a line under the Total snow map were drafted and dropped. The card would only repeat the lead-time table, which already reads that range from the ensembles; the line would be wrong for the numbers the map shows.
+**What would reopen it:** a winter of 50r1 runs on this page's rules, or a map that corrects the grid for its dryness, since then a rise would overshoot.
 
 Tables, the runs' hourly water, coverage and the check against ECMWF's own files: `research-data`, `newest-run/`. Scripts: `pipeline/run_archive.py`, `pipeline/run_score.py`.
