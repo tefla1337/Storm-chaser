@@ -1199,6 +1199,20 @@ def test_an_open_trip_window_has_both_cases():
         lone('MISS: "Ahead", Jan 2–3 · Jackson (Tier 2): WATCH says 3" for Winter Park', (S, BOTH_CASES, ' Winter Park gets 3".' + BOTH_CASES), files=files, pm=pm)
 
 
+def test_the_hold_out_sentence_is_not_a_stray_amount():
+    import hold_out as ho
+    scan = ('Past winters say hold out for a trip expected to bring about {}" in three mornings with two trips left, and counting from here about five of 20"+ usually come '
+            "at Alta or Jackson, though on real forecasts that patience hasn't clearly paid off.")                                              # SCAN.md, "Hold out for"
+    says = [scan.format(n) for n in (23, 14)] + [ho.sentence(bc.dt.date(2027, 1, 2), left) for left in (1, 2, 3)]
+    for files, pm in ((Q, False), (QPM, True)):
+        for say in says:
+            assert nobrief(files, (S, "Warm.", "Warm. " + say), pm=pm) == [], say
+    for say in says:                                                                                   # any other amount beside it is still asked about, and alone
+        for more in (say + ' Ours is about 14".', say[:-1] + ', and this one brings 14".', 'It brings 14" in three mornings. ' + say):
+            out = nobrief(Q, (S, "Warm.", "Warm. " + more))
+            assert len(out) == 1 and "WATCH's 14\" (Jackson): not a most likely" in out[0], (more, out)
+
+
 def test_a_state_left_out_of_a_two_state_trip():
     alta = NEW_YEAR.replace("Alta, or Jackson (Tier 1 heads-up).", "Alta (Tier 1): GO.")
     was = call_row() + call_row("Jackson", "JHRV")

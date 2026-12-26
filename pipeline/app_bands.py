@@ -209,10 +209,10 @@ def lean(rows):
 
 
 def summit(storm, name, start):
-    """The morning's 24 hours from storm.json, or None if it doesn't hold them all. Snowbird's wind stands for Alta and Snowbird."""
+    """The morning's 24 hours from storm.json, whose snow is the hour's ending at its time, or None if it doesn't hold them all. Snowbird's wind stands for Alta and Snowbird."""
     m = (storm or {}).get("maps", {}).get("snowbird" if name == "altabird" else name) or {}
     got = {h["t"]: h for h in m.get("hours", [])}
-    rows = [got.get(am.iso(start + dt.timedelta(hours=k))) for k in range(24)]
+    rows = [got.get(am.iso(start + dt.timedelta(hours=k))) for k in range(1, 25)]
     if not all(h and None not in (h["mph"], h["dir"], h["snow"]) for h in rows) or not sum(h["snow"] for h in rows):
         return None
     return [(h["mph"], h["dir"], h["snow"]) for h in rows]

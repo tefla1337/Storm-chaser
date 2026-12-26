@@ -20,7 +20,8 @@ live/overview.md and the newest file in live/updates/ instead (class Updates), a
 missing brief is a MISS as ever; from it on the file of that name is a standing note (brief_pointer.py), and only words written in it are a MISS. The last line printed names the edition. The app
 draws band, odds, picture and resort lines from the rows, so those checks ask for the rows; every check on rows, calls, files and roads stays.
 Run it after save_update.py: it also asks whether this update was saved, as the files now stand; after a fix run both again.
-From CASES_FROM an open Tier 1-2 window of "Ahead" carries the case for it and the case against it (cases); an amount in either is only ever by hand.
+From CASES_FROM an open Tier 1-2 window of "Ahead" carries the case for it and the case against it (cases); an amount in either is only ever by hand,
+and the ones hold_out.py's sentence prints, known by its words (HOLD_OUT), aren't asked about.
 From HOME_FROM one in Utah or Jackson names Colorado in a case when our own number there, on mornings it shares, is a real storm (home_storm).
 At both updates: a weekday that disagrees with its date (weekdays), and "deepest base of the winter" against live/reported.csv (deepest). Without a brief,
 an "our N"" in the overview's European and 15-day sections must be a row of ours (ours).
@@ -72,6 +73,9 @@ CHANGE = (r"\b(?:up|down|by|another|add(?:s|ed)?)\s+(?:about\s+|~)?$", r"\s*(?:(
 NOT_SNOW = (r"\bwater(?:\s+(?:of|is|at|near|about))?[:\s(~]*$",
             r"\s*(?:of\s+)?(?:liquid|water|SWE)\b(?!-|[\s:~]*(?:(?:of|is|at|near|about)\s+)?~?\d)|\s*(?:/|per\s|an?\s)\s*(?:hour|hr|h)\b")
 MOVED_FROM = (r"\bfrom\s+(?:about\s+)?~?$", r"\s*(?:→|->)")
+# The amounts of hold_out.py's own sentence (before, after), as it prints them or as SCAN.md words them for a case: known by the words, never by the inches
+HOLD_OUT = ((r"\bpast winters say (?:to )?hold out for a trip expected to bring (?:about )?~?$", r"\s+in three mornings\b"),
+            (r"\bholding out\b[^.]*\bgoing at the first $", r""))
 # and what makes one unclear, so never a MISS: words in its sentence for someone else's number, or not this forecast
 OTHERS = re.compile(r"\b(?:NWS|NBM|Blend|grids?|ensembles?|models?|OpenSnow|Joel|Sam|Evan|Alan|Seth|Jim|yesterday|reported|got|fell|fallen|bar|"
                     r"mark|base|short-range|HRRR|RRFS|NAM|GFS|ECMWF|Euro|European|American|Canadian|famil(?:y|ies)|(?<!lifts )runs?|\d+z|"
@@ -305,6 +309,8 @@ class Check:
                     continue
                 if re.search(NOT_SNOW[0], before, re.I) or re.match(NOT_SNOW[1], after, re.I) or (
                         b is None and (re.search(MOVED_FROM[0], before, re.I) or re.match(MOVED_FROM[1], after))):
+                    continue
+                if b is None and any(re.search(x, before, re.I) and re.match(y, after, re.I) for x, y in HOLD_OUT):
                     continue
                 at = re.match(rf"\s+(?:at|for|in)\s+(?:the\s+)?({name.pattern})", after)
                 named = [at.group(1)] if at else name.findall(before)[-1:] or list(home)

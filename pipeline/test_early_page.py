@@ -70,6 +70,16 @@ def test_an_alert_in_a_few_words():
     assert alert("", "2026-12-22T19:00Z", "2026-12-23T13:30Z")["what"] == "Winter weather advisory from 12 pm until 6:30 am Wed"
 
 
+def test_zones_with_their_own_amounts_keep_them():
+    a = {"event": "Winter Weather Advisory", "status": "Actual", "messageType": "Alert", "onset": "2026-12-22T01:00:00+00:00", "ends": "2026-12-23T00:00:00+00:00"}
+    text = lambda x, where: a | {"description": f"* WHAT...Snow. Additional snow accumulations {x} inches.\n\n* WHERE...{where}."}  # noqa: E731
+    by = {39.7209: text("between 5 and 10", "Foothills"), 39.80: text("of 3 to 9", "Mountains"), 39.68: text("of 3 to 9", "The Divide")}
+    got = ep.alerts(None, NOW, True, lambda lat, lon: [by[lat]] if lat in by else [])["list"]
+    assert [(x["where"], x["more"]) for x in got] == [("Eisenhower Tunnel, Berthoud Pass", '3–9" more'), ("Floyd Hill", '5–10" more')] or \
+        [(x["where"], x["more"]) for x in got] == [("Floyd Hill", '5–10" more'), ("Eisenhower Tunnel, Berthoud Pass", '3–9" more')], got
+    assert {x["what"] for x in got} == {"Winter weather advisory until 5 pm"}
+
+
 def make(d, **skip):
     put = lambda n, x: n in skip or ep.put(d / f"{n}.json", x)  # noqa: E731
     put("gauges", {"to": "3 am", "in": {"CABTP": 4, "CO070": 5, "SCEC2": None}})

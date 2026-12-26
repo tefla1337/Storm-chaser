@@ -108,9 +108,11 @@ def test_lean():
 
 
 def test_summit_wind_only_when_it_holds_the_whole_morning():
-    hours = [{"t": ab.am.iso(T(25, 12) + dt.timedelta(hours=k)), "mph": 20, "dir": 270, "snow": .1} for k in range(24)]
+    hours = [{"t": ab.am.iso(T(25, 12) + dt.timedelta(hours=k)), "mph": 20, "dir": 270, "snow": .1} for k in range(1, 25)]
     storm = {"maps": {"snowbird": {"hours": hours}}}
     assert len(ab.summit(storm, "altabird", T(25, 12))) == 24 and ab.summit(storm, "jackson", T(25, 12)) is None and ab.summit(None, "jackson", T(25, 12)) is None
+    early = [{"t": ab.am.iso(T(25, 12)), "mph": 40, "dir": 90, "snow": 9}, *hours]      # the hour that ends as the morning begins
+    assert ab.summit({"maps": {"jackson": {"hours": early}}}, "jackson", T(25, 12)) == [(20, 270, .1)] * 24
     dry = {"maps": {"jackson": {"hours": [{**h, "snow": 0} for h in hours]}}}
     assert ab.summit(dry, "jackson", T(25, 12)) is None                     # nothing to time it by: ECMWF's turn
     hours[5]["snow"] = None
