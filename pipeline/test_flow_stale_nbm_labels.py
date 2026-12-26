@@ -5,6 +5,7 @@ Run from anywhere: python3 pipeline/test_flow_stale_nbm_labels.py   (exits 1 on 
 1. latest/nbm.md says that Lo/Hi, Max gust (and water, snow, frz lvl) are the 24 h ending 6 am, not the named day.
 2. fetch_flow asks for past data when a run started before 00 UTC today (AIGEFS stuck Dec 19-21 2026), and
    flags a model whose newest stored run is too old, in the manifest and on summary.md / trend.md.
+3. A run whose numbers may belong to another run waits (ensembles) or is marked (NBM), never without saying so.
 Dates are built from the real clock or a fixed `now` passed in, so nothing ages out."""
 import contextlib
 import datetime as dt
@@ -149,5 +150,84 @@ with tempfile.TemporaryDirectory() as tmp:
     check(man["stale_runs"] == [], "flow every model current: stale_runs is empty")
     check("Stale run" not in (root / "latest" / "summary.md").read_text()
           and "Stale run" not in (root / "latest" / "trend.md").read_text(), "flow no warning line when current")
+
+# ---------- 3. runs saved under a label their numbers don't belong to (Dec 26 2026) ----------
+def day(hours, water, wet=0.5):
+    return {"hours": hours, "water_in": water, "p_wet": wet}
+
+
+cell = lambda h: ff.family_cell({"ecmwf_ifs025_ensemble": {"sites": {"CLN": {"days": {"d": day(24, [0.1, 0.3, 0.5])}}}},  # noqa: E731
+                                 "ncep_gefs05": {"sites": {"CLN": {"days": {"d": day(h, [0.0, 0.1, 0.2])}}}}}, "CLN", "d")
+check(cell(19) == "–" and "IFS wetter" in cell(24) and "IFS wetter" in cell(23), "flow family cell needs a whole day from both (23 h in March)")
+
+with tempfile.TemporaryDirectory() as tmp:
+    root, clock, says = pathlib.Path(tmp), [dt.datetime.now(dt.timezone.utc)], []
+    base = clock[0].replace(hour=0, minute=0, second=0, microsecond=0)
+
+    class Clock(dt.datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return clock[0]
+
+    def check_at(h, run_h, mm):
+        """One flow check h hours after base, with Open-Meteo naming base + run_h and `mm` of water an hour."""
+        clock[0], inits = base + dt.timedelta(hours=h), {AIGEFS: base + dt.timedelta(hours=run_h)}
+
+        def water(site, ms, days, past_days=0):
+            d = site_data(site, ms, days, past_days + 1)
+            for k in d["hourly"]:
+                if k.startswith("precipitation"):
+                    d["hourly"][k] = [mm] * len(d["hourly"][k])
+            return d
+        ff.model_meta, ff.fetch_site = (lambda mid: (inits.get(mid), None)), water
+        ff.model_run = inits.get
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            ff.main()
+        says.append(out.getvalue())
+        return sorted(int((dt.datetime.strptime(f.stem + "+0000", "%Y%m%d%H%z") - base).total_seconds() // 3600)
+                      for f in (root / "runs" / AIGEFS).glob("*.json"))
+
+    real, ff.dt.datetime = ff.dt.datetime, Clock
+    sys.argv = ["fetch_flow.py", str(HERE / "flow.json"), str(root)]
+    try:
+        check(check_at(6, 0, 0.5) == [0], "flow the first run is stored")
+        check(check_at(12, 6, 0.5) == [0] and "not stored yet: water is the same" in says[-1], "flow a new run with the old run's water waits, and says so")
+        check(json.loads((root / "manifest.json").read_text())["flow_waiting"][AIGEFS]["run"] == f"{base + dt.timedelta(hours=6):%Y%m%d%H}", "flow the wait is in the manifest")
+        check(check_at(13, 6, 0.7) == [0, 6], "flow it is stored once its water is new")
+        check(check_at(18, 12, 0.7) == [0, 6] and check_at(20, 12, 0.7) == [0, 6, 12] and "waited 2 h" in says[-1], "flow a repeat is stored anyway after 2 h")
+        check(check_at(24, 18, 0.0) == [0, 6, 12, 18] and check_at(30, 24, 0.0) == [0, 6, 12, 18, 24], "flow a dry pattern never waits")
+        (root / "runs" / AIGEFS / f"{base + dt.timedelta(hours=6):%Y%m%d%H}.json").unlink()
+        check(check_at(31, 6, 0.9) == [0, 12, 18, 24] and "is already stored; retry next check" in says[-1], "flow a run older than the newest stored is not stored")
+    finally:
+        ff.dt.datetime = real
+
+    # NBM: a label not yet settled before the fetch, or changed after it, is said
+    fn.time.sleep = lambda s: None
+    sys.argv = ["fetch_nbm.py", str(HERE / "flow.json"), str(root)]
+    now = dt.datetime.now(dt.timezone.utc)
+    hour = now.replace(minute=0, second=0, microsecond=0)
+
+    def nbm(ages):
+        """One NBM check; ages: (run hours ago, available minutes ago) at each look at the metadata."""
+        looks = iter(ages)
+
+        def answer(url, *a, **k):
+            if "meta.json" in url:
+                h, m = next(looks)
+                return {"last_run_initialisation_time": (hour - dt.timedelta(hours=h)).timestamp(),
+                        "last_run_availability_time": (now - dt.timedelta(minutes=m)).timestamp()}
+            return {"elevation": 3000, "hourly": {"time": times, **{v: [0.0] * len(times) for v in fn.VARS}}}
+        fn.get_json, out = answer, io.StringIO()
+        with contextlib.redirect_stdout(out):
+            fn.main()
+        return sorted((root / "runs" / "nbm").glob("*.json")), out.getvalue()
+
+    for name, ages, why in (("a run made available 3 min ago", [(1, 3), (1, 3)], "under 10 min before"), ("a run that changed during the fetch", [(2, 65), (1, 0)], "changed from")):
+        files, said = nbm(ages)
+        check(len(files) == 1 and why in said and why in json.loads(files[0].read_text())["run_doubt"]
+              and "may be from the run before or after" in (root / "latest/nbm.md").read_text(), f"NBM {name} is stored, and the doubt is in the file and on the page")
+    files, said = nbm([(1, 20), (1, 20)])
+    check("run_doubt" not in json.loads(files[-1].read_text()) and "may be from" not in (root / "latest/nbm.md").read_text(), "NBM a settled run is stored with no doubt")
 
 print("all checks passed")
