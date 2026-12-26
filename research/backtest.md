@@ -4860,6 +4860,8 @@ Calls of 6"+ first due 4 to 8 mornings out, 2 or 3 mornings, with the rule's own
 
 Over the six recent winters the usual step at Alta was 2" up, 0 to 4" in most calls. Jan 2 and 3 is one of the larger ones, because the chart's European is far wetter than Utah's.
 
+**How it would run live** (`big_odds.py live`, after the result). The chart's saved runs hold no temperature, so it is read back from their snow ratio. That way half as many storms count as warm (7% of calls against 13%) and the marks hold: odds score 3.3% lower (-1.4 to 7.3), average miss 7.33" against 7.32", 10% over the top, 14% under the bottom. **A storm near -7 C can change sides from one run to the next:** 3% of runs a day apart do, and then our number moves 4" at the median (one in ten by 9" or more) where today's moves 2". On all runs it moves 2" either way.
+
 **What could still be wrong.** The recent winters have been read several times. The older ones stand on one model's five members and one level set on other winters, and the check in part 3 uses a stand-in for the chart at Alta, as no older chart exists. The storm's temperature comes from the model in the test; live it has to be read from the chart's runs. A real call moves off its start for NBM and the experts, and that isn't graded here.
 
 It bears on the card "Alta's start, January to April", which the chart's start would replace except in warm storms. Tables: `research-data`, `our-start/big-odds.md` and `big-odds-after.md`; the older winters' temperatures are in `our-start/older/`. Scripts: `research/big_odds.py`, `pipeline/test_big_odds.py`.
