@@ -4101,7 +4101,7 @@ Tables, the runs' hourly water, coverage and the check against ECMWF's own files
 On your open dates every one of the last 22 winters still had at least two trips of 20"+ to come in mid-January and in early February, so a decent storm passed up that early was never the last chance. How snowy the winter has been so far showed no help; go by the date and the chases left.
 **How sure:** when a storm's size is known, this clearly beat taking the first 20" trip, on 21 older winters that had no part in making it (its bars then sit higher, 32" at New Year's). When the size is only a forecast, how much of that is left isn't settled: little or none in simulations, depending on how the forecast misses are made up, and a lead in six winters of real forecasts that comes from three of them. No single number to go at came out of this either.
 **Tested since on 18 more winters of real forecasts** (last section, PLAN §37): with two chases 2.8 inches of worth a winter ahead of going at the first 20", not shown.
-**Nothing changes by itself.** One proposal, at the end; Aybars took it on Dec 26.
+**Nothing changes by itself.** One proposal, at the end; Aybars took it on Dec 25.
 
 Rules were fixed before any result (0ed2a85, revised after review in 33ca344; the older winters' part in 51c57c8, after the first result and before the second). Snow at Alta's Collins stake and Jackson's Rendezvous Bowl. A trip is three report mornings in a row. Its worth is the inches above 12, so a 30" trip counts 18, and the tables add up all the chases of a winter.
 **Expected** means the average of the European and American ensembles three days ahead, at the place's own snow factor, trimmed for how far such calls ran high (about 2" + 0.84 × the call).
@@ -4180,7 +4180,7 @@ The older winters had as many trips to come: with every date open, 4.7 of 20"+ f
 
 **A count from another thread, checked:** Alta did not get 24" in four days "about 8 times a winter". As separate storms (the best four mornings, nothing bigger within six days) it was 4 to 8 a winter over the last seven, 5.4 on average; the reviewer's ways of separating storms gave 4.9 to 7.3. That each of those winters had two or more at 12 to 1 or lighter after Jan 3 holds.
 
-**Proposal (Aybars: yes, as one sentence, Dec 26).** At WATCH or higher for a Tier 1 or 2 trip to Utah or Jackson, the rarity talk gains one sentence from the table in part 7: what a trip has had to be expected to bring from that date with the chases left, beside what the two ensembles' trimmed average expects (that is what the table was made from, not our own number), and how many 20"+ trips are usually still to come.
+**Proposal (Aybars: yes, as one sentence, Dec 25).** At WATCH or higher for a Tier 1 or 2 trip to Utah or Jackson, the rarity talk gains one sentence from the table in part 7: what a trip has had to be expected to bring from that date with the chases left, beside what the two ensembles' trimmed average expects (that is what the table was made from, not our own number), and how many 20"+ trips are usually still to come.
 It is a number to talk with, never a pass mark (`DECISIONS.md`, Dec 17), said with the note that on forecasts its edge isn't settled (18 more winters: 2.8 inches of worth a winter ahead, not shown). The rarity marks stay, and a smaller storm that looks better on quality, timing or open terrain can still be the one.
 
 Tables and the script of the closer look: `research-data`, `chase-bar/`. Scripts: `research/chase_bar.py`, `pipeline/test_chase_bar.py`.

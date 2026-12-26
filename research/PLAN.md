@@ -3258,7 +3258,7 @@ Beside it, no verdict: the two sets of winters apart, and a quarter bigger or mo
 
 **What a result can do**
 - **Question 1:** a reading other than "Not decided" or "Counts only" may be offered to Aybars as one sentence for such a pair at WATCH or higher, with its count, and only for places that were the later storm in ten cases or more: "at that place, within a day of that date". If the 18 winters and the six point opposite ways, the sentence says so. Else the counts go on the page only.
-- **Question 2,** on §35's "hold out for" number, which Aybars took on Dec 26 as one sentence at WATCH or higher: *beats* takes away "its edge on forecasts isn't settled" and puts the result there; *beats, but thinly* and *not shown* keep the caveat, with this result in it; *does worse*, thinly or not, withdraws the number, leaves the still-to-come counts, and Aybars is told.
+- **Question 2,** on §35's "hold out for" number, which Aybars took on Dec 25 as one sentence at WATCH or higher: *beats* takes away "its edge on forecasts isn't settled" and puts the result there; *beats, but thinly* and *not shown* keep the caveat, with this result in it; *does worse*, thinly or not, withdraws the number, leaves the still-to-come counts, and Aybars is told.
 - **Question 3:** no change by itself; it goes to the threads that own the update's words and the app as background. No storm gets a "chance it's the season's best" (Dec 11), and no number becomes a pass mark (Dec 17).
 
 **What it can see** (`tries`: 60 sets of 18 invented winters a line, calls trimmed like the real ones).
