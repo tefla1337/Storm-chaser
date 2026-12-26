@@ -3417,6 +3417,81 @@ The marks in part 2 were eased twice after trials like this one (first: no resor
 
 **Order of work.** (1) `research/west_correction.py`: `checks` and `tries`, no report read; tests on invented data in `pipeline/test_west_correction.py`. (2) Rules and script reviewed on another model. (3) `score --reviewed`, once, where the private files are. (4) Reading in `research/backtest.md`; the map or its fallback as a proposal.
 
+## 41. Should our snow number at Alta and Jackson start from the 15-day chart's corrected numbers instead of Utah's lines? (rules fixed Dec 26 2026, revised the same night after review, before any of these forecasts was set beside a snow report)
+**Why (Aybars, Dec 26, on corrected and uncorrected numbers side by side: it "gets to the point of everything becoming a little silly").** For January 2 and 3 at Alta, from the 12z 12/25 runs, the app's 15-day chart says 24.3" (European) and 12.8" (American), and the Utah Snow Ensemble 15.1" and 11.3". Our own call of 14" starts from the second pair.
+Both pairs come from the same two models. The chart multiplies their water up to what the gauges measure; Utah's charts don't. If our call can start from the chart's pair without losing anything, the app and the brief can carry one set of numbers for those two models. **Gate:** the number a storm total at Alta or Jackson starts from, 3 to 9 mornings out.
+Next use: New Year's, if the answer is reviewed in time. Nothing changes without Aybars's yes.
+
+**Seen before the rules were fixed.** These six winters are not fresh.
+- §22 read the same winters at the Collins stake: the chart's *water* at one ratio, 12 to 1, had 44% of reports above its middle and missed by 7.7"; Utah's rebuilt middle, 57% and 7.6". Of raises on Utah's middle, the smallest miss was at 1.22 with each day's ratio (1.28 from January, 1.03 before); the tenth now used from January missed by 7.14" against 7.48".
+- §§21, 23 and 24 made the chart's corrections, partly on these winters: water factors on 2023-24 to 2025-26, the 10% off at Alta on five of the six.
+- From forecasts alone (`counts`): the chart's start is 1.21 times today's at Alta (middle half of totals 1.14 to 1.29) and 0.92 times at Jackson. Our own logged calls in the card's windows since December 14 (`live/forecasts.csv`, `system` rows, each beside that morning's or midday's Utah run): nine at Alta sat 0.74 to 1.17 times Utah's middle, about 1.0 on average, and eight at Jackson 0.90 to 1.36. So the later steps have not been lifting Alta on their own.
+- **At Jackson, a warning from §39** (PR 258, told to this work after the rules' first draft and before any reading): the chart's European *single run* read low against the resort's own headline, 13.8" reported for each 10", on two winters of first hours. Its factor there, like the two ensembles', comes from a gauge on Teton Pass.
+  That headline may be the higher of two stakes; our Jackson call is graded at one, Rendezvous Bowl, and so is this test. The corrected start being the *lower* of the two at Jackson, the rules below got two lines for it: "no more than 5 points further" and the check that it isn't low.
+- **Not seen:** any of the chart's inches beside a report days ahead; either start beside the Bowl's reports; warm storms apart. §22's numbers make "as close" the likeliest answer at Alta, and "closer" a surprise.
+
+**The two starts.**
+- **Today's:** the middle of Utah's European and American lines (`fam_total.py`), a tenth higher at Alta when it is 5"+ and the first report is due January 1 to April 10 (the card "Alta's start, January to April").
+- **The corrected:** the middle of the chart's European and American averages, which are the numbers the app prints. The chart's third ensemble, ECMWF's AI, is left out: it has one winter of past runs.
+
+**Data.** Every member of the 00z European and American ensembles, Nov 14 to Apr 2, six winters (dynamical.org), read through the code the live chart runs on. 841 runs; 12 American ones in 2020-21 have gaps and are dropped.
+- **The chart's snow** is each member's water at the chart's cell times Utah's published ratio for its own forecast temperature and wind, with the live corrections: the bend with temperature at Alta for a run's first 84 hours, 10% off after. The archives hold no temperature or wind at the two heights the ratio wants, so both come from the thickness of the air below 500 mb and the winds that go with it.
+  That stand-in was fitted on 574 wet fields of 720 with the real levels: off by 0.75 to 0.9 of a ratio (its own spread is 3.2), level within 2% on the half not used, about 8% high in windy storms.
+- **Its water factors** leave out the winter being read: 2023-24 on use factors made on the other two winters of the three, the first three the live factors, which never saw them. The 10% is remade without the winter being read (§23's own numbers). The bend and its level are not: §24 made them on other winters, and they touch only the first morning here.
+- **Utah's lines are rebuilt,** since nobody kept them: raw water around the point, times the same member's ratio, times one level a family and place measured on this fall's 36 real charts (1.80 and 1.74 at Alta, 1.29 and 1.49 at Jackson; day by day the two match at 0.96 to 0.997).
+  At Alta that level slid from 1.87 to 1.70 (European) and 1.81 to 1.68 (American) between November and late December. §22 found that kind of terrain step within 4% of its mean in every month from November to April.
+- **Checked on the live chart** (00z 12/25, report mornings 4 to 9): Alta 43.9" live and 44.2" rebuilt (European), 24.2" and 25.8" (American); Jackson 23.3" and 23.9", 14.9" and 16.0". The archive's American is the finer grid: 4 to 5% more water and 7% more snow here.
+
+**What is compared.** Totals of 2 or 3 report mornings in the card's own windows (first due 3 to 8 mornings after the run's date, the last 9 at most), where the two starts *average* 5"+, so neither picks the storms.
+What fell: the Collins stake's board (4 am to 4 am, scored as the next morning's report) and Rendezvous Bowl's archive (11 am to 11 am, §12). A total with a missing morning is dropped.
+Alta has 4,403 such totals in 83 ten-day blocks, Jackson 4,019 in 81, less the reports' gaps. Ranges: 95%, whole 10-day blocks of issue dates redrawn within each winter, 10,000 times, seed 20261227.
+- **Miss:** the average distance from the report, in inches. **Gain:** how much smaller the corrected start's is, as a share of today's.
+- **Share above:** how many reports beat a start. Half is right, since our "most likely" is the middle outcome (`playbook/method.md` §4).
+
+**The main reading, one for each place, first that fits**
+
+| Words | When |
+|---|---|
+| **Keep today's start: the other is worse** | the gain's whole range is below 0; or the share above the corrected start is over 10 points from half, and further from it than today's |
+| **Switch: closer** | the gain's whole range is above 0, and it misses by less in 4 or more of the 6 winters |
+| **Switch: as close** | the gain's range stays above -5%, and the share above the corrected start is no more than 5 points further from half than today's |
+| **Keep today's start: not settled** | anything else |
+
+"As close" is enough to switch, on purpose: the case for it is one set of numbers for the same two models, not a sharper call. 5% of the miss is about a third of an inch on a typical storm. It would be put to Aybars as exactly that, never as an improvement. Alta and Jackson are judged apart, and one can switch without the other.
+
+**What a switch must also pass** (else "Keep today's start", with the first that failed named)
+- **Utah's level.** The same reading says "Switch" with the rebuilt lines 5% lower and 5% higher.
+- **Weighed with NBM,** a simple stand-in for the steps after the start. Each start averaged half and half with NBM's own snow (its 06z run, totals ending by morning 6; at Alta its day runs an hour late): still "Switch". A start that only looks good alone would fail here.
+- **At Jackson, not low.** If the whole range of the share above the corrected start is over half, Jackson keeps today's start, however the rest reads: a switch would write in a number already known to run short. Its water factor then gets its own test before this is asked again.
+- **At Jackson, on the 5 am clock too.** The Bowl's 11 am day is inferred (§12), so the same reading on the avalanche center's 5 am day must also say "Switch".
+- **No storm kind it reads high on.** Warm storms (-7 C or warmer 400 m above the stake, weighed by water), 15" and up, and first due 6 to 8 mornings out are each read apart. One is **left out of the switch**, and keeps today's start, if under 40% of its reports beat the corrected start and it misses by more there than today's. The rest is then read again and must still say "Switch". A slice left out would leave Aybars two sets of numbers for those storms, and the proposal would say so.
+
+**Never both corrections.** The corrected start replaces the January tenth, whose card says so already, and takes over that card's line on "Cold NW flow", "Westerly orographic storms" and "Utah Snow Ensemble at 5–7 days": nothing is added to it for them; where one applies, start from whichever is higher; "Long cold NW flow at Alta" still goes first. Not tested on those flows, now or before. Later steps (NBM, NWS, the experts) stay as they are.
+
+**Printed beside, deciding nothing:** the middle member in place of the average (not what the app prints, so it can't be the answer here); the live chart's own factors; January on, and November and December; under -12 C; 2 and 3 mornings; each family alone; each winter.
+
+**What each answer does.**
+- **Switch, for a place:** one proposal to Aybars, for that place and these windows only: the start is printed from the chart's saved run, the January card goes at Alta, the method gets a new version, and a dry run on the newest calls says what would have moved. The scan's step belongs to `pipeline/SCAN.md`'s owner thread.
+- **Keep:** no number changes. The answer goes to the thread that owns the app's design, which then knows the two sets of numbers can't be merged this way.
+- Either way this winter's grades of Utah's lines go on as drawn, and the current New Year's call is not touched by this work.
+
+**What it can see** (`trial`: invented reports on the real totals, 60 tries a cell; scatter storm by storm of 0.5 / 0.7 / 0.9 on the log scale, and last 0.7 with whole winters swinging by 0.2 besides; NBM and the 5 am clock not in it). Times it said "Switch", either kind:
+
+| Where the middle report really sits | Alta | Jackson |
+|---|---|---|
+| A tenth under today's start | 0 / 0 / 0 / 2 | 57 / 57 / 58 / 51 |
+| At today's start | 0 / 2 / 7 / 8 | 13 / 26 / 36 / 30 |
+| Halfway | 27 / 37 / 42 / 38 | 40 / 47 / 53 / 41 |
+| At the corrected start | 59 / 58 / 57 / 52 | 59 / 60 / 59 / 53 |
+| A tenth over the corrected | 60 / 60 / 60 / 58 | 15 / 23 / 31 / 28 |
+
+So at Alta the test can tell the two apart, with about one wrong "Switch" in eight if winters swing. At Jackson they are only 8% apart, and "as close" is a common answer whichever is right: there it mostly guards against harm. With the corrected start true, warm storms were still left out by chance in 2 to 4 tries of 60 at Alta, the other two kinds in none.
+
+**Weak spots.** All six winters were read before for near relatives of this question, and both sides are rebuilt. The January tenth was chosen on these winters' own reports, while the chart's factors are made without the winter read, which leans a little toward "Keep". The ranges redraw blocks inside winters, not winters. No real Utah chart from January to April has been seen. The two snow ratios are the same stand-in, so an error in it moves both starts together and mostly cancels. NBM's past runs are version 4, not today's 5. The chart's AI ensemble, a third of what the chart draws, is not tested. ECMWF's ensemble changed in June 2023 and May 2026. The Bowl's clock is inferred. 00z runs only.
+
+**Built in** `research/our_start.py`: `pull`, `recipe`, `counts`, `trial` (none sets a forecast beside a report), `score`, which refuses without `--reviewed`. Tests: `pipeline/test_our_start.py`, invented data.
+**Order of work:** (1) these rules and the code reviewed on a different model; (2) one run; (3) the reading in `research/backtest.md`, "Where our snow number starts", checked by the reviewer; (4) a dry run on the newest calls. One PR. The cut-down forecasts go to `research-data`, `our-start/`.
+
 ## Order
 1. Done Dec 15: the archive probe; the Rendezvous Bowl record; the first extraction sample (result and next
    step on `research-data`, `extraction-sample/RESULT.md`); the Hours fill, which mostly failed
@@ -3454,4 +3529,5 @@ The marks in part 2 were eased twice after trials like this one (first: no resor
 30. Done Dec 26: §37's two questions on NOAA's 2000 to 2019 forecasts (`research/backtest.md`, "The good storm passed over for a bigger one"): the near storm or the bigger one behind it "Not decided", holding out on real forecasts "Not shown"; only the caveat on §35's number changes.
 31. Done Dec 26: §40's run of §35's chase plans in good ski days (`research/backtest.md`, "Does holding out for a bigger storm get better skiing?"): "Not shown"; knowing how a storm will ski would be worth far more than holding out for size (clearly at Alta, not at Jackson). Whether a forecast can say so waits for the test of §34's lead.
 32. Done Dec 26: §39's one try at correcting the Total snow map itself across the West (`research/backtest.md`, "Can the Total snow map itself be corrected across the West?"): missed one mark of 18, so no; plain Kuchera beats plain Utah on this model at all ten resorts. Its proposal waits for Aybars.
-33. Done Dec 26: §40's question 4, the chase plans on the cold-and-calm flag (`research/backtest.md`, "Does holding out for a bigger storm get better skiing?", part 4): ahead at Alta, level at Jackson, on the winters the flag came from. It met the line, so it is offered (part 4, "The offer"); the advice is to leave the sentence as it is, on a check made after the reading: waiting alone, flag ignored, did as well at Alta. That lead is next (`TODO.md`).
+33. Done Dec 26: §41's test of where our snow number starts at Alta and Jackson (`research/backtest.md`, "Where our snow number starts"): "Keep today's start" at both; the chart's corrected inches run high in warm storms at Alta (`IMPROVE.md`).
+34. Done Dec 26: §40's question 4, the chase plans on the cold-and-calm flag (`research/backtest.md`, "Does holding out for a bigger storm get better skiing?", part 4): ahead at Alta, level at Jackson, on the winters the flag came from. It met the line, so it is offered (part 4, "The offer"); the advice is to leave the sentence as it is, on a check made after the reading: waiting alone, flag ignored, did as well at Alta. That lead is next (`TODO.md`).
