@@ -24,6 +24,7 @@ import ski_day as sd  # noqa: E402
 
 UTC, MT, H, KT = dt.timezone.utc, al.MT, dt.timedelta(hours=1), 1.150779
 HILLS = {"0CO": "winterpark", "CCU": "copper", "CAABT": "abasin"}
+BY = {"winterpark": 0.92, "copper": 0.81, "abasin": 1.16}                 # the page's factors when this was read (Dec 26 2026); app_wind.py has moved on since
 RESORT = {"0CO": "Winter Park", "CCU": "Copper Mountain", "CAABT": "Arapahoe Basin"}
 FEET = {"0CO": 12480, "CCU": 12030, "CAABT": 12462}                      # the height a station's temperature is for
 AIR = {"0CO": "0CO", "CCU": "CCU", "CAABT": "ABTOP"}                     # the cell the page reads the temperature at
@@ -143,12 +144,12 @@ def mornings(station, rows, fc, every_zero=False):
         for h in SKI:
             x, a, t = hours.get(dt.datetime.combine(d, dt.time(h), MT).astimezone(UTC)), fc.get((d, h, station)), fc.get((d, h, AIR[station]))
             if x and x["temp"] is not None and a and t:
-                got.append((h, a[0], round(a[0] * p["by"]), round(t[1] - 3.6 * (FEET[station] - p["ground"]) / 1000), x["mph"], round(x["temp"]), x["gust"]))
+                got.append((h, a[0], round(a[0] * BY[HILLS[station]]), round(t[1] - 3.6 * (FEET[station] - p["ground"]) / 1000), x["mph"], round(x["temp"]), x["gust"]))
         if len(got) < ENOUGH:
             lost.append(d)
             continue
         a = fc.get((d, 3, station))
-        out[d] = {"h": got, "now": now[d] - round(a[0] * p["by"]) if d in now and a else None}
+        out[d] = {"h": got, "now": now[d] - round(a[0] * BY[HILLS[station]]) if d in now and a else None}
     return out, lost
 
 
@@ -327,7 +328,7 @@ def read(folder, stakes):
             verdicts.append(judge(s, got, days, print if not every_zero else lambda *_: None))
             if not every_zero:
                 gone = [d for d in lost if d in powder]
-                said = lambda ds: st.mean(fc[d, h, s][0] * aw.TOPS[HILLS[s]]["by"] for d in ds for h in SKI if (d, h, s) in fc)  # noqa: E731
+                said = lambda ds: st.mean(fc[d, h, s][0] * BY[HILLS[s]] for d in ds for h in SKI if (d, h, s) in fc)  # noqa: E731
                 print(f"  lost {len(gone)} powder mornings" + (f": the page's wind on them {said(gone):.1f}, on the rest {said(days):.1f}" if gone else ""))
                 print(" All mornings (a description)")
                 judge(s, got, list(got), group=weeks)

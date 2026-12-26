@@ -4034,6 +4034,46 @@ In the last row the newest run knows less than the old one, and the rules still 
 
 **Built in** `research/storm_left.py`: `counts`, `trial` (no amount opened), `score`, which refuses without `--reviewed`. Tests: `pipeline/test_storm_left.py`. **Order of work:** rules and code reviewed on a different model, one run, the reading in `research/backtest.md` checked by the reviewer.
 
+## 53. Is HRRR's wind on top right for the storm maps, on past storms? (rules fixed Dec 26 2026, revised the same day after review, before any of these forecasts was set beside a reading)
+**Why.** The storm maps color each slope by the wind that comes with the snow, and say how windy the storm is and how the wind on top will be while lifts run (`storm-maps`, `make/RULE-6.md` and `RULE-7.md`; numbers from `pipeline/app_wind.py`). Their speed factors and trust words rest on November and half of December 2026. The plan was to wait for Jan 25 (`TODO.md`); six past winters hold the six Colorado mountains now. **Gate:** which side of a mountain the maps send Aybars to first after a storm, and how sure they sound.
+
+**Already seen, so not blind.** §50 read 9 am to 3 pm speeds at Berthoud Pass, Copper and A-Basin in these same six winters: about right, 0.72 and 0.97 as daytime factors. No direction, no night hour and no other mountain was read there. `summit_test.py` and `high_cell.py` read Nov 1 to Dec 15 2026 at all of them; no day of that is used here. For these rules only the forecasts and the stations' own coverage were counted.
+
+**The record**
+- **Forecast:** HRRR's 00z run (5 pm standard time), Dec 4 2020 to Mar 31 2026, December to March, hours 1 to 23, one of the four runs a day the maps use: 80 m wind, its direction and HRRR's own hourly snow, at the cells the page uses, times the page's factor, whole mph (`research/hrrr_storm_pull.py`). It has no hour at 5 pm, the first after the lifts close. Utah's copy lacks the snow total at hour 1, so hours 1 and 2 each get half of hour 2's.
+- **Measured:** Winter Park 0CO, Copper CCU (Iowa State); A-Basin CAABT, its own summit; Steamboat STORM (Storm Peak Laboratory); Snowmass CAALP; Highlands CAHPK (the avalanche center's feed). Hours, ice and zeros by §50's code: within 30 minutes of the hour, three or more 0s or six or more alike dropped as iced; a second run drops every 0, and a verdict that changes is "Not settled". Direction is the speed-weighted mean.
+- **Storm hours:** a day counts when HRRR's own snow at that mountain from the run's start to 4 pm is 1" or more, the page's own line for a storm. Its storm hours are those with 0.02" or more, as on the page. A day needs 5 storm hours with a reading, and half of its storm hours. **Lift hours:** 10 am to 4 pm stamps (the hours that start 9 to 3) on every day, snow or not, 5 or more in hand.
+- **Ranges:** §50's: 1,000 redraws of whole spells (storm days two days apart or less together; weeks for lift hours), seed 50, 90%. Each mountain alone. Under 40 storm days or 25 spells: "Too few".
+
+**Questions, on storm hours, each mountain apart**
+1. **Size.** §50's bands: all of the page's wind over all measured.
+2. **Skill.** §50's: hourly miss 10% under the station's usual (its mean for that month over the other winters, over all days' storm hours), and less in 90% of redraws.
+3. **The day's word.** The page's: the wind averaged with HRRR's snow as weights, under 12 light, 12 to 25 windy, 25 and up strong, and windy at least when half the snow or more comes at 12 mph or more; the measured wind with the same weights earns the true word the same way. Printed: the table, the share right, and the share two steps off. Beside it, the share of the storm's snow the page puts on the right side of 12 mph, which decides whether that hour colors a slope at all.
+4. **Direction.** Of storm hours measured at 10 mph or more with a direction, the share where HRRR is within 45 degrees. "Holds" at 80% or more with the low end of its range at 75% or more; "fails" if the high end is under 80%; else "Not settled". Under 100 such hours: "Too few". Beside it, for each day, the page's storm direction (hours it has at 12 mph or more, all hours if there are none, weighted by snow times wind) against the measured one, and the share within 45 and the share 90 or more off, which would color the wrong side.
+5. **Remedies for speed,** learned on the other winters and tried on the winter left out; the factor is all measured over all raw:
+   - *storm:* one factor a mountain, learned on storm hours.
+   - *two:* one learned on lift hours (every day) and used from 10 am to 4 pm, one learned on storm hours outside them and used there.
+   A remedy "helps" if on storm hours it cuts the hourly miss by 10% or more, is better in 90% of redraws and in at least four of the winters with 5+ storm days (three if there are only four, none under four), gets the day's word right on no fewer days, and on lift hours misses no more than the page does. If both help, *two* is put forward only if it misses 5% less than *storm*.
+6. **Where it is read.** Steamboat, Snowmass and Highlands are read on the highest model ground within 6 miles, a choice made on 45 days. The station's own cell, with a *storm* factor learned on the other winters, against the high cell as question 5 leaves it. "The own cell is better" if it misses by 5% less, and less in 90% of redraws, with the side right in no fewer of the hours; or if its side is right in 5 points more of the hours, and more in 90% of redraws, with a miss no higher. Either way it must get no fewer days' words right and miss no more on lift hours. Else the choice "stands".
+7. **Steamboat's southwest wind.** The Jan 25 question, its rule as written there: when HRRR has 203 to 247 degrees at the high cell, turning it 60 degrees toward south against leaving it, on storm hours measured at 10 mph or more. "Turn it" if at least 40 such hours, the turned one is within 45 degrees in 10 points more of them, and more in 90% of redraws. Else leave it.
+
+**Printed beside, deciding nothing:** size, miss and direction for lift hours and the rest apart; size and the word of the mean on every day's lift hours; hours measured at 25 mph and up that the page has there; each winter; how the hours lost to ice differ in HRRR's wind.
+
+**What would lead to what,** mountain by mountain. Every change waits for Aybars's yes, with a before and after of a past storm.
+- *A remedy helps:* its factor is put forward for the maps, learned on all six winters. The GO-day page keeps its own.
+- *The own cell is better:* put forward for that mountain with its own factor, in place of any remedy at the high cell.
+- *Turn it:* put forward at Steamboat.
+- *Trust words,* on the wind as it would then stand, in this order. Side: too few hours, left alone; under 65%, "rough"; "holds", "good"; "fails", "fair"; "Not settled", left alone. Speed: doesn't beat the usual, "rough"; size not settled, left alone; about right, "good"; else "fair". A word that differs from today's is put forward.
+- *A verdict that changes with every 0 dropped* puts nothing forward.
+- *Jan 25:* a mountain leaves that day's check of factors, reading cell and direction only where its size and direction are both settled, the same with every 0 dropped. HRRR averaged with NBM, how early or late turns come, and Utah's strong hours are not asked here and stay.
+Alta, Snowbird and Jackson keep Jan 25: their stations' past winters are only in NOAA's archive, one 33 MB file an hour for the whole country.
+
+**Added after the first reading, before the days it uses were looked at: southwest wind on fresh months.** The reading passed the 60-degree turn at Steamboat, but a look afterwards found 30 or 45 degrees right more often there, and Copper's station standing about 45 degrees south of HRRR's southwest wind too. Both came from looking, so they are tried once on days not read: November 2021 to 2025 and April 2021 to 2026, storm hours as above, HRRR at 203 to 247 degrees, 10 mph or more measured.
+- *Steamboat:* turned 45 degrees against turned 60. 45 is put forward in place of 60 if it is right in at least as many hours; if fewer than 30 such hours, 60 stays. If neither is right more often than no turn, nothing is turned.
+- *Copper:* turned 45 against left alone, by question 7's bars (40 hours, 10 points, 90% of redraws). Else it is left, and the lead goes to `IMPROVE.md`.
+
+**What it can't say.** One spot on top, not the slopes below: where the snow goes is the terrain rule's claim, untested here. HRRR picks the storm hours, so a storm it missed is not in here, and hours lost to ice are likely the windiest and wettest. Six mountains with seven questions make some passes by luck; the redraw bars are the guard, and none of it is a proof for one storm. Read once. **Built in** `research/storm_map_wind.py`.
+
 ## Order
 1. Done Dec 15: the archive probe; the Rendezvous Bowl record; the first extraction sample (result and next
    step on `research-data`, `extraction-sample/RESULT.md`); the Hours fill, which mostly failed
@@ -4082,4 +4122,5 @@ In the last row the newest run knows less than the old one, and the rules still 
 41. Done Dec 26: §49's check of the records behind the rarity tables (`research/backtest.md`, "Is a rarity number skewed by winters when the record was measured differently?"): no reason found to change a mark; short records not cleared.
 42. Done Dec 26: §50's test of the GO-day page's wind on six winters of powder mornings (`research/backtest.md`, "Is HRRR's wind on top right on past powder mornings"): right at Winter Park, too strong at Copper and A-Basin, where a daytime factor mends it; on the page since Dec 26 (PR 292).
 43. Done Dec 26: §52's test of what is left of a falling storm (`research/backtest.md`, "What is left of a falling storm"): the newest run, not our call less the reports (PR 294).
-44. Added Dec 26: §51's regrade of past storms on each version of our method; rules and code reviewed first, then one run.
+44. Done Dec 26: §53's test of the storm maps' wind on six winters of storms at the six Colorado mountains (`research/backtest.md`, "Is HRRR's wind on top right for the storm maps"): too strong at A-Basin and Highlands, southwest wind turned wrong at Copper and Steamboat; mended on the maps since Dec 26 (PR 298). Alta, Snowbird and Jackson stay on Jan 25.
+45. Added Dec 26: §51's regrade of past storms on each version of our method; rules and code reviewed first, then one run.
