@@ -23,3 +23,6 @@ Deep cold, Dec 23, written after the first real file read badly ("once the sun h
 - The map at one hour now shows that hour's wind at its real angle, a straight-line mix of the two nearest of the eight simulated winds, as the scores above do. Before, it showed the nearest of the eight.
 - Between two windy hours the wind turns the shorter way round, at an even pace, and the colors follow. Between anything else (wind to sun, light wind to wind) one picture fades into the other. In-between moments are drawing only: no score, plan or sentence uses them.
 - A slope that goes from deeper to thinner passes through no color.
+Six winters of storms, Dec 26 2026 (repo main, `research/PLAN.md` section 53, `research/backtest.md`): the file's speeds are lower at A-Basin and Highlands, and at Copper and Steamboat it turns HRRR's southwest wind
+(203 to 247 degrees) 45 degrees toward south in hours with snow. So at Steamboat the southwest note above now speaks only for dry days, whose wind is not turned. Highlands' side stays rough because the station's
+vane was off for months. The page's words follow (trust section and the Highlands note).
