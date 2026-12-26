@@ -18,6 +18,9 @@ Aybars asked for sharper terrain and views, liked the Copper test copy, and chos
 - With Trees on Flat, and with no 3D, the same trees are painted as flat marks.
 - On phones a map draws at most as many trees as Copper's, the only one tried on a real phone.
 
+**New look and local names (Dec 26 2026)**
+Computers draw rock and snow grain, live light and haze on all eight maps (`grain-*.webp`, `<map>-tint.webp`); names of Snowbird and Alta lines, cliffs and jumps that are on no trail map come from `maps/local.json`, on phones too. How: `looks/README.md`.
+
 **Real 3D cliff faces, computers only (Dec 25 2026)**
 Jackson and Alta/Snowbird draw bare rock from the raw laser points under the snow surface (`maps/cliffs.json`, `maps/<map>-t<i>_<j>-cliff.bin`). How, checks and traps: `cliffs/README.md`. One file a square serves every snow depth; rebuild it only when the bare ground changes.
 
