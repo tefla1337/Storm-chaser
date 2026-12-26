@@ -156,7 +156,7 @@ def trial(data, runs_, tries=60, draws=400):
 def score(data, runs_, n=o.DRAWS):
     rows, have, pc = runs(data, runs_), o.reports(data), p15.pc
     rg = lambda r: f"{100 * r[0]:.0f} to {100 * r[1]:.0f}"  # noqa: E731
-    L = ["# The 15-day chart at the gauge's level and at Utah's", "", "Rules: `research/PLAN.md` section 42. Script: `research/chart_level.py`. European and American together unless said. Ranges are 95%.", ""]
+    L = ["# The 15-day chart at the gauge's level and at Utah's", "", "Rules: `research/PLAN.md` section 42. Script: `research/chart_level.py`. European and American together unless said. Bold rows are the readings, the rest are supporting. Figures in brackets are 95% intervals.", ""]
     for c, name in o.PLACES.items():
         L += [f"## {name}", "", "| | Range | Reports over its top (aim), gauge's level | Utah's level | Further from the aim by | Reading | Under it, gauge's / Utah's | Inside it | Its width | Windows / blocks |", "|---|---|---|---|---|---|---|---|---|---|"]
         more = []
@@ -172,8 +172,8 @@ def score(data, runs_, n=o.DRAWS):
                          f"{pc(u0)} / {pc(u1)} | {pc(a[kind].mean())} / {pc(b[kind].mean())} | {w0:.1f}\" / {w1:.1f}\" | {len(ws)} / {len(dr.blocks)} |")
             alone = [f"{o.FAMS[f]} " + ", ".join(f"{k} {pc(g[k].mean())} / {pc(u[k].mean())}" for k in AIMS) for f in o.FAMS for g, u in [[read(ws, x, (f,)) for x in ("gauge", "utah")]]]
             came = (a["y"] >= BIG).mean()
-            more.append(f"| {view[0].upper() + view[1:]} | {a['total']:.2f} / {b['total']:.2f} | {pc(a['over'])} / {pc(b['over'])} | {a['miss']:.2f}\" / {b['miss']:.2f}\" | {pc(a['said'].mean())} / {pc(b['said'].mean())}, came {pc(came)} | {'; '.join(alone)} | {pc(one['possible'].mean())} |")
-        L += ["", "Gauge's level / Utah's:", "", f"| | The average over what fell | Reports above the average | Average miss | Members with {BIG}\"+ | Range held, each model alone | One ratio for the whole run, possible |", "|---|---|---|---|---|---|---|", *more, ""]
+            more.append(f"| {view[0].upper() + view[1:]} | {a['total']:.2f} / {b['total']:.2f} | {pc(a['over'])} / {pc(b['over'])} | {a['miss']:.2f}\" / {b['miss']:.2f}\" | {f"{pc(a['said'].mean())} / {pc(b['said'].mean())}, came {pc(came)}" if VIEWS[view][1] == 3 else '–'} | {'; '.join(alone)} | {pc(one['possible over'].mean())} |")
+        L += ["", "Gauge's level / Utah's:", "", f"| | The average over what fell | Reports above the average | Average miss | Members with {BIG}\"+ | Range held, each model alone | One ratio for the whole run: reports over the possible top |", "|---|---|---|---|---|---|---|", *more, ""]
     return "\n".join(L)
 
 

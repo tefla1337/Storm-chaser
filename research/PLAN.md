@@ -3490,7 +3490,7 @@ Printed beside: one ratio for the whole run.
 | **Better** | the same the other way |
 | **No difference shown** | anything else |
 
-Only the top is read. The bottom often sits at 0", where a dry report counts as inside, so the share held runs over 80% even for a perfect chart and a level that loses big reports could pass for closer to it. The first draft read the share held; invented reports showed this, and it was changed before any real one was opened.
+Only the top is read. On three mornings the bottom often sits at 0", where a dry report counts as inside, and whole-inch ends that count as inside widen every range a little, so the share held runs over 80% even for a perfect chart (about 84% on the whole run, 89% on three mornings) and a level that loses big reports could pass for closer to it. The first draft read the share held; invented reports showed this, and it was changed before any real one was opened. A level too high can be at most 10 points off by this measure, one too low far more, so the two shares themselves are read too.
 Read the same way but marked supporting: the top of the likely range (aim 25%), and the other windows. Printed beside: reports under and inside each range, its width, the average over what fell, the average's miss, members with 12"+ in three mornings beside how often 12" came, and what each model's own range holds, which the app also shows and which gets no reading.
 The whole run's 13 mornings reach past a 10-day block, so it is redrawn in 20-day ones, as §21 did for its totals.
 
@@ -3506,7 +3506,7 @@ On invented reports that behave like one more member of one level (`trial`, 60 t
 | Jackson, whole run | 2 / 0 / 58 | 0 / 35 / 25 |
 | Jackson, three mornings first due 10 to 12 | 0 / 0 / 60 | 0 / 3 / 57 |
 
-So on reports like these Alta's answer should show, and Jackson's two levels are too close to part except on the whole run. "No difference shown" means neither level's top sits clearly further from its aim, not that both are right: the shares themselves say that.
+So if reports are like the gauge's level, Alta's answer should show; if they are like Utah's, on the whole run mostly and on three mornings under half the time. Jackson's two levels mostly can't be told apart. "No difference shown" means neither level's top sits clearly further from its aim, not that both are right: the shares themselves say that.
 
 **Weak spots.** §41's. The American's snow ratio at Alta steps down by about 5% after hour 240 (11.9 to 11.2), most likely because the archive's ground is coarser there than the one its temperature is worked from; it lowers both levels alike, by 1% on the whole run and 3% on mornings 10 to 12. Three mornings, the whole run and single mornings share the same storms, so they are not five separate answers. The chart's European AI has no Utah line and no past winters, so its borrowed factor is not tested. Runs of 12z reach a different last morning.
 **Built in** `research/chart_level.py`: `pull`, `counts`, `trial` (no forecast beside a report), `score`, which refuses without `--reviewed`. Tests: `pipeline/test_chart_level.py`, invented data. **Order of work:** rules and code reviewed on a different model; one run; the reading in `research/backtest.md`, checked; one PR.

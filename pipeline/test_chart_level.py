@@ -88,6 +88,7 @@ check(abs(h0 - .1) < .04 and h1 > .3 and abs(a["possible"].mean() - .8) < .05 an
 check(k.verdict(*k.change(b, a, "possible", dr)[4:]) == "Better" and a["likely"].mean() < a["possible"].mean(), "and the other way round")
 edge = [(days[0], 3., {x: {f: np.array([3.4] * 5 + [8.6] * 5) for f in F} for x in ("gauge", "utah")})]
 check(k.read(edge, "gauge")["possible"][0] and not k.read([(days[0], 2.9, edge[0][2])], "gauge")["possible"][0] and k.read([(days[0], 9., edge[0][2])], "gauge")["possible"][0], "ends are the whole inches the page shows, and count as inside")
+check(not k.read([(days[0], 9., edge[0][2])], "gauge")["possible over"][0] and k.read([(days[0], 10., edge[0][2])], "gauge")["possible over"][0], "a report on the top end isn't over it")
 check(a["likely ends"][0] + a["likely"].mean() + a["likely ends"][1] > .999 and a["possible ends"][2] > a["likely ends"][2] and abs(a["total"] - 1) < .1 and abs(b["total"] - .5) < .05, "under, inside and over add up")
 held = o.reports, k.runs
 o.reports, k.runs = lambda _: {c: {x + dt.timedelta(days=m): 1. * m for x in days for m in range(2, 20)} for c in o.PLACES}, lambda *_: [(c, x, rows[0][2]) for c in o.PLACES for x in days[::5]]
