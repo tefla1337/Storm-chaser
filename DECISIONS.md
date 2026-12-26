@@ -13,6 +13,10 @@ without new evidence, and name the line you're challenging when you do.
 
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
+## 2026-12-26
+- PR 259 merged (decision card, "Yes, one plain Kuchera map"): the Total snow map is one plain map of the European run at Kuchera's ratio, with no ratio switch and no resort table. He accepts that it shows about half of what Alta reports and that the 15-day chart stays higher there; before this he turned down a corrected number under a raw map ("but check this table!"). → `app/maps.js`; `research/PLAN.md` §39
+- At WATCH or higher for an Alta/Snowbird storm, updates say from 5 days out which days look cold and calm, beside the inches (decision card, "Yes, show it"). It sits beside the inches and changes no call by itself. → `pipeline/cold_calm.py` makes it once a day; `research/backtest.md`, "Which past storms skied best", is why; the rule card and the wording in the updates are the job in `TODO.md`
+
 ## 2026-12-25
 - Merged PR 255: once a storm is under way, the app's day boxes show only what the reports don't hold yet, never more than our total less what is reported (decision card, "Yes, merge it"). The call, range and odds are unchanged. → `pipeline/day_split.py` `left()`
 - Merged PR 247: every open Tier 1 or 2 trip argues the case for and the case against, then what I'd do, at both updates. Written as talk, no bold openers ("fairly unnaturally"; he wants it "more conversationally and normally"). → `pipeline/SCAN.md`, "The case for and against"
@@ -20,7 +24,7 @@ Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memor
 - Real 3D cliff faces go live on the Jackson and Alta/Snowbird storm maps, for computers only ("Yes to both mountains"). Aybars also asked what else could raise texture, realism and light on a computer; test copies first. → `storm-maps` branch, `make/look/cliffs/`
 - Snow depth buttons go live on the other seven storm maps: Dec 24, average February 1 and record at each one's nearby snow station, knowing the usual view hides more short cliffs (decision card, "Yes, all seven"). → `storm-maps` branch, `make/look/depths/`
 - Claude merges small changes without asking, once reviewed and tested, then tells him ("You can merge the small stuff. As long as we're documenting it, as long as it's still being reviewed, and that it aligns with my, our stated goals. And if you ever have doubt, please do raise it to me"). His yes still comes first for anything that changes a forecast, a call or how the app looks. → `pipeline/REVIEW.md`, "Who says yes to the merge"
-- PR 245 merged (decision card, "Merge it"): the Total snow map's table also gives the 15-day chart's corrected number under Alta and Jackson; the colors stay the run as it comes, and Colorado and Targhee aren't raised. → `pipeline/app_radar.py` `raise_map()`
+- ~~PR 245 merged (decision card, "Merge it"): the Total snow map's table also gives the 15-day chart's corrected number under Alta and Jackson; the colors stay the run as it comes, and Colorado and Targhee aren't raised. → `pipeline/app_radar.py` `raise_map()`~~
 - PR 244 merged (decision card, "Merge it"): the test of the newest European run against the average of the last three goes on record. A new run is one more vote; no rule, call or app page changes. → `research/backtest.md`, "Is the newest European run closer than the average of the last three?"
 - Merged PR 243: from 6 days out, a Tier 1 or 2 window we ask him to hold a bed or dates for, or to decide by a day, always carries GO, WATCH or SKIP and is logged. Which call is never set by the rule. → `pipeline/SCAN.md` Write step 3
 - PR 242 merged (decision card, "Merge"): a short dated note sits where each day's brief used to be, so the 5:15 pm task, whose prompt can't be changed, goes on instead of stopping; no script reads it as a brief. → `pipeline/brief_pointer.py`
