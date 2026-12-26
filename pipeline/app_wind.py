@@ -8,7 +8,8 @@ WHICH WIND. HRRR's wind 80 m above its ground, times one factor a mountain: HRRR
 learned from the summit weather stations in November 2026 and tested on Dec 1 to 15: research/top_wind_check.py (Copper, Winter Park), summit_test.py and
 high_cell.py (the others). In Colorado they were then checked on six winters of storms at the mountains' own stations (Dec 26 2026, research/storm_map_wind.py and
 research/backtest.md, "Is HRRR's wind on top right for the storm maps"): A-Basin and Highlands took new factors, the other four stood, and the trust words follow it.
-At Copper and Steamboat, when HRRR says southwest (203 to 247 degrees) the station mostly has south, so those hours are turned 45 degrees toward south.
+At Copper and Steamboat, when HRRR says southwest (203 to 247 degrees) the station mostly has south, so those hours are turned 45 degrees toward south, only with 0.02"+ of snow
+in them: that is what was tested, and on dry nights at Copper the turn does harm.
 Highlands' direction stays rough: its station's vane was off for months at a time. Read at the station's own cell at Copper, Winter Park, Alta, Jackson and A-Basin, and on the highest model ground within 6 miles at
 Steamboat, Snowbird, Snowmass and Highlands. That rule passed for six stations together, Highlands not among them. Leaving Jackson and A-Basin out was decided after seeing that it did worse there.
 Alta's speed is the University of Utah's (Steenburgh group, experimental: an hourly text for Mt Baldy made from the same HRRR run), which missed by 6.4 mph
@@ -40,7 +41,7 @@ import app_light as al  # noqa: E402
 import app_maps as am  # noqa: E402
 
 # the storm maps' keys: where snow, sun and temperature are read; the height it is for; HRRR's own ground there (read Dec 23 2026); "at": where the wind is read, if
-# that is another place; its speed factor; "turn": degrees its southwest wind is turned toward south; how far to trust its speed and its direction
+# that is another place; its speed factor; "turn": degrees its southwest wind is turned toward south in an hour with snow; how far to trust its speed and its direction
 TOPS = {"copper": {"lat": 39.47523, "lon": -106.15228, "ft": 12030, "ground": 10931,
                    "by": 0.81, "turn": 45, "speed": "good", "side": "good"},
         "winterpark": {"lat": 39.79453, "lon": -105.76393, "ft": 12480, "ground": 11523,
@@ -61,7 +62,7 @@ TOPS = {"copper": {"lat": 39.47523, "lon": -106.15228, "ft": 12030, "ground": 10
                     "at": (43.5965, -110.8691), "by": 0.91, "speed": "rough", "side": "good"}}
 BIG = 3
 # the two whose wind the page shows: the average miss in the test, mph
-HILLS = {"CO070": {"top": "copper", "miss": 4, "at": "the weather station on top of Copper"},
+HILLS = {"CO070": {"top": "copper", "miss": 4, "at": "the weather station on top of Copper", "note": "In hours with snow, HRRR's southwest wind is drawn 45 degrees nearer south, where the station mostly had it."},
          "CABTP": {"top": "winterpark", "miss": 7, "at": "the weather station above Berthoud Pass, a few miles from the lifts"}}
 WIND = " wind"              # a mountain's second point, its station
 POINTS = TOPS | {k + WIND: dict(zip(("lat", "lon"), p.get("at") or (p["lat"], p["lon"]))) for k, p in TOPS.items()}
@@ -123,9 +124,9 @@ def hour(k, t, x, before, by=None):
     """One hour at one mountain. by: a factor other than its own. before: the hour before it, None when that could not be read (then the snow isn't known), {} for the run's first."""
     p = TOPS[k]
     mph, way = wind(x["u"][k + WIND], x["v"][k + WIND], POINTS[k + WIND]["lon"])
-    if 203 <= way <= 247:
-        way -= p.get("turn", 0)
     snow = None if before is None else max(0.0, x["snow"][k] - (before["snow"][k] if before else 0)) * 39.3701
+    if (snow or 0) >= 0.02 and 203 <= way <= 247:
+        way -= p.get("turn", 0)
     return {"t": am.iso(t), "dir": round(way) % 360, "mph": round(mph * (by or p["by"])), "snow": None if snow is None else round(snow, 2),
             "sun": round(x["sun"][k]), "temp": round((x["temp"][k] - 273.15) * 1.8 + 32 - 3.6 * (p["ft"] - p["ground"]) / 1000)}
 

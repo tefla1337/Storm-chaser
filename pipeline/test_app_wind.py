@@ -76,13 +76,15 @@ def test_the_wind_is_read_at_the_station_and_the_rest_at_the_top():
 def test_southwest_wind_is_turned_at_copper_and_steamboat_only():
     calm = {f: {k: 0.0 for k in aw.POINTS} for f in aw.FIELDS} | {"temp": dict.fromkeys(aw.POINTS, 263.15)}
 
-    def way(k, true):                                                                                            # HRRR's own u and v for a wind from `true`
+    def way(k, true, inches=0.02):                                                                                            # HRRR's own u and v for a wind from `true`
         a, b = (math.radians(q) for q in (true, math.degrees(math.sin(math.radians(38.5)) * math.radians(aw.POINTS[k + " wind"]["lon"] + 97.5))))
         e, n = -math.sin(a), -math.cos(a)
         calm["u"][k + " wind"], calm["v"][k + " wind"] = 10 * (e * math.cos(b) - n * math.sin(b)), 10 * (e * math.sin(b) + n * math.cos(b))
+        calm["snow"][k] = inches / 39.3701
         return aw.hour(k, RUN, calm, {})["dir"]
     for k in aw.TOPS:
         assert [way(k, d) for d in (200, 205, 225, 245, 250)] == ([200, 160, 180, 200, 250] if k in ("copper", "steamboat") else [200, 205, 225, 245, 250]), k
+    assert way("copper", 225, 0.01) == 225 and aw.hour("copper", RUN, calm, None)["dir"] == 225          # a dry hour, or snow not known (the 4 am page): as HRRR has it
 
 
 def test_altas_speed_is_utahs_where_it_has_one():

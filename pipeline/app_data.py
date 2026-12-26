@@ -903,7 +903,7 @@ def build(main, git, now, maps, online=True):
         if wind[0]["gaps"]:
             problems.append({"what": "all of the hours on top of the mountains (HRRR)", "why": f"{wind[0]['gaps']} of 48 hours missing"})
         for c, hill in wind[1].items():
-            m[c]["top"] = {k: hill[k] for k in ("at", "miss")} | {"ft": wind[2][hill["top"]]["ft"], "hours": [
+            m[c]["top"] = {k: hill[k] for k in ("at", "miss", "note") if k in hill} | {"ft": wind[2][hill["top"]]["ft"], "hours": [
                 {k: h[k] for k in ("t", "mph", "dir")} for h in wind[0]["maps"][hill["top"]]["hours"] if h["t"] > wind[0]["run"]]}
     data["short"] = {"d": next_report(now).date().isoformat(), "hrrr": hrrr and hrrr[1]}
     for c, x in (hrrr[0] if hrrr else {}).items():
