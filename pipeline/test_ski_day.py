@@ -51,7 +51,7 @@ def test_ski_hours_have_their_own_factor():
         x["u"][k], x["v"][k], x["temp"][k], x["sun"][k] = 0, -20 / sd.aw.MPH, 270, 0
     t = dt.datetime(2026, 12, 22, 16, tzinfo=dt.timezone.utc)
     assert [sd.aw.hour(k, t, x, None, sd.BY.get(k))["mph"] for k in ("winterpark", "copper", "abasin")] == [18, 14, 19]
-    assert [sd.aw.hour(k, t, x, None)["mph"] for k in ("winterpark", "copper", "abasin")] == [18, 16, 23]
+    assert [sd.aw.hour(k, t, x, None)["mph"] for k in ("winterpark", "copper", "abasin")] == [18, 16, 17]
 
 
 def test_one_resort():
@@ -61,7 +61,7 @@ def test_one_resort():
                    "hold": {"word": "none", "lifts": []}, "slides": True}
     basin = sd.resort("SCEC2", hours([5] * 7), ["flat"] * 3 + ["good"] * 4, LIST, {"stake": None, "gauge_in": 2, "more": {"9": [1, 1.5]}})
     assert sd.resort("SCEC2", hours([4, 5, 6, 7, 21, 8, 9]), ["flat"] * 7, LIST, {})["peak"] == "1 pm"
-    assert basin["rough"] and basin["light"] == "Flat until noon" and not basin["slides"] and basin["shut"] is None      # no list read is not "all open"
+    assert not basin["rough"] and basin["light"] == "Flat until noon" and not basin["slides"] and basin["shut"] is None      # no list read is not "all open"
     assert sd.fresh({"stake": None, "gauge_in": None, "more": {"9": [9, 9]}}) is None and sd.fresh({"gauge_in": 9, "more": {}}) is None
 
 

@@ -59,7 +59,7 @@ def made(k, lift, rest, twist, noise=1.0, seed=1):
 
 
 quiet = lambda *_: None  # noqa: E731
-by = t.aw.TOPS["copper"]["by"]
+by = t.WAS["copper"][0]
 # page, storm and two: (size, skill), and whether each remedy helps; what stands; direction; trust words
 # right as it is: about right, no remedy, direction holds
 v = t.judge("copper", *made("copper", by, by, 10), None, quiet)

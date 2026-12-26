@@ -6,6 +6,7 @@
   python3 research/hrrr_storm_pull.py DIR             the forecasts: DIR/hrrr_00z.csv.gz
   python3 research/storm_map_wind.py read DIR
   python3 research/storm_map_wind.py fresh DIR        southwest wind on November and April days (hrrr_storm_pull.py DIR --fresh first); also fetches their readings
+  python3 research/storm_map_wind.py after DIR        looks taken after the reading
 """
 import concurrent.futures as cf
 import csv
@@ -18,10 +19,13 @@ import statistics as st
 import sys
 
 import top_wind_winters as w
-from top_wind_winters import MT, aw, redraws, size, spells, weeks, winter
+from top_wind_winters import MT, redraws, size, spells, weeks, winter
 
 # mountain: its station, and the station's own HRRR cell where the page reads another
 HILLS = {"winterpark": ("0CO", None), "copper": ("CCU", None), "abasin": ("CAABT", None), "steamboat": ("STORM", "STORM"), "snowmass": ("CAALP", "CAALP"), "highlands": ("CAHPK", "CAHPK")}
+# the page's speed factor and trust words (speed, side) when this was read, Dec 26 2026; app_wind.py has moved on since
+WAS = {"winterpark": (0.92, "good", "good"), "copper": (0.81, "fair", "good"), "abasin": (1.16, "rough", "fair"), "steamboat": (0.70, "good", "fair"),
+       "snowmass": (0.45, "good", "good"), "highlands": (0.78, "rough", "rough")}
 LIFT = range(10, 17)                                  # the stamps of the hours that start 9 am to 3 pm
 
 
@@ -195,7 +199,7 @@ def judge(k, storm, lift, own, show):
     if len(ds) < 40 or len(groups) < 25:
         show(f"  Too few: {len(ds)} storm days, {len(groups)} spells")
         return ("Too few",)
-    ways = learn(storm, lift, aw.TOPS[k]["by"])
+    ways = learn(storm, lift, WAS[k][0])
     page, hrs = ways["page"], [x for xs in storm.values() for x in xs]
     out, state, good = [], {}, {}
     show(f"  {len(ds)} storm days, {len(groups)} spells, {len(hrs)} storm hours ({sum(x['lift'] for x in hrs)} of them lift hours); {len(lift)} days of lift hours; measured {st.mean(x['mph'] for x in hrs):.1f} mph")
@@ -265,7 +269,7 @@ def judge(k, storm, lift, own, show):
         out.append(tuple(better))
         if better:
             final = now[:2], (v2, rb)
-    words_now = aw.TOPS[k]["speed"], aw.TOPS[k]["side"]
+    words_now = WAS[k][1:]
     show(f"  trust words, on the wind as it would then stand: speed {trust(final[0]) or 'left alone'} (now {words_now[0]}), side {trust(*final[1]) or 'left alone'} (now {words_now[1]})")
     out += [trust(final[0]), trust(*final[1])]
     if k == "steamboat":
@@ -315,6 +319,32 @@ def fresh(folder):
             print("  more often right than left alone, in 1,000 redraws: " + ", ".join(f"{a} in {sum(g > 0 for g in redraws(groups, lambda g: rate(x[a], g) - rate(x[0], g))) / 10:.0f}%" for a in (30, 45, 60)))
 
 
+def after(folder):
+    """Looks taken after the reading: descriptions. The station's side against HRRR's by winter and by HRRR's side; Highlands' vane and speed beside Snowmass's; the page's word with the new factors."""
+    rows, fc = w.stations(folder / "stations.csv.gz") | w.stations(folder / "stations3.csv.gz"), forecasts(folder / "hrrr_00z.csv.gz")
+    hours, off_ = {s: w.clean(w.hourly(rows[s])) for s, _ in HILLS.values()}, lambda a, b: (b - a + 180) % 360 - 180
+    a, b, bad = hours["CAALP"], hours["CAHPK"], set()
+    print("Highlands beside Snowmass, hours of 10+ mph at both: how far its vane stands from Snowmass's (median), its wind over Snowmass's")
+    for y in w.WINTERS:
+        for m in w.MONTHS:
+            x = [h for h in a.keys() & b.keys() if winter(h) == y and h.month == m and min(a[h]["mph"], b[h]["mph"]) >= 10 and None not in (a[h]["dir"], b[h]["dir"])]
+            if len(x) >= 30:
+                gap = st.median(off_(a[h]["dir"], b[h]["dir"]) for h in x)
+                bad |= {(y, m)} if abs(gap) > 45 else set()
+                print(f"  {y - (m == 12)}-{m:02d}: {len(x)} hours, {gap:+.0f}, {sum(b[h]['mph'] for h in x) / sum(a[h]['mph'] for h in x):.2f}")
+    for k, (s, _) in HILLS.items():
+        storm = days(k, hours[s], fc)[0]
+        x = [(d, q) for d, xs in storm.items() for q in xs if q["mph"] >= 10 and q["side"] is not None]
+        print(f"{k}: side right by winter " + ", ".join("{} {} of {}".format(y, *right([q for d, q in x if winter(d) == y])) for y in w.WINTERS))
+        parts = {}
+        for _, q in x:
+            parts.setdefault(int(q["way"] // 15 * 15), []).append(q)
+        print("   by HRRR's side (hours, right, how far the station stands from it): " + ", ".join(f"{g} {len(v)} {right(v)[0] / len(v):.0%} {st.median(off_(q['way'], q['side']) for q in v):+.0f}" for g, v in sorted(parts.items()) if 165 <= g <= 330))
+        if k == "highlands":
+            print("   without the months its vane stood over 45 from Snowmass's: {} of {}; factor {:.2f}".format(
+                *right([q for d, q in x if (winter(d), d.month) not in bad]), factor([q for d, xs in storm.items() if (winter(d), d.month) not in bad for q in xs])))
+
+
 def read(folder):
     rows, fc = w.stations(folder / "stations.csv.gz") | w.stations(folder / "stations3.csv.gz"), forecasts(folder / "hrrr_00z.csv.gz")
     for k, (s, cell) in HILLS.items():
@@ -327,11 +357,11 @@ def read(folder):
             got.append(judge(k, storm, lift, days(k, hours, fc, cell) if cell else None, show))
             if not every_zero and lost:
                 wind = fc[k + "-wind" if k + "-wind" in fc else k + "-top"]
-                raw = lambda ds: aw.TOPS[k]["by"] * st.mean(x[0] for d in ds for t, x in wind[d].items() if fc[k + "-top"][d].get(t, (0, 0, 0))[2] >= 0.02)  # noqa: B023, E731
+                raw = lambda ds: WAS[k][0] * st.mean(x[0] for d in ds for t, x in wind[d].items() if fc[k + "-top"][d].get(t, (0, 0, 0))[2] >= 0.02)  # noqa: B023, E731
                 print(f"  lost {len(lost)} storm days for want of readings: the page's wind on them {raw(lost):.1f} mph, on the rest {raw(storm):.1f}")
         print("  the same with every 0 dropped" if got[0] == got[1] else f"  NOT the same with every 0 dropped:\n     {got[0]}\n     {got[1]}")
 
 
 if __name__ == "__main__":
     folder = pathlib.Path(sys.argv[2])
-    {"fetch": fetch, "read": read, "fresh": fresh}[sys.argv[1]](folder)
+    {"fetch": fetch, "read": read, "fresh": fresh, "after": after}[sys.argv[1]](folder)

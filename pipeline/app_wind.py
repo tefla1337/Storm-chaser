@@ -6,16 +6,17 @@ which the page takes the wind on top of Copper and Winter Park. A run already he
 
 WHICH WIND. HRRR's wind 80 m above its ground, times one factor a mountain: HRRR's ground is smoother than the real one, so each leans its own way. Factors were
 learned from the summit weather stations in November 2026 and tested on Dec 1 to 15: research/top_wind_check.py (Copper, Winter Park), summit_test.py and
-high_cell.py (the others). Read at the station's own cell at Copper, Winter Park, Alta, Jackson and A-Basin, and on the highest model ground within 6 miles at
-Steamboat, Snowbird, Snowmass and Highlands. That rule passed for six stations together, Highlands not among them: it was looked at first, so its wind is called
-rough until new days have tested it. Leaving Jackson and A-Basin out was decided after seeing that it did worse there.
+high_cell.py (the others). In Colorado they were then checked on six winters of storms at the mountains' own stations (Dec 26 2026, research/storm_map_wind.py and
+research/backtest.md, "Is HRRR's wind on top right for the storm maps"): A-Basin and Highlands took new factors, the other four stood, and the trust words follow it.
+At Copper and Steamboat, when HRRR says southwest (203 to 247 degrees) the station mostly has south, so those hours are turned 45 degrees toward south.
+Highlands' direction stays rough: its station's vane was off for months at a time. Read at the station's own cell at Copper, Winter Park, Alta, Jackson and A-Basin, and on the highest model ground within 6 miles at
+Steamboat, Snowbird, Snowmass and Highlands. That rule passed for six stations together, Highlands not among them. Leaving Jackson and A-Basin out was decided after seeing that it did worse there.
 Alta's speed is the University of Utah's (Steenburgh group, experimental: an hourly text for Mt Baldy made from the same HRRR run), which missed by 6.4 mph
 against 9.1 (research/utah_wind_product.py). Its direction stays HRRR's. Without a file for the run HRRR's speed stands in (at the station's own cell, missing
 by 9.1; the high one missed by 8.1), "source" says so, and the file is asked for again hourly.
   "speed", "side"  how far to trust the strength and the direction: good, fair or rough. Judgments made after seeing the results: roughly, passed clearly, passed thinly or
-                   just missed, failed. "tested" is whether the speed is better than rough.
-A-Basin's summit station stopped about Dec 12 and its speed failed; its direction rests on Loveland Pass, 3 miles away (at its own summit it was right 72% of
-the time). HRRR's strong hours are under-called at most places and called too often at Jackson. The wind at the summit's pressure level ran 12 to 17 mph too
+                   just missed, failed; in Colorado by the fixed rule of research/PLAN.md, section 53. "tested" is whether the speed is better than rough.
+HRRR's strong hours are under-called at most places and called too often at Jackson. The wind at the summit's pressure level ran 12 to 17 mph too
 strong in Colorado. No gusts: HRRR's failed and Utah's have not been tested. The page shows the wind of Copper and Winter Park only; the maps, marked
 experimental, use all of them.
 KEPT. The maps say where to ski first from this feed, and the feed is replaced every six hours. So that they can be graded against what was skied, keep() saves
@@ -39,19 +40,19 @@ import app_light as al  # noqa: E402
 import app_maps as am  # noqa: E402
 
 # the storm maps' keys: where snow, sun and temperature are read; the height it is for; HRRR's own ground there (read Dec 23 2026); "at": where the wind is read, if
-# that is another place; its speed factor; how far to trust its speed and its direction
+# that is another place; its speed factor; "turn": degrees its southwest wind is turned toward south; how far to trust its speed and its direction
 TOPS = {"copper": {"lat": 39.47523, "lon": -106.15228, "ft": 12030, "ground": 10931,
-                   "by": 0.81, "speed": "fair", "side": "good"},
+                   "by": 0.81, "turn": 45, "speed": "good", "side": "good"},
         "winterpark": {"lat": 39.79453, "lon": -105.76393, "ft": 12480, "ground": 11523,
                        "by": 0.92, "speed": "good", "side": "good"},
         "abasin": {"lat": 39.6297, "lon": -105.8549, "ft": 13199, "ground": 12198,
-                   "at": (39.6245, -105.8763), "by": 1.16, "speed": "rough", "side": "fair"},
+                   "at": (39.6245, -105.8763), "by": 0.87, "speed": "good", "side": "good"},
         "steamboat": {"lat": 40.4560, "lon": -106.7402, "ft": 10572, "ground": 9758,
-                      "at": (40.4968, -106.6689), "by": 0.70, "speed": "good", "side": "fair"},
+                      "at": (40.4968, -106.6689), "by": 0.70, "turn": 45, "speed": "good", "side": "good"},
         "snowmass": {"lat": 39.1574, "lon": -106.9662, "ft": 12685, "ground": 11410,
                      "at": (39.1169, -106.9804), "by": 0.45, "speed": "good", "side": "good"},
         "highlands": {"lat": 39.1291, "lon": -106.8769, "ft": 12383, "ground": 10942,
-                      "at": (39.1169, -106.9804), "by": 0.78, "speed": "rough", "side": "rough"},
+                      "at": (39.1169, -106.9804), "by": 0.60, "speed": "good", "side": "rough"},
         "alta": {"lat": 40.5520, "lon": -111.6567, "ft": 11481, "ground": 9986,
                  "at": (40.5677, -111.6374), "by": 0.92, "speed": "rough", "side": "good"},
         "snowbird": {"lat": 40.5520, "lon": -111.6567, "ft": 11481, "ground": 9986,
@@ -122,6 +123,8 @@ def hour(k, t, x, before, by=None):
     """One hour at one mountain. by: a factor other than its own. before: the hour before it, None when that could not be read (then the snow isn't known), {} for the run's first."""
     p = TOPS[k]
     mph, way = wind(x["u"][k + WIND], x["v"][k + WIND], POINTS[k + WIND]["lon"])
+    if 203 <= way <= 247:
+        way -= p.get("turn", 0)
     snow = None if before is None else max(0.0, x["snow"][k] - (before["snow"][k] if before else 0)) * 39.3701
     return {"t": am.iso(t), "dir": round(way) % 360, "mph": round(mph * (by or p["by"])), "snow": None if snow is None else round(snow, 2),
             "sun": round(x["sun"][k]), "temp": round((x["temp"][k] - 273.15) * 1.8 + 32 - 3.6 * (p["ft"] - p["ground"]) / 1000)}
