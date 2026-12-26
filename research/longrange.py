@@ -33,7 +33,8 @@ FILL = {"USC00420072": "USC00427846"}           # a day Alta's observer missed: 
 MODERN, OLDER = range(1980, 2027), range(1951, 1980)
 STORMS = 5                      # the big-storm mark: the 3-day water a place gets in this many separate storms a winter, Nov 15 to Apr 15
 A, B = 15, 28                   # the window: days 15 to 28 after the last day known
-USEFUL, RATIO = 15.0, 1.5       # points of odds between a signal's high and low thirds that would matter to a plan; the same for Alta's snow ratio
+THERMO = {"Alta": "USC00420072", "Jackson": "USC00486440", "I-70 divide": "USC00051660", "Steamboat": "USC00057936"}         # observers with a thermometer all along, for how warm it snowed
+USEFUL, WARMER = 15.0, 3.0      # points of odds between a signal's high and low thirds that would matter to a plan; the same for storm-day temperature, in F
 PERMS, BOOTS, SEED = 20000, 4000, 20261226
 STRONG = 1.5                    # autumn RONI of a strong El Nino
 STARTS = [D(2001, 12, 1) + DAY * i for i in range(108)]         # last day known, Dec 1 to Mar 18: the window falls in Dec 16 to Apr 15
@@ -56,18 +57,17 @@ def snotel(s):
     """{day: inches}: a day's water is the next morning's running total less its own. Small steps back are kept, so that a window's sum is the gauge's own."""
     v = json.loads(get(f"https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data?stationTriplets={s}:SNTL&elements=PREC&duration=DAILY&beginDate=1978-10-01&endDate={D.today()}"))[0]["data"][0]["values"]
     t = {D.fromisoformat(x["date"][:10]): x["value"] for x in v if x.get("value") is not None}
-    return {d: (round(t[d + DAY] - t[d], 2), None) for d in t if d + DAY in t and (d + DAY).strftime("%m%d") != "1001"}
+    return {d: (round(t[d + DAY] - t[d], 2), None, None) for d in t if d + DAY in t and (d + DAY).strftime("%m%d") != "1001"}
 
 
 def observer(s):
-    """{day: (water, new snow)} in inches; a value that failed the archive's checks is missing."""
-    out = {}
+    """{day: (water, new snow, mean of the day's high and low)} in inches and F; a value that failed the archive's checks is missing."""
+    got = {}
     for r in csv.reader(io.TextIOWrapper(gzip.GzipFile(fileobj=io.BytesIO(get(f"{NCDC}/ghcn/daily/by_station/{s}.csv.gz"))))):
-        if r[2] in ("PRCP", "SNOW") and not r[5] and r[1] >= "19500701":
-            d = D(int(r[1][:4]), int(r[1][4:6]), int(r[1][6:]))
-            w, n = out.get(d, (None, None))
-            out[d] = (round(int(r[3]) / 254, 2), n) if r[2] == "PRCP" else (w, round(int(r[3]) / 25.4, 1))
-    return out
+        if r[2] in ("PRCP", "SNOW", "TMAX", "TMIN") and not r[5] and r[1] >= "19500701":
+            got.setdefault(D(int(r[1][:4]), int(r[1][4:6]), int(r[1][6:])), {})[r[2]] = int(r[3])
+    return {d: (round(v["PRCP"] / 254, 2) if "PRCP" in v else None, round(v["SNOW"] / 25.4, 1) if "SNOW" in v else None,
+                round((v["TMAX"] + v["TMIN"]) / 20 * 1.8 + 32, 1) if "TMAX" in v and "TMIN" in v else None) for d, v in got.items()}
 
 
 def fetch(out):
@@ -80,7 +80,7 @@ def fetch(out):
         rmm = list(pool.map(lambda n: get(f"https://iridl.ldeo.columbia.edu/SOURCES/.BoM/.MJO/.RMM/.{n}/%5BT%5Ddata.tsv").decode().split(), ("RMM1", "RMM2")))
     with gzip.open(out / "water.csv.gz", "wt", newline="") as f:
         w = csv.writer(f)
-        w.writerow(["gauge", "date", "water_in", "snow_in"])
+        w.writerow(["gauge", "date", "water_in", "snow_in", "mean_f"])
         w.writerows([g, d, *("" if x is None else x for x in v)] for g in gauges for d, v in sorted(got[g].items()))
     roni = [x.split() for x in get(f"{CPC}/data/indices/RONI.ascii.txt").decode().splitlines()[1:]]
     pdo = [x.split() for x in get(f"{NCDC}/cmb/ersst/v5/index/ersst.v5.pdo.dat").decode().splitlines() if re.match(r"\s*\d{4}\s", x)]
@@ -100,7 +100,7 @@ def fetch(out):
                 day.setdefault(D(1974, 6, 1) + DAY * i, {})[k] = round(float(x), 3)
     for text in wind:
         for r in (x.split() for x in text.splitlines()):
-            if len(r) > 2 and re.match(r"\d{4}-\d\d-\d\d$", r[0]) and float(r[1]) > -900:
+            if len(r) > 2 and re.match(r"\d{4}-\d\d-\d\d$", r[0]) and float(r[1]) > -900 and (len(r) < 10 or r[9] == "0"):          # the last column marks forecasts
                 day.setdefault(D.fromisoformat(r[0]), {})["u10"] = float(r[1])
     with gzip.open(out / "daily.csv.gz", "wt", newline="") as f:
         w = csv.DictWriter(f, ["date", "nao", "pna", "rmm1", "rmm2", "u10"])
@@ -122,7 +122,7 @@ def fetch(out):
 def load(data):
     water = {}
     for r in csv.DictReader(gzip.open(data / "water.csv.gz", "rt")):
-        water.setdefault(r["gauge"], {})[D.fromisoformat(r["date"])] = tuple(float(r[k]) if r[k] else None for k in ("water_in", "snow_in"))
+        water.setdefault(r["gauge"], {})[D.fromisoformat(r["date"])] = tuple(float(r[k]) if r[k] else None for k in ("water_in", "snow_in", "mean_f"))
     daily = {k: {} for k in ("nao", "pna", "rmm1", "rmm2", "u10")}
     for r in csv.DictReader(gzip.open(data / "daily.csv.gz", "rt")):
         for k in daily:
@@ -132,8 +132,8 @@ def load(data):
         both = [d for d in water[g] if water[g][d][0] is not None and water[h].get(d, (None,))[0] is not None and (d.month > 10 or d.month < 5)]
         k = sum(water[g][d][0] for d in both) / sum(water[h][d][0] for d in both)
         for d, v in water[h].items():
-            if v[0] is not None and water[g].get(d, (None, None))[0] is None:
-                water[g][d] = (v[0] * k, None)
+            if v[0] is not None and water[g].get(d, (None,))[0] is None:
+                water[g][d] = (v[0] * k, None, None)
     seasonal = {int(r["autumn"]) + 1: (float(r["roni_son"]), float(r["pdo_son"])) for r in csv.DictReader(open(data / "seasonal.csv"))}
     return {"water": water, "daily": daily, "seasonal": seasonal, "warmings": [D.fromisoformat(r["date"]) for r in csv.DictReader(open(data / "warmings.csv"))]}
 
@@ -147,7 +147,7 @@ def line(src, gauges, winters):
     a = np.full((len(gauges), len(winters), 220), np.nan)
     for g, name in enumerate(gauges):
         for i, w in enumerate(winters):
-            a[g, i] = [np.nan if (v := src["water"][name].get(first(w) + DAY * k, (None, None))[0]) is None else v for k in range(220)]
+            a[g, i] = [np.nan if (v := src["water"][name].get(first(w) + DAY * k, (None,))[0]) is None else v for k in range(220)]
     return a.mean(0)
 
 
@@ -175,7 +175,7 @@ def three(a):
     """Three-day water ending each day, for telling big storms; nan when a day is missing."""
     s = np.full(a.shape, np.nan)
     s[:, 2:] = a[:, 2:] + a[:, 1:-1] + a[:, :-2]
-    return s
+    return np.round(s, 6)               # gauges step by tenths, so many totals sit exactly on the mark
 
 
 def mark(a, winters):
@@ -253,7 +253,9 @@ def tests(src, sets, winters, lines=None, deal=None):
         for name, k in (("NAO", "nao"), ("PNA", "pna"), ("Polar vortex strength", "u10")):
             out.append(dict(signal=name, place=p, x=[from_mean(tele[k])], y=y, H=H))
         out.append(dict(signal="Last 14 days' water", place=p, x=[share(back(known[p], winters, 14).clip(0))], y=y, H=H))
-        y42 = share(windows(a, winters, marks[p], 15, 42)[0])
+        y42 = windows(a, winters, marks[p], 15, 42)[0]
+        y42[[w < 1958 for w in winters]] = np.nan                               # the list of warmings starts in 1958
+        y42 = share(y42)
         x, usual = np.zeros(y42.shape), np.nanmean(H, 0)
         after = np.full(H.shape, np.nan)
         for e in src["warmings"]:
@@ -265,14 +267,14 @@ def tests(src, sets, winters, lines=None, deal=None):
                 k = [q for q in range(j, min(j + 15, len(STARTS)))]          # the two-week windows inside days 15 to 42 after it
                 after[i, k] = H[i, k] - usual[k]
         out.append(dict(signal="Stratospheric warming", place=p, x=[x], y=y42, H=None, after=after))
-    # El Nino and how light Alta's snow is: inches of snow to an inch of water, days with 0.1" or more, Dec 15 to Apr 15
-    rat, g = np.full(len(winters), np.nan), src["water"][sets["Alta"][0]]
-    for i, w in enumerate(winters):
-        v = [q for k in range(dec15[i], apr16[i]) if (q := g.get(first(w) + DAY * k)) and None not in q and q[0] >= 0.1]
-        if len(v) >= 15:
-            rat[i] = sum(q[1] for q in v) / sum(q[0] for q in v)
-    rat = rat if deal is None else rat[deal]
-    out.append(dict(signal="El Nino, Alta's snow ratio", place="Alta", x=[enso[:, None]], y=from_mean(rat)[:, None], H=rat[:, None], ratio=True))
+        # El Nino and how warm it snows: the temperature of days with 0.1" or more, each counted by its water, Dec 15 to Apr 15
+        warm, g = np.full(len(winters), np.nan), src["water"][THERMO[p]]
+        for i, w in enumerate(winters):
+            v = [q for k in range(dec15[i], apr16[i]) if (q := g.get(first(w) + DAY * k)) and q[0] is not None and q[2] is not None and q[0] >= 0.1]
+            if len(v) >= 12:
+                warm[i] = sum(q[0] * q[2] for q in v) / sum(q[0] for q in v)
+        warm = warm if deal is None else warm[deal]
+        out.append(dict(signal="El Nino, storm-day temperature", place=p, x=[enso[:, None]], y=from_mean(warm)[:, None], H=warm[:, None], degrees=True))
     return out, marks
 
 
@@ -306,29 +308,38 @@ def judge(ts, perms=PERMS, seed=SEED):
 
 
 def thirds(t):
-    """Rows in the signal's high third and low third. The MJO's two numbers are turned into one by a fit on the other winters."""
-    if len(t["x"]) == 1:
-        s = np.where(np.isfinite(t["H"]), t["x"][0], np.nan)
-    else:
-        x, y = np.stack([np.nan_to_num(v) for v in t["x"]]), np.nan_to_num(t["y"])
-        s = np.full(y.shape, np.nan)
-        for w in range(len(y)):
-            k = np.arange(len(y)) != w
-            V = np.einsum("iwd,jwd->ij", x[:, k], x[:, k])
-            s[w] = np.linalg.solve(V, np.einsum("iwd,wd->i", x[:, k], y[k])) @ x[:, w]
-        s = np.where(np.isfinite(t["H"]) & np.isfinite(t["x"][0]), s, np.nan)
-    lo, hi = np.nanquantile(s, [1 / 3, 2 / 3])
-    return s >= hi, s <= lo
+    """Rows in the signal's high third and low third."""
+    v = np.where(np.isfinite(t["H"]), t["x"][0], np.nan)
+    lo, hi = np.nanquantile(v, [1 / 3, 2 / 3])
+    return v >= hi, v <= lo
+
+
+def redrawn(t, draw):
+    """The MJO's (odds in the high third, odds in the low third) for one drawing of winters. Its two numbers are made one by a fit on the other winters drawn, so the range carries the fit's own luck."""
+    x, y, H = np.stack([np.nan_to_num(v) for v in t["x"]]), np.nan_to_num(t["y"]), t["H"]
+    if "parts" not in t:
+        t["parts"] = np.einsum("iwd,jwd->wij", x, x), np.einsum("iwd,wd->wi", x, y)
+    V, c = t["parts"]
+    n = np.bincount(draw, minlength=len(y))
+    k = np.flatnonzero(n)
+    fit = np.linalg.solve(V[draw].sum(0) - n[k, None, None] * V[k], (c[draw].sum(0) - n[k, None] * c[k])[..., None])[..., 0]
+    s = np.where(np.isfinite(H[k]) & np.isfinite(t["x"][0][k]), np.einsum("ki,ikd->kd", fit, x[:, k]), np.nan)
+    lo, hi = np.nanquantile(np.repeat(s, n[k], 0), [1 / 3, 2 / 3])
+    h, w = np.nan_to_num(H[k]), n[k, None]
+    return tuple(100 * (h * q * w).sum() / (q * w).sum() for q in (s >= hi, s <= lo))
 
 
 def shift(t, boots=BOOTS, seed=SEED):
     """(gap, low end, high end, odds in the high third, odds in the low third): points of big-storm odds, high third less low; for a warming, after it less usual. Whole winters redrawn."""
-    n, k = len(t["y"]), 1 if t.get("ratio") else 100
+    n, k = len(t["y"]), 1 if t.get("degrees") else 100
     draw = np.vstack([np.arange(n), np.random.default_rng(seed).integers(0, n, (boots, n))])
     if t["H"] is None:
         s, m = np.nansum(t["after"], 1), np.isfinite(t["after"]).sum(1)
         g = 100 * s[draw].sum(1) / np.maximum(m[draw].sum(1), 1)
         return g[0], *np.quantile(g[1:], [0.025, 0.975]), np.nan, np.nan
+    if len(t["x"]) > 1:
+        g = [redrawn(t, d) for d in draw]
+        return g[0][0] - g[0][1], *np.quantile([a - b for a, b in g[1:]], [0.025, 0.975]), *g[0]
     H = np.nan_to_num(t["H"])
     a, b = (np.divide((H * q).sum(1)[draw].sum(1), np.maximum(q.sum(1)[draw].sum(1), 1)) * k for q in thirds(t))
     return a[0] - b[0], *np.quantile((a - b)[1:], [0.025, 0.975]), a[0], b[0]
@@ -354,16 +365,18 @@ def level(t):
     return dict(t, x=[flat(v) for v in t["x"]] if t["signal"] != "Stratospheric warming" else t["x"], y=flat(t["y"]))
 
 
-# what the published work expects at these places; +1: more of the signal, more snow. Sources in PLAN section 36
+# what the published work expects at these places; +1: more of the signal, more water (or warmer). Sources in PLAN section 36
 EXPECT = {("El Nino, Dec 15 to Feb", "Jackson"): -1, ("El Nino, Dec 15 to Feb", "I-70 divide"): -1, ("El Nino, Dec 15 to Feb", "Steamboat"): -1, ("El Nino, Mar to Apr 15", "I-70 divide"): 1,
-          ("PDO beyond El Nino", "Jackson"): -1, ("PNA", "Alta"): -1, ("PNA", "Jackson"): -1, ("PNA", "I-70 divide"): -1, ("PNA", "Steamboat"): -1}
+          ("PDO beyond El Nino", "Jackson"): -1, ("PNA", "Alta"): -1, ("PNA", "Jackson"): -1, ("PNA", "I-70 divide"): -1, ("PNA", "Steamboat"): -1,
+          ("El Nino, storm-day temperature", "Jackson"): 1}
 
 
 def label(t, r, p, every, g, lo, hi, same, flat):
-    bar = RATIO if t.get("ratio") else USEFUL
+    bar = WARMER if t.get("degrees") else USEFUL
+    agree = g > 0 if len(t["x"]) > 1 else g * r > 0             # the odds go the way the water does; for the MJO, the direction fitted on other winters works
     if every < 0.05:
-        return "Helps" if abs(g) >= bar and same and flat < 0.05 else "Real but small or uneven"
-    if p < 0.05 and same and EXPECT.get((t["signal"], t["place"])) == np.sign(r):
+        return "Helps" if abs(g) >= bar and agree and same and flat < 0.05 else "Real but small or uneven"
+    if p < 0.05 and same and agree and EXPECT.get((t["signal"], t["place"])) == np.sign(r):
         return "A lean"
     return "No useful help" if -bar < lo and hi < bar else "Not decided"
 
@@ -417,7 +430,7 @@ def scrambled(job):
         rows = [r for r in reading(tests(src, NEW, MODERN, {p: base[p][deal] * np.exp(b * x) for p in PLACES}, deal)[0], 1500, 300) if what == "nothing" or r["signal"].startswith({"PNA": "PNA", "El Nino": "El Nino, Dec"}[what])]
         for r in rows:
             count[r["label"]] = count.get(r["label"], 0) + 1
-        gaps += [abs(r["gap"]) if what == "nothing" else r["gap"] for r in rows if "ratio" not in r["signal"]]
+        gaps += [abs(r["gap"]) if what == "nothing" else r["gap"] for r in rows if "temp" not in r["signal"]]
         past += any(r["all"] < 0.05 for r in rows)
     k = sum(count.values())
     return (f"planted {what} {b}: gap {np.mean(gaps):+.0f} points on average{' (size only)' if what == 'nothing' else ''}; something past the line that counts all tests in {past / tries:.0%} of {tries} tries; "
@@ -436,8 +449,8 @@ def trial(src, tries):
 def table(rows, say):
     say("| Signal | Place | Correlation | p alone | p, all tests counted | Big-storm odds, high / low third | Gap (95% range) | Halves agree | Label |\n|---|---|---|---|---|---|---|---|---|")
     for r in rows:
-        odds = "" if np.isnan(r["high"]) else f"{r['high']:.0f} / {r['low']:.0f}" if "ratio" not in r["signal"] else f"{r['high']:.1f} / {r['low']:.1f} to 1"
-        d = 1 if "ratio" in r["signal"] else 0
+        odds = "" if np.isnan(r["high"]) else f"{r['high']:.0f} / {r['low']:.0f}" if "temp" not in r["signal"] else f"{r['high']:.1f} / {r['low']:.1f} F"
+        d = 1 if "temp" in r["signal"] else 0
         say(f"| {r['signal']} | {r['place']} | {r['r']:+.2f} | {r['p']:.3f} | {r['all']:.2f} | {odds} | {r['gap']:+.{d}f} ({r['lo']:+.{d}f} to {r['hi']:+.{d}f}) | {'yes' if r['same'] else 'no'} | {r['label']} |")
 
 
@@ -445,17 +458,34 @@ def together(ts, say):
     """Each signal's gap averaged over the four places, whole winters redrawn alike in all of them. A description: a signal that helps one place and hurts another averages out."""
     say("\n| Signal, the four places averaged | Gap (95% range) |\n|---|---|")
     draw = np.vstack([np.arange(len(MODERN)), np.random.default_rng(SEED).integers(0, len(MODERN), (BOOTS, len(MODERN)))])
-    for name in dict.fromkeys(t["signal"] for t in ts if not t.get("ratio")):
+    for name in dict.fromkeys(t["signal"] for t in ts if not t.get("degrees")):
         g = []
         for t in (t for t in ts if t["signal"] == name):
             if t["H"] is None:
                 a, m = np.nansum(t["after"], 1), np.isfinite(t["after"]).sum(1)
                 g.append(100 * a[draw].sum(1) / np.maximum(m[draw].sum(1), 1))
+            elif len(t["x"]) > 1:
+                g.append(np.array([a - b for a, b in (redrawn(t, d) for d in draw)]))
             else:
                 hi, lo = ((np.nan_to_num(t["H"]) * q).sum(1)[draw].sum(1) / np.maximum(q.sum(1)[draw].sum(1), 1) for q in thirds(t))
                 g.append(100 * (hi - lo))
         g = np.mean(g, 0)
         say(f"| {name} | {g[0]:+.0f} ({np.quantile(g[1:], 0.025):+.0f} to {np.quantile(g[1:], 0.975):+.0f}) |")
+
+
+def longer(new, old, say):
+    """The autumn signals on all 76 winters, each set beside its own gauge's usual: the most the record can say about them. Read after, and never instead of, the check on the older winters alone."""
+    say("\n## The autumn signals on all 76 winters, 1950-51 to 2025-26\n\n| Signal | Place | Correlation | p alone | Odds, high / low third | Gap (95% range) | Reads |\n|---|---|---|---|---|---|---|")
+    ts = []
+    for a in new:
+        if a["y"].shape[1] == 1:
+            b = next(t for t in old if (t["signal"], t["place"]) == (a["signal"], a["place"]))
+            level_up = np.nanmean(a["H"]) - np.nanmean(b["H"])         # a valley gauge's odds and warmth, set to the mountain gauge's average
+            ts.append(dict(a, x=[np.vstack([b["x"][0], a["x"][0]])], y=np.vstack([b["y"], a["y"]]), H=np.vstack([b["H"] + level_up, a["H"]])))
+    R, P, _ = judge(ts)
+    for t, r, p in zip(ts, R, P):
+        g, bar, d = shift(t), WARMER if t.get("degrees") else USEFUL, 1 if t.get("degrees") else 0
+        say(f"| {t['signal']} | {t['place']} | {r:+.2f} | {p:.3f} | {g[3]:.{d}f} / {g[4]:.{d}f} | {g[0]:+.{d}f} ({g[1]:+.{d}f} to {g[2]:+.{d}f}) | {'no useful help' if -bar < g[1] and g[2] < bar else 'a useful gap is not ruled out'} |")
 
 
 def hindsight(src, say):
@@ -491,8 +521,8 @@ def usual(src, say):
 
 def strong(src, say):
     """Every strong and moderate El Nino since 1950-51, against the usual of its own gauge."""
-    say(f"\n## El Nino winters one by one (description, no test)\n\nStrong: autumn RONI {STRONG} or more; then 1.0 to {STRONG}. Water as a share of the same gauge's usual, the big storms from Jan 1 to Apr 15, and Alta's snow.\n")
-    say("| Winter | RONI | PDO | " + " | ".join(f"{p}: Dec 15-Feb / Mar 1-Apr 15 / big storms from Jan 1" for p in PLACES) + " | Alta snow from Dec 15, share of usual | Alta snow to water |\n|" + "---|" * (len(PLACES) + 5))
+    say(f"\n## El Nino winters one by one (description, no test)\n\nStrong: autumn RONI {STRONG} or more; then 1.0 to {STRONG}. Water as a share of the same gauge's usual, the big storms from Jan 1 to Apr 15, and how warm it snowed at Alta.\n")
+    say("| Winter | RONI | PDO | " + " | ".join(f"{p}: Dec 15-Feb / Mar 1-Apr 15 / big storms from Jan 1" for p in PLACES) + " | Alta snow from Dec 15, share of usual | Alta storm days, F |\n|" + "---|" * (len(PLACES) + 5))
     got, S = {}, src["seasonal"]
     for sets, winters in ((OLD, OLDER), (NEW, MODERN)):
         d15, j1, m1, a16 = (at(winters, *x) for x in ((12, 15), (1, 1), (3, 1), (4, 16)))
@@ -501,7 +531,6 @@ def strong(src, say):
             m, s = mark(a, winters)[0], three(a)
             e, l, r = (np.array([total(a[w:w + 1], i[w:w + 1], k[w] - i[w], int(0.1 * (k[w] - i[w])))[0] for w in range(len(winters))]) for i, k in ((d15, m1), (m1, a16), (j1, a16)))
             for i, w in enumerate(winters):
-                n, last = 0, -9
                 for k in np.argsort(-np.nan_to_num(s[i, j1[i] + 2:a16[i]]), kind="stable"):
                     if np.nan_to_num(s[i, j1[i] + 2 + k]) < m:
                         break
@@ -511,11 +540,11 @@ def strong(src, say):
                 got[w, p] = (e[i] / np.nanmean(e), l[i] / np.nanmean(l), len(got.get((w, p, "peaks"), [])), r[i] / np.nanmean(r))
         g, snow, rat = src["water"]["USC00420072"], [], []
         for i, w in enumerate(winters):
-            v = [g.get(first(w) + DAY * k, (None, None)) for k in range(d15[i], a16[i])]
+            v = [g.get(first(w) + DAY * k, (None, None, None)) for k in range(d15[i], a16[i])]
             n = [q[1] for q in v if q[1] is not None]
-            both = [q for q in v if None not in q and q[0] >= 0.1]
+            both = [q for q in v if q[0] is not None and q[2] is not None and q[0] >= 0.1]
             snow.append(sum(n) * len(v) / len(n) if len(n) >= 0.9 * len(v) else np.nan)
-            rat.append(sum(q[1] for q in both) / sum(q[0] for q in both) if len(both) >= 15 else np.nan)
+            rat.append(sum(q[0] * q[2] for q in both) / sum(q[0] for q in both) if len(both) >= 12 else np.nan)
         for i, w in enumerate(winters):
             got[w, "snow"] = snow[i] / np.nanmean(snow), rat[i]
     every = [w for w in (*OLDER, *MODERN) if w in S]
@@ -546,9 +575,9 @@ def read(src, out):
     together(ts, say)
     again = {(r["signal"], r["place"]) for r in rows if r["label"] in ("Helps", "Real but small or uneven", "A lean")}
     say("\n## The older winters, 1950-51 to 1978-79, read only for what passed or leaned\n")
+    older = tests(src, OLD, OLDER)[0]
     if again:
-        old, _ = tests(src, OLD, OLDER)
-        old = [t for t in old if (t["signal"], t["place"]) in again and all(np.isfinite(x).any(1).sum() >= 20 for x in t["x"])]
+        old = [t for t in older if (t["signal"], t["place"]) in again and all(np.isfinite(x).any(1).sum() >= 20 for x in t["x"])]
         if old:
             R, P, _ = judge(old)
             for t, r, p in zip(old, R, P):
@@ -558,6 +587,7 @@ def read(src, out):
             say(f"- {s}, {p}: no older record of the signal.")
     else:
         say("Nothing passed or leaned, so they were not read for a test.")
+    longer(ts, older, say)
     hindsight(src, say)
     usual(src, say)
     strong(src, say)

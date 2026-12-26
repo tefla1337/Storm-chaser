@@ -20,9 +20,9 @@ def world(effect=0.0):
     red = lambda: np.convolve(rng.normal(size=len(days) + 9), np.ones(10) / np.sqrt(10), "valid")  # noqa: E731
     daily = {k: red() for k in ("nao", "pna", "rmm1", "rmm2", "u10")}
     push = np.exp(effect * np.concatenate([np.zeros(21), daily["pna"][:-21]]))
-    names = sorted({g for s in (L.NEW, L.OLD) for v in s.values() for g in v})
+    names = sorted({g for s in (L.NEW, L.OLD) for v in s.values() for g in v} | set(L.THERMO.values()))
     storm = rng.random(len(days)) < 0.3
-    water = {g: {d: (round(float(x), 2), round(float(x) * 12, 1)) for d, x in zip(days, storm * rng.gamma(0.8, 0.5, len(days)) * push)} for g in names}
+    water = {g: {d: (round(float(x), 2), round(float(x) * 12, 1), round(20 + 5 * float(np.sin(d.toordinal())), 1)) for d, x in zip(days, storm * rng.gamma(0.8, 0.5, len(days)) * push)} for g in names}
     return {"water": water, "daily": {k: dict(zip(days, map(float, v))) for k, v in daily.items()},
             "seasonal": {w: (float(rng.normal()), float(rng.normal())) for w in range(1951, 2027)}, "warmings": [D(w, 1, 20) for w in range(1981, 2027, 2)]}
 
@@ -50,6 +50,11 @@ assert L.windows(x, [1999], 9)[0][0, 0] == 14
 x[0, i + 2] = np.nan
 assert np.isnan(L.windows(x, [1999], 9)[0][0, 0])
 
+# three days of tenths that add up to the mark count as reaching it
+z = np.zeros((1, 220))
+z[0, i:i + 3] = 0.1, 0.2, 0.5
+assert L.windows(z, [1999], 0.8)[1][0, 0] == 1 and L.windows(z[:, ::-1][:, ::-1], [1999], 0.81)[1][0, 0] == 0
+
 # the big-storm mark: five storms a winter, each at least five days from a bigger one
 y = np.zeros((2, 220))
 for n, (size, day) in enumerate(((5, 60), (4, 62), (3, 80), (2.5, 100), (2, 120), (1.5, 140), (1, 160))):
@@ -60,7 +65,7 @@ assert n == 2 and m == 1.5, m           # 5 (with the 4 two days later inside it
 # chance is not called; a planted signal is found, at its own place in the list, with its sign, in every place
 src = world()
 ts, _ = L.tests(src, L.NEW, L.MODERN)
-assert len(ts) == 41 and len({(t["signal"], t["place"]) for t in ts}) == 41
+assert len(ts) == 44 and len({(t["signal"], t["place"]) for t in ts}) == 44
 R, P, E = L.judge(ts, 2000)
 assert (E >= P - 1e-9).all() and E.min() > 0.02, E.min()
 found = L.reading(L.tests(world(0.35), L.NEW, L.MODERN)[0], 2000, 400)
@@ -72,11 +77,14 @@ less = [r for r in L.reading(L.tests(world(-0.35), L.NEW, L.MODERN)[0], 2000, 40
 assert all(r["r"] < 0 and r["gap"] < -15 for r in less)
 
 # labels, first that fits
-t = {"signal": "PNA", "place": "Alta"}
+t = {"signal": "PNA", "place": "Alta", "x": [0]}
 assert L.label(t, -.3, .001, .01, -20, -30, -10, True, .01) == "Helps"
 assert L.label(t, -.3, .001, .01, -9, -12, -5, True, .01) == L.label(t, -.3, .001, .01, -20, -30, -10, False, .01) == L.label(t, -.3, .001, .01, -20, -30, -10, True, .2) == "Real but small or uneven"
 assert L.label(t, -.2, .03, .5, -20, -30, -10, True, .03) == "A lean"
 assert L.label(t, .2, .03, .5, 20, 10, 30, True, .03) == "Not decided"             # the published work says the other way
+assert L.label(t, -.3, .001, .01, 20, 10, 30, True, .01) == "Real but small or uneven" and L.label(t, -.2, .03, .5, 5, -5, 16, True, .03) == "Not decided"        # odds and water at odds
+two = dict(t, signal="MJO", x=[0, 0])
+assert L.label(two, .3, .001, .01, -20, -30, -10, True, .01) == "Real but small or uneven" and L.label(two, .3, .001, .01, 20, 10, 30, True, .01) == "Helps"
 assert L.label(t, .0, .9, 1, 1, -12, 14, True, .9) == "No useful help"
 assert L.label(t, .0, .9, 1, 1, -12, 16, True, .9) == "Not decided"
 
@@ -84,7 +92,7 @@ assert L.label(t, .0, .9, 1, 1, -12, 16, True, .9) == "Not decided"
 with tempfile.TemporaryDirectory() as d:
     out = pathlib.Path(d) / "out.md"
     src["seasonal"][1998] = (2.2, 0.4)
-    L.PERMS, L.BOOTS = 500, 200
+    L.judge.__defaults__, L.shift.__defaults__, L.reading.__defaults__, L.BOOTS = (500, 1), (200, 1), (500, 200), 200
     L.read(src, out)
     page = out.read_text()
     assert "| 1997-98 | +2.2 | +0.4 |" in page and "nan" not in page.replace("nan/", ""), [x for x in page.splitlines() if "nan" in x][:3]
