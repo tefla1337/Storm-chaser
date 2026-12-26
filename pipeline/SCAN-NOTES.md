@@ -299,6 +299,10 @@ A link in the message: Aybars, Dec 14 (then the brief's; the app's since the bri
   goes back to `(date)` and `/scan`.
 - **Cutoff 5:15 am:** Utah's overnight charts were on time on 8 of 9 nights (Dec 18 to 26), the latest of those posted at 5:01 am.
 - **No `call` row for today:** Colorado's graded call is the last one before 5:00 am, so a 4:45 row would take the place of the evening's, on which he decided.
+- **What is graded until the 7 pm rule starts:** the number after the posts and reports, as before: a `/morning` row counts in place of the overnight one (`score_forecasts.py` header, "Same-day revisions").
+- **The task's prompt,** kept here word for word; change it with the task: "Storm Chaser overnight update for Aybars. 1. Attach the GitHub repo tefla1337/Storm-chaser with push access (add_repo) and clone it. Read CLAUDE.md.
+  2. Open pipeline/SCAN.md, read it from the top, and do its section "The overnight update", whole. Today's date is the current date in America/Denver. 3. Commit and push to main. Send no notification and no message to
+  anyone: end with one line saying what changed."
 - **It runs in the cloud:** nothing it reads needs his PC. OpenSnow, WeatherBell, the stakes and the reports do, or aren't up yet.
 
 ## The afternoon update
