@@ -148,7 +148,7 @@ MAPS = """(async () => {
         if (why) bad.push(`${name} ${why}`);
         out.count = (out.count || 0) + 1;
       };
-      const tap = async (b, name) => { if (stuck) return; delete cv.dataset.drawn; box.querySelector(".when").textContent = ""; const what = name + b.textContent.trim(); b.click(); await judge(what); };
+      const tap = async (b, name) => { if (stuck) return; delete cv.dataset.drawn; box.querySelector(".when").textContent = ""; const what = name + b.textContent.trim(); note(`${tab}, ${what}`); b.click(); await judge(what); };
       let stuck = false; // after a map that never finishes, the rest of its set is skipped, so the report still arrives
       await judge("first map");
       for (const l of on("[data-layer]").length ? on("[data-layer]") : [null]) {
@@ -238,13 +238,14 @@ def maps(site):
     """{tab: which of its maps don't draw, or None}"""
     start = time.monotonic()
     spent = lambda: time.monotonic() - start  # noqa: E731
-    out = drive(site, MAPS, LONGEST, QUIET)
+    where = lambda out: f"at {out['at']}" if "at" in out else "before the first map"  # noqa: E731
+    out, first = drive(site, MAPS, LONGEST, QUIET), {}
     if (not out or "at" in out) and LONGEST - spent() >= AGAIN:      # a Chrome that doesn't start, or stops on the way, gets one more try
-        print(f"First try stopped {out.get('at') and 'at ' + out['at'] or 'before the first map'}, after {spent():.0f} s")
-        out = drive(site, MAPS, LONGEST - spent(), QUIET)
+        print(f"First try stopped {where(out)}, after {spent():.0f} s")
+        first, out = out, drive(site, MAPS, LONGEST - spent(), QUIET)
     print(f"{out.get('count', 0)} maps tried in {spent():.0f} s")
-    why = f"no answer, stopped at {out['at']}" if "at" in out else "no answer"
-    return {t: out.get(t, why) for t in [*TABS, *(["storm maps"] if (pathlib.Path(site) / "maps").exists() else [])]}
+    tabs = [*TABS, *(["storm maps"] if (pathlib.Path(site) / "maps").exists() else [])]
+    return {t: first.get(t) or out.get(t, f"no answer, stopped {where(out or first)}") for t in tabs}     # what the first try found wrong still counts
 
 
 if __name__ == "__main__":
