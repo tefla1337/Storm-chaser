@@ -121,4 +121,57 @@ with tempfile.TemporaryDirectory() as tmp:
     log, after = run(stations="body")
     assert log.count("stations: try") == 3 and "done: 1 stations" in log, log
     assert json.loads(next(v for k, v in after.items() if k.startswith("daily")))["stations"][T] == snap
+
+# The observer in town: ACIS's own words kept as sent; any failure, or fewer readings than on file, leaves the file and only warns
+TOWN = {"town_observer": {"sid": "1", "first_day": "2026-12-12"}}
+DAYS = [["2026-12-12", ["0.08", 8], ["1.5", 8]], ["2026-12-13", ["T", 7], ["T", 7]], ["2026-12-14", ["M", -1], ["M", -1]],
+        ["2026-12-15", ["0.40A", 8], ["4.5A", 8]]]
+asked, reply = [], {}
+
+
+class Acis(BaseHTTPRequestHandler):
+    def log_message(self, *a):
+        pass
+
+    def do_POST(self):
+        asked.append((json.loads(self.rfile.read(int(self.headers["Content-Length"]))), self.headers["User-Agent"]))
+        with contextlib.suppress(OSError):
+            if reply["m"] == 500:
+                return self.send_error(500)
+            self.send_response(200)
+            self.end_headers()
+            while reply["m"] == "slow":
+                self.wfile.write(b" ")
+                time.sleep(0.05)
+            self.wfile.write(reply["m"] if isinstance(reply["m"], bytes) else json.dumps(reply["m"]).encode())
+
+
+town = ThreadingHTTPServer(("127.0.0.1", 0), Acis)
+town.daemon_threads = True
+threading.Thread(target=town.serve_forever, daemon=True).start()
+fo.ACIS, limit, fo.TOWN_S = f"http://127.0.0.1:{town.server_port}", fo.TOWN_S, 0.5
+assert job - int(re.search(r"^BUDGET_S = (\d+)", src, re.M).group(1)) - limit >= 180
+with tempfile.TemporaryDirectory() as tmp:
+    root = pathlib.Path(tmp)
+    f = root / fo.TOWN_FILE
+
+    def ask(m, cfg=TOWN):
+        reply["m"] = m
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            fo.town_observer(cfg, root, dt.date(2026, 12, 15))
+        return out.getvalue()
+
+    assert ask({"data": DAYS}, {}) == "" and not asked and not f.exists()          # no observer named: nothing asked
+    assert "::warning::" in ask(500) and not f.exists()
+    assert "3 readings to 2026-12-15" in ask({"data": DAYS})
+    good = f.read_text()
+    assert good.splitlines() == ["date,water_in,water_hour,snow_in,snow_hour", "2026-12-12,0.08,8,1.5,8", "2026-12-13,T,7,T,7",
+                                 "2026-12-14,M,-1,M,-1", "2026-12-15,0.40A,8,4.5A,8"]
+    assert (asked[-1][0]["sdate"], asked[-1][0]["edate"], asked[-1][1]) == ("2026-12-12", "2026-12-15", "snow-observations")
+    for bad in (500, "slow", b"<html>", {"error": "no data available"}, {"data": []}, {"data": DAYS[:2]}, {"data": [["2026-12-12"]]}):
+        log = ask(bad)
+        assert "::warning::" in log and f.read_text() == good, (bad, log)
+    late = [*DAYS[:2], ["2026-12-14", ["0.05", 8], ["1.0", 8]], DAYS[3]]           # a late reading comes in by itself
+    assert "4 readings" in ask({"data": late}) and "2026-12-14,0.05,8,1.0,8" in f.read_text()
 print("fetch_obs: all tests passed")
