@@ -45,7 +45,7 @@ Definition (fixed Dec 21 2026, before any `nws` row was scored):
   Winter Park and Snowmass state no report time: the 5 am window is assumed there, as in our own rows.
 - One grid per row: the newest stored fetch, made before the read, that holds every step the row needs, so all its steps are one issue. Steps
   start with the one under way at the fetch, so from 11 am MST a row for tomorrow morning falls back to the last grid
-  fetched before 11; an issue since then is missed.
+  fetched before 11; an issue since then is missed. The app's table does otherwise (pieced()); no row is made from that.
 - The step under way at the read is used whole. The stored grids always still hold it (no site blank in 114 fetches).
   For next-morning rows a grid issued inside the row's first step is the usual case: 17 of 32 site-days at a 10 am MST
   read, Dec 18-21 2026. Comparing the last issue made inside a step with the last one before it (each site and step
@@ -131,6 +131,38 @@ def pick(snaps, site, first, last, now):
         if None not in xs:
             return stem, g, xs
     raise ValueError(why)
+
+
+def pieced(snaps, site, day, now):
+    """(value of each step, issue time of the grid each came from) for report morning `day` at `now` (UTC); ValueError with
+    the reason if a step has none. For the app's table only (app_data.py); no logged or scored row is made from it.
+
+    pick() wants one grid with every step, and on an evening none may be left: a new issue has dropped the first steps and
+    the last grid that held them is too old. Here each step stands on its own: the newest grid issued BEFORE THE STEP BEGAN
+    that holds it. So a step still to come is the newest forecast, and one under way or over keeps the last forecast made for
+    all 6 of its hours, never a later issue that may hold only what is left (header, "The step under way"). Kept from pick():
+    one point (the newest stored fetch's), nothing fetched after `now`, and `stale_hours`, counted at `now`, or at the
+    step's start once it has begun. What it can't mend: when an office moves snow from a step that is over to one still to come,
+    or back, between two issues, the sum counts it twice or not at all."""
+    grids, at = [], None
+    for stem, data in sorted(snaps, key=lambda s: s[0], reverse=True):
+        g = (data.get("sites") or {}).get(site)
+        if not g or not g.get("update") or not fetched_by(stem, now):
+            continue
+        at = read_at(g, site) if at is None else at
+        if read_at(g, site) == at:
+            grids.append((fn.parse_time(g["update"]), {fn.parse_time(r["t"]): r["snow_in"] for r in g["rows"]}))
+    if not grids:
+        raise ValueError("no stored grid for this site")
+    grids.sort(key=lambda x: x[0], reverse=True)   # by issue; the sort is stable, so of one issue the newest fetch comes first
+    xs, issues = [], []
+    for t in needed(day, day):
+        x, issue = next(((have[t], u) for u, have in grids if u < t and have.get(t) is not None), (None, None))
+        if x is None or (min(now, t) - issue).total_seconds() / 3600 > CFG["stale_hours"]:
+            raise ValueError(f"no current grid issued before {fn.mt(t.isoformat())} holds the 6 h from then")
+        xs.append(x)
+        issues.append(issue)
+    return xs, issues
 
 
 def window(snaps, site, first, last, now):
