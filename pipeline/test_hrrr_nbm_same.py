@@ -142,6 +142,12 @@ with tempfile.TemporaryDirectory() as tmp:
     check(cal["2023-24", "12"]["absent"] == [day + DAY] and cal["2023-24", "12"]["whole"] == 1 and cal["2023-24", "12"]["named"] == 180
           and cal["2023-24", "12"]["days"] == 182 and cal["2022-23", "00"]["days"] == 181 and cal["2023-24", "18"]["absent"] == [day, day + DAY],
           "a run-day absent from both the data and the missing list is reported, per season and cycle (182 days in a leap winter)")
+for gone, want in (([5], "short"), ([5, 9], "named")):
+    st = store([("12", jan - DAY)], drop=(5, 9))
+    st["named"]["12", jan - DAY] = {(h, None) for h in gone}
+    c = {(x["season"], x["cycle"]): x for x in hs.same_calendar(st)}["2023-24", "12"]
+    check((c["short"], c["named"]) == (([jan - DAY], 0) if want == "short" else ([], 1)),
+          f"f05 and f09 missing, {len(gone)} of them in the missing list: the run-day is {want}")
 check(hs.day_ranges([D(2025, 1, 3), D(2025, 1, 1), D(2025, 1, 2), D(2025, 2, 1)]) == "2025-01-01 to 2025-01-03, 2025-02-01", "run-day lists print as ranges")
 check(hs.same_load("/nonexistent", {"R-COPPER"}) is None, "nothing stored: no section")
 
@@ -226,6 +232,9 @@ check(all("Night-before cell (W3" in x for x in o.values()) and o[1].count(f"**H
       "every outcome says whether the night-before cell passed, for whom and with which label")
 check("Outcome 5" in o[5] and "- W3: H (both passed; X′ against H favours H" in o[5] and "00z runs" in o[5] and "- W2-quiet:" not in o[5],
       "the night outcome names the window, its run hour and the member")
+elsewhere = storms("Jackson Hole", four, w="W3") + storms("Jackson Hole", four, w="W2")
+check({k[:2] for k, _, m, _ in hs.nbm_passes(ev(elsewhere)) if m == "H"} == {("W3", "Jackson Hole"), ("W2-quiet", "Jackson Hole")}
+      and "Outcome 6" in text(elsewhere), "the night outcome needs the Colorado pool: passes at Jackson alone, in both windows, are \"not shown\"")
 both = text(pool(four, w="W3", **XWIN) + pool(four, w="W2"))
 check("- W3: X′ (the member that passed)" in both and "- W2-quiet: H (both" in both and "18z runs" in both, "both windows pass: each member chosen on its own window")
 twice = text(pool(four, w="W3", h=4.0, n=9.0, obs=5.6))    # H and X′ both pass, X′ the nearer

@@ -49,6 +49,7 @@ import nws_rows as nr  # noqa: E402
 import save_update as su  # noqa: E402
 import score_forecasts as sf  # noqa: E402
 from archive_storms import season_branch  # noqa: E402
+from rules_check import brief_files  # noqa: E402
 from utah_fam_read import plausible  # noqa: E402
 
 MT, UTC = ZoneInfo("America/Denver"), dt.timezone.utc
@@ -151,7 +152,7 @@ def region_part(text, heading):
 
 
 def brief(main):
-    path = max(main.glob("live/briefs/????-??-??.md"), default=None)
+    path = max(brief_files(main), default=None)
     if not path:
         raise ValueError("no brief")
     s = sections(path.read_text(encoding="utf-8"))
@@ -175,7 +176,7 @@ def dated(main):
 
 def written_day(main, today):
     """The day of the newest words: the newest brief's, or the newest section date (dated()) where that is later. None if nothing is."""
-    days = [p.stem for p in main.glob("live/briefs/????-??-??.md")] + [d for d, _ in dated(main)]
+    days = [p.stem for p in brief_files(main)] + [d for d, _ in dated(main)]
     return max((d for d in days if d <= today.isoformat()), default=None)
 
 

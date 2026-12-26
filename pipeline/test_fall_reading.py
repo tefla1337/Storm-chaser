@@ -218,4 +218,22 @@ with tempfile.TemporaryDirectory() as t:
     check("exists" in str(step("fetch", t / "g.csv")[1]), "the gauges are fetched once: a stored file is not replaced")
     whys = fall(same(1), same(1), amounts=False)[fr.NIGHT][0].values()
     check(all(r.rrfs is None and r.hrrr is None for r in whys), "the counts step holds no forecast amount")
+
+# ---------------------------------------------------------------- the winter check's own dates, over New Year (TODO.md, Jan 2)
+FIRST, LAST = dt.date(2026, 12, 12), dt.date(2027, 1, 1)
+STORMS = {dt.date(2026, 12, 14): 0.5, dt.date(2026, 12, 23): 0.6, dt.date(2026, 12, 31): 0.4, dt.date(2027, 1, 1): 0.5}
+with tempfile.TemporaryDirectory() as t:
+    t = pathlib.Path(t)
+    gauge_file(t / "g.csv")
+    save_files(t / "save", same(1.5), same(1))
+    dates = ("--first", FIRST, "--last", LAST)
+    counts, code = step("counts", t / "save", t / "g.csv", *dates)
+    check(code == 0 and "night-before: 21 dates, 2026-12-12 to 2027-01-01" in counts and "morning-of: 20 dates" in counts and "left out:" not in counts
+          and "4, in 3 runs of gauge-wet days" in counts, "winter dates: 21 days, none lost at New Year, Dec 31 and Jan 1 one run")
+    out, code = step("read", t / "save", t / "g.csv", "--reviewed", *dates)
+    check(code == 0 and "RRFS: ran wet. 1.500" in out and "HRRR: neither shown" in out and "days to" not in out and "| 2027-01-01 |" in out,
+          "the winter reading runs, labels the planted wet model, and has no operational split")
+one = fall(same(1.5), same(1.5), water=lambda g, d: 0.3)[fr.NIGHT][0]
+gap = {k: v._replace(rrfs=round(v.gauge * 1.5)) for k, v in one.items()}
+check(len(fr.storms(gap)) == 1 and fr.lean(gap, "RRFS")[0] == "neither shown", "wet every day is one storm: 1.5 times wet earns no label")
 print("all fall_reading checks passed")

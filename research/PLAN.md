@@ -2854,6 +2854,114 @@ So a gain of 3 points (0.3" of a 10" storm) would probably be seen and one of 5 
 **Weak spots, known now.** One stake; boards settle up to 12 h. Picked by what fell, not by a forecast, and an error in a storm's measured water moves both its wetness and its ratio. The temperature is what happened; a forecast's holds to about 3 days (§24). **Built in** `research/warm_wet_alta.py`.
 **Done Dec 25:** (1) yes, 9.3 to 1 against 14.0; (2) no, close; (3) no; (4) no line. The ratios are in `playbook/sites/alta-snowbird.md`, never as a multiplier: forecast water often runs short at Alta. A trial card checking a forecast's snow against its own water was tried in a dry run and dropped: it moved no number and would not have started on February 2020 (`research/backtest.md`, "How much snow a warm, wet storm makes at Alta", with what would reopen it). Added after the look, and marked so there: a fit with wind, the finish's size, and the average miss by tool.
 
+## 31. The January 3 short-range review: what it reads, and what would change (rules fixed Dec 25 2026, revised Dec 26 after review, before any result was read)
+
+**Why.** On Sun Jan 3 2027 Aybars renews, narrows or drops the short-range trial (`pipeline/SCAN.md`, "Short-range guidance trial"). **These rules give a recommendation; the choice is his.** Thin evidence means keep: "Why drop the short range trial? That may matter for my tier 3 day trips" (Aybars, Dec 21).
+
+**Three weeks can't say which model is closer.** That takes three seasons and 20+ storms that aren't ties (`ROADMAP.md` §3; §6). **No resort's winner is named from fewer than 20 snowy mornings (1"+ reported), so none is on Jan 3** (20 mornings at most, dry ones included); from 20 it is a description.
+
+**Not blind to.** From `research/backtest.md`: both models ran wet this fall; HRRR sat farther than NBM at A-Basin and Copper in four past winters and ran about 2" low on Alta's bigger nights; §20's hint. Of this winter: eight trial entries, all Colorado (Dec 14, 15, 21, 25); three marks in the storm logs, seen by accident while counting them (one look "helped", one "helped a little / unchanged", one table line saying something ran "2" low, then 0.9" low"); the northwest-flow card's line that the RRFS mean ran about 30% low at Alta on Dec 12; 5 snowy mornings of 11 at Copper and 6 of 11 at A-Basin; 2 runs of gauge-wet days, Dec 12 to 24. The minimums were picked knowing these.
+
+### Timing by hour, Colorado: did the looks help?
+- **Window:** one resort and one ski day, from Dec 14. **Eligible** if an update's `Short-range check:` line lists it (a listed site means the next ski day unless the line names another) or it has an entry. Each is *looked at* (one look is enough), *deferred* (only `deferred` entries) or *missed* (no entry, or no run covered it). **Storm:** ski days in a row with an eligible window.
+- **Each look is judged by its own entry,** the provisional call against the final one written there, so a later change from other sources is never credited to it. Only a change of **decision** counts: verdict, resort, day, or hours to ski or leave. A new number alone is "nothing changed".
+- **Helped,** by what was reported: a verdict moved toward GO and 6"+ fell, or toward SKIP and less did; the new resort or day got 1"+ more than the old; or, for hours, the snow fell on the side of opening the final call said (hourly gauge, stake camera or his word). **Hurt** is the reverse; anything else is no difference.
+- **A switch of resort or day is one change,** counted once, in the window of the pick it left.
+- **Net per window:** helped, hurt, no difference (also when it was both) or nothing changed. **Unknown,** counted but not judged: every look lacks a provisional call, or its change has nothing to check it against.
+- Someone who didn't write the entries judges, from the logged numbers and not the log's own "helped".
+- **Cost** is said and decides nothing: plumes on the `runs:` lines, plus HRRR frames an entry names. Unnamed frames go uncounted.
+
+| First match wins | When |
+|---|---|
+| **Too thin: keep as now** | under 10 judged windows or 3 storms. Any harm is still said |
+| **Drop** | hurt in at least two more windows than it helped |
+| **Keep** | helped in at least one, and in at least as many as it hurt |
+| **Narrow** | anything else, "nothing changed" throughout included: one look, at 5:15 pm, for the next day's pick |
+
+**Counts are cumulative from Dec 14.** The first review that reaches 10 windows in 3 storms, Jan 3 or a monthly one after it, decides. Still thin on Apr 30 2027: it is put to Aybars as it is, with the counts. If over a quarter of eligible windows were missed, fixing that comes first: a missed look is no evidence against a model.
+
+### Amounts at Copper, A-Basin and Winter Park: §18's winter label, per model
+Read once, on Jan 2, for Dec 12 to Jan 1 (`TODO.md`); never rerun.
+- **Under 5 runs of gauge-wet days** in its `counts` step: the label is said as a description and changes nothing. Five is our own judgment; a snowy winter without dry breaks can fall short too.
+- **"Ran wet" again: timing only** is proposed. This is the "change to how a brief reads that model's amounts" §18 allows: that model's amount is not quoted alone and is no support for going higher. It speaks for water at the four gauges together (none at Winter Park's resort point), never that NBM is closer.
+- **Not "ran wet" again:** as now, a model's amount moves ours only with a reason and other support.
+- **The next morning's average keeps both its RRFS chart and its HRRR third either way;** its own 20-storm line in `TODO.md` decides it.
+
+### Also on Jan 3
+- **Said, whatever the outcome:** §18's fall line for each model, and §20's hint for averaging RRFS snow at Utah's ratio with NBM, which carries no weight (§11 decides). Both are worded in `research/backtest.md`.
+- **Kept as now, not judged:** Alta and Jackson trip checks (no trip was in play), Steamboat amounts, and the line that says HRRR and NBM are far apart (no saved field counts it).
+- **Asked: HRRR's 2" low lean at Alta.** Both measured winters show it. Where HRRR's overnight snow at Alta is quoted alone, and it or NBM says 3"+, add "HRRR has run about 2" low here on such nights (two winters)"? Never a correction. It comes out on Apr 30 if, over 20+ such mornings, HRRR's average miss is not low.
+- **Asked: keep the evening number's start on the 12z NBM,** about 12 hours old by design at 5:15 pm and the only one tested? Run and reading time are on file at A-Basin and Copper (the `nbm-alone` row's note, `live/forecasts.csv`); elsewhere only the newest NBM on the page is (`runs.nbm.run`, `live/updates/`).
+
+**The review may not conclude** that a model is closer; that agreement is skill; that "too thin" or "neither shown" means fine, or useless; or anything about Jackson or Alta trips, or about inches of snow from water. "Inside 60 hours" (`playbook/model-trust.md`) keeps its status.
+
+**If he drops it,** the looks and their images stop. The RRFS charts are still fetched and saved (`rrfs_sites` stays): §11, §27 and the average are built on them.
+
+## 32. Is the newest European run closer than the average of the last few? (rules fixed Dec 26 2026, revised the same day after review, before any of these runs was set beside a gauge)
+
+**Why.** The app now shows four European (ECMWF) single runs a day, with the two before each. When the newest one jumps, nothing here says whether to believe it. `playbook/model-trust.md` tells a brief at 4 to 6 days that
+"agreement and trend matter more than any number"; that has never been tested. **Gate:** how a brief, or Aybars at the Storm track and Total snow maps, reads a run that disagrees with the ones before it.
+
+**Seen before the rules were fixed.** The source's coverage, by counts. The Dec 25 checks of one 06z run against ECMWF's own files. §14's result (ECMWF's ensemble mean closer than GEFS's) and §21's. Nothing on run against run.
+From the literature (abstract only): Hamill (2003, *Weather and Forecasting* 18, 933-937) found that extending a trend across runs had little value, in 23 years of an older American model's temperatures. Averaging runs of different start times
+is an old, cheap way to lower the average miss, partly just by smoothing. So an average that wins here is no surprise; the guard below asks if it wins by more than smoothing.
+
+**Data.** Open-Meteo's Single Runs API: every 00, 06, 12 and 18z run of the 9 km ECMWF single run, hourly water at the nearest grid point, free (CC BY 4.0). About 1,200 runs, a few MB, instead of 9 GB of ECMWF's own files. The source's 3-hour steps past hour 90
+and 6-hour steps past hour 144 are spread over the hours, which only matters at a day's edge.
+- **First, five runs are set against ECMWF's own files** (`run_archive.py check`): 00z Jan 15 2025, 18z Mar 5 2025, 12z Jan 6 2026 and 06z Feb 10 2026 on the 0.25° files, 06z Dec 14 2026 on the 0.1° ones; one with under an inch of water over the six gauges
+  gives way to the next day's, as does one with a file missing. Each passes if its steps match best with no shift in time (tried: 1 and 3 hours either way), the correlation is 0.90+, and, on the 0.1° run, the total is within 10%. **Any run that fails stops the test** until the reason is found.
+  *Run Dec 26, before any gauge was read:* every run's best match is with no shift, and the 0.1° run matches at 0.98 with 3.16" against 3.11". Two of the four 0.25° runs fell under 0.90 (0.898 and 0.800). The likely reason is the coarser file: one point of it stands for a
+  quarter degree of mountains. Set against the average of nine of the service's points over that area, the two match at 0.96 and 0.94. The 0.90 line was not moved; the nine-point step was added after the failure, and passes only at 0.90+, with no shift, and ahead of the
+  run six hours older read the same way, since averaging alone lifts a match. The page is on `research-data`, `newest-run/source-check.md`.
+- **Two winters, 2024-25 and 2025-26,** one model version throughout: cycle 49r1 began Nov 12 2024, 50r1 on May 12 2026. This winter runs on 50r1 and is not read.
+- **Gauges, days, regions, gaps:** §14's, its two second reads left out. Water, not snow. Utah, Jackson and Colorado count a third each.
+
+**What is compared.** An issue time is the start of a run, T, on UTC date D, from D = Nov 14. A window covers the gauge's own days D+a to D+b and ends by Apr 15. Every forecast compared at T is of the same days and was out by the time T's run was.
+| Window | Runs | Newest | The average it meets |
+|---|---|---|---|
+| **Days 3 to 4 (the main question)** | all four a day | the run started at T | T's and the two before it, 6 and 12 h older: the three the app shows |
+| Days 1 to 2 (supporting) | all four | same | same |
+| Days 6 to 8 (supporting) | 00z and 12z | same | T's and the two whole runs before it, 12 and 24 h older |
+
+Day 5 is left out because the 06z and 18z runs stop at hour 144. If any of the three runs is missing or blank in the window, the row is dropped and counted.
+
+**One factor for all:** each place and window's gauge total over the three-run average's total in the *other* winter, given to the newest run and the averages alike. It takes out the grid's own dryness and can favor neither side.
+
+**Score.** §14's: average miss over every row, dry ones included, divided by the place's average gauge water, regions a third each. **Gain** above 0 means the newest is closer; below 0, the average, each against the other's miss, so both meet the same bar.
+Range: whole 10-day blocks of issue dates redrawn within each winter, all places together, factors refitted, 10,000 times, seed 20261226.
+**The smoothing guard:** each side is refitted by a straight line on the other winter (least squares, per place and window, nothing below 0), so both are as smooth as serves them best, and scored again. A winner must also be ahead there.
+
+**Reading, first label that fits.**
+- **The newest / the average is closer:** the 95% range clears 0, both winters point that way, the guard agrees, gain 5%+.
+- **... slightly closer:** the same with a gain under 5%. Said as "true but too small to change a reading".
+- **About the same:** the whole 95% range inside 5% either way.
+- **Not decided:** anything else. Never worded as "no difference".
+
+**After a big jump (the decision itself; each window read separately).** A jump: after the factor, the newest is 1.5+ times the average of the two earlier runs, or they are 1.5+ times it, and they are 0.30"+ apart at a place.
+A region's issue time scores the average miss, in inches of water, over its jumping places, for the newest, the three-run average and the two earlier runs' average. **One vote a storm:** in each region the first jump to come in counts,
+and every other within the next 5 days is dropped; then the next first. Not the widest, which would need later runs to know. The regions' storms are pooled. Ranges as in §14: 95%, whole 10-day blocks, all regions together.
+Days 3 to 4 is the main reading here too; the others are marked supporting.
+- **Under 20 storms: counts only,** no miss and no range.
+- **Follow the newest:** its miss is smaller than the average's, the range of the difference clear of 0, both winters the same way, and it is no larger without the factor, since the app's maps carry none. **Use the average:** the mirror.
+- **Keep to the two earlier runs:** takes the place of "use the average" where the average's miss is also larger than theirs, that range clear of 0 too, and no smaller without the factor.
+- **Otherwise: not decided.** All three misses are printed.
+- There is no smoothing guard here, on purpose: after a jump the choice is which number to go by, and an average that wins by hedging is still the better number. A reading of "use the average" says so, and never that the jump was wrong.
+- Jumps up and jumps down are printed apart, with counts and no label.
+
+**Printed beside, no verdict:** the average of two runs, and of four (days 1 to 2, and 3 to 4 without the 00z issue times, where the fourth run back stops short), each with the newest on the same rows; the newest against the one run before it, by start
+hour, which says what an 06z or 18z run adds; each region; windows where the newest and the average of three come to 0.50"+ on average; and, on 00z runs for days 1 to 2 and 6 to 8, §14's saved ensemble mean beside the newest and the average, each with its own factor.
+
+**What a result can do.** One proposal to Aybars: a line on how a brief and the app's two maps read a jump, and what to do with the trend card at 4 to 6 days. Nothing in `playbook/` changes here.
+**It can't say** anything about days 9 to 15, snow ratio, where a storm track goes, the ensembles' own trend, other models, or this winter's model version.
+
+**Weak spots.** Two winters is few, and each factor rests on one. The rows overlap heavily; the 10-day blocks are the guard, about 30 of them. The reviewer's trial on invented data put the 95% range at 2 to 4 points either side: a true gain of 10% was called every time, 5% two times in three or better, and a tie was called for a side under one time in ten. The jump
+reading is weaker: "not decided" is likely unless the gap is large. Nearest grid point on a 9 km grid. The archive is a third party's copy.
+The guard's line is fitted by squares and scored by plain miss, the usual shortcut.
+"First jump" depends on 1.5 times and 0.30", taken from §14 and not tried at other values. A half-inch storm that every run missed the same way counts for neither side.
+
+**Order of work.** (1) `run_archive.py`: the pull and a coverage page, counts only, with the check against ECMWF's files. (2) `run_score.py`, tested on invented data: a planted better newest run is found, a planted better average is found, runs that are
+all alike read "about the same", swapping sides flips the sign, a factor never uses its own winter, a storm's vote never looks ahead. (3) These rules and both scripts reviewed; then one run and one reading in `research/backtest.md`. One PR.
+
 ## Order
 1. Done Dec 15: the archive probe; the Rendezvous Bowl record; the first extraction sample (result and next
    step on `research-data`, `extraction-sample/RESULT.md`); the Hours fill, which mostly failed
@@ -2882,3 +2990,5 @@ So a gain of 3 points (0.3" of a 10" storm) would probably be seen and one of 5 
 21. Done Dec 25: §27 Part 1, the RRFS chart's ratio against ours at Alta (`research/backtest.md`, "The snow ratio inside Utah's RRFS chart, at Alta"); Part 2 is read Apr 30 2027 at the latest.
 22. Done Dec 25: §29's test of which day NBM puts a storm's snow on (`research/backtest.md`, "Does NBM put a storm's snow on the right day?"); the boxes stay, with their record in the app's note (PR 234).
 23. Done Dec 25: §30's measure of how much snow a warm, wet storm makes at Alta (`research/backtest.md`, "How much snow a warm, wet storm makes at Alta"); a note for the Alta site file, a trial card tried in a dry run and dropped (PR 237).
+24. Added Dec 25: §31's rules for the Jan 3 short-range review; read that day (`TODO.md`).
+25. Done Dec 26: §32's test of the newest European run against the average of the last three (`research/backtest.md`, "Is the newest European run closer than the average of the last three?"); no rule came of it.

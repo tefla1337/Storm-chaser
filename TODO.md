@@ -35,7 +35,8 @@ item when it's done (CLAUDE.md, "One home per fact").
       python3 research/fall_reading.py counts ../winter-save research/winter-gauges-2027.csv --first 2026-12-12 --last 2027-01-01
       python3 research/fall_reading.py read   ../winter-save research/winter-gauges-2027.csv --first 2026-12-12 --last 2027-01-01 --reviewed
       ```
-      Commit the new gauge file and add the result to that section. Take each model's fall line to the Jan 3 review. Only a model that is "ran wet" again gets a proposal on how a brief reads its amounts (Aybars decides); otherwise nothing changes.
+      Before `read`, `counts` should leave no day out: `fetch` never overwrites, so if Jan 1 is not posted yet, delete the gauge file and fetch again later.
+      Commit the gauge file, add the result to that section, and note the runs of gauge-wet days. Take each model's fall line to the Jan 3 review. What the winter label can change: `research/PLAN.md` §31.
 - [ ] **Research month (to ~Jan 15), run from Claude Code** (`CLAUDE.md` "Where the work happens"): workstreams
       and gates in `research/PLAN.md`; the next jobs, in the order Aybars approved (each code or findings
       change is a PR, review level per `pipeline/REVIEW.md` "Which review a PR gets").
@@ -97,19 +98,12 @@ item when it's done (CLAUDE.md, "One home per fact").
 - [ ] **Mon Mar 15 2027 (first weekday of daylight time):** check the Aspen pages' clock in `obs` `aspen/log.csv`: "Last
       refreshed" was `last_modified` (UTC) minus 7 h in every fetch through Dec 21; minus 6 h means the page moved to MDT. Record it in
       `pipeline/aspen_stations.py`'s header ("Station facts") before any row after Mar 14 is scored (`IMPROVE.md`, Aspen item).
-- [ ] **Sun Jan 3 2027:** Short-range trial ends: review it (`pipeline/REVIEW.md`), reweigh `model-trust.md` "Inside 60
-      hours" (at Copper and A-Basin, snow from the resort rows of the scorecard's "RRFS and HRRR at two points"; the runs since Dec 11 are filled in, but counted reports start Dec 15, so a cell reaches its 20 rows on Jan 3 only if no morning is missed), ask Aybars to renew, narrow or drop; empty `rrfs_sites` if dropped; cut the trial section of
-      `SCAN.md` down to what survives.
+- [ ] **Sun Jan 3 2027:** Short-range trial ends: review it by `research/PLAN.md` §31 (what is read, what each answer needs, the questions for Aybars; `pipeline/REVIEW.md` for the counts), look again at `model-trust.md` "Inside 60 hours", and ask him to renew, narrow or drop.
+      Too thin: count again at each monthly review, Apr 30 at the latest (§31).
+      Then cut the trial section of `SCAN.md` down to what survives. Two offers from the past winters are still open for him: a scored shadow line on storm nights, and one for the HRRR and NBM average at Alta and Steamboat only (`research/backtest.md`, "…, storm nights" and "…, same time", proposals).
 - [ ] **Sun Jan 3 2027: ask Aybars to start the new grading** (each storm by the number standing at 7:00 pm MT; the brief already stopped, Dec 24). On his yes set `STANDING_START` to Jan 4 (`pipeline/score_forecasts.py`), after the Jan 3 5:15 pm update; the run steps then log `/am@HH:MM` and `/pm@HH:MM`. First check: `pipeline/SCAN-NOTES.md` "The grading start" matches the "Standing forecast" definition (`pipeline/score_forecasts.py` header), reviewed before any result is read.
 - [ ] **Sun Jan 10 2027 (monthly review):** read the scorecard's "Moved away from NBM" counts (rule:
       `pipeline/score_forecasts.py` header, same name).
-- [ ] **Sun Jan 3 2027, with the short-range review:** read `research/backtest.md`, "Short range against NBM, same time" (outcome
-      "Not shown": against the same hour's NBM at the resort point, neither HRRR nor the HRRR + NBM average is shown closer in
-      Colorado, morning before or night before; the average still sits nearer at the Collins stake and Steamboat the morning before; at Steamboat it simply says less).
-      Then "…, storm nights": outcome 3, the average closer than NBM on Colorado nights with snow already falling, by 0.1" to 0.4", mostly Steamboat's and possibly the
-      daytime estimate's bias; none at Copper. Open for Aybars: a scored storm-night shadow line.
-      Then "Past RRFS snow at Utah's ratio", as a hint and no weight: one day out, averaging it with NBM was closer than NBM in 23 storms to 8, the median miss only 0.1" smaller; `research/PLAN.md` §11 decides. Its table 5, looked at afterwards: all three averaged, 24 to 5 and 0.5" smaller. That average is now the next morning's start on trial (the 20-storm line in this file).
-      Open for Aybars: which NBM run the 5:15 pm update's number comes from and how old it is; a shadow line for the average at Alta and Steamboat only.
 - [ ] **Sun Jan 10 2027 (monthly review):** Jackson headline shadow (scorecard, "Jackson Hole headline shadow"): read
       counts only (rows, units). Each later monthly review, until it has 20 counted rows: counts only; the first with
       20+ reads T once by the rule in `pipeline/score_forecasts.py`'s header; Apr 30 2027 at the latest, as a description.
@@ -132,6 +126,8 @@ item when it's done (CLAUDE.md, "One home per fact").
 - [ ] **Sat Jan 23 2027:** does Utah's Alta level hold in January? Forecasts only, on that month's saved charts: `utah_level.py recipe` and `days`, `balloon_ratio.py`. Its snow over raw water times the formula ratio within 9% of the fall's (European 1.85, American 1.91): nothing changes. Further off: run `steps` on recipe and days files cut to January's runs and bring Aybars the card "Alta's start, January to April".
 - [ ] **Fri Apr 30 2027:** read "Alta's start, January to April" (`playbook/model-trust.md`) against this winter's Alta reports: the two family rows' middle, and the middle plus a tenth, storms with a day of 1"+ of water apart from the rest (Utah's formula runs high on those, PLAN §23). Keep or drop.
 - [ ] **Fri Apr 30 2027, or the 10th of an earlier month if this winter has 18 Alta storms by then:** the one read of Alta's next-morning number with the chart's water, raised by K, at our corrected ratio (`research/PLAN.md` §27 Parts 2 and 3). Write its code on invented data and have it reviewed by Mar 1, since the count could reach 18 by Mar 10; no read before that review. Counts only before then.
+- [ ] **Sat May 15 2027:** the standing notes that keep the 5:15 pm task from stopping end May 31. If the two updates run on into June, set a later `LAST` in `pipeline/brief_pointer.py`,
+      run it and commit; if not, leave them.
 - [ ] **Fri Apr 30 2027:** where Steamboat's summit landed when NBM called 3"+ (`research/PLAN.md` §19 Test 2, this winter's log from Dec 24).
 - [ ] **Fri Apr 30 2027:** the one read of this winter's Utah ranges at Alta (`range_width.py utah`, `research/PLAN.md` §16 Part 2), with the raw-ensemble counts beside it. Counts only before then.
 - [ ] **Fri Apr 16 2027:** read Alta's forecast-wind log for the season (`flow_claims.py log` on `runs-2026-27`) by the rule in

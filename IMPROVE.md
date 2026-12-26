@@ -10,8 +10,15 @@ process, advocate.
 
 ## Open
 
-- [accuracy] **The app now shows four European single runs a day, and nothing here says how much a new one should move us (critic note, Claude, Dec 25 2026).** *Evidence:* the 06z and 18z runs joined the storm track and total snow maps; each is one possible outcome, and more of them means more jumps to react to. The totals at the stakes (`total.json`, "sites") are dropped when a run leaves the page, so the jumps can't be graded later.
-  *Proposal:* from the day this goes live, keep each run's stake totals on the season branch (a few kB a run). After ten storms of 6"+ at Alta or Jackson, rules first, ask whether the newest run landed closer than the average of the last three. No change to a call before that. (Claude, Dec 25)
+- [process] **`brief_check.py` asks for avalanche and road lines on a trip GO 6 days out, and for a place we just dropped (critic note, Claude, Dec 25 2026).** *Evidence:* the review rehearsal of PR 243: a Tier 1 GO six days ahead, and a GO bullet that still names the other state after its SKIP row, both drew the ask; SCAN.md wants those lines at 2 to 3 days. "Hold off on booking" also reads as a hold.
+  *Proposal:* tie the ask to the live-trip rule (3 days or less) and to states whose call stands, in the next `brief_check.py` pull request. (Claude, Dec 25)
+
+- [process] **We ended the brief without trying the scheduled task's own words (critic note, Claude, Dec 25 2026).** *Evidence:* PR 222 was rehearsed with redated files, not with the 5:15 pm prompt, which says to stop when there is no brief; the first run after it stopped in 20 seconds and its phone message blamed the morning run. A fresh worker given the prompt word for word showed the fix works in under a minute (PR 242). *Proposal:* any change to what a scheduled run reads or writes gets that rehearsal, the prompt alone and no hints, before its merge card; one line in `pipeline/REVIEW.md`. (Claude, Dec 25)
+
+- [build] **The written update is cut by state, so no page can tell one storm's whole story (critic note, Claude, Dec 25 2026).** *Evidence:* on Dec 25 the New Year's storm was told in about six places in the app (headline, overall, on the radar, long range, next 15 days, Utah), and the seven tabs ran to about 70 phone screens. The v2 test copy (branch `redesign-v2`) tells it once, but its words (`v2/story.json`) were cut by hand from the 10 am update.
+  *Proposal:* if Aybars likes v2, have each update write its storms, the next morning's call and the next decision as short fields of their own, checked by `brief_check` like the rest, before v2 takes live data. (Claude, Dec 25)
+- [accuracy] **The app's Total snow map runs dry in Colorado and nothing raises it there (critic note, Claude, Dec 26 2026).** *Evidence:* over two winters the European single run held 45 to 84% of the water four Colorado gauges caught (Steamboat's Tower least, Copper most; `research/backtest.md`, "Is the newest European run closer than the average of the last three?"). Alta and Jackson now carry the corrected number in the map's table (PR 245); its words say Colorado's aren't raised.
+  *Proposal:* set the run's own snow at Copper, A-Basin, Winter Park and Steamboat against what the resorts reported, rules first, and raise only a resort where that holds in both winters. The gauges sit off the resorts, so their shares can't just be copied over. (Claude, Dec 26)
 - [accuracy] **The GO-day page's cold and lift holds rest on one model's wind on top, which read far too high on the one day we can check (critic note, Claude, Dec 25 2026).** *Evidence:* HRRR's run at hand at 3:55 am on Dec 22 had about 20 mph on top of Winter Park at 9 am; Berthoud Pass's station read 3 to 8 mph from 9 am to 3 pm (Iowa State's archive), and Aybars found light wind at Copper that day. Feels-like and the holds in `pipeline/ski_day.py` both take that wind. One morning, and a pass is more sheltered than a summit.
   *Proposal:* each GO morning's page keeps its wind in `live/early.json`, in git's history. After 10 such mornings compare it with the summit stations on branch `summit-wind`, rule written first; if HRRR runs high at most of them, show the station's present wind beside it and start the feels-like from there.
 - [accuracy] **13 tries at tuning the 15-day chart didn't make storms land closer by the 1% the rules asked; new forecasts might (critic note, Claude, Dec 24 2026).** *Evidence:* PLAN §25: 13 changes to how it turns the European and American ensembles into amounts and odds, none kept. Its size score, 44.2, sits where a chart with exactly honest odds would (41.6, give or take 4).
@@ -121,21 +128,19 @@ process, advocate.
 - [accuracy] **More Alta winters may well not settle who is nearer; HRRR's low lean is the usable find.** Two measured winters gave 30 or 31
   storms that weren't ties (`research/backtest.md`, "Measured nights at Alta"). At one cell, a model that truly wins 65% of storms would reach
   P under 0.05 at most about 36% of the time on two winters, 48% on three and 56% on four (at 70%: 59%, 75%, 84%). HRRR ran about 2" low
-  at 3"+ in both. Proposal: carry the lean in the Alta shadow line at the Jan 3 review; don't pull 2020-21 and 2021-22 NBM (PLAN §10 leaves
+  at 3"+ in both. Proposal: a one-line note beside HRRR's Alta number, asked at the Jan 3 review (`research/PLAN.md` §31); don't pull 2020-21 and 2021-22 NBM (PLAN §10 leaves
   seasons before the July 2022 patch out of readings); add 2024-25 and 2025-26 if the board numbers turn up cheaply. (Claude, Dec 22 2026)
-- [accuracy] **At Arapahoe Basin and Copper, HRRR's snowfall sat farther from the report than the same hour's NBM, and the evening brief's NBM age is unchecked.**
+- [accuracy] **At Arapahoe Basin and Copper, HRRR's snowfall sat farther from the report than the same hour's NBM.**
   `research/backtest.md`, "Short range against NBM, same time": the morning before on 3"+ days, HRRR against NBM block votes 17/42
   [19/39] at Arapahoe Basin and 22/34 [23/33] at Copper (a description; not a pass for NBM), and the Colorado pool's lean to the
   HRRR + NBM average is Steamboat's alone. A newer NBM run at the resort also sat nearer than a 6 to 18 h older one by itself.
-  Proposal: at the Jan 3 short-range review, (1) log which NBM run each evening Colorado number comes from and its age when
-  the brief is written; (2) decide whether HRRR's amount should be shown at all for these two resorts, or timing only. Also
-  owed in code: two tests in `pipeline/test_hrrr_nbm_same.py` (the eve/night outcome needs the Colorado pool; a run-day counts
-  as named only when all its missing periods are), asked by the PR 127 code review. (Claude, Dec 22)
+  What would make HRRR "timing only" there, and where the evening NBM's run and age are already on file: `research/PLAN.md` §31.
+  Close at the Jan 3 review. (Claude, Dec 22)
 - [accuracy] **By Jan 3 the resort snow grades will rest on dry mornings.** *Evidence:* Copper and A-Basin have 8 counted reports so far (Dec 15 to 22;
   Dec 12 to 14 are `history` rows and don't count), and 3 of the 8 had any snow (`live/reported.csv`). The scorecard's "RRFS and HRRR at two points"
   prints an average error at 20 rows, dry mornings included, so it can look good on days nothing fell. *Done Dec 23:* each line shows how many
   of its days it fell ("With snow or rain": mornings with 1"+ reported, or observed water of 0.1"+). The forecast is left out so a site's
-  two snow lines share one count (each water line counts at its own gauges since Dec 25). *Open:* let the Jan 3 review name no winner from fewer than 20 snowy mornings. (Claude, Dec 22)
+  two snow lines share one count (each water line counts at its own gauges since Dec 25). No winner from fewer than 20 snowy mornings: `research/PLAN.md` §31. (Claude, Dec 22)
 - [accuracy] **Three Colorado resorts are still read 6 to 8 km off outside the NBM and NWS lanes.** Those two lanes read
   Copper (CO070), Arapahoe Basin (SCEC2) and Winter Park (CABTP) at the resort now (`fcst_point` in `pipeline/flow.json`). Left:
   (1) done Dec 22: RRFS and HRRR are also saved and scored at the resort (`rrfs_save.py` header, RESORT POINTS; scorecard "RRFS and
@@ -388,6 +393,7 @@ where they belong: memory, a site file, ROADMAP).
 
 ## Done
 History is in the git log; older entries were pruned on Dec 21.
+- Dec 26: [accuracy] Nothing said how much a new European run should move us → tested on two winters: one more vote, no rule (`research/backtest.md`; PR 244). The Total snow map and the 15-day chart gave Alta two totals for one run → the map's table gives the corrected one too, and Jackson's (PR 245)
 - Dec 25: [accuracy] Two European runs a day never reached the maps → the 06z and 18z runs are in the storm track's and total snow's "Model run" row, to hour 144; the page still opens on the newest 360-hour run (`pipeline/app_maps.py` header). The AI maps still wait for the regular ensemble, so that the two can be compared.
 - Dec 25: [accuracy] No card for a warm, very wet northwest-flow storm at Alta → measured on 61 warm, wet storms: about 8 to 10" of snow per inch of water, now in `playbook/sites/alta-snowbird.md`. A trial card was dropped after a dry run. Reopen only once graded on forecast water with NBM v5 (`research/backtest.md`, "How much snow a warm, wet storm makes at Alta").
 - Dec 25 (cleanup): [accuracy] S1's held-out check leans toward a pass, with three odd edges → its reading says so beside the pass and names which edge applied (`research/backtest.md`, "Step 2: the correction test (S1)", weaknesses 1 and 8; PR 94). Still applies: a Pass is proposed as `working` only with that caveat.

@@ -14,6 +14,13 @@ without new evidence, and name the line you're challenging when you do.
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
 ## 2026-12-25
+- PR 245 merged (decision card, "Merge it"): the Total snow map's table also gives the 15-day chart's corrected number under Alta and Jackson; the colors stay the run as it comes, and Colorado and Targhee aren't raised. → `pipeline/app_radar.py` `raise_map()`
+- PR 244 merged (decision card, "Merge it"): the test of the newest European run against the average of the last three goes on record. A new run is one more vote; no rule, call or app page changes. → `research/backtest.md`, "Is the newest European run closer than the average of the last three?"
+- Merged PR 243: from 6 days out, a Tier 1 or 2 window we ask him to hold a bed or dates for, or to decide by a day, always carries GO, WATCH or SKIP and is logged. Which call is never set by the rule. → `pipeline/SCAN.md` Write step 3
+- PR 242 merged (decision card, "Merge"): a short dated note sits where each day's brief used to be, so the 5:15 pm task, whose prompt can't be changed, goes on instead of stopping; no script reads it as a brief. → `pipeline/brief_pointer.py`
+- PR 241 merged (decision card, "Merge"): the January 3 keep, narrow or drop review of RRFS and HRRR follows rules set before its results are read; thin evidence means keep, and the choice stays Aybars's. → `research/PLAN.md` §31
+- Snow depth buttons go live on the Alta/Snowbird storm map, and its usual view becomes the 65 inch one with less bare rock and fewer short cliffs than this morning's ("Yeah that looks fairly accurate!"; decision card, "Yes, then the other seven too"). Aybars sees the other seven before they go live. → `storm-maps` branch, `make/look/depths/`
+- The storm maps get new winter trees and load and move faster, on all eight mountains (decision card, "Yes, put both live"). → `storm-maps` branch, `make/trees2/`, `make/phone-speed/`
 - PR 240 merged (decision card, "Merge"): Winter Park resort's RRFS and HRRR water is also set beside the observer in town, to show which model follows the ups and downs, never whether amounts are right; numbers from 20 mornings. → `pipeline/score_forecasts.py` header, "Observer in town"
 - PR 239 merged (decision card, "Merge once tests pass"): in the scorecard's two "two points" tables water is graded only at a gauge within 2.5 km of the point; Winter Park's resort water has none and gets no grade. → `pipeline/score_forecasts.py` header, "Water by gauge"
 - PR 238 merged (decision card, "Merge it"): Storm track and Total snow also offer the European's 06z and 18z runs, to day 6; the page still opens on the newest 15-day run. → `pipeline/app_maps.py` header
