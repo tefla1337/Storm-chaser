@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Checks for regrading past storms on each version of our method (research/PLAN.md section 49). Invented data only; no network, no pytest.
+"""Checks for regrading past storms on each version of our method (research/PLAN.md section 51). Invented data only; no network, no pytest.
 Run: python3 pipeline/test_regrade.py        (exits 1 on the first failure)"""
 import datetime as dt
 import gzip

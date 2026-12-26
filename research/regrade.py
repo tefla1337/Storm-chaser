@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """The same past storms on every version of our computed storm total at Alta and Jackson.
-Rules, readings and limits: research/PLAN.md section 49. On section 41's data and code (our_start.py) and section 46's odds (big_odds.py).
+Rules, readings and limits: research/PLAN.md section 51. On section 41's data and code (our_start.py) and section 46's odds (big_odds.py).
 
 Usage:
     regrade.py counts DATA                      totals, storms, how often each version differs: opens no report
@@ -85,7 +85,7 @@ VERSIONS = [
 def unlocked(days):
     late = [d for d in days if d >= LOCK]
     if late:
-        raise SystemExit(f"{min(late)} is locked: nothing from {LOCK} on is regraded until this winter's dated reads are done (research/PLAN.md section 49).")
+        raise SystemExit(f"{min(late)} is locked: nothing from {LOCK} on is regraded until this winter's dated reads are done (research/PLAN.md section 51).")
 
 
 def read_back(snow, water):
@@ -211,7 +211,7 @@ def trial(data, tries=200, n=1000):
 def page(got_rows):
     pc, inch = p15.pc, lambda g, r: f"{g:+.2f}\" ({r[0]:+.2f} to {r[1]:+.2f})"
     L = ["# Past storms on each version of our method", "",
-         "Rules: `research/PLAN.md` section 49. Script: `research/regrade.py`. Totals of 2 or 3 mornings first due 3 to 8 days out, winters 2020-21 to 2025-26, inches at the Collins stake and Rendezvous Bowl. The same storms for every version. Brackets are 95% intervals.", "",
+         "Rules: `research/PLAN.md` section 51. Script: `research/regrade.py`. Totals of 2 or 3 mornings first due 3 to 8 days out, winters 2020-21 to 2025-26, inches at the Collins stake and Rendezvous Bowl. The same storms for every version. Brackets are 95% intervals.", "",
          "**The computed number only, not our calls:** what Claude's judgment adds can't be rerun. Utah's lines are rebuilt. The rules were chosen on these winters, so the newest version is flattered. No logged call is changed, and this winter's storms aren't in it.", "",
          *(f"- **{v.name}:** {v.what}." for v in VERSIONS), ""]
     for c, rows in got_rows.items():
@@ -249,7 +249,7 @@ def main(a):
         globals()[a[0]](pathlib.Path(a[1]))
     elif len(a) in (3, 4) and a[0] == "run":
         if a[3:] != ["--reviewed"]:
-            sys.exit("The rules (research/PLAN.md section 49) are reviewed before any result is read: add --reviewed once they are.")
+            sys.exit("The rules (research/PLAN.md section 51) are reviewed before any result is read: add --reviewed once they are.")
         data = pathlib.Path(a[1])
         text = page(gather(data, o.reports(data)))
         pathlib.Path(a[2]).write_text(text)
