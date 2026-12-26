@@ -17,7 +17,7 @@ import statistics as st
 import sys
 
 import top_wind_winters as w
-from top_wind_winters import MT, UTC, aw, redraws, size, spells, weeks, winter
+from top_wind_winters import MT, aw, redraws, size, spells, weeks, winter
 
 # mountain: its station, and the station's own HRRR cell where the page reads another
 HILLS = {"winterpark": ("0CO", None), "copper": ("CCU", None), "abasin": ("CAABT", None), "steamboat": ("STORM", "STORM"), "snowmass": ("CAALP", "CAALP"), "highlands": ("CAHPK", "CAHPK")}
@@ -107,6 +107,11 @@ def word(mph):
     return 0 if mph < 12 else 1 if mph < 25 else 2
 
 
+def says(xs, mph):
+    """The page's word for a storm: its snow-weighted mean, and windy at least when half the snow comes at 12 mph or more."""
+    return max(word(mean(xs, mph)), int(sum(x["snow"] for x, m in zip(xs, mph) if m >= 12) >= 0.5 * sum(x["snow"] for x in xs)))
+
+
 def mean(xs, mph):
     return sum(x["snow"] * m for x, m in zip(xs, mph)) / sum(x["snow"] for x in xs)
 
@@ -155,11 +160,32 @@ def words(storm, k):
     table, ok, all_ = {}, 0, 0
     for d, xs in storm.items():
         said = put(xs, k[winter(d)])
-        key = word(mean(xs, said)), word(mean(xs, [x["mph"] for x in xs]))
+        key = says(xs, said), says(xs, [x["mph"] for x in xs])
         table[key] = table.get(key, 0) + 1
         ok += sum(x["snow"] for x, a in zip(xs, said) if (a >= 12) == (x["mph"] >= 12))
         all_ += sum(x["snow"] for x in xs)
     return sum(n for (a, b), n in table.items() if a == b), table.get((0, 2), 0) + table.get((2, 0), 0), table, ok / all_
+
+
+def trust(verdict, rate=None):
+    """The page's trust word, None to leave it as it is. verdict: (size, skill), or direction's with its rate."""
+    if rate is not None:
+        return None if verdict == "Too few" else "rough" if rate < 0.65 else "good" if verdict == "Holds" else "fair" if verdict == "Fails" else None
+    return "rough" if verdict[1].startswith("Doesn't") else {"About right": "good", "Not settled": None}.get(verdict[0], "fair")
+
+
+def speed(storm, k, groups):
+    """(size, skill, what to print) of these factors on storm hours."""
+    month, ds = {}, list(storm)
+    for d, xs in storm.items():
+        month.setdefault((winter(d), d.month), []).extend(x["mph"] for x in xs)
+    usual = {d: st.mean(v for (y, m), vs in month.items() if m == d.month and y != winter(d) for v in vs) for d in ds}
+    said, true = {d: sum(put(storm[d], k[winter(d)])) for d in ds}, {d: sum(x["mph"] for x in storm[d]) for d in ds}
+    wrong, flat = {d: miss(storm[d], k[winter(d)])[0] for d in ds}, {d: sum(abs(usual[d] - x["mph"]) for x in storm[d]) for d in ds}
+    part = lambda a, b: lambda g: sum(a[d] for d in g) / sum(b[d] for d in g)  # noqa: E731
+    r, ratio, skill = redraws(groups, part(said, true)), part(said, true)(ds), part(wrong, flat)(ds)
+    beats = "Beats the usual" if skill <= 0.9 and sum(x < 1 for x in redraws(groups, part(wrong, flat))) >= 900 else "Doesn't beat the usual"
+    return size(r), beats, f"size {ratio:.2f} ({r[50]:.2f} to {r[949]:.2f}) {size(r)}; miss {off(storm, k, ds):.2f} mph, {skill:.2f} of the usual's: {beats}"
 
 
 def judge(k, storm, lift, own, show):
@@ -170,32 +196,28 @@ def judge(k, storm, lift, own, show):
         return ("Too few",)
     ways = learn(storm, lift, aw.TOPS[k]["by"])
     page, hrs = ways["page"], [x for xs in storm.values() for x in xs]
-    ratio = lambda g, y="page": sum(a for d in g for a in put(storm[d], ways[y][winter(d)])) / sum(x["mph"] for d in g for x in storm[d])  # noqa: E731
-    month = {}
-    for d, xs in storm.items():
-        month.setdefault((winter(d), d.month), []).extend(x["mph"] for x in xs)
-    usual = {d: st.mean(v for (y, m), vs in month.items() if m == d.month and y != winter(d) for v in vs) for d in ds}
-    flat = {d: sum(abs(usual[d] - x["mph"]) for x in storm[d]) for d in ds}
-    skill = lambda g, y="page": sum(miss(storm[d], ways[y][winter(d)])[0] for d in g) / sum(flat[d] for d in g)  # noqa: E731
-    out = []
+    out, state, good = [], {}, {}
     show(f"  {len(ds)} storm days, {len(groups)} spells, {len(hrs)} storm hours ({sum(x['lift'] for x in hrs)} of them lift hours); {len(lift)} days of lift hours; measured {st.mean(x['mph'] for x in hrs):.1f} mph")
-    for y in ways:
-        r = redraws(groups, lambda g: ratio(g, y))
-        ok, far, table, line = words(storm, ways[y])
-        beats = "Beats the usual" if skill(ds, y) <= 0.9 and sum(x < 1 for x in redraws(groups, lambda g: skill(g, y))) >= 900 else "Doesn't beat the usual"
-        show(f"  {y}: size {ratio(ds, y):.2f} ({r[50]:.2f} to {r[949]:.2f}) {size(r)}; miss {off(storm, ways[y], ds):.2f} mph, {skill(ds, y):.2f} of the usual's: {beats}; lift hours {off(lift, ways[y], lift):.2f} mph")
+    for y, f in ways.items():
+        state[y] = speed(storm, f, groups)
+        ok, far, table, line = words(storm, f)
+        show(f"  {y}: {state[y][2]}; lift hours {off(lift, f, lift):.2f} mph")
         show(f"     day's word right on {ok} of {len(ds)}, two steps off on {far}; {line:.0%} of the snow on the right side of 12 mph; (said, was): " + ", ".join(f"{'LWS'[a]}{'LWS'[b]} {n}" for (a, b), n in sorted(table.items())))
-        strong = [a for d in ds for a, x in zip(put(storm[d], ways[y][winter(d)]), storm[d]) if x["mph"] >= 25]
-        show(f"     hours measured at 25+: {len(strong)}, the page has {sum(a >= 25 for a in strong)}; said 25+ on {sum(a >= 25 for d in ds for a in put(storm[d], ways[y][winter(d)]))}")
-        out += [size(r), beats]
+        said = [(a, x) for d in ds for a, x in zip(put(storm[d], f[winter(d)]), storm[d])]
+        show(f"     hours measured at 25+: {sum(x['mph'] >= 25 for _, x in said)}, the page has {sum(a >= 25 for a, x in said if x['mph'] >= 25)}; said 25+ on {sum(a >= 25 for a, _ in said)}; "
+             + "; ".join(f"{n} hours: size {sum(a for a, _ in v) / sum(x['mph'] for _, x in v):.2f}, miss {st.mean(abs(a - x['mph']) for a, x in v):.2f}" for n, v in (("lift", [q for q in said if q[1]["lift"]]), ("other", [q for q in said if not q[1]["lift"]]))))
+        out += state[y][:2]
         if y != "page":
-            no = helps(storm, lift, ways[y], page, groups)
-            show("     " + ("HELPS" if not no else "doesn't help: " + ", ".join(no)) + "; taught " + ", ".join(f"{q} {a:.2f}/{b:.2f}" for q, (a, b) in sorted(ways[y].items())))
+            no = helps(storm, lift, f, page, groups)
+            show("     " + ("HELPS" if not no else "doesn't help: " + ", ".join(no)) + "; taught " + ", ".join(f"{q} {a:.2f}/{b:.2f}" for q, (a, b) in sorted(f.items())))
+            good[y] = not no
             out.append(not no)
-    if out[4] and out[7]:
+    stands = "storm" if good["storm"] else "two" if good["two"] else "page"
+    if good["storm"] and good["two"]:
         gain = off(storm, ways["two"], ds) / off(storm, ways["storm"], ds)
-        show(f"  both help; two misses {gain:.2f} of storm: {'two' if gain <= 0.95 else 'storm'} is put forward")
-        out.append(gain <= 0.95)
+        stands = "two" if gain <= 0.95 else "storm"
+        show(f"  both help; two misses {gain:.2f} of storm: {stands} is put forward")
+    out.append(stands)
     s = [x for x in hrs]
     a = [x for xs in lift.values() for x in xs]
     show(f"  on all winters: storm {factor(s):.2f}; two {factor(a):.2f} (lift hours) and {factor([x for x in s if not x['lift']]):.2f} (the rest); storm hours that are lift hours {factor([x for x in s if x['lift']]):.2f}")
@@ -208,13 +230,15 @@ def judge(k, storm, lift, own, show):
     v = "Too few" if n < 100 else "Holds" if rate(side, ds) >= 0.8 and r[50] >= 0.75 else "Fails" if r[949] < 0.8 else "Not settled"
     part = lambda f: "{} of {}".format(*right([x for x in hrs if f(x)]))  # noqa: E731
     show(f"  direction: {rate(side, ds):.0%} of {n} hours within 45 ({r[50]:.0%} to {r[949]:.0%}): {v}; lift hours {part(lambda x: x['lift'])}, the rest {part(lambda x: not x['lift'])}; "
-         f"all lift hours, storm or not {'{} of {}'.format(*right(a))}; trust {'good' if v == 'Holds' else 'rough' if rate(side, ds) < 0.65 else 'fair'}")
-    out += [v, v != "Holds" and rate(side, ds) < 0.65]
+         f"all lift hours, storm or not {'{} of {}'.format(*right(a))}")
+    out.append(v)
+    final = state[stands][:2], (v, rate(side, ds))
     show("     by HRRR's side: " + ", ".join(f"{q} {part(lambda x: round(x['way'] / 45) % 8 == i)}" for i, q in enumerate("N NE E SE S SW W NW".split())))
     gaps = []
     for d in ds:
         said = put(storm[d], page[winter(d)])
-        use = [(x, m) for x, m in zip(storm[d], said) if x["side"] is not None and m >= 12]
+        seen = [(x, m) for x, m in zip(storm[d], said) if x["side"] is not None]
+        use = [q for q in seen if q[1] >= 12] or seen
         p, q = toward([(x["way"], x["snow"] * m) for x, m in use]), toward([(x["side"], x["snow"] * x["mph"]) for x, m in use])
         if p is not None and q is not None:
             gaps.append(turn(p, q))
@@ -224,14 +248,25 @@ def judge(k, storm, lift, own, show):
         both = list(o_storm)
         here = {d: storm[d] for d in both}
         mine, g2 = learn(o_storm, own[1], 1)["storm"], spells(both)
-        a, b = off(here, ways["storm"], both), off(o_storm, mine, both)
-        p = sum(x < 0 for x in redraws(g2, lambda g: off(o_storm, mine, g) - off(here, ways["storm"], g))) / 1000
-        s2 = {d: right(o_storm[d]) for d in both}
+        high = ways[stands]
+        a, b = off(here, high, both), off(o_storm, mine, both)
+        p = sum(x < 0 for x in redraws(g2, lambda g: off(o_storm, mine, g) - off(here, high, g))) / 1000
+        s2, wa, wb = {d: right(o_storm[d]) for d in both}, words(here, high)[0], words(o_storm, mine)[0]
+        ra, rb, la, lb = rate(side, both), rate(s2, both), off(lift, high, lift), off(own[1], mine, own[1])
         q = sum(x > 0 for x in redraws(g2, lambda g: rate(s2, g) - rate(side, g))) / 1000
-        speed, way = b <= 0.95 * a and p >= 0.9, rate(s2, both) >= rate(side, both) + 0.05 and q >= 0.9
-        show(f"  own cell (factor {factor([x for xs in o_storm.values() for x in xs]):.2f}) against the high one: miss {b:.2f} against {a:.2f}, less in {p:.0%}; side {rate(s2, both):.0%} against {rate(side, both):.0%}, more in {q:.0%}: "
-             + (" and ".join(["speed"] * speed + ["direction"] * way) + " better at the own cell" if speed or way else "the choice stands"))
-        out += [speed, way]
+        better = [n for n, ok in (("speed", b <= 0.95 * a and p >= 0.9 and rb >= ra), ("direction", rb >= ra + 0.05 and q >= 0.9 and b <= a)) if ok and wb >= wa and lb <= la]
+        now = speed(o_storm, mine, g2)
+        r2 = redraws(g2, lambda g: rate(s2, g))
+        v2 = "Holds" if rb >= 0.8 and r2[50] >= 0.75 else "Fails" if r2[949] < 0.8 else "Not settled"
+        show(f"  own cell (factor {factor([x for xs in o_storm.values() for x in xs]):.2f}) against the high one as it stands: {now[2]}")
+        show(f"     miss {b:.2f} against {a:.2f}, less in {p:.0%}; side {rb:.0%} ({r2[50]:.0%} to {r2[949]:.0%}, {v2}) against {ra:.0%}, more in {q:.0%}; days' words {wb} against {wa}; lift hours {lb:.2f} against {la:.2f}: "
+             + (" and ".join(better) + " better: THE OWN CELL IS BETTER" if better else "the choice stands"))
+        out.append(tuple(better))
+        if better:
+            final = now[:2], (v2, rb)
+    words_now = aw.TOPS[k]["speed"], aw.TOPS[k]["side"]
+    show(f"  trust words, on the wind as it would then stand: speed {trust(final[0]) or 'left alone'} (now {words_now[0]}), side {trust(*final[1]) or 'left alone'} (now {words_now[1]})")
+    out += [trust(final[0]), trust(*final[1])]
     if k == "steamboat":
         sw = {d: [x for x in storm[d] if 203 <= x["way"] <= 247] for d in ds}
         was, new = {d: right(x) for d, x in sw.items()}, {d: right([y | {"way": (y["way"] - 60) % 360} for y in x]) for d, x in sw.items()}
