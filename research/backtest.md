@@ -5058,5 +5058,5 @@ It isn't even (description): over the top 18% of the time at Jackson and 17% at 
 
 **This winter's own calls, listed and not read.** Ten finished cases, all from one storm (Dec 19 to 23): call less reports missed by 2.3", the newest NBM by 1.9", closer in 6 of 10. One storm says nothing yet.
 
-**Limits.** The call here is NBM's, not ours. Version 4, its 06z run; today's is version 5, and at 10 am a newer run or, for tomorrow's report, an average of three models. Six winters read before, for other questions. Winter Park, Snowmass and Targhee untested. Storms that grew past the call's mornings were graded on those mornings alone.
+**Limits.** The call here is NBM's, not ours. Version 4, its 06z run; today's is version 5, and our updates have a newer run or, for tomorrow's report, an average of three models. Six winters read before, for other questions. Winter Park, Snowmass and Targhee untested. Storms that grew past the call's mornings were graded on those mornings alone.
 **Use:** the card "The rest of a falling storm" in `playbook/model-trust.md` (a trial), printed by `pipeline/rest_of_storm.py`.
