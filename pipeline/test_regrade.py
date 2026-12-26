@@ -81,7 +81,7 @@ now = [v for v in g.VERSIONS if v.name != "plain" and int(v.name[1:]) <= label][
 cases = [(day, lead, n, utah, chart, read) for day in (D(2027, 11, 17), D(2027, 11, 18), D(2027, 12, 31), D(2028, 1, 1), D(2028, 4, 10), D(2028, 4, 11)) for lead, n in ((3, 2), (4, 3), (8, 2))
          for utah in (4.8, 5.2, 14.) for chart, read in ((22., -10.), (22., -7.), (22., -7.1), (4.9, -10.), (4.9, -5.), (5., -10.), (None, 0.))]
 off = [c for c in cases if command(*c) != f"{now.number(row(*c)):.0f}"]
-check(not off, f"{now.name}, the version SCAN.md names, gives the live command's number on {len(cases)} cases at its edges {off[:3]}")
+check(not off, f"{now.name}, the newest here up to SCAN.md's m{label}, gives the live command's number on {len(cases)} cases at its edges {off[:3]}")
 check(all(any(f"{v.number(row(*c)):.0f}" != f"{now.number(row(*c)):.0f}" for c in cases) for v in g.VERSIONS if v is not now), "and every other version fails some of them")
 check(all(command(D(2028, 1, 9), lead, 2, u, site="JHRV") == f"{now.number(row(D(2028, 1, 9), lead, utah=u, place='JHRV')):.0f}" for lead in (3, 8) for u in (4.8, 5.9)), "at Jackson its middle, where the two lines split (the only time it gives one there)")
 
