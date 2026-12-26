@@ -15,6 +15,7 @@ Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memor
 
 ## 2026-12-26
 - PR 259 merged (decision card, "Yes, one plain Kuchera map"): the Total snow map is one plain map of the European run at Kuchera's ratio, with no ratio switch and no resort table. He accepts that it shows about half of what Alta reports and that the 15-day chart stays higher there; before this he turned down a corrected number under a raw map ("but check this table!"). → `app/maps.js`; `research/PLAN.md` §39
+- At WATCH or higher for an Alta/Snowbird storm, updates say from 5 days out which days look cold and calm, beside the inches (decision card, "Yes, show it"). It sits beside the inches and changes no call by itself. → `pipeline/cold_calm.py` makes it once a day; `research/backtest.md`, "Which past storms skied best", is why; the rule card and the wording in the updates are the job in `TODO.md`
 
 ## 2026-12-25
 - Merged PR 255: once a storm is under way, the app's day boxes show only what the reports don't hold yet, never more than our total less what is reported (decision card, "Yes, merge it"). The call, range and odds are unchanged. → `pipeline/day_split.py` `left()`
