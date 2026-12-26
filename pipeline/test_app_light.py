@@ -112,12 +112,12 @@ def test_an_outage_is_given_up_on_early():
 
 def test_the_reading_decides_over_the_cloud():
     say = lambda kind: {"kind": kind, "says": al.SAY[kind], "hours": []}
-    assert ad.tag(100, 10, 20, 0.5, False, say("good")) == ("nice", ["good light"])          # thin cloud
+    assert ad.tag(100, 10, 20, 0.5, False, say("good")) == ("good", ["good light"])          # thin cloud
     assert ad.tag(20, 40, 20, 0, False, say("flat")) == ("rough", ["windy", "flat light most of the day"])
     assert ad.tag(20, 10, 20, 0, False, say("pm")) == ("ok", ["flat light after about noon"])
     step = {"lo": 10, "hi": 20, "wind": 5, "gust": 12, "snow": 0.0, "sky": [90, 90], "wx": ""}
     days = ad.weather([step | {"t": f"2026-12-{d}T{h}:00Z"} for d in (23, 24) for h in (12, 18)], dt.date(2026, 12, 23), {"2026-12-23": say("good") | {"hours": [G] * 7}})
-    assert [(x["tag"], x["why"], x["light"]) for x in days] == [("nice", ["good light"], [G] * 7), ("ok", ["flat light likely"], None)]
+    assert [(x["tag"], x["why"], x["light"]) for x in days] == [("good", ["good light"], [G] * 7), ("ok", ["flat light likely"], None)]
 
 
 if __name__ == "__main__":

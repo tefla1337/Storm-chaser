@@ -4082,6 +4082,7 @@ Alta, Snowbird and Jackson keep Jan 25: their stations' past winters are only in
 
 **What it can't say.** One spot on top, not the slopes below: where the snow goes is the terrain rule's claim, untested here. HRRR picks the storm hours, so a storm it missed is not in here, and hours lost to ice are likely the windiest and wettest. Six mountains with seven questions make some passes by luck; the redraw bars are the guard, and none of it is a proof for one storm. Read once. **Built in** `research/storm_map_wind.py`.
 
+<<<<<<< HEAD
 ## 55. Is HRRR's wind on top right for the storm maps at Alta, Snowbird and Jackson, on past storms? (rules fixed Dec 26 2026, revised the same day after review, before any of these forecasts was set beside a reading)
 **Why.** §53 mended the maps' wind in Colorado and left these three for Jan 25, for want of past readings. Aybars asked whether they must wait (Dec 26). They needn't: NOAA's archive holds Mt Baldy (AMB), Hidden Peak (HDP) and the top of the tram (JHS) through all six winters. **Gate:** which side of these mountains the maps send Aybars to first after a storm. They are where his trips go.
 
@@ -4102,6 +4103,35 @@ Alta, Snowbird and Jackson keep Jan 25: their stations' past winters are only in
 **What would lead to what:** as §53, every change for Aybars's yes. At Alta a factor changes only the stand-in, and which is "rough" today; with Utah's file it is "fair", and question 7 decides that word by §53's order. *Two* would be put forward for the maps only, which read lift hours on dry days too: if it passes, that is said on the card. A mountain whose size and direction are settled, the same with every 0 dropped, leaves Jan 25. What stays that day: Utah's forecast at Mt Baldy unless question 7 settles its size, Utah's forecast at Snowbird, HRRR averaged with NBM, and how early or late turns come.
 
 **What it can't say.** What §53 can't. Also: every second hour can miss a short burst, and in winter time the even hours are 11, 1 and 3 o'clock while lifts run. Mt Baldy posts once an hour, on the hour, Hidden Peak did until about 2022, and the tram four times, so Jackson's readings are smoother and its misses look smaller than Alta's: mountains are not to be ranked by miss; Alta and Snowbird stand 3 miles apart and share their storms, so they are not two proofs. Read once. **Built in** `research/storm_map_west.py`.
+=======
+## 54. Do the app's words for a ski day match how past days skied, once new snow counts? (rules fixed Dec 26 2026, revised the same day after review, before any word was set beside a rating)
+
+**Why.** Aybars, Dec 26, on Jackson's 12" that morning reading "OK, patchy light": "Calling that only okay because of patchy light is crazy ... I think storm skiing is still really fun ... if you have a shit ton of new snow, like, okay, well, stick to more sheltered areas ... I think when you have a lot of POW, the way you weight wind, cloud cover, you know, the flat light, even temperatures, etc., makes a difference." With 2 or 3 inches he is "less willing to tolerate flat light and whatnot". The word was built on weather alone (`pipeline/app_days.py`, Dec 22). **Gate:** the word on each day in the app and the "Days" lines of the updates. It is no chase call, and moves no snow amount, GO or WATCH.
+
+**The rule** is `pipeline/app_days.py`'s header. In short: under 6" of new snow the old rule stands word for word ("nice" becomes "good"). From 6", or 10" in two mornings, the day starts at "great" and each of four troubles takes a step off: flat light, gusts of 35+, feels 0 F or colder, heavy snow. Gusts of 45+ or -18 F take two and leave "ok" at best. 10"+ that isn't heavy gives one step back and is never under "ok", but "great" needs a day with no trouble. Rain is "rough". No powder day gets a worse word than its weather alone would.
+
+**Where each line comes from.** 6": his bar for a drive (`playbook/chase-rules.md`). 10" in two mornings, 11:1 and -7.5 C for heavy snow: §34's day measure, tested against avalanche forecasters' words. -3 C: §34 again, but at 11 am, not 5 pm, because he skis about 9 to 1. 45 mph: Winter Park says it usually shuts lifts at gusts of 40 to 45 (CBS Colorado). 35 mph, 0 F, -18 F: the old rule's. 10" for deep, one step each, and one step back: judgment, from his words above; nothing was fitted.
+
+**Where we already differ from him, on days he skied.** Deep is not enough: Feb 2 2025 at Jackson was deep, heavy and windy, a 2. And no new snow can beat some: Winter Park in the sun on Dec 25 2026 was his 4, Copper with 7" and bitter cold on Dec 22 his 3. So heavy snow counts against a day, and "good" is one word for a sunny groomer day and a storm day in the trees; the reasons beside it say which.
+
+**Seen before the rule was fixed, so not blind.** The ratings in `cases/INDEX.md`, his own days, and §34's and §47's results. Not seen: any day's word under this rule, or its forecast wind, cold, cloud or light.
+
+**The two readings** (`research/day_words.py`; each day built from NBM's and HRRR's runs of the night before, since the NWS grid is not archived):
+1. **Days with an account:** every rated phase in `cases/` since Nov 2020 plus his own days, each given its ski day by a reader (Sonnet 5.6) who had not seen the rule: `research/day_words_days.csv`. Days shut by the resort or the road are left out.
+2. **Fresh days at Alta and Jackson since Nov 2020,** by the blind ratings of the avalanche centers' words (§34, §47). These speak of the snow only, not light, lifts or cold fingers.
+
+**Measure:** of two days with different ratings, how often the better one has the better word, the same word counting half. 90% ranges redraw whole storms (1) or place-months (2). Beside it: the old rule, inches alone, the average rating under each word, and every day with an account, one a line.
+
+| Outcome | What it needs | What follows |
+|---|---|---|
+| **Goes to Aybars as better than the old rule** | In 1: at least 60%, its range over 50%, and more than the old rule by a margin whose range is over 0. In 2: over 50%. And of the days called "great", at most 1 in 5 rated 2 or less, 1 and 2 together | A card, with a before and after |
+| **Goes to him as a matter of taste** | All of the above but one: the margin over the old rule in 1 is 0 or more with a range that holds 0 | The same card, saying the record can't tell the two apart |
+| **Goes back** | Anything else | One revision, called "after the look", and he is told what failed |
+
+If inches alone beat the new rule in 1 by a margin whose range is clear of 0, it goes back too: then the troubles hurt more than they help. **Cliffs he is told of:** 5" and 6" can be two words apart, and 9" and 10" one.
+
+**Weak spots, known now.** Most of 1's ratings were written by Claude from what others said, and they fold in base depth, crowds and closures, which the rule can't see. Accounts are of storms, so quiet days are few. 1 is small. Reading 2 is not independent: §34 and §47 tested the lines for heavy snow on the same words. Beating the old rule is a low bar in snowstorms, since it never saw snow. NBM's gust stands in for the NWS grid's. The rule can't see a layer that is upside down, snow the wind has moved, or thin cover: "great" on a thin base is too kind. In Colorado the 700 mb temperature lies near the model's ground. The words for what to ski are not tested at all: Aybars's own (S.T.H., Wildcat, the Alta Chutes), the rest from guides and trip reports: [Copper](https://www.exploringtherockies.com/copper-mountain-guide/top-5-tree-runs/), [Steamboat](https://ski.com/blog/how-to-ski-or-ride-steamboats-glades), [Highlands](https://snowbrains.com/aspen-highlands-co-weekend-report-highland-bowl-and-temerity), [Jackson in wind](https://www.firsttracksonline.com/boards/threads/jackson-hole-wy-01-28-08.6317), [Gad 2](https://firsttracksonline.com/boards/threads/snowbird-ut-3-12-06.1888). The lift line: [CBS Colorado](https://www.cbsnews.com/colorado/news/winter-park-strong-winds-knock-down-trees-chainsaws/).
+>>>>>>> origin/main
 
 ## Order
 1. Done Dec 15: the archive probe; the Rendezvous Bowl record; the first extraction sample (result and next
@@ -4153,4 +4183,8 @@ Alta, Snowbird and Jackson keep Jan 25: their stations' past winters are only in
 43. Done Dec 26: §52's test of what is left of a falling storm (`research/backtest.md`, "What is left of a falling storm"): the newest run, not our call less the reports (PR 294).
 44. Done Dec 26: §53's test of the storm maps' wind on six winters of storms at the six Colorado mountains (`research/backtest.md`, "Is HRRR's wind on top right for the storm maps"): too strong at A-Basin and Highlands, southwest wind turned wrong at Copper and Steamboat; mended on the maps since Dec 26 (PR 298). Alta, Snowbird and Jackson stay on Jan 25.
 45. Done Dec 26: §51's regrade of past storms on each version of our method (`research/backtest.md`, "Past storms on each version of our method"): at Alta the tenth from January "Closer on past storms", the 15-day chart's start "No clear difference"; one number for Jackson in all of them. No change; this winter's storms join after the Apr 30 reads (`TODO.md`).
+<<<<<<< HEAD
 46. Done Dec 26: §55's test of the storm maps' wind at Alta, Snowbird and Jackson on six winters of storms (`research/backtest.md`, "The same at Alta, Snowbird and Jackson"): it stands at all three, and strength goes to "good" at Alta and Jackson.
+=======
+46. Done Dec 26: §54's test of the app's word for a ski day with new snow counted (`research/backtest.md`, "The app's word for a ski day, once new snow counts"): "a matter of taste", with "great" the one word past accounts bear out; Aybars took it.
+>>>>>>> origin/main
