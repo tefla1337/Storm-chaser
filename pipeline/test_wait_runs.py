@@ -5,11 +5,13 @@ import io
 import json
 import os
 import pathlib
+import shutil
 import subprocess
 import sys
 import tempfile
 
-sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+HERE = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
 import wait_runs as wr  # noqa: E402
 
 RUN, OLD = "2026122600", "the newest there is 18z 12/25"
@@ -19,13 +21,15 @@ def mt(*t):
     return dt.datetime(*t, tzinfo=wr.MT)
 
 
-def go(looks, start=(2026, 12, 26, 4, 5), until="5:30", *more):
-    """main() with a made-up clock. looks: per part its answers in turn, the last one repeated; an exception is raised. (exit code, words, minutes waited)"""
+def go(looks, start=(2026, 12, 26, 4, 5), until="5:30", *more, slow=0):
+    """main() with a made-up clock. looks: per part its answers in turn, the last one repeated; an exception is raised.
+    slow: seconds each part's look takes. (exit code, words, minutes waited)"""
     t = [mt(*start).astimezone(wr.UTC)]
     left = {part: list(answers) for part, answers in zip(wr.PARTS, looks)}
 
     def find(part):
         def f(url, run):
+            t[0] += dt.timedelta(seconds=slow)
             x = left[part].pop(0) if len(left[part]) > 1 else left[part][0]
             if isinstance(x, Exception):
                 raise x
@@ -62,10 +66,12 @@ def test_both_in_goes_at_once_or_as_soon_as_they_land():
 
 def test_not_yet_ends_the_call_inside_ten_minutes():
     code, said, waited = go([[OLD], [""]])                             # one in, the other not
-    assert (code, waited) == (3, 9) and "the European ensemble: not in yet" in said and "Utah's charts: in" in said and "again" in said
-    assert go([[""], ["no site yet"]])[::2] == (3, 9)
+    assert (code, waited) == (3, 8) and "the European ensemble: not in yet" in said and "Utah's charts: in" in said and "again" in said
+    assert go([[""], ["no site yet"]])[::2] == (3, 8)
     assert go([[""], ["no site yet"]], (2026, 12, 26, 4, 5), "5:30", "--minutes", "2")[::2] == (3, 2)
-    assert 9 * 60 + 4 * wr.GIT_S < 600
+    worst = wr.GITS * wr.GIT_S
+    code, _, waited = go([[OLD], ["no site yet"]], slow=worst / 2)       # every look as slow as its limits let it be
+    assert code == 3 and waited * 60 <= 8 * 60 + worst < 600, waited
 
 
 def test_the_cutoff_goes_on_with_what_is_there():
@@ -117,6 +123,11 @@ def test_what_the_branches_hold_and_the_callers_clone_left_alone():
         url = origin.as_uri()
         git(d, "clone", "-q", "--depth", "1", "-b", "flow", url, str(clone))
         git(clone, "fetch", "-q", "--depth", "1", "origin", "flow")
+        (clone / "pipeline").mkdir()
+        shutil.copy(HERE / "plumes.json", clone / "pipeline")
+        wr.HERE = clone / "pipeline"                                    # the script as if run from that clone
+        ran, real = [], wr.git
+        wr.git = lambda *a: ran.append(a) or real(*a)
         before = {p: p.read_bytes() for p in (clone / ".git").rglob("*") if p.is_file()}
         assert wr.git(clone, "remote", "get-url", "origin").strip() == url
         assert wr.european(url, RUN) == "" and wr.european(url, "2026122606") == ""     # a newer 06z counts as in
@@ -124,9 +135,12 @@ def test_what_the_branches_hold_and_the_callers_clone_left_alone():
         assert wr.utah(url, RUN) == ""
         assert wr.utah(url, "2026122612") == "missing: Jackson Hole"
         assert wr.utah(url, "2026122700") == "no site yet"
+        ran.clear()
+        assert wr.look(url, RUN, {}) == "the European ensemble: in; Utah's charts: in" and len(ran) == wr.GITS
         state = {}
         assert "couldn't look" in wr.look(url, "2027120100", state) and "Utah's charts" not in state    # a season with no branch yet
         assert before == {p: p.read_bytes() for p in (clone / ".git").rglob("*") if p.is_file()}
+        wr.HERE, wr.git = HERE, real
     os.environ.pop("GIT_ALLOW_PROTOCOL") if was is None else os.environ.update(GIT_ALLOW_PROTOCOL=was)
 
 

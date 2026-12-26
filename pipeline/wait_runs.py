@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Wait until the model runs an update is written from are in and read, so it starts on new numbers and not at a clock time.
 
-  python3 pipeline/wait_runs.py --until HH:MM [--minutes 9]       (standard library and git; no token; starts no job, writes nothing)
-Run as the first step of a scheduled update, which starts a little before its run is due (about 4:05 am and 4:05 pm MT). new_runs.py is what
+  python3 pipeline/wait_runs.py --until HH:MM [--minutes 8]       (standard library and git; no token; starts no job, writes nothing)
+Run as the first step of a scheduled update, which is to start a little before its run is due (planned: about 4:05 am and 4:05 pm MT). new_runs.py is what
 starts the jobs that fetch and read the runs, within minutes of their posting; this only looks for what they saved.
 
 Exit codes. 3: not all in yet, run the same command again. ANY OTHER CODE MEANS GO ON WITH THE UPDATE:
@@ -42,7 +42,8 @@ from archive_storms import season_branch  # noqa: E402
 UTC, MT = dt.timezone.utc, ZoneInfo("America/Denver")
 AGE_H = 9
 EVERY = 60          # seconds between looks
-GIT_S = 12          # a git command's limit: four in a look, so --minutes 9 and a hanging network still end inside 10 minutes
+GIT_S = 12          # a git command's limit
+GITS = 6            # git commands in a look: --minutes 8 and a last look that hangs all through still end inside 10 minutes
 MODEL = "ecmwf_ifs025_ensemble"
 
 
@@ -118,7 +119,7 @@ def gap(run, state, at):
 def main(argv=None, clock_now=lambda: dt.datetime.now(UTC), sleep=time.sleep):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--until", required=True, metavar="HH:MM", type=lambda s: dt.datetime.strptime(s, "%H:%M").time(), help="cutoff today, Mountain time")
-    ap.add_argument("--minutes", type=float, default=9, help="longest wait of this call")
+    ap.add_argument("--minutes", type=float, default=8, help="longest wait of this call")
     a = ap.parse_args(argv)
     now = clock_now()
     cutoff = dt.datetime.combine(now.astimezone(MT).date(), a.until, MT).astimezone(UTC)
@@ -129,6 +130,7 @@ def main(argv=None, clock_now=lambda: dt.datetime.now(UTC), sleep=time.sleep):
     while True:
         now = clock_now()
         print(f"{clock(now)}  {look(url, run, state)}", flush=True)
+        now = clock_now()                                   # a slow look is waiting too
         if all(state.get(part) == "" for part in PARTS):
             print(f"Both are in. Start the update, on the {run_name(run)} run.")
             return 0
