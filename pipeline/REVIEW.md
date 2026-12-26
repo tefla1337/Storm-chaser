@@ -90,7 +90,7 @@ reviewer checks that line first and moves a light PR to full if any line of the 
   save jobs that keep their points, runs and clocks; test pulls; workflow fixes; status lines in `TODO.md` and
   `IMPROVE.md`. Title `[SC review] Light: …`. One reviewer agent on a different model from the author
   (`sc-reviewer` for Opus work, `sc-reviewer-opus` for Fable work) posts `[Claude independent review] <head SHA>`;
-  the author fixes errors once; the coordinator merges when the tests pass and no error is open. Until a
+  the author fixes errors once; it merges when the tests pass and no error is open ("Who says yes to the merge" below). Until a
   `tests` workflow runs on PRs (`TODO.md` A), the reviewer runs `pipeline/test_*.py` at the head and posts the
   exit codes.
 - **Dry run first, both levels (Aybars, Dec 21 2026):** before it merges, asked or not, the change is run on a real recent case
