@@ -126,6 +126,7 @@ item when it's done (CLAUDE.md, "One home per fact").
 - [ ] **Before the first read of the Utah chart grades:** decide whether the Nov 17 to Dec 11 pictures (`runs-2026-27` `utah/`, posting times in `utah/older-posted.csv`) are graded. They need their posting times
       in `pipeline/utah_post_bounds.csv` (a definition change, full review), and most need resort reports from before Dec 12, which `live/reported.csv` does not have.
 - [ ] **Sat Jan 23 2027:** does Utah's Alta level hold in January? Forecasts only, on that month's saved charts: `utah_level.py recipe` and `days`, `balloon_ratio.py`. Its snow over raw water times the formula ratio within 9% of the fall's (European 1.85, American 1.91): nothing changes. Further off: run `steps` on recipe and days files cut to January's runs and bring Aybars the card "Alta's start, January to April".
+- [ ] **Fri Apr 30 2027:** grade §46's two starts against today's on this winter's saved runs, calls of 6"+ first due 4 to 8 mornings out: at Alta the middle of the 15-day chart's two lines (today's start at -7 C and warmer), at Jackson Utah's middle times 1.10, 3% less a degree C warmer than -11 C (more when colder), flat past -20 and -4. Odds at 12"+ and 18"+, average miss, both ends (`research/PLAN.md` §46's marks). No other number is tried.
 - [ ] **Fri Apr 30 2027:** read "Alta's start, January to April" (`playbook/model-trust.md`) against this winter's Alta reports: the two family rows' middle, and the middle plus a tenth, storms with a day of 1"+ of water apart from the rest (Utah's formula runs high on those, PLAN §23). Keep or drop.
 - [ ] **Fri Apr 30 2027, or the 10th of an earlier month if this winter has 18 Alta storms by then:** the one read of Alta's next-morning number with the chart's water, raised by K, at our corrected ratio (`research/PLAN.md` §27 Parts 2 and 3). Write its code on invented data and have it reviewed by Mar 1, since the count could reach 18 by Mar 10; no read before that review. Counts only before then.
 - [ ] **Sat May 15 2027:** the standing notes that keep the 5:15 pm task from stopping end May 31. If the two updates run on into June, set a later `LAST` in `pipeline/brief_pointer.py`,
@@ -136,7 +137,6 @@ item when it's done (CLAUDE.md, "One home per fact").
       `research/PLAN.md` §12, "Forecast-wind log"; a description only. The reading's code and this winter's archived 700 mb wind come first.
 
 - [ ] **Show the "hold out for" sentence in the app's trip block** (`pipeline/hold_out.py`; the updates run it already): the thread redesigning the app has it.
-- [ ] **When §34's cold-and-calm test is in:** if it passes, score §40's chase plans on that flag, rules first (`research/chase_quality.py`). Either way, bring Aybars one proposal for the "hold out for" sentence: about half of the 20"+ storms skied well, and how many of those usually still come (`research/backtest.md`, "Does holding out for a bigger storm get better skiing?").
 
 ## After each verification
 - [ ] Dispatch `archive700` so the verified call gets the 700 mb column
@@ -157,5 +157,7 @@ item when it's done (CLAUDE.md, "One home per fact").
 - Email to the avalanche center asking for Rendezvous Bowl water, the 24-hour clock and whether the archive
   and the 5AM sheet are one series: sent by Aybars the evening of Dec 20 MT; waiting on the center's reply. When
   it comes, file the answers where they belong (`playbook/sites/`, `research/PLAN.md` §2) and delete this line.
+- The 15-day chart's Jackson factor, 1.23 times today's, and whether our Jackson call starts from the same numbers outside warm
+  storms (`research/backtest.md`, "The 15-day chart at Jackson, raised to Rendezvous Bowl"): his card, Dec 26. The change has its own pull request.
 - Long range (weeks 2–4): low priority, after the build hold; lightest version first, a "Beyond 10 days"
   section in the weekly season note.
