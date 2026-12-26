@@ -14,6 +14,7 @@ without new evidence, and name the line you're challenging when you do.
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
 ## 2026-12-25
+- Real 3D cliff faces go live on the Jackson and Alta/Snowbird storm maps, for computers only ("Yes to both mountains"). Aybars also asked what else could raise texture, realism and light on a computer; test copies first. → `storm-maps` branch, `make/look/cliffs/`
 - Snow depth buttons go live on the other seven storm maps: Dec 24, average February 1 and record at each one's nearby snow station, knowing the usual view hides more short cliffs (decision card, "Yes, all seven"). → `storm-maps` branch, `make/look/depths/`
 - Claude merges small changes without asking, once reviewed and tested, then tells him ("You can merge the small stuff. As long as we're documenting it, as long as it's still being reviewed, and that it aligns with my, our stated goals. And if you ever have doubt, please do raise it to me"). His yes still comes first for anything that changes a forecast, a call or how the app looks. → `pipeline/REVIEW.md`, "Who says yes to the merge"
 - PR 245 merged (decision card, "Merge it"): the Total snow map's table also gives the 15-day chart's corrected number under Alta and Jackson; the colors stay the run as it comes, and Colorado and Targhee aren't raised. → `pipeline/app_radar.py` `raise_map()`
