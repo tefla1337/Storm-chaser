@@ -1,0 +1,11 @@
+# Where our snow number starts (PLAN section 41)
+
+Rules `research/PLAN.md` section 41, code `research/our_start.py`, reading `research/backtest.md` "Where our snow number starts", all on main.
+
+- `<season>-ecmwf.csv.gz`, `<season>-gefs.csv.gz`: every member of the 00z European and American ensembles (dynamical.org), Nov 14 to Apr 2 of six winters and Nov 17 to Dec 26 2026.
+  One row a run, place, report morning (2 to 9 after the run's date) and quantity. `water`: raw inches at the chart's cell. `chart`: the 15-day chart's snow before its water factor. `utah`: raw water around the point times Utah's ratio, before its level. `warm`: water times the temperature 400 m above the stake, C.
+  `CLN` Alta 4 am to 4 am MST; `JHRV` Rendezvous Bowl 11 am to 11 am; `JHRV5` the same place 5 am to 5 am. Forecasts only.
+- `score.md`: the one run, Dec 26 2026. `after.md`: Alta by temperature, written after it.
+- `levels.py`, `fit.py`, `look.py`: how the snow ratio was fitted on the fields the archives hold (run in that order in an empty folder).
+
+Rebuild: `python3 research/our_start.py pull OUT` (about 10 minutes, reads some 20 GB, stores 12 MB).
