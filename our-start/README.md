@@ -9,3 +9,9 @@ Rules `research/PLAN.md` section 41, code `research/our_start.py`, reading `rese
 - `levels.py`, `fit.py`, `look.py`: how the snow ratio was fitted on the fields the archives hold (run in that order in an empty folder).
 
 Rebuild: `python3 research/our_start.py pull OUT` (about 10 minutes, reads some 20 GB, stores 12 MB).
+
+## far/ and chart-level.md (PLAN section 42)
+- `far/<season>-<family>.csv.gz`: the same rows for report mornings 10 to 14. The American's snow ratio at Alta steps down about 5% after hour 240 (its ground is coarser there).
+- `chart-level.md`: the 15-day chart's ranges at the gauge's level and at Utah's, run once Dec 26 2026.
+
+Rebuild: `python3 research/chart_level.py pull OUT/far` (about 10 minutes).
