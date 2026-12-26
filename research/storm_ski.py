@@ -410,6 +410,12 @@ def table(work, place, shut):
     return a, out, left
 
 
+def by_winters(S, left):
+    """The winters' storm lists where a snowiest storm can be named: two or more scored, and none unscored that was as big."""
+    out = [[s for s in S if s["winter"] == y] for y in sorted({s["winter"] for s in S})]
+    return [g for g in out if len(g) > 1 and max([s["snow"] for s in left if s["winter"] == g[0]["winter"]], default=0) < max(s["snow"] for s in g)]
+
+
 def report(work):
     shut = closed(work)
     rows = []
@@ -428,16 +434,16 @@ def report(work):
             if with_shut:
                 continue
             print("  1: the snowiest storm of each winter, its good days, and the storms with strictly more")
-            hit, beaten = 0, []
+            hit, beaten, known = 0, [], {g[0]["winter"] for g in by_winters(S, left)}
             for y in sorted({s["winter"] for s in S}):
                 g = [s for s in S if s["winter"] == y]
                 top = max(g, key=lambda s: (s["snow"], s["d"]))
                 more = [s for s in g if s["good"] > top["good"]]
-                if len(g) > 1:
+                if y in known:
                     hit += not more
                     beaten.append(len(more))
-                print(f"     {y}-{(y + 1) % 100:02d}: {top['d']} {top['snow']:.0f}\" {top['good']} good ({', '.join(top['why'])}); {len(g)} storms; better: " + (", ".join(f"{s['d']} {s['snow']:.0f}\" {s['good']}" for s in more) or "none"))
-            print(f"     snowiest had the most good days in {pct(hit, len(beaten))} winters with two or more storms")
+                print(f"     {y}-{(y + 1) % 100:02d}: {top['d']} {top['snow']:.0f}\" {top['good']} good ({', '.join(top['why'])}); {len(g)} storms; better: " + (", ".join(f"{s['d']} {s['snow']:.0f}\" {s['good']}" for s in more) or "none") + ("" if y in known else "; not counted: one storm, or a bigger one that can't be scored"))
+            print(f"     snowiest had the most good days in {pct(hit, len(beaten))} winters with two or more storms and the snowiest scored")
             print("  3: good days in a three-day trip by start, days from the storm's first ski day")
             for k in range(-2, 5):
                 t = [trip(a, s["d"] + k * D1) for s in S]
@@ -551,6 +557,10 @@ def by_winter(v, w, g, n=4000):
     return v.mean(), np.percentile(z, 5), np.percentile(z, 95)
 
 
+def one_a_date(S):
+    return [s for i, s in enumerate(S) if s["d"] not in {x["d"] for x in S[:i]}]
+
+
 def ahead(work):
     keep = {}
     for place in PLACES:
@@ -601,7 +611,7 @@ def ahead(work):
     b, Z, B = keep["JHRV"]
     for n, pair in enumerate(LEADS[:2]):
         rows = []
-        for s in S + Z:
+        for s in one_a_date(S + Z):
             r = run_for(a.runs, s["d"], pair)
             q = [(trip(x, s["d"]), *[f(v[i] for v in y) if None not in y else None for i, f in ((1, sum), (0, sum))]) for x, X in ((a, A), (b, B)) for y in [[X.day(r, s["d"] + j * D1, n) if r else None for j in range(3)]]]
             if any(None in x for x in q):
@@ -610,7 +620,7 @@ def ahead(work):
             rows.append((s["winter"], q[0][0], q[1][0], q[go][0], max(q[0][0], q[1][0]), go))
         x = np.array(rows, float)
         m, lo, hi = by_winter(x[:, 3] - x[:, 1], x[:, 0], np.random.default_rng(34))
-        print(f"     {pair[0]} or {pair[1]} days, {len(x)} storms at either: Alta {x[:, 1].mean():.2f}, Jackson {x[:, 2].mean():.2f}, the forecast's pick {x[:, 3].mean():.2f}, the better {x[:, 4].mean():.2f}; pick over always Alta {m:+.2f} (90% {lo:+.2f} to {hi:+.2f}); chose Jackson {x[:, 5].mean():.0%}")
+        print(f"     {pair[0]} or {pair[1]} days, {len(x)} start dates from either list: Alta {x[:, 1].mean():.2f}, Jackson {x[:, 2].mean():.2f}, the forecast's pick {x[:, 3].mean():.2f}, the better {x[:, 4].mean():.2f}; pick over always Alta {m:+.2f} (90% {lo:+.2f} to {hi:+.2f}); chose Jackson {x[:, 5].mean():.0%}")
 
 
 # ---- after the look ----
@@ -630,8 +640,7 @@ def after(work):
         n = collections.Counter(s["winter"] for s in Z if s["good"] >= 2)
         c = sorted(n[y] for y in {s["winter"] for s in Z})
         print(f"{p}: storms that skied well a winter: middle {np.median(c):.0f}, from {c[0]} to {c[-1]}; by month", {m: pct(sum(s['good'] >= 2 for s in Z if s['d'].month == m), sum(s['d'].month == m for s in Z)) for m in (11, 12, 1, 2, 3, 4)})
-        by = [[s for s in Z if s["winter"] == y] for y in sorted({s["winter"] for s in Z})]
-        by = [w for w in by if len(w) > 1]
+        by = by_winters(Z, keep[p][2])
         top = [max(range(len(w)), key=lambda i: (w[i]["snow"], w[i]["d"])) for w in by]
         luck = [sum(q[t] >= max(q) for t, q in zip(top, [g.permutation([s["good"] for s in w]) for w in by])) for _ in range(4000)]
         print(f"   snowiest had the most good days: {sum(w[t]['good'] >= max(s['good'] for s in w) for t, w in zip(top, by))} of {len(by)}; with good days dealt at random within a winter {np.mean(luck):.1f} (90% {np.percentile(luck, 5):.0f} to {np.percentile(luck, 95):.0f})")
@@ -644,9 +653,9 @@ def after(work):
     base = RATIO, WIND
     for r, w in ((11, 25), (10, 25), (12, 25), (11, 22), (11, 30)):
         RATIO, WIND = r, w
-        z = table(work, "CLN", set())[1]
+        _, z, left = table(work, "CLN", set())
         f = collections.Counter(k for s in z if s["good"] == 0 for k in s["why"])
-        tops = [max((s for s in z if s["winter"] == y), key=lambda s: (s["snow"], s["d"]))["good"] >= max(s["good"] for s in z if s["winter"] == y) for y in {s["winter"] for s in z} if sum(s["winter"] == y for s in z) > 1]
+        tops = [max(w_, key=lambda s: (s["snow"], s["d"]))["good"] >= max(s["good"] for s in w_) for w_ in by_winters(z, left)]
         print(f"   {r}:1 and {w} kt: skied well {pct(sum(s['good'] >= 2 for s in z), len(z))}, disappointed {sum(s['good'] == 0 for s in z)}, reasons {dict(f.most_common(3))}; snowiest best in {pct(sum(tops), len(tops))}")
     RATIO, WIND = base
     fresh = [(d, x) for d in a.snow if season(d) and 2004 <= winter(d) <= 2025 and (x := a.day(d)) and x["Fresh"] and x["good"] is not None]
@@ -691,7 +700,7 @@ def after(work):
     a, b = keep["CLN"][0], keep["JHRV"][0]
     for label, more in (("as it is", 0), ("4 kt added at both", 4)):
         q, sent = [], []
-        for s in keep["CLN"][1] + keep["JHRV"][1]:
+        for s in one_a_date(keep["CLN"][1] + keep["JHRV"][1]):
             v = [[checks(x.snow, lambda t, x=x: (x.model(t)[0], x.model(t)[1] + more), s["d"] + k * D1, True) for k in range(3)] for x in (a, b)]
             if all(c and c["good"] is not None for z in v for c in z):
                 q.append((s["winter"], *(sum(c["good"] for c in z) for z in v)))
@@ -699,11 +708,11 @@ def after(work):
         q = np.array(q, float)
         if not more:
             alike = {s_["d"]: r_[1:] for s_, r_ in zip(sent, q)}
-        print(f"   {label}: Alta {q[:, 1].mean():.2f}, Jackson {q[:, 2].mean():.2f}, {len(q)} storms; Jackson less Alta " + "{:+.2f} (90% {:+.2f} to {:+.2f})".format(*by_winter(q[:, 2] - q[:, 1], q[:, 0], g)))
+        print(f"   {label}: Alta {q[:, 1].mean():.2f}, Jackson {q[:, 2].mean():.2f}, {len(q)} start dates; Jackson less Alta " + "{:+.2f} (90% {:+.2f} to {:+.2f})".format(*by_winter(q[:, 2] - q[:, 1], q[:, 0], g)))
     A, B = Ahead(a), Ahead(b)
     for n, pair in enumerate(LEADS):
         rows = []
-        for s in keep["CLN"][1] + keep["JHRV"][1]:
+        for s in one_a_date(keep["CLN"][1] + keep["JHRV"][1]):
             r = run_for(a.runs, s["d"], pair)
             v = [[X.day(r, s["d"] + k * D1, n) for k in range(3)] if r else [None] for X in (A, B)]
             if s["d"] in alike and None not in v[0] + v[1]:
@@ -713,8 +722,8 @@ def after(work):
                 deep = sum(z[0] for z in v[1]) > sum(z[0] for z in v[0])
                 rows.append((s["winter"], x, y, y if go else x, y if calm else x, max(x, y), y if deep else x))
         q = np.array(rows, float)
-        print(f"   {pair[0]} or {pair[1]} days, {len(q)} storms: always Alta {q[:, 1].mean():.2f}, always Jackson {q[:, 2].mean():.2f}, more forecast good days {q[:, 3].mean():.2f}, fewer flags {q[:, 4].mean():.2f}, more forecast snow {q[:, 6].mean():.2f}, the better {q[:, 5].mean():.2f}; "
-              + "the first pick over the better of the two habits {:+.2f} (90% {:+.2f} to {:+.2f})".format(*by_winter(q[:, 3] - q[:, 1 + int(q[:, 2].mean() > q[:, 1].mean())], q[:, 0], g)) + ", over more snow {:+.2f} ({:+.2f} to {:+.2f})".format(*by_winter(q[:, 3] - q[:, 6], q[:, 0], g)))
+        print(f"   {pair[0]} or {pair[1]} days, {len(q)} start dates: always Alta {q[:, 1].mean():.2f}, always Jackson {q[:, 2].mean():.2f}, more forecast good days {q[:, 3].mean():.2f}, fewer flags {q[:, 4].mean():.2f}, more forecast snow {q[:, 6].mean():.2f}, the better {q[:, 5].mean():.2f}; "
+              + "the first pick over always Alta {:+.2f} (90% {:+.2f} to {:+.2f})".format(*by_winter(q[:, 3] - q[:, 1], q[:, 0], g)) + ", over always Jackson {:+.2f} ({:+.2f} to {:+.2f})".format(*by_winter(q[:, 3] - q[:, 2], q[:, 0], g)) + ", over more snow {:+.2f} ({:+.2f} to {:+.2f})".format(*by_winter(q[:, 3] - q[:, 6], q[:, 0], g)))
 
 
 PLACES = ("CLN", "JHRV")
