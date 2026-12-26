@@ -312,9 +312,9 @@ def base_jumps(main, now, since=None):
     for (resort, day), (n, r) in last.items():
         old = last.get((resort, (dt.date.fromisoformat(day) - dt.timedelta(1)).isoformat()), (0, {"base": ""}))[1]["base"]
         a, b, new = sf.num(old), sf.num(r["base"]), sf.num(r["snow_24h"])
-        if day >= since and None not in (a, b, new) and b - a - new > BASE_JUMP:
+        if day >= since and None not in (a, b, new) and b - a - new > BASE_JUMP and "base confirmed" not in r["note"].lower():
             out.append(f"live/reported.csv line {n}: {resort}'s base went from {a:g} to {b:g} on {new:g}\" of new snow; read the report again and append a corrected row "
-                       "for that morning, base blank if you can't tell. If the resort does say so, leave it and name it in Data gaps")
+                       "for that morning, base blank if you can't tell. If the resort does say so, append the same row with \"base confirmed\" in its note")
     return out
 
 

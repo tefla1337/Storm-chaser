@@ -92,7 +92,7 @@ DOUBT = re.compile(r"\b(?:no|not|never|nothing|without|if|unless|once|too early)
 # A weekday, or a list or range of them ("Tue-Wed 12/22-23"), and the date it stands in front of; a year after it is that year's
 WEEKDAY = r"(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)(?:[a-z]*day|s|rs|nes)?\b"
 WEEKDATE = re.compile(rf"\b((?:{WEEKDAY}(?:\s*[-–+/&,]\s*|\s+(?:and|to|or|through)\s+))*{WEEKDAY})(?:\s+(?:morning|afternoon|evening))?,?\s+"
-                      rf"(?:{MON}(\d{{1,2}})|(\d{{1,2}})/(\d{{1,2}}))\b(?:(?:,?\s+|/)(20\d\d)\b)?")
+                      rf"(?:{MON}(\d{{1,2}})(?:st|nd|rd|th)?|(\d{{1,2}})/(\d{{1,2}})(?![\d\"]|\s+(?:of|chance|members)\b))\b(?:(?:,?\s+|/)(20\d\d)\b)?")
 DEEPEST = re.compile(r"\bdeepest (?:base|snowpack)\s+(?:(?:yet|so far)\s+)?(?:(?:of the|of this|this|all) (?:winter|season|year)\b|so far\b)", re.I)
 CENTER = {"Colorado": "CAIC|Colorado Avalanche", "Utah": "UAC|Utah Avalanche", "Jackson": "Bridger-Teton|BTAC"}
 CENTERS = re.compile("|".join(CENTER.values()))
@@ -778,7 +778,8 @@ class Check:
             name = (re.findall(rf"\b(?:{'|'.join(slugs)})\b", s[:m.start()]) or [None])[-1]
             seen = [sorted((day, b) for (slug, day), b in rows.items() if slug == x and b is not None and day <= self.day) for x in slugs.get(name, ())]
             deeper = [(max(b for _, b in x), x) for x in seen if x and x[-1][1] < max(b for _, b in x)]
-            if not any(seen) or DOUBT.search(s) or re.search(r"\b(?:was|were|below|under|down)\b", s, re.I):
+            if not any(seen) or DOUBT.search(s) or re.search(r"\b(?:was|were|below|under|down|short of|close to)\b", s, re.I) \
+                    or any(f'{top:g}"' in s for top, _ in deeper):
                 self.hand(f'"{m[0]}" ({name or "no resort named before it"}): is it, in live/reported.csv?')
             elif len(deeper) == len(list(filter(None, seen))):
                 top, x = deeper[0]
@@ -815,7 +816,7 @@ STATES = {"Colorado": "Colorado", "Utah": "Utah", "Wyoming": "Jackson"}      # a
 AFTER = r"after (?:the )?lifts close\b|timing not read"
 OVERVIEW = ("What changed", "Headline", "Overall", "Long range", *STATES)    # the AI and 15-day sections may be left out, and carry no label
 MODEL_PARTS = ("AI and regular European", "Next 15 days")                    # headed "(day, run ...)"; mostly the models' amounts, so only "our N"" is read
-OUR = re.compile(rf'\bour\b([^.;:"()]{{0,50}}?)((?:(?:\s*,|\s+and|\s+then|\s+plus)*\s+(?:about\s+|~\s*)?{AMOUNT.pattern})+)')
+OUR = re.compile(rf'\b[Oo]ur\b([^.;:"()]{{0,50}}?)((?:(?:\s*,|\s+and|\s+then|\s+plus)*\s+(?:about\s+|~\s*)?{AMOUNT.pattern})+)(?!\s+(?:[\w-]+\s+){{0,2}}(?:bar|mark|line|threshold|base|stake)\b)')     # "our 12" bar for a trip" is no forecast
 PARTS = ("Why", "Skiing", "Days", "Sources")                                 # in every state, at both updates
 BAR = re.compile(rf'{NUM}\s*[–-]\s*{NUM}"\s+(?:that\s+)?(?:a|the|this)\s+(?:[\w-]+\s+){{0,2}}trip\s+(?:needs|takes|wants)\b')     # what a trip needs, no forecast
 # Whose amount is it, in words nobody checks by eye first? THEIRS: a source or an old report, before the amount in its own clause. BOTH: we are in that clause
@@ -964,7 +965,9 @@ class Updates(Check):
                             got = [(r, [sf.num(r[k]) for k in ("snow_lo", "snow_ml", "snow_hi")]) for r in rows if r["site"].strip() == site]
                             mls = [x[1] for r, x in got if not sf.is_day(r)]
                             sums = [sum(mls[i:j]) for i in range(len(mls)) for j in range(i + 2, len(mls) + 1)]
-                            hit |= any(near(a, x[0]) and near(b, x[2]) for _, x in got) if b else any(near(a, x) for x in [*(x[1] for _, x in got), *sums])
+                            ends = [x for r, x in got if not sf.is_day(r) and None not in x]
+                            both = [[sum(x[k] for x in ends[i:j]) for k in (0, 1, 2)] for i in range(len(ends)) for j in range(i + 2, len(ends) + 1)]
+                            hit |= any(near(a, x[0]) and near(b, x[2]) for x in [*(x for _, x in got), *both]) if b else any(near(a, x) for x in [*(x[1] for _, x in got), *sums])
                         if hit:
                             continue
                         what = f'overview, "{h}": "{m[0].strip()}"' + (f" ({who})" if who else "")

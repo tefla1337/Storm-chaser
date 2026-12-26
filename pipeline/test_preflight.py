@@ -274,6 +274,8 @@ def test_a_base_that_jumped():
         assert run((R, None, rows.format(snow, base))) == [], (snow, base)
     fixed = rows.format(0, 50) + rows.format(0, "").split("\n")[1] + "\n"
     assert run((R, None, fixed)) == []                                                                  # an appended correction clears it
+    sure = rows.format(0, 50) + "2026-12-23,winterpark,0,reported,50,20,05:30,2026-12-23,base confirmed on the resort's page,report,,\n"
+    assert run((R, None, sure)) == []                                                                   # and so does one that says the base is right
     assert run((R, None, rows.format(0, 50)), now=NOW + dt.timedelta(1)) == []                          # and no later run is red over it
 
 
