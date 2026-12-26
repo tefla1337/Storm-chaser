@@ -69,7 +69,7 @@ WORDS = ("great", "good", "ok", "rough")
 TREES = {
     "CLN": "the trees off Gad 2 at Snowbird (S.T.H.), or Wildcat at Alta", "JHRV": "the Alta Chutes off Sublette, with trees on both sides",
     "GTFM": "the trees", "STORM": "Shadows and Closet, the trees off Sundown", "CABTP": "the trees on the Mary Jane side", "CO070": "17 Glade and the trees lower down",
-    "SCEC2": "the trees off the Beavers lift (most of A-Basin is above the trees)", "SMASS": "the trees; at Highlands, Hyde Park and Canopy Cruiser"}
+    "SCEC2": "the trees off the Beavers lift (most of A-Basin is above the trees)", "SMASS": "the trees (at Highlands, Hyde Park and Canopy Cruiser)"}
 LOW = {"JHRV": "Saratoga Bowl and the trees off Apres Vous"}       # less exposed to wind holds than the usual trees; no other resort has one we could check
 ROUTES = {
     "colorado": {"name": "I-70 and US-40 from Denver", "status": ["COtrip", "https://www.cotrip.org"],

@@ -369,7 +369,9 @@ For the state detail; the overview has its own rules below.
 - **How rare** (a storm worth talking about): the marks it reaches ([Rarity](#rarity)), then what that means for this season so far and what is left of it.
 
 #### Days
-The page lists each day's weather by code. Say only what it can't, in two or three sentences on the **next seven days, days 4 to 7 included** and named: which day is best, which to avoid, and why (sun, likely flat light, wind, cold). A ski-day read, not a chase call.
+The page gives each day a word by code (great, good, OK, rough), new snow included. Say only what it can't, in two or three sentences on the **next seven days, days 4 to 7 included** and named: which day is best, which to avoid, and why (new snow and whether it's heavy, sun, likely flat light, wind, cold). A ski-day read, not a chase call.
+- **A powder day isn't one to avoid for flat light, wind or cold alone** (Aybars, Dec 26 2026: "you're still going to have a good time. You're just going to have to change what runs you ski"). From about 6" new, say what to ski instead: the trees by name, from the page's own line or `playbook/sites/`. Avoid it when several stack up, when gusts of 45+ will likely hold the lifts, in rain, or when the snow is heavy and wind-packed. With 2 or 3", flat light and wind count in full.
+- A best day that isn't the page's best word needs its reason (thin base, terrain still shut, crowds).
 - From the saved NWS page (`latest/nws.md`), then its text periods; those carry no gusts, so a best day there gives NBM's (`latest/nbm.md`, Max gust, in the *next* morning's row) or says "wind not checked".
 - Colorado's is for the resorts its section names; with none, Winter Park for I-70, plus any place that clearly differs.
 
