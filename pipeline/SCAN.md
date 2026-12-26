@@ -241,10 +241,11 @@ An NWS total over several periods comes only from the grid's 6 h steps, never fr
 ### Rarity
 At WATCH or higher only: how rare the cycle is in an average season, ski quality first, by the steps in [`RARITY.md` §6](RARITY.md#6-reading-it-for-a-forecast). How rare comes from the resort-window table, what kind from `climo` ("rare ski storm", "rare wet storm"); say which is which. Neither is a trip threshold.
 
-**Hold out for** (Aybars, Dec 25 2026: "Yes, as one sentence"): a Tier 1–2 trip to Utah or Jackson at WATCH or GO. After `git fetch --depth 1 origin site`: `git show FETCH_HEAD:data/radar.json > /tmp/radar.json`, then `python3 pipeline/hold_out.py /tmp/radar.json --from <first report morning> --to <last>` (at least three mornings; `--place Alta` or `Jackson` once one is picked).
-- **Its one home is [the case for or against](#the-case-for-and-against),** in that voice: what past winters held out for at this point with the trips left, and how many 20"+ trips usually still come. "Past winters say hold out for about 23" in three mornings with two trips left, and about five more like that usually come." The edge isn't shown on real forecasts, so never lean on it alone.
-- **No amount for this trip beside it:** ours is the only one there. He doesn't want several conflicting numbers for one storm (Dec 25 2026).
-- **Prints nothing:** no sentence; its reason goes in Data gaps only if a file was missing or old. It is a number to talk with, never a pass mark: it moves no call, amount or row, and a smaller storm that is better on quality, timing or open terrain can still be the one.
+**Hold out for** (Aybars, Dec 25 2026: "Yes, as one sentence"): a Tier 1–2 trip to Utah or Jackson at WATCH or GO: `python3 pipeline/hold_out.py <the storm's first report morning, YYYY-MM-DD>`.
+- **Its one home is [the case for or against](#the-case-for-and-against),** in that voice, one sentence: "Past winters say hold out for a trip expected to bring about 23" in three mornings with two trips left, and counting from here about five of 20"+ usually come." Keep "expected" (it is what the forecast should show, not what has to fall) and "counting from" (this storm is one of the five).
+- **No other amount for this trip beside it:** ours is the only one there. He doesn't want several conflicting numbers for one storm (Dec 25 2026). The mark was made from the ensembles, so ours is only a rough match: within about 3" of it, don't call the storm above or below it.
+- Its edge isn't shown on real forecasts: a number to talk with, never a pass mark, and never the point a case rests on. It moves no call, amount or row, and a smaller storm that is better on quality, timing or open terrain can still be the one.
+- **Prints nothing:** no sentence.
 
 ### Lookalikes
 (`cases/INDEX.md`.) Only for a region with a storm within ~10 days. Read that region's rows (not the whole file). Match the storm's phases on the left-hand columns: type and flow first, then 700 mb temperature, track, ensemble families, season stage and base (the flow lane gives these for the coming storm).
