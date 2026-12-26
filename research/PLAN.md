@@ -2854,6 +2854,49 @@ So a gain of 3 points (0.3" of a 10" storm) would probably be seen and one of 5 
 **Weak spots, known now.** One stake; boards settle up to 12 h. Picked by what fell, not by a forecast, and an error in a storm's measured water moves both its wetness and its ratio. The temperature is what happened; a forecast's holds to about 3 days (§24). **Built in** `research/warm_wet_alta.py`.
 **Done Dec 25:** (1) yes, 9.3 to 1 against 14.0; (2) no, close; (3) no; (4) no line. The ratios are in `playbook/sites/alta-snowbird.md`, never as a multiplier: forecast water often runs short at Alta. A trial card checking a forecast's snow against its own water was tried in a dry run and dropped: it moved no number and would not have started on February 2020 (`research/backtest.md`, "How much snow a warm, wet storm makes at Alta", with what would reopen it). Added after the look, and marked so there: a fit with wind, the finish's size, and the average miss by tool.
 
+## 31. The January 3 short-range review: what it reads, and what would change (rules fixed Dec 25 2026, revised Dec 26 after review, before any result was read)
+
+**Why.** On Sun Jan 3 2027 Aybars renews, narrows or drops the short-range trial (`pipeline/SCAN.md`, "Short-range guidance trial"). **These rules give a recommendation; the choice is his.** Thin evidence means keep: "Why drop the short range trial? That may matter for my tier 3 day trips" (Aybars, Dec 21).
+
+**Three weeks can't say which model is closer.** That takes three seasons and 20+ storms that aren't ties (`ROADMAP.md` §3; §6). **No resort's winner is named from fewer than 20 snowy mornings (1"+ reported), so none is on Jan 3** (20 mornings at most, dry ones included); from 20 it is a description.
+
+**Not blind to.** From `research/backtest.md`: both models ran wet this fall; HRRR sat farther than NBM at A-Basin and Copper in four past winters and ran about 2" low on Alta's bigger nights; §20's hint. Of this winter: eight trial entries, all Colorado (Dec 14, 15, 21, 25); three marks in the storm logs, seen by accident while counting them (one look "helped", one "helped a little / unchanged", one table line saying something ran "2" low, then 0.9" low"); the northwest-flow card's line that the RRFS mean ran about 30% low at Alta on Dec 12; 5 snowy mornings of 11 at Copper and 6 of 11 at A-Basin; 2 runs of gauge-wet days, Dec 12 to 24. The minimums were picked knowing these.
+
+### Timing by hour, Colorado: did the looks help?
+- **Window:** one resort and one ski day, from Dec 14. **Eligible** if an update's `Short-range check:` line lists it (a listed site means the next ski day unless the line names another) or it has an entry. Each is *looked at* (one look is enough), *deferred* (only `deferred` entries) or *missed* (no entry, or no run covered it). **Storm:** ski days in a row with an eligible window.
+- **Each look is judged by its own entry,** the provisional call against the final one written there, so a later change from other sources is never credited to it. Only a change of **decision** counts: verdict, resort, day, or hours to ski or leave. A new number alone is "nothing changed".
+- **Helped,** by what was reported: a verdict moved toward GO and 6"+ fell, or toward SKIP and less did; the new resort or day got 1"+ more than the old; or, for hours, the snow fell on the side of opening the final call said (hourly gauge, stake camera or his word). **Hurt** is the reverse; anything else is no difference.
+- **A switch of resort or day is one change,** counted once, in the window of the pick it left.
+- **Net per window:** helped, hurt, no difference (also when it was both) or nothing changed. **Unknown,** counted but not judged: every look lacks a provisional call, or its change has nothing to check it against.
+- Someone who didn't write the entries judges, from the logged numbers and not the log's own "helped".
+- **Cost** is said and decides nothing: plumes on the `runs:` lines, plus HRRR frames an entry names. Unnamed frames go uncounted.
+
+| First match wins | When |
+|---|---|
+| **Too thin: keep as now** | under 10 judged windows or 3 storms. Any harm is still said |
+| **Drop** | hurt in at least two more windows than it helped |
+| **Keep** | helped in at least one, and in at least as many as it hurt |
+| **Narrow** | anything else, "nothing changed" throughout included: one look, at 5:15 pm, for the next day's pick |
+
+**Counts are cumulative from Dec 14.** The first review that reaches 10 windows in 3 storms, Jan 3 or a monthly one after it, decides. Still thin on Apr 30 2027: it is put to Aybars as it is, with the counts. If over a quarter of eligible windows were missed, fixing that comes first: a missed look is no evidence against a model.
+
+### Amounts at Copper, A-Basin and Winter Park: §18's winter label, per model
+Read once, on Jan 2, for Dec 12 to Jan 1 (`TODO.md`); never rerun.
+- **Under 5 runs of gauge-wet days** in its `counts` step: the label is said as a description and changes nothing. Five is our own judgment; a snowy winter without dry breaks can fall short too.
+- **"Ran wet" again: timing only** is proposed. This is the "change to how a brief reads that model's amounts" §18 allows: that model's amount is not quoted alone and is no support for going higher. It speaks for water at the four gauges together (none at Winter Park's resort point), never that NBM is closer.
+- **Not "ran wet" again:** as now, a model's amount moves ours only with a reason and other support.
+- **The next morning's average keeps both its RRFS chart and its HRRR third either way;** its own 20-storm line in `TODO.md` decides it.
+
+### Also on Jan 3
+- **Said, whatever the outcome:** §18's fall line for each model, and §20's hint for averaging RRFS snow at Utah's ratio with NBM, which carries no weight (§11 decides). Both are worded in `research/backtest.md`.
+- **Kept as now, not judged:** Alta and Jackson trip checks (no trip was in play), Steamboat amounts, and the line that says HRRR and NBM are far apart (no saved field counts it).
+- **Asked: HRRR's 2" low lean at Alta.** Both measured winters show it. Where HRRR's overnight snow at Alta is quoted alone, and it or NBM says 3"+, add "HRRR has run about 2" low here on such nights (two winters)"? Never a correction. It comes out on Apr 30 if, over 20+ such mornings, HRRR's average miss is not low.
+- **Asked: keep the evening number's start on the 12z NBM,** about 12 hours old by design at 5:15 pm and the only one tested? Run and reading time are on file at A-Basin and Copper (the `nbm-alone` row's note, `live/forecasts.csv`); elsewhere only the newest NBM on the page is (`runs.nbm.run`, `live/updates/`).
+
+**The review may not conclude** that a model is closer; that agreement is skill; that "too thin" or "neither shown" means fine, or useless; or anything about Jackson or Alta trips, or about inches of snow from water. "Inside 60 hours" (`playbook/model-trust.md`) keeps its status.
+
+**If he drops it,** the looks and their images stop. The RRFS charts are still fetched and saved (`rrfs_sites` stays): §11, §27 and the average are built on them.
+
 ## Order
 1. Done Dec 15: the archive probe; the Rendezvous Bowl record; the first extraction sample (result and next
    step on `research-data`, `extraction-sample/RESULT.md`); the Hours fill, which mostly failed
@@ -2882,3 +2925,4 @@ So a gain of 3 points (0.3" of a 10" storm) would probably be seen and one of 5 
 21. Done Dec 25: §27 Part 1, the RRFS chart's ratio against ours at Alta (`research/backtest.md`, "The snow ratio inside Utah's RRFS chart, at Alta"); Part 2 is read Apr 30 2027 at the latest.
 22. Done Dec 25: §29's test of which day NBM puts a storm's snow on (`research/backtest.md`, "Does NBM put a storm's snow on the right day?"); the boxes stay, with their record in the app's note (PR 234).
 23. Done Dec 25: §30's measure of how much snow a warm, wet storm makes at Alta (`research/backtest.md`, "How much snow a warm, wet storm makes at Alta"); a note for the Alta site file, a trial card tried in a dry run and dropped (PR 237).
+24. Added Dec 25: §31's rules for the Jan 3 short-range review; read that day (`TODO.md`).

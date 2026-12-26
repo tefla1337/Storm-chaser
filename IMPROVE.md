@@ -123,21 +123,19 @@ process, advocate.
 - [accuracy] **More Alta winters may well not settle who is nearer; HRRR's low lean is the usable find.** Two measured winters gave 30 or 31
   storms that weren't ties (`research/backtest.md`, "Measured nights at Alta"). At one cell, a model that truly wins 65% of storms would reach
   P under 0.05 at most about 36% of the time on two winters, 48% on three and 56% on four (at 70%: 59%, 75%, 84%). HRRR ran about 2" low
-  at 3"+ in both. Proposal: carry the lean in the Alta shadow line at the Jan 3 review; don't pull 2020-21 and 2021-22 NBM (PLAN §10 leaves
+  at 3"+ in both. Proposal: a one-line note beside HRRR's Alta number, asked at the Jan 3 review (`research/PLAN.md` §31); don't pull 2020-21 and 2021-22 NBM (PLAN §10 leaves
   seasons before the July 2022 patch out of readings); add 2024-25 and 2025-26 if the board numbers turn up cheaply. (Claude, Dec 22 2026)
-- [accuracy] **At Arapahoe Basin and Copper, HRRR's snowfall sat farther from the report than the same hour's NBM, and the evening brief's NBM age is unchecked.**
+- [accuracy] **At Arapahoe Basin and Copper, HRRR's snowfall sat farther from the report than the same hour's NBM.**
   `research/backtest.md`, "Short range against NBM, same time": the morning before on 3"+ days, HRRR against NBM block votes 17/42
   [19/39] at Arapahoe Basin and 22/34 [23/33] at Copper (a description; not a pass for NBM), and the Colorado pool's lean to the
   HRRR + NBM average is Steamboat's alone. A newer NBM run at the resort also sat nearer than a 6 to 18 h older one by itself.
-  Proposal: at the Jan 3 short-range review, (1) log which NBM run each evening Colorado number comes from and its age when
-  the brief is written; (2) decide whether HRRR's amount should be shown at all for these two resorts, or timing only. Also
-  owed in code: two tests in `pipeline/test_hrrr_nbm_same.py` (the eve/night outcome needs the Colorado pool; a run-day counts
-  as named only when all its missing periods are), asked by the PR 127 code review. (Claude, Dec 22)
+  What would make HRRR "timing only" there, and where the evening NBM's run and age are already on file: `research/PLAN.md` §31.
+  Close at the Jan 3 review. (Claude, Dec 22)
 - [accuracy] **By Jan 3 the resort snow grades will rest on dry mornings.** *Evidence:* Copper and A-Basin have 8 counted reports so far (Dec 15 to 22;
   Dec 12 to 14 are `history` rows and don't count), and 3 of the 8 had any snow (`live/reported.csv`). The scorecard's "RRFS and HRRR at two points"
   prints an average error at 20 rows, dry mornings included, so it can look good on days nothing fell. *Done Dec 23:* each line shows how many
   of its days it fell ("With snow or rain": mornings with 1"+ reported, or observed water of 0.1"+). The forecast is left out so a site's
-  two snow lines share one count (each water line counts at its own gauges since Dec 25). *Open:* let the Jan 3 review name no winner from fewer than 20 snowy mornings. (Claude, Dec 22)
+  two snow lines share one count (each water line counts at its own gauges since Dec 25). No winner from fewer than 20 snowy mornings: `research/PLAN.md` §31. (Claude, Dec 22)
 - [accuracy] **Three Colorado resorts are still read 6 to 8 km off outside the NBM and NWS lanes.** Those two lanes read
   Copper (CO070), Arapahoe Basin (SCEC2) and Winter Park (CABTP) at the resort now (`fcst_point` in `pipeline/flow.json`). Left:
   (1) done Dec 22: RRFS and HRRR are also saved and scored at the resort (`rrfs_save.py` header, RESORT POINTS; scorecard "RRFS and
