@@ -1222,6 +1222,14 @@ def test_the_model_trip_passes_its_own_check():
     assert len(model) == 4 and near(bullet, "2026-12-27", cases=True, log=call_row()) == [], near(bullet, "2026-12-27", cases=True, log=call_row())
 
 
+def test_the_long_range_and_model_sections_are_told_without_labels():
+    """SCAN.md asks for the voice in each, and hands the writer no bold opener to copy."""
+    scan = (bc.HERE / "SCAN.md").read_text(encoding="utf-8")
+    for a, b in (("**Long range, its shape.**", "**Past day 15,**"), ("**AI and regular European:**", "**Next 15 days**"), ("**Next 15 days**", "**Past day 8**")):
+        part = scan[scan.index("\n" + a) + 1 + len(a):scan.index("\n" + b)]
+        assert "[the voice](#the-voice)" in part and "**" not in part, a
+
+
 def test_the_hold_out_sentence_is_not_printed():
     import hold_out as ho
     says = [ho.sentence(bc.dt.date(2027, 1, 2), left) for left in (1, 2, 3)] + ['With two trips left, past winters say to wait for a forecast of about 23" in three mornings.']

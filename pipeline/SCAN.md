@@ -283,12 +283,12 @@ End Think with a draft: each site's most likely and range as they will be logged
 ## 3. Write
 
 ### The voice
-For [an open trip](#an-open-trip-told-in-paragraphs) and [Overall](#overall-its-shape). Read both models right before you write either. Aybars, Dec 26 2026, on the first of them: "I still liked the version that you wrote in V2 more … V2 was just better overall", and of the labels a trip had: "I like that the v2 is just kind of flowing paragraphs." **Copy how it talks, never its words, numbers or facts.** Where a rule in this file would change how it talks, the models win.
+For [an open trip](#an-open-trip-told-in-paragraphs), [Overall](#overall-its-shape), Long range, AI and regular European, and Next 15 days; what each covers is in its own part. Read both models right before you write. Aybars, Dec 26 2026: "V2 was just better overall"; "I like that the v2 is just kind of flowing paragraphs." **Copy how it talks, never its words, numbers or facts.** Where a rule in this file would change how it talks, the models win.
 - It tells one story in order, each sentence picking up from the last.
 - It takes a side as it goes: "I'm not in love with that first wave", "The one I care about is Saturday."
 - Short plain sentences sit among longer ones, and the inches sit inside the story, place by place.
-- It says once, at the end, what would change my mind.
-- No labels, bold, statistics, percentages, ranks or lists of evidence.
+- It says once, at the end, what would change my mind, or what I don't believe.
+- No labels, bold, statistics, percentages, ranks or lists of evidence (AI and regular European, and Next 15 days, may give a few numbers or member shares from the models).
 
 **Overall:**
 
@@ -423,21 +423,21 @@ The page gives each day a word by code (great, good, OK, rough), new snow includ
 | `## AI and regular European (YYYY-MM-DD, run <run>)`, at both updates; **never ", afternoon"**, or the page drops it | 240 | `compare.json` | Below |
 | `## Next 15 days (YYYY-MM-DD, run <run>)`, at both updates; **never ", afternoon"** | 200 (aim for 150) | `app_radar.py` on the page's own numbers (below); the state detail; `trend.md` | Our read of the 15-day snow chart at Alta/Snowbird and Jackson, right above it |
 
-**Long range, its shape.** A bold statement of how good the pattern is for the West, never an answer ("Yes, …"): nobody asked. Then four short paragraphs, opening with these bold words:
-- **Where the snow goes.** The whole West first, and how strong the storms are (California, the Northwest, British Columbia, the interior, as far as the sources say), then our three states in order; who is left out.
-- **Why.** Where the trough, the ridge and the jet are, where the moisture comes from, how cold the air is.
-- **How sure.** Do the models agree with each other, with yesterday (`trend.md`'s Δ columns), and with the forecasters? What is settled, what is open, and what changed since yesterday's section.
-- **What would change it.** One or two things, for better or worse, and about when we will know.
+**Long range, its shape.** Three to five paragraphs in [the voice](#the-voice). The first sentence says how good the pattern is for the West, never an answer ("Yes, …"). Then, in order:
+1. Where the snow goes: the whole West first, and how strong the storms are (California, the Northwest, British Columbia, the interior, as far as the sources say), then our three states; who is left out.
+2. Why: where the trough, the ridge and the jet are, where the moisture comes from, how cold the air is.
+3. What I trust and what I don't: do the models agree with each other, yesterday (`trend.md`'s Δ columns) and the forecasters? What changed since yesterday's section?
+4. One or two things that would change it, either way, and about when we will know.
 
 **Past day 15,** only when it adds something, never a daily line (`research/backtest.md`, "What very long range signals say about our storms"). The one signal that leaned at our places is El Niño: a drier I-70 divide and Steamboat from mid-December through February, gone on the divide by March. A lean, not proven; this winter's El Niño is one of the strongest since 1950. Never give the PDO, NAO, PNA, MJO, polar vortex or a stratospheric warming as a reason for more or less snow at our places more than two weeks out. Inside the models' 15 days, the ridge or trough they put over the West (the PNA) is fair to cite.
 
-**AI and regular European:** what the AI ensemble does differently, what each would mean for our places (a guess; say so), and how much weight it gets in this setup, never how such models do in general. Say if yesterday's difference held. Source: `git fetch --depth 1 origin site`, then `git show FETCH_HEAD:data/compare.json` (its `run`; per day, at the Mountain hour in `day`, the only time to write (`t` is UTC: 00Z is 5 pm the day *before*): `match` of the two patterns, `west` heights vs normal in meters and `low` longitude of the trough as [regular, AI], `clear` when the gap is real, `wet` % of members with 0.2"+ of water in the 24 hours before at Alta, Jackson and Winter Park). No branch or a run over 36 h old: leave the section out.
+**AI and regular European:** two to four paragraphs in [the voice](#the-voice): what the AI ensemble does differently and if yesterday's difference held, what each would mean for our places (a guess; say so), and how much weight it gets in this setup, never how such models do in general. Source: `git fetch --depth 1 origin site`, then `git show FETCH_HEAD:data/compare.json` (its `run`; per day, at the Mountain hour in `day`, the only time to write (`t` is UTC: 00Z is 5 pm the day *before*): `match` of the two patterns, `west` heights vs normal in meters and `low` longitude of the trough as [regular, AI], `clear` when the gap is real, `wet` % of members with 0.2"+ of water in the 24 hours before at Alta, Jackson and Winter Park). No branch or a run over 36 h old: leave the section out.
 
-**Next 15 days** (Aybars, Dec 24 2026: "What's your read? What are the trends? Things that impact your confidence? What you might dismiss?"). The chart below it has every number, so interpret, don't recite. After the same fetch: `git show FETCH_HEAD:data/radar.json > /tmp/radar.json`, then `python3 pipeline/app_radar.py /tmp/radar.json`: it prints the run for the heading, each ensemble's range, the days with their snow ratio, how many members have the snow, the wildest member and the trend. Short paragraphs, each opening with its bold words; leave out one with nothing specific to say:
-- **My read.** What the 15 days bring to each place in one or two sentences: which storm matters, which place it favors, against a normal 15 days. Late snow every ensemble spreads thin over many days is a wet pattern, not a storm: say so.
-- **The trend.** Which way each ensemble moved for the same days, and whether the storm's day held. With one run held, use `trend.md`'s Δ columns and say so.
-- **What moves my confidence.** Only what is particular to this setup: ensembles apart on a day, members split into two camps (only where the command says "a split"), the deterministic run away from its own ensemble, mild air that makes the ratio matter.
-- **What I'd dismiss.** What the chart shows and we don't believe, and why: one wild member, one model alone on a day, a dry deterministic run after a day most members have snow.
+**Next 15 days** (Aybars, Dec 24 2026: "What's your read? What are the trends? Things that impact your confidence? What you might dismiss?"). The chart below it has every number, so interpret, don't recite. After the same fetch: `git show FETCH_HEAD:data/radar.json > /tmp/radar.json`, then `python3 pipeline/app_radar.py /tmp/radar.json`: it prints the run for the heading and every number you need. Two to five paragraphs in [the voice](#the-voice), in this order; leave out a point with nothing specific to say:
+1. What the 15 days bring each place, against a normal 15: which storm matters, which place it favors. Late snow every ensemble spreads thin over many days is a wet pattern, not a storm: say so.
+2. Which way each ensemble moved for the same days, and whether the storm's day held. With one run held, use `trend.md`'s Δ columns and say so.
+3. What moves my confidence in this setup: ensembles apart on a day, members split into two camps (only where the command says "a split"), the deterministic run away from its own ensemble, mild air that makes the ratio matter.
+4. What the chart shows and I don't believe, and why: one wild member, one model alone on a day, a dry deterministic run after a day most members have snow.
 
 **Past day 8** (six winters; `research/backtest.md`, "The 15-day snow chart past day 8"): through day 13 the averages ran neither high nor low, so take no extra off for distance, but single storms missed widely: an average is not a likely amount. A big storm (18"+ in three days at Alta, 12"+ at Jackson; the command prints the share) that 25% or more of the members have came about as often as they said: twice the usual rate at Alta, about half again at Jackson. Jackson's numbers run about a fifth high in mild storms (about 12:1 or denser) and a fifth low in cold ones (about 14:1 or lighter).
 Past 60% of members, say about even odds, not likely or near certain: 18" of measured snow at Alta's stake then came about half the time. (The test turned water to snow at 13.5 to 1; the command uses each day's own ratio, so its share reads higher in light snow.) One-day shares of 3"+ held up to about 6 in 10 at Alta and 4 in 10 at Jackson, and ran high above that. Name a day only where the command says it stands out, and as the likeliest day, never "solid": it was the snowiest of days 9 to 13 about 3 times in 10, it or a day beside it about half the time (4 in 10 and 6 in 10 when that day averages 7"+).
@@ -455,7 +455,7 @@ It makes no call and moves no logged number: where it differs from our own numbe
 - Say a thing once; a state gets only what is different there.
 - A quiet pattern gets the same care: what blocks the storms (ridge or trough), how long, what would break it, how it skis meanwhile.
 - † The words are ours: no expert's phrase, quoted or lightly changed ([copyright](#expert-log)).
-- In this order: the claim; why, in one plain sentence; the catch (warm, windy, too far north); what to watch, and when. Short sentences, no hype, no hedge without a reason.
+- Except in Long range, in this order: the claim; why, in one plain sentence; the catch (warm, windy, too far north); what to watch, and when. Short sentences, no hype, no hedge without a reason.
 
 A good Headline (copy its shape, never its words): "Stormy on the West Coast. In the Rockies, a frigid start to a quiet week, except for one good storm aimed at the Tetons."
 
