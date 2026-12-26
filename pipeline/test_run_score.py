@@ -145,12 +145,12 @@ two = [("Utah", dt.datetime(s, 12, 1) + dt.timedelta(days=6 * i), s, i // 2, Tru
        for i in range(12) for s, n, e in ((2024, 0.1, 0.9), (2025, 0.52, 0.9))]
 each = {(s, b): np.ones(50) for s in rs.SEASONS for b in range(6)}
 check(rs.jump_reading(two, each)[0] == "Not decided", "one winter the other way is no jump reading")
-two = [(*q[:5], {"newest": 0.6, "average": 0.5, "earlier": 0.2}, q[6]) for q in two]
-check(rs.jump_reading(two, each)[0].endswith("the two earlier runs beat both"), "the two earlier runs beating both is said")
 t = table(5, (0.02, 0.9, 0.9, 0.9), dry=1.0)
 check(rs.jump_reading(rs.jumps(t, "3-4"), rs.block_draws(t, ("3-4",), 1000, 1))[0] == "Follow the newest", "jumps toward the truth read: follow the newest")
 t = table(6, (0.9, 0.02, 0.02, 0.02), dry=1.0)
-check(rs.jump_reading(rs.jumps(t, "3-4"), rs.block_draws(t, ("3-4",), 1000, 1))[0].startswith("Use the average"), "jumps away from the truth read: use the average")
+check(rs.jump_reading(rs.jumps(t, "3-4"), rs.block_draws(t, ("3-4",), 1000, 1))[0] == "Keep to the two earlier runs", "a jump away from two good runs reads: keep to those two")
+two = [(*q[:5], {"newest": 0.9, "average": 0.5, "earlier": e}, {"newest": 0.9, "average": 0.5, "earlier": e}) for q, e in zip(two, (0.4, 0.6) * 12)]
+check(rs.jump_reading(two, each)[0] == "Use the average", "the average ahead of the newest, and level with the two before it, reads: use the average")
 
 # --- the page ---
 rs.DRAWS = 200

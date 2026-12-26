@@ -218,7 +218,9 @@ def check(out):
             L.append(line(name + ", one point", grid, like, a, b, good))
             print(L[-1], flush=True)
             like, a, b = compare(around(run, pts), own)
-            good, name = max(like, key=like.get) == 0 and like[0] >= LIKE, name + ", nine points around"
+            before = run - dt.timedelta(hours=6)               # and is it this run, not the one before it?
+            old = compare({i: v[6:] for i, v in around(before, pts).items()}, own)[0]
+            good, name = max(like, key=like.get) == 0 and like[0] >= LIKE and like[0] > old[0], name + f", nine points around (the run before it: {old[0]:.3f})"
         L.append(line(name, grid, like, a, b, good))
         print(L[-1], flush=True)
     (out / "source-check.md").write_text("\n".join(L) + "\n")

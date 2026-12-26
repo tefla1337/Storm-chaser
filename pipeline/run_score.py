@@ -215,11 +215,10 @@ def jump_reading(storms, draws):
     elif hi < 0 and raw["newest"] <= raw["average"] and max(each) < 0:
         name = "Follow the newest"
     elif lo > 0 and raw["average"] <= raw["newest"] and min(each) > 0:
-        name = "Use the average"
+        stay = span["average", "earlier"][0] > 0 and raw["earlier"] <= raw["average"]
+        name = "Keep to the two earlier runs" if stay else "Use the average"
     else:
         name = "Not decided"
-    if len(storms) >= MIN_STORMS and span["newest", "earlier"][0] > 0 and span["average", "earlier"][0] > 0:
-        name += "; the two earlier runs beat both"
     return name, fac, raw, span
 
 
@@ -271,7 +270,7 @@ def report(table, gaps, ens):
         st = jumps(table, w)
         name, fac, raw, span = jump_reading(st, draws[w])
         if name == "Counts only":
-            L.append(f"| {days(w)} | Counts only | {len(st)} ({' / '.join(str(sum(s[0] == r for s in st)) for r in REGIONS)}) | | | | | |")
+            L.append(f"| {days(w)}{'' if w == MAIN else ' (supporting)'} | Counts only | {len(st)} ({' / '.join(str(sum(s[0] == r for s in st)) for r in REGIONS)}) | | | | | |")
             continue
         L.append(f"| {days(w)}{'' if w == MAIN else ' (supporting)'} | **{name}** | {len(st)} ({' / '.join(str(sum(s[0] == r for s in st)) for r in REGIONS)}) | "
                  + " | ".join([" / ".join(f"{m[k]:.2f}" for k in SIDES) for m in (fac, raw)] + [f"{a:+.2f} to {b:+.2f}" for a, b in span.values()]) + " |")

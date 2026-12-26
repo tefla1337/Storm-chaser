@@ -2909,9 +2909,10 @@ is an old, cheap way to lower the average miss, partly just by smoothing. So an 
 **Data.** Open-Meteo's Single Runs API: every 00, 06, 12 and 18z run of the 9 km ECMWF single run, hourly water at the nearest grid point, free (CC BY 4.0). About 1,200 runs, a few MB, instead of 9 GB of ECMWF's own files. The source's 3-hour steps past hour 90
 and 6-hour steps past hour 144 are spread over the hours, which only matters at a day's edge.
 - **First, five runs are set against ECMWF's own files** (`run_archive.py check`): 00z Jan 15 2025, 18z Mar 5 2025, 12z Jan 6 2026 and 06z Feb 10 2026 on the 0.25° files, 06z Dec 14 2026 on the 0.1° ones; one with under an inch of water over the six gauges
-  gives way to the next day's. Each passes if its steps match best with no shift in time (tried: 1 and 3 hours either way), the correlation is 0.90+, and, on the 0.1° run, the total is within 10%. **Any run that fails stops the test** until the reason is found.
-  *Run Dec 26, before any gauge was read:* every run's best match is with no shift, and the 0.1° run matches at 0.98 with 3.16" against 3.11". Two of the four 0.25° runs fell under 0.90 (0.898 and 0.800). The reason is the coarser file: one point of it stands for a
-  quarter degree of mountains. Set against the average of nine of the service's points over that area, the two match at 0.96 and 0.94. The 0.90 line was not moved; the nine-point step was added after the failure.
+  gives way to the next day's, as does one with a file missing. Each passes if its steps match best with no shift in time (tried: 1 and 3 hours either way), the correlation is 0.90+, and, on the 0.1° run, the total is within 10%. **Any run that fails stops the test** until the reason is found.
+  *Run Dec 26, before any gauge was read:* every run's best match is with no shift, and the 0.1° run matches at 0.98 with 3.16" against 3.11". Two of the four 0.25° runs fell under 0.90 (0.898 and 0.800). The likely reason is the coarser file: one point of it stands for a
+  quarter degree of mountains. Set against the average of nine of the service's points over that area, the two match at 0.96 and 0.94. The 0.90 line was not moved; the nine-point step was added after the failure, and passes only at 0.90+, with no shift, and ahead of the
+  run six hours older read the same way, since averaging alone lifts a match. The page is on `research-data`, `newest-run/source-check.md`.
 - **Two winters, 2024-25 and 2025-26,** one model version throughout: cycle 49r1 began Nov 12 2024, 50r1 on May 12 2026. This winter runs on 50r1 and is not read.
 - **Gauges, days, regions, gaps:** §14's, its two second reads left out. Water, not snow. Utah, Jackson and Colorado count a third each.
 
@@ -2942,7 +2943,8 @@ and every other within the next 5 days is dropped; then the next first. Not the 
 Days 3 to 4 is the main reading here too; the others are marked supporting.
 - **Under 20 storms: counts only,** no miss and no range.
 - **Follow the newest:** its miss is smaller than the average's, the range of the difference clear of 0, both winters the same way, and it is no larger without the factor, since the app's maps carry none. **Use the average:** the mirror.
-- **Otherwise: not decided.** The two earlier runs' miss is printed beside; where it is smaller than both others, each range clear of 0, the page says they beat both.
+- **Keep to the two earlier runs:** takes the place of "use the average" where the average's miss is also larger than theirs, that range clear of 0 too, and no smaller without the factor.
+- **Otherwise: not decided.** All three misses are printed.
 - There is no smoothing guard here, on purpose: after a jump the choice is which number to go by, and an average that wins by hedging is still the better number. A reading of "use the average" says so, and never that the jump was wrong.
 - Jumps up and jumps down are printed apart, with counts and no label.
 
