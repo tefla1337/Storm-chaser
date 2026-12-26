@@ -2991,4 +2991,4 @@ all alike read "about the same", swapping sides flips the sign, a factor never u
 22. Done Dec 25: §29's test of which day NBM puts a storm's snow on (`research/backtest.md`, "Does NBM put a storm's snow on the right day?"); the boxes stay, with their record in the app's note (PR 234).
 23. Done Dec 25: §30's measure of how much snow a warm, wet storm makes at Alta (`research/backtest.md`, "How much snow a warm, wet storm makes at Alta"); a note for the Alta site file, a trial card tried in a dry run and dropped (PR 237).
 24. Added Dec 25: §31's rules for the Jan 3 short-range review; read that day (`TODO.md`).
-25. Added Dec 26: §32's test of the newest European run against the average of the last three (rules and scripts reviewed first, then one run).
+25. Done Dec 26: §32's test of the newest European run against the average of the last three (`research/backtest.md`, "Is the newest European run closer than the average of the last three?"); its one proposal waits for Aybars.

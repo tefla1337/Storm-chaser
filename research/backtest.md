@@ -4025,3 +4025,54 @@ So **the chart's first 84 hours already hold this**; it matters for water taken 
 **What would reopen either:** a grade on *forecast* water with NBM v5 among the sources: 10 storms forecast warm and wet, where water times 8 or 10, with the shortfall mended in the same step, misses by less than the source's own snow. The record holds about three a winter, so not by spring.
 
 **Earlier on this page:** "Ratio at Alta-Collins by temperature" gives 11.3 for all of -5 to -10 C; in wet storms that hides a step near -7.5 (days 10.2 and 13.3). **A question it opens:** "Alta's start" adds a tenth to Utah's inches from January, but on warm, wet storms Utah's formula already makes 15% too much snow of the right water. The tenth was not tested on such storms alone.
+
+## Is the newest European run closer than the average of the last three? (PLAN §32; Dec 26 2026)
+
+**For Aybars: no. When a new European single run jumps, don't go with the new number by itself.** The average of the last three runs was closer at every range tested, and it matters most 6 to 8 days out: 8% closer overall, and 28% closer right after a big jump (8% on the grid's own numbers, which is what the app shows).
+At 1 to 4 days the average is still ahead, but by 3 to 4%, too little to change a reading. The ensemble's average does at least as well as the three-run one, so for a trip 6 to 8 days out it stays the first thing to read.
+
+Two winters (2024-25, 2025-26), all 1,224 runs, none missing, water at six gauges. Below 0, the average was closer.
+
+| Days out | Reading | Newest run against the average of three | 95% range | Each winter | Smoothing guard |
+|---|---|---|---|---|---|
+| **3 to 4 (main)** | **The average is slightly closer** | -4% | -6 to -2% | -4 / -4% | -4% |
+| 1 to 2 | The average is slightly closer | -3% | -4 to -2% | -2 / -4% | -3% |
+| 6 to 8 (00z and 12z runs) | **The average is closer** | -8% | -11 to -5% | -7 / -9% | -6% |
+
+**After a big jump** (1.5 times and 0.30"+ of water from the two runs before; one vote a storm, the first jump to come in):
+
+| Days out | Reading | Storms | Average miss: newest / average of three / the two before | Newest minus average, 95% |
+|---|---|---|---|---|
+| **3 to 4 (main)** | **Not decided** | 102 | 0.42" / 0.39" / 0.44" | -0.05 to +0.10" |
+| 1 to 2 | Not decided | 76 | 0.39" / 0.36" / 0.39" | -0.02 to +0.10" |
+| 6 to 8 | **Use the average** | 128 | 0.65" / 0.47" / 0.53" | +0.08 to +0.27" |
+
+At 6 to 8 days it holds in both winters. With no factor the average is still ahead, but by less (0.45" against 0.49"). It wins as the better number to go by; the jump was not always wrong.
+
+**Jumps up and jumps down are not alike.** *After the look, so a lead and not a finding:* how much of a jump was there when the storm came, on the same storms.
+
+| Days out | Jumps up: the two before, then the newest, then what fell | Share of the rise that held (95%) | Jumps down | Share of the drop that held |
+|---|---|---|---|---|
+| 6 to 8 | 0.37", 1.15", **0.60"** (85 storms) | **30%** (11 to 50) | 1.11", 0.37", **0.71"** (43) | 55% (26 to 79) |
+| 3 to 4 | 0.42", 0.91", **0.62"** (60) | 42% (13 to 73) | 0.91", 0.40", **0.51"** (42) | 79% (45 to 112) |
+| 1 to 2 | 0.44", 0.90", **0.58"** (50) | 31% (5 to 58) | 0.98", 0.47", **0.53"** (26) | 87% (53 to 110) |
+
+So a run that suddenly gets excited has kept about a third of the rise, and a run that suddenly drops a storm inside four days has mostly been right. The rules printed the two directions apart with no label, so neither is shown.
+
+**Beside, no verdict**
+- **Which start hour adds the most: 12z.** Against the one run before it, a new 12z run was 6% closer at 3 to 4 days (1 to 10%) and 9% at 6 to 8 (2 to 16%). For 00z, 06z and 18z the gain was -2 to +3%, every range across 0. The 06z and 18z runs are worth having as votes in an average, not as news.
+- **The ensemble's average** (00z, each with its own factor): 19% closer than the newest run at 6 to 8 days (10 to 25%), and 9% closer than the three-run average (-1 to +16%). At 1 to 2 days 10% and 5%.
+- Two runs averaged gave most of it (3%, 2% and 6%); four gave 5% and 4%. Every region leaned to the average in every window: Jackson 8% at 3 to 4 days, 10% at 6 to 8. On wetter windows (0.50"+): 7%, 4% and 15%.
+
+**What could still be wrong**
+- **Two winters, on last season's model.** ECMWF changed versions on May 12 2026 (50r1). A model that jumps less would shrink this.
+- Water at gauges, on the 9 km grid, with a factor for each gauge. The Total snow map carries no such factor, and its snow ratio is untested here.
+- A miss counted in inches favors lower numbers a little, because big days are rare. That helps a jump down look good and a jump up look bad; the "share that held" columns don't have that slant, but they were drawn up after the result.
+- Days 5 and 9 to 15 were not asked. Nor was where a storm goes: this is no reading on the Storm track map.
+
+**What it says about our own rules.** `playbook/model-trust.md` says of 4 to 6 days that "agreement and trend matter more than any number". Agreement: supported, since the average wins. A trend, in the sense of following the newest move: not supported here, as in Hamill (2003).
+
+**Proposed to Aybars, one card for `playbook/model-trust.md`,** `[testing]`: *A jump in the European single run, 6 to 8 days out. Go by the ensemble's average, or the average of the last three 00z and 12z runs; never raise a storm on one run. Inside 5 days: not decided, and the average leads by a little.*
+With it, one line under the app's Total snow map saying the same. No call made so far changes.
+
+Tables, the runs' hourly water, coverage and the check against ECMWF's own files: `research-data`, `newest-run/`. Scripts: `pipeline/run_archive.py`, `pipeline/run_score.py`.
