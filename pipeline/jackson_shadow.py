@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Jackson Hole headline shadow: the update's one labelled line and its forecast-log row (Aybars, Dec 21 2026).
 
-Run by the morning scan (pipeline/SCAN.md, Write step 1), after the day's own rows are appended and before
-issue_record.py. Usage, from the repo root:
+**Closed Dec 26 2026 (score_forecasts.py's header): no run writes a row any more.** The file stays because nws_rows.py and
+three_way.py use its functions. It was run by the morning scan, after the day's own rows and before issue_record.py. Usage, from the repo root:
   python3 pipeline/jackson_shadow.py [--issued YYYY-MM-DD] [--flow DIR] [--write]
 Reads the flow branch's stored NBM fetches (runs/nbm/*.json; fetched from origin like issue_record.py, or from a
 checkout given with --flow). On a qualifying morning it prints the line for Wyoming's Why (live/states.md), and with
