@@ -278,6 +278,19 @@ def test_three_way_left_its_line():
         bc.THREE_FROM = keep
 
 
+def test_rest_of_a_falling_storm():
+    row = lambda issued, a, n: f"{issued},JHRV,2026-12-{a - 1},2026-12-29,{n},system,,1,9,2026-12-{a},2026-12-30,{M},m/scan\n"  # noqa: E731
+    fell = {**FILES, F: FILES[F] + row("2026-12-26", 28, 9)}
+    want = "Jackson: its storm is falling and no row of today's says what is left, report mornings 2026-12-29 to 2026-12-30"
+    told = lambda files, **k: [x for x in run(files, **k) if "is falling" in x]  # noqa: E731
+    with mock.patch.object(bc, "REST_FROM", "2026-12-28"):
+        assert len(told(fell)) == 1 and want in told(fell)[0]
+        assert told({**fell, F: fell[F] + row("2026-12-28", 29, 4)}) == [], "today's row for the mornings left"
+        assert told({**FILES, F: FILES[F] + row("2026-12-26", 29, 9)}) == [], "a storm not begun"
+    with mock.patch.object(bc, "REST_FROM", "2026-12-29"):
+        assert told(fell) == [], "an update from before the step"
+
+
 def test_owed_number():
     due = dict(storms=[("SMASS", "NWS", 30, 31, (3.4, 3.4)), ("CABTP", "NBM", 29, 30, (9.0, 9.0))])
     want = 'MISS: Snowmass: owed a number, no row of ours holds NWS 3.4" Wed 12/30 to Thu 12/31'

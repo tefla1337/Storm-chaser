@@ -4988,3 +4988,38 @@ Rare marks if those winters were levelled anyway, where the rules' "matters" was
 **Deviations.** The rules send an "off" that "matters" to Aybars as a proposal to change the marks; the checks after the look took the reason away, so it goes to him as "leave them". The reading ran before one test on invented resorts passed (the test's own setup was at fault); rerun after, it is identical.
 
 Rebuild: `research/record_steady.py fetch`, then `read`. The full reading and the after-the-look script and output: project files, `record-steady/`.
+
+## What is left of a falling storm (PLAN §52; Dec 26 2026)
+**Once a storm is falling, the newest run says what is left better than our call less what is reported.** 930 mornings in 119 storms, six winters, Alta, Jackson, Steamboat, A-Basin and Copper. The rules and the code were reviewed on another model before the one run.
+
+**1. The reading: Fresh is closer.** By the table set beforehand, the mornings left start from the newest NBM.
+
+| Way | Usual miss | Said less fell |
+|---|---|---|
+| Call less reports (what the app did) | 5.5" | -0.9" |
+| **Fresh: the newest run** | **3.5"** | -0.9" |
+| Half and half | 4.2" | -0.9" |
+| Leaned by how the storm has run | 3.4" | -1.0" |
+| The call's own mornings | 4.0" | -1.6" |
+
+- **Fresh against call less reports: Closer,** by 2.0" (95% range 1.6 to 2.5). It won 96 storms and lost 23, and all six winters went its way.
+- **Half and half: Farther** than fresh, by 0.7". **Leaned: Not settled** (0.1" ahead, -0.1 to 0.3): a storm running over or under its call isn't shown to go on that way.
+- **The newest run does know more,** and doesn't only gain from no longer subtracting: the call's own mornings missed by 0.5" more (0.1 to 0.9), and lost in 77 storms of 119. That is about a quarter of the gain; the rest is from not subtracting.
+
+**2. A storm that has reached its call is not over (description).** In 198 cases (70 storms) an inch or less of the call was left. Another 6.1" fell on average. The newest run said 4.2" (3.3" of it was in the call's own mornings all along); the app would have said 0.1".
+A storm running a third or more under its call doesn't owe the rest either: call less reports said 13.7", 9.7" fell, the newest run said 10.0".
+
+**3. By mornings left and by mountain (description).** Inches off, call less reports then fresh: one morning left 4.2 and 2.2, two or more 8.8 and 6.0; Alta 7.9 and 5.4, Jackson 7.9 and 4.9, Steamboat 5.3 and 3.3, A-Basin 2.9 and 1.8, Copper 3.4 and 2.2. Fresh ran low at Alta (10.3" said, 11.8" fell) and Jackson (7.7", 11.2"; its headline stake) and high at Steamboat (8.2", 6.8") and A-Basin (4.5", 3.8").
+
+**4. The range works.** From the most likely in whole inches: down 1.2 and up 2.5 times the root of (most likely + 1). Made without each winter and tried on it, 9% fell under and 11% over.
+
+| Most likely | 0 | 1 | 2 | 3 | 4 | 6 | 8 | 10 | 14 |
+|---|---|---|---|---|---|---|---|---|---|
+| Range | 0–3 | 0–5 | 0–6 | 1–8 | 1–10 | 3–13 | 4–16 | 6–18 | 9–24 |
+
+It isn't even (description): over the top 18% of the time at Jackson and 17% at Alta, 3% at Steamboat, 1% at Copper and none at A-Basin; under the bottom 21% at Steamboat, and 20% wherever 6"+ was left.
+
+**This winter's own calls, listed and not read.** Ten finished cases, all from one storm (Dec 19 to 23): call less reports missed by 2.3", the newest NBM by 1.9", closer in 6 of 10. One storm says nothing yet.
+
+**Limits.** The call here is NBM's, not ours. Version 4, its 06z run; today's is version 5, and at 10 am a newer run or, for tomorrow's report, an average of three models. Six winters read before, for other questions. Winter Park, Snowmass and Targhee untested. Storms that grew past the call's mornings were graded on those mornings alone.
+**Use:** the card "The rest of a falling storm" in `playbook/model-trust.md` (Aybars's yes needed), printed by `pipeline/rest_of_storm.py`.
