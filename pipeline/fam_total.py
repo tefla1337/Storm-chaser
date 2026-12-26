@@ -266,7 +266,7 @@ def chart(runs, ends, now):
                 inches[f], fell = snow[b] - snow[a], np.diff(water)[a:b]
                 wet += fell.sum()
                 heat += (fell * warmth(snow, water, j.get("trim", {}).get(ALTA, 1), j.get("bend", {}).get(ALTA, ([0, 1], [1, 1], 0, 1)), every)[a:b]).sum()
-        except (OSError, ValueError, KeyError, TypeError, IndexError):
+        except (OSError, ValueError, KeyError, TypeError, IndexError, AttributeError, ZeroDivisionError):     # a broken file is no run
             continue
         return run, inches, heat / wet if wet > 0 else 0.0
     return None
@@ -276,7 +276,11 @@ def chart_start(runs, site, first, lead, mornings, ends, now):
     """Alta's number to start from by the 15-day chart (header, Alta's start), as (its line, None), or (None, the line that says why not). Neither where the rule doesn't reach."""
     if site != ALTA or first < CHART_FROM or (4, 10) < (first.month, first.day) < (11, 18) or not covered_window(lead, mornings):
         return None, None
-    no, got = "The 15-day chart isn't used for Alta's start: ", chart(runs, ends, now)
+    no = "The 15-day chart isn't used for Alta's start: "
+    try:
+        got = chart(runs, ends, now)
+    except ImportError as e:
+        return None, no + f"{e}; `pip install numpy` and run this again."
     if not got:
         return None, no + f"no saved run from the last {MAX_AGE_H} h holds these mornings for both the European and the American."
     run, inches, warm = got[0], got[1], round(got[2], 1)

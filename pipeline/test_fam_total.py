@@ -363,7 +363,7 @@ def test_when_the_chart_is_not_used_a_line_says_why():
     out = alta(("european", chart(.05, -10)), ("american", chart(.05, -10)))
     assert OLD in out and NOT + 'its middle is 4.6", under 5" (00z Fri 1/1 run).' in out, out
     cut = {**us[1], "sum": {"CLN": [x[:18] for x in us[1]["sum"]["CLN"]]}, "water": {"CLN": us[1]["water"]["CLN"][:18]}}      # to hour 102
-    for what, files in (("nothing saved", ()), ("one family", (eu,)), ("the other", (us,)), ("too short", (eu, ("american", cut))), ("not Alta's", (eu, ("american", us[1] | {"sum": {}}))),
+    for what, files in (("nothing saved", ()), ("one family", (eu,)), ("the other", (us,)), ("too short", (eu, ("american", cut))), ("not Alta's", (eu, ("american", us[1] | {"sum": {}}))), ("broken", (eu, ("american", us[1] | {"trim": None}))), ("no steps", (eu, ("american", us[1] | {"every_h": 0}))),
                         ("48 h and more old", [(f, chart(.2, -10, "2026123012")) for f in ft.CHART]), ("after now", [(f, chart(.2, -10, "2027010200")) for f in ft.CHART])):
         out = alta(*files)
         assert OLD in out and none in out, what + "\n" + out
@@ -378,6 +378,16 @@ def test_when_the_chart_is_not_used_a_line_says_why():
         for before, ok in ((0, 1), (6, 0)):
             t0 = ft.run_time("2027010100")
             assert bool(ft.chart(pathlib.Path(t), (t0 - dt.timedelta(hours=before), t0 + dt.timedelta(hours=48)), JAN)) == bool(ok), "a run that began after the window starts"
+
+
+def test_without_numpy_the_rest_still_prints():
+    files = [(f, chart(.2, -10)) for f in ft.CHART]
+    held, sys.modules["numpy"] = sys.modules.get("numpy"), None
+    try:
+        out = alta(*files)
+    finally:
+        sys.modules["numpy"] = held
+    assert OLD in out and NOT + "import of numpy" in out and "pip install numpy" in out, out
 
 
 def test_no_other_site_reads_the_chart():
