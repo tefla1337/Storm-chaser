@@ -5126,7 +5126,7 @@ Dropping every calm hour as iced changes no verdict. Snowbird read at Hidden Pea
 
 **Utah's own forecast at Mt Baldy,** which the maps use for Alta's strength when it is there: 367 hours on 89 days of January to March 2026, size 0.98 (0.94 to 1.04), miss 5.1 mph. HRRR with a factor from the other winters misses by 6.8, the station's usual by 7.2. It stays. It was trained on this station, perhaps on these months too, so part of that lead may be memory.
 
-**By the rules** (`pipeline/app_wind.py`): strength "good" at Jackson and for Alta's stand-in (both rough), and with Utah's forecast (fair). Snowbird keeps good, and direction stays good at all three.
+**By the rules, live since Aybars's yes, Dec 26** (`pipeline/app_wind.py`): strength "good" at Jackson and for Alta's stand-in (both rough), and with Utah's forecast (fair). Snowbird keeps good, and direction stays good at all three.
 
 **Weak spots, printed and deciding nothing**
 - **Strong hours are still undersold in Utah.** Of the hours measured at 25+ mph the page has 539 of 730 at Snowbird, 373 of 486 at Jackson and, by HRRR, 257 of 415 at Alta. On the 88 such hours of January to March 2026 Utah's own forecast has 38 and HRRR 24. When the maps say "windy" for a storm at Alta or Snowbird it was strong in 27 of 124 and 20 of 92.
