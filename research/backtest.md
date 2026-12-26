@@ -4474,7 +4474,8 @@ Tables, the cut-down forecasts and the closer look: `research-data`, `chase-bar/
 ## Does holding out for a bigger storm get better skiing? (PLAN §40; Dec 26 2026)
 
 **For Aybars: no sign that it does, though this test was too weak to settle it. Knowing which storms would ski well did far better than holding out for size, and at Alta, as late as Jan 14, 21 winters of 22 still had a storm ahead that skied well.** Over 22 winters at Alta, spending two chases on the first two storms of 20"+ gave 2.3 good ski days of a possible 6. Holding out for bigger ones gave 2.1. Knowing ahead how each storm would ski would have given 4.2.
-**It changes nothing today.** The "hold out for" number stays a number about snow. Whether a forecast can pick the better-skiing storms is what the cold-and-calm test is for; if it passes, these chase plans are scored on it (`TODO.md`).
+**Added the same night: waiting for a storm that looks cold and calm 4 or 5 days out, early in the winter, did better than going at the first 20"+ at Alta (3.1 good days against 2.2), on the same winters the idea came from.** At Jackson it made no clear difference (part 4).
+**It changes nothing today.** The "hold out for" number stays a number about snow, and part 4 becomes one proposal to Aybars (`TODO.md`).
 
 A good day is §34's: fresh, light, calm and cold. A chase is three set mornings at one place. Rules and code were fixed before the run (b0d61fd). Good days a winter, every date from Dec 15 to Apr 10:
 
@@ -4501,6 +4502,23 @@ A good day is §34's: fresh, light, calm and cold. A chase is three set mornings
 | Mar 22 | 0.7 (0.7) | 12 / 3 | 0.3 (0.3) | 6 / 1 |
 
 At Alta, from Jan 14, 21 of 22 winters still had a 20"+ storm that skied well and 16 had two or more (19 and 13 on this winter's open dates); from Mar 22, 12 and 3. Jackson runs thinner: 18 of 21 from Jan 14, 13 on open dates. These are hindsight counts, from that morning on: they assume you can go and can tell which storm will ski well. Whether a warm or windy forecast can tell that isn't tested here.
+
+**4. Choosing by "cold and calm" 4 or 5 days out: ahead at Alta, level at Jackson (description).** §34's flag passed its own test at Alta that night, so the plans were scored on it, rules first (83e8164). Winter 2019-20 has no past forecast. Good days a winter, two chases, every date:
+
+| Two chases, spent on | Alta (21 winters) | Jackson (21) |
+|---|---|---|
+| The first two storms of 20"+ | 2.24 | 3.14 |
+| The first two that look cold and calm, no others | 2.43 | 3.14 |
+| **Holding out by the flag:** pass on the rest early, take any 20"+ later | **3.14** | 3.24 |
+| Knowing which will ski well | 4.19 | 3.86 |
+
+- **Holding out by the flag led the first good ones by 0.90 good days a winter at Alta** (99% +0.24 to +1.62; ahead in 11 winters, level in 8, behind in 2), by 0.10 at Jackson (-1.00 to +1.05). That meets the line set beforehand for offering it to Aybars (0.25 at Alta, not behind at Jackson).
+- With one chase it led by 0.67 at Alta (+0.19 to +1.19), with three by 0.48 (-0.14 to +1.14). On this winter's open dates, two chases: 0.81 ahead at Alta (+0.24 to +1.48), **0.38 behind at Jackson** (-0.86 to 0.00).
+- At Alta, 36 of 125 trips looked cold and calm: 72% of those skied well, 42% of the rest. At Jackson 42 of 93: 79% and 33%.
+- *After the reading,* what the plan does at Alta: with two chases left it passes on a 20"+ storm that doesn't look cold and calm until about Jan 9, then takes any; with one left, until about Mar 1; with three it never passes. It passes on size nowhere: its chases brought 33" on average, the first good ones 31".
+- Taking only cold and calm storms is a different thing, and no better than going first: it left 0.6 of the two chases unused and 5 winters of 21 with no good day.
+
+**Why to believe less than the 0.90.** The flag's lines were picked on storms of these same winters, so this isn't a fresh test, and it came out far above the 0.25 to expect from a flag as good as §34 saw. Its own test, on days nobody had read, supports the flag at Alta and says nothing of how much a season gains. The flag was tested a day at a time, 4 or 5 days ahead; here one run covers the trip. Sizes are taken as known. **Deviation:** the first run had a slip in the code that left "holding out by the flag" empty (it said "not offered") and showed the other plans; it was fixed (5a87682) and run again with the rules unchanged.
 
 **What could still be wrong**
 - Winters differ so much that 22 of them could hardly have shown a gain or a cost here (made-up scores, §40): "Not shown" was the likely answer before the run. The averages are descriptions.

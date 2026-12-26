@@ -43,6 +43,9 @@ assert q.by_look(own, 1, {(w, i): i != 5 for w in own for i in own[w]})["Holding
 # 2005 alone has a calm trip after its rough one; no other winter does, so it takes the rough one
 bars = {**{w: {5: (25.0, 1)} for w in (2004, 2006)}, 2005: {5: (25.0, 1), 20: (25.0, 3)}, 2007: {1: (25.0, 3)}, 2008: {1: (25.0, 3)}}
 assert q.by_look(bars, 1, {(w, i): i in (1, 20) for w in bars for i in bars[w]})["Holding out by the flag"][2005] == [(5, 25.0, 1)]
+early = {w: {5: (25.0, 0), 20: (25.0, 3)} for w in range(2004, 2010)}
+assert q.passes_until(early, {(w, i): i == 20 for w in early for i in early[w]}, 2) == [19, 19]      # until the last calm one, on morning 20; a second chase started within five days of it is no use either
+assert q.passes_until(early, {(w, i): False for w in early for i in early[w]} | {(2004, 20): True}, 1) == [19]
 assert q.offered(.25, 0) and not q.offered(.24, 1) and not q.offered(1, -.001)
 
 

@@ -106,6 +106,13 @@ def by_look(have, k, look):
     return out
 
 
+def passes_until(have, look, k):
+    """[last morning on which a trip that doesn't look cold and calm is passed, or None] with 1 to k chases left, the bars from every winter. Added after the reading, to say what the plan does."""
+    worth = {f: float(np.mean([g for w, t in have.items() for i, (v, g) in t.items() if v >= SMALLEST and look[w, i] is f])) for f in (True, False)}
+    b = c.bars([{i: worth[look[w, i]] for i, (v, _) in t.items() if v >= SMALLEST} for w, t in have.items()], k, floor=0, last=max(max(t) for t in have.values()))
+    return [max((i for i, x in enumerate(row) if x > worth[False]), default=None) for row in b]
+
+
 def table(have, ks=(1, 2, 3)):
     """Rows for the page: good days a winter, chases used, winters with none, for each way."""
     out = []
@@ -192,6 +199,7 @@ def flag(data):
                         read[place] = r[0]
                     print(f"{k} chases, {way.lower()}: {np.mean(list(d.values())):.2f} good days, {used:.1f} used, {sum(v == 0 for v in d.values())} winters with none"
                           + ("" if way == "First good ones" else f"; over the first good ones {r[0]:+.2f} (99% {r[1]:+.2f} to {r[2]:+.2f}; ahead {r[3]}, level {r[4]}, behind {r[5]})"))
+            print("passes on the rest until: " + ", ".join(f"{k} left " + ("never" if i is None else f"{c.dt.date(2026, 12, 15) + D1 * i:%b %d}") for k, i in enumerate(passes_until(have, look, 3), 1)))
     print(f"\nThe reading: {read['Alta']:+.3f} at Alta, {read['Jackson']:+.3f} at Jackson: " + ("offered" if offered(read["Alta"], read["Jackson"]) else "not offered"))
 
 
