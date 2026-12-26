@@ -4442,3 +4442,43 @@ What a call brought, every look:
 - In question 2 a trip's expected inches lean hard toward the average (5" + 0.61 × the call), which is why few looks reach 24". On a sharper forecast the higher bars would be met more often.
 
 Tables, the cut-down forecasts and the closer look: `research-data`, `chase-bar/`. Scripts: `research/passed_over.py`, `pipeline/test_passed_over.py`.
+
+## Does holding out for a bigger storm get better skiing? (PLAN §40; Dec 26 2026)
+
+**For Aybars: no sign that it does. How a storm skis matters more to a chase than whether it is 25 or 40 inches, and a winter usually brings another that skis well.** Over 22 winters at Alta, spending two chases on the first two storms of 20"+ gave 2.3 good ski days of a possible 6. Holding out for bigger ones gave 2.1. Knowing ahead how each storm would ski would have given 4.2.
+**It changes nothing today.** The "hold out for" number stays a number about snow. How much of that gap a forecast can close is what the cold-and-calm test is for (`TODO.md`).
+
+A good day is §34's: fresh, light, calm and cold. A chase is three set mornings at one place. Rules and code were fixed before the run (b0d61fd). Good days a winter, every date from Dec 15 to Apr 10:
+
+| Two chases, spent on | Alta (22 winters) | Jackson (21, the weaker record) |
+|---|---|---|
+| The first two storms of 20"+ | 2.3 | 3.1 |
+| Holding out for size (§35's falling bar) | 2.1 | 3.1 |
+| The first two of 20"+ that will ski well (two or more good days) | 4.2 | 3.9 |
+| The best two, looking back | 4.6 | 4.3 |
+
+(Don't read Alta against Jackson: Jackson is scored more leniently.)
+
+**1. Holding out for size: "Not shown".** At Alta it came out 0.23 good days a winter behind (99% -1.05 to +0.59), ahead in 7 winters, level in 5, behind in 10. With one chase it was 0.14 ahead, with three 0.36 behind, neither clear of 0; at Jackson the most it moved was 0.24. Two reasons: size says little about skiing (1.4 good days a trip at 20 to 30", 1.5 at 30" and up), and holding out left 0.4 of the two chases unused.
+**2. Knowing how it will ski: worth 1.9 good days a winter at Alta** with two chases (99% +1.1 to +2.7), 0.7 to 0.8 at Jackson (-0.1 to +1.6), 1.3 to 1.5 at Alta on this winter's open dates and next to nothing at Jackson on them. This is a perfect forecast, so a real one adds less. Part of it is plain luck of the draw: anyone told the outcomes ahead does better.
+**3. Still to come.** Half of the 20"+ trips skied well (50% at Alta, 54% at Jackson). A winter, on average, from each date on (this winter's open dates in brackets):
+
+| From | Alta, 20"+ that skied well | Winters of 22 with one or more / two or more | Jackson, same | Winters of 21 |
+|---|---|---|---|---|
+| Dec 27 | 2.7 (2.4) | 21 / 18 | 2.1 (1.2) | 19 / 13 |
+| Jan 14 | 2.4 (2.0) | 21 / 16 | 1.8 (0.9) | 18 / 11 |
+| Feb 3 | 2.0 (1.9) | 20 / 13 | 1.3 (0.9) | 14 / 9 |
+| Feb 22 | 1.7 (1.7) | 19 / 12 | 0.8 (0.8) | 11 / 5 |
+| Mar 8 | 1.1 (1.1) | 17 / 8 | 0.5 (0.5) | 8 / 2 |
+| Mar 22 | 0.7 (0.7) | 12 / 3 | 0.3 (0.3) | 6 / 1 |
+
+So letting a storm go in January because it looks warm or windy is a small risk at Alta: from Jan 14, 21 of 22 winters still had one that skied well. By mid-March it is a real one.
+
+**What could still be wrong**
+- Winters differ so much that 22 of them could hardly have shown a gain or a cost here (made-up scores, §40): "Not shown" was the likely answer before the run. The averages are descriptions.
+- The day measure is stricter than Aybars and fails their favorite day (Apr 3 2026, 10:1). It knows nothing of terrain openings, crowds or light.
+- Sizes are taken as known. With real forecasts holding out loses most of its edge in inches too (§37).
+- Three set mornings. The day after a storm, often good, isn't counted.
+- Three Alta trips of 20"+ are out because a day couldn't be scored (Jan 5 2008, Feb 17 2009, Dec 21 2015), and Jackson's 2019-20.
+
+Script: `research/chase_quality.py`, `pipeline/test_chase_quality.py`. Inputs: `research-data`, `storm-ski/` and `rendezvous-bowl/`, and `data/alta_collins_daily.csv` on `climo`.
