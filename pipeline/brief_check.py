@@ -355,9 +355,15 @@ class Check:
             return self.calls_named([(b, regions_in(b.split("\n")[0]) or regions_in(b)) for b in blocks(self.update)])
         self.radar_calls()
 
+    def cases(self, b):
+        """(a bullet of "Ahead" without its case for and case against, the fields the app reads from it (app_data.told))."""
+        import app_data as ad
+        said = ad.told(b)
+        return " ".join(filter(None, (said.get(k) for k in ("text", "shoes", "decide", "ask")))), said
+
     def radar_calls(self):
         for b in blocks(self.radar):
-            words = set(CALL.findall(b))
+            words = set(CALL.findall(self.cases(b)[0]))         # a case may name another storm's call
             if not words:
                 continue
             head = re.search(r"\*\*(.+?)\*\*", b, re.S)
@@ -889,24 +895,39 @@ class Updates(Check):
                 self.miss(f"{NAMES[r['site'].strip()]} {r['snow_from']}..{r['snow_to']}: the row has an incomplete range")
         self.unlogged(self.text, {tuple(sf.num(r[k]) for k in ("snow_lo", "snow_hi", "snow_ml")) for r in self.standing_rows()})
 
-    def cases(self, b):
-        """(a bullet of "Ahead" without its case for and case against, {"for": ..., "against": ..., "shoes": ...}), as the app reads them (app_data.sides)."""
-        import app_data as ad
-        said = ad.sides({"text": re.sub(r"\s+", " ", b)})
-        return " ".join(filter(None, (said["text"], said.get("shoes")))), said
+    def ruled_out(self, head, words):
+        """Has he ruled out this whole window? "yes" only when a clause plainly says that and no more, or names every place in the bold; "no" when it leaves one of them
+        standing, or nothing says it; else "ask"."""
+        got, all_ = "no", set(re.findall(PLACE, head))
+        for c in re.split(r"(?<=[.!?;:,])\s+|\s*[—–]\s*", norm(words)):
+            m = re.search(rf"^(.*?)\brul(?:ed?|ing)\s+(.*?)\s*\bout\b\s*((?:both\s+)?{PLACES.pattern}|it\b|the (?:whole )?(?:trip|window)\b)?(.*)$", c, re.I)
+            if not m:
+                continue
+            named = set(re.findall(PLACE, m[2] + " " + (m[3] or "")))
+            if named and not all_ <= named:
+                continue
+            if (re.fullmatch(r"(?:(?:you|he|we|I)(?:['’](?:ve|s)| have| has)? (?:already )?)?", m[1], re.I) and (named or re.fullmatch(r"(?:it|this|that|the (?:whole )?(?:trip|window))?", m[2], re.I))
+                    and not re.search(r"\w", m[4])):
+                return "yes"
+            got = "ask"
+        return got
 
     def both_sides(self):
-        """SCAN.md, "The case for and against": both, in every Tier 1-2 window still open. SKIP, ruled out or over: not asked."""
+        """SCAN.md, "The case for and against": both, in every Tier 1-2 window still open. Its own call, in the bold, is SKIP, or it is ruled out or over: not asked."""
         for b in blocks(self.radar) if self.day >= CASES_FROM else ():
             head = re.search(r"\*\*(.+?)\*\*", b, re.S)
             head = norm(head[1]).strip(" .") if head else ""
             (rest, said), days = self.cases(b), days_of(head, self.issued)
-            if (not TRIP.search(head) or set(CALL.findall(rest)) == {"SKIP"} or re.search(r"\bruled (?:it |this |that )?out\b", rest, re.I)
-                    or days and days[-1] < self.issued + dt.timedelta(self.pm)):
+            out = self.ruled_out(head, rest)
+            if not TRIP.search(head) or set(CALL.findall(head)) == {"SKIP"} or out == "yes" or days and days[-1] < self.issued + dt.timedelta(self.pm):
                 continue
             gone = [f'"**The case {k}:**"' for k in ("for", "against") if k not in said]
             if gone:
-                self.miss(f'{self.listed} "{head}": an open Tier 1-2 window with no {" and no ".join(gone)}, or nothing after it (SCAN.md, "The case for and against")')
+                what = f'{self.listed} "{head}": an open Tier 1-2 window with no {" and no ".join(gone)}, or nothing after it (SCAN.md, "The case for and against")'
+                if out == "ask" or not CALL.search(head) and set(CALL.findall(rest)) == {"SKIP"}:
+                    self.hand(what + "; or is the whole window a SKIP, or ruled out?")
+                else:
+                    self.miss(what)
 
     def near_windows(self):
         """SCAN.md Write step 3, "A near trip window needs a call". A MISS only when the words plainly say hold or decide by; a bare "heads-up", a doubtful

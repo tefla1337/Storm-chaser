@@ -1093,12 +1093,22 @@ def test_an_open_trip_window_has_both_cases():
     assert ask("", "", "2026-12-25") == []                                                             # the day before the rule
     assert ask(": SKIP", "") == ask("", "Ruled out. ") == ask("", "", "2027-01-12") == [], "a SKIP, one he ruled out, one that is over"
     assert near(head.replace("Tier 2", "Tier 3").format("", ""), "2026-12-26", cases=True) == []
+    # its own call, in the bold, is what closes it: another window's call in the words changes nothing, a SKIP said only there is by hand
+    assert ask(": SKIP", "New Year's stays a WATCH. ") == []
+    assert ask(": WATCH", "Christmas was a SKIP. ")[0].startswith("MISS") and ask("", "SKIP for now. ")[0].startswith("CHECK BY HAND")
+    two = lambda said: [x[:4] for x in near(NEW_YEAR.replace("**In your", said + "**In your"), "2026-12-26", cases=True) if "open Tier 1-2 window" in x]  # noqa: E731
+    assert two("I've ruled out Jackson. ") == two("You ruled Jackson out. ") == two("Ruled out Utah. ") == ["MISS"]
+    assert two("Ruled out Alta and Jackson. ") == [] and ask("", "Snow is late, you've ruled it out. ") == ask("", "You ruled out Alta. ") == []
+    for x in ("Not ruled out. ", "You ruled out Friday. ", "If you ruled it out, say so. "):
+        assert [y[:5] for y in ask("", x)] == ["CHECK"], x
     assert ask("", "**The case for:** Better than a SKIP, never ruled out. ")                            # another storm's call or words in a case close nothing
     # nor do they stand for this trip's: a GO there is no call here, a lift that holds two nights no bed to hold
     named = NEW_YEAR.replace("**In your", for_ + against + "**In your")
     assert any(x.startswith("MISS") and "no GO, WATCH or SKIP" in x for x in near(named)), near(named)
     assert not any("no GO, WATCH or SKIP" in x for x in near(head.format("", for_ + against.replace(" is a GO that", "")), "2027-01-04"))
     assert near(head.format(": WATCH", for_), "2026-12-26", log=log) == []
+    other = near(head.format(": WATCH", for_ + against.replace("GO", "SKIP")), "2026-12-26")             # the calls check reads this trip's call alone
+    assert len(other) == 1 and other[0].startswith("MISS") and "no live/decisions.csv row says so" in other[0], other
     # in the whole check, both updates: another storm's inches in a case are asked about, never a MISS; the same words outside one are
     for files, pm in ((Q, False), (QPM, True)):
         lone('no "**The case for:**" and no "**The case against:**"', (S, BOTH_CASES, ""), files=files, pm=pm)

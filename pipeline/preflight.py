@@ -176,7 +176,7 @@ def bullets(at, text):
         elif not rows:
             out.append(f"{at}: the bullet \"{said}...\" is no row in the app; {RADAR}. A note that is no date to watch (a tool that failed) goes in the footer's Data gaps")
         else:
-            lost = words(" ".join(ad.side_parts(re.sub(r"\*\*(Question|Still open)[^*]*\*\*", "", b))[::2])) - words(" ".join(v for r in rows for v in r.values()))
+            lost = words(" ".join(ad.side_parts(ad.QUESTION.sub("", b))[::2])) - words(" ".join(v for r in rows for v in r.values()))
             if lost:
                 out.append(f"{at}: the app would lose {', '.join(sorted(lost))} from \"{said}...\"; {RADAR}")
     if not out and not ad.radar(text):
