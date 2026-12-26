@@ -4131,6 +4131,36 @@ If inches alone beat the new rule in 1 by a margin whose range is clear of 0, it
 
 **What it can't say.** What §53 can't. Also: every second hour can miss a short burst, and in winter time the even hours are 11, 1 and 3 o'clock while lifts run. Mt Baldy posts once an hour, on the hour, Hidden Peak did until about 2022, and the tram four times, so Jackson's readings are smoother and its misses look smaller than Alta's: mountains are not to be ranked by miss; Alta and Snowbird stand 3 miles apart and share their storms, so they are not two proofs. Read once. **Built in** `research/storm_map_west.py`.
 
+## 56. How close is our own snow, read from the model's own files, to Utah's charts? (rules fixed Dec 26 2026, before any of these totals was set beside a chart)
+**Why (Aybars, Dec 26: the written updates should start when the new run is in).** ECMWF's whole 12z ensemble is on its open-data mirror by about 1:15 pm Mountain; Utah's charts of it, which our Alta and Jackson numbers start from, come about 4:16 pm and on some afternoons never. **Gate:** whether an update near 1:15 pm could print an amount of its own (`pipeline/direct_ens.py`) where `fam_total.py` prints Utah's.
+
+**What it is not.** A comparison of two calculations on the same runs. It says nothing on which is closer to the ground, opens no report, stake, gauge or score, and changes no number.
+
+**Seen before the rules were fixed.** §41's level: Utah's lines are 1.80 and 1.74 (Alta) and 1.29 and 1.49 (Jackson) times raw water times the ratio, European and American, on the fall's 00z charts, so *raw* will read well under Utah by about those numbers, and the average gap says little that is new. From the same section, the chart's raised snow against Utah's: about 1.2 at Alta, and at Jackson 0.92 before the Bowl's step of 1.226. A few steps of the 12z 12/25 chart. **Not seen:** any storm total, by size, day or storm; what is left once the level is taken out; how that compares with an older chart.
+
+**Our two amounts,** the average of a family's members. *Raw:* its water times Utah's published ratio. *Raised:* what the 15-day chart shows (`app_radar.py`: water set to a gauge, at Jackson to Rendezvous Bowl; Alta's bend and trim). Raised is different from Utah's on purpose.
+
+**Two samples, never pooled.** Both hold copies of the same model runs, not files read by `direct_ens.py`; that its members match Open-Meteo's is Part 1's check.
+- **Live:** runs with both `snow15/` (Open-Meteo's members) and `utah/<name>-fam/` on `runs-2026-27`. *Raw* is worked back from the average member's snow and water (`fam_total.warmth`), so it is good to about a tenth. Mornings 1 to 7.
+- **Fall:** §41's rebuild on `research-data` (`our-start/2026-*`, 00z from Nov 17, dynamical.org), its columns `utah` (raw, at the four cells around the point) and `chart` times today's water factors (raised). It starts at morning 2: mornings 2 to 7. At Alta its day runs 4 am to 4 am MST, an hour before the chart's.
+
+**Totals.** Morning *m* is the 24 h to 12Z, *m* days after the run's date (a 12z run's morning 1 is its first 24 h). *24 h:* each morning. *72 h:* three mornings in a row. *Storm:* mornings in a row where the middle of Utah's two families is 1" or more; one still going at morning 7 is cut there. Used when Utah's own total is at least 1", 3" and 3".
+Utah's amounts come through `fam_total.read_run`, checks and covered lines included; a total it gives only as a range wider than 1" is dropped and counted, a narrower one is its middle.
+
+**Printed,** by sample, place, family and length: totals, runs, **separate storms** (calendar mornings in a row where the middle of Utah's families, averaged over the runs that hold them, is 1" or more); our average less Utah's in inches and as a share; the typical difference (the middle one, either sign). For *raw* also the typical difference once it is multiplied by one number a place and family, made on the other storms. Then the same for days 1 to 3 and 4 to 7.
+
+**The yardstick.** At 1:15 pm the other choice is Utah's chart from the 00z run. So: Utah's chart 12 h older against Utah's chart, the same mornings and totals (the fall's 00z runs with the 12z before them saved).
+
+**One reading** for each place and family, from the fall's 72 h and storm totals, first that fits:
+
+| Words | When |
+|---|---|
+| **Too few** | under 10 runs or 5 separate storms |
+| **Can stand in for Utah's chart** | raw times its one number differs from Utah's by at least a quarter less than the older chart does, at both lengths |
+| **No better than the older chart** | anything else |
+
+*Can stand in* only means a trial could be put to Aybars. The live sample gets no reading: it is a handful of runs. Totals overlap and storms are few, so there are no ranges to trust; the counts are the caveat. November and December only. **Built in** `research/direct_snow.py`.
+
 ## Order
 1. Done Dec 15: the archive probe; the Rendezvous Bowl record; the first extraction sample (result and next
    step on `research-data`, `extraction-sample/RESULT.md`); the Hours fill, which mostly failed
