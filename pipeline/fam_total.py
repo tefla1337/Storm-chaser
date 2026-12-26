@@ -13,6 +13,9 @@ clone of only those files into a temporary folder (as obs.yml does), or a checko
 - Earlier runs: the same totals from each saved run back to the first at least 24 h older, so a change since yesterday
   compares the same mornings. A change is printed only when neither total is a range; otherwise both are, without one.
 - A step counts only if utah_fam_read.plausible passes it, as in the scorer (at Alta, against the same run's text page).
+  Alta before that page is in (Dec 26 2026; it posts about 24 minutes after the picture): the check the other six sites have, the chart's own axis, and a line says so.
+  On the 23 saved runs with both (Dec 11 to 26 2026), all 1,143 amounts for 1 to 3 mornings were the same with and without the text, and neither way gave one the other refused.
+  A text file that is there but broken still refuses the run, and the scorer still waits for the text.
   A step with no reading gives that family no figure for a window that needs it. Nothing is interpolated.
 - Covered lines (Dec 23 2026). Where utah/<name>-lines/<run>.json has a reading of a step (utah_fam_read.py header,
   "COVERED LINES": the American line drawn on top, the European from its visible edge, or hidden within limits), it stands in for the
@@ -138,7 +141,7 @@ def ranged(x):
 
 
 def read_run(runs, site, run, ends):
-    """{"j", family: {"total", "days", "note"} or {"why"}} for one saved run; ValueError if it gives neither family."""
+    """{"j", "no_text": Alta's text page isn't in, family: {"total", "days", "note"} or {"why"}} for one saved run; ValueError if it gives neither family."""
     name, t0 = uf.SITES[site], run_time(run)
     try:
         j = json.loads((runs / "utah" / f"{name}-fam" / f"{run}.json").read_text())
@@ -151,16 +154,17 @@ def read_run(runs, site, run, ends):
         for t in (ends[0], ends[-1]):
             if t != t0 and f"{t:%Y-%m-%dT%H:%MZ}" not in j["times"]:
                 raise ValueError(f"its chart ends {clock(run_time(run) + dt.timedelta(hours=6 * len(j['times'])))}, before {clock(t)}")
-        text = None
-        if site in uf.TEXT_SITES:
-            p = runs / "utah" / name / f"{run}.json"
-            text = json.loads(p.read_text()) if p.exists() else {}
-            if text.get("run") != run:
-                raise ValueError("no text run for the pooled Min-Max check")
+        text, p = None, runs / "utah" / name / f"{run}.json"
+        if site in uf.TEXT_SITES and p.exists():
+            text = json.loads(p.read_text())
+            if text["run"] != run:       # another run's Min and Max are no check of this one
+                text = None
+        if site in uf.TEXT_SITES and text is None:
+            j.setdefault("y_range", [0.0, math.inf])      # the first reader's files hold no axis range
         p = runs / "utah" / f"{name}-lines" / f"{run}.json"
         lines = json.loads(p.read_text()) if p.exists() else {}
         j, chk = uncover(j, lines if lines.get("status") == "read" else None, text)
-        out = {"j": j}
+        out = {"j": j, "no_text": site in uf.TEXT_SITES and text is None}
     except (KeyError, TypeError, IndexError, json.JSONDecodeError) as e:
         raise ValueError(f"unreadable file ({type(e).__name__})") from None
     for f in NAMES:
@@ -367,6 +371,8 @@ def report(runs, site, first, last, now):
                 if now - nxt >= dt.timedelta(hours=POST_H):
                     lines.append(f"  A NEWER RUN MAY BE UP: {nxt:%Hz %a %-m/%-d} should have posted on `plumes` but is not read yet; "
                                  "these figures are not from its picture")
+                if r["no_text"]:
+                    lines.append(f"  NOTE Alta's check against Utah's text page wasn't in yet for run {label}: these amounts are read with the chart's own check only. Quote them as usual.")
                 for f, n in NAMES.items():
                     if "why" in r[f]:
                         lines.append(f"  {n}: NO FIGURE, {r[f]['why']}")
@@ -383,7 +389,7 @@ def report(runs, site, first, last, now):
                 lines.append("  Same mornings, earlier runs:")
                 continue
             lines.append(f"    {label}: " + ", ".join(f"{n} {versus(r[f], used[f])}" for f, n in NAMES.items())
-                + ("" if pt == at else f"; read at another point ({pt})"))
+                + ("" if pt == at else f"; read at another point ({pt})") + "; no text page, the chart's own check only" * r["no_text"])
         if used and t_used - run_time(run) >= dt.timedelta(hours=24):
             break
     if used is None:

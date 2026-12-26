@@ -369,6 +369,34 @@ check("no newer run archived" in fu.stale_note("2026121300", now, failed=True)
       and "has posted" not in fu.stale_note("2026121300", now, failed=True),
       "stale: after a failed fetch the note says no newer run archived, not that none posted")
 
+# --- The issue record's arguments (Dec 26 2026): `--help` once wrote live/briefs/--help.inputs.json
+with tempfile.TemporaryDirectory() as td:
+    keep, argv, ir.ROOT = ir.ROOT, sys.argv, pathlib.Path(td)          # no repo there: nothing is fetched, nothing real is written
+    (ir.ROOT / "pipeline").mkdir()
+    (ir.ROOT / "pipeline" / "obs.json").write_text('{"sites": []}')
+    briefs = ir.ROOT / "live" / "briefs"
+    briefs.mkdir(parents=True)
+    (ir.ROOT / "live" / "forecasts.csv").write_text("issued,site,start,end,source\n")
+
+    def record(*args):
+        """(exit code, everything printed, the files it left)"""
+        said, sys.argv = io.StringIO(), ["issue_record.py", *args]
+        with contextlib.redirect_stdout(said), contextlib.redirect_stderr(said):
+            try:
+                ir.main()
+                code = 0
+            except SystemExit as e:
+                code = e.code
+        return code, said.getvalue(), sorted(p.name for p in briefs.iterdir())
+    try:
+        for bad in (["--help"], ["-h"], ["today"], ["2026-13-40"], ["--dry-run"], ["--rep"], ["2026-12-26", "2026-12-27"], ["2026-12-26", "--dry-run"]):
+            code, said, left = record(*bad)
+            check(code == (0 if bad[0] in ("--help", "-h") else 2) and "usage:" in said and left == [], f"issue record: {' '.join(bad)} prints the usage and writes nothing")
+        check(record("2026-12-26", "--replace")[::2] == (0, ["2026-12-26.inputs.json"]), "issue record: a date still writes that day's file")
+        check(record()[0] == 0 and (briefs / f"{dt.datetime.now(ir.MT).date()}.inputs.json").exists(), "issue record: no argument still writes today's")
+    finally:
+        ir.ROOT, sys.argv = keep, argv
+
 # --- Data-branch checkout guard (Dec 14 2026): a failed read must stop the job, never start an empty branch
 import os  # noqa: E402
 import shutil  # noqa: E402
