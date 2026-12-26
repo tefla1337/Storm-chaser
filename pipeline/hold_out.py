@@ -118,7 +118,7 @@ def best(fell, run, start, stop):
     if not (got := [g for g in reach if is_open(g[1])]):
         raise Nothing("no three mornings in a row on open dates")
     called, d = max(got, key=lambda g: (g[0], -g[1].toordinal()))
-    return min(LINE[0] + LINE[1] * called, TOP), d
+    return LINE[0] + LINE[1] * called, d
 
 
 def number(n):
@@ -127,11 +127,12 @@ def number(n):
 
 def sentence(expected, first, place, left, run):
     mark, more = bar(first, left)
+    top = expected >= TOP
     last = first + 2 * DAY
     days = f"{first:%b} {first.day} to {last.day if last.month == first.month else f'{last:%b} {last.day}'}"
     still = "fewer than one trip" if more < .75 else f"about {number(round(more))} trip{'s' * (round(more) != 1)}"
     return (f"With {number(left)} chase{'s' * (left != 1)} left, the number to hold out for at this point in the winter is about {round(mark)}\" in three mornings; "
-            f"the European and American ensembles expect about {round(expected)}\"{' (as high as this count goes)' if expected == TOP else ''} at {place} on the {days} reports ({run:%H}z {run:%-m/%-d}, trimmed because the biggest forecasts usually come in lower), "
+            f"the European and American ensembles expect about {TOP if top else round(expected)}\"{' (as high as this count goes)' if top else ''} at {place} on the {days} reports ({run:%H}z {run:%-m/%-d}, trimmed because the biggest forecasts usually come in lower), "
             f"and a winter usually brings {still} of 20\"+ between Alta and Jackson from then on, on your open dates. On real forecasts, "
             + ("holding out with one chase left did no better than going at the first 20\"." if left == 1 else "holding out isn't shown to beat going at the first 20\"."))
 

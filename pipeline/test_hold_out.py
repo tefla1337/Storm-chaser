@@ -94,6 +94,8 @@ for days, want in (((2, 3, 4), 3), ((9, 10, 11), 9), ((10, 11, 12), 9)):
     assert (d - run.date()).days == want, (days, d)
 out, _ = said(radar({"Alta": {7: 1, 8: 1, 9: 1}}), "--left", "2")
 assert 'about 30" (as high as this count goes) at Alta' in out, out
+out, _ = said(radar({"Alta": {5: 2, 6: 2, 7: 2}, "Jackson": {7: 2, 8: 2, 9: 2}}), "--left", "2")      # both past it: still the bigger one
+assert "at Alta on the Dec 30 to Jan 1 reports" in out, out
 
 # only a run that both have
 both = {"European": ["2026-12-25T12:00Z", "2026-12-25T00:00Z"], "American": ["2026-12-26T00:00Z", "2026-12-25T00:00Z"]}
