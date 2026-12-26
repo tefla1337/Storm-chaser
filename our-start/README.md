@@ -15,3 +15,4 @@ Rebuild: `python3 research/our_start.py pull OUT` (about 10 minutes, reads some 
 - `chart-level.md`: the 15-day chart's ranges at the gauge's level and at Utah's, run once Dec 26 2026.
 
 Rebuild: `python3 research/chart_level.py pull OUT/far` (about 10 minutes).
+- `our-range.md`, `our-range-after.md`: PLAN section 43, our own ranges and odds on the same past forecasts (`research/our_range.py score` and `after`).
