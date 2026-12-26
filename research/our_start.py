@@ -157,6 +157,7 @@ WINDOWS = {3: range(3, 8), 2: range(3, 9)}                                      
 RAISE, RAISE_FROM = 1.1, 5                                                        # today at Alta, first morning Jan 1 to Apr 10, Utah's middle at 5"+
 STORM = 5                                                                         # inches: a total counts when the two starts average this much
 TRIM_LEFT_OUT = {2021: .91, 2022: .85, 2023: .91, 2024: .90, 2025: .91}           # the chart's 10% off at Alta, made on the other winters (research/backtest.md, "The 15-day chart's snow ratio at Alta")
+WATER = {"CLN": {"European": 3.05, "American": 2.35}, "JHRV": {"European": 1.25, "American": 1.18}}      # the chart's water factors on the day of the test; Jackson's may change after it (section 45)
 CELL_FIX = {("CLN", "ecmwf"): 3.05 / 2.76, ("JHRV", "ecmwf"): 1.25 / 1.36}        # the chart's factors were made at the gauge's four points and are read at one cell (section 21)
 LEVELS = (.95, 1, 1.05)                                                           # Utah's rebuilt level: a switch has to hold at each
 CLOSE, SHARE, WINTERS = .05, .10, 4
@@ -206,7 +207,7 @@ def water_factors(data):
     for c, g in GAUGE.items():
         for f in FAMS:
             for s in p15.OLD:
-                out[c, f, s] = ar.WATER[c][FAMS[f]]
+                out[c, f, s] = WATER[c][FAMS[f]]
             for s in p15.NEW:
                 out[c, f, s] = p15.factor(fc, gauge, g, f, [w for w in p15.NEW if w != s], read="gauge") * CELL_FIX.get((c, f), 1)
     return out
@@ -228,7 +229,7 @@ def totals(fc, level, factors, place, clock=None, live=False):
         if None in v.values():
             continue
         s = p15.winter(d)
-        up = {f: np.full(len(MORNINGS), ar.WATER[place][FAMS[f]]) if live else factors[place, f, s] * trim_left_out(place, s) for f in FAMS}
+        up = {f: np.full(len(MORNINGS), WATER[place][FAMS[f]]) if live else factors[place, f, s] * trim_left_out(place, s) for f in FAMS}
         for n, firsts in WINDOWS.items():
             for m in firsts:
                 k = slice(m - MORNINGS[0], m - MORNINGS[0] + n)
@@ -339,8 +340,8 @@ def recipe(data, runs):
                     continue
                 live, ours = np.array(j["sum"][c], float) / 10, fc[f, clock, d]
                 i, k = [(24 * (m - 1) + 12) // 6 for m in (4, 10)]
-                print(f"{path.stem} {FAMS[f]}, {PLACES[c]}, report mornings 4 to 9: the live chart {(live[:, k] - live[:, i]).mean():.1f}\", rebuilt {ours['chart'][2:].sum(0).mean() * ar.WATER[c][FAMS[f]]:.1f}\"; "
-                      f"water {(j['water'][c][k] - j['water'][c][i]) / 100:.2f}\" and {ours['water'][2:].sum(0).mean() * ar.WATER[c][FAMS[f]]:.2f}\"")
+                print(f"{path.stem} {FAMS[f]}, {PLACES[c]}, report mornings 4 to 9: the live chart {(live[:, k] - live[:, i]).mean():.1f}\", rebuilt {ours['chart'][2:].sum(0).mean() * WATER[c][FAMS[f]]:.1f}\"; "
+                      f"water {(j['water'][c][k] - j['water'][c][i]) / 100:.2f}\" and {ours['water'][2:].sum(0).mean() * WATER[c][FAMS[f]]:.2f}\"")
 
 
 def reports(data):
