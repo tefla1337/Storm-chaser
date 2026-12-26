@@ -374,6 +374,9 @@ def resorts(src, private, say):
     say("\nRESORT REPORTS, a winter's ratio over the middle of its other winters; off = 25% and 75% of neighbors")
     for name, at in RESORTS.items():
         d0 = days.get(name) or {}
+        if not d0:
+            say(f"  {name}: no reports")
+            continue
         kind = {d: v for d, (k, v) in d0.items() if k == rc.REPORT}
         near = [k for k, _ in sorted(src["dist"][at].items(), key=lambda q: q[1]) if k in src["days"] and abs(src["stations"][k]["elevation"] - src["stations"][at]["elevation"]) <= FEET]
         lag = {}                # which of the gauge's days a report morning belongs to: the one its water follows best
