@@ -10,6 +10,8 @@ process, advocate.
 
 ## Open
 
+- [build] **"Draw every map" can time out and says nothing about where (Claude, Dec 26 2026).** *Evidence:* it gave no report in 130 s, twice in a row, in 2 of the 7 runs that reached it between the storm maps' new look going live (Dec 26, 22:21Z) and 23:38Z, once on `main` and once on PR 303; none of the 26 runs before, which took 56 to 106 s. A pull request goes red; a publish goes out with its maps unchecked. The heavier maps are the first suspect, not shown.
+  *Proposal:* `pipeline/app_open.py` posts what it has so far, so a timeout names the map it was on; then choose between a longer wait and a lighter map for the test browser. The storm maps' thread has been told. (Claude, Dec 26)
 - [accuracy] **"Heavy snow" may misfire on Colorado powder days, and a deep day with wind and cold is still called rough (critic note, Claude, Dec 26 2026).** *Evidence:* `research/backtest.md`, "The app's word for a ski day": the six Colorado powder days called heavy were rated 1, 2, 3, 3, 5, 5, two of them Aybars's own 5s; three of six powder days called "rough" were rated 4 or 5. The words were left as fixed, since a change made after the look would be fitted to a handful of days.
   *Proposal:* once 10 more powder days are in the ski log, set each beside its word; if his ratings again run above "OK" on days called heavy in Colorado, drop the 700 mb line there and use the report's water alone. (Claude, Dec 26)
 - [process] **We changed the method faster than we could grade it (critic note, Claude, Dec 26 2026).** *Evidence:* fifteen new versions in the nine days since `m1` on Dec 17, `m2` to `m16` (`pipeline/SCAN-NOTES.md`, "Method version"). Our 77 storm rows to Dec 26, 11 am, sit under six labels, 40 of them `m1` and at most 12 under any later one, and rows of one storm aren't independent. No version has a record long enough to say if it helped.
@@ -429,6 +431,7 @@ where they belong: memory, a site file, ROADMAP).
 
 ## Done
 History is in the git log; older entries were pruned on Dec 21.
+- Dec 26: [accuracy] Did "rare" mean the same in the resort and gauge rarity tables (PR 50's review)? → for 3- and 7-day storms it comes round about as often in both; whether one storm gets the same word isn't known (`pipeline/RARITY.md` §6)
 - Dec 26: [accuracy] The app had no NWS number for tomorrow on many evenings → each 6 h step now comes from the newest grid issued before it began (`nws_rows.pieced`)
 - Dec 26: [accuracy] The app's day boxes are untested on NBM v5, the NWS grid and our own windows → the check after 15 storms was dropped (Aybars): that few can't settle a gain this small. The past-winters result stands (`research/backtest.md`, "Does NBM put a storm's snow on the right day?")
 - Dec 26: [accuracy] The Alta forecast-wind log grades an older wind than a brief uses → its April reading was dropped (Aybars), so nothing is graded; the log can still be rebuilt from the saved runs (`research/PLAN.md` §12)
