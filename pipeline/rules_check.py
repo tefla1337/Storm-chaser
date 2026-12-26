@@ -7,8 +7,8 @@ repo; the PR that acts on its output is opened by a separate scheduled task. In 
 - rule cards (`##`/`###` blocks in playbook/**/*.md holding `**Status:**`) and their `[case:N …]` tags in the
   `**Evidence:**` field, `[contradicted: N …]` in `**Against:**` or Evidence, and `[backtest: …]` anywhere (a field
   runs from its `**Name:**` to the next `**X:**` or the card's end); cases/<region>/<id>.md and verified
-  live/<id>.md logs; the "Moved the call:" line of each live/briefs/YYYY-MM-DD.md, and from NO_BRIEF_FROM, on a day
-  without one, of the Notes saved in live/updates/ (a monthly description);
+  live/<id>.md logs; the "Moved the call:" line of each live/briefs/YYYY-MM-DD.md, and from NO_BRIEF_FROM
+  of the Notes saved in live/updates/ (a monthly description);
 - DECISIONS.md (`rules-declined: <key> @ <fingerprint>` lines) and TODO.md (`Rules check:` lines);
 - obs `latest/scorecard.md` (its "Slices" table), research-data `findings/cells.csv` and the research-data
   `replay/` listing, through `gh api` at the branch's current commit, or local files given by flag.
@@ -51,7 +51,7 @@ Choices the spec leaves open (also listed in the build report, PR 58 follow-up):
   Riverton/RIW, Grand Junction/GJT, Boulder/BOU, Pocatello/PIH; forecasters also by surname). "Nothing moved"
   = the line starts with nothing/none/no change/held. A line naming no listed input is counted as such; its
   text stays in candidates.json (names are not extracted).
-- From NO_BRIEF_FROM a day without a brief is read from its saved updates, by the day of their words (`written`): one count
+- From NO_BRIEF_FROM a day is read from its saved updates, by the day of their words (`written`): one count
   per day per input, whichever of its updates name it; "nothing moved" only when every line says so. Before it the first
   line of the brief, the 10 am one, was read alone, so counts from then on also hold what moved a call at 5:15 pm. Every
   calendar day up to yesterday is in the tally; one with no saved update, or no line in any, is named.
@@ -67,7 +67,7 @@ Usage:
 Exit 0 when the outputs are written (missing inputs included); 2 when a remote read fails for another
 reason than "not found" (so the workflow does not publish a half-read result); 1 on bad arguments.
 """
-import argparse, csv, hashlib, io, json, os, re, subprocess, sys
+import argparse, csv, hashlib, io, json, os, pathlib, re, subprocess, sys
 from datetime import date, datetime, timedelta, timezone
 
 REPO = "tefla1337/Storm-chaser"
@@ -77,9 +77,14 @@ ID_RE = r"[a-z]+-\d{4}-\d{2}-\d{2}"
 OPEN_DAYS = 60
 LIVE_RECHECK_ROWS = 20
 # The first day an update makes no brief (Aybars, Dec 24 2026: DECISIONS.md). The one date this tally, brief_check.py and check_freshness.py's alert for a
-# missed update go by. A day from here on that has a brief is still read, and checked, as a day with one.
+# missed update go by. A file in live/briefs/ named for a day from here on is a standing note (brief_pointer.py), never a brief: brief_files() leaves it out.
 NO_BRIEF_FROM = "2026-12-25"
 SIZE = {"file": 300, "patterns": 15, "model-trust": 4, "decide": 60}
+
+
+def brief_files(main):
+    """Every brief, oldest first, as paths. The one place that says which files in live/briefs/ are briefs; every script that reads them asks here."""
+    return sorted(p for p in pathlib.Path(main).glob("live/briefs/????-??-??.md") if p.stem < NO_BRIEF_FROM)
 
 
 class RemoteError(Exception):
@@ -667,10 +672,9 @@ def saved_lines(main):
 
 
 def moved_the_call(main, today=None):
-    """Per calendar month: days naming each listed input, days nothing moved, days without the line. One entry a day: its brief's, else
-    (from NO_BRIEF_FROM) its saved updates' together. today: a day before it with neither is in the tally too."""
-    bdir = os.path.join(main, "live", "briefs")
-    briefs = [f[:-3] for f in (os.listdir(bdir) if os.path.isdir(bdir) else []) if re.fullmatch(r"\d{4}-\d{2}-\d{2}\.md", f)]
+    """Per calendar month: days naming each listed input, days nothing moved, days without the line. One entry a day: its brief's, or
+    from NO_BRIEF_FROM its saved updates' together. today: a day before it with neither is in the tally too."""
+    briefs = {p.stem: p for p in brief_files(main)}
     saved, d = saved_lines(main), date.fromisoformat(NO_BRIEF_FROM)
     while today and d < today:
         saved.setdefault(d.isoformat(), [])
@@ -681,7 +685,7 @@ def moved_the_call(main, today=None):
                                           "no_line": 0, "no_listed_input": 0, "days": []})
         if name in briefs:
             mo["briefs"] += 1
-            with open(os.path.join(bdir, name + ".md"), encoding="utf-8") as fh:
+            with open(briefs[name], encoding="utf-8") as fh:
                 lines = [moved_line(fh)]
         else:
             mo["update_days"] = mo.get("update_days", 0) + bool(saved[name])
@@ -1077,7 +1081,7 @@ def render(r):
     o.append("Counts are briefs naming the input on their \"Moved the call\" line (fixed list in the script; other "
              "names are not counted).")
     if any("update_days" in mo for mo in r["moved_the_call"]["months"]):
-        o.append(f"From {NO_BRIEF_FROM} a day with no brief is read from `live/updates/`: one count a day, its 10 am and 5:15 pm "
+        o.append(f"From {NO_BRIEF_FROM} a day is read from `live/updates/`: one count a day, its 10 am and 5:15 pm "
                  "lines together. The briefs' counts hold the 10 am line only, so don't compare the two month by month.")
     o += ["", "## Tried, not passing"]
     for t in r["tried_not_passing"]:

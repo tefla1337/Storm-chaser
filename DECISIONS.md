@@ -14,6 +14,7 @@ without new evidence, and name the line you're challenging when you do.
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
 ## 2026-12-25
+- PR 242 merged (decision card, "Merge"): a short dated note sits where each day's brief used to be, so the 5:15 pm task, whose prompt can't be changed, goes on instead of stopping; no script reads it as a brief. → `pipeline/brief_pointer.py`
 - PR 241 merged (decision card, "Merge"): the January 3 keep, narrow or drop review of RRFS and HRRR follows rules set before its results are read; thin evidence means keep, and the choice stays Aybars's. → `research/PLAN.md` §31
 - Snow depth buttons go live on the Alta/Snowbird storm map, and its usual view becomes the 65 inch one with less bare rock and fewer short cliffs than this morning's ("Yeah that looks fairly accurate!"; decision card, "Yes, then the other seven too"). Aybars sees the other seven before they go live. → `storm-maps` branch, `make/look/depths/`
 - The storm maps get new winter trees and load and move faster, on all eight mountains (decision card, "Yes, put both live"). → `storm-maps` branch, `make/trees2/`, `make/phone-speed/`

@@ -9,6 +9,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from unittest import mock
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import app_data as ad  # noqa: E402
@@ -263,6 +264,12 @@ def test_the_newest_update_reaches_the_page():
         ad.sf.STANDING_START = keep
 
 
+def briefs_until(day):
+    """The two tests below were written for briefs that stop on Jan 2 2027."""
+    return mock.patch.dict(ad.brief_files.__globals__, NO_BRIEF_FROM=day)
+
+
+@briefs_until("2027-01-03")
 def test_words_after_the_last_brief_take_nothing_from_it():
     """The briefs stop (Jan 3 2027): their last text, link and question day must not stand on the page as today's, nor in a saved update."""
     d, read = temp_main(), lambda: ad.build(d, NoGit(), dt.datetime(2027, 1, 4, 3, tzinfo=dt.timezone.utc), d, online=False)
@@ -284,10 +291,12 @@ def test_words_after_the_last_brief_take_nothing_from_it():
     assert read()["brief"]["rows"] == []
     kept = ad.su.snapshot(d, dt.datetime(2027, 1, 4, 3, tzinfo=dt.timezone.utc), None)
     assert (kept["written"], kept["brief"]["day"], kept["brief"]["url"], kept["brief"]["lead"]) == ("2027-01-03", "2027-01-03", None, "")
-    (d / "live/briefs/2027-01-03.md").write_text(BRIEF, encoding="utf-8")       # a brief again: read as ever
-    assert read()["brief"]["url"].endswith("2027-01-03.md") and read()["twice"] is None
+    page = read()
+    (d / "live/briefs/2027-01-03.md").write_text(BRIEF, encoding="utf-8")       # a file of a later day is a standing note, whatever is in it
+    assert read() == page
 
 
+@briefs_until("2027-01-03")
 def test_an_update_that_dated_only_the_states_ends_the_brief_too():
     d, now = temp_main(), dt.datetime(2027, 1, 4, 3, tzinfo=dt.timezone.utc)
     (d / "live/briefs/2027-01-02.md").write_text(BRIEF, encoding="utf-8")

@@ -9,8 +9,8 @@ The task prompts were written for the old brief and can't be changed. **Where a 
 |---|---|
 | "Read", "Think" and "Write" sections | The Morning list [below](#run-order), whole |
 | "Afternoon second look" | [The 5:15 pm update](#the-515-pm-update-1717-mt), whole. There is no light or full look and no practice mode: ignore an "Afternoon look" line |
-| Write `live/briefs/YYYY-MM-DD.md`; append `## Afternoon update` to it | Write `live/states.md` and `live/overview.md` instead, at both updates. **Never make or change a `.md` or picture in `live/briefs/`:** the app and the check would take it for the day's words. Only [`issue_record.py`](#inputs-as-issued) writes there |
-| Open today's brief; if it doesn't exist, reply one line and change nothing | There is none on any day: go on. What tells you 10 am was missed is [below](#late-missed-twice-or-refused) |
+| Write `live/briefs/YYYY-MM-DD.md`; append `## Afternoon update` to it | Write `live/states.md` and `live/overview.md` instead, at both updates. **Never make or change a `.md` or picture in `live/briefs/`.** The `.md` already there under today's name is a standing note, not a brief, and doesn't mean 10 am ran: leave it as it is, nothing in it reaches the app. Only [`issue_record.py`](#inputs-as-issued) writes there, and `brief_pointer.py` when a check tells you to run it |
+| Open today's brief; if it doesn't exist, reply one line and change nothing | It is that standing note, the same every day, or there is none: go on either way. What tells you 10 am was missed is [below](#late-missed-twice-or-refused) |
 | Append a line to `live/radar.md` ("Write step 2") | Nothing: that log is closed |
 | Finish with the brief or update, the GitHub link to the brief file, "section 3.1", "a quiet day is short" | [Write step 8](#write-step-8-final-message) is the message, with the app's link; a quiet day keeps [every part](#rules-for-the-writing) |
 
