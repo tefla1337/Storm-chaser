@@ -3967,13 +3967,34 @@ In the last row the newest run knows less than the old one, and the rules still 
 - *Trust words,* on the wind as it would then stand, in this order. Side: too few hours, left alone; under 65%, "rough"; "holds", "good"; "fails", "fair"; "Not settled", left alone. Speed: doesn't beat the usual, "rough"; size not settled, left alone; about right, "good"; else "fair". A word that differs from today's is put forward.
 - *A verdict that changes with every 0 dropped* puts nothing forward.
 - *Jan 25:* a mountain leaves that day's check of factors, reading cell and direction only where its size and direction are both settled, the same with every 0 dropped. HRRR averaged with NBM, how early or late turns come, and Utah's strong hours are not asked here and stay.
-Alta, Snowbird and Jackson keep Jan 25: their stations' past winters are only in NOAA's archive, one 33 MB file an hour for the whole country.
+Alta, Snowbird and Jackson keep Jan 25: their stations' past winters are only in NOAA's archive, one 33 MB file an hour for the whole country. (Asked after all, the same day: §55.)
 
 **Added after the first reading, before the days it uses were looked at: southwest wind on fresh months.** The reading passed the 60-degree turn at Steamboat, but a look afterwards found 30 or 45 degrees right more often there, and Copper's station standing about 45 degrees south of HRRR's southwest wind too. Both came from looking, so they are tried once on days not read: November 2021 to 2025 and April 2021 to 2026, storm hours as above, HRRR at 203 to 247 degrees, 10 mph or more measured.
 - *Steamboat:* turned 45 degrees against turned 60. 45 is put forward in place of 60 if it is right in at least as many hours; if fewer than 30 such hours, 60 stays. If neither is right more often than no turn, nothing is turned.
 - *Copper:* turned 45 against left alone, by question 7's bars (40 hours, 10 points, 90% of redraws). Else it is left, and the lead goes to `IMPROVE.md`.
 
 **What it can't say.** One spot on top, not the slopes below: where the snow goes is the terrain rule's claim, untested here. HRRR picks the storm hours, so a storm it missed is not in here, and hours lost to ice are likely the windiest and wettest. Six mountains with seven questions make some passes by luck; the redraw bars are the guard, and none of it is a proof for one storm. Read once. **Built in** `research/storm_map_wind.py`.
+
+## 55. Is HRRR's wind on top right for the storm maps at Alta, Snowbird and Jackson, on past storms? (rules fixed Dec 26 2026, before any of these forecasts was set beside a reading)
+**Why.** §53 mended the maps' wind in Colorado and left these three for Jan 25, for want of past readings. Aybars asked whether they must wait (Dec 26). They needn't: NOAA's archive holds Mt Baldy (AMB), Hidden Peak (HDP) and the top of the tram (JHS) through all six winters. **Gate:** which side of these mountains the maps send Aybars to first after a storm. They are where his trips go.
+
+**Already seen, so not blind.** Nov 1 to Dec 22 2026 at all three (`summit_test.py`, `high_cell.py`, `utah_wind_product.py`, `top_wind_check.py`); no day of that is used here. From past winters only which stations the archive's files hold was looked at. §53's results are known, so its shape (southwest wind turned, one factor a mountain) could be hoped for here.
+
+**The record, where it differs from §53**
+- **Every second hour.** The archive is one 30 MB file an hour for the whole country, so only even UTC hours are read: those with 0.02" or more of HRRR's snow on a storm day at any of the three, and the lift hours of those days. An hour's wind is the mean of its readings from the hour to 30 minutes after; Mt Baldy posts one. A reading NOAA failed (flag X on speed) is dropped.
+- **Ice:** two or more 0s running in the hours read, or three or more alike in speed and side, are dropped; a second run drops every 0.
+- **A storm day** needs 3 storm hours with a reading and half of the even ones. Lift hours, dry ones too, are those of storm days only, 2 or more in hand; so *two* learns its daytime factor there, and nothing here speaks for lift hours on dry days. 40 storm days and 25 spells, else "Too few".
+- **Page as it stands:** Alta is HRRR at Mt Baldy's cell times 0.92, the stand-in for days without Utah's file; Snowbird the high cell times 1.06; Jackson the tram's own cell times 0.91. Direction is HRRR's at all three.
+
+**Questions**
+1. to 5. §53's, word for word: size, skill, the day's word, direction, the two remedies.
+6. **Where it is read:** §53's question 6, at Snowbird only (Hidden Peak's own cell against the high one).
+7. **Utah's own forecast at Alta.** The page takes Alta's speed from the University of Utah when it can. Its 00z files from Jan 1 to Mar 31 2026, as posted, against HRRR times the *storm* factor learned on the five other winters, same hours. At 20 storm days and 12 spells or more: "Utah's stands" unless HRRR misses by 10% less and less in 90% of redraws. Its size and skill by §53's bands, the usual from the other winters. It was trained by its makers on this station's readings, perhaps these months too; a good score is worth that much less.
+8. **A side that is wrong.** For each of HRRR's eight sides with 60 storm hours or more measured at 10 mph or more: if HRRR is right in under 60% of them, the station's median distance from it, to the nearest 15 degrees, is a lead. A lead is tried once on November 2021 to 2025 and April 2021 to 2026, read for that alone, by §53's bars for a turn (40 hours, 10 points more, 90% of redraws; hours with snow). No lead, no turn.
+
+**What would lead to what:** as §53, every change for Aybars's yes. At Alta a factor changes only the stand-in, and the trust word for speed is asked of Utah's forecast when question 7 has enough days, of HRRR's for the stand-in. A mountain whose size and direction are settled leaves Jan 25; what stays that day is HRRR averaged with NBM, and how early or late turns come.
+
+**What it can't say.** What §53 can't. Also: every second hour can miss a short burst; Alta and Snowbird stand 3 miles apart and share their storms, so they are not two proofs. Read once. **Built in** `research/storm_map_west.py`.
 
 ## Order
 1. Done Dec 15: the archive probe; the Rendezvous Bowl record; the first extraction sample (result and next
@@ -4024,3 +4045,4 @@ Alta, Snowbird and Jackson keep Jan 25: their stations' past winters are only in
 42. Done Dec 26: §50's test of the GO-day page's wind on six winters of powder mornings (`research/backtest.md`, "Is HRRR's wind on top right on past powder mornings"): right at Winter Park, too strong at Copper and A-Basin, where a daytime factor mends it; on the page since Dec 26 (PR 292).
 43. Done Dec 26: §52's test of what is left of a falling storm (`research/backtest.md`, "What is left of a falling storm"): the newest run, not our call less the reports (PR 294).
 44. Done Dec 26: §53's test of the storm maps' wind on six winters of storms at the six Colorado mountains (`research/backtest.md`, "Is HRRR's wind on top right for the storm maps"): too strong at A-Basin and Highlands, southwest wind turned wrong at Copper and Steamboat; mended on the maps since Dec 26 (PR 298). Alta, Snowbird and Jackson stay on Jan 25.
+45. Added Dec 26: §55's test of the storm maps' wind at Alta, Snowbird and Jackson on six winters of storms; rules reviewed first.
