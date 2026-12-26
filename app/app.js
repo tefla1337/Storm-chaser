@@ -1961,7 +1961,7 @@
         if (Math.min(...s) === most.mph) return `${when}: about ${most.mph} mph throughout`;
         return `${when}: ${Math.min(...s)} to ${most.mph} mph, strongest around ${mt(most.t, { hour: "numeric" }).toLowerCase()}`;
       });
-    return `<div class="block"><h3>Wind on top, hour by hour</h3><p class="small">HRRR, run of ${zrun(D.runs.wind)}, at ${esc(w.at)} (${w.ft.toLocaleString("en-US")} ft). Steady wind, not gusts. In a December test it was off by about ${w.miss} mph on average. Shaded: lifts running.</p>${says.length ? `<p><b>${says.join(". ")}.</b></p>` : ""}
+    return `<div class="block"><h3>Wind on top, hour by hour</h3><p class="small">HRRR, run of ${zrun(D.runs.wind)}, at ${esc(w.at)} (${w.ft.toLocaleString("en-US")} ft). Steady wind, not gusts. In a December test it was off by about ${w.miss} mph on average.${w.note ? ` ${esc(w.note)}` : ""} Shaded: lifts running.</p>${says.length ? `<p><b>${says.join(". ")}.</b></p>` : ""}
     <div class="scroll"><div class="grid" style="grid-template-columns:84px repeat(${h.length},minmax(44px,1fr));min-width:${84 + 47 * h.length}px"><span class="r"></span>${h.map((x, i) => `<span class="d">${i && mtHour(x.t) ? "" : mt(x.t, { weekday: "short" })}<br>${mt(x.t, { hour: "numeric" })}</span>`).join("")}
     <span class="r">Wind, mph</span>${h.map((x) => `<span style="${mtHour(x.t) >= 9 && mtHour(x.t) <= 16 ? "background:var(--panel);" : ""}${x.mph >= 30 ? "font-weight:800;color:var(--hot)" : ""}">${arrow(x.dir)}<br>${x.mph}</span>`).join("")}</div></div></div>`;
   }

@@ -33,7 +33,7 @@ def main(folder, stakes):
             x = [there(s, d, h) - there("CCU", d, h) for d in days if (t.winter(d) < 2026) == (w != "since") for h in t.SKI if None not in (there(s, d, h), there("CCU", d, h))]
             print(f"1. {s} less Copper, {w}: {st.mean(x):+.1f} F over {len(x)} hours")
     got = t.mornings("CCU", rows["CCU"], fc)[0]
-    for by in (t.aw.TOPS["copper"]["by"], 0.72):
+    for by in (t.BY["copper"], 0.72):
         xs = []
         for d in (d for d in got if d in powder):
             two = [(t.sd.chill(x[3], round(x[1] * by)), t.sd.chill(round(st.mean(n)), round(x[4]))) for x in got[d]["h"] if (n := [v for s in FEET if (v := there(s, d, x[0])) is not None])]
