@@ -4474,7 +4474,7 @@ Tables, the cut-down forecasts and the closer look: `research-data`, `chase-bar/
 ## Does holding out for a bigger storm get better skiing? (PLAN §40; Dec 26 2026)
 
 **For Aybars: no sign that it does, though this test was too weak to settle it. Knowing which storms would ski well did far better than holding out for size, and at Alta, as late as Jan 14, 21 winters of 22 still had a storm ahead that skied well.** Over 22 winters at Alta, spending two chases on the first two storms of 20"+ gave 2.3 good ski days of a possible 6. Holding out for bigger ones gave 2.1. Knowing ahead how each storm would ski would have given 4.2.
-**Added the same night: early in the winter, waiting for a storm that looks cold and calm 4 or 5 days out did better than going at the first 20"+ at Alta (3.1 good days against 2.2). But simply waiting until early or mid January, looks aside, gave about 2.8,** so most of that gain may be the calendar's. At Jackson neither made a clear difference (part 4).
+**Added the same night: early in the winter, waiting for a storm that looks cold and calm 4 or 5 days out did better than going at the first 20"+ at Alta (3.1 good days against 2.2). But so did simply waiting, looks aside: 2.8 to 3.0 when nothing was taken before early or mid January, 3.3 when nothing was taken before mid February.** So all of that gain may be the calendar's. At Jackson the looks made no clear difference, and waiting until mid February did worse (2.4 against 3.1). The waiting was seen after the reading and has had no test of its own (part 4).
 **It changes nothing today.** The "hold out for" number stays a number about snow.
 
 A good day is §34's: fresh, light, calm and cold. A chase is three set mornings at one place. Rules and code were fixed before the run (b0d61fd). Good days a winter, every date from Dec 15 to Apr 10:
@@ -4519,7 +4519,9 @@ At Alta, from Jan 14, 21 of 22 winters still had a 20"+ storm that skied well an
 - *After the reading,* what the plan does at Alta: with two chases left it passes on a 20"+ storm that doesn't look cold and calm until about Jan 9, then takes any; with one left, until about Mar 1; with three it never passes. It gave up no size on average: its chases brought 33", the first good ones 31".
 - Taking only cold and calm storms is a different thing, and not clearly better than going first (2.43 against 2.24): it left 0.6 of the two chases unused and 5 winters of 21 with no good day.
 
-**Much of the gain may be waiting alone** (the reviewer's find, after the reading). Skipping every trip before a date from Jan 5 to 14 and then taking the first two of 20"+, flag ignored, gave 2.8 to 2.9 at Alta (dates picked looking back), so the flag's own share may be nearer 0.3 to 0.4, not clear of 0. Alta's early 20"+ trips skied worse; within each stretch, those that looked cold and calm still did better:
+**All of the gain may be waiting alone** (the reviewer's find, after the reading). With the flag ignored, skipping every trip before a set date and then taking the first two of 20"+ gave 2.8 to 3.0 at Alta for dates from Jan 5 to 14, and 3.3 for Feb 15, more than the flag's 3.1. Picking each winter's date from the other winters gave Feb 15 or 16 every time, and 3.3 again (1.10 over the first good ones, 99% +0.05 to +2.24). The flag led a Jan 11 wait by 0.14 and trailed the Feb 15 one by 0.19, neither clear of 0, so it may add nothing to waiting. At Jackson waiting didn't help: 3.2 for Jan 11, 2.4 for Feb 15, 2.7 with the date picked from the other winters, against 3.1.
+
+Alta's early 20"+ trips skied worse; within each stretch, those that looked cold and calm still did better:
 
 | Alta, 20"+ trips that skied well | All | Looked cold and calm | The rest |
 |---|---|---|---|
@@ -4528,7 +4530,9 @@ At Alta, from Jan 14, 21 of 22 winters still had a 20"+ storm that skied well an
 | Feb 3 to Mar 6 | 48% of 33 | 90% of 10 | 30% of 23 |
 | Mar 7 to Apr 10 | 67% of 39 | 78% of 9 | 63% of 30 |
 
-At Jackson the same four stretches gave 46, 67, 57 and 48%, and waiting gained nothing.
+At Jackson the same four stretches gave 46, 67, 57 and 48%.
+
+**The offer.** The flag met the line fixed beforehand, so it is offered to Aybars as a way to choose between storms: +0.90 good days a winter at Alta (99% +0.24 to +1.62), no clear difference at Jackson. The advice is to leave the "hold out for" sentence as it is, because of the waiting check above, which was made after the reading.
 
 **Why to believe less than the 0.90.** Dealing the same flags out at random among Alta's trips gave a lead that big 0.6% of the time and 0.15 on average (the reviewer's 10,801 deals), so it isn't all chance; it met the line for offering it 20% of the time, not the 3% §40's made-up scores said. The flag's lines were picked on storms of these same winters, so this isn't a fresh test, and it came out far above the 0.25 to expect from a flag as good as §34 saw. Its own test, on days nobody had read, supports the flag at Alta and says nothing of how much a season gains. The flag was tested a day at a time, 4 or 5 days ahead; here one run covers the trip. Sizes are taken as known. **Deviation:** the first run had a slip in the code that left "holding out by the flag" empty (it said "not offered") and showed the other plans; it was fixed (5a87682) and run again with the rules unchanged.
 
