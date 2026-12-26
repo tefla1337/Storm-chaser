@@ -266,6 +266,19 @@ def test_reported():
     one("result 'ok'", ("live/reported_check.csv", None, "2026-12-23,2026-12-23,copper,7,x,7,ok,m/scan,\n"))
 
 
+def test_a_base_that_jumped():
+    n, _ = last(R)
+    rows = "2026-12-22,winterpark,0,reported,36,20,05:30,2026-12-22,,report,,\n2026-12-23,winterpark,{},reported,{},20,05:30,2026-12-23,,report,,\n"
+    one("base went from 36 to 50", (R, None, rows.format(0, 50)), n=n + 2)
+    for snow, base in ((0, 42), (14, 50), (0, ""), ("", 50), (0, 20)):
+        assert run((R, None, rows.format(snow, base))) == [], (snow, base)
+    fixed = rows.format(0, 50) + rows.format(0, "").split("\n")[1] + "\n"
+    assert run((R, None, fixed)) == []                                                                  # an appended correction clears it
+    sure = rows.format(0, 50) + "2026-12-23,winterpark,0,reported,50,20,05:30,2026-12-23,base confirmed on the resort's page,report,,\n"
+    assert run((R, None, sure)) == []                                                                   # and so does one that says the base is right
+    assert run((R, None, rows.format(0, 50)), now=NOW + dt.timedelta(1)) == []                          # and no later run is red over it
+
+
 def test_experts_and_overview():
     n, row = last(X)
     one("fields, want 24", (X, None, row + ",x\n"), n=n + 1)            # the row rules themselves: test_experts_log.py
@@ -431,7 +444,7 @@ def test_every_run_has_it_last_before_the_push():
     morning = re.search(r"^14\. .*", scan.split("## Run order")[1], re.M)[0]
     assert re.search("save, check, pre-push check, commit", morning), morning
     link = "(#write-step-7-check-save-then-commit)"
-    afternoon = scan.split("## The 5:15 pm update")[1].split("\n## ")[0]
+    afternoon = scan.split("## The afternoon update")[1].split("\n## ")[0]
     assert link in morning and link in afternoon and "pre-push check](#write-step-7" in scan.split("| Push refused |")[1].split("\n")[0]
     last = re.search(r"^9\. .*", five, re.M)[0]
     assert 0 < last.find("[pre-push check](SCAN.md#write-step-7") < last.find("push; ["), last

@@ -132,7 +132,7 @@ Same-day revisions (Dec 22 2026). Fixed before any such row could be graded; no 
   Limit: a revision that also changes the window or the report mornings has a different key and stays a separate,
     counted row, so that storm day still counts twice in our tallies.
 
-Standing forecast (Dec 23 2026; DECISIONS.md Dec 23: the app's words, numbers and calls are written about 10 am and 5:15 pm MT). Which of our snow
+Standing forecast (Dec 23 2026; DECISIONS.md Dec 23: the app's words, numbers and calls are written each morning and afternoon, about 10 am and 5 pm MT). Which of our snow
 numbers is graded once there are two updates a day. Off: STANDING_START is None, and nothing here changes a number until it is set. Written, shortened and
 revised after review, all before any real row was scored under it. It replaces the evening edition (PR 164), which was never turned on.
   The rule: take a site's report mornings in order. For each one no graded row covers yet, grade the newest row that starts on it and was logged by
@@ -149,7 +149,7 @@ revised after review, all before any real row was scored under it. It replaces t
     - It is the newest number, not the best row: one with half a range replaces the row before it, and is then listed, not counted.
     - A snow row's mornings are snow_from..snow_to. Water: the same rule and cutoff, on rows with all three water numbers. Single-morning rows
       (system-day): the same rule among themselves. Blind rows count as before.
-    - Why 7:00 pm (Claude's choice, for Aybars to accept before the start is set): the 5:15 pm update logs after 5:30 and may run late. About 14 of the
+    - Why 7:00 pm (Claude's choice, for Aybars to accept before the start is set): the afternoon update logs about 5 pm, 6 in daylight time, and may run late. About 14 of the
       24 h behind a 5 am report are over by then.
   Logging: `writer` is <model>/<run>@HH:MM, run = am, pm or chat, HH:MM the MT clock from `date`, taken once, before save_update.py runs. No time is
     read as 23:59 of the issue day, never earlier than it was; file order breaks ties.
@@ -159,7 +159,7 @@ revised after review, all before any real row was scored under it. It replaces t
       it doesn't, the graded row is flagged on the scorecard, and stays graded.
     - In live/forecasts.csv an am or pm row dated before the start, or any 5am row (that check gives no snow numbers), is a slip: listed, not scored.
   Did the second update help? The first update's number against the graded one, only where the two updates ran on time the day before: am by 11:30 am, pm by
-    7:00 pm. An update ran when it logged a row or, having moved nothing, saved words of that day (am 7 am to 5 pm, pm from 5 pm). Storms where one
+    7:00 pm. An update ran when it logged a row or, having moved nothing, saved words of that day (am 7 am to 4 pm, pm from 4 pm). Storms where one
     was late or missing are counted apart, and so are those with no fair pair: new, given other mornings, or changed by a chat.
     Under STANDING_PAIRS (20) pairs: counts only; from it a description, never a finding.
   Longer leads: the rule above is always lead 1. The slices' "lead 2-3" and "lead 4-7" are the same rule at 7:00 pm three and five evenings before a row's
@@ -182,8 +182,19 @@ revised after review, all before any real row was scored under it. It replaces t
     if a chat's ungraded row came between them. Only where the graded call came after the check is it against the call that stood
     when it ran ("Early check, before this call"). So it logs a `call` row every time it runs.
     Whether that cutoff should be 7:00 pm too is open for Aybars.
-  Missed update: check_freshness.py and the page's note read the date in live/overview.md's "## Overall" heading. The 10 am one is due by 1 pm MT, the
-    5:15 pm one ("(date, afternoon)") by 8 pm. The scorecard lists each one missed, or later than 11:30 am or 7:00 pm.
+  Missed update: check_freshness.py and the page's note read the date in live/overview.md's "## Overall" heading. The morning one is due by 1 pm MT, the
+    afternoon one ("(date, afternoon)") by 8 pm. The scorecard lists each one missed, or later than 11:30 am or 7:00 pm.
+
+What is left of a storm (Dec 26 2026). While a storm falls and mornings of its call are left, each update logs an ordinary system row for those alone:
+snow_from = the first morning not yet reported, snow_to = the call's last. The app shows it as what is still to come (app_data.rests()). It never takes the
+place of the call made before the storm:
+  - Final call: only a row issued before the storm's first morning that covers all of it can be one, so the call stays. If the storm grew and the later row
+    runs past the call's last morning, that row is left out of the grouping, also when it starts on the call's own first morning. Without that it would widen
+    the storm and leave it with no final call at all. Rows issued from REST_FROM only, so no final call already printed changed.
+    Water windows go the same way, unless the call's water days start on its issue day: then it is no final call for water with or without a later row.
+  - Standing forecast: it shares its mornings with the graded call, so it is listed as that and not graded. The mornings a storm gained still need a row of
+    their own. Only where the call was logged after its cutoff, and so has no grade, is the later row graded, on its own mornings.
+  - Rows issued before STANDING_START also count one by one under "every row", the call and each later row on its own mornings, as they always have.
 
 Moved away from NBM (Aybars, Dec 22 2026: DECISIONS.md; fixed before any real row was split by it). Does moving our most
 likely off the NBM's land closer to the report? Snow only.
@@ -203,9 +214,9 @@ likely off the NBM's land closer to the report? Snow only.
     - Which rows: current-point rows of method START_METHOD (m12) or later, for the next report alone (snow_from = snow_to = the day after issue,
       so lead 1), with an average standing. Methods compare by the number after the m (m9 is before m12); a blank or malformed label is before it.
     - The average standing: from the last three_way.py run logged above our row in the file, for the same issue day, site and morning. File order,
-      since a run is logged before the rows that start from it: a 5:15 pm average can't be the start of a 10 am row. No run above it, or that run
+      since a run is logged before the rows that start from it: an afternoon average can't be the start of a morning row. No run above it, or that run
       logged NBM alone: none stands. A page with nothing at 3"+ logs none, so this also holds rows that did start from an average nobody can now read.
-      Known limit: a 5:15 pm run that logs no row (archive not read, or after 9 pm) leaves the morning's average standing for a row of ours first
+      Known limit: an afternoon run that logs no row (archive not read, or after 9 pm) leaves the morning's average standing for a row of ours first
       logged that evening. The log can't tell it from an evening whose newest model run was already logged, when the morning's average is still right.
     - Left it: Moved's own two-part test with the average in the NBM's place. Then the row is counted against the NBM like any other, moved or stayed.
     - Never left it: in no line of the table, neither moved nor stayed, and never graded here ("Three-model start" grades the average). Counted under
@@ -800,7 +811,7 @@ resort's report, the plain average of NBM, HRRR and the Utah RRFS chart that tom
 It grades the two model numbers, never our call. pipeline/three_way.py writes the rows and defines them.
   Rows: sources START_SOURCES, one report morning each, the day after the issue day. main() takes them out before anything else reads
     the log, as it does shadow rows: no ledger, no place in any other count. Recomputed every run from what is on main.
-  One pair per site and morning, from the last run logged (the 5:15 pm update's, else the 10 am one's): the average and NBM off that
+  One pair per site and morning, from the last run logged (the afternoon update's, else the morning one's): the average and NBM off that
     same run. It counts when a member said START_IN (3") or more, note's `top`, and the morning is a verified report. A last run
     without an average gives no pair and is counted apart; an earlier run's average never stands in.
   Closer = the smaller absolute error, unrounded. A storm is a run of consecutive mornings in one region with a 3"+ last run, with or
@@ -1018,6 +1029,7 @@ SHADOW_ROWS = 20                         # no value under it (the reading rule)
 SHADOW_LAST_READ = dt.date(2027, 4, 30)
 SHADOW_SEED, SHADOW_BOOT = 20261221, 10000
 # Decision log (header, "Decision log"): what he decided, never an amount.
+REST_FROM = dt.date(2026, 12, 26)         # rows issued from here that outlast the storm they fell in don't widen it (header, "What is left of a storm")
 STANDING_START = None                    # MT day of the first graded 7 pm cutoff, or None: off (header, "Standing forecast")
 UPDATE_RUNS = ("am", "pm", "5am")        # writer runs of the two updates and the early check
 FIVE_RUN = "5am"
@@ -1027,7 +1039,7 @@ SERIES = {GRADED: (1, dt.time(19)), "11:30 am": (1, dt.time(11, 30)),           
 STANDING_PAIRS = 20                      # no error is printed under it
 STANDING_LIST = 20                       # lines of one kind on the scorecard; standing_rows.csv has them all
 NBM_MAX_AGE_H = 12                       # an NBM fetched longer before the cutoff is no baseline: the lane was down
-UPDATE_HOURS = {"am": (dt.time(7), dt.time(17)), "pm": (dt.time(17), dt.time.max)}   # MT; before 7 am is the early check
+UPDATE_HOURS = {"am": (dt.time(7), dt.time(16)), "pm": (dt.time(16), dt.time.max)}   # MT; before 7 am is the early check
 UPDATE_BY = {"am": dt.time(11, 30), "pm": dt.time(19)}                                     # later than this is late
 UPDATE_DUE = {"am": 13, "pm": 20}        # MT hour by which that day's update must be in (missed-run alert; app.js oldWords)
 DLOG_START = dt.date(2026, 12, 21)       # the day PR 97 merged; rows issued earlier are not counted
@@ -1089,7 +1101,7 @@ def started(now):
 
 def update_written(text):
     """(day ISO, "am" | "pm") of the newest update live/overview.md names: `## Overall (YYYY-MM-DD)`, or `(YYYY-MM-DD, afternoon)` once
-    the 5:15 pm one has rewritten it. None if there is none."""
+    the afternoon one has rewritten it. None if there is none."""
     return max(((day, "pm" if pm else "am") for day, pm in
                 re.findall(r"^## Overall \((\d{4}-\d\d-\d\d)(, afternoon|, evening)?\)\s*$", text or "", re.M)), default=None)
 
@@ -1690,9 +1702,12 @@ def final_calls(xs, a, b, until=None):
     that covers the whole storm. A storm with only narrower or mid-storm updates has none and is left
     out of the final-call rate (ChatGPT review of PR 6: a Dec 14 update for Dec 15-16 must not stand in
     for a Dec 14-16 storm). A row with "usable" False still belongs to its storm but can't be the final call (header,
-    "Water final call"). until: leave out storms whose first day is later (header, "Standing forecast", Start)."""
+    "Water final call"). A row for what is left of a falling storm that also runs past its end neither widens it nor joins it to the next (header,
+    "What is left of a storm"). until: leave out storms whose first day is later (header, "Standing forecast", Start)."""
     storms, finals = [], []
-    for s in storms_of(xs, a, b):
+    same = lambda x, y: (x["site"], x.get("source") or "system") == (y["site"], y.get("source") or "system")   # noqa: E731
+    grew = lambda x: d(x["issued"]) >= REST_FROM and any(same(x, y) and d(y["issued"]) < y[a] <= d(x["issued"]) and y[a] <= x[a] <= y[b] < x[b] for y in xs)   # noqa: E731
+    for s in storms_of([x for x in xs if not grew(x)], a, b):
         lo, hi = min(x[a] for x in s), max(x[b] for x in s)
         whole = [x for x in s if x[a] == lo and x[b] == hi and d(x["issued"]) < lo]
         ok = [x for x in whole if x.get("usable", True)]
@@ -2546,9 +2561,9 @@ def no_grade(rows, now):
 
 
 def shown(u, r):
-    """(the numbers a saved update shows for exactly a row's mornings, the cards that share one), added mornings (app_data.our_calls) included."""
+    """(the numbers a saved update shows for exactly a row's mornings, the cards that share one), added mornings and what is left of a storm (app_data.our_calls) included."""
     w = tuple(x.isoformat() for x in snow_window(r)[:2])
-    cards = [c for k in (u.get("calls") or {}).get(r["site"], []) for c in (k, *k.get("added", []))]
+    cards = [c for k in (u.get("calls") or {}).get(r["site"], []) for c in (k, *k.get("added", []), k.get("rest")) if c]
     return [c["ml"] for c in cards if (c["first"], c["last"]) == w], [c for c in cards if share_morning((c["first"], c["last"]), w)]
 
 
@@ -2590,7 +2605,7 @@ def missed_updates(rows, saved, now):
     while day >= STANDING_START:
         ran = update_ran(day, run, rows, saved)
         if not on_time(ran, run):
-            out.append(f"{day} {'10 am' if run == 'am' else '5:15 pm'} ({f'late, {ran:%H:%M}' if ran else 'missed'})")
+            out.append(f"{day} {'morning' if run == 'am' else 'afternoon'} ({f'late, {ran:%H:%M}' if ran else 'missed'})")
         day, run = (day, "am") if run == "pm" else (day - dt.timedelta(1), "pm")
     return out
 
@@ -2606,9 +2621,9 @@ def standing_section(slips, views, rows, day_rows, saved, now):
         for x in log:
             k = x["what"].partition(", ")[0]
             counts[k] = counts.get(k, 0) + 1
-        out += ["Did the second update help? The 10 am update's number against the graded one, only where both updates ran on time the day before. "
+        out += ["Did the second update help? The morning update's number against the graded one, only where both updates ran on time the day before. "
                 f"Under {STANDING_PAIRS} pairs: counts only. A description, never a finding.", "",
-                "| Pairs | Same number | Changed | Status | 10 am's mean abs err | Graded one's | 10 am closer (changed) | Graded one closer | Tie | "
+                "| Pairs | Same number | Changed | Status | Morning's mean abs err | Graded one's | Morning closer (changed) | Graded one closer | Tie | "
                 + " | ".join(f"Apart: {k}" for k in PAIR_GROUPS) + " |", "|" + "---|" * 12, pair_line(*second_update(views, rows, saved)), ""]
         late = missed_updates(rows, saved, now)
         out += [f"Updates missed or late: {len(late) or 'none'}" + (f". Newest first: {'; '.join(late)}" if late else "") + ".",

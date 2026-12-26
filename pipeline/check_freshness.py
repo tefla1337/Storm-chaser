@@ -54,10 +54,10 @@ GitHub's failed-run email):
    does not exist yet is "not started" until HOURS_STARTS.
 
 8. The two written updates (from rules_check.NO_BRIEF_FROM, Dec 25 2026: first due 1 pm MT that day): the newest update live/overview.md on main names (`## Overall
-   (YYYY-MM-DD)` = 10 am, `(YYYY-MM-DD, afternoon)` = 5:15 pm) must be the newest one due: the 10 am one from 1 pm MT, the 5:15 pm one from 8 pm
-   (score_forecasts.UPDATE_DUE; the web app's own note uses the same hours). The 04:40 UTC dispatch (9:40 pm MST) sees a missed 5:15 pm. A missed 10 am
-   is seen only by a run between 1 pm and the 5:15 pm update: the 20:10 UTC one (1:10 pm MST). That run needs cron-job.org (TODO.md) or GitHub's own cron,
-   which may skip it; then a missed 10 am is not emailed.
+   (YYYY-MM-DD)` = the morning's, `(YYYY-MM-DD, afternoon)` = the afternoon's) must be the newest one due: the morning one from 1 pm MT, the afternoon one from 8 pm
+   (score_forecasts.UPDATE_DUE; the web app's own note uses the same hours). The 04:40 UTC dispatch (9:40 pm MST) sees a missed afternoon one. A missed morning one
+   is seen only by a run between 1 pm and the afternoon update (saved about 5 pm): the 20:10 UTC one (1:10 pm MST). That run needs cron-job.org (TODO.md) or GitHub's own cron,
+   which may skip it; then a missed morning update is not emailed.
 9. Summit wind and lift status (Dec 23 2026; summit_wind.py, branch summit-wind): a resort's feed not read for LIFTS_LIMIT_H, or no
    new hour of station wind read for WIND_LIMIT_H (a fill of old hours does not count), or no whole HRRRCast run that started in the last
    CAST_LIMIT_H. A failing feed does not
@@ -434,7 +434,7 @@ def check_updates(text, now):
     due = sf.update_due(now)
     if due[0] < NO_BRIEF_FROM:
         return [], []
-    name = lambda u: f"{u[0]} {'10 am' if u[1] == 'am' else '5:15 pm'}"   # noqa: E731
+    name = lambda u: f"{u[0]} {'morning' if u[1] == 'am' else 'afternoon'}"   # noqa: E731
     done = sf.update_written(text)
     if done and done >= due:
         return [f"ok    written update: {name(done)}"], []

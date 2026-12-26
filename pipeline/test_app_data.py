@@ -121,8 +121,8 @@ def test_a_storm_under_way_keeps_its_call():
     d = temp_main(forecasts=cols + "\n"
                   + line("2026-12-20", "CLN", "2026-12-22", "2026-12-23", 14)
                   + line("2026-12-21", "CLN", "2026-12-22", "2026-12-23", 16)          # under way, not in today's brief: stays
-                  + line("2026-12-21", "STORM", "2026-12-22", "2026-12-23", 6)         # replaced by a newer window that overlaps
-                  + line("2026-12-22", "STORM", "2026-12-23", "2026-12-24", 5)
+                  + line("2026-12-21", "STORM", "2026-12-23", "2026-12-24", 6)         # replaced by a newer window that overlaps
+                  + line("2026-12-22", "STORM", "2026-12-24", "2026-12-25", 5)
                   + line("2026-12-21", "SMASS", "2026-12-26", "2026-12-27", 4)         # not started and not in today's brief: gone
                   + line("2026-12-19", "CABTP", "2026-12-20", "2026-12-21", 9))        # all reported
     issued, got, _ = ad.our_calls(d, NOW.date())
@@ -344,7 +344,7 @@ def test_overview_drops_off_when_it_is_old():
     day = dt.date(2026, 12, 22)
     assert ad.overview(d, day, "2026-12-22") == {"overall": "Fine.", "pm": False, "ai": "Close.", "aiDay": "2026-12-21", "aiRun": "2026-12-21T12:00Z"}
     assert ad.overview(d, dt.date(2026, 12, 24), "2026-12-24") == {"overall": None, "ai": None}
-    (d / "live" / "overview.md").write_text("## AI and regular European (2026-12-22, afternoon, run 2026-12-22T12:00Z)\nApart.\n")         # as the first 5:15 pm update wrote it
+    (d / "live" / "overview.md").write_text("## AI and regular European (2026-12-22, afternoon, run 2026-12-22T12:00Z)\nApart.\n")         # as the first afternoon update wrote it
     assert ad.overview(d, day, "2026-12-22") == {"overall": None, "ai": "Apart.", "aiDay": "2026-12-22", "aiRun": "2026-12-22T12:00Z"}
     # the read above the 15-day snow chart stays two days, like the AI one, and names its run
     (d / "live" / "overview.md").write_text("## Next 15 days (2026-12-20, run 2026-12-20T12:00Z)\n**My read.** Snow.\n")
@@ -524,13 +524,13 @@ def test_the_old_words_note():
     """)
     (off, on, stale), saved, got = json.loads(subprocess.run(["node", "-e", code], capture_output=True, text=True, check=True).stdout)
     assert off == "" and on.startswith("These words are old."), (off, on)
-    assert stale.endswith("the 10 am update on 2027-01-03, about 46 hours ago."), stale
+    assert stale.endswith("the morning update on 2027-01-03, about 46 hours ago."), stale
     assert saved == ["These words are from 2026-12-23.", "These words are from 2027-01-03.", "These words are from 2027-01-02.", ""], saved
     assert "still updating" not in "".join([stale] + saved + got)
     words = "The {} update hasn't come in. Our words, snow numbers and calls below are from {}."
-    assert got == ["", words.format("10 am", "2027-01-02 "), "", "", words.format("5:15 pm", "the 10 am update on 2027-01-03, about 10 hours ago"),
-                   words.format("5:15 pm", "the 10 am update on 2027-01-03, about 22 hours ago"), "", words.format("10 am", "the 5:15 pm update on 2027-01-03, about 20 hours ago"),
-                   "", words.format("5:15 pm", "the 10 am update on 2027-07-01, about 10 hours ago")], got
+    assert got == ["", words.format("morning", "2027-01-02 "), "", "", words.format("afternoon", "the morning update on 2027-01-03, about 10 hours ago"),
+                   words.format("afternoon", "the morning update on 2027-01-03, about 22 hours ago"), "", words.format("morning", "the afternoon update on 2027-01-03, about 20 hours ago"),
+                   "", words.format("afternoon", "the morning update on 2027-07-01, about 10 hours ago")], got
     import check_freshness as cf
     keep, cf.NO_BRIEF_FROM = cf.NO_BRIEF_FROM, "2027-01-03"
     try:
@@ -630,9 +630,13 @@ def test_no_arrow_between_different_mornings():
         return [h.includes("<svg"), h.match(/<li>(.*)<[/]li>/)[1].replace(/<[^>]+>/g, "").trim()];
       };
       console.log(JSON.stringify([say(k(27, 27, 3), k(25, 27, 10), [24, 1], [25, 2], [26, 12]), say(k(27, 27, 3), k(25, 27, 10), [25, 2], [26, null]),
-        say(k(27, 28, 3), k(25, 27, 10), [25, 2], [26, 12]), say(k(25, 27, 8), k(25, 27, 10))]));""")
+        say(k(27, 28, 3), k(25, 27, 10), [25, 2], [26, 12]), say(k(25, 27, 8), k(25, 27, 10)),
+        say({ ...k(27, 27, 3), rest: true }, { ...k(26, 27, 9), rest: true }, [26, 6]), say({ ...k(26, 27, 8), rest: true }, { ...k(26, 27, 9), rest: true }),
+        say({ ...k(26, 27, 9), rest: true }, k(25, 27, 10), [25, 2])]));""")
     assert got == [[False, 'JHRV, Dec 27: 3" more after 14" reported, was 10" for Dec 25-27'], [False, 'JHRV, Dec 27: 3" was 10" for Dec 25-27'],
-                   [False, 'JHRV, Dec 27-28: 3" was 10" for Dec 25-27'], [True, 'JHRV, Dec 25-27: 8" was 10"']], got
+                   [False, 'JHRV, Dec 27-28: 3" was 10" for Dec 25-27'], [True, 'JHRV, Dec 25-27: 8" was 10"'],
+                   [False, 'JHRV, Dec 27: 3" still to come after 6" reported, was 9" still to come for Dec 26-27'], [True, 'JHRV, Dec 26-27: 8" still to come was 9"'],
+                   [False, 'JHRV, storm under way: 9" still to come for Dec 26-27 our storm total was 10" for Dec 25-27']], got
 
 
 def test_a_page_brought_back_with_no_signal_says_how_old_it_is():

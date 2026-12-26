@@ -2,7 +2,7 @@
 """Checks for the standing forecast (rule: score_forecasts.py header, "Standing forecast"; missed-run alert: check_freshness.py). No network, no
 pytest: python3 pipeline/test_standing.py (exits 1 on the first failure).
 
-Walks through, with the start set: a normal two-update day, a missed 10 am, a missed 5:15 pm, one finished at 7:20 pm, a 5 am change. Also: nothing moves
+Walks through, with the start set: a normal two-update day, a missed morning, a missed afternoon, one finished at 7:20 pm, a 5 am change. Also: nothing moves
 while the start is unset; slips; replaced, moved and overlapping windows; the cutoff's NBM; longer leads; pairs; old rows apart."""
 import contextlib
 import csv
@@ -131,7 +131,7 @@ with tempfile.TemporaryDirectory() as tmp:
         check([x for x in view(day[k]) if x[1] == 5 and x[2] != 3] == [(who, 5, ml, 501)], f"{k}: {who} is graded, beside the NBM fetched last before 7 pm (Jan 5 01:50Z)")
     check([x[:3] for x in view(day["normal"], "11:30 am") if x[1] == 5 and x[2] != 3] == [("am@10:15", 5, 5)]
           and view(day["normal"], "11:30 am")[0][3] == 417, "11:30 am: that morning's number, beside the NBM of its own cutoff")
-    check([x[:3] for x in view(day["no_am"], "11:30 am") if x[1] == 5 and x[2] != 3] == [("am@10:12", 5, 4)], "a missed 10 am: the day before's stands at 11:30")
+    check([x[:3] for x in view(day["no_am"], "11:30 am") if x[1] == 5 and x[2] != 3] == [("am@10:12", 5, 4)], "a missed morning: the day before's stands at 11:30")
     card = day["no_pm"]["latest/scorecard.md"]
     check("| 2027-01-04 10:15 am, 9 h old | STORM (steamboat)" in card and "2027-01-03 10:12 am, 33 h old" in day["neither"]["latest/scorecard.md"], "the standing row's age is printed")
     check("- not graded: 2027-01-04 19:20:00 STORM 2027-01-05..2027-01-05: 7 (3.5-14): logged after the cutoff." in day["late_pm"]["latest/scorecard.md"]
@@ -139,7 +139,7 @@ with tempfile.TemporaryDirectory() as tmp:
     five = day["five"]["latest/scorecard.md"]
     check(day["five"]["scores/scored_standing.csv"] == day["normal"]["scores/scored_standing.csv"] and five.count("- not scored, the early check gives no snow number") == 2
           and "no water score" not in five, "a 5am row in the forecast log is listed, never scored, never what stands, not even for a later storm")
-    check("| Pairs | Same number |" in five and "| 5 am that morning" not in five, "one comparison: 10 am with 7 pm")
+    check("| Pairs | Same number |" in five and "| 5 am that morning" not in five, "one comparison: the morning with 7 pm")
     card = day["normal"]["latest/scorecard.md"]
     new, old = card.split("## Snow at the resort (primary score): every row issued before 2027-01-03")
     check("| Snow: every storm | 3 |" in new and "final call each" not in new and "| Snow: every row | 4 |" in old and "| Slice | Rows | Ind" not in old, "one table each, never one over both")
@@ -220,6 +220,7 @@ with tempfile.TemporaryDirectory() as tmp:
         return tuple(map(int, (c[0], c[1], *c[-3:])))
     check(helped("h1", [am, pm]) == (1, 0, 0, 0, 0), "both on time, a new number: a pair")
     check(helped("h2", [am], up(A, 5), up(P, 5)) == (1, 1, 0, 0, 0), "the second ran and moved nothing: a pair with one number")
+    check(helped("h13", [am], up(A, 5), up("2027-01-04-1650", 5)) == (1, 1, 0, 0, 0), "saved at 4:50 pm, it is the second all the same")
     check(helped("h3", [am], up(A, 5)) == (0, 0, 0, 1, 0), "the second did not run: apart")
     check(helped("h4", [am, line(4, "pm@19:20", 5, 7)]) == (0, 0, 0, 1, 0), "the second ran late: apart")
     check(helped("h5", [first, line(4, "am@12:10", 5, 9), line(4, "pm@17:34", 5, 9)]) == (0, 0, 1, 0, 0), "the first at 12:10: apart, not credited to the second")
@@ -231,7 +232,7 @@ with tempfile.TemporaryDirectory() as tmp:
     check(helped("h10", [line(4, "am@10:15", 9, 1, site="CLN"), pm]) == (0, 0, 1, 0, 1), "new in the second: no fair pair (and Alta's Jan 9 storm, whose own day had no update)")
     check(helped("h11", [am], up(A, 5), up(P, 5, words="2027-01-03")) == (0, 0, 0, 1, 0), "an update saved with older words is not the second one")
     card = score(t, "missed", [first, line(3, "pm@19:20", 5, 4), am], start=D(2027, 1, 4), now="2027-01-06T01:00:00+00:00", saved=[up("2027-01-05-1240", 5, "2027-01-05")])["latest/scorecard.md"]
-    check("Updates missed or late: 2. Newest first: 2027-01-05 10 am (late, 12:40); 2027-01-04 5:15 pm (missed)." in card, "missed and late updates are listed, none from before the start or not yet due")
+    check("Updates missed or late: 2. Newest first: 2027-01-05 morning (late, 12:40); 2027-01-04 afternoon (missed)." in card, "missed and late updates are listed, none from before the start or not yet due")
     G, bad = "- flagged, still graded: 2027-01-04 opus-5.6/pm@17:34 STORM", [am, pm]
     check(G not in score(t, "w1", bad, saved=[up(A, 5), up(P, 7)])["latest/scorecard.md"], "a graded number the update saved after it shows: no flag")
     check("7 (3.5-14): check the typed time: the update saved then shows 5." in score(t, "w2", bad, saved=[up(A, 5), up(P, 5)])["latest/scorecard.md"], "a row typed in later with an earlier time is flagged")
@@ -283,6 +284,20 @@ with tempfile.TemporaryDirectory() as tmp:
           and flags == {(6, 7, "4"): "", (8, 10, "9"): ""}, "added mornings: beside their storm in the app, graded on their own row, no flag")
     _, flags, cards = day_after_day("added-late", (5, "10:15", [line(5, "am@10:15", 6, 4, b=7)]), (5, "19:20", [line(5, "pm@19:20", 6, 15, b=10), line(5, "pm@19:20", 8, 9, b=10)]))
     check([len(c.get("added", [])) for c in cards] == [1] and flags == {(6, 7, "4"): "", (8, 10, "9"): ""}, "the same from an update after 7 pm the evening before")
+    # what is left of a falling storm, logged by every update while it falls (header, "What is left of a storm")
+    falls = [(5, "17:34", [line(5, "pm@17:34", 6, 10, b=9)]), (6, "10:15", [line(6, "am@10:15", 7, 9, b=9)]), (6, "17:34", [line(6, "pm@17:34", 7, 8, b=9)]), (7, "10:15", [line(7, "am@10:15", 8, 5, b=9)]),
+             (7, "17:34", [line(7, "pm@17:34", 8, 6, b=9)]), (8, "10:15", [line(8, "am@10:15", 9, 2)])]
+    f, flags, cards = day_after_day("falls", *falls)
+    check(flags == {(6, 9, "10"): ""} and view(f)[0][:3] == ("pm@17:34", 6, 10.0) and len(view(f)) == 1, "a storm's call stays graded, alone and unflagged, through five updates on what was left")
+    what = TABLE(f)
+    check(len(what) == 6 and all(v.startswith("shares a morning with a graded row") for k, v in what.items() if k[1] > 6) and "though we gave" not in f["latest/scorecard.md"], "each of the five is listed as that")
+    check([(c["ml"], c["rest"]["first"][-2:], c["rest"]["last"][-2:], c["rest"]["ml"]) for c in cards] == [(10, "09", "09", 2)], "and the app shows the newest one on the storm's card")
+    _, flags, cards = day_after_day("falls-grew", falls[0], (6, "10:15", [line(6, "am@10:15", 7, 12, b=10), line(6, "am@10:15", 10, 3)]))
+    check(flags == {(6, 9, "10"): "", (10, 10, "3"): ""} and [len(c["added"]) for c in cards] == [1], "one that grew: the added morning on its own row is graded, and still shown")
+    old = [line(1, "scan", 3, 10, b=5), line(2, "scan", 3, 11, b=5), line(3, "scan", 4, 6, b=5), line(3, "afternoon", 4, 7, b=5), line(4, "scan", 5, 3)]
+    f = score(t, "falls-old", old, None)
+    check("Storms: 1 (every issued row" in f["latest/scorecard.md"] and " 1 have a final call:" in f["latest/scorecard.md"] and "| Snow: storms (final call each) | 1 |" in f["latest/scorecard.md"]
+          and "| Snow: every row | 4 |" in f["latest/scorecard.md"], "before the start: one storm, one final call; the later rows count under every row only, a same-day revision nowhere")
     _, _, cards = day_after_day("widened", (4, "10:15", [line(4, "am@10:15", 7, 9, b=8)]), (4, "17:34", [line(4, "pm@17:34", 6, 14, b=8)]))
     check([(c["ml"], "added" in c) for c in cards] == [(14, False)], "a number replaced before it was fixed is no added part")
     _, _, cards = day_after_day("widened-old", (3, "17:34", [line(3, "scan", 6, 9, b=7), line(3, "afternoon", 4, 14, b=7)]))
@@ -291,11 +306,11 @@ with tempfile.TemporaryDirectory() as tmp:
     check([c["ml"] for c in cards] == [5], "the same minute: file order, as in the grading")
     old = lambda name, *rows: day_after_day(name, (3, "18:10", list(rows)))[2]   # noqa: E731   rows with no time
     cards = old("evening-chat", line(3, "scan", 6, 9), line(3, "afternoon", 6, 12), line(3, "chat", 6, 5))
-    check([c["ml"] for c in cards] == [5], "a chat's number with no time, logged below the 5:15 pm row: the app shows it, the graded one")
+    check([c["ml"] for c in cards] == [5], "a chat's number with no time, logged below the afternoon row: the app shows it, the graded one")
     cards = old("evening-chat-wider", line(3, "scan", 6, 9), line(3, "afternoon", 6, 12), line(3, "chat", 6, 5, b=7))
     check([(c["last"][-2:], c["ml"]) for c in cards] == [("07", 5)], "the same when the chat added a morning")
     cards = old("evening-chat-other", line(3, "afternoon", 6, 12, site="CLN"), line(3, "scan", 6, 9, b=7), line(3, "chat", 7, 5))
-    check([c["ml"] for c in cards] == [9], "a 5:15 pm row of another resort says nothing about this one's chat")
+    check([c["ml"] for c in cards] == [9], "an afternoon row of another resort says nothing about this one's chat")
     _, _, cards = day_after_day("backdated", (4, "17:34", [line(4, "pm@17:34", 6, 9), line(4, "am@10:15", 6, 5)]))
     check([c["ml"] for c in cards] == [9], "two rows for the same mornings: the later time, whatever the file order, as in the grading")
     _, flags, _ = day_after_day("chat-last", (5, "17:34", [line(5, "pm@17:34", 6, 9)]), after=[line(5, "chat@18:40", 6, 5)])
@@ -342,7 +357,7 @@ with tempfile.TemporaryDirectory() as tmp:
     check((len(bs.load_live(main)), len(bs.load_live(main, True))) == (4, 3), "the band and odds: the older rows and the standing forecasts, two pools")
     check(ff.live_label() == "live, issued before 2027-01-03 (source system)", "formula_fit says which rows it reads")
     sf.STANDING_START = None
-    check(bv.is_pm({"writer": "opus-5.6/pm@17:34"}) and not bv.is_pm({"writer": "opus-5.6/am@10:12"}), "the picture knows the 5:15 pm update from the 10 am one")
+    check(bv.is_pm({"writer": "opus-5.6/pm@17:34"}) and not bv.is_pm({"writer": "opus-5.6/am@10:12"}), "the picture knows the afternoon update from the morning one")
     lt = lambda w: sf.label_text({"writer": w, "source": "system", "issued": "2027-01-04"}, "writer")   # noqa: E731
     check(lt("opus-5.6/pm@17:34") == "opus-5.6/pm" and "malformed" in lt("opus-5.6/pm@7:34"), "a label's time never splits a group")
 
@@ -385,11 +400,11 @@ utc = lambda s: REAL.fromisoformat(s + "+00:00")   # noqa: E731
 mark = lambda day, more="": f"# Overview\n\n## Overall ({day}{more})\nSnow.\n\n## AI and regular European (2027-01-09, run x)\n"   # noqa: E731
 PMARK = ", afternoon"
 check(sf.STANDING_START is None and cf.check_updates(None, utc("2026-12-25T19:59:00")) == ([], []), "alert: silent before the first update is due; it does not wait for the start")
-for when, text, bad in (("2027-01-03T20:10:00", mark("2027-01-02", PMARK), True), ("2027-01-03T20:10:00", mark("2027-01-03"), False),           # 1:10 pm MST: the 10 am one
-                        ("2027-01-04T04:40:00", mark("2027-01-03"), True), ("2027-01-04T04:40:00", mark("2027-01-03", PMARK), False),           # 9:40 pm: the 5:15 pm one
+for when, text, bad in (("2027-01-03T20:10:00", mark("2027-01-02", PMARK), True), ("2027-01-03T20:10:00", mark("2027-01-03"), False),           # 1:10 pm MST: the morning one
+                        ("2027-01-04T04:40:00", mark("2027-01-03"), True), ("2027-01-04T04:40:00", mark("2027-01-03", PMARK), False),           # 9:40 pm: the afternoon one
                         ("2027-01-04T16:40:00", mark("2027-01-03"), True), ("2027-01-04T16:40:00", mark("2027-01-03", PMARK), False),           # 9:40 am the next day
                         ("2027-07-02T04:40:00", mark("2027-07-01"), True), ("2027-07-02T04:40:00", mark("2027-07-01", PMARK), False),           # 10:40 pm MDT
                         ("2027-01-04T04:40:00", None, True), ("2027-01-04T04:40:00", "# Overview\n", True)):
     check(cf.check_updates(text, utc(when))[1] == (["written update"] if bad else []), f"alert at {when}Z: {'fails' if bad else 'ok'}")
-check("none for 2027-01-03 5:15 pm; the newest is 2027-01-03 10 am" in cf.check_updates(mark("2027-01-03"), utc("2027-01-04T04:40:00"))[0][0], "it names the missing update")
+check("none for 2027-01-03 afternoon; the newest is 2027-01-03 morning" in cf.check_updates(mark("2027-01-03"), utc("2027-01-04T04:40:00"))[0][0], "it names the missing update")
 print("standing forecast: all checks passed")
