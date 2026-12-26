@@ -5102,7 +5102,39 @@ They were the storm with the most snow at Copper in mostly southwest wind, and t
 - **The strong hours are undersold at Snowmass:** the page has 12 of the 290 hours measured at 25+ mph, so it almost never says strong there, and one factor can't mend that. Elsewhere it has 65 to 91% of them at the page's factors; A-Basin and Highlands fall to 71% and 28% with the new ones, the price of far fewer false ones (1,475 and 736 hours said 25+, then 778 and 244).
 - **From mid-morning to 4 pm the maps still blow too hard at Copper** (1.18 on all days, 1.26 in storms). A separate daytime factor cut the storm miss by 8%, under the bar.
 
-**Limits.** HRRR chose the storm hours, so storms it missed aren't here. Berthoud Pass lost 39 storm days, windier ones by the page (32 mph against 25), Highlands 62 and Snowmass 37. A-Basin's and Highlands' stations are the ones the new factors are for, so a good score says the wind is right at the station. The turn has hard edges: a wind that swings from 247 to 248 degrees jumps 46 on the page. Alta, Snowbird and Jackson were not read. After the change, hours an earlier run already gave keep the old wind until the evening.
+**Limits.** HRRR chose the storm hours, so storms it missed aren't here. Berthoud Pass lost 39 storm days, windier ones by the page (32 mph against 25), Highlands 62 and Snowmass 37. A-Basin's and Highlands' stations are the ones the new factors are for, so a good score says the wind is right at the station. The turn has hard edges: a wind that swings from 247 to 248 degrees jumps 46 on the page. Alta, Snowbird and Jackson: the next section. After the change, hours an earlier run already gave keep the old wind until the evening.
+
+## The same at Alta, Snowbird and Jackson (PLAN §55; Dec 26 2026)
+
+**What it changes for Aybars.** The maps' wind held up at all three on six winters of past storms, so nothing about where they send him changes. How hard it blows on top was called a rough guess at Jackson, and at Alta on days without the University of Utah's forecast. That caution can go, and the maps can then give mph there, with a note at Jackson that strong wind by day usually comes in about a fifth lighter. **It grades the wind at one station on top, not where the snow lands.**
+
+Rules and code reviewed twice before anything was read (c5cb03c3 to 1cb1aa95), read once. Measured: Mt Baldy, Hidden Peak and the top of the tram, every second hour, from NOAA's archive (2,949 hours asked for, 27 of them not in the archive). Storms, forecast and bars as in the section above.
+
+| | Alta (HRRR, the stand-in) | Snowbird | Jackson |
+|---|---|---|---|
+| Storm days / spells | 213 / 80 | 218 / 80 | 251 / 80 |
+| Page over measured (90%) | 1.05 (1.02 to 1.08) | 0.94 (0.91 to 0.97) | 1.10 (1.07 to 1.12) |
+| Miss an hour, against the station's usual | 6.8 mph, 13% less | 8.1, 27% less | 5.7, 11% less |
+| The storm's word right (light, windy, strong) | 123 | 158 | 178 |
+| A factor from the other winters' storms | no help (2% less miss) | no help (1%) | no help (8%, the bar is 10%) |
+| Side right within 45 degrees (90%) | 97% (96 to 98) | 90% (88 to 92) | 96% (95 to 97) |
+| Storms with the side 90 or more off | 1 | 3 | 1 |
+
+**"Good" is the fixed rule's word, and a modest one here.** It says the size is within the bars and the hourly miss beats the station's usual. The storm's word is hardly better than always saying "windy", which is right on 119 storms at Alta and 170 at Jackson (Snowbird's best single word: 119, against 158).
+
+Dropping every calm hour as iced changes no verdict. Snowbird read at Hidden Peak's own cell is worse (9.7 mph against 8.1), so the high cell stands. No side of the wind is wrong often enough to be turned: the lowest is Snowbird's southwest, right in 77% of 315 hours.
+
+**Utah's own forecast at Mt Baldy,** which the maps use for Alta's strength when it is there: 367 hours on 89 days of January to March 2026, size 0.98 (0.94 to 1.04), miss 5.1 mph. HRRR with a factor from the other winters misses by 6.8, the station's usual by 7.2. It stays. It was trained on this station, perhaps on these months too, so part of that lead may be memory.
+
+**By the rules, live since Aybars's yes, Dec 26** (`pipeline/app_wind.py`): strength "good" at Jackson and for Alta's stand-in (both rough), and with Utah's forecast (fair). Snowbird keeps good, and direction stays good at all three.
+
+**Weak spots, printed and deciding nothing**
+- **Strong hours are still undersold in Utah.** Of the hours measured at 25+ mph the page has 539 of 730 at Snowbird, 373 of 486 at Jackson and, by HRRR, 257 of 415 at Alta. On the 88 such hours of January to March 2026 Utah's own forecast has 38 and HRRR 24. When the maps say "windy" for a storm at Alta or Snowbird it was strong in 27 of 124 and 20 of 92.
+- **Jackson runs strong while the lifts run:** 17% over (13 to 21) on storm days, which by itself would fail the size bar; the bar is asked of all storm hours, where it is 10%. On the 103 storm days its lift hours average 25 mph or more, it says 31 and the station had 25, less in all six winters. So the maps say so there (`storm-maps`, `make/RULE-7.md`). It called 107 storms strong and 57 of those were; HRRR at Alta 76 and 38. A factor of 0.83 would have been right on 191 storms' words against 178. It fell short of the 10% bar, so 0.91 stays; it gets one try on new days (`TODO.md`, Jan 25).
+
+**A past storm on the page, before and after** (real HRRR wind and snow; sun and temperature made up): Jackson, Feb 17 2025, 11", in the middle of the cold cycle after Aybars's trip. The picks are the same (Headwall first, Crags Run for easier). "How hard it blows up top is a rough guess here" goes, and the text gives 25 mph for the storm and 30 while lifts run, with the note. The station had 15 to 25 in the lift hours read.
+
+**Limits.** HRRR chose the storm hours. 13, 8 and 12 storm days were lost for want of readings. Every second hour only, and lift hours of storm days only (at Alta also every day of January to March 2026). Mt Baldy reports once an hour and the tram four times, so their misses are not to be ranked. Alta and Snowbird share their storms.
 
 ## Past storms on each version of our method (PLAN §51; Dec 26 2026)
 

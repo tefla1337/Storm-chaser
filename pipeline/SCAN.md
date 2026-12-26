@@ -287,8 +287,8 @@ For [an open trip](#an-open-trip-told-in-paragraphs), [Overall](#overall-its-sha
 - It tells one story in order, each sentence picking up from the last.
 - It takes a side as it goes: "I'm not in love with that first wave", "The one I care about is Saturday."
 - Short plain sentences sit among longer ones, and the inches sit inside the story, place by place.
-- It says once, at the end, what would change my mind.
-- No labels, bold, statistics, percentages, ranks or lists of evidence (the last two may give a few numbers from the models).
+- It says once, at the end, what would change my mind, or what I don't believe.
+- No labels, bold, statistics, percentages, ranks or lists of evidence (AI and regular European, and Next 15 days, may give a few numbers or member shares from the models).
 
 **Overall:**
 
@@ -455,7 +455,7 @@ It makes no call and moves no logged number: where it differs from our own numbe
 - Say a thing once; a state gets only what is different there.
 - A quiet pattern gets the same care: what blocks the storms (ridge or trough), how long, what would break it, how it skis meanwhile.
 - † The words are ours: no expert's phrase, quoted or lightly changed ([copyright](#expert-log)).
-- Not in Long range: the claim; why, in one plain sentence; the catch (warm, windy, too far north); what to watch, and when. Short sentences, no hype, no hedge without a reason.
+- Except in Long range, in this order: the claim; why, in one plain sentence; the catch (warm, windy, too far north); what to watch, and when. Short sentences, no hype, no hedge without a reason.
 
 A good Headline (copy its shape, never its words): "Stormy on the West Coast. In the Rockies, a frigid start to a quiet week, except for one good storm aimed at the Tetons."
 
