@@ -4892,6 +4892,6 @@ By the rule that is **undecided**, not dropped: the range reaches past 60%. This
 | More inches in two mornings than the middle day | 63% | 54 to 73% |
 | Light alone / Calm alone | 75 / 66% | 67 to 82 / 52 to 77% |
 
-It clears Alta's bar (65%, range over 50%, 60+ rated days), so the list of Jackson's 121 storms has some support of its own. It is thinner than Alta's (74%): at Jackson inches do nearly as well, which they didn't at Alta (55%). Stays cold failed on only 4 rated days, so it is untested.
+It clears Alta's bar (65%, range over 50%, 60+ rated days), so the list of Jackson's 121 storms has some support of its own. It is thinner than Alta's (74%): at Jackson inches do nearly as well, which they didn't at Alta (55%). Stays cold failed on only 4 rated days, so it is untested. By winter the four checks read 64, 50, 82 and 76%, and Light alone did better than all four together (8 points, 90% 2 to 14; the reviewer's count, after the look): a lead for a simpler measure at Jackson, not a change to it.
 
 **What it can't say.** Four winters and 34 spells: a true edge as large as Alta's would have passed about three times in four (the rules' reviewer's rough simulation), so the miss is weak evidence against the flag. The reports come from Teton Pass and the park more than the resort, often lower than Rendezvous Bowl. One older American model. Data: `research-data`, `storm-ski/` (`jackson_*`); code: `research/storm_ski.py` (`jwords`, `jackson`).
