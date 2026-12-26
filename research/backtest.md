@@ -4482,3 +4482,44 @@ At Alta, from Jan 14, 21 of 22 winters still had a 20"+ storm that skied well an
 - Three Alta trips of 20"+ are out because a day couldn't be scored (Jan 5 2008, Feb 17 2009, Dec 21 2015), and Jackson's 2019-20.
 
 Script: `research/chase_quality.py`, `pipeline/test_chase_quality.py`. Inputs: `research-data`, `storm-ski/` and `rendezvous-bowl/`, and `data/alta_collins_daily.csv` on `climo`.
+
+## Can the Total snow map itself be corrected across the West? (PLAN §39; Dec 26 2026)
+
+**For Aybars: no, not to the standard set beforehand, so by the rules there is no corrected map and no second try. Plain Kuchera is the better plain map: on this model its squared miss against the resorts' reports was 39% less than Utah's (27% less on forecasts one to five days ahead, four Colorado resorts).** The corrected map met 17 of 18 marks and beat Kuchera at the gauges and, by a little, at the resorts. It missed the one that matters most for reading a number off it: on forecasts one to five days ahead it still came up short by about a quarter at Copper, A-Basin and Winter Park.
+
+**The mark it missed.** Section 33's 306 whole runs, mornings 1 to 5, reported for each 10" shown:
+| Resort | Plain, Utah | Plain, Kuchera | Corrected | Needed |
+|---|---|---|---|---|
+| Copper | 17.9" | 13.3" | 13.0" | 8 to 12.5" |
+| A-Basin | 14.5" | 10.3" | 12.8" | the same |
+| Winter Park | 19.8" | 15.2" | 12.8" | the same |
+| Steamboat, mid-mountain | 15.4" | 12.5" | 10.7" | the same |
+
+Three of four had to be inside; one was. On those runs the correction barely beat Kuchera in squared miss either (0.84 against 0.88, the four added up; Utah's 1.20). The Kuchera column of this table was worked out after the score, as a description.
+
+**What it did do**
+- **The water can be fixed.** Winter water at 821 gauges on two winters it was not built on: the middle gauge caught 1.12 (Colorado), 1.28 (Utah) and 1.07 (Wyoming) times the plain map's, and 0.99, 1.01 and 1.04 times the corrected one's; the typical gap fell from 1.20 to 1.31 down to 1.06 to 1.07. It holds this winter too, on the model version now live (1.02, 1.00, 0.99). But PRISM read most of these gauges in the building winters, so this shows steadiness.
+- **With gauges hidden** and guessed from their neighbors, the gap was 1.14 to 1.19: better than either plain map, short of what PRISM gives. This winter so far they do no better than Kuchera in Utah and Colorado. At six gauges PRISM never used: 1.26, against 1.37 plain and 1.24 at Kuchera.
+- **At the resorts** (first hours of each run, test winters), squared miss against plain Kuchera's: 0.87 (range 0.72 to 1.05) with the resort left out, 0.79 (0.70 to 0.92) with its own factor. Against plain Utah's: 0.53 and 0.48.
+- **Water isn't the whole story.** What was left to the inches (k) ran from 1.05 at Snowbird to 1.54 at Highlands, so one number for the whole map was a poor fit, worst at Highlands (0.79 of the plain map's water, and it needed more).
+
+**Reported for each 10" on the plain map** (first hours of each run, two winters; the ratio at the stake's height)
+| | Alta | Snowbird | Jackson | Targhee | Steamboat | Winter Park | A-Basin | Copper | Snowmass | Highlands |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Utah | 21" | 20.9" | 17.1" | 14.5" | 14" | 16" | 12.4" | 16.1" | 13.7" | 13.2" |
+| Kuchera | 16.3" | 16.1" | 11.9" | 10.8" | 11.6" | 12.7" | 9" | 12.1" | 10.7" | 9.5" |
+
+Kuchera missed by less than Utah at all ten (all together 0.61 of Utah's squared miss, range 0.53 to 0.72), so the choice between them isn't close. That says nothing about which formula is better where the water is right: Kuchera makes more snow of each inch, and this model is short of water, so the two errors offset.
+
+**What it means for the map's colors.** They use the ratio at the model's own ground, which is lower than the stakes. On the five runs the app held on Dec 25, Kuchera's color at the pin was 0.82 of its number at Alta's stake, 0.81 at Jackson's and at Steamboat's summit, and 0.90 to 1.02 at the others. So at Alta the plain Kuchera map shows about half of what gets reported.
+
+**A lead: the 15-day chart's European line reads low against Jackson's own reports.** Jackson reported 13.8" for each 10" of it on the test winters (same water, first hours), and it missed by more than plain Kuchera (0.169 against 0.120). At Alta it holds (10.8 to 10.9", miss 0.07 to 0.08 against Kuchera's 0.20). Jackson's factor comes from a gauge on Teton Pass, and the resort's headline looks to be the higher of two stakes (three days checked), so part of this may be the yardstick. Nothing changes on it here; it goes to `IMPROVE.md`.
+
+**What could still be wrong**
+- **The missed mark is about the size of a known mismatch.** NCAR's copy of the runs, which the correction was built on, holds 1 to 12% more water at these four resorts than the copy the map and section 33's whole runs come from (5 to 8% by the reviewer's count). Without it the four averages would come to about 12.4, 12.1, 11.9 and 10.2" for each 10", all inside. It was written down before the score and not allowed for, so the miss stands; setting it right now and calling it a pass would be tuning to the answer.
+- **What could reopen it:** the same rules with the correction built on the map's own copy, read once on runs nobody has scored, this winter's, after April 30 2027.
+- Ten resorts, two test winters, last season's model version; resorts' headline numbers, one stake each.
+
+**What follows (a proposal; how the app looks is Aybars's call):** the Total snow map shows one plain map, at Kuchera's ratio, labeled as the model as it comes, with no resort table and no ratio switch.
+
+Tables: `research-data`, `west-snow/`. Script: `research/west_correction.py`.
