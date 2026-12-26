@@ -141,6 +141,23 @@ with tempfile.TemporaryDirectory() as tmp:
     check(all(abs(h - g) < 1e-6 and h >= need and p in c.PLACES for t in went.values() for _, p, h, need, g in t) and all((b[0] - a[0]).days >= 5 for t in went.values() for a, b in zip(t, t[1:])) and any(went.values()),
           "the six-winter rehearsal takes trips over the bar, five days apart")
 
+# older winters: the bars come from the newer ones alone
+with tempfile.TemporaryDirectory() as tmp:
+    root, sky = pathlib.Path(tmp), c.invent(np.random.default_rng(8), 0, range(1975, 2026))
+
+    def write(boost=1.0):
+        a = [(d, v) for d, v in sorted(sky["Alta"].items()) if c.winter(d) >= 2004]
+        (root / "alta_collins_daily.csv").write_text("date,new_snow,new_water,density\n" + "".join(f"{d - D1},{v},{v / 12},8\n" for d, v in a))
+        (root / "rb_daily.csv").write_text("date,bowl_in,raymer_in\n" + "".join(f"{d},{v * (boost if c.winter(d) < 2004 else 1)},\n" for d, v in sorted(sky["Jackson"].items()) if c.winter(d) != 1980))
+        (root / "USC00420072.csv").write_text("DATE,SNOW,SNOW_ATTRIBUTES\n" + "".join(f'"{d - D1}","{v * 25.4 / 2:.3f}",",{"I" if c.winter(d) == 1990 else ""},7"\n' for d, v in sorted(sky["Alta"].items())))
+    write()
+    winters, scale, have, pay, one = c.older(root)
+    check(abs(scale - 2) < .001 and 1980 not in winters and 1990 not in winters and len(winters) == 27, "older winters: the observer is brought to the stake's size; winters with holes or flagged days are out")
+    write(3.0)
+    _, _, more, _, same = c.older(root)
+    check(same == one and more[1985] != have[1985], "older winters never set a bar")
+    check(all((pay["Best in hindsight"] >= v - 1e-9).all() for v in pay.values()), "and none beats hindsight")
+
 script = HERE.parent / "research" / "chase_bar.py"
 r = subprocess.run([sys.executable, str(script), "score", "x", "y"], capture_output=True, text=True)
 check(r.returncode != 0 and "reviewed" in r.stderr, "no result is read before the rules are reviewed")

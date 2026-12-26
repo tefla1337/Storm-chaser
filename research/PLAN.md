@@ -3037,8 +3037,20 @@ So 22 winters can usually show that waiting pays, and that a strong winter-long 
 - The bars rest on 22 winters that all count alike, 2004-05 as much as last year.
 - The bar's "wait" counts mornings one to four days after a trip, when no other can start; bars that leave them out were about an inch higher in midwinter and earned the same (the reviewer's check).
 
-**Built in** `research/chase_bar.py`: `counts` (never an amount), `tries`, `score` and `bars`, which refuse without `--reviewed`. Tests: `pipeline/test_chase_bar.py`, invented data: a known best rule is found, later snow never changes an earlier choice, a winter never sets its own bar, forecasts land on the right mornings.
+**Built in** `research/chase_bar.py`: `counts` (never an amount), `tries`, `score`, `bars` and `older`, which refuse without `--reviewed`. Tests: `pipeline/test_chase_bar.py`, invented data: a known best rule is found, later snow never changes an earlier choice, a winter never sets its own bar, forecasts land on the right mornings.
 **Order of work:** (1) these rules and the code reviewed by a second model; (2) one run; (3) the reading, `research/backtest.md`, "When is a storm good enough to spend a chase on?", checked by the reviewer. One PR.
+
+### The same bars on 21 older winters (rules fixed Dec 25 2026, evening MT, after the first run and before any older trip was ranked)
+**Why.** The first run's main reading was **"Not shown"** by a hair: at 2 chases the falling bar led the first good one by 8.1 inches of worth a winter, 99% range -0.1 to +15.8 (95%: +1.9 to +14.2), ahead in 18 of 22 winters. At 3 chases it read "better than both simple ways". The line isn't moved.
+Winters nobody has read for this question can settle it, and that also tests exactly what would be handed to Aybars: a table made from these 22 winters, used on others.
+
+- **Winters:** those before 2004-05 with 90% of days from Dec 1 to Apr 12 at both places: 21, from 1976-77 to 2002-03. **Snow:** Rendezvous Bowl as before; Alta from NOAA's observer (USC00420072, 8,710 ft, days flagged or blank left out), times one factor, the stake's total over the observer's
+  on the newer winters' shared days. The long-range thread found that observer's *water* reading low from 1986-87 to 2006-07; only its snow is used here, which shows no such break.
+- **Bars:** the falling bar and the one fixed bar come from the 22 newer winters alone. The older winters only spend. So no two of them share anything, and the plain **95%** range is fair.
+- **Reading:** question 1's words on the 2-chase lead; 1 and 3 beside it. **This reading takes the first one's place in "What a result can do"**, whichever way it falls, and the question is then closed until §34's list gives storms a better measure than inches. The two are never pooled into a verdict.
+- **Beside it, no verdict:** all three ways with sizes known only through a call three days ahead, question 4's way.
+- **What it can see:** if the true lead is the 8.1 of the first run, a sample this size shows it about 3 times in 4; if it is half that, about 1 time in 4.
+- **Weak spots:** the observer sits about 950 feet below the stake and reads at another hour; one factor can't mend a storm that split by height. Older winters may differ from today's.
 
 ## Order
 1. Done Dec 15: the archive probe; the Rendezvous Bowl record; the first extraction sample (result and next

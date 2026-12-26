@@ -6,8 +6,10 @@ Usage:
     chase_bar.py tries                        invented winters: how often each reading would come out right
     chase_bar.py score  DATA OUT.md --reviewed
     chase_bar.py bars   DATA --reviewed       this winter's table alone: what a trip has to beat, by date and chases left
+    chase_bar.py older  DATA [--reviewed]     the newer winters' bars tried on winters before 2004-05; without --reviewed, counts only
 
-DATA holds alta_collins_daily.csv (climo branch, data/), rb_daily.csv (research-data, rendezvous-bowl/) and ensembles/daily/ (research-data).
+DATA holds alta_collins_daily.csv (climo branch, data/), rb_daily.csv (research-data, rendezvous-bowl/) and ensembles/daily/ (research-data); for `older` also
+USC00420072.csv, NOAA's observer at Alta (www.ncei.noaa.gov/data/global-historical-climatology-network-daily/access/USC00420072.csv).
 
 A trip is three report mornings in a row at one place; its size is the snow in those three reports, the 3-day window of pipeline/RARITY.md section 5.
 Mornings are counted from Dec 15 (morning 0) by winter; a winter is named by the year it starts in.
@@ -586,6 +588,74 @@ def score(data):
     return out
 
 
+def observer(data):
+    """{date: inches} of NOAA's Alta observer; blank or quality-flagged days are missing."""
+    out = {}
+    with open(data / "USC00420072.csv") as h:
+        for r in csv.DictReader(h):
+            if r["SNOW"].strip() and not r["SNOW_ATTRIBUTES"].split(",")[1].strip():
+                out[dt.date.fromisoformat(r["DATE"])] = float(r["SNOW"]) / 25.4
+    return out
+
+
+def old_snow(data, snow):
+    """({place: days} before 2004-05 at the stake's size, the winters with 90% of days at both places, the size factor).
+    One factor: the stake's total over the observer's, Dec 1 to Apr 12 of the newer winters, on days the observer reported."""
+    seen = observer(data)
+    both = [d for d in seen if winter(d) in WINTERS and date(winter(d), (12, 1)) <= d <= date(winter(d), (4, 12)) and d + D1 in snow["Alta"]]
+    k = sum(snow["Alta"][d + D1] for d in both) / sum(seen[d] for d in both)
+    old = {"Alta": {d: v * k for d, v in seen.items()}, "Jackson": snow["Jackson"]}
+    return old, [w for w in range(1975, WINTERS[0]) if all(long_enough(old[p], w, .90) for p in PLACES)], k
+
+
+def older(data, k=2):
+    """Every bar comes from the 22 newer winters; the older ones only spend."""
+    snow, _ = load(data)
+    old, winters, scale = old_snow(data, snow)
+    train = [{at(w, d): v for d, (v, _) in trips(on_offer(snow, w)).items()} for w in WINTERS]
+    have = {w: {at(w, d): v for d, (v, _) in trips(on_offer(old, w)).items()} for w in winters}
+    last = max(max(t) for t in list(have.values()) + train)
+    fall, one = bars(train, k, last=last), fixed_bar(train, k)
+    need = {"Falling bar": lambda i, left: fall[left - 1, i], "One fixed bar": lambda i, left: one, "First good one, 20\"+": lambda i, left: OKAY}
+    pay = {way: np.array([earned(walk(t, k, f)) for t in have.values()]) for way, f in need.items()}
+    pay["Best in hindsight"] = np.array([sum(sorted(map(worth, t.values()), reverse=True)[:k]) for t in have.values()])
+    return winters, scale, have, pay, one
+
+
+def older_called(data, have, k=2):
+    """The same ways with sizes known only through a call 3 days ahead (question 4's way): average worth a winter over the copies."""
+    snow, _ = load(data)
+    fc = forecasts(data)
+    ps = pairs(fc, factors(fc, snow), snow)
+    train = {w: {at(w, d): v for d, (v, _) in trips(on_offer(snow, w)).items()} for w in WINTERS}
+    new = [c for t in as_called(train, ps).values() for c in t]
+    last = max(max(t) for t in list(have.values()) + list(train.values()))
+    fall, one = bars(new, k, last=last), fixed_bar(new, k)
+    need = {"Falling bar": lambda i, left: fall[left - 1, i], "One fixed bar": lambda i, left: one, "First good one, 20\"+": lambda i, left: OKAY}
+    mine = as_called(have, ps, SEED + 1)
+    return {way: np.array([np.mean([sum(worth(have[w][i]) for i, _ in walk(c, k, f)) for c in mine[w]]) for w in have]) for way, f in need.items()}, one
+
+
+def older_page(data):
+    out = ["## 8. The same bars on older winters", ""]
+    for k in (2, 1, 3):
+        winters, scale, have, pay, one = older(data, k)
+        called, one_called = older_called(data, have, k)
+        lead = {way: span(pay["Falling bar"] - pay[way]) for way in ("First good one, 20\"+", "One fixed bar")}
+        if k == 2:
+            out += [f"{len(winters)} winters: {', '.join(f'{w}-{(w + 1) % 100:02d}' for w in winters)}. The observer's inches times {scale:.2f}. Whole winters redrawn, 95%.", ""]
+        out += [f"### {k} chase{'s' * (k > 1)}{' (main)' if k == 2 else ''}: **{say_way(*lead.values())}**", "", "| Way of choosing | Sizes known | Share of the best possible | Sizes only forecast |", "|---|---|---|---|"]
+        for way in ("Best in hindsight", "Falling bar", "One fixed bar", "First good one, 20\"+"):
+            note = f" ({one}\"; {one_called}\" on forecasts)" if way == "One fixed bar" else ""
+            out.append(f"| {way}{note} | {f1(pay[way].mean())} | {pay[way].mean() / pay['Best in hindsight'].mean():.0%} | {f1(called[way].mean()) if way in called else ''} |")
+        out.append("")
+        for way, r in lead.items():
+            d, e = pay["Falling bar"] - pay[way], called["Falling bar"] - called[way]
+            out.append(f"- Falling bar over {way.lower()}: {d.mean():+.1f} ({rng_text(r)}), ahead in {(d > 0).sum()}, level in {(d == 0).sum()}, behind in {(d < 0).sum()}; sizes only forecast {e.mean():+.1f} ({rng_text(span(e))})")
+        out.append("")
+    return out
+
+
 def long_enough(days, w, share=.95):
     a, b = dt.date(w, 12, 1), dt.date(w + 1, 4, 12)
     n = (b - a).days + 1
@@ -651,15 +721,20 @@ def tries(n=60):
 def main(argv):
     if argv[1:] == ["tries"]:
         return tries()
-    if len(argv) < 3 or argv[1] not in ("counts", "score", "bars"):
+    if len(argv) < 3 or argv[1] not in ("counts", "score", "bars", "older"):
         sys.exit(__doc__)
     data = pathlib.Path(argv[2])
     if argv[1] == "counts":
         return print("\n".join(counts(data)))
+    if argv[1] == "older" and "--reviewed" not in argv:
+        _, winters, _ = old_snow(data, load(data)[0])
+        return print(f"{len(winters)} older winters with 90% of days at both places: {winters}")
     if "--reviewed" not in argv:
         sys.exit("The rules (research/PLAN.md section 35) are reviewed before any result is read: add --reviewed once they are.")
     if argv[1] == "score":
         pathlib.Path(argv[3]).write_text("\n".join(score(data)) + "\n")
+    elif argv[1] == "older":
+        print("\n".join(older_page(data)))
     else:
         snow, _ = load(data)
         fc = forecasts(data)
