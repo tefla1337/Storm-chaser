@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-26T00:52+00:00",
- "mb": 108.9,
+ "updated": "2026-12-26T07:11+00:00",
+ "mb": 109.0,
  "max_mb": 800,
  "full": false,
  "files": {
@@ -248,6 +248,7 @@
   "flow/ncep_gefs05/2026122500.json": "80d2cb7697595d00",
   "flow/ncep_gefs05/2026122506.json": "ba24dab4616bf241",
   "flow/ncep_gefs05/2026122512.json": "e896ae377008767e",
+  "flow/ncep_gefs05/2026122600.json": "a9f749f7b7174d22",
   "flow/nws/202612210020.json": "5e246e756d11e8b2",
   "flow/nws/202612211217.json": "4723d10f3b8c370e",
   "flow/nws/202612220017.json": "2dc86cb70622f6c6",
@@ -975,6 +976,7 @@
     "flow/ncep_gefs05/2026122500.json",
     "flow/ncep_gefs05/2026122506.json",
     "flow/ncep_gefs05/2026122512.json",
+    "flow/ncep_gefs05/2026122600.json",
     "flow/nws/202612210020.json",
     "flow/nws/202612211217.json",
     "flow/nws/202612220017.json",
@@ -1094,6 +1096,7 @@
     "flow/ncep_gefs05/2026122500.json": "cycle",
     "flow/ncep_gefs05/2026122506.json": "issued",
     "flow/ncep_gefs05/2026122512.json": "cycle",
+    "flow/ncep_gefs05/2026122600.json": "cycle",
     "flow/nws/202612210020.json": "cycle",
     "flow/nws/202612211217.json": "cycle",
     "flow/nws/202612220017.json": "cycle",
