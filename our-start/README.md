@@ -19,3 +19,10 @@ Rebuild: `python3 research/chart_level.py pull OUT/far` (about 10 minutes).
 
 ## jackson-*.md (PLAN section 45)
 The 15-day chart's Jackson water raised from the Teton Pass gauge to Rendezvous Bowl, on the rows above. `jackson-bowl.md`: the one run, Dec 26 2026. `jackson-by-temperature.md`: written after it. `jackson-headline.md`: beside the resort's own number, shares only. Code: `research/jackson_bowl.py` on main.
+
+## big-odds.md, big-odds-after.md and older/ (PLAN section 46)
+Do our odds of a big storm run short? `big-odds.md`: the one run, Dec 26 2026. `big-odds-after.md`: written after it.
+- `older/<winter>.csv.gz`: forecast temperature (850 to 500 mb layer, K) and 500 mb wind (m/s) at both places, hours 72 to 240 by 12, for five members of NOAA's 2000 to 2019 reforecast, every third run Dec 11 to Apr 7 with 1/4" or more of raw water coming.
+  They go with the water in `chase-bar/reforecast/`. 2000-01 to 2018-19 less 2003-04; one run missing (Feb 27 2002). Forecasts only.
+
+Rebuild: `python3 research/big_odds.py pull chase-bar/reforecast OUT` (reads some 55 GB, stores 0.5 MB).
