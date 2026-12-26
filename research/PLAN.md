@@ -3310,7 +3310,7 @@ So with 45 to 60 cases question 1 is sure to see a lopsided answer (80 or 20 in 
 **1. Does holding out for size get better skiing? (the only verdict)** Good days a winter, holding out for size less the first good ones; 99% range, whole winters redrawn (§35's reason). Clear above 0: **"Holding out for size gets better skiing too"**. Clear below: **"Holding out for size costs good days"**. Else **"Not shown"**, said with the average and the range. Alta, two chases, every date gets the words; everything else is printed without them.
 **2. What is knowing how it will ski worth?** (description) The third and fourth plans, each less the first good ones: what a perfect forecast of ski quality would add, used these two ways.
 **3. What is usually still to come?** (description) From each of §35's eight dates, the 20"+ trips that skied well, a winter: the average, and winters with one or more and two or more, beside all 20"+ trips.
-**Not asked here:** whether a forecast that looks cold and calm 4 or 5 days out would have helped. That lead is being tested in the work that follows §34; if it passes, its rules are written then, on the flag as tested.
+**Not asked here:** whether a forecast that looks cold and calm 4 or 5 days out would have helped. That lead is being tested in the work that follows §34; if it passes, its rules are written then, on the flag as tested (it did: question 4, below).
 
 **What it can see** (`tries`: 100 deals of made-up scores to Alta's real trips, two chases, a day good 45% of the time at 20")
 
@@ -3326,6 +3326,29 @@ So 1 can hardly settle anything: "gets better skiing too" never came up, even wh
 **What would lead to what.** 1 reading "costs": a card asking Aybars whether the "hold out for" sentence should say so or go. "Gets better skiing too": its caveat may say that, on a card. "Not shown": the sentence stays as it is, and the page says that its number is about snow only. 3 may be offered to him as one clause in that sentence; 2 says how much a forecast of ski quality could be worth and changes nothing alone. No forecast, call or bar moves here.
 
 **Weak spots, known now.** The day measure is stricter than Aybars (it fails Apr 3 2026, their favorite day); it knows nothing of terrain openings, crowds or light. Trips are three set mornings, though the day after a storm is often good. One place at a time, while the sentence names the better of two. Sizes are known, not forecast (§37: with real forecasts holding out loses most of its edge in inches). **Built in** `research/chase_quality.py`, on §34's and §35's own code.
+
+### 4. Would choosing by "cold and calm" have made better chases? (rules fixed Dec 26 2026, after §34's test of that flag passed at Alta, revised after review, before any chase plan was scored on it)
+
+**Already seen.** In these same winters, 75% of Alta's storms with two or more of four days called cold and calm skied well, 46% of the rest; and questions 1 to 3 above. So this can't test the flag. It says what the flag would have been worth in a season's chases, and how unsure 21 winters leave that. **Gate:** what is proposed to Aybars for the "hold out for" sentence.
+
+**The flag.** §34's tested lines, per ski day: the 48 hours' water to that morning falls at -7.5 C or colder on average at 700 mb, and the wind there averages under 20 kt over 5 pm the day before, 5 am and 5 pm. The test took each day's own run, 4 or 5 days before it. Here, as in §34's storm split, one run covers the trip, 4 days before its first morning or else 5, so its second and third days are a day or two further out. A trip **looks cold and calm** with two or more of its three days so called. Trips without a run are out for every plan, and so is 2019-20.
+
+| Plan | Takes, among trips of 20"+ |
+|---|---|
+| First cold and calm ones | The first trips that look cold and calm, no others |
+| Holding out by the flag | Each trip is worth the good days that trips looking the same brought in the other winters; a falling bar on that |
+
+Each less the first good ones, in good days a winter, 99% range; beside them, on the same trips, holding out for size and the first that will ski well. Alta, two chases, every date is the reading, everything else beside it. **All of it is description.**
+
+**What would lead to what.** The flag is offered to Aybars as a way to choose between storms if holding out by the flag leads the first good ones by 0.25 good days a winter or more on average at Alta and by 0 or more at Jackson (two chases, every date, unrounded), and then with its range. Otherwise the proposal stays with question 3's counts. Either way he gets one proposal, and nothing changes without his yes. Sizes are taken as known, and Jackson's flag was never tested against anyone's words.
+
+| Made-up truth (`tries`: 100 deals, 47% of trips look cold and calm) | Holding out by the flag, Alta | Clear of 0 | First cold and calm ones | Offered |
+|---|---|---|---|---|
+| The flag is worthless (47% of days good either way) | +0.03 | 2% | -0.39 | 3% |
+| 56% of days good against 40% (about §34's 75 and 46% of storms, turned into days) | +0.25 | 11% | +0.02 | 30% |
+| 65% against 33% | +0.62 | 32% | +0.45 | 85% |
+
+So "not offered" is the likelier answer even if the flag is as good as §34 saw, and it won't mean the flag is worthless.
 
 ## 39. Can the Total snow map itself be corrected across the West? (rules fixed Dec 26 2026, revised the same night after review, before any corrected number was set beside a report or a test winter's gauge)
 **Done Dec 26: no** (scored once at 5bc346d; 17 of 18 marks met, `research/backtest.md`, "Can the Total snow map itself be corrected across the West?"). The rules below are as they stood before the score.
@@ -3549,4 +3572,5 @@ So if reports are like the gauge's level, Alta's answer should show; if they are
 31. Done Dec 26: §40's run of §35's chase plans in good ski days (`research/backtest.md`, "Does holding out for a bigger storm get better skiing?"): "Not shown"; knowing how a storm will ski would be worth far more than holding out for size (clearly at Alta, not at Jackson). Whether a forecast can say so waits for the test of §34's lead.
 32. Done Dec 26: §39's one try at correcting the Total snow map itself across the West (`research/backtest.md`, "Can the Total snow map itself be corrected across the West?"): missed one mark of 18, so no; plain Kuchera beats plain Utah on this model at all ten resorts. Its proposal waits for Aybars.
 33. Done Dec 26: §41's test of where our snow number starts at Alta and Jackson (`research/backtest.md`, "Where our snow number starts"): "Keep today's start" at both; the chart's corrected inches run high in warm storms at Alta (`IMPROVE.md`).
-34. Done Dec 26: §42's check of the 15-day chart's ranges at Utah's level (`research/backtest.md`, "The 15-day chart's ranges at Utah's level"): worse at Alta, where they hold as they are; a little better at Jackson, where they run low either way.
+34. Done Dec 26: §40's question 4, the chase plans on the cold-and-calm flag (`research/backtest.md`, "Does holding out for a bigger storm get better skiing?", part 4): ahead at Alta, level at Jackson, on the winters the flag came from. It met the line, so it is offered (part 4, "The offer"); the advice is to leave the sentence as it is, on a check made after the reading: waiting alone, flag ignored, did as well at Alta. That lead is next (`TODO.md`).
+35. Done Dec 26: §42's check of the 15-day chart's ranges at Utah's level (`research/backtest.md`, "The 15-day chart's ranges at Utah's level"): worse at Alta, where they hold as they are; a little better at Jackson, where they run low either way.
