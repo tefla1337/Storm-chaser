@@ -7,7 +7,7 @@ Usage:
     jackson_bowl.py counts DATA RUNS            windows, and how far apart the levels are: opens no report beside a forecast
     jackson_bowl.py trial  DATA RUNS            how often each reading comes up on invented reports
     jackson_bowl.py score  DATA RUNS OUT.md --reviewed
-    jackson_bowl.py after  DATA RUNS OUT.md --reviewed     written after the result, no reading: storm totals by temperature
+    jackson_bowl.py after  DATA RUNS OUT.md --reviewed     written after the result, no reading: storm totals by temperature, and one morning's odds
     jackson_bowl.py headline DATA RUNS REPORTS OUT.md --reviewed     the same ranges beside the resort's own headline; REPORTS: private/resort_daily_snow_wy_ut.csv, read where it is; writes shares and counts only
 
 DATA is a research-data checkout with our-start/, our-start/far/, backtest/obs/, rendezvous-bowl/, ensembles/daily/, blend/asnow/, west-snow/. RUNS is a runs-<season> checkout with utah/<name>-fam.
@@ -387,16 +387,16 @@ def average_rows(rows, have, levels, by=None):
     return L
 
 
-def odds(rows, have, level, view="three mornings, first due 10 to 12"):
-    """The share of members with a big storm against how often it came, for the page's note."""
+def odds(rows, have, level, view="three mornings, first due 10 to 12", big=cl.BIG):
+    """The share of members with that much snow against how often it came, for the page's note."""
     ws = all_windows(rows, have, view)
-    r = cl.read(ws, level)
-    L = [f"| Members with {cl.BIG}\"+ in three mornings, first due 10 to 12 | Windows | It came |", "|---|---|---|"]
+    r = {"said": np.array([np.mean([(x >= big).mean() for x in w[2][level].values()]) for w in ws]), "y": np.array([w[1] for w in ws])}
+    L = [f"| Members with {big}\"+ in {view} | Windows | It came |", "|---|---|---|"]
     for a, b in ((0, .1), (.1, .25), (.25, .4), (.4, .6), (.6, 1.01)):
         q = (r["said"] >= a) & (r["said"] < b)
         if q.any():
-            L.append(f"| {pct(a)} to {pct(min(b, 1))}, average {pct(r['said'][q].mean())} | {q.sum()} | {pct((r['y'][q] >= cl.BIG).mean())} |")
-    return L + [f"| All | {len(ws)} | {pct((r['y'] >= cl.BIG).mean())} |"]
+            L.append(f"| {pct(a)} to {pct(min(b, 1))}, average {pct(r['said'][q].mean())} | {q.sum()} | {pct((r['y'][q] >= big).mean())} |")
+    return L + [f"| All | {len(ws)} | {pct((r['y'] >= big).mean())} |"]
 
 
 def all_windows(rows, have, view):
@@ -459,6 +459,8 @@ def after(data, runs_):
         k = (temp >= a) & (temp < b)
         s, y = v[k, :-1], v[k, -1:]
         L.append(f"| {name} | {k.sum()} / {len(p15.Draws([x[0].day for x, z in zip(q, k) if z], n=1).blocks)} | {' / '.join(f'{x:.2f}' for x in s.sum(0) / y.sum())} | {' / '.join(map(pct, (y > s).mean(0)))} | {' / '.join(f'{x:.2f}' for x in np.abs(s - y).mean(0))}\" |")
+    for k in ("gauge", "bowl"):
+        L += ["", f"One morning's odds at {NAMES[k]} level:", "", *odds(rows, have, k, "one morning, 10 to 14", 3)]
     return "\n".join(L) + "\n"
 
 
