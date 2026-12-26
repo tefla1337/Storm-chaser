@@ -158,7 +158,5 @@ item when it's done (CLAUDE.md, "One home per fact").
 - Email to the avalanche center asking for Rendezvous Bowl water, the 24-hour clock and whether the archive
   and the 5AM sheet are one series: sent by Aybars the evening of Dec 20 MT; waiting on the center's reply. When
   it comes, file the answers where they belong (`playbook/sites/`, `research/PLAN.md` §2) and delete this line.
-- The 15-day chart's Jackson factor, 1.23 times today's, and whether our Jackson call starts from the same numbers outside warm
-  storms (`research/backtest.md`, "The 15-day chart at Jackson, raised to Rendezvous Bowl"): his card, Dec 26. The change has its own pull request.
 - Long range (weeks 2–4): low priority, after the build hold; lightest version first, a "Beyond 10 days"
   section in the weekly season note.
