@@ -4094,3 +4094,51 @@ The two mistakes cancel: a rise overshoots, and the grid runs dry at these gauge
 **What would reopen it:** a winter of 50r1 runs on this page's rules, or a map that corrects the grid for its dryness, since then a rise would overshoot.
 
 Tables, the runs' hourly water, coverage and the check against ECMWF's own files: `research-data`, `newest-run/`. Scripts: `pipeline/run_archive.py`, `pipeline/run_score.py`.
+
+## Does the Total snow map read low at the Colorado resorts? (PLAN §33; Dec 26 2026)
+
+**For Aybars: yes, at all four, in both winters.** When the European run on that map showed a storm (3"+ in five days), this is what the resorts went on to report, against the map's inches at Utah's ratio:
+
+| Resort | Reported, for each 10" on the map | 95% range | 2024-25 / 2025-26 | Label |
+|---|---|---|---|---|
+| **Winter Park** | **17.5"** | 15 to 20 | 19 / 16 | Reads low |
+| **Copper** | **16"** | 14 to 18 | 19 / 14 | Reads low |
+| **Steamboat, mid-mountain** | **13.5"** | 12 to 15 | 14 / 13 | Reads low |
+| **A-Basin** | **13"** | 10.5 to 15 | 14 / 12 | Reads low |
+
+Each passed the line for a raise: with the factor from the other winter, the squared miss fell. So the factors are 1.75, 1.60, 1.35 and 1.30. A raise puts the average right. **It doesn't make one storm much surer:** a five-day total still missed by about 3.5 to 5.5" on average once corrected.
+
+**Detail** (302 runs, 00z; map and reports on the same mornings)
+
+| Resort | Storm R: each winter, both | Whole-season R: each winter, both (95%) | Squared miss as it is, then with the other winter's factor: 2024-25; 2025-26 | Average miss, the same | Mornings 6 to 10: R each winter |
+|---|---|---|---|---|---|
+| Copper | 1.89 / 1.39, 1.62 | 1.88 / 1.67, 1.77 (1.55 to 1.98) | 9.3" to 7.2"; 5.3" to **6.2"** | 6.9" to 5.3"; 3.7" to **4.8"** | 1.64 / 1.50 |
+| A-Basin | 1.43 / 1.16, 1.28 | 1.45 / 1.44, 1.45 (1.22 to 1.65) | 6.3" to 5.6"; 4.6" to **4.9"** | 4.6" to 4.1"; 3.5" to **4.1"** | 1.32 / 1.27 |
+| Winter Park | 1.91 / 1.61, 1.75 | 2.00 / 1.95, 1.97 (1.72 to 2.22) | 10.9" to 8.2"; 5.2" to 4.6" | 7.6" to 5.4"; 4.1" to 3.7" | 1.73 / 1.67 |
+| Steamboat | 1.39 / 1.30, 1.35 | 1.46 / 1.35, 1.41 (1.26 to 1.55) | 6.8" to 5.6"; 5.1" to 4.7" | 4.7" to 3.9"; 4.2" to 3.6" | 1.28 / 1.17 |
+
+- **The bold misses are the weak spot.** At Copper and A-Basin the first winter's factor was too big for the second, and made that winter worse. The line in §33 adds both winters up, and there the raise still wins.
+- **Past five days** the factor also lands nearer at Winter Park, Copper and A-Basin (mornings 6 to 10). At Steamboat it overshot in 2025-26 (1.35 against 1.17), just enough to fail, so there it stops at hour 132.
+- **The dates hold.** The run matched the reports best on their own date in every winter (0.74 to 0.86, against 0.31 or less a day off). That settles, for these four, that a report's date is the morning it was posted.
+- **Missing mornings are no worry:** none at Copper and Winter Park, 1 to 3 a winter at A-Basin, 7 and 15 of 153 at Steamboat. §33 expected a third.
+
+**Beside, no verdict**
+- **This fall, on the model version now live** (50r1, reports to Dec 15): Storm R 1.31 at Copper, 1.32 at A-Basin, 1.54 at Winter Park, 1.61 at Steamboat. Low at all four again; one month.
+- **Kuchera's ratio, the map's other button, runs closer here:** Storm R 1.39 / 1.03 at Copper, 1.02 / 0.81 at A-Basin, 1.45 / 1.26 at Winter Park, 1.00 / 0.93 at Steamboat. It makes more snow of each inch of water, which hides the short water. It isn't a better ratio for that.
+- R changes little with the day ahead, 1 to 5 (day 5 a bit higher), or from December to March alone. On runs of 6"+ it is about the same as on all storm runs (1.90 / 1.32, 1.44 / 1.18, 1.84 / 1.45, 1.40 / 1.27).
+
+*After the look, a description only:*
+- **By size** (both winters; the factors come from these same storms, so this flatters them). Five-day totals the corrected table would have called 6 to 12", 12 to 20" and 20"+, as corrected / as reported: Copper 8.5/9.2", 15.5/15.8", 23.8/27.0"; A-Basin 8.5/8.6", 15.1/16.2", 24.6/23.5"; Winter Park 8.8/9.6", 15.2/14.5", 25.8/27.2"; Steamboat 9.0/10.0", 15.4/15.4", 24.2/22.7". So one factor does for small and big storms alike.
+- **Where the shortfall comes from,** at the two resorts with a gauge close by. The gauge caught 1.32 and 1.28 times the map's snow water at Copper, 1.47 and 1.17 times at A-Basin. The reports made 19.5 and 17.0" of each inch of gauge water at Copper, 13.0 and 14.1" at A-Basin; the map makes 12 to 14". So at A-Basin it is nearly all water. At Copper about half is water; the other half is more inches from each inch of it, likely because the stake sits 750 ft above that gauge.
+- **This fall, corrected with these factors,** storm runs averaged 9.1" at Copper (7.5" reported), 8.8" at A-Basin (8.9"), 12.1" at Winter Park (10.7") and 8.5" at Steamboat (10.1"). As drawn: 5.7", 6.8", 6.9" and 6.3". The averages came closer at all four; the average miss of a single run changed little (2.2" to 2.5", 3.6" to 3.7", 3.9" to 3.8", 4.7" to 3.9").
+
+**What could still be wrong**
+- **Two winters, on last season's model version.** Copper's two differ most (1.89 and 1.39), so its 1.60 could be a fifth off either way in a given winter.
+- **Steamboat is its mid-mountain number;** the map's row is the summit stake, which usually gets more. So 1.35 is a floor there.
+- The factor is for these four stakes, not for the map's colors around them, and not for Vail, Loveland or anywhere else. Days past 10 weren't tested.
+- The runs' temperatures here are nearly right, where the map's are a forecast. On five runs of this fall that made no difference to five days (within 3%), and the map ran 5 to 12% higher after that, which the test allows for.
+
+**What follows (a proposal; how the app looks is Aybars's call):** the table under the Total snow map gives "About X" at Copper, A-Basin and Winter Park through the run, and at Steamboat to hour 132 as a mid-mountain number, beside the numbers as they come. The words "Colorado runs low too, by a fifth to a half at the four gauges" give way to these.
+**What would take it off again:** the same reading on this winter's 50r1 runs after Apr 15 2027, at any resort that no longer reads low over the season.
+
+Tables, the runs' snow water and ratios, the check against the map's own code: `research-data`, `single-run-snow/`. Script: `research/single_run_snow.py`.

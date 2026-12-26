@@ -2963,6 +2963,7 @@ The guard's line is fitted by squares and scored by plain miss, the usual shortc
 all alike read "about the same", swapping sides flips the sign, a factor never uses its own winter, a storm's vote never looks ahead. (3) These rules and both scripts reviewed; then one run and one reading in `research/backtest.md`. One PR.
 
 ## 33. Does the Total snow map read low at Copper, A-Basin, Winter Park and Steamboat? (rules fixed Dec 26 2026, revised the same day after review, before any of these snow amounts was set beside a resort's report)
+**Done Dec 26: reads low at all four, and the factor helps at all four** (scored once at 90598cc; `research/backtest.md`, "Does the Total snow map read low at the Colorado resorts?"). The rules below are as they stood before the score.
 
 **Why.** The app's Total snow map draws the European (ECMWF) single run as it comes. Its table gives Alta and Jackson a corrected number too; its words say Colorado runs low by a fifth to a half "at the four gauges we checked" and that nothing is raised there.
 That was water at gauges, two of them well off the resort, and never inches of snow. **Gate:** whether a Colorado row of that table gets a corrected number, and what the words under it say. It is read for Colorado day trips.
@@ -3059,4 +3060,4 @@ A first set of lines (plain average miss, a wider bar, an "about right" label) w
 23. Done Dec 25: §30's measure of how much snow a warm, wet storm makes at Alta (`research/backtest.md`, "How much snow a warm, wet storm makes at Alta"); a note for the Alta site file, a trial card tried in a dry run and dropped (PR 237).
 24. Added Dec 25: §31's rules for the Jan 3 short-range review; read that day (`TODO.md`).
 25. Done Dec 26: §32's test of the newest European run against the average of the last three (`research/backtest.md`, "Is the newest European run closer than the average of the last three?"); no rule came of it.
-26. Added Dec 26: §33's test of the Total snow map's inches at four Colorado resorts (rules reviewed first, then the reading).
+26. Done Dec 26: §33's test of the Total snow map's inches at four Colorado resorts (`research/backtest.md`, "Does the Total snow map read low at the Colorado resorts?"); its proposal waits for Aybars.
