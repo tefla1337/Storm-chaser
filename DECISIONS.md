@@ -14,6 +14,7 @@ without new evidence, and name the line you're challenging when you do.
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
 ## 2026-12-25
+- Merged PR 255: once a storm is under way, the app's day boxes show only what the reports don't hold yet, never more than our total less what is reported (decision card, "Yes, merge it"). The call, range and odds are unchanged. → `pipeline/day_split.py` `left()`
 - Merged PR 247: every open Tier 1 or 2 trip argues the case for and the case against, then what I'd do, at both updates. Written as talk, no bold openers ("fairly unnaturally"; he wants it "more conversationally and normally"). → `pipeline/SCAN.md`, "The case for and against"
 - At WATCH or higher for a Utah or Jackson trip, updates get one sentence: what past winters held out for on that date with the chases left, and how many 20"+ trips usually remain (decision card, "Yes, as one sentence"). A number to talk with; GO rules don't change. → `research/backtest.md`, "When is a storm good enough to spend a chase on?", part 7; the wording is a job in `TODO.md`
 - Real 3D cliff faces go live on the Jackson and Alta/Snowbird storm maps, for computers only ("Yes to both mountains"). Aybars also asked what else could raise texture, realism and light on a computer; test copies first. → `storm-maps` branch, `make/look/cliffs/`
