@@ -668,3 +668,6 @@ h4 { font: 600 18px/1.25 var(--face); margin: 0 0 4px; }
 .num b:has(+ .more), .sr.lite .num b:has(+ .more) { min-width: 0; }
 .num .more { margin-left: -4px; font-size: 17px; font-weight: 600; }
 .sr .cap small { display: block; font-size: 13px; font-weight: 400; }
+.trees { margin: 18px 0; }
+.trees h3 { font-size: 22px; margin: 0 0 6px; }
+.trees ul { margin: 0; padding-left: 18px; max-width: 80ch; line-height: 1.5; }

@@ -419,7 +419,7 @@ const snowKey = () =>
 /* ---- the next ski day and the week (app_days.py) ---- */
 const minus = (x) => String(x).replace("-", "−"),
   cap = (s) => s.charAt(0).toUpperCase() + s.slice(1),
-  TAG = { nice: "Nice", ok: "OK", rough: "Rough" },
+  TAG = { great: "Great", good: "Good", nice: "Good", ok: "OK", rough: "Rough" },
   dayName = (s) => fmt(day(s), { weekday: "long", month: "short", day: "numeric" }),
   /* "0–1"": the lowest and highest of the models that have every hour of a window; null when none does. */
   spread = (v) => {
@@ -508,7 +508,7 @@ function nextDay(list) {
       wet ||= !dry;
       return `<div class="nx"><h3>${esc(s.name)}</h3>${dry ? `<p class="both">${snow(NONE, "Dry")}</p>` : `<p>${snow(since.is, "None")}${small(since.is !== NONE && since.note, total)}</p><p>${snow(lifts.is, "None")}${small(lifts.is !== NONE && lifts.note)}</p>`}<div class="wx">${
         w
-          ? `<span class="tag ${w.tag}">${TAG[w.tag]}</span><span>${esc(cap(w.why.join(", ")))}</span><small>${minus(w.lo)} to ${minus(w.hi)}°, feels ${minus(w.feel)}° midday, gusts ${w.gust} mph</small>`
+          ? `<span class="tag ${w.tag}">${TAG[w.tag]}</span><span>${esc(cap(w.why.join(", ")))}</span><small>${minus(w.lo)} to ${minus(w.hi)}°, feels ${minus(w.feel)}° midday, gusts ${w.gust} mph${w.ski ? `. ${esc(w.ski)}` : ""}</small>`
           : `<small>No full NWS forecast for this day.</small>`
       }</div><div class="sun">${lightHours(w?.light)}</div></div>`;
     })
@@ -600,15 +600,29 @@ function week(list) {
             if (!w) return `<span class="cell">–</span>`;
             const got = D.sites[c].fell.days.find((x) => x.d === d)?.in,
               next = coming(c, d),
-              n = got ?? next?.v;
-            return `<span class="cell ${w.tag}" tabindex="0" data-tip="${esc(`<b>${esc(D.sites[c].name)}, ${wd(d)} ${md(d)}</b>${minus(w.lo)} to ${minus(w.hi)}°, feels ${minus(w.feel)}° midday<br>Gusts ${w.gust} mph<br>Cloud ${w.sky}%${n == null ? "" : `<br>On the morning report: ${got == null ? `${amount(n)} (${next.src === "ours" ? "our number" : "NBM"})` : `${g(got)}"`}`}`)}"><b>${TAG[w.tag]}</b><small>${esc(w.why.join(", "))}</small>${n >= 1 ? `<em>${Math.round(n)}" new</em>` : ""}</span>`;
+              n = got ?? w.new?.in ?? next?.v,
+              from = w.new ? w.new.from : next?.src;
+            return `<span class="cell ${w.tag}" tabindex="0" data-tip="${esc(`<b>${esc(D.sites[c].name)}, ${wd(d)} ${md(d)}</b>${minus(w.lo)} to ${minus(w.hi)}°, feels ${minus(w.feel)}° midday<br>Gusts ${w.gust} mph<br>Cloud ${w.sky}%${n == null ? "" : `<br>On the morning report: ${got == null ? `${amount(n)} (${from === "ours" ? "our number" : "NBM"})` : `${g(got)}"`}`}`)}"><b>${TAG[w.tag]}</b><small>${esc(w.why.join(", "))}</small>${n >= 1 && !w.why.some((x) => x.includes('" new')) ? `<em>${Math.round(n)}" new</em>` : ""}</span>`;
           })
           .join("")}`,
     )
-    .join("")}</div></div>`;
+    .join("")}</div></div>${whereTo(list)}`;
+}
+/* Powder days with flat light or wind: what to ski, one line for the days a place says the same thing. */
+function whereTo(list) {
+  const lines = [];
+  for (const c of list)
+    for (const x of (D.sites[c].days || []).filter((x) => x.ski)) {
+      const same = lines.find((y) => y.c === c && y.ski === x.ski);
+      if (same) same.days.push(x.d);
+      else lines.push({ c, days: [x.d], ski: x.ski });
+    }
+  lines.sort((a, b) => a.days[0].localeCompare(b.days[0]));
+  return lines.length ? `<div class="trees"><h3>Powder days that need the trees</h3><ul>${lines.map((x) => `<li><b>${esc(D.sites[x.c].name)}, ${listed(x.days.map((d) => `${wd(d)} ${md(d)}`))}.</b> ${esc(x.ski)}</li>`).join("")}</ul></div>` : "";
 }
 const weekNote = () =>
-  `<p class="small">From the National Weather Service forecast for each mountain. Nice: some sun, gusts under 30 mph, feels 5° or warmer. Rough: gusts of 45 or more, feels −18° or colder, rain, or flat light with wind or cold. ${D.runs.light ? "Light comes from the direct sun in the HRRR model for the first day or two; after that, " : ""}"${D.runs.light ? "f" : "F"}lat light likely" is our reading of the cloud and snow forecast. New snow doesn't count toward the word; 1" or more on the morning report is written under it: our number, or NBM's where we have none. Past the third day, treat it as a first look.</p>`;
+  `<p class="small">How good the skiing should be if you're there. Deep new snow counts first; with less than 6" the weather decides. Past the third day it's a first look.</p>
+  <details class="why"><summary>How a day gets its word</summary><p>With 6" or more of new snow by 11 am, or 10" on two reports together, a day starts at Great. It drops a step for each of these: flat light, gusts of 35 mph or more, a feel of 0° or colder, and heavy snow. Gusts of 45 or a feel of −18° cost two steps, and then OK is the best it can do. Ten inches or more that isn't heavy earns one step back and keeps the day at OK or better, but only a day with no trouble is Great.</p><p>With less snow, Good means some sun, gusts under 30 and a feel of 5° or warmer. Rough means gusts of 45, a feel of −18°, or flat light together with wind or cold. Rain is Rough whatever fell.</p><p>On 95 past days with a write-up, Great was the only word that clearly held up, so don't read much into Good against OK. It can't see a thin base, a closed lift or snow the wind has moved.</p><p>The weather is the National Weather Service's for each mountain.${D.runs.light ? " For the first day or two the light comes from HRRR's direct sun; after that it's our reading of the clouds." : " The light is our reading of the clouds."} The inches are the morning report's once it's in, then our number, then NBM's.</p></details>`;
 const written = () => {
   const at = OLD?.at || D.updates?.at, // an early check is saved too, but it leaves the words as they were
     from = D.written || D.brief.day;
