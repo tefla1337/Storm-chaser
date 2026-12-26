@@ -47,7 +47,7 @@ WINDY, VERY_WINDY, COLD, BITTER, FALLING = 35, 45, 0, -18, 0.1
 SWITCH_H, AHEAD = 11, 7
 ROUTES = {
     "colorado": {"name": "I-70 and US-40 from Denver", "status": ["COtrip", "https://www.cotrip.org"],
-                 "points": {"Floyd Hill": (39.72, -105.43), "Eisenhower Tunnel": (39.68, -105.92), "Vail Pass": (39.53, -106.22),
+                 "points": {"Floyd Hill": (39.7209, -105.4101), "Eisenhower Tunnel": (39.68, -105.92), "Vail Pass": (39.53, -106.22),
                             "Berthoud Pass": (39.80, -105.78), "Rabbit Ears Pass": (40.38, -106.61)}},
     "utah": {"name": "Little Cottonwood Canyon (SR-210)", "status": ["UDOT Cottonwood Canyons", "https://cottonwoodcanyons.udot.utah.gov/road-information/#traffic-info"],
              "points": {"the canyon": (40.57, -111.71)}},

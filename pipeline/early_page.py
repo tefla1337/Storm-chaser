@@ -147,15 +147,24 @@ def alert(x, now):
     more = None
     if m and num(m[3]) and (not m[4] or num(m[4])):
         more = (("up to " if m[2] else "") + num(m[3]) + (f"–{num(m[4])}" if m[4] else "") + '"' + (" more" if (m[1] or "").lower().startswith("add") else ""))
-    return {"what": what, "where": ", ".join([p for p in x["on"] if p in WAY] + [SLUG[c] for c in x["at"] if c in SLUG]), "more": more}
+    return {"what": what, "where": ", ".join([p for p in WAY if p in x["on"]] + [SLUG[c] for c in ec.I70 if c in x["at"]]), "more": more}
 
 
-def alerts(d, now, live):
+def alerts(d, now, live, get=ec.days.get_alerts):
     if not live:
         raise RuntimeError("a past morning's can't be read back")
-    rows, gaps, _ = ec.alert_rows({"colorado": list(ec.I70)}, now)
-    end = dt.datetime.combine(now.astimezone(MT).date(), dt.time(18), MT)
-    return {"list": [y for x in rows if ad.when(x["from"]) < end and (y := alert(x, now))["where"]], "gaps": gaps}
+    # alert_rows() makes one row of an event and its times. Zones that share them can have their own amounts, so here the zone's text is part of the event
+    apart = lambda *at: [p | {"event": f"{p['event']}\0{p.get('description') or ''}"} for p in get(*at)]  # noqa: E731
+    rows, gaps, _ = ec.alert_rows({"colorado": list(ec.I70)}, now, apart)
+    end, same = dt.datetime.combine(now.astimezone(MT).date(), dt.time(18), MT), {}
+    for x in rows:
+        if ad.when(x["from"]) < end:
+            x["event"] = x["event"].split("\0")[0]
+            y = alert(x, now)
+            old = same.setdefault((y["what"], y["more"]), x)
+            if old is not x:
+                old["on"], old["at"] = old["on"] + x["on"], old["at"] + x["at"]
+    return {"list": [y for x in same.values() if (y := alert(x, now))["where"]], "gaps": gaps}
 
 
 def avalanche(d, now, live):
