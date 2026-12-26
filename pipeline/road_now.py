@@ -13,13 +13,13 @@ LEVELS    snow: the state's words say snow packed, icy or snow on the road witho
 READING COTRIP (two to four minutes; tried at noon Dec 24 2026 and before dawn Dec 25, dry, and Dec 26, snowing)
   1. Browser at 1200 x 1600. Open https://www.cotrip.org/?layers=road_conditions&view=list , close the welcome box if it shows, click Road Conditions (it can open on Closures), type "I-70" in "Search List...", wait 3 s, read the page's text. That also
      lists US 40 over Berthoud Pass and US 6 over Loveland Pass, which name I-70. Then the Closures button, the same way.
-  2. The Cameras button, then collapse the left panel: 24 pictures fit one screenshot. In the dark only these showed the road, on both nights. Search and use:
-       "I-70 MP 27"  denver 274.10, or 274.75         "I-70 MP 26"  golden 263.50, or 265.70          "I-70 MP 24"  floyd 247.10, or 246.40
+  2. The Cameras button, then collapse the left panel: 24 pictures fit one screenshot. In the dark use these; each showed the road on both nights. Search:
+       "I-70 MP 27"  denver 274.10, or 274.75         "I-70 MP 26"  golden 263.50, or 265.70          "I-70 MP 24"  floyd 247.10
        "I-70 MP 23"  empire 233.30                    "I-70 MP 21"  herman 217.85, eisenhower 213.45  "I-70 MP 20"  silverthorne 205.75
      Lane lines showing: bare road, clear. A white road with wheel tracks and no lines: snow. Damp and black ice can't be told apart from dry; where the state's words are worse, they stand.
      Too dark or unclear at 4 am, so left out until daylight: Idaho Springs, Georgetown, the climb west of the tunnel, Frisco, Copper, Winter Park, Loveland Pass. Most have a pavement sensor,
      and the state's list covers them all. No camera at all: the top of Berthoud Pass, Keystone, A-Basin. In daylight also search "I-70 MP 22", "I-70 MP 19", "US 40 MP 2" and "US 6 MP 226".
-  3. The list of pictures gives no times. To see one's, open it from the list, not by its link, and no more than two in one browser call (three ran past its 50 seconds).
+  3. The list of pictures gives no times. Open the tunnel's, or another that decides the drive, to see that it is from this hour: open it from the list, not by its link, and no more than two in one browser call (three ran past its 50 seconds).
 HOW THE DARK PICTURES DID  Dec 26 2026, 3:20 am, light snow: "snow" at Herman Gulch and the tunnel, where the state's list, three minutes old, said wet with icy spots. The pavement sensors an hour
   before said Snow at Herman Gulch and Ice west of the tunnel; of the five spots called bare they said Dry at Denver, Golden and Empire and Moist at Silverthorne; Floyd Hill has none. One night, light snow, small pictures: a start, not a record.
 """
