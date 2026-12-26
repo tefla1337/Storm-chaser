@@ -306,6 +306,45 @@ def test_origin_rebuild_reads_flow_and_the_season_archive():
     assert sorted(seen) == [(DEC21, "nws", "flow"), (DEC21, "nws", "runs-2026-27")]
 
 
+def test_pieced_keeps_a_begun_step_from_the_last_grid_issued_before_it():
+    """Report morning Dec 22: steps 12Z, 18Z, 00Z, 06Z. The evening grid has lost the first and cut the second short."""
+    early = snap("202612211117", grid("2026-12-21T06:00", [9, 3.0, 2.0, 1.0, 0.5], "2026-12-21T11:00:00+00:00"))
+    inside = snap("202612211417", grid("2026-12-21T12:00", [0.7, 2.2, 1.2, 0.6], "2026-12-21T14:00:00+00:00"))
+    late = snap("202612212117", grid("2026-12-21T18:00", [0.4, 4.0, 2.5], "2026-12-21T21:00:00+00:00"))
+    late2 = snap("202612212217", grid("2026-12-21T18:00", [0.4, 4.0, 2.5], "2026-12-21T21:00:00+00:00"))
+    at = lambda h, m=30: dt.datetime(2026, 12, 21, h, m, tzinfo=UTC)
+    xs, issues = n.pieced([late, early, inside, late2], "CLN", D22, at(22))
+    assert xs == [3.0, 2.2, 4.0, 2.5] and [u.hour for u in issues] == [11, 14, 21, 21], (xs, issues)
+    assert n.pieced([early, inside, late], "CLN", D22, at(15))[0] == [3.0, 2.2, 1.2, 0.6], "no grid from after `now`"
+    # a step's own start is inside it: a grid issued on the edge may already be cut
+    edge = snap("202612211217", grid("2026-12-21T12:00", [0.1, 2, 1, 0], "2026-12-21T12:00:00+00:00"))
+    assert n.pieced([early, edge], "CLN", D22, at(13))[0] == [3.0, 2, 1, 0]
+    # with one grid issued before the morning's first step it is that grid's plain sum, as pick() has it
+    assert n.pieced([early], "CLN", D22, at(12))[0] == n.pick([early], "CLN", D22, D22, at(12))[2] == [3.0, 2.0, 1.0, 0.5]
+
+
+def test_pieced_gives_no_number_rather_than_a_low_or_an_old_one():
+    def why(snaps, now, day=D22):
+        try:
+            return n.pieced(snaps, "CLN", day, now)
+        except ValueError as e:
+            return str(e)
+    now = dt.datetime(2026, 12, 21, 22, 30, tzinfo=UTC)
+    late = snap("202612212117", grid("2026-12-21T12:00", [0.4, 1, 4, 2.5], "2026-12-21T17:00:00+00:00"))
+    assert why([late], now) == "no current grid issued before Mon 12/21 05:00 MT holds the 6 h from then"
+    blank = snap("202612211117", grid("2026-12-21T12:00", [None, 1, 1, 1], "2026-12-21T11:00:00+00:00"))
+    assert "05:00 MT holds" in why([late, blank], now)
+    old = snap("202612202017", grid("2026-12-20T18:00", [5] * 9, "2026-12-20T20:30:00+00:00"))        # 15.5 h before 12Z
+    assert "05:00 MT holds" in why([late, old], now)
+    fine = snap("202612202117", grid("2026-12-20T18:00", [5] * 9, "2026-12-20T21:30:00+00:00"))       # 14.5 h before 12Z, a day old by now
+    assert why([late, fine], now)[0] == [5, 1, 4, 2.5]
+    night = snap("202612210517", grid("2026-12-21T00:00", [5] * 9, "2026-12-21T05:00:00+00:00"))      # 17.5 h old by now
+    assert "17:00 MT holds" in why([night], now), "a step still to come needs a grid that is current now"
+    moved = snap("202612202117", {**fine[1]["sites"]["CLN"], "point": {"lat": 1.0, "lon": 2.0}})
+    assert isinstance(why([late, moved], now), str), "never two points in one sum"
+    assert why([], now) == "no stored grid for this site"
+
+
 if __name__ == "__main__":
     fails = 0
     for name, f in sorted(globals().items()):
