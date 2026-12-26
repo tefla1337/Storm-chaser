@@ -767,7 +767,7 @@ def test_real_dec_21():
 
 # ------------------------------------------------------------------ an update with no brief (brief_check.py, "WITHOUT A BRIEF")
 S, V, G = "live/states.md", "live/overview.md", "live/updates/"
-BOTH_CASES = " **The case for:** Cold. **The case against:** Warm."
+TALK = "\n\n  I'd keep it penciled in. Cold.\n\n  Warm at home."
 WORDS = f"""# State detail
 ## Colorado (2026-12-28)
 ### Next ski day (Tue 12/29)
@@ -799,7 +799,7 @@ NBM.
 
 ## Wyoming (2026-12-28)
 ### Ahead
-- **Jan 2–3 · Jackson (Tier 2): WATCH.** Well under the 18–20" a trip needs so far.{BOTH_CASES}
+- **Jan 2–3 · Jackson (Tier 2): WATCH.** Well under the 18–20" a trip needs so far.{TALK}
 ### Why
 - **Still open.**
 ### Skiing
@@ -965,13 +965,15 @@ def test_what_would_make_it_a_go_is_no_go():
     flip, head = "It flips to GO if the colder air comes a day early at Alta, or in Colorado.", "**Jan 2–3 · Jackson (Tier 2): WATCH.**"
     for files, pm in ((Q, False), (QPM, True)):
         ask = lambda *edits: nobrief(files, *edits, pm=pm)  # noqa: E731
-        for old, new in ((BOTH_CASES, f"{BOTH_CASES} **In your shoes:** wait. {flip}"), (BOTH_CASES, f" **In your shoes:** {flip}{BOTH_CASES}"), (head, f"{head} {flip}"),
-                         ("Cold.", f"Cold. {flip}"), ("Warm.", f"Warm. {flip}"), (BOTH_CASES, f"{BOTH_CASES} **In your shoes:** wait. GO if the colder air comes early.")):
+        for old, new in ((TALK, f"{TALK} {flip}"), ("in. Cold.", f"in. {flip} Cold."), (head, f"{head} {flip}"), (TALK, f"{TALK}\n\n  GO if the colder air comes early.")):
             assert ask((S, old, new)) == [], new
         out = ask((S, head, head.replace("WATCH", "GO")))      # a GO in the head, before its row is there
         assert sum("GO in Jackson: no" in x for x in out) == 2 and any("says GO for Jackson" in x for x in out), out
         out = ask((S, head, f"{head} This one is a GO."))                                                        # said outright in the words: a second call, by hand, and no line asked for
         assert len(out) == 1 and "CHECK BY HAND" in out[0] and "needs one call" in out[0], out
+        out = ask((S, "I'd keep it penciled in.", "I'd go: this one is a GO."))                                  # or where the paragraphs say where we stand
+        assert len(out) == 1 and "CHECK BY HAND" in out[0] and "needs one call" in out[0], out
+        assert ask((S, "Warm at home.", "Warm at home, and Steamboat is a GO.")) == [], "another storm's call, further down"
 
 
 def test_no_brief_after_the_lifts_close():
@@ -1099,7 +1101,7 @@ def near(bullet, day="2026-12-25", pm=False, log="", cases=False, rows=""):
         c = bc.Updates(t, day, pm, now=mt(day, "18:00"))
         c.radar_calls()
         c.near_windows()
-        c.both_sides() if cases else None
+        c.open_trips() if cases else None
         c.left_open()
         return c.out
 
@@ -1140,11 +1142,11 @@ def test_near_trip_window_whose_words():
 def test_a_colorado_storm_on_the_trips_mornings_is_named():
     row = lambda site="STORM", ml=6, a="2027-01-11", b="2027-01-12", issued="2026-12-27", source="system": (  # noqa: E731
         f"{issued},{site},2027-01-10,2027-01-11,{ml},{source},,1,20,{a},{b},{M},m/scan\n")
-    bullet = "- **Jan 9–11 · {} (Tier 2): {}.** Snow. **The case for:** Deep. **The case against:** Warm{}. **In your shoes:** wait.\n"
+    bullet = "- **Jan 9–11 · {} (Tier 2): {}.** Snow.\n\n  I'd wait. Deep.\n\n  Warm{}.\n"
     ask = lambda rows, more="", day="2026-12-27", where="Alta", call="WATCH", **k: [  # noqa: E731
-        x for x in near(bullet.format(where, call, more), day, cases=True, rows=rows, **k) if "names Colorado" in x]
+        x for x in near(bullet.format(where, call, more), day, cases=True, rows=rows, **k) if "name Colorado" in x]
     out = ask(row())
-    assert len(out) == 1 and out[0].startswith('MISS: "Ahead" "Jan 9–11 · Alta (Tier 2): WATCH": neither case names Colorado, where we have 6" at Steamboat'), out
+    assert len(out) == 1 and out[0].startswith('MISS: "Ahead" "Jan 9–11 · Alta (Tier 2): WATCH": its paragraphs never name Colorado, where we have 6" at Steamboat'), out
     assert len(ask(row(), where="Jackson")) == len(ask(row(), where="Alta, or Jackson")) == len(ask(row("SMASS", 10))) == len(ask(row() + row("CABTP", 9))) == 1
     assert len(ask(row(), " and I-70 is icy")) == 1, "the road there is not the snow at home"
     for more in (", and Colorado gets a foot too", "; Steamboat has a storm of its own"):
@@ -1163,56 +1165,71 @@ def test_a_colorado_storm_on_the_trips_mornings_is_named():
     assert len(ask(gone, day="2027-01-09")) == 1 and ask(gone, day="2027-01-09", pm=True) == [], "that morning is over by 5:15 pm"
 
 
-def test_an_open_trip_window_has_both_cases():
-    for_, against = "**The case for:** Deep. ", "**The case against:** Warm, and Steamboat is a GO that holds two nights. "
-    head = "- **Jan 9–11 · Alta (Tier 2){}.** ~5\" at Alta. {}**In your shoes:** wait.\n"
-    ask = lambda call, said, day="2026-12-26", **k: [x for x in near(head.format(call, said), day, cases=True, **k) if "open Tier 1-2 window" in x]  # noqa: E731
-    log = call_row(a="2027-01-09", b="2027-01-11")
+def test_an_open_trip_is_told_in_paragraphs():
+    talk = "\n\n  I'd wait. Deep, and Steamboat is a GO that holds two nights.\n\n  Warm at home."
+    head = "- **Jan 9–11 · Alta (Tier 2){}.** ~5\" at Alta. {}Decide Monday.{}\n"
+    said = lambda call, more="", under="", day="2026-12-27", **k: near(head.format(call, more, under), day, cases=True, **k)  # noqa: E731
+    ask = lambda *x, **k: [y for y in said(*x, **k) if "open Tier 1-2 window" in y or "in its paragraphs" in y or "weighed, not printed" in y]  # noqa: E731
+    old = "**The case for:** Deep. **The case against:** Warm at home. **In your shoes:** wait. "
     for call in ("", ": WATCH", ": GO"):
-        out = ask(call, "")
-        assert len(out) == 1 and out[0].startswith('MISS: "Ahead" "Jan 9–11 · Alta (Tier 2)') and "for:**\" and no \"**The case against" in out[0], out
-        assert ask(call, for_ + against) == ask(call, against + for_, pm=True) == []
-        assert "no \"**The case against:**\"" in ask(call, for_)[0] and "for:**" not in ask(call, for_)[0]
-        assert "no \"**The case for:**\"," in ask(call, "**The case for:** " + against)[0]                 # its label, and nothing after it
-    assert ask("", "", "2026-12-25") == []                                                             # the day before the rule
-    assert ask(": SKIP", "") == ask("", "Ruled out. ") == ask("", "", "2027-01-12") == [], "a SKIP, one he ruled out, one that is over"
-    assert near(head.replace("Tier 2", "Tier 3").format("", ""), "2026-12-26", cases=True) == []
+        for more in ("", old):
+            out = ask(call, more)
+            assert len(out) == 1 and out[0].startswith('MISS: "Ahead" "Jan 9–11 · Alta (Tier 2)') and "with no paragraphs under its bullet" in out[0], out
+        assert ask(call, "", talk) == ask(call, "", talk, pm=True) == ask(call, "**Question:** free? ", talk) == ask(call, "", talk + "\n\n  **Question:** free?") == []
+        assert "with 1 paragraph under" in ask(call, "", "\n\n  One lump.")[0] and "with 6 paragraphs" in ask(call, "", "\n\n  More." * 6)[0]
+    # the day it changed: the old shape and the new one both pass, and paragraphs are held to their rules
+    for day in ("2026-12-25", "2026-12-26"):
+        assert ask(": WATCH", old, day=day, pm=True) == ask(": WATCH", "", talk, day=day, pm=True) == ask(": WATCH", day=day) == []
+        assert "in its paragraphs" in ask(": WATCH", "", talk.replace("Warm", "**Warm**"), day=day)[0]
+    for x in ("The case against: warm.", "**The case against:** Warm.", "**In your shoes: I'd wait.** Warm.", "It is **warm**.", "My take: warm.", "Parking: book it.", "- Warm.", "Here is my take right now: warm."):
+        out = ask(": WATCH", "", talk.replace("Warm at home.", x))
+        assert len(out) == 1 and out[0].startswith("MISS") and "in its paragraphs" in out[0], (x, out)
+    for x in ("It opens at 8:30 am, and I'd go.", "Alta needs a [parking reservation](https://reserve.altaparking.com), so look at 3 pm; you get it back.", "What I'd be going for is Sunday: colder snow."):
+        assert ask(": WATCH", "", talk.replace("Warm at home.", x)) == [], x
+    assert ask(": SKIP") == ask("", "Ruled out. ") == ask("", day="2027-01-12") == [], "a SKIP, one he ruled out, one that is over"
+    assert ask("", day="2027-01-11") and ask("", day="2027-01-11", pm=True) == []
+    assert near(head.replace("Tier 2", "Tier 3").format("", "", ""), "2026-12-27", cases=True) == []
     # its own call, in the bold, is what closes it: another window's call in the words changes nothing, a SKIP said only there is by hand
     assert ask(": SKIP", "New Year's stays a WATCH. ") == []
     assert ask(": WATCH", "Christmas was a SKIP. ")[0].startswith("MISS") and ask("", "SKIP for now. ")[0].startswith("CHECK BY HAND")
-    two = lambda said: [x[:4] for x in near(NEW_YEAR.replace("**In your", said + "**In your"), "2026-12-26", cases=True) if "open Tier 1-2 window" in x]  # noqa: E731
+    two = lambda said: [x[:4] for x in near(NEW_YEAR.replace("**In your", said + "**In your"), "2026-12-27", cases=True) if "open Tier 1-2 window" in x]  # noqa: E731
     assert two("I've ruled out Jackson. ") == two("You ruled Jackson out. ") == two("Ruled out Utah. ") == ["MISS"]
     assert two("Ruled out Alta and Jackson. ") == [] and ask("", "Snow is late, you've ruled it out. ") == ask("", "You ruled out Alta. ") == []
     for x in ("Not ruled out. ", "You ruled out Friday. ", "If you ruled it out, say so. "):
         assert [y[:5] for y in ask("", x)] == ["CHECK"], x
-    assert ask("", "**The case for:** Better than a SKIP, never ruled out. ")                            # another storm's call or words in a case close nothing
-    # nor do they stand for this trip's: a GO there is no call here, a lift that holds two nights no bed to hold
-    named = NEW_YEAR.replace("**In your", for_ + against + "**In your")
-    assert any(x.startswith("MISS") and "no GO, WATCH or SKIP" in x for x in near(named)), near(named)
-    assert not any("no GO, WATCH or SKIP" in x for x in near(head.format("", for_ + against.replace(" is a GO that", "")), "2027-01-04"))
-    assert near(head.format(": WATCH", for_), "2026-12-26", log=log) == []
-    other = near(head.format(": WATCH", for_ + against.replace("GO", "SKIP")), "2026-12-26")             # the calls check reads this trip's call alone
+    # another storm's GO in the paragraphs is no call here; a bed to hold in them still asks for one
+    no_call = lambda out: [x for x in out if "no GO, WATCH or SKIP" in x]  # noqa: E731
+    assert no_call(near(NEW_YEAR.rstrip().replace("**In your shoes:** ", "") + talk, "2026-12-26"))[0].startswith("MISS")
+    bed = "- **Jan 9–11 · Alta (Tier 2){}.** ~5\" at Alta." + talk + " A bed that cancels free is worth holding now.\n"
+    assert no_call(near(bed.format(""), "2027-01-04"))[0].startswith("MISS") and no_call(near(bed.format(": WATCH"), "2027-01-04")) == [] == no_call(near(bed.format(""), "2027-01-02"))
+    log = call_row(a="2027-01-09", b="2027-01-11")
+    assert said(": WATCH", "", talk, log=log) == []
+    other = said(": WATCH", "", talk.replace("GO", "SKIP"))                                             # the calls check reads this trip's call alone
     assert len(other) == 1 and other[0].startswith("MISS") and "no live/decisions.csv row says so" in other[0], other
-    # in the whole check, both updates: another storm's inches in a case are asked about, never a MISS; the same words outside one are
+    # in the whole check, both updates: another storm's inches in the paragraphs are asked about, never a MISS; the same words on the bullet's line are
     for files, pm in ((Q, False), (QPM, True)):
-        lone('no "**The case for:**" and no "**The case against:**"', (S, BOTH_CASES, ""), files=files, pm=pm)
-        lone('CHECK BY HAND: "Ahead", Jan 2–3 · Jackson (Tier 2): WATCH\'s 3" (Winter Park)', (S, "Warm.", 'Warm. Winter Park gets 3".'), files=files, pm=pm)
-        lone('MISS: "Ahead", Jan 2–3 · Jackson (Tier 2): WATCH says 3" for Winter Park', (S, BOTH_CASES, ' Winter Park gets 3".' + BOTH_CASES), files=files, pm=pm)
+        lone("with no paragraphs under its bullet", (S, TALK, ""), files=files, pm=pm)
+        lone('CHECK BY HAND: "Ahead", Jan 2–3 · Jackson (Tier 2): WATCH\'s 3" (Winter Park)', (S, "Warm at home.", 'Warm. Winter Park gets 3".'), files=files, pm=pm)
+        lone('MISS: "Ahead", Jan 2–3 · Jackson (Tier 2): WATCH says 3" for Winter Park', (S, TALK, ' Winter Park gets 3".' + TALK), files=files, pm=pm)
 
 
-def test_the_hold_out_sentence_is_not_a_stray_amount():
+def test_the_model_trip_passes_its_own_check():
+    """SCAN.md's sample trip, under a bullet with a bed and parking: no label, nothing in bold, two to five paragraphs."""
+    scan = (bc.HERE / "SCAN.md").read_text(encoding="utf-8")
+    model = re.findall(r"(?m)^> (.+)", scan[scan.index("\n**A trip**"):scan.index("### Write step 1:")])
+    park = re.search(r'For Jan 15–18: "(Alta needs .+?)" A second', scan)[1]
+    bullet = "- **Thu 12/31 – Sun 1/3 · Alta (Tier 1): WATCH.** Snow. Decide Monday 12/28." + "".join(f"\n\n  {x}" for x in [*model, park]) + "\n"
+    assert len(model) == 4 and near(bullet, "2026-12-27", cases=True, log=call_row()) == [], near(bullet, "2026-12-27", cases=True, log=call_row())
+
+
+def test_the_hold_out_sentence_is_not_printed():
     import hold_out as ho
-    said = [x.group(0) for x in re.finditer(r'With two trips left, past winters say [^.]+\.', (bc.HERE / "SCAN.md").read_text(encoding="utf-8"))]
-    assert len(said) == 2 and said[0] == said[1], said                                                 # Rarity's wording and the model trip's (SCAN.md, "The voice")
-    scan = said[0].replace('23"', '{}"')
-    says = [scan.format(n) for n in (23, 14)] + [ho.sentence(bc.dt.date(2027, 1, 2), left) for left in (1, 2, 3)]
+    says = [ho.sentence(bc.dt.date(2027, 1, 2), left) for left in (1, 2, 3)] + ['With two trips left, past winters say to wait for a forecast of about 23" in three mornings.']
     for files, pm in ((Q, False), (QPM, True)):
         for say in says:
-            assert nobrief(files, (S, "Warm.", "Warm. " + say), pm=pm) == [], say
-    for say in says:                                                                                   # any other amount beside it is still asked about, and alone
-        for more in (say + ' Ours is about 14".', say[:-1] + ', and this one brings 14".', 'It brings 14" in three mornings. ' + say):
-            out = nobrief(Q, (S, "Warm.", "Warm. " + more))
-            assert len(out) == 1 and "WATCH's 14\" (Jackson): not a most likely" in out[0], (more, out)
+            out = [x for x in nobrief(files, (S, "Warm at home.", "Warm at home. " + say), pm=pm) if x.startswith("MISS")]
+            assert len(out) == 1 and "weighed, not printed" in out[0], (say, out)
+    assert nobrief(Q, (S, "Warm at home.", "It looks colder and calmer, which skied a little better in past winters, though that could be luck. I'm holding out for colder air.")) == []
 
 
 def test_a_state_left_out_of_a_two_state_trip():

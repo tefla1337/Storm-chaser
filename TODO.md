@@ -142,7 +142,6 @@ item when it's done (CLAUDE.md, "One home per fact").
 - [ ] **Fri Apr 30 2027:** grade the 15-day chart's raised Jackson numbers at Rendezvous Bowl on this winter's saved runs (`snow15/` on `runs-2026-27`, read back at one factor): share of what fell and reports over "possible", cold and mild storms apart, the Bowl's own water beside. Rules first (`IMPROVE.md`, "Raised to Rendezvous Bowl"). No read before then.
 - [ ] **First monthly review after the Apr 30 2027 reads are done (about May 10):** let this winter's storms into the regrade of past storms and rerun it (`research/PLAN.md` §51). A deliberate edit: move `LOCK` in `research/regrade.py`, with its own line in `DECISIONS.md`. First: pull the rest of the winter's forecasts (`our_start.py pull`; the saved rows end Dec 26) and bring both report files past mid-December, or later totals drop out without a word. Then add 2026-27 to the seasons with `LOCK` after Jun 30 2027, make its chart water factor (the run stops without one), and fix how many of seven winters must agree for a word (it is five of six now). Not before every Apr 30 read is done.
 
-- [ ] **Show the "hold out for" sentence in the app's trip block** (`pipeline/hold_out.py`; the updates run it already): the thread redesigning the app has it.
 
 ## After each verification
 - [ ] Dispatch `archive700` so the verified call gets the 700 mb column
