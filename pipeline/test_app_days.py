@@ -193,6 +193,14 @@ def test_an_answer_becomes_a_row_the_scorer_reads():
     assert said.startswith("Filed: Tue Dec 22, skied CO070, worth 4 of 5.")
 
 
+def test_half_points():
+    code, said, d = file(event(SKIED.replace("4", "4.5")))
+    assert code == 0 and "worth 4.5 of 5." in said and sf.load_decisions(d)[1][0]["worth"] == 4.5
+    assert ",skied,CO070,4.5,light" in (d / "live" / "decisions.csv").read_text()
+    offered = re.search(r"\$\{\[([\d., ]+)\]\.map\(\(n\) => `<label class=\"chip\"><input type=\"radio\" name=\"worth\"", (HERE.parent / "app/app.js").read_text(encoding="utf-8"))
+    assert tuple(offered[1].split(", ")) == sf.DLOG_WORTH       # the form offers what the log takes
+
+
 def test_not_skied_and_other_places():
     code, said, d = file(event("did: not\nwhere:\nregion: Utah\nworth: \nnote: "))
     assert code == 0 and "not skied" in said and sf.load_decisions(d)[1][0]["region"] == "Utah"
@@ -203,7 +211,7 @@ def test_not_skied_and_other_places():
 
 def test_bad_answers_change_nothing():
     for ev, words in ((event(SKIED, who="stranger"), "owner"), (event(SKIED, title="Ski day soon"), "title"), (event(""), "region"),
-                      (event(SKIED.replace("4", "9")), "worth"), (event(SKIED, title="Ski day 2026-12-25"), "before the day"),
+                      (event(SKIED.replace("4", "9")), "worth"), (event(SKIED.replace("4", "4.3")), "worth '4.3' is not 1-5 in halves"), (event(SKIED, title="Ski day 2026-12-25"), "before the day"),
                       (event(SKIED, title="Ski day 2026-13-45"), "bad date"), (event("did: skied\nwhere: Snowbird\nregion: Mars"), "region"),
                       (event("did: skied\nregion: Utah"), "where")):
         code, said, d = file(ev)

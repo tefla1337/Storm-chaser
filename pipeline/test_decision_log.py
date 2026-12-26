@@ -112,7 +112,7 @@ BAD = [(call("12-22 10:00", "Colorado", "XXXX", "12-23", "12-23", "12-23", "GO")
        ("call,soon,10:00,Colorado\n", "bad date in issued"), ("maybe,2026-12-22,10:00,Colorado\n", "unknown kind"),
        (did("12-24", "Colorado", "12-23", "skied", "SMASS", 6), "worth '6' is not 1-5"),
        (did("12-24", "Colorado", "12-23", "skied", "SMASS", 0), "worth '0' is not 1-5"),
-       (did("12-24", "Colorado", "12-23", "skied", "SMASS", "3.5"), "worth '3.5'"),
+       *((did("12-24", "Colorado", "12-23", "skied", "SMASS", w), f"worth '{w}' is not 1-5 in halves") for w in ("4.3", "0.5", "5.5", "4.0", "nan", "4 5")),
        (did("12-24", "Colorado", "12-23", "not", "", 4), "worth '4' on a day not skied"),
        (did("12-24", "Colorado", "12-23", "perhaps"), "did is 'perhaps'"),
        (did("12-22", "Colorado", "12-23", "skied", "SMASS", 4), "answer logged before the day"),
@@ -221,12 +221,20 @@ check("CLN 9\": 6\" floor met" in t and "JHRV 1\": 6\" floor not met" in t and "
       "Tiers 1-2: floor met / not met, listed, in no group's count")
 
 # ---------------------------------------------------------------- worth, answers, skied no call
+WORDS = {"1": "not worth it", "1.5": "not worth it", "2": "not worth it", "2.5": "even", "3": "even", "3.5": "even", "4": "worth it", "4.5": "worth it", "5": "worth it"}
+for w, word in WORDS.items():
+    r, t = score(did("12-24", "Colorado", "12-23", "skied", "SMASS", w))
+    check(not r["bad"] and r["nocall"][0]["answer"]["worth"] == float(w) and f"Skied SMASS, worth {w} ({word})." in t, f"worth {w}: read, printed as written, {word}")
+r, t = score("".join(call("12-22 10:00", "Colorado", "SMASS", x, x, x, "GO") + did("12-31", "Colorado", x, "skied", "SMASS", w)
+                     for x, w in (("12-23", "4.5"), ("12-25", "3.5"), ("12-27", "2.5"), ("12-29", "1.5"))), "".join(rep(x, "SMASS", 8) for x in ("12-23", "12-25", "12-27", "12-29")), "12-31")
+check("worth it 1 (1), even 2 (2), not worth it 1 (1)" in line(t, "- Worth, tier 3 GO")
+      and "made and worth 4-5 1 (1), made and worth 1-3.5 3 (3)" in line(t, "- Tier 3 GO against worth, headline"), "half points fall in one group each, and 3.5 is under the 4-5 split")
 r, t = score("".join(call("12-22 10:00", "Colorado", "SMASS", x, x, x, "GO") + did("12-31", "Colorado", x, "skied", "SMASS", w)
                      for x, w in (("12-23", 5), ("12-25", 4), ("12-27", 3), ("12-29", 2), ("12-30", 1), ("12-31", ""))),
              rep("12-23", "SMASS", 8) + rep("12-25", "SMASS", 1) + rep("12-27", "SMASS", 8) + rep("12-29", "SMASS", 1), "12-31")
 check("worth it 2 (2), even 1 (1), not worth it 2 (1); no number 1 (1)" in line(t, "- Worth, tier 3 GO"),
-      "worth: 4-5 worth it, 3 even, 1-2 not, a skied day without a number counted apart")
-check("morning report 4 (4) [thin: counts only] made and worth 4-5 1 (1), made and worth 1-3 1 (1), not made and worth 4-5 1 (1), not made and worth 1-3 1 (1)"
+      "worth: 4 and up worth it, 3 even, 2 and under not, a skied day without a number counted apart")
+check("morning report 4 (4) [thin: counts only] made and worth 4-5 1 (1), made and worth 1-3.5 1 (1), not made and worth 4-5 1 (1), not made and worth 1-3.5 1 (1)"
       in line(t, "- Tier 3 GO against worth, headline"), "GO made / not made against worth 4-5")
 A = call("12-21 18:00", "Colorado", "SMASS", "12-22", "12-24", "12-23", "WATCH") + call("12-21 18:00", "Utah", "CLN", "12-26", "12-27", "", "WATCH", tier=2) \
     + call("12-21 18:00", "Jackson", "JHRV", "12-22", "12-28", "", "SKIP", tier=2)

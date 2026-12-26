@@ -844,7 +844,7 @@ definition above and no forecasts.csv row.
     tier (1, 2, 3); method and writer (SCAN.md "Method version"). Calls issued before DLOG_START are not backfilled.
   Answer row (kind did), appended when his answer arrives (SCAN.md Write step 3), same columns: issued and time =
     when logged; region; ski_from = ski_to = the day; did (skied | not); where (obs code, or the resort's name if not
-    a scored site); worth (1-5, his own number, blank if not skied); note; the rest blank. One per day asked about or
+    a scored site); worth (1-5, halves fine, his own number, blank if not skied); note; the rest blank. One per day asked about or
     skied. No answer = no row. Asked-about days: a GO's best_day; a WATCH's best_day, or every day of its window
     when blank. Asks start in the first brief after the day (after he could have skied it); the dated briefs in
     live/briefs/ (through Dec 24 2026) and the saved updates are the record of asks. An asked-about day with no answer row 7 days after it is "missing": counted,
@@ -882,7 +882,9 @@ definition above and no forecasts.csv row.
     Tier 3: this is the grade. Tiers 1-2: printed as "6" floor met / not met" only, never right or wrong: their bar is
     relative (ROADMAP §1) and is judged in the live/ file's "Chase call: right / wrong" and by his worth.
   Worth (his experience) is not the grade (the outcome) and the two are never combined: worth sees crowds, wind,
-    base, roads and the drive; the grade sees one stake's report. Worth 4-5 = "worth it", 3 = "even", 1-2 = "not".
+    base, roads and the drive; the grade sees one stake's report. Worth 4 and up = "worth it",
+    2.5 to 3.5 = "even", 2 and under = "not worth it" (fixed Dec 25 2026, when half points were allowed; the one score
+    on file then, 4, reads the same). Written 1, 1.5, 2 ... 5; a whole number has no ".0".
   Days without a call: an answer row with did = skied and no final call for that region and day is "skied, no
     call": its 6" grade at where (scored sites only) and its worth are printed in their own group, never in a call's.
     A 6"+ verified Colorado morning at any Colorado scored site with no Colorado GO or WATCH final call for that day
@@ -1032,6 +1034,7 @@ UPDATE_BY = {"am": dt.time(11, 30), "pm": dt.time(19)}                          
 UPDATE_DUE = {"am": 13, "pm": 20}        # MT hour by which that day's update must be in (missed-run alert; app.js oldWords)
 DLOG_START = dt.date(2026, 12, 21)       # the day PR 97 merged; rows issued earlier are not counted
 DLOG_CALLS = ("GO", "WATCH", "SKIP")
+DLOG_WORTH = ("1", "1.5", "2", "2.5", "3", "3.5", "4", "4.5", "5")      # his scores as written
 PICK_FROM = dt.date(2026, 12, 24)        # mornings from here count (header, "The morning pick"); earlier ones are only printed
 PICK_GAIN, PICK_START, PICK_BY = 2.0, 3, 9   # inches; MT hours
 DLOG_MISSING = 7                         # days after an asked-about day before no answer is "missing"
@@ -4554,9 +4557,9 @@ def dlog_row(r, i):
         if out["where"].upper() in SLICE_REGION:
             out["where"] = dlog_site(out["where"], out["region"])
         w = r.get("worth", "")
-        if w and (w not in ("1", "2", "3", "4", "5") or out["did"] == "not"):
-            raise ValueError(f"worth {w!r} on a day not skied" if out["did"] == "not" else f"worth {w!r} is not 1-5")
-        out["worth"] = int(w) if w else None
+        if w and (w not in DLOG_WORTH or out["did"] == "not"):
+            raise ValueError(f"worth {w!r} on a day not skied" if out["did"] == "not" else f"worth {w!r} is not 1-5 in halves (4 or 4.5)")
+        out["worth"] = float(w) if w else None
         return out
     out.update(call=r.get("call", "").upper(), tier=r.get("tier", ""))
     if out["call"] not in DLOG_CALLS:
@@ -4696,7 +4699,7 @@ def dlog_grade_cell(items, words, unit):
 
 
 def worth_word(w):
-    return "no number" if w is None else "worth it" if w >= 4 else "even" if w == 3 else "not worth it"
+    return "no number" if w is None else "worth it" if w >= 4 else "even" if w >= 2.5 else "not worth it"
 
 
 def score_decisions(main_dir, now):
@@ -4847,7 +4850,8 @@ def dlog_answer_text(a):
         return ""
     if a["did"] == "not":
         return " Not skied."
-    return f" Skied {a['where'] or '(where not given)'}, worth {a['worth'] or '—'} ({worth_word(a['worth'])})."
+    worth = f"{a['worth']:g}" if a["worth"] else "—"
+    return f" Skied {a['where'] or '(where not given)'}, worth {worth} ({worth_word(a['worth'])})."
 
 
 def dlog_since(since, site, day):
@@ -4930,7 +4934,7 @@ def decision_section(main_dir, now):
         cells = [dlog_cell([(f"{label} and worth {w}", [x["key"] for x in rated for g in pick(x)
                                                        if g[j][0] == state and (x["answer"]["worth"] >= 4) == good])
                             for state, label in (("made", "made"), ("under", "not made"))
-                            for w, good in (("4-5", True), ("1-3", False))], unit) for j in (1, 2)]
+                            for w, good in (("4-5", True), ("1-3.5", False))], unit) for j in (1, 2)]
         out.append(f"- Tier 3 GO against worth, {name}: morning report {cells[0]}. With in-day snow {cells[1]}.")
     a = r["asked"]
     out.append(f"- Asked-about days (GO and WATCH): {dlog_n(sum(a.values(), []), unit)}: "

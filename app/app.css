@@ -1660,6 +1660,7 @@ h1.long {
   padding: 0;
   margin: 0;
   display: flex;
+  flex-wrap: wrap;
   gap: 6px;
 }
 .ski legend {

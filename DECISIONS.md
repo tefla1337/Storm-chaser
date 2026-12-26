@@ -14,6 +14,7 @@ without new evidence, and name the line you're challenging when you do.
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
 ## 2026-12-25
+- Aybars rates ski days in half points too ("maybe copper was a 4 and this was a 4.5"): Winter Park Dec 25 is 4.5, Copper Dec 22 stays 4. → `live/decisions.csv`, `pipeline/score_forecasts.py` header, "Decision log"
 - PR 245 merged (decision card, "Merge it"): the Total snow map's table also gives the 15-day chart's corrected number under Alta and Jackson; the colors stay the run as it comes, and Colorado and Targhee aren't raised. → `pipeline/app_radar.py` `raise_map()`
 - PR 244 merged (decision card, "Merge it"): the test of the newest European run against the average of the last three goes on record. A new run is one more vote; no rule, call or app page changes. → `research/backtest.md`, "Is the newest European run closer than the average of the last three?"
 - Merged PR 243: from 6 days out, a Tier 1 or 2 window we ask him to hold a bed or dates for, or to decide by a day, always carries GO, WATCH or SKIP and is logged. Which call is never set by the rule. → `pipeline/SCAN.md` Write step 3

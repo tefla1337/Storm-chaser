@@ -5,7 +5,7 @@
 The app's form (app/app.js, "Did you ski") opens a filled-in GitHub issue; the owner presses Create there. Title `Ski day YYYY-MM-DD`,
 body one `name: value` line each:
   did: skied | not        where: a site code (score_forecasts.SLICE_REGION), or a resort's name        region: Utah | Jackson | Colorado
-  worth: 1-5, or blank    note: free text, optional
+  worth: 1-5, halves fine (4 or 4.5), or blank    note: free text, optional
 Only an issue opened by the repo's owner counts: the repo is public and anyone can open one. Everything in the issue is text to
 check, never something to run. The row must pass the scorer's own reader (score_forecasts.dlog_row) before it is written, so a
 bad answer is refused with the reason and nothing is filed. A second answer for a day adds a row; the log's rule is that the last one wins.
