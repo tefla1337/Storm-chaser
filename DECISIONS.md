@@ -14,6 +14,7 @@ without new evidence, and name the line you're challenging when you do.
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
 ## 2026-12-25
+- PR 241 merged (decision card, "Merge"): the January 3 keep, narrow or drop review of RRFS and HRRR follows rules set before its results are read; thin evidence means keep, and the choice stays Aybars's. → `research/PLAN.md` §31
 - Snow depth buttons go live on the Alta/Snowbird storm map, and its usual view becomes the 65 inch one with less bare rock and fewer short cliffs than this morning's ("Yeah that looks fairly accurate!"; decision card, "Yes, then the other seven too"). Aybars sees the other seven before they go live. → `storm-maps` branch, `make/look/depths/`
 - The storm maps get new winter trees and load and move faster, on all eight mountains (decision card, "Yes, put both live"). → `storm-maps` branch, `make/trees2/`, `make/phone-speed/`
 - PR 240 merged (decision card, "Merge"): Winter Park resort's RRFS and HRRR water is also set beside the observer in town, to show which model follows the ups and downs, never whether amounts are right; numbers from 20 mornings. → `pipeline/score_forecasts.py` header, "Observer in town"
