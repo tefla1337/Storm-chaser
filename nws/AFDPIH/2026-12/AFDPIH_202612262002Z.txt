@@ -1,0 +1,98 @@
+FXUS65 KPIH 262002
+AFDPIH
+
+Area Forecast Discussion
+National Weather Service Pocatello ID
+102 PM MST Sat Dec 26 2026
+
+.KEY MESSAGES...
+
+- Light to moderate snow will continue through morning.
+
+- Winter Weather Advisory in place for the Sawtooth/Stanley
+  Basin and Sun Valley region through 8am Sunday.
+
+- Wind Advisory through late evening for southern mountains.
+
+- Drying out by Sunday afternoon and a quiet start to next week.
+
+&&
+
+.DISCUSSION...
+Issued at 1258 PM MST Sat Dec 26 2026
+
+Areas of low stratus and freezing fog have already cleared today, 
+but several models suggest their return early tomorrow morning in 
+the wake of the incoming round of moisture despite breezy 
+winds. Have included mention of patchy freezing fog for much of 
+the area tomorrow morning.
+
+Following a brief lull in activity the first part of today, the next 
+wave of moisture is reaching the Central Mountains early this 
+afternoon and will overspread the remainder of Southeast Idaho 
+tonight. A WINTER WEATHER ADVISORY remains in effect for the 
+Sawtooths/Stanley Basin and Sun Valley region through early 
+tomorrow morning. Still expecting 3 to 6 inches of snow for 
+Hailey, Sun Valley, and Stanley areas, with 5 to 9 inches along 
+mountain passes. Amounts further east have increased slightly, 
+with generally 2 to 5 inches expected from the Big Holes 
+northward into the Centennials and slightly more in the highest 
+elevations. Cities including Ashton, Driggs, Island Park, and 
+Pine Creek Pass will fall in the 2 to 5 inch range. Up to an 
+inch is also forecast for the eastern Magic Valley and Snake 
+River Plain this evening through early morning tomorrow, with a 
+bit more in the Rexburg area northward. A WIND ADVISORY also 
+remains in effect for the South Hills and Raft River Region 
+through 10 PM tonight, where wind gusts have already reached 
+over 45 mph and over 55 mph at high elevations. Further north 
+across the eastern Magic Valley and Central Mountains, gusts 
+will reach around 35 mph this afternoon.
+
+A ridge of high pressure will move over the region tomorrow and 
+Monday, providing a couple of quiet days before a major pattern 
+change accompanies an atmospheric river beginning Wednesday. Some 
+models even feature some light precipitation as early as Tuesday 
+ahead of the main event. Gradually warming conditions under strong 
+south/southwest flow aloft will mean snow levels rising above 5K 
+feet Wednesday and Thursday. Thus, depending on the exact timing of 
+precipitation, it will either begin as rain or quickly transition 
+over to rain across our valleys through the weekend. Additionally, 
+as strong upper-level winds mix down, we can expect near-advisory 
+level winds at the surface in areas.
+
+Daytime temperatures will run warmer than climatology through the 
+entirety of the forecast period. As temperatures peak later week, 
+highs will warm to around 10 to 15 degrees above normal with 
+widespread 40s in the low elevations and 20s and 30s in the mid- to 
+high elevations.
+
+&&
+
+.AVIATION /18Z TAFS THROUGH 18Z SUNDAY/...
+Issued at 1112 AM MST Sat Dec 26 2026
+
+Low stratus and fog is rapidly clearing across East Idaho per
+surface observations. However, satellite imagery shows next
+system working its way toward the region. Thus VFR conditions
+are expected to decrease to MVFR with areas of IFR this
+afternoon into the evening as -SN works across from west to
+east, starting at SUN. Temperatures warm slightly, and BYI could
+see RASN during the event, with slightly higher CIGS. Late
+tonight, another round of low level moisture remains in place
+behind the snowfall, especially for PIH, IDA and DIJ (expected
+later in the morning). CIGS could drop to LIFR, and there is a
+25-35% chance of seeing additional FZFG development as well.
+Trended the terminals toward the stratus development for now.
+
+&&
+
+.PIH WATCHES/WARNINGS/ADVISORIES...
+Wind Advisory until 10 PM MST this evening for IDZ056-057.
+Winter Weather Advisory until 8 AM MST Sunday for IDZ072-073.
+
+&&
+
+$$
+
+DISCUSSION...Cropp
+AVIATION...DMH
