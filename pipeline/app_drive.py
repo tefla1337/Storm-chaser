@@ -36,7 +36,7 @@ WHAT THE ROAD IS LIKE when you pass ("road"). Falling snow alone doesn't say: on
         unknown  none of these, but NBM is missing: HRRR alone misses too much to call a road clear
   home, second look   where the spot's own sensor has read since LATE that morning, and both models are there; "average" is the two models' over the three hours
         one step down (snow to maybe, maybe to wet) if the sensor isn't snowy and the average is under MUCH: a road kept clear all morning mostly stays so
-        maybe, not wet or clear, if it is snowy on pavement at CHILL F or colder and the average is LITTLE or more
+        maybe, not wet or clear, if it is snowy on pavement at CHILL F or colder and the average is LITTLE or more; under LITTLE, wet and not clear: "dry" is no word for a road with snow on it
   clear  none of these: the road is likely dry. Never "good"
 HOW IT DID  research/drive_check.py runs this very function against the pavement at 11 sensors, from the 2 am runs and a reading of about 3 am. The numbers were set on Dec 2025
 to Mar 2026 and Nov 10 to Dec 23 2026, then tested on Dec 5 2024 to Feb 28 2025, 50 of 86 days with a snowy road. What the pavement was:
@@ -55,6 +55,7 @@ at home time), with the sensors as a build at 11:30 has them. On those 70 days, 
         maybe             52% (25%)     36%    12%         36% (21%)
         wet                4% (14%)     55%    41%          7% (22%)
         clear              1%           26%    73%         14%
+(Counted before Dec 26 2026, when a snowy sensor on cold pavement under LITTLE was still "clear"; it is "wet" now.)
 Untested: a build between 4 and 11:30 am, readings later than 10:30, and the spots with no sensor, which keep the 4 am rule.
 ESTIMATED spots were tested by hiding a sensor and estimating it from its neighbors: Vail Pass, Herman Gulch, the climb west of the tunnel and US-6's foot of Loveland Pass (no
 readings there in the test winter), and four lower spots. Same days, rule fixed first; in brackets, what the hidden sensor itself would have given:
@@ -357,8 +358,8 @@ def again(level, x, r):
     average, snowy = (x["both3"] + x["most3"]) / 2, r["state"] in SLICK
     if not snowy and average < MUCH:
         return {"snow": "maybe", "maybe": "wet"}.get(level, level)
-    if snowy and r["temp"] is not None and r["temp"] <= CHILL and average >= LITTLE and level in ("wet", "clear"):
-        return "maybe"
+    if snowy and r["temp"] is not None and r["temp"] <= CHILL and level in ("wet", "clear"):
+        return "maybe" if average >= LITTLE else "wet"
     return level
 
 

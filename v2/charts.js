@@ -154,10 +154,10 @@ function callText(r, c) {
   const s = D.regions[r].sites
     .flatMap((x) => D.sites[x].calls.map((k) => ({ x, ...k })))
     .sort((a, b) => (a.first < b.first ? -1 : a.first > b.first ? 1 : b.ml - a.ml));
-  /* An amount goes beside a call only if it is for the same days (reports run to the morning after), and the same resort if one is named. */
-  const top = c
-    ? s.find((k) => (!c.site || k.x === c.site) && k.last >= c.from && k.first <= plus(c.to || c.from, 1))
-    : s.find((k) => k.last > asOf());
+  /* An amount goes beside a call only if it is for the same days (reports run to the morning after), and the same resort if one is named.
+     A call can span two storms: the one that holds its best day goes first. */
+  const same = c && s.filter((k) => (!c.site || k.x === c.site) && k.last >= c.from && k.first <= plus(c.to || c.from, 1)),
+    top = c ? same.find((k) => k.first <= c.best && k.last >= c.best) || same[0] : s.find((k) => k.last > asOf());
   const amt = top
     ? `${code(top.x)}: ${top.before ? "still to come, " : ""}most likely ${g(top.ml)}", ${g(top.lo)}–${g(top.hi)}" for the ${top.dates}${top.issued !== D.issued ? ` (${wd(top.issued)}'s call)` : ""}`
     : "No snow range logged";
@@ -1891,7 +1891,7 @@ function topWind(w) {
       if (Math.min(...s) === most.mph) return `${when}: about ${most.mph} mph throughout`;
       return `${when}: ${Math.min(...s)} to ${most.mph} mph, strongest around ${mt(most.t, { hour: "numeric" }).toLowerCase()}`;
     });
-  return `<div class="block"><h3>Wind on top, hour by hour</h3><p class="small">HRRR, run of ${zrun(D.runs.wind)}, at ${esc(w.at)} (${w.ft.toLocaleString("en-US")} ft). Steady wind, not gusts. In a December test it was off by about ${w.miss} mph on average. Shaded: lifts running.</p>${says.length ? `<p><b>${says.join(". ")}.</b></p>` : ""}
+  return `<div class="block"><h3>Wind on top, hour by hour</h3><p class="small">HRRR, run of ${zrun(D.runs.wind)}, at ${esc(w.at)} (${w.ft.toLocaleString("en-US")} ft). Steady wind, not gusts. In a December test it was off by about ${w.miss} mph on average.${w.note ? ` ${esc(w.note)}` : ""} Shaded: lifts running.</p>${says.length ? `<p><b>${says.join(". ")}.</b></p>` : ""}
   <div class="scroll"><div class="grid" style="grid-template-columns:84px repeat(${h.length},minmax(44px,1fr));min-width:${84 + 47 * h.length}px"><span class="r"></span>${h.map((x, i) => `<span class="d">${i && mtHour(x.t) ? "" : mt(x.t, { weekday: "short" })}<br>${mt(x.t, { hour: "numeric" })}</span>`).join("")}
   <span class="r">Wind, mph</span>${h.map((x) => `<span style="${mtHour(x.t) >= 9 && mtHour(x.t) <= 16 ? "background:var(--panel);" : ""}${x.mph >= 30 ? "font-weight:800;color:var(--hot)" : ""}">${arrow(x.dir)}<br>${x.mph}</span>`).join("")}</div></div></div>`;
 }

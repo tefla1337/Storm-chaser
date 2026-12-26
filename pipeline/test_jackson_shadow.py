@@ -9,7 +9,7 @@ appear only on a qualifying morning, the line names the headline and says it is 
 and once a day; the scorer scores the row against the resort headline, not Rendezvous Bowl, keeps it out of every
 other output byte for byte, lists malformed rows with a reason, waits and then gives up on missing reports, counts
 only verified reports, prints counts only under 20 rows, and from 20 prints T over units (overlapping or touching
-mornings) with the word the reading rule gives; Apr 30 2027 prints a description under 20."""
+mornings) with the word the reading rule gives; closed Dec 26 2026, so under 20 no value is printed, on Apr 30 2027 either."""
 import contextlib
 import datetime as dt
 import io
@@ -266,6 +266,6 @@ with tempfile.TemporaryDirectory() as tmp:
     FakeNow.at = dt.datetime(2027, 4, 30, 18, tzinfo=dt.timezone.utc)
     res = sf.score_shadow(rows20[:5], t / "main", FakeNow.at)
     sec = "\n".join(sf.shadow_section(res, dt.date(2027, 4, 30)))
-    check(res["t"] is not None and "description only" in sec and "holds" not in sec and "closes" not in sec,
-          "on Apr 30 2027, under 20 rows: T as a description, no verdict word")
+    check(res["t"] is None and "Closed Dec 26 2026, unread" in sec and "T =" not in sec,
+          "closed: on Apr 30 2027, under 20 rows, no T is worked out or printed")
 print("all shadow checks passed")

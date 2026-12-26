@@ -157,10 +157,10 @@
     const s = D.regions[r].sites
       .flatMap((x) => D.sites[x].calls.map((k) => ({ x, ...toCome(k) })))
       .sort((a, b) => (a.first < b.first ? -1 : a.first > b.first ? 1 : b.ml - a.ml));
-    /* An amount goes beside a call only if it is for the same days (reports run to the morning after), and the same resort if one is named. */
-    const top = c
-      ? s.find((k) => (!c.site || k.x === c.site) && k.last >= c.from && k.first <= plus(c.to || c.from, 1))
-      : s.find((k) => k.last > asOf());
+    /* An amount goes beside a call only if it is for the same days (reports run to the morning after), and the same resort if one is named.
+       A call can span two storms: the one that holds its best day goes first. */
+    const same = c && s.filter((k) => (!c.site || k.x === c.site) && k.last >= c.from && k.first <= plus(c.to || c.from, 1)),
+      top = c ? same.find((k) => k.first <= c.best && k.last >= c.best) || same[0] : s.find((k) => k.last > asOf());
     const amt = top
       ? `${code(top.x)}: ${top.rest ? "still to come, " : ""}most likely ${g(top.ml)}", ${g(top.lo)}–${g(top.hi)}" for the ${top.dates}${top.issued !== D.issued ? ` (${wd(top.issued)}'s call)` : ""}`
       : "No snow range logged";
@@ -421,7 +421,7 @@
   /* ---- the next ski day and the week (app_days.py) ---- */
   const minus = (x) => String(x).replace("-", "−"),
     cap = (s) => s.charAt(0).toUpperCase() + s.slice(1),
-    TAG = { nice: "Nice", ok: "OK", rough: "Rough" },
+    TAG = { great: "Great", good: "Good", ok: "OK", rough: "Rough" },
     dayName = (s) => fmt(day(s), { weekday: "long", month: "short", day: "numeric" }),
     /* "0–1"": the lowest and highest of the models that have every hour of a window; null when none does. */
     spread = (v) => {
@@ -514,7 +514,7 @@
         wet ||= !dry;
         return `<div class="nx"><h3>${esc(s.name)}</h3>${dry ? `<p class="both">${snow(NONE, "Dry")}</p>` : `<p>${snow(since.is, "None")}${small(since.is !== NONE && since.note, total)}</p><p>${snow(lifts.is, "None")}${small(lifts.is !== NONE && lifts.note)}</p>`}<div class="wx">${
           w
-            ? `<span class="tag ${w.tag}">${TAG[w.tag]}</span><span>${esc(cap(w.why.join(", ")))}</span><small>${minus(w.lo)} to ${minus(w.hi)}°, feels ${minus(w.feel)}° midday, gusts ${w.gust} mph</small>`
+            ? `<span class="tag ${w.tag}">${TAG[w.tag]}</span><span>${esc(cap(w.why.join(", ")))}</span><small>${minus(w.lo)} to ${minus(w.hi)}°, feels ${minus(w.feel)}° midday, gusts ${w.gust} mph${w.ski ? `. ${esc(w.ski)}` : ""}</small>`
             : `<small>No full NWS forecast for this day.</small>`
         }</div><div class="sun">${lightHours(w?.light)}</div></div>`;
       })
@@ -604,16 +604,22 @@
             .map((d) => {
               const w = D.sites[c].days.find((x) => x.d === d);
               if (!w) return `<span class="cell">–</span>`;
-              const got = D.sites[c].fell.days.find((x) => x.d === d)?.in,
-                n = got ?? D.sites[c].mornings.find((x) => x.d === d)?.nbm;
-              return `<span class="cell ${w.tag}" tabindex="0" data-tip="${esc(`<b>${esc(D.sites[c].name)}, ${wd(d)} ${md(d)}</b>${minus(w.lo)} to ${minus(w.hi)}°, feels ${minus(w.feel)}° midday<br>Gusts ${w.gust} mph<br>Cloud ${w.sky}%<br>Snow while it's light: ${w.snow}" (NWS)${n == null ? "" : `<br>On the morning report: ${got == null ? `${amount(n)} (NBM)` : `${g(got)}"`}`}`)}"><b>${TAG[w.tag]}</b><small>${esc(w.why.join(", "))}</small>${n >= 1 ? `<em>${Math.round(n)}" new</em>` : ""}</span>`;
+              const n = w.new?.in; // the inches the word was built on (app_days.py)
+              return `<span class="cell ${w.tag}" tabindex="0" data-tip="${esc(`<b>${esc(D.sites[c].name)}, ${wd(d)} ${md(d)}</b>${minus(w.lo)} to ${minus(w.hi)}°, feels ${minus(w.feel)}° midday<br>Gusts ${w.gust} mph<br>Cloud ${w.sky}%<br>Snow while it's light: ${w.snow}" (NWS)${n == null ? "" : `<br>On the morning report: ${w.new.from === "nbm" ? `${amount(n)} (NBM)` : `${g(n)}"${w.new.from === "ours" ? " (our number)" : ""}`}`}`)}"><b>${TAG[w.tag]}</b><small>${esc(w.why.join(", "))}</small>${n >= 1 ? `<em>${Math.round(n)}" new</em>` : ""}</span>`;
             })
             .join("")}`,
       )
-      .join("")}</div></div>`;
+      .join("")}</div></div>${whereTo(list)}`;
   }
+  /* Powder days with flat light or wind: what to ski, one line a day, places that say the same thing apart. */
+  const whereTo = (list) => {
+    const lines = list
+      .flatMap((c) => (D.sites[c].days || []).filter((x) => x.ski).map((x) => [x.d, `<li><b>${esc(D.sites[c].name)}, ${wd(x.d)} ${md(x.d)}.</b> ${esc(x.ski)}</li>`]))
+      .sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0));
+    return lines.length ? `<h3>Powder days that need the trees</h3><ul>${lines.map((x) => x[1]).join("")}</ul>` : "";
+  };
   const weekNote = () =>
-    `<p class="small">From the National Weather Service forecast for each mountain. Nice: some sun, gusts under 30 mph, feels 5° or warmer. Rough: gusts of 45 or more, feels −18° or colder, rain, or flat light with wind or cold. ${D.runs.light ? "Light comes from the direct sun in the HRRR model for the first day or two; after that, " : ""}"${D.runs.light ? "f" : "F"}lat light likely" is our reading of the cloud and snow forecast. New snow doesn't count toward the word; 1" or more on the morning report (NBM) is written under it. Past the third day, treat it as a first look.</p>`;
+    `<p class="small">How good the skiing should be if you're there, from the snow and the National Weather Service forecast for each mountain. With 6" or more of new snow by 11 am, or 10" on two reports together, a day starts at Great and loses a step for each of these: flat light, gusts of 35 or more, feels 0° or colder, heavy snow. Gusts of 45 or a feel of −18° cost two and leave OK at best. 10" or more of snow that isn't heavy earns one step back and keeps the day at OK or better, but only a day with no trouble is Great. With less snow the weather decides. Good: some sun, gusts under 30 mph, feels 5° or warmer. Rough: gusts of 45 or more, feels −18° or colder, or flat light with wind or cold. Rain is Rough on any day. ${D.runs.light ? "Light comes from the direct sun in the HRRR model for the first day or two; after that, " : ""}"${D.runs.light ? "f" : "F"}lat light likely" is our reading of the cloud and snow forecast. The inches under a word are the morning report's: the resort's own once it's in, else our number, else NBM. It can't see a thin base, a closed lift or snow the wind has moved. Past the third day, treat it as a first look.</p>`;
   const written = () => {
     const at = OLD?.at || D.updates?.at, // an early check is saved too, but it leaves the words as they were
       from = D.written || D.brief.day;
@@ -671,6 +677,11 @@
         `<svg viewBox="0 0 16 16" width="16" height="16" role="img" aria-label="${by > 0 ? "up" : "down"}" style="transform:rotate(${by > 0 ? 0 : 180}deg)"><path d="M8 14V3M3 8l5-5 5 5"/></svg>`,
       place = (x) => (x.site ? code(x.site) : "every resort"),
       best = (x) => (x.best ? `best day ${wd(x.best)}` : "no best day"),
+      /* The snow already reported from a storm we now give only the rest of; null unless every one of those mornings is in. */
+      fallen = (site, n, w) => {
+        const days = D.sites[site].fell.days.filter((x) => x.in != null && x.d >= w.first && x.d < n.first);
+        return n.last === w.last && days.length && plus(w.first, days.length) === n.first ? days.reduce((t, x) => t + x.in, 0) || null : null;
+      },
       said = (c?.calls || []).map(({ region, now, was }) => {
         const x = now || was,
           diff =
@@ -706,10 +717,14 @@
       else if (now.length > 1 || was.length > 1) nums.push(`${name}: ${list(now)} <small>was ${list(was).replace(/<\/?b>/g, "")}</small>`);
       else if (mornings(n) === mornings(w) && n.ml === w.ml)
         nums.push(`${name}, ${mornings(n)}: still <b>${g(n.ml)}"</b> <small>likely ${likely(n)}, was ${likely(w)}</small>`);
-      else
+      else if (mornings(n) === mornings(w)) nums.push(`${name}, ${mornings(n)}: ${arrow(n.ml - w.ml)}<b>${g(n.ml)}"</b> ${n.rest ? "still to come " : ""}<small>was ${g(w.ml)}"</small>`);
+      else {
+        /* Not the same mornings, so no arrow: a storm's last inches are not a drop from its total. */
+        const got = fallen(site, n, w);
         nums.push(
-          `${name}, ${mornings(n)}: ${n.ml === w.ml || (n.rest && n.first !== w.first) ? "" : arrow(n.ml - w.ml)}<b>${g(n.ml)}"</b> ${n.rest ? "still to come " : ""}<small>was ${g(w.ml)}"${mornings(n) === mornings(w) ? "" : ` for ${mornings(w)}`}</small>`,
+          `${name}, ${mornings(n)}: <b>${g(n.ml)}"</b>${n.rest ? " still to come" : got == null ? "" : " more"} <small>${got == null ? "" : `after ${g(got)}" reported, `}was ${g(w.ml)}"${w.rest ? " still to come" : ""} for ${mornings(w)}</small>`,
         );
+      }
     }
     nums.push(...Object.entries(first).map(([k, v]) => `First numbers for ${k}: ${v.join(", ")}`));
     if (!nums.length && !said.length && !why) return `<p class="small same">Our snow numbers and calls are the same as ${mt(c.since)}.</p>`;
@@ -762,7 +777,7 @@
   function days() {
     const all = ["CABTP", "SCEC2", "CO070", "SMASS", "STORM", "CLN", "JHRV"],
       d = D.next?.day;
-    return `<section class="band head"><h1>Ski days</h1><p class="sub">What it's like out there: sun, wind, cold and new snow, day by day. Weather, not a chase call.</p></section>${nextDay(all)}
+    return `<section class="band head"><h1>Ski days</h1><p class="sub">What it's like out there: new snow, sun, wind and cold, day by day. Not a chase call.</p></section>${nextDay(all)}
   <section class="band panel"><h2>Good days and bad days to be out</h2><p class="sub">Each mountain through the week.</p>${week(innerWidth > 760 ? all : ["CABTP", "CLN", "JHRV", ...all.filter((c) => !["CABTP", "CLN", "JHRV"].includes(c))])}${weekNote()}</section>
   ${d ? `<section class="band two ways"><div><h2>Avalanche danger, backcountry</h2><br>${danger(d, all)}</div><div><h2>Getting there</h2><br>${roads()}</div></section>` : ""}`;
   }
@@ -1299,8 +1314,8 @@
     ${c.days
       .map(
         (d, i) =>
-          `<text x="${x(i)}" y="232" text-anchor="middle">${w < 46 ? num(d.t.slice(0, 10)) : md(d.t.slice(0, 10))}</text><text class="v" x="${x(i)}" y="256" text-anchor="middle">${d.match}</text><rect x="${x(i) - w / 2}" y="8" width="${w}" height="252" fill="transparent" data-tip="${esc(
-            `<b>${wd(d.t.slice(0, 10))} ${md(d.t.slice(0, 10))}, 5 am</b>Regular: ${m(d.west[0])}<br>AI: ${m(d.west[1])}<br>${d.clear ? "A real gap between the two averages" : "Too close to call apart"}<br>Pattern match ${d.match}${Object.entries(
+          `<text x="${x(i)}" y="232" text-anchor="middle">${w < 46 ? num(mtDay(d.t)) : md(mtDay(d.t))}</text><text class="v" x="${x(i)}" y="256" text-anchor="middle">${d.match}</text><rect x="${x(i) - w / 2}" y="8" width="${w}" height="252" fill="transparent" data-tip="${esc(
+            `<b>${wd(mtDay(d.t))} ${md(mtDay(d.t))}, ${mt(d.t, { hour: "numeric" })}</b>Regular: ${m(d.west[0])}<br>AI: ${m(d.west[1])}<br>${d.clear ? "A real gap between the two averages" : "Too close to call apart"}<br>Pattern match ${d.match}${Object.entries(
               d.wet || {},
             )
               .map(
@@ -1601,7 +1616,7 @@
     }</section>
   ${shortRange(sites)}
   ${ours ? words : ""}
-  <section class="band"><h2>Good days and bad days to be out</h2><p class="sub">The week's weather, not a chase call.</p>${week(sites)}${weekNote()}</section>
+  <section class="band"><h2>Good days and bad days to be out</h2><p class="sub">New snow and weather together. Not a chase call.</p>${week(sites)}${weekNote()}</section>
   <section class="band panel"><h2>Where the snow falls</h2><p class="sub">Colors are the National Blend of Models (NBM), not our forecast. A number beside a resort is our most likely call. Yellow lines are the resort boundaries. Tap one morning, then a later one to add up everything between.</p><div id="snow"></div></section>
   ${whatFell(r)}
   <section class="band"><h2>Resort detail</h2><br><div class="tabs scroll" role="tablist">${R.sites.map((x) => `<button role="tab" data-site="${x}">${esc(D.sites[x].name)}</button>`).join("")}</div><div id="resort"></div></section>
@@ -1845,7 +1860,7 @@
     const F = s.fell,
       total = F.days.reduce((a, x) => a + (x.in || 0), 0);
     el.innerHTML = `${stormMaps(c)}<div class="two"><div><h3>Models by morning report</h3><p class="small">New snow in the 24 hours to each morning. A wide gap between marks means the models disagree.${D.runs.utah?.[c] && M.some((m) => m.one) ? " Where the European and American lines overlap on the Utah chart, one triangle stands for both." : ""}${s.proxy ? ` The Utah chart is for ${esc(s.proxy)}, a few miles away.` : ""}</p><div class="legend">${used.map(([k, n]) => `<span><svg viewBox="0 0 14 14">${mark(k, 7, 7)}</svg>${n}</span>`).join("")}</div>${M.length ? `<p class="unit">Inches of new snow, 24 hours to 5 am</p><svg id="models" height="250"></svg>` : "<p>No current model numbers.</p>"}
-      <details><summary>Show the numbers</summary><div class="scroll"><table class="tbl"><thead><tr><th>Morning</th>${used.map(([, n]) => `<th class="n">${n.replace(/ \(.+| forecast grid| members/g, "")}</th>`).join("")}<th class="n">Low / high</th><th class="n">Gust</th></tr></thead><tbody>${M.map((m) => `<tr><td>${wd(m.d)} ${md(m.d)}</td>${used.map(([k]) => `<td class="n">${m[k] == null ? "–" : (m.about && (k === "gefs" || k === "ecmwf") ? "≈" : "") + m[k].toFixed(1) + '"'}</td>`).join("")}<td class="n">${m.lo ?? "–"} / ${m.hi ?? "–"}°</td><td class="n">${m.gust ?? "–"} mph</td></tr>`).join("")}</tbody></table></div><p class="small">Low, high and gust are the NBM's for 6 am to 6 am, from its run of ${D.runs.nbm_temps ? zrun(D.runs.nbm_temps) : "the last day"}; its snow is from the run of ${D.runs.nbm ? zrun(D.runs.nbm.run) : "the last day"}.</p></details></div>
+      <details><summary>Show the numbers</summary><div class="scroll"><table class="tbl"><thead><tr><th>Morning</th>${used.map(([, n]) => `<th class="n">${n.replace(/ \(.+| forecast grid| members/g, "")}</th>`).join("")}<th class="n">Low / high that day</th><th class="n">Gust that day</th></tr></thead><tbody>${M.map((m) => [m, s.mornings.find((x) => x.d === plus(m.d, 1)) || {}]).map(([m, day]) => `<tr><td>${wd(m.d)} ${md(m.d)}</td>${used.map(([k]) => `<td class="n">${m[k] == null ? "–" : (m.about && (k === "gefs" || k === "ecmwf") ? "≈" : "") + m[k].toFixed(1) + '"'}</td>`).join("")}<td class="n">${day.lo ?? "–"} / ${day.hi ?? "–"}°</td><td class="n">${day.gust ?? "–"} mph</td></tr>`).join("")}</tbody></table></div><p class="small">The snow is what fell before that morning. Low, high and gust are the NBM's for the day that follows, 6 am to 6 am, from its run of ${D.runs.nbm_temps ? zrun(D.runs.nbm_temps) : "the last day"}; its snow is from the run of ${D.runs.nbm ? zrun(D.runs.nbm.run) : "the last day"}.</p></details></div>
     <div><h3>Hour by hour, short range</h3>${s.hourly?.length ? `<p class="small">Average of the short-range (RRFS) ensemble, run of ${zrun(D.runs.rrfs[c])}. Shaded: lifts running, about 9 am to 4 pm.${s.proxy ? ` Read at ${esc(s.proxy)}, a few miles away.` : ""}</p><p class="unit">Inches of new snow each hour</p><svg id="hours" height="250"></svg><div id="split"></div>` : `<p class="small">${c === "GTFM" ? "We don't fetch the short-range ensemble for Targhee." : "No checked run in the last 36 hours."}</p>`}</div></div>
   <div class="block"><h3>Weather on the mountain</h3><p class="small">NWS ${esc(D.runs.nws?.[c]?.office)} forecast grid${D.runs.nws?.[c]?.ft ? `, at ${D.runs.nws[c].ft.toLocaleString("en-US")} ft` : ""}. Each column is the 6 hours from the time shown.</p>${
     steps.length
@@ -1952,7 +1967,7 @@
         if (Math.min(...s) === most.mph) return `${when}: about ${most.mph} mph throughout`;
         return `${when}: ${Math.min(...s)} to ${most.mph} mph, strongest around ${mt(most.t, { hour: "numeric" }).toLowerCase()}`;
       });
-    return `<div class="block"><h3>Wind on top, hour by hour</h3><p class="small">HRRR, run of ${zrun(D.runs.wind)}, at ${esc(w.at)} (${w.ft.toLocaleString("en-US")} ft). Steady wind, not gusts. In a December test it was off by about ${w.miss} mph on average. Shaded: lifts running.</p>${says.length ? `<p><b>${says.join(". ")}.</b></p>` : ""}
+    return `<div class="block"><h3>Wind on top, hour by hour</h3><p class="small">HRRR, run of ${zrun(D.runs.wind)}, at ${esc(w.at)} (${w.ft.toLocaleString("en-US")} ft). Steady wind, not gusts. In a December test it was off by about ${w.miss} mph on average.${w.note ? ` ${esc(w.note)}` : ""} Shaded: lifts running.</p>${says.length ? `<p><b>${says.join(". ")}.</b></p>` : ""}
     <div class="scroll"><div class="grid" style="grid-template-columns:84px repeat(${h.length},minmax(44px,1fr));min-width:${84 + 47 * h.length}px"><span class="r"></span>${h.map((x, i) => `<span class="d">${i && mtHour(x.t) ? "" : mt(x.t, { weekday: "short" })}<br>${mt(x.t, { hour: "numeric" })}</span>`).join("")}
     <span class="r">Wind, mph</span>${h.map((x) => `<span style="${mtHour(x.t) >= 9 && mtHour(x.t) <= 16 ? "background:var(--panel);" : ""}${x.mph >= 30 ? "font-weight:800;color:var(--hot)" : ""}">${arrow(x.dir)}<br>${x.mph}</span>`).join("")}</div></div></div>`;
   }
@@ -2470,6 +2485,15 @@
     $("#stale").innerHTML =
       `A newer forecast has come in, from ${mt(now.made, { weekday: "long", hour: "numeric", minute: "2-digit" })}. <a href="./?saved=new${location.hash}">Open it</a>`;
   }
+  /* The banner over a page that is old or opened from the saved copy. */
+  function ageNote() {
+    const old = (Date.now() - Date.parse(D.made)) / 36e5;
+    if (!(old > 8 || SET)) return;
+    const from = mt(D.made, { weekday: "long", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+    $("#stale").hidden = false;
+    $("#stale").innerHTML =
+      `${SET ? `${location.search === "?saved=new" ? "The signal is slow" : "Little or no signal"}, so this is the saved forecast from ${from}.` : `This page was last updated ${ago(D.made)}.`}${old > 8 ? (D.brief.url ? " Check the brief before you drive." : ` Check <a href="${WORDS}">our newest words</a> before you drive.`) : ""}${SET ? ` <a href="./">Try again</a>` : ""}`;
+  }
   (async () => {
     if (location.hash === "#go") {
       $("#main").innerHTML = go();
@@ -2481,14 +2505,8 @@
       D.runList = runs || {}; // without it the maps show the newest run and offer no other
       D.flow = f || { run: d.made };
       D.snow = d.snow || {};
-      const old = (Date.now() - Date.parse(D.made)) / 36e5;
       $("#asof").textContent = `Updated ${mt(D.made, { weekday: "short", hour: "numeric", minute: "2-digit" })}`;
-      if (old > 8 || SET) {
-        const from = mt(D.made, { weekday: "long", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
-        $("#stale").hidden = false;
-        $("#stale").innerHTML =
-          `${SET ? `${location.search === "?saved=new" ? "The signal is slow" : "Little or no signal"}, so this is the saved forecast from ${from}.` : `This page was last updated ${ago(D.made)}.`}${old > 8 ? (D.brief.url ? " Check the brief before you drive." : ` Check <a href="${WORDS}">our newest words</a> before you drive.`) : ""}${SET ? ` <a href="./">Try again</a>` : ""}`;
-      }
+      ageNote();
       const run = (n, t) => (t ? `${n} ${zrun(t)}` : null),
         R = D.runs;
       $("#foot").innerHTML =
@@ -2497,10 +2515,11 @@
       addEventListener("hashchange", route);
       const newer = async () => {
         if (document.hidden || (!SET && Date.now() - Date.parse(D.made) < 36e5)) return;
-        const now = await fetch("data/app.json", { cache: "no-cache" })
+        const now = await fetch("data/app.json", { cache: "no-cache", signal: AbortSignal.timeout(10000) })
           .then((r) => r.json())
           .catch(() => null);
         if (now && (SET || now.made !== D.made)) location.reload();
+        else if (!$("#stale a[href*='saved=new']")) ageNote(); // the page may have been open for hours; catchUp()'s offer stays
       };
       document.addEventListener("visibilitychange", newer);
       if (SET) addEventListener("online", newer);

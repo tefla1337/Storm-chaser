@@ -1546,8 +1546,13 @@ h1.long {
   padding: 3px 9px 1px;
   border-radius: 4px;
 }
-.tag.nice,
-.week .nice {
+.tag.great,
+.week .great {
+  background: light-dark(#1d6b41, #9fdcb4);
+  color: light-dark(#fff, #0d2417);
+}
+.tag.good,
+.week .good {
   background: light-dark(#cfe8d5, #1f4a30);
 }
 .tag.ok,

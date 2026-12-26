@@ -11,7 +11,7 @@ Where each number comes from, so the page can never disagree with the brief:
 - GO / WATCH: live/decisions.csv, each day's newest call for its region by its `issued` and `time` (stamp()), until the last ski day is over.
 - Words: live/overview.md and live/states.md, and the newest live/briefs/<day>.md, split at its own headings. Nothing is rewritten. Once either is of a later
   day than the newest brief, the briefs have stopped: its text and link are left out (words()). Read off the dates, so no switch day is set here.
-- Forecasters: live/experts.csv, our short summary and the link of each forecaster's newest post, 48 h back.
+- Forecasters: live/experts.csv, our short summary, the logged inches where the summary leaves them out (amount()), and the link of each forecaster's newest post, 48 h back.
 - Models by report morning, all 5 am to 5 am MST: NBM (app_maps.py's "sites", the same numbers as the snowfall map's labels), the
   NWS grid (nws_rows.pick) and the Utah Snow Ensemble's two family means (runs-<season> utah/<site>-fam, only steps that pass
   utah_fam_read.plausible(), as the scorer reads them; where the two lines overlap only the visible one is read: `about`, `one`). A morning with a missing end is left out. NBM's low, high and gust: flow runs/nbm, 6 am to 6 am MT.
@@ -504,6 +504,19 @@ def asks(main, now):
     return sorted({x["day"]: x for x in reversed(out)}.values(), key=lambda x: x["day"], reverse=True)
 
 
+def amount(r):
+    """A row's logged snow in words, or None when it has none or its summary gives the same numbers."""
+    lo, hi, said = r.get("snow_lo"), r.get("snow_hi"), r["summary"]
+    if not hi and not lo:
+        return None
+    a, b = re.escape(lo or ""), re.escape(hi or "")
+    if re.search(rf"(?<![\d.]){a}(-|–| to ){b}(?![\d.]\d|\d)" if lo and hi else rf"(under|up to|below|less than|at most) {b}(?!\d)|(?<![\d.-]){b} in" if hi else rf"(?<![\d.-]){a}(\+| in)", said):
+        return None
+    inches = f'{lo}–{hi}"' if lo and hi and lo != hi else f'{hi}"' if lo and hi else f'up to {hi}"' if hi else f'{lo}" or more'
+    where = r.get("stake") or r.get("site") or "snow"
+    return f"{where[0].upper()}{where[1:]}: {inches}" + (f", {r['window_stated']}" if r.get("window_stated") else "")
+
+
 def experts(main, now):
     got = {k: {} for k in [*REGIONS, "big"]}
     for r in rows(main / "live" / "experts.csv"):
@@ -513,10 +526,9 @@ def experts(main, now):
             continue
         t = when(r["issued_utc"]) or read
         old = got[key].get(r["author"])
-        item = {"who": r["author"], "posted": iso(t), "exact": bool(r["issued_utc"]), "url": r["url"], "says": [r["summary"]]}
+        item = {"who": r["author"], "posted": iso(t), "exact": bool(r["issued_utc"]), "url": r["url"], "says": [x for x in (r["summary"], amount(r)) if x]}
         if old and old["url"] == item["url"]:
-            if r["summary"] not in old["says"]:
-                old["says"].append(r["summary"])
+            old["says"] += [x for x in item["says"] if x not in old["says"]]
         elif not old or old["posted"] <= item["posted"]:
             got[key][r["author"]] = item
     return {k: sorted(v.values(), key=lambda x: x["posted"], reverse=True) for k, v in got.items()}
@@ -547,7 +559,8 @@ def fam_cum(j, text):
 
 def fam_mornings(cum):
     """Report morning -> {gefs, ecmwf, about, one}: the 24 h inches (12Z to 12Z) per family; a missing end leaves it out.
-    about: a line was overlapped at an end, so that number is good to about a line's width. one: at both ends, so only one line was read."""
+    about: a line was overlapped at an end, so that number is good to about a line's width. one: at both ends and with one number, so only one line was read
+    (where the European's value was refused its number is the middle of its own steps, not the American line's)."""
     out = {}
     for fam, v in cum.items():
         for day, (x, over) in v.items():
@@ -557,7 +570,7 @@ def fam_mornings(cum):
                 d[fam] = r1(max(0, x - was[0]))
                 if over or was[1]:
                     d["about"] = True
-                if fam == "ecmwf" and "gefs" in d and over and was[1]:
+                if fam == "ecmwf" and d.get("gefs") == d[fam] and over and was[1]:
                     d["one"] = True
     return out
 
@@ -626,6 +639,8 @@ def models(git, runs, now, problems, maps):
                 for f, x in zip(j["frames"], v):
                     if f["morning"] > today.isoformat():
                         put(c, f["morning"], nbm=x)
+                    elif f["morning"] == today.isoformat():
+                        out[c]["this_morning"] = x          # for new_snow() until the report is in
             for c, v in j.get("steps", {}).items():         # not in a file made before Dec 24 2026
                 out[c]["nbm6"] = {"from": j["from"], "in": v}
 
@@ -706,7 +721,7 @@ def models(git, runs, now, problems, maps):
             if got:
                 out[c]["short"] = {"rrfs": got[0], "range": got[1]}
             hs = [h for h in range(1, 61) if h in v and (h - 1 in v or h == 1)]
-            out[c]["hourly"] = [{"t": iso(t0 + dt.timedelta(hours=h)), "in": round(max(0, v[h] - v.get(h - 1, 0)), 4)} for h in hs]
+            out[c]["hourly"] = [{"t": iso(t0 + dt.timedelta(hours=h)), "in": round(max(0, v[h] - (v.get(h - 1, 0) if h > 1 or v.get(0, 0) < .05 else 0)), 4)} for h in hs]      # more than line noise at hour 0 is the line already climbing
 
     def ensembles():
         head["ens"] = {}
@@ -730,6 +745,38 @@ def models(git, runs, now, problems, maps):
 
 
 # ------------------------------------------------------------------ what fell
+AIR_RUNS = 6                            # European runs read back for the air while snow already on the ground was falling
+
+
+def air(git, sites):
+    """{site: {time (Z): (700 mb C, share of members with 1 mm+)}}, each time from the newest European ensemble run that has it. Also where 700 mb is under the model's ground: app_days.py says why."""
+    out = {c: {} for c in sites}
+    for p in git.newest("flow", "runs/ecmwf_ifs025_ensemble", AIR_RUNS):
+        for c, s in json.loads(git.read("flow", p))["sites"].items():
+            if c in out:
+                out[c].update({x["valid"]: (x["temp"][1], x["wet"]) for x in s["steps"] if x["temp"][1] is not None and x["wet"] is not None})
+    return out
+
+
+def new_snow(reports, calls, mornings, air):
+    """{day: app_days.tag()'s snow} at one resort: the report's inches once it is in, else our number's part for that morning, else NBM's.
+    reports: fell()'s days, with the report's own water where it has any."""
+    got = {m["d"]: (m["nbm"], "nbm", None) for m in mornings if m.get("nbm") is not None}
+    ours = {}
+    for k in calls:
+        for d, v in day_split.by_morning(k).items():
+            ours.setdefault(d, (v, "ours", None))
+    got |= ours | {x["d"]: (x["in"], "report", x.get("water")) for x in reports if x["in"] is not None}
+    out = {}
+    for d, (v, src, _) in got.items():
+        y = (dt.date.fromisoformat(d) - dt.timedelta(1)).isoformat()
+        prior = got.get(y, (None, None, None))[0]
+        top = d if v >= 3 or not prior else y                  # the snow being skied: this report's, or the one before under a dusting
+        inches, _, water = got[top]
+        out[d] = {"in": v, "from": src, "before": prior, "heavy": days.heavy(dt.date.fromisoformat(top), air, inches / water if water and inches else None, dt.date.fromisoformat(d))}
+    return out
+
+
 def fell(main, today):
     last, out, also = {}, {}, {"CLN": ("Snowbird", "snowbird")}       # the forecast made at Alta is for both; each reports its own snow
     for r in rows(main / "live" / "reported.csv"):
@@ -746,6 +793,8 @@ def fell(main, today):
                 since = num(r.get("snow_since_close"))      # the resort's own number, where it gives one; never larger than its 24 h
                 if since is not None and x["in"] is not None and since <= x["in"]:
                     x["since"] = since
+                if num(r.get("swe_24h")):
+                    x["water"] = num(r["swe_24h"])
                 got.append(x)
         # base at the stake itself where the report gives one, else the resort's headline; terrain open is on the headline row
         base, pct = (next((last[k, d] for k in slugs for d in reversed(days) if (k, d) in last and last[k, d][col]), None)
@@ -906,15 +955,19 @@ def build(main, git, now, maps, online=True):
     data["alerts"], data["alertsMissed"] = alerts or (None, {})
     if data["alertsMissed"]:
         problems.append({"what": "some NWS weather alerts", "why": "no answer for " + ", ".join(n for r, v in data["alertsMissed"].items() for n in ([r] if v is True else v))})
+    part("the air the snow falls through", lambda: air(git, m), {})
+    skies = data.pop("the air the snow falls through")
+    part("new snow by day", lambda: {c: new_snow((data["fell"].get(c) or {}).get("days", []), calls.get(c, []), [{"d": today.isoformat(), "nbm": x.pop("this_morning", None)}] + x["mornings"], skies.get(c, {})) for c, x in m.items()}, {})
+    fresh_snow = data.pop("new snow by day")
     for c, x in m.items():
-        x["days"] = days.weather(x.get("steps") or [], nxt, light and light["days"].get(c))
+        x["days"] = days.weather(x.get("steps") or [], nxt, light and light["days"].get(c), fresh_snow.get(c), c)
     data["runs"]["light"] = light and min((x[nxt.isoformat()].get("run", light["run"]) for x in light["days"].values() if nxt.isoformat() in x), default=None)
     if wind and now - when(wind[0]["run"]) <= dt.timedelta(hours=14):
         data["runs"]["wind"] = wind[0]["run"]
         if wind[0]["gaps"]:
             problems.append({"what": "all of the hours on top of the mountains (HRRR)", "why": f"{wind[0]['gaps']} of 48 hours missing"})
         for c, hill in wind[1].items():
-            m[c]["top"] = {k: hill[k] for k in ("at", "miss")} | {"ft": wind[2][hill["top"]]["ft"], "hours": [
+            m[c]["top"] = {k: hill[k] for k in ("at", "miss", "note") if k in hill} | {"ft": wind[2][hill["top"]]["ft"], "hours": [
                 {k: h[k] for k in ("t", "mph", "dir")} for h in wind[0]["maps"][hill["top"]]["hours"] if h["t"] > wind[0]["run"]]}
     data["short"] = {"d": next_report(now).date().isoformat(), "hrrr": hrrr and hrrr[1]}
     for c, x in (hrrr[0] if hrrr else {}).items():
