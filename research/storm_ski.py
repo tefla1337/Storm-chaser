@@ -9,14 +9,16 @@ Usage (WORK holds what `pull` saved, or a checkout of research-data's storm-ski/
     storm_ski.py both   WORK --reviewed    Jackson's way of making the checks against Alta's, on Alta's days
     storm_ski.py storms WORK --reviewed    questions 1 to 3
     storm_ski.py ahead  WORK --reviewed    questions 4 to 6
+    storm_ski.py after  WORK --reviewed    asked after the look, leads only: other lines, chance, flags against how the storm skied, bigger or better
 
-WORK files: alta.csv (branch climo, Collins, 4 am to 4 am, named by its first day), rb_daily.csv (Rendezvous Bowl), snotel.json (766 and 689, daily), raob/, gefs/, closed.csv.
+WORK files (raob and gefs as folders of `pull`'s small files, or packed as raob.csv.gz and gefs.csv.gz): alta.csv (branch climo, Collins, 4 am to 4 am, named by its first day), rb_daily.csv (Rendezvous Bowl; else the one in ../rendezvous-bowl), snotel.json (766 and 689, daily), raob/, gefs/, closed.csv.
 A ski day is a date; its morning report ends at about 4 am that day. 700 mb winds in knots, temperatures in C. Needs numpy; pull needs pygrib and requests.
 """
 import collections
 import csv
 import datetime as dt
 import functools
+import gzip
 import io
 import json
 import pathlib
@@ -139,6 +141,17 @@ def pull(work, winters):
 
 
 # ---- what happened ----
+def saved(work, name):
+    """Every row of WORK/name.csv.gz, else of the files in WORK/name."""
+    if (work / f"{name}.csv.gz").exists():
+        with gzip.open(work / f"{name}.csv.gz", "rt", newline="") as o:
+            yield from csv.DictReader(o)
+        return
+    for f in sorted((work / name).glob("*.csv")):
+        with open(f, newline="") as o:
+            yield from csv.DictReader(o)
+
+
 def load_snow(work):
     """{place: {ski day: (snow, water or nan)}}: what the morning report of that day holds."""
     with open(work / "alta.csv") as f:
@@ -149,7 +162,8 @@ def load_snow(work):
         if d not in stake and d - D1 in gauge and d - 2 * D1 in gauge and gauge[d - D1] - gauge[d - 2 * D1] < .1 - 1e-9:
             stake[d] = (0., 0.)
         d += D1
-    with open(work / "rb_daily.csv") as f:
+    f = work / "rb_daily.csv"
+    with open(f if f.exists() else work.resolve().parent / "rendezvous-bowl" / "rb_daily.csv") as f:
         bowl = {dt.date.fromisoformat(r["date"]): (float(r["bowl_in"]), np.nan) for r in csv.DictReader(f) if r["bowl_in"]}
     return {"CLN": stake, "JHRV": bowl}
 
@@ -166,10 +180,8 @@ def prec(work, station):
 def balloons(work):
     """{UTC time: (t, speed)} at 700 mb, straight lines in log pressure between the levels either side."""
     by, out = collections.defaultdict(set), {}
-    for f in sorted((work / "raob").glob("*.csv")):
-        with open(f) as o:
-            for r in csv.DictReader(o):
-                by[r["validUTC"][:13]].add((r["pressure_mb"], r["tmpc"], r["drct"], r["speed_kts"]))
+    for r in saved(work, "raob"):
+        by[r["validUTC"][:13]].add((r["pressure_mb"], r["tmpc"], r["drct"], r["speed_kts"]))
     for k, q in by.items():
         q, v = sorted(q, key=lambda r: float(r[0])), []
         for cols in ((1,), (2, 3)):
@@ -190,17 +202,14 @@ def balloons(work):
 @functools.lru_cache(None)
 def load_runs(work):
     """{place: {run date: {"t" or "w" or "p": {hour: value}}}}"""
-    out = {p: {} for p in PTS}
-    for f in sorted((work / "gefs").glob("*.csv")):
-        with open(f) as o:
-            rows = list(csv.DictReader(o))
-        day, at_ = dt.date.fromisoformat(f.stem), collections.defaultdict(dict)
-        for r in rows:
-            for p in PTS:
-                at_[p, r["kind"]][int(r["hour"])] = float(r[p])
+    out, at_ = {p: {} for p in PTS}, collections.defaultdict(lambda: collections.defaultdict(dict))
+    for r in saved(work, "gefs"):
         for p in PTS:
-            u, v = at_[p, "u"], at_[p, "v"]
-            out[p][day] = {"t": at_[p, "t"], "w": {h: KT * np.hypot(u[h], v[h]) for h in u if h in v}, "p": at_[p, "p"]}
+            at_[r["run"]][p, r["kind"]][int(r["hour"])] = float(r[p])
+    for day, x in sorted(at_.items()):
+        for p in PTS:
+            u, v = x[p, "u"], x[p, "v"]
+            out[p][dt.date.fromisoformat(day)] = {"t": x[p, "t"], "w": {h: KT * np.hypot(u[h], v[h]) for h in u if h in v}, "p": x[p, "p"]}
     return out
 
 
@@ -604,6 +613,105 @@ def ahead(work):
         print(f"     {pair[0]} or {pair[1]} days, {len(x)} storms at either: Alta {x[:, 1].mean():.2f}, Jackson {x[:, 2].mean():.2f}, the forecast's pick {x[:, 3].mean():.2f}, the better {x[:, 4].mean():.2f}; pick over always Alta {m:+.2f} (90% {lo:+.2f} to {hi:+.2f}); chose Jackson {x[:, 5].mean():.0%}")
 
 
+# ---- after the look ----
+def share(ok, w, g):
+    m, lo, hi = by_winter(ok, w, g)
+    return f"{m:.0%} (90% {lo:.0%} to {hi:.0%}; {len(ok)})"
+
+
+def after(work):
+    global RATIO, WIND
+    g = np.random.default_rng(34)
+    keep = {p: table(work, p, set()) for p in PLACES}
+    a, S, _ = keep["CLN"]
+    print("which of the four judged days was good, Alta:", [f"{np.mean([s['days'][k] for s in S]):.0%}" for k in range(4)], "Jackson:", [f"{np.mean([s['days'][k] for s in keep['JHRV'][1]]):.0%}" for k in range(4)])
+    for p in PLACES:
+        Z = keep[p][1]
+        n = collections.Counter(s["winter"] for s in Z if s["good"] >= 2)
+        c = sorted(n[y] for y in {s["winter"] for s in Z})
+        print(f"{p}: storms that skied well a winter: middle {np.median(c):.0f}, from {c[0]} to {c[-1]}; by month", {m: pct(sum(s['good'] >= 2 for s in Z if s['d'].month == m), sum(s['d'].month == m for s in Z)) for m in (11, 12, 1, 2, 3, 4)})
+        by = [[s for s in Z if s["winter"] == y] for y in sorted({s["winter"] for s in Z})]
+        by = [w for w in by if len(w) > 1]
+        top = [max(range(len(w)), key=lambda i: (w[i]["snow"], w[i]["d"])) for w in by]
+        luck = [sum(q[t] >= max(q) for t, q in zip(top, [g.permutation([s["good"] for s in w]) for w in by])) for _ in range(4000)]
+        print(f"   snowiest had the most good days: {sum(w[t]['good'] >= max(s['good'] for s in w) for t, w in zip(top, by))} of {len(by)}; with good days dealt at random within a winter {np.mean(luck):.1f} (90% {np.percentile(luck, 5):.0f} to {np.percentile(luck, 95):.0f})")
+    print("Alta with other lines:")
+    base = RATIO, WIND
+    for r, w in ((11, 25), (10, 25), (12, 25), (11, 22), (11, 30)):
+        RATIO, WIND = r, w
+        z = table(work, "CLN", set())[1]
+        f = collections.Counter(k for s in z if s["good"] == 0 for k in s["why"])
+        tops = [max((s for s in z if s["winter"] == y), key=lambda s: (s["snow"], s["d"]))["good"] >= max(s["good"] for s in z if s["winter"] == y) for y in {s["winter"] for s in z} if sum(s["winter"] == y for s in z) > 1]
+        print(f"   {r}:1 and {w} kt: skied well {pct(sum(s['good'] >= 2 for s in z), len(z))}, disappointed {sum(s['good'] == 0 for s in z)}, reasons {dict(f.most_common(3))}; snowiest best in {pct(sum(tops), len(tops))}")
+    RATIO, WIND = base
+    fresh = [(d, x) for d in a.snow if season(d) and 2004 <= winter(d) <= 2025 and (x := a.day(d)) and x["Fresh"] and x["good"] is not None]
+    print("Alta's fresh days: top layer under 11:1 (or upside down) by the 700 mb temperature and wind over its 24 hours")
+    rows = []
+    for d, x in fresh:
+        day = d if x["n1"] >= LAYER else d - D1
+        q = [a.air(utc(day - D1, 12)), a.air(utc(day, 0)), a.air(utc(day, 12))]
+        rows.append((np.nanmean([v[0] for v in q]), np.nanmean([v[1] for v in q]), x["ratio"] < RATIO, not x["Light"]))
+    R = np.array(rows, float)
+    for lo, hi in ((-40, -12), (-12, WARM), (WARM, 20)):
+        for wlo, whi in ((0, WIND), (WIND, 200)):
+            q = R[(R[:, 0] > lo) & (R[:, 0] <= hi) & (R[:, 1] >= wlo) & (R[:, 1] < whi)]
+            print(f"   {lo} to {hi} C, {wlo} to {whi} kt: dense {pct(int(q[:, 2].sum()), len(q))}, Light failed {pct(int(q[:, 3].sum()), len(q))}")
+    print("flags against how the storm skied, and two storms of one winter: which had more good days?")
+    for p in PLACES:
+        a, Z, _ = keep[p]
+        A = Ahead(a)
+        for n, pair in enumerate(LEADS):
+            q = [(s, A.flags(r, s["d"]), [A.day(r, s["d"] + k * D1, n) for k in range(3)]) for s in Z if (r := run_for(a.runs, s["d"], pair))]
+            q = [(s, f, sum(x[0] for x in v), sum(x[1] for x in v)) for s, f, v in q if None not in v]
+            for name, test in (("no flag", lambda f: not any(f)), ("warm", lambda f: f[0]), ("windy", lambda f: f[1]), ("either", any)):
+                z = [s for s, f, *_ in q if test(f)]
+                if z:
+                    print(f"  {p} {pair[0]} or {pair[1]} days, {name}: skied well {share([s['good'] >= 2 for s in z], [s['winter'] for s in z], g)}, disappointed {sum(s['good'] == 0 for s in z)}, {np.mean([s['good'] for s in z]):.2f} good days")
+            for era, test in (("to 2014-15", lambda y: y <= 2014), ("since", lambda y: y > 2014)):
+                z = [(any(f), s["good"] >= 2) for s, f, *_ in q if test(s["winter"])]
+                print(f"     {era}: skied well without a flag {pct(sum(o for f, o in z if not f), sum(not f for f, _ in z))}, with one {pct(sum(o for f, o in z if f), sum(f for f, _ in z))}")
+            pairs = [(x, y) for i, x in enumerate(q) for y in q[:i] if x[0]["winter"] == y[0]["winter"] and x[0]["good"] != y[0]["good"]]
+            ys = [x[0]["winter"] for x, _ in pairs]
+            tell = lambda k: [(.5 if k(x) == k(y) else float((k(x) > k(y)) == (x[0]["good"] > y[0]["good"]))) for x, y in pairs]
+            for name, k in (("snow that fell", lambda t: t[0]["snow"]), ("forecast snow", lambda t: t[2]), ("forecast good days", lambda t: t[3]), ("fewer flags", lambda t: -sum(t[1]))):
+                print(f"     {name} names the better-skiing storm: {share(tell(k), ys, g)}")
+            d = np.array(tell(lambda t: t[3])) - np.array(tell(lambda t: t[2]))
+            print("     forecast good days less forecast snow: {:+.0%} (90% {:+.0%} to {:+.0%})".format(*by_winter(d, ys, g)))
+    print("Aybars's own trips: the flags ahead (warm, windy)")
+    for p, d in (("CLN", dt.date(2024, 1, 13)), ("JHRV", dt.date(2025, 2, 1)), ("CLN", dt.date(2026, 4, 1))):
+        a = keep[p][0]
+        A = Ahead(a)
+        print(f"   {p} {d}:", {f"{x} or {y} days": A.flags(r, d) if (r := run_for(a.runs, d, (x, y))) else None for x, y in LEADS}, "measured", perfect(a, d))
+    print("the same dates, both places scored Jackson's way (temperature for Light, the model's air), three days from the storm's first")
+    a, b = keep["CLN"][0], keep["JHRV"][0]
+    for label, more in (("as it is", 0), ("4 kt added at both", 4)):
+        q, sent = [], []
+        for s in keep["CLN"][1] + keep["JHRV"][1]:
+            v = [[checks(x.snow, lambda t, x=x: (x.model(t)[0], x.model(t)[1] + more), s["d"] + k * D1, True) for k in range(3)] for x in (a, b)]
+            if all(c and c["good"] is not None for z in v for c in z):
+                q.append((s["winter"], *(sum(c["good"] for c in z) for z in v)))
+                sent.append(s)
+        q = np.array(q, float)
+        if not more:
+            alike = {s_["d"]: r_[1:] for s_, r_ in zip(sent, q)}
+        print(f"   {label}: Alta {q[:, 1].mean():.2f}, Jackson {q[:, 2].mean():.2f}, {len(q)} storms; Jackson less Alta " + "{:+.2f} (90% {:+.2f} to {:+.2f})".format(*by_winter(q[:, 2] - q[:, 1], q[:, 0], g)))
+    A, B = Ahead(a), Ahead(b)
+    for n, pair in enumerate(LEADS):
+        rows = []
+        for s in keep["CLN"][1] + keep["JHRV"][1]:
+            r = run_for(a.runs, s["d"], pair)
+            v = [[X.day(r, s["d"] + k * D1, n) for k in range(3)] if r else [None] for X in (A, B)]
+            if s["d"] in alike and None not in v[0] + v[1]:
+                x, y = alike[s["d"]]
+                go = (sum(z[1] for z in v[1]), sum(z[0] for z in v[1])) > (sum(z[1] for z in v[0]), sum(z[0] for z in v[0]))
+                calm = (-sum(B.flags(r, s["d"])), sum(z[0] for z in v[1])) > (-sum(A.flags(r, s["d"])), sum(z[0] for z in v[0]))
+                deep = sum(z[0] for z in v[1]) > sum(z[0] for z in v[0])
+                rows.append((s["winter"], x, y, y if go else x, y if calm else x, max(x, y), y if deep else x))
+        q = np.array(rows, float)
+        print(f"   {pair[0]} or {pair[1]} days, {len(q)} storms: always Alta {q[:, 1].mean():.2f}, always Jackson {q[:, 2].mean():.2f}, more forecast good days {q[:, 3].mean():.2f}, fewer flags {q[:, 4].mean():.2f}, more forecast snow {q[:, 6].mean():.2f}, the better {q[:, 5].mean():.2f}; "
+              + "the first pick over the better of the two habits {:+.2f} (90% {:+.2f} to {:+.2f})".format(*by_winter(q[:, 3] - q[:, 1 + int(q[:, 2].mean() > q[:, 1].mean())], q[:, 0], g)) + ", over more snow {:+.2f} ({:+.2f} to {:+.2f})".format(*by_winter(q[:, 3] - q[:, 6], q[:, 0], g)))
+
+
 PLACES = ("CLN", "JHRV")
 
 if __name__ == "__main__":
@@ -617,4 +725,4 @@ if __name__ == "__main__":
     elif "--reviewed" not in sys.argv:
         sys.exit("the rules are read first: add --reviewed once section 34 is reviewed and, for all but words, the words test is in")
     else:
-        {"words": words, "both": both, "storms": report, "ahead": ahead}[cmd](work)
+        {"words": words, "both": both, "storms": report, "ahead": ahead, "after": after}[cmd](work)
