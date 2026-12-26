@@ -212,8 +212,7 @@
     let layer = names[0],
       model = "phys",
       run = null, // the start of the run picked; null, or one this map doesn't have: the run it opens on
-      view = store.get("view") in VIEWS ? store.get("view") : "west",
-      ratio = store.get("ratio") in RATIOS ? store.get("ratio") : "utah";
+      view = store.get("view") in VIEWS ? store.get("view") : "west";
     const chips = (kind, all, on) =>
       all.map(([k, l]) => `<button class="chip" data-${kind}="${k}" aria-pressed="${k === on}">${l.name}</button>`).join("");
     setTimeout(() => {
@@ -235,13 +234,12 @@
         shown = () => (runsOf(kind()).includes(run) ? run : D.runList[kind()]?.[0]),
         from = () => runFolder(kind(), shown()),
         regular = () => runFolder("flow", shown()),
-        paint = (k, t, between) => drawTrack(cv, view, k, t, from(), between, layer === "total" ? ratio : null, runsOf("total")[0]);
+        paint = (k, t, between) => drawTrack(cv, view, k, t, from(), between, layer === "total", runsOf("total")[0]);
       const tell = () => {
         const t = now.time,
           total = layer === "total",
           what = total ? `Inches of new snow since ${mt(now.since)}` : LAYERS[layer].what;
-        wh.innerHTML = `<b>${LAYERS[layer].title}${total ? `, ${RATIOS[ratio].name}` : ""}<small>${LAYERS[layer].from || MODELS[model].from}</small><small>${what}</small></b><b>${total ? "By " : ""}${mt(t, { weekday: "long", month: "short", day: "numeric" })}, ${mt(t, { hour: "numeric" })} MT<small>Hour ${now.hour} of the ${zrun(now.run)} run${now.hour < 360 && now.k === now.count - 1 ? ", where it ends" : ""}</small></b>`;
-        if (total) el.querySelector(".stakes").innerHTML = stakes(now);
+        wh.innerHTML = `<b>${LAYERS[layer].title}<small>${LAYERS[layer].from || MODELS[model].from}</small><small>${what}</small></b><b>${total ? "By " : ""}${mt(t, { weekday: "long", month: "short", day: "numeric" })}, ${mt(t, { hour: "numeric" })} MT<small>Hour ${now.hour} of the ${zrun(now.run)} run${now.hour < 360 && now.k === now.count - 1 ? ", where it ends" : ""}</small></b>`;
       };
       const draw = async () => {
         if (busy) {
@@ -286,9 +284,7 @@
           el.querySelector(".kinds").innerHTML = track
             ? `${["Rain", "Snow", "Sleet, freezing rain"].map((n, k) => `<b>${n}</b>${WATER.map((x) => `<i style="background:${x[k + 1]}"></i>`).join("")}`).join("")}<b></b>${WATER.map(([v]) => `<span>${String(v < 0.02 ? 0.02 : v).replace(/^0/, "")}</span>`).join("")}`
             : "";
-          if (!total) el.querySelector(".stakes").innerHTML = "";
           el.querySelector(".views").hidden = !single();
-          el.querySelector(".ratios").hidden = !total;
           el.querySelector(".models").hidden = !ai || single() || layer === "diff";
           el.querySelector(".says").textContent =
             L.says + (now.partial ? " This run is still coming in: sleet, freezing rain and the thickness lines are added about an hour after the rest." : "");
@@ -398,14 +394,6 @@
             draw();
           }),
       );
-      el.querySelectorAll("[data-ratio]").forEach(
-        (b) =>
-          (b.onclick = () => {
-            store.set("ratio", (ratio = b.dataset.ratio));
-            el.querySelectorAll("[data-ratio]").forEach((x) => x.setAttribute("aria-pressed", x === b));
-            draw();
-          }),
-      );
       cv.onpointermove = (e) => {
         const r = cv.getBoundingClientRect(),
           q = now?.read(e.clientX - r.left, e.clientY - r.top);
@@ -421,25 +409,11 @@
       names.map((k) => [k, LAYERS[k]]),
       layer,
     )}</div><div class="map"><div class="when"></div><canvas role="img" aria-label="Weather map from the European model; the words below it say what it shows"></canvas></div>
-    <div class="chips scroll ratios" hidden>${chips("ratio", Object.entries(RATIOS), ratio)}</div><div class="play"><button class="btn go">Play</button><input type="range" min="0" max="30" value="0" disabled aria-label="Forecast time"></div><div class="chips scroll runs"></div><div class="chips scroll models" hidden>${chips("model", Object.entries(MODELS), model)}</div><div class="chips scroll views" hidden>${chips("view", Object.entries(VIEWS), view)}</div><div class="kinds"></div><div class="key"></div><div class="stakes"></div><p class="small says" style="border:0;padding:8px 0 0"></p></div>`;
+    <div class="play"><button class="btn go">Play</button><input type="range" min="0" max="30" value="0" disabled aria-label="Forecast time"></div><div class="chips scroll runs"></div><div class="chips scroll models" hidden>${chips("model", Object.entries(MODELS), model)}</div><div class="chips scroll views" hidden>${chips("view", Object.entries(VIEWS), view)}</div><div class="kinds"></div><div class="key"></div><p class="small says" style="border:0;padding:8px 0 0"></p></div>`;
   }
 
   const snowKey = () =>
     LOOK.snow.map(([v, c]) => `<span><i style="background:${c}"></i>${v % 1 && v > 1 ? "" : v < 1 ? "TR" : v + '"'}</span>`).join("");
-  /* That run's total at each resort, at the time on the map, both ways. Alta and Jackson also get it with the run's water raised to their
-     gauges, the number the 15-day chart draws (app_radar.py raise_map). */
-  const stakes = (m) =>
-    `<div class="scroll"><table class="tbl"><thead><tr><th>New snow by then</th>${Object.values(RATIOS)
-      .map((r) => `<th class="n">${r.name}</th>`)
-      .join("")}<th class="n">Water</th></tr></thead><tbody>${Object.entries(D.regions)
-      .flatMap(([, r]) => r.sites)
-      .filter((c) => m.sites[c])
-      .map(
-        (c) =>
-          `<tr><td>${esc(both(D.sites[c]))}${m.sites[c][3] >= 1 ? `<small><b>About ${Math.round(m.sites[c][3])}"</b> once corrected: the water is raised to what falls here</small>` : ""}</td><td class="n">${amount(m.sites[c][0])}</td><td class="n">${amount(m.sites[c][1])}</td><td class="n">${m.sites[c][2].toFixed(2)}"</td></tr>`,
-      )
-      .join("")}</tbody></table></div><p class="small">The map's colors are this run as it comes, and it holds too little water for the mountains: about half of what falls at Alta, three quarters at Jackson. Colorado runs low too, by a fifth to a half at the four gauges we checked. Colorado's and Targhee's numbers aren't raised: we haven't worked out by how much there.</p>`;
-
   /* ---- pages ---- */
   /* ---- the next ski day and the week (app_days.py) ---- */
   const minus = (x) => String(x).replace("-", "−"),
@@ -1274,7 +1248,7 @@
   <div class="two">${Object.entries(PLACE)
     .map(([, name], i) => `<div class="far"><h3>${name}</h3>${grids[i].html(abreast() ? level : grids[i].high)}</div>`)
     .join("")}</div>
-  <p class="small">${lone(t, "CLN").length ? "The European deterministic run is ECMWF's main 9 km forecast, long called HRES. Since May 2026 the same run is also the ensemble's control run. " : ""}All snow uses the Utah ratio. At Alta a run's first three and a half days are corrected by temperature: the stake's snow is fluffier than the formula says near 6°F (about 1,300 feet above the stake) and denser from the mid teens up. Later days, where the temperature itself is less sure, take a flat 10% off, so a storm's number can shift as it comes inside that window. The models' own water is far too low for the Wasatch and a little low for the Tetons, so it is raised to what gauges at Alta and on Teton Pass caught in the last three winters. The test covers the European and American ensembles; the AI one is too new, and days 14 and 15 are out of reach.${lone(t, "CLN").length ? " The total snow map above shows the deterministic run as it comes, so its colors at Alta are about half of this; the table under it gives this number too." : ""}</p>`;
+  <p class="small">${lone(t, "CLN").length ? "The European deterministic run is ECMWF's main 9 km forecast, long called HRES. Since May 2026 the same run is also the ensemble's control run. " : ""}All snow uses the Utah ratio. At Alta a run's first three and a half days are corrected by temperature: the stake's snow is fluffier than the formula says near 6°F (about 1,300 feet above the stake) and denser from the mid teens up. Later days, where the temperature itself is less sure, take a flat 10% off, so a storm's number can shift as it comes inside that window. The models' own water is far too low for the Wasatch and a little low for the Tetons, so it is raised to what gauges at Alta and on Teton Pass caught in the last three winters. The test covers the European and American ensembles; the AI one is too new, and days 14 and 15 are out of reach.${lone(t, "CLN").length ? " The total snow map above shows the deterministic run as the model has it, so its colors at Alta come to a little over half of this." : ""}</p>`;
       runChips(el, runs, run, (i) => {
         run = i;
         paint();
