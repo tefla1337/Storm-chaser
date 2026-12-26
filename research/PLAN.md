@@ -2897,7 +2897,7 @@ Read once, on Jan 2, for Dec 12 to Jan 1 (`TODO.md`); never rerun.
 
 **If he drops it,** the looks and their images stop. The RRFS charts are still fetched and saved (`rrfs_sites` stays): §11, §27 and the average are built on them.
 
-## 32. Is the newest European run closer than the average of the last few? (rules fixed Dec 26 2026, before any of these runs was set beside a gauge)
+## 32. Is the newest European run closer than the average of the last few? (rules fixed Dec 26 2026, revised the same day after review, before any of these runs was set beside a gauge)
 
 **Why.** The app now shows four European (ECMWF) single runs a day, with the two before each. When the newest one jumps, nothing here says whether to believe it. `playbook/model-trust.md` tells a brief at 4 to 6 days that
 "agreement and trend matter more than any number"; that has never been tested. **Gate:** how a brief, or Aybars at the Storm track and Total snow maps, reads a run that disagrees with the ones before it.
@@ -2906,8 +2906,12 @@ Read once, on Jan 2, for Dec 12 to Jan 1 (`TODO.md`); never rerun.
 From the literature (abstract only): Hamill (2003, *Weather and Forecasting* 18, 933-937) found that extending a trend across runs had little value, in 23 years of an older American model's temperatures. Averaging runs of different start times
 is an old, cheap way to lower the average miss, partly just by smoothing. So an average that wins here is no surprise; the guard below asks if it wins by more than smoothing.
 
-**Data.** Open-Meteo's Single Runs API: every 00, 06, 12 and 18z run of the 9 km ECMWF single run, hourly water at the nearest grid point, free (CC BY 4.0). About 1,200 runs, a few MB, instead of 9 GB of ECMWF's own files. **Before any
-reading, a few runs are set against ECMWF's own files.** The source's 3-hourly steps past hour 90 are spread evenly over the hours, which only matters at a day's edge.
+**Data.** Open-Meteo's Single Runs API: every 00, 06, 12 and 18z run of the 9 km ECMWF single run, hourly water at the nearest grid point, free (CC BY 4.0). About 1,200 runs, a few MB, instead of 9 GB of ECMWF's own files. The source's 3-hour steps past hour 90
+and 6-hour steps past hour 144 are spread over the hours, which only matters at a day's edge.
+- **First, five runs are set against ECMWF's own files** (`run_archive.py check`): 00z Jan 15 2025, 18z Mar 5 2025, 12z Jan 6 2026 and 06z Feb 10 2026 on the 0.25° files, 06z Dec 14 2026 on the 0.1° ones; one with under an inch of water over the six gauges
+  gives way to the next day's. Each passes if its steps match best with no shift in time (tried: 1 and 3 hours either way), the correlation is 0.90+, and, on the 0.1° run, the total is within 10%. **Any run that fails stops the test** until the reason is found.
+  *Run Dec 26, before any gauge was read:* every run's best match is with no shift, and the 0.1° run matches at 0.98 with 3.16" against 3.11". Two of the four 0.25° runs fell under 0.90 (0.898 and 0.800). The reason is the coarser file: one point of it stands for a
+  quarter degree of mountains. Set against the average of nine of the service's points over that area, the two match at 0.96 and 0.94. The 0.90 line was not moved; the nine-point step was added after the failure.
 - **Two winters, 2024-25 and 2025-26,** one model version throughout: cycle 49r1 began Nov 12 2024, 50r1 on May 12 2026. This winter runs on 50r1 and is not read.
 - **Gauges, days, regions, gaps:** §14's, its two second reads left out. Water, not snow. Utah, Jackson and Colorado count a third each.
 
@@ -2935,18 +2939,22 @@ Range: whole 10-day blocks of issue dates redrawn within each winter, all places
 **After a big jump (the decision itself; each window read separately).** A jump: after the factor, the newest is 1.5+ times the average of the two earlier runs, or they are 1.5+ times it, and they are 0.30"+ apart at a place.
 A region's issue time scores the average miss, in inches of water, over its jumping places, for the newest, the three-run average and the two earlier runs' average. **One vote a storm:** in each region the first jump to come in counts,
 and every other within the next 5 days is dropped; then the next first. Not the widest, which would need later runs to know. The regions' storms are pooled. Ranges as in §14: 95%, whole 10-day blocks, all regions together.
-- **Under 20 storms: counts only.**
-- **Follow the newest:** its miss is smaller than the average's, the range of the difference clear of 0, and it is no larger without the factor, since the app's maps carry none. **Use the average:** the mirror.
-- **Otherwise: not decided.** How the two earlier runs did is printed beside; if they beat both, that is said.
+Days 3 to 4 is the main reading here too; the others are marked supporting.
+- **Under 20 storms: counts only,** no miss and no range.
+- **Follow the newest:** its miss is smaller than the average's, the range of the difference clear of 0, both winters the same way, and it is no larger without the factor, since the app's maps carry none. **Use the average:** the mirror.
+- **Otherwise: not decided.** The two earlier runs' miss is printed beside; where it is smaller than both others, each range clear of 0, the page says they beat both.
+- There is no smoothing guard here, on purpose: after a jump the choice is which number to go by, and an average that wins by hedging is still the better number. A reading of "use the average" says so, and never that the jump was wrong.
 - Jumps up and jumps down are printed apart, with counts and no label.
 
-**Printed beside, no verdict:** the average of two runs, and of four (days 1 to 2 and 3 to 4, no 00z issue times: the fourth run back stops short of the window), each with the newest on the same rows; the newest against the one run before it, by start
-hour, which says what an 06z or 18z run adds; each region; windows where the newest and the average together come to 0.50"+; and, on 00z runs for days 1 to 2 and 6 to 8, §14's saved ensemble mean beside the newest and the average, each with its own factor.
+**Printed beside, no verdict:** the average of two runs, and of four (days 1 to 2, and 3 to 4 without the 00z issue times, where the fourth run back stops short), each with the newest on the same rows; the newest against the one run before it, by start
+hour, which says what an 06z or 18z run adds; each region; windows where the newest and the average of three come to 0.50"+ on average; and, on 00z runs for days 1 to 2 and 6 to 8, §14's saved ensemble mean beside the newest and the average, each with its own factor.
 
 **What a result can do.** One proposal to Aybars: a line on how a brief and the app's two maps read a jump, and what to do with the trend card at 4 to 6 days. Nothing in `playbook/` changes here.
 **It can't say** anything about days 9 to 15, snow ratio, where a storm track goes, the ensembles' own trend, other models, or this winter's model version.
 
-**Weak spots.** Two winters is few, and each factor rests on one. The rows overlap heavily; the 10-day blocks are the guard, about 30 of them. Nearest grid point on a 9 km grid. The archive is a third party's copy.
+**Weak spots.** Two winters is few, and each factor rests on one. The rows overlap heavily; the 10-day blocks are the guard, about 30 of them. The reviewer's trial on invented data put the 95% range at 2 to 4 points either side: a true gain of 10% was called every time, 5% two times in three or better, and a tie was called for a side under one time in ten. The jump
+reading is weaker: "not decided" is likely unless the gap is large. Nearest grid point on a 9 km grid. The archive is a third party's copy.
+The guard's line is fitted by squares and scored by plain miss, the usual shortcut.
 "First jump" depends on 1.5 times and 0.30", taken from §14 and not tried at other values. A half-inch storm that every run missed the same way counts for neither side.
 
 **Order of work.** (1) `run_archive.py`: the pull and a coverage page, counts only, with the check against ECMWF's files. (2) `run_score.py`, tested on invented data: a planted better newest run is found, a planted better average is found, runs that are

@@ -4,8 +4,9 @@
 Usage:
     run_archive.py pull     <out_dir> [season ...]   writes <season>-hres.csv.gz; run it again to fill what is missing
     run_archive.py coverage <out_dir>                 writes coverage.md: counts, never an amount
+    run_archive.py check    <out_dir>                 five runs against ECMWF's own files -> source-check.md; no gauge is read
 
-Standard library only; not used by any scheduled run. Every 00, 06, 12 and 18z run, 9 km grid, nearest grid point, CC BY 4.0.
+Only `check` needs more than the standard library (numpy, pygrib). Not used by any scheduled run. Every 00, 06, 12 and 18z run, 9 km grid, nearest grid point, CC BY 4.0.
 00z and 12z runs are kept to hour 264, 06z and 18z runs to hour 144, where ECMWF stops them.
 The free service allows 10,000 calls a day and counts each place as one: two winters are 7,344.
 
@@ -30,6 +31,14 @@ SEASONS = (2024, 2025)
 GAUGES = ("CLN", "689:WY:SNTL", "825:CO:SNTL", "335:CO:SNTL", "505:CO:SNTL", "415:CO:SNTL")
 HOURS = {0: 264, 6: 144, 12: 264, 18: 144}
 WORKERS, SAVE_EVERY = 12, 96
+
+# The runs `check` reads: where each start hour falls, and ECMWF's own file. The last is after ECMWF's 0.1 degree files began, so its
+# amounts can be held to the 9 km ones; the 0.25 degree files are coarser and are held to timing. A dry run gives way to the next day's.
+FILES = "https://storage.googleapis.com/ecmwf-open-data/{d:%Y%m%d}/{d:%H}z/ifs/{grid}/{stream}/{d:%Y%m%d%H}0000-{h}h-{stream}-fc{end}"
+CHECKED = ((dt.datetime(2025, 1, 15, 0), "0p25", "oper", ""), (dt.datetime(2025, 3, 5, 18), "0p25", "scda", ""),
+           (dt.datetime(2026, 1, 6, 12), "0p25", "oper", ""), (dt.datetime(2026, 2, 10, 6), "0p25", "scda", ""),
+           (dt.datetime(2026, 12, 14, 6), "0p1", "oper", "-sfc"))
+SHIFTS, DRY_MM, AMOUNT_OFF, LIKE = (-3, -1, 0, 1, 3), 25.4, 0.10, 0.90
 
 
 def runs(season):
@@ -135,11 +144,93 @@ def coverage(out):
     (out / "coverage.md").write_text("\n".join(L) + "\n")
 
 
+def file_water(run, grid, stream, end, pts):
+    """({hour: [mm since the start at each place]}) from ECMWF's own files, or None if a file is missing."""
+    import numpy as np
+    from app_maps import get, grib
+    steps = [*range(3, 145, 3), *(range(150, 241, 6) if HOURS[run.hour] > 144 else ())]
+
+    def one(h):
+        base = FILES.format(d=run, grid=grid, stream=stream, end=end, h=h)
+        row = next((r for r in map(json.loads, (get(base + ".index") or b"").decode().splitlines()) if r["param"] == "tp"), None)
+        return h, row and get(base + ".grib2", (row["_offset"], row["_offset"] + row["_length"] - 1))
+    with ThreadPoolExecutor(WORKERS) as ex:
+        raw = dict(ex.map(one, steps))
+    if None in raw.values():
+        return None
+    out = {}
+    for h, b in raw.items():
+        v, lat, lon, g = grib(b)
+        if (g.year, g.month, g.day, g.hour, g.endStep) != (run.year, run.month, run.day, run.hour, h):
+            raise ValueError(f"hour {h} is from another run or hour")
+        y, x = lat[:, 0], lon[0]
+        out[h] = []
+        for la, lo, _ in pts:
+            i, j = np.argsort(np.abs(y - la))[:2], np.argsort(np.abs(x - lo))[:2]      # the four points around the place
+            wi, wj = np.abs(y[i] - la)[::-1], np.abs(x[j] - lo)[::-1]
+            out[h].append(float(wi / wi.sum() @ v[np.ix_(i, j)] @ (wj / wj.sum())) * 1000)
+    return out
+
+
+def compare(api, own):
+    """({shift: correlation}, file's total, service's total) over every step and place. api: hourly mm by place; own: file_water()."""
+    import numpy as np
+    steps, top = sorted(own), len(next(iter(api.values())))
+    like, n = {}, len(api)
+    for sh in SHIFTS:
+        a, b = [], []
+        for prev, h in zip([0] + steps, steps):
+            if 0 <= prev + sh and h + sh <= top and prev >= 3 and h <= 141 + 99 * (top > 144):     # the same steps for every shift
+                a += [sum(api[i][prev + sh:h + sh]) for i in range(n)]
+                b += [own[h][i] - own[prev][i] for i in range(n)]
+        like[sh] = float(np.corrcoef(a, b)[0, 1])
+    last = steps[-1]
+    return like, sum(own[last]), sum(sum(api[i][:last]) for i in range(n))
+
+
+def line(name, grid, like, a, b, good):
+    return (f"| {name} | {grid.replace('p', '.')} | {', '.join(f'{v:.3f}' for v in like.values())} | {a / 25.4:.2f}\" / {b / 25.4:.2f}\" | "
+            f"{'yes' if good else '**no**'} |")
+
+
+def around(run, pts, off=(-0.125, 0, 0.125)):
+    """fetch(), each place the average of nine points over a quarter degree: what one point of the 0.25 degree file stands for."""
+    near = [(p[0] + i, p[1] + j) for p in pts for i in off for j in off]
+    got = [v for k in range(0, len(near), 9) for v in fetch(run, near[k:k + 9]).values()]
+    return {i: [sum(h) / 9 for h in zip(*got[9 * i:9 * i + 9])] for i in range(len(pts))}
+
+
+def check(out):
+    pts = [places()[c] for c in GAUGES]
+    L = ["# Open-Meteo's single runs against ECMWF's own files", "",
+         "Six gauges, every 3-hour step to hour 144 and 6-hour step to hour 240. No gauge was read. Rules: research/PLAN.md section 32.", "",
+         "| Run | ECMWF's grid | Correlation by hours shifted: " + ", ".join(f"{s:+d}" for s in SHIFTS) + " | Water, all places: file / service | Passes |", "|---|---|---|---|---|"]
+    for run, grid, stream, end in CHECKED:
+        for _ in range(10):
+            api, own = fetch(run, pts), file_water(run, grid, stream, end, pts)
+            if api and own and sum(own[max(own)]) >= DRY_MM:
+                break
+            run += dt.timedelta(days=1)
+        like, a, b = compare(api, own)
+        good = max(like, key=like.get) == 0 and like[0] >= LIKE and (grid == "0p25" or abs(b / a - 1) <= AMOUNT_OFF)
+        name = f"{run:%Y-%m-%d %H}z"
+        if like[0] < LIKE and grid == "0p25":              # is it only the coarser grid?
+            L.append(line(name + ", one point", grid, like, a, b, good))
+            print(L[-1], flush=True)
+            like, a, b = compare(around(run, pts), own)
+            good, name = max(like, key=like.get) == 0 and like[0] >= LIKE, name + ", nine points around"
+        L.append(line(name, grid, like, a, b, good))
+        print(L[-1], flush=True)
+    (out / "source-check.md").write_text("\n".join(L) + "\n")
+
+
 def main(argv):
     if len(argv) >= 2 and argv[0] == "pull":
         pull(pathlib.Path(argv[1]), [int(a) for a in argv[2:]] or SEASONS)
     elif len(argv) == 2 and argv[0] == "coverage":
         coverage(pathlib.Path(argv[1]))
+    elif len(argv) == 2 and argv[0] == "check":
+        check(pathlib.Path(argv[1]))
     else:
         sys.exit(__doc__)
 

@@ -140,15 +140,18 @@ def score(table, win, a=newest, b=average(3), regions=REGIONS, keep=None, guard=
     return float(gain(*(region_mean(m, regions) for m in miss)))
 
 
-def redraw(table, win, draws, a=newest, b=average(3), regions=REGIONS, own=False):
+def redraw(table, win, draws, a=newest, b=average(3), regions=REGIONS, own=False, rows=None):
+    """score()'s gain, once a draw. rows(r) may choose rows without looking at a forecast's amount; factors always come from every row."""
     n, res = len(next(iter(draws.values()))), []
     for lo in range(0, n, CHUNK):
         miss = ({}, {})
         for p in (p for ps in regions.values() for p in ps):
             r = table[p, win]
             w = np.array([draws[int(s), int(k)][lo:lo + CHUNK] for s, k in zip(r.season, r.block)]).T
+            k = np.ones(len(r.y), bool) if rows is None else rows(r)
             for m, side in zip(miss, (a, b)):
-                m[p] = (w * np.abs(factor(r, side if own else average(3), w) * side(r) - r.y)).sum(axis=1) / (w @ r.y)
+                off = np.abs(factor(r, side if own else average(3), w)[:, k] * side(r)[k] - r.y[k])
+                m[p] = (w[:, k] * off).sum(axis=1) / w[:, k].sum(axis=1) / ((w @ r.y) / w.sum(axis=1))
         res.append(gain(*(region_mean(m, regions) for m in miss)))
     return np.concatenate(res)
 
@@ -206,14 +209,17 @@ def jump_reading(storms, draws):
         diff = np.array([s[5][a] - s[5][b] for s in storms])
         span[a, b] = pct((diff @ n)[ok] / n.sum(axis=0)[ok], 2.5, 97.5)
     lo, hi = span["newest", "average"]
+    each = [np.mean([s[5]["newest"] - s[5]["average"] for s in storms if s[2] == w] or [0.0]) for w in SEASONS]
     if len(storms) < MIN_STORMS:
         name = "Counts only"
-    elif hi < 0 and raw["newest"] <= raw["average"]:
+    elif hi < 0 and raw["newest"] <= raw["average"] and max(each) < 0:
         name = "Follow the newest"
-    elif lo > 0 and raw["average"] <= raw["newest"]:
+    elif lo > 0 and raw["average"] <= raw["newest"] and min(each) > 0:
         name = "Use the average"
     else:
         name = "Not decided"
+    if len(storms) >= MIN_STORMS and span["newest", "earlier"][0] > 0 and span["average", "earlier"][0] > 0:
+        name += "; the two earlier runs beat both"
     return name, fac, raw, span
 
 
@@ -243,8 +249,9 @@ def days(w):
 
 
 def cell(table, w, draws, **kw):
-    extra = {k: v for k, v in kw.items() if k in ("a", "b", "regions", "own")}
-    return f"{pc(score(table, w, **kw))}, {rg(pct(redraw(table, w, draws, **extra), 2.5, 97.5))}"
+    rows = kw.pop("rows", None)
+    point = score(table, w, keep=rows and (lambda r, *_: rows(r)), **kw)
+    return f"{pc(point)}, {rg(pct(redraw(table, w, draws, rows=rows, **kw), 2.5, 97.5))}"
 
 
 def report(table, gaps, ens):
@@ -263,29 +270,30 @@ def report(table, gaps, ens):
     for w in WINDOWS:
         st = jumps(table, w)
         name, fac, raw, span = jump_reading(st, draws[w])
-        if not st:
-            L.append(f"| {days(w)} | Counts only | 0 | | | | | |")
+        if name == "Counts only":
+            L.append(f"| {days(w)} | Counts only | {len(st)} ({' / '.join(str(sum(s[0] == r for s in st)) for r in REGIONS)}) | | | | | |")
             continue
-        L.append(f"| {days(w)} | **{name}** | {len(st)} ({' / '.join(str(sum(s[0] == r for s in st)) for r in REGIONS)}) | "
+        L.append(f"| {days(w)}{'' if w == MAIN else ' (supporting)'} | **{name}** | {len(st)} ({' / '.join(str(sum(s[0] == r for s in st)) for r in REGIONS)}) | "
                  + " | ".join([" / ".join(f"{m[k]:.2f}" for k in SIDES) for m in (fac, raw)] + [f"{a:+.2f} to {b:+.2f}" for a, b in span.values()]) + " |")
     L += ["", "Jumps up and jumps down apart, no label:"]
     for w in WINDOWS:
         for up, name in ((True, "up"), (False, "down")):
             st = [s for s in jumps(table, w) if s[4] == up]
-            if st:
+            if 0 < len(st) < MIN_STORMS:
+                L.append(f"- {days(w)}, {name}: {len(st)} storms; too few to print more")
+            elif st:
                 near = collections.Counter(min(s[5], key=s[5].get) for s in st)
                 L.append(f"- {days(w)}, {name}: {len(st)} storms; miss, newest / average / earlier two, " + " / ".join(f"{np.mean([s[5][k] for s in st]):.2f}" for k in SIDES)
                          + "; nearest on " + " / ".join(str(near[k]) for k in SIDES))
     L += ["", "## Beside, no verdict", "", "Gain of the newest run, with its 95% range.", "", "| Against | " + " | ".join(map(days, WINDOWS)) + " |", "|---|" + "---|" * len(WINDOWS)]
-    four = {k: cut(r, ~np.isnan(r.f[:, 3])) for k, r in table.items() if k[1] != "6-8"}
     L.append("| The average of two runs | " + " | ".join(cell(table, w, draws[w], b=average(2)) for w in WINDOWS) + " |")
-    L.append("| The average of four runs, where the fourth reaches | " + " | ".join("not asked" if w == "6-8" else cell(four, w, draws[w], b=average(4)) for w in WINDOWS) + " |")
+    L.append("| The average of four runs, where the fourth reaches | " + " | ".join("not asked" if w == "6-8" else cell(table, w, draws[w], b=average(4), rows=lambda r: ~np.isnan(r.f[:, 3])) for w in WINDOWS) + " |")
     for z in (0, 6, 12, 18):
         L.append(f"| {z:02d}z against the one run before it | " + " | ".join(
-            "none" if z not in WINDOWS[w][1] else cell({k: cut(r, np.array([t.hour == z for t in r.time])) for k, r in table.items() if k[1] == w}, w, draws[w], b=before) for w in WINDOWS) + " |")
+            "none" if z not in WINDOWS[w][1] else cell(table, w, draws[w], b=before, rows=lambda r, z=z: np.array([t.hour == z for t in r.time])) for w in WINDOWS) + " |")
     for reg, ps in REGIONS.items():
         L.append(f"| {reg} alone, the average of three | " + " | ".join(cell(table, w, draws[w], regions={reg: ps}) for w in WINDOWS) + " |")
-    L.append(f"| Only windows where the two together come to {WET:.2f}\"+, the average of three | " + " | ".join(pc(score(table, w, keep=lambda r, a, b: (a + b) / 2 >= WET)) for w in WINDOWS) + " |")
+    L.append(f"| Only windows where the newest and the average of three come to {WET:.2f}\"+ on average | " + " | ".join(pc(score(table, w, keep=lambda r, a, b: (a + b) / 2 >= WET)) for w in WINDOWS) + " |")
     L += ["", "On 00z runs only, each side with its own factor. A gain above 0 means the first named was closer.", "", "| | " + " | ".join(map(days, ens)) + " |", "|---|" + "---|" * len(ens)]
     for name, side in (("newest run", newest), ("average of three runs", average(3))):
         L.append(f"| The ensemble's mean against the {name} | " + " | ".join(cell(t, w, draws[w], a=lambda r: r.f[:, 3], b=side, own=True) for w, t in ens.items()) + " |")

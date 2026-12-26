@@ -5,6 +5,7 @@ import datetime as dt
 import pathlib
 import sys
 import tempfile
+import warnings
 
 import numpy as np
 
@@ -46,6 +47,14 @@ check(every[0] == dt.datetime(2024, 11, 13) and every[-1] == dt.datetime(2025, 4
 tmp = pathlib.Path(tempfile.mkdtemp())
 ra.write(tmp / "x.csv.gz", {("2025-01-15T06", "CLN"): [0.1, None, 2.0]})
 check(ra.read(tmp / "x.csv.gz") == {("2025-01-15T06", "CLN"): [0.1, None, 2.0]}, "a blank hour stays blank on disk")
+
+rng = np.random.default_rng(3)
+api = {i: list(np.repeat(rng.gamma(0.3, 1.0, 88), 3)) for i in range(6)}
+own = {h: [sum(api[i][:h]) for i in range(6)] for h in [*range(3, 145, 3), *range(150, 241, 6)]}
+like, a, b = ra.compare(api, own)
+check(max(like, key=like.get) == 0 and like[0] > 0.999 and abs(a - b) < 1e-9, "the file check: the same water on the same clock passes")
+off = {i: v[1:] + [0.0] for i, v in api.items()}
+check(max(ra.compare(off, own)[0], key=ra.compare(off, own)[0].get) == -1, "a service whose clock is an hour early is caught")
 
 # --- the windows ---
 d = dt.date(2025, 1, 15)
@@ -100,6 +109,8 @@ check(abs(g + rs.score(sharp, "3-4", a=rs.average(3), b=rs.newest)) < 1e-12, "sw
 dr = rs.block_draws(sharp, ("3-4",), 50, 1)
 ones = {k: np.ones(3) for k in dr}
 check(np.allclose(rs.redraw(sharp, "3-4", ones), g), "a redraw that takes every block once gives the point gain")
+late = lambda r: np.array([t.hour == 18 for t in r.time])  # noqa: E731
+check(np.allclose(rs.redraw(sharp, "3-4", ones, b=rs.before, rows=late), rs.score(sharp, "3-4", b=rs.before, keep=lambda r, *_: late(r))), "one start hour alone: the redraw and the point gain agree")
 check(rs.label(0.08, (0.02, 0.1), (0.1, 0.05), -0.01) == "Not decided", "ahead only by smoothing is not a win")
 check(rs.label(-0.08, (-0.1, -0.02), (-0.1, -0.05), -0.01) == "The average is closer" and rs.label(-0.03, (-0.04, -0.01), (-0.1, -0.05), -0.01) == "The average is slightly closer", "the 5% line splits closer from slightly closer")
 check(rs.label(0.08, (0.02, 0.1), (0.2, -0.01), 0.1) == "Not decided", "one winter the other way is no win")
@@ -126,10 +137,20 @@ check([(s[0], s[1].day, s[4]) for s in st] == [("Utah", 21, True), ("Utah", 13, 
 check(st[0][6]["newest"] > 1 and abs(st[0][6]["earlier"]) < 1e-9, "each side's miss is its own")
 name, *_ = rs.jump_reading(st, rs.block_draws(flat, ("3-4",), 100, 1))
 check(name == "Counts only", "under 20 storms: counts only")
+with warnings.catch_warnings(), np.errstate(all="ignore"):          # weather that never varies leaves nothing to fit
+    warnings.simplefilter("ignore")
+    page = rs.report({(q, w): v for (q, _), v in flat.items() for w in rs.WINDOWS}, {}, {})
+check("| Days 3 to 4 | Counts only | 2 (2 / 0 / 0) | | | | | |" in page, "and the page then prints no miss and no range")
+two = [("Utah", dt.datetime(s, 12, 1) + dt.timedelta(days=6 * i), s, i // 2, True, {"newest": n, "average": 0.5, "earlier": e}, {"newest": n, "average": 0.5, "earlier": e})
+       for i in range(12) for s, n, e in ((2024, 0.1, 0.9), (2025, 0.52, 0.9))]
+each = {(s, b): np.ones(50) for s in rs.SEASONS for b in range(6)}
+check(rs.jump_reading(two, each)[0] == "Not decided", "one winter the other way is no jump reading")
+two = [(*q[:5], {"newest": 0.6, "average": 0.5, "earlier": 0.2}, q[6]) for q in two]
+check(rs.jump_reading(two, each)[0].endswith("the two earlier runs beat both"), "the two earlier runs beating both is said")
 t = table(5, (0.02, 0.9, 0.9, 0.9), dry=1.0)
 check(rs.jump_reading(rs.jumps(t, "3-4"), rs.block_draws(t, ("3-4",), 1000, 1))[0] == "Follow the newest", "jumps toward the truth read: follow the newest")
 t = table(6, (0.9, 0.02, 0.02, 0.02), dry=1.0)
-check(rs.jump_reading(rs.jumps(t, "3-4"), rs.block_draws(t, ("3-4",), 1000, 1))[0] == "Use the average", "jumps away from the truth read: use the average")
+check(rs.jump_reading(rs.jumps(t, "3-4"), rs.block_draws(t, ("3-4",), 1000, 1))[0].startswith("Use the average"), "jumps away from the truth read: use the average")
 
 # --- the page ---
 rs.DRAWS = 200
