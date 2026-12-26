@@ -5,7 +5,7 @@ SNOW. HRRR's own snowfall since the run began, in inches, the hour's share being
   hour 46 (its first row fits NOAA's hour 2), so the total at hour 2 is split evenly over hours 1 and 2.
 OUT. DIR/hrrr_00z.csv.gz: run_utc, lead_h, valid_utc, point, mph (80 m, raw), dir (degrees it comes from), snow_in (that hour). DIR/gaps_00z.csv: each run and hour left out, and what was missing.
 CHECK (--check): hours 2, 6 and 12 of 6 runs against NOAA's GRIB, over the whole tiles our points are in.
-Run: python3 research/hrrr_storm_pull.py DIR [--check]
+Run: python3 research/hrrr_storm_pull.py DIR [--check | --fresh]      (--fresh: November and April, to hrrr_00z_fresh.csv.gz)
 """
 import concurrent.futures as cf
 import csv
@@ -30,6 +30,11 @@ POINTS = {k + "-top": (t["lat"], t["lon"]) for k, t in aw.TOPS.items()} | {k + "
     s: p.POINTS[s] for s in ("CCU", "0CO", "CAABT", "CALVP", "STORM", "CAALP", "CAHPK", "AMB", "HDP", "JHS")}
 LEADS = 23
 CHECKS = ("2020121200", "2022021700", "2023011000", "2024030700", "2025021500", "2026021800")
+
+
+def fresh():
+    """November and April, for the southwest wind: PLAN section 53, the part added after the first reading."""
+    return [dt.datetime(y, m, d, tzinfo=dt.timezone.utc) for y in range(2021, 2027) for m in (4, 11) if (y, m) != (2026, 11) for d in range(1, 31)]
 
 
 def runs():
@@ -104,10 +109,11 @@ def main(out, *how):
     want = sorted({(y // TILE, x // TILE) for y, x in at.values()})
     if "--check" in how:
         return check(want)
+    new = "--fresh" in how
     with cf.ThreadPoolExecutor(28) as pool:
-        got = list(pool.map(lambda r: one(r, at, want), runs()))
+        got = list(pool.map(lambda r: one(r, at, want), fresh() if new else runs()))
     out.mkdir(parents=True, exist_ok=True)
-    with gzip.open(out / "hrrr_00z.csv.gz", "wt", newline="") as a, open(out / "gaps_00z.csv", "w", newline="") as b:
+    with gzip.open(out / f"hrrr_00z{'_fresh' * new}.csv.gz", "wt", newline="") as a, open(out / f"gaps_00z{'_fresh' * new}.csv", "w", newline="") as b:
         csv.writer(a).writerows([("run_utc", "lead_h", "valid_utc", "point", "mph", "dir", "snow_in")] + [r for rows, _ in got for r in rows])
         csv.writer(b).writerows([("run_utc", "lead_h", "missing")] + [g for _, gaps in got for g in gaps])
     print(f"{len(got)} runs, {sum(len(r) for r, _ in got)} rows, {sum(len(g) for _, g in got)} hours with a gap")

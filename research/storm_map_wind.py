@@ -5,6 +5,7 @@
   python3 research/storm_map_wind.py fetch DIR        STORM, CAALP and CAHPK from the avalanche center: DIR/stations3.csv.gz, a few minutes, about 200 MB read
   python3 research/hrrr_storm_pull.py DIR             the forecasts: DIR/hrrr_00z.csv.gz
   python3 research/storm_map_wind.py read DIR
+  python3 research/storm_map_wind.py fresh DIR        southwest wind on November and April days (hrrr_storm_pull.py DIR --fresh first); also fetches their readings
 """
 import concurrent.futures as cf
 import csv
@@ -268,8 +269,7 @@ def judge(k, storm, lift, own, show):
     show(f"  trust words, on the wind as it would then stand: speed {trust(final[0]) or 'left alone'} (now {words_now[0]}), side {trust(*final[1]) or 'left alone'} (now {words_now[1]})")
     out += [trust(final[0]), trust(*final[1])]
     if k == "steamboat":
-        sw = {d: [x for x in storm[d] if 203 <= x["way"] <= 247] for d in ds}
-        was, new = {d: right(x) for d, x in sw.items()}, {d: right([y | {"way": (y["way"] - 60) % 360} for y in x]) for d, x in sw.items()}
+        was, new = southwest(storm, 0, 60).values()
         n = sum(b for _, b in was.values())
         gain = redraws(groups, lambda g: rate(new, g) - rate(was, g)) if n else [0] * 1000
         yes = n >= 40 and rate(new, ds) >= rate(was, ds) + 0.1 and sum(x > 0 for x in gain) >= 900
@@ -281,6 +281,38 @@ def judge(k, storm, lift, own, show):
     m = {d: (word(st.mean(put(xs, page[winter(d)]))), word(st.mean(q["mph"] for q in xs))) for d, xs in lift.items()}
     show(f"  lift hours, every day: page over measured {sum(sum(put(xs, page[winter(d)])) for d, xs in lift.items()) / sum(q['mph'] for q in x):.2f} ({r[50]:.2f} to {r[949]:.2f}); the word of their mean right on {sum(a == b for a, b in m.values())} of {len(m)}")
     return tuple(out)
+
+
+def southwest(storm, *turns):
+    """({turn: {day: (right, hours)}}) of the storm hours HRRR has at 203 to 247 degrees."""
+    return {a: {d: right([x | {"way": (x["way"] - a) % 360} for x in xs if 203 <= x["way"] <= 247]) for d, xs in storm.items()} for a in turns}
+
+
+def fresh(folder):
+    path, fc = folder / "stations_fresh.csv.gz", forecasts(folder / "hrrr_00z_fresh.csv.gz")
+    if not path.exists():
+        num, rows = lambda x, k=1: None if x in ("M", "", None) else round(float(x) * k, 2), []
+        for y in w.WINTERS:
+            for m in (4, 11):
+                if (y, m) == (2026, 11):
+                    continue
+                url = w.IOWA.format(s="CCU", a=y, y=y).replace("month1=12", f"month1={m}").replace("month2=4&day2=2", f"month2={m + 1}&day2=1")
+                rows += [("CCU", r["valid"].replace(" ", "T") + "Z", num(r["sknt"], w.KT), num(r["gust"], w.KT), num(r["drct"]), num(r["tmpf"])) for r in csv.DictReader(w.get(url).splitlines())]
+                for a in range(1, 31, 5):
+                    b = dt.date(y, m, a) + dt.timedelta(days=5)
+                    v = lambda r, k: (r.get(k) or {}).get("value")  # noqa: E731
+                    rows += [("STORM", r["measured_at"][:16] + "Z", v(r, "wind_speed_avg"), v(r, "wind_speed_gust"), v(r, "wind_dir_avg"), v(r, "air_temp"))
+                             for r in json.loads(w.get(w.CAIC.format(s="STORM", a=dt.date(y, m, a), b=b).replace("T12:00:00Z", "T00:00:00Z")))]
+        with gzip.open(path, "wt", newline="") as f:
+            csv.writer(f).writerows([("station", "time_utc", "mph", "gust", "dir", "temp_f")] + sorted({r[:2]: r for r in rows}.values(), key=lambda r: r[:2]))
+    rows = w.stations(path)
+    for k, s in (("steamboat", "STORM"), ("copper", "CCU")):
+        storm, _, _ = days(k, w.clean(w.hourly(rows[s])), fc)
+        x, groups, ds = southwest(storm, 0, 30, 45, 60), spells(storm), list(storm)
+        n = sum(b for _, b in x[0].values())
+        print(f"{k}: {len(ds)} storm days, {len(groups)} spells, {n} hours of southwest wind; right " + ", ".join(f"turned {a}: {sum(q for q, _ in v.values())}" for a, v in x.items()))
+        if n:
+            print("  more often right than left alone, in 1,000 redraws: " + ", ".join(f"{a} in {sum(g > 0 for g in redraws(groups, lambda g: rate(x[a], g) - rate(x[0], g))) / 10:.0f}%" for a in (30, 45, 60)))
 
 
 def read(folder):
@@ -302,4 +334,4 @@ def read(folder):
 
 if __name__ == "__main__":
     folder = pathlib.Path(sys.argv[2])
-    fetch(folder) if sys.argv[1] == "fetch" else read(folder)
+    {"fetch": fetch, "read": read, "fresh": fresh}[sys.argv[1]](folder)

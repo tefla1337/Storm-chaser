@@ -3916,6 +3916,10 @@ The plan Aybars approved said to drop it if the rules "don't beat going at the f
 - *Jan 25:* a mountain leaves that day's check of factors, reading cell and direction only where its size and direction are both settled, the same with every 0 dropped. HRRR averaged with NBM, how early or late turns come, and Utah's strong hours are not asked here and stay.
 Alta, Snowbird and Jackson keep Jan 25: their stations' past winters are only in NOAA's archive, one 33 MB file an hour for the whole country.
 
+**Added after the first reading, before the days it uses were looked at: southwest wind on fresh months.** The reading passed the 60-degree turn at Steamboat, but a look afterwards found 30 or 45 degrees right more often there, and Copper's station standing about 45 degrees south of HRRR's southwest wind too. Both came from looking, so they are tried once on days not read: November 2021 to 2025 and April 2021 to 2026, storm hours as above, HRRR at 203 to 247 degrees, 10 mph or more measured.
+- *Steamboat:* turned 45 degrees against turned 60. 45 is put forward in place of 60 if it is right in at least as many hours; if fewer than 30 such hours, 60 stays. If neither is right more often than no turn, nothing is turned.
+- *Copper:* turned 45 against left alone, by question 7's bars (40 hours, 10 points, 90% of redraws). Else it is left, and the lead goes to `IMPROVE.md`.
+
 **What it can't say.** One spot on top, not the slopes below: where the snow goes is the terrain rule's claim, untested here. HRRR picks the storm hours, so a storm it missed is not in here, and hours lost to ice are likely the windiest and wettest. Six mountains with seven questions make some passes by luck; the redraw bars are the guard, and none of it is a proof for one storm. Read once. **Built in** `research/storm_map_wind.py`.
 
 ## Order
