@@ -135,7 +135,7 @@ item when it's done (CLAUDE.md, "One home per fact").
 - [ ] **Fri Apr 16 2027:** read Alta's forecast-wind log for the season (`flow_claims.py log` on `runs-2026-27`) by the rule in
       `research/PLAN.md` §12, "Forecast-wind log"; a description only. The reading's code and this winter's archived 700 mb wind come first.
 
-- [ ] **Put Aybars's "hold out for" sentence in the updates** (`DECISIONS.md`, Dec 25): `pipeline/SCAN.md`, "Rarity", one line at WATCH or higher for Utah or Jackson that runs `pipeline/hold_out.py`, which prints the sentence with its caveat. The app's trip block after that.
+- [ ] **Show the "hold out for" sentence in the app's trip block** (`pipeline/hold_out.py`; the updates run it already): the thread redesigning the app has it.
 - [ ] **When §34's cold-and-calm test is in:** if it passes, score §40's chase plans on that flag, rules first (`research/chase_quality.py`). Either way, bring Aybars one proposal for the "hold out for" sentence: about half of the 20"+ storms skied well, and how many of those usually still come (`research/backtest.md`, "Does holding out for a bigger storm get better skiing?").
 
 ## After each verification
