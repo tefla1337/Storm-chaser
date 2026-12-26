@@ -317,11 +317,14 @@ He tracks a storm for days, then wonders if it is good or if he has talked himse
   1. **The snow:** warm, dense, upside down or rained on, and when.
   2. **Wind and terrain:** what would stay shut, and which day it opens.
   3. **The days:** is it better a day later, or on the clearing day?
-  4. **The other storm:** the best other window in the next 15 days, smaller and quieter ones and Colorado included, and what a trip used now costs later (`chase-rules.md`, season-level bar).
+  4. **The other storm:** the best other window in the next 15 days, smaller and quieter ones included, and what a trip used now costs later (`chase-rules.md`, season-level bar).
   5. **If it were new today, would we list it?** Today's evidence against its first numbers (`live/updates/`): stronger or weaker, not just watched longer.
-- **Sound like a friend who knows snow, talking to him** (Aybars, Dec 26 2026: openers like "The finish." read "fairly unnaturally"; he'd rather it be written "more conversationally and normally"). One short paragraph a side, three to five sentences that follow from each other, under about 90 words. No labels or bold inside a side, no list, no headline fragments: the lists above are what to look at, not how to write it. "The first two days probably ski heavy. It comes in warm, and if the cold shows up a day late, that's half your trip."
+- **Colorado on the same mornings, for every open Utah or Jackson window** (Aybars, Dec 26 2026: when it storms here too, "I am less inclined to drive out"). Set our own logged numbers there beside the trip's, by the bar in `chase-rules.md`, "Decision rules". A real storm at home goes in the case against: good snow without the drive. Weigh it honestly, never as a veto: Alta and Jackson usually still get more, so say how the two compare this time. A dry Colorado can go in the case for.
+  - **A case must name it** when our newest number for a Colorado resort, on report mornings that overlap the trip's, is most likely 6" or more (Snowmass: 10"). Those are the inches that make a day there worth the drive (`ROADMAP.md` §1; `chase-rules.md`, "Snowmass day trips"). They are meant for one morning and our number may add several, so this errs toward a mention.
+  - No number of ours there yet: words only, no amount.
+- **Sound like a friend who knows snow, talking to him** (Aybars, Dec 26 2026: openers like "The finish." read "fairly unnaturally"; he'd rather it be written "more conversationally and normally"). One short paragraph a side, three to five sentences that follow from each other, under about 90 words (the [hold-out sentence](#rarity) apart). No labels or bold inside a side, no list, no headline fragments: the lists above are what to look at, not how to write it. "The first two days probably ski heavy. It comes in warm, and if the cold shows up a day late, that's half your trip."
 - **Only what matters:** the three or four points that could change the decision, not every true one, and no [generic warnings](#warnings). Invent none for balance; call a thin case thin. Two possible places: name the place in any sentence about only one.
-- **In your shoes:** says early on whether I'd go, save the trip or, too early for either, keep it penciled in; then why, and what would flip it. Same voice, at most three sentences, plus any bed to hold and, in Utah, parking.
+- **In your shoes: my general take on where the trip stands now.** By its second sentence, whether I'd go, save the trip or, too early for either, keep it penciled in. Then why, for him: is this worth one of the season's few trips, on the snow, the open terrain and the days rather than the biggest total (`chase-rules.md`, season-level bar)? Answer his two worries where they are real: talking himself into it, and passing over a better, smaller storm. Close on what would flip it. A view, not the two cases again. Same voice, four to six sentences, plus any bed to hold and, in Utah, parking.
 - **Parking, for every open Utah window** (Aybars, Dec 26 2026), a heads-up included: one plain sentence, no label or bold, after In your shoes and any bed, by `playbook/chase-rules.md`, "Utah parking", for the resort we'd ski (Alta, unless we say why not). For Jan 15–18: "Alta needs a [parking reservation](https://reserve.altaparking.com) all four days, so look now and again when more go on sale Sunday, January 10, at 3 pm; you get the money back if you cancel before 8 am on the day you'd park." A second sentence only for Solitude or Brighton as a named ski day or fallback, or to say why a paid spot at Snowbird is worth it that day. Once he says he has it, only when to cancel by.
   - **The window becomes a SKIP, is ruled out, moves, or goes elsewhere:** in that update, the bullet's last sentence and one in the message: "If you booked Alta parking for those days, cancel it before 8 am on each one, since a no-show can cost $100." Another resort: its own time, from the table.
 
@@ -372,7 +375,7 @@ The page lists each day's weather by code. Say only what it can't, in two or thr
 |---|---|---|---|
 | `## What changed (YYYY-MM-DD)` | 35, one sentence | This update against the last | **Why** it changed, or what kept it where it was. The page lists every number and call that moved right below, so never repeat those. Do name a best day newly named or withdrawn inside a call that stands: the list leaves it out. Never "no call changed" |
 | `## Headline (YYYY-MM-DD)` | 30 (aim for 20), 1–2 sentences | Think; for the rest of the West, WPC (`PMDEPD`; it starts at day 3, so nothing on the coast now) and CPC (`PMDMRD`) | How the whole West looks, coast to Rockies: stormy, dry, cold, mild, and the part that is the exception. No model names, no amounts |
-| `## Overall (YYYY-MM-DD)` | 120, in two paragraphs | The three states; `live/reported.csv` | Now (at 5:15 pm: the next ski day), then the next several days: who gets snow, who doesn't, the days between. At most one clause on anything later |
+| `## Overall (YYYY-MM-DD)` | 300 (aim for 250), in three to five paragraphs | The three states; `live/reported.csv` | The whole story, told once, in [its shape](#overall-its-shape) |
 | `## Long range (YYYY-MM-DD)` | 240 (aim for 200) | WPC, CPC (6–10 and 8–14 day), the experts read; `compare.json` (below; `west` is the whole West, to day 15); `flow` `trend.md` (our places only, to day 10) | About 1 to 2+ weeks out, in the shape below |
 | `## Colorado (…)`, `## Utah (…)`, `## Wyoming (…)` | 60 each | The state's detail, that state's experts | A [standing](#standings-for-the-states) in bold, then two or three sentences: the next snow, what comes after, the catch |
 | `## AI and regular European (YYYY-MM-DD, run <run>)`, at both updates; **never ", afternoon"**, or the page drops it | 240 | `compare.json` | Below |
@@ -401,7 +404,7 @@ Otherwise give a stretch ("around New Year's"). Days 14 and 15, and the AI ensem
 It makes no call and moves no logged number: where it differs from our own number for the same mornings, say which one he should go by and why. It may name models, their runs ("12z 12/24") and a few amounts. Long range points to it rather than say the same. If `radar.json` is missing or the command fails or says no run is shared (name that in Data gaps), or the run is the one the section already names and nothing else moved, leave the section as it is and don't redate it: the page dates it and drops it after two days. The early check never touches it.
 
 **Rules** (every section but the AI and 15-day ones; What changed may name a call)
-- At most about one number a paragraph (days and dates don't count). No ranges, odds or per-resort lists: the page has those.
+- At most about one number a paragraph (days and dates don't count; [Overall](#overall-its-shape) has its own rule). No ranges, odds or per-resort lists: the page has those.
 - No GO, WATCH or SKIP and no news about our calls ("No call changed").
 - Days by name. Past a week, add the date once ("Wednesday, December 30").
 - No run times, member counts, station codes or model names (Long range may say "the European and American models"). Gloss a term once ("a trough, the dip in the jet stream that carries storms") or leave it out.
@@ -409,9 +412,18 @@ It makes no call and moves no logged number: where it differs from our own numbe
 - Say a thing once; a state gets only what is different there.
 - A quiet pattern gets the same care: what blocks the storms (ridge or trough), how long, what would break it, how it skis meanwhile.
 - The words are ours: no expert's phrase, quoted or lightly changed ([copyright](#expert-log)).
-- In this order: the claim; why, in one plain sentence; the catch (warm, windy, too far north); what to watch, and when. Short sentences, no hype, no hedge without a reason.
+- In this order, but for Overall: the claim; why, in one plain sentence; the catch (warm, windy, too far north); what to watch, and when. Short sentences, no hype, no hedge without a reason.
 
 A good Headline (copy its shape, never its words): "Stormy on the West Coast. In the Rockies, a frigid start to a quiet week, except for one good storm aimed at the Tetons."
+
+##### Overall, its shape
+Aybars, Dec 26 2026: a "conversational" overlook on "what has happened, what is happening, and what's going to happen", without "the super overdone one bold sentence". Plain paragraphs that follow from each other, no bold, labels or list, in the voice of [the cases](#the-case-for-and-against):
+- **What has fallen and how it skis,** the way Alan opens on what the last storm did. At 5:15 pm start from the next ski day instead, and what fell is only what he'd be skiing on.
+- **What is happening now and why:** the pattern in plain words, and what it does to our mountains.
+- **What is coming,** told as Jim tells a storm: in its parts, each as sure as it deserves. Then, like Joel and Sam, the days that matter and when it dries out. What could go either way is said as that, never as the forecast (Evan).
+- **Last, what it means for him:** where to look, what to leave alone, when we'll know more. An open trip gets a sentence or two; the argument stays in its case.
+
+A few amounts in all, ours or already fallen, never a paragraph of them. No road advice, no [generic warnings](#warnings). Its neighbors keep their own jobs: Headline is the whole West in a line, What changed is this update against the last, Long range is how good and how sure the pattern is past this storm, and each state's section is that state's detail.
 
 ##### Standings for the states
 Take the first line whose whole test the state's detail meets, from the top; the last takes what is left. It is about snow at our resorts in the state (Wyoming: Jackson and Targhee) over the 7 days from the ski day the words are for (10 am: that day; 5:15 pm: the next), not about a call. A second line that fits goes in the sentences.
@@ -545,7 +557,7 @@ The prompt's "Afternoon second look". Every day. Steps as above, but:
    - Lift-hours snow behind the call: the ["Storm days"](../playbook/chase-rules.md#storm-days-tier-3-yours) rule, by name. Wind, temperature and light while the lifts run.
    - On a day we send him somewhere: when to leave, in one clause ([times](SCAN-EARLY.md#when-to-leave)). For Snowmass, Aspen Highlands or Steamboat settle it here: the early check comes too late to change that drive.
    - What would change it overnight, and where he can look before leaving (the resort's own report). The plan has to stand on its own: never promise the early check, which can fail. Don't write "GO or WATCH" here; `brief_check.py` reads it as a call.
-6. **Then re-read every section of `live/states.md` and `live/overview.md`** and ask: did a number, a call, a day or the reason in it move? Yes: write it anew. No: the words stay. [Date them all](#the-web-apps-overview) either way, but the 15-day section only when you write it anew. Always written: `## What changed`, `## Overall` (its first paragraph is now the next ski day) and `## Notes`, which keeps the 10 am `Inputs as issued:` line and says which 12z runs were in. The 10 am [shadow](#jackson-headline-shadow) line, if any, stays last in Wyoming's Why.
+6. **Then re-read every section of `live/states.md` and `live/overview.md`** and ask: did a number, a call, a day or the reason in it move? Yes: write it anew. No: the words stay. [Date them all](#the-web-apps-overview) either way, but the 15-day section only when you write it anew. Always written: `## What changed`, [`## Overall`](#overall-its-shape) and `## Notes`, which keeps the 10 am `Inputs as issued:` line and says which 12z runs were in. The 10 am [shadow](#jackson-headline-shadow) line, if any, stays last in Wyoming's Why.
 7. [Finish](#write-step-7-check-save-then-commit). Later that night nothing is rerun: a chat that changes a call logs its own row.
 
 ## Blind second forecast (Tier 1–2 at COMMIT only)

@@ -1044,13 +1044,13 @@ NEW_YEAR = ("- **Dec 31 – Jan 3 · Alta, or Jackson (Tier 1 heads-up).** Mild 
             "I'm treating it as the Tier 1 trip unless you say otherwise. Decide Sunday 12/27.\n")
 
 
-def near(bullet, day="2026-12-25", pm=False, log="", cases=False):
+def near(bullet, day="2026-12-25", pm=False, log="", cases=False, rows=""):
     """What the call checks alone say of one "Ahead" bullet on a day, with these decisions.csv rows."""
     stamp = f"({day}, afternoon)" if pm else f"({day})"
     with tempfile.TemporaryDirectory() as t:
         p = pathlib.Path(t) / "live"
         p.mkdir()
-        for name, text in {"states.md": f"## Utah {stamp}\n### Ahead\n{bullet}", "overview.md": "", "forecasts.csv": FHEAD, "decisions.csv": DHEAD + log}.items():
+        for name, text in {"states.md": f"## Utah {stamp}\n### Ahead\n{bullet}", "overview.md": "", "forecasts.csv": FHEAD + rows, "decisions.csv": DHEAD + log}.items():
             (p / name).write_text(text, encoding="utf-8")
         c = bc.Updates(t, day, pm, now=mt(day, "18:00"))
         c.radar_calls()
@@ -1091,6 +1091,26 @@ def test_near_trip_window_whose_words():
     for x in ("Quiet so far.", "I'm holding 10\" over the four mornings.", "The deep snow comes last.", "The models decide little.", "Keep the soft snow in mind."):
         assert near(head + x) == [], x
     assert "no one date or range" in near(head.replace("Dec 31 – Jan 3", "New Year's") + "Decide Sunday.")[0]
+
+
+def test_a_colorado_storm_on_the_trips_mornings_is_named():
+    row = lambda site="STORM", ml=6, a="2027-01-11", b="2027-01-12", issued="2026-12-27", source="system": (  # noqa: E731
+        f"{issued},{site},2027-01-10,2027-01-11,{ml},{source},,1,20,{a},{b},{M},m/scan\n")
+    bullet = "- **Jan 9–11 · {} (Tier 2): {}.** Snow. **The case for:** Deep. **The case against:** Warm{}. **In your shoes:** wait.\n"
+    ask = lambda rows, more="", day="2026-12-27", where="Alta", call="WATCH", **k: [  # noqa: E731
+        x for x in near(bullet.format(where, call, more), day, cases=True, rows=rows, **k) if "names Colorado" in x]
+    out = ask(row())
+    assert len(out) == 1 and out[0].startswith('MISS: "Ahead" "Jan 9–11 · Alta (Tier 2): WATCH": neither case names Colorado, where we have 6" at Steamboat'), out
+    assert len(ask(row(), where="Jackson")) == len(ask(row(), where="Alta, or Jackson")) == len(ask(row("SMASS", 10))) == len(ask(row() + row("CABTP", 9))) == 1
+    assert len(ask(row(), " and I-70 is icy")) == 1, "the road there is not the snow at home"
+    for more in (", and Colorado gets a foot too", "; Steamboat has a storm of its own"):
+        assert ask(row(), more) == [], more
+    # under the bar, Snowmass under its own, other mornings, another place, someone else's number, not a trip there, closed, before the rule
+    assert ask(row(ml=5.5)) == ask(row("SMASS", 9)) == ask(row(a="2027-01-12")) == ask(row("JHRV", 20)) == ask(row(source="nbm-alone")) == ask("") == []
+    assert ask(row(), where="Snowmass") == ask(row(), call="SKIP") == ask(row(issued="2026-12-26"), day="2026-12-26") == []
+    assert ask(row() + row(ml=3, issued="2026-12-28"), day="2026-12-28") == [], "our newest number counts, not an older one"
+    gone = row(a="2027-01-08", b="2027-01-09")
+    assert len(ask(gone, day="2027-01-09")) == 1 and ask(gone, day="2027-01-09", pm=True) == [], "that morning is over by 5:15 pm"
 
 
 def test_an_open_trip_window_has_both_cases():

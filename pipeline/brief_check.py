@@ -21,6 +21,7 @@ missing brief is a MISS as ever; from it on the file of that name is a standing 
 draws band, odds, picture and resort lines from the rows, so those checks ask for the rows; every check on rows, calls, files and roads stays.
 Run it after save_update.py: it also asks whether this update was saved, as the files now stand; after a fix run both again.
 From CASES_FROM an open Tier 1-2 window of "Ahead" carries the case for it and the case against it (cases); an amount in either is only ever by hand.
+From HOME_FROM one in Utah or Jackson names Colorado in a case when our own number there, on mornings it shares, is a real storm (home_storm).
 A Tier 1-2 window of "Ahead" with a bed or dates to hold or a decide-by day, 6 days away or less, needs a call (near_windows);
 a state left out of a two-state trip needs its own row (left_open).
 In doubt whose amount or whose call words are, it says CHECK BY HAND. Once a later update has written the files, it says so and checks only that this one was saved.
@@ -46,6 +47,8 @@ from rules_check import NO_BRIEF_FROM  # noqa: E402
 OWED_FROM = "2026-12-24"        # the day of the decision (owed.py); older updates had no such step
 THREE_FROM = "2026-12-25"       # the first day after three_way.py began to leave its line (three_way.py, "THE LINE")
 CASES_FROM = "2026-12-26"       # the first day whose updates write both cases (SCAN.md, "The case for and against")
+HOME_FROM = "2026-12-27"        # the first day whose cases must name a storm in Colorado on the trip's mornings (the same place)
+HOME_BAR = {"SMASS": 10}        # inches, most likely; 6 at every other Colorado resort
 PRACTICE_END = dt.date.fromisoformat(NO_BRIEF_FROM) - dt.timedelta(1)     # the last brief's day
 SECTIONS = ("The big picture", "What fell", "Colorado", "Utah", "Jackson", "On the radar")
 REGIONS = ("Colorado", "Utah", "Jackson")
@@ -932,6 +935,20 @@ class Updates(Check):
                     self.hand(what + "; or is the whole window a SKIP, or ruled out?")
                 else:
                     self.miss(what)
+            elif self.day >= HOME_FROM and days and {"Utah", "Jackson"} & set(regions_in(head)):
+                self.home_storm(head, said["for"] + " " + said["against"], days)
+
+    def home_storm(self, head, cases, days):
+        """SCAN.md, "The case for and against": a real storm in Colorado on the trip's mornings still ahead is named in one of its cases."""
+        home = {s: n for s, n in NAMES.items() if sf.SLICE_REGION[s] == "Colorado"}
+        if re.search(rf"\b(?:Colorado|{'|'.join(home.values())})\b", cases):
+            return
+        ahead = (max(days[0], self.issued + dt.timedelta(self.pm)), days[-1])
+        for r in self.standing_rows():
+            site, w, ml = r["site"].strip(), sf.snow_window(r)[:2], sf.num(r["snow_ml"])
+            if site in home and ml is not None and ml >= HOME_BAR.get(site, 6) and sf.share_morning(w, ahead):
+                return self.miss(f'{self.listed} "{head}": neither case names Colorado, where we have {bs.inch(ml)}" at {home[site]} on the {w[0]}..{w[1]} reports, some of them this trip\'s mornings '
+                                 '(SCAN.md, "The case for and against")')
 
     def near_windows(self):
         """SCAN.md Write step 3, "A near trip window needs a call". A MISS only when the words plainly say hold or decide by; a bare "heads-up", a doubtful
