@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """research/longrange.py on invented weather: windows look only ahead, a planted signal is found with its sign, chance isn't, and the reading writes itself."""
+import contextlib
 import datetime as dt
+import io
 import pathlib
+import re
 import sys
 import tempfile
 
@@ -104,4 +107,8 @@ with tempfile.TemporaryDirectory() as d:
     L.read(src, out)
     page = out.read_text()
     assert "| 1997-98 | +2.2 | +0.4 |" in page and "nan" not in page.replace("nan/", ""), [x for x in page.splitlines() if "nan" in x][:3]
+said = io.StringIO()
+with contextlib.redirect_stdout(said):
+    L.now(src)
+assert re.search(r"Alta, January, strong El Ninos [^:]*1998", said.getvalue()) and "average nan" not in said.getvalue()
 print("ok")

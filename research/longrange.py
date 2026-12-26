@@ -6,6 +6,7 @@ Usage:
     longrange.py cover  DATA            coverage, the big-storm marks, each gauge against its neighbors; no signal is set beside water
     longrange.py trial  DATA TRIES      the whole reading on scrambled winters: how often it calls something that isn't there, and finds something planted
     longrange.py read   DATA OUT.md --reviewed      the reading, once
+    longrange.py now    DATA            descriptions beside it: this winter so far, the strong El Ninos by month, big storms left in a winter
 
 A winter is named by its January: 1998 is 1997-98. Needs numpy.
 """
@@ -611,6 +612,51 @@ def strong(src, say):
         say(f"| **{name}, average of {len(pick)}** (in brackets: how often that many random winters land as far from usual) | | | " + " | ".join(cells) + f" | {pc(np.nanmean([got[w, 'snow'][0] for w in pick]))} | {np.nanmean([got[w, 'snow'][1] for w in pick]):.1f}, all winters {np.nanmean([got[w, 'snow'][1] for w in every]):.1f} |")
 
 
+def now(src):
+    """Beside the reading, descriptions only: this winter's water so far, the strong El Ninos by month, how many big storms a winter has left, and the odds of one inside given dates."""
+    S, last = src["seasonal"], {}
+    years = range(MODERN[0], MODERN[-1] + 2)
+    for p in PLACES:
+        a = line(src, NEW[p], years)
+        end = int(np.flatnonzero(np.isfinite(a[-1])).max(initial=0))
+        day, cells = first(years[-1]) + DAY * end, []
+        for m, d in ((10, 1), (11, 1), (12, 15)):
+            i = at(years, m, d)
+            if end + 1 - i[-1] > 6:
+                v = total(a, i, end + 1 - i[-1], 2)
+                cells.append(f"since {D(2000, m, d):%b %-d} {100 * v[-1] / np.nanmean(v[:-1]):.0f}%")
+        print(f"{p}, this winter through {day:%b %-d}, share of usual: " + ", ".join(cells))
+    for p in PLACES:
+        for name, (m, d), (m1, d1) in (("January", (1, 1), (2, 1)), ("February", (2, 1), (3, 1)), ("March", (3, 1), (4, 1)), ("January to March", (1, 1), (4, 1))):
+            for sets, winters in ((OLD, OLDER), (NEW, MODERN)):
+                a, i, k = line(src, sets[p], winters), at(winters, m, d), at(winters, m1, d1)
+                v = np.array([total(a[w:w + 1], i[w:w + 1], k[w] - i[w], 3)[0] for w in range(len(winters))])
+                last.update(zip(winters, v / np.nanmean(v)))
+            pick = [w for w in last if S.get(w, (0,))[0] >= STRONG and w <= MODERN[-1]]
+            print(f"{p}, {name}, strong El Ninos {', '.join(str(w) for w in pick)}: " + ", ".join(f"{100 * last[w]:.0f}" for w in pick) + f"; average {100 * np.nanmean([last[w] for w in pick]):.0f}% of usual")
+    for p in PLACES:
+        a = line(src, NEW[p], MODERN)
+        big, s, cells = mark(a, MODERN)[0], three(a), []
+        for x, y in (((1, 3), (1, 19)), ((2, 3), (2, 11)), ((2, 12), (2, 21)), ((2, 22), (3, 14)), ((3, 15), (4, 15))):
+            i, k = at(MODERN, *x), at(MODERN, *y)
+            v = [s[w, i[w] + 2:k[w] + 1] for w in range(len(MODERN))]
+            v = [np.nanmax(q) >= big for q in v if np.isfinite(q).mean() >= 0.8]
+            cells.append(f"{D(2000, *x):%b %-d} to {D(2000, *y):%b %-d} {100 * np.mean(v):.0f}%")
+        left = []
+        for w, (i, k) in enumerate(zip(at(MODERN, 1, 1), at(MODERN, 4, 16))):
+            if np.isfinite(s[w, i + 2:k]).mean() < 0.8:
+                continue
+            kept = []
+            for q in np.argsort(-np.nan_to_num(s[w, i + 2:k]), kind="stable"):
+                if np.nan_to_num(s[w, i + 2 + q]) >= big and all(abs(q - z) >= 5 for z in kept):
+                    kept.append(q)
+            left.append(len(kept))
+        left = np.array(left)
+        print(f"{p}: a big storm wholly inside " + ", ".join(cells) + f"; from Jan 1 to Apr 15 {left.mean():.1f} a winter, two or more in {100 * (left > 1).mean():.0f}% of {len(left)} winters, none in {(left == 0).sum()}")
+        H, r = windows(a, MODERN, big)[1][:, :62], np.array([S[w][0] for w in MODERN])
+        print(f"{p}: big-storm odds, windows starting Dec 16 to Feb 15: all winters {100 * np.nanmean(H):.0f}%, El Nino (RONI 0.5 or more, {(r >= 0.5).sum()}) {100 * np.nanmean(H[r >= 0.5]):.0f}%, La Nina ({(r <= -0.5).sum()}) {100 * np.nanmean(H[r <= -0.5]):.0f}%")
+
+
 def read(src, out):
     text = []
     say = lambda s: (print(s), text.append(s))  # noqa: E731
@@ -643,10 +689,10 @@ def read(src, out):
 
 if __name__ == "__main__":
     a = sys.argv[1:]
-    if len(a) < 2 or a[0] not in ("fetch", "cover", "trial", "read") or (a[0] == "read" and "--reviewed" not in a):
+    if len(a) < 2 or a[0] not in ("fetch", "cover", "trial", "read", "now") or (a[0] == "read" and "--reviewed" not in a):
         sys.exit(__doc__)
     if a[0] == "fetch":
         fetch(pathlib.Path(a[1]))
     else:
         s = load(pathlib.Path(a[1]))
-        {"cover": lambda: cover(s), "trial": lambda: trial(s, int(a[2])), "read": lambda: read(s, pathlib.Path(a[2]))}[a[0]]()
+        {"cover": lambda: cover(s), "now": lambda: now(s), "trial": lambda: trial(s, int(a[2])), "read": lambda: read(s, pathlib.Path(a[2]))}[a[0]]()
