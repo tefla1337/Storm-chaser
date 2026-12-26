@@ -318,13 +318,24 @@ def test_alta_starts_at_the_charts_middle():
     assert ft.split_check(fam, "CLN", 3, 3, "x", True).endswith("start at Alta's start below.") and ft.split_check(fam, "CLN", 3, 3, "x").endswith("below, whose middle is a range.")
 
 
-def test_a_warm_storm_at_alta_starts_as_before():
+def test_a_warm_storm_at_alta_starts_at_utahs_middle_with_no_tenth():
+    drawn = 'ALTA\'S START: 8", the middle of the two as drawn, split or not. No tenth is added in a warm storm'
     warm = ("european", chart(.2, -5)), ("american", chart(.2, -5))
     out = alta(*warm)
-    assert OLD in out and NOT + "a warm storm, where it reads high: about -5." in out and "00z Fri 1/1 run" in out, out
-    assert out.replace(out[out.index("  " + NOT):out.index("  Same mornings")], "") == alta().replace("  " + NOT + "no saved run from the last 48 h holds these mornings for both the European and the American.\n", "")
+    assert drawn in out and "raised by a tenth" not in out and NOT + "a warm storm, where it reads high: about -5." in out and "00z Fri 1/1 run" in out, out
+    assert 'European ensemble 7", American 10"' in out and out.count("ALTA'S START") == 1, "Utah's lines as drawn, one start\n" + out
+    out = alta(*warm, gefs=(30, 30, 30, 30))
+    assert 'SPLIT: the middle of the two is 12". Give both families; start the most likely at Alta\'s start below, never' in out and 'ALTA\'S START: 12", the middle of the two as drawn' in out, "one answer, not two\n" + out
+    out = alta(*((f, chart(.05, -5)) for f in ft.CHART))      # its middle is under 5" too, as warm
+    assert drawn in out and "raised by a tenth" not in out and NOT + "a warm storm" in out, "warm goes before under 5 in\n" + out
+    out = alta(*((f, chart(0, -5)) for f in ft.CHART))
+    assert OLD in out and NOT + 'its middle is 0.0", under 5"' in out, "a dry chart isn't a warm storm\n" + out
     out = alta(*((f, chart(.2, -5, "2027120100")) for f in ft.CHART), first="2027-12-04", last="2027-12-05", now=JAN.replace(month=12))
-    assert "ALTA'S START" not in out and "Split check: no split." in out and NOT + "a warm storm" in out, "before January 1 there is no tenth\n" + out
+    assert drawn in out and "Split check: no split." in out and NOT + "a warm storm" in out, "the same before January 1\n" + out
+    start = lambda e, g, lead=3: ft.alta_start({"ecmwf": {"total": e}, "gefs": {"total": g}}, "CLN", dt.date(2027, 1, 9), lead, 3, True)  # noqa: E731
+    assert 'START: 10 to 12", the middle of the two as drawn' in start((8.0, 12.0), (12.0, 12.0)), "a range stays a range"
+    assert "START: 3\"" in start((2.7, 2.7), (4.0, 4.0)) and "START: 0.5\"" in start((.4, .4), (.6, .6)), "under 5 in it still says where to start"
+    assert start((3.0, 12.0), (4.0, 13.0)) is None and start((9.0, 9.0), (11.0, 11.0), lead=2) is None
     for eu, us, start in ((.3, .1, 1), (.1, .3, 0)):          # -12 and -4.5 C, by water: -10.1 and -6.4
         assert ("the 15-day chart's European (" in alta(("european", chart(eu, -12)), ("american", chart(us, -4.5)))) == bool(start), "both families together, by water"
 
@@ -347,7 +358,7 @@ def test_the_chart_starts_with_the_morning_of_january_4():
     assert OLD in out and out == alta(first="2027-01-03", last="2027-01-04", now=JAN - dt.timedelta(days=1)), "what was printed before, and nothing more"
     was, ft.chart = ft.chart, lambda *a: ("2027010100", {"european": 12.0, "american": 8.0}, -10.0)
     try:
-        start = lambda y, m, d, site="CLN", lead=3, n=3: ft.chart_start(None, site, dt.date(y, m, d), lead, n, None, JAN)  # noqa: E731
+        start = lambda y, m, d, site="CLN", lead=3, n=3: ft.chart_start(None, site, dt.date(y, m, d), lead, n, None, JAN)[:2]  # noqa: E731
         for day, ok in (((2027, 1, 3), 0), ((2027, 1, 4), 1), ((2027, 4, 10), 1), ((2027, 4, 11), 0), ((2027, 11, 17), 0), ((2027, 11, 18), 1), ((2028, 1, 1), 1)):
             assert bool(start(*day)[0]) == bool(ok) and start(*day)[1] is None, day
         for lead, n, ok in ((2, 3, 0), (3, 1, 0), (3, 4, 0), (7, 3, 1), (8, 3, 0), (8, 2, 1), (9, 2, 0)):
