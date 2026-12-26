@@ -10,6 +10,7 @@ process, advocate.
 
 ## Open
 
+- [accuracy] **We grade how snow rode from forecasters' bulletins and leave out the people who skied it (critic note, Claude, Dec 26 2026).** *Evidence:* the Bridger-Teton center's bulletins said how the snow rode on few fresh days before 2022-23; its public field reports had words on the riding or the surface on 122 of 153 since, and with the bulletins 106 days could be rated (`research/backtest.md`, "Does 'cold and calm' pick the better-riding days at Jackson too?"). They showed Jackson's day measure holds and left its "cold and calm" flag undecided. *Proposal:* in spring, grade this winter's flag at Alta and Jackson on field reports as well as bulletins (first check that Utah's are as open and as dated).
 - [accuracy] **While a storm falls, nobody says how much is still coming (critic note, Claude, Dec 25 2026).** *Evidence:* a call's number is fixed once its first report is near, and a brief logs no new row for a storm already falling. What the app's boxes show as left is that number less the reports. On Jackson's Dec 25-27 call, 2" had been reported while the shared-out split had none of the 10" falling that early, and 8" was left whatever the newer runs said.
   *Proposal:* have each update log its own most likely for the rest of a falling storm (a row of its own, never graded as the storm call), and box that when there is one. It changes what gets forecast, so it needs Aybars's yes. (Claude, Dec 25)
 

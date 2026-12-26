@@ -12,6 +12,8 @@ Usage (WORK holds what `pull` saved, or a checkout of research-data's storm-ski/
     storm_ski.py storms WORK --reviewed    questions 1 to 3
     storm_ski.py ahead  WORK --reviewed    questions 4 to 6
     storm_ski.py flag   WORK               that test's flag for every ski day, in WORK/cold_calm.csv, and the storms split by it
+    storm_ski.py jwords WORK REPORTS BULLETINS   section 47: Jackson's fresh days' words, from the avalanche center's field reports and bulletins
+    storm_ski.py jackson WORK --reviewed   section 47: "cold and calm" and the day measure against jackson_ratings.csv
     storm_ski.py openings WORK             when Mineral Basin opened on the storm days, from Snowbird's alert posts
     storm_ski.py after  WORK --reviewed    asked after the look, leads only: other lines, chance, flags against how the storm skied, bigger or better
 
@@ -23,6 +25,7 @@ import csv
 import datetime as dt
 import functools
 import gzip
+import html
 import io
 import json
 import pathlib
@@ -722,6 +725,87 @@ def flag(work):
                     print(f"   {label}: skied well {share([s['good'] >= 2 for s in z], [s['winter'] for s in z], g)}, disappointed {sum(s['good'] == 0 for s in z)}, {np.mean([s['good'] for s in z]):.2f} good days, {np.mean([s['snow'] for s in z]):.0f} inches")
 
 
+# ---- Jackson, section 47 ----
+def plain(*texts):
+    """One text from several fields of HTML or plain text, each ending in a stop."""
+    q = [re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", html.unescape(x))).strip() for x in texts if isinstance(x, str)]
+    return " ".join(x if x.endswith((".", "!", "?")) else x + "." for x in q if x)
+
+
+def jackson_fresh(work):
+    a = Place(work, "JHRV")
+    return [d for d in sorted(a.snow) if season(d) and 2022 <= winter(d) <= 2025 and (c := a.day(d)) and c["Fresh"]], a
+
+
+def jwords(work, reports, bulletins):
+    """WORK/jackson_words_key.csv, and one folder a reader with that reader's words.csv. REPORTS and BULLETINS hold what the pull scripts beside the data saved."""
+    said, told, days = collections.defaultdict(dict), collections.defaultdict(list), jackson_fresh(work)[0]
+    for f in sorted(reports.glob("*.json")):
+        for o in json.loads(f.read_text()):
+            if o["zone_name"] == "Tetons":
+                x = o.get("advanced_fields") or {}
+                said[dt.date.fromisoformat(o["start_date"])][o["id"]] = plain(o.get("observation_summary"), x.get("weather_summary"), x.get("snowpack_summary"), x.get("bottom_line"), o.get("route"), o.get("instability_summary"))
+    for f in sorted(bulletins.glob("*.json")):
+        x = json.loads(f.read_text())
+        t = dt.datetime.fromisoformat(x["mt"])
+        if x["type"] == "forecast":
+            told[t.date() + (t.hour >= 12) * D1].append(plain(x["bottom_line"], x["hazard_discussion"], *x["problems"]))          # an evening bulletin counts as the next morning's
+    pad = " " * 34 + "\n"          # `riding` skips a page heading of that length
+    cut = [[" / ".join(dict.fromkeys(s for x in q for s in riding(pad + x))) for q in ([said[d][i] for i in sorted(said[d])], told[d], told[d + D1])] for d in days]
+    order = list(range(len(days)))
+    random.Random(4747).shuffle(order)
+    rows = [[i, *cut[j]] for i, j in enumerate(order) if any(cut[j])]
+    with open(work / "jackson_words_key.csv", "w", newline="") as f:
+        csv.writer(f).writerows([["id", "day", "field_report"], *([i, days[j], int(bool(cut[j][0]))] for i, j in enumerate(order))])
+    for to, q in (("jackson_read1", rows), ("jackson_read2", sorted(random.Random(470).sample(rows, 40)))):
+        (work / to).mkdir(exist_ok=True)
+        with open(work / to / "words.csv", "w", newline="") as f:
+            csv.writer(f).writerows([["id", "field_reports", "that_morning", "next_morning"], *q])
+    print(f"{len(days)} fresh days, {len(rows)} with any words, {sum(bool(r[1]) for r in rows)} with a field report's")
+
+
+def jackson(work):
+    key, rate = ratings(work, "jackson_")
+    a = jackson_fresh(work)[1]
+    A, g = Ahead(a), np.random.default_rng(47)
+    ids = sorted(rate[0], key=key.get)
+    days, score = [key[i] for i in ids], np.array([rate[0][i] for i in ids])
+    spell = np.cumsum([k > 0 and (d - days[k - 1]).days >= 5 for k, d in enumerate(days)])
+    late = np.array([winter(d) >= 2024 for d in days])
+    with open(work / "jackson_words_key.csv") as f:
+        told = {dt.date.fromisoformat(r["day"]) for r in csv.DictReader(f) if r["field_report"] == "1"}
+    say = "{:.0%} (90% {:.0%} to {:.0%})"
+    print(f"{len(days)} rated days {dict(sorted(collections.Counter(score.tolist()).items()))}, {spell[-1] + 1} spells, by winter {dict(collections.Counter(map(winter, days)))}")
+    for pair in LEADS[1:2] + LEADS[:1] + LEADS[2:]:
+        x = [cold_calm(A, d, pair) for d in days]
+        ok = np.array([c is not None for c in x])
+        t, kt, snow = np.array([c for c in x if c]).T
+        s, w, l8 = score[ok], spell[ok], late[ok]
+        main, deep = (t <= WARM) & (kt < 20), snow > np.median(snow)
+        print(f"{pair[0]} or {pair[1]} days, {ok.sum()} days" + (" (the test)" if pair == LEADS[1] else ""))
+        for label, k in (("cold and calm, 20 kt", main), ("16 kt", (t <= WARM) & (kt < 16)), ("25 kt", (t <= WARM) & (kt < WIND)), ("cold alone", t <= WARM), ("under 20 kt alone", kt < 20), ("more forecast snow than the middle day", deep)):
+            print(f"   {label} ({k.sum()} against {(~k).sum()}): " + say.format(*paired(k, s, w, g)))
+        print("   20 kt less forecast snow: {:+.0%} (90% {:+.0%} to {:+.0%})".format(*paired(main, s, w, g, deep)))
+        for label, i in (("2022-23 and 2023-24", ~l8), ("2024-25 and 2025-26", l8)):
+            print(f"   {label}: {paired(main[i], s[i], w[i], g, n=1)[0]:.0%} ({main[i].sum()} against {(~main[i]).sum()})")
+        z = np.sign(s[main][:, None] - s[~main])
+        ds = [d for d, c in zip(days, x) if c]
+        for label, of in ("winter", winter), ("calendar month", lambda d: d.month):
+            same = np.array([of(d) for d, k in zip(ds, main) if k])[:, None] == np.array([of(d) for d, k in zip(ds, main) if not k])
+            print(f"   pairs within one {label}: {((z[same] + 1) / 2).mean():.0%} of {same.sum()}")
+        i = np.array([d in told for d in ds])
+        print("   days with a field report: " + say.format(*paired(main[i], s[i], w[i], g)) + f" ({main[i].sum()} against {(~main[i]).sum()})")
+        print(f"   the pairs one by one, higher / level / lower: {(z > 0).mean():.0%} / {(z == 0).mean():.0%} / {(z < 0).mean():.0%}; rated 4 or 5: {pct(int((s[main] >= 4).sum()), int(main.sum()))} of cold and calm, {pct(int((s[~main] >= 4).sum()), int((~main).sum()))} of the rest")
+    q = [a.day(d) for d in days]
+    ok = np.array([c["good"] is not None for c in q])
+    s, w, q = score[ok], spell[ok], [c for c in q if c["good"] is not None]
+    inch = np.array([c["n1"] + c["n2"] for c in q])
+    print(f"the day measure, {len(q)} days")
+    for label, k in (("a good day", [c["good"] for c in q]), *((f"{n} alone", [c[n] for c in q]) for n in CHECKS[1:]), ("more inches than the middle day", inch > np.median(inch))):
+        k = np.array(k, bool)
+        print(f"   {label} ({k.sum()} against {(~k).sum()}): " + say.format(*paired(k, s, w, g)))
+
+
 # ---- after the look ----
 def share(ok, w, g):
     m, lo, hi = by_winter(ok, w, g)
@@ -862,9 +946,11 @@ if __name__ == "__main__":
         sample(work, pathlib.Path(sys.argv[3]), True)
     elif cmd == "flag":
         flag(work)
+    elif cmd == "jwords":
+        jwords(work, pathlib.Path(sys.argv[3]), pathlib.Path(sys.argv[4]))
     elif cmd == "openings":
         openings(work)
     elif "--reviewed" not in sys.argv:
         sys.exit("the rules are read first: add --reviewed once section 34 is reviewed and, for all but words, the words test is in")
     else:
-        {"words": words, "both": both, "storms": report, "ahead": ahead, "after": after, "lead": lead}[cmd](work)
+        {"words": words, "both": both, "storms": report, "ahead": ahead, "after": after, "lead": lead, "jackson": jackson}[cmd](work)
