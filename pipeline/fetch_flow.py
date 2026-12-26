@@ -671,7 +671,7 @@ def main():
         print(f"{m['label']}: latest run {rc}; ends {end:%m-%d %HZ}{' (short run)' if short else ''}; archived={have}"
               f"{'; missing ' + ','.join(missing) if missing else ''}"
               if end else f"{m['label']}: latest run {rc}; archived={have}")
-        newest = max((f.stem for f in (root / "runs" / m["id"]).glob("*.json")), default="")
+        newest = max((f.stem for f in (root / "runs" / m["id"]).glob("*.json") if f.stem <= f"{now:%Y%m%d%H}"), default="")
         if rc and rc < newest:
             # Open-Meteo serves only its newest run, so an older name is a wrong label, never a missed run to fill in
             # (GEFS "00z" of Dec 22 2026 was the 18z); the same goes for that older run's missing sites.

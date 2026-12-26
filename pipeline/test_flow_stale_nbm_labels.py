@@ -5,7 +5,7 @@ Run from anywhere: python3 pipeline/test_flow_stale_nbm_labels.py   (exits 1 on 
 1. latest/nbm.md says that Lo/Hi, Max gust (and water, snow, frz lvl) are the 24 h ending 6 am, not the named day.
 2. fetch_flow asks for past data when a run started before 00 UTC today (AIGEFS stuck Dec 19-21 2026), and
    flags a model whose newest stored run is too old, in the manifest and on summary.md / trend.md.
-3. A run whose numbers may belong to another run waits, never without saying so.
+3. A run whose numbers may belong to another run waits (ensembles) or is marked (NBM), never without saying so.
 Dates are built from the real clock or a fixed `now` passed in, so nothing ages out."""
 import contextlib
 import datetime as dt
@@ -202,7 +202,7 @@ with tempfile.TemporaryDirectory() as tmp:
     finally:
         ff.dt.datetime = real
 
-    # NBM: the label must be settled before the fetch and unchanged after it
+    # NBM: a label not yet settled before the fetch, or changed after it, is said
     fn.time.sleep = lambda s: None
     sys.argv = ["fetch_nbm.py", str(HERE / "flow.json"), str(root)]
     now = dt.datetime.now(dt.timezone.utc)
@@ -223,13 +223,11 @@ with tempfile.TemporaryDirectory() as tmp:
             fn.main()
         return sorted((root / "runs" / "nbm").glob("*.json")), out.getvalue()
 
-    files, said = nbm([(1, 3), (1, 3)])
-    check(len(files) == 1 and "NBM: storing though" in said and "may be from the run before or after" in (root / "latest/nbm.md").read_text(),
-          "NBM with nothing recent stored, a run minutes old is stored and the doubt is on the page")
-    recent = files[0].rename(files[0].with_name(f"{now - dt.timedelta(minutes=50):%Y%m%d%H%M}.json"))
-    check(nbm([(1, 3)])[0] == [recent] and "not fetched" in nbm([(1, 3)])[1], "NBM a run made available 3 min ago waits for the next check, and says so")
-    files, said = nbm([(2, 65), (1, 0)])
-    check(files == [recent] and "changed from" in said, "NBM a run that changed during the fetch is not stored")
-    check(len(nbm([(1, 20), (1, 20)])[0]) == 2 and "may be from" not in (root / "latest/nbm.md").read_text(), "NBM a settled run is stored with no doubt")
+    for name, ages, why in (("a run made available 3 min ago", [(1, 3), (1, 3)], "under 10 min before"), ("a run that changed during the fetch", [(2, 65), (1, 0)], "changed from")):
+        files, said = nbm(ages)
+        check(len(files) == 1 and why in said and why in json.loads(files[0].read_text())["run_doubt"]
+              and "may be from the run before or after" in (root / "latest/nbm.md").read_text(), f"NBM {name} is stored, and the doubt is in the file and on the page")
+    files, said = nbm([(1, 20), (1, 20)])
+    check("run_doubt" not in json.loads(files[-1].read_text()) and "may be from" not in (root / "latest/nbm.md").read_text(), "NBM a settled run is stored with no doubt")
 
 print("all checks passed")

@@ -33,7 +33,8 @@ manifest.json ("nbm"), and a failed fetch leaves the previous page in place with
 
 Columns whose values are all missing (e.g. freezing level, if Open-Meteo doesn't carry it for NBM)
 are dropped from the table. Runs every time the workflow runs; NBM updates hourly. A check that lands within SETTLE_MIN of
-a new run, or while one comes in, stores nothing and leaves the last fetch in place (numbers and label could be from two runs).
+a new run, or while one comes in, is stored with "run_doubt" and says so on the page: its numbers could be the run before's. It never
+waits, since a run is the newest for only about an hour and the big day watch needs the 06z one.
 """
 import datetime as dt
 import json
@@ -70,8 +71,8 @@ def get_json(url, tries=3, timeout=120):
 
 
 # "To ensure all API calls use the most recent data, please wait 10 minutes after the availability time"
-# (open-meteo.com/en/docs/model-updates). Past WAIT_MAX_H since the last stored fetch we store anyway and say so.
-SETTLE_MIN, WAIT_MAX_H = 10, 2
+# (open-meteo.com/en/docs/model-updates)
+SETTLE_MIN = 10
 
 
 def model_run(model):
@@ -88,12 +89,6 @@ def unsettled(run, ready, now, before=None):
     if run and ready and now - ready < dt.timedelta(minutes=SETTLE_MIN):
         return f"the {run:%d %HZ} run was made available at {ready:%H:%MZ}, under {SETTLE_MIN} min before"
     return ""
-
-
-def may_wait(root, now):
-    """Is the last stored fetch recent enough to stand for another check?"""
-    last = max((f.stem for f in (root / "runs" / "nbm").glob("*.json")), default=None)
-    return bool(last) and now - dt.datetime.strptime(last + "+0000", "%Y%m%d%H%M%z") < dt.timedelta(hours=WAIT_MAX_H)
 
 
 def point_of(site):
@@ -292,9 +287,6 @@ def main():
     now = dt.datetime.now(dt.timezone.utc)
     run, ready = model_run(cfg["model"])
     doubt = unsettled(run, ready, now)
-    if doubt and may_wait(root, now):
-        print(f"NBM: not fetched: {doubt}; the last stored fetch stands, retry next check")
-        return
     results = {}
     for s in sites:
         d = fetch(s, cfg)
@@ -312,11 +304,8 @@ def main():
     # Again after the fetch: the run may have turned over on the way. An unanswered second look leaves the first one's.
     after, ready = model_run(cfg["model"]) if results else (None, None)
     doubt = unsettled(after, ready, now, run) or doubt
-    if doubt and may_wait(root, now):
-        print(f"NBM: fetched but not stored: {doubt}; the last stored fetch stands, retry next check")
-        return
     if doubt:
-        print(f"NBM: storing though {doubt}: no stored fetch under {WAIT_MAX_H} h old")
+        print(f"NBM: the numbers may not be the named run's: {doubt}")
     missing = [s["code"] for s in sites if s["code"] not in results]
     set_status(root, {"status": "ok" if results else "failed", "run": run.isoformat() if run else None,
                       "attempted": now.isoformat(timespec="minutes"),
