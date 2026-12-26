@@ -133,10 +133,12 @@ with tempfile.TemporaryDirectory() as tmp:
         t0 = dt.datetime.now(UTC).replace(hour=0, minute=0, second=0, microsecond=0) - dt.timedelta(days=1)
         times = [(t0 + dt.timedelta(hours=i)).strftime("%Y-%m-%dT%H:%M") for i in range(72)]
         return {"elevation": 3000, "hourly": {"time": times, **{v: [0.0] * 72 for v in fn.VARS}}} if "forecast" in url else None
+    run_at = dt.datetime.now(UTC).timestamp()     # one run throughout: a label that moves mid-fetch is not stored
+
     def counted(url, *a, **k):
         q = urllib.parse.parse_qs(urllib.parse.urlparse(url).query)
         if "latitude" not in q:
-            return {"last_run_initialisation_time": dt.datetime.now(UTC).timestamp()}   # the model run's time
+            return {"last_run_initialisation_time": run_at}   # the model run's time
         at = (float(q["latitude"][0]), float(q["longitude"][0]))
         reads.append(at)
         d = answers(url)
