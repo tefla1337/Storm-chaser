@@ -47,6 +47,7 @@ STORM_IN, SHORT = 3.0, 1.10
 MIN_REPORTS, MIN_STORM_BLOCKS = 60, 6
 BLOCK_DAYS, DRAWS, SEED = 10, 10_000, 20261227
 CHECK_RUNS, CHECK_GAP, CHECK_OFF = 5, 5, 0.10
+LATE = {"CO070": 0.95, "SCEC2": 0.93, "CABTP": 0.91, "STORM": 0.88}      # check.md: our inches over the map's past hour 132, where its forecast air is colder than ours
 DAY = dt.timedelta(days=1)
 
 
@@ -214,7 +215,8 @@ def paired(run, rep):
 
 # ---------- the score ----------
 def storms(run):
-    return run[:, :5].sum(1) >= STORM_IN
+    """The runs whose own mornings 1 to 5 come to STORM_IN+, from the run alone: before any morning is blanked for want of a report."""
+    return np.nansum(run[:, :5], 1) >= STORM_IN
 
 
 def ratio_of(run, rep, pick, weight=None):
@@ -230,14 +232,14 @@ def draws(runs, n, rng):
     return np.stack([np.bincount(row, minlength=k) for row in rng.integers(0, k, (n, k))])[:, block].astype(float)
 
 
-def read(sides, n=DRAWS, seed=SEED):
-    """One resort's reading. sides: {winter: (runs, map inches [run, morning], reports [run, morning])}, both already paired."""
+def read(sides, late=1, n=DRAWS, seed=SEED):
+    """One resort's reading. sides: {winter: (runs, map inches [run, morning], reports [run, morning], storm runs)}, both amounts already paired."""
     rng = np.random.default_rng(seed)
     o = {"all": {}, "storm": {}, "miss": {}, "square": {}, "far": {}}
     logs = {"all": 0, "storm": 0}
-    for s, (runs, run, rep) in sides.items():
+    for s, (runs, run, rep, storm) in sides.items():
         w = draws(runs, n, rng)
-        for name, pick in (("all", np.ones(len(runs), bool)), ("storm", storms(run))):
+        for name, pick in (("all", np.ones(len(runs), bool)), ("storm", storm)):
             o[name][s] = ratio_of(run, rep, pick)
             logs[name] = logs[name] + np.log(np.maximum(ratio_of(run, rep, pick, w), 1e-3)) / 2
     a, b = sides
@@ -245,16 +247,15 @@ def read(sides, n=DRAWS, seed=SEED):
         o[name]["both"] = float(np.sqrt(o[name][a] * o[name][b]))
         o[name]["range"] = tuple(np.exp(np.percentile(logs[name], (2.5, 97.5))))
     for s, other in ((a, b), (b, a)):
-        _, run, rep = sides[s]
-        k, x, y = storms(run), run[:, :5].sum(1), rep[:, :5].sum(1)
+        _, run, rep, k = sides[s]
+        x, y = run[:, :5].sum(1), rep[:, :5].sum(1)
         o["miss"][s] = tuple(float(np.abs(f * x - y)[k].mean()) for f in (1, o["storm"][other]))
         o["square"][s] = tuple(float(((f * x - y)[k] ** 2).mean()) for f in (1, o["storm"][other]))
-        x, y = run[:, 5:].sum(), rep[:, 5:].sum()
-        o["far"][s] = float(y / x)
+        o["far"][s] = float(run[:, 5:].sum() / late), float(rep[:, 5:].sum())
     o["label"] = label(o, (a, b))
     o["factor"] = round(o["storm"]["both"] * 20) / 20
     o["helps"] = bool(sum(o["square"][s][1] for s in (a, b)) < sum(o["square"][s][0] for s in (a, b)))
-    o["far_ok"] = all(abs(np.log(o["far"][s] / o["factor"])) < abs(np.log(o["far"][s])) for s in (a, b))
+    o["far_ok"] = all(abs(o["factor"] * x - y) < abs(x - y) for x, y in o["far"].values())
     return o
 
 
@@ -276,6 +277,21 @@ def date_check(run, rep, runs):
         p = [(by[d][0], by[d + off * DAY][1]) for d in by if d + off * DAY in by and not np.isnan(by[d][0]) and by[d + off * DAY][2]]
         out.append(float(np.corrcoef(np.array(p).T)[0, 1]))
     return out
+
+
+def side(runs, run, rep):
+    """What read() takes of one winter."""
+    x, y, _ = paired(run, rep)
+    return runs, x, y, storms(run)
+
+
+def gate(run, rep, runs):
+    """Why a winter can't be read, or None."""
+    if np.argmax(date_check(run, rep, runs)) != 1:
+        return "Dates do not match"
+    have = {d + (k + 1) * DAY for i, d in enumerate(runs) for k in range(5) if not np.isnan(rep[i, k]) and not np.isnan(run[i, k])}
+    blocks = {(d - runs[0]).days // BLOCK_DAYS for d, i in zip(runs, storms(run)) if i}
+    return "Too thin" if len(have) < MIN_REPORTS or len(blocks) < MIN_STORM_BLOCKS else None
 
 
 # ---------- commands ----------
@@ -324,18 +340,19 @@ def load(data, path, seasons):
 
 
 def counts(data, path):
-    print("| Resort | Winter | Runs | Mornings with a report | Without | Runs with 3\"+ by the map | Their 10-day blocks | Blank model mornings |\n|---|---|---|---|---|---|---|---|")
+    print("| Resort | Winter | Runs | Mornings with a report | Without | Share without, by the map's own next-morning snow: under 1\" / 1 to 3\" / 3\"+ | Storm runs | Their 10-day blocks | Blank model mornings |\n|---|---|---|---|---|---|---|---|---|")
     for (c, s), (runs, m, rep) in load(data, path, (*WINTERS, FALL)).items():
-        have = {d + (k + 1) * DAY: not np.isnan(rep[i, k]) for i, d in enumerate(runs) for k in range(MORNINGS) if d + (k + 1) * DAY <= last_report(s)}
-        x, _, _ = paired(m[:, :, 0], rep)
-        k = storms(x)
+        there = [(m[i, 0, 0], np.isnan(rep[i, 0])) for i, d in enumerate(runs) if d + DAY <= last_report(s)]
+        x, gone = np.array([a for a, _ in there]), np.array([b for _, b in there])
+        share = " / ".join(f"{gone[k].mean():.0%} of {k.sum()}" if k.any() else "-" for k in (x < 1, (x >= 1) & (x < 3), x >= 3))
+        k = storms(m[:, :, 0])
         blank = sum(np.isnan(m[i, n, 0]) and d + (n + 1) * DAY <= last_report(s) for i, d in enumerate(runs) for n in range(MORNINGS))
-        print(f"| {SITES[c]} | {s}-{(s + 1) % 100} | {len(runs)} | {sum(have.values())} | {len(have) - sum(have.values())} | {k.sum()} | {len({(d - runs[0]).days // BLOCK_DAYS for d, i in zip(runs, k) if i})} | {blank} |")
+        print(f"| {SITES[c]} | {s}-{(s + 1) % 100} | {len(runs)} | {(~gone).sum()} | {gone.sum()} | {share} | {k.sum()} | {len({(d - runs[0]).days // BLOCK_DAYS for d, i in zip(runs, k) if i})} | {blank} |")
 
 
 def invent(runs, m, true, rng, gone=0.3):
-    """Reports with a known R: the run's own mornings 1 and 4 mixed, a storm's luck and a day's luck, a tenth of the snow unforecast, `gone` of the mornings unreported in stretches."""
-    lead = {d + k * DAY: m[i, k - 1, 0] for k in (4, 1) for i, d in enumerate(runs) if not np.isnan(m[i, k - 1, 0])}
+    """Reports with a known R: each day's snow by the run a day before, a storm's luck and a day's luck, a tenth of the snow unforecast, `gone` of the mornings unreported in stretches."""
+    lead = {d + DAY: m[i, 0, 0] for i, d in enumerate(runs) if not np.isnan(m[i, 0, 0])}
     n = (max(lead) - min(lead)).days + 1
     x = np.array([lead.get(min(lead) + i * DAY, 0) for i in range(n)])
     storm, day = np.repeat(rng.normal(0, 0.45, n // 4 + 1), 4)[:n], rng.normal(0, 0.6, n)
@@ -347,28 +364,27 @@ def invent(runs, m, true, rng, gone=0.3):
     return np.array([[y[(d + k * DAY - min(lead)).days] if 0 <= (d + k * DAY - min(lead)).days < n else np.nan for k in range(1, MORNINGS + 1)] for d in runs])
 
 
-def power(data, tries):
+def power(data, tries, pairs=tuple((x, x) for x in (0.8, 1.0, 1.1, 1.25, 1.5, 1.8)) + ((1.6, 1.0),)):
     got = load(data, None, WINTERS)
     rng = np.random.default_rng(SEED)
     print("Of 100 tries, by the true R: how often each label comes out, how often a low reading also passes the line for whether it helps, and the middle factor given.\n")
     print("| Resort | True R | Reads low | and the factor helps | Reads high | Not decided | Factor given, middle and 8 in 10 |\n|---|---|---|---|---|---|---|")
     for c in SITES:
-        for true in (0.8, 1.0, 1.1, 1.25, 1.5, 1.8):
+        for true in pairs:
             n, helps, fac = collections.Counter(), 0, []
             for t in range(tries):
                 sides = {}
-                for s in WINTERS:
+                for s, r in zip(WINTERS, true):
                     runs, m, _ = got[c, s]
-                    a, b, _ = paired(m[:, :, 0], invent(runs, m, true, rng))
-                    sides[s] = runs, a, b
-                o = read(sides, 400, t)
+                    sides[s] = side(runs, m[:, :, 0], invent(runs, m, r, rng))
+                o = read(sides, 1, 400, t)
                 n[o["label"]] += 1
                 if o["label"] == "Reads low":
                     helps += o["helps"]
                     if o["helps"]:
                         fac.append(o["factor"])
             f = f"{np.median(fac):.2f}, {np.percentile(fac, 10):.2f} to {np.percentile(fac, 90):.2f}" if fac else ""
-            print(f"| {SITES[c]} | {true} | " + " | ".join(f"{100 * v / tries:.0f}" for v in (n["Reads low"], helps, n["Reads high"], n["Not decided"])) + f" | {f} |", flush=True)
+            print(f"| {SITES[c]} | {' then '.join(map(str, dict.fromkeys(true)))} | " + " | ".join(f"{100 * v / tries:.0f}" for v in (n["Reads low"], helps, n["Reads high"], n["Not decided"])) + f" | {f} |", flush=True)
 
 
 def score(data, path):
@@ -376,11 +392,11 @@ def score(data, path):
     yr = lambda s: f"{s}-{(s + 1) % 100}"  # noqa: E731
     L = ["# The European single run's snow at four Colorado resorts, against what they reported", "", "Rules: `research/PLAN.md` section 33. Script: `research/single_run_snow.py`. R is reported inches over the Total snow map's inches; "
          "over 1, the map reads low. Totals only; no daily report is here.", "", "## Dates", "", "Correlation of the map's next-morning snow with the report a day early / on the day / a day late.", "", "| Resort | " + " | ".join(map(yr, WINTERS)) + " | |", "|---|---|---|---|"]
-    fit = {}
+    stop = {}
     for c in SITES:
         r = [date_check(got[c, s][1][:, :, 0], got[c, s][2], got[c, s][0]) for s in WINTERS]
-        fit[c] = all(np.argmax(x) == 1 for x in r)
-        L.append(f"| {SITES[c]} | " + " | ".join(" / ".join(f"{v:.2f}" for v in x) for x in r) + f" | {'reads' if fit[c] else '**stopped**'} |")
+        stop[c] = next((g for g in (gate(got[c, s][1][:, :, 0], got[c, s][2], got[c, s][0]) for s in WINTERS) if g), None)
+        L.append(f"| {SITES[c]} | " + " | ".join(" / ".join(f"{v:.2f}" for v in x) for x in r) + f" | {stop[c] or 'reads'} |")
     L += ["", "## The reading (Utah's ratio, mornings 1 to 5)", "", f"| Resort | Label | Storm R: {yr(WINTERS[0])} / {yr(WINTERS[1])} | Both, 95% range | Whole-season R: each, both (range) | Factor | With the other winter's factor, on {STORM_IN:.0f}\"+ runs: squared miss (average miss) | Mornings 6 to 10: R each | Factor good there too |", "|---|---|---|---|---|---|---|---|---|"]
     a, b = WINTERS
     more = []
@@ -389,34 +405,30 @@ def score(data, path):
         for s in WINTERS:
             runs, m, rep = got[c, s]
             for k, name in enumerate(("Utah", "Kuchera", "water")):
-                x, y, ok = paired(m[:, :, k], rep)
-                kinds[name][s] = runs, x, y, ok
-            sides[s] = kinds["Utah"][s][:3]
-        few = min(len({d + (k + 1) * DAY for i, d in enumerate(kinds["Utah"][s][0]) for k in range(5) if kinds["Utah"][s][3][i, k]}) for s in WINTERS)
-        blocks = min(len({(d - sides[s][0][0]).days // BLOCK_DAYS for d, i in zip(sides[s][0], storms(sides[s][1])) if i}) for s in WINTERS)
-        if not fit[c] or few < MIN_REPORTS or blocks < MIN_STORM_BLOCKS:
-            L.append(f"| {SITES[c]} | **{'Dates do not match' if not fit[c] else 'Too thin'}** | | | | | | | |")
+                kinds[name][s] = paired(m[:, :, k], rep)[:2]
+            sides[s] = side(runs, m[:, :, 0], rep)
+        if stop[c]:
+            L.append(f"| {SITES[c]} | **{stop[c]}** | | | | | | | |")
             continue
-        o = read(sides)
+        o = read(sides, LATE[c])
         L.append(f"| {SITES[c]} | **{o['label']}** | {o['storm'][a]:.2f} / {o['storm'][b]:.2f} | {o['storm']['both']:.2f}, {o['storm']['range'][0]:.2f} to {o['storm']['range'][1]:.2f} | "
                  f"{o['all'][a]:.2f} / {o['all'][b]:.2f}, {o['all']['both']:.2f} ({o['all']['range'][0]:.2f} to {o['all']['range'][1]:.2f}) | {o['factor']:.2f} | "
-                 + "; ".join(f"{np.sqrt(o['square'][s][0]):.1f}\" to {np.sqrt(o['square'][s][1]):.1f}\" ({o['miss'][s][0]:.1f}\" to {o['miss'][s][1]:.1f}\")" for s in WINTERS) + f" **{'helps' if o['helps'] else 'does not help'}** | {o['far'][a]:.2f} / {o['far'][b]:.2f} | {'yes' if o['far_ok'] else 'no'} |")
+                 + "; ".join(f"{np.sqrt(o['square'][s][0]):.1f}\" to {np.sqrt(o['square'][s][1]):.1f}\" ({o['miss'][s][0]:.1f}\" to {o['miss'][s][1]:.1f}\")" for s in WINTERS) + f" **{'helps' if o['helps'] else 'does not help'}** | {o['far'][a][1] / o['far'][a][0]:.2f} / {o['far'][b][1] / o['far'][b][0]:.2f} | {'yes' if o['far_ok'] else 'no'} |")
         for s in WINTERS:
-            runs, x, y = sides[s]
-            _, q, yq, _ = kinds["Kuchera"][s]
-            _, w, yw, _ = kinds["water"][s]
+            runs, x, y, storm = sides[s]
+            (q, _), (w, _) = kinds["Kuchera"][s], kinds["water"][s]
             cold = np.array([(d.month in (12, 1, 2, 3)) for d in runs])
-            big = x[:, :5].sum(1) >= 2 * STORM_IN
+            big = np.nansum(got[c, s][1][:, :5, 0], 1) >= 2 * STORM_IN
             one = lambda pick: f"{ratio_of(x, y, pick):.2f}" if (x[:, :5].sum(1) * pick).sum() > 0 else "-"  # noqa: E731
             lead = " / ".join(f"{y[:, k].sum() / x[:, k].sum():.2f}" for k in range(5))
-            more.append(f"| {SITES[c]} | {yr(s)} | {storms(x).sum()} | {x[:, 0].sum():.0f}\" / {y[:, 0].sum():.0f}\" | {lead} | {ratio_of(q, yq, storms(x)):.2f} | {x[:, :5].sum() / w[:, :5].sum():.1f} | {one(cold)} | {one(big)} |")
+            more.append(f"| {SITES[c]} | {yr(s)} | {storm.sum()} | {x[:, 0].sum():.0f}\" / {y[:, 0].sum():.0f}\" | {lead} | {ratio_of(q, y, storm):.2f} | {x[:, :5].sum() / w[:, :5].sum():.1f} | {one(cold)} | {one(big)} |")
     L += ["", "## Beside, no verdict", "", "| Resort | Winter | Runs of 3\"+ | Next-morning totals: map / reported | R by morning, 1 to 5 | Storm R by Kuchera's ratio | Utah's ratio, average | R, December to March | R, runs of 6\"+ |", "|---|---|---|---|---|---|---|---|---|", *more]
     L += ["", "**This fall, on the model version now live** (reports of Nov 14 to Dec 15 2026; one month, no verdict)", "", "| Resort | Mornings with a report | R, mornings 1 to 5 | Runs of 3\"+ | Storm R |", "|---|---|---|---|---|"]
     for c in SITES:
         runs, m, rep = got[c, FALL]
         x, y, ok = paired(m[:, :, 0], rep)
         n = len({d + (k + 1) * DAY for i, d in enumerate(runs) for k in range(5) if ok[i, k]})
-        k = storms(x)
+        k = storms(m[:, :, 0])
         L.append(f"| {SITES[c]} | {n} | {ratio_of(x, y, np.ones(len(runs), bool)):.2f} | {k.sum()} | {ratio_of(x, y, k) if k.any() else float('nan'):.2f} |")
     (data / "results.md").write_text("\n".join(L) + "\n")
     print("\n".join(L))
