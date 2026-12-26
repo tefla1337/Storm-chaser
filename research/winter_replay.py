@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Past winters played chase by chase on the forecasts of the time, counted in good ski days. Rules, readings and limits: research/PLAN.md section 47. One-off.
+"""Past winters played chase by chase on the forecasts of the time, counted in good ski days. Rules, readings and limits: research/PLAN.md section 48. One-off.
 
 Usage:
     winter_replay.py counts  DATA                       storms the forecasts showed and how often each looked cold and calm; prints no snow and no ski score
@@ -290,7 +290,7 @@ def score(data):
     a, b = plans["Alta, every date"][2], plans["Both places, every date"][2]
     r, ok = lead(a[LOOK], a["First good storms"]), offered(*leads(a), leads(b)[0])
     luck = dealt(got["Alta, every date"][0], 2)
-    L = ["# Past winters played on the forecasts of the time", "", "Rules: `research/PLAN.md` section 47. Script: `research/winter_replay.py`. Good ski days a winter; a chase is three set mornings.", "",
+    L = ["# Past winters played on the forecasts of the time", "", "Rules: `research/PLAN.md` section 48. Script: `research/winter_replay.py`. Good ski days a winter; a chase is three set mornings.", "",
          f"**Alta, two chases, every date: {say(r)}.** Its lead over the first good storms: {r[0]:+.2f} good days a winter (99% {r[1]:+.2f} to {r[2]:+.2f}), ahead in {r[3]}, level in {r[4]}, behind in {r[5]}.",
          f"Over waiting until Jan 14: {leads(a)[1]:+.2f}. Over holding out for size: {leads(a)[2]:+.2f}. Both places on one yardstick, over the first good storms: {leads(b)[0]:+.2f}. **{'Offered' if ok else 'Not offered'}** as a way to choose chases.",
          f"The looks dealt out again within place and month, {DEALS} times: {luck.mean():+.2f} on average, a lead as big as the real one in {np.mean(luck >= r[0] - 1e-9):.1%}.", ""]
@@ -326,7 +326,7 @@ def start(data, runs):
     import plume15 as p15
     level, _ = o.utah_level(data, runs)
     factors, fc, have = o.water_factors(data), o.load(data, p15.OLD + p15.NEW), o.reports(data)
-    L = ["# Where our storm total starts, against the plain ensemble average", "", "Rules: `research/PLAN.md` section 47, part 2. Three mornings, the first one three days after the run; six winters; inches at the Collins stake and Rendezvous Bowl. 95% ranges.", "",
+    L = ["# Where our storm total starts, against the plain ensemble average", "", "Rules: `research/PLAN.md` section 48, part 2. Three mornings, the first one three days after the run; six winters; inches at the Collins stake and Rendezvous Bowl. 95% ranges.", "",
          "| Place | Reading | Average miss, plain / ours | Ours smaller by | Winters ours was closer | Reports above plain / ours | Over what fell, plain / ours | Totals / blocks |", "|---|---|---|---|---|---|---|---|"]
     for place, name in o.PLACES.items():
         ts, fell = [], []
@@ -394,7 +394,7 @@ def main(argv):
     if argv[1] == "packets":
         return packets(data, pathlib.Path(argv[3]))
     if "--reviewed" not in argv:
-        sys.exit("The rules (research/PLAN.md section 47) are reviewed before any result is read: add --reviewed once they are.")
+        sys.exit("The rules (research/PLAN.md section 48) are reviewed before any result is read: add --reviewed once they are.")
     lines = score(data) if argv[1] == "score" else start(data, pathlib.Path(argv[3]))
     pathlib.Path(argv[3 if argv[1] == "score" else 4]).write_text("\n".join(lines) + "\n")
 

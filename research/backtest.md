@@ -4331,7 +4331,7 @@ Without the halves: the cold and calm day was rated higher in 57% of the pairs, 
 - **The storms again, with these lines** (description: the same storms the lead came from). At 4 or 5 days, Alta's storms with two or more of their four days called cold and calm skied well 75% of the time (of 65; 90% 67 to 83), the rest 46% (of 74; 37 to 55), and both kinds dropped 32" on average. With three or four such days it was 30 of 36. Jackson 78% of 74 against 49% of 47.
 - **Winter by winter** (`ROADMAP.md` §3): over 50% in all 12 winters with 10 or more rated days, from 57 to 88%; 2020-21 had 7 days and read 42%.
 - **Not all new:** 112 of the 215 days were judged days of a storm on the list the lead came from. On the 103 that weren't, it reads 68% (62 to 74; the reviewer's count).
-- **What it can't say:** all of these days did turn out fresh, so it reads "if it snows". One older American model, the same 13 winters, Alta only: Jackson's snow was never set against anyone's words. A "no" is weak: 61% of the other days rode well too.
+- **What it can't say:** all of these days did turn out fresh, so it reads "if it snows". One older American model, the same 13 winters, Alta only (Jackson's test, later the same day, didn't settle it: "Does 'cold and calm' pick the better-riding days at Jackson too?"). A "no" is weak: 61% of the other days rode well too.
 
 **The measure holds (finding).** A good day has fresh snow (6" that morning, or 10" in two), a top layer of 11:1 or lighter that isn't upside down, 700 mb wind under 25 kt, and -3 C or colder up there at 5 pm. Rules and code were committed before results (91963b5, 99faedf; this test was read before any storm, ddb3b64). A blind reader rated the Utah Avalanche Center's words on 150 random fresh days; 104 said something about the ride:
 
@@ -4866,7 +4866,37 @@ Over the six recent winters the usual step at Alta was 2" up, 0 to 4" in most ca
 
 It bears on the card "Alta's start, January to April", which the chart's start would replace except in warm storms. Tables: `research-data`, `our-start/big-odds.md` and `big-odds-after.md`; the older winters' temperatures are in `our-start/older/`. Scripts: `research/big_odds.py`, `pipeline/test_big_odds.py`.
 
-## Past winters played chase by chase on the forecasts of the time (PLAN §47; Dec 26 2026)
+## Does "cold and calm" pick the better-riding days at Jackson too? (PLAN §47; Dec 26 2026)
+
+**For Aybars: not shown. Changes nothing today.** At Jackson, a powder day called cold and calm 4 or 5 days out rode better than one not called so 43% of the time, the same 29% and worse 28%. That leans the way Alta's did (57, 27, 17%), but the first two winters show nothing, and it did no clearer job than the forecast's inches. The flag stays an Alta line. The test compares Jackson's powder days with each other, so it says nothing about Jackson against Alta.
+
+**How.** Rules, cutoffs and code were reviewed and committed before any fresh day's words were read (be0b4bc, c0cc7bc), and the result was read once. The record is the Bridger-Teton Avalanche Center's dated field reports from people who were out in the Tetons that day, with its bulletins: public only since November 2022, so four winters. Of 153 fresh days at Rendezvous Bowl, 142 had words and 106 said how the snow rode, in 34 spells. The cutoffs are Alta's, unchanged. The two blind readers were within a point on all 31 days both rated (rank 0.91).
+
+| Two fresh days, 4 or 5 days out: which rode better? | Right, a tie counting half | 90% range | Bar |
+|---|---|---|---|
+| **The cold and calm one** (54 days against 52) | **58%** | 48 to 67% | 60%, range over 50%: **missed** |
+| The one with more snow in the forecast | 52% | 44 to 60% | beside |
+| Cold and calm less more snow | +6 points | -8 to +20 | range over 0: **missed** |
+| 2022-23 and 2023-24 / 2024-25 and 2025-26 | 49 / 70% | | both over 50%: **missed** |
+
+By the rule that is **undecided**, not dropped: the range reaches past 60%. This winter's days join it in spring (`TODO.md`).
+- **By winter** (description): 57, 37, 73 and 86%, on 39, 21, 24 and 22 rated days; the last winter had only two flagged days. Within one winter 58%, within one calendar month 57%, on the 100 days with a field report 59% (50 to 69).
+- **Rated good or better** (description): 31 of the 54 days called cold and calm, 21 of the 52 others.
+- **Other lines** (descriptions, not to be picked from): 16 kt 62% (51 to 73), 25 kt 56%, cold alone 63%, calm alone 62%. At 2 or 3 days 59%, at 6 or 7 days 68% (61 to 75). A forecast that reads better a week out than two days out is a sign of how much these numbers move by chance, not a reason to use the longer one.
+
+**Jackson's day measure holds (finding).** §34 scored Jackson's storms with the four checks but never set them against words. On the same 106 days:
+
+| Two fresh days, which rode better? | Right | 90% range |
+|---|---|---|
+| **The four checks** (69 good days against 37) | **67%** | 57 to 76% |
+| More inches in two mornings than the middle day | 63% | 54 to 73% |
+| Light alone / Calm alone | 75 / 66% | 67 to 82 / 52 to 77% |
+
+It clears Alta's bar (65%, range over 50%, 60+ rated days), so the list of Jackson's 121 storms has some support of its own. It is thinner than Alta's (74%): at Jackson inches do nearly as well, which they didn't at Alta (55%). Stays cold failed on only 4 rated days, so it is untested. By winter the four checks read 64, 50, 82 and 76%, and Light alone did better than all four together (8 points, 90% 2 to 14; the reviewer's count, after the look): a lead for a simpler measure at Jackson, not a change to it.
+
+**What it can't say.** Four winters and 34 spells: a true edge as large as Alta's would have passed about three times in four (the rules' reviewer's rough simulation), so the miss is weak evidence against the flag. The reports come from Teton Pass and the park more than the resort, often lower than Rendezvous Bowl. One older American model. Data: `research-data`, `storm-ski/` (`jackson_*`); code: `research/storm_ski.py` (`jwords`, `jackson`).
+
+## Past winters played chase by chase on the forecasts of the time (PLAN §48; Dec 26 2026)
 
 **For Aybars: holding out for storms that look cold and calm came out a little ahead of going at the first good ones, but not by enough to rule out luck. It meets the line set beforehand for offering it to you as a trial, unproven. Nothing changes today.** At Alta, two chases a winter over 21 winters: 2.7 good ski days against 2.3, of a possible 6. That is one more good day every two or three winters, and nearly all of it came before 2015-16.
 
@@ -4895,7 +4925,7 @@ Rules and code were fixed and reviewed before any result was read (8e2522d). Eve
 - **It fades.** The lead at Alta was +0.64 a winter over 2004-05 to 2014-15 and +0.10 over the ten winters since. Without its best winter it is +0.25; without its best two, +0.16.
 - The cutoffs for cold and calm were chosen on Alta's storms of these same winters, which can only flatter it.
 - **Taking nothing but cold and calm storms does worse than going at the first good ones** at Alta (2.00 against 2.29): about one and a half a winter are on offer, and chases go unused (1.3 of 2 spent). The gain needs the falling bar, which takes any good storm once the winter runs short.
-- With three chases and both places on offer there is no lead (-0.05). At Jackson alone the look changed one winter of 21.
+- With three chases and both places on offer there is no lead (-0.05). At Jackson alone the look changed one winter of 21. Its own test there, on how the snow rode, is undecided (PLAN §47).
 
 **5. Busts are rare either way (description).** Of storms expected to bring 20"+ 3 to 5 days out, 10% brought under 12" at Alta (139 trips) and 14% at Jackson (50). What fails is the skiing: the first good storms gave no good day at all in 3 winters of 21 at Alta, with two chases.
 
