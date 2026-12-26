@@ -4667,8 +4667,8 @@ Tables and the cut-down forecasts: `research-data`, `our-start/chart-level.md` a
 
 ## Our own ranges at Alta and Jackson (PLAN §43; Dec 26 2026)
 
-**For Aybars: the ranges we give 4 to 9 mornings out don't have the 15-day chart's problem, so no change is proposed. At Jackson 11% of storms beat the top, where 10% is right. At Alta it is 14%: maybe a little low, not shown. The wider ranges in use since December 22 did that; at our old widths 24% and 22% would have beaten it.**
-**What does run low is the chance of a big storm at Alta.** When a brief would have said 44% for 12"+, it came 54% of the time.
+**For Aybars: the wider ranges in use since December 22 mostly cover what broke the 15-day chart's, so no change is proposed. 4 to 8 mornings out, 11% of storms beat the top at Jackson, where 10% is right, and 14% at Alta: maybe a little low there, not settled. At our old widths it would have been 22% and 24%.**
+Two things beside that, seen after the result, which decide nothing yet: our odds of a big storm run short (12"+ came 54% of the time at Alta where a brief would have said 44%, and 43% against 36% at Jackson), and cold storms at Alta beat the top 20% of the time (14 to 27).
 
 Six winters of past forecasts, totals of 2 or 3 mornings first due 4 to 8 mornings out, 6"+ most likely, inches at the Collins stake and Rendezvous Bowl. The most likely is where our calls start (the middle of Utah's two lines, a tenth more at Alta from January 1), with the rule's range around it. Rules and code were reviewed twice and fixed before the run (3eda737). In brackets: 95%.
 
@@ -4679,8 +4679,8 @@ Six winters of past forecasts, totals of 2 or 3 mornings first due 4 to 8 mornin
 | Alta at our habit before the rule (0.50 to 1.70 times) | 24% (20 to 30) | – | 20% (16 to 24) | the same | |
 | Jackson, the same | 22% (17 to 27) | – | 18% (14 to 22) | the same | |
 
-- **"Not settled" at Alta misses "Too low" by a point:** 15% was the line. One winter decides much of it: 25% in 2022-23, 7% to 15% in the other five. The test finds a top that is a little low only about one time in three, so this doesn't clear it.
-- **A higher top would gain nothing we can measure.** A raise of 15% brings Alta to 10% over, but the extra width costs what it saves (score 2.96 against 2.97, lower is better), and the odds of 12"+ move by one point.
+- **"Not settled" at Alta misses "Too low" by a point:** 15% was the line, and the other two marks were met. One winter decides much of it: 25% in 2022-23, 7% to 15% in the other five. The test finds a top that is a fifth too low only about one time in three, so this doesn't clear it.
+- **A higher top would be right more often and no better on balance.** A raise of 15% brings Alta to 10% over, but the extra width costs what it saves (score 2.96 against 2.97, lower is better), and the odds barely move: one point for 12"+, two for 18"+, three for 24"+. A most likely a tenth higher does as much for the top and about as well by the score (2.93); §43 proposes neither.
 - **Why these hold where the chart's range at the same level broke** (24% over the top): the rule's range is wider than the ensembles' own.
 
 **The odds run short** (`our_range.py after`, written after the result, so a lead and not a finding). They are made from the same range and most likely.
@@ -4694,9 +4694,9 @@ Six winters of past forecasts, totals of 2 or 3 mornings first due 4 to 8 mornin
 | Jackson, colder than -11 C | 0.73 | 36% / 51%, +15 (9 to 21) | 17% / 27%, +10 (4 to 15) |
 | Jackson, -7 C and warmer | 1.09 | 38% / 29%, -9 (-19 to -3) | 19% / 8%, -11 (-15 to -5) |
 
-- **Cold storms carry it, at both places.** Our start holds about three quarters of what falls in them, and a tenth too much in warm ones. §41 saw the same at Alta. The top is beaten by 20% and 15% of cold storms, and by 5% and none of the warm.
-- Alta's storms from -11 to -7 C run short as well (46% said, 58% came); Jackson's don't.
-- A start that leans with the storm's temperature would mend the odds and the ends together, where a wider range would not. It needs its own test (`IMPROVE.md`).
+- **At Alta everything colder than -7 C runs short** (from -11 to -7 C: 46% said, 58% came for 12"+); **at Jackson only storms colder than -11 C do.** Our start holds about three quarters of what falls in the coldest, and a tenth too much in warm ones. The top is beaten by 20% and 15% of cold storms, and by 5% and none of the warm.
+- **The snow ratio is the likeliest cause (the reviewer's check).** Snow on the board per inch in the gauge fell from 17.4 in cold storms to 6.5 in warm ones at Alta, where Utah's ratio only goes from 15.9 to 9.9; the models' water kept about the same share of the gauge's in all three groups. Jackson has the same shape, on a gauge at Teton Pass. The January tenth and the 6" cut don't explain it.
+- A start that follows the storm's temperature better might mend the odds and the ends together. It needs its own test (`IMPROVE.md`).
 
 **What could still be wrong.** The start is rebuilt from this fall's charts, and a real call moves off it for NBM, the experts and the flow; those steps aren't graded here. All six winters were read before, and three helped set the shares. First due 9 isn't in the data, and calls 1 to 3 mornings out are ranged by judgment and weren't read. 00z runs only.
 
