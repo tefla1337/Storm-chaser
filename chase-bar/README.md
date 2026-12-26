@@ -14,4 +14,5 @@
 # Chase plans counted in good ski days (research/PLAN.md section 40)
 - `good-day-plans.txt` (questions 1 to 3, run at b0d61fd) and `cold-calm-plans.txt` (question 4, run at 5a87682; the first run, at 83e8164, had a slip that left "holding out by the flag" empty). Reading: `research/backtest.md`, "Does holding out for a bigger storm get better skiing?".
 - `after-cold-calm.py`, `.txt`: written after it; descriptions only: how 20"+ trips skied by stretch of the winter, and waiting until a date with the flag ignored. Run: `python3 after-cold-calm.py REPO/research DATA`.
+- `waiting-alone.py`, `.txt`: the same, for every waiting date from Dec 15 to Mar 24 and the date picked from the other winters. Same arguments.
 - To rerun, the DATA folder above with this branch's `storm-ski/` and `rendezvous-bowl/` in `ski/`: `python3 research/chase_quality.py score|flag DATA --reviewed`, seconds.
