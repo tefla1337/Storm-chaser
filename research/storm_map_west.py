@@ -14,15 +14,15 @@ import sys
 import time
 
 import storm_map_wind as s
-from top_wind_winters import MT, redraws, size, spells, winter
+from top_wind_winters import MT, redraws, size, weeks, winter
 
 STATIONS = ("AMB", "HDP", "JHS", "ALT", "JHR")
 HILLS = {"alta": "AMB", "snowbird": "HDP", "jackson": "JHS"}
 
 
 def hours_wanted(fc):
-    """Every second hour (even in UTC) that HRRR has snow in on a storm day at any of the three, and of those days' lift hours."""
-    out = set()
+    """Every second hour (even in UTC) that HRRR has snow in on a storm day at any of the three, of those days' lift hours, and of every lift day from January to March 2026 (Utah's forecast)."""
+    out = {t for d, x in fc["alta-top"].items() if d >= dt.date(2026, 1, 1) for t in x if t.hour % 2 == 0 and t.astimezone(MT).hour in s.LIFT}
     for k in HILLS:
         for d, x in fc[k + "-top"].items():
             if len(x) >= 19 and sum(v[2] for v in x.values()) >= 1:
@@ -80,17 +80,18 @@ def readings(folder):
         for k, v in x.items():
             v = list(v.values())
             way = s.toward([(b, a) for a, b in v if b is not None and a > 0] or [(0, 1), (180, 1)])
-            out[k][t] = {"mph": sum(a for a, _ in v) / len(v), "dir": way}
+            out[k][t] = {"mph": round(sum(a for a, _ in v) / len(v), 1), "dir": None if way is None else round(way) % 360}
     return out
 
 
 def clean(hours, every_zero=False):
     """Without the iced: two or more 0s running in the hours read (4 hours apart at most), or three or more alike."""
+    same = lambda x: (round(x["mph"]), x["dir"] if round(x["mph"]) else None)  # noqa: E731
     bad, run = set(), []
     for t in [*sorted(hours), None]:
         x = hours.get(t)
-        if run and (t is None or t - run[-1] > dt.timedelta(hours=4) or (x["mph"], x["mph"] and x["dir"]) != (hours[run[-1]]["mph"], hours[run[-1]]["mph"] and hours[run[-1]]["dir"])):
-            if len(run) >= (3 if hours[run[0]]["mph"] else 2):
+        if run and (t is None or t - run[-1] > dt.timedelta(hours=4) or same(x) != same(hours[run[-1]])):
+            if len(run) >= (3 if round(hours[run[0]]["mph"]) else 2):
                 bad |= set(run)
             run = []
         run.append(t)
@@ -130,32 +131,38 @@ def sides(storm, show=print):
     return leads
 
 
-def utah_or_not(storm, folder, show=print):
-    """Question 7."""
-    file = json.loads((folder / "utah_00z.json").read_text())
-    runs = {d: file.get(str(d)) or {} for d in storm if d >= dt.date(2026, 1, 1)}
-    k = s.factor([x for d, xs in storm.items() if winter(d) != 2026 for x in xs])
-    both = {}
-    for d, his in runs.items():
-        v = [x | {"his": his[f"{x['t']:%Y-%m-%dT%H:%MZ}"]} for x in storm[d] if f"{x['t']:%Y-%m-%dT%H:%MZ}" in his]
+def utah_or_not(storm, hours, fc, folder, show=print):
+    """Question 7: ("Too few",) or (Utah stands, size, skill)."""
+    file, both = json.loads((folder / "utah_00z.json").read_text()), {}
+    for d, x in fc["alta-wind"].items():
+        his = file.get(str(d)) or {}
+        if d < dt.date(2026, 1, 1):
+            continue
+        snowy = {q["t"] for q in storm.get(d, [])}
+        v = [{"raw": raw, "mph": hours[t]["mph"], "his": his[f"{t:%Y-%m-%dT%H:%MZ}"], "storm": t in snowy} for t, (raw, _, _) in sorted(x.items())
+             if t in hours and f"{t:%Y-%m-%dT%H:%MZ}" in his and (t in snowy or t.hour % 2 == 0 and t.astimezone(MT).hour in s.LIFT)]
         if len(v) >= 3:
             both[d] = v
-    groups = spells(both)
-    if len(both) < 20 or len(groups) < 12:
-        show(f"  Utah's forecast: Too few, {len(both)} storm days, {len(groups)} spells")
-        return "Too few"
-    month = {m: s.st.mean(x["mph"] for d, xs in storm.items() if winter(d) != 2026 and d.month == m for x in xs) for m in {d.month for d in both}}
-    off = lambda f: lambda g: sum(abs(f(d, x) - x["mph"]) for d in g for x in both[d]) / sum(len(both[d]) for d in g)  # noqa: E731
-    his, ours, flat = off(lambda d, x: x["his"]), off(lambda d, x: round(x["raw"] * k)), off(lambda d, x: month[d.month])
-    ratio, ds = lambda g: sum(x["his"] for d in g for x in both[d]) / sum(x["mph"] for d in g for x in both[d]), list(both)  # noqa: E731
+    groups = weeks(both)
+    if len(both) < 40 or len(groups) < 10:
+        show(f"  Utah's forecast: Too few, {len(both)} days, {len(groups)} weeks")
+        return ("Too few",)
+    k = s.factor([x for d, xs in storm.items() if winter(d) != 2026 for x in xs])
+    usual = {d: s.st.mean(x["mph"] for h in groups if h is not g for e in h for x in both[e]) for g in groups for d in g}
+    ways = {"his": lambda d, x: x["his"], "ours": lambda d, x: round(x["raw"] * k), "usual": lambda d, x: usual[d]}
+    wrong = {n: {d: sum(abs(f(d, x) - x["mph"]) for x in xs) for d, xs in both.items()} for n, f in ways.items()}
+    n, ds = {d: len(xs) for d, xs in both.items()}, list(both)
+    miss = lambda w, g: sum(wrong[w][d] for d in g) / sum(n[d] for d in g)  # noqa: E731
+    less = lambda a, b: sum(x < 0 for x in redraws(groups, lambda g: miss(a, g) - miss(b, g))) / 1000  # noqa: E731
+    ratio = lambda g: sum(x["his"] for d in g for x in both[d]) / sum(x["mph"] for d in g for x in both[d])  # noqa: E731
     r = redraws(groups, ratio)
-    beats = "Beats the usual" if his(ds) <= 0.9 * flat(ds) and sum(x < 0 for x in redraws(groups, lambda g: his(g) - flat(g))) >= 900 else "Doesn't beat the usual"
-    p = sum(x < 0 for x in redraws(groups, lambda g: ours(g) - his(g))) / 1000
-    stands = not (ours(ds) <= 0.9 * his(ds) and p >= 0.9)
-    strong = [x for d in ds for x in both[d] if x["mph"] >= 25]
-    show(f"  Utah's forecast, {len(ds)} storm days, {len(groups)} spells, {sum(map(len, both.values()))} hours: size {ratio(ds):.2f} ({r[50]:.2f} to {r[949]:.2f}) {size(r)}; miss {his(ds):.2f}, HRRR x {k:.2f} {ours(ds):.2f} "
-         f"(less in {p:.0%}), the usual {flat(ds):.2f}: {beats}; {'Utah stands' if stands else 'HRRR is better'}; of {len(strong)} hours at 25+ Utah has {sum(x['his'] >= 25 for x in strong)}, HRRR {sum(round(x['raw'] * k) >= 25 for x in strong)}; "
-         f"trust {s.trust((size(r), beats)) or 'left alone'}")
+    beats = "Beats the usual" if miss("his", ds) <= 0.9 * miss("usual", ds) and less("his", "usual") >= 0.9 else "Doesn't beat the usual"
+    stands = not (miss("ours", ds) <= 0.9 * miss("his", ds) and less("ours", "his") >= 0.9)
+    show(f"  Utah's forecast, {len(ds)} days, {len(groups)} weeks, {sum(n.values())} hours: size {ratio(ds):.2f} ({r[50]:.2f} to {r[949]:.2f}) {size(r)}; miss {miss('his', ds):.2f}, HRRR x {k:.2f} {miss('ours', ds):.2f} "
+         f"(less in {less('ours', 'his'):.0%}), the usual {miss('usual', ds):.2f}: {beats}; {'Utah stands' if stands else 'HRRR IS BETTER'}; speed's trust word with Utah's file {s.trust((size(r), beats)) or 'left alone'} (now fair)")
+    for name, v in (("storm hours", [x for xs in both.values() for x in xs if x["storm"]]), ("measured at 25+", [x for xs in both.values() for x in xs if x["mph"] >= 25])):
+        if v:
+            show(f"     {len(v)} {name}, measured {s.st.mean(x['mph'] for x in v):.1f}: Utah {s.st.mean(x['his'] for x in v):.1f}, 25+ in {sum(x['his'] >= 25 for x in v)}; HRRR {s.st.mean(round(x['raw'] * k) for x in v):.1f}, 25+ in {sum(round(x['raw'] * k) >= 25 for x in v)}")
     return stands, size(r), beats
 
 
@@ -167,8 +174,9 @@ def read(folder):
             hours, show = clean(rows[station], every_zero), print if not every_zero else lambda *_: None
             storm, lift, lost = days(k, hours, fc)
             show(f"\n{k}, {station}; {len(lost)} storm days lost")
-            v = s.judge(k, storm, lift, days(k, hours, fc, "HDP") if k == "snowbird" else None, show)
-            got.append((v, tuple(sides(storm, show).items()), utah_or_not(storm, folder, show) if k == "alta" else None))
+            own = days(k, hours, fc, "HDP") if k == "snowbird" else None
+            v = s.judge(k, storm, lift, own, show)                      # its "every day" lift hours are storm days' here
+            got.append((v, tuple(sides(own[0] if own and len(v) > 1 and v[-3] else storm, show).items()), utah_or_not(storm, hours, fc, folder, show) if k == "alta" else None))
         print("  the same with every 0 dropped" if got[0] == got[1] else f"  NOT the same with every 0 dropped:\n     {got[0]}\n     {got[1]}")
 
 
