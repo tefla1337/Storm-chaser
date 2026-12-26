@@ -17,7 +17,7 @@ READING COTRIP (two to four minutes; tried at noon Dec 24 2026 and before dawn D
        "I-70 MP 27"  denver 274.10, or 274.75         "I-70 MP 26"  golden 263.50, or 265.70          "I-70 MP 24"  floyd 247.10
        "I-70 MP 23"  empire 233.30                    "I-70 MP 21"  herman 217.85, eisenhower 213.45  "I-70 MP 20"  silverthorne 205.75, tunnel 209.85
      Lane lines showing: bare road, clear. A white road with wheel tracks and no lines: snow. Damp and black ice can't be told apart from dry; where the state's words are worse, they stand.
-     209.85 is 1.7 miles below the spot "tunnel" (the climb west): give it for snow or spots only. Bare there doesn't clear the climb, where the sensor read ice while it was still bare.
+     209.85 is 1.7 miles below the spot "tunnel" (the climb west): give it for snow or spots only. Bare there doesn't clear the climb: on Dec 26 the climb's sensor read snow as that picture showed bare road.
      Silverthorne's camera turns: without lane lines or a white road in view, leave it out. A bare road doesn't last: at 209.85 it went from bare at 3:20 am to covered at 3:51 on Dec 26.
      Too dark or unclear at 4 am, so left out until daylight: Idaho Springs, Georgetown, Frisco, Copper, Winter Park, Loveland Pass. Most have a pavement sensor,
      and the state's list covers them all. No camera at all: the top of Berthoud Pass, Keystone, A-Basin. In daylight also search "I-70 MP 22", "I-70 MP 19", "US 40 MP 2" and "US 6 MP 226".
