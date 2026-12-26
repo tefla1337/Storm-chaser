@@ -36,7 +36,7 @@ item when it's done (CLAUDE.md, "One home per fact").
       python3 research/fall_reading.py read   ../winter-save research/winter-gauges-2027.csv --first 2026-12-12 --last 2027-01-01 --reviewed
       ```
       Before `read`, `counts` should leave no day out: `fetch` never overwrites, so if Jan 1 is not posted yet, delete the gauge file and fetch again later.
-      Commit the gauge file, add the result to that section, and note the runs of gauge-wet days. What the label can change: `research/PLAN.md` §31.
+      Commit the gauge file, add the result to that section, and note the runs of gauge-wet days. Take each model's fall line to the Jan 3 review. What the winter label can change: `research/PLAN.md` §31.
 - [ ] **Research month (to ~Jan 15), run from Claude Code** (`CLAUDE.md` "Where the work happens"): workstreams
       and gates in `research/PLAN.md`; the next jobs, in the order Aybars approved (each code or findings
       change is a PR, review level per `pipeline/REVIEW.md` "Which review a PR gets").
@@ -99,6 +99,7 @@ item when it's done (CLAUDE.md, "One home per fact").
       refreshed" was `last_modified` (UTC) minus 7 h in every fetch through Dec 21; minus 6 h means the page moved to MDT. Record it in
       `pipeline/aspen_stations.py`'s header ("Station facts") before any row after Mar 14 is scored (`IMPROVE.md`, Aspen item).
 - [ ] **Sun Jan 3 2027:** Short-range trial ends: review it by `research/PLAN.md` §31 (what is read, what each answer needs, the questions for Aybars; `pipeline/REVIEW.md` for the counts), look again at `model-trust.md` "Inside 60 hours", and ask him to renew, narrow or drop.
+      Too thin: count again at each monthly review, Apr 30 at the latest (§31).
       Then cut the trial section of `SCAN.md` down to what survives. Two offers from the past winters are still open for him: a scored shadow line on storm nights, and one for the HRRR and NBM average at Alta and Steamboat only (`research/backtest.md`, "…, storm nights" and "…, same time", proposals).
 - [ ] **Sun Jan 3 2027: ask Aybars to start the new grading** (each storm by the number standing at 7:00 pm MT; the brief already stopped, Dec 24). On his yes set `STANDING_START` to Jan 4 (`pipeline/score_forecasts.py`), after the Jan 3 5:15 pm update; the run steps then log `/am@HH:MM` and `/pm@HH:MM`. First check: `pipeline/SCAN-NOTES.md` "The grading start" matches the "Standing forecast" definition (`pipeline/score_forecasts.py` header), reviewed before any result is read.
 - [ ] **Sun Jan 10 2027 (monthly review):** read the scorecard's "Moved away from NBM" counts (rule:
