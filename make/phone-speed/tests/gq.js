@@ -1,0 +1,9 @@
+// gq.js <map> <page>...: drawing cost at the moving size (1.5x). All pages open one at a time per view set; best of 9 draws, ground alone and with trees
+const {chromium}=require('/opt/node22/lib/node_modules/playwright');(async()=>{const [,,map,...P]=process.argv;const R={};
+for(const page of P){const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--use-gl=angle','--use-angle=swiftshader','--ignore-gpu-blocklist','--enable-unsafe-swiftshader']});
+const p=await(await b.newContext({viewport:{width:390,height:844},deviceScaleFactor:1.5,hasTouch:true,isMobile:true,reducedMotion:'reduce'})).newPage();p.on('pageerror',e=>console.log('ERR',e.message));
+await p.goto('http://localhost:8199/'+page+'.html?m='+map);await p.waitForSelector('#map canvas[data-drawn]',{timeout:40000});await p.waitForFunction(()=>TREES.n>0,null,{timeout:30000});
+for(const[n,d,fx,fz,e]of[['mid',2200,.5,.45,.8],['near',600,.5,.45,.5],['close',150,.5,.5,.45]]){await p.evaluate(([fx,fz,d,e])=>DBG(`(()=>{const x=M.R.w*${fx},z=M.R.h*${fz};ctl.target.set(x,hAt(x,z),z);cam.position.set(x+${d}*.5,hAt(x,z)+${d}*${e},z+${d}*.75);ctl.update();ask()})()`),[fx,fz,d,e]);
+ let l=-1;for(let i=0;i<14;i++){await p.waitForTimeout(400);const k=await p.evaluate(()=>FINE.n);if(k==l&&i>4)break;l=k}
+ (R[page]??={})[n]=await p.evaluate(()=>DBG(`(()=>{const g=R3.getContext(),px=new Uint8Array(4),t=()=>{const s=performance.now();R3.render(scene,cam);g.readPixels(0,0,1,1,g.RGBA,g.UNSIGNED_BYTE,px);return performance.now()-s};const o=st.t;t();let a=1e9,b=1e9;for(let i=0;i<9;i++)a=Math.min(a,t());st.t=0;t();for(let i=0;i<9;i++)b=Math.min(b,t());st.t=o;return[Math.round(a),Math.round(b),FINE.n]})()`))}
+await b.close()}for(const k in R)console.log(map,k,Object.entries(R[k]).map(([n,v])=>n+' '+v[0]+' (ground '+v[1]+', sq '+v[2]+')').join('  '))})().catch(e=>{console.log('FAIL',e.message.slice(0,300));process.exit(1)})

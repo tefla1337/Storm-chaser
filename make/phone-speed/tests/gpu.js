@@ -1,0 +1,11 @@
+// gpu.js <page> <map> [pictures dir]: still views at phone size, software drawing time (best of 4) at rest (2x) and while moving (1.5x); saves pictures
+const {chromium}=require('/opt/node22/lib/node_modules/playwright');const fs=require('fs');(async()=>{const [,,page,map,dir]=process.argv;
+const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--use-gl=angle','--use-angle=swiftshader','--ignore-gpu-blocklist','--enable-unsafe-swiftshader']});
+const c=await b.newContext({viewport:{width:390,height:844},deviceScaleFactor:2,hasTouch:true,isMobile:true,reducedMotion:'reduce'});const p=await c.newPage();p.on('pageerror',e=>console.log('ERR',e.message));p.on('console',m=>/THREE|shader|GL_INVALID/i.test(m.text())&&!/ReadPixels/.test(m.text())&&console.log('CON',m.text().slice(0,300)));
+await p.goto('http://localhost:8199/'+page+'?m='+map);await p.waitForSelector('#map canvas[data-drawn]',{timeout:40000});await p.waitForFunction(()=>TREES.n>0,null,{timeout:30000});const out=[];
+const V=[['whole',0],['mid',2200,.5,.45,.8],['near',600,.5,.45,.5],['close',150,.5,.5,.45]];
+for(const[n,d,fx,fz,e]of V){if(d)await p.evaluate(([fx,fz,d,e])=>DBG(`(()=>{const x=M.R.w*${fx},z=M.R.h*${fz};ctl.target.set(x,hAt(x,z),z);cam.position.set(x+${d}*.5,hAt(x,z)+${d}*${e},z+${d}*.75);ctl.update();ask()})()`),[fx,fz,d,e]);
+ let l=-1;for(let i=0;i<14;i++){await p.waitForTimeout(500);const k=await p.evaluate(()=>FINE.n);if(k==l&&i>4)break;l=k}
+ const r=await p.evaluate(()=>DBG(`(()=>{const g=R3.getContext(),px=new Uint8Array(4),t=z=>{R3.setPixelRatio(z);Object.defineProperty(window,'devicePixelRatio',{value:z,configurable:true});let a=1e9;for(let i=0;i<4;i++){const s=performance.now();R3.render(scene,cam);g.readPixels(0,0,1,1,g.RGBA,g.UNSIGNED_BYTE,px);a=Math.min(a,performance.now()-s)}return Math.round(a)};const m=t(1.5),f=t(2);R3.render(scene,cam);return[f,m,R3.domElement.toDataURL('image/png')]})()`));
+ out.push(n+' '+r[0]+'/'+r[1]);if(dir){fs.mkdirSync(dir,{recursive:true});fs.writeFileSync(`${dir}/${map}-${n}.png`,Buffer.from(r[2].split(',')[1],'base64'))}}
+console.log(page,map,out.join('  '));await b.close()})().catch(e=>{console.log('FAIL',e.message.slice(0,300));process.exit(1)})
