@@ -11,7 +11,7 @@ clearly our call for a named resort); each amount's band and odds as
 band_score.py makes them ("report alone" beside a single morning's), and no ranged amount without a row; the current method label; a decisions.csv
 call behind each GO, WATCH or SKIP in "On the radar"; no decisions.csv row of today timed later than now (MT); a system-day row where Write step 4 asks for one,
 and inside 60 h a line naming the resort with "after the lifts close" (that it is there, not its number); no refused live/timing.csv row; `nws` rows;
-a number of ours for every resort live/owed.json says is owed one (owed.py; every update); the line three_way.py leaves in live/forecasts.csv (every update); a window that dropped a morning still ahead, or a storm dropped whole; TODO's verify line and a live/ file for open calls; the radar.md
+a number of ours for every resort live/owed.json says is owed one (owed.py; every update), and for what is left of every storm already falling (rest_of_storm.py; every update); the line three_way.py leaves in live/forecasts.csv (every update); a window that dropped a morning still ahead, or a storm dropped whole; TODO's verify line and a live/ file for open calls; the radar.md
 line; inputs.json; at a GO, an avalanche and a road line for each region (--afternoon: only for a GO with a day after today); an avalanche line for a Tier 1-2 WATCH 0 to 3 days out; a Colorado line per resort on a day its pages showed snow;
 "Blend" where NBM is meant; yesterday's afternoon update (through PRACTICE_END, the last brief's day); no `call` row of the overnight update for a day that
 has begun (graded_early). From MORNING_FROM the overnight update has no browser and is written before the resorts' reports, the posts and Utah's and Bridger-Teton's
@@ -45,12 +45,14 @@ sys.path.insert(0, str(HERE))
 import band_score as bs  # noqa: E402
 import brief_pointer as bp  # noqa: E402
 import owed as ow  # noqa: E402
+import rest_of_storm as rs  # noqa: E402
 import score_forecasts as sf  # noqa: E402
 import three_way as tw  # noqa: E402
 from brief_visual import NAMES, days, read_timing  # noqa: E402
 from rules_check import NO_BRIEF_FROM  # noqa: E402
 
 OWED_FROM = "2026-12-24"        # the day of the decision (owed.py); older updates had no such step
+REST_FROM = "2026-12-27"        # updates from here log what is left of a storm already falling (rest_of_storm.py)
 THREE_FROM = "2026-12-25"       # the first day after three_way.py began to leave its line (three_way.py, "THE LINE")
 CASES_FROM = "2026-12-26"       # the first day whose updates write both cases (SCAN.md, "The case for and against")
 MORNING_FROM = "2026-12-27"     # the first day with an overnight and a morning update (SCAN.md, "The morning update"); before it the day's first did both
@@ -570,6 +572,15 @@ class Check:
         if unknown:
             self.hand('3"+ can\'t be ruled out: ' + "; ".join(unknown))
 
+    def rest(self):
+        """A storm already falling has a row of today's for the mornings left (rest_of_storm.py's header); without one the app shows its old total."""
+        if self.day < REST_FROM or self.late():
+            return
+        today, log = self.issued, [r for r in bs.read_forecasts(self.main) if r["issued"].strip() <= self.day]
+        for s in rs.falling(rs.ad.our_calls(self.main, today)[1], {c: [] for c in NAMES}, bs.system_ranged(log), today):
+            if not any(r["issued"] == self.day for r in s["rest"]):
+                self.miss(f"{NAMES[s['site']]}: its storm is falling and no row of today's says what is left, report mornings {s['first']} to {s['last']}: run python3 pipeline/rest_of_storm.py and log it")
+
     def windows(self):
         """A window of ours keeps its mornings while they are all ahead (SCAN.md Write step 4, "Window"): dropped ones would leave the older, wider row graded.
         From sf.STANDING_START one it left may have a later row of its own instead (0" is a forecast: SCAN-NOTES.md, "The grading start")."""
@@ -831,7 +842,7 @@ class Check:
             self.miss(f"yesterday's brief ({y}) has no afternoon update")
 
     def run(self):
-        for f in (self.layout, self.opening, self.method, self.amounts, self.decisions, self.times, self.graded_early, self.single_morning, self.timing, self.nws, self.three_way, self.owed, self.windows, self.dropped, self.open_calls, self.go_lines, self.colorado_lines,
+        for f in (self.layout, self.opening, self.method, self.amounts, self.decisions, self.times, self.graded_early, self.single_morning, self.timing, self.nws, self.three_way, self.owed, self.rest, self.windows, self.dropped, self.open_calls, self.go_lines, self.colorado_lines,
                   self.weekdays, self.deepest, self.ours, self.files):
             try:
                 f()
@@ -945,13 +956,26 @@ class Updates(Check):
         return next((x for x in re.split(r";\s*|\.\s+(?=[A-Z])", self.gaps) if name in x and re.search(words, x, re.I)), None)
 
     def standing_rows(self):
-        """Our newest number for each storm still ahead: a row of an earlier update goes once a newer one of the same kind shares a morning with it."""
+        """Our newest number for each storm still ahead: a row of an earlier update goes once a newer one of the same kind shares a morning with it. A falling
+        storm's call stays beside the row for what is left of it (score_forecasts.py, "What is left of a storm"), as on the app's card: the words give both.
+        An older row for what was left goes like any other."""
         out, when = [], lambda r: (r["issued"].strip(), sf.slot(r))  # noqa: E731
-        for r in reversed(bs.system_ranged(bs.read_forecasts(self.main), ("system", sf.DAY_SOURCE))):
+        rows = [r for r in bs.system_ranged(bs.read_forecasts(self.main), ("system", sf.DAY_SOURCE)) if when(r) <= (self.day, self.slot)]
+
+        def left(x, y):
+            """Is x for some of what was left of y's storm, logged while it fell? (app_data.rests())"""
+            a, b = sf.snow_window(y)[:2]
+            return x["site"] == y["site"] and sf.is_day(x) == sf.is_day(y) and sf.d(y["issued"]) < a <= sf.d(x["issued"]) and a < sf.snow_window(x)[0] <= b
+
+        def quoted(r, x):
+            """Is r the call the app still gives beside x? Only if x's day has a row for the next morning on."""
+            return left(x, r) and any(z["issued"] == x["issued"] and left(z, r) and sf.snow_window(z)[0] <= sf.d(z["issued"]) + dt.timedelta(1) for z in rows)
+        for r in reversed(rows):
             w = sf.snow_window(r)[:2]
-            if when(r) <= (self.day, self.slot) and w[1] >= self.issued and not any(
+            call = not any(left(r, y) for y in rows)
+            if w[1] >= self.issued and not any(
                     x["site"] == r["site"] and sf.is_day(x) == sf.is_day(r) and sf.share_morning(w, sf.snow_window(x)[:2])
-                    and (when(x) > when(r) or sf.call_key(x) == sf.call_key(r)) for x in out):
+                    and (when(x) > when(r) or sf.call_key(x) == sf.call_key(r)) and not (call and quoted(r, x)) for x in out):
                 out.append(r)
         return out
 

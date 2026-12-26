@@ -409,7 +409,9 @@ The prompt (this is the copy; the live scheduled message is updated to match it 
     days out, start at the middle of the 15-day chart's European and American averages; in a warm storm, under 5" or without a saved run as in `m13` (§1; the card "Alta's start, January to April" is now "Alta's start: the 15-day chart's middle, but in warm storms", `model-trust.md`).
   - `m15`, from 2026-12-26 (the merge commit of the PR that made the updates start when the runs are in; correct the date if it merges later): the same sources and rules, read at another hour. The morning's at 9:35, not 10:07;
     the afternoon's once the 12z ensembles are in (about 4:32 to 4:45 pm, not 5:17), so often before Boulder's late discussion (§1).
-  - `m16`, from 2026-12-26 (the merge commit of the PR that added the overnight update; correct the date if it merges later): the day's numbers are made about 4:35 am from the 00z ensembles and the overnight discussions,
+  - `m16`, from 2026-12-26 (the merge commit of the PR that added `pipeline/rest_of_storm.py`; correct the date if it merges later): once a storm's first morning is reported, each update logs what is left of it as a row
+    of its own, started from the newest NBM (tomorrow's report at five resorts: the three-model average) with a starting range (Write step 4, "The rest of a falling storm"; a new card of that name, `model-trust.md`). The call from before the storm stays the graded one.
+  - `m17`, from 2026-12-26 (the merge commit of the PR that added the overnight update; correct the date if it merges later): the day's numbers are made about 4:35 am from the 00z ensembles and the overnight discussions,
     before the forecasters' posts and the resort reports; the 9:35 update moves only what those change (§1).
 - Not `research/PLAN.md` §7's replay `method` (`pb-<main SHA>+<model ID>`): that labels replay rows by playbook
   copy; here `m…` maps to its `main` SHA in this log, and `writer`'s model is the same model ID shortened.

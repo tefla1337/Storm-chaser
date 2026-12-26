@@ -278,6 +278,20 @@ def test_three_way_left_its_line():
         bc.THREE_FROM = keep
 
 
+def test_rest_of_a_falling_storm():
+    row = lambda issued, a, n: f"{issued},JHRV,2026-12-{a - 1},2026-12-29,{n},system,,1,9,2026-12-{a},2026-12-30,{M},m/scan\n"  # noqa: E731
+    fell = {**FILES, F: FILES[F] + row("2026-12-26", 28, 9)}
+    want = "Jackson: its storm is falling and no row of today's says what is left, report mornings 2026-12-29 to 2026-12-30"
+    told = lambda files, **k: [x for x in run(files, **k) if "is falling" in x]  # noqa: E731
+    with mock.patch.object(bc, "REST_FROM", "2026-12-28"):
+        assert len(told(fell)) == 1 and want in told(fell)[0]
+        assert told({**fell, F: fell[F] + row("2026-12-28", 29, 4)}) == [], "today's row for the mornings left"
+        assert len(told(fell, pm=True)) == 1 and told(fell, pm=True, now=mt("2026-12-28", "21:10")) == [], "started after 9 pm: it writes no rows"
+        assert told({**FILES, F: FILES[F] + row("2026-12-26", 29, 9)}) == [], "a storm not begun"
+    with mock.patch.object(bc, "REST_FROM", "2026-12-29"):
+        assert told(fell) == [], "an update from before the step"
+
+
 def test_owed_number():
     due = dict(storms=[("SMASS", "NWS", 30, 31, (3.4, 3.4)), ("CABTP", "NBM", 29, 30, (9.0, 9.0))])
     want = 'MISS: Snowmass: owed a number, no row of ours holds NWS 3.4" Wed 12/30 to Thu 12/31'
@@ -987,6 +1001,34 @@ def test_no_brief_yesterdays_number_still_stands():
     lone('Utah, "Why" says 1" for Alta', files={**Q, F: both})
 
 
+def test_no_brief_a_falling_storms_call_stands_beside_the_row_for_what_is_left():
+    head, row = Q[F][:Q[F].index("\n2026-") + 1], lambda issued, a, ml, run="mid@10:14": f"{issued},JHRV,{a},2026-12-29,{ml},system,,1,20,{a},2026-12-30,{M},m/{run}\n"  # noqa: E731
+    with tempfile.TemporaryDirectory() as t:
+        (pathlib.Path(t) / "live").mkdir()
+        me = bc.Updates.__new__(bc.Updates)
+        me.main, me.day, me.issued, me.slot = pathlib.Path(t), "2026-12-28", dt.date(2026, 12, 28), "mid"
+
+        def got(*rows):
+            (pathlib.Path(t) / F).write_text(head + "".join(rows), encoding="utf-8")
+            return sorted(r["snow_ml"] for r in me.standing_rows())
+        call, left = row("2026-12-26", "2026-12-28", 14), row("2026-12-28", "2026-12-29", 3)
+        assert got(call, left) == ["14", "3"], "the call made before the storm, and what is left"
+        assert got(row("2026-12-25", "2026-12-28", 9), call, left) == ["14", "3"], "not the call's older versions"
+        rows = lambda *v: got(*(row(f"2026-12-{i}", f"2026-12-{a}", ml) for i, a, ml in v))  # noqa: E731
+        me.day, me.issued = "2026-12-27", dt.date(2026, 12, 27)
+        assert rows((25, 26, 14), (26, 27, 9), (27, 28, 3)) == ["14", "3"], "nor yesterday's row for what was left then"
+        me.day, me.issued = "2026-12-29", dt.date(2026, 12, 29)
+        assert rows((25, 26, 14), (26, 27, 9), (27, 28, 3), (28, 29, 2), (29, 30, 1)) == ["1", "14"]
+        me.day, me.issued = "2026-12-27", dt.date(2026, 12, 27)
+        first = row("2026-12-27", "2026-12-28", 3).replace(f"2026-12-30,{M}", f"2026-12-28,{M}")
+        assert rows((25, 26, 14), (27, 29, 7)) == ["7"], "a row that leaves out the next morning takes the storm's card in the app"
+        assert got(row("2026-12-25", "2026-12-26", 14), first, row("2026-12-27", "2026-12-29", 7)) == ["14", "3", "7"], "what is left, in two rows"
+        me.day, me.issued = "2026-12-29", dt.date(2026, 12, 29)
+        assert got(row("2026-12-25", "2026-12-26", 14), first, row("2026-12-27", "2026-12-29", 7), row("2026-12-29", "2026-12-30", 2)) == ["14", "2"]
+        me.day, me.issued = "2026-12-28", dt.date(2026, 12, 28)
+        assert got(call, row("2026-12-28", "2026-12-28", 5)) == ["5"] and got(row("2026-12-27", "2026-12-29", 14), left) == ["3"], "a storm still ahead has one number"
+
+
 def test_no_brief_calls():
     lone('"Ahead" says WATCH for Colorado', (S, "(Tier 3): GO.**", "(Tier 3): WATCH.**"))
     lone('"Ahead" says SKIP for Jackson', (S, "(Tier 2): WATCH.**", "(Tier 2): SKIP.**"))
@@ -1130,7 +1172,7 @@ def test_overnight_a_rating_that_is_not_out_yet():
 
 def test_overnight_keeps_last_evenings_words_about_today():
     """A GO for today: "Next ski day", "Early check", today's bullet and Overall's first paragraph stay word for word, over rows and calls that have moved on since."""
-    nxt = 'Worth it today, at Winter Park. I\'m at 14" for Winter Park over the three reports.\n- Winter Park: 6" on Monday\'s report. Still a GO.'
+    nxt = 'Worth it today, at Winter Park. I\'m at 14" for Winter Park over the two reports.\n- Winter Park: 6" on Monday\'s report. Still a GO.'
     bullet, check = '- **Mon 12/28 · Winter Park (Tier 3): GO.** I\'m at 14" for Winter Park.', "**Stay home:** the storm never came, so this is no GO any more. Last evening: 9–20\", most likely 14\"."
     first = '**Monday 3:50 am:** stay home. Winter Park gets 14" by Wednesday, and Monday is a GO.'
     states = {"colorado": {"next": nxt, "nextDay": "Mon 12/28", "ahead": bullet + "\n- **Fri 1/1 · Steamboat (Tier 3).** Colder.", "pm": True}, "utah": {"why": "Dry.", "pm": True}, "notes": "x"}
@@ -1140,7 +1182,7 @@ def test_overnight_keeps_last_evenings_words_about_today():
     head = "### Next ski day (Mon 12/28)\n"
     words = {S: Q[S].replace("## Colorado (2026-12-28)\n", f"## Colorado (2026-12-28)\n### Early check (Mon 12/28, 3:50 am)\nKept.\n{head}{nxt}\n").replace("### Ahead\n", f"### Ahead\n{bullet}\n", 1),
              V: Q[V].replace("## Overall (2026-12-28)\nWords.", f"## Overall (2026-12-28)\n{first}\n\nThe rest is quiet.")}
-    rows = Q[F].replace(FHEAD, FHEAD + f"2026-12-27,CABTP,2026-12-28,2026-12-30,14,system,,9,20,2026-12-28,2026-12-30,{M},m/afternoon\n2026-12-27,CABTP,2026-12-28,2026-12-28,6,system-day,,3,9,2026-12-28,2026-12-28,{M},m/afternoon\n")
+    rows = Q[F].replace(FHEAD, FHEAD + f"2026-12-27,CABTP,2026-12-29,2026-12-30,14,system,,9,20,2026-12-29,2026-12-30,{M},m/afternoon\n2026-12-27,CABTP,2026-12-28,2026-12-28,6,system-day,,3,9,2026-12-28,2026-12-28,{M},m/afternoon\n")
     go = f"call,2026-12-27,17:30,Colorado,CABTP,,2026-12-28,2026-12-28,2026-12-28,GO,medium,3,{M},m/afternoon,,,,\n"
     off = go + f"call,2026-12-28,03:55,Colorado,CABTP,,2026-12-28,2026-12-28,,SKIP,medium,3,{M},m/5am,,,,cancelled\n"
     for calls in (go, off):                                                                                           # kept, or called off by the early check
