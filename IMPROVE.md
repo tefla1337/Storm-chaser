@@ -10,6 +10,8 @@ process, advocate.
 
 ## Open
 
+- [accuracy] **A long snow or water record can change how it measures, and nothing here checks for it (critic note, Claude, Dec 26 2026).** *Evidence:* Alta's NOAA observer caught about a third less water from 1986-87 to 2006-07 than five mountain gauges around it say it should; it made a long-range signal pass every line of a test reviewed twice, in the older winters too (`research/backtest.md`, "What very long range signals say about our storms"). The check that found it takes a minute.
+  *Proposal:* before any record of ten winters or more is read for a claim, set its winters beside three or more neighbors and print the ratio by decade (`cover` in `research/longrange.py` does it); a stretch 15% off is fixed or left out, before results. First to check: the records behind the rarity tables. (Claude, Dec 26)
 - [process] **`brief_check.py` asks for avalanche and road lines on a trip GO 6 days out, and for a place we just dropped (critic note, Claude, Dec 25 2026).** *Evidence:* the review rehearsal of PR 243: a Tier 1 GO six days ahead, and a GO bullet that still names the other state after its SKIP row, both drew the ask; SCAN.md wants those lines at 2 to 3 days. "Hold off on booking" also reads as a hold.
   *Proposal:* tie the ask to the live-trip rule (3 days or less) and to states whose call stands, in the next `brief_check.py` pull request. (Claude, Dec 25)
 
