@@ -389,5 +389,7 @@ The prompt (this is the copy; the live scheduled message is updated to match it 
     the average of NBM, HRRR and the Utah RRFS chart, not from NBM (§1, §2; a new card, "Tomorrow morning's number", with a pointer in "Inside 60 hours" and "NBM calling 6" to under 12"", `model-trust.md`).
   - `m13`, from 2026-12-24 (the merge commit of the PR that added ALTA'S START to `pipeline/fam_total.py`; correct the date if it merges later): at Alta, January to April 10, 3 to 9 days out, the ensembles'
     one number is the middle of Utah's two families plus a tenth, split or not (§1; a new card, "Alta's start, January to April", with a pointer in "ECMWF and GEFS far apart", `model-trust.md`).
+  - `m14`, from 2026-12-26 (the merge commit of the PR that added the 15-day chart to ALTA'S START in `pipeline/fam_total.py`; correct the date if it merges later): at Alta, totals first due January 4 2027 or later, November 18 to April 10, 3 to 9
+    days out, start at the middle of the 15-day chart's European and American averages; in a warm storm, under 5" or without a saved run as in `m13` (§1; the card "Alta's start, January to April" is now "Alta's start: the 15-day chart's middle, but in warm storms", `model-trust.md`).
 - Not `research/PLAN.md` §7's replay `method` (`pb-<main SHA>+<model ID>`): that labels replay rows by playbook
   copy; here `m…` maps to its `main` SHA in this log, and `writer`'s model is the same model ID shortened.
