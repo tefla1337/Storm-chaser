@@ -4696,3 +4696,40 @@ Rules and code were fixed before any older storm was scored (d0c00df, revised af
 **What could still be wrong.** Those winters were colder and snowier than today's, so a change since then would look like this too. **Light** is judged from the temperature aloft, not measured. From 1986-87 the observer's day ends in the afternoon, so that night's snow misses Fresh. 12 storms with a missing number are out, and so are 1970-71 to 1972-73, whose balloons have little or no wind. Closures, thin early cover, crowds and light are unseen. Alta only: Jackson has no record that old.
 
 Script: `research/early_winter.py`, `pipeline/test_early_winter.py`. Tables and the old balloons: `research-data`, `chase-bar/`.
+
+## Our own ranges at Alta and Jackson (PLAN §44; Dec 26 2026)
+
+**For Aybars: the wider ranges in use since December 22 mostly cover what broke the 15-day chart's, so no change is proposed. 4 to 8 mornings out, 11% of storms beat the top at Jackson, where 10% is right, and 14% at Alta: maybe a little low there, not settled. At our old widths it would have been 22% and 24%.**
+Two things beside that, seen after the result, which decide nothing yet: our odds of a big storm run short (12"+ came 54% of the time at Alta where a brief would have said 44%, and 43% against 36% at Jackson), and cold storms at Alta beat the top 20% of the time (14 to 27).
+
+Six winters of past forecasts, totals of 2 or 3 mornings first due 4 to 8 mornings out, 6"+ most likely, inches at the Collins stake and Rendezvous Bowl. The most likely is where our calls start (the middle of Utah's two lines, a tenth more at Alta from January 1), with the rule's range around it. Rules and code were reviewed twice and fixed before the run (3eda737). In brackets: 95%.
+
+| | Over the top (10% is right) | Reading | Under the bottom | Over the most likely (half is right) | Calls / ten-day blocks |
+|---|---|---|---|---|---|
+| **Alta** | 14% (10 to 19) | **Not settled** | 11% (8 to 14) | 56% (49 to 62), not shown low | 3,274 / 80 |
+| **Jackson** | 11% (8 to 14) | **About right** | 7% (5 to 9) | 52% (46 to 57), not shown low | 3,071 / 80 |
+| Alta at our habit before the rule (0.50 to 1.70 times) | 24% (20 to 30) | – | 20% (16 to 24) | the same | |
+| Jackson, the same | 22% (17 to 27) | – | 18% (14 to 22) | the same | |
+
+- **"Not settled" at Alta misses "Too low" by a point:** 15% was the line, and the other two marks were met. One winter decides much of it: 25% in 2022-23, 7% to 15% in the other five. The test finds a top that is a fifth too low only about one time in three, so this doesn't clear it.
+- **A higher top would be right more often and no better on balance.** A raise of 15% brings Alta to 10% over, but the extra width costs what it saves (score 2.96 against 2.97, lower is better), and the odds barely move: one point for 12"+, two for 18"+, three for 24"+. A most likely a tenth higher does as much for the top and about as well by the score (2.93); §44 proposes neither.
+- **Why these hold where the chart's range at the same level broke** (24% over the top): the rule's range is wider than the ensembles' own.
+
+**The odds run short** (`our_range.py after`, written after the result, so a lead and not a finding). They are made from the same range and most likely.
+
+| | Most likely over what fell | 12"+, said / came | 18"+, said / came |
+|---|---|---|---|
+| **Alta, all** | 0.80 | 44% / 54%, +10 points (5 to 15) | 26% / 36%, +9 (4 to 15) |
+| Alta, colder than -11 C 400 m above the stake | 0.74 | 44% / 57%, +13 (7 to 19) | 27% / 39%, +12 (5 to 19) |
+| Alta, -7 C and warmer | 1.12 | 39% / 33%, -6 (-17 to 8) | 21% / 16%, -5 (-13 to 5) |
+| **Jackson, all** | 0.83 | 36% / 43%, +7 (2 to 12) | 17% / 20%, +3 (-1 to 8) |
+| Jackson, colder than -11 C | 0.73 | 36% / 51%, +15 (9 to 21) | 17% / 27%, +10 (4 to 15) |
+| Jackson, -7 C and warmer | 1.09 | 38% / 29%, -9 (-19 to -3) | 19% / 8%, -11 (-15 to -5) |
+
+- **At Alta everything colder than -7 C runs short** (from -11 to -7 C: 46% said, 58% came for 12"+); **at Jackson only storms colder than -11 C do.** Our start holds about three quarters of what falls in the coldest, and a tenth too much in warm ones. The top is beaten by 20% and 15% of cold storms, and by 5% and none of the warm.
+- **The snow ratio is the likeliest cause (the reviewer's check).** Snow on the board per inch in the gauge fell from 17.4 in cold storms to 6.5 in warm ones at Alta, where Utah's ratio only goes from 15.9 to 9.9; the models' water kept about the same share of the gauge's in all three groups. Jackson has the same shape, on a gauge at Teton Pass. The January tenth and the 6" cut don't explain it.
+- A start that follows the storm's temperature better might mend the odds and the ends together. It needs its own test (`IMPROVE.md`).
+
+**What could still be wrong.** The start is rebuilt from this fall's charts, and a real call moves off it for NBM, the experts and the flow; those steps aren't graded here. All six winters were read before, and three helped set the shares. First due 9 isn't in the data, and calls 1 to 3 mornings out are ranged by judgment and weren't read. 00z runs only.
+
+It bears on the card "Ranges widen with distance", whose evidence so far is water at gauges. Tables: `research-data`, `our-start/our-range.md` and `our-range-after.md`. Scripts: `research/our_range.py`, `pipeline/test_our_range.py`.
