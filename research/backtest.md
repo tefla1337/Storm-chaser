@@ -4365,7 +4365,18 @@ Warm just misses. Windy was up for 11 storms, and 7 of them had the wind problem
 
 **Aybars's own trips.** The measure passes none of their judged days. That fits Jan 13 2024 at Alta (47", dense and windy) and most of the first days of Feb 2025 at Jackson (dense, windy, warm); Jackson's next storm, Feb 16 2025, had four good days of four. It is stricter than they are, though: it also fails Apr 3 2026, their favorite day (12" that morning at 10:1, just short of the line), Apr 2 ("good but stormy"), and Feb 1, 5, 8 and 9 2025, which our case file calls good at least in places. The flags would have helped with one of the three: wind on Jan 13 2024, and only at 2 or 3 days. For Feb 1 2025 this model had cold air in by Feb 3 that never came; the case file has the American model as the cold outlier that week, so today's mix of models would likely have said warm. For Apr 1 2026 they said warm at every lead, and Apr 3 was a great day anyway.
 
-**Terrain openings can't be judged from past data yet.** No archive was found for Mineral Basin, the Alta or Jackson terrain. Snowbird's and Alta's alert accounts on X post each opening to the minute since late 2017 and need a signed-in reader. From Dec 23 2026 our own hourly lift log has it (`summit-wind`, `lifts/`).
+**When does Mineral Basin open?** (description; added later on Dec 26) Aybars let us read Snowbird's alert posts on X, which give each opening to the minute. From Jan 15 2018 to Mar 14 2020 the account posted nearly every day the lifts ran, so that stretch is the fair count: 20 storms, four of them before that winter's first post.
+
+| Day of the storm | Open by 11 am | By 1 pm | No opening posted, or shut all day |
+|---|---|---|---|
+| First big morning | 1 of 16 | 6 | 9 |
+| Second | 7 of 16 | 8 | 7 |
+| Third | 7 of 15 | 9 | 5 |
+| Fourth | 10 of 14 | 13 | 1 |
+
+On any posted day of the winters 2018-19 and 2019-20 it was open by 11 am 76% of the time (145 of 192). So "Mineral Basin opens after I leave" is the usual run of things for a trip that starts with the storm. A three-day trip that starts a day after the first big morning gets as many good days (question 3) and had it open by 1 pm on 30 of 45 days, against 23 of 47.
+**January 2024:** last open Thu Jan 11 at 2:23 pm, then no opening posted until all lifts were open on Sat Jan 20 at 10:48 am.
+From fall 2020 the account posts mostly when something is late, so a quiet day is likely a normal one and the count can't be made; over all nine winters the first big morning reads 5 of 40 by 11 am. A 9 am opening taken back by a hold before 11 counts as the later opening. Alta's own terrain and Jackson's were not read. Our hourly lift log has all of it from Dec 23 2026 (`summit-wind`, `lifts/`).
 **Colorado** has no public daily snow and water at the resorts, so no storm there was scored. In 15 rated case days, the five rated 4 or 5 were all clearing days or cold air behind a front, and of the three rated 1 or 2 one was windy, one warm and dense, one hardly snowed.
 
 **What could still be wrong**

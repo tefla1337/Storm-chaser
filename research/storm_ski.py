@@ -11,6 +11,7 @@ Usage (WORK holds what `pull` saved, or a checkout of research-data's storm-ski/
     storm_ski.py both   WORK --reviewed    Jackson's way of making the checks against Alta's, on Alta's days
     storm_ski.py storms WORK --reviewed    questions 1 to 3
     storm_ski.py ahead  WORK --reviewed    questions 4 to 6
+    storm_ski.py openings WORK             when Mineral Basin opened on the storm days, from Snowbird's alert posts
     storm_ski.py after  WORK --reviewed    asked after the look, leads only: other lines, chance, flags against how the storm skied, bigger or better
 
 WORK files (raob and gefs as folders of `pull`'s small files, or packed as raob.csv.gz and gefs.csv.gz): alta.csv (branch climo, Collins, 4 am to 4 am, named by its first day), rb_daily.csv (Rendezvous Bowl; else the one in ../rendezvous-bowl), snotel.json (766 and 689, daily), raob/, gefs/, closed.csv.
@@ -784,6 +785,29 @@ def after(work):
               + "the first pick over always Alta {:+.2f} (90% {:+.2f} to {:+.2f})".format(*by_winter(q[:, 3] - q[:, 1], q[:, 0], g)) + ", over always Jackson {:+.2f} ({:+.2f} to {:+.2f})".format(*by_winter(q[:, 3] - q[:, 2], q[:, 0], g)) + ", over more snow {:+.2f} ({:+.2f} to {:+.2f})".format(*by_winter(q[:, 3] - q[:, 6], q[:, 0], g)))
 
 
+# ---- openings ----
+def openings(work):
+    """When Snowbird's alert posts had Mineral Basin open on each judged day of Alta's storms from 2017-18 (mineral.csv; a day not in it had no post)."""
+    post = {r["date"]: r for r in csv.DictReader(open(work / "mineral.csv"))}
+    span = ("by 11 am", "11 am to 1 pm", "after 1 pm", "open, hour not posted", "delayed or on hold, no opening posted", "shut all day")
+
+    def when(d):
+        r = post.get(d.isoformat())
+        if r is None:
+            return "no post"
+        if r["status"] != "open":
+            return {"held": span[4], "shut": span[5]}.get(r["status"], r["status"])
+        return span[3] if not r["open_mt"] else span[0] if r["open_mt"] <= "11:00" else span[1] if r["open_mt"] <= "13:00" else span[2]
+
+    storms = [r for r in csv.DictReader(open(work / "storms.csv")) if r["place"] == "CLN" and r["first_ski_day"] > "2017-07"]
+    for name, S in ("all", storms), ("posted nearly every day, Jan 15 2018 to Mar 14 2020", [r for r in storms if "2018-01-15" <= r["first_ski_day"] <= "2020-03-11"]):
+        rows = [(k + 1, r["days"][k], when(dt.date.fromisoformat(r["first_ski_day"]) + k * D1)) for r in S for k in range(4)]
+        print(f"{name}: {len(S)} storms, {len(rows)} judged days: {dict(collections.Counter(r[2] for r in rows))}")
+        for label, pick in [(f"day {k}", lambda r, k=k: r[0] == k) for k in (1, 2, 3, 4)] + [("good days", lambda r: r[1] == "g"), ("other judged days", lambda r: r[1] != "g"), ("all", lambda r: True)]:
+            c = collections.Counter(r[2] for r in rows if pick(r))
+            print(f"   {label}, {sum(c[x] for x in span)} with a post ({c['no post']} without): " + ", ".join(f"{x} {c[x]}" for x in span if c[x]))
+
+
 PLACES = ("CLN", "JHRV")
 
 if __name__ == "__main__":
@@ -796,6 +820,8 @@ if __name__ == "__main__":
         sample(work, pathlib.Path(sys.argv[3]))
     elif cmd == "rest":
         sample(work, pathlib.Path(sys.argv[3]), True)
+    elif cmd == "openings":
+        openings(work)
     elif "--reviewed" not in sys.argv:
         sys.exit("the rules are read first: add --reviewed once section 34 is reviewed and, for all but words, the words test is in")
     else:
