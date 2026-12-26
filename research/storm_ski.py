@@ -326,7 +326,7 @@ def riding(text):
 def sample(work, uac, rest=False):
     days, _ = fresh_days(work)
     days, name = (days[150:], "rest_words") if rest else (days[:150], "words")
-    order = list(range(len(days)))
+    order, told = list(range(len(days))), []
     random.Random(3434).shuffle(order)
     with open(work / f"{name}.csv", "w", newline="") as f, open(work / f"{name}_key.csv", "w", newline="") as k:
         w, z, n = csv.writer(f), csv.writer(k), 0
@@ -337,6 +337,13 @@ def sample(work, uac, rest=False):
             n += any(q)
             w.writerow([i, " / ".join(q[0]), " / ".join(q[1])])
             z.writerow([i, days[j]])
+            if any(q):
+                told.append([i, " / ".join(q[0]), " / ".join(q[1])])
+    if rest:
+        for to, rows in (("rest_read1", told), ("rest_read2", sorted(random.Random(340).sample(told, 60)))):          # one folder a reader, nothing else in it
+            (work / to).mkdir(exist_ok=True)
+            with open(work / to / "words.csv", "w", newline="") as f:
+                csv.writer(f).writerows([["id", "that_morning", "next_morning"], *rows])
     print(f"{len(days)} days, {min(days)} to {max(days)}; {n} with any words")
 
 
@@ -658,16 +665,18 @@ def lead(work, name="rest_"):
     key, rate = ratings(work, name)
     a = Place(work, "CLN")
     A, g = Ahead(a), np.random.default_rng(34)
+    seen = {d + k * D1 for d in fresh_days(work)[0][:150] for k in (-1, 0, 1)} if name else set()
     for pair in LEADS[1:2] + LEADS[:1] + LEADS[2:]:
-        q = [(c, s, winter(key[i])) for i, s in rate[0].items() if (c := cold_calm(A, key[i], pair))]
+        q = [(c, s, winter(key[i]), key[i] not in seen) for i, s in rate[0].items() if (c := cold_calm(A, key[i], pair))]
         (t, kt, snow), score, w = np.array([x[0] for x in q]).T, np.array([x[1] for x in q]), np.array([x[2] for x in q])
+        apart = np.array([x[3] for x in q])
         deep = snow > np.median(snow)
         print(f"{pair[0]} or {pair[1]} days, {len(q)} rated days, {len(set(w))} winters" + (" (the test)" if pair == LEADS[1] else ""))
         main = (t <= WARM) & (kt < 20)
         for label, k in (("cold and calm, 20 kt", main), ("cold and calm, 25 kt", (t <= WARM) & (kt < WIND)), ("cold alone", t <= WARM), ("under 20 kt alone", kt < 20), ("more forecast snow than the middle day", deep)):
             print(f"   {label} ({k.sum()} against {(~k).sum()}): " + "{:.0%} (90% {:.0%} to {:.0%})".format(*paired(k, score, w, g)))
         print("   20 kt less forecast snow: {:+.0%} (90% {:+.0%} to {:+.0%})".format(*paired(main, score, w, g, deep)))
-        for era, i in (("to 2018-19", w <= 2018), ("since", w > 2018)):
+        for era, i in (("to 2018-19", w <= 2018), ("since", w > 2018), ("not next to a day already read", apart)):
             print(f"   {era}: {paired(main[i], score[i], w[i], g, n=1)[0]:.0%} ({main[i].sum()} against {(~main[i]).sum()})")
         print(f"   rated 4 or 5: {pct(int((score[main] >= 4).sum()), int(main.sum()))} of cold and calm, {pct(int((score[~main] >= 4).sum()), int((~main).sum()))} of the rest")
 
