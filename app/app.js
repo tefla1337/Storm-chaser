@@ -427,16 +427,20 @@
   const snowKey = () =>
     LOOK.snow.map(([v, c]) => `<span><i style="background:${c}"></i>${v % 1 && v > 1 ? "" : v < 1 ? "TR" : v + '"'}</span>`).join("");
   /* What that run gives each resort by the time on the map: one number, corrected for what the run usually leaves out there (app_radar.py raise_map).
-     A resort without a tested correction stands under the table, not in it. */
+     A resort without a tested correction stands under the table, not in it. If the correction failed for all of them, the run's own numbers stand in, and it says so. */
   const stakes = (m) => {
     const all = Object.values(D.regions)
         .flatMap((r) => r.sites)
         .filter((c) => m.sites[c]),
-      raw = all.filter((c) => m.sites[c].length < 4);
-    return `<div class="scroll"><table class="tbl"><thead><tr><th>New snow by then, if this run is right</th><th class="n">Inches</th></tr></thead><tbody>${all
-      .filter((c) => !raw.includes(c))
-      .map((c) => `<tr><td>${esc(both(D.sites[c]))}${c === "STORM" ? "<small>at mid-mountain</small>" : ""}</td><td class="n"><b>${amount(m.sites[c][3])}</b></td></tr>`)
-      .join("")}</tbody></table></div>${raw.length ? `<p class="small" style="padding-top:8px">Not corrected yet, so probably too low: ${raw.map((c) => `${esc(both(D.sites[c]))} ${amount(m.sites[c][0])}`).join(", ")}.</p>` : ""}<p class="small">Go by the table, not the colors. The colors are the run as it comes, and at the Utah ratio it shows only half to four fifths of what these resorts get. The table corrects for that, from the gauges at Alta and Jackson and from two winters of resort reports in Colorado. In Colorado one storm's 5-day total still missed by about 4" on average.</p>`;
+      fixed = all.filter((c) => m.sites[c].length > 3),
+      raw = fixed.length ? all.filter((c) => !fixed.includes(c)) : [];
+    return `<div class="scroll"><table class="tbl"><thead><tr><th>New snow by then, if this run is right</th><th class="n">Inches</th></tr></thead><tbody>${(fixed.length ? fixed : all)
+      .map((c) => `<tr><td>${esc(both(D.sites[c]))}${fixed.length && c === "STORM" ? "<small>at mid-mountain</small>" : ""}</td><td class="n"><b>${amount(m.sites[c][3] ?? m.sites[c][0])}</b></td></tr>`)
+      .join("")}</tbody></table></div>${raw.length ? `<p class="small" style="padding-top:8px">Not corrected, because we haven't tested them: ${raw.map((c) => `${esc(both(D.sites[c]))} ${amount(m.sites[c][0])}`).join(", ")}.</p>` : ""}<p class="small">${
+      fixed.length
+        ? `Go by the table, not the colors. The colors are the run as it comes, and at the Utah ratio it shows only half to four fifths of what these resorts get. The table corrects for that, from the gauges at Alta and Jackson and from two winters of resort reports in Colorado. In Colorado one storm's 5-day total still missed by about 4" on average, and now and then by 10" or more.`
+        : "Our correction is missing for this run, so these are its own numbers at the Utah ratio. They usually come out too low."
+    }</p>`;
   };
 
   /* ---- pages ---- */
