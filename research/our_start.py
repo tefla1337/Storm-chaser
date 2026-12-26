@@ -161,6 +161,7 @@ LEVELS = (.95, 1, 1.05)                                                         
 CLOSE, SHARE, WINTERS = .05, .10, 4
 WARM, BIG, FAR = -7, 15, 6                                                        # C 400 m above the stake, inches, first due this many mornings out
 DRAWS, SEED = 10_000, 20261227
+REST = "without the storms it reads high on, a switch does not hold"
 
 
 def load(data, seasons, whats=("chart", "utah", "warm", "water")):
@@ -213,6 +214,12 @@ def water_factors(data):
 Total = collections.namedtuple("Total", "place day first n season utah chart middle warm")      # utah, chart: {family: inches}; middle: the middle member's corrected inches; warm: C
 
 
+def trim_left_out(place, season):
+    """[mornings 2 to 9]: what turns the chart's 10% off at Alta into the one made on the other winters. The hours up to 84 carry the bend, not the 10%."""
+    near = np.clip([(ar.NEAR["CLN"][0] - 24 * (m - 1) - START["CLN"]) / 24 for m in MORNINGS], 0, 1)
+    return near + (1 - near) * TRIM_LEFT_OUT.get(season, .9) / .9 if place == "CLN" else np.ones(len(MORNINGS))
+
+
 def totals(fc, level, factors, place, clock=None, live=False):
     out = []
     for d in sorted({k[2] for k in fc if k[1] == (clock or place)}):
@@ -220,11 +227,11 @@ def totals(fc, level, factors, place, clock=None, live=False):
         if None in v.values():
             continue
         s = p15.winter(d)
-        up = {f: ar.WATER[place][FAMS[f]] if live else factors[place, f, s] * (TRIM_LEFT_OUT.get(s, .9) / .9 if place == "CLN" else 1) for f in FAMS}
+        up = {f: np.full(len(MORNINGS), ar.WATER[place][FAMS[f]]) if live else factors[place, f, s] * trim_left_out(place, s) for f in FAMS}
         for n, firsts in WINDOWS.items():
             for m in firsts:
                 k = slice(m - MORNINGS[0], m - MORNINGS[0] + n)
-                each = {f: v[f]["chart"][k].sum(0) * up[f] for f in FAMS}
+                each = {f: (v[f]["chart"][k] * up[f][k, None]).sum(0) for f in FAMS}
                 wet = sum(v[f]["water"][k].sum() for f in FAMS)
                 out.append(Total(place, d, m, n, s, {f: float(v[f]["utah"][k].sum(0).mean() * level[place, f]) for f in FAMS}, {f: float(x.mean()) for f, x in each.items()},
                                  float(np.mean([np.median(x) for x in each.values()])), float(sum(v[f]["warm"][k].sum() for f in FAMS) / wet) if wet > 0 else np.nan))
@@ -256,6 +263,21 @@ def verdict(gain, r_gain, closer, now, new):
     return "Keep today's start: not settled"
 
 
+def final(main, levels, others, high):
+    """The answer for a place: its main reading, unless a check on a switch fails. levels: the reading with Utah's level either way; others: [(passed, the words if not)]; high: the slices left out."""
+    if not main.startswith("Switch"):
+        return main
+    for ok, words in [(all(w.startswith("Switch") for w in levels), "a switch does not hold within 5% of Utah's level"), *others]:
+        if not ok:
+            return f"Keep today's start: {words}"
+    return main + (f"; not for {', '.join(high)}" if high else "")
+
+
+def not_low(place, v):
+    """(passed, words): at Jackson the reports must not clearly beat the corrected start. Its factor comes from a gauge on Teton Pass, and the chart's single run read low against the resort's own reports."""
+    return place != "JHRV" or v["r_new"][0] <= .5, "the corrected one reads low against Jackson's reports"
+
+
 def compare(days, now, new, y, n=DRAWS, dr=None):
     now, new, y = (np.asarray(v, float) for v in (now, new, y))
     dr, one, w = dr or p15.Draws(days, n=n, seed=SEED), np.ones(len(y)), np.array([p15.winter(d) for d in days])
@@ -265,11 +287,6 @@ def compare(days, now, new, y, n=DRAWS, dr=None):
     closer = sum(q < p for p, q in by.values())
     out = dict(gain=1 - g, r_gain=(1 - rg[1], 1 - rg[0]), closer=closer, now=s0, r_now=r0, new=s1, r_new=r1, miss=(a.mean(), b.mean()), by=by, level=(now.sum() / y.sum(), new.sum() / y.sum()), n=len(y), blocks=len(dr.blocks))
     return verdict(out["gain"], out["r_gain"], closer, s0, s1), out
-
-
-def reads_low(place, v):
-    """At Jackson only: reports clearly beat the corrected start more than half the time. Its factor comes from a gauge on Teton Pass, and the chart's single run read low against the resort's own reports."""
-    return place == "JHRV" and v["r_new"][0] > .5
 
 
 def reads_high(v):
@@ -361,30 +378,34 @@ def nbm(data):
 
 
 def trial(data, runs, tries=60, draws=400):
-    """Invented reports on the real totals: a true level between or beyond the two starts, times lognormal scatter shared by totals due in the same five days. The whole answer but for NBM, which has no invented twin."""
+    """Invented reports on the real totals: a true level between or beyond the two starts, times lognormal scatter shared by totals due in the same five days, and in the last column by a whole winter.
+    The whole answer but for NBM and Jackson's 5 am clock, which have no invented twin."""
     level, _ = utah_level(data, runs)
     factors, fc = water_factors(data), load(data, p15.OLD + p15.NEW)
-    print("place; the middle report sits at; scatter; answers in", tries, "tries; slices left out of a switch")
+    print("place; the middle report sits at; scatter (by storm, by winter); answers in", tries, "tries; slices left out of a switch")
     for c, name in PLACES.items():
         every = totals(fc, level, factors, c)
-        a, b = np.array([today(t) for t in every]), np.array([corrected(t) for t in every])
+        days, a, b = np.array([t.day for t in every]), np.array([today(t) for t in every]), np.array([corrected(t) for t in every])
         _, spell = np.unique([(t.day.toordinal() + t.first) // 5 for t in every], return_inverse=True)
         sets = {("level", by): (np.array([(today(t, by) + corrected(t)) / 2 >= STORM for t in every]), np.array([today(t, by) for t in every])) for by in LEVELS}
         main = sets["level", 1][0]
         sets |= {("slice", k): (main & np.array(q), a) for k, q in slices(every).items()}
-        dr = {k: p15.Draws([t.day for t, z in zip(every, q) if z], n=draws, seed=SEED) for k, (q, _) in sets.items()}
+        dr = {k: p15.Draws(days[q], n=draws, seed=SEED) for k, (q, _) in sets.items()}
         for what, base in (("today's start", a), ("halfway", (a + b) / 2), ("the corrected start", b), ("a tenth under today's", .9 * a), ("a tenth over the corrected", 1.1 * b)):
-            for sigma in (.5, .7, .9):
+            for sigma, swing in ((.5, 0), (.7, 0), (.9, 0), (.7, .2)):
                 got, out = collections.Counter(), collections.Counter()
                 for k in range(tries):
                     g = np.random.default_rng(k)
-                    y = base * np.exp(sigma * (.8 * g.standard_normal(spell.max() + 1)[spell] + .6 * g.standard_normal(len(a))))
-                    r = {w: compare([t.day for t, z in zip(every, q) if z], now[q], b[q], y[q], dr=dr[w]) for w, (q, now) in sets.items()}
-                    answer = final(r["level", 1][0], [r["level", by][0] for by in LEVELS if by != 1], "Switch", [], reads_low(c, r["level", 1][1]))
+                    y = base * np.exp(sigma * (.8 * g.standard_normal(spell.max() + 1)[spell] + .6 * g.standard_normal(len(a))) + swing * g.standard_normal(6)[[t.season - 2020 for t in every]])
+                    r = {w: compare(days[q], now[q], b[q], y[q], dr=dr[w]) for w, (q, now) in sets.items()}
+                    high = [w[1] for w, (_, v) in r.items() if w[0] == "slice" and reads_high(v)]
+                    rest = main & ~np.any([sets["slice", h][0] for h in high], 0) if high else main
+                    still = not high or compare(days[rest], a[rest], b[rest], y[rest], n=draws)[0].startswith("Switch")
+                    answer = final(r["level", 1][0], [r["level", by][0] for by in LEVELS if by != 1], [not_low(c, r["level", 1][1]), (still, REST)], [])
                     got[answer] += 1
                     if answer.startswith("Switch"):
-                        out.update(w[1].split(" (")[0] for w, (_, v) in r.items() if w[0] == "slice" and reads_high(v))
-                print(f"{name}; {what}; {sigma}; " + ", ".join(f"{w} {n}" for w, n in got.most_common()) + "; " + (", ".join(f"{w} {n}" for w, n in out.most_common()) or "none"), flush=True)
+                        out.update(h.split(" (")[0] for h in high)
+                print(f"{name}; {what}; {sigma}, {swing}; " + ", ".join(f"{w} {n}" for w, n in got.most_common()) + "; " + (", ".join(f"{w} {n}" for w, n in out.most_common()) or "none"), flush=True)
 
 
 def line(what, v, words=""):
@@ -394,19 +415,6 @@ def line(what, v, words=""):
 
 
 HEAD = ["| Totals | Reading | Reports above today's start | Above the corrected | Average miss, today's / corrected | Smaller by | Winters closer | Start over what fell | Totals / blocks |", "|---|---|---|---|---|---|---|---|---|"]
-
-
-def final(main, levels, call, high, low=False):
-    """The answer for a place from its readings: the main one, low at Jackson, Utah's level either way, half and half with NBM."""
-    if not main.startswith("Switch"):
-        return main
-    if low:
-        return "Keep today's start: the corrected one reads low against Jackson's reports"
-    if not all(w.startswith("Switch") for w in levels):
-        return "Keep today's start: a switch does not hold within 5% of Utah's level"
-    if not call.startswith("Switch"):
-        return "Keep today's start: with NBM weighed in, a switch does not hold"
-    return main + (f"; not for {', '.join(high)}" if high else "")
 
 
 def score(data, runs):
@@ -429,17 +437,20 @@ def score(data, runs):
         call = read(ts, mix=blend)
         cut = {k: read([t for t, z in zip(ts, q) if z]) for k, q in slices(ts).items() if q.any()}
         high = [k for k, (_, v) in cut.items() if reads_high(v)]
-        words = final(main[0], [w for w, _ in levels.values()], call[0], high, reads_low(c, main[1]))
+        kept = [t for t, *z in zip(ts, *(q for k, q in slices(ts).items() if k in high)) if not any(z)]
+        rest = read(kept) if high else main
+        five = read(storms(totals(fc, level, factors, c, clock="JHRV5"))) if c == "JHRV" else main
+        words = final(main[0], [w for w, _ in levels.values()], [(call[0].startswith("Switch"), "with NBM weighed in, a switch does not hold"), not_low(c, main[1]),
+                                                                 (five[0].startswith("Switch"), "a switch does not hold on the 5 am clock"), (rest[0].startswith("Switch"), REST)], high)
         L += [f"## {name}", "", f"**{words}.**", "", *HEAD, line("**All (the reading)**", main[1], main[0])]
         L += [line(f"Utah's level times {by}", v, w) for by, (w, v) in levels.items()] + [line("Each start averaged with NBM, to 6 mornings out", call[1], call[0])]
-        L += [line(k[0].upper() + k[1:], v, "left out of a switch" if k in high else "") for k, (_, v) in cut.items()]
+        L += [line(k[0].upper() + k[1:], v, "reads high" if k in high else "") for k, (_, v) in cut.items()]
+        L += [line("Without the storms it reads high on", rest[1], rest[0])] if high else []
+        L += [line("On the 5 am clock", five[1], five[0])] if c == "JHRV" else []
         mid = read(ts, new=lambda t: t.middle)
         L += [line("Beside: the middle member for the average", mid[1], f"({mid[0]})")]
         live = storms(totals(fc, level, factors, c, live=True))
         L += [line("Beside: the live chart's own factors", (v := read(live))[1], f"({v[0]})")]
-        if c == "JHRV":
-            five = storms(totals(fc, level, factors, c, clock="JHRV5"))
-            L += [line("Beside: on the 5 am clock", (v := read(five))[1], f"({v[0]})")]
         late = lambda t: (t.day + dt.timedelta(days=t.first)).month < 7  # noqa: E731
         for what, pick in (("January on", late), ("November and December", lambda t: not late(t)), ("cold, under -12 C", lambda t: t.warm < -12), ("three mornings", lambda t: t.n == 3), ("two mornings", lambda t: t.n == 2)):
             L.append(line(f"Beside: {what}", read([t for t in ts if pick(t)])[1]))
