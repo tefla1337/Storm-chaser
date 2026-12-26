@@ -242,9 +242,9 @@ An NWS total over several periods comes only from the grid's 6 h steps, never fr
 At WATCH or higher only: how rare the cycle is in an average season, ski quality first, by the steps in [`RARITY.md` §6](RARITY.md#6-reading-it-for-a-forecast). How rare comes from the resort-window table, what kind from `climo` ("rare ski storm", "rare wet storm"); say which is which. Neither is a trip threshold.
 
 **Hold out for** (Aybars, Dec 25 2026: "Yes, as one sentence"): a Tier 1–2 trip to Utah or Jackson at WATCH or GO: `python3 pipeline/hold_out.py <the storm's first report morning, YYYY-MM-DD>`.
-- **Its one home is [the case for or against](#the-case-for-and-against),** in that voice, one sentence: "Past winters say hold out for a trip expected to bring about 23" in three mornings with two trips left, and counting from here about five of 20"+ usually come." Keep "expected" (it is what the forecast should show, not what has to fall) and "counting from" (this storm is one of the five).
+- **Its one home is [the case for or against](#the-case-for-and-against),** in that voice, one sentence: "Past winters say hold out for a trip expected to bring about 23" in three mornings with two trips left, and counting from here about five of 20"+ usually come at Alta or Jackson, though on real forecasts that patience hasn't clearly paid off." Keep "expected" (it is what the forecast should show, not what has to fall) and "counting from" (this storm is one of them if it brings 20"), both places, and the last clause. It goes on whichever side it supports.
 - **No other amount for this trip beside it:** ours is the only one there. He doesn't want several conflicting numbers for one storm (Dec 25 2026). The mark was made from the ensembles, so ours is only a rough match: within about 3" of it, don't call the storm above or below it.
-- Its edge isn't shown on real forecasts: a number to talk with, never a pass mark, and never the point a case rests on. It moves no call, amount or row, and a smaller storm that is better on quality, timing or open terrain can still be the one.
+- A number to talk with, never a pass mark, and never the point a case rests on. It moves no call, amount or row, and a smaller storm that is better on quality, timing or open terrain can still be the one.
 - **Prints nothing:** no sentence.
 
 ### Lookalikes
