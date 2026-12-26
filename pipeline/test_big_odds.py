@@ -67,11 +67,12 @@ def made(n, seasons, by, up, place):
     return out
 
 
+hides, k.HIDDEN = k.HIDDEN, dict.fromkeys(o.PLACES, 0.)      # the calls made up here hide nothing
 sets = [k.Set({c: made(n, w, -.05, 1.3, c) for c in o.PLACES}, 200) for n, w in ((2500, range(2004, 2012)), (1800, range(2020, 2026)))]
 came = [{c: k.fell(v) for c, v in s.calls.items()} for s in sets]
 got, how = k.answer(*sets, *came, {c: np.array([x.y for x in v]) for c, v in sets[1].calls.items()})
-check(abs(how["lean"] + .05) <= .02 and all(1.15 <= v <= 1.45 for v in how["raises"].values()), "a true lean and level are found")
-check(all(v["real"][1][0] > 0 and v["old_gap"][0][0] > .03 for v in got.values()), "and shown on winters left out, with the shortfall that made them")
+check(abs(how["lean"] + .05) <= .02 and all(1.15 <= x <= 1.45 for v in (how["raises"], *how["live"].values()) for x in (v.values() if v is how["raises"] else [v["a lean"]])), "a true lean and level are found, and the level that would go live")
+check(all(v["real"][1][0] > 0 and v["short"][0] > .03 for v in got.values()), "and shown on winters left out, with the shortfall that made them")
 check(all(v["pick"] == "a lean" for v in got.values()), "it is put forward over a raise alone and a chart that is only today's start")
 f = k.left_out(sets[0].tables, came[0], sets[0].season)
 odd = {c: np.where((sets[0].season[c] == 2005)[:, None], 1 - v, v) for c, v in came[0].items()}
@@ -80,18 +81,20 @@ check(k.left_out(sets[0].tables, odd, sets[0].season)[1][2005] == f[1][2005], "a
 flat = [k.Set({c: made(n, w, 0, 1., c) for c in o.PLACES}, 200) for n, w in ((2500, range(2004, 2012)), (1800, range(2020, 2026)))]
 got, how = k.answer(*flat, *({c: k.fell(v) for c, v in s.calls.items()} for s in flat), {c: np.array([x.y for x in v]) for c, v in flat[1].calls.items()})
 check(abs(how["lean"]) <= .02 and {c: v["pick"] for c, v in got.items()} == {"CLN": "nothing", "JHRV": "the chart"}, "honest odds are left alone; the chart's start may stand in at Jackson if it does no worse")
+k.HIDDEN = hides
 
 # ---------- the readings ----------
 check([k.luck(*v) for v in ((.08, (.02, .14)), (.02, (.001, .04)), (.01, (-.02, .04)), (.06, (-.01, .12)))] == ["More than luck", "No shortfall worth acting on", "No shortfall worth acting on", "Not settled"], "what counts as more than luck")
-d, w = k.by_season(np.zeros((6, 3)), np.array([[1, 0, 0]] * 3 + [[0, 0, 0]] * 3), np.array([2004] * 3 + [2005] * 3))
-check(d == .5 and w == (0, 1), "whole winters are redrawn: two winters apart leave everything open")
+a = np.zeros((6, 3)), np.array([[1, 0, 0]] * 3 + [[0, 0, 0]] * 3), k.Whole(np.array([2004] * 3 + [2005] * 3), 500)
+check(k.gap(*a) == (.5, (0, 1)) and np.allclose(k.shortfall(*a, "JHRV")[0], .55), "whole winters are redrawn: two winters apart leave everything open; what five members hide is put back")
 ok, no = (True, [], {}), (False, ["x"], {})
-v = dict(old_gap=[(.08, (.02, .14))], marks={"a raise": ok, "a lean": ok, "the chart": ok}, real=(.1, (.05, .2)), over_raise=(.02, (.01, .03)), over_chart=(.01, (-.01, .02)))
+v = dict(short=(.08, (.02, .14)), marks={"a raise": ok, "a lean": ok, "the chart": ok}, real=(.1, (.05, .2)), over_raise=(.02, (.01, .03)), over_chart=(.01, (-.01, .02)))
 check(k.pick(v, "CLN") == "the chart" and k.pick(v | dict(over_chart=(.02, (.01, .03))), "CLN") == "a lean", "the chart's start wins unless the lean is shown better, since it makes one set of numbers")
+check(k.pick(v | dict(over_chart=(.02, (.01, .03)), over_raise=(.01, (-.01, .02))), "CLN") == "the chart", "a lean that only beats the chart, not a raise, doesn't hand it to the raise")
 w = v | dict(marks=v["marks"] | {"the chart": no})
 check(k.pick(w, "CLN") == "a lean" and k.pick(w | dict(over_raise=(.01, (-.01, .02))), "CLN") == "a raise" and k.pick(w | dict(real=(.1, (-.1, .2))), "CLN") == "a raise", "a lean must beat a raise alone, and be real on the older winters")
 check(k.pick(w | dict(marks=dict.fromkeys(v["marks"], no)), "CLN") == "nothing", "nothing passes, nothing is put forward")
-x = v | dict(old_gap=[(.02, (-.01, .05))])
+x = v | dict(short=(.02, (-.01, .05)))
 only = lambda *names: x | dict(marks={n: ok if n in names else no for n in v["marks"]})  # noqa: E731
 check([k.pick(only("the chart"), c) for c in ("CLN", "JHRV")] == ["nothing", "the chart"] and [k.pick(only(n), "CLN") for n in ("a raise", "a lean")] == ["nothing", "a lean"], "with no shortfall shown, only a real lean or the chart's start at Jackson can go on")
 

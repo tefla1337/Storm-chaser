@@ -145,6 +145,7 @@ BOWL = {2020: 1.212, 2021: 1.226, 2022: 1.214, 2023: 1.225, 2024: 1.225, 2025: 1
 FIVE = slice(0, len(po.MEMBERS))                                                  # as many of the American's members as the older winters have
 OLD, RECENT = [w for w in po.TEST], list(p15.OLD + p15.NEW)
 GAP, MISS, ENDS_OK, WINTERS = .05, .02, .15, 4
+HIDDEN = {"CLN": .03, "JHRV": .05}                                               # how much smaller the 12\"+ gap reads from five members than from the whole start, on the recent winters (counts): 10.4 and 7.5 points, 7.4 and 2.5
 CLOSE = .02                                                                       # the chart's start may score this much worse at most: its case is one set of numbers, not sharper odds
 
 Call = collections.namedtuple("Call", "place day first n season warm middle now chart y")   # middle: Utah's two lines, no January tenth; now: where a call starts today; chart: the 15-day chart's, but today's in a warm storm
@@ -319,13 +320,19 @@ def gap(p, came, dr, line=0):
     return dr.ratio(came[:, line] - p[:, line], np.ones(len(p)))
 
 
-def by_season(p, came, seasons, line=0, n=o.DRAWS):
-    """Came less said at a line, with whole winters redrawn: (points, 95% range). Redrawing blocks inside winters calls a shortfall real too often when winters swing (18 in 100 honest tries)."""
-    d, ids = came[:, line] - p[:, line], sorted(set(seasons))
-    of = np.array([ids.index(x) for x in seasons])
-    total, many = np.bincount(of, d), np.bincount(of)
-    w = np.random.default_rng(o.SEED).multinomial(len(ids), np.full(len(ids), 1 / len(ids)), n)
-    return float(d.mean()), p15.span((w @ total) / (w @ many))
+class Whole(p15.Draws):
+    """Whole winters redrawn. Redrawing ten-day blocks inside winters calls a thing real too often when winters swing (a shortfall in 18 of 100 honest tries)."""
+
+    def __init__(self, seasons, n):
+        self.blocks = sorted(set(seasons))
+        self.of = np.array([self.blocks.index(x) for x in seasons])
+        self.w = np.random.default_rng(o.SEED).multinomial(len(self.blocks), np.full(len(self.blocks), 1 / len(self.blocks)), n).astype(float)
+
+
+def shortfall(p, came, dr, place, line=0):
+    """gap on the older winters, with what five members hide of it put back: (points, 95% range)"""
+    g, r = gap(p, came, dr, line)
+    return g + HIDDEN[place], (r[0] + HIDDEN[place], r[1] + HIDDEN[place])
 
 
 def luck(g, r):
@@ -335,14 +342,8 @@ def luck(g, r):
 
 def gain(p, base, came, dr):
     """How much lower the odds score is than base's, as a share of base's: (gain, range)"""
-    return together((p, base, came, dr))
-
-
-def together(*groups):
-    """gain over groups of winters, each redrawn on its own: groups of (p, base, came, draws)."""
-    top, under = (sum(x) for x in zip(*(np.array([np.concatenate([[v], w]) for v, w in dr.sums(wrong(p, came), wrong(base, came))]) for p, base, came, dr in groups)))
-    g = 1 - top / under
-    return float(g[0]), p15.span(g[1:])
+    g, r = dr.ratio(wrong(p, came), wrong(base, came))
+    return 1 - g, (1 - r[1], 1 - r[0])
 
 
 def judge(p, now, came, y, starts, first, seasons, dr, both_groups=None):
@@ -374,6 +375,8 @@ class Set:
         self.flat = int(np.flatnonzero(LEANS == 0)[0])
         self.today = {c: chances(self.now[c], self.first[c]) for c in self.calls}
         self.dr = {c: draws(v, n) for c, v in self.calls.items()}
+        self.whole = {c: Whole(self.season[c], n) for c in self.calls}
+        self.n = n
 
     def level(self, cames):
         """A raise for the place alone, made without the winter it is tried on, each place by itself."""
@@ -396,7 +399,9 @@ def answer(old, new, cold, cnew, y):
     k, raises = fit(by_winter(old.tables, cold, old.season))
     ways = {"a raise": new.level(cnew), "a lean": new.leaned(cnew, k)}
     for c in old.calls:
-        real = gain(lean_old[c], level_old[c], cold[c], old.dr[c])
+        real = gain(lean_old[c], level_old[c], cold[c], old.whole[c])
+        every = Whole(np.concatenate([old.season[c], new.season[c]]), new.n)
+        joined = lambda a, b: np.concatenate([a, b])  # noqa: E731
         got = {}
         for name, (p, up) in ways.items():
             a = np.array([up[c][s] for s in new.season[c]])
@@ -404,26 +409,27 @@ def answer(old, new, cold, cnew, y):
             got[name] = (p[c], start, up[c])
         got["the chart"] = (chances(new.chart[c], new.first[c]), new.chart[c], None)
         older_p = {"a raise": level_old[c], "a lean": lean_old[c]}
-        whole = {n: together((q, old.today[c], cold[c], old.dr[c]), (got[n][0], new.today[c], cnew[c], new.dr[c])) for n, q in older_p.items()}
+        whole = {n: gain(joined(q, got[n][0]), joined(old.today[c], new.today[c]), joined(cold[c], cnew[c]), every) for n, q in older_p.items()}
         marks = {n: judge(p, new.today[c], cnew[c], y[c], (st, new.now[c]), new.first[c], new.season[c], new.dr[c], whole.get(n)) for n, (p, st, _) in got.items()}
-        out[c] = dict(old_gap=[by_season(old.today[c], cold[c], old.season[c], i) for i in range(3)], older={n: gain(q, old.today[c], cold[c], old.dr[c]) for n, q in older_p.items()}, real=real, ways=got, marks=marks, old=(lean_old[c], level_old[c]),
+        out[c] = dict(short=shortfall(old.today[c], cold[c], old.whole[c], c), older={n: gain(q, old.today[c], cold[c], old.whole[c]) for n, q in older_p.items()}, real=real, ways=got, marks=marks, old=(lean_old[c], level_old[c]),
                       over_raise=gain(got["a lean"][0], got["a raise"][0], cnew[c], new.dr[c]), over_chart=gain(got["a lean"][0], got["the chart"][0], cnew[c], new.dr[c]))
         out[c]["pick"] = pick(out[c], c)
-    return out, dict(lean=float(LEANS[k]), raises={c: float(RAISES[i]) for c, i in raises.items()}, fits=fits)
+    last = {c: by_winter({c: t}, {c: cnew[c]}, {c: new.season[c]}) for c, t in new.tables.items()}      # what would go live: the raise that fits all six recent winters, alone and with the older winters' lean
+    live = {c: {n: float(RAISES[int(np.argmin(sum(x[0][i] for x in v[c].values())))]) for n, i in (("a raise", new.flat), ("a lean", k))} for c, v in last.items()}
+    return out, dict(lean=float(LEANS[k]), raises={c: float(RAISES[i]) for c, i in raises.items()}, fits=fits, live=live)
 
 
 def pick(v, place):
     """Which start is put forward at a place. Without a shortfall that is more than luck a raise can't go on, nor the chart's start but at Jackson, where section 45 already asked for it on other grounds; a lean must be real by itself."""
     ok = [n for n, m in v["marks"].items() if m[0]]
-    if luck(*v["old_gap"][0]) != "More than luck":
+    if luck(*v["short"]) != "More than luck":
         ok = [n for n in ok if n == "a lean" or (n == "the chart" and place == "JHRV")]
     if "a lean" in ok and not v["real"][1][0] > 0:
         ok.remove("a lean")
-    if "the chart" in ok and not ("a lean" in ok and v["over_chart"][1][0] > 0):
+    leaned = "a lean" in ok and ("a raise" not in ok or v["over_raise"][1][0] > 0)
+    if "the chart" in ok and not (leaned and v["over_chart"][1][0] > 0):
         return "the chart"
-    if "a lean" in ok and ("a raise" not in ok or v["over_raise"][1][0] > 0):
-        return "a lean"
-    return "a raise" if "a raise" in ok else "nothing"
+    return "a lean" if leaned else "a raise" if "a raise" in ok else "nothing"
 
 
 # ---------- the runs ----------
@@ -442,37 +448,56 @@ def counts(data, runs, folder):
         w = {(x.day, x.first, x.n): x.now for x in whole[c]}
         pair = np.array([(x.now, w[x.day, x.first, x.n]) for x in recent(data, runs, levels)[c]])
         print(f"  five members' start beside the whole one, recent winters: r {np.corrcoef(pair.T)[0, 1]:.3f}, total {pair[:, 0].sum() / pair[:, 1].sum():.2f}")
+        a, b, sd = hidden(data, runs, levels)[c]
+        print(f"  ln(whole) = {a:.2f} + {b:.2f} ln(five), give or take {sd:.2f}")
         for what, calls in (("the whole start", new), ("five members", five)):
             q = reported(calls.calls[c], have[c])
             came, p, dr = fell(q), chances(np.array([x.now for x in q]), np.array([x.first for x in q])), draws(q)
             print(f"  recent winters, {what}: " + "; ".join(f"{t:g}\"+ said {p[:, i].mean():.0%}, came {came[:, i].mean():.0%}, {100 * g:+.0f} ({100 * r[0]:.0f} to {100 * r[1]:.0f})" for i, t in enumerate(LINES) for g, r in [gap(p, came, dr, i)]))
 
 
-def invent(s, truth, g, sigma, swing, lean_by):
-    """{place: inches} that sit where `truth` says, with scatter shared by calls within five days and by whole winters."""
+def hidden(data, runs, levels):
+    """{place: (a, b, s)}: ln(whole start) = a + b ln(five members' start), give or take s, over the calls five members would make on the recent winters. Forecasts only."""
+    out = {}
+    for c, v in recent(data, runs).items():
+        w = {(x.day, x.first, x.n): x.now for x in v}
+        five, whole = np.log(np.array([(x.now, max(w[x.day, x.first, x.n], .5)) for x in asked(recent(data, runs, levels)[c])])).T
+        b, a = np.polyfit(five, whole, 1)
+        out[c] = a, b, float(np.std(whole - a - b * five))
+    return out
+
+
+def invent(s, truth, g, sigma, swing, lean_by, five=None):
+    """{place: inches} that sit where `truth` says, with scatter shared by calls within five days and by whole winters. five: hidden's line, for calls made from five members when the truth follows the whole start."""
     out = {}
     for c, q in s.calls.items():
         _, spell = np.unique([(x.day.toordinal() + x.first) // 5 for x in q], return_inverse=True)
         _, winter = np.unique(s.season[c], return_inverse=True)
-        base = {"now": s.now[c], "raise": 1.2 * s.now[c], "lean": 1.1 * s.middle[c] * lean(s.warm[c], lean_by)}[truth]
-        out[c] = base * np.exp(sigma * (.8 * g.standard_normal(spell.max() + 1)[spell] + .6 * g.standard_normal(len(q))) + swing * g.standard_normal(winter.max() + 1)[winter])
+        shared = lambda: .8 * g.standard_normal(spell.max() + 1)[spell] + .6 * g.standard_normal(len(q))  # noqa: E731,B023
+        now = np.exp(five[c][0] + five[c][1] * np.log(s.now[c]) + five[c][2] * shared()) if five else s.now[c]
+        tilt = lean(s.warm[c], lean_by)
+        base = {"now": now, "raise": 1.2 * now, "lean": now * tilt * now.sum() / (now * tilt).sum()}[truth]
+        out[c] = base * np.exp(sigma * shared() + swing * g.standard_normal(winter.max() + 1)[winter])
     return out
 
 
 def tried(job):
     truth, by, swing, tries, n, where = job
-    old, new, _ = both(*where, n)
+    old, new, levels = both(*where, n)
+    five = hidden(*where[:2], levels)
     seen, lucks, leans = {c: collections.Counter() for c in o.PLACES}, {c: collections.Counter() for c in o.PLACES}, []
+    size = {c: [] for c in o.PLACES}
     for k in range(tries):
         g = np.random.default_rng(k)
-        ya, yb = (invent(s, truth, g, .6, swing, by) for s in (old, new))
+        ya, yb = (invent(s, truth, g, .6, swing, by, f) for s, f in ((old, five), (new, None)))
         got, how = answer(old, new, *({c: (y[c][:, None] >= LINES).astype(np.float32) for c in y} for y in (ya, yb)), yb)
         leans.append(how["lean"])
         for c, v in got.items():
             seen[c][v["pick"]] += 1
-            lucks[c][luck(*v["old_gap"][0])] += 1
+            lucks[c][luck(*v["short"])] += 1
+            size[c].append(100 * v["short"][0])
     return (f"reports like {truth}{f' {by}' if by else ''}, winters swing {swing}: lean fitted {np.mean(leans):+.3f} (middle 90% {np.percentile(leans, 5):+.2f} to {np.percentile(leans, 95):+.2f}); "
-            + "; ".join(f"{o.PLACES[c]}: shortfall " + ", ".join(f"{w} {m}" for w, m in lucks[c].most_common()) + "; put forward " + ", ".join(f"{w} {m}" for w, m in seen[c].most_common()) for c in seen))
+            + "; ".join(f"{o.PLACES[c]}: shortfall {np.mean(size[c]):+.1f} points on average, " + ", ".join(f"{w} {m}" for w, m in lucks[c].most_common()) + "; put forward " + ", ".join(f"{w} {m}" for w, m in seen[c].most_common()) for c in seen))
 
 
 def trial(data, runs, folder, tries=60, n=300):
@@ -498,15 +523,16 @@ def score(data, runs, folder):
     y = {c: np.array([x.y for x in v]) for c, v in new.calls.items()}
     got, how = answer(old, new, cold, cnew, y)
     L = ["# Are our odds of a big storm too low, and does a start that follows the temperature mend them?", "", "Rules: `research/PLAN.md` section 46. Script: `research/big_odds.py`. Brackets are 95% intervals. Gaps are came less said, in points.", "",
-         "## 1. The shortfall on older winters", "", "| | Calls / blocks / winters | 12\"+ said / came | Gap | 18\"+ said / came | Gap | 24\"+ said / came | Gap | Winters short at 12\"+ | Reading |", "|---|---|---|---|---|---|---|---|---|---|"]
+         "## 1. The shortfall on older winters", "", "| | Calls / winters | 12\"+ said / came | Gap | 18\"+ said / came | Gap | 24\"+ said / came | Gap | Winters short at 12\"+ | With what five members hide at 12\"+ | Reading |", "|---|---|---|---|---|---|---|---|---|---|---|"]
     for c, name in o.PLACES.items():
         for what, q in (("all", np.ones(len(y0 := old.warm[c]), bool)), *((k, f(y0)) for k, f in BANDS.items())):
             if not q.any():
                 continue
-            p, came, dr, w = old.today[c][q], cold[c][q], draws([x for x, k in zip(old.calls[c], q) if k]), old.season[c][q]
-            cells = " | ".join(f"{pc(p[:, i].mean())} / {pc(came[:, i].mean())} | {pts(*by_season(p, came, w, i))}" for i in range(3))
+            p, came, w = old.today[c][q], cold[c][q], old.season[c][q]
+            dr = Whole(w, o.DRAWS)
+            cells = " | ".join(f"{pc(p[:, i].mean())} / {pc(came[:, i].mean())} | {pts(*gap(p, came, dr, i))}" for i in range(3))
             short = sum((came[w == s, 0] - p[w == s, 0]).mean() > 0 for s in set(w))
-            L.append(f"| {name}, {what} | {q.sum()} / {len(dr.blocks)} / {len(set(w))} | {cells} | {short} of {len(set(w))} | {f'**{luck(*by_season(p, came, w))}**' if what == 'all' else ''} |")
+            L.append(f"| {name}, {what} | {q.sum()} / {len(set(w))} | {cells} | {short} of {len(set(w))} | {pts(*got[c]['short']) if what == 'all' else ''} | {f"**{luck(*got[c]['short'])}**" if what == 'all' else ''} |")
     L += ["", "## 2. Does the temperature earn its place? (older winters, each left out of its own fit)", "", f"The lean on all older winters: {100 * how['lean'] + 0:+.0f}% a degree warmer; raises beside it " + ", ".join(f"{o.PLACES[c]} {v:.2f}" for c, v in how["raises"].items())
           + ". Without a winter: " + ", ".join(f"{s} {LEANS[f[0]]:+.2f}" for s, f in how["fits"].items()) + ".", "", "| | Odds score: a lean against a raise alone | Real? |", "|---|---|---|"]
     L += [f"| {o.PLACES[c]} | {pct(*v['real'])} | {'Yes' if v['real'][1][0] > 0 else 'Not shown'} |" for c, v in got.items()]
@@ -519,7 +545,7 @@ def score(data, runs, folder):
             m = v["marks"].get(n)
             L.append(f"| {n} | {wrong(p, came).mean():.4f} | {pct(m[2]['gain'], m[2]['range']) if m else ''} | {pct(*v['older'][n]) if n in v['older'] else ''} | {pct(*m[2]['all']) if m and m[2]['all'] else ''} | {m[2]['winters'] if m else ''} | " + " | ".join(f"{pc(p[:, i].mean())} / {pc(came[:, i].mean())}" for i in range(3))
                      + f" | {np.abs(ml - y[c]).mean():.2f}\" | {pc((y[c] > hi).mean())} / {pc((y[c] < lo).mean())} | {pc((y[c] > ml).mean())} | {st.sum() / y[c].sum():.2f} | {('**Yes**' if m[0] else 'No: ' + ', '.join(m[1])) if m else ''} |")
-        L += ["", "Raises made without a winter: " + "; ".join(f"{n} " + ", ".join(f"{s} {u:.2f}" for s, u in x[2].items()) for n, x in v["ways"].items() if x[2]) + f". The lean against a raise alone: {pct(*v['over_raise'])}; against the chart's start: {pct(*v['over_chart'])}.", "",
+        L += ["", "Raises made without a winter: " + "; ".join(f"{n} " + ", ".join(f"{s} {u:.2f}" for s, u in x[2].items()) for n, x in v["ways"].items() if x[2]) + f". On all six, what would go live: a raise {how['live'][c]['a raise']:.2f}, beside a lean {how['live'][c]['a lean']:.2f}. The lean against a raise alone: {pct(*v['over_raise'])}; against the chart's start: {pct(*v['over_chart'])}.", "",
               "| 12\"+, came less said | " + " | ".join(("today's", *v["ways"])) + " |", "|---|" + "---|" * (1 + len(v["ways"]))]
         for k, f in BANDS.items():
             q = f(new.warm[c])
