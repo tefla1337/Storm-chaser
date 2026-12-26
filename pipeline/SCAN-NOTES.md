@@ -140,7 +140,7 @@ Aybars signed off Dec 14.
 
 #### After reading
 - Numbers go in the entry because the archive keeps RRFS images only 4 days. The storm archive that reads the `runs:` line: `pipeline/archive_storms.py`.
-- A second row the same day: the scorer counts the first row and shows the revision beside it (`score_forecasts.py` header, "Same-day revisions").
+- A second row the same day: the scorer counts the morning update's row where there is one, else the first, and shows the last revision beside it (`score_forecasts.py` header, "Same-day revisions").
 
 #### When it falls
 - Aybars, Dec 21 2026: fine that it is rough "as long as it's still based on some decent reasoning".
