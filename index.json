@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T09:11+00:00",
+ "updated": "2026-12-27T10:11+00:00",
  "mb": 113.6,
  "max_mb": 800,
  "full": false,
@@ -105,6 +105,7 @@
   "flow/bigday/2026122400.json": "9e01c6d90b6a2461",
   "flow/bigday/2026122500.json": "329c5d0382d49143",
   "flow/bigday/2026122600.json": "74ed55d96a6c5059",
+  "flow/bigday/2026122700.json": "579f2185be0a0f82",
   "flow/coldcalm/2026122600.json": "fa0952621819633e",
   "flow/coldcalm/2026122700.json": "b38b6befa9a6cd73",
   "flow/ecmwf_aifs025_ensemble/2026121112.json": "08d4b92f6164045a",
@@ -930,6 +931,7 @@
     "flow/bigday/2026122400.json",
     "flow/bigday/2026122500.json",
     "flow/bigday/2026122600.json",
+    "flow/bigday/2026122700.json",
     "flow/coldcalm/2026122600.json",
     "flow/coldcalm/2026122700.json",
     "flow/ecmwf_aifs025_ensemble/2026122000.json",
@@ -1074,6 +1076,7 @@
     "flow/bigday/2026122400.json": "cycle",
     "flow/bigday/2026122500.json": "cycle",
     "flow/bigday/2026122600.json": "cycle",
+    "flow/bigday/2026122700.json": "cycle",
     "flow/coldcalm/2026122600.json": "cycle",
     "flow/coldcalm/2026122700.json": "cycle",
     "flow/ecmwf_aifs025_ensemble/2026122000.json": "cycle",
@@ -1476,6 +1479,7 @@
    "files": [
     "ens/2026122600/JHRV.png",
     "flow/bigday/2026122600.json",
+    "flow/bigday/2026122700.json",
     "flow/coldcalm/2026122600.json",
     "flow/coldcalm/2026122700.json",
     "flow/ecmwf_aifs025_ensemble/2026122600.json",
@@ -1501,6 +1505,7 @@
    "why": {
     "ens/2026122600/JHRV.png": "issued",
     "flow/bigday/2026122600.json": "cycle",
+    "flow/bigday/2026122700.json": "cycle",
     "flow/coldcalm/2026122600.json": "cycle",
     "flow/coldcalm/2026122700.json": "cycle",
     "flow/ecmwf_aifs025_ensemble/2026122600.json": "cycle",
@@ -1541,6 +1546,7 @@
    "files": [
     "ens/2026122600/CLN.png",
     "flow/bigday/2026122600.json",
+    "flow/bigday/2026122700.json",
     "flow/coldcalm/2026122600.json",
     "flow/coldcalm/2026122700.json",
     "flow/ecmwf_aifs025_ensemble/2026122600.json",
@@ -1569,6 +1575,7 @@
    "why": {
     "ens/2026122600/CLN.png": "issued",
     "flow/bigday/2026122600.json": "cycle",
+    "flow/bigday/2026122700.json": "cycle",
     "flow/coldcalm/2026122600.json": "cycle",
     "flow/coldcalm/2026122700.json": "cycle",
     "flow/ecmwf_aifs025_ensemble/2026122600.json": "cycle",

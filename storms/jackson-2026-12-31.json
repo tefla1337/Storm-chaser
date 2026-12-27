@@ -14,6 +14,7 @@
  "files": [
   "ens/2026122600/JHRV.png",
   "flow/bigday/2026122600.json",
+  "flow/bigday/2026122700.json",
   "flow/coldcalm/2026122600.json",
   "flow/coldcalm/2026122700.json",
   "flow/ecmwf_aifs025_ensemble/2026122600.json",
@@ -39,6 +40,7 @@
  "why": {
   "ens/2026122600/JHRV.png": "issued",
   "flow/bigday/2026122600.json": "cycle",
+  "flow/bigday/2026122700.json": "cycle",
   "flow/coldcalm/2026122600.json": "cycle",
   "flow/coldcalm/2026122700.json": "cycle",
   "flow/ecmwf_aifs025_ensemble/2026122600.json": "cycle",
