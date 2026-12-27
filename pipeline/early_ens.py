@@ -14,10 +14,10 @@ WHAT IS KEPT. european/<run>.json for the last KEEP runs, and manifest.json {"ru
   cells             {flow.json code: every member's running water, hundredths of a millimeter}, at the cells the flow tables use. fetch_flow.py makes trend.md's days from it
   sum, water        Alta and Jackson as in the 15-day chart (app_radar.py): every member's running snow, tenths of an inch, and the average member's water, hundredths, at the factors in raised, trim and bend
 
-WHO READS IT, each only while it is newer than Open-Meteo's: trend.md, the 15-day chart (only a run to day 15), fam_total.py (one line of information, never a start), wait_runs.py --for euro. Open-Meteo's copy takes its place in all of
-them, and the season's archive (snow15/) never gets this one. Not in it: wind, temperature and heights for the flow pages (2.5 times the download), so those stay on the last run until Open-Meteo has this one.
+WHO READS IT. trend.md and the 15-day chart (only a run to day 15), each only while it is newer than the newest run they have from Open-Meteo, whose copy then takes its place. fam_total.py: one line of information, never a start, while it is
+newer than the Utah chart its figures come from, so also after Open-Meteo's copy is in. The season's archive (snow15/) never gets this one. Not in it: wind, temperature and heights for the flow pages (2.5 times the download), so those stay on the last run until Open-Meteo has this one.
 HOW CLOSE, on the 12z of Dec 26 2026. The snow uses the control run's air above 700 mb for every member (direct_ens.py): by that shortcut, on Open-Meteo's own numbers, 15 days came to 44.5" against 43.0" at Alta and 34.7" against 34.2"
-at Jackson, and no worse past day 10. Read from ECMWF's files, the day that brought Alta most came to 12.3" against 11.6", every member's water within 0.02". Six-hour water in place of hourly moved a day's share of wet members by a tenth of a point on average, 4 points at most.
+at Jackson, and no worse past day 10. Read from ECMWF's files, the day that brought Alta most came to 12.3" against 11.6" there and 4.34" against 4.29" at Jackson (6% and 1% more), every member's water within 0.02". Six-hour water in place of hourly moved a day's share of wet members by a tenth of a point on average, 4 points at most.
 
 A run with anything missing or odd is refused by direct_ens.py, never filled in or read as dry. To switch it all off: disable the workflow "Early European ensemble", or delete the branch. Everything then waits for Open-Meteo, as before.
 """

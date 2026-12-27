@@ -14,7 +14,8 @@ starts the first job that has its input and hasn't brought it on:
   Utah's ensemble pictures (the same)                                                            plumes, then keep_runs, then app
 It starts the later jobs itself, because GitHub doesn't let a job started with a workflow's own token set off the ones that follow it. A look
 that finds a part missing goes without that part: the hourly jobs still run.
-A run is asked for at most TRIES times, AGAIN minutes apart, so a source that is broken doesn't start a job at every look.
+A run is asked for at most TRIES times, AGAIN minutes apart, so a source that is broken doesn't start a job at every look. That count starts again with each hour's watch, so early_ens, 1.35 GB a time, is held to TRIES a run by GitHub's own list of its runs.
+A job that can't be started (a disabled workflow answers 422) is said, and the others are started.
 A job that is already waiting or going is not started again: the next look sees what it brought.
 """
 import argparse
@@ -216,9 +217,11 @@ def due(have, new):
     return out
 
 
-def under_way(job):
-    """Is a run of this job waiting or going? It may bring what is wanted, so the next look decides: flow's own followers start as this does."""
-    return any(r["status"] != "completed" and r["event"] != "pull_request" for r in api(f"actions/workflows/{job}.yml/runs?per_page=10")["workflow_runs"])
+def under_way(job, now):
+    """Is a run of this job waiting or going? It may bring what is wanted, so the next look decides: flow's own followers start as this does. early_ens also counts as going once it had its TRIES for this run (header)."""
+    runs = api(f"actions/workflows/{job}.yml/runs?per_page=10")["workflow_runs"]
+    since = am.iso(now - dt.timedelta(hours=ee.GIVE_UP_H - ee.LOOK_AFTER_H))         # as long as a run can be started for, so none here is the run before's
+    return any(r["status"] != "completed" and r["event"] != "pull_request" for r in runs) or job == "early_ens" and sum(r["created_at"] >= since for r in runs) >= TRIES
 
 
 def pick(wants, asked, now):
@@ -244,12 +247,15 @@ def main(argv=None):
         try:
             have = holds()
             wants = due(have, posted(now, have))
-            busy = {job for job in {w[0] for w in wants} if under_way(job)}
+            busy = {job for job in {w[0] for w in wants} if under_way(job, now)}
             wants = [w for w in wants if w[0] not in busy]
             for job, why in ({w[0]: [f"{x[1]} {x[2]}" for x in wants if x[0] == w[0]] for w in wants} if a.once else pick(wants, asked, now)).items():
                 print(f"{now:%H:%M}Z {'would start' if a.once else 'starting'} {job}: {', '.join(why)}", flush=True)
                 if not a.once:
-                    api(f"actions/workflows/{job}.yml/dispatches", {"ref": "main"})
+                    try:
+                        api(f"actions/workflows/{job}.yml/dispatches", {"ref": "main"})
+                    except Exception as e:  # noqa: BLE001  one job that can't be started must not cost the others their start
+                        print(f"::warning::{job} couldn't be started: {type(e).__name__}: {e}", flush=True)
         except Exception as e:  # noqa: BLE001  GitHub not answering once is no reason to stop looking
             print(f"::warning::look at {now:%H:%M}Z failed: {type(e).__name__}: {e}", flush=True)
         if a.once or dt.datetime.now(UTC) + dt.timedelta(minutes=EVERY) >= end:

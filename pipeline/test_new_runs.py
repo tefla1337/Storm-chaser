@@ -165,6 +165,47 @@ def test_a_job_already_going_is_not_started_again():
         nr.api, nr.holds, nr.posted = real
 
 
+def test_a_job_that_can_t_be_started_leaves_the_others_their_start():
+    """A disabled workflow answers a dispatch with 422."""
+    real, sent = (nr.api, nr.holds, nr.posted, nr.due, nr.time.sleep), []
+
+    def api(path, data=None, raw=False):
+        if data is None:
+            return {"workflow_runs": []}
+        sent.append(path.split("/")[2])
+        if "early_ens" in path:
+            raise nr.urllib.error.HTTPError(path, 422, "Unprocessable Entity", None, None)
+
+    class Stop(Exception):
+        pass
+
+    def sleep(s):
+        raise Stop
+    nr.api, nr.holds, nr.posted, nr.time.sleep = api, dict, lambda now, have: {}, sleep
+    nr.due = lambda have, new: [("early_ens", "early European", B), ("plumes", "utah", B), ("app", "track", B)]
+    try:
+        with contextlib.redirect_stdout(io.StringIO()) as said:
+            try:
+                nr.main([])                                             # one look; it ends there when the hour's watch is nearly over
+            except Stop:
+                pass
+        assert sent == ["early_ens.yml", "plumes.yml", "app.yml"], sent
+        assert "::warning::early_ens couldn't be started: HTTPError: HTTP Error 422" in said.getvalue()
+    finally:
+        nr.api, nr.holds, nr.posted, nr.due, nr.time.sleep = real
+
+
+def test_the_early_read_is_started_twice_a_run_at_most_whatever_the_watch():
+    real, now, runs = nr.api, dt.datetime(2026, 12, 24, 21, 20, tzinfo=dt.timezone.utc), []      # 2:20 pm MT, the third watch of the 12z's window
+    nr.api = lambda path, data=None, raw=False: {"workflow_runs": [{"status": "completed", "event": "workflow_dispatch", "created_at": t} for t in runs]}
+    try:
+        for runs, held in ((["2026-12-24T09:20:00Z", "2026-12-24T08:06:00Z"], False), (["2026-12-24T20:06:00Z", "2026-12-24T09:20:00Z", "2026-12-24T08:06:00Z"], False),        # the 00z's don't count
+                           (["2026-12-24T20:40:00Z", "2026-12-24T20:06:00Z"], True)):
+            assert nr.under_way("early_ens", now) == held and not nr.under_way("flow", now)
+    finally:
+        nr.api = real
+
+
 if __name__ == "__main__":
     for name, f in list(globals().items()):
         if name.startswith("test_"):

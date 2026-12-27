@@ -116,7 +116,7 @@ def test_our_own_early_read_holds_the_place_until_open_meteo_has_the_run():
             assert build(bad)[1:] == (None, [old])
         j, early, runs = build(lambda: own)
         assert (early, runs) == (new, [new, old]) and j["runs"]["European"][new] == total and j["water"]["European"][new] == own["water"]
-        assert "our own early read from ECMWF's files" in ar.report(j).splitlines()[1]
+        assert "our own early read from ECMWF's files" in ar.report(j).splitlines()[1] and "On the one day checked" in ar.report(j).splitlines()[1]
         assert build(lambda: None)[1:] == (new, [new, old])                                                 # it stays while the branch can't be read
         alone = j | {"runs": j["runs"] | {n: {old: j["runs"][n].get(old, j["runs"][n][new])} for n in ("European AI", "American")}, "water": j["water"] | {n: {old: j["water"][n][new]} for n in ("European AI", "American")}}
         assert 'the European ensemble\'s 00z 12/25 run, our own early read, averages 6" for the days both hold, against ' in ar.report(alone)      # tenths 0 to 58
@@ -124,6 +124,40 @@ def test_our_own_early_read_holds_the_place_until_open_meteo_has_the_run():
         j, early, runs = build(lambda: own)
         assert (early, runs) == (None, [new, old]) and j["runs"]["European"][new] != total                  # one run, now Open-Meteo's copy
         assert build(lambda: own)[0]["runs"] == j["runs"] and "early read" not in ar.report(j)
+    finally:
+        ar.newest, ar.read = was
+
+
+def test_our_own_early_read_never_passes_for_open_meteo_s_when_that_copy_is_missed():
+    """Open-Meteo's European stays away from one early run to the next: the first must not stay on unmarked, or the season's archive takes it for good and Alta's start is read from there."""
+    from keep_runs import keep_snow15
+    was, k = (ar.newest, ar.read), {m: n for n, m in ar.MODELS.items()}
+    first, second = RUN + dt.timedelta(hours=12), RUN + dt.timedelta(hours=24)
+    at = dict.fromkeys(ar.MODELS, RUN)
+    ar.newest, ar.read = lambda m: at[m] or 1 / 0, lambda m, p: answer(at[m], ar.MEMBERS[ar.MODELS[m]])
+
+    def own(run, inches):
+        return lambda: {"run": f"{run:%Y%m%d%H}", "hours": 360, "raised": {c: ar.WATER[c]["European"] for c in ar.PLACES}, "trim": ar.TRIM, "bend": ar.bent(), "sum": {c: [[inches * i for i in range(61)]] * 51 for c in ar.PLACES}, "water": {c: list(range(61)) for c in ar.PLACES}}
+    try:
+        out = pathlib.Path(tempfile.mkdtemp())
+
+        def build(mine, hours):
+            """One build of the page and the archive job after it: (the early run, the European runs shown, those archived)."""
+            ar.radar(out, first + dt.timedelta(hours=hours), mine)
+            keep_snow15(out / "radar.json", out / "season")
+            j = json.loads((out / "radar.json").read_text())
+            assert j["runs"]["European"].keys() == j["water"]["European"].keys()
+            return j["early"], list(j["runs"]["European"]), sorted(p.stem for p in (out / "season/snow15/european").iterdir())
+        assert build(lambda: None, -3) == (None, [am.iso(RUN)], ["2026122412"])
+        at |= dict.fromkeys(ar.MODELS, first) | {k["European"]: None}                                       # the others arrive, Open-Meteo's European doesn't answer
+        assert build(own(first, 1), 9) == (am.iso(first), [am.iso(first), am.iso(RUN)], ["2026122412"])
+        assert build(own(second, 2), 21) == (am.iso(second), [am.iso(second), am.iso(RUN)], ["2026122412"])
+        at[k["European"]] = first                                                                           # back, with the run it owed: read as any other
+        assert build(own(second, 2), 21.5) == (am.iso(second), [am.iso(second), am.iso(first), am.iso(RUN)], ["2026122412", "2026122500"])
+        at[k["European"]] = second
+        assert build(own(second, 2), 25) == (None, [am.iso(second), am.iso(first), am.iso(RUN)], ["2026122412", "2026122500", "2026122512"])
+        for run in ("2026122500", "2026122512"):                                                            # both archived runs are Open-Meteo's
+            assert json.loads((out / f"season/snow15/european/{run}.json").read_text())["sum"]["CLN"][0][:3] not in ([0, 1, 2], [0, 2, 4])
     finally:
         ar.newest, ar.read = was
 
