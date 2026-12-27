@@ -14,6 +14,8 @@ without new evidence, and name the line you're challenging when you do.
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
 ## 2026-12-26
+- Three more yeses, live on `storm-maps`, each its own undo: Aspen Highlands' five named spots, 3D rock and 203,000 trees (30e6031c), Copper's 47,000 trees on and around steep runs (2530ce45), Jackson's ten names and 45,000 trees (7bcd8478). → `make/look/looks/place-spots/` there
+- Ski zones on the storm maps keep an outline, in a different color than the runs, instead of shading. A dashed purple version is made; its card is open.
 - The updates read short versions of their biggest inputs (`pipeline/read_parts.py`, PR 306, method m19): merged once five more checks passed ("Do 5 more checks and then if those pass", on the merge card). No forecast rule changed.
 - Four yeses, live as four commits on `storm-maps`, each its own undo: Winter Park's six cliffs, rock and trees (abf7ca99), Steamboat's two names, rock and trees (0f2aeae4), A-Basin's ten spots, rock and trees (9710c477), missing rock at Alta/Snowbird (8e0c1b1b). → `make/look/looks/place-spots/` there
 - The Alta/Snowbird storm map gets its trees read again from the laser scans (about 212,000 to 355,000) and The Wave as a tappable jump (decision card, "Yes, put them live"). → `storm-maps` branch, `make/look/looks/whole-map-trees/`
