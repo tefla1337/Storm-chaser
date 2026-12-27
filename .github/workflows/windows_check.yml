@@ -1,0 +1,22 @@
+name: Windows check (throwaway, PR 306)
+on:
+  push:
+    branches: [build/windows-check]
+permissions:
+  contents: read
+jobs:
+  win:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    defaults: {run: {shell: bash}}
+    steps:
+      - run: git clone -q https://github.com/tefla1337/Storm-chaser r && cd r && git checkout -q origin/build/short-reads && git log -1 --format=%H && git --version && python3 --version
+      - name: The commands as an update runs them
+        run: |
+          cd r; bad=0
+          one() { echo "== $*"; python3 pipeline/short_read.py "$@" > out.txt 2> err.txt; c=$?; echo "exit $c, $(wc -c < out.txt) bytes"; head -c 300 out.txt; echo; tail -n 2 out.txt | cut -c1-300; head -c 600 err.txt; [ $c = 0 ] || bad=1; }
+          one decisions; one decisions --find travel; one plumes; one discussions; one windows CLN JHRV
+          for f in live/*-2026-*.md; do case $f in live/season*) ;; *) one log "$f";; esac; done
+          python3 pipeline/short_read.py decisions > d.txt; python3 -c "open('d.txt',encoding='utf-8').read(); print('utf-8 ok')" || bad=1
+          exit $bad
+      - run: cd r && python3 pipeline/test_short_read.py
