@@ -123,7 +123,7 @@ def pull(out, winters):
 # ---- what a forecast looks like ----
 RATIOS = ((-7.5, 14), (-5, 10), (99, 8))          # section 34's inches of snow an inch of water makes, by 700 mb temperature
 PLACES, SIZE, APART, NEAR, LEAST, STORMY = ("CLN", "JHRV"), 1.4, 4, 10, 20, 8
-LOOKS = ("size", "timing", "temperature", "wind", "map")
+LOOKS = ("timing", "temperature", "wind", "map")          # size picks the storms to choose from and has no second say
 BOX = np.ix_((LATS <= 55) & (LATS >= 25), (LONS >= -140) & (LONS <= -100))
 
 
@@ -310,7 +310,7 @@ def score(runs, data):
         for k, f, name in how:
             for n in (5, 20):
                 print(line(f"{name}, {n} matches", grade(L[p], T[p][k], f, n=n)))
-            for x in LOOKS[1:]:
+            for x in LOOKS:
                 print(line(f"{name}, without {x}", grade(L[p], T[p][k], f, [y for y in LOOKS if y != x])))
         t = T[p]["snow"]
         ok = {d for d, y in t.items() if y is not None}
@@ -335,7 +335,7 @@ def like(runs, data, day, out):
     for p in PLACES:
         ok = {d for d, v in C[p].items() if v[0] is not None}
         a = look(x, p)
-        pool, near, line_ = closest(L[p], a, None, ok)
+        pool, near, line_ = closest(L[p], a, ski.winter(day), ok)
         far = {k: np.median([gap(L[p][b], L[p][c], k) for b, c in zip(pool, pool[1:] + pool[:1])]) for k in LOOKS}
 
         def off(b, near):
@@ -348,7 +348,7 @@ def like(runs, data, day, out):
             f = np.load(runs / f"{d}.npz")
             rows.append({"run": str(d), "mornings": [str(d + n * D1) for n in range(4, 8)], "snow": snow, "place_in_line": round(r, 2), "look": show(L[p][d]), "map": np.round(f["z"] / 10, 1).tolist(),
                          "days": [None if q is None else {k: (None if v is None or (isinstance(v, float) and np.isnan(v)) else v if isinstance(v, bool) else round(float(v), 1)) for k, v in q.items()} for q in c]})
-        res["places"][p] = {"look": show(a), "matches": rows, "same_size": [{"first": str(d + 4 * D1), "total": round(sum(C[p][d][0]), 1), "good": None if C[p][d][1] is None else sum(C[p][d][1])} for d in pool],
+        res["places"][p] = {"tested": p == "CLN" and a["size"] >= STORMY, "look": show(a), "matches": rows, "same_size": [{"first": str(d + 4 * D1), "total": round(sum(C[p][d][0]), 1), "good": None if C[p][d][1] is None else sum(C[p][d][1])} for d in pool],
                             "closer_than": round(float(np.mean([off(a, near) < o for o in others])), 2)}
     out.write_text(json.dumps(res))
 

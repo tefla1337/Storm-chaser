@@ -66,6 +66,8 @@ assert len(q) == len(L) and np.mean([i - j for *_, i, j in q]) < 0
 q = s.grade(L, {d: None if d.month == 11 else 1. for d in L}, s.fair_crps)
 assert len(q) == 90 and all(i == j == 0 for *_, i, j in q)
 
+assert "size" not in s.LOOKS, "size has no second say among storms of one size"
+
 r = subprocess.run([sys.executable, str(ROOT / "research/past_storms.py"), "score", "/tmp/none", "/tmp/none"], capture_output=True, text=True)
 assert r.returncode and "Usage" in r.stderr, "score refuses without --reviewed"
 print("ok")
