@@ -235,6 +235,11 @@ def fair_crps(m, y):
     return float(np.abs(m - y).mean() - np.abs(m[:, None] - m[None]).sum() / (2 * n * (n - 1)))
 
 
+def plain_crps(m, y):
+    m = np.asarray(m, float)
+    return float(np.abs(m - y).mean() - np.abs(m[:, None] - m[None]).mean() / 2)
+
+
 def fair_square(m, y):
     m = np.asarray(m, float)
     return float((m.mean() - y) ** 2 - m.var(ddof=1) / len(m))
@@ -372,6 +377,9 @@ def more(runs, data, reviewed):
             raw = [(abs(np.array([T[p][k][x] for x in near]) - T[p][k][d]).mean(), abs(np.array([T[p][k][x] for x in pool]) - T[p][k][d]).mean(), np.mean([T[p][k][x] for x in near]), np.mean([T[p][k][x] for x in pool]), T[p][k][d])
                    for p in places for d, pool, near in found[p]]
             a, b, m, z, y = np.array(raw).T
+            if k == "snow":
+                w = [np.mean([plain_crps([T[p][k][x] for x in q[i]], T[p][k][d]) for p in places for d, *q in found[p]]) for i in (1, 0)]
+                rows.append(f"\nSnow without the correction: matches {w[0]:.2f}, storms that size {w[1]:.2f}. The storms brought {y.mean():.1f}\" on average.")
             if k == "good":
                 rows.append(f"\nSquared miss of the plain average, no correction: matches {np.mean((m - y) ** 2):.2f}, storms that size {np.mean((z - y) ** 2):.2f}.\n\n| The ten averaged | Runs | Two or more good days came | Of the storms that size |\n|---|---|---|---|")
                 for lo, hi in GROUPS:

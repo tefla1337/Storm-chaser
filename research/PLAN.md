@@ -4327,7 +4327,7 @@ So on the snow "Not shown" would mean the look probably carries less than about 
 **Weak spots.** One map a day, so a fast low is caught wherever it was at 5 am. The strongest spin in four days may be a second storm's. The hunch came from three of these same storms.
 **Built in** `research/how_far_south.py`.
 
-## 62. Do past storms that looked like this one say how it will go at Jackson's smaller storms, and in Colorado? (rules fixed Dec 27 2026, before any of these storms' results was set beside its matches)
+## 62. Do past storms that looked like this one say how it will go at Jackson's smaller storms, and in Colorado? (rules fixed Dec 27 2026, revised the same morning after review, before any of these storms' results was set beside its matches)
 **Why.** §60 passed at Alta on storms of 8" or more in the model. The New Year's trip is Alta or Jackson, and Jackson's half shows 7.6", under that line; Colorado gets the same storm and was never tried. Aybars, Dec 27: "I want all of those done too and graded if it makes sense." **Gate:** whether the lists for Jackson and Colorado stand on the page as tested or as stories, and what Aybars is asked about the updates.
 
 **Seen before the rules were fixed**
@@ -4338,8 +4338,8 @@ So on the snow "Not shown" would mean the look probably carries less than about 
 
 | | Storms read | Runs (with no morning shared) |
 |---|---|---|
-| Jackson | 4" to under 8" in the model | 400 (303) |
-| Colorado | 4" or more in the model, at each of three mountains: Winter Park, Copper, Steamboat | 381, 441 and 627 (260, 290 and 390) |
+| Jackson | 4" to under 8" in the model | 400 (303); the outcome known for 394 on snow, 393 on good days |
+| Colorado | 4" or more in the model, at each of three mountains: Winter Park, Copper, Steamboat | 381, 441 and 627 (260, 290 and 390); known for 364, 398 and 506 on snow, 361, 395 and 506 on good days (Tower's record has gaps in 2004 to 2008) |
 
 Four model inches is the lowest line used: about 6" on the ground over four mornings at Alta's ratio of stake to model, less than which is no storm to plan for. Colorado's line isn't 8" as at Alta because only about 60 of 1,469 runs reach it at Winter Park or Copper.
 
@@ -4353,7 +4353,7 @@ Four model inches is the lowest line used: about 6" on the ground over four morn
 | Copper | 855 | 0.76 | 58, 56, 36 | 0.87 | 0.77 |
 | Steamboat | 850 | 0.77 | 117, 113, 73 | 0.84 | 0.66 |
 
-  Good enough for a four-morning total; **a single morning's "6 inches" is right about six times in ten,** so a count of good days is blurred, which makes a yes harder to reach and never easier.
+  Good enough for a four-morning total; **a single morning's "6 inches" is right about six times in ten,** so a count of good days is blurred, which usually makes a yes harder to reach. A gauge also catches less in wind and reads some storm directions better than others, and the look holds the wind, so part of a yes could be the gauge's habits.
 - **A good ski day in Colorado** is §34's, Jackson's way: 6" or more new (or 10" over two mornings), the snow falling at -7.5 C or colder at 700 mb, wind there under 25 knots, -3 C or colder at 5 pm. "6 inches" is the point on the gauge's scale that came as often as a report of 6". Temperature and wind come from the American model's first 48 hours. **Nobody has set this measure against how a Colorado day skied,** and 700 mb is under the ground at Winter Park and Copper on many days, so its wind is the region's, not the summit's.
 
 **Four readings,** two at each place, each as in §60: the ten matches against all storms that size, on the four-morning snow and on the number of good ski days. Colorado's three mountains are read as one, every run of each counted, since they share most storms; whole winters are redrawn, all three together. 97.5% ranges, for two readings at a place; Jackson and Colorado settle different things. The words are §60's: "The look helps", "hurts", "Not shown".
@@ -4366,8 +4366,8 @@ Four model inches is the lowest line used: about 6" on the ground over four morn
 
 **Beside it, no reading:** each Colorado mountain alone; the plain averages without the small-set correction; how often two or more good days came where the ten averaged under 1, 1 to under 2, and 2 or more.
 
-**Weak spots.** Everything in §60. Winters already read many times. Colorado's inches are estimates, and the fit saw six of the 21 winters' reports. The gauge day runs from 1 am to 1 am, the report to about 5 am. Tower and Berthoud Summit don't stand at the resorts' stakes. **What it can see:** Jackson has about as many runs as Alta had (§60's table: a link that explains a fifth of what size leaves open is found, a tenth often missed); Colorado wasn't tried.
-**Built in** `research/past_storms.py` (`more`; refuses to read without `--reviewed`) and `research/colorado_days.py` (`pull`, `fit`). Tests: `pipeline/test_past_storms.py`. **Order of work:** rules and code reviewed on a different model; one run; the reading in `research/backtest.md`, checked. One PR.
+**Weak spots.** Everything in §60. **At Jackson and in Colorado three of the four good-day checks come from the American model itself** (its first 48 hours, control run), the same model whose forecast wind and temperature are in the look; at Alta they come from the stake's water and the balloon. So part of a "helps" on the skiing can be the model agreeing with itself, and it is worth less than Alta's. Winters already read many times. Colorado's inches are estimates, and the fit saw six of the 21 winters' reports. The gauge day runs from 1 am to 1 am, the report to about 5 am. Tower and Berthoud Summit don't stand at the resorts' stakes. **What it can see:** Jackson has about as many runs as Alta had (§60's table: a link that explains a fifth of what size leaves open is found, a tenth often missed); Colorado wasn't tried.
+**Built in** `research/past_storms.py` (`more`; without `--reviewed` it only counts; it reads the packed `runs.npz`) and `research/colorado_days.py` (`pull`, `fit`). Tests: `pipeline/test_past_storms.py`. **Order of work:** rules and code reviewed on a different model; one run; the reading in `research/backtest.md`, checked. One PR.
 
 ## Order
 1. Done Dec 15: the archive probe; the Rendezvous Bowl record; the first extraction sample (result and next
