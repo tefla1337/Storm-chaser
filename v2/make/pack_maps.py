@@ -1,6 +1,6 @@
 """Put the live map into v2's artifact: python3 v2/make/pack_maps.py MAPS OUT/maps   (MAPS: folder `maps/` of branch `storm-maps`, with stage.html made by stage.py)
 
-The maps are 3,000 files and 550 MB; an artifact holds 512 files and 256 MB, so MAPS OUT/maps BUDGET (MB for the maps, default 238) is met like this. A mountain's own files go into
+The maps are 3,000 files and 550 MB; an artifact holds 512 files and 256 MB, so MAPS OUT/maps BUDGET (MB for the maps; else what the rest of the copy leaves, 238 at most) is met like this. A mountain's own files go into
 one, two squares of its close-up ground (and of the lighter 3D rock) into another, the heights and trees squeezed, and a few lines at the top of stage.html hand them out.
 Packed files are named .wasm only because an artifact won't hand a page a .bin. Left out: the other snow depths, five of the eight hours of light (the nearest hour kept stands in),
 and, farthest from any named jump, cliff or chute first, the full 3D rock of as many squares as it takes: the phones' lighter copy of the same rock (90% of it within 5 inches) stands
@@ -14,7 +14,8 @@ import sys
 import zlib
 
 src, out = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
-BUDGET = float(sys.argv[3]) * 1e6 if len(sys.argv) > 3 else 238e6
+LEFT = 268_435_456 - 2e6 - sum(f.stat().st_size for f in out.parent.rglob("*") if f.is_file())  # what the rest of the copy leaves of the artifact's limit
+BUDGET = float(sys.argv[3]) * 1e6 if len(sys.argv) > 3 else min(238e6, LEFT)
 out.mkdir(parents=True)
 BASE = ("h.bin", "tr.bin", "snow.jpg", "wind.png", "flow.png", "soft.png", "sun.png", "woods.png", "tiles.json", "fine.json", "tint.webp", "lit-cloud.webp")
 LIT = ("lit-10.webp", "lit-12.webp", "lit-15.webp")

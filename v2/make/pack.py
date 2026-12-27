@@ -3,7 +3,6 @@
 An artifact holds 512 files and 256 MB, and the maps' frames for five runs are over a thousand. So frames go twenty to a file, as text, and a few lines in front of
 the page's scripts hand them out again when maps.js asks for a picture. The newest long run's storm track, which the page opens on, goes eight to a file so
 the first ones come quickly. With --newest only the newest long and short run go in, which leaves room for the 3D maps. The live site needs none of this."""
-import base64
 import json
 import pathlib
 import re
@@ -38,6 +37,18 @@ if "--newest" in sys.argv:
     (out / "data" / "runs.json").write_text(json.dumps(runs, separators=(",", ":")))
 where = {}
 (out / "data" / "pack").mkdir()
+
+
+def pack(name, fs):
+    """One file of many, end to end. Named .wasm only because an artifact won't hand a page a .bin."""
+    at = 0
+    with (out / "data" / "pack" / f"{name}.wasm").open("wb") as to:
+        for f in fs:
+            to.write(f.read_bytes())
+            where[f.relative_to(site).as_posix()] = [name, at, f.stat().st_size]
+            at += f.stat().st_size
+
+
 for kind in ("track", "total"):
     groups = {}
     for f in sorted((site / "data" / kind).glob("*.webp")):
@@ -47,18 +58,14 @@ for kind in ("track", "total"):
             continue
         each = 8 if (kind, run, full) == ("track", first, True) else EACH
         for i in range(0, len(fs), each):
-            name = f"{kind}-{run}{'-full' if full else ''}-{i // each}"
-            pack = {f"data/{kind}/{f.name}": base64.b64encode(f.read_bytes()).decode() for f in fs[i : i + each]}
-            (out / "data" / "pack" / f"{name}.json").write_text(json.dumps(pack, separators=(",", ":")))
-            where |= {u: name for u in pack}
+            pack(f"{kind}-{run}{'-full' if full else ''}-{i // each}", fs[i : i + each])
 for d in sorted((site / "data" / "runs").iterdir()):
     if kept and d.name not in kept:
         continue
     for name, fs in ((f"run-{d.name}-track", [d / "track.json"]), (f"run-{d.name}", [f for f in sorted(d.iterdir()) if f.name != "track.json"])):
-        pack = {f"data/runs/{d.name}/{f.name}": base64.b64encode(f.read_bytes()).decode() for f in fs if f.exists()}
-        if pack:
-            (out / "data" / "pack" / f"{name}.json").write_text(json.dumps(pack, separators=(",", ":")))
-            where |= {u: name for u in pack}
+        fs = [f for f in fs if f.exists()]
+        if fs:
+            pack(name, fs)
 (out / "packs.js").write_text(
     "/* Frames packed twelve to a file for the artifact (make/pack.py). */\n(() => {\n  const WHERE = "
     + json.dumps(where, separators=(",", ":"))
@@ -66,10 +73,12 @@ for d in sorted((site / "data" / "runs").iterdir()):
     got = {},
     real = window.fetch.bind(window);
   window.fetch = async (u, o) => {
-    const p = WHERE[u];
-    if (!p) return real(u, o);
-    const all = await (got[p] ||= real(`data/pack/${p}.json`).then((r) => r.json()).catch((e) => (delete got[p], Promise.reject(e))));
-    return new Response(Uint8Array.from(atob(all[u]), (c) => c.charCodeAt(0)), { headers: { "content-type": u.endsWith(".json") ? "application/json" : "image/webp" } });
+    if (!WHERE[u]) return real(u, o);
+    const [p, at, size] = WHERE[u],
+      all = await (got[p] ||= real(`data/pack/${p}.wasm`)
+        .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(Error(`${p}: ${r.status}`))))
+        .catch((e) => (delete got[p], Promise.reject(e))));
+    return new Response(new Uint8Array(all, at, size), { headers: { "content-type": u.endsWith(".json") ? "application/json" : "image/webp" } });
   };
 })();
 """

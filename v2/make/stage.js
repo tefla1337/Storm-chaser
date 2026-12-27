@@ -224,7 +224,7 @@ const STAGE = (() => {
       });
       return best;
     };
-    /* the sharper page draws a line red where it goes over a cliff; it can tell once the fine ground there has loaded */
+    /* the sharper page stripes a line where it goes over a cliff; it can tell once the fine ground there has loaded */
     const cliff = zone || typeof LINES == "undefined" || !LINES.worst ? 0 : Math.max(0, ...all.map(LINES.worst));
     const len = zone || S5.length > 12 ? 0 : reach(null, new Set());
     return { n: r[0], zone, mark: r[2] ? r[2].map((l) => `${MK[l]} ${lvn(l)}`).join(", ") : "", osm: !!r[3], st: R.st?.r[r[0]] || "", when: R.st ? when(R) : "", top: Math.round((hi * FT) / 10) * 10, foot: Math.round((lo * FT) / 10) * 10, len: len ? len * FT : null, steep: zone || !steep ? null : Math.round(steep), sun, cliff };

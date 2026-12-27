@@ -30,7 +30,7 @@ Why it is laid out this way: branch `design/map-and-forecast`, `#proposal`. The 
 - `make/skiday.js` and `plans.py` draw the plans.
 
 **Again on a new forecast, or after a change to the maps:** `v2/make/again.sh WORK MAPS [NEWER]` does all of it, about 3 minutes without a graphics card, and prints every plan. Read them, serve `WORK/app` and look, commit `v2/`. MAPS is folder `maps/` of branch `storm-maps`; NEWER is a folder of map files that aren't there yet.
-For an artifact: `pack.py WORK/site OUT --newest`, then `pack_maps.py WORK/maps-new OUT/maps`. It must stay at 512 files and 268,435,456 bytes; the third number of `pack_maps.py` (238) is what the maps get. The live site needs no packing.
+For an artifact: `pack.py WORK/site OUT --newest`, then `pack_maps.py WORK/maps-new OUT/maps`. An artifact holds 512 files and 268,435,456 bytes: `pack_maps.py` takes what `pack.py` left (so run it second) and gives up the far squares of full 3D rock first. The live site needs no packing.
 
 **Rules it follows.** Closed terrain isn't in a plan, and the page says under the plan what was left out. The list used is always the newest one, also for tomorrow; the live maps use it only on the day itself. Highlands is skied and Snowmass only graded, so Snowmass has no map.
 
