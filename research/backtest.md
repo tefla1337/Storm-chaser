@@ -5727,3 +5727,40 @@ Data, how the posts were read, and both runs' output: `research-data`, `lift-hol
 **What it changes.** Nothing yet. On his yes the redesign sets the word over Alta's and Jackson's inches past NBM, made from just the mornings it stands over. Colorado's card is a separate one: there are no inches there to keep.
 
 **Limits.** These winters were read at both places at least five times before, so this is no fresh proof. Six winters are six counts, and invented forecasts as good as they say also put two or more winters off by a quarter 11 times in 60 at Alta. Alta and Jackson share storms. The American's Alta snow was lifted 1 to 6% past hour 240 for a fault in the saved files. The European changed in May 2026 and no winter here is on the new one; this fall its water against the American's is within 10% of the last three falls'. The European AI isn't in it. 00z runs. Not read: which single morning, or the odds of a big storm, which the 15-day chart gives. Whether Colorado's inches would beat its word on this measure isn't known. Rebuild: `far_utah_wyoming.py` on `research-data` (`our-start/far-inches-and-words.md` is the page), seconds, nothing private.
+
+## More than one word in Colorado's box past the end of NBM (PLAN §70; Dec 27 2026)
+**For Aybars: four details may stand beside the word, at all five mountains.** "Much quieter"; the odds of a 6" morning; a range of inches, from what the five mountains reported after the same word in past winters, scaled to this mountain's own usual; and whether the stretch leans early or late. He asked: "I like the box, and if we can get slightly more detailed, I'd be curious to see if that's possible". Nothing is live: how the app reads waits for his yes.
+
+**The readings (findings), as the rules set out** (rules and code reviewed on another model, revised at df565cc, then read once at that commit). 3,191 stretches at five mountains, 73 ten-day blocks, Nov 24 to Mar 23 over six winters, mornings 10 to 14. Brackets: 95%.
+
+| | What came | Word |
+|---|---|---|
+| **1. "Much quieter"** | 28% of the usual after it (286 stretches), 64% after a plain "quieter"; with each winter's level taken out the plain one brought 2.25 times as much (1.74 to 3.00) | "Worth a stronger word" |
+| **2. The odds of a 6" morning** | After "snowier" 58%, after "about usual" 40%, after "quieter" 20%; any time 39%. Inside each winter 2.80 times as often after "snowier" as after "quieter" (2.05 to 3.84). Made from the other winters, the odds said missed by 8% less, squared, than always saying the any-time odds (4 to 12) | "Say the odds" |
+| **3. The range** | It holds 57%: 53, 54 and 68% after the three words, "quieter" last; 23% over it, 19% under. It costs 11% less than the any-time range (6 to 15) | "Say the range" |
+| **4. Early or late** | Early snow over late, each of its usual: 1.44 after "leans early" (643), 0.40 after "leans late" (658), 3.58 times (2.53 to 5.32) | "Say early or late" |
+
+None is left out at any mountain, and on mornings 11 to 14, which the box covers when NBM ends on the 10th, all four point the same way with nearly the same numbers (2.31, 3.00, 9%, 3.21; the range holds 61%, and 77% after "quieter").
+
+**Winter by winter, the five together**
+
+| | 2020-21 | 2021-22 | 2022-23 | 2023-24 | 2024-25 | 2025-26 |
+|---|---|---|---|---|---|---|
+| Plain "quieter" over "much quieter" | 2.90 | 1.62 | no case | 1.26 | 1.47 | 4.29 |
+| A 6" morning after "snowier" / "quieter" | 51 / 35% | 57 / 12% | 57 / 43% | 67 / 25% | 62 / 24% | 49 / 10% |
+| Over the range / inside / under | 30 / 58 / 12% | 17 / 65 / 17% | 27 / 57 / 16% | 32 / 61 / 7% | 28 / 53 / 19% | 9 / 52 / 39% |
+| Early or late | 2.39 | 8.91 | 1.99 | 4.77 | 2.47 | 5.38 |
+
+- **A whole winter still leans, less than the inches did.** His worry was a correction that adds error in a new direction. In dry 2025-26 39% of stretches came in under the range and 9% over; in 2023-24 7 and 32%. The line was half on one side, and no winter crossed it.
+- **2022-23 is the weak winter again:** "quieter" stretches had a 6" morning 43% of the time, against 57% after "snowier".
+- **Early or late is the clearest of the four.** The early mornings did better than the late ones, each against its usual, 61% of the time after "leans early", 19% after "leans late", 42% always. It is said on four runs in ten.
+- **Winter Park is the weakest on the 6" morning:** 1.65 times as often after "snowier", where the other four are 2.80 to 6.33. After "quieter" one came 31% of the time and the odds said 23%; at A-Basin it was 6 against 12%, at Steamboat 19 against 26%. On mornings 11 to 14: 25 against 19%, 7 against 9%, 13 against 21%.
+- **After "quieter" the range starts at nothing.** At least a quarter of those stretches brought next to no snow, so its low end is 0" and it holds more than half.
+- **"Much snowier"** (no reading, as six winters could not have shown it): 176% of the usual, against 135% after a plain "snowier", 1.22 times (1.07 to 1.38); at Copper 1.00. It stays out.
+- The gauges, in water, had said the same: 1.77, 3.38, 9% and 2.91.
+
+**Tried on a real run, 00z 12/27.** January 7 to 10 are "quieter than usual" at all five, none "much" (0.52 to 0.70), and none leans (0.07 to 0.33 toward the 7th and 8th; 0.4 is the line). The box then reads 0 to 7" at Steamboat, 0 to 6" at Winter Park, 0 to 4" at Copper and A-Basin, 0 to 5" for Highlands (Snowmass's reports), with a 6" morning 2, 2, 1, 1 and 2 times in 10, against 4, 4, 3, 2 and 4 any time. On the test copy a phone's box has the word and the inches; the odds and the lean are a tap away.
+
+**What it changes.** Nothing yet. On his yes `pipeline/app_far.py` adds the four to its file from the numbers in `detail.md`, and the redesign draws them. One change from section 70's sentences: the odds are written "4 in 10" and not "1 in N", since 1 in 2 or 1 in 3 is well off for 43 and 38%, and the range's share is out of ten as well.
+
+**Limits.** The third look at the same six winters of reports, so no fresh proof; it can't be had before this winter's are in. The five mountains share storms. The odds count one 6" morning and three alike. Snowmass stands in for Highlands. The range and the odds are the five mountains' together, scaled to each one's usual snow and usual odds, so they are not one mountain's own record. After "much quieter" the box shows the range and the odds of all "quieter" runs; both are likely high for it, and neither was measured. The European is new since May 2026. Rebuild: `far_detail.py` with `colorado-chart/` on `research-data` (`detail.md`, `detail-gauges.md`), seconds; it needs the private reports.
