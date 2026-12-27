@@ -25,7 +25,7 @@ HILLS = {"winterpark": ("0CO", ("CABTP",), 0.92, 0), "copper": ("CCU", ("CABP6",
          "snowmass": ("CAALP", ("CABRN", "CAELK"), 0.45, 0), "highlands": ("CAHPK", ("CALOG",), 0.60, 0), "steamboat": ("STORM", (), 0.70, 45)}
 ARMS = ("page", "hrrr", "look", "station", "rule", "side only", "speed only", "no check", "rule on look")
 WET, BIG, WINDY = 0.02, 1.0, 12                # the page's: an hour with snow, a storm, an hour that moves snow
-SOON, FEWEST, BENT = 30, 40, 45                # the vane check: days back, hours it needs, degrees off
+SOON, FEWEST, BENT, STUCK = 30, 40, 45, 12     # the vane check: days back, hours it needs, degrees off; and hours in a row at one same direction
 
 
 def blend(xs):
@@ -86,10 +86,23 @@ def readings(folder):
     return {k: v for n in ("stations", "stations3", "second") for k, v in w.stations(folder / f"{n}.csv.gz").items()}
 
 
+def stuck(hours):
+    """The hours of a run of STUCK or more, one after the other, with one same direction while the wind blows."""
+    out, run = set(), []
+    for h in [*sorted(hours), None]:
+        if run and (h is None or h - run[-1] != H or hours[h]["dir"] != hours[run[-1]]["dir"]):
+            out |= set(run) if len(run) >= STUCK else set()
+            run = []
+        if h and hours[h]["dir"] is not None and hours[h]["mph"]:
+            run.append(h)
+    return out
+
+
 def usable(hours, last, every_zero=False):
-    """{hour: (mph, degrees or None)} as known at `last`: the ice rule sees nothing later."""
+    """{hour: (mph, degrees or None)} as known at `last`: the ice rule and the stuck vane see nothing later. A calm hour has no side."""
     held = {last - n * H: hours[last - n * H] for n in range(48) if last - n * H in hours}
-    return {t: (x["mph"], x["dir"]) for t, x in w.clean(held, every_zero).items()}
+    bad = stuck(held)
+    return {t: (x["mph"], x["dir"] if x["mph"] and t not in bad else None) for t, x in w.clean(held, every_zero).items()}
 
 
 def bent(all_nights, seen, day):
@@ -103,13 +116,13 @@ def storms(folder, every_zero=False, swap=None):
     """{mountain: {storm day: [hour with snow]}}: every arm's wind in each, what the second stations had ("at"), and whether the station was usable. swap: made-up stations, {id: {hour: {"mph", "dir"}}}."""
     fc, rows, out, trips = nights(folder), readings(folder), {}, {}
     hourly = {s: ended(rows[s]) for v in HILLS.values() for s in (v[0], *v[1])} | (swap or {})
-    truth = {s: w.clean(hourly[s], every_zero) for v in HILLS.values() for s in v[1]}
+    truth = {s: {t: x for t, x in w.clean(hourly[s], every_zero).items() if t not in bad} for v in HILLS.values() for s in v[1] for bad in [stuck(hourly[s])]}
     for k, (s, seconds, _, _) in HILLS.items():
         whole = {t: (x["mph"], x["dir"]) for t, x in w.clean(hourly[s], every_zero).items()}
         for d, night in fc[k].items():
             if sum(q["snow"] for q in night) < BIG:
                 continue
-            have, off = usable(hourly[s], night[-1]["t"], every_zero), bent(fc[k], whole, d)
+            have, off = usable(hourly[s], night[-1]["t"] - H, every_zero), bent(fc[k], whole, d)
             trip = off is not None and abs(off) > BENT
             if trip:
                 trips.setdefault((k, winter(d), d.month), []).append(round(off))
@@ -117,6 +130,8 @@ def storms(folder, every_zero=False, swap=None):
             for q in night:
                 if q["snow"] < WET:
                     continue
+                if q["t"] == night[-1]["t"]:                  # neither its reading nor its analysis is on the page yet
+                    q = q | {"look": q["look"] and q["hrrr"]}
                 x, fill = have.get(q["t"]), q["look"] or q["hrrr"]
                 put = lambda f, check=True: f if not x else (x[0], f[1] if x[1] is None or check and trip else x[1])  # noqa: B023, E731
                 q = q | {"station": x if x and x[1] is not None else None, "rule": put(q["hrrr"]), "no check": put(q["hrrr"], False), "rule on look": put(fill)}
@@ -222,9 +237,9 @@ def verdict(hrs, new, old, areas):
     side = "Better" if a - b >= 0.05 and p >= 0.9 else "No use" if high < 0.05 else "Not settled"
     c, d, less, lo, hi = against(misses(hrs, new), misses(hrs, old))
     speed = "Better" if c <= 0.9 * d and less <= 0.1 else "Worse" if c > d and less >= 0.9 else "No use" if lo > -0.1 * d else "Not settled"
-    e, f, *_ = against(picks(hrs, new, areas), picks(hrs, old, areas))
+    e, f, _, lo2, hi2 = against(picks(hrs, new, areas), picks(hrs, old, areas))
     return (side, speed, e >= f), (f"{new} against {old}: side right {a:.1%} against {b:.1%} ({100 * low:+.1f} to {100 * high:+.1f} points, higher in {p:.0%}): {side}; "
-                                   f"miss {c:.2f} against {d:.2f} mph ({lo:+.2f} to {hi:+.2f}): {speed}; first pick a loaded one {e:.0%} against {f:.0%} of {len(picks(hrs, new, areas))} nights")
+                                   f"miss {c:.2f} against {d:.2f} mph ({lo:+.2f} to {hi:+.2f}): {speed}; first pick a loaded one {e:.0%} against {f:.0%} of {len(picks(hrs, new, areas))} nights ({100 * lo2:+.0f} to {100 * hi2:+.0f} points)")
 
 
 def answer(hrs, areas, show=print):
@@ -249,7 +264,7 @@ def answer(hrs, areas, show=print):
             new, old, p, low, high = against(part(x, arm), part(x, "hrrr"))
             out_ += [k] if (new > old and p >= 0.9 if part is misses else new < old and high < 0) else []
     show(f"  PUT FORWARD: {first}" + (f"; not at {', '.join(out_)}, where it is worse" if out_ and first != "nothing" else "") + "".join(f"; {k} left out, {v} hours" for k, v in n.items() if v < 100))
-    return first, tuple(out_), {q: v for q, v in out.items()}
+    return first, tuple(out_), out
 
 
 def turned(got):
@@ -277,10 +292,12 @@ def beside(got, trips, areas):
             both = [q for q in x if q[2]["station"] and q[2]["look"]]
             print(f"  {k} at {h}, {len(x)} hours: side right " + ", ".join(f"{a} {rate(s, s):.0%}" for a in ARMS if (s := sides(x, a))) + f" of {sum(b for _, b in sides(x, 'hrrr').values())}; miss "
                   + ", ".join(f"{a} {rate(s, s):.1f}" for a in ARMS if (s := misses(x, a))) + "; where all are in hand " + ", ".join(f"{a} {rate(s, s):.0%}" for a in ("page", "hrrr", "look", "station") if (s := sides(both, a))))
+            if not n:
+                print("     first pick a loaded one: " + ", ".join(f"{a} {rate(s, s):.0%}" for a in ("hrrr", "look", "rule") if (s := picks(x, a, areas))) + f" of {len(picks(x, 'hrrr', areas))} nights")
             off = lambda a: st.median((q[a][1] - q["was"][1] + 180) % 360 - 180 for _, _, q in x if q["was"][0] >= 10 and q[a])  # noqa: B023, E731
             fix = {a: off(a) for a in ("hrrr", "look", "station")}
             y = [(m, d, q | {a: (q[a][0], (q[a][1] - v) % 360) if q[a] else None for a, v in fix.items()}) for m, d, q in x]
-            print(f"     standing off it by (median) " + ", ".join(f"{a} {v:+.0f}" for a, v in fix.items()) + "; with that taken out, right " + ", ".join(f"{a} {rate(s, s):.0%}" for a in fix if (s := sides(y, a))))
+            print("     standing off it by (median) " + ", ".join(f"{a} {v:+.0f}" for a, v in fix.items()) + "; with that taken out, right " + ", ".join(f"{a} {rate(s, s):.0%}" for a in fix if (s := sides(y, a))))
     for y in w.WINTERS:
         x = [q for q in hrs if winter(q[1]) == y]
         print(f"  {y}: side right " + ", ".join(f"{a} {rate(s, s):.0%}" for a in ("hrrr", "look", "rule") if (s := sides(x, a))) + f" of {sum(b for _, b in sides(x, 'hrrr').values())}")
@@ -288,9 +305,9 @@ def beside(got, trips, areas):
     print("  the vane check spoke: " + ("; ".join(f"{k} {y}-{m:02d}, {len(v)} nights, {st.median(v):+.0f}" for (k, y, m), v in sorted(trips.items())) or "never"))
     for k, days in got.items():
         x = [q for v in days.values() for q in v]
-        gone, slow = [q for q in x if not q["station"]], [q for q in x if q["station"] and q["page"][0] >= 15 and q["station"][0] < q["page"][0] / 3]
-        bare = sum(all(q["station"] is None for q in v) for v in days.values())
-        print(f"  {k}: usable in {1 - len(gone) / len(x):.0%} of {len(x)} hours with snow, never on {bare} of {len(days)} nights; the page's wind when it is {st.mean(q['page'][0] for q in x if q['station']):.0f} mph, when not "
+        gone, slow = [q for q in x if q["rule"] == q["hrrr"]], [q for q in x if q["station"] and q["page"][0] >= 15 and q["station"][0] < q["page"][0] / 3]
+        bare = sum(all(q["rule"] == q["hrrr"] for q in v) for v in days.values())
+        print(f"  {k}: usable in {1 - len(gone) / len(x):.0%} of {len(x)} hours with snow, never on {bare} of {len(days)} nights; the page's wind when it is {st.mean(q['page'][0] for q in x if q['rule'] != q['hrrr']):.0f} mph, when not "
               + (f"{st.mean(q['page'][0] for q in gone):.0f}" if gone else "-") + f"; under a third of the page's 15+ mph in {len(slow)} hours"
               + (f", the second station then {st.mean(q['at'][HILLS[k][1][0]][0] for q in slow if HILLS[k][1][0] in q['at']):.0f} on {sum(HILLS[k][1][0] in q['at'] for q in slow)}" if HILLS[k][1] and any(HILLS[k][1][0] in q["at"] for q in slow) else ""))
         a = [(scores(mix(v, lambda q: q["page"]), areas[k]["areas"]), scores(mix(v, lambda q: q["rule"]), areas[k]["areas"])) for v in days.values()]
@@ -306,7 +323,7 @@ def read(folder, areas):
     first = answer(graded(got), areas)
     print("With every 0 dropped")
     again = answer(graded(storms(folder, True)[0]), areas, lambda *_: None)
-    print("  the same" if first == again else f"  NOT the same, so Not settled where they differ: {again}")
+    print("  the same" if first[:2] == again[:2] else f"  NOT the same, so Not settled: {again}")
     print("Printed beside")
     beside(got, trips, areas)
 
