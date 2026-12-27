@@ -20,7 +20,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import past_storms as past  # noqa: E402
 
 D1, W = past.D1, past.ski.winter
-SOUTH, BANDS = 37.5, (0, 32.5, 37.5, 42.5, 90)
+SOUTH, BANDS = 34, (0, 31, 34, 39, 90)
 IN = (past.LATS >= 27.5) & (past.LATS <= 50), (past.LONS >= -120) & (past.LONS <= -105)
 NCEP = "https://downloads.psl.noaa.gov/Datasets/ncep.reanalysis/pressure/hgt.{}.nc"
 
@@ -39,7 +39,10 @@ def spin(z):
 
 def center(z):
     """(latitude, longitude, which of the maps, spin) of the most spin over Utah's longitudes on a run of maps."""
-    v = spin(np.asarray(z, float))
+    x = spin(np.asarray(z, float))
+    v = np.full(x.shape, np.nan)
+    ny, nx = x.shape[1:]
+    v[:, 1:-1, 1:-1] = sum(x[:, 1 + a:ny - 1 + a, 1 + b:nx - 1 + b] for a in (-1, 0, 1) for b in (-1, 0, 1)) / 9          # single points are noisy at the south edge
     box = v[(slice(None), *np.ix_(*IN))]
     k, i, j = np.unravel_index(np.nanargmax(box), box.shape)
     i, j = np.flatnonzero(IN[0])[i], np.flatnonzero(IN[1])[j]
