@@ -20,7 +20,8 @@ import top_wind_winters as w
 from storm_map_wind import HILLS, toward, turn
 from top_wind_winters import H, redraws, spells, winter
 
-import app_wind as aw
+# the page's speed factor and southwest turn when this was read, Dec 26 2026; app_wind.py may move on
+BY = {"winterpark": (0.92, 0), "copper": (0.81, 45), "abasin": (0.87, 0), "steamboat": (0.70, 45), "snowmass": (0.45, 0), "highlands": (0.60, 0)}
 
 BIG, CALM = 60, 8                 # a turn: degrees between the mean winds of the 3 hours before and after, and the least mph of each
 NEAR_BIG, NEAR_CALM = 40, 5       # what is enough on the other side to have had it
@@ -80,9 +81,9 @@ def load(folder, every_zero=False):
         seen = {h: (x["mph"], x["dir"]) for h, x in w.clean(w.hourly(rows[s]), every_zero).items() if x["dir"] is not None}
         wind, snow = fc.get(k + "-wind", fc[k + "-top"]), fc[k + "-top"]
         days = wind.keys() & snow.keys()
-        out[k] = s, seen, {d: {h: (a * aw.TOPS[k]["by"], b) for h, (a, b, _) in wind[d].items()} for d in days}, {
+        out[k] = s, seen, {d: {h: (a * BY[k][0], b) for h, (a, b, _) in wind[d].items()} for d in days}, {
             d for d in days if sum(x[2] for x in snow[d].values()) >= 1}, {
-            d: {h: (b - aw.TOPS[k].get("turn", 0)) % 360 if 203 <= b <= 247 and snow[d][h][2] >= 0.02 else b for h, (_, b, _) in wind[d].items()} for d in days}
+            d: {h: (b - BY[k][1]) % 360 if 203 <= b <= 247 and snow[d][h][2] >= 0.02 else b for h, (_, b, _) in wind[d].items()} for d in days}
     return out
 
 

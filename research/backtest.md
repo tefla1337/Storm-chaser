@@ -5138,18 +5138,18 @@ Dropping every calm hour as iced changes no verdict. Snowbird read at Hidden Pea
 
 ## Does HRRR turn the wind early or late at the Colorado mountains? (PLAN §57; Dec 26 2026)
 
-**What it means for Aybars's ski days: a front's wind change is on time when the forecast has it, but more often than not the forecast leaves it out.** At the six Colorado mountains HRRR was early as often as late, so there is no hour to correct. It had only 41% of the real turns within three hours. So when the storm maps show one steady wind and a front is due, the snow after the front may have landed on another side of the mountain than the map says. No forecast, call or snow number changes. **It grades the wind at one station on top, not where the snow lands.**
+**What it means for Aybars's ski days: when the forecast has a wind change it is on time, but many of the changes measured on top are weak or missing in it.** At the six Colorado mountains HRRR was early as often as late, so there is no hour to correct. It had 41% of the swings a station on top measured within three hours, and a little over half (41 of 74) of those two or more mountains had, the ones most like a front. So a steady wind on the storm maps can hide a front, and the snow after it may lie on another side of the mountain than the map says. No forecast, call or snow number changes. **It grades the wind at one station on top, not where the snow lands.**
 
-Rules and code reviewed before any reading (657ed95e, 942815b7; the reviewer's points fixed in 34622eee), read once. A turn is a change of 60 degrees or more between one three hours and the next, at 8 mph or more, on storm days (1"+ in HRRR's own snow), December to March, 2020-21 to 2025-26. Forecast: HRRR's evening run, 4 to 20 hours ahead. Turns came on 186 of the 1,202 storm days with readings, mountains counted apart.
+Rules and code reviewed before any reading (657ed95c, 942815b7; the reviewer's points fixed in 34622eee), read once. A turn is a change of 60 degrees or more between one three hours and the next, at 8 mph or more, on storm days (1"+ in HRRR's own snow), December to March, 2020-21 to 2025-26. Forecast: HRRR's evening run, 4 to 20 hours ahead. Turns came on 186 of the 1,202 storm days with readings, mountains counted apart.
 
 | On storm days | 90% range | By luck | Verdict |
 |---|---|---|---|
-| HRRR's turns come 0.1 hours late on average (91 turns, 47 spells) | 0.3 early to 0.5 late | 0.1 early | **No lean seen** |
+| HRRR's turns come 0.1 hours late on average (91 turns, 47 spells; weighted as in §57) | 0.3 early to 0.5 late | 0.1 early | **No lean seen** |
 | Of those, 86% are within 3 hours | 79 to 92% | | **The page's "about three hours" holds** |
 | Of the real turns, HRRR had 41% within 3 hours (140 turns) | 34 to 49% | 6% | **Fewer than two in three** |
-| Of the turns HRRR shows, 71% came within 3 hours (45 turns) | 60 to 83% | 12% | **Not settled** |
+| Of the turns HRRR shows, 71% came within 3 hours (45 turns) | 59.5 to 83% | 12% | **Not settled** |
 
-Dropping every calm hour as iced changes no verdict. 37 of the 91 were early, 36 late, 18 on the hour. The second way, with no turns paired, agrees: on those days the page's side is right most often read on the hour (79.5%), 79.0% an hour later, 77.9% an hour sooner. The two bars on question 1 allow for a lean of up to two hours or more, since HRRR has so few of the turns (PLAN §57); the flat counts and the second way make one that big unlikely.
+Dropping every calm hour as iced changes no verdict. 37 of the 91 were early, 36 late, 18 on the hour. The second way, with no turns paired, agrees: on those days the page's side is right most often read on the hour (79.5%), 79.0% an hour later, 77.9% an hour sooner. "No lean seen" by itself rules out only a lean of about two hours or more, since HRRR has so few of the turns (PLAN §57).
 
 **Printed beside, deciding nothing.** Real turns had within 3 hours:
 
@@ -5157,17 +5157,19 @@ Dropping every calm hour as iced changes no verdict. 37 of the 91 were early, 36
 |---|---|---|---|---|---|
 | 16 of 33 | 8 of 18 | 15 of 36 | 12 of 42 | 3 of 6 | 4 of 5 |
 
-Clockwise turns, the way a cold front's wind usually goes: 49 of 101; the others 9 of 39. All days, storm or not: 32% of 313, 0.2 hours late, 86% within 3 hours. Leaving any one mountain out keeps the average between 0.1 early and 0.3 late. Winters run from 2.4 early (6 turns) to 1.2 late (14).
+Clockwise turns, the way a cold front's wind usually goes: 49 of 101; the others 9 of 39. All days, storm or not: 32% of 313, 0.2 hours late, 86% within 3 hours. Leaving any one mountain out keeps the average between 0.1 early and 0.3 late. Winters run from 2.4 early (6 turns) to 1.2 late (14). In the latest one HRRR had 1 of 12 real turns within 3 hours; in the others 7 to 20, of 18 to 37.
 
 **Looked at afterwards, so descriptions (`turn_timing.py after`)**
-- **Turns that more than one mountain had are the ones HRRR knows better:** 41 of 74, against 17 of 66 that only one station had. Some of the second kind will be a ridge's own doing, which no 2-mile model draws.
+- **Turns that more than one mountain had are the ones HRRR knows better:** 41 of 74, against 17 of 66 that only one station had. Some of the second kind may be a ridge's own doing.
+- **The bar matters (the reviewer's look).** Counting a swing of 30 degrees in HRRR as having the turn, not 40, gives 54%; 20 degrees at any speed gives 74%, with 22% by luck; the full 60 gives 11%. So the forecast often leans the right way and swings too little.
+- **Nearby stations miss them too (the reviewer's look).** The Berthoud Pass station about 2 km from Winter Park's had 16 of 31 of its turns, HRRR 15; Loveland Pass had 16 of 36 of A-Basin's, HRRR 15. Copper's neighbors had 12 of 13 and 13 of 16, HRRR about half.
 - **It is not only light wind:** 24 of 61 at 8 to 12 mph, 27 of 62 at 12 to 18, 7 of 17 above.
 - **When it leaves one out it mostly has a smaller swing or none:** under 20 degrees in 36 of 82, 20 to 40 in 38.
 - **What it does to the map:** in the three hours after a turn the page's side was right in 112 of 143 hours when HRRR had the turn, 118 of 191 when it didn't. Over the whole storm day it is right in 80% of hours with a turn and 91% without.
 
-**By the rules, put forward to Aybars** (the maps' "About" text, `storm-maps`): "A change of wind can come about three hours earlier or later than shown" gets one more sentence: "And it can be missing: when the wind on top of a Colorado mountain swung 60 degrees or more in a storm, HRRR had shown it within three hours less than half the time."
+**By the rules, put forward to Aybars** (the maps' "About" text, `storm-maps`): "A change of wind can come about three hours earlier or later than shown" gets one more sentence: "And it can be missing: when the wind at a weather station on top of a Colorado mountain swung 60 degrees or more in a storm, the forecast from the evening before showed a clear swing within three hours less than half the time."
 
-**Limits.** One run a day; the page also has fresher ones, which may have more of the turns. A partner may be weaker than the turn itself (40 degrees, 5 mph), and a few are luck, so 41% is if anything kind. HRRR picks the storm days. Alta, Snowbird and Jackson were read every second hour only and are not in here.
+**Limits.** One run a day; the page also has fresher ones, which may have more of the turns. The 41% rests on a chosen bar (40 degrees, 5 mph), and a turn at one station can be its own ridge's doing, which counts as a miss here. HRRR picks the storm days. Alta, Snowbird and Jackson were read every second hour only and are not in here.
 
 ## Past storms on each version of our method (PLAN §51; Dec 26 2026)
 
