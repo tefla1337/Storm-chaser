@@ -866,6 +866,8 @@ button.farsay::after { content: ""; flex: none; width: 7px; height: 7px; margin-
 .farover .farsay:focus-visible { position: relative; z-index: 1; }
 .farover .farsay { box-shadow: none; gap: 6px; border-radius: 0; }
 .farover .farsay b { font-size: 15px; }
+.farsay small { font: 500 14px/1.05 var(--face); white-space: nowrap; }
+.farsay b small::before { content: ", "; margin-left: -.25em; }
 .mkey .wide i.farsay { flex: none; width: 58px; }
 .mkey .wide i.farsay b { font-size: 15px; }
 .farwhy { grid-column: 2 / -1; background: var(--bg); border-radius: 3px; padding: 16px 20px 18px; margin: 0 0 8px; }
@@ -887,6 +889,8 @@ button.farsay::after { content: ""; flex: none; width: 7px; height: 7px; margin-
   .farsay b { font-size: 15px; }
   .farover .farsay { min-height: 0; gap: 4px; }
   .farover .farsay b { font-size: 13px; }
+  .farsay b small { display: block; font-size: 13px; margin-top: 2px; }
+  .farsay b small::before { content: none; }
   .farwhy { grid-column: 1 / -1; padding: 14px 14px 16px; }
   .farwhy > div { grid-template-columns: minmax(0, 1fr); }
 }

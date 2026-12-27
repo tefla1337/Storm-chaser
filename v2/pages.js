@@ -158,8 +158,8 @@ function matrix() {
       /* each ensemble in inches beside the average (Aybars, Dec 27 2026): at Alta and Jackson the two that the boxes above are the middle of, in Colorado its share of its own usual snow, put on the mountain's average */
       by = f.by ? Object.entries(f.by).map(([m, v]) => [m, v * f.avg]) : PLUME.MIX.map((m) => [m, xs.reduce((t, x) => t + (PLUME.over(PLUME.runs[0], x.d, x.d), PLUME.mid(m, PLUME.runs[0], c)), 0)]),
       inches = (v) => (v < 0.75 ? "under 1" : g(Math.round(v))) + '"',
-      why = f.why ? [f.avg ? f.why[0].replace(/^[^.]*\.\s*/, "") : f.why[0], ...f.why.slice(1)].filter(Boolean) : [came, "Inches this far out, added up over a whole winter, have run as much as two thirds too high or a third too low."].filter(Boolean), // the bars say the first sentence, in inches
-      tap = (cls, style = "") => `<button type="button" class="${cls} ${f.word === "about usual" ? "" : f.word}"${style} aria-expanded="false" aria-controls="${id}"><b>${say}</b></button>`,
+      why = f.why ? [f.avg ? f.why[0].replace(/^[^.]*\.\s*/, "") : f.why[0], ...f.why.slice(1)].filter(Boolean) : [f.leans && f.leans.replace(/^The snow leans/, "Against what is usual for those dates, the snow leans"), came, "Inches this far out, added up over a whole winter, have run as much as two thirds too high or a third too low."].filter(Boolean), // the bars say the first sentence, in inches
+      tap = (cls, style = "") => `<button type="button" class="${cls} ${f.word === "about usual" ? "" : f.word}"${style} aria-expanded="false" aria-controls="${id}"><b>${say}${f.lean ? ` <small>leans ${f.lean}</small>` : ""}</b></button>`, // which part of these mornings does better against its own usual, at Alta and Jackson (Aybars, Dec 27 2026)
       span = `grid-column:span ${xs.length}`,
       top = Math.max(f.avg, ...by.map(([, v]) => v)),
       bar = ([m, v], i) => `<dt>${m}</dt><dd${i ? "" : ' class="avg"'}><i style="width:${(v / top) * 78}%"></i><b>${inches(v)}</b></dd>`,
