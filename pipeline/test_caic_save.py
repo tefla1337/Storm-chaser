@@ -35,10 +35,17 @@ assert fails(PAGE, "FWAB") and fails("") and fails("<html>moved</html>")
 assert fails(PAGE.replace("WRF  2.0 km", "WRF  4.0 km")) and fails(PAGE.replace("263611200", "263611300"))
 assert fails(PAGE.replace("263611200", "264001200"))                                # day 400
 assert fails(PAGE.replace("263611200", "263611800"))                                # rows that don't start with the run
-assert fails(PAGE.replace("MST        MST", "MDT        MDT")) and fails(PAGE.replace("NCPCP CNPCP", "CNPCP NCPCP"))
+assert fails(PAGE.replace("MST        MST", "MDT        MDT")) and fails(PAGE.replace("MST        MST", "UTC        UTC")) and fails(PAGE.replace("NCPCP CNPCP", "CNPCP NCPCP"))
 assert fails(PAGE.replace(row + "\n", "")) and fails(PAGE.replace("TOTAL SNOW:", "SNOW:"))
 assert fails(PAGE.replace(row, row.replace("0.00  0.00", " ***  0.00"))) and fails(PAGE.replace(row, row.replace("0.00  0.00", "-0.10  0.00")))
 assert not fails(PAGE.replace(row, row.replace("CLEAR   ", "LT SNOW ")))            # a two-word weather moves nothing
+
+
+summer = PAGE.replace("MST        MST", "MDT        MDT")
+for i in reversed(range(85)):                                                       # a page on daylight time: every stamp an hour later
+    t = run + dt.timedelta(hours=i)
+    summer = summer.replace(f"\n{t - dt.timedelta(hours=7):%m/%d/%Y %H:%M}", f"\n{t - dt.timedelta(hours=6):%m/%d/%Y %H:%M}")
+assert cs.parse(summer, "COPPERMTN") == (run, about, rows)
 
 
 def page(site, stamp="2026122712"):
@@ -86,11 +93,11 @@ with tempfile.TemporaryDirectory() as tmp:
     assert len(saved) == 85 and saved[80]["snow_in"] == "0.1"
     # nothing is asked until the 18z run could be up, 13 h after the 12z one started
     assert go(Site(all="2026122712"), "2026-12-28 00:59") == ((0, 0, []), [])
-    # then one page, and only one, while the old run is still there
-    assert go(Site(all="2026122712"), "2026-12-28 01:00") == ((0, 1, []), ["STEAMBOAT"])
-    # a new run that is up for three mountains: the fourth still shows the old one, so the check stops there
+    # then two pages, and only two, while the old run is still there
+    assert go(Site(all="2026122712"), "2026-12-28 01:00") == ((0, 2, []), cs.SITES[:2])
+    # a new run that is up for three mountains: the other two show the old one and are not saved again
     half = Site(all="2026122718", COPPERMTN="2026122712", AHIGHLANDS="2026122712")
-    assert go(half, "2026-12-28 02:00") == ((3, 4, []), cs.SITES[:4])
+    assert go(half, "2026-12-28 02:00") == ((3, 5, []), cs.SITES)
     # the ones it lacks go first, and soon; nothing else is asked
     assert go(Site(all="2026122718"), "2026-12-28 03:00") == ((2, 2, []), ["COPPERMTN", "AHIGHLANDS"])
     assert go(Site(all="2026122718"), "2026-12-28 04:00") == ((0, 0, []), [])
@@ -99,10 +106,18 @@ with tempfile.TemporaryDirectory() as tmp:
     (done, n, wrong), asked = go(bad, "2026-12-28 09:00")
     assert (done, n) == (3, 5) and [w.split(":")[0] for w in wrong] == ["WINTERPARK", "FWAB"]
     assert (tmp / "caic/unread/FWAB.txt").read_text() == "<html>\nmoved" and not (tmp / "caic/2026122800/FWAB.csv").exists()
+    # the two are asked for again, but not once the run is 12 h old
+    assert go(Site(all="2026122718"), "2026-12-28 11:59")[1] == ["WINTERPARK", "FWAB"] and not go(Site(all="2026122800"), "2026-12-28 12:00")[1]
     # a run lost altogether doesn't stop the next: the two mountains just skip it
     assert go(Site(all="2026122812"), "2026-12-28 21:00")[0] == (5, 5, [])
     runs = [(r["run_utc"], r["site"]) for r in csv.DictReader(log.open())]
     assert len(runs) == len(set(runs)) == 18 and log.read_text().count("run_utc") == 1
+    # one mountain stuck on an old run, the first asked or a later one, never stops the others
+    for stuck, at, run_up in (("STEAMBOAT", "2026-12-29 02:00", "2026122818"), ("FWAB", "2026-12-29 09:00", "2026122900")):
+        assert go(Site(**{"all": run_up, stuck: "2026122812"}), at)[0] == (4, 5, []), stuck
+    # the server down: two tries, no more
+    (done, n, wrong), asked = go(Site(all=OSError("refused")), "2026-12-29 15:00")
+    assert (done, n, len(wrong)) == (0, 2, 2)
     # over after its last day
     assert go(Site(all="2027050100"), "2027-04-30 23:59")[1] and not go(Site(all="2027050106"), "2027-05-01 14:00")[1]
 

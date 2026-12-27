@@ -4734,7 +4734,7 @@ drew a snow hole over Summit and Grand counties that didn't happen. §§6, 10 an
 **Members, inches over the report's own 24 h.** **C** = the center's snow column (its water at 15:1 at most, 10:1 near freezing, by the 2016 paper) summed over the hours, times the run's printed total over the sum of its 84 hours, which gives back what hourly rounding dropped; 0 if the hours sum to 0.
 **N** = NBM's snow, **H** = HRRR's, both at the resort's point (`research/hrrr_points.json`, `R-`). C is read where the center draws it: 0.5 miles from our point at Steamboat, 0.4 at A-Basin, 0.7 at Copper. **Averages, plain, never fitted:** CN = (C + N) / 2, HN = (H + N) / 2, CHN = the three.
 
-**Mornings.** Reports from Dec 29 2026 (the next morning) and Dec 31 (the third) to Apr 30 2027 at the three Colorado stakes with a confirmed 5 am clock: Steamboat's summit, A-Basin, Copper. Winter Park is a description until its clock is confirmed; Aspen Highlands too, set beside Snowmass's report.
+**Mornings.** Reports from Dec 29 2026 (the next morning) and Dec 31 (the third) to Apr 30 2027 at the three Colorado stakes scored on a 5 am clock (`obs.json` `report_mt`): Steamboat's summit, A-Basin, Copper (its hour is Aybars's word, not the resort's). Winter Park is a description until it has one; Aspen Highlands too, set beside Snowmass's report.
 Rows where every member of the table and a counted report exist, and at least one member says 3"+. Chosen by forecast, never by what fell.
 
 | Table | Run, the same for every member | Hours | Members |
@@ -4742,9 +4742,9 @@ Rows where every member of the table and a counted report exist, and at least on
 | **The third day out** | 12z, two mornings before the 24 h begin | 48 to 72 | C, N |
 | **The next morning** | 12z, as the 24 h begin | 0 to 24 | C, N, H |
 
-In daylight time the 24 h run 6 am to 6 am MDT for every member, an hour after the report's: NBM's third day comes in 6-hour blocks. NBM and HRRR stay in NOAA's archive and are fetched then. **C's run is up about 1:30 pm, NBM's by late morning:** so "the next morning" speaks for the afternoon update only.
+In daylight time the 24 h run 6 am to 6 am MDT for every member, an hour after the report's: NBM's third day comes in 6-hour blocks. NBM and HRRR stay in NOAA's archive and are fetched then. **C's run is up about 1:30 pm (2:30 in daylight time), NBM's by late morning:** so "the next morning" speaks for the afternoon update only.
 
-**Votes.** §11's: a storm is a run of mornings in a row on which a member says 3"+ at one of the three; it casts one vote per pair, the majority of its rows that aren't tied, the smaller miss being closer. A pair **passes** with 20+ votes and exact two-sided P under 0.05: 15 of 20, 18 of 24, 21 of 30.
+**Votes.** §11's, its rule on lost rows included (runs are drawn before incomplete rows are dropped): a storm is a run of mornings in a row on which a member of the table says 3"+ at one of the three; it casts one vote per pair, the majority of its rows that aren't tied, the smaller miss being closer. A pair **passes** with 20+ votes and exact two-sided P under 0.05: 15 of 20, 18 of 24, 21 of 30.
 1. **The main question: the third day out, CN against N.** Does adding it to NBM bring the number closer?
 2. **The next morning, CN against HN.** Is it a better partner for NBM than HRRR is?
 
@@ -4755,15 +4755,18 @@ Nothing else gets a reading. Beside them, as descriptions: C against N alone; CH
 - **Its snow for each inch of its water,** beside the stake's own where the stake reports water.
 - **Wind, by day (9 am to 4 pm), hours from its 12z run the day before:** the hourly mean at A-Basin's summit (CAABT, 530 ft above its point), with the rank match and the ratio, HRRR's 80 m wind beside. Copper's top and Storm Peak stand 1,300 and 940 ft over its points, so there only the rank match.
 
-**One look, Apr 30 2027.** Before it the scorer prints counts of rows, storms and lost runs, no miss and no vote. **How likely is an answer?** §11 counted 10 Colorado storms in Nov 1 to Dec 22, so about 25 by then; 24 votes pass 10% of the time if it truly wins 60% of storms, 39% at 70%, 81% at 80%. So "not shown" is the likeliest answer even
+**One look, Apr 30 2027.** Before it the scorer prints counts of rows, storms and lost runs, no miss and no vote. **How likely is an answer?** §11 counted 10 Colorado storms in Nov 1 to Dec 22, at five sites with RRFS in the count, so 20 to 25 by then is hopeful, before ties and lost runs; 24 votes pass 10% of the time if it truly wins 60% of storms, 39% at 70%, 81% at 80%. So "not shown" is the likeliest answer even
 to a real, modest gain.
 
-**Outcomes, first match wins; each is a proposal to Aybars.**
-1. **Pair 1 passes for CN:** save it again next winter, and start the third day's number in Colorado from CN, `observed`, one winter.
-2. **Pair 1 passes for N:** stop saving it, unless pair 2 passed for CN.
-3. **Pair 2 passes for CN:** save it again next winter, and put it beside HRRR in the afternoon's next-morning number.
-4. **Neither, and CN took half or fewer of pair 1's votes, or there were under 10 votes:** stop saving it.
-5. **Neither, and CN took more than half:** Aybars picks one more winter, on new storms, or stopping.
+**Outcomes, each a proposal to Aybars.** *What our numbers do:*
+- **Pair 1 passes for CN:** the third day's number in Colorado starts from CN, `observed`, one winter. **Pair 2 passes for CN:** it stands beside HRRR in the afternoon's next-morning number. Any other result changes no number.
+
+*Whether we go on saving it; first match wins:*
+1. **Either pair passes for CN:** save it again next winter.
+2. **Pair 1 passes for N:** stop.
+3. **Pair 1 had under 20 votes, or CN took more than half of them:** Aybars picks one more winter, on new storms, or stopping.
+4. **The rest** (20+ votes, no pass, CN with half or fewer)**:** stop. Pair 2 passing for HN adds only that HRRR is the better partner the next morning.
+
 Either way the page is written so Aybars can send it to the center.
 
 **Weak spots.** One winter, three stakes that share storms. C's hourly snow is rounded to 0.1" and its run total mends the sum, not the hour. Its points sit below the stakes at Steamboat (990 ft) and Copper (530 ft) and above A-Basin's (430 ft), so a miss may be the height, not the model. The hour a row covers isn't stated

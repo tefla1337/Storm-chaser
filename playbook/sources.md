@@ -67,7 +67,7 @@ own signed-in account at a modest pace; store rules and short notes, not copies 
   Aybars has its spoken permission for light use, its station feed included; no high-volume pulls (`DECISIONS.md`, Dec 27).
   Saved each run since Dec 27 (`pipeline/README.md`); ungraded, so no brief quotes it as evidence yet (`research/PLAN.md` §72).
 - **What its own modeler has published** (John Snook; ISSW 2016 paper O15.01, 11 snowy mornings of 2016; ISSW 2023 O4.03): snow low on
-  mornings of 4"+, by about 1" a day ahead and over 4" three days ahead; better than its older 4 km version where small terrain matters
+  mornings of 4"+, by about 1" a day ahead and over 4" three days ahead (on all 11, even at a day ahead and 2" low at three); better than its older 4 km version where small terrain matters
   and in ridge wind; snow made from water at 15:1 at most; snowpacks built on it deeper than measured. It may have changed since.
 - Also: CAIC's text weather discussion (avalanche.state.co.us/weather; thin unless a big storm) and
   its station map, which includes ski-area stations.

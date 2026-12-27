@@ -7,8 +7,8 @@ It feeds no forecast, call or page.
 
 PERMISSION AND LIGHT USE. The center's terms bar robots; Aybars has its spoken permission for light use (DECISIONS.md,
 Dec 27 2026). So: one page of about 8 KB per mountain and run, one at a time, PAUSE_S apart; nothing is asked before the
-next run can be up; a check that finds no newer run stops at its first page. That is 20 pages a day and a few short looks,
-under 0.3 MB. No high-volume pulls (its maps, its whole grid, long back-fills).
+next run can be up; a check that finds nothing new on its first two pages stops there; a mountain the newest run lacks is asked
+for again only until that run is RETRY_H old. That is 20 pages a day and about ten short looks, under 0.3 MB. No high-volume pulls (its maps, its whole grid, long back-fills).
 Data: Colorado Avalanche Information Center.
 
 THE PAGE holds only the newest run, so a run missed is lost. Runs start at 00, 06, 12 and 18z; 84 hours, hourly. The 12z
@@ -23,7 +23,7 @@ FILES
 Water and snow are taken as the hour ending at the row's time (the page doesn't say). They are rounded to 0.01" and 0.1" an
 hour, so very light snow is lost in them; the run totals say how much (Copper's first page: 0.3" by the hours, 0.4" in the total).
 The temperature is the model's own at its own height, below the stake at Steamboat, Winter Park and Copper.
-Exit 1 when a page could not be fetched or read; what was read is written first.
+A page that could not be fetched or read is a warning on the run, not a red one; check_freshness.py speaks up when a mountain falls behind.
 """
 import argparse
 import csv
@@ -39,10 +39,11 @@ URL = "https://looper.avalanche.state.co.us/weather/ptfcst/wrfhr/current/{}.txt"
 SITES = ["STEAMBOAT", "WINTERPARK", "FWAB", "COPPERMTN", "AHIGHLANDS"]      # FWAB = A-Basin
 UA = "snow-forecast-save/1.0 (personal, five small pages a model run)"
 LAST = dt.date(2027, 4, 30)      # the last day a run is looked for: section 72 is read then, and Aybars decides on another winter
-CYCLE_H, READY_H, HOURS, PAUSE_S = 6, 7, 84, 2
+CYCLE_H, READY_H, RETRY_H, HOURS, PAUSE_S = 6, 7, 12, 84, 2
 RUNS = ["run_utc", "site", "posted_utc", "fetched_utc", "lat", "lon", "model_ft", "total_nc_in", "total_c_in", "total_snow_in"]
 ROWS = ["lead_h", "temp_f", "dewpoint_f", "rh", "wind_deg", "wind_mph", "gust_mph", "nc_in", "c_in", "snow_in", "wetbulb_f"]
-COLUMNS = ["DATE TIME TMP DPT RH WIND GST CEI VIS WEATHER NCPCP CNPCP SNOW WETB", "MST MST F F % Dg@MPH MPH hft mile in in in F"]
+COLUMNS = "DATE TIME TMP DPT RH WIND GST CEI VIS WEATHER NCPCP CNPCP SNOW WETB"
+UNITS = {f"{z} {z} F F % Dg@MPH MPH hft mile in in in F": h for z, h in (("MST", 7), ("MDT", 6))}    # MDT not seen yet, only allowed for
 NUM = r"-?\d+(?:\.\d+)?"
 
 
@@ -65,12 +66,13 @@ def parse(text, site):
     if run.hour % CYCLE_H or run.minute:
         raise PageError(f"run starts at {run:%H%M}")
     lines = [" ".join(line.split()) for line in text.splitlines()]
-    if any(c not in lines for c in COLUMNS):
+    behind = [UNITS[line] for line in lines if line in UNITS]
+    if COLUMNS not in lines or len(behind) != 1:
         raise PageError("the columns changed")
     rows = []
     for t in (line.split() for line in lines if re.match(r"\d\d/\d\d/\d{4} \d\d:\d\d ", line)):
         lead = len(rows)
-        if " ".join(t[:2]) != f"{run + dt.timedelta(hours=lead - 7):%m/%d/%Y %H:%M}":       # MST, all year (COLUMNS)
+        if " ".join(t[:2]) != f"{run + dt.timedelta(hours=lead - behind[0]):%m/%d/%Y %H:%M}":
             raise PageError(f"hour {lead} is stamped {' '.join(t[:2])}")
         # ceiling, visibility and the weather word, between the gust and the water, are not kept
         got = t[2:5] + t[5].split("/") + [t[6]] + t[-4:]
@@ -108,8 +110,10 @@ def to_ask(saved, now):
         return list(SITES)
     newest = max(run for run, _ in saved)
     lacks = [s for s in SITES if (newest, s) not in saved]
-    late = now >= dt.datetime.strptime(newest, "%Y%m%d%H") + dt.timedelta(hours=CYCLE_H + READY_H)
-    return lacks + [s for s in SITES if s not in lacks] if late else lacks
+    age = (now - dt.datetime.strptime(newest, "%Y%m%d%H")).total_seconds() / 3600
+    if age >= CYCLE_H + READY_H:
+        return lacks + [s for s in SITES if s not in lacks]
+    return lacks if age < RETRY_H else []
 
 
 def save(out, now, get=fetch, pause=time.sleep):
@@ -119,6 +123,8 @@ def save(out, now, get=fetch, pause=time.sleep):
     saved = {(r["run_utc"], r["site"]) for r in csv.DictReader(log.open(newline=""))} if log.exists() else set()
     done, asked, wrong = 0, 0, []
     for site in to_ask(saved, now):
+        if asked == 2 and not done:
+            break                                   # nothing new is up, or the center's server is down
         if asked:
             pause(PAUSE_S)
         asked += 1
@@ -134,7 +140,7 @@ def save(out, now, get=fetch, pause=time.sleep):
             continue
         stamp = f"{run:%Y%m%d%H}"
         if (stamp, site) in saved:
-            break                                   # nothing newer is up yet
+            continue                                # this mountain has nothing newer yet
         page = folder / stamp / f"{site}.csv"
         page.parent.mkdir(parents=True, exist_ok=True)
         with page.open("w", newline="") as f:
@@ -157,8 +163,7 @@ def main():
     print(f"asked for {asked} pages, saved {done}" if asked else "no newer run can be up yet: nothing asked")
     for w in wrong:
         print(f"::warning::avalanche center model, {w}")
-    return 1 if wrong else 0
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    main()
