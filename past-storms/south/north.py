@@ -13,3 +13,5 @@ T_=np.array([x[2] for x in X])
 F={d:x["z"] for d,x in p.saved(R)}
 lf=np.array([h.center(F[x[0]])[0] for x in X]); print("by the forecast map, north 39 less rest", h.apart(T_,lf>=39,w), "good", h.apart(np.nan_to_num([x[4] for x in X])[[not np.isnan(x[4]) for x in X]],(lf>=39)[[not np.isnan(x[4]) for x in X]],[k for k,x in zip(w,X) if not np.isnan(x[4])]))
 for cut in (36,37.5,39,41,43): print(cut,(la>=cut).sum(),h.apart(T_,la>=cut,w))
+print("south 31 less rest", h.apart(T_, la < 31, w), "31 to 39 less rest", h.apart(T_, (la >= 31) & (la < 39), w))
+print("runs under 8 inches: north 39", sum(x[1] >= 39 for x in X if T[x[0]] < 8), "34 to 39", sum(34 <= x[1] < 39 for x in X if T[x[0]] < 8), "south 34", sum(x[1] < 34 for x in X if T[x[0]] < 8))
