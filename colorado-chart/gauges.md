@@ -1,6 +1,6 @@
 # Colorado on the 15-day chart, in inches of water
 
-Rules: `research/PLAN.md` section 65. Script: `research/colorado_chart.py`. Totals and shares only; no report is listed. Brackets: 95%. Each winter is read with factors made without it. **The gauges give no word: numbers to look at only.**
+Rules: `research/PLAN.md` section 66. Script: `research/colorado_chart.py`. Totals and shares only; no report is listed. Brackets: 95%. Each winter is read with factors made without it. **The gauges give no word: numbers to look at only.**
 
 **1 to 3. Mornings 10 to 14** (three-morning totals first due 10 to 12, but for the factor)
 
