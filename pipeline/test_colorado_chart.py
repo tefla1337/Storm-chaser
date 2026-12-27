@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Checks for the test of Colorado on the 15-day chart (research/PLAN.md section 65). Invented data only; no network, no pytest.
+"""Checks for the test of Colorado on the 15-day chart (research/PLAN.md section 66). Invented data only; no network, no pytest.
 Run: python3 pipeline/test_colorado_chart.py        (exits 1 on the first failure)"""
 import csv
 import datetime as dt

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Can the 15-day snow chart show Colorado, and inches past the end of NBM? Rules, readings and limits: research/PLAN.md section 65. One-off.
+"""Can the 15-day snow chart show Colorado, and inches past the end of NBM? Rules, readings and limits: research/PLAN.md section 66. One-off.
 
 Usage:
     colorado_chart.py pull   OUT [season ...] [family ...]   past forecasts at the chart's cells, report mornings 2 to 14 -> OUT/<season>-<family>.csv.gz (forecasts only)
@@ -362,13 +362,13 @@ rng = lambda r: f"{100 * r[0]:.0f} to {100 * r[1]:.0f}"  # noqa: E731
 
 
 def page(fc, have, unit, words=True):
-    """words: the readings' words. The gauges get none (section 65): the same numbers, to look at."""
+    """words: the readings' words. The gauges get none (section 66): the same numbers, to look at."""
     k = factors(fc, have)
     rs = rows(fc, k)
     got, five, form = readings(rs, have, whole=unit == "inches of snow")
     say = lambda w, by=": ": by + w if words else ""  # noqa: E731
     q = '"' if unit == "inches of snow" else '" of water'
-    L = [f"# Colorado on the 15-day chart, in {unit}", "", "Rules: `research/PLAN.md` section 65. Script: `research/colorado_chart.py`. Totals and shares only; no report is listed. Brackets: 95%. Each winter is read with factors made without it." + ("" if words else " **The gauges give no word: numbers to look at only.**"), "",
+    L = [f"# Colorado on the 15-day chart, in {unit}", "", "Rules: `research/PLAN.md` section 66. Script: `research/colorado_chart.py`. Totals and shares only; no report is listed. Brackets: 95%. Each winter is read with factors made without it." + ("" if words else " **The gauges give no word: numbers to look at only.**"), "",
          f"**1 to 3. Mornings 10 to 14** (three-morning totals first due 10 to 12, but for the factor)", "",
          f"The five together: squared miss {pct(five[MAIN][0])} smaller than the usual's ({rng(five[MAIN][1])}){say(says_worth(five[MAIN][1]))}. Single mornings, 10 to 14: {pct(five[SINGLE][0])} ({rng(five[SINGLE][1])}){say(f'**{form}**', ', so ')}.", "",
          "| Mountain | Word | Squared miss smaller than the usual's (95%; low end of the 80% range) | One factor for all days: 10 to 14 over 2 to 9 | Reports over the top of the possible range (10% is right) | Under it | Windows / blocks |", "|---|---|---|---|---|---|---|"]
