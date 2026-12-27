@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The Colorado Avalanche Information Center's 2 km WRF at five Colorado mountains, saved run by run on runs-<season>
 under caic/. Forecast numbers only: nothing here reads a report or scores anything (rules: research/PLAN.md section 72).
-It feeds no forecast, call or page.
+It moves no forecast or call. The updates read it (center_read.py), and the app shows its next morning beside HRRR and Utah's RRFS (app_days.center_snow()).
 
   caic_save.py --out DIR     DIR is a checkout of runs-<season> that holds caic/runs.csv if the branch has it.
 

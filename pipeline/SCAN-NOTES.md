@@ -455,5 +455,6 @@ The prompt (this is the copy; the live scheduled message is updated to match it 
     average of NBM, the European and the American ensemble has moved by 5", or by 2" and a third, by about what the average moved (`SCAN-SHORT.md`).
   - `m19`, from 2026-12-27 (the merge commit of the PR that added `pipeline/read_parts.py`; correct the date if it merges later): the same sources and rules, less of four of them read: `DECISIONS.md`, open logs, the discussions
     and the resort windows by command, whole only to verify a log or change its call, or when the command says so (§1).
+  - `m20`, from 2026-12-27 (the merge commit of the PR that added `pipeline/center_read.py`; correct the date if it merges later): every main update also reads the Colorado avalanche center's 2 km model and comments on it. It is told to move no number, range or call by it; the bump is because the writer now sees one more forecast before the rows.
 - Not `research/PLAN.md` §7's replay `method` (`pb-<main SHA>+<model ID>`): that labels replay rows by playbook
   copy; here `m…` maps to its `main` SHA in this log, and `writer`'s model is the same model ID shortened.
