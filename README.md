@@ -5,7 +5,7 @@ and links back with `../`. It is **experimental and not tested on the hill**; a 
 mountain. It never touches GO / WATCH / SKIP and is not for the backcountry.
 
 - **Open on a mountain:** `maps/?m=<key>&day=<0-3>&wind=<0-7>`. Days: snowing, sunny after snow, dry and cold, spring
-  thaw. Wind: N, NE, E, SE, S, SW, W, NW. Keys: `copper`, `winterpark`, `abasin`, `steamboat`, `snowmass`,
+  thaw. Wind: N, NE, E, SE, S, SW, W, NW. Keys: `copper`, `winterpark`, `abasin`, `steamboat`,
   `highlands`, `altabird:Alta`, `altabird:Snowbird`, `jackson`.
 - **Small version for another page:** `maps/?m=copper&embed=1&hour=8` shows only the headline, the plan and Play, opens at that
   clock hour, and loads the 3D map only when "Show it on the mountain" is tapped (`&map=1` opens it at once). It keeps no settings. In a frame on this
@@ -36,5 +36,21 @@ mountain. It never touches GO / WATCH / SKIP and is not for the backcountry.
   `make/warn.js` print and recompute plans for made-up storms, `make/light.js` prints them for flat-light days. `make/sm1.js`, `sm2.js` and `sm4.js` check the motion between hours (pictures at rest, steadiness, controls). `make/phototrees.py` and `judge.py` compare the tree reading with aerial photos.
 - **Sources:** USGS 3DEP terrain and aerial photos, USFS tree cover, OpenStreetMap runs and lifts (ODbL), run ratings
   from each resort's own list and OpenStreetMap where a list lacks the run. three.js r128 is MIT, Barlow is OFL.
+
+## Taken off the site (Dec 27 2026)
+Aybars agreed to drop three layers to free 332 MB of the site's 1 GB, for ground detail instead. Nothing has to be made
+again to bring one back: commit `a999e1b` still holds every file. From the top of the branch:
+- **Close-up aerial photos** (134 MB): `git checkout a999e1b -- 'maps/*-photo.webp' ':!maps/snowmass-*'`, then `CLOSE=1` in `maps/index.html`. The wide photo behind
+  "Aerial photo" stayed. Made by `make/look/depths/light12.py` (`light11.py` for Alta and Snowbird).
+- **Record snow depth, and Alta and Snowbird's thin 16 inches** (121 MB): `git checkout a999e1b -- maps/<map>-d<inches>` (abasin-d91,
+  altabird-d16, altabird-d199, copper-d80, highlands-d98, jackson-d111, steamboat-d184, winterpark-d95) and that depth's entry in
+  `maps/depths.json` (`git show a999e1b:maps/depths.json`). Made by the same two scripts and `mkdepths.py`.
+- **Snowmass's map** (77 MB): `git checkout a999e1b -- 'maps/snowmass-*'`, its `snowmass` entry in `data.json` and `depths.json`, the key in the list at the top of
+  `index.html`, take out the places there that turn `snowmass` into `highlands` (old links and saved choices open Highlands),
+  and put back the counts near `class="big"` (eight mountains).
+  Its forecast and grading never used the map and go on. On `main`, the app's button is in `STORM_MAPS` in `app/app.js`.
+
+If the ground, trees or runs changed since, files brought back show the old ones: draw them again instead. `make/look/depths/live7.sh` and
+`packall.py` still write all three layers, so leave them out when copying new files here.
 
 This branch shares no history with `main` and is never merged into it; it only holds the heavy files.
