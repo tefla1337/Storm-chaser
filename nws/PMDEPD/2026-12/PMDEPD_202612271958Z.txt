@@ -1,0 +1,152 @@
+FXUS02 KWBC 271958
+PMDEPD
+
+Extended Forecast Discussion
+NWS Weather Prediction Center College Park MD
+258 PM EST Sun Dec 27 2026
+
+Valid 12Z Wed Dec 30 2026 - 12Z Sun Jan 03 2027
+
+
+..Major multi-day Excessive Rainfall/Flooding and Heavy Mountain 
+Snow/Wind event focus to shift gradually southward and inland from
+the West Coast/California to the Great Basin/Southwest this week...
+
+
+...Overview and Guidance/Predictability Assessment...
+
+While some of the specifics may change, the latest guidance 
+remains generally well clustered and in agreement on the overall 
+pattern, specifically with regards to the expected high-impact 
+weather through the western U.S. during the period. Embedded 
+energies will reinforce an upper low over the northeastern 
+U.S./southeastern Canada as an upper-trough amplifies along the 
+West Coast. Some embedded energy may translate within an upper-
+ridge in-between over the south-central U.S., and the guidance 
+shows greater spread here, though this will likely mainly result in
+some potential fluctuating temperatures rather than any more 
+notable sensible weather impacts. Reinforcing upper-energy within 
+the amplifying upper-trough along the West Coast and associated 
+surface system progression also remains a bit more uncertain, 
+though a long- duration influx of anomalous moisture provides high 
+confidence in a widespread and likely highly impactful heavy 
+precipitation and high wind event. These uncertainties on system 
+progression will be more important to the timing of the greatest 
+impacts as well as some potential fluctuations in rain/snow level 
+for interior locations.
+
+Thereafter, the guidance is also in generally good agreement the 
+West Coast upper-trough will finally begin to progress eastward 
+this weekend and likely lead to lee cyclogenesis as it reaches the 
+Plains. While spread not surprisingly increases on the eventual 
+evolution of this potential system given the advanced lead time, 
+there is still a pretty good consensus between the guidance on a 
+Plains system in general, with potential heavy rain/severe weather 
+impacts for the Southern Plains to Mississippi Valley and winter 
+weather impacts for the High Plains. The updated WPC forecast used 
+a composite blend of the best clustered latest 00/12Z guidance 
+through the early to middle part of the period. A contribution from
+the ECens and then GEFS mean was included for the latter part of 
+the period as spread increased with the deterministic guidance. The
+NBM generally provides a good starting point for the forecast 
+grids especially when it comes to the precipitation footprint, 
+though needed increases in amounts for the western U.S. as the rest
+of the guidance remains heavier. Some increases were also needed 
+in the Great Lakes for likely lingering lake-effect snows with the 
+upper-low/post-frontal northwesterly flow environment. 
+
+
+...Weather/Hazards Highlights...
+
+The medium range period kicks off this Wednesday with an ongoing 
+atmospheric river event in the West. Heavy rainfall is expected to 
+gradually spread down the West Coast between Wednesday and Friday. 
+Moderate risks (at least 40% chance) of excessive rainfall are in 
+effect for portions of the Central/Southern California coast and 
+Sierra Nevada foothills on Wednesday and Thursday. Urban areas and 
+burn scars will be especially susceptible to flash flooding. 
+Mudslides/landslides are also possible. There'll be enough warm air
+involved with this system to confine the heaviest snowfall to the 
+higher elevations of the Sierra Nevada and Northern Rockies, where 
+moderate to major impacts are likely including expected impossible 
+travel and stress on trees/infrastructure due to the weight of the 
+accumulating snow. The warmer air will result in a flood risk for 
+portions of the Great Basin on the eastern of the Sierra as well. 
+Strong winds may also contribute to travel delays and damaged 
+infrastructure. 
+
+The heavy rain threat shifts into Southern California and the 
+Southwest by Friday. The surface wave redevelops into a dynamic and
+sprawling mid-latitude cyclone in the lee of the Southern Rockies,
+expanding the heavy rain/snow and high wind potential through 
+southern portions of the Intermountain West before reaching the 
+Plains this weekend. While there remains some uncertainty, the 
+potential for a flash flood/severe weather threat in the warm 
+sector (Southern Plains to Lower Mississippi Valley) and snow in 
+the cold sector (High Plains) is apparent. Temperatures drop below 
+average over the West later this week as the upper trough pushes 
+through the region while above average temperatures will be seen 
+across the central U.S. with an upper-ridge in place. Elsewhere, 
+lake effect snow, high winds/waves linger on the backside of this 
+early week Nor'easter.
+
+Putnam/Kebede
+
+
+Additional 3-7 Day Hazard information can be found on the WPC 
+medium range hazards outlook chart at: 
+https://www.wpc.ncep.noaa.gov/threats/threats.php
+
+WPC medium range 500mb heights, surface systems, weather grids, 
+quantitative precipitation forecast, excessive rainfall outlook, 
+winter weather outlook probabilities, heat indices and Key Messages
+are at:
+
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst500_wbg.gif 
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst_wbg_conus.gif 
+https://www.wpc.ncep.noaa.gov/5km_grids/5km_gridsbody.html 
+https://www.wpc.ncep.noaa.gov/qpf/day4-7.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ero 
+https://www.wpc.ncep.noaa.gov/wwd/pwpf_d47/pwpf_medr.php?day=4 
+https://www.wpc.ncep.noaa.gov/heat_index.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ovw
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+$$
