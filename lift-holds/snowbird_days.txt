@@ -1,0 +1,227 @@
+# Snowbird's upper lifts by day, read from @SnowbirdAlerts on X, Dec 27 2026, by a script in the page (no post kept). Columns: day, then Gad 2, Tram, Peruvian, Mineral Basin, Baldy, Little Cloud, Gadzoom, Mid-Gad.
+# lifts: Gad 2, Tram, Peruvian, Mineral Basin, Baldy, Little Cloud, Gadzoom, Mid-Gad
+# Three letters: at 10, 11 and 1 pm. O open, D delayed or on hold, C closed, - nothing said. o c d _ = the same at all three. Last: words before 11 am: w wind, a avalanche work, i interlodge, m mechanical, s digging out.
+# Gad 2 on 190221, 190222, 190227, 190307, 200125, 200201 and 200211: left blank, the script had read a note on the touring boundary at Gad 2 as the lift.
+# Winter 2017-18 was looked at and left out: few posts gave a morning list. No posts found for days not listed.
+181125 _ --O _ _ _ _ _ _
+181126 _ o _ _ _ _ o o
+181127 _ o _ _ _ _ o o
+181128 _ o _ _ _ _ o o
+181201 _ o _ _ _ _ o o
+181202 o o _ _ _ o o o
+181203 o o _ _ _ c o o
+181204 o o _ _ _ _ o o
+181205 o o _ _ _ _ o o w
+181206 o o _ _ _ _ o o
+181207 o o o _ _ o o o
+181208 o o o _ _ o o o
+181209 o o o _ _ o o o
+181210 o o c _ _ c o o
+181211 o o _ _ _ _ o o
+181212 o OCC --C _ _ _ o o w
+181213 o o d _ _ _ o o
+181214 o o o _ _ o o o
+181215 o o o _ _ o o o
+181216 o o o _ _ o o o
+181217 o o o _ _ o o o
+181218 o o o _ _ o o o
+181219 o DDO DDO _ _ DDO o o w
+181220 o o o _ _ o o o
+181221 o o o o o o o o
+181222 o o DOO DDO DDO o o o a
+181223 o o o o o o o _
+181224 o o o o o o o o
+181225 o o o o o o o o
+181226 o o o o o o o o
+181227 o o o o o o o o
+181228 o o o o o o o o
+181230 o OCC o o o o o o w
+181231 o o o DOO -OO o o o
+190101 o o o o o o o o
+190102 o o o o o o o o
+190103 o o o o o o o o
+190104 OOC o o o o o o o
+190105 o o o o o o o OOC
+190106 o o o o o o o c
+190107 DOO DDC d DDC d DOO DOO d aw
+190108 o o _ DOO _ o o _
+190109 o o o o o o o c a
+190110 o o o o o o o c
+190111 o o o o o o o c
+190112 o o o o o o o c
+190113 o o o o o o o o m
+190114 o o o o o o o o
+190115 o o o o o o o o
+190116 o o o o o o o d m
+190117 o o DDC c c o o o
+190118 --O o d DDC _ -OO d d
+190119 o o -OO DCC _ d o o
+190120 o o o DDO DDO o o o
+190121 DOO o c c c o o d s
+190122 o o DDO d d o o o
+190123 o o o c c d o o w
+190124 o o DDO d d o o o
+190125 o o o o o o o o
+190126 _ _ _ _ o _ _ _
+190127 o o o o o o o o
+190128 o o o o OOD o o o
+190129 o o o o o o o o
+190130 o o o o o o o o
+190201 o o o o o o o o
+190202 o o o OOC OOC o o o
+190203 o o DOO c c o o o iwm
+190204 o o o DDC DDC o o o
+190205 o o o c c o o o i
+190206 CDD CDO CDD CDD CDD CDD CDO CDD ia
+190207 o o DDC c c o o o a
+190208 o o DOO d d o o o a
+190210 o DDO d d d o o o w
+190211 o o o DDO DDO o o o i
+190212 o o o o OOC o o o
+190213 --O d _ _ _ _ --O DDO w
+190214 o o DOO DDO --O o o o i
+190215 o o DOO o o o o o is
+190216 o o DOO DDO d d o o
+190217 o o o o o o o o
+190218 o o o o o o o o
+190219 o o o DOO DOO o o o
+190220 o o o o o o o o
+190221 _ o o d DOO o o o
+190222 _ o o d o o o o
+190223 o DOO o o o o o o m
+190224 o o o o o o o o
+190225 o o o o o o o o
+190226 o o o o o o o o
+190227 _ DDO o d d o o o w
+190228 o o o o o o o o
+190301 o o o o o o o o
+190302 o o o o o o o o
+190303 o o o o o o o o
+190304 o o o o o o o o m
+190305 o o o o o o o o
+190306 o o OOD o DOO o o o m
+190307 _ o DOO DDO DDO o o o s
+190308 o o d o o o o o
+190309 _ _ --O _ _ _ _ _
+190310 o o o o o o o o m
+190311 o o o o o o o o
+190312 o o CCO o o o o o m
+190313 o o d d d o o o
+190314 o o DOO DDO DDO o o o
+190315 o o o o o o o o
+190316 o o o DOO DOO o o o
+190317 o o o o o o o o
+190318 o o DOO o o o o o m
+190319 o o o o o o o o
+190320 o o o o o o o o
+190321 o o o o o o o o
+190322 o o o o o o o o
+190323 o o o o o o o o
+190324 o o OCO o o o o o sa
+190325 o o o o o o o o
+190326 o o o o o o o o
+190329 o o DOO d DDC o o o is
+190330 o o o DOO DOO o o o
+190331 o o o o o o o o
+190401 o o o o o o o o
+190402 o o o DOO DOO o o o
+190403 o o o o o o o o
+190404 o o o o o o o o
+190405 o o o o o o o o
+190406 o o o o o o o o
+190407 o o o o o o o o
+190408 o o o o o o o o
+190409 o o o o o o o o
+190410 o o DDO c c o o o i
+190411 o o DOO c c o o o i
+190412 o o o DOO d o o o
+190413 o o o o o o o o
+190414 o o o o o o o o
+191209 _ o _ _ _ o o _
+191210 _ o _ _ _ o o _
+191211 DOO o _ _ _ o o _
+191212 o o _ _ _ o o _
+191213 o COO _ _ _ o d o w
+191214 o c _ _ _ o o o w
+191215 o o _ _ _ o o o m
+191216 o o _ _ _ o o o
+191220 o o o o o o o o
+191221 o o o o o o o o
+191222 o o o o o o o o w
+191223 o o o o o o o o
+191224 o o d d d o o o a
+191225 o o o DOO DOO o o o a
+191226 o o o o o o o o
+191227 o o o o o o o o
+191228 o o o o o o o o
+191229 o o o o o o o o
+191230 o o o o o o o o
+191231 o o o o o o o o
+200101 o OOD o OOC OOC o o o w
+200102 o _ o DDO DDO o o o
+200103 o o o DOO DOO o o o w
+200104 o DDO o ODD ODD o o o w
+200106 o o o DOO DOO o o o m
+200107 o o o o o o o o
+200108 o o o o o o o o
+200110 _ _ DOO DDO DDO _ _ _
+200111 o o o o o o o o
+200112 o o DDO d _ o o o
+200113 o o DOO d _ o o o w
+200114 o d DOO d _ DOO o o wa
+200115 o o o DDO DDO o o o
+200117 DDO _ _ _ _ _ DDO DDO wa
+200118 o o DOO DDO --O o o o
+200119 o o o o o o o o
+200120 o o o o o o o o
+200121 o o o o o o o o
+200122 o o o DOO -OO o o o
+200123 o o o DDO _ o o o m
+200124 o o o o o o o o
+200125 _ o o o o o o o
+200126 o o o o OOD o o o
+200127 o o DOO d _ o o o
+200128 o o o o _ o o o a
+200129 o o o o o o o o
+200130 o o o o o o o o w
+200131 o o o o o o o o
+200201 _ o OOD o o o o o
+200202 o ODD OOD d d d o o w
+200203 o o o DDC _ o o o
+200204 o o o o ODO o o o m
+200205 o o o o o o o o
+200206 c c c c c c c c
+200208 _ _ --O _ _ _ -OO o
+200209 o o o DDO DDO DOO o o
+200210 o o o o o o o o
+200211 _ o o o o o o o
+200212 o o o o o o o o
+200213 o o o o o o o o
+200215 o o o o o o o o
+200216 o o o o o o o o
+200217 DDO DDO DDO d d DDO DDO DDO
+200218 o o o o o o o o
+200219 o o o o o o o o
+200220 o o o o o o o o
+200221 o o o o o o o o
+200222 o o o o o o o o
+200223 o o o o o o o o
+200224 o o o o o OCC o o m
+200225 DOO o OOC o o o o o m
+200226 o o d o o o o o m
+200227 o o o o o o o o
+200228 o o o o o o o o
+200229 o d o o o o o o w
+200301 o o o o o o o o
+200302 DOO DOO DOO DOO DOO DOO DOO DOO
+200303 o o o o o o o o
+200304 o o o DDO o o o o
+200305 o o o o o o o o
+200306 o o o o o o o o w
+200307 o o o o o o o o w
+200308 o o o o o o o o
+200309 o o o o o o o o m
+200310 o o o o o o o o
+200311 o o o o o o o o
+200312 o o o o o o o o
+200314 o c o DOO DDC o o o w

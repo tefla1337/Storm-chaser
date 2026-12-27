@@ -1,0 +1,27 @@
+248 days, 67 late; with snow and wind 240, with a forecast 155
+READING 1, known at 4 am, late = not open by 11 am
+  snow 6 in or more: 63 of 240 days flagged, 71% of them late (61% to 81%), others 12%, ratio 5.7 (4.2 to 8.5), caught 67% of 67 -> Worth saying as likely
+  wind: 153 of 240 days flagged, 39% of them late (30% to 47%), others 9%, ratio 4.2 (2.6 to 8.2), caught 88% of 67 -> Worth saying as a maybe
+  either: 169 of 240 days flagged, 38% of them late (31% to 46%), others 3%, ratio 13.7 (5.6 to inf), caught 97% of 67 -> Worth saying as a maybe
+READING 2, two or three days ahead
+  most forecast snow: 32 of 155 days flagged, 53% of them late (37% to 69%), others 23%, ratio 2.3 (1.6 to 3.4), caught 38% of 45 -> Worth saying as a maybe
+  most forecast wind: 33 of 155 days flagged, 64% of them late (50% to 76%), others 20%, ratio 3.2 (2.3 to 5.0), caught 47% of 45 -> Worth saying as a maybe
+  either: 57 of 155 days flagged, 56% of them late (44% to 67%), others 13%, ratio 4.2 (2.8 to 7.0), caught 71% of 45 -> Worth saying as a maybe
+BESIDE THEM
+  late over open: snow 80%, wind 76%; ahead: snow 75%, wind 82%
+  snow 0 to under 1: calm 1 late of 42; windy 13 late of 69
+  snow 1 to under 3: calm 0 late of 13; windy 3 late of 19
+  snow 3 to under 6: calm 1 late of 16; windy 4 late of 18
+  snow 6 to under 12: calm 3 late of 11; windy 23 late of 28
+  snow 12 to under 99: calm 3 late of 5; windy 16 late of 19
+  not open by 1 pm:
+  snow: 63 of 240 days flagged, 43% of them late (31% to 55%), others 10%, ratio 4.5 (2.9 to 7.2), caught 61% of 44 -> Worth saying as a maybe
+  wind: 153 of 240 days flagged, 27% of them late (19% to 35%), others 3%, ratio 7.8 (3.5 to 30.0), caught 93% of 44 -> Worth saying as a maybe
+  either: 169 of 240 days flagged, 25% of them late (18% to 33%), others 1%, ratio 18.1 (5.9 to inf), caught 98% of 44 -> Worth saying as a maybe
+  days after a late day left out:
+  snow: 32 of 180 days flagged, 75% of them late (62% to 87%), others 9%, ratio 7.9 (5.3 to 12.9), caught 63% of 38 -> Worth saying as likely
+  wind: 108 of 180 days flagged, 31% of them late (23% to 38%), others 7%, ratio 4.4 (2.4 to 12.1), caught 87% of 38 -> Worth saying as a maybe
+  either: 118 of 180 days flagged, 31% of them late (25% to 39%), others 2%, ratio 19.4 (6.3 to inf), caught 97% of 38 -> Worth saying as a maybe
+  winter to 2018: snow 64% against 25%, caught 50%; wind 39% against 29%, caught 78%
+  winter to 2019: snow 71% against 8%, caught 80%; wind 44% against 7%, caught 90%
+  winter to 2020: snow 80% against 10%, caught 63%; wind 33% against 4%, caught 95%
