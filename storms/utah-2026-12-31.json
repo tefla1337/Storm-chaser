@@ -47,7 +47,8 @@
   "text/alta/2026122600.json",
   "text/alta/2026122700.json",
   "text/lake/2026122600.txt",
-  "text/lake/2026122700.txt"
+  "text/lake/2026122700.txt",
+  "text/lake/2026122712.txt"
  ],
  "why": {
   "ens/2026122600/CLN.png": "issued",
@@ -85,7 +86,8 @@
   "text/alta/2026122600.json": "issued",
   "text/alta/2026122700.json": "cycle",
   "text/lake/2026122600.txt": "cycle",
-  "text/lake/2026122700.txt": "cycle"
+  "text/lake/2026122700.txt": "cycle",
+  "text/lake/2026122712.txt": "cycle"
  },
  "cited_missing": [],
  "waiting_for_complete_run": [],
