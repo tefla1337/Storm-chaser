@@ -102,8 +102,9 @@ const STAGE = (() => {
 
   /* Scout: the bare mountain, so the rock and snow show as they are, unless the page asks for steepness (2) or sun (1) */
   const LY0 = LY;
-  let color = 4;
-  LY = (i = HX) => (view_ == "scout" ? { ...st, c: color == 1 ? 6 : color, hr: 0 } : LY0(i));
+  let color = 4,
+    adding = false;
+  LY = (i = HX) => (view_ == "scout" ? { ...st, c: color == 1 ? (adding ? 4 : 6) : color, hr: 0 } : LY0(i));
   const comp0 = comp;
   comp = () => (comp0(), MEASURE.draw());
   /* The sun on a date: a moment is drawn at once, so it follows the slider; a whole day takes about a second to add up, and its picture then stays */
@@ -112,13 +113,18 @@ const STAGE = (() => {
     const on = +(view_ == "scout" && color == 1);
     if (on != SUNDATE.on) {
       SUNDATE.on = on;
+      LU.cs.value = on; // a clear sky over it
       relight();
     }
     if (!on || !sunDay || !M) return;
     const key = `${sunDay.d}@${sunDay.t ?? "day"}`;
     if (sunDay.t == null) {
       up({ sunning: 1 });
-      if (!(await SUNDATE.whole(sunDay.d))) return;
+      adding = true; // no colors meanwhile, or the last ones stand under this one's legend
+      setLay(lk(LY()));
+      const done = await SUNDATE.whole(sunDay.d);
+      adding = false;
+      if (!done) return;
       if (!sunDay || sunDay.t != null || `${sunDay.d}@day` != key) return;
     }
     SUNDATE.key = key;
@@ -157,7 +163,7 @@ const STAGE = (() => {
   pick = (n, go) => {
     pick0(n, go);
     const a = PL.a?.[n - 1] || M?.R.areas[n - 1];
-    if (a) up({ area: { i: n - 1, n: short(a.n), lo: a.e[0], hi: a.e[1], mean: a.e[2], steep: a.e[3], sun: hrs(M.R.areas[n - 1]), mark: a.h == null ? "" : `${MK[a.h]} ${LV[a.h]}`, runs: a.r.filter((x) => M.R.runs.some((r) => r[0] == x)).map((x) => ({ n: x, st: M.R.st?.r[x] || "" })) } });
+    if (a) up({ area: { i: n - 1, n: openName(M.R, a)[0], lo: a.e[0], hi: a.e[1], mean: a.e[2], steep: a.e[3], sun: hrs(M.R.areas[n - 1]), mark: a.h == null ? "" : `${MK[a.h]} ${LV[a.h]}`, runs: a.r.filter((x) => M.R.runs.some((r) => r[0] == x)).map((x) => ({ n: x, st: M.R.st?.r[x] || "" })) } });
   };
   SPOT.open = (l, p) => {
     if (p) up({ spot: LOC[st.m].indexOf(l) });
@@ -240,6 +246,11 @@ const STAGE = (() => {
         a = q && Object.values(PL.a || {}).find((a) => a.nm && nam(a) == q[2]);
       return a ? { i: a.i, n: a.nm, until: q[1], mark: a.h == null ? "" : `${MK[a.h]} ${LV[a.h]}` } : null;
     },
+    /* the plan's sentence goes from the first group to the third; the second belongs between them */
+    inOrder = (s) => {
+      const q = PL.g?.find((g) => /^Then these/.test(g[0]))?.[1][0];
+      return q ? s.replace(/ Then head to (.+?), where shade/, (_, x) => ` Then ski ${nam(q)} before the afternoon sun, and finish at ${x}, where shade`) : s;
+    },
     tell = () => {
       if (!M || M.m != st.m) return;
       if (view_ == "scout") return up({ scout: { runs: [...new Set(M.R.runs.filter((r) => !st.r || mine(M.R).some((a) => a.r.includes(r[0]))).map((r) => r[0]))].sort(), lifts: M.R.lifts.length } });
@@ -254,10 +265,10 @@ const STAGE = (() => {
             shade: st.c,
             days: [...$("fc").querySelectorAll("[data-d]")].map((b) => b.dataset.d).filter((d) => d != "hand"),
             title: $("hd").textContent,
-            say: $("sum").textContent,
+            say: inOrder($("sum").textContent),
             care: PL.care || "",
             first: trees(),
-            shut: mine(M.R).flatMap((a) => (shut(M.R, a) ? [{ i: M.R.areas.indexOf(a), n: short(a.n) }] : [])),
+            shut: mine(M.R).flatMap((a) => (shut(M.R, a) ? [short(a.n)] : openName(M.R, a)[1]).map((n) => ({ i: M.R.areas.indexOf(a), n }))),
             list: M.R.st?.d || null,
             forecast: X ? $("fsay").textContent : "",
             groups: PL.g.map((g, k) => ({ name: g[0], no: g[2] == 4, color: PIN[g[2] == 4 ? 4 : k], areas: g[1].map((a) => ({ i: a.i, n: a.nm, mark: `${MK[a.h]} ${LV[a.h]}`, why: PL.why(a) })) })),

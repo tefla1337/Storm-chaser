@@ -5,7 +5,7 @@ SUNDATE = (() => {
     r = Math.PI / 180,
     PASS = 0.8, // the share of the sun a tree stops
     COL = [[70, 88, 150, 150], [150, 165, 205, 115], [255, 226, 120, 140], [255, 160, 40, 165], [226, 62, 30, 175]],
-    LIGHT = [[24, 42, 108, 175], [72, 92, 150, 120], [255, 188, 112, 84], [255, 222, 160, 112], [255, 246, 218, 150]], // one moment: shade is blue and sun is light, as you'd see it
+    LIGHT = [[24, 42, 108, 175], [72, 92, 150, 120], [255, 176, 92, 96], [255, 205, 112, 122], [255, 224, 130, 150]], // one moment: shade is blue and sun is light, as you'd see it
     HOUR = [0, 60, 170, 430, 850], // watts for each of those
     WHOLE = [0.3, 1.75, 3.25, 4.75, 6.5]; // kilowatt hours over the day, lines at 1, 2.5, 4 and 5.5
   /* hours the clock in Denver is off UTC on a date, daylight saving included */

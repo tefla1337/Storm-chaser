@@ -16,7 +16,7 @@ const GROUNDS = [
   RATINGS = { 1: "Blue", 2: "Blue/black", 3: "Black", 4: "Double black", 5: "Extreme" },
   SHADES = {
     1: ["Least sun|#7683b5", "A little|#a9b7d8", "Medium|#ffe27a", "A lot|#ffa23a", "Most sun|#e4472a"],
-    6: ["In shade|#3d528f", "Weak sun|#f0b377", "Full sun|#fff3d2"],
+    6: ["In shade|#3d528f", "Weak sun|#f2a45c", "Full sun|#ffe082"],
     2: ["Under 25°|#e8eef0", "25–30°|#ffe45c", "30–35°|#ff9d2e", "35–40°|#e8302a", "Over 40°|#8e2bd9"],
     0: ["Wind thins it|#e8833f", "Same|#eef2f4", "Wind adds snow|#4f7fe6"],
   };
@@ -54,7 +54,16 @@ const ATLAS = (() => {
       return flat ? `Flat light ${flat[1]}, then ${/sunny/.test(p.title) ? "sun" : "better light"}` : cap(p.title.replace(/^[^:]*: /, ""));
     },
     /* its weather. How much snow is left out: our own number is on the day's button, and one model's beside it reads as a second forecast */
-    weather = (p) => p.forecast.replace(/^[^:]*: /, "").replace(/^[^.]*new snow[^.,]*(?:, with ([^.]*))?\. ?/, (_, w) => (w ? `${cap(w)}. ` : "")).replace(/ ?How hard it blows up top comes from[^.]*\./, ""),
+    weather = (p) => {
+      let t = p.forecast.replace(/^[^:]*: /, "").replace(/^[^.]*new snow[^.,]*(?:, with ([^.]*))?\. ?/, (_, w) => (w ? `${cap(w)}. ` : "")).replace(/ ?How hard it blows up top comes from[^.]*\./, ""),
+        wind = "";
+      /* the map's wind is the steady wind on the ridge tops, the days table's is gusts lower down: said together, or they read as two answers */
+      const less = /When the forecast is this windy.*?a fifth less\./.exec(t)?.[0] || "";
+      t = t.replace(less, "").replace(/(?:Strong )?wind mostly from the ([\w-]+), about (\d+) mph on top\. ?/i, (_, d, v) => ((wind = `The snow comes in on a wind from the ${d}, about ${v} mph on the ridge tops.`), ""));
+      t = t.replace(/Strong wind from the ([\w-]+) while the lifts run, about (\d+) mph\. It can[^.]*\. ?/, (_, d, v) => ((wind = `While the lifts run the wind on the ridge tops is from the ${d} at about ${v} mph${less ? ", though the station at the top of the tram usually measures about a fifth less" : ""}. That can move loose snow and slow or stop lifts.`), ""));
+      const x = D.sites[S.p.site]?.days?.find((x) => x.d === p.day);
+      return [t.trim(), wind, wind && x?.gust ? `During the day, gusts lower down reach about ${x.gust} mph.` : ""].filter(Boolean).join(" ");
+    },
     order1 = (p) => [...(p.first ? [{ name: `First, while the light is flat (${p.first.until})`, tree: 1, areas: [p.first] }] : []), ...p.groups],
     KIND = { jump: "Jump or cliff", line: "Chute", area: "Area" },
     hourName = (i) => { const h = (16 + i) % 24; return h === 0 ? "midnight" : h === 12 ? "noon" : `${h % 12} ${h < 12 ? "am" : "pm"}`; };
@@ -67,10 +76,17 @@ const ATLAS = (() => {
     if (!L.length) return `<h2>No ski day to plan yet</h2><p>The plan follows the hourly forecast, which reaches a day or two ahead. ${STILL() ? "</p>" : `Until then the ground is here to look over.</p><p><button class="btn" data-mode="scout">Scout ${esc(S.p.name)}</button></p>`}`;
     const chips = L.map((d) => { const x = line(S.p.site).find((x) => x.d === d); return `<button data-d="${d}" aria-pressed="${d === S.d}"><b>${d === D.today ? "Today" : wd(d)} ${num(d)}</b><small>${x?.v >= 0.5 ? `${g(x.src === "ours" ? x.v : Math.round(x.v))}" new` : "No new snow"}</small></button>`; }).join("");
     return `<div class="a-days" role="group" aria-label="Day">${chips}</div>
-      ${p ? `<h2>${esc(title(p))}</h2><p>${esc(p.say)}</p>${hours(p)}
+      ${p ? `<h2>${esc(title(p))}</h2><p>${esc(p.say)}</p>${p.shut?.length ? `<p class="a-shut"><b>Left out, closed on ${p.list === D.today ? "today's" : `${day(p.list).toLocaleDateString("en-US", { weekday: "long" })}'s`} list:</b> ${listed(p.shut.map((a) => ({ i: a.i, n: a.n.split(/, |: /)[0] })).filter((a, i, L) => L.findIndex((b) => b.n === a.n) === i).map((a) => (STILL() ? esc(a.n) : `<button class="lk" data-area="${a.i}">${esc(a.n)}</button>`)))}.</p>` : ""}${hours(p)}
       ${p.first ? `<div class="grp"><h3><i class="t"></i>First, while the light is flat</h3><p>${areaBtn(p.first)}<small>${p.first.mark ? `${esc(cap(p.first.mark))}. ` : ""}Trees to see by, ${esc(p.first.until)}.</small></p></div>` : ""}
-      ${p.groups.map((q, i) => `<div class="grp"><h3><i style="background:${esc(q.color)}">${q.no ? "×" : i + 1}</i>${esc(q.name)}</h3>${q.areas.map((a) => `<p>${areaBtn(a)}<small>${esc(a.mark)}. ${esc(a.why)}</small></p>`).join("")}</div>`).join("")}
-      ${p.shut?.length ? `<p class="a-shut"><b>Left out, closed on ${p.list === D.today ? "today's" : `${day(p.list).toLocaleDateString("en-US", { weekday: "long" })}'s`} list:</b> ${listed(p.shut.map((a) => (STILL() ? esc(a.n) : `<button class="lk" data-area="${a.i}">${esc(a.n)}</button>`)))}.</p>` : ""}${p.care ? `<p class="small">${esc(p.care)}</p>` : ""}${levels(p)}<p class="small">${esc(weather(p))} From one hourly model.</p><p class="small">The plan knows wind, sun and trees. It hasn't been compared with a day on the hill yet.</p>` : "<p>Working it out.</p>"}`;
+      ${p.groups.map(group).join("")}
+      ${p.care ? `<p class="small">${esc(p.care)}</p>` : ""}${levels(p)}<p class="small">${esc(weather(p))} From one hourly model.</p><p class="small">The plan knows wind, sun and trees. It hasn't been compared with a day on the hill yet.</p>` : "<p>Working it out.</p>"}`;
+  }
+  /* What is true of every area in a group is said once, under its name */
+  function group(q, i) {
+    const L = q.areas.map((a) => a.why.split(/(?<=\.) /)),
+      all = L.length > 1 ? L[0].filter((s) => L.every((w) => w.includes(s))) : [],
+      they = all.join(" ").replace("The morning sun hits it first.", "The morning sun hits these first.").replace("Gets the least sun, so the powder lasts.", "They get the least sun, so the powder lasts.").replace("It faced the wind while it snowed.", "They faced the wind while it snowed.");
+    return `<div class="grp"><h3><i style="background:${esc(q.color)}">${q.no ? "×" : i + 1}</i>${esc(q.name)}</h3>${they ? `<p class="all">${esc(they)}</p>` : ""}${q.areas.map((a, k) => `<p>${areaBtn(a)}<small>${esc([a.mark + ".", ...L[k].filter((s) => !all.includes(s))].join(" "))}</small></p>`).join("")}</div>`;
   }
   /* One slider for the whole day, 4 pm the evening before to 4 pm: snow as bars, sun as a yellow ground, lift hours underlined */
   function hours(p) {
@@ -93,8 +109,8 @@ const ATLAS = (() => {
       <label class="a-find"><span>Find a run${L.length ? ", chute or jump" : ""}</span><input type="search" id="a-q" value="${esc(S.find)}" autocomplete="off" placeholder="Type a name"></label><div id="a-hits">${hits()}</div>`;
   }
   /* Sun on any date: a day, and a slider through it. The picture is worked out here, so nothing loads */
-  const longDay = (d) => day(d).toLocaleDateString("en-US", { month: "long", day: "numeric" }),
-    sunSay = () => (S.sun == null ? (S.adding ? "Adding up the day" : `Sun added up over ${longDay(S.sunD)}`) : `Sun at ${clock(S.sun)} on ${longDay(S.sunD)}`),
+  const longDay = (d) => day(d).toLocaleDateString("en-US", { month: "long", day: "numeric" }).replace(" ", "\u00a0"),
+    sunSay = () => (S.sun == null ? (S.adding ? "Adding up the day's sun" : `Sun added up over ${longDay(S.sunD)}`) : `Sun at ${clock(S.sun)} on ${longDay(S.sunD)}`),
     sunBox = () => `<div class="a-sun a-hours"><label class="a-date"><span>On</span><input type="date" id="a-sund" value="${S.sunD}" min="2026-11-15" max="2027-05-31" required></label><input type="range" min="6.5" max="19.5" step="0.0833333333" value="${S.sun ?? 12}" id="a-sunat" class="${S.sun == null ? "off" : ""}" aria-label="Time of day" aria-valuetext="${S.sun == null ? "Whole day" : clock(S.sun)}"><div class="ticks" aria-hidden="true">${[8, 10, 12, 14, 16, 18].map((h) => `<span style="left:${((h - 6.5) / 13) * 100}%">${clock(h)}</span>`).join("")}</div><div class="hr"><p id="a-sunsay">${sunSay()}</p><button class="chip" data-whole="sun" aria-pressed="${S.sun == null}">Whole day</button></div><p class="small">On a clear day. Tap a run to see when it gets sun.</p></div>`;
   /* Two clicks on the map: the drop between them, and the snow's shape from the side */
   function drop() {
@@ -312,8 +328,9 @@ const ATLAS = (() => {
     let levels = [];
     try { levels = JSON.parse(localStorage.runsISki || "[]"); } catch {}
     if (!Array.isArray(levels)) levels = [];
-    S = { p, mode: mode === "scout" ? "scout" : "day", d: null, levels, color: 4, sun: null, sunD: S.sunD || D.today, tool: null, card: null, find: "", h: -1 };
+    S = { p, mode: mode === "scout" ? "scout" : "day", d: null, levels, color: 4, sun: null, sunD: S.sunD || "", tool: null, card: null, find: "", h: -1 };
     S.d = days().find((d) => d === mode) || days()[0] || null;
+    S.sunD ||= S.d || D.today;
     if (S.mode === "day" && !S.d) S.mode = "scout";
     setTimeout(start);
     const back = MTN[p.site];

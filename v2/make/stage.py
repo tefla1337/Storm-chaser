@@ -40,9 +40,15 @@ put("const RAMP=[[0,'#fff6c8'],[1,'#d5ea94'],[2,'#86d29a'],[3,'#40c4c6'],[4,'#3d
 put("const k=picked(R),top=", "if(shut(R,a))return null;const k=picked(R),top=")
 put("all=a.r.map(n=>rows(R).get(n)).filter(Boolean),q=", "all0=a.r.map(n=>rows(R).get(n)).filter(Boolean),all=all0.filter(r=>R.st?.r[r[0]]!='c'),q=")
 put("if(q.length==all.length)return{...a,q};", "if(q.length==all0.length)return{...a,q};")
-put("function through(R,a){", "const shut=(R,a)=>!!R.st&&a.r.some(n=>R.st.r[n]=='c')&&!a.r.some(n=>'gpoh'.includes(R.st.r[n]||'?'));\nfunction through(R,a){")
+# an area is named by what's open in it: "Corbet's, Tensleep Bowl" is Tensleep Bowl while Corbet's is closed
+put("nm:short(a.n),", "nm:openName(R,{n:a.n,r:b.r})[0],")
+put("const t=short(a.n),W=t.length*7.3", "const t=a.nm||short(a.n),W=t.length*7.3")
+put("function through(R,a){", "function openName(R,a){const n=short(a.n),k=n.indexOf(': ')+1,P=n.slice(k&&k+1).split(', '),f=s=>s.toLowerCase().replace(/[^a-z0-9]/g,''),off=P.filter(p=>{const q=f(p).length>3?a.r.filter(r=>f(r).startsWith(f(p))):[];return R.st&&q.length&&q.every(r=>R.st.r[r]=='c')});return off.length&&off.length<P.length?[n.slice(0,k&&k+1)+P.filter(p=>!off.includes(p)).join(', '),off]:[n,[]]}\nconst shut=(R,a)=>!!R.st&&a.r.some(n=>R.st.r[n]=='c')&&!a.r.some(n=>'gpoh'.includes(R.st.r[n]||'?'));\nfunction through(R,a){")
 # Scout's own: the sun on any date (sundate.js) as one more color layer over an evenly lit mountain, and measuring a drop (measure.js)
 put("const lk=o=>", "let SUNDATE={on:0},MEASURE={on:0,draw(){}};const lk=o=>o.c==6?{['x'+SUNDATE.key]:1}:")
+u, g = ("la:LU.la,ac:LU.ac", "la,ac") if "uniforms:{la:LU.la,ac:LU.ac},fragmentShader:'uniform vec4 la,ac;varying float y;" in h else ("la:LU.la", "la")
+put(f"uniforms:{{{u}}},fragmentShader:'uniform vec4 {g};varying float y;", f"uniforms:{{{u},cs:LU.cs={{value:0}}}},fragmentShader:'uniform vec4 {g};uniform float cs;varying float y;")  # Scout's sun keeps a clear sky
+put("vec3(.70,.745,.79),y),la.w);", "vec3(.70,.745,.79),y),la.w*(1.-cs));")
 put("function layCv(k){", "function layCv(k){if(k[0]=='x')return SUNDATE.canvas(k.slice(1));")
 put("const litNow=()=>{", "const litNow=()=>{if(SUNDATE.on)return'lit-cloud';")
 put("S=o=>o.c==1&&o.hr?", "S=o=>o.c==6?SUNDATE.az:o.c==1&&o.hr?")

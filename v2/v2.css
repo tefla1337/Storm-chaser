@@ -711,6 +711,8 @@ html.on-map #main { padding: 0; margin: 0; max-width: none; }
 .a-key:empty { display: none; }
 .a-key span { display: inline-flex; align-items: center; gap: 7px; }
 .a-key i { width: 16px; height: 16px; border-radius: 3px; }
+.grp > .all { margin: 0 0 6px; }
+@media (min-width: 820px) and (max-width: 1240px) { .a-key { bottom: 72px; } }
 .a-see { position: absolute; right: 16px; bottom: 16px; display: flex; gap: 4px; }
 .a-see button { min-height: 44px; min-width: 44px; padding: 4px 13px; border: 0; border-radius: 4px; background: #12282be6; color: #fff; font-size: 16px; font-weight: 600; }
 .a-see .z { font-size: 24px; }
