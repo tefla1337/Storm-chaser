@@ -6,12 +6,15 @@ Usage:
     far_detail.py tries  DATA                            how often each reading comes up on invented reports: opens no report and no gauge
     far_detail.py gauges DATA OUT.md --reviewed          the readings in water, at the public snow gauges near the mountains
     far_detail.py score  DATA REPORTS OUT.md --reviewed  the readings in inches, at the resorts' own reports, and the numbers the app would need
+    far_detail.py app    PAGE.md OUT.json                those numbers, read off that page, for pipeline/app_far.py (far_detail.json); opens no report
 
 DATA is a research-data checkout with colorado-chart/ and backtest/obs/. REPORTS is the private Colorado report file, read where it is and never copied; only totals, averages and shares leave. Needs numpy.
 """
 import collections
 import datetime as dt
+import json
 import pathlib
+import re
 import sys
 from concurrent.futures import ProcessPoolExecutor
 
@@ -360,9 +363,25 @@ def page(fc, have, unit, words=True):
     return "\n".join(L) + "\n"
 
 
+def app(text):
+    """What the app needs, read off a `score` page. "from": by the stretch's first morning, {"any": {place: any-time odds of a 6" morning}, "step": {word: times that}, "half": {word: the range's ends, of the usual}, "held": {word: the share it held}}; "usual": {place: a usual morning's inches on Dec 1, Dec 11 ... Mar 31}."""
+    code, out = {n: c for c, n in HOME.items()}, {"from": {}, "usual": {}}
+    for a, part in zip(SPANS.values(), re.split(r"^## Mornings .*$", text, flags=re.M)[1:], strict=True):
+        odds_, step, half = re.search(r"\*\*For the app, all six winters:\*\* (.*)", part).group(1).split("; ")
+        held = re.search(r"It holds \d+% \(([^)]*)\)", part).group(1)
+        out["from"][str(a[0][0])] = {"any": {c: float(re.search(rf"\b{c} ([\d.]+)", odds_).group(1)) for c in HOME}, "step": {w: float(re.search(rf'([\d.]+) after "{w}"', step).group(1)) for w in WORDS},
+                                     "half": {w: [float(x) for x in re.search(rf"([\d.]+) to ([\d.]+) \({w}\)", half).groups()] for w in WORDS}, "held": {w: int(re.search(rf'after "{w}" (\d+)%', held).group(1)) / 100 for w in WORDS}}
+    for line in text.split("**The usual snow of one morning by date,**")[1].strip().splitlines()[4:]:
+        name, *v = (x.strip() for x in line.strip("| ").split("|"))
+        out["usual"][code[name]] = [float(x) for x in v]
+    return out
+
+
 def main(argv):
     if len(argv) == 2 and argv[0] in ("counts", "tries"):
         globals()[argv[0]](pathlib.Path(argv[1]))
+    elif len(argv) == 3 and argv[0] == "app":
+        pathlib.Path(argv[2]).write_text(json.dumps(app(pathlib.Path(argv[1]).read_text()), separators=(",", ":")) + "\n")
     elif len(argv) == 4 and argv[0] == "gauges" and argv[3] == "--reviewed":
         data = pathlib.Path(argv[1])
         pathlib.Path(argv[2]).write_text(page(cc.load(data), cc.gauges(data), "inches of water", words=False))

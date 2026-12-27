@@ -32,6 +32,11 @@ def usual(times=1., day=30):
     return {n: {c: {m: v[day] * times for m, v in by.items()} for c, by in places.items()} for n, places in af.USUAL.items()}
 
 
+def plain(x):
+    """A place's word without section 70's details."""
+    return {k: x[k] for k in ("word", "of", "to")}
+
+
 def test_from_the_10th_or_11th_report_to_the_14th():
     fell = np.zeros((2, 360))
     fell[0, 24 * 9 + 11] = 1                                                     # the last hour of the 9th morning
@@ -39,16 +44,39 @@ def test_from_the_10th_or_11th_report_to_the_14th():
     fell[1, 24 * 10 + 12] = 4                                                    # the first of the 11th
     fell[1, 24 * 14 + 11] = 8                                                    # the last of the 14th
     fell[1, 24 * 14 + 12] = 16                                                   # past it
-    assert af.left(fell) == {"10": 7, "11": 6}
+    assert af.left(fell) == {"10": 7, "11": 6, "12": 4, "13": 4}
 
 
 def test_the_word_and_its_share():
     assert set(af.USUAL) == set(af.MODELS.values()) and all(set(v) == set(af.MORNING) | set(ar.PLACES) and all(len(x) == 120 and min(x) > 0 for by in v.values() for x in by.values()) for v in af.USUAL.values())
     for times, word in ((1, "about usual"), (1.25, "snowier"), (1.24, "about usual"), (.75, "quieter"), (.76, "about usual")):
         got = af.words(RUN_ID, usual(times + 1e-9 * (times > 1)))
-        assert set(got) == set(af.MORNING) | set(ar.PLACES) and list(got["STORM"]) == ["2027-01-03", "2027-01-04"] and all(x == {"word": word, "of": times, "to": "2027-01-07"} for by in got.values() for x in by.values()), (times, got)
+        assert set(got) == set(af.MORNING) | set(ar.PLACES) and list(got["STORM"]) == ["2027-01-03", "2027-01-04"] and all(plain(x) == {"word": word, "of": times, "to": "2027-01-07"} for by in got.values() for x in by.values()), (times, got)
     both = {"European": usual(1.6)["European"], "American": usual(.8)["American"]}
-    assert af.words(RUN_ID, both)["SMASS"]["2027-01-03"] == {"word": "about usual", "of": 1.2, "to": "2027-01-07"}                    # the two weigh alike
+    assert plain(af.words(RUN_ID, both)["SMASS"]["2027-01-03"]) == {"word": "about usual", "of": 1.2, "to": "2027-01-07"}                    # the two weigh alike
+
+
+def test_the_details():
+    got = af.words(RUN_ID, usual(.7))
+    assert got["STORM"]["2027-01-04"] == {"word": "quieter", "of": .7, "to": "2027-01-07", "much": False, "usual": 9, "range": [0, 7], "held": 8, "big": 2, "any": 4}            # by hand: 4 mornings at 2.27" are 9.08"; 0 to .79 of it; .425 x .47 = .20
+    assert got["STORM"]["2027-01-03"] | {"usual": 11, "range": [0, 9], "held": 7, "big": 2, "any": 5} == got["STORM"]["2027-01-03"]                                           # 11.35"; 0 to .76; .49 x .51 = .25, which is 2 in 10
+    assert set(got["CLN"]["2027-01-04"]) == {"word", "of", "to"}                                                                                                             # Alta and Jackson were not in that test
+    assert [af.words(RUN_ID, usual(x))["CO070"]["2027-01-04"]["much"] for x in (.5, .51, 1.6)] == [True, False, False]
+    for more, lean in ((1, None), (1.3, ["2027-01-04", "2027-01-05"]), (.7, ["2027-01-06", "2027-01-07"])):
+        by = usual()
+        for v in by.values():                                                    # the 11th and 12th morning at `more` times their usual, the 13th and 14th at what is left of 2
+            x = v["STORM"]
+            x["11"], x["13"] = more * (x["11"] - x["13"]) + (2 - more) * x["13"], (2 - more) * x["13"]
+        assert af.words(RUN_ID, by)["STORM"]["2027-01-04"].get("lean") == lean, more
+    old = {n: {c: {m: x for m, x in v.items() if m in ("10", "11")} for c, v in p.items()} for n, p in usual().items()}
+    assert "lean" not in af.words(RUN_ID, old)["STORM"]["2027-01-04"] and af.words(RUN_ID, old)["STORM"]["2027-01-04"]["any"] == 4
+    assert all("range" in x for d in ("2026-11-24", "2027-03-23") for x in af.words(d + "T00:00Z", usual())["SMASS"].values())                                               # both ends of the season
+
+
+def test_they_are_the_tested_details():
+    import far_detail as fd
+    assert (fd.MUCH["quieter"], fd.LEAN) == (af.MUCH, af.LEAN) and [(str(a[0]), a[1] + 1, b[0], b[-1]) for a, b in fd.SPANS.values()] == [(m, int(m) + 2, int(m) + 2, af.LAST) for m in af.DETAIL["from"]]
+    assert set(af.DETAIL["usual"]) == set(fd.HOME) and all(len(v) == 13 for v in af.DETAIL["usual"].values()) and all(set(x["any"]) == set(fd.HOME) and all(set(x[k]) == set(fd.WORDS) for k in ("step", "half", "held")) for x in af.DETAIL["from"].values())
 
 
 def test_no_word_outside_the_tested_dates():
