@@ -1,0 +1,132 @@
+FXUS65 KBOU 271830
+AFDBOU
+
+Area Forecast Discussion
+National Weather Service Denver/Boulder CO
+1130 AM MST Sun Dec 27 2026
+
+.KEY MESSAGES... 
+
+- Light mountain snow this afternoon/evening with generally T-2"
+  of accumulation. No travel impacts anticipated. 
+
+- West-northwest winds gusting 35-50 mph are expected across the 
+  lower eastern foothills and adjacent plains this afternoon.
+
+- Mostly dry and mild from Monday through New Year's Day. The next
+  winter storm arrives January 2-4. 
+
+&&
+
+.DISCUSSION /Through Sunday/...
+Issued at 1130 AM MST Sun Dec 27 2026
+
+GOES Water Vapor shows the trough axis approaching northern 
+Colorado. The drying line of subsidence is currently over northwest 
+Utah and moving quickly east. Webcams in the Park Range so far 
+haven't shown any snow but there is a band of light snow visible 
+from KGJX moving towards the Park and Gore Ranges. Expect snow to 
+begin any minute now and continue until the leading edge of 
+subsidence passes overhead, probably by 6-8 PM. The light snow band 
+is expected to translate southeast across our mountains to the west, 
+but weaken as it does. Accumulating snow of 1-2" is primarily 
+expected only across the Park and northern Front Ranges, with very 
+light accumulations (T-1") across the I-70 corridor and 
+Tenmile/Mosquito Ranges. We do not expect any significant travel 
+impacts from this light snow, and any accumulating snow should be 
+done by 9 PM. Elsewhere, it should remain dry today into tonight, 
+especially the plains and eastern foothills. Highs this afternoon 
+will be in the low 50s across the plains, with 30s in the mountain 
+valleys. WNW winds gusting 35-50 mph are expected across the lower
+foothills and adjacent plains from now through the late afternoon
+hours. Tonight with subsidence and clearing across the mountain 
+valleys, expect it to be seasonably cold with lows in the single 
+digits. Across the plains, expect teens in the river valleys, 20s 
+for the urban heat islands and lower foothills.
+
+On Monday strong northwest flow continues as the weak trough moves 
+into the upper Mississippi Valley before a ridge builds in by Monday 
+evening. Despite strong winds (40 kts) at 700 mb, there won't be 
+enough mixing to bring any strong winds to the surface, with 
+highs expected to be in the mid to upper 40s across the plains, 
+and cooler where inversions are deeper like across central Weld 
+County. Cool air aloft will keep mountain valley temperatures cool
+tomorrow as well, with highs in the upper 20s to low 30s with 
+mostly sunny skies.
+
+Tuesday and Wednesday should remain dry across our area. The ridge 
+moves east of Colorado on Tuesday as another trough moves onshore 
+the Pacific NW coast. Temperatures across the area on Tuesday 
+should be similar to Monday, and continued relatively light winds 
+will keep mixing to a minimum other than the far eastern plains 
+near the Kansas border where south to southeast winds 15-20 mph 
+are expected during the afternoon hours. Despite the southwest 
+flow aloft, cold air advection occurs early Wednesday at 700 mb, 
+so we expect highs again on Wednesday to be similar to Monday and 
+Tuesday.
+
+A lead shortwave trough ejects eastward out of the main trough which 
+remains well off the coast of the Pacific NW on Thursday. It looks 
+pretty dry for our area but can't rule out a few orographic snow 
+showers, primarily for the northern mountains but nothing 
+significant is expected at this point. Otherwise, it should be dry 
+everywhere else across northeast Colorado. In addition to the 
+dryness, southwest flow aloft really ramps up by the end of the work 
+week, and warm advection increases on Friday. Highs on Thursday 
+should be in the mid to upper 50s across the plains, with upper 
+30s to low 40s in the mountain valleys. Add 2-3 degrees to highs 
+for Friday area-wide and there is a 40-50 percent chance 
+(according to ensemble probabilistic output) of hitting 60 for a 
+high on Friday in metro Denver. Increasing southerly winds gusting
+25-30 mph are possible (> 50% chance) across the eastern plains 
+of Colorado on Friday (roughly southeast of a Deer Trail to Akron 
+line), but RH should remain above 15 percent. Further west the 
+winds will be lighter and RH should be 20 percent or higher.
+
+Ensemble model data continue to look favorable for a more 
+significant winter storm this weekend into the next workweek (1/2-
+1/4). It's way too far out to say much of anything yet, other than 
+there are plenty of ingredients looking favorable for a robust 
+snowfall across much of Colorado (especially north central and 
+northeast), 6-8 days from now. A lot can and usually does change 
+over that time, but given the favorable synoptic pattern resulting
+in deep east upslope flow, ensemble agreement in "something" 
+significant developing, and the potential for rich low-level 
+moisture across the southern and central U.S. plains to draw 
+westward into Colorado...this system will be one to watch over the
+coming days.
+
+&&
+
+.AVIATION /18Z TAFS through 18Z Monday/...
+Issued at 1115 AM MST Sun Dec 27 2026
+
+VFR conditions will prevail through the TAF period. Winds turned to 
+the west/northwest a couple hours earlier than previously 
+anticipated at KDEN, and they should remain west/northwesterly for 
+most of the afternoon. Wind speeds have also started picking up in 
+the vicinity of KBJC, with some sites reporting 30+kt gusts and the 
+latest METAR from KBJC reporting gusts of 23kt. These stronger 
+west/northwesterly winds (12-18kts gusting 20-30kts) should move 
+eastward over the metro area in the next hour or so, reaching KDEN 
+and KAPA around 19Z. While we don't expect KDEN and KAPA to see 
+gusts stronger than 30kt, winds could gust up to 40kt at KBJC. 
+Around 00Z this evening, winds should start to weaken to 7-12kt as 
+they turn more northerly, becoming light and variable around 03-04Z. 
+Light southerly winds are expected to settle over the area around 08-
+09Z and should prevail overnight into the morning hours. Winds 
+tomorrow afternoon are expected to be light and southeasterly. Skies 
+should remain mostly clear through the TAF period, with a few clouds 
+in the mid/high levels.
+
+&&
+
+.BOU WATCHES/WARNINGS/ADVISORIES...
+None.
+
+&&
+
+$$
+
+DISCUSSION...Schlatter
+AVIATION...AGS
