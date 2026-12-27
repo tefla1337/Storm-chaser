@@ -83,6 +83,31 @@ with tempfile.TemporaryDirectory() as tmp:
 
 assert "size" not in s.LOOKS, "size has no second say among storms of one size"
 
+# section 62: only storms of the sizes asked for are read, against storms of any size
+small = s.matched(L, set(L), sizes=(4, 23))
+assert len(small) == 90 and {d for d, *_ in small} == {d for d in L if d.month != 11}
+assert {d for d, *_ in s.matched(L, set(L))} == set(L)
+
+# Colorado's gauges: what came in the day before each morning, in inches at the resort, and Jackson's checks on it
+import colorado_days as c  # noqa: E402
+import gzip  # noqa: E402
+with tempfile.TemporaryDirectory() as tmp:
+    f = pathlib.Path(tmp) / "past-storms/colorado/gauges.csv.gz"
+    f.parent.mkdir(parents=True)
+    with gzip.open(f, "wt") as o:
+        o.write("station,date,water_in,depth_in\n335:CO:SNTL,2010-01-01,5.0,40\n335:CO:SNTL,2010-01-02,5.5,46\n335:CO:SNTL,2010-01-03,5.4,44\n335:CO:SNTL,2010-01-05,6.0,50\n335:CO:SNTL,2010-01-06,,51\n")
+    G = c.gains(f)["CABTP"]
+    assert G == {D(2010, 1, 2): (.5, 6.), D(2010, 1, 3): (0., 0.)}, "a loss is nothing, and a day after a gap or without its water isn't known"
+    c.ski.load_runs = lambda work: {"CABTP": {D(2010, 1, n): {"t": dict.fromkeys(range(12, 49, 12), -9. if n < 3 else 0.), "w": dict.fromkeys(range(12, 49, 12), 10.)} for n in (1, 2, 3)}}
+    m = c.Mountain(pathlib.Path(tmp), "CABTP", {"CABTP": (10, 1, 5.5)})
+    assert m.snow[D(2010, 1, 2)][0] == 11 and m.fresh[D(2010, 1, 2)][0] == 12, "5.5 on the gauge's scale came as often as 6 in the reports"
+    assert m.day(D(2010, 1, 5)) is None
+g = np.random.default_rng(3)
+x = g.gamma(1, .3, (4000, 2))
+x = np.c_[8 * x[:, 0] + 2 * x[:, 1], x]
+a, b, six = c.fitted(x)
+assert abs(a - 8) < .01 and abs(b - 2) < .01 and abs(six - 6) < .1, (a, b, six)
+
 r = subprocess.run([sys.executable, str(ROOT / "research/past_storms.py"), "score", "/tmp/none", "/tmp/none"], capture_output=True, text=True)
 assert r.returncode and "Usage" in r.stderr, "score refuses without --reviewed"
 print("ok")

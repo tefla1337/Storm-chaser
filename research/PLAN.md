@@ -4327,6 +4327,48 @@ So on the snow "Not shown" would mean the look probably carries less than about 
 **Weak spots.** One map a day, so a fast low is caught wherever it was at 5 am. The strongest spin in four days may be a second storm's. The hunch came from three of these same storms.
 **Built in** `research/how_far_south.py`.
 
+## 62. Do past storms that looked like this one say how it will go at Jackson's smaller storms, and in Colorado? (rules fixed Dec 27 2026, before any of these storms' results was set beside its matches)
+**Why.** §60 passed at Alta on storms of 8" or more in the model. The New Year's trip is Alta or Jackson, and Jackson's half shows 7.6", under that line; Colorado gets the same storm and was never tried. Aybars, Dec 27: "I want all of those done too and graded if it makes sense." **Gate:** whether the lists for Jackson and Colorado stand on the page as tested or as stories, and what Aybars is asked about the updates.
+
+**Seen before the rules were fixed**
+- All of §60: Alta's two yeses, and beside them Jackson at 8" or more (snow -9%, good days -28%), which was no reading then and gets none now, since it has been seen. A yes at Jackson's smaller storms is therefore half expected.
+- Jackson's ten for New Year's and what they brought (on the page). Colorado: how often gauge and report agree (below), and how many storms the forecasts show. **Not seen:** what fell beside any other of these runs or their matches.
+
+**The same test:** §60's runs, look, matches, baseline, scores and ranges, unchanged, at new storms.
+
+| | Storms read | Runs (with no morning shared) |
+|---|---|---|
+| Jackson | 4" to under 8" in the model | 400 (303) |
+| Colorado | 4" or more in the model, at each of three mountains: Winter Park, Copper, Steamboat | 381, 441 and 627 (260, 290 and 390) |
+
+Four model inches is the lowest line used: about 6" on the ground over four mornings at Alta's ratio of stake to model, less than which is no storm to plan for. Colorado's line isn't 8" as at Alta because only about 60 of 1,469 runs reach it at Winter Park or Copper.
+
+**What came**
+- **Jackson:** as §60, Rendezvous Bowl and §34's good ski day, its Jackson way (light snow by temperature).
+- **Colorado has no stake record that goes back far enough,** so its inches are an estimate from the nearest snow gauge with daily water and depth: Berthoud Summit, Copper Mountain, Tower. Inches at the resort = a x new water + b x new depth, fitted once for each mountain on the resorts' own reports of 2020-21 to 2025-26 (days marked estimated left out), scaled so the sums agree. Each winter by the fit of the other five:
+
+| | Mornings | One morning, r | 6"+ reported, estimated, both | Four mornings together, r | Fresh mornings of four, r |
+|---|---|---|---|---|---|
+| Winter Park | 898 | 0.76 | 97, 93, 55 | 0.84 | 0.61 |
+| Copper | 855 | 0.76 | 58, 56, 36 | 0.87 | 0.77 |
+| Steamboat | 850 | 0.77 | 117, 113, 73 | 0.84 | 0.66 |
+
+  Good enough for a four-morning total; **a single morning's "6 inches" is right about six times in ten,** so a count of good days is blurred, which makes a yes harder to reach and never easier.
+- **A good ski day in Colorado** is §34's, Jackson's way: 6" or more new (or 10" over two mornings), the snow falling at -7.5 C or colder at 700 mb, wind there under 25 knots, -3 C or colder at 5 pm. "6 inches" is the point on the gauge's scale that came as often as a report of 6". Temperature and wind come from the American model's first 48 hours. **Nobody has set this measure against how a Colorado day skied,** and 700 mb is under the ground at Winter Park and Copper on many days, so its wind is the region's, not the summit's.
+
+**Four readings,** two at each place, each as in §60: the ten matches against all storms that size, on the four-morning snow and on the number of good ski days. Colorado's three mountains are read as one, every run of each counted, since they share most storms; whole winters are redrawn, all three together. 97.5% ranges, for two readings at a place; Jackson and Colorado settle different things. The words are §60's: "The look helps", "hurts", "Not shown".
+
+**What each answer does**
+- **Skiing "helps" at a place:** its list on the page is marked tested, says which way the ten lean, and is graded beside Alta's on Jan 4. Aybars is asked whether that place's updates get the paragraph Alta's have; nothing is added without it.
+- **Skiing "Not shown" or "hurts":** the list stays on the page as real mornings, marked as stories, with the reading in a sentence. No proposal.
+- **Snow, whatever comes:** no number moves. "Helps" joins §60's lead, to be set against our own start.
+- **A yes in Colorado holds for the three together,** never for one of them; if one leans the other way, the page says so.
+
+**Beside it, no reading:** each Colorado mountain alone; the plain averages without the small-set correction; how often two or more good days came where the ten averaged under 1, 1 to under 2, and 2 or more.
+
+**Weak spots.** Everything in §60. Winters already read many times. Colorado's inches are estimates, and the fit saw six of the 21 winters' reports. The gauge day runs from 1 am to 1 am, the report to about 5 am. Tower and Berthoud Summit don't stand at the resorts' stakes. **What it can see:** Jackson has about as many runs as Alta had (§60's table: a link that explains a fifth of what size leaves open is found, a tenth often missed); Colorado wasn't tried.
+**Built in** `research/past_storms.py` (`more`; refuses to read without `--reviewed`) and `research/colorado_days.py` (`pull`, `fit`). Tests: `pipeline/test_past_storms.py`. **Order of work:** rules and code reviewed on a different model; one run; the reading in `research/backtest.md`, checked. One PR.
+
 ## Order
 1. Done Dec 15: the archive probe; the Rendezvous Bowl record; the first extraction sample (result and next
    step on `research-data`, `extraction-sample/RESULT.md`); the Hours fill, which mostly failed
