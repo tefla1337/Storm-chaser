@@ -5,13 +5,14 @@ permissions: {contents: read}
 jobs:
   t:
     runs-on: macos-15
-    timeout-minutes: 14
+    strategy: {fail-fast: false, matrix: {b: [webkit, chromium]}}
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
         with: {ref: storm-maps, path: sm, sparse-checkout-cone-mode: false, sparse-checkout: "/maps/index.html\n/maps/*.js\n/maps/*.json\n/maps/*.webp\n!/maps/*-*_*\n!/maps/*-lit-*\n/maps/jackson*\n/maps/altabird-*\n/maps/highlands-*\n/data"}
-      - run: npm init -y >/dev/null && npm i playwright@1.57 >/dev/null 2>&1 && npx playwright install webkit chromium | tail -2
-      - run: cp -f pages/*.html sm/maps/ 2>/dev/null; (cd sm && python3 -m http.server 8123 >/dev/null 2>&1 & echo $! > /tmp/s) ; sleep 2; node run.js; kill $(cat /tmp/s)
+      - run: npm init -y >/dev/null && npm i playwright@1.57 >/dev/null 2>&1 && npx playwright install ${{ matrix.b }} | tail -2
+      - run: cp -f pages/*.html sm/maps/ 2>/dev/null; (cd sm && python3 -m http.server 8123 >/dev/null 2>&1 & echo $! > /tmp/s) ; sleep 2; node run.js ${{ matrix.b }}; kill $(cat /tmp/s)
       - uses: actions/upload-artifact@v4
         if: always()
-        with: {name: shots, path: shots, if-no-files-found: ignore, retention-days: 3}
+        with: {name: 'shots-${{ matrix.b }}', path: shots, if-no-files-found: ignore, retention-days: 3}
