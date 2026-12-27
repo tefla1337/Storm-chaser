@@ -1,6 +1,6 @@
 /* Checks the names on the 3D maps (names.js) and the search over them:  node v2/make/names-check.js [slug ...]
    Needs the app served as again.sh leaves it, on port 8210 (or PORT). At each mountain, from 40 views: every name lies on the screen, beside its own line, on no other name and under none of
-   the page's boxes, also halfway through a turn, when names only slide along; every run and lift can be found by name; and picking one shows its card and its name. Prints what fails. */
+   the page's boxes, also halfway through a turn, when names only slide along; every run and lift can be found by name; picking one, or a tap on its name, shows its card; and the Names button clears them. Prints what fails. */
 const { chromium, webkit } = require(process.env.PLAYWRIGHT || "playwright");
 const AT = `http://localhost:${process.env.PORT || 8210}/`,
   ALL = ["alta", "snowbird", "jackson", "steamboat", "winter-park", "copper", "a-basin", "highlands"],
@@ -53,6 +53,17 @@ const AT = `http://localhost:${process.env.PORT || 8210}/`,
       const got = await p.waitForFunction((n) => document.querySelector(".a-txt h2")?.textContent === n, n, { timeout: 40000 }).then(() => 1, () => 0);
       if (!got) say(`picked ${n}, no card`);
       else if (!(await f.waitForFunction((n) => window.check("NAMES.all()").some((q) => q.on && (q.it.name === n || q.it.lift)), n, { timeout: 40000 }).then(() => 1, () => 0))) say(`${n} is picked but its name isn't on the map`);
+    }
+    /* a tap on a name opens that run or lift, and the Names button takes them all away */
+    await p.evaluate(() => { document.querySelector("[data-close]")?.click(); document.querySelector('[data-see="home"]').click(); });
+    await p.waitForTimeout(2500);
+    const t = await run(`(()=>{NAMES.fresh();show();const q=NAMES.all().find(q=>!q.it.lift&&!q.on),m=q.pts[q.pts.length>>1];return{n:q.it.name,x:m[0],y:m[1]}})()`),
+      at = await p.evaluate(() => { const b = document.querySelector(".a-map iframe").getBoundingClientRect(); return [b.left, b.top]; });
+    await (phone ? p.touchscreen.tap(at[0] + t.x, at[1] + t.y) : p.mouse.click(at[0] + t.x, at[1] + t.y));
+    if (!(await p.waitForFunction((n) => document.querySelector(".a-txt h2")?.textContent === n, t.n, { timeout: 40000 }).then(() => 1, () => 0))) say(`a tap on the name ${t.n} opens ${await p.evaluate(() => document.querySelector(".a-txt h2")?.textContent)}`);
+    if (!phone) {
+      await p.evaluate(() => document.querySelector("[data-names]").click());
+      if (!(await f.waitForFunction(() => !window.check("NAMES.all()").length, null, { timeout: 40000 }).then(() => 1, () => 0))) say("the Names button leaves names up");
     }
     console.log(slug, `${r.names.toFixed(0)} names a view, ${r.most} at most; ${r.ms.toFixed(1)} ms to place them, ${r.worst.toFixed(1)} at worst; ${r.slid} checked while turning, ${r.turned} turned over; ${r.runs.length} runs and ${r.lifts.length} lifts searched`);
     await c.close();

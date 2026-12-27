@@ -25,7 +25,7 @@ live app's a little; its total snow map is the same one, by Kuchera's ratio. The
 In v2 since the night of Dec 26 2026, for all seven maps (eight mountains): the coordinator's choice while Aybars slept, not Aybars's answer, so it stays easy to take out (below). Not in the live app.
 Why it is laid out this way: branch `design/map-and-forecast`, `#proposal`. The code:
 - `v2/atlas.js`: the page, its words, and the doors to it (a mountain's page and a trip, nowhere else). `v2/skiday.json` and `assets/day-*.webp`: each mountain's plan, so other pages show it without loading a map.
-- `make/stage.py` builds `stage.html`, a copy of the storm maps' page cut down to the map, with `stage.js` (takes orders from the page), `sundate.js` (sun and shade at any date and hour) and `measure.js` (measure a drop) put in. The maps' own page is never edited, and `stage.py` stops with the line's text if one it changes is gone.
+- `make/stage.py` builds `stage.html`, a copy of the storm maps' page cut down to the map, with `stage.js` (takes orders from the page), `sundate.js` (sun and shade at any date and hour), `measure.js` (measure a drop) and `names.js` (names along the runs) put in. The maps' own page is never edited, and `stage.py` stops with the line's text if one it changes is gone.
 - `make/readings.py` puts the newest open and closed reading into the copy's `data.json`, and the days table's sun into its `storm.json`, so the two pages can't disagree about the light.
 - `make/skiday.js` and `plans.py` draw the plans.
 
@@ -33,6 +33,9 @@ Why it is laid out this way: branch `design/map-and-forecast`, `#proposal`. The 
 For an artifact: `pack.py WORK/site OUT --newest`, then `pack_maps.py WORK/maps OUT/maps` (`WORK/maps-new` if you gave NEWER). An artifact holds 512 files and 268,435,456 bytes: `pack_maps.py` takes what `pack.py` left (so run it second) and gives up the far squares of full 3D rock first. The live site needs no packing.
 
 **Rules it follows.** Closed terrain isn't in a plan, and the page says under the plan what was left out. That includes an area whose own run is closed while another run in it is open. Where under half of an area's listed runs are open, its line says how many, and the plan's sentence goes to a fuller area of the same kind if there is one. The list used is always the newest one, also for tomorrow; the live maps use it only on the day itself. Highlands is skied and Snowmass only graded, so Snowmass has no map.
+
+**Names and search (branch `v2-run-names`, Dec 27 2026).** `make/names.js` writes run and lift names along their own lines, with the run's hardest rating in front, in place of the maps' flat labels; how one gets its place is at the top of that file. About one run name for every 31,000 square pixels of map (`ROOM`), a third of that over the numbered areas of the ski plan. The Names button clears them, and the choice is kept. The search box in `atlas.js` is over the map in both views ("/" opens it) and finds runs, lifts, areas and `local.json`'s named spots; the map sends it the list (`find()` in `stage.js`). `atlas.js` tells the map which parts its own boxes cover (`keep`), so no name is written there.
+Check after any change to these, or to the maps' lines: `node v2/make/names-check.js [slug ...]`, about a minute a mountain; `SIZE=390x844` for a phone, `WEBKIT=1` for Safari's engine.
 
 **Phones.** They get the live map now (`PHONE_MAP` in `atlas.js`). Set it to false and a phone gets the plan in words, a still picture and the known jumps and cliffs with their videos, and loads no map file but `local.json`. `index.html?still#map-alta` shows that today.
 

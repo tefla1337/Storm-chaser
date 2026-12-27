@@ -203,8 +203,8 @@ const ATLAS = (() => {
   const seek = () => { E.classList.add("finding"); $("#a-q").focus(); };
   /* What of the map is under this page's own boxes, so no name is written there */
   const keep = () => {
-    const m = $(".a-map"), b = m?.getBoundingClientRect();
-    if (!b || !live) return;
+    const b = E?.isConnected && live && $(".a-map").getBoundingClientRect();
+    if (!b) return;
     order({ keep: [...E.querySelectorAll(".a-key, .a-see, .a-search, .a-bar, .a-side")].map((x) => x.getBoundingClientRect()).filter((r) => r.width && r.right > b.left && r.left < b.right && r.bottom > b.top && r.top < b.bottom).map((r) => [r.left - b.left - 4, r.top - b.top - 4, r.right - b.left + 4, r.bottom - b.top + 4].map(Math.round)) });
   };
   /* What was tapped, in the panel's place, with a way back */
@@ -383,7 +383,6 @@ const ATLAS = (() => {
     const up = (q) => { removeEventListener("pointerup", up); const dy = q.clientY - y0; if (Math.abs(dy) > 24) { E.dataset.sheet = Math.max(0, Math.min(2, s0 + (dy < 0 ? 1 : -1))); dragged = performance.now(); } };
     addEventListener("pointerup", up);
   }
-  addEventListener("resize", () => E?.isConnected && keep());
   addEventListener("keydown", (e) => E?.isConnected && !STILL() && keys(e));
   function start() {
     E = $("#atlas");
@@ -393,7 +392,8 @@ const ATLAS = (() => {
     E.addEventListener("pointerdown", drag);
     E.addEventListener("pointerdown", (e) => e.target.closest("[data-go]") && e.preventDefault()); // or the box loses its place, and the list closes, before the tap counts
     E.addEventListener("focusout", (e) => e.target.id === "a-q" && setTimeout(() => E?.isConnected && document.activeElement?.id !== "a-q" && closeFind(), 150));
-    E.addEventListener("transitionend", (e) => e.target.matches(".a-side") && keep());
+    const ro = new ResizeObserver(keep); // the window, the phone's sheet, the legend
+    [".a-map", ".a-side", ".a-key", ".a-search"].forEach((q) => ro.observe($(q)));
     $("#a-place").onchange = (e) => location.replace(`#map-${e.target.value}${S.mode === "scout" ? "-scout" : ""}`); // the way back stays one step
     $(".a-back").onclick = (e) => { 
       if (!history.state?.prev) return;
