@@ -70,3 +70,40 @@ for name, k in (("6 or more above, less the rest", v["a"] - v["n"] >= 6), ("Colo
     under = [np.bincount(w.of, q.astype(float), len(w.names)) for q in (k, ~k)]
     r = np.percentile(np.subtract(*[(w.w @ t) / (w.w @ u) for t, u in zip(top, under)]), [2.5, 97.5])
     print(f"  Alta by 6+, {name}: {np.subtract(*[t.sum() / u.sum() for t, u in zip(top, under)]):+.0%} ({r[0]:+.0%} to {r[1]:+.0%})")
+
+# Alta's number held still (the reviewer's point: the two numbers rise together, so Colorado's alone hides what it does)
+won, d = v["ga"] - v["gh"] >= 6, v["ga"] - v["gh"]
+print(f"Alta's number held still, all 21 winters; the two numbers go together, r {np.corrcoef(v['a'], v['n'])[0, 1]:.2f}")
+for a0, a1 in ((12, 18), (18, 99)):
+    for lo, hi in ((0, 9), (9, 12), (12, 99)):
+        line(f"Alta {a0} to {a1}, Colorado {lo} to {hi}", v, (v["a"] >= a0) & (v["a"] < a1) & (v["n"] >= lo) & (v["n"] < hi))
+
+
+def share_diff(name, v, k, j):
+    w, won = h.Winters(v["s"], 4000), v["ga"] - v["gh"] >= 6
+    n = len(w.names)
+    r = np.nanpercentile(np.subtract(*[(w.w @ np.bincount(w.of, won * q, n)) / (w.w @ np.bincount(w.of, q.astype(float), n)) for q in (k, j)]), [2.5, 97.5])
+    print(f"  Alta by 6+, {name}: {won[k].mean() - won[j].mean():+.0%} ({r[0]:+.0%} to {r[1]:+.0%})")
+
+
+for name, x in (("all", v), ("six winters", pack(by[h.MAIN])), ("fifteen older", pack(old))):
+    mid = x["a"] < 18
+    share_diff(f"{name}: Alta 12 to 18, Colorado 12 or more, less under 9", x, mid & (x["n"] >= 12), mid & (x["n"] < 9))
+    far = x["a"] - x["n"] >= 6
+    share_diff(f"{name}: 6 or more above, less the rest", x, far, ~far)
+
+# For a Colorado correction: the inches a resort reported for each inch the ensemble's average gave (water times Utah's ratio), by how many mornings ahead
+print("reported over forecast, December to mid April, by mornings ahead")
+for c in h.HOME:
+    for f in h.o.FAMS:
+        out = []
+        for lead in ((2, 3), (4, 5), (6, 7), (8, 9)):
+            got = said = 0.0
+            for (g, k, d), x in fc.items():
+                if (g, k) == (f, c):
+                    for m in lead:
+                        y = have[c].get(d + h.p15.D1 * m)
+                        if y is not None:
+                            got, said = got + y, said + float(np.mean(x[m - h.o.MORNINGS[0]]))
+            out.append(f"{lead[0]}-{lead[1]}: {got / said:.2f}")
+        print(f"  {h.HOME[c]}, {f}: " + ", ".join(out))
