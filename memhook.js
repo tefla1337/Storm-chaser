@@ -1,0 +1,11 @@
+(()=>{const P=WebGL2RenderingContext.prototype,T=new Map,B=new Map,Rb=new Map;let u=0,bt={},bb={},rb=null;const w=(k,f)=>{const o=P[k];P[k]=function(...a){const r=o.apply(this,a);try{f(this,a,r)}catch(e){}return r}};
+w('activeTexture',(g,a)=>u=a[0]);w('bindTexture',(g,a)=>{bt[u+'.'+a[0]]=a[1]});w('bindBuffer',(g,a)=>{bb[a[0]]=a[1]});w('bindRenderbuffer',(g,a)=>rb=a[1]);w('bindVertexArray',(g)=>{bb[34963]=null});
+const bp=(f)=>({6407:3,6408:4,6402:4,34836:16,34842:8,33190:4,36012:4,35056:4,33321:1,33323:2}[f]||4);
+const cur=t=>bt[u+'.'+(t>=34069&&t<=34074?34067:t)];
+w('texImage2D',(g,a)=>{if(a[1])return;const t=cur(a[0]);let W,H;if(a.length>=9){W=a[3];H=a[4]}else{W=a[5].width||a[5].videoWidth;H=a[5].height}const o=T.get(t)||{};o.b=W*H*bp(a[2]);o.m=0;T.set(t,o)});
+w('texStorage2D',(g,a)=>{T.set(cur(a[0]),{b:a[3]*a[4]*bp(a[2]),m:a[1]>1})});
+w('generateMipmap',(g,a)=>{const o=T.get(cur(a[0]));if(o)o.m=1});w('deleteTexture',(g,a)=>T.delete(a[0]));
+w('bufferData',(g,a)=>B.set(bb[a[0]],{b:typeof a[1]=='number'?a[1]:a[1].byteLength,i:a[0]==34963}));w('deleteBuffer',(g,a)=>B.delete(a[0]));
+w('renderbufferStorage',(g,a)=>Rb.set(rb,{b:a[2]*a[3]*4}));w('renderbufferStorageMultisample',(g,a)=>Rb.set(rb,{b:a[1]*a[3]*a[4]*4}));w('deleteRenderbuffer',(g,a)=>Rb.delete(a[0]));
+window.GMEM=()=>{const s=(M,f)=>{let n=0;M.forEach(o=>n+=f(o));return Math.round(n/1048576)};return{tex:s(T,o=>o.b*(o.m?4/3:1)),buf:s(B,o=>o.b),rb:s(Rb,o=>o.b),heap:performance.memory?Math.round(performance.memory.usedJSHeapSize/1048576):0}};
+window.GTEX=()=>[...T.values()].map(o=>Math.round(o.b/1048576)).sort((a,b)=>b-a).slice(0,40).join()})();
