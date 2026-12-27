@@ -713,6 +713,8 @@ const STILL=(()=>{const no={held:()=>false,changed(){},on:0,set(){}};if(!gl||!LO
    size();sig=key();S.n=0;S.per=1;R3.copyFramebufferToTexture&&0;S.w1=S.w1||(()=>{const t=new THREE.DataTexture(new Uint8Array([255,255,255,255]),1,1,THREE.RGBAFormat);t.needsUpdate=true;return t})();RAW(scene,cam);R3.copyFramebufferToTexture(new THREE.Vector2,P)}
   if(S.n<S.max){if(S.n>2)S.per=dt<24?Math.min(6,S.per+.5):Math.max(1,S.per*.6);for(let i=0;i<Math.floor(S.per)&&S.n<S.max;i++)sample(S.n++);if(!S.ext)show2()}
   if(S.n<S.max)requestAnimationFrame(tick);else{going=0;LOOKS.redo()}};
+ // for timing: one of the pictures by itself
+ S.one=i=>{size();S.w1=S.w1||LOOKS.white;sample(i)};
  S.held=()=>{if(!S.on||!sig||S.n<1||LU.ac.value.x>.5)return false;if(sig!==key())return false;show2();return true};
  S.changed=()=>{if(!S.on)return;if(S.n)LOOKS.redo();sig='';S.n=0;t0=performance.now();if(!going){going=1;last=t0;clearTimeout(S.tm);S.tm=setTimeout(()=>requestAnimationFrame(tick),S.wait)}};
  S.set=v=>{S.on=v;if(!v){sig='';free()}ask()};

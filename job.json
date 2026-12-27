@@ -1,112 +1,105 @@
 [
 {
-"name": "what costs",
+"name": "jackson live.html",
 "b": "chromium",
 "phone": 1,
+"h": 882,
+"w": 362,
+"m": "jackson",
+"page": "live.html",
 "views": [
 "tower"
 ],
 "rep": 2,
+"limit": 100,
+"x": []
+},
+{
+"name": "jackson still.html",
+"b": "chromium",
+"phone": 1,
+"h": 882,
+"w": 362,
+"m": "jackson",
+"page": "still.html",
+"views": [
+"tower"
+],
+"rep": 2,
+"limit": 100,
 "x": [
 [
-"no trees",
-"window._t=st.t;st.t=0",
-"st.t=_t"
-],
-[
-"no rock",
-"FINE.cl.forEach(F=>{F.cl.visible=false});window._s=FINE.steep;FINE.steep=()=>{}",
-"FINE.steep=_s"
-],
-[
-"rock+sheet off, cut off",
-"window._s=FINE.steep;FINE.steep=()=>{};FINE.cl.forEach(F=>{F.cl.visible=F.cu.visible=false;if(F.fm&&F.fm.material.uniforms.cn)F.fm.material.uniforms.cn.value=0})",
-"FINE.steep=_s"
-],
-[
-"2 m ground only",
-"window._s=FINE.steep;FINE.steep=()=>{};FINE.all.forEach(F=>{if(F.cl)F.cl.visible=F.cu.visible=false;if(F.fm)F.fm.visible=false;F.mesh.visible=true})",
-"FINE.steep=_s"
-],
-[
-"ground off, rock only",
-"window._s=FINE.steep;FINE.steep=()=>{};FINE.all.forEach(F=>{if(F.cu)F.cu.visible=false;if(F.fm)F.fm.visible=false})",
-"FINE.steep=_s"
-],
-[
-"half the dots",
-"window._p=window.devicePixelRatio;Object.defineProperty(window,'devicePixelRatio',{value:1.41,configurable:true})",
-"Object.defineProperty(window,'devicePixelRatio',{value:2,configurable:true})"
-],
-[
-"all ground plain color",
-"window._m=[];scene.traverse(o=>{if(o.isMesh&&!o.isInstancedMesh&&o.renderOrder!=-9){_m.push([o,o.material]);o.material=new THREE.MeshBasicMaterial({color:0x8899aa,side:2})}})",
-"_m.forEach(([o,m])=>o.material=m)"
-],
-[
-"no close-up look code",
-"for(const k of ['x']){}window._q=[];scene.traverse(o=>{if(o.isMesh&&o.material&&o.material.fragmentShader&&/uniform sampler2D t,d,l0/.test(o.material.fragmentShader)&&!_q.find(q=>q[0]==o.material))_q.push([o.material,o.material.fragmentShader])});_q.forEach(([m,f])=>{let s=f.replace(/\\/\\*C1\\*\\/if\\(fine[^]*?\\/\\*C2\\*\\//,'').replace(/\\/\\*CMP\\*\\/\\{[^}]*\\}/,'');m.fragmentShader=s;m.needsUpdate=true})",
-"_q.forEach(([m,f])=>{m.fragmentShader=f;m.needsUpdate=true})"
-],
-[
-"no holes cut (whole squares)",
-"for(const k of ['x']){}window._q=[];scene.traverse(o=>{if(o.isMesh&&o.material&&o.material.fragmentShader&&/uniform sampler2D t,d,l0/.test(o.material.fragmentShader)&&!_q.find(q=>q[0]==o.material))_q.push([o.material,o.material.fragmentShader])});_q.forEach(([m,f])=>{if(m.uniforms.cn&&m.uniforms.cn.value>0||m.uniforms.lo)return;m.fragmentShader=f.replace(/if\\(cn>\\.5\\)\\{.*?discard;\\}/,'').replace(/if\\(tn\\.x>0\\.\\)\\{[^}]*\\}/,'');m.needsUpdate=true})",
-"_q.forEach(([m,f])=>{m.fragmentShader=f;m.needsUpdate=true})"
+"one still picture",
+"(async()=>{for(let i=0;i<60&&!LOOKS.ready();i++)await new Promise(r=>setTimeout(r,100));window._r=R3.render;let i=0;R3.render=()=>STILL.one(i++)})()",
+"R3.render=_r"
 ]
 ]
 },
 {
-"name": "what costs",
-"b": "webkit",
+"name": "highlands live.html",
+"b": "chromium",
 "phone": 1,
+"h": 882,
+"w": 362,
+"m": "highlands",
+"page": "live.html",
 "views": [
-"tower"
+"filip"
 ],
+"rep": 2,
+"limit": 100,
+"x": []
+},
+{
+"name": "highlands still.html",
+"b": "chromium",
+"phone": 1,
+"h": 882,
+"w": 362,
+"m": "highlands",
+"page": "still.html",
+"views": [
+"filip"
+],
+"rep": 2,
+"limit": 100,
 "x": [
 [
-"no trees",
-"window._t=st.t;st.t=0",
-"st.t=_t"
+"one still picture",
+"(async()=>{for(let i=0;i<60&&!LOOKS.ready();i++)await new Promise(r=>setTimeout(r,100));window._r=R3.render;let i=0;R3.render=()=>STILL.one(i++)})()",
+"R3.render=_r"
+]
+]
+},
+{
+"name": "computer live.html",
+"b": "chromium",
+"m": "jackson",
+"page": "live.html",
+"views": [
+"tower",
+"mid"
 ],
-[
-"no rock",
-"FINE.cl.forEach(F=>{F.cl.visible=false});window._s=FINE.steep;FINE.steep=()=>{}",
-"FINE.steep=_s"
+"rep": 1,
+"limit": 130,
+"x": []
+},
+{
+"name": "computer still.html",
+"b": "chromium",
+"m": "jackson",
+"page": "still.html",
+"views": [
+"tower",
+"mid"
 ],
+"rep": 1,
+"limit": 130,
+"x": [
 [
-"rock+sheet off, cut off",
-"window._s=FINE.steep;FINE.steep=()=>{};FINE.cl.forEach(F=>{F.cl.visible=F.cu.visible=false;if(F.fm&&F.fm.material.uniforms.cn)F.fm.material.uniforms.cn.value=0})",
-"FINE.steep=_s"
-],
-[
-"2 m ground only",
-"window._s=FINE.steep;FINE.steep=()=>{};FINE.all.forEach(F=>{if(F.cl)F.cl.visible=F.cu.visible=false;if(F.fm)F.fm.visible=false;F.mesh.visible=true})",
-"FINE.steep=_s"
-],
-[
-"ground off, rock only",
-"window._s=FINE.steep;FINE.steep=()=>{};FINE.all.forEach(F=>{if(F.cu)F.cu.visible=false;if(F.fm)F.fm.visible=false})",
-"FINE.steep=_s"
-],
-[
-"half the dots",
-"window._p=window.devicePixelRatio;Object.defineProperty(window,'devicePixelRatio',{value:1.41,configurable:true})",
-"Object.defineProperty(window,'devicePixelRatio',{value:2,configurable:true})"
-],
-[
-"all ground plain color",
-"window._m=[];scene.traverse(o=>{if(o.isMesh&&!o.isInstancedMesh&&o.renderOrder!=-9){_m.push([o,o.material]);o.material=new THREE.MeshBasicMaterial({color:0x8899aa,side:2})}})",
-"_m.forEach(([o,m])=>o.material=m)"
-],
-[
-"no close-up look code",
-"for(const k of ['x']){}window._q=[];scene.traverse(o=>{if(o.isMesh&&o.material&&o.material.fragmentShader&&/uniform sampler2D t,d,l0/.test(o.material.fragmentShader)&&!_q.find(q=>q[0]==o.material))_q.push([o.material,o.material.fragmentShader])});_q.forEach(([m,f])=>{let s=f.replace(/\\/\\*C1\\*\\/if\\(fine[^]*?\\/\\*C2\\*\\//,'').replace(/\\/\\*CMP\\*\\/\\{[^}]*\\}/,'');m.fragmentShader=s;m.needsUpdate=true})",
-"_q.forEach(([m,f])=>{m.fragmentShader=f;m.needsUpdate=true})"
-],
-[
-"no holes cut (whole squares)",
-"for(const k of ['x']){}window._q=[];scene.traverse(o=>{if(o.isMesh&&o.material&&o.material.fragmentShader&&/uniform sampler2D t,d,l0/.test(o.material.fragmentShader)&&!_q.find(q=>q[0]==o.material))_q.push([o.material,o.material.fragmentShader])});_q.forEach(([m,f])=>{if(m.uniforms.cn&&m.uniforms.cn.value>0||m.uniforms.lo)return;m.fragmentShader=f.replace(/if\\(cn>\\.5\\)\\{.*?discard;\\}/,'').replace(/if\\(tn\\.x>0\\.\\)\\{[^}]*\\}/,'');m.needsUpdate=true})",
-"_q.forEach(([m,f])=>{m.fragmentShader=f;m.needsUpdate=true})"
+"one still picture",
+"(async()=>{for(let i=0;i<60&&!LOOKS.ready();i++)await new Promise(r=>setTimeout(r,100));window._r=R3.render;let i=0;R3.render=()=>STILL.one(i++)})()",
+"R3.render=_r"
 ]
 ]
 }
