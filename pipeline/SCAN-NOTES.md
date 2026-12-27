@@ -64,6 +64,9 @@ Agreed Dec 11.
 - The flow fetcher stores whatever cycle is newest (00/06/12/18z).
 
 ### Always
+- **Short reads (`short_read.py`, Dec 26):** an update took in an estimated 165,000 to 225,000 tokens before it thought; the commands take about 45,000 to 55,000 off. They change how
+  the same inputs are read, not which, so no new method version. What each prints and leaves out, and when it sends the run to the whole file: its header. On the six updates of Dec 24 to
+  26, nothing written was found to need a part of `DECISIONS.md`, the discussions or the open Jackson logs that is left out.
 - **`latest/nbm.md`:** the baseline the NWS and forecasters adjust from. Its snow carries the NBM's own snow ratio. Why its water stops at 36 h: `DECISIONS.md` Dec 22, `pipeline/fetch_nbm.py` header.
 - **700 hPa terrain:** audit F-01.
 - **`research-data`:** rerun by hand on Aybars's PC, not on a schedule.
