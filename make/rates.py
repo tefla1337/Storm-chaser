@@ -1,7 +1,7 @@
 # Writes run ratings, area ratings and the day's open and groomed runs into site/data.json. Run last, after blues.py merge.
 # runs[i] = [name, path, [levels] or null, 1 if from OpenStreetMap, per-run scores]; areas[i].g = median level, .m = hardest (counting an EX way in).
 # Lists come from the resorts (resort.py; RESORT_LISTS=<folder> reads saved copies). A-Basin's and Highlands' lists have no EX level,
-# so a double black there that OpenStreetMap calls EX keeps the stricter rating (East Wall, Steep Gullies, Flip's Leap).
+# so a double black there that OpenStreetMap calls EX keeps the stricter rating (East Wall, Steep Gullies, Filip's Leap).
 import collections,json,pickle,statistics,sys
 from resort import finder,lists,status
 OS=dict(novice=0,easy=0,intermediate=1,advanced=3,expert=4,extreme=5)

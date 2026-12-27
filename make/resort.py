@@ -50,7 +50,7 @@ def lists(n):return [t for k in PART.get(n,(n,)) for t in one(k)[0]]
 ALIAS={'winterpark':{"Baldy's":'Baldys Chute',"Jeff's":'Jeffs Chute',**{c+' Chute':'Alphabet Chutes' for c in 'ABCDEFG'}},
  'copper':{'The Taco / Curecanti':'The Taco'},'altabird':{'Cirque Trail':'Cirque Traverse','Three Bears':'3 Bears','East Baldy Traverse':'East Baldy Traverse (EBT)','West 2nd South On-Ramp':'W. 2nd S. On-Ramp'},
  'abasin':{**{f'Steep Gully {i}':f'SG {i}' for i in range(1,6)},**{f'{x} Tree Chute':'Tree Chutes 1-8' for x in('1st','2nd','3rd','4th','5th','6th','7th','8th')},"David's Run":"1st Alley - David's Run",'4th Alley':'4th Alley (West Alley)','Noth Fork':'North Fork','West Gullly':'West Gully','TB Glade':'TB Glades','Cabin Glades':'Cabins Glades'},
- 'highlands':{"Flip's Leap":"Filip's Leap",'Exibition':'Exhibition','Riverside Dr.':'Riverside Drive','T-Lazy Catwalk':'T-Lazy-7 Catwalk',"Troyer's Trail":"Troyer's",'Heather-Bedlam':'Heatherbedlam','Jerome':'Jerome Park'},
+ 'highlands':{'Exibition':'Exhibition','Riverside Dr.':'Riverside Drive','T-Lazy Catwalk':'T-Lazy-7 Catwalk',"Troyer's Trail":"Troyer's",'Heather-Bedlam':'Heatherbedlam','Jerome':'Jerome Park'},
  'snowmass':{'West I':'West 1 & 2','West II':'West 1 & 2'}}
 def norm(s,base=False):
     s=unicodedata.normalize('NFKD',s).encode('ascii','ignore').decode().lower().replace('&','and').replace("'",'');s=re.sub(r'\bst\b\.?','saint',s)
