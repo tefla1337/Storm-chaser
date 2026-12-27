@@ -5167,7 +5167,7 @@ Clockwise turns, the way a cold front's wind usually goes: 49 of 101; the others
 - **When it leaves one out it mostly has a smaller swing or none:** under 20 degrees in 36 of 82, 20 to 40 in 38.
 - **What it does to the map:** in the three hours after a turn the page's side was right in 112 of 143 hours when HRRR had the turn, 118 of 191 when it didn't. Over the whole storm day it is right in 80% of hours with a turn and 91% without.
 
-**By the rules, put forward to Aybars** (the maps' "About" text, `storm-maps`): "A change of wind can come about three hours earlier or later than shown" gets one more sentence: "And it can be missing: when the wind at a weather station on top of a Colorado mountain swung 60 degrees or more in a storm, the forecast from the evening before showed a clear swing within three hours less than half the time."
+**By the rules, live since Aybars's yes, Dec 26** (the maps' "About" text, `storm-maps`): "A change of wind can come about three hours earlier or later than shown" gets one more sentence: "And it can be missing: when the wind at a weather station on top of a Colorado mountain swung 60 degrees or more in a storm, the forecast from the evening before showed a clear swing within three hours less than half the time."
 
 **Limits.** One run a day; the page also has fresher ones, which may have more of the turns. The 41% rests on a chosen bar (40 degrees, 5 mph), and a turn at one station can be its own ridge's doing, which counts as a miss here. HRRR picks the storm days. Alta, Snowbird and Jackson were read every second hour only and are not in here.
 
