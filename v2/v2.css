@@ -676,6 +676,7 @@ h2 + .cols { margin-top: 12px; }
 .mhead .in2 .btn:is(:hover, :focus-visible) { background: #000; }
 .a-ht { margin-top: 14px; max-width: 72ch; }
 .a-ht b { font-family: var(--face); font-size: 1.12em; }
+.a-tease > h2 { margin-bottom: 14px; }
 .a-tease .t1 { display: grid; gap: 14px; align-content: start; }
 .a-tease .one .t1 { grid-template-columns: minmax(0, 1.5fr) minmax(300px, 1fr); gap: 32px; }
 .a-tease .pic img { display: block; width: 100%; height: auto; aspect-ratio: 15 / 8; object-fit: cover; border-radius: 6px; }
@@ -810,11 +811,8 @@ html.on-map #main { padding: 0; margin: 0; max-width: none; }
   .a-see { right: 8px; bottom: 22px; }
   .a-see .z, .a-see [data-see="above"] { display: none; }
   .atlas[data-sheet="2"] :is(.a-key, .a-see) { display: none; }
-  /* the slider first, so its hour can be watched on the map above it */
-  .atlas[data-mode="day"] .a-txt { display: flex; flex-direction: column; }
-  .atlas[data-mode="day"] .a-txt > * { order: 2; }
-  .atlas[data-mode="day"] .a-txt > .a-days { order: 0; margin-bottom: 8px; }
-  .atlas[data-mode="day"] .a-txt > .a-hours { order: 1; margin: 0; padding: 0; border: 0; }
+  .atlas[data-mode="day"] .a-txt > .a-days { margin-bottom: 8px; }
+  .atlas[data-mode="day"] .a-txt > h2 { font-size: 21px; }
   .a-hours .hr { min-height: 0; margin: 6px 0 4px; }
   .a-hours .hr p { font-size: 15px; }
 }

@@ -163,7 +163,7 @@ const STAGE = (() => {
   pick = (n, go) => {
     pick0(n, go);
     const a = PL.a?.[n - 1] || M?.R.areas[n - 1];
-    if (a) up({ area: { i: n - 1, n: openName(M.R, a)[0], lo: a.e[0], hi: a.e[1], mean: a.e[2], steep: a.e[3], sun: hrs(M.R.areas[n - 1]), mark: a.h == null ? "" : `${MK[a.h]} ${LV[a.h]}`, runs: a.r.filter((x) => M.R.runs.some((r) => r[0] == x)).map((x) => ({ n: x, st: M.R.st?.r[x] || "" })) } });
+    if (a) up({ area: { i: n - 1, n: a.nm || openName(M.R, a)[0], lo: a.e[0], hi: a.e[1], mean: a.e[2], steep: a.e[3], sun: hrs(M.R.areas[n - 1]), mark: a.h == null ? "" : `${MK[a.h]} ${LV[a.h]}`, runs: M.R.areas[n - 1].r.filter((x) => M.R.runs.some((r) => r[0] == x)).map((x) => ({ n: x, st: M.R.st?.r[x] || "" })) } });
   };
   SPOT.open = (l, p) => {
     if (p) up({ spot: LOC[st.m].indexOf(l) });

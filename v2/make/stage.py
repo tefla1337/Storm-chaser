@@ -23,6 +23,7 @@ body>*:not(#map):not(#stgx){display:none!important}
 #stgx>*,#map .look,#map .pad{display:none!important}
 #map #comp{right:12px;top:12px;width:56px!important;height:56px!important}#map #sky{right:12px;top:76px;width:72px!important;height:auto!important}
 #load{color:#fff}
+@media(pointer:coarse){#tip{display:none!important}}
 </style>
 <script>/* A saved copy of the data is read as of when it was saved, or its forecast would count as stale */
 {const at=+new URLSearchParams(location.search).get('at'),R=Date;if(at){const t0=performance.now();window.Date=class extends R{constructor(...a){a.length?super(...a):super(at+performance.now()-t0)}static now(){return at+performance.now()-t0}}}}</script>
