@@ -4315,6 +4315,18 @@ So on the snow "Not shown" would mean the look probably carries less than about 
 **Changed for the page after the result, on the coming storm's forecasts alone:** the live model has thirty members besides the last, and which five are taken matters (New Year's: 8.0 to 13.6 model inches; the ten matches averaged 1.2 to 2.4 good days). So `like` matches six sets of five, each the way the test did, and the page's ten are the storms that came up in the most sets. Putting six sets together was not tested. A line planned beside the readings, how close the five nearest are for the coming storm, was dropped then too: with six sets there is no one list to measure.
 **Built in** `research/past_storms.py` (`pull`, `counts`, `tries`; `score` refuses without `--reviewed`; `like` makes the page's list). Tests: `pipeline/test_past_storms.py`, made-up storms. **Order of work:** rules and code reviewed on a different model; one run; the reading in `research/backtest.md`, checked. One PR.
 
+## 61. When a storm fizzles at Alta, had its center gone by too far south? (rules fixed Dec 27 2026, before any of it was read beyond three storms)
+**Why.** Of the ten past storms closest to the New Year's one (§60), four brought under 8". On two of those the 500 mb low really passed over Arizona or the Mexican border; on the best of the ten (Jan 2023) it crossed southern Utah, where the forecast has it now. The Weather Service's stated doubt is the same: whether the trough comes inland whole or breaks off south. Three storms are a story. **Gate:** what Aybars should watch in the next two days' runs, and whether we can put a number on it. No number or call of ours changes.
+
+**The storms:** §60's Alta runs, 8" or more of model snow four days out, known mornings. **The maps:** 500 mb heights at 12z on the five report times (r+3 to r+7), NCEP's reanalysis on its own 2.5-degree grid, the same points as §60's maps.
+**The center:** on each map, the spin of the wind that the heights imply (their Laplacian, divided by the Coriolis factor), at every grid point from 27.5 to 50N and 120 to 105W. The point with the most spin over the five maps is where the storm's center passed; its latitude is fitted between grid points. One definition, tried once.
+
+**One reading:** what fell less the middle of all storms that size (§60's), where the center passed **south of 37.5N** (about 200 miles south of Alta) against everywhere else. "South costs Alta": the difference's range, whole winters redrawn, 95%, under 0. "Not shown" otherwise.
+**Beside it, no reading:** four bands (south of 32.5, to 37.5, to 42.5, north of it): runs, what fell against size, how often under 8", good ski days; the same by the forecast's own average map, which says how much a forecast at that range already knew.
+**What it does.** "South costs Alta": Aybars's page says how far south to watch for, with the counts, and how many of the thirty members of the newest run go south. "Not shown": the page says the idea came from three storms and didn't hold on the rest.
+**Weak spots.** One map a day, so a fast low is caught wherever it was at 5 am. The strongest spin in four days may be a second storm's. The hunch came from three of these same storms.
+**Built in** `research/how_far_south.py`.
+
 ## Order
 1. Done Dec 15: the archive probe; the Rendezvous Bowl record; the first extraction sample (result and next
    step on `research-data`, `extraction-sample/RESULT.md`); the Hours fill, which mostly failed
