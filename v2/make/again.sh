@@ -15,7 +15,7 @@ lay() { # lay TO [NEWER]: links to every map file, and our own copies of the two
   python3 "$H/readings.py" "$W/site/data" "$W/$1" >/dev/null; python3 "$H/stage.py" "$W/$1" "$W/$1/stage.html"
 }
 lay maps; [ -z "$N" ] || lay maps-new "$N"
-mkdir "$W/app"; ln -s "$V"/* "$W/app/"; ln -s "$W/site/data" "$W/app/data"; ln -s "$W/maps" "$W/app/maps"
+mkdir "$W/app"; ln -s "$V"/* "$W/app/"; rm "$W/app/assets"; cp -rs "$W/site/assets" "$W/app/assets"; ln -sf "$V"/assets/* "$W/app/assets/"; ln -s "$W/site/data" "$W/app/data"; ln -s "$W/maps" "$W/app/maps"
 python3 -m http.server "$PORT" -d "$W/app" >/dev/null 2>&1 & S=$!; trap 'kill $S' EXIT; sleep 1
 P=""; for i in "1 alta winter-park highlands" "2 jackson a-basin steamboat" "3 snowbird copper"; do set -- $i; n=$1; shift
   PORT=$PORT node "$H/skiday.js" "$W/plans-$n" "$@" & P="$P $!"; done
