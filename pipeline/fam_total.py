@@ -40,7 +40,7 @@ clone of only those files into a temporary folder (as obs.yml does), or a checko
     app_radar.FIT; in a run's first hours `bend` and its level instead. One ratio there fits two temperatures, and the one at the bend's top (-14.5 C) or warmer is taken: a colder storm isn't warm either way.
   - Utah's (Dec 24 2026), wherever the chart's isn't used: first morning January 1 to April 10, a middle of 5" or more a tenth higher: on rebuilt past charts
     those months' reports beat Utah's middle 6 to 6.5 times in 10 (research/backtest.md, "Why our European reads twice Utah's at Alta").
-- Our own early read (Dec 26 2026), Alta and Jackson: while branch `early` (early_ens.py) holds a newer European ensemble run than the chart used, one line gives its average for these mornings beside the run 12 hours before it, both read by us and
+- Our own early read (Dec 26 2026), Alta and Jackson: while branch `early` (early_ens.py) holds a newer European ensemble run than the Utah chart the figures come from, one line gives its average for these mornings beside the run 12 hours before it, both read by us and
   both at the 15-day chart's level, so the difference is the model's change. Information only: it is no start and its inches aren't Utah's (research/PLAN.md section 56). No line without both runs.
 - A refusal prints its reason on stderr and exits 1: then there is no figure.
 """

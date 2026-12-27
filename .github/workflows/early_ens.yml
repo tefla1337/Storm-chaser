@@ -4,7 +4,7 @@ name: Early European ensemble
 # Mountain), about three hours before Open-Meteo has it, and keeps it on branch `early`: first to day 10, then to day 15. The flow and app jobs read that
 # branch and drop it once Open-Meteo's copy is in.
 # Started by new_runs.yml when hour 120 is up. Reads about 1.35 GB a run; the runner waits for most of its 20 to 25 minutes. The repo is public, so its minutes cost nothing.
-# If it fails, nothing else notices: every page waits for Open-Meteo as before. To switch it off, disable this workflow.
+# A run is started twice at most, each time from hour 0. If it fails, every page waits for Open-Meteo as before. To switch it off, disable this workflow: new_runs.py then says so and starts its other jobs.
 on:
   workflow_dispatch:
 
@@ -42,8 +42,7 @@ jobs:
             python3 -u main/pipeline/early_ens.py early --to $to --state "$RUNNER_TEMP/early.pkl"
             rc=$?
             if [ $rc = 3 ]; then exit 0; elif [ $rc != 0 ]; then exit $rc; fi
-            ( set -e
-              cd early
+            ( cd early || exit 1
               rm -rf .git
               git init -q -b early
               git config user.name "early-ensemble"

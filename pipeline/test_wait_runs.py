@@ -5,6 +5,7 @@ import io
 import json
 import os
 import pathlib
+import re
 import shutil
 import subprocess
 import sys
@@ -119,6 +120,36 @@ def test_past_the_cutoff_one_look_and_no_wait():
     assert go([[""], [""]], (2026, 12, 26, 6, 0))[::2] == (0, 0)
 
 
+def test_a_named_update_s_cutoff_is_its_run_s_own_day_s():
+    """Late or past midnight: one look, then on; not a wait for the same clock time tomorrow."""
+    real, git, slept = dict(wr.NAMES), wr.git, []
+    wr.NAMES.update({n: (h, {p: lambda url, run: "none there" for p in parts}) for n, (h, parts) in real.items()})
+    wr.git = lambda *a: "somewhere\n"
+    cutoffs = {n: re.search(rf"\n  {n} .*?(\d\d:\d\d)\n", wr.__doc__).group(1) for n in real}      # the header's own
+    try:
+        def call(name, *t):
+            at = [mt(*t).astimezone(wr.UTC)]
+            slept.clear()
+            with contextlib.redirect_stdout(io.StringIO()) as said:
+                code = wr.main(["--for", name, "--until", cutoffs[name]], clock_now=lambda: at[0], sleep=lambda s: (slept.append(s), at.__setitem__(0, at[0] + dt.timedelta(seconds=s))))
+            return code, bool(slept), said.getvalue()
+        code, waited, said = call("night", 2026, 12, 28, 0, 1)
+        assert (code, waited) == (4, False) and "until 11:50 pm MT" in said and "the 00z 12/28 run was not in yet" in said
+        assert call("night", 2026, 12, 27, 23, 40)[:2] == (3, True) and call("night", 2026, 12, 27, 23, 48)[:2] == (4, True)
+        assert cutoffs == {"overnight": "05:15", "noon": "12:25", "euro": "13:35", "utah": "16:40", "evening": "18:25", "night": "23:50"}
+        for day in ((2026, 12, 27), (2027, 3, 13), (2027, 4, 1)):                  # March 13: the clocks change that night
+            for name, until in cutoffs.items():
+                h, m = map(int, until.split(":"))
+                own = mt(*day, h, m)
+                assert call(name, *day, h, m - 1 if m else 0)[1], name            # before it: it waits
+                for late in (2, 60, 400) if name != "overnight" else (2, 60, 200):
+                    t = (own.astimezone(wr.UTC) + dt.timedelta(minutes=late)).astimezone(wr.MT)
+                    assert call(name, t.year, t.month, t.day, t.hour, t.minute)[:2] == (4, False), (name, t)
+    finally:
+        wr.NAMES.update(real)
+        wr.git = git
+
+
 def test_a_failed_look_is_said_tried_again_and_never_counts_as_in():
     down = subprocess.CalledProcessError(128, "git", stderr="warning: x\nfatal: no network\n")
     code, said, waited = go([[down, ""], [subprocess.TimeoutExpired("git", 12), KeyError("latest_runs"), ""]])
@@ -172,9 +203,15 @@ def test_what_the_branches_hold_and_the_callers_clone_left_alone():
         assert wr.american(url, "2026122612") == "" and wr.american(url, "2026122618") == "the newest there is 12z 12/26"
         assert wr.single(url, "2026122612") == "" and wr.single(url, "2026122700") == "the newest there is 12z 12/26"
         assert wr.evening(url, "2026122606") == "" and wr.evening(url, "2026122618") == "the newest there is 06z 12/26"         # one map of two is not in
-        assert wr.either(url, "2026122612") == "the newest there is 06z 12/26"           # no early branch: Open-Meteo's copy decides
+        assert wr.in_trend(url, "2026122612") == "the newest there is 06z 12/26" and wr.in_trend(url, "2026122606") == ""        # Open-Meteo's copy, and no early read
         save({"manifest.json": json.dumps({"run": "2026122612", "hours": 240})}, "early")
-        assert wr.either(url, "2026122612") == "" and wr.either(url, "2026122700") == "the newest there is 06z 12/26" and wr.either(url, "2026122606") == ""
+        assert wr.in_trend(url, "2026122612") == "the newest there is 06z 12/26"         # read, but trend.md hasn't got it: not in
+        for own, copy, want in (("2026122612", "2026122606", ""), (None, "2026122606", "the newest there is 06z 12/26"), (None, "2026122612", ""), ("2026122612", None, "")):
+            git(origin, "update-ref", "-d", "refs/heads/flow")
+            save({"manifest.json": json.dumps({"early": own, "latest_runs": {wr.MODEL: copy, "ncep_gefs05": "2026122612"}})}, "flow")
+            assert wr.in_trend(url, "2026122612") == want, (own, copy)
+        git(origin, "update-ref", "-d", "refs/heads/flow")
+        save({"manifest.json": json.dumps({"latest_runs": {wr.MODEL: "2026122606"}})}, "flow")
         ran.clear()
         assert wr.look(url, RUN, {}) == "the European ensemble: in; Utah's charts: in" and len(ran) == wr.GITS
         state = {}

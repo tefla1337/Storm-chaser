@@ -7,25 +7,29 @@ starts the jobs that fetch and read the runs, within minutes of their posting; t
 
 Exit codes. 3: not all in yet, run the same command again. ANY OTHER CODE MEANS GO ON WITH THE UPDATE:
   0  everything waited for is in
-  4  the cutoff (--until, today, Mountain time) is reached: go on with what's there; the last line is a data gap to paste
+  4  the cutoff (the first --until after the run's start, Mountain time) is reached: go on with what's there; the last line is a data gap to paste
   1, 2  this script broke or was called wrong: go on; a broken wait must not cost the update
 One call waits at most --minutes, because a Claude session stops a command after 10; the same command again picks up where it was. Called after
-the cutoff, it takes one look and never waits.
+the cutoff, also past midnight, it takes one look and never waits.
 
 WHAT --for WAITS FOR, and the cutoff that fits (the updates of Dec 26 2026). Landed: when it could be read here, Mountain time, Dec 17 to 26 2026 where not said; until Dec 24 jobs ran hourly, so older times are up to an hour late.
   NAME       update    waits for                                                        landed                                                        cutoff
   overnight  4:35 am   00z European ensemble (Open-Meteo's); Utah's 00z charts          4:06 to 4:22, once 5:22; charts about 4:32 since Dec 25       05:15
   noon       12:20 pm  12z European single run's storm track; 12z American ensemble     track 11:39 and 11:34 (Dec 25, 26); American 11:47 to 12:22   12:25
-  euro       1:25 pm   12z European ensemble to day 10: our own early read, or          files whole 1:14 to 1:21 (the reader itself is new);          13:35
-                       Open-Meteo's                                                     Open-Meteo's 3:58 to 4:22
+  euro       1:25 pm   12z European ensemble in trend.md: our own early read to         1:18 to 1:32: worked out, not yet seen (below)                13:35
+                       day 10, or Open-Meteo's                                          Open-Meteo's 3:58 to 4:22
   utah       4:35 pm   Utah's 12z charts                                                4:32 (Dec 25) to 5:24; Dec 20's at 10:19 pm; none on 5 days   16:40
   evening    6:20 pm   18z European single run, whole; 18z American ensemble            5:34 (Dec 25); American 6:04 to 7:22, 8:49 Dec 23, none Dec 20  18:25
   night      11:30 pm  00z European single run's storm track                            11:35 and 11:36 (Dec 24, 25)                                  23:50
+`euro`, worked out Dec 26: day 10's files were whole on Google 1:14 to 1:21 (ten 12z runs), the read should be saved a minute or two later (3 seconds a step on our own machine, untimed on GitHub), and a `flow` job has to bring it in. The hourly one at 1:17 does when
+the read is there by then; else the watcher starts one after it. A `flow` job took 45 seconds (the middle one of 104, Dec 24 to 26),
+or about 5 minutes when it also had other new ensembles to fetch (a quarter of them; one took 7). With quick jobs that makes 1:18 to 1:28, with slow ones 1:22 to 1:32; a longer hold-up passes the cutoff, then it is exit 4 as for any late run.
 The single run's storm track comes over an hour before its total snow map (12:44, am and pm): noon and night don't wait for the map, so its inches there are still the run before's. Without --for: overnight's two parts, for the newest 00z or 12z that
 started at least AGE_H hours ago, so the 00z at 4:05 am and the 12z at 4:05 pm, summer and winter. With a name: its hour's newest run at least YOUNG_H hours old, whatever the update's clock time.
 
 WHERE IT LOOKS
-  The European ensemble  manifest.json, latest_runs, on branch `flow`: this run or a newer one (06z, 18z). For `euro` also manifest.json on branch `early` (early_ens.py)
+  The European ensemble  manifest.json, latest_runs, on branch `flow`: this run or a newer one (06z, 18z). For `euro` also its `early`: our own read (early_ens.py), named there only once
+                         trend.md has it, in the same commit. On branch `early` it is there sooner, where the update doesn't read it
   The American ensemble  the same file on `flow`
   The single run         data/runs.json on branch `site`, the app's own list of what it shows: `track`, and for 18z `short`, which has both its maps
   Utah's charts          utah/<name>-fam/<run>.json on the season's branch, for every site fam_total.py reads: our numbers start from them.
@@ -72,6 +76,13 @@ def target(now, hour=None):
     return f"{t - dt.timedelta(days=t.hour < hour):%Y%m%d}{hour:02d}"
 
 
+def cutoff_of(run, until):
+    """The first time the clock in the mountains says `until` after the run's start: its own update's cutoff, also when the call comes a day late."""
+    began = dt.datetime.strptime(run, "%Y%m%d%H").replace(tzinfo=UTC)
+    day = began.astimezone(MT).date()
+    return next(t for n in (0, 1) if (t := dt.datetime.combine(day + dt.timedelta(days=n), until, MT).astimezone(UTC)) > began)
+
+
 def run_name(run):
     return f"{run[8:]}z {int(run[4:6])}/{int(run[6:8])}"
 
@@ -106,14 +117,10 @@ def american(url, run):
     return european(url, run, "ncep_gefs05")
 
 
-def either(url, run):
-    """european(), by our own early read or Open-Meteo's copy. The early branch may not be there: then the copy alone decides."""
-    try:
-        if json.loads(from_branch(url, "early", "show", "FETCH_HEAD:manifest.json"))["run"] >= run:
-            return ""
-    except (OSError, ValueError, KeyError, subprocess.SubprocessError):
-        pass
-    return european(url, run)
+def in_trend(url, run):
+    """european(), or our own early read of the run once trend.md is written from it (header)."""
+    m = json.loads(from_branch(url, "flow", "show", "FETCH_HEAD:manifest.json"))
+    return held(max(m["latest_runs"].get(MODEL) or "", m.get("early") or ""), run)
 
 
 def single(url, run, short=False):
@@ -138,7 +145,7 @@ def utah(url, run):
 
 
 PARTS = {"the European ensemble": european, "Utah's charts": utah}
-NAMES = {"overnight": (0, PARTS), "noon": (12, {"the European single run": single, "the American ensemble": american}), "euro": (12, {"the European ensemble": either}), "utah": (12, {"Utah's charts": utah}),
+NAMES = {"overnight": (0, PARTS), "noon": (12, {"the European single run": single, "the American ensemble": american}), "euro": (12, {"the European ensemble": in_trend}), "utah": (12, {"Utah's charts": utah}),
          "evening": (18, {"the European single run": evening, "the American ensemble": american}), "night": (0, {"the European single run": single})}     # name: the run's hour, its parts (header)
 
 
@@ -167,15 +174,15 @@ def gap(run, state, at, parts=None):
 
 def main(argv=None, clock_now=lambda: dt.datetime.now(UTC), sleep=time.sleep):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--until", required=True, metavar="HH:MM", type=lambda s: dt.datetime.strptime(s, "%H:%M").time(), help="cutoff today, Mountain time")
+    ap.add_argument("--until", required=True, metavar="HH:MM", type=lambda s: dt.datetime.strptime(s, "%H:%M").time(), help="cutoff, Mountain time: the first one after the run's start")
     ap.add_argument("--for", dest="name", choices=NAMES, help="what to wait for (the table above); without it, as overnight, for the newest 00z or 12z")
     ap.add_argument("--minutes", type=float, default=8, help="longest wait of this call")
     a = ap.parse_args(argv)
     now = clock_now()
-    cutoff = dt.datetime.combine(now.astimezone(MT).date(), a.until, MT).astimezone(UTC)
-    end = min(cutoff, now + dt.timedelta(minutes=a.minutes))
     hour, parts = NAMES[a.name] if a.name else (None, PARTS)
     run, state = target(now, hour), {}
+    cutoff = cutoff_of(run, a.until)
+    end = min(cutoff, now + dt.timedelta(minutes=a.minutes))
     url = git(HERE, "remote", "get-url", "origin").strip()
     print(f"Waiting for the {run_name(run)} run, until {clock(cutoff)} MT at the latest.", flush=True)
     while True:

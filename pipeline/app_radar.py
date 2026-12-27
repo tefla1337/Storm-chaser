@@ -44,7 +44,8 @@ Half days with an inch or more of water still come out about 15% too deep. Why i
 LIMITS. The European single run's amount comes from total.json (9 km, raised by ONE). A run read while Open-Meteo swaps it for the next one is
 dropped and read at the next build. 06z and 18z runs are skipped: the regular European ends at hour 144 there.
 EARLY. Open-Meteo has a new European ensemble about 11 hours after its start, ECMWF's own files after 8.4. Until Open-Meteo's copy is in, radar.json holds the run as early_ens.py read it from those files (its header: how close it is),
-only if it is whole to day 15 and at today's factors; "early" names it. The page and the report say so, the next build after Open-Meteo has the run reads that copy over it, and keep_runs.py never saves it.
+only if it is whole to day 15 and at today's factors; "early" names it. The page and the report say so, the next build after Open-Meteo has the run reads that copy over it, and keep_runs.py never saves it. Only one is held: if the next one comes before that copy was read, the old one goes,
+or it would lose its mark and pass for Open-Meteo's, here and in the season's archive.
 """
 import concurrent.futures as cf
 import datetime as dt
@@ -226,7 +227,9 @@ def radar(maps, now, own=lambda: None):
     try:
         got = (got := own()) and at_hand(got)
         if got and got[0] > max(runs.get("European", {}), default=""):
-            runs.setdefault("European", {})[got[0]], water.setdefault("European", {})[got[0]] = got[1:]
+            for held, new in zip((runs, water), got[1:]):
+                held.setdefault("European", {}).pop(early, None)            # an older one of ours that Open-Meteo's copy never replaced (header, EARLY)
+                held["European"][got[0]] = new
             early = got[0]
     except Exception as e:  # noqa: BLE001  a spare: the page is then what it always was
         print(f"::warning::our own early European read is not on the 15-day chart: {type(e).__name__}: {e}")
@@ -303,7 +306,7 @@ def report(j):
     days = day_steps(t)
     out = [f"Heading: run {t}, that is {z(t)}. Inches of snow at the Utah ratio (at Alta corrected by temperature to hour 84, less 10% after, so a storm can shift as it comes inside that), water raised, at Alta to its gauge, at Jackson to Rendezvous Bowl's snow. Days in Mountain time."]
     if early == t:
-        out.append(f"The European ensemble's {z(t)} run is our own early read from ECMWF's files, usually within a twentieth of Open-Meteo's copy, which replaces it this afternoon or night.")
+        out.append(f"The European ensemble's {z(t)} run is our own early read from ECMWF's files, until Open-Meteo's copy is in. On the one day checked (from the 12z 12/26 run) it read about 6% above that copy at Alta and 1% at Jackson.")
     for c, name in (("CLN", "ALTA/SNOWBIRD"), ("JHRV", "JACKSON HOLE")):
         m = {n: np.array(j["runs"][n][t][c]) / 10 for n in names}
         out.append(f"\n{name}. A normal 15 days in winter: about {j['places'][c]['usual']}\"")
