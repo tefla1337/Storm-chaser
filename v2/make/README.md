@@ -31,6 +31,9 @@ To make it again after a change to the storm maps or a new forecast:
 2. Serve v2, the site's `data/` and MAPS (as `maps/`) together on port 8200, then `node v2/make/skiday.js OUT [slug ...]`: about 10 seconds a mountain. Save `day-*.png` as webp, quality 80, in `v2/assets`.
 3. For an artifact: `pack.py SITE OUT --newest`, then `pack_maps.py MAPS OUT/maps altabird,jackson,copper`. The live site needs no packing.
 
+If the map ships on computers first (Aybars, Dec 27 2026: "that's ok"): set `PHONE_MAP` to false in `atlas.js`. A phone then gets the day's plan in words, the still picture of it and
+the known jumps and cliffs with their videos, and loads no map file but `local.json`. `index.html?still#map-alta` on a phone shows it today.
+
 Before it goes live:
 - `app.yml` doesn't publish v2. It needs steps for 1 and 2 (about 3 minutes for all eight; one mountain failing must keep its last plan and not stop the others).
 - Take out the frozen clock (`at=` on the map's address): it is there because this copy's data stands still.

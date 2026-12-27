@@ -804,6 +804,15 @@ html.on-map #main { padding: 0; margin: 0; max-width: none; }
   .a-hours .hr { min-height: 0; margin: 6px 0 4px; }
   .a-hours .hr p { font-size: 15px; }
 }
+/* a phone without the live map (PHONE_MAP in atlas.js): an ordinary page that scrolls */
+.atlas.still { display: block; height: auto; min-height: 100dvh; }
+.still .a-bar { position: sticky; top: 0; z-index: 3; inset-inline: 0; display: grid; padding: calc(8px + env(safe-area-inset-top, 0px)) 16px 8px; background: var(--bg); }
+.still .a-back, .still #a-place { background-color: var(--panel); color: var(--ink); }
+.still .a-mode { position: static; padding: 4px; border: 0; border-radius: 8px; background: var(--panel); }
+.still .a-map { background: none; overflow: visible; padding: 0 16px; }
+.still .a-map img { display: block; width: 100%; height: auto; border-radius: 6px; }
+.still .a-map .small { margin: 6px 0 12px; }
+.still .a-side { height: auto; margin: 0; border-radius: 0; overflow: visible; padding-bottom: 32px; }
 @media (prefers-reduced-motion: reduce) { .a-side, .a-map .poster { transition: none; } }
 .prop td { vertical-align: top; }
 .prop td:first-child { min-width: 170px; }

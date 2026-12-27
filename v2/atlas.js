@@ -20,6 +20,10 @@ const GROUNDS = [
     0: ["Wind thins it|#e8833f", "Same|#eef2f4", "Wind adds snow|#4f7fe6"],
   };
 const SUNAT = ["8 am", "9 am", "10 am", "11 am", "noon", "1 pm", "2 pm", "3 pm", "4 pm"];
+/* If the 3D map ships on computers first: false here, and a phone's map page is the same plan in words with a still picture of it, and the known jumps and cliffs with their
+   videos. Nothing heavy is loaded. Add ?still to the address to see it as it would be. */
+const PHONE_MAP = true,
+  STILL = () => (!PHONE_MAP || /[?&]still\b/.test(location.search)) && innerWidth < 820 && matchMedia("(pointer: coarse)").matches;
 let SKIDAY = null, // {place slug: {days: {date: plan}, base, top, g, stake}}
   KNOWN = null; // the known jumps, cliffs and chutes, from the maps' local.json
 
@@ -55,11 +59,11 @@ const ATLAS = (() => {
     hourName = (i) => { const h = (16 + i) % 24; return h === 0 ? "midnight" : h === 12 ? "noon" : `${h % 12} ${h < 12 ? "am" : "pm"}`; };
 
   /* ---- the panel ---- */
-  const areaBtn = (a) => `<button class="lk" data-area="${a.i}">${esc(a.n)}</button>`;
+  const areaBtn = (a) => STILL() ? `<b>${esc(a.n)}</b>` : `<button class="lk" data-area="${a.i}">${esc(a.n)}</button>`;
   function dayWords() {
     const L = days(),
       p = now();
-    if (!L.length) return `<h2>No ski day to plan yet</h2><p>The plan follows the hourly forecast, which reaches a day or two ahead. Until then the ground is here to look over.</p><p><button class="btn" data-mode="scout">Scout ${esc(S.p.name)}</button></p>`;
+    if (!L.length) return `<h2>No ski day to plan yet</h2><p>The plan follows the hourly forecast, which reaches a day or two ahead. ${STILL() ? "</p>" : `Until then the ground is here to look over.</p><p><button class="btn" data-mode="scout">Scout ${esc(S.p.name)}</button></p>`}`;
     const chips = L.map((d) => { const x = line(S.p.site).find((x) => x.d === d); return `<button data-d="${d}" aria-pressed="${d === S.d}"><b>${d === D.today ? "Today" : wd(d)} ${num(d)}</b><small>${x?.v >= 0.5 ? `${g(x.src === "ours" ? x.v : Math.round(x.v))}" new` : "No new snow"}</small></button>`; }).join("");
     return `<div class="a-days" role="group" aria-label="Day">${chips}</div>
       ${p ? `<h2>${esc(title(p))}</h2><p>${esc(p.say)}</p>${hours(p)}
@@ -73,12 +77,13 @@ const ATLAS = (() => {
     if (!C.length) return "";
     const top = Math.max(0.3, ...C.map((x) => x?.snow || 0));
     return `<div class="a-hours"><svg viewBox="0 0 240 34" preserveAspectRatio="none" aria-hidden="true">${C.map((x, i) => (x ? `${x.sun ? `<rect class="sun" x="${i * 10}" width="10" height="34"/>` : ""}${x.snow >= 0.02 ? `<rect class="sn" x="${i * 10 + 1.5}" width="7" y="${31 - (28 * x.snow) / top}" height="${(28 * x.snow) / top}"/>` : ""}` : "")).join("")}<rect class="open" x="170" y="31.5" width="70" height="2.5"/></svg>
-      <input type="range" min="0" max="23" step="1" value="${S.h < 0 ? 17 : S.h}" id="a-hour" aria-label="Hour" class="${S.h < 0 ? "off" : ""}" aria-valuetext="${S.h < 0 ? "Whole day" : hourName(S.h)}" ${live ? "" : "disabled"}><div class="ticks" aria-hidden="true">${[0, 4, 8, 12, 16, 20].map((i) => `<span style="left:${((i + 0.5) / 24) * 100}%">${hourName(i)}</span>`).join("")}</div>
-      <div class="hr"><p id="a-say">${S.h < 0 ? "Blue is snow, yellow is sun, the dark line is lift hours. Slide to see the wind on the slopes." : esc(S.said || "")}</p><button class="chip" data-whole="h" aria-pressed="${S.h < 0}"${live ? "" : " disabled"}>Whole day</button></div></div>`;
+      ${STILL() ? "" : `<input type="range" min="0" max="23" step="1" value="${S.h < 0 ? 17 : S.h}" id="a-hour" aria-label="Hour" class="${S.h < 0 ? "off" : ""}" aria-valuetext="${S.h < 0 ? "Whole day" : hourName(S.h)}" ${live ? "" : "disabled"}>`}<div class="ticks" aria-hidden="true">${[0, 4, 8, 12, 16, 20].map((i) => `<span style="left:${((i + 0.5) / 24) * 100}%">${hourName(i)}</span>`).join("")}</div>
+      ${STILL() ? `<p class="small">Blue is snow, yellow is sun, the dark line is lift hours.</p></div>` : `<div class="hr"><p id="a-say">${S.h < 0 ? "Blue is snow, yellow is sun, the dark line is lift hours. Slide to see the wind on the slopes." : esc(S.said || "")}</p><button class="chip" data-whole="h" aria-pressed="${S.h < 0}"${live ? "" : " disabled"}>Whole day</button></div></div>`}`;
   }
   const levels = (p) => (live && p.levels ? `<details class="a-lev"${S.levels.length ? " open" : ""}><summary>Runs in the plan: ${S.levels.length ? listed(S.levels.map((l) => RATINGS[l].toLowerCase())) : "every rating"}</summary><div class="chips">${p.levels.map((x) => `<button class="chip" data-level="${x.l}" aria-pressed="${S.levels.includes(x.l)}">${esc(x.n)}</button>`).join("")}</div></details>` : "");
   function scoutWords() {
     const L = here();
+    if (STILL()) return L.length ? hits() : `<h2>No known jumps or cliffs listed at ${esc(S.p.name)} yet</h2>`;
     return `<h2>Scout ${esc(S.p.name)}</h2>
       <div class="a-color"><span id="a-cl">Color the slopes by</span><div class="seg3" role="group" aria-labelledby="a-cl">${[[4, "Nothing"], [2, "Steepness"], [1, "Sun"]].map(([k, n]) => `<button data-color="${k}" aria-pressed="${S.color === k}">${n}</button>`).join("")}</div>
       ${S.color === 1 ? `<div class="a-sun a-hours"><input type="range" min="1" max="9" step="1" value="${S.sun || 5}" id="a-sunat" class="${S.sun ? "" : "off"}" aria-label="Sun at" aria-valuetext="${S.sun ? SUNAT[S.sun - 1] : "Whole day"}"><div class="ticks" aria-hidden="true">${[0, 2, 4, 6, 8].map((i) => `<span style="left:${(i / 8) * 100}%">${SUNAT[i]}</span>`).join("")}</div><div class="hr"><p>${S.sun ? `Sun at ${SUNAT[S.sun - 1]}` : "Sun added up over the day"}, late December</p><button class="chip" data-whole="sun" aria-pressed="${!S.sun}">Whole day</button></div></div>` : ""}</div>
@@ -99,7 +104,7 @@ const ATLAS = (() => {
     ft = (x) => Math.round(x).toLocaleString("en-US");
   function card() {
     const { run: r, area: a, spot: i } = S.card,
-      back = `<button class="a-back2" data-close>‹ ${S.mode === "day" ? "The day's plan" : `Scout ${esc(S.p.name)}`}</button>`;
+      back = `<button class="a-back2" data-close>‹ ${S.mode === "day" ? "The day's plan" : STILL() ? "Jumps and cliffs" : `Scout ${esc(S.p.name)}`}</button>`;
     if (r)
       return `${back}<h2>${esc(r.n)}</h2><p class="tagline">${esc(r.mark)}${r.st ? `. ${STATE[r.st] || ""} ${esc(r.when)}` : ""}</p><dl><div><dt>Drop</dt><dd>${ft(r.top - r.foot)} ft</dd></div>${r.len ? `<div><dt>Length</dt><dd>${r.len > 2600 ? `${(r.len / 5280).toFixed(1)} miles` : `${ft(Math.round(r.len / 50) * 50)} ft`}</dd></div>` : ""}${r.steep ? `<div><dt>Steepest 100 ft</dt><dd>${r.steep}°</dd></div>` : ""}<div><dt>Top</dt><dd>${ft(r.top)} ft</dd></div></dl>${r.sun ? `<p>${r.sun === "none" ? `No direct sun to speak of in ${esc(r.mon)}, so it stays cold.` : `In ${esc(r.mon)} most of it gets direct sun from ${esc(r.sun)}, on a clear day.`}</p>` : ""}${r.osm ? '<p class="small">Rating from OpenStreetMap, not the resort.</p>' : ""}`;
     if (a) {
@@ -123,14 +128,15 @@ const ATLAS = (() => {
     E.querySelectorAll(".a-mode [data-mode]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.mode === S.mode));
     $(".a-txt").innerHTML = S.card ? card() : S.mode === "day" ? dayWords() : scoutWords();
     $(".a-key").innerHTML = live ? key() : "";
+    if (STILL()) $(".a-map").hidden = S.mode !== "day" || S.card || !S.d || S.d !== first(S.p)?.[0]; // the picture is of the first day's plan
     if (was && document.activeElement !== f) E.querySelector(was)?.focus({ preventScroll: true });
   }
   const send = (more) => order({ m: S.p.map, view: S.mode === "day" ? "plan" : "scout", ...(S.mode === "day" ? { day: S.d, levels: S.levels, hour: S.h } : { color: S.color, sun: S.sun }), ...more });
   const rest = () => (phone() && S.mode === "scout" ? 0 : 1), // where the phone's sheet sits with nothing picked: low for scouting, so the ground gets the screen
-    top = () => { $(".a-side").scrollTop = 0; if (innerWidth > 819) scrollTo(0, 0); };
+    top = () => { $(".a-side").scrollTop = 0; if (innerWidth > 819 || STILL()) scrollTo(0, 0); };
 
   function open() {
-    if (frame) return;
+    if (frame || STILL()) return;
     if (!HERE().includes(S.p.key)) return void (E.querySelector(".wait").innerHTML = `This private copy holds the 3D ground for ${listed([...new Set(GROUNDS.filter((p) => HERE().includes(p.key)).map((p) => p.name))])} only.`);
     E.classList.add("busy");
     frame = document.createElement("iframe");
@@ -274,6 +280,13 @@ const ATLAS = (() => {
     if (S.mode === "day" && !S.d) S.mode = "scout";
     setTimeout(start);
     const back = MTN[p.site];
+    if (STILL()) {
+      const x = first(p)?.[1];
+      return `<section class="atlas still" id="atlas" data-sheet="1"><div class="a-bar"><a class="a-back" href="#${back.slug}"><span aria-hidden="true">‹</span> Forecast</a><select id="a-place" aria-label="Mountain">${GROUNDS.map((x) => `<option value="${x.slug}"${x === p ? " selected" : ""}>${esc(x.name)}</option>`).join("")}</select>
+      <div class="a-mode" role="group" aria-label="What to show"><button data-mode="day">Ski day</button><button data-mode="scout">Jumps and cliffs</button></div></div>
+      <div class="a-map"><a href="assets/day-${p.slug}.webp" target="_blank" rel="noopener"><img alt="${esc(p.name)} from the air, with the areas numbered in the order to ski them" src="assets/day-${p.slug}.webp" width="1248" height="666"></a><p class="small">Tap the picture to see it larger.${x ? " The 3D map is on the computer." : ""}</p><div class="a-key"></div></div>
+      <aside class="a-side"><div class="a-txt"></div></aside></section>`;
+    }
     return `<section class="atlas" id="atlas" data-sheet="${rest()}"><div class="a-bar"><a class="a-back" href="#${back.slug}"><span aria-hidden="true">‹</span> Forecast</a><select id="a-place" aria-label="Mountain">${GROUNDS.map((x) => `<option value="${x.slug}"${x === p ? " selected" : ""}>${esc(x.name)}</option>`).join("")}</select>
       <div class="a-mode" role="group" aria-label="What the map is for"><button data-mode="day">Ski day</button><button data-mode="scout">Scout</button></div></div>
       <div class="a-map"><img class="poster" alt="" src="assets/day-${p.slug}.webp"><p class="wait">Loading the 3D map, about ${phone() ? 12 : 13} MB.</p><div class="a-key"></div><div class="a-see"><button data-see="home">Whole mountain</button><button data-see="above">From above</button><button class="z" data-see="zoom" data-by="+" aria-label="Zoom in">+</button><button class="z" data-see="zoom" data-by="-" aria-label="Zoom out">−</button></div></div>
@@ -286,7 +299,7 @@ const ATLAS = (() => {
   function teaser(site) {
     const P = places(site).map((p) => [p, first(p)]).filter(([, x]) => x);
     if (!P.length) return `<section class="band panel"><h2>Where to ski</h2><p>The plan for a day on the hill follows the hourly forecast, so it comes a day or two ahead.</p></section>`;
-    return `<section class="band panel a-tease"><h2>Where to ski ${wd(P[0][1][0]) ? day(P[0][1][0]).toLocaleDateString("en-US", { weekday: "long" }) : ""}</h2><div class="${P.length > 1 ? "two" : "one"}">${P.map(([p, [, x]]) => `<div class="t1"><a href="#map-${p.slug}" class="pic"><img src="assets/day-${p.slug}.webp" alt="${esc(p.name)} from the air, with the areas numbered in the order to ski them" width="1200" height="640" loading="lazy"></a><div>${P.length > 1 ? `<h3>${esc(p.name)}</h3>` : ""}<p>${esc(x.say)}</p><ol>${order1(x).filter((q) => !q.no).slice(0, x.first ? 4 : 3).map((q) => `<li><i${q.tree ? ' class="t"' : ` style="background:${esc(q.color)}"`}></i><b>${esc(listed(q.areas.slice(0, 2).map((a) => a.n)))}</b> <span>${esc(q.name)}</span></li>`).join("")}</ol><a class="btn" href="#map-${p.slug}">Go through the day on the map</a></div></div>`).join("")}</div></section>`;
+    return `<section class="band panel a-tease"><h2>Where to ski ${wd(P[0][1][0]) ? day(P[0][1][0]).toLocaleDateString("en-US", { weekday: "long" }) : ""}</h2><div class="${P.length > 1 ? "two" : "one"}">${P.map(([p, [, x]]) => `<div class="t1"><a href="#map-${p.slug}" class="pic"><img src="assets/day-${p.slug}.webp" alt="${esc(p.name)} from the air, with the areas numbered in the order to ski them" width="1200" height="640" loading="lazy"></a><div>${P.length > 1 ? `<h3>${esc(p.name)}</h3>` : ""}<p>${esc(x.say)}</p><ol>${order1(x).filter((q) => !q.no).slice(0, x.first ? 4 : 3).map((q) => `<li><i${q.tree ? ' class="t"' : ` style="background:${esc(q.color)}"`}></i><b>${esc(listed(q.areas.slice(0, 2).map((a) => a.n)))}</b> <span>${esc(q.name)}</span></li>`).join("")}</ol><a class="btn" href="#map-${p.slug}">${STILL() ? "See the whole plan" : "Go through the day on the map"}</a></div></div>`).join("")}</div></section>`;
   }
   /* Our number is for the stake. What that makes at the lowest and highest lifts, by how much more that mountain usually gets with height. */
   function height(site, calls) {
@@ -304,7 +317,7 @@ const ATLAS = (() => {
     const p = places(site)[0],
       d = Object.keys(SKIDAY?.[p.slug]?.days || {}).filter((d) => d >= D.today && d >= from && d <= last).sort()[0],
       plan = d && `<a class="btn" href="#map-${p.slug}${d === first(p)[0] ? "" : `-${d}`}">Where to ski ${day(d).toLocaleDateString("en-US", { weekday: "long" })}</a>`,
-      scout = `<a class="btn" href="#map-${p.slug}-scout">${name ? `Look over the ground at ${esc(name)}` : "Scout in 3D"}</a>`;
+      scout = STILL() ? (places(site).some((p) => KNOWN?.[p.key]) && !name ? `<a class="btn" href="#map-${p.slug}-scout">Jumps and cliffs</a>` : "") : `<a class="btn" href="#map-${p.slug}-scout">${name ? `Look over the ground at ${esc(name)}` : "Scout in 3D"}</a>`;
     return name ? plan || scout : (plan || "") + scout;
   }
   return { page, teaser, height, doors, get state() { return S; } };
