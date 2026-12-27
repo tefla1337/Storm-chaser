@@ -22,12 +22,12 @@ live app's a little; its total snow map is the same one, by Kuchera's ratio. The
 
 # The 3D map as each mountain's second page (branch `design/map-and-forecast`, Dec 27 2026)
 
-A proposal. Not in the live app, and Aybars hasn't picked it yet. What and why, for a reader: `#proposal`. Code: `v2/atlas.js` (the page, the words, the doors from other pages),
+Going into v2 since the night of Dec 26 2026: the coordinator's choice while Aybars slept, not Aybars's answer, so it stays easy to take out. Not in the live app. What and why, for a reader: `#proposal`. Code: `v2/atlas.js` (the page, the words, the doors from other pages),
 `v2/make/stage.js` and `stage.py` (the storm maps' own page cut down to the map; it isn't edited by hand and `stage.py` stops if a line it changes is gone),
 `v2/make/skiday.js` (each mountain's plan in words and as a picture, so other pages show them without loading a map).
 
 To make it again after a change to the storm maps or a new forecast:
-1. `python3 v2/make/stage.py MAPS MAPS/stage.html` (MAPS: folder `maps/` of branch `storm-maps`, at 4f2bd2b5 or later).
+1. `python3 v2/make/stage.py MAPS MAPS/stage.html` (MAPS: folder `maps/` of branch `storm-maps`, at 02f69667 or later: it has the iPhone panning fix).
 2. Serve v2, the site's `data/` and MAPS (as `maps/`) together on port 8200, then `node v2/make/skiday.js OUT [slug ...]`: about 10 seconds a mountain. Save `day-*.png` as webp, quality 80, in `v2/assets`.
 3. For an artifact: `pack.py SITE OUT --newest`, then `pack_maps.py MAPS OUT/maps altabird,jackson,copper`. The live site needs no packing.
 
