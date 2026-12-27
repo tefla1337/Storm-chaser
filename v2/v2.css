@@ -717,6 +717,30 @@ html.on-map #main { padding: 0; margin: 0; max-width: none; }
 .a-see { position: absolute; right: 16px; bottom: 16px; display: flex; gap: 4px; }
 .a-see button { min-height: 44px; min-width: 44px; padding: 4px 13px; border: 0; border-radius: 4px; background: #12282be6; color: #fff; font-size: 16px; font-weight: 600; }
 .a-see .z { font-size: 24px; }
+.a-see [data-names][aria-pressed="true"]::before { content: "✓"; margin-right: 6px; }
+/* search, over the map: the box, and what it finds under it */
+.a-search { position: absolute; z-index: 2; left: 16px; top: 16px; width: min(330px, calc(100% - 110px)); color: #13211d; }
+.atlas:not(.live) .a-search { display: none; }
+.a-search input { width: 100%; height: 46px; padding: 4px 12px 4px 42px; border: 0; border-radius: 6px; background: #fffffff2; color: inherit; font: 500 17px/1.2 var(--face); box-shadow: 0 1px 5px #0d1a1640; appearance: none; }
+.a-search input::placeholder { color: #4c5c56; opacity: 1; }
+.a-search input:focus-visible { outline: 3px solid var(--hot); outline-offset: 0; }
+.a-search button { position: absolute; left: 0; top: 0; width: 42px; height: 46px; padding: 0; border: 0; background: none; color: inherit; }
+.a-search button::before, .a-search button::after { content: ""; position: absolute; }
+.a-search button::before { left: 14px; top: 14px; width: 13px; height: 13px; border: 2.2px solid; border-radius: 50%; }
+.a-search button::after { left: 25px; top: 27px; width: 8px; height: 2.4px; background: currentColor; transform: rotate(45deg); }
+#a-list { margin-top: 6px; border-radius: 6px; overflow: hidden; background: #fffffff7; box-shadow: 0 2px 10px #0d1a1650; }
+#a-list [data-go] { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 44px; padding: 5px 12px; cursor: pointer; }
+#a-list [data-go] + [data-go] { border-top: 1px solid #13211d1f; }
+#a-list :is([aria-selected="true"], [data-go]:hover) { background: #dcebe5; }
+#a-list b { font: 600 17px/1.2 var(--face); }
+#a-list small { flex: none; display: inline-flex; align-items: center; gap: 7px; font: 500 15px/1.2 var(--face); color: #44544e; }
+#a-list p { margin: 0; padding: 12px; font-size: 16px; }
+#a-count { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.a-sign { display: inline-flex; gap: 2px; font: 700 14px/1 var(--face); color: #13211d; }
+.a-sign i { width: 10px; height: 10px; background: #13211d; }
+.a-sign :is(.k) { transform: rotate(45deg) scale(.9); margin-inline: 1px; }
+.a-sign .b { background: #1450c8; }
+.a-sign .g { background: #0b7a35; border-radius: 50%; }
 .atlas:not(.live) .a-see { display: none; }
 .a-side { grid-area: 2 / 2; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 4px 20px 28px; border-left: 1px solid var(--line); }
 .grab { display: none; }
@@ -770,11 +794,9 @@ html.on-map #main { padding: 0; margin: 0; max-width: none; }
 .a-txt .lk { min-height: 32px; padding: 0; border: 0; background: none; color: var(--ink); font: 600 17px/1.3 Barlow, system-ui, sans-serif; text-align: left; text-decoration: underline; text-decoration-color: var(--soft); text-underline-offset: 4px; }
 .a-lev { margin: 10px 0 14px; border-block: 1px solid var(--line); }
 .a-lev .chips { padding-bottom: 12px; }
-.a-color > span, .a-find > span, .a-sun > span { display: block; margin: 4px 0 6px; font: 600 16px/1.3 var(--face); }
+.a-color > span, .a-sun > span { display: block; margin: 4px 0 6px; font: 600 16px/1.3 var(--face); }
 .seg3 button { font-size: 17px; }
 .a-sun { display: block; margin-top: 12px; }
-.a-find { display: block; margin: 18px 0 6px; }
-.a-find input { width: 100%; min-height: 46px; padding: 6px 12px; border: 1.5px solid var(--line); border-radius: 5px; background: var(--bg); color: var(--ink); font: 500 17px/1.2 Barlow, system-ui, sans-serif; }
 .hits button { display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%; min-height: 46px; padding: 6px 2px; border: 0; border-top: 1px solid var(--line); background: none; color: var(--ink); text-align: left; }
 .hits button:hover b { text-decoration: underline; }
 .hits b { font-size: 17px; font-weight: 600; }
@@ -808,7 +830,17 @@ html.on-map #main { padding: 0; margin: 0; max-width: none; }
   .a-key { left: 8px; bottom: 22px; gap: 3px 9px; padding: 6px 9px; font-size: 13px; max-width: calc(100% - 150px); }
   .a-key i { width: 12px; height: 12px; }
   .a-see { right: 8px; bottom: 22px; }
-  .a-see .z, .a-see [data-see="above"] { display: none; }
+  .a-see .z, .a-see [data-see="above"], .a-see [data-names] { display: none; }
+  /* a button until it is tapped, then the whole width, with the list where the keyboard leaves room */
+  .a-search { left: 8px; top: calc(60px + env(safe-area-inset-top, 0px)); width: 44px; }
+  .a-search button { width: 44px; height: 44px; border-radius: 6px; background: #12282be6; color: #fff; }
+  .a-search button::before { left: 13px; top: 12px; }
+  .a-search button::after { left: 24px; top: 26px; }
+  .a-search input { position: absolute; inset: 0 auto auto 0; width: 44px; height: 44px; opacity: 0; pointer-events: none; }
+  .finding .a-search { z-index: 4; top: calc(8px + env(safe-area-inset-top, 0px)); width: calc(100% - 16px); }
+  .finding .a-search input { position: static; width: 100%; opacity: 1; pointer-events: auto; }
+  .finding .a-search button { background: none; color: #13211d; pointer-events: none; z-index: 1; }
+  .finding .a-bar { visibility: hidden; }
   .atlas[data-sheet="2"] :is(.a-key, .a-see) { display: none; }
   .atlas[data-mode="day"] .a-txt > .a-days { margin-bottom: 8px; }
   .atlas[data-mode="day"] .a-txt > h2 { font-size: 21px; }

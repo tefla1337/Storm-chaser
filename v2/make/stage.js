@@ -107,6 +107,8 @@ const STAGE = (() => {
   LY = (i = HX) => (view_ == "scout" ? { ...st, c: color == 1 ? (adding ? 4 : 6) : color, hr: 0 } : LY0(i));
   const comp0 = comp;
   comp = () => (comp0(), MEASURE.draw());
+  const show0 = show;
+  show = () => (show0(), NAMES.frame());
   /* The sun on a date: a moment is drawn at once, so it follows the slider; a whole day takes about a second to add up, and its picture then stays */
   let sunDay = null;
   async function shine() {
@@ -142,10 +144,11 @@ const STAGE = (() => {
   paint = (...a) => {
     const r = paint0(...a),
       names = sel ? [...new Set(sel.map((i) => M.R.runs[i][0]))] : [],
-      key = M && names.length == 1 ? st.m + names[0] : "";
+      key = M && sl >= 0 ? `${st.m} lift ${sl}` : M && names.length == 1 ? st.m + names[0] : "";
     if (key != told) {
       told = key;
-      if (key) {
+      if (key && sl >= 0) up({ lift: liftCard(sl) });
+      else if (key) {
         const c = runCard(sel[0]),
           again = (n) =>
             setTimeout(() => {
@@ -169,6 +172,41 @@ const STAGE = (() => {
     if (p) up({ spot: LOC[st.m].indexOf(l) });
     return spot0(l, p);
   };
+  /* A lift in numbers. Its length is the cable's, which hangs a little over the ground */
+  function liftCard(i) {
+    const l = M.R.lifts[i],
+      P = LOOKS.LP?.[i] || M.lf[i].flat().map((p) => [p[0], hAt(...p), p[1]]),
+      y = M.lf[i].flat().map((p) => hBase(...p));
+    return { n: l[0], kind: l[2], top: Math.round((Math.max(...y) * FT) / 10) * 10, foot: Math.round((Math.min(...y) * FT) / 10) * 10, len: P.reduce((t, p, k) => (k ? t + Math.hypot(...p.map((v, j) => v - P[k - 1][j])) : 0), 0) * FT };
+  }
+  function pickLift(i) {
+    if (!M?.R.lifts[i]) return;
+    tip();
+    sl = i;
+    sel = null;
+    mark(0);
+    paint();
+    fit({ at0: M.lf[i].flatMap((l) => l.flatMap((p, k) => (k ? [0.25, 0.5, 0.75, 1].map((t) => [l[k - 1][0] + (p[0] - l[k - 1][0]) * t, l[k - 1][1] + (p[1] - l[k - 1][1]) * t]) : [p]))) });
+  }
+  /* Everything that can be looked for by name, with the resort where a map holds two. A run that is in no area belongs to the area nearest it */
+  function find() {
+    const two = M.R.areas.some((a) => /^Snowbird: /.test(a.n)),
+      near = (x, y) => (two ? M.R.areas.reduce((a, b) => (Math.hypot(a.x - x, a.y - y) <= Math.hypot(b.x - x, b.y - y) ? a : b)).n.split(":")[0] : ""),
+      runs = new Map();
+    M.R.runs.forEach((r, i) => {
+      const was = runs.get(r[0]),
+        hard = r[2] ? Math.max(...r[2]) : null;
+      if (was) return void (was.l = Math.max(was.l ?? -1, hard ?? -1));
+      const L = two ? M.R.areas.filter((a) => a.r.includes(r[0])).map((a) => a.n.split(":")[0]) : [];
+      runs.set(r[0], { k: "run", n: r[0], l: hard, r: L.length ? (L.includes(st.r) ? st.r : L[0]) : near(...M.mid[i]) });
+    });
+    return [
+      ...runs.values(),
+      ...M.R.lifts.map((l, i) => ({ k: "lift", n: l[0], i, t: l[2], r: near(...M.lf[i].flat().reduce((p, q) => (hBase(...q) < hBase(...p) ? q : p))) })),
+      ...M.R.areas.map((a, i) => ({ k: "area", n: short(a.n), i, r: two ? a.n.split(":")[0] : "" })),
+    ].map((q) => (q.r && q.r != st.r ? q : { ...q, r: "" }));
+  }
+
   /* One run in numbers, off the same ground the map draws */
   function runCard(i) {
     const R = M.R,
@@ -253,7 +291,8 @@ const STAGE = (() => {
     },
     tell = () => {
       if (!M || M.m != st.m) return;
-      if (view_ == "scout") return up({ scout: { runs: [...new Set(M.R.runs.filter((r) => !st.r || mine(M.R).some((a) => a.r.includes(r[0]))).map((r) => r[0]))].sort(), lifts: M.R.lifts.length } });
+      up({ find: find() });
+      if (view_ == "scout") return;
       if (view_ == "plan")
         return up({
           plan: {
@@ -438,6 +477,7 @@ const STAGE = (() => {
     if (again || q.color != null || q.sun) await shine();
     if (q.area != null) pick(q.area + 1, 1);
     if (q.run) pickRun(q.run, 0);
+    if (q.lift != null) pickLift(q.lift);
     if (q.none) {
       sel = null;
       sl = -1;
@@ -467,6 +507,9 @@ const STAGE = (() => {
   addEventListener("message", (e) => {
     if (e.origin != location.origin || !e.data?.stage) return; // not e.source: Safari gives another window than `parent` here, and the map then waits forever
     const q = e.data.stage;
+    if (q.names != null) NAMES.set(q.names);
+    if (q.keep) (NAMES.keep = q.keep), M && ask();
+    if (q.names != null || q.keep) return;
     if (q.measure != null) {
       /* at once, not after what is being drawn, or the first click still opens a run */
       MEASURE.set(q.measure);
@@ -481,6 +524,7 @@ const STAGE = (() => {
     }
     line = line.then(() => set(q)).catch((x) => (console.error(x), came || up({ failed: 1 })));
   });
+  addEventListener("keydown", (e) => e.key == "/" && (e.preventDefault(), up({ seek: 1 }))); // the search box is the page's
   new MutationObserver(() => X && !SV.on && up({ hour: { i: HX, say: $("hxl").textContent, playing: $("hp").textContent == "Pause" } })).observe($("hxl"), { childList: true, characterData: true, subtree: true });
   new MutationObserver(() => up({ picked: $("read").textContent })).observe($("read"), { childList: true, characterData: true, subtree: true });
   /* Where a page can't play a video (this one's a copy with no player allowed), the card links straight to it */

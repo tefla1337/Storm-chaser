@@ -1,6 +1,6 @@
 """Make v2's copy of the storm map's page: python3 v2/make/stage.py MAPS OUT   (MAPS: folder `maps/` of branch `storm-maps`; OUT: the file to write, beside MAPS' files)
 
-The page itself isn't ours to change, so nothing is edited by hand here: this puts a few rules, sundate.js, measure.js and stage.js into a copy of its index.html. If a line it looks for has changed, it stops."""
+The page itself isn't ours to change, so nothing is edited by hand here: this puts a few rules, sundate.js, measure.js, names.js and stage.js into a copy of its index.html. If a line it looks for has changed, it stops."""
 import pathlib
 import sys
 
@@ -23,6 +23,11 @@ body>*:not(#map):not(#stgx){display:none!important}
 #stgx>*,#map .look,#map .pad{display:none!important}
 #map #comp{right:12px;top:12px;width:56px!important;height:56px!important}#map #sky{right:12px;top:76px;width:72px!important;height:auto!important}
 #load{color:#fff}
+#map svg.nm g{fill:#101c18;stroke:#ffffffe6;stroke-width:3px;stroke-linejoin:round;paint-order:stroke;opacity:0;transition:opacity .18s}
+#map svg.nm text{font-family:Barlow,"Segoe UI",sans-serif;font-weight:600;letter-spacing:.02em}#map svg.nm .x{text-anchor:middle;font-weight:700}
+#map svg.nm .b{fill:#1450c8}#map svg.nm .g{fill:#0b7a35}#map svg.nm .lift{fill:#b3001b}
+#map svg.nm .on{fill:#a8005a;stroke:#fff;stroke-width:4.4px}#map svg.nm .on text{font-weight:700}#map svg.nm .on :is(.k,.x){fill:#101c18}
+@media(prefers-reduced-motion:reduce){#map svg.nm g{transition:none}}
 @media(pointer:coarse){#tip{display:none!important}}
 </style>
 <script>/* A saved copy of the data is read as of when it was saved, or its forecast would count as stale */
@@ -52,7 +57,7 @@ put("function through(R,a){", "function openName(R,a,all){const n=short(a.n),k=n
 # the compass has a needle when there is no wind or sun to show
 put("text-anchor=\"middle\">N</text>${N?", "text-anchor=\"middle\">N</text>${N||arrow(W,1)||arrow(S,1)?'':'<path d=\"M0-19L7 2H-7Z\" fill=\"#fff\"/><path d=\"M0 23L7 2H-7Z\" fill=\"#fff\" opacity=\".35\"/>'}${N?")
 # Scout's own: the sun on any date (sundate.js) as one more color layer over an evenly lit mountain, and measuring a drop (measure.js)
-put("const lk=o=>", "let SUNDATE={on:0},MEASURE={on:0,draw(){}};const lk=o=>o.c==6?{['x'+SUNDATE.key]:1}:")
+put("const lk=o=>", "let SUNDATE={on:0},MEASURE={on:0,draw(){}},NAMES={keep:[],at(){},tap(){},frame(){}};const lk=o=>o.c==6?{['x'+SUNDATE.key]:1}:")
 u, g = ("la:LU.la,ac:LU.ac", "la,ac") if "uniforms:{la:LU.la,ac:LU.ac},fragmentShader:'uniform vec4 la,ac;varying float y;" in h else ("la:LU.la", "la")
 put(f"uniforms:{{{u}}},fragmentShader:'uniform vec4 {g};varying float y;", f"uniforms:{{{u},cs:LU.cs={{value:0}}}},fragmentShader:'uniform vec4 {g};uniform float cs;varying float y;")  # Scout's sun keeps a clear sky
 put("vec3(.70,.745,.79),y),la.w);", "vec3(.70,.745,.79),y),la.w*(1.-cs));")
@@ -62,7 +67,17 @@ put("S=o=>o.c==1&&o.hr?", "S=o=>o.c==6?SUNDATE.az:o.c==1&&o.hr?")
 put("vec2 pv=vec2(pu.x,1.-pu.y);bool fine=po>0.", "if(lk.w>1.5){/*CD*/gl_FragColor=vec4(wp,1.);return;}vec2 pv=vec2(pu.x,1.-pu.y);bool fine=po>0.")
 of = "fragmentShader:mat.full.replace(" if "fragmentShader:mat.full.replace(" in h else "fragmentShader:mat.fragmentShader.replace("  # the sharper page keeps the whole text apart
 put(of + "/\\/\\*C1", of + "'/*CD*/','if(texture2D(ct,pu).r<.03)discard;').replace(/\\/\\*C1")
-put("dn=null;if(d>6)return;", "dn=null;if(d>6)return;if(MEASURE.on){MEASURE.tap(p);return}")
+put("dn=null;if(d>6)return;", "dn=null;if(d>6)return;if(MEASURE.on){MEASURE.tap(p);return}if(NAMES.tap(p))return;")
+# names along the runs and lifts (names.js) in place of the flat ones; a name under the pointer says which run or lift it is
+put("B.push(...show.b);", "B.push(...show.b,...NAMES.keep);")
+put("M.lb=[];const done={};R.lifts.forEach(", "M.lb=[];const done={};if(!gl)R.lifts.forEach(")
+put("if(zoom){let n=0;R.runs.forEach(", "if(zoom&&!gl){let n=0;R.runs.forEach(")
+put("$('lab').innerHTML=o.join('');show.a=AN", "$('lab').innerHTML=o.join('');show.B=B;show.a=AN")
+put("hang:1,low,pick,", "hang:1,get LP(){return LP},low,pick,")
+put("const p=xy(e);mv=requestAnimationFrame(()=>{mv=0;if(!M)return;", "const p=xy(e);mv=requestAnimationFrame(()=>{mv=0;if(!M)return;const nq=NAMES.at(p);box.style.cursor=nq?'pointer':MEASURE.on?'crosshair':'';if(nq){tip(p,NAMES.say(nq));return}")
+# a lift is framed like a run, and something short from closer by
+put("k=1100;P.forEach(p=>{const v=p.clone().sub(C),z=v.dot(d)", "k=520;P.forEach(p=>{const v=p.clone().sub(C),z=v.dot(d)")
+put("const Q=I.flatMap(i=>M.pts[i].flat()),P=Q.filter((_,i)=>i%Math.ceil(Q.length/400)==0)", "const Q=I.at0||I.flatMap(i=>M.pts[i].flat()),P=Q.filter((_,i)=>i%Math.ceil(Q.length/400)==0)")
 # far away a run's ribbon on the finer squares fades to about what the painted lines beside it look like, or the squares show as a patch of heavy lines
 put("fd=smoothstep(1.5,6.,L);", "fd=smoothstep(1.5,6.,L)*mix(1.,.4,smoothstep(2000.,4500.,L)*(1.-cs));")
 tail = "</script>"
@@ -71,6 +86,6 @@ j = h.index(tail, i)
 if h[:j].rstrip()[-1] != "}":
     sys.exit("the map's script no longer ends in a block")
 k = h[:j].rstrip().rindex("}")
-h = h[:k] + "\n" + "\n".join((HERE / f).read_text(encoding="utf-8") for f in ("sundate.js", "measure.js", "stage.js")) + h[k:]
+h = h[:k] + "\n" + "\n".join((HERE / f).read_text(encoding="utf-8") for f in ("sundate.js", "measure.js", "names.js", "stage.js")) + h[k:]
 out.write_text(h, encoding="utf-8")
 print(out, len(h) // 1000, "kB")

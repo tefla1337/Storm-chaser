@@ -34,7 +34,8 @@ const ATLAS = (() => {
     frame = null,
     live = false,
     plan = null,
-    runs = [],
+    index = [], // every run, lift and area of this map by name, from the map itself
+    row = 0, // the line of the search list that Enter opens
     late = 0,
     norock = false,
     dragged = -1e9;
@@ -66,6 +67,7 @@ const ATLAS = (() => {
     },
     order1 = (p) => [...(p.first ? [{ name: `First, while the light is flat (${p.first.until})`, tree: 1, areas: [p.first] }] : []), ...p.groups],
     KIND = { jump: "Jump or cliff", line: "Chute", area: "Area" },
+    NAMES_ON = () => { try { return localStorage.mapNames !== "0"; } catch { return true; } },
     hourName = (i) => { const h = (16 + i) % 24; return h === 0 ? "midnight" : h === 12 ? "noon" : `${h % 12} ${h < 12 ? "am" : "pm"}`; };
 
   /* ---- the panel ---- */
@@ -106,7 +108,7 @@ const ATLAS = (() => {
       ${S.color === 1 ? sunBox() : ""}</div>
       ${phone() ? "" : `<div class="a-tool"><button class="btn" data-measure aria-pressed="${!!S.tool}">${S.tool ? "Stop measuring" : "Measure a drop"}</button>${S.tool ? drop() : ""}</div>`}
       ${norock ? `<p class="small">The real 3D rock is off, because this phone closed the map once. <button class="lk" data-rock>Turn it back on</button></p>` : ""}
-      <label class="a-find"><span>Find a run${L.length ? ", chute or jump" : ""}</span><input type="search" id="a-q" value="${esc(S.find)}" autocomplete="off" placeholder="Type a name"></label><div id="a-hits">${hits()}</div>`;
+      ${hits()}`;
   }
   /* Sun on any date: a day, and a slider through it. The picture is worked out here, so nothing loads */
   const longDay = (d) => day(d).toLocaleDateString("en-US", { month: "long", day: "numeric" }).replace(" ", "\u00a0"),
@@ -125,23 +127,96 @@ const ATLAS = (() => {
     const top = 900, H = 40, on = longDay(s.d), half = (h) => clock(Math.round(h * 2) / 2);
     return `<div class="a-runsun"><p>${s.from == null ? `Next to no direct sun on ${on}, so it stays cold.` : `Most of it gets direct sun from about ${half(s.from)} to ${half(s.to)} on ${on}, strongest near ${half(s.best)}, on a clear day.`}</p>${s.from == null ? "" : `<svg viewBox="0 0 264 ${H}" preserveAspectRatio="none" aria-hidden="true">${s.by.map(([h, v]) => (v > 15 ? `<rect x="${((h - 5.5) / 15.5) * 264}" width="4.8" y="${(H - (H * Math.min(top, v)) / top).toFixed(1)}" height="${((H * Math.min(top, v)) / top).toFixed(1)}"/>` : "")).join("")}</svg><div class="ticks" aria-hidden="true">${[8, 10, 12, 14, 16, 18, 20].map((h) => `<span style="left:${((h + 0.17 - 5.5) / 15.5) * 100}%">${clock(h)}</span>`).join("")}</div>`}</div>`;
   }
+  /* The jumps, cliffs and chutes known here, to look through */
   function hits() {
-    const q = S.find.trim().toLowerCase(),
-      L = here(),
-      spot = (l) => `<button data-spot="${known().indexOf(l)}"><b>${esc(spotName(l))}</b><small>${KIND[l.k] || ""}${l.v?.length ? ", video" : ""}</small></button>`;
-    if (!q) return L.length ? `<h3>Known jumps, cliffs and chutes</h3><div class="hits">${L.map(spot).join("")}</div>` : "";
-    const A = L.filter((l) => l.n.toLowerCase().includes(q)),
-      B = runs.filter((n) => n.toLowerCase().includes(q)).slice(0, 12);
-    return A.length + B.length ? `<div class="hits">${A.map(spot).join("")}${B.map((n) => `<button data-run="${esc(n)}"><b>${esc(n)}</b><small>Run</small></button>`).join("")}</div>` : `<p>${live ? "Nothing here by that name." : "Runs can be searched once the map is up."}</p>`;
+    const L = here();
+    return L.length ? `<h3>Known jumps, cliffs and chutes</h3><div class="hits">${L.map((l) => `<button data-spot="${known().indexOf(l)}"><b>${esc(spotName(l))}</b><small>${KIND[l.k] || ""}${l.v?.length ? ", video" : ""}</small></button>`).join("")}</div>` : "";
   }
+
+  /* ---- Search, over the map: a run, a lift, a named jump, cliff or chute, or an area. "corbets" finds Corbet's, and one wrong letter is forgiven ---- */
+  const plain = (t) => t.normalize("NFD").replace(/[\u0300-\u036f'’.]/g, "").toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9]+/g, " ").trim(),
+    /* is q the start of w, give or take one letter wrong, missing, extra or swapped */
+    nearly = (q, w) => {
+      let i = 0;
+      while (i < q.length && q[i] === w[i]) i++;
+      const a = q.slice(i), b = w.slice(i);
+      return b.startsWith(a.slice(1)) || b.slice(1).startsWith(a.slice(1)) || b.slice(1).startsWith(a) || (a.length > 1 && a[0] === b[1] && a[1] === b[0] && b.slice(2).startsWith(a.slice(2)));
+    };
+  /* how well a name answers: -1 it is it, 0 starts with it, 1 a word does, 2 it's inside, 3 nearly; null not at all */
+  function fits(q, name) {
+    const n = plain(name), one = q.replaceAll(" ", ""), words = n.split(" ");
+    if (n === q) return -1;
+    if (n.startsWith(q) || n.replaceAll(" ", "").startsWith(one)) return 0;
+    if (` ${n}`.includes(` ${q}`)) return 1;
+    if (q.split(" ").every((x) => words.some((w) => w.startsWith(x)))) return 1.5;
+    if (one.length > 2 && n.replaceAll(" ", "").includes(one)) return 2;
+    return one.length > 4 && one[0] !== undefined && (nearly(one, n.replaceAll(" ", "")) || words.some((w) => w[0] === q[0] && nearly(q, w))) ? 3 : null;
+  }
+  const SIGNS = ["g", "b", "bk", "k", "kk", "x"],
+    sign = (l) => (l == null || l < 0 ? "" : `<i class="a-sign" aria-hidden="true">${SIGNS[l] === "x" ? "EX" : [...SIGNS[l]].map((k) => `<i class="${k}"></i>`).join("")}</i>`),
+    WHAT = { run: (x) => (x.l == null || x.l < 0 ? "Run" : (["Green", ...Object.values(RATINGS)])[x.l]), lift: (x) => (x.n.toLowerCase().includes(x.t) ? "Lift" : cap(x.t)), area: () => "Area" };
+  function found() {
+    const q = plain(S.find);
+    if (!q) return [];
+    const spots = known().map((l, i) => ({ k: "spot", n: spotName(l), i, what: `${KIND[l.k] || "Named spot"}${l.v?.length ? ", video" : ""}`, r: here().includes(l) ? "" : GROUNDS.find((p) => p.key === S.p.key && p !== S.p)?.name || "" }));
+    const runs = new Set(index.filter((x) => x.k === "run").map((x) => x.n));
+    return [...spots, ...index.filter((x) => x.k !== "area" || !runs.has(x.n))]
+      .map((x) => ({ ...x, f: fits(q, x.n) }))
+      .filter((x) => x.f != null)
+      .sort((a, b) => a.f - b.f || !!a.r - !!b.r || ["spot", "run", "lift", "area"].indexOf(a.k) - ["spot", "run", "lift", "area"].indexOf(b.k) || a.n.length - b.n.length || a.n.localeCompare(b.n))
+      .slice(0, phone() ? 6 : 8);
+  }
+  function list() {
+    const L = found(), box = $("#a-list"), t = $("#a-q"), up = !!plain(S.find);
+    row = Math.max(0, Math.min(L.length - 1, row));
+    box.hidden = !up;
+    box.innerHTML = L.length
+      ? L.map((x, i) => `<div role="option" id="a-o${i}" aria-selected="${i === row}" data-go="${x.k}" data-at="${esc(x.k === "run" ? x.n : x.i)}"><b>${esc(x.n)}</b><small>${x.k === "run" ? sign(x.l) : ""}${esc(x.what || WHAT[x.k](x))}${x.r ? `, ${esc(x.r)}` : ""}</small></div>`).join("")
+      : up ? `<p>${live ? `Nothing at ${esc(S.p.name)} by that name.` : "Search works once the map is up."}</p>` : "";
+    t.setAttribute("aria-expanded", up);
+    if (L.length && up) t.setAttribute("aria-activedescendant", `a-o${row}`);
+    else t.removeAttribute("aria-activedescendant");
+    $("#a-count").textContent = up && live ? `${L.length || "No"} match${L.length === 1 ? "" : "es"}` : "";
+  }
+  const closeFind = () => { S.find = ""; row = 0; $("#a-q").value = ""; list(); E.classList.remove("finding"); };
+  function go(o) {
+    const { go: k, at } = o.dataset;
+    closeFind();
+    $("#a-q").blur();
+    if (S.tool) (S.tool = null), order({ measure: 0 });
+    if (k === "spot") { S.card = { spot: +at }; E.dataset.sheet = 1; paint(); top(); }
+    order({ [k]: k === "run" ? at : +at });
+  }
+  function keys(e) {
+    const t = e.target.id === "a-q";
+    if (e.key === "/" && !/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName) && !e.ctrlKey && !e.metaKey) { e.preventDefault(); return seek(); }
+    if (!t) return;
+    const n = $("#a-list").querySelectorAll("[data-go]");
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      if (!n.length) return;
+      e.preventDefault();
+      row = (row + (e.key === "ArrowDown" ? 1 : -1) + n.length) % n.length;
+      list();
+    } else if (e.key === "Enter") { e.preventDefault(); if (n[row]) go(n[row]); }
+    else if (e.key === "Escape") { closeFind(); t && e.target.blur(); }
+  }
+  const seek = () => { E.classList.add("finding"); $("#a-q").focus(); };
+  /* What of the map is under this page's own boxes, so no name is written there */
+  const keep = () => {
+    const m = $(".a-map"), b = m?.getBoundingClientRect();
+    if (!b || !live) return;
+    order({ keep: [...E.querySelectorAll(".a-key, .a-see, .a-search, .a-bar, .a-side")].map((x) => x.getBoundingClientRect()).filter((r) => r.width && r.right > b.left && r.left < b.right && r.bottom > b.top && r.top < b.bottom).map((r) => [r.left - b.left - 4, r.top - b.top - 4, r.right - b.left + 4, r.bottom - b.top + 4].map(Math.round)) });
+  };
   /* What was tapped, in the panel's place, with a way back */
   const STATE = { g: "Groomed", p: "Partly groomed", o: "Open, not groomed", h: "Partly open", c: "Closed" },
     ft = (x) => Math.round(x).toLocaleString("en-US");
   function card() {
-    const { run: r, area: a, spot: i } = S.card,
+    const { run: r, area: a, spot: i, lift: c } = S.card,
       back = `<button class="a-back2" data-close>‹ ${S.mode === "day" ? "The day's plan" : STILL() ? "Jumps and cliffs" : `Scout ${esc(S.p.name)}`}</button>`;
     if (r)
       return `${back}<h2>${esc(r.n)}</h2><p class="tagline">${esc(r.mark)}${r.st ? `. ${STATE[r.st] || ""} ${esc(r.when)}` : ""}</p><dl><div><dt>Drop</dt><dd>${ft(r.top - r.foot)} ft</dd></div>${r.len ? `<div><dt>Length</dt><dd>${r.len > 2600 ? `${(r.len / 5280).toFixed(1)} miles` : `${ft(Math.round(r.len / 50) * 50)} ft`}</dd></div>` : ""}${r.steep ? `<div><dt>Steepest 100 ft</dt><dd>${r.steep}°</dd></div>` : ""}<div><dt>Top</dt><dd>${ft(r.top)} ft</dd></div></dl>${r.sun ? runSun(r.sun) : ""}${r.cliff ? `<p>Where its line is striped, the ground falls 20 ft or more at once, up to about ${Math.max(20, Math.round(r.cliff / 5) * 5)} ft.</p>` : ""}${r.osm ? '<p class="small">Rating from OpenStreetMap, not the resort.</p>' : ""}`;
+    if (c)
+      return `${back}<h2>${esc(c.n)}</h2><p class="tagline">${/lift$/i.test(c.kind) || c.n.toLowerCase().includes(c.kind) ? esc(cap(c.kind)) : `Lift, ${esc(c.kind)}`}</p><dl><div><dt>Climbs</dt><dd>${ft(c.top - c.foot)} ft</dd></div><div><dt>Length</dt><dd>${c.len > 2600 ? `${(c.len / 5280).toFixed(1)} miles` : `${ft(Math.round(c.len / 50) * 50)} ft`}</dd></div><div><dt>Top</dt><dd>${ft(c.top)} ft</dd></div><div><dt>Bottom</dt><dd>${ft(c.foot)} ft</dd></div></dl>`;
     if (a) {
       const w = S.mode === "day" && now()?.groups.flatMap((q) => q.areas).find((x) => x.i === a.i);
       return `${back}<h2>${esc(a.n)}</h2><p class="tagline">${esc(w?.mark || a.mark)}</p>${w ? `<p>${esc(w.why)}</p>` : ""}<dl><div><dt>From</dt><dd>${ft(a.hi)} ft</dd></div><div><dt>Down to</dt><dd>${ft(a.lo)} ft</dd></div><div><dt>Mostly</dt><dd>${a.mean}°</dd></div><div><dt>Steepest</dt><dd>${a.steep}°+</dd></div></dl>${a.sun && !/\bsun from\b/i.test(w?.why) ? `<p>Direct sun from ${esc(a.sun)}, on a clear day.</p>` : ""}<h3>Runs here</h3><div class="hits">${a.runs.map((x) => `<button data-run="${esc(x.n)}"><b>${esc(x.n)}</b><small>${STATE[x.st] || "Not on the resort's list"}</small></button>`).join("")}</div>`;
@@ -165,6 +240,7 @@ const ATLAS = (() => {
     $(".a-key").innerHTML = live ? key() : "";
     if (STILL()) $(".a-map").hidden = S.mode !== "day" || S.card || !S.d || S.d !== first(S.p)?.[0]; // the picture is of the first day's plan
     if (was && document.activeElement !== f) E.querySelector(was)?.focus({ preventScroll: true });
+    keep();
   }
   const send = (more) => order({ m: S.p.map, view: S.mode === "day" ? "plan" : "scout", ...(S.mode === "day" ? { day: S.d, levels: S.levels, hour: S.h } : { color: S.color, sun: { d: S.sunD, t: S.sun } }), ...more });
   const rest = () => (phone() && S.mode === "scout" ? 0 : 1), // where the phone's sheet sits with nothing picked: low for scouting, so the ground gets the screen
@@ -196,11 +272,13 @@ const ATLAS = (() => {
       live = true;
       E.classList.add("live");
       E.classList.remove("busy");
+      if (!NAMES_ON()) order({ names: 0 });
       return paint();
     }
     if ("sunning" in q) { S.adding = !!q.sunning; const p = $("#a-sunsay"); if (p) p.textContent = sunSay(); return; }
     if (q.measure) { if (S.tool) { S.tool = q.measure; if (S.mode === "scout" && !S.card) paint(); } return; }
-    if (q.scout) { runs = q.scout.runs; if (S.mode === "scout" && !S.card && S.find) $("#a-hits").innerHTML = hits(); return; }
+    if (q.find) { index = q.find; if (S.find) list(); return; }
+    if (q.seek) return seek();
     if (q.plan) { plan = q.plan; if (S.card) return; return paint(); }
     if (q.hour) {
       S.said = q.hour.say;
@@ -208,18 +286,27 @@ const ATLAS = (() => {
       if (p && S.h >= 0) p.textContent = q.hour.say;
       return;
     }
-    if (q.run || q.area || q.spot != null) {
+    if (q.run || q.area || q.lift || q.spot != null) {
       if (q.run && S.card?.run?.n === q.run.n) return (S.card.run = q.run), paint(); // the same run, with more known about it
-      S.card = q.run ? { run: q.run } : q.area ? { area: q.area } : { spot: q.spot };
+      S.card = q.run ? { run: q.run } : q.area ? { area: q.area } : q.lift ? { lift: q.lift } : { spot: q.spot };
       paint();
       E.dataset.sheet = 1; // the map stays in view beside what was picked
       top();
     }
   });
   function click(e) {
+    const o = e.target.closest("[data-go]");
+    if (o) return go(o);
     const b = e.target.closest("button");
     if (!b) return;
     const x = b.dataset;
+    if ("seek" in x) return seek();
+    if ("names" in x) {
+      const on = b.getAttribute("aria-pressed") !== "true";
+      b.setAttribute("aria-pressed", on);
+      try { localStorage.mapNames = +on; } catch {}
+      return order({ names: +on });
+    }
     if ("again" in x) {
       frame.remove();
       frame = null;
@@ -252,7 +339,7 @@ const ATLAS = (() => {
       paint();
       return order(x.whole === "h" ? { hour: -1 } : { sun: { d: S.sunD, t: null } });
     }
-    if ("close" in x) { S.card = null; E.dataset.sheet = S.find ? 1 : rest(); paint(); return order({ none: 1 }); }
+    if ("close" in x) { S.card = null; E.dataset.sheet = rest(); paint(); return order({ none: 1 }); }
     if (x.area) return order({ area: +x.area });
     if (x.run) return order({ run: x.run });
     if (x.spot) { S.card = { spot: +x.spot }; E.dataset.sheet = 1; paint(); top(); return order({ spot: +x.spot }); }
@@ -282,7 +369,7 @@ const ATLAS = (() => {
       $("#a-sunsay").textContent = sunSay();
       return order({ sun: { d: S.sunD, t: S.sun } });
     }
-    if (t.id === "a-q") { S.find = t.value; $("#a-hits").innerHTML = hits(); }
+    if (t.id === "a-q") { S.find = t.value; row = 0; list(); }
   }
   /* A tap on the slider's resting place changes nothing for the browser, but it does ask for that hour */
   const press = (e) => e.target.matches?.("input.off") && input(e);
@@ -296,13 +383,17 @@ const ATLAS = (() => {
     const up = (q) => { removeEventListener("pointerup", up); const dy = q.clientY - y0; if (Math.abs(dy) > 24) { E.dataset.sheet = Math.max(0, Math.min(2, s0 + (dy < 0 ? 1 : -1))); dragged = performance.now(); } };
     addEventListener("pointerup", up);
   }
+  addEventListener("resize", () => E?.isConnected && keep());
+  addEventListener("keydown", (e) => E?.isConnected && !STILL() && keys(e));
   function start() {
     E = $("#atlas");
     E.addEventListener("click", click);
     E.addEventListener("input", input);
     E.addEventListener("click", press);
     E.addEventListener("pointerdown", drag);
-    E.addEventListener("focusin", (e) => e.target.id === "a-q" && phone() && (E.dataset.sheet = 2)); // room for the list above the keyboard
+    E.addEventListener("pointerdown", (e) => e.target.closest("[data-go]") && e.preventDefault()); // or the box loses its place, and the list closes, before the tap counts
+    E.addEventListener("focusout", (e) => e.target.id === "a-q" && setTimeout(() => E?.isConnected && document.activeElement?.id !== "a-q" && closeFind(), 150));
+    E.addEventListener("transitionend", (e) => e.target.matches(".a-side") && keep());
     $("#a-place").onchange = (e) => location.replace(`#map-${e.target.value}${S.mode === "scout" ? "-scout" : ""}`); // the way back stays one step
     $(".a-back").onclick = (e) => { 
       if (!history.state?.prev) return;
@@ -322,7 +413,7 @@ const ATLAS = (() => {
     frame = null;
     live = false;
     plan = null;
-    runs = [];
+    index = [];
     norock = false;
     clearTimeout(late);
     let levels = [];
@@ -343,7 +434,7 @@ const ATLAS = (() => {
     }
     return `<section class="atlas" id="atlas" data-sheet="${rest()}"><div class="a-bar"><a class="a-back" href="#${back.slug}"><span aria-hidden="true">‹</span> Forecast</a><select id="a-place" aria-label="Mountain">${GROUNDS.map((x) => `<option value="${x.slug}"${x === p ? " selected" : ""}>${esc(x.name)}</option>`).join("")}</select>
       <div class="a-mode" role="group" aria-label="What the map is for"><button data-mode="day">Ski day</button><button data-mode="scout">Scout</button></div></div>
-      <div class="a-map"><img class="poster" alt="" src="assets/day-${p.slug}.webp"><p class="wait">Loading the 3D map, about ${phone() ? 12 : 13} MB.</p><div class="a-key"></div><div class="a-see"><button data-see="home">Whole mountain</button><button data-see="above">From above</button><button class="z" data-see="zoom" data-by="+" aria-label="Zoom in">+</button><button class="z" data-see="zoom" data-by="-" aria-label="Zoom out">−</button></div></div>
+      <div class="a-map"><img class="poster" alt="" src="assets/day-${p.slug}.webp"><p class="wait">Loading the 3D map, about ${phone() ? 12 : 13} MB.</p><div class="a-search"><button data-seek aria-label="Find a run, lift or cliff"></button><input type="search" id="a-q" role="combobox" aria-label="Find a run, lift or cliff" aria-expanded="false" aria-controls="a-list" aria-autocomplete="list" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="Find a run, lift or cliff"><div id="a-list" role="listbox" aria-label="Matches" hidden></div><span id="a-count" role="status"></span></div><div class="a-key"></div><div class="a-see"><button data-names aria-pressed="${NAMES_ON()}">Names</button><button data-see="home">Whole mountain</button><button data-see="above">From above</button><button class="z" data-see="zoom" data-by="+" aria-label="Zoom in">+</button><button class="z" data-see="zoom" data-by="-" aria-label="Zoom out">−</button></div></div>
       <aside class="a-side"><button class="grab" aria-label="Make this panel taller or shorter"></button><div class="a-txt"></div></aside></section>`;
   }
 
