@@ -1,21 +1,6 @@
 [
 {
-"name": "tower live",
-"b": "chromium",
-"phone": 1,
-"h": 882,
-"w": 362,
-"m": "jackson",
-"page": "thin.html",
-"views": [
-"tower"
-],
-"rep": 2,
-"limit": 60,
-"x": []
-},
-{
-"name": "tower mine",
+"name": "tower",
 "b": "chromium",
 "phone": 1,
 "h": 882,
@@ -27,21 +12,40 @@
 ],
 "rep": 2,
 "limit": 60,
-"x": [
-[
-"nosheet",
-"FINE.all.forEach(F=>{if(F.cu)F.cu.visible=false;});window._cu=1;0",
-"0"
-],
-[
-"notrees",
-"scene.traverse(o=>{if(o.isInstancedMesh)o.visible=false});window._t=1;0",
-"0"
-]
-]
+"x": []
 },
 {
-"name": "filip mine",
+"name": "mid",
+"b": "chromium",
+"phone": 1,
+"h": 882,
+"w": 362,
+"m": "jackson",
+"page": "still.html",
+"views": [
+"mid"
+],
+"rep": 2,
+"limit": 60,
+"x": []
+},
+{
+"name": "mid live",
+"b": "chromium",
+"phone": 1,
+"h": 882,
+"w": 362,
+"m": "jackson",
+"page": "thin.html",
+"views": [
+"mid"
+],
+"rep": 2,
+"limit": 60,
+"x": []
+},
+{
+"name": "filip",
 "b": "chromium",
 "phone": 1,
 "h": 882,
@@ -56,7 +60,7 @@
 "x": []
 },
 {
-"name": "cirque mine",
+"name": "cirque",
 "b": "chromium",
 "phone": 1,
 "h": 882,
