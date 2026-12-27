@@ -5637,7 +5637,7 @@ Rules were fixed before any opening was set beside snow, wind or a forecast (30f
 - **The Tram goes by wind, not snow:** all 15 late days were windy ones, though only 12% of windy days were late; 6" alone was "No use".
 - **The script that read these posts** agreed with the hand-read record on Mineral Basin at 11 am on 182 of 185 days.
 
-**Alta: a floor only.** @AltaAlerts (since October 2019) posts mostly when something is late, so a quiet morning may have been on time, or the road may have been shut. In winters 2024-25 and 2025-26, on 47 mornings with 6" or more at Collins, it posted a weather delay on 11. Supreme was the last to open on nearly all of them, and still shut at 11 am on at least 5 (Dec 28 and 29 2024, Mar 18 2025, Jan 5 and Feb 18 2026). The rest of Alta was usually up by about 10.
+**Alta: a floor only.** @AltaAlerts (since October 2019) posts mostly when something is late, so a quiet morning may have been on time, or the road may have been shut. In winters 2024-25 and 2025-26, on 47 mornings with 6" or more at Collins, it posted a weather delay on 11. Supreme was the last to open on 8 of them, and still shut at 11 am on at least 5 (Dec 28 and 29 2024, Mar 18 2025, Jan 5 and Feb 18 2026). The other lifts were mostly up by about 10:30, not on Jan 5 2026 (after noon).
 
 **What it can't tell.** Wind from avalanche work: the posts often don't say. The later winters: from fall 2020 Snowbird posts mostly delays. Two winters and a half, from an older HRRR. The wind line is loose at Snowbird: 153 of 240 days were over it, so wind alone says little. Lifts at one resort share their storms. The forecast an evening ahead was not tested.
 
