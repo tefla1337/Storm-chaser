@@ -5449,7 +5449,7 @@ Beside it, descriptions; the bands were fixed before, the pattern in them wasn't
 
 **What it changes.** No number, call or page of the app. As the rules set out, Jackson's New Year's list stays on Aybars's page as stories, with this reading in a sentence; a Colorado list goes on it marked tested, with how little that is worth. The rules say Aybars is then asked whether Colorado's updates get the paragraph Alta's have: **the advice is no** (`IMPROVE.md`). Colorado's snow joins §60's lead, to be set against our own start. A list for a Jackson storm of 8" or more still has no reading of its own: it did well beside Alta's (§60's findings), seen before anyone set a rule for it.
 
-**Limits.** Those of §60. Colorado's inches are estimated from three gauges, fitted on six winters of the resorts' reports, and nobody has set its good ski day against how a day skied. There and at Jackson, three of the good day's four checks come from the same model as the look, so part of the skiing gain may be the model agreeing with itself. The three mountains share most storms: the 1,268 runs are far fewer separate ones. Rules: `PLAN.md` §62. Rebuild: `past_storms.py more past-storms . --reviewed` in a checkout of `research-data`, about 4 minutes; the table is `past-storms/colorado/more.md` there.
+**Limits.** Those of §60. Colorado's inches are estimated from three gauges, fitted on six winters of the resorts' reports, and its good ski day has since been set against how days skied and found too weak to use, blind to wind at Winter Park and Copper (§64, below). There and at Jackson, three of the good day's four checks come from the same model as the look, so part of the skiing gain may be the model agreeing with itself. The three mountains share most storms: the 1,268 runs are far fewer separate ones. Rules: `PLAN.md` §62. Rebuild: `past_storms.py more past-storms . --reviewed` in a checkout of `research-data`, about 4 minutes; the table is `past-storms/colorado/more.md` there.
 
 ## Alta or stay in Colorado: do the numbers pick the better side? (PLAN §63; Dec 27 2026)
 **For Aybars: the dot chart isn't worth building, and comparing Alta's number with Colorado's didn't pick better than going every time Alta showed 12"+.** That is on inches, for three mornings starting four days out, with 6" taken off Alta for the drives. It came up 399 times in 21 winters (a run a day in the last six). Alta got at least 6" more than the Colorado mountain that looked best in 63% of them, and Colorado got more in 21%.
@@ -5490,3 +5490,28 @@ So your lean toward staying when it storms here too fits an ordinary Alta storm,
 **What it changes.** Nothing yet. By the rules the mockup isn't used, and a trip's update may carry one sentence with the count and no lean. Proposed to Aybars (`IMPROVE.md`).
 
 **Limits.** Inches only: nothing on how it skied, wind or open terrain, which is what has spoiled his trips. "Our number" is a stand-in made from the ensembles, since our real calls aren't on file for past winters. The cases of one storm repeat (238 runs in 62 ten-day blocks); the ranges redraw whole winters. The older winters are five members of an older American model with gauges for Colorado, two thirds of reading 3. Winters differed: Alta won 43 to 48% in 2020-21, 2021-22 and 2025-26, and 74 to 81% in the three between. Rules: `PLAN.md` §63. Rebuild: `research/alta_or_home.py` with `alta-or-home/` on `research-data`, seconds; it needs the private reports.
+
+## Does our Colorado "good ski day" match how days there skied? (PLAN §64; Dec 27 2026)
+**For Aybars: not well enough, so we can't yet say whether Alta or Colorado gives you more good ski days.** We set 16 winters of fresh days at Winter Park, Copper and Steamboat beside what people out near them wrote about the snow. Days our measure calls good did ride better, but not by enough to lean on: 62% of the time against another fresh day, where a coin gives 50% and we ask 65%. One reason is plain. **At Winter Park and Copper it never once saw a windy day,** and wind is one of the things that has spoiled your trips. Alta's measure passed the same check, at 70%.
+
+**The reading (a finding): "Leans the right way, too weak to use"** (rules and code reviewed before the readers began, commits 4368a16 and d21d164; read once). 312 fresh days had words, 181 of them said something about the snow. On the 37 days both blind readers rated they were never more than a point apart (rank 0.95).
+
+| A good day rated above another fresh day at the same mountain | Share of pairs, 90% range | Good, other days |
+|---|---|---|
+| Colorado, the three together | **62%** (55 to 70; the bar was 65) | 78, 103 |
+| Winter Park | 53% (42 to 65) | 28, 38 |
+| Copper | 68% (58 to 76) | 26, 38 |
+| Steamboat | 70% (62 to 79) | 24, 27 |
+| Alta, its days checked the same way | 70% (67 to 72) | 192, 120 |
+
+As the rules set out, the comparison with Alta was not run, and the second reading (does the word mean the same at both ends) was not read. Its numbers were printed: Colorado's good days averaged 3.2 of 5 and Alta's 4.1. That is no measure of whose snow is better, because Utah's words are a professional's bulletin and Colorado's mostly the public's own.
+
+**Why it falls short** (looked at afterward, so descriptions; `after_colorado.txt` in the data folder)
+- **The wind check is blind at two of the three.** It reads the American model's wind at 700 mb, about 10,000 feet. At Winter Park and Copper that is near the model's ground, down among the valleys: the middle fresh day had 9 and 6 knots, and on 392 and 304 fresh days it said "calm" every time. At Steamboat, where it does see wind, it was the best check of all (72%, 62 to 82).
+- **At Winter Park the temperature checks said nothing either:** light snow 51%, staying cold 45%. At Copper they did best (70% and 72%).
+- **More inches didn't mean better riding:** 49%.
+- **For the app's word "heavy" in Colorado** (`IMPROVE.md`, "Heavy snow" may misfire): the 700 mb line held at Copper (70%, 58 to 80), leaned right at Steamboat (59%, 47 to 71) and was a coin flip at Winter Park (51%, 38 to 66). Of the 83 days it called heavy, 17 were rated 4 or 5.
+
+**What it changes.** No number, call or page. §62's reading that lookalike storms help a little with Colorado's good ski days stands on this weak measure, one more reason to leave it unused. The way back is a wind check that can see the ridges, from the summit stations' own past readings, then a check on days nobody has rated (`IMPROVE.md`).
+
+**Limits.** The reports come from passes and side country up to 25 km off, by people who look for sheltered snow. "Fresh" is a gauge's word, right about six times in ten. With 181 days, a measure as good as Jackson's (67%) would miss the bar about one time in four. The three mountains' own shares rest on 51 to 66 days each. Rules: `PLAN.md` §64. Rebuild: `research/colorado_days.py check` with `storm-ski/` on `research-data`; `pull_colorado_words.py` there gets the reports again in 90 seconds.
