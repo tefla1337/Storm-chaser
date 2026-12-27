@@ -189,6 +189,18 @@ def factor(caught, said, n=4000):
     return a.sum() / b.sum(), *np.percentile(a[i].sum(1) / b[i].sum(1), [2.5, 97.5]), len(days), a.sum(), b.sum()
 
 
+def early_2024(rd, rows):
+    """({day: the stake's water}, {day: RRFS's}), 4 am to 4 am, section 20's 2024 mornings, each under the day it began. rows: stake's."""
+    with open(rd / "rrfs_snow/points.csv") as o:
+        v = {(r["run_utc"], r["end_h"]): float(r["inches"]) for r in csv.DictReader(o) if (r["model"], r["site"], r["var"]) == ("rrfs", "CLN", "apcp") and r["run_utc"][:4] == "2024"}
+    said = {dt.datetime.strptime(k[:8], "%Y%m%d").date(): x - v[k, "5"] for (k, h), x in v.items() if h == "29" and (k, "5") in v}
+    caught = {d: 0. for d in said}
+    for t, w in rows:
+        if t.date() in caught:
+            caught[t.date()] += w
+    return caught, said
+
+
 def short(save, rd, work, *boards):
     rows = stake(boards)
     times, each = stake_over_gauge(work, rows)
@@ -198,13 +210,7 @@ def short(save, rd, work, *boards):
     for name, a, z in (("this winter", first, dt.date(2027, 5, 1)), ("  November", first, dt.date(2026, 12, 1)), ("  December on", dt.date(2026, 12, 1), dt.date(2027, 5, 1))):
         k, lo, hi, n, got, put = factor({d: v for d, v in caught.items() if a <= d < z}, {d: v for d, v in said.items() if a <= d < z})
         print(f"{name}, {n} days: gauge {got:.2f}\", RRFS {put:.2f}\", gauge over RRFS {k:.2f} ({lo:.2f} to {hi:.2f}); K, at the stake, {k * times:.2f} ({lo * times:.2f} to {hi * times:.2f})")
-    with open(rd / "rrfs_snow/points.csv") as o:
-        v = {(r["run_utc"], r["end_h"]): float(r["inches"]) for r in csv.DictReader(o) if (r["model"], r["site"], r["var"]) == ("rrfs", "CLN", "apcp") and r["run_utc"][:4] == "2024"}
-    said = {dt.datetime.strptime(k[:8], "%Y%m%d").date(): x - v[k, "5"] for (k, h), x in v.items() if h == "29" and (k, "5") in v}
-    caught = {d: 0. for d in said}
-    for t, w in rows:
-        if t.date() in caught:
-            caught[t.date()] += w
+    caught, said = early_2024(rd, rows)
     k, lo, hi, n, got, put = factor(caught, said)
     print(f"early 2024, {n} days: stake {got:.2f}\", RRFS {put:.2f}\", K {k:.2f} ({lo:.2f} to {hi:.2f})")
 
