@@ -123,12 +123,12 @@ def factor_added_up(code, inches, water):
     return np.where(np.arange(len(s)) < hours // EVERY, level * bend(code, FIT[0] + FIT[1] * np.where(w > .05, s / np.maximum(w, .05), whole)), TRIM[code])
 
 
-def snow(got, run, code, name):
-    """Inches of snow and of water, [member, hour] each, in the run's 360 hours, or an error when the run isn't all there."""
+def snow(got, run, code, name, factor=None):
+    """Inches of snow and of water, [member, hour] each, in the run's 360 hours, or an error when the run isn't all there. factor: in place of WATER (app_later.py)."""
     import numpy as np
     i0 = got["time"].index(f"{run:%Y-%m-%dT%H:%M}")
     part = lambda n: got[n][:, i0:i0 + END + 1]
-    water = part("precipitation")[:, 1:] / 25.4 * WATER[code][name]
+    water = part("precipitation")[:, 1:] / 25.4 * (factor or WATER[code][name])
     t, wind, z = (np.stack([part(f"{v}_{p}hPa")[:, ::STEP] for p in LEVELS]) for v in ("temperature", "wind_speed", "geopotential_height"))
     if water.shape != (MEMBERS[name], END) or any(np.isnan(x).any() for x in (water, t, wind, z)):
         raise ValueError(f"the run is not whole: {water.shape[0]} members, {int(np.isnan(water).any(0).sum())} hours with a gap in the water")
@@ -137,7 +137,7 @@ def snow(got, run, code, name):
     utah = np.clip(am.UTAH[0] + sum(a * b for a, b in zip(am.UTAH[1:], at)), 2, 35)
     hours, level = NEAR.get(code, (0, 1))
     by_hour = lambda ratio: np.repeat((ratio[:, :-1] + ratio[:, 1:]) / 2, STEP, axis=1)  # noqa: E731
-    near, far = by_hour(np.clip(utah * bend(code, at[0] - 273.15), 2, 35) * level), by_hour(utah * TRIM[code])
+    near, far = by_hour(np.clip(utah * bend(code, at[0] - 273.15), 2, 35) * level), by_hour(utah * TRIM.get(code, 1))
     return water * np.concatenate([near[:, :hours], far[:, hours:]], 1), water
 
 
