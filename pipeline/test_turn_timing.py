@@ -36,16 +36,22 @@ assert t.nearest(10, 90, [(17, 80)], 6) is None
 def data(measured, said, station="CCU"):
     old = dt.date(2022, 1, 10)                                            # another winter, for luck
     seen = {**front(measured), **{h - (AT - t.start(old)): x for h, x in front(12).items()}}
-    return {"copper": (station, seen, {DAY: front(said), old: {h - (AT - t.start(old)): x for h, x in front(12).items()}}, {DAY, old})}
+    return {"copper": (station, seen, {DAY: front(said), old: {h - (AT - t.start(old)): x for h, x in front(12).items()}}, {DAY, old}, None)}
 
 
 for station, late in (("CCU", 2), ("CAABT", 2.5)):                        # an hourly mean's stamp ends its hour, so the turn was half an hour sooner
     real, said = (next(q for q in t.pairs(data(12, 14, station)) if q["day"] == DAY and q["real"] == r) for r in (True, False))
     assert real["late"] == said["late"] == late, (real, said)              # HRRR two hours after the station: late from either side
     assert t.lean([real])[0] == late and t.share([real], True) == 1
-assert t.pairs(data(12, 14))[0]["chance"] == [1, 1]
+assert t.pairs(data(12, 14))[0]["chance"] == 1
 assert next(q for q in t.pairs(data(6, 16)) if q["day"] == DAY)["late"] is None
-assert t.heavy({"late": 0}) == 1 and t.heavy({"late": -4}) == 17 / 13
+assert t.heavy({"late": 0}) == 1 and t.heavy({"late": -4}) == 18 / 14
 assert [t.verdict(*x) for x in ((1.2, 0.6, 1.8), (-1.2, -1.8, -0.6), (0.2, -0.4, 0.8), (0.8, 0.6, 1.0), (0.5, -0.5, 1.5))] == [
-    "HRRR is late", "HRRR is early", "No lean worth an hour", "Not settled", "Not settled"]
+    "HRRR is late", "HRRR is early", "No lean seen", "Not settled", "Not settled"]
+
+flat = {AT + k * t.H: (20, 225 if k < 12 else 315) for k in range(-1, 26)}   # the second way: HRRR two hours late is best read two hours later
+page = {DAY: {h: x[1] for h, x in front(14).items()}}
+assert t.hours_right({"copper": ("CCU", flat, None, None, page)}, [{"k": "copper", "day": DAY, "real": True}]) == 2
+none = [{"k": "copper", "day": DAY + dt.timedelta(days=5 * n), "storm": True, "real": r, "at": 12, "size": 90, "late": 0 if n % 5 == 0 else None, "chance": 0.3, "luck": []} for n in range(250) for r in (True, False)]
+assert t.tell(none, lambda *_: None)[0].endswith("luck")                   # had no more often than luck: no word on timing
 print("ok")
