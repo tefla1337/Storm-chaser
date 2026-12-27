@@ -53,7 +53,8 @@ const tip = $("#tip"),
   },
   hide = () => {
     tip.hidden = true;
-  };
+  },
+  lifted = (e) => e.pointerType === "touch" || hide(); // a finger that lifts leaves the words up: a tap elsewhere or a scroll takes them away
 let D,
   LIVE, // the newest data; D is the same, or an earlier written update put into it
   OLD = null, // that earlier update
@@ -401,7 +402,8 @@ function flowMap(id, names, at = null) {
       if (!q) return hide();
       show(e, q);
     };
-    cv.onpointerleave = hide;
+    cv.onpointerdown = cv.onpointermove; // a tap needn't move
+  cv.onpointerleave = lifted;
     draws.push(draw);
     draw();
   });
@@ -1718,7 +1720,8 @@ function snowMap(r, pick) {
       ? show(e, `<b>${v.v < 0.1 ? "No snow" : v.v.toFixed(1) + '"'}</b>NBM${v.name ? ` at ${esc(v.name)}` : ""}`)
       : hide();
   };
-  cv.onpointerleave = hide;
+  cv.onpointerdown = cv.onpointermove; // a tap needn't move
+  cv.onpointerleave = lifted;
   draws.push(draw);
   draw();
 }

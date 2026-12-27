@@ -846,7 +846,8 @@ html.on-map #main { padding: 0; margin: 0; max-width: none; }
 
 /* Alta and Jackson past the end of NBM: the word for those mornings together, over each morning's inches */
 .farover { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 0 3px; border-top: 2px solid var(--ink); }
-.farover em { grid-column: 1 / -1; font: 600 15px/1 var(--face); font-style: normal; color: var(--ink); text-align: center; padding: 6px 0 5px; }
+.farover button { grid-column: 1 / -1; border: 0; background: none; font: 600 15px/1 var(--face); font-style: normal; color: var(--ink); text-align: center; padding: 6px 0 5px; }
 .farover s { text-decoration: none; }
+@media (hover: none) { [data-tip] { cursor: pointer; -webkit-tap-highlight-color: transparent; } }
 .farover .mc { min-height: 40px; }
-@media (max-width: 819px) { .farover { gap: 0 2px; } .farover em { font-size: 13px; padding: 4px 0 3px; } .farover s { display: none; } .farover .mc { min-height: 30px; } }
+@media (max-width: 819px) { .farover { gap: 0 2px; } .farover button { font-size: 13px; padding: 9px 0 7px; } .farover s { display: none; } .farover .mc { min-height: 30px; } }

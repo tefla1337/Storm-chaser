@@ -154,7 +154,7 @@ function matrix() {
     const say = { snowier: "Snowier than usual", "about usual": "About usual", quieter: "Quieter than usual" }[word],
       came = { snowier: "When past runs said this, more than the usual fell about 2 times in 3. Any time, it's about 4 in 10", quieter: "When past runs said this, less than the usual fell about 5 times in 6. Any time, it's about 6 in 10" }[word],
       tip = `<b>${esc(D.sites[c].name)}, ${md(xs[0].d)} to ${num(xs.at(-1).d)} together</b>${say}<br>Set against what the European and American ensembles usually show that far ahead at this time of year${came ? `<br>${came}` : ""}<br>The inches are the better guess at how much, but added up over a whole winter they have run as much as half too high or a third too low`;
-    return `<span class="farover" style="grid-column:span ${xs.length};--n:${xs.length}"><em data-tip="${esc(tip)}">${say.replace(/ than usual/, "<s> than usual</s>")}</em>${xs.map(cell(c)).join("")}</span>`;
+    return `<span class="farover" style="grid-column:span ${xs.length};--n:${xs.length}"><button type="button" data-tip="${esc(tip)}">${say.replace(/ than usual/, "<s> than usual</s>")}</button>${xs.map(cell(c)).join("")}</span>`;
   };
   const rows = SITES.map((c) => {
     const L = line(c),
@@ -936,7 +936,8 @@ function compare() {
           if (q) show(e, q);
           else hide();
         };
-        under.onpointerleave = hide;
+        under.onpointerdown = under.onpointermove;
+        under.onpointerleave = lifted;
         place();
       } catch (e) {
         console.error(e);
@@ -1238,10 +1239,22 @@ function route() {
   if (y) requestAnimationFrame(() => scrollTo(0, y));
   if (p === "choice") $("#choice")?.scrollIntoView();
 }
-addEventListener("pointerover", (e) => {
+/* What a box or a word says when you point at it or tap it. A finger's pointerover names what it touched. The click after it can name a button nearby
+   instead (iPhones do that) or, on a plain box, never come. So the click only counts when no pointerover came, or from the keyboard. */
+let pointed = 0;
+const tipped = (e) => {
   const t = e.target.closest?.("[data-tip]");
   if (t) show(e, t.dataset.tip);
   else if (!e.target.closest?.("canvas")) hide();
+};
+addEventListener("pointerover", (e) => {
+  pointed = e.timeStamp;
+  tipped(e);
+});
+addEventListener("click", (e) => {
+  if (e.detail) return e.timeStamp - pointed > 900 && tipped(e);
+  const r = e.target.getBoundingClientRect?.();
+  if (r) tipped({ target: e.target, clientX: r.left, clientY: r.bottom });
 });
 addEventListener("scroll", hide, { passive: true });
 const redraw = () => {
