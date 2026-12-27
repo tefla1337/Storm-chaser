@@ -10,7 +10,7 @@ process, advocate.
 
 ## Open
 
-- [process] **Storm-map tests grade a score, and a gain there may not reach the page (critic note, Claude, Dec 26 2026).** *Evidence:* the measured speed passed its test (`research/PLAN.md` §59), but on 102 past mornings read on the page itself the better first pick changed the plan's words on 1 of 8, and a worse one on 2 of 4. We found that only after the reading.
+- [process] **Storm-map tests grade a score, and a gain there may not reach the page (critic note, Claude, Dec 26 2026).** *Evidence:* the measured speed passed its test in Colorado (`research/PLAN.md` §59), but on 102 past mornings read on the page itself the better first pick changed the plan's words on 1 of 8, and a worse one on 2 of 4. We found that only after the reading.
   *Proposal:* the next test of a storm-map change names the page's words as a second bar in its rules, read on past mornings rebuilt with the app's own feed code. That took about three minutes of downloads; scripts and a note are in the project files, `storm-map-wind/past-hours/page/`. (Claude, Dec 26)
 - [build] **Nothing tells us when a video on the storm maps is taken down (critic note, Claude, Dec 26 2026).** *Evidence:* 19 named spots now rest on other people's YouTube uploads (`storm-maps`, `maps/local.json`, field `v`), and most have one video and no spare; a removed one leaves a card with a dead player.
   *Proposal:* the monthly review asks YouTube's oEmbed address for each `v` link (one quick call each, no key); a link that fails is swapped or its `v` removed. (Claude, Dec 26)
