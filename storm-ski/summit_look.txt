@@ -1,0 +1,12 @@
+lines, kt: CABTP 16, CABP8 27, 0CO 30, CCU 21
+calm days rated above windy ones: 47% (90% 36% to 58%), 88 against 18
+   **Nothing to go on**
+beside it, no reading
+   Winter Park: 48% (90% 33% to 71%), 44 against 9
+   Copper Mountain: 45% (90% 30% to 61%), 44 against 9
+   calmer half against windier half: 51% (90% 45% to 57%), 53 against 53
+   wind rank 0.0 to 0.2: 23 days, average rating 3.04, 1 to 5 [1, 6, 8, 7, 1]
+   wind rank 0.2 to 0.4: 23 days, average rating 2.52, 1 to 5 [1, 12, 7, 3, 0]
+   wind rank 0.4 to 0.6: 22 days, average rating 2.82, 1 to 5 [0, 11, 4, 7, 0]
+   wind rank 0.6 to 0.8: 21 days, average rating 2.62, 1 to 5 [1, 10, 6, 4, 0]
+   wind rank 0.8 to 1.0: 17 days, average rating 2.94, 1 to 5 [0, 6, 7, 3, 1]
