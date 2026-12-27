@@ -6,34 +6,42 @@
   python3 pipeline/short_read.py discussions [AFDSLC ...] [--refs]   the four offices' NWS discussions
   python3 pipeline/short_read.py log live/<file>.md             an open call's log
   python3 pipeline/short_read.py windows CLN [Snowbird ...]     `research-data` rarity/resort_windows.md
-  python3 pipeline/short_read.py cases utah [jackson ...]       cases/INDEX.md
 
 Rules, for every command: text from a file is printed as it stands, never shortened or reworded; the last lines say what was LEFT OUT. A file whose shape
 isn't the one described here prints one READ WHOLE line and nothing of the file, and the command exits 1: open that file itself. Writes nothing in the repo; it
 fetches the generated branches it reads (never FETCH_HEAD, which other steps read from).
+Git Bash on Windows: needs only Python and git; prints UTF-8.
 
 decisions   The two newest dates whole. Then lines under older dates that were added or changed since the last written update read the file: compared with the file as it
             stood UPDATE_TAKES before that update's commit ("Update YYYY-MM-DD ...", not an early check), since a line can land while an update is being written.
             Then every older line with no home an update reads: no "→" at all; or none of the files after it is one an update reads (READS) and still holds the section the line
             names, while the line speaks of briefs, updates, trips, chases, ski plans or a call (ABOUT). Lines struck through whole are left out.
+            A line that says it "replaces" or "supersedes" something (REPLACES) is printed whatever its home: the file marks that a line replaces another, not always which one, so
+            all of them are shown and an old line never stands without the one that replaced it. A replacement that doesn't say so can't be told; --find does.
             --find: every line, of any date, that has all the words (any case; a quoted phrase is one word).
-plumes      Newest complete run, each site's newest run, and any site behind the product's newest run or missing.
+plumes      Newest complete run, each site's newest run, and any site behind the product's newest run or missing (absent, or null: no run saved yet).
 discussions Each office's newest issuance whole, and one further back at a time (of the three newest) until one has a discussion section. From IEM; IEM down: the NWS raw-text server and the
-            `experts` branch. `ref`: the product's path in that branch's nws/index.csv, found by its text, for live/experts.csv. --refs prints the refs alone.
+            `experts` branch. All offices are asked at once, with a time limit on each step (LIMITS), so the whole takes under 2 minutes with everything hanging. An office that fails is
+            named first and last with what to do, the others are printed, exit 1. `ref`: the product's path in that branch's nws/index.csv, found by its text, for live/experts.csv. --refs prints the refs alone.
 log         All above the first "## Update", every later part that isn't an update (corrections, the ski day, verification), and the last two updates.
-windows     The page's notes and gap list, then the resort's part. A site code stands for the resort we score there (RESORTS); another resort by its name.
-cases       The page's notes and the region's rows, all of them. Which are closest is not decided here: SCAN.md "Lookalikes" gives the order to match in, but no measure of close,
-            and flow and track are free text.
+            First of all, the call by the headings (GO, WATCH, SKIP in the title, an update's or a correction's heading), and whether it changed after the log was opened. An update is
+            also kept when no heading from its own on names the call and its own doesn't say "unchanged": it could hold the current call.
+windows     The page's notes and gap list, then the resort's part. A site code stands for the resort we score there (RESORTS); another resort by its name. One with no part there is named first,
+            the others are printed, exit 1.
 """
 import argparse
 import csv
 import datetime as dt
+import gzip
 import io
 import json
 import pathlib
 import re
 import subprocess
 import sys
+import threading
+import time
+import urllib.request
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -43,9 +51,13 @@ ROOT = HERE.parent
 UPDATE_TAKES = 2 * 3600     # seconds; an update's own wait and writing take under 2 h
 READS = re.compile(r"pipeline/(SCAN|SCAN-EARLY|RARITY)\.md|playbook/(decide|method|patterns|model-trust|chase-rules)\.md|playbook/sites/.+\.md|live/season-.+\.md|ROADMAP\.md")
 ABOUT = re.compile(r"\b((?i:briefs?|updates?|trips?|chases?|ski plans?)|GO|WATCH|SKIP)\b")
+REPLACES = re.compile(r"\b(replaces|supersedes)\b", re.I)
 OFFICES = ("AFDSLC", "AFDRIW", "AFDBOU", "AFDGJT")
 RESORTS = {"CLN": "Alta", "JHRV": "Jackson Hole", "GTFM": "Grand Targhee", "STORM": "Steamboat", "CABTP": "Winter Park", "SCEC2": "Arapahoe Basin",
            "CO070": "Copper Mountain", "SMASS": "Aspen Snowmass"}
+LIMITS = {"git": 40, "web": 25}   # seconds: one branch fetch; one round of web reads, all asked at once. Discussions: 40 + 25 (IEM) + 25 (NWS)
+CALL = re.compile(r"\b(GO|WATCH|SKIP)\b")
+CHANGE = re.compile(r"## Correction\b", re.I)
 ENTRY = re.compile(r"## ((Morning |Afternoon |Overnight |Evening )?update|Morning of)\b", re.I)
 MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 
@@ -67,8 +79,14 @@ def git(*args, root=None):
 def branch_file(branch, path, fetch=True):
     ref = f"refs/remotes/origin/{branch}"
     name = f"`{branch}` {path}"
-    if fetch and git("fetch", "-q", "--depth", "1", "--no-write-fetch-head", "origin", f"+{branch}:{ref}") is None:
-        raise Whole(name, "the branch could not be fetched")
+    if fetch:
+        try:        # no pipes: on Windows a killed git's helper would hold them open
+            ok = subprocess.run(["git", "-C", str(ROOT), "fetch", "-q", "--depth", "1", "--no-write-fetch-head", "origin", f"+{branch}:{ref}"], timeout=LIMITS["git"],
+                                stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0
+        except subprocess.TimeoutExpired:
+            ok = False
+        if not ok:
+            raise Whole(name, "the branch could not be fetched")
     text = git("show", f"{ref}:{path}")
     if text is None:
         raise Whole(name, "the file is not on the branch")
@@ -147,13 +165,13 @@ def decisions(text, before, root):
     old = [r for r in rows if r[0] not in days]
     new = [r for r in old if r[1] not in had]
     rest = [r for r in old if r not in new and not struck(r[1])]
-    lone = [r for r in rest if homeless(r[1], root)]
+    lone = [r for r in rest if homeless(r[1], root) or REPLACES.search(r[1])]
     left = [r for r in rest if r not in lone]
     gone = len(old) - len(new) - len(rest)
     kept = sum(1 for r in left if homed(r[1], root))
     out = ["DECISIONS.md: the two newest dates, whole."] + dated([r for r in rows if r[0] in days])
     out += ["", "Older lines added or changed since the last update read this file:" + ("" if new else " none.")] + dated(new)
-    out += ["", "Older lines with no home an update reads:" + ("" if lone else " none.")] + dated(lone)
+    out += ["", "Older lines with no home an update reads, and those that say they replace an older one (the newer line wins):" + ("" if lone else " none.")] + dated(lone)
     out += ["", f"LEFT OUT: {len(left) + gone} older lines ({size(chr(10).join(r[1] for r in old if r not in new and r not in lone))}): {kept} whose home is a file an update reads, {len(left) - kept} on code, "
             f"research, maps or reviews, {gone} struck through; and the notes at the top. Search them all, before proposing anything and before adding a line as missing: "
             "python3 pipeline/short_read.py decisions --find <words>"]
@@ -170,7 +188,8 @@ def find(text, words):
 
 
 def file_before(path, root=None):
-    """`path` as it stood when the last written update read it. A shallow clone gets the days it needs."""
+    """`path` as it stood when the last written update read it. A shallow clone gets the days it needs.
+    --first-parent: main as it stood, not a pull request's own commit from before then that was merged after."""
     for back in (None, 4, 30):
         if back:
             if (git("rev-parse", "--is-shallow-repository", root=root) or "").strip() != "true":
@@ -178,7 +197,7 @@ def file_before(path, root=None):
             since = dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=back)
             git("fetch", "-q", "--no-write-fetch-head", f"--shallow-since={since:%Y-%m-%d}", "origin", "main", root=root)
         up = (git("log", "-1", "--grep=^Update 20", "--format=%H %ct", "HEAD", "--", "live/updates", root=root) or "").split()
-        old = up and (git("rev-list", "-1", f"--before={int(up[1]) - UPDATE_TAKES}", up[0], root=root) or "").strip()
+        old = up and (git("rev-list", "-1", "--first-parent", f"--before={int(up[1]) - UPDATE_TAKES}", up[0], root=root) or "").strip()
         text = old and git("show", f"{old}:{path}", root=root)
         if text:
             return text
@@ -199,13 +218,18 @@ def plumes(text, sites, now):
         for product, codes in sites.items():
             p = products[product]
             by, full = p["latest_by_site"], p["latest_complete_run"]
-            for r in [*by.values(), *([full] if full else [])]:
+            none = sorted({c for c in by if by[c] is None} | {c for c in codes if c not in by})      # null: no run saved
+            ran = {c: by[c] for c in sorted(by) if by[c] is not None}
+            for r in [*ran.values(), *([full] if full else [])]:
                 dt.datetime.strptime(r, "%Y%m%d%H")
-            top = max(by.values())
+            if by and not ran:
+                out.append(f"{product}: NO RUN AT ANY SITE ({', '.join(none)}).")
+                continue
+            top = max(ran.values())
             age = (now - dt.datetime.strptime(top + "+0000", "%Y%m%d%H%z")).total_seconds() / 3600
             out.append(f"{product}: newest complete run {full or 'none'}" + (f" ({run_name(full)})" if full else "") + f"; newest at any site {top}, {age:.0f} h old.")
-            out.append("  by site: " + ", ".join(f"{c} {by[c]}" for c in sorted(by)))
-            bad = [f"{c} is behind, at {by[c]}" for c in sorted(by) if by[c] != top] + [f"{c} is missing" for c in codes if c not in by]
+            out.append("  by site: " + ", ".join(f"{c} {run}" for c, run in ran.items()))
+            bad = [f"{c} is behind, at {run}" for c, run in ran.items() if run != top] + [f"{c} is missing" for c in none]
             out.append("  behind or missing: " + ("; ".join(bad) or "none"))
         rest = [p for p in products if p not in sites]
     except (ValueError, KeyError, TypeError, AttributeError) as e:
@@ -248,14 +272,38 @@ def headed(texts, pil, now, why):
     return sorted(out, key=lambda x: x[0], reverse=True)
 
 
-def newest(pil, cfg, saved, now, get):
-    """([texts, newest first], where from). saved: the three newest on the `experts` branch."""
-    raw = get(f"{cfg['url']}?pil={pil}&limit=3&fmt=text")
+def web(urls):
+    """{url: bytes} of those that answered, asked all at once; whatever hasn't after LIMITS["web"] seconds counts as failed."""
+    got = {}
+
+    def one(url):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": fe.UA, "Accept-Encoding": "gzip"})
+            with urllib.request.urlopen(req, timeout=LIMITS["web"]) as r:
+                body = r.read()
+                got[url] = gzip.decompress(body) if r.headers.get("Content-Encoding") == "gzip" else body
+        except Exception:  # noqa: BLE001  any failure is the same to the caller: no text
+            pass
+
+    jobs = [threading.Thread(target=one, args=(u,), daemon=True) for u in urls]
+    for j in jobs:
+        j.start()
+    end = time.monotonic() + LIMITS["web"]
+    for j in jobs:
+        j.join(max(0, end - time.monotonic()))
+    return dict(got)
+
+
+def iem(pil, cfg):
+    return f"{cfg['url']}?pil={pil}&limit=3&fmt=text"
+
+
+def newest(pil, raw, nws, saved, now):
+    """([texts, newest first], where from). raw: IEM's answer; nws: the NWS server's, asked when IEM gave none; saved: the three newest on the `experts` branch."""
     got = headed(fe.split_products(decode(raw)), pil, now, "IEM") if raw else []
     if got:
         return [t for _, t in got], "IEM"
-    raw = get(cfg["fallback"][pil])
-    live = headed(fe.split_products(decode(raw)), pil, now, "the NWS server") if raw else []
+    live = headed(fe.split_products(decode(nws)), pil, now, "the NWS server") if nws else []
     old = headed(saved(), pil, now, "the `experts` branch")
     if not live and not old:
         raise Whole(pil, "IEM, the NWS server and the `experts` branch gave nothing")
@@ -264,26 +312,47 @@ def newest(pil, cfg, saved, now, get):
 
 
 def discussions(pils, cfg, now, get, index, show, refs_only=False):
-    """index: the branch's nws/index.csv; show(path): a file there."""
-    rows = list(csv.DictReader(io.StringIO(index)))
-    if not rows or not {"issued_utc", "pil", "path"} <= rows[0].keys():
-        raise Whole("`experts` nws/index.csv", "its columns changed")
-    out, left = [], []
+    """(lines, exit code). get(urls): web(). index: the branch's nws/index.csv, None if it could not be read; show(path): a file there."""
+    rows = list(csv.DictReader(io.StringIO(index or "")))
+    branch = bool(rows) and {"issued_utc", "pil", "path"} <= rows[0].keys()
+    if not branch:
+        rows = []
+    first = get([iem(p, cfg) for p in pils])
+    short = [p for p in pils if not fe.split_products(decode(first.get(iem(p, cfg)) or b""))]
+    second = get([cfg["fallback"][p] for p in short]) if short else {}
+    out, left, failed = [], [], []
     for pil in pils:
         mine = sorted((r for r in rows if r["pil"] == pil), key=lambda r: r["issued_utc"], reverse=True)
-        texts, source = newest(pil, cfg, lambda: [show(r["path"]) for r in mine[:3]], now, get)
-        shown = pick(texts, pil)
-        if not has_section(shown[-1], pil):
-            raise Whole(pil, f"none of its newest {len(shown)} issuances has a discussion section: read earlier ones")
-        for i, t in enumerate(shown):
-            issued = headed([t], pil, now, source)[0][0]
-            ref = next((r["path"] for r in mine if r["issued_utc"] == fe.stamp(issued) and show(r["path"]).split() == t.split()), None)
-            out += [f"===== {pil} {fe.stamp(issued)}, from {source}" + (", one further back: the one above has no discussion section" if i else "") + " =====",
-                    f"ref: {ref}" if ref else "ref: not on the `experts` branch yet. Dispatch `experts` once; 3 minutes later: python3 pipeline/short_read.py discussions " + pil + " --refs"]
-            if not refs_only:
-                out += [t.rstrip("\n"), ""]
+        try:
+            texts, source = newest(pil, first.get(iem(pil, cfg)), second.get(cfg["fallback"][pil]), lambda: [show(r["path"]) for r in mine[:3]], now)
+            shown = pick(texts, pil)
+            part = []
+            for i, t in enumerate(shown):
+                issued = headed([t], pil, now, source)[0][0]
+                ref = next((r["path"] for r in mine if r["issued_utc"] == fe.stamp(issued) and show(r["path"]).split() == t.split()), None)
+                part += [f"===== {pil} {fe.stamp(issued)}, from {source}" + (", one further back: the one above has no discussion section" if i else "") + " =====",
+                         f"ref: {ref}" if ref else "ref: not known, the `experts` branch could not be read" if not branch
+                         else "ref: not on the `experts` branch yet. Dispatch `experts` once; 3 minutes later: python3 pipeline/short_read.py discussions " + pil + " --refs"]
+                if not refs_only:
+                    part += [t.rstrip("\n"), ""]
+            if not has_section(shown[-1], pil):
+                raise Whole(pil, f"none of its newest {len(shown)} issuances has a discussion section")
+        except Whole as e:
+            failed.append((pil, f"{e.args[0]}: {e.args[1]}"))
+            continue
+        out += part
         left.append(f"{pil} {len(texts) - len(shown)}")
-    return out + ["LEFT OUT: " + ("the texts; " if refs_only else "") + f"older issuances of the last three ({', '.join(left)}). All are on the `experts` branch."]
+    if left:
+        out.append("LEFT OUT: " + ("the texts; " if refs_only else "") + f"older issuances of the last three ({', '.join(left)}). All are on the `experts` branch.")
+    if not branch:
+        out.append("NO REFS: the `experts` branch could not be read, or nws/index.csv there changed its columns. The texts above are good; for the refs run this once more with --refs.")
+    if failed:
+        names = " ".join(p for p, _ in failed)
+        out.insert(0, f"FAILED: {names}. The other {len(pils) - len(failed)} of {len(pils)} are below; what to do is in the last lines.")
+        out += [f"FAILED: {why}." for _, why in failed]
+        out += [f"What to do: once more, python3 pipeline/short_read.py discussions {names}. Still failing: read it by hand at " + " , ".join(iem(p, cfg).replace("limit=3", "limit=8") for p, _ in failed)
+                + " , else its newest file on the `experts` branch (nws/<office>/), else go on without it. Say which in Data gaps."]
+    return out, 1 if failed or not branch else 0
 
 
 # ------------------------------------------------------------------ log
@@ -295,17 +364,48 @@ def month_day(heading, name):
     return (month + (12 if month < 7 else 0), int(m[2]))              # a season's order: Dec before Jan
 
 
+def heading(part):
+    return part.split("\n", 1)[0].strip()
+
+
+def the_call(parts, named, gone):
+    """The first lines of a log's print: the call as the headings give it, and whether it changed after the log was opened. Headings are quoted, never read into a call of our own."""
+    title = re.search(r"(?m)^# .*", parts[0])[0].strip()
+    said, steps, before = set(CALL.findall(title)), [], 0
+    for i in named:
+        words, same = set(CALL.findall(heading(parts[i]))), "unchanged" in heading(parts[i]).lower()
+        if said and words != said and not (same and words < said):       # "WATCH to SKIP", then "SKIP unchanged": one change
+            maybe = [j for j in range(before + 1, i + 1) if (ENTRY.match(parts[j]) or j == i) and "unchanged" not in heading(parts[j]).lower()]
+            steps += [f"  by: {heading(parts[i])}"]
+            if maybe and (maybe != [i] or i in gone):
+                steps += ["      the change itself is in one of:", *(f"      {heading(parts[j])}" + (" (left out below: open the file for it)" if j in gone else "") for j in maybe)]
+        said, before = words, i
+    if steps:
+        out = ['THE CALL CHANGED after this log was opened. The title and "System call" are the first call, not the current one.', f"  opened as: {title}", *steps]
+    elif named and not CALL.search(title):
+        out = ['The call, by the headings (the title names none, so check "System call" against it):']
+    elif named:
+        out = ["The call has not changed since this log was opened, by the headings:"]
+    else:
+        return [f'No update\'s heading names the call. The title: {title}', '  Every update whose heading doesn\'t say "unchanged" is printed: the newest of them holds the current call.']
+    out.append(f"  newest heading that names it: {heading(parts[named[-1]])}")
+    after = [heading(p) for p in parts[named[-1] + 1:] if ENTRY.match(p) and "unchanged" not in heading(p).lower()]
+    return out + ([f"  AFTER THAT, naming no call, so read each below: {'; '.join(after)}"] if after else [])
+
+
 def log(text, name):
     parts = re.split(r"(?m)^(?=## )", text)
     if len(parts) < 2 or not re.search(r"(?m)^# ", parts[0]):
         raise Whole(name, 'no "# " title with "## " parts under it')
     ups = [i for i, p in enumerate(parts) if ENTRY.match(p)]
-    heads = [parts[i].split("\n", 1)[0] for i in ups]
+    heads = [heading(parts[i]) for i in ups]
     days = [month_day(h, name) for h in heads]
     if days != sorted(days):
         raise Whole(name, "its updates are not in order of date")
-    gone = ups[:-2]
-    out = [p.rstrip("\n") + "\n" for i, p in enumerate(parts) if i not in gone]
+    named = [i for i, p in enumerate(parts) if i in ups and CALL.search(heading(p)) or CHANGE.match(p) and CALL.search(heading(p))]
+    sure = named[-1] if named else 0                            # from here on no heading names the call
+    gone = [i for i in ups[:-2] if i <= sure and named or "unchanged" in heading(parts[i]).lower()]
+    out = the_call(parts, named, gone) + [""] + [p.rstrip("\n") + "\n" for i, p in enumerate(parts) if i not in gone]
     if not gone:
         return out + [f"LEFT OUT: nothing ({len(ups)} updates; the whole file is above)."]
     names = []
@@ -317,6 +417,7 @@ def log(text, name):
 
 # ------------------------------------------------------------------ windows
 def windows(text, asked):
+    """(lines, exit code)"""
     name = "`research-data` rarity/resort_windows.md"
     top, *parts = re.split(r"(?m)^(?=## )", text)
     if "Run date:" not in top:
@@ -329,38 +430,19 @@ def windows(text, asked):
                 raise Whole(name, f"{resort} has no {w}-day table for all complete seasons")
     out = [top.rstrip("\n"), ""]
     known = {k.lower(): k for k in have}
-    names = []
+    names, lost = [], []
     for a in asked:
         resort = known.get(RESORTS.get(a.upper(), a).lower())
         if not resort:
-            raise SystemExit(f"STOP: {a} is not a resort on that page: {', '.join(have)} (or a site code: {', '.join(RESORTS)}).")
+            lost.append(a)
+            continue
         names.append(resort)
         out += [have[resort].rstrip("\n"), ""]
-    return out + [f"LEFT OUT: {', '.join(r for r in have if r not in names)}."]
-
-
-# ------------------------------------------------------------------ cases
-def cases(text, asked):
-    name = "cases/INDEX.md"
-    top, *parts = re.split(r"(?m)^(?=## )", text)
-    said = re.search(r"(?m)^(\d+) phase rows\.", top)
-    have = {}
-    for p in parts:
-        rows = [r for r in p.split("\n")[1:] if r.strip()]
-        if len(rows) < 2 or not rows[0].startswith("| Case |") or set(rows[1]) - set("|- :"):
-            raise Whole(name, f"{p.split(chr(10), 1)[0]} doesn't start with the table's own header")
-        if any(not r.startswith("| ") or r.count("|") != rows[0].count("|") for r in rows[2:]):
-            raise Whole(name, f"a row under {p.split(chr(10), 1)[0]} doesn't have the header's columns")
-        have[p.split("\n", 1)[0][3:].strip()] = (p, len(rows) - 2)
-    if not said or int(said[1]) != sum(n for _, n in have.values()):
-        raise Whole(name, "its rows don't add up to the number its first lines give")
-    known = {k.lower(): k for k in have}
-    for a in asked:
-        if a.lower() not in known:
-            raise SystemExit(f"STOP: {a} is not a region there: {', '.join(have)}.")
-    names = [known[a.lower()] for a in asked]
-    out = [top.rstrip("\n"), ""] + [have[n][0].rstrip("\n") + "\n" for n in names]
-    return out + [f"LEFT OUT: {', '.join(f'{k} ({n} rows)' for k, (_, n) in have.items() if k not in names) or 'nothing'}. Every row of {', '.join(names)} is above: which are closest is yours to judge, in the order of SCAN.md, \"Lookalikes\"."]
+    if lost:
+        codes = ", ".join(f"{c} ({r})" for c, r in RESORTS.items() if r in have)
+        out.insert(0, f"NO WINDOWS FOR {', '.join(lost)}: that page has no part under that code or name, so how rare the storm is there can't be said from it. Codes that work: {codes}. "
+                   f"By name: {', '.join(r for r in have if r not in RESORTS.values())}.\n")
+    return out + [f"LEFT OUT: {', '.join(r for r in have if r not in names)}."], 1 if lost else 0
 
 
 # ------------------------------------------------------------------ main
@@ -375,11 +457,12 @@ def main(argv=None, now=None):
     p.add_argument("--refs", action="store_true")
     sub.add_parser("log").add_argument("file")
     sub.add_parser("windows").add_argument("resorts", nargs="+")
-    sub.add_parser("cases").add_argument("regions", nargs="+")
     a = ap.parse_args(argv)
     now = now or dt.datetime.now(dt.timezone.utc)
-    if hasattr(sys.stdout, "reconfigure"):
-        sys.stdout.reconfigure(encoding="utf-8")
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8")
+    code = 0
     try:
         if a.what == "decisions":
             text = (ROOT / "DECISIONS.md").read_text(encoding="utf-8")
@@ -392,23 +475,25 @@ def main(argv=None, now=None):
             pils = [x.upper() for x in a.pils] or OFFICES
             if any(x not in cfg["fallback"] or not x.startswith("AFD") for x in pils):
                 raise SystemExit(f"STOP: only discussions the archive keeps: {', '.join(x for x in cfg['pils'] if x.startswith('AFD'))}.")
-            out = discussions(pils, cfg, now, lambda u: fe.http_get(u, tries=2), branch_file("experts", "nws/index.csv"),
-                              lambda path: branch_file("experts", path, fetch=False), a.refs)
+            try:
+                index = branch_file("experts", "nws/index.csv")
+            except Whole:
+                index = None
+            out, code = discussions(pils, cfg, now, web, index,
+                                    lambda path: branch_file("experts", path, fetch=False), a.refs)
         elif a.what == "log":
             path = pathlib.Path(a.file)
             path = path if path.is_file() else ROOT / a.file
             if not path.is_file():
                 raise SystemExit(f"STOP: no file {a.file}.")
             out = log(path.read_text(encoding="utf-8"), a.file)
-        elif a.what == "windows":
-            out = windows(branch_file("research-data", "rarity/resort_windows.md"), a.resorts)
         else:
-            out = cases((ROOT / "cases" / "INDEX.md").read_text(encoding="utf-8"), a.regions)
+            out, code = windows(branch_file("research-data", "rarity/resort_windows.md"), a.resorts)
     except Whole as e:
         print(f"READ WHOLE: {e.args[0]}: {e.args[1]}. Nothing of it is printed here; open it itself.")
         return 1
     print("\n".join(out))
-    return 0
+    return code
 
 
 if __name__ == "__main__":

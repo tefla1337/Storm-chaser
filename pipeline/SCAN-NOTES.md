@@ -64,8 +64,8 @@ Agreed Dec 11.
 - The flow fetcher stores whatever cycle is newest (00/06/12/18z).
 
 ### Always
-- **Short reads (`short_read.py`, Dec 26):** an update took in an estimated 165,000 to 225,000 tokens before it thought; the commands take about 45,000 to 55,000 off. They change how
-  the same inputs are read, not which, so no new method version. What each prints and leaves out, and when it sends the run to the whole file: its header. On the six updates of Dec 24 to
+- **Short reads (`short_read.py`, Dec 26):** an update took in an estimated 165,000 to 225,000 tokens before it thought; the commands take about 45,000 to 55,000 off. A forecast
+  reads less than before (older decisions, a log's middle updates, earlier discussions), so it is `m18`. What each prints and leaves out, and when it sends the run to the whole file: its header. On the six updates of Dec 24 to
   26, nothing written was found to need a part of `DECISIONS.md`, the discussions or the open Jackson logs that is left out.
 - **`latest/nbm.md`:** the baseline the NWS and forecasters adjust from. Its snow carries the NBM's own snow ratio. Why its water stops at 36 h: `DECISIONS.md` Dec 22, `pipeline/fetch_nbm.py` header.
 - **700 hPa terrain:** audit F-01.
@@ -419,5 +419,7 @@ The prompt (this is the copy; the live scheduled message is updated to match it 
     of its own, started from the newest NBM (tomorrow's report at five resorts: the three-model average) with a starting range (Write step 4, "The rest of a falling storm"; a new card of that name, `model-trust.md`). The call from before the storm stays the graded one.
   - `m17`, from 2026-12-26 (the merge commit of the PR that added the overnight update; correct the date if it merges later): the day's numbers are made about 4:35 am from the 00z ensembles and the overnight discussions,
     before the forecasters' posts and the resort reports; the 9:35 update moves only what those change (§1).
+  - `m18`, from 2026-12-27 (the merge commit of the PR that added `pipeline/short_read.py`; correct the date if it merges later): the same sources and rules, less of four of them read: `DECISIONS.md`, open logs, the discussions
+    and the resort windows by command, whole only to verify a log or change its call, or when the command says so (§1).
 - Not `research/PLAN.md` §7's replay `method` (`pb-<main SHA>+<model ID>`): that labels replay rows by playbook
   copy; here `m…` maps to its `main` SHA in this log, and `writer`'s model is the same model ID shortened.

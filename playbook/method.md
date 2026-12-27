@@ -32,8 +32,7 @@ AI models, and each expert's call. Say which ones you are leaning on and why.
 When the models cannot resolve what matters (e.g. lake-effect bands, convective showers),
 say so and fall back on climatology and the site notes, not on any single run.
 
-Check `cases/INDEX.md` for lookalike phases (same region, type, flow, temperature; a region's rows:
-`python3 pipeline/short_read.py cases utah`): which tool or
+Check `cases/INDEX.md` for lookalike phases (same region, type, flow, temperature): which tool or
 forecaster was closest there, and how far the outcome ran from the D-1 call (procedure in
 `pipeline/SCAN.md`, "Lookalikes").
 

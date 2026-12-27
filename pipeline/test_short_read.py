@@ -8,7 +8,10 @@ import pathlib
 import re
 import subprocess
 import sys
+import socket
 import tempfile
+import threading
+import time
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -74,6 +77,21 @@ def test_decisions():
         assert shown + 7 == n, (shown, n)
 
 
+def test_a_replaced_line_comes_with_its_replacement():
+    """The Dec 24 pair: the old line has no home and is printed; the one that replaced it has a home an update reads, and must be printed too, above it."""
+    with tempfile.TemporaryDirectory() as d:
+        root = pathlib.Path(d)
+        (root / "pipeline").mkdir()
+        (root / "pipeline/SCAN.md").write_text("x", encoding="utf-8")
+        old = "- Stopping the brief itself is still asked, on Jan 2. → `pipeline/rules_check.py`"
+        for word in ('Replaces "asked on Jan 2" in the lines below.', "(supersedes Jan 2)"):
+            new = f"- The separate daily brief stops now. {word} → `pipeline/SCAN.md`"
+            text = decisions_file([new, "- Plain. → `pipeline/SCAN.md`", old])
+            said = "\n".join(sr.decisions(text, text, root))
+            assert old in said and new in said and said.index(new) < said.index(old) and "- Plain." not in said, said
+            assert "LEFT OUT: 2 older lines" in said
+
+
 def test_decisions_broken():
     good = decisions_file(list(OLD.values()))
     assert "neither" in refused(sr.entries, good.replace("- One-day", "One-day"))
@@ -118,6 +136,19 @@ def test_since_the_last_update():
         shallow = pathlib.Path(d, "shallow")
         subprocess.run(["git", "clone", "-q", "--depth", "1", root.as_uri(), str(shallow)], check=True)
         assert sr.file_before("DECISIONS.md", shallow) == "read"
+        # a pull request's commit from before the update read the file, merged after it did: not read yet
+        side = pathlib.Path(d, "side")
+        subprocess.run(["git", "init", "-qb", "main", str(side)], check=True)
+        commit(side, at(0), "A decision", **{"DECISIONS.md": "read"})
+        subprocess.run(["git", "-C", str(side), "checkout", "-qb", "pr"], check=True)
+        commit(side, at(5), "On the branch", **{"DECISIONS.md": "read, and the branch's line"})
+        subprocess.run(["git", "-C", str(side), "checkout", "-q", "main"], check=True)
+        commit(side, at(1), "Else", other="x")
+        env = {**os.environ, "GIT_AUTHOR_DATE": at(9.5), "GIT_COMMITTER_DATE": at(9.5)}
+        subprocess.run(["git", "-C", str(side), "-c", "user.name=t", "-c", "user.email=t@t", "-c", "commit.gpgsign=false", "merge", "-q", "--no-ff", "-m", "Merge", "pr"],
+                       check=True, env=env, capture_output=True)
+        commit(side, at(10), "Update 2026-12-25 morning", **{"live/updates/a.json": "{}"})
+        assert sr.file_before("DECISIONS.md", side) == "read"
         bare = pathlib.Path(d, "none")
         subprocess.run(["git", "init", "-qb", "main", str(bare)], check=True)
         commit(bare, at(0), "A decision", **{"DECISIONS.md": "read"})
@@ -141,6 +172,11 @@ def test_plumes():
     said = "\n".join(sr.plumes(json.dumps(manifest(latest_by_site={"CLN": "2026122612", "JHRV": "2026122600"}, latest_complete_run="2026122600")), SITES, NOW))
     assert "JHRV is behind, at 2026122600; GTFM is missing" in said and "complete run 2026122600" in said, said
     assert "newest complete run none;" in "\n".join(sr.plumes(json.dumps(manifest(latest_complete_run=None)), SITES, NOW))
+    # fetch_plumes.py writes null for a site with no run saved
+    said = "\n".join(sr.plumes(json.dumps(manifest(latest_by_site={"CLN": "2026122612", "JHRV": None, "GTFM": "2026122612"})), SITES, NOW))
+    assert "behind or missing: JHRV is missing\n" in said and "JHRV None" not in said and "newest at any site 2026122612" in said, said
+    said = "\n".join(sr.plumes(json.dumps(manifest(latest_by_site={"CLN": None, "JHRV": None}, latest_complete_run=None)), SITES, NOW))
+    assert "ens: NO RUN AT ANY SITE (CLN, GTFM, JHRV)" in said and "rrfs: newest complete run 2026122618" in said, said
     for bad in ("{", json.dumps({"products": {}, "last_check": ""}), json.dumps(manifest(latest_by_site={})), json.dumps(manifest(latest_by_site={"CLN": "yesterday"})), json.dumps(manifest(latest_by_site=None))):
         assert "not the shape" in refused(sr.plumes, bad, SITES, NOW)
 
@@ -161,8 +197,25 @@ def wire(*texts):
     return "".join(f"\x01\n745 \n{t}\x03\n" for t in texts).encode("utf-8")
 
 
-def read(answers, *more, pils=("AFDSLC",), index=INDEX):
-    return "\n".join(sr.discussions(pils, CFG, NOW, lambda u: answers.get(u.split("?")[0]), index, SAVED.__getitem__, *more))
+def ask(answers, *more, pils=("AFDSLC",), index=INDEX):
+    """answers: by office where it matters ("https://iem AFDSLC"), else by server."""
+    def get(urls):
+        found = {u: answers.get(re.sub(r"\?pil=(\w+).*", r" \1", u), answers.get(u.split("?")[0])) for u in urls}
+        return {u: x for u, x in found.items() if x}
+    out, code = sr.discussions(pils, CFG, NOW, get, index, SAVED.__getitem__, *more)
+    return "\n".join(out), code
+
+
+def read(*a, **k):
+    said, code = ask(*a, **k)
+    assert code == 0, said
+    return said
+
+
+def fails(*a, **k):
+    said, code = ask(*a, **k)
+    assert code == 1 and "FAILED: AFD" in said and "What to do: once more, python3 pipeline/short_read.py discussions AFD" in said, said
+    return said
 
 
 def test_discussions():
@@ -182,14 +235,58 @@ def test_discussions_iem_down():
     assert "IEM IS DOWN: the NWS server" in said and ".AVIATION" in said and ".DISCUSSION" in said, "its section comes from the saved copy"
     said = read({})
     assert "THE NEWEST SAVED COPY" in said and ".DISCUSSION" in said
-    assert "gave nothing" in refused(lambda: read({}, pils=("AFDRIW",)))
+    assert "gave nothing" in fails({}, pils=("AFDRIW",))
 
 
 def test_discussions_broken():
-    assert "no header" in refused(lambda: read({"https://iem": wire(product("261825", pil="AFDBOU"))}))
+    assert "no header" in fails({"https://iem": wire(product("261825", pil="AFDBOU"))})
     assert "no discussion section" not in read({"https://iem": wire(WHOLE)})
-    assert "discussion section" in refused(lambda: read({"https://iem": wire(SHORT)}))
-    assert "columns" in refused(lambda: read({"https://iem": wire(WHOLE)}, index="a,b\n1,2\n"))
+    assert "discussion section" in fails({"https://iem": wire(SHORT)})
+    for index in ("a,b\n1,2\n", None):                       # the `experts` branch unreadable: the texts still print
+        said, code = ask({"https://iem": wire(WHOLE)}, index=index)
+        assert code == 1 and WHOLE.rstrip() in said and "NO REFS" in said and "ref: not known" in said, said
+
+
+def test_one_office_failing():
+    """The others are printed; the failed one is named first and last, with what to do."""
+    riw = product("261900", pil="AFDRIW")
+    for bad in ({}, {"https://iem AFDSLC": wire(SHORT)}, {"https://iem AFDSLC": wire(product("261825", pil="AFDBOU"))}):
+        said = fails({"https://iem AFDRIW": wire(riw), **bad}, pils=("AFDSLC", "AFDRIW"), index=INDEX.replace("AFDSLC,", "AFDXXX,"))
+        rows = said.splitlines()
+        assert rows[0].startswith("FAILED: AFDSLC. The other 1 of 2") and riw.rstrip() in said and "discussions AFDSLC. Still" in rows[-1] and "pil=AFDSLC" in rows[-1], said
+        assert "pil=AFDRIW" not in said and ".AVIATION" not in said
+
+
+def test_nothing_waits_past_the_limit():
+    """Servers that take the call and never answer, or drip: every one is given up on together. And the steps' limits fit in a two-minute shell call."""
+    assert sr.LIMITS["git"] + 2 * sr.LIMITS["web"] <= 100
+    s = socket.create_server(("127.0.0.1", 0))
+    held, was = [], dict(sr.LIMITS)
+
+    def serve():
+        for n in range(4):
+            c, _ = s.accept()
+            held.append(c)
+            c.recv(1000)
+            if n % 2:
+                try:
+                    c.sendall(b"HTTP/1.0 200 OK\r\nContent-Length: 1000\r\n\r\n")
+                    for _ in range(40):
+                        c.sendall(b"x")
+                        time.sleep(0.1)
+                except OSError:
+                    pass
+    threading.Thread(target=serve, daemon=True).start()
+    proxy = {k: os.environ.pop(k) for k in list(os.environ) if k.lower() in ("http_proxy", "all_proxy")}
+    try:
+        sr.LIMITS["web"] = 1
+        t = time.monotonic()
+        assert sr.web([f"http://127.0.0.1:{s.getsockname()[1]}/{n}" for n in range(4)]) == {}
+        assert time.monotonic() - t < 2.5
+    finally:
+        sr.LIMITS.update(was)
+        os.environ.update(proxy)
+        s.close()
 
 
 # ------------------------------------------------------------------ log
@@ -212,6 +309,37 @@ def test_log():
     assert "New year." in "\n".join(out) and "1 earlier" in "\n".join(out), "January comes after December"
 
 
+def test_log_says_when_the_call_changed():
+    """The Jackson Christmas log: WATCH in the title, SKIP since an update that is left out."""
+    title, first = "# A storm (Tier 2 WATCH, low)\n\n", "## System call\nx\n\n"
+    up = lambda n, words: f"## Update Dec {n} ({words})\nWords of {n}.\n\n"  # noqa: E731
+    said = "\n".join(sr.log(title + first + up(21, "morning") + up(22, "morning): decision day") + up(23, "SKIP unchanged") + up(24, "SKIP unchanged") + up(25, "call unchanged"), "f"))
+    rows = said.splitlines()
+    assert rows[0].startswith("THE CALL CHANGED") and "WATCH, low" in rows[1] and "Dec 23 (SKIP unchanged)" in rows[2], said
+    assert "Dec 21" in rows[4] and "Dec 22" in rows[5] and "left out below" in rows[5] and "newest heading that names it: ## Update Dec 24" in rows[6], said
+    assert "Words of 22." not in said and rows[7] == "", said
+    # named where it happened, once
+    said = "\n".join(sr.log(title + first + up(21, "WATCH to SKIP") + "".join(up(n, "SKIP unchanged") for n in (22, 23, 24)), "f"))
+    assert said.startswith("THE CALL CHANGED") and said.count("  by: ") == 1 and "by: ## Update Dec 21 (WATCH to SKIP)" in said, said
+    # back to where it began is still two changes
+    said = "\n".join(sr.log(title + first + up(21, "now SKIP") + up(22, "WATCH again") + up(23, "WATCH unchanged"), "f"))
+    assert said.count("  by: ") == 2, said
+    # a correction can change it too
+    assert "by: ## Correction (Dec 22): SKIP" in "\n".join(sr.log(title + first + up(21, "WATCH unchanged") + "## Correction (Dec 22): SKIP\nx\n", "f"))
+    said = "\n".join(sr.log(title + first + "".join(up(n, "WATCH low unchanged") for n in (21, 22, 23)), "f"))
+    assert said.startswith("The call has not changed") and "Words of 21." not in said, said
+
+
+def test_log_never_hides_the_current_call():
+    """An update that may hold the call, with no heading from its own on naming one, is printed however old."""
+    title, first = "# A storm (WATCH)\n\n", "## System call\nx\n\n"
+    up = lambda n, words: f"## Update Dec {n} ({words})\nWords of {n}.\n\n"  # noqa: E731
+    said = "\n".join(sr.log(title + first + up(21, "call unchanged") + up(22, "decision day") + up(23, "call unchanged") + up(24, "call unchanged") + up(25, "call unchanged"), "f"))
+    assert "Words of 22." in said and "Words of 21." not in said and "Words of 23." not in said and said.startswith("No update's heading names the call"), said
+    said = "\n".join(sr.log(title + first + up(20, "WATCH unchanged") + up(21, "noon") + "".join(up(n, "call unchanged") for n in (22, 23, 24)), "f"))
+    assert "Words of 21." in said and "Words of 20." not in said and "AFTER THAT, naming no call, so read each below: ## Update Dec 21 (noon)" in said, said
+
+
 def test_log_broken():
     assert "order" in refused(sr.log, "# A\n\n## Call\nx\n" + update(24) + update(23), "f")
     assert "no date" in refused(sr.log, "# A\n\n## Call\nx\n## Update (morning)\ny\n", "f")
@@ -227,35 +355,17 @@ WINDOWS = "# Rarity\n\nRun date: 2026-12-21\n**Gap share above 15%**:\n- Copper 
 
 
 def test_windows():
-    said = "\n".join(sr.windows(WINDOWS, ["CLN"]))
+    out, code = sr.windows(WINDOWS, ["CLN"])
+    said = "\n".join(out)
+    assert code == 0 and "NO WINDOWS" not in said
     assert "Run date" in said and "Copper Mountain, 5-day" in said and resort("Alta").strip() in said and "## Snowbird" not in said
     assert said.splitlines()[-1] == "LEFT OUT: Copper Mountain, Snowbird."
-    assert "## Snowbird" in "\n".join(sr.windows(WINDOWS, ["co070", "snowbird"]))
+    assert "## Snowbird" in "\n".join(sr.windows(WINDOWS, ["co070", "snowbird"])[0])
     for broken in (WINDOWS.replace("### 5-day windows", "### Five days", 1), WINDOWS.replace("Rare (p90)", "p90", 1), WINDOWS.replace("Run date", "Ran")):
         refused(sr.windows, broken, ["CLN"])
-    try:
-        sr.windows(WINDOWS, ["Vail"])
-    except SystemExit as e:
-        assert "Vail is not" in str(e)
-    else:
-        raise AssertionError("an unknown resort went through")
-
-
-# ------------------------------------------------------------------ cases
-def region(name, n):
-    return f"## {name}\n\n| Case | Type |\n|---|---|\n" + "".join(f"| {name.lower()}-{i} | AR |\n" for i in range(n)) + "\n"
-
-
-CASES = "# Case index\n\nNotes.\n\n5 phase rows. Not yet indexed: 0 file(s).\n\n" + region("Colorado", 2) + region("Utah", 3)
-
-
-def test_cases():
-    said = "\n".join(sr.cases(CASES, ["utah"]))
-    assert "Notes." in said and said.count("| utah-") == 3 and "colorado-0" not in said and "LEFT OUT: Colorado (2 rows)" in said and "closest is yours to judge" in said
-    assert "LEFT OUT: nothing" in "\n".join(sr.cases(CASES, ["Colorado", "Utah"]))
-    assert "add up" in refused(sr.cases, CASES.replace("| utah-1 | AR |\n", ""), ["utah"])
-    assert "columns" in refused(sr.cases, CASES.replace("| utah-1 | AR |", "| utah-1 | AR | SW |"), ["utah"])
-    assert "own header" in refused(sr.cases, CASES.replace("| Case |", "| Storm |"), ["utah"])
+    out, code = sr.windows(WINDOWS, ["KSBS", "CLN"])                # a plume site, not a resort's code there
+    said = "\n".join(out)
+    assert code == 1 and said.startswith("NO WINDOWS FOR KSBS:") and "CLN (Alta)" in out[0] and "By name: Snowbird." in out[0] and "### 5-day windows" in said, said
 
 
 # ------------------------------------------------------------------ the command
@@ -267,6 +377,15 @@ def test_exit():
             r = subprocess.run([sys.executable, str(HERE / "short_read.py"), "log", str(f)], capture_output=True, text=True, encoding="utf-8")
             assert r.returncode == code and words in r.stdout, r
         assert "no title" not in r.stdout and len(r.stdout.splitlines()) == 1
+
+
+def test_prints_utf8():
+    """Git Bash on Windows gives Python a cp1252 pipe, which has no arrow."""
+    with tempfile.TemporaryDirectory() as d:
+        f = pathlib.Path(d, "a.md")
+        f.write_bytes(LOG.replace("Ten inches.", "WATCH → SKIP ≥ 10").replace("\n", "\r\n").encode("utf-8"))
+        r = subprocess.run([sys.executable, str(HERE / "short_read.py"), "log", str(f)], capture_output=True, env={**os.environ, "PYTHONIOENCODING": "cp1252", "PYTHONUTF8": "0"})
+        assert r.returncode == 0 and "WATCH → SKIP ≥ 10" in r.stdout.decode("utf-8"), r
 
 
 def test_steps_name_real_commands():

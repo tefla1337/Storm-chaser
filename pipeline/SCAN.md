@@ -80,10 +80,10 @@ The overnight and afternoon updates. Hourly jobs and a watcher (`pipeline/new_ru
 A run that lands after the cutoff is the next update's; nothing is rerun for it. In daylight time (from Mar 14 2027) runs land an hour later on the clock: `--until 17:45` and `--until 06:15`, and the two open at 5:05 pm and 5:05 am.
 
 ### Always
-In this list **`…` is `python3 pipeline/short_read.py`**: what an update needs of a big file, word for word, then what it left out. `READ WHOLE`: open that file.
+In this list **`…` is `python3 pipeline/short_read.py`**: what an update needs of a big file, word for word, then what it left out. `READ WHOLE`: open that file. Any other exit 1: use what it printed and do what its lines say.
 - **Playbook:** `playbook/decide.md`, `patterns.md`, `model-trust.md`, `chase-rules.md`; `playbook/sites/` for any region with a signal.
 - **`DECISIONS.md`:** `… decisions`. Before you propose or rule out anything: `… decisions --find <words>`. Sync: read the project memory file `/projects/01a26305-bd18-777f-98e1-c9274386a280/areas/storm-chaser.md` (the run's own memory or file tool; not found: "project memory not read" in Data gaps); any decision there that's missing from `DECISIONS.md` (not printed, and `--find` has nothing under two sets of its words) gets a line (dated as the memory says, "via chat"), without what a [public page](#nothing-personal) can't hold. A `Decision log row:` line there goes to `live/decisions.csv` ([Write step 3](#write-step-3-open-calls-and-the-decision-log)).
-- **`live/`:** open (unverified) calls, each by `… log live/<file>.md` (whole to verify one, or before changing its call), the latest `live/season-*.md` and, whole, `live/states.md` and `live/overview.md`.
+- **`live/`:** open (unverified) calls, each by `… log live/<file>.md` (its first lines: the call, and whether it changed; whole to verify one, or before changing its call), the latest `live/season-*.md` and, whole, `live/states.md` and `live/overview.md`.
 - **Generated branches** (`git fetch --depth 1 origin <branch>`, then `git show FETCH_HEAD:<path>`):
   - `flow`:
     - `latest/trend.md`, `latest/summary.md` (6-hourly detail `latest/<CODE>.md` only if needed). A 06z/18z IFS header says where the older run takes over.
@@ -96,8 +96,8 @@ In this list **`…` is `python3 pipeline/short_read.py`**: what an update needs
   - `obs`: `latest/obs.md`, and the top of `latest/scorecard.md` (snow at the resort first, water at SNOTEL beside it; ~10 lines each). If a site or lead time runs consistently high or low against the resort's report, or the NBM is beating us there, adjust today's call for it and say so in the live call. Ignore it until a slice has ~5 storms.
   - `climo` (weekly): `latest/climo.md`, only at WATCH or higher ([Rarity](#rarity)).
   - `research-data` `rarity/resort_windows.md`, only at WATCH or higher ([Rarity](#rarity)): `… windows <site code>`.
-  - `plumes`: `latest/alta.md`; `… plumes` (never `manifest.json` itself).
-- **NWS discussions:** `… discussions` (or only `… discussions AFDSLC AFDRIW`): each office's newest one whole, with the `ref` for the expert log. Give each part its own "Issued" time.
+  - `plumes`: `latest/alta.md`; `… plumes` (`manifest.json` itself only if it says `READ WHOLE`).
+- **NWS discussions:** `… discussions` (or only `… discussions AFDSLC AFDRIW`): each office's newest one whole, with the `ref` for the expert log; under 2 minutes at worst. An office it names as `FAILED`: once more, then its last lines. Give each part its own "Issued" time.
 - **Pattern discussions** (IEM): `PMDEPD` (WPC, days 3–7), `PMDMRD` (CPC 6–10 / 8–14).
 - **IEM down:** `… discussions` turns to the NWS raw-text server, then the newest saved, and says so: name it in Data gaps. Pattern discussions: that server by hand (`fallback` in `pipeline/experts.json`), else the `experts` branch. Never take discussion text from api.weather.gov (it drops dashes: "2–4" can read "24").
 - *Morning:* **OpenSnow**, built-in browser (signed in), latest post text, ~6,000 characters each: `utah` (Evan), `jacksonhole` (Alan), `colorado` or `winterpark` (Joel), `aspensnowmass` (Sam). Paraphrase only.
@@ -271,8 +271,8 @@ The rule card is "Cold and calm days at Alta" in `playbook/chase-rules.md`. For 
 - **Tie-breaker between two Alta chases** (Aybars, Dec 26 2026, a trial), by the card "Cold and calm as a tie-breaker between Alta chases" in `chase-rules.md`: only when its When holds for the pair. Here read the first three ski days of each storm, days 6 and 7 too. One plain sentence with the word "tie-breaker", in [the trip's paragraphs](#an-open-trip-told-in-paragraphs) where the other storm comes up: "The two look about the same size, so the tie-breaker goes to this one: it looks colder and calmer, which skied a little better in past winters, though that could be luck." The other storm has no answer yet: "This one looks cold and calm and it's too early to say for the next, so the tie-breaker leans a little to this one, though that could be luck." It is never the point a trip rests on, and never sets Alta against Jackson. No second storm, or no lean: no sentence.
 
 ### Lookalikes
-Only for a region with a storm within ~10 days: `python3 pipeline/short_read.py cases <region>`, its rows of `cases/INDEX.md`. Match the storm's phases on the left-hand columns: type and flow first, then 700 mb temperature, track, ensemble families, season stage and base (the flow lane gives these for the coming storm).
-- 700 mb: the **700 mb archive** column, by the notes printed on top; at the Colorado pass sites read it as regional.
+(`cases/INDEX.md`.) Only for a region with a storm within ~10 days. Read that region's rows (not the whole file). Match the storm's phases on the left-hand columns: type and flow first, then 700 mb temperature, track, ensemble families, season stage and base (the flow lane gives these for the coming storm).
+- 700 mb: use the **700 mb archive** column (model output, not a measurement). At the Colorado pass sites read it as regional (under the model's ground on most days); the case-text 700 T is coarser still.
 - Old cases often leave track and families blank; match on what's there and say how close the match is.
 - 7–10 days: one line at most ("lookalikes: …, they suggest …"), no case files opened.
 - WATCH (4–6 days): open the 1–3 closest case files.
@@ -499,7 +499,7 @@ Take the first line whose whole test the state's detail meets, from the top; the
 - **Two states:** one bullet with one call, and a `call` row, log and verify line for each state it names. When he or we pick one, or drop one, the same commit gives the state left out its own `call` row for the same days, the note naming the pick: SKIP at the same tier, unless its own call still stands (then it gets its own bullet). Its log records that and closes at its verification, on its verify line, as after any SKIP.
 - **A window he has ruled out** needs none. If it is still listed, say "ruled out", with no bed to hold and no decide-by date.
 
-**A storm reaching WATCH, or a change to an open call:** open or update its `live/<region>-<date>.md` from `live/_template.md` before the storm.
+**A storm reaching WATCH, or a change to an open call:** open or update its `live/<region>-<date>.md` from `live/_template.md` before the storm. An update's heading there ends with the call: `(…; WATCH low unchanged)` or `(…; WATCH to SKIP)`.
 
 **Verify line.** Whenever you open a `live/` call or name a GO or WATCH day, add or update the file's single line under "Dated" in `TODO.md` so it matches the latest call: ``**<Day Mon DD>:** verify `live/<file>` (<report mornings>; fallback <the day after>)``, dated the morning after the last named report morning (not `storm_window`, which may be storm days), once that morning's reports are in.
 
@@ -523,7 +523,7 @@ After appending today's `live/reported.csv` rows, run `python3 pipeline/score_fo
 - **Water** in inches at the site's SNOTEL over `start`..`end` (low–high ≈ 10th–90th percentile), the second measure; `conf` = the confidence you stated.
 - **Snow (the primary score):** `snow_ml` and `snow_lo`–`snow_hi` (≈10th–90th) are inches in the resort's own report at the site's primary resort (`pipeline/obs.json` "reports"), summed over the report mornings `snow_from`..`snow_to`: the same number and mornings the words give him ("Wednesday morning, Steamboat 3–8, most likely 5" → 5, 3, 8, Wed, Wed). Forecast that stake (Jackson: Rendezvous Bowl; Steamboat: the summit stake), not a summit grid point. A 6"+ total whose first report morning is 4 to 9 days after today starts its range at `python3 pipeline/band_score.py --range <most likely> <days to snow_from>` (`playbook/model-trust.md`, "Ranges widen with distance"); say so in `note` if you move an end.
 - **Water at the stake:** where the scored stake has `"water": true` in `obs.json` "reports" (Jackson's Rendezvous Bowl), also give `pw_ml` and `pw_lo`–`pw_hi`: the water at that stake for the same report mornings, i.e. the water the snow number was built from. On the scorecard's water error and snow ratios alone, never say which of the two caused a miss.
-- **Labels:** end every row with `method` = the current version in [Method version](#method-version) and `writer` = `<model>/<run>` (same section), e.g. `…,2026-12-22,2026-12-23,,,,m17,fable-5.2/scan`: a row with no plot water keeps its three empty `pw` fields so the labels land in the last two columns.
+- **Labels:** end every row with `method` = the current version in [Method version](#method-version) and `writer` = `<model>/<run>` (same section), e.g. `…,2026-12-22,2026-12-23,,,,m18,fable-5.2/scan`: a row with no plot water keeps its three empty `pw` fields so the labels land in the last two columns.
 
 #### Owed a number
 3"+ for a storm in NBM, the NWS or either ensemble family: that resort gets our own number and a row, a SKIP or a brush-by too. What counts: `pipeline/owed.py`, header.
@@ -562,7 +562,7 @@ Log it as stated: the middle of a range is `snow_ml` only when no most-likely is
 `live/season-*.md`, from reads this scan already made:
 - Rewrite **Standing** (base and % open from today's snow-report pages; a cell with no value today keeps its old one and date) and **The bar right now**.
 - Add the week's storms with their `live/` file or day; update Chases used, Watching, the "Last updated / Next" line and one Weekly log line.
-- Availability lines change only on a newer ruling in `DECISIONS.md` (`--find` each of trip, window, away); what you write holds nothing a [public page](#nothing-personal) can't. One page. Missed on Thursday: the next morning update does it.
+- Availability lines change only on a newer ruling in `DECISIONS.md` (`--find` each of trip, window, away, travel); what you write holds nothing a [public page](#nothing-personal) can't. One page. Missed on Thursday: the next morning update does it.
 
 ### Write step 6: system problems
 A source that keeps failing, a useless input, an inconsistency, a missing verification: one item in `IMPROVE.md`. Most days: none.
@@ -661,7 +661,7 @@ The first time a trip to Utah or Jackson is a [live trip](#draft-call-and-live-t
 
 ## Method version
 Every row in `live/forecasts.csv` says which method made it and who wrote it.
-- **`method`: current `m17`.** Versions are `m1`, `m2`, … in order, never reused. Bump to the next number in the commit that reaches `main` with a change to how a logged amount is made:
+- **`method`: current `m18`.** Versions are `m1`, `m2`, … in order, never reused. Bump to the next number in the commit that reaches `main` with a change to how a logged amount is made:
   - a rule card's Rule, When or Do line, or its Status, in `playbook/method.md`, `patterns.md`, `model-trust.md`, `sites/` or `forecasters/`; or
   - this file's §1 Read (what a forecast reads), §2 Think, or Write step 4 (what a row means).
   - Not a bump: evidence tags, Reviewed dates, cases, research, wording that changes nothing done, the words' format, `chase-rules.md` and `decide.md` (they move the call, not the amount), pipeline code. When unsure, bump.
