@@ -1,6 +1,6 @@
 // Buildings (make/look/buildings): lodges, patrol huts, lift stations and houses near the runs. <map>-bld.json: roofs as flat faces from the laser scans, or placed from photos where a building is newer than the scan (g 1 photo, 2 height guessed).
 // The walls are made here, from the roof edges down into the ground, so any snow depth fits. n name, k kind, t what a tap says, c roof color in the aerial photo
-const BLD=(()=>{const no={load(){},list:()=>[],hit:()=>false,key:()=>'',set(){}};if(!gl||!R3.capabilities.isWebGL2)return no;let ms=null,mk='',L=[],CELL=new Set,ready=Promise.resolve(),n=0,on=1,tk=0;const SN={value:1};
+const BLD=(()=>{const no={load(){},list:()=>[],hit:()=>false,key:()=>'',set(){},snow(){}};if(!gl||!R3.capabilities.isWebGL2)return no;let ms=null,mk='',L=[],CELL=new Set,ready=Promise.resolve(),n=0,on=1,tk=0;const SN={value:1};
  const mt=new THREE.ShaderMaterial({side:THREE.DoubleSide,extensions:{derivatives:true},uniforms:{d:mat.uniforms.d,f:mat.uniforms.f,sn:SN},vertexShader:'attribute vec3 n,col;attribute vec4 e;varying vec3 wp,N0,C;varying vec4 E;void main(){wp=position;N0=n;C=col;E=e;gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);}',
   fragmentShader:'x'});
  // e: x 0 roof 1 wall, y metres below the roof edge, z metres along the wall, w 1 for a glass front (only lodges known to have one; the panes themselves are a pattern, not measured)
@@ -15,7 +15,7 @@ const BLD=(()=>{const no={load(){},list:()=>[],hit:()=>false,key:()=>'',set(){}}
  Object.assign(mt.uniforms,LU);kin(mt,FR,1);mt.dark='void main(){gl_FragColor=vec4(1.);}';
  const WALL={food:[.37,.28,.21],patrol:[.40,.21,.17],wc:[.40,.36,.31],lift:[.36,.38,.40]},MIX=[[.42,.33,.25],[.50,.44,.36],[.38,.36,.34],[.46,.36,.27],[.55,.51,.45]];
  function drop(){tk++;if(ms){scene.remove(ms);ms.geometry.dispose();ms=null}L=[];CELL=new Set;n++}
- async function get(m){const t=++tk,r=await fetch(m+'-bld.json').catch(()=>null);if(!r||!r.ok)return;const j=await r.json();if(t!=tk||mk!=m)return;
+ async function get(m){const t=++tk,r=await fetch(m+'-bld.json').catch(()=>null);if(!r||!r.ok){if(t==tk)mk='';return}const j=await r.json();if(t!=tk||mk!=m)return;
   const s=atob(j.v),u=new Uint8Array(s.length);for(let i=0;i<u.length;i++)u[i]=s.charCodeAt(i);const c=u.length/8,X=new Int16Array(u.buffer,0,c),Y=new Int16Array(u.buffer,c*2,c),Z=new Uint16Array(u.buffer,c*4,c),W=new Uint16Array(u.buffer,c*6,c),P=[],Q=[],K=[],E=[],I=[];let o=0;const V2=(a,b)=>new THREE.Vector2(a,b);
   j.b.forEach((b,bi)=>{const roof=b.c.map(v=>(v/255)**1.0),h=(bi*7919)%97/97,w=(WALL[b.k]||MIX[bi%5]).map(v=>v*(.9+.2*h));const at=i=>[b.x+X[i]/20,b.h+Z[i]/20,b.y+Y[i]/20];
    for(const f of b.f){const R=[];let q=o;for(const k of f){const r=[];for(let i=0;i<k;i++)r.push(at(q+i));R.push(r);q+=k}
@@ -32,4 +32,4 @@ const BLD=(()=>{const no={load(){},list:()=>[],hit:()=>false,key:()=>'',set(){}}
   for(const[a,z,e,q]of j.x||[])for(let i=a>>1;i*2<e;i++)for(let k=z>>1;k*2<q;k++)CELL.add(i*1e5+k);
   const g=new THREE.BufferGeometry;g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('n',new THREE.Float32BufferAttribute(Q,3));g.setAttribute('col',new THREE.Float32BufferAttribute(K,3));g.setAttribute('e',new THREE.Float32BufferAttribute(E,4));g.setIndex(new THREE.BufferAttribute(new Uint32Array(I),1));
   ms=new THREE.Mesh(g,mt);ms.frustumCulled=false;ms.visible=!!on;scene.add(ms);n++;SPOT.list();ask()}
- return{load(m){if(m==mk)return ready;drop();mk=m;return ready=get(m).catch(()=>{})},list:()=>on?L:[],hit:(x,z)=>CELL.has(Math.floor(x/2)*1e5+Math.floor(z/2)),key:()=>n+'.'+on+'.'+SN.value,snow(v){SN.value=v},set(v){on=v;if(ms)ms.visible=!!v;ask()},get mesh(){return ms}}})();
+ return{load(m){if(m==mk)return ready;drop();mk=m;return ready=get(m).catch(()=>{if(mk==m)mk=''})},list:()=>on&&mk==st.m?L:[],hit:(x,z)=>CELL.has(Math.floor(x/2)*1e5+Math.floor(z/2)),key:()=>n+'.'+on+'.'+SN.value,snow(v){SN.value=v},set(v){on=v;if(ms)ms.visible=!!v;SPOT.list();ask()},get mesh(){return ms}}})();

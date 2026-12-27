@@ -10,7 +10,7 @@ Data: one `maps/<map>-bld.json` a map (1.3 MB in all).
 4. `build.py <map>`: moves each outline onto its scanned roof, cuts the roof into levels, adds lone roofs listed in `yes.json`.
 5. `hand.py`: what no scan has: The Aerie, The Nest, Koko's Hut, Steilhang Hut and others, each with its source.
 6. `export.py <maps>`: writes the JSON. Names in `names.json`, one line about each in `say.json`.
-7. `patch.py <in> <out>`, then look: `shot.js`, `ui.js`. `mkcopy.py` packs a copy for claude.ai (`trycopy.js` tries it).
+7. `patch.py <in> <out>`, then look: `shot.js`, `ui.js`; `faults.js` repeats the faults a review found (old graphics, view buttons, switching mountains, a missing file). `mkcopy.py` packs a copy for claude.ai (`trycopy.js` tries it).
 
 Outlines and the built models (steps 1 and 4): project files, `map-buildings/keep.tar`.
 

@@ -69,7 +69,7 @@ def run(m):
             q=U.buffer(-1.2);q=q if not q.is_empty else U;x0,y0,x1,y1=map(int,q.bounds);yy,xx=np.mgrid[max(0,y0):y1+1,max(0,x0):x1+1];ins=shapely.contains_xy(q,xx+.5,yy+.5);ins&=(yy<C.shape[1])&(xx<C.shape[2]);px=C[:,yy[ins],xx[ins]] if ins.any() else C[:,[min(int(c.y),C.shape[1]-1)],[min(int(c.x),C.shape[2]-1)]];lum=px.sum(0);o=lum>=np.percentile(lum,40);col=[int(v) for v in np.median(px[:,o],1)]   # the sunlit part of the roof
         e=dict(x=cx,y=cy,h=h0,c=col,f=cnt,k=kind)
         if k:
-            e['n']=k[0];e['t']=SAY[m].get(k[0],{'food':'food and shelter','patrol':'ski patrol','wc':'restrooms'}[k[1]])+'. '
+            e['n']=k[0];s=SAY[m].get(k[0],{'food':'Food and shelter','patrol':'' if k[0]=='Ski patrol' else 'Ski patrol','wc':''}[k[1]]);e['t']=s+'. ' if s else ''
             e['t']+=(src.split('|')[1].rstrip('.') if src[:4]=='hand' else SRC[src]);e['u']=round(float(zz.max())-z(c.x,c.y),1);used.add(i)
         if n in('The Nest','The Aerie'):e['w']=1
         if src=='guess' or src[:10]=='hand:guess':e['g']=2
