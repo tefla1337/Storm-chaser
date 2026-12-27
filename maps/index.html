@@ -718,7 +718,8 @@ function pivot(){const h=hit(box.clientWidth/2,box.clientHeight/2);if(!h)return;
 function orbit(a,b){const v=cam.position.clone().sub(ctl.target),q=new THREE.Spherical().setFromVector3(v);q.theta+=a;q.phi=Math.min(1.5,Math.max(.002,q.phi+b));cam.position.copy(ctl.target).add(v.setFromSpherical(q));ctl.update();ask()}
 // Zoom, and turn, about a fixed point on the ground
 function about(P,f,a){const r=cam.position.distanceTo(ctl.target);f=Math.min(Math.max(1,16000/r),Math.max(Math.min(1,(FINE.list?PHONE?120:80:200)/r),f));for(const v of[cam.position,ctl.target]){v.sub(P).multiplyScalar(f);if(a)v.applyAxisAngle(cam.up,a);v.add(P)}ctl.update();ask()}
-const rayAt=(x,y)=>new THREE.Vector3(x/box.clientWidth*2-1,1-y/box.clientHeight*2,.5).unproject(cam).sub(cam.position).normalize();
+// Two finger moves can come before one picture (iPhones send them so): the camera's matrix has to be brought up to date first, or the second is worked out from where the camera was and the view leaps
+const rayAt=(x,y)=>(cam.updateMatrixWorld(),new THREE.Vector3(x/box.clientWidth*2-1,1-y/box.clientHeight*2,.5).unproject(cam).sub(cam.position).normalize());
 const ground=(x,y)=>{const h=hit(x,y);return h?new THREE.Vector3(h[0],hAt(...h),h[1]):null};
 // Slide the map so that point P sits under the pointer
 function slide(P,x,y){const d=rayAt(x,y);if(d.y>-.04)return;const t=Math.min((P.y-cam.position.y)/d.y,4*cam.position.distanceTo(ctl.target));if(!(t>0))return;const X=P.x-cam.position.x-d.x*t,Z=P.z-cam.position.z-d.z*t,ox=ctl.target.x,oz=ctl.target.z;
@@ -732,7 +733,7 @@ function proj(x,z,up=6){const w=box.clientWidth,h=box.clientHeight;if(!gl){const
  V.set(x,hAt(x,z)+up,z).project(cam);return V.z>1||V.z<-1?null:[(V.x+1)/2*w,(1-V.y)/2*h]}
 function seen(x,z){if(!gl)return true;const y=hAt(x,z)+14,c=cam.position,n=70;for(let i=1;i<n;i++){const t=(i/n)**2,X=x+(c.x-x)*t,Z=z+(c.z-z)*t,Y=y+(c.y-y)*t;if(Y>M.hi)break;if(inn(X,Z)&&hAt(X,Z)>Y+4)return false}return true}
 function hit(px,py){if(!M)return null;const w=box.clientWidth,h=box.clientHeight;if(!gl){const s=Math.min(w/M.R.w,h/M.R.h),x=(px-(w-M.R.w*s)/2)/s,z=(py-(h-M.R.h*s)/2)/s;return inn(x,z)?[x,z]:null}
- const o=cam.position,d=new THREE.Vector3(px/w*2-1,1-py/h*2,.5).unproject(cam).sub(o).normalize();let t=o.y>M.hi&&d.y<0?(M.hi+1-o.y)/d.y:0;
+ cam.updateMatrixWorld();const o=cam.position,d=new THREE.Vector3(px/w*2-1,1-py/h*2,.5).unproject(cam).sub(o).normalize();let t=o.y>M.hi&&d.y<0?(M.hi+1-o.y)/d.y:0;
  for(let i=0;i<4000;i++){const X=o.x+d.x*t,Y=o.y+d.y*t,Z=o.z+d.z*t;if(inn(X,Z)){const g=Y-hAt(X,Z);if(g<=0)return[X,Z];t+=Math.max(2,Math.min(40,g*.4))}else t+=20;if(Y<M.lo-20||t>40000)return null}return null}
 // Where the sun is at a clock hour of the day in use, or of the evening before it (eve): up = degrees above the horizon, x = how far along its day, 0 at sunrise to 1 at sunset
 const LL={copper:[39.48,106.15],winterpark:[39.87,105.77],abasin:[39.63,105.87],steamboat:[40.46,106.75],snowmass:[39.18,106.95],highlands:[39.15,106.86],altabird:[40.58,111.63],jackson:[43.59,110.85]};
