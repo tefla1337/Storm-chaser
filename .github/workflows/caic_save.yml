@@ -1,0 +1,70 @@
+name: Avalanche center model save
+
+# The Colorado Avalanche Information Center's 2 km WRF at five Colorado mountains (research/PLAN.md section 72), on the
+# never-pruned runs-<season> branch under caic/ (files, permission and limits: pipeline/caic_save.py header).
+# About 20 pages of 8 KB a day. Light use is what the center asked for.
+# Trigger: after every `plumes` run (workflow_run; plumes is dispatched hourly by cron-job.org), because GitHub fires few
+# crons here; the two crons are only a fallback, and a manual dispatch is always safe. The script asks the center for nothing
+# until the next run can be up. The page holds only the newest run, so a run missed is lost.
+# rrfs_save, keep_runs and shortrange_save write the same branch from their own groups: the push rebases and retries.
+# To stop: delete this file, or set LAST in the script to a past day.
+on:
+  workflow_run:
+    workflows: ["Archive Utah plumes"]
+    types: [completed]
+  schedule:
+    - cron: "23 9,21 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: caic-save
+  cancel-in-progress: false
+
+jobs:
+  save:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      URL: "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+    steps:
+      - name: Check out main (script)
+        uses: actions/checkout@v5
+        with:
+          path: main
+
+      - name: Name the season's archive branch
+        id: name
+        run: echo "branch=$(python3 main/pipeline/archive_storms.py branch | sed 's/^storms-/runs-/')" >> "$GITHUB_OUTPUT"
+
+      # Only the list of saved pages is read; each page saved is a new file.
+      - name: Check out caic/runs.csv from the archive branch
+        run: |
+          git clone -q --depth 1 --filter=blob:none --sparse --branch "${{ steps.name.outputs.branch }}" "$URL" keep
+          git -C keep sparse-checkout set --no-cone '/caic/runs.csv'
+
+      - name: Save the newest run
+        run: python3 main/pipeline/caic_save.py --out keep
+
+      # Runs after a failed save too: the pages that were read are kept.
+      - name: Publish (adds a commit; rebases if another job pushed)
+        if: ${{ !cancelled() }}
+        env:
+          BRANCH: ${{ steps.name.outputs.branch }}
+        run: |
+          [ -d keep/caic ] || { echo "nothing saved"; exit 0; }
+          cd keep
+          git config user.name "caic-save"
+          git config user.email "actions@users.noreply.github.com"
+          git add --sparse caic
+          git diff --cached --quiet && { echo "nothing new"; exit 0; }
+          git commit -q -m "Avalanche center model $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3 4 5 6; do
+            git push -q "$URL" "HEAD:$BRANCH" && exit 0
+            sleep $((i * 5))
+            git pull -q --rebase "$URL" "$BRANCH" || git rebase --abort || true
+          done
+          echo "::error::publish failed after 6 tries; the next check asks for the same pages again"
+          exit 1

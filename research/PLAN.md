@@ -2715,7 +2715,18 @@ Alta averages 20 storms with a 3"+ day from Dec 15 to Apr 30, 13 of them by Mar 
   **The days of the storm being scored, and one day either side, are left out of its own K;** later days count, on purpose, since K stands for the model and not for what was known that day. No snow report enters K. If the swap passes, the K proposed for use is this winter's, all days, as printed at the read.
 - **Read now, a description:** this winter's K to date and 2024's, each with a 95% range (wet spells redrawn: days in a row with 0.1"+ in either; dry days kept). It decides nothing; it tells whether the water runs short this season. The weekly scorecard already prints RRFS's water error at Alta against this gauge and Atwater's, so the sign is not new. The gauge is 500 ft below the stake and about a mile away, and can miss snow in wind.
 
-**Built in** `research/rrfs_chart_ratio.py` (`chart`, `water`, which refuses without `--reviewed`). Tests: `pipeline/test_rrfs_chart_ratio.py`. Part 2's code is written by Mar 1 on invented data and reviewed before it reads a report. **Order:** rules and code reviewed on another model; Part 1 read once; the page (`research/backtest.md`); the date in `TODO.md`.
+**How the code reads Parts 2 and 3** (`research/alta_chart_swap.py`, written Dec 27 2026 on invented storms, no report opened). What the rules left open:
+- **Which mornings are in is settled with every day in K.** K leaves out a storm's own days, but the storm depends on which mornings are in, and those on the swap, which needs K: a circle. The score itself leaves the storm's days out. K = 1 beside it uses the same mornings and storms.
+- **A storm's own days** are every day of K that holds an hour of its 24-hour mornings, the first of which begins the day before its report. For the gauge's days that includes the last report's own day.
+- **"Only charts saved as `verified` count"** is about the charts being scored. K's days since Nov 1 come from RRFS's six runs, chart or not, as in Part 3's description: no chart was saved before Dec 14.
+- **An hour of water** is the rise of the chart's line over that hour, a pixel's dip kept, so the hours add up to the window. The 24 hours need GFS steps 3 to 30.
+- **Weather is fetched for every morning that could be in:** a member says 3"+, or the chart has 0.03"+ of water, below which the swap can't reach 3" (the formula's ceiling, and a K up to 3; the code stops if K is higher).
+  A missing step drops a morning even in a warm window, as written.
+- **The three days a late report gets apply to Apr 30 too.** The code refuses any other day, an early read under 18 scored storms, a read with a report still due, with weather never asked for, or with K's days ending over three days before; it prints the counts first and stops there, before an amount is loaded.
+- K uses days that ended by the last morning read.
+- **Tried on the real archive Dec 27, with no report amount opened** (K set to the two values above): 39 runs of weather whole; to date 4 mornings in 3 storms this winter, and in §20's months the 12 storms counted on. The members' and the swap's own inches for Dec 15 to 27 were printed in that try, so the swap is known to run above the chart as drawn on Dec 22, 23 and 26; no rule was changed after it.
+
+**Built in** `research/rrfs_chart_ratio.py` (`chart`, `water`, which refuses without `--reviewed`), Parts 2 and 3 in `research/alta_chart_swap.py` (`fetch`, `counts`, `read`). Tests: `pipeline/test_rrfs_chart_ratio.py`, `pipeline/test_alta_chart_swap.py`. Part 2's code is written by Mar 1 on invented data and reviewed before it reads a report. **Order:** rules and code reviewed on another model; Part 1 read once; the page (`research/backtest.md`); the date in `TODO.md`.
 **Tightened after Part 1's read, on review of PR 233, before any Part 2 number was made:** the stand-in named, how storms are drawn, the order of clipping and joining, missing hours, the early read's cutoff.
 **Done Dec 25:** Part 3's description at cfdeac2: K 1.38 (1.12 to 1.77) this winter, 1.61 in early 2024; 1.62 once the stake's smallest boards were counted, on review of PR 235. Part 1 read once at 935039b: **HOLDS** (average miss a storm 7.33" at 16.3, 2.31" at ours, 7 of 7 winters; without the rainy boards 5.61" and 2.22", 7 of 7). Part 2 waits for spring (`research/backtest.md`, "The snow ratio inside Utah's RRFS chart, at Alta").
 
@@ -4723,6 +4734,55 @@ So a real lean is seen, and a made-up one gets through up to 4 times in 60. One 
 **Weak spots.** Used data, as said, and four readings at once. Two places that share storms are not two confirmations. "Leans early" says which part does better against its own usual, not where most of the snow is. The European is new since May 2026, and its usual comes from two winters when read. Alta's report ends at 4 am, Jackson's at 11 am. 00z runs only.
 **Read Dec 27 2026, once** (fa2d5c1): "Say early or late" and "Holds with one" at both (`research/backtest.md`, "Alta and Jackson ten to fourteen mornings out: early or late, and a word only one ensemble says").
 **Built in** `research/far_lean.py` (`counts`, `tries`; `score` refuses without `--reviewed`), on the code of §§67, 69 and 70; nothing private. Tests: `pipeline/test_far_lean.py`, invented data. **Order of work:** rules and code reviewed on a different model; one run; the reading in `research/backtest.md`, checked; one PR.
+
+## 72. Does the avalanche center's 2 km model help in Colorado? (rules fixed Dec 27 2026, before any of its forecasts was set beside a report or a gauge)
+**Why.** The Colorado Avalanche Information Center runs its own WRF over Colorado: 2 km, 84 hours, four times a day. Aybars has long thought it could help on Colorado days (Tier 3), which are most ski days here. HRRR stops at 48 h and the RRFS charts at 60, so for the third day out our number is
+NBM's with nothing finer beside it. **Gate:** whether that number, or the next morning's, leans on this model next winter, and whether we go on saving it. Nothing this winter: no brief, call or page quotes it.
+
+**Not blind to.** The 12z run of Dec 27 (dry, 0.2 to 1.1" in 84 h), read for its layout only. The center's own papers (`playbook/sources.md`): low on mornings picked because 4"+ fell, which makes any model look low; 11 mornings of 2016; an older version. `cases/colorado/colorado-2026-03-06.md`: it
+drew a snow hole over Summit and Grand counties that didn't happen. §§6, 10 and 11 on HRRR and NBM.
+
+**Members, inches over the report's own 24 h.** **C** = the center's snow column (its water at 15:1 at most, 10:1 near freezing, by the 2016 paper) summed over the hours, times the run's printed total over the sum of its 84 hours, which gives back what hourly rounding dropped; 0 if the hours sum to 0.
+**N** = NBM's snow, **H** = HRRR's, both at the resort's point (`research/hrrr_points.json`, `R-`). C is read where the center draws it: 0.5 miles from our point at Steamboat, 0.4 at A-Basin, 0.7 at Copper. **Averages, plain, never fitted:** CN = (C + N) / 2, HN = (H + N) / 2, CHN = the three.
+
+**Mornings.** Reports from Dec 29 2026 (the next morning) and Dec 31 (the third) to Apr 30 2027 at the three Colorado stakes scored on a 5 am clock (`obs.json` `report_mt`): Steamboat's summit, A-Basin, Copper (its hour is Aybars's word, not the resort's). Winter Park is a description until it has one; Aspen Highlands too, set beside Snowmass's report.
+Rows where every member of the table and a counted report exist, and at least one member says 3"+. Chosen by forecast, never by what fell.
+
+| Table | Run, the same for every member | Hours | Members |
+|---|---|---|---|
+| **The third day out** | 12z, two mornings before the 24 h begin | 48 to 72 | C, N |
+| **The next morning** | 12z, as the 24 h begin | 0 to 24 | C, N, H |
+
+In daylight time the 24 h run 6 am to 6 am MDT for every member, an hour after the report's: NBM's third day comes in 6-hour blocks. NBM and HRRR stay in NOAA's archive and are fetched then. **C's run is up about 1:30 pm (2:30 in daylight time), NBM's by late morning:** so "the next morning" speaks for the afternoon update only.
+
+**Votes.** §11's, its rule on lost rows included (runs are drawn before incomplete rows are dropped): a storm is a run of mornings in a row on which a member of the table says 3"+ at one of the three; it casts one vote per pair, the majority of its rows that aren't tied, the smaller miss being closer. A pair **passes** with 20+ votes and exact two-sided P under 0.05: 15 of 20, 18 of 24, 21 of 30.
+1. **The main question: the third day out, CN against N.** Does adding it to NBM bring the number closer?
+2. **The next morning, CN against HN.** Is it a better partner for NBM than HRRR is?
+
+Nothing else gets a reading. Beside them, as descriptions: C against N alone; CHN against HN; each member's mean and median miss; the same on 6"+; by resort; each other start hour (00, 06, 18z) on the third day.
+
+**What it does well and badly, a description for us and the center:**
+- **Water, apart from snow.** C's, N's and H's water over the gauge's, all days of 0.1"+ at the gauge or in a member, hours 0 to 24 and 48 to 72: Copper Mountain (0.9 miles from its point) and Grizzly Peak (1 mile from A-Basin's). None is near enough at Steamboat or Winter Park.
+- **Its snow for each inch of its water,** beside the stake's own where the stake reports water.
+- **Wind, by day (9 am to 4 pm), hours from its 12z run the day before:** the hourly mean at A-Basin's summit (CAABT, 530 ft above its point), with the rank match and the ratio, HRRR's 80 m wind beside. Copper's top and Storm Peak stand 1,300 and 940 ft over its points, so there only the rank match.
+
+**One look, Apr 30 2027.** Before it the scorer prints counts of rows, storms and lost runs, no miss and no vote. **How likely is an answer?** §11 counted 10 Colorado storms in Nov 1 to Dec 22, at five sites with RRFS in the count, so 20 to 25 by then is hopeful, before ties and lost runs; 24 votes pass 10% of the time if it truly wins 60% of storms, 39% at 70%, 81% at 80%. So "not shown" is the likeliest answer even
+to a real, modest gain.
+
+**Outcomes, each a proposal to Aybars.** *What our numbers do:*
+- **Pair 1 passes for CN:** the third day's number in Colorado starts from CN, `observed`, one winter. **Pair 2 passes for CN:** it stands beside HRRR in the afternoon's next-morning number. Any other result changes no number.
+
+*Whether we go on saving it; first match wins:*
+1. **Either pair passes for CN:** save it again next winter.
+2. **Pair 1 passes for N:** stop.
+3. **Pair 1 had under 20 votes, or CN took more than half of them:** Aybars picks one more winter, on new storms, or stopping.
+4. **The rest** (20+ votes, no pass, CN with half or fewer)**:** stop. Pair 2 passing for HN adds only that HRRR is the better partner the next morning.
+
+Either way the page is written so Aybars can send it to the center.
+
+**Weak spots.** One winter, three stakes that share storms. C's hourly snow is rounded to 0.1" and its run total mends the sum, not the hour. Its points sit below the stakes at Steamboat (990 ft) and Copper (530 ft) and above A-Basin's (430 ft), so a miss may be the height, not the model. The hour a row covers isn't stated
+on the page; the hour ending then is assumed. The center may change the model without notice: the page has no version. If it does and says so, storms before and after are shown apart.
+**Built in** `pipeline/caic_save.py` (the save; reads no report). The scorer is written on invented data and reviewed by Apr 15 (`TODO.md`).
 
 ## Order
 1. Done Dec 15: the archive probe; the Rendezvous Bowl record; the first extraction sample (result and next

@@ -2,7 +2,7 @@
 """Fail loudly when the outside timer or a data job stops (Dec 17 2026).
 
 GitHub fires few scheduled runs on this repo, so flow, plumes and obs are dispatched by cron-job.org
-(pipeline/README.md, "External trigger"). Ten checks, any of which makes the run exit 1 (red X and
+(pipeline/README.md, "External trigger"). Eleven checks, any of which makes the run exit 1 (red X and
 GitHub's failed-run email):
 1. Timer: flow and plumes are each dispatched hourly by cron-job.org; the scan adds only 2-3 a day. Fewer
    than MIN_DISPATCHES in the last 12 h means the timer has stopped (one token and account serve all three
@@ -66,6 +66,8 @@ GitHub's failed-run email):
    turn its own hourly job red; it is named here. A branch or file that does not exist yet is "not started" until SUMMIT_STARTS.
 10. Score ledger copies (Dec 24 2026; keep_scores.py): obs/copied.txt on runs-<season> must be at most COPIES_LIMIT_H old. The save skips a day
    on which nothing changed, but Aspen's log on obs gains lines every day. A missing file is "not started" until COPIES_STARTS.
+11. The avalanche center's model (Dec 27 2026; caic_save.py): each mountain's newest run in caic/runs.csv on runs-<season> must have started at most
+   CAIC_LIMIT_H ago, through the save's last day. A missing file is "not started" until CAIC_STARTS.
 
 Usage: python3 pipeline/check_freshness.py            (reads GitHub through `gh api`)
 """
@@ -74,6 +76,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
+import caic_save
 import score_forecasts as sf
 from rules_check import NO_BRIEF_FROM
 import shortrange_save as srs
@@ -153,6 +156,11 @@ SUMMIT_STARTS = datetime(2026, 12, 30, tzinfo=timezone.utc)
 # The score ledgers' copy is tried after every flow run (about hourly) until the day's is made (keep_scores.py).
 COPIES_LIMIT_H = 72
 COPIES_STARTS = datetime(2026, 12, 27, tzinfo=timezone.utc)
+
+# The center's runs start every 6 h and were up 8.4 h after the start the one time it was looked up (caic_save.py header), so a healthy newest run
+# is up to about 16 h old. 36 h leaves room for a slow day at a small office. The page keeps only the newest run: runs missed are lost.
+CAIC_LIMIT_H = 36
+CAIC_STARTS = datetime(2026, 12, 30, tzinfo=timezone.utc)
 
 
 def parse(ts):
@@ -313,6 +321,22 @@ def check_copies(text, now):
     age = (now - when).total_seconds() / 3600
     ok = age <= COPIES_LIMIT_H
     return [f"{'ok   ' if ok else 'STALE'} score ledger copies: last made {age:.1f} h ago (limit {COPIES_LIMIT_H} h)"], [] if ok else ["score copies"]
+
+
+def check_caic(text, now):
+    """text: caic/runs.csv on the season archive, NOT_STARTED if it does not exist, None if unreadable. Returns (lines, failing mountains)."""
+    if now.date() > caic_save.LAST:
+        return [f"ok    avalanche center model: over for the season (last day {caic_save.LAST})"], []
+    if text == NOT_STARTED and now < CAIC_STARTS:
+        return [f"ok    avalanche center model: not started (checked from {CAIC_STARTS:%Y-%m-%d})"], []
+    if text is None or text == NOT_STARTED:
+        return ["STOP  avalanche center model: " + ("could not read caic/runs.csv" if text is None else "nothing saved on the season archive")], ["all"]
+    newest = {}
+    for r in csv.DictReader(io.StringIO(text)):
+        newest[r["site"]] = max(newest.get(r["site"], ""), r["run_utc"])
+    bad = [s for s in caic_save.SITES if newest.get(s, "") < f"{now - timedelta(hours=CAIC_LIMIT_H):%Y%m%d%H}"]
+    return [f"{'STALE' if bad else 'ok   '} avalanche center model: newest run " + ", ".join(f"{s} {newest.get(s, 'none')}" for s in caic_save.SITES)
+            + f" (limit {CAIC_LIMIT_H} h)"], bad
 
 
 def check_charts(log, now):
@@ -533,6 +557,19 @@ def copies_stamp(now):
     return base64.b64decode(out).decode() if out else None
 
 
+def caic_runs(now):
+    """caic/runs.csv on this season's archive branch, read as a blob; NOT_STARTED if the branch is readable but has no such file; None if unreadable."""
+    branch = season_branch(now.astimezone(ZoneInfo("America/Denver")).date()).replace("storms-", "runs-", 1)
+    top = gh(f"repos/{REPO}/git/trees/{branch}", ".tree[].path")
+    if not top:
+        return None
+    if "caic" not in top.splitlines():
+        return NOT_STARTED
+    sha = gh(f"repos/{REPO}/git/trees/{branch}:caic", '.tree[] | select(.path == "runs.csv") | .sha')
+    out = gh(f"repos/{REPO}/git/blobs/{sha}", ".content") if sha else None
+    return base64.b64decode(out).decode() if out else None
+
+
 def dispatches(wf, now):
     since = (now - timedelta(hours=WINDOW_H)).strftime("%Y-%m-%dT%H:%M:%SZ")
     out = gh(f"repos/{REPO}/actions/workflows/{wf}/runs?event=workflow_dispatch&per_page=100&created=>={since}",
@@ -690,8 +727,9 @@ def main(now=None):
     h_lines, h_bad = check_hours(hours_names(), now)
     w_lines, w_bad = check_summit(summit_saved(), now)
     k_lines, k_bad = check_copies(copies_stamp(now), now)
+    a_lines, a_bad = check_caic(caic_runs(now), now)
     e_lines, e_bad = check_updates(overview_text() if sf.update_due(now)[0] >= NO_BRIEF_FROM else None, now)
-    print("\n".join(t_lines + d_lines + s_lines + p_lines + c_lines + u_lines + r_lines + h_lines + w_lines + k_lines + e_lines))
+    print("\n".join(t_lines + d_lines + s_lines + p_lines + c_lines + u_lines + r_lines + h_lines + w_lines + k_lines + a_lines + e_lines))
     if t_bad:
         print("\nThe outside timer seems to have stopped: check the cron-job.org jobs (enabled? History page "
               "answers 204?) and the token's expiry (pipeline/README.md, 'External trigger').")
@@ -726,10 +764,13 @@ def main(now=None):
     if k_bad:
         print("\nThe score ledgers on `obs` are not being copied, and obs keeps no history of its own: look for a \"score ledgers\" warning in "
               "the keep_runs workflow's recent logs. The next good run copies them as they are then.")
+    if a_bad:
+        print(f"\nThe avalanche center's model is not being saved ({', '.join(a_bad)}): open the caic_save workflow's recent runs, and the page itself "
+              "(address: pipeline/caic_save.py). If the center's page is the one that stopped, wait; don't ask it faster. Runs missed are lost, and no forecast uses them.")
     if e_bad:
         print("\nA written update is missing. Is the PC on, the Claude app open, and the task's run finished (History; a run can stop on a permission "
               "prompt)? Run it late if it still helps: until it comes, the older forecast stands and the app says how old it is.")
-    return 1 if (t_bad or stale or s_bad or p_bad or short or u_bad or r_bad or h_bad or w_bad or k_bad or e_bad) else 0
+    return 1 if (t_bad or stale or s_bad or p_bad or short or u_bad or r_bad or h_bad or w_bad or k_bad or a_bad or e_bad) else 0
 
 
 if __name__ == "__main__":
