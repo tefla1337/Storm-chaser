@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Would new snow and wind have said when Mineral Basin opened late? Rules: research/PLAN.md section 65; the result: research/backtest.md.
+"""Would new snow and wind have said when Mineral Basin opened late? Rules: research/PLAN.md section 68; the result: research/backtest.md.
 
   lift_holds.py pull DIR           HRRR's 2 am run, 9 am to 1 pm, at Snowbird's cell -> DIR/hrrr_snowbird.csv (needs numpy, numcodecs, pygrib)
   lift_holds.py read DIR STORMSKI  STORMSKI: the storm-ski folder of the research-data branch (mineral.csv, alta.csv, snotel.json, cold_calm.csv)

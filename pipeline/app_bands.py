@@ -19,8 +19,9 @@ A MODEL WITH NO RUN AT ALL in the last LOOK_BACK_H hours ends the job red. The l
 
 app_bands.json (fixed, made once): "grids" {model: [rows, columns, first cell's lat, lon, last cell's]}, checked on every read, so a changed grid stops the
 job instead of reading the wrong places; "maps" {map: site, g (rise of winter water per 1,000 ft, PRISM), ref ft, center, size m, points {model: [[cell, x, y, ground
-ft]]} (x, y in m from the map's north-west corner), stake [x, y of the resort's forecast point, height of its snow stake in ft], cell {model: the cell our numbers read at the stake}}.
-bands.json: {"made", "ends": [ISO], "lean", "maps": {map: {"g", "ref", "size", "stake", "p": {model: [[x, y, ground ft, [inches or null per morning]]]},
+ft]]} (x, y in m from the map's north-west corner), curve [[ft, share of the stake's snow]] in place of g where new snow is measured at several heights (Jackson only: the
+Avalanche Center's plots, 26 winters; research/backtest.md, "Where does new snow land by height on each mountain?"), stake [x, y of the resort's forecast point, height of its snow stake in ft], cell {model: the cell our numbers read at the stake}}.
+bands.json: {"made", "ends": [ISO], "lean", "maps": {map: {"g", "ref", "size", "stake", "curve" where set, "p": {model: [[x, y, ground ft, [inches or null per morning]]]},
 "s": {model: [inches at the stake's cell]}, "r": {model: [run or null]}, "avg": {"r": [run], "k": {morning: {model: [inches per point]}}, "s": {...}}, "wind": [...]}}}
 """
 import argparse
@@ -231,8 +232,8 @@ def build(site, now, reader=None, winds=upper):
         def amounts(which, k, model):
             v = read.inches(model, runs[which][k], days[k], cells[model] + ([m["cell"][model]] if m.get("cell") else []))
             return v if m.get("cell") else v + [None]
-        o = {"g": m["g"], "ref": m["ref"], "size": m["size"], "stake": m.get("stake"), "p": {}, "s": {}, "r": {k: names(runs[k]) for k in LAST},
-             "avg": {"r": names(runs["avg"]), "k": {}, "s": {}}, "wind": []}
+        o = {"g": m["g"], "ref": m["ref"], "size": m["size"], "stake": m.get("stake"), **({"curve": m["curve"]} if "curve" in m else {}),
+             "p": {}, "s": {}, "r": {k: names(runs[k]) for k in LAST}, "avg": {"r": names(runs["avg"]), "k": {}, "s": {}}, "wind": []}
         for model in LAST:
             by = [amounts(model, k, model) if runs[model][k] else None for k in range(len(days))]
             o["p"][model] = [[*p[1:], [b and b[i] for b in by]] for i, p in enumerate(m["points"][model])]

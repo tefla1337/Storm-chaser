@@ -5517,3 +5517,130 @@ As the rules set out, the comparison with Alta was not run, and the second readi
 **Measured wind on top told nothing either (rule fixed first, commit fe48ad8; one look, the same day): "Nothing to go on", so the idea is dropped.** Four stations on or near the two ridges have the wind for 106 of the 130 rated days at Winter Park and Copper. The 88 calm ones were rated above the 18 in their station's windiest fifth in 47% of pairs (36 to 58; the line was 60%), 48% at Winter Park and 45% at Copper; the calmer half against the windier, 51%. The reviewer's tries with gusts and with the ski hours alone found no more (43 to 49%). With 18 windy days a small use of wind would be missed more often than not. The answer fits people who go where the snow is sheltered. It doesn't say wind leaves a resort's open bowls alone, only that these reports can't show it. The 157 fresh days whose only reports come from 25 to 40 km out stay unread. A retry needs accounts from inside the resorts.
 
 **Limits.** The reports come from passes and side country up to 25 km off, by people who look for sheltered snow. "Fresh" is a gauge's word, right about six times in ten. With 181 days, a measure as good as Jackson's (67%) would miss the bar about three times in ten. The three mountains' own shares rest on 51 to 66 days each. Rules: `PLAN.md` §64. Rebuild: `research/colorado_days.py check` with `storm-ski/` on `research-data`; `pull_colorado_words.py` there gets the reports again in 90 seconds.
+
+## Where does new snow land by height on each mountain? (Dec 27 2026)
+**For Aybars: at Jackson the middle of the mountain gets more than the live map says. Nothing found is solid enough to change the Colorado mountains.** On the storm maps' Forecast snow view, a 10" morning at
+Rendezvous Bowl showed about 7" at mid-mountain; the stakes there say a bit over 8". The base was right (3.5"). The rule was written before the numbers were read; what was added on the way is marked as such in it.
+
+**Jackson, measured on the hill (a finding).** The avalanche center's plots, every morning Nov 15 to Mar 31, winters 2000-01 on (3,582 mornings with all three). Share of Rendezvous Bowl's snow:
+
+| Plot | Measured (95%, whole winters redrawn) | Live map |
+|---|---|---|
+| Raymer, 9,360 ft | 1.05 | 0.95 |
+| Mid-mountain, 8,180 ft | 0.835 (0.81 to 0.87) | 0.70 |
+| Base, 6,510 ft | 0.346 (0.33 to 0.37) | 0.35 |
+
+- Fitted on odd winters and checked on even ones, then the other way, on mornings with 2" or more: mid-mountain's total came within 0 to 3% (live 17 to 18% low), and the typical miss at mid fell from 1.5" to 1.4". At the base nothing changed.
+- One morning still differs a lot: 1.4" is the average miss even with the right share. Raymer, a little above the Bowl's snow, is drawn level with it.
+- By size of morning (2 to 4", 4 to 8", 8" and more, the mean of Bowl and Mid): mid 0.79, 0.85, 0.88; base 0.27, 0.35, 0.41, so on small mornings the curve runs high at the base, as the live rate does. March runs lowest at both.
+
+**Left as they are.**
+- *High terrain in Colorado, a change made and taken back the same day.* Five spring NASA flights over three basins, read as one line from 11,700 ft to the summits, said snow stops growing at the treeline, and the rule passed. The second model's check found the line was the wrong measure: depth goes on growing to about 12,000 to 12,600 ft in three of the five. On 11,700 to 12,500 ft, where the lifts' high terrain is, it changes by +22, -10, +20, -12 and -13% per 1,000 ft. One flight also held Highlands, which had been read before. So: not shown. The lead: live adds 29% per 1,000 ft at A-Basin, more than any of the five.
+- *Winter Park, lower mountain:* the town observer gets 0.69 of the resort's report (six winters), the live map says 0.71. A lead for the upper half: Berthoud Pass (11,313 ft) got only about 1.03 times the resort's snow by way of the town, where the map says 1.23. It failed its own check (the town's share of the Pass's water has grown 15 to 18% since the Pass's record ended in 1985), so nothing changes on it.
+- *Highlands:* Aspen's observer against the resort's report 0.57 (0.50 to 0.65), live 0.62. Close enough.
+- *Copper:* NASA says far steeper than the live 5% per 1,000 ft (44% on shaded slopes in April), but April melt makes low ground look thin, and the snow station couldn't be compared fairly with the report (the method's own error ran from 0.45 to 0.77). A lead, not a result.
+- *A-Basin below 11,700 ft:* stations off the hill say flatter than live, NASA says steeper.
+- *Alta/Snowbird and Steamboat:* right within 0.10 when checked Dec 26.
+
+**What it changes.** `pipeline/app_bands.json` carries Jackson's curve, and the storm maps' page draws it once Aybars says yes. On the Dec 26 storm (06z 12/25 runs, average 4.7" at the Bowl's stake) Jackson's Casper blues go from 2.9 to 3.3", Apres Vous from
+2.6 to 3.0", the Hobacks from 2.9 to 3.3" and Rendezvous Bowl from 5.1 to 4.7". No other mountain moves. No forecast, call or grade reads this.
+
+**Limits.** Jackson above Rendezvous Bowl isn't measured, so it is held flat. A second model (Sonnet 5.6) redid Jackson, the town comparisons, the five flights and the page's formula. Rule, scripts and readings: project files `new-snow-height/`; the resorts' daily reports it uses are private.
+
+**Alta and Steamboat, added Dec 27: nothing changes. No two independent lines agree that either map is wrong.** Rules: §65, the last addition. Winters with 40 or more shared days, every shared day counted.
+
+| Lower place over higher place | Days, winters | Measured share | Map's share | Rate per 1,000 ft: measured, map |
+|---|---|---|---|---|
+| Alta observer (8,710 ft) over Collins (9,662 ft), new snow | 2,041, 22 | 0.797 (0.77 to 0.82) | 0.863 | 0.22, 0.15 |
+| Same, water | 2,039, 22 | 0.866 (0.81 to 0.91) | 0.863 | 0.14, 0.15 |
+| Steamboat town co-op (6,866 ft) over the resort's mid-mountain (about 9,080 ft), new snow | 737, 6 | 0.544 (0.46 to 0.62) | 0.448 | 0.23, 0.28 |
+| Observer east of town (7,165 ft) over mid-mountain | 549, 6 | 0.541 (0.51 to 0.57) | 0.522 | 0.27, 0.28 |
+| Observer nearer the hill (7,475 ft) over mid-mountain | 48, 1 | 0.646 | 0.600 | 0.24, 0.28 |
+| Observer nearer the hill (7,200 ft) over mid-mountain | 150, 2 | 0.739 | 0.531 | 0.15, 0.28 |
+| Town co-op water over the Tower snow station's (10,620 ft, Buffalo Pass) | 2,136, 17 | 0.266 (0.25 to 0.29) | 0.323 | 0.32, 0.28 |
+
+- **Alta:** the snow line says the map is a little flat; the water line says it is right. Snow lower down would settle more before it is measured, which would pull the snow line that way.
+- **Steamboat:** the four new-snow lines share one resort report, so they count as one line, and water is the other. They lean opposite ways, and the two observers with six winters are 0.05 and 0.01 per 1,000 ft from the map's rate. **Not shown, but a lead:** all four observers got more than the map draws, so the lower hill may be drawn somewhat low. The water line also compares two places about 10 km apart, not only two heights.
+- An unpublished first reading took the resort's mid-mountain report for the summit's and made that lead look much bigger; it is withdrawn.
+- A second model (Sonnet 5.6) redid every number, and caught that a first draft called this "the maps hold up", which is more than it shows.
+
+**Still open:** Winter Park, A-Basin and Copper. Every laser flight listed for the Fraser and Blue River valleys (Airborne Snow Observatories, 2021 to 2026, the report table at coloradosnow.org/aso-reports) was flown from mid-March on; the earliest over Winter Park are Mar 18 2026 and Mar 21 2024. They show a season's snow as wind and sun left it, so they could hint but not settle it. Their terms also allow personal use only, with no derived work or product without written permission.
+
+## Colorado on the 15-day chart: do inches past the end of NBM say anything? (PLAN §66; Dec 27 2026)
+**For Aybars: Steamboat, Copper, A-Basin and Snowmass (for Highlands) may show inches on the mornings after NBM ends; Winter Park may not.** Ten to fourteen mornings out they beat expecting the usual snow for the date by a little, most at Snowmass. Read them as a rough lean, not a reason to plan a day. Nothing is live: new inches wait for his yes.
+
+**The readings (findings), as the rules set out** (rules and code reviewed before the one run, commits 80fd8d8 and ef9d6c0; the run was at 38ffc4b, which only made it load on Python 3.10). 829 runs of the European and American ensembles over six winters, 84 or 85 ten-day blocks a mountain. Brackets: 95%.
+
+| Three-morning totals, first due 10 to 12 mornings out | Squared miss smaller than the usual's (windows) | One factor for all days | Reports over the top of the range (10% is right) | Word |
+|---|---|---|---|---|
+| The five together | **9% (4 to 15)** | | | "Better than the usual" |
+| Snowmass | 20% (13 to 28), 2,378 | 0.98 (0.90 to 1.05), "Not settled" | 10%, "Holds" | **Show it** |
+| Steamboat | 10% (2 to 18), 2,406 | 0.97 (0.89 to 1.05), "Not settled" | 10%, "Holds" | **Show it** |
+| A-Basin | 7% (-1 to 15; low end of the 80% range 2%), 1,983 | 0.95 (0.85 to 1.05), "Not settled" | 8%, "Holds" | **Show it** |
+| Copper | 5% (-2 to 12; 1%), 2,179 | 0.94 (0.86 to 1.03), "Not settled" | 9%, "Holds" | **Show it** |
+| Winter Park | 5% (-3 to 11; -1%), 2,466 | 0.96 (0.88 to 1.04), "Not settled" | 11%, "Holds" | **Leave it out** |
+
+- **The form: a number for each morning.** Single mornings 10 to 14, the five together, beat the usual by 5% (2 to 8).
+- **Copper and Winter Park are the same result on either side of the line.** On invented reports a good mountain was missed about one time in five, and one only level with the usual was shown about one time in six. The word follows the rule; the difference between the two is not a finding.
+- **Whether days 10 to 14 need a smaller factor isn't settled.** All five came out 2 to 6% under 1, and each range takes in 1.
+
+**Beside it (descriptions, no reading)**
+- **In inches, over three mornings:** Snowmass was missed by 4.1" on average against the usual's 4.8", Steamboat by 4.8" against 5.4", Copper 3.4" against 3.6", A-Basin 3.0" against 3.1", Winter Park 4.3" against 4.5".
+- **Closer in there is far more to know:** first due 3 to 7 mornings out the five together did 41% better than the usual (35 to 47), Snowmass 58%.
+- **The level swings from winter to winter.** With factors learned from other winters, mornings 10 to 14 came to 1.36 to 1.53 times what was reported in 2025-26, at all five, and 0.75 to 0.86 in 2023-24. Over all six it was 1.00 to 1.05.
+- **The gauges, read first in water, had less of it:** 5% together (-1 to 11), Snowmass 12%, Steamboat 11%, and 0 to 2% at the other three. Their range held as well (10 or 11% over the top).
+- **The four points around a mountain did no better than the chart's one cell** (within 2 points at all five).
+
+**The factors a live number would use** (reported over forecast; European on its last three winters, American on six): Steamboat 1.32 and 2.02, Copper 1.53 and 1.55, A-Basin 1.20 and 1.36, Snowmass 1.45 and 1.23. Steamboat's European one fell each winter, 1.57, 1.33, 0.99.
+
+**Tried on a real run, 00z 12/27.** NBM ends at January 6; January 7 to 10 come to about 1" a morning at all four (0.5" to 1.2"), 3" to 4" in all. That is about half of what they report on an average morning (1.2" to 2.0"), so it leans dry, which a row of 1"s doesn't say. The boxes read alike while the app's share of runs with snow (its five ensembles averaged, as it stood at 7:18 am MT) goes from 22 to 45%, so the test copy keeps that share behind the inches.
+
+**What it changes.** Nothing yet. On his yes the four get those mornings in the app and Winter Park keeps the share of model runs, with a line on why.
+
+**Limits.** 00z runs; day 15 not tested. The European ensemble changed in May 2026 and no winter here is on the new one. The European's factor is read on two winters and used on three. "The usual" comes from five winters, which flatters the chart a little. At Winter Park the app's American runs about 7% above the archive's; elsewhere within 4%. The windows of one storm repeat: ten-day blocks are redrawn whole. Rebuild: `research/colorado_chart.py` with `colorado-chart/` on `research-data` (`score.md` there has every number), under a minute; it needs the private reports.
+
+## Which lifts open late on a storm day, and could we have said so? (PLAN §68; Dec 27 2026)
+
+**For Aybars: at Snowbird, yes for the two that matter most.** With 6" or more on the morning report and wind over the GO-day page's line, Mineral Basin was still shut at 11 am on 28 of 32 mornings and Baldy on 20 of 24. Peruvian was late on 14 of 34 and the Tram on 7 of 35. Gadzoom, Gad 2 and Little Cloud nearly always ran (late on 5 of 36, 3 of 33 and 5 of 35). With neither, only 3% of Mineral Basin's days were late. **Once Mineral Basin was late, it was usually still shut at 1 pm (31 of 44).**
+Two or three days ahead a storm can be called "may open late", no more. For Jackson, Copper, Winter Park and A-Basin no past record was found, so nothing here speaks for them.
+
+Rules were fixed before any opening was set beside snow, wind or a forecast (30f23f8), those for the other lifts in the next commit, when two winters of their states had been seen. One correction after the first run: 57 dry days Collins' record doesn't list count as 0" (§68). A second mended how the script words a line that no other day broke; no count moved.
+
+**Mineral Basin, read by hand (Jan 15 2018 to Mar 14 2020: 240 days, 67 late).** Late: not open by 11 am.
+
+| Known at 4 am | Days | Late (90% range) | Other days late | Late days caught | Word |
+|---|---|---|---|---|---|
+| 6" or more on the report | 63 | 71% (61 to 81) | 12% | 67% | **Worth saying as likely** |
+| Wind over the page's line | 153 | 39% (30 to 47) | 9% | 88% | **Worth saying as a maybe** |
+| Either | 169 | 38% (31 to 46) | 3% | 97% | **Worth saying as a maybe** |
+
+| Two or three days ahead (155 days, no 2019-20) | Days | Late | Others late | Caught | Word |
+|---|---|---|---|---|---|
+| Fifth with the most forecast snow | 32 | 53% (37 to 69) | 23% | 38% | **Worth saying as a maybe** |
+| Fifth with the most forecast wind | 33 | 64% (50 to 76) | 20% | 47% | **Worth saying as a maybe** |
+| Either | 57 | 56% (44 to 67) | 13% | 71% | **Worth saying as a maybe** |
+
+*Beside it:* 6" or more and windy, 39 of 47 late; 6" or more in light wind, 6 of 16; under 6" and windy, 20 of 106; neither, 2 of 71. A late day had more snow than an open one 80% of the time and more wind 76%. Snow's gap shows in each winter, and with the days right after a late one left out. Not open by 1 pm: 43% after 6" or more, 10% otherwise.
+
+**The other lifts (Nov 25 2018 to Mar 14 2020, days the posts said how each stood).**
+
+| Lift | Late, all days | 6" or more and windy | All other days | Word, both together |
+|---|---|---|---|---|
+| Mineral Basin | 44 of 177 | **88%** of 32 (78 to 96) | 11% | **Worth saying as likely** |
+| Baldy | 34 of 166 | **83%** of 24 (71 to 94) | 10% | **Worth saying as likely** |
+| Peruvian | 22 of 190 | 41% of 34 (26 to 58) | 5% | **Worth saying as a maybe** |
+| Tram | 15 of 209 | 20% of 35 (10 to 31) | 5% | **Worth saying as a maybe** |
+| Little Cloud | 11 of 199 | 14% of 35 (6 to 23) | 4% | **Worth saying as a maybe** |
+| Mid-Gad | 14 of 204 | 14% of 35 (6 to 25) | 5% | **No use** |
+| Gadzoom, Gad 2 | 6 of 210, 4 of 195 | 5 of 36, 3 of 33 | 1 of 174, 1 of 162 | too few late days for a word |
+
+- **The Tram goes by wind, not snow:** all 15 late days were windy ones, though only 12% of windy days were late; 6" alone was "No use".
+- **The script that read these posts** agreed with the hand-read record on Mineral Basin at 11 am on 182 of 185 days.
+
+**Alta: a floor only.** @AltaAlerts (since October 2019) posts mostly when something is late, so a quiet morning may have been on time, or the road may have been shut. In winters 2024-25 and 2025-26, on 47 mornings with 6" or more at Collins, it posted a weather delay on 11. Supreme was the last to open on nearly all of them, and still shut at 11 am on at least 5 (Dec 28 and 29 2024, Mar 18 2025, Jan 5 and Feb 18 2026). The rest of Alta was usually up by about 10.
+
+**What it can't tell.** Wind from avalanche work: the posts often don't say. The later winters: from fall 2020 Snowbird posts mostly delays. Two winters and a half, from an older HRRR. The wind line is loose at Snowbird: 153 of 240 days were over it, so wind alone says little. Lifts at one resort share their storms. The forecast an evening ahead was not tested.
+
+**What it changes.** Nothing yet. **Proposed, for his yes:** when a Snowbird day with 6" or more and that wind is in view, the update says "Mineral Basin and Baldy likely won't open before 11, and if so may stay shut into the afternoon; Peruvian and the Tram are less sure; Gadzoom and Gad 2 nearly always run". Two or three days out, only "Mineral Basin may open late". Nothing new for Colorado or Jackson until our own hourly lift log (since Dec 23 2026) has enough storm mornings (`TODO.md`).
+
+Data, how the posts were read, and both runs' output: `research-data`, `lift-holds/`. Script: `research/lift_holds.py`.
