@@ -36,7 +36,8 @@ for m, g in json.loads((site / "groomed.json").read_text(encoding="utf-8")).item
     for d, x in sorted(got, key=lambda q: q[0]):
         st = st | x | {"d": d, "r": st["r"] | x["r"]}
     # the last morning a run closed now was open, so wind or patrol can be told from a run that has not opened yet; the live status.json will carry this itself
-    seen = {n: d for d in sorted(g["days"]) for n, c in zip(g["runs"], g["days"][d], strict=True) if c in "gpoh"} | st.get("seen", {})
+    # an older day's string is shorter: runs listed since are added at the end
+    seen = {n: d for d in sorted(g["days"]) for n, c in zip(g["runs"], g["days"][d], strict=False) if c in "gpoh"} | st.get("seen", {})
     st["seen"] = {n: d for n, d in seen.items() if st["r"].get(n) == "c"}
     D[m]["st"] = st
     print(m, st["d"], len(st["r"]), "runs,", len(st["seen"]), "closed ones open lately")

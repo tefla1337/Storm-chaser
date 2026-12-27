@@ -58,7 +58,7 @@ for m in data:
         pack(f"{t}.wasm", sorted(fs))
 for f in ("data.json", "status.json", "local.json", "cliffs.json", "three.min.js"):
     shutil.copy(src / f, out / f)
-for f in (*src.glob("barlow*"), *src.glob("trees*"), *src.glob("grain-*")):
+for f in (*src.glob("*-bld.json"), *src.glob("barlow*"), *src.glob("trees*"), *src.glob("grain-*")):
     shutil.copy(f, out / f.name)
 left = BUDGET - sum(f.stat().st_size for f in out.iterdir())
 lite = []  # squares where a computer gets the lighter rock too

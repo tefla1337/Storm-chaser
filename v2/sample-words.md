@@ -49,14 +49,14 @@ Nearly every member of every model has a storm here, so I trust that part. The a
 
 ## Storms (2026-12-27)
 ### 12/26 – 12/28 · Alta, Steamboat, Jackson, Snowmass, Winter Park · Christmas storm
-Light, cold snow, and the good part of it is on the ground. The last of it is falling on the Tetons early Sunday and should be done by mid-morning, with sun behind it. Alta gets a little, and Steamboat might pick up an inch in the afternoon.
+Light, cold snow, and nearly all of it is on the ground. The last of it is falling on the Tetons and should be done by early Sunday afternoon.
 
 ### 12/31 – 1/1 · Jackson, Alta, Snowmass, Steamboat · New Year's Eve storm
 Mild, dense and windy, out of the southwest. California gets most of it, and Utah and the Tetons get what makes it past the Sierra.
 
-It finally held steady overnight, but I'm still not in love with it. It's the layer you want underneath, not the one you want to ski.
+It came up an inch at Alta this morning, once NBM roughly doubled its number, but I'm still not in love with it. It's the layer you want underneath, not the one you want to ski.
 
 ### 1/2 – 1/4 · Alta, Winter Park, Steamboat, Snowmass, Jackson · January 2 storm
-The colder one, and the one I care about. At Alta the first of it, Friday night, still skis heavy. What falls during Saturday is a bit lighter, so Sunday is the better morning. Then it gives Colorado its first real storm of the new year Saturday night and Sunday. The Divide's share grew overnight.
+The colder one, and the one I care about. At Alta the first of it, Friday night, still skis heavy. What falls during Saturday is a bit lighter, so Sunday is the better morning. Colorado gets its first real storm of the new year out of it, from Saturday into Sunday night.
 
 Just about every model has it, so I trust that part. What I don't trust yet is how it leaves. If it closes off over the Desert Southwest early, it robs Alta and northern Colorado both. If that happens late, there's plenty to go around.

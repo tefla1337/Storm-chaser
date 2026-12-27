@@ -20,7 +20,8 @@ const SITES = Object.keys(MTN),
 let STORMS = [],
   SEASON = null,
   ALTA = null, // Alta's past storms, from alta.json
-  PLUME = null; // the three ensembles, once radar.json is in (farOut)
+  PLUME = null, // the three ensembles, once radar.json is in (farOut)
+  FARWORD = null; // the mornings past the end of NBM: snowier than usual, about usual or quieter than usual (far-words.json, pipeline/app_far.py)
 
 /* ---- the storms (pipeline/storms.py): our numbers that share mornings, with the update's few words for each ---- */
 function findStorms() {
@@ -148,11 +149,22 @@ function matrix() {
       return `<span class="mc odd" data-tip="${esc(tip)}">${x.wet == null ? "" : `<i style="--h:${Math.round(x.wet)}%"></i>${x.wet >= 15 ? `<small>${Math.round(x.wet)}%</small>` : ""}`}</span>`;
     return `<span class="mc ${look(x)} ${n && x.src !== "fell" ? stepOfSnow(n) : "s0"}" data-tip="${esc(tip)}">${n || x.src === "fell" ? `${g(n)}<u>"</u>` : ""}</span>`;
   };
+  /* Alta and Jackson past the end of NBM: how those mornings together compare with the usual, over each morning's inches (Aybars, Dec 27 2026) */
+  const over = (c, xs, { word }) => {
+    const say = { snowier: "Snowier than usual", "about usual": "About usual", quieter: "Quieter than usual" }[word],
+      came = { snowier: "When past runs said this, more than the usual fell about 2 times in 3. Any time, it's about 4 in 10", quieter: "When past runs said this, less than the usual fell about 5 times in 6. Any time, it's about 6 in 10" }[word],
+      tip = `<b>${esc(D.sites[c].name)}, ${md(xs[0].d)} to ${num(xs.at(-1).d)} together</b>${say}<br>Set against what the European and American ensembles usually show that far ahead at this time of year${came ? `<br>${came}` : ""}<br>The inches are the better guess at how much, but added up over a whole winter they have run as much as half too high or a third too low`;
+    return `<span class="farover" style="grid-column:span ${xs.length};--n:${xs.length}"><em data-tip="${esc(tip)}">${say.replace(/ than usual/, "<s> than usual</s>")}</em>${xs.map(cell(c)).join("")}</span>`;
+  };
   const rows = SITES.map((c) => {
     const L = line(c),
+      /* from the first morning that only the ensembles reach, to the last one the word covers */
+      open = L.findIndex((x, i) => i && x.src === "ens" && L.slice(i).every((y) => y.src === "ens" || y.src == null)), // after noon the strip runs a morning past the ensembles
+      said = open > 0 && FARWORD?.places[c]?.[L[open].d],
+      end = said ? L.filter((x) => x.d <= said.to).length : 0,
       k = L.filter((x) => x.src === "ours"),
       sum = k.reduce((t, x) => t + x.v, 0);
-    return `<a class="mr" href="#${MTN[c].slug}"><b>${c === "CLN" ? "Alta/Snowbird" : esc(D.sites[c].name)}</b><small>${sum ? `Ours: ${g(sum)}" more by ${md(k.at(-1).d)}` : k.length ? "Ours: nothing more" : "No number of ours yet"}</small></a>${L.map(cell(c)).join("")}`;
+    return `<a class="mr" href="#${MTN[c].slug}"><b>${c === "CLN" ? "Alta/Snowbird" : esc(D.sites[c].name)}</b><small>${sum ? `Ours: ${g(sum)}" more by ${md(k.at(-1).d)}` : k.length ? "Ours: nothing more" : "No number of ours yet"}</small></a>${said ? L.slice(0, open).map(cell(c)).join("") + over(c, L.slice(open, end), said) + L.slice(end).map(cell(c)).join("") : L.map(cell(c)).join("")}`;
   }).join("");
   return `<div class="matrix"><span class="mr none"></span>${braces}<span class="mr none dates"></span>${dates.map((d) => `<span class="md${weekend(d) ? " we" : ""}">${wd(d)[0]}<s>${wd(d).slice(1)}</s><b>${num(d)}</b></span>`).join("")}${rows}</div>
   <p class="mkey"><span><i class="mc ours s3">8<u>"</u></i>Our number</span><span><i class="mc theirs s3">8<u>"</u></i>Models only</span>${SITES.some((c) => line(c)[0].src === "fell") ? '<span><i class="mc fell">4<u>"</u></i>On this morning\'s report</span>' : ""}<span><i class="mc odd"><i style="--h:60%"></i></i>Share of model runs with snow or rain that day, where we have no inches. A fuller box is likelier</span></p>${whereInchesStop()}`;
@@ -1249,7 +1261,7 @@ new MutationObserver(redraw).observe(document.documentElement, { attributeFilter
 (async () => {
   try {
     const soft = (u) => getJSON(u).catch(() => null),
-      [d, f, runs, season, alta, plume, ski, known] = await Promise.all([getJSON("data/app.json").then(plainly), soft("data/flow.json"), soft("data/runs.json"), soft("season.json"), soft("alta.json"), farOut().catch(() => null), soft("skiday.json"), soft("maps/local.json")]);
+      [d, f, runs, season, alta, plume, ski, known, words] = await Promise.all([getJSON("data/app.json").then(plainly), soft("data/flow.json"), soft("data/runs.json"), soft("season.json"), soft("alta.json"), farOut().catch(() => null), soft("skiday.json"), soft("maps/local.json"), soft("data/far-words.json")]);
     SKIDAY = ski;
     KNOWN = known;
     D = LIVE = d;
@@ -1260,6 +1272,7 @@ new MutationObserver(redraw).observe(document.documentElement, { attributeFilter
     SEASON = season;
     ALTA = alta;
     PLUME = plume;
+    FARWORD = words;
     oneNumber();
     Object.assign(D.sites.SMASS, { name: "Highlands", full: "Aspen Highlands" }); // skied at Highlands, graded at Snowmass (Aybars, Dec 26 2026)
     $("#asof").textContent = `Snapshot from ${mt(D.made, { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })}`;
