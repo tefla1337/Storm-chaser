@@ -876,11 +876,11 @@ button.farsay::after { content: ""; flex: none; width: 7px; height: 7px; margin-
 .farwhy p:last-child { margin: 0; color: var(--dim); }
 .farwhy dl { display: grid; grid-template-columns: max-content 1fr; gap: 0 12px; align-items: center; margin: 2px 0 0; font-size: 15px; }
 .farwhy dt { font: 600 16px/1 var(--face); }
-.farwhy dd { margin: 0; position: relative; padding: 5px 0; }
-.farwhy dd:not(.at)::after { content: ""; position: absolute; inset: 0 auto 0 50%; border-left: 2px solid var(--ink); }
-.farwhy dd i { display: block; height: 16px; min-width: 2px; background: light-dark(#3a8ae0, #5cb8ff); border-radius: 0 3px 3px 0; }
-.farwhy .at { font-size: 13px; line-height: 1.15; color: var(--dim); padding: 3px 0 0; }
-.farwhy .at span { display: block; text-align: center; }
+.farwhy dd { margin: 0; padding: 4px 0; display: flex; align-items: center; gap: 8px; }
+.farwhy dd i { height: 18px; min-width: 2px; background: light-dark(#3a8ae0, #5cb8ff); border-radius: 0 3px 3px 0; }
+.farwhy dd.avg i { background: color-mix(in srgb, var(--ink) 34%, var(--bg)); }
+.farwhy dd b { font: 700 17px/1 var(--face); white-space: nowrap; }
+.farwhy p.small:last-child { margin: 12px 0 0; font-size: 14px; line-height: 1.35; color: var(--dim); }
 @media (max-width: 819px) {
   .farsay { gap: 5px; padding: 0 3px; min-height: 44px; }
   .farsay b { font-size: 15px; }

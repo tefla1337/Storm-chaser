@@ -155,11 +155,15 @@ function matrix() {
     const id = `far-${MTN[c].slug}`,
       say = f.say || { snowier: "Active", "about usual": "Around average", quieter: "Quiet" }[f.word],
       came = { snowier: "After this word, more than the usual fell about 2 times in 3 in past winters. Any time, it's about 4 in 10.", quieter: "After this word, less than the usual fell about 5 times in 6 in past winters. Any time, it's about 6 in 10." }[f.word],
-      why = f.why || [`Taken together, the European and American ensembles show ${{ snowier: "more snow than", "about usual": "about as much snow as", quieter: "less snow than" }[f.word]} they usually do this far out.`, came, "The inches are the better guess at how much, but added up over a whole winter they have run as much as half too high or a third too low."].filter(Boolean),
+      /* each ensemble in inches beside the average (Aybars, Dec 27 2026): at Alta and Jackson the two that the boxes above are the middle of, in Colorado its share of its own usual snow, put on the mountain's average */
+      by = f.by ? Object.entries(f.by).map(([m, v]) => [m, v * f.avg]) : PLUME.MIX.map((m) => [m, xs.reduce((t, x) => t + (PLUME.over(PLUME.runs[0], x.d, x.d), PLUME.mid(m, PLUME.runs[0], c)), 0)]),
+      inches = (v) => (v < 0.75 ? "under 1" : g(Math.round(v))) + '"',
+      why = f.why ? [f.avg ? f.why[0].replace(/^[^.]*\.\s*/, "") : f.why[0], ...f.why.slice(1)].filter(Boolean) : [came, "Inches this far out, added up over a whole winter, have run as much as two thirds too high or a third too low."].filter(Boolean), // the bars say the first sentence, in inches
       tap = (cls, style = "") => `<button type="button" class="${cls} ${f.word === "about usual" ? "" : f.word}"${style} aria-expanded="false" aria-controls="${id}"><b>${say}</b></button>`,
       span = `grid-column:span ${xs.length}`,
-      bar = ([n, v]) => `<dt>${n}</dt><dd><i style="width:${Math.min(100, v * 50)}%"></i></dd>`,
-      bars = f.by ? `<dl aria-hidden="true">${Object.entries(f.by).map(bar).join("")}<dt></dt><dd class="at"><span>usual snow<br>this far out</span></dd></dl>` : "";
+      top = Math.max(f.avg, ...by.map(([, v]) => v)),
+      bar = ([m, v], i) => `<dt>${m}</dt><dd${i ? "" : ' class="avg"'}><i style="width:${(v / top) * 78}%"></i><b>${inches(v)}</b></dd>`,
+      bars = !f.avg ? "" : `<div><dl>${[["Average", f.avg], ...by].map(bar).join("")}</dl><p class="small">Average is the last six winters at this time of year${c === "SMASS" ? ", at Snowmass's stake" : ""}. ${f.by ? "Both ensembles make far too little snow here, so each is scaled up to that average. That's rough: over a whole winter it came out as much as half too high or a quarter too low." : "The boxes above are the middle of the two ensembles."}</p></div>`;
     return [
       f.why ? tap("mc farsay", ` style="${span}"`) : `<span class="farover" style="${span};--n:${xs.length}">${tap("farsay")}${xs.map(cell(c)).join("")}</span>`,
       `<div class="farwhy" id="${id}" hidden><h3>${say}: ${esc(D.sites[c].name)}, ${md(xs[0].d)} to ${num(xs.at(-1).d)}</h3><div>${bars}<div>${why.map((t) => `<p>${esc(t)}</p>`).join("")}</div></div></div>`,
@@ -186,7 +190,7 @@ function whereInchesStop() {
     far = ["CLN", "JHRV"].filter((c) => last(c, "ens")).map((c) => last(c)).sort().at(-1);
   if (!co || !far || far <= co) return "";
   if (Object.values(FARWORD?.places || {}).some((x) => Object.values(x).some((y) => y.why)))
-    return `<p class="note"><b>Why Colorado gets a word after ${md(co)}.</b> NBM ends there, and only the European and American ensembles are left. We tried turning their snow into inches for Colorado, and a whole winter still came out as much as half too high or a quarter too low. The word asks less of them: is this run showing more or less than the same two ensembles usually do that far ahead?</p>`;
+    return `<p class="note"><b>Why Colorado gets a word after ${md(co)}.</b> NBM ends there, and only the European and American ensembles are left. They're too rough there for a number on each morning, so those mornings get one word together: is this run showing more or less than the same two ensembles usually do that far ahead? Tap it to see both beside the average.</p>`;
   return `<p class="note"><b>Why Colorado's inches stop at ${md(co)} and Alta's and Jackson's go to ${md(far)}.</b> It isn't about how sure the models are; there's no percentage they have to reach. NBM is where the inches come from when we have no number of our own, and it ends at ${md(co)}. Past that only the European and American ensembles are left, and they make far too little snow in the mountains until they're corrected to a resort's own snow stake. We've done that at Alta and Jackson and not yet in Colorado, so there you get the share of model runs instead of an amount we couldn't stand behind.</p>`;
 }
 
