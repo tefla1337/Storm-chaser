@@ -40,6 +40,8 @@ clone of only those files into a temporary folder (as obs.yml does), or a checko
     app_radar.FIT; in a run's first hours `bend` and its level instead. One ratio there fits two temperatures, and the one at the bend's top (-14.5 C) or warmer is taken: a colder storm isn't warm either way.
   - Utah's (Dec 24 2026), wherever the chart's isn't used: first morning January 1 to April 10, a middle of 5" or more a tenth higher: on rebuilt past charts
     those months' reports beat Utah's middle 6 to 6.5 times in 10 (research/backtest.md, "Why our European reads twice Utah's at Alta").
+- Our own early read (Dec 26 2026), Alta and Jackson: while branch `early` (early_ens.py) holds a newer European ensemble run than the Utah chart the figures come from, one line gives its average for these mornings beside the run 12 hours before it, both read by us and
+  both at the 15-day chart's level, so the difference is the model's change. Information only: it is no start and its inches aren't Utah's (research/PLAN.md section 56). No line without both runs.
 - A refusal prints its reason on stderr and exits 1: then there is no figure.
 """
 import argparse
@@ -90,6 +92,12 @@ def fetch(name, day, into):
         r = subprocess.run(["git", *cmd], capture_output=True, text=True)
         if r.returncode:
             raise ValueError(f"could not fetch {branch}: {(r.stderr.strip().splitlines() or ['git failed'])[-1]}")
+
+
+def fetch_early(into):
+    """Branch `early` checked out in `into`, or None: it is only information, so no answer costs nothing."""
+    url = (nr.js.git("remote", "get-url", "origin") or "").strip()
+    return into if subprocess.run(["git", "clone", "-q", "--depth", "1", "-b", "early", url, str(into)], capture_output=True).returncode == 0 else None
 
 
 def uncover(j, lines, text):
@@ -299,6 +307,33 @@ def chart_start(runs, site, first, lead, mornings, ends, now):
             "Quote Utah's families as they are; \"Long cold NW flow at Alta\" still goes first."), None
 
 
+def own_read(folder, site, ends, used):
+    """The line on our own early read of the European ensemble (header), or None. used: the start of the run the figures above come from."""
+    def amount(run):
+        j = json.loads((folder / "european" / f"{run:%Y%m%d%H}.json").read_text())
+        a, b = ((t - run).total_seconds() / 3600 / j["every_h"] for t in (ends[0], ends[-1]))
+        if a < 0 or b * j["every_h"] > j["hours"]:
+            raise ValueError("it doesn't hold these mornings")
+        each = [m[int(b)] - m[int(a)] for m in j["sum"][site]]
+        return round(sum(each) / len(each) / 10, 1), [j[k] for k in ("raised", "trim", "bend")]
+    try:
+        run = run_time(json.loads((folder / "manifest.json").read_text())["run"])
+        if run <= used:
+            return None
+        (now, made), (was, before) = amount(run), amount(run - dt.timedelta(hours=12))
+        near = dt.timedelta(hours=(made[2].get(site) or [0, 0, 0])[2])           # Alta's correction by temperature holds for a run's first hours, so it reaches 12 hours further in the new run
+        shift = near and ends[0] < run + near and ends[-1] > run + near - dt.timedelta(hours=12)
+    except (OSError, ValueError, KeyError, TypeError, IndexError):       # not there, not this site, or too short: there is simply no line
+        return None
+    if made != before:
+        return None
+    by = round(now - was, 1)
+    return (f'INFORMATION, NOT A START: our own early read of the {run:%Hz %a} {run.month}/{run.day} European ensemble averages {now:.1f}" for these mornings, against {was:.1f}" in the run 12 hours before: '
+            + (f'{"up" if by > 0 else "down"} {abs(by):.1f}"' + (f", {100 * abs(by) / was:.0f}%." if was >= 1 else ".") if by else "no change.")
+            + " Both are at the 15-day chart's level, not Utah's: use the direction and the share, not the inches."
+            + f" Part of the change can be the chart's own: its correction by temperature, for a run's first {near.total_seconds() / 3600:.0f} hours, now reaches further into these mornings." * bool(shift))
+
+
 def split_check(r, site, lead, mornings, start=None, charted=False):
     """The line that says whether the families split, and the middle when they do. lead: days from the run's date to the first morning. start: Alta's start, printed under this one; charted: it comes from the 15-day chart."""
     e, g = (r[f].get("total") for f in NAMES)
@@ -338,8 +373,8 @@ def versus(old, new):
     return f"{span(old['total'])}, now {new['total'][0] - old['total'][0]:+.1f}"
 
 
-def report(runs, site, first, last, now):
-    """The lines to print; ValueError with the reason when there is no figure."""
+def report(runs, site, first, last, now, early=None):
+    """The lines to print (early: a checkout of branch `early`, or None); ValueError with the reason when there is no figure."""
     if site not in uf.SITES:
         raise ValueError(f"no family readings for this site (only {', '.join(uf.SITES)})")
     if last < first:
@@ -385,7 +420,7 @@ def report(runs, site, first, last, now):
                 window = (first - t_used.date()).days, (last - first).days + 1
                 charted, why = chart_start(runs, site, first, *window, (ends[0], ends[-1]), now)
                 start = charted or alta_start(r, site, first, *window)
-                lines += ["  " + x for x in (split_check(r, site, *window, start, bool(charted)), start, why) if x]
+                lines += ["  " + x for x in (split_check(r, site, *window, start, bool(charted)), start, why, early and own_read(early, site, ends, t_used)) if x]
                 lines.append("  Same mornings, earlier runs:")
                 continue
             lines.append(f"    {label}: " + ", ".join(f"{n} {versus(r[f], used[f])}" for f, n in NAMES.items())
@@ -410,9 +445,11 @@ def main(argv=None, now=None):
     now = now or dt.datetime.now(dt.timezone.utc)
     try:
         with tempfile.TemporaryDirectory() as tmp:
+            runs, early = a.runs or pathlib.Path(tmp, "runs"), None
             if not a.runs and a.site in uf.SITES:
-                fetch(uf.SITES[a.site], now.astimezone(MST).date(), pathlib.Path(tmp))
-            print("\n".join(report(a.runs or pathlib.Path(tmp), a.site, a.first, a.last, now)))
+                fetch(uf.SITES[a.site], now.astimezone(MST).date(), runs)
+                early = fetch_early(pathlib.Path(tmp, "early"))
+            print("\n".join(report(runs, a.site, a.first, a.last, now, early)))
     except ValueError as e:
         print(f"no family total, {a.site} report mornings {a.first}..{a.last}: {e}", file=sys.stderr)
         return 1

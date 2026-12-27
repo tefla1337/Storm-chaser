@@ -84,6 +84,13 @@ with tempfile.TemporaryDirectory() as t:
     r["runs"]["European AI"]["2026-12-24T12:00Z"]["CLN"][0][1] = 99
     w(f"{t}/radar.json", json.dumps(r | {"single": None}))
     assert keep_snow15(f"{t}/radar.json", f"{t}/arch") == 0 and kept("european-ai/2026122412")["sum"]["CLN"][0] == [0, 12]
+    # our own early read is never kept: Open-Meteo's copy of that run comes later, and the first copy would have stayed for good
+    mine = r | {"raised": {"CLN": {"European": 3.05}}, "single": None, "runs": {"European": {"2026-12-24T12:00Z": {"CLN": [[0, 5]]}, "2026-12-24T00:00Z": {"CLN": [[0, 6]]}}}, "water": {}}
+    w(f"{t}/radar.json", json.dumps(mine | {"early": "2026-12-24T12:00Z"}))
+    assert keep_snow15(f"{t}/radar.json", f"{t}/arch") == 1 and os.listdir(f"{t}/arch/snow15/european") == ["2026122400.json"]
+    mine["runs"]["European"]["2026-12-24T12:00Z"] = {"CLN": [[0, 7]]}
+    w(f"{t}/radar.json", json.dumps(mine | {"early": None}))
+    assert keep_snow15(f"{t}/radar.json", f"{t}/arch") == 1 and kept("european/2026122412")["sum"] == {"CLN": [[0, 7]]}
     del r["raised"]["CLN"]["European AI"]                            # a factor that isn't there: an error, and nothing half written
     r["runs"]["European AI"]["2026-12-25T00:00Z"] = r["water"]["European AI"]["2026-12-25T00:00Z"] = {"CLN": [[0, 1]]}
     w(f"{t}/radar.json", json.dumps(r))

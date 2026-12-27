@@ -55,7 +55,7 @@ jobs:
         run: |
           cd main
           season=$(python3 -c "import sys, datetime as d; sys.path.insert(0, 'pipeline'); from archive_storms import season_branch; print(season_branch(d.date.today()).replace('storms-', 'runs-', 1))")
-          for b in flow research-data "$season"; do
+          for b in flow research-data "$season" early; do
             git fetch -q --depth 1 --filter=blob:none origin "+refs/heads/$b:refs/remotes/origin/$b" || echo "::warning::could not fetch $b"
           done
 
