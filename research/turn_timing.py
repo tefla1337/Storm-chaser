@@ -5,6 +5,7 @@
   python3 research/turn_timing.py count DIR     turns on each side alone, never set side by side: what the rules were sized with
   python3 research/turn_timing.py try DIR       the code on made-up forecasts (the stations' own wind, moved a known number of hours); no HRRR wind is read
   python3 research/turn_timing.py read DIR
+  python3 research/turn_timing.py after DIR     looks taken after the reading: which turns HRRR leaves out, and what its side is worth around them
 """
 import csv
 import datetime as dt
@@ -226,6 +227,38 @@ def read(folder):
     beside(xs)
 
 
+def after(folder):
+    """Descriptions, chosen after the reading. Storm days, turns with NEAR hours of run on both sides."""
+    data = load(folder)
+    xs = whole([q for q in pairs(data) if q["storm"]], True)
+    had = lambda q: q["late"] is not None and abs(q["late"]) <= NEAR  # noqa: E731
+    line = lambda x: f"{sum(map(had, x))} of {len(x)}"  # noqa: E731
+    for q in xs:
+        s, seen, fc, _, page = data[q["k"]]
+        q["t"] = start(q["day"]) + dt.timedelta(hours=q["at"] + (0.5 if s in HOURLY else 0))
+        q["ends"] = [q["t"] - H / 2 - n * H for n in range(SIDE)], [q["t"] + H / 2 + n * H for n in range(SIDE)]
+        q["mph"] = min(st.mean(seen[h][0] for h in e) for e in q["ends"])
+        run = fc[q["day"]]
+        small = by_run(turns(run, 0.01, 0), [q["day"]])[q["day"]]          # HRRR's own biggest swing the same way near then, however small or light
+        q["swing"] = max((abs(z) for b, z in small if z * q["size"] > 0 and abs(b - q["at"]) <= NEAR), default=0)
+        q["side"] = [(turn(page[q["day"]][h], seen[h][1]) <= 45, seen[h][0] >= 10) for e in q["ends"] for h in e if h in page[q["day"]]]
+    others = lambda q: len({p["k"] for p in xs if p["k"] != q["k"] and p["size"] * q["size"] > 0 and abs(p["t"] - q["t"]) <= FAR * H})  # noqa: E731
+    print("had within 3 hours, by the lighter side's measured wind: " + "; ".join(f"{a} to {b} mph {line([q for q in xs if a <= q['mph'] < b])}" for a, b in ((8, 12), (12, 18), (18, 99))))
+    print("by size: " + "; ".join(f"{a} to {b} degrees {line([q for q in xs if a <= abs(q['size']) < b])}" for a, b in ((60, 75), (75, 100), (100, 181))))
+    print("turned the same way within 6 hours at another of the six: " + "; ".join(f"{n} {line([q for q in xs if (others(q) > 0) == y])}" for n, y in (("yes", True), ("no", False))))
+    lost = [q for q in xs if not had(q)]
+    print(f"the {len(lost)} left out: HRRR's own swing the same way then, " + ", ".join(f"{a} to {b} degrees {sum(a <= q['swing'] < b for q in lost)}" for a, b in ((0, 20), (20, 40), (40, 181))))
+    for n, x in (("had", [q for q in xs if had(q)]), ("left out", lost)):
+        for m, part in (("before", slice(0, SIDE)), ("after", slice(SIDE, None))):
+            v = [a for q in x if len(q["side"]) == 2 * SIDE for a, windy in q["side"][part] if windy]
+            print(f"  {n}: the page's side right in the 3 hours {m}: {sum(v)} of {len(v)}")
+    days = {(q["k"], q["day"]) for q in pairs(data) if q["real"] and q["storm"]}
+    for n, want in (("with a turn", True), ("without", False)):
+        v = [turn(page[d][h], seen[h][1]) <= 45 for k, (_, seen, fc, storm, page) in data.items() for d in storm if ((k, d) in days) == want and not (k == "highlands" and (winter(d), start(d).month) in VANE_OFF)
+             for h in page[d] if h in seen and seen[h][0] >= 10]
+        print(f"storm days {n}: the page's side right in {sum(v) / len(v):.0%} of {len(v)} hours")
+
+
 def count(folder):
     for k, (s, seen, fc, storm, _) in load(folder).items():
         real = by_run(turns(seen, BIG, CALM), fc, 0.5 if s in HOURLY else 0)
@@ -253,4 +286,4 @@ def made_up(folder):
 
 
 if __name__ == "__main__":
-    {"count": count, "try": made_up, "read": read}[sys.argv[1]](pathlib.Path(sys.argv[2]))
+    {"count": count, "try": made_up, "read": read, "after": after}[sys.argv[1]](pathlib.Path(sys.argv[2]))
