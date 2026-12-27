@@ -138,13 +138,24 @@ reviewer checks that line first and moves a light PR to full if any line of the 
   5. Definitions and reading rules were fixed in an earlier commit than the results; cite that commit.
   6. Every scope word ("only", "at every resort", "none") is checked against every cell the run printed, not the table in view.
   7. A before-and-after claim uses the groups the rules named, or says how often chance alone makes a gap as big.
-- **Before a check, a rule or a new number is built.** Each line comes from a miss (`IMPROVE.md`, Done, Dec 27 2026):
-  1. *A check that enforces a rule* names the `DECISIONS.md` line behind it. None: ask Aybars first. A rule that depends on how often or
-     when we write waits until Aybars has settled the schedule.
-  2. *A change to what a scheduled run reads or writes* is rehearsed by a fresh worker given the task's own prompt, word for word and with no
-     hints, before its merge ask.
+- **Before a check, a rule or a new number is built (Dec 27 2026).** Each line here and in the next list comes from a miss; read them with sense, not as a form.
+  1. *A new check that stops or changes something Aybars reads* names the `DECISIONS.md` line behind it. None: ask first. A rule that
+     depends on how often or when we write waits until Aybars has settled the schedule.
+  2. *A change to what a scheduled run reads or writes:* its dry run is done by a fresh worker given the task's own prompt, word for word, no hints.
   3. *A new snow number* names the stake it stands for. Its PR shows it beside past reports from that stake, or the page says it hasn't been.
-  4. *A number a run works out by hand* (a sum, a window, a unit) is checked once against the raw data before an update quotes it.
+- **What the rules of a new test also say,** where it applies:
+  1. The exact number that would go live is scored on every group of winters, not only the one made for each.
+  2. The smallest gain worth showing Aybars, beside the range that leaves out zero.
+  3. What the files we already hold would have to show before a big download.
+  4. How a measured gap is allowed for when a test builds on one copy of a model and judges on another; or both use one copy.
+  5. For a measure moved to a new place, how often each of its checks says no there. One that hardly ever does is dropped or rebuilt first.
+  6. For new or private data, counts only before the review closes (share of active days, gaps, how long events last), with the bounds that
+     would look wrong written first.
+  7. For a record of ten winters or more, `research/record_steady.py` on it first.
+  8. For a station that grades wind direction, its months beside a neighbor's; those over 45 degrees apart are left out.
+  9. For Alta, a result under about 10% is checked on both its records, the report and the Collins stake, before it is called a lean.
+  10. For a storm-map change, the page's own words on past mornings as a second bar: a better score may never reach them (scripts: the build
+      project's shared files, `storm-map-wind/past-hours/page/`).
 
 ## Mode A: `[SC review] Claude: …` (ChatGPT's work, Claude reviews)
 - Skip if a comment beginning `[Claude review]` already names the current full head SHA.
