@@ -246,7 +246,7 @@ def score(data):
     for a, b in ((0, .85), (.85, 1.15), (1.15, 9)):
         q = (x >= a) & (x < b)
         if q.any():
-            print(f"- the matches said {a} to {b} times: {q.sum()} runs, {storms([c.day for (c, *_), k in zip(found, q) if k])} storms, start {s[q].mean():.1f}\", fell over start {y[q].sum() / s[q].sum():.2f}")
+            print(f"- the matches said {a} to {b} times, {x[q].mean():.2f} on average: {q.sum()} runs, {storms([c.day for (c, *_), k in zip(found, q) if k])} storms, start {s[q].mean():.1f}\", fell over start {y[q].sum() / s[q].sum():.2f}")
 
 
 if __name__ == "__main__":
