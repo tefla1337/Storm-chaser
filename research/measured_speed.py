@@ -6,6 +6,7 @@
   python3 research/measured_speed.py count DIR AREAS     how many nights; no arm is graded
   python3 research/measured_speed.py try DIR AREAS       the code on made-up summit stations
   python3 research/measured_speed.py read DIR AREAS      AREAS: maps/data.json of the storm-maps branch
+  python3 research/measured_speed.py after DIR AREAS     Colorado by the size of the night, these nights and section 58's; looked at after the reading, so a description
 """
 import datetime as dt
 import json
@@ -206,6 +207,20 @@ def read(folder, areas, swap=None):
         print(f"     the station's speed in hand in {sum(used) / len(used):.0%} of {len(used)} hours")
 
 
+def after(folder, areas):
+    areas, old = places(areas), taught(folder)
+    for name, hrs, learn in (("November and April", fresh(folder)["Colorado"], old), ("section 58's nights", old, None)):
+        g, n = grade(hrs, areas, learn)[0], by_night(hrs)
+        size = {q: sum(h["snow"] for h in n[q]) for q in g}
+        for label, lo, hi in (("under 3 inches", 0, 3), ("3 inches or more", 3, 999), ("6 inches or more", 6, 999), ("all", 0, 999)):
+            x = [q for q in g if lo <= size[q] < hi]
+            full, bare = [q for q in x if g[q]["loaded"]], [q for q in x if not g[q]["loaded"]]
+            up, down = (sum(g[q][a][1] > g[q][b][1] for q in x) for a, b in (("speed", "hrrr"), ("hrrr", "speed")))
+            d, _, lo90, hi90 = differ(g, x, "speed", "hrrr")
+            print(f"{name}, {label}: {len(x)} nights; loaded, right " + ", ".join(f"{a} {sum(g[q][a][1] for q in full)}" for a in ARMS) + f" of {len(full)}; false names " + ", ".join(f"{a} {sum(g[q][a][0] for q in bare)}" for a in ARMS)
+                  + f" of {len(bare)}; the speed turned {up} wrong nights right and {down} right ones wrong, {100 * d:+.1f} points ({100 * lo90:+.1f} to {100 * hi90:+.1f})")
+
+
 def count(folder, areas):
     for place, hrs in fresh(folder).items():
         n = by_night(hrs)
@@ -236,4 +251,4 @@ def made_up(folder, areas):
 
 
 if __name__ == "__main__":
-    {"count": count, "read": read, "try": made_up}[sys.argv[1]](pathlib.Path(sys.argv[2]), sys.argv[3])
+    {"after": after, "count": count, "read": read, "try": made_up}[sys.argv[1]](pathlib.Path(sys.argv[2]), sys.argv[3])
