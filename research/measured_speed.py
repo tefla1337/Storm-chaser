@@ -42,8 +42,8 @@ def season(d):
     return d.year + (d.month >= 11)
 
 
-def feed(old, new, k, by, swing):
-    """{day: [{"t", "snow", "hrrr"}]}: the maps' feed at 7 am, as measured_wind.nights() builds it."""
+def feed(old, new, k, by, swing, ended_=True):
+    """{day: [{"t", "snow", "hrrr"}]}: the maps' feed at 7 am, as measured_wind.nights() builds it. ended_: the mean of the hour's two ends; else the wind at t, for Utah's readings, which are of t to 30 minutes after."""
     a, b, wet_a, wet_b = (x.get(k + n, x[k + "-top"]) for n in ("-wind", "-top") for x in (old, new))
     out = {}
     for d in sorted({t.date() for t in a}):
@@ -56,7 +56,7 @@ def feed(old, new, k, by, swing):
         night = []
         for t in hours:
             put = lambda x: (x[0] * by, (x[1] - swing) % 360 if snow[t][2] >= WET and 203 <= x[1] <= 247 else x[1])  # noqa: B023, E731
-            night.append({"t": t, "snow": snow[t][2], "hrrr": blend([put(x) for x in (wind.get(t - H), wind[t]) if x])})
+            night.append({"t": t, "snow": snow[t][2], "hrrr": blend([put(x) for x in (wind.get(t - H) if ended_ else None, wind[t]) if x])})
         out[d] = night
     return out
 
@@ -76,7 +76,7 @@ def fresh(folder, every_zero=False, swap=None):
                 truth = {t: x for t, x in w.clean(hourly[h], every_zero).items() if t not in bad}
             else:
                 truth, mine = west.clean(even[h], every_zero), {t: (x["mph"], None) for t, x in west.clean(even[s], every_zero).items()}
-            for d, night in feed(a, b, k, by, swing).items():
+            for d, night in feed(a, b, k, by, swing, place == "Colorado").items():
                 if sum(q["snow"] for q in night) < BIG:
                     continue
                 last = night[-1]["t"]
@@ -113,7 +113,7 @@ SPEED = lambda q: q["hrrr"][0] if q["station"] is None else q["station"]  # noqa
 
 
 def raised(nights_, areas):
-    """The least factor on HRRR's speed, in steps of 0.05, that names a slope on as many of these nights as the measured speed does."""
+    """The least factor on HRRR's speed, from 1 in steps of 0.05, that names a slope on as many of these nights as the measured speed does."""
     want = sum(named(x, areas[k], SPEED) is not None for (k, _), x in nights_.items())
     for n in range(20, 60):
         if sum(named(x, areas[k], lambda q: q["hrrr"][0] * n / 20) is not None for (k, _), x in nights_.items()) >= want:  # noqa: B023
@@ -121,22 +121,25 @@ def raised(nights_, areas):
     return 3.0
 
 
-def grade(hrs, areas, taught=None):
+def grade(hrs, areas, taught=None, own=True):
     """({(mountain, day): {"loaded": the second station's wind loads an area, arm: (names one, right)}}. Right: names one that is loaded by the second station, or none when none is; the raised factors). The second station's level
-    and the raised factor come from `taught` hours, or from these hours' other winters."""
+    and the raised factor come from `taught` hours, or from these hours' other winters. own=False: the second station brought to HRRR's level, not the summit station's."""
     nights_, out = by_night(hrs), {}
-    learn = lambda x: (level(x), raised(by_night(x), areas))  # noqa: E731
+    learn = lambda x: (level(x), {k: raised(by_night([q for q in x if q[0] == k]), areas) for k in {q[0] for q in x}})  # noqa: E731
+    if not own:
+        same = lambda x: [(k, d, q | {"station": q["hrrr"][0]}) for k, d, q in x]  # noqa: E731
+        learn = lambda x: (level(same(x)), {k: raised(by_night([q for q in x if q[0] == k]), areas) for k in {q[0] for q in x}})  # noqa: E731
     fixed = learn(taught) if taught else None
     sets = {y: fixed or learn([q for q in hrs if season(q[1]) != y]) for y in {season(d) for _, d in nights_}}
     for (k, d), x in nights_.items():
         lev, up = sets[season(d)]
         true = scores(mix(x, lambda q: (q["was"][0] * lev[k], q["was"][1])), areas[k])  # noqa: B023
         got = {"loaded": max(true) >= LOADED}
-        for arm, mph in (("hrrr", lambda q: q["hrrr"][0]), ("speed", SPEED), ("strong", lambda q: q["hrrr"][0] * up)):  # noqa: B023
+        for arm, mph in (("hrrr", lambda q: q["hrrr"][0]), ("speed", SPEED), ("strong", lambda q: q["hrrr"][0] * up[k])):  # noqa: B023
             i = named(x, areas[k], mph)
             got[arm] = i is not None, (i is None) != got["loaded"] and (i is None or true[i] >= LOADED)
         out[k, d] = got
-    return out, sorted({v[1] for v in sets.values()})
+    return out, sets
 
 
 def rate(g, keys, arm, n=1):
@@ -176,21 +179,25 @@ def places(areas):
     return {k: a[v[4]]["areas"] for k, v in (COLORADO | UTAH).items()}
 
 
-def taught(folder):
-    """The winters already read, for Colorado's levels and raised factor."""
-    return [(k, d, q | {"station": q["speed only"][0] if q["speed only"] != q["hrrr"] else None}) for k, d, q in graded(storms(folder)[0])]
+def taught(folder, every_zero=False):
+    """The winters already read, for Colorado's levels and raised factors."""
+    return [(k, d, q | {"station": q["speed only"][0] if q["speed only"] != q["hrrr"] else None}) for k, d, q in graded(storms(folder, every_zero)[0])]
 
 
 def read(folder, areas, swap=None):
-    areas, old = places(areas), taught(folder)
-    first, again = fresh(folder, swap=swap), fresh(folder, True, swap)
+    areas, quiet = places(areas), lambda *_: None
+    first, again, old, old0 = fresh(folder, swap=swap), fresh(folder, True, swap), taught(folder), taught(folder, True)
     for place in first:
-        g, ups = grade(first[place], areas, old if place == "Colorado" else None)
-        print(f"{place}: {len(g)} storm nights, {len(spells({d for _, d in g}))} spells; HRRR raised by {', '.join(map(str, ups))}")
+        here = place == "Colorado"
+        g, sets = grade(first[place], areas, old if here else None)
+        print(f"{place}: {len(g)} storm nights, {len(spells({d for _, d in g}))} spells; HRRR raised by " + ", ".join(f"{k} {'/'.join(map(str, sorted({v[1][k] for v in sets.values()})))}" for k in (COLORADO if here else UTAH)))
         a = judge(g)
-        b = judge(grade(again[place], areas, old if place == "Colorado" else None)[0], lambda *_: None)
+        b = judge(grade(again[place], areas, old0 if here else None)[0], quiet)
         print("  the same with every 0 dropped" if a == b else f"  NOT the same with every 0 dropped ({b}): Not settled")
-        for name, f in [(k, lambda q, k=k: q[0] == k) for k in (COLORADO if place == "Colorado" else UTAH)] + [(f"month {m}", lambda q, m=m: q[1].month == m) for m in sorted({d.month for _, d in g})] + [
+        print("  beside, the second station brought to HRRR's level:")
+        judge(grade(first[place], areas, old if here else None, False)[0])
+        print("  beside, each:")
+        for name, f in [(k, lambda q, k=k: q[0] == k) for k in (COLORADO if here else UTAH)] + [(f"month {m}", lambda q, m=m: q[1].month == m) for m in sorted({d.month for _, d in g})] + [
                 (str(y), lambda q, y=y: season(q[1]) == y) for y in sorted({season(d) for _, d in g})]:
             x = [q for q in g if f(q)]
             full, bare = [q for q in x if g[q]["loaded"]], [q for q in x if not g[q]["loaded"]]
@@ -217,7 +224,7 @@ def made_up(folder, areas):
             for k, (s, h, by, swing, _) in hills.items():
                 if k == "snowbird":
                     continue                                                      # its two stations are Alta's two
-                for night in feed(a, b, k, by, swing).values():
+                for night in feed(a, b, k, by, swing, hills is COLORADO).values():
                     true, own = (2 ** rng.gauss(0, 0.7) for _ in range(2))
                     for q in night:
                         for i in (s, h):

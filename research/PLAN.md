@@ -4224,12 +4224,12 @@ Utah's amounts come through `fam_total.read_run`, checks and covered lines inclu
 
 **What it can't say.** Three second stations stand about a mile from the summit's and may share a local wind that farther slopes don't, which helps the station. The second stations have their own terrain, and three of the five stand lower. Copper's and A-Basin's stand on another mountain, which counts against the station, not for it. Both stations of a pair can ice together. Snow is HRRR's in every arm, so a storm it missed isn't here. Where the wind puts the snow is the terrain rule's claim. Alta, Snowbird and Jackson were read every second hour and aren't here. To run it live, the page would have to keep 30 days of its own past wind for the vane check. Read once. **Built in** `research/measured_wind.py` and `research/storm_night_pull.py`.
 
-## 59. After a storm, does the wind speed measured on top find loaded slopes that HRRR's speed misses? (rules fixed Dec 26 2026, before any of these nights was graded)
+## 59. After a storm, does the wind speed measured on top find loaded slopes that HRRR's speed misses? (rules fixed Dec 26 2026, revised the same day after review, before any of these nights was graded)
 **Why.** §58 found no use for the station's side. A look after that reading found its *speed*, with HRRR's side kept, naming a loaded slope on 38 more of 477 storm nights, and no more false ones. That lead came from looking, so it gets one try on nights §58 never touched. **Gate:** whether the storm maps name a side to ski first or say "no side stands out" on the morning after a storm.
 
 **The nights**
-- **Colorado:** the Novembers and Aprils of 2021 to 2026 (to April 2026) at §58's five mountains and second stations: 220 storm nights in 44 spells, 130 of them loaded by the second station's wind (counted with §58's levels, no arm graded).
-- **Utah:** Alta and Snowbird, December to March, six winters. Mt Baldy's speed is graded at Hidden Peak and the other way round: 282 nights, two a storm, in 73 spells, about 9 in 10 loaded. Read every second hour, so ice is two 0s or three alike in a row (§55's rule, which here sees later hours too). The page's Alta speed is the University of Utah's where that is in; here it is HRRR's.
+- **Colorado:** the Novembers and Aprils of 2021 to 2026 (to April 2026) at §58's five mountains and second stations: 220 storm nights in 44 spells, 131 of them, in 40, loaded by the second station's wind (counted with §58's levels, no arm graded).
+- **Utah:** Alta and Snowbird, December to March, six winters. Mt Baldy's speed is graded at Hidden Peak and the other way round: 282 nights, two a storm, in 73 spells, about 9 in 10 loaded. Read every second hour, so ice is two 0s or three alike in a row (§55's rule, which here sees later hours too). These readings are of the half hour after the hour, so HRRR's wind there is the one at the hour, not the mean of two ends. The page's Alta speed is the University of Utah's where that is in; here it is HRRR's.
 Steamboat has no second station, and Jackson's second one has a vane 120 degrees off.
 
 **Already seen, so not blind.** §53 read HRRR's southwest side at Copper in these Novembers and Aprils, §55 HRRR against both Utah stations by hour. No first pick was made, and no second station read, on any of these nights.
@@ -4237,8 +4237,8 @@ Steamboat has no second station, and Jackson's second one has a vane 120 degrees
 **The record.** §58's: the feed as it stands at 7 am, nights with 1"+ of its snow, hours with 0.02"+, two of them or more at the second station; hours that ended; the maps' scores and blend; a loaded area is 0.15+. All arms use HRRR's side:
 - *hrrr:* its speed.
 - *speed:* the station's where in hand, else *hrrr*'s. Iced and missing as in §58, the last hour never in. No vane is read, so no vane check is needed.
-- *strong:* HRRR's speed times one factor, the least (steps of 0.05) that names a slope on as many nights as *speed* does. It needs no station, so if it does as well there is no reason to use one.
-In Colorado the factor and the second stations' levels come from §58's winters, in Utah from the other winters.
+- *strong:* HRRR's speed times one factor a mountain, the least (from 1, steps of 0.05) that names a slope on as many nights as *speed* does. It needs no station, so if it does as well there is no reason to use one.
+In Colorado the factors and the second stations' levels come from §58's winters, in Utah from the other winters.
 
 **A night is right** if the arm's most loaded area is a loaded one by the second station's wind, or if it names none when that wind loads none.
 
@@ -4246,15 +4246,15 @@ In Colorado the factor and the second stations' levels come from §58's winters,
 - *No use:* the high end of *speed* less *hrrr* is under 5 points.
 - *Finds them:* 5 points more or better, more in 90% of redraws, **and** on nights it loads none *speed* names a slope no more than 5 points oftener than *hrrr*, **and** over all nights it is right on no fewer than *strong*.
 - *Louder, not better:* the first but not both of the others. *Not settled:* anything else.
-Under 100 loaded nights or 25 spells: "Too few". Dropping every 0 must give the same, else "Not settled". By redraws of §58's nights, Colorado's 130 pass the first bar 9 times in 10 if the gain is as large as it looked, 2 in 10 if half, and 1 in 10 if there is none. Utah has little room: HRRR may already name a slope on nearly every loaded night, and then the answer is "No use" for finding more, whatever else the speed does.
+Under 100 loaded nights or 25 spells: "Too few". Dropping every 0, in what is learned too, must give the same, else "Not settled". By redraws of §58's nights, Colorado's nights pass the first bar about 9 times in 10 if the gain is as large as it looked, 2 or 3 in 10 if half, and under 1 in 10 if there is none. Utah has little room: HRRR may already name a slope on nearly every loaded night, and then the answer is "No use" for finding more, whatever else the speed does.
 
 **What would lead to what.** Every change waits for Aybars's yes.
 - *Finds them:* the measured speed, for hours already past, is put forward for that state's maps, with a before and after of a real storm. Steamboat and Jackson would be offered as untested.
 - *Anything else:* nothing changes and the lead is dropped from `IMPROVE.md`. *Not settled* gets no third try on past nights.
 
-**Printed beside, deciding nothing:** each mountain, month and season; how often the station's speed was in hand.
+**Printed beside, deciding nothing:** each mountain, month and season; how often the station's speed was in hand; the same with the second station brought to HRRR's level.
 
-**What it can't say.** November and April storms are warmer and windier than midwinter's, though the lead was a midwinter one. The rest is §58's: second stations have their own terrain, snow is HRRR's, and where the wind puts it is the terrain rule's claim. Read once. **Built in** `research/measured_speed.py`; the fresh months by `research/storm_night_pull.py`.
+**What it can't say.** November and April storms are warmer and windier than midwinter's, though the lead was a midwinter one. Utah lacks a reading for about 1 in 20 of the snowy hours, since its hours were fetched by one run's snow. The rest is §58's: second stations have their own terrain, snow is HRRR's, and where the wind puts it is the terrain rule's claim. Read once. **Built in** `research/measured_speed.py`; the fresh months by `research/storm_night_pull.py`.
 
 ## Order
 1. Done Dec 15: the archive probe; the Rendezvous Bowl record; the first extraction sample (result and next
