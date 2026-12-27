@@ -4555,6 +4555,53 @@ So a swing in what falls from winter to winter, which is what spoiled the inches
 **Read Dec 27 2026, once** (24c6bfa): "The words mean something", "Holds from winter to winter", and "Say it" at all five (`research/backtest.md`, "Colorado past the end of NBM in words").
 **Built in** `research/far_words.py` (`counts`, `tries`; `gauges` and `score` refuse without `--reviewed`). Tests: `pipeline/test_far_words.py`, invented data. Forecasts: `colorado-chart/` on `research-data`. **Order of work:** rules and code reviewed on a different model; the gauges; the reports, once; the reading in `research/backtest.md`, checked; one PR.
 
+## 69. Past day 10 at Alta and Jackson, do the inches run off by whole winters, and do the words hold up better? (rules fixed Dec 27 2026, before any word was set beside a report there)
+**Why.** Aybars, Dec 27, on Colorado's inches ten to fourteen mornings out coming to 1.36 to 1.53 times what fell in 2025-26: "That overshoot seems significant and a thing we should look into figuring out", then "What use is a correction if it just creates (significant?) error in a new direction. Idk just want to be careful while pragmatic thag this isn't precise". §67 then found that three words hold there. The redesign still gives Alta and Jackson inches on each of those mornings, from the same two ensembles. Taking the question there was Claude's idea, not his. **Gate:** what the redesign says on those mornings at Alta and Jackson: inches, as now, or §67's word for the stretch. The live app's 15-day chart isn't in question. How the app reads waits for his yes.
+
+**Seen before the rules were fixed.** These six winters have been read at both places for §§21, 41, 42, 45 and 46, so **this is not a fresh proof.** Known: over all six winters the inches past day 9 came to 0.96 (Alta) and 0.97 (Jackson) of what fell; over the *whole run* one winter ran from 0.76 (2022-23) to 1.57 (2025-26) at Alta and 0.79 to 1.29 at Jackson; three-day water 9 to 13 days out missed by 14 to 23% less than the usual at Alta, 11 to 18% at Jackson. So the inches are likely to swing here too; by how much on these mornings, and whether the words escape it, is the question. **Not seen:** a winter's level on mornings 10 to 14, or any word, beside a report.
+
+**The word** is §67's, unchanged: the 00z run's average snow on mornings 10 to 14, each ensemble over its own usual that far ahead at that time of year (other winters' runs, 30 days either side), the two shares averaged; 1.25 or more "snowier than usual", 0.75 or less "quieter than usual", between them "about usual"; runs of Nov 24 to Mar 23.
+**The inches** are the redesign's (`v2/pages.js`, `line()`): the plain average of the two ensembles' averages, with the app's own factors made without the winter being read (§41's water factors, Alta's 10% off, §45's step up at Jackson), added up over the same five mornings of the same runs.
+**What fell:** Alta's Collins stake, 4 am to 4 am MST; Rendezvous Bowl's, 11 am to 11 am. A run counts when all five mornings have a report. The usual is §67's: what those dates brought in the other five winters, 30 days either side.
+
+**A fault taken out first** (forecasts only). `our-start/far/` gave the American ensemble the wrong ground past hour 240 (§66). At Alta its snow ratio steps down by 1% on morning 10 and 4 to 5% on 11 to 14, so those mornings are lifted by just that much. At Jackson it moves by under 0.5%, as the European does at both, so the same lift does next to nothing there. The app doesn't have the fault.
+
+**The readings, each place on its own**
+
+| | What | Words |
+|---|---|---|
+| **1. Do the inches run off by whole winters?** | Each winter's inches over what fell. A winter is off under 0.75 or over 1.25: §67's own lines, far enough to turn an ordinary stretch into another word | "Hold": no winter off. "One winter off". "Run off by whole winters": two or more |
+| **2. Do the words hold?** | §67's readings: snow after "snowier" over snow after "quieter", each as a share of the usual, each winter's own level taken out first. Colorado's five carried the proof together; here each place needs its own 95% range | "Hold": 1.5 times or more, the whole 95% range above 1, as it fell more than the usual after "snowier" and less after "quieter" with "about usual" between, and above 1 in at least five of the six winters. "Mean something, but not steady": all but the last. Else "Not shown to mean anything" |
+| **3. Which held up better?** | Winters each was right on its own terms, as it fell, no level taken out. The inches: within a quarter of what fell. The words: more than the usual after "snowier" and less after "quieter" (a winter that said only one is judged on that one) | "The words hold up better": right in two or more winters more, and 2 says "Hold". "The inches hold up better": the same the other way. Else "No difference shown" |
+
+Reading 3 is there because reading 2 forgives a winter's level and reading 1 doesn't. "Snowier than usual" is wrong too when a whole dry winter brings less than usual after it.
+
+**What it leads to**
+
+| The words | The inches | Then |
+|---|---|---|
+| Hold | "Run off by whole winters", or 3 says the words hold up better | A card for Aybars, the word in place of the inches recommended |
+| Hold | "One winter off", no difference shown | The same card, keeping the inches recommended |
+| Hold | "Hold", or 3 says the inches hold up better | The inches stay and nothing is asked |
+| Anything else | any | The inches stay, no word is offered, and the note under them can say how far off a whole winter has been |
+
+A card says what would be lost: the last comparison below.
+
+**Beside, no reading.** The inches over what fell two and three mornings out, winter by winter (are they off close in too, which would be the factor or the snow ratio, or only far out?). How much more snow the inches showed for a winter 10% snowier than another. And on the five mornings' total, the squared miss against expecting the usual of (a) the inches, (b) the word turned back into inches (the usual for the dates times what fell after that word in the other five winters), and (a) against (b): **if the inches beat the word there with the whole 95% range above 0, dropping them loses something real, and the card says so.**
+
+**What it can see** (`counts`, `tries`). 711 runs at Alta and 712 at Jackson get a word: "snowier" 32 and 31%, "quieter" 33 and 28%. From one day's run to the next it changes about a quarter of the time. Sixty tries on invented reports (one member of the run ten days before, at the app's level):
+
+| If the forecasts | Words "Hold", Alta / Jackson | Inches "Run off", "One winter off" | Which held up better: words / inches / no difference |
+|---|---|---|---|
+| are as good as they say | 60 / 60 | Alta 11, 22; Jackson 4, 20 | Alta 6 / 3 / 51; Jackson 1 / 4 / 55 |
+| the same, each winter set 40% high to 40% low at random | 60 / 60 | Alta 50, 9; Jackson 41, 13 | Alta 22 / 0 / 38; Jackson 17 / 0 / 43 |
+| know only the time of year | 0 / 0 | Alta 32, 24; Jackson 15, 26 | Alta 0 / 47 / 13; Jackson 0 / 57 / 3 |
+
+So the words are not said when they mean nothing. One winter off is common even when nothing is wrong (a third of tries), so it doesn't carry a change by itself. And reading 3 is weak: when winters really swing the words come out clearly better only about one time in three, because a bad enough winter spoils them too.
+
+**Weak spots.** Used data, as said. Six winters are six counts. Two places that share storms are not two confirmations. The factors were chosen on these winters, though each is read without its own. Alta's snow after 2020 caught 7% more an inch of water than before, Jackson's 8% (§46). The European's usual comes from two winters when it is read and three when it is used, and its model changed in May 2026: this fall its water over the American's, days 9 to 13, is 9% above the last three falls' at Alta and 3% below at Jackson, both inside §67's line of 10%, so its usual stays. The European AI isn't tested. 00z runs; one word for five mornings, where the redesign's stretch past NBM starts on morning 10 or 11.
+**Built in** `research/far_utah_wyoming.py`: `counts`, `tries` (no report opened beside a forecast), `score`, which refuses without `--reviewed`. Tests: `pipeline/test_far_utah_wyoming.py`, invented data. **Order of work:** rules and code reviewed on a different model; one run; the reading in `research/backtest.md`, checked; one PR.
+
 ## Order
 1. Done Dec 15: the archive probe; the Rendezvous Bowl record; the first extraction sample (result and next
    step on `research-data`, `extraction-sample/RESULT.md`); the Hours fill, which mostly failed
