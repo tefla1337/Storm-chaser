@@ -1,0 +1,115 @@
+FXUS02 KWBC 270807
+PMDEPD
+
+Extended Forecast Discussion
+NWS Weather Prediction Center College Park MD
+307 AM EST Sun Dec 27 2026
+
+Valid 12Z Wed Dec 30 2026 - 12Z Sun Jan 03 2027
+
+
+...Powerful Nor'easter exiting coastal New England Tuesday offers 
+lingering high winds/waves and wrap-back and Lake Effect snows...
+
+..Major multi-day Excessive Rainfall/Flooding and Heavy Mountain 
+Snow/Wind event focus to shift gradually southward and inland from
+the West Coast/California to the Great Basin/Southwest this week...
+
+
+...Overview and Guidance/Predictability Assessment...
+
+Deep, amplified troughing in the East Pacific will trigger a
+significant atmospheric river event over the West Coast and 
+interior beginning on Tuesday. Heavy to excessive rain, heavy
+mountain snow and high winds are expected from this system. The 
+AiGFS and AiGEFS cluster well with the evolution of the mid-level
+trough. The day 3 blend is focused mostly on the departing upper
+trough as it moves from the Northeast and into the Canadian
+maritime. Most of the available guidance comes into good agreement
+regarding the Western trough as it moves through the interior West
+and into the Plains next weekend.
+
+
+...Weather/Hazards Highlights...
+
+The medium range period kicks off this Wednesday with an ongoing
+atmospheric river event in the West. Heavy rainfall is expected to
+gradually spread down the West Coast between Wednesday and Friday.
+Moderate risks (at least 40% chance) of excessive rainfall are in 
+effect for portions of the Central/Southern California coast and 
+Sierra Nevada foothills on Wednesday and Thursday. Urban areas and 
+burn scars will be especially susceptible to flash flooding. 
+Mudslides/landslides are also possible. There'll be enough warm air
+involved with this system to confine the heaviest snowfall to the 
+higher elevations of the Sierra Nevada and Northern Rockies, where 
+moderate to major impacts are likely. Strong winds may also 
+contribute to travel delays and damaged infrastructure. 
+
+The heavy rain threat shifts into Southern California and the 
+Southwest by Friday. The surface wave redevelops into a dynamic and
+sprawling mid-latitude cyclone in the lee of the Southern Rockies,
+expanding the heavy rain and wind potential into the Plains on 
+Saturday. Temperatures drop below average over the West later this
+week as the upper trough pushes through the region. Elsewhere, lake
+effect snow, high winds/waves linger on the backside of this early
+week Nor'easter.
+
+
+Kebede
+
+
+Additional 3-7 Day Hazard information can be found on the WPC 
+medium range hazards outlook chart at: 
+https://www.wpc.ncep.noaa.gov/threats/threats.php
+
+WPC medium range 500mb heights, surface systems, weather grids, 
+quantitative precipitation forecast, excessive rainfall outlook, 
+winter weather outlook probabilities, heat indices and Key Messages
+are at:
+
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst500_wbg.gif 
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst_wbg_conus.gif 
+https://www.wpc.ncep.noaa.gov/5km_grids/5km_gridsbody.html 
+https://www.wpc.ncep.noaa.gov/qpf/day4-7.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ero 
+https://www.wpc.ncep.noaa.gov/wwd/pwpf_d47/pwpf_medr.php?day=4 
+https://www.wpc.ncep.noaa.gov/heat_index.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ovw
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+$$
