@@ -740,6 +740,18 @@ html.on-map #main { padding: 0; margin: 0; max-width: none; }
 .a-hours .hr p { margin: 4px 0 0; font-size: 16px; }
 .a-hours .hr .chip { flex: none; margin: 0; }
 .a-sun.a-hours { border: 0; margin-top: 8px; }
+.a-date { display: flex; align-items: center; gap: 10px; margin: 0 0 8px; font: 600 16px/1.3 var(--face); }
+.a-date input[type="date"] { width: auto; min-height: 44px; padding: 6px 10px; border: 1.5px solid var(--line); border-radius: 5px; background: var(--bg); color: var(--ink); font: 500 17px/1.2 var(--face); }
+.a-tool { margin: 16px 0 4px; }
+.a-tool .btn { margin: 0; }
+.a-tool .big { margin: 12px 0 8px; }
+.a-side1 { display: block; max-width: 100%; height: auto; margin: 0 0 8px; background: var(--panel); border-radius: 3px; }
+.a-side1 path { fill: light-dark(#cfe0f2, #38516e); stroke: light-dark(#1d3557, #b9d2ee); stroke-width: 1.5; }
+.a-side1 circle { fill: #ffd400; stroke: #111; }
+.a-runsun svg { display: block; width: 100%; height: 44px; margin-top: 8px; background: var(--panel); border-radius: 3px; }
+.a-runsun rect { fill: light-dark(#f2a900, #d9a72c); }
+.a-runsun .ticks { position: relative; height: 20px; font: 500 14px/1.4 var(--face); color: var(--dim); }
+.a-runsun .ticks span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
 .a-sun input { width: 100%; margin: 0; }
 .a-sun .ticks { margin-inline: 8px; }
 .a-sun .ticks span:first-child { transform: translateX(-9px); }
@@ -814,9 +826,3 @@ html.on-map #main { padding: 0; margin: 0; max-width: none; }
 .still .a-map .small { margin: 6px 0 12px; }
 .still .a-side { height: auto; margin: 0; border-radius: 0; overflow: visible; padding-bottom: 32px; }
 @media (prefers-reduced-motion: reduce) { .a-side, .a-map .poster { transition: none; } }
-.prop td { vertical-align: top; }
-.prop td:first-child { min-width: 170px; }
-.prop td:nth-child(2) { min-width: 180px; }
-.p-pic { display: block; margin-top: 22px; }
-.p-pic img { display: block; width: 100%; height: auto; border-radius: 6px; }
-@media (min-width: 1000px) { .band.head:has(.p-pic) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 0 44px; align-content: center; } .band.head:has(.p-pic) > :not(.p-pic) { grid-column: 1; } .band.head .p-pic { grid-area: 1 / 2 / 4 / 3; margin: 0; } }

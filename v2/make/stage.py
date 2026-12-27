@@ -1,6 +1,6 @@
 """Make v2's copy of the storm map's page: python3 v2/make/stage.py MAPS OUT   (MAPS: folder `maps/` of branch `storm-maps`; OUT: the file to write, beside MAPS' files)
 
-The page itself isn't ours to change, so nothing is edited by hand here: this puts a few rules and stage.js into a copy of its index.html. If a line it looks for has changed, it stops."""
+The page itself isn't ours to change, so nothing is edited by hand here: this puts a few rules, sundate.js, measure.js and stage.js into a copy of its index.html. If a line it looks for has changed, it stops."""
 import pathlib
 import sys
 
@@ -36,12 +36,28 @@ put(".then(SPOT.arrived)", "")
 put("px(b.c,200)", "px(b.c.map((v,i)=>v*.55+[150,195,255][i]*.45|0),120)")
 put("edge=px([20,40,60],150)", "edge=px([20,40,60],60)")
 put("const RAMP=[[0,'#fff6c8'],[1,'#d5ea94'],[2,'#86d29a'],[3,'#40c4c6'],[4,'#3d9fec'],[5,'#2f64d8'],[6,'#4b37b4'],[8,'#7f249e'],[11,'#b8187e'],[15,'#dc2f4f'],[22,'#ff8a3c']]", "const RAMP=[[0,'#f3f9fd'],[2,'#c5e1f6'],[4.5,'#84c1f0'],[8,'#3a8ae0'],[12,'#1d2f86'],[17,'#861a9c'],[22,'#ff5a92']]")
+# the plan is only for what the resort has open: closed runs are left out of an area, and an area with nothing open is left out of the plan (stage.js says which)
+put("const k=picked(R),top=", "if(shut(R,a))return null;const k=picked(R),top=")
+put("all=a.r.map(n=>rows(R).get(n)).filter(Boolean),q=", "all0=a.r.map(n=>rows(R).get(n)).filter(Boolean),all=all0.filter(r=>R.st?.r[r[0]]!='c'),q=")
+put("if(q.length==all.length)return{...a,q};", "if(q.length==all0.length)return{...a,q};")
+put("function through(R,a){", "const shut=(R,a)=>!!R.st&&a.r.some(n=>R.st.r[n]=='c')&&!a.r.some(n=>'gpoh'.includes(R.st.r[n]||'?'));\nfunction through(R,a){")
+# Scout's own: the sun on any date (sundate.js) as one more color layer over an evenly lit mountain, and measuring a drop (measure.js)
+put("const lk=o=>", "let SUNDATE={on:0},MEASURE={on:0,draw(){}};const lk=o=>o.c==6?{['x'+SUNDATE.key]:1}:")
+put("function layCv(k){", "function layCv(k){if(k[0]=='x')return SUNDATE.canvas(k.slice(1));")
+put("const litNow=()=>{", "const litNow=()=>{if(SUNDATE.on)return'lit-cloud';")
+put("S=o=>o.c==1&&o.hr?", "S=o=>o.c==6?SUNDATE.az:o.c==1&&o.hr?")
+put("vec2 pv=vec2(pu.x,1.-pu.y);bool fine=po>0.", "if(lk.w>1.5){/*CD*/gl_FragColor=vec4(wp,1.);return;}vec2 pv=vec2(pu.x,1.-pu.y);bool fine=po>0.")
+of = "fragmentShader:mat.full.replace(" if "fragmentShader:mat.full.replace(" in h else "fragmentShader:mat.fragmentShader.replace("  # the sharper page keeps the whole text apart
+put(of + "/\\/\\*C1", of + "'/*CD*/','if(texture2D(ct,pu).r<.03)discard;').replace(/\\/\\*C1")
+put("dn=null;if(d>6)return;", "dn=null;if(d>6)return;if(MEASURE.on){MEASURE.tap(p);return}")
+# far away a run's ribbon on the finer squares fades to about what the painted lines beside it look like, or the squares show as a patch of heavy lines
+put("fd=smoothstep(1.5,6.,L);", "fd=smoothstep(1.5,6.,L)*mix(1.,.4,smoothstep(2000.,4500.,L)*(1.-cs));")
 tail = "</script>"
 i = h.index("async function getBD()")
 j = h.index(tail, i)
 if h[:j].rstrip()[-1] != "}":
     sys.exit("the map's script no longer ends in a block")
 k = h[:j].rstrip().rindex("}")
-h = h[:k] + "\n" + (HERE / "stage.js").read_text(encoding="utf-8") + h[k:]
+h = h[:k] + "\n" + "\n".join((HERE / f).read_text(encoding="utf-8") for f in ("sundate.js", "measure.js", "stage.js")) + h[k:]
 out.write_text(h, encoding="utf-8")
 print(out, len(h) // 1000, "kB")

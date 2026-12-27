@@ -102,9 +102,31 @@ const STAGE = (() => {
 
   /* Scout: the bare mountain, so the rock and snow show as they are, unless the page asks for steepness (2) or sun (1) */
   const LY0 = LY;
-  let color = 4,
-    sunHour = 0;
-  LY = (i = HX) => (view_ == "scout" ? { ...st, c: color, hr: sunHour } : LY0(i));
+  let color = 4;
+  LY = (i = HX) => (view_ == "scout" ? { ...st, c: color == 1 ? 6 : color, hr: 0 } : LY0(i));
+  const comp0 = comp;
+  comp = () => (comp0(), MEASURE.draw());
+  /* The sun on a date: a moment is drawn at once, so it follows the slider; a whole day takes about a second to add up, and its picture then stays */
+  let sunDay = null;
+  async function shine() {
+    const on = +(view_ == "scout" && color == 1);
+    if (on != SUNDATE.on) {
+      SUNDATE.on = on;
+      relight();
+    }
+    if (!on || !sunDay || !M) return;
+    const key = `${sunDay.d}@${sunDay.t ?? "day"}`;
+    if (sunDay.t == null) {
+      up({ sunning: 1 });
+      if (!(await SUNDATE.whole(sunDay.d))) return;
+      if (!sunDay || sunDay.t != null || `${sunDay.d}@day` != key) return;
+    }
+    SUNDATE.key = key;
+    for (const [k, x] of TX) if (k[0] == "x" && k != "x" + key) x.dispose(), TX.delete(k); // one picture at a time is enough
+    fade++;
+    setLay(lk(LY()));
+    up({ sunning: 0 });
+  }
 
   /* What is picked on the map goes to the page, which prints it: a run, a whole area, or a known spot */
   const paint0 = paint,
@@ -117,7 +139,18 @@ const STAGE = (() => {
       key = M && names.length == 1 ? st.m + names[0] : "";
     if (key != told) {
       told = key;
-      if (key) up({ run: runCard(sel[0]) });
+      if (key) {
+        const c = runCard(sel[0]),
+          again = (n) =>
+            setTimeout(() => {
+              if (told != key || !sel) return;
+              const d = runCard(sel[0]);
+              if (d.cliff > c.cliff) up({ run: Object.assign(c, d) });
+              if (n) again(n - 1);
+            }, 2500);
+        up({ run: c });
+        if (typeof LINES != "undefined" && LINES.worst && !c.zone) again(4);
+      }
     }
     return r;
   };
@@ -137,7 +170,7 @@ const STAGE = (() => {
       zone = M.zs.some((z) => z.i == i) && !M.ln[i].length,
       all = R.runs.flatMap((q, j) => (q[0] == r[0] ? [j] : [])),
       row = rows(R).get(r[0]),
-      sun = row?.[4]?.[3]?.[st.mo];
+      sun = zone ? null : SUNDATE.run(all.flatMap((j) => M.pts[j]), (view_ == "scout" && sunDay?.d) || st.f || sunDay?.d || new Date().toISOString().slice(0, 10));
     let hi = -1e9,
       lo = 1e9,
       steep = 0;
@@ -185,8 +218,10 @@ const STAGE = (() => {
       });
       return best;
     };
+    /* the sharper page draws a line red where it goes over a cliff; it can tell once the fine ground there has loaded */
+    const cliff = zone || typeof LINES == "undefined" || !LINES.worst ? 0 : Math.max(0, ...all.map(LINES.worst));
     const len = zone || S5.length > 12 ? 0 : reach(null, new Set());
-    return { n: r[0], zone, mark: r[2] ? r[2].map((l) => `${MK[l]} ${lvn(l)}`).join(", ") : "", osm: !!r[3], st: R.st?.r[r[0]] || "", when: R.st ? when(R) : "", top: Math.round((hi * FT) / 10) * 10, foot: Math.round((lo * FT) / 10) * 10, len: len ? len * FT : null, steep: zone || !steep ? null : Math.round(steep), sun: sun ? (sun[1] ? `${clk(sun[1])} to ${clk(sun[2])}` : "none") : null, mon: MOL[st.mo] };
+    return { n: r[0], zone, mark: r[2] ? r[2].map((l) => `${MK[l]} ${lvn(l)}`).join(", ") : "", osm: !!r[3], st: R.st?.r[r[0]] || "", when: R.st ? when(R) : "", top: Math.round((hi * FT) / 10) * 10, foot: Math.round((lo * FT) / 10) * 10, len: len ? len * FT : null, steep: zone || !steep ? null : Math.round(steep), sun, cliff };
   }
 
   /* the words are the page's to print, so here this only fetches what the view needs */
@@ -222,6 +257,8 @@ const STAGE = (() => {
             say: $("sum").textContent,
             care: PL.care || "",
             first: trees(),
+            shut: mine(M.R).flatMap((a) => (shut(M.R, a) ? [{ i: M.R.areas.indexOf(a), n: short(a.n) }] : [])),
+            list: M.R.st?.d || null,
             forecast: X ? $("fsay").textContent : "",
             groups: PL.g.map((g, k) => ({ name: g[0], no: g[2] == 4, color: PIN[g[2] == 4 ? 4 : k], areas: g[1].map((a) => ({ i: a.i, n: a.nm, mark: `${MK[a.h]} ${LV[a.h]}`, why: PL.why(a) })) })),
           },
@@ -363,7 +400,7 @@ const STAGE = (() => {
       again = true;
     }
     if (q.color != null) color = q.color;
-    if (q.sun != null) sunHour = q.sun;
+    if (q.sun) sunDay = q.sun;
     if (again) {
       SV.on = +(view_ != "plan");
       SV.m = "avg";
@@ -386,7 +423,12 @@ const STAGE = (() => {
       }
       tell();
     }
-    else if (q.color != null || q.sun != null) paint();
+    else if (q.color != null && color != 1) paint();
+    if (again || q.color != null || q.sun) await shine();
+    if (q.measure != null) {
+      MEASURE.set(q.measure);
+      ask();
+    }
     if (q.area != null) pick(q.area + 1, 1);
     if (q.run) pickRun(q.run, 0);
     if (q.none) {
@@ -413,10 +455,18 @@ const STAGE = (() => {
     note0(...a);
     up({ norock: !$("rkB").hidden });
   };
-  let line = Promise.resolve();
+  let line = Promise.resolve(),
+    queued = null;
   addEventListener("message", (e) => {
     if (e.origin != location.origin || !e.data?.stage) return; // not e.source: Safari gives another window than `parent` here, and the map then waits forever
     const q = e.data.stage;
+    if (q.sun && !q.view && q.color == null) {
+      /* a slider sends more moments than can be drawn: only the newest counts */
+      const idle = !queued;
+      queued = q;
+      if (idle) line = line.then(() => { const n = queued; queued = null; return set(n); }).catch(console.error).then(() => new Promise(requestAnimationFrame));
+      return;
+    }
     line = line.then(() => set(q)).catch((x) => (console.error(x), came || up({ failed: 1 })));
   });
   new MutationObserver(() => X && !SV.on && up({ hour: { i: HX, say: $("hxl").textContent, playing: $("hp").textContent == "Pause" } })).observe($("hxl"), { childList: true, characterData: true, subtree: true });
