@@ -5631,3 +5631,49 @@ Rendezvous Bowl showed about 7" at mid-mountain; the stakes there say a bit over
 **What it changes.** Nothing yet. On his yes the redesign shows one box for the mornings past NBM at each Colorado mountain, the word over the share of model runs.
 
 **Limits.** The same reports were read this morning for §66, so this is a second look, not a fresh proof, most of all at Winter Park, which missed there. It covers the stretch as a whole and says nothing on which morning or how many inches. A run a day apart holds the same storms: ten-day blocks are redrawn whole. 2020-21 has few reports at Copper. No past winter is on the European's May 2026 version. Rebuild: `far_words.py` with `colorado-chart/` on `research-data` (`words.md`, `words-gauges.md`), seconds; it needs the private reports.
+
+## Alta and Jackson ten to fourteen mornings out: the inches and the words (PLAN §69; Dec 27 2026)
+**For Aybars: yes, the inches run off by whole winters at Alta, more than Colorado's did, and at Jackson last winter. But the words don't escape that, and a run's inches still say more than its word does. So I'd keep the inches and put the word over them.** Nothing is live: how the app reads waits for his yes.
+
+**The readings (findings), as the rules set out** (rules and code reviewed on another model, revised at b67cb67, then read once at that commit). 706 and 692 runs of the European and American ensembles, Nov 24 to Mar 23 over six winters, 73 ten-day blocks. The redesign's inches on report mornings 10 to 14, added up, with factors made without the winter read; what fell at the Collins stake and at Rendezvous Bowl's. Brackets: 95%.
+
+| | 1. The inches, winters off by more than a quarter | 2. The words | 3. Which holds up better: squared miss, the word read as inches | What the rules lead to |
+|---|---|---|---|---|
+| **Alta** | "Run off by whole winters": 3 of 6 | "Hold" | "The inches hold up better": 15% smaller (10 to 21) | The inches stay, with the word over them |
+| **Jackson** | "One winter off": 1 of 6 | "Hold" | "The inches hold up better": 7% smaller (1 to 12) | The same |
+
+**1. Winter by winter,** over what fell on those mornings:
+
+| | 2020-21 | 2021-22 | 2022-23 | 2023-24 | 2024-25 | 2025-26 |
+|---|---|---|---|---|---|---|
+| What fell, of the usual, Alta / Jackson | 82 / 116% | 70 / 73% | 202 / 142% | 123 / 103% | 110 / 118% | 58 / 71% |
+| **Alta: the inches** | 1.09 | **1.26** | **0.67** | 0.89 | 0.84 | **1.68** |
+| Alta: the word read as inches | 1.12 | **1.48** | **0.59** | 0.90 | 0.84 | **1.86** |
+| Alta: the inches 2 and 3 mornings out | 1.01 | 1.23 | 0.95 | 1.04 | 0.91 | **1.31** |
+| **Jackson: the inches** | 0.79 | 1.22 | 0.82 | 0.92 | 0.84 | **1.41** |
+| Jackson: the word read as inches | 0.83 | **1.44** | 0.88 | 0.90 | 0.82 | **1.46** |
+| Jackson: the inches 2 and 3 mornings out | **0.71** | 1.06 | 0.84 | 1.05 | 0.97 | 1.05 |
+
+- **High in dry winters, low in snowy ones, right on average** (0.97 and 0.96 over all six): Colorado's pattern, and its cause. That far out the models lean toward an ordinary winter. Where one winter brought 10% more than another, the inches showed about 3% more at Alta and 2% at Jackson.
+- **A word is off in the same winters, and at Jackson in one more.** "About usual" in a winter that brings 58% of the usual is wrong too: at Alta last winter "snowier than usual" stretches brought just the usual (102%) and "about usual" ones 57% of it.
+- **Alta's last winter was partly high close in** (1.31 two and three mornings out), so there distance isn't the whole reason. Jackson's was only far out (1.05).
+- *After the result:* with the factors the app uses today, which have learned from last winter, last winter comes to 1.48 at Alta and 1.27 at Jackson, and 2022-23 to 0.71 at Alta.
+
+**2. The words hold, about as well as in Colorado or better.** What fell on the five mornings, as a share of the usual for those dates; runs in brackets.
+
+| | After "snowier" | After "about usual" | After "quieter" | Snowier over quieter, each winter's level taken out | More than the usual fell after each / always |
+|---|---|---|---|---|---|
+| Alta | 171% (231) | 103% (244) | 45% (231) | 3.17 (2.29 to 4.52) | 68 / 43 / 17% / 43% |
+| Jackson | 159% (213) | 104% (284) | 44% (195) | 3.64 (2.48 to 5.66) | 71 / 44 / 12% / 43% |
+
+- **2022-23 is the weak winter again:** 1.40 at Alta and 0.91 at Jackson, where the seven runs of "quieter" were followed by a snowy stretch. The other winters run from 1.88 to 8.77.
+
+**3. What the inches add.** Average miss on the five mornings' total, which averaged 17" at Alta and 14" at Jackson: expecting the usual 13.8" and 10.3", the word read as inches 12.1" and 8.9", the inches 10.9" and 8.6".
+- **At Alta it is firm:** the squared miss was smaller than the word's in all six winters, if only just in 2023-24, and stays so with any winter left out. **At Jackson it is narrow:** smaller in four of six, and without 2021-22 or 2025-26 not shown.
+- **Better is not good:** the five mornings came within a quarter of the inches 21% of the time at both places.
+
+**Tried on a real run, 00z 12/27.** NBM ends at January 6. For January 7 to 10 the redesign has 1.7", 1.7", 2.0" and 2.4" at Alta and 1.2" to 1.6" a morning at Jackson. That looks like steady snow. Against the models' own usual those four mornings are at 0.68 and 0.52: "quieter than usual" at both. This is what the word adds. At Alta the two ensembles don't agree (0.92 European, 0.44 American), and the 00z runs of the two days before said "about usual"; Jackson went from "about usual" to "quieter" on the second.
+
+**What it changes.** Nothing yet. On his yes the redesign sets the word over Alta's and Jackson's inches past NBM. Colorado's card is a separate one: there are no inches there to keep.
+
+**Limits.** These winters were read at both places at least five times before, so this is no fresh proof. Six winters are six counts, and invented forecasts as good as they say also put two or more winters off by a quarter 11 times in 60 at Alta. Alta and Jackson share storms. The American's Alta snow was lifted 1 to 6% past hour 240 for a fault in the saved files. The European changed in May 2026 and no winter here is on the new one; this fall its water against the American's is within 10% of the last three falls'. The European AI isn't in it. 00z runs. Not read: which single morning, or the odds of a big storm, which the 15-day chart gives. Whether Colorado's inches would beat its word on this measure isn't known. Rebuild: `far_utah_wyoming.py` on `research-data` (`our-start/far-inches-and-words.md` is the page), seconds, nothing private.
