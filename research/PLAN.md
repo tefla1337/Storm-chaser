@@ -4419,6 +4419,31 @@ Then the same with **the dots pulled apart**: each moved away from the middle on
 **Weak spots.** Inches only: nothing on how it skis, wind, or what is open. Six inches of Utah snow count the same as six at Steamboat. Steamboat reports from mid-mountain; its top usually gets more. Colorado often gets a storm's snow a day after Alta, and the same three mornings cut some of it off. The forecast mountain is the best of five, so its number leans high (the winner's luck), which favors staying and could make reading 3 look worse than it is. The older winters count two to one in reading 3, run from December 11 to April 7, and their Snowmass is a gauge on another mountain that moves in steps of 2" of snow. Their number is an expected amount, the recent one a middle dot, about 5% lower. The stretches and the logistic line see the scored winter a little, through the levels of the winters they learn from. Past forecasts hold no temperature or wind at the stake, so the snow ratio is fitted (off by about 1 in 14). The older winters are one older model with gauges for Colorado, so their misses are bigger.
 **Built in** `research/alta_or_home.py` (`pull`, `counts`, `tries`; `score` refuses without `--reviewed`). Tests: `pipeline/test_alta_or_home.py`, made-up storms. Forecasts: `research-data`, `alta-or-home/`. **Order of work:** rules and code reviewed on a different model; one run; the reading in `research/backtest.md`, checked. One PR.
 
+## 64. Does our Colorado "good ski day" match how days there skied? (rules fixed Dec 27 2026, before anyone read a report's words)
+**Why.** §63 asked in inches whether to drive to Alta or stay home. Warm snow, wind and closed terrain are what spoiled his trips, so the same question belongs in good ski days. §62 counts those at Winter Park, Copper and Steamboat, but **nobody has set its measure beside a day anyone skied there.** This does that first. **Gate:** whether Alta and Colorado may be compared in good days at all. No number, call or page moves on it.
+
+**The measure, unchanged from §62:** 6" or more by the gauge near the mountain (or 10" over two mornings), the snow falling at -7.5 C or colder at 700 mb, wind there under 25 knots, -3 C or colder at 5 pm.
+
+**The words.** The Colorado Avalanche Information Center's field reports: dated, with a position, by skiers, guides and its own forecasters, public back to November 2010 (36,515 in 16 winters). For each fresh day at a mountain, §34's script cuts the sentences on the riding or the surface from the reports made within 25 km that day, numbers out. One blind reader (Sonnet 5.6) rates every row 1 to 5 or "no statement" by the instructions used for Jackson, place and columns changed (`research-data`, `storm-ski/RATE-COLORADO.md`); another (Opus 5.6) rates 60. Each sees one file, mountains mixed, and isn't told what is tested.
+
+**Reading 1: does a good day ride better than another fresh day at the same mountain?** Pairs of one good and one other day at one mountain, the three added up; a tie counts half; whole winters redrawn, 90%.
+- **"It holds":** 65% or more with the range over 50%, each mountain alone over 50%, and Alta's own rated days (§34's, both rounds) do the same with the checks made the same way (on the American model, not the balloon and the stake's water). 65% is the bar Alta's and Jackson's measures had to meet (they got 74% and 67%).
+- **"Leans the right way, too weak to use":** the range over 50% and any of the rest missed. **"Doesn't hold":** the rest. **"No test":** a mountain with under 40 rated days, or readers under §34's bars (within a point on 80%, rank 0.5).
+
+**Reading 2: does the word mean the same at both ends?** Alta's good days have to be rated above Colorado's other fresh days, and Colorado's good days above Alta's others, each by an average whose 90% range is over 0. **"The word means the same at both"**, or **"Not the same word at both"**.
+
+**What each answer does**
+- **"It holds" and "the same at both":** §65 sets the comparison's rules, before any count at Alta is set beside one in Colorado.
+- **Anything else: stop here, and say so.** No comparison in good days is made or shown. §62's good-day reading in Colorado gets a line with the result.
+
+**Seen before the rules were fixed.** §62's reading of these good days against past storms that looked alike. Six powder days in Colorado's ski log that the same kind of temperature line called heavy, rated 1, 2, 3, 3, 5, 5 (§54): so the snow check is the one in doubt. How many rows have words, never a word itself. Alta's ratings are the ones §34 and "cold and calm" were tested on, 74% with the balloon and the stake.
+
+**What there is and what it can see** (`words`, `tries`): 1,120 fresh days with all four checks since 2010-11, 312 with words (Winter Park 102, Copper 120, Steamboat 90). On invented ratings with 70% of those saying something, 200 tries: a good day that wins 67% of pairs passes 3 times in 4, one that wins 74% nearly always, one that wins 60% 1 in 12, and a worthless measure never.
+
+**Weak spots.** The reports come from passes and side country up to 25 km off, not the resort, and wind or sun can differ. Backcountry skiers pick sheltered, soft places, so spoiled days sound better than the resort's open bowls. Days with reports lean to weekends and to worrying snowpacks. Utah's words are a professional's morning bulletin, Colorado's mostly the public's own, so reading 2 compares two kinds of writer. 700 mb is under the ground at Winter Park and Copper on many days. "Fresh" is a gauge's word, right about six times in ten.
+**Beside it, no reading:** each check alone, more inches than the middle day, the two halves of the winters, the ratings one by one.
+**Built in** `research/colorado_days.py` (`words`, `tries`; `check` refuses without `--reviewed`), tests in `pipeline/test_past_storms.py`, `storm-ski/pull_colorado_words.py` on `research-data` (the texts aren't kept). **Order of work:** rules and code reviewed on a different model; the readers; one run; the reading in `research/backtest.md`.
+
 ## Order
 1. Done Dec 15: the archive probe; the Rendezvous Bowl record; the first extraction sample (result and next
    step on `research-data`, `extraction-sample/RESULT.md`); the Hours fill, which mostly failed

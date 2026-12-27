@@ -109,6 +109,31 @@ x = np.c_[8 * x[:, 0] + 2 * x[:, 1], x]
 a, b, six = c.fitted(x)
 assert abs(a - 8) < .01 and abs(b - 2) < .01 and abs(six - 6) < .1, (a, b, six)
 
+# section 64: a good day against skiers' words, pairs at one mountain only
+place, winter = np.repeat(["CABTP", "SCEC2", "STORM"], 80), np.tile(np.arange(2010, 2026), 15)
+good, luck = g.random(240) < .45, g.normal(0, .7, 240)
+better = np.clip(np.round(3 + good + luck), 1, 5)
+one = np.ones(240)
+assert c.wins(place, good, good * 1., one) == 1 and c.wins(place, good, 1 - good, one) == 0 and c.wins(place, good, one, one) == .5
+assert c.wins(np.array(["a", "a", "b", "b"]), np.array([1, 0, 1, 0], bool), np.array([2., 1, 5, 4]), np.ones(4)) == 1, "a good day at one mountain isn't set against another's"
+assert abs(c.wins(place, good, (place == "STORM") * 1., one) - .5) < 1e-9, "a mountain whose reporters praise more moves nothing"
+r = c.above(place, good, better, winter, g, 300)
+assert c.holds(r) and not c.holds(c.above(place, good, luck, winter, g, 300))
+say = {"CABTP": .7, "SCEC2": .7, "STORM": .7}, r, r, {"CABTP": 60, "SCEC2": 60, "STORM": 60}
+assert c.verdict(*say) == "It holds" and c.verdict({**say[0], "STORM": .5}, *say[1:]) == "Leans the right way, too weak to use"
+assert c.verdict(say[0], r, (.6, .52, .7), say[3]) == "Leans the right way, too weak to use", "Alta's own days have to pass too"
+assert c.verdict(say[0], (.66, .49, .8), r, say[3]) == "Doesn't hold" and c.verdict(*say[:3], {"CABTP": 39, "SCEC2": 60, "STORM": 60}) == "No test"
+x = c.apart(better[good], better[~good], winter[good], winter[~good], g, 300)
+assert .7 < x[0] < 1.3 and x[1] < x[0] < x[2]
+import json  # noqa: E402
+with tempfile.TemporaryDirectory() as tmp:
+    o = dict(id="a", observed_at="2016-01-10T06:30:00Z", latitude=39.80, longitude=-105.78, description="Creamy powder", weather=[], snowpack=[{"comments": "Soft turns"}], weather_detail=[{}], snowpack_detail=[{}])
+    far = dict(o, id="b", latitude=38.5)
+    (pathlib.Path(tmp) / "1.json").write_text(json.dumps([o, o, far]))
+    assert c.said(pathlib.Path(tmp)) == {("CABTP", D(2016, 1, 9)): ["Creamy powder. Soft turns."]}, "Denver's day, once, and only near the mountain"
+r = subprocess.run([sys.executable, str(ROOT / "research/colorado_days.py"), "check", "/tmp/none"], capture_output=True, text=True)
+assert r.returncode and "Usage" in r.stderr, "check refuses without --reviewed"
+
 r = subprocess.run([sys.executable, str(ROOT / "research/past_storms.py"), "score", "/tmp/none", "/tmp/none"], capture_output=True, text=True)
 assert r.returncode and "Usage" in r.stderr, "score refuses without --reviewed"
 print("ok")
