@@ -5565,3 +5565,36 @@ Rendezvous Bowl showed about 7" at mid-mountain; the stakes there say a bit over
 - A second model (Sonnet 5.6) redid every number, and caught that a first draft called this "the maps hold up", which is more than it shows.
 
 **Still open:** Winter Park, A-Basin and Copper. Every laser flight listed for the Fraser and Blue River valleys (Airborne Snow Observatories, 2021 to 2026, the report table at coloradosnow.org/aso-reports) was flown from mid-March on; the earliest over Winter Park are Mar 18 2026 and Mar 21 2024. They show a season's snow as wind and sun left it, so they could hint but not settle it. Their terms also allow personal use only, with no derived work or product without written permission.
+
+## Colorado on the 15-day chart: do inches past the end of NBM say anything? (PLAN §66; Dec 27 2026)
+**For Aybars: Steamboat, Copper, A-Basin and Snowmass (for Highlands) may show inches on the mornings after NBM ends; Winter Park may not.** Ten to fourteen mornings out they beat expecting the usual snow for the date by a little, most at Snowmass. Read them as a rough lean, not a reason to plan a day. Nothing is live: new inches wait for his yes.
+
+**The readings (findings), as the rules set out** (rules and code reviewed before the one run, commits 80fd8d8 and ef9d6c0; the run was at 38ffc4b, which only made it load on Python 3.10). 829 runs of the European and American ensembles over six winters, 84 or 85 ten-day blocks a mountain. Brackets: 95%.
+
+| Three-morning totals, first due 10 to 12 mornings out | Squared miss smaller than the usual's (windows) | One factor for all days | Reports over the top of the range (10% is right) | Word |
+|---|---|---|---|---|
+| The five together | **9% (4 to 15)** | | | "Better than the usual" |
+| Snowmass | 20% (13 to 28), 2,378 | 0.98 (0.90 to 1.05), "Not settled" | 10%, "Holds" | **Show it** |
+| Steamboat | 10% (2 to 18), 2,406 | 0.97 (0.89 to 1.05), "Not settled" | 10%, "Holds" | **Show it** |
+| A-Basin | 7% (-1 to 15; low end of the 80% range 2%), 1,983 | 0.95 (0.85 to 1.05), "Not settled" | 8%, "Holds" | **Show it** |
+| Copper | 5% (-2 to 12; 1%), 2,179 | 0.94 (0.86 to 1.03), "Not settled" | 9%, "Holds" | **Show it** |
+| Winter Park | 5% (-3 to 11; -1%), 2,466 | 0.96 (0.88 to 1.04), "Not settled" | 11%, "Holds" | **Leave it out** |
+
+- **The form: a number for each morning.** Single mornings 10 to 14, the five together, beat the usual by 5% (2 to 8).
+- **Copper and Winter Park are the same result on either side of the line.** On invented reports a good mountain was missed about one time in five, and one only level with the usual was shown about one time in six. The word follows the rule; the difference between the two is not a finding.
+- **Whether days 10 to 14 need a smaller factor isn't settled.** All five came out 2 to 6% under 1, and each range takes in 1.
+
+**Beside it (descriptions, no reading)**
+- **In inches, over three mornings:** Snowmass was missed by 4.1" on average against the usual's 4.8", Steamboat by 4.8" against 5.4", Copper 3.4" against 3.6", A-Basin 3.0" against 3.1", Winter Park 4.3" against 4.5".
+- **Closer in there is far more to know:** first due 3 to 7 mornings out the five together did 41% better than the usual (35 to 47), Snowmass 58%.
+- **The level swings from winter to winter.** With factors learned from other winters, mornings 10 to 14 came to 1.36 to 1.53 times what was reported in 2025-26, at all five, and 0.75 to 0.86 in 2023-24. Over all six it was 1.00 to 1.05.
+- **The gauges, read first in water, had less of it:** 5% together (-1 to 11), Snowmass 12%, Steamboat 11%, and 0 to 2% at the other three. Their range held as well (10 or 11% over the top).
+- **The four points around a mountain did no better than the chart's one cell** (within 2 points at all five).
+
+**The factors a live number would use** (reported over forecast; European on its last three winters, American on six): Steamboat 1.32 and 2.02, Copper 1.53 and 1.55, A-Basin 1.20 and 1.36, Snowmass 1.45 and 1.23. Steamboat's European one fell each winter, 1.57, 1.33, 0.99.
+
+**Tried on a real run, 00z 12/27.** NBM ends at January 6; January 7 to 10 come to about 1" a morning at all four (0.5" to 1.2"), 3" to 4" in all. That is about half of what they report on an average morning (1.2" to 2.0"), so it leans dry, which a row of 1"s doesn't say. The boxes read alike while the app's share of runs with snow (its five ensembles averaged, as it stood at 7:18 am MT) goes from 22 to 45%, so the test copy keeps that share behind the inches.
+
+**What it changes.** Nothing yet. On his yes the four get those mornings in the app and Winter Park keeps the share of model runs, with a line on why.
+
+**Limits.** 00z runs; day 15 not tested. The European ensemble changed in May 2026 and no winter here is on the new one. The European's factor is read on two winters and used on three. "The usual" comes from five winters, which flatters the chart a little. At Winter Park the app's American runs about 7% above the archive's; elsewhere within 4%. The windows of one storm repeat: ten-day blocks are redrawn whole. Rebuild: `research/colorado_chart.py` with `colorado-chart/` on `research-data` (`score.md` there has every number), under a minute; it needs the private reports.
