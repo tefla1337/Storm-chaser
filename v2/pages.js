@@ -21,7 +21,7 @@ let STORMS = [],
   SEASON = null,
   ALTA = null, // Alta's past storms, from alta.json
   PLUME = null, // the three ensembles, once radar.json is in (farOut)
-  FARWORD = null; // the mornings past the end of NBM: snowier than usual, about usual or quieter than usual (far-words.json, pipeline/app_far.py)
+  FARWORD = null; // the mornings past the end of NBM in a word: active, around average or quiet (far-words.json, pipeline/app_far.py)
 
 /* ---- the storms (pipeline/storms.py): our numbers that share mornings, with the update's few words for each ---- */
 function findStorms() {
@@ -149,25 +149,35 @@ function matrix() {
       return `<span class="mc odd" data-tip="${esc(tip)}">${x.wet == null ? "" : `<i style="--h:${Math.round(x.wet)}%"></i>${x.wet >= 15 ? `<small>${Math.round(x.wet)}%</small>` : ""}`}</span>`;
     return `<span class="mc ${look(x)} ${n && x.src !== "fell" ? stepOfSnow(n) : "s0"}" data-tip="${esc(tip)}">${n || x.src === "fell" ? `${g(n)}<u>"</u>` : ""}</span>`;
   };
-  /* Alta and Jackson past the end of NBM: how those mornings together compare with the usual, over each morning's inches (Aybars, Dec 27 2026) */
-  const over = (c, xs, { word }) => {
-    const say = { snowier: "Snowier than usual", "about usual": "About usual", quieter: "Quieter than usual" }[word],
-      came = { snowier: "When past runs said this, more than the usual fell about 2 times in 3. Any time, it's about 4 in 10", quieter: "When past runs said this, less than the usual fell about 5 times in 6. Any time, it's about 6 in 10" }[word],
-      tip = `<b>${esc(D.sites[c].name)}, ${md(xs[0].d)} to ${num(xs.at(-1).d)} together</b>${say}<br>Set against what the European and American ensembles usually show that far ahead at this time of year${came ? `<br>${came}` : ""}<br>The inches are the better guess at how much, but added up over a whole winter they have run as much as half too high or a third too low`;
-    return `<span class="farover" style="grid-column:span ${xs.length};--n:${xs.length}"><button type="button" data-tip="${esc(tip)}">${say.replace(/ than usual/, "<s> than usual</s>")}</button>${xs.map(cell(c)).join("")}</span>`;
+  /* The mornings past the end of NBM in a word, and what is behind it opened under the mountain's row by a tap, never a box floating over it (Aybars, Dec 27 2026: no inches in Colorado,
+     "just keeping it descriptive"; Alta and Jackson keep each morning's inches under the word). Real buttons, since an iPhone may pass on no tap from a plain box. Returns [the box, what it opens] */
+  const told = (c, xs, f) => {
+    const id = `far-${MTN[c].slug}`,
+      say = f.say || { snowier: "Active", "about usual": "Around average", quieter: "Quiet" }[f.word],
+      came = { snowier: "After this word, more than the usual fell about 2 times in 3 in past winters. Any time, it's about 4 in 10.", quieter: "After this word, less than the usual fell about 5 times in 6 in past winters. Any time, it's about 6 in 10." }[f.word],
+      why = f.why || [`Taken together, the European and American ensembles show ${{ snowier: "more snow than", "about usual": "about as much snow as", quieter: "less snow than" }[f.word]} they usually do this far out.`, came, "The inches are the better guess at how much, but added up over a whole winter they have run as much as half too high or a third too low."].filter(Boolean),
+      tap = (cls, style = "") => `<button type="button" class="${cls} ${f.word === "about usual" ? "" : f.word}"${style} aria-expanded="false" aria-controls="${id}"><b>${say}</b></button>`,
+      span = `grid-column:span ${xs.length}`,
+      bar = ([n, v]) => `<dt>${n}</dt><dd><i style="width:${Math.min(100, v * 50)}%"></i></dd>`,
+      bars = f.by ? `<dl aria-hidden="true">${Object.entries(f.by).map(bar).join("")}<dt></dt><dd class="at"><span>usual snow<br>this far out</span></dd></dl>` : "";
+    return [
+      f.why ? tap("mc farsay", ` style="${span}"`) : `<span class="farover" style="${span};--n:${xs.length}">${tap("farsay")}${xs.map(cell(c)).join("")}</span>`,
+      `<div class="farwhy" id="${id}" hidden><h3>${say}: ${esc(D.sites[c].name)}, ${md(xs[0].d)} to ${num(xs.at(-1).d)}</h3><div>${bars}<div>${why.map((t) => `<p>${esc(t)}</p>`).join("")}</div></div></div>`,
+    ];
   };
   const rows = SITES.map((c) => {
     const L = line(c),
       /* from the first morning that only the ensembles reach, to the last one the word covers */
-      open = L.findIndex((x, i) => i && x.src === "ens" && L.slice(i).every((y) => y.src === "ens" || y.src == null)), // after noon the strip runs a morning past the ensembles
+      open = L.findIndex((x, i) => i && (x.src === "ens" || (x.v == null && FARWORD?.places[c]?.[x.d]?.why)) && L.slice(i).every((y) => y.src === "ens" || y.src == null)), // after noon the strip runs a morning past the ensembles
       said = open > 0 && FARWORD?.places[c]?.[L[open].d],
       end = said ? L.filter((x) => x.d <= said.to).length : 0,
+      [box, why] = said ? told(c, L.slice(open, end), said) : [],
       k = L.filter((x) => x.src === "ours"),
       sum = k.reduce((t, x) => t + x.v, 0);
-    return `<a class="mr" href="#${MTN[c].slug}"><b>${c === "CLN" ? "Alta/Snowbird" : esc(D.sites[c].name)}</b><small>${sum ? `Ours: ${g(sum)}" more by ${md(k.at(-1).d)}` : k.length ? "Ours: nothing more" : "No number of ours yet"}</small></a>${said ? L.slice(0, open).map(cell(c)).join("") + over(c, L.slice(open, end), said) + L.slice(end).map(cell(c)).join("") : L.map(cell(c)).join("")}`;
+    return `<a class="mr" href="#${MTN[c].slug}"><b>${c === "CLN" ? "Alta/Snowbird" : esc(D.sites[c].name)}</b><small>${sum ? `Ours: ${g(sum)}" more by ${md(k.at(-1).d)}` : k.length ? "Ours: nothing more" : "No number of ours yet"}</small></a>${said ? L.slice(0, open).map(cell(c)).join("") + box + L.slice(end).map(cell(c)).join("") + why : L.map(cell(c)).join("")}`;
   }).join("");
   return `<div class="matrix"><span class="mr none"></span>${braces}<span class="mr none dates"></span>${dates.map((d) => `<span class="md${weekend(d) ? " we" : ""}">${wd(d)[0]}<s>${wd(d).slice(1)}</s><b>${num(d)}</b></span>`).join("")}${rows}</div>
-  <p class="mkey"><span><i class="mc ours s3">8<u>"</u></i>Our number</span><span><i class="mc theirs s3">8<u>"</u></i>Models only</span>${SITES.some((c) => line(c)[0].src === "fell") ? '<span><i class="mc fell">4<u>"</u></i>On this morning\'s report</span>' : ""}<span><i class="mc odd"><i style="--h:60%"></i></i>Share of model runs with snow or rain that day, where we have no inches. A fuller box is likelier</span></p>${whereInchesStop()}`;
+  <p class="mkey"><span><i class="mc ours s3">8<u>"</u></i>Our number</span><span><i class="mc theirs s3">8<u>"</u></i>Models only</span>${SITES.some((c) => line(c)[0].src === "fell") ? '<span><i class="mc fell">4<u>"</u></i>On this morning\'s report</span>' : ""}${/<i style="--h/.test(rows) ? '<span><i class="mc odd"><i style="--h:60%"></i></i>Share of model runs with snow or rain that day, where we have no inches. A fuller box is likelier</span>' : ""}${/mc farsay/.test(rows) ? '<span class="wide"><i class="mc farsay"><b>Quiet</b></i>Too far out for inches in Colorado: those mornings together, against what is usual. Tap it for what the models are showing</span>' : ""}</p>${whereInchesStop()}`;
 }
 /* Why the inches run further out at Alta and Jackson than in Colorado: it is which models we read there, not how sure they are. */
 function whereInchesStop() {
@@ -175,6 +185,8 @@ function whereInchesStop() {
     co = SITES.filter((c) => MTN[c].region === "colorado").map((c) => last(c)).sort().at(-1),
     far = ["CLN", "JHRV"].filter((c) => last(c, "ens")).map((c) => last(c)).sort().at(-1);
   if (!co || !far || far <= co) return "";
+  if (Object.values(FARWORD?.places || {}).some((x) => Object.values(x).some((y) => y.why)))
+    return `<p class="note"><b>Why Colorado gets a word after ${md(co)}.</b> NBM ends there, and only the European and American ensembles are left. We tried turning their snow into inches for Colorado, and a whole winter still came out as much as half too high or a quarter too low. The word asks less of them: is this run showing more or less than the same two ensembles usually do that far ahead?</p>`;
   return `<p class="note"><b>Why Colorado's inches stop at ${md(co)} and Alta's and Jackson's go to ${md(far)}.</b> It isn't about how sure the models are; there's no percentage they have to reach. NBM is where the inches come from when we have no number of our own, and it ends at ${md(co)}. Past that only the European and American ensembles are left, and they make far too little snow in the mountains until they're corrected to a resort's own snow stake. We've done that at Alta and Jackson and not yet in Colorado, so there you get the share of model runs instead of an amount we couldn't stand behind.</p>`;
 }
 
@@ -1241,7 +1253,8 @@ function route() {
 }
 /* What a box or a word says when you point at it or tap it. A finger's pointerover names what it touched. The click after it can name a button nearby
    instead (iPhones do that) or, on a plain box, never come. So the click only counts when no pointerover came, or from the keyboard. */
-let pointed = 0;
+let pointed = 0,
+  under = null;
 const tipped = (e) => {
   const t = e.target.closest?.("[data-tip]");
   if (t) show(e, t.dataset.tip);
@@ -1249,7 +1262,14 @@ const tipped = (e) => {
 };
 addEventListener("pointerover", (e) => {
   pointed = e.timeStamp;
+  under = e.target;
   tipped(e);
+});
+/* A word of the 15 mornings opens what is behind it. A tap on the box beside it can come as a click on the word, so what the finger touched decides. */
+addEventListener("click", (e) => {
+  const b = e.target.closest?.(".farsay[aria-controls]");
+  if (!b || (e.detail && under && !b.contains(under))) return;
+  b.setAttribute("aria-expanded", !(document.getElementById(b.getAttribute("aria-controls")).hidden = b.getAttribute("aria-expanded") === "true"));
 });
 addEventListener("click", (e) => {
   if (e.detail) return e.timeStamp - pointed > 900 && tipped(e);
