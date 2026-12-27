@@ -36,5 +36,12 @@ run_utc,site,part,status,detail
 2026122718,*,A,members,n=5 listed besides the control: m001 m002 m003 m004 m005
 2026122718,*,A,fetch,requests=236 MB=60.9
 2026122718,*,A,done,"requests=236 MB=60.9 fetches=1 leads=12,13,14,17,18,19,36,37,38,41,42,43,60"
+2026122718,CABTP,B,verified,"13 hours, worst 0.0006 in, tolerance 0.0151 in (2.5 px); dry chart (apcp, snow_utah mean on the zero line every hour)"
+2026122718,CLN,B,verified,"13 hours, worst 0.0031 in, tolerance 0.0151 in (2.5 px); dry chart (apcp, snow_utah mean on the zero line every hour)"
+2026122718,CO070,B,verified,"13 hours, worst 0.0013 in, tolerance 0.0151 in (2.5 px); dry chart (apcp, snow_utah mean on the zero line every hour)"
+2026122718,JHRV,B,verified,"13 hours, worst 0.0022 in, tolerance 0.0151 in (2.5 px); dry chart (apcp, snow_utah mean on the zero line every hour)"
+2026122718,SCEC2,B,verified,"13 hours, worst 0.0026 in, tolerance 0.0151 in (2.5 px); dry chart (apcp, snow_utah mean on the zero line every hour)"
+2026122718,SMASS,B,verified,"13 hours, worst 0.0039 in, tolerance 0.0151 in (2.5 px); dry chart (apcp, snow_utah mean on the zero line every hour)"
+2026122718,STORM,B,verified,"13 hours, worst 0.0056 in, tolerance 0.0151 in (2.5 px); dry chart (apcp mean on the zero line every hour)"
 2026122718,*,H,fetch,requests=6 MB=2.5
 2026122718,*,H,done,"requests=6 MB=2.5 fetches=1 leads=14,38"
