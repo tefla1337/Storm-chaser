@@ -22,7 +22,7 @@
 # method version that made the row (m1 m2 ...); writer = model/run (e.g. fable-5.2/scan). Both are the last
 # two fields: a row with no plot water still writes its three empty pw fields first (...,2026-12-23,,,,m1,fable-5.2/scan).
 # Rows before Dec 17 2026 have neither and score as "before versioning"; a blank label later prints "unlabelled".
-# three_way.py --write last ran 2026-12-27 04:14 MT: logged 0 rows: no resort has 3"+ in a model, or this run is logged already.
+# three_way.py --write last ran 2026-12-27 09:44 MT: logged 0 rows: no resort has 3"+ in a model, or this run is logged already.
 issued,site,start,end,water_ml,water_lo,water_hi,snow_ml,conf,source,note,snow_lo,snow_hi,snow_from,snow_to,pw_ml,pw_lo,pw_hi,method,writer
 2026-12-13,CLN,2026-12-14,2026-12-16,0.30,0.12,0.55,4,medium,system,Mon AM tail + Tue night wave
 2026-12-13,JHRV,2026-12-14,2026-12-15,0.45,0.20,0.80,9,medium,system,Sun night tail + Tue front
@@ -293,3 +293,12 @@ issued,site,start,end,water_ml,water_lo,water_hi,snow_ml,conf,source,note,snow_l
 2026-12-27,JHRV,2027-01-02,2027-01-03,,,,1.6,,nws,grid-steps NWS RIW grid issued Sun 12/27 02:01 MT; cell 7822 ft; point 43.595 -110.87; fetch 202612271017Z; steps 0.3 0.3 0.1 0.2 0.1 0.3 0.3 0,,,2027-01-02,2027-01-03,,,,,
 2026-12-27,STORM,2026-12-31,2027-01-01,,,,0.0,,nws,grid-steps NWS GJT grid issued Sat 12/26 23:31 MT; cell 9728 ft; point 40.455 -106.744; fetch 202612271017Z; steps 0 0 0 0 0 0 0 0,,,2026-12-31,2027-01-01,,,,,
 2026-12-27,SMASS,2026-12-31,2027-01-01,,,,0.0,,nws,grid-steps NWS GJT grid issued Sat 12/26 23:31 MT; cell 9836 ft; point 39.19 -106.95; fetch 202612271017Z; steps 0 0 0 0 0 0 0 0,,,2026-12-31,2027-01-01,,,,,
+2026-12-27,CLN,2026-12-30,2026-12-31,0.8,0.3,1.7,8,low,system,morning: New Year D-4; up from 7 for NBM 15z 9.5+4.2=13.7in (10z 6.7in) and Evan (45972) 6-18in highest elevations through early Fri; held well under NBM because Utah ens 00z ENS 6.9 GEFS 7.8 (no newer run) and the 06z raw grid flat for Thu (+0.00in) and down for Fri; NWS SLC grid 6.6in unchanged; range from band_score 3-18,3,18,2026-12-31,2027-01-01,,,,m19,opus-5.5/morning
+2026-12-27,CLN,2026-12-27,2026-12-27,0.03,0.0,0.25,0,low,system,"morning: rest of the Dec 26-28 brush-by, Monday's report; rest_of_storm start 0 (0.3 before rounding, NBM 15z stands in, no three-way average), 0-3; reported 4+2 so far",0,3,2026-12-28,2026-12-28,,,,m19,opus-5.5/morning
+2026-12-27,SMASS,2026-12-27,2026-12-27,0.0,0.0,0.15,0,low,system,"morning: rest of the Dec 26-28 refresh, Monday's report; rest_of_storm start 0 (NBM 15z 0.0), 0-3; Sam (45982) a dusting at best Sunday; reported 3+0 so far",0,3,2026-12-28,2026-12-28,,,,m19,opus-5.5/morning
+2026-12-27,STORM,2026-12-27,2026-12-27,0.07,0.0,0.35,1,low,system,"morning: rest of the Dec 26-28 refresh, Monday's report; rest_of_storm start 1 (three-way average 0.7 on 06z; NBM 15z 0.4), 0-5; BOU T-1 above 9000 ft and up to 2 Park Range, GJT light snow Park Range today; summit 1 reported Sunday",0,5,2026-12-28,2026-12-28,,,,m19,opus-5.5/morning
+2026-12-27,STORM,2026-12-28,2027-01-01,,,,1.5,,opensnow-model,half-days read 09:40 MT: 0-1 0 0 0 0 0 0 0-1 0-1 0,,,2026-12-28,2027-01-01,,,,,
+2026-12-27,CABTP,2026-12-28,2027-01-01,,,,1.5,,opensnow-model,half-days read 09:40 MT: 0-1 0 0 0 0 0 0-1 0-1 0 0,,,2026-12-28,2027-01-01,,,,,
+2026-12-27,CO070,2026-12-28,2027-01-01,,,,1,,opensnow-model,half-days read 09:40 MT: 0-1 0 0 0 0 0 0-1 0 0 0,,,2026-12-28,2027-01-01,,,,,
+2026-12-27,SCEC2,2026-12-28,2027-01-01,,,,0.5,,opensnow-model,half-days read 09:40 MT: 0-1 0 0 0 0 0 0 0 0 0,,,2026-12-28,2027-01-01,,,,,
+2026-12-27,SMASS,2026-12-28,2027-01-01,,,,0.5,,opensnow-model,half-days read 09:40 MT: 0 0 0 0 0 0 0 0 0 0-1,,,2026-12-28,2027-01-01,,,,,

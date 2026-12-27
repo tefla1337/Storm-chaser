@@ -4555,6 +4555,88 @@ So a swing in what falls from winter to winter, which is what spoiled the inches
 **Read Dec 27 2026, once** (24c6bfa): "The words mean something", "Holds from winter to winter", and "Say it" at all five (`research/backtest.md`, "Colorado past the end of NBM in words").
 **Built in** `research/far_words.py` (`counts`, `tries`; `gauges` and `score` refuse without `--reviewed`). Tests: `pipeline/test_far_words.py`, invented data. Forecasts: `colorado-chart/` on `research-data`. **Order of work:** rules and code reviewed on a different model; the gauges; the reports, once; the reading in `research/backtest.md`, checked; one PR.
 
+## 68. On a storm day, could we have said which lifts would open late? (rules fixed Dec 27 2026, before any opening was set beside a wind or a forecast)
+**Why.** Aybars, Dec 27 2026: "It would be helpful to know expected or possible wind or avy mitigation holds for relevant lifts if the storm is big." The GO-day page already names lifts that "could be on hold", from wind, and says upper lifts may open late from 6" of new snow (`pipeline/ski_day.py`); neither line was ever set beside a lift. **Gate:** those two lines, and whether the updates may say the same for Snowbird or any other mountain. Nothing on a page changes without his yes.
+
+**The record.** Mineral Basin at Snowbird, from the resort's own posts (`research-data`, `storm-ski/mineral.csv`). Only Jan 15 2018 to Mar 14 2020, when it posted nearly every day the lifts ran: 251 days open, held or shut. Later the account posts mostly when something is late, so a quiet day can't be told from a normal one. **Late:** not open by 11 am, held or shut all day. Three open days with no hour posted are left out. The posts often don't say why, so wind and avalanche work are one outcome here.
+
+**What we would have known**
+- **At 4 am:** Collins' new snow on that morning's report (the page's own is a stake at 4 am), and the strongest hour from 9 am to 1 pm of HRRR's 2 am run at the cell and factor the storm maps use for Snowbird (`app_wind.py`: 1.06).
+- **Two or three days ahead:** the American control run's snow over 48 hours and its wind at 700 mb, already on file by date (`storm-ski/cold_calm.csv`; no winter 2019-20).
+
+**Reading 1, the page's two lines as they stand** (6" or more on the report; average wind times 1.72 at 35 mph or more), each alone and either one: flagged days late, other days late, share of the late days caught.
+- **"Worth saying as likely":** flagged days late 60% or more with the 90% range over 45%, and half of the late days caught.
+- **"Worth saying as a maybe":** flagged days late at least twice as often as the others, the 90% range of that ratio over 1.3.
+- **"No use":** anything else.
+
+**Reading 2, two or three days ahead:** the same words, for the fifth of days with the most forecast snow, the fifth with the most wind, and either. A fifth, so no line is picked after seeing it.
+
+**Beside them, no reading:** how often a late day had more snow, or more wind, than an open one (50% is chance); a table of snow by wind; the same for not open by 1 pm; each winter; the days after a late day left out, since a long closure counts many times.
+Ranges: weeks redrawn whole, 4,000 times. One run.
+
+**Seen before the rules were fixed.** §34's count by day of the storm: open by 11 am on 1 of 16 first big mornings, 7 of 16, 7 of 15, 10 of 14 on the next three, and 76% of all posted days. So big snow is known to go with late openings, and reading 1's snow line is expected to pass; its size, the wind and the forecasts aren't known. **Weak spots:** one lift at one resort, two winters and a half; Mineral Basin is a back side reached by a tunnel or the ridge and is held far more than front-side lifts, so its odds are not another lift's; an older HRRR than today's; posts read by hand.
+**If Aybars allows the rest of the posts to be read,** other lifts at Snowbird and Alta are read once by the same rules, each lift on the days its account posted daily. Built in `research/lift_holds.py` (`pull`, `read`).
+
+**Corrected after the first reading (Dec 27 2026).** Collins' record lists few dry days, and the first run left out the 57 it lacks where the gauge beside it says dry. They now count as 0", as §34 reads that record. No word changed: before, snow 71% late against 13%, wind 45 against 11, either 44 against 2; after, in `research/backtest.md`.
+
+**The other lifts (Aybars allowed it Dec 27 2026; fixed before any of them was set beside snow, wind or a forecast, but after two winters of their states had been read off the posts).** A script in the page turns each post into a state per lift at 11 am and 1 pm: open, held, closed, or nothing said; no post is kept. Checked first against Mineral Basin's hand-read record.
+- **A lift's day counts** when its state at 11 am was said and it had been open on one of the 7 days before. The second leaves out lifts whose season hasn't begun or that are shut for repairs. **Late:** held or closed at 11 am.
+- **Reading 3, lift by lift:** §68's words, on reading 1's flags, plus **both** (6" or more and the wind; added after the first run had shown Mineral Basin by snow and wind, so not a fresh test for that lift). A lift late on fewer than 10 days gets no word, only its count. Lifts of one resort share their storms, so they are not separate proofs.
+- **Beside it, no reading:** which lifts were late on the days with both; Alta's lifts with the wind factor the maps use for Alta (0.92).
+
+## 69. Past day 10 at Alta and Jackson, do the inches run off by whole winters, and do the words hold up better? (rules fixed Dec 27 2026, revised the same morning after review, before any word was set beside a report there)
+**Why.** Aybars, Dec 27, on Colorado's inches ten to fourteen mornings out coming to 1.36 to 1.53 times what fell in 2025-26: "That overshoot seems significant and a thing we should look into figuring out", then "What use is a correction if it just creates (significant?) error in a new direction. Idk just want to be careful while pragmatic thag this isn't precise". §67 then found that three words hold there. The redesign still gives Alta and Jackson inches on each of those mornings, from the same two ensembles. Taking the question there was Claude's idea, not his. **Gate:** what the redesign says on those mornings at Alta and Jackson: inches, as now, or §67's word for the stretch. The live app's 15-day chart isn't in question. How the app reads waits for his yes.
+
+**Seen before the rules were fixed.** These six winters have been read at both places for §§21, 41, 42, 45 and 46, so **this is not a fresh proof.** Known: over all six winters the inches past day 9 came to 0.96 (Alta) and 0.97 (Jackson) of what fell; over the *whole run* one winter ran from 0.76 (2022-23) to 1.57 (2025-26) at Alta and 0.79 to 1.29 at Jackson; three-day water 9 to 13 days out missed by 14 to 23% less than the usual at Alta, 11 to 18% at Jackson. So the inches are likely to swing here too; by how much on these mornings, and whether the words escape it, is the question. **Not seen:** a winter's level on mornings 10 to 14, or any word, beside a report.
+Seen in review, from the reports alone: the five mornings brought 0.91, 0.70, 2.02, 1.23, 1.10 and 0.58 of the usual at Alta in the six winters (2020-21 first), 1.18, 0.73, 1.42, 1.03, 1.18 and 0.71 at Jackson. Just expecting the usual is off by a quarter or more in three winters of six at each. **So reading 1 is a measurement whose answer is half known, and no change hangs on it alone.**
+
+**The word** is §67's, unchanged: the 00z run's average snow on mornings 10 to 14, each ensemble over its own usual that far ahead at that time of year (other winters' runs, 30 days either side), the two shares averaged; 1.25 or more "snowier than usual", 0.75 or less "quieter than usual", between them "about usual"; runs of Nov 24 to Mar 23.
+**The inches** are the redesign's (`v2/pages.js`, `line()`): the plain average of the two ensembles' averages, with the app's own factors made without the winter being read (§41's water factors, Alta's 10% off, §45's step up at Jackson), added up over the same five mornings of the same runs.
+**What fell:** Alta's Collins stake, 4 am to 4 am MST; Rendezvous Bowl's, 11 am to 11 am. A run counts when all five mornings have a report. The usual is §67's: what those dates brought in the other five winters, 30 days either side.
+
+**A fault taken out first** (forecasts only). `our-start/far/` gave the American ensemble the wrong ground past hour 240 (§66). At Alta its snow ratio on mornings 5 to 9 is 1.4% above that on morning 10 and 4.6 to 5.6% above that on 11 to 14, so those mornings are lifted by just that much. At Jackson it moves by under 0.5%, as the European does at both, so the same lift does next to nothing there. The app doesn't have the fault.
+
+**The readings, each place on its own**
+
+| | What | Words |
+|---|---|---|
+| **1. Do the inches run off by whole winters?** | Each winter's inches over what fell. A winter is off under 0.75 or over 1.25: §67's own lines, far enough to turn an ordinary stretch into another word. Printed beside, on the same bar: the word read as inches, and the usual | "Hold": no winter off. "One winter off". "Run off by whole winters": two or more |
+| **2. Do the words hold?** | §67's readings: snow after "snowier" over snow after "quieter", each as a share of the usual, each winter's own level taken out first. Colorado's five carried the proof together; here each place needs its own 95% range | "Hold": 1.5 times or more, the whole 95% range above 1, as it fell more than the usual after "snowier" and less after "quieter" with "about usual" between, and above 1 in at least five of the six winters. "Mean something, but not steady": all but the last. Else "Not shown to mean anything" |
+| **3. Which holds up better?** | One measure for both: the squared miss on the five mornings' total, no level taken out, so a whole winter off counts against either. The word is read as inches: the usual for the dates times what fell after that word in the other five winters | "The inches hold up better": their squared miss is smaller with the whole 95% range on that side. "The word holds up better": the same the other way. Else "No difference shown" |
+
+Reading 3 asks whether the inches earn being inches. A word is only three steps, so if the inches say nothing more than it does, their detail is made up.
+
+**What it leads to,** each place by its own row; if the two differ, one card says so
+
+| The words | | Then |
+|---|---|---|
+| "Hold" | The word holds up better | A card for Aybars: the word in place of the inches |
+| "Hold" | Any other answer on 3, and a winter or more off on 1 | A card: the inches stay, with the word over them, so that a row of 2"s in a quiet stretch says it is quiet |
+| "Hold" | Any other answer on 3, and 1 says "Hold" | Nothing asked |
+| Else | The inches beat expecting the usual (95% range of the squared miss) | The inches stay, no word. The note under them says how far off a whole winter has been |
+| Else | They don't | A card: neither past NBM |
+
+**Beside, no reading.** The inches over what fell two and three mornings out, winter by winter: are they off close in too, or only far out? (At Alta the first 84 hours carry a finer snow ratio, so a small difference says nothing.) How much more snow the inches showed for a winter 10% snowier than another. What the inches and the word each gain on expecting the usual.
+
+**What it can see** (`counts`, `tries`). 711 runs at Alta and 712 at Jackson get a word: "snowier" 32 and 31%, "quieter" 33 and 28%. From one day's run to the next it changes about a quarter of the time. Sixty tries on invented reports (one member of the run ten days before, at the app's level):
+
+| If the forecasts | The words "Hold" | The inches, winters off: two or more / one / none | Which holds up better: inches / word / no difference |
+|---|---|---|---|
+| are as good as they say | 60 and 60 | Alta 11 / 22 / 27, Jackson 4 / 20 / 36 | Alta 33 / 0 / 27, Jackson 35 / 0 / 25 |
+| the same, each winter set 40% high to 40% low at random | 60 and 60 | Alta 50 / 9 / 1, Jackson 41 / 13 / 6 | Alta 44 / 0 / 16, Jackson 42 / 0 / 18 |
+| know only the time of year | 0 and 0 | Alta 32 / 24 / 4, Jackson 15 / 26 / 19 | Alta 0 / 38 / 22, Jackson 0 / 39 / 21 |
+| the same, winters 40% high to 40% low | 0 and 0 | Alta 47 / 12 / 1, Jackson 48 / 10 / 2 | Alta 0 / 28 / 32, Jackson 1 / 21 / 38 |
+
+- The words are not said when they mean nothing. The reviewer's words drawn at random held 1 to 3 times of 100, and words that know a winter's level and nothing inside it never did.
+- Good inches beat the word a little over half the time, and lose to it never. So "No difference shown" doesn't prove the detail empty.
+- **The inches run off by whole winters even when the forecasts are as good as they say:** two or more winters off 11 times of 60 at Alta, one or more in over half. The real winters swing more than the 40% tried here.
+
+**Changed after review, before any forecast was set beside a report.** A first draft let two winters off on reading 1 recommend the word by itself, which the reports alone nearly settle, and counted reading 3 as winters each was "right" on two different bars, an easy one for the words. The reviewer showed both.
+
+**Weak spots.** Used data, as said. Six winters are six counts. Two places that share storms are not two confirmations. The factors were chosen on these winters, though each is read without its own. Alta's snow after 2020 caught 7% more an inch of water than before, Jackson's 8% (§46). The European's usual comes from two winters when it is read and three when it is used, and its model changed in May 2026: this fall its water over the American's, days 9 to 13, is 9% above the last three falls' at Alta and 3% below at Jackson, both inside §67's line of 10%, so its usual stays. The European AI isn't tested. 00z runs; one word for five mornings, where the redesign's stretch past NBM starts on morning 10 or 11.
+**Read Dec 27 2026, once** (b67cb67): the words "Hold" and "The inches hold up better" at both; the inches "Run off by whole winters" at Alta, "One winter off" at Jackson. So a card for each place: the inches stay, with the word over them (`research/backtest.md`, "Alta and Jackson ten to fourteen mornings out").
+**Built in** `research/far_utah_wyoming.py`: `counts`, `tries` (no report opened beside a forecast), `score`, which refuses without `--reviewed`. Tests: `pipeline/test_far_utah_wyoming.py`, invented data. **Order of work:** rules and code reviewed on a different model; one run; the reading in `research/backtest.md`, checked; one PR.
+
 ## Order
 1. Done Dec 15: the archive probe; the Rendezvous Bowl record; the first extraction sample (result and next
    step on `research-data`, `extraction-sample/RESULT.md`); the Hours fill, which mostly failed
@@ -4618,3 +4700,4 @@ So a swing in what falls from winter to winter, which is what spoiled the inches
 56. Done Dec 27: §64's check of Colorado's good ski day against skiers' words (`research/backtest.md`, "Does our Colorado "good ski day" match how days there skied?"): "Leans the right way, too weak to use", 62% against a bar of 65, with a wind check that said no once in 696 fresh days at Winter Park and Copper. Measured wind on top, looked at once after it: "Nothing to go on", 47% of pairs, dropped. So Alta and Colorado are not compared in good days.
 57. Done Dec 27: §66's test of inches past the end of NBM in Colorado (`research/backtest.md`, "Colorado on the 15-day chart"): "Show it" at four, "Leave it out" at Winter Park. Set aside the same morning, because a whole winter's level swings.
 58. Done Dec 27: §67's test of words in their place (`research/backtest.md`, "Colorado past the end of NBM in words"): they hold at all five, so they are put to Aybars; Alta and Jackson past day 10 are next (`IMPROVE.md`).
+59. Done Dec 27: §68's look back at late lift openings at Snowbird (`research/backtest.md`, "Which lifts open late on a storm day"): Mineral Basin and Baldy "Worth saying as likely" with 6" or more and wind, others a maybe or less; two or three days out a maybe. No record found for Colorado or Jackson. Its one sentence waits for Aybars.
