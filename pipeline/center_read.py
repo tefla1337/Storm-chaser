@@ -9,8 +9,9 @@ commenting on it both for me in the app and internally for yourself as it comes 
 WHAT IT PRINTS
 1. The next three report mornings at the five Colorado mountains: the center's inches (app_days.center_snow()), NBM's beside them, HRRR's and Utah RRFS's for the
    first, and what the center's run before had.
-2. How it did: the mornings so far where the center, NBM or HRRR had 3"+ from the 12z run as the 24 h began (research/PLAN.md section 72's table, on its
-   hours), each beside the report, with what the center had two days earlier (hours 48 to 72); then each model's average miss.
+2. How it did: the mornings so far where the center, NBM or HRRR had 3"+ from the 12z run as the 24 h began (the members and hours of
+   research/PLAN.md section 72's next-morning table), each beside the report, with what the center had two days earlier (hours 48 to 72); then each model's average miss
+   at section 72's three mountains. Winter Park gives no report hour and Snowmass is not Aspen Highlands, so those two are shown and not counted.
 A running look, not the grade: it moves no number of ours, and section 72's rules and its Apr 30 read don't change because of it. Only a report the resort gave
 counts (kind "reported"). A number that is missing is "?", never 0.
 """
@@ -26,12 +27,15 @@ import tempfile
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import app_days as days  # noqa: E402
+import caic_save  # noqa: E402
 import nws_rows as nr  # noqa: E402
+import score_forecasts as sf  # noqa: E402
 import utah_rrfs_score as urs  # noqa: E402
 
 ROOT, UTC, D = HERE.parent, dt.timezone.utc, dt.timedelta(days=1)
 NAMES = {"CABTP": "Winter Park", "SCEC2": "A-Basin", "CO070": "Copper", "SMASS": "Snowmass (the center: Aspen Highlands)", "STORM": "Steamboat summit"}
 REPORT = {"CABTP": "winterpark", "SCEC2": "arapahoebasin", "CO070": "copper", "SMASS": "snowmass", "STORM": "steamboat-summit"}
+GRADED = ("STORM", "SCEC2", "CO070")      # section 72's three; the other two are shown and left out of the averages
 AHEAD, START_IN, SHOWN = 3, 3.0, 15
 
 
@@ -72,7 +76,7 @@ def next_report(now):
 
 def ahead(tree, app, now):
     """[(report morning, {site: {"center", "was", "nbm", "hrrr", "rrfs"}})] and {site: the center's run}."""
-    out, used, old = [], {}, {}
+    out, used = [], {}
     for n in range(AHEAD):
         end = next_report(now) + n * D
         day = end.date().isoformat()
@@ -81,9 +85,8 @@ def ahead(tree, app, now):
         except ValueError:
             snow, runs = {}, {}
         used = used or runs
-        first = max(runs.values(), default=None)
-        try:
-            old = days.center_snow(tree, "", now, end, 48, dt.datetime.strptime(first + "+0000", "%Y-%m-%dT%H:%MZ%z"))[0] if first else {}
+        try:                                    # each mountain's own run before: one the newest run lacks is not set beside itself
+            old = days.center_snow(tree, "", now, end, 48, {c: dt.datetime.strptime(t + "+0000", "%Y-%m-%dT%H:%MZ%z") for c, t in runs.items()})[0] if runs else {}
         except ValueError:
             old = {}
         row = {}
@@ -126,12 +129,12 @@ def record(tree, folder, reported):
     return out
 
 
-def reports(path):
-    rows = csv.DictReader(x for x in path.read_text(encoding="utf-8").splitlines() if not x.startswith("#"))
-    return {(r["morning"], r["resort"]): float(r["snow_24h"]) for r in rows if r["kind"] == "reported" and r["snow_24h"]}
+def reports(main):
+    """{(morning, resort): inches}, the scorer's own reading: the last row for a morning wins, a blank correction takes the report away."""
+    return {(day, resort): x["snow"] for (resort, day), x in sf.load_reported(main).items() if x["kind"] == "reported" and x["snow"] is not None}
 
 
-def page(table, used, rows, now):
+def page(table, used, rows):
     inch = lambda v: "?" if v is None else f'{v:.1f}"'  # noqa: E731
     runs = ", ".join(f"{t[11:13]}z {int(t[5:7])}/{int(t[8:10])}" for t in sorted(set(used.values()), reverse=True)) or "none"
     out = ["# The avalanche center's 2 km model (read it, comment on it; it moves no number)", "",
@@ -144,13 +147,13 @@ def page(table, used, rows, now):
         return "\n".join([*out, "None yet."]) + "\n"
     out += ["| Report | Mountain | Fell | Center | NBM | HRRR | Center, two days earlier |", "|---|---|---|---|---|---|---|"]
     out += [f"| {x['d']} | {NAMES[x['site']]} | **{inch(x['fell'])}** | " + " | ".join(inch(x[k]) for k in ("center", "nbm", "hrrr", "early")) + " |" for x in rows[-SHOWN:]]
-    whole = [x for x in rows if None not in (x["center"], x["nbm"], x["hrrr"])]
+    whole = [x for x in rows if x["site"] in GRADED and None not in (x["center"], x["nbm"], x["hrrr"])]
     mornings = {x["d"] for x in whole}
     storms = sum((dt.date.fromisoformat(d) - D).isoformat() not in mornings for d in mornings)
     if whole:
         miss = ", ".join(f"{name} {sum(abs(x[k] - x['fell']) for x in whole) / len(whole):.1f}\" ({sum(x[k] - x['fell'] for x in whole) / len(whole):+.1f}\")"
                          for k, name in (("center", "center"), ("nbm", "NBM"), ("hrrr", "HRRR")))
-        out += ["", f"Average miss (and how far over or under) on the {len(whole)} rows with all three, {storms} storm{'s' * (storms != 1)}: {miss}. "
+        out += ["", f"Average miss (and how far over or under) at Steamboat, A-Basin and Copper, {len(whole)} row{'s' * (len(whole) != 1)} with all three models, {storms} storm{'s' * (storms != 1)}: {miss}. "
                     "A first impression until there are 20 or more storms."]
     return "\n".join(out) + "\n"
 
@@ -161,6 +164,9 @@ def main(argv=None):
     ap.add_argument("--now")
     a = ap.parse_args(argv)
     now = dt.datetime.strptime(a.now + "+0000", "%Y-%m-%dT%H:%MZ%z") if a.now else dt.datetime.now(UTC)
+    if now.astimezone(days.MT).date() > caic_save.LAST:
+        print("The avalanche center's model is no longer saved this season: leave it out of the words and of Data gaps.")
+        return 0
     with tempfile.TemporaryDirectory() as tmp:
         folder = a.runs or pathlib.Path(tmp) / "runs"
         try:
@@ -168,6 +174,8 @@ def main(argv=None):
                 fetch(now.date(), folder)
             tree = Folder(folder)
             tree.read("", "caic/runs.csv")
+            table, used = ahead(tree, None, now)
+            rows = record(tree, folder, reports(ROOT))
         except (ValueError, OSError) as e:
             print(f"The avalanche center's model could not be read: {e}. Name it in Data gaps.")
             return 1
@@ -177,7 +185,7 @@ def main(argv=None):
                 app = app_file()
             except ValueError as e:
                 print(f"NBM, HRRR and Utah RRFS are missing below: {e}")
-        print(page(*ahead(tree, app, now), record(tree, folder, reports(ROOT / "live" / "reported.csv")), now))
+        print(page(*(ahead(tree, app, now) if app else (table, used)), rows))
     return 0
 
 

@@ -43,11 +43,11 @@ def test_how_it_did_counts_only_mornings_a_model_had_snow_for_and_never_fills_a_
     assert [(x["d"], x["site"], x["fell"]) for x in rows] == [("2026-12-30", "CO070", 5)], rows     # Steamboat Dec 28: 2.4" in all three; Dec 30: under 3", and NBM short of an hour
     x = {k: round(rows[0][k], 2) for k in ("center", "nbm", "hrrr", "early")}
     assert x == {"center": 2.4, "nbm": 4.8, "hrrr": 6, "early": 9.6}, x                              # two days earlier: 24 hours of 0.2, doubled by the printed total
-    text = cr.page([], {}, rows, None)
-    assert 'the 1 rows with all three, 1 storm: center 2.6" (-2.6"), NBM 0.2" (-0.2"), HRRR 1.0" (+1.0")' in text, text
-    gap = cr.page([], {}, [{**rows[0], "nbm": None}], None)
+    text = cr.page([], {}, rows)
+    assert '1 row with all three models, 1 storm: center 2.6" (-2.6"), NBM 0.2" (-0.2"), HRRR 1.0" (+1.0")' in text, text
+    gap = cr.page([], {}, [{**rows[0], "nbm": None}])
     assert "| ? |" in gap and "Average miss" not in gap
-    assert "None yet." in cr.page([], {}, [], None)
+    assert "None yet." in cr.page([], {}, [])
 
 
 def test_the_next_three_mornings_beside_the_other_models():
@@ -66,6 +66,29 @@ def test_the_run_before_is_an_older_one():
     with tempfile.TemporaryDirectory() as t:
         table, _ = cr.ahead(store(t, center, {}), None, dt.datetime(2026, 12, 29, 22, tzinfo=UTC))
     assert [round(table[0][1]["CO070"][k], 1) for k in ("center", "was")] == [2.4, 4.8]
+
+
+def test_a_mountain_the_newest_run_lacks_is_not_set_beside_itself():
+    center = {("2026122912", "STEAMBOAT"): (lambda h: 0.3, 25.2)} | {(f"20261229{z}", s): (lambda h, v=v: v, 84 * v) for z, v in (("00", 0.1), ("06", 0.2)) for s in ("STEAMBOAT", "COPPERMTN")}
+    with tempfile.TemporaryDirectory() as t:
+        table, _ = cr.ahead(store(t, center, {}), None, dt.datetime(2026, 12, 29, 20, tzinfo=UTC))
+    row = table[1][1]
+    assert [round(row[c][k], 1) for c in ("STORM", "CO070") for k in ("center", "was")] == [7.2, 4.8, 4.8, 2.4], row
+
+
+def test_a_blank_correction_takes_a_report_away_and_two_mountains_are_not_averaged():
+    with tempfile.TemporaryDirectory() as t:
+        (pathlib.Path(t) / "live").mkdir()
+        (pathlib.Path(t) / "live" / "reported.csv").write_text("morning,resort,snow_24h,kind\n2026-12-30,copper,12,reported\n2026-12-30,snowmass,7,reported\n2026-12-30,winterpark,5,history\n2026-12-30,copper,,reported\n")
+        assert cr.reports(pathlib.Path(t)) == {("2026-12-30", "snowmass"): 7}
+    assert "Average miss" not in cr.page([], {}, [{"d": "2026-12-30", "site": "SMASS", "fell": 7, "center": 5, "nbm": 4, "hrrr": 3, "early": None}])
+
+
+def test_after_the_season_it_asks_for_nothing():
+    said = io.StringIO()
+    with contextlib.redirect_stdout(said):
+        assert cr.main(["--now", "2027-05-02T12:00Z"]) == 0
+    assert "leave it out" in said.getvalue()
 
 
 def test_nothing_saved_says_so():

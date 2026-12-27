@@ -211,7 +211,7 @@ CENTER = {"STORM": "STEAMBOAT", "CABTP": "WINTERPARK", "SCEC2": "FWAB", "CO070":
 def center_snow(git, runs, now, end, max_age=24, before=None):
     """({site: inches in the 24 h to `end`}, {site: newest run used}) from the Colorado avalanche center's 2 km model, as caic_save.py keeps it on the branch
     `runs`. Each hour is the newest run's that had started by then, times its run's printed total over the sum of its hours, which gives back what hourly
-    rounding dropped (research/PLAN.md section 72). `before`: only the runs that started before it. A site missing an hour, or whose newest run started over `max_age` h ago, is left out: a run is up
+    rounding dropped (research/PLAN.md section 72). `before` {site: time}: only the runs that started before a site's time. A site missing an hour, or whose newest run started over `max_age` h ago, is left out: a run is up
     about 8 h after it starts, and the next one 6 h later. To look at only: no forecast or call of ours uses it."""
     import caic_save
     if now.astimezone(MT).date() > caic_save.LAST:
@@ -220,7 +220,7 @@ def center_snow(git, runs, now, end, max_age=24, before=None):
     log = sorted(csv.DictReader(git.read(runs, "caic/runs.csv").splitlines()), key=start, reverse=True)
     snow, used = {}, {}
     for c, name in CENTER.items():
-        mine = [r for r in log if r["site"] == name and start(r) < min(end, before or end)]
+        mine = [r for r in log if r["site"] == name and start(r) < min(end, (before or {}).get(c, end))]
         if not mine or now - start(mine[0]) > dt.timedelta(hours=max_age):
             continue
         want, total = {end - dt.timedelta(hours=h) for h in range(24)}, 0

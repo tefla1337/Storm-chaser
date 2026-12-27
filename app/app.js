@@ -1523,7 +1523,7 @@
         has("rrfs") ? "Utah RRFS is the average of the University of Utah's snow ensemble, built on NOAA's RRFS." : "",
         far.length ? `Its charts are for ${far.map((c) => `${esc(D.sites[c].proxy)} (${esc(D.sites[c].name)})`).join(", ")}, a few miles away.` : "",
         has("center")
-          ? `Avalanche center is the Colorado Avalanche Information Center's own 2 km model. On mornings of 4" or more the center found it low, as any model tends to be. Its point is about 1,000 ft below the stake at Steamboat and 500 ft below at Copper${x("SMASS").center != null ? ", and Snowmass's is at Aspen Highlands" : ""}. A run is up about 8 hours after it starts, so it is often older than the others.`
+          ? `Avalanche center is the Colorado Avalanche Information Center's own 2 km model. On mornings of 4" or more the center found it low, as any model tends to be. Its point is about 1,000 ft below the stake at Steamboat, 500 ft below at Copper and 300 ft below at Winter Park${x("SMASS").center != null ? ", and Snowmass's is at Aspen Highlands" : ""}. A run is up about 8 hours after it starts, so it is often older than the others.`
           : "",
         `${runs} Hours before a run began come from an earlier run${has("rrfs") ? " and add no spread" : ""}.`,
       ].filter(Boolean);

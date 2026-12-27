@@ -49,7 +49,7 @@ The linked section is the step.
 4. *Morning:* [Colorado by resort](#colorado-by-resort).
 5. What the [effort ladder](#effort-ladder) adds: [signal](#when-a-target-has-a-signal), [storm falling](#while-a-storm-is-falling), [WATCH or higher](#at-watch-or-higher). Its avalanche and road lines wait for item 8.
 6. [Short-range trial](#short-range-guidance-trial): provisional call first, then the products.
-7. [Think](#2-think): [tomorrow morning's start](#tomorrow-mornings-start) (`three_way.py --write`), [NWS totals](#nws-totals), [rarity](#rarity), [lookalikes](#lookalikes), [past storms like it](#past-storms-like-it), then the [draft call](#draft-call-and-live-trips) with each open Tier 1–2 window's [words](#an-open-trip-told-in-paragraphs).
+7. [Think](#2-think): [tomorrow morning's start](#tomorrow-mornings-start) (`three_way.py --write`), [the avalanche center's model](#the-avalanche-centers-model), [NWS totals](#nws-totals), [rarity](#rarity), [lookalikes](#lookalikes), [past storms like it](#past-storms-like-it), then the [draft call](#draft-call-and-live-trips) with each open Tier 1–2 window's [words](#an-open-trip-told-in-paragraphs).
 8. On the draft call, before it is written up: is a Tier 1–2 trip a [live trip](#draft-call-and-live-trips)? Then its [blind second forecast](#blind-second-forecast-tier-12-at-commit-only) and [avalanche and road lines](#at-watch-or-higher); the **avalanche line for every Tier 3 GO** too, and its roads.
 9. Rows: [who is owed one](#owed-a-number) (`owed.py`), [what is left of a falling storm](#the-rest-of-a-falling-storm) (*Morning:* `rest_of_storm.py`, after the reports), [forecast](#write-step-4-forecast-log), [single morning](#single-morning-number), [expert log](#expert-log), [expert rows](#expert-rows) (`nws_rows.py`), then [timing](#when-it-falls) (scaled from the logged total); the [trial entry](#after-reading).
 10. [Write step 3](#write-step-3-open-calls-and-the-decision-log): `live/` call, `TODO.md` verify line, **decision-log row**.
@@ -272,13 +272,13 @@ Follow `playbook/method.md`: big picture, phases, which tools to trust, a range 
 - Every other resort and every later morning: as before.
 
 ### The avalanche center's model
-Aybars, Dec 27 2026: "I would hope you're still reading the data and commenting on it both for me in the app and internally for yourself as it comes in". Every main update runs `python3 pipeline/center_read.py`: the Colorado Avalanche Information Center's 2 km model at the five Colorado mountains for the next three report mornings, beside NBM, HRRR and Utah's RRFS, then how it has done so far. It is the only model this fine past HRRR's 48 h.
+Aybars, Dec 27 2026: "I would hope you're still reading the data and commenting on it both for me in the app and internally for yourself as it comes in". Every main update, morning and afternoon too, through Apr 30 2027, runs `python3 pipeline/center_read.py`: the Colorado Avalanche Information Center's 2 km model at the five Colorado mountains for the next three report mornings, beside NBM, HRRR and Utah's RRFS, then how it has done so far. It is the only model this fine past HRRR's 48 h.
 - **For him, in Colorado's words:** when it, NBM or HRRR has 3" or more at one of the five on one of those mornings, a sentence or two in [the voice](#the-voice): what it has, whether it backs our number or argues with it, and what I make of that for this setup (which slopes the wind favors, whether its own run before agreed). For tomorrow in the afternoon, under Next ski day; else in Why. Call it "the avalanche center's model".
 - **When the page has a new morning in "How it did":** one sentence there on how it did beside NBM and HRRR, once per storm. One storm is a story, not a verdict: no "better" or "worse" in general, and say how many storms there are so far.
 - **For us, in `## Notes`, every update:** `Avalanche center's model:` its run, what it has where it matters (or "dry"), what I make of it, and how it did on any new morning. `live/updates/` keeps the lines, and the Feb 10 and Mar 10 looks read them (`grep -rh "Avalanche center's model:" live/updates`).
 - **It moves no number, range or call yet,** and isn't in tomorrow morning's average: its grade is `research/PLAN.md` §72's.
-- **What we expect of it,** to check each storm against (`research/PLAN.md` §72, "What we expect"): about level with HRRR the next morning, most use on the third day out, short on cold light snow and high on warm dense snow, best at which slope or neighbor gets more in northwest or west flow. Say when a storm goes against that.
-- Bear in mind: its point is about 1,000 ft below Steamboat's summit stake and 500 ft below Copper's; Snowmass's is read at Aspen Highlands; it never makes snow lighter than 15:1. Not read, or a run over a day old: Data gaps.
+- **What we expect of it,** to check each storm against (`research/PLAN.md` §72, "What we expect"): about level with HRRR the next morning, most use on the third day out, short on cold light snow and high on warm dense snow; only a guess, best at which neighbor gets more when the flow is weak. Say when a storm goes against that.
+- Bear in mind: its point is about 1,000 ft below Steamboat's summit stake and 500 ft below Copper's; 300 ft below Winter Park's; Snowmass's is read at Aspen Highlands; it never makes snow lighter than 15:1. Not read, or a run over a day old: Data gaps.
 
 ### NWS totals
 An NWS total over several periods comes only from the grid's 6 h steps, never from adding text periods (they print some steps twice).
@@ -574,7 +574,7 @@ In the call that appends the **last** of today's `live/reported.csv` rows, run `
 - **Water** in inches at the site's SNOTEL over `start`..`end` (low–high ≈ 10th–90th percentile), the second measure; `conf` = the confidence you stated.
 - **Snow (the primary score):** `snow_ml` and `snow_lo`–`snow_hi` (≈10th–90th) are inches in the resort's own report at the site's primary resort (`pipeline/obs.json` "reports"), summed over the report mornings `snow_from`..`snow_to`: the same number and mornings the words give him ("Wednesday morning, Steamboat 3–8, most likely 5" → 5, 3, 8, Wed, Wed). Forecast that stake (Jackson: Rendezvous Bowl; Steamboat: the summit stake), not a summit grid point. A 6"+ total whose first report morning is 4 to 9 days after today starts its range at `python3 pipeline/band_score.py --range <most likely> <days to snow_from>` (`playbook/model-trust.md`, "Ranges widen with distance"); say so in `note` if you move an end.
 - **Water at the stake:** where the scored stake has `"water": true` in `obs.json` "reports" (Jackson's Rendezvous Bowl), also give `pw_ml` and `pw_lo`–`pw_hi`: the water at that stake for the same report mornings, i.e. the water the snow number was built from. On the scorecard's water error and snow ratios alone, never say which of the two caused a miss.
-- **Labels:** end every row with `method` = the current version in [Method version](#method-version) and `writer` = `<model>/<run>` (same section), e.g. `…,2026-12-22,2026-12-23,,,,m19,fable-5.2/scan`: a row with no plot water keeps its three empty `pw` fields so the labels land in the last two columns.
+- **Labels:** end every row with `method` = the current version in [Method version](#method-version) and `writer` = `<model>/<run>` (same section), e.g. `…,2026-12-22,2026-12-23,,,,m20,fable-5.2/scan`: a row with no plot water keeps its three empty `pw` fields so the labels land in the last two columns.
 
 #### Owed a number
 3"+ for a storm in NBM, the NWS or either ensemble family: that resort gets our own number and a row, a SKIP or a brush-by too. What counts: `pipeline/owed.py`, header.
@@ -711,7 +711,7 @@ The first time a trip to Utah or Jackson is a [live trip](#draft-call-and-live-t
 
 ## Method version
 Every row in `live/forecasts.csv` says which method made it and who wrote it.
-- **`method`: current `m19`.** Versions are `m1`, `m2`, … in order, never reused. Bump to the next number in the commit that reaches `main` with a change to how a logged amount is made:
+- **`method`: current `m20`.** Versions are `m1`, `m2`, … in order, never reused. Bump to the next number in the commit that reaches `main` with a change to how a logged amount is made:
   - a rule card's Rule, When or Do line, or its Status, in `playbook/method.md`, `patterns.md`, `model-trust.md`, `sites/` or `forecasters/`; or
   - this file's §1 Read (what a forecast reads), §2 Think, or Write step 4 (what a row means).
   - Not a bump: evidence tags, Reviewed dates, cases, research, wording that changes nothing done, the words' format, `chase-rules.md` and `decide.md` (they move the call, not the amount), pipeline code. When unsure, bump.
