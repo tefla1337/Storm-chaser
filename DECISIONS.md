@@ -14,6 +14,7 @@ without new evidence, and name the line you're challenging when you do.
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
 ## 2026-12-27
+- Lodges, patrol huts, restrooms and other buildings stand on all seven live storm maps, newer ones placed from photos (decision card, "Yes, put them live"; ded9d45 to ebf83be on `storm-maps`, reverted together). → `make/look/buildings/` there
 - Snowbird's and Alta's past lift posts on X (@SnowbirdAlerts, @AltaAlerts) may be read in his signed-in Chrome, reading only, for the look back at late lift openings (card, "Yes, both accounts"). → `research/PLAN.md` §68
 - The Colorado laser snow scans (Airborne Snow Observatories) are tabled as a way to check snow by height at Winter Park, A-Basin and Copper ("sounds like we table this for now then"): none before mid-March, and one scan holds a whole season. → `research/backtest.md`, "Where does new snow land by height on each mountain?"
 - When Alta's update weighs a storm in Colorado against the trip, one sentence says how past winters with a gap like that went, never which to pick; the "Alta or Colorado" dot chart isn't built (decision card, "Yes, add the sentence"). → `pipeline/SCAN.md`, "An open trip, told in paragraphs"; `research/backtest.md`, "Alta or stay in Colorado"
