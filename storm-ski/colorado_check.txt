@@ -1,0 +1,17 @@
+two readers, 33 days: within a point 100%, rank agreement 0.96
+two readers, 31 days: within a point 97%, rank agreement 0.88
+two readers, 37 days: within a point 100%, rank agreement 0.95
+1. a good day is rated above another fresh day at the same mountain: 62% (90% 55% to 70%), 181 rated days, 78 good; Winter Park 53% (28 against 38), Copper Mountain 68% (26 against 38), Steamboat 70% (24 against 27)
+   Alta measured the same way: 70% (90% 67% to 72%), 192 against 120
+   **Leans the right way, too weak to use**
+2. average rating, good and other fresh days: Colorado 3.17, 2.66; Alta 4.13, 3.38
+   Alta's good days less Colorado's others +1.47 (+1.21 to +1.75); Colorado's good days less Alta's others -0.22 (-0.37 to -0.07); Alta's good days less Colorado's +0.96 (+0.77 to +1.14)
+   **not read: the first reading stops it**
+beside it, no reading (pairs at one mountain)
+   Light alone: 60% (90% 52% to 69%), 98 against 83
+   Calm alone: 72% (90% 62% to 82%), 168 against 13
+   Stays cold alone: 58% (90% 50% to 68%), 124 against 57
+   more inches than the mountain's middle day: 49% (90% 43% to 54%), 90 against 91
+   winters to 2017-18: 68% (32 against 36)
+   winters since: 61% (46 against 67)
+   ratings 1 to 5: Colorado good [0, 26, 21, 23, 8]; other [5, 51, 26, 16, 5]; Alta good [2, 13, 25, 70, 82]; other [5, 25, 23, 53, 14]

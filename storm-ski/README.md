@@ -13,6 +13,9 @@ Reading: `research/backtest.md`, "Which past storms skied best". Code: `research
 | `RATE.md` | The instructions both readers follow, unchanged between the two tests |
 | `jackson_ratings.csv`, `jackson_ratings2.csv`, `jackson_words_key.csv`, `RATE-JACKSON.md` | The same for Jackson's 153 fresh days since 2022-23 (PLAN §47, Dec 26 2026; Sonnet 5.6 all 142 with words, Opus 5.6 forty), with the instructions both followed. `field_report` 1: someone out that day wrote about the surface or the riding |
 | `pull_jackson_words.py` | Fetches those words again (field reports and bulletins; people's reports are not kept here): then `jwords THIS_FOLDER REPORTS BULLETINS` and `jackson THIS_FOLDER --reviewed` |
+| `colorado_ratings.csv`, `colorado_ratings2.csv`, `colorado_words_key.csv`, `RATE-COLORADO.md` | The same for Winter Park, Copper and Steamboat (PLAN §64, Dec 27 2026): 312 of 1,120 fresh days since 2010-11 with words (Sonnet 5.6 all, Opus 5.6 sixty), from the Colorado Avalanche Information Center's field reports within 25 km. All 181 rated days are READ: tune on them, don't test |
+| `pull_colorado_words.py` | Fetches those reports again (90 seconds; the texts are not kept here): then `research/colorado_days.py words THIS_BRANCH REPORTS OUT` |
+| `colorado_check.txt`, `after_colorado.py`, `after_colorado.txt` | The one reading, and what was asked after it: each check at each mountain, how often it says no |
 | `gefs.csv.gz` | GEFS control runs, 00z every other day, Nov 10 to Apr 18, winters 2004-05 to 2025-26 but 2019-20: 700 mb t (C), u, v (m/s) and 6 h water (mm) to day 10 at Alta, Jackson, Winter Park, Copper and Steamboat. NOAA's reforecast, then its live runs |
 | `raob.csv.gz` | Salt Lake City's balloon, 600 to 760 mb (Iowa State) |
 | `alta.csv` | Alta's published Collins record (branch `climo`), as read |

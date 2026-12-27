@@ -1,0 +1,17 @@
+good, Winter Park: 53% (90% 42% to 65%), 28 against 38; average rating 2.96 and 2.84
+good, Copper Mountain: 68% (90% 58% to 76%), 26 against 38; average rating 3.04 and 2.45
+good, Steamboat: 70% (90% 62% to 79%), 24 against 27; average rating 3.54 and 2.70
+Light, Winter Park: 51% (90% 38% to 66%), 37 against 29; average rating 2.95 and 2.83
+Light, Copper Mountain: 70% (90% 58% to 80%), 30 against 34; average rating 3.03 and 2.38
+Light, Steamboat: 59% (90% 47% to 71%), 31 against 20; average rating 3.26 and 2.85
+Calm, Winter Park: nan% (90% nan% to nan%), 66 against 0; average rating 2.89 and nan
+Calm, Copper Mountain: nan% (90% nan% to nan%), 64 against 0; average rating 2.69 and nan
+Calm, Steamboat: 72% (90% 62% to 82%), 38 against 13; average rating 3.32 and 2.46
+Stays cold, Winter Park: 45% (90% 35% to 58%), 44 against 22; average rating 2.82 and 3.05
+Stays cold, Copper Mountain: 72% (90% 60% to 82%), 37 against 27; average rating 3.00 and 2.26
+Stays cold, Steamboat: 56% (90% 37% to 80%), 43 against 8; average rating 3.14 and 2.88
+called heavy by the 700 mb line: 83 days, rated 1 to 5: [4, 40, 22, 15, 2]; not heavy 98: [1, 37, 25, 24, 11]
+wind at 700 mb on all 392 fresh days, Winter Park: middle 9 kt, nine in ten under 17; the calm check says yes on 100%, light on 54%, stays cold on 74%
+wind at 700 mb on all 304 fresh days, Copper Mountain: middle 6 kt, nine in ten under 10; the calm check says yes on 100%, light on 57%, stays cold on 73%
+wind at 700 mb on all 424 fresh days, Steamboat: middle 17 kt, nine in ten under 28; the calm check says yes on 81%, light on 59%, stays cold on 86%
+the same at Alta, 606: middle 14 kt, nine in ten under 23; calm 94%, light 66%, stays cold 89%
