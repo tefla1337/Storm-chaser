@@ -108,6 +108,8 @@ def fit(file, reports):
 # ---------- does the good day match how days there skied? (section 64) ----------
 NEAR = 25                    # km from the mountain
 WINTERS = range(2010, 2026)          # the reports start in November 2010
+SHEET = 312, 60              # rows each reader got
+HALF = .5                    # points: how far apart the two places' good days may be rated and still be called the same
 BAR = .65                    # sections 34 and 47: how often a good day has to be rated above another fresh day
 
 
@@ -180,13 +182,18 @@ def holds(r):
     return r[0] >= BAR and r[1] > .5
 
 
-def verdict(alone, both, alta, rated):
-    """The word of section 64's first reading. alone: {mountain: share}; both, alta: above()'s three numbers; rated: {mountain: rated days}."""
-    if min(rated.values()) < 40:
+def verdict(alone, both, alta, rated, agree=True):
+    """The word of section 64's first reading. alone: {mountain: share}; both, alta: above()'s three numbers; rated: {mountain: rated days}; agree: the two readers met section 34's bars."""
+    if not agree or min(rated.values()) < 40:
         return "No test"
     if holds(both) and holds(alta) and min(alone.values()) > .5:
         return "It holds"
     return "Leans the right way, too weak to use" if both[1] > .5 else "Doesn't hold"
+
+
+def same(one, two, three):
+    """The word of the second reading, from three of apart()'s answers: Alta's good days less Colorado's others, Colorado's good days less Alta's others, Alta's good days less Colorado's."""
+    return "The word means the same at both" if one[1] > 0 and two[1] > 0 and abs(three[0]) <= HALF else "Not the same word at both"
 
 
 def apart(x, y, wx, wy, g, n=2000):
@@ -232,14 +239,19 @@ def check(data, n=2000):
     at = fresh_days(data)[1]
     with open(data / "storm-ski/colorado_words_key.csv") as f:
         key = {r["id"]: (r["place"], dt.date.fromisoformat(r["day"])) for r in csv.DictReader(f)}
-    rate = []
+    rate, ids = [], []
     for name in ("colorado_ratings.csv", "colorado_ratings2.csv"):
         with open(data / "storm-ski" / name) as f:
-            rate.append({r["id"]: float(r["rating"]) for r in csv.DictReader(f) if r["rating"] not in ("", "-")})
+            rows = list(csv.DictReader(f))
+        ids.append([r["id"] for r in rows])
+        rate.append({r["id"]: float(r["rating"]) for r in rows if r["rating"] not in ("", "-")})
+    if not (len(set(ids[0])) == len(ids[0]) == SHEET[0] and len(set(ids[1])) == len(ids[1]) == SHEET[1] and set(ids[1]) <= set(ids[0]) <= set(key)):
+        sys.exit("a reader left rows out, or added some")
     both = [i for i in rate[1] if i in rate[0]]
     x, y = (np.array([r[i] for i in both]) for r in rate)
     near, order = np.mean(np.abs(x - y) <= 1), ski.rank(x, y)
-    print(f"two readers, {len(both)} days: within a point {near:.0%}, rank agreement {order:.2f}" + ("" if near >= .8 and order >= .5 else " **the readers miss section 34's bars: no test**"))
+    agree = near >= .8 and order >= .5
+    print(f"two readers, {len(both)} days: within a point {near:.0%}, rank agreement {order:.2f}" + ("" if agree else " (under section 34's bars)"))
     q = [(*key[i], at[key[i][0]].day(key[i][1]), v) for i, v in rate[0].items()]
     place, day, c, score = (np.array(v, dtype=object) for v in zip(*q))
     score, winter, good = score.astype(float), np.array([ski.winter(d) for d in day]), np.array([v["good"] for v in c], bool)
@@ -251,11 +263,11 @@ def check(data, n=2000):
     there = above(np.full(len(ga), "CLN"), ga, sa, wa, g, n)
     print(f"1. a good day is rated above another fresh day at the same mountain: {say.format(*pooled)}, {len(score)} rated days, {good.sum()} good; " + ", ".join(f"{GAUGE[p][1]} {alone[p]:.0%} ({(good & (place == p)).sum()} against {(~good & (place == p)).sum()})" for p in GAUGE))
     print(f"   Alta measured the same way: {say.format(*there)}, {ga.sum()} against {(~ga).sum()}")
-    print(f"   **{verdict(alone, pooled, there, rated)}**")
-    one, two = apart(sa[ga], score[~good], wa[ga], winter[~good], g, n), apart(score[good], sa[~ga], winter[good], wa[~ga], g, n)
+    print(f"   **{verdict(alone, pooled, there, rated, agree)}**")
+    one, two, three = (apart(*v, g, n) for v in ((sa[ga], score[~good], wa[ga], winter[~good]), (score[good], sa[~ga], winter[good], wa[~ga]), (sa[ga], score[good], wa[ga], winter[good])))
     print(f"2. average rating, good and other fresh days: Colorado {score[good].mean():.2f}, {score[~good].mean():.2f}; Alta {sa[ga].mean():.2f}, {sa[~ga].mean():.2f}")
-    print("   Alta's good days less Colorado's others {:+.2f} ({:+.2f} to {:+.2f}); Colorado's good days less Alta's others {:+.2f} ({:+.2f} to {:+.2f})".format(*one, *two))
-    print(f"   **{'The word means the same at both' if one[1] > 0 and two[1] > 0 else 'Not the same word at both'}**")
+    print("   Alta's good days less Colorado's others {:+.2f} ({:+.2f} to {:+.2f}); Colorado's good days less Alta's others {:+.2f} ({:+.2f} to {:+.2f}); Alta's good days less Colorado's {:+.2f} ({:+.2f} to {:+.2f})".format(*one, *two, *three))
+    print(f"   **{same(one, two, three) if verdict(alone, pooled, there, rated, agree) == 'It holds' else 'not read: the first reading stops it'}**")
     print("beside it, no reading (pairs at one mountain)")
     inch = np.array([v["n1"] + v["n2"] for v in c])
     many = inch > np.array([np.median(inch[place == p]) for p in place])

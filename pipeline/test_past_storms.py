@@ -123,6 +123,9 @@ say = {"CABTP": .7, "SCEC2": .7, "STORM": .7}, r, r, {"CABTP": 60, "SCEC2": 60, 
 assert c.verdict(*say) == "It holds" and c.verdict({**say[0], "STORM": .5}, *say[1:]) == "Leans the right way, too weak to use"
 assert c.verdict(say[0], r, (.6, .52, .7), say[3]) == "Leans the right way, too weak to use", "Alta's own days have to pass too"
 assert c.verdict(say[0], (.66, .49, .8), r, say[3]) == "Doesn't hold" and c.verdict(*say[:3], {"CABTP": 39, "SCEC2": 60, "STORM": 60}) == "No test"
+assert c.verdict(*say, agree=False) == "No test", "readers who disagree stop it"
+up = (1., .6, 1.4)
+assert c.same(up, up, (.4, 0, .8)) == "The word means the same at both" and {c.same(up, up, (.6, .1, 1.)), c.same((.1, -.1, .3), up, (0, 0, 0)), c.same(up, (.1, -.1, .3), (0, 0, 0))} == {"Not the same word at both"}
 x = c.apart(better[good], better[~good], winter[good], winter[~good], g, 300)
 assert .7 < x[0] < 1.3 and x[1] < x[0] < x[2]
 import json  # noqa: E402
