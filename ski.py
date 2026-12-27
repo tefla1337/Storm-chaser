@@ -24,4 +24,6 @@ r("return{again(){last=''},at,","return{again(){last=''},has:k=>list.has(k),stee
 # trees seen from the snow: they stand upright when you look up at them, and one right at your ski tips steps aside
 r("float D=length(V);V/=D;vec3 X=normalize(vec3(V.z,0.,-V.x))","float D=length(V);V/=D;if(V.y<0.){V.y=0.;V=normalize(V+vec3(1e-5,0.,0.));}vec3 X=normalize(vec3(V.z,0.,-V.x))")
 r("sh=clamp((min(F,1.)*1.12-rank)/.12,0.,1.);\n  // kinds","sh=clamp((min(F,1.)*1.12-rank)/.12,0.,1.);if(cameraPosition.y<b.y+h+1.)sh*=smoothstep(2.,4.,distance(cameraPosition.xz,b.xz));\n  // kinds")
+r("async function load(m){const me=++busy,R=D[m];","async function load(m){SKI.shut();if(MEAS.on)MEAS.set(false);const me=++busy,R=D[m];")
+r("'+','-'].includes(k)&&e.target==box){","'+','-'].includes(k)&&e.target==box&&!SKI.on){")
 open(sys.argv[2],'w',encoding='utf-8').write(t);print('ski ok')
