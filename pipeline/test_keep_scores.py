@@ -70,6 +70,8 @@ for new in (b"date,kind\n2027-01-31,first\n2027-03-31,second\n", b"date,kind,not
             b"date,kind,note,extra\n2027-03-31,second,,\n2027-01-31,first,\"a, b\",\n"):
     assert ks.lost("scores/utah-rrfs-looks.csv", LOOKS, new), new
 assert ks.lost("x.csv", b"h\r\n1,5\r\n", b"h,new\r\n1,5\r\n2,6\r\n") == ""      # score_forecasts.py's upgrade_header: the header alone changes
+assert ks.lost("x.csv", b"h,v\n1,5\n", b"h,v2\n1,5\n") == "lost the column(s) v"          # the last column renamed by adding to its name
+assert ks.lost("x.csv", b"h,v\r\n1,5\r\n", b"h,v\n1,5\r\n2,6\n") == ""                   # the same header with another line end
 assert ks.lost("x.json", b'{"a": 1}', b'{"a": 2, "b": 1}') == "" == ks.lost("x.json", b"{oops", b"{}")
 for new in (None, b"", b'{"a": ', b"{}", b'{"b": 1}'):
     assert ks.lost("x.json", b'{"a": 1}', new), new

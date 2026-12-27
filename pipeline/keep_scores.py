@@ -72,7 +72,8 @@ def lost(name, old, new):
     if name.endswith(".md"):
         return "" if new == old else "changed"
     (head, _, rows), (head2, _, now) = old.partition(b"\n"), new.partition(b"\n")
-    if head2.startswith(head.rstrip(b"\r")) and now.startswith(rows):
+    h, h2 = head.rstrip(b"\r"), head2.rstrip(b"\r")
+    if (h2 == h or h2.startswith(h + b",")) and now.startswith(rows):   # the comma: `v` made `v2` is a lost column, not a longer header
         return ""   # rows only added at the end
     was, has = (csv.DictReader(io.StringIO(b.decode("utf-8", "replace"), newline="")) for b in (old, new))
     gone = [c for c in was.fieldnames or [] if c not in (has.fieldnames or [])]
