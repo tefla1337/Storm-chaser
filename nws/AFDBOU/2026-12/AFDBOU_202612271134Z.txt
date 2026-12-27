@@ -1,0 +1,97 @@
+FXUS65 KBOU 271134
+AFDBOU
+
+Area Forecast Discussion
+National Weather Service Denver/Boulder CO
+434 AM MST Sun Dec 27 2026
+
+.KEY MESSAGES... 
+
+- Another round of light mountain snow expected today with 
+  generally T-2" of accumulation. 
+
+- A brief period of gusty winds to move into the lower foothills
+  and nearby adjacent plains Sunday afternoon. 
+
+- Mostly dry and mild from Monday through New Year's Day. The 
+  next system arrives January 2-4. 
+
+&&
+
+.DISCUSSION /Through Saturday/...
+Issued at 1057 PM MST Sat Dec 26 2026
+
+Upper-level ridging is evident on water vapor imagery this 
+evening as we sit in between shortwave passages. ACARS soundings 
+and cross sections show a very dry airmass is in place under the 
+ridge, especially in the mid-levels. Observations confirm this 
+with multiple mountain dewpoint observations currently ranging 
+between -15F to -34F. Through the night tonight, upper-level 
+moisture will start to increase ahead of our next quick-hitting 
+shortwave that will move across the Rockies on Sunday. A brief 
+period of weak QG ascent is expected beginning Sunday morning that
+will aid in another round of light mountain snow showers. 
+Snowfall totals will be very light with this round, with another 
+slight downtick in expected amounts with this forecast package. 
+Generally a trace to an inch for most mountain locations above 
+9,000', and up to 2" likely for the Park Range. Another cold front
+will slide south across Colorado Sunday evening. Ahead of the 
+front, temperatures across the plains will warm into the 50s 
+through the afternoon, with some localized areas of elevated fire 
+weather conditions developing over portions of the plains where 
+relative humidity values will drop into the low to mid teens. 
+Subsidence will quickly set in by Sunday evening, shutting off any
+remaining mountain snow showers. This will also likely force some
+stronger gusts down the Front Range foothills in the late 
+afternoon/early evening, where a brief period of 45-55 mph gusts 
+could make their way into the lower foothills and nearby adjacent
+plains.
+
+Mild and dry conditions are in store for the forecast area from 
+Monday through the rest of 2026. Upper-level ridging will dominate 
+outside of one more quick shortwave on Tuesday. A warming trend is 
+expected for the second half of the week, with some lower elevations 
+warming into the upper 50s to low 60s to kick off 2027. 
+
+Things become more interesting by the end of the forecast period. 
+Ensembles have been persistently hinting at increased chances for 
+widespread precipitation in the 1/2-1/4 period for several cycles 
+now. While there are still plenty of differences in track and 
+timing, there is agreement amongst all the ensemble suites that a 
+closed low will deepen somewhere east of the Rockies (centered as 
+far south as the Texas Panhandle and as far north as eastern 
+Wyoming) as early as late Saturday night. There still remains a 
+rather large spread on QPF and snowfall amounts, however, the 
+majority of all members out of the GFS, ECMWF, and Canadian 
+ensembles show measurable snowfall returning to the lower 
+elevations. 
+
+&&
+
+.AVIATION /12Z TAFS through 12Z Monday/...
+Issued at 434 AM MST Sun Dec 27 2026
+
+VFR conditions will persist through the TAF period. SW-WSW winds
+at KDEN are expected to prevail through about 18Z. We still expect
+a turn to the NW 18Z-19Z, give or take an hour, as mixing and 
+surface gradients strengthen. A few gusts to ~25 kts are likely  
+at KDEN and KAPA which will last until about 23Z-24Z. Then winds 
+should attempt to turn more NE (70-80% probability) behind a 
+backdoor cool front arriving 00Z-01Z, becoming VRB for a few hours
+03Z-06Z and then transitioning to the more typical southerly 
+drainage winds after 06Z. KBJC will be more prone to a combination
+of subsidence and mountain wave enhancement, so a few gusts to 
+32-42 kts are expected there this afternoon, likely peaking 
+21Z-24Z before the backdoor front arrives. 
+
+&&
+
+.BOU WATCHES/WARNINGS/ADVISORIES...
+None.
+
+&&
+
+$$
+
+DISCUSSION...9
+AVIATION...20
