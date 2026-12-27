@@ -161,6 +161,25 @@ def test_no_storm_maps_no_requests():
     ar.main(d, MORNING, lambda k: 1 / 0)
 
 
+def test_the_last_day_a_run_was_open_is_kept():
+    """A bowl shut for a day by wind is told from one that has not opened: Jackson's Headwall runs, Dec 24 to 26 2026."""
+    d, hours = site("Fremont", "Corbet's Couloir", "Sundance"), dt.timedelta(hours=24)
+    (d / "data" / "groomed.json").write_text(json.dumps({"jackson": {"runs": ["Fremont", "Corbet's Couloir"], "days": {"2026-12-05": "oc", "2026-12-21": "oc", "2026-12-22": "cc"}}}))
+    read = lambda now, f: ar.main(d, now, lambda k: jackson(("Fremont", f, ""), ("Corbet's Couloir", "CLOSED", ""), ("Sundance", "OPEN", "GROOMED"))) or load(d, "maps/status.json")["jackson"]
+    x = read(MORNING, "CLOSED")                                                      # the first time, from the mornings kept so far
+    assert x["seen"] == {"Fremont": "2026-12-21"} and x["r"]["Fremont"] == "c" and x["at"].startswith("2026-12-23T16")
+    x = read(MORNING + dt.timedelta(hours=3), "OPEN")                                # opened at noon, which the morning record never sees
+    assert "seen" not in x and load(d, "data/groomed.json")["jackson"]["days"]["2026-12-23"][0] == "c"
+    assert read(MORNING + hours, "CLOSED")["seen"] == {"Fremont": "2026-12-23"}
+    assert "seen" not in read(MORNING + hours * 15, "CLOSED")                        # too long ago to say it will be back
+
+
+def test_runs_on_hold_are_named():
+    d = site("Slalom Slope", "Pallavicini", "Ramrod", mountain="abasin")
+    x = ar.main(d, MORNING, lambda k: powder(("Slalom Slope", "hold", "No"), ("Pallavicini", "closed", "No"), ("Ramrod", "open", "Yes"))) or load(d, "maps/status.json")["abasin"]
+    assert x == {"d": "2026-12-23", "r": {"Slalom Slope": "c", "Pallavicini": "c", "Ramrod": "g"}, "at": "2026-12-23T16:00:00+00:00", "wait": ["Slalom Slope"]}
+
+
 if __name__ == "__main__":
     tests = [f for n, f in sorted(globals().items()) if n.startswith("test_")]
     for t in tests:
