@@ -61,6 +61,7 @@ item when it's done (CLAUDE.md, "One home per fact").
          description. Its questions and minimum count: the header; every answer is a description, no finding (PR 51 review).
          **No hit rate is read before Feb 10. Wed Feb 10 and Wed Mar 10 2027 are looks:** our miss, over or under, and how often the range held, told to
          Aybars with rows and storms beside each, and nothing changes because of them (the header, "Early looks").
+         The same two days, and on Sat May 1 with every line open: tell him what `latest/side-by-side.md` on `obs` shows (our call and the models on the same mornings), with rows and storms, no winner named.
          The backtest beside it (six seasons of the Blend, the model, not our calls) is in research-data
          `blend/score/results/beside.md` and read in `research/backtest.md`, "Backtest beside the live card": at the
          first reading, set its Q1–Q2 lines beside the live ones, populations kept apart (that section's proposal 2).
