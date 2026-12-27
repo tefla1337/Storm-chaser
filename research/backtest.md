@@ -5540,12 +5540,12 @@ As the rules set out, the comparison with Alta was not run, and the second readi
 - **In inches, over three mornings:** Snowmass was missed by 4.1" on average against the usual's 4.8", Steamboat by 4.8" against 5.4", Copper 3.4" against 3.6", A-Basin 3.0" against 3.1", Winter Park 4.3" against 4.5".
 - **Closer in there is far more to know:** first due 3 to 7 mornings out the five together did 41% better than the usual (35 to 47), Snowmass 58%.
 - **The level swings from winter to winter.** With factors learned from other winters, mornings 10 to 14 came to 1.36 to 1.53 times what was reported in 2025-26, at all five, and 0.75 to 0.86 in 2023-24. Over all six it was 1.00 to 1.05.
-- **The gauges, read first in water, had less of it:** 5% together (-1 to 11), Snowmass 12%, Steamboat 11%, and 0 to 2% at the other three.
+- **The gauges, read first in water, had less of it:** 5% together (-1 to 11), Snowmass 12%, Steamboat 11%, and 0 to 2% at the other three. Their range held as well (10 or 11% over the top).
 - **The four points around a mountain did no better than the chart's one cell** (within 2 points at all five).
 
 **The factors a live number would use** (reported over forecast; European on its last three winters, American on six): Steamboat 1.32 and 2.02, Copper 1.53 and 1.55, A-Basin 1.20 and 1.36, Snowmass 1.45 and 1.23. Steamboat's European one fell each winter, 1.57, 1.33, 0.99.
 
-**Tried on a real run, 00z 12/27.** NBM ends at January 6; January 7 to 10 come to about 1" a morning at all four (0.5" to 1.2"), 3" to 4" in all. The boxes read alike while the share of runs with snow goes from 22 to 45%, so the test copy keeps that share behind the inches.
+**Tried on a real run, 00z 12/27.** NBM ends at January 6; January 7 to 10 come to about 1" a morning at all four (0.5" to 1.2"), 3" to 4" in all. That is about half of what they report on an average morning (1.2" to 2.0"), so it leans dry, which a row of 1"s doesn't say. The boxes read alike while the app's share of runs with snow (its five ensembles averaged, as it stood at 7:18 am MT) goes from 22 to 45%, so the test copy keeps that share behind the inches.
 
 **What it changes.** Nothing yet. On his yes the four get those mornings in the app and Winter Park keeps the share of model runs, with a line on why.
 

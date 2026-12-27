@@ -217,10 +217,10 @@ def possible(ws):
     return np.array([v[np.arange(len(v)), (c >= q - 1e-9).argmax(1)] for q in (TOP, 1 - TOP)])
 
 
-def read(ws, n_mornings, n):
-    """One view at one mountain: the average's squared miss against the usual's, and the reports over and under the possible range (whole inches, as the page shows it)."""
+def read(ws, n_mornings, n, whole=True):
+    """One view at one mountain: the average's squared miss against the usual's, and the reports over and under the possible range (whole inches, as the page shows it; water isn't rounded)."""
     dr, y, avg, usual = redraw(ws.day, n_mornings, n), ws.y, ws.avg, ws.usual
-    lo, hi = np.floor(possible(ws) + .5)
+    lo, hi = np.floor(possible(ws) + .5) if whole else possible(ws)
     one = np.ones(len(y))
     (a, aa), (b, bb) = dr.sums((avg - y) ** 2, (usual - y) ** 2)
     r, low = p15.span(aa / bb), p15.span(aa / bb, (10, 90))
@@ -276,12 +276,12 @@ def says(v):
 SINGLE = "one morning, 10 to 14"
 
 
-def readings(rs, have, n=p15.DRAWS, views=tuple(VIEWS)):
+def readings(rs, have, n=p15.DRAWS, views=tuple(VIEWS), whole=True):
     """({mountain: its readings}, {view: (gain, range) of the five together}, the form)"""
     ws = {v: {c: windows(rs, have, c, v) for c in HOME} for v in views}
     five, out = {v: together(ws[v], VIEWS[v][1], n) for v in views}, {}
     for c in HOME:
-        got = {v: read(ws[v][c], VIEWS[v][1], n) for v in views}
+        got = {v: read(ws[v][c], VIEWS[v][1], n, whole) for v in views}
         f, m = one_factor(rs, have, c, n), got[MAIN]
         out[c] = dict(views=got, one=f, factor=p15.say_factor(*f), worth=says_worth(five[MAIN][1], m["gain_low"]), top=says_top(*m["over"]))
         out[c]["word"] = says(out[c])
@@ -365,7 +365,7 @@ def page(fc, have, unit, words=True):
     """words: the readings' words. The gauges get none (section 65): the same numbers, to look at."""
     k = factors(fc, have)
     rs = rows(fc, k)
-    got, five, form = readings(rs, have)
+    got, five, form = readings(rs, have, whole=unit == "inches of snow")
     say = lambda w, by=": ": by + w if words else ""  # noqa: E731
     q = '"' if unit == "inches of snow" else '" of water'
     L = [f"# Colorado on the 15-day chart, in {unit}", "", "Rules: `research/PLAN.md` section 65. Script: `research/colorado_chart.py`. Totals and shares only; no report is listed. Brackets: 95%. Each winter is read with factors made without it." + ("" if words else " **The gauges give no word: numbers to look at only.**"), "",
