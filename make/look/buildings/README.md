@@ -12,6 +12,8 @@ Data: one `maps/<map>-bld.json` a map (1.3 MB in all).
 6. `export.py <maps>`: writes the JSON. Names in `names.json`, one line about each in `say.json`.
 7. `patch.py <in> <out>`, then look: `shot.js`, `ui.js`; `faults.js` repeats the faults a review found (old graphics, view buttons, switching mountains, a missing file). `mkcopy.py` packs a copy for claude.ai (`trycopy.js` tries it).
 
+`words.js` compares the words on the page with the live one (the plan must not change).
+
 Outlines and the built models (steps 1 and 4): project files, `map-buildings/keep.tar`.
 
 **Years of the scans**: Copper and A-Basin 2016, Winter Park 2020, Steamboat 2020 and 2024, Highlands 2024, Alta/Snowbird 2018 and 2023, Jackson 2020 and 2021. Anything newer must go in by hand.
