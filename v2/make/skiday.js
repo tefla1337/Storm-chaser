@@ -18,6 +18,10 @@ const [OUT, ...only] = process.argv.slice(2),
       [k, r] = m.split(":"),
       p = await b.newPage({ viewport: { width: 780, height: 416 }, deviceScaleFactor: 1.6 });
     await p.route("**/blank", (q) => q.fulfill({ contentType: "text/html", body: `<style>body{margin:0}iframe{width:780px;height:416px;border:0}</style><iframe id="f"></iframe>` }));
+    let busy = 0;
+    p.on("request", () => busy++);
+    p.on("requestfinished", () => busy--);
+    p.on("requestfailed", () => busy--);
     p.on("pageerror", (e) => console.log(slug, e.message));
     p.on("console", (e) => e.type() === "error" && !/Failed to load/.test(e.text()) && console.log(slug, e.text().slice(0, 300)));
     await p.goto(AT + "blank");
@@ -32,6 +36,7 @@ const [OUT, ...only] = process.argv.slice(2),
             const q = e.data?.stage;
             if (q?.ready) ask({ m, view: "plan" });
             if (!q?.plan) return;
+            f.contentWindow.STILL?.on && f.contentWindow.STILL.set(0); // the slow average of a view held still: here it would keep an early picture, without its trees
             if (!q.plan.days.length) return done(got);
             got[q.plan.day] = q.plan;
             todo ??= q.plan.days.slice();
@@ -45,6 +50,12 @@ const [OUT, ...only] = process.argv.slice(2),
         }),
       [m, Date.parse(app.made) + 6e4],
     );
+    await p.waitForFunction(() => document.getElementById("f").contentWindow.TREES.shown > 0, null, { polling: 1000, timeout: 180000 }); // the trees come last, and a picture without them looks right enough to miss
+    for (let calm = 0; calm < 3; calm = busy ? 0 : calm + 1) await p.waitForTimeout(1000); // the trees' own pictures and the finer ground
+    await p.evaluate(async () => {
+      const w = document.getElementById("f").contentWindow;
+      for (let i = 0; i < 6; i++) await new Promise((k) => w.requestAnimationFrame(k)); // everything that has come is drawn within a few frames
+    });
     await p.evaluate(() => (document.getElementById("f").contentWindow.requestAnimationFrame = () => 0)); // drawing on and on, without a graphics card, leaves no time for the picture
     await p.screenshot({ path: `${OUT}/day-${slug}.png` });
     await p.close();

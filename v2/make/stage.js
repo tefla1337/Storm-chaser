@@ -163,7 +163,7 @@ const STAGE = (() => {
   pick = (n, go) => {
     pick0(n, go);
     const a = PL.a?.[n - 1] || M?.R.areas[n - 1];
-    if (a) up({ area: { i: n - 1, n: a.nm || openName(M.R, a)[0], lo: a.e[0], hi: a.e[1], mean: a.e[2], steep: a.e[3], sun: hrs(M.R.areas[n - 1]), mark: a.h == null ? "" : `${MK[a.h]} ${LV[a.h]}`, runs: M.R.areas[n - 1].r.filter((x) => M.R.runs.some((r) => r[0] == x)).map((x) => ({ n: x, st: M.R.st?.r[x] || "" })) } });
+    if (a) up({ area: { i: n - 1, n: a.nm || short(a.n), lo: a.e[0], hi: a.e[1], mean: a.e[2], steep: a.e[3], sun: hrs(M.R.areas[n - 1]), mark: a.h == null ? "" : `${MK[a.h]} ${LV[a.h]}`, runs: M.R.areas[n - 1].r.filter((x) => M.R.runs.some((r) => r[0] == x)).map((x) => ({ n: x, st: M.R.st?.r[x] || "", back: back(M.R, x) })) } });
   };
   SPOT.open = (l, p) => {
     if (p) up({ spot: LOC[st.m].indexOf(l) });
@@ -227,7 +227,7 @@ const STAGE = (() => {
     /* the sharper page stripes a line where it goes over a cliff; it can tell once the fine ground there has loaded */
     const cliff = zone || typeof LINES == "undefined" || !LINES.worst ? 0 : Math.max(0, ...all.map(LINES.worst));
     const len = zone || S5.length > 12 ? 0 : reach(null, new Set());
-    return { n: r[0], zone, mark: r[2] ? r[2].map((l) => `${MK[l]} ${lvn(l)}`).join(", ") : "", osm: !!r[3], st: R.st?.r[r[0]] || "", when: R.st ? when(R) : "", top: Math.round((hi * FT) / 10) * 10, foot: Math.round((lo * FT) / 10) * 10, len: len ? len * FT : null, steep: zone || !steep ? null : Math.round(steep), sun, cliff };
+    return { n: r[0], zone, mark: r[2] ? r[2].map((l) => `${MK[l]} ${lvn(l)}`).join(", ") : "", osm: !!r[3], st: R.st?.r[r[0]] || "", when: R.st ? when(R) : "", back: back(R, r[0]) ? lastOpen(R, r[0]).replace(/[()]/g, "").trim() || "on hold" : "", top: Math.round((hi * FT) / 10) * 10, foot: Math.round((lo * FT) / 10) * 10, len: len ? len * FT : null, steep: zone || !steep ? null : Math.round(steep), sun, cliff };
   }
 
   /* the words are the page's to print, so here this only fetches what the view needs */
@@ -265,13 +265,13 @@ const STAGE = (() => {
             shade: st.c,
             days: [...$("fc").querySelectorAll("[data-d]")].map((b) => b.dataset.d).filter((d) => d != "hand"),
             title: $("hd").textContent,
-            say: inOrder($("sum").textContent),
+            say: inOrder($("sum").textContent.replace(/ Left out: .*$/, "")), // the page says that in a line of its own
             care: PL.care || "",
             first: trees(),
-            shut: mine(M.R).flatMap((a) => (shut(M.R, a) ? [short(a.n)] : openName(M.R, a)[1]).map((n) => ({ i: M.R.areas.indexOf(a), n }))),
+            shut: Object.values(PL.a || {}).flatMap((a) => (a.shut ? [short(M.R.areas[a.i].n)] : (a.out || []).filter((n) => !/^the rest of /.test(n))).map((n) => ({ i: a.i, n }))),
             list: M.R.st?.d || null,
             forecast: X ? $("fsay").textContent : "",
-            groups: PL.g.map((g, k) => ({ name: g[0], no: g[2] == 4, color: PIN[g[2] == 4 ? 4 : k], areas: g[1].map((a) => ({ i: a.i, n: a.nm, part: a.part, mark: `${MK[a.h]} ${LV[a.h]}`, why: PL.why(a) })) })),
+            groups: PL.g.filter((g) => g[2] != 4).map((g, k) => ({ name: g[0], color: PIN[k], areas: g[1].map((a) => ({ i: a.i, n: a.nm, part: a.part, hope: a.hope, mark: `${MK[a.h]} ${LV[a.h]}`, why: PL.why(a) })) })),
           },
         });
       const F = surface();
