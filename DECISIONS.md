@@ -13,6 +13,11 @@ without new evidence, and name the line you're challenging when you do.
 
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
+## 2026-12-27
+- Jackson's new snow on the storm maps follows the hill's own snow stakes: mid-mountain gets 83% of Rendezvous Bowl's, not 70%. Forecasts and the other maps stay as they are (decision card, "Yes, put it live"; db41643 on `storm-maps`, its own undo). → `research/backtest.md`, "Where does new snow land by height on each mountain?"
+- Alta's updates get a paragraph on the past storms that looked most like the one coming: the New Year's trip first, then Alta storms 4 to 7 days out. It never moves our inches or the call (decision card, "Yes, add it"). → `pipeline/SCAN.md`, "Past storms like it"
+- The ten storms on the "Storms like New Year's" page get graded on January 4, and the same is to be tested and shown for Jackson and Colorado ("I want all of those done too and graded if it makes sense"). → `TODO.md`
+
 ## 2026-12-26
 - Three layers come off the storm maps to free 332 MB for ground detail: the close-up aerial photos, the record snow depth (and Alta's thin Christmas 2025), and Snowmass's map; "Highlands stays" ("yeah we can remove the following as you rec"). Snowmass's forecast and grading go on. How to bring each back: `README.md` on `storm-maps`, "Taken off the site".
 - The storm maps' text says a change of wind can be missing from the forecast, not only early or late (decision card, "Yes, add it"; 8f677c09 on `storm-maps`, its own undo). → `research/backtest.md`, "Does HRRR turn the wind early or late at the Colorado mountains?"
