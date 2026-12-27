@@ -116,6 +116,18 @@ def test_colorado_sites_only():
     assert codes - set(o.SITES), "no other site to refuse"
 
 
+def test_the_short_copy_scan_asks_for():
+    """SCAN.md: a day's name and number, each temperature-and-ratio line and the snow line under it are all it reads."""
+    lines, keep = [x.strip() for x in TEXT.splitlines() if x.strip()], []
+    for a, b in zip(lines, lines[1:]):
+        if a in o.WEEKDAYS or o.PERIOD.fullmatch(a):
+            keep += [a, b]
+    assert len(keep) < len(lines) / 2 and o.row("\n".join(keep), "SMASS", AT) == o.row(TEXT, "SMASS", AT)
+    scan = (HERE / "SCAN.md").read_text(encoding="utf-8")
+    shown = scan.split("the script reads only each day's name and number, each `")[1].split("`")[0]
+    assert o.PERIOD.fullmatch(shown), shown
+
+
 if __name__ == "__main__":
     fails = 0
     for name, f in sorted(globals().items()):

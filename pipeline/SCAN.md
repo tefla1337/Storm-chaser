@@ -1,6 +1,8 @@
 # The app's updates: procedure
 
-Three scheduled runs a day write the web app's words, snow numbers and calls by this file; four short ones between them read one new release each, by `pipeline/SCAN-SHORT.md` alone. Each starts when its news is in (Aybars, Dec 26 2026): the **overnight update** (opens at 4:05 am MT, in the cloud, waits for the 00z ensembles; it does the day's numbers, and nothing goes to his phone unless a GO or WATCH appears or falls), the **morning update** (9:35 am, when the forecasters' posts and most resort reports are up; shorter) and the **afternoon update** (opens at 1:05 pm, [waits for the 12z European ensemble](#wait-for-the-runs), writes by about 2). The short ones open at 12:15, 4:15, 6:15 and 11:15 pm. The early check, about 3:40 am, silent unless a GO covers that day: `pipeline/SCAN-EARLY.md`. Change steps here, not in the task prompts. Tiers and rules: `ROADMAP.md` §1–3 (read it). Why a step exists: `pipeline/SCAN-NOTES.md`, same headings. **The notes aren't part of the run's read.**
+**Read this file in five calls, all in one message** (`cat` is cut): `head -c 28000 pipeline/SCAN.md` · `tail -c +28001 pipeline/SCAN.md | head -c 28000` · `tail -c +56001 pipeline/SCAN.md | head -c 28000` · `tail -c +84001 pipeline/SCAN.md | head -c 28000` · `tail -c +112001 pipeline/SCAN.md`. A part may start or end in the middle of a line.
+
+Three scheduled runs a day write the web app's words, snow numbers and calls by this file; four short ones between them read one new release each, by `pipeline/SCAN-SHORT.md` alone. Each starts when its news is in: the **overnight update** (opens at 4:05 am MT, in the cloud, waits for the 00z ensembles; it does the day's numbers, and nothing goes to his phone unless a GO or WATCH appears or falls), the **morning update** (9:35 am, when the forecasters' posts and most resort reports are up; shorter) and the **afternoon update** (opens at 1:05 pm, [waits for the 12z European ensemble](#wait-for-the-runs), writes by about 2). The short ones open at 12:15, 4:15, 6:15 and 11:15 pm. The early check, about 3:40 am, silent unless a GO covers that day: `pipeline/SCAN-EARLY.md`. Change steps here, not in the task prompts. Tiers and rules: `ROADMAP.md` §1–3. Why a step exists: `pipeline/SCAN-NOTES.md`, same headings. **The notes aren't part of the run's read.**
 
 ## What your prompt's words mean here
 The task prompts were written for the old brief and can't be changed. **Where a prompt and this file differ, this file wins.**
@@ -10,10 +12,32 @@ The task prompts were written for the old brief and can't be changed. **Where a 
 | "Read", "Think" and "Write" sections | [The morning update](#the-morning-update), whole |
 | "The overnight update" | [That section](#the-overnight-update), with the Overnight list |
 | "Afternoon second look" | [The afternoon update](#the-afternoon-update), whole. There is no light or full look and no practice mode: ignore an "Afternoon look" line |
-| Write `live/briefs/YYYY-MM-DD.md`; append `## Afternoon update` to it | Write `live/states.md` and `live/overview.md` instead. **Never make or change a `.md` or picture in `live/briefs/`.** The `.md` already there under today's name is a standing note, not a brief, and doesn't mean the morning update ran: leave it as it is, nothing in it reaches the app. Only [`issue_record.py`](#inputs-as-issued) writes there, and `brief_pointer.py` when a check tells you to run it |
-| Open today's brief; if it doesn't exist, reply one line and change nothing | It is that standing note, the same every day, or there is none: go on either way. What tells you the morning one was missed is [below](#late-missed-twice-or-refused) |
+| Write `live/briefs/YYYY-MM-DD.md`; append `## Afternoon update` to it | Write `live/states.md` and `live/overview.md` instead. **Never make or change a `.md` or picture in `live/briefs/`.** The `.md` already there under today's name is a standing note: leave it as it is. Only [`issue_record.py`](#inputs-as-issued) writes there, and `brief_pointer.py` when a check tells you to run it |
+| Open today's brief; if it doesn't exist, reply one line and change nothing | It is that standing note, or there is none: go on either way. What tells you the morning update was missed is [below](#late-missed-twice-or-refused) |
 | Append a line to `live/radar.md` ("Write step 2") | Nothing: that log is closed |
 | Finish with the brief or update, the GitHub link to the brief file, "section 3.1", "a quiet day is short" | [Write step 8](#write-step-8-final-message) is the message, with the app's link; a quiet day keeps [every part](#rules-for-the-writing) |
+
+## Few messages, each a full one
+Each message rereads the whole run so far, about 250,000 tokens: aim for 35 overnight, 50 in the morning, 45 after noon. This changes how things are read, never what, nor [the order](#run-order).
+- **What doesn't wait on an answer goes in one message,** as calls side by side (below, split by `·`). Commands sharing a call are joined by `;`. Page text, not screenshots (but the WeatherBell and trial charts).
+- **A call prints 28 KB at most,** or its end is lost. Below that print it whole, no `head` or `grep` first. **A read cut at the limit, by the tool or by you, is finished in the next message, never left.**
+- **Never side by side:** two calls that fetch (`git pull`, `git fetch`, `read_parts.py` but its `log`, the number scripts: they lock each other out), or two that use the browser. One of each is fine: the last pages' rows go out beside the next pages.
+- **Pull before your first write,** then not until the push: unsaved changes stop it.
+
+| Message | Its calls |
+|---|---|
+| Start | One: the pull, any dispatch, `sed -n '/^## 1\./,/^## 4\./p' ROADMAP.md`, `… decisions > /tmp/decisions.txt` (`…` is `python3 pipeline/read_parts.py`) |
+| Our side | Playbook `decide`, `patterns`, `method` · `chase-rules` · `model-trust` · `sites/` · `states.md` · `overview.md` · the decisions, `head -c 28000` and `tail -c +28001` · each open call's `… log` · the season file, "Dated" in `TODO.md`, and the columns you will write: `for f in forecasts experts decisions reported reported_check timing; do grep -vm1 '^#' live/$f.csv; tail -n 2 live/$f.csv; done` · the project memory. *Morning:* the browser skill, and one tool search for `browser_batch`, `navigate`, `javascript_tool`, `computer` (Chrome's and its tab tools too, if Seth is due) |
+| Morning pages | One `browser_batch` each, about five pages: the ten reports (two) · the stakes, Jackson's and Copper's own pages · `snow-summary` · the posts, the station page · WeatherBell · Seth's two |
+| Wait | Not in the morning: [it](#wait-for-the-runs), with its pull. Overnight before Our side; afternoon after it, `PMDEPD`, `PMDMRD` and `… discussions AFDSLC` |
+| Fetch | One: `git fetch -q --depth 1 origin $(for b in flow plumes obs site experts climo; do echo +$b:refs/remotes/origin/$b; done)`, `… plumes`. If it fails, fetch each branch alone |
+| Pages | `trend`, `nbm` · `nws` · `summary`, `manifest.json`, `cold_calm` and `similar` if due · `alta`, `obs`, the scorecard's top · `compare.json`, `app_radar.py` · but in the afternoon, `PMDEPD`, `PMDMRD` |
+| Discussions | A call of its own, time limit 5 minutes. Overnight all four, last; morning `… discussions --refs`, then only the new ones, by name |
+| Short range | Only once the [provisional call](#short-range-guidance-trial) is written down: `hours` · the RRFS plumes |
+| Numbers | One: `three_way.py --write`, `rest_of_storm.py`, `owed.py`, each `nws_rows.py --total` and `fam_total.py` you will quote, `… lifts` if [Snowbird's lifts](#late-lifts-at-snowbird) need it |
+| Live trip | On the [draft call](#draft-call-and-live-trips) and its paragraphs, [item 8](#run-order): the blind forecast, then avalanche and roads. The rows wait for its answer |
+| Rows | One: rows, `live/` logs, `TODO.md`, the scripts that follow the rows. Then both word files, the state detail first, in one message |
+| Check | One: `day_split.py`, `save_update.py`, `brief_check.py`, `preflight.py`. Then one with every fix, ending in the same four |
 
 ## Run order
 The linked section is the step.
@@ -47,32 +71,31 @@ First `git pull`, the clock (MT) and the dates in `live/states.md`:
 | Overnight late | Started before 7 am: all of it. Later: stop, `Overnight update missed.` The morning one does its work |
 | Morning late | Started 9 to 11:45 am: the morning update, all of it. Any other hour: stop, `Morning update missed.` The afternoon one does its reports and posts |
 | Overnight missed (in the morning, no section of `live/states.md` or `live/overview.md` has today's date) | The Overnight list in full, its *Morning* items and `issue_record.py` included, started with [Dispatch first](#dispatch-first) in place of the wait, with the morning's own sources. Headings `, morning`, rows `/morning`. `brief_check.py --morning` doesn't ask for the `nws` rows or yesterday's afternoon file: look yourself |
-| Both missed (in the afternoon, no section has today's date) | The same, with [the wait](#wait-for-the-runs), the afternoon's sources and Next ski day. Headings `, afternoon`, rows `/afternoon` |
+| Both missed (in the afternoon, no section has today's date) | The same, with the wait, the afternoon's sources and Next ski day. Headings `, afternoon`, rows `/afternoon` |
 | Only the morning missed | The afternoon as usual, and first the resort reports and today's posts ([the morning's](#the-morning-update) items 1 and 2) |
-| Afternoon late | Started before 9 pm: all of it, [the wait](#wait-for-the-runs) included (past its cutoff it takes one look), unless a section already ends `(<today>, afternoon)`: the 4:35 short update does it when it was missed. To midnight, the others missed or not: words and a `call` row, no other row, no `issue_record.py`; our numbers named by the day logged. After midnight: stop |
+| Afternoon late | Started before 9 pm: all of it, the wait included (past its cutoff it takes one look), unless a section already ends `(<today>, afternoon)`: the 4:35 short update does it when it was missed. To midnight, the others missed or not: words and a `call` row, no other row, no `issue_record.py`; our numbers named by the day logged. After midnight: stop |
 | Push refused | Fetch, rebase (keep both runs' rows), the [pre-push check](#write-step-7-check-save-then-commit) again, push; no second `save_update.py` unless words or rows changed. Never force. Another run has written this update: push nothing. No network: every 5 minutes, 6 times, then the message, `Not saved to GitHub` first |
 
 ## 1. Read (text first, images last; read each thing once)
 
 ### Effort ladder
-Read by how close and how compelling a storm is, and by its tier (ROADMAP §4).
+Read by how close and how compelling a storm is, and by its tier.
 
 | Radar state | Read |
 |---|---|
-| Every day | The [Always](#always) list. |
-| Dry for the period | Nothing more. |
+| Every day | The [Always](#always) list; dry for the period, nothing more |
 | Storm signal 3–10 days out | + Colorado plumes for sites with a signal within 5 days, + WeatherBell multi-run QPF (AIFS + ECMWF ENS) at Alta/Jackson, + [Seth](#when-a-target-has-a-signal) on his own trigger |
 | WATCH (4–6 days) or Tier 1 possibility | + WeatherBell member view, + lake effect (Utah), + rarity and lookalikes (Think) |
-| COMMIT (2–3 days) | + all expert posts, the short-range trial for covered phases; for a [live trip](#draft-call-and-live-trips) (Tier 1–2) also the avalanche and road lines and the blind second forecast |
+| COMMIT (2–3 days) | + all expert posts, the short-range trial for covered phases; for a live trip (Tier 1–2) also the avalanche and road lines and the blind second forecast |
 | EXECUTE (0–1 day) | + lift ops and terrain-opening notes, timing rechecked against observations, roads on departure morning; Colorado day-before trial at every update |
 
 ### Dispatch first
-**First thing, once each:** `for w in flow plumes obs; do gh api -X POST repos/tefla1337/Storm-chaser/actions/workflows/$w.yml/dispatches -f ref=main; done`
+**First thing, once each (the overnight and afternoon updates [wait](#wait-for-the-runs) instead):** `for w in flow plumes obs; do gh api -X POST repos/tefla1337/Storm-chaser/actions/workflows/$w.yml/dispatches -f ref=main; done`
 
-Fetch the branches ~5–8 min later. The overnight and afternoon updates don't start this way: they [wait](#wait-for-the-runs).
+Fetch the branches ~5–8 min later.
 
 ### Wait for the runs
-The overnight and afternoon updates. Hourly jobs and a watcher (`pipeline/new_runs.py`) fetch and read each run within minutes of its posting, so wait for what they save, don't start them:
+The overnight and afternoon updates. Other jobs fetch each run within minutes of its posting: wait for them, don't start them:
 1. `gh api -X POST repos/tefla1337/Storm-chaser/actions/workflows/obs.yml/dispatches -f ref=main`.
 2. Afternoon: `python3 pipeline/wait_runs.py --for euro --until 13:35`; overnight: `python3 pipeline/wait_runs.py --until 05:15`; **with the command's time limit set to 10 minutes** (it waits up to 8 a call). Exit 3: the same command again, at once. **Any other exit: go on.** 0: all in, and its last line names the run. 4: the cutoff came; paste its last line in Data gaps. Anything else: "couldn't check which runs are in".
 3. `git pull`, then fetch the branches (`obs` takes two minutes from its dispatch). Only if it said the European ensemble isn't in, or couldn't look: [dispatch](#dispatch-first) all three once, fetch 5–8 min later, and go on with what is there.
@@ -80,11 +103,11 @@ The overnight and afternoon updates. Hourly jobs and a watcher (`pipeline/new_ru
 A run that lands after the cutoff is the next update's; nothing is rerun for it. In daylight time (from Mar 14 2027) runs land an hour later on the clock: `--until 14:35` and `--until 06:15`, and the two open at 2:05 pm and 5:05 am.
 
 ### Always
-In this list **`…` is `python3 pipeline/read_parts.py`**: what an update needs of a big file, word for word, then what it left out. Run each on its own and see its `LEFT OUT` line: if your tool cut the output, read the rest before you go on (`decisions` is about 37 KB). `READ WHOLE`: open that file. Any other exit 1: use what it printed and do what its lines say.
+`…` ([above](#few-messages-each-a-full-one)) prints what an update needs of a big file, word for word. Each says what it left out, `LEFT OUT`; no such line: it was cut, read the rest. `READ WHOLE`: open that file. Any other exit 1: use what it printed and do what its lines say.
 - **Playbook:** `playbook/decide.md`, `patterns.md`, `model-trust.md`, `chase-rules.md`; `playbook/sites/` for any region with a signal.
 - **`DECISIONS.md`:** `… decisions`. Before you propose or rule out anything: `… decisions --find <words>`. Sync: read the project memory file `/projects/01a26305-bd18-777f-98e1-c9274386a280/areas/storm-chaser.md` (the run's own memory or file tool; not found: "project memory not read" in Data gaps); any decision there that's missing from `DECISIONS.md` (not printed, and `--find` has nothing under two sets of its words) gets a line (dated as the memory says, "via chat"), committed with the update, without what a [public page](#nothing-personal) can't hold; one that overturns an older line says "replaces", and the old one is struck through. A `Decision log row:` line there goes to `live/decisions.csv` ([Write step 3](#write-step-3-open-calls-and-the-decision-log)).
 - **`live/`:** open (unverified) calls, each by `… log live/<file>.md` (its first lines: the call, and whether it changed; whole to verify one, or before changing its call), the latest `live/season-*.md` and, whole, `live/states.md` and `live/overview.md`.
-- **Generated branches** (`git fetch --depth 1 origin <branch>`, then `git show FETCH_HEAD:<path>`):
+- **Generated branches** ([one fetch](#few-messages-each-a-full-one), then `git show origin/<branch>:<path>`):
   - `flow`:
     - `latest/trend.md`, `latest/summary.md` (6-hourly detail `latest/<CODE>.md` only if needed). A 06z/18z IFS header says where the older run takes over.
     - `latest/nbm.md`: NBM by ski morning. Its water stops 36 h after the run, and a "–" after that is not a dry day: for later days quote NBM's snow alone and take water from the ensembles, never from an older page or run, or from snow divided by a ratio. The "Gauge check only" line is for the scorer, never a forecast's number.
@@ -96,9 +119,9 @@ In this list **`…` is `python3 pipeline/read_parts.py`**: what an update needs
     - 700 hPa terrain: a summary title marked "regional flow" (JHRV, STORM) means 700 hPa runs below that summit: quote its wind as regional flow, never as a summit wind. "Under the model's ground" (CABTP, SCEC2, CO070 on most days) means that model has no 700 hPa wind or temperature there: use the nearest site with real flow and say so.
   - `obs`: `latest/obs.md`, and the top of `latest/scorecard.md` (snow at the resort first, water at SNOTEL beside it; ~10 lines each). If a site or lead time runs consistently high or low against the resort's report, or the NBM is beating us there, adjust today's call for it and say so in the live call. Ignore it until a slice has ~5 storms.
   - `climo` (weekly): `latest/climo.md`, only at WATCH or higher ([Rarity](#rarity)).
-  - `research-data` `rarity/resort_windows.md`, only at WATCH or higher ([Rarity](#rarity)): `… windows <site code>`.
+  - `research-data` `rarity/resort_windows.md`, only at WATCH or higher: `… windows <site code>`.
   - `plumes`: `latest/alta.md`; `… plumes` (`manifest.json` itself only if it says `READ WHOLE`).
-- **NWS discussions:** `… discussions` (or only `… discussions AFDSLC AFDRIW`): each office's newest one whole, with the `ref` for the expert log; under 2 minutes at worst. An office it names as `FAILED`: once more, then its last lines. Give each part its own "Issued" time.
+- **NWS discussions:** `… discussions`: each office's newest one whole, with the `ref` for the expert log. An office it names as `FAILED`: once more, then its last lines. Give each part its own "Issued" time.
 - **Pattern discussions** (IEM): `PMDEPD` (WPC, days 3–7), `PMDMRD` (CPC 6–10 / 8–14).
 - **IEM down:** `… discussions` turns to the NWS raw-text server, then the newest saved, and says so: name it in Data gaps. Pattern discussions: that server by hand (`fallback` in `pipeline/experts.json`), else the `experts` branch. Never take discussion text from api.weather.gov (it drops dashes: "2–4" can read "24").
 - *Morning:* **OpenSnow**, built-in browser (signed in), latest post text, ~6,000 characters each: `utah` (Evan), `jacksonhole` (Alan), `colorado` or `winterpark` (Joel), `aspensnowmass` (Sam). Paraphrase only.
@@ -120,7 +143,7 @@ If another generated branch is missing or stale (newest commit older than ~18 h,
 ### Colorado by resort
 Whenever Colorado has snow in the next 5 days (else `Colorado: OpenSnow pages not read, dry` in Data gaps):
 - Built-in browser, `opensnow.com/location/<slug>/snow-summary`: `steamboat`, `winterpark`, `arapahoebasin`, `copper`, `snowmass` (Aspen). Take the next-5-day total, the per-day lines and the "Daily Forecast" table (for the `opensnow-model` row, Write step 4). Trust the numbers, not the per-day prose (machine-written, can oversell).
-- Also read the Colorado plumes in one image (`python3 pipeline/plume_montage.py <run> <scratch>/co.jpg`, no need to wait for `trend.md`; run `git fetch --depth 1 origin plumes` right before it, since it reads `FETCH_HEAD`) and note where ECMWF and GEFS differ per resort; the amounts come from `fam_total.py` ([Always](#always), "Plume images, last").
+- Also read the Colorado plumes in one image (`python3 pipeline/plume_montage.py <run> <scratch>/co.jpg`, run `git fetch --depth 1 origin plumes` right before it, since it reads `FETCH_HEAD`) and note where ECMWF and GEFS differ per resort; the amounts come from `fam_total.py` ([Always](#always), "Plume images, last").
 - Colorado's Why goes by resort, not by Joel's regional range (it hides splits).
 
 ### Resort snow reports
@@ -153,7 +176,7 @@ Two sites are scored on a stake, not the headline, so log those too, each as its
 - **In the words:** Steamboat always gets both numbers, summit and mid-mountain (a poor mid-mountain number means an elevation-driven storm). Jackson: give Raymer beside Rendezvous Bowl whenever they are far apart (4"+ and a third of the larger): Raymer well above the bowl usually means wind in the bowl.
 
 ### When a target has a signal
-- **Colorado plume images:** one montage, not five images ([Colorado by resort](#colorado-by-resort)). Targhee (GTFM) only if Aybars asks: Jackson stands for it.
+- **Targhee's plume (GTFM)** only if Aybars asks: Jackson stands for it.
 - **WeatherBell multi-run (lane E)** when Alta or Jackson has a storm signal 3–10 days out. Built-in browser, signed in. Per site, two images: Multi-run Total QPF from the ECMWF ENS and the AIFS ENS. Each row is one run, newest at the top, so read the drift: growing, steady or shrinking, and whether it's the timing or the amount that moves. Use QPF, not WeatherBell snow. Codes: [WeatherBell](#weatherbell-how-to-read-it).
 - **Seth Linden** when Colorado has snow in the next 5 days or a Colorado storm is at WATCH. Claude in Chrome (Aybars is signed in), his main page **`facebook.com/SethsWeatherReport`**, not the group.
   - One JS call after the page loads: click the first few "See more" buttons (`div[role="button"]` with text "See more"), then read `innerText` of the first 3 `div[aria-posinset]` posts (strip the "Facebook" filler). Each post starts with a stamp like "12/11/26 9:45pm".
@@ -165,7 +188,6 @@ Two sites are scored on a stake, not the headline, so log those too, each as its
 While a storm with an open `live/` call is falling, and the morning after (Utah or Jackson): OpenSnow `location/<alta|jacksonhole>/weather-stations` page text: new snow in the last 12 h and 12–24 h at the plots the forecasters verify on (Alta-Collins; at Jackson, the mountain stations listed there). Log one line per morning in the open call. It only shows 24 h: don't skip a morning.
 
 ### At WATCH or higher
-(`decide.md` stages)
 - **Lake effect** (`plumes` branch `latest/lake-effect.md`) for Utah.
 - **WeatherBell** Member View & Mean, Total QPF, ECMWF ENS (`indiv_qpf`), for the WATCH site: are the members one cluster or two (hit vs miss)?
 - **Avalanche centers**, once the draft call is made, for a [live trip](#draft-call-and-live-trips) and **every Tier 3 GO** (CAIC): one line per zone as a closure and late-opening signal. UAC Salt Lake, Bridger-Teton, CAIC. Paste the line `python3 pipeline/avalanche.py <site code>` prints, unchanged. The rating that counts is the one for the ski day.
@@ -176,7 +198,7 @@ While a storm with an open `live/` call is falling, and the morning after (Utah 
 Chris Horner and terrain-opening notes: only if Aybars has pasted something into the repo or the Project.
 
 ### WeatherBell: how to read it
-- Page: `https://maps.weatherbell.com/view/meteogram?t=meteogram&p=<product>&pr=<model>&d=<station>`. Load it, then get the chart's URL with page JS: `[...document.images].map(i=>i.src).filter(s=>/meteogram/.test(s))`. Replace the page body with the image in one JS call (`document.body.innerHTML='<img src="…" style="width:100vw">'`), then take one screenshot (~1.5k tokens). Don't open the image URL (it downloads) or screenshot the page around the chart.
+- Page: `https://maps.weatherbell.com/view/meteogram?t=meteogram&p=<product>&pr=<model>&d=<station>`. Load it, then get the chart's URL with page JS: `[...document.images].map(i=>i.src).filter(s=>/meteogram/.test(s))`. Replace the page body with the image in one JS call (`document.body.innerHTML='<img src="…" style="width:100vw">'`), then take one screenshot. Don't open the image URL (it downloads) or screenshot the page around the chart.
 - Products: `total_precip_multirun` (Multi-run Total QPF), `indiv_qpf` (Member View & Mean, Total QPF). Models: `ecmwf-ensemble`, `ecmwf-aifs-ensemble`.
 - Stations (valley airports are proxies, so read trend, not amount): Alta `ATAU1`; Jackson `KJAC`; Targhee `KDIJ` (Driggs); Winter Park `K0CO` (Berthoud Pass); A-Basin `COET` (Eisenhower Tunnel); Copper `COVP` (Vail Pass); Steamboat `KSBS`; Aspen `KASE`.
 - Cap: 6 WeatherBell images per run. Colorado only if Aybars asks.
@@ -207,7 +229,7 @@ Through the January 3, 2027 review. Skip dry periods, dates ruled out and sites 
 #### Weighing it
 (`model-trust.md`, "Inside 60 hours".) Timing and amount are separate:
 - *Timing* (arrival, peak hours, end, snow-level drop, wind at peak rates): RRFS and HRRR carry substantial weight. If timing moves snow from after opening to before it (or the reverse), change the ski window even when the storm total stays put.
-- *Amounts*: move the most likely value, or widen the range, only when the comparison uses the same quantity (water vs water, snow vs snow), a comparable elevation (the plot header has the grid point's; it can sit hundreds of feet off the site) and the same valid hours. Write down the physical reason and what else supports it (HRRR water for the same hours, the Utah ensemble's upper members, NWS, an expert). An outlying RRFS mean alone means a closer look, not a change. **Tomorrow's report** at the five resorts of [Tomorrow morning's start](#tomorrow-mornings-start): the runs on the page are already in the average and don't move it again; a newer NBM or HRRR run that changes the storm may (the card).
+- *Amounts*: move the most likely value, or widen the range, only when the comparison uses the same quantity (water vs water, snow vs snow), a comparable elevation (the plot header has the grid point's; it can sit hundreds of feet off the site) and the same valid hours. Write down the physical reason and what else supports it (HRRR water for the same hours, the Utah ensemble's upper members, NWS, an expert). An outlying RRFS mean alone means a closer look, not a change. **Tomorrow's report** at the five resorts of Tomorrow morning's start: the runs on the page are already in the average and don't move it again; a newer NBM or HRRR run that changes the storm may (the card).
 - *Stale anchor*: Utah Snow Ensemble stale or missing: the freshest guidance sets the range, confidence a notch lower; say which stood in.
 
 #### After reading
@@ -234,10 +256,10 @@ The page draws it from the timing row. In words only under Next ski day, for a C
 - Winter Park, Snowmass: say once, "stake cleared at 4 pm, so its morning number may already be mostly or only snow since the close" (`obs.json`).
 
 #### At verification
-- Read the storm log whole. Compare the provisional and revised choices, SKIPs too, with observed timing, reported snow, wind and openings. Where logged, set the RRFS ensemble's numbers beside the Utah Snow Ensemble's and ours.
+- Compare the provisional and revised choices, SKIPs too, with observed timing, reported snow, wind and openings. Where logged, set the RRFS ensemble's numbers beside the Utah Snow Ensemble's and ours.
 - Record helped / hurt / unchanged / unknown and why. Count unavailable products separately.
 - With no storm log: one `Short-range result:` line in that update's `## Notes`. `live/updates/` keeps it, and the entry it grades (`grep -rh "Short-range" live/updates`).
-- End the extra checks after January 3 unless renewed. Draw no conclusion about Tier 1–2 from the sample through Jan 3.
+- Draw no conclusion about Tier 1–2 from the sample through Jan 3.
 
 ## 2. Think
 Follow `playbook/method.md`: big picture, phases, which tools to trust, a range with a most-likely value and confidence, ski quality, then the chase call against the Colorado baseline and the season so far. Apply the [effort ladder](#effort-ladder). Rules are defaults, not vetoes: surface a possibly great storm as a WATCH rather than filter it out.
@@ -247,7 +269,7 @@ Follow `playbook/method.md`: big picture, phases, which tools to trust, a range 
 - **Alta, Jackson, Steamboat, A-Basin and Copper, the next morning's report only:** the most likely starts from the page's **Start from** column, in a `system-day` or one-morning row, as that morning's share of a longer total, and in a row that is [owed](#owed-a-number). Move off it only for a reason the card allows, named in Why; the range is judged as before.
 - "NO AVERAGE": start that resort from the NBM number shown and name it in Data gaps. Never average by hand or mix runs; a newer run that changes the storm moves our number, not the average (the card).
 - In the afternoon start from the new page, not the morning one: it may use a newer run. An afternoon update started after 9 pm runs it without `--write`, so it logs no late rows.
-- Every other resort and every later morning: as before. The early check gives no snow number and doesn't run this.
+- Every other resort and every later morning: as before.
 
 ### NWS totals
 An NWS total over several periods comes only from the grid's 6 h steps, never from adding text periods (they print some steps twice).
@@ -258,8 +280,8 @@ An NWS total over several periods comes only from the grid's 6 h steps, never fr
 ### Rarity
 At WATCH or higher only: how rare the cycle is, by the steps in [`RARITY.md` §6](RARITY.md#6-reading-it-for-a-forecast).
 
-**Hold out for** (Aybars, Dec 25 2026): a Tier 1–2 trip to Utah or Jackson at WATCH or GO: `python3 pipeline/hold_out.py <the storm's first report morning, YYYY-MM-DD>`.
-- **Weigh it when you make the call; never print it** (Claude's reading of Aybars's Dec 26 2026 note on how an open trip is written; he can ask for it back). It says what the forecast should show, not what has to fall, and it hasn't been shown to pay off on real forecasts.
+**Hold out for:** a Tier 1–2 trip to Utah or Jackson at WATCH or GO: `python3 pipeline/hold_out.py <the storm's first report morning, YYYY-MM-DD>`.
+- **Weigh it when you make the call; never print it**. It says what the forecast should show, not what has to fall, and it hasn't been shown to pay off on real forecasts.
 - **Never set our amount against it:** it was made from the ensembles, so ours is only a rough match, and within about 3" don't call the storm above or below it.
 - Never a pass mark, and never the point a trip rests on. It moves no call, amount or row.
 
@@ -269,7 +291,7 @@ The rule card is "Cold and calm days at Alta" in `playbook/chase-rules.md`. For 
 - **Say nothing** for "no snow forecast", MISSING, no file, or a run older than yesterday's.
 - **If it disagrees with the snow or wind in our own words** for the same day (we say warm or windy, it says yes), leave its sentence out of the bullet and say in `### Why` which one to go by and why. No percentages, no degrees or knots from the file.
 - It moves no call, amount or row. A no is never a point against the trip.
-- **Tie-breaker between two Alta chases** (Aybars, Dec 26 2026, a trial), by the card "Cold and calm as a tie-breaker between Alta chases" in `chase-rules.md`: only when its When holds for the pair. Here read the first three ski days of each storm, days 6 and 7 too. One plain sentence with the word "tie-breaker", in [the trip's paragraphs](#an-open-trip-told-in-paragraphs) where the other storm comes up: "The two look about the same size, so the tie-breaker goes to this one: it looks colder and calmer, which skied a little better in past winters, though that could be luck." The other storm has no answer yet: "This one looks cold and calm and it's too early to say for the next, so the tie-breaker leans a little to this one, though that could be luck." It is never the point a trip rests on, and never sets Alta against Jackson. No second storm, or no lean: no sentence.
+- **Tie-breaker between two Alta chases** (a trial), by the card "Cold and calm as a tie-breaker between Alta chases" in `chase-rules.md`: only when its When holds for the pair. Here read the first three ski days of each storm, days 6 and 7 too. One plain sentence with the word "tie-breaker", in the trip's paragraphs where the other storm comes up: "The two look about the same size, so the tie-breaker goes to this one: it looks colder and calmer, which skied a little better in past winters, though that could be luck." The other storm has no answer yet: "This one looks cold and calm and it's too early to say for the next, so the tie-breaker leans a little to this one, though that could be luck." It is never the point a trip rests on, and never sets Alta against Jackson. No second storm, or no lean: no sentence.
 
 ### Lookalikes
 (`cases/INDEX.md`.) Only for a region with a storm within ~10 days. Read that region's rows (not the whole file). Match the storm's phases on the left-hand columns: type and flow first, then 700 mb temperature, track, ensemble families, season stage and base (the flow lane gives these for the coming storm).
@@ -282,7 +304,7 @@ The rule card is "Cold and calm days at Alta" in `playbook/chase-rules.md`. For 
 - No close match: say so and hold confidence a notch lower.
 
 ### Past storms like it
-Aybars, Dec 27 2026. Alta only: `flow` `latest/similar.md` finds, for each 00z run, the ten storms since 2004 whose forecast looked most like its four report mornings, and says what they brought and how they skied. The lookalikes above are filed cases picked by hand; these are not, and never count toward "three or more close lookalikes".
+Alta only: `flow` `latest/similar.md` finds, for each 00z run, the ten storms since 2004 whose forecast looked most like its four report mornings, and says what they brought and how they skied. The lookalikes above are filed cases picked by hand; these are not, and never count toward "three or more close lookalikes".
 - **When:** an open Alta window, or a Tier 1–2 Alta storm at WATCH, whose first snow morning is 4 to 7 days away. **Which list:** of those that say "Counts", the one that covers the most of the storm's first four snow mornings, and at least two of them (the only one, if it has one); a tie: the newest. No such list, MISSING, or no word (worse, ordinary, better): say nothing.
 - **New Year's (Dec 31 to Jan 3)** gets it in every main update from the morning one of Dec 27 until we make the call GO or SKIP, always from the 00z 12/27 list, the one that covers all four mornings.
 - **What:** one of [the trip's paragraphs](#an-open-trip-told-in-paragraphs) (still five at most), after the wave it is about, in [the voice](#the-voice): how the ten came out, the best and the worst by month and year with their inches, and what that does to how much I like the trip, by the page's word: *better*, a little more; *worse*, a little less; *ordinary*, no more or less. Then a morning they agree on, if any: a good ski day in 2 or fewer of the ten, or 7 or more.
@@ -304,7 +326,7 @@ Aybars, Dec 27 2026. Snowbird's lifts only: Alta's, Jackson's and Colorado's hav
 End Think with a draft: each site's most likely and range as they will be logged ([Write step 4](#write-step-4-forecast-log)), and GO, WATCH or SKIP for each window. Write [the paragraphs](#an-open-trip-told-in-paragraphs) for each open Tier 1–2 window now, before any row; if they change your mind, change the draft first. Then, for every Tier 1–2 trip whose first ski day is 3 days away or less, until it ends, ask in each update whether it is a **live trip**:
 - **Live:** the draft call is GO or WATCH; or it is SKIP, but the top of the range still reaches the low end of the inches in `chase-rules.md`, "Target conditions for a Tier 1 or 2 trip". **Not live:** any other SKIP, or a window he has ruled out.
 - **Which range:** `snow_lo`–`snow_hi` of today's `system` row at the trip's best site for the trip's report mornings (two such rows: the higher top). It holds only snow still to come, from tomorrow's report on; never add what has already fallen.
-- **2–3 days out, live:** the avalanche and road lines ([At WATCH or higher](#at-watch-or-higher)) and, the first time, the [blind second forecast](#blind-second-forecast-tier-12-at-commit-only).
+- **2–3 days out, live:** the avalanche and road lines and, the first time, the blind second forecast.
 - **0–1 days out:** the same test on that day's draft. Live: the two lines, but no blind forecast is started this late. Not live: neither line, even if it was live before.
 
 ## 3. Write
@@ -363,8 +385,8 @@ Written by the overnight, morning and afternoon updates (pipeline/SCAN.md, Write
 | Under a state | When | What |
 |---|---|---|
 | Next ski day | Afternoon only | [Its section](#the-afternoon-update) |
-| Ahead | A call or a date to plan for | One bullet each, in exactly this shape: `- **Sat 12/26 · Steamboat (Tier 3): WATCH.** ~5" on the summit. Decide Friday.` Dates, a middle dot, place, tier; the call only if there is one (a near Tier 1–2 window [must have one](#write-step-3-open-calls-and-the-decision-log)). After it: why it matters in a few words, with [cold and calm days](#cold-and-calm) at Alta; when we decide; then any `**Question:** …` a [public page](#nothing-personal) can hold. Under a Tier 1–2 window still open, [its paragraphs](#an-open-trip-told-in-paragraphs). A window that spans two states stands once, under the likelier one, naming both |
-| Avalanche and roads | A Tier 3 GO, or a [live trip](#draft-call-and-live-trips) | The `avalanche.py` line as printed; `Roads:` with the time checked ([rules](#at-watch-or-higher)) |
+| Ahead | A call or a date to plan for | One bullet each, in exactly this shape: `- **Sat 12/26 · Steamboat (Tier 3): WATCH.** ~5" on the summit. Decide Friday.` Dates, a middle dot, place, tier; the call only if there is one (a near Tier 1–2 window [must have one](#write-step-3-open-calls-and-the-decision-log)). After it: why it matters in a few words, with [cold and calm days](#cold-and-calm) at Alta; when we decide; then any `**Question:** …` a public page can hold. Under a Tier 1–2 window still open, its paragraphs. A window that spans two states stands once, under the likelier one, naming both |
+| Avalanche and roads | A Tier 3 GO, or a live trip | The `avalanche.py` line as printed; `Roads:` with the time checked ([rules](#at-watch-or-higher)) |
 | Why | Always; sits behind a tap | In [its shape](#why-plain-words-few-numbers): what's coming, my call and the reasoning; where I agree or disagree with the experts; confidence, with [what is uncertain in this setup](#warnings); what would change it. Per resort where they differ |
 | Skiing | Always | Density, wind, light, terrain open, base; one line on the season so far |
 | Days | Always | Two or three sentences on the next seven days: [the best, the one to avoid, why](#days) |
@@ -374,7 +396,7 @@ Written by the overnight, morning and afternoon updates (pipeline/SCAN.md, Write
 **Data gaps:** from `flow` `manifest.json` (`flow_status` sites_missing; `nbm` status and fetch time), `read_parts.py plumes`, and any stale notice at the top of `alta.md`. For any input older than ~12 h or missing for a site, give its age and the decision it holds back.
 
 #### An open trip, told in paragraphs
-He tracks a storm for days, then wonders if it is good or if he has talked himself into it. So, at every update, every Tier 1–2 window still open (GO, WATCH, or a heads-up with no call yet; not SKIP or ruled out) is told under its bullet in two to five plain paragraphs in [the voice](#the-voice), about as long as the model. No labels, bold or lists. The bullet itself keeps its bold head, our amounts and, last, `Decide …`; each paragraph is indented two spaces, with an empty line before it:
+At every update, every Tier 1–2 window still open (GO, WATCH, or a heads-up with no call yet; not SKIP or ruled out) is told under its bullet in two to five plain paragraphs in [the voice](#the-voice), about as long as the model. No labels, bold or lists. The bullet itself keeps its bold head, our amounts and, last, `Decide …`; each paragraph is indented two spaces, with an empty line before it:
 
 ```
 - **Jan 9–11 · Alta (Tier 2): WATCH.** ~14" over the Jan 10 and Jan 11 reports. Decide Wednesday 1/6.
@@ -385,20 +407,20 @@ He tracks a storm for days, then wonders if it is good or if he has talked himse
 ```
 
 - **One piece, in this order:** where I stand, what's good, what isn't, what home gets, what would change my mind. The first sentence says where I stand and names the trip by its place or dates, since it may be shown by itself: I'd go, save the trip or, too early for either, keep it penciled in. Early on, say too whether it is worth one of the season's few trips, which a better, smaller storm can be.
-- **Weigh both sides honestly with the [draft call](#draft-call-and-live-trips), before any row is logged.** Either can reopen the draft, up or down: never log a call its own text argues against, and [never bury a maybe-great storm](../playbook/decide.md#5-discretion-check).
+- **Weigh both sides honestly with the draft call, before any row is logged.** Either can reopen the draft, up or down: never log a call its own text argues against, and [never bury a maybe-great storm](../playbook/decide.md#5-discretion-check).
 - **What's good, look at:** cold, right-side-up snow; how many days ski well, with terrain open and a clearing day; a finale on a deep base; how it stands against this season ([rarity](#rarity)).
 - **What isn't, look at:** warm, dense, upside-down or rained-on snow; wind and closed terrain ([Snowbird's late lifts](#late-lifts-at-snowbird)); whether a day later is better; the best other window in the next 15 days, and what a trip used now costs later (`chase-rules.md`, season-level bar); whether we'd list it if it were new today (its first numbers: `live/updates/`).
 - Only the points that could change the decision; invent none for balance. Two possible places: the pick gets the argument, the other a sentence.
-- **Colorado on the same mornings, for every open Utah or Jackson window** (Aybars, Dec 26 2026: when it storms here too, "I am less inclined to drive out"). A real storm at home counts against the trip, by the bar in `chase-rules.md`, "Decision rules": weighed honestly, never a veto, since Alta and Jackson usually still get more. In words alone where we have no number of ours yet. A dry Colorado can count for it.
+- **Colorado on the same mornings, for every open Utah or Jackson window.** A real storm at home counts against the trip, by the bar in `chase-rules.md`, "Decision rules": weighed honestly, never a veto, since Alta and Jackson usually still get more. In words alone where we have no number of ours yet. A dry Colorado can count for it.
   - **The paragraphs must name it** when our newest number for a Colorado resort, on report mornings that overlap the trip's (all the days he might ski, the bed's dates included), is most likely 6" or more (Snowmass: 10"), rows for different mornings at one resort added up.
-  - **What past winters say, for Alta** (Aybars, Dec 27 2026): when they name Colorado, Alta's newest number is 12" or more over three mornings of the trip in a row (its biggest three), and the first of those is 3 to 5 days away, one sentence gives the past count. Take that number less Colorado's highest over three mornings: the same ones or, if its storm is later, a day later (a row that covers more or fewer is split by NBM's shares). **6" or more above:** Alta got at least 6" more about seven times in ten, Colorado got more one in seven. **0 to 6" above:** a little over half, and about one in four; with Colorado a day later, four in ten, and one in three. **Below:** three in ten, and half. It says how it went, never which to pick, and moves no number, row or call. (`research/backtest.md`, "Alta or stay in Colorado")
+  - **What past winters say, for Alta:** when they name Colorado, Alta's newest number is 12" or more over three mornings of the trip in a row (its biggest three), and the first of those is 3 to 5 days away, one sentence gives the past count. Take that number less Colorado's highest over three mornings: the same ones or, if its storm is later, a day later (a row that covers more or fewer is split by NBM's shares). **6" or more above:** Alta got at least 6" more about seven times in ten, Colorado got more one in seven. **0 to 6" above:** a little over half, and about one in four; with Colorado a day later, four in ten, and one in three. **Below:** three in ten, and half. It says how it went, never which to pick, and moves no number, row or call.
 - **Here and in [Overall](#overall-its-shape):**
   - **Look it up first:** a "deepest", "most", "only" or "busiest", or a day named for wind or snow, is checked against `live/reported.csv` or the state's detail before it is written. Not there: leave it out.
   - **A day of snow is named one way, and the words say which:** the report it is on ("on Sunday's report", "by Sunday morning") or when it falls ("falls Saturday night").
   - **Our own inches for another place** come with the open trip's place too, same storm against same storm.
   - **Aspen:** words about skiing name Highlands. Snowmass is the graded number, and an amount alone can stay there.
   - No [generic warnings](#warnings), no road advice.
-- **The last paragraph, in the same talk:** any bed to hold, then, for every open Utah window (Aybars, Dec 26 2026), a heads-up included, parking: one sentence by `playbook/chase-rules.md`, "Utah parking", for the resort we'd ski (Alta, unless we say why not). For Jan 15–18: "Alta needs a [parking reservation](https://reserve.altaparking.com) all four days, so look now and again when more go on sale Sunday, January 10, at 3 pm; you get the money back if you cancel before 8 am on the day you'd park." A second only for Solitude or Brighton as a named ski day or fallback, or to say why a paid spot at Snowbird is worth it that day. Once he says he has it, only when to cancel by.
+- **The last paragraph, in the same talk:** any bed to hold, then, for every open Utah window, a heads-up included, parking: one sentence by `playbook/chase-rules.md`, "Utah parking", for the resort we'd ski (Alta, unless we say why not). For Jan 15–18: "Alta needs a [parking reservation](https://reserve.altaparking.com) all four days, so look now and again when more go on sale Sunday, January 10, at 3 pm; you get the money back if you cancel before 8 am on the day you'd park." A second only for Solitude or Brighton as a named ski day or fallback, or to say why a paid spot at Snowbird is worth it that day. Once he says he has it, only when to cancel by.
   - **The window becomes a SKIP, is ruled out, moves, or goes elsewhere:** in that update, the last sentence there and one in the message: "If you booked Alta parking for those days, cancel it before 8 am on each one, since a no-show can cost $100." Another resort: its own time, from the table.
 
 #### Why: plain words, few numbers
@@ -415,7 +437,7 @@ Once a day, in the first update (overnight), after the day's rows: `python3 pipe
 The app and this repo are public. No file a run writes (words, `live/` logs, season note, row notes, commit message) names a companion: say "with company". No confirmation number or payment detail either. **Lodging is welcome:** with a trip in play, holds, booking dates and cancellation deadlines go in the words, under Ahead.
 
 #### Warnings
-For every word he reads, the overview and the early check's message too (Aybars, Dec 24 2026). Keep a warning or an uncertainty only if it is **specific to this situation** and **not common knowledge** for an experienced skier, storm chaser and weather enthusiast without formal training. Then name what is uncertain in this setup and what will settle it, and when. Never a generic line: models can't be trusted this far out, there is always uncertainty, an open road can close. Nothing specific: say nothing.
+For every word he reads, the overview and the early check's message too. Keep a warning or an uncertainty only if it is **specific to this situation** and **not common knowledge** for an experienced skier, storm chaser and weather enthusiast without formal training. Then name what is uncertain in this setup and what will settle it, and when. Never a generic line: models can't be trusted this far out, there is always uncertainty, an open road can close. Nothing specific: say nothing.
 
 #### Rules for the writing
 For the state detail, but not an open trip's paragraphs, which go by [the voice](#the-voice); the overview has its own rules below.
@@ -423,17 +445,17 @@ For the state detail, but not an open trip's paragraphs, which go by [the voice]
 - **Reported snow = what the resort reports**, never an expert's recap or SNOTEL.
 - **Name a source** when it matters (they disagree, one is notable, they all agree), not after every number. Plain words for models ("the European ensemble"), no codes; always "NBM", never "the Blend".
 - **Our snow amounts:** at most the row's most likely and its mornings; the page draws the rest. Give a range only when it is the point, never alone for a 6"+ total first due 4 to 9 days out.
-- **A model run goes by its z start and date** ("12z 12/24", the date in UTC), never "this morning's run" or "the 5 pm run". The times a forecast is for stay Mountain (Aybars, Dec 24 2026).
+- **A model run goes by its z start and date** ("12z 12/24", the date in UTC), never "this morning's run" or "the 5 pm run". The times a forecast is for stay Mountain.
 - **Days by name**, never "today" or "tomorrow" alone: the words stay up overnight.
-- **Our number above NBM the day before:** name the evidence for it (`model-trust.md`, "NBM calling 6""). At the five resorts of [Tomorrow morning's start](#tomorrow-mornings-start), our number off the average, up or down: name it.
+- **Our number above NBM the day before:** name the evidence for it (`model-trust.md`, "NBM calling 6""). At the five resorts of Tomorrow morning's start, our number off the average, up or down: name it.
 - **Length:** whatever the day needs. **A quiet day is not a short one:** the setup, the long range and every state's parts are still written.
 - **Questions:** at most one or two a day. One about company says "with company", never a name. One asked on two days with no answer is not asked again: state the default you assume, in the place the question went. **Asked before?** `grep -rlsi "<its key words>" live/updates live/briefs`. One date, one ask. "Did you ski" keeps its own rule (step 3).
-- **Tier 1–2 items: my own call before any question** ([where I stand](#an-open-trip-told-in-paragraphs)). Say "this is the trip" only when the setup earns it.
-- **How rare** (a storm worth talking about): the marks it reaches ([Rarity](#rarity)), then what that means for this season so far and what is left of it.
+- **Tier 1–2 items: my own call before any question** (where I stand). Say "this is the trip" only when the setup earns it.
+- **How rare** (a storm worth talking about): the marks it reaches, then what that means for this season so far and what is left of it.
 
 #### Days
 The page gives each day a word by code (great, good, OK, rough), new snow included. Say only what it can't, in two or three sentences on the **next seven days, days 4 to 7 included** and named: which day is best, which to avoid, and why (new snow and whether it's heavy, sun, likely flat light, wind, cold). A ski-day read, not a chase call.
-- **A powder day isn't one to avoid for flat light, wind or cold alone** (Aybars, Dec 26 2026: "you're still going to have a good time. You're just going to have to change what runs you ski"). From about 6" new, say what to ski instead: the trees by name, from the page's own line or `playbook/sites/`. Avoid it when several stack up, when gusts of 45+ will likely hold the lifts, in rain, or when the snow is heavy and wind-packed. With 2 or 3", flat light and wind count in full.
+- **A powder day isn't one to avoid for flat light, wind or cold alone.** From about 6" new, say what to ski instead: the trees by name, from the page's own line or `playbook/sites/`. Avoid it when several stack up, when gusts of 45+ will likely hold the lifts, in rain, or when the snow is heavy and wind-packed. With 2 or 3", flat light and wind count in full.
 - A best day that isn't the page's best word needs its reason (thin base, terrain still shut, crowds).
 - From the saved NWS page (`latest/nws.md`), then its text periods; those carry no gusts, so a best day there gives NBM's (`latest/nbm.md`, Max gust, in that day's own row, as the page's header says; never move it) or says "wind not checked".
 - Colorado's is for the resorts its section names; with none, Winter Park for I-70, plus any place that clearly differs.
@@ -457,21 +479,21 @@ The page gives each day a word by code (great, good, OK, rough), new snow includ
 3. What I trust and what I don't: do the models agree with each other, yesterday (`trend.md`'s Δ columns) and the forecasters? What changed since yesterday's section?
 4. One or two things that would change it, either way, and about when we will know.
 
-**Past day 15,** only when it adds something, never a daily line (`research/backtest.md`, "What very long range signals say about our storms"). The one signal that leaned at our places is El Niño: a drier I-70 divide and Steamboat from mid-December through February, gone on the divide by March. A lean, not proven; this winter's El Niño is one of the strongest since 1950. Never give the PDO, NAO, PNA, MJO, polar vortex or a stratospheric warming as a reason for more or less snow at our places more than two weeks out. Inside the models' 15 days, the ridge or trough they put over the West (the PNA) is fair to cite.
+**Past day 15,** only when it adds something, never a daily line. The one signal that leaned at our places is El Niño: a drier I-70 divide and Steamboat from mid-December through February, gone on the divide by March. A lean, not proven; this winter's El Niño is one of the strongest since 1950. Never give the PDO, NAO, PNA, MJO, polar vortex or a stratospheric warming as a reason for more or less snow at our places more than two weeks out. Inside the models' 15 days, the ridge or trough they put over the West (the PNA) is fair to cite.
 
-**AI and regular European:** two to four paragraphs in [the voice](#the-voice): what the AI ensemble does differently and if yesterday's difference held, what each would mean for our places (a guess; say so), and how much weight it gets in this setup, never how such models do in general. Source: `git fetch --depth 1 origin site`, then `git show FETCH_HEAD:data/compare.json` (its `run`; per day, at the Mountain hour in `day`, the only time to write (`t` is UTC: 00Z is 5 pm the day *before*): `match` of the two patterns, `west` heights vs normal in meters and `low` longitude of the trough as [regular, AI], `clear` when the gap is real, `wet` % of members with 0.2"+ of water in the 24 hours before at Alta, Jackson and Winter Park). No branch or a run over 36 h old: leave the section out.
+**AI and regular European:** two to four paragraphs in [the voice](#the-voice): what the AI ensemble does differently and if yesterday's difference held, what each would mean for our places (a guess; say so), and how much weight it gets in this setup, never how such models do in general. Source: `git show origin/site:data/compare.json` (its `run`; per day, at the Mountain hour in `day`, the only time to write (`t` is UTC: 00Z is 5 pm the day *before*): `match` of the two patterns, `west` heights vs normal in meters and `low` longitude of the trough as [regular, AI], `clear` when the gap is real, `wet` % of members with 0.2"+ of water in the 24 hours before at Alta, Jackson and Winter Park). No branch or a run over 36 h old: leave the section out.
 
-**Next 15 days** (Aybars, Dec 24 2026: "What's your read? What are the trends? Things that impact your confidence? What you might dismiss?"). The chart below it has every number, so interpret, don't recite. After the same fetch: `git show FETCH_HEAD:data/radar.json > /tmp/radar.json`, then `python3 pipeline/app_radar.py /tmp/radar.json`: it prints the run for the heading and every number you need. Two to five paragraphs in [the voice](#the-voice), in this order; leave out a point with nothing specific to say:
+**Next 15 days**. The chart below it has every number, so interpret, don't recite. `git show origin/site:data/radar.json > /tmp/radar.json`, then `python3 pipeline/app_radar.py /tmp/radar.json`: it prints the run for the heading and every number you need. Two to five paragraphs in [the voice](#the-voice), in this order; leave out a point with nothing specific to say:
 1. What the 15 days bring each place, against a normal 15: which storm matters, which place it favors. Late snow every ensemble spreads thin over many days is a wet pattern, not a storm: say so.
 2. Which way each ensemble moved for the same days, and whether the storm's day held. With one run held, use `trend.md`'s Δ columns and say so.
 3. What moves my confidence in this setup: ensembles apart on a day, members split into two camps (only where the command says "a split"), the deterministic run away from its own ensemble, mild air that makes the ratio matter.
 4. What the chart shows and I don't believe, and why: one wild member, one model alone on a day, a dry deterministic run after a day most members have snow.
 
-**Past day 8** (six winters; `research/backtest.md`, "The 15-day snow chart past day 8"): through day 13 the averages ran neither high nor low, so take no extra off for distance, but single storms missed widely: an average is not a likely amount. A big storm (18"+ in three days at Alta, 12"+ at Jackson; the command prints the share) that 25% or more of the members have came about as often as they said: twice the usual rate at Alta, about half again at Jackson. Jackson's numbers run about a fifth high in mild storms (about 12:1 or denser) and a fifth low in cold ones (about 14:1 or lighter).
+**Past day 8** (six winters): through day 13 the averages ran neither high nor low, so take no extra off for distance, but single storms missed widely: an average is not a likely amount. A big storm (18"+ in three days at Alta, 12"+ at Jackson; the command prints the share) that 25% or more of the members have came about as often as they said: twice the usual rate at Alta, about half again at Jackson. Jackson's numbers run about a fifth high in mild storms (about 12:1 or denser) and a fifth low in cold ones (about 14:1 or lighter).
 Past 60% of members, say about even odds, not likely or near certain: 18" of measured snow at Alta's stake then came about half the time. (The test turned water to snow at 13.5 to 1; the command uses each day's own ratio, so its share reads higher in light snow.) One-day shares of 3"+ held up to about 6 in 10 at Alta and 4 in 10 at Jackson, and ran high above that. Name a day only where the command says it stands out, and as the likeliest day, never "solid": it was the snowiest of days 9 to 13 about 3 times in 10, it or a day beside it about half the time (4 in 10 and 6 in 10 when that day averages 7"+).
 Otherwise give a stretch ("around New Year's"). Days 14 and 15, and the AI ensemble alone that far out, are untested: rest nothing on either.
 
-It makes no call and moves no logged number: where it differs from our own number for the same mornings, say which one he should go by and why. It may name models, their runs ("12z 12/24") and a few amounts. Long range points to it rather than say the same. If `radar.json` is missing or the command fails or says no run is shared (name that in Data gaps), or the run is the one the section already names and nothing else moved, leave the section as it is and don't redate it: the page dates it and drops it after two days. The early check never touches it.
+It makes no call and moves no logged number: where it differs from our own number for the same mornings, say which one he should go by and why. It may name models, their runs ("12z 12/24") and a few amounts. Long range points to it rather than say the same. If `radar.json` is missing or the command fails or says no run is shared (name that in Data gaps), or the run is the one the section already names and nothing else moved, leave the section as it is and don't redate it: the page dates it and drops it after two days.
 
 **Rules** (every section but the AI and 15-day ones; Overall keeps only those marked †; What changed may name a call)
 - At most about one number a paragraph (days and dates don't count). No ranges, odds or per-resort lists: the page has those.
@@ -488,13 +510,13 @@ It makes no call and moves no logged number: where it differs from our own numbe
 A good Headline (copy its shape, never its words): "Stormy on the West Coast. In the Rockies, a frigid start to a quiet week, except for one good storm aimed at the Tetons."
 
 ##### Overall, its shape
-Aybars, Dec 26 2026: "what has happened, what is happening, and what's going to happen". Plain paragraphs in [the voice](#the-voice), no bold, labels or list (the early check's dated first sentence is the only bold allowed: [`SCAN-EARLY.md`](SCAN-EARLY.md), "Write it in two places"), by the rules under "Here and in Overall" in [an open trip](#an-open-trip-told-in-paragraphs). In this order:
+Plain paragraphs in [the voice](#the-voice), no bold, labels or list (the early check's dated first sentence is the only bold allowed: [`SCAN-EARLY.md`](SCAN-EARLY.md), "Write it in two places"), by the rules under "Here and in Overall" in [an open trip](#an-open-trip-told-in-paragraphs). In this order:
 1. What has fallen and how it skis (overnight that ends with yesterday's reports: name the day). In the afternoon start from the next ski day instead, and what fell is only what he'd be skiing on.
 2. What is happening now, and why.
 3. What is coming, storm by storm, and when it dries out.
 4. What it means for him, and when we'll know more. An open trip gets a sentence at most; one already a SKIP or ruled out isn't mentioned.
 
-Inches are our own numbers or snow already fallen. Its neighbors keep their own jobs: Headline is the whole West in a line, What changed is this update against the last, Long range is how good and how sure the pattern is past this storm, and each state's section is that state's detail.
+Inches are our own numbers or snow already fallen.
 
 ##### Standings for the states
 Take the first line whose whole test the state's detail meets, from the top; the last takes what is left. It is about snow at our resorts in the state (Wyoming: Jackson and Targhee) over the 7 days from the ski day the words are for (overnight and morning: that day; afternoon: the next), not about a call. A second line that fits goes in the sentences.
@@ -525,9 +547,8 @@ Take the first line whose whole test the state's detail meets, from the top; the
 **Verify line.** Whenever you open a `live/` call or name a GO or WATCH day, add or update the file's single line under "Dated" in `TODO.md` so it matches the latest call: ``**<Day Mon DD>:** verify `live/<file>` (<report mornings>; fallback <the day after>)``, dated the morning after the last named report morning (not `storm_window`, which may be storm days), once that morning's reports are in.
 
 **Decision log (`live/decisions.csv`).** Whenever an update or a chat first states, or changes, a GO, WATCH or SKIP for a region with a ski day or window (a change: call, tier, pick, best day or window, or a named alternative added or dropped on purpose), append a `call` row in the same commit, before the ski day (days a moved window drops get their own row too: SKIP, unless their call still stands); `issued` and `time` come from `TZ=America/Denver date '+%F %H:%M'`, never an estimate.
-- **A chat** logs its own row right after its answer, a switch on the ski morning included (`PROJECT_INSTRUCTIONS.md`).
-- **A chat that couldn't push** leaves one `Decision log row:` line per row due, for calls and for his answers (format: `PROJECT_INSTRUCTIONS.md`). Append each one found in the project memory file as it stands (but cut from its note anything a [public page](#nothing-personal) can't hold), with the chat's own `issued` and `time`, and add `; row added <HH:MM> MT` to its note (from `date`; with the day if it isn't the chat's). Skip a line only if a row already there equals it in every column but `note`.
-- A row past the region's cutoff is still written: the scorer shows it, ungraded. A chat's ski-morning row from 3:00 to before 9:00 am, graded or not, is also set against the pick that stood before 3:00 am in its own table.
+- **A chat that couldn't push** leaves one `Decision log row:` line per row due, for calls and for his answers (format: `PROJECT_INSTRUCTIONS.md`). Append each one found in the project memory file as it stands (but cut from its note anything a public page can't hold), with the chat's own `issued` and `time`, and add `; row added <HH:MM> MT` to its note (from `date`; with the day if it isn't the chat's). Skip a line only if a row already there equals it in every column but `note`.
+- A row past the region's cutoff is still written: the scorer shows it, ungraded.
 
 **"Did you ski" line.** From the day after a GO or WATCH final call's asked-about day, until he answers or it was asked on two days (the same [`grep`](#rules-for-the-writing)), each morning update carries one line in `## Notes` and the message (one of the day's questions): "Did you ski <day> (<call>, <site>)? Where, and worth it 1–5? Any other ski days since the last ask?"
 - When yesterday, or a day since the last ask, was a verified 6"+ Colorado morning at a scored stake with no Colorado GO or WATCH, that line's last question names it too ("… including <day>, <n>" at <resort>?"): still one line.
@@ -535,7 +556,7 @@ Take the first line whose whole test the state's detail meets, from the top; the
 - The session that gets his reply (a chat, or the next scan reading it) appends one `did` row per day; a chat that can't push leaves a line per day, as above. No reply, no row.
 
 #### Spot-check
-After appending today's `live/reported.csv` rows, run `python3 pipeline/score_forecasts.py --spot-check` (prints today's drawn rows), check each on its second page and append the result to `live/reported_check.csv`; a mismatch also gets an `IMPROVE.md` item that day. Draw, pages and what counts as a mismatch: `pipeline/score_forecasts.py` header, "Decision log".
+In the call that appends the **last** of today's `live/reported.csv` rows, run `python3 pipeline/score_forecasts.py --spot-check` (prints today's drawn rows) and `grep -A20 "^  Spot-check of" pipeline/score_forecasts.py`; check each on its second page and append the result to `live/reported_check.csv`; a mismatch also gets an `IMPROVE.md` item that day.
 
 ### Write step 4: forecast log
 **`live/forecasts.csv`, append only.** One row per site per storm window you gave an amount for today, or that is [owed a number](#owed-a-number), whatever the amount or call, Tier 3 included. Dry days need no row. Repeat it on later days.
@@ -556,7 +577,7 @@ After appending today's `live/reported.csv` rows, run `python3 pipeline/score_fo
 
 #### The rest of a falling storm
 A storm's number is fixed once its first report morning comes, and stays the graded one. From then until its last, at the morning and afternoon updates, log what is **left** as a row of its own; the app shows it on the storm's card as "still to come". Card: "The rest of a falling storm" (`playbook/model-trust.md`).
-- **After today's resort reports and `three_way.py --write`, before the rows:** `python3 pipeline/rest_of_storm.py` (writes nothing). For each storm it lists, one `system` row with the `snow_from` and `snow_to` it prints; `start`..`end` by the [Window](#write-step-4-forecast-log) rule as for any row (issued Tue 12/22 for the Wed and Thu reports: 23..23; for Wed's alone: 22..22). 0" is a fine answer and still gets its row, or the app goes back to the old total.
+- **After today's resort reports and `three_way.py --write`, before the rows:** `python3 pipeline/rest_of_storm.py` (writes nothing). For each storm it lists, one `system` row with the `snow_from` and `snow_to` it prints; `start`..`end` by the [Window](#write-step-4-forecast-log) rule as for any row. 0" is a fine answer and still gets its row, or the app goes back to the old total.
 - Start the most likely and the range where it prints them, never from the call less the reports. Move them only for a named reason (a newer run, the NWS or an expert, what the gauges show), said in Why. REFUSED: read the amount yourself and name the gap in Data gaps.
 - **The storm now lasts longer:** run `snow_to` on to its new last morning, and give the added mornings a second row of their own, which is what grades them. Log that row first, above the longer one, or `brief_check.py` reports a MISS.
 - In words: what is reported, then what is still to come ("14" so far and about 3" more by Sunday morning"). Never the old total as if it still stood.
@@ -573,7 +594,7 @@ When an expert gives a number for a scored site's own stake and for report morni
 - `nws`: the NWS grid's own 6 h snow steps over the same mornings, made only by code: after the day's own rows are appended and before `issue_record.py`, run `python3 pipeline/nws_rows.py --write`. It appends one row per site and window we called today, the most likely only. For a window it refuses, no row; copy its "no nws row, …" line into data gaps. Never add up the text periods.
 - `steenburgh`: his Alta-Collins numbers (CLN only).
 - `linden`: Seth's numbers, only when he names a scored resort or its stake.
-- `opensnow-model`: OpenSnow's per-resort numbers (its model, not a forecaster). One row per resort page read (no call of ours needed), for report mornings issued+1..issued+5, made only by code: save the text of the `snow-summary` page's "Daily Forecast" table (first day header on, at least five days) and append the row that `python3 pipeline/opensnow_row.py <site code> < table.txt` prints, unchanged. If it refuses, no row; say so in data gaps. Never the "Next 1-5 Days" total. Quote no `opensnow-model` score before the first scorecard reading.
+- `opensnow-model`: OpenSnow's per-resort numbers (its model, not a forecaster). One row per resort page read (no call of ours needed), for report mornings issued+1..issued+5, made only by code: save the `snow-summary` page's "Daily Forecast" table (five days from today; the script reads only each day's name and number, each `19 °F 16:1` line and the snow line under it) and append the row that `python3 pipeline/opensnow_row.py <site code> < table.txt` prints, unchanged. If it refuses, no row; say so in data gaps. Never the "Next 1-5 Days" total. Quote no `opensnow-model` score before the first scorecard reading.
 
 Log it as stated: the middle of a range is `snow_ml` only when no most-likely is given; a zone-wide number or a different window gets no row. One row per source, site and window on each issue day. The `opensnow`, `steenburgh` and `linden` rows are copied from that day's expert-log rows that meet this rule (the discussions' numbers are zone-wide and stay in the log only).
 
@@ -583,7 +604,7 @@ Log it as stated: the middle of a range is `snow_ml` only when no most-likely is
 `live/season-*.md`, from reads this scan already made:
 - Rewrite **Standing** (base and % open from today's snow-report pages; a cell with no value today keeps its old one and date) and **The bar right now**.
 - Add the week's storms with their `live/` file or day; update Chases used, Watching, the "Last updated / Next" line and one Weekly log line.
-- Availability lines change only on a newer ruling in `DECISIONS.md` (`--find` each of trip, window, away, travel); what you write holds nothing a [public page](#nothing-personal) can't. One page. Missed on Thursday: the next morning update does it.
+- Availability lines change only on a newer ruling in `DECISIONS.md` (`--find` each of trip, window, away, travel); what you write holds nothing a public page can't. One page. Missed on Thursday: the next morning update does it.
 
 ### Write step 6: system problems
 A source that keeps failing, a useless input, an inconsistency, a missing verification: one item in `IMPROVE.md`. Most days: none.
@@ -605,54 +626,53 @@ His phone shows the first line. In this order:
 3. Any question and the "Did you ski" line. With a Tier 1 or 2 trip in play, here and under Ahead, say whether now is a sensible time to hold a bed that cancels free, how he travels (`chase-rules.md`), and what the cancellation deadline would force. The [parking sentence](#an-open-trip-told-in-paragraphs) too. **In the morning update of a Sunday whose 3 pm release covers Alta days** of an open window, or of a Utah trip in the season note (storm or not), it opens the message instead, behind only a GO or a new WATCH.
 4. The app: `https://tefla1337.github.io/Storm-chaser/`.
 
+Then stop: nothing more once it is saved and sent.
+
 ## The overnight update
 Every day, the Overnight list above, headings `(YYYY-MM-DD)`, rows `/scan`, expert log `scan` = overnight. It has no browser and few people are awake, so:
 - **The *Morning* items aren't read or written:** resort reports, stakes, what fell and how our calls did, the "Did you ski" line, OpenSnow, Jim, WeatherBell, the weather-station page [while a storm falls](#while-a-storm-is-falling), the Thursday season note. Name none of them in Data gaps; "posts and reports come with the morning update" once in Notes. Words that rest on yesterday's posts stay, dated.
-- **NWS discussions:** the newest there is (the offices write about 2 to 5 am), read last.
 - **A storm already falling** keeps yesterday's "still to come" row: the new one needs this morning's reports.
 - **Today is decided.** No `call` row, no new or changed call and no snow number for a ski day that is today: he decided last evening, or the early check tells him. How today looks to ski (Overall, Days) is written as usual.
 - **A GO for today** (`python3 pipeline/early_check.py` says `CHECK`, or a `/5am` row is there): his page is in use until he leaves about 5:15. Start writing only once the early check's commit is on `main`, or at 5:15. Keep word for word, under the new date: that state's `### Early check`, `### Next ski day` and `### Avalanche and roads` parts, its bullet for today, and the first paragraph of `## Overall`, the check's sentence included.
-- **A new or changed call** for any later day is made and logged here as at any update; the morning's message tells him. A [blind second forecast](#blind-second-forecast-tier-12-at-commit-only) due is made here, before our call is written up, from what this run has: neither has today's posts.
+- **A new or changed call** for any later day is made and logged here as at any update; the morning's message tells him. A blind second forecast due is made here, before our call is written up, from what this run has: neither has today's posts.
 - **Avalanche and road lines:** Colorado's as printed. Utah's and Bridger-Teton's ratings come out about 7 am: "today's rating comes with the morning update".
 - No message: end with one line, what changed. Only if a GO or WATCH appeared or fell since the last message: that, in one or two sentences, and the app's link.
 
 ## The morning update
-Every day, about 9:35. The overnight update did the numbers; this one adds what people saw and wrote. Steps as above, but:
+The overnight update did the numbers; this one adds what people saw and wrote. Steps as above, but:
 1. [Dispatch](#dispatch-first), `git pull`, our words as the overnight left them. Then [resort snow reports](#resort-snow-reports) and what fell ([after a storm](#write-step-3-open-calls-and-the-decision-log)), [Colorado by resort](#colorado-by-resort), the station page [while a storm is falling](#while-a-storm-is-falling), the "Did you ski" line.
-2. **Posts:** OpenSnow, Jim, Seth on his trigger; WeatherBell where the [effort ladder](#effort-ladder) asks; any NWS discussion newer than the overnight read (times: `read_parts.py discussions --refs`); nothing new: "no new posts" in Data gaps. [Expert log](#expert-log) `scan` = morning, and the [expert rows](#expert-rows) of what it read: `opensnow`, `steenburgh`, `linden`, and `opensnow-model` for each resort page.
-   Then [avalanche and road lines](#at-watch-or-higher) for every Tier 3 GO and live trip, whether or not anything else moved.
+2. **Posts:** OpenSnow, Jim, Seth on his trigger; WeatherBell where the [effort ladder](#effort-ladder) asks; any NWS discussion newer than the overnight read; nothing new: "no new posts" in Data gaps. [Expert log](#expert-log) `scan` = morning, and the [expert rows](#expert-rows) of what it read: `opensnow`, `steenburgh`, `linden`, and `opensnow-model` for each resort page.
+   Then avalanche and road lines for every Tier 3 GO and live trip, whether or not anything else moved.
 3. **Newer numbers:** `nbm.md`, `nws.md`, `hours.md` for the next 60 hours; the [trial check](#short-range-guidance-trial). `trend.md`, the plumes and the 15-day chart only if their run is newer than the one in the `Inputs as issued:` line.
-4. **Think:** does a post, a report or a newer run move a number, a call, a best day or its reason? Our number moves on evidence, not because a forecaster differs. Each open trip's [paragraphs](#an-open-trip-told-in-paragraphs) are weighed again before the rows; words that still hold stay. A trip that is a [live trip](#draft-call-and-live-trips) only now gets its [blind second forecast](#blind-second-forecast-tier-12-at-commit-only) here.
+4. **Think:** does a post, a report or a newer run move a number, a call, a best day or its reason? Our number moves on evidence, not because a forecaster differs. Each open trip's paragraphs are weighed again before the rows; words that still hold stay. A trip that is a live trip only now gets its blind second forecast here.
 5. **Rows,** `writer` ending `/morning`, only what moved, by the same rules as the [afternoon's](#the-afternoon-update) item 4 (but the expert rows of item 2); `three_way.py --write`, `owed.py` and, for a storm under way, `rest_of_storm.py` every day; no `nws_rows.py --write`, no `issue_record.py`.
 6. **Words:** as the afternoon's item 6, headings `, morning`. Always written: `## What changed` (since the overnight update), `## Overall`, `## Notes` (its `Inputs as issued:` line stays) and each state's Sources. No Next ski day part; an `### Early check` part stays.
 7. The Thursday season note, then [Finish](#write-step-7-check-save-then-commit). The [message](#write-step-8-final-message)'s change sentence is written fresh, not copied from What changed: he got none overnight, so it, and any GO or new WATCH, covers all **since the last one that sent a message** (yesterday's short update of about 6:20 pm, else the afternoon's; files in `live/updates/`). A change made at 4:35 is new to him.
 
 ## The afternoon update
-The prompt's "Afternoon second look". Every day. Steps as above, but:
+Every day. Steps as above, but:
 
-1. **Read, then wait, then write:** `git pull` and what doesn't come from the runs (his decisions, the season note, `PMDEPD` and `PMDMRD`, Salt Lake's discussion, the playbook, our last words and open calls); [wait for the runs](#wait-for-the-runs); then the rest of the table, and the [trial check](#short-range-guidance-trial), new candidates since the morning included. A trip now a [live trip](#draft-call-and-live-trips) for the first time gets what it would in the morning.
+1. **Read, then wait, then write:** `git pull` and what doesn't come from the runs (his decisions, the season note, `PMDEPD` and `PMDMRD`, Salt Lake's discussion, the playbook, our last words and open calls); [wait for the runs](#wait-for-the-runs); then the rest of the table, and the [trial check](#short-range-guidance-trial), new candidates since the morning included. A trip now a live trip for the first time gets what it would in the morning.
 2. Read, text first. **Every source is quoted with its time.** What [Always](#always) has and this table doesn't (plume pictures, Colorado's `snow-summary` pages) stays as the morning read it, unless a window is flagged.
 
 | Source | In the afternoon |
 |---|---|
 | `read_parts.py decisions`, the season note's availability lines, `live/decisions.csv` | Again: he may have ruled on a window since |
 | NWS discussions | The newest there is, by its own "Issued" line (its parts can be a day apart). Only Salt Lake's afternoon issue is out (about noon to 1 pm); Riverton's (1:30 to 4), Grand Junction's (4:20 to 5:10) and Boulder's (4:35 to 5:25) come later and the short updates read them. Never wait for one, and say once in Notes that Colorado's are the morning's |
-| `PMDEPD`, `PMDMRD` | The newest there is, by its time |
 | `flow`: `trend.md`, `nbm.md`, `nws.md`; `plumes`: `alta.md` | 12z IFS, AIFS, GEFS; the newest NBM; each NWS grid's own issue time. Name a 12z run that isn't in; don't wait |
 | `flow` `latest/hours.md` | **Every day**, the newest page (HRRR 18z is usually in by 1 pm; older: use it and name its run in Data gaps): when the next ski day's snow falls. Its first line under the title sets HRRR against NBM. "Big gap": one bullet under Colorado's Next ski day (none there: its Why), the resort and both numbers. "Can't compare", or a line not naming that day, is not "no gap". It says neither model is right and moves no number of ours |
-| [`three_way.py --write`](#tomorrow-mornings-start) | **Every day:** where tomorrow morning's number starts at five resorts, and the rows that compare it with NBM |
 | [`fam_total.py`](#always) | It still reads Utah's 00z charts (the 12z ones post after 4 pm, if at all): say so. What the 12z ensembles changed since comes from `trend.md` |
 | Resort reports | From `live/reported.csv`; reopen a page only for a resort logged `estimated` |
 | Forecasters' posts, WeatherBell | Not reopened, unless a window is flagged (a call that could change, or a storm clearly stronger or weaker): then any new post and what bears on that window |
-| Avalanche and roads | For a Tier 3 GO ahead, or a [live trip](#draft-call-and-live-trips). Read last. Bridger-Teton's line gives the next day. Colorado's rating for tomorrow comes at 4:30 pm: "Colorado's rating for tomorrow comes at 4:30", and the 4:35 short update puts it in; Utah's comes in the morning: "Thursday's rating isn't out yet", with the link. [Roads](#at-watch-or-higher): the surface and closures now; tomorrow's drive up comes with the short update |
+| Avalanche and roads | For a Tier 3 GO ahead, or a live trip. Read last. Bridger-Teton's line gives the next day. Colorado's rating for tomorrow comes at 4:30 pm: "Colorado's rating for tomorrow comes at 4:30", and the 4:35 short update puts it in; Utah's comes in the morning: "Thursday's rating isn't out yet", with the link. [Roads](#at-watch-or-higher): the surface and closures now; tomorrow's drive up comes with the short update |
 
-3. **Think: the next ski day first**, then the week, then the long range. A Colorado WATCH for it is settled now, GO or SKIP, wherever the sources allow: no early check follows a WATCH. The short updates of 4:35 and 6:20 look at it again, with the discussions of Grand Junction and Boulder. One that has to stay (the hourly sources split, ["Storm days"](../playbook/chase-rules.md#storm-days-tier-3-yours)) says what he can look at in the morning. A GO with two I-70 resorts [close](#snow-after-the-lifts-close-in-words): the `call` row names both, `site` and `alt_sites`. Each open trip's [paragraphs](#an-open-trip-told-in-paragraphs) are weighed again on the new runs before the rows; words that still hold stay.
+3. **Think: the next ski day first**, then the week, then the long range. A Colorado WATCH for it is settled now, GO or SKIP, wherever the sources allow: no early check follows a WATCH. The short updates of 4:35 and 6:20 look at it again, with the discussions of Grand Junction and Boulder. One that has to stay (the hourly sources split, ["Storm days"](../playbook/chase-rules.md#storm-days-tier-3-yours)) says what he can look at in the morning. A GO with two I-70 resorts [close](#snow-after-the-lifts-close-in-words): the `call` row names both, `site` and `alt_sites`. Each open trip's paragraphs are weighed again on the new runs before the rows; words that still hold stay.
 4. Rows, `writer` ending `/afternoon`: expert log for every discussion and new post read (`scan` = afternoon); a [forecast row](#write-step-4-forecast-log) for each site and window whose most likely, range or report mornings are new or changed since the day's last update (a storm that moved with the same numbers too), for [what is left of a falling storm](#the-rest-of-a-falling-storm), and for each one [still owed a number](#owed-a-number); for a new or changed call, or a window that [now needs one](#write-step-3-open-calls-and-the-decision-log), its `call` row and single-morning rows; [timing](#when-it-falls) and the [trial entry](#after-reading); any changed storm log and `TODO.md` verify line. No `nws` or `opensnow-model` row, no `issue_record.py`.
    - **A storm that moved to mornings its window from earlier today doesn't share:** log the old window again too, or the app keeps its old number up. Same site and dates, the most likely and range you now expect there (0" if nothing, though it is a dry day); its single-morning row, if any, the same way.
    - **At least one morning shared:** the new row replaces the old window and [keeps its mornings](#write-step-4-forecast-log). No row for the old window, nor for one morning of it. A best day that moved inside an unchanged window needs only its new single-morning row.
    - **A GO for tomorrow, any region:** its stake baseline waits for the 4 pm clearing: the 4:35 short update reads it.
 5. **`### Next ski day (Thu 12/24)`, first in every state with a resort in play that day;** with none in play, in the one state with the best day. In this order:
-   - One sentence: is it worth it, where, and when the snow falls. Nothing to chase: "nothing to chase", and whether it is a great, good, OK or rough day to be out, and why (the app's own tag: `git show origin/site:data/app.json` after fetching `site`, `sites.<CODE>.days`).
+   - One sentence: is it worth it, where, and when the snow falls. Nothing to chase: "nothing to chase", and whether it is a great, good, OK or rough day to be out, and why (the app's own tag: `git show origin/site:data/app.json`, `sites.<CODE>.days`).
    - A bullet per resort in play: the 24 h number for that morning's report (ours if logged, else NBM's, called NBM's); in words, how much is already down (NBM's 24 h against its 4 pm to 5 am in `hours.md`); [after the lifts close](#snow-after-the-lifts-close-in-words), to first chair, to noon, after noon, the heaviest hours, with source and run. Snow after 5 am is on the next day's report.
    - Lift-hours snow behind the call: the ["Storm days"](../playbook/chase-rules.md#storm-days-tier-3-yours) rule, by name. Wind, temperature and light while the lifts run.
    - On a day we send him somewhere: when to leave, in one clause ([times](SCAN-EARLY.md#when-to-leave)). For Snowmass, Aspen Highlands or Steamboat settle it here: the early check comes too late to change that drive.
@@ -666,7 +686,7 @@ The first time a trip to Utah or Jackson is a [live trip](#draft-call-and-live-t
 2. Ask for: most likely total and range, best day, ski quality, GO / WATCH / SKIP with confidence, and the one thing most likely to make it wrong.
 3. Log its call as a row in the `live/` file ("Blind second forecast") and in `live/forecasts.csv` with `source` = blind, then write ours.
 4. Where they differ by more than a third on totals or on the call, say why in one line, in that state's Why.
-5. Score both at verification. A few runs a season; skip for Tier 3.
+5. Score both at verification.
 
 ## Expert log
 `live/experts.csv`, append only (columns: its header).
@@ -678,7 +698,7 @@ The first time a trip to Utah or Jackson is a [live trip](#draft-call-and-live-t
   - `ref` is that product's `path` on the branch, copied whole as `read_parts.py discussions` prints it (`PMD…`: `grep` its last lines in `nws/index.csv`), never built from a time: a corrected or amended product carries a suffix (`_CCA`). `issued_utc` is the same row's. Not on the branch yet: dispatch `experts` once and look again in 3 minutes; still not: log the newest that is there and say so in Data gaps.
   - `url` is IEM's own permalink for that product (`https://mesonet.agron.iastate.edu/wx/afos/p.php?pil=<PIL>&e=<YYYYMMDDHHMM>`), taken from IEM, not from the file name: the two times can differ by 1-3 minutes. IEM down: use the path's time in the link and say so in `note`.
 - **Public repo and copyright (the one home for this rule).** NWS, WPC and CPC text is public domain and is kept whole on the `experts` branch. OpenSnow (paid), Jim's blog and Seth's and Chris's Facebook posts: in the repo only our own summary, at most one verbatim quote of 25 words or fewer per post, the numbers and the link. Never their full text, anywhere in the repo.
-- **Write** with Python's `csv` module (`csv.writer(open('live/experts.csv', 'a', newline='')).writerow([...])`), never by hand. The pre-push check reads the file ([Write step 7](#write-step-7-check-save-then-commit)).
+- **`summary`: 300 characters at most.** Write with Python's `csv` module (`csv.writer(open('live/experts.csv', 'a', newline='')).writerow([...])`), never by hand. The pre-push check reads the file ([Write step 7](#write-step-7-check-save-then-commit)).
 
 ## Method version
 Every row in `live/forecasts.csv` says which method made it and who wrote it.
@@ -688,6 +708,3 @@ Every row in `live/forecasts.csv` says which method made it and who wrote it.
   - Not a bump: evidence tags, Reviewed dates, cases, research, wording that changes nothing done, the words' format, `chase-rules.md` and `decide.md` (they move the call, not the amount), pipeline code. When unsure, bump.
 - **`writer`: `<model>/<run>`.** Model = family and version from the model ID the run is given, without `claude-`, version dotted, lower case (`claude-fable-5-2` → `fable-5.2`, `claude-opus-5-5` → `opus-5.5`); `unknown` if the run isn't told, never a guess. Run, one of: `scan` (overnight update; the morning's until Dec 2026), `morning`, `afternoon`, `short@HH:MM` (a short update, always with its clock: `SCAN-SHORT.md`), `5am` (the early check, whatever its clock; `call` rows only), `chat` (a Storm Chaser Project chat), `blind` (the blind second forecaster, with the spawned agent's model; on `source` = blind rows only, and those always say `blind`).
 - **Log** (one line per version, newest last): `pipeline/SCAN-NOTES.md`, "Method version".
-
-## Cost discipline
-Page text, not screenshots (but the WeatherBell and trial charts); stop when the update is saved. Targets: overnight ~45–65k tokens; morning and afternoon ~25–40k each.
