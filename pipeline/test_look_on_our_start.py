@@ -66,7 +66,7 @@ begin, days = {c.day: c.start for c in cases}, [c.day for c in cases]
 found = [(c, days[:40], days[:10]) for c in cases]
 for cut, want in ((1., "Not shown"), (.6, "Tells more")):
     res = l.both(found, begin, {c.day: c.start * (cut if c.north else 1) for c in cases}, 300)["center"]
-    check(res[0]["word"] == want and res[2][0] == (.6 if cut < 1 else 1.) and abs(res[4] - 1 / cut) < 1e-9 and res[0]["runs"] == 140, f"northern storms at {cut} of our start: {want}, and the number for all winters is that")
+    check(res[0]["word"] == want and res[2][0] == (.6 if cut < 1 else 1.) and abs(res[4][0] - 1 / cut) < .03 and res[0]["runs"] == 140, f"northern storms at {cut} of our start: {want}, and the number for all winters is that")
 rng = np.random.default_rng(3)
 made, up2 = rng.uniform(1, 20, 90), np.arange(90) % 2 == 0
 check(np.allclose(l.lifts(made, made * np.where(up2, 1.9, 2.2), up2), (2.2, 1.9)), "the stand-in's two levels")

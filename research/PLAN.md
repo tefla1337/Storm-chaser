@@ -4809,7 +4809,7 @@ The power, or the number, is the one with the smallest average miss **on the oth
 
 | Words | When |
 |---|---|
-| **Tells more** | the whole range above 1.00; the miss at least 3% smaller, and smaller in more than half of the winters; **and the six recent winters agree,** where the start is really ours: above 1.00 there too, and our start as it is, times the chosen number alone, misses by less than our start |
+| **Tells more** | the whole range above 1.00; the miss at least 3% smaller, and smaller in more than half of the winters; **and the six recent winters agree,** where the start is really ours: above 1.00 there too, and our start as it is, times each winter's chosen number alone, misses by less than our start |
 | **Tells more, too little to use** | the range above 1.00 and the rest not met |
 | **Not shown** | anything else |
 
@@ -4818,8 +4818,8 @@ The power, or the number, is the one with the smallest average miss **on the oth
 
 **What each answer does**
 - **Tells more:** one proposal to Aybars, a trial at Alta 4 to 7 mornings out, with the number that fits all 21 winters (the power or the multiplier alone, never the factor for all storms) and a dry run on the newest calls; it goes through §51's regrade first and is graded on this winter's saved runs after Apr 30. Both: they are proposed one at a time, the bigger gain first, since the two together weren't tested.
-- **Else, the look:** its lead on inches closes in `IMPROVE.md`. How a storm will ski, the use the look has now, is not touched.
-- **Else, the center:** the lead closes too. The same line against the model's raw size, on these storms, stands beside it: clear there and gone against our start means our start knows it; gone from both means it was luck, or belonged to other storms.
+- **Else, the look:** its lead on inches closes in `IMPROVE.md`; with "too little to use" the entry says it does tell something, and how much. How a storm will ski, the use the look has now, is not touched.
+- **Else, the center:** the lead closes too, "too little to use" said the same way. With "Not shown", the same line against the model's raw size, on these storms, with the same range, says which kind: whole range above 1.00 there, our start most likely knows it already; not, the lead didn't show on these storms at all.
 
 **Beside it, no reading:** the two groups of winters apart; the reading's first line against raw size; what fell over our start in §61's four bands and where the matches said clearly less, about the same or clearly more.
 

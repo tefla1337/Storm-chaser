@@ -145,21 +145,25 @@ def told(y, start, more, less):
     return y[more].sum() / start[more].sum() / (y[less].sum() / start[less].sum())
 
 
+def ranged(y, start, winters, eras, more, less, n=DRAWS):
+    """(told, its range with whole winters redrawn), each era's start first brought to its own level."""
+    ws, level = sorted(set(winters)), np.select([eras == e for e in set(eras)], [y[eras == e].sum() / start[eras == e].sum() for e in set(eras)]) * start
+    s = np.array([[v[(winters == w) & q].sum() for w in ws] for v, q in ((y, more), (level, more), (y, less), (level, less))])
+    t = s[:, np.random.default_rng(SEED).integers(0, len(ws), (n, len(ws)))].sum(2)
+    return float(told(y, level, more, less)), tuple(float(v) for v in np.percentile(t[0] / t[1] / (t[2] / t[3]), ((100 - RANGE) / 2, (100 + RANGE) / 2)))
+
+
 def reading(y, start, alone, new, live, winters, eras, more, less, moved, n=DRAWS):
     """The parts of a reading and its word. told: what fell over our start on the storms in `more`, over the same in `less` (each era's start first brought to its own level), with its range, whole winters redrawn;
     gain: how much smaller the average miss is on the storms the correction can move, every number fitted without its winter; and on the recent winters, where the start is really ours: told there, and the gain of what would go live."""
-    ws = sorted(set(winters))
-    level = np.select([eras == e for e in set(eras)], [y[eras == e].sum() / start[eras == e].sum() for e in set(eras)]) * start
-    a, b, now = np.abs(alone - y), np.abs(new - y), eras.astype(bool)
-    s = np.array([[v[(winters == w) & q].sum() for w in ws] for v, q in ((y, more), (level, more), (y, less), (level, less), (a, moved), (b, moved))])
-    i = np.random.default_rng(SEED).integers(0, len(ws), (n, len(ws)))
-    t = s[:, i].sum(2)
-    r = np.percentile(t[0] / t[1] / (t[2] / t[3]), ((100 - RANGE) / 2, (100 + RANGE) / 2))
+    ws, now = sorted(set(winters)), eras.astype(bool)
+    a, b, (more_told, r) = np.abs(alone - y), np.abs(new - y), ranged(y, start, winters, eras, more, less, n)
+    s = np.array([[v[(winters == w) & moved].sum() for w in ws] for v in (a, b)])
     q = [k for k, w in enumerate(ws) if (moved & (winters == w)).any()]
-    ahead, gain = sum(s[5][k] < s[4][k] for k in q), 1 - s[5].sum() / s[4].sum()
+    ahead, gain = sum(s[1][k] < s[0][k] for k in q), 1 - s[1].sum() / s[0].sum()
     ours, applied = told(y, start, more & now, less & now), 1 - np.abs(live - y)[moved & now].sum() / np.abs(start - y)[moved & now].sum()
     word = "Not shown" if r[0] <= 1 else "Tells more" if gain >= GAIN and ahead > len(q) / 2 and ours > 1 and applied > 0 else "Tells more, too little to use"
-    return {"word": word, "told": float(told(y, level, more, less)), "range": tuple(map(float, r)), "gain": float(gain), "miss": (float(a[moved].mean()), float(b[moved].mean())), "ahead": ahead, "winters": len(q), "runs": int(moved.sum()),
+    return {"word": word, "told": more_told, "range": r, "gain": float(gain), "miss": (float(a[moved].mean()), float(b[moved].mean())), "ahead": ahead, "winters": len(q), "runs": int(moved.sum()),
             "ours": float(ours), "applied": float(applied)}
 
 
@@ -170,7 +174,7 @@ def both(found, start, fell, n=DRAWS):
     lo, hi = np.percentile(x, (100 / 3, 200 / 3))
     for name, grid, by, more, less, moved in (("look", SHARES, x ** SHARES[:, None], x >= hi, x <= lo, x > 0), ("center", TIMES, np.where(north, TIMES[:, None], 1.), ~north, north, north)):
         a, b, live, chosen, whole = fitted(y, (s, by), w, era, grid)
-        out[name] = reading(y, s, a, b, live, w, era, more, less, moved, n), chosen, whole, (a, b), float(told(y, size, more, less))
+        out[name] = reading(y, s, a, b, live, w, era, more, less, moved, n), chosen, whole, (a, b), ranged(y, size, w, era, more, less, n)
     return out
 
 
@@ -226,7 +230,7 @@ def score(data):
         shown = res[k]
         print(f"| {name} | {r['told']:.2f} | {r['range'][0]:.2f} to {r['range'][1]:.2f} | {r['runs']} | {r['miss'][0]:.2f}\" | {r['miss'][1]:.2f}\" | {r['gain']:+.1%} | {r['ahead']} of {r['winters']} | {r['word']} |")
         after.append(f"- {name}: on the recent winters alone, where the start is ours, told {r['ours']:.2f} and our start times the chosen number misses by {r['applied']:.1%} less. On all winters the number is {shown[2][0]}; the base with it and without, "
-                     + ", ".join(f"{'recent' if e else 'older'} {a:.2f} and {b:.2f}" for e, (a, b) in shown[2][1].items()) + f". Told against the model's raw size, the same storms: {shown[4]:.2f}")
+                     + ", ".join(f"{'recent' if e else 'older'} {a:.2f} and {b:.2f}" for e, (a, b) in shown[2][1].items()) + f". Told against the model's raw size, the same storms: {shown[4][0]:.2f}, {shown[4][1][0]:.2f} to {shown[4][1][1]:.2f}")
     print("\n" + "\n".join(after))
     print("\nChosen, winter by winter: the look", dict(collections.Counter(res["look"][1].values())), "; the center", dict(collections.Counter(res["center"][1].values())))
     print("\nBeside it, no reading")
