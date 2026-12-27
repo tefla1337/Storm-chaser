@@ -521,7 +521,8 @@ def page(by, old, near):
         for v in (t, u):
             q = (v["a"] - v["h"] >= lo) & (v["a"] - v["h"] < hi)
             cell.append(f"{pct((v['came'][q] >= EDGE).mean())}, {pct((v['came'][q] < 0).mean())}, {v['came'][q].mean():+.1f}\", {q.sum()}" if q.any() else "none")
-        L.append(f"| {'home ahead' if lo < 0 else str(lo) + '\" up' if hi > 90 else f'{lo} to {hi}\"'} | {' | '.join(cell)} |")
+        gap = "home ahead" if lo < 0 else f'{lo}" up' if hi > 90 else f'{lo} to {hi}"'
+        L.append(f"| {gap} | {' | '.join(cell)} |")
     L += ["", "| First morning | Cases | Alta by 6\"+ | Always go: over staying | Numbers: over staying, right | Dots pulled apart: over staying, right |", "|---|---|---|---|---|---|"]
     for m in FIRSTS:
         v = table(by[m], stretches(by[m]))
