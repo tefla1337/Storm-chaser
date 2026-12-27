@@ -4683,6 +4683,52 @@ So "much quieter" can miss when it is true, a third of the time, and the other t
 **Read Dec 27 2026, once** (df565cc): "Worth a stronger word", "Say the odds", "Say the range" and "Say early or late", none left out at any mountain (`research/backtest.md`, "More than one word in Colorado's box past the end of NBM").
 **Built in** `research/far_detail.py` (`counts`, `tries`; `gauges` and `score` refuse without `--reviewed`), on §67's code. Tests: `pipeline/test_far_detail.py`, invented data. **Order of work:** rules and code reviewed on a different model; the gauges; the reports, once, on Aybars's computer; the reading in `research/backtest.md`, checked; one PR.
 
+## 71. Does the avalanche center's 2 km model help in Colorado? (rules fixed Dec 27 2026, before any of its forecasts was set beside a report or a gauge)
+**Why.** The Colorado Avalanche Information Center runs its own WRF over Colorado: 2 km, 84 hours, four times a day. Aybars has long thought it could help on Colorado days (Tier 3), which are most ski days here. HRRR stops at 48 h and the RRFS charts at 60, so for the third day out our number is
+NBM's with nothing finer beside it. **Gate:** whether that number, or the next morning's, leans on this model next winter, and whether we go on saving it. Nothing this winter: no brief, call or page quotes it.
+
+**Not blind to.** The 12z run of Dec 27 (dry, 0.2 to 1.1" in 84 h), read for its layout only. The center's own papers (`playbook/sources.md`): low on mornings picked because 4"+ fell, which makes any model look low; 11 mornings of 2016; an older version. `cases/colorado/colorado-2026-03-06.md`: it
+drew a snow hole over Summit and Grand counties that didn't happen. §§6, 10 and 11 on HRRR and NBM.
+
+**Members, inches over the report's own 24 h.** **C** = the center's snow column (its water at 15:1 at most, 10:1 near freezing, by the 2016 paper) summed over the hours, times the run's printed total over the sum of its 84 hours, which gives back what hourly rounding dropped; 0 if the hours sum to 0.
+**N** = NBM's snow, **H** = HRRR's, both at the resort's point (`research/hrrr_points.json`, `R-`). C is read where the center draws it: 0.5 miles from our point at Steamboat, 0.4 at A-Basin, 0.7 at Copper. **Averages, plain, never fitted:** CN = (C + N) / 2, HN = (H + N) / 2, CHN = the three.
+
+**Mornings.** Reports from Dec 29 2026 (the next morning) and Dec 31 (the third) to Apr 30 2027 at the three Colorado stakes with a confirmed 5 am clock: Steamboat's summit, A-Basin, Copper. Winter Park is a description until its clock is confirmed; Aspen Highlands too, set beside Snowmass's report.
+Rows where every member of the table and a counted report exist, and at least one member says 3"+. Chosen by forecast, never by what fell.
+
+| Table | Run, the same for every member | Hours | Members |
+|---|---|---|---|
+| **The third day out** | 12z, two mornings before the 24 h begin | 48 to 72 | C, N |
+| **The next morning** | 12z, as the 24 h begin | 0 to 24 | C, N, H |
+
+In daylight time the 24 h run 6 am to 6 am MDT for every member, an hour after the report's: NBM's third day comes in 6-hour blocks. NBM and HRRR stay in NOAA's archive and are fetched then. **C's run is up about 1:30 pm, NBM's by late morning:** so "the next morning" speaks for the afternoon update only.
+
+**Votes.** §11's: a storm is a run of mornings in a row on which a member says 3"+ at one of the three; it casts one vote per pair, the majority of its rows that aren't tied, the smaller miss being closer. A pair **passes** with 20+ votes and exact two-sided P under 0.05: 15 of 20, 18 of 24, 21 of 30.
+1. **The main question: the third day out, CN against N.** Does adding it to NBM bring the number closer?
+2. **The next morning, CN against HN.** Is it a better partner for NBM than HRRR is?
+
+Nothing else gets a reading. Beside them, as descriptions: C against N alone; CHN against HN; each member's mean and median miss; the same on 6"+; by resort; each other start hour (00, 06, 18z) on the third day.
+
+**What it does well and badly, a description for us and the center:**
+- **Water, apart from snow.** C's, N's and H's water over the gauge's, all days of 0.1"+ at the gauge or in a member, hours 0 to 24 and 48 to 72: Copper Mountain (0.9 miles from its point) and Grizzly Peak (1 mile from A-Basin's). None is near enough at Steamboat or Winter Park.
+- **Its snow for each inch of its water,** beside the stake's own where the stake reports water.
+- **Wind, by day (9 am to 4 pm), hours from its 12z run the day before:** the hourly mean at A-Basin's summit (CAABT, 530 ft above its point), with the rank match and the ratio, HRRR's 80 m wind beside. Copper's top and Storm Peak stand 1,300 and 940 ft over its points, so there only the rank match.
+
+**One look, Apr 30 2027.** Before it the scorer prints counts of rows, storms and lost runs, no miss and no vote. **How likely is an answer?** §11 counted 10 Colorado storms in Nov 1 to Dec 22, so about 25 by then; 24 votes pass 10% of the time if it truly wins 60% of storms, 39% at 70%, 81% at 80%. So "not shown" is the likeliest answer even
+to a real, modest gain.
+
+**Outcomes, first match wins; each is a proposal to Aybars.**
+1. **Pair 1 passes for CN:** save it again next winter, and start the third day's number in Colorado from CN, `observed`, one winter.
+2. **Pair 1 passes for N:** stop saving it, unless pair 2 passed for CN.
+3. **Pair 2 passes for CN:** save it again next winter, and put it beside HRRR in the afternoon's next-morning number.
+4. **Neither, and CN took half or fewer of pair 1's votes, or there were under 10 votes:** stop saving it.
+5. **Neither, and CN took more than half:** Aybars picks one more winter, on new storms, or stopping.
+Either way the page is written so Aybars can send it to the center.
+
+**Weak spots.** One winter, three stakes that share storms. C's hourly snow is rounded to 0.1" and its run total mends the sum, not the hour. Its points sit below the stakes at Steamboat (990 ft) and Copper (530 ft) and above A-Basin's (430 ft), so a miss may be the height, not the model. The hour a row covers isn't stated
+on the page; the hour ending then is assumed. The center may change the model without notice: the page has no version. If it does and says so, storms before and after are shown apart.
+**Built in** `pipeline/caic_save.py` (the save; reads no report). The scorer is written on invented data and reviewed by Apr 15 (`TODO.md`).
+
 ## Order
 1. Done Dec 15: the archive probe; the Rendezvous Bowl record; the first extraction sample (result and next
    step on `research-data`, `extraction-sample/RESULT.md`); the Hours fill, which mostly failed

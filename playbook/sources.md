@@ -63,10 +63,12 @@ own signed-in account at a modest pace; store rules and short notes, not copies 
 - Columns: temp, dewpoint, RH, wind dir/speed and gust (at the model surface), ceiling, visibility,
   weather, precip, snow, wet-bulb; header gives the model elevation (Steamboat 9,593 ft); a summary
   block gives totals. 84 h long (12z run of Dec 27 2026, all five pages, stamped 1:26 pm MST). Biases unknown.
-- **Don't fetch it by script.** The center's terms (avalanche.state.co.us/terms-use, read Dec 27 2026): the site is "intended for
-  use by natural persons", and "Use of computerized “robots” or “data mining” of the information and images presented here is
-  prohibited." They name no exception for the model's text pages or the station feed, so both wait for the center's permission
-  (`TODO.md`). Aybars can read the pages in a browser. No past runs are offered on the pages we know; ask with the permission.
+- **Automated reads:** the center's terms bar robots and data mining (avalanche.state.co.us/terms-use, read Dec 27 2026).
+  Aybars has its spoken permission for light use, its station feed included; no high-volume pulls (`DECISIONS.md`, Dec 27).
+  Saved each run since Dec 27 (`pipeline/README.md`); ungraded, so no brief quotes it as evidence yet (`research/PLAN.md` §71).
+- **What its own modeler has published** (John Snook; ISSW 2016 paper O15.01, 11 snowy mornings of 2016; ISSW 2023 O4.03): snow low on
+  mornings of 4"+, by about 1" a day ahead and over 4" three days ahead; better than its older 4 km version where small terrain matters
+  and in ridge wind; snow made from water at 15:1 at most; snowpacks built on it deeper than measured. It may have changed since.
 - Also: CAIC's text weather discussion (avalanche.state.co.us/weather; thin unless a big storm) and
   its station map, which includes ski-area stations.
 

@@ -31,7 +31,6 @@ AIR = {"0CO": "0CO", "CCU": "CCU", "CAABT": "ABTOP"}                     # the c
 SKI, MONTHS, WINTERS, ENOUGH = tuple(al.HOURS), (12, 1, 2, 3), range(2021, 2027), 5
 IOWA = ("https://mesonet.agron.iastate.edu/cgi-bin/request/asos.py?station={s}&data=sknt&data=drct&data=gust&data=tmpf&year1={a}&month1=12&day1=1&year2={y}&month2=4&day2=2"
         "&tz=Etc/UTC&format=onlycomma&latlon=no&missing=M&trace=T&report_type=3&report_type=4")
-# Not to be run again without the avalanche center's permission: its terms bar robots (playbook/sources.md). storm_map_wind.py and storm_night_pull.py read this too.
 CAIC = "https://api.avalanche.state.co.us/api/v2/weather_stations/{s}/measurements?measured_after={a}T00:00:00Z&measured_before={b}T12:00:00Z&units=imperial"
 
 

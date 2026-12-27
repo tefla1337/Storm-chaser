@@ -128,8 +128,8 @@ item when it's done (CLAUDE.md, "One home per fact").
       "Ridge-topping jet" needs a second case. Recheck `model-trust.md` size. Review-value check (`IMPROVE.md`).
       Update forecaster cards (`playbook/forecasters/` "Calibration so far") from expert scores (scorecard,
       "Experts and outside models").
-- [ ] **When the Colorado Avalanche Information Center answers about automated reads:** lane C (its 2 km model at our Colorado points) and its station feed. Its terms bar robots, so nothing is fetched by script before a yes (`playbook/sources.md`, "CAIC WRF point forecasts").
-      On a yes: save the five pages, each run, on the terms it sets; then the rules for grading it beside NBM, HRRR and RRFS, reviewed before any of it is set beside a report. It feeds no forecast or call until that is read. On a no: drop lane C.
+- [ ] **By Thu Apr 15 2027:** write the scorer for the avalanche center's 2 km model on invented data and have it reviewed (`research/PLAN.md` §71). It then prints counts only until Apr 30.
+- [ ] **Fri Apr 30 2027:** the one read of the avalanche center's 2 km model beside NBM and HRRR (`research/PLAN.md` §71). Then its outcome's proposal to Aybars: keep saving it (the save stops itself after Apr 30: `LAST` in `pipeline/caic_save.py`) or drop it. Write the page so Aybars can send it to the center, where someone asked what this work is about.
 - [ ] **Dec 12 2027:** renew the cron-job.org token (`pipeline/README.md`).
 
 - [ ] **When Aybars picks up the flow claims again:** the Jackson and Winter Park ones left on the list, W1 when more
