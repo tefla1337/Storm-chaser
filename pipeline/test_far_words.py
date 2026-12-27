@@ -108,7 +108,7 @@ with tempfile.TemporaryDirectory() as t:
     f.write_text(json.dumps({n: {"CLN": {"10": [7]}} for n in h.o.FAMS.values()}))
     h.save_usual({("gefs" if g == 0 else "ecmwf", "STORM", D(s, 11, 14) + D1 * i): np.full((13, 3), g + 1.) for g in (0, 1) for s in h.SIX for i in range(140)}, f)
     u = json.loads(f.read_text())
-check(all(u[n]["CLN"] == {"10": [7]} and u[n]["STORM"] == {"10": [5. * v] * 120, "11": [4. * v] * 120} for n, v in (("American", 1), ("European", 2))), "a model's usual, by first morning and date, goes in beside the other places'")
+check(all(u[n]["CLN"] == {"10": [7]} and u[n]["STORM"] == {"10": [5. * v] * 120, "11": [4. * v] * 120, "12": [3. * v] * 120, "13": [2. * v] * 120} for n, v in (("American", 1), ("European", 2))), "a model's usual, by first morning and date, goes in beside the other places'")
 
 for name in ("gauges", "score"):
     no = subprocess.run([sys.executable, str(ROOT / "research/far_words.py"), name, "a", "b", "c"], capture_output=True, text=True)

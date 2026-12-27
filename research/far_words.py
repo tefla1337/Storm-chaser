@@ -132,7 +132,7 @@ def usual(fc):
     for f in o.FAMS:
         for c in dict.fromkeys(p for g, p, _ in fc if g == f):
             runs = [(p15.winter(d), (d - dt.date(p15.winter(d), 10, 1)).days, v.mean(1)) for (g, p, d), v in fc.items() if (g, p) == (f, c) and p15.winter(d) in (SIX if f == "gefs" else p15.NEW)]
-            for m in (10, 11):
+            for m in (10, 11, 12, 13):                                                     # 12 and 13: the late part of the first two (section 70)
                 by = {s: np.array([(k, v[m - cc.MORNINGS[0]:].sum()) for w, k, v in runs if w == s]) for s in {r[0] for r in runs}}
                 line = []
                 for k in range(54, 174):                                          # days from Oct 1: Nov 24 to Mar 23; the runs go from 44 to 183
