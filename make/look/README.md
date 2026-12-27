@@ -21,8 +21,8 @@ Aybars asked for sharper terrain and views, liked the Copper test copy, and chos
 **New look and local names (Dec 26 2026)**
 Computers draw rock and snow grain, live light and haze on all eight maps (`grain-*.webp`, `<map>-tint.webp`); names of Snowbird and Alta lines, cliffs and jumps that are on no trail map come from `maps/local.json`, on phones too. How: `looks/README.md`.
 
-**Real 3D cliff faces, computers only (Dec 25 2026)**
-Jackson and Alta/Snowbird draw bare rock from the raw laser points under the snow surface (`maps/cliffs.json`, `maps/<map>-t<i>_<j>-cliff.bin`). How, checks and traps: `cliffs/README.md`. One file a square serves every snow depth; rebuild it only when the bare ground changes.
+**Real 3D cliff faces (Dec 25 2026; phones since Dec 26)**
+Jackson and Alta/Snowbird draw bare rock from the raw laser points under the snow surface (`maps/cliffs.json`, `maps/<map>-t<i>_<j>-cliff.bin`). How, checks and traps: `cliffs/README.md`. One file a square serves every snow depth; rebuild it only when the bare ground changes. **Phones** use a lighter `-rock3.bin` made from each one (Dec 26, `phones/README.md`): whenever a `-cliff.bin` changes or is added, run `phones/lite.py` for that square too, or phones show the old rock.
 
 **Finer ground in squares, drawn as midwinter (Dec 24 2026)**
 Aybars wanted every mountain at the finest its scan allows, with summer gullies filled the way they are in winter ("mid-winter avg year"), and one-off fixes where a mountain needs them. Zooming in loads 768 m squares: half-meter light, photo and rock, heights every 2 m. Looks only: plans, scores, the Steepness colors and the tapped steepness still use the 5 m ground.
