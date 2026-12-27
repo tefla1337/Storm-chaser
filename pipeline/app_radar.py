@@ -124,7 +124,7 @@ def factor_added_up(code, inches, water):
 
 
 def snow(got, run, code, name, factor=None):
-    """Inches of snow and of water, [member, hour] each, in the run's 360 hours, or an error when the run isn't all there. factor: in place of WATER (app_later.py)."""
+    """Inches of snow and of water, [member, hour] each, in the run's 360 hours, or an error when the run isn't all there. factor: in place of WATER (app_far.py)."""
     import numpy as np
     i0 = got["time"].index(f"{run:%Y-%m-%dT%H:%M}")
     part = lambda n: got[n][:, i0:i0 + END + 1]
