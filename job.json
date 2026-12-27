@@ -1,6 +1,6 @@
 [
 {
-"name": "jackson live.html",
+"name": "live",
 "b": "chromium",
 "phone": 1,
 "h": 882,
@@ -10,12 +10,98 @@
 "views": [
 "tower"
 ],
-"rep": 2,
-"limit": 100,
+"rep": 1,
+"limit": 60,
+"x": [
+[
+"ground without look code",
+"window._q=[];const go=m=>{if(m&&m.fragmentShader&&!_q.find(q=>q[0]==m)&&/uniform sampler2D t,d,l0/.test(m.fragmentShader)&&m.fragmentShader.includes('/*C1*/if(fine')){_q.push([m,m.fragmentShader]);m.fragmentShader=m.fragmentShader.replace(/\\/\\*C1\\*\\/if\\(fine[^]*?\\/\\*C2\\*\\//,'');m.needsUpdate=true}};scene.traverse(o=>{if(o.isMesh&&!Array.isArray(o.material))go(o.material)});_q.length",
+"_q.forEach(([m,f])=>{m.fragmentShader=f;m.needsUpdate=true})"
+],
+[
+"no trees",
+"window._t=st.t;st.t=0",
+"st.t=_t"
+]
+]
+},
+{
+"name": "v1",
+"b": "chromium",
+"phone": 1,
+"h": 882,
+"w": 362,
+"m": "jackson",
+"page": "v1.html",
+"views": [
+"tower"
+],
+"rep": 1,
+"limit": 60,
 "x": []
 },
 {
-"name": "jackson still.html",
+"name": "v2",
+"b": "chromium",
+"phone": 1,
+"h": 882,
+"w": 362,
+"m": "jackson",
+"page": "v2.html",
+"views": [
+"tower"
+],
+"rep": 1,
+"limit": 60,
+"x": []
+},
+{
+"name": "v3",
+"b": "chromium",
+"phone": 1,
+"h": 882,
+"w": 362,
+"m": "jackson",
+"page": "v3.html",
+"views": [
+"tower"
+],
+"rep": 1,
+"limit": 60,
+"x": []
+},
+{
+"name": "v4",
+"b": "chromium",
+"phone": 1,
+"h": 882,
+"w": 362,
+"m": "jackson",
+"page": "v4.html",
+"views": [
+"tower"
+],
+"rep": 1,
+"limit": 60,
+"x": []
+},
+{
+"name": "v5",
+"b": "chromium",
+"phone": 1,
+"h": 882,
+"w": 362,
+"m": "jackson",
+"page": "v5.html",
+"views": [
+"tower"
+],
+"rep": 1,
+"limit": 60,
+"x": []
+},
+{
+"name": "still",
 "b": "chromium",
 "phone": 1,
 "h": 882,
@@ -26,78 +112,17 @@
 "tower"
 ],
 "rep": 1,
-"limit": 100,
+"limit": 60,
 "x": [
 [
-"one still picture",
-"(async()=>{for(let i=0;i<60&&!LOOKS.ready();i++)await new Promise(r=>setTimeout(r,100));window._r=R3.render;let i=0;R3.render=()=>STILL.one(i++)})()",
-"R3.render=_r"
+"ground without look code",
+"window._q=[];const go=m=>{if(m&&m.fragmentShader&&!_q.find(q=>q[0]==m)&&/uniform sampler2D t,d,l0/.test(m.fragmentShader)&&m.fragmentShader.includes('/*C1*/if(fine')){_q.push([m,m.fragmentShader]);m.fragmentShader=m.fragmentShader.replace(/\\/\\*C1\\*\\/if\\(fine[^]*?\\/\\*C2\\*\\//,'');m.needsUpdate=true}};scene.traverse(o=>{if(o.isMesh&&!Array.isArray(o.material))go(o.material)});_q.length",
+"_q.forEach(([m,f])=>{m.fragmentShader=f;m.needsUpdate=true})"
 ],
 [
-"no still tail",
-"STILL.on=0",
-"STILL.on=1"
-],
-[
-"sheet off",
-"FINE.cl.forEach(F=>{F.cu.children.forEach(c=>c.visible=false)})",
-"FINE.cl.forEach(F=>{F.cu.children.forEach(c=>c.visible=true)})"
-],
-[
-"sheet first as before",
-"FINE.cl.forEach(F=>{F.cu.children.forEach(c=>c.renderOrder=-1)})",
-"FINE.cl.forEach(F=>{F.cu.children.forEach(c=>c.renderOrder=.5)})"
-]
-]
-},
-{
-"name": "highlands live.html",
-"b": "chromium",
-"phone": 1,
-"h": 882,
-"w": 362,
-"m": "highlands",
-"page": "live.html",
-"views": [
-"filip"
-],
-"rep": 2,
-"limit": 100,
-"x": []
-},
-{
-"name": "highlands still.html",
-"b": "chromium",
-"phone": 1,
-"h": 882,
-"w": 362,
-"m": "highlands",
-"page": "still.html",
-"views": [
-"filip"
-],
-"rep": 1,
-"limit": 100,
-"x": [
-[
-"one still picture",
-"(async()=>{for(let i=0;i<60&&!LOOKS.ready();i++)await new Promise(r=>setTimeout(r,100));window._r=R3.render;let i=0;R3.render=()=>STILL.one(i++)})()",
-"R3.render=_r"
-],
-[
-"no still tail",
-"STILL.on=0",
-"STILL.on=1"
-],
-[
-"sheet off",
-"FINE.cl.forEach(F=>{F.cu.children.forEach(c=>c.visible=false)})",
-"FINE.cl.forEach(F=>{F.cu.children.forEach(c=>c.visible=true)})"
-],
-[
-"sheet first as before",
-"FINE.cl.forEach(F=>{F.cu.children.forEach(c=>c.renderOrder=-1)})",
-"FINE.cl.forEach(F=>{F.cu.children.forEach(c=>c.renderOrder=.5)})"
+"no trees",
+"window._t=st.t;st.t=0",
+"st.t=_t"
 ]
 ]
 }
