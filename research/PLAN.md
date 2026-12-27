@@ -4637,6 +4637,48 @@ Reading 3 asks whether the inches earn being inches. A word is only three steps,
 **Read Dec 27 2026, once** (b67cb67): the words "Hold" and "The inches hold up better" at both; the inches "Run off by whole winters" at Alta, "One winter off" at Jackson. So a card for each place: the inches stay, with the word over them (`research/backtest.md`, "Alta and Jackson ten to fourteen mornings out").
 **Built in** `research/far_utah_wyoming.py`: `counts`, `tries` (no report opened beside a forecast), `score`, which refuses without `--reviewed`. Tests: `pipeline/test_far_utah_wyoming.py`, invented data. **Order of work:** rules and code reviewed on a different model; one run; the reading in `research/backtest.md`, checked; one PR.
 
+## 70. Past the end of NBM in Colorado, can the box say more than one word? (rules fixed Dec 27 2026, before any of these details was set beside a gauge or a report)
+**Why.** Aybars, Dec 27, on §67's words in the test copy: "I like the box, and if we can get slightly more detailed, I'd be curious to see if that's possible". **Gate:** what the box, or a tap on it, says beside the word. Nothing goes live from this; how the app reads waits for his yes.
+**Not inches from the models.** §66 and §67 showed why: a whole winter runs off, and he doesn't want a correction that adds error in a new direction. The inches here are a range of what the mountain itself reported after the same word in past winters.
+
+**Seen before the rules were fixed.** This is **the third look at the same six winters of reports.** From §67: 152, 101 and 52% of the usual fell after the three words, more than the usual 66, 42 and 17% of the time. So some of the odds and the range must come out, and the question there is how much and whether a whole winter breaks them. How many mornings of 6" each resort reported each winter is on `research-data` (`stakes/`). **Not seen:** a morning of 6" beside a word, a range, a stronger word, or early and late.
+
+**The cases** are §67's: 00z runs of Nov 24 to Mar 23, mornings 10 to 14, its word, its usual, and a run counts when all five mornings have a report. **Early** is mornings 10 and 11, **late** 12 to 14, each set against the models' own usual as the whole is. **"Mostly early":** early's share of its usual is at least 0.4 above late's; **"mostly late"** the reverse. **"Much quieter":** half the models' usual or less. These lines were picked on forecasts alone: each lean comes up on 20% of runs, "much quieter" on 9%.
+
+**The readings,** the five together. In 2 to 4 the numbers said for a winter are made from the other five
+
+| | What | Words |
+|---|---|---|
+| **1. "Much quieter"** | Snow after a plain "quieter" over snow after "much quieter", each as a share of the usual, each winter's own level at each mountain taken out | "Worth a stronger word": 1.25 times or more, the whole 95% range above 1. Else "Not shown" |
+| **2. The odds of a 6" morning** (his bar for a Colorado day) | How many times as often a stretch had one after "snowier" as after "quieter", set side by side inside each mountain's winter and then added up. And the odds that would be said, the mountain's any-time odds times what the word did to them at all five, against always saying the any-time odds (squared miss) | "Say the odds": 1.5 times or more, the whole 95% range above 1, more often after "snowier" in at least five of the six winters, and the squared miss smaller. Else "Not shown" |
+| **3. A range of inches** | The middle half of what fell after that word, as a share of the usual, times this mountain's usual for the dates. Against the same range for any stretch: a range costs its width and four times what fell outside it, in whole inches as it would be shown | "Say the range": it costs less with the whole 95% range on that side; it holds at least 40% of stretches, and at least a third after each word (50 is right; whole inches add some in dry stretches, and a range that holds more is only wider than it need be, which its cost already counts); and in at least five of the six winters no more than half of the stretches come out over it, and no more than half under it. All but the last: "Runs off by whole winters". Else "Not shown" |
+| **4. Early or late** | Early snow over late, each of its usual, after "mostly early" over after "mostly late". A winter's level is in both, so it drops out | "Say early or late": 1.5 times or more, the whole 95% range above 1, more than the usual share early after the one and less after the other, and above 1 in at least five of the six winters. Else "Not shown" |
+
+**At a mountain** a detail that passes is left out where it points the wrong way there: a ratio under 1 in 1 or 4, or in 2 a 6" morning no more often after "snowier" than after "quieter".
+**"Much snowier" is not read.** On forecasts as good as they say it would have passed 4 times of 60, so a no would mean nothing. Its numbers are printed.
+
+**What it leads to.** A test copy with the details that pass, in a tap on the box first and in the box only where they fit without crowding it, then a card for Aybars. What fails isn't shown, and the reply says which and why. If all fail, the box keeps its one word.
+
+**Beside, no reading.** All of it again for mornings 11 to 14 (early 11 and 12), which is what is left when NBM ends on the 10th. Each mountain, each winter. The numbers the app would need, made from all six winters: any-time odds, the word's steps, the range's shares, and each mountain's usual morning by date (averages over 61 days and six winters, so no single report can be read from them).
+**The gauges first,** in water, with half an inch of water for the 6": no word, and they change nothing here.
+
+**What it can see** (`counts`, `tries`; sixty tries a row on §67's invented reports)
+
+| If the forecasts | "Much quieter" | The odds | The range | Early or late |
+|---|---|---|---|---|
+| are as good as they say | 37 | 56 | 58 | 59 |
+| the same, each winter set 40% high to 40% low at random | 38 | 59 | 58 | 59 |
+| know how much and not when (early and late turned about by a coin, ten days of runs at a time) | 37 | 56 | 58 | 0 |
+| know only the time of year | 3 | 1 | 0 | 1 |
+| the same, winters 40% high to 40% low | 3 | 2 | 0 | 2 |
+
+So "much quieter" can miss when it is true, a third of the time, and the other three are seen if they are there.
+
+**Changed on forecasts and invented reports, before review.** The odds first had to beat the any-time odds with the whole 95% range of the squared miss; true odds then passed only 41 and 29 times of 60, so the ratio took over and the squared miss only has to be smaller. What a range holds first had a most as well as a least; on an invented record whole inches alone took it past that after "quieter".
+
+**Weak spots.** Used data, as said, and four readings at once: by the table's last rows a detail that means nothing gets through 1 to 3 times in 60 each. The usual a training winter is set against has the winter being read in it, one part in five. The five mountains share storms; whole ten-day blocks are redrawn for all five together. The odds count a stretch with one 6" morning and one with three alike. Snowmass stands in for Highlands, where he skis: on 64 of the 92 mornings Highlands reported 6" or more, Snowmass did too (`stakes/`). §67's own: 00z runs, a model's level that changes moves the words, the European is new since May 2026.
+**Built in** `research/far_detail.py` (`counts`, `tries`; `gauges` and `score` refuse without `--reviewed`), on §67's code. Tests: `pipeline/test_far_detail.py`, invented data. **Order of work:** rules and code reviewed on a different model; the gauges; the reports, once, on Aybars's computer; the reading in `research/backtest.md`, checked; one PR.
+
 ## Order
 1. Done Dec 15: the archive probe; the Rendezvous Bowl record; the first extraction sample (result and next
    step on `research-data`, `extraction-sample/RESULT.md`); the Hours fill, which mostly failed
