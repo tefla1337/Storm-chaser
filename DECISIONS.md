@@ -14,6 +14,7 @@ without new evidence, and name the line you're challenging when you do.
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
 ## 2026-12-26
+- Four yeses, live as four commits on `storm-maps`, each its own undo: Winter Park's six cliffs, rock and trees (abf7ca99), Steamboat's two names, rock and trees (0f2aeae4), A-Basin's ten spots, rock and trees (9710c477), missing rock at Alta/Snowbird (8e0c1b1b). → `make/look/looks/place-spots/` there
 - The Alta/Snowbird storm map gets its trees read again from the laser scans (about 212,000 to 355,000) and The Wave as a tappable jump (decision card, "Yes, put them live"). → `storm-maps` branch, `make/look/looks/whole-map-trees/`
 - Four jumps at Copper (Bush jump, Upper bush hit, Onion Roll, Contest rock) and about 1,700 more trees go on the live storm map (decision card, "Yes, put them live"). → `storm-maps` branch, `maps/local.json`, `make/look/looks/place-spots/`
 - The new look (rock, snow, live light, haze; computers only) goes live on all eight storm maps, with names of Snowbird and Alta lines, cliffs and jumps on phones too (decision card, "Both, on all eight maps"). → `storm-maps` branch, `make/look/looks/`
