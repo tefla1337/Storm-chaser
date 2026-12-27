@@ -119,10 +119,10 @@ jobs:
         timeout-minutes: 5
         run: python3 main/pipeline/app_open.py site --no-signal
 
-      # A pull request that breaks a map fails here. When publishing, one bad map must not hold back a forecast: the page goes out and the job ends red.
+      # On pull requests a map that doesn't draw fails the check here. When publishing, the job `check-maps` does the same after the page is on its way:
+      # it takes over two minutes, and one bad map must not hold back a forecast.
       - name: Draw every map
-        id: drawn
-        continue-on-error: ${{ github.event_name != 'pull_request' }}
+        if: github.event_name == 'pull_request'
         timeout-minutes: 5
         run: python3 main/pipeline/app_open.py site --maps
 
@@ -156,14 +156,13 @@ jobs:
           path: site
 
       - name: Say so if the maps failed
-        if: steps.maps.outcome == 'failure' || steps.storm.outcome == 'failure' || steps.runs.outcome == 'failure' || steps.bands.outcome == 'failure' || steps.far.outcome == 'failure' || steps.drawn.outcome == 'failure'
+        if: steps.maps.outcome == 'failure' || steps.storm.outcome == 'failure' || steps.runs.outcome == 'failure' || steps.bands.outcome == 'failure' || steps.far.outcome == 'failure'
         run: |
           if [ "${{ steps.maps.outcome }}" = failure ]; then echo "::error::a map could not be updated; the page still shows the last good one with its run time"; fi
           if [ "${{ steps.storm.outcome }}" = failure ]; then echo "::error::the storm maps could not be copied in; the page has no links to them this hour"; fi
           if [ "${{ steps.runs.outcome }}" = failure ]; then echo "::error::the open and groomed runs could not be updated; the storm maps show older ones with their day"; fi
           if [ "${{ steps.bands.outcome }}" = failure ]; then echo "::error::the snow bands could not be updated; the storm maps keep the last ones with their age"; fi
           if [ "${{ steps.far.outcome }}" = failure ]; then echo "::error::the word past the end of NBM could not be updated everywhere; Colorado's keeps the last run both ensembles have, for two days"; fi
-          if [ "${{ steps.drawn.outcome }}" = failure ]; then echo "::error::a map on the published page doesn't draw: see \"Draw every map\""; fi
           exit 1
 
   deploy:
@@ -181,3 +180,29 @@ jobs:
     steps:
       - id: go
         uses: actions/deploy-pages@v4
+
+  # Draws every map of the page that `deploy` is putting online, beside it, so the page doesn't wait. A map that doesn't draw ends the run red; the page stays up.
+  check-maps:
+    needs: build
+    if: ${{ !cancelled() && needs.build.outputs.pages == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - name: Check out main (the check itself)
+        uses: actions/checkout@v5
+        with:
+          path: main
+
+      - name: Get the packed site
+        uses: actions/download-artifact@v4
+        with:
+          name: github-pages
+
+      - name: Unpack it
+        run: mkdir site && tar -xf artifact.tar -C site
+
+      - name: Draw every map
+        timeout-minutes: 5
+        run: python3 main/pipeline/app_open.py site --maps || { echo "::error::a map on the published page doesn't draw"; exit 1; }
