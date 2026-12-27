@@ -82,7 +82,7 @@ Daily run and the effort ladder: `SCAN.md` (steps only; the early check: `SCAN-E
 ## Tested, not built
 | What | Finding |
 |---|---|
-| Lane C: CAIC WRF point text (STEAMBOAT, FWAB, COPPERMTN, WINTERPARK, AHIGHLANDS) | Clean hourly text, 2 km. Cheap Action. Low priority (Tier 3); biases unknown. The resort points cover it; no pass points (Aybars, Dec 11). |
+| Lane C: CAIC WRF point text (STEAMBOAT, FWAB, COPPERMTN, WINTERPARK, AHIGHLANDS) | Clean hourly text, 2 km, 84 h. **Not built: the center's terms bar automated reads** (Dec 27; `playbook/sources.md`), so it waits for its permission. Low priority (Tier 3); biases unknown. The resort points cover it; no pass points (Aybars, Dec 11). |
 | WeatherBell ECMWF ENS 500 hPa anomaly, 3–4 frames (D+3/5/7/10) at WATCH | Proposed Dec 11 for ridge/trough timing; never built or read. |
 
 ## Dropped

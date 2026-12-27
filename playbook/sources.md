@@ -62,7 +62,11 @@ own signed-in account at a modest pace; store rules and short notes, not copies 
   The folder isn't browsable, so new site names come from CAIC's pages.
 - Columns: temp, dewpoint, RH, wind dir/speed and gust (at the model surface), ceiling, visibility,
   weather, precip, snow, wet-bulb; header gives the model elevation (Steamboat 9,593 ft); a summary
-  block gives totals. About 60 h long. Biases unknown: log it in `live/` before trusting it.
+  block gives totals. 84 h long (12z run of Dec 27 2026, all five pages, stamped 1:26 pm MST). Biases unknown.
+- **Don't fetch it by script.** The center's terms (avalanche.state.co.us/terms-use, read Dec 27 2026): the site is "intended for
+  use by natural persons", and "Use of computerized “robots” or “data mining” of the information and images presented here is
+  prohibited." They name no exception for the model's text pages or the station feed, so both wait for the center's permission
+  (`TODO.md`). Aybars can read the pages in a browser. No past runs are offered on the pages we know; ask with the permission.
 - Also: CAIC's text weather discussion (avalanche.state.co.us/weather; thin unless a big storm) and
   its station map, which includes ski-area stations.
 

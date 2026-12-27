@@ -128,7 +128,8 @@ item when it's done (CLAUDE.md, "One home per fact").
       "Ridge-topping jet" needs a second case. Recheck `model-trust.md` size. Review-value check (`IMPROVE.md`).
       Update forecaster cards (`playbook/forecasters/` "Calibration so far") from expert scores (scorecard,
       "Experts and outside models").
-- [ ] **January, after the build hold:** lane C (CAIC 2 km points).
+- [ ] **When the Colorado Avalanche Information Center answers about automated reads:** lane C (its 2 km model at our Colorado points) and its station feed. Its terms bar robots, so nothing is fetched by script before a yes (`playbook/sources.md`, "CAIC WRF point forecasts").
+      On a yes: save the five pages, each run, on the terms it sets; then the rules for grading it beside NBM, HRRR and RRFS, reviewed before any of it is set beside a report. It feeds no forecast or call until that is read. On a no: drop lane C.
 - [ ] **Dec 12 2027:** renew the cron-job.org token (`pipeline/README.md`).
 
 - [ ] **When Aybars picks up the flow claims again:** the Jackson and Winter Park ones left on the list, W1 when more
