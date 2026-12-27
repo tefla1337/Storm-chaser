@@ -466,13 +466,20 @@ def test_scan_few_messages():
     part = scan.split("## Few messages, each a full one\n")[1].split("\n## ")[0]
     rows = dict(re.findall(r"(?m)^\| ([A-Z][\w ]+) \| (.+) \|$", part))
     names = list(rows)
-    assert names.index("Fetch") < names.index("Pages") < names.index("Short range") < names.index("Numbers") < names.index("Rows") < names.index("Check"), names
+    assert names.index("Fetch") < names.index("Pages") < names.index("Short range") < names.index("Numbers") < names.index("Live trip") < names.index("Rows") < names.index("Check"), names
+    assert names.index("Start") < names.index("Our side") < names.index("Wait") < names.index("Fetch"), names
+    assert "blind" in rows["Live trip"] and "draft call" in rows["Live trip"] and "wait for its answer" in rows["Live trip"], rows["Live trip"]
+    assert "day_split" not in rows["Rows"] and rows["Check"].index("day_split") < rows["Check"].index("save_update") < rows["Check"].index("preflight"), "the split comes once every row and word is written (Write step 7)"
+    assert "afternoon after it, `PMDEPD`" in rows["Wait"] and "discussions" not in rows["Fetch"] and re.search(r"time limit [3-9] minutes", rows["Discussions"])
+    assert rows["Discussions"].index("--refs") < rows["Discussions"].index("only the new ones"), rows["Discussions"]
+    assert "fetch each branch alone" in rows["Fetch"]
+    road = subprocess.run(["bash", "-c", re.search(r"`(sed [^`]+ROADMAP\.md)`", rows["Start"])[1]], cwd=HERE.parent, capture_output=True, text=True, encoding="utf-8").stdout
+    assert re.findall(r"(?m)^## (\d)", road) == ["1", "2", "3", "4"] and road.rstrip().split("\n")[-1].startswith("## 4"), "ROADMAP §1-3 and no more"
     assert "provisional call" in rows["Short range"] and "`hours`" in rows["Short range"] and "hours" not in rows["Pages"], "no short-range page before the provisional call"
-    assert "draft call" in rows["Rows"] and "discussions` (overnight: last" in rows["Fetch"]
     cmd = re.search(r"`(git fetch [^`]+)`", rows["Fetch"])[1]
     got = set(re.search(r"for b in ([\w ]+);", cmd)[1].split())
-    asked = set(re.findall(r"git show origin/([\w-]+):", scan)) | set(re.findall(r"(?m)^  - `([\w-]+)`(?=:)", scan.split("- **Generated branches**")[1].split("\n- **")[0]))
-    assert {"flow", "plumes", "obs", "site"} <= asked - {"research-data"} <= got, (asked, got)
+    asked = set(re.findall(r"git show origin/([\w-]+):", scan)) | set(re.findall(r"(?m)^  - `([\w-]+)`(?: \([^)]*\))?(?=:)", scan.split("- **Generated branches**")[1].split("\n- **")[0]))
+    assert {"flow", "plumes", "obs", "site", "experts", "climo"} <= got and asked - {"research-data"} <= got, (asked, got)
     with tempfile.TemporaryDirectory() as t:   # the command itself, against a remote with those branches
         run = lambda *a, cwd: subprocess.run(a, cwd=cwd, check=True, capture_output=True, text=True)  # noqa: E731
         far, near = pathlib.Path(t) / "far", pathlib.Path(t) / "near"
@@ -487,6 +494,23 @@ def test_scan_few_messages():
     said = int(re.search(r"\*\*`summary`: (\d+) characters at most", scan)[1])
     source = (HERE / "preflight.py").read_text(encoding="utf-8")
     assert f'len(d["summary"]) > {said}:' in source, said
+
+
+def test_scan_is_read_in_four_parts():
+    """SCAN.md's first line: four line ranges that cover the whole file, none longer than one call prints."""
+    scan = (HERE / "SCAN.md").read_text(encoding="utf-8")
+    lines, first = scan.splitlines(True), scan.split("\n")[2]
+    limit = 1024 * int(re.search(r"A call prints (\d+) KB at most", scan)[1])
+    got = [(int(a), len(lines) if b == "$" else int(b)) for a, b in re.findall(r"'(\d+),(\d+|\$)p'", first)]
+    assert "`sed -n '1," in first and "p' pipeline/SCAN.md`" in first and len(got) == 4 and first.endswith(",$p'`."), first
+    ends, at = [0], [0]
+    for x in lines:
+        at.append(at[-1] + len(x.encode()))
+    ends += [min(range(len(at)), key=lambda i: abs(at[i] - at[-1] * k / 4)) for k in (1, 2, 3)] + [len(lines)]
+    new = " · ".join(f"{a + 1},{b}" for a, b in zip(ends, ends[1:]))
+    assert [a for a, _ in got] == [1, *(b + 1 for _, b in got[:-1])] and got[-1][1] == len(lines), f"the parts leave lines out or repeat them; use {new}"
+    long = [f"{a},{b}: {at[b] - at[a - 1]}" for a, b in got if at[b] - at[a - 1] > limit]
+    assert not long, f"over {limit} bytes, so a call would lose its end: {long}; use {new}, and shorten the file if that is no help"
 
 
 def test_no_daily_file_can_turn_a_pull_request_red():
