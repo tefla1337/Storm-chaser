@@ -44,7 +44,7 @@ def test_how_it_did_counts_only_mornings_a_model_had_snow_for_and_never_fills_a_
     x = {k: round(rows[0][k], 2) for k in ("center", "nbm", "hrrr", "early")}
     assert x == {"center": 2.4, "nbm": 4.8, "hrrr": 6, "early": 9.6}, x                              # two days earlier: 24 hours of 0.2, doubled by the printed total
     text = cr.page([], {}, rows)
-    assert '1 row with all three models, 1 storm: center 2.6" (-2.6"), NBM 0.2" (-0.2"), HRRR 1.0" (+1.0")' in text, text
+    assert '1 row with all three models, 1 storm: CAIC WRF 2 km 2.6" (-2.6"), NBM 0.2" (-0.2"), HRRR 1.0" (+1.0")' in text, text
     gap = cr.page([], {}, [{**rows[0], "nbm": None}])
     assert "| ? |" in gap and "Average miss" not in gap
     assert "None yet." in cr.page([], {}, [])

@@ -2,7 +2,7 @@
 """The Colorado avalanche center's 2 km model, for the updates to read and comment on (Aybars, Dec 27 2026: "I would hope you're still reading the data and
 commenting on it both for me in the app and internally for yourself as it comes in so we're not just ignoring it wholesale until end of season").
 
-  python3 pipeline/center_read.py            run by every main update (SCAN.md, "The avalanche center's model"); writes nothing
+  python3 pipeline/center_read.py            run by every main update (SCAN.md, "The CAIC WRF"); writes nothing
   --runs DIR   a checkout of runs-<season> instead of origin
   --now TIME   the page as of this UTC time (2026-12-23T17:30Z), without NBM, HRRR and Utah's RRFS, which are read off the app's newest file
 
@@ -33,7 +33,7 @@ import score_forecasts as sf  # noqa: E402
 import utah_rrfs_score as urs  # noqa: E402
 
 ROOT, UTC, D = HERE.parent, dt.timezone.utc, dt.timedelta(days=1)
-NAMES = {"CABTP": "Winter Park", "SCEC2": "A-Basin", "CO070": "Copper", "SMASS": "Snowmass (the center: Aspen Highlands)", "STORM": "Steamboat summit"}
+NAMES = {"CABTP": "Winter Park", "SCEC2": "A-Basin", "CO070": "Copper", "SMASS": "Snowmass (CAIC WRF: Aspen Highlands)", "STORM": "Steamboat summit"}
 REPORT = {"CABTP": "winterpark", "SCEC2": "arapahoebasin", "CO070": "copper", "SMASS": "snowmass", "STORM": "steamboat-summit"}
 GRADED = ("STORM", "SCEC2", "CO070")      # section 72's three; the other two are shown and left out of the averages
 AHEAD, START_IN, SHOWN = 3, 3.0, 15
@@ -93,7 +93,7 @@ def ahead(tree, app, now):
         for c in NAMES:
             s = (app or {}).get("sites", {}).get(c, {})
             short = (s.get("short") or {}) if (app or {}).get("short", {}).get("d") == day else {}
-            row[c] = {"center": snow.get(c), "was": old.get(c), "nbm": next((x.get("nbm") for x in s.get("mornings", []) if x["d"] == day), None),
+            row[c] = {"center": snow.get(c), "was": old.get(c) if c in snow else None, "nbm": next((x.get("nbm") for x in s.get("mornings", []) if x["d"] == day), None),
                       "hrrr": short.get("hrrr"), "rrfs": short.get("rrfs")}
         out.append((day, row))
     return out, used
@@ -137,22 +137,22 @@ def reports(main):
 def page(table, used, rows):
     inch = lambda v: "?" if v is None else f'{v:.1f}"'  # noqa: E731
     runs = ", ".join(f"{t[11:13]}z {int(t[5:7])}/{int(t[8:10])}" for t in sorted(set(used.values()), reverse=True)) or "none"
-    out = ["# The avalanche center's 2 km model (read it, comment on it; it moves no number)", "",
-           f"Run: {runs}. Snow for each morning's report, the 24 h to 5 am MST. \"Run before\" is the center's own.", "",
-           "| Report | Mountain | Center | Run before | NBM | HRRR | Utah RRFS |", "|---|---|---|---|---|---|---|"]
+    out = ["# CAIC WRF 2 km, the avalanche center's own model (read it, comment on it; it moves no number)", "",
+           f"Run: {runs}. Snow for each morning's report, the 24 h to 5 am MST. ? is missing, not dry.", "",
+           "| Report | Mountain | CAIC WRF 2 km | Its run before | NBM | HRRR | Utah RRFS |", "|---|---|---|---|---|---|---|"]
     for day, row in table:
         out += [f"| {day} | {NAMES[c]} | **{inch(x['center'])}** | " + " | ".join(inch(x[k]) for k in ("was", "nbm", "hrrr", "rrfs")) + " |" for c, x in row.items()]
     out += ["", f"## How it did, mornings a model had {START_IN:g}\"+ the morning before", ""]
     if not rows:
         return "\n".join([*out, "None yet."]) + "\n"
-    out += ["| Report | Mountain | Fell | Center | NBM | HRRR | Center, two days earlier |", "|---|---|---|---|---|---|---|"]
+    out += ["| Report | Mountain | Fell | CAIC WRF 2 km | NBM | HRRR | CAIC WRF, two days earlier |", "|---|---|---|---|---|---|---|"]
     out += [f"| {x['d']} | {NAMES[x['site']]} | **{inch(x['fell'])}** | " + " | ".join(inch(x[k]) for k in ("center", "nbm", "hrrr", "early")) + " |" for x in rows[-SHOWN:]]
     whole = [x for x in rows if x["site"] in GRADED and None not in (x["center"], x["nbm"], x["hrrr"])]
     mornings = {x["d"] for x in whole}
     storms = sum((dt.date.fromisoformat(d) - D).isoformat() not in mornings for d in mornings)
     if whole:
         miss = ", ".join(f"{name} {sum(abs(x[k] - x['fell']) for x in whole) / len(whole):.1f}\" ({sum(x[k] - x['fell'] for x in whole) / len(whole):+.1f}\")"
-                         for k, name in (("center", "center"), ("nbm", "NBM"), ("hrrr", "HRRR")))
+                         for k, name in (("center", "CAIC WRF 2 km"), ("nbm", "NBM"), ("hrrr", "HRRR")))
         out += ["", f"Average miss (and how far over or under) at Steamboat, A-Basin and Copper, {len(whole)} row{'s' * (len(whole) != 1)} with all three models, {storms} storm{'s' * (storms != 1)}: {miss}. "
                     "A first impression until there are 20 or more storms."]
     return "\n".join(out) + "\n"
@@ -165,7 +165,7 @@ def main(argv=None):
     a = ap.parse_args(argv)
     now = dt.datetime.strptime(a.now + "+0000", "%Y-%m-%dT%H:%MZ%z") if a.now else dt.datetime.now(UTC)
     if now.astimezone(days.MT).date() > caic_save.LAST:
-        print("The avalanche center's model is no longer saved this season: leave it out of the words and of Data gaps.")
+        print("The CAIC WRF is no longer saved this season: leave it out of the words and of Data gaps.")
         return 0
     with tempfile.TemporaryDirectory() as tmp:
         folder = a.runs or pathlib.Path(tmp) / "runs"
@@ -177,7 +177,7 @@ def main(argv=None):
             table, used = ahead(tree, None, now)
             rows = record(tree, folder, reports(ROOT))
         except (ValueError, OSError) as e:
-            print(f"The avalanche center's model could not be read: {e}. Name it in Data gaps.")
+            print(f"The CAIC WRF could not be read: {e}. Name it in Data gaps.")
             return 1
         app = None
         if not a.now:

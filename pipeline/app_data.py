@@ -976,7 +976,7 @@ def build(main, git, now, maps, online=True):
     point = lambda c: tuple((SITES[c].get("fcst_point") or SITES[c])[k] for k in ("lat", "lon"))
     asked = {"snow by the hour (HRRR, NBM)": lambda: days.snow_by_part(git, now, nxt), "avalanche danger": lambda: days.avalanche(now),
              "HRRR snow by the next report": lambda: days.report_snow(git, now, next_report(now)),
-             "the avalanche center's 2 km model": lambda: days.center_snow(git, runs, now, next_report(now)),
+             "the CAIC WRF": lambda: days.center_snow(git, runs, now, next_report(now)),
              "NWS weather alerts": lambda: days.alerts({k: {c: point(c) for c in v["sites"] if c != "GTFM"} for k, v in REGIONS.items()}, now),
              "direct sun (HRRR)": lambda: read_light(maps, now), "the hours on top of the mountains (HRRR)": lambda: read_wind(maps, now),
              "snow along the drive from Denver": lambda: read_drive(maps, now), "the storm radar": lambda: read_radar(git, maps, now)}

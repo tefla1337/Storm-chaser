@@ -1481,7 +1481,7 @@
   }
   const regionOf = (c) => Object.keys(D.regions).find((r) => D.regions[r].sites.includes(c));
 
-  /* Short range, the next morning's report only: HRRR beside the average of Utah's RRFS ensemble, its lowest to highest member in small type, and in Colorado the avalanche center's 2 km model. A model with nothing in has no column. */
+  /* Short range, the next morning's report only: HRRR beside the average of Utah's RRFS ensemble, its lowest to highest member in small type, and in Colorado the CAIC WRF, the avalanche center's 2 km model. A model with nothing in has no column. */
   function shortRange(sites) {
     const at = sites.filter((c) => c !== "GTFM"),
       x = (c) => D.sites[c].short || {},
@@ -1497,7 +1497,7 @@
       models = [
         ["hrrr", "HRRR"],
         ["rrfs", "Utah RRFS"],
-        ["center", "Avalanche center"],
+        ["center", "CAIC WRF 2 km"],
       ].filter(([k]) => at.some((c) => x(c)[k] != null)),
       count = models.length,
       has = (k) => models.some(([m]) => m === k),
@@ -1513,7 +1513,7 @@
       newest = [
         has("hrrr") ? `HRRR ${zrun(D.short.hrrr)}` : "",
         has("rrfs") ? `Utah RRFS ${runsAt(utah, (c) => D.runs.rrfs[c])}` : "",
-        has("center") ? `avalanche center ${runsAt(at.filter((c) => x(c).center != null), (c) => D.short.center[c])}` : "",
+        has("center") ? `CAIC WRF 2 km ${runsAt(at.filter((c) => x(c).center != null), (c) => D.short.center[c])}` : "",
       ].filter(Boolean),
       line = [count > 1 ? `${count > 2 ? "None" : "Neither"} has proven better.` : "", has("rrfs") ? "Small numbers: the lowest and highest of Utah's six members." : ""]
         .filter(Boolean)
@@ -1523,7 +1523,7 @@
         has("rrfs") ? "Utah RRFS is the average of the University of Utah's snow ensemble, built on NOAA's RRFS." : "",
         far.length ? `Its charts are for ${far.map((c) => `${esc(D.sites[c].proxy)} (${esc(D.sites[c].name)})`).join(", ")}, a few miles away.` : "",
         has("center")
-          ? `Avalanche center is the Colorado Avalanche Information Center's own 2 km model. On mornings of 4" or more the center found it low, as any model tends to be. Its point is about 1,000 ft below the stake at Steamboat, 500 ft below at Copper and 300 ft below at Winter Park${x("SMASS").center != null ? ", and Snowmass's is at Aspen Highlands" : ""}. A run is up about 8 hours after it starts, so it is often older than the others.`
+          ? `CAIC WRF 2 km is the Colorado Avalanche Information Center's own model. On mornings of 4" or more the center found it low, as any model tends to be. Its point is about 1,000 ft below the stake at Steamboat, 500 ft below at Copper and 300 ft below at Winter Park${x("SMASS").center != null ? ", and Snowmass's is at Aspen Highlands" : ""}. A run is up about 8 hours after it starts, so it is often older than the others.`
           : "",
         `${runs} Hours before a run began come from an earlier run${has("rrfs") ? " and add no spread" : ""}.`,
       ].filter(Boolean);
