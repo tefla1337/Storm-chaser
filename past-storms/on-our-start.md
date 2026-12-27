@@ -1,4 +1,4 @@
-# PLAN section 73, the one read (Dec 27 2026, code at b41cc7a)
+# PLAN section 73, the one read (Dec 27 2026, code at b41cc7a; the matches' averages in the last three lines added after)
 
 572 runs, 343 storms, 21 winters; our start 23.5", fell 22.4"
 
@@ -20,6 +20,6 @@ Beside it, no reading
 - forecast center 31 to 34N: 100 runs, 87 storms, start 21.8", fell 24.3", fell over start 1.12
 - forecast center 34 to 39N: 269 runs, 203 storms, start 23.1", fell 23.6", fell over start 1.02
 - forecast center 39 to 90N: 151 runs, 115 storms, start 21.4", fell 19.9", fell over start 0.93
-- the matches said 0 to 0.85 times: 72 runs, 63 storms, start 20.1", fell over start 0.82
-- the matches said 0.85 to 1.15 times: 365 runs, 261 storms, start 22.7", fell over start 0.99
-- the matches said 1.15 to 9 times: 135 runs, 113 storms, start 22.8", fell over start 1.10
+- the matches said 0 to 0.85 times, 0.74 on average: 72 runs, 63 storms, start 20.1", fell over start 0.82
+- the matches said 0.85 to 1.15 times, 1.01 on average: 365 runs, 261 storms, start 22.7", fell over start 0.99
+- the matches said 1.15 to 9 times, 1.27 on average: 135 runs, 113 storms, start 22.8", fell over start 1.10
