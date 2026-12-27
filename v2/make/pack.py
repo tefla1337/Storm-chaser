@@ -1,8 +1,8 @@
 """Pack v2 for its artifact: python3 v2/make/pack.py SITE OUT   (SITE: a checkout of branch `site`; OUT: a new folder outside /tmp)
 
-An artifact takes a few hundred files, and the maps' frames for five runs are over a thousand. So frames go twelve to a file, as text, and a few lines
-in front of the page's scripts hand them out again when maps.js asks for a picture. The newest long run's storm track stays as plain files, since that is
-what the page opens on. The live site needs none of this."""
+An artifact holds 512 files and 256 MB, and the maps' frames for five runs are over a thousand. So frames go twenty to a file, as text, and a few lines in front of
+the page's scripts hand them out again when maps.js asks for a picture. The newest long run's storm track, which the page opens on, goes eight to a file so
+the first ones come quickly. With --newest only the newest long and short run go in, which leaves room for the 3D maps. The live site needs none of this."""
 import base64
 import json
 import pathlib
@@ -12,8 +12,8 @@ import sys
 
 HERE = pathlib.Path(__file__).resolve().parents[1]
 site, out = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
-EACH = 12
-SKIP = {"bands.json", "drive.json", "groomed.json", "light.json", "run-status.json", "storm.json", "wind.json"}  # the live app's 3D maps and road page
+EACH = 20
+SKIP = {"drive.json", "groomed.json", "light.json", "run-status.json", "wind.json"}  # the live app's road page and extras; bands.json and storm.json are for the 3D maps
 
 out.mkdir(parents=True)
 for f in HERE.iterdir():
@@ -26,24 +26,37 @@ for f in (HERE / "assets").iterdir():
 for f in (site / "data").glob("*.json"):
     if f.name not in SKIP:
         shutil.copy(f, out / "data" / f.name)
-shutil.copytree(site / "data" / "runs", out / "data" / "runs")
 
-first = json.loads((site / "data" / "runs.json").read_text())["track"][0]
-first = re.sub(r"\D", "", first)[:10]
+runs = json.loads((site / "data" / "runs.json").read_text())
+first = re.sub(r"\D", "", runs["track"][0])[:10]
+kept = None
+if "--newest" in sys.argv:
+    for k in ("flow", "ai", "track", "total", "snow"):
+        runs[k] = runs[k][:1]
+    runs["short"] = {k: v[:1] for k, v in runs["short"].items()}
+    kept = {first} | {re.sub(r"\D", "", t)[:10] for v in runs["short"].values() for t in v}
+    (out / "data" / "runs.json").write_text(json.dumps(runs, separators=(",", ":")))
 where = {}
 (out / "data" / "pack").mkdir()
 for kind in ("track", "total"):
-    (out / "data" / kind).mkdir()
     groups = {}
     for f in sorted((site / "data" / kind).glob("*.webp")):
-        if kind == "track" and f.name.startswith(first) and "full" in f.name:
-            shutil.copy(f, out / "data" / kind / f.name)
-        else:
-            groups.setdefault((f.name[:10], "full" in f.name), []).append(f)
+        groups.setdefault((f.name[:10], "full" in f.name), []).append(f)
     for (run, full), fs in groups.items():
-        for i in range(0, len(fs), EACH):
-            name = f"{kind}-{run}{'-full' if full else ''}-{i // EACH}"
-            pack = {f"data/{kind}/{f.name}": base64.b64encode(f.read_bytes()).decode() for f in fs[i : i + EACH]}
+        if kept and run not in kept:
+            continue
+        each = 8 if (kind, run, full) == ("track", first, True) else EACH
+        for i in range(0, len(fs), each):
+            name = f"{kind}-{run}{'-full' if full else ''}-{i // each}"
+            pack = {f"data/{kind}/{f.name}": base64.b64encode(f.read_bytes()).decode() for f in fs[i : i + each]}
+            (out / "data" / "pack" / f"{name}.json").write_text(json.dumps(pack, separators=(",", ":")))
+            where |= {u: name for u in pack}
+for d in sorted((site / "data" / "runs").iterdir()):
+    if kept and d.name not in kept:
+        continue
+    for name, fs in ((f"run-{d.name}-track", [d / "track.json"]), (f"run-{d.name}", [f for f in sorted(d.iterdir()) if f.name != "track.json"])):
+        pack = {f"data/runs/{d.name}/{f.name}": base64.b64encode(f.read_bytes()).decode() for f in fs if f.exists()}
+        if pack:
             (out / "data" / "pack" / f"{name}.json").write_text(json.dumps(pack, separators=(",", ":")))
             where |= {u: name for u in pack}
 (out / "packs.js").write_text(
@@ -56,7 +69,7 @@ for kind in ("track", "total"):
     const p = WHERE[u];
     if (!p) return real(u, o);
     const all = await (got[p] ||= real(`data/pack/${p}.json`).then((r) => r.json()).catch((e) => (delete got[p], Promise.reject(e))));
-    return new Response(Uint8Array.from(atob(all[u]), (c) => c.charCodeAt(0)), { headers: { "content-type": "image/webp" } });
+    return new Response(Uint8Array.from(atob(all[u]), (c) => c.charCodeAt(0)), { headers: { "content-type": u.endsWith(".json") ? "application/json" : "image/webp" } });
   };
 })();
 """

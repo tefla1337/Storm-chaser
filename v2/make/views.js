@@ -28,6 +28,8 @@ async function take(browser, name) {
     }
     await r.fulfill({ json: d });
   });
+  /* named jumps and cliffs are drawn on the ground too */
+  await page.route("**/maps/local.json", (r) => r.fulfill({ json: {} }));
   await page.route("**/maps/?m=*", async (r) => {
     const x = await r.fetch(),
       was = "X.light[0]=='flat'?'lit-cloud':'lit-10'",

@@ -40,7 +40,7 @@ Light, cold snow in two rounds. Friday night's is done, and tonight's favors the
 ### 12/31 – 1/1 · Jackson, Alta, Snowmass, Steamboat · New Year's Eve storm
 Mild, dense and windy, out of the southwest. California gets most of it, and Utah and the Tetons get what makes it past the Sierra.
 
-I'm fairly sure it snows and not sure how much. The European cut Alta's share in half overnight while the American held, so I want to see whether it stays that dry over the next two runs.
+I'm fairly sure it snows and not sure how much. Alta's share has shrunk twice since Friday, so I want to see whether it stays that dry over the next two runs.
 
 ### 1/2 – 1/3 · Alta, Steamboat, Snowmass, Jackson · January 2 storm
 The colder wave, and the better one. It puts lighter snow on top of the dense layer at Alta and gives Colorado its first real storm of the new year.
