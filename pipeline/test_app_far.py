@@ -44,8 +44,7 @@ def test_what_the_mornings_bring_on_average():
     assert on("STORM", 2027, 1, 15) == 2.38 and on("CABTP", 2027, 4, 6) == 1.77                                     # between two of them, and past the last
     got = af.words(RUN_ID, usual(.7))
     assert got["STORM"]["2027-01-04"]["avg"] == round(sum(on("STORM", 2027, 1, d) for d in (4, 5, 6, 7)), 1) == 9.1 and got["STORM"]["2027-01-03"]["avg"] == 11.3        # what is usual, whatever the run says
-    alta = sum(af.USUAL[n]["CLN"]["11"][30] * ar.WATER["CLN"][n] for n in af.MODELS.values()) / 2
-    assert got["CLN"]["2027-01-04"]["avg"] == round(alta, 1) and 10 < alta < 14                                     # in the chart's inches
+    assert [[x["avg"] for x in got[c].values()] for c in ar.PLACES] == [[14.5, 11.8], [12.7, 10.3]], "Alta's and Jackson's average, in the chart's inches: moves with ar.WATER and far_usual.json only"
 
 
 def test_from_the_10th_or_11th_report_to_the_14th():
@@ -70,6 +69,9 @@ def test_the_word_and_its_share():
 def test_what_colorados_box_says():
     for times, said in ((.5, "Very quiet"), (.51, "Quiet"), (.75, "Quiet"), (.76, "Around average"), (1.24, "Around average"), (1.26, "Active"), (1.49, "Active"), (1.51, "Very active")):
         assert {af.words(RUN_ID, usual(times))[c]["2027-01-04"]["say"] for c in af.MORNING} == {said}, times
+    for a, b in ((.7, .7), (1.6, 1.2), (.5, 1.5), (1, 1), (.8, 1.2)):                                           # v2 drops the first sentence where it shows the inches: it must end at the first full stop and stand alone
+        first = af.words(RUN_ID, {"European": usual(a)["European"], "American": usual(b)["American"]})["STORM"]["2027-01-04"]["why"][0].split(".")[0]
+        assert "ensembles" in first or "the European has" in first, first
     x = af.words(RUN_ID, usual(.7))["STORM"]["2027-01-04"]
     assert x["by"] == {"European": .7, "American": .7} and len(x["why"]) == 2 and x["why"][0] == "Both ensembles are below what they usually show this far out: each has about three quarters of its usual snow."
     assert set(af.words(RUN_ID, usual(.7))["CLN"]["2027-01-04"]) == {"word", "of", "to", "avg"}                                                                                      # Alta and Jackson keep their inches
