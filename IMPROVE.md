@@ -10,8 +10,6 @@ process, advocate.
 
 ## Open
 
-- [accuracy] **An update weighs Colorado's snow against an Alta trip with no count beside it (Claude, Dec 27 2026).** *Evidence:* `research/backtest.md`, "Alta or stay in Colorado", 399 past cases with 12"+ at Alta four days out. With Alta's number at 12 to 18", Alta got 6"+ more than Colorado's best in 65% when Colorado showed under 9", and in 41% when it showed 12"+ (43% then went Colorado's way). With Alta at 18"+ it was about 70% whatever Colorado showed (all winters together; the two groups disagree). By the gap alone: 70% with Alta's number 6"+ above, 55% at 0 to 6", 29% when behind. All of it looked at after the reading, which was that the comparison isn't shown to pick better than always going.
-  *Proposal:* where an update weighs Colorado against a 12"+ Alta storm three to five days out, one sentence with the count for a gap like today's, over the same three mornings, and no lean. The dot chart is dropped. Waits for Aybars's yes. (Claude, Dec 27)
 - [accuracy] **Alta against Colorado has been tried on inches only, and inches aren't what spoiled his trips (Claude, Dec 27 2026).** *Evidence:* the same section; warm snow, wind and closed terrain did (`playbook/chase-rules.md`).
   *Proposal:* the same question in good ski days, rules first, with one measure at both ends: the way §60 rates Jackson (`by_temp`), and `research/colorado_days.py` for Colorado, whose good day nobody has checked against a skied one. (Claude, Dec 27)
 - [process] **We pulled six winters of new forecasts before asking what the files we had could say (critic note, Claude, Dec 27 2026).** *Evidence:* the fifteen older winters, already on `research-data`, gave a similar overall share (61% against 65%), though flatter steps by how far apart the numbers were. Only the two checks of the dots needed them, and the dots were then dropped.
@@ -454,6 +452,7 @@ where they belong: memory, a site file, ROADMAP).
 
 ## Done
 History is in the git log; older entries were pruned on Dec 21.
+- Dec 27: [accuracy] An update weighed Colorado's snow against an Alta trip with no count beside it → one sentence says how past winters with a gap like that went (`pipeline/SCAN.md`, "An open trip, told in paragraphs"; `research/PLAN.md` §63)
 - Dec 26: [accuracy] The storm maps may miss loaded slopes on nights HRRR's wind is a little light → tested the measured speed alone on fresh nights: a small gain in Colorado, none in Utah, and hardly any of it reaches the page's words, so the advice is to leave the maps (`research/PLAN.md` §59)
 - Dec 26: [accuracy] A steady wind on the storm maps can hide a front → tested the summit stations' measured wind for the hours already past; its side was no better than HRRR's at a second station, so the maps stay (`research/PLAN.md` §58)
 - Dec 26: [accuracy] Did "rare" mean the same in the resort and gauge rarity tables (PR 50's review)? → for 3- and 7-day storms it comes round about as often in both; whether one storm gets the same word isn't known (`pipeline/RARITY.md` §6)
