@@ -26,7 +26,7 @@ print(f"called heavy by the 700 mb line: {heavy.sum()} days, rated 1 to 5: {[int
 every = {p: [at[p].day(d) for m, d in c.fresh_days(data)[0] if m == p] for p in c.GAUGE}
 for p, x in every.items():
     kt = np.array([v["kt"] for v in x])
-    print(f"wind at 700 mb on all {len(x)} fresh days, {c.GAUGE[p][1]}: middle {np.median(kt):.0f} kt, nine in ten under {np.percentile(kt, 90):.0f}; the calm check says yes on {np.mean([v['Calm'] for v in x]):.0%}, light on {np.mean([v['Light'] for v in x]):.0%}, stays cold on {np.mean([v['Stays cold'] for v in x]):.0%}")
+    print(f"wind at 700 mb on all {len(x)} fresh days, {c.GAUGE[p][1]}: middle {np.median(kt):.0f} kt, nine in ten under {np.percentile(kt, 90):.0f}; the calm check says no on {sum(not v['Calm'] for v in x)} of them, light on {np.mean([v['Light'] for v in x]):.0%}, stays cold on {np.mean([v['Stays cold'] for v in x]):.0%}")
 a = c.ski.Place(data / "storm-ski", "CLN")
 x = [v for d in a.snow if c.ski.season(d) and c.ski.winter(d) in c.WINTERS and (v := c.ski.checks(a.snow, a.model, d, True)) and v["Fresh"] and v["good"] is not None]
 print(f"the same at Alta, {len(x)}: middle {np.median([v['kt'] for v in x]):.0f} kt, nine in ten under {np.percentile([v['kt'] for v in x], 90):.0f}; calm {np.mean([v['Calm'] for v in x]):.0%}, light {np.mean([v['Light'] for v in x]):.0%}, stays cold {np.mean([v['Stays cold'] for v in x]):.0%}")
