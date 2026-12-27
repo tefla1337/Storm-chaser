@@ -829,11 +829,11 @@ function oldWords() {
     wrote = U?.last?.[0] || from;
   /* A saved copy can't know what has come in since, and nothing on it is still updating. */
   if (SET) return wrote < today ? `<p class="late"><b>These words are from ${dayName(wrote)}.</b></p>` : "";
-  const want = hour >= 20 ? [today, "pm"] : hour >= 13 ? [today, "mid"] : hour >= 7 ? [today, "am"] : [plus(today, -1), "pm"]; // am, mid, pm: their order as text too
+  const want = hour >= (today < "2026-12-28" ? 20 : 16) ? [today, "pm"] : hour >= 13 ? [today, "mid"] : hour >= 7 ? [today, "am"] : [plus(today, -1), "pm"]; // am, mid, pm: their order as text too
   if (U && want[0] >= U.start) {
     if (U.last && U.last.join() >= want.join()) return "";
     const name = (s) => ({ am: "overnight", mid: "morning", pm: "afternoon" })[s],
-      old = U.last && Math.round(((day(today) - day(U.last[0])) / 864e5) * 24 + hour - { am: 5, mid: 10, pm: 17 }[U.last[1]]);
+      old = U.last && Math.round(((day(today) - day(U.last[0])) / 864e5) * 24 + hour - { am: 5, mid: 10, pm: 14 }[U.last[1]]);
     return `<p class="late"><b>The ${name(want[1])} update hasn't come in.</b> Our words, snow numbers and calls below are from ${U.last ? `the ${name(U.last[1])} update on ${dayName(U.last[0])}, about ${old} hours ago` : `${wd(from)} ${md(from)}`}.</p>`;
   }
   const due = hour >= 13 ? today : plus(today, -1),

@@ -51,3 +51,6 @@ Alta looks a little below normal for the 15 days on the European and American en
 Every ensemble came down this afternoon for the same days, the European and American by about 10" at Alta and the AI by more, and most of the cut came out of Wednesday to Friday. Saturday held.
 
 The snow ratio near 9 to 1 from Wednesday to Friday keeps those days dense and touchy to a degree of warming. I'd dismiss the AI's 7" on Monday, January 4, which the other two barely have. For the trip's mornings, go by our 7" and 16" at Alta, not the chart's daily averages.
+
+## Latest look (2026-12-26, 11:31 pm)
+The 00z European brings more water than its last run to the New Year storms at Alta, Jackson and in Colorado, mostly on January 2-3. It is one run, so nothing moved.

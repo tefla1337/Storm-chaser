@@ -19,7 +19,7 @@ concurrency:
 jobs:
   flow:
     runs-on: ubuntu-latest
-    timeout-minutes: 41
+    timeout-minutes: 42
     steps:
       - name: Check out main (script and site list)
         uses: actions/checkout@v5
@@ -32,10 +32,16 @@ jobs:
         # before the publish step, which would otherwise replace the branch (pipeline/checkout_branch.sh).
         run: bash main/pipeline/checkout_branch.sh "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" flow archive
 
+      # Our own early read of the European ensemble, for trend.md only (pipeline/early_ens.py). Without it the page is what it always was.
+      - name: Check out the early European read, if there is one
+        timeout-minutes: 1
+        continue-on-error: true
+        run: git clone -q --depth 1 --branch early "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" early || rm -rf early
+
       # Own time limit so a hung fetch still leaves time to publish what it stored.
       - name: Fetch and reduce new runs
         timeout-minutes: 12
-        run: python3 main/pipeline/fetch_flow.py main/pipeline/flow.json archive
+        run: python3 main/pipeline/fetch_flow.py main/pipeline/flow.json archive $([ -d early ] && echo early)
 
       - name: NBM by site (every check; a failure here doesn't block the flow tables)
         if: always() && steps.archive.outcome == 'success'

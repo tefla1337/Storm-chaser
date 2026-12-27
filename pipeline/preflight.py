@@ -215,6 +215,9 @@ def labels(main, now):
         if r["issued"] < day or not sf.split_slips([r])[1]:
             continue
         five = sf.run_of(r) == sf.FIVE_RUN
+        if sf.late_row(r):
+            out.append(f"live/forecasts.csv line {n}: a short update after 9 pm logged a number for tomorrow's report, which is never graded; take the row out before you push")
+            continue
         out.append(f"live/forecasts.csv line {n}: the scorer would never grade this row, because its writer ends /{r['writer'].rpartition('/')[2]} and " + (
             "the early check gives no snow numbers; take the row out before you push" if five else
             f"STANDING_START in pipeline/score_forecasts.py {start}. Before you push, end it "

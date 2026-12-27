@@ -54,7 +54,7 @@ from rules_check import brief_files  # noqa: E402
 from utah_fam_read import plausible  # noqa: E402
 
 MT, UTC = ZoneInfo("America/Denver"), dt.timezone.utc
-EARLIER = 4                             # how many earlier updates the page offers: about two days
+EARLIER = 4                             # how many earlier updates the page offers, the short ones that moved nothing left out: a day or more
 DONE_DAYS = 4                           # a finished storm's call stays beside what fell this long
 ROOT = HERE.parent
 FLOW_CFG = json.loads((HERE / "flow.json").read_text(encoding="utf-8"))
@@ -172,7 +172,22 @@ WORDS = {"Headline": "headline", "What changed": "changed", "Overall": "overall"
 def dated(main):
     """[(day, slot (score_forecasts.SLOTS))] of every dated section of live/overview.md and live/states.md: an update that dated only one of them still wrote words."""
     files = [p.read_text(encoding="utf-8") for p in (main / "live" / "overview.md", main / "live" / "states.md") if p.exists()]
-    return [(d, sf.label_slot(x)) for t in files for d, x in re.findall(rf"^## [^(\n]+\((\d{{4}}-\d\d-\d\d){sf.LABEL}[,)]", t, re.M)]
+    return [(d, sf.label_slot(x)) for t in files for d, x in re.findall(rf"^## (?!Latest look)[^(\n]+\((\d{{4}}-\d\d-\d\d){sf.LABEL}[,)]", t, re.M)]
+
+
+LOOK = r"^## Latest look \((\d{4}-\d\d-\d\d), (\d{1,2}:\d\d [ap]m)\)[ \t]*\n((?:(?!## ).*(?:\n|\Z))*)"
+
+
+def look(main, today):
+    """What the newest short update saw, in a sentence: {"day", "at": "4:41 pm", "text"}, from "## Latest look (YYYY-MM-DD, 4:41 pm)" in live/overview.md, which save_update.py
+    writes. {} once one of the day's main updates has been written after it, by the headings; those need not take it out."""
+    p = main / "live" / "overview.md"
+    text = p.read_text(encoding="utf-8") if p.exists() else ""
+    m = re.search(LOOK, text, re.M)
+    if not m or not m[3].strip() or not m[1] <= today.isoformat():
+        return {}
+    at = m[1], sf.short_slot(dt.datetime.strptime(m[2], "%I:%M %p").time(), m[1])
+    return {"day": m[1], "at": m[2], "text": m[3].strip()} if at > (sf.update_written(text) or ("", "")) else {}
 
 
 def written_day(main, today):
@@ -245,9 +260,9 @@ def ahead(text):
 def overview(main, today, day):
     """live/overview.md, by section: {"overall", "ai"} always (None where there is nothing current); "headline", "long", "colorado", "utah", "wyoming", "pm"
     (Overall is the afternoon update's), "mid" (it is the morning one's), "aiDay", "aiRun" where there is one; "plume", "plumeDay", "plumeRun", the read above the 15-day snow chart, where there is one; "odd", headings it doesn't know. Every section shows only on the day of
-    the brief it restates (day: written_day()), but the notes on the two European ensembles and the 15-day read for two days (the page dates them)."""
+    the brief it restates (day: written_day()), "look" what a later short update saw (look()), but the notes on the two European ensembles and the 15-day read for two days (the page dates them)."""
     p = main / "live" / "overview.md"
-    out = {"overall": None, "ai": None}
+    out = {"overall": None, "ai": None} | {"look": x for x in [look(main, today)] if x}
     for h, text in sections(p.read_text(encoding="utf-8")).items() if p.exists() else ():
         m = re.fullmatch(rf"({'|'.join(WORDS)}) \((\d{{4}}-\d\d-\d\d){sf.LABEL}(?:, run (\S+))?\)", h)
         try:
@@ -255,7 +270,8 @@ def overview(main, today, day):
         except ValueError:          # Feb 30
             m = on = None
         if h and not m:
-            out.setdefault("odd", []).append(h)
+            if not re.match(LOOK, f"## {h}\n"):
+                out.setdefault("odd", []).append(h)
         elif m and m[1] in ("AI and regular European", "Next 15 days"):
             if 0 <= (today - on).days <= 2 and text.strip():
                 k = WORDS[m[1]]
@@ -369,11 +385,12 @@ def our_calls(main, today):
     Two windows of one day that share a morning: the one logged later is the call, as it is the one graded (score_forecasts.py header, "Standing
     forecast"). A row for the mornings a storm gained after its number was fixed is no second call: it is on the storm's card, as `added`.
     Nor is one for the mornings left of a storm already falling: the storm keeps its card and last number before it began, with that row as `rest` (rests())."""
-    log, last, by = bs.read_forecasts(main), {}, {}
+    log, last, by = [r for r in bs.read_forecasts(main) if not sf.late_row(r)], {}, {}
     for r in log:   # by: the update that logged a row; for any other row (a chat's), the latest one above it of its site and day
         k = r["issued"].strip(), r["site"].strip()
         by[id(r)] = last[k] = max(last.get(k, "am"), sf.slot(r))
-    clock = lambda r: (sf.logged_time(r) or dt.time(23, 59), "" if sf.logged_time(r) else by[id(r)])   # noqa: E731   no time: by update
+    timed = lambda r: sf.logged_time(r) if sf.run_of(r) != sf.SHORT or sf.in_updates(r["issued"]) else None   # noqa: E731   before the start only a short update's row has a time
+    clock = lambda r: (timed(r) or dt.time(23, 59), "" if timed(r) else by[id(r)])   # noqa: E731   no time: by update
     log = sorted(log, key=clock)
     ours = [((r["issued"].strip(), r["site"].strip(), *sf.snow_window(r)[:2]), r) for r in bs.system_ranged(log)]
     newest = sorted({k: (k[0], clock(r), -k[2].toordinal(), n) for n, (k, r) in enumerate(ours)}.items(), key=lambda x: x[1], reverse=True)   # one update: the earlier window
@@ -401,7 +418,7 @@ def our_calls(main, today):
         card = {
             "issued": look, "first": c["first"].isoformat(), "last": c["last"].isoformat(), "head": head, "dates": dates,
             "lo": c["lo"], "ml": c["ml"], "hi": c["hi"], "band": b, "odds": bv.odds(c),
-            "change": ch and {"by": ch[0], "since": ch[1]}, "trend": [{"day": d, "pm": u == "pm", "ml": v} | ({"mid": True} if u == "mid" else {}) for d, u, v in c["trend"]],
+            "change": ch and {"by": ch[0], "since": ch[1]}, "trend": [{"day": d, "pm": u == "pm", "ml": v} | ({"mid": True} if u == "mid" else {"at": sf.clock(dt.time.fromisoformat(u[-5:]))} if "+" in u else {}) for d, u, v in c["trend"]],
             "alone": al and {"day": al["day"].isoformat(), "lo": al["lo"], "ml": al["ml"], "hi": al["hi"]}, "start": began.get((c["site"], c["first"], c["last"]))}
         if key in tail:
             card["part"] = number(tail[key])
@@ -489,14 +506,15 @@ def decisions(main, today, now=None):
     """Each region's calls still ahead. The log's own rule (score_forecasts.py, "Decision log"): a row holds its days until a newer
     row for the region covers them, whatever the tier. So every day belongs to its newest row, and a row shows once per unbroken
     run of days it still holds. Newest is by stamp(), the lower line winning a tie: a chat's unsaved row is appended late with its own
-    earlier stamp (SCAN.md Write step 3). now: leave out rows stamped after it."""
+    earlier stamp (SCAN.md Write step 3). A short update's row from 9 pm on doesn't hold the next day (score_forecasts.py, "Short updates"). now: leave out rows stamped after it."""
     held = {}
     for r in sorted((r for r in rows(main / "live" / "decisions.csv") if now is None or stamp(r) <= now), key=stamp):
         key = next((k for k, v in REGIONS.items() if v["log"] == r["region"]), None)
         if r["kind"] == "call" and key and r["ski_from"]:
             a, b = (dt.date.fromisoformat(r[c] or r["ski_from"]) for c in ("ski_from", "ski_to"))
             for n in range((b - a).days + 1):
-                held.setdefault(key, {})[a + dt.timedelta(days=n)] = r
+                if not (sf.run_of(r) == sf.SHORT and sf.too_late(sf.SHORT, dt.date.fromisoformat(r["issued"]), stamp(r).astimezone(MT).time(), a + dt.timedelta(days=n))):
+                    held.setdefault(key, {})[a + dt.timedelta(days=n)] = r
     out = {}
     for key, days in held.items():
         runs = []
@@ -831,7 +849,7 @@ def graded(main, today):
     grades (score_forecasts.final_calls: the last for the whole storm issued before its first morning), the snow the resort's own reports (snow_obs)."""
     slugs, _, _ = sf.load_resorts(ROOT)
     reported, xs, out = sf.load_reported(main), [], {}
-    for i, r in enumerate(bs.system_ranged(bs.read_forecasts(main))):
+    for i, r in enumerate(bs.system_ranged([r for r in bs.read_forecasts(main) if not sf.late_row(r)])):
         first, last, _ = sf.snow_window(r)
         xs.append({"site": r["site"].strip(), "issued": r["issued"].strip(), "first": first, "last": last, "_i": i, **{k: sf.num(r[f"snow_{k}"]) for k in ("lo", "ml", "hi")}})
     for x in sf.final_calls(xs, "first", "last")[1]:
@@ -869,17 +887,25 @@ def read_drive(maps, now):
     return app_drive.drive(maps, now)["problems"]
 
 
-def read_radar(maps, now):
+def read_radar(git, maps, now):
     import app_radar                        # as read_drive
-    return app_radar.radar(maps, now)
+
+    def own():
+        """early_ens.py's newest run; None when the branch isn't there."""
+        try:
+            run = json.loads(git.read("early", "manifest.json"))["run"]
+        except subprocess.CalledProcessError:
+            return None
+        return json.loads(git.read("early", f"european/{run}.json"))
+    return app_radar.radar(maps, now, own)
 
 
 def updates(main, now, today, data, calls, m):
     """The written updates kept in live/updates/ (save_update.py): when the words on the page were saved, what changed since the update before, storms the models
-    have moved a lot on since, and the earlier ones for the page's picker. None before the first is saved. Words that were never saved have no time ("at" None),
+    have moved a lot on since, and the earlier ones for the page's picker. A short update that moved nothing is left out: the page says what it saw (look()). None before the first is saved. Words that were never saved have no time ("at" None),
     and every kept update is then an earlier one."""
     bad = []
-    got = [u for u in su.load(main, EARLIER + 1, bad) if when(u["at"]) <= now]
+    got = [u for u in su.load(main, EARLIER + 1, bad, quiet=False) if when(u["at"]) <= now]
     data["problems"] += [{"what": f"the kept update {x}", "why": "can't be read"} for x in bad]
     if not got or not data["brief"]:
         return None
@@ -962,7 +988,7 @@ def build(main, git, now, maps, online=True):
              "HRRR snow by the next report": lambda: days.report_snow(git, now, next_report(now)),
              "NWS weather alerts": lambda: days.alerts({k: {c: point(c) for c in v["sites"] if c != "GTFM"} for k, v in REGIONS.items()}, now),
              "direct sun (HRRR)": lambda: read_light(maps, now), "the hours on top of the mountains (HRRR)": lambda: read_wind(maps, now),
-             "snow along the drive from Denver": lambda: read_drive(maps, now), "the storm radar": lambda: read_radar(maps, now)}
+             "snow along the drive from Denver": lambda: read_drive(maps, now), "the storm radar": lambda: read_radar(git, maps, now)}
     got = dict.fromkeys(asked)
     with cf.ThreadPoolExecutor(4) as pool:
         for what, job in {w: pool.submit(f) for w, f in asked.items() if online}.items():
@@ -983,6 +1009,10 @@ def build(main, git, now, maps, online=True):
     for c, x in m.items():
         x["days"] = days.weather(x.get("steps") or [], nxt, light and light["days"].get(c), fresh_snow.get(c), c)
     data["runs"]["light"] = light and min((x[nxt.isoformat()].get("run", light["run"]) for x in light["days"].values() if nxt.isoformat() in x), default=None)
+    try:                                    # the run the 15-day chart has from our own early read, for new_runs.py
+        data["runs"]["early"] = json.loads((maps / "radar.json").read_text()).get("early")
+    except (OSError, ValueError):
+        pass
     if wind and now - when(wind[0]["run"]) <= dt.timedelta(hours=14):
         data["runs"]["wind"] = wind[0]["run"]
         if wind[0]["gaps"]:

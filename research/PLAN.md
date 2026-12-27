@@ -4131,6 +4131,131 @@ If inches alone beat the new rule in 1 by a margin whose range is clear of 0, it
 
 **What it can't say.** What §53 can't. Also: every second hour can miss a short burst, and in winter time the even hours are 11, 1 and 3 o'clock while lifts run. Mt Baldy posts once an hour, on the hour, Hidden Peak did until about 2022, and the tram four times, so Jackson's readings are smoother and its misses look smaller than Alta's: mountains are not to be ranked by miss; Alta and Snowbird stand 3 miles apart and share their storms, so they are not two proofs. Read once. **Built in** `research/storm_map_west.py`.
 
+## 56. How close is our own snow, read from the model's own files, to Utah's charts? (rules fixed Dec 26 2026, before any of these totals was set beside a chart)
+**Why (Aybars, Dec 26: the written updates should start when the new run is in).** ECMWF's whole 12z ensemble is on its open-data mirror by about 1:15 pm Mountain; Utah's charts of it, which our Alta and Jackson numbers start from, come about 4:16 pm and on some afternoons never. **Gate:** whether an update near 1:15 pm could print an amount of its own (`pipeline/direct_ens.py`) where `fam_total.py` prints Utah's.
+
+**What it is not.** A comparison of two calculations on the same runs. It says nothing on which is closer to the ground, opens no report, stake, gauge or score, and changes no number.
+
+**Seen before the rules were fixed.** §41's level: Utah's lines are 1.80 and 1.74 (Alta) and 1.29 and 1.49 (Jackson) times raw water times the ratio, European and American, on the fall's 00z charts, so *raw* will read well under Utah by about those numbers, and the average gap says little that is new. From the same section, the chart's raised snow against Utah's: about 1.2 at Alta, and at Jackson 0.92 before the Bowl's step of 1.226. A few steps of the 12z 12/25 chart. **Not seen:** any storm total, by size, day or storm; what is left once the level is taken out; how that compares with an older chart.
+
+**Our two amounts,** the average of a family's members. *Raw:* its water times Utah's published ratio. *Raised:* what the 15-day chart shows (`app_radar.py`: water set to a gauge, at Jackson to Rendezvous Bowl; Alta's bend and trim). Raised is different from Utah's on purpose.
+
+**Two samples, never pooled.** Both hold copies of the same model runs, not files read by `direct_ens.py`; that its members match Open-Meteo's is Part 1's check.
+- **Live:** runs with both `snow15/` (Open-Meteo's members) and `utah/<name>-fam/` on `runs-2026-27`. *Raw* is worked back from the average member's snow and water (`fam_total.warmth`), so it is good to about a tenth. Mornings 1 to 7.
+- **Fall:** §41's rebuild on `research-data` (`our-start/2026-*`, 00z from Nov 17, dynamical.org), its columns `utah` (raw, at the four cells around the point) and `chart` times today's water factors (raised). It starts at morning 2: mornings 2 to 7. At Alta its day runs 4 am to 4 am MST, an hour before the chart's.
+
+**Totals.** Morning *m* is the 24 h to 12Z, *m* days after the run's date (a 12z run's morning 1 is its first 24 h). *24 h:* each morning. *72 h:* three mornings in a row. *Storm:* mornings in a row where the middle of Utah's two families is 1" or more; one still going at morning 7 is cut there. Used when Utah's own total is at least 1", 3" and 3".
+Utah's amounts come through `fam_total.read_run`, checks and covered lines included; a total it gives only as a range wider than 1" is dropped and counted, a narrower one is its middle.
+
+**Printed,** by sample, place, family and length: totals, runs, **separate storms** (calendar mornings in a row where the middle of Utah's families, averaged over the runs that hold them, is 1" or more); our average less Utah's in inches and as a share; the typical difference (the middle one, either sign). For *raw* also the typical difference once it is multiplied by one number a place and family, made on the other storms. Then the same for days 1 to 3 and 4 to 7.
+
+**The yardstick.** At 1:15 pm the other choice is Utah's chart from the 00z run. So: Utah's chart 12 h older against Utah's chart, the same mornings and totals (the fall's 00z runs with the 12z before them saved).
+
+**One reading** for each place and family, from the fall's 72 h and storm totals, first that fits:
+
+| Words | When |
+|---|---|
+| **Too few** | under 10 runs or 5 separate storms |
+| **Can stand in for Utah's chart** | raw times its one number differs from Utah's by at least a quarter less than the older chart does, at both lengths |
+| **No better than the older chart** | anything else |
+
+*Can stand in* only means a trial could be put to Aybars. The live sample gets no reading: it is a handful of runs. Totals overlap and storms are few, so there are no ranges to trust; the counts are the caveat. November and December only. **Built in** `research/direct_snow.py`.
+**Done Dec 26:** read once, "Can stand in for Utah's chart" for both families at both places (`research/backtest.md`, "Our own snow from the model's files, beside Utah's charts"). Changes nothing by itself.
+**Added after the reading, from the review of PR 302 (rules and reading unchanged):**
+- **The one number doesn't carry to a one-cell read.** It was made on the fall's four cells; `direct_ens.py` then read one, as the live sample does, and there it missed by about 1" at both places' European. So `direct_ens.py` now reads the same four cells for the European. Before any use, the number must be checked on that reader's own totals, or fitted on them. The American is still one cell of a coarser file and needs its own number.
+- **A morning with no reading ended a storm, as if dry.** The rules didn't say so. Printed beside, not in place: the same table with a blank between two wet mornings joining them.
+
+## 57. How many hours early or late does HRRR turn the wind at the Colorado mountains? (rules fixed Dec 26 2026, revised the same day after review, before any HRRR turn was set beside a measured one from these winters)
+**Why.** When a front swings the wind mid-storm, the snow before it and after it lands on different sides of the mountain. The storm maps score each snowy hour by HRRR's wind for that hour, and their trust section says a change of wind can come about three hours earlier or later than shown. That sentence rests on 20 turns read every third hour (`IMPROVE.md`, "Wind-loading maps"). The question was set for Jan 25 (`TODO.md`); §53's saved forecasts can answer it for Colorado. **Gate:** which side the maps send Aybars to on the morning after a front, and what they tell him about how sure that is.
+
+**Already seen, so not blind.** The small look: Nov and Dec 2026, eight stations, 13 of 20 turns had, 12 within 3 hours. §53: HRRR's side is right in 85 to 97% of storm hours at five of the six mountains in these same winters, by hour, never by turn. For these rules the turns were counted on each side alone (`turn_timing.py count`): 208 measured on storm days, 79 in HRRR. No pair was looked at. The code was run on made-up forecasts only (`try`).
+
+**The record.** §53's: HRRR's 00z run (5 pm standard time), December to March, Dec 4 2020 to Mar 31 2026, hours 1 to 23, 80 m wind at the cells the page uses times the page's factor, not turned at Copper or Steamboat; the six stations, hourly, ice dropped. Runs with all 23 hours, and 18 or more of them measured. A storm day has 1"+ of HRRR's own snow in the 23 hours. A-Basin, Snowmass and Highlands report the mean of the hour that ends at the stamp, so their turns are moved half an hour earlier (checked without HRRR: the avalanche center's Berthoud Pass station fits the airport-type one above it best about 20 to 30 minutes before its stamp).
+
+**A turn.** The mean wind (as arrows) of three hours and of the next three differ by 60 degrees or more, the page's own line for "turns from A to B", and both means are 8 mph or more. It stands between the two; of turns 3 hours or less apart the biggest stays. A run can show one from hour 3.5 to 20.5. The other side *had* the turn if it has one the same way round of 40 degrees and 5 mph or more within 6 hours; the nearest counts.
+
+**Ranges.** 1,000 redraws of whole storm spells, seed 50, 90%; all six mountains' turns of a spell stay together, since one front crosses them all. The mountains are pooled, for most have too few alone. Under 40 turns or 25 spells: "Too few".
+
+**Questions, on storm days**
+1. **Early or late.** The mean of HRRR's hours late over the measured turns it had. A turn n hours off falls off the end of a run in n of 18 places, so it counts 18/(18-n). "HRRR is late" if the mean is an hour or more and the whole range is above half an hour; "early" the same way; "No lean seen" if the whole range is inside an hour either way; else "Not settled". Beside it, the mean of partners by luck alone.
+2. **The page's three hours.** Of those turns, the share within 3 hours. The sentence "holds" at 80% or more with the low end at 70% or more; "does not hold" if the high end is under 80%; else "Not settled". Questions 1 and 2 speak only if question 3's low end is above its luck share; else both are "Not settled: not told apart from luck", since a forecast with no skill averages out near 0 too.
+3. **Real turns HRRR had,** and 4. **turns HRRR said that came:** the share with a partner within 3 hours, among turns with 3 hours of run on both sides. "Two in three" at 67% or more with the low end at 60% or more; "fewer than two in three" if the high end is under 67%; else "Not settled". Beside each, the share luck gives: the same turns against the same mountain's storm days of other winters.
+
+**Printed beside, deciding nothing:** each mountain, and the timing with it left out; each winter; clockwise turns and the others; the stations read every 20 minutes or less; all days, storm or not. And a second way with no pairing: on storm days with a measured turn, how often the page's side (Copper's and Steamboat's southwest wind turned, as it draws it) is right with its wind read 4 hours sooner to 4 later (Highlands without its five bad vane months; hourly means set against the middle of their hour). If it is right most often read sooner when question 1 says "late", or later when it says "early", question 1 becomes "Not settled".
+
+**What would lead to what.** Every change to the page waits for Aybars's yes.
+- *Late or early:* no hour is moved on this reading. Moving HRRR's wind is a new test with its own rules first.
+- *No lean:* the page's "earlier or later" stands as it is, unless question 2 says otherwise.
+- *The sentence does not hold:* its three hours are changed to the hours that hold 80% of the turns HRRR has, in those words.
+- *Fewer than two in three, 3 or 4:* put forward one plain sentence for the trust section: at least how many real turns the forecast leaves out (a partner may be weaker, or luck), or how many of the turns it shows don't come.
+- *Not settled or Too few:* said so; nothing changes. Dropping every 0 must give the same verdict, else it is "Not settled".
+- *Jan 25:* the question leaves that day's list for Colorado, whatever the answer. Alta, Snowbird and Jackson were read every second hour only and stay.
+
+**What it can't say.** On made-up forecasts moved 2 hours, with 4 days in 10 swapped for another winter's, the mean came out 1.1 to 1.3: lucky partners and the 6-hour limit pull it toward 0. With 75% swapped it came out 0.8 (the reviewer). So "No lean seen" rules out about an hour and a half if HRRR has two in three real turns, and only two or more if it has far fewer. One run a day, 4 to 20 hours ahead, where the page also has fresher ones. One spot on top; a turn at a station can be its own ridge's doing, which counts as a miss here. HRRR picks the storm days. Highlands and Snowmass share one HRRR cell. Read once. **Built in** `research/turn_timing.py`.
+
+## 58. On the morning after a storm, should the storm maps use the wind measured on top for the hours already past? (rules fixed Dec 26 2026, revised the same day after review, before any of these readings was set beside another)
+**Why.** The maps score each hour with snow by HRRR's wind for it, also hours that are over by the time Aybars looks. §57 found HRRR has 41% of the wind turns a station on top measures, so a steady wind on the map can hide a front (`IMPROVE.md`). For snow already down, the station's wind is a measurement. **Gate:** which side of the mountain the maps send him to first on the morning after a storm.
+
+**The trap, and the way round it.** Graded at its own station, a measured wind is right by definition. The maps use one wind for the whole mountain, so the question is whether the station's reading fits *another* spot better than HRRR does. Each is graded at a second station that neither has seen.
+
+**Already seen, so not blind.** §53: HRRR against the summit stations, by hour. §57 and its review: nearby stations had about as many of the summit station's turns as HRRR at Winter Park and A-Basin, and more at Copper. Highlands' vane stood off for five months, which the vane check below was written for. For these rules only the hours in hand were counted (`count`) and the code run on made-up stations (`try`). No second station here has been set beside HRRR or the summit station by hour, but for the turns above.
+
+**The record.** December to March, Dec 4 2020 to Mar 31 2026, the six Colorado mountains.
+- **The morning:** 7 am. Hours that end 6 pm (standard time) to 7 am. The feed as it would stand: HRRR's 00z run to 11 pm, its 06z run after, wind and snow both, with the page's factors and southwest turn. The 5 pm hour isn't in a 00z run. A storm night has 1"+ of the feed's snow in those hours; an hour counts with 0.02"+.
+- **Summit station:** 0CO, CCU, CAABT, CAALP, CAHPK, STORM, as in §53. **Second stations,** the first of each gives the verdict: Winter Park CABTP (Berthoud Pass, about 1 mile from 0CO); Copper CABP6 (Breckenridge's Peak 6, the next ridge, 2.5 miles), then CAHSB; A-Basin CALVP (Loveland Pass, 3.6), then CAABP (Pallavicini, 0.6, but so sheltered that it has 10 mph in one storm hour of six); Snowmass CABRN (Big Burn, 1), then CAELK; Highlands CALOG (Loge, 1). Steamboat has none.
+- An hour's reading is the mean of those in the hour that ended then, as the avalanche center reports. So that HRRR isn't marked down for being a moment, its hour is the mean of its two ends.
+
+**The arms**
+- *hrrr:* the feed, that way. (*page:* as drawn today, at the hour's end. Printed only.)
+- *rule:* the station's wind and side where usable, else *hrrr*, hour by hour. The hour that ends at 7 isn't on the page yet, so it stays *hrrr*. **Iced:** three or more 0s in a row or six or more hours alike, with nothing later seen. **Missing:** *hrrr*. **No direction,** a calm hour, or a vane stuck at one same direction for 12 hours or more in a row: its speed, *hrrr*'s side. **Vane off:** if over the 30 days before, the station stood more than 45 degrees (median) from the feed in the night hours with 10+ mph at both, 40 at least, its speed is used and its side isn't.
+- *look:* HRRR's own analysis of each hour (hour 0 of that hour's run), same factor and turn; the last hour stays *hrrr* here too. It has taken in some readings, perhaps a second station's, never ices, and exists for all nine mountains, so it is the simpler remedy if it does as well.
+
+**Questions,** the five mountains with a second station together, all their hours; one with under 100 hours at 10+ mph is left out. Ranges: 1,000 redraws of whole spells, seed 50, 90%, all mountains' nights of a spell together. *Rule* and *look* each against *hrrr*:
+1. **Side.** Hours the second station has at 10+ mph where the arm is within 45 degrees. "Better": 5 points more, and more in 90% of redraws. "No use": the high end is under 5 points. Else "Not settled".
+2. **Speed.** The hourly miss, each arm first brought to the second station's level by a factor from the other winters. "Better": 10% less, and less in 90%. "Worse": more, and more in 90%.
+3. **The first pick.** By the maps' own scores (`storm-maps`, `data.json`) and blend, how often the area an arm loads most is a loaded one (0.15+) by the second station's wind, its speed brought to the summit's level. No fewer nights than *hrrr*.
+
+**What would lead to what.** Nothing on the maps changes without Aybars's yes.
+- *Rule* is put forward if its side is Better and its speed not Worse; if the speed is Worse, the measured side with *hrrr*'s speed; if only the speed is Better, the measured speed with *hrrr*'s side. Whichever it is must have picks no fewer. If *look* passes the same bars (side Better among them; its speed alone is never put forward), *rule* must have its side right in 3 points more hours than *look*, and more in 90%; else *look* is put forward.
+- A mountain where the side is worse with its whole range (for the speed alone: its miss more in 90% of redraws) is left out. Steamboat can't be graded; if the rest pass it is offered with them, said to be untested.
+- Dropping every 0 must put forward the same thing at the same mountains, else "Not settled". If nothing is put forward, nothing changes, and the `IMPROVE.md` item closes with the reason.
+
+**Printed beside, deciding nothing:** each mountain and second station, with the first one's picks; each winter; the arms with their steady offset at the second station taken out; *rule* without the vane check, and with *look* filling its gaps; the three hours after a turn at the second station; how often a station was usable, and HRRR's wind when it wasn't; hours it had under a third of the page's 15+ mph (ice that slows it before it stops); how often the vane check spoke; on how many nights the area loaded most would differ, at all six.
+
+**What it can't say.** Three second stations stand about a mile from the summit's and may share a local wind that farther slopes don't, which helps the station. The second stations have their own terrain, and three of the five stand lower. Copper's and A-Basin's stand on another mountain, which counts against the station, not for it. Both stations of a pair can ice together. Snow is HRRR's in every arm, so a storm it missed isn't here. Where the wind puts the snow is the terrain rule's claim. Alta, Snowbird and Jackson were read every second hour and aren't here. To run it live, the page would have to keep 30 days of its own past wind for the vane check. Read once. **Built in** `research/measured_wind.py` and `research/storm_night_pull.py`.
+
+## 59. After a storm, does the wind speed measured on top find loaded slopes that HRRR's speed misses? (rules fixed Dec 26 2026, revised the same day after review, before any of these nights was graded)
+**Why.** §58 found no use for the station's side. A look after that reading found its *speed*, with HRRR's side kept, naming a loaded slope on 38 more of 477 storm nights, and no more false ones. That lead came from looking, so it gets one try on nights §58 never touched. **Gate:** whether the storm maps name a side to ski first or say "no side stands out" on the morning after a storm.
+
+**The nights**
+- **Colorado:** the Novembers and Aprils of 2021 to 2026 (to April 2026) at §58's five mountains and second stations: 220 storm nights in 44 spells, 131 of them, in 40, loaded by the second station's wind (counted with §58's levels, no arm graded).
+- **Utah:** Alta and Snowbird, December to March, six winters. Mt Baldy's speed is graded at Hidden Peak and the other way round: 282 nights, two a storm, in 73 spells, about 9 in 10 loaded. Read every second hour, so ice is two 0s or three alike in a row (§55's rule, which here sees later hours too). These readings are of the half hour after the hour, so HRRR's wind there is the one at the hour, not the mean of two ends. The page's Alta speed is the University of Utah's where that is in; here it is HRRR's.
+Steamboat has no second station, and Jackson's second one has a vane 120 degrees off.
+
+**Already seen, so not blind.** §53 read HRRR's southwest side at Copper in these Novembers and Aprils, §55 HRRR against both Utah stations by hour. No first pick was made, and no second station read, on any of these nights.
+
+**The record.** §58's: the feed as it stands at 7 am, nights with 1"+ of its snow, hours with 0.02"+, two of them or more at the second station; hours that ended; the maps' scores and blend; a loaded area is 0.15+. All arms use HRRR's side:
+- *hrrr:* its speed.
+- *speed:* the station's where in hand, else *hrrr*'s. Iced and missing as in §58, the last hour never in. No vane is read, so no vane check is needed.
+- *strong:* HRRR's speed times one factor a mountain, the least (from 1, steps of 0.05) that names a slope on as many nights as *speed* does. It needs no station, so if it does as well there is no reason to use one.
+In Colorado the factors and the second stations' levels come from §58's winters, in Utah from the other winters.
+
+**A night is right** if the arm's most loaded area is a loaded one by the second station's wind, or if it names none when that wind loads none.
+
+**The verdict, Colorado and Utah apart.** Ranges: 1,000 redraws of whole spells, seed 50, 90%. On nights the second station's wind loads an area:
+- *No use:* the high end of *speed* less *hrrr* is under 5 points.
+- *Finds them:* 5 points more or better, more in 90% of redraws, **and** on nights it loads none *speed* names a slope no more than 5 points oftener than *hrrr*, **and** over all nights it is right on no fewer than *strong*.
+- *Louder, not better:* the first but not both of the others. *Not settled:* anything else.
+Under 100 loaded nights or 25 spells: "Too few". Dropping every 0, in what is learned too, must give the same, else "Not settled". By redraws of §58's nights, Colorado's nights pass the first bar about 9 times in 10 if the gain is as large as it looked, 2 or 3 in 10 if half, and under 1 in 10 if there is none. Utah has little room: HRRR may already name a slope on nearly every loaded night, and then the answer is "No use" for finding more, whatever else the speed does.
+
+**What would lead to what.** Every change waits for Aybars's yes.
+- *Finds them:* the measured speed, for hours already past, is put forward for that state's maps, with a before and after of a real storm. Steamboat and Jackson would be offered as untested.
+- *Anything else:* nothing changes and the lead is dropped from `IMPROVE.md`. *Not settled* gets no third try on past nights.
+
+**Printed beside, deciding nothing:** each mountain, month and season; how often the station's speed was in hand; the same with the second station brought to HRRR's level.
+
+**What it can't say.** November and April storms are warmer and windier than midwinter's, though the lead was a midwinter one. Utah lacks a reading for about 1 in 20 of the snowy hours, since its hours were fetched by one run's snow. The rest is §58's: second stations have their own terrain, snow is HRRR's, and where the wind puts it is the terrain rule's claim. Read once. **Built in** `research/measured_speed.py`; the fresh months by `research/storm_night_pull.py`.
+
 ## Order
 1. Done Dec 15: the archive probe; the Rendezvous Bowl record; the first extraction sample (result and next
    step on `research-data`, `extraction-sample/RESULT.md`); the Hours fill, which mostly failed
@@ -4183,3 +4308,7 @@ If inches alone beat the new rule in 1 by a margin whose range is clear of 0, it
 45. Done Dec 26: §51's regrade of past storms on each version of our method (`research/backtest.md`, "Past storms on each version of our method"): at Alta the tenth from January "Closer on past storms", the 15-day chart's start "No clear difference"; one number for Jackson in all of them. No change; this winter's storms join after the Apr 30 reads (`TODO.md`).
 46. Done Dec 26: §54's test of the app's word for a ski day with new snow counted (`research/backtest.md`, "The app's word for a ski day, once new snow counts"): "a matter of taste", with "great" the one word past accounts bear out; Aybars took it.
 47. Done Dec 26: §55's test of the storm maps' wind at Alta, Snowbird and Jackson on six winters of storms (`research/backtest.md`, "The same at Alta, Snowbird and Jackson"): it stands at all three, and strength goes to "good" at Alta and Jackson.
+48. Done Dec 26: §56's comparison of our own snow, from the model's files, with Utah's charts (`research/backtest.md`, "Our own snow from the model's files, beside Utah's charts"): "Can stand in for Utah's chart" at Alta and Jackson, on 7 to 10 storms of one fall. Before a trial at an update near 1:20 pm goes to Aybars, its number has to be checked or fitted on `direct_ens.py`'s own totals.
+49. Done Dec 26: §57's test of how early or late HRRR turns the wind at the six Colorado mountains (`research/backtest.md`, "Does HRRR turn the wind early or late at the Colorado mountains?"): "No lean seen", the page's three hours hold, and HRRR had 41% of the measured turns within 3 hours. The maps' text says so since Dec 26.
+50. Done Dec 26: §58's test of measured summit wind for the hours of a storm already past (`research/backtest.md`, "Should the storm maps use measured wind for hours already past?"): "No use" for the side, 85% of hours right against HRRR's 87%, so the maps stay; one lead, the measured speed alone, is in `IMPROVE.md`.
+51. Done Dec 26: §59's test of the measured speed alone on nights §58 never read (`research/backtest.md`, "After a storm, does the wind speed measured on top find loaded slopes HRRR misses?"): "Finds them" in Colorado, by a little, and "No use" at Alta and Snowbird. On the page itself the gain hardly reached the plan's words, so it was put to Aybars with the advice to leave the maps as they are.

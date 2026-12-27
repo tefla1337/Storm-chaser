@@ -290,9 +290,9 @@ def stakes(rows, day):
     last, out, at = {}, {}, None
     for r in rows:
         if r["morning"] == day:
-            last[r["resort"], "5am" if sf.run_of(r) == "5am" else sf.slot(r)] = r
+            last[r["resort"], {"afternoon": "pm", sf.SHORT: "pm"}.get(sf.run_of(r), sf.run_of(r))] = r
     for c, name in SLUG.items():
-        new, old = (next((r for (slug, by), r in last.items() if by == run and slug.replace("-", "").replace(" ", "").lower() == name.replace("-", "").replace(" ", "").lower()), None) for run in ("5am", "pm"))          # last evening's: only the afternoon update reads them
+        new, old = (next((r for (slug, by), r in last.items() if by == run and slug.replace("-", "").replace(" ", "").lower() == name.replace("-", "").replace(" ", "").lower()), None) for run in ("5am", "pm"))          # last evening's: the short update of 4:35 pm reads them ("pm+16:41"), the afternoon one did until Dec 27 2026
         if not new or not new["low"] or not new["high"]:
             continue
         lo, hi, at = int(new["low"]), int(new["high"]), max(at or "", new["read_at"])

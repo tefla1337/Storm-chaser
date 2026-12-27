@@ -229,7 +229,9 @@ def test_a_label_the_scorer_refuses_is_named_the_day_it_is_written():
         assert len(out) == 1 and f"{F} line {n + 1}:" in out[0] and end in out[0] and f"ends /{label} and STANDING_START" in out[0] and "is not set" in out[0], out
         assert "is 2026-12-24" in says(label, day + dt.timedelta(1))[0], "dated before the start"
         assert says(label, day) == [], "graded from the start on"
-    for good in ("scan", "morning", "afternoon", "chat@12:00"):
+    late = lambda end, first: [x for x in run((F, None, put(end)[2].replace("2026-12-25,2026-12-26,,,", f"{first},2026-12-26,,,"))) if "short update after 9 pm" in x]  # noqa: E731
+    assert [len(late(*x)) for x in (("short@23:31", "2026-12-24"), ("short@20:59", "2026-12-24"), ("short@23:31", "2026-12-25"))] == [1, 0, 0]
+    for good in ("scan", "morning", "afternoon", "chat@12:00", "short@16:41"):
         assert says(good) == [], good
     for start in (None, day):
         assert "take the row out" in says("5am@03:50", start)[0], "no amount from the early check is ever graded"
@@ -442,7 +444,9 @@ def test_the_pull_request_check():
 
 
 def test_every_run_has_it_last_before_the_push():
-    scan, five = ((HERE / f).read_text(encoding="utf-8") for f in ("SCAN.md", "SCAN-EARLY.md"))
+    scan, five, short = ((HERE / f).read_text(encoding="utf-8") for f in ("SCAN.md", "SCAN-EARLY.md", "SCAN-SHORT.md"))
+    at = [short.find(x) for x in ("python3 pipeline/save_update.py --short", "python3 pipeline/brief_check.py --short --issued", "python3 pipeline/preflight.py", "One commit", "Push to `main`")]
+    assert -1 not in at and at == sorted(at), at
     finish = scan.split("### Write step 7")[1].split("\n### ")[0]
     at = [finish.find(x) for x in ("`python3 pipeline/save_update.py`", "`python3 pipeline/brief_check.py --issued", "`python3 pipeline/preflight.py`", "One commit", "Push to `main`")]
     assert -1 not in at and at == sorted(at), at
