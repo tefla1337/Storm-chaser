@@ -4461,6 +4461,9 @@ Only the spread over the mountain on the storm maps' Forecast snow view is in qu
   storm gaps, and none reaches 0.10; (2) Winter Park may bend only if the town's share of Berthoud Pass's water is within 10% of what it was before 1985; (3) Copper's snow station counts only if its method factor agrees within 0.15 at three places.
 - **(1) passed as written and was withdrawn after review:** one line up to the summits hid that depth goes on growing to about 12,000 to 12,600 ft in three of the five flights. Nothing in Colorado changes.
 - One of the five Sierra gaps was first run on the wrong pair of dates; the right pair is a storm §65 leaves out anyway (net melt). Result: `backtest.md`, "Where does new snow land by height on each mountain?"
+- **Added Dec 27, after Jackson: Alta and Steamboat** (fixed before the lower places were read, except the last two Steamboat observers, added once the first two had too few days)**.** Alta: new snow (A1) and water (A2) at the co-op observer (420072, 8,710 ft) over the Collins stake (9,662 ft). Steamboat: new snow at observers on the town side
+  (US1CORT0040 and 0043; after those two had too few days, the town co-op 057936 and US1CORT0016) over the resort's own report, reported days only, and water over the Tower snow station's. The observer's day is moved by a day either way if that matches the stake's days better.
+  Winters with 40+ shared days count. A mountain changes only if two separate lines (new snow; water) sit more than 0.05 per 1,000 ft on the same side of live and none that far on the other; observers set over the same report are one line; two heights can move a rate, never show a bend. Steamboat's report was first set beside live at the summit stake; it is the **mid-mountain** number (about 9,080 ft, §§10, 19), and the readings use that.
 
 ## Order
 1. Done Dec 15: the archive probe; the Rendezvous Bowl record; the first extraction sample (result and next

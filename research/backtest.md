@@ -5546,3 +5546,22 @@ Rendezvous Bowl showed about 7" at mid-mountain; the stakes there say a bit over
 2.6 to 3.0", the Hobacks from 2.9 to 3.3" and Rendezvous Bowl from 5.1 to 4.7". No other mountain moves. No forecast, call or grade reads this.
 
 **Limits.** Jackson above Rendezvous Bowl isn't measured, so it is held flat. A second model (Sonnet 5.6) redid Jackson, the town comparisons, the five flights and the page's formula. Rule, scripts and readings: project files `new-snow-height/`; the resorts' daily reports it uses are private.
+
+**Alta and Steamboat, added Dec 27: nothing changes. No two independent lines agree that either map is wrong.** Rules: §65, the last addition. Winters with 40 or more shared days, every shared day counted.
+
+| Lower place over higher place | Days, winters | Measured share | Map's share | Rate per 1,000 ft: measured, map |
+|---|---|---|---|---|
+| Alta observer (8,710 ft) over Collins (9,662 ft), new snow | 2,041, 22 | 0.797 (0.77 to 0.82) | 0.863 | 0.22, 0.15 |
+| Same, water | 2,039, 22 | 0.866 (0.81 to 0.91) | 0.863 | 0.14, 0.15 |
+| Steamboat town co-op (6,866 ft) over the resort's mid-mountain (about 9,080 ft), new snow | 737, 6 | 0.544 (0.46 to 0.62) | 0.448 | 0.23, 0.28 |
+| Observer east of town (7,165 ft) over mid-mountain | 549, 6 | 0.541 (0.51 to 0.57) | 0.522 | 0.27, 0.28 |
+| Observer nearer the hill (7,475 ft) over mid-mountain | 48, 1 | 0.646 | 0.600 | 0.24, 0.28 |
+| Observer nearer the hill (7,200 ft) over mid-mountain | 150, 2 | 0.739 | 0.531 | 0.15, 0.28 |
+| Town co-op water over the Tower snow station's (10,620 ft, Buffalo Pass) | 2,136, 17 | 0.266 (0.25 to 0.29) | 0.323 | 0.32, 0.28 |
+
+- **Alta:** the snow line says the map is a little flat; the water line says it is right. Snow lower down would settle more before it is measured, which would pull the snow line that way.
+- **Steamboat:** the four new-snow lines share one resort report, so they count as one line, and water is the other. They lean opposite ways, and the two observers with six winters are 0.05 and 0.01 per 1,000 ft from the map's rate. **Not shown, but a lead:** all four observers got more than the map draws, so the lower hill may be drawn somewhat low. The water line also compares two places about 10 km apart, not only two heights.
+- An unpublished first reading took the resort's mid-mountain report for the summit's and made that lead look much bigger; it is withdrawn.
+- A second model (Sonnet 5.6) redid every number, and caught that a first draft called this "the maps hold up", which is more than it shows.
+
+**Still open:** Winter Park, A-Basin and Copper. Every laser flight listed for the Fraser and Blue River valleys (Airborne Snow Observatories, 2021 to 2026, the report table at coloradosnow.org/aso-reports) was flown from mid-March on; the earliest over Winter Park are Mar 18 2026 and Mar 21 2024. They show a season's snow as wind and sun left it, so they could hint but not settle it. Their terms also allow personal use only, with no derived work or product without written permission.
