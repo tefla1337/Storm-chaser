@@ -8,7 +8,8 @@ It feeds no forecast, call or page.
 PERMISSION AND LIGHT USE. The center's terms bar robots; Aybars has its spoken permission for light use (DECISIONS.md,
 Dec 27 2026). So: one page of about 8 KB per mountain and run, one at a time, PAUSE_S apart; nothing is asked before the
 next run can be up; a check that finds nothing new on its first two pages stops there; a mountain the newest run lacks is asked
-for again only until that run is RETRY_H old. That is 20 pages a day and about 16 short looks, under 0.3 MB. No high-volume pulls (its maps, its whole grid, long back-fills).
+for again only until that run is RETRY_H old. That is about 36 pages a day, 0.3 MB; up to twice that when runs are late or
+come up one mountain at a time. No high-volume pulls (its maps, its whole grid, long back-fills).
 Data: Colorado Avalanche Information Center.
 
 THE PAGE holds only the newest run, so a run missed is lost. Runs start at 00, 06, 12 and 18z; 84 hours, hourly. The 12z
@@ -103,17 +104,18 @@ def fetch(site):
 
 
 def to_ask(saved, now):
-    """The sites to ask, in order, or [] when no newer run can be up. saved: {(run, site)}. A mountain the newest run still lacks goes first."""
+    """The sites to ask, in order, or [] when no newer run can be up. saved: {(run, site)}. The first one asked changes every hour, so dead or stuck
+    pages can't end every check before a live one is reached."""
     if now.date() > LAST:
         return []
+    sites = SITES[now.hour % len(SITES):] + SITES[:now.hour % len(SITES)]
     if not saved:
-        return list(SITES)
+        return sites
     newest = max(run for run, _ in saved)
-    lacks = [s for s in SITES if (newest, s) not in saved]
     age = (now - dt.datetime.strptime(newest, "%Y%m%d%H")).total_seconds() / 3600
     if age >= CYCLE_H + READY_H:
-        return lacks + [s for s in SITES if s not in lacks]
-    return lacks if age < RETRY_H else []
+        return sites
+    return [s for s in sites if (newest, s) not in saved] if age < RETRY_H else []
 
 
 def save(out, now, get=fetch, pause=time.sleep):

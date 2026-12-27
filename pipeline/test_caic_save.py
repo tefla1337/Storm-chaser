@@ -2,6 +2,7 @@
 """Tests for caic_save.py. No network. Run: python3 pipeline/test_caic_save.py"""
 import csv
 import datetime as dt
+import itertools
 import pathlib
 import sys
 import tempfile
@@ -77,6 +78,12 @@ def when(text):
     return dt.datetime.strptime(text, "%Y-%m-%d %H:%M")
 
 
+def turn(sites, hour):
+    """sites in the order that hour's check asks them."""
+    k = hour % len(cs.SITES)
+    return [x for x in cs.SITES[k:] + cs.SITES[:k] if x in sites]
+
+
 with tempfile.TemporaryDirectory() as tmp:
     waits, log, tmp = [], pathlib.Path(tmp) / "caic" / "runs.csv", pathlib.Path(tmp)
 
@@ -86,28 +93,28 @@ with tempfile.TemporaryDirectory() as tmp:
 
     # the first check takes all five, one at a time
     got, asked = go(Site(all="2026122712"), "2026-12-27 21:00")
-    assert got == (5, 5, []) and asked == cs.SITES and waits == [cs.PAUSE_S] * 4
+    assert got == (5, 5, []) and asked == turn(cs.SITES, 21) and waits == [cs.PAUSE_S] * 4
     held = list(csv.DictReader(log.open()))
-    assert [r["site"] for r in held] == cs.SITES and held[0]["posted_utc"] == "2026-12-27T20:26Z" and held[3]["model_ft"] == "10724"
+    assert [r["site"] for r in held] == turn(cs.SITES, 21) and held[0]["posted_utc"] == "2026-12-27T20:26Z" and held[2]["model_ft"] == "10724"
     saved = list(csv.DictReader((tmp / "caic/2026122712/COPPERMTN.csv").open()))
     assert len(saved) == 85 and saved[80]["snow_in"] == "0.1"
     # nothing is asked until the 18z run could be up, 13 h after the 12z one started
     assert go(Site(all="2026122712"), "2026-12-28 00:59") == ((0, 0, []), [])
     # then two pages, and only two, while the old run is still there
-    assert go(Site(all="2026122712"), "2026-12-28 01:00") == ((0, 2, []), cs.SITES[:2])
+    assert go(Site(all="2026122712"), "2026-12-28 01:00") == ((0, 2, []), turn(cs.SITES, 1)[:2])
     # a new run that is up for three mountains: the other two show the old one and are not saved again
     half = Site(all="2026122718", COPPERMTN="2026122712", AHIGHLANDS="2026122712")
-    assert go(half, "2026-12-28 02:00") == ((3, 5, []), cs.SITES)
-    # the ones it lacks go first, and soon; nothing else is asked
-    assert go(Site(all="2026122718"), "2026-12-28 03:00") == ((2, 2, []), ["COPPERMTN", "AHIGHLANDS"])
+    assert go(half, "2026-12-28 02:00") == ((3, 5, []), turn(cs.SITES, 2))
+    # the ones it lacks are asked for at the next check, and nothing else
+    assert go(Site(all="2026122718"), "2026-12-28 03:00") == ((2, 2, []), turn(["COPPERMTN", "AHIGHLANDS"], 3))
     assert go(Site(all="2026122718"), "2026-12-28 04:00") == ((0, 0, []), [])
     # one page down and one unreadable: the rest are saved, both are named, the odd page is kept
     bad = Site(all="2026122800", WINTERPARK=OSError("timed out"), FWAB="<html>\nmoved")
     (done, n, wrong), asked = go(bad, "2026-12-28 09:00")
-    assert (done, n) == (3, 5) and [w.split(":")[0] for w in wrong] == ["WINTERPARK", "FWAB"]
+    assert (done, n) == (3, 5) and {w.split(":")[0] for w in wrong} == {"WINTERPARK", "FWAB"}
     assert (tmp / "caic/unread/FWAB.txt").read_text() == "<html>\nmoved" and not (tmp / "caic/2026122800/FWAB.csv").exists()
     # the two are asked for again, but not once the run is 12 h old
-    assert go(Site(all="2026122718"), "2026-12-28 11:59")[1] == ["WINTERPARK", "FWAB"] and not go(Site(all="2026122800"), "2026-12-28 12:00")[1]
+    assert go(Site(all="2026122718"), "2026-12-28 11:59")[1] == turn(["WINTERPARK", "FWAB"], 11) and not go(Site(all="2026122800"), "2026-12-28 12:00")[1]
     # a run lost altogether doesn't stop the next: the two mountains just skip it
     assert go(Site(all="2026122812"), "2026-12-28 21:00")[0] == (5, 5, [])
     runs = [(r["run_utc"], r["site"]) for r in csv.DictReader(log.open())]
@@ -120,5 +127,33 @@ with tempfile.TemporaryDirectory() as tmp:
     assert (done, n, len(wrong)) == (0, 2, 2)
     # over after its last day
     assert go(Site(all="2027050100"), "2027-04-30 23:59")[1] and not go(Site(all="2027050106"), "2027-05-01 14:00")[1]
+
+
+# four days of hourly checks, runs up 8.4 h after they start: any one, two or three mountains dead or stuck never cost the others a run
+real, cs.parse = cs.parse, lambda text, site: (text, [""] * 6, [["0"] * len(cs.ROWS)])
+for n in (0, 1, 2, 3):
+    for out in itertools.combinations(cs.SITES, n):
+        for stuck in ((False, True) if n else (False,)):
+            with tempfile.TemporaryDirectory() as tmp:
+                pages, newest, posted = 0, None, set()
+
+                def get(site):
+                    if site in out and not stuck:
+                        raise OSError("refused")
+                    return (when("2026-12-27 12:00") if site in out else newest), ""
+
+                for h in range(96):
+                    now = when("2026-12-28 00:20") + dt.timedelta(hours=h)
+                    up = now - dt.timedelta(hours=8.4)
+                    newest = up.replace(hour=up.hour // 6 * 6, minute=0)
+                    posted.add(f"{newest:%Y%m%d%H}")
+                    pages += cs.save(tmp, now, get=get, pause=lambda s: None)[1]
+                got = [(r["run_utc"], r["site"]) for r in csv.DictReader((pathlib.Path(tmp) / "caic" / "runs.csv").open())]
+                live = [s for s in cs.SITES if s not in out]
+                assert len(got) == len(set(got)) and all({r for r, x in got if x == s} == posted for s in live), (out, stuck, got)
+                assert pages <= 96 * 2.6, (out, stuck, pages)       # never much over two and a half pages an hour
+                if not n:
+                    assert pages <= 4 * 40, pages
+cs.parse = real
 
 print("test_caic_save: ok")
