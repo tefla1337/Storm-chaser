@@ -124,6 +124,11 @@ NAMES = (() => {
       for (let k = 0; k < 3; k++) for (let j = 1, p = o[0]; j < n; j++) (p = [(o[j - 1][0] + 2 * o[j][0] + o[j + 1][0]) / 4, (o[j - 1][1] + 2 * o[j][1] + o[j + 1][1]) / 4]), (o[j] = p);
       return o;
     },
+    /* a flat name at a point, also as points 10 px apart: they are what keeps other names off it */
+    flat = (q, L) => {
+      const n = Math.max(3, Math.ceil(L.need / 10));
+      return Array.from({ length: n + 1 }, (_, j) => [q[0] + L.need * (j / n - 0.5), q[1] + L.off]);
+    },
     /* beside the line, reading left to right (straight up and down: downward), its middle `off` px to the side */
     beside = (P, side, turn, off) => {
       const a = P[0], b = P.at(-1), dx = b[0] - a[0], L = Math.hypot(dx, b[1] - a[1]) || 1;
@@ -206,7 +211,7 @@ NAMES = (() => {
       }
       if (it.heart && !R.length) {
         const q = put(it, [it.heart[0], 0, it.heart[1]]);
-        if (q && F.containsPoint(v.set(it.heart[0], hAt(...it.heart), it.heart[1]))) { const c = weigh([[q[0] - L.need / 2, q[1] + L.off], [q[0], q[1] + L.off], [q[0] + L.need / 2, q[1] + L.off]], 1, null); if (c) T.push(Object.assign(c, { k: -1, u: 0, ends: [[0, 0, 0, -1]] })); }
+        if (q && F.containsPoint(v.set(it.heart[0], hAt(...it.heart), it.heart[1]))) { const c = weigh(flat(q, L), 1, null); if (c) T.push(Object.assign(c, { k: -1, u: 0, ends: [[0, 0, 0, -1]] })); }
       }
       T.sort((a, b) => b.w - a.w);
       const c = T.slice(0, 5).find((c) => c.ends.every((e) => inView(it, e[3] < 0 ? [it.heart[0], 0, it.heart[1]] : it.L[c.k][e[3]])));
@@ -270,7 +275,7 @@ NAMES = (() => {
     for (const q of shown.values()) {
       const { it, L, k } = q;
       let P = null;
-      if (k < 0) { const c = put(it, [it.heart[0], 0, it.heart[1]]); if (c) P = [[c[0] - L.need / 2, c[1] + L.off], [c[0], c[1] + L.off], [c[0] + L.need / 2, c[1] + L.off]]; }
+      if (k < 0) { const c = put(it, [it.heart[0], 0, it.heart[1]]); if (c) P = flat(c, L); }
       else {
         const line = it.L[k], d = v.set(...line[q.u]).distanceTo(cam.position), step = it.lift ? 1 : Math.max(1, Math.min(12, Math.round((9 * d * 0.689) / H / 10))), m = put(it, line[q.u]);
         if (m) {
