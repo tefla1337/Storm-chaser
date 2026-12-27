@@ -1,0 +1,13 @@
+341 runs, 21 winters
+
+Where the center really passed: south of 34 less the rest, inches against storms that size: +0.4, 95% -2.3 to +3.3  **Not shown**
+  0 to 31N: 37 runs, 31 storms, 20 winters; fell 21.0 on average, storms that size 22.9 in the middle; under 8 inches 5% against 12%; good days 1.35 against 1.23
+  31 to 34N: 73 runs, 54 storms, 19 winters; fell 28.8 on average, storms that size 23.5 in the middle; under 8 inches 7% against 11%; good days 1.46 against 1.26
+  34 to 39N: 144 runs, 104 storms, 21 winters; fell 30.0 on average, storms that size 24.0 in the middle; under 8 inches 5% against 11%; good days 1.46 against 1.26
+  39 to 90N: 87 runs, 64 storms, 17 winters; fell 20.1 on average, storms that size 23.4 in the middle; under 8 inches 18% against 11%; good days 0.84 against 1.25
+
+Where the forecast's average map had it: south of 34 less the rest, inches against storms that size: +2.2, 95% -1.8 to +6.3
+  0 to 31N: 31 runs, 26 storms, 16 winters; fell 24.5 on average, storms that size 22.9 in the middle; under 8 inches 3% against 12%; good days 1.48 against 1.22
+  31 to 34N: 52 runs, 47 storms, 17 winters; fell 28.9 on average, storms that size 23.0 in the middle; under 8 inches 10% against 11%; good days 1.29 against 1.24
+  34 to 39N: 163 runs, 132 storms, 20 winters; fell 28.2 on average, storms that size 23.6 in the middle; under 8 inches 6% against 11%; good days 1.42 against 1.25
+  39 to 90N: 95 runs, 76 storms, 19 winters; fell 22.0 on average, storms that size 24.2 in the middle; under 8 inches 15% against 10%; good days 0.98 against 1.28
