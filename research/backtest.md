@@ -5421,6 +5421,27 @@ Beside it, descriptions; the bands were fixed before, the pattern in them wasn't
 
 **Limits.** "Center" is where the flow at 18,000 feet turns hardest, averaged over about 500 miles, on one map a day; the strongest in four days may belong to a second storm. It says where, not whether the trough split. Rebuild: `research/how_far_south.py`; the maps, outputs and the later look (`north.py`) are in `past-storms/south/` on `research-data`.
 
+## Do lookalikes, or where a storm's center goes, bring our own start at Alta closer? (PLAN §73; Dec 27 2026)
+**For Aybars: no, so our number stays as it is.** Two leads looked like a way to call an Alta storm's size better four days out: past storms that looked alike, and storms centered far to the north coming up short. Set beside our own start, the lookalikes still know something it doesn't, but using it would bring our average miss from 9.1" to 9.0" on four mornings of snow. Storms to the north aren't shown to come up short of our number: most likely it already comes down for them.
+
+**The readings (findings)** (rules and code reviewed twice before the one run, commit b41cc7a). Alta, the four mornings first due 4 days out, our start at 12" or more: 572 runs, 343 storms, 21 winters. Our start averaged 23.5" and 22.4" fell.
+
+| | Fell over our start, one group over the other | 97.5% range | Average miss there, start alone | With it | Winters ahead | |
+|---|---|---|---|---|---|---|
+| Lookalikes: the third they said most for, over the third they said least for | 1.18 | 1.05 to 1.34 | 9.13" | 9.04" (1.0% smaller) | 11 of 21 | Tells more, too little to use |
+| Center south of 39N, over 39N or farther north (151 runs) | 1.10 | 0.96 to 1.26 | 8.84" | 8.88" (0.4% bigger) | 10 of 21 | Not shown |
+
+"Tells more" needed a miss 3% smaller. The six recent winters, where the start is really ours, say the same: 0.4% and 0.3% smaller.
+
+**Beside it** (descriptions)
+- **Against the model's raw size, on these same storms, the northern lead is there:** 1.24 (1.07 to 1.44). By the rules' own line that means our start most likely knows it already; on recent forecasts it comes down about a tenth on such storms. The lookalikes read 1.18 against raw size too (1.04 to 1.36), so our start doesn't seem to hold what they know.
+- **When the matches spoke up they were right on average, but not storm by storm.** Where they said 0.85 times or less (72 runs, 63 storms) 0.82 of our start fell; at 1.15 or more (135 runs, 113 storms) 1.10; in between 0.99.
+- By the forecast's center: over Mexico, south of 31N, 0.88 of our start (52 runs, 40 storms); southern Arizona 1.12; northern Arizona and southern Utah 1.02; farther north 0.93. Mexico's shortfall was the other lead of §61. It had no reading here either.
+
+**What it changes.** Nothing in a number or a call. Both leads on inches close (`IMPROVE.md`). How a storm will *ski* is where the lookalikes help (§60), and that use stays.
+
+**Limits.** All these winters had been read for both leads. For 15 of the 21 the start is a stand-in from five members of the American model, 24% apart from ours storm by storm on recent winters. On made-up storms the test saw a northern shortfall of a quarter 96 times in 100, but one of 15% only two times in three, so a small one could still be there. Four mornings together, Alta alone. Rebuild: `research/look_on_our_start.py score` on a `research-data` checkout, under a minute; the output is in `past-storms/on-our-start.md` there.
+
 ## Do lookalikes work at Jackson's smaller storms, and in Colorado? (PLAN §62; Dec 27 2026)
 **For Aybars: not that we could show at Jackson, and only a little in Colorado.** Alta's test covered storms of 8" or more in the model. New Year's shows Jackson 7.6", so I tested its storms of 4 to 8", and then Winter Park, Copper and Steamboat from 4" up. At Jackson, the ten past storms that looked most alike came a hair closer than all storms that size, too little to tell from luck, and taken as they are they were further off on the snow. In Colorado they were a little closer on both snow and skiing, in 17 of 21 winters, but the gain is too small to change what anyone would do.
 
