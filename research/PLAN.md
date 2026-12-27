@@ -4256,6 +4256,65 @@ Under 100 loaded nights or 25 spells: "Too few". Dropping every 0, in what is le
 
 **What it can't say.** November and April storms are warmer and windier than midwinter's, though the lead was a midwinter one. Utah lacks a reading for about 1 in 20 of the snowy hours, since its hours were fetched by one run's snow. The rest is §58's: second stations have their own terrain, snow is HRRR's, and where the wind puts it is the terrain rule's claim. Read once. **Built in** `research/measured_speed.py`; the fresh months by `research/storm_night_pull.py`.
 
+## 60. Do past storms that looked like this one say how it will go? (rules fixed Dec 27 2026, revised the same night after review, before any past storm's result was set beside its matches)
+**Why.** The updates match a coming storm by hand against about 60 filed cases (`pipeline/SCAN.md`, "Lookalikes"), picked partly because they were busts or chases. Nobody has matched it against every storm of past winters, or checked that a storm that looks alike goes alike. Aybars asks "Is this actually good?", and real storms with real mornings may answer that better than a range. **Gate:** what stands beside an Alta or Jackson call 4 to 7 days out; **next use:** the New Year's storms. No number, call or page of ours changes here.
+
+**Seen before the rules were fixed**
+- Everything in §§34 to 52 on these same winters. There is no unread winter. §34 found that cold and calm storms ski better, and both are part of the look below, so **a "yes" on the skiing would be half expected**; a "yes" on the snow would not.
+- `counts` and `tries` below: forecasts and made-up reports. **Not seen:** what fell beside any of these forecasts or matches.
+
+**Forecasts.** NOAA's American ensemble, five members, 00z every other day, first mornings Nov 24 to Apr 12: its rerun of 2004-05 to 2018-19 and the live runs of the same version, 2020-21 to 2025-26. None exist for 2019-20. This winter's are left out as storms to match (they are graded after Apr 30). A run dated r covers the four report mornings r+4 to r+7, the shape of a trip decided four days ahead.
+
+**The look,** from the five members together, at the place:
+
+| | |
+|---|---|
+| Size | snow over the four mornings: each 6 hours' water times §34's 8, 10 or 14, by its own 700 mb temperature |
+| Timing | the share that falls on the last two mornings |
+| Temperature | at 700 mb while it snows, first two mornings and last two |
+| Wind | speed and direction at 700 mb while it snows, the same halves |
+| Map | the shape of the 500 mb map over the West and the eastern Pacific at the five report times, its overall height taken out |
+
+**The matches.** First, storms of the same size: forecast snow within a factor of 1.4, or the 20 nearest where fewer are. Then each is placed in line on each of the other four, nearest first, and **the ten with the best average place are the matches**; the page shows the first five. Size has no second say, or a "yes" could be size twice (the reviewer's point). No match from the storm's own winter, and no two that share a morning. One definition, tried once.
+
+**What came:** the Collins stake and Rendezvous Bowl, and §34's good ski days, as `storm_ski.py` reads them. A run with an unknown morning is left out.
+
+**The plain answer it has to beat:** every past storm of that same size, no look asked. Since size already carries the temperature's effect on the inches, the look has to add something else.
+
+**Two readings, Alta alone,** on every past run that showed 8" or more of model snow (about 12" at the stake):
+1. **Snow:** how far the four-morning total lay from the ten matches, against from all the storms that size (the CRPS, an average distance in inches, corrected so that a set of ten isn't marked down for being small).
+2. **Skiing:** the same for the number of good ski days of four (squared miss of the average, with the same correction).
+
+Range: whole winters redrawn 10,000 times, 97.5%, since two things are read. **"The look helps":** the matches closer, range clear of 0. **"The look hurts":** the reverse. **"Not shown":** anything else.
+
+**What each answer does**
+- **Whatever comes,** the matches go on a private page for Aybars as real examples, with the word for each reading on it, how wide the ten spread, and all storms of that size beside them. They move no number.
+- **Snow, "helps":** a lead. Next would be a test against our own start and range (§§41, 44), which already know more than this size does. Nothing moves on this one alone.
+- **Skiing, "helps":** the page says the matches told a little more about the skiing than size did, with the gain; it goes beside "cold and calm", not in place of it.
+- **"Not shown":** the page says we couldn't show that past storms that looked alike went more like this one than any storms its size, so they are stories, not a forecast. `SCAN.md`'s sentence that three close lookalikes agreeing may move the number is then put to Aybars as a line to drop.
+- **"Hurts":** no page, and the same proposal.
+- **Not tested,** and marked so: Jackson, and any run that shows under 8" of model snow.
+
+**Beside it, no reading:** Jackson, the same two lines; five and twenty matches; each part of the look left out; how often the total lay inside the ten; the miss of the middle.
+
+**What there is and what it can see** (`counts`, `tries`)
+- 1,469 runs in 21 winters (5 more aren't whole in NOAA's archive). At Alta 374 show a storm, about 245 separate ones; half of them have 210 or more past storms of their size, those of 18" or more of model snow about 50, the largest three only 20. Jackson 509 runs, about 319 storms.
+- The look does pick differently from size: of the ten matches, one or none is also among the ten nearest in size.
+- With made-up reports (a scatter of 0.6 on the log scale, shared by runs of one storm, 40 tries a row):
+
+| Share of the scatter that goes with the look | helps | not shown | hurts |
+|---|---|---|---|
+| none | 2 | 38 | 0 |
+| a tenth | 16 | 24 | 0 |
+| a fifth | 35 | 5 | 0 |
+| two fifths | 40 | 0 | 0 |
+
+So on the snow "Not shown" would mean the look probably carries less than about a fifth of what size leaves open. That is the friendliest case, since the made-up part was built from two of the look's own; what the skiing test can see wasn't tried.
+
+**Weak spots.** Five members of an older American model, no European. The rerun's grid is finer than the live runs' and is read at the same half-degree points. A run every other day. Alta's four mornings are one stake; the Bowl has no water. Winters share storms' luck within them, so 21 winters is the real count. The look's four parts count alike because nothing says otherwise. The rerun shows more Jackson snow a run than the live runs (7.1 against 6.0 model inches), grid or climate.
+**Changed for the page after the result, on the coming storm's forecasts alone:** the live model has thirty members besides the last, and which five are taken matters (New Year's: 8.0 to 13.6 model inches; the ten matches averaged 1.2 to 2.4 good days). So `like` matches six sets of five, each the way the test did, and the page's ten are the storms that came up in the most sets. Putting six sets together was not tested. A line planned beside the readings, how close the five nearest are for the coming storm, was dropped then too: with six sets there is no one list to measure.
+**Built in** `research/past_storms.py` (`pull`, `counts`, `tries`; `score` refuses without `--reviewed`; `like` makes the page's list). Tests: `pipeline/test_past_storms.py`, made-up storms. **Order of work:** rules and code reviewed on a different model; one run; the reading in `research/backtest.md`, checked. One PR.
+
 ## Order
 1. Done Dec 15: the archive probe; the Rendezvous Bowl record; the first extraction sample (result and next
    step on `research-data`, `extraction-sample/RESULT.md`); the Hours fill, which mostly failed
@@ -4312,3 +4371,4 @@ Under 100 loaded nights or 25 spells: "Too few". Dropping every 0, in what is le
 49. Done Dec 26: §57's test of how early or late HRRR turns the wind at the six Colorado mountains (`research/backtest.md`, "Does HRRR turn the wind early or late at the Colorado mountains?"): "No lean seen", the page's three hours hold, and HRRR had 41% of the measured turns within 3 hours. The maps' text says so since Dec 26.
 50. Done Dec 26: §58's test of measured summit wind for the hours of a storm already past (`research/backtest.md`, "Should the storm maps use measured wind for hours already past?"): "No use" for the side, 85% of hours right against HRRR's 87%, so the maps stay; one lead, the measured speed alone, is in `IMPROVE.md`.
 51. Done Dec 26: §59's test of the measured speed alone on nights §58 never read (`research/backtest.md`, "After a storm, does the wind speed measured on top find loaded slopes HRRR misses?"): "Finds them" in Colorado, by a little, and "No use" at Alta and Snowbird. On the page itself the gain hardly reached the plan's words, so it was put to Aybars with the advice to leave the maps as they are.
+52. Done Dec 27: §60's test of past storms that looked like a coming one (`research/backtest.md`, "Do past storms that looked like this one say how it will go?"): "The look helps" on both readings at Alta, of use for how a storm will ski; the snow is a small lead, next to be set against our own start. Its proposal waits for Aybars.
