@@ -6,6 +6,7 @@
   python3 pipeline/read_parts.py discussions [AFDSLC ...] [--refs]   the four offices' NWS discussions
   python3 pipeline/read_parts.py log live/<file>.md             an open call's log
   python3 pipeline/read_parts.py windows CLN [Snowbird ...]     `research-data` rarity/resort_windows.md
+  python3 pipeline/read_parts.py lifts                          the app's storm.json, for "Late lifts at Snowbird"
 
 Rules, for every command: text from a file is printed as it stands, never shortened or reworded; the last lines say what was LEFT OUT. A file whose shape
 isn't the one described here prints one READ WHOLE line and nothing of the file, and the command exits 1: open that file itself. Writes nothing in the repo; it
@@ -28,6 +29,8 @@ log         All above the first "## Update", every later part that isn't an upda
             also kept when no heading from its own on names the call and its own doesn't say "unchanged": it could hold the current call.
 windows     The page's notes and gap list, then the resort's part. A site code stands for the resort we score there (RESORTS); another resort by its name. One with no part there is named first,
             the others are printed, exit 1.
+lifts       The one command that works something out: whether HRRR's wind on top of Snowbird is over the line on each morning it reaches, from the app's own feed (app_wind.py). The hours,
+            the factor and the line are those the look back was made with (research/lift_holds.py; a test holds the three files together).
 """
 import argparse
 import csv
@@ -42,6 +45,7 @@ import sys
 import threading
 import time
 import urllib.request
+from zoneinfo import ZoneInfo
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -61,6 +65,9 @@ CALL = re.compile(r"\b(GO|WATCH|SKIP)\b")
 NOT_ONE = re.compile(r"\bno (GO|WATCH|SKIP)\b")
 CHANGE = re.compile(r"## Correction\b", re.I)
 ENTRY = re.compile(r"## ((Morning |Afternoon |Overnight |Evening |Short )?update|Morning of)\b", re.I)
+WIND = "https://tefla1337.github.io/Storm-chaser/data/storm.json"
+MORNING, GUST, LINE = range(9, 14), 1.72, 35     # the hours of 9 am to 1 pm; a gust is this many times the hour's average; mph, where lifts may be held (ski_day.py)
+OLD_RUN = 14    # hours; past it the feed has stopped
 MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 
 
@@ -455,6 +462,31 @@ def windows(text, asked):
     return out + [f"LEFT OUT: {', '.join(r for r in have if r not in names)}."], 1 if lost else 0
 
 
+# ------------------------------------------------------------------ lifts
+def lifts(raw, now):
+    """(lines, exit code). A morning counts only with all its hours, as in the look back."""
+    if not raw:
+        return ["NO WIND: the app's storm.json didn't answer. Go by the section's line for a wind that couldn't be read."], 1
+    try:
+        feed = json.loads(raw)
+        run = dt.datetime.fromisoformat(feed["run"].replace("Z", "+00:00"))
+        days = {}
+        for h in feed["maps"]["snowbird"]["hours"]:
+            t = dt.datetime.fromisoformat(h["t"].replace("Z", "+00:00")).astimezone(ZoneInfo("America/Denver"))
+            if t.hour in MORNING:
+                days.setdefault(t.date(), {})[t.hour] = float(h["mph"])
+    except (ValueError, KeyError, TypeError, AttributeError) as e:
+        raise Whole("the app's storm.json", f"no hourly wind for Snowbird in it ({type(e).__name__})") from None
+    name = f"HRRR {run:%Hz} {run.month}/{run.day}"
+    if now - run > dt.timedelta(hours=OLD_RUN):
+        return [f"NO WIND: the app's newest run is {name}, over {OLD_RUN} hours old. Go by the section's line for a wind that couldn't be read."], 1
+    today = now.astimezone(ZoneInfo("America/Denver")).date()
+    whole = {d: max(h.values()) for d, h in sorted(days.items()) if len(h) == len(MORNING) and d >= today}
+    out = [f"{d:%a} {d.month}/{d.day}, 9 am to 1 pm on top of Snowbird: {'OVER' if mph * GUST >= LINE else 'UNDER'} the line (strongest hour {mph:.0f} mph, gusts near {mph * GUST:.0f}; the line is {LINE})."
+           for d, mph in whole.items()]
+    return [f"{name}, from the app's storm.json.", *(out or ["No whole morning in it."]), "Later mornings: too far ahead for this wind."], 0
+
+
 # ------------------------------------------------------------------ main
 def main(argv=None, now=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0], allow_abbrev=False)
@@ -467,6 +499,7 @@ def main(argv=None, now=None):
     p.add_argument("--refs", action="store_true")
     sub.add_parser("log").add_argument("file")
     sub.add_parser("windows").add_argument("resorts", nargs="+")
+    sub.add_parser("lifts")
     a = ap.parse_args(argv)
     now = now or dt.datetime.now(dt.timezone.utc)
     for stream in (sys.stdout, sys.stderr):
@@ -497,6 +530,8 @@ def main(argv=None, now=None):
             if not path.is_file():
                 raise SystemExit(f"STOP: no file {a.file}.")
             out = log(path.read_text(encoding="utf-8"), a.file)
+        elif a.what == "lifts":
+            out, code = lifts(web([WIND]).get(WIND), now)
         else:
             out, code = windows(branch_file("research-data", "rarity/resort_windows.md"), a.resorts)
     except Whole as e:
