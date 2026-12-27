@@ -5195,8 +5195,8 @@ By the rules the side has to be better, or the speed 10% closer, so **nothing is
 | Nights with no usable hour | 19 of 149 | 12 of 124 | 4 of 148 | 27 of 161 | 38 of 148 |
 
 - **Winter Park's gain is Berthoud Pass's.** Both its stations stand at the pass, 4 to 6 miles from the lifts, so it shows the station knows the pass.
-- **Highlands is a badly placed or broken vane again.** Without the five months §53 found it off, the five mountains together come out level: 87.0% measured, 87.3% forecast.
-- **A-Basin's loss may be Loveland Pass's own terrain.** At Pallavicini, on A-Basin itself but sheltered, it is 93% against 97%, on 208 hours.
+- **Highlands' vane explains only part of its loss.** Without the five months §53 found it off, the station is still behind there, 324 of 411 hours against the forecast's 357, and the five mountains together come out level: 87.0% measured, 87.3% forecast.
+- **A-Basin's loss isn't only Loveland Pass's terrain.** At Pallavicini, on A-Basin itself but sheltered, the station is behind too, 93% against 97%, on 208 hours.
 
 **A station that is iced, missing or badly placed**
 - *Iced or missing:* falling back to the forecast hour by hour works, but it is needed in 11 to 33% of the hours with snow (the last hour before 7 am, never in yet, is about 7 of those points), and at Winter Park the lost ones are windier (30 mph on the page against 24).
@@ -5205,11 +5205,11 @@ By the rules the side has to be better, or the speed 10% closer, so **nothing is
 **Looked at afterwards, so descriptions (`measured_wind.py after`)**
 - **When the station and HRRR point more than 45 degrees apart, neither is the one to trust everywhere.** The second station sided with the summit's in 33 of 41 such hours at Winter Park and 6 of 6 at Snowmass, but with HRRR in 42 of 59 at Copper, 94 of 108 at A-Basin and 90 of 106 at Highlands.
 - **After a front it helps a little.** In the three hours after a 60-degree turn at the second station the side was right in 49 of 78 hours measured, 38 forecast, 45 by HRRR's own look. Too few to lean on.
-- **The better first pick comes from the measured speed, not the side.** On 61 of the 477 nights the forecast's wind is too light to name any slope though the second station's wind loads one; with the measured speed it is 23. It doesn't name more slopes on nights there were none (73 of 179, forecast 75). The gain was there at all five mountains and doesn't depend on whose level the speeds are brought to. That is a lead, on winters now read (`IMPROVE.md`).
+- **The better first pick comes from the measured speed, not the side.** On 61 of the 477 nights the forecast's wind is too light to name any slope though the second station's wind loads one; with the measured speed it is 23. It doesn't name more slopes on nights there were none (73 of 179, forecast 75). The gain with the speed alone was there at four of the five mountains (none at Winter Park, 99 of 117 nights against 100) and doesn't depend on whose level the speeds are brought to. Simply raising HRRR's wind by 30 to 40% finds as many of those slopes, but names one on 114 to 120 of the 179 nights there were none (the reviewer's look). That is a lead, on winters now read (`IMPROVE.md`).
 
 **What Aybars would have noticed, had it passed:** the slope loaded most would differ from today's on 255 of 883 storm nights at the six mountains (106 of them because one of the two names none). On none was today's pick a slope the measured wind thins.
 
-**Limits.** Three second stations are lower than the summit's, and two stand on another mountain, which counts against the station; three are about a mile away and may share its local wind, which counts for it. Snow is HRRR's in every column. Alta, Snowbird and Jackson were read every second hour and are not in here.
+**Limits.** Three second stations are lower than the summit's, and two stand on another mountain, which counts against the station; three are about a mile away and may share its local wind, which counts for it. Snow is HRRR's in every column. The night's first hour has one HRRR reading, not the mean of two. Alta, Snowbird and Jackson were read every second hour and are not in here.
 
 ## Past storms on each version of our method (PLAN §51; Dec 26 2026)
 
