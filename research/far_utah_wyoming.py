@@ -5,6 +5,7 @@ Usage:
     far_utah_wyoming.py counts DATA                    how often each word would be said, the American's snow ratio past hour 240: opens no report
     far_utah_wyoming.py tries  DATA                    how often each reading comes up on invented reports: opens no report
     far_utah_wyoming.py score  DATA OUT.md --reviewed  the readings, at Alta's Collins stake and Rendezvous Bowl's
+    far_utah_wyoming.py usual  DATA OUT.json           what each model usually shows there on those mornings, by date, into pipeline/far_usual.json (forecasts only)
 
 DATA is a research-data checkout with our-start/, our-start/far/, ensembles/daily/, backtest/obs/, rendezvous-bowl/. Needs numpy.
 """
@@ -243,6 +244,8 @@ def page(rows, inches, have, n=p15.DRAWS):
 def main(argv):
     if len(argv) == 2 and argv[0] in ("counts", "tries"):
         globals()[argv[0]](pathlib.Path(argv[1]))
+    elif len(argv) == 3 and argv[0] == "usual":
+        h.save_usual(raw(pathlib.Path(argv[1]))[0], pathlib.Path(argv[2]))
     elif len(argv) == 4 and argv[0] == "score" and argv[3] == "--reviewed":
         data = pathlib.Path(argv[1])
         (fc, _), have = raw(data), o.reports(data)
