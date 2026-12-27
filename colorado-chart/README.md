@@ -7,3 +7,4 @@ Code: `research/colorado_chart.py` on `main` (on branch `research/colorado-15-da
 - `gauges.md`: the readings in water at the public gauges (Dec 27 2026), which give no word. Again: `colorado_chart.py gauges RESEARCH-DATA OUT.md --reviewed`, 10 seconds.
 
 Rebuild: `python3 research/colorado_chart.py pull OUT` (about 50 GB read with one repeat of the American, 15 minutes in four processes, 17 MB kept).
+- `words-gauges.md`: PLAN section 67's page in water at the gauges (Dec 27 2026; script at 24c6bfa), which gives no word. Again: `far_words.py gauges RESEARCH-DATA OUT.md --reviewed`, 10 seconds.
