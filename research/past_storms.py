@@ -346,7 +346,7 @@ def score(runs, data):
               f"Middle half's width: {np.mean([np.subtract(*np.percentile(m, (75, 25))) for _, _, m in q]):.1f} and {np.mean([np.subtract(*np.percentile(s, (75, 25))) for _, s, _ in q]):.1f}.")
 
 
-TESTED = (("CLN",), (STORMY, np.inf)),          # where the test said the look helps: places, model inches from and to
+TESTED = ((("CLN",), (STORMY, np.inf)), (tuple(colorado.GAUGE), (4, np.inf)))          # where the test said the look helps with the skiing: places, model inches from and to
 MORE = {"Jackson, 4 to 8 model inches": (("JHRV",), (4, STORMY)), "Colorado, 4 model inches or more": (tuple(colorado.GAUGE), (4, np.inf))}
 GROUPS = ((0, 1), (1, 2), (2, 9))
 
