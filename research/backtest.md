@@ -5171,6 +5171,46 @@ Clockwise turns, the way a cold front's wind usually goes: 49 of 101; the others
 
 **Limits.** One run a day; the page also has fresher ones, which may have more of the turns. The 41% rests on a chosen bar (40 degrees, 5 mph), and a turn at one station can be its own ridge's doing, which counts as a miss here. HRRR picks the storm days. Alta, Snowbird and Jackson were read every second hour only and are not in here.
 
+## After a storm, does the wind speed measured on top find loaded slopes HRRR misses? (PLAN §59; Dec 26 2026)
+
+**What it means for Aybars: the maps stay as they are.** In Colorado the measured speed passed the test by a little, though not on the bigger November and April nights; at Alta and Snowbird it was no use. We then read the maps page itself on 40 past storm mornings, and on that sample the gain hardly reaches the ski plan's words, so Claude's advice is not to build it. The rules (§59) say a pass is put to Aybars, so it was, with that advice. **It is graded by wind at a second station, not by where the snow landed.**
+
+§58 found the lead by looking, so it got one try on nights nobody had graded: Colorado's Novembers and Aprils, and Alta and Snowbird, December to March, both 2021 to 2026. Rules and code were reviewed by a different model first (519ebb3), then read once. Arms: HRRR's speed; the measured speed, HRRR's where it is missing; and HRRR's speed simply raised until it names as many slopes, which needs no station.
+
+| | Colorado, 220 storm nights in 44 spells | Alta and Snowbird, 282 in 73 |
+|---|---|---|
+| Nights the second station's wind loads a slope: first pick a loaded one | HRRR 98, **measured 106**, raised 106 of 131 | HRRR 243, measured 241, raised 243 of 260 |
+| Nights it loads none: a slope named all the same | HRRR 28, measured 28, raised 36 of 89 | HRRR 16, measured 10, raised 16 of 22 |
+| All nights right | HRRR 159, **measured 167**, raised 159 | HRRR 249, measured 253, raised 249 |
+| Measured less HRRR on loaded nights (90%) | +6.1 points (+1.6 to +11.1) | -0.8 (-3.4 to +2.1) |
+| **Verdict** | **Finds them** | **No use** |
+
+Dropping every calm hour as iced, or bringing the second stations to HRRR's level, gives the same words.
+
+**How solid Colorado's yes is**
+- **It is small.** Eight more nights in 220. Against HRRR simply raised it finds no more slopes; its edge is fewer false ones, and that range touches none (+3.6 points over all nights, -1.0 to +8.3).
+- **It comes from A-Basin (39 of 39 loaded nights, HRRR 33) and Copper (23 of 25, HRRR 20).** Winter Park lost three (23 of 35, HRRR 26), Snowmass gained two of 16, Highlands none. Over all nights Winter Park shows no gain in either set: none turned right and 4 wrong here, 2 and 3 on §58's nights. Its station is at Berthoud Pass, 4 to 6 miles from the lifts.
+- **On this set's bigger nights it did worse.** Looked at afterwards (`measured_speed.py after`), so a description:
+
+| Nights by HRRR's snow in the graded hours | Wrong nights turned right | Right nights turned wrong | All nights, points (90%) |
+|---|---|---|---|
+| November and April, under 3" (135) | 20 | 7 | +9.6 (+3.7 to +15.6) |
+| November and April, 3" or more (85) | 3 | 8 | **-5.9 (-12.3 to -1.2)** |
+| of them 6" or more (20) | 0 | 2 | -10.0 (-20.8 to 0.0) |
+| December to March, under 3" (360, §58's nights) | 35 | 10 | +6.9 (+3.8 to +10.1) |
+| December to March, 3" or more (296, §58's nights) | 21 | 6 | +5.1 (+1.8 to +8.8) |
+
+  The midwinter rows are the nights the lead was found on, so they flatter the speed and don't cancel the November and April ones. How bad those are depends on the cut: at 2" or more it is -1.5 (-5.8 to +2.7, the reviewer's look). At 3" or more, HRRR simply raised was right on 64 of the 85, the measured speed on 60, HRRR 65.
+
+**What it does to the page.** Looked at after the reading. The app's own code rebuilt its 7 am feed on 40 past storm mornings, drawn at random from the 304 in both sets, and today's page read it with and without the measured speed: 116 mountain mornings with 1"+ and a station reading.
+- **The plan's words changed on 24 of 116, and the place to start on 13.** About one in five, on flat-light mornings (17 of 77) as on others (7 of 39).
+- **Those changes are not where the gain is.** The second station can grade 102 of the mornings. The first pick was right only with the measured speed on 8, and only with HRRR on 4. The words changed on **1 of the 8 and 2 of the 4**. The plan goes by light, trees, sun and open terrain too, and a pick that turns right mostly stays out of its words. The other changes came with both speeds right or both wrong, and one can't be graded. The page's ranked list of places shifted on 5 of the 8 and 2 of the 4; whether those shifts are better, and the map's colors, were not graded.
+- **An example, Copper, Feb 28 2023** (chosen because it is easy to see, from the winters the lead came from; both speeds name Spaulding Bowl, and so does the second station). HRRR had 18 to 26 mph overnight, the station mostly 10 to 17. Today's page: once you can see, the Timberline blues, because wind this strong can pack open snow stiff. With the measured speed the wind warning goes, and it sends you to Spaulding Bowl, a double black.
+
+**Why the advice is to leave it.** Three mornings in 102 are too few to say the words get worse, but they show no gain, and the change would add a live feed from five stations, with ice and gaps to handle, to a page that reads one model today. What would change this: a page whose words lean more on wind, or this winter's storm mornings showing HRRR's speed misleading the plan. Steamboat and Jackson, which §59 would have offered as untested, are not offered for the same reason.
+
+**Limits.** The rest of §58's: second stations have their own terrain, snow is HRRR's in every column, and where wind puts it is the terrain rule's claim. The speed was in hand in 79% of Colorado's snowy hours and 83% of Utah's. Utah's nights lack about 1 snowy hour in 20, and its page takes Alta's speed from the University of Utah where that is in, which was not tested. The 40 mornings used today's page and run list.
+
 ## Should the storm maps use measured wind for hours already past? (PLAN §58; Dec 26 2026)
 
 **What it means for Aybars: nothing on the maps changes.** On the morning after a storm the maps still read HRRR's wind for the snow already down. We tested swapping in the wind the station on top measured. It didn't tell the side of the mountain any better: right in 85% of hours, HRRR 87%. **It grades wind at a second station, not where the snow lands.**
