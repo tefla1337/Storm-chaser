@@ -5599,6 +5599,39 @@ Rendezvous Bowl showed about 7" at mid-mountain; the stakes there say a bit over
 
 **Limits.** 00z runs; day 15 not tested. The European ensemble changed in May 2026 and no winter here is on the new one. The European's factor is read on two winters and used on three. "The usual" comes from five winters, which flatters the chart a little. At Winter Park the app's American runs about 7% above the archive's; elsewhere within 4%. The windows of one storm repeat: ten-day blocks are redrawn whole. Rebuild: `research/colorado_chart.py` with `colorado-chart/` on `research-data` (`score.md` there has every number), under a minute; it needs the private reports.
 
+## Colorado past the end of NBM in words, not inches (PLAN §67; Dec 27 2026)
+**For Aybars: one of three words, "snowier than usual", "about usual" or "quieter than usual", may stand on the mornings after NBM ends, at all five Colorado mountains.** It is a lean, about as good one way as the other. It replaces the inches of the section above, which he questioned for good reason. Nothing is live: how the app reads waits for his yes.
+
+**The readings (findings), as the rules set out** (rules and code reviewed on another model, revised at 24c6bfa, then read once at that commit). 711 runs of the European and American ensembles, Nov 24 to Mar 23 over six winters. What the resort reported on mornings 10 to 14, as a share of the usual for those dates; runs in brackets.
+
+| | After "snowier" | After "about usual" | After "quieter" | Snowier over quieter, each winter's level taken out (95%) | Word |
+|---|---|---|---|---|---|
+| **The five together** | 152% (862) | 101% (1,481) | 52% (848) | **2.68 (2.10 to 3.41)** | "The words mean something", "Holds from winter to winter" |
+| Steamboat | 141% (206) | 109% (321) | 47% (183) | 2.93 (2.19 to 3.89) | **Say it** |
+| Copper | 165% (159) | 100% (288) | 53% (155) | 2.92 (2.16 to 3.94) | **Say it** |
+| Snowmass (for Highlands) | 156% (207) | 103% (262) | 51% (208) | 2.88 (2.09 to 4.05) | **Say it** |
+| A-Basin | 152% (113) | 89% (251) | 50% (132) | 2.74 (1.99 to 3.77) | **Say it** |
+| Winter Park | 150% (177) | 99% (359) | 59% (170) | 2.12 (1.60 to 2.82) | **Say it** (a second try: see limits) |
+
+- **How often it came true:** after "snowier" more than the usual fell 66% of the time, against 42% always. After "quieter" less than the usual fell 83% of the time, against 58% always. By mountain 60 to 72% and 79 to 88%. Over "always" that is 24 and 25 points: "quieter" comes true more often mostly because most stretches bring less than the average.
+- **Winter by winter,** the five together: 1.71, 3.71, **1.12**, 2.95, 2.90, 3.19. In 2022-23, the snowiest of the six at Steamboat and Snowmass, the words hardly told snowy from quiet, and at Steamboat, Winter Park and Snowmass "snowier" stretches brought a little less than "quieter" ones.
+- **2025-26, the winter that spoiled the inches, is one of the best for the words.**
+
+**Why a whole winter's inches run high or low** (description, no reading). Aybars: "That overshoot seems significant and a thing we should look into figuring out."
+- **Ten to fourteen mornings out the models lean toward an ordinary winter.** 2025-26 brought 64 to 77% of the six winters' average and the corrected inches came to 1.27 to 1.54 times what fell; 2023-24 brought 108 to 128% and they came to 0.70 to 0.81. Over all 30 mountain winters the level goes with how snowy the winter was (r -0.93 on logs). Much of that is built in, since what fell is in both; two and three mornings out it is -0.65. The reviewer's cleaner number: where one winter brought 10% more than another, the corrected forecasts ten to fourteen mornings out showed about 1% more, and two and three mornings out about 6% (slopes on logs, 0.12 and 0.58).
+- **Close in, the same correction was near the mark last winter:** 0.94 to 1.12 two and three mornings out at four mountains. Steamboat was 1.28; in water at its gauge it was 1.07, and one gauge can't say why the two differ (at Snowmass it goes the other way, 1.12 and 1.32).
+- **So a better factor would not mend it,** and nothing here says which kind of winter this one is.
+
+**What the correction is worth** (description). "What use is a correction if it just creates (significant?) error in a new direction."
+- As they come, the ensembles were low in 29 of 30 mountain winters, by a third in the middle one. Corrected, the winter's level was closer in 25 of 30. The five others are four of the five mountains in 2025-26, and A-Basin in 2021-22.
+- On three mornings at a time, over the six winters, it made next to no difference to the average miss: 4.7" and 4.8" at Steamboat, 4.2" and 4.2" at Winter Park, 3.2" and 3.3" at Copper, 2.8" and 2.9" at A-Basin, 4.1" and 4.2" at Snowmass (as they come, then corrected; the six winters' plain average). In 2025-26 it made it worse at all five, by 0.3" to 0.9".
+
+**Tried on a real run, 00z 12/27.** On January 7 to 10, the mornings past NBM, that run has 0.52 to 0.70 of the models' usual: "quieter than usual" at all five. The inches for the same mornings were a row of 1"s, which reads as steady snow. Over mornings 10 to 14, the span that was tested, Copper is just inside "about usual" (0.76). The European's level, checked on forecasts only: this fall (runs Nov 1 to Dec 23) its snow over the American's is 5% above the last three falls', the five together, so its usual stays as it is. Steamboat alone is 12% above on all mornings and 6% on mornings 10 to 14. *Said openly:* the rule's words "the five mountains together" were added after this check had been run and seen, and before any report was read; Steamboat alone would have crossed the line of 10%.
+
+**What it changes.** Nothing yet. On his yes the redesign shows one box for the mornings past NBM at each Colorado mountain, the word over the share of model runs.
+
+**Limits.** The same reports were read this morning for §66, so this is a second look, not a fresh proof, most of all at Winter Park, which missed there. It covers the stretch as a whole and says nothing on which morning or how many inches. A run a day apart holds the same storms: ten-day blocks are redrawn whole. 2020-21 has few reports at Copper. No past winter is on the European's May 2026 version. Rebuild: `far_words.py` with `colorado-chart/` on `research-data` (`words.md`, `words-gauges.md`), seconds; it needs the private reports.
+
 ## Which lifts open late on a storm day, and could we have said so? (PLAN §68; Dec 27 2026)
 
 **For Aybars: at Snowbird, yes for the two that matter most.** With 6" or more on the morning report and wind over the GO-day page's line, Mineral Basin was still shut at 11 am on 39 of 47 mornings and Baldy on 20 of 24. Peruvian was late on 14 of 34 and the Tram on 7 of 35, so both were more often on time. Gadzoom, Gad 2 and Little Cloud nearly always ran (late on 5 of 36, 3 of 33 and 5 of 35). With neither, only 3% of Mineral Basin's days were late. **Once Mineral Basin was late, two times in three it wasn't open by 1 pm either (44 of 67).**
