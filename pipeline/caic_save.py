@@ -8,7 +8,7 @@ It feeds no forecast, call or page.
 PERMISSION AND LIGHT USE. The center's terms bar robots; Aybars has its spoken permission for light use (DECISIONS.md,
 Dec 27 2026). So: one page of about 8 KB per mountain and run, one at a time, PAUSE_S apart; nothing is asked before the
 next run can be up; a check that finds nothing new on its first two pages stops there; a mountain the newest run lacks is asked
-for again only until that run is RETRY_H old. That is 20 pages a day and about ten short looks, under 0.3 MB. No high-volume pulls (its maps, its whole grid, long back-fills).
+for again only until that run is RETRY_H old. That is 20 pages a day and about 16 short looks, under 0.3 MB. No high-volume pulls (its maps, its whole grid, long back-fills).
 Data: Colorado Avalanche Information Center.
 
 THE PAGE holds only the newest run, so a run missed is lost. Runs start at 00, 06, 12 and 18z; 84 hours, hourly. The 12z
