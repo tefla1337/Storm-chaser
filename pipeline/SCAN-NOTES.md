@@ -64,6 +64,10 @@ Agreed Dec 11.
 - The flow fetcher stores whatever cycle is newest (00/06/12/18z).
 
 ### Always
+- **Short reads (`read_parts.py`, Dec 26):** an update took in an estimated 165,000 to 225,000 tokens before it thought; the commands take about 45,000 to 55,000 off. A forecast
+  reads less than before (older decisions, a log's middle updates, earlier discussions), so it is `m19`. What each prints and leaves out, and when it sends the run to the whole file: its header. On the six updates of Dec 24 to
+  26, nothing written was found to need a part of `DECISIONS.md`, the discussions or the open Jackson logs that is left out.
+  A short update's commit subject must not be `Update <date>` with only overnight, morning or afternoon after it: `decisions` finds the last main update by exactly that.
 - **`latest/nbm.md`:** the baseline the NWS and forecasters adjust from. Its snow carries the NBM's own snow ratio. Why its water stops at 36 h: `DECISIONS.md` Dec 22, `pipeline/fetch_nbm.py` header.
 - **700 hPa terrain:** audit F-01.
 - **`research-data`:** rerun by hand on Aybars's PC, not on a schedule.
@@ -435,5 +439,7 @@ The prompt (this is the copy; the live scheduled message is updated to match it 
     before the forecasters' posts and the resort reports; the 9:35 update moves only what those change (§1).
   - `m18`, from 2026-12-27 (the merge commit of the PR that added the short updates; correct the date if it merges later): the afternoon's numbers are made about 1:25 pm on the 12z European ensemble, before Utah's 12z charts and the afternoon discussions (§1); between the main updates a number moves when the
     average of NBM, the European and the American ensemble has moved by 5", or by 2" and a third, by about what the average moved (`SCAN-SHORT.md`).
+  - `m19`, from 2026-12-27 (the merge commit of the PR that added `pipeline/read_parts.py`; correct the date if it merges later): the same sources and rules, less of four of them read: `DECISIONS.md`, open logs, the discussions
+    and the resort windows by command, whole only to verify a log or change its call, or when the command says so (§1).
 - Not `research/PLAN.md` §7's replay `method` (`pb-<main SHA>+<model ID>`): that labels replay rows by playbook
   copy; here `m…` maps to its `main` SHA in this log, and `writer`'s model is the same model ID shortened.
