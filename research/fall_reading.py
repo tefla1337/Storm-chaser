@@ -3,7 +3,9 @@
 
   python3 research/fall_reading.py fetch  GAUGES.csv                    once: NRCS daily PREC, with the fetch date; never overwrites
   python3 research/fall_reading.py counts SAVE GAUGES.csv               counts only: forecast amounts are dropped before anything is counted
-  python3 research/fall_reading.py read   SAVE GAUGES.csv --reviewed    the reading; refuses without the flag
+  python3 research/fall_reading.py read   SAVE GAUGES.csv --reviewed    the reading; refuses without the flag, and while `counts` leaves
+                                                                        a day out (an old checkout, a gauge day not posted yet) unless
+                                                                        --left-out gives their number, so the one read isn't spent early
 SAVE is a checkout of runs-<season> (it holds rrfs/). --first and --last are the night-before days (default Oct 2 to Dec 11);
 morning-of days stop one day sooner, so both use the same runs. The winter check: --first 2026-12-12 --last 2027-01-01.
 --model-storms adds §18's storm count to `counts`. It marks a date by either model or a gauge, so it is off unless asked for.
@@ -218,6 +220,7 @@ def main(argv=None):
             p.add_argument("--model-storms", action="store_true")
         if step == "read":
             p.add_argument("--reviewed", action="store_true")
+            p.add_argument("--left-out", type=int, default=0, help="how many `left out` lines `counts` prints, once each is known to be lost for good")
     a = ap.parse_args(argv)
     if a.step == "read" and not a.reviewed:
         sys.exit("refused: `read` sets forecasts beside gauges. Pass --reviewed once this script is reviewed (research/PLAN.md §18)")
@@ -227,6 +230,10 @@ def main(argv=None):
     amounts = a.step == "read" or a.model_storms
     fc = forecasts(a.save, a.first, a.last, amounts)
     by_label = {label: pair_up(acc, fc, label, a.first, a.last) for label in sf.RRFS_LABELS}
+    gone = sum(len(left) for _, left in by_label.values())
+    if a.step == "read" and gone != a.left_out:
+        sys.exit(f"refused: {gone} left out in `counts`, not {a.left_out}. Its lines say why each is out. "
+                 "Late: pull SAVE again, or delete the gauge file and fetch it again. Only for days lost for good: --left-out and their number")
     out = counts_page(by_label, fetched, amounts)
     print("\n".join(out + (reading_page(by_label) if a.step == "read" else [])))
 
