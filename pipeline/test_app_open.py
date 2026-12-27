@@ -1,6 +1,7 @@
 """Tests for app_open.py: python3 pipeline/test_app_open.py   (opens Chrome when there is one; no network)"""
 import pathlib
 import re
+import shutil
 import sys
 import tempfile
 
@@ -60,6 +61,33 @@ document.querySelectorAll("button").forEach((b) => (b.onclick = () => setTimeout
             assert ao.maps(d) == {"utah": want}, name
     finally:
         ao.TABS = every
+
+
+def test_a_map_check_cut_short_says_where():
+    """A page that freezes on its second layer: the tab before it still counts, and the frozen map is named. A Chrome that never opens a page says so too."""
+    if not ao.CHROME:
+        print("   no Chrome here: skipped")
+        return
+    every, limits, chrome, drive = ao.TABS, (ao.LONGEST, ao.QUIET, ao.AGAIN), ao.CHROME, ao.drive
+    ao.TABS, ao.LONGEST, ao.QUIET, ao.AGAIN = ["days", "utah"], 60, 5, 58
+    try:
+        d = pathlib.Path(tempfile.mkdtemp())
+        js = """if (location.hash === "#utah") {
+  document.querySelector("nav").innerHTML = '<a href="#utah" aria-current="page">x</a>';
+  document.querySelector("main").innerHTML = '<h1>x</h1><div><button data-layer="a">A</button><button data-layer="b">B</button><div class="map"><div class="when"></div><canvas></canvas></div></div>';
+  const cv = document.querySelector("canvas"), x = cv.getContext("2d");
+  const go = (l) => { if (l === "b") for (;;); for (let i = 0; i < 300; i++) { x.fillStyle = `hsl(${i} 90% 50%)`; x.fillRect(i, 0, 1, 150); } cv.dataset.drawn = l; };
+  document.querySelectorAll("button").forEach((b) => (b.onclick = () => go(b.dataset.layer))); go("a");
+}"""
+        (d / "index.html").write_text(f'{NAV.format("days")}<nav></nav><main id="main"><h1>x</h1></main><script>{js}</script>')
+        assert ao.maps(d) == {"days": None, "utah": "no answer, stopped at utah, B"}
+        ao.CHROME, ao.QUIET = shutil.which("cat"), 1        # starts, and never opens the page
+        assert ao.maps(d) == dict.fromkeys(ao.TABS, "no answer, stopped before the first map")
+        tries = [{"days": "A is blank", "at": "utah, B"}, {"days": None, "utah": None, "count": 3}]     # a blank map in a first try cut short isn't forgotten
+        ao.drive = lambda *a: tries.pop(0)
+        assert ao.maps(d) == {"days": "A is blank", "utah": None}
+    finally:
+        ao.TABS, (ao.LONGEST, ao.QUIET, ao.AGAIN), ao.CHROME, ao.drive = every, limits, chrome, drive
 
 
 def test_what_the_phone_saves():
