@@ -58,6 +58,38 @@ def test_the_run_waited_for_in_winter_and_summer_time():
     assert wr.run_name("2026122612") == "12z 12/26" and wr.run_name("2027010400") == "00z 1/4"
 
 
+def test_a_name_has_its_own_run_in_winter_and_summer_time():
+    for name, t, run in (("noon", (2026, 12, 27, 11, 50), "2026122712"), ("noon", (2027, 4, 1, 11, 50), "2027040112"), ("euro", (2026, 12, 27, 13, 5), "2026122712"), ("utah", (2026, 12, 27, 16, 5), "2026122712"),
+                         ("evening", (2026, 12, 27, 18, 0), "2026122718"), ("evening", (2027, 4, 1, 18, 0), "2027040118"), ("evening", (2026, 12, 27, 13, 0), "2026122618"),
+                         ("night", (2026, 12, 27, 23, 10), "2026122800"), ("night", (2027, 4, 1, 23, 10), "2027040200"), ("overnight", (2026, 12, 27, 4, 5), "2026122700")):
+        assert wr.target(mt(*t), wr.NAMES[name][0]) == run, (name, t)
+    assert wr.NAMES["overnight"][1] is wr.PARTS                         # without --for: the same two parts
+    header = wr.__doc__.split("  NAME ")[1]
+    for name, (hour, parts) in wr.NAMES.items():
+        assert f"\n  {name} " in header and f"{hour:02d}z" in header.split(f"\n  {name} ")[1].split("\n")[0] and 3 * len(parts) <= wr.GITS
+
+
+def test_an_update_waits_only_for_what_it_named():
+    real, git = dict(wr.NAMES), wr.git
+    asked = []
+    find = lambda name: lambda url, run: asked.append((name, run)) or ""  # noqa: E731
+    wr.NAMES.update({n: (h, {p: find(p) for p in parts}) for n, (h, parts) in real.items()})
+    wr.git = lambda *a: "somewhere\n"
+    try:
+        for name, parts in (("noon", ["the European single run", "the American ensemble"]), ("euro", ["the European ensemble"]), ("utah", ["Utah's charts"]), ("night", ["the European single run"])):
+            asked.clear()
+            with contextlib.redirect_stdout(io.StringIO()) as said:
+                assert wr.main(["--for", name, "--until", "23:50"], clock_now=lambda: mt(2026, 12, 27, 23, 0).astimezone(wr.UTC)) == 0  # noqa: B023
+            assert [p for p, _ in asked] == parts and ("Both are in" in said.getvalue()) == (len(parts) == 2), name
+        wr.NAMES["euro"] = (12, {"the European ensemble": lambda url, run: "none there"})
+        with contextlib.redirect_stdout(io.StringIO()) as said:
+            assert wr.main(["--for", "euro", "--until", "13:35"], clock_now=lambda: mt(2026, 12, 27, 13, 40).astimezone(wr.UTC)) == 4
+        assert said.getvalue().splitlines()[-1] == "At 1:40 pm MT the 12z 12/27 run was not in yet for the European ensemble (none there), so this update goes on with what was there."
+    finally:
+        wr.NAMES.update(real)
+        wr.git = git
+
+
 def test_both_in_goes_at_once_or_as_soon_as_they_land():
     code, said, waited = go([[""], [""]])
     assert (code, waited) == (0, 0) and "Both are in" in said and "00z 12/26" in said
@@ -118,7 +150,9 @@ def test_what_the_branches_hold_and_the_callers_clone_left_alone():
         git(origin, "init", "-q")
         git(origin, "config", "uploadpack.allowFilter", "true")
         git(origin, "config", "uploadpack.allowAnySHA1InWant", "true")
-        save({"manifest.json": json.dumps({"latest_runs": {wr.MODEL: "2026122606"}})}, "flow")
+        save({"manifest.json": json.dumps({"latest_runs": {wr.MODEL: "2026122606", "ncep_gefs05": "2026122612"}})}, "flow")
+        shown = {"track": ["2026-12-26T12:00Z", "2026-12-26T00:00Z"], "total": ["2026-12-26T00:00Z"], "short": {"track": ["2026-12-26T18:00Z"], "total": ["2026-12-26T06:00Z"]}}
+        save({"data/runs.json": json.dumps(shown)}, "site")
         save({f"utah/{n}-fam/{r}.json": "{}" for n in wr.uf.SITES.values() for r in (RUN, "2026122612") if (n, r) != ("jhrv", "2026122612")}, "runs-2026-27")
         url = origin.as_uri()
         git(d, "clone", "-q", "--depth", "1", "-b", "flow", url, str(clone))
@@ -135,6 +169,12 @@ def test_what_the_branches_hold_and_the_callers_clone_left_alone():
         assert wr.utah(url, RUN) == ""
         assert wr.utah(url, "2026122612") == "missing: Jackson Hole"
         assert wr.utah(url, "2026122700") == "no site yet"
+        assert wr.american(url, "2026122612") == "" and wr.american(url, "2026122618") == "the newest there is 12z 12/26"
+        assert wr.single(url, "2026122612") == "" and wr.single(url, "2026122700") == "the newest there is 12z 12/26"
+        assert wr.evening(url, "2026122606") == "" and wr.evening(url, "2026122618") == "the newest there is 06z 12/26"         # one map of two is not in
+        assert wr.either(url, "2026122612") == "the newest there is 06z 12/26"           # no early branch: Open-Meteo's copy decides
+        save({"manifest.json": json.dumps({"run": "2026122612", "hours": 240})}, "early")
+        assert wr.either(url, "2026122612") == "" and wr.either(url, "2026122700") == "the newest there is 06z 12/26" and wr.either(url, "2026122606") == ""
         ran.clear()
         assert wr.look(url, RUN, {}) == "the European ensemble: in; Utah's charts: in" and len(ran) == wr.GITS
         state = {}

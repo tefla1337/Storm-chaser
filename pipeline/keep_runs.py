@@ -32,6 +32,7 @@ Snow for the next 15 days (Dec 24 2026; Aybars, on the ensemble runs behind the 
 the app's `data/radar.json` (branch `site`; app_radar.py, which holds the last five) to `snow15/<model>/<YYYYMMDDHH>.json` here: every member's running
 snow total at Alta and Jackson every 6 h to hour 360, in tenths of an inch, `water`, the average member's, in hundredths, `raised`, what the model's water was multiplied by, and `trim`, what its snow was (none before Dec 25 2026: 1), and `bend`, by temperature in its first hours, where `trim` doesn't apply (temperatures, factors, hours, level: app_radar.BEND and NEAR; a file without it had none). The European
 deterministic run too, one line a place, to a whole inch. Append-only: the first copy of a run stays.
+A run the page shows from our own early read (`early` in radar.json: app_radar.py, EARLY) is left out: Open-Meteo's copy of it comes about three hours later and is the one kept.
 """
 import json, os, shutil, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -156,7 +157,7 @@ def keep_snow15(radar, archive_dir):
     """Every run in the app's radar.json -> snow15/<model>/<YYYYMMDDHH>.json, once; the number of new ones."""
     with open(radar, encoding="utf-8") as fh:
         j = json.load(fh)
-    runs = [(m, run, sums) for m, held in j["runs"].items() for run, sums in held.items()]
+    runs = [(m, run, sums) for m, held in j["runs"].items() for run, sums in held.items() if (m, run) != ("European", j.get("early"))]
     if j.get("single"):
         runs.append(("European deterministic", j["single"]["run"], {c: [[10 * x for x in v]] for c, v in j["single"]["sum"].items()}))
     added = 0

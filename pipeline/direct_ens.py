@@ -2,7 +2,7 @@
 """One ensemble run's water and snow at our sites, member by member, straight from where the run is posted, hours before Open-Meteo or Utah's charts have it.
 
   python3 pipeline/direct_ens.py 2026122612 OUT.json [--hours 24:36] [--from google|ecmwf|aws] [--model ecmwf|gefs]      (needs numpy and pygrib)
-A trial (Dec 26 2026): nothing runs it and no number of ours uses it. What it is for, and how its snow compares with Utah's charts: research/PLAN.md section 56.
+Run by hand it reads any posted run. Since Dec 26 2026 early_ens.py uses it twice a day for the European, as the files are posted (its header says who reads that). No number of ours starts from it. How its snow compares with Utah's charts: research/PLAN.md section 56.
 
 READ. Every EVERY hours to END (day 10).
 - ECMWF: 50 members from the ensemble file, the 51st, the control, from the single run's (ECMWF posts it there; checked against Open-Meteo's member 0). By byte range, and only the first CUT of each message:
@@ -16,7 +16,7 @@ READ. Every EVERY hours to END (day 10).
 FIELDS, the fewest that will do: each member's water and its 700 mb temperature. Utah's ratio (app_maps.UTAH) wants temperature and wind 400 and 2,400 m above the stake: the control's column gives the wind, and how much colder it is
 up there than at 700 mb. Tried on the 06z European and 12z American of Dec 26 2026, ten days, eight sites, against every member's own four levels (Open-Meteo's copy): the average's snow is within 5%, 2.7% at Alta and Jackson, a member's
 usually within 5%, 3% there. Each member's own 700 mb wind too would be 2.5 times the download for a point or two. One run each: past day 7 a control unlike the rest can cost more.
-Size: 20 to 21 MB a step for ECMWF, so about 0.85 GB for a run's 41 steps, where whole messages would be about 1.9. Google gave 7 MB a second or more, about two minutes a run, here; not tried on a GitHub runner, and no whole run was read.
+Size: 20 to 22 MB a step for ECMWF, so about 0.85 GB for a run's 41 steps, where whole messages would be about 1.9. Google gave 7 MB a second or more, about two minutes a run, here; not tried on a GitHub runner, and no whole run was read.
 Checked on 7 steps of the 06z of Dec 26 2026 against Open-Meteo's copy, all 51 members at eight sites: water within 0.011" for every member over 24 h, 0.45" the wettest average; snow against the full four levels within about 4% at Alta, Jackson and Targhee. American: one step, the same.
 
 SNOW. {"utah": water times Utah's ratio, "raised": app_radar's water factors and its bend or trim on top}, inches each 6 hours. "raised" is for Alta and Jackson only, the two places that have factors, at the one nearest cell they were made for ("water" too).
@@ -38,7 +38,6 @@ HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import app_maps as am  # noqa: E402
 import app_radar as ar  # noqa: E402
-import ens_archive as ea  # noqa: E402
 
 BASE = {"ecmwf": "https://data.ecmwf.int/forecasts", "google": "https://storage.googleapis.com/ecmwf-open-data", "aws": "https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com"}
 FILE = "/{d:%Y%m%d}/{d:%H}z/ifs/0p25/{s}/{d:%Y%m%d%H}0000-{h}h-{s}-{t}"
@@ -48,10 +47,12 @@ CUT = .4                            # of a message
 LEVELS = {"ecmwf": (700, 600, 500, 400), "gefs": (700, 500)}         # the control's column; the American's small files have no 600 or 400
 POINTS = {**am.SITES, **ar.PLACES}  # Alta and Jackson at the 15-day chart's own points, where its water factors belong
 UTAH = {"CLN": (40.577, -111.638), "JHRV": (43.587, -110.871)}       # where Utah draws its lines (research/our_start.py, POINT)
+FLOW = {(s["code"], "flow"): {"lat": s["lat"], "lon": s["lon"]} for s in json.loads((HERE / "flow.json").read_text())["sites"]}     # trend.md's points; European only
+SPOTS = [*POINTS, *((c, 4) for c in UTAH), *FLOW]
 MEMBERS = {m: ar.MEMBERS[n] for m, n in (("ecmwf", "European"), ("gefs", "American"))}
 UNITS = {"tp": "m", "t": "K", "gh": "gpm", "u": "m s**-1", "v": "m s**-1"}      # the American's water is in kg m**-2, which is mm
 FALL = .5                           # mm. ECMWF packs water in steps of .12 to .49 mm (hours 24 to 240, 00z Dec 26 2026), so a dry member can go down by that much
-ROWS = int((90 - min(p["lat"] for p in POINTS.values())) / .25) + 2
+ROWS = int((90 - min(p["lat"] for p in [*POINTS.values(), *FLOW.values()])) / .25) + 2
 WORKERS = {"ecmwf": 8, "google": 24, "aws": 6}  # AWS answers SlowDown when asked fast
 READ = [0]                          # bytes
 
@@ -111,10 +112,11 @@ def cell(p):
 
 
 def sites(v):
-    """{site: value} at the nearest cell, and {(site, 4): value} from the four around Utah's points. A blank is an error."""
+    """{spot: value} for SPOTS: the nearest cell to each of POINTS and FLOW, and (site, 4) from the four around Utah's points. A blank is an error."""
+    import ens_archive as ea                # here: it loads numpy at once, and new_runs.py, which has none, imports this file
     import numpy as np
     lats, lons = 90 - .25 * np.arange(len(v)), -180 + .25 * np.arange(1440)
-    out = {c: float(v[cell(p)]) for c, p in POINTS.items()}
+    out = {c: float(v[cell(p)]) for c, p in {**POINTS, **FLOW}.items()}
     out |= {(c, 4): float(sum(w * v[i, j] for i, j, w in ea.corners(*p, lats, lons))) for c, p in UTAH.items()}
     if not np.isfinite(list(out.values())).all():
         raise ValueError("a field with no value at a site")
@@ -171,7 +173,7 @@ def ecmwf(run, hours, source="google"):
         lists = pool.map(lambda j: (j[0], index(file(*j[1][:2], j[0]), j[1][2] | water(j[0]), j[1][3])), [(h, f) for h in hours for f in files])
         jobs = {(*k, h): v for h, got in lists for k, v in got.items()}
         out = dict(zip(jobs, pool.map(message, [(v, (run, *k)) for k, v in jobs.items()])))
-    out |= {("tp", None, m, 0): dict.fromkeys([*POINTS, *((c, 4) for c in UTAH)], 0.) for m in range(MEMBERS["ecmwf"]) if 0 in hours}
+    out |= {("tp", None, m, 0): dict.fromkeys(SPOTS, 0.) for m in range(MEMBERS["ecmwf"]) if 0 in hours}
     return {k: {c: x * 1000 for c, x in v.items()} if k[0] == "tp" else v for k, v in out.items()}
 
 
@@ -228,19 +230,25 @@ def gefs(run, hours, members=range(31)):
 
 
 # ---------- the snow ----------
-def amounts(got, hours, at, up, model):
-    """(inches of water [member, step], Utah's ratio and C 400 m above the stake, both [member, hour]) at one of got's places. up: the stake, m."""
+def water(got, hours, at, model):
+    """Every member's water at one of got's places, mm [member, step]: the run is refused when a member is missing, blank or goes down by more than FALL."""
     import numpy as np
     members = sorted({k[2] for k in got if k[0] == "t" and k[1] == "700"})
     if members != list(range(MEMBERS[model])):
         raise ValueError(f"{len(members)} members, not {MEMBERS[model]}")
-    pick = lambda f, l, m: np.array([got[f, l, m, h][at] for h in hours])  # noqa: E731,E741
-    total = np.array([pick("tp", None, m) for m in members])
+    total = np.array([[got["tp", None, m, h][at] for h in hours] for m in members])
     if not (np.diff(total, axis=1, prepend=0) >= -FALL).all():         # a blank too
         raise ValueError("a member's water so far goes down, or is blank")
-    fell = np.maximum(np.diff(total, axis=1), 0) / 25.4
+    return np.maximum(np.diff(total, axis=1), 0)
+
+
+def amounts(got, hours, at, up, model):
+    """(inches of water [member, step], Utah's ratio and C 400 m above the stake, both [member, hour]) at one of got's places. up: the stake, m."""
+    import numpy as np
+    fell = water(got, hours, at, model) / 25.4
+    pick = lambda f, l, m: np.array([got[f, l, m, h][at] for h in hours])  # noqa: E731,E741
     t, z, u, v = (np.stack([pick(f, str(p), 0) for p in LEVELS[model]]) for f in ("t", "gh", "u", "v"))
-    own = np.stack([pick("t", "700", m) for m in members])
+    own = np.stack([pick("t", "700", m) for m in range(len(fell))])
     if not (np.diff(z, axis=0) > 0).all() or not 200 < own.min() <= own.max() < 320:
         raise ValueError("heights or temperatures out of range")
     heat = [own + am.at_height(t, z, up + d) - t[0] for d in (400, 2400)]

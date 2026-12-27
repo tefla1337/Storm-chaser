@@ -98,7 +98,7 @@ class Cut(unittest.TestCase):
 
 
 RUN = dt.datetime(2026, 12, 26, 12)
-SPOTS = [*de.POINTS, *((c, 4) for c in de.UTAH)]
+SPOTS = de.SPOTS
 
 
 def gribbed(name, member, h, value=1., level=0, since=None, **other):

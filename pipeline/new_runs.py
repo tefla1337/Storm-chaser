@@ -9,6 +9,7 @@ Each look compares what a source has posted, what the data branches hold and wha
 starts the first job that has its input and hasn't brought it on:
   European high-resolution run, its upper air, its 06z and 18z runs (once whole), ensemble maps, NBM snowfall map (app_maps.py)     app
   Open-Meteo's five ensembles (their meta.json), HRRR to hour 48 (NOAA)                          flow, then app
+  The European ensemble on ECMWF's own files, three hours sooner (early_ens.py: its hour 120)       early_ens, then flow, then app
   Utah's RRFS pictures (Jackson's, the last to post)                                             plumes, then rrfs_save, then app
   Utah's ensemble pictures (the same)                                                            plumes, then keep_runs, then app
 It starts the later jobs itself, because GitHub doesn't let a job started with a workflow's own token set off the ones that follow it. A look
@@ -29,6 +30,7 @@ import urllib.request
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import app_light as al  # noqa: E402
 import app_maps as am  # noqa: E402
+import early_ens as ee  # noqa: E402
 import fetch_flow as ff  # noqa: E402
 import fetch_plumes as fp  # noqa: E402
 import utah_ssl  # noqa: E402
@@ -93,7 +95,7 @@ def holds():
         j = stored("site", "data/app.json")
         r = j["runs"]
         return {"kept": j.get("kept") or j["made"], "page light": r.get("light") or "", "page rrfs": (r.get("rrfs") or {}).get(LAST, ""),
-                "page utah": (r.get("utah") or {}).get(LAST, "")} | {f"page {n}": (r.get("ens") or {}).get(n) or "" for n in ENSEMBLES.values()}
+                "page utah": (r.get("utah") or {}).get(LAST, ""), "page early": r.get("early") or ""} | {f"page {n}": (r.get("ens") or {}).get(n) or "" for n in ENSEMBLES.values()}
 
     def maps():
         j = stored("site", "data/runs.json")
@@ -105,8 +107,19 @@ def holds():
         return {"track": j["run"], "full": j.get("full", True)}
 
     def flow():
-        j = stored("flow", "manifest.json")["latest_runs"]
-        return {n: stamp(j[k]) if j.get(k) else "" for k, n in ENSEMBLES.items()}
+        m = stored("flow", "manifest.json")
+        j = m["latest_runs"]
+        return {n: stamp(j[k]) if j.get(k) else "" for k, n in ENSEMBLES.items()} | {"flow early": stamp(m["early"]) if m.get("early") else ""}
+
+    def early():
+        """Our own early read of the European ensemble: its newest run, and its newest one to day 15."""
+        try:
+            j = stored("early", "manifest.json")
+        except urllib.error.HTTPError as e:
+            if e.code != 404:           # no branch before the first run
+                raise
+            return {"early": "", "early whole": ""}
+        return {"early": stamp(j["run"]), "early whole": stamp(j["run"]) if j["hours"] >= ee.ar.END else ""}
 
     def hours():
         got = [x["name"][5:15] for x in api("contents/hours?ref=flow") if x["name"].startswith("hrrr-")]
@@ -136,7 +149,7 @@ def holds():
                 if c["commit"]["message"].startswith(start):
                     out[k] = out[k] or minute(c["commit"]["committer"]["date"])
         return out
-    return together({f.__name__: f for f in (page, maps, track, flow, hours, plumes, read, saved)}, lambda k, v: v)
+    return together({f.__name__: f for f in (page, maps, track, flow, early, hours, plumes, read, saved)}, lambda k, v: v)
 
 
 def together(looks, name):
@@ -159,7 +172,7 @@ def posted(now, have):
         return am.iso(t)
     looks = {"track": lambda: am.iso(am.newest_single(now)), "upper": lambda: am.iso(am.newest_single(now, upper=True)),
              "short": lambda: am.iso(am.newest_single(now, upper=True, short=True)), "flow": lambda: am.iso(am.newest_flow(now)[0]), "snow": lambda: am.iso(am.newest_snow(now, have.get("snow"))),
-             "light": lambda: am.iso(al.newest(now)), "rrfs": lambda: utah_newest("rrfs", now, have["rrfs"]),
+             "light": lambda: am.iso(al.newest(now)), "early": lambda: am.iso(run) if (run := ee.newest(now)) else "", "rrfs": lambda: utah_newest("rrfs", now, have["rrfs"]),
              "utah": lambda: utah_newest("ens", now, have["utah"])}
     return together(looks | {n: lambda k=k: ensemble(k) for k, n in ENSEMBLES.items()}, lambda k, v: {k: v})
 
@@ -185,6 +198,14 @@ def due(have, new):
     check("app", "snow", new.get("snow"), have.get("snow"))
     for n in ("light", *ENSEMBLES.values()):
         check("flow", n, new.get(n), have.get(n)) or check("app", n, have.get(n), have.get(f"page {n}"))
+    copy = have.get("European")
+    if copy is not None and have.get("early whole") is not None:
+        check("early_ens", "early European", new.get("early"), max(copy, have["early whole"]))
+    if copy is not None and later(have.get("early"), copy):                   # once Open-Meteo has the run its copy goes in everywhere
+        check("flow", "early European", have["early"], have.get("flow early"))
+        # the 15-day chart shows a run once all its ensembles have it: when the others come later, theirs is the build that brings this one
+        if all(have.get(f"page {n}", "") >= have["early"] for n in ("European AI", "American")):
+            check("app", "early European", have["early whole"], have.get("page early"))
     if not check("plumes", "rrfs", new.get("rrfs"), have.get("rrfs")) and later(have.get("rrfs"), have.get("page rrfs")):
         # the save's commit says when it ran; whether it could read the pictures only the page tells
         check("rrfs_save", "rrfs", have["rrfs"], "" if later(have["rrfs fetched"], have.get("rrfs saved")) else None)
