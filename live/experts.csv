@@ -4,7 +4,7 @@
 # One row per number-bearing statement per post; a post with none gets one row with the numbers blank, so every
 # post read is on file. Checked by pipeline/test_experts_log.py.
 # issued_utc: the post's own stamp in UTC (2026-12-17T04:41Z); blank if no absolute stamp is shown.
-# read_utc: when the scan read it (UTC). scan: morning|afternoon.
+# read_utc: when the scan read it (UTC). scan: overnight|morning|afternoon.
 # source: nws|wpc|cpc|steenburgh|linden|horner|opensnow. author: the office (NWS Salt Lake City) or the person.
 # region: utah|jackson|colorado|national. url: the post's own permalink (NWS/WPC/CPC: IEM's, taken from IEM).
 # ref: NWS/WPC/CPC: the product's path copied whole from the experts branch's nws/index.csv, correction suffix

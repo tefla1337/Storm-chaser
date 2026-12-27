@@ -2,7 +2,7 @@
 """Where tomorrow morning's snow number starts: the plain average of NBM, HRRR and the Utah RRFS chart, NBM alone beside it.
 (Aybars, Dec 23 2026: DECISIONS.md. The rule card: playbook/model-trust.md, "Tomorrow morning's number".)
 
-Run by both written updates (pipeline/SCAN.md, "Tomorrow morning's start"), from the repo root:
+Run by every written update (pipeline/SCAN.md, "Tomorrow morning's start"), from the repo root:
   python3 pipeline/three_way.py --write
 Prints one page: for each resort's next report, the average, NBM alone, the three members and the run they came from. With --write it
 also appends the rows to live/forecasts.csv. It reads no report and scores nothing; score_forecasts.py does that ("Three-model start").
@@ -12,7 +12,7 @@ also appends the rows to live/forecasts.csv. It reads no report and scores nothi
 DEFINITIONS (fixed Dec 24 2026, before any of these averages was set beside a report)
 - Sites: SITES, the five the backtest covered. Every other resort starts from NBM as before.
 - The report: the next one whose 24 hours have not ended (obs.json report_mt; Alta ends at 4 am MST, the others at 5 am MT). Never
-  one further out.
+  one further out. From 4 am on it is tomorrow's: the overnight update opens at 4:05 (Dec 26 2026), and its first number is not for a report that ends at 5.
 - Members, points and hours are research/PLAN.md section 11's own, read by its own code: U the Utah chart's mean snow (verified
   charts only, at the chart's point), N NBM's hourly snow, H HRRR's, both at the resort. The start is (U + N + H) / 3, no weights.
 - One run for all three, the newest that has all three whole over the report's 24 hours, out of the only two saved for this: the
@@ -20,13 +20,13 @@ DEFINITIONS (fixed Dec 24 2026, before any of these averages was set beside a re
   A later run starts inside the 24 hours, so it can't give them. Runs are never mixed: the backtest did not test a mix, and HRRR and NBM's 12z
   beside the chart's 06z would let two fresh models hide an old third.
 - When they are in (runs-2026-27's own save times, Dec 22 and 23 2026): 06z HRRR and NBM about 2:15 am MST, chart about 4:15 am; 12z about
-  8:15 and 10:15 am. So the morning update may get either run, the afternoon one the 12z, the run the backtest's one-day figures rest on.
+  8:15 and 10:15 am. So the overnight and morning updates mostly get the 06z, the afternoon one the 12z, the run the backtest's one-day figures rest on.
 - A member missing from both runs: NO AVERAGE, and the start is NBM. A two-model average is never made. N is then the newest run's
   that has it; none either: latest/nbm.md.
 
 ROWS (--write). Source `three-way` (the average) and `nbm-alone` (N, same run and hours), all four dates = the report's morning.
 Note: run, top (the largest member), each member, and when it was read (MT). Logged where a member says 3"+ (score_forecasts.START_IN,
-the backtest's own cut) or the site already has a row today, so a storm that faded by the afternoon is not left on its morning numbers. With no average,
+the backtest's own cut) or the site already has a row today, so a storm that faded during the day is not left on its first numbers. With no average,
 the nbm-alone row is logged by itself, so the storm stays whole and the gap is counted. A run already logged today is not repeated.
 Refused with --now, and for a morning that is the day it runs (after midnight that report's rows are the evening's).
 
@@ -59,8 +59,9 @@ MEMBERS = {"N": "NBM", "H": "HRRR", "U": "Utah chart"}
 
 
 def next_report(now, clock):
-    """(report morning, start, end) of the next report whose hours have not ended."""
-    day = now.astimezone(sf.MT).date()
+    """(report morning, start, end) of the next report whose hours have not ended, from 4 am on never today's (header)."""
+    t = now.astimezone(sf.MT)
+    day = t.date() + dt.timedelta(t.time() >= sf.UPDATE_HOURS["am"][0])
     while urs.window(day, clock)[2] <= now:
         day += dt.timedelta(1)
     return (day, *urs.window(day, clock)[1:])

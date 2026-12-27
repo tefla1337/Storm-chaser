@@ -56,6 +56,8 @@ def test_stakes_take_off_what_was_there_last_evening():
     assert got == {"CO070": {"in": [1, 2], "since": None}}                  # lower than last evening: it was cleared, nothing is taken off
     got, _ = ep.stakes(rows(f"2026-12-22,copper,17:20,3,5,x,{eve},\n2026-12-22,copper,03:45,4,5,x,{five},\n"), "2026-12-22")
     assert got["CO070"]["in"] == [0, 2]                                     # never under 0
+    got, _ = ep.stakes(rows(f"2026-12-22,copper,17:20,1,2,x,m/pm@17:20,\n2026-12-22,copper,03:45,6,7,x,m/5am@03:45,\n"), "2026-12-22")
+    assert got["CO070"]["in"] == [4, 6]                                     # with a time in the labels, from the grading start on
     assert ep.stakes([], "2026-12-22") == ({}, None)
 
 

@@ -204,6 +204,16 @@ def logs(d):
         (d / "live" / name).write_text(text, encoding="utf-8")
 
 
+def test_which_update_a_saved_one_is():
+    """By the headings of its words, in either file: an update saved late, or one that dated only one of them, is still the one it is."""
+    d = folder(states=STATES)
+    logs(d)
+    of = lambda over, states="": ((d / "live/overview.md").write_text(over, encoding="utf-8"), (d / "live/states.md").write_text(states, encoding="utf-8"), su.slot(su.snapshot(d, NOW, None)))[2]  # noqa: E731
+    day = "## Overall (2026-12-23{})\nx.\n"
+    assert [of(day.format(x)) for x in ("", ", morning", ", afternoon")] == ["am", "mid", "pm"]
+    assert of("", "## Utah (2026-12-23, morning)\n### Why\nx.\n") == "mid" and of(day.format(", morning"), "## Utah (2026-12-23, afternoon)\n### Why\nx.\n") == "pm"
+
+
 def test_a_save_is_kept_and_only_its_own_draft_replaced():
     d = folder(states=STATES)
     logs(d)
