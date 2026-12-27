@@ -31,3 +31,19 @@ Old quirk, live too, not fixed here: the second tap of a double tap zooms and al
 Split or shrink the light picture upload; pack the heights of the fine squares.
 Rechecked Dec 25, 8:15 am MT on storm-maps 7f0d9ec (small cliffs back): both patches apply, seat2/sw2/pinch2/same.js pass on the new squares, all eight mountains. use.js fails 'plan comes back' and one click on the live page too.
 Rechecked Dec 25, 11:45 am MT on storm-maps a7545ab (half-meter ground, computers only): both patches apply; same.js and seat2 pass on all eight, pinch2 passes, sw2 settles (it logs a caught 'finer' error that the live page logs too), half-meter ground draws at Jackson and Alta (tests/desk.js).
+
+## Dec 27 2026: phones stop carrying the computers' close-up look
+
+The ground's drawing code holds a block for computers only (between `/*C1*/` and `/*C2*/`). Phones never ran it, but having it in the program slowed every dot of ground. `maps/index.html` now takes it out where the pointer is a finger.
+
+One picture, Chromium on a GitHub Mac with an Apple graphics chip, 660 x 810 dots, median of 48:
+
+| View | Before | After |
+|---|---|---|
+| Jackson, Tower Three Chute | 15.0 ms | 5.5 ms |
+| Highlands, Filip's Leap | 12.8 ms | 3.5 ms |
+| Alta/Snowbird, Cirque | 13.4 ms | 3.9 ms |
+
+Not timed on a real iPhone; there the drop may be smaller. Safari's engine gave no usable times.
+Looks the same: seven views on three mountains (sun, cloud, contour lines, a wind and steepness layer, the photo ground) differ from the old picture by no more than about 0.04% of color values, and two drawings by the old page differ by nearly as much.
+Undo: revert the commit.
