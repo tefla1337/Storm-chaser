@@ -33,7 +33,7 @@ def usual(times=1., day=30):
 
 
 def plain(x):
-    """A place's word without section 70's details."""
+    """A place's word without what Colorado's box adds."""
     return {k: x[k] for k in ("word", "of", "to")}
 
 
@@ -56,27 +56,66 @@ def test_the_word_and_its_share():
     assert plain(af.words(RUN_ID, both)["SMASS"]["2027-01-03"]) == {"word": "about usual", "of": 1.2, "to": "2027-01-07"}                    # the two weigh alike
 
 
-def test_the_details():
-    got = af.words(RUN_ID, usual(.7))
-    assert got["STORM"]["2027-01-04"] == {"word": "quieter", "of": .7, "to": "2027-01-07", "much": False, "usual": 9, "range": [0, 7], "held": 8, "big": 2, "any": 4}            # by hand: 4 mornings at 2.27" are 9.08"; 0 to .79 of it; .425 x .47 = .20
-    assert got["STORM"]["2027-01-03"] | {"usual": 11, "range": [0, 9], "held": 7, "big": 2, "any": 5} == got["STORM"]["2027-01-03"]                                           # 11.35"; 0 to .76; .49 x .51 = .25, which is 2 in 10
-    assert set(got["CLN"]["2027-01-04"]) == {"word", "of", "to"}                                                                                                             # Alta and Jackson were not in that test
-    assert [af.words(RUN_ID, usual(x))["CO070"]["2027-01-04"]["much"] for x in (.5, .51, 1.6)] == [True, False, False]
-    for more, lean in ((1, None), (1.3, ["2027-01-04", "2027-01-05"]), (.7, ["2027-01-06", "2027-01-07"])):
+def test_what_colorados_box_says():
+    for times, said in ((.5, "Very quiet"), (.51, "Quiet"), (.75, "Quiet"), (.76, "Around average"), (1.24, "Around average"), (1.26, "Active"), (1.49, "Active"), (1.51, "Very active")):
+        assert {af.words(RUN_ID, usual(times))[c]["2027-01-04"]["say"] for c in af.MORNING} == {said}, times
+    x = af.words(RUN_ID, usual(.7))["STORM"]["2027-01-04"]
+    assert x["by"] == {"European": .7, "American": .7} and len(x["why"]) == 2 and x["why"][0] == "Both ensembles are below what they usually show this far out: each has about three quarters of its usual snow."
+    assert set(af.words(RUN_ID, usual(.7))["CLN"]["2027-01-04"]) == {"word", "of", "to"}                                                                                      # Alta and Jackson keep their inches
+    split = {"European": usual(1.6)["European"], "American": usual(.6)["American"]}
+    x = af.words(RUN_ID, split)["SMASS"]["2027-01-03"]
+    assert x["say"] == "Around average" and x["why"][0] == "The two ensembles disagree this far out: the European has about half again its usual snow, the American about two thirds. The word is the middle of the two."
+    x = af.words(RUN_ID, {"European": usual()["European"], "American": usual(1.2)["American"]})["SMASS"]["2027-01-03"]
+    assert x["why"][0] == "This far out, the European has about its usual snow, the American about a quarter more."
+    assert af.words(RUN_ID, usual())["SMASS"]["2027-01-03"]["why"][0] == "Both ensembles are close to what they usually show this far out."
+    assert all(not af.short(af.share(v / 100)).endswith((" of", " than", "about", " its", " snow")) for v in range(0, 400))
+
+
+def test_early_or_late():
+    for more, end in ((1, "."), (1.3, ". The snow leans early, toward January 4 and 5."), (.7, ". The snow leans late, toward January 6 and 7.")):
         by = usual()
         for v in by.values():                                                    # the 11th and 12th morning at `more` times their usual, the 13th and 14th at what is left of 2
             x = v["STORM"]
             x["11"], x["13"] = more * (x["11"] - x["13"]) + (2 - more) * x["13"], (2 - more) * x["13"]
-        assert af.words(RUN_ID, by)["STORM"]["2027-01-04"].get("lean") == lean, more
+        assert af.words(RUN_ID, by)["STORM"]["2027-01-04"]["why"][0].split("this far out")[1].split("usual")[-1].endswith(end) and ("leans" in af.words(RUN_ID, by)["STORM"]["2027-01-04"]["why"][0]) == (more != 1), more
     old = {n: {c: {m: x for m, x in v.items() if m in ("10", "11")} for c, v in p.items()} for n, p in usual().items()}
-    assert "lean" not in af.words(RUN_ID, old)["STORM"]["2027-01-04"] and af.words(RUN_ID, old)["STORM"]["2027-01-04"]["any"] == 4
-    assert all("range" in x for d in ("2026-11-24", "2027-03-23") for x in af.words(d + "T00:00Z", usual())["SMASS"].values())                                               # both ends of the season
+    assert "leans" not in af.words(RUN_ID, old)["STORM"]["2027-01-04"]["why"][0]                                                                                              # a run held from before the late part was kept
+    assert af.days(dt.date(2027, 1, 31), dt.date(2027, 2, 1)) == "January 31 and February 1" and af.days(dt.date(2027, 1, 5), dt.date(2027, 1, 7)) == "January 5 to 7"
 
 
-def test_they_are_the_tested_details():
+def test_the_run_before():
+    tail = lambda now, was: af.words(RUN_ID, usual(now), usual(was, 29))["CO070"]["2027-01-04"]["why"][0].split("The run a day earlier ")[1]  # noqa: E731
+    assert tail(.7, .7) == "said quiet for these days too." and tail(.7, .4) == "said very quiet for these days." and tail(.7, 1) == "said around average for these days, so this is a change."
+    assert "earlier" not in af.words(RUN_ID, usual(.7))["CO070"]["2027-01-04"]["why"][0]
+    assert "earlier" not in af.words("2026-11-24T00:00Z", usual(day=0), usual(day=0))["CO070"]["2026-12-05"]["why"][0]                                                         # no usual the day before the first
+
+
+def heights(eu=5, ai=5, low=146, clear=True, days=range(1, 16)):
+    """compare.json: the same pattern on every day at 5 pm (00z)."""
+    return {"days": [{"t": am.iso(RUN + dt.timedelta(days=k)), "west": [eu, ai], "low": [low, low], "clear": clear} for k in days]}
+
+
+def test_the_pattern():
+    at = (dt.date(2027, 1, 4), dt.date(2027, 1, 7))
+    p = lambda now="quiet", **k: af.pattern(heights(**k), now, at)  # noqa: E731
+    assert p() == "The trough, the dip in the jet stream that carries storms, sits about 1,100 miles off the West Coast, too far out to send Colorado much. Pressure over the West is about usual. The European AI ensemble has nearly the same pattern."
+    assert "send Colorado much" not in p("active") and p("very active", low=112).startswith("The trough, the dip in the jet stream that carries storms, sits over the West, upstream of Colorado, where it can send storms in. ")
+    assert [w in p(low=x) for w, x in (("near the West Coast.", 125), ("over the Rockies.", 105), ("east of Colorado, already past it.", 99))] == [True] * 3 and p(low=None, eu=40, ai=40).startswith("No clear trough") and "there is higher than usual" in p(low=None, eu=40, ai=40)
+    assert p(ai=-50).endswith("brings lower pressure into the West, a sign pointing the other way.") and p("very active", ai=-50).endswith(", which backs this up.") and p("around average", ai=-50).endswith(", which leans toward more snow.")
+    assert p(ai=50).endswith("keeps higher pressure over the West, which backs this up.") and p("around average", ai=50).endswith(", which leans toward less snow.") and p(ai=-50, clear=False).endswith("nearly the same pattern.")
+    assert p(days=range(1, 14)) and p(days=range(1, 13)) is None                                                  # a run that ends a day short still tells; two days short doesn't
+    one = heights()
+    one["days"][9]["west"] = [900, 900]                                                                          # 5 pm on Jan 2 is in the report of the 3rd, before the stretch
+    assert af.pattern(one, "quiet", at) == p()
+    x = af.words(RUN_ID, usual(.7), None, heights())["STORM"]["2027-01-04"]["why"]
+    assert len(x) == 3 and x[1] == p()
+
+
+def test_the_details_are_the_tested_ones():
     import far_detail as fd
-    assert (fd.MUCH["quieter"], fd.LEAN) == (af.MUCH, af.LEAN) and [(str(a[0]), a[1] + 1, b[0], b[-1]) for a, b in fd.SPANS.values()] == [(m, int(m) + 2, int(m) + 2, af.LAST) for m in af.DETAIL["from"]]
-    assert set(af.DETAIL["usual"]) == set(fd.HOME) and all(len(v) == 13 for v in af.DETAIL["usual"].values()) and all(set(x["any"]) == set(fd.HOME) and all(set(x[k]) == set(fd.WORDS) for k in ("step", "half", "held")) for x in af.DETAIL["from"].values())
+    assert (fd.MUCH, fd.LEAN) == (af.MUCH, af.LEAN) and [(a[0], a[1] + 1, b[0], b[-1]) for a, b in fd.SPANS.values()] == [(m, m + 2, m + 2, af.LAST) for m in af.FIRST]
+    assert set(af.FELL) == {af.say(v / 100) for v in range(0, 300)} and set(af.BEAT) == {v.split()[-1] for v in af.FELL}
+    assert af.meant("quiet") == 'In six past winters the five Colorado mountains got about two thirds of their usual snow after "quiet" this far out. Counting the very quiet runs too, it beat the usual about 1 time in 6.'
 
 
 def test_no_word_outside_the_tested_dates():
@@ -177,6 +216,10 @@ def test_what_it_keeps():
         assert len(bad) == 1 and bad[0].startswith("American: ") and j["run"] == RUN_ID                              # the last run both have
         bad, j, _ = run_far(site, {eu: RUN, us: RUN}, now=RUN + dt.timedelta(days=2, hours=1))
         assert j["run"] is None and j["places"] == {} and j["last"] is None                                          # and none when that is over two days old
+        (site / "data" / "compare.json").write_text(json.dumps(heights()))
+        bad, j, _ = run_far(site, {eu: next_day, us: next_day}, now=RUN + dt.timedelta(days=2, hours=1))
+        why = j["places"]["STORM"]["2027-01-05"]["why"]
+        assert j["run"] == am.iso(next_day) and RUN_ID in j["held"]["European"] and "The run a day earlier said " in why[0] and why[1].startswith("The trough")     # the run before is still set beside it, and the pattern read
 
 
 if __name__ == "__main__":

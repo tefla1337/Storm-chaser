@@ -2,7 +2,7 @@
 """One word for the mornings past the end of NBM, for the new app: "snowier" than usual, "about usual" or "quieter" than usual, at the five Colorado mountains and at Alta and Jackson.
 
 `python3 pipeline/app_far.py SITE` writes SITE/data/far-words.json, which is also its own memory. Needs numpy. Asks Open-Meteo for ten series when a 00z run is new, nothing otherwise.
-{"made", "run": Colorado's, "last": the 14th report morning after its date, "chart": Alta's and Jackson's run, "places": {code: {first morning: {"word", "of", "to": the last morning it covers}}}, "morning": {code: inches}, "held": {ensemble: {run: {code: {first morning: inches}}}}}
+{"made", "run": Colorado's, "last": the 14th report morning after its date, "chart": Alta's and Jackson's run, "places": {code: {first morning: {"word", "of", "to": the last morning it covers, and in Colorado "say", "by", "why"}}}, "morning": {code: inches}, "held": {ensemble: {run: {code: {first morning: inches}}}}}
 
 THE WORD is the one tested in research/PLAN.md sections 67 (Colorado) and 69 (Alta, Jackson); findings: research/backtest.md, "Colorado past the end of NBM in words" and "Alta and Jackson ten to fourteen mornings out". Each ensemble's average snow
 from the 10th or 11th report morning to the 14th (no factor), over what the same ensemble usually shows there on that date (far_usual.json, from `usual` in research/far_words.py and far_utah_wyoming.py), then the average of the two. "of" is that share.
@@ -10,10 +10,11 @@ The page takes the word that starts on its first morning without NBM. In Colorad
 "morning" is what a winter morning brings in Colorado on average, six winters of the resort's own reports.
 THE SNOW. In Colorado: water in the one cell Open-Meteo answers with, times Utah's snow ratio at the resort's stake. Alta and Jackson: the 15-day chart's own members (radar.json, app_radar.py) with the water factor taken out again, so the word stands on the snow under it.
 Those two have their own run, the newest 00z in the chart from both ensembles; for a few hours its European can be our own early read (app_radar.py, EARLY), about 6% high at Alta on the one day checked, which moves the share by about 0.03. Alta's usual holds the chart's 10% off (app_radar.TRIM): if that changes, make far_usual.json again.
-THE DETAILS, Colorado only (section 70; findings: "More than one word in Colorado's box past the end of NBM"), from far_detail.json, made by research/far_detail.py `app` from the page of the one read against the resorts' reports:
-"much": true at half the models' usual or less, "much quieter". "range": the inches, whole, that the middle half of past stretches after that word come to here, the five mountains' shares of usual times "usual", this one's for these dates; "held": how many in ten fell
-inside it. "big" and "any": in ten, how often such a stretch had a morning of 6" or more, after that word and any time. "lean": the first and last morning of the half it leans toward (the early two, or the rest), only when it does. After "much quieter" the range and the
-odds are those of any "quieter", so likely high.
+WHAT COLORADO'S BOX SAYS (Aybars, Dec 27 2026: no inches, "just keeping it descriptive", and a tap that explains the signals). "say": Active, Around average or Quiet for the three words, with Very in front at half as much again as the ensembles' usual, or at half of it.
+"by": each ensemble's own share. "why": what the tap opens, whole sentences in up to three paragraphs, made here from what is at hand and nothing else:
+1. each ensemble against its usual; early or late, when one part stands out against its own usual (section 70); what the run before said of the same days.
+2. compare.json (app_maps.py, days after 5 pm): where the trough sits, the longitude with the lowest 500 mb heights against usual, how heights over the West compare with usual, and whether the European AI ensemble has it otherwise. It describes; no past winters were read for it.
+3. what fell at the five mountains after that word, FELL. "Very quiet" and early or late passed section 70's readings. "Very active" was not read there, six winters being too few to tell it from "Active": its number is printed beside (1.22 times as much, 1.07 to 1.38) and a rule of its own never set.
 LIMITS. The 00z runs only, as tested, with a run date from Nov 24 to Mar 23 (Mar 22 in a leap winter): no word outside. The test was on mornings 10 to 14 together; from the 11th on is the same word on one morning less, and at Alta and Jackson it held as well. It says nothing on which morning or how many inches.
 Report mornings end at 5 am here; the test had Alta's at 4 am and Jackson's at 11 am (the same word on 97% of past runs).
 A word moves with a model's own level: when a new version of either ensemble goes live, set its snow over the other's against the last winters' first (section 67).
@@ -34,8 +35,15 @@ SNOWIER, QUIETER = 1.25, .75                                                    
 FIRST, LAST = (10, 11), 14                                                        # report mornings after the run's date; NBM ends on the 10th or the 11th
 REPORT = 12                                                                       # UTC hour of the 5 am report (MST)
 KEEP = dt.timedelta(days=2)                                                       # an older run says nothing any more
-USUAL, DETAIL = (json.loads((pathlib.Path(__file__).resolve().parent / f"far_{x}.json").read_text()) for x in ("usual", "detail"))
-MUCH, LEAN = .5, .4                                                               # far_detail.py's
+BEFORE = dt.timedelta(days=3)                                                     # but the one before is kept to set beside it
+USUAL = json.loads((pathlib.Path(__file__).resolve().parent / "far_usual.json").read_text())
+MUCH, LEAN = {"snowier": 1.5, "quieter": .5}, .4                                  # far_detail.py's
+SAY = {"snowier": "active", "about usual": "around average", "quieter": "quiet"}
+FELL = {"very quiet": .28, "quiet": .63, "around average": 1.01, "active": 1.30, "very active": 1.73}    # of the usual, mornings 11 to 14 (10 to 14 for the middle one): research-data colorado-chart/detail.md, "How much", and words.md
+BEAT = {"quiet": "about 1 time in 6", "average": "about 4 times in 10", "active": "about 2 times in 3"}      # more than the usual fell, words.md: 17, 42, 66%
+SHARES = ((.13, "almost none of"), (.29, "about a quarter of"), (.42, "about a third of"), (.58, "about half"), (.7, "about two thirds of"), (.87, "about three quarters of"), (1.13, "about"),
+          (1.29, "about a quarter more than"), (1.42, "about a third more than"), (1.62, "about half again"), (1.87, "about three quarters more than"), (2.3, "about twice"))
+COAST, MILES = 124.4, 50.6                                                        # degrees west and miles to a degree at 43 N, Oregon's coast
 
 
 def left(fell):
@@ -67,35 +75,92 @@ def word(of):
     return "snowier" if of >= SNOWIER else "quieter" if of <= QUIETER else "about usual"
 
 
-def near(x):
-    return int(x + .5)
+def share(x, whose="its"):
+    return next((t for top, t in SHARES if x < top), "more than twice") + f" {whose} usual snow"
 
 
-def detail(d, c, m, say, of, by, k):
-    """What else the box can say of the stretch from morning m on (section 70). by: as words(); k: days since Nov 24."""
-    n, u, late = DETAIL["from"][str(m)], DETAIL["usual"][c], str(m + 2)
-    at = lambda j: min(max(((d - dt.date(d.year - (d.month < 7), 12, 1)).days + j) / 10, 0), 11.999)  # noqa: E731  the table goes from Dec 1 by ten days to Mar 31
-    usual = sum(u[int(x)] + x % 1 * (u[int(x) + 1] - u[int(x)]) for x in map(at, range(m, LAST + 1)))
-    out = {"much": of <= MUCH, "usual": near(usual), "range": [near(x * usual) for x in n["half"][say]], "held": near(10 * n["held"][say]), "big": near(10 * n["any"][c] * n["step"][say]), "any": near(10 * n["any"][c])}
-    if all(late in v[c] for v in by.values()):                                    # a run held from before this was added has no late part
-        lean = sum((v[c][str(m)] - v[c][late]) / (USUAL[f][c][str(m)][k] - USUAL[f][c][late][k]) - v[c][late] / USUAL[f][c][late][k] for f, v in by.items()) / len(by)
-        if abs(lean) >= LEAN:
-            out["lean"] = [(d + dt.timedelta(days=j)).isoformat() for j in ((m, m + 1) if lean > 0 else (m + 2, LAST))]
-    return out
+def short(t):
+    """The second of two shares, with nothing hanging: "about half", "a quarter more", "about its usual"."""
+    for end in (" of its usual snow", " than its usual snow", " its usual snow"):
+        if t.endswith(end) and t != "about" + end:
+            return t[:-len(end)]
+    return t.removesuffix(" snow")
 
 
-def words(run, by):
-    """{place: {first morning: its word and share}}. by: {ensemble: {place: {first morning: inches}}}."""
+def say(of):
+    w = word(of)
+    return ("very " if w == "snowier" and of >= MUCH[w] or w == "quieter" and of <= MUCH[w] else "") + SAY[w]
+
+
+def days(a, b):
+    return f"{a:%B} {a.day} {'and' if (b - a).days == 1 else 'to'} {b.day if a.month == b.month else f'{b:%B} {b.day}'}"
+
+
+def signals(each, lean, was, now, dates):
+    """The first paragraph. each: {ensemble: its share}; lean: early's share less late's, or None; was: the word of the run before for these days, or None; dates: (first, last)."""
+    eu, us = (each[n] for n in ("European", "American"))
+    side = [(x >= 1.13) - (x < .87) for x in (eu, us)]
+    both = f"each has {share(eu)}" if share(eu) == share(us) else f"the European has {share(eu)}, the American {short(share(us))}"
+    out = ["Both ensembles are close to what they usually show this far out." if side == [0, 0] else f"Both ensembles are {'above' if side[0] > 0 else 'below'} what they usually show this far out: {both}." if side[0] == side[1]
+           else f"The two ensembles disagree this far out: {both}. The word is the middle of the two." if side[0] == -side[1] and abs(eu - us) >= .4 else f"This far out, {both}."]
+    if lean is not None and abs(lean) >= LEAN:
+        a, b = dates
+        out.append(f"The snow leans {'early, toward ' + days(a, a + dt.timedelta(days=1)) if lean > 0 else 'late, toward ' + days(a + dt.timedelta(days=2), b)}.")
+    if was:
+        out.append(f"The run a day earlier said {was} for these days{' too' if was == now else '' if was.split()[-1] == now.split()[-1] else ', so this is a change'}.")
+    return " ".join(out)
+
+
+def pattern(j, now, dates):
+    """The second paragraph, from compare.json, or None when it doesn't reach over the stretch."""
+    a, b = dates
+    t = [d for d in j["days"] if a <= (am.when(d["t"]) + dt.timedelta(hours=REPORT - 1)).date() <= b]        # 5 pm the day before is inside a morning's report
+    if len(t) < (b - a).days:
+        return None
+    eu, ai = (sum(d["west"][i] for d in t) / len(t) for i in (0, 1))
+    west = "higher than usual" if eu >= 30 else "lower than usual" if eu <= -30 else "about usual"
+    low, now = [d["low"][0] for d in t if d["low"][0] is not None], now.split()[-1]
+    if 2 * len(low) <= len(t):
+        out = f"No clear trough, the dip in the jet stream that carries storms, sits near the West, and pressure there is {west}."
+    else:
+        x = sum(low) / len(low)
+        off = round((x - COAST) * MILES, -2)
+        at, then = ((f"about {off:,.0f} miles off the West Coast", ", too far out to send Colorado much" if now == "quiet" else "") if off >= 200 else ("near the West Coast", "") if x >= 119
+                    else ("over the West, upstream of Colorado", ", where it can send storms in" if now == "active" else "") if x >= 109 else ("over the Rockies", "") if x >= 103 else ("east of Colorado", ", already past it" if now == "quiet" else ""))
+        out = f"The trough, the dip in the jet stream that carries storms, sits {at}{then}. Pressure over the West is {west}."
+    more = 0 if abs(ai - eu) < 30 or 2 * sum(d["clear"] for d in t) < len(t) else 1 if ai < eu else -1
+    side = {"active": 1, "quiet": -1}.get(now, 0)
+    end = "" if not more else ", which leans toward more snow" if more > 0 and not side else ", which leans toward less snow" if not side else ", which backs this up" if more == side else ", a sign pointing the other way"
+    return f"{out} The European AI ensemble {('has nearly the same pattern', 'brings lower pressure into the West', 'keeps higher pressure over the West')[more]}{end}."
+
+
+def meant(now):
+    w = now.split()[-1]
+    also = "" if w == "average" else f"Counting the {'plain' if now != w else 'very'} {w} runs too, "
+    return f'In six past winters the five Colorado mountains got {share(FELL[now], "their")} after "{now}" this far out. {also + "it" if also else "It"} beat the usual {BEAT[w]}.'
+
+
+def words(run, by, was=None, look=None):
+    """{place: {first morning: its word and share}}. by: {ensemble: {place: {first morning: inches}}}; was: the same of the 00z run a day before, when it is held; look: compare.json."""
     d = am.when(run).date()
     k = (d - dt.date(d.year - (d.month < 7), 10, 1)).days - 54                    # days since Nov 24, as in far_usual.json
     if not 0 <= k < 120:
         return {}
-    out, day = {}, lambda m: (d + dt.timedelta(days=m)).isoformat()
+    out, day = {}, lambda m: d + dt.timedelta(days=m)
     for c in next(iter(by.values())):
         out[c] = {}
         for m in FIRST:
-            of = sum(by[n][c][str(m)] / USUAL[n][c][str(m)][k] for n in by) / len(by)
-            out[c][day(m)] = {"word": word(of), "of": round(of, 2), "to": day(LAST)} | (detail(d, c, m, word(of), of, by, k) if c in DETAIL["usual"] else {})
+            each = {n: by[n][c][str(m)] / USUAL[n][c][str(m)][k] for n in by}
+            of = sum(each.values()) / len(each)
+            x = out[c][day(m).isoformat()] = {"word": word(of), "of": round(of, 2), "to": day(LAST).isoformat()}
+            if c not in MORNING:
+                continue
+            now, late, dates, lean, before = say(of), str(m + 2), (day(m), day(LAST)), None, None
+            if all(late in v[c] for v in by.values()):                            # a run held from before this was added has no late part
+                lean = sum((v[c][str(m)] - v[c][late]) / (USUAL[n][c][str(m)][k] - USUAL[n][c][late][k]) - v[c][late] / USUAL[n][c][late][k] for n, v in by.items()) / len(by)
+            if was and k and all(str(m + 1) in v[c] for v in was.values()):
+                before = say(sum(v[c][str(m + 1)] / USUAL[n][c][str(m + 1)][k - 1] for n, v in was.items()) / len(was))
+            x |= {"say": now.capitalize(), "by": {n: round(v, 2) for n, v in each.items()}, "why": [t for t in (signals(each, lean, before, now, dates), look and pattern(look, now, dates), meant(now)) if t]}
     return out
 
 
@@ -107,6 +172,10 @@ def far(site, now):
     except (OSError, ValueError, KeyError):
         held = {}
     try:
+        look = json.loads((site / "data" / "compare.json").read_text())
+    except (OSError, ValueError):
+        look = None                                                               # the box then says nothing of the pattern
+    try:
         theirs, by = chart(site, now)
         two = words(theirs, by) if theirs else {}
     except (OSError, ValueError, KeyError, IndexError) as e:
@@ -114,10 +183,11 @@ def far(site, now):
         bad.append(f"Alta and Jackson, from radar.json: {type(e).__name__}: {e}"[:200])
 
     def save():
-        kept = {n: {r: v for r, v in sorted(by.items(), reverse=True) if now - am.when(r) <= KEEP} for n, by in held.items()}
+        kept = {n: {r: v for r, v in sorted(by.items(), reverse=True) if now - am.when(r) <= BEFORE} for n, by in held.items()}
         both = set.intersection(*(set(kept.get(n, {})) for n in MODELS.values()))     # the newest run both ensembles have
-        run = max(both) if both else None
-        places = words(run, {n: kept[n][run] for n in MODELS.values()}) if run else {}
+        run = max((r for r in both if now - am.when(r) <= KEEP), default=None)
+        was = run and am.iso(am.when(run) - dt.timedelta(days=1))
+        places = words(run, *({n: kept[n][r] for n in MODELS.values()} if r in both else None for r in (run, was)), look) if run else {}
         out = {"made": am.iso(now), "run": run, "last": (am.when(run).date() + dt.timedelta(days=LAST)).isoformat() if run else None, "chart": theirs, "places": places | two, "morning": MORNING, "held": kept}
         f.write_text(json.dumps(out, separators=(",", ":")))
     save()

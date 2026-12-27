@@ -136,8 +136,6 @@ fc0, have0 = world(0)
 check(set(f.readings(f.cases(f.say(fc0), have0, 6.), 300)[1].values()) == {"Not shown"}, "and forecasts that know only the average get none")
 p = f.page(fc, have, "inches of snow")
 check("**Say the odds.**" in p and "nan" not in p and p.count("For the app") == 2 and p.count("is left out") == 1 and p.count("Points the same way") == 1 and "| Steamboat | " in p, "the page prints")
-a = f.app(p)
-check(list(a["from"]) == ["10", "11"] and all(f"{c} {a['from'][m]['any'][c]:.3f}" in p for m in a["from"] for c in f.HOME) and all(f"{x[0]:.2f} to {x[1]:.2f} ({w})" in p for m in a["from"].values() for w, x in m["half"].items()) and all(len(v) == 13 for v in a["usual"].values()), "and the app's numbers are read off it")
 q = f.page(fc, have, "inches of water", words=False)
 check(not any(w in q for w in ("Say ", "Not shown", "Worth", "Runs off", "left out", "same way", "For the app", "by date")), "and says no word at the gauges")
 
