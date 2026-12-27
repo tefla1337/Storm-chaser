@@ -700,6 +700,9 @@ html.on-map #main { padding: 0; margin: 0; max-width: none; }
 .a-mode [aria-pressed="true"], .seg3 [aria-pressed="true"] { background: light-dark(var(--head), #e8f1ee); color: light-dark(#fff, #13211d); }
 .a-map { grid-area: 1 / 1 / 3 / 2; position: relative; overflow: hidden; background: #5b8fd0; }
 .a-map > :is(iframe, .poster) { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+/* the color key and buttons get a strip of their own: over the map they hid the names of the bases, which sit at its foot */
+.a-map > iframe:not(.poster) { height: calc(100% - 76px); }
+.a-map:has(> iframe) { background: var(--panel); }
 .a-map .poster { object-fit: cover; transition: opacity .9s; pointer-events: none; filter: saturate(.85); }
 .a-map iframe:focus-visible { outline: 3px solid var(--hot); outline-offset: -3px; }
 .atlas.live .poster { opacity: 0; }
@@ -711,9 +714,9 @@ html.on-map #main { padding: 0; margin: 0; max-width: none; }
 .a-key span { display: inline-flex; align-items: center; gap: 7px; }
 .a-key i { width: 16px; height: 16px; border-radius: 3px; }
 .grp > .all { margin: 0 0 6px; }
-@media (min-width: 820px) and (max-width: 1240px) { .a-key { bottom: 72px; } }
+@media (min-width: 820px) and (max-width: 1240px) { .a-key { bottom: 9px; max-width: calc(100% - 372px); } }
 .a-see { position: absolute; right: 16px; bottom: 16px; display: flex; gap: 4px; }
-.a-see button { min-height: 44px; min-width: 44px; padding: 4px 13px; border: 0; border-radius: 4px; background: #12282be6; color: #fff; font-size: 16px; font-weight: 600; }
+.a-see button { min-height: 44px; min-width: 44px; padding: 4px 13px; border: 1px solid #ffffff2e; border-radius: 4px; background: #12282b; color: #fff; font-size: 16px; font-weight: 600; }
 .a-see .z { font-size: 24px; }
 .atlas:not(.live) .a-see { display: none; }
 .a-side { grid-area: 2 / 2; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 4px 20px 28px; border-left: 1px solid var(--line); }
