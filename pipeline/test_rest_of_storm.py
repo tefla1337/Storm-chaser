@@ -118,8 +118,8 @@ def test_what_is_left_split_into_two_rows_loses_no_morning():
     call, two = row(23, 25, 29, 12), row(26, 27, 27, 3) + row(26, 28, 29, 7)
     want = [(25, 29, 12, (27, 27, 3)), (28, 29, 7, None)]
     part = lambda k: k.get("part") and (k["part"]["first"][-2:], k["part"]["ml"])  # noqa: E731
-    for rows in (two, row(26, 28, 29, 7) + row(26, 27, 27, 3), row(26, 27, 29, 9, at="am@10:15") + row(26, 27, 27, 3, at="pm@17:15") + row(26, 28, 29, 7, at="pm@17:15"),
-                 row(26, 27, 27, 5, at="am@10:15") + row(26, 28, 29, 7, at="am@10:15") + row(26, 27, 27, 3, at="pm@17:15")):
+    for rows in (two, row(26, 28, 29, 7) + row(26, 27, 27, 3), row(26, 27, 29, 9, at="mid@10:15") + row(26, 27, 27, 3, at="pm@17:15") + row(26, 28, 29, 7, at="pm@17:15"),
+                 row(26, 27, 27, 5, at="mid@10:15") + row(26, 28, 29, 7, at="mid@10:15") + row(26, 27, 27, 3, at="pm@17:15")):
         k = cards(call + rows, FELL, 26)
         assert short(k) == want and [part(x) for x in k] == [None, ("25", 12)], (rows, short(k))
     assert short(cards(call + two + row(27, 31, 32, 4), FELL, 27)) == want[:1] + [(28, 29, 7, None), (31, 1, 4, None)], "nor before the next update's rows are in"
@@ -137,6 +137,26 @@ def test_yesterdays_row_is_never_what_is_still_to_come():
     assert short(k) == [(25, 29, 12, None)] and k[0]["left"]["got"] == 18
     assert short(cards(rows, FELL, 28)) == [(25, 29, 12, None)], "past, and its report never came"
     assert short(cards(CALL + REST, {**FELL, 27: 4}, 27)) == [(25, 27, 10, None)], "over"
+
+
+def test_the_overnight_update_keeps_yesterday_afternoons_number():
+    """It logs new rows for other storms, none for this one, and this morning's report isn't in: what is left stands as yesterday afternoon had it."""
+    call, was = row(23, 25, 29, 12), row(26, 27, 29, 6, at="morning") + row(26, 27, 29, 8, at="afternoon")
+    new = row(27, 31, 32, 4) + row(27, 29, 30, 5, site="CLN")
+    for at in ("", "@"):                                                             # before the grading start, and from it, when rows have a time
+        t = lambda rows: rows if not at else rows.replace("/scan", "/am@04:55").replace("/morning", "/mid@09:50").replace("/afternoon", "/pm@17:20")  # noqa: E731
+        old, k = cards(t(call + was), FELL, 26), cards(t(call + was + new), FELL, 27)
+        assert short(old) == [(25, 29, 12, (27, 29, 8))] and short(k) == short(old) + [(31, 1, 4, None)], short(k)
+        assert k[0]["rest"]["issued"] == "2026-12-26" and sum(x["in"] for x in k[0]["rest"]["split"]) == 8 and k[0]["left"] is None
+        assert [x["site"] for x in su.changes({"calls": {"JHRV": old}, "decisions": {}}, {"JHRV": k[:1]}, {}, D(27))["numbers"]] == [], "and nothing is said to have moved"
+        two = row(26, 27, 27, 3, at="afternoon") + row(26, 28, 29, 7, at="afternoon")
+        assert short(cards(t(call + two + new), FELL, 27)) == [(25, 29, 12, (27, 27, 3)), (28, 29, 7, None), (31, 1, 4, None)], "the same in two rows"
+        grew = row(26, 27, 30, 9, at="afternoon") + row(26, 30, 30, 2, at="afternoon")
+        k = cards(t(call + grew + new), FELL, 27)
+        assert short(k) == [(25, 29, 12, (27, 30, 9)), (31, 1, 4, None)] and [x["ml"] for x in k[0]["added"]] == [2], "one that grew, its added part too"
+        k = cards(t(call + was + new + row(27, 28, 29, 5, at="morning") + row(27, 28, 29, 4, at="afternoon")), {**FELL, 27: 3}, 27)
+        assert short(k) == [(25, 29, 12, (28, 29, 4)), (31, 1, 4, None)], "then the morning's, then the afternoon's"
+    assert short(cards(call + was + new + row(27, 28, 29, 5, at="morning"), {**FELL, 27: 3}, 27)) == [(25, 29, 12, (28, 29, 5)), (31, 1, 4, None)]
 
 
 def test_a_split_under_way_keeps_its_shares():
@@ -176,7 +196,7 @@ def graded(rows, start=None):
 def test_the_call_stays_the_graded_one():
     snow, water, stands = graded(CALL + REST)
     assert snow == water == stands == [(25, 27, 10)], "one morning left"
-    call, am, pm = row(23, 25, 29, 12, at="am@10:15"), lambda n, ml: row(n, n + 1, 29, ml, at="am@10:15"), lambda n, ml: row(n, n + 1, 29, ml, at="pm@17:30")
+    call, am, pm = row(23, 25, 29, 12, at="mid@10:15"), lambda n, ml: row(n, n + 1, 29, ml, at="mid@10:15"), lambda n, ml: row(n, n + 1, 29, ml, at="pm@17:30")
     every = call + am(25, 9) + pm(25, 8) + am(26, 6) + pm(26, 7) + am(27, 4) + pm(27, 3) + am(28, 1) + pm(28, 0.5)
     assert graded(every) == ([(25, 29, 12)],) * 3, "every update of a five-morning storm"
     assert graded(CALL + REST + NEXT) == ([(25, 27, 10), (31, 1, 11)],) * 3, "and the next storm its own"
@@ -199,7 +219,7 @@ def test_a_row_that_outlasts_the_call_neither_drops_it_nor_joins_it_to_the_next(
 
 def test_a_call_too_late_for_its_cutoff_leaves_the_later_row_graded():
     late = row(24, 25, 27, 10, at="chat@20:10")
-    assert graded(late + row(25, 26, 27, 6, at="am@10:15"))[2] == [(26, 27, 6)] and graded(late + row(25, 26, 27, 6))[0] == [(25, 27, 10)]
+    assert graded(late + row(25, 26, 27, 6, at="mid@10:15"))[2] == [(26, 27, 6)] and graded(late + row(25, 26, 27, 6))[0] == [(25, 27, 10)]
     assert sf.shown({"calls": {"JHRV": cards(CALL + REST, FELL, 26)}}, {"site": "JHRV", "snow_from": "2026-12-27", "snow_to": "2026-12-27"})[0] == [3], "and the app shows it"
 
 

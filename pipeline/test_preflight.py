@@ -142,7 +142,7 @@ def with_states(text, *edits, now=NOW):
 
 def test_states():
     assert with_states(STATES) == [], with_states(STATES)
-    assert with_states(STATES.replace("(2026-12-23)", "(2026-12-23, afternoon)")) == []
+    assert with_states(STATES.replace("(2026-12-23)", "(2026-12-23, afternoon)")) == [] == with_states(STATES.replace("(2026-12-23)", "(2026-12-23, morning)"))
     for words in ("**The case for:** Cold. **The case against:** Windy. **In your shoes:** wait. Decide Friday.", "**In your shoes: I'd wait.** Decide Friday."):
         assert with_states(STATES.replace("A refresh.", words)) == [], "the labels are drawn as headings, not lost"
     trip = "A refresh. Decide Friday.\n\n  I'd go. Cold.\n\n  Windy at home. Look again Sunday."
@@ -224,12 +224,12 @@ def test_a_label_the_scorer_refuses_is_named_the_day_it_is_written():
             return [x for x in run(put(run_), now=now) if "never grade" in x]
     day = dt.date(2026, 12, 23)
     assert row.startswith("2026-12-23,")
-    for label, end in (("am@10:02", "end it /scan "), ("pm@17:21", "end it /afternoon "), ("am", "end it /scan ")):
+    for label, end in (("am@10:02", "end it /scan "), ("mid@10:05", "end it /morning "), ("pm@17:21", "end it /afternoon "), ("am", "end it /scan ")):
         out = says(label)
         assert len(out) == 1 and f"{F} line {n + 1}:" in out[0] and end in out[0] and f"ends /{label} and STANDING_START" in out[0] and "is not set" in out[0], out
         assert "is 2026-12-24" in says(label, day + dt.timedelta(1))[0], "dated before the start"
         assert says(label, day) == [], "graded from the start on"
-    for good in ("scan", "afternoon", "chat@12:00"):
+    for good in ("scan", "morning", "afternoon", "chat@12:00"):
         assert says(good) == [], good
     for start in (None, day):
         assert "take the row out" in says("5am@03:50", start)[0], "no amount from the early check is ever graded"
@@ -287,6 +287,8 @@ def test_experts_and_overview():
     n, row = last(X)
     one("fields, want 24", (X, None, row + ",x\n"), n=n + 1)            # the row rules themselves: test_experts_log.py
     one("scan 'noon'", (X, None, row.replace(",afternoon,", ",noon,").replace(",morning,", ",noon,") + "\n"), n=n + 1)
+    for scan in ("overnight", "morning", "afternoon"):
+        assert not [x for x in run((X, None, re.sub(",(morning|afternoon),", f",{scan},", row) + "\n")) if "is not overnight" in x], scan
     one("Outlok", (O, "## Overall", "## Outlok"))
     one("start the brief's first paragraph in bold", (BRIEF, "**", ""))
     one("nothing under", (BRIEF, "## The big picture", "## The pattern"))

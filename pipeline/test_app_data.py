@@ -139,6 +139,26 @@ def test_a_storm_the_afternoon_moved_shows_its_new_mornings():
     assert [(c["first"], c["last"], c["ml"]) for c in got] == [("2026-12-26", "2026-12-27", 7)]
 
 
+def test_three_updates_in_one_day():
+    """The morning's row over the overnight one, the afternoon's over the morning's, a chat's with no time where it stands in the file; before the grading start and from it."""
+    cols = "issued,site,start,end,snow_from,snow_to,snow_lo,snow_ml,snow_hi,source,writer\n"
+    line = lambda a, b, ml, who: f"2026-12-22,JHRV,{a},{b},{a},{b},{ml / 2},{ml},{ml * 2},system,m/{who}\n"
+    shown = lambda *rows: [(c["first"][-2:], c["last"][-2:], c["ml"], [t.get("mid") and "mid" or t["pm"] and "pm" or "am" for t in c["trend"]])  # noqa: E731
+                           for c in ad.our_calls(temp_main(forecasts=cols + "".join(rows)), NOW.date())[1]["JHRV"]]
+    same = "2026-12-25", "2026-12-27"
+    for runs in (("scan", "morning", "afternoon"), ("am@05:05", "mid@10:05", "pm@17:30")):
+        am, mid, pm = (line(*same, ml, w) for ml, w in zip((10, 6, 8), runs))
+        assert shown(am, mid) == [("25", "27", 6, ["am", "mid"])], runs
+        assert shown(am, mid, pm) == [("25", "27", 8, ["am", "mid", "pm"])], runs
+        moved = line("2026-12-26", "2026-12-28", 7, runs[1])
+        assert [x[:3] for x in shown(am, moved)] == [("26", "28", 7)], runs
+        assert [x[:3] for x in shown(am, moved, pm)] == [("25", "27", 8)], runs
+    assert [x[:3] for x in shown(moved, am)] == [("26", "28", 7)] and [x[:3] for x in shown(am, pm, moved)] == [("25", "27", 8)]      # with times, whatever the file order
+    chat = line(*same, 5, "chat")
+    am, mid, pm = (line(*same, ml, w) for ml, w in ((10, "scan"), (6, "morning"), (8, "afternoon")))
+    assert [x[2] for x in shown(am, mid, chat)] == [5] and [x[2] for x in shown(am, chat, mid)] == [6] and [x[2] for x in shown(am, mid, chat, pm)] == [8]
+
+
 def test_experts_keep_the_newest_post_of_48_hours():
     head = "read_utc,issued_utc,author,region,url,summary\n"
     d = temp_main(experts=head
@@ -309,19 +329,20 @@ def test_an_open_trips_paragraphs_become_take():
 
 
 def test_a_saved_update_keeps_the_paragraphs():
-    d, now = temp_main(), dt.datetime(2027, 1, 4, 3, tzinfo=dt.timezone.utc)
-    for name in ("forecasts", "decisions", "timing", "reported", "experts"):
-        shutil.copy(DAY / "live" / f"{name}.csv", d / "live")
-    (d / "live/briefs/2026-12-24.md").write_text(BRIEF, encoding="utf-8")
-    (d / "live/states.md").write_text("".join(f"## {n} (2027-01-03, afternoon)\n### Ahead\n{TRIP}\n### Why\nA storm.\n" for n in ("Colorado", "Utah", "Wyoming")), encoding="utf-8")
-    u = json.loads(json.dumps(ad.su.snapshot(d, now, None)))
-    assert [len(r["take"]) for r in u["brief"]["rows"]] == [3, 3, 3], u["brief"]
-    for p in (d / "live/updates").glob("*.json"):
-        p.unlink()
-    (d / "live/updates").mkdir(exist_ok=True)
-    (d / "live/updates/2027-01-03-2000.json").write_text(json.dumps(u), encoding="utf-8")
-    page = ad.build(d, NoGit(), now, d, online=False)
-    assert page["updates"]["at"] == u["at"] and page["brief"]["rows"] == u["brief"]["rows"], "the same words, read again"
+    for end in ("", ", morning", ", afternoon"):
+        d, now = temp_main(), dt.datetime(2027, 1, 4, 3, tzinfo=dt.timezone.utc)
+        for name in ("forecasts", "decisions", "timing", "reported", "experts"):
+            shutil.copy(DAY / "live" / f"{name}.csv", d / "live")
+        (d / "live/briefs/2026-12-24.md").write_text(BRIEF, encoding="utf-8")
+        (d / "live/states.md").write_text("".join(f"## {n} (2027-01-03{end})\n### Ahead\n{TRIP}\n### Why\nA storm.\n" for n in ("Colorado", "Utah", "Wyoming")), encoding="utf-8")
+        u = json.loads(json.dumps(ad.su.snapshot(d, now, None)))
+        assert [len(r["take"]) for r in u["brief"]["rows"]] == [3, 3, 3], u["brief"]
+        for p in (d / "live/updates").glob("*.json"):
+            p.unlink()
+        (d / "live/updates").mkdir(exist_ok=True)
+        (d / "live/updates/2027-01-03-2000.json").write_text(json.dumps(u), encoding="utf-8")
+        page = ad.build(d, NoGit(), now, d, online=False)
+        assert page["updates"]["at"] == u["at"] and page["brief"]["rows"] == u["brief"]["rows"], "the same words, read again"
 
 
 def test_a_case_keeps_its_points_whole():
@@ -416,6 +437,15 @@ def test_the_newest_update_reaches_the_page():
     d = temp_main()
     (d / "live" / "overview.md").write_text("intro\n\n## Overall (2027-01-03, afternoon)\nFine.\n")
     assert ad.overview(d, dt.date(2027, 1, 3), "2027-01-03") == {"overall": "Fine.", "pm": True, "ai": None}
+    # the morning's sections, in both files; and over a day's overnight ones, the newest counts
+    (d / "live" / "overview.md").write_text("intro\n\n## Overall (2027-01-03, morning)\nFine.\n\n## Utah (2027-01-03, morning)\nSnow.\n\n## AI and regular European (2027-01-03, morning, run 2027-01-03T00:00Z)\nClose.\n")
+    assert ad.overview(d, dt.date(2027, 1, 3), "2027-01-03") == {"overall": "Fine.", "pm": False, "mid": True, "utah": "Snow.", "ai": "Close.", "aiDay": "2027-01-03", "aiRun": "2027-01-03T00:00Z"}
+    (d / "live" / "states.md").write_text("## Utah (2027-01-03, morning)\n### Ahead\n- **Thu 1/7 · Alta:** new.\n\n## Wyoming (2027-01-03)\n### Ahead\nQuiet.\n")
+    got = ad.states(d, dt.date(2027, 1, 3), "2027-01-03")
+    assert (got["utah"]["mid"], got["utah"]["ahead"], "pm" in got["utah"], "mid" in got["wyoming"], got.get("odd")) == (True, "- **Thu 1/7 · Alta:** new.", False, False, None), got
+    assert max(ad.dated(d)) == ("2027-01-03", "mid")
+    (d / "live" / "states.md").unlink()
+    (d / "live" / "overview.md").write_text("intro\n\n## Overall (2027-01-03, afternoon)\nFine.\n")
     keep = ad.sf.STANDING_START
     try:
         for start, want in ((None, None), (dt.date(2027, 1, 3), {"start": "2027-01-03", "last": ("2027-01-03", "pm")})):
@@ -545,16 +575,17 @@ def test_the_title_when_none_was_written():
 
 
 def test_the_old_words_note():
-    """app.js oldWords(), run by node with a set clock: the one-brief rule while there is no start day, then the two updates' rule, at the hours the
+    """app.js oldWords(), run by node with a set clock: the one-brief rule while there is no start day, then the three updates' rule, at the hours the
     missed-run alert uses."""
     if not shutil.which("node"):
         return
     js = (ROOT / "app" / "app.js").read_text(encoding="utf-8")
     pick = lambda a, b: js[js.index(a):js.index(b, js.index(a))]
-    cases = [("2027-01-03T19:59Z", None), ("2027-01-03T20:00Z", None),                                                     # the start day, 12:59 and 1 pm MST
-             ("2027-01-03T20:00Z", ["2027-01-03", "am"]), ("2027-01-04T02:59Z", ["2027-01-03", "am"]), ("2027-01-04T03:00Z", ["2027-01-03", "am"]),
-             ("2027-01-04T15:00Z", ["2027-01-03", "am"]), ("2027-01-04T15:00Z", ["2027-01-03", "pm"]), ("2027-01-04T20:00Z", ["2027-01-03", "pm"]),
-             ("2027-07-02T01:59Z", ["2027-07-01", "am"]), ("2027-07-02T02:00Z", ["2027-07-01", "am"])]                      # 8 pm MDT
+    cases = [("2027-01-03T13:59Z", None), ("2027-01-03T16:40Z", None),                                                     # the start day, 6:59 and 9:40 am MST
+             ("2027-01-03T16:40Z", ["2027-01-03", "am"]), ("2027-01-03T20:00Z", ["2027-01-03", "am"]), ("2027-01-03T20:00Z", ["2027-01-03", "mid"]),
+             ("2027-01-04T02:59Z", ["2027-01-03", "mid"]), ("2027-01-04T03:00Z", ["2027-01-03", "mid"]),
+             ("2027-01-04T13:59Z", ["2027-01-03", "pm"]), ("2027-01-04T15:00Z", ["2027-01-03", "pm"]), ("2027-01-04T15:00Z", ["2027-01-04", "am"]),
+             ("2027-07-02T01:59Z", ["2027-07-01", "mid"]), ("2027-07-02T02:00Z", ["2027-07-01", "mid"])]                    # 8 pm MDT
     code = (pick("  const mtDay =", "  const plus") + pick("  const plus =", "  const inch") + pick("  function oldWords()", "  function askCount") + """
       const day = (s) => new Date(s + "T12:00:00"), wd = (s) => s, md = () => "", dayName = (s) => s, Real = Date;
       let D, SET = null, OLD = null;
@@ -572,21 +603,33 @@ def test_the_old_words_note():
     """)
     (off, on, stale), saved, got = json.loads(subprocess.run(["node", "-e", code], capture_output=True, text=True, check=True).stdout)
     assert off == "" and on.startswith("These words are old."), (off, on)
-    assert stale.endswith("the morning update on 2027-01-03, about 46 hours ago."), stale
+    assert stale.endswith("the overnight update on 2027-01-03, about 51 hours ago."), stale
     assert saved == ["These words are from 2026-12-23.", "These words are from 2027-01-03.", "These words are from 2027-01-02.", ""], saved
     assert "still updating" not in "".join([stale] + saved + got)
     words = "The {} update hasn't come in. Our words, snow numbers and calls below are from {}."
-    assert got == ["", words.format("morning", "2027-01-02 "), "", "", words.format("afternoon", "the morning update on 2027-01-03, about 10 hours ago"),
-                   words.format("afternoon", "the morning update on 2027-01-03, about 22 hours ago"), "", words.format("morning", "the afternoon update on 2027-01-03, about 20 hours ago"),
+    assert got == ["", words.format("overnight", "2027-01-02 "), "", words.format("morning", "the overnight update on 2027-01-03, about 8 hours ago"), "",
+                   "", words.format("afternoon", "the morning update on 2027-01-03, about 10 hours ago"),
+                   "", words.format("overnight", "the afternoon update on 2027-01-03, about 15 hours ago"), "",
                    "", words.format("afternoon", "the morning update on 2027-07-01, about 10 hours ago")], got
     import check_freshness as cf
     keep, cf.NO_BRIEF_FROM = cf.NO_BRIEF_FROM, "2027-01-03"
     try:
         for (when, last), note in zip(cases, got):
-            text = f"## Overall ({last[0]}{', afternoon' if last[1] == 'pm' else ''})\n" if last else "intro\n"
+            text = f"## Overall ({last[0]}{dict(mid=', morning', pm=', afternoon').get(last[1], '')})\n" if last else "intro\n"
             assert bool(cf.check_updates(text, dt.datetime.fromisoformat(when.replace("Z", "+00:00")))[1]) == bool(note), (when, last)
     finally:
         cf.NO_BRIEF_FROM = keep
+
+
+def test_a_past_call_names_its_update():
+    if not shutil.which("node"):
+        return
+    js = (ROOT / "app" / "app.js").read_text(encoding="utf-8")
+    a = js.index("  function trend(k)")
+    code = "const wd = (s) => s, plus = (s) => s, esc = (s) => s, g = (n) => n, D = {};" + js[a:js.index("\n  }\n", a) + 5] + """
+      console.log(trend({ ml: 8, change: { by: 1, since: "Mon" }, trend: [{ day: "Tue", pm: false, ml: 5 }, { day: "Tue", pm: false, mid: true, ml: 6 }, { day: "Tue", pm: true, ml: 7 }] }));"""
+    out = subprocess.run(["node", "-e", code], capture_output=True, text=True, check=True).stdout
+    assert 'Tue 5", Tue morning 6", Tue pm 7"' in out, out
 
 
 def test_old_model_runs_are_named_not_shown():

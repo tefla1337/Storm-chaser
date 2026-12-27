@@ -53,7 +53,7 @@ Choices the spec leaves open (also listed in the build report, PR 58 follow-up):
   text stays in candidates.json (names are not extracted).
 - From NO_BRIEF_FROM a day is read from its saved updates, by the day of their words (`written`): one count
   per day per input, whichever of its updates name it; "nothing moved" only when every line says so. Before it the first
-  line of the brief, the morning one, was read alone, so counts from then on also hold what moved a call in the afternoon. Every
+  line of the brief, the morning one, was read alone, so counts from then on also hold what moved a call later in the day. Every
   calendar day up to yesterday is in the tally; one with no saved update, or no line in any, is named.
 - An "open lesson" for the cost cap = a case lesson in the queue or an open live lesson; unresolved anchors and
   file targets do not count.
@@ -1081,7 +1081,7 @@ def render(r):
     o.append("Counts are briefs naming the input on their \"Moved the call\" line (fixed list in the script; other "
              "names are not counted).")
     if any("update_days" in mo for mo in r["moved_the_call"]["months"]):
-        o.append(f"From {NO_BRIEF_FROM} a day is read from `live/updates/`: one count a day, its morning and afternoon "
+        o.append(f"From {NO_BRIEF_FROM} a day is read from `live/updates/`: one count a day, all its updates' "
                  "lines together. The briefs' counts hold the 10 am line only, so don't compare the two month by month.")
     o += ["", "## Tried, not passing"]
     for t in r["tried_not_passing"]:

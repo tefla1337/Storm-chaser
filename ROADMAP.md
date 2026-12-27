@@ -20,7 +20,7 @@ At 5–7 days the models are weak. The goal there is a soft plan on the radar, e
 cancel often, not a confident forecast.
 
 ## 2. Rhythm
-- **Daily scan (1–10 days out):** two written updates of the web app a day (`pipeline/SCAN.md`), with any GO or new
+- **Daily scan (1–10 days out):** three written updates of the web app a day (`pipeline/SCAN.md`), with any GO or new
   WATCH first in the message. Tier 1 heads-up at about 5–7 days, Tier 2 at about 4–5. Built on the pipeline
   (section 4).
 - **Per storm:** open a `live/` log at WATCH (4–6 days), update at COMMIT (2–3) and EXECUTE (0–1),
@@ -102,9 +102,9 @@ run: `pipeline/SCAN.md`.
    plumes, Alta numbers, lake effect), `flow` (700 hPa flow, run-to-run trend across five ensembles,
    NBM by site), `obs` (SNOTEL). No Claude usage and
    no dependence on Aybars's computer.
-2. **Daily scan:** a scheduled Claude run (about 9:35 am MT, after the expert posts) reads the lanes, the
-   expert inputs and the playbook, and writes the web app's words, numbers and calls, with a phone notification, GO or a new
-   WATCH first. A second written update follows the 12z runs as soon as they are in, about 4:35 to 5 pm, every day
+2. **Daily scan:** scheduled Claude runs read the lanes, the
+   expert inputs and the playbook: overnight once the 00z ensembles are in (about 4:35 am MT), and about 9:35 am after the expert posts. They write the web app's words, numbers and calls; the morning one sends a phone notification, GO or a new
+   WATCH first. The afternoon update follows the 12z runs as soon as they are in, about 4:35 to 5 pm, every day
    (moved from 3:15 pm Dec 13: the 12z IFS ENS and Utah plumes land ~4 pm MT).
 3. **Subscriber lane:** the same scheduled runs use the desktop app's built-in browser on Aybars's
    always-on computer, where he's signed in: OpenSnow posts and resort pages, WeatherBell multi-run

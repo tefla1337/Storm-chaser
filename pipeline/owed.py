@@ -2,7 +2,7 @@
 """Which resorts are owed a number of ours: NBM, the NWS or an ensemble family shows 3"+ for a storm there (Aybars, Dec 24 2026).
 
   python3 pipeline/owed.py [--targhee]
-Run by both updates before the rows are written (pipeline/SCAN.md, Write step 4, "Owed a number"). Prints each storm that is owed a
+Run by every update before the rows are written (pipeline/SCAN.md, Write step 4, "Owed a number"). Prints each storm that is owed a
 number, the source and its total, whether a row of ours already holds it, and what could not be read; writes the same to live/owed.json, which
 brief_check.py holds against the rows. It names what must be forecast, never how much: a source's total is no hint of ours, and 0" is
 an answer. --flow DIR and --runs DIR read checkouts instead of origin; --main DIR is the repo whose rows are read and live/owed.json written.

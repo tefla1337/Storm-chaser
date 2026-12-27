@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """What is left of each storm already falling: where our number for it starts, and the row it owes.
 
-Run by both updates once the reports are in and before the rows are written, from the repo root:
+Run by the morning and afternoon updates, once the reports are in and before the rows are written, from the repo root:
   python3 pipeline/rest_of_storm.py          writes nothing
 The storm's own call was fixed when it began and is the one graded (score_forecasts.py header, "What is left of a storm"). It says nothing about what is still
-to come once more, or less, has fallen than it had. So while mornings of it are left, each update logs an ordinary system row for those alone, and the app shows
-that row as what is still to come. For each storm of ours whose first report morning has come and whose last has not, this prints:
+to come once more, or less, has fallen than it had. So while mornings of it are left, each of those two updates logs an ordinary system row for those alone, and
+the app shows that row as what is still to come. The overnight update has no reports yet and logs none: yesterday's row stays up until this morning's is in. For each storm of ours whose first report morning has come and whose last has not, this prints:
   - the call: our last row from before the storm's first report morning, never a total logged once it was falling (one is named beside it);
   - what the scored stake has reported (live/reported.csv), any morning with no report, and the call less the reports. That last one is shown to be looked past;
   - the mornings left: tomorrow's report to the storm's last. A storm that grew keeps the end its newest row gave it. A new extra morning is yours to add;
