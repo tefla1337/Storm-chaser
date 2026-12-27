@@ -4737,7 +4737,9 @@ So a real lean is seen, and a made-up one gets through up to 4 times in 60. One 
 
 ## 72. Does the avalanche center's 2 km model help in Colorado? (rules fixed Dec 27 2026, before any of its forecasts was set beside a report or a gauge)
 **Why.** The Colorado Avalanche Information Center runs its own WRF over Colorado: 2 km, 84 hours, four times a day. Aybars has long thought it could help on Colorado days (Tier 3), which are most ski days here. HRRR stops at 48 h and the RRFS charts at 60, so for the third day out our number is
-NBM's with nothing finer beside it. **Gate:** whether that number, or the next morning's, leans on this model next winter, and whether we go on saving it. Nothing this winter: no brief, call or page quotes it.
+NBM's with nothing finer beside it. **Gate:** whether that number, or the next morning's, leans on this model next winter, and whether we go on saving it. This winter it moves no number or call. But it is read as it comes in (Aybars, Dec 27: "so we're not just ignoring it wholesale until end of season"): the updates comment on
+it, `pipeline/center_read.py` keeps a running count of its misses beside NBM's and HRRR's, and the app sets it beside HRRR and Utah's RRFS for the next morning. Seeing misses on the way costs the Apr 30 answer nothing as long as the members, mornings, averages,
+pairs and date here stay as they were fixed before the first one was seen.
 
 **Not blind to.** The 12z run of Dec 27 (dry, 0.2 to 1.1" in 84 h), read for its layout only. The center's own papers (`playbook/sources.md`): low on mornings picked because 4"+ fell, which makes any model look low; 11 mornings of 2016; an older version. `cases/colorado/colorado-2026-03-06.md`: it
 drew a snow hole over Summit and Grand counties that didn't happen. §§6, 10 and 11 on HRRR and NBM.
@@ -4766,7 +4768,10 @@ Nothing else gets a reading. Beside them, as descriptions: C against N alone; CH
 - **Its snow for each inch of its water,** beside the stake's own where the stake reports water.
 - **Wind, by day (9 am to 4 pm), hours from its 12z run the day before:** the hourly mean at A-Basin's summit (CAABT, 530 ft above its point), with the rank match and the ratio, HRRR's 80 m wind beside. Copper's top and Storm Peak stand 1,300 and 940 ft over its points, so there only the rank match.
 
-**One look, Apr 30 2027.** Before it the scorer prints counts of rows, storms and lost runs, no miss and no vote. **How likely is an answer?** §11 counted 10 Colorado storms in Nov 1 to Dec 22, at five sites with RRFS in the count, so 20 to 25 by then is hopeful, before ties and lost runs; 24 votes pass 10% of the time if it truly wins 60% of storms, 39% at 70%, 81% at 80%. So "not shown" is the likeliest answer even
+**Two early looks, Wed Feb 10 and Wed Mar 10 2027 (Aybars, Dec 27: "What about a mid season check in?"; added before any result was read).** The same days as our own calls' looks, with the updates' own notes on it since December. For each table: every row so far with what fell, each member's inches and miss, and the mean and median miss, rows and storms beside each. No vote, no P, no pass.
+They are a first impression, told to Aybars as one, and he may decide something on them ("What we expect", last paragraph). The rules, members, averages and pairs above don't change because of them, and no number of ours does. The saves go on whatever they show, unless Aybars says stop; then there is no Apr 30 read, and the record says why.
+
+**One verdict, Apr 30 2027,** on every storm since the start, the ones already looked at included. Until then the scorer prints counts of rows, storms and lost runs and, for the looks, the misses; no vote and no P. **How likely is an answer?** §11 counted 10 Colorado storms in Nov 1 to Dec 22, at five sites with RRFS in the count, so 20 to 25 by then is hopeful, before ties and lost runs; 24 votes pass 10% of the time if it truly wins 60% of storms, 39% at 70%, 81% at 80%. So "not shown" is the likeliest answer even
 to a real, modest gain.
 
 **Outcomes, each a proposal to Aybars.** *What our numbers do:*
@@ -4780,9 +4785,86 @@ to a real, modest gain.
 
 Either way the page is written so Aybars can send it to the center.
 
+**What we expect, written Dec 27 2026 from the papers and our own past tests, before any of its storms** (Aybars: "by reading the papers and available documentation we can go into this with some idea understanding and prediction for how this will perform next to our other short range models"). A guess on record, set beside the results at each look; it changes no rule above.
+
+*What it rests on.* **The center's own check** (ISSW 2016 O15.01, Tables 2 and 3; 2 km, 11 snowy days of 2016, 13 places; a test version, before 2 km went live): average miss 2.4" a day ahead, 2.2" at 48 h, 2.8" at 72 h; on places that got 4"+, 1.0" low a day ahead, 1.8" at 48 h, 4.4" at 72 h.
+Going from 4 to 2 km changed the average miss by 0.1" at most over all the places (0.3" where 4"+ fell), but caught a canyon's snow the 4 km run missed, and a 101 mph gust near Breckenridge against 84 (measured 97). It turns water into snow at 15:1 when cold, whatever the storm. It runs inside its own 6 km grid; the papers don't name the model that feeds it or say it takes in radar.
+**HRRR in Colorado:** NOAA scientists found its winter water 25 to 30% under the snow gauges at 6 to 24 h (Bytheway et al. 2024, two winters); but at our four I-70 gauges this fall it ran 1.7 times the gauges and RRFS 1.55 (§18). **Grid size:** past about 6 km, finer grids add little to Colorado's water (Ikeda et al. 2010, Rasmussen et al. 2011, as cited by later papers).
+**Ours:** the morning before, HRRR's typical miss was 2.2" and NBM's 1.9" on days either said 3"+, and adding HRRR to NBM was "Not shown" to help in Colorado, best at Steamboat (§10).
+
+| | We expect | How sure |
+|---|---|---|
+| **Next morning, inches** | About level with HRRR and a little behind NBM. Averaged with NBM, no better a partner than HRRR, which takes in radar and is NOAA's own work of many people (in the app HRRR's run is also the newer one; in this table both are the 12z) | Fairly: 2 in 3 that its average miss is above NBM's; 1 in 10 that pair 2 passes for CN |
+| **Third day out, inches** | Its best chance to help, because nothing else this fine reaches there. It will still be wrong when the storm's track is wrong, which a fine grid can't mend, so averaging with NBM helps a little | 3 in 5 that CN's average miss is under N's; 1 in 6 that pair 1 passes for CN |
+| **Cold, light-snow days** | Low, since its snow never gets lighter than 15:1: right on water, short on inches | Likely |
+| **Warm, dense days** | High, for the same reason turned around: 15:1 until near freezing | Likely |
+| **Steamboat's summit** | Low against the stake, whose top is about 1,000 ft above its point | Likely |
+| **Water at Copper and A-Basin** | More than the gauges catch, as HRRR's and RRFS's | More likely than not |
+| **Which mountain gets it, in weak flow against the terrain** | Better than NBM at telling neighbors apart. Our own guess: its author expected 2 km to beat his 4 km most there, never tested it, and said nothing of NBM | A guess |
+| **Wind on the ridges** | Its strongest suit in the paper; direction as good as HRRR's, and too strong at A-Basin's summit as HRRR is | A guess |
+
+**What is worth putting to Aybars at the Mar 10 look:** with 8 or more storms, an average miss on the third day clearly under NBM's (use it sooner, as a trial?) or twice NBM's (stop?). Nothing follows from a look by itself; he decides, and the Apr 30 verdict grades the models' own numbers either way.
+
 **Weak spots.** One winter, three stakes that share storms. C's hourly snow is rounded to 0.1" and its run total mends the sum, not the hour. Its points sit below the stakes at Steamboat (990 ft) and Copper (530 ft) and above A-Basin's (430 ft), so a miss may be the height, not the model. The hour a row covers isn't stated
 on the page; the hour ending then is assumed. The center may change the model without notice: the page has no version. If it does and says so, storms before and after are shown apart.
-**Built in** `pipeline/caic_save.py` (the save; reads no report). The scorer is written on invented data and reviewed by Apr 15 (`TODO.md`).
+**Built in** `pipeline/caic_save.py` (the save; reads no report). The scorer is written on invented data and reviewed by Feb 9 (`TODO.md`).
+
+## 73. Do past storms that looked alike, or where a storm's center goes by, bring our own start at Alta closer? (rules fixed Dec 27 2026, before any of our starts here was set beside a report)
+**Why.** Two leads say an Alta storm's snow can be told better four days out. §60: the ten past storms that looked most alike beat all storms that size on inches. §61, found after its reading: storms centered at 39N or farther north brought 5 to 8" less than storms that size. Both were measured against the raw size of the storm in one model. Our own start knows more: the temperature, the wind, the corrections. Nobody has asked whether either lead still tells us something our own number doesn't. Size four days out is what decides a chase.
+**Gate:** the most likely number at Alta for a storm 4 to 7 mornings out. **Next use:** any storm after New Year's; the logged New Year's calls stay. Nothing changes without Aybars's yes.
+
+**Seen before the rules were fixed.** All of these winters, for §§34 to 71. Both leads come from the same runs and reports used here, against size, so a "yes" is **no fresh proof**; what is new is our start beside them. **Not seen:** any of these starts beside a report on the four mornings, either lead against our start, or either on the runs §60 left out (under 8" of model snow).
+
+**The cases.** §60's runs (five members of the American ensemble, 00z every other day, 21 winters), the four report mornings r+4 to r+7 at the Collins stake, wherever **our start is 12" or more**: a storm someone would think of chasing. All four reports known. This winter stays out until its reads on Apr 30.
+
+**Our start**
+- **2020-21 to 2025-26:** the newest version in §51's list (the middle of the 15-day chart's European and American, Utah's lines in warm storms), on those four mornings, its factors made without the winter read.
+- **2004-05 to 2018-19:** there is no European and no full American, so a stand-in: the five members' water times Utah's ratio, from the 700 mb temperature and wind §60 saved, fitted to the ratio §46 rebuilt for the same winters (286 runs: off by 0.79, its own spread 2.79). Two levels, 1.95 where the center goes by at 39N or north and 2.19 elsewhere, made on the recent winters' forecasts alone, bring it to our start there: correlation 0.93, 24% apart on storms of 12" or more, and level within 2% on northern, other, warm and colder storms alike.
+  *Changed after review, before any report was opened:* one level for all left the older starts about a tenth high on northern storms, where ours already comes down. The center would then have read "Tells more" on something our start knows.
+
+**The two corrections, each tried alone and once**
+1. **The look.** §60's ten matches and its storms of the same size, by the same definition, among runs that have a start of ours. What the ten brought for each inch our start gave them, over the same for all storms that size (an inch added to both sides of each, so dry storms can't make a zero). Our start is multiplied by that, to a power from 0 (nothing taken) to 1 (all of it), in steps of 0.05.
+2. **The center.** §61's center on the forecast's own average map, which is all we would have on the day. At 39N or farther north our start is multiplied by one number, 0.50 to 1.30 in steps of 0.05; every other storm keeps its start.
+
+The power, or the number, is the one with the smallest average miss **on the other 20 winters.** So that a gain can't be only a start that runs high or low, both sides also get one factor for all storms, fitted the same way, apart for the older and the recent winters: the start with that factor alone is what a correction has to beat.
+
+**Two readings.** Each asks two things of the same storms:
+- **Does it tell something our start doesn't?** What fell over our start, all storms of a group added up: where the matches said the most (the top third) over where they said the least (the bottom third); and storms centered south of 39N over those at 39N or north. Each group of winters is first brought to its own level. 1.00 means nothing told. Range: whole winters redrawn 10,000 times, 97.5%, since two things are read.
+- **Would using it help?** The average miss on the storms the correction can move: every storm for the look, the northern ones for the center.
+
+| Words | When |
+|---|---|
+| **Tells more** | the whole range above 1.00; the miss at least 3% smaller, and smaller in more than half of the winters; **and the six recent winters agree,** where the start is really ours: above 1.00 there too, and our start as it is, times each winter's chosen number alone, misses by less than our start |
+| **Tells more, too little to use** | the range above 1.00 and the rest not met |
+| **Not shown** | anything else |
+
+3% of the miss is about a third of an inch a storm. Less than that isn't worth a step in the method.
+*Changed on made-up storms, before any report was opened:* the first draft asked for the whole range of the miss to be clear of 0 over all storms. It found a northern lead of the size §61 saw in 20 tries of 200.
+
+**What each answer does**
+- **Tells more:** one proposal to Aybars, a trial at Alta 4 to 7 mornings out, with the number that fits all 21 winters (the power or the multiplier alone, never the factor for all storms) and a dry run on the newest calls; it goes through §51's regrade first and is graded on this winter's saved runs after Apr 30. Both: they are proposed one at a time, the bigger gain first, since the two together weren't tested.
+- **Else, the look:** its lead on inches closes in `IMPROVE.md`; with "too little to use" the entry says it does tell something, and how much. How a storm will ski, the use the look has now, is not touched.
+- **Else, the center:** the lead closes too, "too little to use" said the same way. With "Not shown", the same line against the model's raw size, on these storms, with the same range, says which kind: whole range above 1.00 there, our start most likely knows it already; not, the lead didn't show on these storms at all.
+
+**Beside it, no reading:** the two groups of winters apart; the reading's first line against raw size; what fell over our start in §61's four bands and where the matches said clearly less, about the same or clearly more.
+
+**What there is and what it can see** (`counts`, `trial`; forecasts only): 651 runs with our start at 12" or more, about 386 storms in 21 winters, less the reports' gaps; 166 of them centered at 39N or north, about 127 storms. Made-up reports on the real starts, 200 tries a row: each storm its own luck (0.6 on the log scale), winters swinging by 0.15.
+
+| What was put in | The look: tells more / too little to use / not shown | The center: the same three |
+|---|---|---|
+| nothing | 0 / 8 / 192 | 0 / 6 / 194 |
+| snow goes with the look, 10% a step of its spread | 0 / 21 / 179 | 0 / 7 / 193 |
+| 20% | 12 / 147 / 41 | 0 / 5 / 195 |
+| 30% | 123 / 76 / 1 | 0 / 3 / 197 |
+| northern storms bring 0.85 of our start | 0 / 12 / 188 | 40 / 92 / 68 |
+| 0.75 | 0 / 12 / 188 | 139 / 54 / 7 |
+| 0.65 | 0 / 14 / 186 | 195 / 4 / 1 |
+| only the stand-in is wrong: 0.85 in the older winters, ours right | 0 / 10 / 190 | 10 / 54 / 136 |
+
+So a false "Tells more" came up in none of 200 tries, and against §61's lead, about a quarter less snow, the test finds something 96 times in 100. If the stand-in alone were off by that much on northern storms, 1 try in 20 would still say "Tells more". The look has to carry a good deal before it is worth using.
+
+**Weak spots.** Fifteen of the 21 winters stand on five members of one model and a level made elsewhere. The matches of a storm come from every other winter, so the winter left out of the fit can still be among another storm's matches; one number is fitted, so that can hardly matter. Runs of one storm share luck; only winters are redrawn. The made-up look is two of the look's own parts, the friendliest case. Four mornings together: a call for two or three isn't tested. Our real call moves off its start for NBM and the experts.
+**Built in** `research/look_on_our_start.py`: `counts` and `trial` open no snow report (gauge water is read for the chart's own factors, §41); `score` refuses without `--reviewed`. Tests: `pipeline/test_look_on_our_start.py`, invented storms. **Order of work:** rules and code reviewed on a different model; one run; the reading in `research/backtest.md`, checked. One PR.
 
 ## Order
 1. Done Dec 15: the archive probe; the Rendezvous Bowl record; the first extraction sample (result and next
@@ -4850,3 +4932,4 @@ on the page; the hour ending then is assumed. The center may change the model wi
 59. Done Dec 27: §68's look back at late lift openings at Snowbird (`research/backtest.md`, "Which lifts open late on a storm day"): Mineral Basin and Baldy "Worth saying as likely" with 6" or more and wind, others a maybe or less; two or three days out a maybe. No record found for Colorado or Jackson. Its one sentence waits for Aybars.
 60. Done Dec 27: §70's test of more detail in Colorado's box past the end of NBM (`research/backtest.md`, "More than one word in Colorado's box past the end of NBM"): "much quieter", the odds of a 6" morning, a range from the five mountains' past reports, early or late, all four hold at all five, so they are put to Aybars.
 61. Done Dec 27: §71's test of early or late, and of a word only one ensemble says, past day 10 at Alta and Jackson (`research/backtest.md`, "…: early or late, and a word only one ensemble says"): both hold at both, Jackson's lean narrowly. The lean goes in the new app at both (Aybars, Dec 27, card); the word stays as it is.
+62. Done Dec 27: §73's test of lookalikes and a storm's center against our own start at Alta (`research/backtest.md`, "Do lookalikes, or where a storm's center goes, bring our own start at Alta closer?"): "Tells more, too little to use" and "Not shown". No change.

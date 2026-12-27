@@ -5421,6 +5421,27 @@ Beside it, descriptions; the bands were fixed before, the pattern in them wasn't
 
 **Limits.** "Center" is where the flow at 18,000 feet turns hardest, averaged over about 500 miles, on one map a day; the strongest in four days may belong to a second storm. It says where, not whether the trough split. Rebuild: `research/how_far_south.py`; the maps, outputs and the later look (`north.py`) are in `past-storms/south/` on `research-data`.
 
+## Do lookalikes, or where a storm's center goes, bring our own start at Alta closer? (PLAN §73; Dec 27 2026)
+**For Aybars: no, so our number stays as it is.** Two leads looked like a way to call an Alta storm's size better four days out: past storms that looked alike, and storms centered far to the north coming up short. Set beside our own start, the lookalikes still know something it doesn't, but using it would bring our average miss from 9.1" to 9.0" on four mornings of snow. Storms to the north aren't shown to come up short of our number: most likely it already comes down for them.
+
+**The readings (findings)** (rules and code reviewed twice before the one run, commit b41cc7a). Alta, the four mornings first due 4 days out, our start at 12" or more: 572 runs, 343 storms, 21 winters. Our start averaged 23.5" and 22.4" fell.
+
+| | Fell over our start, one group over the other | 97.5% range | Average miss there, start alone | With it | Winters ahead | |
+|---|---|---|---|---|---|---|
+| Lookalikes: the third they said most for, over the third they said least for | 1.18 | 1.05 to 1.34 | 9.13" | 9.04" (1.0% smaller) | 11 of 21 | Tells more, too little to use |
+| Center south of 39N, over 39N or farther north (151 runs) | 1.10 | 0.96 to 1.26 | 8.84" | 8.88" (0.4% bigger) | 10 of 21 | Not shown |
+
+"Tells more" needed a miss 3% smaller. On the six recent winters, where the start is really ours, neither helps either: the miss moves by less than half a percent.
+
+**Beside it** (descriptions)
+- **Against the model's raw size, on these same storms, the northern lead is there:** 1.24 (1.07 to 1.44). By the rules' own line that means our start most likely knows it already; on recent forecasts it comes down about a tenth on such storms. The lookalikes read 1.18 against raw size too (1.04 to 1.36), so our start doesn't seem to hold what they know.
+- **The matches leaned the right way, but by more than what came.** Where they said 0.85 times our start or less, 0.74 on average, 0.82 fell (72 runs, 63 storms); at 1.15 or more, 1.27 on average, 1.10 (135 runs, 113 storms); in between 0.99. Here and in the next line each group of winters is first brought to its own level.
+- By the forecast's center: over Mexico, south of 31N, 0.88 of our start (52 runs, 40 storms); southern Arizona 1.12; northern Arizona and southern Utah 1.02; farther north 0.93. Mexico's shortfall was the other half of §61's lead. It had no reading here, so it stays open (`IMPROVE.md`).
+
+**What it changes.** Nothing in a number or a call. The two leads tested here, the look and the northern center, close (`IMPROVE.md`). How a storm will *ski* is where the lookalikes help (§60), and that use stays.
+
+**Limits.** All these winters had been read for both leads. For 15 of the 21 the start is a stand-in from five members of the American model, 24% apart from ours storm by storm on recent winters. On made-up storms the test saw a northern shortfall of a quarter 96 times in 100, but one of 15% only two times in three, so a small one could still be there. Four mornings together, Alta alone. Rebuild: `research/look_on_our_start.py score` on a `research-data` checkout, under a minute; the output is in `past-storms/on-our-start.md` there.
+
 ## Do lookalikes work at Jackson's smaller storms, and in Colorado? (PLAN §62; Dec 27 2026)
 **For Aybars: not that we could show at Jackson, and only a little in Colorado.** Alta's test covered storms of 8" or more in the model. New Year's shows Jackson 7.6", so I tested its storms of 4 to 8", and then Winter Park, Copper and Steamboat from 4" up. At Jackson, the ten past storms that looked most alike came a hair closer than all storms that size, too little to tell from luck, and taken as they are they were further off on the snow. In Colorado they were a little closer on both snow and skiing, in 17 of 21 winters, but the gain is too small to change what anyone would do.
 
@@ -5448,7 +5469,7 @@ Beside it, descriptions; the bands were fixed before, the pattern in them wasn't
   In four runs of five the ten say "few good days", which is what the size says too. The one use is a lean up, 28% against 20%, when the ten averaged a good day or more.
 - **Likely reasons it is less than at Alta, not tested:** these storms are small (Colorado's brought 11.9" in four mornings on average, Jackson's 10.1"), so few have two good days to find. In Colorado the good days themselves are blurred: a gauge's "6 inches" is right about six times in ten.
 
-**What it changes.** No number, call or page of the app. As the rules set out, Jackson's New Year's list stays on Aybars's page as stories, with this reading in a sentence; a Colorado list goes on it marked tested, with how little that is worth. The rules say Aybars is then asked whether Colorado's updates get the paragraph Alta's have: **the advice is no** (`IMPROVE.md`). Colorado's snow joins §60's lead, to be set against our own start. A list for a Jackson storm of 8" or more still has no reading of its own: it did well beside Alta's (§60's findings), seen before anyone set a rule for it.
+**What it changes.** No number, call or page of the app. As the rules set out, Jackson's New Year's list stays on Aybars's page as stories, with this reading in a sentence; a Colorado list goes on it marked tested, with how little that is worth. The rules say Aybars is then asked whether Colorado's updates get the paragraph Alta's have: **the advice is no** (`IMPROVE.md`). Colorado's snow joined §60's lead, which gained too little at Alta (Dec 27, above); Colorado itself was never set against our own start. A list for a Jackson storm of 8" or more still has no reading of its own: it did well beside Alta's (§60's findings), seen before anyone set a rule for it.
 
 **Limits.** Those of §60. Colorado's inches are estimated from three gauges, fitted on six winters of the resorts' reports, and its good ski day has since been set against how days skied and found too weak to use, blind to wind at Winter Park and Copper (§64, below). There and at Jackson, three of the good day's four checks come from the same model as the look, so part of the skiing gain may be the model agreeing with itself. The three mountains share most storms: the 1,268 runs are far fewer separate ones. Rules: `PLAN.md` §62. Rebuild: `past_storms.py more past-storms . --reviewed` in a checkout of `research-data`, about 4 minutes; the table is `past-storms/colorado/more.md` there.
 
