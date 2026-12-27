@@ -97,6 +97,22 @@ def test_early_or_late():
     assert af.days(dt.date(2027, 1, 31), dt.date(2027, 2, 1)) == "January 31 and February 1" and af.days(dt.date(2027, 1, 5), dt.date(2027, 1, 7)) == "January 5 to 7"
 
 
+def test_early_or_late_at_alta_and_jackson():
+    """The page's own fields there, beside the inches: which part, and its days; Colorado has them in what its tap opens."""
+    for more, want in ((1, None), (1.19, None), (1.21, ("early", "The snow leans early, toward January 4 and 5.")), (.79, ("late", "The snow leans late, toward January 6 and 7."))):
+        by = usual()
+        for v in by.values():                                                    # early at `more` times its usual, late at what is left of 2: 0.4 apart at 1.2
+            for c in ("CLN", "STORM"):
+                x = v[c]
+                x["11"], x["13"] = more * (x["11"] - x["13"]) + (2 - more) * x["13"], (2 - more) * x["13"]
+        got = af.words(RUN_ID, by)
+        x = got["CLN"]["2027-01-04"]
+        assert (want is None and "lean" not in x and "leans" not in x) or (x["lean"], x["leans"]) == want, (more, x)
+        assert "why" not in x and "lean" not in got["STORM"]["2027-01-04"] and "lean" not in got["JHRV"]["2027-01-04"] and "lean" not in got["CLN"]["2027-01-03"]       # from the 10th on it is another split
+    old = {n: {c: {m: x for m, x in v.items() if m in ("10", "11")} for c, v in p.items()} for n, p in usual(2).items()}
+    assert "lean" not in af.words(RUN_ID, old)["CLN"]["2027-01-04"]
+
+
 def test_the_run_before():
     tail = lambda now, was: af.words(RUN_ID, usual(now), usual(was, 29))["CO070"]["2027-01-04"]["why"][0].split("The run a day earlier ")[1]  # noqa: E731
     assert tail(.7, .7) == "also said quiet for all but the last of these days." and tail(.7, .4) == "said very quiet for all but the last of these days."      # it ends on the 6th, the word on the 7th
@@ -181,6 +197,13 @@ def test_alta_and_jackson_from_the_chart():
             put(radar(times))
             run, by = af.chart(site, NOW)
             assert run == RUN_ID and {c: {d: plain(x) for d, x in v.items()} for c, v in af.words(run, by).items()} == {c: {d: {"word": word, "of": times, "to": "2027-01-07"} for d in ("2027-01-03", "2027-01-04")} for c in ar.PLACES}, (times, af.words(run, by))
+        x = radar(1)
+        for by in x["runs"].values():
+            for held in by[RUN_ID].values():
+                for m in held:
+                    m[52:] = [v + 300 for v in m[52:]]                                                             # 30" more on the 13th, in the late part of both words
+        put(x)
+        assert all([(w["lean"], w["leans"].split("toward ")[1]) for w in af.words(*af.chart(site, NOW))[c].values()] == [("late", "January 5 to 7."), ("late", "January 6 and 7.")] for c in ar.PLACES)
         twice = radar(1)
         for c in ar.PLACES:                                                                                         # another water factor moves the inches, not the word
             twice["raised"] = twice["raised"] | {c: {n: 2 * v for n, v in ar.WATER[c].items()}}
