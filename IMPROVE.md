@@ -10,6 +10,8 @@ process, advocate.
 
 ## Open
 
+- [build] **Nothing tells us when a video on the storm maps is taken down (critic note, Claude, Dec 26 2026).** *Evidence:* 19 named spots now rest on other people's YouTube uploads (`storm-maps`, `maps/local.json`, field `v`), and most have one video and no spare; a removed one leaves a card with a dead player.
+  *Proposal:* the monthly review asks YouTube's oEmbed address for each `v` link (one quick call each, no key); a link that fails is swapped or its `v` removed. (Claude, Dec 26)
 - [weight] **Every written update reads all of `SCAN.md`, most of it for the other two (critic note, Claude, Dec 26 2026).** *Evidence:* the file is about 100 KB. Two rehearsals on Dec 26, one overnight and one morning, read far more than its targets: roughly 150,000 to 200,000 tokens overnight against 45,000 to 65,000. *Proposal:* one short file per update plus a shared part, split with no change to a step and rehearsed before it goes live. Look at the January 3 review, with the usage. (Claude, Dec 26)
   (addition) The app's list of what changed compares with the update just before, so in the morning it reads "since 4:35 am", an update Aybars got no message about; it could go back to the last one that sent one (`app_data.py`, `updates()`). (PR 293's review, Dec 26)
   (addition) A morning number with a changed window counts beside the overnight one, as an afternoon's always has (`score_forecasts.py` header, "Limit"): two votes for one storm. Until the new grading starts, count how often it happens. (PR 293's review, Dec 26)
