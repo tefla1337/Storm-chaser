@@ -1653,12 +1653,13 @@ function snowMap(r, pick) {
         .map((k) => [k.first + k.last, k]),
     ).values(),
   ];
+  const top = [...wins].sort((x, y) => y.ml - x.ml)[0]; // with nothing picked it opens on the biggest storm ahead, not on tomorrow's empty map
   /* v2: a storm's own mornings differ by state. Open on this state's, or our numbers would be missing beside its resorts. */
   if (pick && !wins.some((k) => k.first === pick[0] && k.last === pick[1])) {
     const own = wins.filter((k) => k.first >= pick[0] && k.last <= pick[1]).sort((x, y) => y.ml - x.ml)[0];
     if (own) pick = [own.first, own.last];
   }
-  let [a, b] = pick && pick[0] <= f.at(-1) && pick[1] >= f[0] ? [pick[0] < f[0] ? f[0] : pick[0], pick[1] > f.at(-1) ? f.at(-1) : pick[1]] : wins.length ? [wins[0].first, wins[0].last] : [f[0], f[Math.min(2, f.length - 1)]],
+  let [a, b] = pick && pick[0] <= f.at(-1) && pick[1] >= f[0] ? [pick[0] < f[0] ? f[0] : pick[0], pick[1] > f.at(-1) ? f.at(-1) : pick[1]] : wins.length ? [top.first, top.last] : [f[0], f[Math.min(2, f.length - 1)]],
     run = 0,
     half = true,
     close = true,
