@@ -33,7 +33,8 @@
   "flow/nws/202612270008.json",
   "flow/nws/202612270017.json",
   "text/alta/2026122600.json",
-  "text/lake/2026122600.txt"
+  "text/lake/2026122600.txt",
+  "text/lake/2026122700.txt"
  ],
  "why": {
   "ens/2026122600/CLN.png": "issued",
@@ -57,7 +58,8 @@
   "flow/nws/202612270008.json": "cycle",
   "flow/nws/202612270017.json": "cycle",
   "text/alta/2026122600.json": "issued",
-  "text/lake/2026122600.txt": "cycle"
+  "text/lake/2026122600.txt": "cycle",
+  "text/lake/2026122700.txt": "cycle"
  },
  "cited_missing": [],
  "waiting_for_complete_run": [],
