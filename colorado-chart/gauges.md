@@ -8,41 +8,41 @@ The five together: squared miss 5% smaller than the usual's (-1 to 11). Single m
 
 | Mountain | Word | Squared miss smaller than the usual's (95%; low end of the 80% range) | One factor for all days: 10 to 14 over 2 to 9 | Reports over the top of the possible range (10% is right) | Under it | Windows / blocks |
 |---|---|---|---|---|---|---|
-| Steamboat | none | 11% (3 to 18; 6%) | 0.97 (0.89 to 1.05) | 12% (9 to 16) | 0% | 2514 / 85 |
-| Winter Park | none | 2% (-8 to 10; -4%) | 0.96 (0.88 to 1.04) | 11% (8 to 15) | 0% | 2523 / 85 |
-| Copper Mountain | none | -0% (-8 to 6; -5%) | 0.94 (0.86 to 1.02) | 31% (26 to 36) | 0% | 2523 / 85 |
-| Arapahoe Basin | none | 2% (-7 to 9; -3%) | 0.95 (0.85 to 1.06) | 28% (23 to 33) | 0% | 2523 / 85 |
-| Aspen Snowmass | none | 12% (3 to 20; 6%) | 0.99 (0.91 to 1.06) | 25% (21 to 29) | 0% | 2523 / 85 |
+| Steamboat | none | 11% (3 to 18; 6%) | 0.97 (0.89 to 1.05) | 11% (8 to 15) | 7% | 2514 / 85 |
+| Winter Park | none | 2% (-8 to 10; -4%) | 0.96 (0.88 to 1.04) | 10% (7 to 13) | 7% | 2523 / 85 |
+| Copper Mountain | none | -0% (-8 to 6; -5%) | 0.94 (0.86 to 1.02) | 10% (7 to 13) | 12% | 2523 / 85 |
+| Arapahoe Basin | none | 2% (-7 to 9; -3%) | 0.95 (0.85 to 1.06) | 11% (8 to 15) | 11% | 2523 / 85 |
+| Aspen Snowmass | none | 12% (3 to 20; 6%) | 0.99 (0.91 to 1.06) | 10% (8 to 13) | 9% | 2523 / 85 |
 
 **Beside, no reading**
 
 | Mountain, window | Average over what came | Squared miss smaller than the usual's | Average miss, the chart's / the usual's | r | Over the top / under | Range's width | Forecast / came, on average | Windows / blocks |
 |---|---|---|---|---|---|---|---|---|
-| Steamboat, three mornings, first due 10 to 12 | 1.01 (0.89 to 1.16) | 11% (3 to 18) | 0.56" of water / 0.61" of water | 0.32 | 12% / 0% | 1.6" of water | 0.7 / 0.7 | 2514 / 85 |
-| Steamboat, one morning, 10 to 14 | 1.01 (0.89 to 1.15) | 6% (1 to 10) | 0.25" of water / 0.26" of water | 0.24 | 15% / 0% | 0.7" of water | 0.2 / 0.2 | 4200 / 85 |
-| Steamboat, mornings 10 to 14 together | 1.01 (0.89 to 1.15) | 14% (3 to 24) | 0.79" of water / 0.87" of water | 0.36 | 11% / 4% | 2.3" of water | 1.2 / 1.2 | 836 / 85 |
-| Steamboat, the whole run, mornings 2 to 14 | 1.00 (0.90 to 1.11) | 39% (23 to 51) | 1.24" of water / 1.65" of water | 0.61 | 16% / 14% | 3.2" of water | 3.0 / 3.0 | 828 / 43 |
-| Steamboat, three mornings, first due 3 to 7 | 0.97 (0.89 to 1.08) | 40% (30 to 48) | 0.42" of water / 0.60" of water | 0.63 | 21% / 5% | 1.1" of water | 0.7 / 0.7 | 4190 / 85 |
-| Winter Park, three mornings, first due 10 to 12 | 1.03 (0.90 to 1.18) | 2% (-8 to 10) | 0.29" of water / 0.30" of water | 0.24 | 11% / 0% | 1.0" of water | 0.4 / 0.4 | 2523 / 85 |
-| Winter Park, one morning, 10 to 14 | 1.03 (0.91 to 1.17) | 1% (-5 to 6) | 0.13" of water / 0.14" of water | 0.19 | 39% / 0% | 0.3" of water | 0.1 / 0.1 | 4205 / 85 |
-| Winter Park, mornings 10 to 14 together | 1.03 (0.91 to 1.17) | 1% (-13 to 11) | 0.41" of water / 0.42" of water | 0.24 | 11% / 2% | 1.4" of water | 0.7 / 0.7 | 841 / 85 |
-| Winter Park, the whole run, mornings 2 to 14 | 1.00 (0.89 to 1.12) | 17% (-8 to 33) | 0.68" of water / 0.78" of water | 0.46 | 15% / 12% | 1.9" of water | 1.7 / 1.7 | 841 / 43 |
-| Winter Park, three mornings, first due 3 to 7 | 0.97 (0.88 to 1.08) | 25% (10 to 36) | 0.25" of water / 0.29" of water | 0.54 | 31% / 2% | 0.7" of water | 0.4 / 0.4 | 4205 / 85 |
-| Copper Mountain, three mornings, first due 10 to 12 | 1.05 (0.92 to 1.22) | -0% (-8 to 6) | 0.20" of water / 0.20" of water | 0.18 | 31% / 0% | 0.6" of water | 0.2 / 0.2 | 2523 / 85 |
-| Copper Mountain, one morning, 10 to 14 | 1.05 (0.92 to 1.21) | -1% (-5 to 2) | 0.09" of water / 0.09" of water | 0.13 | 39% / 0% | 0.0" of water | 0.1 / 0.1 | 4205 / 85 |
-| Copper Mountain, mornings 10 to 14 together | 1.05 (0.92 to 1.21) | -0% (-12 to 8) | 0.28" of water / 0.28" of water | 0.20 | 13% / 0% | 0.9" of water | 0.4 / 0.4 | 841 / 85 |
-| Copper Mountain, the whole run, mornings 2 to 14 | 1.00 (0.88 to 1.14) | 20% (-3 to 34) | 0.46" of water / 0.51" of water | 0.45 | 16% / 15% | 1.2" of water | 1.0 / 1.0 | 841 / 43 |
-| Copper Mountain, three mornings, first due 3 to 7 | 0.97 (0.87 to 1.09) | 26% (15 to 34) | 0.17" of water / 0.20" of water | 0.52 | 44% / 0% | 0.4" of water | 0.2 / 0.2 | 4205 / 85 |
-| Arapahoe Basin, three mornings, first due 10 to 12 | 1.03 (0.88 to 1.22) | 2% (-7 to 9) | 0.22" of water / 0.23" of water | 0.19 | 28% / 0% | 0.7" of water | 0.3 / 0.3 | 2523 / 85 |
-| Arapahoe Basin, one morning, 10 to 14 | 1.03 (0.88 to 1.22) | 1% (-3 to 5) | 0.10" of water / 0.10" of water | 0.16 | 39% / 0% | 0.0" of water | 0.1 / 0.1 | 4205 / 85 |
-| Arapahoe Basin, mornings 10 to 14 together | 1.03 (0.88 to 1.22) | 2% (-9 to 10) | 0.32" of water / 0.33" of water | 0.20 | 12% / 0% | 1.0" of water | 0.4 / 0.4 | 841 / 85 |
-| Arapahoe Basin, the whole run, mornings 2 to 14 | 1.00 (0.87 to 1.15) | 17% (0 to 29) | 0.54" of water / 0.63" of water | 0.40 | 16% / 18% | 1.3" of water | 1.1 / 1.1 | 841 / 43 |
-| Arapahoe Basin, three mornings, first due 3 to 7 | 0.97 (0.86 to 1.11) | 19% (7 to 28) | 0.20" of water / 0.22" of water | 0.46 | 42% / 0% | 0.5" of water | 0.3 / 0.3 | 4205 / 85 |
-| Aspen Snowmass, three mornings, first due 10 to 12 | 1.01 (0.92 to 1.12) | 12% (3 to 20) | 0.19" of water / 0.21" of water | 0.35 | 25% / 0% | 0.6" of water | 0.3 / 0.3 | 2523 / 85 |
-| Aspen Snowmass, one morning, 10 to 14 | 1.01 (0.93 to 1.11) | 5% (1 to 9) | 0.10" of water / 0.10" of water | 0.25 | 39% / 0% | 0.0" of water | 0.1 / 0.1 | 4205 / 85 |
-| Aspen Snowmass, mornings 10 to 14 together | 1.01 (0.93 to 1.11) | 15% (3 to 25) | 0.27" of water / 0.30" of water | 0.40 | 15% / 0% | 0.9" of water | 0.4 / 0.4 | 841 / 85 |
-| Aspen Snowmass, the whole run, mornings 2 to 14 | 1.00 (0.94 to 1.07) | 36% (20 to 48) | 0.38" of water / 0.50" of water | 0.64 | 15% / 11% | 1.2" of water | 1.1 / 1.1 | 841 / 43 |
-| Aspen Snowmass, three mornings, first due 3 to 7 | 0.98 (0.91 to 1.07) | 33% (20 to 42) | 0.17" of water / 0.21" of water | 0.61 | 39% / 1% | 0.4" of water | 0.3 / 0.3 | 4205 / 85 |
+| Steamboat, three mornings, first due 10 to 12 | 1.01 (0.89 to 1.16) | 11% (3 to 18) | 0.56" of water / 0.61" of water | 0.32 | 11% / 7% | 1.6" of water | 0.7 / 0.7 | 2514 / 85 |
+| Steamboat, one morning, 10 to 14 | 1.01 (0.89 to 1.15) | 6% (1 to 10) | 0.25" of water / 0.26" of water | 0.24 | 10% / 2% | 0.7" of water | 0.2 / 0.2 | 4200 / 85 |
+| Steamboat, mornings 10 to 14 together | 1.01 (0.89 to 1.15) | 14% (3 to 24) | 0.79" of water / 0.87" of water | 0.36 | 12% / 12% | 2.2" of water | 1.2 / 1.2 | 836 / 85 |
+| Steamboat, the whole run, mornings 2 to 14 | 1.00 (0.90 to 1.11) | 39% (23 to 51) | 1.24" of water / 1.65" of water | 0.61 | 16% / 16% | 3.2" of water | 3.0 / 3.0 | 828 / 43 |
+| Steamboat, three mornings, first due 3 to 7 | 0.97 (0.89 to 1.08) | 40% (30 to 48) | 0.42" of water / 0.60" of water | 0.63 | 17% / 12% | 1.1" of water | 0.7 / 0.7 | 4190 / 85 |
+| Winter Park, three mornings, first due 10 to 12 | 1.03 (0.90 to 1.18) | 2% (-8 to 10) | 0.29" of water / 0.30" of water | 0.24 | 10% / 7% | 0.9" of water | 0.4 / 0.4 | 2523 / 85 |
+| Winter Park, one morning, 10 to 14 | 1.03 (0.91 to 1.17) | 1% (-5 to 6) | 0.13" of water / 0.14" of water | 0.19 | 10% / 2% | 0.4" of water | 0.1 / 0.1 | 4205 / 85 |
+| Winter Park, mornings 10 to 14 together | 1.03 (0.91 to 1.17) | 1% (-13 to 11) | 0.41" of water / 0.42" of water | 0.24 | 10% / 9% | 1.3" of water | 0.7 / 0.7 | 841 / 85 |
+| Winter Park, the whole run, mornings 2 to 14 | 1.00 (0.89 to 1.12) | 17% (-8 to 33) | 0.68" of water / 0.78" of water | 0.46 | 14% / 11% | 1.8" of water | 1.7 / 1.7 | 841 / 43 |
+| Winter Park, three mornings, first due 3 to 7 | 0.97 (0.88 to 1.08) | 25% (10 to 36) | 0.25" of water / 0.29" of water | 0.54 | 19% / 11% | 0.7" of water | 0.4 / 0.4 | 4205 / 85 |
+| Copper Mountain, three mornings, first due 10 to 12 | 1.05 (0.92 to 1.22) | -0% (-8 to 6) | 0.20" of water / 0.20" of water | 0.18 | 10% / 12% | 0.6" of water | 0.2 / 0.2 | 2523 / 85 |
+| Copper Mountain, one morning, 10 to 14 | 1.05 (0.92 to 1.21) | -1% (-5 to 2) | 0.09" of water / 0.09" of water | 0.13 | 11% / 3% | 0.2" of water | 0.1 / 0.1 | 4205 / 85 |
+| Copper Mountain, mornings 10 to 14 together | 1.05 (0.92 to 1.21) | -0% (-12 to 8) | 0.28" of water / 0.28" of water | 0.20 | 11% / 14% | 0.8" of water | 0.4 / 0.4 | 841 / 85 |
+| Copper Mountain, the whole run, mornings 2 to 14 | 1.00 (0.88 to 1.14) | 20% (-3 to 34) | 0.46" of water / 0.51" of water | 0.45 | 15% / 14% | 1.2" of water | 1.0 / 1.0 | 841 / 43 |
+| Copper Mountain, three mornings, first due 3 to 7 | 0.97 (0.87 to 1.09) | 26% (15 to 34) | 0.17" of water / 0.20" of water | 0.52 | 19% / 16% | 0.4" of water | 0.2 / 0.2 | 4205 / 85 |
+| Arapahoe Basin, three mornings, first due 10 to 12 | 1.03 (0.88 to 1.22) | 2% (-7 to 9) | 0.22" of water / 0.23" of water | 0.19 | 11% / 11% | 0.6" of water | 0.3 / 0.3 | 2523 / 85 |
+| Arapahoe Basin, one morning, 10 to 14 | 1.03 (0.88 to 1.22) | 1% (-3 to 5) | 0.10" of water / 0.10" of water | 0.16 | 11% / 4% | 0.3" of water | 0.1 / 0.1 | 4205 / 85 |
+| Arapahoe Basin, mornings 10 to 14 together | 1.03 (0.88 to 1.22) | 2% (-9 to 10) | 0.32" of water / 0.33" of water | 0.20 | 13% / 16% | 0.8" of water | 0.4 / 0.4 | 841 / 85 |
+| Arapahoe Basin, the whole run, mornings 2 to 14 | 1.00 (0.87 to 1.15) | 17% (0 to 29) | 0.54" of water / 0.63" of water | 0.40 | 16% / 16% | 1.2" of water | 1.1 / 1.1 | 841 / 43 |
+| Arapahoe Basin, three mornings, first due 3 to 7 | 0.97 (0.86 to 1.11) | 19% (7 to 28) | 0.20" of water / 0.22" of water | 0.46 | 20% / 18% | 0.4" of water | 0.3 / 0.3 | 4205 / 85 |
+| Aspen Snowmass, three mornings, first due 10 to 12 | 1.01 (0.92 to 1.12) | 12% (3 to 20) | 0.19" of water / 0.21" of water | 0.35 | 10% / 9% | 0.6" of water | 0.3 / 0.3 | 2523 / 85 |
+| Aspen Snowmass, one morning, 10 to 14 | 1.01 (0.93 to 1.11) | 5% (1 to 9) | 0.10" of water / 0.10" of water | 0.25 | 11% / 3% | 0.3" of water | 0.1 / 0.1 | 4205 / 85 |
+| Aspen Snowmass, mornings 10 to 14 together | 1.01 (0.93 to 1.11) | 15% (3 to 25) | 0.27" of water / 0.30" of water | 0.40 | 12% / 12% | 0.8" of water | 0.4 / 0.4 | 841 / 85 |
+| Aspen Snowmass, the whole run, mornings 2 to 14 | 1.00 (0.94 to 1.07) | 36% (20 to 48) | 0.38" of water / 0.50" of water | 0.64 | 13% / 11% | 1.2" of water | 1.1 / 1.1 | 841 / 43 |
+| Aspen Snowmass, three mornings, first due 3 to 7 | 0.98 (0.91 to 1.07) | 33% (20 to 42) | 0.17" of water / 0.21" of water | 0.61 | 21% / 17% | 0.4" of water | 0.3 / 0.3 | 4205 / 85 |
 | The five together, three mornings, first due 10 to 12 | | 5% (-1 to 11) | | | | | | |
 | The five together, one morning, 10 to 14 | | 3% (-1 to 6) | | | | | | |
 | The five together, mornings 10 to 14 together | | 6% (-2 to 14) | | | | | | |
