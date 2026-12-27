@@ -83,8 +83,8 @@ two = [r._replace(place=c, y=r.y * k, usual=r.usual * k) for c, k in (("STORM", 
 check(np.allclose(f.range_table(two)["quieter"], (.4, 1.6)), "a snowier mountain weighs no more")
 
 # ---------- the words ----------
-ok = dict(r=1.6, span=(1.1, 2), by=dict.fromkeys(f.SIX, 1.5))
-check(f.says_much(ok) == "Worth a stronger word" and f.says_much(ok | {"span": (.9, 2)}) == f.says_much(ok | {"r": 1.2}) == "Not shown", "a stronger word needs both")
+ok = dict(r=1.6, span=(1.1, 2), by=dict.fromkeys(f.SIX, 1.5), share=.4, plain=.6)
+check(f.says_much(ok) == "Worth a stronger word" and f.says_much(ok | {"span": (.9, 2)}) == f.says_much(ok | {"r": 1.2}) == f.says_much(ok | {"share": .7}) == "Not shown", "a stronger word needs all three")
 od = dict(r=1.6, span=(1.1, 2), gain=.01, by=dict.fromkeys(f.SIX, (.5, .2)))
 check(f.says_odds(od) == "Say the odds" and f.says_odds(od | {"gain": 0}) == f.says_odds(od | {"r": 1.4}) == f.says_odds(od | {"by": od["by"] | {2022: (.2, .5), 2023: (.2, .2)}}) == "Not shown", "the odds need all four")
 ra = dict(span=(.01, .2), all=.5, inside=dict.fromkeys(f.WORDS, .5), by=dict.fromkeys(f.SIX, (.25, .5, .25)))
@@ -93,6 +93,15 @@ check(f.says_range(ra) == f.says_range(ra | {"by": ra["by"] | {2022: off[2022]}}
 check(f.says_range(ra | {"span": (-.01, .2)}) == f.says_range(ra | {"all": .35}) == f.says_range(ra | {"inside": ra["inside"] | {"quieter": .3}}) == "Not shown", "a range that holds too little or is no better isn't said")
 w = dict(r=1.6, span=(1.1, 2), early=1.3, late=.8, by=dict.fromkeys(f.SIX, 1.5))
 check(f.says_when(w) == "Say early or late" and f.says_when(w | {"late": 1.01}) == f.says_when(w | {"by": w["by"] | {2022: .9, 2023: float("nan")}}) == "Not shown", "early or late needs both sides, and five winters")
+
+# ---------- at a mountain ----------
+turn = [r._replace(early=r.late * 2 / 3, late=r.early * 1.5) if r.word == "quieter" and r.lean else r for r in made([("snowier", 1.6, 0., 4., 6., True), ("quieter", .6, .5, 1., 4., False), ("quieter", .4, -.5, 3., 1., False), ("about usual", 1., 0., 2., 3., False)], ("CABTP",))]
+five = rows + turn + made([("snowier", 1.3, 0., 2., 3., False), ("quieter", .6, 0., 1., 2., True)], ("CO070",)) + [r._replace(place=c) for c in ("SCEC2", "SMASS") for r in rows]
+t = f.there(five)
+check(t["much quieter"]["STORM"] and t["odds"]["STORM"] and not t["odds"]["CO070"] and t["when"]["STORM"] and t["when"]["CABTP"] and not t["when"]["CO070"], "a detail is left out where it points the wrong way, or has nothing to go on")
+low = [Case(c, r.day, r.season, "quieter", .7, 0., r.y * k, 5., 0., 2., 0., 3., False) for c, k in (*((c, 1) for c in list(f.HOME)[1:]), ("STORM", .1)) for r in spread]
+t = f.there(low)["range"]
+check(not t["STORM"] and t["CABTP"] and f.ranges(low, 20)["all"] >= .4, "and a range where it holds too little, though the five hold")
 
 # ---------- from forecasts whose truth is known ----------
 g = np.random.default_rng(5)
@@ -126,9 +135,9 @@ check(f.readings(f.cases(f.turned(f.say(fc), g), have, 6.), 300)[1]["when"] == "
 fc0, have0 = world(0)
 check(set(f.readings(f.cases(f.say(fc0), have0, 6.), 300)[1].values()) == {"Not shown"}, "and forecasts that know only the average get none")
 p = f.page(fc, have, "inches of snow")
-check("**Say the odds.**" in p and "nan" not in p and p.count("For the app") == 2 and "| Steamboat | " in p, "the page prints")
+check("**Say the odds.**" in p and "nan" not in p and p.count("For the app") == 2 and p.count("is left out") == 1 and p.count("Points the same way") == 1 and "| Steamboat | " in p, "the page prints")
 q = f.page(fc, have, "inches of water", words=False)
-check(not any(w in q for w in ("Say ", "Not shown", "Worth", "Runs off", "For the app", "by date")), "and says no word at the gauges")
+check(not any(w in q for w in ("Say ", "Not shown", "Worth", "Runs off", "left out", "same way", "For the app", "by date")), "and says no word at the gauges")
 
 for name in ("gauges", "score"):
     no = subprocess.run([sys.executable, str(ROOT / "research/far_detail.py"), name, "a", "b", "c"], capture_output=True, text=True)

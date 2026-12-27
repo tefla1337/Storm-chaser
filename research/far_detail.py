@@ -24,7 +24,7 @@ cc, o, p15, HOME, SIX, WORDS = h.cc, h.o, h.p15, h.HOME, h.SIX, h.WORDS
 SPANS = {"mornings 10 to 14": (range(10, 12), range(12, 15)), "mornings 11 to 14": (range(11, 13), range(13, 15))}   # early part, late part; the first is read, the second is what is left when NBM ends on the 10th
 MAIN = list(SPANS)[0]
 MUCH = {"snowier": 1.5, "quieter": .5}                                            # "much snowier", "much quieter": of the models' own usual; picked on forecasts alone, about one run in ten each. Only "much quieter" is read: six winters can't show the other (`tries`: 4 of 60 when it is true)
-LEAN = .4                                                                         # the early part's share of its usual less the late part's: "mostly early" from here, "mostly late" from the same below; picked on forecasts alone, about one run in five each
+LEAN = .4                                                                         # the early part's share of its usual less the late part's: "leans early" from here, "leans late" from the same below; picked on forecasts alone, about one run in five each
 STEP, STEADY = 1.25, h.STEADY                                                     # what "much" must add to be worth saying; winters it must hold in
 APART = h.APART
 HALF, MOST = (25, 75), .5                                                         # the range said is the middle half; a winter with more than MOST of its stretches over it, or under it, ran off
@@ -113,7 +113,7 @@ def much(rows, side, n, weigh=True):
 
 
 def says_much(v):
-    return "Worth a stronger word" if v["r"] >= STEP and v["span"][0] > 1 else "Not shown"
+    return "Worth a stronger word" if v["r"] >= STEP and v["span"][0] > 1 and v["share"] < v["plain"] else "Not shown"
 
 
 # ---------- 2. the odds of a 6" morning ----------
@@ -155,10 +155,12 @@ def odds(rows, n):
     draws = cc.redraw([r.day for r in rows], 5, n)
     v, r = draws.ratio((said - big) ** 2, (base - big) ** 2)
     ratio, span = times(rows, draws)
+    here = {c: [r for r in rows if r.place == c] for c in HOME}
     rate = lambda k: float(big[k].mean()) if k.any() else np.nan  # noqa: E731
     return dict(r=ratio, span=span, gain=1 - v, gain_span=(1 - r[1], 1 - r[0]), said={x: float(said[w == x].mean()) if (w == x).any() else np.nan for x in WORDS}, came={x: rate(w == x) for x in WORDS}, any=rate(w == w),
                 by={z: (rate((s == z) & (w == WORDS[0])), rate((s == z) & (w == WORDS[2]))) for z in SIX},
-                at={c: (rate(place == c), *(rate((place == c) & (w == x)) for x in WORDS)) for c in HOME})
+                at={c: (rate(place == c), *((float(said[(place == c) & (w == x)].mean()) if ((place == c) & (w == x)).any() else np.nan, rate((place == c) & (w == x))) for x in WORDS)) for c in HOME},
+                r_at={c: times(k, cc.redraw([r.day for r in k], 5, 1))[0] if k else np.nan for c, k in here.items()})
 
 
 def says_odds(v):
@@ -199,6 +201,7 @@ def ranges(rows, n, whole=True):
     share = lambda x, k: float(x[k].mean()) if k.any() else np.nan  # noqa: E731
     return dict(gain=1 - v, span=(1 - r[1], 1 - r[0]), inside={k: share(inside, w == k) for k in WORDS}, all=float(inside.mean()), above=float(above.mean()), under=float(under.mean()),
                 by={z: (share(above, s == z), share(inside, s == z), share(under, s == z)) for z in SIX},
+                at={c: tuple(share(x, col(rows, "place") == c) for x in (above, inside, under)) for c in HOME},
                 ends={c: {k: tuple(float(np.mean(e[(w == k) & (col(rows, "place") == c)])) if ((w == k) & (col(rows, "place") == c)).any() else np.nan for e in (lo, hi)) for k in WORDS} for c in HOME})
 
 
@@ -209,7 +212,7 @@ def says_range(v):
 
 # ---------- 4. early or late ----------
 def when(rows, n, weigh=True):
-    """The early mornings' snow over the late ones', each of its usual: after "mostly early" over after "mostly late". A winter's level is in both parts, so it can't pass for skill."""
+    """The early mornings' snow over the late ones', each of its usual: after "leans early" over after "leans late". A winter's level is in both parts, so it can't pass for skill."""
     size, lean = alike(rows, weigh), col(rows, "lean")
     e, l, ue, ul = (col(rows, k) / size for k in ("early", "late", "early_usual", "late_usual"))
     a, b = lean >= LEAN, lean <= -LEAN
@@ -230,6 +233,23 @@ def says_when(v):
 
 
 # ---------- all four ----------
+def there(rows, n=1):
+    """{detail: {mountain: whether it points the right way there}}, for the details that passed for the five."""
+    out, od, ra = collections.defaultdict(dict), odds(rows, n), ranges(rows, n)
+    for c in HOME:
+        here = [r for r in rows if r.place == c]
+        out["much quieter"][c] = much(here, "quieter", n)["r"] > 1
+        out["odds"][c] = od["r_at"][c] > 1                                        # "none" is no
+        out["range"][c] = ra["at"][c][1] >= .4 and max(ra["at"][c][0], ra["at"][c][2]) <= .4
+        out["when"][c] = when(here, n)["r"] > 1
+    return out
+
+
+def short(v):
+    """{detail: whether it points the right way for the five}, on the shorter span the box covers when NBM ends on the 10th; v: that span's readings()[0]."""
+    return {"much quieter": v["much quieter"]["r"] > 1, "odds": v["odds"]["r"] > 1, "range": v["range"]["all"] >= .4, "when": v["when"]["r"] > 1}
+
+
 def readings(rows, n=p15.DRAWS, whole=True):
     out = {f"much {k}": much(rows, k, n) for k in MUCH} | {"odds": odds(rows, n), "range": ranges(rows, n, whole), "when": when(rows, n)}
     return out, {"much quieter": says_much(out["much quieter"]), "odds": says_odds(out["odds"]), "range": says_range(out["range"]), "when": says_when(out["when"])}
@@ -245,7 +265,7 @@ def counts(data):
         ds = sorted({d for _, d in said})
         flips = [(np.sign(said[c, d][1]) * (abs(said[c, d][1]) >= LEAN), np.sign(said[c, d + p15.D1][1]) * (abs(said[c, d + p15.D1][1]) >= LEAN)) for c, d in said if (c, d + p15.D1) in said]
         print(f"{span}: {len(ds)} runs; " + ", ".join(f"{k} {v:.0%}" for k, v in (("much snowier", (of >= 1.5).mean()), ("snowier", ((of >= 1.25) & (of < 1.5)).mean()), ("about usual", ((of > .75) & (of < 1.25)).mean()),
-              ("quieter", ((of > .5) & (of <= .75)).mean()), ("much quieter", (of <= .5).mean()), ("mostly early", (lean >= LEAN).mean()), ("mostly late", (lean <= -LEAN).mean())))
+              ("quieter", ((of > .5) & (of <= .75)).mean()), ("much quieter", (of <= .5).mean()), ("leans early", (lean >= LEAN).mean()), ("leans late", (lean <= -LEAN).mean())))
               + f"; early and late go together at {np.corrcoef(*zip(*both(fc, span)))[0, 1]:.2f}; from one day's run to the next early turns to late, or back, {np.mean([a * b < 0 for a, b in flips]):.1%}")
 
 
@@ -307,12 +327,12 @@ def page(fc, have, unit, words=True):
               f"**1. How much.** {tell('much quieter')}After \"much quieter\" {pct(b['share'])} ({b['n']}), after a plain \"quieter\" {pct(b['plain'])}: {two(b['r'])} times as much after the plain one ({rng(b['span'])}), each winter's level taken out. "
               f"Beside, no reading: after \"much snowier\" {pct(a['share'])} ({a['n']}), after a plain \"snowier\" {pct(a['plain'])}: {two(a['r'])} times ({rng(a['span'])}).", "",
               f"**2. The odds of a morning of {big} or more.** {tell('odds')}{two(od['r'])} times as often after \"snowier\" as after \"quieter\" ({rng(od['span'])}), side by side inside each winter. Squared miss {pct(od['gain'])} smaller than always saying the any-time odds ({pct(od['gain_span'][0])} to {pct(od['gain_span'][1])}). Said / came: " + ", ".join(f"after \"{k}\" {pct(od['said'][k])} / {pct(od['came'][k])}" for k in WORDS) + f"; any time {pct(od['any'])}.", "",
-              "| Mountain | Any time | " + " | ".join(f"After \"{k}\"" for k in WORDS) + " |", "|---|---|---|---|---|"]
-        L += [f"| {HOME[c]} | " + " | ".join(pct(x) for x in od["at"][c]) + " |" for c in HOME]
+              "| Mountain, said / came | Any time | " + " | ".join(f"After \"{k}\"" for k in WORDS) + " | Times as often, inside each winter |", "|---|---|---|---|---|---|"]
+        L += [f"| {HOME[c]} | " + pct(od["at"][c][0]) + " | " + " | ".join(f"{pct(a)} / {pct(b)}" for a, b in od["at"][c][1:]) + f" | {two(od['r_at'][c])} |" for c in HOME]
         L += ["", f"**3. The middle half, in {unit}.** {tell('range')}Cost {pct(ra['gain'])} smaller than the any-time range's ({pct(ra['span'][0])} to {pct(ra['span'][1])}). It holds {pct(ra['all'])} (" + ", ".join(f"after \"{k}\" {pct(x)}" for k, x in ra["inside"].items()) + f"), over it {pct(ra['above'])}, under it {pct(ra['under'])}.", "",
-              "| Mountain, the range said on average | " + " | ".join(f"After \"{k}\"" for k in WORDS) + " |", "|---|---|---|---|"]
-        L += [f"| {HOME[c]} | " + " | ".join(f"{x[0]:.{1 if whole else 2}f} to {x[1]:.{1 if whole else 2}f}" for x in ra["ends"][c].values()) + " |" for c in HOME]
-        L += ["", f"**4. Early or late.** {tell('when')}Early snow over late, each of its usual: {two(wh['early'])} after \"mostly early\" ({wh['n'][0]}), {two(wh['late'])} after \"mostly late\" ({wh['n'][1]}): {two(wh['r'])} times ({rng(wh['span'])}). The early mornings did better {pct(wh['right'][0])} of the time after \"mostly early\", {pct(1 - wh['right'][1])} after \"mostly late\", {pct(wh['any'])} always.", "",
+              "| Mountain, the range said on average | " + " | ".join(f"After \"{k}\"" for k in WORDS) + " | Over it / inside / under |", "|---|---|---|---|---|"]
+        L += [f"| {HOME[c]} | " + " | ".join(f"{x[0]:.{1 if whole else 2}f} to {x[1]:.{1 if whole else 2}f}" for x in ra["ends"][c].values()) + " | " + " / ".join(map(pct, ra["at"][c])) + " |" for c in HOME]
+        L += ["", f"**4. Early or late.** {tell('when')}Early snow over late, each of its usual: {two(wh['early'])} after \"leans early\" ({wh['n'][0]}), {two(wh['late'])} after \"leans late\" ({wh['n'][1]}): {two(wh['r'])} times ({rng(wh['span'])}). The early mornings did better {pct(wh['right'][0])} of the time after \"leans early\", {pct(1 - wh['right'][1])} after \"leans late\", {pct(wh['any'])} always.", "",
               f"| Winter by winter, the five together | {head} |", "|---|" + "---|" * len(SIX)]
         L += [f"| {name} | " + " | ".join(f(x["by"][s]) for s in SIX) + " |" for name, x, f in (("Much snowier over snowier", a, two), ("Quieter over much quieter", b, two), (f"{big} morning after \"snowier\" / after \"quieter\"", od, lambda q: " / ".join(map(pct, q))),
               ("Over the range / inside / under", ra, lambda q: " / ".join(map(pct, q))), ("Early or late", wh, two))]
@@ -321,6 +341,12 @@ def page(fc, have, unit, words=True):
             here = [r for r in rows if r.place == c]
             L.append(f"| {HOME[c]} | " + " | ".join(f"{two(x['r'])} ({rng(x['span'])})" for x in (much(here, "snowier", 1000), much(here, "quieter", 1000), when(here, 1000))) + " |")
         if words:
+            name = {"much quieter": "\"Much quieter\"", "odds": "The odds", "range": "The range", "when": "Early or late"}
+            if span == MAIN:
+                right = there(rows)
+                L += ["", "**Where a detail that passed is left out:** " + ("; ".join(f"{name[k]}: " + (", ".join(HOME[c] for c in HOME if not right[k][c]) or "nowhere") for k in name if w[k] not in ("Not shown", "Runs off by whole winters")) or "none passed") + "."]
+            else:
+                L += ["", "**Points the same way on these mornings:** " + "; ".join(f"{name[k]}: {'yes' if x else 'no'}" for k, x in short(v).items()) + "."]
             base, up = odds_table(rows)
             t = range_table(rows)
             L += ["", "**For the app, all six winters:** any-time odds " + ", ".join(f"{c} {base[c]:.3f}" for c in HOME) + "; times " + ", ".join(f"{two(up[k])} after \"{k}\"" for k in WORDS) + "; middle half of the usual " + ", ".join(f"{rng(x)} ({k})" for k, x in t.items()) + "."]
