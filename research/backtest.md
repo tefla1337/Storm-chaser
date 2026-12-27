@@ -5764,3 +5764,30 @@ None is left out at any mountain, and on mornings 11 to 14, which the box covers
 **What it changes.** Nothing yet. On his yes `pipeline/app_far.py` adds the four to its file from the numbers in `detail.md`, and the redesign draws them. One change from section 70's sentences: the odds are written "4 in 10" and not "1 in N", since 1 in 2 or 1 in 3 is well off for 43 and 38%, and the range's share is out of ten as well.
 
 **Limits.** The third look at the same six winters of reports, so no fresh proof; it can't be had before this winter's are in. The five mountains share storms. The odds count one 6" morning and three alike. Snowmass stands in for Highlands. The range and the odds are the five mountains' together, scaled to each one's usual snow and usual odds, so they are not one mountain's own record. After "much quieter" the box shows the range and the odds of all "quieter" runs; both are likely high for it, and neither was measured. The European is new since May 2026. Rebuild: `far_detail.py` with `colorado-chart/` on `research-data` (`detail.md`, `detail-gauges.md`), seconds; it needs the private reports.
+
+## Alta and Jackson ten to fourteen mornings out: early or late, and a word only one ensemble says (PLAN §71; Dec 27 2026)
+**For Aybars: beside the word over a far stretch, the new app may say which end of it looks better, at Alta firmly and at Jackson narrowly.** That is the part that bears on which days to ask off, the February SLC trip first. And a "snowier" or "quieter" that only one of the two ensembles says is still worth saying, so nothing changes there. Nothing is live: how the app reads waits for his yes.
+
+**The readings (findings), as the rules set out** (rules and code reviewed on another model, revised at fa2d5c1, then read once at that commit). 706 and 692 runs, Nov 24 to Mar 23 over six winters, 73 ten-day blocks at each place, report mornings 10 to 14. Brackets: 95%.
+
+| | Alta | Jackson |
+|---|---|---|
+| **1. Early or late:** early snow over late, each of its usual, after "leans early" over after "leans late" | **"Say early or late"**: 2.71 times (1.86 to 4.16) | **"Say early or late"**: 1.78 times (1.07 to 3.20) |
+| After "leans early" / "leans late" (runs) | 1.34 (163) / 0.50 (154) | 1.27 (112) / 0.71 (109) |
+| The early mornings did better, each against its usual: after "leans early" / "leans late" / always | 58 / 22 / 39% | 65 / 29 / 44% |
+| Above 1 in | 6 of 6 winters | 5 of 6 (2022-23: 0.76) |
+| **2. A word only one ensemble says:** snow after "snowier" over snow after "quieter", each winter's level taken out | **"Holds with one"**: 2.28 (1.48 to 3.76) | **"Holds with one"**: 2.95 (1.94 to 4.64) |
+| What fell after them, of the usual (runs) | 143% (67) / 56% (50) | 157% (54) / 51% (40) |
+| Beside: when both say it | 3.55 (2.46 to 5.25); 182 / 42% | 3.88 (2.46 to 6.68); 160 / 42% |
+
+- **What a lean came to, in inches a morning, early then late:** Alta 5.9 and 4.4 after "leans early", 1.7 and 3.5 after "leans late"; Jackson 4.3 and 3.4, 1.7 and 2.3. "Leans late" is the more useful of the two: the early mornings rarely came out ahead after it.
+- **A lean is not a promise.** After "leans early" the early mornings did better 58% of the time at Alta and 65% at Jackson. It is said on about 45% of runs at Alta and 32% at Jackson.
+- **Jackson's is thin** *(looked at after the result)*: with 2021-22, 2024-25 or 2025-26 left out its range reaches 1. Alta's stays above 1.6 with any winter left out.
+- **On mornings 11 to 14,** what is left when NBM ends on the 10th, both point the same way: 2.56 (1.80 to 3.96) at Alta, 1.99 (1.25 to 3.60) at Jackson. One ensemble's word: 2.11 and 2.41.
+- **Two ensembles are better than one.** The word was worth more when both said it, as it would be even with forecasts as good as they say. The test asked only whether one is enough to say it. At Alta one ensemble's word can pass without skill about 1 time in 12.
+
+**Tried on a real run, 00z 12/27.** For January 7 to 10 neither place leans: 0.10 toward the late end at Alta and 0.12 toward the early end at Jackson, where 0.4 is the line. So the page would say nothing more. Alta's "quieter" there comes from the American alone (0.44, the European 0.92), and by reading 2 it stands.
+
+**What it changes.** Nothing yet. On his yes `pipeline/app_far.py` works out the lean for Alta and Jackson as it does for Colorado (`far_usual.json` gains their mornings 12 and 13), and the new app says it beside the word.
+
+**Limits.** At least the seventh look at these winters' reports, so no fresh proof; that comes with this winter's (`TODO.md`, Apr 30). Four readings at once: a lean that means nothing gets through 0 to 4 times in 60. Alta and Jackson share storms. The European is new since May 2026. 00z runs. It says which end does better against its own usual, not which morning. Rebuild: `far_lean.py` on `research-data` (`our-start/far-lean.md` is the page), seconds, nothing private.
