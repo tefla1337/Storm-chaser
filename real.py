@@ -12,12 +12,17 @@ sub("vec2 pv=vec2(pu.x,1.-pu.y);bool fine=po>0.","if(lk.w>.5){gl_FragColor=vec4(
 # live sun everywhere on the half-meter squares, instead of the painted light
 sub("nr=(1.-smoothstep(.35,1.1,fp))*smoothstep(.45,.68,N.y)*(1.-rkP)*sm;","nr=mix((1.-smoothstep(.35,1.1,fp))*smoothstep(.45,.68,N.y)*(1.-rkP),1.,rx.x)*sm;")
 sub("nr*=(.35+.65*s)*smoothstep(0.,.03,ed);","nr*=mix(.35+.65*s,1.,rx.x)*smoothstep(0.,.03,ed);")
+sub("N=normalize(N+vec3(g.x+g2.x*.6,0.,g.y+g2.y*.6)*.55*sn);","N=normalize(N+vec3(g.x+g2.x*.6,0.,g.y+g2.y*.6)*.55*sn*(1.+.5*rx.y));if(rx.y>0.){float k0=1.-smoothstep(.05,.20,fp);if(k0>0.){vec2 e=vec2(.05,0.),p=wp.xz;float a=rip(p);N=normalize(N+vec3(a-rip(p+e),0.,a-rip(p+e.yx))*1.5*k0*sn*rx.y*(.25+.75*smoothstep(.35,.75,vn(p*.045+7.))));}}")
+# the edge where snow meets rock, rounded between the half-meter dots instead of following their corners
+sub("float r0=texture2D(ct,pu).r;if(lk.z>0.","float r0=ed3>0.?BC(ct,pu,vec2(1536.)):texture2D(ct,pu).r;if(lk.z>0.")
+sub("uniform float c,k,f;varying vec2 u,pu;","uniform float c,k,f,ed3;varying vec2 u,pu;")
+sub("o.tw={value:new THREE.Vector4};","o.tw={value:new THREE.Vector4};o.ed3={value:0};")
 # snow glow: light that enters snow comes out again a little way off, so the edge of the shade is soft and bluish, and snow shines toward a low sun
 sub("if(nr>0.)H=mix(H,LT(N,ao,s,rl),pe*lk.x*nr);NR=nr;}","if(nr>0.)H=mix(H,LT(N,ao,s,rl),pe*lk.x*nr);NR=nr;if(rx.y>0.&&Lw.x>0.){float sw1=(1.-rkP)*sm*pe*rx.y,dl=dot(N,Ld);vec3 W=max(vec3(0.),(dl+vec3(.10,.17,.30))/(1.+vec3(.10,.17,.30)))-max(dl,0.);H+=W*Lw*(.25+.75*s)*.55*sw1;ad+=Lw*s*sw1*.30*pow(max(0.,dot(-V,Ld)*.5+.5),6.)*pow(1.-max(dot(N0,V),0.),2.);}}")
 # blowing snow in thin sheets over the ground, moving with the wind
 sub("q=mix(q,q*q*(3.-2.*q),.22*lk.x*step(.9,k)*NR);","""if(rx.w>0.&&tw.w>0.){vec2 W=tw.xy,Q=vec2(dot(wp.xz,W),dot(wp.xz,vec2(-W.y,W.x)));float T=tw.z,a=vn(vec2(Q.x/70.-T*.30,Q.y/11.+sin(Q.x/160.)*1.2)),b=vn(vec2(Q.x/26.-T*.85,Q.y/3.6+a*2.)),g0=vn(vec2(Q.x/420.-T*.11,Q.y/260.)),px=length(fwidth(wp.xz));b=mix(b,.5,smoothstep(1.5,6.,px));float D=smoothstep(.42,.95,a*.62+b*.38)*smoothstep(.28,.75,g0)*tw.w;q=mix(q,mix(vec3(.80,.88,.97),vec3(1.),.6),min(.85,D*1.5)*rx.w*(1.-ma*.5));}
  if(rx.z>0.){q=mix(q,q*q*(3.-2.*q),.30*rx.z*step(.9,k));q=pow(q,vec3(1.04,1.0,.97));}q=mix(q,q*q*(3.-2.*q),.22*lk.x*step(.9,k)*NR);""")
-sub(" float h3(vec3 p){"," float h2(vec2 p){vec3 q=fract(p.xyx*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}\n float vn(vec2 p){vec2 i=floor(p),f=p-i;f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1.,0.)),f.x),mix(h2(i+vec2(0.,1.)),h2(i+1.),f.x),f.y);}\n float h3(vec3 p){")
+sub(" float h3(vec3 p){"," float h2(vec2 p){vec3 q=fract(p.xyx*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}\n float vn(vec2 p){vec2 i=floor(p),f=p-i;f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1.,0.)),f.x),mix(h2(i+vec2(0.,1.)),h2(i+1.),f.x),f.y);}\n float rip(vec2 p){float w=vn(p*.42)*2.6;return vn(vec2(dot(p,vec2(.78,.62))*4.4+w,dot(p,vec2(-.62,.78))*1.05+w*.4));}\n vec4 cb(float v){vec4 n=vec4(1.,2.,3.,4.)-v,s=n*n*n;float x=s.x,y=s.y-4.*s.x,z=s.z-4.*s.y+6.*s.x;return vec4(x,y,z,6.-x-y-z)/6.;}\n float BC(sampler2D t,vec2 u,vec2 z){u=u*z-.5;vec2 f=fract(u);u-=f;vec4 X=cb(f.x),Y=cb(f.y),c=u.xxyy+vec2(-.5,1.5).xyxy,s=vec4(X.xz+X.yw,Y.xz+Y.yw),o=(c+vec4(X.yw,Y.yw)/s)/z.xxyy;float a=s.x/(s.x+s.y),b=s.z/(s.z+s.w);return mix(mix(texture2D(t,o.yw).r,texture2D(t,o.xw).r,a),mix(texture2D(t,o.yz).r,texture2D(t,o.xz).r,a),b);}\n float h3(vec3 p){")
 # far haze takes the sky's color in that direction
 sub("q=mix(q,mix(vec3(.72,.825,.925),vec3(.82,.845,.87),la.w),(1.-exp(-max(0.,1./gl_FragCoord.w-900.)/32000.))*la.x);","{vec3 hz=mix(vec3(.72,.825,.925),vec3(.82,.845,.87),la.w);float ex=32000.;if(rx.z>0.&&la.w<.5){float mu=max(0.,dot(normalize(wp-cameraPosition),normalize(Ld)));hz=mix(vec3(.62,.77,.92),vec3(1.,.92,.78),pow(mu,6.)*.6);ex=24000.;}q=mix(q,hz,(1.-exp(-max(0.,1./gl_FragCoord.w-900.)/ex))*la.x);}")
 # the sky, worked out from the sun's place
@@ -33,6 +38,7 @@ sub("const c=F.fm.visible&&q<reach*.75&&i<6;","const c=F.fm.visible&&q<rc*.75&&i
 sub("c?hour(F):i>7&&bald(F)","c?hour(F):i>mc+1&&bald(F)")
 sub("else if(!f&&q<reach&&i<8)f=F,i1=i","else if(!f&&q<rc&&i<ma)f=F,i1=i")
 sub("return{at,drop,open,paint,","return{again(){last=''},at,drop,open,paint,")
+sub("if(busy2>(small?0:1))break;","if(busy2>(small?0:RQ.farther?3:1))break;")
 # building a square rests only when it has worked 9 ms, not after every small step
 sub("const rest=()=>new Promise(","let rst=0;const rest=()=>RQ.farther&&!moving()&&performance.now()-rst<9?Promise.resolve():new Promise(")
 sub("setTimeout(t,80):requestAnimationFrame(()=>setTimeout(y));t()})","setTimeout(t,80):requestAnimationFrame(()=>setTimeout(()=>{rst=performance.now();y()}));t()})")
@@ -40,7 +46,7 @@ sub("setTimeout(t,80):requestAnimationFrame(()=>setTimeout(y));t()})","setTimeou
 sub("const full=Math.min(devicePixelRatio,2),mv=moving()","const full=RQ.sharp?Math.min(devicePixelRatio*1.5,3):Math.min(devicePixelRatio,2),mv=moving()")
 sub("TREES.cull();f(a,b)}}window.TREES=TREES;","TREES.cull();REAL.pre();f(a,b);REAL.post()}}window.TREES=TREES;"+r"""
 // REAL: switches for the test. shade in creases and light shafts are worked out at half size from a depth picture, then laid over the finished picture
-const REAL=(()=>{const names=['farther','sharp','sun','ao','glow','sky','drift','shafts'],on={};names.forEach(k=>on[k]=0);if(!gl)return{pre(){},post(){},on,names,set(){}};
+const REAL=(()=>{const names=['farther','sharp','edges','sun','ao','glow','sky','drift','shafts'],on={};names.forEach(k=>on[k]=0);if(!gl)return{pre(){},post(){},on,names,set(){}};
  let dt=null,at=null,W=0,H=0;const qs=new THREE.Scene,qm=new THREE.Mesh(new THREE.PlaneGeometry(2,2)),qc=new THREE.OrthographicCamera(-1,1,1,-1,0,1);qm.frustumCulled=false;qs.add(qm);
  const V='varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}',U={d:{value:null},sh:LU.sh,s2:LU.s2,iv:IV,cp:CP,Ld:LU.Ld,Lw:LU.Lw,px:{value:new THREE.Vector2},pj:{value:new THREE.Vector4},ik:{value:new THREE.Vector2(1,0)},lo:{value:0},a:{value:null}};
  const COM='uniform sampler2D d;uniform vec4 pj;uniform vec2 px;varying vec2 v;float Z(float h){return pj.z/(h-pj.w);}vec3 P(vec2 u){float z=Z(texture2D(d,u).r);return vec3((u*2.-1.)*pj.xy*z,-z);}';
@@ -55,7 +61,7 @@ const REAL=(()=>{const names=['farther','sharp','sun','ao','glow','sky','drift',
  function pre(){IV.value.copy(cam.projectionMatrix).multiply(cam.matrixWorldInverse).invert();CP.value.setFromMatrixPosition(cam.matrixWorld);const F=window.FLOWV?FLOWV():null;LU.tw.value.set(F?F[0]:0,F?F[1]:1,performance.now()/1000%3600,F?F[2]:0)}
  function post(){if(!on.ao&&!(on.shafts&&LU.Lw.value.x>0)||!M)return;size();const hid=[],old=R3.getRenderTarget(),ac=R3.autoClear;scene.traverse(o=>{if(o!==scene&&o.visible&&(o.isPoints||o.renderOrder==-9||o.renderOrder==-1||o.userData.cab)){hid.push(o);o.visible=false}});LU.lk.value.w=1;R3.autoClear=true;R3.setRenderTarget(dt);RAW(scene,cam);LU.lk.value.w=0;hid.forEach(o=>o.visible=true);
   const e=cam.projectionMatrix.elements,n=cam.near,f=cam.far;U.d.value=dt.depthTexture;U.px.value.set(1/W,1/H);U.pj.value.set(1/e[0],1/e[5],-f*n/(f-n),f/(f-n));U.ik.value.set(on.ao,on.shafts);U.lo.value=M.lo;qm.material=m1;R3.setRenderTarget(at);RAW(qs,qc);U.a.value=at.texture;qm.material=m2;R3.setRenderTarget(old);R3.autoClear=false;RAW(qs,qc);R3.autoClear=ac}
- function set(o){Object.assign(on,o);Object.assign(RQ,{farther:on.farther,sharp:on.sharp});FINE.again();LU.rx.value.set(on.sun,on.glow,on.sky,on.drift);ask()}
+ function set(o){Object.assign(on,o);Object.assign(RQ,{farther:on.farther,sharp:on.sharp});FINE.again();LU.ed3.value=on.edges;LU.rx.value.set(on.sun,on.glow,on.sky,on.drift);ask()}
  return{pre,post,on,names,set}})();window.REAL=REAL;window.TREES=TREES;""")
 # the wind the plumes use, for the sheets
 sub("ms.visible=false;scene.add(ms);\n let F=null,share=1","ms.visible=false;scene.add(ms);window.FLOWV=()=>{const W=blows();return on&&F&&W?[wx,wz,Math.min(1,Math.max(0,(W.v-9)/26))*mt.uniforms.o.value]:null};\n let F=null,share=1")
