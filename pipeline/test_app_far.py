@@ -87,7 +87,7 @@ def test_early_or_late():
 def test_the_run_before():
     tail = lambda now, was: af.words(RUN_ID, usual(now), usual(was, 29))["CO070"]["2027-01-04"]["why"][0].split("The run a day earlier ")[1]  # noqa: E731
     assert tail(.7, .7) == "also said quiet for all but the last of these days." and tail(.7, .4) == "said very quiet for all but the last of these days."      # it ends on the 6th, the word on the 7th
-    assert tail(.7, 1) == "said around average for all but the last of these days, so this is a change."
+    assert tail(.7, 1) == "said around average for all but the last of these days, so the word has changed."
     assert "earlier" not in af.words(RUN_ID, usual(.7))["CO070"]["2027-01-04"]["why"][0]
     assert "earlier" not in af.words("2026-11-24T00:00Z", usual(day=0), usual(day=0))["CO070"]["2026-12-05"]["why"][0]                                                         # no usual the day before the first
 
@@ -104,12 +104,14 @@ def test_the_pattern():
     for x, w in ((128.4, "about 200 miles off the West Coast"), (125, "near the West Coast"), (112, "over the West, upstream of Colorado"), (105, "over the Rockies"), (99, "east of Colorado, already past it")):
         assert {p(w_, low=x) for w_ in ("quiet", "around average", "very active")} == {dip + f"sits {w}. Pressure over the West is about usual. The European AI ensemble has nearly the same pressure over the West."}      # where it is, whatever the word
     assert p(low=None, eu=40, ai=40).startswith("No clear trough") and "there is higher than usual" in p(low=None, eu=40, ai=40) and "Pressure over the West is lower than usual." in p(eu=-30, ai=-30)
-    assert p(ai=-50).endswith("brings lower pressure into the West, a sign pointing the other way.") and p("very active", ai=-50).endswith(", which backs this up.") and p("around average", ai=-50).endswith(", which leans toward more snow.")
-    assert p(ai=50).endswith("keeps higher pressure over the West, which backs this up.") and p("around average", ai=50).endswith(", which leans toward less snow.") and p(ai=-50, clear=False).endswith("ensemble is not clearly different there.")
-    j = heights()
-    for d, x in zip(j["days"][10:14], (160, 140, 120, 104)):                                                     # the stretch's four days, at 5 pm on Jan 3 to 6
-        d["low"] = [x, x]
-    assert dip + "goes from about 1,800 miles off the West Coast to over the Rockies over these days." in af.pattern(j, "quiet", at)
+    assert p(ai=-50).endswith("brings lower pressure into the West, a sign against \"quiet\".") and p("very active", ai=-50).endswith(", which fits \"active\".") and p("around average", ai=-50).endswith(", which leans toward more snow.")
+    assert p(ai=50).endswith("keeps higher pressure over the West, which fits \"quiet\".") and p("around average", ai=50).endswith(", which leans toward less snow.") and p(ai=-50, clear=False).endswith("ensemble is not clearly different there.")
+    for days, w in (((160, 140, 120, 104), "is about 1,800 miles off the West Coast at first and over the Rockies by the end."), ((118, 112, 104, 98), "is over the West at first and east of Colorado by the end."),
+                    ((105, 160, 160, 105), "is anywhere from about 1,800 miles off the West Coast to over the Rockies over these days."), ((146, 140, 139, 144), "sits about 900 miles off the West Coast."), ((118, None, None, 118), "No clear")):
+        j = heights()
+        for d, x in zip(j["days"][10:14], days):                                                                 # the stretch's four days, at 5 pm on Jan 3 to 6
+            d["low"] = [x, x]
+        assert (w if w == "No clear" else dip + w) in af.pattern(j, "quiet", at), (days, af.pattern(j, "quiet", at))
     assert p(days=range(1, 14)) and p(days=range(1, 13)) is None                                                  # a run that ends a day short still tells; two days short doesn't
     one = heights()
     one["days"][9]["west"] = [900, 900]                                                                          # 5 pm on Jan 2 is in the report of the 3rd, before the stretch
@@ -127,7 +129,7 @@ def test_the_details_are_the_tested_ones():
     assert (fd.MUCH, fd.LEAN) == (af.MUCH, af.LEAN) and [(a[0], a[1] + 1, b[0], b[-1]) for a, b in fd.SPANS.values()] == [(m, m + 2, m + 2, af.LAST) for m in af.FIRST]
     assert set(af.FELL) == {af.say(v / 100) for v in range(0, 300)} and set(af.BEAT) == {v.split()[-1] for v in af.FELL}
     assert af.meant("quiet") == 'In six past winters the five Colorado mountains got about two thirds of their usual snow after "quiet" this far out. Counting all quiet runs together, it beat the usual about 1 time in 6.'
-    assert "too few winters" in af.meant("very active") and not any("too few" in af.meant(w) for w in af.FELL if w != "very active")
+    assert "no test of its own" in af.meant("very active") and not any("no test" in af.meant(w) for w in af.FELL if w != "very active")
 
 
 def test_no_word_outside_the_tested_dates():
