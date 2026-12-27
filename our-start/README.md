@@ -36,3 +36,8 @@ Rebuild: `python3 research/regrade.py run DATA OUT.md --reviewed` (DATA: a check
 Alta's and Jackson's inches ten to fourteen mornings out beside "snowier", "about usual" and "quieter than usual", on the rows above. The one run, Dec 27 2026, at main-repo commit b67cb67. `far/`'s American rows carry the wrong ground past hour 240 at Alta (its snow ratio 1 to 5% low); the script lifts them, the files are as pulled.
 
 Rebuild: `python3 research/far_utah_wyoming.py score DATA OUT.md --reviewed` (seconds; needs `ensembles/daily/`, `backtest/obs/`, `rendezvous-bowl/` too).
+
+## far-lean.md (PLAN section 71)
+Alta and Jackson ten to fourteen mornings out: whether a stretch leans early or late, and whether "snowier" or "quieter" holds when only one ensemble says it, on the same rows. The one run, Dec 27 2026, at main-repo commit fa2d5c1. Totals and shares only.
+
+Rebuild: `python3 research/far_lean.py score DATA OUT.md --reviewed` (seconds; the same folders as section 69).
