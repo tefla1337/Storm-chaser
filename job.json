@@ -1,10 +1,113 @@
-[{"name":"what costs","b":"webkit","phone":1,"views":["tower","mid"],"x":[
-["no trees","window._t=st.t;st.t=0","st.t=_t"],
-["no rock","FINE.cl.forEach(F=>{F.cl.visible=false});window._s=FINE.steep;FINE.steep=()=>{}","FINE.steep=_s"],
-["rock+sheet off, cut off","window._s=FINE.steep;FINE.steep=()=>{};FINE.cl.forEach(F=>{F.cl.visible=F.cu.visible=false;F.fm.material.uniforms.cn.value=0})","FINE.steep=_s"],
-["2 m ground only","window._s=FINE.steep;FINE.steep=()=>{};FINE.all.forEach(F=>{if(F.cl)F.cl.visible=F.cu.visible=false;if(F.fm)F.fm.visible=false;F.mesh.visible=true})","FINE.steep=_s"],
-["ground off, rock only","window._s=FINE.steep;FINE.steep=()=>{};FINE.all.forEach(F=>{if(F.cu)F.cu.visible=false;if(F.fm)F.fm.visible=false})","FINE.steep=_s"],
-["half the dots","window._p=window.devicePixelRatio;Object.defineProperty(window,'devicePixelRatio',{value:1.41,configurable:true})","Object.defineProperty(window,'devicePixelRatio',{value:2,configurable:true})"],
-["all ground plain color","window._m=[];scene.traverse(o=>{if(o.isMesh&&!o.isInstancedMesh&&o.renderOrder!=-9){_m.push([o,o.material]);o.material=new THREE.MeshBasicMaterial({color:0x8899aa,side:2})}})","_m.forEach(([o,m])=>o.material=m)"]
-]},
-{"name":"what costs","b":"chromium","phone":1,"views":["tower"],"rep":1,"x":[["no trees","window._t=st.t;st.t=0","st.t=_t"]]}]
+[
+{
+"name": "what costs",
+"b": "chromium",
+"phone": 1,
+"views": [
+"tower"
+],
+"rep": 2,
+"x": [
+[
+"no trees",
+"window._t=st.t;st.t=0",
+"st.t=_t"
+],
+[
+"no rock",
+"FINE.cl.forEach(F=>{F.cl.visible=false});window._s=FINE.steep;FINE.steep=()=>{}",
+"FINE.steep=_s"
+],
+[
+"rock+sheet off, cut off",
+"window._s=FINE.steep;FINE.steep=()=>{};FINE.cl.forEach(F=>{F.cl.visible=F.cu.visible=false;if(F.fm&&F.fm.material.uniforms.cn)F.fm.material.uniforms.cn.value=0})",
+"FINE.steep=_s"
+],
+[
+"2 m ground only",
+"window._s=FINE.steep;FINE.steep=()=>{};FINE.all.forEach(F=>{if(F.cl)F.cl.visible=F.cu.visible=false;if(F.fm)F.fm.visible=false;F.mesh.visible=true})",
+"FINE.steep=_s"
+],
+[
+"ground off, rock only",
+"window._s=FINE.steep;FINE.steep=()=>{};FINE.all.forEach(F=>{if(F.cu)F.cu.visible=false;if(F.fm)F.fm.visible=false})",
+"FINE.steep=_s"
+],
+[
+"half the dots",
+"window._p=window.devicePixelRatio;Object.defineProperty(window,'devicePixelRatio',{value:1.41,configurable:true})",
+"Object.defineProperty(window,'devicePixelRatio',{value:2,configurable:true})"
+],
+[
+"all ground plain color",
+"window._m=[];scene.traverse(o=>{if(o.isMesh&&!o.isInstancedMesh&&o.renderOrder!=-9){_m.push([o,o.material]);o.material=new THREE.MeshBasicMaterial({color:0x8899aa,side:2})}})",
+"_m.forEach(([o,m])=>o.material=m)"
+],
+[
+"no close-up look code",
+"for(const k of ['x']){}window._q=[];scene.traverse(o=>{if(o.isMesh&&o.material&&o.material.fragmentShader&&/uniform sampler2D t,d,l0/.test(o.material.fragmentShader)&&!_q.find(q=>q[0]==o.material))_q.push([o.material,o.material.fragmentShader])});_q.forEach(([m,f])=>{let s=f.replace(/\\/\\*C1\\*\\/if\\(fine[^]*?\\/\\*C2\\*\\//,'').replace(/\\/\\*CMP\\*\\/\\{[^}]*\\}/,'');m.fragmentShader=s;m.needsUpdate=true})",
+"_q.forEach(([m,f])=>{m.fragmentShader=f;m.needsUpdate=true})"
+],
+[
+"no holes cut (whole squares)",
+"for(const k of ['x']){}window._q=[];scene.traverse(o=>{if(o.isMesh&&o.material&&o.material.fragmentShader&&/uniform sampler2D t,d,l0/.test(o.material.fragmentShader)&&!_q.find(q=>q[0]==o.material))_q.push([o.material,o.material.fragmentShader])});_q.forEach(([m,f])=>{if(m.uniforms.cn&&m.uniforms.cn.value>0||m.uniforms.lo)return;m.fragmentShader=f.replace(/if\\(cn>\\.5\\)\\{.*?discard;\\}/,'').replace(/if\\(tn\\.x>0\\.\\)\\{[^}]*\\}/,'');m.needsUpdate=true})",
+"_q.forEach(([m,f])=>{m.fragmentShader=f;m.needsUpdate=true})"
+]
+]
+},
+{
+"name": "what costs",
+"b": "webkit",
+"phone": 1,
+"views": [
+"tower"
+],
+"x": [
+[
+"no trees",
+"window._t=st.t;st.t=0",
+"st.t=_t"
+],
+[
+"no rock",
+"FINE.cl.forEach(F=>{F.cl.visible=false});window._s=FINE.steep;FINE.steep=()=>{}",
+"FINE.steep=_s"
+],
+[
+"rock+sheet off, cut off",
+"window._s=FINE.steep;FINE.steep=()=>{};FINE.cl.forEach(F=>{F.cl.visible=F.cu.visible=false;if(F.fm&&F.fm.material.uniforms.cn)F.fm.material.uniforms.cn.value=0})",
+"FINE.steep=_s"
+],
+[
+"2 m ground only",
+"window._s=FINE.steep;FINE.steep=()=>{};FINE.all.forEach(F=>{if(F.cl)F.cl.visible=F.cu.visible=false;if(F.fm)F.fm.visible=false;F.mesh.visible=true})",
+"FINE.steep=_s"
+],
+[
+"ground off, rock only",
+"window._s=FINE.steep;FINE.steep=()=>{};FINE.all.forEach(F=>{if(F.cu)F.cu.visible=false;if(F.fm)F.fm.visible=false})",
+"FINE.steep=_s"
+],
+[
+"half the dots",
+"window._p=window.devicePixelRatio;Object.defineProperty(window,'devicePixelRatio',{value:1.41,configurable:true})",
+"Object.defineProperty(window,'devicePixelRatio',{value:2,configurable:true})"
+],
+[
+"all ground plain color",
+"window._m=[];scene.traverse(o=>{if(o.isMesh&&!o.isInstancedMesh&&o.renderOrder!=-9){_m.push([o,o.material]);o.material=new THREE.MeshBasicMaterial({color:0x8899aa,side:2})}})",
+"_m.forEach(([o,m])=>o.material=m)"
+],
+[
+"no close-up look code",
+"for(const k of ['x']){}window._q=[];scene.traverse(o=>{if(o.isMesh&&o.material&&o.material.fragmentShader&&/uniform sampler2D t,d,l0/.test(o.material.fragmentShader)&&!_q.find(q=>q[0]==o.material))_q.push([o.material,o.material.fragmentShader])});_q.forEach(([m,f])=>{let s=f.replace(/\\/\\*C1\\*\\/if\\(fine[^]*?\\/\\*C2\\*\\//,'').replace(/\\/\\*CMP\\*\\/\\{[^}]*\\}/,'');m.fragmentShader=s;m.needsUpdate=true})",
+"_q.forEach(([m,f])=>{m.fragmentShader=f;m.needsUpdate=true})"
+],
+[
+"no holes cut (whole squares)",
+"for(const k of ['x']){}window._q=[];scene.traverse(o=>{if(o.isMesh&&o.material&&o.material.fragmentShader&&/uniform sampler2D t,d,l0/.test(o.material.fragmentShader)&&!_q.find(q=>q[0]==o.material))_q.push([o.material,o.material.fragmentShader])});_q.forEach(([m,f])=>{if(m.uniforms.cn&&m.uniforms.cn.value>0||m.uniforms.lo)return;m.fragmentShader=f.replace(/if\\(cn>\\.5\\)\\{.*?discard;\\}/,'').replace(/if\\(tn\\.x>0\\.\\)\\{[^}]*\\}/,'');m.needsUpdate=true})",
+"_q.forEach(([m,f])=>{m.fragmentShader=f;m.needsUpdate=true})"
+]
+]
+}
+]
