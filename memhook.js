@@ -2,7 +2,7 @@
 w('activeTexture',(g,a)=>u=a[0]);w('bindTexture',(g,a)=>{bt[u+'.'+a[0]]=a[1]});w('bindBuffer',(g,a)=>{bb[a[0]]=a[1]});w('bindRenderbuffer',(g,a)=>rb=a[1]);w('bindVertexArray',(g)=>{bb[34963]=null});
 const bp=(f)=>({6409:1,6407:4,6402:4,6408:4,6402:4,34836:16,34842:8,33190:4,36012:4,35056:4,33321:1,33323:2}[f]||4);
 const cur=t=>bt[u+'.'+(t>=34069&&t<=34074?34067:t)];
-w('texImage2D',(g,a)=>{if(a[1])return;const t=cur(a[0]);let W,H;if(a.length>=9){W=a[3];H=a[4]}else{W=a[5].width||a[5].videoWidth;H=a[5].height}const o=T.get(t)||{};o.b=W*H*bp(a[2]);o.n=W+'x'+H+':'+bp(a[2]);o.m=0;T.set(t,o)});
+w('texImage2D',(g,a)=>{if(a[1])return;const t=cur(a[0]);let W,H;if(a.length>=9){W=a[3];H=a[4]}else{W=a[5].width||a[5].videoWidth;H=a[5].height}const o=T.get(t)||{};const q=(a.length>=9?a[7]:a[4])==33635?2:bp(a[2]);o.b=W*H*q;o.n=W+'x'+H+':'+q;o.m=0;T.set(t,o)});
 w('texStorage2D',(g,a)=>{T.set(cur(a[0]),{b:a[3]*a[4]*bp(a[2]),m:a[1]>1,n:a[3]+'x'+a[4]+':'+bp(a[2])})});
 w('generateMipmap',(g,a)=>{const o=T.get(cur(a[0]));if(o)o.m=1});w('deleteTexture',(g,a)=>T.delete(a[0]));
 w('bufferData',(g,a)=>B.set(bb[a[0]],{b:typeof a[1]=='number'?a[1]:a[1].byteLength,i:a[0]==34963}));w('deleteBuffer',(g,a)=>B.delete(a[0]));
