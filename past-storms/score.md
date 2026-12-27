@@ -46,3 +46,5 @@ What came lay between the lowest and highest of the 10 matches 87% of the time (
 | Good ski days, without temperature | 502 | 1.06 | 1.28 | -0.22 (-17%) | -0.33 to -0.11 | 17 of 21 | The look helps |
 | Good ski days, without wind | 502 | 0.98 | 1.28 | -0.30 (-23%) | -0.42 to -0.18 | 19 of 21 | The look helps |
 | Good ski days, without map | 502 | 0.90 | 1.28 | -0.38 (-30%) | -0.52 to -0.25 | 19 of 21 | The look helps |
+
+What came lay between the lowest and highest of the 10 matches 85% of the time (82% if they were drawn alike). Average miss of the middle: matches 7.3, storms that size 7.6. Middle half's width: 10.5 and 13.0.
