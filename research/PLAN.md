@@ -4450,6 +4450,28 @@ Then the same with **the dots pulled apart**: each moved away from the middle on
 - **Only if it tells something:** the good ski day with this wind in place of the old, on the same days. The unread reports are worth spending only if it reaches 65%, and that is asked first.
 - **Beside it, no reading:** each mountain, the calmer half against the windier, the ratings by fifths of wind. These ratings have been read once already, so a pass here is a lead, never proof. Built in `storm-ski/summit_cover.py` (`days`, `tries`, `look`) on `research-data`.
 
+## 65. On a storm day, could we have said which lifts would open late? (rules fixed Dec 27 2026, before any opening was set beside a wind or a forecast)
+**Why.** Aybars, Dec 27 2026: "It would be helpful to know expected or possible wind or avy mitigation holds for relevant lifts if the storm is big." The GO-day page already names lifts that "could be on hold", from wind, and says upper lifts may open late from 6" of new snow (`pipeline/ski_day.py`); neither line was ever set beside a lift. **Gate:** those two lines, and whether the updates may say the same for Snowbird or any other mountain. Nothing on a page changes without his yes.
+
+**The record.** Mineral Basin at Snowbird, from the resort's own posts (`research-data`, `storm-ski/mineral.csv`). Only Jan 15 2018 to Mar 14 2020, when it posted nearly every day the lifts ran: 251 days open, held or shut. Later the account posts mostly when something is late, so a quiet day can't be told from a normal one. **Late:** not open by 11 am, held or shut all day. Three open days with no hour posted are left out. The posts often don't say why, so wind and avalanche work are one outcome here.
+
+**What we would have known**
+- **At 4 am:** Collins' new snow on that morning's report (the page's own is a stake at 4 am), and the strongest hour from 9 am to 1 pm of HRRR's 2 am run at the cell and factor the storm maps use for Snowbird (`app_wind.py`: 1.06).
+- **Two or three days ahead:** the American control run's snow over 48 hours and its wind at 700 mb, already on file by date (`storm-ski/cold_calm.csv`; no winter 2019-20).
+
+**Reading 1, the page's two lines as they stand** (6" or more on the report; average wind times 1.72 at 35 mph or more), each alone and either one: flagged days late, other days late, share of the late days caught.
+- **"Worth saying as likely":** flagged days late 60% or more with the 90% range over 45%, and half of the late days caught.
+- **"Worth saying as a maybe":** flagged days late at least twice as often as the others, the 90% range of that ratio over 1.3.
+- **"No use":** anything else.
+
+**Reading 2, two or three days ahead:** the same words, for the fifth of days with the most forecast snow, the fifth with the most wind, and either. A fifth, so no line is picked after seeing it.
+
+**Beside them, no reading:** how often a late day had more snow, or more wind, than an open one (50% is chance); a table of snow by wind; the same for not open by 1 pm; each winter; the days after a late day left out, since a long closure counts many times.
+Ranges: weeks redrawn whole, 4,000 times. One run.
+
+**Seen before the rules were fixed.** §34's count by day of the storm: open by 11 am on 1 of 16 first big mornings, 7 of 16, 7 of 15, 10 of 14 on the next three, and 76% of all posted days. So big snow is known to go with late openings, and reading 1's snow line is expected to pass; its size, the wind and the forecasts aren't known. **Weak spots:** one lift at one resort, two winters and a half; Mineral Basin is a back side reached by a tunnel or the ridge and is held far more than front-side lifts, so its odds are not another lift's; an older HRRR than today's; posts read by hand.
+**If Aybars allows the rest of the posts to be read,** other lifts at Snowbird and Alta are read once by the same rules, each lift on the days its account posted daily. Built in `research/lift_holds.py` (`pull`, `read`).
+
 ## Order
 1. Done Dec 15: the archive probe; the Rendezvous Bowl record; the first extraction sample (result and next
    step on `research-data`, `extraction-sample/RESULT.md`); the Hours fill, which mostly failed
