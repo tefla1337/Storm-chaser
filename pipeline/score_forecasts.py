@@ -213,7 +213,7 @@ place of the call made before the storm:
 Short updates (Dec 26 2026; Aybars: DECISIONS.md, "seven app updates a day"; pipeline/SCAN-SHORT.md). Four a day, about 12:20, 4:35, 6:20 and 11:30 pm MT, each on one new
 run. Fixed before any such row existed. `writer` ends /short@HH:MM, before the start and from it: with four a day, the clock says which.
   - Until the start: a short row counts only where that day has no other row of ours for the site and source that shares a morning with it (counted_rows(), not_counted()).
-    So the row that counts is the one it was without short updates. It can still be a storm's final call and be a pair's last revision, as an afternoon's can: those take the
+    So wherever a main update logged that day, the row that counts is the one it was without short updates; on a day none did, the short one counts. It can still be a storm's final call and be a pair's last revision, as an afternoon's can: those take the
     latest row.
   - From the start it is a standing number like any other: the newest row logged by 7:00 pm, so the ones of 12:20, 4:35 and 6:20 can be graded, and that of 11:30 pm counts for
     mornings from the day after next on. "Did the second update help?" has no fair pair where a short update's row is the graded one, and "Moved away from NBM" leaves them out.

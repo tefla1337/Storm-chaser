@@ -844,7 +844,7 @@ def graded(main, today):
     grades (score_forecasts.final_calls: the last for the whole storm issued before its first morning), the snow the resort's own reports (snow_obs)."""
     slugs, _, _ = sf.load_resorts(ROOT)
     reported, xs, out = sf.load_reported(main), [], {}
-    for i, r in enumerate(bs.system_ranged(bs.read_forecasts(main))):
+    for i, r in enumerate(bs.system_ranged([r for r in bs.read_forecasts(main) if not sf.late_row(r)])):
         first, last, _ = sf.snow_window(r)
         xs.append({"site": r["site"].strip(), "issued": r["issued"].strip(), "first": first, "last": last, "_i": i, **{k: sf.num(r[f"snow_{k}"]) for k in ("lo", "ml", "hi")}})
     for x in sf.final_calls(xs, "first", "last")[1]:

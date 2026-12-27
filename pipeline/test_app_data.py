@@ -574,6 +574,15 @@ def test_the_title_when_none_was_written():
                    "Across the West", "Across the West"], out
 
 
+def test_a_short_updates_number_after_9_pm_is_never_the_one_we_are_judged_by():
+    """graded(): the scorer refuses it (score_forecasts.late_row), so the page's "how our last calls did" does too."""
+    head = "issued,site,start,end,water_ml,water_lo,water_hi,snow_ml,conf,source,note,snow_lo,snow_hi,snow_from,snow_to,pw_ml,pw_lo,pw_hi,method,writer\n"
+    line = "2026-12-28,CLN,2026-12-28,2026-12-28,,,,{},low,system,,1,20,2026-12-29,2026-12-29,,,,m18,opus-5.5/{}\n"
+    reported = "morning,resort,snow_24h,kind,base,pct_open,report_time,captured,note,window,swe_24h,snow_since_close\n2026-12-29,alta,9,reported,,,9:00am,2026-12-29,x,report,,\n"
+    ours = lambda clock: ad.graded(temp_main(reported=reported, forecasts=head + line.format(5, "afternoon") + line.format(12, f"short@{clock}")), dt.date(2026, 12, 30))["CLN"][0]["ml"]  # noqa: E731
+    assert (ours("18:20"), ours("23:31")) == (12, 5)
+
+
 def test_what_a_short_update_saw_is_on_the_page():
     """app.js looked(), and a card's trend naming the short update's clock."""
     if not shutil.which("node"):
