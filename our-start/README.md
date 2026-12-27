@@ -31,3 +31,8 @@ Rebuild: `python3 research/big_odds.py pull chase-bar/reforecast OUT` (reads som
 The same past storms on every version of our computed storm total. `regrade.md`: the one run, Dec 26 2026, at main-repo commit a697e8f. Reading: `research/backtest.md` "Past storms on each version of our method". This winter's rows here aren't used.
 
 Rebuild: `python3 research/regrade.py run DATA OUT.md --reviewed` (DATA: a checkout of this branch).
+
+## far-inches-and-words.md (PLAN section 69)
+Alta's and Jackson's inches ten to fourteen mornings out beside "snowier", "about usual" and "quieter than usual", on the rows above. The one run, Dec 27 2026, at main-repo commit b67cb67. `far/`'s American rows carry the wrong ground past hour 240 at Alta (its snow ratio 1 to 5% low); the script lifts them, the files are as pulled.
+
+Rebuild: `python3 research/far_utah_wyoming.py score DATA OUT.md --reviewed` (seconds; needs `ensembles/daily/`, `backtest/obs/`, `rendezvous-bowl/` too).
