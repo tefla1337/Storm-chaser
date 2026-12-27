@@ -21,8 +21,8 @@ def write(f,h,bits,P,C,I):
 def drawn(m,k,h,bits):
     # where any snow depth shows rock, grown by 8 m: the page draws the faces only there
     W=h['w'];Hh=h['h'];kk=-(-W*Hh//8);a=np.unpackbits(bits[:kk])[:W*Hh].reshape(Hh,W);b=np.unpackbits(bits[kk:])[:W*Hh].reshape(Hh,W);u=np.zeros((Hh,W),bool)
-    for d in['','jackson-d31/','jackson-d111/']:
-        f=V+d.replace('jackson',m)+f'{m}-t{k}-rock.webp'
+    for d in['']+[x+'/' for x in sorted(os.listdir(V)) if x.startswith(m+'-d') and os.path.isdir(V+x)]:
+        f=V+d+f'{m}-t{k}-rock.webp'
         if os.path.exists(f):u|=np.asarray(Image.open(f).convert('L').resize((W,Hh),Image.BILINEAR))>40
     return (u&(a>0))|(b>0)
 if __name__=='__main__':

@@ -20,7 +20,7 @@ def get(k):
 # Levels: 0 green, 1 blue, 2 blue/black, 3 black, 4 double black, 5 extreme (EX). Each parser gives (name, level, open, groomed),
 # open being True, False or 'part'. A word these tables don't know raises, so a renamed field can't pass as "all closed".
 OPEN={'open':True,'OPEN':True,'closed':False,'CLOSED':False,'lower_open':'part','upper_open':'part','partially_open':'part','closed_race_in_progress':False,'open_ski_school_only':False,'hold':False,'on_hold':False}
-GROOM={'Yes':True,'No':False,'groomed':True,'not_groomed':False,'':False,'Groomed AM':True,'Groomed PM':True}
+GROOM={'groomed_pm':True,'groomed_am':True,'Yes':True,'No':False,'groomed':True,'not_groomed':False,'':False,'Groomed AM':True,'Groomed PM':True}
 def powder(s):
     m=dict(GreenCircle=0,BlueSquare=1,BlueBlackSquare=2,BlackDiamond=3,DoubleBlackDiamond=4,ExtremeTerrain=5)
     return [(t['Name'],m[t['TrailIcon']],OPEN[t['StatusEnglish']],GROOM[t['Grooming']]) for a in json.loads(s)['MountainAreas'] for t in a['Trails'] if t['TrailIcon'] in m]
@@ -47,10 +47,10 @@ def one(k):
     return r,max(d,default=None)
 def lists(n):return [t for k in PART.get(n,(n,)) for t in one(k)[0]]
 # Names differ a little between the map and the lists. Literal name first ("Crags Run" is not "The Crags"), then looser.
-ALIAS={'winterpark':{"Baldy's":'Baldys Chute',"Jeff's":'Jeffs Chute',**{c+' Chute':'Alphabet Chutes' for c in 'ABCDEFG'}},
- 'copper':{'The Taco / Curecanti':'The Taco'},'altabird':{'Cirque Trail':'Cirque Traverse','Three Bears':'3 Bears','East Baldy Traverse':'East Baldy Traverse (EBT)','West 2nd South On-Ramp':'W. 2nd S. On-Ramp'},
- 'abasin':{**{f'Steep Gully {i}':f'SG {i}' for i in range(1,6)},**{f'{x} Tree Chute':'Tree Chutes 1-8' for x in('1st','2nd','3rd','4th','5th','6th','7th','8th')},"David's Run":"1st Alley - David's Run",'4th Alley':'4th Alley (West Alley)','Noth Fork':'North Fork','West Gullly':'West Gully','TB Glade':'TB Glades','Cabin Glades':'Cabins Glades'},
- 'highlands':{'Exibition':'Exhibition','Riverside Dr.':'Riverside Drive','T-Lazy Catwalk':'T-Lazy-7 Catwalk',"Troyer's Trail":"Troyer's",'Heather-Bedlam':'Heatherbedlam','Jerome':'Jerome Park'},
+ALIAS={'winterpark':{"Willett's Way":'Willets Way','Johnstone Junction':'Johnstones Junction',"Baldy's":'Baldys Chute',"Jeff's":'Jeffs Chute',**{c+' Chute':'Alphabet Chutes' for c in 'ABCDEFG'}},
+ 'copper':{'The Taco / Curecanti':'The Taco','Sail Away Glade':'Sail Away Glades'},'altabird':{**{f'Get Serious Chute #{i}':'Get Serious Chutes' for i in(1,2,3)},'Spiney Chutes Area':'Spiney Chutes','Cirque Trail':'Cirque Traverse','Three Bears':'3 Bears','East Baldy Traverse':'East Baldy Traverse (EBT)','West 2nd South On-Ramp':'W. 2nd S. On-Ramp'},
+ 'abasin':{**{f'Steep Gully {i}':f'SG {i}' for i in range(1,6)},**{f'{x} Tree Chute':'Tree Chutes 1-8' for x in('1st','2nd','3rd','4th','5th','6th','7th','8th')},"David's Run":"1st Alley - David's Run",'4th Alley':'4th Alley (West Alley)','Noth Fork':'North Fork','West Gullly':'West Gully','TB Glade':'TB Glades','Bailey Brothers':'Bailey Bros.','Cabin Glades':'Cabins Glades'},
+ 'highlands':{'G-0':'G-Zero','Aces & Eights':'Ace\'s & 8"s',"Bob's Glade":"Bob's Glades",'Separator':'Sepperator','Sherwood Forest':'Sherwood Forrest','Why Knot':'Why Not','Exibition':'Exhibition','Riverside Dr.':'Riverside Drive','T-Lazy Catwalk':'T-Lazy-7 Catwalk',"Troyer's Trail":"Troyer's",'Heather-Bedlam':'Heatherbedlam','Jerome':'Jerome Park'},
  'snowmass':{'West I':'West 1 & 2','West II':'West 1 & 2'}}
 def norm(s,base=False):
     s=unicodedata.normalize('NFKD',s).encode('ascii','ignore').decode().lower().replace('&','and').replace("'",'');s=re.sub(r'\bst\b\.?','saint',s)

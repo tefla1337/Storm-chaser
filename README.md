@@ -37,6 +37,15 @@ mountain. It never touches GO / WATCH / SKIP and is not for the backcountry.
 - **Sources:** USGS 3DEP terrain and aerial photos, USFS tree cover, OpenStreetMap runs and lifts (ODbL), run ratings
   from each resort's own list and OpenStreetMap where a list lacks the run. three.js r128 is MIT, Barlow is OFL.
 
+## Checked against the real mountains (Dec 27 2026)
+Aybars asked for the maps to be checked against real terrain. What changed in `maps/`:
+- **Jackson without spring snow.** Its laser scan was flown on May 29 and 30, 2021, with snow still on (11 feet in Corbet's). It was taken out with a snow-free scan from August 2008,
+  and heights, light, rock and 3D rock were made again. `jackson-h` (the wide 5 m heights), wind, sun and the ski plans did not change. **Any later Jackson redraw must start from the
+  cleaned bare ground** (`bgnew/` in the project files, terrain-audit/ready/ready.tar), and `b1.py` must level the scan against the old ground, or the rock lands up to 21 inches low.
+- **Phone rock** that was missing at the Dec 24 depth on four maps, **3,000 trees** on runs cut after the scans (Steamboat, A-Basin), **22 run lines** moved off a cliff, **14 run names** spelled as
+  the resorts' own lists do, and the drop heights at Broom Closet and Big Kong.
+- `make/look/phones/lite.py`, `make/resort.py`, `make/areas.py` and `make/areas.json` go with these. Undo: revert the one commit.
+
 ## Taken off the site (Dec 27 2026)
 Aybars agreed to drop three layers to free 332 MB of the site's 1 GB, for ground detail instead. Nothing has to be made
 again to bring one back: commit `a999e1b` still holds every file. From the top of the branch:
