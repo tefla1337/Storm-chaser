@@ -5419,3 +5419,40 @@ Beside it, descriptions; the bands were fixed before, the pattern in them wasn't
 **What it changes.** Nothing in a number or a call. Aybars's page shows the four bands and where the thirty members have the center. The leads go to `IMPROVE.md`: whether our own start is already lower on those storms isn't known.
 
 **Limits.** "Center" is where the flow at 18,000 feet turns hardest, averaged over about 500 miles, on one map a day; the strongest in four days may belong to a second storm. It says where, not whether the trough split. Rebuild: `research/how_far_south.py`; the maps, outputs and the later look (`north.py`) are in `past-storms/south/` on `research-data`.
+
+## Alta or stay in Colorado: do the numbers pick the better side? (PLAN §63; Dec 27 2026)
+**For Aybars: once Alta shows 12"+ for three mornings four days out, a good storm in Colorado is a weaker reason to stay than it feels, on inches.** In 21 winters that came up 399 times (a run a day in the last six). Alta got at least 6" more than the Colorado mountain that looked best in 63% of them, and Colorado got more in 21%. How much Colorado was expected to get made little difference. How far apart the two numbers were did:
+
+| Four days out, Alta's number is | Cases | Alta got 6"+ more | Colorado got more | Alta's extra, average |
+|---|---|---|---|---|
+| 6" or more above Colorado's best | 257 | 70% (61 to 77%) | 15% | 11.9" |
+| 0 to 6" above | 121 | 55% (42 to 66%) | 28% | 6.3" |
+| behind | 21 | 29% (11 to 48%) | 52% | 0.0" |
+
+**The dot chart isn't worth building.** Its dots sat too close together, and spread out properly they knew nothing our two numbers don't.
+
+**The readings (findings), as the rules set out** (rules and code reviewed before the one run, commits 43f6509 and 243f96e):
+
+| | What came out | Word |
+|---|---|---|
+| 1. The middle 80% of the dots held what fell, Colorado | 71% (68 to 73), 1,980 windows; pulled apart 76% (73 to 78) | "Too narrow"; pulled apart "About right" |
+| 1. The same, the gap between Alta and home | 72% (63 to 80), 238 cases; pulled apart 75% (67 to 83) | "Too narrow"; pulled apart "Not settled" |
+| 2. Odds from the dots pulled apart against odds from the two numbers | miss 2% smaller (-5 to 9) | "Nothing shown beyond the two numbers" |
+| 3. Going only when Alta's number is 6"+ above home's, against always going | -0.0" a case (-1.1 to +0.9); +0.6 in the six winters, -0.3 in the fifteen | "Not shown to pick better than always going" |
+
+- **1: Colorado's spread needed about 15% more, Alta's about 5%.** A-Basin was the worst (63% held, more often under than over). In gauges and water it was 63% in Colorado (§16); against the resorts' own reports, in snow, it is less bad.
+- **The mockup's odds ran a little low.** The dots said Alta by 6"+ 59% of the time and it came 65%. Where they gave Alta less than one chance in three (30 cases) it still won 37%.
+- **3: staying home on the close ones saved a third of the drives or more and cost nothing in inches,** which is what 6" being worth the drives means. If the drives are worth more, the comparison starts to pay: at 9" it did 0.9" a case better than always going, and at 12", where always going loses to staying home, it still came out 1.0" ahead of home (the six winters, no reading). So the 6", Claude's guess, matters more than the chart.
+- **Three to five days out it held up, at seven it didn't:** picking by the numbers beat always going by 0.9", 0.6", 0.1", then -0.1" at six and -0.6" at seven.
+
+**Looked at after the reading** (descriptions, `after.py` in the data folder)
+- **How far apart, not how much:** Alta by 6"+ came 19 points more often with its number 6"+ above (+8 to +30). With Colorado's number at 9" or more it came 62% of the time, against 66% below that (-12 to +5 points).
+- **Colorado's three mornings a day later** (storms get there later): 62% in place of 65% in the six winters, 55% in place of 61% in the older ones, with the same steps by how far apart the numbers were. With Alta 0 to 6" above it was about 4 in 10, with Colorado ahead about 1 in 3.
+- **The winner's luck didn't show.** Home is the best-looking of five mountains, so its number should lean high; it said 12.1" and 12.4" came (older winters 11.4" and 11.2").
+- **He can choose Colorado's mountain in the morning.** Against whichever of the five did best, known only afterward, Alta was 6"+ ahead in 57% of 153 cases, not 66%.
+
+**This New Year's, on the numbers of 12/27 overnight: about a coin flip.** Alta 16" on the January 2 and 3 reports, Winter Park 12" on January 2 to 4, so 4" apart with Colorado's snow a day later. In past cases like that Alta brought 6" more about 4 times in 10 and Colorado got more about 1 time in 3 (55% and 28% on the same mornings). The mockup, a night earlier against Steamboat's 12", said 44% and 34%. It is six days out; the past cases are four.
+
+**What it changes.** Nothing yet. By the rules the mockup isn't used, and a trip's update may carry one sentence with the count and no lean. Proposed to Aybars (`IMPROVE.md`).
+
+**Limits.** Inches only: nothing on how it skied, wind or open terrain, which is what has spoiled his trips. "Our number" is a stand-in made from the ensembles, since our real calls aren't on file for past winters. The cases of one storm repeat (238 runs in 62 ten-day blocks); the ranges redraw whole winters. The older winters are five members of an older American model with gauges for Colorado, two thirds of reading 3. Winters differed: Alta won 43 to 48% in 2020-21, 2021-22 and 2025-26, and 74 to 81% in the three between. Rules: `PLAN.md` §63. Rebuild: `research/alta_or_home.py` with `alta-or-home/` on `research-data`, seconds; it needs the private reports.
