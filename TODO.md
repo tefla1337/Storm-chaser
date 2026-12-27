@@ -104,6 +104,7 @@ item when it's done (CLAUDE.md, "One home per fact").
 - [ ] **Mon Dec 28:** verify `live/jackson-2026-12-25` (Fri–Sun mornings; fallback Tue Dec 29).
 - [ ] **Mon Jan 4:** verify `live/utah-2026-12-31` (Dec 31 – Jan 3 mornings; fallback Tue Jan 5).
 - [ ] **Mon Jan 4:** verify `live/jackson-2026-12-31` (Dec 31 – Jan 3 mornings; fallback Tue Jan 5).
+- [ ] **Mon Jan 4, with those two:** set Alta's four mornings (Dec 31 to Jan 3) beside the ten past storms on Aybars's "Storms like this one" page (`research/backtest.md`, "Do past storms that looked like this one"): which side it landed on (six at 20.5" or more, four under 8") and how many good ski days. One storm; it proves nothing alone.
 - [ ] **First monthly review (~the 10th) with 20 storms that have a winner on the scorecard's "three-model average against NBM alone", or Fri Apr 30 2027 if that comes first:** read it once (bar fixed Dec 24 2026, `pipeline/score_forecasts.py` header, "Three-model start"). The average closer in more storms than NBM: it stays the start.
       Otherwise, a tie included: back to NBM, the card and `SCAN.md`'s step come out, and the method version is bumped. Before then nobody acts on the tally. If `research/PLAN.md` §11 gives its own outcome first, that proposal goes to Aybars beside it.
 - [ ] **Mon Mar 15 2027 (first weekday of daylight time):** check the Aspen pages' clock in `obs` `aspen/log.csv`: "Last

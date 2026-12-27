@@ -4,6 +4,7 @@ import datetime as dt
 import pathlib
 import subprocess
 import sys
+import tempfile
 
 import numpy as np
 
@@ -65,6 +66,20 @@ q = s.grade(L, truth, s.fair_crps)
 assert len(q) == len(L) and np.mean([i - j for *_, i, j in q]) < 0
 q = s.grade(L, {d: None if d.month == 11 else 1. for d in L}, s.fair_crps)
 assert len(q) == 90 and all(i == j == 0 for *_, i, j in q)
+
+# six sets of matches put together: one storm under its most frequent run, counted once a set
+a, b, c = D(2010, 1, 15), D(2010, 1, 17), D(2006, 12, 22)
+got = s.together([([a, c], [.1, .3]), ([a], [.2]), ([b], [.1]), ([c], [.4])])
+assert [v[:2] for v in got] == [(a, 3), (c, 2)] and abs(got[1][2] - .35) < 1e-9, got
+
+# the packed file gives the same runs back
+with tempfile.TemporaryDirectory() as tmp:
+    tmp = pathlib.Path(tmp)
+    np.savez(tmp / "2010-12-20.npz", **run([.5, 0, 0, 1], t=-6.25, tilt=1))
+    (tmp / "packed").mkdir()
+    s.pack(tmp, tmp / "packed/runs.npz")
+    (d, x), (e, y) = next(s.saved(tmp)), next(s.saved(tmp / "packed"))
+    assert d == e and all(np.abs(x[k] - y[k]).max() <= .501 / n for k, n in s.WHOLE.items())
 
 assert "size" not in s.LOOKS, "size has no second say among storms of one size"
 

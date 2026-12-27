@@ -6,6 +6,7 @@ Usage (RUNS holds what `pull` saved; DATA is a checkout of research-data):
     past_storms.py counts RUNS DATA                 how many storms and matches there are, forecasts only: no report is opened
     past_storms.py tries  RUNS DATA                 what the test can see, on made-up reports
     past_storms.py score  RUNS DATA --reviewed      the one read
+    past_storms.py pack   RUNS OUT.npz              every saved run in one file, as research-data keeps it (past-storms/runs.npz); RUNS may be a folder that holds that file
     past_storms.py like   RUNS DATA YYYY-MM-DD OUT.json      the closest past storms for the run of that date (pulled if missing), with what they brought
 
 A run of date r covers the four report mornings r+4 to r+7. Tests: pipeline/test_past_storms.py. Needs numpy; pull needs pygrib and requests.
@@ -92,18 +93,18 @@ def wanted(day, m):
     return out
 
 
-def one_run(job):
-    out, day = job
+def one_run(job, members=None):
+    (out, day), members = job, members or MEMBERS
     f = out / f"{day}.npz"
     if f.exists():
         return
     with ThreadPoolExecutor(16) as ex:
-        want = [(m, *w) for m, ws in zip(MEMBERS, ex.map(lambda m: wanted(day, m), MEMBERS)) for w in ws]
+        want = [(m, *w) for m, ws in zip(members, ex.map(lambda m: wanted(day, m), members)) for w in ws]
         got = list(ex.map(lambda w: get(w[3], w[4]), want))
     x = {k: np.full((5, len(HOURS[k]), *((len(LATS), len(LONS)) if k == "z" else (len(PTS),))), np.nan, "f4") for k in HOURS}
     for (m, k, h, _, _), msg in zip(want, got):
         if msg:
-            x[k][MEMBERS.index(m), HOURS[k].index(h)] = value(msg, k)
+            x[k][members.index(m), HOURS[k].index(h)] = value(msg, k)
     if short := {k: int(np.isnan(v).sum()) for k, v in x.items() if np.isnan(v).any()}:
         return print(day, "not whole:", short, flush=True)
     x["t"] -= 273.15
@@ -128,15 +129,15 @@ BOX = np.ix_((LATS <= 55) & (LATS >= 25), (LONS >= -140) & (LONS <= -100))
 
 
 def look(x, place):
-    """One run at one place, five members taken together: model inches (four mornings, their total), the share in the last two, temperature and wind while it snows in each half, the 500 mb maps."""
+    """One run at one place, its members taken together: model inches (four mornings, their total), the share in the last two, temperature and wind while it snows in each half, the 500 mb maps."""
     i = list(PTS).index(place)
     p, mid = x["p"][:, :, i] / 25.4, np.array(WET) - 3
     t, u, v = (np.array([np.interp(mid, AIR, m) for m in x[k][:, :, i]]) for k in "tuv")
     snow = p * np.select([t <= RATIOS[0][0], t <= RATIOS[1][0]], [RATIOS[0][1], RATIOS[1][1]], RATIOS[2][1])
-    days = snow.reshape(5, 4, 4).sum(2).mean(0)
+    days = snow.reshape(len(p), 4, 4).sum(2).mean(0)
     half = []
     for h in (slice(0, 8), slice(8, 16)):
-        w = p[:, h] if p[:, h].sum() / 5 >= .05 else np.ones_like(p[:, h])          # next to no water: the plain average
+        w = p[:, h] if p[:, h].sum() / len(p) >= .05 else np.ones_like(p[:, h])          # next to no water: the plain average
         half.append([float((w * a[:, h]).sum() / w.sum()) for a in (t, u, v)])
     z = x["z"][(slice(None), *BOX)] / 10
     c = np.cos(np.radians(LATS[(LATS <= 55) & (LATS >= 25)]))[None, :, None] * np.ones(z.shape)
@@ -149,15 +150,33 @@ def gap(a, b, k):
     return abs(np.log(a["size"] / b["size"])) if k == "size" else float(np.sqrt(np.sum((np.asarray(a[k]) - np.asarray(b[k])) ** 2)))
 
 
+WHOLE = {"p": 100, "t": 100, "u": 100, "v": 100, "z": 1}          # the packed file keeps whole numbers: hundredths, and metres of height
+
+
+def saved(runs):
+    """(run date, its fields) of every saved run, from the packed file if there is one."""
+    if (runs / "runs.npz").exists():
+        with np.load(runs / "runs.npz") as z:
+            x = {k: z[k] for k in (*WHOLE, "day")}
+        for i, d in enumerate(x["day"]):
+            yield dt.date.fromisoformat(str(d)), {k: x[k][i] / n for k, n in WHOLE.items()}
+        return
+    for f in sorted(runs.glob("*-*-*.npz")):
+        with np.load(f) as z:
+            yield dt.date.fromisoformat(f.stem), dict(z)
+
+
+def pack(runs, out):
+    q = list(saved(runs))
+    np.savez_compressed(out, day=[str(d) for d, _ in q], **{k: np.rint(np.stack([x[k] for _, x in q]) * n).astype("i2") for k, n in WHOLE.items()})
+
+
 @functools.lru_cache(None)
 def load(runs):
     """{place: {run date: look}}, this winter's left out."""
     out = {p: {} for p in PLACES}
-    for f in sorted(runs.glob("*-*-*.npz")):
-        d = dt.date.fromisoformat(f.stem)
+    for d, x in saved(runs):
         if ski.winter(d) < 2026:
-            with np.load(f) as z:
-                x = dict(z)
             for p in PLACES:
                 out[p][d] = look(x, p)
     return out
@@ -320,47 +339,68 @@ def score(runs, data):
               f"Middle half's width: {np.mean([np.subtract(*np.percentile(m, (75, 25))) for _, _, m in q]):.1f} and {np.mean([np.subtract(*np.percentile(s, (75, 25))) for _, s, _ in q]):.1f}.")
 
 
+def together(q):
+    """[(run date, in how many sets, its average place in the line)] from the matches of several sets, most often first. Runs of one storm count as one, under the one that came up most."""
+    n, place = collections.Counter(d for near, _ in q for d in near), collections.defaultdict(list)
+    for near, line_ in q:
+        for d, r in zip(near, line_):
+            place[d].append(r)
+    kept = []
+    for d in sorted(n, key=lambda d: (-n[d], np.mean(place[d]))):
+        if all(abs((d - k).days) >= APART for k in kept):
+            kept.append(d)
+    votes = [(k, sum(any(abs((d - k).days) < APART for d in near) for near, _ in q), float(np.mean(place[k]))) for k in kept]
+    return sorted(votes, key=lambda v: (-v[1], v[2]))
+
+
 def like(runs, data, day, out):
-    L = load(runs)
-    live = runs.parent / "live"
-    live.mkdir(exist_ok=True)
-    one_run((live, day))
-    with np.load(live / f"{day}.npz") as z:
-        x = dict(z)
+    """Today's model has thirty members besides the last, and which five one takes matters: six sets of five, each matched the way the test did it."""
+    L, maps, sets = load(runs), {d: x["z"] for d, x in saved(runs)}, []
+    for g, m in enumerate([MEMBERS] + [tuple(f"p{i:02d}" for i in range(k, k + 5)) for k in range(5, 30, 5)]):
+        live = runs.parent / "live" / str(g)
+        live.mkdir(exist_ok=True, parents=True)
+        one_run((live, day), m)
+        with np.load(live / f"{day}.npz") as z:
+            sets.append(dict(z))
+    x = {k: np.concatenate([q[k] for q in sets]) if k != "z" else np.mean([q[k] for q in sets], 0) for k in sets[0]}
     C, res = came(data, L), {"run": str(day), "mornings": [str(day + n * D1) for n in range(4, 8)], "lats": LATS.tolist(), "lons": LONS.tolist(), "map": np.round(x["z"] / 10, 1).tolist(), "places": {}}
 
     def show(a):
         return {"days": [round(float(v), 1) for v in a["days"]], "size": round(a["size"], 1), "timing": round(a["timing"], 2), "temperature": [round(float(v), 1) for v in a["temperature"]],
                 "wind": [[round(float(np.hypot(*v))), round(float(np.degrees(np.arctan2(-v[0], -v[1])) % 360))] for v in a["wind"]]}
-    for p in PLACES:
-        ok = {d for d, v in C[p].items() if v[0] is not None}
-        a = look(x, p)
-        pool, near, line_ = closest(L[p], a, ski.winter(day), ok)
-        far = {k: np.median([gap(L[p][b], L[p][c], k) for b, c in zip(pool, pool[1:] + pool[:1])]) for k in LOOKS}
 
-        def off(b, near):
-            return float(np.mean([gap(b, L[p][d], k) / far[k] for d in near[:5] for k in LOOKS]))
-        S = [d for d in sorted(ok) if L[p][d]["size"] >= STORMY]
-        others = [off(L[p][d], closest(L[p], L[p][d], ski.winter(d), ok)[1]) for d in S]
+    def plain(v):
+        return None if v is None or isinstance(v, float) and np.isnan(v) else v if isinstance(v, bool) else round(float(v), 1)
+    for p in PLACES:
+        ok, a, q, about = {d for d, v in C[p].items() if v[0] is not None}, look(x, p), [], []
+        good = lambda D: [sum(C[p][d][1]) for d in D if C[p][d][1] is not None]          # noqa: E731, B023
+        for one in sets:
+            b = look(one, p)
+            if b["size"] > 0:
+                near, line_ = closest(L[p], b, ski.winter(day), ok)[1:]
+                q.append((near, line_))
+                about.append({"size": round(b["size"], 1), "good": round(float(np.mean(good(near))), 2), "middle": round(float(np.median([sum(C[p][d][0]) for d in near])), 1)})
         rows = []
-        for d, r in zip(near, line_):
-            snow, good, c = C[p][d]
-            f = np.load(runs / f"{d}.npz")
-            rows.append({"run": str(d), "mornings": [str(d + n * D1) for n in range(4, 8)], "snow": snow, "place_in_line": round(r, 2), "look": show(L[p][d]), "map": np.round(f["z"] / 10, 1).tolist(),
-                         "days": [None if q is None else {k: (None if v is None or (isinstance(v, float) and np.isnan(v)) else v if isinstance(v, bool) else round(float(v), 1)) for k, v in q.items()} for q in c]})
-        res["places"][p] = {"tested": p == "CLN" and a["size"] >= STORMY, "look": show(a), "matches": rows, "same_size": [{"first": str(d + 4 * D1), "total": round(sum(C[p][d][0]), 1), "good": None if C[p][d][1] is None else sum(C[p][d][1])} for d in pool],
-                            "closer_than": round(float(np.mean([off(a, near) < o for o in others])), 2)}
+        for d, n, r in together(q)[:NEAR]:
+            snow, _, c = C[p][d]
+            rows.append({"run": str(d), "sets": n, "mornings": [str(d + k * D1) for k in range(4, 8)], "snow": snow, "line": round(r, 2), "look": show(L[p][d]), "map": np.round(maps[d] / 10, 1).tolist(),
+                         "days": [None if v is None else {k: plain(w) for k, w in v.items()} for v in c]})
+        pool = same_size(L[p], a, ski.winter(day), ok) if a["size"] > 0 else []
+        res["places"][p] = {"tested": p == "CLN" and a["size"] >= STORMY, "look": show(a), "sets": about, "matches": rows,
+                            "same_size": [{"first": str(d + 4 * D1), "total": round(sum(C[p][d][0]), 1), "good": None if C[p][d][1] is None else sum(C[p][d][1])} for d in pool]}
     out.write_text(json.dumps(res))
 
 
 if __name__ == "__main__":
     a = sys.argv[1:]
-    if len(a) < 3 or a[0] not in ("pull", "counts", "tries", "score", "like") or a[0] == "score" and a[-1] != "--reviewed" or a[0] == "like" and len(a) != 5:
+    if len(a) < 3 or a[0] not in ("pull", "counts", "tries", "score", "like", "pack") or a[0] == "score" and a[-1] != "--reviewed" or a[0] == "like" and len(a) != 5:
         sys.exit(__doc__)
     r = pathlib.Path(a[1])
     r.mkdir(parents=True, exist_ok=True)
     if a[0] == "pull":
         pull(r, [int(y) for y in a[2:]])
+    elif a[0] == "pack":
+        pack(r, pathlib.Path(a[2]))
     elif a[0] in ("counts", "tries"):
         {"counts": counts, "tries": tries}[a[0]](r)
     elif a[0] == "score":

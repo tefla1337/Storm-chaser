@@ -5362,3 +5362,35 @@ Nothing was changed after the reading. **Limits:** `PLAN.md` §54, "Weak spots".
 - **Mornings with no reading** (after the review). The script ended a storm at one, as if it were dry, and 44 of the 131 storm totals begin or end beside one, so some are cut short. With a blank between two wet mornings joining them, Alta has 8 storms and Jackson 7, not 10 and 8. No single run had such a blank, so the totals are the same, the typical misses don't move, and all four readings stand.
 - **How firm** (the review's own runs): drawing the storms again at random, Alta's storm lines pass the bar only 53% (European) and 72% (American) of the time; Jackson's 72 h lines always do.
 - **Limits.** Totals with one line hidden behind the other were dropped (52 to 68 of the 72 h ones a line, by the review's count, against 50 to 83 used), so storms the two families agree on are under-counted. The fall sample is an archive's copy, its snow ratio fitted, not read. No January or later. Rules: `PLAN.md` §56. Rebuild: `research/direct_snow.py`, seconds.
+
+## Do past storms that looked like this one say how it will go? (PLAN §60; Dec 27 2026)
+**For Aybars: they say something real about how a storm will ski, and nothing you could use about how many inches.** We matched every past storm that showed up in the forecast four days out against every other past storm in 21 winters (2004-05 on, less 2019-20 and this one): the same size, then the most alike in timing, temperature, wind and the weather map. At Alta, when the ten matches had skied poorly, the storm brought two good ski days of four 21% of the time. When they had skied well, 72%. Storms picked by size alone sat near 42% both times. The number of inches the matches point to was no closer than size alone.
+
+**The reading: "The look helps", on both** (rules and code reviewed before the one run, commits 0405f96 and 5d3e4f4). Alta, runs that showed 8" or more of model snow, 14 to 17 of 21 winters ahead:
+
+| | Runs | Ten matches | All storms that size | Difference | 97.5% range |
+|---|---|---|---|---|---|
+| Snow, distance in inches | 341 | 6.70 | 7.37 | -0.68 (-9%) | -1.11 to -0.23 |
+| Good ski days of 4, squared miss | 329 | 0.94 | 1.26 | -0.32 (-25%) | -0.53 to -0.10 |
+
+Both are corrected for ten being a small set, as the rules say. Beside it, no reading: Jackson gave the same picture (snow -9%, 503 runs; good days -28%, 502 runs). Five matches or twenty, or any one part of the look left out, still helped the skiing at Alta (-18 to -30%). The snow at Alta was "Not shown" without timing or without the map (-5% each).
+
+**What it is worth in practice** (written after the reading; descriptions, `after.py` in the data folder)
+- **Inches: nothing yet.** Without the correction, the ten as they stand are level with size (7.44 against 7.43 at Alta, 5.28 against 5.30 at Jackson), and the middle of the ten misses by as much as the middle of all storms that size (10.6" and 10.6"; Jackson 7.3" and 7.6"). When Alta's matches pointed 6" or more above size (70 runs), about half of the extra came: size said 23", the matches 31", 28" fell. So the matches move no number.
+- **Skiing: a real difference.** Without the correction, 17% closer at Alta and 19% at Jackson. How often two or more good days came:
+
+| The ten matches averaged | Alta: runs (winters) | Two or more came | Storms that size | Jackson: runs (winters) | Two or more came | Storms that size |
+|---|---|---|---|---|---|---|
+| under 1 good day | 71 (17) | 21% | 41% | 194 (20) | 16% | 31% |
+| 1 to under 2 | 208 (21) | 44% | 42% | 257 (21) | 42% | 32% |
+| 2 or more | 50 (19) | 72% | 43% | 51 (19) | 61% | 34% |
+
+- **Most of the skiing gain is cold and calm,** as the rules expected (§34). Against storms of the same size with as many cold and calm halves, Alta's gain falls from 25% to 9% (-0.20 to +0.02, not clear); with a close temperature and wind, 5%. Jackson keeps 15% and 8%. So the matches are mostly a better way to see something we already knew, with the real mornings attached.
+- **It isn't the time of year or one era.** Against storms within 30 days of the same date: snow -9%, good days -24%. Up to 2018-19: -8% and -23%. Since 2020-21: -12% and -34% (99 runs; good days' range reaches +0.07).
+- **A lead on busts, found after seeing the New Year's list, so not evidence yet.** When three or more of Alta's ten matches ended under 8", the storm did too in 11 of 32 runs (34%, 17 winters), against 19 of 309 otherwise (6%). At Jackson (three or more under 5") it did not repeat: 1 of 17, against 6%.
+
+**The first use, 00z 12/27, mornings Dec 31 to Jan 3 at Alta.** The live run has thirty members, and which five are taken changes the list (8.0 to 13.6 model inches), so the page takes six sets of five and shows the ten storms that came up most. Six brought 20.5 to 56.5" and four under 8", with nothing between. Five of the ten had two or more good days, against 40% of the 220 storms that size. The matches of the six sets averaged 1.2 to 2.4 good days: the table's middle line, with two sets in its top one. Putting six sets together was not part of the test.
+
+**What it changes.** No number, call or page of ours. Proposed to Aybars (`IMPROVE.md`): the updates get this list by code in place of a hand search, and use it for how a storm may ski, never to move the inches.
+
+**Limits.** All 21 winters had been read before for other questions, and cold and calm came from them. Five members of an older American ensemble, a run every other day, four to seven days out only. Runs of one storm count more than once; the ranges redraw whole winters. Good ski days are §34's measure (new snow, dry enough, wind under 25 knots at 700 mb, no thaw), not a rating by anyone who was there. Colorado not tried. Rules: `PLAN.md` §60. Rebuild: `research/past_storms.py` with `past-storms/` on `research-data`, minutes.
