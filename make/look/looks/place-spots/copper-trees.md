@@ -1,0 +1,7 @@
+# More trees on Copper's black and steeper runs. Aybars said yes on a card, Dec 26 2026, 8:46 pm ET
+Built on storm-maps 42ac196 (the four jumps). Test copy: https://claude.ai/artifact/PSsF9RwpNUJbhZZJp2W18A
+- To go live after Aybars's yes: replace maps/copper-trees.bin and maps/copper-tr.bin (already packed). Nothing else changes, local.json included. If the live copper-trees.bin is no longer 42ac196's, rerun mergeall.py, crowns.py, blend.py.
+- PHONES: the live page already leaves out trees under 6 m beside taller ones above 240,000 trees. A phone would draw 342,000 here (301,000 now); Winter Park draws 372,000 and Steamboat 399,000 today.
+- Second read by Sonnet 5.6 after the fix (Dec 26): nothing must be fixed, no lines left. Five new trees near x 3215 to 3222, y 1225 to 1250 stand on cleared ground.
+- First read by Sonnet 5.6: trees real (900 new ones tested against laser and infrared, all passed), files sound, but the thicker forest stopped along straight lines where the 47 blocks and the village box ended. FIXED: 67 blocks, new trees thin out over 200 m from the steep runs and over 150 m into the village side.
+- Checked against infrared summer photos (NAIP Aug 2021 and 2023; green.py): 704 trees, 609 of them on the live map now, with under 15% green in a 7.5 m square in both years are out: roofs, roads and land cleared since the 2016 scan, plus a few that may be dead trees. Known leftover: cleared land that has grown grass, mostly on the east edge by the highway, still has some old trees.
