@@ -120,14 +120,14 @@ def test_fetch_keeps_nothing_of_a_run_the_network_lost():
     got = cs.load_weather(w)
     assert set(got) == {"2027010106", "2027010306", "2027010406"} and set(got["2027010306"]) == {3}
 
-    def cut(req, timeout):
-        raise cs.http.client.IncompleteRead(b"")
-    with mock.patch.object(cs.urllib.request, "urlopen", cut):
-        try:
-            cs.opened("x")
-        except ConnectionError:
-            return
-    raise AssertionError("a transfer cut short passed for whole")
+    http = lambda code: cs.urllib.error.HTTPError("x", code, "", {}, None)       # noqa: E731
+    for fault, want in ((cs.http.client.IncompleteRead(b""), ConnectionError), (http(403), ConnectionError), (http(404), cs.urllib.error.HTTPError)):
+        with mock.patch.object(cs.urllib.request, "urlopen", side_effect=fault):
+            try:
+                cs.opened("x")
+                raise AssertionError("passed for whole")
+            except (ConnectionError, OSError) as e:
+                assert type(e) is want, (fault, e)
 
 
 def test_the_reading():
@@ -140,12 +140,14 @@ def test_the_reading():
 
 def test_when_it_may_be_read():
     whole, late = [row(day(3, 3)) | {"in": True}], [row(day(9, 3), rep=None) | {"in": True}]
-    assert not cs.too_soon(day(9, 3), day(10, 3), whole, 18)
-    assert "17 of" in cs.too_soon(day(9, 3), day(10, 3), whole, 17) and "has not been" in cs.too_soon(day(9, 3), day(9, 3), whole, 18)
-    assert "2027-03-09" in cs.too_soon(day(9, 3), day(11, 3), late, 18) and not cs.too_soon(day(9, 3), day(12, 3), late, 18)
+    soon = lambda *x, k_to=dt.date(2027, 6, 1), fetched=("x",): cs.too_soon(*x, k_to, fetched)  # noqa: E731
+    assert "never fetched" in soon(day(9, 3), day(10, 3), whole, 18, fetched=()) and "K's days end" in soon(day(9, 3), day(10, 3), whole, 18, k_to=day(5, 3)) and not soon(day(9, 3), day(10, 3), whole, 18, k_to=day(6, 3))
+    assert not soon(day(9, 3), day(10, 3), whole, 18)
+    assert "17 of" in soon(day(9, 3), day(10, 3), whole, 17) and "has not been" in soon(day(9, 3), day(9, 3), whole, 18)
+    assert "2027-03-09" in soon(day(9, 3), day(11, 3), late, 18) and not soon(day(9, 3), day(12, 3), late, 18)
     for bad in (day(20, 3), day(9, 5), day(9, 12, 2026)):
-        assert "--through" in cs.too_soon(bad, day(1, 6), whole, 40)
-    assert cs.too_soon(cs.LAST, day(29, 4), whole, 3) and not cs.too_soon(cs.LAST, day(30, 4), whole, 3)
+        assert "--through" in soon(bad, day(1, 6), whole, 40)
+    assert soon(cs.LAST, day(29, 4), whole, 3) and not soon(cs.LAST, day(30, 4), whole, 3)
 
 
 # ---------------------------------------------------------------- the whole read, from files
@@ -244,6 +246,11 @@ def test_the_whole_read_both_ways():
     f = w / "runs/rrfs/20261215-log.csv"
     f.write_text(f.read_text().replace("2026122106,CLN,B,verified", "2026122106,CLN,B,unverified"))
     f = w / "work/gfs.csv"
+    f_was = f.read_text()
+    f.write_text("\n".join(x for x in f_was.splitlines() if not x.startswith("2026122606")) + "\n")
+    got = run(w, values, *ask, today=dt.date(2027, 4, 12))
+    assert "never fetched for 1 runs" in got and "The reading" not in got, got     # a run never asked for stops the read; a step NOAA lacks drops its morning
+    f.write_text(f_was)
     f.write_text("\n".join(x for x in f.read_text().splitlines() if not x.startswith("2026122606,12,")) + "\n")
     got = run(w, values, "counts", "--through", "2027-04-09")
     assert "lost: " in got and "no Utah chart 1" in got and "no swap 1" in got and "no weather for 1 mornings" in got, got

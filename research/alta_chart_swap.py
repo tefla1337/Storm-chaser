@@ -20,6 +20,7 @@ import http.client
 import pathlib
 import statistics
 import sys
+import urllib.error
 import urllib.request
 
 import numpy as np
@@ -68,11 +69,13 @@ def read_step(client, grid, run, hour):
 
 
 def opened(req):
-    """A transfer cut short is a network error, so the client asks again."""
+    """A transfer cut short or refused (403) is a network error, so the client asks again; only 404 is a file NOAA lacks."""
     try:
         with urllib.request.urlopen(req, timeout=120) as r:
             return r.read()
-    except http.client.HTTPException as e:
+    except (http.client.HTTPException, urllib.error.HTTPError) as e:
+        if getattr(e, "code", 0) == 404:
+            raise
         raise ConnectionError(repr(e)) from None
 
 
@@ -225,8 +228,8 @@ def reading(gains, winter, n=10000):
     return word, "the swap is proposed to Aybars" if passes else "closed: the chart stays as drawn", lo, hi
 
 
-def too_soon(through, today, rows, live):
-    """Why this can't be read yet, or None. live: this winter's scored storms through that morning."""
+def too_soon(through, today, rows, live, k_to, fetched):
+    """Why this can't be read yet, or None. live: this winter's scored storms through that morning. k_to: the last day in this winter's K. fetched: the runs with a line in gfs.csv, blank ones too."""
     if through != LAST:
         if through.day != 9 or not dt.date(2027, 1, 9) <= through < LAST:
             return f"--through is {LAST}, or the 9th of an earlier month"
@@ -237,6 +240,11 @@ def too_soon(through, today, rows, live):
     late = [str(r["day"]) for r in rows if r["group"] == "this winter" and r["in"] and r["rep"] is None]
     if late and today < through + GRACE * DAY:
         return f"no report that counts yet for {', '.join(late)}: wait until {through + GRACE * DAY}"
+    bare = [r["run"] for r in rows if wants_weather(r) and r["run"] not in fetched]
+    if bare:
+        return f"weather never fetched for {len(bare)} runs, run fetch: {', '.join(bare)}"
+    if k_to < through - GRACE * DAY:
+        return f"K's days end {k_to}: update RUNS and the gauge file"
 
 
 # ---------------------------------------------------------------- pages
@@ -284,14 +292,18 @@ def rows_of(a, amounts, through):
     return rows
 
 
+def fetched(work):
+    """The runs with a line in gfs.csv, a step NOAA lacks included."""
+    if not (work / "gfs.csv").exists():
+        return set()
+    with open(work / "gfs.csv") as f:
+        return {r["run_utc"] for r in csv.DictReader(f)}
+
+
 def fetch(a, today):
-    f = a.work / "gfs.csv"
-    done = set()
-    if f.exists():
-        with open(f) as o:
-            done = {r["run_utc"] for r in csv.DictReader(o)}
+    f, done = a.work / "gfs.csv", fetched(a.work)
     # MAIN's reports play no part in which weather is fetched
-    need = [r for r in this_winter(ROOT, a.runs, min(today - DAY, LAST), False) + section_20(a.runs, a.rd, {}) if wants_weather(r) and r["run"] not in done]
+    need = [r for r in this_winter(ROOT, a.runs, min(today, LAST), False) + section_20(a.runs, a.rd, {}) if wants_weather(r) and r["run"] not in done]
     lost = 0
     print(f"{len(need)} runs to read", flush=True)
     with cf.ProcessPoolExecutor() as pool, open(f, "a", newline="") as o:
@@ -334,7 +346,7 @@ def main(argv=None, today=None):
         drawn = storms(rows, ks)
         if not amounts:
             print("\n".join(counts_page(rows, drawn)))
-            why = a.step == "read" and too_soon(through, today, rows, sum(g == "this winter" and bool(xs) for (g, _), (_, xs) in drawn.items()))
+            why = a.step == "read" and too_soon(through, today, rows, sum(g == "this winter" and bool(xs) for (g, _), (_, xs) in drawn.items()), max(ks["this winter"].days), fetched(a.work))
             if why:
                 sys.exit(f"refused: {why}")
     if a.step == "read":
