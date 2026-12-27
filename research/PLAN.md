@@ -4704,7 +4704,7 @@ So "much quieter" can miss when it is true, a third of the time, and the other t
 | "Say early or late" | A card for Aybars: beside the word, "leans toward" the early or the late dates, as in Colorado's box |
 | "Not shown" | No lean is offered there. The reply says that which of those days gets the snow isn't known, though the page has inches for each |
 | "Holds with one" | Nothing changes: the word stands whoever says it |
-| "Not shown with one" | On the same card: when only one says it, the note under the word says the two ensembles disagree |
+| "Not shown with one" | On that card, or on one of its own: when only one ensemble says "snowier" or "quieter", the note under the word says the two disagree. "About usual" gets no such note; it isn't read here |
 
 **Beside, no reading.** The same two on mornings 11 to 14, what is left when NBM ends on the 10th; if a passed lean points the wrong way there (a ratio not above 1), it is not offered for those four. The ratio when both say the word; how often more than the usual fell; each winter.
 
@@ -4718,7 +4718,7 @@ So "much quieter" can miss when it is true, a third of the time, and the other t
 | know only the time of year | 2 / 0 | 5 / 0 |
 | the same, winters 40% high to 40% low | 1 / 0 | 5 / 0 |
 
-So a real lean is seen, and a made-up one gets through up to 4 times in 60. A word that holds with one is missed about one time in four. Forecasts as good as they say bring about 1.7 to 1.8 times as much after a one-ensemble "snowier" as after such a "quieter", and 2.6 to 2.9 times when both say it: one ensemble's word is worth less even then.
+So a real lean is seen, and a made-up one gets through up to 4 times in 60. One ensemble's word gets through without skill about 1 time in 12 at Alta, and when it is worth something it is missed about 1 time in 5. Forecasts as good as they say bring about 1.7 to 1.8 times as much after a one-ensemble "snowier" as after such a "quieter", and 2.6 to 2.9 times when both say it: one ensemble's word is worth less even then.
 
 **Weak spots.** Used data, as said, and four readings at once. Two places that share storms are not two confirmations. "Leans early" says which part does better against its own usual, not where most of the snow is. The European is new since May 2026, and its usual comes from two winters when read. Alta's report ends at 4 am, Jackson's at 11 am. 00z runs only.
 **Built in** `research/far_lean.py` (`counts`, `tries`; `score` refuses without `--reviewed`), on the code of §§67, 69 and 70; nothing private. Tests: `pipeline/test_far_lean.py`, invented data. **Order of work:** rules and code reviewed on a different model; one run; the reading in `research/backtest.md`, checked; one PR.
