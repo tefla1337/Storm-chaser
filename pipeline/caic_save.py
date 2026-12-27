@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """The Colorado Avalanche Information Center's 2 km WRF at five Colorado mountains, saved run by run on runs-<season>
-under caic/. Forecast numbers only: nothing here reads a report or scores anything (rules: research/PLAN.md section 71).
+under caic/. Forecast numbers only: nothing here reads a report or scores anything (rules: research/PLAN.md section 72).
 It feeds no forecast, call or page.
 
   caic_save.py --out DIR     DIR is a checkout of runs-<season> that holds caic/runs.csv if the branch has it.
@@ -38,7 +38,7 @@ import urllib.request
 URL = "https://looper.avalanche.state.co.us/weather/ptfcst/wrfhr/current/{}.txt"
 SITES = ["STEAMBOAT", "WINTERPARK", "FWAB", "COPPERMTN", "AHIGHLANDS"]      # FWAB = A-Basin
 UA = "snow-forecast-save/1.0 (personal, five small pages a model run)"
-LAST = dt.date(2027, 4, 30)      # the last day a run is looked for: section 71 is read then, and Aybars decides on another winter
+LAST = dt.date(2027, 4, 30)      # the last day a run is looked for: section 72 is read then, and Aybars decides on another winter
 CYCLE_H, READY_H, HOURS, PAUSE_S = 6, 7, 84, 2
 RUNS = ["run_utc", "site", "posted_utc", "fetched_utc", "lat", "lon", "model_ft", "total_nc_in", "total_c_in", "total_snow_in"]
 ROWS = ["lead_h", "temp_f", "dewpoint_f", "rh", "wind_deg", "wind_mph", "gust_mph", "nc_in", "c_in", "snow_in", "wetbulb_f"]

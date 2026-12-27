@@ -1,6 +1,6 @@
 name: Avalanche center model save
 
-# The Colorado Avalanche Information Center's 2 km WRF at five Colorado mountains (research/PLAN.md section 71), on the
+# The Colorado Avalanche Information Center's 2 km WRF at five Colorado mountains (research/PLAN.md section 72), on the
 # never-pruned runs-<season> branch under caic/ (files, permission and limits: pipeline/caic_save.py header).
 # About 20 pages of 8 KB a day. Light use is what the center asked for.
 # Trigger: after every `plumes` run (workflow_run; plumes is dispatched hourly by cron-job.org), because GitHub fires few
