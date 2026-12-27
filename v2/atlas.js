@@ -1,4 +1,4 @@
-/* The mountain in 3D, as one page of its own that every mountain leads to: #map-alta (Ski day) and #map-alta/scout (Scout).
+/* The mountain in 3D, as one page of its own that every mountain leads to: #map-alta (Ski day) and #map-alta-scout (Scout).
    The forecast says which mountain and which day; this says where on it. Two jobs, one switch: Ski day follows our forecast hour by hour, Scout is the bare ground, always there.
    The map is the storm maps' own page cut down to the map alone (make/stage.py); this file is everything around it. SKIDAY (make/skiday.js) holds each mountain's plan and a
    picture of it, made with the forecast, so the words are here before the map is, and other pages can show them without loading a map at all. */
@@ -171,7 +171,7 @@ const ATLAS = (() => {
     if (x.see) return order({ [x.see]: x.see === "zoom" ? x.by : 1 });
     if (x.mode) {
       Object.assign(S, { mode: x.mode, card: null, h: -1 });
-      history.replaceState(history.state, "", `#map-${S.p.slug}${S.mode === "scout" ? "/scout" : ""}`);
+      history.replaceState(history.state, "", `#map-${S.p.slug}${S.mode === "scout" ? "-scout" : ""}`);
       E.dataset.sheet = rest();
       paint();
       top();
@@ -228,14 +228,21 @@ const ATLAS = (() => {
     E.addEventListener("click", press);
     E.addEventListener("pointerdown", drag);
     E.addEventListener("focusin", (e) => e.target.id === "a-q" && phone() && (E.dataset.sheet = 2)); // room for the list above the keyboard
-    $("#a-place").onchange = (e) => location.replace(`#map-${e.target.value}${S.mode === "scout" ? "/scout" : ""}`); // the way back stays one step
-    $(".a-back").onclick = (e) => { if (history.state?.prev) { e.preventDefault(); history.back(); } };
+    $("#a-place").onchange = (e) => location.replace(`#map-${e.target.value}${S.mode === "scout" ? "-scout" : ""}`); // the way back stays one step
+    $(".a-back").onclick = (e) => { 
+      if (!history.state?.prev) return;
+      e.preventDefault();
+      const was = location.hash,
+        to = e.currentTarget.hash;
+      history.back();
+      setTimeout(() => location.hash === was && (location.hash = to), 400); // where a frame won't step back
+    };
     paint();
     open();
   }
-  /* the page: "alta" or "alta/scout" */
+  /* the page: "alta", "alta-scout", or "alta-2026-12-28" for a day */
   function page(path) {
-    const [slug, mode] = path.split("/"),
+    const [, slug, mode] = /^(.*?)(?:-(scout|\d{4}-\d\d-\d\d))?$/.exec(path),
       p = GROUNDS.find((x) => x.slug === slug) || GROUNDS[0];
     frame = null;
     live = false;
@@ -279,8 +286,8 @@ const ATLAS = (() => {
   function doors(site, name, from = "", last = "9") {
     const p = places(site)[0],
       d = Object.keys(SKIDAY?.[p.slug]?.days || {}).filter((d) => d >= D.today && d >= from && d <= last).sort()[0],
-      plan = d && `<a class="btn" href="#map-${p.slug}${d === first(p)[0] ? "" : `/${d}`}">Where to ski ${day(d).toLocaleDateString("en-US", { weekday: "long" })}</a>`,
-      scout = `<a class="btn" href="#map-${p.slug}/scout">${name ? `Look over the ground at ${esc(name)}` : "Scout in 3D"}</a>`;
+      plan = d && `<a class="btn" href="#map-${p.slug}${d === first(p)[0] ? "" : `-${d}`}">Where to ski ${day(d).toLocaleDateString("en-US", { weekday: "long" })}</a>`,
+      scout = `<a class="btn" href="#map-${p.slug}-scout">${name ? `Look over the ground at ${esc(name)}` : "Scout in 3D"}</a>`;
     return name ? plan || scout : (plan || "") + scout;
   }
   return { page, teaser, height, doors, get state() { return S; } };
@@ -289,7 +296,7 @@ const ATLAS = (() => {
 /* ---- The proposal in words (#proposal) ---- */
 const proposal = () => {
   const table = (head, rows) => `<div class="scroll"><table class="tbl nums prop"><thead><tr>${head.map((h) => `<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c, i) => `<td>${i ? c : `<b>${c}</b>`}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
-  return `<section class="band head"><h1>The map and the forecast as one</h1><div class="lead"><p>The forecast answers which mountain and which day. The map answers where on that mountain. So the map becomes the second half of every mountain's page, already set to the day you were reading about, and it stays out of the pages where it has nothing to add.</p></div><p class="row"><a class="btn" href="#map-alta">Alta, Sunday's ski day</a><a class="btn" href="#map-alta/scout">Scout Alta</a><a class="btn" href="#alta">Alta's page</a></p></section>
+  return `<section class="band head"><h1>The map and the forecast as one</h1><div class="lead"><p>The forecast answers which mountain and which day. The map answers where on that mountain. So the map becomes the second half of every mountain's page, already set to the day you were reading about, and it stays out of the pages where it has nothing to add.</p></div><p class="row"><a class="btn" href="#map-alta">Alta, Sunday's ski day</a><a class="btn" href="#map-alta-scout">Scout Alta</a><a class="btn" href="#alta">Alta's page</a></p><a class="p-pic" href="#map-alta"><img src="assets/day-alta.webp" width="1200" height="640" alt="Alta in 3D, with the areas numbered in the order to ski them"></a></section>
   <section class="band tight"><h2>Where you meet it</h2>${table(["Page", "What's there", "Why"], [
     ["A mountain's page", "Two buttons on its big picture: where to ski that day, and scout. Under our call, a picture of the day's plan with the first places to ski, in words.", "This is where the question \"where on it?\" comes up. The picture weighs 0.1 to 0.2 MB, the live map 7 to 9, so the map loads only when you ask for it."],
     ["A trip, on Home", "One button. Days ahead it says \"Look over the ground at Alta.\" Once the trip is a day or two off, it says where to ski and opens the plan.", "The plan needs an hourly forecast, which reaches a day or two."],

@@ -48,7 +48,7 @@ for f in ("data.json", "status.json", "local.json", "three.min.js"):
 for f in (*src.glob("barlow*"), *src.glob("trees*"), *src.glob("grain-*")):
     shutil.copy(f, out / f.name)
 if ONLY:
-    (out.parent / "here.js").write_text(f"window.MAPS_HERE = {json.dumps(ONLY)};\n")
+    (out.parent / "here.js").write_text(f"window.MAPS_HERE = {json.dumps(ONLY)};\nif (!location.hash) history.replaceState(null, \"\", \"#proposal\"); // this copy opens on what it proposes\n")
     page = out.parent / "index.html"
     p = page.read_text(encoding="utf-8")
     assert p.count('<script src="atlas.js">') == 1, "index.html loads atlas.js another way now"

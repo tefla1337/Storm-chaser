@@ -807,3 +807,6 @@ html.on-map #main { padding: 0; margin: 0; max-width: none; }
 .prop td { vertical-align: top; }
 .prop td:first-child { min-width: 170px; }
 .prop td:nth-child(2) { min-width: 180px; }
+.p-pic { display: block; margin-top: 22px; }
+.p-pic img { display: block; width: 100%; height: auto; border-radius: 6px; }
+@media (min-width: 1000px) { .band.head:has(.p-pic) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 0 44px; align-content: center; } .band.head:has(.p-pic) > :not(.p-pic) { grid-column: 1; } .band.head .p-pic { grid-area: 1 / 2 / 4 / 3; margin: 0; } }
