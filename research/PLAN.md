@@ -4419,6 +4419,55 @@ Then the same with **the dots pulled apart**: each moved away from the middle on
 **Weak spots.** Inches only: nothing on how it skis, wind, or what is open. Six inches of Utah snow count the same as six at Steamboat. Steamboat reports from mid-mountain; its top usually gets more. Colorado often gets a storm's snow a day after Alta, and the same three mornings cut some of it off. The forecast mountain is the best of five, so its number leans high (the winner's luck), which favors staying and could make reading 3 look worse than it is. The older winters count two to one in reading 3, run from December 11 to April 7, and their Snowmass is a gauge on another mountain that moves in steps of 2" of snow. Their number is an expected amount, the recent one a middle dot, about 5% lower. The stretches and the logistic line see the scored winter a little, through the levels of the winters they learn from. Past forecasts hold no temperature or wind at the stake, so the snow ratio is fitted (off by about 1 in 14). The older winters are one older model with gauges for Colorado, so their misses are bigger.
 **Built in** `research/alta_or_home.py` (`pull`, `counts`, `tries`; `score` refuses without `--reviewed`). Tests: `pipeline/test_alta_or_home.py`, made-up storms. Forecasts: `research-data`, `alta-or-home/`. **Order of work:** rules and code reviewed on a different model; one run; the reading in `research/backtest.md`, checked. One PR.
 
+## 64. Can the 15-day chart show Colorado, and inches there past the end of NBM? (rules fixed Dec 27 2026, before any of these forecasts was set beside a gauge or a report)
+**Why.** Aybars, Dec 26: why does Colorado show no inches past the 5th? Because past NBM only the ensembles are left, and the app raises their snow to a resort's own level only at Alta and Jackson. **Gate:** whether each Colorado mountain gets inches past NBM's last morning, and in what form. They would sit beside our numbers for a Utah trip, so a made-up amount does harm.
+Nothing goes live from this: new inches are a forecast, so they wait for his yes.
+
+**Seen before the rules were fixed.** §63, this morning, on the same reports: the spread of the members (71% inside the middle 80%, A-Basin 63%) and reported over forecast for mornings 2 to 9, which hardly moves with the day (`alta-or-home/after.txt`). §33: Copper's level swung from 1.39 to 1.89 between two winters. §21: at Alta and Jackson the averages held to day 13 and beat the usual by 12 to 20% there. **Not seen:** any report or gauge beside a Colorado forecast for mornings 10 to 14, or at the chart's own cell.
+
+**What is tested: the chart's own number.** 00z runs, six winters (2020-21 on), Nov 14 to Apr 2, both ensembles that were tested at Alta. Each member's water in the one cell the app would read, times Utah's ratio at the resort's stake, times one factor for that mountain and ensemble. The app's rule for a morning past NBM: the average of the two ensembles.
+- **The factor** is reported over forecast on all of mornings 2 to 14. A winter is read with a factor made without it: the American's from the other five, the European's from the other two of its era. That was picked on forecasts alone: at Steamboat the European went from 1.18 to 1.54 times the American when its grid changed in 2023, at Copper from 1.32 to 1.13.
+- **The reports:** the resorts' own morning numbers (private file, estimated mornings out), 5 am to 5 am MST. Steamboat's is mid-mountain. Snowmass stands in for Highlands.
+
+**Three readings at each mountain, on mornings 10 to 14**
+
+| | What | Words |
+|---|---|---|
+| **1. Is it worth showing?** | Three-morning totals, first due 10 to 12: the squared miss of the chart's average against that of *the usual*, what those dates brought in the other five winters (30 days either side) | "Better than the usual": the five mountains together gain with the whole 95% range above 0 (each weighs alike), and this one's own gain has its 80% range above 0. Else "Not shown better", or "Worse" when the five's range is under 0 |
+| **2. Does one factor do for all the days?** | Reported over the chart on mornings 10 to 14, over the same on 2 to 9 | "Holds": the range is within 10% of 1. "Needs its own": off by 10% or more and shown to be. Else "Not settled" |
+| **3. Does the range hold?** | How often a report beat the top of the possible range (the members' 10 to 90%), three mornings first due 10 to 12. 10% is right | "Holds": 15% or less. "Runs short": more, and the range above 10%. Else "Not settled" |
+
+**The word on a mountain**
+- **Leave it out:** 1 isn't "Better than the usual", or 2 says "Needs its own".
+- **Show it, and say the range is narrow:** 3 says "Runs short".
+- **Show it:** the rest. "Not settled" on 2 or 3 is said beside it and stops nothing.
+
+**The form,** one for all of Colorado. A number for each morning only if single mornings 10 to 14, the five mountains together, also beat the usual (95% range above 0). If not, one total for the days past NBM, with its range, and no number on a morning.
+
+**What it leads to.** A test copy with the mountains that pass, their factors made on every winter that ensemble may use (the European's last three, the American's six), and a card for Aybars. A mountain left out keeps the share of model runs it has now, and the app says why.
+
+**The gauges first.** The private file is on Aybars's computer. The same readings are run before it in water, at the snow gauge near each mountain (Berthoud Summit, Copper, Tower, Grizzly Peak, Independence Pass; a report's morning goes with the gauge's day before, §63). **They give no word.** They say what to expect, and whether the water or the snow is to blame if the reports disagree. Nothing in these rules changes after them.
+
+**Beside, no reading:** single mornings, mornings 10 to 14 together, the whole run and three mornings first due 3 to 7; each winter; each morning's own factor; the four points around a mountain in place of the one cell; how often reports fell under the range.
+
+**Is the archive what the app would read?** Forecasts only, checked first.
+- *Water:* on the 00z run of Dec 27 the app's source and the archive agree within 2% at all five.
+- *Snow ratio:* the archive holds no temperature at the heights the ratio needs, so it is fitted (§63). Against ECMWF's own files, 120 members and hours of 2025-26, the app's ratio came to 1.00 of the fitted one at Steamboat and Snowmass, 0.98 at Winter Park and 0.95 at Copper and A-Basin, weighed by water. On the Dec 27 run it was 5 to 7% above it. So a factor carries over to about 5%.
+- *A fault found and fixed:* past hour 240 the archive holds the American's half-degree fields, whose ground is up to 200 m off the finer one. With the wrong ground its snow past day 10 came out up to 1.7 times too deep. With NOAA's own half-degree ground the ratio is within 0.7 of the app's (16 fields, hours 246 to 354). The same step was left in at Alta in §42 (about 5%).
+
+**What it can see** (`counts`, `tries`). 841 runs, 829 with both ensembles whole, in 85 ten-day blocks before the reports' gaps. The snow ratio is the same near and far, and a morning at 10 to 14 holds 0.98 to 1.06 of the snow of one at 2 to 9. Sixty tries a row on invented reports, the same luck at all five mountains:
+
+| If the forecasts | Mountain shown, of 60 | A number each morning |
+|---|---|---|
+| are as good as they say, ten to fourteen days out | 44 to 51 | 45 |
+| know only the time of year | 0 at each | 0 |
+| know only the time of year at one mountain, and are good at the rest | 0 at that one | 16 |
+
+So a mountain is not shown by mistake, and a good one is still missed about one time in five. Reading 2 can call a fault only when it is large: with nothing wrong it said "Holds" 9 to 28 times of 60, "Not settled" the rest, and never "Needs its own". A first draft asked each mountain for a 95% range of its own; it missed a good one up to 25 times of 60, so the five now carry the proof together. That was changed on invented reports, before any real one was opened.
+
+**Weak spots.** The six winters have been read for Colorado this morning, at shorter range. Runs a day apart hold the same storms: ten-day blocks are the guard. "The usual" comes from five winters, so it is a little worse than a long record would be, which flatters the chart. The European's factor learns from two winters when it is read and from three when it is used, and one winter can sit 15 to 20% off (§33). Its model changed again in May 2026, and nothing here is on the new one. 00z runs only; day 15 isn't whole, so it isn't tested. Five mountains are five chances for luck; they share storms, so they are not five confirmations either. Reports drift, settle and are read by hand.
+**Built in** `research/colorado_chart.py`: `pull`, `counts`, `tries` (no report, no gauge), `gauges` and `score`, which refuse without `--reviewed`. Tests: `pipeline/test_colorado_chart.py`, invented data. Forecasts: `research-data`, `colorado-chart/`. **Order of work:** rules and code reviewed on a different model; the gauges; the reports, once; the reading in `research/backtest.md`, checked; one PR.
+
 ## Order
 1. Done Dec 15: the archive probe; the Rendezvous Bowl record; the first extraction sample (result and next
    step on `research-data`, `extraction-sample/RESULT.md`); the Hours fill, which mostly failed
