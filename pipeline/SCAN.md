@@ -34,7 +34,7 @@ Each message rereads the whole run so far, about 250,000 tokens: aim for 35 over
 | Pages | `trend`, `nbm` · `nws` · `summary`, `manifest.json`, `cold_calm` and `similar` if due · `alta`, `obs`, the scorecard's top · `compare.json`, `app_radar.py` · but in the afternoon, `PMDEPD`, `PMDMRD` |
 | Discussions | A call of its own, time limit 5 minutes. Overnight all four, last; morning `… discussions --refs`, then only the new ones, by name |
 | Short range | Only once the [provisional call](#short-range-guidance-trial) is written down: `hours` · the RRFS plumes |
-| Numbers | One: `three_way.py --write`, `rest_of_storm.py`, `owed.py`, each `nws_rows.py --total` and `fam_total.py` you will quote, `… lifts` if [Snowbird's lifts](#late-lifts-at-snowbird) need it |
+| Numbers | One: `three_way.py --write`, [`center_read.py`](#the-avalanche-centers-model), `rest_of_storm.py`, `owed.py`, each `nws_rows.py --total` and `fam_total.py` you will quote, `… lifts` if [Snowbird's lifts](#late-lifts-at-snowbird) need it |
 | Live trip | On the [draft call](#draft-call-and-live-trips) and its paragraphs, [item 8](#run-order): the blind forecast, then avalanche and roads. The rows wait for its answer |
 | Rows | One: rows, `live/` logs, `TODO.md`, the scripts that follow the rows. Then both word files, the state detail first, in one message |
 | Check | One: `day_split.py`, `save_update.py`, `brief_check.py`, `preflight.py`. Then one with every fix, ending in the same four |
@@ -271,6 +271,15 @@ Follow `playbook/method.md`: big picture, phases, which tools to trust, a range 
 - In the afternoon start from the new page, not the morning one: it may use a newer run. An afternoon update started after 9 pm runs it without `--write`, so it logs no late rows.
 - Every other resort and every later morning: as before.
 
+### The avalanche center's model
+Aybars, Dec 27 2026: "I would hope you're still reading the data and commenting on it both for me in the app and internally for yourself as it comes in". Every main update runs `python3 pipeline/center_read.py`: the Colorado Avalanche Information Center's 2 km model at the five Colorado mountains for the next three report mornings, beside NBM, HRRR and Utah's RRFS, then how it has done so far. It is the only model this fine past HRRR's 48 h.
+- **For him, in Colorado's words:** when it, NBM or HRRR has 3" or more at one of the five on one of those mornings, a sentence or two in [the voice](#the-voice): what it has, whether it backs our number or argues with it, and what I make of that for this setup (which slopes the wind favors, whether its own run before agreed). For tomorrow in the afternoon, under Next ski day; else in Why. Call it "the avalanche center's model".
+- **When the page has a new morning in "How it did":** one sentence there on how it did beside NBM and HRRR, once per storm. One storm is a story, not a verdict: no "better" or "worse" in general, and say how many storms there are so far.
+- **For us, in `## Notes`, every update:** `Avalanche center's model:` its run, what it has where it matters (or "dry"), what I make of it, and how it did on any new morning. `live/updates/` keeps the lines, and the Feb 10 and Mar 10 looks read them (`grep -rh "Avalanche center's model:" live/updates`).
+- **It moves no number, range or call yet,** and isn't in tomorrow morning's average: its grade is `research/PLAN.md` §72's.
+- **What we expect of it,** to check each storm against (`research/PLAN.md` §72, "What we expect"): about level with HRRR the next morning, most use on the third day out, short on cold light snow and high on warm dense snow, best at which slope or neighbor gets more in northwest or west flow. Say when a storm goes against that.
+- Bear in mind: its point is about 1,000 ft below Steamboat's summit stake and 500 ft below Copper's; Snowmass's is read at Aspen Highlands; it never makes snow lighter than 15:1. Not read, or a run over a day old: Data gaps.
+
 ### NWS totals
 An NWS total over several periods comes only from the grid's 6 h steps, never from adding text periods (they print some steps twice).
 - For any stored site and report mornings, before any row exists, out to about 7 days: `python3 pipeline/nws_rows.py --total JHRV 2026-12-25 2026-12-27` (writes nothing). If it refuses, there is no total.
@@ -392,7 +401,7 @@ Written by the overnight, morning and afternoon updates (pipeline/SCAN.md, Write
 | Days | Always | Two or three sentences on the next seven days: [the best, the one to avoid, why](#days) |
 | Sources | Always; behind a tap | **The input numbers' one home.** A bullet per storm: each input's figure over the same mornings, now and at the last update. A storm with an open `live/` log keeps them instead, in a new dated table under that update (never the `(as of logging)` one); the bullet names the file. Then one line: the runs, grids and posts this state rests on, each with its time |
 
-**`## Notes`:** one line each, none left out: `Short-range check:` · `Data gaps:` · `Moved the call:` (input → what moved, or "nothing new") · `Did you ski` when due (step 3) · `Inputs as issued:`.
+**`## Notes`:** one line each, none left out: `Short-range check:` · [`Avalanche center's model:`](#the-avalanche-centers-model) · `Data gaps:` · `Moved the call:` (input → what moved, or "nothing new") · `Did you ski` when due (step 3) · `Inputs as issued:`.
 **Data gaps:** from `flow` `manifest.json` (`flow_status` sites_missing; `nbm` status and fetch time), `read_parts.py plumes`, and any stale notice at the top of `alta.md`. For any input older than ~12 h or missing for a site, give its age and the decision it holds back.
 
 #### An open trip, told in paragraphs

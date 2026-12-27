@@ -4737,8 +4737,9 @@ So a real lean is seen, and a made-up one gets through up to 4 times in 60. One 
 
 ## 72. Does the avalanche center's 2 km model help in Colorado? (rules fixed Dec 27 2026, before any of its forecasts was set beside a report or a gauge)
 **Why.** The Colorado Avalanche Information Center runs its own WRF over Colorado: 2 km, 84 hours, four times a day. Aybars has long thought it could help on Colorado days (Tier 3), which are most ski days here. HRRR stops at 48 h and the RRFS charts at 60, so for the third day out our number is
-NBM's with nothing finer beside it. **Gate:** whether that number, or the next morning's, leans on this model next winter, and whether we go on saving it. Nothing this winter: no brief or call quotes it. The app sets it beside HRRR and Utah's RRFS for
-the next morning, to look at only (Aybars, Dec 27: "Can we show this alongside our other short range models at the same points?").
+NBM's with nothing finer beside it. **Gate:** whether that number, or the next morning's, leans on this model next winter, and whether we go on saving it. This winter it moves no number or call. But it is read as it comes in (Aybars, Dec 27: "so we're not just ignoring it wholesale until end of season"): the updates comment on
+it, `pipeline/center_read.py` keeps a running count of its misses beside NBM's and HRRR's, and the app sets it beside HRRR and Utah's RRFS for the next morning. Seeing misses on the way costs the Apr 30 answer nothing as long as the members, mornings, averages,
+pairs and date here stay as they were fixed before the first one was seen.
 
 **Not blind to.** The 12z run of Dec 27 (dry, 0.2 to 1.1" in 84 h), read for its layout only. The center's own papers (`playbook/sources.md`): low on mornings picked because 4"+ fell, which makes any model look low; 11 mornings of 2016; an older version. `cases/colorado/colorado-2026-03-06.md`: it
 drew a snow hole over Summit and Grand counties that didn't happen. §§6, 10 and 11 on HRRR and NBM.
@@ -4767,10 +4768,10 @@ Nothing else gets a reading. Beside them, as descriptions: C against N alone; CH
 - **Its snow for each inch of its water,** beside the stake's own where the stake reports water.
 - **Wind, by day (9 am to 4 pm), hours from its 12z run the day before:** the hourly mean at A-Basin's summit (CAABT, 530 ft above its point), with the rank match and the ratio, HRRR's 80 m wind beside. Copper's top and Storm Peak stand 1,300 and 940 ft over its points, so there only the rank match.
 
-**Two early looks, Wed Feb 10 and Wed Mar 10 2027 (Aybars, Dec 27: "What about a mid season check in?"; added before any result was read).** By hand, the same days as our own calls' looks. For each table: every row so far with what fell, each member's inches and miss, and the mean and median miss, rows and storms beside each. No vote, no P, no pass.
+**Two early looks, Wed Feb 10 and Wed Mar 10 2027 (Aybars, Dec 27: "What about a mid season check in?"; added before any result was read).** The same days as our own calls' looks, with the updates' own notes on it since December. For each table: every row so far with what fell, each member's inches and miss, and the mean and median miss, rows and storms beside each. No vote, no P, no pass.
 They are a first impression, told to Aybars as one. The rules, members, averages and pairs above don't change because of them, and no number of ours does. The saves go on whatever they show, unless Aybars says stop; then there is no Apr 30 read, and the record says why.
 
-**One read, Apr 30 2027,** of every storm since the start, the early looks' included. Outside those two days the scorer prints counts of rows, storms and lost runs, no miss and no vote. **How likely is an answer?** §11 counted 10 Colorado storms in Nov 1 to Dec 22, at five sites with RRFS in the count, so 20 to 25 by then is hopeful, before ties and lost runs; 24 votes pass 10% of the time if it truly wins 60% of storms, 39% at 70%, 81% at 80%. So "not shown" is the likeliest answer even
+**One verdict, Apr 30 2027,** on every storm since the start, the ones already looked at included. Until then the scorer prints counts of rows, storms and lost runs and, for the looks, the misses; no vote and no P. **How likely is an answer?** §11 counted 10 Colorado storms in Nov 1 to Dec 22, at five sites with RRFS in the count, so 20 to 25 by then is hopeful, before ties and lost runs; 24 votes pass 10% of the time if it truly wins 60% of storms, 39% at 70%, 81% at 80%. So "not shown" is the likeliest answer even
 to a real, modest gain.
 
 **Outcomes, each a proposal to Aybars.** *What our numbers do:*
@@ -4783,6 +4784,26 @@ to a real, modest gain.
 4. **The rest** (20+ votes, no pass, CN with half or fewer)**:** stop. Pair 2 passing for HN adds only that HRRR is the better partner the next morning.
 
 Either way the page is written so Aybars can send it to the center.
+
+**What we expect, written Dec 27 2026 from the papers and our own past tests, before any of its storms** (Aybars: "by reading the papers and available documentation we can go into this with some idea understanding and prediction for how this will perform next to our other short range models"). A guess on record, set beside the results at each look; it changes no rule above.
+
+*What it rests on.* **The center's own check** (ISSW 2016 O15.01, Tables 2 and 3; 2 km, 11 snowy days of 2016, 13 places; a test version, before 2 km went live): average miss 2.4" a day ahead, 2.2" at 48 h, 2.8" at 72 h; on places that got 4"+, 1.0" low a day ahead, 1.8" at 48 h, 4.4" at 72 h.
+Going from 4 to 2 km changed the average miss by 0.1" at most, but caught a canyon's snow the 4 km run missed, and a 101 mph gust near Breckenridge against 84 (measured 97). It turns water into snow at 15:1 when cold, whatever the storm. It runs inside its own 6 km grid; the papers don't name the model that feeds it or say it takes in radar.
+**HRRR in Colorado:** NOAA scientists found its winter water 25 to 30% under the snow gauges at 6 to 24 h (Bytheway et al. 2024, two winters); but at our four I-70 gauges this fall it ran 1.7 times the gauges and RRFS 1.55 (§18). **Grid size:** past about 6 km, finer grids add little to Colorado's water (Ikeda et al. 2010, Rasmussen et al. 2011, as cited by later papers).
+**Ours:** the morning before, HRRR's typical miss was 2.2" and NBM's 1.9" on days either said 3"+, and adding HRRR to NBM was "Not shown" to help in Colorado, best at Steamboat (§10).
+
+| | We expect | How sure |
+|---|---|---|
+| **Next morning, inches** | About level with HRRR and a little behind NBM. Averaged with NBM, no better a partner than HRRR, which starts later and takes in radar | Fairly: 2 in 3 that its average miss is above NBM's; 1 in 10 that pair 2 passes for CN |
+| **Third day out, inches** | Its best chance to help, because nothing else this fine reaches there. It will still be wrong when the storm's track is wrong, which a fine grid can't mend, so averaging with NBM helps a little | 3 in 5 that CN's average miss is under N's; 1 in 6 that pair 1 passes for CN |
+| **Cold, light-snow days** | Low, since its snow never gets lighter than 15:1: right on water, short on inches | Likely |
+| **Warm, dense days** | High, for the same reason turned around: 15:1 until near freezing | Likely |
+| **Steamboat's summit** | Low against the stake, whose top is about 1,000 ft above its point | Likely |
+| **Water at Copper and A-Basin** | More than the gauges catch, as HRRR's and RRFS's | More likely than not |
+| **Which mountain gets it, in weak northwest or west flow** | Better than NBM at telling neighbors apart; its author expects its edge there, and never tested it | A guess |
+| **Wind on the ridges** | Its strongest suit in the paper; direction as good as HRRR's, and too strong at A-Basin's summit as HRRR is | A guess |
+
+**What would change our mind early:** by the Mar 10 look, 8 or more storms with its average miss clearly under NBM's on the third day (a case to put to Aybars for using it sooner, as a trial), or a miss twice NBM's (a case to stop).
 
 **Weak spots.** One winter, three stakes that share storms. C's hourly snow is rounded to 0.1" and its run total mends the sum, not the hour. Its points sit below the stakes at Steamboat (990 ft) and Copper (530 ft) and above A-Basin's (430 ft), so a miss may be the height, not the model. The hour a row covers isn't stated
 on the page; the hour ending then is assumed. The center may change the model without notice: the page has no version. If it does and says so, storms before and after are shown apart.
