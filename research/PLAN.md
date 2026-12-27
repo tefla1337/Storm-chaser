@@ -20,6 +20,16 @@ brief a delegated session reads before it starts. It is deleted or cut to a poin
   GO/WATCH/SKIP, a heads-up's timing, a range's width, a model's weight in a brief, a rule card) and when
   that decision next comes up; otherwise it waits. Truth-data fixes (what the scorecard is scored against)
   pass by default. `TODO.md` records which items passed.
+- **What a test's rules also say (Dec 27 2026).** Each from a miss (`IMPROVE.md`, Done); leave out what doesn't apply.
+  - The exact number that would go live is scored on every group of winters, not only the ones made for each.
+  - The smallest gain worth showing Aybars, beside the range that leaves out zero.
+  - What the files we already hold would have to show before a big download.
+  - How a measured gap is allowed for when a test builds on one copy of a model and judges on another. Or both use one copy.
+  - For a measure moved to a new place: how often each of its checks says no there. One that hardly ever does is dropped or rebuilt first.
+  - For new or private data: counts only, before the review closes (share of active days, gaps, how long events last), with the bounds that would look wrong written first.
+  - For a record of ten winters or more: `research/record_steady.py` on it first. For a station that grades wind direction: its months beside a neighbor's, those over 45 degrees apart left out.
+  - For Alta: a result under about 10% is checked on both its records, the report and the Collins stake, before it is called a lean.
+  - For a storm-map change: the page's own words on past mornings as a second bar, since a better score may never reach them.
 - **Nothing invented.** Extracted numbers come with their source line; unknown stays unknown.
 - **Data lives on the `research-data` branch** (git can't hold a branch named `research` beside
   `research/...` branches), not on `main`. `main` gets scripts, this plan, one findings

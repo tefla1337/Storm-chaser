@@ -136,6 +136,15 @@ reviewer checks that line first and moves a light PR to full if any line of the 
   3. No sentence claims more than its table shows: no cause, no "better", no "holds" without the test.
   4. The page opens with what it changes for Aybars, or "changes nothing today".
   5. Definitions and reading rules were fixed in an earlier commit than the results; cite that commit.
+  6. Every scope word ("only", "at every resort", "none") is checked against every cell the run printed, not the table in view.
+  7. A before-and-after claim uses the groups the rules named, or says how often chance alone makes a gap as big.
+- **Before a check, a rule or a new number is built.** Each line comes from a miss (`IMPROVE.md`, Done, Dec 27 2026):
+  1. *A check that enforces a rule* names the `DECISIONS.md` line behind it. None: ask Aybars first. A rule that depends on how often or
+     when we write waits until Aybars has settled the schedule.
+  2. *A change to what a scheduled run reads or writes* is rehearsed by a fresh worker given the task's own prompt, word for word and with no
+     hints, before its merge ask.
+  3. *A new snow number* names the stake it stands for. Its PR shows it beside past reports from that stake, or the page says it hasn't been.
+  4. *A number a run works out by hand* (a sum, a window, a unit) is checked once against the raw data before an update quotes it.
 
 ## Mode A: `[SC review] Claude: …` (ChatGPT's work, Claude reviews)
 - Skip if a comment beginning `[Claude review]` already names the current full head SHA.
