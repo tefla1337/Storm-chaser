@@ -8,3 +8,4 @@ Code: `research/colorado_chart.py` on `main` (on branch `research/colorado-15-da
 
 Rebuild: `python3 research/colorado_chart.py pull OUT` (about 50 GB read with one repeat of the American, 15 minutes in four processes, 17 MB kept).
 - `words-gauges.md`: PLAN section 67's page in water at the gauges (Dec 27 2026; script at 24c6bfa), which gives no word. Again: `far_words.py gauges RESEARCH-DATA OUT.md --reviewed`, 10 seconds.
+- `words.md`: section 67's one read against the resorts' reports (Dec 27 2026, on Aybars's computer; script at 24c6bfa). Again: `far_words.py score RESEARCH-DATA REPORTS OUT.md --reviewed`, 5 seconds.
