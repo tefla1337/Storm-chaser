@@ -6,7 +6,7 @@ OUT, in DIR:
   hrrr_look.csv.gz   HRRR's own look at each hour once it came: the 80 m wind of the analysis (hour 0) of the runs that began at 00z to 14z. valid_utc, point, mph (raw), dir.
   gaps_night.csv     what Utah's copy lacks. Nothing is filled in.
   second.csv.gz      second stations from the avalanche center, columns as stations.csv.gz.
-Run: python3 research/storm_night_pull.py DIR forecasts | stations      (16 minutes, about 20 GB read, and 1; needs numpy, numcodecs, pygrib)
+Run: python3 research/storm_night_pull.py DIR forecasts | stations | fresh-forecasts | fresh-stations      (16 minutes, about 20 GB read, and 1; needs numpy, numcodecs, pygrib)
 """
 import concurrent.futures as cf
 import csv
@@ -15,6 +15,7 @@ import gzip
 import json
 import pathlib
 import sys
+import time
 
 import numcodecs
 import numpy as np
@@ -89,5 +90,49 @@ def stations(out):
         csv.writer(f).writerows([("station", "time_utc", "mph", "gust", "dir", "temp_f")] + sorted({r[:2]: r for r in rows}.values(), key=lambda r: r[:2]))
 
 
+def fresh_forecasts(out):
+    """The 06z runs of November and April, 2021 to 2026, beside hrrr_00z_fresh.csv.gz: PLAN section 59."""
+    _, lat, lon = p.grib(dt.datetime(2020, 12, 12), 1)
+    at = {k: divmod(am.nearest(lat, lon, {"lat": a, "lon": o}), 1799) for k, (a, o) in h.POINTS.items() if k.endswith(("-top", "-wind")) and not k.startswith("jackson")}
+    want = sorted({(y // TILE, x // TILE) for y, x in at.values()})
+    with cf.ThreadPoolExecutor(20) as pool:
+        got = list(pool.map(lambda r: h.one(r + 6 * w.H, at, want), h.fresh()))
+    with gzip.open(out / "hrrr_06z_fresh.csv.gz", "wt", newline="") as f:
+        csv.writer(f).writerows([("run_utc", "lead_h", "valid_utc", "point", "mph", "dir", "snow_in")] + [r for rows, _ in got for r in rows if r[1] <= 9])
+    print(f"{len(got)} runs, {sum(g[1] <= 9 for _, x in got for g in x)} gaps")
+
+
+def fresh_stations(out):
+    """Every station of measured_wind.py in those months. The hours before and after a month's nights come along."""
+    num, jobs = lambda x, k=1: None if x in ("M", "", None) else round(float(x) * k, 2), []
+    for y in w.WINTERS:
+        for m in (4, 11):
+            if (y, m) != (2026, 11):
+                a, end = dt.date(y, m, 1) - dt.timedelta(days=2), dt.date(y, m, 30) + dt.timedelta(days=2)
+                while a < end:
+                    b = min(a + dt.timedelta(days=16), end)
+                    jobs += [(s, a, b) for s in ("CAABT", "CALVP", "CAALP", "CABRN", "CAHPK", "CALOG", "CABTP", "CABP6")]
+                    a = b
+
+    def caic(j):
+        s, a, b = j
+        v = lambda r, k: (r.get(k) or {}).get("value")  # noqa: E731
+        return [(s, r["measured_at"][:16] + "Z", v(r, "wind_speed_avg"), v(r, "wind_speed_gust"), v(r, "wind_dir_avg"), v(r, "air_temp"))
+                for r in json.loads(w.get(w.CAIC.format(s=s, a=a, b=b).replace("T12:00:00Z", "T00:00:00Z")))]
+    with cf.ThreadPoolExecutor(4) as pool:
+        rows = [r for x in pool.map(caic, jobs) for r in x]
+    for s in ("0CO", "CCU"):
+        for y in w.WINTERS:
+            for m in (4, 11):
+                if (y, m) != (2026, 11):
+                    a, b = dt.date(y, m, 1) - dt.timedelta(days=2), dt.date(y, m, 30) + dt.timedelta(days=2)
+                    url = w.IOWA.format(s=s, a=y, y=y).replace("month1=12&day1=1", f"month1={a.month}&day1={a.day}").replace("month2=4&day2=2", f"month2={b.month}&day2={b.day}")
+                    rows += [(s, r["valid"].replace(" ", "T") + "Z", num(r["sknt"], w.KT), num(r["gust"], w.KT), num(r["drct"]), num(r["tmpf"])) for r in csv.DictReader(w.get(url).splitlines())]
+                    time.sleep(4)                                       # Iowa refuses quick repeats
+    with gzip.open(out / "stations_fresh_all.csv.gz", "wt", newline="") as f:
+        csv.writer(f).writerows([("station", "time_utc", "mph", "gust", "dir", "temp_f")] + sorted({r[:2]: r for r in rows}.values(), key=lambda r: r[:2]))
+    print(f"{len(rows)} readings")
+
+
 if __name__ == "__main__":
-    {"forecasts": forecasts, "stations": stations}[sys.argv[2]](pathlib.Path(sys.argv[1]))
+    {"forecasts": forecasts, "stations": stations, "fresh-forecasts": fresh_forecasts, "fresh-stations": fresh_stations}[sys.argv[2]](pathlib.Path(sys.argv[1]))
