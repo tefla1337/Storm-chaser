@@ -31,7 +31,7 @@ Monday, December 28 is the best day: sun everywhere and light wind, gusts under 
 
 ## Utah (2026-12-27, morning)
 ### Ahead
-- **Thu 12/31 – Sun 1/3 · Alta, or Jackson (Tier 1): WATCH.** ~8" at Alta over the Dec 31 and Jan 1 reports, then ~16" over the Jan 2 and Jan 3 reports; Jackson is about 8" behind over the same mornings. None of Alta's days look cold and calm yet, though most of those still ski well. Decide Monday 12/28.
+- **Thu 12/31 – Sun 1/3 · Alta, or Jackson (Tier 1): WATCH.** ~8" at Alta over the Dec 31 and Jan 1 reports, then ~16" over the Jan 2 and Jan 3 reports; Jackson is about 8" behind over the same mornings. Thursday and Friday don't look cold and calm at Alta, though most days like that still ski well, and it's too early to say for Saturday and Sunday. Decide Monday 12/28.
 
   I'd keep New Year's at Alta penciled in as a three-day trip, driving out New Year's Eve and skiing January 1 to 3, and I like it a little more than I did last night. The mild first half grew. NBM about doubled it, Evan has the high terrain at 6 to 18 inches by Friday morning, and I came up to about 8" by New Year's morning. I didn't go further, because the ensembles that carry a call this far out didn't move. It's still warm, dense snow with gusts near 40 mph on Wednesday and Thursday, so there's no reason to be there early. It's the base, not the skiing.
 
