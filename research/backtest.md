@@ -5394,3 +5394,27 @@ Both are corrected for ten being a small set, as the rules say. Beside it, no re
 **What it changes.** No number, call or page of ours. As the rules set out, the skiing word goes on Aybars's private page, and the snow is a lead whose next step is a test against our own start and range (§§41, 44). Proposed to Aybars (`IMPROVE.md`): Alta's updates get this list by code and use it for how a storm may ski. Jackson stays "not tested".
 
 **Limits.** All 21 winters had been read before for other questions, and cold and calm came from them. Five members of an older American ensemble, a run every other day, four to seven days out only. Runs of one storm count more than once; the ranges redraw whole winters. Good ski days are §34's measure (new snow, dry enough, wind under 25 knots at 700 mb, no thaw), not a rating by anyone who was there. Colorado not tried. Rules: `PLAN.md` §60. Rebuild: `research/past_storms.py` with `past-storms/` on `research-data`, minutes.
+
+## When a storm fizzles at Alta, had its center gone by too far south? (PLAN §61; Dec 27 2026)
+**For Aybars: no, and it was worth checking.** Two of the four fizzles closest to the New Year's storm had a low that dropped to the Mexican border, so it looked like the thing to watch. Over 21 winters, storms whose center passed south of Phoenix's latitude brought Alta as much as the rest. The ones that came up short had passed north of it.
+
+**The reading (a finding): "Not shown".** Rules and code before the read (commits ccf1111 and 31ca563, not reviewed before it). 341 runs that showed 8" or more of model snow. What fell less the middle of all storms that size, center south of 34N (110 runs) less the rest: **+0.4", 95% -2.3 to +3.3**.
+
+Beside it, descriptions; the bands were fixed before, the pattern in them wasn't predicted:
+
+| Center really passed | Runs (separate storms, winters) | Fell, average | Storms that size, middle | Under 8" | Storms that size | Good ski days of 4 | Storms that size |
+|---|---|---|---|---|---|---|---|
+| south of 31N (Mexico) | 37 (31, 20) | 21.0" | 22.9" | 5% | 12% | 1.35 | 1.23 |
+| 31 to 34N (southern Arizona) | 73 (54, 19) | 28.8" | 23.5" | 7% | 11% | 1.46 | 1.26 |
+| 34 to 39N (northern Arizona, southern Utah) | 144 (104, 21) | 30.0" | 24.0" | 5% | 11% | 1.46 | 1.26 |
+| 39N and north | 87 (64, 17) | 20.1" | 23.4" | 18% | 11% | 0.84 | 1.25 |
+
+- An average runs above a middle, so the "fell" column sits high everywhere; compare the rows, not the two columns.
+- Four days out, the forecast's own average map told the same story more weakly: north of 39N, 95 runs, 15% under 8" against 10%, and 0.98 good days against 1.28.
+- **The New Year's storm, 00z 12/27:** the average map puts the center at 33N. Of the thirty members 5 are south of 31N, 13 at 31 to 34N, 12 at 34 to 39N, none farther north.
+
+- **The weak case is the north, a lead found by looking at this table.** Center at 39N or farther north less the rest: 7.9" less snow (95% -11.8 to -4.0), under 8" more often by 13 points (+3 to +26), 0.6 fewer good ski days (-0.9 to -0.3). The gap grows the farther north the line is drawn (-3.0" at 36N, -5.7" at 37.5N, -9.7" at 41N, -11.1" at 43N). Placed by the forecast's average map, four days out: 6.7" less (-10.8 to -2.4), 0.5 fewer good days (-0.8 to -0.1). A storm passing north is also often just a brush of a weaker one, which this doesn't separate.
+
+**What it changes.** Nothing in a number or a call. Aybars's page says the south idea didn't hold, and where the thirty members have the center. The north lead goes to `IMPROVE.md`: whether our own start is already lower on those storms isn't known.
+
+**Limits.** "Center" is where the flow at 18,000 feet turns hardest, averaged over about 500 miles, on one map a day; the strongest in four days may belong to a second storm. It says where, not whether the trough split. Rebuild: `research/how_far_south.py`; the maps, outputs and the later look (`north.py`) are in `past-storms/south/` on `research-data`.

@@ -73,8 +73,8 @@ def maps(runs, out):
 
 
 def read(runs, data, file):
-    L, F = past.load(runs)["CLN"], {d: x["z"] for d, x in past.saved(runs)}
-    C = past.came(data, {"CLN": L})["CLN"]
+    every, F = past.load(runs), {d: x["z"] for d, x in past.saved(runs)}
+    L, C = every["CLN"], past.came(data, every)["CLN"]
     T, G = ({d: sum(v[i]) for d, v in C.items() if v[i] is not None} for i in (0, 1))
     m = np.load(file)
     Z = dict(zip(m["days"], m["z"]))
