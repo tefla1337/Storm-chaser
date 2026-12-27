@@ -1,21 +1,6 @@
 [
 {
-"name": "jackson live",
-"b": "chromium",
-"phone": 1,
-"h": 882,
-"w": 362,
-"m": "jackson",
-"page": "live.html",
-"views": [
-"tower"
-],
-"rep": 2,
-"limit": 60,
-"x": []
-},
-{
-"name": "jackson thin",
+"name": "tower live",
 "b": "chromium",
 "phone": 1,
 "h": 882,
@@ -30,13 +15,39 @@
 "x": []
 },
 {
-"name": "highlands live",
+"name": "tower mine",
+"b": "chromium",
+"phone": 1,
+"h": 882,
+"w": 362,
+"m": "jackson",
+"page": "still.html",
+"views": [
+"tower"
+],
+"rep": 2,
+"limit": 60,
+"x": [
+[
+"nosheet",
+"FINE.all.forEach(F=>{if(F.cu)F.cu.visible=false;});window._cu=1;0",
+"0"
+],
+[
+"notrees",
+"scene.traverse(o=>{if(o.isInstancedMesh)o.visible=false});window._t=1;0",
+"0"
+]
+]
+},
+{
+"name": "filip mine",
 "b": "chromium",
 "phone": 1,
 "h": 882,
 "w": 362,
 "m": "highlands",
-"page": "live.html",
+"page": "still.html",
 "views": [
 "filip"
 ],
@@ -45,43 +56,13 @@
 "x": []
 },
 {
-"name": "highlands thin",
-"b": "chromium",
-"phone": 1,
-"h": 882,
-"w": 362,
-"m": "highlands",
-"page": "thin.html",
-"views": [
-"filip"
-],
-"rep": 2,
-"limit": 60,
-"x": []
-},
-{
-"name": "altabird live",
+"name": "cirque mine",
 "b": "chromium",
 "phone": 1,
 "h": 882,
 "w": 362,
 "m": "altabird",
-"page": "live.html",
-"views": [
-"cirque"
-],
-"rep": 2,
-"limit": 60,
-"x": []
-},
-{
-"name": "altabird thin",
-"b": "chromium",
-"phone": 1,
-"h": 882,
-"w": 362,
-"m": "altabird",
-"page": "thin.html",
+"page": "still.html",
 "views": [
 "cirque"
 ],

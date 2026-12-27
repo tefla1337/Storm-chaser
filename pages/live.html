@@ -309,6 +309,8 @@ try{R3=new THREE.WebGLRenderer({antialias:true,alpha:true});R3.setPixelRatio(Mat
  q*=mix(vec3(1.),vec3(.57,.60,.64),f*g*k);q*=1.-.42*f*g*(1.-k);s*=1.-.28*f;Z*=1.-.28*f;
  q=mix(q,(v>0.?mix(vec3(20,100,235),vec3(10,70,215),n):mix(vec3(240,120,20),vec3(225,90,0),n))/255.,s*g*(1.-mo));q=mix(q,mix(vec3(.45,.66,1.),vec3(.25,.50,.98),n),smoothstep(.05,.62,v)*.55*g*mo);q=q*(1.-Z.a*g)+Z.rgb*g;
  q*=mix(vec3(1.),(f>0.?mix(H,pow(H,vec3(1.25))*1.03,f):H),k);float FL=f,h=e*3.2808;if(c>0.){float a=max(ln(h,200.,.5)*.3,ln(h,1000.,1.1)*.75)*c*(1.-.4*FL);q=mix(q,dot(q,vec3(.3,.6,.1))>.42?vec3(.2,.13,.07):vec3(.98,.95,.82),a);}q+=ad*(1.-.6*FL);q=mix(q,q*q*(3.-2.*q),.22*lk.x*step(.9,k)*NR);q=mix(q,mix(vec3(.72,.825,.925),vec3(.82,.845,.87),la.w),(1.-exp(-max(0.,1./gl_FragCoord.w-900.)/32000.))*la.x);gl_FragColor=vec4(min(q,vec3(1.)),1.);}`});Object.assign(mat.uniforms,LU);
+ // phones never run the close-up look between C1 and C2 (LOOKS is for computers), but carrying it cost 14 ms a picture against 5 on an Apple chip (Dec 27 2026)
+ if(matchMedia('(pointer:coarse)').matches)mat.fragmentShader=mat.fragmentShader.replace(/\/\*C1\*\/[^]*\/\*C2\*\//,'/*C1*//*C2*/');
 }catch(e){gl=false}
 // The color layers. Names: w + direction = one wind, b… = the storm's hours blended, s + hour = sun, p = steepness. lay = the layers on show, with their weights
 let lay={},fade=0,rq=0;const TX=new Map,NONE=gl?new THREE.DataTexture(new Uint8Array(4),1,1,THREE.RGBAFormat):null,SLOT=['l0','l1','l2','l3'];const bare=()=>{lay={};if(gl)SLOT.forEach(q=>mat.uniforms[q].value=NONE)};if(gl)NONE.needsUpdate=true;bare();
