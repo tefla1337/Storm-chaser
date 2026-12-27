@@ -1,0 +1,10 @@
+[{"name":"what costs","b":"webkit","phone":1,"views":["tower","mid"],"x":[
+["no trees","window._t=st.t;st.t=0","st.t=_t"],
+["no rock","FINE.cl.forEach(F=>{F.cl.visible=false});window._s=FINE.steep;FINE.steep=()=>{}","FINE.steep=_s"],
+["rock+sheet off, cut off","window._s=FINE.steep;FINE.steep=()=>{};FINE.cl.forEach(F=>{F.cl.visible=F.cu.visible=false;F.fm.material.uniforms.cn.value=0})","FINE.steep=_s"],
+["2 m ground only","window._s=FINE.steep;FINE.steep=()=>{};FINE.all.forEach(F=>{if(F.cl)F.cl.visible=F.cu.visible=false;if(F.fm)F.fm.visible=false;F.mesh.visible=true})","FINE.steep=_s"],
+["ground off, rock only","window._s=FINE.steep;FINE.steep=()=>{};FINE.all.forEach(F=>{if(F.cu)F.cu.visible=false;if(F.fm)F.fm.visible=false})","FINE.steep=_s"],
+["half the dots","window._p=window.devicePixelRatio;Object.defineProperty(window,'devicePixelRatio',{value:1.41,configurable:true})","Object.defineProperty(window,'devicePixelRatio',{value:2,configurable:true})"],
+["all ground plain color","window._m=[];scene.traverse(o=>{if(o.isMesh&&!o.isInstancedMesh&&o.renderOrder!=-9){_m.push([o,o.material]);o.material=new THREE.MeshBasicMaterial({color:0x8899aa,side:2})}})","_m.forEach(([o,m])=>o.material=m)"]
+]},
+{"name":"what costs","b":"chromium","phone":1,"views":["tower"],"rep":1,"x":[["no trees","window._t=st.t;st.t=0","st.t=_t"]]}]
