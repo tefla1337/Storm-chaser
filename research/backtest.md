@@ -1562,7 +1562,7 @@ range on the same kinds of days", never one population.
 - **Table (d) counts misses only**: a day absent from `stakes/` may be under 6", unreported or estimated.
 
 ### What looked wrong (no count changes)
-- Table (d)'s column "Blend p90 at it (range reached it)" includes the "both" rows (`snow_member_table`: p90 counts all
+- (Label mended Dec 27.) Table (d)'s column "Blend p90 at it (range reached it)" includes the "both" rows (`snow_member_table`: p90 counts all
   rows with p90 at the bar; "Neither" = total minus that), so the three columns do not add to the total. The label does
   not say so; reading it as exclusive would overstate the range's reach by the p50 count.
 
@@ -1988,7 +1988,7 @@ surprise set's 21 shape rows are left out (outcome-selected).
 | All lines | +8.3 [+2.2, +14.4]; n=142 (25): **understated** | +7.4 [+2.6, +12.2]; n=340 (47): **understated** |
 | All lines, sensitivity rows | +9.0 [+0.3, +18.0]; n=94 (19) | +9.0 [+4.2, +12.1]; n=44 (6): no label |
 
-Brier scores, all lines, each line against its own observed share (rerun Dec 21 on the private record at 30e1e22; the
+Brier scores, all lines, each line against its own observed share (rerun Dec 21 at head 30e1e22 on replay-data 87c4f41 and the private record; the
 first run used one pooled share and was withdrawn): the stated odds 0.184 against 0.197 in batch 1 (142 lines, 67 rows,
 25 replays) and 0.167 against 0.201 in batch 2 (340 lines, 161 rows, 47 replays). On the sensitivity rows 0.185 against
 0.215 (94 lines, 43 rows) and 0.137 against 0.170 (44 lines, 22 rows: no label). No label moved. Lower is closer; the
