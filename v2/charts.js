@@ -811,10 +811,16 @@ addEventListener("submit", (e) => {
   );
   say.innerHTML = `Press Create on the GitHub page that opened. The question goes away here once it's filed, within the hour. ${f.dataset.day ? `<button type="button" class="btn" data-skied="${d}">Hide it now</button>` : ""}`;
 });
-/* Say plainly when the written part is behind: before 1 pm Mountain yesterday's is normal, after that today's should be in. Once there are two
-   updates a day (D.twice, set by the scorer's STANDING_START; the same hours as its UPDATE_DUE), the 5:15 pm one should be in by 8 pm. */
+/* What the newest short update saw (live/overview.md, "Latest look"), until the next main one. */
+const looked = () => {
+  const L = D.overview.look;
+  return L && !OLD ? `<p class="looked"><b>Looked again ${L.day === mtDay(new Date().toISOString()) ? "" : `${wd(L.day)} `}at ${esc(L.at)}.</b> ${inline(L.text)}</p>` : "";
+};
+/* Say plainly when the written part is behind: before 1 pm Mountain yesterday's is normal, after that today's should be in. Once there are several
+   updates a day (D.twice, set by the scorer's STANDING_START; the same hours as its UPDATE_DUE), the overnight one should be in by 7 am, the morning one by 1 pm and the
+   afternoon one by 8 pm. v2's sample copy (make/snapshot.py) is meant to be old. */
 function oldWords() {
-  if (OLD) return "";
+  if (OLD || D.sample) return "";
   const now = new Date().toISOString(),
     today = mtDay(now),
     hour = mtHour(now),
@@ -823,11 +829,11 @@ function oldWords() {
     wrote = U?.last?.[0] || from;
   /* A saved copy can't know what has come in since, and nothing on it is still updating. */
   if (SET) return wrote < today ? `<p class="late"><b>These words are from ${dayName(wrote)}.</b></p>` : "";
-  const want = hour >= 20 ? [today, "pm"] : hour >= 13 ? [today, "am"] : [plus(today, -1), "pm"];
+  const want = hour >= 20 ? [today, "pm"] : hour >= 13 ? [today, "mid"] : hour >= 7 ? [today, "am"] : [plus(today, -1), "pm"]; // am, mid, pm: their order as text too
   if (U && want[0] >= U.start) {
     if (U.last && U.last.join() >= want.join()) return "";
-    const name = (s) => (s === "am" ? "10 am" : "5:15 pm"),
-      old = U.last && Math.round(((day(today) - day(U.last[0])) / 864e5) * 24 + hour - (U.last[1] === "am" ? 10 : 17));
+    const name = (s) => ({ am: "overnight", mid: "morning", pm: "afternoon" })[s],
+      old = U.last && Math.round(((day(today) - day(U.last[0])) / 864e5) * 24 + hour - { am: 5, mid: 10, pm: 17 }[U.last[1]]);
     return `<p class="late"><b>The ${name(want[1])} update hasn't come in.</b> Our words, snow numbers and calls below are from ${U.last ? `the ${name(U.last[1])} update on ${dayName(U.last[0])}, about ${old} hours ago` : `${wd(from)} ${md(from)}`}.</p>`;
   }
   const due = hour >= 13 ? today : plus(today, -1),
@@ -1381,7 +1387,7 @@ function trend(k) {
           : one,
     word = ["No change", "slightly", "", "sharply"][how],
     text = how === 0 ? word : `${c.by > 0 ? "Up" : "Down"} ${word ? word + ", " : ""}${g(by)}"`,
-    past = k.trend.map((t) => `${wd(t.day)}${t.pm ? " pm" : ""} ${g(t.ml)}"`).join(", ");
+    past = k.trend.map((t) => `${wd(t.day)}${t.at ? ` ${t.at}` : t.pm ? " pm" : t.mid ? " morning" : ""} ${g(t.ml)}"`).join(", ");
   return `<span class="trend s${how}" tabindex="0" data-tip="${esc(`<b>Our calls so far</b>${past}`)}">${sign}<span>${text}<small>since ${since}</small></span></span>`;
 }
 /* A round top for a group's scale, so its biggest range nearly fills the line. */

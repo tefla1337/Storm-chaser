@@ -9,7 +9,7 @@ fills and other accumulation windows shown but never counted, provenance changes
 per-storm final calls, the water note, NBM snow only while the issued snapshot matches, the real
 steamboat-summit mapping, the water score unchanged by the snow columns, and a blind row never
 counting as the system's coverage in the "no forecast logged" list. Same-day revisions (Dec 22): a pair, a triple, a
-changed window, a blind row, a first row with a missing number, and an unreported window. Snow ledger key (Dec 22):
+changed window, a blind row, a first row with a missing number, and an unreported window; the row that counts once there is an overnight update (Dec 26). Snow ledger key (Dec 22):
 two sets of report mornings on one window, and entries written under the older key. Rows that can't be read (Dec 22)."""
 import contextlib
 import csv
@@ -613,10 +613,10 @@ REV = called(9, 7, 12, water="0.80,0.60,1.00")   # both the snow and the water r
 SIX = rep("2026-12-16", "steamboat", 6) + rep("2026-12-17", "steamboat", 1)
 
 
-def revised(rows, reported=SIX):
+def revised(rows, reported=SIX, head=HEAD):
     with tempfile.TemporaryDirectory() as tmp_:
         t_ = pathlib.Path(tmp_)
-        setup(t_, rows=rows, reported=reported)
+        setup(t_, rows=rows, reported=reported, head=head)
         s_ = run(t_)
         with (t_ / "obs/scores/scored.csv").open() as f:
             return s_, card(t_), list(csv.DictReader(f)), ledger(t_)
@@ -672,7 +672,7 @@ check("No ranged snow forecasts scored yet." in c and pair_cells(c)[0] == "0", "
 start0, sf.EXPERT_START = sf.EXPERT_START, dt.date(2026, 12, 1)
 c = revised(FIRST + REV + called(5, "", "", source="linden", water=",,", start="2026-12-16"))[1]
 SETH = called(8, "", "", source="linden", water=",,", start="2026-12-16")
-check("n=1: 1.0 vs ours 1.0" in c and "(several: the first logged)" in c and "| Snow: every row | 1 | 100% |" in c,
+check("n=1: 1.0 vs ours 1.0" in c and "(several: the last the morning update logged, else the first)" in c and "| Snow: every row | 1 | 100% |" in c,
       "an expert row pairs with our first row for the day, not the revision (5 - 6, not 9 - 6)")
 check("n=1: 2.0 vs ours 1.0" in revised(FIRST + REV + called(6, 4, 9) + SETH)[1]
       and "n=1: 2.0 vs ours 1.0" in revised(FIRST + SETH + REV)[1],
@@ -684,6 +684,32 @@ check("no pairs" in c and "vs ours" not in c.split("(`linden`)")[1], "a first ro
 c = revised(called("", 3, 8) + called(9, 7, 12, start="2026-12-16") + SETH)[1]
 check("| Snow: every row | 1 |" in c and "vs ours" not in c.split("(`linden`)")[1],
       "also when the later row is a counted call of its own: no row stands in for the first")
+
+# which row counts (Dec 26 2026): the last a /morning update logged, else the first; the overnight one is made before the posts and reports
+BY = HEAD.strip() + ",method,writer\n"
+by = lambda line, run_: f"{line.strip()},m1,opus-5.6/{run_}\n"   # noqa: E731
+NIGHT, MORNING, EVENING = by(called(2, 1, 4, water="0.10,0.05,0.20"), "scan"), by(FIRST, "morning"), by(REV, "afternoon")   # 6" fell, 0.3" of water
+SETH, GRID = by(SETH, "scan"), by(called(4, "", "", source="nws", water=",,", start="2026-12-16").replace(",t,", f",{sf.GRID_STEPS},"), "scan")
+marks = lambda rows: [x["same_day_revision"] for x in rows]   # noqa: E731
+said = lambda *rows: revised("".join(rows), head=BY)   # noqa: E731
+s, c, w, led = said(NIGHT, GRID, MORNING, SETH, EVENING, by(called(1, 0, 3), "chat"))
+ours = [x for x in s if x["source"] == "system"]
+check(marks(ours) == marks(w) == ["True", "False", "True", "True"] and [x["counted"] for x in ours] == ["False", "True", "False", "False"]
+      and "| Snow: every row | 1 | 100% |" in c and "| All | 1 (1 storms) | 100% |" in c, "overnight, morning, afternoon, chat: the morning row counts, in snow and in water")
+check("n=1: 2.0 vs ours 1.0" in c.split("(`linden`)")[1] and "n=1: 2.0 vs ours 1.0" in c.split("(`nws`)")[1], "an expert row, and an nws row made overnight, pair with the morning row")
+check(pair_cells(c)[0] == "1" and "2 revised row(s) logged on 1 call(s)" in c, "the pair is the morning row and the last one after it; the overnight row is no revision of it")
+check(led and led[0]["writer"] == "opus-5.6/morning", "the ledger's labels are the counted row's, though the overnight row comes first")
+s, c, _, _ = said(NIGHT, MORNING)
+check(marks(s) == ["True", "False"] and pair_cells(c) is None, "overnight and morning only: nothing after the counted row, so no pair")
+check(marks(said(NIGHT, by(REV, "morning"), MORNING)[0]) == ["True", "True", "False"], "two morning rows: the last")
+s, c, _, _ = said(NIGHT, SETH, EVENING)
+check(marks([x for x in s if x["source"] == "system"]) == ["False", "True"] and "n=1: 2.0 vs ours 4.0" in c, "a morning update that moved nothing logs no row: the overnight one counts and pairs")
+check(marks(said(EVENING, by(FIRST, "chat"))[0]) == ["False", "True"], "no morning row: the first in the file, whoever wrote it")
+s, c, _, _ = said(NIGHT, by(called(5, 3, 8, start="2026-12-16"), "morning"), SETH)
+check("n=1: 2.0 vs ours 1.0" in c, "a morning row with other start..end days, the same mornings: still the one an expert row pairs with")
+s, c, _, _ = said(NIGHT, by(called("", 3, 8), "morning"), SETH)
+check("No ranged snow forecasts scored yet." in c and "vs ours" not in c.split("(`linden`)")[1], "a morning row with no snow number: no other row stands in for it")
+check("| Snow: blind second forecaster | 1 | 100% |" in said(FIRST.strip() + ",m1,opus-5.6/scan\n", *(x.replace(",system,", ",blind,") for x in (NIGHT, MORNING)))[1], "blind rows: the same rule")
 sf.EXPERT_START = start0
 tie = [{"site": "X", "source": "system", "issued": "2026-12-14", "a": dt.date(2026, 12, 16), "b": dt.date(2026, 12, 16), "_i": i} for i in (4, 7)]
 check(sf.final_calls(tie, "a", "b")[1][0]["_i"] == 7, "two rows issued the same day: the later line is the final call")

@@ -118,6 +118,10 @@ with tempfile.TemporaryDirectory() as tmp:
                    for x in csv.DictReader(io.StringIO(s))) for s in (both["scores/scored_snow_day.csv"], same["scores/scored_snow.csv"]))
     check(a == b, "the same rows logged as system get the same scores")
 
+    log = [day("2026-12-22", "2026-12-23", ml, 1, 15, writer=f"opus-5.6/{run}") for ml, run in ((3, "scan"), (7, "morning"), (9, "afternoon"))]
+    got = [(x["snow_ml"], x["counted"]) for x in csv.DictReader(io.StringIO(score(t, "three", log)["scores/scored_snow_day.csv"]))]
+    check(got == [("3", "False"), ("7", "True"), ("9", "False")], "three updates: the morning's single-morning row counts, as for our snow rows")
+
     bad = [line("system-day", "2026-12-22", "2026-12-23", "2026-12-24", 7, 4, 12, water=",,"),
            day("2026-12-22", "2026-12-26", 7, 4, 12), day("2026-12-23", "2026-12-23", 7, 4, 12), day("2026-12-22", "2026-12-23", 7, "", ""),
            day("2026-12-22", "2026-12-24", 7, 4, 12, start="2026-12-23")]

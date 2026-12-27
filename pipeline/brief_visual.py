@@ -6,8 +6,8 @@ the one line to paste in the brief. Standard library only; 390 units wide, so it
 
 It makes no number of its own. One card per call, by report window, most snow first:
 - Rows: band_score.system_ranged(), the ones `band_score.py --issued` prints. A site and window logged twice in a day
-  (the afternoon look logs a changed call again, `writer` ending "/afternoon") shows the newest row; without
-  --afternoon, afternoon rows are left out, so a morning picture can be redrawn later unchanged.
+  (a later update logs a changed call again, `writer` ending "/morning" or "/afternoon") shows the newest row; without
+  --afternoon, later updates' rows are left out, so the day's first picture can be redrawn later unchanged.
 - Bar: thin = the range (snow_lo to snow_hi, both printed), thick = the likely band, line = most likely (the big
   number). Boxes: the odds of 6", 12", 18" and 24" (24" only when the high end reaches it, none past 1.5x the high
   end: method.md §4). A line under half the most likely, which the text leaves out, is shown: same chance(). Where the
@@ -58,37 +58,33 @@ ALONE = 17                             # the single-morning line's height
 TREND_N = 7
 
 
-def is_pm(r):
-    import score_forecasts as sf
-    return sf.run_of(r) in ("afternoon", "pm")
-
-
 def calls(rows, issued, afternoon=False):
     """The day's calls, one per site and report window: {site, first, last, lo, ml, hi, ok, trend: [(issue
-    day, afternoon?, most likely)] of each look that logged one, am: this morning's (lo, ml, hi), None if not called then,
+    day, slot (score_forecasts.SLOTS), most likely)] of each look that logged one, am: the day's first (lo, ml, hi), None if not called then,
     alone: {day, lo, ml, hi, am} of the newest single-morning row inside the window, or None,
     mornings: {day: most likely} of the newest single-morning row for each day in it}.
-    A window the afternoon moved replaces the morning's: a morning-only window that an afternoon one at that site overlaps is left out."""
+    A window a later update moved replaces the earlier one: a window that one from a later update of the day at that site overlaps is left out.
+    afternoon: with the day's later updates, the morning's and the afternoon's; else its first alone."""
     import score_forecasts as sf
     seen = {}
     for r in bs.system_ranged(rows):
         day = (r.get("issued") or "").strip()
-        if day > issued or (day == issued and is_pm(r) and not afternoon):
+        if day > issued or (day == issued and sf.slot(r) != "am" and not afternoon):
             continue
         first, last, _ = sf.snow_window(r)
         lo, ml, hi = (sf.num(r[k]) for k in ("snow_lo", "snow_ml", "snow_hi"))
-        seen.setdefault((r["site"].strip(), first, last), []).append((day, is_pm(r), lo, ml, hi))
+        seen.setdefault((r["site"].strip(), first, last), []).append((day, sf.slot(r), lo, ml, hi))
     days = [r for r in bs.system_ranged(rows, (sf.DAY_SOURCE,)) if (r.get("issued") or "").strip() == issued
-            and (afternoon or not is_pm(r)) and not sf.day_problem(r)]
+            and (afternoon or sf.slot(r) == "am") and not sf.day_problem(r)]
 
     def alone(site, first, last):
-        mine = [(sf.d(r["snow_from"]), is_pm(r), *(sf.num(r[k]) for k in ("snow_lo", "snow_ml", "snow_hi"))) for r in days
+        mine = [(sf.d(r["snow_from"]), sf.slot(r), *(sf.num(r[k]) for k in ("snow_lo", "snow_ml", "snow_hi"))) for r in days
                 if r["site"].strip() == site and first < last and first <= sf.d(r["snow_from"]) <= last]
         if not mine:
             return None
         day, _, lo, ml, hi = mine[-1]
         return {"day": day, "lo": lo, "ml": ml, "hi": hi,
-                "am": next((x[2:] for x in reversed(mine) if x[0] == day and not x[1]), None)}
+                "am": next((x[2:] for x in reversed(mine) if x[0] == day and x[1] == "am"), None)}
 
     out = []
     for (site, first, last), xs in seen.items():
@@ -99,12 +95,12 @@ def calls(rows, issued, afternoon=False):
         looks = {(x[0], x[1]): x[3] for x in xs if x[3] is not None}        # a look's last row wins
         out.append({"site": site, "first": first, "last": last, "lo": lo, "ml": ml, "hi": hi,
                     "ok": bs.na_reason(lo, ml, hi) is None, "trend": [(*k, v) for k, v in sorted(looks.items())],
-                    "am": next((x[2:] for x in reversed(today) if not x[1]), None), "alone": alone(site, first, last),
+                    "am": next((x[2:] for x in reversed(today) if x[1] == "am"), None), "alone": alone(site, first, last),
                     "mornings": {sf.d(r["snow_from"]): sf.num(r["snow_ml"]) for r in days
                                  if r["site"].strip() == site and first <= sf.d(r["snow_from"]) <= last}})
-    moved = [(site, first, last) for (site, first, last), xs in seen.items() if (issued, True) in {x[:2] for x in xs}]
-    out = [c for c in out if (c["site"], c["first"], c["last"]) in moved
-           or not any(s == c["site"] and a <= c["last"] and c["first"] <= b for s, a, b in moved)]
+    by = {w: max(x[1] for x in xs if x[0] == issued) for w, xs in seen.items() if any(x[0] == issued for x in xs)}      # the last update to log each window
+    out = [c for c in out if not any(s == c["site"] and a <= c["last"] and c["first"] <= b and u > by[c["site"], c["first"], c["last"]]
+                                     for (s, a, b), u in by.items())]
     return sorted(out, key=lambda c: (c["first"], c["last"], -(c["ml"] if c["ml"] is not None else -1), c["site"]))
 
 
@@ -193,11 +189,11 @@ def trend(s, c, y):
     mid, k = (min(vs) + max(vs)) / 2, 12 / max(max(vs) - min(vs), 4)        # at most 12 units tall, 3 an inch
     xy = [(42 + 306 * i / (len(vs) - 1), y + 20 - (v - mid) * k) for i, v in enumerate(vs)]
     s.path("M" + "L".join(f"{a:.1f} {b:.1f}" for a, b in xy), "dim", 1.6)
-    for i, ((a, b), (day, pm, v)) in enumerate(zip(xy, pts)):
+    for i, ((a, b), (day, slot, v)) in enumerate(zip(xy, pts)):
         now = i == len(pts) - 1
         s.parts.append(f'<circle cx="{a:.1f}" cy="{b:.1f}" r="3" fill="{s.t["ink" if now else "dim"]}"/>')
         s.text(a, b - 6, f"{bs.inch(v)}", 10.5, "ink" if now else "dim", "middle", 700 if now else 400, halo=True)
-        s.text(a, y + 39, f'{dt.date.fromisoformat(day).strftime("%a")} {"pm" if pm else "am"}', 9.5,
+        s.text(a, y + 39, f'{dt.date.fromisoformat(day).strftime("%a")} {slot}', 9.5,
                "ink" if now else "dim", "middle", 600 if now else 400)
 
 
@@ -206,6 +202,7 @@ def days(rows, issued, afternoon=False, refused=None):
     FALLS], report: inches from 4 pm to 5 am or None}, by day, most by last chair first. A row with no basis or an
     unreadable number is left out and named, and no earlier row stands in for it. `refused`, a list, gets the (site, day)
     of each one no later row put right: one for the same site and day, or, a mistyped site or day, the same amounts and basis."""
+    import score_forecasts as sf
     seen, typos = {}, {}
     for r in rows:
         if (r.get("issued") or "").strip() != issued:
@@ -215,7 +212,7 @@ def days(rows, issued, afternoon=False, refused=None):
         try:
             if None in r:                       # a comma in basis shifts writer, so the look can't be told
                 raise ValueError("too many fields: no commas in basis")
-            if is_pm(r) and not afternoon:
+            if sf.slot(r) != "am" and not afternoon:
                 continue
             site, day = r["site"].strip(), dt.date.fromisoformat(r["ski_day"].strip())
             inches = [round(2 * float(r[k])) / 2 for k in ("before_chair", "lift_hours", "after_close")]

@@ -17,7 +17,7 @@ to be Aybars's advocate and the system's critic, not its defender.
    updated or verified, and playbook diffs.
 3. The scorecard (obs branch, `latest/scorecard.md`): range hit rate vs ~80%, bias, us vs NBM,
    storms with no forecast logged. This is the main accuracy evidence.
-4. Scheduled-run health: did both updates come in every day (`live/updates/`)? Any data gaps repeated two days running?
+4. Scheduled-run health: did all three updates come in every day (`live/updates/`)? Any data gaps repeated two days running?
    Generated branches fresh (`flow`, `plumes`, `obs`, `climo`)?
 
 ## Judge

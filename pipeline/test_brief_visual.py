@@ -52,11 +52,28 @@ def test_a_window_the_afternoon_moved_replaces_the_mornings():
                 row(first="2026-12-23", last="2026-12-24", ml="9", writer="m/afternoon")) == [("CLN", 5), ("CLN", 9)]
 
 
+def test_the_morning_updates_rows():
+    """Between the overnight one's and the afternoon's: each replaces an earlier one's window that shares a morning, never a later one's."""
+    am, mid, pm = row(ml="11", lo="6", hi="17"), row(ml="9", lo="5", hi="15", writer="m/morning"), row(ml="10", lo="6", hi="16", writer="m/afternoon")
+    c = one(am, mid, pm=True)
+    assert (c["ml"], c["am"], bv.since_morning(c), one(am, mid)["ml"]) == (9, (6, 11, 17), '11" → 9"', 11)
+    c = one(am, mid, pm, pm=True)
+    assert c["ml"] == 10 and [x[1:] for x in c["trend"]] == [("am", 11), ("mid", 9), ("pm", 10)]
+    moved = lambda w, ml: row(first="2026-12-23", last="2026-12-24", ml=ml, writer=w)  # noqa: E731
+    assert one(am, moved("m/morning", "7"), pm=True)["ml"] == 7 == one(am, moved("m/mid@10:05", "7"), pm=True)["ml"]
+    assert one(am, moved("m/morning", "7"), pm, pm=True)["ml"] == 10                                    # the afternoon went back to the old mornings
+    assert one(am, mid, moved("m/afternoon", "8"), pm=True)["ml"] == 8
+    timing = [dict(issued="2026-12-21", site="CLN", ski_day="2026-12-22", to_report="", before_chair=b, lift_hours="1", after_close="0", basis="HRRR 12z", writer=w)
+              for b, w in (("4", "m/scan"), ("6", "m/morning"))]
+    chair = lambda later: [x["inches"][0] for x in bv.days(timing, "2026-12-21", later)]  # noqa: E731
+    assert chair(True) == [6] and chair(False) == [4]
+
+
 def test_trend_same_mornings_only():
     c = one(row(issued="2026-12-19", ml="14"), row(issued="2026-12-20", ml="18"),
             row(issued="2026-12-20", ml="19", writer="m/afternoon"), row())
-    assert c["trend"] == [("2026-12-19", False, 14), ("2026-12-20", False, 18),
-                                                        ("2026-12-20", True, 19), ("2026-12-21", False, 16)] and bv.change(c, DAY) == (-3, "")
+    assert c["trend"] == [("2026-12-19", "am", 14), ("2026-12-20", "am", 18),
+                          ("2026-12-20", "pm", 19), ("2026-12-21", "am", 16)] and bv.change(c, DAY) == (-3, "")
     assert bv.change(one(row(issued="2026-12-18", ml="15"), row()), DAY) == (1, "Fri")
     c = [c for c in bv.calls([row(issued="2026-12-20", last="2026-12-24"), row()], "2026-12-21")]
     assert len(c) == 1 and bv.change(c[0], DAY) is None                 # other mornings are another forecast

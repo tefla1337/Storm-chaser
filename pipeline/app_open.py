@@ -8,7 +8,7 @@ loaded, so another company's slow server can't hold up a forecast. A Chrome that
 --no-signal instead opens the site once, lets it save its copy (app/sw.js), stops answering, and opens every tab again from that copy. app.yml runs it on
 pull requests only: a phone copy that stopped working must not hold back a forecast.
 --maps taps through every map: each layer, area and snow ratio, and each model with its newest and oldest run kept, and one that ends at day 6. A map passes when the page says it
-finished drawing, it isn't one flat color, and the graphics card reported no error. Then it opens each storm map the state tabs link to (maps/). The first check can't see maps, because Chrome there has no WebGL. On a pull request a map that
+finished drawing, it isn't one flat color, and the graphics card reported no error. A slow computer gets the time it needs as long as maps keep coming; one that stops is named. Then it opens each storm map the state tabs link to (maps/). The first check can't see maps, because Chrome there has no WebGL. On a pull request a map that
 doesn't draw fails the check; when publishing, the page still goes out and the job ends red.
 """
 import concurrent.futures as cf
@@ -24,8 +24,10 @@ import subprocess
 import sys
 import tempfile
 import threading
+import time
 
 TABS = ["today", "days", "outlook", "colorado", "utah", "wyoming"]
+LONGEST, QUIET, AGAIN = 270, 45, 100     # seconds for --maps: in all (app.yml stops it at 300), without a word from the page, and left for a second try to be worth it
 GO = "go"       # the GO-day page: in no menu, and one morning's file must not hold back everybody's forecast, so when it doesn't draw this only warns
 CHROME = next((p for p in (os.environ.get("CHROME"), shutil.which("google-chrome"), shutil.which("chromium"), "/opt/pw-browsers/chromium") if p and os.path.exists(p)), None)
 
@@ -95,6 +97,7 @@ PAGE = """<!DOCTYPE html><iframe id=f style="width:400px;height:900px"></iframe>
 const TABS = %s, f = document.getElementById("f"), rest = (ms) => new Promise((ok) => setTimeout(ok, ms)), out = {};
 const until = async (test, s) => { for (let i = 0; i < s * 5; i++) { if (await test().catch(() => 0)) return true; await rest(200); } };
 const report = () => fetch("driver-report", { method: "POST", body: JSON.stringify(out) });
+const note = (at) => fetch("driver-note", { method: "POST", body: JSON.stringify({ ...out, at }) }).catch(() => 0); // where it is, so a run cut short can say so
 %s
 </script>"""
 
@@ -129,6 +132,7 @@ MAPS = """(async () => {
     return new Set(new Uint32Array(c.getImageData(0, 0, 64, 64).data.buffer)).size;
   };
   for (const tab of TABS) {
+    note(`opening ${tab}`);
     f.src = "about:blank"; await rest(200); f.src = "./#" + tab;
     if (!(await until(async () => d().querySelector("#main h1") && d().querySelector(`a[href="#${tab}"][aria-current]`), 15))) { out[tab] = "didn't open"; continue; }
     await rest(300);
@@ -136,6 +140,7 @@ MAPS = """(async () => {
     for (const cv of maps) {
       const box = cv.closest(".map"), all = box.closest("#snow") || box.parentElement, on = (q) => [...all.querySelectorAll(q)].filter(shown);
       const judge = async (name) => {
+        note(`${tab}, ${name}`);
         const says = () => box.querySelector(".when").textContent, gone = () => /didn't load/.test(says());
         stuck = !(await until(async () => cv.dataset.drawn || gone(), 15));
         const err = f.contentWindow.eval("typeof gpu === 'undefined' || !gpu ? 0 : gpu.gl.getError()");
@@ -143,7 +148,7 @@ MAPS = """(async () => {
         if (why) bad.push(`${name} ${why}`);
         out.count = (out.count || 0) + 1;
       };
-      const tap = async (b, name) => { if (stuck) return; delete cv.dataset.drawn; box.querySelector(".when").textContent = ""; const what = name + b.textContent.trim(); b.click(); await judge(what); };
+      const tap = async (b, name) => { if (stuck) return; delete cv.dataset.drawn; box.querySelector(".when").textContent = ""; const what = name + b.textContent.trim(); note(`${tab}, ${what}`); b.click(); await judge(what); };
       let stuck = false; // after a map that never finishes, the rest of its set is skipped, so the report still arrives
       await judge("first map");
       for (const l of on("[data-layer]").length ? on("[data-layer]") : [null]) {
@@ -164,6 +169,7 @@ MAPS = """(async () => {
   }
   const bad = [];
   for (const link of links) {
+    note(link);
     const key = new URL(link, location).searchParams.get("m").split(":")[0];
     f.src = "about:blank"; await rest(200); f.src = link;
     if (!(await until(async () => d().querySelector(`canvas[data-drawn="${key}"]`), 15))) bad.push(`${link} never finished`);
@@ -175,9 +181,10 @@ MAPS = """(async () => {
 })();"""
 
 
-def drive(site, script, wait):
-    """What the page made of PAGE and script reports, or {}. A GET of /driver-down makes the server stop answering."""
-    got, down = queue.Queue(), threading.Event()
+def drive(site, script, wait, quiet=None):
+    """What the page made of PAGE and script reports, or {}. A GET of /driver-down makes the server stop answering.
+    Cut short after `wait` seconds, or `quiet` seconds without a word from the page, it returns the last note, whose `at` says where the page was."""
+    got, down, last, end = queue.Queue(), threading.Event(), {}, time.monotonic() + wait
 
     class Phone(Quiet):
         def do_GET(self):
@@ -197,7 +204,7 @@ def drive(site, script, wait):
             return super().do_GET()
 
         def do_POST(self):
-            got.put(json.loads(self.rfile.read(int(self.headers["Content-Length"]))))
+            got.put((self.path, json.loads(self.rfile.read(int(self.headers["Content-Length"])))))
             self.send_error(404)
 
     srv = Server(("127.0.0.1", 0), functools.partial(Phone, directory=str(site)))
@@ -208,9 +215,13 @@ def drive(site, script, wait):
                                    "--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE 127.0.0.1", f"http://127.0.0.1:{srv.server_port}/driver.html"],
                                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         try:
-            return got.get(timeout=wait)
+            while True:
+                path, said = got.get(timeout=max(.1, min(end - time.monotonic(), quiet or wait)))
+                if path == "/driver-report":
+                    return said
+                last = said
         except queue.Empty:
-            return {}
+            return last
         finally:
             chrome.kill()
             chrome.wait()
@@ -225,9 +236,16 @@ def no_signal(site):
 
 def maps(site):
     """{tab: which of its maps don't draw, or None}"""
-    out = drive(site, MAPS, 130) or drive(site, MAPS, 130)      # a Chrome that doesn't start gets one more try
-    print(f"{out.get('count', 0)} maps tried")
-    return {t: out.get(t, "no answer") for t in [*TABS, *(["storm maps"] if (pathlib.Path(site) / "maps").exists() else [])]}
+    start = time.monotonic()
+    spent = lambda: time.monotonic() - start  # noqa: E731
+    where = lambda out: f"at {out['at']}" if "at" in out else "before the first map"  # noqa: E731
+    out, first = drive(site, MAPS, LONGEST, QUIET), {}
+    if (not out or "at" in out) and LONGEST - spent() >= AGAIN:      # a Chrome that doesn't start, or stops on the way, gets one more try
+        print(f"First try stopped {where(out)}, after {spent():.0f} s")
+        first, out = out, drive(site, MAPS, LONGEST - spent(), QUIET)
+    print(f"{out.get('count', 0)} maps tried in {spent():.0f} s")
+    tabs = [*TABS, *(["storm maps"] if (pathlib.Path(site) / "maps").exists() else [])]
+    return {t: first.get(t) or out.get(t, f"no answer, stopped {where(out or first)}") for t in tabs}     # what the first try found wrong still counts
 
 
 if __name__ == "__main__":

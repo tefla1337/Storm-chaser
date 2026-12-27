@@ -7,13 +7,13 @@ on origin/flow, runs-<season> and research-data (fetch those first). Writes DIR/
 
 Where each number comes from, so the page can never disagree with the brief:
 - Our forecast: live/forecasts.csv through brief_visual.calls(); band and odds by band_score.py. The newest issue day's
-  calls with a report morning still to come (Mountain Time), the afternoon update included.
+  calls with a report morning still to come (Mountain Time), the day's later updates included.
 - GO / WATCH: live/decisions.csv, each day's newest call for its region by its `issued` and `time` (stamp()), until the last ski day is over.
 - Words: live/overview.md and live/states.md, and the newest live/briefs/<day>.md, split at its own headings. Nothing is rewritten. Once either is of a later
   day than the newest brief, the briefs have stopped: its text and link are left out (words()). Read off the dates, so no switch day is set here.
 - Forecasters: live/experts.csv, our short summary, the logged inches where the summary leaves them out (amount()), and the link of each forecaster's newest post, 48 h back.
 - Models by report morning, all 5 am to 5 am MST: NBM (app_maps.py's "sites", the same numbers as the snowfall map's labels), the
-  NWS grid (nws_rows.pick) and the Utah Snow Ensemble's two family means (runs-<season> utah/<site>-fam, only steps that pass
+  NWS grid (nws_rows.pieced, each 6 h step from the newest grid issued before it began; `nwsParts` where that took more than one) and the Utah Snow Ensemble's two family means (runs-<season> utah/<site>-fam, only steps that pass
   utah_fam_read.plausible(), as the scorer reads them; where the two lines overlap only the visible one is read: `about`, `one`). A morning with a missing end is left out. NBM's low, high and gust: flow runs/nbm, 6 am to 6 am MT.
 - Next 60 h by the hour: the RRFS ensemble's mean snow, from the Utah chart as saved (rrfs/<day>.csv, part B, `verified` only).
 - Short range for the next morning report only (Aybars, Dec 23: no days past that): HRRR (app_days.report_snow()) beside the average and the range of
@@ -170,9 +170,9 @@ WORDS = {"Headline": "headline", "What changed": "changed", "Overall": "overall"
 
 
 def dated(main):
-    """[(day, "am" | "pm")] of every dated section of live/overview.md and live/states.md: an update that dated only one of them still wrote words."""
+    """[(day, slot (score_forecasts.SLOTS))] of every dated section of live/overview.md and live/states.md: an update that dated only one of them still wrote words."""
     files = [p.read_text(encoding="utf-8") for p in (main / "live" / "overview.md", main / "live" / "states.md") if p.exists()]
-    return [(d, "pm" if pm else "am") for t in files for d, pm in re.findall(r"^## [^(\n]+\((\d{4}-\d\d-\d\d)(, afternoon|, evening)?[,)]", t, re.M)]
+    return [(d, sf.label_slot(x)) for t in files for d, x in re.findall(rf"^## [^(\n]+\((\d{{4}}-\d\d-\d\d){sf.LABEL}[,)]", t, re.M)]
 
 
 def written_day(main, today):
@@ -186,12 +186,12 @@ PARTS = {"Early check": "check", "Next ski day": "next", "Ahead": "ahead", "Aval
 
 
 def states(main, today, day):
-    """live/states.md, what our updates say about each state: {region: {part: text, "nextDay": "Wed 12/23", "checkAt": "Wed 12/23, 3:50 am", "pm": True}}, "notes" (the technical footer) and
+    """live/states.md, what our updates say about each state: {region: {part: text, "nextDay": "Wed 12/23", "checkAt": "Wed 12/23, 3:50 am", "pm": True (the afternoon update's; "mid": the morning's)}}, "notes" (the technical footer) and
     "odd", what it can't place. A section older than the newest words (day: written_day) isn't shown, and that is named too."""
     p, out, odd = main / "live" / "states.md", {}, []
     names = {r["name"]: k for k, r in REGIONS.items()} | {"Notes": "notes"}
     for h, text in sections(p.read_text(encoding="utf-8")).items() if p.exists() else ():
-        m = re.fullmatch(rf"({'|'.join(names)}) \((\d{{4}}-\d\d-\d\d)(, afternoon|, evening)?\)", h)
+        m = re.fullmatch(rf"({'|'.join(names)}) \((\d{{4}}-\d\d-\d\d){sf.LABEL}\)", h)
         if h and not m:
             odd.append(h)
         if not h:                   # above the first section: a state's heading there was written wrong
@@ -207,7 +207,7 @@ def states(main, today, day):
             continue
         got = out.setdefault(names[m[1]], {})
         if m[3]:
-            got["pm"] = True
+            got[sf.label_slot(m[3])] = True
         before, *parts = re.split(r"^###[ \t]*", text, flags=re.M)
         if before.strip():
             odd.append(f"{m[1]}, the text above its first part")
@@ -244,12 +244,12 @@ def ahead(text):
 
 def overview(main, today, day):
     """live/overview.md, by section: {"overall", "ai"} always (None where there is nothing current); "headline", "long", "colorado", "utah", "wyoming", "pm"
-    (Overall rewritten after the morning), "aiDay", "aiRun" where there is one; "plume", "plumeDay", "plumeRun", the read above the 15-day snow chart, where there is one; "odd", headings it doesn't know. Every section shows only on the day of
+    (Overall is the afternoon update's), "mid" (it is the morning one's), "aiDay", "aiRun" where there is one; "plume", "plumeDay", "plumeRun", the read above the 15-day snow chart, where there is one; "odd", headings it doesn't know. Every section shows only on the day of
     the brief it restates (day: written_day()), but the notes on the two European ensembles and the 15-day read for two days (the page dates them)."""
     p = main / "live" / "overview.md"
     out = {"overall": None, "ai": None}
     for h, text in sections(p.read_text(encoding="utf-8")).items() if p.exists() else ():
-        m = re.fullmatch(rf"({'|'.join(WORDS)}) \((\d{{4}}-\d\d-\d\d)(, afternoon|, evening)?(?:, run (\S+))?\)", h)
+        m = re.fullmatch(rf"({'|'.join(WORDS)}) \((\d{{4}}-\d\d-\d\d){sf.LABEL}(?:, run (\S+))?\)", h)
         try:
             on = m and dt.date.fromisoformat(m[2])
         except ValueError:          # Feb 30
@@ -261,7 +261,8 @@ def overview(main, today, day):
                 k = WORDS[m[1]]
                 out |= {k: text, f"{k}Day": m[2], f"{k}Run": m[4]}
         elif m and m[2] == day and text.strip():
-            out |= {WORDS[m[1]]: text} | ({"pm": bool(m[3])} if m[1] == "Overall" else {})
+            by = sf.label_slot(m[3])
+            out |= {WORDS[m[1]]: text} | ({"pm": by == "pm"} | ({"mid": True} if by == "mid" else {}) if m[1] == "Overall" else {})
     return out
 
 
@@ -368,12 +369,11 @@ def our_calls(main, today):
     Two windows of one day that share a morning: the one logged later is the call, as it is the one graded (score_forecasts.py header, "Standing
     forecast"). A row for the mornings a storm gained after its number was fixed is no second call: it is on the storm's card, as `added`.
     Nor is one for the mornings left of a storm already falling: the storm keeps its card and last number before it began, with that row as `rest` (rests())."""
-    log, pm, late = bs.read_forecasts(main), set(), set()
-    for r in log:   # late: an afternoon row, and any row (a chat's) below one of its site and day
+    log, last, by = bs.read_forecasts(main), {}, {}
+    for r in log:   # by: the update that logged a row; for any other row (a chat's), the latest one above it of its site and day
         k = r["issued"].strip(), r["site"].strip()
-        pm |= {k} if bv.is_pm(r) else set()
-        late |= {id(r)} if k in pm else set()
-    clock = lambda r: (sf.logged_time(r) or dt.time(23, 59), sf.logged_time(r) is None and id(r) in late)   # noqa: E731   no time: morning, then late
+        by[id(r)] = last[k] = max(last.get(k, "am"), sf.slot(r))
+    clock = lambda r: (sf.logged_time(r) or dt.time(23, 59), "" if sf.logged_time(r) else by[id(r)])   # noqa: E731   no time: by update
     log = sorted(log, key=clock)
     ours = [((r["issued"].strip(), r["site"].strip(), *sf.snow_window(r)[:2]), r) for r in bs.system_ranged(log)]
     newest = sorted({k: (k[0], clock(r), -k[2].toordinal(), n) for n, (k, r) in enumerate(ours)}.items(), key=lambda x: x[1], reverse=True)   # one update: the earlier window
@@ -401,7 +401,7 @@ def our_calls(main, today):
         card = {
             "issued": look, "first": c["first"].isoformat(), "last": c["last"].isoformat(), "head": head, "dates": dates,
             "lo": c["lo"], "ml": c["ml"], "hi": c["hi"], "band": b, "odds": bv.odds(c),
-            "change": ch and {"by": ch[0], "since": ch[1]}, "trend": [{"day": d, "pm": pm, "ml": v} for d, pm, v in c["trend"]],
+            "change": ch and {"by": ch[0], "since": ch[1]}, "trend": [{"day": d, "pm": u == "pm", "ml": v} | ({"mid": True} if u == "mid" else {}) for d, u, v in c["trend"]],
             "alone": al and {"day": al["day"].isoformat(), "lo": al["lo"], "ml": al["ml"], "hi": al["hi"]}, "start": began.get((c["site"], c["first"], c["last"]))}
         if key in tail:
             card["part"] = number(tail[key])
@@ -431,7 +431,7 @@ def our_calls(main, today):
 def rests(main, today, rows, newest, held, looks):
     """({the row for what is left of a falling storm: that storm's call}, the other rows it stands in for, {a row for a later part of one, on its own card: that call}),
     all as our_calls()'s keys (issue day, site, first, last).
-    The convention: while a storm falls, each update logs a row from the first morning not yet reported to the storm's last. It is known by its dates: issued once
+    The convention: while a storm falls, each update that has the reports (not the overnight one) logs a row from the first morning not yet reported to the storm's last. It is known by its dates: issued once
     the call's first morning has come, starting inside the call's mornings and no later than the next one. It may run past the call's last morning (the storm
     grew), and the next day's row then starts inside that. The newest one counts, until its own first morning is reported or past: what is left of it then
     isn't known, and the storm goes back to its card without one (day_split.left() says what it can). If the storm grew, that card would lose its new
@@ -674,7 +674,7 @@ def models(git, runs, now, problems, maps):
                     put(c, d["morning"], lo=d["t_lo_f"], hi=d["t_hi_f"], gust=d["gust_max_mph"])
 
     def nws():
-        paths = git.newest("flow", "runs/nws", 12)
+        paths = git.newest("flow", "runs/nws", 48)   # about a day and a half: late in the evening, tomorrow's first step began 18 h ago
         snaps = [(pathlib.PurePosixPath(p).stem, json.loads(git.read("flow", p))) for p in paths]
         head["nws"], old = {}, []
         for c in SITES:
@@ -690,10 +690,10 @@ def models(git, runs, now, problems, maps):
             for k in range(1, 8):
                 d = today + dt.timedelta(k)
                 try:
-                    _, _, xs = nr.pick(snaps, c, d, d, now)
+                    xs, issues = nr.pieced(snaps, c, d, now)
                 except ValueError:
                     continue
-                put(c, d.isoformat(), nws=r1(sum(xs)))
+                put(c, d.isoformat(), nws=r1(sum(xs)), **({"nwsParts": True} if len(set(issues)) > 1 else {}))
         if old:
             raise ValueError(f"not read for over 18 h: {', '.join(old)}")
 
@@ -911,8 +911,8 @@ def build(main, git, now, maps, online=True):
     data["written"] = written_day(main, today)
     for h in odd:
         problems.append({"what": f"the section \u201c{h[:60]}\u201d of the write-up", "why": "heading not understood"})
-    # The first graded day of the two updates and the newest one written, for the page's own "no update" note (app.js oldWords); None while off. Words with
-    # no brief of their own turn it on too: from then on the two updates are all there is, graded by the 7 pm rule or not. "last" goes by any section, so
+    # The first graded day of the day's updates and the newest one written, for the page's own "no update" note (app.js oldWords); None while off. Words with
+    # no brief of their own turn it on too: from then on the updates are all there is, graded by the 7 pm rule or not. "last" goes by any section, so
     # an update that left one out is not called missing over its own words
     no_brief = data["brief"] and not data["brief"]["url"]
     start = min(filter(None, (sf.STANDING_START and sf.STANDING_START.isoformat(), no_brief and data["written"])), default=None)

@@ -843,8 +843,9 @@
     );
     say.innerHTML = `Press Create on the GitHub page that opened. The question goes away here once it's filed, within the hour. ${f.dataset.day ? `<button type="button" class="btn" data-skied="${d}">Hide it now</button>` : ""}`;
   });
-  /* Say plainly when the written part is behind: before 1 pm Mountain yesterday's is normal, after that today's should be in. Once there are two
-     updates a day (D.twice, set by the scorer's STANDING_START; the same hours as its UPDATE_DUE), the afternoon one should be in by 8 pm. */
+  /* Say plainly when the written part is behind: before 1 pm Mountain yesterday's is normal, after that today's should be in. Once there are several
+     updates a day (D.twice, set by the scorer's STANDING_START; the same hours as its UPDATE_DUE), the overnight one should be in by 7 am, the morning one
+     by 1 pm and the afternoon one by 8 pm. */
   function oldWords() {
     if (OLD) return "";
     const now = new Date().toISOString(),
@@ -855,11 +856,11 @@
       wrote = U?.last?.[0] || from;
     /* A saved copy can't know what has come in since, and nothing on it is still updating. */
     if (SET) return wrote < today ? `<p class="late"><b>These words are from ${dayName(wrote)}.</b></p>` : "";
-    const want = hour >= 20 ? [today, "pm"] : hour >= 13 ? [today, "am"] : [plus(today, -1), "pm"];
+    const want = hour >= 20 ? [today, "pm"] : hour >= 13 ? [today, "mid"] : hour >= 7 ? [today, "am"] : [plus(today, -1), "pm"]; // am, mid, pm: their order as text too
     if (U && want[0] >= U.start) {
       if (U.last && U.last.join() >= want.join()) return "";
-      const name = (s) => (s === "am" ? "morning" : "afternoon"),
-        old = U.last && Math.round(((day(today) - day(U.last[0])) / 864e5) * 24 + hour - (U.last[1] === "am" ? 10 : 17));
+      const name = (s) => ({ am: "overnight", mid: "morning", pm: "afternoon" })[s],
+        old = U.last && Math.round(((day(today) - day(U.last[0])) / 864e5) * 24 + hour - { am: 5, mid: 10, pm: 17 }[U.last[1]]);
       return `<p class="late"><b>The ${name(want[1])} update hasn't come in.</b> Our words, snow numbers and calls below are from ${U.last ? `the ${name(U.last[1])} update on ${dayName(U.last[0])}, about ${old} hours ago` : `${wd(from)} ${md(from)}`}.</p>`;
     }
     const due = hour >= 13 ? today : plus(today, -1),
@@ -1365,7 +1366,7 @@
             : one,
       word = ["No change", "slightly", "", "sharply"][how],
       text = how === 0 ? word : `${c.by > 0 ? "Up" : "Down"} ${word ? word + ", " : ""}${g(by)}"`,
-      past = k.trend.map((t) => `${wd(t.day)}${t.pm ? " pm" : ""} ${g(t.ml)}"`).join(", ");
+      past = k.trend.map((t) => `${wd(t.day)}${t.pm ? " pm" : t.mid ? " morning" : ""} ${g(t.ml)}"`).join(", ");
     return `<span class="trend s${how}" tabindex="0" data-tip="${esc(`<b>Our calls so far</b>${past}`)}">${sign}<span>${text}<small>since ${since}</small></span></span>`;
   }
   /* A round top for a group's scale, so its biggest range nearly fills the line. */
@@ -1810,7 +1811,7 @@
       ),
       gone = rows.some((x) => x.nws == null || !x.ec || !x.am);
     return `<h3>Same mornings, every model</h3><div class="scroll"><table class="tbl us"><thead><tr><th></th><th class="n">Our call</th><th class="n">NBM</th><th class="n">NWS</th><th class="n">European</th><th class="n">American</th></tr></thead><tbody>${rows.map((x) => `<tr><td>${esc(both(x.s))}</td><td class="n">${x.us}</td><td class="n">${cell(x.nbm)}</td><td class="n">${cell(x.nws)}</td><td class="n">${x.ec ? cell(...x.ec) : "n/a"}</td><td class="n">${x.am ? cell(...x.am) : "n/a"}</td></tr>`).join("")}</tbody></table></div>
-    <p class="small">${run ? "This table keeps to the newest runs, whichever run the map shows. " : ""}Bold is our own call. "Models" under a number means we have no call for exactly those mornings, so it is the middle of the four models, or NBM where fewer than three have the day.${split.length ? ` ${split.join(". ")}. A call isn't split into single mornings.` : ""} TR–1" is a trace to an inch. European and American are member averages from the Utah Snow Ensemble charts; ≈ is good to about an inch.${gone ? " n/a: that source doesn't reach these mornings, or its chart couldn't be read." : ""}</p>`;
+    <p class="small">${run ? "This table keeps to the newest runs, whichever run the map shows. " : ""}Bold is our own call. "Models" under a number means we have no call for exactly those mornings, so it is the middle of the four models, or NBM where fewer than three have the day.${split.length ? ` ${split.join(". ")}. A call isn't split into single mornings.` : ""} TR–1" is a trace to an inch. European and American are member averages from the Utah Snow Ensemble charts; ≈ is good to about an inch.${gone ? " n/a: that source doesn't reach these mornings, or its chart couldn't be read." : ""}${sites.some((s) => s.mornings.some((m) => m.d >= a && m.d <= b && m.nwsParts)) ? " NWS: snow hours that have already begun are kept from the last forecast made before them." : ""}</p>`;
   }
 
   /* The NBM's own number at each resort for the same mornings, from every run we keep: is it climbing, falling or steady? */

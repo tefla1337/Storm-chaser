@@ -667,3 +667,4 @@ h4 { font: 600 18px/1.25 var(--face); margin: 0 0 4px; }
 .sr.lite .num .more { order: -1; margin: 0; }
 h2 + .cols { margin-top: 12px; }
 .cols + .row { margin-top: 14px; }
+.looked { background: var(--panel); padding: 12px 16px; margin: 0 0 16px; }

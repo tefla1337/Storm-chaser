@@ -142,7 +142,7 @@ def radar(main):
 
 
 STATES = ["Colorado", "Utah", "Wyoming", "Notes"]
-STATE = "write `## Colorado (YYYY-MM-DD)` in the morning, `## Colorado (YYYY-MM-DD, afternoon)` in the afternoon"
+STATE = "write `## Colorado (YYYY-MM-DD)` in the overnight update, `## Colorado (YYYY-MM-DD, morning)` in the morning one, `## Colorado (YYYY-MM-DD, afternoon)` in the afternoon one"
 
 
 def read_states(main, now):
@@ -218,7 +218,7 @@ def labels(main, now):
         out.append(f"live/forecasts.csv line {n}: the scorer would never grade this row, because its writer ends /{r['writer'].rpartition('/')[2]} and " + (
             "the early check gives no snow numbers; take the row out before you push" if five else
             f"STANDING_START in pipeline/score_forecasts.py {start}. Before you push, end it "
-            f"{'/scan' if sf.run_of(r) == 'am' else '/afternoon'} and say in Data gaps that the new labels aren't switched on; if it is on main already, leave it and log the row again that way"))
+            f"{dict(am='/scan', mid='/morning', pm='/afternoon')[sf.slot(r)]} and say in Data gaps that the new labels aren't switched on; if it is on main already, leave it and log the row again that way"))
     return out
 
 
@@ -362,7 +362,7 @@ def experts(main):
         bad = lambda why: out.append(f"live/experts.csv line {n}: {why}")  # noqa: E731, B023
         if d["source"] not in SOURCES: bad(f"source {d['source']!r} is not one of {', '.join(sorted(SOURCES))}")
         if d["region"] not in REGIONS: bad(f"region {d['region']!r} is not one of {', '.join(sorted(REGIONS))}")
-        if d["scan"] not in ("morning", "afternoon"): bad(f"scan {d['scan']!r} is not morning or afternoon")
+        if d["scan"] not in sf.SLOTS.values(): bad(f"scan {d['scan']!r} is not overnight, morning or afternoon")
         if not UTC.match(d["read_utc"]): bad("read_utc not YYYY-MM-DDTHH:MMZ")
         if d["issued_utc"] and not UTC.match(d["issued_utc"]): bad("issued_utc not YYYY-MM-DDTHH:MMZ")
         if not d["url"]: bad("no url")
@@ -406,7 +406,7 @@ def picture(main):
     log = bs.read_forecasts(main)
     issued = max((r["issued"] for r in bs.system_ranged(log)), default=None)
     out = []
-    for pm in (False, True):
+    for pm in (False, True):          # the day's first update alone, then with the later ones
         cs = bv.calls(log, issued, pm) if issued else []
         with contextlib.redirect_stderr(io.StringIO()):
             ds = bv.days(bv.read_timing(main), issued, pm)
