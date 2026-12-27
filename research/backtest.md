@@ -5171,6 +5171,46 @@ Clockwise turns, the way a cold front's wind usually goes: 49 of 101; the others
 
 **Limits.** One run a day; the page also has fresher ones, which may have more of the turns. The 41% rests on a chosen bar (40 degrees, 5 mph), and a turn at one station can be its own ridge's doing, which counts as a miss here. HRRR picks the storm days. Alta, Snowbird and Jackson were read every second hour only and are not in here.
 
+## Should the storm maps use measured wind for hours already past? (PLAN §58; Dec 26 2026)
+
+**What it means for Aybars: nothing on the maps changes.** On the morning after a storm the maps still read HRRR's wind for the snow already down. We tested swapping in the wind the station on top measured. It didn't tell the side of the mountain any better: right in 85% of hours, HRRR 87%. **It grades wind at a second station, not where the snow lands.**
+
+A station is always right about itself, so both were graded at another station nearby, on 656 storm nights at five mountains (Steamboat has no second station). Storm nights have 1"+ of HRRR's own snow from 6 pm to 7 am, December to March, 2020-21 to 2025-26; hours have 0.02" or more. Rules and code were reviewed before any reading (d591af49, the reviewer's two errors fixed in 84c79ef), read once.
+
+| All five together, against the forecast (90%) | Forecast | Measured on top, forecast in the gaps | HRRR's own look at each hour once it came |
+|---|---|---|---|
+| Side right within 45 degrees, 4,302 hours | 86.7% | 85.1% (-3.7 to +0.6 points) **No use** | 87.4% (+0.1 to +1.5) **No use** |
+| Miss an hour | 5.19 mph | 4.77 (8% less, the bar is 10%) **Not settled** | 5.01 (3% less) **No use** |
+| First pick is a slope that wind loads, 477 nights | 83% | 92% (+7 to +12 points) | 85% (0 to +4) |
+
+By the rules the side has to be better, or the speed 10% closer, so **nothing is put forward**. Dropping every calm hour as iced changes nothing.
+
+**The mountains disagree, which is why** (printed beside, deciding nothing)
+
+| Second station | Winter Park: Berthoud Pass, 1 mile | Copper: Breckenridge's Peak 6, 2.5 | A-Basin: Loveland Pass, 3.6 | Snowmass: Big Burn, 1 | Highlands: Loge, 1 |
+|---|---|---|---|---|---|
+| Side right, forecast | 84% of 968 hours | 78% of 1,146 | 96% of 1,100 | 96% of 504 | 82% of 584 |
+| Side right, measured | **91%** | 77% | **91%, worse** | **100%** | **67%, worse** |
+| Station usable, hours with snow | 73% | 82% | 89% | 76% | 67% |
+| Nights with no usable hour | 19 of 149 | 12 of 124 | 4 of 148 | 27 of 161 | 38 of 148 |
+
+- **Winter Park's gain is Berthoud Pass's.** Both its stations stand at the pass, 4 to 6 miles from the lifts, so it shows the station knows the pass.
+- **Highlands is a badly placed or broken vane again.** Without the five months §53 found it off, the five mountains together come out level: 87.0% measured, 87.3% forecast.
+- **A-Basin's loss may be Loveland Pass's own terrain.** At Pallavicini, on A-Basin itself but sheltered, it is 93% against 97%, on 208 hours.
+
+**A station that is iced, missing or badly placed**
+- *Iced or missing:* falling back to the forecast hour by hour works, but it is needed in 11 to 33% of the hours with snow (the last hour before 7 am, never in yet, is about 7 of those points), and at Winter Park the lost ones are windier (30 mph on the page against 24).
+- *Badly placed:* the check we built (30 days more than 45 degrees off HRRR: keep the speed, drop the side) is too slow. At Highlands it stayed silent in Dec 2022 and Dec 2023, when the vane was already off, spoke once in Jan 2024 and 8 times in February, and was still speaking in March, after §53 has it right again. It gained 1 point there.
+
+**Looked at afterwards, so descriptions (`measured_wind.py after`)**
+- **When the station and HRRR point more than 45 degrees apart, neither is the one to trust everywhere.** The second station sided with the summit's in 33 of 41 such hours at Winter Park and 6 of 6 at Snowmass, but with HRRR in 42 of 59 at Copper, 94 of 108 at A-Basin and 90 of 106 at Highlands.
+- **After a front it helps a little.** In the three hours after a 60-degree turn at the second station the side was right in 49 of 78 hours measured, 38 forecast, 45 by HRRR's own look. Too few to lean on.
+- **The better first pick comes from the measured speed, not the side.** On 61 of the 477 nights the forecast's wind is too light to name any slope though the second station's wind loads one; with the measured speed it is 23. It doesn't name more slopes on nights there were none (73 of 179, forecast 75). The gain was there at all five mountains and doesn't depend on whose level the speeds are brought to. That is a lead, on winters now read (`IMPROVE.md`).
+
+**What Aybars would have noticed, had it passed:** the slope loaded most would differ from today's on 255 of 883 storm nights at the six mountains (106 of them because one of the two names none). On none was today's pick a slope the measured wind thins.
+
+**Limits.** Three second stations are lower than the summit's, and two stand on another mountain, which counts against the station; three are about a mile away and may share its local wind, which counts for it. Snow is HRRR's in every column. Alta, Snowbird and Jackson were read every second hour and are not in here.
+
 ## Past storms on each version of our method (PLAN §51; Dec 26 2026)
 
 **For Aybars: nothing changes in a forecast today.** You asked to be able to go back and regrade past storms when the method changes. This is that table, for our computed storm total at Alta and Jackson. The next time a change to that number is put to you, the ask can say how past storms came out on it.

@@ -5,6 +5,7 @@
   python3 research/measured_wind.py count DIR           how much of each there is; no wind is compared
   python3 research/measured_wind.py try DIR AREAS       the code on made-up summit stations; the real ones are not read against anything
   python3 research/measured_wind.py read DIR AREAS      AREAS: data.json of the storm-maps branch, maps/
+  python3 research/measured_wind.py after DIR AREAS     looks taken after the reading
 """
 import csv
 import datetime as dt
@@ -198,20 +199,23 @@ def scores(m, areas):
     return [sum(a * b for a, b in zip(m, x["w"])) for x in areas]
 
 
-def picks(hrs, arm, areas):
+def picks(hrs, arm, areas, to="station", loaded=True):
     """{(mountain, day): (1 if the area the arm loads most is a loaded one, 0.15 or more, by the second station's wind, 1)}, for nights that station shows a loaded area. Its speed is first brought to the
-    summit station's level by a factor from the other winters."""
+    level of `to`, the summit station, by a factor from the other winters. loaded=False: for the nights it shows none, 1 if the arm names one."""
     out, nights_, level = {}, {}, {}
     for k, d, q in hrs:
         nights_.setdefault((k, d), []).append(q)
     for k in {k for k, _ in nights_}:
         for y in w.WINTERS:
-            x = [q for (m, d), v in nights_.items() if m == k and winter(d) != y for q in v if q["station"]]
-            level[k, y] = sum(q["station"][0] for q in x) / sum(q["was"][0] for q in x) if x else 1
+            x = [q for (m, d), v in nights_.items() if m == k and winter(d) != y for q in v if q[to]]
+            level[k, y] = sum(q[to][0] for q in x) / sum(q["was"][0] for q in x) if x else 1
     for (k, d), x in nights_.items():
         true = scores(mix(x, lambda q: (q["was"][0] * level[k, winter(d)], q["was"][1])), areas[k]["areas"])  # noqa: B023
         said = scores(mix(x, lambda q: q[arm]), areas[k]["areas"])  # noqa: B023
-        if max(true) >= 0.15:
+        if not loaded:
+            if max(true) < 0.15:
+                out[k, d] = int(max(said) >= 0.15), 1
+        elif max(true) >= 0.15:
             out[k, d] = int(max(said) >= 0.15 and true[said.index(max(said))] >= 0.15), 1
     return out
 
@@ -328,6 +332,36 @@ def read(folder, areas):
     beside(got, trips, areas)
 
 
+def after(folder, areas):
+    """Looks taken after the reading: descriptions."""
+    areas = json.loads(pathlib.Path(areas).read_text(encoding="utf-8"))
+    hrs = graded(storms(folder)[0])
+    print("hours the station's side and HRRR's are more than 45 degrees apart, 10+ mph at the second station: within 45 degrees of it, station / HRRR / neither")
+    for k in [k for k in HILLS if HILLS[k][1]]:
+        far = [q for m, _, q in hrs if m == k and q["station"] and q["was"][0] >= 10 and turn(q["station"][1], q["hrrr"][1]) > 45]
+        a, b = ([turn(q[n][1], q["was"][1]) <= 45 for q in far] for n in ("station", "hrrr"))
+        near = [turn(q["hrrr"][1], q["was"][1]) <= 45 for m, _, q in hrs if m == k and q["station"] and q["was"][0] >= 10 and turn(q["station"][1], q["hrrr"][1]) <= 45]
+        print(f"  {k}: {len(far)} hours apart: {sum(a)} / {sum(b)} / {sum(not x and not y for x, y in zip(a, b))}; together in {len(near)}, right in {sum(near) / len(near):.0%}")
+    vane = {(2023, 12), (2024, 12), (2024, 1), (2024, 2), (2025, 2)}                             # Highlands' five months, known from section 53
+    for name, x in (("without Highlands' five bad vane months", [q for q in hrs if not (q[0] == "highlands" and (winter(q[1]), q[1].month) in vane)]), ("without Highlands", [q for q in hrs if q[0] != "highlands"])):
+        print(f"{name}: " + verdict(x, "rule", "hrrr", areas)[1])
+    print("each mountain, rule against hrrr")
+    for k in [k for k in HILLS if HILLS[k][1]]:
+        print(f"  {k}: " + verdict([q for q in hrs if q[0] == k], "rule", "hrrr", areas)[1])
+    print("the first pick, taken apart: nights the arm's is right, wrong, or it names none")
+    for arm in ("hrrr", "rule", "side only", "speed only"):
+        good, bad, none = 0, 0, 0
+        for (k, d), v in picks(hrs, arm, areas).items():
+            m = max(scores(mix([q for a, b, q in hrs if (a, b) == (k, d)], lambda q: q[arm]), areas[k]["areas"]))  # noqa: B023
+            good, bad, none = good + v[0], bad + (not v[0] and m >= 0.15), none + (m < 0.15)
+        print(f"  {arm}: right {good}, a wrong area {bad}, names none {none}")
+    print("nights the second station's wind loads no area, and the arm names one: " + ", ".join(f"{a} {sum(v for v, _ in x.values())} of {len(x)}" for a in ("hrrr", "look", "rule", "speed only") if (x := picks(hrs, a, areas, loaded=False))))
+    print("the first pick, the second station's speed brought to HRRR's level instead of the summit station's")
+    for arm in ("hrrr", "rule", "speed only"):
+        x = picks(hrs, arm, areas, "hrrr")
+        print(f"  {arm}: {rate(x, x):.0%} of {len(x)} nights")
+
+
 def made_up(folder, areas):
     """Second stations and summit stations made from HRRR's forecast alone, at the hours the real ones report. The mountain's true wind is HRRR's turned by a night's own error (35 degrees, and a factor of about 1.4); a good summit
     station has that wind jostled (20 degrees, 20%), a useless one an error of its own; a bad vane is a good one 90 degrees off."""
@@ -352,4 +386,4 @@ def made_up(folder, areas):
 
 
 if __name__ == "__main__":
-    {"count": count, "try": made_up, "read": read}[sys.argv[1]](pathlib.Path(sys.argv[2]), *sys.argv[3:])
+    {"count": count, "try": made_up, "read": read, "after": after}[sys.argv[1]](pathlib.Path(sys.argv[2]), *sys.argv[3:])
