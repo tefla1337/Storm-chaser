@@ -25,13 +25,28 @@
 "views": [
 "tower"
 ],
-"rep": 2,
+"rep": 1,
 "limit": 100,
 "x": [
 [
 "one still picture",
 "(async()=>{for(let i=0;i<60&&!LOOKS.ready();i++)await new Promise(r=>setTimeout(r,100));window._r=R3.render;let i=0;R3.render=()=>STILL.one(i++)})()",
 "R3.render=_r"
+],
+[
+"no still tail",
+"STILL.on=0",
+"STILL.on=1"
+],
+[
+"sheet off",
+"FINE.cl.forEach(F=>{F.cu.children.forEach(c=>c.visible=false)})",
+"FINE.cl.forEach(F=>{F.cu.children.forEach(c=>c.visible=true)})"
+],
+[
+"sheet first as before",
+"FINE.cl.forEach(F=>{F.cu.children.forEach(c=>c.renderOrder=-1)})",
+"FINE.cl.forEach(F=>{F.cu.children.forEach(c=>c.renderOrder=.5)})"
 ]
 ]
 },
@@ -61,45 +76,28 @@
 "views": [
 "filip"
 ],
-"rep": 2,
+"rep": 1,
 "limit": 100,
 "x": [
 [
 "one still picture",
 "(async()=>{for(let i=0;i<60&&!LOOKS.ready();i++)await new Promise(r=>setTimeout(r,100));window._r=R3.render;let i=0;R3.render=()=>STILL.one(i++)})()",
 "R3.render=_r"
-]
-]
-},
-{
-"name": "computer live.html",
-"b": "chromium",
-"m": "jackson",
-"page": "live.html",
-"views": [
-"tower",
-"mid"
 ],
-"rep": 1,
-"limit": 130,
-"x": []
-},
-{
-"name": "computer still.html",
-"b": "chromium",
-"m": "jackson",
-"page": "still.html",
-"views": [
-"tower",
-"mid"
-],
-"rep": 1,
-"limit": 130,
-"x": [
 [
-"one still picture",
-"(async()=>{for(let i=0;i<60&&!LOOKS.ready();i++)await new Promise(r=>setTimeout(r,100));window._r=R3.render;let i=0;R3.render=()=>STILL.one(i++)})()",
-"R3.render=_r"
+"no still tail",
+"STILL.on=0",
+"STILL.on=1"
+],
+[
+"sheet off",
+"FINE.cl.forEach(F=>{F.cu.children.forEach(c=>c.visible=false)})",
+"FINE.cl.forEach(F=>{F.cu.children.forEach(c=>c.visible=true)})"
+],
+[
+"sheet first as before",
+"FINE.cl.forEach(F=>{F.cu.children.forEach(c=>c.renderOrder=-1)})",
+"FINE.cl.forEach(F=>{F.cu.children.forEach(c=>c.renderOrder=.5)})"
 ]
 ]
 }
