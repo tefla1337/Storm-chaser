@@ -389,6 +389,40 @@ def test_windows():
     assert code == 1 and said.startswith("NO WINDOWS FOR KSBS:") and "CLN (Alta)" in out[0] and "By name: Snowbird." in out[0] and "### 5-day windows" in said, said
 
 
+# ------------------------------------------------------------------ lifts
+def feed(mph, run="2026-12-26T18:00Z", start="2026-12-26T19:00", hours=48):
+    t = dt.datetime.fromisoformat(start)
+    return json.dumps({"run": run, "maps": {"snowbird": {"hours": [{"t": f"{t + dt.timedelta(hours=i):%Y-%m-%dT%H:%MZ}", "mph": mph(t + dt.timedelta(hours=i))} for i in range(hours)]}}}).encode()
+
+
+def test_lifts():
+    """Sunday 9 am to 1 pm Mountain is 16z to 20z on the 27th; 20 mph is under the line and 21 over it, and an hour outside the morning doesn't count."""
+    out, code = rp.lifts(feed(lambda t: 21 if (t.day, t.hour) == (27, 20) else 60 if (t.day, t.hour) in ((27, 15), (27, 21)) else 20), NOW)
+    assert code == 0 and out[0].startswith("HRRR 18z 12/26") and out[1].startswith("Sun 12/27") and "OVER" in out[1] and "21 mph" in out[1], out
+    assert len(out) == 3, f"Saturday's morning is past and Monday's isn't whole: {out}"
+    out, _ = rp.lifts(feed(lambda t: 20), NOW)
+    assert "UNDER" in out[1], out
+    out, _ = rp.lifts(feed(lambda t: 40, hours=25), NOW)
+    assert "No whole morning" in out[1], "four of the five hours are not a morning"
+
+
+def test_lifts_without_wind():
+    assert rp.lifts(None, NOW)[1] == 1 and "NO WIND" in rp.lifts(None, NOW)[0][0]
+    out, code = rp.lifts(feed(lambda t: 40, run="2026-12-26T06:00Z"), NOW)
+    assert code == 1 and "over 14 hours old" in out[0] and len(out) == 1, out
+    for bad in (b"<html>", b"{}", b"[]", b'{"run": "2026-12-26T18:00Z", "maps": {}}', b'{"run": "2026-12-26T18:00Z", "maps": {"snowbird": {"hours": [{"t": "2026-12-27T17:00Z", "mph": null}]}}}'):
+        assert "no hourly wind" in refused(rp.lifts, bad, NOW), bad
+
+
+def test_lifts_go_by_the_look_back():
+    """The line in the updates is the one the look back was graded with, and the page's."""
+    back = (HERE.parent / "research" / "lift_holds.py").read_text(encoding="utf-8")
+    page = (HERE / "ski_day.py").read_text(encoding="utf-8")
+    assert f"HOURS, FACTOR, GUST, LINE, SNOW = range({rp.MORNING.start}, {rp.MORNING.stop}), 1.06, {rp.GUST}, {rp.LINE}, 6\n" in back
+    assert f"GUST, POSSIBLE, LIKELY, UPPER, SLIDES = {rp.GUST}, {rp.LINE}," in page
+    assert '"at": (40.5274, -111.6798), "by": 1.06,' in (HERE / "app_wind.py").read_text(encoding="utf-8")
+
+
 # ------------------------------------------------------------------ the command
 def test_exit():
     with tempfile.TemporaryDirectory() as d:
