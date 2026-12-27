@@ -230,15 +230,16 @@ def read(ws, n_mornings, n):
 
 
 def one_factor(rs, have, place, n):
-    """Reported over the chart on mornings 10 to 14, over the same on mornings 2 to 9: 1 when one factor does for all the days."""
+    """Reported over the chart on mornings 10 to 14, over the same on mornings 2 to 9: 1 when one factor does for all the days. Only report mornings both can reach count, Nov 24 to Apr 11, so that no part of the season is in one and not the other."""
     got = []
     for r in rs:
         if r.place == place:
             mean = np.mean([x.mean(1) for x in r.x.values()], 0)
             part = np.zeros(4)
             for m in MORNINGS:
-                y = have[place].get(r.day + p15.D1 * m)
-                if y is not None:
+                at = r.day + p15.D1 * m
+                y = have[place].get(at)
+                if y is not None and dt.date(r.season, 11, 24) <= at <= dt.date(r.season + 1, 4, 11):
                     part[(0 if m in FAR else 2):][:2] += y, mean[m - MORNINGS[0]]
             got.append((r.day, *part))
     days, *cols = zip(*got)
@@ -360,19 +361,21 @@ pct = lambda v: f"{100 * v:.0f}%"  # noqa: E731
 rng = lambda r: f"{100 * r[0]:.0f} to {100 * r[1]:.0f}"  # noqa: E731
 
 
-def page(fc, have, unit, extra=""):
+def page(fc, have, unit, words=True):
+    """words: the readings' words. The gauges get none (section 65): the same numbers, to look at."""
     k = factors(fc, have)
     rs = rows(fc, k)
     got, five, form = readings(rs, have)
+    say = lambda w, by=": ": by + w if words else ""  # noqa: E731
     q = '"' if unit == "inches of snow" else '" of water'
-    L = [f"# Colorado on the 15-day chart, in {unit}", "", "Rules: `research/PLAN.md` section 65. Script: `research/colorado_chart.py`. Totals and shares only; no report is listed. Brackets: 95%. Each winter is read with factors made without it." + extra, "",
+    L = [f"# Colorado on the 15-day chart, in {unit}", "", "Rules: `research/PLAN.md` section 65. Script: `research/colorado_chart.py`. Totals and shares only; no report is listed. Brackets: 95%. Each winter is read with factors made without it." + ("" if words else " **The gauges give no word: numbers to look at only.**"), "",
          f"**1 to 3. Mornings 10 to 14** (three-morning totals first due 10 to 12, but for the factor)", "",
-         f"The five together: squared miss {pct(five[MAIN][0])} smaller than the usual's ({rng(five[MAIN][1])}): {says_worth(five[MAIN][1])}. Single mornings, 10 to 14: {pct(five[SINGLE][0])} ({rng(five[SINGLE][1])}), so **{form}**.", "",
+         f"The five together: squared miss {pct(five[MAIN][0])} smaller than the usual's ({rng(five[MAIN][1])}){say(says_worth(five[MAIN][1]))}. Single mornings, 10 to 14: {pct(five[SINGLE][0])} ({rng(five[SINGLE][1])}){say(f'**{form}**', ', so ')}.", "",
          "| Mountain | Word | Squared miss smaller than the usual's (95%; low end of the 80% range) | One factor for all days: 10 to 14 over 2 to 9 | Reports over the top of the possible range (10% is right) | Under it | Windows / blocks |", "|---|---|---|---|---|---|---|"]
     for c, v in got.items():
         m = v["views"][MAIN]
-        L.append(f"| {HOME[c]} | **{v['word']}** | {pct(m['gain'])} ({rng(m['gain_r'])}; {pct(m['gain_low'])}): {v['worth']} | {v['one'][0]:.2f} ({v['one'][1][0]:.2f} to {v['one'][1][1]:.2f}): {v['factor']} | "
-                 f"{pct(m['over'][0])} ({rng(m['over'][1])}): {v['top']} | {pct(m['under'][0])} | {m['n']} / {m['blocks']} |")
+        L.append(f"| {HOME[c]} | {'**' + v['word'] + '**' if words else 'none'} | {pct(m['gain'])} ({rng(m['gain_r'])}; {pct(m['gain_low'])}){say(v['worth'])} | {v['one'][0]:.2f} ({v['one'][1][0]:.2f} to {v['one'][1][1]:.2f}){say(v['factor'])} | "
+                 f"{pct(m['over'][0])} ({rng(m['over'][1])}){say(v['top'])} | {pct(m['under'][0])} | {m['n']} / {m['blocks']} |")
     L += ["", "**Beside, no reading**", "", "| Mountain, window | Average over what came | Squared miss smaller than the usual's | Average miss, the chart's / the usual's | r | Over the top / under | Range's width | Forecast / came, on average | Windows / blocks |", "|---|---|---|---|---|---|---|---|---|"]
     for c, v in got.items():
         for name, m in v["views"].items():
@@ -417,7 +420,7 @@ def main(argv):
         globals()[argv[0]](pathlib.Path(argv[1]))
     elif len(argv) == 4 and argv[0] == "gauges" and argv[3] == "--reviewed":
         data = pathlib.Path(argv[1])
-        pathlib.Path(argv[2]).write_text(page(load(data, "water"), gauges(data), "inches of water"))
+        pathlib.Path(argv[2]).write_text(page(load(data, "water"), gauges(data), "inches of water", words=False))
     elif len(argv) == 5 and argv[0] == "score" and argv[4] == "--reviewed":
         data, have = pathlib.Path(argv[1]), reports(argv[2])
         pathlib.Path(argv[3]).write_text(page(load(data), have, "inches of snow") + around(data, have))

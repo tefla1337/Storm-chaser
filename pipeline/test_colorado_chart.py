@@ -113,6 +113,8 @@ check(sorted(inv["STORM"].values())[-20:] == sorted(null["STORM"].values())[-20:
 fc, have = world(.6)
 p = h.page(fc, have, "inches of snow")
 check(p.count("| **Show it") == 5 and "nan" not in p, "the page prints")
+q = h.page(fc, have, "inches of water", words=False)
+check(not any(w in q for w in ("Show it", "Leave it", "Better", "Worse", "Not shown", "Holds", "Runs short", "Not settled", "a number a morning", "one total")), "and says no word at the gauges")
 with tempfile.TemporaryDirectory() as tmp:
     f = pathlib.Path(tmp) / "r.csv"
     with open(f, "w", newline="") as fh:
