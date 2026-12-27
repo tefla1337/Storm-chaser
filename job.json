@@ -1,32 +1,170 @@
 [
-{
-"name": "tower",
-"b": "chromium",
-"phone": 1,
-"h": 882,
-"w": 362,
-"m": "jackson",
-"page": "still.html",
-"views": [
-"tower"
-],
-"rep": 2,
-"limit": 60,
-"x": []
-},
-{
-"name": "mid",
-"b": "chromium",
-"phone": 1,
-"h": 882,
-"w": 362,
-"m": "jackson",
-"page": "still.html",
-"views": [
-"mid"
-],
-"rep": 2,
-"limit": 60,
-"x": []
-}
+ {
+  "b": "chromium",
+  "w": 394,
+  "h": 760,
+  "m": "jackson",
+  "views": [
+   "tower"
+  ],
+  "rep": 2,
+  "limit": 70,
+  "x": [],
+  "name": "now",
+  "phone": 1,
+  "page": "live.html",
+  "shots": {
+   "wall": [
+    "jackson",
+    [
+     850,
+     1833
+    ],
+    [
+     1500,
+     1350
+    ],
+    0,
+    220
+   ],
+   "tower": [
+    "jackson",
+    [
+     1735,
+     1875
+    ],
+    [
+     1905,
+     1735
+    ],
+    0,
+    105
+   ],
+   "mid": [
+    "jackson",
+    [
+     1735,
+     1875
+    ],
+    [
+     2500,
+     1300
+    ],
+    0,
+    300
+   ]
+  }
+ },
+ {
+  "b": "chromium",
+  "w": 394,
+  "h": 760,
+  "m": "jackson",
+  "views": [
+   "tower"
+  ],
+  "rep": 2,
+  "limit": 70,
+  "x": [],
+  "name": "best",
+  "phone": 1,
+  "page": "still.html",
+  "shots": {
+   "wall": [
+    "jackson",
+    [
+     850,
+     1833
+    ],
+    [
+     1500,
+     1350
+    ],
+    0,
+    220
+   ],
+   "tower": [
+    "jackson",
+    [
+     1735,
+     1875
+    ],
+    [
+     1905,
+     1735
+    ],
+    0,
+    105
+   ],
+   "mid": [
+    "jackson",
+    [
+     1735,
+     1875
+    ],
+    [
+     2500,
+     1300
+    ],
+    0,
+    300
+   ]
+  }
+ },
+ {
+  "b": "chromium",
+  "w": 394,
+  "h": 760,
+  "m": "jackson",
+  "views": [
+   "tower"
+  ],
+  "rep": 2,
+  "limit": 70,
+  "x": [],
+  "name": "desk",
+  "dpr": 2,
+  "page": "still.html",
+  "shots": {
+   "wall": [
+    "jackson",
+    [
+     850,
+     1833
+    ],
+    [
+     1500,
+     1350
+    ],
+    0,
+    220
+   ],
+   "tower": [
+    "jackson",
+    [
+     1735,
+     1875
+    ],
+    [
+     1905,
+     1735
+    ],
+    0,
+    105
+   ],
+   "mid": [
+    "jackson",
+    [
+     1735,
+     1875
+    ],
+    [
+     2500,
+     1300
+    ],
+    0,
+    300
+   ]
+  }
+ }
 ]
