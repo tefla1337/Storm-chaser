@@ -2,9 +2,11 @@
 """Checks for the test of "snowier" and "quieter than usual" in Colorado (research/PLAN.md section 67). Invented data only; no network, no pytest.
 Run: python3 pipeline/test_far_words.py        (exits 1 on the first failure)"""
 import datetime as dt
+import json
 import pathlib
 import subprocess
 import sys
+import tempfile
 
 import numpy as np
 
@@ -100,6 +102,13 @@ check(out["STORM"]["says"] == "Leave it out" and out["CABTP"]["says"] == "Say it
 gone = {c: {d: y for d, y in v.items() if d != D(2024, 1, 20)} for c, v in have3.items()}
 n, m = (len(h.cases(h.against_usual(fc3), x)) for x in (have3, gone))
 check(n - m == 25, "a run with a missing morning among its five is left out")
+
+with tempfile.TemporaryDirectory() as t:
+    f = pathlib.Path(t) / "usual.json"
+    f.write_text(json.dumps({n: {"CLN": {"10": [7]}} for n in h.o.FAMS.values()}))
+    h.save_usual({("gefs" if g == 0 else "ecmwf", "STORM", D(s, 11, 14) + D1 * i): np.full((13, 3), g + 1.) for g in (0, 1) for s in h.SIX for i in range(140)}, f)
+    u = json.loads(f.read_text())
+check(all(u[n]["CLN"] == {"10": [7]} and u[n]["STORM"] == {"10": [5. * v] * 120, "11": [4. * v] * 120} for n, v in (("American", 1), ("European", 2))), "a model's usual, by first morning and date, goes in beside the other places'")
 
 for name in ("gauges", "score"):
     no = subprocess.run([sys.executable, str(ROOT / "research/far_words.py"), name, "a", "b", "c"], capture_output=True, text=True)

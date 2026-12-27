@@ -101,8 +101,8 @@ jobs:
         timeout-minutes: 3
         run: python3 main/pipeline/app_bands.py site
 
-      # A word for Colorado's mornings past the end of NBM, for the new app (v2); the live app doesn't read it. Any trouble keeps the last runs for two days, and the page then has the share of model runs alone.
-      - name: Colorado past the end of NBM
+      # A word for the mornings past the end of NBM, for the new app (v2); the live app doesn't read it. Any trouble keeps Colorado's last runs for two days; a page without a word shows what it showed before. After "Forecast data": Alta's and Jackson's come from its radar.json.
+      - name: A word past the end of NBM
         id: far
         continue-on-error: ${{ github.event_name != 'pull_request' }}
         timeout-minutes: 3
@@ -162,7 +162,7 @@ jobs:
           if [ "${{ steps.storm.outcome }}" = failure ]; then echo "::error::the storm maps could not be copied in; the page has no links to them this hour"; fi
           if [ "${{ steps.runs.outcome }}" = failure ]; then echo "::error::the open and groomed runs could not be updated; the storm maps show older ones with their day"; fi
           if [ "${{ steps.bands.outcome }}" = failure ]; then echo "::error::the snow bands could not be updated; the storm maps keep the last ones with their age"; fi
-          if [ "${{ steps.far.outcome }}" = failure ]; then echo "::error::Colorado's word past NBM could not be updated; the file keeps the last run both ensembles have, for two days"; fi
+          if [ "${{ steps.far.outcome }}" = failure ]; then echo "::error::the word past the end of NBM could not be updated everywhere; Colorado's keeps the last run both ensembles have, for two days"; fi
           if [ "${{ steps.drawn.outcome }}" = failure ]; then echo "::error::a map on the published page doesn't draw: see \"Draw every map\""; fi
           exit 1
 

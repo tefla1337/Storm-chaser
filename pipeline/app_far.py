@@ -1,13 +1,17 @@
 #!/usr/bin/env python3
-"""One word for Colorado's mornings past the end of NBM, for the web app: "snowier" than usual, "about usual" or "quieter" than usual.
+"""One word for the mornings past the end of NBM, for the new app: "snowier" than usual, "about usual" or "quieter" than usual, at the five Colorado mountains and at Alta and Jackson.
 
 `python3 pipeline/app_far.py SITE` writes SITE/data/far-words.json, which is also its own memory. Needs numpy. Asks Open-Meteo for ten series when a 00z run is new, nothing otherwise.
-{"made", "run", "last": the 14th report morning after the run's date, "places": {code: {first morning: {"word", "of"}}}, "morning": {code: inches}, "held": {ensemble: {run: {code: {first morning: inches}}}}}
+{"made", "run": Colorado's, "last": the 14th report morning after its date, "chart": Alta's and Jackson's run, "places": {code: {first morning: {"word", "of", "to": the last morning it covers}}}, "morning": {code: inches}, "held": {ensemble: {run: {code: {first morning: inches}}}}}
 
-THE WORD is the one tested in research/PLAN.md section 67 (findings: research/backtest.md, "Colorado past the end of NBM in words"): each ensemble's average snow from the 10th or 11th report morning to the 14th (water in the one
-cell Open-Meteo answers with, times Utah's snow ratio at the resort's stake, no factor), over what the same ensemble usually shows there on that date (far_usual.json, from research/far_words.py `usual`), then the average of the two.
-"of" is that share. The page takes the word that starts on its first morning without NBM. "morning" is what a winter morning brings there on average, six winters of the resort's own reports.
-LIMITS. The 00z runs only, as tested, with a run date from Nov 24 to Mar 23: no word outside. The test was on mornings 10 to 14 together; from the 11th on is the same word on one morning less. It says nothing on which morning or how many inches.
+THE WORD is the one tested in research/PLAN.md sections 67 (Colorado) and 69 (Alta, Jackson); findings: research/backtest.md, "Colorado past the end of NBM in words" and "Alta and Jackson ten to fourteen mornings out". Each ensemble's average snow
+from the 10th or 11th report morning to the 14th (no factor), over what the same ensemble usually shows there on that date (far_usual.json, from `usual` in research/far_words.py and far_utah_wyoming.py), then the average of the two. "of" is that share.
+The page takes the word that starts on its first morning without NBM. In Colorado it stands alone; at Alta and Jackson over the inches, which came closer to what fell than the word did (Aybars, Dec 27 2026).
+"morning" is what a winter morning brings in Colorado on average, six winters of the resort's own reports.
+THE SNOW. In Colorado: water in the one cell Open-Meteo answers with, times Utah's snow ratio at the resort's stake. Alta and Jackson: the 15-day chart's own members (radar.json, app_radar.py) with the water factor taken out again, so the word stands on the snow under it.
+Those two have their own run, the newest 00z in the chart from both ensembles. Alta's usual holds the chart's 10% off (app_radar.TRIM): if that changes, make far_usual.json again.
+LIMITS. The 00z runs only, as tested, with a run date from Nov 24 to Mar 23: no word outside. The test was on mornings 10 to 14 together; from the 11th on is the same word on one morning less, and at Alta and Jackson it held as well. It says nothing on which morning or how many inches.
+Report mornings end at 5 am here; the test had Alta's at 4 am and Jackson's at 11 am (the same word on 97% of past runs).
 A word moves with a model's own level: when a new version of either ensemble goes live, set its snow over the other's against the last winters' first (section 67).
 """
 import concurrent.futures as cf
@@ -45,6 +49,15 @@ def one(model, name, held):
     return am.iso(run), got
 
 
+def chart(site, now):
+    """(run, {ensemble: {place: {first morning: inches}}}) of the newest 00z run that radar.json holds from both ensembles: its members' running totals, tenths of an inch, with the water factor taken out again."""
+    j = json.loads((site / "data" / "radar.json").read_text())
+    both = set.intersection(*(set(j["runs"].get(n, {})) for n in MODELS.values()))
+    run = max((r for r in both if am.when(r).hour == 0 and now - am.when(r) <= KEEP), default=None)
+    at = lambda m: (24 * m + REPORT) // ar.EVERY  # noqa: E731  the step that ends report morning m
+    return run, {n: {c: {str(m): sum(v[at(LAST)] - v[at(m - 1)] for v in held) / len(held) / 10 / j["raised"][c][n] for m in FIRST} for c, held in j["runs"][n][run].items()} for n in MODELS.values()} if run else {}
+
+
 def word(of):
     return "snowier" if of >= SNOWIER else "quieter" if of <= QUIETER else "about usual"
 
@@ -55,12 +68,12 @@ def words(run, by):
     k = (d - dt.date(d.year - (d.month < 7), 10, 1)).days - 54                    # days since Nov 24, as in far_usual.json
     if not 0 <= k < 120:
         return {}
-    out = {}
-    for c in MORNING:
+    out, day = {}, lambda m: (d + dt.timedelta(days=m)).isoformat()
+    for c in next(iter(by.values())):
         out[c] = {}
         for m in FIRST:
             of = sum(by[n][c][str(m)] / USUAL[n][c][str(m)][k] for n in by) / len(by)
-            out[c][(d + dt.timedelta(days=m)).isoformat()] = {"word": word(of), "of": round(of, 2)}
+            out[c][day(m)] = {"word": word(of), "of": round(of, 2), "to": day(LAST)}
     return out
 
 
@@ -82,7 +95,14 @@ def far(site, now):
     held = {n: {r: v for r, v in sorted(by.items(), reverse=True) if now - am.when(r) <= KEEP} for n, by in held.items()}
     both = set.intersection(*(set(held.get(n, {})) for n in MODELS.values()))     # the newest run both ensembles have
     run = max(both) if both else None
-    out = {"made": am.iso(now), "run": run, "last": (am.when(run).date() + dt.timedelta(days=LAST)).isoformat() if run else None, "places": words(run, {n: held[n][run] for n in MODELS.values()}) if run else {}, "morning": MORNING, "held": held}
+    places = words(run, {n: held[n][run] for n in MODELS.values()}) if run else {}
+    try:
+        theirs, by = chart(site, now)
+        places |= words(theirs, by) if theirs else {}
+    except (OSError, ValueError, KeyError, IndexError) as e:
+        theirs = None
+        bad.append(f"Alta and Jackson, from radar.json: {type(e).__name__}: {e}"[:200])
+    out = {"made": am.iso(now), "run": run, "last": (am.when(run).date() + dt.timedelta(days=LAST)).isoformat() if run else None, "chart": theirs, "places": places, "morning": MORNING, "held": held}
     f.write_text(json.dumps(out, separators=(",", ":")))
     return bad
 
@@ -92,5 +112,5 @@ if __name__ == "__main__":
         sys.exit(__doc__)
     problems = far(pathlib.Path(sys.argv[1]), dt.datetime.now(am.UTC))
     for p in problems:
-        print(f"::warning::Colorado's word past NBM: {p}")
+        print(f"::warning::the word past NBM: {p}")
     sys.exit(1 if problems else 0)

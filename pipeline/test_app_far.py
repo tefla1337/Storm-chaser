@@ -1,4 +1,4 @@
-"""python3 pipeline/test_app_far.py: the word for Colorado's mornings past the end of NBM, with invented ensembles. No network."""
+"""python3 pipeline/test_app_far.py: the word for the mornings past the end of NBM, with invented ensembles. No network."""
 import datetime as dt
 import json
 import pathlib
@@ -43,12 +43,12 @@ def test_from_the_10th_or_11th_report_to_the_14th():
 
 
 def test_the_word_and_its_share():
-    assert set(af.USUAL) == set(af.MODELS.values()) and all(set(v) == set(af.MORNING) and all(len(x) == 120 and min(x) > 0 for by in v.values() for x in by.values()) for v in af.USUAL.values())
+    assert set(af.USUAL) == set(af.MODELS.values()) and all(set(v) == set(af.MORNING) | set(ar.PLACES) and all(len(x) == 120 and min(x) > 0 for by in v.values() for x in by.values()) for v in af.USUAL.values())
     for times, word in ((1, "about usual"), (1.25, "snowier"), (1.24, "about usual"), (.75, "quieter"), (.76, "about usual")):
         got = af.words(RUN_ID, usual(times + 1e-9 * (times > 1)))
-        assert set(got) == set(af.MORNING) and list(got["STORM"]) == ["2027-01-03", "2027-01-04"] and all(x == {"word": word, "of": times} for by in got.values() for x in by.values()), (times, got)
+        assert set(got) == set(af.MORNING) | set(ar.PLACES) and list(got["STORM"]) == ["2027-01-03", "2027-01-04"] and all(x == {"word": word, "of": times, "to": "2027-01-07"} for by in got.values() for x in by.values()), (times, got)
     both = {"European": usual(1.6)["European"], "American": usual(.8)["American"]}
-    assert af.words(RUN_ID, both)["SMASS"]["2027-01-03"] == {"word": "about usual", "of": 1.2}                    # the two weigh alike
+    assert af.words(RUN_ID, both)["SMASS"]["2027-01-03"] == {"word": "about usual", "of": 1.2, "to": "2027-01-07"}                    # the two weigh alike
 
 
 def test_no_word_outside_the_tested_dates():
@@ -66,6 +66,43 @@ def test_it_is_the_tested_word():
     assert abs(plain[0].sum() / water[0].sum() - (am.UTAH[0] + sum(a * b for a, b in zip(am.UTAH[1:], (at(ground + 400), at(ground + 2400), 10, 10))))) < .01     # Utah's ratio, no trim and no bend
     assert abs(water[0].sum() - 24 / 25.4) < 1e-6                                                                                                                # and no factor
     assert np.allclose(ar.snow(answer(RUN), RUN, "CLN", "European")[0], ar.snow(answer(RUN), RUN, "CLN", "European", ar.WATER["CLN"]["European"])[0])             # Alta is as it was
+
+
+def radar(times=1., runs=(RUN_ID,), day=30):
+    """radar.json with these runs, every member at `times` what its ensemble usually shows on Dec 24, all of mornings 11 to 14 in the 12th's third quarter, the 10th's in its last; and 9" before and 7" after, which must not count."""
+    def member(name, c):
+        ten, rest = (af.USUAL[name][c][m][day] * times * ar.WATER[c][name] * 10 for m in ("10", "11"))
+        fell = np.zeros(61)
+        fell[38], fell[42], fell[48], fell[59] = 90, ten - rest, rest, 70                                          # hour 228 ends the 9th morning, 252 the 10th, 276 to 300 is the 12th, 348 ends the 14th
+        return fell.cumsum().tolist()
+    return {"raised": ar.WATER, "runs": {n: {r: {c: [member(n, c)] * ar.MEMBERS[n] for c in ar.PLACES} for r in runs} for n in af.MODELS.values()}}
+
+
+def test_alta_and_jackson_from_the_chart():
+    with tempfile.TemporaryDirectory() as t:
+        site = pathlib.Path(t)
+        (site / "data").mkdir()
+        put = lambda j: (site / "data" / "radar.json").write_text(json.dumps(j))  # noqa: E731
+        for times, word in ((1, "about usual"), (1.3, "snowier"), (.7, "quieter")):
+            put(radar(times))
+            run, by = af.chart(site, NOW)
+            assert run == RUN_ID and af.words(run, by) == {c: {d: {"word": word, "of": times, "to": "2027-01-07"} for d in ("2027-01-03", "2027-01-04")} for c in ar.PLACES}, (times, af.words(run, by))
+        twice = radar(1)
+        for c in ar.PLACES:                                                                                         # another water factor moves the inches, not the word
+            twice["raised"] = twice["raised"] | {c: {n: 2 * v for n, v in ar.WATER[c].items()}}
+            for n in af.MODELS.values():
+                twice["runs"][n][RUN_ID][c] = [[2 * x for x in m] for m in twice["runs"][n][RUN_ID][c]]
+        put(twice)
+        assert af.words(*af.chart(site, NOW))["CLN"]["2027-01-03"]["of"] == 1
+        noon, next_day = "2026-12-24T12:00Z", "2026-12-25T00:00Z"
+        put(radar(1, (RUN_ID, noon)))
+        assert af.chart(site, NOW + dt.timedelta(hours=12))[0] == RUN_ID                                            # a 12z run gets no word
+        j = radar(1, (RUN_ID, next_day))
+        del j["runs"]["American"][next_day]
+        put(j)
+        assert af.chart(site, NOW + dt.timedelta(days=1))[0] == RUN_ID                                              # nor a run one ensemble has alone
+        assert af.chart(site, RUN + dt.timedelta(days=2, hours=1)) == (None, {})                                    # nor one over two days old
+    assert ar.TRIM == {"CLN": .9, "JHRV": 1}, "far_usual.json was made with this much off: make Alta's and Jackson's usual again (research/far_utah_wyoming.py usual)"
 
 
 def run_far(site, newest, fail=(), now=NOW):
@@ -91,9 +128,14 @@ def test_what_it_keeps():
         site = pathlib.Path(t)
         (site / "data").mkdir()
         bad, j, ask = run_far(site, {eu: RUN, us: RUN - dt.timedelta(hours=6)})
-        assert not bad and set(ask) == {eu} and j["run"] is None and j["places"] == {}                               # one ensemble alone says nothing; an 18z is never read
+        assert len(bad) == 1 and bad[0].startswith("Alta and Jackson, from radar.json: ") and j["chart"] is None     # no chart: said, and Colorado goes on
+        (site / "data" / "radar.json").write_text(json.dumps(radar(1.3)))
+        bad, j, ask = run_far(site, {eu: RUN - dt.timedelta(hours=6), us: RUN - dt.timedelta(hours=6)})
+        assert not bad and ask == [] and j["run"] is None and j["chart"] == RUN_ID and set(j["places"]) == set(ar.PLACES)     # Alta and Jackson don't wait for Colorado's reads
+        bad, j, ask = run_far(site, {eu: RUN, us: RUN - dt.timedelta(hours=6)})
+        assert not bad and ask == [] and j["run"] is None and set(j["places"]) == set(ar.PLACES)                               # one ensemble alone says nothing; an 18z is never read
         bad, j, ask = run_far(site, {eu: RUN + dt.timedelta(hours=6), us: RUN})
-        assert not bad and set(ask) == {us} and j["run"] == RUN_ID and j["last"] == "2027-01-07" and j["places"]["STORM"]["2027-01-03"]["word"] in ("snowier", "about usual", "quieter")
+        assert not bad and set(ask) == {us} and j["run"] == RUN_ID and j["last"] == "2027-01-07" and j["places"]["STORM"]["2027-01-03"]["word"] in ("snowier", "about usual", "quieter") and j["places"]["CLN"]["2027-01-03"]["word"] == "snowier"
         assert run_far(site, {eu: RUN, us: RUN})[2] == []                                                            # held: nothing is asked again
         bad, j, _ = run_far(site, {eu: next_day, us: next_day}, fail=(us,), now=next_day + dt.timedelta(hours=9))
         assert len(bad) == 1 and bad[0].startswith("American: ") and j["run"] == RUN_ID                              # the last run both have

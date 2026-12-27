@@ -5680,7 +5680,7 @@ Rules were fixed before any opening was set beside snow, wind or a forecast (30f
 Data, how the posts were read, and both runs' output: `research-data`, `lift-holds/`. Script: `research/lift_holds.py`.
 
 ## Alta and Jackson ten to fourteen mornings out: the inches and the words (PLAN §69; Dec 27 2026)
-**For Aybars: yes, the inches run off by whole winters at Alta, more than Colorado's did, and at Jackson last winter. But a word read as an amount is off in the same winters, and the inches come closer to what fell on average: clearly at Alta, only narrowly at Jackson. So I'd keep the inches and put the word over them.** Nothing is live: how the app reads waits for his yes.
+**For Aybars: yes, the inches run off by whole winters at Alta, more than Colorado's did, and at Jackson last winter. But a word read as an amount is off in the same winters, and the inches come closer to what fell on average: clearly at Alta, only narrowly at Jackson. So I'd keep the inches and put the word over them.** Aybars took that the same day, for the new app (`DECISIONS.md`).
 
 **The readings (findings), as the rules set out** (rules and code reviewed on another model, revised at b67cb67, then read once at that commit). 706 and 692 runs of the European and American ensembles, Nov 24 to Mar 23 over six winters, 73 ten-day blocks. The redesign's inches on report mornings 10 to 14, added up, with factors made without the winter read; what fell at the Collins stake and at Rendezvous Bowl's. Brackets: 95%.
 
