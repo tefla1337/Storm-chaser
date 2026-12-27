@@ -71,31 +71,42 @@ def season(s, y, x=None, words=("snowier", "about usual", "quieter"), c="CLN"):
 
 
 good = [r for s in w.SIX for r in season(s, (8., 4., 1.))]
-win = w.by_winter(good)
-check(np.isclose(win[2022][0], 1) and np.isclose(win[2022][1]["snowier"], 2) and np.isclose(win[2022][2], 13 / 12), "a winter's inches over what fell, the words as shares of the usual, and the winter itself")
-check(w.right(win) == (6, 6), "inches that match and words that sort are right every winter")
-dry = [r for r in good if r.season != 2025] + season(2025, (3., 1.5, .4), (6., 3., .8))
-check(w.right(w.by_winter(dry)) == (5, 5), "a dry winter that brings less than usual even after \"snowier\" counts against the words, as double the inches does against the inches")
-check(w.right(w.by_winter([r for r in good if r.season != 2025] + season(2025, (5., 4., 1.), (7., 5.5, 2.))))== (5, 6), "inches 45% high with the words still right")
-edge = [r for r in good if r.season != 2025] + season(2025, (8., 8., 8.), (10., 10., 10.), ("about usual",))
-check(w.right(w.by_winter(edge)) == (6, 5), "25% high still counts as right; a winter that said neither outer word counts against the words")
-check(w.right(w.by_winter([r for r in good if r.season != 2025] + season(2025, (1., 4., 1.), None, ("quieter", "about usual", "quieter"))))[1] == 6, "a winter that said only one outer word is judged on that one")
-check([w.says_inches(n) for n in (6, 5, 4, 0)] == ["Hold", "One winter off", "Run off by whole winters", "Run off by whole winters"], "the inches' words")
-check([w.says_which(*a) for a in ((3, 5, True), (3, 5, False), (4, 5, True), (5, 3, True), (6, 3, False))] == ["The words hold up better", "No difference shown", "No difference shown", "The inches hold up better", "The inches hold up better"], "two winters make a difference, and the words must hold to win")
-both = good + [r._replace(place="JHRV") for r in good]
+usual = np.array([r.usual for r in good])
+check(np.allclose(w.as_inches(good), [r.y for r in good]), "the word as inches: the usual, times what fell after it in the other winters")
+alone = [r._replace(word="snowier" if r.season == 2025 and r.word == "quieter" else r.word) for r in good if r.season == 2025 or r.word != "snowier"]
+check(np.allclose([v for v, r in zip(w.as_inches(alone), alone) if r.word == "snowier"], 4), "a word no other winter said stands for the usual itself")
+late = [r._replace(y=r.y * 3) if r.season == 2025 else r for r in good]
+check(np.allclose(w.as_inches(late)[-12:], [r.y for r in good][-12:]), "a winter never teaches its own word")
+lv = w.levels(good, np.array([r.inches for r in good]) * 1.5, usual)
+check(np.isclose(lv[2022][0], 1.5) and np.isclose(lv[2022][1], 12 / 13), "a winter's level: its runs added up, over what fell")
+check([w.off(x) for x in ((1, .75, 1.25), (.74, 1.26, 1), ())] == [0, 2, 0], "a quarter either way is still in")
+check([w.says_inches(n) for n in (0, 1, 2, 6)] == ["Hold", "One winter off", "Run off by whole winters", "Run off by whole winters"], "the inches' words")
+check([w.says_which(r) for r in ((.01, .2), (-.2, -.01), (-.1, .1))] == ["The inches hold up better", "The word holds up better", "No difference shown"], "which held up better needs the whole range on one side")
+up = (.1, .2)
+check([w.then(*a) for a in (("Hold", "Hold", "The word holds up better", up), ("Hold", "Hold", "No difference shown", up), ("Hold", "One winter off", "The inches hold up better", up), ("Mean something, but not steady", "Hold", "No difference shown", up),
+                            ("Not shown to mean anything", "Hold", "The word holds up better", (-.1, .2)))]
+      == ["Ask him: the word in place of the inches", "Nothing asked", "Ask him: the inches stay, with the word over them", "The inches stay, no word", "Ask him: neither past NBM"], "what it leads to")
+both = [r._replace(inches=r.y) for r in good] + [r._replace(place="JHRV", inches=r.y * 2) for r in good]
 got = w.reading(both, 200)
-check(got["CLN"]["words"] == "Hold" and got["CLN"]["inches"] == "Hold" and got["CLN"]["which"] == "No difference shown", "good words and good inches both hold")
+check(got["CLN"]["words"] == "Hold" and got["CLN"]["inches"] == "Hold" and got["JHRV"]["inches"] == "Run off by whole winters", "good words hold; inches twice too high run off")
+g = np.random.default_rng(3)
+noisy = [r._replace(y=r.y * v, inches=r.y * v * 1.05) for r in good for v in [g.uniform(.5, 1.5)]]
+noisy += [r._replace(place="JHRV", inches=r.y * 3) for r in noisy]
+got = w.reading(noisy, 200)
+check(got["CLN"]["which"] == "The inches hold up better" and got["JHRV"]["which"] == "The word holds up better", "inches that follow each run beat the word, inches three times too high lose to it")
 flat = [r._replace(y=4.) for r in both]
 check(w.reading(flat, 200)["JHRV"]["words"] == "Not shown to mean anything", "the same snow after every word means nothing")
 unsteady = [r._replace(y=4.) if r.season in (2021, 2022) else r for r in both]
 check(w.reading(unsteady, 200)["CLN"]["words"] == "Mean something, but not steady", "two winters with nothing in them: not steady")
 
 # ---------- beside ----------
-check(np.allclose(w.as_inches(good), [r.y for r in good]), "the word as inches: the usual times what fell after it in the other winters")
 swung = [r._replace(y=r.y * (1 + .1 * i), inches=r.y * (1 + .1 * i) ** .5) for i, s in enumerate(w.SIX) for r in good if r.season == s]
 check(np.isclose(w.lean(swung), .5), "inches that follow half of a winter's swing have a slope of a half")
 near = {("CLN", D(2023, 12, 10) + D1 * i): np.concatenate([[3., 3.], np.zeros(11)]) for i in range(5)}
 check(np.isclose(w.close_in(near, {"CLN": {D(2023, 12, 1) + D1 * i: 2. for i in range(40)}}, "CLN", 2023), 1.5), "two and three mornings out")
+near = {(c, D(s, 12, 10) + D1 * i): np.full(13, 3.) for c in w.HOME for s in w.SIX for i in range(5)}
+text = w.page(noisy, near, {c: {D(s, 12, 1) + D1 * i: 2. for s in w.SIX for i in range(40)} for c in w.HOME}, 50)
+check(text.count("| Alta, 20") == 6 and text.count("| Jackson, 20") == 6 and "nan" not in text and "| 1.50 | " in text, "the page has every winter at both places and no gaps")
 
 # ---------- it won't read by accident ----------
 for args in ([], ["score", "x", "y"], ["score", "x", "y", "--review"]):

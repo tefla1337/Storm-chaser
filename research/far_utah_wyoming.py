@@ -26,7 +26,6 @@ HOME, FAR = o.PLACES, h.FAR
 CLOSE = range(2, 4)                                                               # mornings 2 and 3, to set the far ones beside
 SPAN = range(5, 10)                                                               # mornings past Alta's temperature correction (84 h) and before hour 240: what the American's snow ratio should still be past it
 LOW, HIGH = h.QUIETER, h.SNOWIER                                                  # a winter's inches are off when they come to less or more than this share of what fell: far enough to turn an ordinary stretch into another word
-MORE = 2                                                                          # winters right that one form must have over the other to be called better
 Case = collections.namedtuple("Case", "place day season word y usual inches")     # y: reported on the five mornings; usual: what those dates brought in the other winters; inches: what the redesign would have shown for them
 
 
@@ -71,21 +70,28 @@ def cases(said, inches, have):
     return out
 
 
-def by_winter(rows):
-    """{winter: (the inches over what fell, {word: what fell after it over the usual, as it fell}, what fell over the usual)}"""
-    out = {}
+def as_inches(rows):
+    """The word turned back into inches: the usual for the dates, times what fell after that word in the other five winters over the usual. One place's rows; a word no other winter said there stands for the usual itself."""
+    fell = collections.defaultdict(lambda: np.zeros(2))
+    for r in rows:
+        fell[r.word, r.season] += r.y, r.usual
+    share = {}
     for s in SIX:
-        r = [x for x in rows if x.season == s]
-        part = lambda q, a, b: sum(getattr(x, a) for x in q) / sum(getattr(x, b) for x in q) if sum(getattr(x, b) for x in q) else np.nan  # noqa: E731
-        out[s] = part(r, "inches", "y"), {w: part([x for x in r if x.word == w], "y", "usual") for w in WORDS}, part(r, "y", "usual")
-    return out
+        for w in WORDS:
+            y, u = sum((v for (k, z), v in fell.items() if k == w and z != s), np.zeros(2))
+            share[w, s] = y / u if u else 1.
+    return np.array([r.usual * share[r.word, r.season] for r in rows])
 
 
-def right(winters):
-    """In how many winters the inches were within a quarter of what fell, and in how many each outer word said that winter was true as it fell: more than the usual after "snowier", less after "quieter". A winter that said neither counts against the words."""
-    inches = sum(LOW <= v <= HIGH for v, _, _ in winters.values())
-    words = sum(any(not np.isnan(w[k]) for k in (WORDS[0], WORDS[2])) and not w[WORDS[0]] <= 1 and not w[WORDS[2]] >= 1 for _, w, _ in winters.values())
-    return inches, words
+def levels(rows, *amounts):
+    """{winter: [each amount over what fell]}, the runs of one place added up."""
+    y, s = np.array([r.y for r in rows]), np.array([r.season for r in rows])
+    return {z: [float(a[s == z].sum() / y[s == z].sum()) for a in amounts] for z in SIX}
+
+
+def off(level):
+    """Winters that came to less than LOW or more than HIGH of what fell."""
+    return sum(not LOW <= v <= HIGH for v in level)
 
 
 def says_words(v):
@@ -96,23 +102,40 @@ def says_words(v):
 
 
 def says_inches(n):
-    """n: winters within a quarter of what fell."""
-    return "Hold" if n == len(SIX) else "One winter off" if n == len(SIX) - 1 else "Run off by whole winters"
+    """n: winters off."""
+    return "Hold" if n == 0 else "One winter off" if n == 1 else "Run off by whole winters"
 
 
-def says_which(inches, words, hold):
-    """The words can only win if they hold."""
-    return "The words hold up better" if hold and words >= inches + MORE else "The inches hold up better" if inches >= words + MORE else "No difference shown"
+def says_which(r):
+    """r: the 95% range of how much smaller the inches' squared miss is than that of the word read as inches."""
+    return "The inches hold up better" if r[0] > 0 else "The word holds up better" if r[1] < 0 else "No difference shown"
+
+
+def then(words, inches, which, gain):
+    """Section 69's "What it leads to", for one place. gain: the 95% range of how much smaller the inches' squared miss is than the usual's."""
+    if words != "Hold":
+        return "The inches stay, no word" if gain[0] > 0 else "Ask him: neither past NBM"
+    if which == "The word holds up better":
+        return "Ask him: the word in place of the inches"
+    return "Nothing asked" if inches == "Hold" else "Ask him: the inches stay, with the word over them"
+
+
+def smaller(dr, a, b, y):
+    """How much smaller the squared miss of a is than b's, and its 95% range."""
+    v, r = dr.ratio((a - y) ** 2, (b - y) ** 2)
+    return 1 - v, (1 - r[1], 1 - r[0])
 
 
 def reading(rows, n=p15.DRAWS):
     out = {}
     for c in HOME:
         r = [x for x in rows if x.place == c]
-        v, winters = h.after(r, n), by_winter(r)
-        i, w = right(winters)
-        says = says_words(v)
-        out[c] = dict(v, winters=winters, right=(i, w), words=says, inches=says_inches(i), which=says_which(i, w, says == "Hold"))
+        y, u, x, w = np.array([q.y for q in r]), np.array([q.usual for q in r]), np.array([q.inches for q in r]), as_inches(r)
+        v, dr, level = h.after(r, n), cc.redraw([q.day for q in r], len(FAR), n), levels(r, x, w, u)
+        over = smaller(dr, x, w, y)
+        gain = [smaller(dr, a, u, y) for a in (x, w)]
+        says = says_words(v), says_inches(off(a[0] for a in level.values())), says_which(over[1])
+        out[c] = dict(v, level=level, over=over, gain=gain, miss=[float(np.abs(a - y).mean()) for a in (u, x, w)], total=float(x.sum() / y.sum()), words=says[0], inches=says[1], which=says[2], then=then(*says, gain[0][1]))
     return out
 
 
@@ -170,7 +193,7 @@ def tried(job):
     said, inches = h.against_usual(fc), shown(fc, k)
     for s in seeds:
         for c, v in reading(cases(said, inches, invented(fc, k, np.random.default_rng(s), **KINDS[kind])), draws).items():
-            got.update([(c, "words: " + v["words"]), (c, "inches: " + v["inches"]), (c, v["which"])])
+            got.update([(c, "words: " + v["words"]), (c, "inches: " + v["inches"]), (c, v["which"]), (c, "then: " + v["then"])])
     return kind, got
 
 
@@ -185,15 +208,6 @@ def tries(data, k=60, draws=400):
 
 
 # ---------- the results page ----------
-def as_inches(rows):
-    """Beside: the word turned back into inches, the usual for the dates times what fell after that word in the other five winters, over the usual."""
-    out = []
-    for r in rows:
-        q = [x for x in rows if x.season != r.season and x.word == r.word]
-        out.append(r.usual * sum(x.y for x in q) / sum(x.usual for x in q))
-    return np.array(out)
-
-
 def lean(rows):
     """Beside: where one winter brought 10% more than another, how much more the inches showed (slope on logs)."""
     y, x = (np.log([sum(getattr(r, k) for r in rows if r.season == s) / sum(r.usual for r in rows if r.season == s) for s in SIX]) for k in ("y", "inches"))
@@ -209,23 +223,20 @@ def close_in(inches, have, place, season):
 
 def page(rows, inches, have, n=p15.DRAWS):
     out, pct = reading(rows, n), h.pct
-    name = {s: f"{s}-{(s + 1) % 100}" for s in SIX}
+    span = lambda v: f"{pct(v[0])} ({100 * v[1][0]:.0f} to {100 * v[1][1]:.0f})"  # noqa: E731
     L = ["# Alta and Jackson, ten to fourteen mornings out: the inches and the words", "", "Rules: `research/PLAN.md` section 69. Script: `research/far_utah_wyoming.py`. European and American ensembles, six winters, each with factors and a usual made without it. The five mornings together; brackets: 95%.", "",
-         "| Place | The inches | The words | Which held up better: winters right, inches / words | Runs / blocks |", "|---|---|---|---|---|"]
-    L += [f"| {HOME[c]} | **{v['inches']}** | **{v['words']}** | **{v['which']}**: {v['right'][0]} / {v['right'][1]} of {len(SIX)} | {sum(v['n'].values())} / {v['blocks']} |" for c, v in out.items()]
+         "| Place | 1. The inches, winters off | 2. The words | 3. Which held up better: the inches' squared miss smaller than the word's, read as inches | What it leads to | Runs / blocks |", "|---|---|---|---|---|---|"]
+    L += [f"| {HOME[c]} | **{v['inches']}**, {off(a[0] for a in v['level'].values())} of {len(SIX)} (the word as inches {off(a[1] for a in v['level'].values())}, the usual {off(a[2] for a in v['level'].values())}) | **{v['words']}** | **{v['which']}**, {span(v['over'])} | {v['then']} | {sum(v['n'].values())} / {v['blocks']} |" for c, v in out.items()]
     L += ["", "**The words**", "", "| Place | Snow after \"snowier\", of the usual for those dates (runs) | After \"about usual\" | After \"quieter\" | Snowier over quieter, each winter's level taken out | How often more than the usual fell: after each / always |", "|---|---|---|---|---|---|"]
     L += [f"| {HOME[c]} | " + " | ".join(f"{pct(v['share'][k])} ({v['n'][k]})" for k in WORDS) + f" | {v['apart']:.2f} ({v['r'][0]:.2f} to {v['r'][1]:.2f}) | " + " / ".join(pct(v["more"][k]) for k in WORDS) + f" / {pct(v['any'])} |" for c, v in out.items()]
-    L += ["", "**Winter by winter**", "", "| Place, winter | What fell, of usual | The inches over what fell, 10 to 14 out | 2 and 3 out | After \"snowier\" / \"about usual\" / \"quieter\", of usual, as it fell | Snowier over quieter |", "|---|---|---|---|---|---|"]
+    L += ["", "**Winter by winter**", "", "| Place, winter | What fell, of usual | Over what fell: the inches / the word as inches / the usual | The inches 2 and 3 mornings out | After \"snowier\" / \"about usual\" / \"quieter\", of usual, as it fell | Snowier over quieter |", "|---|---|---|---|---|---|"]
     for c, v in out.items():
-        for s, (x, w, y) in v["winters"].items():
-            L.append(f"| {HOME[c]}, {name[s]} | {pct(y)} | {x:.2f} | {close_in(inches, have, c, s):.2f} | " + " / ".join(pct(w[k]) for k in WORDS) + f" | {'none' if np.isnan(v['by'][s]) else format(v['by'][s], '.2f')} |")
-    L += ["", "**Beside, no reading:** the five mornings' total, against expecting the usual for the dates.", "", "| Place | Six winters, the inches over what fell | Squared miss smaller than the usual's: the inches | The word as inches | The inches over the word: squared miss smaller | Average miss: usual / inches / word as inches | A winter 10% snowier showed in the inches as |", "|---|---|---|---|---|---|---|"]
-    for c in HOME:
-        r = [x for x in rows if x.place == c]
-        y, u, x, w = np.array([q.y for q in r]), np.array([q.usual for q in r]), np.array([q.inches for q in r]), as_inches(r)
-        dr = cc.redraw([q.day for q in r], len(FAR), n)
-        gain = lambda a, b: (lambda t: f"{pct(1 - t[0])} ({100 * (1 - t[1][1]):.0f} to {100 * (1 - t[1][0]):.0f})")(dr.ratio((a - y) ** 2, (b - y) ** 2))  # noqa: E731,B023
-        L.append(f"| {HOME[c]} | {x.sum() / y.sum():.2f} | {gain(x, u)} | {gain(w, u)} | {gain(x, w)} | " + " / ".join(f"{np.abs(q - y).mean():.1f}\"" for q in (u, x, w)) + f" | {10 * lean(r):.0f}% more |")
+        for s, (x, w, u) in v["level"].items():
+            r = [q for q in rows if q.place == c and q.season == s]
+            part = [sum(q.y for q in r if q.word == k) / (sum(q.usual for q in r if q.word == k) or np.nan) for k in WORDS]
+            L.append(f"| {HOME[c]}, {s}-{(s + 1) % 100} | {pct(1 / u)} | {x:.2f} / {w:.2f} / {u:.2f} | {close_in(inches, have, c, s):.2f} | " + " / ".join(map(pct, part)) + f" | {'none' if np.isnan(v['by'][s]) else format(v['by'][s], '.2f')} |")
+    L += ["", "**Beside, no reading:** the five mornings' total, against expecting the usual for the dates.", "", "| Place | Six winters, the inches over what fell | Squared miss smaller than the usual's: the inches | The word as inches | Average miss: the usual / the inches / the word as inches | A winter 10% snowier showed in the inches as |", "|---|---|---|---|---|---|"]
+    L += [f"| {HOME[c]} | {v['total']:.2f} | {span(v['gain'][0])} | {span(v['gain'][1])} | " + " / ".join(f"{q:.1f}\"" for q in v["miss"]) + f" | {10 * lean([r for r in rows if r.place == c]):.0f}% more |" for c, v in out.items()]
     return "\n".join(L) + "\n"
 
 
