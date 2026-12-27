@@ -40,3 +40,5 @@ Before it goes live:
 - One reading of the light: the days table reads HRRR's direct sun at the resort's point (`app_light.py`), the plan at the ridge-top point (`app_wind.py` TOPS).
 - Still to put in: measure a drop, sun by date (both on the Jackson test copy, "Make desktop maps look more real"), the midwinter snow depth, the page on how the maps work.
 - In an artifact, videos open on YouTube; on github.io they can play in the card.
+- Phone memory (measured on Aybars's iPhone at Jackson, Dec 26): today's map holds 78 MB and runs at about 53 pictures a second; the first half-meter ground with 3D rock held 234 MB, ran at 33, and the page reopened itself once.
+  A lighter one at 163 MB is not timed yet. So keep one 3D map at a time (`atlas.js` drops the frame when you leave or change mountain; check on a real iPhone that Safari gives its memory back), and no large pictures on the map page.
