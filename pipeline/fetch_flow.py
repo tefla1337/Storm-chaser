@@ -1,16 +1,18 @@
 #!/usr/bin/env python3
 """Lane B: reduce Open-Meteo ECMWF IFS ENS + AIFS ENS 700 hPa flow to small per-site tables.
 
-Run by .github/workflows/flow.yml. Usage: fetch_flow.py <config.json> <archive_dir>
+Run by .github/workflows/flow.yml. Usage: fetch_flow.py <config.json> <archive_dir> [<a checkout of branch `early`>]
 
 The archive dir is the checked-out `flow` branch. Layout:
   latest/summary.md            one line per site per day (both models): the wettest 6 h step's
                                wet share, 700 hPa direction, wind and temperature
   latest/<CODE>.md             6-hourly table to day 15, both models side by side
   latest/trend.md              per site and day, all five ensembles: signal, water, change vs the runs
-                               24 h and 48 h earlier, and a first-guess confidence
+                               24 h and 48 h earlier, and a first-guess confidence. Its IFS is our own early read
+                               (early_ens.py, water only) while that is newer than Open-Meteo's copy, and says so;
+                               the other pages and runs/ never hold it
   runs/<model id>/<YYYYMMDDHH>.json   reduced numbers per run, for run-to-run comparisons
-  manifest.json                newest run per model, last check, stale_runs (models whose newest
+  manifest.json                "early": the run of our own that trend.md shows, if any; newest run per model, last check, stale_runs (models whose newest
                                stored run is past STALE_HOURS; also a warning line on summary/trend)
 
 What is computed (all at 700 hPa, from the raw ~25 km grid, 51 members incl. control):
@@ -224,10 +226,16 @@ def run_label(rc):
     return f"{rc[:4]}-{rc[4:6]}-{rc[6:8]} {rc[8:]}z" if rc else "none yet"
 
 
+def clock(t):
+    return dt.datetime.fromisoformat(t).astimezone(MT).strftime("%-I:%M %p").replace("AM", "am").replace("PM", "pm")
+
+
 def run_desc(r):
     """Run label for headers; flags a short run (06z/18z IFS) that Open-Meteo pads with the older run."""
     if not r:
         return run_label(None)
+    if r.get("early"):
+        return f"{run_label(r['run'])} (our own early read from ECMWF's files, saved {clock(r['early'])} MT; Open-Meteo's copy replaces it)"
     own = r.get("own_until")
     if not own:
         return run_label(r["run"])
@@ -643,6 +651,20 @@ def repeats(new, old):
     return n if n >= REPEAT_MIN_DAYS else 0
 
 
+def early_run(folder, cfg):
+    """early_ens.py's newest run as a run of runs/, for trend.md: each day's water, worked out as every other run's. Its six-hour water is spread evenly over the hours, as Open-Meteo spreads it past hour 144."""
+    j = json.loads((folder / "european" / f"{json.loads((folder / 'manifest.json').read_text())['run']}.json").read_text())
+    start, every = dt.datetime.strptime(j["run"], "%Y%m%d%H"), j["every_h"]
+    hours = [(start + dt.timedelta(hours=h)).strftime("%Y-%m-%dT%H:%M") for h in range(j["hours"] + 1)]
+    sites = {}
+    for s in cfg["sites"]:
+        each = [[0.0, *((b - a) / 100 / every for a, b in zip(m, m[1:]) for _ in range(every))] for m in j["cells"][s["code"]]]
+        if any(len(m) != len(hours) for m in each):
+            raise ValueError(f"{s['code']}: a member doesn't reach hour {j['hours']}")
+        sites[s["code"]] = {"steps": [], "days": reduce_days({"time": hours}, each, 0, cfg.get("wet_day_mm", 1.0), cfg.get("coverage_min", 0.9))}
+    return {"run": j["run"], "early": j["saved"], "sites": sites}
+
+
 def load_latest(root, model_id):
     files = sorted((root / "runs" / model_id).glob("*.json"))
     return json.loads(files[-1].read_text()) if files else None
@@ -768,6 +790,7 @@ def main():
                 break
     dupes = {c: [o for o in codes if o != c] for codes in cells.values() for c in codes if len(codes) > 1}
     stale = stale_runs(allruns, models, now)
+    early = None
     if any(runs.values()):
         latest = root / "latest"
         latest.mkdir(parents=True, exist_ok=True)
@@ -778,8 +801,16 @@ def main():
             if all(r and site["code"] in r["sites"] for r in runs.values() if r):
                 (latest / f"{site['code']}.md").write_text(render_site(site, runs, tcfg, dupes.get(site["code"], [])))
         (latest / "summary.md").write_text(render_summary(runs, tcfg, dupes, stale))
-        (latest / "trend.md").write_text(render_trend(cfg, {m["id"]: load_history(root, m["id"]) for m in models},
-                                                      stale))
+        hist = {m["id"]: load_history(root, m["id"]) for m in models}
+        try:
+            early = early_run(pathlib.Path(sys.argv[3]), cfg) if len(sys.argv) > 3 else None
+        except Exception as e:  # noqa: BLE001  a spare: without it the page is what it always was
+            print(f"::warning::our own early European read is not used: {type(e).__name__}: {e}")
+        if early and early["run"] > max(hist[FAMILIES[0]], default=""):
+            hist[FAMILIES[0]][early["run"]] = early
+        else:
+            early = None
+        (latest / "trend.md").write_text(render_trend(cfg, hist, stale))
 
     manifest.update({
         "last_check": now.isoformat(timespec="minutes"),
@@ -789,6 +820,7 @@ def main():
                                   "own_until": r.get("own_until"), "sites_missing": r.get("missing", [])}
                         for m in models if (r := allruns[m["id"]])},
         "flow_waiting": waiting,
+        "early": early and early["run"],
         "stale_runs": [{k: x[k] for k in ("model", "run", "age_h", "limit_h")} for x in stale],
         "stored_this_check": sorted(k for k in todo if (root / "runs" / k / f"{new[k]['run']}.json").exists()),
         "sites": [s["code"] for s in cfg["sites"]],

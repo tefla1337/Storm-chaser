@@ -1,0 +1,54 @@
+name: Early European ensemble
+
+# Reads the new 00z or 12z European ensemble from ECMWF's own files on Google while they are posted (pipeline/early_ens.py: about 1:00 to 1:25, am and pm
+# Mountain), about three hours before Open-Meteo has it, and keeps it on branch `early`: first to day 10, then to day 15. The flow and app jobs read that
+# branch and drop it once Open-Meteo's copy is in.
+# Started by new_runs.yml when hour 120 is up. Reads about 1.35 GB a run; the runner waits for most of its 20 to 25 minutes. The repo is public, so its minutes cost nothing.
+# If it fails, nothing else notices: every page waits for Open-Meteo as before. To switch it off, disable this workflow.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: early-ens
+  cancel-in-progress: false
+
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      REPO: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          path: main
+
+      - run: bash main/pipeline/checkout_branch.sh "$REPO" early early
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install -q numpy pygrib
+
+      - name: Read and publish, to day 10 and then to day 15 (single commit)
+        shell: bash {0}
+        run: |
+          echo "The newest European ensemble runs as read early from ECMWF's files (generated; \`pipeline/early_ens.py\` on main says what is in them). One force-pushed commit, no history. Source: ECMWF open data, CC BY 4.0." > early/README.md
+          for to in 240 360; do
+            python3 -u main/pipeline/early_ens.py early --to $to --state "$RUNNER_TEMP/early.pkl"
+            rc=$?
+            if [ $rc = 3 ]; then exit 0; elif [ $rc != 0 ]; then exit $rc; fi
+            ( set -e
+              cd early
+              rm -rf .git
+              git init -q -b early
+              git config user.name "early-ensemble"
+              git config user.email "actions@users.noreply.github.com"
+              git add -A
+              git commit -q -m "European ensemble $(python3 -c "import json; j = json.load(open('manifest.json')); print(j['run'], 'to hour', j['hours'])")"
+              git push -q --force "$REPO" early ) || exit 1
+          done

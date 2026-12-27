@@ -882,9 +882,17 @@ def read_drive(maps, now):
     return app_drive.drive(maps, now)["problems"]
 
 
-def read_radar(maps, now):
+def read_radar(git, maps, now):
     import app_radar                        # as read_drive
-    return app_radar.radar(maps, now)
+
+    def own():
+        """early_ens.py's newest run; None when the branch isn't there."""
+        try:
+            run = json.loads(git.read("early", "manifest.json"))["run"]
+        except subprocess.CalledProcessError:
+            return None
+        return json.loads(git.read("early", f"european/{run}.json"))
+    return app_radar.radar(maps, now, own)
 
 
 def updates(main, now, today, data, calls, m):
@@ -969,7 +977,7 @@ def build(main, git, now, maps, online=True):
              "HRRR snow by the next report": lambda: days.report_snow(git, now, next_report(now)),
              "NWS weather alerts": lambda: days.alerts({k: {c: point(c) for c in v["sites"] if c != "GTFM"} for k, v in REGIONS.items()}, now),
              "direct sun (HRRR)": lambda: read_light(maps, now), "the hours on top of the mountains (HRRR)": lambda: read_wind(maps, now),
-             "snow along the drive from Denver": lambda: read_drive(maps, now), "the storm radar": lambda: read_radar(maps, now)}
+             "snow along the drive from Denver": lambda: read_drive(maps, now), "the storm radar": lambda: read_radar(git, maps, now)}
     got = dict.fromkeys(asked)
     with cf.ThreadPoolExecutor(4) as pool:
         for what, job in {w: pool.submit(f) for w, f in asked.items() if online}.items():
@@ -990,6 +998,10 @@ def build(main, git, now, maps, online=True):
     for c, x in m.items():
         x["days"] = days.weather(x.get("steps") or [], nxt, light and light["days"].get(c), fresh_snow.get(c), c)
     data["runs"]["light"] = light and min((x[nxt.isoformat()].get("run", light["run"]) for x in light["days"].values() if nxt.isoformat() in x), default=None)
+    try:                                    # the run the 15-day chart has from our own early read, for new_runs.py
+        data["runs"]["early"] = json.loads((maps / "radar.json").read_text()).get("early")
+    except (OSError, ValueError):
+        pass
     if wind and now - when(wind[0]["run"]) <= dt.timedelta(hours=14):
         data["runs"]["wind"] = wind[0]["run"]
         if wind[0]["gaps"]:

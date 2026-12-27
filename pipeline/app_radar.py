@@ -43,6 +43,8 @@ Half days with an inch or more of water still come out about 15% too deep. Why i
 
 LIMITS. The European single run's amount comes from total.json (9 km, raised by ONE). A run read while Open-Meteo swaps it for the next one is
 dropped and read at the next build. 06z and 18z runs are skipped: the regular European ends at hour 144 there.
+EARLY. Open-Meteo has a new European ensemble about 11 hours after its start, ECMWF's own files after 8.4. Until Open-Meteo's copy is in, radar.json holds the run as early_ens.py read it from those files (its header: how close it is),
+only if it is whole to day 15 and at today's factors; "early" names it. The page and the report say so, the next build after Open-Meteo has the run reads that copy over it, and keep_runs.py never saves it.
 """
 import concurrent.futures as cf
 import datetime as dt
@@ -193,26 +195,44 @@ def restate(j):
     return runs, water
 
 
-def radar(maps, now):
-    """Reads what is new and writes radar.json. Returns what went wrong, for the page's list."""
+def at_hand(own):
+    """(its run, {place: every member's snow}, {place: the average member's water}) of early_ens.py's newest run, or None when it isn't whole to day 15 or was made with other factors."""
+    if own["hours"] != END or (own["raised"], own["trim"], own["bend"]) != ({c: WATER[c]["European"] for c in PLACES}, TRIM, bent()):
+        return None
+    if any(len(own["sum"][c]) != MEMBERS["European"] or {len(m) for m in (*own["sum"][c], own["water"][c])} != {END // EVERY + 1} for c in PLACES):
+        raise ValueError("members or steps missing")
+    return am.iso(dt.datetime.strptime(own["run"], "%Y%m%d%H").replace(tzinfo=am.UTC)), own["sum"], own["water"]
+
+
+def radar(maps, now, own=lambda: None):
+    """Reads what is new and writes radar.json. Returns what went wrong, for the page's list. own: gives early_ens.py's newest run (header, EARLY)."""
     f = maps / "radar.json"
     try:
         j = json.loads(f.read_text())
-        runs, water = restate(j)
+        (runs, water), early = restate(j), j.get("early")
     except (OSError, ValueError, KeyError):
-        runs, water = {}, {}
+        runs, water, early = {}, {}, None
     bad = []
     with cf.ThreadPoolExecutor(len(MODELS)) as pool:
-        for name, job in {n: pool.submit(one, k, n, runs.get(n, {})) for k, n in MODELS.items()}.items():
+        for name, job in {n: pool.submit(one, k, n, runs.get(n, {}).keys() - ({early} if n == "European" else set())) for k, n in MODELS.items()}.items():
             try:
                 got = job.result()
                 if got:
                     runs.setdefault(name, {})[got[0]], water.setdefault(name, {})[got[0]] = got[1:]
+                    if name == "European" and got[0] == early:
+                        early = None
             except Exception as e:  # noqa: BLE001  one ensemble down must not take the others' rows
                 bad.append(f"{name}: {type(e).__name__}: {e}"[:200])
+    try:
+        got = (got := own()) and at_hand(got)
+        if got and got[0] > max(runs.get("European", {}), default=""):
+            runs.setdefault("European", {})[got[0]], water.setdefault("European", {})[got[0]] = got[1:]
+            early = got[0]
+    except Exception as e:  # noqa: BLE001  a spare: the page is then what it always was
+        print(f"::warning::our own early European read is not on the 15-day chart: {type(e).__name__}: {e}")
     runs = {n: {r: v for r, v in sorted(runs[n].items(), reverse=True)[:KEEP] if now - am.when(r) <= dt.timedelta(days=8)} for n in MODELS.values() if n in runs}
     water = {n: {r: water[n][r] for r in v} for n, v in runs.items()}
-    f.write_text(json.dumps({"made": am.iso(now), "places": {c: {k: p[k] for k in ("usual",)} for c, p in PLACES.items()},
+    f.write_text(json.dumps({"made": am.iso(now), "early": early if early in runs.get("European", {}) else None, "places": {c: {k: p[k] for k in ("usual",)} for c, p in PLACES.items()},
                              "raised": {c: WATER[c] | {"European deterministic": ONE[c]} for c in PLACES}, "trim": TRIM, "bend": bent(), "members": MEMBERS, "runs": runs, "water": water, "single": single(maps)}, separators=(",", ":")))
     return bad
 
@@ -279,9 +299,11 @@ def report(j):
     runs = sorted(set.intersection(*(set(j["runs"].get(n, {})) for n in names)), reverse=True)
     if not runs:
         return "No run that all three ensembles share: the chart is hidden, so leave the section as it is.\n"
-    t, back = runs[0], runs[:3][::-1]
+    t, back, early = runs[0], runs[:3][::-1], j.get("early") or ""
     days = day_steps(t)
     out = [f"Heading: run {t}, that is {z(t)}. Inches of snow at the Utah ratio (at Alta corrected by temperature to hour 84, less 10% after, so a storm can shift as it comes inside that), water raised, at Alta to its gauge, at Jackson to Rendezvous Bowl's snow. Days in Mountain time."]
+    if early == t:
+        out.append(f"The European ensemble's {z(t)} run is our own early read from ECMWF's files, usually within a twentieth of Open-Meteo's copy, which replaces it this afternoon or night.")
     for c, name in (("CLN", "ALTA/SNOWBIRD"), ("JHRV", "JACKSON HOLE")):
         m = {n: np.array(j["runs"][n][t][c]) / 10 for n in names}
         out.append(f"\n{name}. A normal 15 days in winter: about {j['places'][c]['usual']}\"")
@@ -306,6 +328,9 @@ def report(j):
             fell, rain = (sum(x) for x in zip(*(((m[n][:, b] - m[n][:, a]).mean(), (j["water"][n][t][c][b] - j["water"][n][t][c][a]) / 100) for n in names)))
             row.append(f"{fell / rain:.0f}:1" if fell >= 1.5 and rain > 0 else "-")
             out.append(f"    {d:%a} {d.month}/{d.day:<3} " + "  ".join(row) + (f"  {its(a, b)}" if at else ""))
+        if early > t:
+            new, k = np.array(j["runs"]["European"][early][c]) / 10, int((am.when(early) - am.when(t)).total_seconds() // 3600 // EVERY)
+            out.append(f"  Not on the chart yet, the others aren't in: the European ensemble's {z(early)} run, our own early read, averages {new[:, END // EVERY - k].mean():.0f}\" for the days both hold, against {(m['European'][:, -1] - m['European'][:, k]).mean():.0f}\" in its {z(t)} run.")
         two = lambda what: float(np.mean([what(m[n]) for n in TESTED]))  # noqa: E731
         top, far = standout(t, lambda a, b: two(lambda v: (v[:, b] - v[:, a]).mean())), far_days(t)
         out.append("  Past day 8, European and American: " + (f"{top[0]:%a} {top[0].month}/{top[0].day} stands out, {top[1]:.1f} times the average of days 9 to 13" if top else "no day of 9 to 13 stands out"))
