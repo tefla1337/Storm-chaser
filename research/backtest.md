@@ -5517,3 +5517,32 @@ As the rules set out, the comparison with Alta was not run, and the second readi
 **Measured wind on top told nothing either (rule fixed first, commit fe48ad8; one look, the same day): "Nothing to go on", so the idea is dropped.** Four stations on or near the two ridges have the wind for 106 of the 130 rated days at Winter Park and Copper. The 88 calm ones were rated above the 18 in their station's windiest fifth in 47% of pairs (36 to 58; the line was 60%), 48% at Winter Park and 45% at Copper; the calmer half against the windier, 51%. The reviewer's tries with gusts and with the ski hours alone found no more (43 to 49%). With 18 windy days a small use of wind would be missed more often than not. The answer fits people who go where the snow is sheltered. It doesn't say wind leaves a resort's open bowls alone, only that these reports can't show it. The 157 fresh days whose only reports come from 25 to 40 km out stay unread. A retry needs accounts from inside the resorts.
 
 **Limits.** The reports come from passes and side country up to 25 km off, by people who look for sheltered snow. "Fresh" is a gauge's word, right about six times in ten. With 181 days, a measure as good as Jackson's (67%) would miss the bar about three times in ten. The three mountains' own shares rest on 51 to 66 days each. Rules: `PLAN.md` §64. Rebuild: `research/colorado_days.py check` with `storm-ski/` on `research-data`; `pull_colorado_words.py` there gets the reports again in 90 seconds.
+
+## Where does new snow land by height on each mountain? (Dec 27 2026)
+**For Aybars: at Jackson the middle of the mountain gets more than the live map says. Nothing found is solid enough to change the Colorado mountains.** On the storm maps' Forecast snow view, a 10" morning at
+Rendezvous Bowl showed about 7" at mid-mountain; the stakes there say a bit over 8". The base was right (3.5"). The rule was written before the numbers were read; what was added on the way is marked as such in it.
+
+**Jackson, measured on the hill (a finding).** The avalanche center's plots, every morning Nov 15 to Mar 31, winters 2000-01 on (3,582 mornings with all three). Share of Rendezvous Bowl's snow:
+
+| Plot | Measured (95%, whole winters redrawn) | Live map |
+|---|---|---|
+| Raymer, 9,360 ft | 1.05 | 0.95 |
+| Mid-mountain, 8,180 ft | 0.835 (0.81 to 0.87) | 0.70 |
+| Base, 6,510 ft | 0.346 (0.33 to 0.37) | 0.35 |
+
+- Fitted on odd winters and checked on even ones, then the other way, on mornings with 2" or more: mid-mountain's total came within 0 to 3% (live 17 to 18% low), and the typical miss at mid fell from 1.5" to 1.4". At the base nothing changed.
+- One morning still differs a lot: 1.4" is the average miss even with the right share. Raymer, a little above the Bowl's snow, is drawn level with it.
+- By size of morning (2 to 4", 4 to 8", 8" and more, the mean of Bowl and Mid): mid 0.79, 0.85, 0.88; base 0.27, 0.35, 0.41, so on small mornings the curve runs high at the base, as the live rate does. March runs lowest at both.
+
+**Left as they are.**
+- *High terrain in Colorado, a change made and taken back the same day.* Five spring NASA flights over three basins, read as one line from 11,700 ft to the summits, said snow stops growing at the treeline, and the rule passed. The second model's check found the line was the wrong measure: depth goes on growing to about 12,000 to 12,600 ft in three of the five. On 11,700 to 12,500 ft, where the lifts' high terrain is, it changes by +22, -10, +20, -12 and -13% per 1,000 ft. One flight also held Highlands, which had been read before. So: not shown. The lead: live adds 29% per 1,000 ft at A-Basin, more than any of the five.
+- *Winter Park, lower mountain:* the town observer gets 0.69 of the resort's report (six winters), the live map says 0.71. A lead for the upper half: Berthoud Pass (11,313 ft) got only about 1.03 times the resort's snow by way of the town, where the map says 1.23. It failed its own check (the town's share of the Pass's water has grown 15 to 18% since the Pass's record ended in 1985), so nothing changes on it.
+- *Highlands:* Aspen's observer against the resort's report 0.57 (0.50 to 0.65), live 0.62. Close enough.
+- *Copper:* NASA says far steeper than the live 5% per 1,000 ft (44% on shaded slopes in April), but April melt makes low ground look thin, and the snow station couldn't be compared fairly with the report (the method's own error ran from 0.45 to 0.77). A lead, not a result.
+- *A-Basin below 11,700 ft:* stations off the hill say flatter than live, NASA says steeper.
+- *Alta/Snowbird and Steamboat:* right within 0.10 when checked Dec 26.
+
+**What it changes.** `pipeline/app_bands.json` carries Jackson's curve, and the storm maps' page draws it once Aybars says yes. On the Dec 26 storm (06z 12/25 runs, average 4.7" at the Bowl's stake) Jackson's Casper blues go from 2.9 to 3.3", Apres Vous from
+2.6 to 3.0", the Hobacks from 2.9 to 3.3" and Rendezvous Bowl from 5.1 to 4.7". No other mountain moves. No forecast, call or grade reads this.
+
+**Limits.** Jackson above Rendezvous Bowl isn't measured, so it is held flat. A second model (Sonnet 5.6) redid Jackson, the town comparisons, the five flights and the page's formula. Rule, scripts and readings: project files `new-snow-height/`; the resorts' daily reports it uses are private.
