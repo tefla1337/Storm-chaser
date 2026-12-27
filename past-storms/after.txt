@@ -1,0 +1,48 @@
+
+## CLN: 341 runs that showed a storm; 26.2 inches fell on average, 1.29 good days
+Snow, the ten as they are, no allowance for being ten: 341 runs, 7.44 against 7.43, +0.00 (+0%), 97.5% -0.44 to +0.45
+Good days, the same: 329 runs, 1.05 against 1.27, -0.22 (-17%), 97.5% -0.42 to -0.01
+Miss of the middle, inches: 341 runs, 10.55 against 10.62, -0.07 (-1%), 97.5% -0.78 to +0.59
+Snow, against storms that size within 30 days of the calendar date: 341 runs, 6.70 against 7.38, -0.68 (-9%), 97.5% -1.13 to -0.24
+Good days, against storms that size within 30 days of the calendar date: 329 runs, 0.93 against 1.23, -0.29 (-24%), 97.5% -0.50 to -0.10
+Snow, against storms that size as many cold and calm halves: 339 runs, 6.71 against 7.33, -0.62 (-8%), 97.5% -1.04 to -0.23
+Good days, against storms that size as many cold and calm halves: 327 runs, 0.91 against 1.01, -0.09 (-9%), 97.5% -0.20 to +0.02
+Snow, against storms that size within 1.5 C and 6 kt: 308 runs, 6.57 against 7.20, -0.63 (-9%), 97.5% -0.98 to -0.30
+Good days, against storms that size within 1.5 C and 6 kt: 297 runs, 0.94 against 0.99, -0.05 (-5%), 97.5% -0.18 to +0.08
+Snow, to 2018-19: 242 runs, 6.43 against 6.96, -0.53 (-8%), 97.5% -1.04 to -0.05
+Good days, to 2018-19: 231 runs, 0.96 against 1.24, -0.28 (-23%), 97.5% -0.48 to -0.08
+Snow, since 2020-21: 99 runs, 7.35 against 8.39, -1.04 (-12%), 97.5% -1.74 to -0.07
+Good days, since 2020-21: 98 runs, 0.86 against 1.30, -0.44 (-34%), 97.5% -0.88 to +0.07
+Matches averaged 0 to under 1 good days: 71 runs, 17 winters; two or more came 21%, none 58%; storms that size, two or more 41%
+Matches averaged 1 to under 2 good days: 208 runs, 21 winters; two or more came 44%, none 28%; storms that size, two or more 42%
+Matches averaged 2 to under 5 good days: 50 runs, 19 winters; two or more came 72%, none 14%; storms that size, two or more 43%
+Matches' middle -99 to -2 inches from that of storms that size: 66 runs; that size 24, matches 19, fell 22
+Matches' middle -2 to 2 inches from that of storms that size: 93 runs; that size 24, matches 24, fell 27
+Matches' middle 2 to 6 inches from that of storms that size: 112 runs; that size 24, matches 28, fell 27
+Matches' middle 6 to 99 inches from that of storms that size: 70 runs; that size 23, matches 31, fell 28
+0 to 2 of the ten under 8 inches: 309 runs, 21 winters; under 8 came 19 times (6%), storms that size 11%
+3 to 10 of the ten under 8 inches: 32 runs, 17 winters; under 8 came 11 times (34%), storms that size 15%
+
+## JHRV: 503 runs that showed a storm; 18.4 inches fell on average, 1.12 good days
+Snow, the ten as they are, no allowance for being ten: 503 runs, 5.28 against 5.30, -0.02 (-0%), 97.5% -0.27 to +0.24
+Good days, the same: 502 runs, 1.04 against 1.29, -0.25 (-19%), 97.5% -0.40 to -0.12
+Miss of the middle, inches: 503 runs, 7.32 against 7.56, -0.23 (-3%), 97.5% -0.63 to +0.16
+Snow, against storms that size within 30 days of the calendar date: 503 runs, 4.79 against 5.22, -0.43 (-8%), 97.5% -0.63 to -0.26
+Good days, against storms that size within 30 days of the calendar date: 502 runs, 0.92 against 1.27, -0.35 (-28%), 97.5% -0.49 to -0.23
+Snow, against storms that size as many cold and calm halves: 502 runs, 4.77 against 5.17, -0.40 (-8%), 97.5% -0.66 to -0.13
+Good days, against storms that size as many cold and calm halves: 501 runs, 0.92 against 1.08, -0.16 (-15%), 97.5% -0.33 to -0.02
+Snow, against storms that size within 1.5 C and 6 kt: 467 runs, 4.76 against 5.00, -0.24 (-5%), 97.5% -0.44 to -0.05
+Good days, against storms that size within 1.5 C and 6 kt: 466 runs, 0.94 against 1.02, -0.08 (-8%), 97.5% -0.16 to -0.00
+Snow, to 2018-19: 379 runs, 4.84 against 5.23, -0.40 (-8%), 97.5% -0.66 to -0.10
+Good days, to 2018-19: 379 runs, 0.90 against 1.22, -0.32 (-26%), 97.5% -0.47 to -0.18
+Snow, since 2020-21: 124 runs, 4.66 against 5.40, -0.74 (-14%), 97.5% -1.31 to -0.27
+Good days, since 2020-21: 123 runs, 0.99 against 1.46, -0.47 (-32%), 97.5% -0.87 to -0.21
+Matches averaged 0 to under 1 good days: 194 runs, 20 winters; two or more came 16%, none 58%; storms that size, two or more 31%
+Matches averaged 1 to under 2 good days: 257 runs, 21 winters; two or more came 42%, none 28%; storms that size, two or more 32%
+Matches averaged 2 to under 5 good days: 51 runs, 19 winters; two or more came 61%, none 12%; storms that size, two or more 34%
+Matches' middle -99 to -2 inches from that of storms that size: 104 runs; that size 16, matches 12, fell 14
+Matches' middle -2 to 2 inches from that of storms that size: 187 runs; that size 16, matches 16, fell 18
+Matches' middle 2 to 6 inches from that of storms that size: 147 runs; that size 16, matches 20, fell 20
+Matches' middle 6 to 99 inches from that of storms that size: 65 runs; that size 17, matches 25, fell 23
+0 to 2 of the ten under 5 inches: 486 runs, 21 winters; under 5 came 27 times (6%), storms that size 7%
+3 to 10 of the ten under 5 inches: 17 runs, 12 winters; under 5 came 1 times (6%), storms that size 12%

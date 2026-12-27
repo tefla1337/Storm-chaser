@@ -1,0 +1,6 @@
+# Past storms that looked like this one (PLAN section 60)
+Code: `research/past_storms.py` on `main`. Findings: `research/backtest.md`, "Do past storms that looked like this one say how it will go?".
+- `runs.npz`: 1,469 runs of NOAA's five-member American ensemble (00z, every other day, 21 winters), cut down to what the look needs at Alta and Jackson and rounded. Made by `pack`; the unrounded runs come back with `pull` (hours). Rounding moves a storm or two in or out of a size group.
+- `score.md`: the one read, on the unrounded runs. Again: `past_storms.py score past-storms . --reviewed` (about 15 minutes).
+- `after.py`, `after.txt`: what was asked after the reading. `python3 after.py REPO/research past-storms .`, seconds.
+- `new-year/like.json`: the page's list for 00z 12/27/2026 (mornings Dec 31 to Jan 3), made by `like`; the actual 500 mb maps (dam) were added by `actual_maps.py`, a one-off with its paths written in. The snow is the Collins stake and Rendezvous Bowl, already on this branch.
