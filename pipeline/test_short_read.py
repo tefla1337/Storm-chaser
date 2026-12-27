@@ -132,6 +132,7 @@ def test_since_the_last_update():
         commit(root, at(11), "Storm maps", **{"live/updates/a.json": "{ }"})
         commit(root, at(20), "Later", **{"DECISIONS.md": "later"})
         commit(root, at(24), "Early check 2026-12-26", **{"live/updates/b.json": "{}"})
+        commit(root, at(25), "Update 2026-12-26 short, 12:20", **{"live/updates/c.json": "{}"})
         assert sr.file_before("DECISIONS.md", root) == "read"
         shallow = pathlib.Path(d, "shallow")
         subprocess.run(["git", "clone", "-q", "--depth", "1", root.as_uri(), str(shallow)], check=True)
@@ -247,6 +248,14 @@ def test_discussions_broken():
         assert code == 1 and WHOLE.rstrip() in said and "NO REFS" in said and "ref: not known" in said, said
 
 
+def test_all_offices_failing():
+    """With the branch unreadable too, nothing was printed, so nothing is called good."""
+    said, code = ask({}, pils=("AFDSLC", "AFDRIW"), index=None)
+    assert code == 1 and said.startswith("FAILED: AFDSLC AFDRIW.") and "NO REFS" in said and "texts above" not in said, said
+    said, code = ask({"https://iem AFDSLC": wire(WHOLE)}, pils=("AFDSLC", "AFDRIW"), index=None)
+    assert code == 1 and "The texts above are good" in said, said
+
+
 def test_one_office_failing():
     """The others are printed; the failed one is named first and last, with what to do."""
     riw = product("261900", pil="AFDRIW")
@@ -328,6 +337,16 @@ def test_log_says_when_the_call_changed():
     assert "by: ## Correction (Dec 22): SKIP" in "\n".join(sr.log(title + first + up(21, "WATCH unchanged") + "## Correction (Dec 22): SKIP\nx\n", "f"))
     said = "\n".join(sr.log(title + first + "".join(up(n, "WATCH low unchanged") for n in (21, 22, 23)), "f"))
     assert said.startswith("The call has not changed") and "Words of 21." not in said, said
+
+
+def test_log_no_go_is_no_change():
+    up = lambda n, words: f"## Update Dec {n} ({words})\nWords of {n}.\n\n"  # noqa: E731
+    says = lambda title, *words: "\n".join(sr.log(f"# A storm ({title})\n\n## System call\nx\n\n" + "".join(up(21 + i, w) for i, w in enumerate(words)), "f"))  # noqa: E731
+    assert says("WATCH", "WATCH unchanged; no GO", "WATCH unchanged").startswith("The call has not changed")
+    # and a real change still shows
+    for title, *words in (("GO", "WATCH unchanged; no GO"), ("WATCH", "WATCH to SKIP; no GO"), ("GO", "WATCH; no GO"), ("WATCH", "no GO"),
+                          ("WATCH", "WATCH unchanged; no GO", "GO"), ("WATCH", "WATCH to GO, dates unchanged"), ("SKIP", "WATCH unchanged; no GO")):
+        assert says(title, *words).startswith("THE CALL CHANGED"), (title, words)
 
 
 def test_log_never_hides_the_current_call():

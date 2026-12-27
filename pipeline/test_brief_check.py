@@ -312,6 +312,10 @@ def test_what_is_left_of_a_storm_is_asked_of_the_updates_with_reports():
             assert dropped(Q, grew) == [] and len(dropped(QMID, grew, mid=True)) == 1
             assert len(dropped(Q, grew, row(27, 30, 3, "pm@17:20").replace("JHRV", "STORM"))) == 1
             assert dropped(QMID, grew, row(28, 29, 5, "mid@10:44"), mid=True) == []
+            # it grew today: the added morning's row goes above the longer one (SCAN.md, "The rest of a falling storm")
+            own, longer = row(28, 30, 3, "mid@10:44"), row(28, 29, 8, "mid@10:44")
+            says = lambda *rows: nobrief({**QMID, F: QMID[F] + row(25, 27, 14, "am@04:50", 29) + "".join(rows)}, mid=True)  # noqa: E731
+            assert says(own, longer) == [] and len(says(longer, own)) == 1
 
 
 def test_owed_number():

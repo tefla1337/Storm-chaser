@@ -13,7 +13,7 @@ fetches the generated branches it reads (never FETCH_HEAD, which other steps rea
 Git Bash on Windows: needs only Python and git; prints UTF-8.
 
 decisions   The two newest dates whole. Then lines under older dates that were added or changed since the last written update read the file: compared with the file as it
-            stood UPDATE_TAKES before that update's commit ("Update YYYY-MM-DD ...", not an early check), since a line can land while an update is being written.
+            stood UPDATE_TAKES before that update's commit (MAIN_UPDATE: not a short update's, not an early check's), since a line can land while an update is being written.
             Then every older line with no home an update reads: no "→" at all; or none of the files after it is one an update reads (READS) and still holds the section the line
             names, while the line speaks of briefs, updates, trips, chases, ski plans or a call (ABOUT). Lines struck through whole are left out.
             A line that says it "replaces" or "supersedes" something (REPLACES) is printed whatever its home: the file marks that a line replaces another, not always which one, so
@@ -48,6 +48,7 @@ sys.path.insert(0, str(HERE))
 import fetch_experts as fe  # noqa: E402
 
 ROOT = HERE.parent
+MAIN_UPDATE = "^Update 20[0-9-]+ (overnight|morning|afternoon)$"     # the whole subject (SCAN.md Write step 7)
 UPDATE_TAKES = 2 * 3600     # seconds; an update's own wait and writing take under 2 h
 READS = re.compile(r"pipeline/(SCAN|SCAN-EARLY|RARITY)\.md|playbook/(decide|method|patterns|model-trust|chase-rules)\.md|playbook/sites/.+\.md|live/season-.+\.md|ROADMAP\.md")
 ABOUT = re.compile(r"\b((?i:briefs?|updates?|trips?|chases?|ski plans?)|GO|WATCH|SKIP)\b")
@@ -57,6 +58,7 @@ RESORTS = {"CLN": "Alta", "JHRV": "Jackson Hole", "GTFM": "Grand Targhee", "STOR
            "CO070": "Copper Mountain", "SMASS": "Aspen Snowmass"}
 LIMITS = {"git": 40, "web": 25}   # seconds: one branch fetch; one round of web reads, all asked at once. Discussions: 40 + 25 (IEM) + 25 (NWS)
 CALL = re.compile(r"\b(GO|WATCH|SKIP)\b")
+NOT_ONE = re.compile(r"\bno (GO|WATCH|SKIP)\b")
 CHANGE = re.compile(r"## Correction\b", re.I)
 ENTRY = re.compile(r"## ((Morning |Afternoon |Overnight |Evening )?update|Morning of)\b", re.I)
 MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
@@ -196,7 +198,7 @@ def file_before(path, root=None):
                 break
             since = dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=back)
             git("fetch", "-q", "--no-write-fetch-head", f"--shallow-since={since:%Y-%m-%d}", "origin", "main", root=root)
-        up = (git("log", "-1", "--grep=^Update 20", "--format=%H %ct", "HEAD", "--", "live/updates", root=root) or "").split()
+        up = (git("log", "-1", "-E", f"--grep={MAIN_UPDATE}", "--format=%H %ct", "HEAD", "--", "live/updates", root=root) or "").split()
         old = up and (git("rev-list", "-1", "--first-parent", f"--before={int(up[1]) - UPDATE_TAKES}", up[0], root=root) or "").strip()
         text = old and git("show", f"{old}:{path}", root=root)
         if text:
@@ -345,7 +347,8 @@ def discussions(pils, cfg, now, get, index, show, refs_only=False):
     if left:
         out.append("LEFT OUT: " + ("the texts; " if refs_only else "") + f"older issuances of the last three ({', '.join(left)}). All are on the `experts` branch.")
     if not branch:
-        out.append("NO REFS: the `experts` branch could not be read, or nws/index.csv there changed its columns. The texts above are good; for the refs run this once more with --refs.")
+        out.append("NO REFS: the `experts` branch could not be read, or nws/index.csv there changed its columns."
+                   + (" The texts above are good; for the refs run this once more with --refs." if left else ""))
     if failed:
         names = " ".join(p for p, _ in failed)
         out.insert(0, f"FAILED: {names}. The other {len(pils) - len(failed)} of {len(pils)} are below; what to do is in the last lines.")
@@ -368,12 +371,19 @@ def heading(part):
     return part.split("\n", 1)[0].strip()
 
 
+def calls(head):
+    """The calls a heading names. In one that says "unchanged", "no GO" names none, unless it is all there is: "(WATCH unchanged; no GO)" is WATCH.
+    It can't hide a change: the word dropped still counts where the call before was that word, since then the rest differs from it."""
+    words = set(CALL.findall(head))
+    return "unchanged" in head.lower() and set(CALL.findall(NOT_ONE.sub("", head))) or words
+
+
 def the_call(parts, named, gone):
     """The first lines of a log's print: the call as the headings give it, and whether it changed after the log was opened. Headings are quoted, never read into a call of our own."""
     title = re.search(r"(?m)^# .*", parts[0])[0].strip()
     said, steps, before = set(CALL.findall(title)), [], 0
     for i in named:
-        words, same = set(CALL.findall(heading(parts[i]))), "unchanged" in heading(parts[i]).lower()
+        words, same = calls(heading(parts[i])), "unchanged" in heading(parts[i]).lower()
         if said and words != said and not (same and words < said):       # "WATCH to SKIP", then "SKIP unchanged": one change
             maybe = [j for j in range(before + 1, i + 1) if (ENTRY.match(parts[j]) or j == i) and "unchanged" not in heading(parts[j]).lower()]
             steps += [f"  by: {heading(parts[i])}"]
