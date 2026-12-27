@@ -40,7 +40,8 @@ const ATLAS = (() => {
     dragged = -1e9;
   const HERE = () => window.MAPS_HERE || GROUNDS.map((p) => p.key), // a private copy holds only some mountains
     baked = () => SKIDAY?.[S.p.slug]?.days || {},
-    days = () => Object.keys(baked()).filter((d) => d >= D.today).sort(),
+    today1 = () => (mtHour(D.made) < 14 ? D.today : plus(D.today, 1)), // from 2 pm today's skiing is behind us, and the first plan is tomorrow's
+    days = () => Object.keys(baked()).filter((d) => d >= today1()).sort(),
     full = (d) => day(d).toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" }),
     now = () => (plan?.day === S.d && plan.of === S.p.map ? plan : live && S.levels.length ? null : baked()[S.d]),
     order = (q) => frame?.contentWindow?.postMessage({ stage: q }, "*"),
@@ -79,8 +80,10 @@ const ATLAS = (() => {
       ${p ? `<h2>${esc(title(p))}</h2><p>${esc(p.say)}</p>${p.shut?.length ? `<p class="a-shut"><b>Left out, closed on ${p.list === D.today ? "today's" : `${day(p.list).toLocaleDateString("en-US", { weekday: "long" })}'s`} list:</b> ${listed(p.shut.map((a) => ({ i: a.i, n: a.n.split(/, |: /)[0] })).filter((a, i, L) => L.findIndex((b) => b.n === a.n) === i).map((a) => (STILL() ? esc(a.n) : `<button class="lk" data-area="${a.i}">${esc(a.n)}</button>`)))}.</p>` : ""}${hours(p)}
       ${p.first ? `<div class="grp"><h3><i class="t"></i>First, while the light is flat</h3><p>${areaBtn(p.first)}<small>${p.first.mark ? `${esc(cap(p.first.mark))}. ` : ""}Trees to see by, ${esc(p.first.until)}.</small></p></div>` : ""}
       ${p.groups.map(group).join("")}
-      ${p.care ? `<p class="small">${esc(p.care)}</p>` : ""}${levels(p)}<p class="small">${esc(weather(p))} From one hourly model.</p><p class="small">The plan knows wind, sun and trees. It hasn't been compared with a day on the hill yet.</p>` : "<p>Working it out.</p>"}`;
+      ${wait(p)}${p.care ? `<p class="small">${esc(p.care)}</p>` : ""}${levels(p)}<p class="small">${esc(weather(p))} From one hourly model.</p><p class="small">The plan knows wind, sun and trees. It hasn't been compared with a day on the hill yet.</p>` : "<p>Working it out.</p>"}`;
   }
+  /* Where to be until Sierra opens, at Copper only: Aybars checked the times there (Dec 27 2026, thread "Plan where to wait for openings"), nobody has anywhere else. It names no order of its own */
+  const wait = (p) => (S.p.slug === "copper" && ([p.first, ...p.groups.flatMap((q) => q.areas)].some((a) => a?.hope && /Sierra/.test(a.n)) || line(S.p.site).find((x) => x.d === p.day)?.v >= 6) ? `<div class="grp"><h3>If Sierra opens late</h3><p>Lap Timberline: from its top you're about 2 minutes from Sierra's line. Flyer's Soup Shack is as close if you'd rather sit. Resolution, Storm King and Super Bee put you 13 minutes or more away, so go there only if Sierra is done for the day.</p></div>` : "");
   /* What is true of every area in a group is said once, under its name */
   function group(q, i) {
     const L = q.areas.map((a) => a.why.split(/(?<=\.) /)),
@@ -349,7 +352,7 @@ const ATLAS = (() => {
 
   /* ---- what other pages show: words and a picture, no map loaded ---- */
   const places = (site) => GROUNDS.filter((p) => p.site === site),
-    first = (p) => Object.entries(SKIDAY?.[p.slug]?.days || {}).filter(([d]) => d >= D.today).sort()[0];
+    first = (p) => Object.entries(SKIDAY?.[p.slug]?.days || {}).filter(([d]) => d >= today1()).sort()[0];
   function teaser(site) {
     const P = places(site).map((p) => [p, first(p)]).filter(([, x]) => x);
     if (!P.length) return `<section class="band panel"><h2>Where to ski</h2><p>The plan for a day on the hill follows the hourly forecast, so it comes a day or two ahead.</p></section>`;
@@ -364,12 +367,12 @@ const ATLAS = (() => {
     const E = (x) => Math.min(1.6, Math.max(0.4, 1 + (F.g * (x - F.ref)) / 1000)),
       at = (x) => Math.round((inches * E(x)) / E(F.stake)),
       [lo, hi] = [at(F.base), at(F.top)];
-    return `<p class="a-ht">Our ${g(inches)}" for ${esc(dates)} is at the stake, ${ft(F.stake)} ft. Going by how much more ${esc(p.name)} usually gets higher up, look for about <b>${lo}"</b> at the bottom (${ft(F.base)} ft) and <b>${hi}"</b> at the top (${ft(F.top)} ft).</p>`;
+    return `<p class="a-ht">Our ${g(inches)}" for ${esc(dates)} is at ${site === "SMASS" ? "Snowmass's" : "the"} stake, ${ft(F.stake)} ft. Going by how much more ${esc(p.name)} usually gets higher up, look for about <b>${lo}"</b> at the bottom (${ft(F.base)} ft)${F.stake > F.top - 200 ? "; the stake is about as high as the lifts go" : ` and <b>${hi}"</b> at the top (${ft(F.top)} ft)`}.</p>`;
   }
   /* The way in: straight to the day's plan when there is one (for a trip, one that falls inside it), else the bare ground */
   function doors(site, name, from = "", last = "9") {
     const p = places(site)[0],
-      d = Object.keys(SKIDAY?.[p.slug]?.days || {}).filter((d) => d >= D.today && d >= from && d <= last).sort()[0],
+      d = Object.keys(SKIDAY?.[p.slug]?.days || {}).filter((d) => d >= today1() && d >= from && d <= last).sort()[0],
       plan = d && `<a class="btn" href="#map-${p.slug}${d === first(p)[0] ? "" : `-${d}`}">Where to ski ${day(d).toLocaleDateString("en-US", { weekday: "long" })}</a>`,
       scout = STILL() ? (places(site).some((p) => KNOWN?.[p.key]) && !name ? `<a class="btn" href="#map-${p.slug}-scout">Jumps and cliffs</a>` : "") : `<a class="btn" href="#map-${p.slug}-scout">${name ? `Look over the ground at ${esc(name)}` : "Scout in 3D"}</a>`;
     return name ? plan || scout : (plan || "") + scout;

@@ -2,7 +2,7 @@
 
 An artifact holds 512 files and 256 MB, and the maps' frames for five runs are over a thousand. So frames go twenty to a file, as text, and a few lines in front of
 the page's scripts hand them out again when maps.js asks for a picture. The newest long run's storm track, which the page opens on, goes eight to a file so
-the first ones come quickly. With --newest only the newest long and short run go in, which leaves room for the 3D maps. The live site needs none of this."""
+the first ones come quickly. With --newest only the newest long and short run go in (and two long ones of total snow, to compare), which leaves room for the 3D maps. The live site needs none of this."""
 import json
 import pathlib
 import re
@@ -33,6 +33,9 @@ if "--newest" in sys.argv:
     for k in ("flow", "ai", "track", "total", "snow"):
         runs[k] = runs[k][:1]
     runs["short"] = {k: v[:1] for k, v in runs["short"].items()}
+    # total snow is the exception: two long runs, or Explore's Compare two runs has nothing to compare, and no short one to make room
+    runs["total"] = json.loads((site / "data" / "runs.json").read_text())["total"][:2]
+    runs["short"]["total"] = []
     # the newest run of each kind by itself: just after a run lands the track has it hours before the total snow does
     kept = {k: {re.sub(r"\D", "", t)[:10] for t in runs[k] + runs["short"].get(k, [])} for k in ("track", "total")}
     kept["runs"] = kept["track"] | {re.sub(r"\D", "", t)[:10] for k in ("flow", "ai") for t in runs[k]}
@@ -63,6 +66,8 @@ for kind in ("track", "total"):
             pack(f"{'sum' if kind == 'total' else kind}-{run}{'-full' if full else ''}-{i // each}", fs[i : i + each])
 for d in sorted((site / "data" / "runs").iterdir()):
     if kept and d.name not in kept["runs"]:
+        if d.name in kept["total"]:
+            pack(f"run-{d.name}-total", [d / "total.json"])
         continue
     for name, fs in ((f"run-{d.name}-track", [d / "track.json"] if not kept or d.name in kept["track"] else []), (f"run-{d.name}", [f for f in sorted(d.iterdir()) if f.name != "track.json"])):
         fs = [f for f in fs if f.exists()]

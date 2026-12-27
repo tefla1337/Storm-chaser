@@ -26,7 +26,7 @@ const [OUT, ...only] = process.argv.slice(2),
     p.on("console", (e) => e.type() === "error" && !/Failed to load/.test(e.text()) && console.log(slug, e.text().slice(0, 300)));
     await p.goto(AT + "blank");
     const says = await p.evaluate(
-      ([m, at]) =>
+      ([m, at, from]) =>
         new Promise((done, no) => {
           const got = {};
           let todo = null;
@@ -39,7 +39,7 @@ const [OUT, ...only] = process.argv.slice(2),
             f.contentWindow.STILL?.on && f.contentWindow.STILL.set(0); // the slow average of a view held still: here it would keep an early picture, without its trees
             if (!q.plan.days.length) return done(got);
             got[q.plan.day] = q.plan;
-            todo ??= q.plan.days.slice();
+            todo ??= q.plan.days.filter((d) => d >= from).concat(q.plan.days).filter((d, i, a) => a.indexOf(d) === i); // the picture is of the first
             const next = todo.find((d) => !got[d]);
             if (next) return ask({ day: next });
             if (q.plan.day !== todo[0]) ask({ day: todo[0] });
@@ -48,7 +48,7 @@ const [OUT, ...only] = process.argv.slice(2),
           f.src = `/maps/stage.html?${new URLSearchParams({ m, show: "snow", at })}`;
           setTimeout(() => no(Error(`${m}: no plan in 3 minutes`)), 180000);
         }),
-      [m, Date.parse(app.made) + 6e4],
+      [m, Date.parse(app.made) + 6e4, new Date(Date.parse(app.made) + 3 * 36e5).toISOString().slice(0, 10)], // from 2 pm the first day worth a picture is tomorrow
     );
     await p.waitForFunction(() => document.getElementById("f").contentWindow.TREES.shown > 0, null, { polling: 1000, timeout: 180000 }); // the trees come last, and a picture without them looks right enough to miss
     for (let calm = 0; calm < 3; calm = busy ? 0 : calm + 1) await p.waitForTimeout(1000); // the trees' own pictures and the finer ground

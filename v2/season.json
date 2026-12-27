@@ -130,6 +130,70 @@
    }
   },
   {
+   "site": "JHRV",
+   "first": "2026-12-25",
+   "last": "2026-12-27",
+   "calls": [
+    {
+     "day": "2026-12-19",
+     "ml": 9.0,
+     "lo": 3.0,
+     "hi": 18.0,
+     "nbm": 11.3
+    },
+    {
+     "day": "2026-12-20",
+     "ml": 12.0,
+     "lo": 5.0,
+     "hi": 24.0,
+     "nbm": 12.5,
+     "nws": 9.5
+    },
+    {
+     "day": "2026-12-21",
+     "ml": 12.0,
+     "lo": 5.0,
+     "hi": 22.0,
+     "nbm": 11.5,
+     "nws": 5.0
+    },
+    {
+     "day": "2026-12-22",
+     "ml": 12.0,
+     "lo": 5.0,
+     "hi": 22.0,
+     "nbm": 11.8,
+     "nws": 6.4
+    },
+    {
+     "day": "2026-12-23",
+     "ml": 10.0,
+     "lo": 5.0,
+     "hi": 18.0,
+     "nbm": 10.1,
+     "nws": 3.9,
+     "euro": 7.4,
+     "amer": 14.6
+    },
+    {
+     "day": "2026-12-24",
+     "ml": 10.0,
+     "lo": 5.0,
+     "hi": 17.0,
+     "nbm": 11.0,
+     "nws": 5.9,
+     "euro": 8.5,
+     "amer": 14.2
+    }
+   ],
+   "got": 18.0,
+   "days": {
+    "2026-12-25": 2.0,
+    "2026-12-26": 12.0,
+    "2026-12-27": 4.0
+   }
+  },
+  {
    "site": "STORM",
    "first": "2026-12-16",
    "last": "2026-12-16",
@@ -307,6 +371,54 @@
    "days": {
     "2026-12-22": 6.0,
     "2026-12-23": 3.0
+   }
+  },
+  {
+   "site": "CABTP",
+   "first": "2026-12-26",
+   "last": "2026-12-27",
+   "calls": [
+    {
+     "day": "2026-12-22",
+     "ml": 2.0,
+     "lo": 1.0,
+     "hi": 6.0,
+     "nbm": 1.2,
+     "nws": 1.6
+    },
+    {
+     "day": "2026-12-23",
+     "ml": 2.0,
+     "lo": 1.0,
+     "hi": 6.0,
+     "nbm": 0.9,
+     "nws": 0.4,
+     "euro": 2.0,
+     "amer": 1.7
+    },
+    {
+     "day": "2026-12-24",
+     "ml": 1.5,
+     "lo": 0.5,
+     "hi": 5.0,
+     "nbm": 0.9,
+     "nws": 1.3,
+     "euro": 1.6,
+     "amer": 1.0
+    },
+    {
+     "day": "2026-12-25",
+     "ml": 1.0,
+     "lo": 0.0,
+     "hi": 3.0,
+     "nbm": 0.5,
+     "nws": 1.2
+    }
+   ],
+   "got": 3.0,
+   "days": {
+    "2026-12-26": 2.0,
+    "2026-12-27": 1.0
    }
   },
   {
@@ -587,7 +699,8 @@
    "2026-12-23": 3.0,
    "2026-12-24": 0.0,
    "2026-12-25": 2.0,
-   "2026-12-26": 12.0
+   "2026-12-26": 12.0,
+   "2026-12-27": 4.0
   },
   "STORM": {
    "2026-12-14": 4.0,
@@ -602,7 +715,8 @@
    "2026-12-23": 3.0,
    "2026-12-24": 1.5,
    "2026-12-25": 0.0,
-   "2026-12-26": 3.0
+   "2026-12-26": 3.0,
+   "2026-12-27": 1.0
   },
   "CLN": {
    "2026-12-15": 1.0,
@@ -616,7 +730,8 @@
    "2026-12-23": 12.0,
    "2026-12-24": 1.0,
    "2026-12-25": 0.0,
-   "2026-12-26": 4.0
+   "2026-12-26": 4.0,
+   "2026-12-27": 2.0
   },
   "CABTP": {
    "2026-12-15": 6.0,
@@ -630,7 +745,8 @@
    "2026-12-23": 3.0,
    "2026-12-24": 1.0,
    "2026-12-25": 0.0,
-   "2026-12-26": 2.0
+   "2026-12-26": 2.0,
+   "2026-12-27": 1.0
   },
   "SCEC2": {
    "2026-12-15": 5.0,
@@ -644,7 +760,8 @@
    "2026-12-23": 1.0,
    "2026-12-24": 1.0,
    "2026-12-25": 1.0,
-   "2026-12-26": 1.0
+   "2026-12-26": 1.0,
+   "2026-12-27": 0.0
   },
   "CO070": {
    "2026-12-15": 2.0,
@@ -658,7 +775,8 @@
    "2026-12-23": 2.0,
    "2026-12-24": 1.0,
    "2026-12-25": 0.0,
-   "2026-12-26": 2.0
+   "2026-12-26": 2.0,
+   "2026-12-27": 0.0
   },
   "SMASS": {
    "2026-12-15": 0.0,
@@ -672,7 +790,8 @@
    "2026-12-23": 1.0,
    "2026-12-24": 1.0,
    "2026-12-25": 0.0,
-   "2026-12-26": 3.0
+   "2026-12-26": 3.0,
+   "2026-12-27": 0.0
   }
  },
  "highlands": {
@@ -688,10 +807,11 @@
    "2026-12-23": 1.0,
    "2026-12-24": 1.0,
    "2026-12-25": 0.0,
-   "2026-12-26": 2.0
+   "2026-12-26": 2.0,
+   "2026-12-27": 0.0
   },
-  "base": 39.0,
-  "open": 90.0
+  "base": 40.0,
+  "open": 92.0
  },
  "skied": [
   {
@@ -699,28 +819,35 @@
    "did": "skied",
    "where": "CO070",
    "worth": "4",
-   "note": "4 for early season; 3 overall; 4-5in in most spots and ~7in where runs had been closed Monday; very cold; light wind; moderate crowds; left at noon"
+   "note": "4-5in in most spots and ~7in where runs had been closed Monday; very cold; light wind; moderate crowds; left at noon"
   },
   {
    "day": "2026-12-25",
    "did": "skied",
    "where": "CABTP",
    "worth": "",
-   "note": "Mary Jane side about 9 am to 1 pm (laps on Super Gauge and Sunnyside); 'really great'; very sunny until clouds and upper-mountain flurries near 1 pm; low 20s F and felt like the forecast; open terrain fairly soft and not too scratchy; worth not given yet"
+   "note": "'really great'; very sunny until clouds and upper-mountain flurries near 1 pm; low 20s F and felt like the forecast; open terrain fairly soft and not too scratchy"
   },
   {
    "day": "2026-12-22",
    "did": "skied",
    "where": "CO070",
    "worth": "3",
-   "note": "his final score, set beside the Dec 25 Winter Park day (4); was 4, 'for early season; 3 overall'; 4-5in in most spots and ~7in where runs had been closed Monday; very cold; light wind; moderate crowds; left at noon"
+   "note": "4-5in in most spots and ~7in where runs had been closed Monday; very cold; light wind; moderate crowds; left at noon"
   },
   {
    "day": "2026-12-25",
    "did": "skied",
    "where": "CABTP",
    "worth": "4",
-   "note": "Mary Jane side about 9 am to 1 pm (laps on Super Gauge and Sunnyside); 'really great'; very sunny until clouds and upper-mountain flurries near 1 pm; low 20s F and felt like the forecast; open terrain fairly soft and not too scratchy; his final score; better than Copper on Dec 22 (3)"
+   "note": "'really great'; very sunny until clouds and upper-mountain flurries near 1 pm; low 20s F and felt like the forecast; open terrain fairly soft and not too scratchy"
+  },
+  {
+   "day": "2026-12-27",
+   "did": "skied",
+   "where": "SCEC2",
+   "worth": "",
+   "note": "'okay to good'; fairly dry chalky snow with no fresh; thin cover; a few poorer spots on groomers; temps as forecast; wind low; high thin cloud; 9:30 am flat light in shade on the Lenawee groomer; much better in direct sun on Pali's West Wall side; little terrain open and no holds"
   }
  ]
 }

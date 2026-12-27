@@ -52,7 +52,7 @@ footer { background: #17393d; }
   body { padding-bottom: calc(66px + env(safe-area-inset-bottom, 0px)); }
   header { position: static; border: 0; }
   header .bar { height: 46px; justify-content: space-between; gap: 12px; }
-  #nav { position: fixed; z-index: 30; inset: auto 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; background: var(--bg); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom, 0); }
+  #nav { position: fixed; z-index: 30; inset: auto 0 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; background: var(--bg); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom, 0); }
   #nav a { display: grid; justify-items: center; gap: 3px; font-size: 14px; padding: 8px 0 7px; border: 0; border-top: 3px solid transparent; }
   .band.hero2 { padding-top: 6px; }
 }
@@ -268,7 +268,7 @@ select { font: 600 17px/1.2 var(--face); color: inherit; background: var(--bg); 
 .winters { border-top: 3px solid var(--ink); margin-top: 34px; padding-top: 14px; }
 .winters > h3 { font-size: 25px; font-weight: 700; }
 .winters > p { max-width: 68ch; }
-.wt { display: grid; grid-template-columns: 116px minmax(0, 1fr); margin: 16px 0 12px; }
+.wt { display: grid; column-gap: 12px; grid-template-columns: 108px minmax(0, 1fr); margin: 16px 0 12px; }
 .wm { position: relative; height: 24px; margin-right: 16px; }
 .wm span { position: absolute; font-size: 14px; color: var(--dim); }
 .wy { display: flex; justify-content: space-between; align-items: center; gap: 6px; padding-right: 14px; border-top: 1px solid var(--line); }
@@ -285,7 +285,7 @@ select { font: 600 17px/1.2 var(--face); color: inherit; background: var(--bg); 
   .trip { grid-template-columns: 62px repeat(var(--n), minmax(0, 1fr)); gap: 3px; }
   .trip .l { font-size: 13px; }
   .trip .q { font-size: 13px; }
-  .wt { grid-template-columns: 96px minmax(0, 1fr); }
+  .wt { grid-template-columns: 90px minmax(0, 1fr); }
   .wy { padding-right: 8px; }
   .wy b { font-size: 15px; }
   .wy small { font-size: 13px; }
@@ -421,8 +421,6 @@ select { font: 600 17px/1.2 var(--face); color: inherit; background: var(--bg); 
 }
 @media (max-width: 760px) {
   .walk .leg { grid-template-columns: minmax(0, 1fr); gap: 16px; }
-  .leg .look { order: -1; }
-  .leg .look.figs { order: 0; }
 }
 .steps a[aria-current] { border-bottom: 0; }
 nav.steps { border: 0; padding: 0; }
@@ -889,3 +887,35 @@ button.farsay::after { content: ""; flex: none; width: 7px; height: 7px; margin-
   .farwhy { grid-column: 1 / -1; padding: 14px 14px 16px; }
   .farwhy > div { grid-template-columns: minmax(0, 1fr); }
 }
+/* found on the walk of every page, Dec 27 2026 */
+.cols > p:first-child, .cols > ul:first-child { margin-top: 0; }
+.cols p { margin: 0 0 14px; } /* a margin above would start the second column lower than the first */
+.feel + .row { margin-top: 14px; }
+.winters .mkey + .small { margin-top: 12px; }
+.kk { white-space: nowrap; }
+.look.figs { align-content: start; }
+.look.figs p { align-content: start; }
+.ski label > *, .ski fieldset { min-width: 0; margin-inline: 0; }
+.ski label:not(.chip) { min-width: 0; }
+.ski :is(input:not([type="radio"]), select, textarea) { box-sizing: border-box; margin: 0; }
+.ski fieldset { position: relative; padding-top: 24px; }
+.ski legend { position: absolute; top: 0; left: 0; padding: 0; white-space: nowrap; }
+@media (max-width: 819px) {
+  header .name { display: inline-flex; align-items: center; min-height: 44px; }
+  .chip, .updates .chip { min-height: 44px; }
+  .farover { position: relative; }
+  .farover .farsay::before { content: ""; position: absolute; inset: -8px 0 auto; height: 44px; }
+}
+.take.cols > p { margin: 0 0 14px; }
+.kk .k { margin-left: 0; }
+.kk { margin-right: 10px; }
+.sub .kk:first-child { margin-left: 8px; }
+@media (max-width: 819px) {
+  .far .trends th { white-space: normal; }
+  .far .boxes div { font-family: var(--face); }
+}
+
+.odd1 td b, .odd1 td span { white-space: nowrap; }
+.odd1 + .d { margin-top: 18px; }
+.odd1 { margin-bottom: 18px; }
+.block > h3 + .chips, .block > h3 + div { margin-top: 12px; }

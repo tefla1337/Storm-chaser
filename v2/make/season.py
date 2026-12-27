@@ -84,8 +84,10 @@ for c in SITES:
         calls = [{"day": d, "ml": float(r["snow_ml"]), "lo": float(r["snow_lo"]), "hi": float(r["snow_hi"]), **beside(c, d, g, r["note"], sum(x["issued"] == d for x in whole) > 1)} for d, r in sorted(by_day.items())]
         storms.append({"site": c, "first": g["first"], "last": g["last"], "calls": calls, "got": round(sum(got), 1), "days": dict(zip(days, got))})
 
+# what the page says of a ski day: how the snow, light and lifts were. Who was along and how the score was settled stay in the log
+ASIDE = re.compile(r"companion|friend|partner|\bwith (?:a|my|their)\b|score|not given|overall|better than|side about|^was \d|^\d for", re.I)
 skied = [
-    {"day": r["ski_from"], "did": r["did"], "where": r["where"], "worth": r["worth"], "note": r["note"]}
+    {"day": r["ski_from"], "did": r["did"], "where": r["where"], "worth": r["worth"], "note": "; ".join(x for x in r["note"].split("; ") if not ASIDE.search(x))}
     for r in rows("decisions")
     if r["kind"] == "did"
 ]
