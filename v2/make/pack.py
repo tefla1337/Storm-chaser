@@ -12,7 +12,7 @@ import sys
 HERE = pathlib.Path(__file__).resolve().parents[1]
 site, out = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
 EACH = 20
-SKIP = {"drive.json", "groomed.json", "light.json", "run-status.json", "wind.json"}  # the live app's road page and extras; bands.json and storm.json are for the 3D maps
+SKIP = {"drive.json", "groomed.json", "light.json", "run-status.json", "status.json", "wind.json"}  # the live app's road page and extras; bands.json and storm.json are for the 3D maps
 
 out.mkdir(parents=True)
 for f in HERE.iterdir():

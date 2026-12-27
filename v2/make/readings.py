@@ -1,7 +1,7 @@
 """One reading of what is open and of the light, for the forecast's pages and the maps alike: python3 v2/make/readings.py SITE/data MAPS
 
-What is open: groomed.json holds one reading a morning of each resort's own list (pipeline/app_runs.py); the newest goes into MAPS/data.json. On the live site the map's page reads
-maps/status.json instead, so only a saved copy needs this half. A run that the newest reading doesn't list keeps its older one.
+What is open: groomed.json holds one reading a morning of each resort's own list (pipeline/app_runs.py), and the live site's maps/status.json (again.sh saves it in SITE/data) the last one of
+the day; the newest goes into MAPS/data.json. On the live site the map's page reads status.json itself, so only a saved copy needs this half. A run that the newest reading doesn't list keeps its older one.
 
 The light: the days table goes by light.json (pipeline/app_light.py, checked against measured sunshine), the maps' day plan by the sun at a ridge-top point in storm.json, and the
 two could disagree for the same morning. Here light.json wins from 9 am to 3 pm: a flat hour in it is a flat hour in the plan. Going live, this belongs in the hourly build."""
@@ -23,14 +23,25 @@ def save(f, d):
 
 
 D = json.loads((maps / "data.json").read_text(encoding="utf-8"))
+live = json.loads((site / "status.json").read_text(encoding="utf-8")) if (site / "status.json").exists() else {}  # read all day, where groomed.json has the mornings
 for m, g in json.loads((site / "groomed.json").read_text(encoding="utf-8")).items():
-    if m not in D or not g["days"] or max(g["days"]) < D[m]["st"]["d"]:
+    if m not in D or not g["days"]:
         continue
     day = max(g["days"])
-    new = {n: c for n, c in zip(g["runs"], g["days"][day], strict=True) if c != "-"}
-    D[m]["st"] = {"d": day, "r": D[m]["st"]["r"] | new}
-    print(m, day, len(new), "runs")
+    got = [(D[m]["st"]["d"], D[m]["st"])]
+    got.append((day, {"r": {n: c for n, c in zip(g["runs"], g["days"][day], strict=True) if c != "-"}}))
+    if m in live:
+        got.append((live[m]["d"], live[m]))
+    st = {"r": {}}
+    for d, x in sorted(got, key=lambda q: q[0]):
+        st = st | x | {"d": d, "r": st["r"] | x["r"]}
+    # the last morning a run closed now was open, so wind or patrol can be told from a run that has not opened yet; the live status.json will carry this itself
+    seen = {n: d for d in sorted(g["days"]) for n, c in zip(g["runs"], g["days"][d], strict=True) if c in "gpoh"} | st.get("seen", {})
+    st["seen"] = {n: d for n, d in seen.items() if st["r"].get(n) == "c"}
+    D[m]["st"] = st
+    print(m, st["d"], len(st["r"]), "runs,", len(st["seen"]), "closed ones open lately")
 save(maps / "data.json", D)
+save(maps / "status.json", {m: x["st"] for m, x in D.items()})  # the page asks for this file too, and it would win
 
 S, light = (json.loads((site / f).read_text(encoding="utf-8")) for f in ("storm.json", "light.json"))
 for m, x in S["maps"].items():

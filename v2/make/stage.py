@@ -2,11 +2,19 @@
 
 The page itself isn't ours to change, so nothing is edited by hand here: this puts a few rules, sundate.js, measure.js, names.js and stage.js into a copy of its index.html. If a line it looks for has changed, it stops."""
 import pathlib
+import subprocess
 import sys
+import tempfile
 
 HERE = pathlib.Path(__file__).resolve().parent
 src, out = pathlib.Path(sys.argv[1]) / "index.html", pathlib.Path(sys.argv[2])
 h = src.read_text(encoding="utf-8")
+if "function opened(" not in h:
+    # which runs a plan leaves out, and which may be back: the storm maps' own rule and words (openlist.py, from "Check storm maps against real terrain"), put in here until they are live there.
+    # Then delete openlist.py and this block
+    with tempfile.TemporaryDirectory() as d:
+        subprocess.run([sys.executable, HERE / "openlist.py", src, d + "/i.html"], check=True)
+        h = pathlib.Path(d, "i.html").read_text(encoding="utf-8")
 
 
 def put(was, now, n=1):
@@ -42,18 +50,15 @@ put(".then(SPOT.arrived)", "")
 put("px(b.c,200)", "px(b.c.map((v,i)=>v*.55+[150,195,255][i]*.45|0),120)")
 put("edge=px([20,40,60],150)", "edge=px([20,40,60],60)")
 put("const RAMP=[[0,'#fff6c8'],[1,'#d5ea94'],[2,'#86d29a'],[3,'#40c4c6'],[4,'#3d9fec'],[5,'#2f64d8'],[6,'#4b37b4'],[8,'#7f249e'],[11,'#b8187e'],[15,'#dc2f4f'],[22,'#ff8a3c']]", "const RAMP=[[0,'#f3f9fd'],[2,'#c5e1f6'],[4.5,'#84c1f0'],[8,'#3a8ae0'],[12,'#1d2f86'],[17,'#861a9c'],[22,'#ff5a92']]")
-# the plan is only for what the resort has open: closed runs are left out of an area, and an area with nothing open is left out of the plan (stage.js says which)
-put("const k=picked(R),top=", "if(shut(R,a))return null;const k=picked(R),top=")
-put("all=a.r.map(n=>rows(R).get(n)).filter(Boolean),q=", "all0=a.r.map(n=>rows(R).get(n)).filter(Boolean),all=all0.filter(r=>R.st?.r[r[0]]!='c'),q=")
-put("if(q.length==all.length)return{...a,q};", "if(q.length==all0.length)return{...a,q};")
-# an area is named by what's open in it: "Corbet's, Tensleep Bowl" is Tensleep Bowl while Corbet's is closed. With every run it is named for closed, it is left out, even if another run in it is open
-put("nm:short(a.n),", "nm:openName(R,{n:a.n,r:b.r})[0],part:part(R,b),")
+# closed areas get no pin, and no group of their own: the page names them under the plan (stage.js)
+put("C.forEach(a=>n[a.i]='×')", "")
 # where under half of an area is open, its line says so, and the plan's sentence goes to a fuller one of the same kind if there is one
+put("nm:short(a.n)}", "nm:short(a.n),part:a.hope?null:part(R,b)}")
+put("function through(R,a,up){", "const part=(R,a)=>{const on=a.r.filter(n=>R.st?.r[n]),op=on.filter(n=>R.st.r[n]!='c');return op.length*2<on.length?[op.length,on.length]:null};\nfunction through(R,a,up){")
 put("sunUp(a,b)):y==2?(k?sunUp:dn):k==3?sunUp:sunUp));", "sunUp(a,b)):y==2?(k?sunUp:dn):k==3?sunUp:sunUp));G.forEach(g=>g.sort((a,b)=>!!a.part-!!b.part));")
 put(".filter(a=>a!=A).sort((a,b)=>Math.hypot(", ".filter(a=>a!=A).sort((a,b)=>!!a.part-!!b.part||Math.hypot(")
 put(".sort((a,b)=>windy?b.v-a.v:b.f-a.f)[0],tr=", ".sort((a,b)=>!!a.part-!!b.part||(windy?b.v-a.v:b.f-a.f))[0],tr=")
 put("const t=short(a.n),W=t.length*7.3", "const t=a.nm||short(a.n),W=t.length*7.3")
-put("function through(R,a){", "function openName(R,a,all){const n=short(a.n),k=n.indexOf(': ')+1,P=n.slice(k&&k+1).split(', '),f=s=>s.toLowerCase().replace(/[^a-z0-9]/g,''),off=P.filter(p=>{const q=f(p).length>3?a.r.filter(r=>R.st?.r[r]&&f(r).startsWith(f(p))):[];return R.st&&q.length&&q.every(r=>R.st.r[r]=='c')});if(all)return off.length==P.length;return off.length&&off.length<P.length?[n.slice(0,k&&k+1)+P.filter(p=>!off.includes(p)).join(', '),off]:[n,[]]}\nconst shut=(R,a)=>!!R.st&&a.r.some(n=>R.st.r[n]=='c')&&(!a.r.some(n=>'gpoh'.includes(R.st.r[n]||'?'))||openName(R,a,1));\nconst part=(R,a)=>{const on=a.r.filter(n=>R.st?.r[n]),op=on.filter(n=>R.st.r[n]!='c');return op.length*2<on.length?[op.length,on.length]:null};\nfunction through(R,a){")
 # the compass has a needle when there is no wind or sun to show
 put("text-anchor=\"middle\">N</text>${N?", "text-anchor=\"middle\">N</text>${N||arrow(W,1)||arrow(S,1)?'':'<path d=\"M0-19L7 2H-7Z\" fill=\"#fff\"/><path d=\"M0 23L7 2H-7Z\" fill=\"#fff\" opacity=\".35\"/>'}${N?")
 # Scout's own: the sun on any date (sundate.js) as one more color layer over an evenly lit mountain, and measuring a drop (measure.js)

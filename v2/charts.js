@@ -164,7 +164,7 @@ function callText(r, c) {
   return c
     ? [
         `${c.site ? code(c.site) : "Every resort"}, ${c.best ? range(c.best, c.best) : range(c.from, c.to || c.from)}`,
-        `${amt}. ${c.conf[0].toUpperCase() + c.conf.slice(1)} confidence.`,
+        `${amt}. ${c.call === "SKIP" ? "Not worth the trip. How the day itself looks, for anyone already there, is below." : `${c.conf[0].toUpperCase() + c.conf.slice(1)} confidence.`}`,
       ]
     : [top ? "Watching the numbers only" : "Nothing in play", amt + "."];
 }
@@ -445,7 +445,7 @@ function nextDay(list) {
         .map(([r, c]) => [r, c, callText(r, c)])
         .map(([r, c, [a, b]]) => `<a href="#${MTN[c.site]?.slug || "mountains"}">${sign(c)}<span><b>${esc(D.regions[r].name)}: ${esc(a)}</b><small>${esc(b)}</small></span></a>`)
         .join("")}</div>`
-    : `<p class="sub"><strong>We have no call for this day.</strong> These are the models and the NWS forecast, not a recommendation.</p>`;
+    : `<p class="sub"><strong>No GO or WATCH for this day.</strong> These are the models and the NWS forecast, not a recommendation.</p>`;
   /* A dry stretch is one quiet word, not a row of zeros; a trace has no smaller print. */
   const NONE = '0"',
     snow = (x, none) => (x === NONE ? `<b class="dry">${none}</b>` : `<b${x === "Trace" ? ` class="dry"` : ""}>${x || "–"}</b>`),
@@ -489,7 +489,7 @@ function nextDay(list) {
         got = s.fell.days.find((x) => x.d === d && x.in != null),
         total = got
           ? got.in > 0 && `${g(got.in)}" reported (24 h)`
-          : own?.ml > 0 && `${g(own.ml)}" on the report, our call`,
+          : own?.ml > 0 && `${g(own.ml)}" on the report, our number`,
         /* To first chair, so nothing between the 5 am report and the lifts drops out; then the part the report itself can hold. */
         since = t
           ? { is: `${g(t.inches[0])}"`, note: `our split${t.report != null ? `, ${g(t.report)}" of it by 5 am` : ""}` }
@@ -620,8 +620,14 @@ function whereTo(list) {
   lines.sort((a, b) => a.days[0].localeCompare(b.days[0]));
   return lines.length ? `<div class="trees"><h3>Powder days that need the trees</h3><ul>${lines.map((x) => `<li><b>${esc(D.sites[x.c].name)}, ${listed(x.days.map((d) => `${wd(d)} ${md(d)}`))}.</b> ${esc(x.ski)}</li>`).join("")}</ul></div>` : "";
 }
+/* The table stops where the Weather Service's mountain forecasts do. A trip on the table that runs longer: say so, and when its last days come in. */
+const beyond = () => {
+  const end = SITES.flatMap((c) => (D.sites[c].days || []).map((x) => x.d)).sort().at(-1),
+    x = ahead().filter((x) => x.open && end && x.last > end)[0];
+  return x ? ` The Weather Service's mountain forecasts stop at ${fullDay(end)}, ${md(end)}, so ${plus(end, 1) === x.last ? "" : "the days to "}${fullDay(x.last)}, ${md(x.last)} ${plus(end, 1) === x.last ? "comes in tomorrow" : "come in one a day"}.` : "";
+};
 const weekNote = () =>
-  `<p class="small">How good the skiing should be if you're there. Deep new snow counts first; with less than 6" the weather decides. Past the third day it's a first look.</p>
+  `<p class="small">How good the skiing should be if you're there. Deep new snow counts first; with less than 6" the weather decides. Past the third day it's a first look.${beyond()}</p>
   <details class="why"><summary>How a day gets its word</summary><p>With 6" or more of new snow by 11 am, or 10" on two reports together, a day starts at Great. It drops a step for each of these: flat light, gusts of 35 mph or more, a feel of 0° or colder, and heavy snow. Gusts of 45 or a feel of −18° cost two steps, and then OK is the best it can do. Ten inches or more that isn't heavy earns one step back and keeps the day at OK or better, but only a day with no trouble is Great.</p><p>With less snow, Good means some sun, gusts under 30 and a feel of 5° or warmer. Rough means gusts of 45, a feel of −18°, or flat light together with wind or cold. Rain is Rough whatever fell.</p><p>On 95 past days with a write-up, Great was the only word that clearly held up, so don't read much into Good against OK. It can't see a thin base, a closed lift or snow the wind has moved.</p><p>The weather is the National Weather Service's for each mountain.${D.runs.light ? " For the first day or two the light comes from HRRR's direct sun; after that it's our reading of the clouds." : " The light is our reading of the clouds."} The inches are the morning report's once it's in, then our number, then NBM's.</p></details>`;
 const written = () => {
   const at = OLD?.at || D.updates?.at, // an early check is saved too, but it leaves the words as they were
@@ -1217,7 +1223,7 @@ ${ticks.map((v) => `<text x="${x(v)}" y="${base + 22}" text-anchor="${v ? (v ===
         far = Math.max(...ends),
         step = [1, 2, 5, 10, 20, 50].find((v) => far / v <= 8) || 100,
         top = Math.max(step * 2, step * Math.ceil(far / step));
-      return [Math.min(step * Math.floor(Math.min(...ends) / step), top - 2 * step), top, step];
+      return [Math.max(0, Math.min(step * Math.floor(Math.min(...ends) / step), top - 2 * step)), top, step]; // a member a hair under 0 is rounding, not a colder axis
     },
     /* each ensemble's average for the window's own mornings, or for the 15 days, in this run and the two before it */
     trends = (t, c) => {
@@ -1323,7 +1329,7 @@ async function versus() {
   }
   /* the times are UTC: 00z is 5 pm the day before here */
   const utc = (d) => (/Z$/.test(d.t) ? d.t : `${d.t}Z`),
-    dayOf = (d) => d.day || mtDay(utc(d));
+    dayOf = (d) => (/^\d{4}-/.test(d.day || "") ? d.day : mtDay(utc(d)));
   const W = el.clientWidth,
     n = c.days.length,
     L = 44,

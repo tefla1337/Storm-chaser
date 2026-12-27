@@ -24,3 +24,6 @@ morning update rewritten this way, and `pipeline/storms.py` and `pipeline/app_da
 ## Everywhere
 7. **Highlands is the name for skiing, Snowmass for the number.** "9" at Snowmass, about the same at Highlands" (Aybars, Dec 26: they ski Highlands most times; Snowmass stays graded).
 8. **Name a day by one thing.** Either the morning report it is on or the day the snow falls, and say which: "on Sunday's report" or "falls Saturday night".
+9. **Call snow light or heavy by the table's own number, for the same morning** (design audit, Dec 27). 11:1 or less is heavy, 12 to 14:1 is medium, 15:1 or more is fluffy. "Lighter than what's under it" is fine; "light" isn't
+   when the table says 12:1. A cold storm with 10:1 on its first morning is heavy that morning.
+10. **One name for each storm, the same in every row and on every page**, and no tiers: "the longer trip", "a short chase", "a day trip". The page turns "Tier 1" to "longer trip" by itself until then.

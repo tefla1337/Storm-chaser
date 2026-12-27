@@ -8,6 +8,7 @@ set -e
 H=$(cd "$(dirname "$0")" && pwd); V=$(dirname "$H"); PORT=${PORT:-8210}
 mkdir "$1"; W=$(cd "$1" && pwd); M=$(cd "$2" && pwd); N=${3:+$(cd "$3" && pwd)}
 cd "$V/.."; git fetch -q origin +site:refs/remotes/origin/site; mkdir "$W/site"; git archive origin/site data assets | tar x -C "$W/site"
+curl -sf -m 30 https://tefla1337.github.io/Storm-chaser/maps/status.json -o "$W/site/data/status.json" || echo "no status.json: the plans go by the morning readings alone"
 python3 "$H/snapshot.py" "$W/site/data" --storms
 lay() { # lay TO [NEWER]: links to every map file, and our own copies of the two that get written to
   cp -rs "$M" "$W/$1"; [ -z "$2" ] || cp -rsf "$2/." "$W/$1/"
