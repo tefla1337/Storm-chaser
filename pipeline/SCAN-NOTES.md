@@ -54,6 +54,17 @@ Dec 23 2026, for the two updates. **Cut** = done in this file's PR. The rest wai
 Why 3 pm: the NWS offices' afternoon issues start about 2:30, and (until Dec 26 2026; now 2:30) the run has to end before the afternoon one opens at 4:05: saved after 4 pm it would count as the afternoon's. A `call` row stays allowed after 9 pm since the decision log has its own cutoff.
 A second `save_update.py` after the commit would keep the same words twice in the app's list of earlier updates.
 
+## Few messages, each a full one
+- **Why (measured Dec 27, from the transcripts):** a message rereads everything before it. The morning of Dec 27 sent 91 messages holding 94 calls (23.1 million tokens reread), the afternoon of Dec 26 sent 69 holding 70 (14.5 million), and
+  the overnight of Dec 27 sent 38 holding 79 (9.4 million), because it sent its reads side by side. Same file, a different model and setup, so how far the others can follow is not known; the three aims are guesses from those counts, not limits.
+- **What else cost messages in the three:** column names looked up before each kind of row; OpenSnow's table format read out of the script (3); expert summaries over 300 characters, refused by the check in all three runs (1 to 3 each);
+  a pull over unsaved changes, which ended in a merge conflict (4); two fetches side by side with a wait running, which most likely left git's lock behind (3); output cut with `head`, `tail` or `grep` and asked for again.
+- **What a call starts from:** 107,000 tokens in the morning and afternoon, 72,000 overnight, before anything is read. 78,000 of the 107,000 was already cached when the run began, so it is the app's own prompt and tools; this repo's part is `CLAUDE.md`, about 11 KB. Not ours to shorten.
+- It replaced "Cost discipline", whose targets (45,000 to 65,000 tokens overnight, 25,000 to 40,000 for the others) no run came near.
+- To make room, who asked and when was cut from the steps: hold out for (Dec 25); parking, Colorado on the same mornings, a powder day in flat light ("you're still going to have a good time. You're just going to have to change what runs you ski") and Overall's order (Dec 26);
+  warnings, run names and Next 15 days (Dec 24); past winters at Alta and past storms like it (Dec 27). Trips are told in paragraphs because he tracks a storm for days, then wonders if it is good or if he has talked himself into it (Dec 26).
+  The evidence behind the past-winters line, "Past day 15" and "Past day 8" is in `research/backtest.md` ("Alta or stay in Colorado", "What very long range signals say about our storms", "The 15-day snow chart past day 8").
+
 ## 1. Read (text first, images last; read each thing once)
 
 ### Effort ladder

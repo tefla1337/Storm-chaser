@@ -460,6 +460,35 @@ def test_every_run_has_it_last_before_the_push():
     assert 0 < last.find("[pre-push check](SCAN.md#write-step-7") < last.find("push; ["), last
 
 
+def test_scan_few_messages():
+    """SCAN.md's table of what goes in one message: its one fetch brings every branch the steps read, it keeps the order that matters, and the limit it states is the check's."""
+    scan = (HERE / "SCAN.md").read_text(encoding="utf-8")
+    part = scan.split("## Few messages, each a full one\n")[1].split("\n## ")[0]
+    rows = dict(re.findall(r"(?m)^\| ([A-Z][\w ]+) \| (.+) \|$", part))
+    names = list(rows)
+    assert names.index("Fetch") < names.index("Pages") < names.index("Short range") < names.index("Numbers") < names.index("Rows") < names.index("Check"), names
+    assert "provisional call" in rows["Short range"] and "`hours`" in rows["Short range"] and "hours" not in rows["Pages"], "no short-range page before the provisional call"
+    assert "draft call" in rows["Rows"] and "discussions` (overnight: last" in rows["Fetch"]
+    cmd = re.search(r"`(git fetch [^`]+)`", rows["Fetch"])[1]
+    got = set(re.search(r"for b in ([\w ]+);", cmd)[1].split())
+    asked = set(re.findall(r"git show origin/([\w-]+):", scan)) | set(re.findall(r"(?m)^  - `([\w-]+)`(?=:)", scan.split("- **Generated branches**")[1].split("\n- **")[0]))
+    assert {"flow", "plumes", "obs", "site"} <= asked - {"research-data"} <= got, (asked, got)
+    with tempfile.TemporaryDirectory() as t:   # the command itself, against a remote with those branches
+        run = lambda *a, cwd: subprocess.run(a, cwd=cwd, check=True, capture_output=True, text=True)  # noqa: E731
+        far, near = pathlib.Path(t) / "far", pathlib.Path(t) / "near"
+        run("git", "init", "-q", "-b", "main", str(far), cwd=t)
+        run("git", "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "--allow-empty", "-m", "x", cwd=far)
+        for b in got:
+            run("git", "branch", b, cwd=far)
+        run("git", "clone", "-q", "--single-branch", far.as_uri(), str(near), cwd=t)
+        run("bash", "-c", cmd, cwd=near)
+        for b in got:
+            run("git", "rev-parse", "--verify", f"refs/remotes/origin/{b}", cwd=near)
+    said = int(re.search(r"\*\*`summary`: (\d+) characters at most", scan)[1])
+    source = (HERE / "preflight.py").read_text(encoding="utf-8")
+    assert f'len(d["summary"]) > {said}:' in source, said
+
+
 def test_no_daily_file_can_turn_a_pull_request_red():
     wf = HERE.parent / ".github" / "workflows"
     tests, alarm = ((wf / f).read_text(encoding="utf-8") for f in ("tests.yml", "freshness.yml"))
