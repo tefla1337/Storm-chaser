@@ -5419,3 +5419,36 @@ Beside it, descriptions; the bands were fixed before, the pattern in them wasn't
 **What it changes.** Nothing in a number or a call. Aybars's page shows the four bands and where the thirty members have the center. The leads go to `IMPROVE.md`: whether our own start is already lower on those storms isn't known.
 
 **Limits.** "Center" is where the flow at 18,000 feet turns hardest, averaged over about 500 miles, on one map a day; the strongest in four days may belong to a second storm. It says where, not whether the trough split. Rebuild: `research/how_far_south.py`; the maps, outputs and the later look (`north.py`) are in `past-storms/south/` on `research-data`.
+
+## Where does new snow land by height on each mountain? (Dec 27 2026)
+**For Aybars: at Jackson the middle of the mountain gets more than the live map says, and high in Colorado the snow stops growing near the treeline.** On the storm maps' Forecast snow view, a 10" morning at
+Rendezvous Bowl showed about 7" at mid-mountain; the stakes there say a bit over 8". The base was right (3.5"). The rule was written before the numbers were read; what was added on the way is marked as such in it.
+
+**Jackson, measured on the hill (a finding).** The avalanche center's plots, every morning Nov 15 to Mar 31, winters 2000-01 on (3,582 mornings with all three). Share of Rendezvous Bowl's snow:
+
+| Plot | Measured (95%, whole winters redrawn) | Live map |
+|---|---|---|
+| Raymer, 9,360 ft | 1.05 | 0.95 |
+| Mid-mountain, 8,180 ft | 0.835 (0.81 to 0.87) | 0.70 |
+| Base, 6,510 ft | 0.346 (0.33 to 0.37) | 0.35 |
+
+- Fitted on odd winters and checked on even ones, then the other way, on mornings with 2" or more: mid-mountain's total came within 0 to 3% (live 17 to 18% low), and the typical miss at mid fell from 1.5" to 1.4". At the base nothing changed.
+- One morning still differs a lot: 1.4" is the average miss even with the right share.
+- By size of morning (2 to 4", 4 to 8", 8" and more, the mean of Bowl and Mid): mid 0.79, 0.85, 0.88; base 0.27, 0.35, 0.41. March runs lowest at both.
+
+**High in Colorado, snow is held flat above 11,700 ft (a finding about the snow on the ground, not single storms).** Seen first on NASA's snow scans of Copper, A-Basin and Highlands, so tested on data not looked at: five whole-basin flights
+(2018 and 2019, around Maroon, East and Taylor; all ground and facings, so snow the wind moved counts where it landed). Depth grew 40 to 58% per 1,000 ft up to 11,700 ft and then stopped or fell, -7 to -31% per 1,000 ft, in all five. Three
+Sierra storms with scans before and after: -23, -10 and 0% per 1,000 ft above the trees. A fourth and fifth were too small to count (-22%, +49% on 2"). The live map kept adding snow to the summit, 29% per 1,000 ft at A-Basin.
+
+**Left as they are.**
+- *Winter Park, lower mountain:* the town observer gets 0.69 of the resort's report (six winters), the live map says 0.71. A lead for the upper half: Berthoud Pass (11,313 ft) got only about 1.03 times the resort's snow by way of the town, where the map says 1.23. It failed its own check (the town's share of the Pass's water has grown 15 to 18% since the Pass's record ended in 1985), so nothing changes on it.
+- *Highlands:* Aspen's observer against the resort's report 0.57 (0.50 to 0.65), live 0.62. Close enough.
+- *Copper:* NASA says far steeper than the live 5% per 1,000 ft (44% on shaded slopes in April), but April melt makes low ground look thin, and the snow station couldn't be compared fairly with the report (the method's own error ran from 0.45 to 0.77). A lead, not a result.
+- *A-Basin below 11,700 ft:* stations off the hill say flatter than live, NASA says steeper.
+- *Alta/Snowbird and Steamboat:* right within 0.10 when checked Dec 26.
+
+**What it changes.** `pipeline/app_bands.json` carries Jackson's curve and the 11,700 ft line, and the storm maps' page draws them once Aybars says yes. On the Dec 26 storm (06z 12/25 runs, average 4.7" at the Bowl's stake) Jackson's Casper blues go from 2.9 to 3.3", Apres Vous from
+2.6 to 3.0", the Hobacks from 2.9 to 3.3" and Rendezvous Bowl from 5.1 to 4.7". On Dec 22 A-Basin's North Pole goes from 4.0 to 3.4" and the East Wall from 3.6 to 3.4". Winter Park, Copper and Highlands move by 0.1" or less. No forecast, call or grade reads this.
+
+**Limits.** NASA's depths are whole winters in March and April, with settling, melt and slides in them. Jackson above Rendezvous Bowl isn't measured, so it is held flat. Rule, scripts and readings: project files `new-snow-height/`; the resorts' daily reports it uses are private.
+

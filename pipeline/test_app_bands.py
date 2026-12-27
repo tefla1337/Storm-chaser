@@ -168,6 +168,17 @@ def test_the_whole_file():
     assert b["wind"][1]["dir"] == 270 and b["wind"][1]["mph"] == 22 and j["maps"]["copper"]["wind"][1]["mph"] == 13                # 600 hPa times 0.6
     assert j["maps"]["highlands"]["stake"] is None and j["maps"]["highlands"]["wind"][1] is None                              # no snow on the map there
     assert len(asked) == len(set(asked))
+    # measured heights and the line above which snow is held flat go through to the page; the other mountains keep the steady rate alone
+    assert b["curve"] == FIXED["maps"]["jackson"]["curve"] and "top" not in b
+    assert {n: m.get("top") for n, m in j["maps"].items()} == {n: 11700 if n in ("copper", "winterpark", "abasin", "highlands") else None for n in j["maps"]}
+    assert not any("curve" in m for n, m in j["maps"].items() if n != "jackson")
+
+
+def test_the_measured_curve_makes_sense():
+    for n, m in FIXED["maps"].items():
+        if "curve" in m:
+            ft, share = zip(*m["curve"])
+            assert list(ft) == sorted(ft) and list(share) == sorted(share) and share[-1] == 1 and ft[-1] == m["stake"][2], n      # 1 at the stake
 
 
 def test_a_silent_model_keeps_the_last_file_for_a_while():

@@ -4327,6 +4327,17 @@ So on the snow "Not shown" would mean the look probably carries less than about 
 **Weak spots.** One map a day, so a fast low is caught wherever it was at 5 am. The strongest spin in four days may be a second storm's. The hunch came from three of these same storms.
 **Built in** `research/how_far_south.py`.
 
+## 62. Where does new snow land by height on each mountain? (rules fixed Dec 27 2026 before any new number was read; additions marked)
+Only the spread over the mountain on the storm maps' Forecast snow view is in question; the inches at each resort's stake, our calls and grades aren't. The live view raises snow at one steady rate per mountain (PRISM winter water).
+- **A share** is the sum of new snow at the lower place over the sum at the higher place on the same days, Nov 15 to Mar 31, every day counted: picking days by one place's snow pulls the other's share down.
+- **Jackson:** straight lines through the shares of the base (6,510 ft) and mid plots (8,180) and 1 at Rendezvous Bowl (9,580), flat above. Fitted on odd winters, checked on even, then the other way, on mornings when Bowl and Mid average 2"+.
+  Passes if Mid's total is within 5% where live's isn't, Base's within 10%, and the typical miss is smaller at Mid in both halves and at most 3% larger at Base.
+- **Other mountains** change only if two separate lines of evidence sit more than 0.05 per 1,000 ft on the same side of live and none that far on the other; the new rate is the line nearest to live. NASA's spring depths (gentle shaded ground off the runs)
+  lean steep because low ground melts, so they can show live too steep, never too flat, and count only if Alta/Snowbird's come out at 0.75 to 0.95, where stakes say 0.85. They came out at 0.82.
+- **Added after the first readings, before the data they use was read:** (1) snow is held flat above the treeline (11,700 ft in Colorado, 10,500 ft in the Sierra) if the rate above it is 0.05 or less in three quarters of five Colorado flights and the Sierra's
+  storm gaps, and none reaches 0.10; (2) Winter Park may bend only if the town's share of Berthoud Pass's water is within 10% of what it was before 1985; (3) Copper's snow station counts only if its method factor agrees within 0.15 at three places.
+- One of the five Sierra gaps was first run on the wrong pair of dates; the right pair is a storm §62 leaves out anyway (net melt). Result: `backtest.md`, "Where does new snow land by height on each mountain?"
+
 ## Order
 1. Done Dec 15: the archive probe; the Rendezvous Bowl record; the first extraction sample (result and next
    step on `research-data`, `extraction-sample/RESULT.md`); the Hours fill, which mostly failed
