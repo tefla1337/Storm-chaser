@@ -726,7 +726,7 @@ const STILL=(()=>{const no={held:()=>false,changed(){},on:0,set(){}};if(!gl||!LO
   if(S.n<S.max){if(S.n>2)S.per=dt<24?Math.min(6,S.per+.5):Math.max(1,S.per*.6);for(let i=0;i<Math.floor(S.per)&&S.n<S.max;i++)sample(S.n++);if(!S.ext)show2()}
   if(S.n<S.max)requestAnimationFrame(tick);else{going=0;LOOKS.redo();if(sig2!==soft())later()}};
  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S.on&&S.n<S.max)later()});
- R3.domElement.addEventListener('webglcontextlost',()=>{sig=seen='';S.n=0;free()});
+ for(const e of['webglcontextlost','webglcontextrestored'])R3.domElement.addEventListener(e,()=>{sig=seen='';S.n=0;free();if(e=='webglcontextrestored')ask()});
  // for timing: one of the pictures by itself
  S.one=i=>{size();S.w1=S.w1||LOOKS.white;sample(i);show2()};
  S.held=()=>{if(!S.on||!sig||S.n<1||LU.ac.value.x>.5)return false;if(sig!==key())return false;if(!going&&sig2!==soft())later();show2();return true};
