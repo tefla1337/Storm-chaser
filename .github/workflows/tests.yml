@@ -44,7 +44,7 @@ jobs:
           sudo apt-get install -y -qq tesseract-ocr >/dev/null
 
       # Four at a time, each to its own log (Dec 27 2026: one at a time took 8 minutes). Longest first, so none is left to run alone at the end;
-      # a new test needs no entry here. One thread for tesseract, or its copies fight over the cores.
+      # a new test needs no entry here. A test that hangs is stopped after 8 minutes (exit 124) and named. One thread for tesseract, or its copies fight over the cores.
       - name: Run every pipeline/test_*.py (from the repo root)
         env:
           OMP_THREAD_LIMIT: 1
@@ -54,13 +54,13 @@ jobs:
           logs=$(mktemp -d)
           export logs
           { for t in $LONG; do ls "pipeline/$t.py" || true; done; ls pipeline/test_*.py; } | awk '!seen[$0]++' > "$logs/list"
-          xargs -P 4 -I{} bash -c 'n=$(basename {}); s=$SECONDS; python3 {} > "$logs/$n.log" 2>&1; echo "$? $((SECONDS - s))" > "$logs/$n.exit"' < "$logs/list" || true
+          xargs -P 4 -I{} bash -c 'n=$(basename {}); s=$SECONDS; timeout 480 python3 {} > "$logs/$n.log" 2>&1; echo "$? $((SECONDS - s))" > "$logs/$n.exit"' < "$logs/list" || true
           failed=""
           for f in pipeline/test_*.py; do
             n=$(basename "$f")
             read -r code secs < "$logs/$n.exit" || { code="none, it never finished"; secs="?"; }
             echo "::group::$f ($secs s)"
-            cat "$logs/$n.log" || true
+            cat "$logs/$n.log" || true; echo
             if [ "$code" = 0 ]; then echo "PASS $f"; else echo "FAIL $f (exit $code)"; failed="$failed $f"; fi
             echo "::endgroup::"
           done
