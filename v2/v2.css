@@ -825,3 +825,21 @@ html.on-map #main { padding: 0; margin: 0; max-width: none; }
 .still .a-map .small { margin: 6px 0 12px; }
 .still .a-side { height: auto; margin: 0; border-radius: 0; overflow: visible; padding-bottom: 32px; }
 @media (prefers-reduced-motion: reduce) { .a-side, .a-map .poster { transition: none; } }
+
+/* the shorter front page, to compare (pages.js, shortHome) */
+.versions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 18px; font-size: 15px; color: var(--dim); }
+.versions .chip { min-height: 44px; display: inline-flex; align-items: center; text-decoration: none; }
+.versions .chip[aria-current] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.short h1 { font-size: clamp(24px, 2.6vw, 36px); line-height: 1.18; max-width: 34ch; margin: 12px 0 18px; text-wrap: pretty; }
+.due { display: flex; align-items: center; gap: 12px; margin: 0; }
+.due b { display: block; }
+.picks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; max-width: 760px; }
+.picks a { display: block; padding: 12px 12px 10px; background: var(--panel); border-radius: 4px; color: inherit; text-decoration: none; line-height: 1.25; }
+.picks b { display: block; font: 700 clamp(30px, 4vw, 44px)/1 var(--face); color: var(--hot); margin-bottom: 4px; }
+.then { margin: 18px 0 0; padding: 0; list-style: none; max-width: 76ch; }
+.then li { padding: 10px 0; border-top: 1px solid var(--line); }
+.todo .most { font: 700 26px/1 var(--face); padding-top: 4px; }
+.folds details + details { margin-top: 6px; }
+.folds .band { padding-inline: 0; }
+.short ~ .two h2 { margin-bottom: 12px; }
+.short ~ .two h2.gap { margin-top: 34px; }

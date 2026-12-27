@@ -221,7 +221,7 @@ function home() {
       <div class="rows">${big.map((k) => row(k.site, k.call, top, [], true)).join("")}${rest.length ? `<p class="small open"><b>Less than 3":</b> ${rest.map((k) => `${esc(D.sites[k.site].name)} ${g(k.call.ml)}"${k.call.left?.got > k.call.ml ? ` (${g(k.call.left.got)}" already reported${k.site === "SMASS" ? " at Snowmass" : ""})` : ""}`).join(", ")}.</p>` : ""}${open.length ? `<p class="small open"><b>No number from us yet:</b> ${esc(open.join(", "))}. NBM has 3" or more there.</p>` : ""}</div></article>`;
     }).join("");
   return `<section class="band hero2 top"><h1>Where things stand</h1>
-    <div class="a story">${oldWords()}${looked()}${markdown(O.overall)}<p class="small">${cap(written())}. The maps and tables run to ${mt(D.made, { hour: "numeric", minute: "2-digit" })}.${D.sample === true && !OLD ? " This longer version is a sample of how the update could read." : ""}</p></div>
+    <div class="a story">${versions(0)}${oldWords()}${looked()}${markdown(O.overall)}<p class="small">${cap(written())}. The maps and tables run to ${mt(D.made, { hour: "numeric", minute: "2-digit" })}.${D.sample === true && !OLD ? " This longer version is a sample of how the update could read." : ""}</p></div>
     <div class="b">${flowMap("flow-s", ["track", "shape"])}<div class="next"><h2>Decisions ahead</h2>${dec}</div></div></section>
   <section class="band panel" id="days15"><h2>The next 15 mornings</h2><p class="sub">Inches of new snow on each morning's 5 am report, so Saturday's column is what falls from Friday morning on. Highlands uses our Snowmass number. Tap a storm or a mountain to go further in.</p>${matrix()}</section>
   ${changedTable()}
@@ -232,6 +232,42 @@ function home() {
       ? `<section class="band panel"><h2>Why, and what comes after</h2><div class="cols">${markdown(long.join("\n\n"))}</div><p class="row"><a class="btn" href="#x-maps">See it on the maps</a><a class="btn" href="#x-snow">15 days of snow, member by member</a></p></section>`
       : ""
   }`;
+}
+/* ---- a shorter front page to hold against today's (design audit, Dec 27): the answer, the 15 mornings, then the story. Everything cut from it is one tap away, the case for the trip on a page
+   of its own. To take it out: this block, its two routes, versions() in home() and "the shorter front page" in v2.css. ---- */
+const versions = (on) => `<p class="versions"><span>Compare:</span><a class="chip" href="#home"${on ? "" : ' aria-current="page"'}>Today's</a><a class="chip" href="#short"${on ? ' aria-current="page"' : ""}>Shorter</a></p>`;
+function shortHome() {
+  const O = D.overview,
+    rows = ahead(),
+    x = rows.find((x) => x.open),
+    sum = (c, a, b) => line(c).filter((m) => m.d >= a && m.d <= b && m.src === "ours").reduce((t, m) => t + m.v, 0);
+  let top;
+  if (x) {
+    const from = firstMorning() > x.first ? firstMorning() : x.first,
+      to = plus(x.last, 1), // the morning after the trip too, as the case for it counts them
+      home = SITES.filter((c) => MTN[c].region === "colorado").map((c) => [c, sum(c, from, to), Math.max(0, ...D.sites[c].calls.filter((k) => k.first >= from).map((k) => k.ml))]).sort((p, q) => q[1] - p[1] || q[2] - p[2])[0],
+      pick = (c, v, n) => `<a href="#${MTN[c].slug}"><b>${v ? `${g(v)}"` : "–"}</b><span>${n}</span></a>`,
+      away = x.sites.filter((c) => MTN[c].region !== "colorado").map((c) => pick(c, sum(c, from, to), c === "CLN" ? "Alta" : esc(D.sites[c].name)));
+    top = `<p class="due">${x.call ? `<span class="sign ${x.call}">${x.call}</span>` : ""}<span>${esc(x.when)}${x.decide ? `<b>${inline(cap(x.decide.replace(/[.]$/, "")))}</b>` : ""}</span></p>
+    <h1>${inline(sentence(x.take[0] || tidy(x.text))[0])}</h1>
+    <div class="picks">${away.join("")}${away.length ? pick(home[0], home[1], `Stay home, ${esc(D.sites[home[0]].name)}`) : ""}</div>
+    <p class="small">Our inches on the ${days2(from, to)} morning reports.</p><p class="row"><a class="btn" href="#trip">The whole case, both ways</a></p>`;
+  } else top = `<h1>${inline(O.headline || "Where things stand")}</h1>`;
+  const later = rows.filter((r) => r !== x),
+    changed = changedTable(),
+    long = (O.long || "").trim();
+  return `<section class="band top short">${versions(1)}${oldWords()}${top}${later.length ? `<ul class="then">${later.map((r) => `<li><b>${esc(r.where)}, ${esc(r.when)}.</b> ${inline(sentence(tidy(r.text))[0])}</li>`).join("")}</ul>` : ""}</section>
+  <section class="band panel" id="days15"><h2>The next 15 mornings</h2><p class="sub">New snow on each morning's 5 am report. Tap a storm or a mountain to go further in.</p>${matrix().replace(whereInchesStop(), (x) => (x ? `<details><summary>Why Colorado's inches stop first</summary>${x}</details>` : ""))}</section>
+  <section class="band two"><div class="story"><h2>Where things stand</h2>${looked()}${markdown(O.overall)}<p class="small">${cap(written())}.</p><p class="row"><a class="btn" href="#x-maps">Watch it on the maps</a></p></div>
+  <div><h2>Storm by storm</h2><div class="todo">${STORMS.map((s) => {
+    const k = s.calls.filter((k) => k.call.ml >= 3).slice(0, 3);
+    return `<a href="#${s.id}"><span class="most">${k[0] ? `${g(stillToCome(k[0].call) ?? k[0].call.ml)}"` : "–"}</span><span><small>${days2(s.from, s.to)} reports</small><b>${esc(s.name)}</b><span>${k.map((k) => `${esc(D.sites[k.site].name)} ${g(stillToCome(k.call) ?? k.call.ml)}"${stillToCome(k.call) == null ? "" : " more"}`).join(", ") || "Under 3\" everywhere"}</span></span></a>`;
+  }).join("")}</div>${O.changed ? `<h2 class="gap">What changed</h2><div class="md">${markdown(O.changed)}</div>` : ""}</div></section>
+  ${changed || long ? `<section class="band folds">${changed ? `<details><summary>Every number that moved</summary>${changed.replace(/<h2>[\s\S]*?<\/h2>/, "").replace(' id="changed"', "")}</details>` : ""}${long ? `<details><summary>Why, and what comes after</summary><div class="cols">${markdown(long)}</div></details>` : ""}</section>` : ""}`;
+}
+function tripPage() {
+  const L = ahead().filter((x) => x.open);
+  return L.length ? L.map(trip).join("") : `<section class="band head"><h1>No trip on the table</h1><p class="lead">When one is, the whole case for it is here.</p></section>`;
 }
 /* What moved between the last two written updates: our calls and our snow numbers (save_update.py), one row each, sorted by storm. */
 /* Up or down by so much. The same blue for more and brown for less as the maps that show a change. */
@@ -298,7 +334,7 @@ function tripGrid(c, first, last) {
   <span class="l"><b>New snow</b>on the 5 am report</span>${L.map((x) => `<span class="mc ${look(x)} ${x.src === "fell" ? "s0" : stepOfSnow(Math.round(x.v || 0))}">${x.v >= 0.5 ? `${g(look(x) !== "theirs" ? x.v : Math.round(x.v))}"` : "–"}</span>`).join("")}
   ${Q.some((q) => q.slr) ? `<span class="l"><b>Snow density</b>fluffy or heavy</span>${Q.map((q) => `<span class="q ${q.word}">${q.slr ? `<b>${{ dense: "Heavy", medium: "Medium", light: "Fluffy" }[q.word]}</b>${q.slr}:1` : "–"}</span>`).join("")}` : ""}
   <span class="l"><b>Wind up top</b>near 10,000 ft, 11 AM</span>${Q.map((q) => mph(q.wind, 35)).join("")}
-  ${Q.some((q) => q.gust != null) ? `<span class="l"><b>Gusts</b>${WIND_AT[c] ? `near ${WIND_AT[c][0]} ft` : "at the resort"}</span>${Q.map((q) => mph(q.gust, 40)).join("")}` : ""}</div>`;
+  ${Q.some((q) => q.gust != null) ? `<span class="l"><b>${WIND_AT[c] ? "Gusts, lower down" : "Gusts"}</b>${WIND_AT[c] ? `near ${WIND_AT[c][0]} ft` : "at the resort"}</span>${Q.map((q) => mph(q.gust, 40)).join("")}` : ""}</div>`;
 }
 const GRIDKEY = `Filled boxes are our number; outlined ones are models only. Density is inches of snow to one inch of water: 11:1 or less skis heavy, 15:1 or more is fluffy, and Alta's usual is 13:1. The wind up top is the European ensemble's sustained speed; the gust is NBM's highest from 6 am to the next 6 am.`;
 /* Where on the mountain the two winds are: the height NBM's gust stands for (the NWS cell's own ground), and what 10,000 ft is there. */
@@ -1174,7 +1210,7 @@ function route() {
         ? [() => storm(p), "home", STORMS.find((s) => s.id === p)?.name || "Storm"]
         : p in TOOLS
           ? [() => explore(p), "explore", TOOLS[p][0]]
-          : { mountains: [mountains, "mountains", "Mountains"], back: [lookBack, "back", "Look back"], explore: [exploreHome, "explore", "Explore"], thinking: [thinking, "", "What changed"], go: [go, "", "This morning"] }[p] || [home, "home", ""];
+          : { mountains: [mountains, "mountains", "Mountains"], back: [lookBack, "back", "Look back"], explore: [exploreHome, "explore", "Explore"], thinking: [thinking, "", "What changed"], short: [shortHome, "home", ""], trip: [tripPage, "home", "The trip"], go: [go, "", "This morning"] }[p] || [home, "home", ""];
   document.documentElement.classList.toggle("on-map", onMap);
   $("#main").innerHTML = (p === "go" || onMap ? "" : goBar() + oldNote()) + html();
   askCount();

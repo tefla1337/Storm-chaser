@@ -164,7 +164,7 @@ function callText(r, c) {
   return c
     ? [
         `${c.site ? code(c.site) : "Every resort"}, ${c.best ? range(c.best, c.best) : range(c.from, c.to || c.from)}`,
-        `${amt}. ${c.call === "SKIP" ? "Not worth the trip. How the day itself looks, for anyone already there, is in the table." : `${c.conf[0].toUpperCase() + c.conf.slice(1)} confidence.`}`,
+        `${amt}. ${c.call === "SKIP" ? "Not worth the trip. How the day itself looks, for anyone already there, is below." : `${c.conf[0].toUpperCase() + c.conf.slice(1)} confidence.`}`,
       ]
     : [top ? "Watching the numbers only" : "Nothing in play", amt + "."];
 }
