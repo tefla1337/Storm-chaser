@@ -16,8 +16,7 @@ Read what the question needs, not everything. The scheduled scan keeps its own l
 2. **Only when the step needs it:** a forecaster's card in
    `playbook/forecasters/` to weigh their post; `ROADMAP.md` for tiers, the rule format or how the system works.
 3. **A working session (not a forecast question):** `ROADMAP.md`, `TODO.md` (tick items off as they're
-   done) and `IMPROVE.md` (critic backlog and questions for Aybars), by its titles first:
-   `sed -n '/^## Open/,/^## Done/p' IMPROVE.md | grep -E '^(## |- |[0-9])' | cut -c1-160`; then only the items that bear on the job.
+   done) and `IMPROVE.md` (critic backlog and questions for Aybars).
 If unsure whether a file bears on the call, read it. A leaner read is no reason for a thinner brief.
 
 ## Reading and writing the repo (Dec 15 2026)
