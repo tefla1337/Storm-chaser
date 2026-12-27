@@ -1092,8 +1092,9 @@
           const [a, b, d, e] = [0.1, 0.25, 0.75, 0.9].map((q) => share([total[n]], q)),
             mid = avg(n, t, c, LAST),
             [rows, violin, members] = dots(n),
-            [line, mark, note] = n === "European" && one.length ? single() : ["", "", ""];
-          return `<div class="who"><h4><i style="background:${COLOR[n]}"></i>${n}</h4><small>${r.members[n]} members, ${zrun(t).replace(" ", "&nbsp;")}</small>${note}</div><div class="mid"><b>${Math.round(mid)}"</b><small>average</small></div>
+            [line, mark, note] = n === "European" && one.length ? single() : ["", "", ""],
+            early = n === "European" && t === r.early ? "<small>Our own early read of ECMWF's files, until the usual copy is in</small>" : "";
+          return `<div class="who"><h4><i style="background:${COLOR[n]}"></i>${n}</h4><small>${r.members[n]} members, ${zrun(t).replace(" ", "&nbsp;")}</small>${early}${note}</div><div class="mid"><b>${Math.round(mid)}"</b><small>average</small></div>
   <dl class="facts"><div><dt class="b">Likely</dt><dd>${range([b, d])}</dd></div><div><dt class="w">Possible</dt><dd>${range([a, e])}</dd></div>${line}</dl>
   <div class="plot" style="--rows:${rows}">${ticks.map((v) => `<i class="tick" style="left:${p(v)}%"></i>`).join("")}${violin}${members}</div>
   <div class="plot strip">${ticks.map((v) => `<i class="tick" style="left:${p(v)}%"></i>`).join("")}<i class="w" style="left:${p(a)}%;width:${p(e) - p(a)}%"></i><i class="b" style="left:${p(b)}%;width:${p(d) - p(b)}%"></i>${mark}<i class="m" style="left:${p(mid)}%"></i></div>

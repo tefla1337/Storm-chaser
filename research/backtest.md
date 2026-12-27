@@ -5212,3 +5212,38 @@ Table: `research-data`, `our-start/regrade.md`. Scripts: `research/regrade.py`, 
 - **"Heavy" may misfire in Colorado:** the six powder days it caught were rated 1, 2, 3, 3, 5, 5. The 700 mb air there is close to the ground. A report with its water, where there is one, is used first in the app; the past days had none.
 
 Nothing was changed after the reading. **Limits:** `PLAN.md` §54, "Weak spots". Rebuild: `research/day_words.py pull`, then `score`, on a `research-data` checkout.
+
+## Our own snow from the model's files, beside Utah's charts (PLAN §56; Dec 26 2026)
+**For Aybars: once multiplied by one steady number, our own arithmetic lands within an inch of Utah's chart on a typical storm, about half as far off as Utah's chart from 12 hours earlier.** So an update near 1:20 pm could one day have a stand-in for the charts that come after 4 pm. The number isn't ready for that yet (below). This compares two calculations of the same model runs. It does not say which is closer to the snow that falls.
+
+**The reading, each of the four: "Can stand in for Utah's chart".** Fall runs of 00z, Nov 17 to Dec 25, mornings 2 to 7; 22 to 28 runs a line, but only 7 to 10 separate storms, and one month's weather.
+
+| Totals (runs, storms) | Utah's average | Raw less Utah | Raised less Utah | Raw times one number, typical miss | On the totals an older chart has too: ours / the older chart |
+|---|---|---|---|---|---|
+| Alta, European, 72 h (24, 9) | 7.7" | -3.3" (-43%) | +3.6" (+46%) | 0.3" | 0.3" / 0.9" |
+| Alta, European, storm (27, 7) | 7.5" | -3.2" (-43%) | +3.3" (+44%) | 0.5" | 0.8" / 1.1" |
+| Alta, American, 72 h (25, 10) | 11.5" | -4.8" (-42%) | +1.8" (+15%) | 0.4" | 0.8" / 1.7" |
+| Alta, American, storm (28, 8) | 11.8" | -4.8" (-40%) | +2.0" (+17%) | 0.7" | 1.0" / 2.0" |
+| Jackson, European, 72 h (22, 8) | 7.6" | -1.8" (-24%) | +2.4" (+32%) | 0.3" | 0.3" / 0.7" |
+| Jackson, European, storm (26, 8) | 8.6" | -2.0" (-23%) | +2.8" (+32%) | 0.2" | 0.2" / 0.5" |
+| Jackson, American, 72 h (25, 8) | 9.9" | -3.3" (-33%) | -0.1" (-1%) | 0.3" | 0.3" / 1.0" |
+| Jackson, American, storm (25, 8) | 11.5" | -3.8" (-33%) | -0.1" (-1%) | 0.2" | 0.4" / 1.0" |
+
+- **Neither amount matches Utah as it stands.** Raw is a quarter to nearly half under; raised, the 15-day chart's, is over at Alta and on Jackson's European, by design (a gauge's level).
+- **Single mornings** typically miss by 0.1 to 0.4" with the number, against 0.4 to 0.9" for the older chart. Ours does about as well early as late; on mornings 2 and 3 of Jackson's European the older chart does as well (0.2" each).
+- **Storms split by morning are weaker at Alta** (corrected after the review; the fall starts at morning 2). There the older chart was closer twice: European storms over by morning 3, ours 1.2" against 0.9" (5 totals), and American storms from morning 4 on, 1.6" against 1.5" (14).
+- **The steady number doesn't carry to a one-cell read** (after the review). The fall sample spreads its water from the four cells around the point. The live sample, and `direct_ens.py` as first written, take the nearest one. Of 72 h totals:
+
+| | The fall's number | The live runs' own | The fall's on the live runs: average miss | Typical miss |
+|---|---|---|---|---|
+| Alta, European | 1.76 | 2.05 | -1.0" on 7.4" | 0.93" |
+| Alta, American | 1.72 | 1.77 | -0.2" on 7.3" | 0.66" |
+| Jackson, European | 1.32 | 1.19 | +1.0" on 8.6" | 0.97" |
+| Jackson, American | 1.49 | 1.59 | -0.5" on 8.3" | 0.15" |
+
+  Thin: 2 storms. `direct_ens.py` now reads the same four cells for the European. On one wet morning (00z Dec 25, morning 6) that gave 5.3" at Jackson and 3.2" at Alta, where this rebuild has 5.2" and 3.2"; one cell gave 6.4" and 2.7". Times the fall's number, 7.1" and 5.6"; Utah's chart, 6.7" and 5.4". One morning settles nothing: before any use, check the number on that reader's own totals, or fit it there. The American's file is coarser, one cell still, and needs its own number.
+- **Written after the reading:** the numbers are 1.76 and 1.7 at Alta and 1.3 and 1.5 at Jackson. Made only on storms already over, ours still beat the older chart on every line (0.3 to 0.9" against 0.6 to 2.0"), narrowly on the two European storm lines (Jackson's 0.50" against 0.59" misses the quarter the rules ask for). One total in ten was off by more than 0.8 to 1.2", and Alta's American by more than 2.5 to 2.8" (worst 4.3").
+- **The live sample is too small to read:** 3 European and 4 American runs, 2 storms. The same direction; with the number its American did no better than the older chart on 72 h and storm totals (3 to 10 of them).
+- **Mornings with no reading** (after the review). The script ended a storm at one, as if it were dry, and 44 of the 131 storm totals begin or end beside one, so some are cut short. With a blank between two wet mornings joining them, Alta has 8 storms and Jackson 7, not 10 and 8. No single run had such a blank, so the totals are the same, the typical misses don't move, and all four readings stand.
+- **How firm** (the review's own runs): drawing the storms again at random, Alta's storm lines pass the bar only 53% (European) and 72% (American) of the time; Jackson's 72 h lines always do.
+- **Limits.** Totals with one line hidden behind the other were dropped (52 to 68 of the 72 h ones a line, by the review's count, against 50 to 83 used), so storms the two families agree on are under-counted. The fall sample is an archive's copy, its snow ratio fitted, not read. No January or later. Rules: `PLAN.md` §56. Rebuild: `research/direct_snow.py`, seconds.

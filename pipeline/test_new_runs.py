@@ -62,6 +62,39 @@ def test_flow_first_and_then_the_page():
         assert nr.due(page(**{f"page {n}": A}), NEW) == [("app", n, B)]
 
 
+def test_our_own_early_read_of_the_european():
+    late = {"European": A, "page European": A, "European AI": A, "page European AI": A, "page early": "", "flow early": ""}
+    held = lambda run, whole, **k: page(**late | {"early": run, "early whole": whole} | k)  # noqa: E731
+    up, none = NEW | {"European": A, "European AI": A, "early": B}, NEW | {"European": A, "European AI": A, "early": ""}
+    assert nr.due(held(A, A), up) == [("early_ens", "early European", B)]
+    assert nr.due(held(A, A), none) == []                                                                  # nothing being posted
+    assert nr.due(held("", ""), up) == [("early_ens", "early European", B)]                                # the first run ever: no branch
+    assert nr.due(held(A, A, European=B, **{"page European": B}), up | {"European": B}) == []               # Open-Meteo has it already
+    ten = held(B, "")
+    assert nr.due(ten, up) == [("early_ens", "early European", B), ("flow", "early European", B)]          # the job is still going, or has to go again
+    assert nr.due(ten | {"flow early": B, "early whole": B}, none) == []                                   # the others aren't on the page: their build brings it
+    both = ten | {"flow early": B, "early whole": B, "European AI": B, "page European AI": B, "page American": B}
+    assert nr.due(both, none) == [("app", "early European", B)]
+    assert nr.due(both | {"page early": B}, none) == []
+    assert nr.due(both | {"page early": B}, up) == []                                                      # still on the source's shelf, and we have it whole
+    assert nr.due(both | {"early whole": ""}, none) == []                                                  # day 10 only: no chart
+    assert nr.due({k: v for k, v in held(A, A).items() if not k.startswith("early")}, up) == []            # the branch couldn't be read
+    was, code = nr.stored, 404
+
+    def stored(branch, path):
+        if branch == "early" and code:
+            raise nr.urllib.error.HTTPError(path, code, "", None, None)
+        return {"early": {"run": "2026122412", "hours": hours}, "flow": {"latest_runs": {}, "early": "2026122412"}}[branch]
+    nr.stored = stored
+    try:
+        for code, hours, want in ((404, 0, ("", "")), (0, 240, (B, "")), (0, 360, (B, B)), (500, 0, (None, None))):
+            with contextlib.redirect_stdout(io.StringIO()):
+                got = nr.holds()
+            assert (got.get("early"), got.get("early whole"), got["flow early"]) == (*want, B)
+    finally:
+        nr.stored = was
+
+
 def test_utah_pictures_go_through_three_jobs():
     old = {"utah": A, "read": A, "page utah": A}
     assert nr.due(page(**old), NEW) == [("plumes", "utah", B)]
@@ -100,16 +133,16 @@ def test_utah_is_asked_only_for_runs_newer_than_ours():
 
 
 def test_a_source_that_fails_is_left_out():
-    real = nr.am.newest_single, nr.am.newest_flow, nr.am.newest_snow, nr.al.newest, nr.utah_newest, nr.ff.model_run
+    real = nr.am.newest_single, nr.am.newest_flow, nr.am.newest_snow, nr.al.newest, nr.utah_newest, nr.ff.model_run, nr.ee.newest
     boom = lambda *a, **k: 1 / 0
     try:
-        nr.am.newest_single = nr.am.newest_flow = nr.am.newest_snow = nr.al.newest = nr.utah_newest = boom
+        nr.am.newest_single = nr.am.newest_flow = nr.am.newest_snow = nr.al.newest = nr.utah_newest = nr.ee.newest = boom
         nr.ff.model_run = lambda k: NOW if k == "ncep_gefs05" else None
         with contextlib.redirect_stdout(io.StringIO()) as said:
             assert nr.posted(NOW, page()) == {"American": "2026-12-24T18:30Z"}
         assert "track: ZeroDivisionError" in said.getvalue() and "European: OSError" in said.getvalue()
     finally:
-        nr.am.newest_single, nr.am.newest_flow, nr.am.newest_snow, nr.al.newest, nr.utah_newest, nr.ff.model_run = real
+        nr.am.newest_single, nr.am.newest_flow, nr.am.newest_snow, nr.al.newest, nr.utah_newest, nr.ff.model_run, nr.ee.newest = real
 
 
 def test_a_job_already_going_is_not_started_again():
@@ -130,6 +163,47 @@ def test_a_job_already_going_is_not_started_again():
         assert not any("dispatches" in x for x in asked)
     finally:
         nr.api, nr.holds, nr.posted = real
+
+
+def test_a_job_that_can_t_be_started_leaves_the_others_their_start():
+    """A disabled workflow answers a dispatch with 422."""
+    real, sent = (nr.api, nr.holds, nr.posted, nr.due, nr.time.sleep), []
+
+    def api(path, data=None, raw=False):
+        if data is None:
+            return {"workflow_runs": []}
+        sent.append(path.split("/")[2])
+        if "early_ens" in path:
+            raise nr.urllib.error.HTTPError(path, 422, "Unprocessable Entity", None, None)
+
+    class Stop(Exception):
+        pass
+
+    def sleep(s):
+        raise Stop
+    nr.api, nr.holds, nr.posted, nr.time.sleep = api, dict, lambda now, have: {}, sleep
+    nr.due = lambda have, new: [("early_ens", "early European", B), ("plumes", "utah", B), ("app", "track", B)]
+    try:
+        with contextlib.redirect_stdout(io.StringIO()) as said:
+            try:
+                nr.main([])                                             # one look; it ends there when the hour's watch is nearly over
+            except Stop:
+                pass
+        assert sent == ["early_ens.yml", "plumes.yml", "app.yml"], sent
+        assert "::warning::early_ens couldn't be started: HTTPError: HTTP Error 422" in said.getvalue()
+    finally:
+        nr.api, nr.holds, nr.posted, nr.due, nr.time.sleep = real
+
+
+def test_the_early_read_is_started_twice_a_run_at_most_whatever_the_watch():
+    real, now, runs = nr.api, dt.datetime(2026, 12, 24, 21, 20, tzinfo=dt.timezone.utc), []      # 2:20 pm MT, the third watch of the 12z's window
+    nr.api = lambda path, data=None, raw=False: {"workflow_runs": [{"status": "completed", "event": "workflow_dispatch", "created_at": t} for t in runs]}
+    try:
+        for runs, held in ((["2026-12-24T09:20:00Z", "2026-12-24T08:06:00Z"], False), (["2026-12-24T20:06:00Z", "2026-12-24T09:20:00Z", "2026-12-24T08:06:00Z"], False),        # the 00z's don't count
+                           (["2026-12-24T20:40:00Z", "2026-12-24T20:06:00Z"], True)):
+            assert nr.under_way("early_ens", now) == held and not nr.under_way("flow", now)
+    finally:
+        nr.api = real
 
 
 if __name__ == "__main__":
