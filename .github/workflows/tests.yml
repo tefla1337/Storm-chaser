@@ -20,6 +20,11 @@ on:
 permissions:
   contents: read
 
+# A newer push to a pull request stops the run on the older one; main always finishes.
+concurrency:
+  group: tests-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
 jobs:
   tests:
     runs-on: ubuntu-latest
@@ -38,17 +43,29 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y -qq tesseract-ocr >/dev/null
 
+      # Four at a time, each to its own log (Dec 27 2026: one at a time took 8 minutes). Longest first, so none is left to run alone at the end;
+      # a new test needs no entry here. A test that hangs is stopped after 8 minutes (exit 124) and named. One thread for tesseract, or its copies fight over the cores.
       - name: Run every pipeline/test_*.py (from the repo root)
+        env:
+          OMP_THREAD_LIMIT: 1
+          LONG: test_rrfs_save test_app_open test_utah_fam test_app_data test_formula_fit test_check_freshness
         run: |
           rm -rf live cases playbook DECISIONS.md TODO.md IMPROVE.md
+          logs=$(mktemp -d)
+          export logs
+          { for t in $LONG; do ls "pipeline/$t.py" || true; done; ls pipeline/test_*.py; } | awk '!seen[$0]++' > "$logs/list"
+          xargs -P 4 -I{} bash -c 'n=$(basename {}); s=$SECONDS; timeout 480 python3 {} > "$logs/$n.log" 2>&1; echo "$? $((SECONDS - s))" > "$logs/$n.exit"' < "$logs/list" || true
           failed=""
           for f in pipeline/test_*.py; do
-            echo "::group::$f"
-            if python3 "$f"; then echo "PASS $f"; else echo "FAIL $f (exit $?)"; failed="$failed $f"; fi
+            n=$(basename "$f")
+            read -r code secs < "$logs/$n.exit" || { code="none, it never finished"; secs="?"; }
+            echo "::group::$f ($secs s)"
+            cat "$logs/$n.log" || true; echo
+            if [ "$code" = 0 ]; then echo "PASS $f"; else echo "FAIL $f (exit $code)"; failed="$failed $f"; fi
             echo "::endgroup::"
           done
           if [ -n "$failed" ]; then
             echo "Failed:$failed"
             exit 1
           fi
-          echo "All test files passed."
+          echo "All $(wc -l < "$logs/list") test files passed."
