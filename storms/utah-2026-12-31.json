@@ -30,6 +30,8 @@
   "flow/google_weathernext2_ensemble/2026122612.json",
   "flow/google_weathernext2_ensemble/2026122700.json",
   "flow/ncep_aigefs025/2026122606.json",
+  "flow/ncep_aigefs025/2026122618.json",
+  "flow/ncep_aigefs025/2026122700.json",
   "flow/ncep_gefs05/2026122600.json",
   "flow/ncep_gefs05/2026122606.json",
   "flow/ncep_gefs05/2026122612.json",
@@ -40,6 +42,7 @@
   "flow/nws/202612270008.json",
   "flow/nws/202612270017.json",
   "text/alta/2026122600.json",
+  "text/alta/2026122700.json",
   "text/lake/2026122600.txt",
   "text/lake/2026122700.txt"
  ],
@@ -62,6 +65,8 @@
   "flow/google_weathernext2_ensemble/2026122612.json": "cycle",
   "flow/google_weathernext2_ensemble/2026122700.json": "cycle",
   "flow/ncep_aigefs025/2026122606.json": "issued",
+  "flow/ncep_aigefs025/2026122618.json": "issued",
+  "flow/ncep_aigefs025/2026122700.json": "cycle",
   "flow/ncep_gefs05/2026122600.json": "cycle",
   "flow/ncep_gefs05/2026122606.json": "issued",
   "flow/ncep_gefs05/2026122612.json": "cycle",
@@ -72,6 +77,7 @@
   "flow/nws/202612270008.json": "cycle",
   "flow/nws/202612270017.json": "cycle",
   "text/alta/2026122600.json": "issued",
+  "text/alta/2026122700.json": "cycle",
   "text/lake/2026122600.txt": "cycle",
   "text/lake/2026122700.txt": "cycle"
  },
