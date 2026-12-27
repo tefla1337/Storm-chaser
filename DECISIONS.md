@@ -14,6 +14,7 @@ without new evidence, and name the line you're challenging when you do.
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
 ## 2026-12-26
+- Three layers come off the storm maps to free 332 MB for ground detail: the close-up aerial photos, the record snow depth (and Alta's thin Christmas 2025), and Snowmass's map; "Highlands stays" ("yeah we can remove the following as you rec"). Snowmass's forecast and grading go on. How to bring each back: `README.md` on `storm-maps`, "Taken off the site".
 - The storm maps' text says a change of wind can be missing from the forecast, not only early or late (decision card, "Yes, add it"; 8f677c09 on `storm-maps`, its own undo). → `research/backtest.md`, "Does HRRR turn the wind early or late at the Colorado mountains?"
 - Three more yeses, live on `storm-maps`, each its own undo: Aspen Highlands' five named spots, 3D rock and 203,000 trees (30e6031c), Copper's 47,000 trees on and around steep runs (2530ce45), Jackson's ten names and 45,000 trees (7bcd8478). → `make/look/looks/place-spots/` there
 - Ski zones on the storm maps keep an outline, in a different color than the runs, instead of shading: dashed purple, live (decision card, "Yes, put them live"; 6e669c91). → `make/look/zones/` there

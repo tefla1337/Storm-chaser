@@ -1949,10 +1949,7 @@
     SCEC2: [["abasin", "A-Basin"]],
     CO070: [["copper", "Copper"]],
     STORM: [["steamboat", "Steamboat"]],
-    SMASS: [
-      ["snowmass", "Snowmass"],
-      ["highlands", "Aspen Highlands"],
-    ],
+    SMASS: [["highlands", "Aspen Highlands"]],
     CLN: [
       ["altabird:Alta", "Alta"],
       ["altabird:Snowbird", "Snowbird"],
