@@ -125,7 +125,8 @@ item when it's done (CLAUDE.md, "One home per fact").
       "Ridge-topping jet" needs a second case. Recheck `model-trust.md` size. Review-value check (`IMPROVE.md`).
       Update forecaster cards (`playbook/forecasters/` "Calibration so far") from expert scores (scorecard,
       "Experts and outside models").
-- [ ] **By Thu Apr 15 2027:** write the scorer for the avalanche center's 2 km model on invented data and have it reviewed (`research/PLAN.md` §72). It then prints counts only until Apr 30.
+- [ ] **By Tue Feb 9 2027:** write the scorer for the avalanche center's 2 km model on invented data and have it reviewed (`research/PLAN.md` §72). It prints counts only, but for the two looks and the Apr 30 read.
+- [ ] **Wed Feb 10 and Wed Mar 10 2027, with our calls' looks:** a first look at that model beside NBM and HRRR, storm by storm, told to Aybars as a first impression; nothing changes because of it (`research/PLAN.md` §72, "Two early looks").
 - [ ] **Fri Apr 30 2027:** the one read of the avalanche center's 2 km model beside NBM and HRRR (`research/PLAN.md` §72). Then its outcome's proposal to Aybars: keep saving it (the save stops itself after Apr 30: `LAST` in `pipeline/caic_save.py`) or drop it. Write the page so Aybars can send it to the center, where someone asked what this work is about.
 - [ ] **Dec 12 2027:** renew the cron-job.org token (`pipeline/README.md`).
 

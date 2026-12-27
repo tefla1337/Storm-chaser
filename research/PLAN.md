@@ -4737,7 +4737,8 @@ So a real lean is seen, and a made-up one gets through up to 4 times in 60. One 
 
 ## 72. Does the avalanche center's 2 km model help in Colorado? (rules fixed Dec 27 2026, before any of its forecasts was set beside a report or a gauge)
 **Why.** The Colorado Avalanche Information Center runs its own WRF over Colorado: 2 km, 84 hours, four times a day. Aybars has long thought it could help on Colorado days (Tier 3), which are most ski days here. HRRR stops at 48 h and the RRFS charts at 60, so for the third day out our number is
-NBM's with nothing finer beside it. **Gate:** whether that number, or the next morning's, leans on this model next winter, and whether we go on saving it. Nothing this winter: no brief, call or page quotes it.
+NBM's with nothing finer beside it. **Gate:** whether that number, or the next morning's, leans on this model next winter, and whether we go on saving it. Nothing this winter: no brief or call quotes it. The app sets it beside HRRR and Utah's RRFS for
+the next morning, to look at only (Aybars, Dec 27: "Can we show this alongside our other short range models at the same points?").
 
 **Not blind to.** The 12z run of Dec 27 (dry, 0.2 to 1.1" in 84 h), read for its layout only. The center's own papers (`playbook/sources.md`): low on mornings picked because 4"+ fell, which makes any model look low; 11 mornings of 2016; an older version. `cases/colorado/colorado-2026-03-06.md`: it
 drew a snow hole over Summit and Grand counties that didn't happen. §§6, 10 and 11 on HRRR and NBM.
@@ -4766,7 +4767,10 @@ Nothing else gets a reading. Beside them, as descriptions: C against N alone; CH
 - **Its snow for each inch of its water,** beside the stake's own where the stake reports water.
 - **Wind, by day (9 am to 4 pm), hours from its 12z run the day before:** the hourly mean at A-Basin's summit (CAABT, 530 ft above its point), with the rank match and the ratio, HRRR's 80 m wind beside. Copper's top and Storm Peak stand 1,300 and 940 ft over its points, so there only the rank match.
 
-**One look, Apr 30 2027.** Before it the scorer prints counts of rows, storms and lost runs, no miss and no vote. **How likely is an answer?** §11 counted 10 Colorado storms in Nov 1 to Dec 22, at five sites with RRFS in the count, so 20 to 25 by then is hopeful, before ties and lost runs; 24 votes pass 10% of the time if it truly wins 60% of storms, 39% at 70%, 81% at 80%. So "not shown" is the likeliest answer even
+**Two early looks, Wed Feb 10 and Wed Mar 10 2027 (Aybars, Dec 27: "What about a mid season check in?"; added before any result was read).** By hand, the same days as our own calls' looks. For each table: every row so far with what fell, each member's inches and miss, and the mean and median miss, rows and storms beside each. No vote, no P, no pass.
+They are a first impression, told to Aybars as one. The rules, members, averages and pairs above don't change because of them, and no number of ours does. The saves go on whatever they show, unless Aybars says stop; then there is no Apr 30 read, and the record says why.
+
+**One read, Apr 30 2027,** of every storm since the start, the early looks' included. Outside those two days the scorer prints counts of rows, storms and lost runs, no miss and no vote. **How likely is an answer?** §11 counted 10 Colorado storms in Nov 1 to Dec 22, at five sites with RRFS in the count, so 20 to 25 by then is hopeful, before ties and lost runs; 24 votes pass 10% of the time if it truly wins 60% of storms, 39% at 70%, 81% at 80%. So "not shown" is the likeliest answer even
 to a real, modest gain.
 
 **Outcomes, each a proposal to Aybars.** *What our numbers do:*
@@ -4782,7 +4786,7 @@ Either way the page is written so Aybars can send it to the center.
 
 **Weak spots.** One winter, three stakes that share storms. C's hourly snow is rounded to 0.1" and its run total mends the sum, not the hour. Its points sit below the stakes at Steamboat (990 ft) and Copper (530 ft) and above A-Basin's (430 ft), so a miss may be the height, not the model. The hour a row covers isn't stated
 on the page; the hour ending then is assumed. The center may change the model without notice: the page has no version. If it does and says so, storms before and after are shown apart.
-**Built in** `pipeline/caic_save.py` (the save; reads no report). The scorer is written on invented data and reviewed by Apr 15 (`TODO.md`).
+**Built in** `pipeline/caic_save.py` (the save; reads no report). The scorer is written on invented data and reviewed by Feb 9 (`TODO.md`).
 
 ## Order
 1. Done Dec 15: the archive probe; the Rendezvous Bowl record; the first extraction sample (result and next
