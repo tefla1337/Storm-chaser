@@ -83,5 +83,5 @@ check("MISSING" in text() and not list(root.glob("runs/similar/*")), "a blank va
 # --- where it runs ---
 flow = (HERE.parent / ".github/workflows/flow.yml").read_text()
 step = flow[flow.index("- name: Past storms like"):flow.index("- name: Cold and calm")]
-check(all(x in step for x in ("continue-on-error: true", "timeout-minutes", "similar_storms.py due archive", "similar_storms.py run archive")) and step.count("- name") == 1, "a step of the flow workflow, time-limited, never fatal")
+check(all(x in step for x in ("continue-on-error: true", "timeout-minutes", "similar_storms.py due archive", "similar_storms.py run archive", "set past-storms storm-ski rendezvous-bowl")) and step.count("- name") == 1, "a step of the flow workflow, time-limited, never fatal")
 print("all past storm list checks passed")

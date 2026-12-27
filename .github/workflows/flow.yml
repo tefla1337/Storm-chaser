@@ -83,7 +83,7 @@ jobs:
           if python3 main/pipeline/similar_storms.py due archive; then
             pip install -q pygrib numpy requests || echo "::warning::similar_storms: readers not installed"
             git clone -q --depth 1 --filter=blob:none --sparse --branch research-data "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" research \
-              && git -C research sparse-checkout set past-storms storm-ski || echo "::warning::similar_storms: research-data not fetched"
+              && git -C research sparse-checkout set past-storms storm-ski rendezvous-bowl || echo "::warning::similar_storms: research-data not fetched"
           fi
           python3 main/pipeline/similar_storms.py run archive research
 

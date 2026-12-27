@@ -2,7 +2,7 @@
 """The ten past storms that looked most like the one Alta has coming, and how they turned out, for the words of an open trip. Once a day; moves no number and no call.
 The match, its test and its limits: research/past_storms.py, research/PLAN.md section 60, research/backtest.md "Do past storms that looked like this one".
 
-Usage (FLOW is a checkout of the flow branch, DATA one of research-data with past-storms/ and storm-ski/):
+Usage (FLOW is a checkout of the flow branch, DATA one of research-data with past-storms/, storm-ski/ and rendezvous-bowl/):
     similar_storms.py due FLOW         exit 0 if a run still has to be matched, 1 if today's is stored
     similar_storms.py run FLOW DATA    matches the newest 00z run once and writes latest/similar.md (.github/workflows/flow.yml)
 
@@ -20,7 +20,8 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 D1, KEEP_DAYS = dt.timedelta(1), 8
 # How many good ski days of four the ten averaged, and what that said about the storm in the test: two or more good days came 21% of the time under 1,
-# 33 and 52% in between, 72% at 2 or more, against about 42% for the size alone.
+# 33 and 52% in between, 72% at 2 or more, against about 42% for the size alone. The test took its ten from five members; `like` takes the ten that came
+# up most in six sets of five, so the word rests on the test but was not itself tested.
 WORSE, BETTER, KNOWN = 1, 2, 8
 
 
