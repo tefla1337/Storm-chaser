@@ -994,7 +994,7 @@ check(set(b.STAKE_SITE.values()) == {s for s in sf.SLICE_REGION if s != "CLN"},
 rt = "\n".join(b.snow_member_table(rr, "SRC", reported_only=True))
 check("| 6\"+, available rows of leads 1-7 | 7 | 1 | thin: counts only | 0 | 7 | 0 |" in rt and "| 6\"+, lead 4-7 | 4 | 1 |" in rt
       and "| 12\"+, available rows of leads 1-7 | 0 | 0 | thin: counts only | 0 | 0 | 0 |" in rt,
-      "beside (d): reported 6\"+ mornings x leads; p50 0.50\"+ (both), p90 0.50\"+ (range reached it), neither")
+      "beside (d): reported 6\"+ mornings x leads; p50 0.50\"+ (both), p90 0.50\"+ (includes both), neither")
 r12 = [{"key": (n, l), "site": "STORM", "season": 2024, "snow_ml": b.as_snow(ml), "snow_hi": b.as_snow(hi), "obs_snow": obs,
         "snow_from": M, "snow_to": M, "lead": l} for n, (obs, ml, hi, l) in enumerate(
             ((12.0, 1.00, 1.00, 1), (12.0, 0.99, 1.00, 2), (12.0, 0.5, 0.99, 3), (11.9, 1.2, 2.0, 1)))]

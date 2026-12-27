@@ -1574,7 +1574,7 @@ range on the same kinds of days", never one population.
   Collins bias point the same way, but this bias is partly set by membership (Q2 above): it adds no support to that line.
 
 ### Proposals (nothing edited)
-1. Relabel table (d)'s column "Blend p90 at it (includes 'both')" in `blend_score.py` (light review; no count changes).
+1. Relabel table (d)'s column "Blend p90 at it (includes 'both')" in `blend_score.py` (light review; no count changes): done Dec 27.
 2. When the live 6"+ slice is first read, print this file's Q1 and Q2 lines beside it with both sets of n, and say in
    the same breath that the population differs (our calls, v5.x, live leads) as the header requires.
 
@@ -1988,10 +1988,11 @@ surprise set's 21 shape rows are left out (outcome-selected).
 | All lines | +8.3 [+2.2, +14.4]; n=142 (25): **understated** | +7.4 [+2.6, +12.2]; n=340 (47): **understated** |
 | All lines, sensitivity rows | +9.0 [+0.3, +18.0]; n=94 (19) | +9.0 [+4.2, +12.1]; n=44 (6): no label |
 
-Brier scores, all lines: withdrawn until a rerun on the private record. The first run scored the reference with one
-pooled share across lines, not each line's own share as defined (fixed in review, PR 85); separating 6" alone already
-moves batch 1's reference from 0.224 to 0.198 (ChatGPT's arithmetic from the counts above), against 0.184 for the
-stated odds. By stated chance, all lines (reached of lines): batch 1
+Brier scores, all lines, each line against its own observed share (rerun Dec 21 on the private record at 30e1e22; the
+first run used one pooled share and was withdrawn): the stated odds 0.184 against 0.197 in batch 1 (142 lines, 67 rows,
+25 replays) and 0.167 against 0.201 in batch 2 (340 lines, 161 rows, 47 replays). On the sensitivity rows 0.185 against
+0.215 (94 lines, 43 rows) and 0.137 against 0.170 (44 lines, 22 rows: no label). No label moved. Lower is closer; the
+reference saw the answers, and this is a description. By stated chance, all lines (reached of lines): batch 1
 5–20% 16 of 83, 25–45% 11 of 27, 50% 5 of 10, 55–75% 11 of 17, 80–95% 5 of 5; batch 2 25 of 187, 37 of 76,
 15 of 20, 23 of 37, 19 of 20. Live: 6 lines from 5 rows (5 windows), 1 reached: counts only.
 
