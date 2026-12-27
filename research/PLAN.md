@@ -4555,6 +4555,35 @@ So a swing in what falls from winter to winter, which is what spoiled the inches
 **Read Dec 27 2026, once** (24c6bfa): "The words mean something", "Holds from winter to winter", and "Say it" at all five (`research/backtest.md`, "Colorado past the end of NBM in words").
 **Built in** `research/far_words.py` (`counts`, `tries`; `gauges` and `score` refuse without `--reviewed`). Tests: `pipeline/test_far_words.py`, invented data. Forecasts: `colorado-chart/` on `research-data`. **Order of work:** rules and code reviewed on a different model; the gauges; the reports, once; the reading in `research/backtest.md`, checked; one PR.
 
+## 68. On a storm day, could we have said which lifts would open late? (rules fixed Dec 27 2026, before any opening was set beside a wind or a forecast)
+**Why.** Aybars, Dec 27 2026: "It would be helpful to know expected or possible wind or avy mitigation holds for relevant lifts if the storm is big." The GO-day page already names lifts that "could be on hold", from wind, and says upper lifts may open late from 6" of new snow (`pipeline/ski_day.py`); neither line was ever set beside a lift. **Gate:** those two lines, and whether the updates may say the same for Snowbird or any other mountain. Nothing on a page changes without his yes.
+
+**The record.** Mineral Basin at Snowbird, from the resort's own posts (`research-data`, `storm-ski/mineral.csv`). Only Jan 15 2018 to Mar 14 2020, when it posted nearly every day the lifts ran: 251 days open, held or shut. Later the account posts mostly when something is late, so a quiet day can't be told from a normal one. **Late:** not open by 11 am, held or shut all day. Three open days with no hour posted are left out. The posts often don't say why, so wind and avalanche work are one outcome here.
+
+**What we would have known**
+- **At 4 am:** Collins' new snow on that morning's report (the page's own is a stake at 4 am), and the strongest hour from 9 am to 1 pm of HRRR's 2 am run at the cell and factor the storm maps use for Snowbird (`app_wind.py`: 1.06).
+- **Two or three days ahead:** the American control run's snow over 48 hours and its wind at 700 mb, already on file by date (`storm-ski/cold_calm.csv`; no winter 2019-20).
+
+**Reading 1, the page's two lines as they stand** (6" or more on the report; average wind times 1.72 at 35 mph or more), each alone and either one: flagged days late, other days late, share of the late days caught.
+- **"Worth saying as likely":** flagged days late 60% or more with the 90% range over 45%, and half of the late days caught.
+- **"Worth saying as a maybe":** flagged days late at least twice as often as the others, the 90% range of that ratio over 1.3.
+- **"No use":** anything else.
+
+**Reading 2, two or three days ahead:** the same words, for the fifth of days with the most forecast snow, the fifth with the most wind, and either. A fifth, so no line is picked after seeing it.
+
+**Beside them, no reading:** how often a late day had more snow, or more wind, than an open one (50% is chance); a table of snow by wind; the same for not open by 1 pm; each winter; the days after a late day left out, since a long closure counts many times.
+Ranges: weeks redrawn whole, 4,000 times. One run.
+
+**Seen before the rules were fixed.** §34's count by day of the storm: open by 11 am on 1 of 16 first big mornings, 7 of 16, 7 of 15, 10 of 14 on the next three, and 76% of all posted days. So big snow is known to go with late openings, and reading 1's snow line is expected to pass; its size, the wind and the forecasts aren't known. **Weak spots:** one lift at one resort, two winters and a half; Mineral Basin is a back side reached by a tunnel or the ridge and is held far more than front-side lifts, so its odds are not another lift's; an older HRRR than today's; posts read by hand.
+**If Aybars allows the rest of the posts to be read,** other lifts at Snowbird and Alta are read once by the same rules, each lift on the days its account posted daily. Built in `research/lift_holds.py` (`pull`, `read`).
+
+**Corrected after the first reading (Dec 27 2026).** Collins' record lists few dry days, and the first run left out the 57 it lacks where the gauge beside it says dry. They now count as 0", as §34 reads that record. No word changed: before, snow 71% late against 13%, wind 45 against 11, either 44 against 2; after, in `research/backtest.md`.
+
+**The other lifts (Aybars allowed it Dec 27 2026; fixed before any of them was set beside snow, wind or a forecast, but after two winters of their states had been read off the posts).** A script in the page turns each post into a state per lift at 11 am and 1 pm: open, held, closed, or nothing said; no post is kept. Checked first against Mineral Basin's hand-read record.
+- **A lift's day counts** when its state at 11 am was said and it had been open on one of the 7 days before. The second leaves out lifts whose season hasn't begun or that are shut for repairs. **Late:** held or closed at 11 am.
+- **Reading 3, lift by lift:** §68's words, on reading 1's flags, plus **both** (6" or more and the wind; added after the first run had shown Mineral Basin by snow and wind, so not a fresh test for that lift). A lift late on fewer than 10 days gets no word, only its count. Lifts of one resort share their storms, so they are not separate proofs.
+- **Beside it, no reading:** which lifts were late on the days with both; Alta's lifts with the wind factor the maps use for Alta (0.92).
+
 ## 69. Past day 10 at Alta and Jackson, do the inches run off by whole winters, and do the words hold up better? (rules fixed Dec 27 2026, revised the same morning after review, before any word was set beside a report there)
 **Why.** Aybars, Dec 27, on Colorado's inches ten to fourteen mornings out coming to 1.36 to 1.53 times what fell in 2025-26: "That overshoot seems significant and a thing we should look into figuring out", then "What use is a correction if it just creates (significant?) error in a new direction. Idk just want to be careful while pragmatic thag this isn't precise". §67 then found that three words hold there. The redesign still gives Alta and Jackson inches on each of those mornings, from the same two ensembles. Taking the question there was Claude's idea, not his. **Gate:** what the redesign says on those mornings at Alta and Jackson: inches, as now, or §67's word for the stretch. The live app's 15-day chart isn't in question. How the app reads waits for his yes.
 
@@ -4671,3 +4700,4 @@ Reading 3 asks whether the inches earn being inches. A word is only three steps,
 56. Done Dec 27: §64's check of Colorado's good ski day against skiers' words (`research/backtest.md`, "Does our Colorado "good ski day" match how days there skied?"): "Leans the right way, too weak to use", 62% against a bar of 65, with a wind check that said no once in 696 fresh days at Winter Park and Copper. Measured wind on top, looked at once after it: "Nothing to go on", 47% of pairs, dropped. So Alta and Colorado are not compared in good days.
 57. Done Dec 27: §66's test of inches past the end of NBM in Colorado (`research/backtest.md`, "Colorado on the 15-day chart"): "Show it" at four, "Leave it out" at Winter Park. Set aside the same morning, because a whole winter's level swings.
 58. Done Dec 27: §67's test of words in their place (`research/backtest.md`, "Colorado past the end of NBM in words"): they hold at all five, so they are put to Aybars; Alta and Jackson past day 10 are next (`IMPROVE.md`).
+59. Done Dec 27: §68's look back at late lift openings at Snowbird (`research/backtest.md`, "Which lifts open late on a storm day"): Mineral Basin and Baldy "Worth saying as likely" with 6" or more and wind, others a maybe or less; two or three days out a maybe. No record found for Colorado or Jackson. Its one sentence waits for Aybars.
