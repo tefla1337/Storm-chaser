@@ -9,8 +9,8 @@ from the 10th or 11th report morning to the 14th (no factor), over what the same
 The page takes the word that starts on its first morning without NBM. In Colorado it stands alone; at Alta and Jackson over the inches, which came closer to what fell than the word did (Aybars, Dec 27 2026).
 "morning" is what a winter morning brings in Colorado on average, six winters of the resort's own reports.
 THE SNOW. In Colorado: water in the one cell Open-Meteo answers with, times Utah's snow ratio at the resort's stake. Alta and Jackson: the 15-day chart's own members (radar.json, app_radar.py) with the water factor taken out again, so the word stands on the snow under it.
-Those two have their own run, the newest 00z in the chart from both ensembles. Alta's usual holds the chart's 10% off (app_radar.TRIM): if that changes, make far_usual.json again.
-LIMITS. The 00z runs only, as tested, with a run date from Nov 24 to Mar 23: no word outside. The test was on mornings 10 to 14 together; from the 11th on is the same word on one morning less, and at Alta and Jackson it held as well. It says nothing on which morning or how many inches.
+Those two have their own run, the newest 00z in the chart from both ensembles; for a few hours its European can be our own early read (app_radar.py, EARLY), about 6% high at Alta on the one day checked, which moves the share by about 0.03. Alta's usual holds the chart's 10% off (app_radar.TRIM): if that changes, make far_usual.json again.
+LIMITS. The 00z runs only, as tested, with a run date from Nov 24 to Mar 23 (Mar 22 in a leap winter): no word outside. The test was on mornings 10 to 14 together; from the 11th on is the same word on one morning less, and at Alta and Jackson it held as well. It says nothing on which morning or how many inches.
 Report mornings end at 5 am here; the test had Alta's at 4 am and Jackson's at 11 am (the same word on 97% of past runs).
 A word moves with a model's own level: when a new version of either ensemble goes live, set its snow over the other's against the last winters' first (section 67).
 """
@@ -78,12 +78,27 @@ def words(run, by):
 
 
 def far(site, now):
-    """Reads what is new, writes far-words.json, and returns what went wrong."""
+    """Writes far-words.json from what is at hand, then reads what is new and writes it again: Alta and Jackson ask nobody, so they never wait for a slow answer. Returns what went wrong."""
     f, bad = site / "data" / "far-words.json", []
     try:
         held = json.loads(f.read_text())["held"]
     except (OSError, ValueError, KeyError):
         held = {}
+    try:
+        theirs, by = chart(site, now)
+        two = words(theirs, by) if theirs else {}
+    except (OSError, ValueError, KeyError, IndexError) as e:
+        theirs, two = None, {}
+        bad.append(f"Alta and Jackson, from radar.json: {type(e).__name__}: {e}"[:200])
+
+    def save():
+        kept = {n: {r: v for r, v in sorted(by.items(), reverse=True) if now - am.when(r) <= KEEP} for n, by in held.items()}
+        both = set.intersection(*(set(kept.get(n, {})) for n in MODELS.values()))     # the newest run both ensembles have
+        run = max(both) if both else None
+        places = words(run, {n: kept[n][run] for n in MODELS.values()}) if run else {}
+        out = {"made": am.iso(now), "run": run, "last": (am.when(run).date() + dt.timedelta(days=LAST)).isoformat() if run else None, "chart": theirs, "places": places | two, "morning": MORNING, "held": kept}
+        f.write_text(json.dumps(out, separators=(",", ":")))
+    save()
     with cf.ThreadPoolExecutor(len(MODELS)) as pool:
         for name, job in {n: pool.submit(one, k, n, held.get(n, {}).keys()) for k, n in MODELS.items()}.items():
             try:
@@ -92,18 +107,7 @@ def far(site, now):
                     held.setdefault(name, {})[got[0]] = got[1]
             except Exception as e:  # noqa: BLE001  one ensemble down must not take the other's runs
                 bad.append(f"{name}: {type(e).__name__}: {e}"[:200])
-    held = {n: {r: v for r, v in sorted(by.items(), reverse=True) if now - am.when(r) <= KEEP} for n, by in held.items()}
-    both = set.intersection(*(set(held.get(n, {})) for n in MODELS.values()))     # the newest run both ensembles have
-    run = max(both) if both else None
-    places = words(run, {n: held[n][run] for n in MODELS.values()}) if run else {}
-    try:
-        theirs, by = chart(site, now)
-        places |= words(theirs, by) if theirs else {}
-    except (OSError, ValueError, KeyError, IndexError) as e:
-        theirs = None
-        bad.append(f"Alta and Jackson, from radar.json: {type(e).__name__}: {e}"[:200])
-    out = {"made": am.iso(now), "run": run, "last": (am.when(run).date() + dt.timedelta(days=LAST)).isoformat() if run else None, "chart": theirs, "places": places, "morning": MORNING, "held": held}
-    f.write_text(json.dumps(out, separators=(",", ":")))
+    save()
     return bad
 
 

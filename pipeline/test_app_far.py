@@ -137,6 +137,14 @@ def test_what_it_keeps():
         bad, j, ask = run_far(site, {eu: RUN + dt.timedelta(hours=6), us: RUN})
         assert not bad and set(ask) == {us} and j["run"] == RUN_ID and j["last"] == "2027-01-07" and j["places"]["STORM"]["2027-01-03"]["word"] in ("snowier", "about usual", "quieter") and j["places"]["CLN"]["2027-01-03"]["word"] == "snowier"
         assert run_far(site, {eu: RUN, us: RUN})[2] == []                                                            # held: nothing is asked again
+        was, ar.newest = ar.newest, lambda model: (_ for _ in ()).throw(SystemExit(json.loads((site / "data" / "far-words.json").read_text())["made"]))
+        try:
+            af.far(site, NOW + dt.timedelta(minutes=30))
+            raise AssertionError("the read should have been cut off")
+        except SystemExit as e:
+            assert str(e) == am.iso(NOW + dt.timedelta(minutes=30))                                                  # cut off in its reads, it has already written what was at hand
+        finally:
+            ar.newest = was
         bad, j, _ = run_far(site, {eu: next_day, us: next_day}, fail=(us,), now=next_day + dt.timedelta(hours=9))
         assert len(bad) == 1 and bad[0].startswith("American: ") and j["run"] == RUN_ID                              # the last run both have
         bad, j, _ = run_far(site, {eu: RUN, us: RUN}, now=RUN + dt.timedelta(days=2, hours=1))
