@@ -191,10 +191,10 @@ def counts(data, private):
         known = np.array([c.got_alta is not None and c.got_home is not None for c in ch])
         q = a >= STORM
         print(f"first morning {first}: Alta {STORM}\"+ in {q.sum()} of {len(ch)} runs, {(q & known).sum()} with every report, {len(p15.Draws([c.day for c, k in zip(ch, q & known) if k], n=1).blocks)} ten-day blocks, "
-              f"by winter {[int(sum(q & known & np.array([c.season == s for c in ch]))) for s in p15.OLD + p15.NEW]}; Colorado's number {EDGE}\"+ in {(q & known & (h >= EDGE)).sum()}, ours {EDGE}\" or more apart in {(q & known & (a - h >= EDGE)).sum()}; "
+              f"by winter {[int(sum(q & known & np.array([c.season == s for c in ch]))) for s in p15.OLD + p15.NEW]}; Colorado's number {EDGE}\"+ in {(q & known & (h >= EDGE)).sum()}, Alta's {EDGE}\" or more above it in {(q & known & (a - h >= EDGE)).sum()}; "
               "home is " + ", ".join(f"{HOME[k]} {v}" for k, v in collections.Counter(c.where for c, k in zip(ch, q) if k).most_common()))
     old = [c for c in old_choices(data, have) if c.alta >= STORM]
-    print(f"older winters: {len(old)} runs of {STORM}\"+ at Alta, {sum(None not in (c.got_alta, c.got_home) for c in old)} with every report, {sum(c.alta - c.home >= EDGE for c in old)} with {EDGE}\" or more between the numbers")
+    print(f"older winters: {len(old)} runs of {STORM}\"+ at Alta, {sum(None not in (c.got_alta, c.got_home) for c in old)} with every report, {sum(c.alta - c.home >= EDGE for c in old)} with Alta's {EDGE}\" or more above home's")
 
 
 # ---------- fifteen older winters ----------
@@ -233,16 +233,16 @@ def old_forecasts(data):
     return {k: dict(zip(range(3, 10), np.mean(v, 0))) for k, v in part.items() if len(v) == 5}
 
 
-def old_choices(data, have, first=MAIN):
+def old_choices(data, have, first=MAIN, homes=tuple(GAUGE)):
     """As choices(), a number a place: the straight line of what fell on the forecast water, both over the trip's mornings, from the other older winters."""
     fc, (fell, _) = old_forecasts(data), old_reports(data, have)
     call = {k: sum(v[first + i] for i in range(DAYS)) for k, v in fc.items()}
     got = {}
-    for c, d in fc:
+    for c, d in (k for k in fc if k[0] in (ALTA, *homes)):
         v = [fell[c].get(d + p15.D1 * (first + i)) for i in range(DAYS)]
         got[c, d] = None if None in v else sum(v)
     line = {}
-    for c in (ALTA, *GAUGE):
+    for c in (ALTA, *homes):
         for w in OLDER:
             x, y = np.array([(call[k], got[k]) for k in call if k[0] == c and p15.winter(k[1]) != w and got[k] is not None]).T
             b = np.cov(x, y)[0, 1] / x.var(ddof=1)
@@ -250,10 +250,10 @@ def old_choices(data, have, first=MAIN):
     out = []
     for d in sorted({k[1] for k in fc}):
         w = p15.winter(d)
-        if all((c, d) in call for c in (ALTA, *GAUGE)):
-            n = {c: line[c, w][0] + line[c, w][1] * call[c, d] for c in (ALTA, *GAUGE)}
-            where = max(GAUGE, key=lambda c: n[c])
-            out.append(Old(d, w, n[ALTA], n[where], where, got[ALTA, d], got[where, d], {c: n[c] for c in GAUGE}, {c: got[c, d] for c in GAUGE}))
+        if all((c, d) in call for c in (ALTA, *homes)):
+            n = {c: line[c, w][0] + line[c, w][1] * call[c, d] for c in (ALTA, *homes)}
+            where = max(homes, key=lambda c: n[c])
+            out.append(Old(d, w, n[ALTA], n[where], where, got[ALTA, d], got[where, d], {c: n[c] for c in homes}, {c: got[c, d] for c in homes}))
     return out
 
 
@@ -383,7 +383,7 @@ def says_adds(r):
 
 def picks(t, edge=EDGE):
     """{plan: which cases it drives to Alta}."""
-    out = {"Always go": np.ones(len(t["came"]), bool), "Go when our two numbers are that far apart": t["a"] - t["h"] >= edge}
+    out = {"Always go": np.ones(len(t["came"]), bool), "Go when Alta's number is that far above home's": t["a"] - t["h"] >= edge}
     if "wide" in t:
         out["Go when half the dots or more say so"] = t["wide"] >= .5
     out["Knowing what would fall"] = t["came"] >= edge
@@ -408,7 +408,7 @@ def read(ch, old, n=p15.DRAWS):
     q = [c for c in old if c.got_alta is not None and c.got_home is not None and c.alta >= STORM]
     u = dict(season=np.array([c.season for c in q]), a=np.array([c.alta for c in q]), h=np.array([c.home for c in q]), came=np.array([c.got_alta - c.got_home for c in q]))
     out["u"] = u
-    plan = "Go when our two numbers are that far apart"
+    plan = "Go when Alta's number is that far above home's"
     gain = [np.where(picks(v)[plan], 0, EDGE - v["came"]) for v in (t, u)]        # against always going: what staying saved, less what it gave up
     w = np.concatenate([np.full(len(gain[0]), 1 / 3), np.ones(len(gain[1]))])     # the six winters hold a run every day, the older ones every third day
     both = Winters(np.concatenate([t["season"], u["season"]]), n).mean(np.concatenate(gain), w)
@@ -420,7 +420,7 @@ def read(ch, old, n=p15.DRAWS):
 def dealt(ch, g):
     """The same cases with what fell moved round by a random number of places, so runs of one storm stay together and no forecast knows its own."""
     n = int(g.integers(len(ch) // 5, len(ch) * 4 // 5))
-    return [c._replace(got_alta=d.got_alta, got_home=d.got_home) for c, d in zip(ch, ch[n:] + ch[:n])]
+    return [c._replace(got_alta=d.got_alta, got_home=d.got_home, got_every=d.got_every) for c, d in zip(ch, ch[n:] + ch[:n])]
 
 
 def tried(job):
@@ -459,6 +459,7 @@ def tried(job):
         got["Colorado as drawn: " + r["drawn"]["Colorado"]["says"]] += 1
         got["Colorado pulled apart: " + r["wide"]["Colorado"]["says"]] += 1
         got["gap as drawn: " + r["drawn"]["The gap"]["says"]] += 1
+        got["gap pulled apart: " + r["wide"]["The gap"]["says"]] += 1
         for w in r["says"]:
             got[w] += 1
     return ("forecasts worth nothing" if null else f"what falls is spread {true} times as wide as the dots") + f"; {k} tries: " + ", ".join(f"{w} {n}" for w, n in sorted(got.items()))
@@ -484,7 +485,12 @@ def score(data, private):
     have, fc = reports(data, private), forecasts(data)
     level = levels(fc, have)
     by = {m: choices(fc, level, have, m) for m in FIRSTS}
-    ch, old = by[MAIN], old_choices(data, have)
+    return page(by, old_choices(data, have), old_choices(data, have, homes=tuple(c for c in GAUGE if c != "SMASS")))
+
+
+def page(by, old, near):
+    """The results page. by: {days ahead: the six winters' choices}; old: the older winters'; near: the same without Snowmass, whose gauge is on another mountain."""
+    ch = by[MAIN]
     r = read(ch, old)
     t, u = r["t"], r["u"]
     L = ["# Alta or Colorado", "", f"Rules: `research/PLAN.md` section 63. Script: `research/alta_or_home.py`. Three report mornings, the first {MAIN} days after the run's date unless said. Totals and shares only; no resort's report is listed.", "",
@@ -505,11 +511,11 @@ def score(data, private):
     for lo, hi in ((0, BANDS[0]), BANDS, (BANDS[1], 1.01)):
         L.append(f"| {pct(lo)} to {pct(min(hi, 1))} | " + " | ".join(f"{pct(t[k][q].mean())}, {pct(t['won'][q].mean())}, {q.sum()}" if (q := (t[k] >= lo) & (t[k] < hi)).any() else "none" for k in ("drawn", "wide", "two")) + " |")
     g, q, parts = r["gain"]
-    L += ["", f"**3. The choice.** Going only when our two numbers are {EDGE}\" apart, against always going at {STORM}\"+: {g:+.1f}\" a case ({q[0]:+.1f} to {q[1]:+.1f}), six winters {parts[0]:+.1f}, fifteen older ones {parts[1]:+.1f}. **{r['says'][1]}.**", "",
+    L += ["", f"**3. The choice.** Going only when Alta's number is {EDGE}\" or more above home's, against always going at {STORM}\"+: {g:+.1f}\" a case ({q[0]:+.1f} to {q[1]:+.1f}), six winters {parts[0]:+.1f}, fifteen older ones {parts[1]:+.1f}. **{r['says'][1]}.**", "",
           "Inches a case over staying home, with the edge taken off Alta's:"]
     for name, v in (("Six winters, both ensembles", t), ("Fifteen older winters, five American members, Colorado from gauges", u)):
         L += ["", f"{name}, {len(v['came'])} cases; Alta beat home by {EDGE}\"+ in {pct((v['came'] >= EDGE).mean())}, home beat Alta in {pct((v['came'] < 0).mean())}; on average Alta got {v['came'].mean():.1f}\" more", "", "| Plan | Over staying | Drives | Right side |", "|---|---|---|---|", *plans(v)]
-    L += ["", "**Beside, no reading**", "", "| Our numbers apart by | Six winters: Alta by 6\"+, home more, average gap, cases | Fifteen older |", "|---|---|---|"]
+    L += ["", "**Beside, no reading**", "", "| Alta's number above home's by | Six winters: Alta by 6\"+, home more, average gap, cases | Fifteen older |", "|---|---|---|"]
     for lo, hi in ((-99, 0), (0, 6), (6, 12), (12, 99)):
         cell = []
         for v in (t, u):
@@ -529,6 +535,9 @@ def score(data, private):
         net = lambda go: f"{np.where(go, v['came'] - e, 0).mean():+.1f}\""  # noqa: E731,B023
         p = list(picks(v, e).values())
         L.append(f"| {e}\" | {pct(v['won'].mean())} | {pct(v['drawn'].mean())} | {pct(v['wide'].mean())} | {net(p[0])} | {net(p[1])} | {net(p[2])} |")
+    q = [c for c in near if c.got_alta is not None and c.got_home is not None and c.alta >= STORM]
+    v = dict(a=np.array([c.alta for c in q]), h=np.array([c.home for c in q]), came=np.array([c.got_alta - c.got_home for c in q]))
+    L += ["", f"The older winters without Snowmass (its gauge is on Independence Pass), {len(q)} cases:", "", "| Plan | Over staying | Drives | Right side |", "|---|---|---|---|", *plans(v)]
     few = [c for c in asked(ch) if None not in c.got_every.values()]
     top = [max(c.got_every.values()) for c in few]
     L += ["", f"Whatever Colorado mountain got the most, picked afterward ({len(few)} runs with all five reports): Alta beat it by {EDGE}\"+ {pct(np.mean([c.got_alta - x >= EDGE for c, x in zip(few, top)]))}, against {pct(np.mean([c.got_alta - c.got_home >= EDGE for c in few]))} for the one our number named.",

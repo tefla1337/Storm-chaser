@@ -4327,7 +4327,7 @@ So on the snow "Not shown" would mean the look probably carries less than about 
 **Weak spots.** One map a day, so a fast low is caught wherever it was at 5 am. The strongest spin in four days may be a second storm's. The hunch came from three of these same storms.
 **Built in** `research/how_far_south.py`.
 
-## 63. Alta or Colorado: do the odds hold, and would they have pointed to the better side? (rules fixed Dec 27 2026, before any report was set beside one of these odds)
+## 63. Alta or Colorado: do the odds hold, and would they have pointed to the better side? (rules fixed Dec 27 2026, revised the same morning after review, before any report was set beside one of these odds)
 **Why.** Aybars, Dec 26: a big storm in Colorado on the same days makes him less inclined to drive to Alta. The updates now weigh it in words (`pipeline/SCAN.md`, "Colorado on the same mornings"), with nothing behind them on how often home does as well. A mockup drew it as one dot per ensemble member, snow at Alta against snow at one Colorado mountain, and read off the odds that Alta wins by enough. Its own note says the Colorado spread was never checked. **Gate:** what an open Utah trip says about staying home. **Next use:** January 1 to 3.
 No number, call, update or page changes here.
 
@@ -4349,35 +4349,32 @@ Then the same with **the dots pulled apart**: each moved away from the middle on
 
 **2. Do the dots know more than our two numbers?** The odds that Alta wins, from the dots pulled apart, against odds from the two numbers alone: how often Alta won at that gap in the other winters (a logistic line). Squared miss (Brier), ten-day blocks, 95%. **"The dots add something"**, **"The two numbers alone do better"**, or **"Nothing shown beyond the two numbers"**.
 
-**3. Would it have picked the better side?** Going only when our two numbers are 6" or more apart, against always going when Alta shows 12"+. Scored in inches a case: Alta's snow less Colorado's less 6" when it goes, nothing when it stays. Both groups of winters together (a recent run counts a third, since they come daily), whole winters redrawn, 95%. **"The comparison picks better than always going"**: the range clear of 0 and both groups ahead. **"It picks worse"**: the range under 0. **"Not shown"**: the rest.
+**3. Would it have picked the better side?** Going only when Alta's number is 6" or more above home's, against always going when Alta shows 12"+. Scored in inches a case: Alta's snow less Colorado's less 6" when it goes, nothing when it stays. Both groups of winters together (a recent run counts a third, since they come daily), whole winters redrawn, 95%. **"The comparison picks better than always going"**: the range above 0 and both groups ahead. **"It picks worse"**: the range under 0. **"Not shown"**: the rest.
 
-**What each answer does.** Everything is a proposal for Aybars.
-| | |
-|---|---|
-| Colorado's dots "Too narrow" | the mockup is not used as drawn. Pulled apart they may be shown, if Colorado and the gap no longer read "Too narrow"; if they still do, no odds from dots at all |
-| "The dots add something" | the dot chart is offered for a trip's page, with the stretch |
-| "Nothing shown", or the numbers do better | no chart. One sentence is offered instead: how often Alta won in past winters when our two numbers were this far apart |
-| "The comparison picks better" | that sentence may lean: it says which side past winters favored |
-| "Not shown" | the sentence gives the count and no lean, so Colorado's snow is kept in proportion |
-| "It picks worse" | dropped, and the words in `SCAN.md` that weigh Colorado's snow are put to him again |
+**What each answer does,** in this order. Everything is a proposal for Aybars.
+- **Reading 1 decides whether any dots may be shown.** Colorado's "Too narrow" as drawn: the mockup isn't used as it is. Dots may be shown only pulled apart, and only if neither Colorado nor the gap still reads "Too narrow" then. Alta's word, "Too wide" and "Not settled" are reported and change nothing.
+- **Reading 2 decides between a chart and a sentence.** "The dots add something", where reading 1 allows dots: the dot chart is offered for a trip's page. Anything else: one sentence, how often Alta won in past winters when its number was this far above home's.
+- **Reading 3 decides what the chart or the sentence may say.** "Picks better": it may lean, naming the side past winters favored. "Not shown": it gives the count and no lean, so Colorado's snow is kept in proportion. "Picks worse": neither is offered, and the words in `SCAN.md` that weigh Colorado's snow are put to him again, with the winner's luck below named as a possible cause.
 
-**Beside it, no reading:** each mountain's own spread; how often said odds came true, in three groups; the table of what came by how far apart the numbers were; 3, 5, 6 and 7 days ahead; 3", 9" and 12" in place of 6"; the choice by the dots; whichever Colorado mountain did best, picked afterward (he can choose each morning, so home is worth more than one mountain named four days ahead); winter by winter.
+**Beside it, no reading:** each mountain's own spread; how often said odds came true, in three groups; the table of what came by how far apart the numbers were; 3, 5, 6 and 7 days ahead; 3", 9" and 12" in place of 6"; the choice by the dots; whichever Colorado mountain did best, picked afterward (he can choose each morning, so home is worth more than one mountain named four days ahead); the older winters without Snowmass; winter by winter.
 
 **What there is and what it can see** (`counts`, `tries`)
-- Four days ahead the question came up in 238 recent runs (62 ten-day blocks) and 161 older ones. Our numbers were 6" or more apart in 165 of the recent ones and 92 of the older. Home was Steamboat about 6 times in 10, Snowmass 3, Winter Park 1.
+- Four days ahead the question came up in 238 recent runs (62 ten-day blocks) and 161 older ones. Alta's number was 6" or more above home's in 165 of the recent ones and 92 of the older. Home was Steamboat about 6 times in 10, Snowmass 3, Winter Park 1; in the older winters Snowmass 91 times of 161.
 - Sixty tries a row on invented reports, the same luck for every run of a five-day spell:
 
-| What falls is spread | Colorado as drawn | Pulled apart | Gap, as drawn | Dots add something | Picks better |
-|---|---|---|---|---|---|
-| as wide as the dots | About right 56, Too narrow 3 | About right 60 | Too narrow 9 | 12 | 55 |
-| 1.3 times | Too narrow 60 | About right 59 | Too narrow 55 | 7 | 54 |
-| 1.6 times | Too narrow 60 | About right 58 | Too narrow 60 | 12 | 50 |
-| 2 times | Too narrow 60 | About right 57 | Too narrow 60 | 10 | 40 |
-| forecasts worth nothing | Too narrow 59 | About right 56 | Too narrow 60 | 0 | 0, worse 28 |
+| What falls is spread | Colorado "Too narrow": as drawn, pulled apart | Gap "Too narrow": as drawn, pulled apart | Dots add something | Picks better |
+|---|---|---|---|---|
+| as wide as the dots | 3, 0 | 9, 7 | 12 | 55 |
+| 1.3 times | 60, 1 | 55, 7 | 7 | 54 |
+| 1.6 times | 60, 2 | 60, 7 | 12 | 50 |
+| 2 times | 60, 3 | 60, 8 | 10 | 40 |
+| forecasts worth nothing | 60, 20 | 60, 3 | 0 | 0, worse 28 |
 
-So 1 and 3 can be read. **2 mostly can't:** even where the dots are honest they beat the two numbers in one try of five, so "Nothing shown" would mean the gain is small, not that there is none.
+- **1 sees a wrong spread in Colorado well.** On the gap it is coarser: dots that are right still fail one time in eight, and often read "Not settled".
+- **2 mostly can't tell:** even honest dots beat the two numbers in one try of five, so "Nothing shown" would mean the gain is small, not that there is none.
+- **3 is not fooled by worthless forecasts, and sees a good one,** as long as the numbers are right on average for the mountain picked. The invented reports are, so they hold none of the winner's luck below.
 
-**Weak spots.** Inches only: nothing on how it skis, wind, or what is open. Six inches of Utah snow count the same as six at Steamboat. Steamboat reports from mid-mountain; its top usually gets more. Colorado often gets a storm's snow a day after Alta, and the same three mornings cut some of it off. The forecast mountain is the best of five, so its number leans high (the winner's luck), which favors staying. Past forecasts hold no temperature or wind at the stake, so the snow ratio is fitted (off by about 1 in 14). The older winters are one older model with gauges for Colorado, so their misses are bigger.
+**Weak spots.** Inches only: nothing on how it skis, wind, or what is open. Six inches of Utah snow count the same as six at Steamboat. Steamboat reports from mid-mountain; its top usually gets more. Colorado often gets a storm's snow a day after Alta, and the same three mornings cut some of it off. The forecast mountain is the best of five, so its number leans high (the winner's luck), which favors staying and could make reading 3 look worse than it is. The older winters count two to one in reading 3, run from December 11 to April 7, and their Snowmass is a gauge on another mountain that moves in steps of 2" of snow. Their number is an expected amount, the recent one a middle dot, about 5% lower. The stretches and the logistic line see the scored winter a little, through the levels of the winters they learn from. Past forecasts hold no temperature or wind at the stake, so the snow ratio is fitted (off by about 1 in 14). The older winters are one older model with gauges for Colorado, so their misses are bigger.
 **Built in** `research/alta_or_home.py` (`pull`, `counts`, `tries`; `score` refuses without `--reviewed`). Tests: `pipeline/test_alta_or_home.py`, made-up storms. Forecasts: `research-data`, `alta-or-home/`. **Order of work:** rules and code reviewed on a different model; one run; the reading in `research/backtest.md`, checked. One PR.
 
 ## Order
