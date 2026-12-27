@@ -16,6 +16,10 @@ Good days, since 2020-21: 98 runs, 0.86 against 1.30, -0.44 (-34%), 97.5% -0.88 
 Matches averaged 0 to under 1 good days: 71 runs, 17 winters; two or more came 21%, none 58%; storms that size, two or more 41%
 Matches averaged 1 to under 2 good days: 208 runs, 21 winters; two or more came 44%, none 28%; storms that size, two or more 42%
 Matches averaged 2 to under 5 good days: 50 runs, 19 winters; two or more came 72%, none 14%; storms that size, two or more 43%
+Matches averaged 1 to under 1.5 good days: 86 runs, 20 winters; two or more came 33%, none 42%; storms that size, two or more 42%
+Matches averaged 1.5 to under 2 good days: 122 runs, 21 winters; two or more came 52%, none 18%; storms that size, two or more 42%
+For each inch the matches' middle lay from size's, 0.51 came
+Snow, three quarters all storms that size and a quarter the ten (the reviewer's try): 341 runs, 7.28 against 7.43, -0.15 (-2%), 97.5% -0.27 to -0.03
 Matches' middle -99 to -2 inches from that of storms that size: 66 runs; that size 24, matches 19, fell 22
 Matches' middle -2 to 2 inches from that of storms that size: 93 runs; that size 24, matches 24, fell 27
 Matches' middle 2 to 6 inches from that of storms that size: 112 runs; that size 24, matches 28, fell 27
@@ -40,6 +44,10 @@ Good days, since 2020-21: 123 runs, 0.99 against 1.46, -0.47 (-32%), 97.5% -0.87
 Matches averaged 0 to under 1 good days: 194 runs, 20 winters; two or more came 16%, none 58%; storms that size, two or more 31%
 Matches averaged 1 to under 2 good days: 257 runs, 21 winters; two or more came 42%, none 28%; storms that size, two or more 32%
 Matches averaged 2 to under 5 good days: 51 runs, 19 winters; two or more came 61%, none 12%; storms that size, two or more 34%
+Matches averaged 1 to under 1.5 good days: 140 runs, 20 winters; two or more came 34%, none 34%; storms that size, two or more 31%
+Matches averaged 1.5 to under 2 good days: 117 runs, 21 winters; two or more came 51%, none 21%; storms that size, two or more 33%
+For each inch the matches' middle lay from size's, 0.56 came
+Snow, three quarters all storms that size and a quarter the ten (the reviewer's try): 503 runs, 5.18 against 5.30, -0.13 (-2%), 97.5% -0.19 to -0.06
 Matches' middle -99 to -2 inches from that of storms that size: 104 runs; that size 16, matches 12, fell 14
 Matches' middle -2 to 2 inches from that of storms that size: 187 runs; that size 16, matches 16, fell 18
 Matches' middle 2 to 6 inches from that of storms that size: 147 runs; that size 16, matches 20, fell 20
