@@ -32,7 +32,7 @@ Why it is laid out this way: branch `design/map-and-forecast`, `#proposal`. The 
 **Again on a new forecast, or after a change to the maps:** `v2/make/again.sh WORK MAPS [NEWER]` does all of it, about 3 minutes without a graphics card, and prints every plan. Read them, serve `WORK/app` and look, commit `v2/`. MAPS is folder `maps/` of branch `storm-maps`; NEWER is a folder of map files that aren't there yet.
 For an artifact: `pack.py WORK/site OUT --newest`, then `pack_maps.py WORK/maps-new OUT/maps`. An artifact holds 512 files and 268,435,456 bytes: `pack_maps.py` takes what `pack.py` left (so run it second) and gives up the far squares of full 3D rock first. The live site needs no packing.
 
-**Rules it follows.** Closed terrain isn't in a plan, and the page says under the plan what was left out. The list used is always the newest one, also for tomorrow; the live maps use it only on the day itself. Highlands is skied and Snowmass only graded, so Snowmass has no map.
+**Rules it follows.** Closed terrain isn't in a plan, and the page says under the plan what was left out. That includes an area whose own run is closed while another run in it is open. Where under half of an area's listed runs are open, its line says how many, and the plan's sentence goes to a fuller area of the same kind if there is one. The list used is always the newest one, also for tomorrow; the live maps use it only on the day itself. Highlands is skied and Snowmass only graded, so Snowmass has no map.
 
 **Phones.** They get the live map now (`PHONE_MAP` in `atlas.js`). Set it to false and a phone gets the plan in words, a still picture and the known jumps and cliffs with their videos, and loads no map file but `local.json`. `index.html?still#map-alta` shows that today.
 

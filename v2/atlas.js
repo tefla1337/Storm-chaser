@@ -16,7 +16,7 @@ const GROUNDS = [
   RATINGS = { 1: "Blue", 2: "Blue/black", 3: "Black", 4: "Double black", 5: "Extreme" },
   SHADES = {
     1: ["Least sun|#7683b5", "A little|#a9b7d8", "Medium|#ffe27a", "A lot|#ffa23a", "Most sun|#e4472a"],
-    6: ["In shade|#3d528f", "Weak sun|#f2a45c", "Full sun|#ffe082"],
+    6: ["In shade|#3d528f", "Weak sun|#ec8043", "Full sun|#ffe975"],
     2: ["Under 25°|#e8eef0", "25–30°|#ffe45c", "30–35°|#ff9d2e", "35–40°|#e8302a", "Over 40°|#8e2bd9"],
     0: ["Wind thins it|#e8833f", "Same|#eef2f4", "Wind adds snow|#4f7fe6"],
   };
@@ -86,7 +86,7 @@ const ATLAS = (() => {
     const L = q.areas.map((a) => a.why.split(/(?<=\.) /)),
       all = L.length > 1 ? L[0].filter((s) => L.every((w) => w.includes(s))) : [],
       they = all.join(" ").replace("The morning sun hits it first.", "The morning sun hits these first.").replace("Gets the least sun, so the powder lasts.", "They get the least sun, so the powder lasts.").replace("It faced the wind while it snowed.", "They faced the wind while it snowed.");
-    return `<div class="grp"><h3><i style="background:${esc(q.color)}">${q.no ? "×" : i + 1}</i>${esc(q.name)}</h3>${they ? `<p class="all">${esc(they)}</p>` : ""}${q.areas.map((a, k) => `<p>${areaBtn(a)}<small>${esc([a.mark + ".", ...L[k].filter((s) => !all.includes(s))].join(" "))}</small></p>`).join("")}</div>`;
+    return `<div class="grp"><h3><i style="background:${esc(q.color)}">${q.no ? "×" : i + 1}</i>${esc(q.name)}</h3>${they ? `<p class="all">${esc(they)}</p>` : ""}${q.areas.map((a, k) => `<p>${areaBtn(a)}<small>${esc([a.mark + ".", ...(a.part ? [`Only ${a.part[0]} of ${a.part[1]} runs open.`] : []), ...L[k].filter((s) => !all.includes(s))].join(" "))}</small></p>`).join("")}</div>`;
   }
   /* One slider for the whole day, 4 pm the evening before to 4 pm: snow as bars, sun as a yellow ground, lift hours underlined */
   function hours(p) {
@@ -111,7 +111,7 @@ const ATLAS = (() => {
   /* Sun on any date: a day, and a slider through it. The picture is worked out here, so nothing loads */
   const longDay = (d) => day(d).toLocaleDateString("en-US", { month: "long", day: "numeric" }).replace(" ", "\u00a0"),
     sunSay = () => (S.sun == null ? (S.adding ? "Adding up the day's sun" : `Sun added up over ${longDay(S.sunD)}`) : `Sun at ${clock(S.sun)} on ${longDay(S.sunD)}`),
-    sunBox = () => `<div class="a-sun a-hours"><label class="a-date"><span>On</span><input type="date" id="a-sund" value="${S.sunD}" min="2026-11-15" max="2027-05-31" required></label><input type="range" min="6.5" max="19.5" step="0.0833333333" value="${S.sun ?? 12}" id="a-sunat" class="${S.sun == null ? "off" : ""}" aria-label="Time of day" aria-valuetext="${S.sun == null ? "Whole day" : clock(S.sun)}"><div class="ticks" aria-hidden="true">${[8, 10, 12, 14, 16, 18].map((h) => `<span style="left:${((h - 6.5) / 13) * 100}%">${clock(h)}</span>`).join("")}</div><div class="hr"><p id="a-sunsay">${sunSay()}</p><button class="chip" data-whole="sun" aria-pressed="${S.sun == null}">Whole day</button></div><p class="small">On a clear day. Tap a run to see when it gets sun.</p></div>`;
+    sunBox = () => `<div class="a-sun a-hours"><label class="a-date"><span>On</span><input type="date" id="a-sund" value="${S.sunD}" min="2026-11-15" max="2027-05-31" required></label><input type="range" min="6" max="20.5" step="0.0833333333" value="${S.sun ?? 12}" id="a-sunat" class="${S.sun == null ? "off" : ""}" aria-label="Time of day" aria-valuetext="${S.sun == null ? "Whole day" : clock(S.sun)}"><div class="ticks" aria-hidden="true">${[8, 10, 12, 14, 16, 18, 20].map((h) => `<span style="left:${((h - 6) / 14.5) * 100}%">${clock(h)}</span>`).join("")}</div><div class="hr"><p id="a-sunsay">${sunSay()}</p><button class="chip" data-whole="sun" aria-pressed="${S.sun == null}">Whole day</button></div><p class="small">On a clear day. Tap a run to see when it gets sun.</p></div>`;
   /* Two clicks on the map: the drop between them, and the snow's shape from the side */
   function drop() {
     const m = S.tool;
@@ -123,7 +123,7 @@ const ATLAS = (() => {
   /* The sun on one run through a day, in 20-minute bars */
   function runSun(s) {
     const top = 900, H = 40, on = longDay(s.d), half = (h) => clock(Math.round(h * 2) / 2);
-    return `<div class="a-runsun"><p>${s.from == null ? `Next to no direct sun on ${on}, so it stays cold.` : `Most of it gets direct sun from about ${half(s.from)} to ${half(s.to)} on ${on}, strongest near ${half(s.best)}, on a clear day.`}</p>${s.from == null ? "" : `<svg viewBox="0 0 264 ${H}" preserveAspectRatio="none" aria-hidden="true">${s.by.map(([h, v]) => (v > 15 ? `<rect x="${((h - 6) / 13) * 264}" width="5.6" y="${(H - (H * Math.min(top, v)) / top).toFixed(1)}" height="${((H * Math.min(top, v)) / top).toFixed(1)}"/>` : "")).join("")}</svg><div class="ticks" aria-hidden="true">${[8, 10, 12, 14, 16, 18].map((h) => `<span style="left:${((h + 0.17 - 6) / 13) * 100}%">${clock(h)}</span>`).join("")}</div>`}</div>`;
+    return `<div class="a-runsun"><p>${s.from == null ? `Next to no direct sun on ${on}, so it stays cold.` : `Most of it gets direct sun from about ${half(s.from)} to ${half(s.to)} on ${on}, strongest near ${half(s.best)}, on a clear day.`}</p>${s.from == null ? "" : `<svg viewBox="0 0 264 ${H}" preserveAspectRatio="none" aria-hidden="true">${s.by.map(([h, v]) => (v > 15 ? `<rect x="${((h - 5.5) / 15.5) * 264}" width="4.8" y="${(H - (H * Math.min(top, v)) / top).toFixed(1)}" height="${((H * Math.min(top, v)) / top).toFixed(1)}"/>` : "")).join("")}</svg><div class="ticks" aria-hidden="true">${[8, 10, 12, 14, 16, 18, 20].map((h) => `<span style="left:${((h + 0.17 - 5.5) / 15.5) * 100}%">${clock(h)}</span>`).join("")}</div>`}</div>`;
   }
   function hits() {
     const q = S.find.trim().toLowerCase(),
@@ -144,7 +144,7 @@ const ATLAS = (() => {
       return `${back}<h2>${esc(r.n)}</h2><p class="tagline">${esc(r.mark)}${r.st ? `. ${STATE[r.st] || ""} ${esc(r.when)}` : ""}</p><dl><div><dt>Drop</dt><dd>${ft(r.top - r.foot)} ft</dd></div>${r.len ? `<div><dt>Length</dt><dd>${r.len > 2600 ? `${(r.len / 5280).toFixed(1)} miles` : `${ft(Math.round(r.len / 50) * 50)} ft`}</dd></div>` : ""}${r.steep ? `<div><dt>Steepest 100 ft</dt><dd>${r.steep}°</dd></div>` : ""}<div><dt>Top</dt><dd>${ft(r.top)} ft</dd></div></dl>${r.sun ? runSun(r.sun) : ""}${r.cliff ? `<p>Where its line is striped, the ground falls 20 ft or more at once, up to about ${Math.max(20, Math.round(r.cliff / 5) * 5)} ft.</p>` : ""}${r.osm ? '<p class="small">Rating from OpenStreetMap, not the resort.</p>' : ""}`;
     if (a) {
       const w = S.mode === "day" && now()?.groups.flatMap((q) => q.areas).find((x) => x.i === a.i);
-      return `${back}<h2>${esc(a.n)}</h2><p class="tagline">${esc(w?.mark || a.mark)}</p>${w ? `<p>${esc(w.why)}</p>` : ""}<dl><div><dt>From</dt><dd>${ft(a.hi)} ft</dd></div><div><dt>Down to</dt><dd>${ft(a.lo)} ft</dd></div><div><dt>Mostly</dt><dd>${a.mean}°</dd></div><div><dt>Steepest</dt><dd>${a.steep}°+</dd></div></dl>${a.sun ? `<p>Direct sun from ${esc(a.sun)}, on a clear day.</p>` : ""}<h3>Runs here</h3><div class="hits">${a.runs.map((x) => `<button data-run="${esc(x.n)}"><b>${esc(x.n)}</b><small>${STATE[x.st] || "Not on the resort's list"}</small></button>`).join("")}</div>`;
+      return `${back}<h2>${esc(a.n)}</h2><p class="tagline">${esc(w?.mark || a.mark)}</p>${w ? `<p>${esc(w.why)}</p>` : ""}<dl><div><dt>From</dt><dd>${ft(a.hi)} ft</dd></div><div><dt>Down to</dt><dd>${ft(a.lo)} ft</dd></div><div><dt>Mostly</dt><dd>${a.mean}°</dd></div><div><dt>Steepest</dt><dd>${a.steep}°+</dd></div></dl>${a.sun && !/\bsun from\b/i.test(w?.why) ? `<p>Direct sun from ${esc(a.sun)}, on a clear day.</p>` : ""}<h3>Runs here</h3><div class="hits">${a.runs.map((x) => `<button data-run="${esc(x.n)}"><b>${esc(x.n)}</b><small>${STATE[x.st] || "Not on the resort's list"}</small></button>`).join("")}</div>`;
     }
     const l = known()[i],
       v = l.v?.[0],
@@ -244,7 +244,7 @@ const ATLAS = (() => {
       try { localStorage.runsISki = JSON.stringify(S.levels); } catch {}
       return send();
     }
-    if (x.color) { S.color = +x.color; paint(); return order({ color: S.color, sun: { d: S.sunD, t: S.sun } }); }
+    if (x.color) { S.color = +x.color; if (S.color === 1 && phone()) E.dataset.sheet = 1; paint(); return order({ color: S.color, sun: { d: S.sunD, t: S.sun } }); }
     if ("measure" in x) { S.tool = S.tool ? null : {}; paint(); return order({ measure: +!!S.tool }); }
     if (x.whole) {
       if (x.whole === "h") S.h = -1;

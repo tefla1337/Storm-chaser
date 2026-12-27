@@ -271,7 +271,7 @@ const STAGE = (() => {
             shut: mine(M.R).flatMap((a) => (shut(M.R, a) ? [short(a.n)] : openName(M.R, a)[1]).map((n) => ({ i: M.R.areas.indexOf(a), n }))),
             list: M.R.st?.d || null,
             forecast: X ? $("fsay").textContent : "",
-            groups: PL.g.map((g, k) => ({ name: g[0], no: g[2] == 4, color: PIN[g[2] == 4 ? 4 : k], areas: g[1].map((a) => ({ i: a.i, n: a.nm, mark: `${MK[a.h]} ${LV[a.h]}`, why: PL.why(a) })) })),
+            groups: PL.g.map((g, k) => ({ name: g[0], no: g[2] == 4, color: PIN[g[2] == 4 ? 4 : k], areas: g[1].map((a) => ({ i: a.i, n: a.nm, part: a.part, mark: `${MK[a.h]} ${LV[a.h]}`, why: PL.why(a) })) })),
           },
         });
       const F = surface();

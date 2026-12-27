@@ -41,10 +41,16 @@ put("const RAMP=[[0,'#fff6c8'],[1,'#d5ea94'],[2,'#86d29a'],[3,'#40c4c6'],[4,'#3d
 put("const k=picked(R),top=", "if(shut(R,a))return null;const k=picked(R),top=")
 put("all=a.r.map(n=>rows(R).get(n)).filter(Boolean),q=", "all0=a.r.map(n=>rows(R).get(n)).filter(Boolean),all=all0.filter(r=>R.st?.r[r[0]]!='c'),q=")
 put("if(q.length==all.length)return{...a,q};", "if(q.length==all0.length)return{...a,q};")
-# an area is named by what's open in it: "Corbet's, Tensleep Bowl" is Tensleep Bowl while Corbet's is closed
-put("nm:short(a.n),", "nm:openName(R,{n:a.n,r:b.r})[0],")
+# an area is named by what's open in it: "Corbet's, Tensleep Bowl" is Tensleep Bowl while Corbet's is closed. With every run it is named for closed, it is left out, even if another run in it is open
+put("nm:short(a.n),", "nm:openName(R,{n:a.n,r:b.r})[0],part:part(R,b),")
+# where under half of an area is open, its line says so, and the plan's sentence goes to a fuller one of the same kind if there is one
+put("sunUp(a,b)):y==2?(k?sunUp:dn):k==3?sunUp:sunUp));", "sunUp(a,b)):y==2?(k?sunUp:dn):k==3?sunUp:sunUp));G.forEach(g=>g.sort((a,b)=>!!a.part-!!b.part));")
+put(".filter(a=>a!=A).sort((a,b)=>Math.hypot(", ".filter(a=>a!=A).sort((a,b)=>!!a.part-!!b.part||Math.hypot(")
+put(".sort((a,b)=>windy?b.v-a.v:b.f-a.f)[0],tr=", ".sort((a,b)=>!!a.part-!!b.part||(windy?b.v-a.v:b.f-a.f))[0],tr=")
 put("const t=short(a.n),W=t.length*7.3", "const t=a.nm||short(a.n),W=t.length*7.3")
-put("function through(R,a){", "function openName(R,a){const n=short(a.n),k=n.indexOf(': ')+1,P=n.slice(k&&k+1).split(', '),f=s=>s.toLowerCase().replace(/[^a-z0-9]/g,''),off=P.filter(p=>{const q=f(p).length>3?a.r.filter(r=>f(r).startsWith(f(p))):[];return R.st&&q.length&&q.every(r=>R.st.r[r]=='c')});return off.length&&off.length<P.length?[n.slice(0,k&&k+1)+P.filter(p=>!off.includes(p)).join(', '),off]:[n,[]]}\nconst shut=(R,a)=>!!R.st&&a.r.some(n=>R.st.r[n]=='c')&&!a.r.some(n=>'gpoh'.includes(R.st.r[n]||'?'));\nfunction through(R,a){")
+put("function through(R,a){", "function openName(R,a,all){const n=short(a.n),k=n.indexOf(': ')+1,P=n.slice(k&&k+1).split(', '),f=s=>s.toLowerCase().replace(/[^a-z0-9]/g,''),off=P.filter(p=>{const q=f(p).length>3?a.r.filter(r=>R.st?.r[r]&&f(r).startsWith(f(p))):[];return R.st&&q.length&&q.every(r=>R.st.r[r]=='c')});if(all)return off.length==P.length;return off.length&&off.length<P.length?[n.slice(0,k&&k+1)+P.filter(p=>!off.includes(p)).join(', '),off]:[n,[]]}\nconst shut=(R,a)=>!!R.st&&a.r.some(n=>R.st.r[n]=='c')&&(!a.r.some(n=>'gpoh'.includes(R.st.r[n]||'?'))||openName(R,a,1));\nconst part=(R,a)=>{const on=a.r.filter(n=>R.st?.r[n]),op=on.filter(n=>R.st.r[n]!='c');return op.length*2<on.length?[op.length,on.length]:null};\nfunction through(R,a){")
+# the compass has a needle when there is no wind or sun to show
+put("text-anchor=\"middle\">N</text>${N?", "text-anchor=\"middle\">N</text>${N||arrow(W,1)||arrow(S,1)?'':'<path d=\"M0-19L7 2H-7Z\" fill=\"#fff\"/><path d=\"M0 23L7 2H-7Z\" fill=\"#fff\" opacity=\".35\"/>'}${N?")
 # Scout's own: the sun on any date (sundate.js) as one more color layer over an evenly lit mountain, and measuring a drop (measure.js)
 put("const lk=o=>", "let SUNDATE={on:0},MEASURE={on:0,draw(){}};const lk=o=>o.c==6?{['x'+SUNDATE.key]:1}:")
 u, g = ("la:LU.la,ac:LU.ac", "la,ac") if "uniforms:{la:LU.la,ac:LU.ac},fragmentShader:'uniform vec4 la,ac;varying float y;" in h else ("la:LU.la", "la")

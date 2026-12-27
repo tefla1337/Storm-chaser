@@ -757,8 +757,7 @@ html.on-map #main { padding: 0; margin: 0; max-width: none; }
 .a-runsun .ticks span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
 .a-sun input { width: 100%; margin: 0; }
 .a-sun .ticks { margin-inline: 8px; }
-.a-sun .ticks span:first-child { transform: translateX(-9px); }
-.a-sun .ticks span:last-child { transform: translateX(calc(-100% + 9px)); }
+.a-sun .ticks span:first-child { transform: translateX(-50%); }
 .a-txt .grp { padding: 12px 0 4px; border-top: 1px solid var(--line); }
 .a-txt .grp h3 { display: flex; align-items: center; gap: 9px; margin: 0 0 6px; }
 .a-txt .grp h3 i { flex: none; width: 25px; height: 25px; border: 1.5px solid #13211d; border-radius: 50%; color: #13211d; font: 700 15px/22px var(--face); text-align: center; }
