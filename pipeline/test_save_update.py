@@ -257,6 +257,51 @@ def test_a_save_with_the_same_words_keeps_their_split():
     assert split(su.save(d, NOW + dt.timedelta(minutes=9), page([0, 0, 1, 0] * 15))) != one
 
 
+def test_a_short_update():
+    """It dates no section but its own, is quiet when it moved nothing, and the page then goes on from the update before it."""
+    d = folder(states=STATES, overview="## Overall (2026-12-23, afternoon)\nAfternoon.\n\n## Long range (2026-12-23, afternoon)\nFar.\n")
+    logs(d)
+    git = lambda *a: subprocess.run(["git", "-C", str(d), "-c", "user.name=t", "-c", "user.email=t@t", *a], check=True, capture_output=True)  # noqa: E731
+    git("init", "-q")
+
+    def keep(hours, said=None):
+        at = dt.datetime(2026, 12, 23, 20, 30, tzinfo=dt.timezone.utc) + dt.timedelta(hours=hours)          # 1:30 pm
+        if said:
+            su.looked(d, at, said)
+        u = json.loads(su.save(d, at, None, bool(said)).read_text(encoding="utf-8"))
+        git("add", "-A")
+        git("commit", "-qm", "x")
+        return u
+    main_ = keep(0)
+    assert "short" not in main_ and "look" not in main_["overview"]
+    one = keep(3, "The 12z charts\nare in; nothing moved.")
+    over = (d / "live/overview.md").read_text(encoding="utf-8")
+    assert over.endswith("Far.\n\n## Latest look (2026-12-23, 4:30 pm)\nThe 12z charts are in; nothing moved.\n") and over.count("(2026-12-23, afternoon)") == 2
+    assert (one["short"], one["quiet"], su.slot(one), one["written"]) == ("16:30", True, "pm+16:30", "2026-12-23")
+    assert one["overview"]["look"] == {"day": "2026-12-23", "at": "4:30 pm", "text": "The 12z charts are in; nothing moved."}
+    with (d / "live/forecasts.csv").open("a", encoding="utf-8") as fh:
+        fh.write("2026-12-23,CABTP,2026-12-24,2026-12-24,,,,7,medium,system,,3,12,2026-12-25,2026-12-25\n")
+    two = keep(5, "Winter Park gets 7\".")
+    over = (d / "live/overview.md").read_text(encoding="utf-8")
+    assert two["quiet"] is False and over.count("## Latest look") == 1 and "(2026-12-23, 6:30 pm)" in over
+    three = keep(6, "Nothing moved.")
+    assert three["quiet"] and [u["at"] for u in su.load(d, 9, quiet=False)] == [two["at"], main_["at"]] and len(su.load(d, 9)) == 4
+    data = {"brief": ad.brief(d), "problems": []}
+    data["overview"], data["states"], odd = ad.words(d, DAY, data["brief"])
+    data["decisions"] = ad.decisions(d, DAY)
+    got = ad.updates(d, NOW + dt.timedelta(hours=12), DAY, data, ad.our_calls(d, DAY)[1], {c: {"mornings": []} for c in ad.SITES})
+    assert got["at"] == two["at"] and got["changed"]["since"] == main_["at"] and [x["site"] for x in got["changed"]["numbers"]] == ["CABTP"], got["changed"]
+    assert not [x for x in odd if "Latest" in x] and max(ad.dated(d)) == ("2026-12-23", "pm"), "its heading is no main update's"
+    # a main update written since hides it, and needn't take it out
+    look = lambda clock, label, day="2026-12-23": ((d / "live/overview.md").write_text(f"## Overall ({day}{label})\nx.\n\n## Latest look (2026-12-23, {clock})\nSaid.\n", encoding="utf-8"), ad.look(d, dt.date(2026, 12, 24)))[1]  # noqa: E731
+    assert look("12:21 pm", ", morning") and not look("12:21 pm", ", afternoon") and look("4:41 pm", ", afternoon") and look("11:31 pm", ", afternoon")
+    assert not look("11:31 pm", "", "2026-12-24") and not look("11:31 pm", "", "2026-12-25")
+    # what it must not break: words with a line of their own after the section
+    (d / "live/overview.md").write_text("## Latest look (2026-12-23, 4:30 pm)\nOld.\n\n## Overall (2026-12-23)\nx.\n", encoding="utf-8")
+    su.looked(d, NOW, "New.")
+    assert (d / "live/overview.md").read_text(encoding="utf-8") == "## Overall (2026-12-23)\nx.\n\n## Latest look (2026-12-23, 10:34 am)\nNew.\n"
+
+
 def test_the_last_calls_and_what_fell():
     """The Dec 23 brief worked these out by hand from the same reports: Winter Park 9" against 9", Copper 9" against 6"."""
     d = folder()

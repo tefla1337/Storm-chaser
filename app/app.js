@@ -665,6 +665,11 @@
     OLD
       ? `<div class="band old"><p class="late" role="status"><b>You're reading the update from ${mt(OLD.at, { weekday: "long", hour: "numeric", minute: "2-digit" })}.</b> Its words, snow numbers and calls are old. Everything else here is current: maps, model tables, weather, snow reports and forecasters' notes. <button type="button" class="btn" data-update="-1">Back to the newest</button></p></div>`
       : "";
+  /* What the newest short update saw (live/overview.md, "Latest look"). */
+  function looked() {
+    const L = D.overview.look;
+    return L && !OLD ? `<p class="sub"><b>Looked again ${L.day === mtDay(new Date().toISOString()) ? "" : `${wd(L.day)} `}at ${esc(L.at)}.</b> ${inline(L.text)}</p>` : "";
+  }
   /* What is different from the update before: our calls, then our snow numbers, worked out by save_update.py, under the written sentence on why. */
   function changed() {
     if (OLD) return "";
@@ -754,7 +759,7 @@
         }),
       )
       .join("");
-    return `<section class="band panel hero"><div><h1 class="long">${inline(O.headline || opening(O.overall || b.picture))}</h1>${oldWords()}${newerRuns(Object.keys(D.sites))}<p class="sub">${cap(written())}; the maps and tables are newer.${b.url ? ` <a href="${esc(b.url)}">Read the full brief</a>.` : ""}</p>${picker()}${changed()}<div class="lead">${markdown(O.overall || b.picture) || thatBrief()}</div><div class="calls">${R}</div></div>
+    return `<section class="band panel hero"><div><h1 class="long">${inline(O.headline || opening(O.overall || b.picture))}</h1>${oldWords()}${newerRuns(Object.keys(D.sites))}<p class="sub">${cap(written())}; the maps and tables are newer.${b.url ? ` <a href="${esc(b.url)}">Read the full brief</a>.` : ""}</p>${looked()}${picker()}${changed()}<div class="lead">${markdown(O.overall || b.picture) || thatBrief()}</div><div class="calls">${R}</div></div>
     <div>${flowMap("flow-s", ["track", "total", "shape"])}</div></section>
   <section class="band"><h2>On the radar</h2>${radar(b)}</section>
   <section class="band panel"><h2>Which days have snow in the models</h2><p class="sub">Average share of members, across five ensembles, with 0.04" or more of water that day (1 mm). It is about timing. It does not say how much. Days here run midnight to midnight, so snow under Friday can land in Friday's or Saturday's morning report.</p>${wetGrid(["CLN", "JHRV", "CABTP", "SMASS", "STORM"].map((c) => [D.sites[c].name, siteWet(c)]))}</section>${questions()}`;
@@ -856,11 +861,11 @@
       wrote = U?.last?.[0] || from;
     /* A saved copy can't know what has come in since, and nothing on it is still updating. */
     if (SET) return wrote < today ? `<p class="late"><b>These words are from ${dayName(wrote)}.</b></p>` : "";
-    const want = hour >= 20 ? [today, "pm"] : hour >= 13 ? [today, "mid"] : hour >= 7 ? [today, "am"] : [plus(today, -1), "pm"]; // am, mid, pm: their order as text too
+    const want = hour >= (today < "2026-12-28" ? 20 : 16) ? [today, "pm"] : hour >= 13 ? [today, "mid"] : hour >= 7 ? [today, "am"] : [plus(today, -1), "pm"]; // am, mid, pm: their order as text too
     if (U && want[0] >= U.start) {
       if (U.last && U.last.join() >= want.join()) return "";
       const name = (s) => ({ am: "overnight", mid: "morning", pm: "afternoon" })[s],
-        old = U.last && Math.round(((day(today) - day(U.last[0])) / 864e5) * 24 + hour - { am: 5, mid: 10, pm: 17 }[U.last[1]]);
+        old = U.last && Math.round(((day(today) - day(U.last[0])) / 864e5) * 24 + hour - { am: 5, mid: 10, pm: 14 }[U.last[1]]);
       return `<p class="late"><b>The ${name(want[1])} update hasn't come in.</b> Our words, snow numbers and calls below are from ${U.last ? `the ${name(U.last[1])} update on ${dayName(U.last[0])}, about ${old} hours ago` : `${wd(from)} ${md(from)}`}.</p>`;
     }
     const due = hour >= 13 ? today : plus(today, -1),
@@ -1366,7 +1371,7 @@
             : one,
       word = ["No change", "slightly", "", "sharply"][how],
       text = how === 0 ? word : `${c.by > 0 ? "Up" : "Down"} ${word ? word + ", " : ""}${g(by)}"`,
-      past = k.trend.map((t) => `${wd(t.day)}${t.pm ? " pm" : t.mid ? " morning" : ""} ${g(t.ml)}"`).join(", ");
+      past = k.trend.map((t) => `${wd(t.day)}${t.at ? ` ${t.at}` : t.pm ? " pm" : t.mid ? " morning" : ""} ${g(t.ml)}"`).join(", ");
     return `<span class="trend s${how}" tabindex="0" data-tip="${esc(`<b>Our calls so far</b>${past}`)}">${sign}<span>${text}<small>since ${since}</small></span></span>`;
   }
   /* A round top for a group's scale, so its biggest range nearly fills the line. */

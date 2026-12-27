@@ -53,12 +53,13 @@ GitHub's failed-run email):
    2 cannot see it. Also fails on hours/page-failed, which that script leaves when it could not build the page. A folder that
    does not exist yet is "not started" until HOURS_STARTS.
 
-8. The three written updates (from rules_check.NO_BRIEF_FROM, Dec 25 2026): the newest update live/overview.md on main names (`## Overall (YYYY-MM-DD)` = the
+8. The three main updates (from rules_check.NO_BRIEF_FROM, Dec 25 2026): the newest update live/overview.md on main names (`## Overall (YYYY-MM-DD)` = the
    overnight one's, `(YYYY-MM-DD, morning)` = the morning's, `(YYYY-MM-DD, afternoon)` = the afternoon's) must be the newest one due: the overnight one from 7 am MT,
-   the morning one from 1 pm, the afternoon one from 8 pm (score_forecasts.UPDATE_DUE; the web app's own note uses the same hours). The 04:40 UTC dispatch (9:40 pm
+   the morning one from 1 pm, the afternoon one from 4 pm (8 pm before PM_EARLY_FROM; score_forecasts.update_due; the web app's own note uses the same hours). The 04:40 UTC dispatch (9:40 pm
    MST) sees a missed afternoon one, the 16:40 UTC dispatch (9:40 am MST) a missed overnight one, before the morning one is saved. A missed morning one
-   is seen only by a run between 1 pm and the afternoon update (saved about 5 pm): the 20:10 UTC one (1:10 pm MST). That run needs cron-job.org (TODO.md) or GitHub's own cron,
-   which may skip it; then a missed morning update is not emailed.
+   is seen only by a run between 1 pm and the afternoon update (saved about 2 pm): the 20:10 UTC one (1:10 pm MST). That run needs cron-job.org (TODO.md) or GitHub's own cron,
+   which may skip it; then a missed morning update is not emailed. A short update between them (SCAN-SHORT.md) has no hour of its own: one missed is no email, and none
+   of them stands in for a main one, since they date only "## Latest look".
 9. Summit wind and lift status (Dec 23 2026; summit_wind.py, branch summit-wind): a resort's feed not read for LIFTS_LIMIT_H, or no
    new hour of station wind read for WIND_LIMIT_H (a fill of old hours does not count), or no whole HRRRCast run that started in the last
    CAST_LIMIT_H. A failing feed does not

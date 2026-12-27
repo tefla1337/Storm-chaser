@@ -119,6 +119,15 @@ with tempfile.TemporaryDirectory() as tmp:
     check(card[a:b].count("- not scored, an update row dated before the start") == 2 and card[a:b].count("- not scored, the early check gives no snow number") == 1 and "Standing forecast" not in base["latest/scorecard.md"], "off: they are listed; with none, no new word")
     check(score(t, "early", OLD, D(2027, 2, 1)) == base, "a start still ahead changes nothing")
 
+    # ---- short updates before the start (header, "Short updates")
+    short = [line(2, "short@12:21", 3, 9), line(2, "short@16:41", 6, 2, b=7), line(2, "short@23:31", 3, 1)]     # the same window; another that shares a morning; at night, for tomorrow
+    got = score(t, "short", OLD + short, None)
+    kept = lambda f: [(x["site"], x["snow_from"], x["snow_ml"]) for x in csv.DictReader(io.StringIO(f["scores/scored_snow.csv"])) if x["counted"] == "True"]   # noqa: E731
+    check(kept(got) == kept(base) and kept(base), "off: short rows change no counted row")
+    check("a short update after 9 pm: that report was already falling" in got["latest/scorecard.md"], "off: the one of 11:31 pm for tomorrow is listed")
+    rows = [dict(zip(HEAD.split(","), x.split(","))) for x in (short[0], line(2, "scan", 3, 5), line(2, "short@18:22", 9, 4))]
+    check(sf.not_counted(rows) == {0} and sf.counted_rows(rows, sf.call_key)[sf.call_key(rows[0])] == 1, "a short row gives way to the overnight one, wherever it stands in the file; alone, it counts")
+
     # ---- the walk-through: Steamboat's Jan 5 storm, start Jan 3; reported 6"
     first = line(3, "am@05:12", 5, 4)
     am, pm = line(4, "am@05:15", 5, 5), line(4, "pm@17:34", 5, 7)
@@ -217,6 +226,13 @@ with tempfile.TemporaryDirectory() as tmp:
     f = score(t, "ahead", [line(4, "pm@19:20", 5, 4, b=9)], now="2027-01-05T18:00:00+00:00")["latest/scorecard.md"]
     check(f.count("though we gave a number") == 1 and "STORM report 2027-01-05:" in f, "a morning still ahead of its cutoff is not listed yet")
 
+    # ---- short updates from the start on
+    noon, dusk, night = line(4, "short@12:21", 5, 8), line(4, "short@16:41", 5, 9), line(4, "short@23:31", 5, 1)
+    graded = lambda *rows: [x[:3] for x in view(score(t, "s", [am, *rows])) if x[2] != 3]   # noqa: E731
+    check(graded(noon) == [("short@12:21", 5, 8)] and graded(pm, noon, dusk) == [("pm@17:34", 5, 7)] and graded(line(4, "pm@14:04", 5, 7), dusk) == [("short@16:41", 5, 9)],
+          "a short update's number stands like any other: the newest by 7 pm")
+    check(graded(night) == [("am@05:15", 5, 5)] and graded(line(4, "short@23:31", 6, 4)) == [("am@05:15", 5, 5), ("short@23:31", 6, 4)], "at 11:31 pm: never tomorrow's, but a later storm's")
+
     # ---- the second update, missed updates, typed times
     A, P = "2027-01-04-0515", "2027-01-04-1734"
     up = lambda stem, ml, words="2027-01-04", b=5: (stem, words, {"STORM": [(5, b, ml)]} if ml else {})   # noqa: E731
@@ -226,25 +242,26 @@ with tempfile.TemporaryDirectory() as tmp:
         card = score(t, name, rows, saved=saved)["latest/scorecard.md"]
         c = [x.strip() for x in card.split("| Pairs | Same number |")[1].split("\n")[2].split("|")[1:-1]]
         return tuple(map(int, (c[0], c[1], *c[-3:])))
-    check(helped("h1", [am, pm]) == (1, 0, 0, 0, 0), "both on time, a new number: a pair")
-    check(helped("h2", [am], up(A, 5), up(P, 5)) == (1, 1, 0, 0, 0), "the second ran and moved nothing: a pair with one number")
-    check(helped("h13", [am], up(A, 5), up("2027-01-04-1650", 5)) == (1, 1, 0, 0, 0), "saved at 4:50 pm, it is the second all the same")
+    on, LATER = line(4, "pm@14:04", 5, 7), "2027-01-04-1405"             # the afternoon update on time
+    check(helped("h1", [am, on]) == (1, 0, 0, 0, 0), "both on time, a new number: a pair")
+    check(helped("h2", [am], up(A, 5), up(LATER, 5)) == (1, 1, 0, 0, 0), "the second ran and moved nothing: a pair with one number")
+    check(helped("h13", [am], up(A, 5), up("2027-01-04-1316", 5)) == (1, 1, 0, 0, 0), "saved at 1:16 on, it is the second all the same")
     check(helped("h3", [am], up(A, 5)) == (0, 0, 0, 1, 0), "the second did not run: apart")
     check(helped("h4", [am, line(4, "pm@19:20", 5, 7)]) == (0, 0, 0, 1, 0), "the second ran late: apart")
-    check(helped("h5", [first, line(4, "am@08:10", 5, 9), line(4, "pm@17:34", 5, 9)]) == (0, 0, 1, 0, 0), "the first at 8:10: apart, not credited to the second")
-    check(helped("h6", [first, pm]) == (0, 0, 1, 0, 0), "the first missing: apart")
-    check(helped("h7", [am, line(4, "pm@17:34", 5, 7, b=6)]) == (0, 0, 0, 0, 1), "resized by the second: no fair pair")
-    check(helped("h8", [line(4, "am@05:15", 5, 5, b=6), line(4, "pm@17:34", 6, 7)]) == (0, 0, 0, 0, 1), "moved by the second, the old number graded: no fair pair")
-    check(helped("h9", [am, line(4, "pm@17:34", 5, 5), line(4, "chat@18:30", 5, 8)]) == (0, 0, 0, 0, 1), "changed by a chat: no fair pair")
-    check(helped("h12", [am, line(4, "chat@06:10", 5, 8), pm]) == (0, 0, 0, 0, 1), "a chat's number at 7 am is not the first update's: no fair pair")
-    check(helped("h10", [line(4, "am@05:15", 9, 1, site="CLN"), pm]) == (0, 0, 1, 0, 1), "new in the second: no fair pair (and Alta's Jan 9 storm, whose own day had no update)")
-    check(helped("h11", [am], up(A, 5), up(P, 5, words="2027-01-03")) == (0, 0, 0, 1, 0), "an update saved with older words is not the second one")
-    check(helped("h14", [am, line(4, "mid@10:05", 5, 6), pm]) == (1, 0, 0, 0, 0), "the morning's row between them: still the overnight number against the afternoon's")
-    check(helped("h15", [am, line(4, "mid@10:05", 5, 6)], up(P, 6)) == (0, 0, 0, 0, 1), "the morning's row graded: no fair pair")
-    check(helped("h16", [line(4, "mid@10:05", 5, 5), pm]) == (0, 0, 1, 0, 0), "a missed overnight one: the morning's row doesn't stand in for it")
-    check(helped("h17", [line(4, "mid@10:05", 5, 5), pm], up("2027-01-04-0405", 7, "2027-01-03")) == (0, 0, 1, 0, 0), "the early check's file, saved at 4:05 with the evening's words, is not the overnight update")
-    check(helped("h18", [pm], up("2027-01-04-0405", 7)) == (0, 0, 0, 0, 1), "with that day's words it is")
-    card = score(t, "missed", [first, line(3, "pm@19:20", 5, 4), am], start=D(2027, 1, 4), now="2027-01-06T01:00:00+00:00", saved=[up("2027-01-05-1240", 5, "2027-01-05")])["latest/scorecard.md"]
+    check(helped("h5", [first, line(4, "am@08:10", 5, 9), line(4, "pm@14:04", 5, 9)]) == (0, 0, 1, 0, 0), "the first at 8:10: apart, not credited to the second")
+    check(helped("h6", [first, on]) == (0, 0, 1, 0, 0), "the first missing: apart")
+    check(helped("h7", [am, line(4, "pm@14:04", 5, 7, b=6)]) == (0, 0, 0, 0, 1), "resized by the second: no fair pair")
+    check(helped("h8", [line(4, "am@05:15", 5, 5, b=6), line(4, "pm@14:04", 6, 7)]) == (0, 0, 0, 0, 1), "moved by the second, the old number graded: no fair pair")
+    check(helped("h9", [am, line(4, "pm@14:04", 5, 5), line(4, "chat@18:30", 5, 8)]) == (0, 0, 0, 0, 1), "changed by a chat: no fair pair")
+    check(helped("h12", [am, line(4, "chat@06:10", 5, 8), on]) == (0, 0, 0, 0, 1), "a chat's number at 7 am is not the first update's: no fair pair")
+    check(helped("h10", [line(4, "am@05:15", 9, 1, site="CLN"), on]) == (0, 0, 1, 0, 1), "new in the second: no fair pair (and Alta's Jan 9 storm, whose own day had no update)")
+    check(helped("h11", [am], up(A, 5), up(LATER, 5, words="2027-01-03")) == (0, 0, 0, 1, 0), "an update saved with older words is not the second one")
+    check(helped("h14", [am, line(4, "mid@10:05", 5, 6), on]) == (1, 0, 0, 0, 0), "the morning's row between them: still the overnight number against the afternoon's")
+    check(helped("h15", [am, line(4, "mid@10:05", 5, 6)], up(LATER, 6)) == (0, 0, 0, 0, 1), "the morning's row graded: no fair pair")
+    check(helped("h16", [line(4, "mid@10:05", 5, 5), on]) == (0, 0, 1, 0, 0), "a missed overnight one: the morning's row doesn't stand in for it")
+    check(helped("h17", [line(4, "mid@10:05", 5, 5), on], up("2027-01-04-0405", 7, "2027-01-03")) == (0, 0, 1, 0, 0), "the early check's file, saved at 4:05 with the evening's words, is not the overnight update")
+    check(helped("h18", [on], up("2027-01-04-0405", 7)) == (0, 0, 0, 0, 1), "with that day's words it is")
+    card = score(t, "missed", [first, line(3, "pm@19:20", 5, 4), am], start=D(2027, 1, 4), now="2027-01-05T21:00:00+00:00", saved=[up("2027-01-05-1240", 5, "2027-01-05")])["latest/scorecard.md"]
     check("Updates missed or late: 4. Newest first: 2027-01-05 morning (late, 12:40); 2027-01-05 overnight (missed); 2027-01-04 afternoon (missed); 2027-01-04 morning (missed)." in card, "missed and late updates are listed, none from before the start or not yet due")
     G, bad = "- flagged, still graded: 2027-01-04 opus-5.6/pm@17:34 STORM", [am, pm]
     check(G not in score(t, "w1", bad, saved=[up(A, 5), up(P, 7)])["latest/scorecard.md"], "a graded number the update saved after it shows: no flag")
@@ -372,9 +389,13 @@ with tempfile.TemporaryDirectory() as tmp:
     check((len(bs.load_live(main)), len(bs.load_live(main, True))) == (4, 3), "the band and odds: the older rows and the standing forecasts, two pools")
     check(ff.live_label() == "live, issued before 2027-01-03 (source system)", "formula_fit says which rows it reads")
     sf.STANDING_START = None
+    at = lambda clock, day="2027-01-04": sf.slot({"writer": f"opus-5.6/short@{clock}", "issued": day})   # noqa: E731
+    check([at(x) for x in ("00:10", "12:21", "16:41", "23:31")] == ["+00:10", "mid+12:21", "pm+16:41", "pm+23:31"] and at("13:21", "2027-07-01") == "mid+13:21"
+          and sorted(["pm", at("16:41"), "am", at("12:21"), "mid", at("18:22")]) == ["am", "mid", "mid+12:21", "pm", "pm+16:41", "pm+18:22"], "a short update's place: after the main one before it, an hour later in summer")
     check([sf.slot({"writer": f"opus-5.6/{w}"}) for w in ("scan", "morning", "afternoon", "am@05:12", "mid@10:05", "pm@17:34", "chat@18:00", "5am@04:10")]
           == ["am", "mid", "pm", "am", "mid", "pm", "am", "am"] and list(sf.SLOTS) == sorted(sf.SLOTS), "a row's update, before the start and from it; their order is their order as text")
     lt = lambda w: sf.label_text({"writer": w, "source": "system", "issued": "2027-01-04"}, "writer")   # noqa: E731
+    check(lt("opus-5.6/short@16:41") == "opus-5.6/short", "a short update's label is known")
     check(lt("opus-5.6/pm@17:34") == "opus-5.6/pm" and "malformed" in lt("opus-5.6/pm@7:34"), "a label's time never splits a group")
 
     # ---- decision log

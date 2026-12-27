@@ -1,6 +1,6 @@
 """Check that a brief and its rows are complete before the commit (Aybars, Dec 21 2026; pipeline/SCAN.md Write step 7).
 
-Usage: python3 pipeline/brief_check.py --issued YYYY-MM-DD [--morning | --afternoon] [--main MAIN]
+Usage: python3 pipeline/brief_check.py --issued YYYY-MM-DD [--morning | --afternoon | --short] [--main MAIN]
 Reads the repo's files only: no network, writes nothing. Prints one line per problem and exits 1, or says all passed and
 exits 0. "MISS" = a step was skipped or doesn't match. "CHECK BY HAND" = the files can't settle it, so a person or the scan
 must look; it is never counted as a pass. It says nothing about whether a forecast is right, and never blocks a brief.
@@ -32,6 +32,8 @@ At every update: a weekday that disagrees with its date (weekdays), and "deepest
 an "our N"" in the overview's European and 15-day sections must be a row of ours (ours).
 A Tier 1-2 window of "Ahead" with a bed or dates to hold or a decide-by day, 6 days away or less, needs a call (near_windows);
 a state left out of a two-state trip needs its own row (left_open).
+--short (class Short): a short update (SCAN-SHORT.md), after `save_update.py --short`. The words keep the last main update's headings, so they are read under those. Where it
+moved nothing: only its sentence, its saved file and any row of its own. Else also the checks above on numbers, calls and words, for its own rows.
 In doubt whose amount or whose call words are, it says CHECK BY HAND. Once a later update has written the files, it says so and checks only that this one was saved.
 """
 import argparse
@@ -211,7 +213,7 @@ class Check:
     listed = "radar"        # what a message calls the list of calls and dates
 
     def __init__(self, main, issued, slot, now=None):
-        self.slot, self.later, self.pm = slot, slot != "am", slot == "pm"      # later: not the day's first update; pm: the evening's, so today is over
+        self.slot, self.later, self.pm = slot, slot != "am", slot.startswith("pm")      # later: not the day's first update; pm: the evening's, so today is over
         self.early = slot == "am" and issued >= MORNING_FROM           # the overnight update of a day that has a morning one
         self.now = (now or dt.datetime.now(sf.MT)).astimezone(sf.MT)   # now: a test's clock
         self.main, self.issued, self.out = pathlib.Path(main), dt.date.fromisoformat(issued), []
@@ -552,7 +554,7 @@ class Check:
     def this_update(self, made):
         """Was a file or line a script leaves, made at `made` (MT) or None, left by this update? None: nothing to ask of it."""
         today = made is not None and made.date() == self.issued
-        if today and made.hour >= 16 and not self.later and self.update:
+        if today and made.time() >= sf.UPDATE_HOURS["pm"][0] and not self.later and self.update:
             return None                                                                 # the evening's took the morning's place; no update yet: a late morning one
         if not today or self.later and made.time() < sf.UPDATE_HOURS[self.slot][0]:     # an earlier update's; the first one's may be from any hour of the day
             return None if self.pm and self.now.date() == self.issued and self.now.hour >= 21 else False     # started too late: it writes no rows
@@ -641,7 +643,7 @@ class Check:
         import save_update as su
         rows = [r for r in sf.split_slips(bs.read_forecasts(self.main))[0] if r["issued"].strip() <= self.day and self.by_now(r)]
         ours = [(r, sf.snow_window(r)[:2]) for r in rows if sf.source_of(r) == "system" and sf.has_snow(r)]
-        was = next((u["states"] for u in su.load(self.main, 12) if u["written"] == self.day and su.slot(u) < self.slot), None)
+        was = next((u["states"] for u in su.load(self.main, 20) if u["written"] == self.day and su.slot(u) < self.slot), None)
         said = ad.states(self.main, self.issued, self.day) if self.later else {}
         for i in sf.standing(rows):
             r, w = rows[i], sf.snow_window(rows[i])[:2]
@@ -721,8 +723,10 @@ class Check:
                 (self.hand if region in maybe else self.miss)(f"{what}: no road line" + (" that is clearly its own" if region in maybe else ""))
 
     def not_out_yet(self, region):
-        """Overnight, Utah's and Bridger-Teton's ratings for today (about 7 am) aren't out; the words say so and the morning update gives them. Colorado's is (4:30 pm)."""
-        return self.early and region != "Colorado" and bool(re.search(r"\b(?:avalanche|rating)\b.*\b(?:morning update|out yet)\b", body(sections(self.rated), region) or "", re.I))
+        """Overnight, Utah's and Bridger-Teton's ratings for today (about 7 am) aren't out; the words say so and the morning update gives them. In the afternoon Colorado's
+        for tomorrow (4:30 pm) isn't, and the short update after it gives that one."""
+        say = "4:30|out yet" if self.slot == "pm" and region == "Colorado" else "morning update|out yet" if self.early and region != "Colorado" else ""
+        return bool(say and re.search(rf"\b(?:avalanche|rating)\b.*\b(?:{say})\b", body(sections(self.rated), region) or "", re.I))
 
     def road_lines(self, text, alone):
         """(regions with a road line of their own, regions that may have one). A line's home is the state section it sits in, else the region its top
@@ -897,6 +901,7 @@ NO_CALL = re.compile(r"\b(?i:no|not|never|\w+n['’]t|whether|if|until|unless|co
 NOT_READ = r"\b(?:no|not|unread|missing|skipped|down|failed)\b|n['’]t\b"
 PLACE = rf"\b(?:{'|'.join([*NAMES.values(), *STATES])})\b"
 PLACES = re.compile(rf"{PLACE}(?:(?:[\s,&/:]|\band\b)+{PLACE})*")
+LOOK_MAX = 200                                                               # characters: a short update's sentence is also its line on the phone
 NOTES = ("Short-range check:", "Data gaps:", "Moved the call:", "Inputs as issued:")
 
 
@@ -906,7 +911,7 @@ class Updates(Check):
     listed = '"Ahead"'
 
     def read_words(self):
-        self.stamp = f"({self.day}{', ' + sf.SLOTS[self.slot] if self.later else ''})"
+        self.stamp = self.stamped()
         self.states, self.over = self.current("states.md"), self.current("overview.md")     # an older section is no word of this update
         self.kept = self.last_evenings()
         self.models = {h.split(" (")[0]: b for h, b in sections(self.file("overview.md")).items() if h.startswith(tuple(f"{n} ({self.day}" for n in MODEL_PARTS))}
@@ -920,15 +925,19 @@ class Updates(Check):
         self.radar = self.settled(self.ahead_words)
         self.near, self.rated, self.roads = True, part("Avalanche and roads"), part("Avalanche and roads")
 
+    def stamped(self):
+        """What this update's headings end in."""
+        return f"({self.day}{', ' + sf.SLOTS[self.slot] if self.later else ''})"
+
     def last_evenings(self):
         """What the overnight update keeps word for word on a day with a GO or an early check (SCAN.md, "The overnight update"), as the files saved with last evening's
-        words have it (the afternoon update's, the early check's): each state's "Next ski day", "Early check" and "Ahead" bullet for today alone, and the first paragraph of "Overall". Rows and calls logged since
+        words have it (the afternoon update's, a short one's after it, the early check's): each state's "Next ski day", "Early check" and "Ahead" bullet for today alone, and the first paragraph of "Overall". Rows and calls logged since
         may have replaced the ones it was checked against. A word changed: it is a new one, and checked."""
         today = [self.standing(r, self.issued) for r in REGIONS]
         if not self.early or not any(c and (c["call"] == "GO" or sf.run_of(c) == sf.FIVE_RUN) for c in today):
             return []
         import save_update as su
-        was = [u for u in su.load(self.main, 12) if u["written"] == f"{self.issued - dt.timedelta(1)}" and su.slot(u) == "pm"]
+        was = [u for u in su.load(self.main, 20) if u["written"] == f"{self.issued - dt.timedelta(1)}" and su.slot(u).startswith("pm")]
         states = [x for u in was for x in u["states"].values() if isinstance(x, dict)]
         bullets = [b for x in states for b in re.split(r"\n(?=- )", x.get("ahead", "")) for head in [re.search(r"\*\*(.+?)\*\*", b, re.S)]
                    if head and days_of(head[1], self.issued) == [self.issued]]
@@ -1279,7 +1288,7 @@ class Updates(Check):
             self.miss(bp.changed(note))
         import save_update as su
         y = self.issued - dt.timedelta(1)
-        if not self.later and not any(u["written"] == f"{y}" and u["overview"].get("pm") for u in su.load(self.main, 12)):
+        if not self.later and not any(u["written"] == f"{y}" and u["overview"].get("pm") for u in su.load(self.main, 20)):
             self.miss(f"yesterday's afternoon update ({y}) is not in live/updates/")
         self.saved()
 
@@ -1294,7 +1303,7 @@ class Updates(Check):
         """The newest saved update is this one, and holds what the files hold now: an edit after save_update.py would leave the app's list of updates behind."""
         import app_data as ad
         import save_update as su
-        fix = "run python3 pipeline/save_update.py"
+        fix = "run python3 pipeline/save_update.py" + " --short with its sentence" * isinstance(self, Short)
         new = next(iter(su.load(self.main, 1)), None)
         if not new or not self.is_this(new):
             return self.miss(f"live/updates/ has no file from this update: {fix}")
@@ -1305,21 +1314,76 @@ class Updates(Check):
                 self.miss(f"the saved update is older than the files ({', '.join(old)} changed since): {fix} again")
 
 
+class Short(Updates):
+    """A short update (SCAN-SHORT.md): it dates no section but its own, and may leave everything as it was."""
+
+    def __init__(self, main, issued, now=None):
+        import app_data as ad
+        import save_update as su
+        now, saved = (now or dt.datetime.now(sf.MT)).astimezone(sf.MT), su.load(pathlib.Path(main), 2)
+        self.new = next((u for u in saved[:1] if u.get("short") and f"{ad.when(u['at']).astimezone(sf.MT):%Y-%m-%d}" == issued), None)
+        old = next(iter(saved[bool(self.new):]), None)
+        self.since = su.slot(old) if old and old["written"] == issued else ""
+        super().__init__(main, issued, su.slot(self.new) if self.new else sf.short_slot(now.time(), issued), now)
+
+    def mine(self, r):
+        return sf.run_of(r) == sf.SHORT and self.since < sf.slot(r) <= self.slot
+
+    def stamped(self):
+        """The last main update's."""
+        day, slot = max(((d, sf.label_slot(x)) for d, x in re.findall(rf"(?m)^## .*\((\d{{4}}-\d\d-\d\d){sf.LABEL}\)\s*$", self.file("states.md"))), default=("", "am"))
+        return f"({day}{', ' + sf.SLOTS[slot] if slot != 'am' else ''})"
+
+    def is_this(self, u):
+        return bool(self.new) and u["at"] == self.new["at"]
+
+    def look(self):
+        """Its one sentence: on the page, and short enough for the phone."""
+        import app_data as ad
+        got = ad.look(self.main, self.issued)
+        if not got or f'{dt.datetime.strptime(got["at"], "%I:%M %p"):%H:%M}' != (self.new or {}).get("short"):
+            self.miss('live/overview.md has no "## Latest look" of this update: run python3 pipeline/save_update.py --short with its sentence')
+        elif len(got["text"]) > LOOK_MAX:
+            self.miss(f"its sentence is {len(got['text'])} characters; at most {LOOK_MAX}, for the phone")
+
+    def too_late(self):
+        """From 9 pm on: no number and no call for tomorrow (score_forecasts.py, "Short updates")."""
+        for r in [r for r in self.all_rows if self.mine(r) and sf.late_row(r)]:
+            self.miss(f"live/forecasts.csv, {r['site']} {r['snow_from']}..{r['snow_to']}: logged after 9 pm for tomorrow's report; take it out before you push")
+        for c in [c for c in self.logged_today if c["kind"] == "call" and self.mine(c)]:
+            if sf.slot(c)[-5:] >= f"{sf.NIGHT:%H:%M}" and c["ski_from"] <= f"{self.issued + dt.timedelta(1)}":
+                self.miss(f"live/decisions.csv, {c['region']} {c['call']} {c['ski_from']}: a call for tomorrow after 9 pm; it is never graded. Start it the day after, or take it out")
+
+    def run(self):
+        steps = [self.look, self.saved, self.too_late, self.method, self.times]
+        if self.new and not self.new.get("quiet"):
+            steps += [self.opening, self.amounts, self.decisions, self.single_morning, self.timing, self.windows, self.open_calls, self.go_lines, self.weekdays, self.ours]
+        elif self.slot >= "pm+16":                    # Colorado's rating for tomorrow is out: a GO that still says it isn't
+            steps.append(self.go_lines)
+        for f in steps:
+            try:
+                f()
+            except Exception as e:  # noqa: BLE001  a check that breaks is not a pass
+                self.hand(f"the {f.__name__} check failed: {e!r}")
+        return self.out
+
+
 def main(argv=None, now=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--issued", required=True, metavar="YYYY-MM-DD")
     later = ap.add_mutually_exclusive_group()
     later.add_argument("--morning", action="store_true")
     later.add_argument("--afternoon", action="store_true")
+    later.add_argument("--short", action="store_true")
     ap.add_argument("--main", default=str(HERE.parent))
     a = ap.parse_args(argv)
     no_brief, slot = False, "pm" if a.afternoon else "mid" if a.morning else "am"
     try:
         no_brief = a.issued >= NO_BRIEF_FROM
-        out = (Updates if no_brief else Check)(a.main, a.issued, slot, now).run()
+        out = Short(a.main, a.issued, now).run() if a.short else (Updates if no_brief else Check)(a.main, a.issued, slot, now).run()
     except Exception as e:  # noqa: BLE001
         out = [f"MISS: can't read the files: {e!r}"]
-    look = sf.SLOTS[slot] + " update, no brief" if no_brief else "afternoon update" if a.afternoon else "morning brief"
+    look = "short update" if a.short else sf.SLOTS[slot] + " update, no brief" if no_brief else "afternoon update" if a.afternoon else "morning brief"
     if out and no_brief:
         out.append(f"(checked as the {look})")
     print("\n".join(out) if out else f"{a.issued} {look}: all checks passed")
