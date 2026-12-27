@@ -4794,10 +4794,11 @@ on the page; the hour ending then is assumed. The center may change the model wi
 
 **Our start**
 - **2020-21 to 2025-26:** the newest version in §51's list (the middle of the 15-day chart's European and American, Utah's lines in warm storms), on those four mornings, its factors made without the winter read.
-- **2004-05 to 2018-19:** there is no European and no full American, so a stand-in: the five members' water times Utah's ratio, from the 700 mb temperature and wind §60 saved, fitted to the ratio §46 rebuilt for the same winters (286 runs: off by 0.79, its own spread 2.79). One level, 2.12, made on the recent winters' forecasts alone, brings it to our start there: correlation 0.92, 22% apart on storms of 12" or more.
+- **2004-05 to 2018-19:** there is no European and no full American, so a stand-in: the five members' water times Utah's ratio, from the 700 mb temperature and wind §60 saved, fitted to the ratio §46 rebuilt for the same winters (286 runs: off by 0.79, its own spread 2.79). Two levels, 1.95 where the center goes by at 39N or north and 2.19 elsewhere, made on the recent winters' forecasts alone, bring it to our start there: correlation 0.93, 24% apart on storms of 12" or more, and level within 2% on northern, other, warm and colder storms alike.
+  *Changed after review, before any report was opened:* one level for all left the older starts about a tenth high on northern storms, where ours already comes down. The center would then have read "Tells more" on something our start knows.
 
 **The two corrections, each tried alone and once**
-1. **The look.** §60's ten matches and its storms of the same size, unchanged. What the ten brought for each inch our start gave them, over the same for all storms that size (an inch added to both sides of each, so dry storms can't make a zero). Our start is multiplied by that, to a power from 0 (nothing taken) to 1 (all of it), in steps of 0.05.
+1. **The look.** §60's ten matches and its storms of the same size, by the same definition, among runs that have a start of ours. What the ten brought for each inch our start gave them, over the same for all storms that size (an inch added to both sides of each, so dry storms can't make a zero). Our start is multiplied by that, to a power from 0 (nothing taken) to 1 (all of it), in steps of 0.05.
 2. **The center.** §61's center on the forecast's own average map, which is all we would have on the day. At 39N or farther north our start is multiplied by one number, 0.50 to 1.30 in steps of 0.05; every other storm keeps its start.
 
 The power, or the number, is the one with the smallest average miss **on the other 20 winters.** So that a gain can't be only a start that runs high or low, both sides also get one factor for all storms, fitted the same way, apart for the older and the recent winters: the start with that factor alone is what a correction has to beat.
@@ -4808,7 +4809,7 @@ The power, or the number, is the one with the smallest average miss **on the oth
 
 | Words | When |
 |---|---|
-| **Tells more** | the whole range above 1.00; and the miss at least 3% smaller, and smaller in more than half of the winters |
+| **Tells more** | the whole range above 1.00; the miss at least 3% smaller, and smaller in more than half of the winters; **and the six recent winters agree,** where the start is really ours: above 1.00 there too, and our start as it is, times the chosen number alone, misses by less than our start |
 | **Tells more, too little to use** | the range above 1.00 and the rest not met |
 | **Not shown** | anything else |
 
@@ -4816,28 +4817,29 @@ The power, or the number, is the one with the smallest average miss **on the oth
 *Changed on made-up storms, before any report was opened:* the first draft asked for the whole range of the miss to be clear of 0 over all storms. It found a northern lead of the size §61 saw in 20 tries of 200.
 
 **What each answer does**
-- **Tells more:** one proposal to Aybars, a trial at Alta 4 to 7 mornings out, with the number that fits all 21 winters and a dry run on the newest calls; it goes through §51's regrade first and is graded on this winter's saved runs after Apr 30. Both: they are proposed one at a time, the bigger gain first, since the two together weren't tested.
+- **Tells more:** one proposal to Aybars, a trial at Alta 4 to 7 mornings out, with the number that fits all 21 winters (the power or the multiplier alone, never the factor for all storms) and a dry run on the newest calls; it goes through §51's regrade first and is graded on this winter's saved runs after Apr 30. Both: they are proposed one at a time, the bigger gain first, since the two together weren't tested.
 - **Else, the look:** its lead on inches closes in `IMPROVE.md`. How a storm will ski, the use the look has now, is not touched.
-- **Else, the center:** the lead closes too: our start already knows it, or it was luck, or it is too small to use, whichever the reading says.
+- **Else, the center:** the lead closes too. The same line against the model's raw size, on these storms, stands beside it: clear there and gone against our start means our start knows it; gone from both means it was luck, or belonged to other storms.
 
-**Beside it, no reading:** the two groups of winters apart; what fell over our start in §61's four bands and where the matches said clearly less, about the same or clearly more.
+**Beside it, no reading:** the two groups of winters apart; the reading's first line against raw size; what fell over our start in §61's four bands and where the matches said clearly less, about the same or clearly more.
 
-**What there is and what it can see** (`counts`, `trial`; forecasts only): 645 runs with our start at 12" or more, about 381 storms in 21 winters, less the reports' gaps; 172 of them centered at 39N or north, about 130 storms. Made-up reports on the real starts, 200 tries a row: each storm its own luck (0.6 on the log scale), winters swinging by 0.15.
+**What there is and what it can see** (`counts`, `trial`; forecasts only): 651 runs with our start at 12" or more, about 386 storms in 21 winters, less the reports' gaps; 166 of them centered at 39N or north, about 127 storms. Made-up reports on the real starts, 200 tries a row: each storm its own luck (0.6 on the log scale), winters swinging by 0.15.
 
 | What was put in | The look: tells more / too little to use / not shown | The center: the same three |
 |---|---|---|
-| nothing | 0 / 9 / 191 | 0 / 7 / 193 |
-| snow goes with the look, 10% a step of its spread | 0 / 24 / 176 | 0 / 7 / 193 |
-| 20% | 13 / 138 / 49 | 0 / 7 / 193 |
-| 30% | 126 / 73 / 1 | 0 / 3 / 197 |
-| northern storms bring 0.85 of our start | 0 / 11 / 189 | 41 / 90 / 69 |
-| 0.75 | 0 / 14 / 186 | 138 / 56 / 6 |
-| 0.65 | 0 / 13 / 187 | 196 / 3 / 1 |
+| nothing | 0 / 8 / 192 | 0 / 6 / 194 |
+| snow goes with the look, 10% a step of its spread | 0 / 21 / 179 | 0 / 7 / 193 |
+| 20% | 12 / 147 / 41 | 0 / 5 / 195 |
+| 30% | 123 / 76 / 1 | 0 / 3 / 197 |
+| northern storms bring 0.85 of our start | 0 / 12 / 188 | 40 / 92 / 68 |
+| 0.75 | 0 / 12 / 188 | 139 / 54 / 7 |
+| 0.65 | 0 / 14 / 186 | 195 / 4 / 1 |
+| only the stand-in is wrong: 0.85 in the older winters, ours right | 0 / 10 / 190 | 10 / 54 / 136 |
 
-So a false "Tells more" came up in none of 200 tries, and against §61's lead, about a quarter less snow, the test finds something 97 times in 100. The look has to carry a good deal before it is worth using.
+So a false "Tells more" came up in none of 200 tries, and against §61's lead, about a quarter less snow, the test finds something 96 times in 100. If the stand-in alone were off by that much on northern storms, 1 try in 20 would still say "Tells more". The look has to carry a good deal before it is worth using.
 
 **Weak spots.** Fifteen of the 21 winters stand on five members of one model and a level made elsewhere. The matches of a storm come from every other winter, so the winter left out of the fit can still be among another storm's matches; one number is fitted, so that can hardly matter. Runs of one storm share luck; only winters are redrawn. The made-up look is two of the look's own parts, the friendliest case. Four mornings together: a call for two or three isn't tested. Our real call moves off its start for NBM and the experts.
-**Built in** `research/look_on_our_start.py`: `counts` and `trial` open no report; `score` refuses without `--reviewed`. Tests: `pipeline/test_look_on_our_start.py`, invented storms. **Order of work:** rules and code reviewed on a different model; one run; the reading in `research/backtest.md`, checked. One PR.
+**Built in** `research/look_on_our_start.py`: `counts` and `trial` open no snow report (gauge water is read for the chart's own factors, §41); `score` refuses without `--reviewed`. Tests: `pipeline/test_look_on_our_start.py`, invented storms. **Order of work:** rules and code reviewed on a different model; one run; the reading in `research/backtest.md`, checked. One PR.
 
 ## Order
 1. Done Dec 15: the archive probe; the Rendezvous Bowl record; the first extraction sample (result and next
