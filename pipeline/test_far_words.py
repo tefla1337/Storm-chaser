@@ -35,6 +35,10 @@ one["gefs", "CABTP", day][:8] *= 3                                              
 x = h.against_usual(one)
 check(np.isclose(x["STORM", day], 2) and np.isclose(x["CABTP", day], 1), "only mornings 10 to 14 count, and the two ensembles weigh alike")
 check(np.isclose(x["STORM", D(2024, 1, 11)], 1) and x["STORM", D(2023, 1, 11)] < 1, "a run changes the usual of other winters, never its own")
+fading = {k: v * max(0, 200 - (k[2] - D(h.p15.winter(k[2]), 11, 14)).days) for k, v in flat.items()}
+x = h.against_usual(fading)
+check(min(d for _, d in x) == D(2020, 11, 24) and {(d.month, d.day) for _, d in x} >= {(3, 23)} and not any((d.month, d.day) == (3, 24) for _, d in x), "words from Nov 24 to Mar 23")
+check(all(abs(v - 1) < .02 for v in x.values()), "and a season that fades leaves no lean at its ends")
 era = {k: v * (4 if k[0] == "ecmwf" and h.p15.winter(k[2]) in h.p15.NEW else 1) for k, v in flat.items()}
 check(all(np.isclose(v, 1) for v in h.against_usual(era).values()), "the European is set against its own era only")
 
@@ -46,6 +50,8 @@ check(np.isclose(v["apart"], 4) and np.isclose(v["share"]["snowier"], 2) and np.
 check(v["more"] == {"snowier": 1.0, "about usual": 0.0, "quieter": 0.0} and np.isclose(v["any"], 1 / 3), "and how often more than the usual fell")
 swing = [r._replace(y=r.y * (.5 if r.season == 2025 else 1)) for r in rows]
 check(np.isclose(h.after(swing, 50)["by"][2025], 4), "a dry winter leaves that winter's ratio alone")
+wet = [r._replace(y=8. if r.season == 2022 else 2., word="snowier" if (r.season == 2022) == (i % 8 > 0) else "quieter") for i, r in enumerate(rows)]
+check(np.isclose(h.after(wet, 50)["apart"], 1), "a wet winter with many \"snowier\" runs is not skill")
 two = rows + [r._replace(place="CABTP", y=r.y * 10, usual=40.) for r in rows]
 check(np.isclose(h.after(two, 50, weigh=True)["apart"], 4), "a snowier mountain weighs no more")
 
@@ -75,6 +81,9 @@ check(five["says"] == "The words mean something" and five["winters"] == "Holds f
 fc2, have2 = world(.6, {2021: 1.6, 2025: .5})
 out, five = h.reading(h.cases(h.against_usual(fc2), have2), 300)
 check(all(v["says"] == "Say it" for v in out.values()), "also when whole winters run high and low")
+odd = [Case(c, r.day, r.season, r.word, {"snowier": 3.8, "about usual": 5., "quieter": 2.2}[r.word], 4.) for r in rows for c in h.HOME]
+out, five = h.reading(odd, 100)
+check(five["apart"] > 1.5 and five["says"] == "Not settled" and all(v["says"] == "Leave it out" for v in out.values()), "\"snowier\" with less than the usual after it doesn't pass")
 p = h.page(h.against_usual(fc2), have2, "inches of snow")
 check(p.count("**Say it**") == 5 and "nan" not in p, "the page prints")
 q = h.page(h.against_usual(fc2), have2, "inches of water", words=False)

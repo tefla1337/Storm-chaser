@@ -22,7 +22,7 @@ import colorado_chart as cc  # noqa: E402
 
 o, p15, HOME, SIX = cc.o, cc.p15, cc.HOME, cc.SIX
 FAR = cc.FAR                                                                      # report mornings 10 to 14
-AROUND = 30                                                                       # days either side of a date that make its usual, as p15.Gauge has it
+AROUND, LEAST = 30, 10                                                            # days either side of a date that make a model's usual, as p15.Gauge has it; fewer near the season's ends, the same on both sides, and no word with less than LEAST
 SNOWIER, QUIETER = 1.25, .75                                                      # of the models' own usual; picked on forecasts alone: each outer word comes up about one time in four
 WORDS = ("snowier", "about usual", "quieter")
 APART, STEADY = 1.5, 5                                                            # snow after "snowier" over snow after "quieter", and in how many of the six winters it must come out above 1
@@ -32,7 +32,8 @@ Case = collections.namedtuple("Case", "place day season word y usual")          
 # ---------- the word ----------
 def against_usual(fc):
     """{(place, issue date): how the run's snow on mornings 10 to 14 compares with what the same models usually show that far ahead at that time of year}: the plain average of the two ensembles' shares.
-    A model's usual comes from its runs within AROUND days of the date in the other winters it may learn from (colorado_chart.factors: the American's five, the European's two of its era), each winter alike."""
+    A model's usual is the average of its runs within AROUND days of the date in each other winter it may learn from (colorado_chart.factors: the American's five, the European's two of its era), then of those winters, each alike.
+    The runs start Nov 14 and end Apr 2: nearer an end than AROUND days the span shrinks on both sides, or an April date would be set against snowier March ones. So words run from Nov 24 to Mar 23."""
     first = FAR[0] - cc.MORNINGS[0]
     total = {k: float(v[first:first + len(FAR)].sum(0).mean()) for k, v in fc.items()}
     by = collections.defaultdict(list)
@@ -41,7 +42,10 @@ def against_usual(fc):
     by, share = {k: np.array(v) for k, v in by.items()}, {}
     for (f, c, d), v in total.items():
         s, k = p15.winter(d), (d - dt.date(p15.winter(d), 10, 1)).days
-        near = [a[np.abs(a[:, 0] - k) <= AROUND, 1] for w in (SIX if f == "gefs" else p15.OLD if s in p15.OLD else p15.NEW) if w != s and (f, c, w) in by for a in [by[f, c, w]]]
+        span = min(AROUND, (d - dt.date(s, 11, 14)).days, (dt.date(s + 1, 4, 2) - d).days)
+        if span < LEAST:
+            continue
+        near = [a[np.abs(a[:, 0] - k) <= span, 1] for w in (SIX if f == "gefs" else p15.OLD if s in p15.OLD else p15.NEW) if w != s and (f, c, w) in by for a in [by[f, c, w]]]
         near = [a.mean() for a in near if len(a)]
         if near and np.mean(near) > 0:
             share[f, c, d] = v / np.mean(near)
@@ -67,31 +71,41 @@ def cases(said, have):
 
 
 def after(rows, n, weigh=False):
-    """{word: snow after it, as a share of the usual for those dates}, the "snowier" share over the "quieter" one with its 95% and 80% ranges, and the same ratio winter by winter. weigh: each mountain alike."""
+    """{word: snow after it, as a share of the usual for those dates}; "snowier" over "quieter" with each winter's own level at each mountain taken out first, so that a wet or dry winter can't pass for skill, with its 95% and 80% ranges;
+    and the same ratio winter by winter. weigh: each mountain alike."""
     size = {c: np.mean([r.usual for r in rows if r.place == c]) if weigh else 1. for c in {r.place for r in rows}}
     y, u = (np.array([getattr(r, k) / size[r.place] for r in rows]) for k in ("y", "usual"))
     w, s = np.array([r.word for r in rows]), np.array([r.season for r in rows])
-    part = lambda k: float(y[k].sum() / u[k].sum()) if u[k].sum() else np.nan  # noqa: E731
+    group = [(r.place, r.season) for r in rows]
+    level = {g: sum(r.y for r in rows if (r.place, r.season) == g) / sum(r.usual for r in rows if (r.place, r.season) == g) for g in set(group)}
+    own = np.array([v / level[g] if level[g] else 0. for v, g in zip(y, group)])  # what fell, had that winter been a usual one there
+    part = lambda k, y=y: float(y[k].sum() / u[k].sum()) if u[k].sum() else np.nan  # noqa: E731
     a, b = w == WORDS[0], w == WORDS[2]
-    (t, tt), (q, qq), (v, vv), (x, xx) = cc.redraw([r.day for r in rows], len(FAR), n).sums(y * a, u * a, y * b, u * b)
+    (t, tt), (q, qq), (v, vv), (x, xx) = cc.redraw([r.day for r in rows], len(FAR), n).sums(own * a, u * a, own * b, u * b)
     with np.errstate(invalid="ignore", divide="ignore"):
         drawn = tt / qq / (vv / xx)
-        by = {z: float(np.divide(part(a & (s == z)), part(b & (s == z)))) for z in SIX}
+        by = {z: float(np.divide(part(a & (s == z), own), part(b & (s == z), own))) for z in SIX}
         apart = float(np.divide(t, q) / np.divide(v, x))
     return dict(share={k: part(w == k) for k in WORDS}, n={k: int((w == k).sum()) for k in WORDS}, apart=apart, r=p15.span(drawn), low=p15.span(drawn, (10, 90))[0], by=by,
                 more={k: float((y > u)[w == k].mean()) if (w == k).any() else np.nan for k in WORDS}, any=float((y > u).mean()), blocks=len({(r.season, (r.day - dt.date(r.season, 11, 14)).days // 10) for r in rows}))
+
+
+def in_order(v):
+    """More after "snowier" than after "about usual", and more after that than after "quieter"; as it fell, no level taken out."""
+    return v["share"][WORDS[0]] > v["share"][WORDS[1]] > v["share"][WORDS[2]]
 
 
 def reading(rows, n=p15.DRAWS):
     """({mountain: its numbers and its word}, the five together)"""
     five = after(rows, n, weigh=True)
     five["steady"] = sum(v > 1 for v in five["by"].values())                      # a winter that never said one of the two words counts against it
-    five["says"] = "The words mean something" if five["apart"] >= APART and five["r"][0] > 1 else "Too weak to say" if five["r"][1] < APART or five["r"][0] <= 1 else "Not settled"
+    right = in_order(five) and five["share"][WORDS[0]] > 1 > five["share"][WORDS[2]]
+    five["says"] = "The words mean something" if five["apart"] >= APART and five["r"][0] > 1 and right else "Too weak to say" if five["r"][1] < APART or five["r"][0] <= 1 else "Not settled"
     five["winters"] = "Holds from winter to winter" if five["steady"] >= STEADY else "Not steady"
     out = {}
     for c in HOME:
         out[c] = after([r for r in rows if r.place == c], n)
-        good = five["says"] == "The words mean something" and five["winters"] == "Holds from winter to winter" and out[c]["apart"] >= APART and out[c]["low"] > 1
+        good = five["says"] == "The words mean something" and five["winters"] == "Holds from winter to winter" and out[c]["apart"] >= APART and out[c]["low"] > 1 and in_order(out[c])
         out[c]["says"] = "Say it" if good else "Leave it out"
     return out, five
 
@@ -110,8 +124,8 @@ def counts(data):
     print(f"{len(ds)} runs; all five mountains get the same word on {same:.0%}; from one day's run to the next the word changes {np.mean([a != b for a, b in flips]):.0%} of the time, and goes from one end to the other {np.mean([{a, b} == {WORDS[0], WORDS[2]} for a, b in flips]):.1%}")
 
 
-KINDS = {"as good as they say": lambda k: (), "as good as they say, each winter's level off by up to 40%": lambda k: (), "that know only the time of year": lambda k: tuple(HOME),
-         "that know only the time of year at this one mountain": lambda k: (list(HOME)[k % 5],)}
+SWING = "; winters off by up to 40%"                                               # each mountain's reports in each winter at 0.6 to 1.4 times, each on its own
+KINDS = {k + x: v for k, v in {"as good as they say": lambda k: (), "that know only the time of year": lambda k: tuple(HOME), "that know only the time of year at this one mountain": lambda k: (list(HOME)[k % 5],)}.items() for x in ("", SWING)}
 
 
 def tried(job):
@@ -122,9 +136,8 @@ def tried(job):
         g = np.random.default_rng(k)
         blind = KINDS[kind](k)
         have = cc.invented(fc, g, blind)
-        if "level" in kind:
-            up = dict(zip(SIX, g.uniform(.6, 1.4, len(SIX))))
-            have = {c: {d: v * up[p15.winter(d)] for d, v in days.items()} for c, days in have.items()}
+        if SWING in kind:
+            have = {c: {d: v * up[p15.winter(d)] for d, v in days.items()} for c, days in have.items() for up in [dict(zip(SIX, g.uniform(.6, 1.4, len(SIX))))]}
         out, five = reading(cases(said, have), draws)
         got["the five together"].update([five["says"], five["winters"]])
         for c, v in out.items():
@@ -159,7 +172,7 @@ def why(fc, have):
                 y, x = np.mean(got, 0) if got else (np.nan, np.nan)
                 level[n, ms[0]] = x / y
                 fell = y if ms == FAR else fell
-            miss = [np.abs(w.avg - w.y)[np.array([p15.winter(d) == s for d in w.day])].mean() for w in ws.values()]
+            miss = [np.abs(w.avg - w.y)[np.array([dt.date(s, 11, 24) <= d + p15.D1 * int(m) and d + p15.D1 * int(m + 2) <= dt.date(s + 1, 4, 4) for d, m in zip(w.day, w.first)])].mean() for w in ws.values()]
             out.append([c, s, fell, level["raw", 10], level["corrected", 10], level["corrected", 2], *miss])
     return out
 
@@ -183,7 +196,7 @@ def page(said, have, unit, words=True):
     line = lambda name, v, w: (f"| {name} | {w} | " + " | ".join(f"{pct(v['share'][k])} ({v['n'][k]})" for k in WORDS) + f" | {v['apart']:.2f} ({v['r'][0]:.2f} to {v['r'][1]:.2f}; {v['low']:.2f}) | "  # noqa: E731
                                + " / ".join(pct(v["more"][k]) for k in WORDS) + f" / {pct(v['any'])} | {v['blocks']} |")
     L = [f"# Snowier or quieter than usual, ten to fourteen mornings out, in {unit}", "", "Rules: `research/PLAN.md` section 67. Script: `research/far_words.py`. Totals and shares only; no report is listed." + ("" if words else " **The gauges give no word: numbers to look at only.**"), "",
-         "| Mountain | Word | Snow after \"snowier\", of the usual for those dates (runs) | After \"about usual\" | After \"quieter\" | Snowier over quieter (95%; low end of the 80% range) | How often more than the usual fell: after each / always | Blocks |", "|---|---|---|---|---|---|---|---|"]
+         "| Mountain | Word | Snow after \"snowier\", of the usual for those dates (runs) | After \"about usual\" | After \"quieter\" | Snowier over quieter, each winter's level taken out (95%; low end of the 80% range) | How often more than the usual fell: after each / always | Blocks |", "|---|---|---|---|---|---|---|---|"]
     L += [line(HOME[c], v, f"**{v['says']}**" if words else "none") for c, v in out.items()]
     L += [line("The five together", five, f"{five['says']}. {five['winters']}" if words else "none"), "",
           f"**Winter by winter,** snow after \"snowier\" over snow after \"quieter\" (above 1 in {five['steady']} of {len(SIX)}, the five together):", "", "| | " + " | ".join(f"{s}-{(s + 1) % 100}" for s in SIX) + " |", "|---|" + "---|" * len(SIX)]
