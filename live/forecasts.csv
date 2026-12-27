@@ -22,7 +22,7 @@
 # method version that made the row (m1 m2 ...); writer = model/run (e.g. fable-5.2/scan). Both are the last
 # two fields: a row with no plot water still writes its three empty pw fields first (...,2026-12-23,,,,m1,fable-5.2/scan).
 # Rows before Dec 17 2026 have neither and score as "before versioning"; a blank label later prints "unlabelled".
-# three_way.py --write last ran 2026-12-27 09:44 MT: logged 0 rows: no resort has 3"+ in a model, or this run is logged already.
+# three_way.py --write last ran 2026-12-27 16:08 MT: logged 0 rows: no resort has 3"+ in a model, or this run is logged already.
 issued,site,start,end,water_ml,water_lo,water_hi,snow_ml,conf,source,note,snow_lo,snow_hi,snow_from,snow_to,pw_ml,pw_lo,pw_hi,method,writer
 2026-12-13,CLN,2026-12-14,2026-12-16,0.30,0.12,0.55,4,medium,system,Mon AM tail + Tue night wave
 2026-12-13,JHRV,2026-12-14,2026-12-15,0.45,0.20,0.80,9,medium,system,Sun night tail + Tue front
@@ -302,3 +302,7 @@ issued,site,start,end,water_ml,water_lo,water_hi,snow_ml,conf,source,note,snow_l
 2026-12-27,CO070,2026-12-28,2027-01-01,,,,1,,opensnow-model,half-days read 09:40 MT: 0-1 0 0 0 0 0 0-1 0 0 0,,,2026-12-28,2027-01-01,,,,,
 2026-12-27,SCEC2,2026-12-28,2027-01-01,,,,0.5,,opensnow-model,half-days read 09:40 MT: 0-1 0 0 0 0 0 0 0 0 0,,,2026-12-28,2027-01-01,,,,,
 2026-12-27,SMASS,2026-12-28,2027-01-01,,,,0.5,,opensnow-model,half-days read 09:40 MT: 0 0 0 0 0 0 0 0 0 0-1,,,2026-12-28,2027-01-01,,,,,
+2026-12-27,CLN,2026-12-30,2026-12-31,0.95,0.3,2.0,10,low,system,"afternoon: New Year D-4; up from 8 for NWS SLC grid 11:31 MT 10.4in (6.6in), NBM 21z 11.4+4.5=15.9in (15z 13.7in), 12z raw grid Wed +0.18in water with IFS wetter, our early read of the 12z European ens +5% (9.9in vs 9.4in) and SLC AFD 12:48 pm raising the upper end for the northern mountains; held under NBM because Utah ens still 00z ENS 6.9 GEFS 7.8 (no 12z); snow now starts Wed daytime; range from band_score 3-21",3,21,2026-12-31,2027-01-01,,,,m19,opus-5.5/afternoon
+2026-12-27,CLN,2026-12-27,2026-12-27,0.03,0.0,0.25,0,low,system,"afternoon: rest of the Dec 26-28 brush-by, Monday's report; rest_of_storm start 0 (0.3 before rounding, NBM 21z stands in, no three-way average); reported 4+2 so far",0,3,2026-12-28,2026-12-28,,,,m19,opus-5.5/afternoon
+2026-12-27,SMASS,2026-12-27,2026-12-27,0.0,0.0,0.15,0,low,system,"afternoon: rest of the Dec 26-28 refresh, Monday's report; rest_of_storm start 0 (NBM 21z 0.0); HRRR 18z 0.0; reported 3+0 so far",0,3,2026-12-28,2026-12-28,,,,m19,opus-5.5/afternoon
+2026-12-27,STORM,2026-12-27,2026-12-27,0.07,0.0,0.35,1,low,system,"afternoon: rest of the Dec 26-28 refresh, Monday's report; rest_of_storm start 1 (three-way average 0.8 on 12z; NBM 21z 0.3); BOU 11:30 am 1-2in Park Range this afternoon and evening; summit 1 reported Sunday",0,5,2026-12-28,2026-12-28,,,,m19,opus-5.5/afternoon
