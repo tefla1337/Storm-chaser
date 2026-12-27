@@ -31,6 +31,7 @@
   "flow/nws/202612261217.json",
   "flow/nws/202612261247.json",
   "flow/nws/202612270008.json",
+  "flow/nws/202612270017.json",
   "text/alta/2026122600.json",
   "text/lake/2026122600.txt"
  ],
@@ -54,6 +55,7 @@
   "flow/nws/202612261217.json": "cycle",
   "flow/nws/202612261247.json": "cycle",
   "flow/nws/202612270008.json": "cycle",
+  "flow/nws/202612270017.json": "cycle",
   "text/alta/2026122600.json": "issued",
   "text/lake/2026122600.txt": "cycle"
  },

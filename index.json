@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T00:11+00:00",
+ "updated": "2026-12-27T01:11+00:00",
  "mb": 113.4,
  "max_mb": 800,
  "full": false,
@@ -280,6 +280,7 @@
   "flow/nws/202612261217.json": "480f4f0e044cb916",
   "flow/nws/202612261247.json": "927864565db5ec89",
   "flow/nws/202612270008.json": "c8888a6a7761ce54",
+  "flow/nws/202612270017.json": "f8a9f3ffb9d79488",
   "rrfs/2026121406/CLN.png": "bba43b95e7a15ffa",
   "rrfs/2026121406/JHRV.png": "2967713820bdd0b9",
   "rrfs/2026121412/SMASS.png": "8039c0b653635ade",
@@ -1030,6 +1031,7 @@
     "flow/nws/202612261217.json",
     "flow/nws/202612261247.json",
     "flow/nws/202612270008.json",
+    "flow/nws/202612270017.json",
     "rrfs/2026122206/JHRV.png",
     "rrfs/2026122218/JHRV.png",
     "rrfs/2026122306/JHRV.png",
@@ -1170,6 +1172,7 @@
     "flow/nws/202612261217.json": "cycle",
     "flow/nws/202612261247.json": "cycle",
     "flow/nws/202612270008.json": "cycle",
+    "flow/nws/202612270017.json": "cycle",
     "rrfs/2026122206/JHRV.png": "cycle",
     "rrfs/2026122218/JHRV.png": "cycle",
     "rrfs/2026122306/JHRV.png": "cycle",
@@ -1479,7 +1482,8 @@
     "flow/nws/202612260017.json",
     "flow/nws/202612261217.json",
     "flow/nws/202612261247.json",
-    "flow/nws/202612270008.json"
+    "flow/nws/202612270008.json",
+    "flow/nws/202612270017.json"
    ],
    "why": {
     "ens/2026122600/JHRV.png": "issued",
@@ -1500,7 +1504,8 @@
     "flow/nws/202612260017.json": "cycle",
     "flow/nws/202612261217.json": "cycle",
     "flow/nws/202612261247.json": "cycle",
-    "flow/nws/202612270008.json": "cycle"
+    "flow/nws/202612270008.json": "cycle",
+    "flow/nws/202612270017.json": "cycle"
    },
    "cited_missing": [],
    "waiting_for_complete_run": []
@@ -1537,6 +1542,7 @@
     "flow/nws/202612261217.json",
     "flow/nws/202612261247.json",
     "flow/nws/202612270008.json",
+    "flow/nws/202612270017.json",
     "text/alta/2026122600.json",
     "text/lake/2026122600.txt"
    ],
@@ -1560,6 +1566,7 @@
     "flow/nws/202612261217.json": "cycle",
     "flow/nws/202612261247.json": "cycle",
     "flow/nws/202612270008.json": "cycle",
+    "flow/nws/202612270017.json": "cycle",
     "text/alta/2026122600.json": "issued",
     "text/lake/2026122600.txt": "cycle"
    },
