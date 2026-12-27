@@ -6,11 +6,13 @@ Usage:
     far_words.py tries  DATA                            how often each reading comes up on invented reports: opens no report and no gauge
     far_words.py gauges DATA OUT.md --reviewed          the readings in water, at the public snow gauges near the mountains
     far_words.py score  DATA REPORTS OUT.md --reviewed  the readings in inches, at the resorts' own reports
+    far_words.py usual  DATA OUT.json                   what each model usually shows on those mornings, by date, into pipeline/far_usual.json (forecasts only)
 
 DATA is a research-data checkout with colorado-chart/ and backtest/obs/. REPORTS is the private Colorado report file, read where it is and never copied; only totals and shares leave. Needs numpy.
 """
 import collections
 import datetime as dt
+import json
 import pathlib
 import sys
 from concurrent.futures import ProcessPoolExecutor
@@ -124,6 +126,28 @@ def counts(data):
     print(f"{len(ds)} runs; all five mountains get the same word on {same:.0%}; from one day's run to the next the word changes {np.mean([a != b for a, b in flips]):.0%} of the time, and goes from one end to the other {np.mean([{a, b} == {WORDS[0], WORDS[2]} for a, b in flips]):.1%}")
 
 
+def usual(fc):
+    """{ensemble: {place: {first morning: [inches, no factor, from that morning to the 14th, for a run on Nov 24, Nov 25 ... Mar 23]}}}: against_usual's own average, on every winter a live run may learn from (the American's six, the European's last three)."""
+    out = {}
+    for f in o.FAMS:
+        for c in dict.fromkeys(p for g, p, _ in fc if g == f):
+            runs = [(p15.winter(d), (d - dt.date(p15.winter(d), 10, 1)).days, v.mean(1)) for (g, p, d), v in fc.items() if (g, p) == (f, c) and p15.winter(d) in (SIX if f == "gefs" else p15.NEW)]
+            for m in (10, 11):
+                by = {s: np.array([(k, v[m - cc.MORNINGS[0]:].sum()) for w, k, v in runs if w == s]) for s in {r[0] for r in runs}}
+                line = []
+                for k in range(54, 174):                                          # days from Oct 1: Nov 24 to Mar 23; the runs go from 44 to 183
+                    span = min(AROUND, k - 44, 183 - k)
+                    line.append(round(float(np.mean([a[np.abs(a[:, 0] - k) <= span, 1].mean() for a in by.values()])), 3))
+                out.setdefault(o.FAMS[f], {}).setdefault(c, {})[str(m)] = line
+    return out
+
+
+def save_usual(fc, f):
+    """Puts these places' usual into the feed's file and leaves the others there as they are."""
+    held = json.loads(f.read_text()) if f.exists() else {}
+    f.write_text(json.dumps({n: held.get(n, {}) | by for n, by in usual(fc).items()}, separators=(",", ":")) + "\n")
+
+
 SWING = "; winters off by up to 40%"                                               # each mountain's reports in each winter at 0.6 to 1.4 times, each on its own
 KINDS = {k + x: v for k, v in {"as good as they say": lambda k: (), "that know only the time of year": lambda k: tuple(HOME), "that know only the time of year at this one mountain": lambda k: (list(HOME)[k % 5],)}.items() for x in ("", SWING)}
 
@@ -207,6 +231,8 @@ def page(said, have, unit, words=True):
 def main(argv):
     if len(argv) == 2 and argv[0] in ("counts", "tries"):
         globals()[argv[0]](pathlib.Path(argv[1]))
+    elif len(argv) == 3 and argv[0] == "usual":
+        save_usual(cc.load(pathlib.Path(argv[1])), pathlib.Path(argv[2]))
     elif len(argv) == 4 and argv[0] == "gauges" and argv[3] == "--reviewed":
         data = pathlib.Path(argv[1])
         have, unit = cc.gauges(data), "inches of water"

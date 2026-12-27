@@ -57,3 +57,6 @@ The European took back at Alta what it lost a run ago, about half of it in Janua
 What holds my confidence down is the size of that Saturday. The European has twice what the American does. I'd dismiss the AI's big Monday, January 4, since neither of the others has it.
 
 After that, Tuesday, January 5 is the likeliest day for more at Alta, and only a lean. The rest is thin snow over many days, a wet pattern and not a storm. For the trip's mornings go by our 8" and 16" at Alta, not the chart, which is higher because it counts on the European's Saturday.
+
+## Latest look (2026-12-27, 12:16 pm)
+Nothing moved. The 12z European run cuts Colorado's Jan 2-4 storm by about 70% at Winter Park, Copper and A-Basin; the American ensemble keeps it. The Alta and Jackson calls stand.
