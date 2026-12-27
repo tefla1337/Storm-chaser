@@ -421,9 +421,31 @@ for top, content, want in ((None, stamp, None), ("runs\nrrfs", None, NOT_STARTED
     assert cf.copies_stamp(now) == want, (top, want)
 cf.gh = real_gh
 
+# The avalanche center's model: every mountain's own newest run counts
+def caic(late, newest="2026122918"):
+    """caic/runs.csv with an older run, then the newest one; late: {site: its newest run, or None for no run at all}."""
+    got = [(late.get(s, newest), s) for s in cf.caic_save.SITES]
+    return "run_utc,site\n" + "".join(f"{r},{s}\n" for r, s in got if r) + "2026122700,FWAB\n"
+
+
+at = parse("2026-12-31T06:00:00Z")                                               # 36 h after the 18z run of Dec 29
+assert cf.check_caic(caic({}), at)[1] == [] and cf.check_caic(caic({}), at + timedelta(hours=1))[1] == cf.caic_save.SITES
+assert cf.check_caic(caic({"COPPERMTN": "2026122912"}), at)[1] == ["COPPERMTN"] and cf.check_caic(caic({"FWAB": None}), at)[1] == ["FWAB"]
+for text, bad in ((NOT_STARTED, []), (None, ["all"]), ("", cf.caic_save.SITES)):
+    assert cf.check_caic(text, parse("2026-12-29T23:59:00Z"))[1] == bad, text
+assert cf.check_caic(NOT_STARTED, parse("2026-12-30T00:00:00Z"))[1] == ["all"]
+assert cf.check_caic(caic({}), parse("2027-04-30T23:59:00Z"))[1] and not cf.check_caic(None, parse("2027-05-01T00:00:00Z"))[1]
+cf.gh = lambda path, jq, tries=3: {"runs-2026-27": "obs\ncaic", "runs-2026-27:caic": "abc", "abc": base64.b64encode(b"run_utc").decode()}[path.split("/")[-1]]
+assert cf.caic_runs(at) == "run_utc"
+cf.gh = lambda path, jq, tries=3: "obs"
+assert cf.caic_runs(at) == NOT_STARTED
+cf.gh = lambda path, jq, tries=3: None
+assert cf.caic_runs(at) is None
+cf.gh = real_gh
+
 # SNOTEL: the obs job commits even when the fetch got no data, so main() also reads the newest snapshot's `fetched`.
 # Run whole, with every other check green and `gh` faked for the two reads of the obs branch.
-for name in ("own_commit_date", "dispatches", "saved_runs", "pr_titles", "rules_candidates", "chart_log", "shortrange_rows", "hours_names", "summit_saved", "copies_stamp"):
+for name in ("own_commit_date", "dispatches", "saved_runs", "pr_titles", "rules_candidates", "chart_log", "shortrange_rows", "hours_names", "summit_saved", "copies_stamp", "caic_runs"):
     assert hasattr(cf, name)
 cf.own_commit_date = lambda branch: now - timedelta(hours=1)
 cf.dispatches = lambda wf, when: 12
@@ -435,6 +457,7 @@ cf.shortrange_rows = lambda when: sr(["2026121706"])
 cf.hours_names = lambda: hrs("2026121712")
 cf.summit_saved = summit
 cf.copies_stamp = lambda when: f"{when - timedelta(hours=20):%Y-%m-%dT%H:%MZ}\n"
+cf.caic_runs = lambda when: caic({})
 
 
 def snap(fetched, readings=None):
@@ -495,6 +518,9 @@ cf.shortrange_rows = lambda when: sr(["2026121706"])
 cf.hours_names = lambda: hrs("2026121618")
 assert run(snap(ago(hours=1)))[0] == 1                                           # and a stopped snow-by-the-hour page
 cf.hours_names = lambda: hrs("2026121706")
+cf.caic_runs = lambda when: caic({}, "2026120100")
+assert run(snap(ago(hours=1)))[0] == 1                                           # and a stopped save of the avalanche center's model
+cf.caic_runs = lambda when: caic({})
 cf.summit_saved = lambda: summit(15)
 assert run(snap(ago(hours=1)))[0] == 1                                           # and a stopped lift save
 cf.summit_saved = summit

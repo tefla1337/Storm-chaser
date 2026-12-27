@@ -113,7 +113,7 @@ run: `pipeline/SCAN.md`.
 4. **Rarity (built Dec 11):** a weekly climatology lane (`climo` branch, Alta-Collins daily since
    2004–05 plus SNOTEL) gives each WATCH a simple two-part read: how rare (common / notable / rare /
    very rare) and what kind of rare ("rare ski storm" vs "very rare wet storm, ski quality common"). No "chance it's the season's best": seasons
-   vary too much to check it (Aybars, Dec 11). **Later:** CAIC 2 km Colorado points (lane C).
+   vary too much to check it (Aybars, Dec 11). CAIC 2 km Colorado points (lane C): saved since Dec 27, not graded yet.
 
 Open-Meteo and the Utah products supply the ensemble *numbers*; the NBM is the baseline everyone
 adjusts from; WeatherBell is for eyes on run-to-run drift and member clusters.
