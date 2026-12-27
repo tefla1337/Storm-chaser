@@ -2,7 +2,7 @@
 # v2 with its maps, made again on the newest forecast:  v2/make/again.sh WORK MAPS [NEWER]
 #   WORK   a folder that doesn't exist yet: gets site/ (branch `site` as it is now), maps/, app/ (everything together, to serve) and, with NEWER, maps-new/
 #   MAPS   folder maps/ of branch `storm-maps`
-#   NEWER  a folder of map files not on that branch yet, laid over it. The plans are drawn from maps/: they come out the same, and the sharper page is too slow without a graphics card
+#   NEWER  a folder of map files not on that branch yet, laid over it. The plans are drawn from maps/: they come out the same
 # Then look at it (serve WORK/app), read the plans it printed, and pack: see README.md.
 set -e
 H=$(cd "$(dirname "$0")" && pwd); V=$(dirname "$H"); PORT=${PORT:-8210}
