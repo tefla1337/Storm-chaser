@@ -32,8 +32,8 @@ Case = collections.namedtuple("Case", "place day season word y usual")          
 
 
 # ---------- the word ----------
-def against_usual(fc):
-    """{(place, issue date): how the run's snow on mornings 10 to 14 compares with what the same models usually show that far ahead at that time of year}: the plain average of the two ensembles' shares.
+def alone(fc):
+    """{(ensemble, place, issue date): how its snow on mornings 10 to 14 compares with what the same model usually shows that far ahead at that time of year}.
     A model's usual is the average of its runs within AROUND days of the date in each other winter it may learn from (colorado_chart.factors: the American's five, the European's two of its era), then of those winters, each alike.
     The runs start Nov 14 and end Apr 2: nearer an end than AROUND days the span shrinks on both sides, or an April date would be set against snowier March ones. So words run from Nov 24 to Mar 23."""
     first = FAR[0] - cc.MORNINGS[0]
@@ -51,6 +51,12 @@ def against_usual(fc):
         near = [a.mean() for a in near if len(a)]
         if near and np.mean(near) > 0:
             share[f, c, d] = v / np.mean(near)
+    return share
+
+
+def against_usual(fc):
+    """{(place, issue date): the plain average of the two ensembles' shares}, for the runs that have both."""
+    share = alone(fc)
     return {(c, d): np.mean([share[f, c, d] for f in o.FAMS]) for g, c, d in share if g == "ecmwf" if all((f, c, d) in share for f in o.FAMS)}
 
 

@@ -4683,6 +4683,46 @@ So "much quieter" can miss when it is true, a third of the time, and the other t
 **Read Dec 27 2026, once** (df565cc): "Worth a stronger word", "Say the odds", "Say the range" and "Say early or late", none left out at any mountain (`research/backtest.md`, "More than one word in Colorado's box past the end of NBM").
 **Built in** `research/far_detail.py` (`counts`, `tries`; `gauges` and `score` refuse without `--reviewed`), on §67's code. Tests: `pipeline/test_far_detail.py`, invented data. **Order of work:** rules and code reviewed on a different model; the gauges; the reports, once, on Aybars's computer; the reading in `research/backtest.md`, checked; one PR.
 
+## 71. Past day 10 at Alta and Jackson, does a stretch lean early or late, and does a word hold when only one ensemble says it? (rules fixed Dec 27 2026, before either was set beside a report there)
+**Why.** Which days to ask off is a question for the chases, and there the new app shows a row of inches with one word over it. In Colorado early or late was the clearest of §70's four details. And on the 00z run of Dec 27 Alta's January 7 to 10 is "quieter than usual" on the average of a European at 0.92 of its own usual and an American at 0.44: nobody has read whether a word like that is worth as much. Both were Claude's critic notes of Dec 27, not Aybars's ask. **Gate:** what the new app and the updates say beside the word at Alta and Jackson, next for any trip 10 to 14 mornings out (his windows: `live/season-2026-27.md`). How the app reads waits for his yes; no inches, call or range changes.
+
+**Seen before the rules were fixed.** Used data again: these winters' reports have been read at both places at least six times, last for §69, so **this is no fresh proof.** Known from there: 171, 103 and 45% of the usual fell after the three words at Alta, 159, 104 and 44% at Jackson; the inches came closer to what fell than the word did. **Not seen:** early or late at either place, or the words split by who says them.
+
+**The cases** are §69's: its forecasts and factors, 00z runs of Nov 24 to Mar 23, mornings 10 to 14, its word, its usual; a run counts when all five mornings have a report. **Early or late** is §70's, unchanged: early is mornings 10 and 11, late 12 to 14, each as a share of the models' own usual; "leans early" when early's share is at least 0.4 above late's, "leans late" the reverse. **Both or one:** the word comes from the average of the two ensembles' shares; "both say it" when each is past the word's line (1.25 or 0.75) on its own, "only one" when one is.
+
+**The readings, each place on its own**
+
+| | What | Words |
+|---|---|---|
+| **1. Early or late** | §70's: early snow over late, each of its usual, after "leans early" over after "leans late". A winter's level is in both, so it drops out | "Say early or late": 1.5 times or more, the whole 95% range above 1, more than the usual share early after the one and less after the other, and above 1 in at least five of the six winters. Else "Not shown" |
+| **2. A word only one ensemble says** | Snow after "snowier" over snow after "quieter" on those runs alone, each winter's own level (all its runs) taken out first | "Holds with one": 1.5 times or more, the whole 95% range above 1, and as it fell more than the usual after "snowier" and less after "quieter". Else "Not shown with one" |
+
+**What it leads to,** each place by its own row
+
+| | Then |
+|---|---|
+| "Say early or late" | A card for Aybars: beside the word, "leans toward" the early or the late dates, as in Colorado's box |
+| "Not shown" | No lean is offered there. The reply says that which of those days gets the snow isn't known, though the page has inches for each |
+| "Holds with one" | Nothing changes: the word stands whoever says it |
+| "Not shown with one" | On the same card: when only one says it, the note under the word says the two ensembles disagree |
+
+**Beside, no reading.** The same two on mornings 11 to 14, what is left when NBM ends on the 10th; if a passed lean points the wrong way there (a ratio not above 1), it is not offered for those four. The ratio when both say the word; how often more than the usual fell; each winter.
+
+**What it can see** (`counts`, `tries`). Alta leans early on 23% of runs and late on 22%, Jackson 16 and 16%. Of the outer words one ensemble alone says 117 of 465 at Alta and 99 of 419 at Jackson, so reading 2 rests on few storms, and its no is weaker than its yes. Sixty tries on §69's invented reports:
+
+| If the forecasts | "Say early or late", Alta / Jackson | "Holds with one", Alta / Jackson |
+|---|---|---|
+| are as good as they say | 58 / 57 | 46 / 49 |
+| the same, winters 40% high to 40% low | 58 / 58 | 46 / 49 |
+| know how much and not when (early and late turned about by a coin, ten days of runs at a time) | 4 / 3 | 46 / 49 |
+| know only the time of year | 2 / 0 | 5 / 0 |
+| the same, winters 40% high to 40% low | 1 / 0 | 5 / 0 |
+
+So a real lean is seen, and a made-up one gets through up to 4 times in 60. A word that holds with one is missed about one time in four. Forecasts as good as they say bring about 1.7 to 1.8 times as much after a one-ensemble "snowier" as after such a "quieter", and 2.6 to 2.9 times when both say it: one ensemble's word is worth less even then.
+
+**Weak spots.** Used data, as said, and four readings at once. Two places that share storms are not two confirmations. "Leans early" says which part does better against its own usual, not where most of the snow is. The European is new since May 2026, and its usual comes from two winters when read. Alta's report ends at 4 am, Jackson's at 11 am. 00z runs only.
+**Built in** `research/far_lean.py` (`counts`, `tries`; `score` refuses without `--reviewed`), on the code of §§67, 69 and 70; nothing private. Tests: `pipeline/test_far_lean.py`, invented data. **Order of work:** rules and code reviewed on a different model; one run; the reading in `research/backtest.md`, checked; one PR.
+
 ## Order
 1. Done Dec 15: the archive probe; the Rendezvous Bowl record; the first extraction sample (result and next
    step on `research-data`, `extraction-sample/RESULT.md`); the Hours fill, which mostly failed
