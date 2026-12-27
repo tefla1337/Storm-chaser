@@ -56,10 +56,15 @@ class Holds(unittest.TestCase):
         self.assertEqual(lh.verdict(.7, .5, .4, 3, 2), "Worth saying as a maybe")
         self.assertEqual(lh.verdict(.7, .5, .4, 3, 1.2), "No use")
 
+    def test_never_late_otherwise(self):
+        self.assertEqual((lh.times(.5, .25), lh.times(.2, 0)), (2, np.inf))
+        self.assertTrue(np.isnan(lh.times(0, 0)))
+        self.assertEqual(lh.verdict(.3, .1, 1, np.inf, np.inf), "Worth saying as a maybe")
+
     def test_weeks(self):
         days = [dt.date(2019, 1, 7) + dt.timedelta(days=k) for k in range(14)]
         for i in lh.redraw(days, 5):
-            self.assertTrue(all((i < 7).sum() % 7 == 0 for _ in (0,)) and len(i) == 14)
+            self.assertTrue((i < 7).sum() % 7 == 0 and len(i) == 14)
 
 
 if __name__ == "__main__":

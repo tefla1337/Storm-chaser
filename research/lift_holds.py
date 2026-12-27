@@ -107,6 +107,11 @@ def verdict(hit, low, caught, ratio, ratio_low):
     return "Worth saying as likely" if hit >= .6 and low > .45 and caught >= .5 else "Worth saying as a maybe" if ratio >= 2 and ratio_low > 1.3 else "No use"
 
 
+def times(a, b):
+    """a over b: endless when no other day was late, unknown when no day at all was."""
+    return a / b if b else np.inf if a else np.nan
+
+
 def redraw(days, n=4000, seed=65):
     """n lists of row numbers, whole calendar weeks drawn again."""
     weeks = collections.defaultdict(list)
@@ -120,9 +125,7 @@ def say(name, flag, late, days):
     hit, rest, caught = rates(flag, late)
     d = np.array([rates(flag[i], late[i])[:2] for i in redraw(days)])
     lo, hi = np.nanpercentile(d[:, 0], (5, 95))
-    with np.errstate(divide="ignore", invalid="ignore"):
-        r_lo, r_hi = np.nanpercentile(d[:, 0] / d[:, 1], (5, 95))
-        ratio = hit / rest
+    ratio, (r_lo, r_hi) = times(hit, rest), np.nanpercentile([times(*x) for x in d], (5, 95), method="nearest")
     print(f"  {name}: {flag.sum()} of {len(flag)} days flagged, {hit:.0%} of them late ({lo:.0%} to {hi:.0%}), others {rest:.0%}, ratio {ratio:.1f} ({r_lo:.1f} to {r_hi:.1f}), "
           f"caught {caught:.0%} of {late.sum()} -> {verdict(hit, lo, caught, ratio, r_lo)}")
 
@@ -196,7 +199,7 @@ def lifts(work, ski, path):
     for k, name in enumerate(names):
         use = [d for d in known if days[d][k][1] != "-" and in_service(days, k, d)]
         late = np.array([days[d][k][1] != "O" for d in use], bool)
-        print(f"{name}: late {late.sum()} of {len(use)} days, still not open at 1 pm {sum(days[d][k][2] != 'O' for d in use)}")
+        print(f"{name}: late {late.sum()} of {len(use)} days, of those not open at 1 pm either {sum(days[d][k][1] != 'O' and days[d][k][2] != 'O' for d in use)}")
         for n, f in flags.items():
             x = np.array([f(d) for d in use], bool)
             if late.sum() >= 10:
