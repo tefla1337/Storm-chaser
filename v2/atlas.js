@@ -31,6 +31,7 @@ const ATLAS = (() => {
     plan = null,
     runs = [],
     late = 0,
+    norock = false,
     dragged = -1e9;
   const HERE = () => window.MAPS_HERE || GROUNDS.map((p) => p.key), // a private copy holds only some mountains
     baked = () => SKIDAY?.[S.p.slug]?.days || {},
@@ -81,6 +82,7 @@ const ATLAS = (() => {
     return `<h2>Scout ${esc(S.p.name)}</h2>
       <div class="a-color"><span id="a-cl">Color the slopes by</span><div class="seg3" role="group" aria-labelledby="a-cl">${[[4, "Nothing"], [2, "Steepness"], [1, "Sun"]].map(([k, n]) => `<button data-color="${k}" aria-pressed="${S.color === k}">${n}</button>`).join("")}</div>
       ${S.color === 1 ? `<div class="a-sun a-hours"><input type="range" min="1" max="9" step="1" value="${S.sun || 5}" id="a-sunat" class="${S.sun ? "" : "off"}" aria-label="Sun at" aria-valuetext="${S.sun ? SUNAT[S.sun - 1] : "Whole day"}"><div class="ticks" aria-hidden="true">${[0, 2, 4, 6, 8].map((i) => `<span style="left:${(i / 8) * 100}%">${SUNAT[i]}</span>`).join("")}</div><div class="hr"><p>${S.sun ? `Sun at ${SUNAT[S.sun - 1]}` : "Sun added up over the day"}, late December</p><button class="chip" data-whole="sun" aria-pressed="${!S.sun}">Whole day</button></div></div>` : ""}</div>
+      ${norock ? `<p class="small">The real 3D rock is off, because this phone closed the map once. <button class="lk" data-rock>Turn it back on</button></p>` : ""}
       <label class="a-find"><span>Find a run${L.length ? ", chute or jump" : ""}</span><input type="search" id="a-q" value="${esc(S.find)}" autocomplete="off" placeholder="Type a name"></label><div id="a-hits">${hits()}</div>`;
   }
   function hits() {
@@ -136,12 +138,19 @@ const ATLAS = (() => {
     frame.src = `maps/stage.html?${new URLSearchParams({ m: S.p.map, show: "snow", at: Date.parse(D.made) + 6e4 })}`;
     E.querySelector(".a-map").prepend(frame);
     clearTimeout(late);
-    late = setTimeout(() => !live && E?.isConnected && (E.querySelector(".wait").textContent = "Still loading. A weak signal can take a minute."), 20000);
+    late = setTimeout(() => {
+      if (live || !E?.isConnected) return;
+      E.querySelector(".wait").textContent = "Still loading. A weak signal can take a minute.";
+      late = setTimeout(stuck, 40000);
+    }, 15000);
   }
+  const stuck = () => live || !E?.isConnected || (E.querySelector(".wait").innerHTML = `The 3D map didn't come up. <button class="btn" data-again>Try again</button>`);
   addEventListener("message", (e) => {
     const q = e.data?.stage;
     if (!q || !frame || e.source !== frame.contentWindow) return;
     if (q.ready) return send();
+    if (q.failed) return stuck();
+    if ("norock" in q) { norock = q.norock; return S.mode === "scout" && !S.card ? paint() : undefined; }
     if (q.drawn) {
       live = true;
       E.classList.add("live");
@@ -167,6 +176,13 @@ const ATLAS = (() => {
     const b = e.target.closest("button");
     if (!b) return;
     const x = b.dataset;
+    if ("again" in x) {
+      frame.remove();
+      frame = null;
+      E.querySelector(".wait").textContent = "Loading the 3D map";
+      return open();
+    }
+    if ("rock" in x) { norock = false; paint(); return order({ rock: 1 }); }
     if (b.matches(".grab")) return void (performance.now() - dragged > 300 && (E.dataset.sheet = (+E.dataset.sheet + 1) % 3));
     if (x.see) return order({ [x.see]: x.see === "zoom" ? x.by : 1 });
     if (x.mode) {
@@ -248,6 +264,7 @@ const ATLAS = (() => {
     live = false;
     plan = null;
     runs = [];
+    norock = false;
     clearTimeout(late);
     let levels = [];
     try { levels = JSON.parse(localStorage.runsISki || "[]"); } catch {}
@@ -259,7 +276,7 @@ const ATLAS = (() => {
     const back = MTN[p.site];
     return `<section class="atlas" id="atlas" data-sheet="${rest()}"><div class="a-bar"><a class="a-back" href="#${back.slug}"><span aria-hidden="true">‹</span> Forecast</a><select id="a-place" aria-label="Mountain">${GROUNDS.map((x) => `<option value="${x.slug}"${x === p ? " selected" : ""}>${esc(x.name)}</option>`).join("")}</select>
       <div class="a-mode" role="group" aria-label="What the map is for"><button data-mode="day">Ski day</button><button data-mode="scout">Scout</button></div></div>
-      <div class="a-map"><img class="poster" alt="" src="assets/day-${p.slug}.webp"><p class="wait">Loading the mountain</p><div class="a-key"></div><div class="a-see"><button data-see="home">Whole mountain</button><button data-see="above">From above</button><button class="z" data-see="zoom" data-by="+" aria-label="Zoom in">+</button><button class="z" data-see="zoom" data-by="-" aria-label="Zoom out">−</button></div></div>
+      <div class="a-map"><img class="poster" alt="" src="assets/day-${p.slug}.webp"><p class="wait">Loading the 3D map, about ${phone() ? 12 : 13} MB.</p><div class="a-key"></div><div class="a-see"><button data-see="home">Whole mountain</button><button data-see="above">From above</button><button class="z" data-see="zoom" data-by="+" aria-label="Zoom in">+</button><button class="z" data-see="zoom" data-by="-" aria-label="Zoom out">−</button></div></div>
       <aside class="a-side"><button class="grab" aria-label="Make this panel taller or shorter"></button><div class="a-txt"></div></aside></section>`;
   }
 
@@ -298,7 +315,7 @@ const proposal = () => {
   const table = (head, rows) => `<div class="scroll"><table class="tbl nums prop"><thead><tr>${head.map((h) => `<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c, i) => `<td>${i ? c : `<b>${c}</b>`}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
   return `<section class="band head"><h1>The map and the forecast as one</h1><div class="lead"><p>The forecast answers which mountain and which day. The map answers where on that mountain. So the map becomes the second half of every mountain's page, already set to the day you were reading about, and it stays out of the pages where it has nothing to add.</p></div><p class="row"><a class="btn" href="#map-alta">Alta, Sunday's ski day</a><a class="btn" href="#map-alta-scout">Scout Alta</a><a class="btn" href="#alta">Alta's page</a></p><a class="p-pic" href="#map-alta"><img src="assets/day-alta.webp" width="1200" height="640" alt="Alta in 3D, with the areas numbered in the order to ski them"></a></section>
   <section class="band tight"><h2>Where you meet it</h2>${table(["Page", "What's there", "Why"], [
-    ["A mountain's page", "Two buttons on its big picture: where to ski that day, and scout. Under our call, a picture of the day's plan with the first places to ski, in words.", "This is where the question \"where on it?\" comes up. The picture weighs 0.1 to 0.2 MB, the live map 7 to 9, so the map loads only when you ask for it."],
+    ["A mountain's page", "Two buttons on its big picture: where to ski that day, and scout. Under our call, a picture of the day's plan with the first places to ski, in words.", "This is where the question \"where on it?\" comes up. The picture weighs 0.1 to 0.2 MB, the 3D map 7 to 13, so the map loads only when you ask for it."],
     ["A trip, on Home", "One button. Days ahead it says \"Look over the ground at Alta.\" Once the trip is a day or two off, it says where to ski and opens the plan.", "The plan needs an hourly forecast, which reaches a day or two."],
     ["GO morning", "Its \"Where to ski\" opens the same map on today. Not changed in this copy.", "Same plan, same words, one place to fix them."],
     ["Home, Explore, Look back", "No map.", "Home is about which storm. Explore is for models. Neither gets better with a 3D mountain in it."],
@@ -323,11 +340,11 @@ const proposal = () => {
     ["Show the details", "Gone", "Tap an area and its numbers are on its card."],
     ["Two thousand words under the map", "One page about how the maps work", "Not written in this copy. What bears on a choice stays beside it."],
   ])}</section>
-  <section class="band panel"><h2>Paying for detail on the phone</h2><p>You said terrain detail matters more on the phone than effects. Dropping views won't make the map open faster: it's 7 to 9 MB either way, and most views load only when picked. What it buys is room. The maps take 839 MB, and the whole site is near 914 MB of the 1 GB we get.</p><p>Real 3D rock is the change you'd see on a phone. It adds about 3 MB to a visit and about 42 MB to the site, which still fits. It may cost up to half the trees on a phone to stay smooth, and that trade is yours to make on a test copy. So my advice is to take these views off the menus now, leave their files alone, and clear them out only when something better needs the space.</p>${table(["Could come off later", "Frees", "What you'd lose"], [
+  <section class="band panel"><h2>Paying for detail on the phone</h2><p>You said terrain detail matters more on the phone than effects. The real 3D rock is now live there, and this copy has it at Alta, Snowbird and Jackson. It ran at 38 pictures a second on your iPhone, against 53 before.</p><p>Dropping views doesn't make the map open faster: it's about 12 MB at Alta either way, before the finer ground, and most views load only when picked. What it buys is room on the site, which holds 1 GB.</p>${table(["Coming off, as you agreed", "Frees", "What goes"], [
     ["Close-up aerial photos", "134 MB", "The summer photo, up close"],
     ["Record snow depth, and Alta's thin Christmas 2025", "121 MB", "Seeing cliffs nearly buried in a record year"],
-    ["Snowmass", "77 MB", "Its map. Highlands stays"],
-  ])}<p>The site's history keeps them, so any of these can come back. On a phone the moving wind should be the first thing to go if it stutters, before any ground or trees.</p></section>
+    ["Snowmass", "77 MB", "Its map. Highlands stays, and so does Snowmass's forecast"],
+  ])}<p>A short note in the maps' folder says how to bring each one back. On a phone the moving wind should be the first thing to go if it stutters, before any ground or trees.</p></section>
   <section class="band"><h2>Where the new tools go</h2><p>Measure and sun by date were built tonight and you're keeping both. Neither needs a new menu. Ski a run is left out, as you asked.</p>${table(["Tool", "Where it lives"], [
     ["When does this run get sun?", "Already a sentence on the run's card. The chart goes under it."],
     ["Sun by date and time", "Takes the place of the sun slider in Scout. Not in this copy yet."],

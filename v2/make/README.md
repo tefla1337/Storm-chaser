@@ -42,3 +42,5 @@ Before it goes live:
 - In an artifact, videos open on YouTube; on github.io they can play in the card.
 - Phone memory (measured on Aybars's iPhone at Jackson, Dec 26): today's map holds 78 MB and runs at about 53 pictures a second; the first half-meter ground with 3D rock held 234 MB, ran at 33, and the page reopened itself once.
   A lighter one at 163 MB is not timed yet. So keep one 3D map at a time (`atlas.js` drops the frame when you leave or change mountain; check on a real iPhone that Safari gives its memory back), and no large pictures on the map page.
+- Test in WebKit, not only Chrome: the first copy never drew on Aybars's iPhone because Safari's `e.source` wasn't `parent` for the page's orders. `npx playwright install webkit` works in the cloud container (then `install-deps webkit`).
+- Phones draw the 3D rock from `-rock3.bin` (storm-maps 514ffb0). If the page dies while drawing it, the map turns it off for 30 days; Scout then shows a line to turn it back on.

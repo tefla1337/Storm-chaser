@@ -34,11 +34,12 @@ for m in ONLY or data:
         near = {f"{int(s['x'] // SQUARE)}_{int(s['y'] // SQUARE)}" for s in spots.get(m, [])}
         rock[m] = [t for t in rock[m] if t in near]
     for t in rock.get(m, []):
-        shutil.copy(src / f"{m}-t{t}-cliff.bin", out / f"{m}-t{t}-cliff.wasm")
+        for k in ("cliff", "rock3"):  # rock3: the same rock, lighter, for phones
+            shutil.copy(src / f"{m}-t{t}-{k}.bin", out / f"{m}-t{t}-{k}.wasm")
     pairs = {}
     for f in src.glob(f"{m}-t[0-9]*") if m != "snowmass" else ():  # the close-up ground of the one mountain that isn't skied
         a, b, k = re.fullmatch(rf"({m}-t\d+)_(\d+)-(.+)", f.name).groups()
-        if k != "cliff.bin" and not k.startswith("photo") and (not k.startswith("lit") or k in (*LIT, "lit-cloud.webp")):
+        if k not in ("cliff.bin", "rock3.bin") and not k.startswith("photo") and (not k.startswith("lit") or k in (*LIT, "lit-cloud.webp")):
             pairs.setdefault(f"{a}_{int(b) // 2 * 2}", []).append(f)
     for t, fs in pairs.items():
         pack(f"{t}.wasm", sorted(fs))
@@ -59,10 +60,10 @@ was = "DP[S.m]?x.replace("
 assert h.count(was) == 1, "the map's page names its light another way now"
 h = h.replace(was, "1?x.replace(")
 SHIM = """<script>/* Many files packed into one for the artifact (make/pack_maps.py) */
-{const got={},real=fetch.bind(window),T=/^(.*-t\\d+_)(\\d+)-(?!cliff)(.+)$/,B=/^([a-z]+)-(BASE_)$/,NEAR={8:10,9:10,11:12,13:12,14:15},
-near=u=>typeof u=='string'?u.replace(/-lit-(\\d+)\\.webp$/,(a,h)=>`-lit-${NEAR[h]||h}.webp`).replace(/-cliff\\.bin$/,'-cliff.wasm'):u,
+{const got={},real=fetch.bind(window),T=/^(.*-t\\d+_)(\\d+)-(?!cliff|rock3)(.+)$/,B=/^([a-z]+)-(BASE_)$/,NEAR={8:10,9:10,11:12,13:12,14:15},
+near=u=>typeof u=='string'?u.replace(/-lit-(\\d+)\\.webp$/,(a,h)=>`-lit-${NEAR[h]||h}.webp`).replace(/-(cliff|rock3)\\.bin$/,'-$1.wasm'):u,
 at=u=>{if(typeof u!='string')return;let q=T.exec(u);if(q)return q[1]+(q[2]&~1)+'.wasm';q=B.exec(u);return q&&q[1]+'-base.wasm'},
-part=async u=>{const t=at(u),b=await(got[t]||=real(t).then(r=>{if(!r.ok)throw Error(t);return r.arrayBuffer()}).catch(e=>{delete got[t];throw e})),n=new DataView(b).getUint32(0,true);let o=4+n;for(const[a,z]of JSON.parse(new TextDecoder().decode(new Uint8Array(b,4,n)))){if(a==u)return new Blob([new Uint8Array(b,o,z)],{type:/webp$/.test(u)?'image/webp':/jpg$/.test(u)?'image/jpeg':'image/png'});o+=z}return null};
+part=async u=>{const t=at(u),b=await(got[t]||=real(t).then(r=>{if(!r.ok)throw Error(t);return r.arrayBuffer()}).catch(e=>{delete got[t];throw e}).finally(()=>setTimeout(()=>delete got[t],2e4))),n=new DataView(b).getUint32(0,true);let o=4+n;for(const[a,z]of JSON.parse(new TextDecoder().decode(new Uint8Array(b,4,n)))){if(a==u)return new Blob([new Uint8Array(b,o,z)],{type:/webp$/.test(u)?'image/webp':/jpg$/.test(u)?'image/jpeg':'image/png'});o+=z}return null};
 window.fetch=async(u,o)=>{u=near(u);if(!at(u))return real(u,o);const b=await part(u);return b?new Response(b):new Response('',{status:404})};
 const P=HTMLImageElement.prototype,D=Object.getOwnPropertyDescriptor(P,'src');Object.defineProperty(P,'src',{...D,set(u){u=near(u);if(!at(u))return D.set.call(this,u);part(u).then(b=>{if(!b)throw 0;const x=URL.createObjectURL(b);this.addEventListener('load',()=>URL.revokeObjectURL(x),{once:true});D.set.call(this,x)}).catch(()=>this.dispatchEvent(new Event('error')))}})}</script>
 """.replace("BASE_", "|".join(map(re.escape, BASE)))

@@ -395,6 +395,7 @@ const STAGE = (() => {
       SPOT.close(st.m);
       paint();
     }
+    if (q.rock) $("rkO").onclick();
     if (q.home) home();
     if (q.above) view(2);
     if (q.zoom) turn(q.zoom);
@@ -406,11 +407,17 @@ const STAGE = (() => {
     if (q.play && X) play();
     if (q.hour != null && X) setHour(q.hour);
   }
+  /* A phone that couldn't keep up draws without the 3D rock; the page offers it back */
+  const note0 = ROCK.note;
+  ROCK.note = (...a) => {
+    note0(...a);
+    up({ norock: !$("rkB").hidden });
+  };
   let line = Promise.resolve();
   addEventListener("message", (e) => {
-    if (e.source != parent || !e.data?.stage) return;
+    if (e.origin != location.origin || !e.data?.stage) return; // not e.source: Safari gives another window than `parent` here, and the map then waits forever
     const q = e.data.stage;
-    line = line.then(() => set(q)).catch((x) => console.error(x));
+    line = line.then(() => set(q)).catch((x) => (console.error(x), came || up({ failed: 1 })));
   });
   new MutationObserver(() => X && !SV.on && up({ hour: { i: HX, say: $("hxl").textContent, playing: $("hp").textContent == "Pause" } })).observe($("hxl"), { childList: true, characterData: true, subtree: true });
   new MutationObserver(() => up({ picked: $("read").textContent })).observe($("read"), { childList: true, characterData: true, subtree: true });
