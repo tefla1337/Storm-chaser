@@ -37,6 +37,11 @@ mountain. It never touches GO / WATCH / SKIP and is not for the backcountry.
 - **Sources:** USGS 3DEP terrain and aerial photos, USFS tree cover, OpenStreetMap runs and lifts (ODbL), run ratings
   from each resort's own list and OpenStreetMap where a list lacks the run. three.js r128 is MIT, Barlow is OFL.
 
+## Sharper picture (Dec 27 2026)
+Hold the view still and the page draws it again up to 96 times (48 on phones) and averages: real shade, clean edges. Computers draw up to 28 squares of fine ground instead of 12, phones 7
+instead of 4, far ones lighter. Expected snowfall is drawn from the inches, with the inches on the edges; the numbers are the same. A run's line is striped orange and black where the ground
+under it falls 20 feet or more. How, timings and traps: `make/look/sharp/LOG.md`. Undo: revert the one commit; the ground files work with the older page too.
+
 ## Checked against the real mountains (Dec 27 2026)
 Aybars asked for the maps to be checked against real terrain. What changed in `maps/`:
 - **Jackson without spring snow.** Its laser scan was flown on May 29 and 30, 2021, with snow still on (11 feet in Corbet's). It was taken out with a snow-free scan from August 2008,

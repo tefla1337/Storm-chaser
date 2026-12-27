@@ -1,0 +1,45 @@
+// STILL: once the view has been held still for a moment, the same picture is drawn over and over, each time with the sun moved within its disc, another piece of the sky
+// lit, and the dots moved by part of a dot. The average has soft true shade under trees and in gullies, and clean edges. Blowing snow is drawn over the kept picture
+const STILL=(()=>{const no={held:()=>false,changed(){},on:0,set(){}};if(!gl||!LOOKS.quad)return no;const g=R3.getContext();if(!g.getExtension('EXT_color_buffer_float'))return no;const fb=!!g.getExtension('EXT_float_blend');
+ const S={on:1,relief:1,lum:1.22,max:96,n:0,wait:140,per:1,skyR:1.5},big=new THREE.PlaneGeometry(2,2),V='varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}';let A=null,B=null,P=null,W=0,H=0,sig='',sig2='',t0=0,t1=0,going=0,born=0,sg='';
+ const qs=new THREE.Scene,qm=new THREE.Mesh(big);qm.frustumCulled=false;qs.add(qm);const qc=new THREE.Camera;
+ const add=new THREE.ShaderMaterial({depthTest:false,depthWrite:false,transparent:true,blending:THREE.CustomBlending,blendSrc:THREE.OneFactor,blendDst:THREE.OneFactor,blendSrcAlpha:THREE.OneFactor,blendDstAlpha:THREE.OneFactor,uniforms:{a:{value:null},k:{value:1}},vertexShader:V,fragmentShader:'uniform sampler2D a;uniform float k;varying vec2 v;void main(){gl_FragColor=vec4(texture2D(a,v).rgb,1.)*k;}'});
+ if(!fb)Object.assign(add,{blendSrc:THREE.SrcAlphaFactor,blendDst:THREE.OneMinusSrcAlphaFactor,blendDstAlpha:THREE.OneMinusSrcAlphaFactor,fragmentShader:add.fragmentShader.replace('vec4(texture2D(a,v).rgb,1.)*k','vec4(texture2D(a,v).rgb,k)')});
+ const fin=new THREE.ShaderMaterial({depthFunc:THREE.AlwaysDepth,extensions:{fragDepth:true},uniforms:{a:{value:null},p:{value:null},z:{value:null},px:{value:new THREE.Vector2},m:{value:0},sh:{value:.22}},vertexShader:V,fragmentShader:`uniform sampler2D a,p,z;uniform vec2 px;uniform float m,sh;varying vec2 v;vec3 T(vec2 u){vec4 c=texture2D(a,u);return min((1.-exp(-1.55*c.rgb/max(c.a,1e-4)))/.93,vec3(1.));}
+  void main(){vec3 c=T(v),l=T(v-vec2(px.x,0.)),r=T(v+vec2(px.x,0.)),b=T(v-vec2(0.,px.y)),t=T(v+vec2(0.,px.y)),lo=min(min(l,r),min(b,min(t,c))),hi=max(max(l,r),max(b,max(t,c)));c=clamp(c+(c-(l+r+b+t)*.25)*sh*2.,mix(lo,c,.4),mix(hi,c,.4)+.0);float n=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))-.5;gl_FragColor=vec4(mix(texture2D(p,v).rgb,c,m)+n/255.,1.);gl_FragDepthEXT=texture2D(z,v).r;}`});
+ const free=()=>{for(const q of[A,B,P])if(q){q.depthTexture&&q.depthTexture.dispose();q.dispose()}A=B=P=null};
+ const blank=()=>{const t=new THREE.DataTexture(null,W,H,THREE.RGBAFormat);t.minFilter=t.magFilter=THREE.NearestFilter;t.generateMipmaps=false;t.needsUpdate=true;return t};
+ const size=()=>{const c=R3.domElement;if(A&&W==c.width&&H==c.height)return;free();W=c.width;H=c.height;A=new THREE.WebGLRenderTarget(W,H,{type:THREE.HalfFloatType,minFilter:THREE.NearestFilter,magFilter:THREE.NearestFilter});A.depthTexture=new THREE.DepthTexture(W,H,THREE.UnsignedIntType);B=new THREE.WebGLRenderTarget(W,H,{type:fb?THREE.FloatType:THREE.HalfFloatType,depthBuffer:false,minFilter:THREE.NearestFilter,magFilter:THREE.NearestFilter});P=blank()};
+ // key: what is looked at and how. If it changes, the average starts from a plain picture. soft: ground, trees and pictures still coming in. Blowing snow redraws all the time and changes neither. If only soft changes, the picture on show stays and the new average fades in over it
+ const tv=q=>q&&q.value?q.value.id+'.'+q.value.version:'',key=()=>{const U=mat.uniforms;return[cam.matrixWorld.elements.map(v=>v.toFixed(3)).join(),R3.domElement.width,R3.domElement.height,M&&M.m,st.t,st.g,st.l,sl,sel,JSON.stringify(lay),U.f.value.toFixed(2),U.c.value,U.k.value,U.w.value.toArray(),U.z.value.toArray(),U.iv?U.iv.value.toArray():'',LU.Ld.value.toArray(),LU.lk.value.toArray(),LU.la.value.toArray()].join(';')},
+ soft=()=>{const U=mat.uniforms;return[M&&M.lit,TREES.k(),TREES.shown,LINES.n,...['t','mk','d','l0','l1','l2','l3'].map(k=>tv(U[k])),tv(LU.tc),tv(LU.gr),tv(LU.sw),FINE.all.map(F=>[F.i,F.j,F.fm&&F.fm.visible?1:0,F.cl&&F.cshow?1:0,F.ntk?1:0,F.mat.uniforms.nb.value.toArray(),tv(F.mat.uniforms.pt),tv(F.mat.uniforms.pd),tv(F.mat.uniforms.pm),F.cl?tv(F.cl.material.uniforms.ti):''].join('')).join('|')].join(';')};
+ const R=i=>[(i*.7548776662466927+.5)%1,(i*.5698402909980532+.5)%1];
+ // light from the piece of sky at direction d, as a share: brighter low down and round the sun; under cloud brightest overhead. mean 1 on open flat ground
+ const sky=(d,s)=>{if(!s){const v=(1+2*d.y)/3*1.286;return[.93*v,.96*v,1*v]}const mu=Math.max(0,d.dot(LU.Ld.value)),e=1-Math.exp(-d.y*2.6),h=(1.42-.72*e+1.1*mu**6)*S.lum;return[(.50+.10*(1-e))*h,(.60+.05*(1-e))*h,.76*h]};
+ function sample(i){const s=LOOKS.sunny(),L=new THREE.Vector3,T=ctl.target,D=Math.max(110,Math.min(900,cam.position.distanceTo(T)*.55)),[a,b]=R(i),[jx,jy]=R(i*3+1),un=LOOKS.hide(),old=R3.getRenderTarget(),ac=R3.autoClear,shv=LU.sh.value;
+  const white=LOOKS.white,lk=LU.lk.value.clone();
+  LU.sh.value=S.w1;LU.ac.value.x=0;LU.lk.value.set(0,0,lk.z,0);R3.autoClear=false;
+  const z=.03+.97*a,ph=b*6.2831853,r=Math.sqrt(1-z*z);L.set(Math.cos(ph)*r,z,Math.sin(ph)*r);const rs=Math.min(1500,D*S.skyR),t1=TREES.shade(T,rs*1.5);const k=LOOKS.quad(3,L,rs,T,jx-.5,jy-.5);LU.sk.value.set(L.x,L.y,L.z,1);const c=sky(L,s);LU.sc.value.set(c[0]*2,c[1]*2,c[2]*2,k);
+  if(s&&i%2==0){const q=LU.Ld.value,X=new THREE.Vector3(q.z,0,-q.x).normalize(),Y=new THREE.Vector3().crossVectors(q,X),[u,w]=R(i*5+2),rr=Math.sqrt(u)*.0047,L2=q.clone().addScaledVector(X,rr*Math.cos(w*6.2831853)).addScaledVector(Y,rr*Math.sin(w*6.2831853)).normalize();LU.sz.value.x=LOOKS.quad(0,L2,D,T,jy-.5,jx-.5)}
+  t1();R3.setRenderTarget(old);R3.autoClear=ac;LU.sh.value=s?shv:LOOKS.rt.depthTexture;LU.lk.value.copy(lk);un();
+  LU.ac.value.set(1,(i*.61803398875)%1,-1,S.relief);const pts=[];scene.traverse(o=>{if(o.isPoints&&o.visible){pts.push(o);o.visible=false}});
+  const e=cam.projectionMatrix.elements,e8=e[8],e9=e[9];e[8]+=(jx-.5)*2/W;e[9]+=(jy-.5)*2/H;R3.setRenderTarget(A);R3.autoClear=true;RAW(scene,cam);e[8]=e8;e[9]=e9;LU.ac.value.x=0;LU.ac.value.z=0;pts.forEach(o=>o.visible=true);
+  add.uniforms.a.value=A.texture;add.uniforms.k.value=fb?1:1/(i+1);qm.material=add;R3.setRenderTarget(B);R3.autoClear=false;if(!i){R3.clear()}RAW(qs,qc);R3.setRenderTarget(old);R3.autoClear=ac}
+ function show2(bare){const U=fin.uniforms;U.a.value=B.texture;U.p.value=P;U.z.value=A.depthTexture;U.px.value.set(1/W,1/H);U.m.value=Math.min(1,Math.max(0,(S.n-6)/26));qm.material=fin;const ac=R3.autoClear;R3.autoClear=false;R3.setRenderTarget(null);RAW(qs,qc);
+  const hid=[],pt=[];for(const o of scene.children)if(o.isPoints&&o.visible)pt.push(o);if(pt.length&&!bare){for(const o of scene.children)if(o.visible&&!o.isPoints){hid.push(o);o.visible=false}RAW(scene,cam);hid.forEach(o=>o.visible=true)}R3.autoClear=ac}
+ let last=0,seen='';const later=()=>{if(S.tm)return;S.tm=setTimeout(()=>{S.tm=0;if(!going){going=1;last=performance.now();requestAnimationFrame(tick)}},S.wait)};
+ const tick=()=>{if(!S.on||!M){going=0;return}const now=performance.now(),dt=now-last;last=now;
+  if(sig!==key()){sig='';S.n=0}else if(S.n&&sig2!==soft()&&(now-t1>600||S.n>=S.max)){if(!LOOKS.ready()){going=0;later();return}show2(1);R3.copyFramebufferToTexture(new THREE.Vector2,P);sig2=soft();S.n=0;t1=now}
+  if(!sig){if(now-t0<S.wait||moving()||!LOOKS.ready()||document.hidden){going=0;if(!document.hidden)later();return}
+   size();sig=key();sig2=soft();t1=now;S.n=0;S.per=1;S.w1=S.w1||(()=>{const t=new THREE.DataTexture(new Uint8Array([255,255,255,255]),1,1,THREE.RGBAFormat);t.needsUpdate=true;return t})();RAW(scene,cam);R3.copyFramebufferToTexture(new THREE.Vector2,P)}
+  if(S.n<S.max){if(S.n>2)S.per=dt<24?Math.min(6,S.per+.5):Math.max(1,S.per*.6);for(let i=0;i<Math.floor(S.per)&&S.n<S.max;i++)sample(S.n++);if(!S.ext)show2()}
+  if(S.n<S.max)requestAnimationFrame(tick);else{going=0;LOOKS.redo();if(sig2!==soft())later()}};
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S.on&&S.n<S.max)later()});
+ for(const e of['webglcontextlost','webglcontextrestored'])R3.domElement.addEventListener(e,()=>{sig=seen='';S.n=0;free();if(e=='webglcontextrestored')ask()});
+ // for timing: one of the pictures by itself
+ S.one=i=>{size();S.w1=S.w1||LOOKS.white;sample(i);show2()};
+ S.held=()=>{if(!S.on||!sig||S.n<1||LU.ac.value.x>.5)return false;if(sig!==key())return false;if(!going&&sig2!==soft())later();show2();return true};
+ S.changed=()=>{if(!S.on)return;if(S.n)LOOKS.redo();sig='';S.n=0;const k=key();if(k!==seen){seen=k;t0=performance.now()}if(!going){going=1;last=performance.now();clearTimeout(S.tm);S.tm=setTimeout(()=>{S.tm=0;requestAnimationFrame(tick)},S.wait)}};
+ S.set=v=>{S.on=v;if(!v){sig='';free()}ask()};
+ S.force=async n=>{ask();await new Promise(r=>setTimeout(r,50));S.max=n;const t=performance.now();while((S.n<n)&&performance.now()-t<20000)await new Promise(r=>setTimeout(r,30));return[S.n,performance.now()-t|0,S.per]};
+ return S})();window.STILL=STILL;
