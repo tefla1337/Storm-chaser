@@ -232,7 +232,8 @@ def main(argv=None):
     by_label = {label: pair_up(acc, fc, label, a.first, a.last) for label in sf.RRFS_LABELS}
     gone = sum(len(left) for _, left in by_label.values())
     if a.step == "read" and gone != a.left_out:
-        sys.exit(f"refused: {gone} left out in `counts`, not {a.left_out}. Fetch what is late; once the rest is known lost, pass --left-out {gone}")
+        sys.exit(f"refused: {gone} left out in `counts`, not {a.left_out}. Its lines say why each is out. "
+                 "Late: pull SAVE again, or delete the gauge file and fetch it again. Only for days lost for good: --left-out and their number")
     out = counts_page(by_label, fetched, amounts)
     print("\n".join(out + (reading_page(by_label) if a.step == "read" else [])))
 

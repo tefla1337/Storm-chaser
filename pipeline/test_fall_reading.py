@@ -236,7 +236,7 @@ with tempfile.TemporaryDirectory() as t:
     late = ("--first", FIRST, "--last", LAST + dt.timedelta(1))      # one day past what was fetched and saved
     lost = step("counts", t / "save", t / "g.csv", *late)[0].count("  left out: ")
     out, code = step("read", t / "save", t / "g.csv", "--reviewed", *late)
-    check(lost > 0 and "refused" in str(code) and f"--left-out {lost}" in str(code) and not out, "a day not in yet stops the one reading, and nothing is printed")
+    check(lost > 0 and "refused" in str(code) and f"{lost} left out" in str(code) and not out, "a day not in yet stops the one reading, and nothing is printed")
     check("refused" in str(step("read", t / "save", t / "g.csv", "--reviewed", "--left-out", lost + 1, *late)[1]), "a wrong number of lost days stops it too")
     out, code = step("read", t / "save", t / "g.csv", "--reviewed", "--left-out", lost, *late)
     check(code == 0 and "RRFS: ran wet. 1.500" in out, "with the right number it reads")

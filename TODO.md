@@ -42,7 +42,7 @@ item when it's done (CLAUDE.md, "One home per fact").
       python3 research/fall_reading.py read   ../winter-save research/winter-gauges-2027.csv --first 2026-12-12 --last 2027-01-01 --reviewed
       ```
       Before `read`, `counts` should leave no day out: `fetch` never overwrites, so if Jan 1 is not posted yet, delete the gauge file and fetch again later.
-      `read` refuses while a day is left out (`--left-out N` once those are known lost). Tried Dec 27 on the real files, counts only: no day lost through Dec 26, and 3 runs of gauge-wet days, where §31 needs 5.
+      `read` refuses while a day is left out (late forecasts: `git -C ../winter-save pull`; `--left-out N` only for days lost for good). Tried Dec 27 on the real files, counts only: no day lost through Dec 26, and 3 runs of gauge-wet days, where §31 needs 5.
       Commit the gauge file, add the result to that section, and note the runs of gauge-wet days. Take each model's fall line to the Jan 3 review. What the winter label can change: `research/PLAN.md` §31.
 - [ ] **Research month (to ~Jan 15), run from Claude Code** (`CLAUDE.md` "Where the work happens"): workstreams
       and gates in `research/PLAN.md`; the next jobs, in the order Aybars approved (each code or findings
