@@ -25,7 +25,7 @@ assert at == 11.5 and abs(size - 90) < 1e-6                               # betw
 assert abs(one(front(12, 315, 225))[0][1] + 90) < 1e-6                     # the other way
 assert abs(one(front(12, 330, 40))[0][1] - 70) < 1e-6                      # across north
 assert not one(front(12, 225, 280)) and not one(front(12, mph=7))         # too small, too light
-assert one(front(4)) and one(front(21)) and not one(front(3)) and not one(front(22))   # hours 3.5 to 20.5
+assert [len(one(front(n, 225, 290))) for n in (3, 4, 21, 22)] == [0, 1, 1, 0]   # hours 3.5 to 20.5
 assert not one({h: x for h, x in front(12).items() if h != AT + 10 * t.H})  # an hour missing beside it
 two = {AT + k * t.H: (20, 200 if k < 8 else 280 if k < 16 else 200) for k in range(1, 24)}
 assert [a for a, _ in one(two)] == [7.5, 15.5]
