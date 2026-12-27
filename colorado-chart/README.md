@@ -1,0 +1,7 @@
+# Colorado on the 15-day chart (PLAN section 65)
+Code: `research/colorado_chart.py` on `main` (on branch `research/colorado-15-day` until it is merged).
+- `<winter>-<ensemble>.csv.gz`: every member of the 00z European (51) and American (31) ensembles, Nov 14 to Apr 2 since 2020-21, report mornings 2 to 14, at Steamboat, Winter Park, Copper, A-Basin and Snowmass. Read from dynamical.org's archives Dec 27 2026.
+  `water`: raw inches in the one cell the app's chart would read. `snow`: that times Utah's ratio at the resort's stake, before any factor. `around`: the same snow from the four points around, mornings 10 to 14 (2 to 9 are in `alta-or-home/`). 2020's American file has 175 rows with an empty member, on 12 runs, dropped by the loader. Forecasts only.
+- Past hour 240 the archive's American fields are half-degree ones spread to quarter points, so their ground is another one: `research/gefs_ground_co_half.csv`. Anything that works out air temperature from its pressure and heights past day 10 needs it (`our-start/far/` was made without it: about 5% low in inches at Alta).
+
+Rebuild: `python3 research/colorado_chart.py pull OUT` (about 30 GB read, 15 minutes in four processes, 17 MB kept).
