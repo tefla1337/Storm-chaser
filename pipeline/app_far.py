@@ -12,8 +12,8 @@ THE SNOW. In Colorado: water in the one cell Open-Meteo answers with, times Utah
 Those two have their own run, the newest 00z in the chart from both ensembles; for a few hours its European can be our own early read (app_radar.py, EARLY), about 6% high at Alta on the one day checked, which moves the share by about 0.03. Alta's usual holds the chart's 10% off (app_radar.TRIM): if that changes, make far_usual.json again.
 WHAT COLORADO'S BOX SAYS (Aybars, Dec 27 2026: no inches, "just keeping it descriptive", and a tap that explains the signals). "say": Active, Around average or Quiet for the three words, with Very in front at half as much again as the ensembles' usual, or at half of it.
 "by": each ensemble's own share. "why": what the tap opens, whole sentences in up to three paragraphs, made here from what is at hand and nothing else:
-1. each ensemble against its usual; early or late, when one part stands out against its own usual (section 70); what the run before said of the same days.
-2. compare.json (app_maps.py, days after 5 pm): where the trough sits, the longitude with the lowest 500 mb heights against usual, how heights over the West compare with usual, and whether the European AI ensemble has it otherwise. It describes; no past winters were read for it.
+1. each ensemble against its usual; early or late, when one part stands out against its own usual (section 70); what the run a day before said of these days but the last, which it doesn't reach.
+2. compare.json (app_maps.py; its newest run, which can be the 12z after the word's 00z): where the trough is, the longitude with the lowest 500 mb heights against usual, how heights over the West compare with usual, and whether the European AI ensemble has them otherwise there. It describes; no past winters were read for it, so it never says what the trough will do for Colorado. A file it can't read costs this paragraph and nothing else.
 3. what fell at the five mountains after that word, FELL. "Very quiet" and early or late passed section 70's readings. "Very active" was not read there, six winters being too few to tell it from "Active": its number is printed beside (1.22 times as much, 1.07 to 1.38) and a rule of its own never set.
 LIMITS. The 00z runs only, as tested, with a run date from Nov 24 to Mar 23 (Mar 22 in a leap winter): no word outside. The test was on mornings 10 to 14 together; from the 11th on is the same word on one morning less, and at Alta and Jackson it held as well. It says nothing on which morning or how many inches.
 Report mornings end at 5 am here; the test had Alta's at 4 am and Jackson's at 11 am (the same word on 97% of past runs).
@@ -23,6 +23,7 @@ import concurrent.futures as cf
 import datetime as dt
 import json
 import pathlib
+import statistics
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
@@ -101,43 +102,51 @@ def signals(each, lean, was, now, dates):
     eu, us = (each[n] for n in ("European", "American"))
     side = [(x >= 1.13) - (x < .87) for x in (eu, us)]
     both = f"each has {share(eu)}" if share(eu) == share(us) else f"the European has {share(eu)}, the American {short(share(us))}"
-    out = ["Both ensembles are close to what they usually show this far out." if side == [0, 0] else f"Both ensembles are {'above' if side[0] > 0 else 'below'} what they usually show this far out: {both}." if side[0] == side[1]
+    out = ["Both ensembles are close to what they usually show this far out." if side == [0, 0] else f"Both ensembles are {'a little ' if now == SAY['about usual'] else ''}{'above' if side[0] > 0 else 'below'} what they usually show this far out: {both}." if side[0] == side[1]
            else f"The two ensembles disagree this far out: {both}. The word is the middle of the two." if side[0] == -side[1] and abs(eu - us) >= .4 else f"This far out, {both}."]
     if lean is not None and abs(lean) >= LEAN:
         a, b = dates
         out.append(f"The snow leans {'early, toward ' + days(a, a + dt.timedelta(days=1)) if lean > 0 else 'late, toward ' + days(a + dt.timedelta(days=2), b)}.")
     if was:
-        out.append(f"The run a day earlier said {was} for these days{' too' if was == now else '' if was.split()[-1] == now.split()[-1] else ', so this is a change'}.")
+        out.append(f"The run a day earlier {'also said' if was == now else 'said'} {was} for all but the last of these days{'' if was.split()[-1] == now.split()[-1] else ', so this is a change'}.")
     return " ".join(out)
 
 
+def place(x):
+    """Where a longitude (degrees west) between 36 and 50 N is, seen from Colorado."""
+    off = round((x - COAST) * MILES, -2)
+    return f"about {off:,.0f} miles off the West Coast" if off >= 200 else "near the West Coast" if x >= 119 else "over the West, upstream of Colorado" if x >= 109 else "over the Rockies" if x >= 103 else "east of Colorado, already past it"
+
+
 def pattern(j, now, dates):
-    """The second paragraph, from compare.json, or None when it doesn't reach over the stretch."""
-    a, b = dates
-    t = [d for d in j["days"] if a <= (am.when(d["t"]) + dt.timedelta(hours=REPORT - 1)).date() <= b]        # 5 pm the day before is inside a morning's report
-    if len(t) < (b - a).days:
+    """The second paragraph, from compare.json, or None when it doesn't reach over the stretch or can't be read."""
+    try:
+        a, b = dates
+        t = [d for d in j["days"] if a <= (am.when(d["t"]) + dt.timedelta(hours=REPORT - 1)).date() <= b]        # 5 pm the day before (a 00z run) and 5 am the same day (a 12z one) are inside a morning's report
+        if len(t) < (b - a).days:
+            return None
+        eu, ai = (sum(d["west"][i] for d in t) / len(t) for i in (0, 1))
+        low, clear = [d["low"][0] for d in t if d["low"][0] is not None], 2 * sum(d["clear"] for d in t) >= len(t)
+        west = "higher than usual" if eu >= 30 else "lower than usual" if eu <= -30 else "about usual"
+        if 2 * len(low) <= len(t):
+            out = f"No clear trough, the dip in the jet stream that carries storms, sits near the West, and pressure there is {west}."
+        else:
+            first, last = place(low[0]), place(low[-1])
+            where = f"goes from {first} to {last} over these days" if abs(low[0] - low[-1]) >= 15 and first != last else f"sits {place(statistics.median(low))}"
+            out = f"The trough, the dip in the jet stream that carries storms, {where}. Pressure over the West is {west}."
+    except (AttributeError, IndexError, KeyError, TypeError, ValueError):
         return None
-    eu, ai = (sum(d["west"][i] for d in t) / len(t) for i in (0, 1))
-    west = "higher than usual" if eu >= 30 else "lower than usual" if eu <= -30 else "about usual"
-    low, now = [d["low"][0] for d in t if d["low"][0] is not None], now.split()[-1]
-    if 2 * len(low) <= len(t):
-        out = f"No clear trough, the dip in the jet stream that carries storms, sits near the West, and pressure there is {west}."
-    else:
-        x = sum(low) / len(low)
-        off = round((x - COAST) * MILES, -2)
-        at, then = ((f"about {off:,.0f} miles off the West Coast", ", too far out to send Colorado much" if now == "quiet" else "") if off >= 200 else ("near the West Coast", "") if x >= 119
-                    else ("over the West, upstream of Colorado", ", where it can send storms in" if now == "active" else "") if x >= 109 else ("over the Rockies", "") if x >= 103 else ("east of Colorado", ", already past it" if now == "quiet" else ""))
-        out = f"The trough, the dip in the jet stream that carries storms, sits {at}{then}. Pressure over the West is {west}."
-    more = 0 if abs(ai - eu) < 30 or 2 * sum(d["clear"] for d in t) < len(t) else 1 if ai < eu else -1
-    side = {"active": 1, "quiet": -1}.get(now, 0)
-    end = "" if not more else ", which leans toward more snow" if more > 0 and not side else ", which leans toward less snow" if not side else ", which backs this up" if more == side else ", a sign pointing the other way"
-    return f"{out} The European AI ensemble {('has nearly the same pattern', 'brings lower pressure into the West', 'keeps higher pressure over the West')[more]}{end}."
+    if abs(ai - eu) < 30 or not clear:
+        return f"{out} The European AI ensemble {'has nearly the same pressure over the West' if abs(ai - eu) < 30 else 'is not clearly different there'}."
+    more, side = 1 if ai < eu else -1, {"active": 1, "quiet": -1}.get(now.split()[-1], 0)
+    end = f"which leans toward {'more' if more > 0 else 'less'} snow" if not side else "which backs this up" if more == side else "a sign pointing the other way"
+    return f"{out} The European AI ensemble {'brings lower' if more > 0 else 'keeps higher'} pressure {'into' if more > 0 else 'over'} the West, {end}."
 
 
 def meant(now):
     w = now.split()[-1]
-    also = "" if w == "average" else f"Counting the {'plain' if now != w else 'very'} {w} runs too, "
-    return f'In six past winters the five Colorado mountains got {share(FELL[now], "their")} after "{now}" this far out. {also + "it" if also else "It"} beat the usual {BEAT[w]}.'
+    return (f'In six past winters the five Colorado mountains got {share(FELL[now], "their")} after "{now}" this far out.' + (' That is too few winters to be sure it is more than after "active".' if now == "very active" else "")
+            + f' {"It" if w == "average" else f"Counting all {w} runs together, it"} beat the usual {BEAT[w]}.')
 
 
 def words(run, by, was=None, look=None):
