@@ -20,12 +20,9 @@ CSS = """<style>
 html,body{height:100%;margin:0;overflow:hidden;background:#5b8fd0}
 body>*:not(#map):not(#stgx){display:none!important}
 #map{position:fixed!important;inset:0;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;margin:0!important;border:0!important;border-radius:0!important}
-#stgx>*{display:none!important}
-#stgx>#spot:not([hidden]){display:block!important;position:fixed;z-index:9;left:12px;bottom:12px;width:min(340px,calc(100% - 24px));max-height:calc(100% - 84px);overflow:auto;margin:0;padding:10px 14px 14px;border:0;border-radius:8px;background:var(--bg,#fff);box-shadow:0 6px 28px #0006}
-#spot .out{display:block;margin:8px 0;padding:12px 14px;border-radius:6px;background:#12382e;color:#fff;font-weight:600;text-decoration:none}
+#stgx>*,#map .look,#map .pad{display:none!important}
+#map #comp{right:12px;top:12px;width:56px!important;height:56px!important}#map #sky{right:12px;top:76px;width:72px!important;height:auto!important}
 #load{color:#fff}
-/* on a phone the card holds the name and the video; the page prints the rest under the map */
-@media(max-width:560px){#spot>p,#spot .vt{display:none!important}#spot h2{margin-bottom:4px!important}#map #sky,#map .pad,#v2{display:none}#map .look{top:64px;left:12px}}
 </style>
 <script>/* A saved copy of the data is read as of when it was saved, or its forecast would count as stale */
 {const at=+new URLSearchParams(location.search).get('at'),R=Date;if(at){const t0=performance.now();window.Date=class extends R{constructor(...a){a.length?super(...a):super(at+performance.now()-t0)}static now(){return at+performance.now()-t0}}}}</script>

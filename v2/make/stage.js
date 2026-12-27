@@ -100,9 +100,94 @@ const STAGE = (() => {
     return F;
   };
 
-  /* the bare mountain while looking at jumps and cliffs, so the rock and snow show as they are */
+  /* Scout: the bare mountain, so the rock and snow show as they are, unless the page asks for steepness (2) or sun (1) */
   const LY0 = LY;
-  LY = (i = HX) => (view_ == "spots" ? { ...st, c: 4 } : LY0(i));
+  let color = 4,
+    sunHour = 0;
+  LY = (i = HX) => (view_ == "scout" ? { ...st, c: color, hr: sunHour } : LY0(i));
+
+  /* What is picked on the map goes to the page, which prints it: a run, a whole area, or a known spot */
+  const paint0 = paint,
+    pick0 = pick,
+    spot0 = SPOT.open;
+  let told = "";
+  paint = (...a) => {
+    const r = paint0(...a),
+      names = sel ? [...new Set(sel.map((i) => M.R.runs[i][0]))] : [],
+      key = M && names.length == 1 ? st.m + names[0] : "";
+    if (key != told) {
+      told = key;
+      if (key) up({ run: runCard(sel[0]) });
+    }
+    return r;
+  };
+  pick = (n, go) => {
+    pick0(n, go);
+    const a = PL.a?.[n - 1] || M?.R.areas[n - 1];
+    if (a) up({ area: { i: n - 1, n: short(a.n), lo: a.e[0], hi: a.e[1], mean: a.e[2], steep: a.e[3], sun: hrs(M.R.areas[n - 1]), mark: a.h == null ? "" : `${MK[a.h]} ${LV[a.h]}`, runs: a.r.filter((x) => M.R.runs.some((r) => r[0] == x)).map((x) => ({ n: x, st: M.R.st?.r[x] || "" })) } });
+  };
+  SPOT.open = (l, p) => {
+    if (p) up({ spot: LOC[st.m].indexOf(l) });
+    return spot0(l, p);
+  };
+  /* One run in numbers, off the same ground the map draws */
+  function runCard(i) {
+    const R = M.R,
+      r = R.runs[i],
+      zone = M.zs.some((z) => z.i == i) && !M.ln[i].length,
+      all = R.runs.flatMap((q, j) => (q[0] == r[0] ? [j] : [])),
+      row = rows(R).get(r[0]),
+      sun = row?.[4]?.[3]?.[st.mo];
+    let hi = -1e9,
+      lo = 1e9,
+      steep = 0;
+    /* A height every 5 m along each piece, however far apart the line's own corners are */
+    const S5 = all.flatMap((j) =>
+      M.pts[j].filter((L) => L.length > 1).map((L) => {
+        const p = [];
+        let len = 0;
+        for (let k = 1; k < L.length; k++) {
+          const [a, b] = [L[k - 1], L[k]],
+            n = Math.max(1, Math.round(Math.hypot(b[0] - a[0], b[1] - a[1]) / 5));
+          for (let t = k > 1 ? 1 : 0; t <= n; t++) {
+            const x = a[0] + ((b[0] - a[0]) * t) / n,
+              y = a[1] + ((b[1] - a[1]) * t) / n,
+              h = hBase(x, y);
+            p.push([x, y, h]);
+            hi = Math.max(hi, h);
+            lo = Math.min(lo, h);
+          }
+        }
+        const run = [0];
+        for (let k = 1; k < p.length; k++) {
+          const d = Math.hypot(p[k][0] - p[k - 1][0], p[k][1] - p[k - 1][1]);
+          run.push(run[k - 1] + d);
+          len += Math.hypot(d, p[k][2] - p[k - 1][2]);
+        }
+        /* the steepest 100 ft of slope: the first point back that is 30 m away along the ground */
+        for (let k = 1, f = 0; k < p.length; k++) {
+          while (Math.hypot(run[k] - run[f + 1], p[k][2] - p[f + 1][2]) >= 30) f++;
+          if (Math.hypot(run[k] - run[f], p[k][2] - p[f][2]) >= 28) steep = Math.max(steep, (Math.atan(Math.abs(p[k][2] - p[f][2]) / (run[k] - run[f])) * 180) / Math.PI);
+        }
+        return { ends: [p[0], p.at(-1)], len };
+      }),
+    );
+    /* Forks and cut-offs share a name, so its length is the longest way down it, not every piece added up */
+    let left = 20000;
+    const reach = (at, used) => {
+      let best = 0;
+      S5.forEach((s, k) => {
+        if (used.has(k) || --left < 0) return;
+        [0, 1].forEach((e) => {
+          if (at && Math.hypot(s.ends[e][0] - at[0], s.ends[e][1] - at[1]) > 15) return;
+          best = Math.max(best, s.len + reach(s.ends[1 - e], new Set(used).add(k)));
+        });
+      });
+      return best;
+    };
+    const len = zone || S5.length > 12 ? 0 : reach(null, new Set());
+    return { n: r[0], zone, mark: r[2] ? r[2].map((l) => `${MK[l]} ${lvn(l)}`).join(", ") : "", osm: !!r[3], st: R.st?.r[r[0]] || "", when: R.st ? when(R) : "", top: Math.round((hi * FT) / 10) * 10, foot: Math.round((lo * FT) / 10) * 10, len: len ? len * FT : null, steep: zone || !steep ? null : Math.round(steep), sun: sun ? (sun[1] ? `${clk(sun[1])} to ${clk(sun[2])}` : "none") : null, mon: MOL[st.mo] };
+  }
 
   /* the words are the page's to print, so here this only fetches what the view needs */
   snowUI = () => SV.on && svLoad();
@@ -114,17 +199,29 @@ const STAGE = (() => {
         return { i, n: l.n + (l.g ? "?" : ""), k: l.k, video: !!v };
       }),
     day = () => X?.d || null,
+    /* where the plan's sentence sends you while the light is flat, as an area to tap: it isn't always in one of the numbered groups */
+    trees = () => {
+      const q = /likely flat (until .+?), so start (?:at|near the trees at) (.+?)\. Once/.exec(PL.say),
+        a = q && Object.values(PL.a || {}).find((a) => a.nm && nam(a) == q[2]);
+      return a ? { i: a.i, n: a.nm, until: q[1], mark: a.h == null ? "" : `${MK[a.h]} ${LV[a.h]}` } : null;
+    },
     tell = () => {
       if (!M || M.m != st.m) return;
-      if (view_ == "spots") return up({ spots: spots() });
+      if (view_ == "scout") return up({ scout: { runs: [...new Set(M.R.runs.filter((r) => !st.r || mine(M.R).some((a) => a.r.includes(r[0]))).map((r) => r[0]))].sort(), lifts: M.R.lifts.length } });
       if (view_ == "plan")
         return up({
           plan: {
             day: day(),
+            of: st.m + (st.r ? ":" + st.r : ""),
+            tot: X ? X.tot : null,
+            levels: lvls(M.R).map((l) => ({ l, n: LV[l].replace(" terrain", "") })),
+            col: X ? X.col.map((x) => x && { sun: x.sun >= 250, snow: x.snow || 0, mph: x.mph, dir: x.dir }) : [],
+            shade: st.c,
             days: [...$("fc").querySelectorAll("[data-d]")].map((b) => b.dataset.d).filter((d) => d != "hand"),
             title: $("hd").textContent,
             say: $("sum").textContent,
             care: PL.care || "",
+            first: trees(),
             forecast: X ? $("fsay").textContent : "",
             groups: PL.g.map((g, k) => ({ name: g[0], no: g[2] == 4, color: PIN[g[2] == 4 ? 4 : k], areas: g[1].map((a) => ({ i: a.i, n: a.nm, mark: `${MK[a.h]} ${LV[a.h]}`, why: PL.why(a) })) })),
           },
@@ -250,7 +347,7 @@ const STAGE = (() => {
     if (q.view && q.view != view_) {
       view_ = q.view;
       again = true;
-      if (view_ != "spots" && !card.hidden) card.querySelector(".sx")?.click();
+      if (view_ != "scout" && !card.hidden) card.querySelector(".sx")?.click();
       sel = null;
     }
     if (q.snow && JSON.stringify(q.snow) != JSON.stringify(snow)) {
@@ -261,15 +358,23 @@ const STAGE = (() => {
       if (st.f != q.day) again = true;
       st.f = q.day;
     }
+    if (q.levels && JSON.stringify(q.levels) != JSON.stringify(st.k)) {
+      st.k = q.levels;
+      again = true;
+    }
+    if (q.color != null) color = q.color;
+    if (q.sun != null) sunHour = q.sun;
     if (again) {
       SV.on = +(view_ != "plan");
       SV.m = "avg";
+      st.v = +(view_ == "plan"); // wind blows only in the ski day
+      if (view_ == "scout") st.k = [];
       st.sk = +(view_ != "plan"); // a clear sky, so the shape of the ground shows; the ski plan keeps its forecast light
-      if (view_ == "spots") snow = null;
+      if (view_ == "scout") snow = null;
       draw();
       await arrived();
       if (view_ == "snow") for (let i = 0; i < 80 && (M.so === undefined || bdWait); i++) await new Promise((r) => setTimeout(r, 60));
-      if (view_ == "spots") await known();
+      if (view_ == "scout") await known();
       await paint();
       if (came && was != st.m + st.r) home();
       was = st.m + st.r;
@@ -281,7 +386,18 @@ const STAGE = (() => {
       }
       tell();
     }
+    else if (q.color != null || q.sun != null) paint();
     if (q.area != null) pick(q.area + 1, 1);
+    if (q.run) pickRun(q.run, 0);
+    if (q.none) {
+      sel = null;
+      sl = -1;
+      SPOT.close(st.m);
+      paint();
+    }
+    if (q.home) home();
+    if (q.above) view(2);
+    if (q.zoom) turn(q.zoom);
     if (q.spot != null) {
       await known();
       const l = LOC[st.m][q.spot];

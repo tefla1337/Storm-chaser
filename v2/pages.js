@@ -146,7 +146,7 @@ function matrix() {
       n = x.v == null ? 0 : x.src === "ours" ? x.v : Math.round(x.v);
     if (x.v == null)
       return `<span class="mc odd" data-tip="${esc(tip)}">${x.wet == null ? "" : `<i style="--h:${Math.round(x.wet)}%"></i>${x.wet >= 15 ? `<small>${Math.round(x.wet)}%</small>` : ""}`}</span>`;
-    return `<span class="mc ${look(x)} ${n && x.src !== "fell" ? stepOfSnow(n) : "s0"}" data-tip="${esc(tip)}"${ONM.has(c, x.d) ? ` data-onm="${c}|${x.d}"` : ""}>${n || x.src === "fell" ? `${g(n)}<u>"</u>` : ""}</span>`;
+    return `<span class="mc ${look(x)} ${n && x.src !== "fell" ? stepOfSnow(n) : "s0"}" data-tip="${esc(tip)}">${n || x.src === "fell" ? `${g(n)}<u>"</u>` : ""}</span>`;
   };
   const rows = SITES.map((c) => {
     const L = line(c),
@@ -220,11 +220,10 @@ function home() {
   return `<section class="band hero2 top"><h1>Where things stand</h1>
     <div class="a story">${oldWords()}${looked()}${markdown(O.overall)}<p class="small">${cap(written())}. The maps and tables run to ${mt(D.made, { hour: "numeric", minute: "2-digit" })}.${D.sample === true && !OLD ? " This longer version is a sample of how the update could read." : ""}</p></div>
     <div class="b">${flowMap("flow-s", ["track", "shape"])}<div class="next"><h2>Decisions ahead</h2>${dec}</div></div></section>
-  <section class="band panel" id="days15"><h2>The next 15 mornings</h2><p class="sub">Inches of new snow on each morning's 5 am report, so Saturday's column is what falls from Friday morning on. Highlands uses our Snowmass number. Tap a number to see it on the mountain below, or a storm or a mountain to go further in.</p>${matrix()}</section>
-  ${ONM.block()}
+  <section class="band panel" id="days15"><h2>The next 15 mornings</h2><p class="sub">Inches of new snow on each morning's 5 am report, so Saturday's column is what falls from Friday morning on. Highlands uses our Snowmass number. Tap a storm or a mountain to go further in.</p>${matrix()}</section>
   ${changedTable()}
   ${trips.map(trip).join("")}
-  <section class="band"><h2>Storm by storm</h2><p class="sub">Our numbers for each storm, all on one scale.${D.sample === "storms" ? " The words here are a sample; the rest of the page has tonight's." : ""} <span class="k m"></span> Most likely <span class="k b"></span> Likely <span class="k w"></span> Possible</p>${storms || "<p>No storm with a number of ours right now.</p>"}</section>
+  <section class="band"><h2>Storm by storm</h2><p class="sub">Our numbers for each storm, all on one scale. <span class="k m"></span> Most likely <span class="k b"></span> Likely <span class="k w"></span> Possible</p>${storms || "<p>No storm with a number of ours right now.</p>"}</section>
   ${
     long.length > 1
       ? `<section class="band panel"><h2>Why, and what comes after</h2><div class="cols">${markdown(long.join("\n\n"))}</div><p class="row"><a class="btn" href="#x-maps">See it on the maps</a><a class="btn" href="#x-snow">15 days of snow, member by member</a></p></section>`
@@ -311,7 +310,7 @@ function trip(x, i) {
     ours = (c, a, b) => line(c).filter((m) => m.d >= a && m.d <= b && m.src === "ours").reduce((t, m) => t + m.v, 0),
     away = x.sites.filter((c) => MTN[c].region !== "colorado"),
     side = (c) => `<div class="side"><h3><a href="#${MTN[c].slug}">${c === "CLN" ? "Alta/Snowbird" : esc(D.sites[c].full || D.sites[c].name)}</a></h3>
-      <p class="big"><b>${g(ours(c, from, x.last))}"</b> <span>our number for ${days2(from, x.last)}</span></p>${tripGrid(c, from, x.last)}${((b) => (b ? `<p class="row">${ONM.link(c, b.d, `${wd(b.d)}'s ${g(b.v)}" on the mountain`)}</p>` : ""))(line(c).filter((m) => m.d >= from && m.d <= x.last && m.src === "ours" && m.v >= 1 && ONM.has(c, m.d)).sort((p, q) => q.v - p.v)[0])}${WIND_AT[c] ? `<p class="feel"><b>Where you'd feel the wind.</b> ${WIND_AT[c][1]}</p>` : ""}</div>`;
+      <p class="big"><b>${g(ours(c, from, x.last))}"</b> <span>our number for ${days2(from, x.last)}</span></p>${tripGrid(c, from, x.last)}${WIND_AT[c] ? `<p class="feel"><b>Where you'd feel the wind.</b> ${WIND_AT[c][1]}</p>` : ""}<p class="row">${ATLAS.doors(c, c === "CLN" ? "Alta" : D.sites[c].name, from, x.last)}</p></div>`;
   return `<section class="band trips"${i ? "" : ' id="choice"'}><div class="on">${x.call ? `<span class="sign ${x.call}">${x.call}</span>` : `<span class="sign none">Open</span>`}<div><h2>The chase on the table: ${esc(x.where)}</h2><p>${esc(x.when)}${x.tier ? `, ${esc(x.tier)}` : ""}</p></div></div>
   <div class="take cols">${x.take.map((p) => `<p>${inline(cap(p))}</p>`).join("")}${x.decide ? `<p><b>${inline(cap(x.decide))}</b></p>` : ""}</div>
   <div class="pick2">${x.sites.map(side).join("")}</div><p class="small">The last day is the one after the trip, in case the good one is then. ${GRIDKEY}</p>
@@ -576,10 +575,10 @@ function mountain(c) {
     resort(r, c);
     snowMap(r);
   });
-  return `<section class="band tight under"><nav class="subnav" aria-label="Mountains">${SITES.map((x) => `<a href="#${MTN[x].slug}"${x === c ? ' aria-current="page"' : ""}><b>${x === "CLN" ? "Alta" : esc(D.sites[x].name)}</b></a>`).join("")}</nav></section>
-  <section class="mhead"><div class="in"><div><h1>${c === "SMASS" ? "Aspen Highlands" : esc(both(s))}</h1><p>${f.base ? `${g(f.base)}" base` : ""}${f.open ? `, ${g(f.open)}% open` : ""}. ${last?.in ? `${g(last.in)}" new on ${wd(last.d)}'s report.` : `Nothing new on ${wd(last.d)}'s report.`}</p></div>${ahead1.length ? `<div class="call"><small>Our call</small>${ahead1.map((k) => `<p><b>${g(stillToCome(k) ?? k.ml)}"</b><span>${stillToCome(k) == null ? "" : "more, "}${esc(k.dates.replace(/ morning reports?$/, ""))}</span></p>`).join("")}</div>` : ""}</div></section>
-  ${ONM.block(c)}
-  <section class="band">  <h2>Our call</h2>${c === "SMASS" ? `<p class="sub">Our number is made for and graded at Snowmass's stake, next door, because its report is steadier. It's a fair stand-in: on the 64 mornings since December 2020 when both reported 6" or more, Highlands averaged 8.9" and Snowmass 9.1".</p>` : ""}${own.length ? `<div class="rows">${own.map((k) => row(c, k, max, own)).join("")}</div><p class="small" style="margin-top:12px">Orange line: most likely. Solid bar: likely. Faint bar: possible.</p>` : `<p>We have no number of our own for ${esc(s.name)} right now. The models are below.</p>`}</section>
+  return `<section class="mhead"><div class="ground"><img src="assets/view-${MTN[c].pic}.webp" srcset="assets/view-${MTN[c].pic}-s.webp 1200w, assets/view-${MTN[c].pic}.webp 2400w" sizes="max(100vw, 720px)" alt="" width="2400" height="1000" style="object-position:${MTN[c].x}% 6%"><p class="in2">${ATLAS.doors(c)}</p></div><div class="in"><div><h1>${c === "SMASS" ? "Aspen Highlands" : esc(both(s))}</h1><p>${f.base ? `${g(f.base)}" base` : ""}${f.open ? `, ${g(f.open)}% open` : ""}. ${last?.in ? `${g(last.in)}" new on ${wd(last.d)}'s report.` : `Nothing new on ${wd(last.d)}'s report.`}</p></div>${ahead1.length ? `<div class="call"><small>Our call</small>${ahead1.map((k) => `<p><b>${g(stillToCome(k) ?? k.ml)}"</b><span>${stillToCome(k) == null ? "" : "more, "}${esc(k.dates.replace(/ morning reports?$/, ""))}</span></p>`).join("")}</div>` : ""}</div></section>
+  <section class="band tight"><nav class="subnav" aria-label="Mountains">${SITES.map((x) => `<a href="#${MTN[x].slug}"${x === c ? ' aria-current="page"' : ""}><b>${x === "CLN" ? "Alta" : esc(D.sites[x].name)}</b></a>`).join("")}</nav>
+  <h2>Our call</h2>${c === "SMASS" ? `<p class="sub">Our number is made for and graded at Snowmass's stake, next door, because its report is steadier. It's a fair stand-in: on the 64 mornings since December 2020 when both reported 6" or more, Highlands averaged 8.9" and Snowmass 9.1".</p>` : ""}${own.length ? `<div class="rows">${own.map((k) => row(c, k, max, own)).join("")}</div><p class="small" style="margin-top:12px">Orange line: most likely. Solid bar: likely. Faint bar: possible.</p>${ATLAS.height(c, ahead1.map((k) => [stillToCome(k) ?? k.ml, k.dates.replace(/ morning reports?$/, "")]))}` : `<p>We have no number of our own for ${esc(s.name)} right now. The models are below.</p>`}</section>
+  ${ATLAS.teaser(c)}
   <section class="band panel"><h2>Which days are good to be out</h2>${week([c])}${weekNote()}</section>
   <section class="band"><h2>What each model says, morning by morning</h2>${byMorning(c)}</section>
   ${P.skiing || P.days ? `<section class="band panel two"><div class="md">${ourWords(P)}</div><div><h2>What the forecasters say</h2><p class="sub">Our short notes, newest first. The full posts are theirs.</p>${says(D.experts[r] || [])}</div></section>` : ""}
@@ -1143,6 +1142,10 @@ const thinking = () => `<section class="band head"><h1>What changed in this roun
   <div class="md"><h2>Smaller things</h2><ul><li><strong>One clock.</strong> The 15-day charts used to count midnight to midnight. They now count to the 5 am report, like the rest.</li><li><strong>New snow on the week's grid</strong> is our number when we have one. It used to be NBM's.</li><li><strong>A storm already under way</strong> counts what has been reported. Where an update has given a fresh number for what's left, that's the one shown: at Jackson 14" had fallen by Saturday morning, against 10" for the whole storm, and 3" more was due Sunday.</li><li><strong>One color a model.</strong> The NWS and the European AI shared one.</li></ul><h3>Not live yet</h3><p>This is a snapshot of one morning. The longer story and the words for each storm are samples, written by hand from the update. If you like this, the written update would have to make them.</p></div></section>`;
 
 /* ---- start ---- */
+history.scrollRestoration = "manual";
+const PLACE = {}; // how far down each page of this visit was
+let LAST = null;
+addEventListener("scroll", () => LAST && history.state?.n === LAST.n && (PLACE[LAST.n] = scrollY), { passive: true });
 const bySlug = (p) => SITES.find((c) => MTN[c].slug === p);
 function route() {
   let p = location.hash.slice(1) || "home";
@@ -1153,20 +1156,29 @@ function route() {
   if (p === "today") p = "home";
   findStorms();
   const c = bySlug(p),
-    [html, tab, title] = c
+    onMap = p.startsWith("map-"),
+    [html, tab, title] = onMap
+      ? [() => ATLAS.page(p.slice(4)), "mountains", "3D map"]
+      : c
       ? [() => mountain(c), "mountains", D.sites[c].name]
       : p.startsWith("storm-")
         ? [() => storm(p), "home", STORMS.find((s) => s.id === p)?.name || "Storm"]
         : p in TOOLS
           ? [() => explore(p), "explore", TOOLS[p][0]]
-          : { mountains: [mountains, "mountains", "Mountains"], back: [lookBack, "back", "Look back"], explore: [exploreHome, "explore", "Explore"], thinking: [thinking, "", "What changed"], go: [go, "", "This morning"] }[p] || [home, "home", ""];
-  $("#main").innerHTML = (p === "go" ? "" : goBar() + oldNote()) + html();
+          : { mountains: [mountains, "mountains", "Mountains"], back: [lookBack, "back", "Look back"], explore: [exploreHome, "explore", "Explore"], thinking: [thinking, "", "What changed"], proposal: [proposal, "", "The map and the forecast"], go: [go, "", "This morning"] }[p] || [home, "home", ""];
+  document.documentElement.classList.toggle("on-map", onMap);
+  $("#main").innerHTML = (p === "go" || onMap ? "" : goBar() + oldNote()) + html();
   askCount();
   document.title = title ? `${title} | Storm Chaser v2` : "Storm Chaser v2";
   document.querySelectorAll("#nav a").forEach((a) => (a.hash === "#" + tab ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")));
   const on = $(".subnav [aria-current]");
   if (on) on.parentElement.scrollLeft = on.offsetLeft - 40;
-  scrollTo(0, 0);
+  /* Going back lands where you were. An entry made by a link is new and opens at the top; one we have been on carries its number. */
+  if (!history.state?.n) history.replaceState({ n: Date.now(), map: onMap, prev: onMap && !!LAST && (!LAST.map || LAST.prev) }, "");
+  LAST = history.state;
+  const y = PLACE[LAST.n] || 0;
+  scrollTo(0, y);
+  if (y) requestAnimationFrame(() => scrollTo(0, y));
   if (p === "choice") $("#choice")?.scrollIntoView();
 }
 addEventListener("pointerover", (e) => {
@@ -1192,7 +1204,9 @@ new MutationObserver(redraw).observe(document.documentElement, { attributeFilter
 (async () => {
   try {
     const soft = (u) => getJSON(u).catch(() => null),
-      [d, f, runs, season, alta, plume] = await Promise.all([getJSON("data/app.json"), soft("data/flow.json"), soft("data/runs.json"), soft("season.json"), soft("alta.json"), farOut().catch(() => null)]);
+      [d, f, runs, season, alta, plume, ski, known] = await Promise.all([getJSON("data/app.json"), soft("data/flow.json"), soft("data/runs.json"), soft("season.json"), soft("alta.json"), farOut().catch(() => null), soft("skiday.json"), soft("maps/local.json")]);
+    SKIDAY = ski;
+    KNOWN = known;
     D = LIVE = d;
     falling(D.sites);
     D.runList = runs || {};
@@ -1204,7 +1218,7 @@ new MutationObserver(redraw).observe(document.documentElement, { attributeFilter
     oneNumber();
     Object.assign(D.sites.SMASS, { name: "Highlands", full: "Aspen Highlands" }); // skied at Highlands, graded at Snowmass (Aybars, Dec 26 2026)
     $("#asof").textContent = `Snapshot from ${mt(D.made, { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })}`;
-    $("#foot").innerHTML = `<p>The maps trial: the new version with the live 3D maps worked in, to compare with the one without them. An experiment, not the live app: a snapshot from ${mt(D.made, { weekday: "long", month: "long", day: "numeric", hour: "numeric", minute: "2-digit" })} that doesn't update. <a href="#thinking">What changed in this round</a>. <a href="#go">What a GO morning looks like</a>, with December 22 as the example.</p>
+    $("#foot").innerHTML = `<p><b>A proposal: the 3D maps and the forecast as one.</b> <a href="#proposal">What changed and why</a>. An experiment, not the live app: a snapshot from ${mt(D.made, { weekday: "long", month: "long", day: "numeric", hour: "numeric", minute: "2-digit" })} that doesn't update. <a href="#thinking">What changed in this round</a>. <a href="#go">What a GO morning looks like</a>, with December 22 as the example.</p>
     <p>Storm track, total snow and flow maps: ECMWF open data (CC BY 4.0), the 9 km fields by way of <a href="https://open-meteo.com/">Open-Meteo</a>, changed by us: averaged, smoothed or turned into snow, cropped and drawn. Utah snow ratio: <a href="https://doi.org/10.1175/WAF-D-24-0233.1">Veals and others, 2025</a>. The AI ensemble is ECMWF's AIFS. Normals: NOAA PSL. Snow map: NOAA National Blend of Models. Ensembles: Open-Meteo (CC BY 4.0). Utah Snow Ensemble and the hourly chart: University of Utah. Ski-day weather and alerts: National Weather Service. Avalanche danger: avalanche.org. Terrain: AWS Terrain Tiles. Mountain pictures: drawn by us from USGS 3DEP terrain. Lines: Natural Earth. Resort boundaries: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, via OpenSkiMap.</p><p>A personal forecast, not an avalanche or road-safety product.</p>`;
     addEventListener("hashchange", route);
     document.fonts?.ready.then(redraw);

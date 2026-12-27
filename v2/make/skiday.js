@@ -1,0 +1,59 @@
+/* Every mountain's ski-day plan and its picture, read off the map's own page:  node v2/make/skiday.js OUT [slug ...]
+   Needs v2, data/ and maps/ (with stage.html, make/stage.py) served together on port 8200. Writes OUT/skiday.json and OUT/day-*.png (then make/views.py's webp step, 1200 wide).
+   In the app this would be one more step of the hourly build, so the words and the picture are always from the same forecast as the map. */
+const { chromium } = require(process.env.PLAYWRIGHT || "playwright");
+const fs = require("fs");
+const [OUT, ...only] = process.argv.slice(2),
+  MAPS = { alta: "altabird:Alta", snowbird: "altabird:Snowbird", jackson: "jackson", steamboat: "steamboat", "winter-park": "winterpark", copper: "copper", "a-basin": "abasin", highlands: "highlands" },
+  STAKE = { alta: 9662, snowbird: 9662, jackson: 9580, steamboat: 10580, "winter-park": 10350, copper: 11250, "a-basin": 11500, highlands: 10610 };
+(async () => {
+  const get = async (u) => (await fetch("http://localhost:8200/" + u)).json(),
+    [app, bands, data] = [await get("data/app.json"), await get("data/bands.json"), await get("maps/data.json")],
+    known = await get("maps/local.json"),
+    file = `${OUT}/skiday.json`,
+    b = await chromium.launch({ executablePath: process.env.CHROME, args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] });
+  for (const slug of only.length ? only : Object.keys(MAPS)) {
+    const m = MAPS[slug],
+      [k, r] = m.split(":"),
+      p = await b.newPage({ viewport: { width: 780, height: 416 }, deviceScaleFactor: 1.6 });
+    await p.route("**/blank", (q) => q.fulfill({ contentType: "text/html", body: `<style>body{margin:0}iframe{width:780px;height:416px;border:0}</style><iframe id="f"></iframe>` }));
+    p.on("pageerror", (e) => console.log(slug, e.message));
+    p.on("console", (e) => e.type() === "error" && !/Failed to load/.test(e.text()) && console.log(slug, e.text().slice(0, 300)));
+    await p.goto("http://localhost:8200/blank");
+    const says = await p.evaluate(
+      ([m, at]) =>
+        new Promise((done, no) => {
+          const got = {};
+          let todo = null;
+          const f = document.getElementById("f"),
+            ask = (q) => f.contentWindow.postMessage({ stage: q }, "*");
+          addEventListener("message", (e) => {
+            const q = e.data?.stage;
+            if (q?.ready) ask({ m, view: "plan" });
+            if (!q?.plan) return;
+            if (!q.plan.days.length) return done(got);
+            got[q.plan.day] = q.plan;
+            todo ??= q.plan.days.slice();
+            const next = todo.find((d) => !got[d]);
+            if (next) return ask({ day: next });
+            if (q.plan.day !== todo[0]) ask({ day: todo[0] });
+            setTimeout(() => done(got), 9000);
+          });
+          f.src = `/maps/stage.html?${new URLSearchParams({ m, show: "snow", at })}`;
+          setTimeout(() => no(Error("no plan")), 60000);
+        }),
+      [m, Date.parse(app.made) + 6e4],
+    );
+    await p.screenshot({ path: `${OUT}/day-${slug}.png` });
+    await p.close();
+    const areas = data[k].areas.filter((a) => !r || a.n.startsWith(r + ": ")),
+      B = bands.maps[k],
+      /* two resorts share one map: a known spot belongs to the one whose area is nearest */
+      spots = (known[k] || []).flatMap((l, i) => (!r || data[k].areas.reduce((a, b) => (Math.hypot(a.x - l.x, a.y - l.y) <= Math.hypot(b.x - l.x, b.y - l.y) ? a : b)).n.startsWith(r) ? [i] : [])),
+      all = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file)) : {};
+    all[slug] = { days: says, spots, g: B.g, ref: B.ref, stake: STAKE[slug], base: Math.min(...areas.map((a) => a.e[0])), top: Math.max(...areas.map((a) => a.e[1])) };
+    fs.writeFileSync(file, JSON.stringify(all));
+    console.log(slug, Object.keys(says), all[slug].base, all[slug].top);
+  }
+  await b.close();
+})();

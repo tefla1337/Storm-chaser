@@ -20,13 +20,23 @@ The pictures are taken from our own 3D storm maps (branch `storm-maps`, folder `
 and Jackson, so tables, charts and violins agree. A storm partly on the ground uses `left` on its call (`pipeline/day_split.py`), as the live app does. `maps.js` differs from the
 live app's a little; its total snow map is the same one, by Kuchera's ratio. The list of every number and what became of it: `#thinking`.
 
-# The live 3D maps inside the page (trial, branch `redesign-v2-maps`, Dec 26 2026)
+# The 3D map as each mountain's second page (branch `design/map-and-forecast`, Dec 27 2026)
 
-The storm maps' own page is not touched: `python3 v2/make/stage.py MAPS OUT/stage.html` makes a copy of it cut down to the map (MAPS: folder `maps/` of branch
-`storm-maps`), adds `stage.js`, and stops if a line it changes is no longer there. `v2/onmountain.js` is the frame around it and prints all the words.
-- One number per place: the map is scaled so the resort's stake reads the number the page gives it. Height and wind only set the shape around the stake.
-- Put `stage.html` inside MAPS, then `python3 v2/make/pack.py SITE OUT --newest` and `python3 v2/make/pack_maps.py MAPS OUT/maps`. An artifact holds 512 files and 256 MB,
-  so the trial leaves out older model runs, other snow depths, aerial photos, five hours of light, Snowmass's finest ground and 3D rock away from named jumps.
-- The live site would need none of the packing: `stage.html` beside the maps there reads the same files.
-- After a change to the storm maps: retake the pictures (top of this file), run `stage.py`, then pack.
-- In an artifact, videos open on YouTube; on github.io they play in the card.
+A proposal. Not in the live app, and Aybars hasn't picked it yet. What and why, for a reader: `#proposal`. Code: `v2/atlas.js` (the page, the words, the doors from other pages),
+`v2/make/stage.js` and `stage.py` (the storm maps' own page cut down to the map; it isn't edited by hand and `stage.py` stops if a line it changes is gone),
+`v2/make/skiday.js` (each mountain's plan in words and as a picture, so other pages show them without loading a map).
+
+To make it again after a change to the storm maps or a new forecast:
+1. `python3 v2/make/stage.py MAPS MAPS/stage.html` (MAPS: folder `maps/` of branch `storm-maps`, at 4f2bd2b5 or later).
+2. Serve v2, the site's `data/` and MAPS (as `maps/`) together on port 8200, then `node v2/make/skiday.js OUT [slug ...]`: about 10 seconds a mountain. Save `day-*.png` as webp, quality 80, in `v2/assets`.
+3. For an artifact: `pack.py SITE OUT --newest`, then `pack_maps.py MAPS OUT/maps altabird,jackson,copper`. The live site needs no packing.
+
+Before it goes live:
+- `app.yml` doesn't publish v2. It needs steps for 1 and 2 (about 3 minutes for all eight; one mountain failing must keep its last plan and not stop the others).
+- Take out the frozen clock (`at=` on the map's address): it is there because this copy's data stands still.
+- `?m=` links to the old map page must forward: `altabird` with no resort, `snowmass` (not in the list here), and `show=snow`, `wind`, `day`, `hour`. The GO page embeds `maps/?m=...&embed=1&hour=8`; it must keep working.
+- `app_open.py` checks that the map page opens; point it at the new one.
+- A push to `storm-maps` can break `stage.py`, so that branch needs a test that builds `stage.html` and draws one mountain.
+- One reading of the light: the days table reads HRRR's direct sun at the resort's point (`app_light.py`), the plan at the ridge-top point (`app_wind.py` TOPS).
+- Still to put in: measure a drop, sun by date (both on the Jackson test copy, "Make desktop maps look more real"), the midwinter snow depth, the page on how the maps work.
+- In an artifact, videos open on YouTube; on github.io they can play in the card.

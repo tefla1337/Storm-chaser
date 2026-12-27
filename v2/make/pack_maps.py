@@ -11,10 +11,11 @@ import shutil
 import sys
 
 src, out = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
+ONLY = sys.argv[3].split(",") if len(sys.argv) > 3 else None  # a copy with some of the mountains; v2 is told which through here.js
 out.mkdir(parents=True)
 BASE = ("h.bin", "tr.bin", "snow.jpg", "wind.png", "flow.png", "soft.png", "sun.png", "woods.png", "tiles.json", "fine.json", "tint.webp", "lit-cloud.webp")
 LIT = ("lit-10.webp", "lit-12.webp", "lit-15.webp")
-ALL_ROCK = ("jackson",)
+ALL_ROCK = ONLY or ("jackson",)
 SQUARE = 768  # meters
 
 
@@ -25,7 +26,7 @@ def pack(to, fs):
 
 
 data, spots, rock = (json.loads((src / f).read_text()) for f in ("data.json", "local.json", "cliffs.json"))
-for m in data:
+for m in ONLY or data:
     pack(f"{m}-base.wasm", [f for k in BASE if (f := src / f"{m}-{k}").exists()])
     for k in LIT:
         shutil.copy(src / f"{m}-{k}", out / f"{m}-{k}")
@@ -46,6 +47,12 @@ for f in ("data.json", "status.json", "local.json", "three.min.js"):
     shutil.copy(src / f, out / f)
 for f in (*src.glob("barlow*"), *src.glob("trees*"), *src.glob("grain-*")):
     shutil.copy(f, out / f.name)
+if ONLY:
+    (out.parent / "here.js").write_text(f"window.MAPS_HERE = {json.dumps(ONLY)};\n")
+    page = out.parent / "index.html"
+    p = page.read_text(encoding="utf-8")
+    assert p.count('<script src="atlas.js">') == 1, "index.html loads atlas.js another way now"
+    page.write_text(p.replace('<script src="atlas.js">', '<script src="here.js"></script>\n<script src="atlas.js">'), encoding="utf-8")
 (out / "depths.json").write_text("{}")
 h = (src / "stage.html").read_text(encoding="utf-8")
 was = "DP[S.m]?x.replace("
