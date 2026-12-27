@@ -1,13 +1,14 @@
 /* Every mountain's ski-day plan and its picture, read off the map's own page:  node v2/make/skiday.js OUT [slug ...]
-   Needs v2, data/ and maps/ (with stage.html, make/stage.py) served together on port 8200. Writes OUT/skiday.json and OUT/day-*.png (then make/views.py's webp step, 1200 wide).
+   Needs v2, data/ and maps/ (with stage.html, make/stage.py) served together on port 8200 (or PORT). Writes OUT/skiday.json and OUT/day-*.png (then make/views.py's webp step, 1200 wide).
    In the app this would be one more step of the hourly build, so the words and the picture are always from the same forecast as the map. */
 const { chromium } = require(process.env.PLAYWRIGHT || "playwright");
 const fs = require("fs");
+const AT = `http://localhost:${process.env.PORT || 8200}/`;
 const [OUT, ...only] = process.argv.slice(2),
   MAPS = { alta: "altabird:Alta", snowbird: "altabird:Snowbird", jackson: "jackson", steamboat: "steamboat", "winter-park": "winterpark", copper: "copper", "a-basin": "abasin", highlands: "highlands" },
   STAKE = { alta: 9662, snowbird: 9662, jackson: 9580, steamboat: 10580, "winter-park": 10350, copper: 11250, "a-basin": 11500, highlands: 10610 };
 (async () => {
-  const get = async (u) => (await fetch("http://localhost:8200/" + u)).json(),
+  const get = async (u) => (await fetch(AT + u)).json(),
     [app, bands, data] = [await get("data/app.json"), await get("data/bands.json"), await get("maps/data.json")],
     known = await get("maps/local.json"),
     file = `${OUT}/skiday.json`,
@@ -19,7 +20,7 @@ const [OUT, ...only] = process.argv.slice(2),
     await p.route("**/blank", (q) => q.fulfill({ contentType: "text/html", body: `<style>body{margin:0}iframe{width:780px;height:416px;border:0}</style><iframe id="f"></iframe>` }));
     p.on("pageerror", (e) => console.log(slug, e.message));
     p.on("console", (e) => e.type() === "error" && !/Failed to load/.test(e.text()) && console.log(slug, e.text().slice(0, 300)));
-    await p.goto("http://localhost:8200/blank");
+    await p.goto(AT + "blank");
     const says = await p.evaluate(
       ([m, at]) =>
         new Promise((done, no) => {
@@ -44,6 +45,7 @@ const [OUT, ...only] = process.argv.slice(2),
         }),
       [m, Date.parse(app.made) + 6e4],
     );
+    await p.evaluate(() => (document.getElementById("f").contentWindow.requestAnimationFrame = () => 0)); // drawing on and on, without a graphics card, leaves no time for the picture
     await p.screenshot({ path: `${OUT}/day-${slug}.png` });
     await p.close();
     const areas = data[k].areas.filter((a) => !r || a.n.startsWith(r + ": ")),

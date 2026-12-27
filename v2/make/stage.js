@@ -436,10 +436,6 @@ const STAGE = (() => {
     }
     else if (q.color != null && color != 1) paint();
     if (again || q.color != null || q.sun) await shine();
-    if (q.measure != null) {
-      MEASURE.set(q.measure);
-      ask();
-    }
     if (q.area != null) pick(q.area + 1, 1);
     if (q.run) pickRun(q.run, 0);
     if (q.none) {
@@ -471,6 +467,11 @@ const STAGE = (() => {
   addEventListener("message", (e) => {
     if (e.origin != location.origin || !e.data?.stage) return; // not e.source: Safari gives another window than `parent` here, and the map then waits forever
     const q = e.data.stage;
+    if (q.measure != null) {
+      /* at once, not after what is being drawn, or the first click still opens a run */
+      MEASURE.set(q.measure);
+      ask();
+    }
     if (q.sun && !q.view && q.color == null) {
       /* a slider sends more moments than can be drawn: only the newest counts */
       const idle = !queued;

@@ -20,30 +20,32 @@ The pictures are taken from our own 3D storm maps (branch `storm-maps`, folder `
 and Jackson, so tables, charts and violins agree. A storm partly on the ground uses `left` on its call (`pipeline/day_split.py`), as the live app does. `maps.js` differs from the
 live app's a little; its total snow map is the same one, by Kuchera's ratio. The list of every number and what became of it: `#thinking`.
 
-# The 3D map as each mountain's second page (branch `design/map-and-forecast`, Dec 27 2026)
+# The 3D map as each mountain's second page (branch `v2-map-build`, Dec 27 2026)
 
-Going into v2 since the night of Dec 26 2026: the coordinator's choice while Aybars slept, not Aybars's answer, so it stays easy to take out. Not in the live app. What and why, for a reader: `#proposal`. Code: `v2/atlas.js` (the page, the words, the doors from other pages),
-`v2/make/stage.js` and `stage.py` (the storm maps' own page cut down to the map; it isn't edited by hand and `stage.py` stops if a line it changes is gone),
-`v2/make/skiday.js` (each mountain's plan in words and as a picture, so other pages show them without loading a map).
+In v2 since the night of Dec 26 2026, for all seven maps (eight mountains): the coordinator's choice while Aybars slept, not Aybars's answer, so it stays easy to take out (below). Not in the live app.
+Why it is laid out this way: branch `design/map-and-forecast`, `#proposal`. The code:
+- `v2/atlas.js`: the page, its words, and the doors to it (a mountain's page and a trip, nowhere else). `v2/skiday.json` and `assets/day-*.webp`: each mountain's plan, so other pages show it without loading a map.
+- `make/stage.py` builds `stage.html`, a copy of the storm maps' page cut down to the map, with `stage.js` (takes orders from the page), `sundate.js` (sun and shade at any date and hour) and `measure.js` (measure a drop) put in. The maps' own page is never edited, and `stage.py` stops with the line's text if one it changes is gone.
+- `make/readings.py` puts the newest open and closed reading into the copy's `data.json`, and the days table's sun into its `storm.json`, so the two pages can't disagree about the light.
+- `make/skiday.js` and `plans.py` draw the plans.
 
-To make it again after a change to the storm maps or a new forecast:
-1. `python3 v2/make/stage.py MAPS MAPS/stage.html` (MAPS: folder `maps/` of branch `storm-maps`, at 02f69667 or later: it has the iPhone panning fix).
-2. Serve v2, the site's `data/` and MAPS (as `maps/`) together on port 8200, then `node v2/make/skiday.js OUT [slug ...]`: about 10 seconds a mountain. Save `day-*.png` as webp, quality 80, in `v2/assets`.
-3. For an artifact: `pack.py SITE OUT --newest`, then `pack_maps.py MAPS OUT/maps altabird,jackson,copper`. The live site needs no packing.
+**Again on a new forecast, or after a change to the maps:** `v2/make/again.sh WORK MAPS [NEWER]` does all of it, about 3 minutes without a graphics card, and prints every plan. Read them, serve `WORK/app` and look, commit `v2/`. MAPS is folder `maps/` of branch `storm-maps`; NEWER is a folder of map files that aren't there yet.
+For an artifact: `pack.py WORK/site OUT --newest`, then `pack_maps.py WORK/maps-new OUT/maps`. It must stay at 512 files and 268,435,456 bytes; the third number of `pack_maps.py` (238) is what the maps get. The live site needs no packing.
 
-If the map ships on computers first (Aybars, Dec 27 2026: "that's ok"): set `PHONE_MAP` to false in `atlas.js`. A phone then gets the day's plan in words, the still picture of it and
-the known jumps and cliffs with their videos, and loads no map file but `local.json`. `index.html?still#map-alta` on a phone shows it today.
+**Rules it follows.** Closed terrain isn't in a plan, and the page says under the plan what was left out. The list used is always the newest one, also for tomorrow; the live maps use it only on the day itself. Highlands is skied and Snowmass only graded, so Snowmass has no map.
+
+**Phones.** They get the live map now (`PHONE_MAP` in `atlas.js`). Set it to false and a phone gets the plan in words, a still picture and the known jumps and cliffs with their videos, and loads no map file but `local.json`. `index.html?still#map-alta` shows that today.
+
+**To take it out:** remove the `atlas.js` line in `index.html`. The doors to the map are put in by `atlas.js` itself, so they go with it; then `atlas.js`, `skiday.json`, `assets/day-*.webp` and `make/`'s six map files can be deleted.
 
 Before it goes live:
-- `app.yml` doesn't publish v2. It needs steps for 1 and 2 (about 3 minutes for all eight; one mountain failing must keep its last plan and not stop the others).
+- `app.yml` doesn't publish v2. It needs a step like `again.sh` (one mountain failing must keep its last plan and not stop the others).
 - Take out the frozen clock (`at=` on the map's address): it is there because this copy's data stands still.
 - `?m=` links to the old map page must forward: `altabird` with no resort, `snowmass` (not in the list here), and `show=snow`, `wind`, `day`, `hour`. The GO page embeds `maps/?m=...&embed=1&hour=8`; it must keep working.
 - `app_open.py` checks that the map page opens; point it at the new one.
 - A push to `storm-maps` can break `stage.py`, so that branch needs a test that builds `stage.html` and draws one mountain.
-- One reading of the light: the days table reads HRRR's direct sun at the resort's point (`app_light.py`), the plan at the ridge-top point (`app_wind.py` TOPS).
-- Still to put in: measure a drop, sun by date (both on the Jackson test copy, "Make desktop maps look more real"), the midwinter snow depth, the page on how the maps work.
+- Still to put in: the midwinter snow depth, and the page on how the maps work.
 - In an artifact, videos open on YouTube; on github.io they can play in the card.
-- Phone memory (measured on Aybars's iPhone at Jackson, Dec 26): today's map holds 78 MB and runs at about 53 pictures a second; the first half-meter ground with 3D rock held 234 MB, ran at 33, and the page reopened itself once.
-  A lighter one at 163 MB is not timed yet. So keep one 3D map at a time (`atlas.js` drops the frame when you leave or change mountain; check on a real iPhone that Safari gives its memory back), and no large pictures on the map page.
+- Phone memory (Aybars's iPhone at Jackson, Dec 26): the live map with 3D rock holds 163 MB at about 38 pictures a second; the first heavy version held 235 MB and the page closed itself once. So one 3D map at a time (`atlas.js` drops the frame when you leave or change mountain), and no large pictures on the map page. This page itself has not been timed on an iPhone.
 - Test in WebKit, not only Chrome: the first copy never drew on Aybars's iPhone because Safari's `e.source` wasn't `parent` for the page's orders. `npx playwright install webkit` works in the cloud container (then `install-deps webkit`).
 - Phones draw the 3D rock from `-rock3.bin` (storm-maps 514ffb0). If the page dies while drawing it, the map turns it off for 30 days; Scout then shows a line to turn it back on.
