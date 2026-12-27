@@ -2,7 +2,8 @@
 """Would new snow and wind have said when Mineral Basin opened late? Rules: research/PLAN.md section 65; the result: research/backtest.md.
 
   lift_holds.py pull DIR           HRRR's 2 am run, 9 am to 1 pm, at Snowbird's cell -> DIR/hrrr_snowbird.csv (needs numpy, numcodecs, pygrib)
-  lift_holds.py read DIR STORMSKI  STORMSKI: the storm-ski folder of the research-data branch (mineral.csv, alta.csv, cold_calm.csv)
+  lift_holds.py read DIR STORMSKI  STORMSKI: the storm-ski folder of the research-data branch (mineral.csv, alta.csv, snotel.json, cold_calm.csv)
+  lift_holds.py lifts DIR STORMSKI DAYS   DAYS: snowbird_days.txt or alta_days.txt (their first lines say how to read them)
 """
 import collections
 import concurrent.futures as cf
@@ -57,9 +58,21 @@ def pull(out):
     print(collections.Counter(r[4] for rows in got for r in rows))
 
 
+def snow(ski):
+    """{report morning: inches at Collins}. The stake's days are named by their first day. It lists few dry days: a day it lacks is 0 if the gauge there (SNOTEL 766) gained under a tenth
+    of an inch, else unknown, as research/storm_ski.py load_snow() reads it."""
+    import storm_ski as ss
+    stake = {dt.date.fromisoformat(r["date"]) + D1: float(r["new_snow"] or 0) for r in csv.DictReader(open(ski / "alta.csv"))}
+    gauge = ss.prec(ski, "766:UT:SNTL")
+    for d in (min(stake) + k * D1 for k in range((max(stake) - min(stake)).days)):
+        if d not in stake and d - D1 in gauge and d - 2 * D1 in gauge and gauge[d - D1] - gauge[d - 2 * D1] < .1 - 1e-9:
+            stake[d] = 0.
+    return stake
+
+
 def load(work, ski):
     """[{day, late (by 11), late1 (by 1 pm), snow, wind, fsnow, fwind}], nan where not known. The wind is the strongest hour, only from a whole morning."""
-    stake = {dt.date.fromisoformat(r["date"]) + D1: float(r["new_snow"] or 0) for r in csv.DictReader(open(ski / "alta.csv"))}   # named by its first day: the report is the next morning's
+    stake = snow(ski)
     wind = collections.defaultdict(list)
     for r in csv.DictReader(open(work / "hrrr_snowbird.csv")):
         if r["mph"]:
@@ -149,6 +162,54 @@ def read(work, ski):
         print(f"  winter to {y}: snow " + "{:.0%} against {:.0%}, caught {:.0%}".format(*rates(snow[m], c["late"][m])) + "; wind " + "{:.0%} against {:.0%}, caught {:.0%}".format(*rates(windy[m], c["late"][m])))
 
 
+SHORT = {"o": "OOO", "c": "CCC", "d": "DDD", "_": "---"}
+
+
+def states(path):
+    """([lift], {day: [three letters a lift]}) of a days file: its "lifts:" line names the columns."""
+    names, out = None, {}
+    for line in open(path):
+        if line.startswith("# lifts:"):
+            names = [x.strip() for x in line[8:].split(",")]
+        elif line.strip() and line[0] != "#":
+            day, *rest = line.split()
+            out[dt.datetime.strptime(day, "%y%m%d").date()] = [SHORT.get(x, x) for x in rest[:len(names)]]
+    return names, out
+
+
+def in_service(days, k, d):
+    """Open at 10, 11 or 1 on one of the 7 days before."""
+    return any("O" in days[d - j * D1][k] for j in range(1, 8) if d - j * D1 in days)
+
+
+def lifts(work, ski, path):
+    by = .92 if "alta" in pathlib.Path(path).name else FACTOR
+    stake, wind = snow(ski), collections.defaultdict(list)
+    for r in csv.DictReader(open(work / "hrrr_snowbird.csv")):
+        if r["mph"]:
+            wind[dt.date.fromisoformat(r["day"])].append(float(r["mph"]) / FACTOR * by)
+    names, days = states(path)
+    known = [d for d in sorted(days) if np.isfinite(stake.get(d, np.nan)) and len(wind.get(d, [])) == len(HOURS)]
+    print(f"{len(days)} days with posts, {known[0]} to {known[-1]}; {len(known)} with snow and wind")
+    flags = {"snow 6 in or more": lambda d: stake[d] >= SNOW, "wind": lambda d: max(wind[d]) * GUST >= LINE}
+    flags |= {"either": lambda d: flags["snow 6 in or more"](d) or flags["wind"](d), "both": lambda d: flags["snow 6 in or more"](d) and flags["wind"](d)}
+    for k, name in enumerate(names):
+        use = [d for d in known if days[d][k][1] != "-" and in_service(days, k, d)]
+        late = np.array([days[d][k][1] != "O" for d in use], bool)
+        print(f"{name}: late {late.sum()} of {len(use)} days, still not open at 1 pm {sum(days[d][k][2] != 'O' for d in use)}")
+        for n, f in flags.items():
+            x = np.array([f(d) for d in use], bool)
+            if late.sum() >= 10:
+                say(n, x, late, use)
+            else:
+                print(f"  {n}: late {late[x].sum()} of {x.sum()} flagged days, {late[~x].sum()} of {(~x).sum()} others")
+
+
 if __name__ == "__main__":
     cmd, work = sys.argv[1], pathlib.Path(sys.argv[2])
-    pull(work) if cmd == "pull" else read(work, pathlib.Path(sys.argv[3]))
+    if cmd == "pull":
+        pull(work)
+    elif cmd == "read":
+        read(work, pathlib.Path(sys.argv[3]))
+    else:
+        lifts(work, pathlib.Path(sys.argv[3]), sys.argv[4])

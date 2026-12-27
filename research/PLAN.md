@@ -4472,6 +4472,13 @@ Ranges: weeks redrawn whole, 4,000 times. One run.
 **Seen before the rules were fixed.** §34's count by day of the storm: open by 11 am on 1 of 16 first big mornings, 7 of 16, 7 of 15, 10 of 14 on the next three, and 76% of all posted days. So big snow is known to go with late openings, and reading 1's snow line is expected to pass; its size, the wind and the forecasts aren't known. **Weak spots:** one lift at one resort, two winters and a half; Mineral Basin is a back side reached by a tunnel or the ridge and is held far more than front-side lifts, so its odds are not another lift's; an older HRRR than today's; posts read by hand.
 **If Aybars allows the rest of the posts to be read,** other lifts at Snowbird and Alta are read once by the same rules, each lift on the days its account posted daily. Built in `research/lift_holds.py` (`pull`, `read`).
 
+**Corrected after the first reading (Dec 27 2026).** Collins' record lists few dry days, and the first run left out the 57 it lacks where the gauge beside it says dry. They now count as 0", as §34 reads that record. No word changed: before, snow 71% late against 13%, wind 45 against 11, either 44 against 2; after, in `research/backtest.md`.
+
+**The other lifts (Aybars allowed it Dec 27 2026; fixed before any of them was set beside snow, wind or a forecast, but after two winters of their states had been read off the posts).** A script in the page turns each post into a state per lift at 11 am and 1 pm: open, held, closed, or nothing said; no post is kept. Checked first against Mineral Basin's hand-read record.
+- **A lift's day counts** when its state at 11 am was said and it had been open on one of the 7 days before. The second leaves out lifts whose season hasn't begun or that are shut for repairs. **Late:** held or closed at 11 am.
+- **Reading 3, lift by lift:** §65's words, on reading 1's flags, plus **both** (6" or more and the wind). A lift late on fewer than 10 days gets no word, only its count. Lifts of one resort share their storms, so they are not separate proofs.
+- **Beside it, no reading:** which lifts were late on the days with both; Alta's lifts with the wind factor the maps use for Alta (0.92).
+
 ## Order
 1. Done Dec 15: the archive probe; the Rendezvous Bowl record; the first extraction sample (result and next
    step on `research-data`, `extraction-sample/RESULT.md`); the Hours fill, which mostly failed
