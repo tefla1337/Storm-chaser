@@ -33,7 +33,9 @@ if "--newest" in sys.argv:
     for k in ("flow", "ai", "track", "total", "snow"):
         runs[k] = runs[k][:1]
     runs["short"] = {k: v[:1] for k, v in runs["short"].items()}
-    kept = {first} | {re.sub(r"\D", "", t)[:10] for v in runs["short"].values() for t in v}
+    # the newest run of each kind by itself: just after a run lands the track has it hours before the total snow does
+    kept = {k: {re.sub(r"\D", "", t)[:10] for t in runs[k] + runs["short"].get(k, [])} for k in ("track", "total")}
+    kept["runs"] = kept["track"] | {re.sub(r"\D", "", t)[:10] for k in ("flow", "ai") for t in runs[k]}
     (out / "data" / "runs.json").write_text(json.dumps(runs, separators=(",", ":")))
 where = {}
 (out / "data" / "pack").mkdir()
@@ -54,15 +56,15 @@ for kind in ("track", "total"):
     for f in sorted((site / "data" / kind).glob("*.webp")):
         groups.setdefault((f.name[:10], "full" in f.name), []).append(f)
     for (run, full), fs in groups.items():
-        if kept and run not in kept:
+        if kept and run not in kept[kind]:
             continue
         each = 8 if (kind, run, full) == ("track", first, True) else EACH
         for i in range(0, len(fs), each):
-            pack(f"{kind}-{run}{'-full' if full else ''}-{i // each}", fs[i : i + each])
+            pack(f"{'sum' if kind == 'total' else kind}-{run}{'-full' if full else ''}-{i // each}", fs[i : i + each])
 for d in sorted((site / "data" / "runs").iterdir()):
-    if kept and d.name not in kept:
+    if kept and d.name not in kept["runs"]:
         continue
-    for name, fs in ((f"run-{d.name}-track", [d / "track.json"]), (f"run-{d.name}", [f for f in sorted(d.iterdir()) if f.name != "track.json"])):
+    for name, fs in ((f"run-{d.name}-track", [d / "track.json"] if not kept or d.name in kept["track"] else []), (f"run-{d.name}", [f for f in sorted(d.iterdir()) if f.name != "track.json"])):
         fs = [f for f in fs if f.exists()]
         if fs:
             pack(name, fs)
