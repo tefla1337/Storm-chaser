@@ -1,0 +1,112 @@
+FXUS65 KSLC 271948
+AFDSLC
+
+Area Forecast Discussion
+National Weather Service Salt Lake City UT
+1248 PM MST Sun Dec 27 2026
+
+.KEY MESSAGES...
+
+- After a quiet period through Tuesday, strong southwesterly 
+  winds and gusts will develop Wednesday through Friday as a 
+  Pacific system strengthens. This will primarily impact western 
+  to central Utah valleys with widespread gusts around 30 to 45 
+  mph.
+
+- Valley rain and accumulating mountain snow is increasingly
+  likely Wednesday into the weekend, with snow levels starting to
+  drop by Saturday. Guidance supports potential for fairly
+  substantial mountain snow, though uncertainty is still noted at
+  this time.
+
+&&
+
+.DISCUSSION...Snow showers have largely diminished across the
+area, with some lingering clouds over higher terrain as seen on
+satellite imagery. A transient ridge of high pressure will cross
+the area on Monday, bringing warming at 700-mb up to near
+freezing. Valleys, however, will see little change in temperature
+given residual cold pools in place, even as another shortwave
+trough swings through the area on Tuesday. This system appears
+even drier than the one that pushed through overnight, with little
+to no snow accumulations expected.
+
+The overall pattern will begin to shift by Tuesday, with large-
+scale southwesterly flow beginning to develop following that
+shortwave trough. This moist, southwesterly flow stems from a 
+deepening trough over the northeastern Pacific, which is expected 
+to slowly shift towards the western US through the week, eventually
+making its way inland sometime Friday or Saturday. Much of the 
+uncertainty in the forecast stems from this trough's progression 
+inland, with snow/rain totals dependent on how/where it splits as 
+it crosses the western US.
+
+Southwesterly winds approach 45-55kts at 700-mb on Wednesday and
+Thursday, resulting in a 40-70% chance of exceeding 45 mph across
+western valleys before winds begin to decrease late Thursday
+night.
+
+As moisture makes its way inland, precipitation chances will 
+begin to increase across the area on Wednesday. Advection of this 
+relatively warm and moisture-rich air mass will result in snow 
+levels currently forecast to rise to 6000-7000ft on Wednesday, 
+likely lingering around there until the trough moves into the area
+on Friday or Saturday. At that point, snow levels could drop below
+valley floors, resulting in minor snow accumulations.
+
+During this initial phase with moist, southwesterly flow, it's
+worth noting that much of the moisture is confined to the mid- to
+upper-levels, somewhat blocked in the low-levels by the Sierra 
+Nevada. This could limit QPF during this initial phase on 
+Wednesday, Thursday, and even Friday, too. Some guidance now 
+favors northern Utah during this period, suggesting that the main 
+moisture plume is aimed moreso at the northern portion of the 
+state. This has led to an increase in the upper-end of the QPF 
+distribution across the northern mountains, particularly with
+areas favored in southwest flow such as Provo Canyon.
+
+Recent model trends suggest precipitation intensity will actually
+be highest late Friday into Saturday as the trough shifts inland,
+finally allowing infiltration of deeper moisture. However, this 
+will still ultimately depend on how this trough evolves as it 
+moves inland, and where it splits. 
+
+Overall, confidence in rain/snow amounts remains low due to these
+uncertainties with moisture availability and how the trough 
+evolves. For example, the NBM 25th-75th percentile QPF between 
+Wednesday and Sunday ranges 0.50-1.50 inches for Salt Lake City,
+1.00-3.00 inches for the Upper Cottonwoods, and 1.50-4.00 inches 
+for portions of the southern mountains (falling as snow for the 
+latter two locations). Continue to monitor forecasts moving 
+forward, particularly if you have travel plans across mountain 
+passes late this week.
+
+&&
+
+.AVIATION...
+
+KSLC...VFR conditions will prevail at the KSLC terminal through the 
+TAF period, with partly cloudy to clear skies and gradually 
+improving ceilings. The winds are predominantly northerly but 
+will transition to terrain-driven southeasterly flow around 2-3Z 
+this evening. 
+
+REST OF UTAH AND SOUTHWEST WYOMING...VFR conditions are expected 
+across the airspace through the TAF period. All terminals will 
+experience light, terrain-driven winds, which may vary at times. 
+Ceilings are expected to gradually lift through today.  
+
+&&
+
+.SLC WATCHES/WARNINGS/ADVISORIES...
+UT...None.
+WY...None.
+&&
+
+$$
+
+PUBLIC...Cunningham
+AVIATION...Tekoe
+
+For more information from NOAA's National Weather Service visit...
+http://weather.gov/saltlakecity
