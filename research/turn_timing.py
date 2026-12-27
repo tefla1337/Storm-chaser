@@ -1,0 +1,240 @@
+#!/usr/bin/env python3
+"""How many hours early or late does HRRR turn the wind on top of the Colorado mountains? Rules: research/PLAN.md §57; the result: research/backtest.md.
+
+  DIR holds hrrr_00z.csv.gz, stations.csv.gz and stations3.csv.gz (storm_map_wind.py says how each is made; saved in the project files, storm-map-wind/ and go-day-wind/)
+  python3 research/turn_timing.py count DIR     turns on each side alone, never set side by side: what the rules were sized with
+  python3 research/turn_timing.py try DIR       the code on made-up forecasts (the stations' own wind, moved a known number of hours); no HRRR wind is read
+  python3 research/turn_timing.py read DIR
+"""
+import csv
+import datetime as dt
+import gzip
+import math
+import pathlib
+import random
+import statistics as st
+import sys
+
+import top_wind_winters as w
+from storm_map_wind import HILLS, turn
+from top_wind_winters import H, redraws, spells, winter
+
+import app_wind as aw
+
+BIG, CALM = 60, 8                 # a turn: degrees between the mean winds of the 3 hours before and after, and the least mph of each
+NEAR_BIG, NEAR_CALM = 40, 5       # what is enough on the other side to have had it
+SIDE, FIRST, LAST = 3, 3.5, 20.5  # hours each side; the first and last hour of a run where a turn can be seen (it holds hours 1 to 23)
+FAR, NEAR = 6, 3                  # hours apart to be the same turn; the page's "about three hours"
+HOURLY = {"CAABT", "CAALP", "CAHPK"}   # their rows are the mean of the hour that ends at the stamp, so they stand half an hour earlier
+VANE_OFF = {(2023, 12), (2024, 12), (2024, 1), (2024, 2), (2025, 2)}   # (winter, month) Highlands' vane stood 55 degrees or more off (backtest.md); used for the hours-right look only
+
+
+def turns(s, big, calm):
+    """[(time, degrees, + clockwise)] of {hour: (mph, degrees)}. A turn stands between two hours; of turns 3 hours or less apart the biggest stays."""
+    xy = {h: (a * math.sin(math.radians(b)), a * math.cos(math.radians(b))) for h, (a, b) in s.items()}
+    found, keep = [], []
+    for h in s:
+        a, b = [xy.get(h - k * H) for k in range(SIDE)], [xy.get(h + (k + 1) * H) for k in range(SIDE)]
+        if None in a or None in b:
+            continue
+        (ae, an), (be, bn) = ([sum(q) / SIDE for q in zip(*x)] for x in (a, b))
+        size = (math.degrees(math.atan2(be, bn) - math.atan2(ae, an)) + 180) % 360 - 180
+        if min(math.hypot(ae, an), math.hypot(be, bn)) >= calm and abs(size) >= big:
+            found.append((h, size))
+    for h, size in sorted(found, key=lambda x: (-abs(x[1]), x[0])):
+        if all(abs(h - k) > SIDE * H for k, _ in keep):
+            keep.append((h, size))
+    return sorted((h + H / 2, size) for h, size in keep)
+
+
+def start(day):
+    return dt.datetime.combine(day, dt.time(0), w.UTC)
+
+
+def by_run(found, days, early=0.0):
+    """{day: [(hours into that day's run, degrees)]}, only where a run could show a turn. early: hours the times are moved back first."""
+    out = {d: [] for d in days}
+    for t, size in found:
+        t -= dt.timedelta(hours=early)
+        at = (t - start(t.date())) / H
+        if t.date() in out and FIRST <= at <= LAST:
+            out[t.date()].append((at, size))
+    return out
+
+
+def runs(path):
+    """{point: {day: {hour: (mph, degrees, snow)}}} of the runs with all 23 hours."""
+    out = {}
+    with gzip.open(path, "rt") as f:
+        for r in csv.DictReader(f):
+            out.setdefault(r["point"], {}).setdefault(dt.date.fromisoformat(r["run_utc"][:10]), {})[dt.datetime.fromisoformat(r["valid_utc"].replace("Z", "+00:00"))] = (
+                float(r["mph"]), float(r["dir"]), float(r["snow_in"]))
+    return {p: {d: x for d, x in v.items() if len(x) == 23} for p, v in out.items()}
+
+
+def load(folder, every_zero=False):
+    """{mountain: (station, {hour: (mph, degrees)}, its runs with the page's speed factor, storm days)}"""
+    rows, fc, out = w.stations(folder / "stations.csv.gz") | w.stations(folder / "stations3.csv.gz"), runs(folder / "hrrr_00z.csv.gz"), {}
+    for k, (s, _) in HILLS.items():
+        seen = {h: (x["mph"], x["dir"]) for h, x in w.clean(w.hourly(rows[s]), every_zero).items() if x["dir"] is not None}
+        wind, snow = fc.get(k + "-wind", fc[k + "-top"]), fc[k + "-top"]
+        days = wind.keys() & snow.keys()
+        out[k] = s, seen, {d: {h: (a * aw.TOPS[k]["by"], b) for h, (a, b, _) in wind[d].items()} for d in days}, {d for d in days if sum(x[2] for x in snow[d].values()) >= 1}
+    return out
+
+
+def nearest(at, size, others, far):
+    """Hours from `at` to the nearest turn the same way round within `far`, None without one."""
+    gaps = [b - at for b, z in others if z * size > 0 and abs(b - at) <= far]
+    return min(gaps, key=lambda g: (abs(g), g)) if gaps else None
+
+
+def pairs(data, moved=True):
+    """[{mountain, day, real, at, late, chance}] for each full turn on either side. real: a measured turn, set against HRRR's; else one of HRRR's, set against the measured.
+    late: hours HRRR is late (+), None without a partner within FAR. chance: the same against the same mountain's storm days of other winters."""
+    out = []
+    for k, (s, seen, fc, storm) in data.items():
+        early = 0.5 if moved and s in HOURLY else 0.0
+        have = {d for d in fc if sum(start(d) + n * H in seen for n in range(1, 24)) >= 18}
+        real, real_low = (by_run(turns(seen, a, b), have, early) for a, b in ((BIG, CALM), (NEAR_BIG, NEAR_CALM)))
+        said, said_low = ({d: by_run(turns(fc[d], a, b), [d])[d] for d in have} for a, b in ((BIG, CALM), (NEAR_BIG, NEAR_CALM)))
+        for is_real, mine, theirs in ((True, real, said_low), (False, said, real_low)):
+            for d, xs in mine.items():
+                other = [theirs[e] for e in have if winter(e) != winter(d) and (e in storm) == (d in storm)]
+                for at, size in xs:
+                    sign = 1 if is_real else -1
+                    luck = [nearest(at, size, x, FAR) for x in other]
+                    gap = nearest(at, size, theirs[d], FAR)
+                    out.append({"k": k, "day": d, "storm": d in storm, "real": is_real, "at": at, "size": size, "late": None if gap is None else sign * gap,
+                                "chance": [sum(g is not None and abs(g) <= n for g in luck) / max(1, len(luck)) for n in (NEAR, FAR)]})
+    return out
+
+
+def heavy(x):
+    """A turn n hours off is lost off the end of a run in n of the 17 places it could stand, so it counts for more."""
+    return (LAST - FIRST) / (LAST - FIRST - abs(x["late"]))
+
+
+def lean(xs):
+    """(HRRR's mean hours late, share within NEAR hours) of the measured turns it had, None without any."""
+    x = [(heavy(q), q["late"]) for q in xs if q["real"] and q["late"] is not None]
+    n = sum(a for a, _ in x)
+    return (sum(a * b for a, b in x) / n, sum(a for a, b in x if abs(b) <= NEAR) / n) if x else (None, None)
+
+
+def whole(xs, real):
+    """The turns with NEAR hours of run on both sides, so that a partner there would show."""
+    return [q for q in xs if q["real"] == real and FIRST + NEAR <= q["at"] <= LAST - NEAR]
+
+
+def share(xs, real):
+    x = whole(xs, real)
+    return sum(q["late"] is not None and abs(q["late"]) <= NEAR for q in x) / len(x) if x else None
+
+
+def spread(xs, f):
+    """The 90% range of f over redraws of whole spells: a front crosses all six mountains, so every mountain's turns of a spell stay together."""
+    by = {}
+    for q in xs:
+        by.setdefault(q["day"], []).append(q)
+    r = sorted(v for v in redraws(spells(by), lambda g: f([q for d in g for q in by[d]])) if v is not None)
+    return r[len(r) // 20], r[-len(r) // 20 - 1]
+
+
+def verdict(mean, low, high):
+    return "HRRR is late" if low > 0.5 and mean >= 1 else "HRRR is early" if high < -0.5 and mean <= -1 else "No lean worth an hour" if -1 < low and high < 1 else "Not settled"
+
+
+def tell(xs, show=print):
+    """The verdicts on one set of turns."""
+    found = [q for q in xs if q["real"] and q["late"] is not None]
+    n = len(spells({q["day"] for q in found}))
+    if len(found) < 40 or n < 25:
+        show(f"  Too few: {len(found)} turns HRRR had, {n} spells")
+        return ("Too few",)
+    (mean, near), a, b = lean(xs), spread(xs, lambda g: lean(g)[0]), spread(xs, lambda g: lean(g)[1])
+    out = [verdict(mean, *a), "holds" if near >= 0.8 and b[0] >= 0.7 else "does not hold" if b[1] < 0.8 else "Not settled"]
+    show(f"  timing: {mean:+.1f} hours late ({a[0]:+.1f} to {a[1]:+.1f}), {len(found)} turns HRRR had within {FAR} hours, {n} spells: {out[0]}")
+    show(f"  within {NEAR} hours of the time, of those: {near:.0%} ({b[0]:.0%} to {b[1]:.0%}): the page's sentence {out[1]}")
+    show("  hours late, count: " + ", ".join(f"{h:+d} {c}" for h in range(-FAR, FAR + 1) if (c := sum(math.floor(q["late"] + 0.5) == h for q in found))))
+    for real, name in ((True, "real turns HRRR had"), (False, "turns HRRR said that came")):
+        x = whole(xs, real)
+        if len(x) < 40:
+            out.append("Too few")
+            show(f"  {name}, within {NEAR} hours: {sum(q['late'] is not None and abs(q['late']) <= NEAR for q in x)} of {len(x)}: Too few")
+            continue
+        p, r = share(xs, real), spread(x, lambda g: share(g, real))  # noqa: B023
+        out.append("two in three" if p >= 2 / 3 and r[0] >= 0.6 else "fewer than two in three" if r[1] < 2 / 3 else "Not settled")
+        show(f"  {name}, within {NEAR} hours: {p:.0%} of {len(x)} ({r[0]:.0%} to {r[1]:.0%}), {st.mean(q['chance'][0] for q in x):.0%} by luck: {out[-1]}")
+    return tuple(out)
+
+
+def beside(xs):
+    """Printed, deciding nothing."""
+    line = lambda x: "{} real ({} had), {} said ({} came), late {}".format(  # noqa: E731
+        len(whole(x, True)), round(len(whole(x, True)) * (share(x, True) or 0)), len(whole(x, False)), round(len(whole(x, False)) * (share(x, False) or 0)),
+        "-" if lean(x)[0] is None else f"{lean(x)[0]:+.1f} on {sum(q['real'] and q['late'] is not None for q in x)}")
+    for k in HILLS:
+        print(f"  {k}: {line([q for q in xs if q['k'] == k])}; all but it {lean([q for q in xs if q['k'] != k])[0]:+.1f}")
+    for name, f in [(str(y), lambda q, y=y: winter(q["day"]) == y) for y in w.WINTERS] + [("clockwise", lambda q: q["size"] > 0), ("the other way", lambda q: q["size"] < 0), ("stations read every 20 minutes or less", lambda q: HILLS[q["k"]][0] not in HOURLY)]:
+        print(f"  {name}: {line([q for q in xs if f(q)])}")
+
+
+def hours_right(data, xs):
+    """A second way to the same answer, no turns paired: on storm days with a measured turn, the share of hours HRRR's side is right (45 degrees, 10+ mph measured) when its wind is read n hours later than the clock."""
+    days, got = {(q["k"], q["day"]) for q in xs if q["real"]}, {}
+    for k, d in days:
+        _, seen, fc, _ = data[k]
+        if k == "highlands" and (winter(d), start(d).month) in VANE_OFF:
+            continue
+        for n in range(-4, 5):
+            for lead in range(5, 20):
+                h = start(d) + lead * H
+                if h in seen and seen[h][0] >= 10:
+                    got.setdefault(n, []).append(turn(fc[d][h + n * H][1], seen[h][1]) <= 45)
+    print(f"  hours right on {len(days)} days with a turn, HRRR read n hours later: " + ", ".join(f"{n:+d} {sum(x) / len(x):.1%}" for n, x in sorted(got.items())) + f" ({len(got[0])} hours)")
+
+
+def read(folder):
+    data = load(folder)
+    xs = pairs(data)
+    print("On storm days (the verdicts)")
+    main = tell([q for q in xs if q["storm"]])
+    beside([q for q in xs if q["storm"]])
+    hours_right(data, [q for q in xs if q["storm"]])
+    print("With every 0 dropped")
+    again = tell([q for q in pairs(load(folder, True)) if q["storm"]], lambda *_: None)
+    print("  the same" if main == again else f"  NOT the same, so Not settled where they differ: {again}")
+    print("On all days, storm or not (a description)")
+    tell(xs)
+    beside(xs)
+
+
+def count(folder):
+    for k, (s, seen, fc, storm) in load(folder).items():
+        real = by_run(turns(seen, BIG, CALM), fc, 0.5 if s in HOURLY else 0)
+        said = {d: by_run(turns(x, BIG, CALM), [d])[d] for d, x in fc.items()}
+        print(f"{k}: {len(fc)} runs, {len(storm)} storm days; " + "; ".join(f"{n} {sum(map(len, x.values()))}, on storm days {sum(len(v) for d, v in x.items() if d in storm)}" for n, x in (("measured", real), ("HRRR's own", said))))
+
+
+def made_up(folder):
+    """The stations' own wind moved n hours stands in for HRRR, each hour jostled by 20 degrees and 20%, whole runs moved by 0 to 3 hours more either way, and 4 days in 10 taken from another winter's day (turns missed and made up)."""
+    data = load(folder)
+    for n in (0, 1, 2, -2):
+        rng, fake = random.Random(57), {}
+        for k, (s, seen, fc, storm) in data.items():
+            days, new = sorted(d for d in fc if sum(start(d) + j * H in seen for j in range(-5, 29)) == 34), {}
+            for d in days:
+                e = rng.choice(days) if rng.random() < 0.4 else d
+                m = n + max(-3, min(3, round(rng.gauss(0, 1.5))))
+                new[d] = {}
+                for j in range(1, 24):
+                    a, b = seen[start(e) + (j - m) * H]
+                    new[d][start(d) + j * H] = a * rng.uniform(0.8, 1.2), (b + rng.gauss(0, 20)) % 360
+            fake[k] = s, seen, new, storm & new.keys()
+        print(f"made up {n:+d} hours late")
+        tell([q for q in pairs(fake, moved=False) if q["storm"]])
+
+
+if __name__ == "__main__":
+    {"count": count, "try": made_up, "read": read}[sys.argv[1]](pathlib.Path(sys.argv[2]))

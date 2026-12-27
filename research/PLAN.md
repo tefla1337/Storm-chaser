@@ -4165,6 +4165,34 @@ Utah's amounts come through `fam_total.read_run`, checks and covered lines inclu
 - **The one number doesn't carry to a one-cell read.** It was made on the fall's four cells; `direct_ens.py` then read one, as the live sample does, and there it missed by about 1" at both places' European. So `direct_ens.py` now reads the same four cells for the European. Before any use, the number must be checked on that reader's own totals, or fitted on them. The American is still one cell of a coarser file and needs its own number.
 - **A morning with no reading ended a storm, as if dry.** The rules didn't say so. Printed beside, not in place: the same table with a blank between two wet mornings joining them.
 
+## 57. How many hours early or late does HRRR turn the wind at the Colorado mountains? (rules fixed Dec 26 2026, before any HRRR turn was set beside a measured one from these winters)
+**Why.** When a front swings the wind mid-storm, the snow before it and after it lands on different sides of the mountain. The storm maps score each snowy hour by HRRR's wind for that hour, and their trust section says a change of wind can come about three hours earlier or later than shown. That sentence rests on 20 turns read every third hour (`IMPROVE.md`, "Wind-loading maps"). The question was set for Jan 25 (`TODO.md`); §53's saved forecasts can answer it for Colorado. **Gate:** which side the maps send Aybars to on the morning after a front, and what they tell him about how sure that is.
+
+**Already seen, so not blind.** The small look: Nov and Dec 2026, eight stations, 13 of 20 turns had, 12 within 3 hours. §53: HRRR's side is right in 85 to 97% of storm hours at five of the six mountains in these same winters, by hour, never by turn. For these rules the turns were counted on each side alone (`turn_timing.py count`): 208 measured on storm days, 79 in HRRR. No pair was looked at. The code was run on made-up forecasts only (`try`).
+
+**The record.** §53's: HRRR's 00z run (5 pm standard time), December to March, Dec 4 2020 to Mar 31 2026, hours 1 to 23, 80 m wind at the cells the page uses times the page's factor, not turned at Copper or Steamboat; the six stations, hourly, ice dropped. Runs with all 23 hours, and 18 or more of them measured. A storm day has 1"+ of HRRR's own snow in the 23 hours. A-Basin, Snowmass and Highlands report the mean of the hour that ends at the stamp, so their turns are moved half an hour earlier (checked without HRRR: the avalanche center's Berthoud Pass station fits the airport-type one above it best about 20 to 30 minutes before its stamp).
+
+**A turn.** The mean wind (as arrows) of three hours and of the next three differ by 60 degrees or more, the page's own line for "turns from A to B", and both means are 8 mph or more. It stands between the two; of turns 3 hours or less apart the biggest stays. A run can show one from hour 3.5 to 20.5. The other side *had* the turn if it has one the same way round of 40 degrees and 5 mph or more within 6 hours; the nearest counts.
+
+**Ranges.** 1,000 redraws of whole storm spells, seed 50, 90%; all six mountains' turns of a spell stay together, since one front crosses them all. The mountains are pooled, for most have too few alone. Under 40 turns or 25 spells: "Too few".
+
+**Questions, on storm days**
+1. **Early or late.** The mean of HRRR's hours late over the measured turns it had. A turn n hours off falls off the end of a run in n of 17 places, so it counts 17/(17-n). "HRRR is late" if the mean is an hour or more and the whole range is above half an hour; "early" the same way; "No lean worth an hour" if the whole range is inside an hour either way; else "Not settled".
+2. **The page's three hours.** Of those turns, the share within 3 hours. The sentence "holds" at 80% or more with the low end at 70% or more; "does not hold" if the high end is under 80%; else "Not settled".
+3. **Real turns HRRR had,** and 4. **turns HRRR said that came:** the share with a partner within 3 hours, among turns with 3 hours of run on both sides. "Two in three" at 67% or more with the low end at 60% or more; "fewer than two in three" if the high end is under 67%; else "Not settled". Beside each, the share luck gives: the same turns against the same mountain's storm days of other winters.
+
+**Printed beside, deciding nothing:** each mountain, and the timing with it left out; each winter; clockwise turns and the others; the stations read every 20 minutes or less; all days, storm or not. And a second way with no pairing: on storm days with a measured turn, how often HRRR's side is right with its wind read 4 hours sooner to 4 later (Highlands without its five bad vane months). If its best hour points the other way from question 1's "late" or "early", that verdict becomes "Not settled".
+
+**What would lead to what.** Every change to the page waits for Aybars's yes.
+- *Late or early:* no hour is moved on this reading. Moving HRRR's wind is a new test with its own rules first.
+- *No lean:* the page's "earlier or later" stands as it is.
+- *The sentence does not hold:* its three hours are changed to the hours that hold 80% of the turns.
+- *Fewer than two in three, 3 or 4:* put forward one plain sentence for the trust section: how many real turns the forecast leaves out, or how many of the turns it shows don't come.
+- *Not settled or Too few:* said so; nothing changes. Dropping every 0 must give the same verdict, else it is "Not settled".
+- *Jan 25:* the question leaves that day's list for Colorado, whatever the answer. Alta, Snowbird and Jackson were read every second hour only and stay.
+
+**What it can't say.** On made-up forecasts moved 2 hours, with 4 days in 10 swapped for another winter's, the mean came out 1.1 to 1.3: lucky partners and the 6-hour limit pull it toward 0. So "No lean" rules out about an hour and a half, not one. One run a day, 4 to 20 hours ahead, where the page also has fresher ones. One spot on top; a turn at a station can be its own ridge's doing, which counts as a miss here. HRRR picks the storm days. Highlands and Snowmass share one HRRR cell. Read once. **Built in** `research/turn_timing.py`.
+
 ## Order
 1. Done Dec 15: the archive probe; the Rendezvous Bowl record; the first extraction sample (result and next
    step on `research-data`, `extraction-sample/RESULT.md`); the Hours fill, which mostly failed
