@@ -21,14 +21,15 @@ EACH MODEL'S NUMBER for a row, from what it had out on our issue date:
   ecmwf, gefs       Utah Snow Ensemble's two family means off its charts: the 00z run of the issue date, only if that resort's chart is shown to have
                     been up by 10:00 am MT that day (the scorecard's posting check), as fam_total.read_run() reads it: the running total at the end
                     of the last morning's 24 h less that at the start of the first's. So only two points of the chart are needed, and a European
-                    line under the American one is read from its visible edge ("Covered lines"). The scorecard's own family rows don't use that reading and need a
-                    clear line, so they hold few mornings on which the two ensembles were close. Where the lines hide each other
+                    line under the American one is read from its visible edge ("Covered lines"). The scorecard's own family rows
+                    don't use that reading: where the lines lie together they give both families the visible line's value,
+                    and where one line isn't found they have none. A site without a chart here (Targhee) has no number. Where the lines hide each other
                     and the total is only known as a range: its middle if the range is WIDE (1") or less, else no number.
   nws, opensnow-model   the logged row of the same issue date, site and mornings. NWS read at the old point: left out.
   hrrr, rrfs, rrfs-utah   the scorer's next-morning rows, so only rows of one morning at lead 1. Copper and A-Basin are read at the
-                    resort (HRRR, RRFS); Utah's chart where it is drawn. Their run is the 12z of our issue date (06z at Alta), so
+                    resort (HRRR, RRFS); Utah's chart where it is drawn. Their run is the 12z of our issue date (06z at Alta, and everywhere from Mar 14), so
                     often newer than what our row had.
-  three-way         the three-model average logged that day (the last run's), same rows as those three. Its own mix holds two of them.
+  three-way         the three-model average logged that day (the last run's, which can be later than our row), same rows as those three. Its own mix holds two of them.
 "Same lead" means the same day, not the same hour: our row may be from 5 am and Utah's 00z run from 9 am.
 
 TWO TABLES per lead group. "Together": us, NBM, ecmwf and gefs, only on rows that have all four. "One at a time": each other
@@ -103,6 +104,8 @@ def charts(runs, site, clock, issued, first, last, posts, cache):
     s, e = sf.utah_window(first, clock)[0], sf.utah_window(last, clock)[1]
     if s is None or e is None:
         return {}, {m: NO_HOUR if not clock else "the resort's report hour is off the chart's steps" for m in FAMILY}
+    if site not in posts:
+        return {}, {m: "no Utah chart saved for this resort" for m in FAMILY}
     lead = (first - issued).days
     issue = sf.utah_issue(first, lead)
     run = sf.rrfs_run_id(sf.utah_run_for(issue))
@@ -237,7 +240,7 @@ def page(rows, today):
                 + f" from {OPEN:%b} {OPEN.day} {OPEN.year}, after their own tests are read.")
     out = ["# Our call and the models, on the same mornings (generated)", "",
            "Snow at the resort, against its own report. Each row is one call of ours: a resort, its report mornings and the day it was made; every model is "
-           "added up over the same mornings from what it had out that day. A description: no winner is named and no forecast changes because of it. " + when, "",
+           "added up over the same mornings from what it had out that day, which for HRRR, RRFS and the three-model average is often a later run than our call had. A description: no winner is named and no forecast changes because of it. " + when, "",
            "Miss = how far off, on average; lean = too much (+) or too little (-). Every storm counts once. A line needs "
            f"{MIN_ROWS} rows and {MIN_STORMS} storms before its misses print. \"3\"+ said\" = at least one of the line's forecasts had 3\" or more. "
            "Definitions: `pipeline/side_by_side.py` on main.", ""]

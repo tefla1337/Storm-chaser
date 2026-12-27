@@ -163,6 +163,8 @@ hid = only(snow(day, 5, 4), charts=[chart(day - dt.timedelta(1), flat=True)])
 check("ecmwf" not in hid["f"] and hid["why"]["ecmwf"] == "hidden under the other line", "two lines on top of each other, known only within inches, give no number")
 wp = only(snow(day, 5, 4, site="CABTP"))
 check(wp["why"]["ecmwf"] == wp["why"]["gefs"] == sb.NO_HOUR and "ours" in wp["f"], "Winter Park has no stated hour, so no chart number, and says why")
+gt = only(snow(day, 5, 4, site="GTFM"))
+check("ours" in gt["f"] and gt["why"]["gefs"] == "no Utah chart saved for this resort", "a Targhee call, which has a stated hour but no saved chart, builds without one")
 three = only(snow(day, 9, 9, to=day + dt.timedelta(2)))
 check(round(three["f"]["ecmwf"], 1) == 15 and round(three["f"]["gefs"], 1) == 24, "a call over three mornings adds the charts up over the same three")
 next_day = [["hrrr-model", "JHRV", day, 3, 4, True]]
