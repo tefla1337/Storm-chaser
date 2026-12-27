@@ -1,6 +1,6 @@
 [
 {
-"name": "live",
+"name": "jackson live",
 "b": "chromium",
 "phone": 1,
 "h": 882,
@@ -10,120 +10,83 @@
 "views": [
 "tower"
 ],
-"rep": 1,
-"limit": 60,
-"x": [
-[
-"ground without look code",
-"window._q=[];const go=m=>{if(m&&m.fragmentShader&&!_q.find(q=>q[0]==m)&&/uniform sampler2D t,d,l0/.test(m.fragmentShader)&&m.fragmentShader.includes('/*C1*/if(fine')){_q.push([m,m.fragmentShader]);m.fragmentShader=m.fragmentShader.replace(/\\/\\*C1\\*\\/if\\(fine[^]*?\\/\\*C2\\*\\//,'');m.needsUpdate=true}};scene.traverse(o=>{if(o.isMesh&&!Array.isArray(o.material))go(o.material)});_q.length",
-"_q.forEach(([m,f])=>{m.fragmentShader=f;m.needsUpdate=true})"
-],
-[
-"no trees",
-"window._t=st.t;st.t=0",
-"st.t=_t"
-]
-]
-},
-{
-"name": "v1",
-"b": "chromium",
-"phone": 1,
-"h": 882,
-"w": 362,
-"m": "jackson",
-"page": "v1.html",
-"views": [
-"tower"
-],
-"rep": 1,
+"rep": 2,
 "limit": 60,
 "x": []
 },
 {
-"name": "v2",
+"name": "jackson thin",
 "b": "chromium",
 "phone": 1,
 "h": 882,
 "w": 362,
 "m": "jackson",
-"page": "v2.html",
+"page": "thin.html",
 "views": [
 "tower"
 ],
-"rep": 1,
+"rep": 2,
 "limit": 60,
 "x": []
 },
 {
-"name": "v3",
+"name": "highlands live",
 "b": "chromium",
 "phone": 1,
 "h": 882,
 "w": 362,
-"m": "jackson",
-"page": "v3.html",
+"m": "highlands",
+"page": "live.html",
 "views": [
-"tower"
+"filip"
 ],
-"rep": 1,
+"rep": 2,
 "limit": 60,
 "x": []
 },
 {
-"name": "v4",
+"name": "highlands thin",
 "b": "chromium",
 "phone": 1,
 "h": 882,
 "w": 362,
-"m": "jackson",
-"page": "v4.html",
+"m": "highlands",
+"page": "thin.html",
 "views": [
-"tower"
+"filip"
 ],
-"rep": 1,
+"rep": 2,
 "limit": 60,
 "x": []
 },
 {
-"name": "v5",
+"name": "altabird live",
 "b": "chromium",
 "phone": 1,
 "h": 882,
 "w": 362,
-"m": "jackson",
-"page": "v5.html",
+"m": "altabird",
+"page": "live.html",
 "views": [
-"tower"
+"cirque"
 ],
-"rep": 1,
+"rep": 2,
 "limit": 60,
 "x": []
 },
 {
-"name": "still",
+"name": "altabird thin",
 "b": "chromium",
 "phone": 1,
 "h": 882,
 "w": 362,
-"m": "jackson",
-"page": "still.html",
+"m": "altabird",
+"page": "thin.html",
 "views": [
-"tower"
+"cirque"
 ],
-"rep": 1,
+"rep": 2,
 "limit": 60,
-"x": [
-[
-"ground without look code",
-"window._q=[];const go=m=>{if(m&&m.fragmentShader&&!_q.find(q=>q[0]==m)&&/uniform sampler2D t,d,l0/.test(m.fragmentShader)&&m.fragmentShader.includes('/*C1*/if(fine')){_q.push([m,m.fragmentShader]);m.fragmentShader=m.fragmentShader.replace(/\\/\\*C1\\*\\/if\\(fine[^]*?\\/\\*C2\\*\\//,'');m.needsUpdate=true}};scene.traverse(o=>{if(o.isMesh&&!Array.isArray(o.material))go(o.material)});_q.length",
-"_q.forEach(([m,f])=>{m.fragmentShader=f;m.needsUpdate=true})"
-],
-[
-"no trees",
-"window._t=st.t;st.t=0",
-"st.t=_t"
-]
-]
+"x": []
 }
 ]
