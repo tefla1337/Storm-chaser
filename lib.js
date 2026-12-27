@@ -1,6 +1,6 @@
 window.BM=(()=>{const wait=ms=>new Promise(r=>setTimeout(r,ms)),D=s=>window.DBG(s);
  const V={tower:['jackson',[1735,1875],[1905,1735],0,105],corbet:['jackson',[850,1833],[960,1745],0,60],whole:['jackson',[1500,1900],[3900,900],0,700],mid:['jackson',[1735,1875],[2500,1300],0,300]};
- const fly=v=>D(`(()=>{const p=${JSON.stringify(v)};st.v=0;ctl.target.set(p[1][0],hBase(...p[1])+p[3],p[1][1]);cam.position.set(p[2][0],hBase(...p[2])+p[4],p[2][1]);ctl.update();draw();ask()})()`);
+ const fly=v=>D(`(()=>{const p=${JSON.stringify(v)};st.v=0;st.c=4;setLay({});ctl.target.set(p[1][0],hBase(...p[1])+p[3],p[1][1]);cam.position.set(p[2][0],hBase(...p[2])+p[4],p[2][1]);ctl.update();draw();ask()})()`);
  const info=()=>D(`(()=>{const g=R3.getContext(),x=g.getExtension('WEBGL_debug_renderer_info');return [x&&g.getParameter(x.UNMASKED_RENDERER_WEBGL),R3.domElement.width+'x'+R3.domElement.height,'aa'+g.getParameter(g.SAMPLES),'tq'+!!g.getExtension('EXT_disjoint_timer_query_webgl2'),'units'+g.getParameter(g.MAX_TEXTURE_IMAGE_UNITS)].join(' ')})()`);
  // wait until the squares are all in: nothing new for 3 s
  const load=async(max=60000)=>{const t=performance.now();let s0='',t0=t;while(performance.now()-t<max){await wait(200);D('ask()');const s=D(`[FINE.n,FINE.fine,FINE.cl.filter(F=>F.cshow).length].join()`);if(s!=s0){s0=s;t0=performance.now()}else if(performance.now()-t0>4000&&!s.startsWith('0,'))break}return s0+' in '+((performance.now()-t)/1000).toFixed(1)+'s'};
