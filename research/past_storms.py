@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
-"""Which past storms looked like this one 4 to 7 days ahead, and what did they bring? Rules: research/PLAN.md section 60. No number of ours comes from here.
+"""Which past storms looked like this one 4 to 7 days ahead, and what did they bring? Rules: research/PLAN.md section 60; Jackson's smaller storms and Colorado, section 62. No number of ours comes from here.
 
 Usage (RUNS holds what `pull` saved; DATA is a checkout of research-data):
     past_storms.py pull   RUNS WINTER...            five members of the American ensemble, 00z every other day, winters named by the year they start
     past_storms.py counts RUNS DATA                 how many storms and matches there are, forecasts only: no report is opened
     past_storms.py tries  RUNS DATA                 what the test can see, on made-up reports
     past_storms.py score  RUNS DATA --reviewed      the one read
+    past_storms.py more   RUNS DATA --reviewed      section 62's one read (without --reviewed: how many storms there are)
     past_storms.py pack   RUNS OUT.npz              every saved run in one file, as research-data keeps it (past-storms/runs.npz); RUNS may be a folder that holds that file
-    past_storms.py like   RUNS DATA YYYY-MM-DD OUT.json      the closest past storms for the run of that date (pulled if missing), with what they brought
+    past_storms.py like   RUNS DATA YYYY-MM-DD OUT.json [PLACE,...]   the closest past storms for the run of that date (pulled if missing), with what they brought
 
 A run of date r covers the four report mornings r+4 to r+7. Tests: pipeline/test_past_storms.py. Needs numpy; pull needs pygrib and requests.
 """
@@ -24,6 +25,7 @@ from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 import numpy as np
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import colorado_days as colorado  # noqa: E402
 import storm_ski as ski  # noqa: E402
 
 D1 = dt.timedelta(1)
@@ -172,12 +174,12 @@ def pack(runs, out):
 
 
 @functools.lru_cache(None)
-def load(runs):
+def load(runs, places=PLACES):
     """{place: {run date: look}}, this winter's left out."""
-    out = {p: {} for p in PLACES}
+    out = {p: {} for p in places}
     for d, x in saved(runs):
         if ski.winter(d) < 2026:
-            for p in PLACES:
+            for p in places:
                 out[p][d] = look(x, p)
     return out
 
@@ -215,8 +217,8 @@ def closest(looks, a, skip, ok=None, use=LOOKS, n=NEAR):
 def came(data, looks):
     """{place: {run date: (snow on its four mornings, or None with one unknown; which of them were good ski days, the same; section 34's checks of each)}}"""
     out = {}
-    for p in PLACES:
-        a, q = ski.Place(data / "storm-ski", p), {}
+    for p in looks:
+        a, q = colorado.Mountain(data, p) if p in colorado.GAUGE else ski.Place(data / "storm-ski", p), {}
         for d in looks[p]:
             D = [d + n * D1 for n in range(4, 8)]
             s, c = [a.snow.get(x) for x in D], [a.day(x) for x in D]
@@ -233,6 +235,11 @@ def fair_crps(m, y):
     return float(np.abs(m - y).mean() - np.abs(m[:, None] - m[None]).sum() / (2 * n * (n - 1)))
 
 
+def plain_crps(m, y):
+    m = np.asarray(m, float)
+    return float(np.abs(m - y).mean() - np.abs(m[:, None] - m[None]).mean() / 2)
+
+
 def fair_square(m, y):
     m = np.asarray(m, float)
     return float((m.mean() - y) ** 2 - m.var(ddof=1) / len(m))
@@ -247,9 +254,9 @@ def by_winter(d, w, seed=20261227, n=10000, q=97.5):
     return float(np.mean(d)), float(np.percentile(b, (100 - q) / 2)), float(np.percentile(b, 100 - (100 - q) / 2))
 
 
-def matched(looks, ok, use=LOOKS, n=NEAR):
-    """[(run date, the storms that size, the matches)] of every past run that showed a storm, among the runs in ok."""
-    return [(d, *closest(looks, looks[d], ski.winter(d), ok, use, n)[:2]) for d in sorted(ok) if looks[d]["size"] >= STORMY]
+def matched(looks, ok, use=LOOKS, n=NEAR, sizes=(STORMY, np.inf)):
+    """[(run date, the storms that size, the matches)] of every past run that showed a storm of `sizes` (from, to under), among the runs in ok."""
+    return [(d, *closest(looks, looks[d], ski.winter(d), ok, use, n)[:2]) for d in sorted(ok) if sizes[0] <= looks[d]["size"] < sizes[1]]
 
 
 def grade(looks, truth, score, use=LOOKS, n=NEAR, found=None):
@@ -339,6 +346,48 @@ def score(runs, data):
               f"Middle half's width: {np.mean([np.subtract(*np.percentile(m, (75, 25))) for _, _, m in q]):.1f} and {np.mean([np.subtract(*np.percentile(s, (75, 25))) for _, s, _ in q]):.1f}.")
 
 
+TESTED = ((("CLN",), (STORMY, np.inf)), (tuple(colorado.GAUGE), (4, np.inf)))          # where the test said the look helps with the skiing: places, model inches from and to; Colorado's three as one, never one alone
+MORE = {"Jackson, 4 to 8 model inches": (("JHRV",), (4, STORMY)), "Colorado, 4 model inches or more": (tuple(colorado.GAUGE), (4, np.inf))}
+GROUPS = ((0, 1), (1, 2), (2, 9))
+
+
+def more(runs, data, reviewed):
+    """Section 62: two readings for Jackson's smaller storms, two for the three Colorado mountains taken together."""
+    L = load(runs, ("JHRV", *colorado.GAUGE))
+    if not reviewed:
+        for name, (places, sizes) in MORE.items():
+            for p in places:
+                S, k = [d for d in L[p] if sizes[0] <= L[p][d]["size"] < sizes[1]], []
+                for d in S:
+                    if not k or (d - k[-1]).days >= APART:
+                        k.append(d)
+                n = [len(same_size(L[p], L[p][d], ski.winter(d))) for d in S]
+                print(f"{name}, {p}: {len(S)} runs, {len(k)} with no morning shared; past storms of the same size: middle {np.median(n):.0f}, {min(n)} to {max(n)}")
+        return
+    C = came(data, L)
+    T = {p: {k: {d: None if v[i] is None else float(sum(v[i])) for d, v in C[p].items()} for i, k in enumerate(("snow", "good"))} for p in L}
+    for name, (places, sizes) in MORE.items():
+        print(f"\n## {name}\n{HEAD}")
+        rows = []
+        for k, f, what in (("snow", fair_crps, "Snow, inches"), ("good", fair_square, "Good ski days")):
+            found = {p: matched(L[p], {d for d, y in T[p][k].items() if y is not None}, sizes=sizes) for p in places}
+            g = {p: grade(L[p], T[p][k], f, found=found[p]) for p in places}
+            print(line(what, sum(g.values(), [])))
+            rows += [line(f"{what}, {p}", g[p]) for p in places if len(places) > 1]
+            raw = [(abs(np.array([T[p][k][x] for x in near]) - T[p][k][d]).mean(), abs(np.array([T[p][k][x] for x in pool]) - T[p][k][d]).mean(), np.mean([T[p][k][x] for x in near]), np.mean([T[p][k][x] for x in pool]), T[p][k][d])
+                   for p in places for d, pool, near in found[p]]
+            a, b, m, z, y = np.array(raw).T
+            if k == "snow":
+                w = [np.mean([plain_crps([T[p][k][x] for x in q[i]], T[p][k][d]) for p in places for d, *q in found[p]]) for i in (1, 0)]
+                rows.append(f"\nSnow without the correction: matches {w[0]:.2f}, storms that size {w[1]:.2f}. The storms brought {y.mean():.1f}\" on average.")
+            if k == "good":
+                rows.append(f"\nSquared miss of the plain average, no correction: matches {np.mean((m - y) ** 2):.2f}, storms that size {np.mean((z - y) ** 2):.2f}.\n\n| The ten averaged | Runs | Two or more good days came | Of the storms that size |\n|---|---|---|---|")
+                for lo, hi in GROUPS:
+                    q = [(T[p][k][d] >= 2, np.mean([T[p][k][x] >= 2 for x in pool])) for p in places for d, pool, near in found[p] if lo <= np.mean([T[p][k][x] for x in near]) < hi]
+                    rows.append(f"| {lo} to under {hi} | {len(q)} | " + (f"{np.mean([v[0] for v in q]):.0%} | {np.mean([v[1] for v in q]):.0%} |" if q else "- | - |"))
+        print("\nBeside it, no reading\n" + HEAD + "\n" + "\n".join(rows))
+
+
 def together(q):
     """[(run date, in how many sets, its average place in the line)] from the matches of several sets, most often first. Runs of one storm count as one, under the one that came up most."""
     n, place = collections.Counter(d for near, _ in q for d in near), collections.defaultdict(list)
@@ -353,9 +402,9 @@ def together(q):
     return sorted(votes, key=lambda v: (-v[1], v[2]))
 
 
-def like(runs, data, day, out):
+def like(runs, data, day, out, places=PLACES):
     """Today's model has thirty members besides the last, and which five one takes matters: six sets of five, each matched the way the test did it."""
-    L, maps, sets = load(runs), {d: x["z"] for d, x in saved(runs)}, []
+    L, maps, sets = load(runs, tuple(places)), {d: x["z"] for d, x in saved(runs)}, []
     for g, m in enumerate([MEMBERS] + [tuple(f"p{i:02d}" for i in range(k, k + 5)) for k in range(5, 30, 5)]):
         live = runs.parent / "live" / str(g)
         live.mkdir(exist_ok=True, parents=True)
@@ -371,7 +420,7 @@ def like(runs, data, day, out):
 
     def plain(v):
         return None if v is None or isinstance(v, float) and np.isnan(v) else v if isinstance(v, bool) else round(float(v), 1)
-    for p in PLACES:
+    for p in places:
         ok, a, q, about = {d for d, v in C[p].items() if v[0] is not None}, look(x, p), [], []
         good = lambda D: [sum(C[p][d][1]) for d in D if C[p][d][1] is not None]          # noqa: E731, B023
         for one in sets:
@@ -386,14 +435,14 @@ def like(runs, data, day, out):
             rows.append({"run": str(d), "sets": n, "mornings": [str(d + k * D1) for k in range(4, 8)], "snow": snow, "line": round(r, 2), "look": show(L[p][d]), "map": np.round(maps[d] / 10, 1).tolist(),
                          "days": [None if v is None else {k: plain(w) for k, w in v.items()} for v in c]})
         pool = same_size(L[p], a, ski.winter(day), ok) if a["size"] > 0 else []
-        res["places"][p] = {"tested": p == "CLN" and a["size"] >= STORMY, "look": show(a), "sets": about, "matches": rows,
+        res["places"][p] = {"tested": any(p in q and lo <= a["size"] < hi for q, (lo, hi) in TESTED), "look": show(a), "sets": about, "matches": rows,
                             "same_size": [{"first": str(d + 4 * D1), "total": round(sum(C[p][d][0]), 1), "good": None if C[p][d][1] is None else sum(C[p][d][1])} for d in pool]}
     out.write_text(json.dumps(res))
 
 
 if __name__ == "__main__":
     a = sys.argv[1:]
-    if len(a) < 3 or a[0] not in ("pull", "counts", "tries", "score", "like", "pack") or a[0] == "score" and a[-1] != "--reviewed" or a[0] == "like" and len(a) != 5:
+    if len(a) < 3 or a[0] not in ("pull", "counts", "tries", "score", "more", "like", "pack") or a[0] == "score" and a[-1] != "--reviewed" or a[0] == "like" and len(a) not in (5, 6):
         sys.exit(__doc__)
     r = pathlib.Path(a[1])
     r.mkdir(parents=True, exist_ok=True)
@@ -405,5 +454,7 @@ if __name__ == "__main__":
         {"counts": counts, "tries": tries}[a[0]](r)
     elif a[0] == "score":
         score(r, pathlib.Path(a[2]))
+    elif a[0] == "more":
+        more(r, pathlib.Path(a[2]), a[-1] == "--reviewed")
     else:
-        like(r, pathlib.Path(a[2]), dt.date.fromisoformat(a[3]), pathlib.Path(a[4]))
+        like(r, pathlib.Path(a[2]), dt.date.fromisoformat(a[3]), pathlib.Path(a[4]), *([a[5].split(",")] if a[5:] else []))
