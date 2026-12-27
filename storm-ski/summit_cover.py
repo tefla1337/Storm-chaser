@@ -1,11 +1,15 @@
-"""Which summit stations could show the wind on Colorado's fresh days (after PLAN section 64). Counts and the wind alone: it reads WHICH days have a rating, never the rating.
+"""Which summit stations could show the wind on Colorado's fresh days (after PLAN section 64). Counts and the wind alone (they read WHICH days have a rating, never the rating), but for `look`.
 
   python3 summit_cover.py pull  WORK                     Iowa State's airport stations: 0CO (Mines Peak above Berthoud Pass, 12,480 ft), CCU (Copper's top, 12,030 ft); two minutes, 15 MB
   python3 summit_cover.py count REPO DATA WORK           days each covers (5 of the 8 hours from 16Z), the wind it had, and what the avalanche center's stations fill since 2019-20
   python3 summit_cover.py words REPO DATA REPORTS        fresh days with words within 40 km but none within 25 (REPORTS: pull_colorado_words.py's folder)
+  python3 summit_cover.py days  REPO DATA WORK           each fresh day's measured wind, DATA/storm-ski/summit_wind_days.csv: mean of the hourly means from 5 pm the day before to 5 pm (00Z to 00Z), 15 of 24 hours or more
+  python3 summit_cover.py tries REPO DATA                what the look can see, on invented ratings
+  python3 summit_cover.py look  REPO DATA --ruled        PLAN section 64, "One look at measured wind": the winds beside the days already rated
   python3 summit_cover.py madis WORK                     which high stations NOAA's archive had at 18Z on Jan 15 and Mar 2, 2011 to 2019 (350 MB; needs scipy)
 """
 import collections
+import concurrent.futures as cf
 import csv
 import datetime as dt
 import gzip
@@ -85,6 +89,105 @@ def count(repo, data, work):
             print(f"   {u} has {len(got)} of those {len(late)}" + (f", middle {st.median(got):.0f} kt" if got else ""))
 
 
+def days_wind(repo, data, work):
+    c, days, _, _ = fresh(repo, data)
+    rows = []
+
+    def caic(u, t):
+        x = json.loads(fetch(CAIC.format(s=u, a=t - H / 60, b=t + 24 * H - H / 60)) or "[]")
+        v = {y["measured_at"][:13]: y["wind_speed_avg"]["value"] / 1.151 for y in (x.get("data", []) if isinstance(x, dict) else x) if y["wind_speed_avg"]["value"] is not None}
+        return list(v.values())
+    for s, (p, near) in PAIR.items():
+        hour, D = collections.defaultdict(list), [d for q, d in days if q == p]
+        for f in sorted(work.glob(f"{s}-20*.csv")):
+            for r in csv.DictReader(open(f)):
+                if r["sknt"]:
+                    hour[dt.datetime.fromisoformat(r["valid"]).replace(minute=0)].append(float(r["sknt"]))
+        start = {d: dt.datetime.combine(d, dt.time(0)) for d in D}
+        got = {(s, d): [st.mean(hour[t + i * H]) for i in range(24) if t + i * H in hour] for d, t in start.items()}
+        u, late = near[-1], [d for d in D if c.ski.winter(d) >= 2019]          # CABP8 for Copper: CABP6 has long runs of zeros
+        with cf.ThreadPoolExecutor(4) as pool:
+            got.update({(u, d): v for d, v in zip(late, pool.map(lambda d: caic(u, start[d]), late))})
+        rows += [[p, d, k, round(st.mean(v), 1), len(v)] for (k, d), v in got.items() if len(v) >= 15]
+    with open(data / "storm-ski/summit_wind_days.csv", "w", newline="") as f:
+        csv.writer(f).writerows([["place", "day", "station", "kt", "hours"], *sorted(rows, key=str)])
+    print(collections.Counter((r[0], r[2]) for r in rows))
+
+
+def calm(data, share=.2):
+    """{(place, day): (is it outside its station's windiest fifth of fresh days, rank 0 to 1 among them, station)}: the airport station's where it read, else the avalanche center's."""
+    import numpy as np
+    by = collections.defaultdict(dict)
+    with open(data / "storm-ski/summit_wind_days.csv") as f:
+        for r in csv.DictReader(f):
+            by[r["station"], r["place"]][dt.date.fromisoformat(r["day"])] = float(r["kt"])
+    out, line = {}, {}
+    for (s, p), x in sorted(by.items(), key=lambda k: k[0][0] in PAIR):          # the airport station's last, so that it stays
+        v = np.array(list(x.values()))
+        line[s] = float(np.quantile(v, 1 - share))
+        out.update({(p, d): (k < line[s], float((v < k).mean() + (v == k).mean() / 2), s) for d, k in x.items()})
+    return out, line
+
+
+def rated_days(repo, data):
+    import numpy as np
+    c, _, at, _ = fresh(repo, data)
+    with open(data / "storm-ski/colorado_words_key.csv") as f:
+        key = {r["id"]: (r["place"], dt.date.fromisoformat(r["day"])) for r in csv.DictReader(f)}
+    wind, line = calm(data)
+    with open(data / "storm-ski/colorado_ratings.csv") as f:
+        rows = [(*key[r["id"]], float(r["rating"])) for r in csv.DictReader(f) if r["rating"] not in ("", "-") and key[r["id"]] in wind]
+    q = [at[p].day(d) for p, d, _ in rows]
+    return c, np.array([r[0] for r in rows]), np.array([c.ski.winter(r[1]) for r in rows]), np.array([r[2] for r in rows]), [wind[r[:2]] for r in rows], q, line
+
+
+def verdict(share, low):
+    """The rule of the look: does wind tell something?"""
+    return "Wind tells something" if share >= .6 and low > .5 else "Nothing to go on"
+
+
+def tries(repo, data, k=300):
+    import numpy as np
+    c, place, winter, _, wind, _, line = rated_days(repo, data)
+    ok, g = np.array([w[0] for w in wind]), np.random.default_rng(642)
+    print("lines, kt: " + ", ".join(f"{s} {v:.0f}" for s, v in line.items()) + f"; rated days with a wind {len(ok)}: " + ", ".join(f"{c.GAUGE[p][1]} {(place == p).sum()}, windy {(~ok[place == p]).sum()}" for p in sorted(set(place))))
+    for lift in (0, .4, .7, 1., 1.4):
+        got, truth = collections.Counter(), []
+        for _ in range(k):
+            r = c.above(place, ok, np.clip(np.round(3 + lift * (ok - .5) + g.normal(0, 1, len(ok))), 1, 5), winter, g, 200)
+            truth.append(r[0])
+            got[verdict(*r[:2])] += 1
+        print(f"calm days ride {lift} points better (win {np.mean(truth):.0%} of pairs): tells something in {got['Wind tells something'] / k:.0%}")
+
+
+def look(repo, data, ruled):
+    import numpy as np
+    assert str(ruled) == "--ruled"
+    c, place, winter, score, wind, q, line = rated_days(repo, data)
+    ok, rank, g = np.array([w[0] for w in wind]), np.array([w[1] for w in wind]), np.random.default_rng(643)
+
+    def say(name, k, i=slice(None)):
+        a, lo, hi = c.above(place[i], k[i], score[i], winter[i], g)
+        print(f"{name}: {a:.0%} (90% {lo:.0%} to {hi:.0%}), {k[i].sum()} against {(~k[i]).sum()}")
+        return a, lo
+    print("lines, kt: " + ", ".join(f"{s} {v:.0f}" for s, v in line.items()))
+    word = verdict(*say("calm days rated above windy ones", ok))
+    print(f"   **{word}**")
+    old = np.array([x["good"] for x in q])
+    rest = np.array([x["Light"] and x["Stays cold"] for x in q])
+    if word == "Wind tells something":
+        say("2. good ski day, 700 mb wind, these days", old)
+        say("2. good ski day, measured wind, these days", rest & ok)
+    print("beside it, no reading")
+    for p in sorted(set(place)):
+        say(f"   {c.GAUGE[p][1]}", ok, place == p)
+    a = rank < np.median(rank)
+    say("   calmer half against windier half", a)
+    for lo, hi in ((0, .2), (.2, .4), (.4, .6), (.6, .8), (.8, 1.01)):
+        i = (rank >= lo) & (rank < hi)
+        print(f"   wind rank {lo:.1f} to {min(hi, 1):.1f}: {i.sum()} days, average rating {score[i].mean():.2f}, 1 to 5 {[int((score[i] == s).sum()) for s in range(1, 6)]}")
+
+
 def words(repo, data, reports):
     c, days, _, _ = fresh(repo, data)
 
@@ -118,4 +221,4 @@ def madis(work):
 
 
 if __name__ == "__main__":
-    {"pull": pull, "count": count, "words": words, "madis": madis}[sys.argv[1]](*map(pathlib.Path, sys.argv[2:]))
+    {"pull": pull, "count": count, "words": words, "madis": madis, "days": days_wind, "tries": tries, "look": look}[sys.argv[1]](*map(pathlib.Path, sys.argv[2:]))
