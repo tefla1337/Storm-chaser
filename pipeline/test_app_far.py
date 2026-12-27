@@ -204,6 +204,13 @@ def test_alta_and_jackson_from_the_chart():
                     m[52:] = [v + 300 for v in m[52:]]                                                             # 30" more on the 13th, in the late part of both words
         put(x)
         assert all([(w["lean"], w["leans"].split("toward ")[1]) for w in af.words(*af.chart(site, NOW))[c].values()] == [("late", "January 5 to 7."), ("late", "January 6 and 7.")] for c in ar.PLACES)
+        x, fell = radar(1), np.zeros(61)
+        fell[[46, 47, 50, 51, 58, 59]] = 1, 2, 4, 8, 16, 32                                                         # the last and first six hours either side of the 11th, the 12th and the 14th morning's end
+        for by in x["runs"].values():
+            by[RUN_ID] = {c: [fell.cumsum().tolist()] for c in ar.PLACES}
+        put(x)
+        got = af.chart(site, NOW)[1]["American"]["CLN"]
+        assert {m: round(v * 10 * ar.WATER["CLN"]["American"]) for m, v in got.items()} == {"10": 31, "11": 31, "12": 30, "13": 24}
         twice = radar(1)
         for c in ar.PLACES:                                                                                         # another water factor moves the inches, not the word
             twice["raised"] = twice["raised"] | {c: {n: 2 * v for n, v in ar.WATER[c].items()}}
