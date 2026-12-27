@@ -142,7 +142,7 @@ Same-day revisions (Dec 22 2026). Fixed before any such row could be graded; no 
     row made before the day's posts and reports.
 
 Standing forecast (Dec 23 2026; DECISIONS.md Dec 23: the app's words, numbers and calls are written each morning and afternoon; from Dec 26 three times a
-day: overnight about 5 am MT, morning about 10 am, afternoon about 5 pm). Which of our snow numbers is graded once there is more than one update a day. Off: STANDING_START is None, and nothing here changes a number until it is set. Written, shortened and
+day: overnight about 5 am MT, morning about 10 am, afternoon about 2 pm; short ones between: "Short updates"). Which of our snow numbers is graded once there is more than one update a day. Off: STANDING_START is None, and nothing here changes a number until it is set. Written, shortened and
 revised after review, all before any real row was scored under it. It replaces the evening edition (PR 164), which was never turned on.
   The rule: take a site's report mornings in order. For each one no graded row covers yet, grade the newest row that starts on it and was logged by
     7:00 pm MT the evening before. A graded row covers all its mornings.
@@ -158,7 +158,7 @@ revised after review, all before any real row was scored under it. It replaces t
     - It is the newest number, not the best row: one with half a range replaces the row before it, and is then listed, not counted.
     - A snow row's mornings are snow_from..snow_to. Water: the same rule and cutoff, on rows with all three water numbers. Single-morning rows
       (system-day): the same rule among themselves. Blind rows count as before.
-    - Why 7:00 pm (Claude's choice, for Aybars to accept before the start is set): the afternoon update logs about 5 pm, 6 in daylight time, and may run late. About 14 of the
+    - Why 7:00 pm (Claude's choice, for Aybars to accept before the start is set): the afternoon update logs about 2 pm, the last short one before it about 6:30, an hour later in daylight time, and may run late. About 14 of the
       24 h behind a 5 am report are over by then.
   Logging: `writer` is <model>/<run>@HH:MM, run = am (overnight), mid (morning), pm (afternoon) or chat, HH:MM the MT clock from `date`, taken once, before save_update.py runs. No time is
     read as 23:59 of the issue day, never earlier than it was; file order breaks ties.
@@ -168,8 +168,8 @@ revised after review, all before any real row was scored under it. It replaces t
       it doesn't, the graded row is flagged on the scorecard, and stays graded.
     - In live/forecasts.csv an am, mid or pm row dated before the start, or any 5am row (that check gives no snow numbers), is a slip: listed, not scored.
   Did the second update help? The day's first (overnight) number against the graded one, only where the overnight and the afternoon update ran on time the day
-    before: am by 7:00 am, pm by 7:00 pm. An update ran when it logged a row or, having moved nothing, saved words of that day (am 4 to 9 am, mid 9 am to 4 pm, pm
-    from 4 pm; an early check saves the evening's words, so words of the day before, and is never one). Storms where one was late or missing are counted
+    before: am by 7:00 am, pm by 3:30 pm. An update ran when it logged a row or, having moved nothing, saved words of that day (am 4 to 9 am, mid 9 am to 1:15 pm, pm
+    from 1:15 pm; an early check saves the evening's words, so words of the day before, and is never one). Storms where one was late or missing are counted
     apart, and so are those with no fair pair: new, given other mornings, or changed by a chat.
     A morning (mid) row is a standing number like any other: it replaces the overnight one and is graded unless the afternoon replaces it. It is not in this
     pair: where it is the graded one, the storm has no fair pair.
@@ -195,8 +195,8 @@ revised after review, all before any real row was scored under it. It replaces t
     when it ran ("Early check, before this call"). So it logs a `call` row every time it runs.
     Whether that cutoff should be 7:00 pm too is open for Aybars.
   Missed update: check_freshness.py and the page's note read the date in live/overview.md's "## Overall" heading. The overnight one is due by 7 am MT, the
-    morning one ("(date, morning)") by 1 pm, the afternoon one ("(date, afternoon)") by 8 pm. The scorecard lists each one missed, or later than 7:00 am,
-    11:30 am or 7:00 pm.
+    morning one ("(date, morning)") by 1 pm, the afternoon one ("(date, afternoon)") by 4 pm (8 pm before PM_EARLY_FROM). The scorecard lists each one missed, or later than 7:00 am,
+    11:30 am or 3:30 pm.
 
 What is left of a storm (Dec 26 2026). While a storm falls and mornings of its call are left, the morning and afternoon updates log an ordinary system row for those alone
 (the overnight one has no reports yet, so yesterday's row stands):
@@ -209,6 +209,17 @@ place of the call made before the storm:
   - Standing forecast: it shares its mornings with the graded call, so it is listed as that and not graded. The mornings a storm gained still need a row of
     their own. Only where the call was logged after its cutoff, and so has no grade, is the later row graded, on its own mornings.
   - Rows issued before STANDING_START also count one by one under "every row", the call and each later row on its own mornings, as they always have.
+
+Short updates (Dec 26 2026; Aybars: DECISIONS.md, "seven app updates a day"; pipeline/SCAN-SHORT.md). Four a day, about 12:20, 4:35, 6:20 and 11:30 pm MT, each on one new
+run. Fixed before any such row existed. `writer` ends /short@HH:MM, before the start and from it: with four a day, the clock says which.
+  - Until the start: a short row counts only where that day has no other row of ours for the site and source that shares a morning with it (counted_rows(), not_counted()).
+    So wherever a main update logged that day, the row that counts is the one it was without short updates; on a day none did, the short one counts. It can still be a storm's final call and be a pair's last revision, as an afternoon's can: those take the
+    latest row.
+  - From the start it is a standing number like any other: the newest row logged by 7:00 pm, so the ones of 12:20, 4:35 and 6:20 can be graded, and that of 11:30 pm counts for
+    mornings from the day after next on. "Did the second update help?" has no fair pair where a short update's row is the graded one, and "Moved away from NBM" leaves them out.
+  - Logged from NIGHT (9 pm) on, one never counts for the next day: too_late(). Of the 24 h behind that report most are over, and he has decided. Its snow row is listed, not scored; its call
+    still holds the window's later days, but for the next day the call before it stays the graded one, the one the early check reads, and the pick that stood overnight.
+  - It is no update that can be missed: no hour in UPDATE_DUE, and its saved file never says that an update of SLOTS ran.
 
 Moved away from NBM (Aybars, Dec 22 2026: DECISIONS.md; fixed before any real row was split by it). Does moving our most
 likely off the NBM's land closer to the report? Snow only.
@@ -1066,9 +1077,12 @@ SERIES = {GRADED: (1, dt.time(19)), "7 am": (1, dt.time(7)),                    
 STANDING_PAIRS = 20                      # no error is printed under it
 STANDING_LIST = 20                       # lines of one kind on the scorecard; standing_rows.csv has them all
 NBM_MAX_AGE_H = 12                       # an NBM fetched longer before the cutoff is no baseline: the lane was down
-UPDATE_HOURS = {"am": (dt.time(4), dt.time(9)), "mid": (dt.time(9), dt.time(16)), "pm": (dt.time(16), dt.time.max)}   # MT
-UPDATE_BY = {"am": dt.time(7), "mid": dt.time(11, 30), "pm": dt.time(19)}                  # later than this is late
-UPDATE_DUE = {"am": 7, "mid": 13, "pm": 20}   # MT hour by which that day's update must be in (missed-run alert; app.js oldWords)
+UPDATE_HOURS = {"am": (dt.time(4), dt.time(9)), "mid": (dt.time(9), dt.time(13, 15)), "pm": (dt.time(13, 15), dt.time.max)}   # MT
+UPDATE_BY = {"am": dt.time(7), "mid": dt.time(11, 30), "pm": dt.time(15, 30)}              # later than this is late
+UPDATE_DUE = {"am": 7, "mid": 13, "pm": 16}   # MT hour by which that day's update must be in (missed-run alert; app.js oldWords). A short update has none
+PM_EARLY_FROM, PM_DUE_BEFORE = dt.date(2026, 12, 28), 20      # the first day the afternoon update is asked for by 4 pm; before it, while it ran about 4:35 pm, by 8 pm (app.js too)
+SHORT = "short"                          # writer run of a short update (SCAN-SHORT.md; header, "Short updates")
+NIGHT = dt.time(21)                      # MT; from here a short update's row or call never counts for the next day (header, "Short updates")
 DLOG_START = dt.date(2026, 12, 21)       # the day PR 97 merged; rows issued earlier are not counted
 DLOG_CALLS = ("GO", "WATCH", "SKIP")
 PICK_FROM = dt.date(2026, 12, 24)        # mornings from here count (header, "The morning pick"); earlier ones are only printed
@@ -1114,8 +1128,22 @@ def run_of(r):
     return (r.get("writer") or "").strip().rpartition("/")[2].partition("@")[0]
 
 
+def clock(t):
+    """A time as the page writes it: "4:41 pm"."""
+    return t.strftime("%I:%M %p").lstrip("0").lower()
+
+
+def short_slot(t, day):
+    """A short update's place among the day's, as text: that of the update before it, then its clock ("mid+12:41", "pm+16:52"), so sorted text is in order of time.
+    The update before it goes by standard time: the runs come an hour later on the clock in daylight time."""
+    at = dt.datetime.combine(dt.date.fromisoformat(str(day)), t, MT)
+    return max((u for u, (first, _) in UPDATE_HOURS.items() if (at - at.dst()).time() >= first), default="") + f"+{t:%H:%M}"
+
+
 def slot(r):
-    """Which of the day's updates logged a row: "am", "mid" or "pm" (SLOTS), before the start or from it. Any other run's row (a chat's) counts as "am"."""
+    """Which of the day's updates logged a row: "am", "mid" or "pm" (SLOTS), before the start or from it; short_slot() for a short one. Any other run's row (a chat's) counts as "am"."""
+    if run_of(r) == SHORT:
+        return short_slot(logged_time(r) or dt.time(23, 59), r["issued"].strip())
     return {"morning": "mid", "mid": "mid", "afternoon": "pm", "pm": "pm"}.get(run_of(r), "am")
 
 
@@ -1146,13 +1174,31 @@ def update_written(text):
 def update_due(now):
     """(day ISO, slot) of the newest update that should be in by now (UPDATE_DUE)."""
     t = now.astimezone(MT)
-    late = [u for u, h in UPDATE_DUE.items() if t.hour >= h]
+    late = [u for u, h in UPDATE_DUE.items() if t.hour >= (PM_DUE_BEFORE if u == "pm" and t.date() < PM_EARLY_FROM else h)]
     return (t.date().isoformat(), late[-1]) if late else ((t.date() - dt.timedelta(1)).isoformat(), "pm")
 
 
+def too_late(run, issued, t, first):
+    """True for a short update's number or call logged from NIGHT on whose first day is the next one (header, "Short updates")."""
+    return run == SHORT and t >= NIGHT and first <= issued + dt.timedelta(1)
+
+
+def late_row(r):
+    """too_late() for a row of live/forecasts.csv, by its first report morning."""
+    try:
+        return run_of(r) == SHORT and too_late(SHORT, d(r["issued"]), logged_time(r) or dt.time(23, 59), snow_window(r)[0])
+    except (KeyError, ValueError):
+        return False
+
+
+def late_call(c, day):
+    """too_late() for a read decision row (dlog_row) and one of its ski days."""
+    return too_late(run_of(c), c["issued"], c["at"].astimezone(MT).time(), day)
+
+
 def split_slips(rows):
-    """(rows to score, slips) of live/forecasts.csv: an update's row dated before the start, or any 5am row (header, "Logging")."""
-    slip = lambda r: run_of(r) == FIVE_RUN or run_of(r) in UPDATE_RUNS and not in_updates(r.get("issued"))   # noqa: E731
+    """(rows to score, slips) of live/forecasts.csv: an update's row dated before the start, any 5am row (header, "Logging"), or late_row()."""
+    slip = lambda r: run_of(r) == FIVE_RUN or run_of(r) in UPDATE_RUNS and not in_updates(r.get("issued")) or late_row(r)   # noqa: E731
     return [r for r in rows if not slip(r)], [r for r in rows if slip(r)]
 
 
@@ -1204,7 +1250,7 @@ def update_ran(day, run, rows, saved):
     """The MT clock time one of the day's updates (SLOTS) ran, or None (header, "Did the second update help?")."""
     lo, hi = UPDATE_HOURS[run]
     times = [logged_time(r) for r in rows if run_of(r) == run and r["issued"] == day.isoformat() and logged_time(r)]
-    times += [t.time() for t, u in ((t.astimezone(MT), u) for t, u in saved) if t.date() == day and u.get("written") == day.isoformat()]
+    times += [t.time() for t, u in ((t.astimezone(MT), u) for t, u in saved) if t.date() == day and u.get("written") == day.isoformat() and not u.get(SHORT)]
     return min((t for t in times if lo <= t < hi), default=None)
 
 
@@ -1401,11 +1447,12 @@ def call_key(r):
 
 
 def counted_rows(rows, key):
-    """{key(row): index of the row that counts}: the last one a `morning` update logged, else the first (header, "Same-day revisions"). A row whose key is None is left out."""
+    """{key(row): index of the row that counts}: the last one a `morning` update logged, else the first, a `short` one only where there is no other (header,
+    "Same-day revisions"). A row whose key is None is left out."""
     out = {}
     for i, r in enumerate(rows):
         k = key(r)
-        if k is not None and (k not in out or run_of(r) == "morning"):
+        if k is not None and (k not in out or run_of(r) == "morning" or run_of(rows[out[k]]) == SHORT != run_of(r)):
             out[k] = i
     return out
 
@@ -1415,6 +1462,17 @@ def same_day_revisions(rows):
     key = lambda r: call_key(r) if source_of(r) in ("system", "blind", DAY_SOURCE) else None   # noqa: E731
     counted = counted_rows(rows, key)
     return {i: counted[k] for i, k in enumerate(map(key, rows)) if k is not None and counted[k] != i}
+
+
+def not_counted(rows):
+    """The rows of ours that don't count: same_day_revisions(), and a `short` update's row whose window isn't in the day's other rows but shares a morning with one of
+    them for the same site and source (header, "Short updates")."""
+    out, at = set(same_day_revisions(rows)), lambda r: (source_of(r), r["issued"].strip(), r["site"].strip())   # noqa: E731
+    held = {}
+    for i, r in enumerate(rows):
+        if source_of(r) in ("system", "blind", DAY_SOURCE) and run_of(r) != SHORT and not unreadable(r):
+            held.setdefault(at(r), []).append(snow_window(r)[:2])
+    return out | {i for i, r in enumerate(rows) if run_of(r) == SHORT and not unreadable(r) and any(share_morning(snow_window(r)[:2], w) for w in held.get(at(r), []))}
 
 
 def load_obs(obs_dir):
@@ -1784,7 +1842,7 @@ def score_snow(rows, main_dir, obs_dir, flow_dir, now, water_by_i, tag=""):
     upgrade_header(ledger_p, SNOW_LEDGER)
     latest = {snow_entry_key(e): e for e in read_ledger(ledger_p)}
     new_entries, scored, waiting, unscorable, windows = [], [], [], [], []
-    revs = same_day_revisions(rows)
+    revs, extra = same_day_revisions(rows), not_counted(rows)
     points = fcst_points(main_dir)
     seen_compare = set()   # expert and model keys already taken (the first row with a key is scored)
     for i, r in enumerate(rows):
@@ -1801,7 +1859,7 @@ def score_snow(rows, main_dir, obs_dir, flow_dir, now, water_by_i, tag=""):
             if compare:
                 unscorable.append((r, "no snow number (snow_ml, snow_lo or snow_hi)"))
             elif any((r.get(k) or "").strip() for k in ("snow_ml", "snow_lo", "snow_hi")):
-                unscorable.append((r, f"{revision_note(i, revs)}no snow score: {not_numbers(r, ('snow_ml',))}"))
+                unscorable.append((r, f"{revision_note(i, extra)}no snow score: {not_numbers(r, ('snow_ml',))}"))
             continue
         first, last, how = snow_window(r)
         key = snow_key(r, first, last)
@@ -1842,7 +1900,7 @@ def score_snow(rows, main_dir, obs_dir, flow_dir, now, water_by_i, tag=""):
                 nb = frozen[key] = {"value": v[0], "snapshot": v[1], "from": mornings[0], "to": mornings[1],
                                     **snapshot_point(flow_dir, v[1], r["site"])}
         if not resort:
-            if i not in revs:
+            if i not in extra:
                 unscorable.append((r, "no primary resort mapped to this site (pipeline/obs.json reports)"))
             continue
         obs, daily, prov, reason = (None, {}, {}, None)
@@ -1882,7 +1940,7 @@ def score_snow(rows, main_dir, obs_dir, flow_dir, now, water_by_i, tag=""):
             latest[key] = prev = entry
             live = False
         if not live:
-            if i in revs:   # the counted row is the one listed
+            if i in extra:   # the counted row is the one listed
                 continue
             if last > today or (today - last).days <= SNOW_GRACE:
                 waiting.append((r, resort, first, last, reason))
@@ -1903,7 +1961,7 @@ def score_snow(rows, main_dir, obs_dir, flow_dir, now, water_by_i, tag=""):
         opw = num(prev.get("obs_pw"))
         pml, plo, phi = num(r.get("pw_ml")), num(r.get("pw_lo")), num(r.get("pw_hi"))
         pw_ranged = (how == "explicit" and opw is not None and None not in (pml, plo, phi) and plo <= phi)
-        pw_counted = pw_ranged and ranged and verified and i not in revs   # never on a snow row that itself doesn't count
+        pw_counted = pw_ranged and ranged and verified and i not in extra   # never on a snow row that itself doesn't count
         pw_hit = (plo <= opw <= phi) if pw_ranged else None
         pw_err = round(pml - opw, 3) if pw_ranged else None
         other = []  # the stakes logged beside the scored one, for the same mornings (shown, never scored)
@@ -1913,7 +1971,7 @@ def score_snow(rows, main_dir, obs_dir, flow_dir, now, water_by_i, tag=""):
                 other.append(f"{slug} {v:g}{' (far apart)' if stakes_apart(o, v) else ''}")
         scored.append({
             **r, "key": key, "resort": resort, "snow_from": first, "snow_to": last, "window": how, "ranged": ranged,
-            "verified": verified, "eligible": eligible, "counted": eligible and i not in revs, "same_day_revision": i in revs,
+            "verified": verified, "eligible": eligible, "counted": eligible and i not in extra, "same_day_revision": i in extra,
             "_i": i, "side": side, "held": held,
             "lead": (first - d(r["issued"])).days, "obs_snow": o, "revision": prev["revision"],
             "provenance": "+".join(sorted(set(json.loads(prev["provenance"] or "{}").values()))),
@@ -2526,7 +2584,7 @@ def day_section(rows, main_dir, obs_dir, flow_dir, now, frozen):
          "Us vs NBM snow (approx.), mean abs err |", "|---|---|---|---|---|---|---|---|---|---|",
          *table,
          f"Waiting: {len(waiting)}; shown, not counted (no verified report): {len(shown)}; same-day revisions, not counted: "
-         f"{len(same_day_revisions(good))}; not scored: {len(bad) + len(unscorable)}."]
+         f"{len(not_counted(good))}; not scored: {len(bad) + len(unscorable)}."]
     L += [f"- not scored: {r.get('issued')} {r.get('site')} {r.get('snow_from')}: {why}" for r, why in bad + unscorable]
     return L + [""]
 
@@ -2673,13 +2731,13 @@ def standing_section(slips, views, rows, day_rows, saved, now):
         out += few([f"- flagged, still graded: {x['issued']} {x['writer']} {x['site']} {span(x)}: {x['flag']}." for x in flagged])
         out += [f"- no time in `writer`, read as 23:59: {r['issued']} {r['site']} {r['start']}..{r['end']} ({r.get('writer') or 'no writer'})."
                 for r in rows if source_of(r) == "system" and in_updates(r["issued"]) and not logged_time(r)]
-    out += [f"- not scored, {'the early check gives no snow number' if run_of(r) == FIVE_RUN else 'an update row dated before the start'}: {r['issued']} {r['site']} {r['start']}..{r['end']} ({r['writer']})." for r in slips]
+    out += [f"- not scored, {'the early check gives no snow number' if run_of(r) == FIVE_RUN else 'a short update after 9 pm: that report was already falling' if late_row(r) else 'an update row dated before the start'}: {r['issued']} {r['site']} {r['start']}..{r['end']} ({r['writer']})." for r in slips]
     return ["", "### Standing forecast (rule: `pipeline/score_forecasts.py` header, \"Standing forecast\")"] + out + [""] if out else []
 
 
 # ---------------------------------------------------------------- method and writer (Dec 17 2026; header)
 METHOD_RE = re.compile(r"m[1-9][0-9]*")
-WRITER_RUNS = ("scan", "morning", "afternoon", "chat", "blind") + UPDATE_RUNS   # SCAN.md "Method version"; the updates': header
+WRITER_RUNS = ("scan", "morning", "afternoon", SHORT, "chat", "blind") + UPDATE_RUNS   # SCAN.md "Method version"; the updates': header
 WRITER_RE = re.compile(r"(?:[a-z]+-[0-9]+(?:\.[0-9]+)*|unknown)/(" + "|".join(WRITER_RUNS) + r")(?:@([01]\d|2[0-3]):[0-5]\d)?")
 VERSION_THIN = 20   # ROADMAP §3's thin line: under it a group prints its count only
 BEFORE = "before versioning"
@@ -4658,7 +4716,7 @@ def dlog_finals(calls, clocks, now):
     def last_for(region, day):
         cut = dlog_cutoff(region, day, clocks)
         cover = [c for c in calls if c["region"] == region and c["from"] <= day <= c["to"]]
-        ok = [c for c in cover if c["at"] < cut and run_of(c) != FIVE_RUN]   # the early check, whatever its clock says: header
+        ok = [c for c in cover if c["at"] < cut and run_of(c) != FIVE_RUN and not late_call(c, day)]   # the early check, whatever its clock says: header
         return max(ok, key=lambda c: (c["at"], c["i"]), default=None), [c for c in cover if c not in ok], cut
 
     for region, day in sorted({(c["region"], c["from"] + dt.timedelta(n)) for c in calls
@@ -4808,7 +4866,8 @@ def score_decisions(main_dir, now):
 
 def overnight(calls, region, day, before):
     """The last call covering the day logged before an instant, /5am rows aside; None if none."""
-    return max((c for c in calls if c["region"] == region and c["from"] <= day <= c["to"] and c["at"] < before and run_of(c) != FIVE_RUN),
+    return max((c for c in calls if c["region"] == region and c["from"] <= day <= c["to"] and c["at"] < before and run_of(c) != FIVE_RUN
+                and not late_call(c, day)),
                key=lambda c: (c["at"], c["i"]), default=None)
 
 
@@ -5160,7 +5219,7 @@ def main():
         latest[e["key"]] = e
     new_entries, points, plumes = [], fcst_points(main_dir), plume_points(main_dir)
 
-    revs = same_day_revisions(rows)   # the other rows of one call: scored, never counted (header, "Same-day revisions")
+    revs, extra = same_day_revisions(rows), not_counted(rows)   # the other rows of one call: scored, never counted (header, "Same-day revisions")
     scored, pending, unscorable, bad_revs = [], 0, [b for b in broken if not is_compare(b[0])], []
     for i, r in enumerate(rows):
         if is_compare(r):   # snow only: no water ledger, frozen NBM water or water score (header)
@@ -5170,7 +5229,7 @@ def main():
             continue
         no_water = not_numbers(r, ("water_ml", "water_lo", "water_hi"))
         if no_water:   # no water score; its snow is scored below as usual (header, "Rows that can't be read")
-            (bad_revs if i in revs else unscorable).append((r, f"{revision_note(i, revs)}no water score: {no_water}"))
+            (bad_revs if i in extra else unscorable).append((r, f"{revision_note(i, extra)}no water score: {no_water}"))
             continue
         key = key_of(r)
         rec = issue_record(main_dir, r["issued"])
@@ -5199,7 +5258,7 @@ def main():
             new_entries.append(entry)
             latest[key] = prev = entry
         if prev is None:
-            if i in revs:   # the counted row is the one listed
+            if i in extra:   # the counted row is the one listed
                 continue
             if last_day is None or end > last_day:
                 pending += 1
@@ -5215,7 +5274,7 @@ def main():
         if method == "matched" and (not prev.get("nbm_snapshot") or prev["nbm_snapshot"] != issued_snapshot(rec)):
             method = "unverified"
         scored.append({
-            **r, "_i": i, "same_day_revision": i in revs,
+            **r, "_i": i, "same_day_revision": i in extra,
             "lead": (start - d(r["issued"])).days, "obs_water": o, "revision": prev["revision"],
             "hit": lo <= o <= hi, "err": round(ml - o, 2), "width": round(hi - lo, 2),
             "iscore": round(interval_score(lo, hi, o), 2),
@@ -5324,7 +5383,7 @@ def main():
         except Exception as e:
             print(f"standing forecast section failed: {e!r}")
     out += snow[:1] + shifted_lines(rows) + range_lines(rows) + snow[1:]   # under the snow heading
-    rev_txt = f", {len(revs)} of them same-day revisions, not in the counts that follow" if revs else ""
+    rev_txt = f", {len(extra)} of them same-day revisions, not in the counts that follow" if extra else ""
     out += ["## Water at SNOTEL (diagnostic)",
            f"Water at SNOTEL (site mean over the stations fixed at issue), calendar "
            f"days MT. Last full obs day: {last_day}. Rows logged: {sum(1 for r in rows + [b[0] for b in broken] if not is_compare(r))}{rev_txt}; scored: {len(counted)}; "
