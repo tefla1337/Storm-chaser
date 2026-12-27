@@ -4444,6 +4444,12 @@ Then the same with **the dots pulled apart**: each moved away from the middle on
 **Beside it, no reading:** each check alone, more inches than the middle day, the two halves of the winters, the ratings one by one.
 **Built in** `research/colorado_days.py` (`words`, `tries`; `check` refuses without `--reviewed`), tests in `pipeline/test_past_storms.py`, `storm-ski/pull_colorado_words.py` on `research-data` (the texts aren't kept). **Order of work:** rules and code reviewed on a different model; the readers; one run; the reading in `research/backtest.md`.
 
+**One look at measured wind (added after the reading; rule fixed Dec 27 2026, before a wind was set beside a rating).** The wind check above said "windy" once in 696 fresh days at Winter Park and Copper. **Gate:** is measured wind worth the one fair test left, the 157 fresh days there whose only words come from 25 to 40 km out, still unread?
+- **The wind:** mean of the hourly means from 5 pm the day before to 5 pm, the hours the old check looks at, 15 of 24 or more. Winter Park: the airport station above Berthoud Pass (0CO); Copper: the one on its top (CCU); where that is silent, since 2019-20, the avalanche center's CABTP and CABP8. **Windy** is a station's own windiest fifth of fresh days, as often as the check says it at Steamboat, where it worked: 30, 21, 16 and 27 knots.
+- **The look:** the 106 rated days at the two that have a wind, 18 of them windy, by reading 1's pairs. **"Wind tells something":** calm days rated above windy ones in 60% or more, the 90% range over 50%. **Anything else, "Nothing to go on": the idea is dropped and recorded.** On invented ratings a worthless wind passes 1 time in 17, one as good as Steamboat's (72%) about 9 in 10, one that wins 60% of pairs 4 in 10, so a small use can be missed.
+- **Only if it tells something:** the good ski day with this wind in place of the old, on the same days. The unread reports are worth spending only if it reaches 65%, and that is asked first.
+- **Beside it, no reading:** each mountain, the calmer half against the windier, the ratings by fifths of wind. These ratings have been read once already, so a pass here is a lead, never proof. Built in `storm-ski/summit_cover.py` (`days`, `tries`, `look`) on `research-data`.
+
 ## Order
 1. Done Dec 15: the archive probe; the Rendezvous Bowl record; the first extraction sample (result and next
    step on `research-data`, `extraction-sample/RESULT.md`); the Hours fill, which mostly failed
