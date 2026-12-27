@@ -1,6 +1,6 @@
 (()=>{const P=WebGL2RenderingContext.prototype,T=new Map,B=new Map,Rb=new Map;let u=0,bt={},bb={},rb=null;const w=(k,f)=>{const o=P[k];P[k]=function(...a){const r=o.apply(this,a);try{f(this,a,r)}catch(e){}return r}};
 w('activeTexture',(g,a)=>u=a[0]);w('bindTexture',(g,a)=>{bt[u+'.'+a[0]]=a[1]});w('bindBuffer',(g,a)=>{bb[a[0]]=a[1]});w('bindRenderbuffer',(g,a)=>rb=a[1]);w('bindVertexArray',(g)=>{bb[34963]=null});
-const bp=(f)=>({6407:3,6408:4,6402:4,34836:16,34842:8,33190:4,36012:4,35056:4,33321:1,33323:2}[f]||4);
+const bp=(f)=>({6409:1,6407:4,6402:4,6408:4,6402:4,34836:16,34842:8,33190:4,36012:4,35056:4,33321:1,33323:2}[f]||4);
 const cur=t=>bt[u+'.'+(t>=34069&&t<=34074?34067:t)];
 w('texImage2D',(g,a)=>{if(a[1])return;const t=cur(a[0]);let W,H;if(a.length>=9){W=a[3];H=a[4]}else{W=a[5].width||a[5].videoWidth;H=a[5].height}const o=T.get(t)||{};o.b=W*H*bp(a[2]);o.n=W+'x'+H+':'+bp(a[2]);o.m=0;T.set(t,o)});
 w('texStorage2D',(g,a)=>{T.set(cur(a[0]),{b:a[3]*a[4]*bp(a[2]),m:a[1]>1,n:a[3]+'x'+a[4]+':'+bp(a[2])})});
