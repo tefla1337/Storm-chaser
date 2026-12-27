@@ -46,6 +46,7 @@ ALERTS: the NWS alerts in force or coming at points on the drives below, by rout
 road status: there is no open source for that without a key, so the page links to the official one.
 """
 import concurrent.futures as cf
+import csv
 import datetime as dt
 import json
 import math
@@ -202,6 +203,41 @@ def report_snow(git, now, end, max_age=12):
         raise ValueError(f"no run of the last {max_age} h covers {end:%Y-%m-%d}")
     got = {c: sh.window([x for r, p, q in seg for x in sh.steps("hrrr", r, p, q, runs[r]["snow"], c)], a, b) for c in sh.SITES}
     return {c: round(v, 2) for c, (v, held, want) in got.items() if held == want}, seg[-1][0].strftime("%Y-%m-%dT%H:%MZ")
+
+
+CENTER = {"STORM": "STEAMBOAT", "CABTP": "WINTERPARK", "SCEC2": "FWAB", "CO070": "COPPERMTN", "SMASS": "AHIGHLANDS"}     # Aspen Highlands stands in for Snowmass
+
+
+def center_snow(git, runs, now, end, max_age=24, before=None):
+    """({site: inches in the 24 h to `end`}, {site: newest run used}) from the Colorado avalanche center's 2 km model, as caic_save.py keeps it on the branch
+    `runs`. Each hour is the newest run's that had started by then, times its run's printed total over the sum of its hours, which gives back what hourly
+    rounding dropped (research/PLAN.md section 72). `before` {site: time}: only the runs that started before a site's time. A site missing an hour, or whose newest run started over `max_age` h ago, is left out: a run is up
+    about 8 h after it starts, and the next one 6 h later. To look at only: no forecast or call of ours uses it."""
+    import caic_save
+    if now.astimezone(MT).date() > caic_save.LAST:
+        return {}, {}
+    start = lambda r: dt.datetime.strptime(r["run_utc"], "%Y%m%d%H").replace(tzinfo=UTC)
+    log = sorted(csv.DictReader(git.read(runs, "caic/runs.csv").splitlines()), key=start, reverse=True)
+    snow, used = {}, {}
+    for c, name in CENTER.items():
+        mine = [r for r in log if r["site"] == name and start(r) < min(end, (before or {}).get(c, end))]
+        if not mine or now - start(mine[0]) > dt.timedelta(hours=max_age):
+            continue
+        want, total = {end - dt.timedelta(hours=h) for h in range(24)}, 0
+        for r in mine:
+            t0 = start(r)
+            here = {t for t in want if t0 < t <= t0 + dt.timedelta(hours=caic_save.HOURS)}
+            if here:
+                hours = {t0 + dt.timedelta(hours=int(x["lead_h"])): float(x["snow_in"]) for x in csv.DictReader(git.read(runs, f"caic/{r['run_utc']}/{name}.csv").splitlines())}
+                whole = sum(hours.values())
+                total += sum(hours[t] for t in here) * (float(r["total_snow_in"]) / whole if whole else 0)
+                want -= here
+            if not want:
+                snow[c], used[c] = round(total, 2), mine[0]["run_utc"]
+                break
+    if not snow:
+        raise ValueError(f"no run of the last {max_age} h covers {end:%Y-%m-%d}")
+    return snow, {c: dt.datetime.strptime(r, "%Y%m%d%H").strftime("%Y-%m-%dT%H:%MZ") for c, r in used.items()}
 
 
 def snow_by_part(git, now, day, max_age=12):

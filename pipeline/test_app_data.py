@@ -787,6 +787,25 @@ def test_no_arrow_between_different_mornings():
                    [False, 'JHRV, storm under way: 9" still to come for Dec 26-27 our storm total was 10" for Dec 25-27']], got
 
 
+def test_the_short_range_table_names_the_models_it_has():
+    if not shutil.which("node"):
+        return
+    got = in_node([("  function shortRange(", "  /* What each stake reported")], """
+      const amount = (v) => `${Math.round(v)}"`, say = (short, center) => {
+        D = { sites: { STORM: { name: "Steamboat", short: short[0] }, SMASS: { name: "Snowmass", short: short[1] } }, runs: { rrfs: { STORM: "2026-12-23T12:00Z", SMASS: "2026-12-23T12:00Z" } },
+              short: { d: "2026-12-24", hrrr: "2026-12-23T18:00Z", center } };
+        const h = shortRange(["STORM", "SMASS"]);
+        return [[...h.matchAll(/<th class="n">(.*?)</g)].map((m) => m[1]).join(), h.match(/<p class="sub">(.*?)<[/]p>/)[1], (h.match(/[A-Z][a-z]+ has proven better/) || [""])[0], (h.match(/CAIC WRF 2 km [0-9].*?[.]/) || [""])[0], h.includes("Aspen Highlands")];
+      };
+      console.log(JSON.stringify([say([{ hrrr: 3, rrfs: 4, center: 2 }, { hrrr: 1, rrfs: 2, center: 0 }], { STORM: "2026-12-23T12:00Z", SMASS: "2026-12-23T06:00Z" }), say([{ hrrr: 3, rrfs: 4 }, { hrrr: 1, rrfs: 2 }], {}),
+        say([{ hrrr: 0, rrfs: 0, center: 0 }, { hrrr: 0, rrfs: 0, center: 0.1 }], { STORM: "2026-12-23T12:00Z", SMASS: "2026-12-23T12:00Z" }), say([{ hrrr: 0, rrfs: 0, center: 1 }, { hrrr: 0, rrfs: 0 }], { STORM: "2026-12-23T12:00Z" })]));""")
+    new = "New snow for Thu Dec 24's morning report, from {} short-range models. Not our forecast."
+    assert got == [["HRRR,Utah RRFS,CAIC WRF 2 km", new.format("three"), "None has proven better", "CAIC WRF 2 km 12z 12/23, 06z 12/23 (Snowmass).", True],
+                   ["HRRR,Utah RRFS", new.format("two"), "Neither has proven better", "", False],
+                   ["", "No new snow for Thu Dec 24's morning report in any of the three short-range models.", "", "CAIC WRF 2 km 12z 12/23.", False],
+                   ["HRRR,Utah RRFS,CAIC WRF 2 km", new.format("three"), "None has proven better", "CAIC WRF 2 km 12z 12/23.", False]], got
+
+
 def test_a_page_brought_back_with_no_signal_says_how_old_it_is():
     if not shutil.which("node"):
         return
