@@ -8,11 +8,13 @@ from check_freshness import (check, check_timer, check_rules_pr, check_cadence, 
                              shortrange_wanted, parse, LIMITS_H, AUTHORS, MIN_DISPATCHES,
                              NOT_STARTED, CADENCE)
 
-# the written updates: silent through 6:59 am MT on Dec 25 2026, whatever is missing; then the overnight one is due at 7 am, the morning one at 1 pm, the afternoon one at 8 pm, grading start or not
+# the written updates: silent through 6:59 am MT on Dec 25 2026, whatever is missing; then the overnight one is due at 7 am, the morning one at 1 pm, the afternoon one at 8 pm (4 pm from Dec 28), grading start or not
 for start in (None, datetime(2027, 1, 4).date()):
     cf.sf.STANDING_START = start
     for clock, text, bad in (("25T13:59", None, 0), ("25T16:40", None, 1), ("25T16:40", "## Overall (2026-12-24, afternoon)\n", 1), ("25T16:40", "## Overall (2026-12-25)\n", 0),
-                             ("25T20:10", "## Overall (2026-12-25)\n", 1), ("25T20:10", "## Overall (2026-12-25, morning)\n", 0), ("26T04:40", "## Overall (2026-12-25, morning)\n", 1), ("26T04:40", "## Overall (2026-12-25, afternoon)\n", 0)):
+                             ("25T20:10", "## Overall (2026-12-25)\n", 1), ("25T20:10", "## Overall (2026-12-25, morning)\n", 0), ("26T04:40", "## Overall (2026-12-25, morning)\n", 1), ("26T04:40", "## Overall (2026-12-25, afternoon)\n", 0),
+                             ("27T23:10", "## Overall (2026-12-27, morning)\n", 0), ("28T22:50", "## Overall (2026-12-28, morning)\n", 0), ("28T23:10", "## Overall (2026-12-28, morning)\n", 1),
+                             ("28T23:50", "## Overall (2026-12-28, morning)\n\n## Latest look (2026-12-28, 4:41 pm)\nx.\n", 1), ("30T04:40", "## Overall (2026-12-29, afternoon)\n", 0)):
         assert len(cf.check_updates(text, parse(f"2026-12-{clock}:00Z"))[1]) == bad, (start, clock, text)
 now = parse("2026-12-17T16:00:00Z")
 fresh = {b: now - timedelta(hours=1) for b in LIMITS_H}

@@ -39,6 +39,12 @@ def test_the_gate():
     assert g(call("2026-12-21", "17:32", "Colorado", "CABTP", "2026-12-22", "2026-12-22", "SKIP"))[0]
     assert g(GO, NOW.replace(hour=5, minute=29))[0] is None and "too late" in g(GO, NOW.replace(hour=5, minute=30))[0]
     assert g(GO + call("2026-12-22", "03:52", "Colorado", "CO070", "2026-12-22", "2026-12-22", "GO", run="5am@03:52"), NOW.replace(hour=4))[0] == "already done today"
+    night = lambda run, clock, word="SKIP", to="2026-12-22": call("2026-12-21", clock, "Colorado", "STORM", "2026-12-22", to, word, run=run)  # noqa: E731
+    assert g(GO + night("short@18:22", "18:22"))[0], "the 6:20 pm short update settles it"
+    assert g(GO + night("short@23:31", "23:31"))[0] is None, "one after 9 pm never takes the place of the call he decided on"
+    assert g(GO + night("chat@23:31", "23:31"))[0], "a chat's does"
+    held = ec.ad.decisions(repo(GO + night("short@23:31", "23:31", "WATCH", "2026-12-23")), NOW.date())["colorado"]
+    assert [(c["call"], c["from"], c["to"]) for c in held] == [("GO", "2026-12-22", "2026-12-22"), ("WATCH", "2026-12-23", "2026-12-23")], held
     late = dt.datetime(2026, 12, 22, 12, 29, tzinfo=dt.timezone.utc)
     assert g(GO, late)[0] is None, "the clock is Mountain time, whatever the machine's"
 

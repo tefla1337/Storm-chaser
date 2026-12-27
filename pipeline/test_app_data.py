@@ -574,6 +574,36 @@ def test_the_title_when_none_was_written():
                    "Across the West", "Across the West"], out
 
 
+def test_a_short_updates_number_after_9_pm_is_never_the_one_we_are_judged_by():
+    """graded(): the scorer refuses it (score_forecasts.late_row), so the page's "how our last calls did" does too."""
+    head = "issued,site,start,end,water_ml,water_lo,water_hi,snow_ml,conf,source,note,snow_lo,snow_hi,snow_from,snow_to,pw_ml,pw_lo,pw_hi,method,writer\n"
+    line = "2026-12-28,CLN,2026-12-28,2026-12-28,,,,{},low,system,,1,20,2026-12-29,2026-12-29,,,,m18,opus-5.5/{}\n"
+    reported = "morning,resort,snow_24h,kind,base,pct_open,report_time,captured,note,window,swe_24h,snow_since_close\n2026-12-29,alta,9,reported,,,9:00am,2026-12-29,x,report,,\n"
+    ours = lambda clock: ad.graded(temp_main(reported=reported, forecasts=head + line.format(5, "afternoon") + line.format(12, f"short@{clock}")), dt.date(2026, 12, 30))["CLN"][0]["ml"]  # noqa: E731
+    assert (ours("18:20"), ours("23:31")) == (12, 5)
+
+
+def test_what_a_short_update_saw_is_on_the_page():
+    """app.js looked(), and a card's trend naming the short update's clock."""
+    if not shutil.which("node"):
+        return
+    js = (ROOT / "app" / "app.js").read_text(encoding="utf-8")
+    code = js[js.index("  const mtDay ="):js.index("  const plus")] + js[js.index("  function looked()"):js.index("  /* What is different from the update before")] + """
+      const wd = (s) => "Mon", esc = (s) => s, inline = (s) => s, D = { overview: {} }, today = mtDay(new Date().toISOString());
+      let OLD = null;
+      const out = [looked()];
+      D.overview.look = { day: today, at: "4:41 pm", text: "Nothing moved." };
+      out.push(looked());
+      D.overview.look = { ...D.overview.look, day: "2020-01-06" };
+      out.push(looked());
+      OLD = {};
+      console.log(JSON.stringify([...out, looked()]));
+    """
+    got = json.loads(subprocess.run(["node", "-e", code], capture_output=True, text=True, check=True).stdout)
+    assert got == ["", '<p class="sub"><b>Looked again at 4:41 pm.</b> Nothing moved.</p>', '<p class="sub"><b>Looked again Mon at 4:41 pm.</b> Nothing moved.</p>', ""], got
+    assert "${looked()}${picker()}" in js and "t.at ? ` ${t.at}`" in js
+
+
 def test_the_old_words_note():
     """app.js oldWords(), run by node with a set clock: the one-brief rule while there is no start day, then the three updates' rule, at the hours the
     missed-run alert uses."""
@@ -583,15 +613,16 @@ def test_the_old_words_note():
     pick = lambda a, b: js[js.index(a):js.index(b, js.index(a))]
     cases = [("2027-01-03T13:59Z", None), ("2027-01-03T16:40Z", None),                                                     # the start day, 6:59 and 9:40 am MST
              ("2027-01-03T16:40Z", ["2027-01-03", "am"]), ("2027-01-03T20:00Z", ["2027-01-03", "am"]), ("2027-01-03T20:00Z", ["2027-01-03", "mid"]),
-             ("2027-01-04T02:59Z", ["2027-01-03", "mid"]), ("2027-01-04T03:00Z", ["2027-01-03", "mid"]),
+             ("2027-01-03T22:59Z", ["2027-01-03", "mid"]), ("2027-01-03T23:00Z", ["2027-01-03", "mid"]),                       # 3:59 and 4 pm
              ("2027-01-04T13:59Z", ["2027-01-03", "pm"]), ("2027-01-04T15:00Z", ["2027-01-03", "pm"]), ("2027-01-04T15:00Z", ["2027-01-04", "am"]),
-             ("2027-07-02T01:59Z", ["2027-07-01", "mid"]), ("2027-07-02T02:00Z", ["2027-07-01", "mid"])]                    # 8 pm MDT
+             ("2027-07-01T21:59Z", ["2027-07-01", "mid"]), ("2027-07-01T22:00Z", ["2027-07-01", "mid"]),                    # 4 pm MDT
+             ("2026-12-28T02:59Z", ["2026-12-27", "mid"]), ("2026-12-28T03:00Z", ["2026-12-27", "mid"])]                    # the day before the afternoon one moved: 8 pm
     code = (pick("  const mtDay =", "  const plus") + pick("  const plus =", "  const inch") + pick("  function oldWords()", "  function askCount") + """
       const day = (s) => new Date(s + "T12:00:00"), wd = (s) => s, md = () => "", dayName = (s) => s, Real = Date;
       let D, SET = null, OLD = null;
       const at = (now, brief, last, saved = null) => {
         SET = saved;
-        D = { brief: { day: brief }, twice: last === undefined ? null : { start: "2027-01-03", last }, made: now };
+        D = { brief: { day: brief }, twice: last === undefined ? null : { start: now < "2027" ? "2026-12-27" : "2027-01-03", last }, made: now };
         globalThis.Date = class extends Real { constructor(...a) { super(...(a.length ? a : [now])); } static now() { return Real.parse(now); } };
         return oldWords().replace(/<[^>]+>/g, "");
       };
@@ -608,13 +639,15 @@ def test_the_old_words_note():
     assert "still updating" not in "".join([stale] + saved + got)
     words = "The {} update hasn't come in. Our words, snow numbers and calls below are from {}."
     assert got == ["", words.format("overnight", "2027-01-02 "), "", words.format("morning", "the overnight update on 2027-01-03, about 8 hours ago"), "",
-                   "", words.format("afternoon", "the morning update on 2027-01-03, about 10 hours ago"),
-                   "", words.format("overnight", "the afternoon update on 2027-01-03, about 15 hours ago"), "",
-                   "", words.format("afternoon", "the morning update on 2027-07-01, about 10 hours ago")], got
+                   "", words.format("afternoon", "the morning update on 2027-01-03, about 6 hours ago"),
+                   "", words.format("overnight", "the afternoon update on 2027-01-03, about 18 hours ago"), "",
+                   "", words.format("afternoon", "the morning update on 2027-07-01, about 6 hours ago"),
+                   "", words.format("afternoon", "the morning update on 2026-12-27, about 10 hours ago")], got
     import check_freshness as cf
-    keep, cf.NO_BRIEF_FROM = cf.NO_BRIEF_FROM, "2027-01-03"
+    keep = cf.NO_BRIEF_FROM
     try:
         for (when, last), note in zip(cases, got):
+            cf.NO_BRIEF_FROM = "2026-12-27" if when < "2027" else "2027-01-03"
             text = f"## Overall ({last[0]}{dict(mid=', morning', pm=', afternoon').get(last[1], '')})\n" if last else "intro\n"
             assert bool(cf.check_updates(text, dt.datetime.fromisoformat(when.replace("Z", "+00:00")))[1]) == bool(note), (when, last)
     finally:

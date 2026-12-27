@@ -151,9 +151,11 @@ def test_same_day_revision():
         assert [(r["site"], r["ml"]) for r in b.load_live(t)] == [("SMASS", 11.0), ("STORM", 6.0)]
         # an overnight row, then the morning's: that one is graded, and the newest line is the current number even when it is the graded one
         by = lambda *runs: [f"{x},opus-5.6/{r}" for x, r in zip([raw[0], raw[2], raw[3]], runs)]
-        for runs, graded in ((("scan", "morning"), 9.0), (("scan", "morning", "afternoon"), 9.0), (("scan", "afternoon"), 11.0)):
+        for runs, graded in ((("scan", "morning"), 9.0), (("scan", "morning", "afternoon"), 9.0), (("scan", "afternoon"), 11.0), (("scan", "short@12:21"), 11.0), (("short@12:21", "scan"), 9.0)):
             (t / "live" / "forecasts.csv").write_text("\n".join([",".join(head + ["writer"])] + by(*runs)) + "\n", encoding="utf-8")
             assert [r["ml"] for r in b.load_live(t)] == [graded], runs
+            if runs[0].startswith("short"):
+                continue                # never written before the day's first
             out = b.issued_lines(b.read_forecasts(t), "2026-12-21", {})
             assert ["[current number" in x for x in out] == [False] * (len(runs) - 1) + [True], out
             assert ["[replaced later today" in x for x in out] == [True] * (len(runs) - 1) + [False], out

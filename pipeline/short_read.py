@@ -1,510 +1,407 @@
 #!/usr/bin/env python3
-"""Prints only what a scheduled update needs from its big inputs (pipeline/SCAN.md names the command at each step). Dec 26 2026.
+"""What a short update reads (pipeline/SCAN-SHORT.md): the newest model run against the run before it at our resorts, and whether it moves any number of ours.
 
-  python3 pipeline/short_read.py decisions [--find WORD ...]    DECISIONS.md
-  python3 pipeline/short_read.py plumes                         `plumes` manifest.json
-  python3 pipeline/short_read.py discussions [AFDSLC ...] [--refs]   the four offices' NWS discussions
-  python3 pipeline/short_read.py log live/<file>.md             an open call's log
-  python3 pipeline/short_read.py windows CLN [Snowbird ...]     `research-data` rarity/resort_windows.md
+  python3 pipeline/short_read.py --due                                  which short update this clock time is, and whether it is due, done, or the afternoon one was missed
+  python3 pipeline/short_read.py --for noon|utah|evening|night          the read below (needs git; numpy and pillow for the single run)
+  python3 pipeline/short_read.py --row CLN 2026-12-31 12                the row for a number of ours that moves to 12", ready to paste
+  python3 pipeline/short_read.py --landed                               after a refused push: did a main update land meanwhile?
+From the repo root; none of them writes a file. --for prints, in this order:
+  0. when the last update, short or not, was saved
+  1. the new release against the previous run of the SAME model, never one model against another:
+       noon, evening   the American ensemble's average water, by day, midnight to midnight
+       noon, evening, night   the European single run's water by report morning (5 am to 5 am), off the app's storm-track pictures (site branch: up an hour before its snow map), and how far it reaches
+       utah            the lines of fam_total.py's page that give amounts and a start, for each number of ours whose chart is newer than the one it had
+       evening         whether today's 12z Utah charts are in and since when, and the same lines for each number logged before they were
+  2. each of our snow numbers still ahead, with the models now against those at hand when that number was last logged, and LOOK, BY EYE or "stands" (the rule, below)
+  3. each standing GO or WATCH, with what the new single run did to its mornings, and DANGER (below)
+  4. what to put in a row's `method` and `writer`, and a last line that says it all.
 
-Rules, for every command: text from a file is printed as it stands, never shortened or reworded; the last lines say what was LEFT OUT. A file whose shape
-isn't the one described here prints one READ WHOLE line and nothing of the file, and the command exits 1: open that file itself. Writes nothing in the repo; it
-fetches the generated branches it reads (never FETCH_HEAD, which other steps read from).
-Git Bash on Windows: needs only Python and git; prints UTF-8.
+THE RULE (fixed Dec 26 2026 and revised that day after its review, both before any short update ran; the page's own for "newer runs", save_update.moved()). For a number of ours, take the average of NBM, the European and the
+American ensemble over its report mornings still ahead: then (the saved update in which that number was last logged, since(): an update that left the number alone doesn't
+start the count again, so small moves add up) and now. Moved by 5" or more, or by 2" or more and at least a third: LOOK. Where it had come that far by the last saved update too, it says so.
+Then: the inches the page showed at that update. Now: NBM's newest inches; for the two ensembles the same inches times the change in their average water between the newest run in by then
+and the newest run now, days midnight to midnight. (The afternoon update reads the 12z European ensemble early, before that copy: SCAN-SHORT.md step 4 says what to do then.) After the Utah charts (utah) their inches come from the charts themselves, both times, where both can be read;
+in the evening the charts are a second line of their own, by the same bar. So one new ensemble run
+is one vote of three, and a model with no newer run hasn't moved, and is named. Fewer than two models with inches, or an ensemble with under THIN" of water then and more now: no answer, and it says so ("by eye").
+Tomorrow's report takes today's hours, and a run that began today holds only the last of them. The hours it lacks brought between nothing and all that the older run had for today, so the
+average now has two ends. Both reach the bar the same way: LOOK. Neither does: it stands. Else: by eye, with both ends and today's water in each run.
+A single run never counts here: it is one run (research/backtest.md, "Is the newest European run closer than the average of the last three?"). DANGER is the one thing it can raise:
+under half the water of its run before over a standing GO's or WATCH's report mornings, from at least DANGER_IN" of it.
 
-decisions   The two newest dates whole. Then lines under older dates that were added or changed since the last written update read the file: compared with the file as it
-            stood UPDATE_TAKES before that update's commit (MAIN_UPDATE: not a short update's, not an early check's), since a line can land while an update is being written.
-            Then every older line with no home an update reads: no "→" at all; or none of the files after it is one an update reads (READS) and still holds the section the line
-            names, while the line speaks of briefs, updates, trips, chases, ski plans or a call (ABOUT). Lines struck through whole are left out.
-            A line that says it "replaces" or "supersedes" something (REPLACES) is printed whatever its home: the file marks that a line replaces another, not always which one, so
-            all of them are shown and an old line never stands without the one that replaced it. A replacement that doesn't say so can't be told; --find does.
-            --find: every line, of any date, that has all the words (any case; a quoted phrase is one word).
-plumes      Newest complete run, each site's newest run, and any site behind the product's newest run or missing (absent, or null: no run saved yet).
-discussions Each office's newest issuance whole, and one further back at a time (of the three newest) until one has a discussion section. From IEM; IEM down: the NWS raw-text server and the
-            `experts` branch. All offices are asked at once, with a time limit on each step (LIMITS), so the whole takes under 2 minutes with everything hanging. An office that fails is
-            named first and last with what to do, the others are printed, exit 1. `ref`: the product's path in that branch's nws/index.csv, found by its text, for live/experts.csv. --refs prints the refs alone.
-log         All above the first "## Update", every later part that isn't an update (corrections, the ski day, verification), and the last two updates.
-            First of all, the call by the headings (GO, WATCH, SKIP in the title, an update's or a correction's heading), and whether it changed after the log was opened. An update is
-            also kept when no heading from its own on names the call and its own doesn't say "unchanged": it could hold the current call.
-windows     The page's notes and gap list, then the resort's part. A site code stands for the resort we score there (RESORTS); another resort by its name. One with no part there is named first,
-            the others are printed, exit 1.
+THE ROW (--row). Range: a storm already falling, or a number to or from 0": rest_of_storm.spread(); 6" or more first due 4 to 9 days out: band_score.py --range; else the old ends times new over old.
+Water, and water at the stake: times new over old (blank from 0"). Confidence: as it was. A best day's single-morning row moves in the same proportion.
 """
 import argparse
 import csv
 import datetime as dt
-import gzip
 import io
 import json
 import pathlib
-import re
 import subprocess
 import sys
-import threading
-import time
-import urllib.request
+import tempfile
 
-HERE = pathlib.Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE))
-import fetch_experts as fe  # noqa: E402
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import app_data as ad  # noqa: E402
+import app_maps as am  # noqa: E402
+import band_score as bs  # noqa: E402
+import brief_check as bc  # noqa: E402
+import fam_total as ft  # noqa: E402
+import rest_of_storm as rs  # noqa: E402
+import save_update as su  # noqa: E402
+import score_forecasts as sf  # noqa: E402
 
-ROOT = HERE.parent
-MAIN_UPDATE = "^Update 20[0-9-]+ (overnight|morning|afternoon)$"     # the whole subject (SCAN.md Write step 7)
-UPDATE_TAKES = 2 * 3600     # seconds; an update's own wait and writing take under 2 h
-READS = re.compile(r"pipeline/(SCAN|SCAN-EARLY|RARITY)\.md|playbook/(decide|method|patterns|model-trust|chase-rules)\.md|playbook/sites/.+\.md|live/season-.+\.md|ROADMAP\.md")
-ABOUT = re.compile(r"\b((?i:briefs?|updates?|trips?|chases?|ski plans?)|GO|WATCH|SKIP)\b")
-REPLACES = re.compile(r"\b(replaces|supersedes)\b", re.I)
-OFFICES = ("AFDSLC", "AFDRIW", "AFDBOU", "AFDGJT")
-RESORTS = {"CLN": "Alta", "JHRV": "Jackson Hole", "GTFM": "Grand Targhee", "STORM": "Steamboat", "CABTP": "Winter Park", "SCEC2": "Arapahoe Basin",
-           "CO070": "Copper Mountain", "SMASS": "Aspen Snowmass"}
-LIMITS = {"git": 40, "web": 25}   # seconds: one branch fetch; one round of web reads, all asked at once. Discussions: 40 + 25 (IEM) + 25 (NWS)
-CALL = re.compile(r"\b(GO|WATCH|SKIP)\b")
-NOT_ONE = re.compile(r"\bno (GO|WATCH|SKIP)\b")
-CHANGE = re.compile(r"## Correction\b", re.I)
-ENTRY = re.compile(r"## ((Morning |Afternoon |Overnight |Evening )?update|Morning of)\b", re.I)
-MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
+FLOW = {"ecmwf": "ecmwf_ifs025_ensemble", "gefs": "ncep_gefs05"}
+NAMES = {"nbm": "NBM", "ecmwf": "European", "gefs": "American"}
+SITES = ("CLN", "JHRV", "STORM", "CABTP", "SCEC2", "CO070", "SMASS")
+THIN, DANGER_IN, SHOW = 0.1, 0.3, 0.1            # inches of water
+NEW_H = 9                                        # a single run is in 5 to 7 hours after its start; an older one is the last update's
+DAY = dt.timedelta(1)
+SAVES = 40                                       # saved updates looked through for the one that logged a number: over five days
+STARTS = {"noon": ("11:45", "12:45"), "utah": ("16:00", "17:15"), "evening": ("17:45", "20:00"), "night": ("23:00", "23:45")}   # MT, when each may start (SCAN-SHORT.md step 1)
 
 
-class Whole(Exception):
-    """(file, why): its shape is not the one this reads."""
+def days(a, b):
+    a, b = (dt.date.fromisoformat(x) for x in (a, b))
+    return [(a + dt.timedelta(n)).isoformat() for n in range((b - a).days + 1)]
 
 
-def size(text):
-    return f"{len(text.encode()) / 1000:.1f} KB"
+def clock(t):
+    return f"{t.astimezone(ad.MT):%a %-I:%M %p}"
 
 
-# ------------------------------------------------------------------ git
-def git(*args, root=None):
-    r = subprocess.run(["git", "-C", str(root or ROOT), *args], capture_output=True)
-    return r.stdout.decode("utf-8", "replace") if r.returncode == 0 else None
+def z(run):
+    return f"{run[8:]}z {dt.date(int(run[:4]), int(run[4:6]), int(run[6:8])):%a} {int(run[4:6])}/{int(run[6:8])}"
 
 
-def branch_file(branch, path, fetch=True):
-    ref = f"refs/remotes/origin/{branch}"
-    name = f"`{branch}` {path}"
-    if fetch:
-        try:        # no pipes: on Windows a killed git's helper would hold them open
-            ok = subprocess.run(["git", "-C", str(ROOT), "fetch", "-q", "--depth", "1", "--no-write-fetch-head", "origin", f"+{branch}:{ref}"], timeout=LIMITS["git"],
-                                stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0
-        except subprocess.TimeoutExpired:
-            ok = False
-        if not ok:
-            raise Whole(name, "the branch could not be fetched")
-    text = git("show", f"{ref}:{path}")
-    if text is None:
-        raise Whole(name, "the file is not on the branch")
-    return text
+def day(d):
+    d = dt.date.fromisoformat(d)
+    return f"{d:%a} {d.month}/{d.day}"
 
 
-# ------------------------------------------------------------------ decisions
-def entries(text, name="DECISIONS.md"):
-    """[(date, line)], each line whole with its wrapped rows. The notes above the first date are not a line."""
-    out, day, open_ = [], None, False
-    for n, row in enumerate(text.splitlines(), 1):
-        if row.startswith("## "):
-            if not re.fullmatch(r"## \d{4}-\d\d-\d\d", row.rstrip()) or day and row[3:].rstrip() >= day:
-                raise Whole(name, f"line {n} is not a date older than the one above it")
-            day, open_ = row[3:].rstrip(), False
-        elif day is None or not row.strip():
-            open_ = False
-        elif row.startswith("- "):
-            out.append((day, row))
-            open_ = True
-        elif row.startswith("  ") and open_:
-            out[-1] = (day, out[-1][1] + "\n" + row)
-        else:
-            raise Whole(name, f'line {n} is neither a "- " line nor the rest of one')
-    if len({d for d, _ in out}) < 2:
-        raise Whole(name, "fewer than two dates with lines")
-    return out
-
-
-def squash(s):
-    return " ".join(s.split()).lower()
-
-
-def homed(line, root):
-    """Does the line name a home that an update reads, and is the section it names still there?"""
-    tail = " ".join(line.split("→", 1)[1].split())
-    names = list(re.finditer(r"[\w./-]+\.md\b|\bROADMAP\b(?!\.md)", tail))
-    for m, nxt in zip(names, [*names[1:], None]):
-        after = tail[m.end():nxt.start() if nxt else None]
-        name = m[0] if m[0].endswith(".md") else m[0] + ".md"
-        path = next((p for p in (name, f"pipeline/{name}", f"playbook/{name}") if READS.fullmatch(p) and (root / p).is_file()), None)
-        if not path:
-            continue
-        section = re.match(r"`? §(\d)", after)
-        if path == "ROADMAP.md" and section and section[1] not in "123":     # SCAN.md: an update reads §1-3
-            continue
-        quoted = [squash(q).rstrip(".,") for q in re.findall(r'"([^"]+)"', after)]
-        if not quoted or any(q in squash((root / path).read_text(encoding="utf-8")) for q in quoted):
-            return True
-    return False
-
-
-def struck(line):
-    """Struck through whole: nothing is left but the words that say why, and the home."""
-    return "~~" in line and not re.sub(r"~~.*?~~|\(superseded[^)]*\)|→.*\Z", "", line, flags=re.S).strip(" -.\n")
-
-
-def homeless(line, root):
-    return "→" not in line or not homed(line, root) and bool(ABOUT.search(line.split("→", 1)[0]))
-
-
-def dated(rows):
-    out, day = [], None
-    for d, line in rows:
-        if d != day:
-            out += ["", f"## {d}"]
-            day = d
-        out.append(line)
-    return out
-
-
-def decisions(text, before, root):
-    """before: the file as the last update read it."""
-    rows, had = entries(text), {line for _, line in entries(before)}
-    days = sorted({d for d, _ in rows})[-2:]
-    old = [r for r in rows if r[0] not in days]
-    new = [r for r in old if r[1] not in had]
-    rest = [r for r in old if r not in new and not struck(r[1])]
-    lone = [r for r in rest if homeless(r[1], root) or REPLACES.search(r[1])]
-    left = [r for r in rest if r not in lone]
-    gone = len(old) - len(new) - len(rest)
-    kept = sum(1 for r in left if homed(r[1], root))
-    out = ["DECISIONS.md: the two newest dates, whole."] + dated([r for r in rows if r[0] in days])
-    out += ["", "Older lines added or changed since the last update read this file:" + ("" if new else " none.")] + dated(new)
-    out += ["", "Older lines with no home an update reads, and those that say they replace an older one (the newer line wins):" + ("" if lone else " none.")] + dated(lone)
-    out += ["", f"LEFT OUT: {len(left) + gone} older lines ({size(chr(10).join(r[1] for r in old if r not in new and r not in lone))}): {kept} whose home is a file an update reads, {len(left) - kept} on code, "
-            f"research, maps or reviews, {gone} struck through; and the notes at the top. Search them all, before proposing anything and before adding a line as missing: "
-            "python3 pipeline/short_read.py decisions --find <words>"]
-    return out
-
-
-def find(text, words):
-    rows = entries(text)
-    want = [squash(w) for w in words]
-    hits = [r for r in rows if all(w in squash(r[1]) for w in want)]
-    some = sum(1 for r in rows if any(w in squash(r[1]) for w in want))
-    return dated(hits) + ["", f"{len(hits)} of {len(rows)} lines have all of: {', '.join(words)}. LEFT OUT: the rest" + (f", {some - len(hits)} of them with some of the words." if len(want) > 1 else ".")
-                          + (" Nothing found is not proof: try other words for it." if not hits else "")]
-
-
-def file_before(path, root=None):
-    """`path` as it stood when the last written update read it. A shallow clone gets the days it needs.
-    --first-parent: main as it stood, not a pull request's own commit from before then that was merged after."""
-    for back in (None, 4, 30):
-        if back:
-            if (git("rev-parse", "--is-shallow-repository", root=root) or "").strip() != "true":
-                break
-            since = dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=back)
-            git("fetch", "-q", "--no-write-fetch-head", f"--shallow-since={since:%Y-%m-%d}", "origin", "main", root=root)
-        up = (git("log", "-1", "-E", f"--grep={MAIN_UPDATE}", "--format=%H %ct", "HEAD", "--", "live/updates", root=root) or "").split()
-        old = up and (git("rev-list", "-1", "--first-parent", f"--before={int(up[1]) - UPDATE_TAKES}", up[0], root=root) or "").strip()
-        text = old and git("show", f"{old}:{path}", root=root)
-        if text:
-            return text
-    raise Whole(path, "the last update's commit could not be found, so new lines under older dates can't be told")
-
-
-# ------------------------------------------------------------------ plumes
-def run_name(r):
-    return f"{r[8:]}z {r[4:6]}/{r[6:8]}"
-
-
-def plumes(text, sites, now):
-    """sites: {product: [codes expected]}, plumes.json."""
-    name = "`plumes` manifest.json"
-    try:
-        man = json.loads(text)
-        products, out = man["products"], [f"Plumes manifest, last checked {man['last_check']}."]
-        for product, codes in sites.items():
-            p = products[product]
-            by, full = p["latest_by_site"], p["latest_complete_run"]
-            none = sorted({c for c in by if by[c] is None} | {c for c in codes if c not in by})      # null: no run saved
-            ran = {c: by[c] for c in sorted(by) if by[c] is not None}
-            for r in [*ran.values(), *([full] if full else [])]:
-                dt.datetime.strptime(r, "%Y%m%d%H")
-            if by and not ran:
-                out.append(f"{product}: NO RUN AT ANY SITE ({', '.join(none)}).")
-                continue
-            top = max(ran.values())
-            age = (now - dt.datetime.strptime(top + "+0000", "%Y%m%d%H%z")).total_seconds() / 3600
-            out.append(f"{product}: newest complete run {full or 'none'}" + (f" ({run_name(full)})" if full else "") + f"; newest at any site {top}, {age:.0f} h old.")
-            out.append("  by site: " + ", ".join(f"{c} {run}" for c, run in ran.items()))
-            bad = [f"{c} is behind, at {run}" for c, run in ran.items() if run != top] + [f"{c} is missing" for c in none]
-            out.append("  behind or missing: " + ("; ".join(bad) or "none"))
-        rest = [p for p in products if p not in sites]
-    except (ValueError, KeyError, TypeError, AttributeError) as e:
-        raise Whole(name, f"not the shape fetch_plumes.py writes ({type(e).__name__}: {e})") from e
-    return out + [f"LEFT OUT: every saved run's files and fetch times" + (f"; products {', '.join(rest)}" if rest else "") + "."]
-
-
-# ------------------------------------------------------------------ discussions
-def has_section(text, pil):
-    return fe.classify(text, pil)[1] == "y"
-
-
-def pick(texts, pil):
-    """The newest, and older ones until one has a discussion section. texts: newest first."""
+# ------------------------------------------------------------------ the runs
+def flow_runs(git, model):
+    """[(when it was saved, run, {site: {day: average water}}, {site: {day: (average water, hours)}})] of an ensemble, oldest first: its whole days, and the day it begins on where it holds only a part."""
     out = []
-    for t in texts:
-        out.append(t)
-        if has_section(t, pil):
+    for p in git.newest("flow", f"runs/{model}", 9, r"/\d{10}\.json$"):
+        j, whole, part = json.loads(git.read("flow", p)), {}, {}
+        for c, s in j["sites"].items():
+            water = {d: (.3 * x["water_in"][0] + .4 * x["water_in"][1] + .3 * x["water_in"][2], x["hours"]) for d, x in s.get("days", {}).items() if x["water_in"]}
+            whole[c] = {d: w for d, (w, h) in water.items() if h >= 24}
+            part[c] = {d: x for d, x in water.items() if x[1] < 24 and d == min(water)}
+        out.append((ad.when(j["fetched"]), j["run"], whole, part))
+    return out
+
+
+def nbm(git):
+    """{site: {report morning: inches}} of the newest NBM page."""
+    j = json.loads(git.read("flow", git.newest("flow", "runs/nbm")[0]))
+    return {c: {x["morning"]: x["snow_in"] for x in s["days"] if x["snow_in"] is not None} for c, s in j["sites"].items()}
+
+
+def single(git, run):
+    """{site: {report morning: water}} of a European single run, off its storm-track pictures (app_maps.py: red = round(100 * sqrt(inches in the 6 h before)))."""
+    from PIL import Image
+    top = "data/track.json" if json.loads(git.read("site", "data/track.json"))["run"] == run else f"data/runs/{''.join(x for x in run if x.isdigit())[:10]}/track.json"
+    j, start, got = json.loads(git.read("site", top)), ad.when(run), {c: {} for c in SITES}
+    assert j["run"] == run, (top, j["run"], run)
+    at = {c: (round((am.SITES[c]["lon"] - j["w"]) / j["step"]), round((j["n"] - am.SITES[c]["lat"]) / j["step"])) for c in SITES}
+    for f in j["frames"]:
+        t = start + dt.timedelta(hours=f["h"])
+        if t.hour % 6 == 0:
+            im = Image.open(io.BytesIO(subprocess.run(["git", "-C", str(ad.ROOT), "show", f"origin/site:data/{f['img']}"], capture_output=True, check=True).stdout)).convert("RGB")
+            d = (t - dt.timedelta(hours=12, seconds=1)).date() + DAY                   # the report of this 12Z, 5 am standard time
+            for c in SITES:
+                got[c].setdefault(d.isoformat(), []).append((im.getpixel(at[c])[0] / 100) ** 2)
+    return {c: {d: sum(v) for d, v in x.items() if len(v) == 4} for c, x in got.items()}
+
+
+def pair(runs, evening):
+    """(new, before) of the single run, from the page's own list (data/runs.json): for `evening` the 18z one against that day's 12z, else the newest 00z or 12z against the one before."""
+    whole = runs["track"]
+    new = runs["short"]["track"][:1] if evening else whole[:1]
+    return new[0], next(r for r in whole if r < new[0])
+
+
+# ------------------------------------------------------------------ the rule
+def moved(was, now):
+    """save_update.py's bar on two averages."""
+    by = abs(now - was)
+    return by >= 5 or by >= 2 and by >= was / 3
+
+
+def water(run, site, want):
+    """(water of all those days, of the one the run holds only in part, its hours) in a run; None if it lacks one."""
+    whole, part = run[2].get(site, {}), run[3].get(site, {})
+    cut = [d for d in want if d not in whole]
+    if any(d not in part for d in cut):
+        return None
+    return (sum(whole[d] if d in whole else part[d][0] for d in want), *(part[cut[0]] if cut else (whole[want[0]], 24)))
+
+
+def change(runs, site, want, by):
+    """An ensemble over some days, between the newest run saved by `by` and the newest one: {"then", "least", "most": water, "new": False where both are one run, "today": what each holds of the first day, or ""}.
+    A new run that began on the first of those days lacks its first hours: they brought between nothing and what the older run had for the day. None where either run lacks a day."""
+    then, now = [r for r in runs if r[0] <= by][-1:], runs[-1:]
+    a, b = (r and water(r[0], site, want) for r in (then, now))
+    if not a or not b:
+        return None
+    lost = a[1] if b[2] < a[2] else 0
+    each = [[r[0][2][site].get(d) for d in want] for r in (then, now)]               # a run past its own end holds the one before it (fetch_flow.py): the same water to the hundredth on every day
+    return {"then": a[0], "least": b[0], "most": b[0] + lost, "new": then[0][1] != now[0][1] and (None in each[1] or each[0] != each[1] or not a[0]),
+            "today": f"{a[1]:.2f}\" in {a[2]} h of today -> {b[1]:.2f}\" in its last {b[2]} h" if b[2] < a[2] else ""}
+
+
+def since(saves, site, k):
+    """The saved update in which this number was last logged: the oldest of the newest ones that hold it as it is now (its day, mornings, amounts and last call), or one after it that kept the
+    models. The newest where none holds it."""
+    same = lambda x: [(y or {}).get(f) for y in (x, x.get("rest")) for f in ("issued", "first", "last", "lo", "ml", "hi")] + (x.get("trend") or [])[-1:]   # noqa: E731
+    out = []
+    for u in saves:
+        if not any(same(x) == same(k) for x in u["calls"].get(site, [])):
             break
+        out.append(u)
+    return next((u for u in reversed(out) if u["models"].get(site)), (out or saves[:1])[-1])
+
+
+def card(site, k, base, flow, new_nbm, today, charts=None):
+    """One number of ours: {"name", "text", "look": True, False, or None for by eye, "was", "now": the average, its end nearer our last one}."""
+    k = k.get("rest") or k
+    first = max(k["first"], (today + DAY).isoformat())
+    want = days(first, k["last"])
+    then = {m["d"]: m for m in base["models"].get(site, [])}
+    inches = lambda m: sum(then[d][m] for d in want) if all(then.get(d, {}).get(m) is not None for d in want) else None  # noqa: E731
+    got, told, eye, part, newer = {}, [], [], [], False
+    if (a := inches("nbm")) is not None and all(d in new_nbm.get(site, {}) for d in want):
+        got["nbm"] = a, *[sum(new_nbm[site][d] for d in want)] * 2
+        told.append(f"NBM {a:.1f} -> {got['nbm'][1]:.1f}")
+    for m, runs in flow.items():
+        if charts and m in charts:
+            got[m], newer = (charts[m][0], *[charts[m][1]] * 2), True
+            told.append(f"{NAMES[m]} {charts[m][0]:.1f} -> {charts[m][1]:.1f}")
+        elif (a := inches(m)) is not None:
+            r = change(runs, site, [(dt.date.fromisoformat(d) - DAY).isoformat() for d in want], ad.when(base["at"]))
+            if not r:
+                told.append(f"{NAMES[m]} can't be compared")
+            elif not r["new"]:
+                got[m] = a, a, a
+                told.append(f"{NAMES[m]} {a:.1f}, no newer run for it")
+            elif r["then"] < THIN <= r["least"]:
+                eye.append(f"{NAMES[m]} was dry and now has {r['least']:.1f}\" of water")
+            else:
+                by = [r[x] / r["then"] if r["then"] >= THIN else 1 for x in ("least", "most")]
+                got[m], newer = (a, *(a * x for x in by)), True
+                told.append(f"{NAMES[m]} {a:.1f} -> {a * by[0]:.1f}" + (f" to {a * by[1]:.1f}" if f"{a * by[0]:.1f}" != f"{a * by[1]:.1f}" else ""))
+                part += [f"{NAMES[m]} {r['today']}"] * bool(r["today"])
+    out = {"name": f"{bc.NAMES[site]} {first}..{k['last']}: ours {k['ml']:g}\"" + (f" ({k['lo']:g}-{k['hi']:g})" if k.get("lo") is not None else ""), "look": None, "was": None, "now": None}
+    said = ", ".join(told)
+    if len(got) < 2 or eye:
+        return out | {"text": f"BY EYE: {'; '.join(eye) or 'fewer than two models can be compared'} ({said or 'nothing to compare'})"}
+    was, *ends = (sum(x[i] for x in got.values()) / len(got) for i in range(3))
+    reach = [moved(was, x) for x in ends]
+    text = f"Average {was:.1f}\" -> {ends[0]:.1f}\"" + (f" to {ends[1]:.1f}\"" if f"{ends[0]:.1f}" != f"{ends[1]:.1f}" else "") + f" ({said}): "
+    if any(reach) and not (all(reach) and (ends[0] > was) == (ends[1] > was)):
+        return out | {"text": text + f"BY EYE: the new run lacks today's first hours, so tomorrow's report can't be matched. {'; '.join(part)}"}
+    return out | {"look": reach[0], "was": was, "now": min(ends, key=lambda x: abs(x - was)),
+                  "text": text + ("LOOK" if reach[0] else "stands" if newer else "no newer ensemble run, so only NBM could move it")}
+
+
+def danger(new, old, site, want):
+    """(water before, now) of the single run over some report mornings it has in both runs, and whether it is a danger."""
+    have = [d for d in want if d in new[site] and d in old[site]]
+    a, b = (sum(x[site][d] for d in have) for x in (old, new))
+    return a, b, a >= DANGER_IN and b < a / 2
+
+
+# ------------------------------------------------------------------ the page
+def table(title, new, old, today):
+    out = [title]
+    for c in SITES:
+        both = [d for d in sorted(new.get(c, {})) if d in old.get(c, {}) and d > today.isoformat()]
+        cells = [f"{dt.date.fromisoformat(d):%a} {int(d[5:7])}/{int(d[8:])} {old[c][d]:.2f}>{new[c][d]:.2f}" for d in both if max(old[c][d], new[c][d]) >= SHOW]
+        out.append(f"  {c:5} all {sum(old[c][d] for d in both):.1f}>{sum(new[c][d] for d in both):.1f}" + (": " + ", ".join(cells) if cells else ": dry"))
     return out
 
 
-def decode(raw):
-    """NWS bytes as text: UTF-8 where it isn't plain ASCII (Dec 26 2026: 20 of the last 300 saved, no other kind)."""
+def charts_of(tmp, site, now):
+    """The checkout of one site's Utah charts, fetched once a run."""
+    runs = pathlib.Path(tmp) / site
+    if not runs.exists():
+        ft.fetch(ft.uf.SITES[site], now.astimezone(ft.MST).date(), runs)
+    return runs
+
+
+def charts_since(tmp, now):
+    """When today's 12z Utah charts were saved to our branch, or None if they aren't in."""
+    path = f"utah/{ft.uf.SITES['CLN']}-fam/{now.astimezone(ad.MT):%Y%m%d}12.json"
+    runs = charts_of(tmp, "CLN", now)
+    if not (runs / path).exists():
+        return None
+    git = lambda *a: subprocess.run(["git", "-C", str(runs), *a], check=True, capture_output=True, text=True).stdout   # noqa: E731
+    git("fetch", "-q", f"--shallow-since={now.astimezone(ad.MT):%Y-%m-%d}T12:00:00Z", "--filter=blob:none", "origin", git("branch", "--show-current").strip())
+    return ad.when(git("log", "FETCH_HEAD", "--diff-filter=A", "--format=%cI", "--", path).split()[-1])
+
+
+def utah(tmp, site, first, last, base, now):
+    """(fam_total.py's page, {model: (inches then, now)}) for some mornings, where there is a newer chart than `base` had; its reason, {} where it can't be read."""
     try:
-        return raw.decode("utf-8")
-    except UnicodeDecodeError:
-        return raw.decode("cp1252", "replace")
+        runs = charts_of(tmp, site, now)
+        page = ft.report(runs, site, first, last, now)
+        ends = ft.nr.needed(first, last)[::4] + [ft.nr.needed(last, last)[-1] + dt.timedelta(hours=6)]
+        saved = sorted(p.stem for p in (runs / "utah" / f"{ft.uf.SITES[site]}-fam").glob("*.json"))
+        was = "".join(x for x in ((base["runs"].get("utah") or {}).get(site) or "") if x.isdigit())[:10]
+        newest, both = saved[-1], {}
+        if was and newest > was:
+            a, b = (ft.read_run(runs, site, r, ends) for r in (was, newest))
+            both = {f: tuple(sum(x[f]["total"]) / 2 for x in (a, b)) for f in FLOW if "total" in a[f] and "total" in b[f]}
+        if newest <= was:
+            return [], {}
+        keep = ("run ", "European", "American", "SPLIT", "ALTA'S START", "INFORMATION", "NOT THE NEWEST")
+        return [page[0], *(x for x in page[1:] if x.startswith("  ") and x.strip().startswith(keep))], both
+    except (ValueError, OSError) as e:
+        return [f"  {site} {first}..{last}: no chart figure ({e})"], {}
 
 
-def headed(texts, pil, now, why):
-    """[(issued, text)] newest first; IEM gives them that way, and two of one minute (a correction) keep its order."""
-    out = []
-    for t in texts:
-        rows = t.split("\n")
-        head = fe.parse_header(t, (now - dt.timedelta(days=20)).date(), (now + dt.timedelta(days=1)).date())
-        if not head or len(rows) < 2 or rows[1].strip() != pil:
-            raise Whole(f"{pil} from {why}", "a product has no header this can read")
-        out.append((head[0], t))
-    return sorted(out, key=lambda x: x[0], reverse=True)
-
-
-def web(urls):
-    """{url: bytes} of those that answered, asked all at once; whatever hasn't after LIMITS["web"] seconds counts as failed."""
-    got = {}
-
-    def one(url):
+def report(what, git, now, tmp):
+    today, looks, eye, dangers = now.astimezone(ad.MT).date(), [], [], []
+    saves = su.load(ad.ROOT, SAVES)
+    last = saves[0]
+    out = [f"LAST UPDATE SAVED: {clock(ad.when(last['at']))}" + (", a short one" if last.get("short") else "")]
+    flow = {m: flow_runs(git, k) for m, k in FLOW.items()}
+    new = old = charted = None
+    if what != "utah":
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": fe.UA, "Accept-Encoding": "gzip"})
-            with urllib.request.urlopen(req, timeout=LIMITS["web"]) as r:
-                body = r.read()
-                got[url] = gzip.decompress(body) if r.headers.get("Content-Encoding") == "gzip" else body
-        except Exception:  # noqa: BLE001  any failure is the same to the caller: no text
-            pass
-
-    jobs = [threading.Thread(target=one, args=(u,), daemon=True) for u in urls]
-    for j in jobs:
-        j.start()
-    end = time.monotonic() + LIMITS["web"]
-    for j in jobs:
-        j.join(max(0, end - time.monotonic()))
-    return dict(got)
-
-
-def iem(pil, cfg):
-    return f"{cfg['url']}?pil={pil}&limit=3&fmt=text"
-
-
-def newest(pil, raw, nws, saved, now):
-    """([texts, newest first], where from). raw: IEM's answer; nws: the NWS server's, asked when IEM gave none; saved: the three newest on the `experts` branch."""
-    got = headed(fe.split_products(decode(raw)), pil, now, "IEM") if raw else []
-    if got:
-        return [t for _, t in got], "IEM"
-    live = headed(fe.split_products(decode(nws)), pil, now, "the NWS server") if nws else []
-    old = headed(saved(), pil, now, "the `experts` branch")
-    if not live and not old:
-        raise Whole(pil, "IEM, the NWS server and the `experts` branch gave nothing")
-    texts = [t for _, t in live] + [t for i, t in old if not live or i < live[0][0]]
-    return texts, "IEM IS DOWN: " + ("the NWS server" if live else "THE NEWEST SAVED COPY, which may not be the newest issued") + ("" if live and has_section(live[0][1], pil) else ", from the `experts` branch")
-
-
-def discussions(pils, cfg, now, get, index, show, refs_only=False):
-    """(lines, exit code). get(urls): web(). index: the branch's nws/index.csv, None if it could not be read; show(path): a file there."""
-    rows = list(csv.DictReader(io.StringIO(index or "")))
-    branch = bool(rows) and {"issued_utc", "pil", "path"} <= rows[0].keys()
-    if not branch:
-        rows = []
-    first = get([iem(p, cfg) for p in pils])
-    short = [p for p in pils if not fe.split_products(decode(first.get(iem(p, cfg)) or b""))]
-    second = get([cfg["fallback"][p] for p in short]) if short else {}
-    out, left, failed = [], [], []
-    for pil in pils:
-        mine = sorted((r for r in rows if r["pil"] == pil), key=lambda r: r["issued_utc"], reverse=True)
+            a, b = pair(json.loads(git.read("site", "data/runs.json")), what == "evening")
+            if now - ad.when(a) > dt.timedelta(hours=NEW_H):
+                raise LookupError(f"the newest there is {a}, not a new one")
+            new, old = single(git, a), single(git, b)
+            reach = max(new["CLN"])
+            out += table(f"EUROPEAN SINGLE RUN, {a} against {b}. Water in inches by report morning, before>new. One run, and it ends with the report of {day(reach)}: credit it with nothing later:", new, old, today)
+        except Exception as e:  # noqa: BLE001  the ensembles still count
+            out.append(f"EUROPEAN SINGLE RUN: couldn't be read ({type(e).__name__}: {e}). Say so in the note.")
+    if what in ("noon", "evening"):
+        (_, r0, w0, _), (t, r1, w1, _) = flow["gefs"][-2:]
+        out += table(f"AMERICAN ENSEMBLE, {z(r1)} (saved {t.astimezone(ad.MT):%-I:%M %p}) against {z(r0)}. Average water in inches by day, before>new:", w1, w0, today)
+    if what == "utah":
+        out.append("UTAH'S CHARTS:")
+    if what == "evening":
         try:
-            texts, source = newest(pil, first.get(iem(pil, cfg)), second.get(cfg["fallback"][pil]), lambda: [show(r["path"]) for r in mine[:3]], now)
-            shown = pick(texts, pil)
-            part = []
-            for i, t in enumerate(shown):
-                issued = headed([t], pil, now, source)[0][0]
-                ref = next((r["path"] for r in mine if r["issued_utc"] == fe.stamp(issued) and show(r["path"]).split() == t.split()), None)
-                part += [f"===== {pil} {fe.stamp(issued)}, from {source}" + (", one further back: the one above has no discussion section" if i else "") + " =====",
-                         f"ref: {ref}" if ref else "ref: not known, the `experts` branch could not be read" if not branch
-                         else "ref: not on the `experts` branch yet. Dispatch `experts` once; 3 minutes later: python3 pipeline/short_read.py discussions " + pil + " --refs"]
-                if not refs_only:
-                    part += [t.rstrip("\n"), ""]
-            if not has_section(shown[-1], pil):
-                raise Whole(pil, f"none of its newest {len(shown)} issuances has a discussion section")
-        except Whole as e:
-            failed.append((pil, f"{e.args[0]}: {e.args[1]}"))
-            continue
-        out += part
-        left.append(f"{pil} {len(texts) - len(shown)}")
-    if left:
-        out.append("LEFT OUT: " + ("the texts; " if refs_only else "") + f"older issuances of the last three ({', '.join(left)}). All are on the `experts` branch.")
-    if not branch:
-        out.append("NO REFS: the `experts` branch could not be read, or nws/index.csv there changed its columns."
-                   + (" The texts above are good; for the refs run this once more with --refs." if left else ""))
-    if failed:
-        names = " ".join(p for p, _ in failed)
-        out.insert(0, f"FAILED: {names}. The other {len(pils) - len(failed)} of {len(pils)} are below; what to do is in the last lines.")
-        out += [f"FAILED: {why}." for _, why in failed]
-        out += [f"What to do: once more, python3 pipeline/short_read.py discussions {names}. Still failing: read it by hand at " + " , ".join(iem(p, cfg).replace("limit=3", "limit=8") for p, _ in failed)
-                + " , else its newest file on the `experts` branch (nws/<office>/), else go on without it. Say which in Data gaps."]
-    return out, 1 if failed or not branch else 0
+            charted = charts_since(tmp, now)
+            out.append("UTAH'S 12z CHARTS: " + ("not in." if not charted else f"in since {clock(charted)}, " + (
+                "before the last update was saved." if charted <= ad.when(last["at"]) else "after the last update was saved: NEW, weigh them as a new run.")))
+        except (ValueError, OSError, IndexError, subprocess.CalledProcessError) as e:
+            out.append(f"UTAH'S 12z CHARTS: couldn't look ({type(e).__name__}).")
+    cards, page, start = [], nbm(git), len(out)
+    for site, held in ad.our_calls(ad.ROOT, today)[1].items():
+        for k in json.loads(json.dumps(held)):
+            left = k.get("rest") or k
+            if left["last"] <= today.isoformat() or left["ml"] is None:
+                continue
+            charts, base = {}, since(saves, site, k)
+            if what == "utah" or charted and charted > ad.when(base["at"]):
+                lines, charts = utah(tmp, site, dt.date.fromisoformat(max(left["first"], (today + DAY).isoformat())), dt.date.fromisoformat(left["last"]), base, now)
+                out += lines
+            got = [card(site, k, base, flow, page, today, charts if what == "utah" else None)] + [card(site, k, base, flow, page, today, charts)] * bool(charts and what == "evening")
+            was = card(site, k, base, {m: [r for r in v if r[0] <= ad.when(last["at"])] for m, v in flow.items()}, {site: {m["d"]: m["nbm"] for m in last["models"].get(site, []) if "nbm" in m}}, today)
+            for n, c in enumerate(got):
+                text = c["text"] + (f", start at {max(0, rs.whole(left['ml'] + c['now'] - c['was']))}\"" if c["look"] else "")
+                if c["look"] and was["look"] and base is not last and not charts:
+                    text += f". It had come to {was['now']:.1f}\" by the last update too"
+                cards.append(f"  {c['name']}. Logged {clock(ad.when(base['at']))}. {text}" if not n else f"    By Utah's 12z charts: {text}")
+            seen = [c["look"] for c in got]
+            (looks if True in seen else eye if None in seen else []).append(f"{bc.NAMES[site]} {left['first']}..{left['last']}")
+    out += ["  none newer than those our numbers had"] * (what == "utah" and len(out) == start)
+    ran = ", ".join(f"{NAMES[m]} {z(v[-1][1])}" for m, v in flow.items())
+    out += [f"OUR NUMBERS, each against the models at hand when it was last logged (newest now: {ran}):", *(cards or ["  none ahead"]), "OUR CALLS:"]
+    calls = [(r, c) for r, v in ad.decisions(ad.ROOT, today).items() for c in v if c["call"] != "SKIP" and c["to"] > today.isoformat()]
+    for r, c in calls:
+        said = ""
+        if new and c["site"] in new:
+            was, is_, bad = danger(new, old, c["site"], days(max(c["from"], (today + DAY).isoformat()), c["to"]))
+            said = ". Single run, water on its mornings" + (f" to {day(reach)}, where it ends" if reach < c["to"] else "") + f": {was:.2f} -> {is_:.2f}" + (": DANGER" if bad else "")
+            dangers += [f"{c['call']} {ad.REGIONS[r]['name']} {c['from']}..{c['to']}"] * bad
+        out.append(f"  {c['call']} {ad.REGIONS[r]['name']} ({bc.NAMES.get(c['site'], c['site'])}) {c['from']}..{c['to']}, tier {c['tier']}{said}")
+    out += ["  none ahead"] * (not calls)
+    out.append(f"A row, if one is due: method {bc.current_method()}, writer <model>/short@{now.astimezone(ad.MT):%H:%M}")
+    said = [f"{word}: {'; '.join(x)}." for word, x in (("DANGER", dangers), ("LOOK AT", looks), ("BY EYE", eye)) if x]
+    return out + [" ".join(said) or "NOTHING REACHES THE BAR: no number and no call moves."]
 
 
-# ------------------------------------------------------------------ log
-def month_day(heading, name):
-    m = re.search(rf"\b({'|'.join(MONTHS)})[a-z]* (\d{{1,2}})\b", heading) or re.search(r"\b20\d\d-(\d\d)-(\d\d)\b", heading)
-    if not m:
-        raise Whole(name, f'the update "{heading}" has no date')
-    month = MONTHS.index(m[1]) + 1 if m[1] in MONTHS else int(m[1])
-    return (month + (12 if month < 7 else 0), int(m[2]))              # a season's order: Dec before Jan
+# ------------------------------------------------------------------ the other three
+def due(now, saves, states):
+    """The line that says which short update this is and whether to do it (SCAN-SHORT.md step 1). saves: the saved updates; states: live/states.md."""
+    t = now.astimezone(ad.MT)
+    today, at = t.date(), f"{t:%H:%M}"
+    name = next((n for n, (a, b) in STARTS.items() if a <= at <= b), None)
+    if not name or name == "utah" and today < sf.PM_EARLY_FROM:                  # until then the afternoon update itself runs at that hour
+        return "NOT DUE: no short update starts now."
+    done = [u["short"] for u in saves if u.get("short") and ad.when(u["at"]).astimezone(ad.MT).date() == today and u["short"] >= STARTS[name][0]]
+    if done:
+        return f"ALREADY DONE: {name}, saved at {done[0]}."
+    if name == "utah" and f"({today}, afternoon)" not in "".join(x for x in states.splitlines() if x.startswith("## ")):
+        return "AFTERNOON MISSED: do that update instead, whole."
+    return f"DUE: {name}"
 
 
-def heading(part):
-    return part.split("\n", 1)[0].strip()
+def row(log, calls, site, first, ml, now):
+    """The csv lines for a number of ours that moves to `ml` (header, "The row"). log: the rows of live/forecasts.csv; calls: app_data.our_calls()'s."""
+    t = now.astimezone(ad.MT)
+    today, tomorrow = t.date(), t.date() + DAY
+    k = next((k for k in calls.get(site, []) if (k.get("rest") or k)["first"] == first), None)
+    if not k:
+        raise SystemExit(f"STOP: no number of ours at {site} starts {first}. Those there: {', '.join((x.get('rest') or x)['first'] for x in calls.get(site, [])) or 'none'}.")
+    falling, k = k["first"] <= today.isoformat() or bool(k.get("part")), k.get("rest") or k
+    if k["first"] <= today.isoformat():
+        raise SystemExit("STOP: this storm is falling and has no row for what is left. Run python3 pipeline/rest_of_storm.py and log the row it asks for.")
+    a, b = (dt.date.fromisoformat(k[x]) for x in ("first", "last"))
+    old = next(r for r in reversed(bs.system_ranged(log)) if r["site"].strip() == site and sf.snow_window(r)[:2] == (a, b))
+    by, share = ml / k["ml"] if k["ml"] else None, bs.start_shares(ml, (a - today).days)
+
+    def ends(lo, hi, ml, share=None):
+        lo, hi = rs.spread(ml) if falling or not by else (bs.half_up(x) for x in ((ml * share[0], ml * share[1]) if share else (lo * by, hi * by)))
+        return {"snow_ml": f"{ml:g}", "snow_lo": min(lo, ml), "snow_hi": max(hi, ml)}
+    end = b - DAY
+    new = {"issued": today, "site": site, "start": end if end == today else max(a - DAY, tomorrow), "end": end, "conf": old["conf"], "source": "system",
+           "note": f"short: {k['ml']:g} to {ml:g}in; <why>", "snow_from": a, "snow_to": b, **ends(k["lo"], k["hi"], ml, share),
+           **{x: f"{float(old[x]) * by:.2f}" for x in ("water_ml", "water_lo", "water_hi", "pw_ml", "pw_lo", "pw_hi") if by is not None and (old[x] or "").strip()},
+           "method": bc.current_method(), "writer": f"<model>/short@{t:%H:%M}"}
+    out, alone = [new], k.get("alone")
+    if alone and alone["ml"] is not None and alone["day"] > today.isoformat():
+        one = min(ml, rs.whole(alone["ml"] * (by or 0)))
+        out.append({x: new[x] for x in ("issued", "site", "conf", "method", "writer")} | dict.fromkeys(("start", "end", "snow_from", "snow_to"), alone["day"]) | {
+            "source": "system-day", "note": "short: moved with its storm; <why>", **ends(alone["lo"], alone["hi"], one)})
+    text = io.StringIO()
+    csv.DictWriter(text, list(old), restval="", lineterminator="\n").writerows(out)
+    return text.getvalue().rstrip("\n")
 
 
-def calls(head):
-    """The calls a heading names. In one that says "unchanged", "no GO" names none, unless it is all there is: "(WATCH unchanged; no GO)" is WATCH.
-    It can't hide a change: the word dropped still counts where the call before was that word, since then the rest differs from it."""
-    words = set(CALL.findall(head))
-    return "unchanged" in head.lower() and set(CALL.findall(NOT_ONE.sub("", head))) or words
+def landed():
+    """After a refused push: has a main update been pushed since this clone was pulled? Those save a file in live/updates/ without "short"."""
+    git = lambda *a: subprocess.run(["git", "-C", str(ad.ROOT), *a], check=True, capture_output=True, text=True).stdout   # noqa: E731
+    git("fetch", "-q", "origin", "+refs/heads/main:refs/remotes/origin/main")
+    files = git("diff", "--name-only", "--diff-filter=A", "HEAD...origin/main", "--", "live/updates").split()
+    mains = [pathlib.PurePosixPath(p).name for p in files if not json.loads(git("show", f"origin/main:{p}")).get("short")]
+    return f"A MAIN UPDATE LANDED ({', '.join(mains)}): push nothing and end." if mains else "NO MAIN UPDATE LANDED: rebase on origin/main, keep both runs' rows, preflight.py, push."
 
 
-def the_call(parts, named, gone):
-    """The first lines of a log's print: the call as the headings give it, and whether it changed after the log was opened. Headings are quoted, never read into a call of our own."""
-    title = re.search(r"(?m)^# .*", parts[0])[0].strip()
-    said, steps, before = set(CALL.findall(title)), [], 0
-    for i in named:
-        words, same = calls(heading(parts[i])), "unchanged" in heading(parts[i]).lower()
-        if said and words != said and not (same and words < said):       # "WATCH to SKIP", then "SKIP unchanged": one change
-            maybe = [j for j in range(before + 1, i + 1) if (ENTRY.match(parts[j]) or j == i) and "unchanged" not in heading(parts[j]).lower()]
-            steps += [f"  by: {heading(parts[i])}"]
-            if maybe and (maybe != [i] or i in gone):
-                steps += ["      the change itself is in one of:", *(f"      {heading(parts[j])}" + (" (left out below: open the file for it)" if j in gone else "") for j in maybe)]
-        said, before = words, i
-    if steps:
-        out = ['THE CALL CHANGED after this log was opened. The title and "System call" are the first call, not the current one.', f"  opened as: {title}", *steps]
-    elif named and not CALL.search(title):
-        out = ['The call, by the headings (the title names none, so check "System call" against it):']
-    elif named:
-        out = ["The call has not changed since this log was opened, by the headings:"]
-    else:
-        return [f'No update\'s heading names the call. The title: {title}', '  Every update whose heading doesn\'t say "unchanged" is printed: the newest of them holds the current call.']
-    out.append(f"  newest heading that names it: {heading(parts[named[-1]])}")
-    after = [heading(p) for p in parts[named[-1] + 1:] if ENTRY.match(p) and "unchanged" not in heading(p).lower()]
-    return out + ([f"  AFTER THAT, naming no call, so read each below: {'; '.join(after)}"] if after else [])
-
-
-def log(text, name):
-    parts = re.split(r"(?m)^(?=## )", text)
-    if len(parts) < 2 or not re.search(r"(?m)^# ", parts[0]):
-        raise Whole(name, 'no "# " title with "## " parts under it')
-    ups = [i for i, p in enumerate(parts) if ENTRY.match(p)]
-    heads = [heading(parts[i]) for i in ups]
-    days = [month_day(h, name) for h in heads]
-    if days != sorted(days):
-        raise Whole(name, "its updates are not in order of date")
-    named = [i for i, p in enumerate(parts) if i in ups and CALL.search(heading(p)) or CHANGE.match(p) and CALL.search(heading(p))]
-    sure = named[-1] if named else 0                            # from here on no heading names the call
-    gone = [i for i in ups[:-2] if i <= sure and named or "unchanged" in heading(parts[i]).lower()]
-    out = the_call(parts, named, gone) + [""] + [p.rstrip("\n") + "\n" for i, p in enumerate(parts) if i not in gone]
-    if not gone:
-        return out + [f"LEFT OUT: nothing ({len(ups)} updates; the whole file is above)."]
-    names = []
-    for i in gone:
-        head = [h for h in parts[i].split("\n") if h.startswith("#")]
-        names.append(f"  {head[0]} ({size(parts[i])})" + "".join(f"\n      {h}" for h in head[1:]))
-    return out + [f"LEFT OUT: {len(gone)} earlier updates. Open {name} whole to verify it, to change its call, or for one of these:", *names]
-
-
-# ------------------------------------------------------------------ windows
-def windows(text, asked):
-    """(lines, exit code)"""
-    name = "`research-data` rarity/resort_windows.md"
-    top, *parts = re.split(r"(?m)^(?=## )", text)
-    if "Run date:" not in top:
-        raise Whole(name, "no run date above the first resort")
-    have = {p.split("\n", 1)[0][3:].strip(): p for p in parts}
-    for resort, p in have.items():
-        for w in (3, 5, 7):
-            part = re.search(rf"(?ms)^### {w}-day windows\n(.*?)(?=^### |\Z)", p)
-            if not part or f"#### {w}-day, all complete seasons" not in part[1] or not re.search(r"Rare \(p90\)", part[1]):
-                raise Whole(name, f"{resort} has no {w}-day table for all complete seasons")
-    out = [top.rstrip("\n"), ""]
-    known = {k.lower(): k for k in have}
-    names, lost = [], []
-    for a in asked:
-        resort = known.get(RESORTS.get(a.upper(), a).lower())
-        if not resort:
-            lost.append(a)
-            continue
-        names.append(resort)
-        out += [have[resort].rstrip("\n"), ""]
-    if lost:
-        codes = ", ".join(f"{c} ({r})" for c, r in RESORTS.items() if r in have)
-        out.insert(0, f"NO WINDOWS FOR {', '.join(lost)}: that page has no part under that code or name, so how rare the storm is there can't be said from it. Codes that work: {codes}. "
-                   f"By name: {', '.join(r for r in have if r not in RESORTS.values())}.\n")
-    return out + [f"LEFT OUT: {', '.join(r for r in have if r not in names)}."], 1 if lost else 0
-
-
-# ------------------------------------------------------------------ main
 def main(argv=None, now=None):
-    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0], allow_abbrev=False)
-    sub = ap.add_subparsers(dest="what", required=True)
-    p = sub.add_parser("decisions")
-    p.add_argument("--find", nargs="+", metavar="WORD")
-    sub.add_parser("plumes")
-    p = sub.add_parser("discussions")
-    p.add_argument("pils", nargs="*", metavar="AFDxxx")
-    p.add_argument("--refs", action="store_true")
-    sub.add_parser("log").add_argument("file")
-    sub.add_parser("windows").add_argument("resorts", nargs="+")
-    a = ap.parse_args(argv)
-    now = now or dt.datetime.now(dt.timezone.utc)
-    for stream in (sys.stdout, sys.stderr):
-        if hasattr(stream, "reconfigure"):
-            stream.reconfigure(encoding="utf-8")
-    code = 0
-    try:
-        if a.what == "decisions":
-            text = (ROOT / "DECISIONS.md").read_text(encoding="utf-8")
-            out = find(text, a.find) if a.find else decisions(text, file_before("DECISIONS.md"), ROOT)
-        elif a.what == "plumes":
-            cfg = json.loads((HERE / "plumes.json").read_text(encoding="utf-8"))
-            out = plumes(branch_file("plumes", "manifest.json"), {"ens": [s["code"] for s in cfg["ensemble_sites"]], "rrfs": cfg["rrfs_sites"]}, now)
-        elif a.what == "discussions":
-            cfg = json.loads((HERE / "experts.json").read_text(encoding="utf-8"))["nws"]
-            pils = [x.upper() for x in a.pils] or OFFICES
-            if any(x not in cfg["fallback"] or not x.startswith("AFD") for x in pils):
-                raise SystemExit(f"STOP: only discussions the archive keeps: {', '.join(x for x in cfg['pils'] if x.startswith('AFD'))}.")
-            try:
-                index = branch_file("experts", "nws/index.csv")
-            except Whole:
-                index = None
-            out, code = discussions(pils, cfg, now, web, index,
-                                    lambda path: branch_file("experts", path, fetch=False), a.refs)
-        elif a.what == "log":
-            path = pathlib.Path(a.file)
-            path = path if path.is_file() else ROOT / a.file
-            if not path.is_file():
-                raise SystemExit(f"STOP: no file {a.file}.")
-            out = log(path.read_text(encoding="utf-8"), a.file)
-        else:
-            out, code = windows(branch_file("research-data", "rarity/resort_windows.md"), a.resorts)
-    except Whole as e:
-        print(f"READ WHOLE: {e.args[0]}: {e.args[1]}. Nothing of it is printed here; open it itself.")
-        return 1
-    print("\n".join(out))
-    return code
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    do = ap.add_mutually_exclusive_group(required=True)
+    do.add_argument("--for", dest="what", choices=tuple(STARTS))
+    do.add_argument("--due", action="store_true")
+    do.add_argument("--row", nargs=3, metavar=("SITE", "FIRST", "INCHES"), help="a site code, its number's first report morning still ahead, the new most likely")
+    do.add_argument("--landed", action="store_true")
+    a, now = ap.parse_args(argv), now or dt.datetime.now(dt.timezone.utc)
+    if a.due:
+        return print(due(now, su.load(ad.ROOT, SAVES), (ad.ROOT / "live" / "states.md").read_text(encoding="utf-8")))
+    if a.row:
+        return print(row(bs.read_forecasts(ad.ROOT), ad.our_calls(ad.ROOT, now.astimezone(ad.MT).date())[1], a.row[0], a.row[1], float(a.row[2]), now))
+    if a.landed:
+        return print(landed())
+    subprocess.run(["git", "-C", str(ad.ROOT), "fetch", "-q", "--depth", "1", "origin", *(f"+refs/heads/{b}:refs/remotes/origin/{b}" for b in ("flow", "site"))], check=True)
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
+        print("\n".join(report(a.what, ad.Git(), now, tmp)))
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    main()

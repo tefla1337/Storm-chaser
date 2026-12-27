@@ -64,8 +64,8 @@ Agreed Dec 11.
 - The flow fetcher stores whatever cycle is newest (00/06/12/18z).
 
 ### Always
-- **Short reads (`short_read.py`, Dec 26):** an update took in an estimated 165,000 to 225,000 tokens before it thought; the commands take about 45,000 to 55,000 off. A forecast
-  reads less than before (older decisions, a log's middle updates, earlier discussions), so it is `m18`. What each prints and leaves out, and when it sends the run to the whole file: its header. On the six updates of Dec 24 to
+- **Short reads (`read_parts.py`, Dec 26):** an update took in an estimated 165,000 to 225,000 tokens before it thought; the commands take about 45,000 to 55,000 off. A forecast
+  reads less than before (older decisions, a log's middle updates, earlier discussions), so it is `m19`. What each prints and leaves out, and when it sends the run to the whole file: its header. On the six updates of Dec 24 to
   26, nothing written was found to need a part of `DECISIONS.md`, the discussions or the open Jackson logs that is left out.
   A short update's commit subject must not be `Update <date>` with only overnight, morning or afternoon after it: `decisions` finds the last main update by exactly that.
 - **`latest/nbm.md`:** the baseline the NWS and forecasters adjust from. Its snow carries the NBM's own snow ratio. Why its water stops at 36 h: `DECISIONS.md` Dec 22, `pipeline/fetch_nbm.py` header.
@@ -308,10 +308,27 @@ A link in the message: Aybars, Dec 14 (then the brief's; the app's since the bri
   makes a second counted row beside the overnight one, as an afternoon's already did.
 - **The task's prompt,** kept here word for word; change it with the task: "Storm Chaser overnight update for Aybars. 1. Attach the GitHub repo tefla1337/Storm-chaser with push access (add_repo) and clone it. Read CLAUDE.md.
   2. Open pipeline/SCAN.md, read it from the top, and do its section "The overnight update", whole. Today's date is the current date in America/Denver. 3. Commit and push to main. Send no notification and no message to
-  anyone: end with one line saying what changed."
+  anyone, unless that section asks for one: end with one line saying what changed."
 - **It runs in the cloud:** nothing it reads needs his PC. OpenSnow, WeatherBell, the stakes and the reports do, or aren't up yet.
 
+## The short updates
+- Aybars, Dec 26 2026: an update "every time a major new thing comes out, which matches how I typically operate", tried through Jan 3 with the usage watched (`DECISIONS.md`). The steps are all in `pipeline/SCAN-SHORT.md`, so that a run reads that and not `SCAN.md`:
+  the morning update of Dec 26 made 130 calls and cost $11 at list price, an old light afternoon look 31 calls and $2.15 (measured Dec 26). Target here: about 25 calls and $2.
+- **Labels:** a short update dates no section of the words. It leaves the last main update's headings, so nothing can take it for that update, and adds one, `## Latest look`, which the page shows until a main update is written. Its rows end `/short@HH:MM`, and its
+  file in `live/updates/` says `"short"` and, when nothing moved, `"quiet"`: the page's list, "What changed" and "newer runs" then go on from the update before it. Grading: `score_forecasts.py` header, "Short updates".
+- **One missed is no alert.** The main update after it reads the same runs. The afternoon one missed is made up by the 4:35 one (`SCAN-SHORT.md` step 1); no email before 4 pm.
+- **Clock:** the task opens a little before its run is due and waits (`wait_runs.py` header has when each run landed). All four open at a quarter past, with one prompt; the run finds its job from the clock (`short_read.py --due`).
+- **From Mar 14 2027** (daylight time) every run lands an hour later: the three of the day open at 1:15, 5:15 and 7:15 pm, with the hours and cutoffs in `SCAN-SHORT.md` moved by one. The 00z European run then lands about 12:35 am, after midnight, where that file's day no longer fits: drop the 11:30 one.
+- **The tasks.** Two, with one prompt: `CRON_TZ=America/Denver 15 12,16,18 * * *` with the phone on, and `CRON_TZ=America/Denver 15 23 * * *` with notifications off. Afternoon update: `CRON_TZ=America/Denver 5 13 * * *`. Each run opens as a thread of the project "Storm Chaser Beta", and its message is posted there.
+- **Switching on, in this order:** (1) merge; (2) from Dec 28, move the afternoon task to 1:05 pm; (3) only then create or widen the task that opens at 4:15 pm. The other way round, the 4:15 one finds no afternoon update and does a second one beside the one that opens at 4:05. On Dec 27 the afternoon update still opens at 4:05 pm, so only 12:15, 6:15 and 11:15 pm run (`15 12,18` for that day); `short_read.py --due` refuses the 4:15 one before `PM_EARLY_FROM` (`score_forecasts.py`, Dec 28), the day the 4 pm missed-update alert starts too.
+- **What a number is set against:** the update that last logged it (`short_read.py` header), not the newest one: an update that leaves a number alone would otherwise start the count again, and moves just under the bar would pile up unseen.
+- **The prompt,** kept here word for word; change it with the task: "Storm Chaser short update for Aybars. 1. Attach the GitHub repo tefla1337/Storm-chaser with push access (add_repo) and clone it. 2. Open pipeline/SCAN-SHORT.md and do it, whole; it tells you from the clock which
+  update this is. Read no other file of the repo unless it sends you there. Today's date is the current date in America/Denver. 3. Commit and push to main. End with the message its step 6 asks for and nothing else. If it says to be quiet, send no notification and no message to anyone: end with the one line it gives."
+
 ## The afternoon update
+- **At 1:25 pm, not 4:35 (Aybars, Dec 26 2026, with the short updates):** the European ensemble is now read from ECMWF's own files about three hours sooner (`pipeline/early_ens.py`). What it gives up is made up at 4:35 and 6:20: Utah's 12z charts, the afternoon discussions of Riverton, Grand Junction and Boulder, Colorado's
+  avalanche rating for tomorrow, tomorrow's drive and the stake baseline after the 4 pm clearing. The next points are from before that. **The task's prompt:** "Storm Chaser afternoon update for Aybars. 1. Attach the GitHub repo tefla1337/Storm-chaser with push access (add_repo) and clone it. Read CLAUDE.md.
+  2. Open pipeline/SCAN.md, read it from the top, and do its section "The afternoon update", whole. Today's date is the current date in America/Denver. 3. Commit and push to main. End with the message its Write step 8 asks for."
 - **Starts when the runs are in (Aybars, Dec 26 2026):** it was 5:17 pm by the clock, the morning one 10:07 am. Measured Dec 18 to 26 (MST): the European ensemble is parsed about 4:10 to 4:22, Utah's
   chart readings about 4:32 when the charts post on time (3 of 8 afternoons, Dec 18 to 25; some never). Of 28 changes to Alta and Jackson numbers since mid-December, "Moved the call" named NBM in 18, an ensemble in 17, NWS in 14, a forecaster in 8.
   The prompt can't be edited, so the task opens at 4:05 pm and step 1 waits (`wait_runs.py`). What it gives up: Boulder's late discussion (4:34 to 5:24 pm) is often not out yet. The morning's 9:35 is
@@ -420,7 +437,9 @@ The prompt (this is the copy; the live scheduled message is updated to match it 
     of its own, started from the newest NBM (tomorrow's report at five resorts: the three-model average) with a starting range (Write step 4, "The rest of a falling storm"; a new card of that name, `model-trust.md`). The call from before the storm stays the graded one.
   - `m17`, from 2026-12-26 (the merge commit of the PR that added the overnight update; correct the date if it merges later): the day's numbers are made about 4:35 am from the 00z ensembles and the overnight discussions,
     before the forecasters' posts and the resort reports; the 9:35 update moves only what those change (§1).
-  - `m18`, from 2026-12-27 (the merge commit of the PR that added `pipeline/short_read.py`; correct the date if it merges later): the same sources and rules, less of four of them read: `DECISIONS.md`, open logs, the discussions
+  - `m18`, from 2026-12-27 (the merge commit of the PR that added the short updates; correct the date if it merges later): the afternoon's numbers are made about 1:25 pm on the 12z European ensemble, before Utah's 12z charts and the afternoon discussions (§1); between the main updates a number moves when the
+    average of NBM, the European and the American ensemble has moved by 5", or by 2" and a third, by about what the average moved (`SCAN-SHORT.md`).
+  - `m19`, from 2026-12-27 (the merge commit of the PR that added `pipeline/read_parts.py`; correct the date if it merges later): the same sources and rules, less of four of them read: `DECISIONS.md`, open logs, the discussions
     and the resort windows by command, whole only to verify a log or change its call, or when the command says so (§1).
 - Not `research/PLAN.md` §7's replay `method` (`pb-<main SHA>+<model ID>`): that labels replay rows by playbook
   copy; here `m…` maps to its `main` SHA in this log, and `writer`'s model is the same model ID shortened.

@@ -264,8 +264,8 @@ def test_three_way_left_its_line():
     one(want, (F, RAN, ""))
     one(want, (F, "28 10:12", "27 10:12"))                                              # yesterday's
     one(want, (F, "17:24", "10:12"), files=PM, pm=True)                                 # the morning's, in the afternoon
-    one(want, (F, "17:24", "15:59"), files=PM, pm=True)
-    assert run(PM, (F, "17:24", "16:00"), pm=True) == []
+    one(want, (F, "17:24", "13:14"), files=PM, pm=True)
+    assert run(PM, (F, "17:24", "13:15"), pm=True) == []
     none = (F, "logged 0 rows.", f"{bc.tw.NO_DATA}, the season archive could not be fetched.")
     one("BY HAND: three_way.py ran, but no run data was read, the season", none)        # it ran and read nothing: never a pass
     one("BY HAND: three_way.py ran, but no run data was read, the season", none, files=PM, pm=True)
@@ -329,11 +329,11 @@ def test_owed_number():
     one("CHECK BY HAND: 3\"+ can't be ruled out: Copper, can't tell: American Wed 12/30 to Thu 12/31 (run is 13 h old)",
         files={**FILES, O: owed_file(unsure=[("CO070", "American", 30, 31, (3.4, 3.4)), ("CABTP", "NBM", 29, 30, (3.4, 3.4))])})      # Winter Park's row holds it
     assert run({**FILES, O: owed_file(unread=[("CO070", "American", 31)])}) == []       # a gap that can't hide 3"
-    # a morning update that ran late made its file after 4 pm: checked, until the evening's update is in the brief
+    # a morning update that ran late made its file after 1:15 pm: checked, until the evening's update is in the brief
     one(want, files={**FILES, O: owed_file("2026-12-28T23:05", **due)})
     assert run({**FILES, B: BRIEF + UPDATE, O: owed_file("2026-12-28T23:05", **due)}) == []
-    assert run({**PM, O: owed_file("2026-12-28T23:00")}, pm=True) == []                 # 4:00 pm is the evening's, 3:59 isn't
-    one("MISS: live/owed.json is not from this update", files={**PM, O: owed_file("2026-12-28T22:59")}, pm=True)
+    assert run({**PM, O: owed_file("2026-12-28T20:15")}, pm=True) == []                 # 1:15 pm is the afternoon's, 1:14 isn't
+    one("MISS: live/owed.json is not from this update", files={**PM, O: owed_file("2026-12-28T20:14")}, pm=True)
     not_run = "MISS: live/owed.json is not from this update"
     one(not_run, (O, None, None))
     one(not_run, files={**FILES, O: owed_file("2026-12-27T17:10")})
@@ -1222,6 +1222,71 @@ def test_overnight_a_rating_that_is_not_out_yet():
     lone(says, *near, files=words(Q, "Teton Pass opens with the morning update."))
     # Colorado's is out the evening before
     lone("GO in Colorado: no avalanche line", (S, "- Avalanche (CAIC, Vail and Summit): considerable, wind slab.", "- Avalanche: today's rating comes with the morning update."))
+
+
+def test_in_the_afternoon_colorados_rating_for_tomorrow_is_not_out_yet():
+    rated = "- Avalanche (CAIC, Vail and Summit): considerable, wind slab."
+    line = "- Avalanche: Colorado's rating for tomorrow comes at 4:30."
+    assert nobrief(QPM, (S, rated, line), pm=True) == []
+    lone("GO in Colorado: no avalanche line", (S, rated, line), files=Q)                              # the overnight one has today's
+    says = "GO in Colorado: no avalanche line"
+    assert [x for x in short((S, rated, line)) if says in x], "after 4:30 the short update puts it in, moved or not"
+    assert not [x for x in short() if says in x]
+
+
+@mock.patch.object(bc.sys.modules["rules_check"], "NO_BRIEF_FROM", "2026-12-28")
+@mock.patch.object(bc, "NO_BRIEF_FROM", "2026-12-28")
+def short(*before, edits=(), said="The 18z runs are in; nothing moved.", late=(), at="18:26", checked="18:28", save=True):
+    """brief_check.py --short after an afternoon update (QPM, with the edits `before`) and a short one's edits; late: edits after its save."""
+    import save_update as su
+    with tempfile.TemporaryDirectory() as t:
+        t = pathlib.Path(t)
+
+        def put(them):
+            for name, old, new in them:
+                text = (t / name).read_text(encoding="utf-8")
+                assert old in text, (name, old)
+                (t / name).write_text(text.replace(old, new) if old else text + new, encoding="utf-8")
+        for name, text in QPM.items():
+            (t / name).parent.mkdir(parents=True, exist_ok=True)
+            (t / name).write_text(text, encoding="utf-8")
+        put(before)
+        su.save(t, mt("2026-12-28", "17:38"), None)
+        put(edits)
+        if save:
+            su.looked(t, mt("2026-12-28", at), said)
+            with mock.patch.object(su.subprocess, "run", return_value=mock.Mock(stdout="")):
+                su.save(t, mt("2026-12-28", at), None, True)
+        put(late)
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            code = bc.main(["--issued", "2026-12-28", "--main", str(t), "--short"], now=mt("2026-12-28", checked))
+    out = buf.getvalue().strip().split("\n")
+    assert code == (0 if out == ["2026-12-28 short update: all checks passed"] else 1), out
+    return out if code else []
+
+
+def test_a_short_update():
+    row = PMROW.replace("m/afternoon", "m/short@18:22")
+    at11 = (S, "I'm at 10", "I'm at 11")
+    assert short() == [], "it moved nothing"
+    alone = lambda says, *a, **k: [x for x in short(*a, **k) if not x.startswith("(checked as")] == [y for y in short(*a, **k) if says in y] != []  # noqa: E731
+    assert alone("live/updates/ has no file from this update", save=False) or "has no" in short(save=False)[0]
+    assert alone("its sentence is 201 characters", said="x" * 201) and short(said="x" * 200) == []
+    assert alone("the saved update is older than the files (states changed since)", late=[at11])
+    assert "has no \"## Latest look\" of this update" in short(late=[(V, "6:26 pm", "4:41 pm")])[0]
+    # a number moved: the row and the words that name it
+    ten = row.strip()
+    assert short(edits=[(F, "", ten + "\n")]) == [], "a row with the same numbers"
+    out = short(edits=[at11])
+    assert [x for x in out if "says 11\" for Winter Park, no row logged today has it" in x], out                  # words with no row behind them
+    assert "method m1" in short(edits=[(F, "", ten.replace(f",{M},", ",m1,") + "\n")])[0]
+    # a call for tomorrow after 9 pm, and one for the day after
+    new = lambda day, clock: (D, "", f"call,2026-12-28,{clock},Colorado,CABTP,,{day},{day},{day},SKIP,medium,3,{M},m/short@{clock},,,,\n")  # noqa: E731
+    night = dict(at="23:33", checked="23:35")
+    assert [x for x in short(edits=[new("2026-12-29", "23:31")], **night) if "a call for tomorrow after 9 pm" in x]
+    assert not [x for x in short(edits=[new("2026-12-30", "23:31")], **night) if "after 9 pm" in x]
+    assert not [x for x in short(edits=[new("2026-12-29", "18:22")]) if "after 9 pm" in x]
 
 
 def test_overnight_keeps_last_evenings_words_about_today():

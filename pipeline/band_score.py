@@ -275,7 +275,7 @@ def load_live(main, standing=False):
     out = []
     rows = sf.split_slips(read_forecasts(main))[0]
     rows = [rows[i] for i in sf.standing(rows)] if standing else [r for r in rows if not sf.in_updates(r.get("issued"))]
-    revs = {} if standing else sf.same_day_revisions(rows)
+    revs = {} if standing else sf.not_counted(rows)
     for r in system_ranged(r for i, r in enumerate(rows) if i not in revs):
         first, last, _ = sf.snow_window(r)
         resort = primary.get(r["site"].strip())
