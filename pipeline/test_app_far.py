@@ -37,6 +37,16 @@ def plain(x):
     return {k: x[k] for k in ("word", "of", "to")}
 
 
+def test_what_the_mornings_bring_on_average():
+    assert all(len(v) == 13 for v in af.MORNING.values())
+    on = lambda c, *d: round(af.average(c, dt.date(*d), dt.date(*d)), 3)  # noqa: E731
+    assert (on("STORM", 2026, 12, 1), on("STORM", 2027, 1, 20), on("SMASS", 2027, 3, 31)) == (1.91, 2.49, 1.83)     # the table's own dates
+    assert on("STORM", 2027, 1, 15) == 2.38 and on("CABTP", 2027, 4, 6) == 1.77                                     # between two of them, and past the last
+    got = af.words(RUN_ID, usual(.7))
+    assert got["STORM"]["2027-01-04"]["avg"] == round(sum(on("STORM", 2027, 1, d) for d in (4, 5, 6, 7)), 1) == 9.1 and got["STORM"]["2027-01-03"]["avg"] == 11.3        # what is usual, whatever the run says
+    assert [[x["avg"] for x in got[c].values()] for c in ar.PLACES] == [[14.5, 11.8], [12.7, 10.3]], "Alta's and Jackson's average, in the chart's inches: moves with ar.WATER and far_usual.json only"
+
+
 def test_from_the_10th_or_11th_report_to_the_14th():
     fell = np.zeros((2, 360))
     fell[0, 24 * 9 + 11] = 1                                                     # the last hour of the 9th morning
@@ -59,9 +69,12 @@ def test_the_word_and_its_share():
 def test_what_colorados_box_says():
     for times, said in ((.5, "Very quiet"), (.51, "Quiet"), (.75, "Quiet"), (.76, "Around average"), (1.24, "Around average"), (1.26, "Active"), (1.49, "Active"), (1.51, "Very active")):
         assert {af.words(RUN_ID, usual(times))[c]["2027-01-04"]["say"] for c in af.MORNING} == {said}, times
+    for a, b in ((.7, .7), (1.6, 1.2), (.5, 1.5), (1, 1), (.8, 1.2)):                                           # v2 drops the first sentence where it shows the inches: it must end at the first full stop and stand alone
+        first = af.words(RUN_ID, {"European": usual(a)["European"], "American": usual(b)["American"]})["STORM"]["2027-01-04"]["why"][0].split(".")[0]
+        assert "ensembles" in first or "the European has" in first, first
     x = af.words(RUN_ID, usual(.7))["STORM"]["2027-01-04"]
     assert x["by"] == {"European": .7, "American": .7} and len(x["why"]) == 2 and x["why"][0] == "Both ensembles are below what they usually show this far out: each has about three quarters of its usual snow."
-    assert set(af.words(RUN_ID, usual(.7))["CLN"]["2027-01-04"]) == {"word", "of", "to"}                                                                                      # Alta and Jackson keep their inches
+    assert set(af.words(RUN_ID, usual(.7))["CLN"]["2027-01-04"]) == {"word", "of", "to", "avg"}                                                                                      # Alta and Jackson keep their inches
     split = {"European": usual(1.6)["European"], "American": usual(.6)["American"]}
     x = af.words(RUN_ID, split)["SMASS"]["2027-01-03"]
     assert x["say"] == "Around average" and x["why"][0] == "The two ensembles disagree this far out: the European has about half again its usual snow, the American about two thirds. The word is the middle of the two."
@@ -167,7 +180,7 @@ def test_alta_and_jackson_from_the_chart():
         for times, word in ((1, "about usual"), (1.3, "snowier"), (.7, "quieter")):
             put(radar(times))
             run, by = af.chart(site, NOW)
-            assert run == RUN_ID and af.words(run, by) == {c: {d: {"word": word, "of": times, "to": "2027-01-07"} for d in ("2027-01-03", "2027-01-04")} for c in ar.PLACES}, (times, af.words(run, by))
+            assert run == RUN_ID and {c: {d: plain(x) for d, x in v.items()} for c, v in af.words(run, by).items()} == {c: {d: {"word": word, "of": times, "to": "2027-01-07"} for d in ("2027-01-03", "2027-01-04")} for c in ar.PLACES}, (times, af.words(run, by))
         twice = radar(1)
         for c in ar.PLACES:                                                                                         # another water factor moves the inches, not the word
             twice["raised"] = twice["raised"] | {c: {n: 2 * v for n, v in ar.WATER[c].items()}}
