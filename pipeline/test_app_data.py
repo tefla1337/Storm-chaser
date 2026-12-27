@@ -678,6 +678,19 @@ def test_new_snow_by_day_is_the_report_then_ours_then_nbm():
         "2026-12-28": (7, "ours", 2, True), "2026-12-29": (2, "ours", 7, True), "2026-12-30": (.4, "nbm", 2, True)}
 
 
+def test_tomorrows_nws_number_survives_the_evening():
+    """At 8 pm the newest grid has lost tomorrow's first two steps: they come from the grid before, and the morning says so."""
+    row = {"t_lo_f": 10, "t_hi_f": 20, "wind_mph": 5, "wind_dir": "W", "gust_mph": 9, "sky": [10, 10], "wx": "", "pop": 0}
+    site = lambda issued, t0, xs: {"sites": {"STORM": {"wfo": "GJT", "update": issued, "fetched": issued, "rows": [
+        row | {"t": (dt.datetime.fromisoformat(t0) + dt.timedelta(hours=6 * i)).strftime("%Y-%m-%dT%H:%MZ"), "snow_in": x} for i, x in enumerate(xs)]}}}
+    git = Git({"runs/nws/202612221117.json": json.dumps(site("2026-12-22T11:00+00:00", "2026-12-22T06:00", [0, 1.0, 2.0, 1.0, 1.0, 0, 0, 0, 0])),
+               "runs/nws/202612230217.json": json.dumps(site("2026-12-23T02:00+00:00", "2026-12-23T00:00", [0.2, 3.0, 0.5, 0, 0, 0]))})
+    at = dt.datetime(2026, 12, 23, 3, tzinfo=ad.UTC)
+    got = {m["d"]: m for m in ad.models(git, "runs", at, [], ROOT / "nowhere")[0]["STORM"]["mornings"]}
+    assert (got["2026-12-23"]["nws"], got["2026-12-23"]["nwsParts"]) == (7.0, True), got      # 1 + 2 + 1 + 3: the step under way isn't the 0.2 left of it
+    assert got["2026-12-24"] == {"d": "2026-12-24", "nws": .5}
+
+
 def test_a_stalled_nws_read_gives_no_day_a_tag():
     row = {"t_lo_f": 10, "t_hi_f": 20, "wind_mph": 5, "wind_dir": "W", "gust_mph": 9, "snow_in": 0.0, "sky": [10, 10], "wx": "", "pop": 0}
     site = lambda read: {"wfo": "BOU", "update": "2026-12-22T00:00:00+00:00", "fetched": read, "rows": [row | {"t": f"2026-12-22T{h}:00Z"} for h in (12, 18)]}

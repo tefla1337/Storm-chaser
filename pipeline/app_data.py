@@ -13,7 +13,7 @@ Where each number comes from, so the page can never disagree with the brief:
   day than the newest brief, the briefs have stopped: its text and link are left out (words()). Read off the dates, so no switch day is set here.
 - Forecasters: live/experts.csv, our short summary, the logged inches where the summary leaves them out (amount()), and the link of each forecaster's newest post, 48 h back.
 - Models by report morning, all 5 am to 5 am MST: NBM (app_maps.py's "sites", the same numbers as the snowfall map's labels), the
-  NWS grid (nws_rows.pick) and the Utah Snow Ensemble's two family means (runs-<season> utah/<site>-fam, only steps that pass
+  NWS grid (nws_rows.pieced, each 6 h step from the newest grid issued before it began; `nwsParts` where that took more than one) and the Utah Snow Ensemble's two family means (runs-<season> utah/<site>-fam, only steps that pass
   utah_fam_read.plausible(), as the scorer reads them; where the two lines overlap only the visible one is read: `about`, `one`). A morning with a missing end is left out. NBM's low, high and gust: flow runs/nbm, 6 am to 6 am MT.
 - Next 60 h by the hour: the RRFS ensemble's mean snow, from the Utah chart as saved (rrfs/<day>.csv, part B, `verified` only).
 - Short range for the next morning report only (Aybars, Dec 23: no days past that): HRRR (app_days.report_snow()) beside the average and the range of
@@ -687,7 +687,7 @@ def models(git, runs, now, problems, maps):
                     put(c, d["morning"], lo=d["t_lo_f"], hi=d["t_hi_f"], gust=d["gust_max_mph"])
 
     def nws():
-        paths = git.newest("flow", "runs/nws", 12)
+        paths = git.newest("flow", "runs/nws", 48)   # about a day and a half: late in the evening, tomorrow's first step began 18 h ago
         snaps = [(pathlib.PurePosixPath(p).stem, json.loads(git.read("flow", p))) for p in paths]
         head["nws"], old = {}, []
         for c in SITES:
@@ -703,10 +703,10 @@ def models(git, runs, now, problems, maps):
             for k in range(1, 8):
                 d = today + dt.timedelta(k)
                 try:
-                    _, _, xs = nr.pick(snaps, c, d, d, now)
+                    xs, issues = nr.pieced(snaps, c, d, now)
                 except ValueError:
                     continue
-                put(c, d.isoformat(), nws=r1(sum(xs)))
+                put(c, d.isoformat(), nws=r1(sum(xs)), **({"nwsParts": True} if len(set(issues)) > 1 else {}))
         if old:
             raise ValueError(f"not read for over 18 h: {', '.join(old)}")
 
