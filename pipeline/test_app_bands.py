@@ -168,9 +168,8 @@ def test_the_whole_file():
     assert b["wind"][1]["dir"] == 270 and b["wind"][1]["mph"] == 22 and j["maps"]["copper"]["wind"][1]["mph"] == 13                # 600 hPa times 0.6
     assert j["maps"]["highlands"]["stake"] is None and j["maps"]["highlands"]["wind"][1] is None                              # no snow on the map there
     assert len(asked) == len(set(asked))
-    # measured heights and the line above which snow is held flat go through to the page; the other mountains keep the steady rate alone
-    assert b["curve"] == FIXED["maps"]["jackson"]["curve"] and "top" not in b
-    assert {n: m.get("top") for n, m in j["maps"].items()} == {n: 11700 if n in ("copper", "winterpark", "abasin", "highlands") else None for n in j["maps"]}
+    # measured heights go through to the page; the other mountains keep the steady rate alone
+    assert b["curve"] == FIXED["maps"]["jackson"]["curve"]
     assert not any("curve" in m for n, m in j["maps"].items() if n != "jackson")
 
 

@@ -4336,6 +4336,7 @@ Only the spread over the mountain on the storm maps' Forecast snow view is in qu
   lean steep because low ground melts, so they can show live too steep, never too flat, and count only if Alta/Snowbird's come out at 0.75 to 0.95, where stakes say 0.85. They came out at 0.82.
 - **Added after the first readings, before the data they use was read:** (1) snow is held flat above the treeline (11,700 ft in Colorado, 10,500 ft in the Sierra) if the rate above it is 0.05 or less in three quarters of five Colorado flights and the Sierra's
   storm gaps, and none reaches 0.10; (2) Winter Park may bend only if the town's share of Berthoud Pass's water is within 10% of what it was before 1985; (3) Copper's snow station counts only if its method factor agrees within 0.15 at three places.
+- **(1) passed as written and was withdrawn after review:** one line up to the summits hid that depth goes on growing to about 12,000 to 12,600 ft in three of the five flights. Nothing in Colorado changes.
 - One of the five Sierra gaps was first run on the wrong pair of dates; the right pair is a storm §62 leaves out anyway (net melt). Result: `backtest.md`, "Where does new snow land by height on each mountain?"
 
 ## Order
