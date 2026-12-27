@@ -496,21 +496,24 @@ def test_scan_few_messages():
     assert f'len(d["summary"]) > {said}:' in source, said
 
 
-def test_scan_is_read_in_four_parts():
-    """SCAN.md's first line: four line ranges that cover the whole file, none longer than one call prints."""
-    scan = (HERE / "SCAN.md").read_text(encoding="utf-8")
-    lines, first = scan.splitlines(True), scan.split("\n")[2]
-    limit = 1024 * int(re.search(r"A call prints (\d+) KB at most", scan)[1])
-    got = [(int(a), len(lines) if b == "$" else int(b)) for a, b in re.findall(r"'(\d+),(\d+|\$)p'", first)]
-    assert "`sed -n '1," in first and "p' pipeline/SCAN.md`" in first and len(got) == 4 and first.endswith(",$p'`."), first
-    ends, at = [0], [0]
-    for x in lines:
-        at.append(at[-1] + len(x.encode()))
-    ends += [min(range(len(at)), key=lambda i: abs(at[i] - at[-1] * k / 4)) for k in (1, 2, 3)] + [len(lines)]
-    new = " · ".join(f"{a + 1},{b}" for a, b in zip(ends, ends[1:]))
-    assert [a for a, _ in got] == [1, *(b + 1 for _, b in got[:-1])] and got[-1][1] == len(lines), f"the parts leave lines out or repeat them; use {new}"
-    long = [f"{a},{b}: {at[b] - at[a - 1]}" for a, b in got if at[b] - at[a - 1] > limit]
-    assert not long, f"over {limit} bytes, so a call would lose its end: {long}; use {new}, and shorten the file if that is no help"
+def test_scan_is_read_in_parts():
+    """SCAN.md's first line: its own commands, run as written, give back the whole file, none printing more than one call can, now and until the last part is full."""
+    scan = (HERE / "SCAN.md").read_bytes()
+    first = scan.decode("utf-8").splitlines()[2]
+    limit = 1024 * int(re.search(rb"A call prints (\d+) KB at most", scan)[1])
+    cmds = re.findall(r"`((?:head|tail) [^`]+)`", first)
+    assert "in five calls, all in one message" in first and len(cmds) == 5, first
+    last = int(re.fullmatch(r"tail -c \+(\d+) pipeline/SCAN\.md", cmds[-1])[1])
+    room = last - 1 + limit - len(scan)
+    assert room >= 0, f"SCAN.md is {-room} bytes too long for five parts: shorten it, or end the fifth command with `| head -c 28000` and add a sixth, `tail -c +{last + 28000} pipeline/SCAN.md`, to its first line"
+    with tempfile.TemporaryDirectory() as t:
+        copy = pathlib.Path(t) / "pipeline" / "SCAN.md"
+        copy.parent.mkdir()
+        for text in (scan, "é".encode() * (room // 2) + scan):   # as it is, and grown to the most five parts hold, every cut moved
+            copy.write_bytes(text)
+            parts = [subprocess.run(["bash", "-c", c], cwd=t, check=True, capture_output=True).stdout for c in cmds]
+            assert b"".join(parts) == text, "the parts leave some of the file out or repeat it: " + first
+            assert max(map(len, parts)) <= limit, f"over {limit} bytes, so a call would lose its end: {[len(p) for p in parts]}"
 
 
 def test_no_daily_file_can_turn_a_pull_request_red():

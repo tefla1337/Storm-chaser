@@ -1,6 +1,6 @@
 # The app's updates: procedure
 
-**Read this file in four calls, all in one message** (`cat` is cut): `sed -n '1,193p' pipeline/SCAN.md`, then `'194,385p'`, `'386,557p'` and `'558,$p'`.
+**Read this file in five calls, all in one message** (`cat` is cut): `head -c 28000 pipeline/SCAN.md` · `tail -c +28001 pipeline/SCAN.md | head -c 28000` · `tail -c +56001 pipeline/SCAN.md | head -c 28000` · `tail -c +84001 pipeline/SCAN.md | head -c 28000` · `tail -c +112001 pipeline/SCAN.md`. A part may start or end in the middle of a line.
 
 Three scheduled runs a day write the web app's words, snow numbers and calls by this file; four short ones between them read one new release each, by `pipeline/SCAN-SHORT.md` alone. Each starts when its news is in: the **overnight update** (opens at 4:05 am MT, in the cloud, waits for the 00z ensembles; it does the day's numbers, and nothing goes to his phone unless a GO or WATCH appears or falls), the **morning update** (9:35 am, when the forecasters' posts and most resort reports are up; shorter) and the **afternoon update** (opens at 1:05 pm, [waits for the 12z European ensemble](#wait-for-the-runs), writes by about 2). The short ones open at 12:15, 4:15, 6:15 and 11:15 pm. The early check, about 3:40 am, silent unless a GO covers that day: `pipeline/SCAN-EARLY.md`. Change steps here, not in the task prompts. Tiers and rules: `ROADMAP.md` §1–3. Why a step exists: `pipeline/SCAN-NOTES.md`, same headings. **The notes aren't part of the run's read.**
 
@@ -34,7 +34,7 @@ Each message rereads the whole run so far, about 250,000 tokens: aim for 35 over
 | Pages | `trend`, `nbm` · `nws` · `summary`, `manifest.json`, `cold_calm` and `similar` if due · `alta`, `obs`, the scorecard's top · `compare.json`, `app_radar.py` · but in the afternoon, `PMDEPD`, `PMDMRD` |
 | Discussions | A call of its own, time limit 5 minutes. Overnight all four, last; morning `… discussions --refs`, then only the new ones, by name |
 | Short range | Only once the [provisional call](#short-range-guidance-trial) is written down: `hours` · the RRFS plumes |
-| Numbers | One: `three_way.py --write`, `rest_of_storm.py`, `owed.py`, each `nws_rows.py --total` and `fam_total.py` you will quote |
+| Numbers | One: `three_way.py --write`, `rest_of_storm.py`, `owed.py`, each `nws_rows.py --total` and `fam_total.py` you will quote, `… lifts` if [Snowbird's lifts](#late-lifts-at-snowbird) need it |
 | Live trip | On the [draft call](#draft-call-and-live-trips) and its paragraphs, [item 8](#run-order): the blind forecast, then avalanche and roads. The rows wait for its answer |
 | Rows | One: rows, `live/` logs, `TODO.md`, the scripts that follow the rows. Then both word files, the state detail first, in one message |
 | Check | One: `day_split.py`, `save_update.py`, `brief_check.py`, `preflight.py`. Then one with every fix, ending in the same four |
