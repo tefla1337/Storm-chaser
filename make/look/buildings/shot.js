@@ -1,0 +1,15 @@
+// shot.js <out> <map> <x> <z> <dist> <azimuth deg> <elev deg> [w h phone photo quality]
+const {chromium,webkit}=require('/opt/node22/lib/node_modules/playwright');
+(async()=>{const jobs=JSON.parse(process.argv[2]);const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--no-sandbox']});
+ for(const J of jobs){const T0=Date.now();const c=await b.newContext(J.phone?{viewport:{width:390,height:844},deviceScaleFactor:2,isMobile:true,hasTouch:true}:{viewport:{width:J.w||1100,height:J.h||760}});const p=await c.newPage();const er=[];p.on('pageerror',e=>er.push('PE '+e.message));p.on('console',m=>{if(m.type()=='error'||/THREE|shader/i.test(m.text()))er.push(m.text().slice(0,600))});
+ await p.route('**/?m=*',async r=>{const q=await r.fetch();await r.fulfill({response:q,body:(await q.text()).replace('const litNow=()=>{','const litNow=()=>{if(window.LIT0)return window.LIT0;')})});await p.addInitScript(l=>{window.LIT0=l},J.lit||'lit-11');
+ await p.goto('http://localhost:8123/?m='+J.m,{waitUntil:'domcontentloaded'});await p.waitForFunction(()=>window.DBG&&window.BLD,{timeout:30000});
+ if(await p.evaluate(m=>DBG('st.m')!=m,J.m))await p.evaluate(m=>DBG(`(st.m='${m}',load('${m}'))`),J.m);
+ await p.waitForFunction(m=>DBG('M&&M.m==st.m&&st.m')==m&&BLD.mesh,J.m,{timeout:60000});
+ if(J.photo)await p.evaluate(()=>DBG('(st.g=1,FINE.stale&&FINE.stale(),paint())'));
+ await p.evaluate(J=>DBG(`(()=>{st.v=0;st.c=4;setLay({});const y=hAt(${J.x},${J.z}),a=${J.az}/57.3,e=${J.el}/57.3,d=${J.d};ctl.target.set(${J.x},y,${J.z});cam.position.set(${J.x}+Math.sin(a)*Math.cos(e)*d,y+Math.sin(e)*d,${J.z}+Math.cos(a)*Math.cos(e)*d);ctl.update();ask()})()`),J);
+ if(!J.q)await p.evaluate(()=>{STILL.on=0});
+ await p.waitForTimeout(J.wait||9000);
+ if(J.q){const r=await p.evaluate(n=>STILL.force(n),J.q);er.push('still '+r)}const t0=Date.now();
+ const u=await p.evaluate(async keep=>{if(!keep){DBG('ask');DBG('show()')}const c=DBG('R3.domElement');if(!keep)DBG('RAW(scene,cam)');else window.HELD=STILL.held();const o=document.createElement('canvas');o.width=c.width;o.height=c.height;const x=o.getContext('2d');x.drawImage(c,0,0);const l=document.getElementById('lab'),w=l.clientWidth||c.clientWidth,h=l.clientHeight||c.clientHeight;const v='<svg xmlns="http://www.w3.org/2000/svg" width="'+c.width+'" height="'+c.height+'" viewBox="0 0 '+c.clientWidth+' '+c.clientHeight+'" font-family="Arial">'+l.innerHTML+'</svg>';const i=new Image();await new Promise(r=>{i.onload=i.onerror=r;i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(v)});x.drawImage(i,0,0);return o.toDataURL('image/jpeg',.9)},!!J.q);require('fs').writeFileSync(J.o,Buffer.from(u.split(',')[1],'base64'));console.log(J.o,er.slice(0,5).join(' | '),await p.evaluate(()=>[TREES.n,BLD.key(),BLD.mesh.geometry.index.count/3].join()),(Date.now()-t0)+'ms',(Date.now()-T0)+'ms all');await c.close()}
+ await b.close()})().catch(e=>{console.error(String(e));process.exit(1)});
