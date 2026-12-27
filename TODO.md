@@ -154,6 +154,7 @@ item when it's done (CLAUDE.md, "One home per fact").
 
 ## When it comes up
 - [ ] **Once Copper, Winter Park or A-Basin has had ten mornings of 6" or more since Dec 23 2026 (look Feb 15 and Apr 1):** which lifts opened late, from our hourly log (branch `summit-wind`, `lifts/`), set beside the GO-day page's "could be on hold" and "may open late", by `research/PLAN.md` §68's words. Jackson the same.
+- [ ] **Snowbird's late lifts (look Feb 15 and Apr 1):** on every morning since Dec 24 2026 with 6" or more on Alta's report, when Mineral Basin, Baldy, Peruvian, the Tram, Gadzoom and Gad 2 opened (the same log), against the updates' sentence. Mineral Basin on time on half or more of at least six windy ones: take the sentence out and tell Aybars.
 - [ ] Terrain notes: verify the `sites/` notes on real storm days (resort Instagram at EXECUTE). Open: how often
       Highland Bowl stays shut after big storms; whether Alta's new Wyssen towers speed Castle openings.
 - [ ] NBM: check its snow against the NWS point forecast on the first storms; model-trust research pass

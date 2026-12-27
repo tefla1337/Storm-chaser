@@ -14,6 +14,7 @@ without new evidence, and name the line you're challenging when you do.
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
 ## 2026-12-27
+- For an open Alta/Snowbird trip the updates say which Snowbird lifts will likely open late on a morning with 6" or more and strong wind, and two or three days out only that Mineral Basin may; nothing for other resorts (decision card, "Yes, Snowbird only"). Claude's addition, his to drop: that Mineral Basin "may open late" also a day ahead with 6" and lighter wind. → `pipeline/SCAN.md`, "Late lifts at Snowbird"
 - Lodges, patrol huts, restrooms and other buildings stand on all seven live storm maps, newer ones placed from photos (decision card, "Yes, put them live"; ded9d45 to ebf83be on `storm-maps`, reverted together). → `make/look/buildings/` there
 - Snowbird's and Alta's past lift posts on X (@SnowbirdAlerts, @AltaAlerts) may be read in his signed-in Chrome, reading only, for the look back at late lift openings (card, "Yes, both accounts"). → `research/PLAN.md` §68
 - The Colorado laser snow scans (Airborne Snow Observatories) are tabled as a way to check snow by height at Winter Park, A-Basin and Copper ("sounds like we table this for now then"): none before mid-March, and one scan holds a whole season. → `research/backtest.md`, "Where does new snow land by height on each mountain?"
