@@ -41,7 +41,7 @@ const [OUT, ...only] = process.argv.slice(2),
             setTimeout(() => done(got), 9000);
           });
           f.src = `/maps/stage.html?${new URLSearchParams({ m, show: "snow", at })}`;
-          setTimeout(() => no(Error("no plan")), 60000);
+          setTimeout(() => no(Error(`${m}: no plan in 3 minutes`)), 180000);
         }),
       [m, Date.parse(app.made) + 6e4],
     );
