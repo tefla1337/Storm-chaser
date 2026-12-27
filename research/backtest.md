@@ -5601,10 +5601,10 @@ Rendezvous Bowl showed about 7" at mid-mountain; the stakes there say a bit over
 
 ## Which lifts open late on a storm day, and could we have said so? (PLAN §68; Dec 27 2026)
 
-**For Aybars: at Snowbird, yes for the two that matter most.** With 6" or more on the morning report and wind over the GO-day page's line, Mineral Basin was still shut at 11 am on 28 of 32 mornings and Baldy on 20 of 24. Peruvian was late on 14 of 34 and the Tram on 7 of 35. Gadzoom, Gad 2 and Little Cloud nearly always ran (late on 5 of 36, 3 of 33 and 5 of 35). With neither, only 3% of Mineral Basin's days were late. **Once Mineral Basin was late, it was usually still shut at 1 pm (31 of 44).**
-Two or three days ahead a storm can be called "may open late", no more. For Jackson, Copper, Winter Park and A-Basin no past record was found, so nothing here speaks for them.
+**For Aybars: at Snowbird, yes for the two that matter most.** With 6" or more on the morning report and wind over the GO-day page's line, Mineral Basin was still shut at 11 am on 39 of 47 mornings and Baldy on 20 of 24. Peruvian was late on 14 of 34 and the Tram on 7 of 35, so both were more often on time. Gadzoom, Gad 2 and Little Cloud nearly always ran (late on 5 of 36, 3 of 33 and 5 of 35). With neither, only 3% of Mineral Basin's days were late. **Once Mineral Basin was late, two times in three it wasn't open by 1 pm either (44 of 67).**
+Two or three days ahead a storm can be called "may open late", no more. For Jackson, Copper, Winter Park and A-Basin a web search found no past record, so nothing here speaks for them.
 
-Rules were fixed before any opening was set beside snow, wind or a forecast (30f23f8), those for the other lifts in the next commit, when two winters of their states had been seen. One correction after the first run: 57 dry days Collins' record doesn't list count as 0" (§68). A second mended how the script words a line that no other day broke; no count moved.
+Rules were fixed before any opening was set beside snow, wind or a forecast (30f23f8), those for the other lifts in the next commit, when two winters of their states had been seen. One correction after the first run: 57 dry days Collins' record doesn't list count as 0" (§68). Two mends came after the other lifts were first read: a flag whose unflagged days were never late had read "No use" and now counts as endless odds, which turned four words into "a maybe" (the Tram on wind and on either, Baldy and Little Cloud on either); and "still shut at 1 pm" now counts late days only. No count of late days moved. The "both" flag was added after the first run had shown Mineral Basin by snow and wind, so for that lift it isn't a fresh test; snow alone reads "likely" for it and for Baldy without it.
 
 **Mineral Basin, read by hand (Jan 15 2018 to Mar 14 2020: 240 days, 67 late).** Late: not open by 11 am.
 
@@ -5634,13 +5634,14 @@ Rules were fixed before any opening was set beside snow, wind or a forecast (30f
 | Mid-Gad | 14 of 204 | 14% of 35 (6 to 25) | 5% | **No use** |
 | Gadzoom, Gad 2 | 6 of 210, 4 of 195 | 5 of 36, 3 of 33 | 1 of 174, 1 of 162 | too few late days for a word |
 
-- **The Tram goes by wind, not snow:** all 15 late days were windy ones, though only 12% of windy days were late; 6" alone was "No use".
+- **The Tram was never late on a day under the wind line** (15 of 15), though only 12% of windy days were late: 7 of 35 with 6" or more, 8 of 88 with less. 6" alone was "No use".
+- **Baldy's 24 leaves out eight such mornings when nothing was said of it at 11.** Counted as open, all of them, it is 20 of 32, still "likely".
 - **The script that read these posts** agreed with the hand-read record on Mineral Basin at 11 am on 182 of 185 days.
 
-**Alta: a floor only.** @AltaAlerts (since October 2019) posts mostly when something is late, so a quiet morning may have been on time, or the road may have been shut. In winters 2024-25 and 2025-26, on 47 mornings with 6" or more at Collins, it posted a weather delay on 11. Supreme was the last to open on 8 of them, and still shut at 11 am on at least 5 (Dec 28 and 29 2024, Mar 18 2025, Jan 5 and Feb 18 2026). The other lifts were mostly up by about 10:30, not on Jan 5 2026 (after noon).
+**Alta: a floor only.** @AltaAlerts (since October 2019) posts mostly when something is late, so a quiet morning may have been on time, or the road may have been shut. From Nov 28 2024 to Apr 20 2025 and Dec 20 2025 to Apr 26 2026, on 47 mornings with 6" or more at Collins, it posted a weather delay on 11. Supreme was the last to open on 8 of them, and still shut at 11 am on at least 5 (Dec 28 and 29 2024, Mar 18 2025, Jan 5 and Feb 18 2026). The other lifts were mostly up by about 10:30, not on Jan 5 2026 (after noon).
 
 **What it can't tell.** Wind from avalanche work: the posts often don't say. The later winters: from fall 2020 Snowbird posts mostly delays. Two winters and a half, from an older HRRR. The wind line is loose at Snowbird: 153 of 240 days were over it, so wind alone says little. Lifts at one resort share their storms. The forecast an evening ahead was not tested.
 
-**What it changes.** Nothing yet. **Proposed, for his yes:** when a Snowbird day with 6" or more and that wind is in view, the update says "Mineral Basin and Baldy likely won't open before 11, and if so may stay shut into the afternoon; Peruvian and the Tram are less sure; Gadzoom and Gad 2 nearly always run". Two or three days out, only "Mineral Basin may open late". Nothing new for Colorado or Jackson until our own hourly lift log (since Dec 23 2026) has enough storm mornings (`TODO.md`).
+**What it changes.** Nothing yet. **Proposed, for his yes:** when a Snowbird day with 6" or more and that wind is in view, the update says "Mineral Basin and Baldy likely won't open before 11, and if so may stay shut into the afternoon; Peruvian and the Tram are more likely than not to open on time, but watch them; Gadzoom and Gad 2 nearly always run". Two or three days out, only "Mineral Basin may open late". Nothing new for Colorado or Jackson until our own hourly lift log (since Dec 23 2026) has enough storm mornings (`TODO.md`).
 
 Data, how the posts were read, and both runs' output: `research-data`, `lift-holds/`. Script: `research/lift_holds.py`.

@@ -4541,7 +4541,7 @@ Ranges: weeks redrawn whole, 4,000 times. One run.
 
 **The other lifts (Aybars allowed it Dec 27 2026; fixed before any of them was set beside snow, wind or a forecast, but after two winters of their states had been read off the posts).** A script in the page turns each post into a state per lift at 11 am and 1 pm: open, held, closed, or nothing said; no post is kept. Checked first against Mineral Basin's hand-read record.
 - **A lift's day counts** when its state at 11 am was said and it had been open on one of the 7 days before. The second leaves out lifts whose season hasn't begun or that are shut for repairs. **Late:** held or closed at 11 am.
-- **Reading 3, lift by lift:** §68's words, on reading 1's flags, plus **both** (6" or more and the wind). A lift late on fewer than 10 days gets no word, only its count. Lifts of one resort share their storms, so they are not separate proofs.
+- **Reading 3, lift by lift:** §68's words, on reading 1's flags, plus **both** (6" or more and the wind; added after the first run had shown Mineral Basin by snow and wind, so not a fresh test for that lift). A lift late on fewer than 10 days gets no word, only its count. Lifts of one resort share their storms, so they are not separate proofs.
 - **Beside it, no reading:** which lifts were late on the days with both; Alta's lifts with the wind factor the maps use for Alta (0.92).
 
 ## Order
