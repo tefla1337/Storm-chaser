@@ -12,11 +12,12 @@ sub("vec2 pv=vec2(pu.x,1.-pu.y);bool fine=po>0.","if(lk.w>.5){gl_FragColor=vec4(
 # live sun everywhere on the half-meter squares, instead of the painted light
 sub("nr=(1.-smoothstep(.35,1.1,fp))*smoothstep(.45,.68,N.y)*(1.-rkP)*sm;","nr=mix((1.-smoothstep(.35,1.1,fp))*smoothstep(.45,.68,N.y)*(1.-rkP),1.,rx.x)*sm;")
 sub("nr*=(.35+.65*s)*smoothstep(0.,.03,ed);","nr*=mix(.35+.65*s,1.,rx.x)*smoothstep(0.,.03,ed);")
-sub("N=normalize(N+vec3(g.x+g2.x*.6,0.,g.y+g2.y*.6)*.55*sn);","N=normalize(N+vec3(g.x+g2.x*.6,0.,g.y+g2.y*.6)*.55*sn*(1.+.5*rx.y));if(rx.y>0.){float k0=1.-smoothstep(.05,.20,fp);if(k0>0.){vec2 e=vec2(.05,0.),p=wp.xz;float a=rip(p);N=normalize(N+vec3(a-rip(p+e),0.,a-rip(p+e.yx))*1.5*k0*sn*rx.y*(.25+.75*smoothstep(.35,.75,vn(p*.045+7.))));}}")
+sub("N=normalize(N+vec3(g.x+g2.x*.6,0.,g.y+g2.y*.6)*.55*sn);","N=normalize(N+vec3(g.x+g2.x*.6,0.,g.y+g2.y*.6)*.55*sn*(1.+.5*rx.y));if(rx.y>0.){float k0=1.-smoothstep(.05,.20,fp);if(k0>0.){vec2 e=vec2(.05,0.),p=wp.xz;float a=rip(p);N=normalize(N+vec3(a-rip(p+e),0.,a-rip(p+e.yx))*.55*k0*sn*rx.y*smoothstep(.30,.80,vn(p*.045+7.)*.7+vn(p*.21)*.3));}}")
 # the edge where snow meets rock, rounded between the half-meter dots instead of following their corners
 sub("float r0=texture2D(ct,pu).r;if(lk.z>0.","float r0=ed3>0.?BC(ct,pu,vec2(1536.)):texture2D(ct,pu).r;if(lk.z>0.")
 sub("uniform float c,k,f;varying vec2 u,pu;","uniform float c,k,f,ed3;varying vec2 u,pu;")
 sub("o.tw={value:new THREE.Vector4};","o.tw={value:new THREE.Vector4};o.ed3={value:0};")
+sub("r0+=(texture2D(sw,wp.xz*.21).b-.5)*.5+(texture2D(sw,wp.xz*.63).b-.5)*.3;","r0+=((texture2D(sw,wp.xz*.21).b-.5)*.5+(texture2D(sw,wp.xz*.63).b-.5)*.3)*(1.-.85*ed3*smoothstep(.9,2.2,length(vec2(length(dFdx(wp.y)*vec2(1.)),dFdy(wp.y)))/max(1e-4,length(fwidth(wp.xz)))));")
 # snow glow: light that enters snow comes out again a little way off, so the edge of the shade is soft and bluish, and snow shines toward a low sun
 sub("if(nr>0.)H=mix(H,LT(N,ao,s,rl),pe*lk.x*nr);NR=nr;}","if(nr>0.)H=mix(H,LT(N,ao,s,rl),pe*lk.x*nr);NR=nr;if(rx.y>0.&&Lw.x>0.){float sw1=(1.-rkP)*sm*pe*rx.y,dl=dot(N,Ld);vec3 W=max(vec3(0.),(dl+vec3(.10,.17,.30))/(1.+vec3(.10,.17,.30)))-max(dl,0.);H+=W*Lw*(.25+.75*s)*.55*sw1;ad+=Lw*s*sw1*.30*pow(max(0.,dot(-V,Ld)*.5+.5),6.)*pow(1.-max(dot(N0,V),0.),2.);}}")
 # blowing snow in thin sheets over the ground, moving with the wind
