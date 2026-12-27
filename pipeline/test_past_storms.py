@@ -87,6 +87,7 @@ assert "size" not in s.LOOKS, "size has no second say among storms of one size"
 small = s.matched(L, set(L), sizes=(4, 23))
 assert len(small) == 90 and {d for d, *_ in small} == {d for d in L if d.month != 11}
 assert {d for d, *_ in s.matched(L, set(L))} == set(L)
+assert [p for q, _ in s.TESTED for p in q] == ["CLN", "CABTP", "SCEC2", "STORM"] and [z[0] for _, z in s.TESTED] == [8, 4], "Jackson's small storms didn't pass"
 
 # Colorado's gauges: what came in the day before each morning, in inches at the resort, and Jackson's checks on it
 import colorado_days as c  # noqa: E402

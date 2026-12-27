@@ -5421,7 +5421,7 @@ Beside it, descriptions; the bands were fixed before, the pattern in them wasn't
 **Limits.** "Center" is where the flow at 18,000 feet turns hardest, averaged over about 500 miles, on one map a day; the strongest in four days may belong to a second storm. It says where, not whether the trough split. Rebuild: `research/how_far_south.py`; the maps, outputs and the later look (`north.py`) are in `past-storms/south/` on `research-data`.
 
 ## Do lookalikes work at Jackson's smaller storms, and in Colorado? (PLAN §62; Dec 27 2026)
-**For Aybars: not that we could show at Jackson, and only a little in Colorado.** Alta's test covered storms of 8" or more in the model. New Year's shows Jackson 7.6", so I tested its storms of 4 to 8", and then Winter Park, Copper and Steamboat from 4" up. At Jackson, the ten past storms that looked most alike came a hair closer than all storms that size, too little to tell from luck. In Colorado they were a little closer on both snow and skiing, in 17 of 21 winters, but the gain is too small to change what anyone would do.
+**For Aybars: not that we could show at Jackson, and only a little in Colorado.** Alta's test covered storms of 8" or more in the model. New Year's shows Jackson 7.6", so I tested its storms of 4 to 8", and then Winter Park, Copper and Steamboat from 4" up. At Jackson, the ten past storms that looked most alike came a hair closer than all storms that size, too little to tell from luck, and taken as they are they were further off on the snow. In Colorado they were a little closer on both snow and skiing, in 17 of 21 winters, but the gain is too small to change what anyone would do.
 
 **The readings (findings)** (rules and code reviewed before the one run, commits 4f10fa8 and 27207dd):
 
@@ -5435,7 +5435,7 @@ Beside it, descriptions; the bands were fixed before, the pattern in them wasn't
 **Beside it, no reading.** All six Colorado lines lean the same way: snow -13% at Winter Park, -11% at Copper, -4% at Steamboat (range past 0); good days -13%, -10% (range just reaches 0) and -12%.
 
 **What it is worth in practice** (descriptions)
-- **Without the correction for ten being a small set, the gain in Colorado is gone:** snow 4.39 against 4.39, good days 0.71 against 0.73. At Jackson's smaller storms the ten were worse on snow (4.41 against 4.15) and level on good days (0.75 against 0.74). At Alta the ten as they stand were 17% closer on the skiing (§60's findings).
+- **Without the correction for ten being a small set, little of the gain in Colorado is left:** none on snow (4.39 against 4.39), 3% on good days (0.71 against 0.73). At Jackson's smaller storms the ten were worse on snow (4.41 against 4.15) and level on good days (0.75 against 0.74). At Alta the ten as they stand were 17% closer on the skiing (§60's findings).
 - **The word that works at Alta has next to nothing to say here.** How often two or more good days came:
 
 | The ten matches averaged | Colorado: runs | Two or more came | Storms that size | Jackson, 4 to under 8": runs | Two or more came | Storms that size |
@@ -5445,8 +5445,8 @@ Beside it, descriptions; the bands were fixed before, the pattern in them wasn't
 | 2 or more | 2 | none | 26% | 0 | | |
 
   In four runs of five the ten say "few good days", which is what the size says too. The one use is a lean up, 28% against 20%, when the ten averaged a good day or more.
-- **Why less than at Alta:** these storms are small (Colorado's brought 11.9" in four mornings on average, Jackson's 10.1"), so few have two good days to find. In Colorado the good days themselves are blurred: a gauge's "6 inches" is right about six times in ten.
+- **Likely reasons it is less than at Alta, not tested:** these storms are small (Colorado's brought 11.9" in four mornings on average, Jackson's 10.1"), so few have two good days to find. In Colorado the good days themselves are blurred: a gauge's "6 inches" is right about six times in ten.
 
-**What it changes.** No number, call or page of the app. As the rules set out, Jackson's New Year's list stays on Aybars's page as stories, with this reading in a sentence; a Colorado list goes on it marked tested, with how little that is worth. The rules say Aybars is then asked whether Colorado's updates get the paragraph Alta's have: **the advice is no** (`IMPROVE.md`). A list for a Jackson storm of 8" or more still has no reading of its own: it did well beside Alta's (§60's findings), seen before anyone set a rule for it.
+**What it changes.** No number, call or page of the app. As the rules set out, Jackson's New Year's list stays on Aybars's page as stories, with this reading in a sentence; a Colorado list goes on it marked tested, with how little that is worth. The rules say Aybars is then asked whether Colorado's updates get the paragraph Alta's have: **the advice is no** (`IMPROVE.md`). Colorado's snow joins §60's lead, to be set against our own start. A list for a Jackson storm of 8" or more still has no reading of its own: it did well beside Alta's (§60's findings), seen before anyone set a rule for it.
 
 **Limits.** Those of §60. Colorado's inches are estimated from three gauges, fitted on six winters of the resorts' reports, and nobody has set its good ski day against how a day skied. There and at Jackson, three of the good day's four checks come from the same model as the look, so part of the skiing gain may be the model agreeing with itself. The three mountains share most storms: the 1,268 runs are far fewer separate ones. Rules: `PLAN.md` §62. Rebuild: `past_storms.py more past-storms . --reviewed` in a checkout of `research-data`, about 4 minutes; the table is `past-storms/colorado/more.md` there.
