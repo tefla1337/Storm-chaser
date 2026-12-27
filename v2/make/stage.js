@@ -354,6 +354,8 @@ const STAGE = (() => {
       U = d.clone().cross(R),
       ty = Math.tan(19 / 57.3),
       tx = (ty * box.clientWidth) / box.clientHeight,
+      top = box.clientWidth < 500 ? 1 - 136 / box.clientHeight : 0.86, // a phone has the page's buttons over the top of the map
+      half = (top + 0.86) / 2,
       C = lo.add(hi).multiplyScalar(0.5);
     let k = 1100;
     /* twice: once for how far, once more with the middle of the picture put back in the middle */
@@ -363,7 +365,7 @@ const STAGE = (() => {
       P.forEach((p) => {
         const v = p.clone().sub(C),
           z = v.dot(d);
-        k = Math.max(k, z + Math.abs(v.dot(R)) / tx / 0.94, z + Math.abs(v.dot(U)) / ty / 0.86);
+        k = Math.max(k, z + Math.abs(v.dot(R)) / tx / 0.94, z + Math.abs(v.dot(U)) / ty / half);
       });
       P.forEach((p) => {
         const v = p.clone().sub(C),
@@ -372,7 +374,7 @@ const STAGE = (() => {
           y = v.dot(U) / z / ty;
         a = [Math.min(a[0], x), Math.min(a[1], y), Math.max(a[2], x), Math.max(a[3], y)];
       });
-      C.addScaledVector(R, ((a[0] + a[2]) / 2) * k * tx).addScaledVector(U, ((a[1] + a[3]) / 2) * k * ty);
+      C.addScaledVector(R, ((a[0] + a[2]) / 2) * k * tx).addScaledVector(U, ((a[1] + a[3] - top + 0.86) / 2) * k * ty);
     }
     ctl.target.copy(C);
     cam.position.copy(C).addScaledVector(d, Math.min(k, 16000));
