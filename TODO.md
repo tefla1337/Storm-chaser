@@ -123,9 +123,6 @@ item when it's done (CLAUDE.md, "One home per fact").
       "Ridge-topping jet" needs a second case. Recheck `model-trust.md` size. Review-value check (`IMPROVE.md`).
       Update forecaster cards (`playbook/forecasters/` "Calibration so far") from expert scores (scorecard,
       "Experts and outside models").
-- [ ] **Open from PR 50's review (rarity):** the resort-window labels reuse the climo tiers' percentiles on a different
-      population (6"+ resort windows vs SNOTEL/Collins events), so check that "rare" means the same in both. Until then
-      the scan takes "how rare" from the resort table and only "what kind" from climo (`pipeline/SCAN.md` Think, "Rarity").
 - [ ] **January, after the build hold:** lane C (CAIC 2 km points).
 - [ ] **Dec 12 2027:** renew the cron-job.org token (`pipeline/README.md`).
 
