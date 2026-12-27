@@ -1,0 +1,123 @@
+FXUS65 KSLC 270536
+AFDSLC
+
+Area Forecast Discussion
+National Weather Service Salt Lake City UT
+1036 PM MST Sat Dec 26 2026
+
+.KEY MESSAGES, Issued 900 PM MST Sat Dec 26 2026...
+
+
+- Light snow is possible overnight into Sunday morning as a system
+  pushes through the northern half of the area. Accumulation and
+  corresponding impacts are expected to be minimal.
+
+- Strong southwesterly winds and gusts develop Wednesday through
+  Friday as a Pacific system strengthens. This will primarily
+  impact western to central Utah valleys with widespread gusts
+  around 30 to 45 mph.
+
+- Valley rain and accumulating mountain snow is increasingly
+  likely Wednesday into the weekend, with snow levels starting to
+  drop by Saturday. Guidance supports potential for fairly
+  substantial mountain snow, though uncertainty is still noted at
+  this time.
+
+&&
+
+.DISCUSSION, Issued 900 PM MST Sat Dec 26 2026...
+Evening synoptic analysis shows a fast moving 
+shortwave trough shifting eastward through the Great Basin into 
+the Intermountain West. While cloud cover continues to thicken, 
+overall available moisture remains quite limited. Still, models 
+suggest a fairly weak surface front will help force a somewhat 
+diffuse band of light snow pushing through northern to central 
+Utah and southwest Wyoming overnight into Sunday morning. 
+Accumulations have continued to trend downward, with little more 
+than a trace forecast at best for most valley locations, and 
+generally less than 0.5" for the northern mountains.
+
+A deepening Pacific trough will help amplify a ridge over the 
+Great Basin Monday into Tuesday. While models continue to carry a 
+subtle embedded wave passing through mid-Tuesday, moisture looks 
+limited and is more likely to once again just result in an 
+increase in cloud cover. As such, dry conditions are largely 
+expected, with increasing deep layer southwesterly flow helping 
+maintain temperatures above seasonal normal.
+
+Large scale southwesterly flow will further increase Wednesday 
+into Friday as the strong Pacific trough continues to amplify. In 
+turn a corridor of 700 mb flow around 40-60 kts will develop from 
+western to central Utah. This will help drive widespread gusts 
+around 30-45 mph at western and central valleys, with roughly a 
+40-70% chance of periods of gusts in excess of 45 mph.
+
+The large scale trough will also increase moisture into the area 
+as it deepens and approaches. Widespread precipitation chances 
+will start to gradually increase through the day Wednesday, though
+onset/amounts are still a little murky due to potential terrain 
+blockage from the Sierra-Nevada. Overall though the moisture plume
+is expected to bring a fairly long duration of unsettled weather,
+primarily in the form of valley rain and mountain snow with snow 
+levels around 6000-7000 ft. There is still a fair amount of spread
+in regards to water amounts due to uncertainty in how exactly the
+trough and associated moisture plume penetrate inland. The lower 
+end 10th percentile (90% chance of exceeding) carries around 0.20"
+to 0.40" of water for the central to northern mountains, and 
+around 0.40" to 1.00" for southern mountains. The higher end 90th 
+percentile (10% chance of exceeding) has roughly 1.50" to 2.50" 
+for the central and northern mountains, and 2.50" to 4.00" for the
+southern mountains. Given the broad range but higher end 
+potential, the forecast bears monitoring, as mountain snow 
+accumulation and water amounts could be fairly substantial.
+
+Uncertainty further increases into the weekend as the Pacific 
+trough is expected to migrate inland. A large portion of this 
+uncertainty comes from models trending towards the trough cutting 
+off somewhere in the Desert Southwest. At this time range, it is 
+difficult to put much confidence in where exactly and when this 
+split would occur, and some ensemble members still maintain it as 
+more of an open wave. In general though, some amount of colder air
+would likely accompany the trough as it continues inland, 
+allowing snow levels to drop closer to around 4500-5500 ft. How 
+and where exactly it cuts off will dictate which side of that 
+range things trend, as well as how much moisture remains for 
+precipitation continuing deeper into the weekend.
+
+
+&&
+
+.AVIATION...
+KSLC...A weak storm system will bring lowered CIGS (near 7kft) 
+tonight into Sunday morning. There is a 20-30 percent chance of 
+brief MVFR/IFR conditions with periodic light snow or flurries 
+between 09-13z. Conditions will improve by 17z Sunday as 
+precipitation chances end and clouds scatter out. Winds are expected 
+to prevail out of south through Sunday morning, with a shift to 
+light northwesterly around 18-19z Sunday before shifting back to 
+south around 02-03z.
+
+REST OF UTAH AND SOUTHWEST WYOMING...A weak storm system will bring 
+lowered CIGS (between 5-7kft) to northern Utah terminals and KEVW 
+tonight into Sunday morning. Periodic MVFR/IFR conditions and 
+mountain obscurations in light snow or flurries will be possible 
+across northern Utah terminals between 08-15z. Conditions will 
+improve by 18z Sunday as precipitation chances end and clouds 
+scatter out. Meanwhile, southern Utah terminals will likely maintain 
+VFR conditions throughout the TAF period with light winds and high 
+clouds.
+
+&&
+
+.SLC WATCHES/WARNINGS/ADVISORIES...
+UT...None.
+WY...None.
+&&
+
+$$
+
+PUBLIC...Warthen
+AVIATION...Cheng
+
+For more information from NOAA's National Weather Service visit...
+http://weather.gov/saltlakecity
