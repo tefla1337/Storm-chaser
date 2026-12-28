@@ -1,16 +1,15 @@
 """Which report mornings are forecast to have an east wind over Colorado, for the card "East wind: half of the ensembles' number at Winter Park" (playbook/model-trust.md). fetch_flow.py prints the line on latest/trend.md.
 
 As in the test behind the card (research/PLAN.md section 76, part 5; research/colorado_wind.py): the American ensemble at 700 mb over Steamboat (code STORM), a wind averaged as a vector over the report's 24 hours (12Z to 12Z), which
-blows from 350 degrees round through east to 180. Two winds are read, the unperturbed control member's and the average of all members' (NOAA's geavg), and either is enough. Steps are 6 hours apart and count by the time they span, so the
-two ends count half. No network, writes nothing. Tests: test_east_wind.py.
+blows from 350 degrees round through east to 180. The average of all members' winds (NOAA's geavg) decides. The unperturbed control member's, which the first test used and which changes sides from run to run, is only a reason to lean low.
+Steps are 6 hours apart and count by the time they span, so the two ends count half. No network, writes nothing. Tests: test_east_wind.py.
 """
 import datetime as dt
 import math
 
 MODEL, SITE = "ncep_gefs05", "STORM"
 WEST = 180, 350                      # degrees the wind blows from on the west side; the rest is the east side
-MORNINGS = range(3, 9)               # report mornings after the run's date that the card covers
-WINDS = {"control": "one run", "mean": "average"}      # the keys of a step in runs/ncep_gefs05/, and their names on the page
+MORNINGS, CUT_FROM = range(2, 9), 3  # report mornings after the run's date on the line, and the first the card cuts
 
 
 def mean(directions, speeds):
@@ -38,19 +37,22 @@ def east(degrees):
 
 def line(run, compass):
     """The line for trend.md from the newest run of MODEL (None: there is none). compass: degrees to a name."""
-    head = "**Colorado's east wind** (American ensemble, 700 mb over Steamboat, each report's 24 hours, 3 to 8 mornings after the run): "
+    head = "**Colorado's east wind** (American ensemble's average, 700 mb over Steamboat, each report's 24 hours): "
     if not run:
         return head + "not known, no run."
     day, steps = dt.datetime.strptime(run["run"], "%Y%m%d%H").date(), run["sites"].get(SITE, {}).get("steps", [])
-    found = {m: [wind(steps, m, w) for w in WINDS] for m in (day + dt.timedelta(days=k) for k in MORNINGS)}
+    all_, one, gone, days = [], [], [], [day + dt.timedelta(days=k) for k in MORNINGS]
     name = lambda m: f"{m:%a} {m.month}/{m.day}"  # noqa: E731
-    hits, gone = [], []
-    for m, both in found.items():
-        if any(w and east(w[0]) for w in both):
-            hits.append(f"{name(m)} ({', '.join(f'{n} {compass(w[0])} {w[1]:.0f} kt' if w else f'{n} not known' for n, w in zip(WINDS.values(), both))})")
-        elif None in both:
+    for m in days:
+        average, control = (wind(steps, m, w) for w in ("mean", "control"))
+        if average is None:
             gone.append(name(m))
-    if len(gone) == len(found):
+        elif east(average[0]):
+            all_.append(f"{name(m)} ({compass(average[0])} {average[1]:.0f} kt{'' if (m - day).days >= CUT_FROM else '; two days out: lean low, no cut'})")
+        elif control and east(control[0]):
+            one.append(f"{name(m)} ({compass(control[0])} {control[1]:.0f} kt; average {compass(average[0])})")
+    if len(gone) == len(days):
         return head + f"not known, the {run['run'][8:]}z run has no such wind saved."
-    return (head + (f"**EAST for the report of {', '.join(hits)}**: the card \"East wind: half of the ensembles' number at Winter Park\"" if hits else "none")
-            + (f"; not known: {', '.join(gone)}" if gone else "") + f" ({run['run'][8:]}z run, reports {name(min(found))} to {name(max(found))}).")
+    return (head + (f"**EAST for the report of {', '.join(all_)}**: the card \"East wind: half of the ensembles' number at Winter Park\"" if all_ else "none")
+            + (f"; only one run of the 31 has it for {', '.join(one)}: lean low, no cut" if one else "") + (f"; not known: {', '.join(gone)}" if gone else "")
+            + f" ({run['run'][8:]}z run, reports {name(days[0])} to {name(days[-1])}).")

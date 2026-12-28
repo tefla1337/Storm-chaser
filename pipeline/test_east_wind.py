@@ -72,15 +72,17 @@ def some(first, last, w=(80, 12)):
 
 
 x = ew.line(run(west), ff.compass)
-check("): none (00z run, reports Thu 12/31 to Tue 1/5)." in x and "EAST" not in x, "no east wind: the line says none, and for which reports")
+check("): none (00z run, reports Wed 12/30 to Tue 1/5)." in x and "EAST" not in x, "no east wind: the line says none, and for which reports")
 fri = some(14, 18)                                              # 12Z Dec 31 to 12Z Jan 1
-x = ew.line(run(fri), ff.compass)
-check("**EAST for the report of Fri 1/1 (one run E 12 kt, average E 12 kt)**" in x and "Sat 1/2" not in x and "Thu 12/31 (" not in x, "one day of east wind marks that report only")
-check("Fri 1/1 (one run E 12 kt, average W 15 kt)" in ew.line(run(fri, west), ff.compass) and "Fri 1/1 (one run W 15 kt, average E 12 kt)" in ew.line(run(west, fri), ff.compass), "either wind is enough, and the line says which")
-check("EAST" not in ew.line(run(some(2, 10)), ff.compass), "the first two reports are left alone: the card starts three mornings out")
+x = ew.line(run(west, fri), ff.compass)
+check("**EAST for the report of Fri 1/1 (E 12 kt)**: the card" in x and "Sat 1/2" not in x and "Thu 12/31" not in x and "one run" not in x, "one day of east wind in the average marks that report only, whatever the one run says")
+x = ew.line(run(fri, west), ff.compass)
+check("): none; only one run of the 31 has it for Fri 1/1 (E 12 kt; average W): lean low, no cut (" in x and "EAST" not in x, "the one run alone is a reason to lean low, never a cut")
+x = ew.line(run(some(2, 14)), ff.compass)
+check("Wed 12/30 (E 12 kt; two days out: lean low, no cut), Thu 12/31 (E 12 kt)**" in x and "12/29" not in x, "two days out is named with no cut, tomorrow's report isn't named")
 x = ew.line(run(west[:20]), ff.compass)
 check("none; not known: Sat 1/2, Sun 1/3, Mon 1/4, Tue 1/5 (" in x, "reports past the end of the run are named as not known")
-check("Fri 1/1 (one run E 12 kt, average not known)" in ew.line(run(fri, [None] * 45), ff.compass) and "none; not known: Sat 1/2, " in ew.line(run(west, west[:19] + [None] * 26), ff.compass), "one wind missing: the other can still say east, never none")
+check("not known: Wed 12/30" not in (x := ew.line(run([None] * 45, fri), ff.compass)) and "EAST for the report of Fri 1/1" in x and "no such wind saved" in ew.line(run(fri, [None] * 45), ff.compass), "the average decides alone; without it nothing is said to be none")
 check("not known" in ew.line(None, ff.compass) and "no such wind saved" in ew.line(run([None] * 45), ff.compass), "no run, or a run saved before these winds were: not known, never none")
 
 # ---------- fetch_flow saves it and prints it ----------
@@ -101,7 +103,7 @@ for sfx in ("", "_ncep_gefs05"):
 s2 = ff.reduce_site(response(), "ecmwf_ifs025_ensemble", t0.replace(tzinfo=dt.timezone.utc), .5, "")["steps"]
 check(not any("control" in x or "mean" in x for x in s2), "and for the American ensemble only")
 page = ff.render_trend(CFG, {ew.MODEL: {"2026122800": {"model": ew.MODEL, "run": "2026122800", "fetched": "2026-12-28T06:00+00:00", "sites": {ew.SITE: {"grid": [40.5, -106.5], "steps": s, "days": {}}}}}})
-check("**EAST for the report of Thu 12/31 (one run E 12 kt, average W 29 kt), " in page and page.index("Colorado's east wind") < page.index("## CLN"), "trend.md carries the line above the places")
+check("only one run of the 31 has it for Wed 12/30 (E 12 kt; average W), Thu 12/31" in page and page.index("Colorado's east wind") < page.index("## CLN"), "trend.md carries the line above the places")
 page = ff.render_trend(CFG, {"ecmwf_ifs025_ensemble": {"2026122800": {"model": "x", "run": "2026122800", "fetched": "2026-12-28T06:00+00:00", "sites": {}}}})
 check("not known, no run" in page, "without an American run the page says it isn't known")
 print("all good")

@@ -134,6 +134,7 @@ A run that lands after the cutoff is the next update's; nothing is rerun for it.
   - Two clusters in the image: give them separately for the days they differ, never the blended P50 or P90. One: the blend stands.
   - `fam_total.py` prints **SPLIT**: the ensembles' one number is the middle it gives, by the card "ECMWF and GEFS far apart" (`playbook/model-trust.md`), unless a NW-flow card it names applies. Run it on the mornings of the total you will log. Name both families and the middle in Why.
   - At Alta it may also print **ALTA'S START**, split or not: that replaces the SPLIT line's middle as the ensembles' one number, by the card "Alta's start: the 15-day chart's middle, but in warm storms" (same file), unless "Long cold NW flow at Alta" applies. Name it in Why beside the two families, which stay as drawn.
+  - At Winter Park, first read the line above the places in `flow` `latest/trend.md`, "Colorado's east wind", whatever the days ahead. A morning it names **EAST** counts half of the ensembles' number there, by the card "East wind: half of the ensembles' number at Winter Park" (same file), which also says who leans low and what Why says. Never write that upslope or an east wind favors Winter Park, Copper or A-Basin.
   - The IFS · GEFS column in `flow` `trend.md` says which days the families differ on the raw grid; don't take the wetter family from it alone.
 
 ### Stale or missing branches
@@ -145,7 +146,6 @@ Whenever Colorado has snow in the next 5 days (else `Colorado: OpenSnow pages no
 - Built-in browser, `opensnow.com/location/<slug>/snow-summary`: `steamboat`, `winterpark`, `arapahoebasin`, `copper`, `snowmass` (Aspen). Take the next-5-day total, the per-day lines and the "Daily Forecast" table (for the `opensnow-model` row, Write step 4). Trust the numbers, not the per-day prose (machine-written, can oversell).
 - Also read the Colorado plumes in one image (`python3 pipeline/plume_montage.py <run> <scratch>/co.jpg`, run `git fetch --depth 1 origin plumes` right before it, since it reads `FETCH_HEAD`) and note where ECMWF and GEFS differ per resort; the amounts come from `fam_total.py` ([Always](#always), "Plume images, last").
 - Colorado's Why goes by resort, not by Joel's regional range (it hides splits).
-- **East wind:** the line above the places in `flow` `latest/trend.md` names the reports 3 to 8 mornings out with an east wind. On a named morning the ensembles' number at Winter Park counts half, by the card "East wind: half of the ensembles' number at Winter Park" (`playbook/model-trust.md`), which also says what NBM and the other resorts do. Never write that upslope or an east wind favors Winter Park, Copper or A-Basin.
 
 ### Resort snow reports
 **Every morning update**, built-in browser, `opensnow.com/location/<slug>/snow-report`: Alta, Snowbird, Jackson Hole (`jacksonhole`), Grand Targhee (`grandtarghee`), Steamboat, Winter Park, A-Basin (`arapahoebasin`), Copper, Snowmass, Aspen Highlands (`aspenhighlands`).
