@@ -1,0 +1,131 @@
+FXUS02 KWBC 280824
+PMDEPD
+
+Extended Forecast Discussion
+NWS Weather Prediction Center College Park MD
+324 AM EST Mon Dec 28 2026
+
+Valid 12Z Thu Dec 31 2026 - 12Z Mon Jan 04 2027
+
+
+..Major multi-day Excessive Rainfall/Flooding and Heavy Mountain 
+Snow/Wind event focus gradually shifts southward and inland from 
+the West Coast/California to the Great Basin/Southwest this week...
+
+
+...Overview and Guidance/Predictability Assessment...
+
+A broad diffluent pattern downstream of a deep upper trough in the
+East Pacific will continue to generate strong winds, heavy 
+rain and heavy mountain snow across portions of the West Coast and
+interior on Thursday. The upper trough digs/amplifies along the 
+West Coast on Friday and shifts the focus for heavy precipitation 
+into Central Southern California, the Great Basin and Southwest.
+The 12z guidance is fairly agreeable on this evolution, but begin 
+to deviate once the mid-level feature moves onshore and a cutoff 
+low begins to develop this weekend. The non-deterministic GFS suite
+and Canadian are favored as the closed low quickly darts through 
+the Four Corners and into the Central/Southern Plains by early next
+week. The 00z Euro suite has begun to trend closer to model
+consensus and away from a more northerly track with the closed low
+this weekend.
+
+
+...Weather/Hazards Highlights...
+
+The medium range period kicks off this Thursday with an ongoing 
+atmospheric river event in the West. Heavy rainfall is expected to  
+spread down the West Coast between Thursday and Friday. A moderate
+risk (at least 40% chance) of excessive rainfall is in effect for 
+portions of the Central/Southern California coast (Monterey to Orange
+County) and Sierra Nevada foothills on Thursday before shifting
+down to just Southern California (Santa Barbara to Orange) on
+Friday. Urban areas and burn scars will be especially susceptible 
+to flash flooding. Mudslides/landslides are also possible. There'll
+be enough warm air involved with this system to confine the 
+heaviest snowfall to the higher elevations of the Sierra Nevada and
+Northern Rockies, where moderate to major impacts are likely 
+including expected impossible travel and stress on 
+trees/infrastructure due to the weight of any accumulating snow. 
+The warmer air will result in a flood risk for portions of the 
+Great Basin on the eastern side of the Sierra as well. Strong 
+winds may also contribute to travel delays and damaged 
+infrastructure. 
+
+The surface wave redevelops into a dynamic and sprawling mid-
+latitude cyclone in the lee of the Rockies, spreading heavy 
+rain/snow and high winds into southern portions of the 
+Intermountain West/ High Plains on Saturday. There's an 
+increasingly consistent signal for heavy rainfall/severe weather to
+develop over portions of the Central/Southern Plains and
+Middle/Lower Mississippi Valley this weekend. Another round of
+heavy precipitation arrives over Northern/Central California and
+Pacific Northwest on Sunday. Temperatures will be above average
+across the Central U.S. beneath the upper ridge until Sunday, when
+the upper trough arrives and heights drop.
+
+
+Kebede
+
+
+Additional 3-7 Day Hazard information can be found on the WPC 
+medium range hazards outlook chart at: 
+https://www.wpc.ncep.noaa.gov/threats/threats.php
+
+WPC medium range 500mb heights, surface systems, weather grids, 
+quantitative precipitation forecast, excessive rainfall outlook, 
+winter weather outlook probabilities, heat indices and Key Messages
+are at:
+
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst500_wbg.gif 
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst_wbg_conus.gif 
+https://www.wpc.ncep.noaa.gov/5km_grids/5km_gridsbody.html 
+https://www.wpc.ncep.noaa.gov/qpf/day4-7.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ero 
+https://www.wpc.ncep.noaa.gov/wwd/pwpf_d47/pwpf_medr.php?day=4 
+https://www.wpc.ncep.noaa.gov/heat_index.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ovw
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+$$
