@@ -601,11 +601,11 @@ function roads() {
     .filter((x) => x !== "the canyon")
     .join(", ")}, Little Cottonwood and the resorts. This list is weather alerts only, not closures.</p>`;
 }
-/* A row a mountain, a column a day. On a phone one mountain has its days below each other, and several (.many) keep the word and the inches, the reason a tap away. */
+/* Resorts across, days down on a phone; the other way round on a wide screen (.week). */
 function week(list) {
   const days = [...new Set(list.flatMap((c) => (D.sites[c].days || []).map((x) => x.d)))].sort();
   if (!days.length) return `<p>No current NWS grid, so the days can't be read.</p>`;
-  return `<div class="scroll"><div class="week${list.length > 2 ? " many" : ""}" style="--days:${days.length};--sites:${list.length}"><span class="d"></span>${days.map((d) => `<span class="d ${[0, 6].includes(day(d).getDay()) ? "we" : ""}"><b>${wd(d)}</b> ${num(d)}</span>`).join("")}${list
+  return `<div class="scroll"><div class="week" style="--days:${days.length};--sites:${list.length}"><span class="d"></span>${days.map((d) => `<span class="d ${[0, 6].includes(day(d).getDay()) ? "we" : ""}"><b>${wd(d)}</b> ${num(d)}</span>`).join("")}${list
     .map(
       (c) =>
         `<b class="r">${esc(D.sites[c].name)}</b>${days
@@ -616,11 +616,11 @@ function week(list) {
               next = coming(c, d),
               n = got ?? w.new?.in ?? next?.v,
               from = w.new ? w.new.from : next?.src;
-            return `<span class="cell ${w.tag}" tabindex="0" data-tip="${esc(`<b>${esc(D.sites[c].name)}, ${wd(d)} ${md(d)}</b>${esc(cap(whyDay(c, d, w).join(", ")))}<br>${minus(w.lo)} to ${minus(w.hi)}°, feels ${minus(w.feel)}° midday<br>Gusts ${w.gust} mph<br>Cloud ${w.sky}%${n == null ? "" : `<br>On the morning report: ${got == null ? `${amount(n)} (${from === "ours" ? "our number" : "NBM"})` : `${g(got)}"`}`}`)}"><b>${TAG[w.tag]}</b><small>${esc(whyDay(c, d, w).join(", "))}</small>${n >= 1 && !w.why.some((x) => x.includes('" new')) ? `<em>${Math.round(n)}" new</em>` : ""}${n >= 1 ? `<i>${Math.round(n)}"</i>` : ""}</span>`;
+            return `<span class="cell ${w.tag}" tabindex="0" data-tip="${esc(`<b>${esc(D.sites[c].name)}, ${wd(d)} ${md(d)}</b>${minus(w.lo)} to ${minus(w.hi)}°, feels ${minus(w.feel)}° midday<br>Gusts ${w.gust} mph<br>Cloud ${w.sky}%${n == null ? "" : `<br>On the morning report: ${got == null ? `${amount(n)} (${from === "ours" ? "our number" : "NBM"})` : `${g(got)}"`}`}`)}"><b>${TAG[w.tag]}</b><small>${esc(whyDay(c, d, w).join(", "))}</small>${n >= 1 && !w.why.some((x) => x.includes('" new')) ? `<em>${Math.round(n)}" new</em>` : ""}</span>`;
           })
           .join("")}`,
     )
-    .join("")}</div></div>${list.length > 2 ? `<p class="small taps">The inches are new snow. Tap a day for the reason.</p>` : ""}${whereTo(list)}`;
+    .join("")}</div></div>${whereTo(list)}`;
 }
 /* A powder day's reasons. "Dry snow" only where the ratio is on the fluffy side of what the same page calls medium, or the two contradict each other. */
 const whyDay = (c, d, w) => (PLUME?.PLACE[c] && quality(c, d).word !== "light" ? w.why.filter((x) => x !== "dry snow") : w.why);

@@ -1762,48 +1762,6 @@ h1.long {
     align-self: end;
   }
 }
-.week .cell i,
-.taps {
-  display: none;
-}
-@media (max-width: 900px) {
-  .week.many {
-    grid-auto-flow: row;
-    grid-template-columns: repeat(var(--days), minmax(0, 1fr));
-    grid-template-rows: none;
-  }
-  .week.many .d {
-    text-align: center;
-    white-space: normal;
-    line-height: 1.2;
-  }
-  .week.many .d:first-child,
-  .week.many .cell small,
-  .week.many .cell em {
-    display: none;
-  }
-  .week.many .d b {
-    display: block;
-  }
-  .week.many .r {
-    grid-column: 1 / -1;
-    margin-top: 8px;
-  }
-  .week.many .cell {
-    min-height: 50px;
-    padding: 7px 0 5px;
-    text-align: center;
-    font-size: min(15px, 4vw);
-  }
-  .week.many .cell i {
-    display: block;
-    font-style: normal;
-    font-weight: 700;
-  }
-  .taps {
-    display: block;
-  }
-}
 .suns {
   display: inline-flex;
   gap: 3px;
