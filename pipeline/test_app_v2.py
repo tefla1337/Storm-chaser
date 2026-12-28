@@ -189,6 +189,29 @@ def test_a_storm_is_named_for_the_days_its_snow_falls():
                    ["2027-01-07", "2027-01-07", "Falls Thu and Thu night."]] + [["2026-12-25", "2026-12-27", "Falls Fri to Sun night."]] * 2 + [["2026-12-27", "2026-12-29", "Falls Sun to Tue night."]], got
 
 
+def test_each_part_of_the_story_plays_its_own_days():
+    if not shutil.which("node"):
+        return
+    a, story = ((ROOT / "v2" / f).read_text(encoding="utf-8") for f in ("charts.js", "story.js"))
+    cut = lambda js, x, y: js[js.index(x):js.index(y, js.index(x))]  # noqa: E731
+    code = """globalThis.window = {};
+      const D = { today: "2026-12-28", made: "2026-12-28T22:03Z", sites: {}, overview: JSON.parse(process.argv[1]) }, markdown = String;
+      const day = (s) => new Date(`${s}T12:00`), wd = (s) => day(s).toLocaleDateString("en-US", { weekday: "short" });
+      const mtHour = (t) => +new Date(t).toLocaleString("en-US", { timeZone: "America/Denver", hour: "numeric", hourCycle: "h23" });
+      """ + re.search(r"const mtDay = .*?(?=,\n)", a)[0] + ";\n" + cut(a, "const plus = ", "\n};") + "\n};\n" + story.replace('"use strict";', "") + """
+      CLOCK.min = Date.parse(D.made); CLOCK.max = at5("2027-01-04");
+      const at = (t) => new Date(t).toISOString().slice(0, 13);
+      console.log(JSON.stringify(chapters().map((c) => (c.mute ? null : [c.name, at(c.from), at(c.to)]))));"""
+    run = lambda o: json.loads(subprocess.run(["node", "-e", code, json.dumps(o)], capture_output=True, text=True, check=True).stdout)  # noqa: E731
+    # the update's own days: both counted, 5 am to 5 am; a part on the pattern leads into the next one; no days, no play button
+    part = lambda a, b, hangs=False: {"from": a, "to": b, "hangs": hangs, "text": "x"}  # noqa: E731
+    assert run({"story": [part("2026-12-29", "2026-12-29"), part(None, None, True), part("2026-12-30", "2026-12-31"), part("2027-01-02", "2027-01-09"), part(None, None)]}) == [
+        ["Tuesday", "2026-12-29T12", "2026-12-30T12"], ["What it hangs on", "2026-12-29T00", "2026-12-31T12"], ["Wed to Thu", "2026-12-30T12", "2027-01-01T12"], ["Sat to Sun", "2027-01-02T12", "2027-01-04T12"], None]
+    # an update without them: read out of the words, where a possessive ("Monday's 5 inches") names no day to play
+    assert run({"overall": "Quiet Tuesday, and Monday's 5 inches are still soft.\n\nA ridge slides east.\n\nSnow from Wednesday to New Year's morning.\n\nMore on Saturday, January 2.\n\nThat's all."}) == [
+        ["Tuesday", "2026-12-29T12", "2026-12-30T12"], ["What it hangs on", "2026-12-29T00", "2026-12-31T12"], ["Wed to Fri", "2026-12-30T12", "2027-01-02T12"], ["Saturday", "2027-01-02T12", "2027-01-03T12"], None]
+
+
 def test_every_day_shows_its_reasons_on_a_phone():
     if not shutil.which("node"):
         return
