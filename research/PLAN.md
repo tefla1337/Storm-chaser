@@ -4965,16 +4965,16 @@ median of the last 7. Nothing else changed.
 **Why:** §77 asked it of three textbook checks on past winters and the answer was "Not shown". A writer who looks at the whole setup, the ensembles and the forecasters may do better. `pipeline/SCAN.md`, "The setup", has the updates write one guess a storm out of sight (`live/setup_reads.csv`): over our number, under it, or right.
 **Gate:** whether an update may ever say "I'd take the over" because of the setup. **Next use:** next winter's first storm at Alta or Jackson.
 
-**What counts:** rows whose first report morning was 4 to 6 days after `issued` (4 or 5 at Jackson), the first row of a storm and place, every morning reported (`obs`, as `score_forecasts.py` reads them). Both places together. The number is the row's own.
-**The figure:** §77's: snow that fell for each inch we said, storms guessed over against storms guessed under. Range: storms redrawn 10,000 times, 95%, Alta and Jackson on the same mornings as one storm.
+**What counts:** rows whose first report morning was 4 to 6 days after `issued` (4 or 5 at Jackson), the first row of a storm and place (rows whose mornings overlap or touch are one storm), both mornings reported (`obs`, as `score_forecasts.py` reads them). Both places together. The number is the row's own.
+**The figure:** §77's: snow that fell for each inch we said, storms guessed over against storms guessed under. Range: storms redrawn 10,000 times, 95%, an Alta and a Jackson row that share a morning drawn together. Temperature's lean stays in: there are too few storms to take it out, so the count is also given for cold and mild storms apart.
 
 | Guesses with a lean | What is said |
 |---|---|
-| fewer than 20 | **Too few.** The list, and how many went the way guessed. No word on skill, whatever the count looks like |
-| 20 or more, the whole range above 1.00 | **Tells more.** One proposal to Aybars: the update may say the lean, with its record |
-| 20 or more, anything else | **Not shown.** Out of sight stays; Aybars is told, and asked if the guess is worth its line |
+| fewer than 20, or fewer than 5 one way | **Too few.** The list, and how many went the way guessed. No word on skill, whatever the count looks like |
+| 20 or more, at least 5 each way, the whole range above 1.00 | **Tells more.** One proposal to Aybars: the update may say the lean, with its record |
+| 20 or more, at least 5 each way, anything else | **Not shown.** Out of sight stays; Aybars is told, and asked if the guess is worth its line |
 
-**When:** Fri Apr 30 2027 with the winter's other reads, then every April until there are 20.
+**When:** Fri Apr 30 2027 with the winter's other reads, then every April until there are enough.
 **What to expect:** about 17 such storms a winter at Alta and 14 at Jackson, many of them the same storm. If a third get a lean, that is about ten guesses a winter, so this winter most likely says "Too few". With 20 the test sees only a big gift: over-storms bringing twice what under-storms bring. That is what one row a storm can do; it costs nearly nothing, and past winters can't stand in for it, since a writer may know how those storms ended.
 
-**Beside it, no reading:** by `sure`; and from the stored runs (`runs-<season>`, `setup_ecmwf` and `setup_gfs`), for storms 4 to 6 days out where the two were 4 C or more apart while it snowed, which of them had the temperature that came (the same model's own 12-hour forecast for that time). That decides how a storm skis, and every storm has an answer.
+**Beside it, no reading:** by `sure`; and from the stored runs (`runs-<season>`, `setup_ecmwf` and `setup_gfs`), for storms 4 to 6 days out where the two were 4 C or more apart while it snowed, which of them was nearer the temperature that came (the average of both models' newest 12-hour forecasts for that time). That decides how a storm skis, and every storm has an answer.

@@ -7,6 +7,7 @@ import pathlib
 import re
 import sys
 import tempfile
+import types
 
 import numpy as np
 
@@ -62,6 +63,22 @@ for m in s.MODELS:
     except RuntimeError as e:
         check("r5" in str(e), f"{m}: a file without one of the fields is said, not guessed")
 
+check({k: v[2] for k, v in s.FIELDS.items()} == {"z5": 500, "u2": 250, "v2": 250, "u7": 700, "v7": 700, "t7": 700, "r7": 700, "r5": 500, "u6": 600, "v6": 600, "t6": 600, "p": None}, "every field at its own height")
+
+
+class Message(dict):
+    """A whole-world grid that holds 1000 times its latitude plus its longitude, 0 to 360."""
+    def __init__(self, step, first):
+        super().__init__(iDirectionIncrementInDegrees=step, latitudeOfFirstGridPointInDegrees=90, longitudeOfFirstGridPointInDegrees=first)
+        self.values = 1000 * (90 - step * np.arange(round(180 / step) + 1))[:, None] + (first + step * np.arange(round(360 / step))) % 360
+
+
+for step, first in ((.25, 180), (.5, 0)):          # as the European and the American files are laid out
+    sys.modules["pygrib"] = types.SimpleNamespace(fromstring=lambda b, m=Message(step, first): m)
+    v = s.west(b"")
+    check(v.shape == LAT.shape and np.allclose(v, 1000 * LAT + LON % 360), f"the West out of a {step} degree world, north first, west first")
+del sys.modules["pygrib"]
+
 # --- what the maps show ---
 check(abs(s.at(LAT * 10 + LON, *JACKSON) - (JACKSON[0] * 10 + JACKSON[1])) < 1e-6, "a place's value, between the points round it")
 wave = lambda west: 5600 + 8 * (LAT - 40) * -1 + 120 * np.cos((LON - (ALTA[1] - west)) / 20 * np.pi + np.pi)          # noqa: E731
@@ -73,6 +90,8 @@ check(p[2:4] == [37, -116] and abs(p[0] - np.hypot(3.577 * s.MILES, 4.362 * s.MI
 check(s.low(hole(37, -116, 8), *ALTA) is None and s.low(hole(37, -135, 80), *ALTA) is None, "not a dent, and not one 1,200 miles off")
 blow = lambda at, kt: (kt / s.KT) * np.exp(-((LAT - at) / 3) ** 2)          # noqa: E731
 j = s.jet(blow(36, 120), 0 * LAT, *ALTA)
+two = lambda a, b: s.jet(blow(36, a) + blow(50, b), 0 * LAT, *ALTA)          # noqa: E731
+check(two(100, 110)[1] < 0 and two(80, 110)[1] > 0, "of two jets about as strong, the nearer; else the stronger")
 check(j == [120, round(-4.577 * s.MILES)] and s.jet(blow(47, 90), 0 * LAT, *ALTA)[1] > 0, "the jet's strength and its side")
 
 
@@ -96,7 +115,8 @@ a, b = (s.reduce(world(west=w, wet=.2, t7=t))["CLN"][3] for w, t in ((10, -4.), 
 check(s.apart(a, b, 200) == f"trough {s.ten(a['trough'] - b['trough'])} farther east, 5 C warmer" and "west" in s.apart(b, a, 200) and "colder" in s.apart(b, a, 200), "how the first differs from the second")
 check(s.apart(a, a, 200) == "" and s.apart(a, a | {"c": a["c"] - 3.9}, 200) == "" and s.apart(a, a | {"trough": a["trough"] - 900}, 200) == "", "nothing small, and not another trough")
 p, q = (s.reduce(world(hole_at=h))["CLN"][3] for h in ((37, -116), (37, -111)))
-check(re.fullmatch(r"low 2\d0 mi farther W", s.apart(p, q, 200)) and s.apart(p, a | {"trough": None, "c": p["c"]}, 200) == "a closed low", "the low's place, or that only one has it")
+check(s.apart(a, a | {"in": .1}, 200) == "much wetter" and s.apart(a | {"in": .1}, a, 200) == "much drier" and s.apart(a | {"in": .19}, a | {"in": .05}, 200) == "", "twice the water, once there is some")
+check(re.fullmatch(r"low 2\d0 mi farther W", s.apart(p, q, 200)) and s.apart(p, a | {"trough": None, "c": p["c"], "in": p["in"]}, 200) == "a closed low", "the low's place, or that only one has it")
 rows = {RUN + 12 * k * H: a | {"in": .2 if k == 4 else 0.} for k in range(1, 9)}
 other = {t: x | {"c": x["c"] - 6} for t, x in rows.items()}
 check([t for t in rows if s.when(t, 0) in s.differ(rows, other, 200, NOW)] == [RUN + 36 * H, RUN + 48 * H], "only from 12 hours before the snow to its end")
@@ -120,12 +140,18 @@ with tempfile.TemporaryDirectory() as d:
     check("—" not in text and "–" not in text, "no long dashes")
     s.run(d, NOW + H, lambda m, r_: asked.append((m, r_)))
     check([q for q in asked[n:]] == [("gfs", RUN)], "a stored run isn't read again; one not up is asked for")
+    s.run(d, NOW + 12 * H, lambda m, r_: world(wet=.2) if m == "ecmwf" else None)
+    late = (d / "latest/setup.md").read_text()
+    check(late.count("| Sun 1/17 5 pm, European only |") == 3 and "| Sun 1/17 5 am, European only |" in late and "| Sat 1/16 5 pm |" in late, "times only one model reaches are shown, and say so")
     s.run(d, NOW + 47 * H, lambda *_: None)
     check("**OLD**" in (d / "latest/setup.md").read_text(), "an old run is called old")
 
-    def broken(*_):
+    def broken(m, _):
+        asked.append(m)
         raise OSError("down")
+    asked.clear()
     s.run(d, NOW + 9 * 24 * H, broken)
+    check(asked == ["ecmwf", "gfs"], "one try each when an archive is down, then the page")
     check("MISSING" in (d / "latest/setup.md").read_text() and not list(d.glob("runs/*/*.json")), "nothing to read: said, and old runs are dropped after a week")
 
 # --- where it runs ---

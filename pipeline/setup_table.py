@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The weather setup over Alta, Jackson and the I-70 divide, from the European and the American model side by side: where the trough, any closed low and the
-jet are, the wind, how cold and how deep the moisture is, and where the two models or two days' runs part. For words only: it moves no number
-(research/backtest.md, "Does a forecaster's read of the weather setup say when our number will be beaten?").
+jet are, the wind, how cold and how deep the moisture is, and where the two models or two days' runs part. For words only: it moves no number, since three checks
+of the setup didn't tell which storms beat ours (research/backtest.md, "Does a forecaster's read of the weather setup say when our number will be beaten?").
 
 Usage:
     setup_table.py run <flow checkout>      reads each model's newest 00z or 12z run once, writes latest/setup.md (run by .github/workflows/flow.yml)
@@ -11,18 +11,21 @@ Usage:
 
 Models: ECMWF's single run (its open data, from Google's mirror) and NOAA's GFS at half a degree (NOAA's public archive), read over the West, half a degree apart.
 Reading a run needs pygrib and numpy; the page does not. A run counts once its last file is up.
-  trough   lowest 500 mb heights along the place's latitude (2.5 degrees either side averaged), at least 30 m under the highest within 15 degrees on each side: the nearest one, miles west or east
+  trough   lowest 500 mb heights along the place's latitude (2.5 degrees either side averaged), at least 45 m under the highest within 15 degrees on each side: the nearest one, miles west or east
   low      a 500 mb low with heights at least 15 m higher all round it 4 degrees out, within 1,000 miles: the nearest one
-  jet      the strongest 250 mb wind within 16 degrees of latitude, 2.5 degrees of longitude either side averaged: how far north or south of the place
+  jet      the 250 mb wind, 2.5 degrees of longitude either side averaged: the nearest of its peaks within 16 degrees of latitude that has 85% of the strongest, and how far north or south
   wind, C  at 700 mb; at the divide 600 mb, since the ground there is above the models' 700 mb
   moisture deep: humidity 85% or more at 700 mb and 70% or more at 500; low: only the first; dry: neither (section 77's lines)
   water    the 12 hours to that time on the model's own grid, inches: for when it snows, never how much
+Where two runs part (apart()): a trough or low that moved, a low near only one, 4 C or more, twice the water. A trough only one of them has, or two that can't be the same one, is left out,
+because the finder comes and goes in a flat flow; the table shows it.
 """
 import datetime as dt
 import json
 import math
 import pathlib
 import sys
+import urllib.request
 from zoneinfo import ZoneInfo
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
@@ -32,7 +35,7 @@ PLACES = {"CLN": ("Alta", 40.577, -111.638, 700), "JHRV": ("Jackson", 43.595, -1
 NORTH, SOUTH, WEST, EAST, STEP = 62, 22, -155, -88, .5
 HOURS, KEEP_DAYS, KT, MILES = range(12, 169, 12), 7, 1.94384, 69.1
 APART, MOVED, OTHER, COLDER, FRESH_H = 200, 150, 500, 4, 36          # miles from which the two models, and two days' runs, are said to differ, and past which it is another trough or low; degrees C; hours after which a run is old
-NEAR, SNOWS = 600, .05                                  # miles within which a low only one of them has is worth a word; inches of water in 12 hours that make a time one to compare
+NEAR, SNOWS, WET = 600, .05, .2                         # miles within which a low only one of them has is worth a word; inches of water in 12 hours that make a time one to compare, and that make twice the other's worth a word
 MODELS = {"ecmwf": ("European", "https://storage.googleapis.com/ecmwf-open-data"), "gfs": ("American", "https://noaa-gfs-bdp-pds.s3.amazonaws.com")}
 FIELDS = {"z5": ("gh", "HGT", 500), "u2": ("u", "UGRD", 250), "v2": ("v", "VGRD", 250), "u7": ("u", "UGRD", 700), "v7": ("v", "VGRD", 700), "t7": ("t", "TMP", 700), "r7": ("r", "RH", 700),
           "r5": ("r", "RH", 500), "u6": ("u", "UGRD", 600), "v6": ("v", "VGRD", 600), "t6": ("t", "TMP", 600), "p": ("tp", "APCP", None)}
@@ -76,7 +79,7 @@ def west(msg):
 
 def read(model, run, client=None, value=west):
     """{hour: {field: grid}} of one run, whole, or None if it is not all up yet."""
-    client = client or baf.Client(threads=16, base=MODELS[model][1])
+    client = client or baf.Client(threads=16, retries=2, base=MODELS[model][1], opener=lambda req: urllib.request.urlopen(req, timeout=20).read())          # the step has 3 minutes for both models, and an hour later there is another
     try:
         client.get(path(model, run, max(HOURS))[1])
         at = dict(zip(HOURS, client.pool.map(lambda h: records(model, client.get(path(model, run, h)[1]).decode(), h), HOURS)))
@@ -112,7 +115,7 @@ def trough(z, la, lo):
     n, found = round(15 / STEP), []
     for i in range(n // 3, len(line) - n // 3):
         a, b = line[max(0, i - n):i], line[i + 1:i + 1 + n]
-        if line[i] <= a[-6:].min() and line[i] < b[:6].min() and min(a.max(), b.max()) - line[i] >= 30:
+        if line[i] <= a[-6:].min() and line[i] < b[:6].min() and min(a.max(), b.max()) - line[i] >= 45:
             found.append((lon[i] - lo) * MILES * math.cos(math.radians(la)))
     found = [m for m in found if -1800 <= m <= 500]
     return round(float(min(found, key=abs))) if found else None
@@ -137,7 +140,8 @@ def jet(u, v, la, lo):
     lat, lon = grid()
     kt = (KT * (u ** 2 + v ** 2) ** .5)[:, abs(lon - lo) <= 2.5].mean(1)
     kt[abs(lat - la) > 16] = 0
-    i = int(kt.argmax())
+    peaks = [i for i in range(1, len(kt) - 1) if kt[i] >= max(kt[i - 1], kt[i + 1], .85 * kt.max())]
+    i = min(peaks or [int(kt.argmax())], key=lambda i: abs(lat[i] - la))
     return [round(float(kt[i])), round(float((lat[i] - la) * MILES))]
 
 
@@ -178,7 +182,7 @@ def when(run, h):
 
 
 def apart(a, b, miles):
-    """How row a differs from row b, in words, or '': the trough or the low `miles` or more away, a low near only one, or 4 C or more warmer or colder."""
+    """How row a differs from row b, in words, or '': the trough or the low `miles` or more away, a low near only one, 4 C or more warmer or colder, twice the water."""
     out, p, q = [], a["low"], b["low"]
     if None not in (a["trough"], b["trough"]) and miles <= abs(a["trough"] - b["trough"]) <= OTHER:
         out.append(f"trough {ten(a['trough'] - b['trough'])} farther {'west' if a['trough'] < b['trough'] else 'east'}")
@@ -190,6 +194,8 @@ def apart(a, b, miles):
         out.append("a closed low" if p else "no closed low")
     if abs(a["c"] - b["c"]) >= COLDER:
         out.append(f"{abs(a['c'] - b['c']):.0f} C {'warmer' if a['c'] > b['c'] else 'colder'}")
+    if max(a["in"], b["in"]) >= WET and max(a["in"], b["in"]) >= 2 * min(a["in"], b["in"]):
+        out.append(f"much {'wetter' if a['in'] > b['in'] else 'drier'}")
     return ", ".join(out)
 
 
@@ -206,22 +212,22 @@ def page(got, old, now):
     if not got:
         return "\n".join(L + ["MISSING: no run of either model could be read.", ""])
     L += ["Runs: " + "; ".join(f"{MODELS[m][0]} {r:%Hz %-m/%-d}" + (" **OLD**" if now - r > dt.timedelta(hours=FRESH_H) else "") for m, (r, _) in got.items()) + ("" if len(got) == 2 else "; the other model is MISSING") + ". One run of each: a story, not odds (`trend.md` has the odds).", "",
-          "For words only. In 21 past winters the setup didn't say which storms beat our number, so it never moves inches, a row or a call. Use: `pipeline/SCAN.md`, \"The setup\". What each column is: `pipeline/setup_table.py`.", ""]
-    first = next(iter(got))
+          "For words only. In 21 past winters the jet, the moist wind and the stability didn't say which storms beat our number, so nothing here moves inches, a row or a call. Use: `pipeline/SCAN.md`, \"The setup\". What each column is: `pipeline/setup_table.py`.", ""]
     for c, (name, _, _, level) in PLACES.items():
         L += [f"## {name}", "", "| When (MT) | Trough | Closed low | Jet | Wind | Cold | Moisture | Water, 12 h |", "|---|---|---|---|---|---|---|---|"]
         by = {m: {r + dt.timedelta(hours=x["h"]): x for x in rows[c]} for m, (r, rows) in got.items()}
-        for t in sorted(t for t in by[first] if t > now - dt.timedelta(hours=6)):
-            each = [cells(by[m][t]) for m in by if t in by[m]]
-            L.append(f"| {when(t, 0)} | " + " | ".join(" / ".join(v) if len(set(v)) > 1 else v[0] for v in zip(*each)) + " |")
+        for t in sorted(t for t in set().union(*by.values()) if t > now - dt.timedelta(hours=6)):
+            has = [m for m in by if t in by[m]]
+            each = [cells(by[m][t]) for m in has]
+            L.append(f"| {when(t, 0)}{'' if len(has) == len(MODELS) else ', ' + MODELS[has[0]][0] + ' only'} | " + " | ".join(" / ".join(v) if len(set(v)) > 1 else v[0] for v in zip(*each)) + " |")
         L += ["", f"Wind and cold at {level} mb; {' / '.join(MODELS[m][0] for m in got)} where they differ."]
         if len(by) == 2:
             a, b = by.values()
-            L += ["", "**Where the two part** (the European against the American): " + (differ(a, b, APART, now) or "nowhere by much while it snows") + "."]
+            L += ["", "**Where the two part** (the European against the American): " + (differ(a, b, APART, now) or "no large gap in the trough, a low, the cold or the water while it snows") + "."]
         for m, (r, _) in got.items():
             if m in old:
                 q = {old[m][0] + dt.timedelta(hours=x["h"]): x for x in old[m][1][c]}
-                L += ["", f"**What moved in the {MODELS[m][0]}** since {old[m][0]:%Hz %-m/%-d}: " + (differ(by[m], q, MOVED, now) or "nothing by much while it snows") + "."]
+                L += ["", f"**What moved in the {MODELS[m][0]}** since {old[m][0]:%Hz %-m/%-d}: " + (differ(by[m], q, MOVED, now) or "nothing by much in the trough, a low, the cold or the water while it snows") + "."]
         L.append("")
     return "\n".join(L)
 
@@ -247,7 +253,7 @@ def run(flow, now, reader=read):
                 text = json.dumps({"run": f"{r:%Y%m%d%H}", "model": m, "places": reduce(x)}, separators=(",", ":"), allow_nan=False)
             except Exception as e:                          # noqa: BLE001  the archive is someone else's: say so, try again next check
                 print(f"::warning::setup_table: {m} {r:%Y%m%d%H}: {type(e).__name__}: {e}"[:300])
-                continue
+                break                                       # not an older run in its place: the time is for the other model and the page
             folder.mkdir(parents=True, exist_ok=True)
             tmp = folder / f"{r:%Y%m%d%H}.tmp"          # renamed when whole: a cut-off write must not pass for a stored run
             tmp.write_text(text)
