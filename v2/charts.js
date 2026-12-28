@@ -341,8 +341,8 @@ function flowMap(id, names, at = null) {
       }
     };
     const ahead = async (k) => {
-      const g = await getJSON(`${from()}${layer}.json`);
-      for (let i = k + 1; i < Math.min(k + 9, g.frames.length); i++) rainPicture(g, i).catch(() => {});
+      const g = await (layer === "track" ? trackOf(from()) : getJSON(`${from()}${layer}.json`));
+      for (let i = k + 1; i < Math.min(k + 9, g.frames.length); i++) for (const f of [rainPicture(g, i), hourLines(g.frames[i])]) f.catch(() => {});
     };
     const stop = () => {
       if (typeof timer === "number") clearInterval(timer);
@@ -517,9 +517,17 @@ function nextDay(list) {
       }</div><div class="sun">${lightHours(w?.light)}</div></div>`;
     })
     .join("");
+  /* The update's own words for the day, by state: the early check's on a GO morning in the open, the evening's under a line to tap. Not in a copy to look at (D.sample). */
+  const near = Object.keys(D.regions).filter((r) => list.some((c) => MTN[c].region === r)),
+    P = (r) => D.states?.[r] || {},
+    who = (r) => (near.length > 1 ? `${esc(D.regions[r].name)}: ` : ""),
+    ownWords = D.sample
+      ? ""
+      : near.map((r) => (P(r).check ? `<div class="md"><h3>${who(r)}${who(r) ? "early check" : "Early check"}${P(r).checkAt ? `, ${esc(P(r).checkAt)}` : ""}</h3>${markdown(P(r).check)}</div>` : "")).join("") +
+        near.map((r) => (P(r).next ? `<details class="why"><summary>${who(r)}${who(r) ? "our" : "Our"} words for the next ski day${P(r).nextDay ? `, ${esc(P(r).nextDay)}` : ""}</summary><div class="md">${markdown(P(r).next)}</div></details>` : "")).join("");
   const R = D.next.runs,
     runs = [R.hrrr && `HRRR ${zrun(R.hrrr)}`, R.nbm && `NBM ${zrun(R.nbm)}`].filter(Boolean).join(" and ");
-  return `<section class="band" id="next"><h2>${esc(dayName(d))}</h2>${say}${wet ? "" : `<p class="sub">${list.length > 1 ? "Dry everywhere" : "Dry"}: no new snow in the forecast.</p>`}
+  return `<section class="band" id="next"><h2>${esc(dayName(d))}</h2>${say}${wet ? "" : `<p class="sub">${list.length > 1 ? "Dry everywhere" : "Dry"}: no new snow in the forecast.</p>`}${ownWords}
   <div class="nexts${wet ? "" : " nosnow"}"><div class="nx head"><span></span>${wet ? "<span>New since lifts closed</span><span>While lifts run</span>" : ""}<span>What it's like outside</span><span>Sun by the hour, 9 am to 3 pm</span></div>${rows}</div>
   ${list.some((c) => (D.sites[c].days || []).find((x) => x.d === d)?.light) ? `<p class="small suns-key"><span class="suns"><i class="good"></i></span> sun <span class="suns"><i class="soft"></i></span> some shadow <span class="suns"><i class="flat"></i></span> flat light</p>` : ""}<details class="how"><summary>How to read this</summary><p class="small">${
     runs
@@ -1055,7 +1063,8 @@ async function farOut() {
           mid = mean(total[n]),
           [rows, violin, members] = dots(n),
           [line, mark, note] = n === "European" && one.length ? single() : ["", "", ""];
-        return `<div class="who"><h4><i style="background:${COLOR[n]}"></i>${n}</h4><small>${r.members[n]} members, ${zrun(t).replace(" ", "&nbsp;")}</small>${note}</div><div class="mid"><b>${Math.round(mid)}"</b><small>average</small></div>
+        const early = n === "European" && t === r.early ? "<small>Our own early read of ECMWF's files, until the usual copy is in</small>" : "";
+        return `<div class="who"><h4><i style="background:${COLOR[n]}"></i>${n}</h4><small>${r.members[n]} members, ${zrun(t).replace(" ", "&nbsp;")}</small>${early}${note}</div><div class="mid"><b>${Math.round(mid)}"</b><small>average</small></div>
 <dl class="facts"><div><dt class="b">Likely</dt><dd>${range([b, d])}</dd></div><div><dt class="w">Possible</dt><dd>${range([a, e])}</dd></div>${line}</dl>
 <div class="plot" style="--rows:${rows}">${ticks.map((v) => `<i class="tick" style="left:${p(v)}%"></i>`).join("")}${violin}${members}</div>
 <div class="plot strip">${ticks.map((v) => `<i class="tick" style="left:${p(v)}%"></i>`).join("")}<i class="w" style="left:${p(a)}%;width:${p(e) - p(a)}%"></i><i class="b" style="left:${p(b)}%;width:${p(d) - p(b)}%"></i>${mark}<i class="m" style="left:${p(mid)}%"></i></div>

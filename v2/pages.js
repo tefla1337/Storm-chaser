@@ -276,7 +276,7 @@ function home() {
 }
 /* ---- a shorter front page to hold against today's (design audit, Dec 27): the answer, the 15 mornings, then the story. Everything cut from it is one tap away, the case for the trip on a page
    of its own. To take it out: this block, its two routes, versions() in home() and "the shorter front page" in v2.css. ---- */
-const versions = (on) => `<p class="versions"><span>Compare:</span><a class="chip" href="#home"${on ? "" : ' aria-current="page"'}>Today's</a><a class="chip" href="#short"${on ? ' aria-current="page"' : ""}>Shorter</a></p>`;
+const versions = (on) => !D.sample ? "" : `<p class="versions"><span>Compare:</span><a class="chip" href="#home"${on ? "" : ' aria-current="page"'}>Today's</a><a class="chip" href="#short"${on ? ' aria-current="page"' : ""}>Shorter</a></p>`;
 function shortHome() {
   const O = D.overview,
     rows = ahead(),
@@ -1245,7 +1245,7 @@ function route() {
   if (jump) return $("#choice").scrollIntoView();
   draws = [];
   hide();
-  if (p === "today") p = "home";
+  p = MOVED[p] || p;
   findStorms();
   const c = bySlug(p),
     onMap = p.startsWith("map-"),
@@ -1259,9 +1259,11 @@ function route() {
           ? [() => explore(p), "explore", TOOLS[p][0]]
           : { mountains: [mountains, "mountains", "Mountains"], back: [lookBack, "back", "Look back"], explore: [exploreHome, "explore", "Explore"], thinking: [thinking, "", "What changed"], short: [shortHome, "home", ""], trip: [tripPage, "home", "The trip"], go: [go, "", "This morning"] }[p] || [home, "home", ""];
   document.documentElement.classList.toggle("on-map", onMap);
-  $("#main").innerHTML = (p === "go" || onMap ? "" : goBar() + oldNote()) + html();
+  if (!(p === "go" && goDrawn)) $("#main").innerHTML = (p === "go" || onMap ? "" : goBar() + oldNote()) + html();
+  goDrawn = false;
   askCount();
-  document.title = title ? `${title} | Storm Chaser v2` : "Storm Chaser v2";
+  const app = D.sample ? "Storm Chaser v2" : "Storm Chaser";
+  document.title = title ? `${title} | ${app}` : app;
   document.querySelectorAll("#nav a").forEach((a) => (a.hash === "#" + tab ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")));
   const on = $(".subnav [aria-current]");
   if (on) on.parentElement.scrollLeft = on.offsetLeft - 40;
@@ -1314,6 +1316,11 @@ addEventListener("resize", () => {
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", redraw);
 new MutationObserver(redraw).observe(document.documentElement, { attributeFilter: ["data-theme"] });
 (async () => {
+  /* the morning's page needs nothing from the rest of the site's data, so it is drawn before that has come, and stays when that fails */
+  if (location.hash === "#go") {
+    $("#main").innerHTML = go();
+    goDrawn = true;
+  }
   try {
     const soft = (u) => getJSON(u).catch(() => null),
       [d, f, runs, season, alta, plume, ski, known, words] = await Promise.all([getJSON("data/app.json").then(plainly), soft("data/flow.json"), soft("data/runs.json"), soft("season.json"), soft("alta.json"), farOut().catch(() => null), soft("skiday.json"), soft("maps/local.json"), soft("data/far-words.json")]);
@@ -1330,14 +1337,17 @@ new MutationObserver(redraw).observe(document.documentElement, { attributeFilter
     FARWORD = words;
     oneNumber();
     Object.assign(D.sites.SMASS, { name: "Highlands", full: "Aspen Highlands" }); // skied at Highlands, graded at Snowmass (Aybars, Dec 26 2026)
-    $("#asof").textContent = `Snapshot from ${mt(D.made, { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })}`;
-    $("#foot").innerHTML = `<p>An experiment, not the live app: a snapshot from ${mt(D.made, { weekday: "long", month: "long", day: "numeric", hour: "numeric", minute: "2-digit" })} that doesn't update. <a href="#thinking">What changed in this round</a>. <a href="#go">What a GO morning looks like</a>, with December 22 as the example.</p>
+    $("#asof").textContent = D.sample ? `Snapshot from ${mt(D.made, { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })}` : `Updated ${mt(D.made, { weekday: "short", hour: "numeric", minute: "2-digit" })}`;
+    $("#foot").innerHTML = `${!D.sample ? runsShown() : `<p>An experiment, not the live app: a snapshot from ${mt(D.made, { weekday: "long", month: "long", day: "numeric", hour: "numeric", minute: "2-digit" })} that doesn't update. <a href="#thinking">What changed in this round</a>. <a href="#go">What a GO morning looks like</a>, with December 22 as the example.</p>`}
     <p>Storm track, total snow and flow maps: ECMWF open data (CC BY 4.0), the 9 km fields by way of <a href="https://open-meteo.com/">Open-Meteo</a>, changed by us: averaged, smoothed or turned into snow, cropped and drawn. Utah snow ratio: <a href="https://doi.org/10.1175/WAF-D-24-0233.1">Veals and others, 2025</a>. The AI ensemble is ECMWF's AIFS. Normals: NOAA PSL. Snow map: NOAA National Blend of Models. Ensembles: Open-Meteo (CC BY 4.0). Utah Snow Ensemble and the hourly chart: University of Utah. Ski-day weather and alerts: National Weather Service. Avalanche danger: avalanche.org. Terrain: AWS Terrain Tiles. Mountain pictures: drawn by us from USGS 3DEP terrain. Lines: Natural Earth. Resort boundaries: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, via OpenSkiMap.</p><p>A personal forecast, not an avalanche or road-safety product.</p>`;
     addEventListener("hashchange", route);
     document.fonts?.ready.then(redraw);
     route();
+    if (!D.sample) goLive();
   } catch (e) {
     console.error(e);
-    $("#main").innerHTML = `<p class="loading">The forecast didn't load.</p>`;
+    if (goDrawn) return;
+    if (FRONT && !SET && !location.search && navigator.serviceWorker?.controller) return location.replace("?saved" + location.hash);
+    $("#main").innerHTML = `<p class="loading">The forecast didn't load. <a href="${WORDS_AT}">Read our newest words on GitHub</a>.</p>`;
   }
 })();

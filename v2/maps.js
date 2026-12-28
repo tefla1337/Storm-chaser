@@ -575,6 +575,11 @@ const rainPicture = (g, k) =>
       delete cache["r" + g.frames[k].img];
       throw e;
     }));
+/* The newest storm track comes by the hour (pipeline/app_v2.py, data/hours/), since the page opens on one of its 83 and all of them together are a megabyte. An older run, or a
+   site without those files, has the whole track.json. */
+const trackOf = (dir) => (dir === "data/" ? getJSON("data/hours/head.json").catch(() => getJSON("data/track.json")) : getJSON(dir + "track.json"));
+/* One hour's pressure, highs and lows and thickness, put into its frame. */
+const hourLines = async (f) => f && f.at && !f.p && Object.assign(f, await getJSON("data/" + f.at));
 /* One total out of a total snow picture, square root of inches, less what had fallen by picture b. from: 0 Utah, 1 Kuchera, 2 water. */
 const MOST = [150, 150, 15];
 function sinceThen(pic, b, from) {
@@ -617,7 +622,7 @@ async function totalAt(g, t, since) {
    between: 0 to 1, how far on the way to the next hour, for play. ratio: draw that run's total snow instead, by this RATIOS name,
    counted from the time `since` (the newest run's start), so that an older run isn't ahead only because it began earlier. */
 async function drawTrack(cv, view, k, t, dir = "data/", between = 0, ratio = null, since = null, less = null) {
-  const [g, lines] = await Promise.all([getJSON(dir + (ratio ? "total.json" : "track.json")), getJSON("assets/outline.json")]);
+  const [g, lines] = await Promise.all([ratio ? getJSON(dir + "total.json") : trackOf(dir), getJSON("assets/outline.json")]);
   /* where the count starts in this run, and so its first hour with anything to show */
   const start = ratio ? g.frames.findIndex((f) => Date.parse(g.run) + f.h * 36e5 === Date.parse(since)) : -1;
   k = Math.max(pickFrame(g, k, t), start + 1);
@@ -625,7 +630,7 @@ async function drawTrack(cv, view, k, t, dir = "data/", between = 0, ratio = nul
     on = next === k ? 0 : between,
     F = g.frames[k],
     N = g.frames[next],
-    [rain, rain2, before] = await Promise.all([rainPicture(g, k), rainPicture(g, next), start < 0 ? null : rainPicture(g, start)]);
+    [rain, rain2, before] = await Promise.all([rainPicture(g, k), rainPicture(g, next), start < 0 ? null : rainPicture(g, start), hourLines(F), hourLines(N)]);
   const V = VIEWS[view],
     L = LOOK,
     P = lambert(V.lon, V.lat);
