@@ -58,6 +58,7 @@ def stage(site):
         shutil.copy(data / "stage.html", maps / "stage.html")
     sys.path.insert(0, str(V2 / "make"))
     import readings
+    shutil.copy(data / "storm.json", data / "storm-v2.json")                 # so a table the light can't be read from costs the light, not the hour's forecast
     readings.light(data, data / "storm-v2.json")
     new = maps / "stage-new.html"
     try:

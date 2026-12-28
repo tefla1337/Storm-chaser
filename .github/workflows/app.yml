@@ -126,8 +126,8 @@ jobs:
         timeout-minutes: 3
         run: |
           cd main
-          git fetch -q --depth 1 --filter=blob:none origin obs && git show FETCH_HEAD:scores/scored_snow.csv > ../scored_snow.csv || { echo "::warning::no scores: the season's NBM column stays empty"; rm -f ../scored_snow.csv; }
-          if git fetch -q --depth 1 origin plans; then mkdir ../plans && git archive FETCH_HEAD | tar -x -C ../plans; else echo "::warning::no ski day plans yet"; fi
+          timeout 45 git fetch -q --depth 1 --filter=blob:none origin obs && git show FETCH_HEAD:scores/scored_snow.csv > ../scored_snow.csv || { echo "::warning::no scores: the season's NBM column stays empty"; rm -f ../scored_snow.csv; }
+          if timeout 45 git fetch -q --depth 1 origin plans; then mkdir ../plans && git archive FETCH_HEAD | tar -x -C ../plans; else echo "::warning::no ski day plans yet"; fi
           python3 pipeline/app_v2.py ../site $([ "$NEW_APP" = front ] && echo --front) $([ -d ../plans ] && echo --plans ../plans) $([ -f ../scored_snow.csv ] && echo --scores ../scored_snow.csv)
 
       # Today's app passed "Open every tab" above, so it can stand in for the new one.
@@ -135,7 +135,10 @@ jobs:
         id: v2open
         continue-on-error: ${{ github.event_name != 'pull_request' }}
         timeout-minutes: 4
-        run: python3 main/pipeline/app_open.py site "$([ "$NEW_APP" = front ] && echo index.html || echo v2.html)"
+        run: |
+          page=v2.html; if [ "$NEW_APP" = front ]; then page=index.html; fi
+          grep -q v2-pages.js "site/$page" || { echo "::error::the new app was never laid into $page"; exit 1; }
+          python3 main/pipeline/app_open.py site "$page"
 
       - name: Put today's app back in front if the new one can't be opened
         if: github.event_name != 'pull_request' && steps.v2open.outcome == 'failure'
@@ -229,7 +232,7 @@ jobs:
     needs: build
     if: ${{ !cancelled() && needs.build.outputs.pages == 'true' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     permissions:
       contents: read
     steps:

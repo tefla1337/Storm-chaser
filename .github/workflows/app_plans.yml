@@ -28,7 +28,6 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
-      GH_TOKEN: ${{ github.token }}
       TZ: America/Denver
     steps:
       - uses: actions/checkout@v5
@@ -70,7 +69,7 @@ jobs:
         timeout-minutes: 15
         run: |
           pip install -q pillow
-          npm install --silent --no-save --prefix tools playwright-core@1
+          npm install --silent --no-save --prefix tools playwright-core@1.66.1
           PLAYWRIGHT=$PWD/tools/node_modules/playwright-core CHROME=$(command -v google-chrome) main/v2/make/plans.sh site made | tee made.log
           python3 main/v2/make/plans.py --to plans made/*
 
