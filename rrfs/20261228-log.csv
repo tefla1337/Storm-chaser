@@ -2,3 +2,10 @@ run_utc,site,part,status,detail
 2026122800,*,A,members,n=5 listed besides the control: m001 m002 m003 m004 m005
 2026122800,*,A,fetch,requests=308 MB=75.2
 2026122800,*,A,done,"requests=308 MB=75.2 fetches=1 leads=6,7,8,11,12,13,30,31,32,35,36,37,54,55,56,59,60"
+2026122800,CABTP,B,verified,"17 hours, worst 0.0023 in, tolerance 0.0151 in (2.5 px); dry chart (apcp, snow_utah mean on the zero line every hour)"
+2026122800,CLN,B,verified,"17 hours, worst 0.0064 in, tolerance 0.0151 in (2.5 px); dry chart (apcp mean on the zero line every hour)"
+2026122800,CO070,B,verified,"17 hours, worst 0.0027 in, tolerance 0.0151 in (2.5 px); dry chart (apcp, snow_utah mean on the zero line every hour)"
+2026122800,JHRV,B,verified,"17 hours, worst 0.0019 in, tolerance 0.0151 in (2.5 px); dry chart (apcp, snow_utah mean on the zero line every hour)"
+2026122800,SCEC2,B,verified,"17 hours, worst 0.0072 in, tolerance 0.0151 in (2.5 px); dry chart (apcp mean on the zero line every hour)"
+2026122800,SMASS,B,verified,"17 hours, worst 0.0013 in, tolerance 0.0151 in (2.5 px); dry chart (apcp, snow_utah mean on the zero line every hour)"
+2026122800,STORM,B,verified,"17 hours, worst 0.0013 in, tolerance 0.0151 in (2.5 px); dry chart (apcp, snow_utah mean on the zero line every hour)"
