@@ -177,7 +177,7 @@ const ramp = (p) =>
     : `background:color-mix(in oklab, var(--indigo) ${Math.round(p * 0.9)}%, light-dark(#efedf6,#252134));color:${p > 85 ? "light-dark(#fff,#13111c)" : p > 72 ? "light-dark(#12282b,#13111c)" : "inherit"}`; // whichever reads better on that shade
 function wetGrid(rowsOf) {
   const days = Array.from({ length: 15 }, (_, i) => plus(D.today, i));
-  return `<div class="scroll"><div class="grid" style="grid-template-columns:minmax(96px,1.6fr) repeat(15,minmax(38px,1fr))"><span class="r"></span>${days.map((d) => `<span class="d ${[0, 6].includes(day(d).getDay()) ? "we" : ""}">${wd(d)}<br>${num(d)}</span>`).join("")}${rowsOf
+  return `<div class="scroll"><div class="grid wet15"><span class="r"></span>${days.map((d) => `<span class="d ${[0, 6].includes(day(d).getDay()) ? "we" : ""}">${wd(d)[0]}<s>${wd(d).slice(1)}</s><br>${num(d)}</span>`).join("")}${rowsOf
     .map(
       ([name, f]) =>
         `<span class="r">${esc(name)}</span>${days
@@ -1671,10 +1671,11 @@ const roadWords = (t) =>
     .replace(/^([-*+]\s+)Roads: /gm, "$1"); // the heading says it
 const dangerNow = (sites, d = D.next?.day || D.today) => `<h3>Avalanche danger, backcountry, ${wd(d)} ${num(d)}</h3>${danger(d, sites)}`;
 /* What our update says about one state (live/states.md): how it should ski and when first, the reasoning a tap away. */
-/* v2: without the update's "why" and "sources", which quote model amounts from earlier runs and before correction; a storm's page says why. */
+/* The reasons and the sources are the update's own, a tap away, with its day: the model amounts in them are that update's, not the newest run's. */
 function ourWords(p, sites) {
-  const some = (t, h) => (t ? `<h3>${h}</h3>${markdown(t)}` : "");
-  return `<h2>How it should ski</h2><p class="small">Our read, ${written()}.</p>${markdown(p.skiing || "")}${some(p.days, "Best days")}${dangerNow(sites)}${some(roadWords(p.roads), "Roads")}`;
+  const some = (t, h) => (t ? `<h3>${h}</h3>${markdown(t)}` : ""),
+    more = (t, h, note = "") => (t ? `<details><summary>${h}</summary>${note}${markdown(t)}</details>` : "");
+  return `<h2>How it should ski</h2><p class="small">Our read, ${written()}.</p>${markdown(p.skiing || "")}${some(p.days, "Best days")}${dangerNow(sites)}${some(roadWords(p.roads), "Roads")}${more(p.why, "Why these numbers", `<p class="small">${cap(written())}. Newer runs may say something else by now.</p>`)}${more(p.sources, "What it was made from")}`;
 }
 
 const links = (r) => [

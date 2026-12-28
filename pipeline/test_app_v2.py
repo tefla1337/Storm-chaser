@@ -168,6 +168,18 @@ def test_a_skip_still_being_weighed_shows_its_second_opinion():
     assert "Our case." in page[2] and "Parking" not in page[2], page[2]                              # its own paragraphs are our case already
 
 
+def test_a_mountain_page_says_why():
+    if not shutil.which("node"):
+        return
+    a = (ROOT / "v2" / "charts.js").read_text(encoding="utf-8")
+    code = """const markdown = String, written = () => "written Mon", cap = String, dangerNow = () => "", roadWords = (x) => x;
+      """ + a[a.index("function ourWords("):a.index("const links = ")] + """
+      console.log(ourWords({ why: "**I'm at 13 inches.**", sources: "NBM 18z" }, []) + "|" + ourWords({ skiing: "Soft." }, []));"""
+    both, neither = subprocess.run(["node", "-e", code], capture_output=True, text=True, check=True).stdout.split("|")
+    assert "Why these numbers" in both and "I'm at 13" in both and "NBM 18z" in both, both
+    assert "<details" not in neither, neither
+
+
 def test_a_storm_is_named_for_the_days_its_snow_falls():
     if not shutil.which("node"):
         return
