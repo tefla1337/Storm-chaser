@@ -1,0 +1,108 @@
+FXUS65 KSLC 281113
+AFDSLC
+
+Area Forecast Discussion
+National Weather Service Salt Lake City UT
+413 AM MST Mon Dec 28 2026
+
+.KEY MESSAGES, Issued 1020 PM MST Sun Dec 27 2026...
+
+
+- After a quiet period through Tuesday, southwesterly flow will
+  increase Wednesday through Friday as a Pacific system 
+  strengthens. This will primarily impact western to central Utah 
+  valleys with widespread gusts around 30 to 45 mph.
+
+- Valley rain and accumulating mountain snow is increasingly
+  likely Wednesday into the weekend, with snow levels starting to
+  drop by Saturday. Guidance supports potential for fairly
+  substantial mountain snow, though uncertainty is still noted at
+  this time.
+
+&&
+
+.DISCUSSION, Issued 1020 PM MST Sun Dec 27 2026...
+Utah remains under a northwesterly flow aloft this
+evening as high pressure builds into the area. This high pressure
+will lead to fairly benign weather across the area through Monday,
+although high clouds will increase through the day on Monday.
+Increasingly stable airmass and weak mixing on Monday will lead to
+some valley inversions, with some northern valleys trending a bit
+cooler while mountains trend warmer. However, these inversions
+will be temporary as a weakening upper trough lifts across Utah on
+Tuesday. This trough is expected to carry little moisture, and 
+while precipitation chances are nonzero, any precipitation that 
+occurs will likely be very light.
+
+An active weather pattern will then continue Wednesday through
+Saturday night in association with the next trough which will be
+accompanied by a landfalling atmospheric river (AR). Southwest 
+flow will increase on Wednesday while a subtle shortwave trough 
+ripples through Utah. Tapping some of the AR moisture (though most
+will be blocked by the Sierra Nevada during this time), 
+generally light precipitation is anticipated to begin across Utah
+beginning Wednesday morning, mainly over the mountains but some 
+northern valleys may see precipitation as well. Precipitation may
+begin as snow or a rain/snow mix in the valleys, but as the 
+airmass trends warmer through the day, snow levels will rise 
+accordingly, to around 6-6.5 kft by late Wednesday afternoon. 
+
+As this weak disturbance exits the area, the larger upstream
+trough continues to deepen off the West Coast, with upper
+diffluence continuing to aid precipitation chances over Utah
+Wednesday night through Thursday and into Friday, with valley rain
+or rain/snow and mountain snow. The AR plume will continue to largely
+remain blocked by the Sierra Nevada during this time, helping to
+limit QPF amounts. 
+
+Precipitation chances and look to increase more significantly 
+Friday night through Saturday night as the trough swings inland 
+and the associated AR plume rounds the base of the Sierra Nevada 
+and takes aim at southern Utah. Some previous iterations of the 
+global models have trended towards a more splitty trough, 
+limiting most of the moisture to Arizona and far southern Utah, 
+but latest trends do spread more moisture back into the rest of 
+Utah. Snow levels are expected to remain near the 6.5-7 kft range 
+Thursday through Friday. Then, as cooler air spreads in behind the
+trough axis, snow levels will gradually lower from Saturday 
+afternoon, reaching near the valley floors again towards the tail 
+end of the precipitation event Saturday night. 
+
+Models still have a fairly large spread in precipitation amounts,
+indicative of the uncertainty with the evolution of the large 
+scale pattern and how much the trough will split. The latest NBM 
+25th-75th percentile amounts range from around 1.5-3 inches for 
+both the northern Utah and southwest Utah mountains for the 72-hr
+period between 12z Thursday and 12z Sunday. This currently 
+translates to around 20-30 inches of snow in the Brian Head area, 
+with 10-25 inches in other mountain areas. Of course, one would
+anticipate these ranges to tighten up as the storm gets closer.
+
+
+&&
+
+.AVIATION...
+KSLC...The SLC terminal will see VFR conditions throughout the day 
+with increasing high clouds this afternoon. Southerly winds are 
+expected to shift to the northwest between 19Z and 21Z.
+
+REST OF UTAH AND SOUTHWEST WYOMING...The airspace will see VFR 
+conditions through the day with increasing high clouds during the 
+afternoon. The only exception to this is KLGU, where there is a 30 
+percent chance of MVFR/IFR conditions in fog developing for a time 
+between now and 15Z. 
+
+&&
+
+.SLC WATCHES/WARNINGS/ADVISORIES...
+UT...None.
+WY...None.
+&&
+
+$$
+
+PUBLIC...Cheng
+AVIATION...Traphagan
+
+For more information from NOAA's National Weather Service visit...
+http://weather.gov/saltlakecity
