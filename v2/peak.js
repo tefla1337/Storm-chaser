@@ -1,0 +1,794 @@
+/* The top of a mountain's page: a Blender picture of it, drawn once with no new snow, lifts or words in it, and our own snowfall laid over it here (Aybars, Dec 28 2026).
+   assets/peak/<name>-mountain.webp  the picture with its sky cut out, so the page's own sky sits behind it and the color runs right up to the ridge
+   assets/peak/<name>-share.webp     every pixel's share of the stake's new snow, in thousandths, high byte in red, low byte in green, carried a few pixels past the ridge, then 0;
+                                     blue is how much color the ground may take: 0 on the valley floor in front, which is made up
+   assets/peak/<name>-cloudy.webp    the same view on a gray day, for the storm while it plays; its alpha is how near the ground is
+   assets/peak/<name>.json           what never changes: the named areas' shares, the lifts' lines, which way the picture looks, how much to lift the gray one. "-s" is a phone's size
+   The numbers are data/bands.json's: our call for each storm, every 6 hours, its likely range and the wind up top (pipeline/app_bands.py), made with every update. The live 3D map
+   (maps/index.html) reads the same ones and uses the same colors, so the two always agree, and a new call only changes one number here: nothing is drawn again in Blender.
+   The shares follow height alone, from 26 winters of snow measured at four heights, so every storm uses the same ones. Wind drifting isn't in them.
+   How to make another mountain's: /mnt/project-files/app-v2/blender/. pages.js calls PEAK.top() and PEAK.arrive(); with no WebGL 2, no picture or no bands.json the page has the top
+   it had before. Styles: look.css. */
+"use strict";
+window.PEAK = (() => {
+const PEAKS = {
+  JHRV: {
+    pic: "jackson",
+    live: "jackson", // the storm maps' name for it; they know the camera this picture was drawn from (PIC in maps/index.html)
+    few: ["Rendezvous Bowl", "Gondola blues", "Teton Village"], // the amounts on the picture on a phone; the others are listed under it
+    /* name, percent across, percent down, its name in the shares */
+    areas: [
+      ["Rendezvous Bowl", 36.9, 19.5],
+      ["Tensleep Bowl", 47, 25.8, "Corbet's, Tensleep Bowl"],
+      ["Casper Bowl", 77.5, 31.5],
+      ["Thunder side", 50, 39.6],
+      ["The Hobacks", 21, 48.4],
+      ["Apres Vous", 93.2, 57.5],
+      ["Gondola blues", 45.4, 60.5],
+      ["Teton Village", 30, 77],
+    ],
+  },
+};
+/* One scale for every storm and every mountain, so a color always means the same inches ("Radar", Aybars's pick, Dec 28 2026): where each band starts, in inches of new snow; the last has no end.
+   The storm maps have the same two lists (EDGE and COLS in maps/index.html). */
+const EDGES = [0, 3, 6, 10, 14, 18, 24],
+  RADAR = ["#86b4d2", "#2464dc", "#17a06c", "#f2cb24", "#ef6b1f", "#b01530", "#641a8c"].map((c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)));
+/* a phone: smaller pictures (-s), a taller crop, the live map only when its button is pressed */
+const SLIM = matchMedia("(max-width: 700px), (max-height: 500px)").matches,
+  SIZED = SLIM ? "-s" : "";
+const bandSays = (i) => (i === EDGES.length - 1 ? `${EDGES[i]}"+` : i ? `${EDGES[i]}–${EDGES[i + 1]}"` : SLIM ? `0–${EDGES[1]}"` : `under ${EDGES[1]}"`);
+/* a snowfall color as it looks laid over the mountain, for the key (the shader's own sums, on sunlit snow) */
+const KEEP = 0.38,
+  laid = (c) => c.map((x) => Math.round(255 * 0.85 * KEEP + x * (1 - KEEP) * 1.08));
+/* night, clouds without snow and partly sunny are in the shader and stay at 0: only the storm is used so far */
+const PEAKSHADER = `#version 300 es
+precision highp float;
+uniform sampler2D pic, ground;
+uniform vec2 size;
+uniform float inch, edges[8];
+uniform int many;
+uniform vec3 back;
+uniform vec3 col[16];
+uniform sampler2D cloudy;            /* the same view with no sun on it; all the weather comes from this one. Its alpha is how near the ground is */
+uniform vec3 w;                      /* how partly sunny, cloudy and stormy it is */
+uniform float gain, night, cover, drift, tick, side, tint, fall, blown, gale, lean;
+out vec4 o;
+float grit(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+float puff(vec2 p) {
+  float s = 0., k = .5;
+  for (int i = 0; i < 4; i++, k *= .5, p = p * 2.03 + 7.) {
+    vec2 a = floor(p), f = fract(p);
+    f *= f * (3. - 2. * f);
+    s += k * mix(mix(grit(a), grit(a + vec2(1, 0)), f.x), mix(grit(a + vec2(0, 1)), grit(a + 1.), f.x), f.y);
+  }
+  return s;
+}
+/* the finest snow, far off: one flake to a cell of a drifting grid, each with its own place, strength and flutter, each column at its own speed. d is in the screen's own pixels */
+float fine(vec2 d, float cell, float speed, float wide, float much) {
+  d.x += cell * 1.6 * sin(d.y / cell * .11 + tick * .45 + cell) - blown * size.y * speed / 26.;
+  vec2 g = d / cell;
+  float col = floor(g.x);
+  g.y -= tick * speed / cell * (.65 + .8 * grit(vec2(col, cell))) + 9. * grit(vec2(cell, col));
+  vec2 id = floor(g), h = vec2(grit(id + cell), grit(id.yx + 3.7 * cell));
+  float q = grit(id + 11.3), n = q * 6.28;
+  vec2 at = .5 + (h - .5) * .56 + .13 * vec2(sin(tick * (.8 + 1.4 * h.x) + n), cos(tick * (.6 + h.y) + n));
+  float r = wide * (.62 + .75 * h.x * h.x), e = length(fract(g) - at) * cell;
+  return step(q, much) * (1. - smoothstep(r - .55, r + .55, e)) * (.35 + .65 * h.y);
+}
+void main() {
+  vec2 uv = vec2(gl_FragCoord.x / size.x, 1. - gl_FragCoord.y / size.y);
+  vec4 q = texture(pic, uv);  /* already weighed by how much of the pixel is mountain */
+  vec3 p = q.rgb / max(q.a, .004), shade = p;
+  vec2 g = uv * vec2(textureSize(ground, 0)) - .5, f = fract(g);
+  ivec2 i = ivec2(floor(g)), top = textureSize(ground, 0) - 1;
+  float s = 0., land = 0., may = 0., lo = 1e9, hi = 0.;
+  for (int y = 0; y < 2; y++) for (int x = 0; x < 2; x++) {
+    vec3 c = texelFetch(ground, clamp(i + ivec2(x, y), ivec2(0), top), 0).rgb * 255.;
+    float n = floor(c.r + .5) * 256. + floor(c.g + .5), k = (x == 1 ? f.x : 1. - f.x) * (y == 1 ? f.y : 1. - f.y);
+    if (n > .5) { s += n * k; land += k; may += c.b / 255. * k; lo = min(lo, n); hi = max(hi, n); }
+  }
+  if (land > 0.) { s /= land; may /= land; }
+  /* where a near ridge stands in front of a far one, take one side or the other, never an amount in between */
+  if (hi - lo > 40.) s = s * 2. > lo + hi ? hi : lo;
+  s /= 1000.;
+  /* the weather goes on the bare picture, and the snowfall colors over it. Under the colors only light and dark are kept, as bright as on the clear picture, so a color means the same inches in any weather */
+  float keep = .38, dull = clamp(w.y + w.z + w.x * smoothstep(.44, .54, puff(uv * vec2(3.2, 2.4) + vec2(3. - drift * .6, 1.))), 0., 1.), veil = 0.;
+  vec3 air = vec3(.60, .64, .71);   /* what falling snow far off looks like: the sky and the haze are the same stuff, so the ridge sinks into it */
+  if (dull > 0.) {
+    vec4 a = texture(cloudy, uv);
+    a.rgb /= max(a.a, .2);
+    float far = clamp((1. - a.a) / .784, 0., 1.), lum = dot(a.rgb, vec3(.3, .59, .11));
+    /* trees carry snow in a storm: the darkest parts come up a little, and cool */
+    float laden = w.z * .34 * (1. - smoothstep(.2, .62, lum));
+    a.rgb = mix(a.rgb, vec3(.62, .65, .70), laden);
+    lum = mix(lum, .64, laden);
+    shade = mix(shade, vec3(lum * gain), dull);
+    p = mix(p, a.rgb, dull);
+    /* sun and shade from the clear picture stay in, so the ground keeps its shape */
+    shade = mix(q.rgb / max(q.a, .004), vec3(dot(a.rgb, vec3(.3, .59, .11)) * gain), .5 * dull);
+    p = mix(q.rgb / max(q.a, .004), mix(vec3(dot(shade, vec3(.3, .59, .11))), a.rgb, .45) * vec3(.76, .80, .885), dull);
+    if (w.z > 0.) {
+      /* curtains of snow blown across, thicker the farther you look, and thickest where the ridge meets the sky */
+      float gust = puff(vec2(uv.x * 2.4 - tick * .05, uv.y * 1.1 + tick * .012)) * .7 + puff(vec2(uv.x * 6. - tick * .11, uv.y * 2.2)) * .3;
+      veil = w.z * clamp(.16 + .75 * smoothstep(.38, .72, gust) * (.35 + .65 * far) + .3 * pow(far, 1.5), 0., .72) * (.3 + .7 * min(fall, 1.));
+      veil = clamp(veil + w.z * max(fall - .8, 0.) * (.12 + .62 * smoothstep(.15, .85, far) * (.55 + .7 * gust)), 0., .93);
+    }
+  }
+  p *= mix(vec3(1), vec3(.36, .42, .6), night);
+  if (land > 0. && inch > 0.) {
+    float v = inch * s, wet = clamp(fwidth(v), 1e-3, .6);
+    vec3 c = col[0];
+    float rim = 0.;
+    for (int i = 1; i < many; i++) {
+      c = mix(c, col[i], smoothstep(-.5, .5, (v - edges[i]) / wet));
+      rim = max(rim, step(.004, wet) * (1. - smoothstep(.4, 1.2, abs(v - edges[i]) / wet / max(size.y / 900., 1.))));
+    }
+    may *= 1. - smoothstep(.8, .86, uv.y);
+    /* a light tint: the picture's own light and dark, a little stronger, come through it */
+    float l = clamp((dot(shade, vec3(.3, .59, .11)) - .5) * 1.7 + .5, 0., 1.);
+    vec3 lit = mix(p, c * (.14 + 1.0 * l), 1. - keep);
+    {
+      lit *= 1. - .38 * rim * (hi - lo < 40. ? 1. : 0.);
+      p = mix(p, lit, smoothstep(.02, .5, v) * may * tint);
+    }
+  }
+  p = mix(p, vec3(.70, .735, .795), veil);
+  /* behind it, the page's own color, a little lighter toward the ridge */
+  float grey = w.y + w.z, low = smoothstep(.02, mix(.42, .3, grey), uv.y);
+  vec3 sky = mix(vec3(.36, .52, .68), vec3(.50, .53, .57), grey);
+  if (cover > 0.) sky = mix(sky, mix(vec3(.80, .83, .86), vec3(.66, .69, .73), grey), .75 * smoothstep(1. - cover, 1.25 - cover, puff(vec2(uv.x * 5. - drift, uv.y * 11. + drift * .15))));
+  sky = mix(back, sky * mix(vec3(1), vec3(.26, .31, .44), night), (.5 + .22 * grey) * low);
+  if (w.z > 0.) {
+    float thick = .84 + .4 * puff(vec2(uv.x * 4. - tick * .06, uv.y * 6. + tick * .012));
+    sky = mix(sky, mix(back, air * thick, smoothstep(.0, .24, uv.y)), w.z);
+  }
+  p = mix(sky, p, q.a);
+  if (fall > 0.) {
+    /* snow the wind lifts off the ridges: in the air just downwind of the skyline, in torn wisps that come and go */
+    if (gale > 0.) {
+      float line = 0., sum = 0., way = lean < 0. ? -1. : 1., far0 = textureLod(cloudy, uv, 2.).a, reach = .0038 + .0062 * min(gale, 1.25);
+      for (int i = 0; i < 14; i++) {
+        float k = (float(i) + .5) * reach, m = exp(-float(i) / 4.5);
+        vec2 from = uv + vec2(-way * k, k * .34);
+        /* a ridge upwind: the skyline against the sky, or a near ridge against ground well behind it */
+        line += m * mix(textureLod(pic, from, 2.).a, smoothstep(.04, .13, textureLod(cloudy, from, 2.).a - far0), q.a);
+        sum += m;
+      }
+      /* and what streams over the crest itself, so a plume has no hard foot where the mountain cuts it */
+      float crest = (1. - textureLod(pic, uv + vec2(way * .004, -.010), 3.4).a) * q.a;
+      line = max(smoothstep(.0, .85, line / sum), smoothstep(.06, .6, crest) * .6);
+      vec2 t = vec2(uv.x * 1.78 * way - blown * way * 3., uv.y + uv.x * way * .10);
+      /* long torn threads, stretched along the wind, let go from one stretch of ridge and then another */
+      float where = puff(vec2(t.x * 4.6 + 3., tick * .10)), threads = puff(vec2(t.x * 7., t.y * 58.)) * .6 + puff(vec2(t.x * 21., t.y * 130. + 9.)) * .4, g1 = min(gale, 1.);
+      float torn = smoothstep(.60 - .36 * g1, .82 - .20 * g1, where) * smoothstep(.26 - .06 * g1, .66 - .06 * g1, threads);
+      p = mix(p, vec3(.95, .965, .985), (.35 + .6 * g1) * line * torn);
+    }
+    float S = clamp(size.y / 660., 1., 1.3) * (1. + .16 * max(fall - .8, 0.)), band = puff(vec2(uv.x * 3.4 - blown * .5, uv.y * 1.5 - tick * .05)), much = fall * (.12 + 1.15 * smoothstep(.22, .72, band));
+    vec2 d = uv * size;
+    vec2 e = d - vec2(.8, 1.) * S;
+    float dark = fine(e + 31., 9. * S, 21. * S, .85 * S, much * .85) + fine(e + 77., 13. * S, 27. * S, 1.1 * S, much * .75);
+    float f = .75 * fine(d, 6. * S, 15. * S, .66 * S, much) + .9 * fine(d + 31., 9. * S, 21. * S, .85 * S, much * .85) + fine(d + 77., 13. * S, 27. * S, 1.1 * S, much * .75);
+    p = mix(p, p * vec3(.62, .66, .74), min(dark, 1.) * .6 * smoothstep(.05, .24, uv.y));
+    p = mix(p, vec3(1), min(f, 1.) * smoothstep(.05, .24, uv.y));
+  }
+  /* the edges run out into the page, with a little grain so the dark parts don't band */
+  float edge = mix(1., smoothstep(0., .22, uv.x), side) * (1. - smoothstep(.76, .95, uv.y));
+  p = mix(back, p, edge) + (fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) - .5) / 200.;
+  o = vec4(p, 1.);
+}`;
+function peakGl(cv, P) {
+  const gl = cv.getContext("webgl2", { alpha: false, antialias: false, preserveDrawingBuffer: true });
+  if (!gl) return Promise.reject(Error("no WebGL 2"));
+  const prog = gl.createProgram();
+  for (const [kind, text] of [[gl.VERTEX_SHADER, "#version 300 es\nvoid main() { gl_Position = vec4(gl_VertexID == 1 ? 3 : -1, gl_VertexID == 2 ? 3 : -1, 0, 1); }"], [gl.FRAGMENT_SHADER, PEAKSHADER]]) {
+    const s = gl.createShader(kind);
+    gl.shaderSource(s, text);
+    gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) return Promise.reject(Error(gl.getShaderInfoLog(s)));
+    gl.attachShader(prog, s);
+  }
+  gl.linkProgram(prog);
+  gl.useProgram(prog);
+  const at = (n) => gl.getUniformLocation(prog, n),
+    rgb = (c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16) / 255),
+    load = async (src, unit, name, soft) => {
+      const im = new Image();
+      im.src = src;
+      await im.decode();
+      gl.activeTexture(gl.TEXTURE0 + unit);
+      gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+      gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE);
+      gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, !!soft);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, im);
+      if (soft) gl.generateMipmap(gl.TEXTURE_2D);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, soft ? gl.LINEAR_MIPMAP_LINEAR : gl.NEAREST);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, soft ? gl.LINEAR : gl.NEAREST);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      gl.uniform1i(at(name), unit);
+    };
+  let asked = false,
+    have = 0;
+  gl.uniform1i(at("cloudy"), 2);
+  /* the cloudy picture, only once somebody moves the clock */
+  const more = () => {
+    if (asked) return;
+    asked = true;
+    load(`assets/peak/${P.pic}-cloudy${SIZED}.webp`, 2, "cloudy", true).then(() => (have = 1), (e) => console.warn("cloudy", e.message));
+  };
+  const draw = (inches, sky = CLEAR, lift = 1) => {
+    const k = Math.min(SLIM ? 3 : 2, devicePixelRatio || 1),
+      w = Math.round(cv.clientWidth * k),
+      h = Math.round(cv.clientHeight * k);
+    if (!w) return;
+    if (cv.width !== w || cv.height !== h) ((cv.width = w), (cv.height = h));
+    gl.viewport(0, 0, w, h);
+    gl.uniform2f(at("size"), w, h);
+    gl.uniform3fv(at("back"), rgb(getComputedStyle(document.documentElement).getPropertyValue("--bg").trim()));
+    gl.uniform1f(at("inch"), inches);
+    gl.uniform1fv(at("edges"), EDGES);
+    gl.uniform3fv(at("w"), sky.w);
+    gl.uniform1f(at("gain"), lift);
+    gl.uniform1f(at("tick"), sky.tick || 0);
+    gl.uniform1f(at("side"), SLIM && innerHeight > innerWidth ? 0 : 1);
+    gl.uniform1f(at("fall"), sky.flakes);
+    gl.uniform1f(at("blown"), sky.blown || 0);
+    gl.uniform1f(at("lean"), sky.wind);
+    gl.uniform1f(at("gale"), sky.gale);
+    gl.uniform1f(at("tint"), sky.tint ?? 1);
+    gl.uniform1i(at("many"), RADAR.length);
+    gl.uniform3fv(at("col"), RADAR.flatMap((c) => c.map((x) => x / 255)));
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  };
+  return Promise.all([load(`assets/peak/${P.pic}-mountain${SIZED}.webp`, 0, "pic", true), load(`assets/peak/${P.pic}-share${SIZED}.webp`, 1, "ground", false)]).then(() => ({ draw, more, have: () => have }));
+}
+
+/* ---- our call, hour by hour ---- */
+/* the storms of ours still to come, or still coming down, as the live map takes them (calls() on its page) */
+const CALLS = (B, P) => (B?.maps?.[P.live]?.call || []).filter((w) => w.t?.length > 1 && w.t.length === w.so_far?.length && Date.parse(w.t.at(-1)) > Date.now()).map((w) => ({ ...w, T: w.t.map(Date.parse) }));
+/* a storm's inches at the stake by a time */
+const soFar = (w, t) => {
+  const { T, so_far: S } = w;
+  if (t <= T[0]) return 0;
+  if (t >= T.at(-1)) return S.at(-1);
+  const i = T.findIndex((x) => x >= t);
+  return S[i - 1] + ((S[i] - S[i - 1]) * (t - T[i - 1])) / (T[i] - T[i - 1]);
+};
+const sum = (L, t) => L.reduce((n, w) => n + soFar(w, t), 0);
+/* a storm goes by the name the rest of the app gives it, or by its days */
+const nameOf = (w) => STORMS.map((s) => [shared({ first: s.from, last: s.to }, w), s]).sort((a, b) => b[0] - a[0]).find(([n]) => n > 0)?.[1].name || cap(w.days);
+/* the wind up top at a time: the forecast's last before it, null where it has none */
+const windAt = (L, t) => {
+  const w = L.find((x) => t >= x.T[0] - HOUR && t <= x.T.at(-1) + HOUR),
+    k = w?.wind ? w.T.findLastIndex((x) => x <= t + 60000) : -1;
+  return w?.wind?.[Math.max(0, k)] || null;
+};
+/* how hard it snows, in inches an hour at the stake, averaged over six: four names and where each begins (Aybars, Dec 28 2026) */
+const STRENGTHS = [["Light", 0], ["Steady", 0.25], ["Heavy", 0.75], ["Very heavy", 1.5]];
+/* that rate as how thick the snow is drawn: 0 to 1.8, rising all the way */
+const thick = (r) => {
+  if (r < 0.015) return 0;
+  const P = [[0, 0.12], [0.12, 0.26], [0.25, 0.45], [0.45, 0.72], [0.75, 1], [1.1, 1.32], [1.5, 1.52], [2, 1.8]],
+    i = P.findIndex((q) => q[0] >= r);
+  if (i < 0) return 1.8;
+  const [a, u] = P[i - 1],
+    [b, v] = P[i];
+  return u + ((v - u) * (r - a)) / (b - a);
+};
+/* how much snow the wind lifts off the ridges: a hint at 15 mph up top, clear plumes from 25, strong ones from 35 (v2's own line for strong wind) */
+const lifts = (mph) => {
+  const P = [[8, 0], [15, 0.26], [25, 0.88], [35, 1.08], [50, 1.3]];
+  if (mph <= 8) return 0;
+  const i = P.findIndex((q) => q[0] >= mph);
+  if (i < 0) return 1.25;
+  return P[i - 1][1] + ((P[i][1] - P[i - 1][1]) * (mph - P[i - 1][0])) / (P[i][0] - P[i - 1][0]);
+};
+/* The weather on the picture: how hard our own number says it snows, averaged over six hours, and the wind up top. looks: which way the picture looks, in degrees */
+const CLEAR = { w: [0, 0, 0], flakes: 0, wind: 0, gale: 0 };
+const ramp01 = (a, b, x) => ((x = Math.max(0, Math.min(1, (x - a) / (b - a)))), x * x * (3 - 2 * x));
+function skyAt(L, t, looks) {
+  const r = (sum(L, t + HOUR) - sum(L, t - HOUR)) / 2, // inches an hour
+    wide = (sum(L, t + 3 * HOUR) - sum(L, t - 3 * HOUR)) / 6,
+    blow = windAt(L, t),
+    to = blow?.deg == null ? 0 : ((blow.deg + 180 - looks) * Math.PI) / 180;
+  return {
+    w: [0, 0, ramp01(0, 0.1, r)],
+    flakes: thick(wide),
+    wind: blow ? blow.mph * Math.sin(to) : 0, // across the picture, to the right
+    gale: blow ? lifts(blow.mph) : 0,
+    says: wide >= 0.02 ? `${STRENGTHS.findLast((k) => wide >= k[1])[0].toLowerCase()} snow` : "",
+  };
+}
+/* how the wind leans the snow, from -1 to 1: the forecast's, coming and going in slow gusts */
+const gust = (time, wind) => Math.max(-1, Math.min(1, wind / 30)) * (0.62 + 0.3 * Math.sin(time * 0.43) + 0.26 * Math.sin(time * 1.13 + 1.7) + 0.16 * Math.sin(time * 2.3 + 0.6));
+/* The nearer snow, over the picture and under its names and numbers; the finest, far off, is in the shader (fine). Thousands of very small round flakes, one to three of the screen's own pixels across.
+   What keeps it from looking like rain (Aybars, Dec 28: "blotchy rain", then "even slightly finer", "diversity"): no streaks, a slow fall, no two flakes alike, most of them tiny and few of them large, every one fluttering its own way, a few out of focus.
+   It moves only while the player does, and holds still otherwise. */
+function flakes(cv) {
+  const x = cv.getContext("2d"),
+    rnd = (a, b) => a + (b - a) * Math.random(),
+    MOST = SLIM ? 9000 : 14000,
+    all = Array.from({ length: MOST }, (_, k) => {
+      const big = Math.random() ** 4.5, // most near 0
+        wide = 1 + 2.1 * big;
+      return { k: k / MOST, x: Math.random(), y: Math.random(), r: wide / 2, vy: (0.034 + 0.085 * big ** 0.6) * rnd(0.65, 1.45), side: rnd(-0.4, 0.4), sway: rnd(0.15, 0.95), s: rnd(0, 6.28), w: rnd(0.4, 1.9), q: Math.random(), lit: rnd(0.45, 1) + 0.25 * big, soft: big > 0.2 || (big > 0.08 && Math.random() < 0.2), big };
+    });
+  let ready = "",
+    time = 0;
+  return (much, wind, dt) => {
+    const w = cv.clientWidth,
+      h = cv.clientHeight,
+      k = Math.min(3, devicePixelRatio || 1);
+    if (!w) return;
+    if (ready !== `${w} ${h}`) ((ready = `${w} ${h}`), (cv.width = w * k), (cv.height = h * k));
+    x.setTransform(k, 0, 0, k, 0, 0);
+    x.clearRect(0, 0, w, h);
+    if (much < 0.01) return;
+    dt *= 0.85 + 0.25 * much; // heavy snow falls a little faster
+    time += dt;
+    const size = (0.31 + (0.4 * h) / 760) * (1 + 0.2 * Math.max(0, much - 0.8)),
+      n = Math.min(1, (w * h) / (size * size * 46) / MOST * much),
+      lean = gust(time, wind),
+      T = time * 0.3,
+      /* a larger flake over the page's dark edges looks like a star, so they keep to the picture's bright middle */
+      side = SLIM && innerHeight > innerWidth ? () => 1 : (u) => ramp01(0.16, 0.32, u),
+      shy = (u, v) => ramp01(0.12, 0.28, v) * (1 - ramp01(0.68, 0.84, v)) * side(u),
+      pots = Array.from({ length: 5 }, () => new Path2D()), // four strengths, and the soft ones
+      dot = (pot, a, b, c) => (c * k < 0.9 ? pot.rect(a - c, b - c, 2 * c, 2 * c) : (pot.moveTo(a + c, b), pot.arc(a, b, c, 0, 6.2832)));
+    for (const f of all) {
+      if (f.k > n) continue;
+      const beat = Math.sin(time * f.w + f.s);
+      f.y += dt * f.vy * (1 + 0.28 * beat * f.sway);
+      f.x += (dt * f.vy * h * (lean + f.side * 0.6 + f.sway * Math.cos(time * f.w * 0.8 + f.s * 2))) / w;
+      if (f.y > 1.02) ((f.y -= 1.04), (f.x = Math.random()));
+      f.x -= Math.floor(f.x);
+      /* thicker and thinner curtains, crossing slowly */
+      const u = (f.x * w) / h,
+        thick = 0.78 + 0.3 * Math.sin(u * 2.9 - T * 1.2 + 1.7 * Math.sin(f.y * 2.4 + T)) + 0.2 * Math.sin(u * 6.7 + f.y * 3 - T * 2.1),
+        on = Math.min(1, (thick - f.q * 0.95) * 4) * ramp01(0.05, 0.24, f.y) * f.lit * (f.big < 0.08 ? 1 : shy(f.x, f.y));
+      if (on < 0.12) continue;
+      const a = f.x * w,
+        b = f.y * h,
+        c = Math.max(f.r * size, 0.5 / k);
+      if (f.soft) (dot(pots[4], a, b, c * 1.3), dot(pots[4], a, b, c * 1), dot(pots[4], a, b, c * 0.7), dot(pots[4], a, b, c * 0.4));
+      else dot(pots[Math.min(3, Math.floor(on * 4))], a, b, c);
+    }
+    /* a hair of shade under each flake, so white shows on white ground and against the bright sky */
+    x.fillStyle = "#26304a";
+    x.setTransform(k, 0, 0, k, 0.6 * size * k, 0.8 * size * k);
+    [0.1, 0.2, 0.32, 0.44].forEach((o, i) => ((x.globalAlpha = o), x.fill(pots[i])));
+    x.setTransform(k, 0, 0, k, 0, 0);
+    x.fillStyle = "#fff";
+    [0.32, 0.56, 0.8, 1, 0.3].forEach((o, i) => ((x.globalAlpha = o), x.fill(pots[i])));
+    x.globalAlpha = 1;
+  };
+}
+/* On a phone the lifts' names are small, and each goes to the first free spot along its own lift, clear of the amounts and of each other. One that finds none is left off. */
+function placeLifts(box, lifts) {
+  const view = box.querySelector(".view"),
+    W = view.clientWidth,
+    H = view.clientHeight,
+    o = view.getBoundingClientRect(),
+    full = [...view.querySelectorAll(".spot")].flatMap((e) => [...e.children]).map((e) => e.getBoundingClientRect()).filter((r) => r.width).map((r) => [r.left - o.left, r.top - o.top, r.right - o.left, r.bottom - o.top]);
+  const tags = [...view.querySelectorAll(".names span")].map((e) => ((e.hidden = false), { e, w: e.offsetWidth, h: e.offsetHeight, line: lifts[e.textContent].line }));
+  tags.sort((a, b) => b.w - a.w);
+  for (const { e, w, h, line } of tags) {
+    const [a, z] = [line[0], line.at(-1)].map(([x, y]) => [(x * W) / 100, (y * H) / 100]),
+      at = (t) => {
+        const i = t * (line.length - 1),
+          j = Math.min(line.length - 2, Math.floor(i)),
+          f = i - j;
+        return [((line[j][0] + (line[j + 1][0] - line[j][0]) * f) * W) / 100, ((line[j][1] + (line[j + 1][1] - line[j][1]) * f) * H) / 100];
+      };
+    let best = null;
+    for (const t of [0.5, 0.42, 0.58, 0.34, 0.66, 0.26, 0.74, 0.18, 0.82, 0.08, 0.92])
+      for (const s of [0, 0.3, -0.3, 0.5, -0.5]) {
+        const [x, y] = at(t),
+          r = [x - w / 2 + s * w, y - h / 2, x + w / 2 + s * w, y + h / 2],
+          cost = Math.abs(t - 0.5) + Math.abs(s) * 0.7;
+        if (r[0] < 3 || r[2] > W - 3 || r[1] < 0 || r[3] > H * 0.93) continue;
+        if (full.some((q) => r[0] < q[2] + 2 && r[2] > q[0] - 2 && r[1] < q[3] + 1.5 && r[3] > q[1] - 1.5)) continue;
+        if (!best || cost < best.cost) best = { cost, r };
+      }
+    e.hidden = !best;
+    if (!best) continue;
+    full.push(best.r);
+    e.style.left = `${(50 * (best.r[0] + best.r[2])) / W}%`;
+    e.style.top = `${(50 * (best.r[1] + best.r[3])) / H}%`;
+  }
+}
+
+/* ---- the page's own part ---- */
+const canDraw = () => {
+  try {
+    return !!document.createElement("canvas").getContext("webgl2");
+  } catch {
+    return false;
+  }
+};
+let WAS = ""; // the top it takes the place of
+/* The frame, at once: the picture, the name and what's on the ground. The numbers go in when data/bands.json has come (fill). was: the top the page has without this */
+function top(c, was, ground) {
+  const P = PEAKS[c],
+    s = D.sites[c];
+  if (!P || OLD || !canDraw()) return was; // an older update's numbers aren't in bands.json
+  WAS = was;
+  return `<section class="summit" data-c="${c}"><div class="view"><img src="assets/peak/${P.pic}-mountain${SIZED}.webp" alt="" width="2880" height="1620"><canvas role="img" aria-label="${esc(both(s))}, colored by the new snow we expect on each part of it"></canvas><svg class="lifts" viewBox="0 0 1600 900" aria-hidden="true"></svg><canvas class="flakes" aria-hidden="true"></canvas><div class="names" aria-hidden="true"></div></div>
+  <div class="live" inert></div><div class="to3d"><div class="x-seg" role="group" aria-label="Picture or live map"><button type="button" data-to="pic" aria-pressed="true">Picture</button><button type="button" data-to="map" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5 17.5 5.7v8.6L10 18.5 2.5 14.3V5.7zM2.5 5.7 10 10l7.5-4.3M10 10v8.5"/></svg>Live 3D map</button></div><p aria-live="polite">${SLIM ? "" : "Or click the mountain"}</p></div><p class="over"><b>${esc(both(s))}</b><span></span><i class="ramp"></i></p>
+  <div class="cap"><h1>${esc(both(s))}</h1><p class="base">${ground}</p></div><div class="deck"></div></section>`;
+}
+const SAYS = { heavy: 11, fluffy: 15 };
+/* What the player adds: the big number, the storms to play, a line about the day, the amounts, the player and the key */
+function fill(box, P, L) {
+  const all = L.reduce((n, w) => n + w.in, 0),
+    spot = (tag, more, [n, x, y, key]) => `<${tag} class="spot${more}"${tag === "p" ? ` style="left:${x}%;top:${y}%"` : ""} data-key="${esc(key || n)}"><b></b><span>${esc(n)}</span></${tag}>`;
+  box.querySelector(".view").insertAdjacentHTML("beforeend", P.areas.map((a) => spot("p", P.few.includes(a[0]) ? " few" : "", a)).join(""));
+  box.querySelector(".cap").insertAdjacentHTML(
+    "beforeend",
+    `<p class="much"><b></b><span>at the stake<small></small></span></p>
+  <div class="which" role="group" aria-label="Play a storm"${L.length > 1 ? "" : " hidden"}>${L.map((w, i) => `<button type="button" data-storm="${i}" aria-pressed="false">${ICON}<b>${g(w.in)}"</b><span>${esc(nameOf(w))}</span></button>`).join("")}${L.length > 1 ? `<button type="button" data-storm="all" aria-pressed="false">${ICON}<b>${g(all)}"</b><span>${L.length > 2 ? "All of them" : "Both"}</span></button>` : ""}</div>
+  <p class="say" aria-live="off"></p><ul class="others">${P.areas.filter((a) => !P.few.includes(a[0])).map((a) => spot("li", "", a)).join("")}</ul>`,
+  );
+  box.querySelector(".deck").innerHTML = `${timeline()}<p class="mapkey"><span class="ramp"></span><span class="whose">Our number at the stake, spread over the mountain by height, from 26 winters of snow measured at four heights here. Wind drifting isn't in it. The live 3D map uses the same colors and ranges. The mountain is a drawing. Base area © OpenStreetMap contributors.</span></p>`;
+}
+/* One thing to know about the day the clock is on: how the snow falling then will ski, and the wind if it's snowing. At the end, the biggest morning. */
+function saysAt(c, L, t, end) {
+  const got = (d) => sum(L, at5(d)) - sum(L, at5(plus(d, -1))), // on that morning's report
+    kind = (d) => {
+      const { slr } = quality(c, d);
+      return slr ? ` ${slr <= SAYS.heavy ? "Heavy" : slr >= SAYS.fluffy ? "Fluffy" : "Medium"} snow, ${slr}:1.` : "";
+    };
+  if (t >= end) {
+    const days = [];
+    for (const w of L) for (let d = w.first; d <= w.last; d = plus(d, 1)) days.push(d);
+    const best = days.reduce((a, b) => (got(b) > got(a) ? b : a));
+    return got(best) < 0.5 ? "" : `<b>Biggest morning: ${fullDay(best)}, ${whole(got(best))}"</b>${kind(best)}`;
+  }
+  const today = mtDay(t - 5 * HOUR), // the day that began at 5 am
+    next = plus(today, 1);
+  if (got(next) < 0.5) return `<b>${got(next) > 0.05 ? `Less than half an inch` : `No new snow`} for ${fullDay(next)}'s report</b>`;
+  const five = (v) => Math.round(v / 5) * 5,
+    wind = quality(c, today).wind,
+    calmer = L.flatMap((w) => (w.wind || []).map((x, i) => [w.T[i], x?.mph])).find(([at, v]) => v != null && at > at5(today) + 6 * HOUR && at < at5(next) && five(v) <= wind * 0.65);
+  return `<b>${whole(got(next))}" for ${fullDay(next)}'s report</b>${kind(next)}${wind == null ? "" : ` Wind up top near ${wind} mph at 11 AM${calmer ? `, down to about ${five(calmer[1])} by ${mt(new Date(calmer[0]), { hour: "numeric" })}` : ""}.`}`;
+}
+/* The live map sits behind the picture, at the picture's own angle, and starts loading as soon as the page is still, so switching is only a fade.
+   On a phone or with data saving on it waits for the tap (about 22 MB). ask() gives the inches to show; stop() stills the storm. */
+function peakLive(box, P, { ask, stop }) {
+  const slot = box.querySelector(".live"),
+    view = box.querySelector(".view"),
+    [pic, map] = box.querySelectorAll(".to3d button"),
+    hint = box.querySelector(".to3d p"),
+    tag = box.querySelector(".over span"),
+    first = hint.textContent;
+  let frame = null,
+    ready = false,
+    wanted = false,
+    sent = "", // the storm it was last asked for
+    on = "", // the one it shows
+    awake = false, // it has drawn itself since it was last hidden
+    late = 0,
+    fly = 0,
+    old = false; // the storm maps there are can't do this yet
+  const elsewhere = () => (location.hash = `#map-${P.live}`);
+  const say = (m) => frame?.contentWindow?.postMessage(m, "*"),
+    /* the map redraws its colors only when the storm is another one, and does it behind the picture as soon as one is picked */
+    snow = () => {
+      const { storm } = ask();
+      if (storm === sent) return;
+      on = "";
+      say({ type: "map-set", storm: (sent = storm), at: "" });
+    };
+  const tell = (more) => {
+    if (!box.isConnected || !frame) return;
+    const a = slot.getBoundingClientRect(),
+      b = view.getBoundingClientRect();
+    /* room: how far in from each side its own buttons stay, clear of ours */
+    say({ type: "map-frame", room: SLIM ? (innerHeight > innerWidth ? [10, 10, 10, 10] : [66, 14, 12, 14]) : [112, 28, 16, 28], box: [b.left - a.left, b.top - a.top, b.width, b.height], bg: getComputedStyle(box).backgroundColor.match(/[\d.]+/g).map(Number), ...more });
+  };
+  const load = () => {
+    if (frame || !box.isConnected) return;
+    frame = document.createElement("iframe");
+    frame.title = "Live 3D map";
+    frame.src = `maps/index.html?m=${P.live}&panel=1&view=picture&show=snow&storm=${ask().storm}`;
+    /* storm maps from before they could open at a picture's angle: the button leads to the mountain's own map page instead */
+    frame.onload = () => {
+      let knows = true;
+      try {
+        knows = [...frame.contentDocument.scripts].some((s) => s.textContent.includes("map-enter"));
+      } catch {}
+      if (knows) return;
+      frame.remove();
+      old = true;
+      if (wanted) elsewhere();
+    };
+    slot.append(frame);
+  };
+  const show = () => {
+    clearTimeout(late);
+    box.classList.remove("waiting");
+    box.classList.add("open");
+    slot.inert = false;
+    pic.setAttribute("aria-pressed", "false");
+    map.setAttribute("aria-pressed", "true");
+    hint.textContent = SLIM ? "Drag to turn, pinch to zoom" : "Drag to move, right-drag to turn, scroll to zoom";
+    /* two answers can open it, but it flies in once: the map is over the picture by then, at the picture's own angle, and carries on into the mountain from there */
+    fly ||= setTimeout(() => say({ type: "map-enter" }), 200);
+  };
+  const open = () => {
+    if (wanted) return;
+    if (old) return elsewhere();
+    wanted = true;
+    stop();
+    if (SLIM) (scrollTo({ top: 0, behavior: "instant" }), fit());
+    const q = ask();
+    tag.textContent = q.words;
+    box.querySelector(".over .ramp").innerHTML = box.querySelector(".mapkey .ramp")?.innerHTML || "";
+    load();
+    tell({ awake: 1 });
+    if (ready) snow();
+    if (on && awake) return show();
+    box.classList.add("waiting");
+    box.classList.remove("lost");
+    hint.textContent = SLIM ? "Loading the 3D map, 22 MB" : "Getting the live map ready";
+    late = setTimeout(() => {
+      wanted = false;
+      box.classList.remove("waiting");
+      box.classList.add("lost");
+      hint.textContent = "The live map didn't load. Try again";
+      frame?.remove();
+      frame = null;
+      ready = awake = false;
+      sent = on = "";
+    }, 45000);
+  };
+  const shut = () => {
+    if (!wanted) return;
+    wanted = false;
+    clearTimeout(late);
+    clearTimeout(fly);
+    fly = 0;
+    box.classList.remove("waiting");
+    hint.textContent = first;
+    pic.setAttribute("aria-pressed", "true");
+    map.setAttribute("aria-pressed", "false");
+    if (!box.classList.contains("open")) return sleep();
+    say({ type: "map-home" });
+    late = setTimeout(hide, 2500); // the picture comes back even if the map never answers
+  };
+  const sleep = () => {
+    awake = false;
+    tell({ awake: 0 });
+  };
+  const hide = () => {
+    if (wanted) return;
+    clearTimeout(late);
+    box.classList.remove("open");
+    slot.inert = true;
+    setTimeout(() => wanted || sleep(), 600);
+  };
+  const hear = (e) => {
+    if (!box.isConnected) return void removeEventListener("message", hear);
+    if (!frame || e.source !== frame.contentWindow) return;
+    const m = e.data?.type;
+    if (m === "map-hello") tell({ awake: wanted ? 1 : 0 });
+    if (m === "map-ready") {
+      ready = true;
+      snow();
+    }
+    if (m === "map-set-done") {
+      box.dataset.live = "ready";
+      on = sent;
+      /* the storm it really shows: not the one asked for once that one is over, and none of ours when it shows a model */
+      const shows = e.data.storm;
+      if (shows !== undefined && shows !== sent) tag.textContent = ask(shows).words;
+      if (wanted && awake) show();
+    }
+    if (m === "map-frame-done") {
+      awake = !!e.data.awake;
+      if (wanted && awake && on) show();
+    }
+    if (m === "map-out") (shut(), pic.focus());
+    if (m === "map-home-done") hide();
+  };
+  addEventListener("message", hear);
+  /* on a phone held upright the map takes everything under the headline, down to the menu; sideways, the whole screen */
+  const fit = () => {
+    if (SLIM) {
+      const up = innerHeight > innerWidth,
+        top = view.offsetTop,
+        nav = up ? document.querySelector("#nav")?.offsetHeight || 0 : 0;
+      box.style.setProperty("--vt", `${top}px`);
+      slot.style.top = up ? `${top}px` : 0;
+      slot.style.height = up ? `${Math.max(view.offsetHeight, innerHeight - nav - top - (box.getBoundingClientRect().top + scrollY) - 8)}px` : "100%";
+    }
+    tell();
+  };
+  const look = new ResizeObserver(() => (box.isConnected ? fit() : look.disconnect()));
+  look.observe(box);
+  pic.onclick = shut;
+  map.onclick = open;
+  if (!SLIM) view.onclick = open;
+  box.addEventListener("keydown", (e) => e.key === "Escape" && shut());
+  const early = () => {
+    if (!box.isConnected || frame || old) return;
+    if (CLOCK.timer || document.hidden) return setTimeout(early, 1500);
+    window.requestIdleCallback ? requestIdleCallback(load, { timeout: 1500 }) : load();
+  };
+  if (!matchMedia("(pointer: coarse)").matches && innerWidth > 860 && !navigator.connection?.saveData) setTimeout(early, 900);
+  box.addEventListener("storm", () => ready && snow());
+  map.onpointerenter = (e) => e.pointerType === "mouse" && !old && load();
+}
+/* Called once the page is in the document. Anything missing, and the page gets the top it had before. */
+async function arrive() {
+  const box = $(".summit");
+  if (!box) return;
+  const back = (why) => {
+    if (!box.isConnected) return;
+    console.warn("the picture:", why?.message || why);
+    stopClock();
+    CLOCK.subs = [];
+    box.outerHTML = WAS;
+  };
+  try {
+    const c = box.dataset.c,
+      P = PEAKS[c],
+      above = () => box.isConnected && box.style.setProperty("--above", `${Math.round(box.getBoundingClientRect().top + scrollY)}px`),
+      drawing = peakGl(box.querySelector("canvas[role=img]"), P);
+    above();
+    new ResizeObserver(above).observe(document.querySelector("header"));
+    drawing.catch(() => {}); // heard below
+    const [B, info] = await Promise.all([getJSON("data/bands.json"), getJSON(`assets/peak/${P.pic}.json`)]);
+    if (!box.isConnected) return;
+    const L = CALLS(B, P);
+    wireLifts(box, info);
+    L.length ? play(box, c, P, L, info, drawing) : quiet(box, P, drawing, info);
+    await drawing;
+  } catch (e) {
+    back(e);
+  }
+}
+const wireLifts = (box, info) => {
+  box.querySelector(".lifts").innerHTML = Object.values(info.lifts).map(({ line: L }) => ((d) => `<path class="under" d="${d}"/><path d="${d}"/>${[L[0], L.at(-1)].map(([x, y]) => `<rect x="${x * 16 - 3}" y="${y * 9 - 3}" width="6" height="6"/>`).join("")}`)(`M${L.map(([x, y]) => `${(x * 16).toFixed(1)} ${(y * 9).toFixed(1)}`).join("L")}`)).join("");
+  box.querySelector(".names").innerHTML = Object.entries(info.lifts).map(([n, { label: [x, y] }]) => `<span style="left:${x}%;top:${y}%">${esc(n)}</span>`).join("");
+  if (SLIM) new ResizeObserver(() => box.isConnected && placeLifts(box, info.lifts)).observe(box.querySelector(".view"));
+};
+/* no storm of ours ahead: the mountain as it is, and the way into the live map */
+function quiet(box, P, drawing, info) {
+  box.classList.add("quiet");
+  box.querySelector(".cap").insertAdjacentHTML("beforeend", `<p class="say"><b>No storm in our forecast here yet.</b> The snow we expect goes on this picture when there is one.</p>`);
+  drawing.then((d) => {
+    if (!box.isConnected) return;
+    const again = () => d.draw(0, CLEAR, info.lift);
+    draws.push(again);
+    again();
+    box.classList.add("ready");
+  }, () => {});
+  peakLive(box, P, { stop() {}, ask: () => ({ storm: "none", words: "No storm in our forecast here yet" }) });
+}
+function play(box, c, P, L, info, drawing) {
+  CLOCK.min = Math.min(Date.parse(D.made), L[0].T[0]);
+  CLOCK.max = Math.max(...L.map((w) => w.T.at(-1)));
+  CLOCK.t = CLOCK.max;
+  fill(box, P, L);
+  const cv = box.querySelector("canvas[role=img]"),
+    much = box.querySelector(".much"),
+    say = box.querySelector(".say"),
+    ramp = box.querySelector(".mapkey .ramp"),
+    spots = [...box.querySelectorAll(".spot")],
+    picks = [...box.querySelectorAll(".which button")],
+    still = matchMedia("(prefers-reduced-motion: reduce)").matches,
+    fall = flakes(box.querySelector(".flakes"));
+  let paint = null,
+    inch = 0,
+    now = CLEAR, // the weather on the picture
+    goal = CLEAR, // and the one it is on its way to
+    frame = 0,
+    was = 0,
+    only = null, // one storm's place in L, or null for all of them
+    said = "",
+    SAID = {};
+  const mine = () => (only == null ? L : [L[only]]),
+    edge = () => (only == null ? [CLOCK.min, CLOCK.max] : [L[only].T[0], L[only].T.at(-1)]);
+  /* The whole scale, with the colors this storm doesn't reach dimmed: one key from its first hour to its last */
+  const key = () => {
+    const most = sum(mine(), edge()[1]) * Math.max(...Object.values(info.share));
+    ramp.innerHTML = RADAR.map(laid).map((k, i) => `<i${EDGES[i] >= most ? ' class="off"' : ""} style="background:rgb(${k});color:${k[0] * 0.3 + k[1] * 0.59 + k[2] * 0.11 > 125 ? "#13211d" : "#fff"}">${bandSays(i)}</i>`).join("");
+  };
+  const put = (t) => {
+    const v = sum(mine(), t),
+      [, end] = edge(),
+      done = t >= end,
+      w = mine().length === 1 ? mine()[0] : null;
+    inch = v;
+    /* the whole storm, once it's over, is shown in clear light, like the live map; on the way there, the weather of the hour */
+    goal = done ? CLEAR : skyAt(mine(), t, info.looks_toward ?? 0);
+    if (!done) paint?.more();
+    much.querySelector("b").innerHTML = `${whole(v)}<u>"</u>`;
+    much.querySelector("small").textContent = !done ? `by ${clockSays(t)}${goal.says ? `, ${goal.says}` : ""}` : w?.likely ? `Likely ${g(w.likely[0])} to ${g(w.likely[1])}", ${days2(w.first, w.last)} reports` : `most likely in all, ${days2(mine()[0].first, mine().at(-1).last)} reports`;
+    /* its words change once a day, and working them out is slow, so each day's are kept */
+    const day = `${done ? "end" : mtDay(t - 5 * HOUR)} ${only}`;
+    if (day !== said) say.innerHTML = SAID[day] ??= saysAt(c, mine(), t, end);
+    said = day;
+    spots.forEach((e) => {
+      const f = info.share[e.dataset.key] ?? 1;
+      /* our call's own range, carried up and down the mountain by the same shares as the amounts; one number while it plays */
+      const [lo, hi] = done && w?.likely ? w.likely.map((x) => Math.round(x * f)) : [];
+      e.firstElementChild.textContent = hi > lo ? `${lo}–${hi}"` : `${whole(v * f)}"`;
+    });
+    picks.forEach((b) => b.classList.toggle("playing", !!CLOCK.timer && b.getAttribute("aria-pressed") === "true" && !done));
+    if (!frame) ((was = 0), (frame = requestAnimationFrame(turn)));
+  };
+  /* one frame: the light follows the clock with a short lag, so a change in the weather passes softly however fast the player runs */
+  const turn = (ms) => {
+    frame = 0;
+    if (!cv.isConnected) return;
+    const dt = was ? Math.min(0.08, (ms - was) / 1000) : 0.016,
+      k = still ? 1 : 1 - Math.exp(-dt / 0.28),
+      aim = CLOCK.timer ? goal : CLEAR, // the snow clears as soon as it stops, and the colors come in
+      go = (a, b) => (Math.abs(b - a) < 0.004 ? b : a + (b - a) * k),
+      tint = CLOCK.timer && goal.w[2] > 0.3 ? 0 : 1,
+      runs = CLOCK.timer && !still;
+    was = ms;
+    now = { tint: go(now.tint ?? 1, tint), w: now.w.map((a, i) => go(a, aim.w[i] * (paint?.have() ?? 0))), flakes: go(now.flakes, aim.flakes), gale: go(now.gale, aim.gale), wind: aim === CLEAR ? now.wind : aim.wind, tick: (now.tick || 0) + (runs ? dt : 0), blown: (now.blown || 0) + (runs ? dt * 0.055 * gust(now.tick || 0, aim.wind || now.wind) : 0) };
+    paint?.draw(inch, now, info.lift);
+    fall(now.flakes, now.wind, runs ? dt : 0);
+    const there = now.tint === tint && now.gale === aim.gale && now.flakes === aim.flakes && now.w.every((a, i) => a === aim.w[i]);
+    if (CLOCK.timer || !there) frame = requestAnimationFrame(turn);
+  };
+  const stopped = () => picks.forEach((b) => b.classList.remove("playing"));
+  const choose = (b) => {
+    only = b.dataset.storm === "all" ? null : +b.dataset.storm;
+    picks.forEach((x) => x.setAttribute("aria-pressed", x === b));
+    key();
+    box.dispatchEvent(new Event("storm"));
+  };
+  picks.forEach(
+    (b) =>
+      (b.onclick = () => {
+        const same = b.getAttribute("aria-pressed") === "true",
+          going = !!CLOCK.timer;
+        stopClock();
+        stopped();
+        if (same && going) return;
+        if (!same) choose(b);
+        const [a, z] = edge();
+        /* playing all of them starts just before the first snow, not in the dry days ahead of it */
+        const first = only == null ? Math.max(a, L[0].T[0] - 5 * HOUR) : a;
+        if (!same || CLOCK.t >= z - HOUR || CLOCK.t < first) setClock(first, "part");
+        playClock(5, z, () => (stopped(), put(CLOCK.t)));
+      }),
+  );
+  CLOCK.subs.push(put);
+  draws.push(() => put(CLOCK.t));
+  wireTimeline(5);
+  const picked = () => picks.find((b) => b.getAttribute("aria-pressed") === "true"),
+    /* open on the next storm: its range is our own. Both together have no range of ours, so they show only the most likely amounts */
+    first = picks.find((b) => b.dataset.storm === String(Math.max(0, L.findIndex((w) => w.likely)))) || picks[0];
+  box.querySelector(".playit").onclick = () => picked().click(); // the big Play goes on with whatever is picked
+  peakLive(box, P, {
+    stop: () => {
+      if (CLOCK.timer) stopClock();
+      stopped();
+      if (only == null) choose(picks[L.reduce((a, w, i) => (w.in > L[a].in ? i : a), 0)]); // the live map shows one storm of ours at a time: the bigger one
+      setClock(edge()[1], "part");
+    },
+    /* the storm picked, or the one the map says it shows */
+    ask: (id) => {
+      const w = id === undefined ? L[only ?? 0] : L.find((x) => x.first === id);
+      if (!w) return { storm: "none", words: "A model's snow, not our forecast" };
+      return { storm: w.first, words: `${w.likely ? `${g(w.likely[0])}–${g(w.likely[1])}` : g(w.in)}" at the stake, ${nameOf(w)}` };
+    },
+  });
+  choose(first);
+  setClock(edge()[1], "start");
+  drawing.then((d) => {
+    if (!cv.isConnected) return;
+    paint = d;
+    put(CLOCK.t);
+    box.classList.add("ready");
+    if (SLIM) d.more(); // small enough there to have ready before Play
+  }, () => {});
+}
+return { top, arrive };
+})();
