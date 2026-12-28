@@ -4956,3 +4956,7 @@ one (their median), with the same redraws. A description, to the nearest couple 
 **Also shown:** each winter's q by itself, since a habit can change; and this winter's reports beside the 5 am readings of the stake that OpenSnow's forecaster posts for Winter Park.
 **What may follow.** Nothing by itself. A clock entered from this is an inferred one, marked so, and needs Aybars's yes: on Dec 17 2026 he chose that a resort with no stated time stays a description.
 Snowmass's and Highlands' gauges are 20 to 31 km away, so a "not settled" there says little.
+**Changed after the first run (Dec 27 2026).** The first run passed the method check (5 of 5) and read Winter Park as 24 hours, 0.95 [0.73, 1.29], the day ending near 5 am [4, 6]. Snowmass and
+Highlands came out as nonsense (10 and 11), because "the highest so far" locks in a false reading: gauge 737 jumped 37" in one hour on Dec 22 2022 and fell back, and many midnight
+values are out of line with the hours on both sides. So, at every gauge alike and before the second run: an hour is left out if it reads more than 0.15" over the median of the next 7 days, or more than 0.3" under the
+median of the last 7. Nothing else changed.
