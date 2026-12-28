@@ -24,5 +24,12 @@ run_utc,site,part,status,detail
 2026122812,*,A,members,n=5 listed besides the control: m001 m002 m003 m004 m005
 2026122812,*,A,fetch,requests=254 MB=65.8
 2026122812,*,A,done,"requests=254 MB=65.8 fetches=1 leads=1,18,19,20,23,24,25,42,43,44,47,48,49,60"
+2026122812,CABTP,B,verified,"14 hours, worst 0.0013 in, tolerance 0.0151 in (2.5 px); dry chart (apcp, snow_utah mean on the zero line every hour)"
+2026122812,CLN,B,unverified,visible member ending 1.004 matches no NOAA member (nearest off 0.017)
+2026122812,CO070,B,verified,"14 hours, worst 0.0013 in, tolerance 0.0151 in (2.5 px); dry chart (apcp, snow_utah mean on the zero line every hour)"
+2026122812,JHRV,B,verified,"14 hours, worst 0.0027 in, tolerance 0.0151 in (2.5 px)"
+2026122812,SCEC2,B,verified,"14 hours, worst 0.0013 in, tolerance 0.0151 in (2.5 px); dry chart (apcp, snow_utah mean on the zero line every hour)"
+2026122812,SMASS,B,verified,"14 hours, worst 0.0013 in, tolerance 0.0151 in (2.5 px); dry chart (apcp, snow_utah mean on the zero line every hour)"
+2026122812,STORM,B,verified,"14 hours, worst 0.0013 in, tolerance 0.0151 in (2.5 px); dry chart (apcp, snow_utah mean on the zero line every hour)"
 2026122812,*,H,fetch,requests=12 MB=4.3
 2026122812,*,H,done,"requests=12 MB=4.3 fetches=1 leads=1,23,24,25"
