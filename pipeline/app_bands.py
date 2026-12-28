@@ -6,6 +6,11 @@ Run by .github/workflows/app.yml after app_data.py. Reads SITE/data (storm.json,
 range; writes SITE/data/bands.json and nothing else. The storm maps' page (branch storm-maps, make/RULE-16.md, there once the view is live) turns it into colored bands. EXPERIMENTAL:
 a picture of a forecast. No brief, call or score reads it.
 
+OUR CALL (Dec 28 2026) rides along so the maps can open on it: windows() copies each storm's most likely number and likely range from data/app.json, the file
+the app itself shows, and never works out a number of its own. Its day and night boxes (day_split.py) are cut into 6 h steps by NBM's 6 h snow, evenly where
+NBM doesn't hold them, for playing the storm through; the last step is always our number. A storm under way with a number for the mornings left gives that one.
+It is written last and on every run, also onto a file kept because a model failed, so an old call never stays on the maps with newer ones in the app.
+
 A MORNING is the 24 h from 12Z to 12Z (5 am MST), the report day the app uses. The list starts with the one under way and holds MORNINGS.
 WHICH RUN. For each morning and model: the newest run posted that holds all of its 24 h, so one that started by the morning's own start. Runs are
 never mixed inside a morning. Runs looked at: 00, 06, 12 and 18z (HRRR reaches 48 h, RRFS 84 h). A morning no run holds whole is null.
@@ -22,7 +27,8 @@ job instead of reading the wrong places; "maps" {map: site, g (rise of winter wa
 ft]]} (x, y in m from the map's north-west corner), curve [[ft, share of the stake's snow]] in place of g where new snow is measured at several heights (Jackson only: the
 Avalanche Center's plots, 26 winters; research/backtest.md, "Where does new snow land by height on each mountain?"), stake [x, y of the resort's forecast point, height of its snow stake in ft], cell {model: the cell our numbers read at the stake}}.
 bands.json: {"made", "ends": [ISO], "lean", "maps": {map: {"g", "ref", "size", "stake", "curve" where set, "p": {model: [[x, y, ground ft, [inches or null per morning]]]},
-"s": {model: [inches at the stake's cell]}, "r": {model: [run or null]}, "avg": {"r": [run], "k": {morning: {model: [inches per point]}}, "s": {...}}, "wind": [...]}}}
+"s": {model: [inches at the stake's cell]}, "r": {model: [run or null]}, "avg": {"r": [run], "k": {morning: {model: [inches per point]}}, "s": {...}}, "wind": [...],
+"call": [{"first", "last": report mornings, "days": in words, "issued", "in": most likely inches at the stake, "likely": [low, high] or null, "t": [ISO], "so_far": [inches by each t]}]}}}
 """
 import argparse
 import concurrent.futures as cf
@@ -35,6 +41,9 @@ import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import app_maps as am  # noqa: E402
+import band_score as bs  # noqa: E402
+import brief_visual as bv  # noqa: E402
+import day_split  # noqa: E402
 
 FIXED = pathlib.Path(__file__).with_name("app_bands.json")
 MORNINGS = 7
@@ -46,7 +55,7 @@ SOURCE = {"hrrr": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.{d:%Y%m%d}/co
 LAST = {"nbm": 264, "hrrr": 48, "rrfs": 84}
 LOOK_BACK_H = 48
 KEEP_H = 12
-DAY = dt.timedelta(days=1)
+DAY, H6 = dt.timedelta(days=1), dt.timedelta(hours=6)
 
 
 def mornings(now):
@@ -277,9 +286,58 @@ def save(f, j, now):
         old = json.loads(f.read_text())
         if set(LAST) <= set(gone) or not set(gone) <= set(silent(old)) and now - am.when(old["made"]) < dt.timedelta(hours=KEEP_H):
             return gone
+    write(f, j)
+    return gone
+
+
+# ------------------------------------------------------------------ our own call
+def so_far(total, boxes, nbm):
+    """([time], [our inches by then]) every 6 h over the boxes [(start, 6 h steps, share)]: our total by their shares, inside a box by NBM's 6 h snow."""
+    start = nbm and am.when(nbm["from"])
+    snow = {start + k * H6: x for k, x in enumerate(nbm["in"])} if nbm else {}
+    whole, t, got = sum(b[2] for b in boxes), [boxes[0][0]], [0.]
+    for at, n, share in boxes:
+        q = [snow.get(at + k * H6) for k in range(n)]
+        q = q if None not in q and sum(q) > 0 else [1] * n
+        for k, x in enumerate(q):
+            t.append(at + (k + 1) * H6)
+            got.append(got[-1] + total * share / whole * x / sum(q))
+    return [am.iso(x) for x in t], [round(x, 2) for x in got]
+
+
+def windows(site):
+    """Our numbers at one stake (its entry in app.json), as the maps show them: the storms' cards, and the mornings a storm gained."""
+    out = []
+    for card in site.get("calls") or []:
+        k = card.get("rest") or card
+        for c in (k, *(x for x in card.get("added") or [] if x["first"] > k["last"])):
+            if not c["ml"] or None in (c["lo"], c["hi"]):
+                continue
+            first, last = (dt.date.fromisoformat(c[x]) for x in ("first", "last"))
+            boxes = [(am.when(x["at"]), x["steps"], x["share"]) for x in c.get("split") or []]
+            if not sum(b[2] for b in boxes):
+                boxes = [(t, n, 1) for t, n in day_split.pieces(first, last, first)]        # no model to time it by: evenly
+            t, got = so_far(c["ml"], boxes, site.get("nbm6"))
+            out.append({"first": c["first"], "last": c["last"], "days": c.get("head") or bv.window_text(first, last)[0], "issued": k["issued"], "in": c["ml"],
+                        "likely": c["band"] if "band" in c else bs.band(c["lo"], c["ml"], c["hi"]), "t": t, "so_far": got})
+    return sorted(out, key=lambda x: x["first"])
+
+
+def put_calls(data):
+    """Our newest call onto the bands file there is."""
+    f, sites = data / "bands.json", json.loads((data / "app.json").read_text())["sites"]
+    if not f.exists():
+        return
+    j = json.loads(f.read_text())
+    for n, m in json.loads(FIXED.read_text())["maps"].items():
+        if n in j["maps"]:
+            j["maps"][n]["call"] = windows(sites.get(m["site"]) or {})
+    write(f, j)
+
+
+def write(f, j):
     f.with_suffix(".tmp").write_text(json.dumps(j, separators=(",", ":"), allow_nan=False))
     f.with_suffix(".tmp").replace(f)
-    return gone
 
 
 def main(argv=None):
@@ -288,8 +346,12 @@ def main(argv=None):
     p.add_argument("--now")
     a = p.parse_args(argv)
     now = am.when(a.now) if a.now else dt.datetime.now(am.UTC)
-    j = build(a.site, now)
-    gone = save(pathlib.Path(a.site) / "data" / "bands.json", j, now)
+    data = pathlib.Path(a.site) / "data"
+    try:
+        j = build(a.site, now)
+        gone = save(data / "bands.json", j, now)
+    finally:
+        put_calls(data)
     first = next(iter(j["maps"].values()))
     print("bands:", {k: [r and r[5:13] for r in v] for k, v in {**first["r"], "avg": first["avg"]["r"]}.items()})
     if gone:
