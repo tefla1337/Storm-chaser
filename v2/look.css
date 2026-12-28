@@ -258,6 +258,8 @@ header .bar { height: 54px; padding-inline: max(28px, calc((100vw - var(--w)) / 
   .x-moved td.up em, .x-moved td.down em { padding: 2px 6px; }
   .x-fig15 b { font-size: 28px; }
   .x-next p.lead { font-size: 19px; }
+  .trip .q b { font-family: "Barlow Semi Condensed", sans-serif; }
+  .wy b { font-family: "Barlow Semi Condensed", sans-serif; white-space: nowrap; }
   .brace, .mini7, .mini7 b { font-family: "Barlow Semi Condensed", sans-serif; }
   .a-back, #a-place { background-color: #1d110be6; }
   .to-back { display: block; }

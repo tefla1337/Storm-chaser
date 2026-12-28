@@ -46,7 +46,7 @@ const lastOurs = () => Math.max(...SITES.flatMap((c) => piles()[c].map((m) => m.
 const NAME = (c) => (c === "CLN" ? "Alta/Snowbird" : D.sites[c].name);
 
 /* ---- one clock for the page ---- */
-const CLOCK = { t: 0, min: 0, max: 0, subs: [], timer: 0 };
+const CLOCK = { t: 0, min: 0, max: 0, subs: [], timer: 0, wait: 0 };
 function setClock(t, from = "") {
   CLOCK.t = Math.max(CLOCK.min, Math.min(CLOCK.max, t));
   CLOCK.subs.forEach((f) => f(CLOCK.t, from));
@@ -202,7 +202,8 @@ function follow(cv, view, layer = () => "track") {
             k = Math.max(0, hs.findLastIndex((h) => h <= hour));
           cv.count = (c) => {
             const v = sumBy(c, q);
-            return cv.fell?.() ? [`${whole(line(c)[0].v || 0)}"`, line(c)[0].v > 0] : [`${whole(v)}"`, rate(c, q) > 0.05];
+            if (cv.fell?.()) return line(c)[0].src === "fell" ? [`${whole(line(c)[0].v || 0)}"`, line(c)[0].v > 0] : [null, false];
+            return [`${whole(v)}"`, rate(c, q) > 0.05];
           };
           shown = await drawTrack(cv, view, k, null, "data/", k + 1 < hs.length ? Math.min(1, (hour - hs[k]) / (hs[k + 1] - hs[k])) : 0);
           for (let i = k + 1; i < Math.min(k + 9, g.frames.length); i++) for (const f of [rainPicture(g, i), hourLines(g.frames[i])]) f.catch(() => {});
@@ -230,20 +231,20 @@ const mapKey = () =>
 
 
 /* ---- the update's words as chapters, each with the hours it is about ---- */
-const MONTHS = "January February March April May June July August September October November December".split(" ");
+const MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ");
+/* "01-02" in the year that puts it nearest today */
+const nearYear = (md2) => [-1, 0, 1].map((k) => `${+D.today.slice(0, 4) + k}-${md2}`).sort((a, b) => Math.abs(day(a) - day(D.today)) - Math.abs(day(b) - day(D.today)))[0];
+/* The days a text names, from today on. A weekday right before its date is that date; "Monday's 5 inches" and a bare name for yesterday name no day ahead. */
 function daysIn(text) {
-  const out = [],
-    y = +D.today.slice(0, 4),
-    names = [0, 1, 2, 3, 4, 5, 6].map((i) => day(plus(D.today, i)).toLocaleDateString("en-US", { weekday: "long" }));
-  for (const m of text.matchAll(new RegExp(`(${MONTHS.join("|")}) (\\d{1,2})|New Year's (Day|Eve|morning)|\\b(${names.join("|")})\\b(?!['’]s)`, "g"))) {
-    if (m[1]) {
-      const md2 = `${String(MONTHS.indexOf(m[1]) + 1).padStart(2, "0")}-${m[2].padStart(2, "0")}`,
-        d = [y, y + 1].map((k) => `${k}-${md2}`).find((k) => k >= D.today);
-      if (d && d < plus(D.today, 40)) out.push(d);
-    } else if (m[3]) out.push(m[3] === "Eve" ? `${y}-12-31` : `${y + 1}-01-01`);
-    else out.push(plus(D.today, names.indexOf(m[4])));
+  const names = [0, 1, 2, 3, 4, 5, 6].map((i) => day(plus(D.today, i)).toLocaleDateString("en-US", { weekday: "long" })),
+    month = "Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|June?|July?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?",
+    out = [];
+  for (const m of text.matchAll(new RegExp(`\\b(${month})\\.? (\\d{1,2})\\b|New Year['’]s (Day|Eve|morning)|\\b(${names.join("|")})\\b(?!['’]s|(?: morning| afternoon| evening| night)?,? (?:${month})\\b)`, "g"))) {
+    if (m[1]) out.push(nearYear(`${String(MONTHS.indexOf(m[1].slice(0, 3)) + 1).padStart(2, "0")}-${m[2].padStart(2, "0")}`));
+    else if (m[3]) out.push(nearYear(m[3] === "Eve" ? "12-31" : "01-01"));
+    else if (names.indexOf(m[4]) < 6) out.push(plus(D.today, names.indexOf(m[4])));
   }
-  return out;
+  return out.filter((d) => d >= D.today && d < plus(D.today, 40));
 }
 /* The update can say which days each paragraph is about (overview.story: from and to, both days counted, hangs: what the forecast hangs on). Without that they are read
    out of the words, and a paragraph that names no day and no trough or ridge gets no play button. */
@@ -255,7 +256,8 @@ function chapters() {
   C.forEach((c, i) => c.still && !(c.to > c.from) && leadIn(C, i, now));
   C.forEach((c, i) => {
     c.html = markdown(c.p);
-    c.fell = !i && !c.still && /\breports?\b/.test(c.p);
+    c.fell = !i && !OLD && !c.still && !(c.to > c.from) && new RegExp(`\\b(?:this morning|${wdl(D.today)})['’]s reports?\\b`, "i").test(c.p) && SITES.some((x) => line(x)[0]?.src === "fell"); // about snow already reported
+    if (c.fell) c.from = c.to = now;
     c.mute = !(c.to > c.from) && !c.fell;
     if (c.mute) return;
     const a = mtDay(c.from),
@@ -278,23 +280,17 @@ function leadIn(C, i, now) {
   [C[i].from, C[i].to] = b ? [Math.max(now, b.from - 36 * HOUR), Math.min(CLOCK.max, b.from + 24 * HOUR)] : [0, 0];
 }
 function guessed(now) {
-  let last = now;
   const C = (D.overview.overall || "")
     .split(/\n\s*\n/)
     .filter((x) => x.trim())
     .map((p) => {
       const d = daysIn(p.replace(/\*\*/g, "")),
-        from = d.length ? Math.max(last, at5(d[0])) : null;
-      if (from != null) last = from;
-      return { p, from, to: d.length ? at5(plus([...d].sort().at(-1), 1)) : null };
+        last = [...d].sort().at(-1); // from the first day it names to the latest
+      return d.length ? { p, from: Math.max(now, at5(d[0])), to: Math.min(CLOCK.max, at5(plus(last, 1))) } : { p, from: 0, to: 0, still: /\b(?:trough|ridge|low)\b/.test(p) }; // still: about the shape of the pattern, not a day
     });
   C.forEach((c, i) => {
-    if (c.from == null) {
-      c.still = /\b(?:trough|ridge|low)\b/.test(c.p); // about the shape of the pattern, not a day
-      return;
-    }
-    const next = C.slice(i + 1).find((x) => x.from > c.from && !x.still);
-    c.to = Math.min(CLOCK.max, next ? next.from : Math.max(c.from, c.to));
+    const next = c.from && C.slice(i + 1).find((x) => x.from > c.from);
+    if (next) c.to = Math.min(c.to, next.from);
   });
   return C;
 }
@@ -302,24 +298,26 @@ function guessed(now) {
 /* ---- pieces every Home shares ---- */
 const decideWord = (x) => {
   const m = (x.decide || "").match(/(\d{1,2})\/(\d{1,2})(.*)$/),
-    d = m && [`${D.today.slice(0, 4)}-${m[1].padStart(2, "0")}-${m[2].padStart(2, "0")}`][0],
+    d = m && nearYear(`${m[1].padStart(2, "0")}-${m[2].padStart(2, "0")}`),
     rest = m ? m[3].replace(/[.]$/, "") : "";
   return !m ? x.decide || "" : d === D.today ? `Decide today${rest}` : d === plus(D.today, 1) ? `Decide tomorrow${rest}` : `Decide by ${wd(d)} ${md(d)}${rest}`;
 };
-/* the trip still being weighed; one we call SKIP stays while its second opinion does (pages.js, ahead) */
-const theTrip = () => ahead().find((x) => x.open);
-const oursOver = (c, a, b) => line(c).filter((m) => m.d >= a && m.d <= b && m.src === "ours").reduce((t, m) => t + m.v, 0);
 function picks() {
   const x = ahead().find((k) => k.open && k.call !== "SKIP"),
     from = x && firstMorning() < x.first ? x.first : firstMorning(),
-    to = x ? x.last : mtDay(lastOurs()),
     end = mtDay(lastOurs()),
+    to = x ? x.last : end,
+    /* the days beside a number are the ones it covers: a morning of ours we can't split out is left to the models, not counted as none */
+    one = (c, a, b, home) => {
+      const L = line(c).filter((m) => m.d >= a && m.d <= b && m.src === "ours" && m.v > 0);
+      return { c, home, v: L.length ? L.reduce((t, m) => t + m.v, 0) : null, when: L.length ? (home ? `by the ${md(L.at(-1).d)} report` : `${days2(L[0].d, L.at(-1).d)} reports`) : "No snow of ours in this stretch" };
+    },
     co = SITES.filter((c) => MTN[c].region === "colorado")
-      .map((c) => [c, oursOver(c, from, end)])
-      .sort((p, q) => q[1] - p[1])[0];
-  return [...(x ? x.sites.filter((c) => MTN[c].region !== "colorado") : ["CLN", "JHRV"]).map((c) => ({ c, v: oursOver(c, from, to), when: `${days2(from, to)} reports` })), { c: co[0], v: co[1], when: `by the ${md(end)} report`, home: true }];
+      .map((c) => one(c, firstMorning(), end, true))
+      .sort((p, q) => q.v - p.v)[0];
+  return [...(x ? x.sites.filter((c) => MTN[c].region !== "colorado") : ["CLN", "JHRV"]).map((c) => one(c, from, to)), co];
 }
-const pickRow = () => `<div class="x-lead3">${picks().map((k) => `<a href="#${MTN[k.c].slug}"><b>${line(k.c).some((m) => m.src === "ours") ? `${g(k.v)}<u>"</u>` : "–"}</b><span>${esc(NAME(k.c))}<small>${esc(k.when)}</small></span></a>`).join("")}</div>`;
+const pickRow = () => `<div class="x-lead3">${picks().map((k) => `<a href="#${MTN[k.c].slug}"><b>${k.v == null ? "–" : `${g(k.v)}<u>"</u>`}</b><span>${esc(NAME(k.c))}<small>${esc(k.v == null ? "no number of ours yet" : k.when)}</small></span></a>`).join("")}</div>`;
 const callRows = () =>
   ahead()
     .slice(0, 3)
@@ -327,30 +325,53 @@ const callRows = () =>
     .join("");
 const headline = () => inline(D.overview.headline || opening(D.overview.overall));
 const stamp = () => `<p class="x-stamp"><b>${cap(written())}.</b> Maps run to ${mt(D.made, { hour: "numeric", minute: "2-digit" })}.</p>`;
-/* Every number still ahead against the last update's, held ones too, so that "nothing else moved" can be read off it */
-const movedLine = () => {
-  if (!D.updates?.changed) return "";
-  const moved = {};
-  for (const { site, now, was } of D.updates.changed.numbers || []) for (const k of now) moved[site + k.first] = was.find((x) => shared(x, k))?.ml;
-  const S = STORMS.filter((s) => s.last >= firstMorning()),
-    at = (c, s) => D.sites[c].calls.find((k) => !k.left && k.last >= firstMorning() && shared(k, s)),
-    rows = SITES.map((c) => [c, S.map((s) => at(c, s))]).filter(([, v]) => v.some(Boolean)),
-    all = rows.flatMap(([c, v]) => v.filter(Boolean).map((k) => [c, k])),
-    n = all.filter(([c, k]) => moved[c + k.first] != null && moved[c + k.first] !== k.ml).length,
+/* Every number still ahead against the last update's, held ones too, so that "nothing else moved" can be read off it. The same reading of updates.changed as pages.js's
+   changedTable(): what moved, a first number, one now only for what is still to fall, one for other mornings, one dropped. */
+function movedLine() {
+  if (OLD) return ""; // the list of changes is the newest update's
+  const c = D.updates?.changed,
+    why = whyChanged(),
+    runs = newerRuns(SITES),
+    calls = callMoves(c),
+    head = `<h2>What changed${c ? ` since ${mt(c.since)}` : ""}</h2>`,
+    notes = `${why ? markdown(why) : ""}${runs}${calls.length ? `<ul class="newcalls">${calls.join("")}</ul>` : ""}`;
+  if (!c) return notes ? `<section class="band movedline" id="changed">${head}<div class="say">${notes}</div></section>` : "";
+  const start = firstMorning(),
+    S = STORMS.filter((s) => s.last >= start),
+    at = (x, s) => D.sites[x].calls.find((k) => k.last >= start && shared(k, s)),
+    rows = SITES.map((x) => [x, S.map((s) => at(x, s))]).filter(([, v]) => v.some(Boolean)),
     cols = S.filter((_, i) => rows.some(([, v]) => v[i])),
-    cell = (c, k) => {
-      if (!k) return `<td class="none">0"</td>`;
-      const was = moved[c + k.first],
-        by = was == null ? 0 : k.ml - was;
-      return by ? `<td class="${by > 0 ? "up" : "down"}"><b>${g(k.ml)}"</b> <em><svg viewBox="0 0 12 12" aria-hidden="true"><path d="${by > 0 ? "M6 1l5 6H8v4H4V7H1z" : "M6 11L1 5h3V1h4v4h3z"}"/></svg>${by > 0 ? "up" : "down"} from ${g(was)}"</em></td>` : `<td><b>${g(k.ml)}"</b> <em>same</em></td>`;
-    };
-  const why = whyChanged();
-  if (!all.length && !why) return "";
-  const table = `<div><table><thead><tr><th>Our number</th>${cols.map((s) => `<th>${esc(s.name)}<small>${days2(s.first < firstMorning() ? firstMorning() : s.first, s.last)} reports</small></th>`).join("")}</tr></thead><tbody>${rows.map(([c, v]) => `<tr><th><a href="#${MTN[c].slug}">${esc(NAME(c))}</a></th>${cols.map((s) => cell(c, v[S.indexOf(s)])).join("")}</tr>`).join("")}</tbody></table><p class="small">${n ? `${howMany(n) === String(n) ? n : cap(howMany(n))} of ${all.length} numbers moved. The rest are where they were.` : "None of our numbers moved."}</p></div>`;
-  return `<section class="band movedline" id="changed"><h2>What changed since ${mt(D.updates.changed.since)}</h2>${
-    n || why ? `<div class="x-moved${why ? "" : " solo"}">${why ? `<div class="say">${markdown(why)}</div>` : ""}${table}</div>` : `<p class="sub">Nothing. All ${all.length} of our numbers are where they were.</p><details class="why15"><summary>See them all</summary><div class="x-moved solo">${table}</div></details>`
+    arrow = (up) => `<svg viewBox="0 0 12 12" aria-hidden="true"><path d="${up ? "M6 1l5 6H8v4H4V7H1z" : "M6 11L1 5h3V1h4v4h3z"}"/></svg>`,
+    inches = (k) => (k.left || k.before ? stillToCome(k) : k.ml);
+  let moved = 0,
+    all = 0;
+  const cell = (x, k, s) => {
+    /* no number of ours: 0" where the models are dry too, a dash where they aren't */
+    if (!k) return `<td class="none">${over(x, "nbm", s.from < start ? start : s.from, s.to) < 0.5 && over(x, "nbm", s.from < start ? start : s.from, s.to) != null ? '0"' : "–"}</td>`;
+    all++;
+    const v = inches(k),
+      num = `<b>${v == null ? "–" : `${g(v)}"`}</b>`,
+      z = (c.numbers || []).find((q) => q.site === x && q.now.some((n) => shared(n, k))),
+      now = z?.now.find((n) => shared(n, k)),
+      was = z?.was.find((n) => shared(n, now)),
+      same = was && was.first === now.first && was.last === now.last,
+      fresh = now?.rest && was && !was.rest,
+      out = (kind, words) => (moved++, `<td class="${kind}">${num} <em>${words}</em></td>`);
+    if (!z || (was && !same && !fresh && was.last === now.last && now.first > was.first)) return `<td>${num} <em>${k.left || k.before ? "still to come" : "same"}</em></td>`; // fewer mornings only because some have been
+    if (!was) return out("up", "first number");
+    if (fresh) return out("", "still to come");
+    if (!same) return out("", `was ${g(was.ml)}" for ${days2(was.first, was.last)}`);
+    if (now.ml === was.ml) return out("", "same, new range");
+    return out(now.ml > was.ml ? "up" : "down", `${arrow(now.ml > was.ml)}${now.ml > was.ml ? "up" : "down"} from ${g(was.ml)}"`);
+  };
+  const body = rows.map(([x, v]) => `<tr><th><a href="#${MTN[x].slug}">${esc(NAME(x))}</a></th>${cols.map((s) => cell(x, v[S.indexOf(s)], s)).join("")}</tr>`).join(""),
+    gone = (c.numbers || []).filter((q) => !q.now.length).flatMap((q) => q.was.map((k) => `${esc(NAME(q.site))}'s ${g(k.ml)}" for the ${days2(k.first, k.last)} reports`)),
+    table = `<div>${rows.length ? `<table><thead><tr><th>Our number</th>${cols.map((s) => `<th>${esc(s.name)}<small>${days2(s.first < start ? start : s.first, s.last)} reports</small></th>`).join("")}</tr></thead><tbody>${body}</tbody></table>` : ""}<p class="small">${moved ? `${howMany(moved) === String(moved) ? moved : cap(howMany(moved))} of ${all} numbers moved. ${moved < all ? "The rest are where they were." : ""}` : gone.length ? "" : "None of our numbers moved."}${gone.length ? ` We no longer have a number for ${listed(gone)}.` : ""}</p></div>`;
+  const still = !moved && !gone.length && !notes;
+  return `<section class="band movedline" id="changed">${head}${
+    still ? `<p class="sub">Nothing. Every number and call of ours is where it was.</p>${rows.length ? `<details class="why15"><summary>See the numbers</summary><div class="x-moved solo">${table}</div></details>` : ""}` : `<div class="x-moved${notes ? "" : " solo"}">${notes ? `<div class="say">${notes}</div>` : ""}${table}</div>`
   }</section>`;
-};
+}
 const mornings15 = (sub) => `<h2>The next 15 mornings</h2><p class="sub">${sub || "New snow on each morning's 5 am report. Pick a storm or a mountain to go further in."}</p>${matrix().replace(whereInchesStop(), (x) => (x ? `<details class="why15"><summary>Why Colorado's inches stop first</summary>${x}</details>` : ""))}`;
 const after15 = () => {
   const L = (D.overview.long || "").trim().split(/\n\s*\n/),
@@ -361,7 +382,6 @@ const after15 = () => {
   return `<section class="band beyond"><div class="x-next"><div><h2>And after that</h2><p class="lead">${inline(L[0])}</p>${L.at(-1) !== L[0] ? `<p>${inline(L.at(-1))}</p>` : ""}<p class="row"><a class="btn big" href="#long">Open the long range</a></p></div>
   ${P ? `<div class="x-fig15"><h3>The next 15 days</h3>${Object.entries(P.PLACE).map(([c, n]) => `<p><b>${P.end(t, c, 0.25)} to ${P.end(t, c, 0.75)}"</b><span>${n}<small>half the model runs. ${P.r.places[c].usual}" is a normal 15 winter days</small></span></p>`).join("")}</div>` : ""}</div></section>`;
 };
-const quiet = () => oldWords() + looked();
 
 
 /* ---- the story as parts to press: each plays its own days on the map and stops there ---- */
@@ -377,8 +397,7 @@ function wireParts(C, show, speed = 9) {
     after = (i) => C.findIndex((c, j) => j > i && !c.mute), // the next part that plays
     idleAll = () => all && (all.classList.remove("on"), (all.querySelector("span").textContent = "Play it all"));
   let cur = -1,
-    chain = 0,
-    wait = 0;
+    chain = 0;
   const light = (i) => {
     if (i === cur) return;
     cur = i;
@@ -388,7 +407,7 @@ function wireParts(C, show, speed = 9) {
   const ended = () => {
     els[cur]?.classList.remove("playing");
     const n = after(cur);
-    if (chain && n > 0) wait = setTimeout(() => play(n), 1100);
+    if (chain && n > 0) CLOCK.wait = setTimeout(() => play(n), 1100);
     else {
       chain = 0;
       idleAll();
@@ -397,14 +416,14 @@ function wireParts(C, show, speed = 9) {
     if (n > 0) nextUp.querySelector("b").textContent = C[n].name;
   };
   const halt = () => {
-    clearTimeout(wait);
+    clearTimeout(CLOCK.wait);
     chain = 0;
     stopClock();
     idleAll();
     els.forEach((e) => e.classList.remove("playing"));
   };
   const play = (i, on = false) => {
-    clearTimeout(wait);
+    clearTimeout(CLOCK.wait);
     if (CLOCK.timer) stopClock();
     light(i);
     nextUp.hidden = true;
@@ -412,10 +431,10 @@ function wireParts(C, show, speed = 9) {
     /* the whole map in sight: near the end of the story it has slid up under the header */
     const up = $(".x-stick").getBoundingClientRect().top - 70;
     if (up < -4 && innerWidth > 1000) scrollBy({ top: up, behavior: calm ? "auto" : "smooth" });
-    else if (chain && innerWidth <= 1000) els[i].scrollIntoView({ block: "start", behavior: calm ? "auto" : "smooth" }); // the words being played stay under the map
+    else if (chain && innerWidth <= 1000) (els[i].style.scrollMarginTop = `${$(".x-beside").offsetHeight + 6}px`), els[i].scrollIntoView({ block: "start", behavior: calm ? "auto" : "smooth" }); // the words being played stay under the map
     const c = C[i];
     if (!on || CLOCK.t >= c.to - HOUR || CLOCK.t < c.from) setClock(c.from, "part");
-    if (c.to - c.from < HOUR) wait = setTimeout(ended, chain ? 2600 : 0);
+    if (c.to - c.from < HOUR) CLOCK.wait = setTimeout(ended, chain ? 2600 : 0);
     else if (calm) (setClock(c.to, "part"), ended());
     else playClock(speed, c.to, ended);
   };
@@ -456,7 +475,7 @@ function wireParts(C, show, speed = 9) {
     const own = els[cur]?.classList.contains("playing");
     const now = C.findLastIndex((c) => !c.still && !c.mute && c.from <= t);
     if (!own && !C[cur]?.still && now >= 0) light(now);
-    if (from === "slider") (els.forEach((e) => e.classList.remove("playing")), clearTimeout(wait), (nextUp.hidden = true));
+    if (from === "slider") (els.forEach((e) => e.classList.remove("playing")), clearTimeout(CLOCK.wait), (nextUp.hidden = true));
     const c = C[cur];
     if (c) els[cur].style.setProperty("--done", `${Math.max(0, Math.min(100, (100 * (t - c.from)) / (c.to - c.from || 1)))}%`);
   });
@@ -496,7 +515,7 @@ function storyStart() {
   };
   CLOCK.subs.push((t) => {
     says.firstElementChild.textContent = innerWidth < 700 ? mt(t, { weekday: "short", month: "short", day: "numeric", hour: "numeric" }) : clockSays(t);
-    says.lastElementChild.textContent = part?.fell ? "New snow on this morning's reports" : layer() === "shape" ? "The jet stream's dips and ridges, high up" : "Rain and snow, last 6 hours";
+    says.lastElementChild.textContent = part?.fell ? "New snow on this morning's reports" : layer() === "shape" ? "Dips and ridges in the jet stream" : "Rain and snow, last 6 hours";
   });
   wireParts(TOLD, show);
 }
@@ -513,7 +532,7 @@ function longPage() {
   C15 = P.map((p, i) => {
     const d = daysIn(p),
       late = /second week|\bnext week\b/i.test(p),
-      doubt = /\btrust\b|disagree|\bsplit\b/i.test(p);
+      doubt = /don['’]t trust|disagree|\bsplit\b|far apart|part ways/i.test(p);
     let from = d.length ? at5(d[0]) : CLOCK.min,
       to = d.length ? at5([...d].sort().at(-1)) + 24 * HOUR : CLOCK.max;
     if (!i) [from, to] = [CLOCK.min, CLOCK.max];
@@ -548,7 +567,7 @@ function longStart() {
   word();
   CLOCK.subs.push((t) => {
     says.firstElementChild.textContent = clockSays(t).replace(/,? \d+ [AP]M$/, "");
-    says.lastElementChild.textContent = part.layer === "spread" ? "How far apart the runs are" : "The jet stream's dips and ridges, high up";
+    says.lastElementChild.textContent = part.layer === "spread" ? "How far apart the runs are" : "Dips and ridges in the jet stream";
   });
   wireParts(C15, (c) => ((part = c), word()), 30);
   if (!PLUME) return;
@@ -573,8 +592,8 @@ function board() {
     rows = ahead().filter((x) => x.last >= start && (x.open || x.call !== "SKIP")),
     fell = Object.fromEntries(SITES.map((c) => [c, D.sites[c].graded || []])),
     seen = {};
-  for (const u of D.updates?.earlier || []) for (const L of Object.values(u.decisions || {})) for (const k of L) if (k.call === "SKIP" && k.to <= D.today) seen[k.site + k.from] = k;
-  const passed = Object.values(seen).map((k) => {
+  for (const u of [D, ...(D.updates?.earlier || [])]) for (const L of Object.values(u.decisions || {})) for (const k of L) if (k.to <= D.today) seen[k.site + k.from] ??= k; // newest first: the call as it stood at the end
+  const passed = Object.values(seen).filter((k) => k.call === "SKIP").map((k) => {
     const r = (fell[k.site] || []).find((x) => shared({ first: k.from, last: k.to }, x));
     return `<li><b>${esc(NAME(k.site))}, ${days2(k.from, k.to)}.</b> We passed.${r ? ` Our number was ${g(r.ml)}" and ${g(r.got)}" fell.` : ""}</li>`;
   });
@@ -604,6 +623,7 @@ window.STORY = {
   /* #choice: older links to a trip's case, which Home used to carry */
   pages: { chase: [chasePage, "chase", "Storm chasing"], ...Object.fromEntries([0, 1, 2].map((i) => [`choice${i || ""}`, [chasePage, "chase", "Storm chasing"]])), long: [longPage, "long", "Long range"] },
   leave() {
+    clearTimeout(CLOCK.wait); // the pause between two parts
     stopClock();
     CLOCK.subs = [];
   },

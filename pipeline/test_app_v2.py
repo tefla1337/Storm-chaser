@@ -195,7 +195,7 @@ def test_each_part_of_the_story_plays_its_own_days():
     a, story = ((ROOT / "v2" / f).read_text(encoding="utf-8") for f in ("charts.js", "story.js"))
     cut = lambda js, x, y: js[js.index(x):js.index(y, js.index(x))]  # noqa: E731
     code = """globalThis.window = {};
-      const D = { today: "2026-12-28", made: "2026-12-28T22:03Z", sites: {}, overview: JSON.parse(process.argv[1]) }, markdown = String;
+      const D = { today: "2026-12-28", made: "2026-12-28T22:03Z", sites: {}, overview: JSON.parse(process.argv[1]) }, markdown = String, OLD = null, SITES = [];
       const day = (s) => new Date(`${s}T12:00`), wd = (s) => day(s).toLocaleDateString("en-US", { weekday: "short" });
       const mtHour = (t) => +new Date(t).toLocaleString("en-US", { timeZone: "America/Denver", hour: "numeric", hourCycle: "h23" });
       """ + re.search(r"const mtDay = .*?(?=,\n)", a)[0] + ";\n" + cut(a, "const plus = ", "\n};") + "\n};\n" + story.replace('"use strict";', "") + """
@@ -210,6 +210,9 @@ def test_each_part_of_the_story_plays_its_own_days():
     # an update without them: read out of the words, where a possessive ("Monday's 5 inches") names no day to play
     assert run({"overall": "Quiet Tuesday, and Monday's 5 inches are still soft.\n\nA ridge slides east.\n\nSnow from Wednesday to New Year's morning.\n\nMore on Saturday, January 2.\n\nThat's all."}) == [
         ["Tuesday", "2026-12-29T12", "2026-12-30T12"], ["What it hangs on", "2026-12-29T00", "2026-12-31T12"], ["Wed to Fri", "2026-12-30T12", "2027-01-02T12"], ["Saturday", "2027-01-02T12", "2027-01-03T12"], None]
+    # out of order, a weekday beside its own date, yesterday's name, and the turn of the year
+    assert run({"overall": "The big one is Saturday.\n\nBefore that, a little Wednesday.\n\nSunday dropped 3 inches.\n\nThen by Monday morning, January 4, it clears."}) == [
+        ["Saturday", "2027-01-02T12", "2027-01-03T12"], ["Wednesday", "2026-12-30T12", "2026-12-31T12"], None, None]    # Jan 4 is past the end of our own numbers here
 
 
 def test_every_day_shows_its_reasons_on_a_phone():

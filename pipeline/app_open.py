@@ -31,7 +31,7 @@ import time
 TABS = ["today", "days", "outlook", "colorado", "utah", "wyoming"]
 AT = "index.html"
 V2_MAPS = ["home", "x-maps", "x-ai", "x-snowmap"]      # one page of every kind of map
-V2 = [*V2_MAPS, "trip", "mountains", "explore", "back", "x-compare", "x-snow", "x-members", "x-days", "x-short", "x-talk", "alta", "jackson", "steamboat", "winter-park", "copper", "a-basin", "highlands"]
+V2 = [*V2_MAPS, "chase", "long", "trip", "mountains", "explore", "back", "x-compare", "x-snow", "x-members", "x-days", "x-short", "x-talk", "alta", "jackson", "steamboat", "winter-park", "copper", "a-basin", "highlands"]
 NEEDS_SIGNAL = {"x-compare"}               # older runs aren't in the saved copy, and the page says so
 UNDER = {"trip": "home"}                   # pages without a place of their own in a menu, and the one they are marked under
 NO_MAP = ["days"]                          # opened by --maps for its links alone

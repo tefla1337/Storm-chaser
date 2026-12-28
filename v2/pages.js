@@ -371,6 +371,12 @@ function tripPage() {
 /* Up or down by so much. The same blue for more and brown for less as the maps that show a change. */
 const moved = (d) =>
   `<span class="move ${d > 0 ? "up" : "down"}"><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="${d > 0 ? "M8 13.5V3M3.2 7.6L8 2.8l4.8 4.8" : "M8 2.5V13M3.2 8.4L8 13.2l4.8-4.8"}"/></svg></i><span><b>${g(Math.abs(d))}"</b> ${d > 0 ? "more" : "less"}</span></span>`;
+/* Our calls that changed, a line each */
+const callMoves = (c) =>
+  (c?.calls || []).map(({ region, now, was }) => {
+    const x = now || was;
+    return `<li>${now ? sign(now) : `<span class="sign none">Off</span>`}<span>${now && !was ? "New: " : ""}<b>${esc(x.site ? code(x.site) : D.regions[region].name)}, ${esc(range(x.from, x.to))}</b>${was && now ? `, was ${esc(was.call)}${was.call === now.call ? ` for ${esc(range(was.from, was.to))}` : ""}` : now ? "" : `, was ${esc(was.call)}`}${now?.best ? `. Best day looks like ${fullDay(now.best)}` : ""}.</span></li>`;
+  });
 function changedTable() {
   if (OLD) return "";
   const c = D.updates?.changed,
@@ -393,10 +399,7 @@ function changedTable() {
       );
     }
   const order = [...STORMS.map((s) => s.name), "Other mornings"].filter((n) => by[n]),
-    said = (c?.calls || []).map(({ region, now, was }) => {
-      const x = now || was;
-      return `<li>${now ? sign(now) : `<span class="sign none">Off</span>`}<span>${now && !was ? "New: " : ""}<b>${esc(x.site ? code(x.site) : D.regions[region].name)}, ${esc(range(x.from, x.to))}</b>${was && now ? `, was ${esc(was.call)}${was.call === now.call ? ` for ${esc(range(was.from, was.to))}` : ""}` : now ? "" : `, was ${esc(was.call)}`}${now?.best ? `. Best day looks like ${fullDay(now.best)}` : ""}.</span></li>`;
-    });
+    said = callMoves(c);
   return `<section class="band changes" id="changed"><div class="head2"><h2>What we changed${c ? ` since ${mt(c.since)}` : ""}</h2>${why ? `<div class="md">${markdown(why)}</div>` : ""}${newerRuns(SITES)}${said.length ? `<ul class="newcalls">${said.join("")}</ul>` : ""}</div>
   ${order.length ? `<div><p class="sub">Only the places where our own snow number, or the range around it, moved. Everywhere else it stands as it was.</p><div class="scroll"><table class="tbl moves"><thead><tr><th>Mountain</th><th>Morning reports</th><th class="n">Our number now</th><th class="n">Before</th><th>Change</th></tr></thead>${order.map((n) => `<tbody><tr class="grp"><th colspan="5">${esc(n)}</th></tr>${by[n].join("")}</tbody>`).join("")}</table></div></div>` : `<p class="sub">Nothing. Every snow number and call of ours stands as it was.</p>`}</section>`;
 }
@@ -1297,7 +1300,7 @@ addEventListener("scroll", () => LAST && history.state?.n === LAST.n && (PLACE[L
 const bySlug = (p) => SITES.find((c) => MTN[c].slug === p);
 function route() {
   let p = location.hash.slice(1) || "home";
-  const jump = /^choice\d*$/.test(p) && $(`#main #${CSS.escape(p)}`);
+  const jump = /^(choice\d*|changed)$/.test(p) && $(`#main #${CSS.escape(p)}`);
   if (jump) return jump.scrollIntoView();
   draws = [];
   hide();
@@ -1337,7 +1340,7 @@ function route() {
   const y = PLACE[LAST.n] || 0;
   scrollTo(0, y);
   if (y) requestAnimationFrame(() => scrollTo(0, y));
-  if (/^choice\d*$/.test(p)) $(`#${p}`)?.scrollIntoView();
+  if (/^(choice\d*|changed)$/.test(p)) $(`#${p}`)?.scrollIntoView();
 }
 /* What a box or a word says when you point at it or tap it. A finger's pointerover names what it touched. The click after it can name a button nearby
    instead (iPhones do that) or, on a plain box, never come. So the click only counts when no pointerover came, or from the keyboard. */
