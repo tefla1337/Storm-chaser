@@ -187,6 +187,23 @@ def test_every_day_shows_its_reasons_on_a_phone():
     assert all(w and max(map(len, w.split())) <= 7 for w in words), words                          # each fits a box a seventh of a phone wide
 
 
+def test_a_skip_still_being_weighed_shows_its_second_opinion():
+    if not shutil.which("node"):
+        return
+    p = (ROOT / "v2" / "pages.js").read_text(encoding="utf-8")
+    row = {"when": "Thu 12/31 – Sun 1/3", "where": "Alta, or Jackson", "call": "SKIP", "text": "I'd save the trip. Parking."}
+    rows = [row | {"take": ["**Second opinion: good, not a trip.** One.", "Two."], "decide": "Decide Tuesday."}, row, row | {"call": "WATCH", "take": ["Our case."]}]
+    code = """const D = { brief: { rows: JSON.parse(process.argv[1]) }, sites: {} }, MTN = { CLN: {}, JHRV: {} }, STORMS = [], GRIDKEY = "", asOf = () => "2026-12-28", firstMorning = () => "2026-12-29", day = (d) => new Date(d) / 864e5;
+      const esc = String, inline = String, cap = String, tidy = String, line = () => [], gap = () => "", colorado = gap, seasons = gap;
+      """ + p[p.index("const WHEREIS ="):p.index("function home() {")] + p[p.index("function trip(x, i) {"):p.index("/* Our number beside every model's")] + """
+      MTN.CLN.region = MTN.JHRV.region = "utah"; const L = ahead().map((x) => ({ ...x, sites: [] }));
+      console.log(JSON.stringify([L.map((x) => x.open), L.map((x) => trip(x, 0))]));"""
+    opened, page = json.loads(subprocess.run(["node", "-e", code, json.dumps(rows)], capture_output=True, text=True, check=True).stdout)
+    assert opened == [True, False, True], opened                                                    # a SKIP with nothing left to weigh stays one line
+    assert all(x in page[0] for x in ("I'd save the trip. Parking.", "good, not a trip.** One.", "<p>Two.</p>", "Decide Tuesday.")), page[0]
+    assert "Our case." in page[2] and "Parking" not in page[2], page[2]                              # its own paragraphs are our case already
+
+
 if __name__ == "__main__":
     for name, f in list(globals().items()):
         if name.startswith("test_"):

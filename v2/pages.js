@@ -255,7 +255,8 @@ const howMany = (n) => ["none", "one", "two", "three", "four", "five", "six", "s
 /* The updates sort trips into tiers, a word that means nothing on the page: say what each one is. */
 const TIERS = { 1: "longer trip", 2: "short chase", 3: "day trip" };
 const plainly = (x) => (typeof x === "string" ? x.replace(/ \((?:under|see|in) (?:Utah|Colorado|Wyoming)\)|[;,] the next 15 days section has more/g, "").replace(/\bTier ([123])\b( trip\b)?/g, (_, n) => TIERS[n]) : Array.isArray(x) ? x.map(plainly) : x && typeof x === "object" ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, plainly(v)])) : x);
-/* The update's "Ahead" rows (app.json brief.rows) with their days and places read out of "Thu 12/31 – Sun 1/3" and "Alta, or Jackson". */
+/* The update's "Ahead" rows (app.json brief.rows) with their days and places read out of "Thu 12/31 – Sun 1/3" and "Alta, or Jackson".
+   open: a trip with paragraphs, still being weighed. Under a SKIP they are its second opinion alone, which stays until the trip is settled (pipeline/SCAN.md, "The second opinion"). */
 const WHEREIS = { CLN: /alta|snowbird/i, JHRV: /jackson/i, STORM: /steamboat/i, CABTP: /winter park/i, CO070: /copper/i, SCEC2: /a-basin|arapahoe/i, SMASS: /snowmass|aspen|highlands/i };
 function ahead() {
   const near = ([, m, d]) => {
@@ -267,7 +268,7 @@ function ahead() {
     .filter((x) => x.when)
     .map((x) => {
       const days = [...x.when.matchAll(/(\d{1,2})\/(\d{1,2})/g)].map(near);
-      return { ...x, first: days[0], last: days.at(-1), sites: Object.keys(WHEREIS).filter((c) => WHEREIS[c].test(x.where)), take: x.take || [x.shoes, x.for, x.against].filter(Boolean), open: !!(x.take?.length || x.for || x.against || x.shoes) && x.call !== "SKIP" };
+      return { ...x, first: days[0], last: days.at(-1), sites: Object.keys(WHEREIS).filter((c) => WHEREIS[c].test(x.where)), take: x.take || [x.shoes, x.for, x.against].filter(Boolean), open: !!(x.take?.length || x.for || x.against || x.shoes) };
     })
     .filter((x) => x.first && !(x.call === "SKIP" && x.first <= asOf())); // a trip passed over is no decision any more once its days have begun
 }
@@ -331,7 +332,7 @@ function shortHome() {
       pick = (c, v, n) => `<a href="#${MTN[c].slug}"><b>${v ? `${g(v)}"` : "–"}</b><span>${n}</span></a>`,
       away = x.sites.filter((c) => MTN[c].region !== "colorado").map((c) => pick(c, sum(c, from, to), c === "CLN" ? "Alta" : esc(D.sites[c].name)));
     top = `<p class="due">${x.call ? `<span class="sign ${x.call}">${x.call}</span>` : ""}<span>${esc(x.when)}${x.decide ? `<b>${inline(cap(x.decide.replace(/[.]$/, "")))}</b>` : ""}</span></p>
-    <h1>${inline(sentence(x.take[0] || tidy(x.text))[0])}</h1>
+    <h1>${inline(sentence((x.call !== "SKIP" && x.take[0]) || tidy(x.text))[0])}</h1>
     <div class="picks">${away.join("")}${away.length ? pick(home[0], home[1], `Stay home, ${esc(D.sites[home[0]].name)}`) : ""}</div>
     <p class="small">Our inches on the ${days2(from, to)} morning reports.</p><p class="row"><a class="btn" href="#trip">The whole case, both ways</a></p>`;
   } else top = `<h1>${inline(O.headline || "Where things stand")}</h1>`;
@@ -435,7 +436,7 @@ function trip(x, i) {
     side = (c) => `<div class="side"><h3><a href="#${MTN[c].slug}">${c === "CLN" ? "Alta/Snowbird" : esc(D.sites[c].full || D.sites[c].name)}</a></h3>
       <p class="big"><b>${g(ours(c, from, x.last))}"</b> <span>our number, on the ${days2(from, x.last)} reports</span></p>${tripGrid(c, from, x.last)}${WIND_AT[c] ? `<p class="feel"><b>Where you'd feel the wind.</b> ${WIND_AT[c][1]}</p>` : ""}<p class="row">${ATLAS.doors(c, c === "CLN" ? "Alta" : D.sites[c].name, from, x.last)}</p></div>`;
   return `<section class="band trips"${i ? "" : ' id="choice"'}><div class="on">${x.call ? `<span class="sign ${x.call}">${x.call}</span>` : `<span class="sign none">Open</span>`}<div><h2>The chase on the table: ${esc(x.where)}</h2><p>${esc(x.when)}${x.tier ? `, ${esc(x.tier)}` : ""}</p></div></div>
-  <div class="take cols">${x.take.map((p) => `<p>${inline(cap(p))}</p>`).join("")}${x.decide ? `<p><b>${inline(cap(x.decide))}</b></p>` : ""}</div>
+  <div class="take cols">${(x.call === "SKIP" ? [tidy(x.text), ...x.take] : x.take).map((p) => `<p>${inline(cap(p))}</p>`).join("")}${x.decide ? `<p><b>${inline(cap(x.decide))}</b></p>` : ""}</div>
   <div class="pick2">${x.sites.map(side).join("")}</div><p class="small">The last day is the one after the trip, in case the good one is then. ${GRIDKEY}</p>
   ${away.length ? `<div class="block"><h3 class="big3">Where our number comes from</h3><div class="pick2 why">${away.map((c) => gap(c, parts, from, x.last)).join("")}</div></div>` : ""}
   ${away.length ? colorado(from, x.last) : ""}
