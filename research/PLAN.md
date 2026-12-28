@@ -4934,6 +4934,7 @@ So a false "Tells more" came up in none of 200 tries, and against §61's lead, a
 60. Done Dec 27: §70's test of more detail in Colorado's box past the end of NBM (`research/backtest.md`, "More than one word in Colorado's box past the end of NBM"): "much quieter", the odds of a 6" morning, a range from the five mountains' past reports, early or late, all four hold at all five, so they are put to Aybars.
 61. Done Dec 27: §71's test of early or late, and of a word only one ensemble says, past day 10 at Alta and Jackson (`research/backtest.md`, "…: early or late, and a word only one ensemble says"): both hold at both, Jackson's lean narrowly. The lean goes in the new app at both (Aybars, Dec 27, card); the word stays as it is.
 62. Done Dec 27: §73's test of lookalikes and a storm's center against our own start at Alta (`research/backtest.md`, "Do lookalikes, or where a storm's center goes, bring our own start at Alta closer?"): "Tells more, too little to use" and "Not shown". No change.
+63. Done Dec 28: §77's test of a read of the weather setup, jet, deep moist wind and stability, against our number (`research/backtest.md`, "Does a forecaster's read of the weather setup say when our number will be beaten?"): "Not shown" at Alta and Jackson. No change; an update explains the setup and takes neither the over nor the under because of these three.
 
 ## 74. Which 24 hours do Winter Park's, Snowmass's and Highlands' morning numbers cover? (rules fixed Dec 27 2026, before any past report there was set beside an hourly gauge)
 Aybars, Dec 27 2026: "Can you do some research here and check yourself? We might be able to look back in time and make some educated guesses".
@@ -5045,6 +5046,91 @@ So the mend makes a storm change sides more often, since more storms sit near th
 **Built in** `research/regrade.py` (`own`, the column), `research/warm_line.py` (`counts` and `trial` open no report; `run` refuses without `--reviewed`), and the live side in `pipeline/app_radar.py`, `keep_runs.py`, `fam_total.py`. Tests: `test_warm_line.py`, `test_regrade.py`, `test_app_radar.py`, `test_keep_runs.py`, `test_fam_total.py`, invented data. `test_regrade.py` ties the live command to `own` on runs that hold their temperature and to `m14` on those that don't.
 **Read Dec 28 2026, once** (ceab50f): "Put to Aybars" (4.75" against 5.31" on the totals it changes), `fade` out, "Older warm storms came in nearer today's start" (`research/backtest.md`, "Does reading a storm's temperature right mend the warm storms at Alta?").
 **Order of work:** (1) these rules, the code and its tests; (2) review by another model, before any result; (3) one run each of `regrade.py run` and `warm_line.py run` (`our-start/regrade.md` and `warm-line.md` on `research-data`); (4) the reading in `research/backtest.md`; (5) the card.
+
+## 77. Does a forecaster's read of the weather setup say when our number will be beaten? (rules fixed Dec 27 2026, before any of these reads was set beside a report)
+**Why (Aybars, Dec 27):** "we need to be able to review the broader synoptics and factor that in as like a heuristic and informational expert layer on top of that". Our number at Alta and Jackson is an average of models. A forecaster also looks at the setup: which side of the jet the mountain sits on, how long deep, moist wind blows into it, whether the air rises freely. Textbooks and our own storm files say those things tell when a model average falls short. Nobody has checked that against our number.
+**Gate:** whether an update may say a storm leans above or below our number because of its setup, and whether that lean may ever move it. **Next use:** the next Alta or Jackson storm 4 to 6 mornings out. Nothing changes without Aybars's yes.
+
+**Seen before the rules were fixed**
+- All these winters, for §§34 to 78, by temperature, flow, lookalikes and where a storm's center goes (§§12, 15, 26, 46, 60, 61, 73).
+- **The Teton rule** in `playbook/model-trust.md` (jet over or south, wind into the range: lean high) was written from ten cycles, at least four of them in the recent winters here. So a "yes" at Jackson would be partly expected there. That is why the older winters read first.
+- Two of these storms in full, February 1 to 5 and 14 to 19, 2025 at Jackson, for the sample page made the same evening. On the full European run neither the depth of the cloud nor how freely the air rose told them apart. The three checks below stayed in, since the textbook asks for them.
+- **Not seen:** any of the three checks beside a report on any other storm.
+
+**The storms, our number, the older winters' stand-in and taking temperature out** are §78's, word for word: totals of 2 report mornings first due 4, 5 or 6 days out (4 and 5 at Jackson) where our number is 6"+, 21 winters. §78 asks one feature at a time of what was already saved; this asks one question of three things nobody had pulled, added up.
+
+**Three checks,** each from the same five members, a vote up, down or none
+
+| Check | What is read | Up | Why the textbook says so |
+|---|---|---|---|
+| **Hours of deep, moist wind into the mountain** | hours in which 10 kt or more of the 700 mb wind points at the mountain (its part from 290 degrees at Alta, 265 at Jackson), humidity 85%+ at 700 mb and 70%+ at 500 mb; **beyond what a total that size has,** on a line through these forecasts | many | steady mountain snow the models spread too thin and shut off too early |
+| **How freely the air rises** | the temperature at 500 mb against that of cloud raised to it from 700 mb, while it snows | closer to it | the less the air is held down, the more of it goes over a mountain and not around, and the easier showers build that the models can't draw |
+| **Side of the jet** | 250 mb wind over the 8 degrees of latitude to the south less the 8 to the north, while it snows | well to the south | the cold side: colder, showery, wind from the west and northwest. Narrower than the Teton rule: a jet right overhead votes down here, and that rule likes it |
+
+The lines are near the thirds of these forecasts, rounded, with no report opened: hours, down under 3 fewer than its size has and up over 1.5 more at Alta (3 and 3 at Jackson); air aloft over 3 C warmer than the raised cloud, down, under 2, up (4 and 3); the jet's south-less-north wind under 7.5 m/s, down, over 18, up (3 and 14). Winter storms mostly have the jet to their south, so "down" means only a little or not at all. **The read leans up at two votes or more to that side, down at two or more to the other.** One vote is no lean. "A total that size" goes by the stand-in's inches in every winter, ours never (see "Changed after review"). Cold or warm is left out on purpose: §§46, 75 and 78 own it.
+
+**Reading 1.** Snow that fell for each inch we said, storms leaned up over storms leaned down. Range: whole winters redrawn 10,000 times, 95%, **the recent ones too,** since the stand-in's level for each lean rests on them.
+
+| Words | When |
+|---|---|
+| **Tells more** | the older winters' whole range is above 1.00, and the recent six, where the number is really ours, go the same way by at least half as much |
+| **Points the wrong way** | the same, below 1.00 |
+| **Not shown** | anything else |
+
+**Reading 2, only for "Tells more": would moving the number help?** §78's Reading 2, with one multiplier for both leans: our number times it when the read leans up, divided by it when it leans down, 0.80 to 1.60 in steps of 0.05. Temperature's lean is out while it is chosen, each winter's is made on the other winters, and both sides get one factor for all storms. **"Worth moving the number":** the average miss on the storms with a lean at least 3% smaller and smaller in more than half of the winters, and the multiplier by itself, on our number as it is, is above 1 and makes it smaller on the recent six and on the older winters. Else **"Tells more, too little to use".**
+
+**What each answer does.** Each place goes by its own word; nothing is read from the two together. A lean is said only for storms like these: our number 6"+, 4 to 6 mornings out (4 and 5 at Jackson).
+- **Worth moving the number:** §51's regrade first, then one proposal to Aybars for a trial. Until then the update says the lean in words, with its past record.
+- **Tells more, too little to use:** the update may say the lean, with how much more such storms brought than those leaning the other way, by whichever of the two figures, older winters or recent six, is nearer 1. A lean one way is said only if, in the older winters, its storms sat on that side of those with no lean. The number stays.
+- **Not shown:** the update still explains the setup, and may say how it will ski, but **takes neither the over nor the under because of these three.** The leans written this winter are logged and graded after Apr 30.
+- **Points the wrong way:** as "Not shown", and the update never gives these three as a reason to go above or below our number there. Which of them is at fault isn't read here: that would be a new question.
+- A live lean is counted the way it was here, by the script: the size line goes by the stand-in's inches, not ours.
+
+**Beside it, no reading:** each check alone; the three groups; how often a report beat our number in each.
+
+**What there is** (`counts`: forecasts only; totals / storms, less the reports' gaps)
+
+| | Alta, 15 older winters: leans down, no lean, up | Alta, recent six | Jackson, older | Jackson, recent |
+|---|---|---|---|---|
+| **The read** | 176 / 103, 874 / 263, 184 / 103 | 52 / 31, 338 / 94, 87 / 40 | 122 / 84, 440 / 194, 120 / 75 | 39 / 26, 162 / 68, 45 / 29 |
+| **The stand-in's level** against its overall one | 0.97, 0.99, 1.05 | – | 0.95, 0.99, 1.08 | – |
+
+- The read leans on three storms in ten at Alta, a third at Jackson. Its votes hardly go with temperature (-0.06, -0.09) or our number (+0.04, -0.08).
+- **Our number already leans with it a little:** against the stand-in (the American model's water at one level), ours gives 1.08 times as much for storms leaned up as for those leaned down at Alta (0.99 to 1.20), 1.14 at Jackson (1.04 to 1.21). The test asks what is left after that.
+- The checks go with each other: freer air with the jet to the south (+0.43, +0.47), many hours of moist wind with less of it (-0.32, -0.20). So they often vote against each other.
+- One run of 1,018 isn't whole in NOAA's archive and is left out.
+
+**What it can see** (`trial`: made-up reports on the real forecasts, 1,000 tries a row, §78's luck: 0.6 on the log scale, winters swinging by 0.15, the older reports straying from the stand-in as far as our number does)
+
+| What was put in | Alta: tells more / not shown / wrong way | Jackson |
+|---|---|---|
+| nothing | 0.2% / 99% / 0.6% | 0.9% / 98% / 0.9% |
+| nothing, winters swing by 0.2 | 0.7% / 99% / 0.8% | 1.0% / 98% / 0.9% |
+| only a lean with temperature, 6% a degree | 0.4% / 99% / 0.5% | 1.1% / 98% / 0.8% |
+| nothing, and the older reports follow the stand-in at one level | 0.1% / 97% / 3% | 0.1% / 95% / 5% |
+| only the stand-in off, by 1.35 | 14% / 86% / 0 | 13% / 87% / 0 |
+| storms leaned up bring 0.67 times those leaned down | 0 / 21% / 79% | 0 / 21% / 79% |
+| 0.80 | 0 / 68% / 33% | 0 / 69% / 31% |
+| 1.15 | 10% / 90% / 0 | 15% / 86% / 0 |
+| 1.25 | 28% / 72% / 0 | 35% / 65% / 0 |
+| 1.35 | 54% / 46% / 0 | 56% / 44% / 0 |
+| 1.50 | 80% / 20% / 0 | 79% / 22% / 0 |
+| 1.75 | 94% / 6% / 0 | 93% / 7% / 0 |
+
+- **It finds a big lean, not a small one:** 8 times in 10 when storms leaned up bring half again as much as those leaned down, such as 1.2 and 0.8 of our number. A lean of a quarter is found one time in three. "Not shown" is said with that beside it.
+- **"Worth moving the number"** came up in none of the few finds with nothing there, in 6 of 27 at Jackson when only the stand-in was off, in about 1 find of 10 at 1.25, 3 to 5 of 10 at 1.50, 7 to 8 of 10 at 1.75. As in §78, the made-up reports sit a little under our number at their middle, which makes raising it harder.
+
+**Changed after review, before any report was opened** (Dec 28; a reviewer on another model)
+- *One size for every winter.* The first draft read "hours for its size" against our number in the recent winters and the stand-in in the older ones. Many hours for *our* size picks storms where the American model is wetter than we are, which put the stand-in's level for storms leaned up at 0.77 of that for storms leaned down at Alta (now 1.08). With nothing to find, reports that followed the stand-in evenly would then have read "Tells more" 14 times in 100.
+- *The range takes in the luck of those levels,* and a row was added in which the older reports ignore them.
+- The words for each place, the multiplier above 1 and what "Points the wrong way" leads to were spelled out. The live check uses the one multiplier fitted on all the winters, as §78 now does. The tests now catch a swapped bearing, a wrong place, a wrong level's temperature and a line that is off.
+
+**Weak spots**
+- A half-degree model doesn't see Little Cottonwood or the Tetons. What it calls deep, moist wind is what is over the whole range.
+- Three equal votes are a crude stand-in for a forecaster, who would also weigh the run-to-run trend, the finer models and the experts. "Not shown" here is about these three checks, not about every read.
+- The two places share storms, winters and the model, so they aren't two separate proofs.
+- §78's own weak spots: five members of one model, a stand-in in the older winters, four to six days of model error in the setup itself.
+**Built in** `research/setup_lean.py`, on §78's `miss_patterns.py`: `counts` and `trial` open no snow report (gauge water is read for the chart's own factors, §41); `score` refuses without `--reviewed`. Tests: `pipeline/test_setup_lean.py`, invented storms. The new fields are on `research-data`, `past-storms/sky.npz` (`pull` and `pack` make it again in about 15 minutes). **Order of work:** rules and code reviewed on a different model; one run; the reading in `research/backtest.md`, checked.
 
 ## 78. Which other kinds of storm does our number miss the same way at Alta and Jackson? (rules fixed Dec 27 2026, before any of these storms was sorted this way beside a report)
 **Why (Aybars, Dec 27):** "number one, fixing that known to miss pattern on the snow totals for both Alta and Jackson, but analyzing if there's any patterns like that we've missed for Colorado resorts as well". Colorado has its own section; the same question is asked here of Alta and Jackson. The known pattern is temperature: too little snow called in cold storms, too much in warm ones. §75 works on its warm end at Alta. This section looks for the others, and asks whether Jackson's number, at 0.82 of what falls, is too low.
