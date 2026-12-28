@@ -27,6 +27,8 @@ Drawing was never the wait on this computer: 1.5 to 2.3 ms a picture. Getting to
 | One picture, same view | 2.2 ms | 2.9 ms |
 
 Phone-sized page on the same computer: 4.7 s to 1.5 s, and 7.3 s to 1.7 s with the main thread slowed 2 times (that slowing does not reach workers). Longest freeze 0.83 s to 0.05 s. 
-Real iPhone (iOS 18.7, inside the Claude app, Dec 27 2026, one run each): Tower Three 9.4 to 11.6 s today, 4.4 s new. Longest freeze 0.22 to 0.24 s today, 0.41 s new. The test then crashed after today's way had finished Corbet's, about when the page was to load again for the new way. Cause not proven: that test loaded the whole map anew for each step. The next test switches ways in one page load.
+Real iPhone (iOS 18.7, inside the Claude app, Dec 27 2026), all in one page load, no crash. Tower Three 6.8 s today, 3.3 s new; Corbet's 5.5 and 2.8 s (each the average of 2). Six views in a row 18.0 and 14.4 s. Longest freeze mostly 0.15 to 0.25 s today, 0.1 s new; right after opening the new way had 0.4 s in 2 of 4 loads.
+Going back to Tower Three: 0.1 s today, 1.5 s new. Not a slowdown: at phone size on the computer, today's way stays with a leftover square (1_3 instead of 2_3), the new way brings the right one.
+An earlier test loaded the page anew for each step and crashed right after today's way had finished. In the next one the page started over during today's way (a crash or a reload by hand, not known). None seen in the new way.
 Memory at phone size on the computer: page 0.80 GB at most today, 0.85 GB new; graphics 1.38 and 1.35 GB. It does not grow over 20 views.
 Tested without errors: quick switches between all seven maps, snow depth, photo, lost graphics chip, workers failing.
