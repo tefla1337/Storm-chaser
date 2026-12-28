@@ -26,6 +26,8 @@ What is computed (all at 700 hPa, from the raw ~25 km grid, 51 members incl. con
   z700   ensemble-median 700 hPa height, compared with the site's target and the model's own grid
          height (flow.json): under the model's ground the wind and temperature are hidden; above the
          ground but below the summit they are labeled regional flow (audit F-01, Dec 13 2026).
+  control, mean  GEFS only: the unperturbed member's own wind and the members' winds averaged as vectors, each
+         [direction, kt], for the east-wind line on trend.md (east_wind.py; from Dec 28 2026).
 
 Models: IFS ENS and AIFS ENS go in the tables; models with "table": false in flow.json (GEFS,
 AI GEFS, WeatherNext 2) are reduced the same way and stored in runs/ only, for trend, agreement
@@ -54,6 +56,9 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from zoneinfo import ZoneInfo
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import east_wind  # noqa: E402
 
 API = "https://ensemble-api.open-meteo.com"
 UA = "storm-chaser flow table (github.com/tefla1337/Storm-chaser); twice daily, 8 sites"
@@ -203,6 +208,9 @@ def reduce_site(data, model_id, init, wet_mm, suffix, wet_day_mm=1.0, cover=0.9)
             "n": len(s),
             "z700": round(pct(z, 0.5)) if z else None,
         })
+        if model_id == east_wind.MODEL:
+            own = [(h.get(f"wind_{x}_700hPa{suffix}") or [None] * (i + 1))[i] for x in ("direction", "speed")]      # the unperturbed member: its key has no "_memberNN"
+            steps[-1] |= {"control": None if None in own else own, "mean": east_wind.mean(d, s)}
     return {"grid": [data.get("latitude"), data.get("longitude")], "steps": steps,
             "days": reduce_days(h, pcp, i0, wet_day_mm, cover) if pcp else {}}
 
@@ -524,6 +532,8 @@ def render_trend(cfg, hist, stale=()):
              "later day: use this column to see which days the families disagree on. Raw grid amounts are far too "
              "low, and GEFS sits on a coarser 0.5° grid, so it may read drier than IFS in mountain flow: trust "
              "the days flagged more than the direction, and check the direction on the plume image.", ""]
+    if east_wind.MODEL in labels:
+        lines += [east_wind.line(latest.get(east_wind.MODEL), compass), ""]
     for site in cfg["sites"]:
         code = site["code"]
         days = sorted({d for r in latest.values() for d, v in r["sites"].get(code, {}).get("days", {}).items()
