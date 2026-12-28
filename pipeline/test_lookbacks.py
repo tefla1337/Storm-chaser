@@ -31,6 +31,11 @@ wide = [r | {"where": w} for w in ("Alta", "Jackson", "Colorado") for r in three
 check(lb.often(wide) == {} and lb.often([r | {"miss": m} if r["miss"] else r for m in ("none", "other") for r in three]) == {}, "one system over three places is one storm; none and other are no miss to test")
 say = lb.text(one, "2027-01-07")
 check(say.startswith("OPEN setup, Alta, reports 2027-01-07 to 2027-01-08.") and "DUE setup, Colorado" in say and lb.text([], "2027-01-01").startswith("No look back is due.\nColumns: row,kind,"), "what is open, what is due, and nothing due is said")
+trip = {**row("before", "Alta", "2027-01-05", "2027-01-08", way="Big, not good"), "kind": "trip"}
+check(lb.due([trip], "2027-01-08") == [] and lb.due([trip], "2027-01-09") == [trip], "a trip is due the morning after its last ski day, not on it")
+check(len(lb.storms([one[0], trip])) == 2 and "OPEN trip, Alta, ski days 2027-01-05 to 2027-01-08." in lb.text([{**trip, "chance": ""}], "2027-01-06") and "chance none" in lb.text([{**trip, "chance": ""}], "2027-01-06"), "a trip and the storm it is for are two, each with its own look back")
+both = [r | {"kind": k} for k in ("setup", "trip") for r in three[:4]]
+check(lb.often(both) == {}, "one storm told both ways counts once toward the three")
 near = [r for d, x in (("05", "05"), ("06", "06"), ("07", "07")) for r in (row("before", "Alta", f"2027-01-{d}", f"2027-01-{x}"), row("after", "Alta", f"2027-01-{d}", f"2027-01-{x}", miss="cold"))]
 check(list(lb.often(near)) == ["cold"], "three storms one after another are three, though their mornings touch")
 slid = [row("before", "Alta", "2027-01-05", "2027-01-06"), row("before", "Alta", "2027-01-06", "2027-01-07"), row("before", "Alta", "2027-01-08", "2027-01-09")]
