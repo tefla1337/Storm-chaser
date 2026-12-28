@@ -5303,6 +5303,44 @@ Six winters, 2020-21 to 2025-26: totals of 2 or 3 mornings, first due 3 to 8 day
 
 Table: `research-data`, `our-start/regrade.md`. Scripts: `research/regrade.py`, `pipeline/test_regrade.py`.
 
+## Does reading a storm's temperature right mend the warm storms at Alta? (PLAN §75; Dec 28 2026)
+
+**For Aybars: yes, about half of the extra, and it needs your yes.** In warm Alta storms our starting number has been 1.22 times what fell on past storms. With the storm's temperature read right it is 1.11, and the average miss goes from 5.8" to 5.5". From January to April 10, the months it matters for now, it goes from 1.16 to 1.04. Colder storms stay as they are.
+**What was wrong.** The rule says a warm storm keeps the older, lower start, because the 15-day chart reads high in them. But the temperature was worked back from the chart's own snow ratio, which depends on the wind too. Near the line, in anything but strong wind, that came out about 1 C colder than the model had it. So nearly half of the warm totals passed for cold ones and got the chart's number. The mend saves the model's own temperature with each run and uses it. This is the rule as it was meant, not a new one.
+
+Six winters, 2020-21 to 2025-26, §51's totals of 2 or 3 mornings where the two raw forecasts average 6"+. Rules and code were reviewed twice and fixed before the one run (ceab50f). `m14` is the rule as it stands, `own` the mend.
+
+**1. Put to Aybars.** By §51's words "No clear difference" over all storms: average miss -0.04" (-0.10 to +0.02), closer in 3 of 6 winters. It could hardly say more, since only 258 of 3,962 totals change.
+
+| The 258 totals it changes, 36 storms | Average miss | Forecast over what fell | Reports above it (half is right) |
+|---|---|---|---|
+| `m14` | 5.31" | 1.21 | 30% |
+| `own` | 4.75" | 1.01 | 44% |
+
+| Warm storms at Alta (-7 C or warmer 400 m above the stake) | Totals / storms | Average miss, `m14` to `own` | Forecast over what fell | Reports above it |
+|---|---|---|---|---|
+| All | 555 / 41 | 5.77" to 5.47" | 1.22 to 1.11 | 32% to 39% |
+| January 1 to April 10 | 346 / 26 | 4.92" to 4.74" | 1.16 to 1.04 | 35% to 45% |
+| November and December | 209 / 16 | 7.17" to 6.69" | 1.34 to 1.25 | 27% to 29% |
+
+- **How sure.** On warm storms the miss is 0.29" smaller, -0.70 to +0.11, closer in 3 of 6 winters: a lean, not proof, on 33 storms. The case for it is that the rule was carried out wrong, and that the totals it moves come out better, not worse.
+- **What it costs.** A storm changes sides of the line between runs a day apart more often, 5.0% of the time against 3.0%. When it does, our number moves less: 3.2" at the median, not 4.1".
+- **The rest of storms** is untouched (0.93 of what fell, 49% of reports above). Odds of 12"+ in warm storms: said 44% before, 39% now, came 34%.
+
+**2. A gradual line in place of a sharp one: no,** on forecasts alone (it steadied our number by 4% where 20% was asked).
+
+**3. "Older warm storms came in nearer today's start."** On 15 older winters (281 calls, 69 storms) the older start missed warm storms by 6.85", the chart's by 7.71"; closer in 10 of 15 winters. So using the lower start in warm storms isn't only a feature of the six recent winters. Beside it, no reading: it is all January to April 10 (6.79" against 7.99", 11 of 15 winters). In November and December the chart's was nearer (7.15" against 6.41"), on 13 storms.
+
+**What stays wrong**
+- **November and December.** Warm storms there still get 1.25 times what falls, and this can't mend it: the older start was as high. The two sets of winters disagree (0.73 of what fell on the older ones), so nothing is proposed on 16 and 13 storms. The chart's start begins with storms due January 4, so nothing here bears on it before next November.
+- **The line and the lower start were found on these six winters,** which flatters both versions. The first unread ones are this winter's, read Apr 30 (`TODO.md`), both ways: as it ran, and read back.
+- The past temperature is a stand-in, off by 0.6 to 0.9 C itself. On the newest full run the read-back went from 0.4 C too mild to 1.2 too cold on totals of 5"+, mostly 0.5 to 1 too cold.
+- Jackson's number has no temperature in it and doesn't change.
+
+**On the newest full run** (00z Dec 27 2026, a test copy): of 25 totals of two and three mornings two would come out on the other side, both around New Year's Day: the reports of January 1 and 2 (8" by the chart) are a warm storm at -6.9 C, where the read-back said -7.4. Neither is touched live, since this start only begins with totals first due January 4, and from there on all of that run's storms are cold enough to stay on the chart both ways.
+
+Pages: `research-data`, `our-start/warm-line.md` and `our-start/regrade.md`. Scripts: `research/warm_line.py`, `research/regrade.py`.
+
 ## The app's word for a ski day, once new snow counts (read Dec 26 2026; rules in `PLAN.md` §54)
 
 **Verdict: a matter of taste.** The new words order past days better than the old ones, but among days with an account the gain is 6 points with a range that just touches zero, so by the rules the record can't tell the two apart there. Everything else asked for held. It went to Aybars as his choice, not as a proven gain, and he took it (Dec 26).
