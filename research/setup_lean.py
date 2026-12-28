@@ -141,10 +141,16 @@ def measures(x, sky, place, first):
         return None
     a, over = np.radians(FACES[place]), lambda z: float((p * z).sum() / p.sum())
     up = -(u * np.sin(a) + v * np.cos(a)) >= INTO
-    speed, lat = np.hypot(sky["u"][..., i], sky["v"][..., i]), past.PTS[place][0]
-    south, north = ((JET < lat) & (JET >= lat - REACH)), ((JET > lat) & (JET <= lat + REACH))
     return {"hours": float(6 * (up & (at(sky["r7"][:, :, i]) >= LOW_WET) & (at(sky["r5"][:, :, i]) >= HIGH_WET)).sum(1).mean()),
-            "still": over(at(lifted(x["t"][:, :, i]) - sky["t5"][:, :, i])), "jet": over(at(speed[..., south].mean(-1) - speed[..., north].mean(-1)))}
+            "still": over(at(lifted(x["t"][:, :, i]) - sky["t5"][:, :, i])), "jet": over(at(sky["jet"][:, :, i]))}
+
+
+def sides(u, v):
+    """(member, hour, place): 250 mb wind speed over the REACH degrees to the south less those to the north, down the place's meridian."""
+    speed, out = np.hypot(u, v), []
+    for i, (lat, _) in enumerate(past.PTS.values()):
+        out.append(speed[:, :, (JET < lat) & (JET >= lat - REACH), i].mean(-1) - speed[:, :, (JET > lat) & (JET <= lat + REACH), i].mean(-1))
+    return np.stack(out, -1)
 
 
 def for_its_size(hours, size):
@@ -188,17 +194,25 @@ def rows(data, place, ours):
         return mp.table(data, place, ours)
 
 
+READ = ("t5", "r7", "r5", "jet")
+
+
 def load(sky):
+    """{run date: what `measures` reads}, from pull's folder or pack's file."""
     if sky.suffix == ".npz":
         z = np.load(sky)
-        v = {k: z[k].astype("f4") / 10 for k in SKY}
-        return {dt.date.fromordinal(int(d)): {k: v[k][i] for k in SKY} for i, d in enumerate(z["day"])}
-    return {dt.date.fromisoformat(f.stem): dict(np.load(f)) for f in sorted(sky.glob("20??-??-??.npz"))}
+        v = {k: z[k].astype("f4") / 100 for k in READ}
+        return {dt.date.fromordinal(int(d)): {k: v[k][i] for k in READ} for i, d in enumerate(z["day"])}
+    out = {}
+    for f in sorted(sky.glob("20??-??-??.npz")):
+        z = np.load(f)
+        out[dt.date.fromisoformat(f.stem)] = {k: z[k] for k in READ[:3]} | {"jet": sides(z["u"], z["v"])}
+    return out
 
 
 def pack(sky, out):
     x = load(sky)
-    np.savez_compressed(out, day=np.array([d.toordinal() for d in x]), **{k: np.stack([np.rint(v[k] * 10) for v in x.values()]).astype("i2") for k in SKY})
+    np.savez_compressed(out, day=np.array([d.toordinal() for d in x]), **{k: np.stack([np.rint(v[k] * 100) for v in x.values()]).astype("i2") for k in READ})
     print(len(x), "runs")
 
 

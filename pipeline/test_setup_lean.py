@@ -34,7 +34,9 @@ W = 10 / 2 ** .5
 def storm(u, v, t=-10., rh=(95., 90.), south=40., north=10., t5=None):
     x = {"p": np.full((5, len(wet), 5), 2.54), "t": np.full((5, air, 5), t), "u": np.full((5, air, 5), u), "v": np.full((5, air, 5), v)}
     speed = np.where(s.JET < 41, south, north)[None, None, :, None] * np.ones((5, air, len(s.JET), 5))
-    return x, {"t5": np.full((5, air, 5), s.lifted(t) if t5 is None else t5), "r7": np.full((5, air, 5), rh[0]), "r5": np.full((5, air, 5), rh[1]), "u": speed, "v": 0 * speed}
+    global wind
+    wind = {"u": speed, "v": 0 * speed}
+    return x, {"t5": np.full((5, air, 5), s.lifted(t) if t5 is None else t5), "r7": np.full((5, air, 5), rh[0]), "r5": np.full((5, air, 5), rh[1]), "jet": s.sides(speed, 0 * speed)}
 
 
 f = s.measures(*storm(W, -W), "CLN", 4)
@@ -42,6 +44,9 @@ check(f["hours"] == 48 and abs(f["still"]) < 1e-6 and 25 < f["jet"] <= 30, "two 
 check(s.measures(*storm(-W, W), "CLN", 4)["hours"] == 0 and s.measures(*storm(W, -W, rh=(95, 60)), "CLN", 4)["hours"] == 0 and s.measures(*storm(W, -W, rh=(80, 90)), "CLN", 4)["hours"] == 0, "wind off the back of the mountain, a dry top or a dry bottom: none")
 check(s.measures(*storm(3, 0), "JHRV", 4)["hours"] == 0 and s.measures(*storm(6, 0), "JHRV", 4)["hours"] == 48, "3 m/s of west wind into the Tetons is too little, 6 is enough")
 check(s.measures(*storm(W, -W, south=10, north=40), "CLN", 4)["jet"] < -25, "a jet to the north counts the other way")
+u = np.zeros((1, 1, len(s.JET), 5))
+u[0, 0, s.JET == 38], u[0, 0, s.JET == 47] = 80, 40
+check(s.sides(u, 0 * u)[0, 0, 0] == 80 / 8 - 40 / 8 and s.sides(u, 0 * u)[0, 0, 1] == 80 / 8 - 40 / 8 and s.sides(u, 0 * u)[0, 0, 2] == 80 / 8 - 40 / 8, "eight latitudes either side, each place's own")
 check(abs(s.measures(*storm(W, -W, t5=float(s.lifted(-10.)) + 4), "CLN", 4)["still"] + 4) < 1e-6, "air 4 C warmer aloft than cloud raised to it holds the cloud down")
 x, sky = storm(W, -W)
 x["p"][:] = 0
@@ -88,10 +93,10 @@ check(all(w in text for w in ("## Alta", "leans up", "- hours:", "- still:", "- 
 with tempfile.TemporaryDirectory() as d:
     d = pathlib.Path(d)
     for j in range(3):
-        np.savez_compressed(d / f"2010-01-0{j + 1}.npz", **{q: v + j for q, v in storm(W, -W)[1].items()})
+        np.savez_compressed(d / f"2010-01-0{j + 1}.npz", **{q: v + j for q, v in (storm(W, -W)[1] | wind).items() if q != "jet"})
     s.pack(d, d / "sky.npz")
     a, b = s.load(d), s.load(d / "sky.npz")
-    check(list(a) == list(b) == [D(2010, 1, j) for j in (1, 2, 3)] and max(np.abs(a[q][v] - b[q][v]).max() for q in a for v in s.SKY) < .051, "packed and read back to a tenth")
+    check(list(a) == list(b) == [D(2010, 1, j) for j in (1, 2, 3)] and max(np.abs(a[q][v] - b[q][v]).max() for q in a for v in s.READ) < .0051, "packed and read back to a hundredth")
 p = subprocess.run([sys.executable, s.__file__, "score", "/nowhere", "/nowhere", "/nowhere/out.md"], capture_output=True, text=True)
 check(p.returncode == 1 and "reviewed" in p.stderr and "Traceback" not in p.stderr, "score refuses before the review, without opening anything")
 print("setup_lean: all passed")
