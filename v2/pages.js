@@ -721,8 +721,12 @@ function mountain(c) {
     resort(r, c);
     snowMap(r);
   });
-  return `<section class="mhead"><div class="ground"><img src="assets/view-${MTN[c].pic}.webp" srcset="assets/view-${MTN[c].pic}-s.webp 1200w, assets/view-${MTN[c].pic}.webp 2400w" sizes="max(100vw, 720px)" alt="" width="2400" height="1000" style="object-position:${MTN[c].x}% 6%"><p class="in2">${ATLAS.doors(c)}</p></div><div class="in"><div><h1>${c === "SMASS" ? "Aspen Highlands" : esc(both(s))}</h1><p>${depth(f)}${f.open ? `, ${g(f.open)}% open` : ""}. ${last?.in ? `${g(last.in)}" new on ${wd(last.d)}'s report.` : `Nothing new on ${wd(last.d)}'s report.`}</p></div>${ahead1.length ? `<div class="call"><small>Our number, by morning reports</small>${ahead1.map((k) => `<p><b>${g(stillToCome(k) ?? k.ml)}"</b><span>${stillToCome(k) == null ? "" : "more, "}${esc(k.dates.replace(/ morning reports?$/, ""))}</span></p>`).join("")}</div>` : ""}</div></section>
-  <section class="band tight"><nav class="subnav" aria-label="Mountains">${SITES.map((x) => `<a href="#${MTN[x].slug}"${x === c ? ' aria-current="page"' : ""}><b>${x === "CLN" ? "Alta" : esc(D.sites[x].name)}</b></a>`).join("")}</nav>
+  /* the top: a picture with our snowfall on it where there is one (peak.js), else the photo */
+  const ground = `${depth(f)}${f.open ? `, ${g(f.open)}% open` : ""}. ${last?.in ? `${g(last.in)}" new on ${wd(last.d)}'s report.` : `Nothing new on ${wd(last.d)}'s report.`}`,
+    photo = `<section class="mhead"><div class="ground"><img src="assets/view-${MTN[c].pic}.webp" srcset="assets/view-${MTN[c].pic}-s.webp 1200w, assets/view-${MTN[c].pic}.webp 2400w" sizes="max(100vw, 720px)" alt="" width="2400" height="1000" style="object-position:${MTN[c].x}% 6%"><p class="in2">${ATLAS.doors(c)}</p></div><div class="in"><div><h1>${c === "SMASS" ? "Aspen Highlands" : esc(both(s))}</h1><p>${ground}</p></div>${ahead1.length ? `<div class="call"><small>Our number, by morning reports</small>${ahead1.map((k) => `<p><b>${g(stillToCome(k) ?? k.ml)}"</b><span>${stillToCome(k) == null ? "" : "more, "}${esc(k.dates.replace(/ morning reports?$/, ""))}</span></p>`).join("")}</div>` : ""}</div></section>`,
+    head = window.PEAK?.top(c, photo, ground) || photo;
+  return `${head}
+  <section class="band tight">${head === photo ? "" : `<p class="x-doors">${ATLAS.doors(c)}</p>`}<nav class="subnav" aria-label="Mountains">${SITES.map((x) => `<a href="#${MTN[x].slug}"${x === c ? ' aria-current="page"' : ""}><b>${x === "CLN" ? "Alta" : esc(D.sites[x].name)}</b></a>`).join("")}</nav>
   <h2>Our numbers</h2>${c === "SMASS" ? `<p class="sub">Our number is made for and graded at Snowmass's stake, next door, because its report is steadier. It's a fair stand-in: on the 64 mornings since December 2020 when both reported 6" or more, Highlands averaged 8.9" and Snowmass 9.1".</p>` : ""}${own.length ? `<div class="rows">${own.map((k) => row(c, k, max, own)).join("")}</div><p class="small" style="margin-top:12px">Orange line: most likely. Solid bar: likely. Faint bar: possible.</p>${ATLAS.height(c, ahead1.map((k) => [stillToCome(k) ?? k.ml, k.dates.replace(/ morning reports?$/, "")]))}` : `<p>We have no number of our own for ${esc(s.name)} right now. The models are below.</p>`}</section>
   ${ATLAS.teaser(c)}
   <section class="band panel"><h2>Which days are good to be out</h2>${week([c])}${weekNote()}</section>
@@ -1319,10 +1323,12 @@ function route() {
           : { mountains: [mountains, "mountains", "Mountains"], back: [lookBack, "back", "Look back"], explore: [exploreHome, "explore", "Explore"], thinking: [thinking, "", "What changed"], short: [shortHome, "home", ""], trip: [tripPage, "home", "The trip"], go: [go, "", "This morning"], ...window.STORY?.pages }[p] || [home, "home", ""];
   document.documentElement.classList.toggle("on-map", onMap);
   window.STORY?.leave();
+  window.PEAK?.leave();
   if (!(p === "go" && goDrawn)) $("#main").innerHTML = (p === "go" || onMap ? "" : goBar() + oldNote()) + html();
   goDrawn = false;
   try {
     window.STORY?.arrive(p);
+    window.PEAK?.arrive();
   } catch (e) {
     setTimeout(() => {
       throw e; // the page still reads without its moving map, and the check that opens every page (app_open.py) still hears of it
