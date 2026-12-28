@@ -9,16 +9,21 @@ name: Forecast web app
 # On a pull request it builds everything from live data and publishes nothing.
 # A model source that fails leaves its last good maps up, or is named at the foot of the page. If our own files can't be
 # read, nothing is published. After 8 h without an update the page says so at the top.
+# The new app (v2/) goes into the same site: NEW_APP, below, says whether it is beside today's app (v2.html) or in front of it (index.html, with today's at old.html).
+# Launching it is changing that one word to front, and going back is changing it to beside. If it can't be made or drawn, today's app goes out in its place and the job ends red.
 on:
   workflow_run:
     workflows: ["700 hPa flow table (lane B)"]
     types: [completed]
   push:
     branches: [main]
-    paths: ["live/**", "app/**", "pipeline/app_*.py", "pipeline/app_bands.json", ".github/workflows/app.yml"]
+    paths: ["live/**", "app/**", "v2/**", "pipeline/app_*.py", "pipeline/app_bands.json", ".github/workflows/app.yml"]
   pull_request:
-    paths: ["app/**", "pipeline/app_*.py", "pipeline/app_bands.json", ".github/workflows/app.yml"]
+    paths: ["app/**", "v2/**", "pipeline/app_*.py", "pipeline/app_bands.json", ".github/workflows/app.yml"]
   workflow_dispatch:
+
+env:
+  NEW_APP: beside     # beside or front
 
 permissions:
   contents: write
@@ -113,18 +118,57 @@ jobs:
         timeout-minutes: 5
         run: python3 main/pipeline/app_open.py site
 
+      # The new app over the same data: its pages, the storm track by the hour, the 3D map's page, the season so far and the ski day plans (branch `plans`, app_plans.yml).
+      # A part that fails keeps what it had, and the pages still go in.
+      - name: The new app
+        id: v2
+        continue-on-error: ${{ github.event_name != 'pull_request' }}
+        timeout-minutes: 3
+        run: |
+          cd main
+          timeout 45 git fetch -q --depth 1 --filter=blob:none origin obs && timeout 45 git show FETCH_HEAD:scores/scored_snow.csv > ../scored_snow.csv || { echo "::warning::no scores: the season's NBM column stays empty"; rm -f ../scored_snow.csv; }
+          if timeout 45 git fetch -q --depth 1 origin plans; then mkdir ../plans && git archive FETCH_HEAD | tar -x -C ../plans; else echo "::warning::no ski day plans yet"; fi
+          python3 pipeline/app_v2.py ../site $([ "$NEW_APP" = front ] && echo --front) $([ -d ../plans ] && echo --plans ../plans) $([ -f ../scored_snow.csv ] && echo --scores ../scored_snow.csv)
+
+      # Today's app passed "Open every tab" above, so it can stand in for the new one.
+      - name: Open every page of the new app
+        id: v2open
+        continue-on-error: ${{ github.event_name != 'pull_request' }}
+        timeout-minutes: 4
+        run: |
+          page=v2.html; if [ "$NEW_APP" = front ]; then page=index.html; fi
+          grep -q v2-pages.js "site/$page" || { echo "::error::the new app was never laid into $page"; exit 1; }
+          python3 main/pipeline/app_open.py site "$page"
+
+      - name: Put today's app back in front if the new one can't be opened
+        if: github.event_name != 'pull_request' && steps.v2open.outcome == 'failure'
+        run: |
+          cp main/app/index.html main/app/sw.js site/
+          rm -f site/v2.html site/old.html
+
       # On pull requests only: a phone copy that stopped working must not hold back a forecast.
       - name: Open every tab with no signal
         if: github.event_name == 'pull_request'
         timeout-minutes: 5
-        run: python3 main/pipeline/app_open.py site --no-signal
+        run: |
+          cp -al site front && cp --remove-destination main/app/index.html main/app/sw.js front/ && rm -f front/v2.html front/old.html
+          python3 main/pipeline/app_v2.py front --front
+          python3 main/pipeline/app_open.py front --no-signal & new=$!
+          mkdir today && cp -al site/. today/ && cp --remove-destination main/app/index.html main/app/sw.js today/
+          python3 main/pipeline/app_open.py today --no-signal
+          wait $new
 
       # On pull requests a map that doesn't draw fails the check here. When publishing, the job `check-maps` does the same after the page is on its way:
       # it takes over two minutes, and one bad map must not hold back a forecast.
       - name: Draw every map
         if: github.event_name == 'pull_request'
         timeout-minutes: 5
-        run: python3 main/pipeline/app_open.py site --maps
+        run: python3 main/pipeline/app_open.py site "$([ -f site/old.html ] && echo old.html || echo index.html)" --maps
+
+      - name: Draw every map of the new app
+        if: github.event_name == 'pull_request'
+        timeout-minutes: 5
+        run: python3 main/pipeline/app_open.py site "$([ "$NEW_APP" = front ] && echo index.html || echo v2.html)" --maps
 
       - name: Publish the site branch (single commit)
         if: github.event_name != 'pull_request'
@@ -156,13 +200,15 @@ jobs:
           path: site
 
       - name: Say so if the maps failed
-        if: steps.maps.outcome == 'failure' || steps.storm.outcome == 'failure' || steps.runs.outcome == 'failure' || steps.bands.outcome == 'failure' || steps.far.outcome == 'failure'
+        if: steps.maps.outcome == 'failure' || steps.storm.outcome == 'failure' || steps.runs.outcome == 'failure' || steps.bands.outcome == 'failure' || steps.far.outcome == 'failure' || steps.v2.outcome == 'failure' || steps.v2open.outcome == 'failure'
         run: |
           if [ "${{ steps.maps.outcome }}" = failure ]; then echo "::error::a map could not be updated; the page still shows the last good one with its run time"; fi
           if [ "${{ steps.storm.outcome }}" = failure ]; then echo "::error::the storm maps could not be copied in; the page has no links to them this hour"; fi
           if [ "${{ steps.runs.outcome }}" = failure ]; then echo "::error::the open and groomed runs could not be updated; the storm maps show older ones with their day"; fi
           if [ "${{ steps.bands.outcome }}" = failure ]; then echo "::error::the snow bands could not be updated; the storm maps keep the last ones with their age"; fi
           if [ "${{ steps.far.outcome }}" = failure ]; then echo "::error::the word past the end of NBM could not be updated everywhere; Colorado's keeps the last run both ensembles have, for two days"; fi
+          if [ "${{ steps.v2.outcome }}" = failure ]; then echo "::error::a part of the new app could not be updated; its step above names it, and the page shows the last good one"; fi
+          if [ "${{ steps.v2open.outcome }}" = failure ]; then echo "::error::the new app doesn't open; today's app is up in its place, on the same forecast"; fi
           exit 1
 
   deploy:
@@ -186,7 +232,7 @@ jobs:
     needs: build
     if: ${{ !cancelled() && needs.build.outputs.pages == 'true' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     permissions:
       contents: read
     steps:
@@ -205,4 +251,12 @@ jobs:
 
       - name: Draw every map
         timeout-minutes: 5
-        run: python3 main/pipeline/app_open.py site --maps || { echo "::error::a map on the published page doesn't draw"; exit 1; }
+        run: python3 main/pipeline/app_open.py site "$([ -f site/old.html ] && echo old.html || echo index.html)" --maps || { echo "::error::a map on the published page doesn't draw"; exit 1; }
+
+      - name: Draw every map of the new app
+        if: ${{ !cancelled() }}
+        timeout-minutes: 5
+        run: |
+          page=v2.html; [ "$NEW_APP" = front ] && page=index.html
+          grep -q v2-pages.js "site/$page" || { echo "the new app isn't on this page"; exit 0; }
+          python3 main/pipeline/app_open.py site "$page" --maps || { echo "::error::a map of the new app doesn't draw"; exit 1; }

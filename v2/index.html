@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Storm Chaser v2</title>
+<meta name="claude:search" content="An experimental ski-storm forecast app for Colorado, Alta and Jackson Hole. It opens on the headline, the open decisions and a weather map, then every mountain across the next 15 mornings, then each storm. Also a page for each mountain with a 3D map of it (where to ski that day, and the bare ground to scout), a workbench of maps and model charts with two runs to wipe between, and a look back at what we said against what fell.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/icon.png">
+<link rel="apple-touch-icon" href="assets/icon.png">
+<meta name="apple-mobile-web-app-title" content="Storm Chaser">
+<script>
+/* Still loading after 9 seconds: open the copy sw.js keeps, if this phone has the worker. */
+setTimeout(() => document.getElementById("loading") && /\/(index\.html)?$/.test(location.pathname) && !location.search && !document.documentElement.dataset.set && navigator.serviceWorker?.controller && location.replace("?saved" + location.hash), 9000);
+</script>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="v2.css">
+</head>
+<body>
+<header>
+  <div class="bar">
+    <a class="name" href="#home">Storm Chaser</a>
+    <nav id="nav" aria-label="Main">
+    <a href="#home"><svg viewBox="0 0 24 24"><path d="M2 19l6.5-11 4 6 2.5-4L22 19z"/></svg>Ahead</a>
+    <a href="#mountains"><svg viewBox="0 0 24 24"><path d="M9 21V3M9 4h9v5H9M4 21h16"/></svg>Mountains</a>
+    <a href="#explore"><svg viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg>Explore</a>
+    <a href="#back"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 3-6.2M4 4v5h5M12 8v5l3 2"/></svg>Look back</a>
+  </nav>
+    <a id="asks" href="#questions" data-questions hidden></a>
+    <span id="asof"></span>
+  </div>
+</header>
+<p id="stale" role="status" hidden></p>
+<main id="main"><p class="loading" id="loading">Loading the forecast</p></main>
+<footer id="foot"></footer>
+<div id="tip" role="tooltip" hidden></div>
+<script src="bands.js"></script>
+<script src="maps.js"></script>
+<script src="charts.js"></script>
+<script src="atlas.js"></script>
+<script src="live.js"></script>
+<script src="pages.js"></script>
+</body>
+</html>
