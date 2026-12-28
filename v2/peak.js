@@ -790,5 +790,5 @@ function play(box, c, P, L, info, drawing) {
     if (SLIM) d.more(); // small enough there to have ready before Play
   }, () => {});
 }
-return { top, arrive };
+return { pics: Object.values(PEAKS).map((x) => x.pic), top, arrive };
 })();
