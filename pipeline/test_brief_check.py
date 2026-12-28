@@ -1496,7 +1496,7 @@ def test_a_second_opinion_under_an_open_trip():
                             ("little is left.", "little is left. " + "More. " * 200, "words; two or three"), ("It has to turn", "One.\n\n  Two.\n\n  Three.\n\n  It has to turn", "5 paragraphs")):
         out = ask(head + said.replace(old, new))
         assert len(out) == 1 and out[0].startswith("MISS") and words in out[0], (new[:30], out)
-    assert "is 1 paragraphs" in ask(head + said.split("\n\n  It has")[0])[0] and [x[:4] for x in ask(head.replace("WATCH", "SKIP") + said)] == ["MISS"], "one paragraph is too few, and a SKIP keeps none"
+    assert "is 1 paragraphs" in ask(head + said.split("\n\n  It has")[0])[0], "one paragraph is too few"
     for looks in ("", row.replace("Alta", "Jackson"), row.replace("2027-01-09,2027-01-11", "2027-01-16,2027-01-18")):
         assert "is not the last `trip` row" in ask(head + said, looks)[0]
     assert ask(head + said.replace("big, not good", "yes, it's good"), row + row.replace("03 14:10", "04 04:30").replace("Big, not good", "Yes, it's good")) == [], "a second look's answer is the one that counts"
@@ -1505,7 +1505,23 @@ def test_a_second_opinion_under_an_open_trip():
     assert due(head, "", "2027-01-02") == [] and due(head, "", "2027-01-03") == due(head, "", "2027-01-08") == ["CHECK BY HAND"]
     plain = head.replace(" Decide Wednesday 1/6.", "")
     assert due(plain, "", "2027-01-03") == [] and due(plain, "", "2027-01-04") == ["CHECK BY HAND"] and due(plain, "", "2027-01-09") == []
-    assert due(plain.replace("WATCH", "SKIP"), "", "2027-01-04") == due(plain.replace("Tier 2", "Tier 3"), "", "2027-01-04") == [] == due(head.replace("Jan 9–11", "Dec 30–31").replace("1/6", "12/28"), "", "2026-12-28")
+    assert due(plain.replace("WATCH", "SKIP"), "", "2027-01-04") == ["CHECK BY HAND"] and due(plain.replace("Tier 2", "Tier 3"), "", "2027-01-04") == [] == due(head.replace("Jan 9–11", "Dec 30–31").replace("1/6", "12/28"), "", "2026-12-28")
+
+
+def test_a_second_opinion_on_a_trip_called_off():
+    skip = '- **Jan 9–11 · Alta (Tier 2): SKIP.** ~5" at Alta. The trip is saved.'
+    said = "\n\n  **Second opinion: big, not good.** Cover the inches and little is left.\n\n  It has to turn cold by Saturday."
+    row = 'before,trip,2027-01-04 14:10,Alta,2027-01-09,2027-01-11,the cold comes in on time,"Big, not good",30,,,,,,m/pm,2027-01-06 20:00,\n'
+    was, off = (call_row(a="2027-01-09", b="2027-01-11", tier=2, call=c).replace("2026-12-25", d) for c, d in (("WATCH", "2027-01-03"), ("SKIP", "2027-01-04")))
+    ask = lambda bullet, looks=row, day="2027-01-04", log=was + off: [x for x in near(bullet + "\n", day, cases=True, looks=looks, log=log) if "second opinion" in x]  # noqa: E731
+    assert ask(skip + said) == ask(skip + said, day="2027-01-06") == [], "it stays while he still has to decide"
+    assert [x[:4] for x in ask(skip + said, day="2027-01-07")] == ["MISS"] and "past the day to decide" in ask(skip + said, day="2027-01-07")[0]
+    assert "is not the last `trip` row" in ask(skip + said, "")[0] and "a label, bold" in ask(skip + said.replace("little", "**little**"))[0]
+    assert ask(skip) == [], "written, and taken out since"
+    assert [x[:13] for x in ask(skip, "")] == ["CHECK BY HAND"] and "is he still considering it" in ask(skip, "")[0]
+    assert ask(skip, "", day="2027-01-03") == ask(skip.replace("The trip is saved.", "You've ruled it out."), "") == ask(skip.replace("Tier 2", "Tier 3"), "") == [], "six days ahead, one he ruled out, a day trip"
+    late = row.replace("2027-01-06 20:00", "2027-01-09 06:00")
+    assert ask(skip + said, late, day="2027-01-09") == [] and [x[:4] for x in ask(skip + said, late, day="2027-01-10")] == ["MISS"], "he decides on the first ski day itself"
 
 
 def test_the_model_trip_passes_its_own_check():
