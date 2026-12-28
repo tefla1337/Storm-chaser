@@ -553,7 +553,7 @@ function danger(d, list) {
     if (!a) continue;
     const now = a.level && Date.parse(a.start) <= noon && noon < Date.parse(a.until),
       x = now ? a : a.next?.d === d ? a.next : a.level ? a : null,
-      id = `${x ? `${x.level}|${x.word}` : `0|${a.why}`}|${x && x === a && !now ? "old" : ""}`;
+      id = `${x ? `${x.level}|${x.word}` : `0|${a.why}`}|${x && x === a && !now ? a.until : ""}`;
     (groups[id] ||= []).push([c, a]);
   }
   return `<ul class="danger">${Object.entries(groups)
@@ -566,7 +566,7 @@ function danger(d, list) {
         .map(([c, a]) => `<a href="${esc(a.link)}">${esc(D.sites[c].name)}</a>`)
         .join(
           ", ",
-        )}<small>${[+n ? "" : cap(word) + ".", why.length ? `Main problem: ${why.join(", ")}.` : "", old ? `This is the latest rating, ${Date.parse(v[0][1].until) < Date.now() ? "which ended" : "good until"} ${mt(v[0][1].until, { weekday: "long", hour: "numeric" })}; the next one isn't out.` : "", warn.length ? `The feed also shows an avalanche ${warn[0][1].warn} at ${warn.map(([c]) => D.sites[c].name).join(", ")}: read it.` : ""].filter(Boolean).join(" ")}</small></div></li>`;
+        )}<small>${[+n ? "" : cap(word) + ".", why.length ? `Main problem: ${why.join(", ")}.` : "", old ? `This is the latest rating, ${Date.parse(old) < Date.now() ? "which ended" : "good until"} ${mt(old, { weekday: "long", hour: "numeric" })}; the next one isn't out.` : "", warn.length ? `The feed also shows an avalanche ${warn[0][1].warn} at ${warn.map(([c]) => D.sites[c].name).join(", ")}: read it.` : ""].filter(Boolean).join(" ")}</small></div></li>`;
     })
     .join("")}</ul><p class="small">For the backcountry zone around each resort, not the resort's own runs. From avalanche.org.</p>`;
 }
