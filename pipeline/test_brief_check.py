@@ -1571,7 +1571,8 @@ def test_a_lows_track_names_no_mountain():
     for x in ("Over Nebraska and it wraps snow back into Steamboat and Winter Park, across Texas and they get much less.",      # as printed, Dec 27 and 28 2026
               "My read is that the northern half of that track wraps snow back into Winter Park and Steamboat.",
               "Most American ones take it across the Texas Panhandle, which leaves I-70 with little.",
-              "The catch is the low's track: too far south and I-70 gets little."):
+              "The catch is the low's track: too far south and I-70 gets little.", "A low over Nebraska means a big day at Winter Park.",
+              "If the low takes the northern route, Steamboat gets more.", "If the low passes north, Vail gets hammered."):
         lone("names no mountain", say(x))
     scan = (bc.HERE / "SCAN.md").read_text(encoding="utf-8")
     sample = re.search(r'\(how it talks, never its facts\): "(.+?)"\n', scan)[1]

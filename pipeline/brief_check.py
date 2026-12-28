@@ -892,9 +892,9 @@ MODEL_PARTS = ("AI and regular European", "Next 15 days")                    # h
 OUR = re.compile(rf'\b[Oo]ur\b([^.;:"()]{{0,50}}?)((?:(?:\s*,|\s+and|\s+then|\s+plus)*\s+(?:about\s+|~\s*)?{AMOUNT.pattern})+)(?!\s+(?:[\w-]+\s+){{0,2}}(?:bar|mark|line|threshold|base|stake)\b)')     # "our 12" bar for a trip" is no forecast
 PARTS = ("Why", "Skiing", "Days", "Sources")                                 # in every state, at every update
 # A low's track, a mountain and more or less snow in one sentence (SCAN.md, "The setup": a track names no mountain). A trough's path, and a sentence that says the track doesn't tell, are left alone.
-TRACK = re.compile(r"\b(?:Nebraska|Kansas|Oklahoma|Texas|New Mexico|Panhandle|lows?(?:['’]s)? (?:\w+ ){0,2}(?:tracks?|goes|leaves|passes)|(?:north|south)(?:ern)? (?:half of (?:that|the) )?track)\b", re.I)
-MOUNTAIN = re.compile(rf"\b(?:{'|'.join(NAMES.values())}|Snowbird|Highlands|I-70|(?:north|south|central)(?:ern)? mountains)\b")
-SHARE = re.compile(r"\b(?:more|less|little|nothing|the most|the least|best|snowier|drier|wetter|wrap\w*|favou?r\w*|miss(?:es)?)\b", re.I)
+TRACK = re.compile(r"\b(?:Nebraska|Kansas|Oklahoma|Texas|New Mexico|Panhandle|lows?(?:['’]s)? (?:\w+ ){0,2}(?:tracks?|goes|leaves|passes)|(?:north|south)(?:ern)? (?:half of (?:that|the) )?(?:track|route|path))\b", re.I)
+MOUNTAIN = re.compile(rf"\b(?:{'|'.join(NAMES.values())}|Snowbird|Highlands|Vail|Breck(?:enridge)?|Keystone|Loveland|Summit County|I-70|(?:north|south|central)(?:ern)? mountains)\b")
+SHARE = re.compile(r"\b(?:more|less|little|nothing|the most|the least|best|snowier|drier|wetter|wrap\w*|favou?r\w*|miss(?:es)?|big(?:ger)?|good|better|worse|hammered)\b", re.I)
 NO_PICK = re.compile(r"n['’]t (?:pick|say|tell|show)\b|\bno mountain\b", re.I)
 BAR = re.compile(rf'{NUM}\s*[–-]\s*{NUM}"\s+(?:that\s+)?(?:a|the|this)\s+(?:[\w-]+\s+){{0,2}}trip\s+(?:needs|takes|wants)\b')     # what a trip needs, no forecast
 # Whose amount is it, in words nobody checks by eye first? THEIRS: a source or an old report, before the amount in its own clause. BOTH: we are in that clause
@@ -1096,9 +1096,9 @@ class Updates(Check):
 
     def tracks(self):
         """A low's track that is said to give a mountain more or less snow: never settled here, asked about by hand."""
-        for s in dict.fromkeys(re.split(r"(?<=[.!?])\s+", norm(self.fresh(self.text)))):
+        for s in dict.fromkeys(re.split(r"(?<=[.!?])\s+", norm(self.fresh(self.dated)))):
             if TRACK.search(s) and MOUNTAIN.search(s) and SHARE.search(s) and not NO_PICK.search(s):
-                self.hand(f'"{s[:160]}": a low\'s track names no mountain (SCAN.md, "The setup"); take it out, or do the runs that go that way show it?')
+                self.hand(f'"{s[:160]}": a low\'s track names no mountain (SCAN.md, "The setup"); take it out, and say only where the low may go')
 
     def amounts(self):
         for r in self.rows:
