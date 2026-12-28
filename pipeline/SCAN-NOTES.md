@@ -266,6 +266,13 @@ Rewritten Dec 23 2026 on his notes about the app; no method bump (it logs no amo
 - **Next 15 days,** what he asked for (Dec 24): "What's your read? What are the trends? Things that impact your confidence? What you might dismiss?"
 - **For later, `brief_check.py`:** the seven headings with their dates, words per section, GO/WATCH/SKIP outside the 5 am sentence, "today" or "tomorrow", a standing from the list (its last line takes what is left, so one always fits), the same sentence in two sections. The afternoon update: one bold sentence, one bullet per region.
 
+### The second opinion
+Aybars, Dec 25 2026: he gets stuck at "Is this actually good? Have I just convinced myself that it is good because I've invested so much time into tracking it?", and wants "a layer of interpretation and expertise that I can bounce off of". Dec 28: "I always need this to be a discussion", and yes to it on each longer trip.
+- **Why a fresh agent:** the updates follow a storm for a week too. One that reads its own paragraphs first agrees with them.
+- **Tried on five past trips,** each as of two or three days before leaving, by a writer who knew how they came out: Alta January 2024 and Jackson February 1 2025, "Big, not good"; Jackson mid-February 2025 and Alta April 2026, "Yes, it's good"; Highlands February 2026, no useful answer. A second model, partly blind, gave the same on four of five. That shows it is useful, not that it is right: the trip rows in `live/lookbacks.csv` are the test.
+- **First written on a storm ahead** Dec 28 2026, New Year's at Alta, as a test copy he was shown: "Good, not a trip", 25%. It isn't logged: he had no live version to go by. It called Steamboat's snow about the same as Alta's off one storm's two numbers, which past winters don't bear out; question 5 now says how to compare.
+- **No new method version:** it moves no amount, like the open trip's paragraphs and `chase-rules.md`.
+
 ### Write step 3: open calls and the decision log
 - Verify line in `TODO.md`: Aybars, Dec 21. It waits for that morning's reports because §1 logs station lines "while a storm … is falling, and the morning after".
 - Decision log: from Dec 21 2026; `TODO.md` item D.

@@ -144,8 +144,8 @@ NOT_IN_THE_KIT = {
     # written, or checked after writing
     "brief_check.py", "brief_pointer.py", "issue_record.py", "day_split.py", "save_update.py", "preflight.py", "opensnow_row.py", "score_forecasts.py", "live/owed.json", ".inputs.json", ".md", "live/_template.md",
     "live/<region>-<date>.md", "live/briefs/<date>.inputs.json", "live/briefs/YYYY-MM-DD.md", "live/radar.md", "live/*.csv", "IMPROVE.md",
-    # run or read by hand, at the step that says so: the wait, the live trip's lines, one picture, a case, a page only sometimes needed
-    "wait_runs.py", "avalanche.py", "plume_montage.py", "cases/INDEX.md", "latest/<CODE>.md", "rrfs/<YYYYMMDD>.csv", "data/drive.json", "nws/index.csv",
+    # run or read by hand, at the step that says so: the wait, the live trip's lines, the brief of the agent that writes the second opinion, one picture, a case, a page only sometimes needed
+    "SECOND-OPINION.md", "wait_runs.py", "avalanche.py", "plume_montage.py", "cases/INDEX.md", "latest/<CODE>.md", "rrfs/<YYYYMMDD>.csv", "data/drive.json", "nws/index.csv",
     # settings, other runs' files, and where a rule comes from
     "pipeline/experts.json", "pipeline/obs.json", "obs.json", "PROJECT_INSTRUCTIONS.md", "SCAN-EARLY.md", "SCAN-SHORT.md", "SCAN-NOTES.md", "pipeline/SCAN-EARLY.md", "pipeline/SCAN-NOTES.md", "pipeline/SCAN-SHORT.md", "research/PLAN.md",
     "research/backtest.md", "band_score.py", "read_kit.py", "read_parts.py", "early_check.py",
@@ -450,6 +450,21 @@ def test_a_look_back_comes_before_any_report():
         log(BEFORE.format("2026-12-23") + "after,setup,2026-12-23 10:00,Alta,2026-12-21,2026-12-23,,,,that way,yes,yes,none,fine,opus-5.6/morning\n")
         screen, files = go("start", "afternoon", near)
         assert "LOOK BACK" not in screen and "2026-12-23,alta,12" in "\n".join(files.values()), "settled"
+        # a trip that had a second opinion: due the morning after its last ski day, its first half settled the same way; short rows from before its columns stay readable
+        trip = "before,trip,2026-12-18 14:10,Alta,2026-12-21,{},the cold arrives on time,\"Big, not good\",30,,,,,,opus-5.6/afternoon,2026-12-19 18:00,\n"
+        log(trip.format("2026-12-23"))
+        screen, files = go("start", "morning", near)
+        assert "OPEN trip, Alta, ski days 2026-12-21 to 2026-12-23" in body(files, "look backs, open and due") and "LOOK BACK" not in screen
+        for more, n in (("", 1), (BEFORE.format("2026-12-23").replace("before,setup,", "before,setup,", 1), 2)):
+            log(more + trip.format("2026-12-22"))
+            screen, files = go("start", "morning", near)
+            text = "\n".join(files.values())
+            assert screen.count("LOOK BACK DUE: Alta") == n and "LOOK BACK DUE: Alta, a trip, ski days 2026-12-21 to 2026-12-22." in screen and "BEFORE YOU OPEN ANY RESORT REPORT" in screen
+            assert "2026-12-23,alta,12" not in text and "ran read_kit _had 2026-12-18 14:10" in text
+        log(trip.format("2026-12-22") + "after,trip,2026-12-23 10:00,Alta,2026-12-21,2026-12-22,,,,passed,yes,yes,none,fine,opus-5.6/morning,,1 of 2\n")
+        screen, files = go("start", "morning", near)
+        assert "LOOK BACK" not in screen, screen
+        assert "2026-12-23,alta,12" in "\n".join(files.values()), "settled that first morning, so nothing stays held back"
         put(near, {"live/lookbacks.csv": "row\nx\n"})
         screen, files = go("start", "morning", near)
         assert "which look backs are due: FAILED" in screen and "before you open any report" in screen and "card method" in "\n".join(files.values())

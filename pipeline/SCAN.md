@@ -32,7 +32,7 @@ Each message rereads the whole run so far: aim for 20 overnight, 35 in the morni
 | Morning pages | One `browser_batch` each, about five pages: the ten reports (two) · the stakes, Jackson's and Copper's own pages · `snow-summary` · the posts, the station page · WeatherBell · Seth's two. Rows go out beside the next pages |
 | Runs | `python3 pipeline/read_kit.py runs <update>`, time limit 10 minutes. Then every file it named, but the `short-range` ones as below |
 | Short range | At every update, its `short-range` files (HRRR, RRFS and CAIC WRF numbers): with a candidate for the [trial](#short-range-guidance-trial), once the provisional call is written down; with none, together with the rest · listed sites' RRFS plumes |
-| Live trip | On the [draft call](#draft-call-and-live-trips) and its paragraphs, [item 8](#run-order): the blind forecast, then avalanche and roads. The rows wait for its answer |
+| Live trip | On the [draft call](#draft-call-and-live-trips) and its paragraphs, [item 8](#run-order): the blind forecast and [the second opinion](#the-second-opinion), whichever is due, side by side; then avalanche and roads. The rows wait for their answers |
 | Rows | One: rows, `live/` logs, `TODO.md`, the scripts that follow the rows. Then both word files, the state detail first, in one message |
 | Check | One: `day_split.py`, `save_update.py`, `brief_check.py`, `preflight.py`. Then one with every fix, ending in the same four |
 
@@ -447,6 +447,15 @@ At every update, every Tier 1–2 window still open (GO, WATCH, or a heads-up wi
   - No [generic warnings](#warnings), no road advice.
 - **The last paragraph, in the same talk:** any bed to hold, then, for every open Utah window, a heads-up included, parking: one sentence by `playbook/chase-rules.md`, "Utah parking", for the resort we'd ski (Alta, unless we say why not). For Jan 15–18: "Alta needs a [parking reservation](https://reserve.altaparking.com) all four days, so look now and again when more go on sale Sunday, January 10, at 3 pm; you get the money back if you cancel before 8 am on the day you'd park." A second only for Solitude or Brighton as a named ski day or fallback, or to say why a paid spot at Snowbird is worth it that day. Once he says he has it, only when to cancel by.
   - **The window becomes a SKIP, is ruled out, moves, or goes elsewhere:** in that update, the last sentence there and one in the message: "If you booked Alta parking for those days, cancel it before 8 am on each one, since a no-show can cost $100." Another resort: its own time, from the table.
+
+#### The second opinion
+"Is this actually good? Have I just convinced myself?" Aybars, Dec 28 2026: "Yes, on each longer trip I'm weighing." A fresh reader answers it, by [`SECOND-OPINION.md`](SECOND-OPINION.md), its whole brief.
+- **When:** for each open Tier 1–2 window (WATCH, GO, or a heads-up with no call yet), at the first main update with the day to decide 3 days away or less (none said: the first ski day 5 days away or less). **A second look** once, at the last main update before he has to decide, if newer runs are in; sooner if our amount for the trip has moved by a third, or something it said has to go right has failed. Not for a SKIP, a window ruled out, or one he has settled.
+- **How:** once our paragraphs and draft amounts are written, a separate agent (the Agent tool, on your model). Give it the path of its brief, what that brief says it is given, and how to read the branches; for a second look, the first one's answer block too. Never our call, our paragraphs or which way he leans. No agent can be started: write none, and say so in Data gaps.
+- **Where:** under the trip's own paragraphs, indented like them and not counted among them, opening `**Second opinion: good, not a trip.**` (its answer, word for word) and then its text. Check each number and day in it against the page it came from; a wrong one is mended in as few words as it takes, and named in Notes. Its view is never softened, nor bent toward ours.
+- **It moves no inches, row or call.** Something true we had missed: reopen the draft, as for any source. Where we still differ, both stand; ours says nothing of it. A new one, or one whose answer changed, gets a sentence in [the message](#write-step-8-final-message).
+- **Afterward** its words stay as they are, whatever moves: only a second look replaces them. Out they go when the window becomes a SKIP, is ruled out, or he says he is going.
+- **Log it** each time: a `trip` row in `live/lookbacks.csv` (its header), in the same commit. The morning update after the last ski day grades it once, whether he went or not, [as for a storm](#the-setup). In public view: the hour he decides by, never why.
 
 #### Why: plain words, few numbers
 The page already draws every model's amounts.
