@@ -4993,12 +4993,12 @@ The lines are near the thirds of these forecasts, rounded, with no report opened
 
 **Reading 2, only for "Tells more": would moving the number help?** §78's Reading 2, with one multiplier for both leans: our number times it when the read leans up, divided by it when it leans down, 0.80 to 1.60 in steps of 0.05. Temperature's lean is out while it is chosen, each winter's is made on the other winters, and both sides get one factor for all storms. **"Worth moving the number":** the average miss on the storms with a lean at least 3% smaller and smaller in more than half of the winters, and the multiplier by itself, on our number as it is, is above 1 and makes it smaller on the recent six and on the older winters. Else **"Tells more, too little to use".**
 
-**What each answer does.** Each place goes by its own word; nothing is read from the two together.
+**What each answer does.** Each place goes by its own word; nothing is read from the two together. A lean is said only for storms like these: our number 6"+, 4 to 6 mornings out (4 and 5 at Jackson).
 - **Worth moving the number:** §51's regrade first, then one proposal to Aybars for a trial. Until then the update says the lean in words, with its past record.
-- **Tells more, too little to use:** the update may say the lean, with how much more such storms brought than those leaning the other way, by the smaller of the two groups of winters. The number stays.
-- **Not shown:** the update still explains the setup, and may say how it will ski, but **doesn't say "I'd take the over" because of these three.** The leans written this winter are logged and graded after Apr 30.
-- **Points the wrong way:** as "Not shown", and the update never gives these three as a reason to go above our number there. Which of them is at fault isn't read here: that would be a new question.
-- A live lean is counted the way it was here, with the size line the page prints.
+- **Tells more, too little to use:** the update may say the lean, with how much more such storms brought than those leaning the other way, by whichever of the two figures, older winters or recent six, is nearer 1. A lean one way is said only if, in the older winters, its storms sat on that side of those with no lean. The number stays.
+- **Not shown:** the update still explains the setup, and may say how it will ski, but **takes neither the over nor the under because of these three.** The leans written this winter are logged and graded after Apr 30.
+- **Points the wrong way:** as "Not shown", and the update never gives these three as a reason to go above or below our number there. Which of them is at fault isn't read here: that would be a new question.
+- A live lean is counted the way it was here, by the script: the size line goes by the stand-in's inches, not ours.
 
 **Beside it, no reading:** each check alone; the three groups; how often a report beat our number in each.
 
@@ -5009,8 +5009,8 @@ The lines are near the thirds of these forecasts, rounded, with no report opened
 | **The read** | 176 / 103, 874 / 263, 184 / 103 | 52 / 31, 338 / 94, 87 / 40 | 122 / 84, 440 / 194, 120 / 75 | 39 / 26, 162 / 68, 45 / 29 |
 | **The stand-in's level** against its overall one | 0.97, 0.99, 1.05 | – | 0.95, 0.99, 1.08 | – |
 
-- The read leans on three storms in ten. Its votes hardly go with temperature (-0.06, -0.09) or our number (+0.04, -0.08).
-- **Our number already leans with it a little:** against the American model alone, ours gives 1.08 times as much for storms leaned up as for those leaned down at Alta (0.99 to 1.20), 1.14 at Jackson (1.04 to 1.21). The test asks what is left after that.
+- The read leans on three storms in ten at Alta, a third at Jackson. Its votes hardly go with temperature (-0.06, -0.09) or our number (+0.04, -0.08).
+- **Our number already leans with it a little:** against the stand-in (the American model's water at one level), ours gives 1.08 times as much for storms leaned up as for those leaned down at Alta (0.99 to 1.20), 1.14 at Jackson (1.04 to 1.21). The test asks what is left after that.
 - The checks go with each other: freer air with the jet to the south (+0.43, +0.47), many hours of moist wind with less of it (-0.32, -0.20). So they often vote against each other.
 - One run of 1,018 isn't whole in NOAA's archive and is left out.
 

@@ -193,7 +193,7 @@ def lay_out(place, day, first, winter, number, warm, raw, f, how, sky):
     both, ws, sums = seen & (np.nan_to_num(number) + size >= 2 * mp.FLOOR), sorted(set(winter[seen])), {}          # the storms mp.lay_out makes the levels on
     for k in ("votes", *CHECKS):
         g = np.searchsorted(np.array(lines[k], float), f[k], side="right")
-        sums[k] = np.array([[[v[both & (winter == w) & (g == i)].sum() for i in (0, 2)] for w in ws] for v in (number, raw)])          # ours or the stand-in, winter, last or first group
+        sums[k] = np.array([[[v[both & (winter == w) & (g == i)].sum() for i in (0, 2)] for w in ws] for v in (number, raw)])          # ours or the stand-in, winter, first or last group
     return t._replace(how=t.how | {"line": line, "sums": sums})
 
 
@@ -288,7 +288,7 @@ def counts(data, sky):
     for c, t in tables(data, sky).items():
         (old, new), g = mp.sides(t), t.group["votes"]
         both = lambda q: f"{q.sum()} / {mp.storms(t, q)}"          # noqa: E731,B023
-        print(f"{mp.NAMES[c]}, totals / storms: older winters {both(old)}, recent {both(new)}; {t.how['left']} totals left out, no sky")
+        print(f"{mp.NAMES[c]}, totals / storms: older winters {both(old)}, recent {both(new)}; {t.how['left']} smaller or without a sky, left out")
         print(f"  the read leans down, not at all, up: older {', '.join(both(old & (g == i)) for i in range(3))}; recent {', '.join(both(new & (g == i)) for i in range(3))}; the stand-in's level {', '.join(f'{v / t.how['flat']:.2f}' for v in t.lift['votes'])}, up over down "
               + "{:.2f} ({:.2f} to {:.2f})".format(levels(t, "votes", mp.DRAWS)[0], *np.nanpercentile(levels(t, "votes", mp.DRAWS)[1], (2.5, 97.5))) + f"; a total of x inches has {t.how['line'][0]:.1f} + {t.how['line'][1]:.1f} ln(x) hours")
         for k in ("votes", *CHECKS):

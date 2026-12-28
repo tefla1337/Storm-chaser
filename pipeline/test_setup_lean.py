@@ -101,6 +101,12 @@ check(abs(mp.told(np.where(old, flat, t.number)[old], mp.start(t, "votes")[old],
 tied = [m | {"hours": 5 * float(np.log(q)) + 3 * float(np.random.default_rng(j).standard_normal())} for j, (m, q) in enumerate(zip(sky, raw))]
 u = s.lay_out("CLN", day, np.full(len(day), 4.), winter, number, rng.uniform(-14, -2, len(day)), raw, {"temperature": rng.uniform(-14, -2, len(day))}, {}, tied)
 check(abs(s.levels(u, "hours", 10)[0] - 1) < .12, "many hours for its size doesn't pick storms where our number is under the stand-in")
+check(abs(a - t.lift["votes"][2] / t.lift["votes"][0]) < 1e-9, "the levels' luck is that of the very storms the levels are made on")
+even = np.ones((2, 6, 2))
+even[0, 0, 1] = 4          # one recent winter in six has ours four times the stand-in's for storms leaned up: 1.5 times over all, 1 in the draws without it, 2.5 with it three times
+odd = t._replace(how=t.how | {"sums": t.how["sums"] | {"votes": even}})
+r = s.look(odd, mp.start(t, "votes"), "votes", False, mp.draws(t, 4000))[1]          # reports that are just what we said: all of the range is the levels' luck
+check(np.allclose(r, (1.5 / 2.5, 1.5)), "the levels' luck is in the range, the right way up")
 truth, up = mp.start(t, "votes"), np.where(g == 2, 1.25, np.where(g == 0, .8, 1))
 check(s.look(t, truth, "votes", True, dr)[3] == "Not shown", "nothing put in, nothing found")
 a, r, b, word = s.look(t, truth * up, "votes", True, dr)
@@ -110,6 +116,12 @@ check(s.look(t, truth * np.where(old, up, 1), "votes", True, dr)[3] == "Not show
 check([s.said(*v) for v in ((1.3, (1.1, 1.5), 1.05), (1.3, (1.1, 1.5), 1.2), (.8, (.6, .9), .85), (.8, (.6, .9), 1.1), (1.3, (.99, 1.5), 1.3), (1.3, (1.1, 1.5), np.nan))] == ["Not shown", "Tells more", "Points the wrong way", "Not shown", "Not shown", "Not shown"], "both groups of winters have to say it, either way")
 m = s.mend(t, truth * up)
 check(m["word"] == "Worth moving the number" and m["times"] == 1.25 and m["ahead"] == 21 and min(m["live"].values()) > .8, "one number for both ways would mend it")
+warm = truth * up * np.exp(-.08 * t.f["temperature"])
+m, w0, start = s.mend(t, warm), t.group["votes"] - 1, mp.start(t, "votes")
+miss = lambda number, q: np.abs(number - warm)[q].sum()          # noqa: E731
+check(all(abs(m["live"][o] - (1 - miss(start * m["times"] ** w0, q) / miss(start, q))) < 1e-9 for o, q in ((False, old & (w0 != 0)), (True, new & (w0 != 0)))), "the last check is on our number as it is, with the one multiplier")
+m = s.mend(t, truth * np.where(old, up, 1 / up))
+check(m["gain"] > .03 and m["times"] > 1 and m["live"][True] < 0 and m["word"] == "Tells more, too little to use", "both groups of winters have to gain")
 m = s.mend(t, truth * up ** .1)
 check(m["times"] == 1 and m["word"] == "Tells more, too little to use", "a tiny lean moves nothing")
 m = s.mend(t, truth / up)
