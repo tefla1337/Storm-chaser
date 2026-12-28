@@ -169,6 +169,24 @@ def test_a_storm_is_named_for_the_days_its_snow_falls():
                    ["2027-01-07", "2027-01-07", "Falls Thu and Thu night."]] + [["2026-12-25", "2026-12-27", "Falls Fri to Sun night."]] * 2 + [["2026-12-27", "2026-12-29", "Falls Sun to Tue night."]], got
 
 
+def test_every_day_shows_its_reasons_on_a_phone():
+    if not shutil.which("node"):
+        return
+    a = (ROOT / "v2" / "charts.js").read_text(encoding="utf-8")
+    said = ["sunny", "partly sunny", "mostly cloudy", "cloudy", "good light", "patchy light", "flat light likely", "flat light all day", "flat light most of the day", "flat light until about noon",
+            "flat light after about noon", "heavy snow", "dry snow", "rain", "breezy", "windy", "very windy", "cold", "very cold", "bitter cold"]
+    code = """const TAG = { good: "Good", ok: "OK" }, esc = String, wd = String, num = String, md = String, minus = String, amount = String, g = String;
+      const coming = () => null, whyDay = (c, d, w) => w.why;
+      const at = (name, tag, why, n) => ({ name, fell: { days: [] }, days: tag ? [{ d: "x", tag, why, new: { in: n, from: "nbm" } }] : [] });
+      const D = { sites: { A: at("Alta", "ok", ['6" new, 2" more by 11 am', "heavy snow", "flat light until about noon"], 6), B: at("Basin", "good", ["partly sunny"], 2), C: at("Copper", "good", ['7" new by 11 am', "sunny"], 0),
+        J: at("Jackson", "ok", ['1" new on 12" the day before', "cloudy"], 0.6), S: at("Steamboat") } };
+      """ + a[a.index("function dayAt("):a.index("/* A powder day's reasons.")] + """
+      console.log(JSON.stringify([miniWeek(Object.keys(D.sites), ["x"]).replace(/ data-tip="[^"]*(?:"(?!>)[^"]*)*"/g, "").replace(/<[^>]*>/g, "|").replace(/[|]+/g, "|"), JSON.parse(process.argv[1]).map(brief)]));"""
+    grid, words = json.loads(subprocess.run(["node", "-e", code, json.dumps(said)], capture_output=True, text=True, check=True).stdout)
+    assert '|OK|6+2"|heavy snow|flat early|Good|2"|part sun|Good|+7"|sunny|OK|1"|on 12"|cloudy|–|' in grid, grid
+    assert all(w and max(map(len, w.split())) <= 7 for w in words), words                          # each fits a box a seventh of a phone wide
+
+
 if __name__ == "__main__":
     for name, f in list(globals().items()):
         if name.startswith("test_"):
