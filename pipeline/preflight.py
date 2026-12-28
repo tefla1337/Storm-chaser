@@ -324,14 +324,16 @@ def lookbacks(main):
     rows, out = table(main, "lookbacks")
     for n, r in rows:
         before, trip = r["row"] == "before", r["kind"] == "trip"
-        one_of = LOOK | ({"way": lookbacks_py.ANSWERS} if before and trip else {} if before else AFTER | ({"went": ("yes", "passed", "elsewhere")} if trip else {}))
+        one_of = LOOK | ({"way": lookbacks_py.ANSWERS} if before and trip else {} if before else AFTER | ({"went": ("yes", "passed", "elsewhere", "not said")} if trip else {}))
         why = [f"{k} {r[k]!r} is not one of {'; '.join(v)}" for k, v in one_of.items() if r[k] not in v]
         why += [f"{k} {r[k]!r} is not YYYY-MM-DD" for k in ("snow_from", "snow_to") if not is_day(r[k])]
         why += [f"{k} is empty" for k in (("hangs_on", "way") if before else ("lesson",)) if not r[k]]
         why += [f"{k} belongs to the other kind of row" for k in (AFTER.keys() | {"lesson"} if before else ("hangs_on", "way", "chance")) if r[k]]
         why += [f"{k} belongs to a trip's {'before' if k == 'decide_by' else 'after'} row" for k in TRIP_ONLY if r[k] and not (trip and before == (k == "decide_by"))]
         lo, hi = (5, 95) if trip else (10, 90)
-        if before and not (r["chance"].isdigit() and lo <= int(r["chance"]) <= hi) and not (trip and r["where"] == "Colorado" and not r["chance"]):
+        if before and trip and r["where"] == "Colorado":
+            why += ["chance is left empty in Colorado, where no good ski day is counted"] * bool(r["chance"])
+        elif before and not (r["chance"].isdigit() and lo <= int(r["chance"]) <= hi):
             why.append(f"chance {r['chance']!r} is not {lo} to {hi}")
         elif before and r["way"] == "no lean" and r["chance"] != "50":
             why.append("no lean goes with chance 50")

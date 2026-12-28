@@ -1496,6 +1496,7 @@ def test_a_second_opinion_under_an_open_trip():
                             ("little is left.", "little is left. " + "More. " * 200, "words; two or three"), ("It has to turn", "One.\n\n  Two.\n\n  Three.\n\n  It has to turn", "5 paragraphs")):
         out = ask(head + said.replace(old, new))
         assert len(out) == 1 and out[0].startswith("MISS") and words in out[0], (new[:30], out)
+    assert "is 1 paragraphs" in ask(head + said.split("\n\n  It has")[0])[0] and [x[:4] for x in ask(head.replace("WATCH", "SKIP") + said)] == ["MISS"], "one paragraph is too few, and a SKIP keeps none"
     for looks in ("", row.replace("Alta", "Jackson"), row.replace("2027-01-09,2027-01-11", "2027-01-16,2027-01-18")):
         assert "is not the last `trip` row" in ask(head + said, looks)[0]
     assert ask(head + said.replace("big, not good", "yes, it's good"), row + row.replace("03 14:10", "04 04:30").replace("Big, not good", "Yes, it's good")) == [], "a second look's answer is the one that counts"

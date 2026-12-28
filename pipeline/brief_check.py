@@ -1136,6 +1136,8 @@ class Updates(Check):
             rest, days = self.trip(b)[0], days_of(head, self.issued)
             out = self.ruled_out(head, rest)
             if not TRIP.search(head) or set(CALL.findall(head)) == {"SKIP"} or out == "yes" or days and days[-1] < self.issued + dt.timedelta(self.pm):
+                if SECOND.search(b):
+                    self.miss(f'{self.listed} "{head}": a second opinion under a window that is a SKIP, ruled out or over; take it out (SCAN.md, "The second opinion")')
                 continue
             under = [x for x in (ad.QUESTION.split(x)[0].strip() for x in ad.paragraphs(b)[1:]) if x]
             under, second = next(((under[:n], under[n:]) for n, x in enumerate(under) if SECOND.match(x)), (under, []))
@@ -1169,7 +1171,7 @@ class Updates(Check):
             elif not rows or rows[-1]["way"] != known[answer.lower()]:
                 self.miss(f'{self.listed} "{head}": its second opinion, "{answer}", is not the last `trip` row for those days in live/lookbacks.csv {where}')
             text = [x for x in (first, *said[1:]) if x]
-            if not 1 <= len(text) <= 3 or len(" ".join(text).split()) > SECOND_WORDS:
+            if not 2 <= len(text) <= 3 or len(" ".join(text).split()) > SECOND_WORDS:
                 self.miss(f'{self.listed} "{head}": its second opinion is {len(text)} paragraphs, {len(" ".join(text).split())} words; two or three, 180 words {where}')
             if any(LABEL.search(x) or CALL.search(x) for x in text):
                 self.miss(f'{self.listed} "{head}": a label, bold or a GO, WATCH or SKIP in its second opinion {where}')

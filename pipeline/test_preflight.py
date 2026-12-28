@@ -294,6 +294,8 @@ def test_lookbacks():
     for old, new, words in (("Good, not a trip", "Skip it", "way 'Skip it'"), (",25,", ",97,", "chance '97' is not 5 to 95"), (",25,", ",,", "chance ''"), ("2026-12-29 20:00", "Tuesday before work", "and nothing else"), ("2026-12-29 20:00", "2026-12-28 09:00", "written after decide_by"),
                             ("2027-01-03", "2027-01-04", "5 ski days"), ("2026-12-31", "2026-12-28", "7 ski days"), (",2026-12-29 20:00,", ",2026-12-29 20:00,1 of 4", "good_days belongs to a trip's after row")):
         one(words, (f, None, trip.replace(old, new, 1)), n=n + 1)
+    one("chance is left empty in Colorado", (f, None, trip.replace("Alta", "Colorado")), n=n + 1)
+    assert run((f, None, trip + then.replace("passed", "not said"))) == []
     one("before its first ski day", (f, None, trip.replace("2026-12-28 14:10", "2026-12-31 05:10").replace("2026-12-29 20", "2026-12-31 20")), n=n + 1)
     for old, new, words in (("passed", "that way", "went 'that way'"), ("2027-01-04 09:50", "2027-01-03 09:50", "the morning after the last ski day"), ("1 of 4", "1 of 3", "good_days '1 of 3'"), ("1 of 4", "5 of 4", "good_days '5 of 4'"), ("Alta", "Jackson", "answers no open storm")):
         one(words, (f, None, trip + then.replace(old, new, 1)), n=n + 2)
