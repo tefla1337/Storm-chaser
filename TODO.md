@@ -130,6 +130,7 @@ item when it's done (CLAUDE.md, "One home per fact").
       "Experts and outside models").
 - [ ] **By Tue Feb 9 2027:** write the scorer for the avalanche center's 2 km model on invented data and have it reviewed (`research/PLAN.md` §72). Votes and P only on Apr 30.
 - [ ] **Wed Feb 10 and Wed Mar 10 2027, with our calls' looks:** a first look at that model beside NBM and HRRR, storm by storm, with what our updates noted about it (`grep -rh "CAIC WRF:" live/updates`), told to Aybars as a first impression; nothing changes because of it unless he says so (`research/PLAN.md` §72, "Two early looks").
+- [ ] **Fri Apr 30 2027:** does the new NBM (v5) still run low at Snowmass and Highlands and high at A-Basin and Steamboat? This winter's saved NBM, the next morning and two to four mornings out, in `research/PLAN.md` §76's words for the level (its reading: `research/backtest.md`, "Does our snow number miss in a steady way at the Colorado resorts?"). No NBM factor from the old version before then.
 - [ ] **Fri Apr 30 2027:** the one read of the avalanche center's 2 km model beside NBM and HRRR (`research/PLAN.md` §72). Then its outcome's proposal to Aybars: keep saving it (the save stops itself after Apr 30: `LAST` in `pipeline/caic_save.py`) or drop it. Write the page so Aybars can send it to the center, where someone asked what this work is about.
 - [ ] **Dec 12 2027:** renew the cron-job.org token (`pipeline/README.md`).
 
