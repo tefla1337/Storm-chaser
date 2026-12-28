@@ -39,7 +39,7 @@ LEDGERS = ("scores/*_ledger.csv", "scores/ledger.csv", "scores/*_frozen.json", "
            "scores/utah-rrfs-looks.csv", "scores/utah-rrfs-look[12].md")
 KEPT = LEDGERS + ("aspen/*.csv",)
 REBUILT = ("scores/scored*.csv", "scores/standing_rows.csv", "scores/utah-rrfs-counts.csv")   # test_keep_scores.py: every file is in one list
-PAGES = ("latest/scorecard.md", "latest/utah-rrfs.md")
+PAGES = ("latest/scorecard.md", "latest/utah-rrfs.md", "latest/side-by-side.md")
 STAMP = "obs/copied.txt"
 CLEAR = ("If the loss is a fault, fix the scorer: the next whole run passes by itself. If the change is meant, every run stays red until the published file has it: with no "
          "obs run in progress, check out the `obs` branch, make the same change by hand in each file named above, commit it on top and push without force. "

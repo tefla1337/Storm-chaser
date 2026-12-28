@@ -47,7 +47,7 @@ jobs:
         run: |
           b="$(python3 main/pipeline/archive_storms.py branch | sed 's/^storms-/runs-/')"
           if git clone -q --depth 1 --filter=blob:none --sparse --branch "$b" "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" runs \
-             && git -C runs sparse-checkout set --no-cone '/rrfs/*.csv' '/runs/nbm/*.json' '/utah/alta/*.json' '/utah/*-fam/*.json' '/shortrange/*.csv'; then
+             && git -C runs sparse-checkout set --no-cone '/rrfs/*.csv' '/runs/nbm/*.json' '/utah/alta/*.json' '/utah/*-fam/*.json' '/utah/*-lines/*.json' '/shortrange/*.csv'; then
             echo "dir=runs" >> "$GITHUB_OUTPUT"
           else
             echo "dir=" >> "$GITHUB_OUTPUT"
@@ -74,6 +74,11 @@ jobs:
       - name: Utah RRFS test page (no Claude usage)
         run: timeout 120 python3 main/pipeline/utah_rrfs_score.py main archive "${{ steps.rrfs.outputs.dir }}" || echo "::warning::Utah RRFS page failed; obs still published"
 
+      # Our call and every model on the same mornings (Dec 27 2026, side_by_side.py's header): counts only until its date. Reads the
+      # scores just written and the Utah readings; writes one page and no score. A failure leaves the last page in place.
+      - name: Side-by-side page (no Claude usage)
+        run: timeout 120 python3 main/pipeline/side_by_side.py main archive "${{ steps.rrfs.outputs.dir }}" "${{ steps.posts.outputs.file }}" || echo "::warning::side-by-side page failed; obs still published"
+
       # A ledger that lost a row never replaces the published one: the guard puts the last good scores and their pages back,
       # the SNOTEL data still goes out, and the last step ends the job red. If the guard itself fails, nothing is published.
       - name: Check no score ledger got shorter
@@ -90,6 +95,7 @@ jobs:
           `latest/scorecard.md` scores every logged forecast (main's `live/forecasts.csv`); `scores/` holds its state
           (dated copies of its ledgers: `obs/` on `runs-<season>`; main's `pipeline/keep_scores.py`).
           `latest/utah-rrfs.md`: the Utah RRFS test (main's `research/PLAN.md` section 11).
+          `latest/side-by-side.md`: our call and the models on the same mornings (main's `pipeline/side_by_side.py`).
           Source: USDA NRCS SNOTEL via the AWDB REST API (public domain).
           EOT
           rm -rf .git

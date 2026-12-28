@@ -10,6 +10,9 @@ process, advocate.
 
 ## Open
 
+- [accuracy] **We save more models than we grade in inches (critic note, Claude, Dec 27 2026).** *Evidence:* asked whether we grade every model we track, the answer was "mostly": the 15-day chart's ensembles (European, European AI, American; Alta and Jackson, since Dec 24) and the other AI ensembles are saved and shown, but no page scores their inches before Apr 30, and `latest/side-by-side.md` can only name them as missing.
+  *Proposal:* after the Apr 30 read, add the chart's families to `side_by_side.py` as entries in `OTHERS` (Alta and Jackson, lead 4 to 7), from the saved runs, so next winter starts with every model on one page. (Claude, Dec 27)
+- [accuracy] **Winter Park's and Snowmass's morning numbers can't be set against the Utah charts, HRRR or RRFS until someone there says which 24 hours they cover.** *Evidence:* `pipeline/obs.json`, their notes (looked again Dec 27): both clear the stake at 4 pm, neither says what the morning number adds up. *Proposal:* one question to each resort's snow desk or a patroller: "Your 5 am 24-hour number, does it start at 5 am the day before, or at 4 pm?" With an answer, enter `report_mt` and the date the resort joins (`research/PLAN.md` §11). Not before, and not by which hour fits best. (Claude, Dec 27)
 - [process] **Code that waits for a date can fail on the day, and invented data won't show it (critic note, Claude, Dec 27 2026).** *Evidence:* the code for Alta's spring read (`research/alta_chart_swap.py`, PR 336) passed every invented test, then its first real download died on one cut transfer; and its reviewer found that weather nobody had fetched would have been counted as "lost" and the one read printed anyway.
   *Proposal:* before Jan 3, run the counts step of each scorer that waits for a date in `TODO.md` on the real archive once, no amounts opened, and check that each one stops when an input was never fetched. (Claude, Dec 27)
   *Dec 27:* tried on the real files: the Jan 2 water check and Alta's big day watch count right. The water check would have read with days missing and now refuses. *Left:* the spring ones, before Apr 1: `research/past_storms.py` `came`, and §46's two starts, whose code for this winter isn't written.
@@ -274,7 +277,7 @@ process, advocate.
 - [accuracy] **Family-mean rows in an overlap carry the visible (GEFS) line's value for both families, and the scorer still grades them.**
   The covered lines are now read apart (`runs-2026-27` `utah/<name>-lines/`, from the runs of Dec 18 on; `utah_fam_read.py` header, COVERED
   LINES), beside the scored readings and not used for grades. *Open:* whether the scorer should use them. It would change past rows,
-  so it needs Aybars's yes and a rule for rows before Dec 18 (only 64-colour copies are left, which now and then hide a visible edge). Proposal: once rows are counted,
+  so it needs Aybars's yes and a rule for rows before Dec 18 (`side_by_side.py` does use them, for its own page only: on Dec 27's rows that took the calls with all four numbers from 2, 2 and 6 by lead group to 6, 6 and 6) (only 64-colour copies are left, which now and then hide a visible edge). Proposal: once rows are counted,
   compare overlap and other rows' errors first. Also seen: a "clear" reading can be a few px off where the lines just touch
   or bend steeply (drawn charts: 93% within 2 px, worst 20). OCR scale (2x) was chosen on 188 titles; a new site may need a look. (Claude, Dec 18, Dec 23)
 - [accuracy] **`opensnow-model` half-day rows: two things unknown** (definition: `pipeline/opensnow_row.py` header).
