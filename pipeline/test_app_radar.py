@@ -69,6 +69,9 @@ def test_the_temperature_kept_is_the_waters():
     assert len(out) == 60 and set(out[50:54]) == {round(10 * (crest + 4))} and set(out[:50] + out[54:]) == {round(10 * (crest + 4 * 25 / 51))}, out
     c, w = np.array([[-10.] * 6, [-4.] * 6]), np.array([[.1] * 6, [.2] * 3 + [0.] * 3])     # 0.6" at -10, 0.6" at -4
     assert ar.mild(c, w) == [-70]
+    w = np.array([[.1, -.3, 0, 0, 0, 0], [.2, 0, 0, 0, 0, 0]])                              # hours a hair under nothing all but cancel the wet ones
+    assert 0 < w.sum() < 1e-15 and ar.mild(np.array([[-10.] * 6, [-4.] * 6]), w) == [-60]
+    assert ar.mild(np.array([[-10.] * 6, [-4.] * 6]), np.minimum(w, 0)) == [-70]            # and alone they are a dry step
 
 
 def test_a_run_with_a_gap_is_refused():
