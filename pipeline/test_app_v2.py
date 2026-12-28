@@ -152,6 +152,21 @@ def test_a_storm_is_named_for_the_days_its_snow_falls():
                    ["2027-01-07", "2027-01-07", "Falls Thu and Thu night."]] + [["2026-12-25", "2026-12-27", "Falls Fri to Sun night."]] * 2 + [["2026-12-27", "2026-12-29", "Falls Sun to Tue night."]], got
 
 
+def test_every_day_shows_its_reason_on_a_phone():
+    if not shutil.which("node"):
+        return
+    a = (ROOT / "v2" / "charts.js").read_text(encoding="utf-8")
+    code = """const TAG = { great: "Great", good: "Good", nice: "Good", ok: "OK", rough: "Rough" }, esc = String, wd = String, md = String, fullDay = String, minus = String, amount = String, g = String;
+      const coming = () => null, whyDay = (c, d, w) => w.why;
+      const at = (name, tag, why, n) => ({ name, fell: { days: [] }, days: tag ? [{ d: "x", tag, why, new: { in: n, from: "nbm" } }] : [] });
+      const D = { sites: { A: at("Alta", "ok", ["flat light"], 2), B: at("Basin", "good", ["sunny"], 0), C: at("Copper", "nice", ["sunny"], 0), J: at("Jackson", "ok", ['8" new', "windy"], 8), S: at("Steamboat") } };
+      """ + a[a.index("function dayAt("):a.index("/* A powder day's reasons.")] + """
+      console.log(dayList(Object.keys(D.sites), ["x"]).replace(/ data-tip="[^"]*(?:"(?!>)[^"]*)*"/g, "").replace(/<[^>]*>/g, "|").replace(/[|]+/g, "|"));"""
+    got = subprocess.run(["node", "-e", code], capture_output=True, text=True, check=True).stdout
+    order = ["|Good|", "Basin", "Copper", ": sunny|", "|OK|", "Jackson", ': 8" new, windy|', "Alta", ': 2" new, flat light|']  # best word first, then the most snow
+    assert [got.find(x) for x in order] == sorted(got.find(x) for x in order) and all(x in got for x in order) and "Steamboat" not in got, got
+
+
 if __name__ == "__main__":
     for name, f in list(globals().items()):
         if name.startswith("test_"):
