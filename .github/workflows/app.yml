@@ -72,10 +72,15 @@ jobs:
       - name: Copy the storm maps
         id: storm
         continue-on-error: ${{ github.event_name != 'pull_request' }}
-        timeout-minutes: 3
+        timeout-minutes: 5
         run: |
           cd main
-          git fetch -q --depth 1 origin storm-maps || { sleep 10; git fetch -q --depth 1 origin storm-maps; }
+          # Usually 10 to 25 seconds. On Dec 28 2026 one fetch hung until the step ended, and the live site had no storm maps for 10 minutes: so each try gets a minute.
+          for try in 1 2 3; do
+            timeout 60 git fetch -q --depth 1 origin storm-maps && break
+            [ $try = 3 ] && exit 1
+            echo "::warning::storm maps: fetch $try failed or hung, trying again"; sleep 5
+          done
           mkdir ../maps-new
           git archive FETCH_HEAD maps | tar -x -C ../maps-new
           git rev-parse FETCH_HEAD > ../maps-new/maps/version.txt
