@@ -1,5 +1,5 @@
 # A guess for each Alta and Jackson storm: will it bring more or less than our number, going by the whole weather setup? Out of sight until graded.
-# Written once a storm and place, at the first main update with its first report morning 4 to 6 days away (Jackson 4 or 5): pipeline/SCAN.md "The setup".
+# Written once a storm and place, at the first main update with snow_from 4 to 6 days away (Jackson 4 or 5): pipeline/SCAN.md "The setup".
 # Append only; never edit an old row. Grading, fixed before the first row: research/PLAN.md section 80. Nobody reads it against reports before Apr 30 2027.
 # issued, time: MT. site: CLN or JHRV. snow_from, snow_to: our number's biggest two report mornings in a row. number: our most likely over those two then, inches (a row over more mornings: split by NBM's shares).
 # lean: over, under or right (no lean). sure: 1 a hunch, 2 fairly, 3 very. why: under 20 words, what in the setup says so. writer: as in live/forecasts.csv.

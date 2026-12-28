@@ -17,7 +17,7 @@ Reading a run needs pygrib and numpy; the page does not. A run counts once its l
   wind, C  at 700 mb; at the divide 600 mb, since the ground there is above the models' 700 mb
   moisture deep: humidity 85% or more at 700 mb and 70% or more at 500; low: only the first; dry: neither (section 77's lines)
   water    the 12 hours to that time on the model's own grid, inches: for when it snows, never how much
-Where two runs part (apart()): a trough or low that moved, a low near only one, 4 C or more, twice the water. A trough only one of them has, or two that can't be the same one, is left out,
+Where two runs part (apart()): a trough or low that moved, a low near only one, 4 C or more, water of 0.2" or more that is twice the other's. A trough only one of them has, or two that can't be the same one, is left out,
 because the finder comes and goes in a flat flow; the table shows it.
 """
 import datetime as dt
@@ -35,7 +35,7 @@ PLACES = {"CLN": ("Alta", 40.577, -111.638, 700), "JHRV": ("Jackson", 43.595, -1
 NORTH, SOUTH, WEST, EAST, STEP = 62, 22, -155, -88, .5
 HOURS, KEEP_DAYS, KT, MILES = range(12, 169, 12), 7, 1.94384, 69.1
 APART, MOVED, OTHER, COLDER, FRESH_H = 200, 150, 500, 4, 36          # miles from which the two models, and two days' runs, are said to differ, and past which it is another trough or low; degrees C; hours after which a run is old
-NEAR, SNOWS, WET = 600, .05, .2                         # miles within which a low only one of them has is worth a word; inches of water in 12 hours that make a time one to compare, and that make twice the other's worth a word
+WEAK, NEAR, SNOWS, WET = 70, 600, .05, .2                         # knots under which a jet is weak; miles within which a low only one of them has is worth a word; inches of water in 12 hours that make a time one to compare, and that make twice the other's worth a word
 MODELS = {"ecmwf": ("European", "https://storage.googleapis.com/ecmwf-open-data"), "gfs": ("American", "https://noaa-gfs-bdp-pds.s3.amazonaws.com")}
 FIELDS = {"z5": ("gh", "HGT", 500), "u2": ("u", "UGRD", 250), "v2": ("v", "VGRD", 250), "u7": ("u", "UGRD", 700), "v7": ("v", "VGRD", 700), "t7": ("t", "TMP", 700), "r7": ("r", "RH", 700),
           "r5": ("r", "RH", 500), "u6": ("u", "UGRD", 600), "v6": ("v", "VGRD", 600), "t6": ("t", "TMP", 600), "p": ("tp", "APCP", None)}
@@ -140,7 +140,7 @@ def jet(u, v, la, lo):
     lat, lon = grid()
     kt = (KT * (u ** 2 + v ** 2) ** .5)[:, abs(lon - lo) <= 2.5].mean(1)
     kt[abs(lat - la) > 16] = 0
-    peaks = [i for i in range(1, len(kt) - 1) if kt[i] >= max(kt[i - 1], kt[i + 1], .85 * kt.max())]
+    peaks = [i for i in range(1, len(kt) - 1) if kt[i] >= max(kt[i - 1], kt[i + 1], .85 * kt.max(), min(WEAK, kt.max()))]
     i = min(peaks or [int(kt.argmax())], key=lambda i: abs(lat[i] - la))
     return [round(float(kt[i])), round(float((lat[i] - la) * MILES))]
 
@@ -173,7 +173,7 @@ def ten(m):
 def cells(r):
     side = lambda m, a, b: "overhead" if abs(m) < 100 else f"{ten(m)} {a if m < 0 else b}"          # noqa: E731
     return ["none" if r["trough"] is None else side(r["trough"], "W", "E"), "none" if r["low"] is None else f"{ten(r['low'][0])} {compass(r['low'][1])}",
-            "weak" if r["jet"][0] < 70 else f"{side(r['jet'][1], 'S', 'N')}, {r['jet'][0]} kt", f"{compass(r['dir'])} {r['kt']} kt", f"{round(r['c'])} C", r["moist"], f"{r['in']:.2f}\""]
+            "weak" if r["jet"][0] < WEAK else f"{side(r['jet'][1], 'S', 'N')}, {r['jet'][0]} kt", f"{compass(r['dir'])} {r['kt']} kt", f"{round(r['c'])} C", r["moist"], f"{r['in']:.2f}\""]
 
 
 def when(run, h):
@@ -182,7 +182,7 @@ def when(run, h):
 
 
 def apart(a, b, miles):
-    """How row a differs from row b, in words, or '': the trough or the low `miles` or more away, a low near only one, 4 C or more warmer or colder, twice the water."""
+    """How row a differs from row b, in words, or '': the trough or the low `miles` or more away, a low near only one, 4 C or more warmer or colder, 0.2" of water or more and twice the other's."""
     out, p, q = [], a["low"], b["low"]
     if None not in (a["trough"], b["trough"]) and miles <= abs(a["trough"] - b["trough"]) <= OTHER:
         out.append(f"trough {ten(a['trough'] - b['trough'])} farther {'west' if a['trough'] < b['trough'] else 'east'}")
@@ -214,7 +214,7 @@ def page(got, old, now):
     L += ["Runs: " + "; ".join(f"{MODELS[m][0]} {r:%Hz %-m/%-d}" + (" **OLD**" if now - r > dt.timedelta(hours=FRESH_H) else "") for m, (r, _) in got.items()) + ("" if len(got) == 2 else "; the other model is MISSING") + ". One run of each: a story, not odds (`trend.md` has the odds).", "",
           "For words only. In 21 past winters the jet, the moist wind and the stability didn't say which storms beat our number, so nothing here moves inches, a row or a call. Use: `pipeline/SCAN.md`, \"The setup\". What each column is: `pipeline/setup_table.py`.", ""]
     for c, (name, _, _, level) in PLACES.items():
-        L += [f"## {name}", "", "| When (MT) | Trough | Closed low | Jet | Wind | Cold | Moisture | Water, 12 h |", "|---|---|---|---|---|---|---|---|"]
+        L += [f"## {name}", "", "| When (MT) | Trough | Closed low | Jet | Wind | Cold | Moisture | Water, 12 h before |", "|---|---|---|---|---|---|---|---|"]
         by = {m: {r + dt.timedelta(hours=x["h"]): x for x in rows[c]} for m, (r, rows) in got.items()}
         for t in sorted(t for t in set().union(*by.values()) if t > now - dt.timedelta(hours=6)):
             has = [m for m in by if t in by[m]]

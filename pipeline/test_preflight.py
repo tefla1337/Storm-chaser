@@ -266,7 +266,7 @@ def test_setup_reads():
     n, _ = last(f)
     good = '2026-12-23,09:58,CLN,2026-12-28,2026-12-29,14,over,1,"cold, with the jet to the south",opus-5.6/morning\n'
     assert run((f, None, good)) == []
-    for old, new, words in ((",over,", ",above,", "lean 'above'"), (",1,", ",maybe,", "sure 'maybe'"), ("CLN", "JHRV", "4 to 5 days"), (",14,", ",,", "number ''"), ("12-29", "12-30", "3 mornings"),
+    for old, new, words in ((",over,", ",above,", "lean 'above'"), (",1,", ",maybe,", "sure 'maybe'"), ("2026-12-23,09:58,CLN", "2026-12-22,09:58,JHRV", "4 to 5 days"), (",14,", ",,", "number ''"), ("12-29", "12-30", "3 mornings"),
                             ("2026-12-23", "Dec 23", "YYYY-MM-DD"), ('"cold, with the jet to the south"', "cold, with the jet", "11 fields"), ("CLN", "STORM", "site 'STORM'")):
         one(words, (f, None, good.replace(old, new, 1)), n=n + 1)
 
