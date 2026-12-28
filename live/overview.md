@@ -1,56 +1,60 @@
 # Overview for the web app
-Shown by the app (`app/`, read by `pipeline/app_data.py`). Written by the morning and afternoon updates (`pipeline/SCAN.md`,
-"The web app's overview"), after `live/states.md`: it restates that file in plain words and makes no call or snow number of its own. Both updates date
+Shown by the app (`app/`, read by `pipeline/app_data.py`). Written by the overnight, morning and afternoon updates (`pipeline/SCAN.md`,
+"The web app's overview"), after `live/states.md`: it restates that file in plain words and makes no call or snow number of its own. Every update dates
 every section, so an old one drops off the page by itself.
 
-## What changed (2026-12-26, afternoon)
-NBM and the Weather Service grids joined the European models in shrinking the mild New Year's storm while the colder January 2 wave held, so the Utah trip narrows to January 1 to 3.
+## What changed (2026-12-27, afternoon)
+Salt Lake's forecasters came up most of the way to NBM on Alta's mild New Year's half and the newest runs start it sooner, while the colder January 2 storm held everywhere it was read.
 
-## Headline (2026-12-26, afternoon)
-Atmospheric rivers soak California and bury the Sierra into the new year. The Rockies stay mild and mostly dry until Wednesday, then catch a modest mild storm and a colder wave behind it.
+## Headline (2026-12-27, afternoon)
+Atmospheric rivers soak California this week. The Rockies stay quiet until a dense storm reaches Utah and the Tetons Wednesday, and a colder one follows next weekend.
 
-## Overall (2026-12-26, afternoon)
-Sunday is a quiet one almost everywhere. Jackson picks up about 3" more of dry snow overnight on top of Saturday's foot, so the Tetons are the place to be; Alta gets an inch or two late tonight, Steamboat a little on Sunday afternoon, and I-70 next to nothing, with gusty wind along the Divide.
+## Overall (2026-12-27, afternoon)
+Monday is the day to be out. It's sunny and calm nearly everywhere, on soft snow over a deep base in Utah and the Tetons, where the Christmas storm finally ended Sunday afternoon, and on a thinner one in northern Colorado, where Sunday evening's light snow adds an inch or two in the Park Range. Tuesday stays mild and mostly dry.
 
-Monday and Tuesday are sunny and mild everywhere, the calm before a wet pattern that hits California first. The atmospheric rivers coming ashore wring out much of their moisture over the Sierra early on, which is why the storm that reaches Utah and the Tetons on Wednesday, December 30, keeps shrinking. I now have about 7" at Alta and 10" at Jackson by New Year's morning, and it comes mild, dense and windy.
+The pattern turns on Wednesday. A deep trough parks off the Pacific Northwest and sends rivers of moisture into California, and what gets past the Sierra reaches Utah and the Tetons mild, dense and windy. It now starts sooner, on Wednesday during the day, and Salt Lake's forecasters see the moisture leaning toward northern Utah. I have about 10" at Alta and 10" at Jackson by New Year's morning, two more at Alta than this morning. It's the layer you want underneath, not the one you want to ski.
 
-The part I care about is Saturday, January 2. It's colder and every model still has it: about 16" at Alta over Saturday and Sunday's reports, landing on top of that dense layer, which is the right order. Colorado gets the same storm Saturday night into Sunday, about 12" at Steamboat by Monday the 4th, though whether it comes through in one piece or slides south is the open question for everyone.
+Saturday, January 2 is the storm I care about. It's colder, just about every model still has it, and I have about 16" at Alta by Sunday morning, most of it falling Saturday and Saturday night. Colorado gets it from Saturday into Sunday night, with about 12" at Winter Park, 11" at Steamboat and 9" at A-Basin by Monday morning, January 4, and Boulder's forecasters now call it one to watch for the north central mountains.
 
-For the Alta trip that puts everything on Sunday, January 3, as a January 1 to 3 trip rather than four days, and Sunday's and Monday's runs should show whether that wave stays whole.
+So the first weekend of January looks good in two places, and Monday is when I pick one for the trip. The question is still where the storm closes off as it leaves. Early and far south, and it shortchanges Alta and northern Colorado both; later and farther north, and there's plenty to go around.
 
-## Long range (2026-12-26, afternoon)
-It's a wet pattern for the West into the new year, with California and the Sierra taking the brunt and our mountains getting what makes it past.
+## Long range (2026-12-27, afternoon)
+It's a wet pattern for the West into early January, and the best of it still goes to California.
 
-Atmospheric rivers hit northern California from Monday and shift south, with major Sierra snow from Tuesday through Thursday, and then the heavy snow moves inland to the Great Basin, Utah and the Tetons around New Year's. Colorado stays dry until the weekend of January 2, its first real storm of the year.
+The rivers of moisture slide down the coast from Wednesday through Friday, with heavy snow high in the Sierra and flooding the worry below it. Utah and the Tetons get what's left from Wednesday, and everyone gets the main trough next weekend, when it swings inland and the storm reforms as a big low east of the southern Rockies. Southern Utah, Arizona and the San Juans are better placed than the northern Rockies.
 
-The reason is a deep trough, the dip in the jet stream that carries storms, parked off the coast under a big block over eastern Canada. Until it moves inland, southwest flow brings mild, moist air with snow levels near 6,000 to 7,000 feet in Utah; the cold comes when the trough itself crosses.
+The engine is a deep trough, the dip in the jet stream that carries storms, parked off the Pacific Northwest under a huge block over eastern Canada. Mild southwest flow lasts until it moves, and the cold arrives with it on Saturday.
 
-I trust the pattern, since the European and American models and the national forecasters all have the trough and call the guidance well clustered. What reaches us is shakier: since this morning every ensemble trimmed its two weeks at Alta, mostly out of the mild first storm.
+I trust that sequence. The European and American models and the national forecasters agree on it. What I don't trust yet is where the low closes off, which decides how big Sunday is in northern Colorado and how long Alta's snow lasts. Monday's runs are the next good look.
 
-What would change it is whether the trough comes inland in one piece, which keeps it cold and snowy for us, or splits and sends its energy south, which favors southern Utah and southern Colorado. Salt Lake and Boulder both flag that split, and Monday's runs should settle a lot of it.
+The week after, the trough weakens and pulls back toward the coast while a ridge builds over the Southwest, so the storms ease off without stopping. The next 15 days section has more.
 
-## Colorado (2026-12-26, afternoon)
-**In the crosshairs.** Sunday brings only a little snow, mostly to Steamboat in the afternoon, then a dry, mild week. The storm to watch arrives Saturday night, January 2, with Sunday the likeliest powder morning: coming, amount open, and the catch is whether it slides south of the northern mountains.
+## Colorado (2026-12-27, afternoon)
+**In the crosshairs.** Sunny and mild from Monday through New Year's Day, after an inch or two in the Park Range Sunday evening. Then the first real storm of the new year arrives Saturday, January 2, and Boulder's forecasters like it for the north central mountains. The catch is a storm that closes off too far south.
 
-## Utah (2026-12-26, afternoon)
-**Wet, but on the warm side.** Sunday's brush-by adds an inch or two before a sunny, mild Monday and Tuesday. The storm that starts Wednesday, December 30 comes in mild, dense and windy and keeps shrinking; the colder wave on Saturday, January 2 is the better part, and it held this afternoon.
+## Utah (2026-12-27, afternoon)
+**Wet, but on the warm side.** Two quiet days, Monday the better, before a mild, dense, windy storm starts Wednesday, December 30, a little sooner than it looked. The colder one on Saturday, January 2 is the prize, and it held again. The catch is whether it breaks off to the south before it finishes with Alta.
 
-## Wyoming (2026-12-26, afternoon)
-**In the middle of it.** Another 3" or so of dry snow lands on Jackson's upper mountain overnight, on top of Friday's foot. After a sunny Monday and Tuesday, the Tetons get mild, denser snow from Wednesday through New Year's Day, with less of the colder January 2 wave than Utah.
+## Wyoming (2026-12-27, afternoon)
+**In the crosshairs.** The Christmas storm is done, and Monday and Tuesday are calm and sunny. Steady, denser snow returns Wednesday and runs through New Year's Day, about 10" at Rendezvous Bowl. Most of the colder storm after it goes to Utah and Colorado.
 
-## AI and regular European (2026-12-26, run 2026-12-26T12:00Z)
-The two European ensembles agree on the pattern through Wednesday, and then the AI one digs the trough over the West deeper from New Year's Eve on, a real gap that lasts into Monday, January 4, apart from Saturday, when they line up. It's the same difference as yesterday, and it held.
+## AI and regular European (2026-12-27, run 2026-12-27T12:00Z)
+The two agree almost perfectly through Wednesday. On Thursday and New Year's Day the AI one digs the trough deeper over the West again, the same difference it has shown for days now, and then they line up for the January 2 storm.
 
-At Alta it shows up almost entirely in the mild first storm. In the 24 hours to New Year's morning, 73% of AI members have meaningful water against 15% of the regular ones; at Jackson it's closer, 77% against 59%. For the January 2 wave they're about even at Alta, and Winter Park's Sunday is a near tie too. My guess is that the AI path would give some of the New Year's storm back to Utah, a few more inches of dense snow under the good layer, without changing the weekend much.
+What changed is the timing at Alta. The regular European now brings the first wave in sooner: in the 24 hours to 5 am Thursday, 33% of its members have meaningful water against 11% of the AI ones. The AI's wet spell comes a day later, 46% against 13% by New Year's morning. At Jackson the AI run is wetter on both mornings, with nearly every member wet by Thursday. For the night into Sunday, January 3 they agree, about nine in ten members at Alta and about four in ten at Winter Park.
 
-I give it a little weight here and no more. Its wet New Year's has held three runs, which is why I don't cut Alta's first half below 7", but every other source moved the other way this afternoon, so it's the upside, not the middle.
+My guess at what it means is the same mild half at Alta, spread differently, sooner on the regular run and later on the AI.
 
-## Next 15 days (2026-12-26, run 2026-12-26T12:00Z)
-Alta looks a little below normal for the 15 days on the European and American ensembles and well above on the AI, and almost all of it is New Year's week, with Saturday, January 2 the biggest day on all three. Jackson looks a bit under normal, its best days Sunday and New Year's Eve. After January 3 the snow spreads thin over many days, a wet pattern more than a storm, with Tuesday, January 5 the likeliest bigger day.
+I give it a little weight for New Year's and none for the January 2 storm, where they already agree. That agreement is the part to plan around.
 
-Every ensemble came down this afternoon for the same days, the European and American by about 10" at Alta and the AI by more, and most of the cut came out of Wednesday to Friday. Saturday held.
+## Next 15 days (2026-12-27, run 2026-12-27T12:00Z)
+Alta comes out near a normal 15 days on the European, a little under on the American and well above on the AI. Most of it is still one day, Saturday, January 2, the biggest on all three, about 17" falling that day on the European and its AI version and about 11" on the American. Jackson runs a little under normal on the European and well short on the American, with its best stretch Wednesday and New Year's Eve.
 
-The snow ratio near 9 to 1 from Wednesday to Friday keeps those days dense and touchy to a degree of warming. I'd dismiss the AI's 7" on Monday, January 4, which the other two barely have. For the trip's mornings, go by our 7" and 16" at Alta, not the chart's daily averages.
+The European gave back a few inches at Alta since last night's run, almost all of it on Saturday, and moved some of the New Year's snow up to Wednesday. The American didn't move. The storm's day held again, which matters more than the totals.
 
-## Latest look (2026-12-26, 11:31 pm)
-The 00z European brings more water than its last run to the New Year storms at Alta, Jackson and in Colorado, mostly on January 2-3. It is one run, so nothing moved.
+What holds my confidence down is still the size of that Saturday, with the American at about two-thirds of the European. The AI's big Monday, January 4 is still alone, so I'd dismiss it.
+
+After that, Tuesday, January 5 is the likeliest day for more at both places, only a lean. For the trip go by our 10" and 16" at Alta; the chart runs higher on the second storm because it leans on the European's Saturday.
+
+## Latest look (2026-12-27, 6:16 pm)
+Nothing moved. The 18z European run holds New Year's snow at Alta and adds some at Jackson; the 18z American ensemble keeps the January 2 storm in Utah and Colorado.

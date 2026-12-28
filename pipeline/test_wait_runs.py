@@ -163,7 +163,7 @@ def test_a_failed_look_is_said_tried_again_and_never_counts_as_in():
 
 def test_what_the_branches_hold_and_the_callers_clone_left_alone():
     def git(where, *args):
-        return subprocess.run(["git", "-C", str(where), "-c", "user.name=t", "-c", "user.email=t@t", "-c", "commit.gpgsign=false", *args], check=True, capture_output=True, text=True).stdout
+        return subprocess.run(["git", "-C", str(where), "-c", "user.name=t", "-c", "user.email=t@t", "-c", "commit.gpgsign=false", "-c", "maintenance.auto=false", *args], check=True, capture_output=True, text=True).stdout   # since 2.47 git tidies up in the background after a fetch, which can change .git during the check
 
     def save(files, branch):
         git(origin, "checkout", "-q", "--orphan", branch)

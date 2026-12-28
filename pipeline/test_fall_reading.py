@@ -233,6 +233,13 @@ with tempfile.TemporaryDirectory() as t:
     out, code = step("read", t / "save", t / "g.csv", "--reviewed", *dates)
     check(code == 0 and "RRFS: ran wet. 1.500" in out and "HRRR: neither shown" in out and "days to" not in out and "| 2027-01-01 |" in out,
           "the winter reading runs, labels the planted wet model, and has no operational split")
+    late = ("--first", FIRST, "--last", LAST + dt.timedelta(1))      # one day past what was fetched and saved
+    lost = step("counts", t / "save", t / "g.csv", *late)[0].count("  left out: ")
+    out, code = step("read", t / "save", t / "g.csv", "--reviewed", *late)
+    check(lost > 0 and "refused" in str(code) and f"{lost} left out" in str(code) and not out, "a day not in yet stops the one reading, and nothing is printed")
+    check("refused" in str(step("read", t / "save", t / "g.csv", "--reviewed", "--left-out", lost + 1, *late)[1]), "a wrong number of lost days stops it too")
+    out, code = step("read", t / "save", t / "g.csv", "--reviewed", "--left-out", lost, *late)
+    check(code == 0 and "RRFS: ran wet. 1.500" in out, "with the right number it reads")
 one = fall(same(1.5), same(1.5), water=lambda g, d: 0.3)[fr.NIGHT][0]
 gap = {k: v._replace(rrfs=round(v.gauge * 1.5)) for k, v in one.items()}
 check(len(fr.storms(gap)) == 1 and fr.lean(gap, "RRFS")[0] == "neither shown", "wet every day is one storm: 1.5 times wet earns no label")

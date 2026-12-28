@@ -146,6 +146,29 @@ def test_hrrr_by_the_next_report_leaves_out_a_place_missing_an_hour():
     assert ad.report_snow(Hours(files), NOW, end)[0] == {}       # the first six hours are missing everywhere
 
 
+class Center:
+    """caic/ on the runs branch: {run: {site: (inches an hour, the page's printed total)}}."""
+
+    def __init__(self, runs):
+        self.files = {f"caic/{r}/{s}.csv": "lead_h,snow_in\n" + "".join(f"{h},{v if h else 0}\n" for h in range(85)) for r, x in runs.items() for s, (v, _) in x.items()}
+        self.files["caic/runs.csv"] = "run_utc,site,total_snow_in\n" + "".join(f"{r},{s},{t}\n" for r, x in runs.items() for s, (_, t) in x.items())
+
+    def read(self, branch, path):
+        assert branch == "runs"
+        return self.files[path]
+
+
+def test_the_avalanche_centers_model_by_the_next_report():
+    end = dt.datetime(2026, 12, 23, 12, tzinfo=UTC)                 # the 24 h from 12z 12/22
+    old, new = {"STEAMBOAT": (0.1, 8.4), "FWAB": (0.1, 8.4), "WINTERPARK": (0, 0.3), "AHIGHLANDS": (0.1, 16.8)}, {"STEAMBOAT": (0.2, 16.8)}
+    snow, runs = ad.center_snow(Center({"2026122206": old, "2026122218": new}), "runs", NOW, end)
+    assert snow == {"STORM": 4.2, "SCEC2": 2.4, "CABTP": 0, "SMASS": 4.8}      # 6 hours of the older run, then 18; all of the older; no hour with snow; the printed total doubles the hours; no Copper
+    assert runs == {"STORM": "2026-12-22T18:00Z", "SCEC2": "2026-12-22T06:00Z", "CABTP": "2026-12-22T06:00Z", "SMASS": "2026-12-22T06:00Z"}
+    refuses(lambda: ad.center_snow(Center({"2026122218": new}), "runs", NOW, end), "no run")            # its first six hours are in no run
+    refuses(lambda: ad.center_snow(Center({"2026122206": old}), "runs", NOW + 25 * H, end + 24 * H), "no run")      # too old
+    assert ad.center_snow(None, "runs", dt.datetime(2027, 5, 2, tzinfo=UTC), end) == ({}, {})             # the saves are over: no complaint
+
+
 def zone(level, word, lat=40.577, lon=-111.638, **kv):
     box = [[lon - 0.1, lat - 0.1], [lon + 0.1, lat - 0.1], [lon + 0.1, lat + 0.1], [lon - 0.1, lat + 0.1], [lon - 0.1, lat - 0.1]]
     return {"id": 1, "geometry": {"type": "Polygon", "coordinates": [box]},
@@ -295,7 +318,7 @@ def test_the_go_page():
       at("2026-12-23T10:55Z"); out.late = goPage(e);
       at("2026-12-22T10:55Z");
       let x = copy(); x.resorts[1].gauge_in = x.resorts[1].stake = null; delete x.resorts[1].more["9"]; out.gap = goPage(x);
-      x = copy(); x.resorts[1].stake = { in: [3, 5], since: "last cleared, noon or 4 pm" }; delete x.stakes.example; out.stake = goPage(x);
+      x = copy(); x.resorts[1].stake = { in: [3, 5], since: "4 pm" }; delete x.stakes.example; out.stake = goPage(x);
       x = copy(); x.pick.call = "SKIP"; out.off = goPage(x);
       x = copy(); x.pick.why = x.read[0] = "<img src=x>"; x.rival.url = "javascript:alert(1)"; out.safe = goPage(x);
       x = copy(); x.road.day = "2026-12-21"; out.nodrive = goPage(x);
@@ -326,7 +349,7 @@ def test_the_go_page():
     assert "as of 3:55 am" in text("day") and "Leave by 5:15" in text("day")
     assert text("day").count("Not read") == 1 and text("gap").count("Not read") == 3      # the foot's heading; then the stake and the 9 am range too
     assert '2" deeper gauge, since 4 pm Gauges nearby' in " ".join(text("day").split()) and 'Gauges nearby, 4 pm to 3 am: 4", 5", 2" deeper' in text("day") and '4", not read, 2" deeper' in text("gap")
-    assert '3–5"' in text("stake") and "since last cleared, noon or 4 pm" in text("stake") and "Example stakes" in text("day") and "Example stakes" not in text("stake")
+    assert '3–5"' in text("stake") and "since 4 pm" in text("stake") and "Example stakes" in text("day") and "Example stakes" not in text("stake")
     order = [text("day").index(x) for x in ("Leave by", "On the stakes", "still gets the nod", "Still to come", "How it'll ski", "Where to ski", "The drive", "Avalanche danger")]
     said = " ".join(json.loads(example)["read"])
     assert order == sorted(order) and 80 <= len(said.split()) <= 110 and not re.search(r"roads? (is|are) (fine|clear|good)|\bdry\b|report", said, re.I)

@@ -1481,7 +1481,7 @@
   }
   const regionOf = (c) => Object.keys(D.regions).find((r) => D.regions[r].sites.includes(c));
 
-  /* Short range, the next morning's report only: HRRR beside the average of Utah's RRFS ensemble, its lowest to highest member in small type. A model with nothing in has no column. */
+  /* Short range, the next morning's report only: HRRR beside the average of Utah's RRFS ensemble, its lowest to highest member in small type, and in Colorado the CAIC WRF, the avalanche center's 2 km model. A model with nothing in has no column. */
   function shortRange(sites) {
     const at = sites.filter((c) => c !== "GTFM"),
       x = (c) => D.sites[c].short || {},
@@ -1497,31 +1497,42 @@
       models = [
         ["hrrr", "HRRR"],
         ["rrfs", "Utah RRFS"],
+        ["center", "CAIC WRF 2 km"],
       ].filter(([k]) => at.some((c) => x(c)[k] != null)),
-      two = models.length === 2,
+      count = models.length,
       has = (k) => models.some(([m]) => m === k),
       utah = at.filter((c) => x(c).rrfs != null),
-      starts = [...new Set(utah.map((c) => D.runs.rrfs[c]))].sort().reverse(),
+      /* The newest run, then any older one with the places that still have it. */
+      runsAt = (list, run) =>
+        [...new Set(list.map(run))]
+          .sort()
+          .reverse()
+          .map((t, i) => zrun(t) + (i ? ` (${names(list.filter((c) => run(c) === t))})` : ""))
+          .join(", "),
       far = utah.filter((c) => D.sites[c].proxy),
       newest = [
         has("hrrr") ? `HRRR ${zrun(D.short.hrrr)}` : "",
-        has("rrfs") ? `Utah RRFS ${starts.map((t, i) => zrun(t) + (i ? ` (${names(utah.filter((c) => D.runs.rrfs[c] === t))})` : "")).join(", ")}` : "",
+        has("rrfs") ? `Utah RRFS ${runsAt(utah, (c) => D.runs.rrfs[c])}` : "",
+        has("center") ? `CAIC WRF 2 km ${runsAt(at.filter((c) => x(c).center != null), (c) => D.short.center[c])}` : "",
       ].filter(Boolean),
-      line = [two ? "Neither has proven better." : "", has("rrfs") ? "Small numbers: the lowest and highest of Utah's six members." : ""]
+      line = [count > 1 ? `${count > 2 ? "None" : "Neither"} has proven better.` : "", has("rrfs") ? "Small numbers: the lowest and highest of Utah's six members." : ""]
         .filter(Boolean)
         .join(" "),
       runs = `Newest runs: ${newest.join("; ")}.`,
       more = [
         has("rrfs") ? "Utah RRFS is the average of the University of Utah's snow ensemble, built on NOAA's RRFS." : "",
         far.length ? `Its charts are for ${far.map((c) => `${esc(D.sites[c].proxy)} (${esc(D.sites[c].name)})`).join(", ")}, a few miles away.` : "",
+        has("center")
+          ? `CAIC WRF 2 km is the Colorado Avalanche Information Center's own model. On mornings of 4" or more the center found it low, as any model tends to be. Its point is about 1,000 ft below the stake at Steamboat, 500 ft below at Copper and 300 ft below at Winter Park${x("SMASS").center != null ? ", and Snowmass's is at Aspen Highlands" : ""}. A run is up about 8 hours after it starts, so it is often older than the others.`
+          : "",
         `${runs} Hours before a run began come from an earlier run${has("rrfs") ? " and add no spread" : ""}.`,
       ].filter(Boolean);
     let body;
     if (!models.length) body = `<p class="sub">No short-range run is in for ${day}'s morning report.</p>`;
-    else if (two && at.every((c) => x(c).rrfs < 0.2 && x(c).hrrr < 0.2))
-      body = `<p class="sub">No new snow for ${day}'s morning report in either short-range model.</p><p class="small">${runs}</p>`;
+    else if (count > 1 && at.every((c) => models.every(([k]) => x(c)[k] < 0.2)))
+      body = `<p class="sub">No new snow for ${day}'s morning report in ${count > 2 ? "any of the three short-range models" : "either short-range model"}.</p><p class="small">${runs}</p>`;
     else
-      body = `<p class="sub">New snow for ${day}'s morning report, from ${two ? "two short-range models" : "one short-range model"}. Not our forecast.</p>
+      body = `<p class="sub">New snow for ${day}'s morning report, from ${["one short-range model", "two short-range models", "three short-range models"][count - 1]}. Not our forecast.</p>
       <table class="tbl short"><thead><tr><th></th>${models.map(([, name]) => `<th class="n">${name}</th>`).join("")}</tr></thead><tbody>${at
         .map(
           (c) =>
@@ -2061,7 +2072,7 @@
        pick {call, name, site, leave, why (only when there is no `read`, or the day is off)}   rival {name, site, say, button, url} or null
        resorts [{site, name, gauge_in, more {"9","12","16"}: [low, high] from `from`, tapers, stake null or {in: [low, high], since}}]; null = not read
          stake: by eye, this morning's reading less last evening's, so since is one time for all ("5:20 pm"); no evening reading: since is that stake's own
-         ("last cleared, noon or 4 pm"). Can't read it: null, and the gauge's number stands there under its own name and hours.
+         (Winter Park's: "4 pm"). Can't read it: null, and the gauge's number stands there under its own name and hours.
        stakes {at: the pictures' time, example: true only when the numbers are made up}
        read [two paragraphs]: the write-up. 80 to 110 words in all, casual, Aybars's voice: plain and direct, a skier talking to a friend; a weather word is fine
          where it's the right one. Why the pick, what fell, what's left and when it quits, where the models split, the drive. Facts only from this page's own

@@ -76,7 +76,7 @@ def test_a_barred_resort_is_never_fetched():
     with contextlib.redirect_stdout(f):
         assert sc.main([*sc.OTHERS, "XXX"], NOW, never) == 0
     out = f.getvalue()
-    assert "XXX: no stake cam known" in out and "Winter Park: never fetched; wiped noon or 4 pm, not settled" in out, out
+    assert "XXX: no stake cam known" in out and "Winter Park: never fetched; wiped 4 pm, by the resort's page" in out, out
     assert "http" not in out and "rm -r" not in out, out
     assert set(sc.CAMS) == {"CO070", "CLN", "JHRV"} and not set(sc.CAMS) & set(sc.OTHERS)
 
@@ -87,7 +87,7 @@ def test_the_steps_keep_the_limits():
     for x in ("timeout 60 python3 pipeline/stake_cams.py", "eyeball estimate", "experimental", "never a report", "`live/stakes.csv`", "at least 2\"", "Not read by 3:50: leave it out",
               "never fetch its cam", "never saved, committed or posted", "never moves the pick by itself",
               "never ask to connect", "One page load a run, no click on a cam.", "over 30 minutes old", "Only the 24-hour side",
-              "since it was last cleared (noon or 4 pm)", "Never rank stakes cleared at different times on the number alone"):
+              "at Winter Park, `3 to 4\" since 4 pm`", "Never rank stakes cleared at different times on the number alone"):
         assert x in s, x
     urls = [u for u in s.split("`") if "opensnow.com" in u]
     assert urls == ["https://opensnow.com/user/favorites/cams"], urls

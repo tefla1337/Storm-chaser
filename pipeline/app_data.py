@@ -17,7 +17,8 @@ Where each number comes from, so the page can never disagree with the brief:
   utah_fam_read.plausible(), as the scorer reads them; where the two lines overlap only the visible one is read: `about`, `one`). A morning with a missing end is left out. NBM's low, high and gust: flow runs/nbm, 6 am to 6 am MT.
 - Next 60 h by the hour: the RRFS ensemble's mean snow, from the Utah chart as saved (rrfs/<day>.csv, part B, `verified` only).
 - Short range for the next morning report only (Aybars, Dec 23: no days past that): HRRR (app_days.report_snow()) beside the average and the range of
-  Utah's RRFS ensemble (short_morning()). Neither is shown to be better (research/PLAN.md section 11 is the live test).
+  Utah's RRFS ensemble (short_morning()). Neither is shown to be better (research/PLAN.md section 11 is the live test). In Colorado also the avalanche
+  center's 2 km model (app_days.center_snow(); Aybars, Dec 27: "alongside our other short range models"), graded in section 72.
 - Wind, temperature: the NWS grid's 6 h steps. 700 hPa flow: IFS ensemble (flow runs/), hidden where it is under the model's ground.
 - Days with snow in the models: share of members with 1 mm+ of water per day (flow runs/), five ensembles, raw grid: timing, not amounts.
 - What fell: live/reported.csv, the newest row per morning at each site's scored stake; base and open terrain from the resort headline.
@@ -986,6 +987,7 @@ def build(main, git, now, maps, online=True):
     point = lambda c: tuple((SITES[c].get("fcst_point") or SITES[c])[k] for k in ("lat", "lon"))
     asked = {"snow by the hour (HRRR, NBM)": lambda: days.snow_by_part(git, now, nxt), "avalanche danger": lambda: days.avalanche(now),
              "HRRR snow by the next report": lambda: days.report_snow(git, now, next_report(now)),
+             "the CAIC WRF": lambda: days.center_snow(git, runs, now, next_report(now)),
              "NWS weather alerts": lambda: days.alerts({k: {c: point(c) for c in v["sites"] if c != "GTFM"} for k, v in REGIONS.items()}, now),
              "direct sun (HRRR)": lambda: read_light(maps, now), "the hours on top of the mountains (HRRR)": lambda: read_wind(maps, now),
              "snow along the drive from Denver": lambda: read_drive(maps, now), "the storm radar": lambda: read_radar(git, maps, now)}
@@ -996,7 +998,7 @@ def build(main, git, now, maps, online=True):
                 got[what] = job.result()
             except Exception as e:  # noqa: BLE001
                 problems.append({"what": what, "why": f"{type(e).__name__}: {e}"[:200]})
-    snow, data["avalanche"], hrrr, alerts, light, wind, road, radar = got.values()          # None: not read, which the page says; never "no danger" or "no alerts"
+    snow, data["avalanche"], hrrr, center, alerts, light, wind, road, radar = got.values()          # None: not read, which the page says; never "no danger" or "no alerts"
     problems += [{"what": "some of the snow along the drive from Denver", "why": x} for x in road or []]
     problems += [{"what": "the newest run on the storm radar", "why": x} for x in radar or []]
     data["alerts"], data["alertsMissed"] = alerts or (None, {})
@@ -1020,9 +1022,11 @@ def build(main, git, now, maps, online=True):
         for c, hill in wind[1].items():
             m[c]["top"] = {k: hill[k] for k in ("at", "miss", "note") if k in hill} | {"ft": wind[2][hill["top"]]["ft"], "hours": [
                 {k: h[k] for k in ("t", "mph", "dir")} for h in wind[0]["maps"][hill["top"]]["hours"] if h["t"] > wind[0]["run"]]}
-    data["short"] = {"d": next_report(now).date().isoformat(), "hrrr": hrrr and hrrr[1]}
+    data["short"] = {"d": next_report(now).date().isoformat(), "hrrr": hrrr and hrrr[1], "center": center[1] if center else {}}
     for c, x in (hrrr[0] if hrrr else {}).items():
         m[c].setdefault("short", {})["hrrr"] = x
+    for c, x in (center[0] if center else {}).items():
+        m[c].setdefault("short", {})["center"] = x
     if snow:
         data["next"]["snow"], data["next"]["runs"] = snow
     data["routes"] = {k: {"name": v["name"], "status": v["status"], "places": list(v["points"])} for k, v in days.ROUTES.items()}

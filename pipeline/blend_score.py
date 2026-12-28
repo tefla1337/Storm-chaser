@@ -1313,7 +1313,7 @@ def snow_member_table(rows, source, reported_only):
     if reported_only:   # reported side only: a 12"+ group is the reported 12"+ mornings, never a Blend-only 12" call
         groups = [(title, [x for x in xs if x["obs_snow"] >= t], t, graded) for title, xs, t, graded in groups]
         out = [f"| Slice ({source}) | Reported mornings × leads | Independent storms (runs of 6\"+ mornings) | Status | "
-               f"Blend p50 at the slice's water bar (both; {bars}) | Blend p90 at it (range reached it) | Neither |",
+               f"Blend p50 at the slice's water bar (both; {bars}) | Blend p90 at it (includes 'both') | Neither |",
                "|---|---|---|---|---|---|---|"]
         for title, xs, t, graded in groups:
             k = len({storms[x["key"]] for x in xs})
