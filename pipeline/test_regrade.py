@@ -41,7 +41,7 @@ def row(first=D(2025, 1, 10), lead=4, n=2, utah=10., chart=14., read=-10., place
 # ---------- the versions ----------
 one = lambda name, r: next(v.number(r) for v in g.VERSIONS if v.name == name)  # noqa: E731
 close = lambda a, b: abs(a - b) < 1e-9  # noqa: E731
-check([v.name for v in g.VERSIONS][:4] == ["plain", "m13", "m14", "own"], "the versions, oldest first")
+check([v.name for v in g.VERSIONS][:4] == ["plain", "m13", "m14", "m21"], "the versions, oldest first")
 for day, up in ((D(2024, 12, 31), 0), (D(2025, 1, 1), 1), (D(2025, 4, 10), 1), (D(2025, 4, 11), 0)):
     check(close(one("m13", row(day)), 11 if up else 10) and close(one("plain", row(day)), 10), f"the tenth on {day}: {bool(up)}")
 check(close(one("m13", row(utah=5.)), 5.5) and close(one("m13", row(utah=4.99)), 4.99), "the tenth starts at 5 inches")
@@ -51,8 +51,8 @@ small, warm, none = row(chart=4.9), row(read=-7.), row(chart=None)
 check(all(close(one("m14", r), 11) for r in (small, none, warm)), "a chart under 5 inches, none at all, or a warm storm: Utah's middle and the tenth")
 check(g.chart_or_why(row(chart=4.9, read=-5.)) == "warm" and g.chart_or_why(row(chart=0., read=0.)) == "under 5", "warm is looked at before under 5, but a dry chart isn't a warm storm")
 check(one("m14", row(read=-7.1)) == 14 and one("m14", row(chart=4.96)) == 4.96, "the lines at -7 C and 5 inches, rounded as the live command rounds them")
-check([one("own", row(read=a, warm=b)) for a, b in ((-10., -7.), (-7., -10.), (-10., -7.1), (-10., -7.04))] == [11, 14, 14, 11] and one("own", row(chart=4.9, warm=-5.)) == one("own", row(chart=None)) == 11, "own: the same line on the model's own temperature")
-check(one("own", row(warm=-5., crest=-8.)) == 14 and one("own", row(warm=-8., crest=-5.)) == 11, "weighed as the live rule weighs it, not over all members alike")
+check([one("m21", row(read=a, warm=b)) for a, b in ((-10., -7.), (-7., -10.), (-10., -7.1), (-10., -7.04))] == [11, 14, 14, 11] and one("m21", row(chart=4.9, warm=-5.)) == one("m21", row(chart=None)) == 11, "m21: the same line on the model's own temperature")
+check(one("m21", row(warm=-5., crest=-8.)) == 14 and one("m21", row(warm=-8., crest=-5.)) == 11, "weighed as the live rule weighs it, not over all members alike")
 check(all(v.number(row(place="JHRV")) == 10 for v in g.VERSIONS), "one number at Jackson")
 
 
@@ -238,7 +238,7 @@ check([g.due(r) for r in early] == [(12, 31)] and [g.due(r) for r in late] == [(
 
 # ---------- the page ----------
 alta, jackson = page.split("## Jackson")
-check(all(f"- **{b} against {a}: " in alta for a, b in (("plain", "m13"), ("m13", "m14"), ("m14", "own"), ("plain", "own"))), "Alta: each version against the one before, and the newest against plain")
+check(all(f"- **{b} against {a}: " in alta for a, b in (("plain", "m13"), ("m13", "m14"), ("m14", "m21"), ("plain", "m21"))), "Alta: each version against the one before, and the newest against plain")
 check("against" not in jackson and "printed once" in jackson and jackson.count("| All | all versions |") == 1, "Jackson: one number, printed once")
 check(all((f"| {k} | m14 | " in alta) == (k != "Warm, November and December") for k in [*g.GROUPS, "Every total"]) and "clears nothing" in page and "The computed number only, not our calls" in page and "flattered" in page, "every kind of storm there is, the totals without a floor, and the limits, on the page")
 cells = {k.strip("| "): [c.strip() for c in rest.strip("| ").split("|")] for line in alta.split("by kind of storm")[-1].splitlines() if re.match(r"\| \w+ against", line) for k, rest in [line[1:].split("|", 1)]}

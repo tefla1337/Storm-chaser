@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """The same past storms on every version of our computed storm total at Alta and Jackson.
-Rules, readings and limits: research/PLAN.md section 51; the draft for warm storms at Alta, section 75 (warm_line.py has the rest of it). On section 41's data and code (our_start.py) and section 46's odds (big_odds.py).
+Rules, readings and limits: research/PLAN.md section 51; warm storms at Alta (`m21`), section 75 (warm_line.py has the rest of it). On section 41's data and code (our_start.py) and section 46's odds (big_odds.py).
 
 Usage:
     regrade.py counts DATA                      totals, storms, how often each version differs: opens no report
@@ -71,7 +71,7 @@ def m14(r):
     return m13(r) if x is None or isinstance(x, str) else x
 
 
-def own(r):
+def m21(r):
     """m14 on the model's own temperature: section 75. The live chart saves it by 6 hours; here it is the past forecasts' stand-in."""
     return m14(r._replace(read=r.crest))
 
@@ -81,9 +81,9 @@ VERSIONS = [
     Version("plain", plain, "the middle of Utah's two lines, standing in for everything up to m12"),
     Version("m13", m13, "at Alta a tenth more from January 1 to April 10"),
     Version("m14", m14, "at Alta the 15-day chart's middle, but in warm storms: -7 C or warmer 400 m above the stake, read back from the chart's own snow ratio"),
-    Version("own", own, "a draft: `m14` on the model's own temperature, since on past forecasts the one read back came out about 1 C too cold near the line"),
+    Version("m21", m21, "`m14` on the model's own temperature, saved with each run, since on past forecasts the one read back came out about 1 C too cold near the line"),
 ]
-LIVE = "own"
+LIVE = "m21"
 
 
 # ---------- the storms ----------

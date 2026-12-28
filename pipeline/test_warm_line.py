@@ -44,7 +44,7 @@ def call(warm=-6., first=D(2010, 1, 10), now=10., y=10., lead=4):
 # ---------- the line, and what goes out slowly ----------
 check([w.fade(row(t)) for t in (-9., -8., -7., -6., -3.)] == [20, 20, 15.5, 11, 11], "fade: all of the chart at -8 C, half at -7, none at -6, the rest today's start")
 check(w.fade(row(-7., chart=4.9)) == w.fade(row(chart=None)) == 11 and w.fade(row(-7., D(2024, 12, 20))) == 15 and w.fade(row(-7., D(2025, 4, 20))) == 10, "a chart under 5 inches or none: today's start; before January no tenth; outside the chart's months neither")
-check(w.NUMBER["own"] is g.own and [w.near(row(t)) for t in (-9.1, -9., -5., -4.9)] == [False, True, True, False], "own is regrade.py's; near the line is -9 to -5 C")
+check(w.NUMBER["m21"] is g.m21 and [w.near(row(t)) for t in (-9.1, -9., -5., -4.9)] == [False, True, True, False], "m21 is regrade.py's; near the line is -9 to -5 C")
 off = w.arithmetic()
 check(off[14] > -.1 and off[14] < .1 and -1.3 < off[10] < -1 and all(a < b for a, b in zip(off.values(), list(off.values())[1:])), "the read-back at a true -7 C: right near 14 m/s, 1.1 C too cold at 10, colder the calmer it is")
 
@@ -54,10 +54,10 @@ a, b = row(-7.5, read=-8.), row(-10., D(2025, 2, 1), lead=5)
 rows = [a, later(a, warm=-6.5, crest=-6.5, read=-7.4), b, later(b, chart=24.), row(-10., D(2025, 3, 1)), row(-10., D(2025, 3, 9), utah=2., chart=3.), later(row(-10., D(2025, 3, 9), utah=2., chart=3.))]
 ps = w.a_day_apart(rows)
 check(ps == [(rows[0], rows[1]), (rows[2], rows[3])], "the same mornings from the run a day later, where the first is a storm and the second is there")
-check([w.moves(ps, k).tolist() for k in ("m14", "own")] == [[0, 4], [9, 4]] and close(w.moves(ps, "fade")[0], 4.5), "how far each version's number moves")
-check([w.crossed(ps, k).tolist() for k in ("m14", "own")] == [[False, False], [True, False]], "which pairs change sides, each by its own temperature")
+check([w.moves(ps, k).tolist() for k in ("m14", "m21")] == [[0, 4], [9, 4]] and close(w.moves(ps, "fade")[0], 4.5), "how far each version's number moves")
+check([w.crossed(ps, k).tolist() for k in ("m14", "m21")] == [[False, False], [True, False]], "which pairs change sides, each by its own temperature")
 less, (was, now) = w.steadier(ps)
-check(close(less, .5) and close(was, 9) and close(now, 4.5), "fade's 90th percentile beside own's, only on the pairs near the line")
+check(close(less, .5) and close(was, 9) and close(now, 4.5), "fade's 90th percentile beside m21's, only on the pairs near the line")
 
 # ---------- the older winters ----------
 with tempfile.TemporaryDirectory() as tmp:

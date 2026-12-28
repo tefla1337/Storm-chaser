@@ -5305,10 +5305,10 @@ Table: `research-data`, `our-start/regrade.md`. Scripts: `research/regrade.py`, 
 
 ## Does reading a storm's temperature right mend the warm storms at Alta? (PLAN §75; Dec 28 2026)
 
-**For Aybars: it takes out part of the extra, not all of it, and it needs your yes.** On past storms the computed starting number for warm Alta storms came to 1.22 times what fell. With the storm's temperature read right it is 1.11. Half of the reports should be above a good number: 32% were, now 39%. From January to April 10, the months it matters for now, it goes from 1.16 to 1.04, and from 35% above to 45%. The average miss in warm storms goes from 5.8" to 5.5", a lean that could be luck. Nearly all colder storms stay as they are.
+**For Aybars: it takes out part of the extra, not all of it. Live since December 27, on your yes.** On past storms the computed starting number for warm Alta storms came to 1.22 times what fell. With the storm's temperature read right it is 1.11. Half of the reports should be above a good number: 32% were, now 39%. From January to April 10, the months it matters for now, it goes from 1.16 to 1.04, and from 35% above to 45%. The average miss in warm storms goes from 5.8" to 5.5", a lean that could be luck. Nearly all colder storms stay as they are.
 **What was wrong.** The rule says a warm storm keeps the older, lower start, because the 15-day chart reads high in them. But the temperature was worked back from the chart's own snow ratio, which depends on the wind too. Near the line, in anything but strong wind, that came out about 1 C colder than the model had it. So nearly half of the warm totals passed for cold ones and got the chart's number. The mend saves the model's own temperature with each run and uses it. This is the rule as it was meant, not a new one.
 
-Six winters, 2020-21 to 2025-26, §51's totals of 2 or 3 mornings where the two raw forecasts average 6"+. Rules and code were reviewed twice and fixed before the one run (ceab50f). `m14` is the rule as it stands, `own` the mend.
+Six winters, 2020-21 to 2025-26, §51's totals of 2 or 3 mornings where the two raw forecasts average 6"+. Rules and code were reviewed twice and fixed before the one run (ceab50f). `m14` is the rule as it stood, `own` the mend, now `m21`.
 
 **1. Put to Aybars.** By §51's words "No clear difference" over all storms: average miss -0.04" (-0.10 to +0.02), closer in 3 of 6 winters. It could hardly say more, since only 258 of 3,962 totals change.
 
