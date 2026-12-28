@@ -49,6 +49,7 @@ import day_split  # noqa: E402
 import nws_rows as nr  # noqa: E402
 import save_update as su  # noqa: E402
 import score_forecasts as sf  # noqa: E402
+import storms  # noqa: E402
 from archive_storms import season_branch  # noqa: E402
 from rules_check import brief_files  # noqa: E402
 from utah_fam_read import plausible  # noqa: E402
@@ -166,7 +167,7 @@ def brief(main):
             "fell": pick("What fell"), "regions": {k: {"am": pick(r["heading"]), "pm": region_part(pm, r["heading"])} for k, r in REGIONS.items()}}
 
 
-WORDS = {"Headline": "headline", "What changed": "changed", "Overall": "overall", "Long range": "long", "Colorado": "colorado", "Utah": "utah", "Wyoming": "wyoming", "AI and regular European": "ai", "Next 15 days": "plume"}
+WORDS = {"Headline": "headline", "What changed": "changed", "Overall": "overall", "Long range": "long", "Colorado": "colorado", "Utah": "utah", "Wyoming": "wyoming", "AI and regular European": "ai", "Next 15 days": "plume", "Storms": "storms"}
 
 
 def dated(main):
@@ -376,6 +377,9 @@ def radar(text):
     return out if any("when" in r for r in out) else None
 
 
+START = re.compile(r"\bstart=(chart|utah)\b")       # in a row's note: which chart our number began from, the 15-day one or Utah's (v2/UPDATES.md)
+
+
 def our_calls(main, today):
     """{site: [card, ...]} of the newest issue day, windows not yet fully reported. A brief logs no new row for a storm already
     falling, so an earlier day's call also stays until its last report, if its first report is in and no newer call covers those mornings.
@@ -395,6 +399,7 @@ def our_calls(main, today):
     for k, _ in newest:
         if not any(k[:2] == h[:2] and sf.share_morning(k[2:], h[2:]) for h in held):
             held.append(k)
+    began = {k[1:]: m[1] for k, r in sorted(ours, key=lambda x: (x[0][0], clock(x[1]))) if (m := START.search(r.get("note") or ""))}      # the last look that says it
     looks = sorted({k[0] for k, _ in ours}, reverse=True)
     issued = looks[0] if looks else None
     rest, inside, tail = rests(main, today, dict(ours), [k for k, _ in newest], held, looks[:7])
@@ -415,7 +420,7 @@ def our_calls(main, today):
             "issued": look, "first": c["first"].isoformat(), "last": c["last"].isoformat(), "head": head, "dates": dates,
             "lo": c["lo"], "ml": c["ml"], "hi": c["hi"], "band": b, "odds": bv.odds(c),
             "change": ch and {"by": ch[0], "since": ch[1]}, "trend": [{"day": d, "pm": u == "pm", "ml": v} | ({"mid": True} if u == "mid" else {"at": sf.clock(dt.time.fromisoformat(u[-5:]))} if "+" in u else {}) for d, u, v in c["trend"]],
-            "alone": al and {"day": al["day"].isoformat(), "lo": al["lo"], "ml": al["ml"], "hi": al["hi"]}}
+            "alone": al and {"day": al["day"].isoformat(), "lo": al["lo"], "ml": al["ml"], "hi": al["hi"]}, "start": began.get((c["site"], c["first"], c["last"]))}
         if key in tail:
             card["part"] = number(tail[key])
         if key in rest:                      # its storm's own card comes later: that number is older
@@ -909,6 +914,8 @@ def updates(main, now, today, data, calls, m):
         sides(r)
     here = su.same_words(got[0], data["overview"], data["states"], data["brief"])
     past = got[1:] if here else got[:EARLIER]
+    for u in past:
+        u["storms"] = storms.build(u["calls"], u["overview"].get("storms"), when(u["at"]).astimezone(MT).date())[0]
     return {"at": got[0]["at"] if here else None, "changed": past and {"since": past[0]["at"], **su.changes(past[0], calls, data["decisions"], today)} or None,
             "moved": su.moved(got[0], m, today) if here else [], "earlier": [{k: v for k, v in u.items() if k not in ("models", "runs")} for u in past]}
 
@@ -927,6 +934,7 @@ def build(main, git, now, maps, online=True):
     part("brief", lambda: brief(main), None)
     part("words", lambda: words(main, today, data["brief"]), ({"overall": None, "ai": None}, {}, []))
     data["overview"], data["states"], odd = data.pop("words")
+    told = data["overview"].get("storms")
     data["written"] = written_day(main, today)
     for h in odd:
         problems.append({"what": f"the section \u201c{h[:60]}\u201d of the write-up", "why": "heading not understood"})
@@ -962,6 +970,9 @@ def build(main, git, now, maps, online=True):
             problems.append({"what": what, "why": str(e)[:200]})
     m, data["runs"] = models(git, runs, now, problems, maps)
     issued, calls, data["timing"] = data.pop("calls")
+    part("storms", lambda: storms.build(calls, told, today), ([], []))
+    data["storms"], lost = data["storms"]
+    problems += [{"what": f"the words \u201c{x[:60]}\u201d", "why": "no storm of ours on those mornings, or a heading not understood"} for x in lost]
     part("split", lambda: day_split.add(calls, m, today, now, su.load(main, day_split.KEPT), keep=True), None)      # onto each of our calls: which day it snows
     del data["split"]
     def lefts():                             # a storm under way: what of our number the reports don't hold yet

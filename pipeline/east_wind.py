@@ -54,5 +54,5 @@ def line(run, compass):
     if len(gone) == len(days):
         return head + f"not known, the {run['run'][8:]}z run has no such wind saved."
     return (head + (f"**EAST for the report of {', '.join(all_)}**: the card \"East wind: half of the ensembles' number at Winter Park\"" if all_ else "none")
-            + (f"; only one run of the 31 has it for {', '.join(one)}: lean low, no cut" if one else "") + (f"; not known: {', '.join(gone)}" if gone else "")
+            + (f"; in the control run but not in the average for {', '.join(one)}: lean low, no cut" if one else "") + (f"; not known: {', '.join(gone)}" if gone else "")
             + f" ({run['run'][8:]}z run, reports {name(days[0])} to {name(days[-1])}).")
