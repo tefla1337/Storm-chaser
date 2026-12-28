@@ -25,6 +25,10 @@ mountain. It never touches GO / WATCH / SKIP and is not for the backcountry.
   `{mountain: {"d": date, "r": {run: g|p|o|h|c}}}`: groomed, partly groomed, open and not groomed, partly open, closed. The page reads it beside
   itself and falls back to the copy in `data.json`. A list that fails, uses a word it doesn't know or shows nothing open is named on stderr, and that mountain keeps
   the entry already in the output file, so run it over the last good copy.
+- **Closed runs in the ski plan** (Dec 28 2026, Aybars's yes): the newest list counts until it is over 7 days old. A closed run may be back if it was open in the 7 days
+  before the list, or is on hold or expected: it stays in the scores, the plan starts somewhere open and names it under "May be back" or "May still open". Any other closed
+  run is left out, and the plan says so. A list read at 11 am or later settles its own day. The site's `status.json` gives `seen` (last open day), `wait` and `at`, from
+  `pipeline/app_runs.py` on `main`; without them every closed run is left out. The safety line looks at every steep run, open or not. Undo: revert the one commit.
 - **How it is made** (`make/`, in order): terrain and runs `get`, `run`, `extend`, `hi`, `hi2`; wind `wind2` (the average
   of a terrain rule and a WindNinja run); areas `areas`; pictures `photo`, `tex`, `draw3`; sun `sun`; `fine`; blue-run areas and per-run scores `blues`; run ratings
   `rates`; trees beside runs `lined.py --write` (after `rates.py --write`); then `appbuild.py <folder>` bundles the font and three.js and adds the "Experimental" line. The page's own
