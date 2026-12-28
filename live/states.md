@@ -30,7 +30,13 @@ Tuesday, December 29 is a so-so groomer day with patchy or flat light under high
 
 ## Utah (2026-12-28, afternoon)
 ### Ahead
-- **Thu 12/31 – Sun 1/3 · Alta, or Jackson (Tier 1): SKIP.** ~12" at Alta over the Dec 31 and Jan 1 reports, then ~13" over the Jan 2 and Jan 3 reports; Jackson ~14" and then ~5" at Rendezvous Bowl. The trip is saved: the January 2 storm doesn't carry it by itself. Cancel the dog-friendly bed for December 31 to January 3 while it still cancels free, this evening. If you booked Alta parking for those days, cancel it before 8 am on each one, since a no-show can cost $100.
+- **Thu 12/31 – Sun 1/3 · Alta, or Jackson (Tier 2): SKIP.** ~12" at Alta over the Dec 31 and Jan 1 reports, then ~13" over the Jan 2 and Jan 3 reports; Jackson ~14" and then ~5" at Rendezvous Bowl. I'd save the trip: the January 2 storm doesn't carry it by itself. You're still weighing it as a solo trip, and it would have to come back to about 16" at Alta and look clearly better than Colorado. Decide Tuesday 12/29 by 1:30 pm, after the midday runs. If you booked Alta parking for those days, cancel it before 8 am on each one, since a no-show can cost $100.
+
+  **Second opinion: good, not a trip.** It would ski well enough, but I wouldn't spend one of your solo trips on it. The foot we have by Friday morning comes in mild on a strong south wind, then Friday dries out and warms up, and Saturday is mostly waiting for the cold. The day I want is Sunday, with nearly all of the weekend's 13 inches, light and close to calm. That's one great morning for sixteen hours of driving, and getting back to 16 only makes that same morning deeper. Alta has had three storms in this range this month.
+
+  Leaving Friday is the better version, but the low has to take the right track, the cold has to show up on time, and you'd drive home through the same storm. Steamboat could have about 11 inches over Sunday and Monday, cold too, three hours away.
+
+  A second cold morning of six inches or more next to Sunday would turn me. Tuesday's midday European run will show if it's coming. I'm fairly sure, and I'd put two good days at about one in four.
 
 ### Avalanche and roads
 - Avalanche (UAC, Salt Lake at Alta/Snowbird): low (1 of 5), valid Mon 12/28 5:28 am to Tue 12/29 5:28 am MT. Backcountry zone rating, not the ski area's. Problems: https://utahavalanchecenter.org/forecast/salt-lake
@@ -43,7 +49,7 @@ Tuesday, December 29 is a so-so groomer day with patchy or flat light under high
 - **The New Year's half grew, and I'm up two inches to about 12".** NBM's newest run has about 20", Salt Lake's grid about 16" and the European members rose about a fifth. I stay well under NBM because this is the mild, dense, windy part, with snow levels near 6,000 to 7,000 feet and a ratio near 10 to 1, the setup where model snow runs high.
 - **A blind second forecaster said this morning it would skip unless the midday runs brought both families to 16" or more.** They didn't.
 - **Confidence:** medium on the skip. A trough that comes through in one piece would still give Alta a good Saturday, so this is a storm worth skiing if you were there, not one worth the trip.
-- **What would change it:** nothing tonight; the bed is the deadline. If Tuesday's runs suddenly agree on the trough in one piece, that is worth a look as a short solo trip, not this one.
+- **What would change it:** Tuesday's midday runs, in before you decide at 1:30 pm, if they agree on the trough in one piece and bring Alta back near 16".
 
 ### Skiing
 Soft and good. Alta got 2" on Monday's report and Snowbird 1", on bases of 60" (93% open) and 61" (91%). The New Year's snow will ski heavy at first and better once the January 2 snow lands on it. Season: Alta's base is a little below the 66" of December 23.
@@ -82,7 +88,7 @@ Tuesday, December 29 is the calm, mostly sunny one. Wednesday, December 30 turns
 - Runs, grids and posts: NBM 18z Dec 28 · raw grid 12z Dec 28 · setup 12z Dec 28 · Utah Snow Ensemble and 15-day chart 00z Dec 28 · Riverton grid 11:31 am Dec 28, discussion 2:35 am Dec 28 (10:23 am issue) · Alan (post 45996), Monday morning · HRRR and NBM by the hour, 18z Dec 28.
 
 ## Notes (2026-12-28, afternoon)
-Short-range check: none. The 12z RRFS ensemble ends 5 pm Wednesday, December 30, before the January 2 storm that decided the Tier 1 trip, and there is no Tier 3 candidate for Tuesday (dry).
+Short-range check: none. The 12z RRFS ensemble ends 5 pm Wednesday, December 30, before the January 2 storm that decides the New Year's trip, and there is no Tier 3 candidate for Tuesday (dry).
 CAIC WRF: the 06z 12/28 run (no newer run read) is dry at all five Colorado resorts through the December 30 report and has 0.4" at Steamboat's summit on December 31, with NBM at 0.0"; nothing near 3", nothing to grade yet.
 Data gaps: 12z runs in: our own early read of the European ensemble (Open-Meteo's copy still 06z), the AI ensemble, the American ensemble, and the European, American, Canadian and European AI single runs (setup). Not in: the Utah Snow Ensemble (00z Dec 28, 20 h old; its 12z charts post after 4 pm, if at all, so the family amounts are the 00z's), the American AI ensemble (06z), WeatherNext 2 (00z), the 15-day chart and the AI-against-European page (00z). Riverton's newest issue carries its 2:35 am discussion; Colorado's afternoon discussions come later (Grand Junction's and Boulder's of Monday morning and midday were read). Targhee's NWS grid wasn't refreshed. I-80 in Wyoming and Utah not read this afternoon. The second opinion wasn't run: the window became a SKIP in this update. Project memory read; no decision there missing from `DECISIONS.md`. By hand: 18" is Aybars's own mark for this trip (`DECISIONS.md`); "down from about 15"" is Salt Lake's 14.7" grid of 11:31 pm Dec 27.
 Moved the call: NBM 18z (20.5" against 15.8"), Salt Lake's grid (16.0" against 13.7") and the 12z European members (+22%) → Alta 10" → 12" over the Dec 31 + Jan 1 reports. Salt Lake's grid (9.3" against 14.7") and discussion, the 12z European members (−11%) and the 12z American single run nearly dry → Alta 14" → 13" over the Jan 2 + 3 reports, and the Tier 1 trip WATCH → SKIP at Alta and Jackson. Riverton's grid (17.7" against 7.4") with NBM 18z (19.0") and the 12z European members (+12%) → Jackson 12" → 14" over the Dec 31 + Jan 1 reports. Colorado: nothing new.
