@@ -134,7 +134,7 @@ function markdown(text) {
   return out.join("");
 }
 const sentence = (s) => {
-  const m = (s || "").match(/^(.+?[.!?])(?:\s+|$)([\s\S]*)/);
+  const m = (s || "").match(/^((?:\b[ap]\.m\.|.)+?[.!?])(?:\s+|$)([\s\S]*)/);
   return m ? [m[1], m[2]] : [s || "", ""];
 };
 

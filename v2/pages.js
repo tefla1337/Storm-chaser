@@ -1300,7 +1300,7 @@ addEventListener("scroll", () => LAST && history.state?.n === LAST.n && (PLACE[L
 const bySlug = (p) => SITES.find((c) => MTN[c].slug === p);
 function route() {
   let p = location.hash.slice(1) || "home";
-  const jump = /^(choice\d*|changed|case)$/.test(p) && $(`#main #${CSS.escape(p)}`);
+  const jump = /^(choice\d*|changed|case\d*)$/.test(p) && $(`#main #${CSS.escape(p)}`);
   if (jump) return jump.scrollIntoView();
   draws = [];
   hide();
@@ -1340,7 +1340,7 @@ function route() {
   const y = PLACE[LAST.n] || 0;
   scrollTo(0, y);
   if (y) requestAnimationFrame(() => scrollTo(0, y));
-  if (/^(choice\d*|changed|case)$/.test(p)) $(`#${p}`)?.scrollIntoView();
+  if (/^(choice\d*|changed|case\d*)$/.test(p)) $(`#${p}`)?.scrollIntoView();
 }
 /* What a box or a word says when you point at it or tap it. A finger's pointerover names what it touched. The click after it can name a button nearby
    instead (iPhones do that) or, on a plain box, never come. So the click only counts when no pointerover came, or from the keyboard. */
