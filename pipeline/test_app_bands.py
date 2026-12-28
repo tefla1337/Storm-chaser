@@ -193,6 +193,73 @@ def test_a_silent_model_keeps_the_last_file_for_a_while():
     assert len(ab.save(f, made(T(27, 0), nbm=[None], hrrr=[None], rrfs=[None]), T(27, 0))) == 3 and read() == "2026-12-25T14:00Z"
 
 
+def card(first, last, ml, split=(), **more):
+    return {"issued": "2026-12-28", "first": first, "last": last, "head": "H", "lo": ml / 2, "ml": ml, "hi": ml * 2, "band": [1, 2], "split": list(split), **more}
+
+
+def box(at, share, steps=2):
+    return {"at": at, "steps": steps, "share": share, "in": 0, "label": ""}
+
+
+def test_our_call_is_copied_and_ends_on_our_number():
+    c = card("2026-12-31", "2027-01-01", 12., [box("2026-12-30T12:00Z", .25), box("2026-12-31T00:00Z", .375), box("2026-12-31T12:00Z", .375), box("2027-01-01T00:00Z", 0)])
+    nbm = {"from": "2026-12-30T06:00Z", "in": [9, 1, 2, 0, 0, 3, 1]}        # the first step is before the storm; the last box is past its end
+    w, = ab.windows({"calls": [c], "nbm6": nbm})
+    assert (w["in"], w["likely"], w["days"], w["issued"], w["first"], w["last"]) == (12, [1, 2], "H", "2026-12-28", "2026-12-31", "2027-01-01")
+    assert w["t"][0] == "2026-12-30T12:00Z" and w["t"][-1] == "2027-01-01T12:00Z" and len(w["t"]) == 9
+    assert w["so_far"] == [0, 1, 3, 5.25, 7.5, 10.88, 12, 12, 12]           # by NBM's hours in the first box; evenly in the second, where NBM has no snow
+
+
+def test_our_call_with_long_boxes_and_shares_that_miss_one():
+    c = card("2027-01-02", "2027-01-03", 14., [box("2027-01-01T12:00Z", .5, 4), box("2027-01-02T12:00Z", .499, 4)])
+    w, = ab.windows({"calls": [c]})
+    assert len(w["t"]) == 9 and w["so_far"][-1] == 14 and w["so_far"][4] == 7.01
+
+
+def test_our_call_without_a_split_or_without_a_number():
+    w, = ab.windows({"calls": [card("2026-12-31", "2026-12-31", 4., split=()), card("2027-01-02", "2027-01-02", 0.)]})
+    assert w["so_far"] == [0, 1, 2, 3, 4] and w["t"][0] == "2026-12-30T12:00Z"
+    assert ab.windows({}) == [] and ab.windows({"calls": [{**card("2026-12-31", "2026-12-31", 1.), "ml": None, "lo": None, "hi": None}]}) == []
+
+
+def test_a_storm_under_way_shows_what_is_left_and_the_mornings_it_gained():
+    left = {k: v for k, v in card("2026-12-31", "2027-01-01", 5., issued="2026-12-31").items() if k != "head"}
+    gained = [{"first": "2027-01-01", "last": "2027-01-01", "lo": 1., "ml": 2., "hi": 4.}, {"first": "2027-01-02", "last": "2027-01-02", "lo": 2., "ml": 3., "hi": 6.}]
+    a, b = ab.windows({"calls": [card("2026-12-30", "2027-01-01", 12., rest=left, added=gained)]})
+    assert (a["in"], a["days"], a["issued"], a["t"][0]) == (5, "Wed to Fri morning", "2026-12-31", "2026-12-30T12:00Z")
+    odd = [{"first": "2027-01-02", "last": "2027-01-02", "lo": 0., "ml": 1., "hi": 4.}]
+    assert ab.windows({"calls": [card("2026-12-30", "2027-01-01", 12., added=odd)]})[1]["likely"] is None          # the app shows no likely range there either
+    assert (b["in"], b["days"], b["t"][-1]) == (3, "Fri to Sat morning", "2027-01-02T12:00Z") and tuple(b["likely"]) == tuple(ab.bs.band(2., 3., 6.))
+
+
+def test_a_newer_call_goes_onto_a_file_that_was_kept():
+    site = pathlib.Path(tempfile.mkdtemp())
+    (site / "data").mkdir()
+    f = site / "data" / "bands.json"
+    put = lambda ml: (site / "data" / "app.json").write_text(json.dumps({"sites": {"JHRV": {"calls": [card("2026-12-31", "2026-12-31", ml)]}}}))  # noqa: E731
+    put(4.)
+    ab.put_calls(site / "data")
+    assert not f.exists()                                                   # nothing to put it on
+    f.write_text(json.dumps({"made": "x", "maps": {"jackson": {"g": 1, "call": []}, "highlands": {}, "copper": {}}}))
+    ab.put_calls(site / "data")
+    put(6.)
+    was = ab.build
+    try:
+        def broken(*_):
+            raise OSError("a model's file didn't come")
+        ab.build = broken
+        ab.main([str(site)])
+    except OSError:
+        pass
+    else:
+        raise AssertionError("the job has to end red")
+    finally:
+        ab.build = was
+    j = json.loads(f.read_text())
+    assert j["made"] == "x" and j["maps"]["jackson"]["g"] == 1 and j["maps"]["jackson"]["call"][0]["in"] == 6
+    assert j["maps"]["highlands"]["call"] == [] and j["maps"]["copper"]["call"] == []        # no number of ours: the maps show the models
+
+
 if __name__ == "__main__":
     for name, f in list(globals().items()):
         if name.startswith("test_"):
