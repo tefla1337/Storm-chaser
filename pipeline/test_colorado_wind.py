@@ -39,6 +39,9 @@ rs = rs._replace(day=np.arange(n) * 3 + run.toordinal(), r=np.where(k == 1, 2., 
 L = [x for x in w.lines(rs, k, w.KINDS, cm.redraws(rs, 50)) if x.startswith("| only the control") or x.startswith("| neither")]
 check("| 0.50 | 2.00, 0.00\"" in L[0] and L[0].count("-100%") == 5 and "| 1.00 | 0.00, 2.00\"" in L[1], "half is a perfect fix where half fell, and a miss where all of it did")
 check("too few" in w.lines(rs, np.full(n, 9), ["none"], cm.redraws(rs, 10))[-1], "a kind with under five mornings says too few")
+few = cm.Rows(*(np.array(x) for x in ([1] * 5, [2023] * 5, [3, 4, 3, 3, 3], [738900, 738900, 738902, 738905, 738906], [4., 6., 5., 2., 2.], [1., 1., 2., 3., 9.], [0.] * 5, [0.] * 5, [0.] * 5)))
+x = w.spells(few, np.array([True] * 4 + [False]))
+check("3 mornings in 2 spells" in x and "fell in 1, half to all of it in 0, more in 1" in x and "The biggest numbers: Jan 15 2024 to Jan 17 2024; Jan 20 2024" in x.replace("  ", " "), "spells: a day's forecasts are averaged, days two apart are one storm, three are two")
 r = subprocess.run([sys.executable, str(ROOT / "research/colorado_wind.py"), "read", "a", "b", "c", "d.md"], capture_output=True, text=True)
 check(r.returncode != 0 and "--reviewed" in r.stderr, "read refuses without --reviewed")
 print("all good")
