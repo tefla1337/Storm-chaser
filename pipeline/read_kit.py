@@ -328,6 +328,7 @@ def our_side(kit, update, today):
     due = kit.ask("which look backs are due", lambda: look_backs(root, today), [], "run python3 pipeline/lookbacks.py by hand before you open any report")
     held = kit.ask("the report rows to hold back for a look back", lambda: held_reports(root, due), {}, "today's reports may be in these files")
     kit.script(LOOK, "lookbacks.py", f"{today}")
+    kit.script("longer trips ahead, and whether he is considering them (considering.py)", "considering.py")
     kit.step(OUR_ROWS[0], lambda: "\n".join(columns(root, f, held.get(f, ())) for f in CSVS))
     if update == "afternoon":
         kit.step(OUR_ROWS[1], lambda: "\n".join(x for x in read(root, "live/decisions.csv").splitlines() if not x.startswith("#")))

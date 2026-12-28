@@ -1521,6 +1521,10 @@ def test_a_second_opinion_on_a_trip_called_off():
     assert [x[:13] for x in ask(skip, "")] == ["CHECK BY HAND"] and "is he still considering it" in ask(skip, "")[0]
     assert ask(skip, "", day="2027-01-03") == ask(skip.replace("The trip is saved.", "You've ruled it out."), "") == ask(skip.replace("Tier 2", "Tier 3"), "") == [], "six days ahead, one he ruled out, a day trip"
     late = row.replace("2027-01-06 20:00", "2027-01-09 06:00")
+    import considering as cs
+    keep, cs.table = cs.table, lambda path: [dict(zip(cs.COLUMNS.split(","), ("2027-01-03 12:20", "2027-01-09", "2027-01-11", "no", "")))]
+    assert ask(skip, "") == ask(skip.replace("SKIP", "WATCH"), "", log=was) == [], "he said he isn't considering it"
+    cs.table = keep
     assert ask(skip + said, late, day="2027-01-09") == [] and [x[:4] for x in ask(skip + said, late, day="2027-01-10")] == ["MISS"], "he decides on the first ski day itself"
 
 
