@@ -1,0 +1,5 @@
+<!doctype html><meta charset=utf8><style>body{margin:0;background:#123247;color:#fff;font:14px sans-serif}#b{position:relative;width:1180px;height:600px;background:#123247;overflow:hidden}#v{position:absolute;left:280px;top:40px;width:900px;height:506px;background:url(pic.jpg) center/100% 100%;z-index:2;opacity:0;pointer-events:none}iframe{position:absolute;inset:0;width:100%;height:100%;border:0}</style><div id=b><div id=v></div></div><pre id=o></pre><script>
+window.LOG=[];const f=document.createElement('iframe'),t0=performance.now();window.F=f;const say=window.say=m=>f.contentWindow.postMessage(m,'*');
+window.fr=(o={})=>{const a=b.getBoundingClientRect(),c=v.getBoundingClientRect();say({type:'map-frame',box:[c.left-a.left,c.top-a.top,c.width,c.height],bg:[18,50,71],room:[112,28,16,28],...o})};
+addEventListener('message',e=>{if(e.source!=f.contentWindow)return;LOG.push([e.data.type,Math.round(performance.now()-t0),e.data.showing??e.data.awake]);if(e.data.type=='map-hello')fr({awake:+(new URLSearchParams(location.search).get('awake')??1)})});
+f.src='/maps/index.html?m=jackson&panel=1&view=picture&show=snow&storm=2026-12-31';b.append(f)</script>

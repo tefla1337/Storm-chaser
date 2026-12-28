@@ -78,3 +78,17 @@ If the ground, trees or runs changed since, files brought back show the old ones
 `packall.py` still write all three layers, so leave them out when copying new files here.
 
 This branch shares no history with `main` and is never merged into it; it only holds the heavy files.
+
+## Our own forecast on the mountain (Dec 28 2026, Aybars's yes)
+Forecast snow opens on our own number for a storm (`../data/bands.json`, "call", from `pipeline/app_bands.py` on `main`), spread by height only; the models and a wind guess are choices. Without
+"call", or for a mountain that has none (Highlands), it shows the models as before. Rules and checks: `make/snow/RULE-16.md`, last part. Undo: revert the merge.
+
+**For a page around the map.** `?panel=1` leaves only the map. `show=snow|plan`, `storm=<first report morning, YYYY-MM-DD>`, `at=<UTC time, 2026-12-30T18:00Z>`, `view=picture` (Jackson only: the angle
+of its still picture) and `fit=cover` can be in the address. Messages go through `postMessage`, taken only from the page the map sits in:
+- To the map: `{type: "map-set", storm, at, show, view}`; `{type: "map-frame", box: [x, y, w, h] | null, bg: [r, g, b], awake, room: [top, right, bottom, left]}`, where `box` is where that page's
+  16:9 picture sits inside the frame, so the two line up, and `awake: false` stops the drawing while the map is hidden; `{type: "map-enter"}`, into the mountain: the camera flies in, the lens widens to the usual one and
+  the picture's box grows to the whole frame, together, in 1.3 s (at once with reduced motion; a drag takes over); `{type: "map-home"}`, back to the picture's angle, lens and box, 0.9 s from inside.
+  A `map-frame` that comes while inside only keeps the new box for `map-home`.
+- From the map: `map-hello`, `map-ready`, `map-sharp`, `map-set-done {showing, storm}`, `map-frame-done {awake}`, `map-enter-done`, `map-home-done`, `map-out` (Escape was pressed).
+
+**If you change `maps/index.html`,** run `v2/make/stage.py` on `main` against it: the new app's 3D map is made from this page.
