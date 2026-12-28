@@ -2,9 +2,9 @@
 
 Rules: `research/PLAN.md` section 75. Script: `research/warm_line.py`. The table by kind of storm is `our-start/regrade.md`. Totals of 2 or 3 mornings, inches at the Collins stake.
 
-**1. The model's own temperature (`own`) in place of the one read back (`m14`): Put to Aybars.** By section 51's words: No clear difference. On the 258 totals it changes, 36 storms, average miss 4.75" against 5.31", over what fell 1.01 against 1.21, reports above it 44% against 30%; closer in 3 of the 6 winters it changed.
+**1. The model's own temperature (`m21`) in place of the one read back (`m14`): Put to Aybars.** By section 51's words: No clear difference. On the 258 totals it changes, 36 storms, average miss 4.75" against 5.31", over what fell 1.01 against 1.21, reports above it 44% against 30%; closer in 3 of the 6 winters it changed.
 
-**2. The chart's part going out in a straight line (`fade`) in place of `own`: no, on the forecasts alone.** Near the line nine in ten moves from one run to the next stay under 5.8" in place of 6.0", 4% smaller where 20% was asked.
+**2. The chart's part going out in a straight line (`fade`) in place of `m21`: no, on the forecasts alone.** Near the line nine in ten moves from one run to the next stay under 5.8" in place of 6.0", 4% smaller where 20% was asked.
 
 **3. Older warm storms came in nearer today's start.** Warm storms, 281 calls of 69 storms: the stand-in for today's start misses by 6.85", the one for the chart by 7.71"; today's is closer in 10 of 15 winters.
 
