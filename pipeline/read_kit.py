@@ -53,7 +53,7 @@ PAGES = ("flow", "plumes", "obs", "site", "experts")
 STALE_H = {"climo": 8 * 24}      # else 18 h (SCAN.md, "Stale or missing branches")
 CSVS = ("forecasts", "experts", "decisions", "reported", "reported_check", "timing", "setup_reads", "lookbacks")
 MODELS = {"IFS": "ecmwf_ifs025_ensemble", "AIFS": "ecmwf_aifs025_ensemble", "GEFS": "ncep_gefs05", "AIGEFS": "ncep_aigefs025", "WN2": "google_weathernext2_ensemble"}   # as issue_record.py names them
-PATTERN = ("PMDEPD", "PMDMRD")
+PATTERN = ("QPFHSD", "PMDEPD", "PMDMRD")
 LOOK = "look backs, open and due (lookbacks.py)"
 OUR_ROWS = ("the columns you will write, and each file's last 3 rows", "live/decisions.csv, every row")       # their rows quote HRRR, the RRFS, the CAIC WRF or the three-way average
 EAST = "**Colorado's east wind**"
@@ -498,7 +498,7 @@ def discussions(kit, update, everything):
 
 
 def pattern(root, pil, now):
-    """WPC's or CPC's newest, from IEM; IEM down: the NWS raw-text server, then the `experts` branch."""
+    """WPC's or CPC's newest, from IEM; IEM down: the NWS raw-text server, then the `experts` branch, for those it saves (experts.json `pils`)."""
     cfg = json.loads(read(root, "pipeline/experts.json"))["nws"]
     rows = [r.split(",") for r in show(root, "experts", "nws/index.csv").decode("utf-8").splitlines()[1:] if f",{pil}," in r]
     rows = sorted(rows, key=lambda r: r[0], reverse=True)
@@ -507,7 +507,8 @@ def pattern(root, pil, now):
     texts, source = rp.newest(pil, first, None if first else rp.web([cfg["fallback"][pil]]).get(cfg["fallback"][pil]), saved, now)
     issued = rp.fe.stamp(rp.headed(texts[:1], pil, now, source)[0][0])
     ref = next((r[6] for r in rows if r[0] == issued), None)
-    return f"===== {pil} {issued}, from {source} =====\nref: {ref or 'not on the `experts` branch yet: SCAN.md, Expert log'}\n{texts[0]}"
+    none = "not on the `experts` branch yet: SCAN.md, Expert log" if pil in cfg["pils"] else "none, it isn't saved: no row in the expert log"
+    return f"===== {pil} {issued}, from {source} =====\nref: {ref or none}\n{texts[0]}"
 
 
 def pictures(kit, folder, product, codes, stem):
