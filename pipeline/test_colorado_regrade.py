@@ -54,6 +54,10 @@ lines = [x for x in h.asked(half, "B", cm.redraws(half, 50)) if x.startswith("| 
 check(lines[0].count("-100%") >= 5, "and is a perfect fix, every winter, where an east-side wind brings just half")
 lines = h.sizes(half, cm.redraws(half, 50))[-3:]
 check(lines[1].startswith("| times 0.5 | 0.00\" | -100%") and "+0% (+0 to +0)" in lines[2] and "+0% (+0 to +0)" in lines[0] and lines[0].endswith(lines[1].split(" | ")[-1]), "the sizes at Winter Park are scored on the same mornings, against the number as it is and against 0.6")
+t = np.repeat([-12., -8., -4.], 40)
+warm = cm.Rows(np.zeros(120, int), np.full(120, 2023), np.full(120, 3), np.arange(120) * 3 + 738800, np.full(120, 4.), np.repeat([8., 4., 1.], 40), t, np.full(120, 5.), np.zeros(120))
+L = h.by_temperature(warm)[-3:]
+check(L[0].startswith("| coldest third | 100% | 100% | 0% | 2.00 | 40") and L[1].startswith("| middle | 50% | 0% | 0% | 1.00 | 40") and L[2].startswith("| mildest third | 0% | 0% | 100% | 0.25 | 40"), "Steamboat's thirds of temperature: above, half again, under half")
 r = subprocess.run([sys.executable, str(ROOT / "research/colorado_regrade.py"), "read", "x", "y", "z.md"], capture_output=True, text=True)
 check(r.returncode != 0 and "--reviewed" in r.stderr, "read refuses without --reviewed")
 print("all good")

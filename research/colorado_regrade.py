@@ -86,6 +86,17 @@ def sizes(rs, draws):
     return L
 
 
+def by_temperature(rs):
+    """Lines: Steamboat's forecasts of 2" or more in thirds of forecast temperature: where the number sat among what came."""
+    sl, m = cm.slices(rs), (rs.place == CODES.index("STORM")) & ~np.isnan(rs.t) & (rs.f >= 2)
+    cold, mild = (sl[f"{x} third"] == 1 for x in ("coldest", "mildest"))
+    L = cm.head("Steamboat", "Reports above the number", "Half again as much or more", "Under half", "Fell over said", "Forecasts / blocks")
+    for name, k in (("coldest third", cold), ("middle", ~cold & ~mild), ("mildest third", mild)):
+        k, q = k & m, rs.r / rs.f
+        L.append(cm.row(name, cm.pct(cm.above(rs.f, rs.r)[k].mean()), cm.pct((q[k] >= 1.5).mean()), cm.pct((q[k] < .5).mean()), f"{rs.r[k].sum() / rs.f[k].sum():.2f}", f"{k.sum()} / {len(np.unique(cm.blocks(rs)[k]))}"))
+    return L
+
+
 def right(f, r, bar):
     """(said, came, both, the share right: both over either)"""
     said, came, both = cm.said_came(f, r, bar)
@@ -144,7 +155,7 @@ def single(st, draws=cm.DRAWS):
     dr = cm.redraws(st.rs, draws)
     cold, mild = cm.cuts(st.rs)[CODES.index("STORM")][0]
     more = ["", f"**The proposal on the mornings it touches.** Steamboat's mildest third is from {mild:.1f} C at 700 mb (coldest: {cold:.1f} and under).", "", *asked(st.rs, st.name, dr), "", "**The size at Winter Park.** 0.6 is taken, unless 0.5 misses by less with the whole range on that side in B and in C.", "", *sizes(st.rs, dr)] if ASKED in k else []
-    return [f"## {st.name}. {st.title}, single mornings", "", *table(st.rs, {n: st.rs.f * v for n, v in k.items()}, (6,), dr), "", *by_cell(st.rs, cell), *more, ""], k
+    return [f"## {st.name}. {st.title}, single mornings", "", *table(st.rs, {n: st.rs.f * v for n, v in k.items()}, (6,), dr), "", *by_cell(st.rs, cell), "", *by_temperature(st.rs), *more, ""], k
 
 
 def sums(n, have, rs, k, draws=cm.DRAWS):

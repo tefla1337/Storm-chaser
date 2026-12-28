@@ -126,6 +126,12 @@ gust forecasts have verified untrimmed. Wind-board and closure thresholds: see p
 **Evidence:** `[backtest: 86 forecasts of 37 mornings in 24 spells, six winters, research/backtest.md "Does our snow number miss in a steady way at the Colorado resorts?"]`: average miss 3.49 to 1.59", nearer in every winter, 24 of 25 false 6"+ mornings gone and 1 of 6 right ones. `[case:1 colorado-2024-04-27]`
 **Against:** this wind was chosen after seeing four kinds of morning; 15 older winters show the miss by less (0.78, not half, sorted by the control run, so they back the miss, not this way of picking mornings); the computed number only, not a call.  **Reviewed:** 2026-12-28
 
+### Steamboat: a mild storm tends to fall short of the number
+**Rule:** for the same number, Steamboat's mild storms bring about 0.7 of what its others do, and its cold ones 1.3 to 1.4 times. Words only: the number, the range and the call stay.  **Status:** prior (backtest; words only)
+**When:** a Steamboat storm of 3"+ of ours, one to eight mornings out, whose wettest steps in `flow` `latest/summary.md`, Steamboat's table, are about -5 °C or milder, or -9 °C or colder. In between, or when the models sit on both sides: say nothing.  **Do:** one sentence in Steamboat's Why. Mild: storms this mild came in under our number at least two times in three, and under half of it about four times in ten. Cold: the number has been about right, and half again as much came about one time in three from two mornings out (one in five the next morning). Never a factor: a cut would lose most of the 6"+ mornings called right.
+**Evidence:** `[backtest: six winters, 200 to 1,900 forecasts of 2"+ a stretch, research/backtest.md "Does our snow number miss in a steady way at the Colorado resorts?"]`: mild beside cold 0.66, 0.58 and 0.62 the next morning, two to four and three to eight out, every winter; 15 older winters 0.73 and 0.76.
+**Against:** graded on the mid-mountain report, not the summit stake we forecast (the gauge near the top agrees for mild storms' water, 0.79, not for cold ones', 0.97); in January and February alone weaker (0.83, 0.74, 0.75); sorted by the American run's 24-hour average, not the table's wettest step.  **Reviewed:** 2026-12-28
+
 ### Fast NW-flow front: families split by side of the Divide
 **Rule:** when ECMWF and GEFS split on a fast cold front, expect ECMWF-plus west of the Divide (Park Range, Elks)
 and GEFS or less along it; widen each side's range past its family, not to the envelope.  **Status:** observed
