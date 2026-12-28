@@ -1136,8 +1136,7 @@ class Updates(Check):
             rest, days = self.trip(b)[0], days_of(head, self.issued)
             out = self.ruled_out(head, rest)
             if not TRIP.search(head) or set(CALL.findall(head)) == {"SKIP"} or out == "yes" or days and days[-1] < self.issued + dt.timedelta(self.pm):
-                if SECOND.search(b):
-                    self.miss(f'{self.listed} "{head}": a second opinion under a window that is a SKIP, ruled out or over; take it out (SCAN.md, "The second opinion")')
+                self.closed_opinion(b, head, rest, days, skip=set(CALL.findall(head)) == {"SKIP"} and out != "yes")
                 continue
             under = [x for x in (ad.QUESTION.split(x)[0].strip() for x in ad.paragraphs(b)[1:]) if x]
             under, second = next(((under[:n], under[n:]) for n, x in enumerate(under) if SECOND.match(x)), (under, []))
@@ -1156,13 +1155,38 @@ class Updates(Check):
             if under and self.day >= HOME_FROM and days and {"Utah", "Jackson"} & set(regions_in(head)):
                 self.home_storm(head, " ".join(under), days)
 
+    def opinion_rows(self, head, days):
+        """The `trip` rows logged for those days, oldest first."""
+        import lookbacks as lb
+        log, spot = self.main / "live" / "lookbacks.csv", [{"Utah": "Alta"}.get(r, r) for r in regions_in(head)]
+        return [r for r in (lb.read(log) if log.exists() else []) if (r["row"], r["kind"]) == ("before", "trip") and r["where"] in spot and r["when"][:10] <= self.day
+                and days and r["snow_from"] <= f"{days[-1]}" and r["snow_to"] >= f"{days[0]}"]
+
+    def closed_opinion(self, b, head, rest, days, skip):
+        """The same section, for a window that isn't open: under a SKIP it stays through the day to decide; under one ruled out or over it goes. By hand: a trip called off today with none."""
+        import app_data as ad
+        rows, ahead = self.opinion_rows(head, days), bool(days) and days[0] > self.issued
+        under = [x for x in (ad.QUESTION.split(x)[0].strip() for x in ad.paragraphs(b)[1:]) if x]
+        said = next((under[n:] for n, x in enumerate(under) if SECOND.match(x)), [])
+        if said and skip and ahead and (not rows or rows[-1]["decide_by"][:10] >= self.day):
+            self.second_opinion(head, rest, said, days)
+        elif SECOND.search(b):
+            self.miss(f'{self.listed} "{head}": a second opinion under a window that is ruled out or over, or a SKIP past the day to decide; take it out (SCAN.md, "The second opinion")')
+        elif skip and ahead and not rows and self.day >= SECOND_FROM and self.called_off(regions_in(head), days):
+            self.hand(f'{self.listed} "{head}": called off today with no second opinion logged; did he still have to decide? (SCAN.md, "The second opinion")')
+
+    def called_off(self, regions, days):
+        """Did today's rows turn a trip on those days from GO or WATCH to SKIP?"""
+        for region in regions:
+            got = [c for c in self.log if c["region"] == region and c["tier"] in ("1", "2") and c["ski_from"] <= f"{days[-1]}" and c["ski_to"] >= f"{days[0]}"]
+            if len(got) > 1 and got[-1]["issued"] == self.day and got[-1]["call"] == "SKIP" and got[-2]["call"] in ("GO", "WATCH"):
+                return True
+        return False
+
     def second_opinion(self, head, rest, said, days):
         """SCAN.md, "The second opinion": under an open trip's own paragraphs, one of its five answers, short and plain, with its `trip` row; and by hand, one that looks due."""
         import lookbacks as lb
-        where, log = '(SCAN.md, "The second opinion")', self.main / "live" / "lookbacks.csv"
-        spot = [{"Utah": "Alta"}.get(r, r) for r in regions_in(head)]
-        rows = [r for r in (lb.read(log) if log.exists() else []) if (r["row"], r["kind"]) == ("before", "trip") and r["where"] in spot and r["when"][:10] <= self.day
-                and days and r["snow_from"] <= f"{days[-1]}" and r["snow_to"] >= f"{days[0]}"]
+        where, rows = '(SCAN.md, "The second opinion")', self.opinion_rows(head, days)
         if said:
             answer, first = SECOND.match(said[0].replace("\u2019", "'")).groups()
             known = {a.lower(): a for a in lb.ANSWERS}

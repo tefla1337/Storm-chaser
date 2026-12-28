@@ -29,7 +29,7 @@ Answer each in a line for yourself before you write anything. **Against** means 
 ## The answer, one of five
 Go down the list and stop at the first that fits.
 1. **Can't say yet.** What would change the answer isn't known yet, and will be before he has to decide. Name it, and when.
-2. **Yes, but not those days.** The days he has in mind fail on 1, 2 or 3; other days he could take pass all three; and 4 and 5 aren't both against. Name them.
+2. **Yes, but not those days.** The days he has in mind fail on 1, 2 or 3; other days he could take pass all three; and 4 and 5 aren't both against. Name them. Whether those days come good is still open and won't be known before he has to decide: the forced case, and the days go in the text.
 3. **Big, not good.** 2 or 3 is against. (It was big enough to be on his list; a smaller one gets the same answer.)
 4. **Good, not a trip.** It would ski well enough, but it isn't worth one of his trips: 4 and 5 are both against; or 1 is, and he can't take the better days; or it is the forced case below.
 5. **Yes, it's good.** What is left.
