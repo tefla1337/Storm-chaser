@@ -77,7 +77,7 @@ jobs:
           cd main
           # Usually 10 to 25 seconds. On Dec 28 2026 one fetch hung until the step ended, and the live site had no storm maps for 10 minutes: so each try gets a minute.
           for try in 1 2 3; do
-            timeout 60 git fetch -q --depth 1 origin storm-maps && break
+            timeout -k 10 60 git fetch -q --depth 1 origin storm-maps && break
             [ $try = 3 ] && exit 1
             echo "::warning::storm maps: fetch $try failed or hung, trying again"; sleep 5
           done
