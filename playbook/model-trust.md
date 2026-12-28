@@ -120,6 +120,12 @@ gust forecasts have verified untrimmed. Wind-board and closure thresholds: see p
 
 ## Colorado
 
+### East wind: half of the ensembles' number at Winter Park
+**Rule:** on a report morning three to eight out with an east wind forecast, the ensembles' number at Winter Park counts half.  **Status:** prior (trial; Aybars, Dec 27 2026; graded after April 30 2027)
+**When:** `flow` `latest/trend.md` names the morning EAST (`pipeline/east_wind.py`: the American ensemble at 700 mb over Steamboat, one run or the average, either is enough). "Not known": cut nothing and say so in Data gaps.  **Do:** take the ensembles' number (the middle of the two families in `fam_total.py CABTP`, split or not) by report morning, count half of each named morning, add up, and start the most likely there. Then weigh NBM, NWS and the experts as usual, but on a named morning NBM isn't cut and is no reason by itself to go back up: at the resort it already reads lower on such days, and may still be high (best guess two thirds, untested). Two mornings out: no factor, lean low. The range's top stays where the full number puts it: about one time in eight more fell than that. Cut once: never a forecaster's amount, and not again where judgment already took the wind off. Surest where both winds are east. In Why: which morning was cut, from what, and, when a new run changed the wind's side, that the jump is the rule's and not the storm's. Copper, A-Basin and Highlands, same mornings: a named reason to lean low, no factor. An east wind is never a reason to raise Winter Park, Copper or A-Basin: the plains side gets that snow.
+**Evidence:** `[backtest: 211 forecasts of 87 mornings in 53 spells, six winters, research/backtest.md "Does our snow number miss in a steady way at the Colorado resorts?"]`: average miss 3.00 to 1.73", nearer in every winter; 15 older winters show the miss, by less. `[case:1 colorado-2024-04-27]`
+**Against:** it takes away 40 of 41 false 6"+ mornings and 6 of 14 right ones; where only the one run has the wind it keeps 3 of 8. The older winters say 0.78, not half; six tenths missed by a little more. Seen on the computed number only, not on a call.  **Reviewed:** 2026-12-27
+
 ### Fast NW-flow front: families split by side of the Divide
 **Rule:** when ECMWF and GEFS split on a fast cold front, expect ECMWF-plus west of the Divide (Park Range, Elks)
 and GEFS or less along it; widen each side's range past its family, not to the envelope.  **Status:** observed
