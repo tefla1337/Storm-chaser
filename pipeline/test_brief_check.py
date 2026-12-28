@@ -1566,6 +1566,21 @@ def test_our_amounts_beside_the_models():
     lone("CHECK BY HAND", told('Down from our earlier 14" at Winter Park.'))
 
 
+def test_a_lows_track_names_no_mountain():
+    say = lambda x: (S, "Warm at home.", f"Warm at home. {x}")  # noqa: E731
+    for x in ("Over Nebraska and it wraps snow back into Steamboat and Winter Park, across Texas and they get much less.",      # as printed, Dec 27 and 28 2026
+              "My read is that the northern half of that track wraps snow back into Winter Park and Steamboat.",
+              "Most American ones take it across the Texas Panhandle, which leaves I-70 with little.",
+              "The catch is the low's track: too far south and I-70 gets little.", "A low over Nebraska means a big day at Winter Park.",
+              "If the low takes the northern route, Steamboat gets more.", "If the low passes north, Vail gets hammered."):
+        lone("names no mountain", say(x))
+    scan = (bc.HERE / "SCAN.md").read_text(encoding="utf-8")
+    sample = re.search(r'\(how it talks, never its facts\): "(.+?)"\n', scan)[1]
+    for x in (sample, "The models are split on where that low goes next, over Nebraska or across Texas.", "The low's track doesn't tell me whether Winter Park gets more than Copper.",
+              "A trough that tracks north in one piece would hand Jackson more of the colder wave.", "Steamboat gets more than I-70 on Tuesday."):
+        assert nobrief(Q, say(x)) == [], (x, nobrief(Q, say(x)))
+
+
 if __name__ == "__main__":
     fails = 0
     for name, f in sorted(globals().items()):
