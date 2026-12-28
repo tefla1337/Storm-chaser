@@ -24,23 +24,33 @@ let STORMS = [],
   FARWORD = null; // the mornings past the end of NBM in a word: active, around average or quiet (far-words.json, pipeline/app_far.py)
 
 /* ---- the storms (pipeline/storms.py): our numbers that share mornings, with the update's few words for each ---- */
-/* The days a storm's snow falls on, for its name (Aybars, Dec 28: named by its morning reports it read a day late). Our own numbers, shared over days and nights as
-   the boxes show them (split, day_split.py) and with what the reports already hold, added up over the mountains. A day at either end with under 15% of the snow is left
-   out: 1" on Friday before 13" on Saturday is a Saturday storm. With no split, every day it could fall on. A day runs from 5 am to 5 am, like the reports. */
+/* The days a storm's snow falls on, for its name (Aybars, Dec 28: named by its morning reports it read a day late). Added up over the mountains: what the reports hold,
+   then our own number for the mornings still to come, over its days and nights as the boxes show them (split, day_split.py), or evenly where it has no split.
+   Days at the ends are left out while they hold under 15% of the snow together: 1" on Friday before 13" on Saturday is a Saturday storm. With no snow in any of it,
+   every day it could fall on. A day runs from 5 am to 5 am, like the reports. */
 function fallsOn(s) {
-  const by = {};
+  const by = {},
+    seen = new Set(), // a mountain's morning counts once, though two of its numbers can be in one storm
+    add = (d, v) => (by[d] = (by[d] || 0) + v);
   for (const { site, call: k } of s.calls) {
-    const parts = (k.split || []).map((p) => [mtDay(p.at), p.in]),
-      from = parts.length ? parts[0][0] : k.last <= D.today ? k.last : null; // over: the reports hold it all
-    for (const x of from ? D.sites[site].fell.days : []) if (x.d >= s.from && x.d <= from && x.in) parts.push([plus(x.d, -1), x.in]);
-    for (const [d, v] of parts) by[d] = (by[d] || 0) + v;
+    const told = new Map(D.sites[site].fell.days.filter((x) => x.in != null).map((x) => [x.d, x.in])),
+      left = [];
+    for (let m = k.last; m >= s.from; m = plus(m, -1)) {
+      if (told.has(m)) seen.has(site + m) || add(plus(m, -1), told.get(m));
+      else if (m >= k.first) left.push(plus(m, -1));
+      seen.add(site + m);
+    }
+    if (k.split?.length) k.split.forEach((p) => left.includes(mtDay(p.at)) && add(mtDay(p.at), p.in));
+    else for (const d of left) add(d, (stillToCome(k) ?? k.ml) / left.length);
   }
   let a = s.starts,
-    b = plus(s.to, -1);
-  const least = 0.15 * Object.values(by).reduce((p, q) => p + q, 0);
-  if (least) {
-    while (a < b && (by[a] || 0) < least) a = plus(a, 1);
-    while (b > a && (by[b] || 0) < least) b = plus(b, -1);
+    b = plus(s.to, -1),
+    spare = 0.15 * Object.values(by).reduce((p, q) => p + q, 0);
+  while (spare > 0 && a < b) {
+    const [p, q] = [by[a] || 0, by[b] || 0];
+    if (Math.min(p, q) >= spare) break;
+    spare -= Math.min(p, q);
+    p <= q ? (a = plus(a, 1)) : (b = plus(b, -1));
   }
   return [a, b];
 }
@@ -476,7 +486,7 @@ function longer(c, all, euro, ai, calls, hot) {
     top = calls.filter((k) => !k.left).reduce((t, k) => t + k.hi, 0);
   return `<details class="longer"><summary>Why ours says ${g(all)}" when the European says ${Math.round(euro)}"</summary><dl>
   <dt>It's mostly two ways of counting the same storm</dt><dd>The European, European AI and American in this table are corrected by us. Their grid is too coarse to see the mountain, so on their own they put too little water on it. We multiply that water up to what ${alta ? "Alta's snow stake has caught in past winters, about three times the European's" : "Rendezvous Bowl's stake has caught in past winters, about one and a half times the European's"}. The University of Utah starts from the same two ensembles, spreads the snow over the terrain its own way, and doesn't raise the total to match a stake. So its charts show less snow from the same models.</dd>
-  <dt>Why we start from the lower one</dt><dd>${alta ? `I tested both starts on six past winters. On average they were about as close as each other, but the corrected models overshot badly in warm storms, by more than 40%.${hot.length ? ` ${hot.length > 1 ? "These storms look" : `The ${days2(...hot[0].falls)} storm looks`} warm, so that counts here.` : ""} For these mornings we start from the middle of Utah's two lines, with a tenth added from January 1, because reports from January to April have tended to beat it. For storms from January 4 on, our Alta number starts midway between the corrected European and American instead, as a trial, except when the storm is warm.` : `I tested both starts on six past winters. The corrected models did about as well as Utah's charts here and worse in warm storms, so our Jackson number still starts from the middle of Utah's two lines.`}</dd>
+  <dt>Why we start from the lower one</dt><dd>${alta ? `I tested both starts on six past winters. On average they were about as close as each other, but the corrected models overshot badly in warm storms, by more than 40%.${hot.length ? ` ${hot.length > 1 ? "These storms look" : `The ${esc(hot[0].name)} looks`} warm, so that counts here.` : ""} For these mornings we start from the middle of Utah's two lines, with a tenth added from January 1, because reports from January to April have tended to beat it. For storms from January 4 on, our Alta number starts midway between the corrected European and American instead, as a trial, except when the storm is warm.` : `I tested both starts on six past winters. The corrected models did about as well as Utah's charts here and worse in warm storms, so our Jackson number still starts from the middle of Utah's two lines.`}</dd>
   <dt>What moves it from there</dt><dd>NBM, the Weather Service and the forecasters. When they lean the same way, our number follows them.${ai != null ? ` The European AI's ${Math.round(ai)}" doesn't pull on it yet: it's too new to have a record at ${place}.` : ""}</dd>
   <dt>What that means for you</dt><dd>Read ${g(all)}" as our best single guess and ${Math.round(euro)}" as what you'd get if the European is right. That's inside our range: ${wide.head ? `for the ${esc(wide.dates.replace(/ morning reports?$/, ""))} reports alone we'd call up to ${g(wide.hi)}" possible` : `up to ${g(top)}" is possible`}.</dd></dl></details>`;
 }
@@ -675,7 +685,7 @@ const isWarm = (t, c, s) => (PLUME?.heat(t, c, s.from < firstMorning() ? firstMo
 function warmStorms(t, c, list) {
   const hot = list.filter((s) => isWarm(t, c, s));
   return hot.length
-    ? `<p class="hot"><b>${list.length > 1 ? `${hot.length > 1 ? "Warm storms" : "A warm storm"} on ${listed(hot.map((s) => days2(...s.falls)))}.` : "A warm storm."}</b> On six past winters the chart ran high in storms this warm, about 1.3 times what fell from January on and 1.7 times in November and December, so expect less than it shows.</p>`
+    ? `<p class="hot"><b>${list.length > 1 ? `${cap(listed(hot.map((s) => `the ${esc(s.name)}`)))} ${hot.length > 1 ? "are" : "is"} warm.` : "A warm storm."}</b> On six past winters the chart ran high in storms this warm, about 1.3 times what fell from January on and 1.7 times in November and December, so expect less than it shows.</p>`
     : "";
 }
 const listed = (v) => (v.length < 2 ? v.join("") : `${v.slice(0, -1).join(", ")} and ${v.at(-1)}`);
