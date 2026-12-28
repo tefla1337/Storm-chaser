@@ -270,13 +270,13 @@ def look(t, y, k, held, dr):
 
 
 def mend(t, y):
-    """One number for both leans, up and down alike: chosen with the lean with temperature taken out, by section 73's own fit (each winter's made without it, one level for each group of winters on both sides). Then by itself on our number as it is, since that is
+    """One number for both leans, up and down alike: chosen with the lean with temperature taken out, by section 73's own fit (each winter's made without it, one level for each group of winters on both sides). Then the one fitted on all the winters, by itself on our number as it is, since that is
     what would go live: on the recent six, where the number is ours, and on the older winters, where it is the stand-in."""
     way, raw, w = t.group["votes"] - 1, mp.start(t, "votes"), t.winter.astype(float)
     alone, new, _, chosen, whole = mp.l.fitted(y, (mp.even(t, y, raw)[0], STEPS[:, None] ** way), w, t.ours, STEPS)
     a, b, moved = np.abs(alone - y), np.abs(new - y), way != 0
     each = [(a[q].sum(), b[q].sum()) for x in sorted(set(w)) if (q := moved & (w == x)).any()]
-    was, now = np.abs(raw - y), np.abs(raw * np.array([chosen[int(x)] for x in w]) ** way - y)
+    was, now = np.abs(raw - y), np.abs(raw * whole[0] ** way - y)
     live = {ours: float(1 - now[q].sum() / was[q].sum()) for ours in (False, True) if (q := moved & (t.ours == ours)).any()}
     gain, ahead = 1 - b[moved].sum() / a[moved].sum(), int(sum(q < p for p, q in each))
     ok = gain >= mp.GAIN and ahead > len(each) / 2 and len(live) == 2 and min(live.values()) > 0 and whole[0] > 1

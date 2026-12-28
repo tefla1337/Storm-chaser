@@ -5032,12 +5032,12 @@ The lines are near the thirds of these forecasts, rounded, with no report opened
 | 1.75 | 94% / 6% / 0 | 93% / 7% / 0 |
 
 - **It finds a big lean, not a small one:** 8 times in 10 when storms leaned up bring half again as much as those leaned down, such as 1.2 and 0.8 of our number. A lean of a quarter is found one time in three. "Not shown" is said with that beside it.
-- **"Worth moving the number"** came up in none of the few finds with nothing there, in 5 of 27 at Jackson when only the stand-in was off, in about 1 find of 10 at 1.25, 3 to 5 of 10 at 1.50, 7 to 8 of 10 at 1.75. As in §78, the made-up reports sit a little under our number at their middle, which makes raising it harder.
+- **"Worth moving the number"** came up in none of the few finds with nothing there, in 6 of 27 at Jackson when only the stand-in was off, in about 1 find of 10 at 1.25, 3 to 5 of 10 at 1.50, 7 to 8 of 10 at 1.75. As in §78, the made-up reports sit a little under our number at their middle, which makes raising it harder.
 
 **Changed after review, before any report was opened** (Dec 28; a reviewer on another model)
 - *One size for every winter.* The first draft read "hours for its size" against our number in the recent winters and the stand-in in the older ones. Many hours for *our* size picks storms where the American model is wetter than we are, which put the stand-in's level for storms leaned up at 0.77 of that for storms leaned down at Alta (now 1.08). With nothing to find, reports that followed the stand-in evenly would then have read "Tells more" 14 times in 100.
 - *The range takes in the luck of those levels,* and a row was added in which the older reports ignore them.
-- The words for each place, the multiplier above 1 and what "Points the wrong way" leads to were spelled out. The tests now catch a swapped bearing, a wrong place, a wrong level's temperature and a line that is off.
+- The words for each place, the multiplier above 1 and what "Points the wrong way" leads to were spelled out. The live check uses the one multiplier fitted on all the winters, as §78 now does. The tests now catch a swapped bearing, a wrong place, a wrong level's temperature and a line that is off.
 
 **Weak spots**
 - A half-degree model doesn't see Little Cottonwood or the Tetons. What it calls deep, moist wind is what is over the whole range.
