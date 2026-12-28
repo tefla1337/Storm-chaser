@@ -14,6 +14,7 @@
  "files": [
   "ens/2026122600/CLN.png",
   "ens/2026122700/CLN.png",
+  "ens/2026122800/CLN.png",
   "flow/bigday/2026122600.json",
   "flow/bigday/2026122700.json",
   "flow/bigday/2026122800.json",
@@ -31,6 +32,7 @@
   "flow/ecmwf_ifs025_ensemble/2026122612.json",
   "flow/ecmwf_ifs025_ensemble/2026122700.json",
   "flow/ecmwf_ifs025_ensemble/2026122712.json",
+  "flow/ecmwf_ifs025_ensemble/2026122800.json",
   "flow/google_weathernext2_ensemble/2026122600.json",
   "flow/google_weathernext2_ensemble/2026122612.json",
   "flow/google_weathernext2_ensemble/2026122700.json",
@@ -94,6 +96,7 @@
  "why": {
   "ens/2026122600/CLN.png": "issued",
   "ens/2026122700/CLN.png": "cycle",
+  "ens/2026122800/CLN.png": "cycle",
   "flow/bigday/2026122600.json": "cycle",
   "flow/bigday/2026122700.json": "cycle",
   "flow/bigday/2026122800.json": "cycle",
@@ -111,6 +114,7 @@
   "flow/ecmwf_ifs025_ensemble/2026122612.json": "cycle",
   "flow/ecmwf_ifs025_ensemble/2026122700.json": "cycle",
   "flow/ecmwf_ifs025_ensemble/2026122712.json": "cycle",
+  "flow/ecmwf_ifs025_ensemble/2026122800.json": "cycle",
   "flow/google_weathernext2_ensemble/2026122600.json": "issued",
   "flow/google_weathernext2_ensemble/2026122612.json": "cycle",
   "flow/google_weathernext2_ensemble/2026122700.json": "cycle",
