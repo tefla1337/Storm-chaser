@@ -948,7 +948,7 @@ def read_radar(git, maps, now):
 def updates(main, now, today, data, calls, m):
     """The written updates kept in live/updates/ (save_update.py): when the words on the page were saved, what changed since the update before, storms the models
     have moved a lot on since, and the earlier ones for the page's picker. A short update that moved nothing is left out: the page says what it saw (look()). None before the first is saved. Words that were never saved have no time ("at" None),
-    and every kept update is then an earlier one."""
+    and every kept update is then an earlier one. Words only mended since they were saved are still that update's."""
     bad = []
     got = [u for u in su.load(main, EARLIER + 1, bad, quiet=False) if when(u["at"]) <= now]
     data["problems"] += [{"what": f"the kept update {x}", "why": "can't be read"} for x in bad]
@@ -956,7 +956,7 @@ def updates(main, now, today, data, calls, m):
         return None
     for r in (r for u in got for r in u["brief"].get("rows") or []):       # one saved before sides(): as the newest words are read
         sides(r)
-    here = su.same_words(got[0], data["overview"], data["states"], data["brief"])
+    here = su.same_words(got[0], data["overview"], data["states"], data["brief"]) or su.same_but_mended(got[0], data["overview"], data["brief"])
     past = got[1:] if here else got[:EARLIER]
     for u in past:
         u["storms"] = storms.build(u["calls"], u["overview"].get("storms"), when(u["at"]).astimezone(MT).date())[0]

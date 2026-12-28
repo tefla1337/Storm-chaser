@@ -30,8 +30,8 @@ import time
 
 TABS = ["today", "days", "outlook", "colorado", "utah", "wyoming"]
 AT = "index.html"
-V2_MAPS = ["home", "x-maps", "x-ai", "x-snowmap"]      # one page of every kind of map
-V2 = [*V2_MAPS, "chase", "long", "trip", "mountains", "explore", "back", "x-compare", "x-snow", "x-members", "x-days", "x-short", "x-talk", "alta", "jackson", "steamboat", "winter-park", "copper", "a-basin", "highlands"]
+V2_MAPS = ["home", "long", "x-maps", "x-ai", "x-snowmap"]      # one page of every kind of map
+V2 = [*V2_MAPS, "chase", "trip", "mountains", "explore", "back", "x-compare", "x-snow", "x-members", "x-days", "x-short", "x-talk", "alta", "jackson", "steamboat", "winter-park", "copper", "a-basin", "highlands"]
 NEEDS_SIGNAL = {"x-compare"}               # older runs aren't in the saved copy, and the page says so
 UNDER = {"trip": "home"}                   # pages without a place of their own in a menu, and the one they are marked under
 NO_MAP = ["days"]                          # opened by --maps for its links alone
@@ -186,7 +186,17 @@ MAPS = """(async () => {
       const zoom = all.querySelector("#zoom");
       if (zoom) { await tap(zoom, "snow, "); await tap(zoom, "snow, "); }
     }
-    out[tab] = bad.length ? bad.join("; ") : maps.length || NO_MAP.includes(tab) ? null : "no map on it";
+    const told = [...d().querySelectorAll("#main .x-frame canvas")]; // the map a page's words move: as it opens, then at the end of its bar
+    for (const cv of told) for (const name of ["first map", "last hour"]) {
+      const bar = cv.closest(".x-stick").querySelector("input[type=range]");
+      note(`${tab}, ${name}`);
+      if (name === "last hour") { delete cv.dataset.drawn; bar.value = bar.max; bar.dispatchEvent(new f.contentWindow.Event("input", { bubbles: true })); }
+      const drew = await until(async () => cv.dataset.drawn, 15), err = f.contentWindow.eval("typeof gpu === 'undefined' || !gpu ? 0 : gpu.gl.getError()");
+      const why = !drew ? "never finished" : err ? `graphics error ${err}` : colors(cv) < 12 ? "is blank" : "";
+      if (why) bad.push(`${name} ${why}`);
+      out.count = (out.count || 0) + 1;
+    }
+    out[tab] = bad.length ? bad.join("; ") : maps.length + told.length || NO_MAP.includes(tab) ? null : "no map on it";
     for (const b of d().querySelectorAll("[data-site]")) { b.click(); d().querySelectorAll('a[href^="maps/"]').forEach((a) => links.add(a.getAttribute("href"))); }
   }
   const bad = [];
