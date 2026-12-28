@@ -84,7 +84,9 @@
   "flow/setup_ecmwf/2026122712.json",
   "flow/setup_ecmwf/2026122800.json",
   "flow/setup_gfs/2026122700.json",
+  "flow/setup_gfs/2026122712.json",
   "flow/setup_gfs/2026122800.json",
+  "flow/setup_gfs/2026122812.json",
   "flow/similar/2026122700.json",
   "flow/similar/2026122800.json",
   "rrfs/2026122806/JHRV.png"
@@ -162,7 +164,9 @@
   "flow/setup_ecmwf/2026122712.json": "cycle",
   "flow/setup_ecmwf/2026122800.json": "cycle",
   "flow/setup_gfs/2026122700.json": "cycle",
+  "flow/setup_gfs/2026122712.json": "cycle",
   "flow/setup_gfs/2026122800.json": "cycle",
+  "flow/setup_gfs/2026122812.json": "cycle",
   "flow/similar/2026122700.json": "cycle",
   "flow/similar/2026122800.json": "cycle",
   "rrfs/2026122806/JHRV.png": "cycle"
