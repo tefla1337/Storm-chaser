@@ -29,6 +29,7 @@ x = {"p": np.zeros((5, len(wet), 5)), "t": np.full(shape, -10.), "u": np.full(sh
 x["p"][:, :4] = 25.4
 f = m.features(x, "CLN", 4)
 check(abs(f["direction"] - 315) < 1e-9 and abs(f["wind"] - 72 ** .5) < 1e-9 and abs(f["temperature"] + 10) < 1e-9, "wind blowing to the southeast is a northwest wind; its speed; the temperature")
+check(m.features(x | {"u": np.full(shape, -1.), "v": np.full(shape, -6.)}, "CLN", 4)["direction"] > 360, "a wind from just east of north goes with the northerly ones")
 check(f["apart"] == 0 and abs(f["bunched"] - .5) < 1e-9, "five members alike; half of the water in the wettest 12 hours")
 x["t"][:, :3], x["p"][0] = 0., 0.
 g = m.features(x, "CLN", 4)
@@ -82,12 +83,21 @@ check(m.look(tied, m.start(tied, "direction") * lean, "direction", False, dr)[3]
 # ---- the correction ----
 y = truth * np.where(g == 2, .7, 1)
 r = m.correct(t, y, "direction")
-check(r["word"] == "Worth a correction" and r["times"] == .7 and r["end"] == "northerly" and r["winters"] == 21 and r["ahead"] == 21 and r["applied"] > .9, "the northerly storms times 0.7, which would mend them")
+check(r["word"] == "Worth a correction" and r["times"] == .7 and r["end"] == "northerly" and r["winters"] == 21 and r["ahead"] == 21 and min(r["live"].values()) > .5 and r["range"][0] > .5, "the northerly storms times 0.7, which would mend them")
 r = m.correct(t, truth * np.where(g == 2, .97, 1), "direction")
-check(r["times"] in (.95, 1.) and r["word"] == ("Worth a correction" if r["gain"] >= m.GAIN and r["applied"] > 0 else "Real, too little to use"), "a small miss is judged by what mending it gains")
+check(r["times"] in (.95, 1.) and r["word"] == ("Worth a correction" if r["gain"] >= m.GAIN and min(r["live"].values()) > 0 and r["times"] < 1 else "Real, too little to use"), "a small miss is judged by what mending it gains")
 z = truth * np.where(g == 2, .8, 1) * np.exp(1.2 * np.random.default_rng(2).standard_normal(len(truth)))
 check(m.correct(t, z, "direction")["word"] == "Real, too little to use", "a real miss under much luck is too little to use")
-check(m.end(t, truth * np.where(g == 0, 1.5, 1), "direction") == 0, "the end that stands further from the rest is the one corrected")
+check(m.end(t, truth * np.where(g == 0, 1.5, 1), "direction") == (0, True) and m.end(t, truth * np.where(g == 2, .8, 1), "direction") == (2, False), "the end that stands further from the rest is the one corrected, and which way it stands")
+warm = t.leans[int(np.argmin(np.abs(m.LEANS + .06)))]
+r = m.correct(t, truth * warm, "winter")
+check(r["times"] == 1. and r["word"] == "Real, too little to use", "a lean with temperature alone earns no correction by time of winter")
+r = m.correct(t, truth * warm * np.where(g == 2, .8, 1), "direction")
+check(r["times"] == .8 and r["end"] == "northerly", "a pattern keeps its own size with a lean with temperature beside it")
+z = [((truth[q], t.number[q])) for q in (old, new)]
+check(m.offered(*z, "Centered") == "" and "1.20" in m.offered((1.2 * z[0][1], z[0][1]), (1.2 * z[1][1], z[1][1]), "Runs low") and "goes on" in m.offered((1.2 * z[0][1], z[0][1]), (1.2 * z[1][1], z[1][1]), "Runs low"), "one factor, made on the recent winters")
+check("no number is proposed" in m.offered((z[0][1], z[0][1]), (1.2 * z[1][1], z[1][1]), "Runs low"), "and not when the older ones miss by more with it")
+check("what a centered" in m.explains(.82, .84) and "sits low: 0.09" in m.explains(.82, .91) and "above the middle, by 0.12" in m.explains(.96, .84), "what a forecast over what fell means")
 
 # ---- what fell ----
 have = {d + dt.timedelta(4 + i): 1. for d in t.day for i in range(2)}

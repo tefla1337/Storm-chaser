@@ -51,7 +51,7 @@ def steps(place, first):
 
 
 def features(x, place, first):
-    """What the forecast says of one total, weighed by water over the five members, or None when none of them has any."""
+    """What the forecast says of one total, weighed by water over the five members, or None when none of them has any. Direction runs from 90 to 450 degrees, so a wind from just east of north goes with the northerly ones."""
     k, i, mid = steps(place, first), list(past.PTS).index(place), np.array(past.WET) - 3
     p, t, _ = (v[:, k] for v in l.fields(x, place))
     u, v = (np.array([np.interp(mid, past.AIR, m) for m in x[w][:, :, i]])[:, k] for w in "uv")
@@ -59,7 +59,7 @@ def features(x, place, first):
     if wet <= 0:
         return None
     over = lambda z: float((p * z).sum() / wet)          # noqa: E731
-    return {"temperature": over(t), "direction": float(np.degrees(np.arctan2(-over(u), -over(v))) % 360), "wind": over(np.hypot(u, v)),
+    return {"temperature": over(t), "direction": float((np.degrees(np.arctan2(-over(u), -over(v))) - 90) % 360 + 90), "wind": over(np.hypot(u, v)),
             "bunched": float((by[1:] + by[:-1]).max() / by.sum()), "apart": float(each.std() / each.mean())}
 
 
@@ -211,21 +211,30 @@ def look(t, y, k, held, dr):
 
 
 def end(t, y, k):
-    """The end group to correct: the one whose older winters stand further from the place's level there."""
+    """(the end group to correct, whether it brings more than the rest): the one whose older winters stand further from all the other storms there, with the lean with temperature taken out."""
     old, _ = sides(t)
-    s, g = start(t, k), t.group[k]
+    s, g = even(t, y, start(t, k))[0], t.group[k]
     level = lambda q: np.log(max(y[q].sum(), .1) / s[q].sum())          # noqa: E731
-    return max((0, 2), key=lambda i: abs(level(old & (g == i)) - level(old)))
+    off = {i: level(old & (g == i)) - level(old & (g != i)) for i in (0, 2)}
+    i = max(off, key=lambda j: abs(off[j]))
+    return i, off[i] > 0
 
 
-def correct(t, y, k):
-    """One multiplier for the end group on our number as it is, by section 73's own fit (each winter's without it, and one level for each group of winters on both sides, so a gain is never just a start that runs high or low)."""
-    i, s, w = end(t, y, k), start(t, k), t.winter.astype(float)
-    moved = t.group[k] == i
-    alone, new, live, chosen, whole = l.fitted(y, (s, np.where(moved, TIMES[:, None], 1.)), w, t.ours, TIMES)
-    r = l.reading(y, s, alone, new, live, w, t.ours, moved, ~moved, moved, 200)
-    ok = r["gain"] >= GAIN and r["ahead"] > r["winters"] / 2 and r["applied"] > 0
-    return r | {"word": "Worth a correction" if ok else "Real, too little to use", "end": ENDS[k][i // 2], "times": whole[0], "chosen": chosen}
+def correct(t, y, k, n=DRAWS):
+    """One multiplier for the end group. It is chosen with the lean with temperature taken out, by section 73's own fit (each winter's without it, and one level for each group of winters on both sides, so a gain is never just a start that runs high or low).
+    Then that multiplier alone, on our number as it is, lean and all, since that is what would go live: on each group of winters (`live`), the recent six where the number is ours, the older ones where it is the stand-in."""
+    (i, more), raw, w = end(t, y, k), start(t, k), t.winter.astype(float)
+    s, moved = even(t, y, raw)[0], t.group[k] == i
+    alone, new, _, chosen, whole = l.fitted(y, (s, np.where(moved, TIMES[:, None], 1.)), w, t.ours, TIMES)
+    a, b = np.abs(alone - y), np.abs(new - y)
+    each = [(a[q].sum(), b[q].sum()) for x in sorted(set(w)) if (q := moved & (w == x)).any()]
+    was, now = np.abs(raw - y), np.abs(raw * np.array([chosen[int(x)] for x in w]) - y)
+    live = {ours: float(1 - now[q].sum() / was[q].sum()) for ours in (False, True) if (q := moved & (t.ours == ours)).any()}
+    g, r = bo.Whole(w[moved], n).ratio(b[moved], a[moved])
+    ahead, times = sum(q < p for p, q in each), whole[0]
+    ok = 1 - g >= GAIN and ahead > len(each) / 2 and len(live) == 2 and min(live.values()) > 0 and (times > 1) == more and times != 1
+    return {"word": "Worth a correction" if ok else "Real, too little to use", "end": ENDS[k][i // 2], "times": times, "chosen": chosen, "gain": float(1 - g), "range": (1 - r[1], 1 - r[0]),
+            "miss": (float(a[moved].mean()), float(b[moved].mean())), "ahead": ahead, "winters": len(each), "live": live}
 
 
 def middle(y, s):
@@ -251,6 +260,24 @@ def level(y, s, w, n=DRAWS):
     a, b = without(y, s, w, middle), without(y, s, w, least)
     miss = lambda x: float(np.abs(x - y).mean())          # noqa: E731
     return dict(n=len(y), above=above, range=r, over=s.sum() / y.sum(), middle=middle(y, s), least=least(y, s), centered=(a * s).sum() / y.sum(), above_centered=float((y > a * s).mean()), miss=(miss(s), miss(a * s), miss(b * s)))
+
+
+def offered(old, new, word):
+    """What a word on the level leads to. old, new: (reports, our number) of each group of winters. The factor is made on the recent six, where the number is ours, to the nearest 0.05, and that same factor is tried on both."""
+    if not word.startswith("Runs"):
+        return ""
+    k = max(.05, round(20 * middle(*new)) / 20)
+    miss = [(np.abs(s - y).mean(), np.abs(k * s - y).mean()) for y, s in (old, new)]
+    ok = k != 1 and all(b <= a for a, b in miss)
+    return (f"The one factor that would go live, made on the recent six: {k:.2f}. Average miss without and with it: older winters {miss[0][0]:.2f}\" and {miss[0][1]:.2f}\", recent six {miss[1][0]:.2f}\" and {miss[1][1]:.2f}\". "
+            + ("It goes on to section 51's regrade." if ok else "It misses by more on one of them, or is 1, so no number is proposed."))
+
+
+def explains(over, centered):
+    """What a forecast over what fell means, once we know what it would read with half of the reports above."""
+    gap = centered - over
+    return (f"Forecast over what fell is {over:.2f}; with half of the reports above our number it would be {centered:.2f}. "
+            + (f"So {over:.2f} is what a centered number shows here." if abs(gap) <= .03 else f"So part of the gap to 1 is a number that sits low: {gap:.2f} of it." if gap > 0 else f"So our number sits above the middle, by {-gap:.2f}."))
 
 
 def sits(old, r, new):
@@ -295,6 +322,8 @@ def luck(t, g, swing):
     return np.exp(.6 * (.8 * part(spell) + .5 * part(date) + .33 * g.standard_normal(len(due))) - .18 + swing * part(winter))
 
 
+APART = 1.25                                                      # an average gap as a share, to a spread on the log scale
+SHOWN = ("pattern", "both", "centered")                           # what is put in that a find should show
 CORRECTED = 100                                                   # tries of each kind with a pattern in it that go on to a correction: the slow part
 
 
@@ -302,18 +331,21 @@ def tried(job):
     """How often each word comes up over tries of made-up reports: {feature: Counter}, and in how many tries one of the six or more did. name: what is put in the last group, or everywhere, by size."""
     t, name, size, swing, tries, n = job
     dr, old, out, hits = draws(t, n), ~t.ours, {k: collections.Counter() for k in LINES[t.place]}, 0
+    leaned, sd = lambda b: t.leans[int(np.argmin(np.abs(LEANS - b)))], APART * t.how["apart"]          # noqa: E731
+    _, run = np.unique([d.toordinal() for d in t.day], return_inverse=True)
+    gap = lambda g: np.where(old, np.exp(sd * g.standard_normal(run.max() + 1)[run] - sd ** 2 / 2), 1)          # noqa: E731          the stand-in's own distance from our number, which the older reports would follow
     for j in range(tries):
         x, hit = luck(t, np.random.default_rng(1000 + j), swing), False
         for k in out:
             last = t.group[k] == 2
-            put = {"nothing": 1, "pattern": np.where(last, size, 1), "stand-in": np.where(last & old, size, 1), "temperature": t.leans[int(np.argmin(np.abs(LEANS - size)))]}[name]
-            y = np.floor(start(t, k) * x * put + .5)
+            put = {"nothing": 1, "pattern": np.where(last, size, 1), "stand-in": np.where(last & old, size, 1), "temperature": leaned(size), "both": np.where(last, size, 1) * leaned(-.06), "centered": np.where(last, size, 1) * np.exp(.18 + np.where(old, sd ** 2 / 2, 0))}[name]
+            y = np.floor(start(t, k) * x * put * gap(np.random.default_rng(5000 + j)) + .5)
             w = look(t, y, k, k != KNOWN, dr)[3]
             out[k][w] += 1
             if w != "Not shown" and k != KNOWN:
                 hit = True
-                if name != "pattern" or j < CORRECTED:
-                    out[k][correct(t, y, k)["word"]] += 1
+                if name not in SHOWN or j < CORRECTED:
+                    out[k][correct(t, y, k, 2)["word"]] += 1
         hits += hit
     return job, out, hits
 
@@ -333,14 +365,14 @@ def seated(job):
 
 def trial(data, tries=1000, n=1000):
     ts = tables(data)
-    jobs = [(t, *what, tries, n) for t in ts.values() for what in [("nothing", 1, .15), ("nothing", 1, .2), ("temperature", -.03, .15), ("temperature", -.06, .15), ("stand-in", .8, .15), *(("pattern", x, .15) for x in (.85, .8, .75, .7, 1.25, 1.4))]]
-    say = {"nothing": "nothing to find", "temperature": "a lean of {:.0%} a degree warmer, nothing else", "stand-in": "only the stand-in off: the older storms of the last group bring {}", "pattern": "the last group brings {} of our number"}
+    jobs = [(t, *what, tries, n) for t in ts.values() for what in [("nothing", 1, .15), ("nothing", 1, .2), ("temperature", -.03, .15), ("temperature", -.06, .15), ("stand-in", .8, .15), *(("pattern", x, .15) for x in (.85, .8, .75, .7, 1.25, 1.4)), ("both", .75, .15), *(("centered", x, .15) for x in (.75, 1.25, 1.4))]]
+    say = {"nothing": "nothing to find", "temperature": "a lean of {:.0%} a degree warmer, nothing else", "stand-in": "only the stand-in off: the older storms of the last group bring {}", "pattern": "the last group brings {} of our number", "both": "the same {}, and a lean of 6% a degree warmer besides", "centered": "the last group brings {}, and half of the other reports beat our number"}
     with multiprocessing.Pool(3) as pool:
         for (t, name, size, swing, *_), out, hits in pool.imap(tried, jobs):
             six = [k for k in out if k != KNOWN]
             worth, little = (sum(out[k][w] for k in six) for w in ("Worth a correction", "Real, too little to use"))
             print(f"{NAMES[t.place]}, {say[name].format(size)}, winters swing {swing}: \"A miss of its own\" " + ", ".join(f"{k} {out[k]['A miss of its own'] / tries:.0%}" for k in out) + f"; the six on average {np.mean([out[k]['A miss of its own'] for k in six]) / tries:.1%}"
-                  + (f"; of those in the first {CORRECTED} tries, worth a correction {worth} of {worth + little}" if name == "pattern" else f"; one of the six or more in {hits / tries:.0%} of tries; worth a correction {worth} of {worth + little}"), flush=True)
+                  + (f"; of those in the first {CORRECTED} tries, worth a correction {worth} of {worth + little}" if name in SHOWN else f"; one of the six or more in {hits / tries:.0%} of tries; worth a correction {worth} of {worth + little}"), flush=True)
         for (t, by, swing, *_), words, over in pool.imap(seated, [(t, by, .15, tries, n) for t in ts.values() for by in (.8, 1, 1.1, 1.25, 1.4)]):
             print(f"{NAMES[t.place]}, half of the reports beat {by} times our number, winters swing {swing}: " + ", ".join(f"{w} {k / tries:.0%}" for w, k in words.most_common()) + f"; our number over what fell, the recent six: {over[1]:.2f} (nine tries in ten {over[0]:.2f} to {over[2]:.2f})", flush=True)
 
@@ -355,7 +387,7 @@ def page(ts, have, others=None):
         old, new = sides(t)
         dr = draws(t)
         L += [f"## {NAMES[c]}", "", f"Older winters: {old.sum()} totals, {storms(t, old)} storms, {len(set(t.winter[old]))} winters. Recent: {new.sum()}, {storms(t, new)}, {len(set(t.winter[new]))}.", "",
-              "| Storms: the last group against the first | Snow for each inch we said, last over first: older winters | The recent six | Reading | Before temperature's lean is taken out, older / recent | Reports above our number, first / middle / last group: older | Recent | Totals, first / last: older | Recent |", "|---|---|---|---|---|---|---|---|---|"]
+              "| Storms: the last group against the first | Snow for each inch we said, last over first: older winters | The recent six | Reading | Before temperature's lean is taken out, older / recent | Reports above our number, first / middle / last group: older | Recent | Totals / storms, first and last: older | Recent | The stand-in's own level, last over first (six winters of forecasts; not in the range) |", "|---|---|---|---|---|---|---|---|---|---|"]
         found = []
         for k in LINES[c]:
             held = k != KNOWN
@@ -363,16 +395,17 @@ def page(ts, have, others=None):
             p, q, z, _ = look(t, y, k, False, dr)
             g, s = t.group[k], start(t, k)
             above = lambda side: " / ".join(pct((y > s)[side & (g == i)].mean()) if (side & (g == i)).any() else "none" for i in range(3))          # noqa: E731,B023
-            size = lambda side: f"{(side & (g == 0)).sum()} / {(side & (g == 2)).sum()}"          # noqa: E731,B023
+            size = lambda side: ", ".join(f"{(side & (g == i)).sum()} / {storms(t, side & (g == i))}" for i in (0, 2))          # noqa: E731,B023
             if held and word != "Not shown":
                 found.append(k)
             L.append(f"| {k}: {ENDS[k][1]} against {ENDS[k][0]} ({UNITS[k]}: {bounds(c, k)}) | {a:.2f} ({rg_(r)}) | {b:.2f} | {word if held else word + ' (known: no correction)'} | " + (f"{p:.2f} ({rg_(q)}) / {z:.2f}" if held else "the same")
-                     + f" | {above(old)} | {above(new)} | {size(old)} | {size(new)} |")
+                     + f" | {above(old)} | {above(new)} | {size(old)} | {size(new)} | {t.lift[k][2] / t.lift[k][0]:.2f} |")
         by = even(t, y, start(t, KNOWN))[1]
         L += ["", f"The lean with temperature that is taken out for the other six (each is fitted on that feature's own starts; this is temperature's): {by[False]:+.1%} a degree C warmer on the older winters, {by[True]:+.1%} on the recent six.", ""]
         for k in found:
             r = correct(t, y, k)
-            L += [f"- **{k}: {r['word']}.** {r['end'].capitalize()} storms times {r['times']}: average miss there {r['miss'][0]:.2f}\" to {r['miss'][1]:.2f}\" ({r['gain']:+.1%} smaller), smaller in {r['ahead']} of {r['winters']} winters; on the recent six, our number as it would go live, {r['applied']:+.1%}. Chosen winter by winter: "
+            L += [f"- **{k}: {r['word']}.** {r['end'].capitalize()} storms times {r['times']}: average miss there, temperature's lean out, {r['miss'][0]:.2f}\" to {r['miss'][1]:.2f}\" ({r['gain']:+.1%} smaller, {r['range'][0]:+.1%} to {r['range'][1]:+.1%}), smaller in {r['ahead']} of {r['winters']} winters. "
+                  + "The multiplier alone on our number as it is, as it would go live: " + ", ".join(f"{'recent six' if o_ else 'older winters'} {v:+.1%} smaller" for o_, v in r["live"].items()) + ". Chosen winter by winter: "
                   + ", ".join(f"{v} in {n}" for v, n in sorted(collections.Counter(r["chosen"].values()).items())) + "."]
         L += [""] * bool(found) + ["**How our number sits**", "", "| Winters | Totals | Reports above our number (half is right) | Forecast over what fell | The same if half were above | Times this, half are above | Times this, the least miss | Average miss: now / centered / least, each factor made without the winter |", "|---|---|---|---|---|---|---|---|"]
         parts = [("older", old), ("recent six", new)]
@@ -382,7 +415,9 @@ def page(ts, have, others=None):
         for name, v in got.items():
             L.append(f"| {name} | {v['n']} | {pct(v['above'])} ({pct(v['range'][0])} to {pct(v['range'][1])}) | {v['over']:.2f} | {v['centered']:.2f} | {v['middle']:.2f} | {v['least']:.2f} | " + " / ".join(f"{x:.2f}\"" for x in v["miss"]) + " |")
         cell = lambda side, i: (lambda q: f"{y[q].sum() / start(t, KNOWN)[q].sum():.2f} ({q.sum()} / {storms(t, q)})" if q.any() else "none")(side & (t.group[KNOWN] == 2) & (t.group["winter"] == i))          # noqa: E731,B023
-        L += ["", f"**{sits(got['older']['above'], got['older']['range'], got['recent six']['above'])}.**", "",
+        word = sits(got["older"]["above"], got["older"]["range"], got["recent six"]["above"])
+        L += ["", f"**{word}.** " + offered((y[old], t.number[old]), (y[new], t.number[new]), word), "",
+              *(f"{name[0].upper() + name[1:]}: {explains(v['over'], v['centered'])}" for name, v in got.items() if name != "older"), "",
               "Beside it, no reading: snow for each inch we said in mild storms (totals / storms), " + "; ".join(f"{name} " + ", ".join(f"{m} {cell(q, i)}" for i, m in enumerate(("to December 31", "January and February", "from March 1"))) for name, q in parts) + ".", ""]
     return "\n".join(L)
 
