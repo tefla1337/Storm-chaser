@@ -183,7 +183,7 @@ Old = collections.namedtuple("Old", "index range up down same mornings storms") 
 def older(rs, dr, ranges=None):
     """{(slice, resort): Old} on the older winters, weather slices only. ranges: the redraws the printed ranges come from, if fewer do."""
     with winters(OLDER):
-        sl, b, by = cm.by_weather(rs), cm.blocks(rs), dr if ranges is None else ranges
+        sl, b, by = cm.with_mild(cm.by_weather(rs)), cm.blocks(rs), dr if ranges is None else ranges
         turn = cm.turned(rs, sl, len(dr.times))[..., -1]
         drawn = np.array([[cm.index(rs, sl[s], w)[:, -1] for s in sl] for w in by.times[:, by.block]])
         out = {}
@@ -204,9 +204,9 @@ def holds(q, up):
 
 
 def water_or_snow(rs, n, gauge, dr):
-    """{(slice, resort): ((index, range) of the gauge's water over the forecast's, the same of the report over the gauge's water at Utah's ratio, mornings)}, the nine slices, where a gauge is close.
+    """{(slice, resort): ((index, range) of the gauge's water over the forecast's, the same of the report over the gauge's water at Utah's ratio, mornings)}, the slices, where a gauge is close.
     Water is put on the number's own scale, one factor a resort, so that the index holds a thin sample as firmly as it does the number; the second isn't sorted by size, which there would be the size of what fell."""
-    day, sl = dt.date.fromordinal, cm.slices(rs)
+    day, sl = dt.date.fromordinal, cm.with_mild(cm.slices(rs))
     wet = np.array([gauge.get(CODES[p], {}).get(day(d), np.nan) for p, d in zip(rs.place, rs.day)])
     k = ~np.isnan(wet)
     q, wet, said, ratio, w, sl = some(rs, k), wet[k], look(rs, n.water)[k], look(rs, n.ratio)[k], dr.times[:, dr.block[k]], {s: x[k] for s, x in sl.items()}
@@ -285,7 +285,7 @@ def tries(data, private, k=40, draws=200, workers=4):
     for (s, e), got in total.items():
         for x in ("a resort", "all together"):
             whole = sum(v for q, v in got.items() if q[0] == x)
-            print(cm.row("nothing, all six slices" if e == 1 else f"{s}, {e} times", x, *(f"{got[x, w] / whole:.0%}" for w in ("Holds in older winters", "Goes the other way"))))
+            print(cm.row("nothing, every weather slice" if e == 1 else f"{s}, {e} times", x, *(f"{got[x, w] / whole:.0%}" for w in ("Holds in older winters", "Goes the other way"))))
 
 
 # ---------- the read ----------

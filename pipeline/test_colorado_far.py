@@ -163,13 +163,13 @@ with h.winters(h.OLDER):
     osl = cm.by_weather(orow)
 up = orow._replace(r=orow.f * np.where(osl["windiest third"] == 1, 1.6, 1) * np.exp(np.random.default_rng(3).normal(0, .1, len(orow.f))))
 o = h.older(up, cm.redraws(up, 100))
-check(cm.SIX == tuple(range(2020, 2026)) and len(o) == 24, "the shared tests are back on the six winters afterwards; six slices at three places and all together")
+check(cm.SIX == tuple(range(2020, 2026)) and len(o) == 28, "the shared tests are back on the six winters afterwards; seven slices, the mild beside the cold among them, at three places and all together")
 q = o["windiest third", "Steamboat"]
 check(h.holds(q, True) == "Holds in older winters" and h.holds(q, False) == "Goes the other way" and h.holds(None, True) == "No gauge that far back", "a planted miss holds, asked the way it goes; the other way round it goes the other way")
 check(np.isclose(q.index, 1.6, atol=.1) and q.same[1] == 15, "its size comes back, in all fifteen winters")
 sl = cm.slices(rs)
 wet = h.water_or_snow(rs, n, water, cm.redraws(rs, 20))
-check({p for _, p in wet} == {"All of them", "Steamboat", "Winter Park", "Copper", "A-Basin"} and {s for s, _ in wet} == set(sl), "water or snow at the four with a gauge close, every slice")
+check({p for _, p in wet} == {"All of them", "Steamboat", "Winter Park", "Copper", "A-Basin"} and {s for s, _ in wet} == {*sl, cm.MILD}, "water or snow at the four with a gauge close, every slice")
 mild = {(h.CODES[p], D.fromordinal(d)) for p, d, x in zip(rs.place, rs.day, sl["mildest third"]) if x == 1}
 wetter = {c: {d: v * (2 if (c, d) in mild else 1) for d, v in x.items()} for c, x in water.items()}
 a, b, _ = h.water_or_snow(rs, n, wetter, cm.redraws(rs, 20))["mildest third", "Winter Park"]

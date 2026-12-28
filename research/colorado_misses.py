@@ -123,6 +123,14 @@ def slices(rs, cut=None):
     return by_weather(rs, cut) | {n: np.isin(month, m).astype(int) for n, m in PARTS.items()}
 
 
+MILD = "mild beside cold"
+
+
+def with_mild(sl):
+    """The nine and one more: the mildest third (1) beside the coldest (0) and nothing else (2)."""
+    return sl | {MILD: np.where(sl["mildest third"] == 1, 1, np.where(sl["coldest third"] == 1, 0, np.where(sl["coldest third"] < 0, -1, 2)))}
+
+
 # ---------- one slice against the resort's other days ----------
 def index(rs, s, w=None, sized=True):
     """[place + 1, winter + 1]: what fell on the slice's mornings over what would have fallen had the number missed there as it does on the resort's other mornings of that size, in that winter. The last row is all resorts, the last column all winters.
@@ -163,9 +171,9 @@ def mornings(rs, m, each=None):
 
 
 def by_winter(rs, s, each=None):
-    """index(rs, s), a winter with fewer than three mornings in the slice left blank."""
+    """index(rs, s), a winter with fewer than three mornings in the slice, or beside it, left blank."""
     out = index(rs, s)
-    out[:, :-1][mornings(rs, s == 1, each)[:, :-1] < 3] = np.nan
+    out[:, :-1][np.minimum(mornings(rs, s == 1, each), mornings(rs, s == 0, each))[:, :-1] < 3] = np.nan
     return out
 
 
@@ -270,14 +278,16 @@ def read(rs, sl, dr, shifts):
 
 
 def mild_cold(rs, sl, dr, n=SHIFTS, seed=SEED):
-    """[Slice]: what the mildest third brought for each inch forecast beside the coldest third, at every resort and all together. The one thing asked with an answer in mind, since Alta's and Jackson's mild storms bring about 0.7 of what their cold ones do: so chance is one-sided, and the list isn't in it."""
-    s = np.where(sl["mildest third"] == 1, 1, np.where(sl["coldest third"] == 1, 0, np.where(sl["coldest third"] < 0, -1, 2)))
+    """[Slice]: what the mildest third brought for each inch forecast beside the coldest third. The one thing asked with an answer in mind, since Alta's and Jackson's mild storms bring about 0.7 of what their cold ones do: so chance is one-sided, and the list isn't in it.
+    The question is asked of all resorts together; a resort by itself is a lead when they don't show it."""
+    s = with_mild(sl)[MILD]
     real, turn = by_winter(rs, s), turned(rs, {"": s}, n, seed)[:, 0, :, -1]
     drawn, held, b, out = np.array([index(rs, s, w)[:, -1] for w in dr.times[:, dr.block]]), mornings(rs, s == 1), blocks(rs), []
     for p in [len(PLACES), *range(len(PLACES))]:
         v, own = real[p], float(np.mean(turn[:, p] <= real[p, -1]))
         word, same = spell(v[-1], own, 1., v[:-1])
-        out.append(Slice("mild beside cold", WHERE[p], v[-1], tuple(np.nanquantile(drawn[:, p], [.025, .975])), own, np.nan, list(v[:-1]), same, ALTA if word == OUR[1] and v[-1] < 1 else CALM, int(held[p, -1]), len(np.unique(b[(s == 1) & ((rs.place == p) | (p == len(PLACES)))]))))
+        word = CALM if word == CALM or v[-1] > 1 else ALTA if not out or out[0].word == ALTA else OUR[1]
+        out.append(Slice(MILD, WHERE[p], v[-1], tuple(np.nanquantile(drawn[:, p], [.025, .975])), own, np.nan, list(v[:-1]), same, word, int(held[p, -1]), len(np.unique(b[(s == 1) & ((rs.place == p) | (p == len(PLACES)))]))))
     return out
 
 
@@ -420,11 +430,10 @@ def section(st, shifts=SHIFTS, draws=DRAWS):
     L += [row(s.name, s.place, bold(s.word), f"{s.index:.2f} ({s.range[0]:.2f} to {s.range[1]:.2f})", f"{odd(s.own)} / {odd(s.whole)}", *(num(s.winters[j]) for j in ys), f"{s.same} of {np.sum(~np.isnan(s.winters))}", f"{s.mornings} / {s.storms}") for s in got]
 
     alta = mild_cold(rs, sl, dr, shifts)
-    L += ["", f"**Alta's pattern.** There, and at Jackson, mild storms bring about 0.7 of what cold ones do for each inch we say (section 75). The same here, asked by itself: the mildest third beside the coldest, same sizes, same winter. Under 1: mild ones bring less. Chance is of one this low.", "",
-          *head("Where", "Word", "Mild beside cold (95%)", "Chance", *years, "Winters its way", "Mild mornings / blocks")]
-    L += [row(s.place, bold(s.word), f"{s.index:.2f} ({s.range[0]:.2f} to {s.range[1]:.2f})", odd(s.own), *(num(s.winters[j]) for j in ys), f"{s.same} of {np.sum(~np.isnan(s.winters))}", f"{s.mornings} / {s.storms}") for s in alta]
-    named = {s.place for s in alta if s.word == ALTA}
-    flagged = [s._replace(word=ALTA) if s.place in named and s.name in ("coldest third", "mildest third") and s.word != OUR[0] else s for s in got]
+    deep = index(rs, np.where(np.isin([dt.date.fromordinal(d).month for d in rs.day], PARTS["January and February"]), with_mild(sl)[MILD], 2))[:, -1]
+    L += ["", f"**Alta's pattern.** There, and at Jackson, mild storms bring about 0.7 of what cold ones do for each inch we say (section 75). The same here, asked by itself: the mildest third beside the coldest, same sizes, same winter. Under 1: mild ones bring less. Chance is of one this low. The question is asked of all of them together; a resort by itself, when they don't show it, is a lead, and with nothing there 1 page in 7 has one somewhere. A drift through the winter can pass for it, so January and February stand beside.", "",
+          *head("Where", "Word", "Mild beside cold (95%)", "Chance", "January and February alone", *years, "Winters its way", "Mild mornings / blocks")]
+    L += [row(s.place, bold(s.word), f"{s.index:.2f} ({s.range[0]:.2f} to {s.range[1]:.2f})", odd(s.own), num(deep[WHERE.index(s.place)]), *(num(s.winters[j]) for j in ys), f"{s.same} of {np.sum(~np.isnan(s.winters))}", f"{s.mornings} / {s.storms}") for s in alta]
 
     heads, cells = st.extra or ([], None)
     checks, fixes, own = [], [], own_factor(rs)
@@ -439,17 +448,17 @@ def section(st, shifts=SHIFTS, draws=DRAWS):
             fix = helps(lv, dl, kinds(lv, st.sizes, st.ahead)[what] & ((lv.place == p) | (p == len(PLACES))), None if what == "every size" else own_factor(lv))
             checks.append(row(f"{v.word}, {what}", where, pct(v.share), *went, *("–" for _ in heads), "Today's versions too" if today else "**May be the old version's**"))
             fixes.append((f"{v.word}, {what}", where, fix, follows(v.word, fix.word, today)))
-    for s in flagged:
+    for s in [*got, *alta]:
         if s.word != CALM:
             p, went, today = WHERE.index(s.place), [], False
             for name, (other, _, now) in st.others.items():
-                o = slices(other, cut)[s.name]
+                o = with_mild(slices(other, cut))[s.name]
                 v, n = by_winter(other, o)[p], mornings(other, o == 1)[p, -1]
                 known = v[:-1][~np.isnan(v[:-1])]
                 went.append(f"{num(v[-1])}, {int(np.sum((known > 1) == (s.index > 1)))} of {len(known)} winters" if n >= 20 else "–")
                 today |= bool(now and n >= 20 and same_way(s.index, v[-1]))
             more = cells(s.name, s.place, s.index > 1) if cells else []
-            fix = helps(rs, dr, (sl[s.name] == 1) & ((rs.place == p) | (p == len(PLACES))), own)
+            fix = helps(rs, dr, (with_mild(sl)[s.name] == 1) & ((rs.place == p) | (p == len(PLACES))), own)
             checks.append(row(f"{s.word}, {s.name}", s.place, num(s.index), *went, *more, "Today's versions too" if today else "**May be the old version's**"))
             fixes.append((f"{s.word}, {s.name}", s.place, fix, follows(s.word, fix.word, today, more[0].split(":")[0] if more else "")))
     now = " and ".join(k for k, v in st.others.items() if v[2])

@@ -49,7 +49,7 @@ def pages(rs, **more):
 # ---------- the index ----------
 rs = world(swing=.4)
 sl, dr = cm.slices(rs), cm.redraws(rs, N)
-cold = sl["coldest third"] == 1
+cold, mild = sl["coldest third"] == 1, sl["mildest third"] == 1
 check(len(sl) == 9 and all(abs((x == 1).mean() - 1 / 3) < .05 for n, x in sl.items() if "third" in n) and ((sl["southwest side"] == 1) & (sl["east side"] == 1)).sum() == 0, "nine slices: thirds hold a third each, and a wind has one side")
 flat = rs._replace(r=rs.f * np.array([1, .5, 2, 1, 1, 1])[rs.place] * np.array([1, 2, .7, 1.4])[rs.winter - 2022])
 v = cm.index(flat, sl["coldest third"])
@@ -96,6 +96,8 @@ alta = {s.place: s for s in cm.mild_cold(rs._replace(r=rs.r * np.where(mild, .6,
 other = {s.place: s for s in cm.mild_cold(rs._replace(r=rs.r * np.where(mild, 1.6, 1)), sl, dr, N)}
 check(alta["All of them"].word == cm.ALTA and abs(alta["All of them"].index / {s.place: s for s in cm.mild_cold(rs, sl, dr, 20)}["All of them"].index - .6) < .02, "mild storms that bring 0.6 as much are Alta's pattern, and come back as 0.6")
 check(other["All of them"].word == cm.CALM, "mild storms that bring more are not")
+lone = {s.place: s for s in cm.mild_cold(rs._replace(r=rs.r * np.where(mild & (rs.place == 1), .4, 1)), sl, dr, N)}
+check(lone["Winter Park"].word == "Lead" and lone["All of them"].word == cm.CALM, "one resort's alone, when all of them together don't show it, is a lead")
 
 # ---------- the level ----------
 g = np.random.default_rng(1)
@@ -114,7 +116,7 @@ check(list(cm.above(np.array([2.4, 2.5, 3.4]), np.array([2., 2., 4.]))) == [.5, 
 # ---------- the fix ----------
 rs = world(5)
 sl, dr = cm.slices(rs), cm.redraws(rs, N)
-cold = sl["coldest third"] == 1
+cold, mild = sl["coldest third"] == 1, sl["mildest third"] == 1
 every = rs.f > 0
 low = rs._replace(r=rs.r * 2)
 check(cm.helps(low, dr, every).word == "Helps" and abs(cm.helps(low, dr, every).factor - 2) < .25, "a number at half of what falls is helped by a factor near 2")
@@ -141,6 +143,10 @@ three, four = text.split("**3. ")[1].split("**4. ")[0], text.split("**4. ")[1]
 check("| Steady miss, coldest third | Steamboat |" in three and "Holds in older winters" in three and "Today's versions too" in three and "put to Aybars" in next(x for x in four.splitlines() if x.startswith("| Steady miss, coldest third | Steamboat")), "a steady miss is set beside the other forecasts and the older winters, its fix is tried, and the page says what follows")
 gone, _ = pages(strong, others={"Same version now": (rs, rs, True), "Changed since": (strong, strong, False)})
 check("May be the old version's" in next(x for x in gone.split("**3. ")[1].splitlines() if x.startswith("| Steady miss, coldest third | Steamboat")), "one that only a changed forecast shows may be the old version's")
+melt = rs._replace(r=rs.r * np.where(mild, .85, np.where(cold, 1.12, 1)))
+warm, _ = pages(melt, others={"Same version now": (melt, melt, True)}, extra=(["Older"], lambda s, p, up: [f"{s}, up {up}"]))
+line = next(x for x in warm.split("**3. ")[1].splitlines() if x.startswith("| Alta's pattern, mild beside cold | All of them"))
+check("mild beside cold, up False" in line and "Today's versions too" in line, "Alta's pattern is checked as itself, mild beside cold, and not as two thirds against the rest")
 low, _ = pages(rs._replace(r=rs.r * 2))
 check("| Runs low, every size | All of them |" in low.split("**3. ")[1] and "**Helps**" in low.split("**4. ")[1], "a level that is off has its check and its fix too")
 check(not re.search(r"20\d\d-\d\d-\d\d", text) and not any(re.search(r"20\d\d-\d\d-\d\d", str(x)) for r in table for x in r) and all(len(r) == len(cm.COLUMNS) for r in table), "no date on the page or in the table, whose rows are whole")
