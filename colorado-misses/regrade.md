@@ -101,6 +101,14 @@ Rules: `research/PLAN.md` section 76. Script: `research/colorado_regrade.py`. To
 | Copper | east-side wind | 1.71, 1.17" | -32% (-65 to +15) | -74% | -17% | -16% | -61% | 0.63 | 4 / 2 / 2 | 0 / 2 / 0 | 36 / 12 |
 | A-Basin | east-side wind | 1.73, 1.39" | -20% (-65 to +28) | -14% | +24% | -51% | -65% | 0.72 | 6 / 5 / 5 | 1 / 5 / 1 | 43 / 14 |
 
+**The size at Winter Park.** 0.6 is taken, unless 0.5 misses by less with the whole range on that side in B and in C.
+
+| Winter Park, east-side wind | Average miss | Against as it is (95%) | Against 0.6 (95%) | 2022-23 | 2023-24 | 2024-25 | 2025-26 | Above | 6"+ said / came / both | 6"+ share right | Forecasts / blocks |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| as it is | 2.82" | +0% (+0 to +0) | +65% (+32 to +110) | +0% | +0% | +0% | +0% | 10% | 16 / 3 / 3 | 19% | 55 / 16 |
+| times 0.5 | 1.53" | -46% (-63 to -26) | -11% (-22 to -2) | -55% | -13% | -65% | -68% | 25% | 5 / 3 / 3 | 60% | 55 / 16 |
+| times 0.6 | 1.72" | -39% (-52 to -25) | +0% (+0 to +0) | -48% | -13% | -53% | -58% | 22% | 9 / 3 / 3 | 33% | 55 / 16 |
+
 ## C. Three to eight mornings out, single mornings
 
 | Resort | Version | Against the number as it is | Average miss | Smaller or larger by (95%) | Against one factor | Above | Fell over said | 6"+ said / came / both | 6"+ share right | Forecasts / blocks |
@@ -162,6 +170,14 @@ Rules: `research/PLAN.md` section 76. Script: `research/colorado_regrade.py`. To
 | Copper | east-side wind | 2.04, 1.35" | -34% (-43 to -20) | -32% | +32% | -59% | -22% | -53% | -44% | 0.54 | 13 / 10 / 4 | 1 / 10 / 1 | 173 / 42 |
 | A-Basin | east-side wind | 2.76, 1.58" | -43% (-54 to -26) | -48% | -44% | -46% | -14% | -59% | -54% | 0.42 | 37 / 11 / 7 | 6 / 11 / 3 | 175 / 41 |
 | Highlands | east-side wind | 2.40, 1.86" | -23% (-34 to -7) | -25% | -2% | -33% | -28% | -29% | +39% | 0.57 | 24 / 18 / 12 | 3 / 18 / 2 | 160 / 37 |
+
+**The size at Winter Park.** 0.6 is taken, unless 0.5 misses by less with the whole range on that side in B and in C.
+
+| Winter Park, east-side wind | Average miss | Against as it is (95%) | Against 0.6 (95%) | 2020-21 | 2021-22 | 2022-23 | 2023-24 | 2024-25 | 2025-26 | Above | 6"+ said / came / both | 6"+ share right | Forecasts / blocks |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| as it is | 3.03" | +0% (+0 to +0) | +57% (+36 to +76) | +0% | +0% | +0% | +0% | +0% | +0% | 13% | 50 / 21 / 14 | 25% | 198 / 46 |
+| times 0.5 | 1.78" | -41% (-51 to -28) | -8% (-14 to -2) | -44% | -48% | -55% | -9% | -58% | -46% | 33% | 9 / 21 / 8 | 36% | 198 / 46 |
+| times 0.6 | 1.94" | -36% (-43 to -26) | +0% (+0 to +0) | -38% | -41% | -45% | -13% | -49% | -38% | 28% | 17 / 21 / 10 | 36% | 198 / 46 |
 
 ## C. Three to eight mornings out, totals of 2 and 3 mornings
 

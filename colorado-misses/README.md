@@ -7,6 +7,7 @@ Rules `research/PLAN.md` section 76; the reading `research/backtest.md`, "Does o
 | `near.md`, `near.csv` | the next morning, and two to four mornings out: the level, the kinds of storm, checks, fixes; every slice's row in the csv |
 | `far.md`, `far.csv` | three to eight mornings out, with the 15 older winters and the gauges |
 | `regrade.md` | what mending would have done to the same past mornings, and the exact proposal winter by winter |
+| `check-acd6aa2.md` | the last review, by the Alta and Jackson thread's reviewer: what holds, why the proposal shrank to Winter Park, words to mend |
 | `nbm-version.md` | this fall's NBM (v5) beside the American ensemble; forecasts only |
 | `tries.md` | what the tests can see, on invented reports |
 | `first-working/` | the three pages as first worked out, before five slips were mended |
