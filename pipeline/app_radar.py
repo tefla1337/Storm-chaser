@@ -150,9 +150,11 @@ def made(got, run, code, name, factor=None):
 
 
 def mild(crest, water):
-    """The average member's C 400 m above the stake over each EVERY hours, tenths: every member's hours weighed by their water, or all alike where nobody has any."""
+    """The average member's C 400 m above the stake over each EVERY hours, tenths: every member's hours weighed by their water, or all alike where nobody has any.
+    Open-Meteo gives a dry hour a hair under nothing now and then, and on Dec 28 2026 the water of six dry hours at Jackson all but cancelled: 1e16 C. Such an hour is dry here."""
     import numpy as np
     six = lambda v: v.reshape(len(v), -1, EVERY).sum((0, 2))  # noqa: E731
+    water = np.maximum(water, 0)
     wet = six(water)
     return np.round(10 * np.where(wet > 0, six(water * crest) / np.where(wet > 0, wet, 1), six(crest) / (len(crest) * EVERY))).astype(int).tolist()
 
