@@ -1,0 +1,123 @@
+"""Tests for app_v2.py, the new app laid into the built site: python3 pipeline/test_app_v2.py   (no network, no Chrome)"""
+import contextlib
+import io
+import json
+import pathlib
+import re
+import shutil
+import sys
+import tempfile
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(ROOT / "pipeline"), str(ROOT / "v2" / "make")]
+import app_v2  # noqa: E402
+import plans as take_plans  # noqa: E402
+
+
+def track(run, hours=(0, 6), part=""):
+    name = lambda h: f"{run[:13].replace('-', '').replace('T', '')}-{h:03}{part}"  # noqa: E731
+    return {"run": run, "frames": [{"h": h, "img": f"track/{name(h)}.webp", "p": [[h, 1]], "c": [["L", 990]], "t": [[540, h]]} for h in hours], "nx": 3}
+
+
+def site(run="2026-12-27T12:00Z"):
+    """What app.yml has built when app_v2.py runs, without the maps."""
+    d = pathlib.Path(tempfile.mkdtemp())
+    shutil.copytree(ROOT / "app", d, dirs_exist_ok=True)
+    (d / "data").mkdir()
+    (d / "data" / "track.json").write_text(json.dumps(track(run)))
+    return d
+
+
+def run(d, *a, **k):
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out):
+        bad = app_v2.main(d, *a, **k)
+    return bad, out.getvalue()
+
+
+def test_storm_track_by_the_hour():
+    d = site()
+    whole = (d / "data" / "track.json").read_text()
+    app_v2.hours(d)
+    head = json.loads((d / "data" / "hours" / "head.json").read_text())
+    for f in head["frames"]:                    # put back together it is the same file, and today's app still has the whole one
+        f |= json.loads((d / "data" / f.pop("at")).read_text())
+    assert head == json.loads(whole) and (d / "data" / "track.json").read_text() == whole
+    for r in ("2026-12-27T18:00Z", "2026-12-28T00:00Z"):
+        (d / "data" / "track.json").write_text(json.dumps(track(r, part="-full")))
+        app_v2.hours(d)
+    assert sorted({f.name[:10] for f in (d / "data" / "hours").glob("[0-9]*")}) == ["2026122718", "2026122800"]     # a page still open on the run before finds its hours
+    (d / "data" / "track.json").write_text("{")
+    bad, said = run(d)
+    assert "the storm track by the hour" in bad and "::error::" in said
+    assert not (d / "data" / "hours" / "head.json").exists() and (d / "v2.html").exists()        # so the page asks for the whole file, not an older run
+
+
+def test_beside_and_in_front():
+    d = site()
+    mine = (d / "index.html").read_text()
+    assert run(d)[0] == []
+    assert (d / "index.html").read_text() == mine and not (d / "old.html").exists() and (d / "sw.js").read_text() == (ROOT / "app" / "sw.js").read_text()
+    assert all((d / f.name).read_text() == f.read_text() for f in (ROOT / "app").iterdir() if f.suffix in {".js", ".css"})       # none of today's own files is touched
+    new = (d / "v2.html").read_text()
+    d = site()
+    assert run(d, front=True)[0] == []
+    old = (d / "old.html").read_text()
+    assert (d / "index.html").read_text() == new and (d / "sw.js").read_text() == (ROOT / "v2" / "sw.js").read_text()
+    assert old.replace(app_v2.NO_WORKER + "\n", "") == mine and old.index("serviceWorker") < old.index("app.js")
+    try:
+        run(d, front=True)
+        raise AssertionError("laid v2 over v2: today's app would be lost")
+    except ValueError:
+        pass
+
+
+def test_everything_the_page_and_the_saved_copy_ask_for_is_there():
+    d = site()
+    run(d, front=True)
+    page, live = (d / "index.html").read_text(), (d / "v2-live.js").read_text()
+    asks = re.findall(r'(?:src|href)="([^"#]+)"', page)
+    assert "https://" not in re.sub(r"<meta.*?>", "", page)                                     # it asks no other company for anything
+    assert len(asks) > 8 and all((d / a).exists() for a in asks), [a for a in asks if not (d / a).exists()]
+    faces = re.findall(r"url\(([^)]+)\)", (d / "v2-fonts.css").read_text())
+    names = re.search(r'\["(400[^\]]+)\]\.map', live)[1].replace('"', "").split(", ")
+    assert {f"assets/barlow-{n}.woff2" for n in names} == {f.strip("\"'") for f in faces} and all((d / f.strip("\"'")).exists() for f in faces)
+    for n in ("assets/outline.json", "assets/normal500.json", "season.json", "alta.json", "skiday.json"):
+        assert n in live and (d / n).exists(), n
+    for k in ("wide", "near", "colorado", "utah", "wyoming"):
+        assert all((d / f"assets/terrain-{k}-{t}.webp").exists() for t in ("night", "shade"))
+
+
+def test_ski_day_plans():
+    from PIL import Image
+    t = pathlib.Path(tempfile.mkdtemp())
+    for k, n in (("alta", 1), ("copper", 1)):
+        (t / k).mkdir()
+        (t / k / "skiday.json").write_text(json.dumps({k: {"days": {}, "n": n}}))
+        Image.new("RGB", (8, 4)).save(t / k / f"day-{k}.png")
+    (t / "jackson").mkdir()                                     # a mountain that failed left nothing
+    take_plans.take([t / "alta", t / "copper", t / "jackson"], t / "kept")
+    (t / "copper" / "skiday.json").write_text(json.dumps({"copper": {"days": {}, "n": 2}}))
+    take_plans.take([t / "copper", t / "jackson"], t / "kept")
+    got = json.loads((t / "kept" / "skiday.json").read_text())
+    assert list(got) == ["alta", "copper"] and got["alta"]["n"] == 1 and got["copper"]["n"] == 2
+    for a in (([t / "jackson"], t / "kept"), ([t / "alta"],)):   # nothing new, or not all eight for v2 itself
+        try:
+            take_plans.take(*a)
+            raise AssertionError(a)
+        except SystemExit:
+            pass
+    d = site()
+    assert run(d, new=t / "kept")[0] == []
+    assert json.loads((d / "skiday.json").read_text()) == got and (d / "assets" / "day-alta.webp").read_bytes() == (t / "kept" / "day-alta.webp").read_bytes()
+    d2 = site()                                                 # the branch can't be read: what the last build had goes on
+    shutil.copytree(d / "data" / "plans", d2 / "data" / "plans")
+    bad, _ = run(d2, new=t / "nowhere")
+    assert bad == ["the ski day plans"] and json.loads((d2 / "skiday.json").read_text()) == got
+
+
+if __name__ == "__main__":
+    for name, f in list(globals().items()):
+        if name.startswith("test_"):
+            f()
+            print("ok", name)

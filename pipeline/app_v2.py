@@ -12,7 +12,7 @@ Writes, and app.yml publishes:
   data/storm-v2.json  storm.json with the light of the days table (v2/make/readings.py), for v2's map only: today's maps keep the file as it is
   maps/stage.html   the 3D map without its menus, made from the maps' own page (v2/make/stage.py). maps/ comes fresh every hour, so the last one that could be made is kept in
                     data/ for the hour in which a change to the maps' page breaks stage.py
-  data/plans/       each mountain's plan for the ski day and its picture, as DIR brought them (v2/make/skiday.js); a mountain missing from DIR keeps its last one
+  data/plans/       each mountain's plan for the ski day and its picture, as DIR has them: branch `plans`, kept fresh by app_plans.yml (v2/make/plans.sh). Without DIR, the last ones
 Only the pages must work. If another part fails, that part keeps what it had, the page says nothing wrong, and the script ends with 1 so the job goes red."""
 import argparse
 import json
@@ -80,15 +80,12 @@ def season(site, scores):
 
 
 def plans(site, new):
-    """data/plans/ takes what `new` has, a mountain at a time."""
-    from PIL import Image
+    """data/plans/ as the `plans` branch has it now."""
+    json.loads((new / "skiday.json").read_text(encoding="utf-8"))
     to = site / "data" / "plans"
     to.mkdir(exist_ok=True)
-    got = json.loads((new / "skiday.json").read_text(encoding="utf-8"))
-    had = json.loads((to / "skiday.json").read_text(encoding="utf-8")) if (to / "skiday.json").exists() else {}
-    for k in got:
-        Image.open(new / f"day-{k}.png").convert("RGB").save(to / f"day-{k}.webp", quality=80, method=6)
-    (to / "skiday.json").write_text(json.dumps(had | got, separators=(",", ":")), encoding="utf-8")
+    for f in [new / "skiday.json", *new.glob("day-*.webp")]:
+        shutil.copy(f, to / f.name)
 
 
 def lay(site, front):

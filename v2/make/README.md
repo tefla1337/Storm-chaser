@@ -22,7 +22,7 @@ live app's a little; its total snow map is the same one, by Kuchera's ratio. The
 
 # The 3D map as each mountain's second page (branch `v2-map-build`, Dec 27 2026)
 
-In v2 since the night of Dec 26 2026, for all seven maps (eight mountains): the coordinator's choice while Aybars slept, not Aybars's answer, so it stays easy to take out (below). Not in the live app.
+In v2 since the night of Dec 26 2026, for all seven maps (eight mountains): the coordinator's choice while Aybars slept, not Aybars's answer, so it stays easy to take out (below). How it reaches the live site: "On the live site", below.
 Why it is laid out this way: branch `design/map-and-forecast`, `#proposal`. The code:
 - `v2/atlas.js`: the page, its words, and the doors to it (a mountain's page and a trip, nowhere else). `v2/skiday.json` and `assets/day-*.webp`: each mountain's plan, so other pages show it without loading a map.
 - `make/stage.py` builds `stage.html`, a copy of the storm maps' page cut down to the map, with `stage.js` (takes orders from the page), `sundate.js` (sun and shade at any date and hour) and `measure.js` (measure a drop) put in. The maps' own page is never edited, and `stage.py` stops with the line's text if one it changes is gone.
@@ -38,16 +38,29 @@ For an artifact: `pack.py WORK/site OUT --newest`, then `pack_maps.py WORK/maps 
 
 **To take it out:** remove the `atlas.js` line in `index.html`. The doors to the map are put in by `atlas.js` itself, so they go with it; then `atlas.js`, `skiday.json`, `assets/day-*.webp` and `make/`'s six map files can be deleted.
 
-Before it goes live:
-- `app.yml` doesn't publish v2. It needs a step like `again.sh` (one mountain failing must keep its last plan and not stop the others).
-- Take out the frozen clock (`at=` on the map's address): it is there because this copy's data stands still.
-- `?m=` links to the old map page must forward: `altabird` with no resort, `snowmass` (not in the list here), and `show=snow`, `wind`, `day`, `hour`. The GO page embeds `maps/?m=...&embed=1&hour=8`; it must keep working.
-- `app_open.py` checks that the map page opens; point it at the new one.
-- A push to `storm-maps` can break `stage.py`, so that branch needs a test that builds `stage.html` and draws one mountain.
-- Still to put in: the midwinter snow depth, and the page on how the maps work.
-- In an artifact, videos open on YouTube; on github.io they can play in the card.
+**In an artifact** videos open on YouTube; on github.io they can play in the card. The storm track is one whole file there (`data/track.json`), by the hour only on the site.
+
+**Limits and lessons.**
 - Phone memory (Aybars's iPhone at Jackson, Dec 26): the live map with 3D rock holds 163 MB at about 38 pictures a second; the first heavy version held 235 MB and the page closed itself once. So one 3D map at a time (`atlas.js` drops the frame when you leave or change mountain), and no large pictures on the map page. This page itself has not been timed on an iPhone.
 - Test in WebKit, not only Chrome: the first copy never drew on Aybars's iPhone because Safari's `e.source` wasn't `parent` for the page's orders. `npx playwright install webkit` works in the cloud container (then `install-deps webkit`).
 - Phones draw the 3D rock from `-rock3.bin` (storm-maps 514ffb0). If the page dies while drawing it, the map turns it off for 30 days; Scout then shows a line to turn it back on.
+- A push to `storm-maps` can break `stage.py`. The site then keeps the last 3D map page that could be made and the build ends red.
+- Still to put in: the midwinter snow depth, and the page on how the maps work.
+
+# On the live site
+
+`pipeline/app_v2.py` lays v2 into the site `app.yml` builds, over the same data as today's app, and says what it writes. One word in `app.yml`, `NEW_APP`, decides where it is:
+
+| `NEW_APP` | The page people open | The other one |
+|---|---|---|
+| `beside` | today's app | v2, on live data, at `v2.html` |
+| `front` | v2 | today's app, at `old.html`, with a link in v2's foot |
+
+- **Launch:** change `beside` to `front` and push to main; the build that starts puts it up. **Going back:** change it to `beside`. A phone follows either way by itself, its copy for no signal included (tried on a phone-sized browser both ways, Dec 27 2026).
+- Before each publish every page of v2 is opened (`app_open.py site PAGE`). If one doesn't draw, today's app goes out in its place on the same forecast and the job ends red. Its maps are drawn beside the deploy, like today's.
+- `app_plans.yml` makes the ski day plans after a build, every two hours, into branch `plans`; the next build takes them in.
+- On a copy to look at (`snapshot.py` marks it `sample`) everything that belongs to a live app is off: the saved copy, the GO bar, the age banner, the reload. `live.js` holds all of it.
+- Old addresses (`#today`, `#days`, `#utah` and so on) open the page that has their content now (`MOVED` in `live.js`). The storm maps' own page stays at `maps/`, so its links and the GO page's map work as before.
+- After Aybars says today's app can go: drop `old.html` and the link to it, move `v2/` over `app/`, and take `NEW_APP` out.
 
 **Two front pages to compare (Dec 27).** `#short` is a shorter Home: the answer and its three choices, the 15 mornings, the story, one line a storm. About 5 phone screens instead of 18; the case for the trip is its own page, `#trip`. The switch above both is only for comparing. If Aybars keeps today's, take out the block `shortHome` in `pages.js`, its two routes, `versions()` in `home()` and the last block of `v2.css`.
