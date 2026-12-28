@@ -7,6 +7,8 @@ Rules `research/PLAN.md` section 76; the reading `research/backtest.md`, "Does o
 | `near.md`, `near.csv` | the next morning, and two to four mornings out: the level, the kinds of storm, checks, fixes; every slice's row in the csv |
 | `far.md`, `far.csv` | three to eight mornings out, with the 15 older winters and the gauges |
 | `regrade.md` | what mending would have done to the same past mornings, and the exact proposal winter by winter |
+| `one-run-or-average.md` | Winter Park's east-side mornings by the control run's wind and the ensemble average's, and the cut as proposed |
+| `gefs-average.csv.gz` | that average wind, 700 mb over Steamboat, for the 405 past runs and hours used (NOAA; `colorado_wind.py pull`) |
 | `check-acd6aa2.md` | the last review, by the Alta and Jackson thread's reviewer: what holds, why the proposal shrank to Winter Park, words to mend |
 | `nbm-version.md` | this fall's NBM (v5) beside the American ensemble; forecasts only |
 | `tries.md` | what the tests can see, on invented reports |
@@ -21,3 +23,5 @@ To make them again, from a clone of main with this branch checked out at DATA an
     python3 research/colorado_far.py     read DATA private/resort_daily_snow.csv far.md --reviewed
     python3 research/colorado_regrade.py read DATA private/resort_daily_snow.csv regrade.md --reviewed
     python3 research/colorado_v5.py      DATA RUNS DATA/colorado-misses/fall-2026
+    python3 research/colorado_wind.py    read DATA private/resort_daily_snow.csv DATA/colorado-misses/gefs-average.csv.gz one-run-or-average.md --reviewed
+    python3 research/colorado_wind.py    now  DATA DATA/colorado-misses/fall-2026
